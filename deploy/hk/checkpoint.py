@@ -293,7 +293,7 @@ def restore(target,base,safety,source_control,target_control,*,schema_root=None)
         with psycopg.connect(**target,autocommit=True) as connection:
             staging.require_isolated(connection,target)
             if migrate.inventory(connection):raise ValueError('new_empty_isolation_database_required')
-            if connection.execute("SELECT 1 FROM pg_catalog.pg_roles WHERE rolname IN ('cj_m1_runtime','cj_local_cleanup','cj_ops_console','cj_signin_worker') LIMIT 1").fetchone():
+            if connection.execute("SELECT 1 FROM pg_catalog.pg_roles WHERE rolname IN ('cj_m1_runtime','cj_local_cleanup','cj_ops_console','cj_signin_worker','cj_signin_admin','cj_signin_email_match') LIMIT 1").fetchone():
                 raise ValueError('new_isolated_cluster_without_application_roles_required')
         # The source remains behind the exclusive release barrier until the
         # isolated target is released. A later deletion/write invalidates this
@@ -326,6 +326,7 @@ def restore(target,base,safety,source_control,target_control,*,schema_root=None)
                     or staging.state(connection,latest['tables'])!=latest['row_state']
                     or staging.sequence_state(connection,list(latest['sequences']))!=latest['sequences']):
                 raise ValueError('restored_fence_or_schema_mismatch')
+            schema.require_definer_functions(connection,set(latest['schema']))
             connection.execute('UPDATE cj.deployment_identity SET lineage=%s WHERE singleton',(latest['lineage'],))
             active=rotate(connection)
         atomic(source_control/'suspended.json',dict(version='g2c-beta-rehearsal.1',state='ISOLATED_RELEASED',
