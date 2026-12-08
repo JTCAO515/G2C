@@ -59,6 +59,29 @@ def mailer(recorder):
     return DirectMail(KEY_ID, SECRET, SENDER, transport=httpx.MockTransport(recorder))
 
 
+@pytest.mark.parametrize('language', ('en', 'zh'))
+def test_the_code_is_the_first_number_a_reader_or_device_sees(language):
+    # Apple's one-time-code detection took the "2" in the brand: the subject holds no digit and the body opens with the
+    # code. The sender name is the brand itself (Go2China); its "2" is checked on a real device, not here.
+    recorder = Recorder()
+    mailer(recorder).send_code(EMAIL, CODE, language)
+    params = recorder.params()
+    body = params['TextBody']
+    assert body.startswith(directmail.BODIES[language].split('{code}')[0] + CODE + '\n')
+    assert params['FromAlias'] == 'Go2China' and re.search(r'\d', params['Subject']) is None
+    assert re.findall(r'\d+', body)[0] == CODE and CODE not in params['Subject']
+
+
+@pytest.mark.parametrize('language', ('en', 'zh'))
+def test_one_wording_covers_sign_in_password_setup_and_link(language):
+    # ACCOUNT-SIGNIN@1.1: one email challenge serves code sign-in and password-setup; the worker cannot tell which.
+    body = directmail.BODIES[language]
+    words = {'en': ('sign in', 'create your account', 'reset your password', 'new sign-in method'),
+             'zh': ('登录', '创建账号', '重设密码', '新的登录方式')}[language]
+    assert all(word in body for word in words)
+    assert 'sign-in code' not in directmail.SUBJECTS[language] + body and '登录验证码' not in body
+
+
 def test_signature_matches_the_official_sample():
     # https://www.alibabacloud.com/help/en/direct-mail/signature (checked 2026-12-08): AccessKeySecret testsecret.
     params = dict(AccessKeyId='testid', AccountName="<a%b'>", Action='SingleSendMail', AddressType='1', Format='XML',
@@ -69,8 +92,8 @@ def test_signature_matches_the_official_sample():
 
 
 @pytest.mark.parametrize('language,subject,line', [
-    ('en', 'Your Go2China sign-in code', 'Your Go2China sign-in code is 048213.'),
-    ('zh', 'Go2China 登录验证码', '你的 Go2China 登录验证码是 048213'),
+    ('en', 'Your verification code', 'Verification code: 048213\n'),
+    ('zh', '你的验证码', '验证码：048213\n'),
 ])
 def test_one_signed_single_send_mail_to_singapore(language, subject, line):
     recorder = Recorder()
