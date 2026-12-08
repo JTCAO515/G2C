@@ -24,7 +24,9 @@ HOST = 'dm.ap-southeast-1.aliyuncs.com'
 URL = 'https://' + HOST + '/'
 REGION = 'ap-southeast-1'
 VERSION = '2015-11-23'
-FROM_ALIAS = 'Go2China'
+# No digits anywhere ahead of the code: on Apple devices "Go2China" in the sender or subject was offered as the
+# one-time code (Codex real-device check, 2026-12-07). The six digits open the body; brand text follows them.
+FROM_ALIAS = 'Go to China'
 MAX_RESPONSE = 16 * 1024
 # A link code is mailed on the signer request path (the API waits at most 15 s for the single-threaded signer), so
 # every phase is short and one overall deadline covers the whole send, DNS included (review P2).
@@ -36,11 +38,20 @@ SENDER = re.compile(r'[a-z0-9][a-z0-9._-]{0,63}@[a-z0-9-]+(?:[.][a-z0-9-]+)+')
 # One plain ASCII recipient: no list separators, quotes, brackets, spaces or line breaks can reach ToAddress.
 RECIPIENT = re.compile(r"[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:[.][A-Za-z0-9-]+)+")
 CODE = re.compile(r'[0-9]{6}')
-SUBJECTS = {'en': 'Your Go2China sign-in code', 'zh': 'Go2China 登录验证码'}
+# One message for every email code. ACCOUNT-SIGNIN@1.1: the same email challenge serves code sign-in and
+# password-setup (register, reset), and the worker never knows which, so the wording names all of them. Link codes
+# (a new Apple/Google sign-in for an account that holds this email) use the same text.
+SUBJECTS = {'en': 'Your verification code', 'zh': '你的验证码'}
 BODIES = {
-    'en': 'Your Go2China sign-in code is {code}. It expires in 10 minutes.\n\n'
-          'If you did not ask for this code, you can ignore this email.\n',
-    'zh': '你的 Go2China 登录验证码是 {code}，10 分钟内有效。\n\n如果不是你本人操作，请忽略这封邮件。\n',
+    'en': 'Verification code: {code}\n'
+          'Valid for 10 minutes. It can be used once.\n\n'
+          'Enter this code in the Go2China app to continue: to sign in, create your account, reset your password '
+          'or confirm a new sign-in method.\n\n'
+          'Did not ask for this code? You can ignore this email. Never share the code with anyone.\n',
+    'zh': '验证码：{code}\n'
+          '10 分钟内有效，只能使用一次。\n\n'
+          '请在 Go2China App 中输入此验证码继续：登录、创建账号、重设密码或确认新的登录方式。\n\n'
+          '如果不是你本人操作，请忽略这封邮件，也不要把验证码告诉任何人。\n',
 }
 _ENCODE_SAFE = frozenset(b'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.~')
 
