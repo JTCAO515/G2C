@@ -32,6 +32,25 @@ class FakeAdmin:
             raise core.Unavailable('database')
         return 'b' * 12 if email == 'held@example.com' else None
 
+    def _write(self, op, staff, account):
+        core._staff(staff)
+        core._scope(account)
+        self.calls.append((op, staff, account))
+        if account == 'c' * 12:
+            raise core.Conflict('already')
+        if account == 'd' * 12:
+            raise core.Unavailable('database')
+        return True
+
+    def revoke_sessions(self, staff, account):
+        return self._write('revoke_sessions', staff, account)
+
+    def suspend(self, staff, account):
+        return self._write('suspend', staff, account)
+
+    def resume(self, staff, account):
+        return self._write('resume', staff, account)
+
 
 def line(**request):
     return json.dumps(request).encode() + b'\n'
@@ -75,6 +94,21 @@ def test_answers_have_fixed_shapes():
     assert admin.calls == [('accounts', 'jt')] + [('lookup', 'jt')] * 3
 
 
+@pytest.mark.parametrize('op', signin_admin.WRITES)
+def test_write_answers_are_ok_conflict_or_unavailable(op):
+    admin, v = FakeAdmin(), signin_admin.VERSION
+    assert signin_admin.answer(admin, line(version=v, op=op, staff='jt', account='a' * 12)) == {'outcome': 'ok'}
+    assert signin_admin.answer(admin, line(version=v, op=op, staff='jt', account='c' * 12)) == {'outcome': 'conflict'}
+    assert signin_admin.answer(admin, line(version=v, op=op, staff='jt', account='d' * 12)) == {'outcome': 'unavailable'}
+    assert [call[0] for call in admin.calls] == [op] * 3
+
+
+def test_write_ops_are_exactly_the_three_of_0067():
+    assert signin_admin.WRITES == ('revoke_sessions', 'suspend', 'resume')
+    assert all(signin_admin.OPS[op] == {'version', 'op', 'staff', 'account'} for op in signin_admin.WRITES)
+    assert set(signin_admin.OPS) == {'accounts', 'lookup', *signin_admin.WRITES}
+
+
 @pytest.mark.parametrize('raw', [
     b'{"version":"SIGNIN-ADMIN.1","op":"accounts","staff":"jt"}',  # no newline
     line(version='SIGNIN-ADMIN.2', op='accounts', staff='jt'),
@@ -86,6 +120,13 @@ def test_answers_have_fixed_shapes():
     line(version='SIGNIN-ADMIN.1', op='lookup', staff='jt', email='not an address'),
     b'{"version":"SIGNIN-ADMIN.1","op":"accounts","op":"accounts","staff":"jt"}\n',
     line(version='SIGNIN-ADMIN.1', op=[], staff='jt'), line(version='SIGNIN-ADMIN.1', op={}, staff='jt'),
+    line(version='SIGNIN-ADMIN.1', op='suspend', staff='jt'),
+    line(version='SIGNIN-ADMIN.1', op='suspend', staff='jt', account='a' * 12, reason='x'),
+    line(version='SIGNIN-ADMIN.1', op='resume', staff='jt', account='A' * 12),
+    line(version='SIGNIN-ADMIN.1', op='revoke_sessions', staff='jt', account='a' * 11),
+    line(version='SIGNIN-ADMIN.1', op='revoke_sessions', staff='jt', account=None),
+    line(version='SIGNIN-ADMIN.1', op='suspend', staff='jt', email='a@b.co'),
+    line(version='SIGNIN-ADMIN.1', op='delete_account', staff='jt', account='a' * 12),
     b'[]\n', b'\xff\n', b'x' * 2000 + b'\n',
 ])
 def test_any_other_request_is_invalid_and_reaches_nothing(raw):

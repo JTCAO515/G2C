@@ -30,6 +30,19 @@ LOOKUP_RESULTS = {
     'unavailable': '登录库暂时查不到，请稍后重试。',
     'limited': '查询太频繁，请一分钟后再试。',
 }
+ACTIONS = {'revoke_sessions': '结束全部会话', 'suspend': '停用', 'resume': '恢复'}
+APPLIED = {
+    'revoke_sessions': '已结束这个账号的全部会话。用户需要重新登录。',
+    'suspend': '已停用这个账号，并结束了它的全部会话。恢复之前它不能登录，也不能使用。',
+    'resume': '已恢复这个账号。之前的会话仍然无效，用户需要重新登录。',
+}
+CHANGE_RESULTS = {
+    'conflict': '没有改动：这个账号不是已绑定的正式账号，或已经是这个状态。请刷新列表核对。',
+    'mismatch': '两次输入的账号 ID 不一致，没有改动。',
+    'reason': '请填写原因（1 至 200 字），没有改动。',
+    'limited': '操作太频繁，请一分钟后再试。没有改动。',
+    'unavailable': '登录库暂时连不上，请稍后重试。是否已改动，以刷新后的列表为准。',
+}
 EXPIRED = '登录库快照已超过一小时或时间异常，不再显示。请发布人员重新导出后刷新。'
 
 
@@ -108,14 +121,46 @@ def lookup_panel(session: Session, result: str | None) -> str:
         </section>'''
 
 
+def account_actions_panel(session: Session, change: tuple[str, str] | None) -> str:
+    """End sessions, suspend or resume one formal account (CJ migration 0067). The number is typed twice."""
+    message = ''
+    if change is not None:
+        action, outcome = change
+        if outcome == 'applied' and action in APPLIED:
+            message = f'<p role="status">{APPLIED[action]}</p>'
+        elif outcome in CHANGE_RESULTS:
+            message = f'<p class="error" role="alert">{CHANGE_RESULTS[outcome]}</p>'
+    return f'''
+        <section class="panel beta-actions" aria-labelledby="beta-actions">
+          <h2 id="beta-actions">账号操作</h2>
+          {message}<form method="post" action="/admin/beta-users/account" autocomplete="off">
+            {pages.csrf_field(session.csrf)}
+            <label>操作<select name="action" required>{pages.select_options(ACTIONS, '')}</select></label>
+            <label>账号 ID<input name="account" pattern="[a-z0-9]{{12}}" maxlength="12" spellcheck="false" required></label>
+            <label>再输一次账号 ID<input name="confirm" pattern="[a-z0-9]{{12}}" maxlength="12" spellcheck="false" required></label>
+            <label>原因<textarea name="reason" rows="2" maxlength="200" required aria-describedby="beta-reason-help"></textarea>
+              <small id="beta-reason-help">写操作原因即可，不要填邮箱、姓名等个人信息。原因会长期保留在审计里。</small></label>
+            <button type="submit">执行</button>
+          </form>
+          <ul class="muted">
+            <li>结束全部会话：这个账号已登录的设备都要重新登录。</li>
+            <li>停用：立即结束全部会话，恢复之前不能登录、不能使用。账号和数据都保留。</li>
+            <li>恢复：解除停用。停用前的会话不会恢复，需要重新登录。</li>
+            <li>把邮箱从外测名单里去掉，只会挡住还没绑定的新账号，不会停用已经绑定的账号。要停用请用这里。</li>
+            <li>每次操作都写入工作台审计和登录库审计，原因会显示在审计页。</li>
+          </ul>
+        </section>'''
+
+
 def user_management(
     session: Session, snapshot: BetaSnapshot | None, *, state: str = '', configured: bool,
     expired: bool = False, invalid_batch: bool = False, live: bool = False,
-    accounts: tuple[Account, ...] | None = None, lookup: str | None = None, status: int | None = None,
+    accounts: tuple[Account, ...] | None = None, lookup: str | None = None,
+    change: tuple[str, str] | None = None, status: int | None = None,
 ):
     content = user_management_content(session, snapshot, state=state, configured=configured,
                                       expired=expired, invalid_batch=invalid_batch, live=live, accounts=accounts,
-                                      lookup=lookup)
+                                      lookup=lookup, change=change)
     return pages.page('外测用户', content, session=session,
                       status=status if status is not None else 400 if invalid_batch else 200)
 
@@ -124,6 +169,7 @@ def user_management_content(
     session: Session, snapshot: BetaSnapshot | None, *, state: str = '', configured: bool,
     expired: bool = False, invalid_batch: bool = False, workbench_origin: str = '', live: bool = False,
     accounts: tuple[Account, ...] | None = None, lookup: str | None = None,
+    change: tuple[str, str] | None = None,
 ) -> str:
     # Only a snapshot already checked against the reader's clock reaches here (beta_users.read_snapshot).
     # `workbench_origin` set: the read-only fragment for the Vercel shell; every form stays on the workbench page.
@@ -178,7 +224,8 @@ def user_management_content(
         '''
     else:
         intake = '<p class="muted">接入外测名单配置后可录入邮箱。</p>'
-    lookup_section = lookup_panel(session, lookup) if live and not workbench_origin else ''
+    lookup_section = (lookup_panel(session, lookup) + account_actions_panel(session, change)
+                      if live and not workbench_origin else '')
     return f'''
       <section class="beta-heading">
         <h1>外测用户</h1>

@@ -173,6 +173,8 @@ class RunWorker:
         self.lio_planning = lio_planning
         self.lio_edit = lio_edit
         self.lio_memory = lio_memory
+        # P0-A: the run id whose read-only answer stands in for an intake side reply (no Memory extraction, as before).
+        self.lio_no_memory_extract = None
         self._lio_active = False
         self.runtime_reflection = runtime_reflection
         self.run_timing = None  # W2-3 (#1729): set per executed RUN by _one; logging only
@@ -413,6 +415,20 @@ class RunWorker:
         if self.run_timing is not None:
             for kind,value in events:self.run_timing.observe(kind,value)
         return state
+
+    def _safety_originals(self, binding, text, original):
+        """P0-4: the current message and the traveler's recent originals in this conversation, for the allergy context.
+        Read through the planning context's own reader; a failure keeps the current message only and never fails the RUN."""
+        reader = getattr(self.lio_planning, 'safety_originals', None)
+        if reader is None:
+            return (text,)
+        try:
+            return (*reader(binding, text, getattr(original, 'question_day', None)), text)
+        except _NEVER_SWALLOWED:
+            raise
+        except Exception as error:
+            logging.getLogger('cj_usage.audit').info('LIO_SAFETY_CONTEXT_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
+            return (text,)
 
     def _memory_messages(self, binding, text):
         """`memory_run.messages(text)`, through the consent and health/religion guard when CJ_LIO_MEMORY_GUARD=on
@@ -660,8 +676,11 @@ class RunWorker:
                 fact_urls = FactUrls(binding.run_id)
                 chunks = fact_urls.wrap(chunks)
             # W2-6 (#1733): read the safety-lines switch before any model call.
-            from cj_message.lio_safety import safety_lines_enabled, supplement
+            from cj_message.lio_safety import allergy_context, safety_lines_enabled, supplement, without_tasting
             safety_lines = locale is not None and safety_lines_enabled()
+            if safety_lines and allergy_context(self._safety_originals(binding, text, original)):
+                # P0-4 (12-08 drill): with a food allergy in this conversation, tasting advice is removed as it streams.
+                chunks = without_tasting(chunks, locale)
             phase='answer_stream'
             answered = ''
             perf = perf_stream_enabled(binding.scope)
@@ -770,7 +789,8 @@ class RunWorker:
                 state, proposal_id = self._draft(binding, state, text, stored)
             phase='memory_extract'
             publish_memory = (self.lio_memory.extract(self, binding)
-                              if locale is not None and self.lio_memory is not None else None)
+                              if locale is not None and self.lio_memory is not None
+                              and getattr(self, 'lio_no_memory_extract', None) != binding.run_id else None)
             phase='completion_event'
             state = self._event(binding, state, 'completed')
             if publish_memory is not None:

@@ -6,10 +6,14 @@ import CJRunClient
 import SwiftUI
 #endif
 
-public enum AccountCleanupCommand: Sendable { case review, confirm, checkOriginal, cleanDevice, checkDevice, reportDevice, finalizeControls }
+/// `confirmWithoutApple`: the user chose to delete anyway after the fresh Apple authorization (#2408) was cancelled
+/// or failed; the confirmation then goes as CLEANUP-API@1 and Apple is not asked again.
+public enum AccountCleanupCommand: Sendable { case review, confirm, confirmWithoutApple, checkOriginal, cleanDevice, checkDevice, reportDevice, finalizeControls }
 public struct AccountCleanupPresentation: Sendable {
     public var canReview = false
     public var canConfirm = false
+    /// The Apple authorization before confirming (#2408) was cancelled or failed: offer "delete anyway" or "back".
+    public var appleDeclined = false
     public var canRead = false
     public var canCleanDevice = false
     public var canReadDevice = false
@@ -28,6 +32,16 @@ public struct AccountCleanupPresentation: Sendable {
     public init() {}
 }
 
+/// The choice after the fresh Apple authorization before confirming (#2408, CLEANUP-API@1.1) was cancelled or failed.
+public enum AccountCleanupAppleCopy {
+    public static func notice(_ l: ShellLanguage) -> String {
+        l.text("Apple didn’t confirm. If you delete anyway, your Go2China account and its data are deleted as usual, but this app’s Sign in with Apple permission isn’t revoked. You can stop it yourself in Settings › your name › Sign-In & Security › Sign in with Apple.",
+               "没能向 Apple 确认。仍然注销的话，Go2China 账号和数据照常删除，但不会撤销本 App 的「通过 Apple 登录」授权。你可以之后在「设置 › 你的名字 › 登录与安全 › 通过 Apple 登录」里自己停用。")
+    }
+    public static func deleteAnyway(_ l: ShellLanguage) -> String { l.text("Delete anyway", "仍然注销") }
+    public static func back(_ l: ShellLanguage) -> String { l.text("Back", "返回") }
+}
+
 /// Safe UI projection only. Credentials, native paths and original wire bytes
 /// remain in the trusted composition root and canonical cleanup clients.
 @MainActor @Observable public final class AccountCleanupContainerHost {
@@ -39,6 +53,13 @@ public struct AccountCleanupPresentation: Sendable {
     public init() {}
     public func bind(action: @escaping @MainActor (AccountCleanupCommand) async -> Void) { self.action = action }
     public func show(_ presentation: AccountCleanupPresentation) { self.presentation = presentation }
+    /// "Back" from the Apple choice: nothing was sent; the confirmation stays where it was.
+    public func dismissAppleChoice() {
+        guard !busy, presentation.appleDeclined else { return }
+        presentation.appleDeclined = false
+        appleChoiceDismissed?()
+    }
+    @ObservationIgnored public var appleChoiceDismissed: (@MainActor () -> Void)?
     public func invalidate() {
         generation = UUID(); task?.cancel(); task = nil; action = nil; busy = false
         var value = AccountCleanupPresentation(); value.unavailable = true; presentation = value
@@ -49,6 +70,7 @@ public struct AccountCleanupPresentation: Sendable {
         switch command {
         case .review: allowed = presentation.canReview
         case .confirm: allowed = presentation.canConfirm
+        case .confirmWithoutApple: allowed = presentation.canConfirm && presentation.appleDeclined
         case .checkOriginal: allowed = presentation.canRead
         case .cleanDevice: allowed = presentation.canCleanDevice
         case .checkDevice: allowed = presentation.canReadDevice
@@ -122,6 +144,15 @@ struct AccountCleanupControls: View {
                     RunReadableText(text: language.text("Confirm account deletion", "确认注销账号"))
                         .frame(minHeight: 44)
                 }.disabled(host.busy || !confirmation).accessibilityIdentifier("account.cleanup.confirm")
+                if value.appleDeclined {
+                    text(AccountCleanupAppleCopy.notice(language), "apple.notice")
+                    Button(role: .destructive) { host.perform(.confirmWithoutApple) } label: {
+                        RunReadableText(text: AccountCleanupAppleCopy.deleteAnyway(language)).frame(minHeight: 44)
+                    }.disabled(host.busy).accessibilityIdentifier("account.cleanup.apple.anyway")
+                    Button { host.dismissAppleChoice() } label: {
+                        RunReadableText(text: AccountCleanupAppleCopy.back(language)).frame(minHeight: 44)
+                    }.disabled(host.busy).accessibilityIdentifier("account.cleanup.apple.back")
+                }
             }
             if value.canRead { button(language.text("Check original cleanup", "核对原清理操作"), .checkOriginal, "read") }
             if value.canCleanDevice { button(language.text("Clear this device's account data", "清理本机账号数据"), .cleanDevice, "cleanDevice") }

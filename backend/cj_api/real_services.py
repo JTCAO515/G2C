@@ -1096,6 +1096,7 @@ class RealTools:
         else:
             from cj_message.lio_context import LioCitation, LioDestination, LioDestinationUnclear, LioLayout, LioToolProgress, answer_prompt, asks_about_sources
             from cj_message.lio_prompt import render, template_enabled
+            from .lio_dialogue_history import dialogue_history_enabled
             chinese = lio_locale == 'zh'
             question = messages[-1]['content']
             scene = (worker.lio_planning.scene_context(binding,datetime.now(timezone.utc))
@@ -1119,7 +1120,7 @@ class RealTools:
                     tools=True, transit=transit_request, dates=(today.isoformat(), tomorrow.isoformat()),
                     destination=(city.name, city.adcode) if city is not None else None,
                     legacy_weather=city is None and not national, no_destination=city is None and national,
-                    scene=scene)
+                    scene=scene, **({'dialogue': True} if dialogue_history_enabled(binding) else {}))
             else:
                 system += ' ' + answer_prompt(lio_locale,question=messages[-1]['content'],detailed=True,greeting_example=False,
                     sources_example=asks_about_sources(messages[-1]['content']),layout=prompt_layout(layout))
