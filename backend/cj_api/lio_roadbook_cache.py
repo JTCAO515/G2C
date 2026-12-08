@@ -1,6 +1,7 @@
 """ROADBOOK.1 public place content in Postgres (#1607, migration 0064 `cj_roadbook_place_cache`).
 
-Replaces the worker's in-process MemoryRoadbookCache, so enriched places survive a worker restart. Only public place
+Used instead of the worker's in-process MemoryRoadbookCache when CJ_ROADBOOK_PG_CACHE=1 (deploy/hk/roadbook_relay.py;
+default off), so enriched places survive a worker restart. Only public place
 content is stored: the key from lio_roadbook.cache_key (a Gaode POI, or the city and Chinese name, with the prompt
 version) and the place's ROADBOOK.1 content; nothing about the caller. The runtime reads and writes inside the
 caller's own account-bound connection (LocalDatabase.connect), which 0064's policies require, and can only insert:

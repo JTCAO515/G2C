@@ -210,7 +210,7 @@
 2. 触发：App「工具 → 路书」，路由 `/v1/tools/roadbook/places`（`lio_roadbook.py:39`）；香港中继 `deploy/hk/roadbook_relay.py:188-214`。
 3. 发出字段（发给模型）：只有 `name`（地点名，来自高德）、`opening`（高德营业时间）、`metro`（最近 ≤2 个地铁站名 + 距离米数）+ 固定系统提示（`lio_roadbook.py:255-258`）。`_facts` 明确剔除电话和评分（`lio_roadbook.py:222-253`）。模块文档串：「Nothing about the traveller is sent: only public place names and the city」（`lio_roadbook.py:9`）。用户输入原文：无（地点名由 App 从行程带来，但模型看到的是高德返回的名称）。位置：无坐标发给模型。标识：无。
 4. 鉴权：`Bearer CJ_MODEL_API_KEY`（`roadbook_relay.py:201`）。
-5. 缓存/记录：进程内 `MemoryRoadbookCache`（容量 5000，键 `v{PROMPT_VERSION}:poi:<高德POI>` 或 `name:<城市>:<中文名>`），注释称「public place content (no account data)… a Postgres table replaces it later」（`lio_roadbook.py:182-207`）；审计日志 `ROADBOOK_PLACE_UNAVAILABLE` 记 App 的 `request_id`、序号、语言、原因（`lio_roadbook.py:335-337`）；计量 `roadbook.1` 账本（元数据）。storage-registry：无条目。
+5. 缓存/记录：进程内 `MemoryRoadbookCache`（容量 5000，键 `v{PROMPT_VERSION}:poi:<高德POI>` 或 `name:<城市>:<中文名>`），注释称「public place content (no account data)… a Postgres table replaces it later」（`lio_roadbook.py:182-207`）。#1607 起 worker 开关 `CJ_ROADBOOK_PG_CACHE=1` 时改存 Postgres 表 `cj_roadbook_place_cache`（迁移 0064）：同样的键加提示词版本，值为地点内容，不存账号或请求信息；RLS 只许 runtime 在账号绑定连接里读和插入；保留 90 天（storage-registry `public_stores` 的 `roadbook-place-cache`）。开关默认关，仍用进程内缓存；审计日志 `ROADBOOK_PLACE_UNAVAILABLE` 记 App 的 `request_id`、序号、语言、原因（`lio_roadbook.py:335-337`）；计量 `roadbook.1` 账本（元数据）。storage-registry：进程内缓存无条目；Postgres 表见 `public_stores`。
 6. 代码依据：`backend/cj_api/lio_roadbook.py:1-12, 38-60, 134-207, 222-258, 343-470`；`deploy/hk/roadbook_relay.py:3-4, 30-38, 188-214`。
 7. 限制：名单 `ROADBOOK_INTERNAL_SUBJECTS`（须为 G2C@01–99 子集，`roadbook_relay.py:188-199`），未配置则停用；每日 60 地点 / 5 本，模型子上限 ¥300，80% 后仅用缓存（`roadbook_budget.py:23-29`）。授权：M4.md 条目 18。
 

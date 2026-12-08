@@ -99,7 +99,7 @@ def test_unreachable_worker_is_unavailable(tmp_path):
         assert (response.status_code, response.json()) == (503, {'error': 'unavailable'})
 
 
-def _roadbook_roster(monkeypatch, subjects):
+def _roadbook_roster(monkeypatch, subjects, pg_cache=None):
     opened = []
 
     @contextmanager
@@ -111,6 +111,10 @@ def _roadbook_roster(monkeypatch, subjects):
         monkeypatch.delenv(roadbook_relay.ROADBOOK_INTERNAL_SUBJECTS, raising=False)
     else:
         monkeypatch.setenv(roadbook_relay.ROADBOOK_INTERNAL_SUBJECTS, json.dumps(subjects))
+    if pg_cache is None:
+        monkeypatch.delenv(roadbook_relay.ROADBOOK_PG_CACHE, raising=False)
+    else:
+        monkeypatch.setenv(roadbook_relay.ROADBOOK_PG_CACHE, pg_cache)
     monkeypatch.setenv('CJ_AMAP_WEB_KEY', 'fixture-gaode-key-0123456789')
     monkeypatch.setenv('CJ_MODEL_API_KEY', 'fixture-model-key')
     monkeypatch.setattr(roadbook_relay, 'AuthorizationBudget', lambda *args, **kwargs: object())
@@ -127,8 +131,9 @@ def _roadbook_roster(monkeypatch, subjects):
         pass
     (service, checker, roster, disabled), = opened
     if service is not None:
-        # #1607: one runtime database for the checker and the Postgres place cache (0064).
-        assert len(databases) == 1 and isinstance(service.cache, PgRoadbookCache) and service.cache.database is databases[0]
+        assert len(databases) == 1   # one runtime database for the checker (and the #1607 place cache when on)
+        if isinstance(service.cache, PgRoadbookCache):
+            assert service.cache.database is databases[0]
     return service, checker, roster, disabled
 
 
@@ -142,9 +147,27 @@ def test_roadbook_accepts_the_authorized_cohort_with_both_budgets(monkeypatch):
         assert service is not None and not disabled
         assert service.gaode._operations == AMAP_OPERATIONS
         assert isinstance(service.budget, RoadbookBudget) and isinstance(service.places, RoadbookPlaceBudget)
-        assert isinstance(service.cache, PgRoadbookCache) and not isinstance(service.cache, MemoryRoadbookCache)
+        assert isinstance(service.cache, MemoryRoadbookCache)
         assert roster == frozenset(subjects) and checker == ('checker', frozenset(subjects))
     assert _roadbook_roster(monkeypatch, None) == (None, None, frozenset(), True)
+
+
+@pytest.mark.parametrize('pg_cache', ['0', '1'])
+def test_roadbook_place_cache_follows_its_switch(monkeypatch, pg_cache):
+    # #1607: '1' uses cj_roadbook_place_cache (0064) on the runtime database; '0' (like absent) keeps the
+    # in-process cache, so a release before schema 64 changes nothing.
+    service = _roadbook_roster(monkeypatch, roadbook_relay.generate_plugin_subjects(), pg_cache)[0]
+    if pg_cache == '1':
+        assert isinstance(service.cache, PgRoadbookCache) and not isinstance(service.cache, MemoryRoadbookCache)
+    else:
+        assert type(service.cache) is MemoryRoadbookCache
+
+
+@pytest.mark.parametrize('pg_cache', ['', 'on', 'true', '2', ' 1'])
+def test_roadbook_refuses_an_unknown_place_cache_switch(monkeypatch, capsys, pg_cache):
+    assert _roadbook_roster(monkeypatch, roadbook_relay.generate_plugin_subjects(), pg_cache)[:3] == (
+        None, None, frozenset())
+    assert 'ALERT roadbook_relay_configuration_unavailable' in capsys.readouterr().err
 
 
 @pytest.mark.parametrize('subjects', [[], 'not-a-list', ['outside-the-internal-cohort'], 'cohort+outside',
