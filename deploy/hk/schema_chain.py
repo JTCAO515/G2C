@@ -1,0 +1,39 @@
+"""Which Hong Kong Demo schema steps carry a signed anchor (control/demo-schemaN.json).
+
+Import-light on purpose: the API's release gate (entrypoint._runtime_gate) reads it on every request.
+
+Every migration after the reviewed 55 -> 59 chain is applied one at a time, one image and one anchor per step
+(FIRST_SINGLE), except a reviewed chain: CHAIN_FROM[N] = M applies M+1..N under the one anchor demo-schemaN,
+recording from_version=M. The versions strictly inside a chain have no anchor of their own and are never a
+Hong Kong upgrade target or a Hong Kong schema.
+
+- 59 from 55: the 58.1 release carried 0056-0059 (#1769 #1770 #1771 #1727).
+- 67 from 63: S21 carries 0064 (#2534), 0065 (#2545), 0066 (#2551) and 0067 (#2573) on a host at 63; every image
+  accepts exactly its own chain, so 64..67 are applied together instead of four images and four downtimes
+  (coordinator 12-08, option b).
+"""
+CHAIN_FROM={59:55,67:63}
+FIRST_SINGLE=60
+
+
+def inside_chain(version):
+    """True for a version strictly between a chain's start and its target (56..58, 64..66)."""
+    return any(start<version<target for target,start in CHAIN_FROM.items())
+
+
+def signed_anchors(current):
+    """The anchors at or above FIRST_SINGLE that a Hong Kong database at schema `current` must hold, oldest first.
+
+    A schema inside a chain is never a Hong Kong state: an image whose newest migration is one of them refuses."""
+    if inside_chain(current):raise ValueError(f'HK schema{current} cutover incomplete')
+    return [n for n in range(FIRST_SINGLE,current+1) if not inside_chain(n)]
+
+
+def prior_anchors(target):
+    """The anchors from 59 up to (not including) `target` that must be COMPLETE before upgrading to it."""
+    return [n for n in range(59,target) if not inside_chain(n)]
+
+
+def chain_versions(target):
+    """The migrations one upgrade to `target` applies: the whole chain for a chain target, else just `target`."""
+    return list(range(CHAIN_FROM.get(target,target-1)+1,target+1))
