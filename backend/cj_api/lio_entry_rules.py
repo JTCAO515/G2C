@@ -12,7 +12,12 @@ is used: that would be new outbound personal data and is not part of this
 ticket. Without a stated nationality, Lio asks for it once. After the file's
 review date, Lio draws no conclusion and points to the official channels, the
 same way the App does. A question that also asks for a plan is left to the
-planning path (multi-task handling is W2-8).
+planning path (multi-task handling is W2-8); a stay length alone does not ask
+for a plan.
+
+A passport the file does not list gets no conclusion: Lio says the list does
+not cover it and names the Chinese embassy or consulate and the 12367 hotline.
+A transit rule is never used to judge a visit to China alone.
 """
 from dataclasses import dataclass
 from datetime import date
@@ -31,19 +36,38 @@ _TRANSIT_ENTRY = re.compile(r'签|入境|出机场|出关|\bvisa|\bimmigration\b
 _PAYMENT_VISA = re.compile(r'\bVisa\b\s*(?:card|credit|debit|or Mastercard)|\b(?:pay|paying|paid|accept\w*|use|using|with)\b[^.?!]{0,15}\bVisa\b|'
                            r'\bMastercard\b|\bAmex\b', re.I)
 _CARD = re.compile(r'入境卡|入境登记卡|\barrival card\b|\bentry card\b|\blanding card\b', re.I)
-_PLAN = re.compile(r'规划|行程|攻略|玩\s*[0-9一二三四五六七八九十两]+\s*天|[0-9一二三四五六七八九十两]+\s*天|'
-                   r'\bitinerar\w*|\bplan\b|\b\d+\s*days?\b', re.I)
+_PLAN = re.compile(r'规划|行程|攻略|玩\s*[0-9一二三四五六七八九十两]+\s*天|(?:帮|给)(?:我|我们)[^。？?!！]{0,15}(?:安排|路线)|'
+                   r'安排[^，,。？?!！]{0,10}[0-9一二三四五六七八九十两]+\s*天|\bitinerar\w*|\bplan\b(?!\s+(?:to|on)\b)|'
+                   r'\b(?:make|build|suggest|draft|arrange)\b[^.?!]{0,30}\b\d+[- ]days?\b', re.I)
 _NEGATED = re.compile(r'不是|并非|\bnot\b|\bno longer\b', re.I)
 
 # Demonyms and extra names for the countries in the rules file; the main names come from the file.
 _DEMONYMS = {'US': ('American',), 'GB': ('British',), 'CA': ('Canadian',), 'DE': ('German',), 'FR': ('French',),
              'IT': ('Italian',), 'ES': ('Spanish',), 'NL': ('Dutch',), 'AU': ('Australian',),
              'NZ': ('New Zealander', 'New Zealand'), 'JP': ('Japanese',), 'KR': ('Korean', 'South Korean'),
-             'SG': ('Singaporean',)}
+             'SG': ('Singaporean',), 'AD': ('Andorran',), 'AE': ('Emirati',), 'AL': ('Albanian',),
+             'AR': ('Argentine', 'Argentinian', 'Argentinean'), 'AT': ('Austrian',), 'BA': ('Bosnian',),
+             'BE': ('Belgian',), 'BG': ('Bulgarian',), 'BH': ('Bahraini',), 'BN': ('Bruneian',), 'BR': ('Brazilian',),
+             'BY': ('Belarusian',), 'CH': ('Swiss',), 'CL': ('Chilean',), 'CY': ('Cypriot',), 'CZ': ('Czech',),
+             'DK': ('Danish', 'Dane'), 'EE': ('Estonian',), 'FI': ('Finnish', 'Finn'), 'GR': ('Greek',),
+             'HR': ('Croatian',), 'HU': ('Hungarian',), 'ID': ('Indonesian',), 'IE': ('Irish',),
+             'IS': ('Icelandic', 'Icelander'), 'KG': ('Kyrgyz', 'Kyrgyzstani'), 'KW': ('Kuwaiti',),
+             'LI': ('Liechtensteiner',), 'LT': ('Lithuanian',), 'LU': ('Luxembourger', 'Luxembourgish'),
+             'LV': ('Latvian',), 'MC': ('Monegasque', 'Monacan'), 'ME': ('Montenegrin',),
+             'MK': ('Macedonian', 'North Macedonian'), 'MT': ('Maltese',), 'MX': ('Mexican',), 'NO': ('Norwegian',),
+             'OM': ('Omani',), 'PE': ('Peruvian',), 'PL': ('Polish', 'Pole'), 'PT': ('Portuguese',), 'QA': ('Qatari',),
+             'RO': ('Romanian',), 'RS': ('Serbian',), 'RU': ('Russian',), 'SA': ('Saudi', 'Saudi Arabian'),
+             'SE': ('Swedish', 'Swede'), 'SI': ('Slovenian', 'Slovene'), 'SK': ('Slovak', 'Slovakian'),
+             'UA': ('Ukrainian',), 'UY': ('Uruguayan',), 'VN': ('Vietnamese',)}
 _EXTRA_NAMES = {'US': ('USA', 'US', 'U.S.', 'America', 'United States of America'),
-                'GB': ('UK', 'U.K.', 'Britain', 'Great Britain', 'England'),
-                'KR': ('Korea', 'Republic of Korea'), 'NL': ('Holland',)}
-_ZH_EXTRA = {'US': ('美利坚',), 'KR': ('南韩',)}
+                'GB': ('UK', 'U.K.', 'Britain', 'Great Britain', 'England', 'Scotland', 'Wales', 'Northern Ireland',
+                       'Scottish', 'Welsh', 'Northern Irish'),
+                'KR': ('Korea', 'Republic of Korea'), 'NL': ('Holland',), 'AE': ('UAE', 'U.A.E.'),
+                'BA': ('Bosnia', 'Herzegovina'), 'BN': ('Brunei Darussalam',), 'CZ': ('Czechia',), 'MK': ('Macedonia',),
+                'VN': ('Viet Nam',)}
+_ZH_EXTRA = {'US': ('美利坚',), 'KR': ('南韩',), 'GB': ('英格兰', '苏格兰', '威尔士', '北爱尔兰'), 'SA': ('沙特',),
+             'AE': ('阿拉伯联合酋长国',), 'BA': ('波斯尼亚',), 'CZ': ('捷克共和国',), 'ID': ('印尼',),
+             'KG': ('吉尔吉斯',), 'MK': ('马其顿',)}
 # Only an explicit nationality statement counts; "Japanese food" or "from the airport" do not.
 _NAME_ZH = r'([\u4e00-\u9fff]{2,6}?)'
 _NAME_EN = r"([A-Z][A-Za-z.]+(?: [A-Z][A-Za-z.]+){0,3})"
@@ -59,7 +83,7 @@ _STATEMENTS = (
     (re.compile(r'我(?:们)?来自([\u4e00-\u9fff]{2,6})' + _ZH_TAIL), True),
     # "I'm Tom" is not a nationality: a bare "I am X" only counts for a known demonym or name.
     (re.compile(r"\b(?:I am|I'm|I’m|[Ww]e are|[Ww]e're|[Ww]e’re)\s+(?:an?\s+)?" + _NAME_EN + r'(?=$|[\s,.;!?])'), False),
-    (re.compile(r'\b' + _NAME_EN + r'\s+(?:passport|citizen|national)s?\b'), True),
+    (re.compile(r'\b' + _NAME_EN + r'\s+(?:(?:ordinary|regular)\s+)?(?:passport|citizen|national)s?\b'), True),
     (re.compile(r"\b(?:I am|I'm|I’m|[Ww]e are|[Ww]e're|[Ww]e’re|I come|[Ww]e come)\s+from\s+(?:the\s+)?" + _NAME_EN + r'(?=$|[\s,.;!?])'), True),
     (re.compile(r'\bcitizens? of\s+(?:the\s+)?' + _NAME_EN + r'(?=$|[\s,.;!?])'), True),
     (re.compile(r'\bpassport is\s+(?:an?\s+)?' + _NAME_EN + r'(?=$|[\s,.;!?])'), True),
@@ -133,7 +157,8 @@ def _someone_else(text, start, end):
     clause_end = min([position for position in (text.find(mark, end) for mark in '，,。.!！?？;；\n') if position >= 0]
                      or [len(text)])
     after = re.split(r'\s(?:and|but|while|whereas)\s|和|而|但', text[end:clause_end], maxsplit=1, flags=re.I)[0]
-    return _OTHER_PERSON.search(_clause_before(text, start) + text[start:end] + after) is not None
+    # 马耳他 (Malta) ends with the character for "he"; the country name is not another person.
+    return _OTHER_PERSON.search((_clause_before(text, start) + text[start:end] + after).replace('马耳他', '')) is not None
 
 
 def _classify(name, names):
@@ -182,7 +207,10 @@ def stated_nationality(texts, rules):
 
 
 _REPLY_PREFIX = re.compile(r'^(?:我(?:们)?(?:是|持|持有|用|拿|拿的是)?\s*|(?:I am|I\'m|I’m|I hold|I have|We are|We\'re|We’re|we are|we\'re)\s+(?:an?\s+)?|an?\s+)', re.I)
-_REPLY_SUFFIX = re.compile(r'(?:的)?(?:普通)?(?:人|护照|国籍)$|\s+(?:passport|citizen|national)s?$', re.I)
+_REPLY_SUFFIX = re.compile(r'(?:的)?(?:普通)?(?:人|护照|国籍)$|(?:\s+(?:ordinary|regular))?\s+(?:passport|citizen|national)s?$', re.I)
+_ASK_EMBASSY = {'zh': '请向中国驻该国使领馆确认，或拨打国家移民管理局热线 12367。',
+                'en': 'Please confirm with the Chinese embassy or consulate in that country, or call the National '
+                      'Immigration Administration hotline 12367.'}
 
 
 def nationality_reply(text, rules):
@@ -250,8 +278,9 @@ def entry_reply(question, prior_texts, locale, today, rules=None):
                           'Visa-free entry and transit rules depend on your passport. Which country issued your passport?', ())
     source, value = nationality
     if source == 'other':
-        lead = (f'我这里没有{value}护照的入境规则。' if locale == 'zh'
-                else f'I do not have entry rules for a {value} passport.')
+        lead = (f'我手头的名单没有覆盖这个国家（{value}），所以不下结论。' + _ASK_EMBASSY['zh'] if locale == 'zh'
+                else f'The list I have does not cover your passport ({value}), so I will not draw a conclusion. '
+                     + _ASK_EMBASSY['en'])
         return _official(rules, locale, lead)
     country = next(row for row in rules['countries'] if row['code'] == value)
     policies = {row['id']: row for row in rules['policies']}
@@ -259,14 +288,21 @@ def entry_reply(question, prior_texts, locale, today, rules=None):
     transit_first = re.search(r'过境|转机|\btransit\b|\blayover\b', question, re.I) is not None
     active.sort(key=lambda row: (row['kind'] != 'transit') if transit_first else (row['kind'] == 'transit'))
     name = country['name'][locale]
-    article = 'the ' if locale == 'en' and name in ('United States', 'United Kingdom', 'Netherlands') else ''
+    article = 'the ' if locale == 'en' and name in ('United States', 'United Kingdom', 'Netherlands',
+                                                    'United Arab Emirates', 'Czech Republic') else ''
     parts = [(f'持{name}普通护照：' if locale == 'zh' else f'With an ordinary passport issued by {article}{name}:')]
     citations = []
     for policy in active:
         parts.append(policy['summary'][locale] + ('' if locale == 'zh' else ' ') + policy['not_covered'][locale])
         citations += _sources(policy['sources'], locale, 'entry-' + policy['id'])
     if not active or country['otherwise'] == 'check_official':
-        parts.append('其他情况请以官方为准。' if locale == 'zh' else 'For anything else, check the official sources.')
+        if active and all(row['kind'] == 'transit' for row in active):
+            parts.append(('上面是过境政策，只适用于经中国前往第三国或地区，不能用来判断单纯来华旅游要不要签证。'
+                          if locale == 'zh' else
+                          'The above is a transit rule for travellers going on to a third country or region. It does not '
+                          'tell whether a visit to China alone needs a visa. ') + _ASK_EMBASSY[locale])
+        else:
+            parts.append('其他情况请以官方为准。' if locale == 'zh' else 'For anything else, check the official sources.')
         citations += _sources(rules['official_fallback'], locale, 'entry-official')
     elif country['otherwise'] == 'visa_required':
         parts.append('不符合以上条件的，需要在出发前办好签证。' if locale == 'zh'
