@@ -26,7 +26,7 @@ from cj_needs.domain import Denied as NeedsDenied
 from cj_needs.revision_lease import LeaseUnavailable
 from cj_usage.local_provider_exit import BudgetExceeded, BudgetUnknown
 from cj_usage.metered_exit import ExitAdmissionDenied, GuardedWireWrite, UNLOCKED_WIRE_START
-from cj_memory.runtime import RuntimeDenied, RuntimeUnknown
+from cj_memory.runtime import RuntimeDenied, RuntimeUnknown, RuntimeUnusable
 from cj_place.draft_source import PlaceSourceUnavailable
 
 from .draft import DRAFT_SYSTEM, DraftRejected
@@ -164,6 +164,18 @@ def _log_context_invalid(binding, error):
         logging.getLogger('cj_usage.audit').warning(
             'LIO_CONTEXT_INVALID run_id=%s error=%s site=%s cause=%s cause_site=%s phase=%s line=%s', binding.run_id,
             name(error), site(error), name(cause), site(cause), phase, line)
+    except Exception:
+        pass
+
+
+def _log_memory_unusable(binding, error):
+    """#2614: this RUN goes on without Memory; class names only (see _log_context_invalid)."""
+    try:
+        from .run_unknown import _CLASS
+        cause = error.__cause__
+        name = '-' if cause is None else type(cause).__name__ if _CLASS.fullmatch(type(cause).__name__) else 'other'
+        logging.getLogger('cj_usage.audit').warning('LIO_MEMORY_DEGRADED run_id=%s reason=unusable cause=%s',
+                                                    binding.run_id, name)
     except Exception:
         pass
 
@@ -652,11 +664,20 @@ class RunWorker:
                     raise BudgetUnknown('reflection cannot carry a publication intent')
                 return self._reflect_runtime(receipt,binding,state,reflection)
         if self.memory is not None:
-            self.memory_run = (self.history_adapter.capture(binding) if self.memory_history
-                               else self.memory.capture(binding))
+            try:
+                self.memory_run = (self.history_adapter.capture(binding) if self.memory_history
+                                   else self.memory.capture(binding))
+            except RuntimeUnusable as error:
+                # #2614: unreadable stored Memory is data, not authority. Answer this RUN without Memory instead of
+                # failing every new dialogue; a scoped edit publishes under a Memory hold, so it still stops.
+                if self.edit_publisher is not None and command.get('modification_intent')=='propose_scoped_edit':
+                    raise
+                _log_memory_unusable(binding, error)
+                self.memory_run = None
             self.memory_given = None
-            wrapper=_EditMemoryProvider if self.edit_publisher is not None else _MemoryProvider
-            self.provider = wrapper(self.provider, self.memory_run)
+            if self.memory_run is not None:
+                wrapper=_EditMemoryProvider if self.edit_publisher is not None else _MemoryProvider
+                self.provider = wrapper(self.provider, self.memory_run)
         if self.needs_lease is not None and command['creation_intent'] == 'consider_trip':
             with self.needs_lease(binding) as check_needs:
                 check_needs()

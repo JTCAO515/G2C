@@ -16,6 +16,8 @@ def strict_object(raw):
     except (ValueError, UnicodeError): raise InvalidInput('invalid JSON') from None
 class Conflict(Exception): pass
 class Unavailable(Exception): pass
+class StoredMismatch(Unavailable):
+    """#2614: a stored Memory row disagrees with its own projection columns (data, not identity)."""
 class CommitUnknown(Exception): pass
 
 @dataclass(frozen=True)
