@@ -27,8 +27,10 @@ usage (from the operator Mac, through rel.sh):
       --stopped (C9 review of runbook v4.3: the 1b window, the disaster re-open): only while that role's container is
       not running (stopped or absent). Same lock, order checks and offline pre-check (image: compose.env's
       CJ_BETA_IMAGE), then the file alone is replaced: no read-back from a container, no recreate. Start the role
-      afterwards with `docker compose ... up -d --no-deps --force-recreate <role>`, never `docker start`: the file is a
-      single-file bind mount and is replaced by rename, so a restarted (not recreated) container keeps the old file.
+      afterwards with `docker compose ... up -d --no-deps --force-recreate <role>` (runbook rule: always recreate, so
+      the container also takes common.env and the compose file as they are now; `docker start` would not), then
+      `show`. A container that was already running when the file was renamed keeps reading the old file (single-file
+      bind mount), which is why a role started during the write is reported as a failure.
   s-signin-flag.py rollback-check
       Read-only. Exit 0 only when no formal sign-in or DirectMail name is a line of worker.env, api.env or
       common.env: an image that does not register them (before the 0063 registration, or before #2501 for the mailer
@@ -530,7 +532,9 @@ def host(argv):
             raise SystemExit('write failed; '+('the file was replaced but reads back differently: check now ('+str(B)+')'
                                                if wrote else role+'.env untouched'))
         # Started while we wrote: it may hold the old file (renamed away under its bind mount).
-        report.update(still_stopped=not_running(role),ok=True,
+        try:still=not_running(role)
+        except BaseException:still=False   # Opus #2556 P3-2: the file is replaced; never end without the report
+        report.update(still_stopped=still,ok=True,
                       next='start with: docker compose ... up -d --no-deps --force-recreate '+role+' (never docker start), then show')
         if not report['still_stopped']:report.update(ok=False,error='the '+role+' was started meanwhile')
         save();print(json.dumps(report,sort_keys=True),flush=True)
