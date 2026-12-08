@@ -276,6 +276,13 @@ V2_LANGUAGE = {
 # take in the template above (the tool rule after the role, transit after the entry rule, the sources sentence
 # after the internal-terms rule, the unknown-traveler reply after the traveler rule).
 _V2_AFTER = {0: 'tools', 9: 'transit', 19: 'sources', 20: 'traveler_question'}
+# P0-A (five-traveler drill 12-08, CJ_LIO_DIALOGUE_HISTORY): host sections after the role (paragraph 0 in the Lab version),
+# only when the answer context carries the real back-and-forth. The Lab sentences themselves are not changed.
+DIALOGUE = ('The last user message is the current request. Earlier messages, and your replies to them, are background that '
+            'has already been answered: do not answer them again unless the traveler asks. Ask a closing question only when '
+            'you cannot continue without the answer.')
+ALLERGY = ('For food allergies never suggest tasting, testing or trying a small amount. If cross-contact cannot be ruled '
+           'out, advise skipping the dish.')
 
 
 def template_enabled():
@@ -299,13 +306,14 @@ def prompt_v2_enabled():
     return False
 
 def render(locale, *, layout='flat', detailed=False, sources=False, traveler_question=False, tools=False,
-           transit=False, dates=None, destination=None, legacy_weather=False, no_destination=False, scene=''):
+           transit=False, dates=None, destination=None, legacy_weather=False, no_destination=False, scene='', dialogue=False):
     """The whole answer system prompt, every rule once, in a fixed order.
 
     dates: (today, tomorrow) ISO strings for the real answer path, else None.
     destination: (name, adcode) of the confirmed city for tool calls, else None.
     legacy_weather / no_destination: the real path's two other destination cases.
     scene: the host's scene context text, appended verbatim as data at the end.
+    dialogue: the DIALOGUE and ALLERGY host sections right after the role (CJ_LIO_DIALOGUE_HISTORY); off adds nothing.
     """
     if layout not in LAYOUTS:
         raise ValueError('unknown answer layout')
@@ -319,11 +327,15 @@ def render(locale, *, layout='flat', detailed=False, sources=False, traveler_que
         parts = []
         for index, paragraph in enumerate(V2_PARAGRAPHS):
             parts.append(V2_LANGUAGE[locale] if paragraph is None else paragraph)
+            if index == 0 and dialogue:
+                parts += [DIALOGUE, ALLERGY]
             added = host.get(_V2_AFTER.get(index))
             if added is not None:
                 parts.append(added)
     else:
         parts = [ROLE]
+        if dialogue:
+            parts += [DIALOGUE, ALLERGY]
         if tools:
             parts.append(TOOLS)
         parts += [ANSWER, FACTS, ENTRY]
