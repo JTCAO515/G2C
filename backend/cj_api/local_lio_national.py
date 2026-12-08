@@ -193,6 +193,13 @@ class NationalLioPlanning:
     def scene_context(self,binding,now):
         return self.plan_and_save.scene_context(binding,now)
 
+    def safety_originals(self,binding,text,question_day=None):
+        # P0-4 (12-08 drill): the traveler's own recent originals in this conversation (at most MAX_TURNS), read the
+        # same way as the answer context, for the safety lines' allergy check.
+        today=question_day or datetime.now(ZoneInfo('Asia/Shanghai')).date()
+        texts,_,_=self.context(binding,PlanningTurn(text,today),answer_only=True)
+        return tuple(texts[:-1])
+
     def context(self,binding,current,*,answer_only=False):
         if self.message_context is None:return self._read_context(binding,current,sourced=False,answer_only=answer_only)
         # Hold the current MESSAGE's genuine authority while reading its own

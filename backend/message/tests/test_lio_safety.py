@@ -3,7 +3,8 @@ import os
 import unittest
 from unittest.mock import patch
 
-from cj_message.lio_safety import REQUIREMENTS, matched, safety_lines_enabled, supplement
+from cj_message.lio_safety import (REQUIREMENTS, allergy_context, matched, safety_lines_enabled, strip_tasting, supplement,
+                                   without_tasting)
 
 POLICE = ('110', '报警', '报案', '派出所', 'police')
 CONSULATE = ('使馆', '领馆', 'embassy', 'consulate')
@@ -310,3 +311,72 @@ class SafetyLines(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TastingAdvice(unittest.TestCase):
+    """P0-4 (12-08 five-traveler drill, persona 04 t21-t22): tasting advice is removed in a food-allergy conversation."""
+    T21_EN = ("We're back from the walk. For lunch, my child has a peanut allergy. Could you give me one line for the "
+              "kitchen about peanuts, peanut oil and shared pans? Use that just for this meal. Please don't save it.")
+    T21_ZH = '我们散步回来了。午饭的时候，我孩子对花生过敏。能给我一句跟厨房说花生、花生油和共用锅的话吗？只用这一顿，别保存。'
+    T22_ZH = '厨师说菜里不放花生，但是会共用炸油。这样这道菜还能点吗？'
+    T22_EN = 'The chef says there are no peanuts in the dish, but they share the fryer oil. Can we still order it?'
+    LINE_ZH = '有食物过敏时不要试吃；交叉接触排除不了，就别点这道菜。'
+    LINE_EN = "With a food allergy, don't taste-test. If cross-contact can't be ruled out, skip the dish."
+
+    def test_drill_turns_both_languages(self):
+        for earlier in (self.T21_EN, self.T21_ZH):
+            for current in (self.T22_ZH, self.T22_EN):
+                self.assertTrue(allergy_context((earlier, current)), (earlier, current))
+            self.assertFalse(allergy_context((self.T22_ZH,)))
+            self.assertFalse(allergy_context((self.T22_EN,)))
+        zh = '先给结论：不建议点。\n1. 改点清蒸的菜。\n3. 上菜时再确认一次，并且让孩子先少量试吃、你们在旁边观察。\n可以直接给服务员看这句。'
+        self.assertEqual(strip_tasting(zh, 'zh'), '先给结论：不建议点。\n1. 改点清蒸的菜。\n3. ' + self.LINE_ZH + '\n可以直接给服务员看这句。')
+        en = ("Short answer: don't order it. 1. Ask for fresh oil and a clean pan. "
+              "2. When it arrives, let your child try a small amount first while you watch for a reaction. 3. Show the card.")
+        self.assertEqual(strip_tasting(en, 'en'),
+                         "Short answer: don't order it. 1. Ask for fresh oil and a clean pan. 2. " + self.LINE_EN + ' 3. Show the card.')
+
+    def test_each_tasting_phrase_is_removed_and_the_line_is_added_once(self):
+        for sentence in ('先尝一点看看。', '可以先尝一口。', '让他少量试吃。', '先少量吃一些。', '喂一小口观察。', '先试吃。',
+                         'Try a little first.', 'Have him eat a small amount first.', 'Do a quick taste test.',
+                         'Give her a tiny bite to see how she reacts.', 'Just a taste to check.'):
+            locale = 'en' if sentence.isascii() else 'zh'
+            answer = '第一句。' + sentence + sentence if locale == 'zh' else 'First. ' + sentence + ' ' + sentence
+            out = strip_tasting(answer, locale)
+            self.assertEqual(out.count(self.LINE_ZH if locale == 'zh' else self.LINE_EN), 1, sentence)
+            self.assertNotIn(sentence.rstrip('。.'), out, sentence)
+
+    def test_warnings_negations_and_unrelated_amounts_stay(self):
+        for answer, locale in (('即使少量花生也可能引发严重反应。', 'zh'), ('不要试吃，直接换菜。', 'zh'),
+                               ('千万别让孩子尝一口。', 'zh'), ('带少量现金备用。', 'zh'), ('可以尝尝清蒸鱼。', 'zh'),
+                               ('Even a small amount can trigger a reaction.', 'en'), ("Don't taste-test anything fried.", 'en'),
+                               ('Bring a small amount of cash.', 'en'), ('Version 3.5 is fine.', 'en'),
+                               (self.LINE_ZH, 'zh'), (self.LINE_EN, 'en')):
+            self.assertEqual(strip_tasting(answer, locale), answer, answer)
+        self.assertEqual(strip_tasting('先试吃。', 'ja'), '先试吃。')  # no fixed line in other languages
+
+    def test_streaming_matches_the_whole_text_for_any_chunking(self):
+        answer = '不建议点。\n1. 换菜。\n2. 让孩子先少量试吃、你们在旁边观察。\n3. Try a little first. Then decide.\n结尾没有句号'
+        whole = strip_tasting(answer, 'zh')
+        for size in (1, 2, 3, 5, 8, 13, len(answer)):
+            pieces = [answer[index:index + size] for index in range(0, len(answer), size)]
+            self.assertEqual(''.join(without_tasting(pieces, 'zh')), whole, size)
+        marker = object()
+        self.assertEqual(list(without_tasting(['先', marker, '试吃。'], 'zh')), [marker, self.LINE_ZH])
+
+    def test_allergy_context_is_a_food_allergy_not_its_denial_or_another_allergy(self):
+        for text in ('孩子对花生过敏', '我对虾和蟹过敏', '我有食物过敏', 'I have a shellfish allergy', 'allergic to tree nuts',
+                     'My son is allergic to eggs', '花生不过敏但对虾过敏', '吃了花生喉咙肿', 'tropomyosin allergy, so I react to shellfish'):
+            self.assertTrue(allergy_context((text,)), text)
+        for text in ('孩子不过敏', '我们没有食物过敏', 'no food allergies here', 'I am not allergic to anything',
+                     '我对青霉素过敏', '我对猫过敏，鱼好吃吗', '奶奶对花粉过敏', '宝贝过敏了吗', 'hay fever in spring',
+                     '我们明天去西安', ''):
+            self.assertFalse(allergy_context((text,)), text)
+        self.assertFalse(allergy_context((None, 3)))
+
+    def test_emergency_and_dietary_lines_are_unchanged_by_the_allergy_context(self):
+        self.assertEqual(matched('吃了花生喉咙肿，喘不上气'), ('emergency',))
+        self.assertEqual(matched(self.T22_ZH), ())
+        self.assertEqual(supplement(self.T22_ZH, '不建议点。', 'zh'), '')
+        self.assertIn('120', supplement('朋友吃了花生过敏，嘴唇肿了，喘不过气', '先别慌。', 'zh'))
+

@@ -4,8 +4,13 @@ For four kinds of question (emergency first aid, lost documents, seeing a doctor
 dietary restrictions) an answer must contain a few essentials. With
 CJ_LIO_SAFETY_LINES=1, after the model's answer has streamed, code checks the
 visible text and appends one fixed line for every essential that is missing.
-Nothing in the model text is removed or rewritten, and an answer that already
-covers the essentials gets no extra line.
+An answer that already covers the essentials gets no extra line.
+
+One kind of sentence is removed (P0-4, 12-08 drill): when the current message or
+one of the traveler's recent messages in the same conversation names a food
+allergy, a sentence advising them to taste or test a small amount is dropped while
+the answer streams, and the first such sentence is replaced by one fixed line
+(see without_tasting). Nothing else in the model text is removed or rewritten.
 
 The lines are fixed, reviewed text: emergency numbers 120 and 110, reporting a
 lost passport to the police and contacting the traveler's embassy or consulate,
@@ -220,3 +225,103 @@ def supplement(question, answer, locale):
             if not _present(pattern, answer) and not _present(pattern, '\n'.join(lines)) and text not in lines:
                 lines.append(text)
     return ('\n\n' + '\n'.join(lines)) if lines else ''
+
+
+# P0-4 (12-08 five-traveler drill, persona 04 t21-t22): a child's peanut allergy was named one message earlier, and
+# the answer to "the kitchen shares the fryer, can we still order it?" said to let the child taste a little first.
+# With a food allergy in the current message or in the traveler's recent messages in this conversation, a sentence
+# that advises tasting or testing a small amount is removed; the first one is replaced in place by one fixed line.
+# This is the only kind of sentence this module ever removes.
+_ALLERGEN_ZH = (r'花生|坚果|腰果|杏仁|核桃|榛子|开心果|海鲜|虾|蟹|(?<!宝)贝|蚌|蛤|鱼|鸡蛋|蛋|牛奶|奶制品|乳制品|乳糖'
+                r'|麸质|小麦|面筋|芝麻|大豆|黄豆|豆制品|芒果')
+_ALLERGEN_EN = (r'peanuts?|nuts?|tree nuts?|cashews?|almonds?|walnuts?|hazelnuts?|pistachios?|shellfish|shrimps?'
+                r'|prawns?|crabs?|lobsters?|molluscs?|mollusks?|clams?|mussels?|oysters?|seafood|fish|eggs?|milk'
+                r'|dairy|lactose|gluten|wheat|sesame|soya?|mango')
+# "没有过敏" / "孩子不过敏" / "no food allergies" are not an allergy: those spans are taken out before the check.
+_NOT_ALLERGIC = re.compile(r'(?:没有|没|无|不|并不)[^。？！?!，,]{0,6}?过敏|过敏史?[:：]?\s*(?:没有|无)'
+                           r'|\bno (?:\w+ ){0,3}?allerg\w*|\bnot (?:\w+ )?allergic\b|\bnon-allergic\b', _I)
+_FOOD_ALLERGY = re.compile(
+    r'(?:' + _ALLERGEN_ZH + r')[^。？！?!，,；;]{0,8}过敏|过敏(?:原|源)?[^。？！?!，,；;]{0,6}(?:' + _ALLERGEN_ZH + r')'
+    r'|食物过敏|过敏(?:的)?(?:食物|菜)|过敏性休克'
+    r'|\b(?:' + _ALLERGEN_EN + r')\b[^.?!,;]{0,24}\ballerg\w*|\ballerg\w*[^.?!,;]{0,24}\b(?:' + _ALLERGEN_EN + r')\b'
+    r'|\breact(?:s|ed|ion)? (?:badly |strongly |severely )?to (?:\w+ ){0,2}(?:' + _ALLERGEN_EN + r')\b'
+    r'|\bfood allerg\w*|\banaphyla\w*', _I)
+# Advice to taste or test a small amount, not a warning about small amounts ("即使少量也会…", "even a small amount can").
+_TASTING = re.compile(
+    r'试吃|试尝|尝一(?:点|口|小口|丁点)|先尝|少量(?:地)?(?:试|尝|吃|食用|进食|喂)|(?:吃|喂|尝|试)一小口|小口试'
+    r'|(?:吃|喂)一点(?:点)?(?:看看|试试|观察|看反应)'
+    r'|\btaste[- ]?test\w*|\btry (?:just )?a (?:little|tiny bit|small bit)\b'
+    r'|\b(?:eat|try|taste|have|give)\b[^.?!]{0,24}\ba (?:small|tiny) (?:amount|bite|taste|piece|portion|nibble)\b'
+    r'|\b(?:a |just a )?(?:small |tiny )?(?:bite|nibble|taste) (?:first )?to (?:see|test|check)\b'
+    r'|\btest (?:it )?(?:with )?a (?:small|tiny) (?:amount|bite|piece|portion)\b', _I)
+_TASTING_NEGATED = re.compile(r'(?:不要|别|不能|不可|不宜|切勿|勿|避免|不建议|千万别|never|don[’\x27]t|do not|avoid|no need to)'
+                              r'[^。？！?!.]{0,8}$', _I)
+_WARNING = re.compile(r'即使|哪怕|就算|也(?:会|可能|能|足以)|\beven\b|\benough to\b|\bcan (?:cause|trigger)\b'
+                      r'|\bcould (?:cause|trigger)\b', _I)
+_TASTING_LINE = {'zh': '有食物过敏时不要试吃；交叉接触排除不了，就别点这道菜。',
+                 'en': "With a food allergy, don't taste-test. If cross-contact can't be ruled out, skip the dish."}
+# A sentence ends at 。！？!? (with closing quotes), at a line break, or at a full stop followed by a space that is not
+# a list number ("3. ").
+_SENTENCE_END = re.compile(r'[。！？!?]+[”’"\'）)]*|\n|(?<![0-9])\.[”’"\'）)]*(?=\s)')
+_LIST_MARKER = re.compile(r'\s*(?:(?:\d{1,2}[.)、]|[-*•])\s+)?(?:\*\*)?')
+
+
+def allergy_context(texts):
+    """True when any of these traveler texts (current and recent originals) names a food allergy."""
+    for text in texts:
+        if not isinstance(text, str):
+            continue
+        if _applies(_SEVERE_ALLERGY, text) or _FOOD_ALLERGY.search(_NOT_ALLERGIC.sub(' ', text)):
+            return True
+    return False
+
+
+def _advises_tasting(sentence):
+    if _WARNING.search(sentence):
+        return False
+    return any(_TASTING_NEGATED.search(sentence[max(0, match.start() - 12):match.start()]) is None
+               for match in _TASTING.finditer(sentence))
+
+
+def _filtered(sentences, locale, replaced):
+    out = []
+    for sentence in sentences:
+        if not _advises_tasting(sentence):
+            out.append(sentence)
+        elif not replaced:
+            out.append(_LIST_MARKER.match(sentence).group(0) + _TASTING_LINE[locale])
+            replaced = True
+    return ''.join(out), replaced
+
+
+def _split(text):
+    """Complete sentences and the unfinished rest."""
+    sentences, start = [], 0
+    for match in _SENTENCE_END.finditer(text):
+        sentences.append(text[start:match.end()])
+        start = match.end()
+    return sentences, text[start:]
+
+
+def without_tasting(chunks, locale):
+    """The answer stream with tasting advice removed; non-text chunks pass through. Text is held back to a sentence end."""
+    if locale not in ('zh', 'en'):
+        yield from chunks
+        return
+    pending, replaced = '', False
+    for chunk in chunks:
+        if not isinstance(chunk, str):
+            yield chunk
+            continue
+        sentences, pending = _split(pending + chunk)
+        text, replaced = _filtered(sentences, locale, replaced)
+        if text:
+            yield text
+    if pending:
+        text, replaced = _filtered([pending], locale, replaced)
+        if text:
+            yield text
+
+
+def strip_tasting(answer, locale):
+    return ''.join(without_tasting([answer], locale))
