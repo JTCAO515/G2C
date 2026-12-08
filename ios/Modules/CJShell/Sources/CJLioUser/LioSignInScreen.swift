@@ -733,7 +733,7 @@ extension View {
 
 /// Keeps the edge swipe back working while the system back button is hidden: the navigation controller's pop
 /// gesture refuses to begin without its default delegate, so this clears it on appear and puts it back on leave.
-private struct LioSwipeBackEnabler: UIViewControllerRepresentable {
+struct LioSwipeBackEnabler: UIViewControllerRepresentable {
     final class Controller: UIViewController {
         private weak var saved: (any UIGestureRecognizerDelegate)?
         private var replaced = false

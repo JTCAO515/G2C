@@ -1,7 +1,7 @@
 import CryptoKit
 import Foundation
 
-/// Formal sign-in, App side of ACCOUNT-SIGNIN@1 (ADR-0011, #1883). Requests and strict answer checks only; the
+/// Formal sign-in, App side of ACCOUNT-SIGNIN@1 and its additive @1.1 (email + password, ADR-0013) (ADR-0011, #1883). Requests and strict answer checks only; the
 /// network calls live in AccountSignInClient (App target). The endpoint is the one Beta origin; no answer ever
 /// chooses a URL except Google's own fixed authorization and token endpoints.
 ///
@@ -19,7 +19,17 @@ enum AccountSignIn {
     static let sessionsPath = "/v2/account-sessions"
     static let maximumAnswer = 65536
 
-    nonisolated enum Method: String, CaseIterable, Sendable { case apple, google, email }
+    /// The server's fixed order (ACCOUNT-SIGNIN@1.1): `password` is listed last when the server has it on.
+    nonisolated enum Method: String, CaseIterable, Sendable {
+        case apple, google, email, password
+        var usesProviderToken: Bool { self == .apple || self == .google }
+    }
+
+    /// ACCOUNT-SIGNIN@1.1 `password_rule` of a 400 `ACCOUNT_PASSWORD_REJECTED`.
+    nonisolated enum PasswordRule: String, Sendable { case length, common, email }
+    /// @1.1: a password is 1..256 code points on the wire; these two bodies may be up to 8192 bytes.
+    static let passwordLimit = 256
+    static let passwordBodyLimit = 8192
 
     nonisolated struct Challenge: Equatable, Sendable {
         let id: String
@@ -36,6 +46,7 @@ enum AccountSignIn {
     nonisolated enum Failure: Error, Equatable, Sendable {
         case invalidInput, denied, notOpen, unavailable, invalidResponse, cancelled
         case linkRequired(Challenge)
+        case passwordRejected(PasswordRule)
     }
 
     // MARK: Requests
@@ -48,22 +59,45 @@ enum AccountSignIn {
     }
 
     static func nonceRequest(_ method: Method) throws -> URLRequest {
-        guard method != .email else { throw Failure.invalidInput }
+        guard method.usesProviderToken else { throw Failure.invalidInput }
         return try post(noncePath, ["version": nonceVersion, "method": method.rawValue])
     }
 
     static func challengeRequest(email: String, language: String) throws -> URLRequest {
-        let trimmed = email.trimmingCharacters(in: .whitespacesAndNewlines)
-        let parts = trimmed.split(separator: "@", omittingEmptySubsequences: false)
-        guard (1...254).contains(trimmed.utf8.count), parts.count == 2, !parts[0].isEmpty, parts[1].contains("."),
-              !parts[1].hasPrefix("."), !parts[1].hasSuffix("."), ["en", "zh"].contains(language),
-              trimmed.unicodeScalars.allSatisfy({ !CharacterSet.whitespacesAndNewlines.union(.controlCharacters).contains($0) })
-        else { throw Failure.invalidInput }
+        guard let trimmed = emailShape(email), ["en", "zh"].contains(language) else { throw Failure.invalidInput }
         return try post(challengePath, ["version": challengeVersion, "email": trimmed, "language": language])
     }
 
+    /// The trimmed email when it has one `@` and a dotted domain, the public shape rule the server also applies.
+    static func emailShape(_ email: String) -> String? {
+        let trimmed = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        let parts = trimmed.split(separator: "@", omittingEmptySubsequences: false)
+        guard (1...254).contains(trimmed.utf8.count), parts.count == 2, !parts[0].isEmpty, parts[1].contains("."),
+              !parts[1].hasPrefix("."), !parts[1].hasSuffix("."),
+              trimmed.unicodeScalars.allSatisfy({ !CharacterSet.whitespacesAndNewlines.union(.controlCharacters).contains($0) })
+        else { return nil }
+        return trimmed
+    }
+
+    /// @1.1 `method:"password"`: the password goes as typed (the worker applies NFKC), never trimmed or logged.
+    static func passwordSessionRequest(email: String, password: String) throws -> URLRequest {
+        guard let trimmed = emailShape(email), passwordFits(password) else { throw Failure.invalidInput }
+        return try post(sessionsPath, ["version": signinVersion, "method": "password", "email": trimmed, "password": password],
+                        limit: passwordBodyLimit)
+    }
+
+    /// @1.1 `method:"password-setup"`: register, reset and adding a password are this one request.
+    static func passwordSetupRequest(challenge: Challenge, code: String, password: String) throws -> URLRequest {
+        let digits = code.trimmingCharacters(in: .whitespaces)
+        guard matches(challenge.id, .id), matches(digits, .code), passwordFits(password) else { throw Failure.invalidInput }
+        return try post(sessionsPath, ["version": signinVersion, "method": "password-setup", "challenge_id": challenge.id,
+                                       "code": digits, "password": password], limit: passwordBodyLimit)
+    }
+
+    private static func passwordFits(_ password: String) -> Bool { (1...passwordLimit).contains(password.unicodeScalars.count) }
+
     static func tokenSessionRequest(method: Method, nonce: Nonce, idToken: String) throws -> URLRequest {
-        guard method != .email, matches(nonce.id, .id), matches(nonce.value, .nonce), matches(idToken, .jwt) else {
+        guard method.usesProviderToken, matches(nonce.id, .id), matches(nonce.value, .nonce), matches(idToken, .jwt) else {
             throw Failure.invalidInput
         }
         return try post(sessionsPath, ["version": signinVersion, "method": method.rawValue, "nonce_id": nonce.id,
@@ -78,13 +112,13 @@ enum AccountSignIn {
                                        "challenge_id": challenge.id, "code": digits])
     }
 
-    private static func post(_ path: String, _ body: [String: String]) throws -> URLRequest {
+    private static func post(_ path: String, _ body: [String: String], limit: Int = 4096) throws -> URLRequest {
         var request = URLRequest(url: DemoBetaConfiguration.endpoint.appending(path: path))
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         let bytes = try JSONSerialization.data(withJSONObject: body, options: [.sortedKeys])
-        guard bytes.count <= 4096 else { throw Failure.invalidInput }
+        guard bytes.count <= limit else { throw Failure.invalidInput }
         request.httpBody = bytes
         return request
     }
@@ -103,7 +137,7 @@ enum AccountSignIn {
             guard let method = Method(rawValue: name) else { throw Failure.invalidResponse }
             return method
         }
-        // The fixed order apple, google, email, each at most once.
+        // The fixed order apple, google, email, password, each at most once.
         guard methods == Method.allCases.filter(methods.contains) else { throw Failure.invalidResponse }
         return methods
     }
@@ -148,6 +182,11 @@ enum AccountSignIn {
         }
         switch (status, code) {
         case (400, "INVALID_INPUT"): throw Failure.invalidInput
+        case (400, "ACCOUNT_PASSWORD_REJECTED"):
+            guard let name = object["password_rule"] as? String, let rule = PasswordRule(rawValue: name) else {
+                throw Failure.invalidResponse
+            }
+            throw Failure.passwordRejected(rule)
         case (401, "ACCOUNT_SIGNIN_DENIED"): throw Failure.denied
         case (403, "ACCOUNT_SIGNIN_NOT_OPEN"): throw Failure.notOpen
         case (409, "ACCOUNT_LINK_REQUIRED"):

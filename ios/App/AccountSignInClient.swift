@@ -29,6 +29,10 @@ final class AccountSignInClient: NSObject {
     private let language: @MainActor () -> LioLanguage
     private var apple: AppleAuthorization?
     private var web: ASWebAuthenticationSession?
+    /// Whether the last options answer listed `password` (ACCOUNT-SIGNIN@1.1).
+    private var passwordListed = false
+    /// One password request at a time (sign-in or setup); a second tap while one runs is ignored.
+    private var passwordRunning = false
     /// One Apple / Google attempt at a time: a second tap while one runs is ignored (defence in depth; the screen
     /// also blocks it).
     private var providerRunning = false
@@ -42,7 +46,11 @@ final class AccountSignInClient: NSObject {
         LioFormalSignInActions(methods: { [weak self] in await self?.methods() ?? [] },
                                provider: { [weak self] in await self?.provider($0) ?? .cancelled },
                                email: { [weak self] in await self?.email($0) ?? .cancelled },
-                               code: { [weak self] in await self?.code($0, $1) ?? .cancelled })
+                               code: { [weak self] in await self?.code($0, $1) ?? .cancelled },
+                               password: LioPasswordSignInActions(
+                                   listed: { [weak self] in self?.passwordListed ?? false },
+                                   signIn: { [weak self] in await self?.passwordSignIn($0, $1) ?? .cancelled },
+                                   setPassword: { [weak self] in await self?.passwordSetup($0, $1, $2) ?? .cancelled }))
     }
 
     // MARK: Steps
@@ -50,8 +58,10 @@ final class AccountSignInClient: NSObject {
     private func methods() async -> [LioSignInChannel] {
         guard let (body, http) = try? await read(AccountSignIn.optionsRequest()),
               let listed = try? AccountSignIn.verifyOptions(body, status: http.statusCode, contentType: contentType(http)) else {
+            passwordListed = false
             return []
         }
+        passwordListed = listed.contains(.password)
         return listed.compactMap { method in
             if method == .google && Self.googleClientID.isEmpty { return nil }
             return LioSignInChannel(rawValue: method.rawValue)
@@ -59,7 +69,7 @@ final class AccountSignInClient: NSObject {
     }
 
     private func provider(_ channel: LioSignInChannel) async -> LioFormalOutcome {
-        guard let method = AccountSignIn.Method(rawValue: channel.rawValue), method != .email else { return .cancelled }
+        guard let method = AccountSignIn.Method(rawValue: channel.rawValue), method.usesProviderToken else { return .cancelled }
         guard !providerRunning else { return .cancelled }
         providerRunning = true
         defer { providerRunning = false }
@@ -91,6 +101,40 @@ final class AccountSignInClient: NSObject {
             let session = try AccountSignIn.codeSessionRequest(link: request.link,
                 challenge: .init(id: request.challenge, expiresAt: ""), code: digits)
             return try await finish(session, email: request.email)
+        } catch AccountSignIn.Failure.invalidInput {
+            return .failed(.invalidCode)
+        } catch {
+            return outcome(error, email: request.email, provider: nil)
+        }
+    }
+
+    /// @1.1 email + password. Every refusal of the password itself is one answer (401): wrong email or password,
+    /// no password yet, cooling down.
+    private func passwordSignIn(_ address: String, _ password: String) async -> LioFormalOutcome {
+        guard passwordListed, !passwordRunning else { return .cancelled }
+        guard AccountSignIn.emailShape(address) != nil else { return .failed(.invalidEmail) }
+        passwordRunning = true
+        defer { passwordRunning = false }
+        do {
+            return try await finish(AccountSignIn.passwordSessionRequest(email: address, password: password), email: address)
+        } catch AccountSignIn.Failure.denied, AccountSignIn.Failure.invalidInput {
+            return .failed(.passwordDenied)
+        } catch {
+            return outcome(error, email: address, provider: nil)
+        }
+    }
+
+    /// @1.1 `password-setup`: the code proves the email; the new password is set and a session comes back.
+    private func passwordSetup(_ request: LioFormalCodeRequest, _ digits: String, _ password: String) async -> LioFormalOutcome {
+        guard passwordListed, !request.link, !passwordRunning else { return .cancelled }
+        passwordRunning = true
+        defer { passwordRunning = false }
+        do {
+            let setup = try AccountSignIn.passwordSetupRequest(challenge: .init(id: request.challenge, expiresAt: ""),
+                                                               code: digits, password: password)
+            return try await finish(setup, email: request.email)
+        } catch AccountSignIn.Failure.passwordRejected(let rule) {
+            return .failed(.passwordRejected(LioPasswordRule(rawValue: rule.rawValue) ?? .common))
         } catch AccountSignIn.Failure.invalidInput {
             return .failed(.invalidCode)
         } catch {
