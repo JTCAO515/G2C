@@ -1,4 +1,4 @@
-"""Live formal sign-in accounts over the CJ staff admin socket (#1883 user admin P2)."""
+"""Formal sign-in accounts over the CJ staff admin socket (#1883 user admin P2 read, P3 writes)."""
 from contextlib import contextmanager
 from datetime import UTC, datetime
 import json
@@ -125,6 +125,7 @@ def test_client_parses_the_exact_answer_and_sends_the_protocol_line(cj):
     b'{"outcome":"ok","outcome":"ok","accounts":[]}\n',
     b'{"outcome":"ok","accounts":[]}',
     b'not json\n',
+    b'[' * 200000 + b']' * 200000 + b'\n',  # deeply nested: RecursionError inside json, still "unavailable"
 ])
 def test_client_refuses_any_unexpected_answer(cj, reply):
     cj.reply = lambda request: reply
@@ -296,10 +297,12 @@ def test_overlay_mounts_the_socket_directory_read_only():
     assert 'create_host_path: false' in text and not any('CJ_' in line for line in settings)
 
 
-def test_socket_connect_needs_no_write_to_the_mount(cj):
-    # The workbench connects; it never binds, unlinks or writes anything in the shared directory.
-    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
-        client.connect(str(cj.path))
+def test_client_only_connects_and_never_writes_to_the_mount():
+    # The mount is read-only (overlay test above); connect() to a socket needs no write to it. The client never
+    # binds, unlinks or creates anything there.
+    source = (Path(__file__).resolve().parents[1] / 'signin_admin.py').read_text()
+    assert '.connect(' in source
+    assert not any(call in source for call in ('.bind(', 'unlink', 'mkdir', 'open(', 'write_text'))
 
 
 def test_real_cj_socket_server_and_this_client_speak_the_same_protocol():
@@ -329,3 +332,209 @@ def test_real_cj_socket_server_and_this_client_speak_the_same_protocol():
                 client.lookup('admin', 'not an address')
     finally:
         shutil.rmtree(root)
+
+
+# P3: end sessions, suspend, resume (CJ migration 0067).
+REASON = '测试者报告手机丢失'
+
+
+def writes_answer(outcome='ok'):
+    return lambda request: ({'outcome': outcome} if request['op'] in ('revoke_sessions', 'suspend', 'resume')
+                            else {'outcome': 'ok', 'accounts': [BOUND, SUSPENDED]})
+
+
+def act(browser, csrf, action='suspend', account='a1b2c3d4e5f6', confirm=None, reason=REASON, origin=ORIGIN):
+    return browser.post('/admin/beta-users/account', headers={'Origin': origin}, data={
+        'csrf': csrf, 'action': action, 'account': account, 'confirm': account if confirm is None else confirm,
+        'reason': reason})
+
+
+def changes(auth):
+    kinds = (AuditAction.SIGNIN_SESSIONS_REVOKED, AuditAction.SIGNIN_ACCOUNT_SUSPENDED, AuditAction.SIGNIN_ACCOUNT_RESUMED)
+    return [(event.action, event.result, event.signin_account, event.signin_reason)
+            for event in auth.store.audit_events() if event.action in kinds]
+
+
+def test_client_sends_each_write_and_reads_applied_or_conflict(cj):
+    client = SigninAdminClient(cj.path)
+    for op in ('revoke_sessions', 'suspend', 'resume'):
+        cj.reply = lambda request: {'outcome': 'ok'}
+        assert client.change('admin', op, 'a1b2c3d4e5f6') is True
+        assert cj.requests[-1] == {'op': op, 'staff': 'admin', 'account': 'a1b2c3d4e5f6', 'version': 'SIGNIN-ADMIN.1'}
+        cj.reply = lambda request: {'outcome': 'conflict'}
+        assert client.change('admin', op, 'a1b2c3d4e5f6') is False
+    for reply in ({'outcome': 'unavailable'}, {'outcome': 'invalid'}, {'outcome': 'ok', 'account': None},
+                  {'outcome': 'conflict', 'detail': 'x'}, {'outcome': 'ok', 'accounts': []}):
+        cj.reply = lambda request, reply=reply: reply
+        with pytest.raises(SigninAdminUnavailable):
+            client.change('admin', 'suspend', 'a1b2c3d4e5f6')
+    cj.reply = lambda request: {'outcome': 'conflict'}  # a read never accepts "conflict"
+    with pytest.raises(SigninAdminUnavailable):
+        client.accounts('admin')
+    sent = len(cj.requests)
+    for op, account in (('delete', 'a1b2c3d4e5f6'), ('suspend', 'A1B2C3D4E5F6'), ('suspend', 'short')):
+        with pytest.raises(ValueError):
+            client.change('admin', op, account)
+    assert len(cj.requests) == sent
+
+
+def test_account_action_applies_and_both_sides_audit_with_the_reason(cj, auth):
+    cj.reply = writes_answer()
+    app = create_app(auth, signin_admin=SigninAdminClient(cj.path))
+    with TestClient(app, base_url=ORIGIN, follow_redirects=False) as browser:
+        csrf = authenticate(browser, auth)
+        page = browser.get('/admin/beta-users').text
+        assert 'action="/admin/beta-users/account"' in page and '再输一次账号 ID' in page
+        assert '不会停用已经绑定的账号' in page
+        for action, text in (('revoke_sessions', '已结束这个账号的全部会话'), ('suspend', '已停用这个账号'),
+                             ('resume', '已恢复这个账号')):
+            response = act(browser, csrf, action, reason=f'  {REASON}\n第二行  ')
+            assert response.status_code == 200 and text in response.text, action
+    ops = [request['op'] for request in cj.requests if request['op'] != 'accounts']
+    assert ops == ['revoke_sessions', 'suspend', 'resume']
+    reason = f'{REASON} 第二行'  # folded to one line
+    assert changes(auth) == [
+        (AuditAction.SIGNIN_SESSIONS_REVOKED, AuditResult.SUCCESS, 'a1b2c3d4e5f6', reason),
+        (AuditAction.SIGNIN_ACCOUNT_SUSPENDED, AuditResult.SUCCESS, 'a1b2c3d4e5f6', reason),
+        (AuditAction.SIGNIN_ACCOUNT_RESUMED, AuditResult.SUCCESS, 'a1b2c3d4e5f6', reason)]
+    assert all(event.actor == 'admin' for event in auth.store.audit_events() if event.signin_account)
+
+
+def test_account_action_refusals_reach_cj_only_when_the_form_is_complete(cj, auth):
+    clock = [0.0]
+    cj.reply = writes_answer()
+    app = create_app(auth, signin_admin=SigninAdminClient(cj.path),
+                     signin_admin_rate=StaffRateLimit(2, 60.0, lambda: clock[0]))
+    with TestClient(app, base_url=ORIGIN, follow_redirects=False) as browser:
+        operator = authenticate(browser, auth, 'operator')
+        assert act(browser, operator).status_code == 403
+        csrf = authenticate(browser, auth)
+        assert act(browser, 'invalid').status_code == 403
+        assert act(browser, csrf, origin=BETA_ORIGIN).status_code == 403
+        for action, account in (('delete', 'a1b2c3d4e5f6'), ('suspend', 'A1B2C3D4E5F6'), ('suspend', '')):
+            assert act(browser, csrf, action, account).status_code == 400  # malformed form: no audit row possible
+        assert cj.requests == []
+        mismatch = act(browser, csrf, confirm='a1b2c3d4e5f7')
+        assert mismatch.status_code == 400 and '两次输入的账号 ID 不一致' in mismatch.text
+        for reason in ('', '   ', 'x' * 201, 'a\x07b'):
+            refused = act(browser, csrf, reason=reason)
+            assert refused.status_code == 400 and '请填写原因' in refused.text
+        assert all(request['op'] == 'accounts' for request in cj.requests)  # no write reached CJ
+        cj.reply = writes_answer('conflict')
+        conflict = act(browser, csrf, 'resume')
+        assert conflict.status_code == 409 and '没有改动' in conflict.text
+        assert act(browser, csrf).status_code == 409  # second write this minute (still a conflict)
+        limited = act(browser, csrf)
+        assert limited.status_code == 429 and '操作太频繁' in limited.text
+        clock[0] = 61.0
+        cj.reply = lambda request: {'outcome': 'unavailable'}
+        down = act(browser, csrf)
+        assert down.status_code == 503 and '以刷新后的列表为准' in down.text
+    events = changes(auth)
+    assert [event[1] for event in events] == [AuditResult.DENIED] * 9
+    assert events[0] == (AuditAction.SIGNIN_ACCOUNT_SUSPENDED, AuditResult.DENIED, 'a1b2c3d4e5f6', REASON)
+    assert [event[3] for event in events[1:5]] == [None] * 4  # an invalid reason is not kept
+    assert events[5][0] is AuditAction.SIGNIN_ACCOUNT_RESUMED
+    assert sum(request['op'] == 'suspend' for request in cj.requests) == 2  # second suspend, then the outage
+
+
+def test_account_action_page_is_not_served_when_the_workbench_audit_fails(cj, auth, monkeypatch):
+    cj.reply = writes_answer()
+    app = create_app(auth, signin_admin=SigninAdminClient(cj.path))
+    with TestClient(app, base_url=ORIGIN, raise_server_exceptions=False) as browser:
+        csrf = authenticate(browser, auth)
+
+        def refuse(event):
+            raise RuntimeError('audit refused')
+        monkeypatch.setattr(auth.store, 'append_audit', refuse)
+        response = act(browser, csrf)
+        assert response.status_code == 500 and '已停用' not in response.text
+    # The CJ side applied and audited it in its own transaction: documented residual (README, PR).
+    assert [request['op'] for request in cj.requests] == ['suspend']
+
+
+def test_account_action_route_is_absent_without_the_live_channel_and_the_fragment_has_no_form(cj, auth):
+    with TestClient(create_app(auth), base_url=ORIGIN) as browser:
+        csrf = authenticate(browser, auth)
+        assert act(browser, csrf).status_code == 404
+    app = create_app(auth, signin_admin=SigninAdminClient(cj.path), beta_frontend_origin=BETA_ORIGIN)
+    with TestClient(app, base_url=ORIGIN) as browser:
+        authenticate(browser, auth)
+        fragment = browser.get('/admin/beta-users/fragment', headers={'Origin': BETA_ORIGIN}).text
+        assert '/admin/beta-users/account' not in fragment and '账号操作</h2>' not in fragment
+
+
+def test_audit_page_shows_the_account_and_the_reason(cj, auth):
+    cj.reply = writes_answer()
+    app = create_app(auth, signin_admin=SigninAdminClient(cj.path))
+    with TestClient(app, base_url=ORIGIN) as browser:
+        csrf = authenticate(browser, auth)
+        act(browser, csrf)
+        audit = browser.get('/admin/audit').text
+    assert '停用正式账号' in audit and 'a1b2c3d4e5f6' in audit and REASON in audit
+
+
+def test_real_cj_socket_server_answers_this_clients_writes():
+    from cj_auth.signin_admin import Conflict
+    from deploy.hk import signin_admin as cj_socket
+
+    class Admin:
+        def __init__(self):
+            self.done = []
+
+        def _write(self, op, staff, account):
+            if account == 'c' * 12:
+                raise Conflict('state')
+            self.done.append((op, staff, account))
+            return True
+
+        def revoke_sessions(self, staff, account):
+            return self._write('revoke_sessions', staff, account)
+
+        def suspend(self, staff, account):
+            return self._write('suspend', staff, account)
+
+        def resume(self, staff, account):
+            return self._write('resume', staff, account)
+
+    root = Path(tempfile.mkdtemp(prefix='wsw', dir='/tmp'))
+    admin = Admin()
+    try:
+        root.chmod(0o750)
+        path = root / 'admin.sock'
+        with cj_socket.admin_socket(path=path, admin=admin):
+            client = SigninAdminClient(path)
+            for op in ('revoke_sessions', 'suspend', 'resume'):
+                assert client.change('admin', op, 'a1b2c3d4e5f6') is True
+                assert client.change('admin', op, 'c' * 12) is False
+    finally:
+        shutil.rmtree(root)
+    assert [op for op, _, _ in admin.done] == ['revoke_sessions', 'suspend', 'resume']
+
+
+@pytest.mark.parametrize('kind', ('lookup', 'account'))
+def test_session_ending_while_cj_answers_still_audits_but_shows_nothing(cj, auth, kind):
+    # #2573 review P3-1: the CJ side has already acted; the workbench records it under the checked administrator.
+    app = create_app(auth, signin_admin=SigninAdminClient(cj.path))
+    with TestClient(app, base_url=ORIGIN, follow_redirects=False) as browser:
+        csrf = authenticate(browser, auth)
+        token = browser.cookies.get(SESSION_COOKIE)
+
+        def reply(request):
+            if request['op'] == 'accounts':
+                return {'outcome': 'ok', 'accounts': [BOUND]}
+            auth.logout(token, csrf)  # the session ends while CJ is answering
+            return {'outcome': 'ok', 'account': 'a1b2c3d4e5f6'} if kind == 'lookup' else {'outcome': 'ok'}
+        cj.reply = reply
+        response = lookup(browser, csrf) if kind == 'lookup' else act(browser, csrf)
+        assert response.status_code in (401, 403) and 'a1b2c3d4e5f6' not in response.text
+    if kind == 'lookup':
+        assert [(event.actor, event.result, event.signin_account) for event in lookups(auth)] == [
+            ('admin', AuditResult.SUCCESS, 'a1b2c3d4e5f6')]
+    else:
+        assert changes(auth) == [(AuditAction.SIGNIN_ACCOUNT_SUSPENDED, AuditResult.SUCCESS, 'a1b2c3d4e5f6', REASON)]
+
+
+def test_writes_wait_longer_than_reads():
+    from jt.workbench import signin_admin as client_module
+    assert client_module.WRITE_TIMEOUT >= 30 > client_module.TIMEOUT

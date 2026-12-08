@@ -285,7 +285,7 @@ def clear_autosave_audit(db):
             try:  # same rule as 0061 below: prove 0063 down refuses before clearing (#1883)
                 with db.transaction():migrate.down(db,migrate.load(),62)
             except psycopg.errors.RaiseException as exc:
-                assert any(f'{name} down refused' in str(exc) for name in ('formal_signin','signin_password','signin_admin'))
+                assert any(f'{name} down refused' in str(exc) for name in ('formal_signin','signin_password','signin_admin','signin_admin_actions'))
             else:raise AssertionError('0063/0065 down dropped formal sign-in records or pool accounts')
             assert migrate.applied(db)[-1]>=63
             for table in signin:

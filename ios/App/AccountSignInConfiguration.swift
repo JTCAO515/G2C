@@ -1,5 +1,13 @@
 import CryptoKit
 import Foundation
+import CJStrictJSON
+
+/// Every ACCOUNT-SIGNIN answer is one JSON object; duplicate keys (which Foundation silently collapses) fail it.
+private enum AccountSignInJSONPolicy: StrictJSONPolicy {
+    static let failure = AccountSignIn.Failure.invalidResponse
+    static let requiresObjectRoot = true
+    static let maximumDepth = 4
+}
 
 /// Formal sign-in, App side of ACCOUNT-SIGNIN@1 and its additive @1.1 (email + password, ADR-0013) (ADR-0011, #1883). Requests and strict answer checks only; the
 /// network calls live in AccountSignInClient (App target). The endpoint is the one Beta origin; no answer ever
@@ -171,8 +179,12 @@ enum AccountSignIn {
     /// Checks the media type and size, then either returns the success object or throws the mapped refusal.
     private static func answer(_ bytes: Data, status: Int, contentType: String?, expected: Int) throws -> [String: Any] {
         guard (1...maximumAnswer).contains(bytes.count),
-              contentType?.split(separator: ";").first?.trimmingCharacters(in: .whitespaces).lowercased() == "application/json",
-              let object = try? JSONSerialization.jsonObject(with: bytes) as? [String: Any] else {
+              contentType?.split(separator: ";").first?.trimmingCharacters(in: .whitespaces).lowercased() == "application/json"
+        else { throw Failure.invalidResponse }
+        // Grammar and duplicate keys first (options, nonce, challenge, session and every refusal), then Foundation.
+        var strict = StrictJSONReader<AccountSignInJSONPolicy>(bytes: Array(bytes))
+        do { try strict.check() } catch { throw Failure.invalidResponse }  // the reader can pass Foundation's error through
+        guard let object = try? JSONSerialization.jsonObject(with: bytes) as? [String: Any] else {
             throw Failure.invalidResponse
         }
         if status == expected { return object }

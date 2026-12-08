@@ -75,9 +75,12 @@ def test_intake_download_is_audited_and_does_not_admit_users(workspace):
                             data={'csrf': token, 'emails': text}).status_code == 403
         assert browser.post(url, headers={'Origin': ORIGIN},
                             data={'csrf': 'invalid', 'emails': text}).status_code == 403
+        views = sum(event.action is AuditAction.VIEW for event in auth.store.audit_events())
         bad = browser.post(url, headers={'Origin': ORIGIN},
                            data={'csrf': token, 'emails': f'a,{EMAIL}'})
         assert bad.status_code == 400 and EMAIL not in bad.text
+        # The refusal shows the list again, so it is also a view (#1883 P2 review P3-1).
+        assert sum(event.action is AuditAction.VIEW for event in auth.store.audit_events()) == views + 1
         result = browser.post(url, headers={'Origin': ORIGIN}, data={'csrf': token, 'emails': text})
         assert result.status_code == 200 and result.headers['cache-control'] == 'no-store'
         assert result.json() == {'version': BATCH_VERSION, 'emails': [EMAIL]}

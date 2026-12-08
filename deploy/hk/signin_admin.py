@@ -9,8 +9,10 @@ One worker at a time: admin.lock in the directory is held (flock) while the sock
 One JSON line in, one JSON line out, one call at a time:
   {"version":"SIGNIN-ADMIN.1","op":"accounts","staff":"<workbench username>"}
   {"version":"SIGNIN-ADMIN.1","op":"lookup","staff":"<workbench username>","email":"<address>"}
-Answers: {"outcome":"ok","accounts":[...]} | {"outcome":"ok","account":"<12>"|null} | {"outcome":"invalid"} |
-{"outcome":"unavailable"}. Nothing is logged: neither the address nor any answer.
+  {"version":"SIGNIN-ADMIN.1","op":"revoke_sessions"|"suspend"|"resume","staff":"<workbench username>","account":"<12>"}
+Answers: {"outcome":"ok","accounts":[...]} | {"outcome":"ok","account":"<12>"|null} | {"outcome":"ok"} (a write
+applied) | {"outcome":"conflict"} (a write found no bound formal account in that state; nothing written) |
+{"outcome":"invalid"} | {"outcome":"unavailable"}. Nothing is logged: neither the address nor any answer.
 
 The database connection is the cj_signin_admin role (migration 0066) from CJ_SIGNIN_ADMIN_URI. Its credential is
 never generated or printed here: opening it is C9's host step with JT present (s-signin-hk.py hba-add, open, then
@@ -27,12 +29,15 @@ import threading
 
 from cj_strict_json import reject_duplicates
 
+WRITES = ('revoke_sessions', 'suspend', 'resume')  # migration 0067, user admin P3
+
 ENABLED_ENV = 'CJ_SIGNIN_ADMIN_ENABLED'
 DATABASE_ENV = 'CJ_SIGNIN_ADMIN_URI'
 VERSION = 'SIGNIN-ADMIN.1'
 SOCKET = Path('/run/g2c-signin-admin/admin.sock')
 MAX_REQUEST = 1024
-OPS = {'accounts': {'version', 'op', 'staff'}, 'lookup': {'version', 'op', 'staff', 'email'}}
+OPS = {'accounts': {'version', 'op', 'staff'}, 'lookup': {'version', 'op', 'staff', 'email'},
+       **{op: {'version', 'op', 'staff', 'account'} for op in WRITES}}
 
 
 def enabled(environ=os.environ):
@@ -60,7 +65,7 @@ def load_admin(environ=os.environ, *, connect=None):
 
 def answer(admin, raw):
     """One request line (bytes, newline included) -> the answer dict. Never raises."""
-    from cj_auth.signin_admin import Unavailable
+    from cj_auth.signin_admin import Conflict, Unavailable
     try:
         if not raw.endswith(b'\n') or len(raw) > MAX_REQUEST:
             raise ValueError('request too long')
@@ -71,9 +76,14 @@ def answer(admin, raw):
             raise ValueError('admin request shape')
         if request['op'] == 'accounts':
             return dict(outcome='ok', accounts=admin.accounts(request['staff']))
+        if request['op'] in WRITES:
+            getattr(admin, request['op'])(request['staff'], request['account'])
+            return dict(outcome='ok')
         return dict(outcome='ok', account=admin.lookup(request['staff'], request['email']))
     except (ValueError, UnicodeError):
         return dict(outcome='invalid')
+    except Conflict:
+        return dict(outcome='conflict')
     except Unavailable:
         return dict(outcome='unavailable')
     except Exception:  # anything else still answers one fixed line and leaks nothing

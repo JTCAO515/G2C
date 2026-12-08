@@ -1,6 +1,7 @@
-# #1883 user admin P2: the workbench reads formal sign-in accounts live over the CJ staff admin socket.
+# #1883 user admin P2/P3: the workbench reads formal sign-in accounts live over the CJ staff admin socket, and ends
+# sessions, suspends or resumes one (CJ migration 0067).
 # Opted in by the host directory /srv/g2c-beta/signin-admin-socket (install.sh); the CJ worker serves admin.sock there
-# (deploy/hk/compose.signin-admin.yaml, CJ_SIGNIN_ADMIN_ENABLED=1). The directory is owned by the CJ worker user,
+# (the worker's mount in deploy/hk/compose.local-pg.yaml, CJ_SIGNIN_ADMIN_ENABLED=1). The directory is owned by the CJ worker user,
 # group 10031 (this container's user), mode 2750; mounted read-only here. No CJ credential reaches this container.
 services:
   app:

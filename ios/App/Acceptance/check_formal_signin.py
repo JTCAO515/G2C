@@ -64,11 +64,13 @@ GOOGLE_CLIENT = '000000000000-l1fixture.apps.googleusercontent.com'  # synthetic
 GOOGLE_REDIRECT = 'com.googleusercontent.apps.000000000000-l1fixture:/oauth2redirect'
 APPLE_ISSUER, GOOGLE_ISSUER = 'https://appleid.apple.com', 'https://accounts.google.com'
 # Pool accounts (subjects match cj_auth.formal_signin.SUBJECT). Six: three for the UI, three for L0.
-POOL = tuple(f'm4-synthetic-demo-c1{n:010d}' for n in range(1, 7))
+# L0 opens four accounts, the UI run one each for Apple and Google and (--signin-a) one for the password register.
+POOL = tuple(f'm4-synthetic-demo-c1{n:010d}' for n in range(1, 8))
 # The identities the local providers vouch for in the UI run (distinct emails: three distinct accounts).
 UI_APPLE = dict(sub='l1-apple-ui-0001', email='l1-apple-ui@example.invalid')
 UI_GOOGLE = dict(sub='l1-google-ui-0001', email='l1-google-ui@gmail.com')
 UI_EMAIL = 'l1-email-ui@example.invalid'
+UI_PASSWORD_EMAIL = 'l1-password-ui@example.invalid'
 PG_PORT = 55893  # not 55649/55651 (hk_demo_local_check) nor 55890 (formal_signin group)
 PRODUCT_SOURCES = ('ios/App/AccountSignInClient.swift', 'ios/App/AccountSignInConfiguration.swift',
                    'ios/App/DemoInviteClient.swift', 'ios/App/DevelopmentTripHost.swift', 'ios/App/CJProbeApp.swift',
@@ -197,21 +199,21 @@ def backend(work, providers, mail, report):
         recovery = Ed25519PrivateKey.generate()
         env = dict(CJ_DEPLOY_TARGET='hk-beta', CJ_M4_SYNTHETIC_ONLY='1', CJ_BETA_DB_TARGET='hk-local',
                    CJ_TRIAL_VALID_UNTIL=DEMO_DEADLINE.astimezone(timezone.utc).isoformat(),
-                   CJ_BETA_DEMO_SUBJECTS_JSON=json.dumps(list(POOL)), CJ_FORMAL_SIGNIN_METHODS='apple,google,email',
+                   CJ_BETA_DEMO_SUBJECTS_JSON=json.dumps(list(POOL)), CJ_FORMAL_SIGNIN_METHODS='apple,google,email,password',
                    CJ_BETA_RECOVERY_PRIVATE_B64=base64.b64encode(recovery.private_bytes(
                        Encoding.Raw, PrivateFormat.Raw, NoEncryption())).decode(),
                    CJ_BETA_RECOVERY_PUBLIC_B64=base64.b64encode(recovery.public_key().public_bytes(
                        Encoding.Raw, PublicFormat.Raw)).decode())
         # The worker comes from the real loader on a PLAIN LOCAL environment (no CJ_DEPLOY_TARGET): the test JWKS is
         # only accepted there. Only the mailer is injected so the code stays in this process.
-        worker_env = dict(CJ_FORMAL_SIGNIN_METHODS='apple,google,email', CJ_FORMAL_SIGNIN_ADMISSION='open',
+        worker_env = dict(CJ_FORMAL_SIGNIN_METHODS='apple,google,email,password', CJ_FORMAL_SIGNIN_ADMISSION='open',
                           CJ_FORMAL_SIGNIN_TEST_JWKS_JSON=providers.jwks(),
                           CJ_FORMAL_SIGNIN_APPLE_AUDIENCE=APPLE_AUDIENCE, CJ_FORMAL_SIGNIN_GOOGLE_AUDIENCE=GOOGLE_CLIENT,
                           CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64=base64.b64encode(secrets.token_bytes(32)).decode(),
                           CJ_FORMAL_SIGNIN_CODE_KEY_B64=base64.b64encode(secrets.token_bytes(32)).decode())
         worker = formal_signin.load_worker(worker_env, connect=lambda: psycopg.connect(
             **dict(conninfo, user='cj_signin_worker'), autocommit=False), mailer=mail)
-        assert worker is not None and worker.c.methods == ('apple', 'google', 'email') and worker.c.admission == 'open'
+        assert worker is not None and worker.c.methods == ('apple', 'google', 'email', 'password') and worker.c.admission == 'open'
 
         @contextmanager
         def operator():
@@ -460,6 +462,65 @@ def l0(base, providers, mail, conninfo):
     cases.append(dict(case='email: control, the same fresh challenge and code then sign in with the email method',
                       status=200, code=None, expected=[200, None], ok=True))
 
+    # Password (ACCOUNT-SIGNIN@1.1, design A): register = email code + new password; refusals by rule spend nothing;
+    # wrong password and unknown email answer the same 401; a reset (same request) replaces the password.
+    def password_challenge(address):
+        sent = len(mail.sent)
+        answer = post('/v2/account-email-challenges', dict(version='ACCOUNT-email-challenge.1', email=address,
+                                                           language='en'))
+        assert answer.status_code == 202, answer.text
+        code = mail.latest(address, sent)
+        assert code is not None
+        return answer.json(), code
+
+    def setup(ch, code, password):
+        return post('/v2/account-sessions', dict(version='ACCOUNT-signin.1', method='password-setup',
+                                                 challenge_id=ch['challenge_id'], code=code, password=password))
+
+    def password_sign_in(address, password):
+        return post('/v2/account-sessions', dict(version='ACCOUNT-signin.1', method='password', email=address,
+                                                 password=password))
+
+    def rejected(name, response, rule):
+        body = expect(name, response, 400, 'ACCOUNT_PASSWORD_REJECTED')
+        assert body.get('password_rule') == rule, (name, response.text)
+
+    owner = 'l0-password@example.invalid'
+    ch, code = password_challenge(owner)
+    rejected('password: register with a 7-character password', setup(ch, code, 'short12'), 'length')
+    rejected('password: register with a common password', setup(ch, code, 'password123'), 'common')
+    rejected('password: register with the email as password', setup(ch, code, owner), 'email')
+    expect('password: register with a wrong code', setup(ch, '000000' if code != '000000' else '111111',
+                                                         'lantern-river-1'), *denied)
+    registered = setup(ch, code, 'lantern-river-1')  # the refusals by rule spent nothing: the same code still works
+    assert registered.status_code == 200 and registered.json()['version'] == 'ACCOUNT-session.1', registered.text
+    password_subject = registered.json()['subject']
+    cases.append(dict(case='password: register with the same code after the refusals', status=200, code=None,
+                      expected=[200, None], ok=True))
+    expect('password: the spent code cannot set a password again', setup(ch, code, 'another-river-2'), *denied)
+    signed = password_sign_in(owner, 'lantern-river-1')
+    assert signed.status_code == 200 and signed.json()['subject'] == password_subject, signed.text
+    cases.append(dict(case='password: sign in with the new password', status=200, code=None, expected=[200, None],
+                      ok=True))
+    wrong = password_sign_in(owner, 'lantern-river-2')
+    unknown_email = password_sign_in('l0-nobody@example.invalid', 'lantern-river-1')
+    expect('password: wrong password', wrong, *denied)
+    expect('password: unknown email', unknown_email, *denied)
+    strip = lambda r: {k: v for k, v in r.json().items() if k != 'request_id'}
+    assert strip(wrong) == strip(unknown_email), (wrong.text, unknown_email.text)
+    cases.append(dict(case='password: wrong password and unknown email answer the same body', status=401,
+                      code='ACCOUNT_SIGNIN_DENIED', expected=[401, 'same body'], ok=True))
+    ch, code = password_challenge(owner)  # reset: the same request on a new challenge
+    reset = setup(ch, code, 'harbour-lights-3')
+    assert reset.status_code == 200 and reset.json()['subject'] == password_subject, reset.text
+    cases.append(dict(case='password: reset keeps the account', status=200, code=None, expected=[200, None], ok=True))
+    expect('password: the old password after the reset', password_sign_in(owner, 'lantern-river-1'), *denied)
+    after = password_sign_in(owner, 'harbour-lights-3')
+    assert after.status_code == 200 and after.json()['subject'] == password_subject, after.text
+    cases.append(dict(case='password: the new password after the reset', status=200, code=None, expected=[200, None],
+                      ok=True))
+    assert password_subject != email_subject
+
     # Cross-account isolation.
     def sign_in(provider, sub, email):
         n = nonce(provider)
@@ -520,7 +581,7 @@ def l0(base, providers, mail, conninfo):
 
 
 # App generation -------------------------------------------------------------------------------------------------
-def generate(output, endpoint, report):
+def generate(output, endpoint, report, signin_a=False):
     import importlib.util
     spec = importlib.util.spec_from_file_location('trip_builder', ROOT / 'scripts/check_ios_trip_confirm.py')
     module = importlib.util.module_from_spec(spec)
@@ -529,7 +590,8 @@ def generate(output, endpoint, report):
     builder.directory = output
     builder.write_project(0)
     tests = (HERE / 'FormalSignInUITests.swift').read_text().replace('__SIGNIN_ENDPOINT__', endpoint)
-    tests = tests.replace('__UI_EMAIL__', UI_EMAIL)
+    tests = tests.replace('__UI_EMAIL__', UI_EMAIL).replace('__UI_PASSWORD_EMAIL__', UI_PASSWORD_EMAIL)
+    tests = tests.replace('__SIGNIN_A__', 'true' if signin_a else 'false')
     (output / 'G2CControl.swift').write_text(tests)
     project = output / 'G2CAcceptance.xcodeproj'
     pbx = project / 'project.pbxproj'
@@ -622,6 +684,8 @@ extension DevelopmentAccountRoot {
     values = plistlib.loads((ROOT / 'ios/App/Info.plist').read_bytes())
     values.update(G2CDemoBeta=True, G2CB691LocalFixture=True, G2CNewSignInScreenEnabled='YES',
                   G2CFormalSignInEnabled='YES', G2CGoogleIOSClientID=GOOGLE_CLIENT)
+    if signin_a:
+        values.update(G2CSignInAEnabled='YES')  # design A, #2546: password group instead of the email button
     info.write_bytes(plistlib.dumps(values))
     text = text.replace(json.dumps(str(ROOT / 'ios/App/Info.plist')), json.dumps(str(info)))
     entitlements = output / 'FormalSignIn.entitlements'
@@ -633,7 +697,7 @@ extension DevelopmentAccountRoot {
     return project
 
 
-def ui(output, build, project, simulator, report):
+def ui(output, build, project, simulator, report, signin_a=False):
     destination = 'platform=iOS Simulator,id=' + simulator if simulator else 'generic/platform=iOS Simulator'
     action = 'test' if simulator else 'build-for-testing'
     cmd = ['xcodebuild', '-project', str(project), '-scheme', 'G2CControl', '-destination', destination,
@@ -653,14 +717,21 @@ def ui(output, build, project, simulator, report):
     (output / 'summary.json').write_bytes(summary)
     value = json.loads(summary)
     report['xcresult'] = {k: value.get(k) for k in ('result', 'totalTestCount', 'passedTests', 'failedTests', 'skippedTests')}
-    subjects = dict(re.findall(r'FORMAL_L1_SUBJECT (apple|google|email) (m4-synthetic-demo-[a-z0-9]{12})',
-                               (output / 'xcodebuild.log').read_text()))
+    found = re.findall(r'FORMAL_L1_SUBJECT (apple|google|email|password[a-z-]*) (m4-synthetic-demo-[a-z0-9]{12})',
+                       (output / 'xcodebuild.log').read_text())
+    subjects = dict(found)
     report['ui_subjects'] = subjects
     assert value['passedTests'] == 3 and value['failedTests'] == 0, report['xcresult']
-    assert set(subjects) == {'apple', 'google', 'email'} and len(set(subjects.values())) == 3, subjects
+    if signin_a:  # register, password, reset and sign-in after the reset are one account
+        passwords = {k: v for k, v in subjects.items() if k.startswith('password')}
+        assert set(passwords) == {'password-register', 'password', 'password-reset', 'password-after-reset'}, subjects
+        assert len(set(passwords.values())) == 1, subjects
+        assert len({subjects['apple'], subjects['google'], subjects['password']}) == 3, subjects
+    else:
+        assert set(subjects) == {'apple', 'google', 'email'} and len(set(subjects.values())) == 3, subjects
 
 
-def server_side_ui_checks(conninfo, report):
+def server_side_ui_checks(conninfo, report, signin_a=False):
     """The UI accounts as the worker recorded them: three pool accounts, one identity method each."""
     import psycopg
     with psycopg.connect(**conninfo) as db:
@@ -670,12 +741,19 @@ def server_side_ui_checks(conninfo, report):
     subjects = report.get('ui_subjects', {})
     assert scopes.get(subjects['apple']) == ['apple', 'email'], scopes  # Apple + its verified email
     assert scopes.get(subjects['google']) == ['email', 'google'], scopes  # Google + its verified gmail address
-    assert scopes.get(subjects['email']) == ['email'], scopes
+    if signin_a:  # the password account is an email identity with a password row
+        assert scopes.get(subjects['password']) == ['email'], scopes
+        with psycopg.connect(**conninfo) as db:
+            assert db.execute('SELECT count(*) FROM cj_signin_password WHERE scope LIKE %s',
+                              ('%:' + subjects['password'],)).fetchone()[0] == 1
+    else:
+        assert scopes.get(subjects['email']) == ['email'], scopes
     routes = [(r['method'], r['path'], r['status']) for r in report['requests']]
     for path in ('/v2/account-signin-options', '/v2/account-signin-nonces', '/v2/account-email-challenges',
                  '/v2/account-sessions', '/__fixture/google/auth', '/__fixture/google/token', '/__fixture/apple-token'):
         assert any(p == path for _, p, _ in routes), path
-    report['server_side_ui'] = 'three bound pool accounts: apple+email, google+email, email'
+    report['server_side_ui'] = 'three bound pool accounts: apple+email, google+email, ' + (
+        'email with a password' if signin_a else 'email')
 
 
 def main():
@@ -686,6 +764,8 @@ def main():
     target.add_argument('--owned-simulator', help='UDID of a simulator the caller created and will delete')
     target.add_argument('--build-only', action='store_true', help='L0 plus compiling the generated App')
     target.add_argument('--l0-only', action='store_true', help='server-side negatives only, no Xcode')
+    parser.add_argument('--signin-a', action='store_true',
+                        help='design A (#2546): Apple, Google and password register / sign-in / reset in the UI')
     args = parser.parse_args()
     # A kill from the caller unwinds like Ctrl-C, so the private PG, the API and the work directory are cleaned up.
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
@@ -720,12 +800,13 @@ def main():
             print(f"PASS L0: {report['l0_passed']} cases", flush=True)
             if not args.l0_only:
                 report['requests'].clear()
-                project = generate(output, live.base.replace('localhost', '127.0.0.1'), report)
+                project = generate(output, live.base.replace('localhost', '127.0.0.1'), report, args.signin_a)
                 save()
-                ui(output, args.build_dir.resolve(), project, args.owned_simulator, report)
+                ui(output, args.build_dir.resolve(), project, args.owned_simulator, report, args.signin_a)
                 if args.owned_simulator:
-                    server_side_ui_checks(live.conninfo, report)
-                    print('PASS L1: Apple, Google and email sign-in -> sign-out on the simulator', flush=True)
+                    server_side_ui_checks(live.conninfo, report, args.signin_a)
+                    print('PASS L1: Apple, Google and ' + ('password register / sign-in / reset' if args.signin_a
+                          else 'email') + ' sign-in -> sign-out on the simulator', flush=True)
         report['source_unchanged'] = pin() == before
         assert report['source_unchanged'], 'product sources changed during the run'
         report['result'] = 'passed'
