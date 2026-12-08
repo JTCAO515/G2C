@@ -7,7 +7,7 @@
 | [0001 产品与用户控制边界](0001-product-boundaries.md) | accepted | 当前品牌、受众、双语四 Tab、完整长记忆、Muse、全新数据与开工边界 |
 | [0002 技术候选与替换条件](0002-runtime-candidates.md) | proposed | SwiftUI / Auth / OpenAPI、Python API、单主 Agent / 持久执行 / 内部记忆与旅行工具 |
 | [0003 正式状态、恢复与撤回](0003-state-and-recovery.md) | proposed | 单一业务权威、确认与版本、幂等/未知结果、记忆有效性与撤回 fence |
-| [0004 交付流程收敛与仓库卫生](0004-delivery-flow-and-repo-hygiene.md) | accepted | 交接回仓库、CI 为唯一绿、证据出仓、去本机路径、删除同仓 hash pin、流程精简；P2 北京 / 邮箱 OTP / iOS 17（可见性修订见该 ADR） |
+| [0004 交付流程收敛与仓库卫生](0004-delivery-flow-and-repo-hygiene.md) | accepted | 交接回仓库、CI 为唯一绿、证据出仓、去本机路径、删除同仓 hash pin、流程精简；P2 北京 / 邮箱 OTP / iOS 17（可见性修订见该 ADR；主登录 2026-12-08 改为邮箱 + 密码，见 ADR-0013） |
 | [0005 主动式履约（V2）](0005-proactive-fulfillment.md) | 决策 accepted（第 5 条 2026-11-25 修订；第 10、11 条 2026-11-26 修订） | 后台 JT Agent：监听、理解、决策三层，判断模型按评测选定；P0 全员协助；最小披露；具名真人服务事先明示，陪同按次收费、App 外支付 |
 | [0006 V2 会员分档与记忆保留](0006-membership-and-memory-retention.md) | accepted（价格待定） | Free / Plus / Guardian、IAP、会员内人工协助打包（陪同等线下真人服务按次另计，2026-11-26 注记）；系统不主动删除记忆，用户要求删除必须执行 |
 | [0007 以关闭 Issue 为中心的交付流程](0007-issue-closure-workflow.md) | accepted | 证据分级 L0–L3、功能票 L1 关闭、子票与在制上限、Codex 自审与 JT 停点、里程碑授权清单、自动续作；替代 ADR-0004 第 6 条的合并条件 |
@@ -16,5 +16,6 @@
 | [0010 本地助手与场景包](0010-local-assistant-and-scene-packs.md) | accepted（以 JT 批准合并为准） | 一个 Lio、按任务分场景（tasks[]）；旅游、商务两份场景包（知识、工具、流程、风险规则、可承诺结果）与开关；第三方平台与真人服务两种履约分开显示；记忆按用途分开 |
 | [0011 正式登录与账号池](0011-formal-sign-in.md) | accepted（以统筹审定合并为准） | 香港自建：Apple / Google / 邮箱验证码由香港验证、沿用现有会话签发；预开户账号池加身份绑定；撞邮箱验证码确认后才关联；邀请码不变；新行为默认关 |
 | [0012 聊天回答自动保存到行程](0012-chat-autosave-to-trip.md) | accepted（以统筹审定合并为准） | 只写本账号当前对话绑定的 Trip；点按版本带 origin（lio/user，用户动过即永久 user，Lio 不改不删）；每次写入出 24 小时可撤的回执（复用 TRIP-lio-undo.3，只撤当前版本）；审计补提交时间；外部接受仍要确认引用；开关默认关，隐私政策先上线 |
+| [0013 正式登录加入邮箱 + 密码](0013-password-sign-in.md) | accepted（以统筹审定合并为准） | 新方式 `password` 与 `password-setup`（注册、找回、加密码同一请求，验证码证明邮箱）；scrypt 只在 worker、独立密码通道；统一 401 与等时；按账号冷却递增；重设抬高 `demo_session_floor`（签名角色可改该列，第二处跨 scope 例外）；默认关；改 ADR-0004 第 3 条 |
 
 依据是 CJ Planning（官方 `read_thread` 完整分页读取，线程 `01a15d68-fd8d-7473-991e-2d604486ae75`）、JT 本轮补充与 GitHub r3 Issue。较早三 Tab、弱化首批长记忆等建议已被后续明确确认替代。各 ADR 的验证项仅是未来任务，不在本轮试验。
