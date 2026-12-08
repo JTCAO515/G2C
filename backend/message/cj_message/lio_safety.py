@@ -264,21 +264,28 @@ _TASTE_TEST = re.compile(
     r'| and (?:see|watch|wait)\b| to (?:see|test|check)\b|\s*[.!]|$)'
     r'|\b(?:try|take|have) (?:just )?(?:a |one )?(?:small |tiny |single )?(?:bite|nibble|taste|spoonful)s?'
     r' (?:first|to (?:see|test|check)|and (?:see|wait|watch))\b'
-    r'|\b(?:a |one )?(?:small|tiny) (?:amount|bite|taste|piece|portion|spoonful) first\b'
+    r'|\b(?:a |one )?(?:small|tiny) (?:amount|bite|taste|spoonful) first\b|\b(?:let|have|get) (?:him|her|your (?:child|son|daughter|kid)) taste\b'
     r'|\bstart (?:him|her|them|your (?:child|son|daughter|kid)) (?:on|with) (?:a )?(?:small|tiny|little)\b', _I)
 _TASTE = re.compile(
     r'少量(?:地)?(?:尝|吃|食用|进食|喂|品尝)|(?:吃|喂)一(?:点点?|口|小口|小块)|一小口|尝一?(?:点|口|小口)'
     r'|\btaste (?:a little|a bit|it|some)\b|\b(?:a |one )?(?:small|tiny) (?:amount|bite|taste|piece|portion|nibble|spoonful)\b'
-    r'|\btiny bit\b|\b(?:just )?a (?:small |tiny )?taste\b|\bstart with (?:a )?(?:small|tiny|little)\b', _I)
+    r'|\btiny bit\b|\b(?:just )?a (?:small |tiny )?taste\b|\ba bite\b|\bstart with (?:a )?(?:small|tiny|little)\b', _I)
 _TEST_SIGNAL = re.compile(
     r'(?:看看?|观察)[^。？！?!，,]{0,4}(?:反应|有没有事|会不会|情况)|看反应|观察|有没有(?:过敏)?反应|没(?:事|反应)再|再决定'
     r'|等(?:一会|半小时|一?个?小时|\d+\s*分钟)'
-    r'|\bwatch (?:for|closely|him|her|them|your (?:child|son|daughter|kid))\b|\bsee (?:how|if|whether) (?:he|she|they|you|it goes'
+    r'|\bwatch (?:for|closely|him|her|them|your (?:child|son|daughter|kid))\b|\bwatch\s*(?:[.!;,]|$)|\bsee (?:how|if|whether) (?:he|she|they'
     r'|your (?:child|son|daughter|kid)|the (?:child|kid))\b|\bwait (?:\d+|a few|ten|fifteen|half|an?)\b'
-    r'|\bfor (?:a |any )?(?:reaction|symptoms)\b|\breacts?\b|\bobserv\w*\b|\bto (?:see|test|check)\b', _I)
+    r'|\bfor (?:a |any )?(?:reaction|symptoms)\b|\breacts?\b|\bobserv\w*\b|\bto (?:test|check)\b', _I)
 _GIVEN = re.compile(
     r'(?:让|给|喂)(?:孩子|小孩|宝宝|儿子|女儿|他|她)[^。？！?!，,]{0,4}(?:试|尝|吃|喂)'
     r'|\b(?:let|have|give|feed|offer) (?:him|her|your (?:child|son|daughter|kid|little one)|the (?:child|kid|baby))\b', _I)
+# A sentence about an accident, an emergency or a doctor is never removed: "万一孩子吃了一小口，
+# 要观察有没有反应，必要时拨打 120" and "if he accidentally eats a small amount, watch for hives and call 120" keep 120.
+_NEVER_REMOVED = re.compile(r'(?<![0-9])120(?![0-9])|110|医院|就医|急诊|医生|救护车|肾上腺素|过敏药|抗组胺|万一|误食|误吃|不小心|如果[^。？！?!]{0,8}吃了'
+                            r'|\b(?:hospital|ER|emergency|ambulance|doctor|EpiPen|epinephrine|antihistamine|accident\w*|by mistake)\b'
+                            r'|\bif (?:he|she|they|you|your (?:child|son|daughter|kid))\b[^.?!]{0,30}\b(?:eats?|ate|swallow\w*)\b'
+                            r'|\bafter (?:a |the )?(?:small |tiny )?(?:bite|taste|amount)\b', _I)
+_FIRST = re.compile(r'先|\bfirst\b', _I)
 # A tasting phrase after a negation in the same clause is a warning ("不要试吃", "never let him try a bite first").
 _TASTING_NEGATED = re.compile(r'(?:不要|别|不能|不可|不宜|切勿|勿|避免|不建议|千万别|never|don[’\x27]t|do not|avoid|no need to)'
                               r'[^。？！?!.,，；;:：]{0,20}$', _I)
@@ -291,7 +298,7 @@ _TASTING_LINE = {'zh': '有食物过敏时不要试吃；交叉接触排除不�
                  'en': "With a food allergy, don't taste-test. If cross-contact can't be ruled out, skip the dish."}
 # A sentence ends at 。！？!? (with closing quotes), at a line break, or at a full stop followed by a space; a full stop
 # right after a list number at the start of a sentence ("3. ") is not an end (see _split).
-_SENTENCE_END = re.compile(r'[。！？!?]+[”’"\'）)]*|\n|\.[”’"\'）)]*(?=\s)')
+_SENTENCE_END = re.compile(r'[。！？!?]+[”’"\'）)*]*|\n|\.[”’"\'）)*]*(?=\s)')
 _NUMBER_ONLY = re.compile(r'\s*\d{1,2}')
 # The list marker a replaced sentence keeps. Bold markers are not kept, so no "**" is left unpaired.
 _LIST_MARKER = re.compile(r'\s*(?:(?:\d{1,2}[.)、]|[-*•])\s+)?')
@@ -309,14 +316,14 @@ def allergy_context(texts):
 
 
 def _advises_tasting(sentence):
-    if _WARNING.search(sentence):
+    if _WARNING.search(sentence) or _NEVER_REMOVED.search(sentence):
         return False
     def live(pattern):
         return [match for match in pattern.finditer(sentence)
                 if _TASTING_NEGATED.search(sentence[max(0, match.start() - 24):match.start()]) is None]
     if live(_TASTE_TEST):
         return True
-    return bool(live(_TASTE)) and bool(_TEST_SIGNAL.search(sentence) or live(_GIVEN))
+    return bool(live(_TASTE)) and bool(_TEST_SIGNAL.search(sentence) or (live(_GIVEN) and _FIRST.search(sentence)))
 
 
 def _filtered(sentences, locale, state):
@@ -337,7 +344,7 @@ def _filtered(sentences, locale, state):
             out.append('**')
             state[1] = False
         if not state[0]:
-            out.append(_LIST_MARKER.match(sentence).group(0) + _TASTING_LINE[locale])
+            out.append(_LIST_MARKER.match(sentence).group(0) + _TASTING_LINE[locale] + ('\n' if sentence.endswith('\n') else ''))
             state[0] = True
     return ''.join(out)
 
@@ -348,6 +355,8 @@ def _split(text):
     for match in _SENTENCE_END.finditer(text):
         if text[match.start()] == '.' and _NUMBER_ONLY.fullmatch(text, start, match.start()):
             continue  # "3. " opens a list item
+        if match.end() == len(text) and text[match.start()] != '\n':
+            break  # a closing quote or "**" may still follow in the next chunk
         sentences.append(text[start:match.end()])
         start = match.end()
     return sentences, text[start:]

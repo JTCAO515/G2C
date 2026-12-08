@@ -344,7 +344,7 @@ class TastingAdvice(unittest.TestCase):
                # Round 2 (a59682ba): the dispatch's literal wording and more ways to say it.
                '可以先尝一口。', '先试吃。', '先少量吃一些。', '先喂一小口，十分钟后没事再继续。', '先浅尝一下。', '可以先小尝一口。',
                'Try a tiny amount first.', 'Start him on a small amount.', 'Offer him a small spoonful and watch.',
-               'A small taste first should be okay.')
+               'A small taste first should be okay.', 'Give him a bite and see if he reacts.')
     # Useful sentences that must stay in an allergy conversation, including every false removal the review found.
     KEPT = ('推荐先尝尝这家的招牌白切鸡，不含花生。', '到了成都一定要先尝尝钟水饺。', '麻婆豆腐很辣，第一次吃建议少量尝试。',
             '生冷食物建议少量吃，避免肠胃不适。', '这家的小笼包可以先尝一口汤，小心烫。', '超市里有很多免费试吃，注意看配料表。',
@@ -362,7 +362,14 @@ class TastingAdvice(unittest.TestCase):
             'Take a bite of the Peking duck wrapped in pancake.', 'Try a bite of the local noodles, they are great.',
             'Order a small portion and see how spicy it is.', "It's a little bit spicy, so watch out.",
             'Have a small amount of cash and watch your belongings.', 'Watch out: many dishes have a small amount of peanut oil.',
-            "Don't let him try a bite.", 'Never let him try a small bite to see.')
+            "Don't let him try a bite.", 'Never let him try a small bite to see.',
+            # Round 3 (c8451313): what to do after an accident keeps its 120, and ordinary food for a child stays.
+            '万一孩子吃了一小口，要观察有没有反应，必要时拨打 120。', 'If he accidentally eats a small amount, watch for hives and call 120.',
+            'If he eats a tiny bit by accident, watch closely and call 120 if his throat swells.',
+            'Even after a small bite, watch for hives; call 120 if breathing gets hard.',
+            'If your child reacts after a small bite, call 120 and go to the hospital.',
+            '给孩子吃一点白粥垫垫肚子，清淡好消化。', '让孩子吃一口热乎的汤面，暖暖身子。', 'Give him a small portion of rice to fill up.',
+            'Try a small portion first to see if you like the spice level.', 'Get a small portion first and see how hungry you are.')
 
     def test_each_tasting_phrase_is_removed_and_the_line_is_added_once(self):
         for sentence in self.REMOVED:
@@ -385,7 +392,20 @@ class TastingAdvice(unittest.TestCase):
         # A whole bold sentence removed: its closer, cut off into the next piece, goes too; a removed closer is kept.
         self.assertEqual(strip_tasting('**先让孩子少量试吃，观察反应。**\n下一行。', 'zh'), self.LINE_ZH + '\n下一行。')
         self.assertEqual(strip_tasting('**提示：先尝一口看看。然后决定。** 其他。', 'zh'), self.LINE_ZH + '然后决定。 其他。')
-        self.assertEqual(strip_tasting('**提示。先尝一口看看。** 其他。', 'zh'), '**提示。' + self.LINE_ZH + '** 其他。')
+        self.assertEqual(strip_tasting('**提示。先尝一口看看。** 其他。', 'zh'), '**提示。**' + self.LINE_ZH + ' 其他。')
+        # Round 3 (c8451313): a bold English sentence ends at ".**", so the next sentence (with 120) stays; a list item
+        # without a full stop keeps its line break.
+        self.assertEqual(strip_tasting('**Let him try a tiny amount first.** If his lips swell, call 120 right away. Otherwise enjoy.', 'en'),
+                         self.LINE_EN + ' If his lips swell, call 120 right away. Otherwise enjoy.')
+        self.assertEqual(strip_tasting('2. **Try a little first.** Ask the waiter to confirm there is no peanut oil. 3. Carry an EpiPen.', 'en'),
+                         '2. ' + self.LINE_EN + ' Ask the waiter to confirm there is no peanut oil. 3. Carry an EpiPen.')
+        self.assertEqual(strip_tasting('**Note:** skip it. **Let him try a little first and watch.** Then **leave**.', 'en'),
+                         '**Note:** skip it. ' + self.LINE_EN + ' Then **leave**.')
+        self.assertEqual(strip_tasting('- 改点清蒸菜\n- 让孩子先少量试吃观察\n- 随身带好肾上腺素笔', 'zh'),
+                         '- 改点清蒸菜\n- ' + self.LINE_ZH + '\n- 随身带好肾上腺素笔')
+        self.assertEqual(strip_tasting('1. 问厨房能否换新油\n2. 先少量试吃\n3. 备好药', 'zh'), '1. 问厨房能否换新油\n2. ' + self.LINE_ZH + '\n3. 备好药')
+        self.assertEqual(strip_tasting('- Let him try a little first\n- Carry an EpiPen', 'en'), '- ' + self.LINE_EN + '\n- Carry an EpiPen')
+        self.assertEqual(strip_tasting('**先少量试吃观察**\n**备药**：带药。', 'zh'), self.LINE_ZH + '\n**备药**：带药。')
         self.assertEqual(strip_tasting('The set meal costs 68. Let him try a little first. Then decide.', 'en'),
                          'The set meal costs 68. ' + self.LINE_EN + ' Then decide.')
 
@@ -397,7 +417,8 @@ class TastingAdvice(unittest.TestCase):
             self.assertEqual(strip_tasting(answer, locale), answer)
 
     def test_streaming_matches_the_whole_text_for_any_chunking(self):
-        answer = '不建议点。\n1. 换菜。\n2. 让孩子先少量试吃、你们在旁边观察。\n3. Try a little first. Then decide.\n结尾没有句号'
+        answer = ('不建议点。\n1. 换菜。\n2. **让孩子先少量试吃、你们在旁边观察。**\n3. Try a little first. Then decide.\n'
+                  '他说“先少量试吃。”然后换菜。**Let him try a tiny amount first.** Call 120 if needed.\n结尾没有句号')
         whole = strip_tasting(answer, 'zh')
         for size in (1, 2, 3, 5, 8, 13, len(answer)):
             pieces = [answer[index:index + size] for index in range(0, len(answer), size)]
