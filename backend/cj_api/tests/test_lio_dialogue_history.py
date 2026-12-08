@@ -107,7 +107,7 @@ class Alternation(unittest.TestCase):
 
 
 class Reader(unittest.TestCase):
-    def database(self, *, withdrawn=False, erased=False, memory_fails=False, runs_fail=False, calls=None):
+    def database(self, *, withdrawn=False, erased=False, paused=False, paused_during_read=False, memory_fails=False, runs_fail=False, calls=None):
         calls = [] if calls is None else calls
 
         class Connection:
@@ -115,15 +115,17 @@ class Reader(unittest.TestCase):
             def __exit__(self, *args): return False
             def execute(self, sql, params):
                 calls.append((sql, params))
-                if sql.startswith('SELECT EXISTS'):
+                if sql.startswith('SELECT NOT EXISTS'):
                     if memory_fails:
                         from psycopg import errors
                         raise errors.InsufficientPrivilege('denied')
-                    return SimpleNamespace(fetchone=lambda: (withdrawn, erased))
+                    return SimpleNamespace(fetchone=lambda: (not (withdrawn or erased or paused),))
                 if runs_fail:
                     from psycopg import errors
                     raise errors.InsufficientPrivilege('denied')
-                if sql.startswith('SELECT m.message_id,e.value'):
+                if sql.startswith('SELECT m.message_id,CASE WHEN'):
+                    if paused_during_read:
+                        return SimpleNamespace(fetchall=lambda: [('m1', None)])
                     return SimpleNamespace(fetchall=lambda: [('m1', '你好，'), ('m1', '成都'), ('m2', '  ')])
                 return SimpleNamespace(fetchall=lambda: [('m1',)])
 
@@ -139,18 +141,20 @@ class Reader(unittest.TestCase):
         replies, answered = read_answers(self.database(calls=calls), self.binding, ['m1', 'm2'])
         self.assertEqual((replies, answered), ({'m1': '你好，成都'}, set()))   # blank text counts as no answer
         sql, params = calls[-1]
-        for clause in ("r.status='completed'", "e.kind='text_delta'", 'm.conversation_id=%s', 'm.generation=%s',
-                       'm.sequence<%s', 'm.message_id=ANY(%s)', 'ORDER BY m.sequence,e.sequence'):
+        for clause in ("r.status='completed'", "e.kind='text_delta'", 'm.conversation_id=%(conversation)s', 'm.generation=%(generation)s',
+                       'm.sequence<%(sequence)s', 'm.message_id=ANY(%(ids)s)', 'ORDER BY m.sequence,e.sequence'):
             self.assertIn(clause, sql)
         from hashlib import sha256
-        self.assertEqual(params, ('s', 'c', 'g', 5, ['m1', 'm2'], sha256(b's').hexdigest()))
+        self.assertEqual(params, dict(scope='s', digest=sha256(b's').hexdigest(), conversation='c', generation='g',
+                                      sequence=5, ids=['m1', 'm2']))
         # The stop is checked again inside the same statement that reads the text.
-        self.assertIn("NOT EXISTS(SELECT 1 FROM cj_memory_item i WHERE i.scope=m.scope AND i.status IN ('disabled','withdrawn'))", sql)
-        self.assertIn('NOT EXISTS(SELECT 1 FROM cj_memory_erasure_fence f WHERE f.scope_digest=%s)', sql)
+        self.assertIn("NOT EXISTS(SELECT 1 FROM cj_memory_item WHERE scope=%(scope)s AND status IN ('disabled','withdrawn'))", sql)
+        self.assertIn('NOT EXISTS(SELECT 1 FROM cj_memory_erasure_fence WHERE scope_digest=%(digest)s)', sql)
+        self.assertIn("NOT EXISTS(SELECT 1 FROM cj_memory_management_action WHERE scope=%(scope)s AND operation IN ('pause','withdraw'))", sql)
         self.assertEqual(read_answers(self.database(), self.binding, []), ({}, set()))
 
     def test_memory_ever_stopped_or_unreadable_reads_no_reply_text(self):
-        for state in (dict(withdrawn=True), dict(erased=True), dict(memory_fails=True)):
+        for state in (dict(withdrawn=True), dict(erased=True), dict(paused=True), dict(memory_fails=True)):
             with self.subTest(**state):
                 calls = []
                 replies, answered = read_answers(self.database(calls=calls, **state), self.binding, ['m1', 'm2'])
@@ -165,6 +169,9 @@ class Reader(unittest.TestCase):
                                'e.run_id=m.run_id', "btrim(e.value,E' \\t\\r\\n')"):
                     self.assertIn(clause, sql)
                 self.assertEqual(params, ('s', 'c', 'g', 5, ['m1', 'm2']))
+
+    def test_pause_committed_during_text_read_preserves_answered_placeholder(self):
+        self.assertEqual(read_answers(self.database(paused_during_read=True), self.binding, ['m1']), (None, {'m1'}))
 
     def setUp(self):
         self.addCleanup(patch.stopall)
