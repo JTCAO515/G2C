@@ -175,6 +175,13 @@ class Travel(unittest.TestCase):
             ('免签入境后去香港，回来是重新算吗', 'zh', 'travel.visa-free-stay-periods'),
             ('Can I re-enter mainland China on visa-free transit after a trip to Macau?', 'en', 'travel.visa-free-stay-periods'),
             ('On visa-free transit, if I pop over to Macau and come back, does it reset?', 'en', 'travel.visa-free-stay-periods'),
+            # Opus review of #2525: the clock named the other way round, reset / restart / border run.
+            ('从澳门回来还能免签吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('香港算第三地吗？过境免签', 'zh', 'travel.visa-free-stay-periods'),
+            ('免签30天快到了，去趟香港再进来能续上吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('Does the 30-day visa-free clock restart if I go to Macau?', 'en', 'travel.visa-free-stay-periods'),
+            ('Can I do a border run to Hong Kong to reset my visa free days?', 'en', 'travel.visa-free-stay-periods'),
+            ('Does Hong Kong count as a third country for visa-free transit?', 'en', 'travel.visa-free-stay-periods'),
         )
         for question, locale, key in cases:
             with self.subTest(question=question):
@@ -202,7 +209,10 @@ class Travel(unittest.TestCase):
                                  ('Which hotel should I stay in for 3 days in Beijing?', 'en'),
                                  ('Which metro card is best for public transit?', 'en'), ('我想办签证再入境', 'zh'),
                                  ('过境的时候行李要不要重新托运', 'zh'),
-                                 ('Do I need to re-enter my passport number in the app?', 'en')):
+                                 ('Do I need to re-enter my passport number in the app?', 'en'),
+                                 ('我从北京过境去第三国，机场怎么转机', 'zh'),
+                                 ('I came visa-free; how do I reset my Alipay password?', 'en'),
+                                 ('Re-entry permit for my residence card, and is Japan visa-free?', 'en')):
             with self.subTest(question=question):
                 self.assertEqual(self.keys(question, locale), [])
 

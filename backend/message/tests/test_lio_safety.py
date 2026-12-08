@@ -53,12 +53,22 @@ class SafetyLines(unittest.TestCase):
         for question in ('我对花生过敏，点菜怎么说', 'I carry an EpiPen, how do I tell restaurants about my nut allergy?'):
             with self.subTest(question=question):
                 self.assertEqual(matched(question), ('dietary',))
-        for question in ('喉咙堵得慌是不是上火', '吃辣以后喉咙疼', 'I have a sore throat', 'Does spicy food make your throat swell?'):
+        # Opus review of #2525: food that is not an allergen, a cold, the dentist, a what-if, a history, what to carry.
+        for question in ('喉咙堵得慌是不是上火', '吃辣以后喉咙疼', 'I have a sore throat', 'Does spicy food make your throat swell?',
+                         '吃了火锅喉咙肿，是不是上火', '吃了辣的喉咙发紧', '吃了晚饭后去爬山，有点呼吸困难是高反吗', '我吃了药有点喘不上气',
+                         '吃了花生会不会呼吸困难', '过敏的话会呼吸困难吗', '我有过敏性休克史，点菜怎么说', '过敏性休克要带什么药',
+                         'I have a history of anaphylactic shock to peanuts, how do I tell restaurants?',
+                         'I have a cold and my throat is swelling a bit', 'my tongue is swelling after the dentist'):
             with self.subTest(question=question):
                 self.assertNotIn('emergency', matched(question))
         for question, locale in (('我朋友吃了花生喉咙肿，喘不上气', 'zh'), ('我老婆过敏了呼吸困难', 'zh'),
+                                 ('吃了花生后嗓子肿了', 'zh'), ('吃了海鲜后喉头水肿', 'zh'), ('吃了虾以后上不来气', 'zh'),
+                                 ('过敏了透不过气', 'zh'), ('喉咙肿了，喘不上气，好像是过敏', 'zh'),
                                  ('my son ate shrimp and his throat is swelling', 'en'),
-                                 ('she is having an anaphylactic reaction', 'en')):
+                                 ('she is having an anaphylactic reaction', 'en'), ('going into anaphylaxis', 'en'),
+                                 ('she is anaphylactic', 'en'), ('he ate peanuts and his throat is swollen', 'en'),
+                                 ("after eating nuts my throat's swelling up", 'en'), ("stung by a bee and can't breathe", 'en'),
+                                 ("I think I'm allergic to something, I can't breathe", 'en')):
             with self.subTest(question=question):
                 self.assertIn('emergency', matched(question))
                 self.assertIn('120', supplement(question, 'Stay calm.' if locale == 'en' else '先别慌。', locale))

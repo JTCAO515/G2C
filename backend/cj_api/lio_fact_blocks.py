@@ -59,10 +59,12 @@ _TRAVEL_WORDS = (
         r'|(?:how long|how many days).{0,50}visa[- ]free|\b240[- ]hours?\b'
         r'|\b\d+\s*days?\b[^.?!]{0,40}\b(?:visa[- ]free|waiver)\b|\b(?:visa[- ]free|waiver)\b[^.?!]{0,40}\b\d+\s*days?\b'
         # Leaving and coming back (Lab 12-08: most of the lowest-scoring questions): does the clock restart, does Hong
-        # Kong or Macao count as a third place. "public transit" and a visa re-entry without 免签 / visa-free do not match.
-        r'|(?:免签|过境).{0,20}(?:再入境|再次入境|重新(?:算|计算|起算)|接着算|第三地|第三国|原地往返)'
-        r'|visa[- ]free.{0,60}(?:re-?ent(?:er|ry)|reset|come back|third (?:country|region))'
-        r'|re-?ent(?:er|ry).{0,60}visa[- ]free', re.I)),
+        # Kong or Macao count as a third place. "public transit", a visa re-entry without 免签 / visa-free, transit to a
+        # third country without 免签, and another sentence (password reset, a re-entry permit) do not match.
+        r'|(?:免签|过境).{0,20}(?:再入境|再次入境|重新(?:算|计算|起算)|接着算)'
+        r'|免签.{0,20}(?:重置|续上|第三地|第三国|原地往返)|(?:再入境|再次入境|再进来|回来)[^。？！?!]{0,8}免签|第三地.{0,12}免签'
+        r'|visa[- ]free[^.?!;]{0,60}(?:re-?ent(?:er|ry)(?! permit)|reset|restart|come back|third (?:country|region))'
+        r'|(?:re-?ent(?:er|ry)(?! permit)|border run|come back into China|third (?:country|region))[^.?!;]{0,60}visa[- ]free', re.I)),
 )
 
 
