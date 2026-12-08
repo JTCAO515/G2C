@@ -73,7 +73,7 @@ _ALLERGY_ASKED_AHEAD = (r'过敏史|有过[^。？！?!]{0,6}过敏性休克|以
 # hotel") or a thing elsewhere in the message never takes a person out.
 _UNRESPONSIVE_EN = (r'\bunresponsive\b(?!\s+(?:[\w’\x27-]+\s+)?(?:reservations?|bookings?|orders?|apps?|websites?|pages?'
                     r'|accounts?|listings?|sellers?|vendors?|e-?mails?|messages?|chats?)\b'
-                    r'|\s+(?:on|via|over|by) (?:wechat|whatsapp|line|e-?mail|messages?|chat|text|the app|klook|airbnb)\b)')
+                    r'|\s+(?:on|via|over|by) (?:wechat|whatsapp|e-?mail|messages?|chat|text|klook|airbnb)\b)')
 _SEVERE_ALLERGY = Requirement('emergency', re.compile(
         r'过敏性休克|\banaphyla\w*'
         r'|(?:过敏|' + _FOODS_ZH + r')[^。？！?!]{0,12}(?:' + _AIRWAY_ZH + r')'

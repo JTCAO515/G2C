@@ -164,6 +164,9 @@ class SafetyLines(unittest.TestCase):
                                  ('The hotel desk is unresponsive and my dad is unresponsive on the floor', 'en'),
                                  ('I called the front desk but the desk is unresponsive; my friend is unresponsive in our room', 'en'),
                                  ('奶奶得过中风，刚才突然说话不清楚', 'zh'),
+                                 # fourth review: "Line 2" is a metro line, not the LINE app
+                                 ('A man is unresponsive on Line 2 of the Shanghai metro', 'en'),
+                                 ('someone unresponsive on line 10, what do I do', 'en'),
                                  ("I'm having an allergic reaction right now and wheezing", 'en'),
                                  ('she started wheezing and has hives after the dumplings', 'en')):
             with self.subTest(question=question):
