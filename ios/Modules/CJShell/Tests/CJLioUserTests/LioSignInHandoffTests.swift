@@ -91,6 +91,33 @@ import Testing
         #expect(off.state == nil)
     }
 
+    /// #2567 review: a request that ends without signing in (failure, cancel, back to the welcome page) disarms, so a
+    /// later sign-in elsewhere neither plays the hand-off nor keeps the page over the root; once begun it stays.
+    @MainActor @Test func aRequestThatEndsWithoutSigningInDisarms() {
+        let launch = LioLaunchMotion.played
+        defer { LioLaunchMotion.played = launch }
+        LioLaunchMotion.played = false
+        let failed = LioSignInHandoff(enabled: true)
+        failed.arm()
+        #expect(failed.holdsSignIn && LioLaunchMotion.played)
+        failed.disarm()
+        #expect(!failed.holdsSignIn && !LioLaunchMotion.played, "Chat's own launch entrance comes back")
+        failed.welcome(shown: true); failed.source = CGRect(x: 85, y: 120, width: 220, height: 220)
+        failed.begin(reduceMotion: false, voiceOver: false, ceremony: false)
+        #expect(failed.state == nil && failed.trail.isEmpty)
+        // Arming again (a new request) works as before.
+        failed.arm()
+        failed.begin(reduceMotion: false, voiceOver: false, ceremony: false)
+        #expect(failed.state == .success)
+        // Once the hand-off has begun, going back to the welcome page (the pop it asked for) changes nothing.
+        failed.disarm()
+        #expect(failed.state == .success && failed.holdsSignIn)
+        // Disarming when never armed does nothing.
+        let idle = LioSignInHandoff(enabled: true)
+        idle.disarm()
+        #expect(!idle.holdsSignIn && idle.state == nil)
+    }
+
     @Test func timeline() {
         typealias T = LioSignInHandoffTimeline
         #expect(T.t0 == 0.35)

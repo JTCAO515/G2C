@@ -227,13 +227,26 @@ public final class LioSignInHandoff {
 
     init(enabled: Bool) { self.enabled = enabled }
 
+    /// Whether Chat's own launch entrance had played before `arm()` skipped it, so `disarm()` can give it back.
+    @ObservationIgnored private var launchPlayedBeforeArm: Bool?
+
     /// The page asked to sign in.
     func arm() {
         guard enabled, !playing else { return }
         if state == .done { state = nil; trail = []; mode = .none }
+        if !armed { launchPlayedBeforeArm = LioLaunchMotion.played }
         armed = true
         // Chat's own launch entrance would play over the hand-off; this sign-in replaces it.
         LioLaunchMotion.played = true
+    }
+
+    /// The request ended without signing in (it failed, was cancelled, or the person went back to the welcome page):
+    /// nothing hands over, and the page no longer holds the root. Ignored once the hand-off has begun.
+    func disarm() {
+        guard armed, state == nil else { return }
+        armed = false
+        if let launchPlayedBeforeArm { LioLaunchMotion.played = launchPlayedBeforeArm }
+        launchPlayedBeforeArm = nil
     }
 
     /// Keep the sign-in page on screen: from the sign-in request until the hand-off ends.
@@ -313,6 +326,7 @@ public final class LioSignInHandoff {
     private func finish() {
         state = .done
         armed = false
+        launchPlayedBeforeArm = nil
     }
 
     /// Seconds since S, or nil when not playing.
