@@ -237,7 +237,7 @@ def _gaode(places, scope, request, index, operation):
 
 def test_gaode_limits_match_the_authorization():
     assert AMAP_SERVICE == 'amap-roadbook.1'
-    assert M4_AMAP_LIMIT == 2000
+    assert M4_AMAP_LIMIT == 20000  # #2565: ten times the first 2000
     assert AMAP_DAILY_CALLS == DAILY_PLACES * 2
     assert AMAP_OPERATIONS == {'text': '/v5/place/text', 'detail': '/v5/place/detail', 'around': '/v5/place/around'}
     origin, operations, separate = shared_place_services()[AMAP_SERVICE]

@@ -13,7 +13,7 @@ from cj_api.plugin_tools import PluginCalls
 from cj_api.taxi_tools import DiDiInformation, TaxiService, register_taxi_routes
 
 from .configuration import DIDI_MCP_KEY, TAXI_INTERNAL_SUBJECTS
-from .plugin_roster import configured_plugin_subjects
+from .plugin_roster import configured_plugin_subjects, formal_pool
 
 
 COUNTS = Path('/plugin-state/taxi.sqlite')
@@ -48,7 +48,8 @@ def register_runtime_taxi(app, auth, database, *, counts_path=COUNTS):
         return
 
     try:
-        roster = configured_plugin_subjects(raw_roster)
+        # #2565 (coordinator 12-08): all of G2C@01-99, plus formal pool subjects on the same per-account counts.
+        roster = configured_plugin_subjects(raw_roster, formal_pool())
         parent = counts_path.parent.lstat()
         entry = counts_path.lstat()
         if (not stat.S_ISDIR(parent.st_mode) or parent.st_uid != os.getuid()
