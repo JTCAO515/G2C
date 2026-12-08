@@ -36,6 +36,7 @@ class ActualAXProjectionTests(unittest.TestCase):
 
     def test_native_pending_control_and_missing_composer_do_not_claim_completion(self):
         self.assertFalse(project([node('lio.menu', enabled=False)])['body_complete'])
+        self.assertFalse(project([node('lio.menu', value='Busy'), node('lio.composer')])['body_complete'])
         self.assertFalse(project([node('lio.menu')])['body_complete'])
 
     def test_initial_native_spinner_cannot_be_mistaken_for_a_complete_empty_chat(self):

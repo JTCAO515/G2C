@@ -59,7 +59,7 @@ private struct LioFloatingSurface<S: Shape>: ViewModifier {
 
     private var shadow: some View {
         shape.fill(LioGlassPalette.solid)
-            .shadow(color: LioGlassPalette.shadow, radius: 10, y: 4)
+            .shadow(color: LioGlassPalette.shadow, radius: LioGlassMetrics.surfaceShadowBlur, y: 4)
             .mask { Rectangle().padding(-40).overlay { shape.blendMode(.destinationOut) }.compositingGroup() }
             .allowsHitTesting(false)
             .accessibilityHidden(true)

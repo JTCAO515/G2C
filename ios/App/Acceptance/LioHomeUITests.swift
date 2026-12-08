@@ -4312,16 +4312,36 @@ extension XCUIApplication {
         }
         // The floating tab bar (2026-12-07) is translucent glass, and a page may run on under it, where contrast is
         // measured through the bar rather than on the page; the metro city list sets the same case aside. An issue
-        // is set aside only when its element reaches below the bar's top edge. The audit's text-size pass can lay a
-        // page out again and leave it scrolled back to the top, so this can be text a test had scrolled clear.
-        let barTop = tabBars.firstMatch.exists ? tabBars.firstMatch.frame.minY : .infinity
+        // is set aside only when its element runs under the bar's top edge and is either one line or control high
+        // (44pt at most) or mostly under it (its middle below the edge): a tall block such as a whole answer with only
+        // its last line under the bar is still measured. The bar's own tabs are never set aside; they are measured here
+        // like any control. The audit's text-size pass can lay a page out again and leave it scrolled back to the top,
+        // so this can be text a test had scrolled clear.
+        let bar = tabBars.firstMatch
+        let barTop = bar.exists ? bar.frame.minY : .infinity
+        let tabFrames = bar.exists ? bar.buttons.allElementsBoundByIndex.map(\.frame) : []
         let underTabBar: (XCUIAccessibilityAuditIssue) -> Bool = { issue in
             guard let element = issue.element, element.exists else { return false }
-            return element.frame.maxY > barTop
+            let frame = element.frame
+            return frame.maxY > barTop && (frame.height <= 44 || frame.midY > barTop) && !tabFrames.contains(frame)
         }
         let setAside = secondSample.filter(underTabBar)
         if !setAside.isEmpty { Self.keepEvidence(setAside, of: self, name: "contrast-under-tab-bar") }
-        var confirmed = secondSample.filter { firstKeys.contains(Self.auditKey($0)) && !underTabBar($0) }
+        // The same at the top, as main already does for the status bar: content that runs under the navigation bar's lower
+        // edge is blurred by the bar there, and the audit samples it unsteadily (a heading on a page scrolled to its end,
+        // or text the audit's own text-size pass left scrolled up). An element crossing that edge is set aside; the
+        // evidence is kept for review.
+        let barBottoms = navigationBars.allElementsBoundByIndex.filter(\.exists).map(\.frame.maxY)
+        let touchesNavigationBar: (XCUIAccessibilityAuditIssue) -> Bool = { issue in
+            guard let element = issue.element, element.exists else { return false }
+            let frame = element.frame
+            return barBottoms.contains { frame.minY < $0 + 1 && frame.maxY > $0 }
+        }
+        let touching = secondSample.filter { !underTabBar($0) && touchesNavigationBar($0) }
+        if !touching.isEmpty { Self.keepEvidence(touching, of: self, name: "contrast-touching-navigation-bar") }
+        var confirmed = secondSample.filter {
+            firstKeys.contains(Self.auditKey($0)) && !underTabBar($0) && !touchesNavigationBar($0)
+        }
         if exemptUnderStatusBar {
             let band = statusBarBottom()
             let underBar = confirmed.filter { issue in

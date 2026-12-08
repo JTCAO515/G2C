@@ -54,7 +54,8 @@ def project(nodes):
                 raise EvidenceUnknown('Actual composer is ambiguous')
             composer_seen, draft = True, node['value']
         elif identifier == 'lio.menu':
-            ready = node['enabled']
+            # The menu stays enabled; while the chat cannot switch it reads "busy" as its value.
+            ready = node['enabled'] and not node['value']
         elif identifier == 'lio.progress':
             progress = True
         elif identifier == 'lio.opening':

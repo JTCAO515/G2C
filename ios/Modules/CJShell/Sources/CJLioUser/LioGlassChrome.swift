@@ -70,6 +70,12 @@ enum LioGlassMetrics {
     static let ring: CGFloat = 31
     static let ringLine: CGFloat = 0.9
     static let ringInset: CGFloat = 24
+    /// Blur of the soft shadow under the selected Ask Lio portrait.
+    static let portraitShadowBlur: CGFloat = 2
+    /// Blur of the soft shadow under every glass surface.
+    static let surfaceShadowBlur: CGFloat = 10
+    /// Corner of the attachment menu's glass panel.
+    static let menuCorner: CGFloat = 22
 }
 
 /// The page background (JT 2026-12-08): option 6 "left and right lights" with motion G2 "drift and breathe". A red
@@ -80,7 +86,7 @@ enum LioGlassMetrics {
 ///
 /// The movement (`Motion`): the glows drift up and down their edges, swelling and fading as they go, in turn. The red
 /// one rises, grows and fades while the violet one sinks, shrinks and brightens, then back. Red takes 9 s for a round
-/// trip, violet 11 s, so they never fall into step. With Reduce Motion, or while the app is not active, both rest
+/// trip, violet 11 s, so they never fall into step. With Reduce Motion, or while the app is in the background, both rest
 /// halfway, where they look like the still design. Every copy of the background reads the same clock, so a pushed
 /// page's background matches the one behind it. Drawn, not a picture, so it fits every screen size from the top of the
 /// screen to behind the home indicator.
@@ -127,7 +133,8 @@ struct LioAskLioBackground: View {
     }
 
     var body: some View {
-        let still = reduceMotion || scenePhase != .active
+        // Only in the background: a brief `.inactive` (Control Center, a system alert) would jump the glows halfway and back.
+        let still = reduceMotion || scenePhase == .background
         TimelineView(.animation(minimumInterval: 1 / 30, paused: still)) { context in
             let time = still ? nil : context.date.timeIntervalSinceReferenceDate
             GeometryReader { proxy in
@@ -149,7 +156,7 @@ struct LioAskLioBackground: View {
         let radiusX = size.width * 0.7
         let radiusY = size.height * 0.45
         return RadialGradient(colors: [color, color.opacity(0)], center: .center,
-                              startRadius: 0, endRadius: radiusX * 0.7)
+                              startRadius: .zero, endRadius: radiusX * 0.7)
             .frame(width: radiusX * 2, height: radiusX * 2)
             .scaleEffect(x: pose.scale, y: pose.scale * radiusY / radiusX)
             .opacity(pose.opacity)
@@ -163,42 +170,6 @@ extension EnvironmentValues {
     /// Set by the floating-tab-bar app: every page in it, not only Ask Lio, sits on the Ask Lio background (JT 2026-12-08).
     /// Pages shown anywhere else keep `paper`.
     @Entry public var lioAskLioCanvas = false
-    /// The floating tab bar's top edge in global (window) coordinates while the bar shows, else nil. Set by the tab app.
-    @Entry public var lioTabBarTop: CGFloat? = nil
-}
-
-/// Keeps a page's content clear of the floating tab bar. The tab app reserves the band above the bar with a bottom
-/// `safeAreaInset`, which reaches each tab's root page but not the pages pushed onto its NavigationStack: those kept
-/// only the home indicator's inset, so their last lines stayed under the bar. Here a page compares where its own
-/// frame ends with the bar's top edge and adds only the overlap, so a root page (already clear) gets nothing. The
-/// frame is read outside the added inset, which does not change it, so the two never feed each other. Sheets start
-/// below the top of the screen and are left alone: the bar is never over them.
-private struct LioTabBarClearanceInset: ViewModifier {
-    @Environment(\.lioTabBarTop) private var barTop
-    @State private var missing: CGFloat = 0
-
-    func body(content: Content) -> some View {
-        content
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                if missing > 0 {
-                    Color.clear.frame(height: missing).allowsHitTesting(false).accessibilityHidden(true)
-                }
-            }
-            .background {
-                GeometryReader { proxy in
-                    let frame = proxy.frame(in: .global)
-                    let fromScreenTop = frame.minY - proxy.safeAreaInsets.top < 1
-                    let overlap = barTop.map { (frame.maxY - $0).rounded() } ?? 0
-                    let need = fromScreenTop && overlap >= 1 ? overlap : 0
-                    // A reported zero keeps the inset while the bar shows: should the frame ever be read inside the
-                    // inset, it would end at the bar and report nothing missing, and dropping the inset would bounce.
-                    Color.clear.onChange(of: need, initial: true) { _, value in
-                        if value > 0 || barTop == nil { missing = value }
-                    }
-                }
-                .accessibilityHidden(true)
-            }
-    }
 }
 
 /// The page background: the Ask Lio background inside the tab app, `paper` elsewhere. Both reach the screen edges.
@@ -239,7 +210,7 @@ private struct LioPaperPatch: ViewModifier {
 public extension View {
     /// The page background (`LioPageCanvas`) behind a whole page.
     func lioPageCanvas() -> some View {
-        background { LioPageCanvas() }.modifier(LioTabBarClearanceInset())
+        background { LioPageCanvas() }
     }
 
     /// The navigation bar background that goes with `lioPageCanvas()`. `alwaysVisible` keeps a `paper` bar shown
@@ -386,9 +357,10 @@ struct LioTabBarHost: UIViewRepresentable {
     let language: LioLanguage
     let toolsShown: Bool
     @Binding var selection: LioTab
+    let reselect: (LioTab) -> Void
 
     private var bar: LioFloatingTabBar {
-        LioFloatingTabBar(language: language, toolsShown: toolsShown, selection: $selection)
+        LioFloatingTabBar(language: language, toolsShown: toolsShown, selection: $selection, reselect: reselect)
     }
 
     func makeUIView(context: Context) -> Container { Container(rootView: bar) }
@@ -441,8 +413,16 @@ struct LioTabBarHost: UIViewRepresentable {
 
         override func didMoveToWindow() {
             super.didMoveToWindow()
-            // Keep the hosting controller in the view-controller tree so its SwiftUI content updates normally.
-            guard window != nil, hosting.parent == nil, let parent = nearestController else { return }
+            // Keep the hosting controller in the view-controller tree so its SwiftUI content updates normally, and take it
+            // out again when the bar leaves the window: the bar is rebuilt each time it steps aside for the keyboard.
+            guard window != nil else {
+                if hosting.parent != nil {
+                    hosting.willMove(toParent: nil)
+                    hosting.removeFromParent()
+                }
+                return
+            }
+            guard hosting.parent == nil, let parent = nearestController else { return }
             parent.addChild(hosting)
             hosting.didMove(toParent: parent)
         }
@@ -464,6 +444,8 @@ struct LioFloatingTabBar: View {
     let language: LioLanguage
     let toolsShown: Bool
     @Binding var selection: LioTab
+    /// A tap on the tab that is already selected.
+    var reselect: (LioTab) -> Void = { _ in }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -487,7 +469,7 @@ struct LioFloatingTabBar: View {
     }
 
     private func select(_ tab: LioTab) {
-        guard selection != tab else { return }
+        guard selection != tab else { return reselect(tab) }
         withAnimation(LioTheme.Motion.animation(LioTheme.Motion.micro, reduceMotion: reduceMotion)) { selection = tab }
     }
 
@@ -530,7 +512,7 @@ struct LioFloatingTabBar: View {
                 LioPortrait(size: 32)
                     .padding(2)
                     .overlay { Circle().stroke(Color.white, lineWidth: 2).opacity(selected ? 1 : 0) }
-                    .shadow(color: LioGlassPalette.shadow.opacity(selected ? 1 : 0), radius: 2, y: 1)
+                    .shadow(color: LioGlassPalette.shadow.opacity(selected ? 1 : 0), radius: LioGlassMetrics.portraitShadowBlur, y: 1)
                     .frame(height: 36)
                     .padding(.top, 4)
                 LioTabCaption(title: title, selected: selected,

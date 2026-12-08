@@ -118,7 +118,8 @@ private enum ReadWindowFailure: Error { case unavailable }
                     let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
                     let menu = app.buttons["lio.menu"]
                     guard app.state == .runningForeground, composer.exists, composer.isHittable,
-                          menu.exists, menu.isEnabled, menu.isHittable else { throw CommandJSON.failure }
+                          menu.exists, menu.isEnabled, menu.isHittable,
+                          (menu.value as? String ?? "").isEmpty else { throw CommandJSON.failure }
                     if scopedRead { try requireReadWindow() }
                     else { try requireActionWindow() }
                     try app.performAccessibilityAudit(for: .all)

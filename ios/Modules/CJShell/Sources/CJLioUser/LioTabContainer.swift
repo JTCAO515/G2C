@@ -7,7 +7,8 @@ import UIKit
 /// The router is put in the environment, so any page can open a tool with `LioRouter.open(_:)`.
 ///
 /// The system tab bar is hidden; `LioFloatingTabBar` floats over the pages instead, partly over the home-indicator
-/// area. The pages' bottom safe area ends at the bar's top edge, so lists and the chat composer stay above it.
+/// area. Every page's bottom safe area ends 12pt above the bar's top edge (`LioTabBarReservation`), so lists, bottom
+/// action bars and the chat composer stay clear of it, on the tabs' root pages and on the pages pushed onto them.
 /// The bar steps aside while the keyboard is up and while a page asks for the whole screen (`lioHidesTabBar`).
 struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
     let language: LioLanguage
@@ -21,8 +22,8 @@ struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
     @State private var keyboardShown = false
     /// The bottom safe area without the keyboard: the home indicator's height, or 0 on Touch ID phones.
     @State private var homeInset: CGFloat = 0
-    /// The window's bottom edge in global coordinates, for `lioTabBarTop`.
-    @State private var screenBottom: CGFloat = 0
+    /// Counts taps on the tab that is already selected; each one returns that tab to its root page.
+    @State private var reselection = LioTabReselection()
 
     init(language: LioLanguage, router: LioRouter, prefillTripDraft: (@MainActor (String) -> Void)? = nil,
          @ViewBuilder chat: () -> Chat, @ViewBuilder trips: () -> Trips,
@@ -51,42 +52,39 @@ struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
         homeInset > 0 ? max(homeInset - LioGlassMetrics.tabIntoHomeArea, 8) : LioGlassMetrics.composerToTabs
     }
 
-    /// How far above the safe area's bottom the bar's top edge is: the pages' extra bottom inset.
+    /// The pages' extra bottom inset: from the safe area's bottom up to 12pt above the bar's top edge, the same gap
+    /// the composer keeps, so the last line of a page never touches the glass.
     private var reservedHeight: CGFloat {
-        max(LioGlassMetrics.tabHeight + barBottom - homeInset, 0)
+        max(LioGlassMetrics.tabHeight + barBottom - homeInset, 0) + LioGlassMetrics.composerToTabs
     }
 
-    /// One tab's page: no system bar, and a bottom safe area that ends at the floating bar's top edge.
+    /// One tab's page: no system bar, and a bottom safe area that ends above the floating bar.
     /// Every tab sits on the Ask Lio background (Ask Lio since 2026-12-07, the others since JT 2026-12-08). It is drawn here,
     /// under the reserved band too, so nothing blank shows behind the bar; the pages' own backgrounds
     /// (`lioPageCanvas`, `lioPage`) draw the same picture because `lioAskLioCanvas` is on.
-    private func page<Content: View>(_ content: Content) -> some View {
+    private func page<Content: View>(_ content: Content, _ tab: LioTab) -> some View {
         content
             .toolbar(.hidden, for: .tabBar)
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                Color.clear
-                    .frame(height: barShown ? reservedHeight : 0)
-                    .allowsHitTesting(false)
+            .background {
+                LioTabBarReservation(bottom: barShown ? reservedHeight : 0, tab: tab, reselection: reselection)
                     .accessibilityHidden(true)
             }
             .background { LioAskLioBackground().ignoresSafeArea() }
             .environment(\.lioAskLioCanvas, true)
-            .environment(\.lioTabBarTop, barShown && screenBottom > 0
-                         ? screenBottom - LioGlassMetrics.tabHeight - barBottom : nil)
     }
 
     var body: some View {
         TabView(selection: $router.tab) {
-            page(chat)
+            page(chat, .chat)
                 .tag(LioTab.chat)
-            page(trips.environment(\.lioTripCanvasDraft, tripDraftAction))
+            page(trips.environment(\.lioTripCanvasDraft, tripDraftAction), .trips)
                 .tag(LioTab.trips)
             if let tools {
-                page(tools)
+                page(tools, .tools)
                     .tag(LioTab.tools)
             }
             // #1452: Memory moves into Me, together with the settings and account rows from the chat menu.
-            page(me)
+            page(me, .me)
                 .tag(LioTab.me)
         }
         .background {
@@ -94,9 +92,6 @@ struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
                 Color.clear
                     .onAppear { homeInset = proxy.safeAreaInsets.bottom }
                     .onChange(of: proxy.safeAreaInsets.bottom) { _, inset in homeInset = inset }
-                    .onChange(of: proxy.frame(in: .global).maxY + proxy.safeAreaInsets.bottom, initial: true) { _, bottom in
-                        screenBottom = bottom
-                    }
             }
             .ignoresSafeArea(.keyboard)
             .accessibilityHidden(true)
@@ -107,7 +102,8 @@ struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
                 VStack(spacing: 0) {
                     Spacer(minLength: 0)
                     if barShown {
-                        LioTabBarHost(language: language, toolsShown: tools != nil, selection: $router.tab)
+                        LioTabBarHost(language: language, toolsShown: tools != nil, selection: $router.tab,
+                                      reselect: { reselection.request($0) })
                             .frame(maxWidth: LioGlassMetrics.maxBarWidth)
                             .frame(height: LioGlassMetrics.tabHeight)
                             .padding(.horizontal, LioGlassMetrics.edge)
@@ -128,6 +124,88 @@ struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
         }
         .environment(\.lioTabBarVisibility, visibility)
         .environment(router)
+    }
+}
+
+/// Taps on the already selected tab. The system tab bar returned the tab to its root page; the floating bar asks each
+/// tab's `LioTabBarReservation` to do the same.
+@Observable final class LioTabReselection {
+    private(set) var tab: LioTab?
+    private(set) var count = 0
+
+    func request(_ tab: LioTab) {
+        self.tab = tab
+        count += 1
+    }
+}
+
+/// Reserves the band above the floating bar in the tab's own view controller (`additionalSafeAreaInsets`), so every page
+/// in the tab ends above the bar: the root page and the pages pushed onto its NavigationStack, with their bottom action
+/// bars. A SwiftUI `safeAreaInset` on the tab reached only the root page. Sheets and full-screen pages are presented, not
+/// children of the tab, so they keep their own safe area; the bar is under them anyway.
+/// It also returns the tab to its root page when its selected tab is tapped again.
+struct LioTabBarReservation: UIViewControllerRepresentable {
+    let bottom: CGFloat
+    let tab: LioTab
+    let reselection: LioTabReselection
+
+    func makeUIViewController(context: Context) -> Controller { Controller() }
+
+    func updateUIViewController(_ controller: Controller, context: Context) {
+        controller.bottom = bottom
+        if reselection.tab == tab, reselection.count != controller.handledReselection {
+            controller.handledReselection = reselection.count
+            controller.popToRoot()
+        }
+    }
+
+    final class Controller: UIViewController {
+        var bottom: CGFloat = 0 { didSet { apply() } }
+        var handledReselection = 0
+
+        override func loadView() {
+            view = UIView()
+            view.isUserInteractionEnabled = false
+            view.backgroundColor = .clear
+        }
+
+        override func didMove(toParent parent: UIViewController?) {
+            super.didMove(toParent: parent)
+            apply()
+        }
+
+        override func viewWillAppear(_ animated: Bool) {
+            super.viewWillAppear(animated)
+            apply()
+        }
+
+        /// The controller the tab bar controller holds for this tab: its safe area reaches every page in the tab.
+        private var tabRoot: UIViewController? {
+            var current = parent
+            while let controller = current {
+                if controller.parent is UITabBarController { return controller }
+                current = controller.parent
+            }
+            return nil
+        }
+
+        private func apply() {
+            guard let root = tabRoot, root.additionalSafeAreaInsets.bottom != bottom else { return }
+            root.additionalSafeAreaInsets.bottom = bottom
+        }
+
+        func popToRoot() {
+            guard let root = tabRoot else { return }
+            var queue = [root]
+            while !queue.isEmpty {
+                let controller = queue.removeFirst()
+                if let navigation = controller as? UINavigationController {
+                    if navigation.viewControllers.count > 1 { navigation.popToRootViewController(animated: true) }
+                    return
+                }
+                queue.append(contentsOf: controller.children)
+            }
+        }
     }
 }
 #endif

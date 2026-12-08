@@ -1080,6 +1080,9 @@ public struct LioHome<MenuContent: View>: View {
                 .buttonStyle(.plain)
                 .lioFloatingSurface(Circle(), interactive: true, style: .clear)
                 .accessibilityLabel(language.text("Menu", "菜单"))
+                // New chat lives in the menu now; its old header shortcut was disabled while the chat could not switch,
+                // and the smoke checks read that as "ready". The menu stays usable, so it says "busy" instead.
+                .accessibilityValue(canSwitchChat ? "" : language.text("Busy", "处理中"))
                 .accessibilityIdentifier("lio.menu")
                 Spacer(minLength: 0)
                 chatRightControls
@@ -1097,6 +1100,7 @@ public struct LioHome<MenuContent: View>: View {
         if showsTools && !chatControlsSuspended {
             LioEmergencySupportButton(language: language, headerCircle: true) {
                 typing = false
+                attachmentsOpen = false
                 showsEmergencySupport = true
             }
         } else {
@@ -1364,7 +1368,8 @@ public struct LioHome<MenuContent: View>: View {
         .frame(maxWidth: LioGlassMetrics.maxBarWidth)
         .padding(.horizontal, LioGlassMetrics.edge)
         .padding(.top, LioTheme.Spacing.xs)
-        .padding(.bottom, typing ? LioTheme.Spacing.xs : LioGlassMetrics.composerToTabs)
+        // The chat is always a tab: the band its tab reserves already ends 12pt above the floating bar.
+        .padding(.bottom, typing ? LioTheme.Spacing.xs : 0)
         .frame(maxWidth: .infinity)
         .onChange(of: typing) { _, focused in if focused { attachmentsOpen = false } }
         .onChange(of: tab) { _, _ in attachmentsOpen = false }
@@ -1442,7 +1447,7 @@ public struct LioHome<MenuContent: View>: View {
                 .accessibilityIdentifier("lio.attach.unavailable")
         }
         .frame(width: 236, alignment: .leading)
-        .lioFloatingSurface(RoundedRectangle(cornerRadius: 22, style: .continuous), style: .clear)
+        .lioFloatingSurface(RoundedRectangle(cornerRadius: LioGlassMetrics.menuCorner, style: .continuous), style: .clear)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lio.attach.menu")
         .accessibilityAction(.escape) { attachmentsOpen = false }
