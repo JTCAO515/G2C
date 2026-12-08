@@ -34,6 +34,10 @@ AUDIENCE_ENV={'apple':'CJ_FORMAL_SIGNIN_APPLE_AUDIENCE','google':'CJ_FORMAL_SIGN
 # Local development only: a JWKS document standing in for Apple/Google. Refused on hk-beta.
 TEST_JWKS_ENV='CJ_FORMAL_SIGNIN_TEST_JWKS_JSON'
 TEST_MAILER_ENV='CJ_FORMAL_SIGNIN_TEST_MAILER'
+# #1883 real email codes: Aliyun DirectMail (Singapore), worker.env only. The switch is off unless it says
+# 'directmail'; the three credentials are read only then. JT creates and writes them himself.
+MAILER_ENV='CJ_FORMAL_SIGNIN_MAILER'
+DIRECTMAIL_ENV=('CJ_DIRECTMAIL_ACCESS_KEY_ID','CJ_DIRECTMAIL_ACCESS_KEY_SECRET','CJ_DIRECTMAIL_ACCOUNT_NAME')
 
 OPTIONS_VERSION='ACCOUNT-signin-options.1'
 NONCE_VERSION='ACCOUNT-signin-nonce.1'
@@ -65,7 +69,7 @@ def enabled_methods(environ=os.environ):
 
 # Worker ------------------------------------------------------------------------------------------
 class LogMailer:
-    """Local development: the code goes to stderr. Refused on hk-beta (no real mail before P3)."""
+    """Local development: the code goes to stderr. Refused on hk-beta, which sends real mail only (DirectMail)."""
 
     def send_code(self,email,code,language):
         print(f'FORMAL_SIGNIN_TEST_CODE {code}',file=sys.stderr,flush=True)
@@ -114,10 +118,19 @@ def load_worker(environ=os.environ,*,connect=None,mailer=None):
             if not audience:raise ValueError('explicit provider audience required')
             keys=ProviderKeys(provider,audience)  # the provider's published key set, fetched lazily
         profiles[provider]=core.ProviderProfile(provider,environ.get(AUDIENCE_ENV[provider],''),keys)
+    real_mail=environ.get(MAILER_ENV,'')
+    if real_mail not in ('','directmail'):raise ValueError('explicit formal sign-in mailer required')
     if mailer is None and 'email' in methods:
-        if hk or environ.get(TEST_MAILER_ENV)!='log':
+        if real_mail=='directmail':
+            if TEST_MAILER_ENV in environ:raise ValueError('one formal sign-in mailer required')
+            from cj_auth.directmail import DirectMail
+            if any(name not in environ for name in DIRECTMAIL_ENV):
+                raise ValueError('explicit DirectMail credentials required')
+            mailer=DirectMail(*(environ[name] for name in DIRECTMAIL_ENV))
+        elif hk or environ.get(TEST_MAILER_ENV)!='log':
             raise ValueError('formal sign-in mailer unavailable')
-        mailer=LogMailer()
+        else:
+            mailer=LogMailer()
     if connect is None:
         uri=environ.get(DATABASE_ENV)
         if not uri:raise ValueError('explicit signin worker database required')
