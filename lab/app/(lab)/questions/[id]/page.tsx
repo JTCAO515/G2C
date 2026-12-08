@@ -1,17 +1,21 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CHECK_CATALOG } from '@/lib/checks';
+import { QUESTION_EVIDENCE } from '@/lib/question-evidence';
+import { ROUND_SOURCES, type RoundSource } from '@/lib/config';
+import { roundMode } from '@/lib/models';
 import { one, q } from '@/lib/db';
 import { runQuestion, setQuestionStatus, setReference } from '../../../actions';
 import { ScoreTag, Scenario, SOURCE, Turns, when } from '../../../ui';
 
 export default async function QuestionPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const mode = roundMode();
   const [question, rounds, scores] = await Promise.all([
   one<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; checks: Record<string, any>; why: string | null; origin: string | null; reference_answer: string | null; status: string; runs: number; avg_score: number | null; created_at: string }>(
-    `select * from questions where id = $1`, [id]),
-  q<{ id: string; created_at: string; status: string; review_reason: string | null }>(
-    `select id, created_at, status, review_reason from rounds where question_id = $1 order by created_at desc limit 30`, [id]),
+    `${QUESTION_EVIDENCE} select * from mode_questions where id = $2`, [mode, id]),
+  q<{ id: string; created_at: string; status: string; data_mode: RoundSource; review_reason: string | null }>(
+    `select id, created_at, status, data_mode, review_reason from rounds where question_id = $1 order by created_at desc limit 30`, [id]),
   q<{ round_id: string; label: string; composite: number | null; error: string | null }>(
     `select a.round_id, c.label, a.composite, a.error from answers a join contestants c on c.id = a.contestant_id
      join rounds r on r.id = a.round_id where r.question_id = $1 order by c.grp desc, c.created_at`, [id]),
@@ -35,7 +39,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ id: s
           <span className="tag">{question.locale === 'zh' ? '中文' : '英文'}</span>
           <span className="tag accent">{SOURCE[question.source] ?? question.source}{question.source === 'generated' ? ` · ${question.author}` : ''}</span>
           {question.status !== 'active' && <span className="tag warn">已停用</span>}
-          <span className="small muted" style={{ marginLeft: 'auto' }}>{when(question.created_at)} · 跑过 {question.runs} 次 · 现役得分 <ScoreTag value={question.avg_score} /></span>
+          <span className="small muted" style={{ marginLeft: 'auto' }}>{when(question.created_at)} · {ROUND_SOURCES[mode]}跑过 {question.runs} 次 · 现役得分 <ScoreTag value={question.avg_score} /></span>
         </div>
         <Turns turns={question.turns} />
         {question.why && <div className="small muted">出题意图：{question.why}</div>}
@@ -74,6 +78,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ id: s
               <td className="small muted" style={{ width: 120 }}><Link href={`/rounds/${r.id}?reveal=1`}>{when(r.created_at)}</Link></td>
               <td>
                 <div className="tags">
+                  <span className="tag">{ROUND_SOURCES[r.data_mode]}</span>
                   {r.status === 'running' && <span className="tag warn">进行中</span>}
                   {scores.filter((s) => s.round_id === r.id).map((s, i) => (
                     <span key={i} className="tag">{s.label}：{s.error ? '出错' : s.composite === null ? '未评' : Math.round(s.composite)}</span>

@@ -12,6 +12,7 @@ import { injectionApplies, injectionAppliesAtTurn, withInjection, type Injection
 import { isTargetedMaxRule } from './targeted-max.ts';
 import { MAX_CALL_MS, RETRY_MAX_TOKENS, retryBudgetMs, retryReason, type TurnRetry } from './max-retry.ts';
 import { benchmarkConclusion, matrixEvidence, readMatrix, saveMatrix, type Matrix } from './matrix';
+import { QUESTION_EVIDENCE } from './question-evidence';
 import { answerQuality } from './model-scorecard';
 import { COMPARISON_MAX_ATTEMPTS, COMPARISON_REPEATS } from './paired-evidence';
 import { AUTHOR_MODELS, JUDGE_MODELS } from './model-policy';
@@ -158,21 +159,22 @@ export async function tick(opts: { questionId?: string; matrixId?: string; force
 
 // ---------- questions ----------
 export async function pickQuestion(id?: string): Promise<Question | undefined> {
-  if (id) return one<Question>(`select * from questions where id = $1`, [id]);
+  const mode = roundMode();
+  if (id) return one<Question>(`${QUESTION_EVIDENCE} select * from mode_questions where id = $2`, [mode, id]);
   // JT's own questions that have not been answered yet always go first.
-  const mine = await one<Question>(`select * from questions where status = 'active' and priority > 0 and runs = 0 order by created_at limit 1`);
+  const mine = await one<Question>(`${QUESTION_EVIDENCE} select * from mode_questions where status = 'active' and priority > 0 and runs = 0 order by created_at limit 1`, [mode]);
   if (mine) return mine;
   const roll = Math.random();
   if (roll < 0.4) {
     const comparison = await one<Question>(
-      `select q.*, i.report_id as comparison_report
+      `${QUESTION_EVIDENCE} select q.*, i.report_id as comparison_report
        from harness_items i cross join lateral jsonb_array_elements_text(i.details->'question_ids') selected(id)
-       join questions q on q.id = selected.id and q.status = 'active'
+       join mode_questions q on q.id = selected.id and q.status = 'active'
        where i.test_status = 'running'
-         and coalesce((i.test_result->'by_question'->q.id->>'n')::int, 0) < $1
-         and coalesce((i.test_result->'by_question'->q.id->>'attempts')::int, 0) < $2
+         and coalesce((i.test_result->'by_question'->q.id->>'n')::int, 0) < $2
+         and coalesce((i.test_result->'by_question'->q.id->>'attempts')::int, 0) < $3
        order by coalesce((i.test_result->'by_question'->q.id->>'attempts')::int, 0), i.created_at, q.id limit 1`,
-      [COMPARISON_REPEATS, COMPARISON_MAX_ATTEMPTS],
+      [mode, COMPARISON_REPEATS, COMPARISON_MAX_ATTEMPTS],
     );
     if (comparison) return comparison;
     // Open-ended injections only play on questions their trigger matches.
@@ -181,30 +183,31 @@ export async function pickQuestion(id?: string): Promise<Question | undefined> {
   }
   if (roll < 0.3) {
     const targeted = await one<Question>(
-      `select q.* from harness_items i join questions q on q.id = i.details->>'question_id'
+      `${QUESTION_EVIDENCE} select q.* from harness_items i join mode_questions q on q.id = i.details->>'question_id'
        where i.test_status = 'running' and q.status = 'active'
-       order by coalesce((i.test_result->>'n')::int, 0), i.created_at limit 1`);
+       order by coalesce((i.test_result->>'n')::int, 0), i.created_at limit 1`, [mode]);
     if (targeted) return targeted;
   }
   if (roll < 0.5) {
     const multiTurn = await one<Question>(
-      `select * from questions where status = 'active' and jsonb_array_length(turns) > 1 order by runs asc, random() limit 1`);
+      `${QUESTION_EVIDENCE} select * from mode_questions where status = 'active' and jsonb_array_length(turns) > 1 order by runs asc, random() limit 1`, [mode]);
     if (multiTurn) return multiTurn;
   }
   if (roll < 0.7) {
     // The weakest questions for the production baseline get replayed so changes show up where they matter.
     // Until something has been played (a fresh database) there is nothing to replay: fall through to the least played.
-    const weak = await one<Question>(`select * from questions where status = 'active' and runs > 0 order by coalesce(avg_score, 0) asc, random() limit 1`);
+    const weak = await one<Question>(`${QUESTION_EVIDENCE} select * from mode_questions where status = 'active' and avg_score is not null order by avg_score asc, random() limit 1`, [mode]);
     if (weak) return weak;
   }
-  if (roll < 0.8) return one<Question>(`select * from questions where status = 'active' and priority > 0 order by random() limit 1`)
-    .then((x) => x ?? one<Question>(`select * from questions where status = 'active' order by runs asc, random() limit 1`));
-  return one<Question>(`select * from questions where status = 'active' order by runs asc, random() limit 1`);
+  if (roll < 0.8) return one<Question>(`${QUESTION_EVIDENCE} select * from mode_questions where status = 'active' and priority > 0 order by random() limit 1`, [mode])
+    .then((x) => x ?? one<Question>(`${QUESTION_EVIDENCE} select * from mode_questions where status = 'active' order by runs asc, random() limit 1`, [mode]));
+  return one<Question>(`${QUESTION_EVIDENCE} select * from mode_questions where status = 'active' order by runs asc, random() limit 1`, [mode]);
 }
 
 /** A question for the running injection experiment that has the fewest paired rounds, one it has not answered yet if
  * possible. An experiment whose trigger matches nothing in the question bank gets a note saying so. */
 async function injectionQuestion(): Promise<Question | undefined> {
+  const mode = roundMode();
   const running = await q<{ id: string; item: string; inject: Injection }>(
     `select c.id, i.id as item, c.inject from contestants c join harness_items i on i.id = c.harness_item
      where c.enabled and c.inject is not null and i.test_status = 'running' and i.details->'question_ids' is null
@@ -212,14 +215,14 @@ async function injectionQuestion(): Promise<Question | undefined> {
   for (const r of running) {
     const scenarios = r.inject.when?.scenarios?.length ? r.inject.when.scenarios : null;
     const pool = (await q<Question>(
-      `select * from questions where status = 'active' and ($1::text[] is null or scenario = any($1::text[]))`, [scenarios]))
+      `${QUESTION_EVIDENCE} select * from mode_questions where status = 'active' and ($2::text[] is null or scenario = any($2::text[]))`, [mode, scenarios]))
       .filter((question) => injectionApplies(r.inject.when, question));
     if (!pool.length) {
       await q(`update harness_items set test_note = '题库里没有命中这个条件的题：加几道题或放宽条件' where id = $1 and test_note is null`, [r.item]);
       continue;
     }
     const answered = new Set((await q<{ question_id: string }>(
-      `select distinct r.question_id from answers a join rounds r on r.id = a.round_id where a.contestant_id = $1`, [r.id]))
+      `select distinct r.question_id from answers a join rounds r on r.id = a.round_id where a.contestant_id = $1 and r.data_mode = $2`, [r.id, mode]))
       .map((row) => row.question_id));
     const fresh = pool.filter((question) => !answered.has(question.id));
     const choices = (fresh.length ? fresh : pool).sort((a, b) => a.runs - b.runs);
@@ -232,7 +235,7 @@ async function injectionQuestion(): Promise<Question | undefined> {
 export async function generateQuestions(settings: Settings, count: number, trackWork = false): Promise<number> {
   const model = await rotate('generator', settings.generators);
   const weak = (await q<{ scenario: string; locale: string }>(
-    `select scenario, locale from questions where avg_score is not null group by scenario, locale order by avg(avg_score) asc limit 3`,
+    `${QUESTION_EVIDENCE} select scenario, locale from mode_questions where avg_score is not null group by scenario, locale order by avg(avg_score) asc limit 3`, [roundMode()],
   )).map((r) => `${r.scenario}/${r.locale}`);
   const coverage = (await q<{ scenario: string; locale: string; n: number }>(
     `select scenario, locale, count(*)::int as n from questions where status = 'active' group by scenario, locale order by scenario, locale`,
@@ -574,15 +577,6 @@ async function playEvaluationRound(
     if (!reasons.length && (pending?.n ?? 0) < 20 && Math.random() < settings.reviewRandomRate) reasons.push('随机抽查');
     await q(`update rounds set status = 'done', disagreement = $2, needs_review = $3, review_reason = $4 where id = $1`,
       [roundId, spread, reasons.length > 0, reasons.join('、') || null]);
-
-    const baseline = await one<{ composite: number }>(
-      `select composite from answers where round_id = $1 and contestant_id = $2`, [roundId, LIVE_ID]);
-    await q(
-      `update questions set runs = runs + 1,
-         avg_score = case when $2::double precision is null then avg_score
-                          when avg_score is null then $2 else avg_score * 0.6 + $2 * 0.4 end where id = $1`,
-      [question.id, baseline?.composite ?? null],
-    );
   }
   if (!fakeMode()) {
     // A production smoke check needs to tell which providers returned, without recording any dialogue here.

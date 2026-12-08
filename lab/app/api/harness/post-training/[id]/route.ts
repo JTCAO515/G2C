@@ -9,12 +9,12 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const { id } = await params;
   const job = await readPostTraining(id);
   if (!job) return new Response('not found', { status: 404 });
-  const { matrix, benchmark, transfer, decision } = await postTrainingEvidence(job);
+  const { matrix, mode, benchmark, transfer, decision } = await postTrainingEvidence(job);
   const url = new URL(request.url);
   const structured = url.searchParams.get('format') === 'json';
   const report = {
     version: 1, method: 'evidence-conditioned-harness-rule-distillation',
-    status: job.stage, evidenceMode: job.fake ? 'fake' : 'real', sourceCommit: job.sourceCommit,
+    status: job.stage, evidenceMode: mode, sourceCommit: job.sourceCommit,
     sourceExperiment: job.sourceId, targetFile: harnessMap.prompt_file, teacher: job.teacher,
     artifact: job.artifact, independentReview: job.review, holdoutFingerprint: job.holdoutFingerprint,
     holdoutCount: job.holdout.length, holdoutRoundCount: matrix?.rounds.length ?? 0,

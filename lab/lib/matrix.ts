@@ -1,5 +1,5 @@
 import { ANSWER_MODELS, BENCHMARK_VERSION, DEEPSEEK_FLASH, HY4_FLASH, JUDGE_MODELS, QWEN_FLASH, canAnswer } from './model-policy';
-import { LIVE_ID, PRODUCTION_MODEL } from './config';
+import { LIVE_ID, PRODUCTION_MODEL, ROUND_SOURCES, type RoundSource } from './config';
 import { invariants, json, newId, one, q } from './db';
 import type { Question } from './engine';
 import { harnessMap } from './harness-map';
@@ -255,14 +255,29 @@ type MatrixAnswer = {
   first_token_ms: number | null; input_tokens: number | null; output_tokens: number | null; cached_tokens: number | null; turns: number | null;
 };
 
+export const MATRIX_SOURCES = { ...ROUND_SOURCES, mixed: '混合来源' } as const;
+
+export async function roundHistory(ids: string[]) {
+  return q<{ id: string; status: string; error: string | null; data_mode: RoundSource }>(
+    `select id, status, error, data_mode from rounds where id = any($1::text[])`, [ids]);
+}
+
+export function historyMode(ids: string[], rounds: Awaited<ReturnType<typeof roundHistory>>): keyof typeof MATRIX_SOURCES {
+  if (!rounds.length || rounds.length !== ids.length) return 'unknown';
+  const modes = new Set(rounds.map((round) => round.data_mode));
+  return modes.size === 1 ? rounds[0].data_mode : 'mixed';
+}
+
 export async function matrixEvidence(matrix: Matrix) {
   const revisedQuality = !!matrix.suite || matrix.scoring === 'quality-v2';
   const anchorModel = matrix.cells.find((cell) => cell.model === PRODUCTION_MODEL)?.model ?? matrix.cells[0].model;
-  const [rounds, answers, pairs] = await Promise.all([
-    q<{ id: string; status: string; error: string | null }>(`select id, status, error from rounds where id = any($1::text[])`, [matrix.rounds]),
+  const rounds = await roundHistory(matrix.rounds);
+  const mode = historyMode(matrix.rounds, rounds);
+  const matchesPlan = mode === (matrix.fake ? 'fake' : 'real');
+  const [historyAnswers, pairs] = await Promise.all([
     q<MatrixAnswer>(`select round_id, contestant_id, error, final_text, rule_checks, turn_ms, first_token_ms,
       input_tokens, output_tokens, cached_tokens, turns from answers where round_id = any($1::text[]) order by created_at, id`, [matrix.rounds]),
-    q<MatrixComparison>(
+    matchesPlan ? q<MatrixComparison>(
       `with cells as (
          select * from jsonb_to_recordset($2::jsonb) as cell(id text, model text, variant text)
        ), comparisons as (
@@ -300,9 +315,9 @@ export async function matrixEvidence(matrix: Matrix) {
            'wait', wait_delta, 'generation', generation_delta
          )) as samples
        from comparisons where tc is not null and bc is not null group by id, kind`,
-       [matrix.rounds, json(matrix.cells), anchorModel, matrix.suite?.kind === 'depth', revisedQuality]),
+       [matrix.rounds, json(matrix.cells), anchorModel, matrix.suite?.kind === 'depth', revisedQuality]) : [],
   ]);
-  return { rounds, answers, pairs, anchorModel };
+  return { mode, rounds, historyAnswers, answers: matchesPlan ? historyAnswers : [], pairs, anchorModel };
 }
 
 export function benchmarkConclusion(matrix: Matrix, data: Awaited<ReturnType<typeof matrixEvidence>>) {
@@ -361,7 +376,7 @@ export function benchmarkConclusion(matrix: Matrix, data: Awaited<ReturnType<typ
   const stable = sensitivity.every((profile) => profile.clear && profile.id === sensitivity[0].id);
   return {
     rows,
-    winner: settled && stable && !matrix.fake ? rows.find((row) => row.cell.id === sensitivity[0].id) ?? null : null,
+    winner: settled && stable && data.mode === 'real' ? rows.find((row) => row.cell.id === sensitivity[0].id) ?? null : null,
     qualified: qualified.length, settled, stable, sensitivity, weights: MODEL_WEIGHTS,
   };
 }

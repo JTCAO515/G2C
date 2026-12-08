@@ -1,6 +1,6 @@
 import { isSignedIn } from '@/lib/auth';
 import { harnessMap } from '@/lib/harness';
-import { benchmarkConclusion, matrixEvidence, matrixVerdict, readMatrix } from '@/lib/matrix';
+import { benchmarkConclusion, matrixEvidence, MATRIX_SOURCES, matrixVerdict, readMatrix } from '@/lib/matrix';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,8 +30,10 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     repository: 'JTCAO515/G2C',
     targetFiles: [harnessMap.prompt_file],
     matrix,
+    evidenceMode: evidence.mode,
     rounds,
     answers,
+    historyAnswers: evidence.historyAnswers.length > answers.length ? evidence.historyAnswers : undefined,
     observations,
     crossModelAnchor: anchorModel,
     conclusion,
@@ -39,7 +41,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     productValidation: 'unrun',
   }, null, 2) : [
     '# G2C Harness 同题实测交接',
-    `- 实验编号：${id} · 状态 ${matrix.state} · 数据 ${matrix.fake ? '假模型' : '真模型'}`,
+    `- 实验编号：${id} · 状态 ${matrix.state} · 数据 ${MATRIX_SOURCES[evidence.mode]}`,
     `- 问题：${matrix.question.turns.join(' → ')}`,
     `- 要解决的问题：${matrix.hypothesis}`,
     `- 目标文件：\`${harnessMap.prompt_file}\`。快照 ${matrix.sourceCommit}，实际实验基线 ${matrix.variants[0].promptId}。`,
@@ -58,7 +60,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     ]),
     '',
     '## 原答和裁判证据',
-    ...matrix.rounds.map((round) => `- [${round}](${url.origin}/rounds/${round}?reveal=1)`),
+    ...matrix.rounds.map((id) => `- [${id}](${url.origin}/rounds/${id}?reveal=1) · ${MATRIX_SOURCES[rounds.find((round) => round.id === id)?.data_mode ?? 'unknown']}`),
     '',
     '## 给 Codex / Claude Code 的复验说明',
     ...verification.map((line) => `- ${line}`),
