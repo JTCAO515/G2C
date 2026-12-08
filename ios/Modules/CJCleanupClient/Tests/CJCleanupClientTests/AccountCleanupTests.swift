@@ -353,6 +353,55 @@ private struct AccountIntercept: ClientTransport {
         #expect(try h.secure.record().confirmation == nil)
         #expect(h.server.requests.count == 2)
     }
+    // MARK: CLEANUP-API@1.1 (#2408)
+
+    private static let appleCode = "c0ffee.Apple-auth_code.0123456789abcdef"
+
+    @Test func appleCodeTravelsOnlyInTheConfirmationBodyNeverInTheSecureRecord() async throws {
+        let h = try AccountHarness(); let original = try await h.prepare()
+        var seen: [Data] = []
+        h.beforeConfirmation = { seen.append(h.secure.bytes ?? Data()) }
+        let work = try h.client.prepareConfirmation(operationID: original.operationID, registryDigest: original.registryDigest,
+                                                    confirmation: "DELETE_ACCOUNT", appleAuthorizationCode: Self.appleCode)
+        let durable = try #require(try h.secure.record().confirmation)
+        let fields = try #require(try JSONSerialization.jsonObject(with: durable) as? [String: String])
+        #expect(fields == ["version":"CLEANUP-API@1", "registry_digest":original.registryDigest, "confirmation":"DELETE_ACCOUNT"])
+        try await h.client.perform(work)
+        let sent = try #require(h.server.requests.last { $0.operation == "confirmAccountCleanupV1" }?.body)
+        let wire = try #require(try JSONSerialization.jsonObject(with: sent) as? [String: String])
+        #expect(wire == ["version":"CLEANUP-API@1.1", "registry_digest":original.registryDigest, "confirmation":"DELETE_ACCOUNT",
+                         "apple_authorization_code":Self.appleCode])
+        let needle = Data(Self.appleCode.utf8)
+        for bytes in seen + [h.secure.bytes ?? Data(), h.sdkStore.bytes ?? Data()] { #expect(bytes.range(of: needle) == nil) }
+        #expect(h.server.requests.filter { $0.operation == "confirmAccountCleanupV1" }.count == 1)
+    }
+
+    @Test(arguments: ["", "short-code-15ch", "has space in it here", "plus+sign+not+allowed", "ünïcödé-ünïcödé-x",
+                      String(repeating: "a", count: 1025)])
+    func appleCodeOutsideTheGrammarSendsNothingAndStagesNothing(_ code: String) async throws {
+        let h = try AccountHarness(); let original = try await h.prepare()
+        #expect(throws: CleanupFailure.unavailable) {
+            try h.client.prepareConfirmation(operationID: original.operationID, registryDigest: original.registryDigest,
+                                             confirmation: "DELETE_ACCOUNT", appleAuthorizationCode: code)
+        }
+        #expect(try h.secure.record().confirmation == nil)
+        #expect(h.server.requests.filter { $0.operation == "confirmAccountCleanupV1" }.isEmpty)
+        #expect(AccountCleanupClient.appleAuthorizationCodeAccepted(String(repeating: "a", count: 16)))
+        #expect(AccountCleanupClient.appleAuthorizationCodeAccepted(String(repeating: "Z9._-", count: 204) + "abcd"))
+    }
+
+    @Test func stagedAppleConfirmationResumesAsTheDurableAt1BytesAfterReconstruction() async throws {
+        let h = try AccountHarness(); let original = try await h.prepare()
+        _ = try h.client.prepareConfirmation(operationID: original.operationID, registryDigest: original.registryDigest,
+                                             confirmation: "DELETE_ACCOUNT", appleAuthorizationCode: Self.appleCode)
+        let durable = try h.secure.record().confirmation
+        h.client = try h.ordinary()  // the process ended before the HTTP exit: the code is gone with it
+        let resumed = try h.client.prepareStagedConfirmation(operationID: original.operationID, registryDigest: original.registryDigest,
+                                                             confirmation: "DELETE_ACCOUNT")
+        try await h.client.perform(resumed)
+        #expect(h.server.requests.filter { $0.operation == "confirmAccountCleanupV1" }.map(\.body) == [durable])
+    }
+
     @Test func stagedUnsentConfirmationCanResumeOriginalBytesButUnknownCannot() async throws {
         let h = try AccountHarness(); let original = try await h.prepare()
         _ = try h.confirmation(original)

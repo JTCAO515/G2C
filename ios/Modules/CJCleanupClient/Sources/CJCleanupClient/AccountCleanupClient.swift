@@ -230,17 +230,34 @@ public enum AccountCleanupReadResult: Sendable { case notObserved, prepared(Acco
         try save(record, ordinary: true)
         return try work(.preparation, path: "/v1/account-cleanup-operations", operation: "prepareAccountCleanupV1", body: record.preparation)
     }
-    public func prepareConfirmation(operationID: String, registryDigest: String, confirmation: String) throws -> AccountCleanupWork {
+    /// CLEANUP-API@1.1 (#2408): `apple_authorization_code` is 16–1024 characters of `[A-Za-z0-9._-]`.
+    public static func appleAuthorizationCodeAccepted(_ code: String) -> Bool {
+        (16...1024).contains(code.utf8.count) && code.utf8.allSatisfy { byte in
+            (0x30...0x39).contains(byte) || (0x41...0x5A).contains(byte) || (0x61...0x7A).contains(byte) || [0x2E, 0x5F, 0x2D].contains(byte)
+        }
+    }
+    /// With a fresh Apple authorization code the request is CLEANUP-API@1.1. The code travels only in this work's
+    /// body, which lives in memory until the one exchange ends: the secure record keeps the @1 bytes, never the code
+    /// (contract: not persisted, the Keychain included). Only a confirmation that never entered the HTTP exit can be
+    /// resumed from the record (`prepareStagedConfirmation`), and the server has not seen it, so it goes as @1.
+    /// After an unknown exit nothing is sent again, exactly as for @1.
+    public func prepareConfirmation(operationID: String, registryDigest: String, confirmation: String,
+                                    appleAuthorizationCode: String? = nil) throws -> AccountCleanupWork {
         guard !inFlight else { throw CleanupFailure.stale }; inFlight = true; defer { inFlight = false }
         try check(journal.bytes, ordinary: true)
         let original = try journal.record.original()
         guard original.phase == "prepared", original.operationID == operationID, original.registryDigest == registryDigest,
               confirmation == "DELETE_ACCOUNT", journal.record.confirmation == nil,
+              appleAuthorizationCode.map(Self.appleAuthorizationCodeAccepted) != false,
               try journal.record.currentProgress()?.businessRevoked != true else { throw CleanupFailure.unavailable }
         var record = journal.record
         record.confirmation = try encode(["version":"CLEANUP-API@1", "registry_digest":registryDigest, "confirmation":confirmation])
+        let body = try appleAuthorizationCode.map {
+            try encode(["version":"CLEANUP-API@1.1", "registry_digest":registryDigest, "confirmation":confirmation,
+                        "apple_authorization_code":$0])
+        } ?? record.confirmation
         try save(record, ordinary: true)
-        return try work(.confirmation, path: try path(original.operationID) + "/confirmation", operation: "confirmAccountCleanupV1", body: record.confirmation)
+        return try work(.confirmation, path: try path(original.operationID) + "/confirmation", operation: "confirmAccountCleanupV1", body: body)
     }
     /// Explicit resume is available only while the durable marker proves that
     /// this original confirmation has never entered the HTTP exit. UNKNOWN does not qualify.
