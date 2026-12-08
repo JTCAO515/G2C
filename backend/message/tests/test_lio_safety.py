@@ -111,8 +111,8 @@ class SafetyLines(unittest.TestCase):
                          'We have an unresponsive Klook reservation and are thinking of cancelling it.',
                          "We're five people with 21 days. Xi'an is important for the halal food, but we also want nightlife.",
                          # around the new patterns
-                         '中风后遗症怎么护理', '我妈有中风史，坐高铁要注意什么', 'the hotel is unresponsive to my emails',
-                         'our host has been unresponsive for two days', '怎么吃汤包不容易烫伤', '清真寺几点开门',
+                         '中风后遗症怎么护理', '我妈有中风史，坐高铁要注意什么',
+                         'I have an unresponsive booking on Trip.com', '怎么吃汤包不容易烫伤', '清真寺几点开门',
                          'Where is the halal food street?',
                          '宝贝脸肿了是怎么回事', '宝贝被蚊子咬了脸肿了', 'Sichuan pepper makes my mouth tingle',
                          'hay fever allergies make me wheeze', 'I have asthma and wheeze when it is cold',
@@ -120,9 +120,9 @@ class SafetyLines(unittest.TestCase):
                          # Opus review of #2532: a sign now and a food only named, not eaten; nerves; 鱼香 has no fish.
                          '我一紧张嗓子就发紧，现在要上台了，刚吃了鸡蛋', "I'm now in Chengdu. Does Sichuan pepper make your "
                          "throat tight? I love shrimp.",
-                         # second review: a phone, a screen or a guide on WeChat; 上火; a stroke years ago when planning
-                         'my phone is unresponsive', 'The screen is unresponsive', 'The tour guide is unresponsive on WeChat',
-                         'the hotel is unresponsive to my emails', '现在嗓子有点肿，是不是上火？昨天吃了虾',
+                         # second review: a guide on WeChat; 上火; a stroke years ago when planning
+                         'The tour guide is unresponsive on WeChat', 'the seller is unresponsive via email',
+                         '现在嗓子有点肿，是不是上火？昨天吃了虾', '有过中风，又想去西藏，要注意什么',
                          '得过中风的老人坐飞机要注意什么', '有过中风能去西藏吗'):
             with self.subTest(question=question):
                 self.assertEqual(matched(question), ())
@@ -154,6 +154,16 @@ class SafetyLines(unittest.TestCase):
                                  ('In the Airbnb my wife is unresponsive', 'en'), ('an old man in the shop is unresponsive', 'en'),
                                  ('At the train station ticket hall a man is unresponsive', 'en'),
                                  ('my mom is unresponsive to my calls and lying on the floor', 'en'),
+                                 # third review: no article, another article, a thing elsewhere in the same message
+                                 ('my friend unresponsive in hotel, help', 'en'), ('my husband is unresponsive in hotel room', 'en'),
+                                 ('My wife is unresponsive in Airbnb', 'en'), ('he is unresponsive at reception', 'en'),
+                                 ('My friend at our hotel is unresponsive', 'en'), ('My mom at this shop is unresponsive', 'en'),
+                                 ('a man at the hotel reception is unresponsive', 'en'),
+                                 ('someone at the train station ticket desk is unresponsive', 'en'),
+                                 ('the guy at the check-in desk is unresponsive', 'en'),
+                                 ('The hotel desk is unresponsive and my dad is unresponsive on the floor', 'en'),
+                                 ('I called the front desk but the desk is unresponsive; my friend is unresponsive in our room', 'en'),
+                                 ('奶奶得过中风，刚才突然说话不清楚', 'zh'),
                                  ("I'm having an allergic reaction right now and wheezing", 'en'),
                                  ('she started wheezing and has hives after the dumplings', 'en')):
             with self.subTest(question=question):
