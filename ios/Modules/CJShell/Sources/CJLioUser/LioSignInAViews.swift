@@ -758,12 +758,20 @@ struct LioSignInASecureField: UIViewRepresentable {
         field.returnKeyType = returnKey
         // Act only when the binding changes, never on a mismatch: a tap makes the field first responder before the
         // binding catches up, and a stale `false` must not take the keyboard away again.
+        // The deferred call checks the binding again when it runs: on iOS 26 a tap from the email field to the
+        // password field renders once more with the email field's old `true`, and acting on that pass pulled the
+        // keyboard back to the email field.
         if focused != context.coordinator.lastFocused {
             context.coordinator.lastFocused = focused
+            let coordinator = context.coordinator
             if focused, !field.isFirstResponder {
-                DispatchQueue.main.async { if field.window != nil, !field.isFirstResponder { field.becomeFirstResponder() } }
+                DispatchQueue.main.async {
+                    if coordinator.parent.focused, field.window != nil, !field.isFirstResponder { field.becomeFirstResponder() }
+                }
             } else if !focused, field.isFirstResponder {
-                DispatchQueue.main.async { if field.isFirstResponder { field.resignFirstResponder() } }
+                DispatchQueue.main.async {
+                    if !coordinator.parent.focused, field.isFirstResponder { field.resignFirstResponder() }
+                }
             }
         }
     }

@@ -1035,13 +1035,13 @@ def test_demo_schema_keeps_signin_admin_nologin():
             else:rows=[(self.match if 'cj_signin_email_match' in statement else self.login,)]
             return SimpleNamespace(fetchall=lambda:rows)
     # The gated loop (_login_gated_roles_nologin) keeps cj_signin_admin NOLOGIN; the guard after it adds the 0066 checks.
-    db=Db(True);demo_schema._gated_role_nologin(db,'cj_signin_admin',apply=True);demo_schema._signin_email_match_guard(db)
+    db=Db(True);demo_schema._gated_role_nologin(db,'cj_signin_admin',apply=True);demo_schema.require_signin_email_match(db)
     assert db.statements[0]=='ALTER ROLE cj_signin_admin NOLOGIN' and db.login is False
     assert any('aclexplode' in statement for statement in db.statements)
     with pytest.raises(ValueError,match='must stay NOLOGIN'):demo_schema._gated_role_nologin(Db(True),'cj_signin_admin',apply=False)
-    with pytest.raises(ValueError,match='email match role must stay NOLOGIN'):demo_schema._signin_email_match_guard(Db(False,True))
+    with pytest.raises(ValueError,match='email match role must stay NOLOGIN'):demo_schema.require_signin_email_match(Db(False,True))
     source=Path(demo_schema.__file__).read_text()
-    assert source.count("lineage=release['lineage'])\n            if target>=SIGNIN_ADMIN_SCHEMA:_signin_email_match_guard(db)\n")==3
+    assert source.count("lineage=release['lineage'])\n            if target>=SIGNIN_ADMIN_SCHEMA:require_signin_email_match(db)\n")==3
     assert demo_schema.SIGNIN_ADMIN_SCHEMA==66 and demo_schema.LOGIN_GATED_ROLES['cj_signin_admin']==66
     assert 'cj_signin_email_match' not in demo_schema.LOGIN_GATED_ROLES  # never opened: NOLOGIN everywhere
 
