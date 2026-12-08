@@ -22,6 +22,12 @@ services:
       - /srv/g2c-beta/local-pg-socket:/run/g2c-pg:ro
       - /srv/g2c-beta/demo-auth-socket:/run/g2c-demo:ro
   worker:
+    # #2516: hand-added on the Hong Kong host (file dated 2026-11-26) and found by the S17 host-file comparison;
+    # recorded here so a later sync keeps it. Same value as common.env's CJ_BETA_DB_POOL_SIZE=8 (compose environment
+    # wins over env_file). The worker's pool is CJ_BETA_DB_POOL_SIZE_WORKER whenever that key is set (#2196; 42 on
+    # the host at S17), so this 8 is only the worker's fallback; the api still reads 8 from common.env.
+    environment:
+      CJ_BETA_DB_POOL_SIZE: "8"
     volumes:
       - /srv/g2c-beta/local-pg-socket:/run/g2c-pg:ro
       - /srv/g2c-beta/demo-auth-socket:/run/g2c-demo
