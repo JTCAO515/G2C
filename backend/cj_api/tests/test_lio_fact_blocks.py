@@ -170,6 +170,11 @@ class Travel(unittest.TestCase):
             ("I'm taking the cross-border high-speed train from Shenzhen to Hong Kong with two large suitcases. Can I check them in?",
              'en', 'travel.rail-luggage'),
             ('从广州南坐高铁去香港西九龙，大件行李能不能托运', 'zh', 'travel.rail-luggage'),
+            # Lab 12-08: leaving and coming back, asked without a number of days.
+            ('过境免签期间出境去澳门，再入境还能用免签吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('免签入境后去香港，回来是重新算吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('Can I re-enter mainland China on visa-free transit after a trip to Macau?', 'en', 'travel.visa-free-stay-periods'),
+            ('On visa-free transit, if I pop over to Macau and come back, does it reset?', 'en', 'travel.visa-free-stay-periods'),
         )
         for question, locale, key in cases:
             with self.subTest(question=question):
@@ -194,7 +199,8 @@ class Travel(unittest.TestCase):
                                  # one sentence about a train and the next about luggage; duty-free (免税) is not a tax refund
                                  ('I took the train yesterday. My luggage was lost at the hotel.', 'en'),
                                  ('Can I get a refund for my train ticket at the airport?', 'en'), ('海南免税店怎么买', 'zh'),
-                                 ('Which hotel should I stay in for 3 days in Beijing?', 'en')):
+                                 ('Which hotel should I stay in for 3 days in Beijing?', 'en'),
+                                 ('Which metro card is best for public transit?', 'en'), ('我想办签证再入境', 'zh')):
             with self.subTest(question=question):
                 self.assertEqual(self.keys(question, locale), [])
 

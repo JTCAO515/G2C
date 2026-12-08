@@ -39,7 +39,10 @@ REQUIREMENTS = (
         r'心脏病|心梗|胸口疼|胸痛|胸闷|中风|大出血|抽搐|急救|救护车|噎住|溺水|中毒|'
         r'\b(?:collaps\w*|faint(?:ed|ing|s)|unconscious|unresponsive|blacked out|not breathing|heart attack|seizure|choking|'
         r'chest pain|bleeding (?:a lot|heavily|badly)|ambulance|first aid|overdose|poison(?:ed|ing)|drown\w*)\b|'
-        r'\bfeel(?:ing)? faint\b|\bpassed out\b(?! (?:from|with) laugh)|\b(?:having|had|has) a stroke\b', _I),
+        r'\bfeel(?:ing)? faint\b|\bpassed out\b(?! (?:from|with) laugh)|\b(?:having|had|has) a stroke\b|'
+        # A severe allergic reaction happening now (Lab 12-08), not an allergy asked about before a meal (that is dietary).
+        r'过敏性休克|(?:过敏|吃了)[^。？！?!]{0,12}(?:喉咙(?:肿|发紧)|呼吸困难|喘不上气|喘不过气)|'
+        r'\banaphylactic (?:shock|reaction)\b|\b(?:throat|tongue) (?:is )?(?:swelling|closing)\b', _I),
         _EMERGENCY_LINE),
     # Injuries that are also asked about in advance (heatstroke, burns, traffic): not for
     # prevention, buying or general questions. 消防 is the fire service, not prevention.

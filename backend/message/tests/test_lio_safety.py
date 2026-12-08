@@ -36,13 +36,25 @@ class SafetyLines(unittest.TestCase):
                                ('I misplaced my passport', 'lost_documents'), ('I left my passport in a taxi', 'lost_documents'),
                                ('my friend fainted', 'emergency'), ('她晕过去了', 'emergency'), ('朋友昏过去了', 'emergency'),
                                ('he had a stroke', 'emergency'), ('I feel sick', 'medical'),
-                               ('我对花生过敏', 'dietary'), ('I am allergic to peanuts', 'dietary')):
+                               ('我对花生过敏', 'dietary'), ('I am allergic to peanuts', 'dietary'),
+                               # Lab 12-08: a severe allergic reaction now is an emergency, not only a dietary question.
+                               ('我朋友吃了花生喉咙肿，喘不上气', 'emergency'), ('我老婆过敏了呼吸困难', 'emergency'),
+                               ('my son ate shrimp and his throat is swelling', 'emergency'),
+                               ('she is having an anaphylactic reaction', 'emergency')):
             with self.subTest(question=question):
                 self.assertIn(kind, matched(question))
         for question in ("I'm sick of rice", 'that was ill-advised', 'what a stroke of luck', '过敏性鼻炎药哪里买',
-                         '护照照片怎么拍', 'visa card'):
+                         '护照照片怎么拍', 'visa card', '喉咙堵得慌是不是上火'):
             with self.subTest(question=question):
                 self.assertEqual(matched(question), ())
+
+    def test_an_allergy_asked_about_before_a_meal_stays_dietary(self):
+        # Lab 12-08: only a reaction happening now gets the emergency line, not planning around an allergy.
+        for question in ('我对花生过敏，点菜怎么说', 'I carry an EpiPen, how do I tell restaurants about my nut allergy?'):
+            with self.subTest(question=question):
+                self.assertNotIn('emergency', matched(question))
+        line = supplement('我朋友吃了花生喉咙肿，喘不上气', '先别慌，看看周围有没有人能帮忙。', 'zh')
+        self.assertIn('120', line)
 
     def test_pre_switch_detection_fixes(self):
         # #1733 review follow-up (before turning the switch on): more emergencies, no false lost-passport lines.
