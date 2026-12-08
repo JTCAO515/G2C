@@ -34,9 +34,10 @@ ACTION_LABELS = {
     AuditAction.TOTP_REBIND_AUTHORIZED: "授权重绑（历史）",
     AuditAction.VIEW: "查看",
     AuditAction.ANNOTATE: "标注",
-    AuditAction.EXPORT: "导出评测 / 外测名单",
+    AuditAction.EXPORT: "导出评测",
     AuditAction.REVEAL: "揭示",
     AuditAction.DECIDE: "人工决策",
+    AuditAction.BETA_ROSTER_EXPORT: "下载外测名单",
 }
 RESULT_LABELS = {AuditResult.SUCCESS: "成功", AuditResult.DENIED: "拒绝"}
 CASE_ACTION_LABELS = {"claim": "认领", "advance": "推进", "confirm": "确认草稿", "reject": "驳回草稿"}

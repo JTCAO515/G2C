@@ -1,10 +1,10 @@
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 import json
 
 from fastapi.testclient import TestClient
 import pytest
 
-from cj_auth.beta_roster import BATCH_VERSION, EnrollmentBatch, prepare_allowlist
+from cj_auth.beta_roster import BATCH_VERSION, SNAPSHOT_VERSION, BetaSnapshot, EnrollmentBatch, prepare_allowlist
 from cj_auth.formal_signin import Configuration, FormalSignin
 from jt.workbench.app import SESSION_COOKIE, create_app
 from jt.workbench.auth import Auth
@@ -17,24 +17,23 @@ BETA_ORIGIN = 'https://beta-admin.go2china.space'
 PASSWORD = 'synthetic beta workbench password'
 SUBJECT = 'm4-synthetic-demo-0123456789ab'
 EMAIL = 'traveller@example.test'
+NOW = datetime(2026, 12, 7, 8, 30, tzinfo=UTC)
+
+
+def write_snapshot(path, captured_at, **extra):
+    user = {'subject': SUBJECT, 'state': 'bound', **extra}
+    path.write_text(json.dumps({'version': SNAPSHOT_VERSION, 'captured_at': captured_at.isoformat(), 'users': [user]}))
+    path.chmod(0o640)
 
 
 @pytest.fixture
 def workspace(tmp_path):
     store = MemoryStore()
-    now = datetime(2026, 12, 7, 8, 30, tzinfo=UTC)
-    auth = Auth(store, clock=now.timestamp, monotonic=now.timestamp)
+    auth = Auth(store, clock=NOW.timestamp, monotonic=NOW.timestamp)
     auth.bootstrap_admin('admin', PASSWORD)
     store.save_account(Account('operator', Role.OPERATOR, PasswordHash.make(PASSWORD)))
     path = tmp_path / 'users.json'
-    path.write_text(json.dumps({
-        'version': 'G2C-beta-users.1', 'captured_at': now.isoformat(),
-        'users': [{
-            'subject': SUBJECT, 'state': 'bound', 'providers': ['apple', 'email'],
-            'bound_at': now.isoformat(), 'last_signin_at': now.isoformat(),
-        }],
-    }))
-    path.chmod(0o640)
+    write_snapshot(path, NOW)
     return auth, path
 
 
@@ -57,8 +56,9 @@ def test_beta_page_requires_admin_and_renders_the_real_projection_shape(workspac
         page = browser.get('/admin/beta-users')
         assert page.status_code == 200
         assert page.headers['cache-control'] == 'no-store'
-        assert SUBJECT in page.text and 'Apple、邮箱' in page.text
+        assert SUBJECT in page.text and '已绑定' in page.text and '一小时后失效' in page.text
         assert EMAIL not in page.text and 'identity_digest' not in page.text
+        assert '登录方式' not in page.text and '最近登录' not in page.text
         retired = browser.get('/admin/beta-users?state=retired')
         assert SUBJECT not in retired.text and '没有符合条件的账号' in retired.text
 
@@ -81,7 +81,10 @@ def test_intake_download_is_audited_and_does_not_admit_users(workspace):
         assert result.json() == {'version': BATCH_VERSION, 'emails': [EMAIL]}
         assert 'attachment;' in result.headers['content-disposition']
         assert SUBJECT in browser.get('/admin/beta-users').text
-        assert any(event.action is AuditAction.EXPORT and event.actor == 'admin' for event in auth.store.audit_events())
+        downloads = [event for event in auth.store.audit_events() if event.action is AuditAction.BETA_ROSTER_EXPORT]
+        assert [(event.actor, event.result.value) for event in downloads] == [('admin', 'denied'), ('admin', 'success')]
+        assert not any(event.action is AuditAction.EXPORT for event in auth.store.audit_events())
+        assert '下载外测名单' in browser.get('/admin/audit').text
         assert EMAIL not in repr(auth.store.audit_events())
 
 
@@ -93,12 +96,58 @@ def test_invalid_snapshot_fails_closed_without_fabricating_accounts(workspace, b
     elif broken == 'missing':
         path = path.with_name('missing.json')
     else:
-        path.write_text(path.read_text().replace('"providers":', '"email": "private", "providers":'))
+        path.write_text(path.read_text().replace('"state":', '"email": "private", "state":'))
     with TestClient(create_app(auth, beta_snapshot=path), base_url=ORIGIN) as browser:
         authenticate(browser, auth)
         page = browser.get('/admin/beta-users')
         assert page.status_code == 200 and '登录库快照暂不可用' in page.text
         assert SUBJECT not in page.text and 'private' not in page.text
+
+
+@pytest.mark.parametrize('field', (
+    {'providers': ['apple']}, {'bound_at': NOW.isoformat()}, {'last_signin_at': NOW.isoformat()},
+))
+def test_snapshot_with_fields_erased_with_the_account_is_refused(workspace, field):
+    # storage-registry business/signin-identities: methods and sign-in times go with the account, so a file
+    # that outlives it may hold only the pool number and state. Older files that carried them are not shown.
+    auth, path = workspace
+    write_snapshot(path, NOW, **field)
+    with TestClient(create_app(auth, beta_snapshot=path), base_url=ORIGIN) as browser:
+        authenticate(browser, auth)
+        page = browser.get('/admin/beta-users')
+        assert '登录库快照暂不可用' in page.text and SUBJECT not in page.text
+    old_version = json.loads(path.read_text().replace(SNAPSHOT_VERSION, 'G2C-beta-users.1'))
+    old_version['users'][0].pop(next(iter(field)))
+    path.write_text(json.dumps(old_version))
+    with TestClient(create_app(auth, beta_snapshot=path), base_url=ORIGIN) as browser:
+        authenticate(browser, auth)
+        assert SUBJECT not in browser.get('/admin/beta-users').text
+
+
+def test_projection_model_holds_only_pool_number_and_state():
+    assert set(BetaSnapshot.model_fields['users'].annotation.__args__[0].model_fields) == {'subject', 'state'}
+
+
+@pytest.mark.parametrize('captured_at, shown', (
+    (NOW, True),
+    (NOW - timedelta(hours=1), True),
+    (NOW - timedelta(hours=1, seconds=1), False),
+    (NOW - timedelta(days=30), False),
+    (NOW + timedelta(seconds=1), False),
+    (NOW + timedelta(days=1), False),
+))
+def test_stale_or_future_snapshot_is_not_rendered(workspace, captured_at, shown):
+    auth, path = workspace
+    write_snapshot(path, captured_at)
+    app = create_app(auth, beta_snapshot=path, beta_frontend_origin=BETA_ORIGIN)
+    with TestClient(app, base_url=ORIGIN) as browser:
+        authenticate(browser, auth)
+        for response in (browser.get('/admin/beta-users'),
+                         browser.get('/admin/beta-users/fragment', headers={'Origin': BETA_ORIGIN})):
+            assert response.status_code == 200
+            assert (SUBJECT in response.text) is shown
+            assert ('已超过一小时或时间异常' in response.text) is not shown
+            assert ('<dl class="beta-metrics"' in response.text) is shown
 
 
 def test_unconfigured_workbench_disables_intake(workspace):

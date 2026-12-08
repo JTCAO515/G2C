@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from pathlib import Path
 import json
 import os
@@ -24,7 +25,8 @@ def validate_frontend_origin(value: str, workbench_origin: str) -> str:
     return value
 
 
-def read_snapshot(path: Path) -> BetaSnapshot:
+def read_snapshot(path: Path, *, now: datetime) -> BetaSnapshot:
+    """Load a private snapshot file; raise StaleSnapshot (a ValueError) when it is too old or from the future."""
     from cj_auth.beta_roster import MAX_SNAPSHOT_BYTES, BetaSnapshot
     from cj_strict_json import reject_duplicates
 
@@ -36,4 +38,6 @@ def read_snapshot(path: Path) -> BetaSnapshot:
         raw = source.read(MAX_SNAPSHOT_BYTES + 1)
     if len(raw) > MAX_SNAPSHOT_BYTES:
         raise ValueError('beta snapshot too large')
-    return BetaSnapshot.model_validate(json.loads(raw, object_pairs_hook=reject_duplicates(ValueError, 'duplicate field')))
+    snapshot = BetaSnapshot.model_validate(
+        json.loads(raw, object_pairs_hook=reject_duplicates(ValueError, 'duplicate field')))
+    return snapshot.require_current(now)

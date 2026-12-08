@@ -1,4 +1,4 @@
-"""Read-only staff projection and formal sign-in allowlist preparation."""
+"""Read-only staff projection (pool number and state) and formal sign-in allowlist preparation."""
 
 import argparse
 import json
@@ -25,22 +25,18 @@ from .formal_signin import ALLOWLIST_ENV, IDENTITY_KEY_ENV
 
 def read_snapshot(connection) -> BetaSnapshot:
     captured_at, = connection.execute('SELECT transaction_timestamp()').fetchone()
+    # Pool number and state only: identity rows (methods, times) are erased with the account and must not be
+    # copied into a file that outlives them (storage-registry business/signin-identities).
     rows = connection.execute("""
-        SELECT split_part(p.scope, ':', 4), p.state, p.bound_at, max(i.last_signin_at),
-               coalesce(array_agg(i.provider ORDER BY i.provider)
-                   FILTER (WHERE i.provider IS NOT NULL), ARRAY[]::text[])
+        SELECT split_part(p.scope, ':', 4), p.state
         FROM public.cj_signin_pool p
-        LEFT JOIN public.cj_signin_identity i ON i.scope = p.scope
-        GROUP BY p.scope
         ORDER BY p.scope
         LIMIT 257
     """).fetchall()
     return BetaSnapshot(
         version=SNAPSHOT_VERSION,
         captured_at=captured_at,
-        users=tuple(BetaUser(subject=subject, state=state, bound_at=bound_at,
-                             last_signin_at=last_signin, providers=providers)
-                    for subject, state, bound_at, last_signin, providers in rows),
+        users=tuple(BetaUser(subject=subject, state=state) for subject, state in rows),
     )
 
 

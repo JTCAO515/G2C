@@ -36,10 +36,16 @@ docker compose --env-file jt-workbench/images.env -f deploy/hk/jt-workbench/comp
 
 ## 接入外测用户页（#1883）
 
-1. 香港正式登录镜像和 0063 必须通过发布验收。用对应镜像的现有 operator 执行 `python -B -m deploy.hk.beta_users export-snapshot`。该命令先核对香港的已签名发布检查点，在只读事务中导出账号 ID、绑定状态、登录方式及时间。快照不含邮箱、身份摘要或验证码。
-2. 发布人员将有效输出写入专用目录 `/srv/g2c-beta/jt-workbench/beta-read` 的 `users.json`，属组合规授予工作台读取，推荐目录 0750、文件 0640。先写同一目录里的临时文件，校验命令成功后原子替换。接入工作台时，在主 Compose 之后叠加 `compose.external-beta.yaml`，只读挂载该目录。每次核对现场状态时用同一命令刷新；快照时间超过一小时会在页面标记。若回退功能，在工作台启动时移除该叠加文件。它只配快照，不改 CJ 数据库 ACL 或网络。
-3. 管理员在「外测用户」页录入并下载名单。取得外测开放批准后，发布人员在对应香港 worker 内执行 `python -B -m deploy.hk.beta_users prepare-allowlist`，从标准输入传入名单 JSON。命令在 worker 内用现有身份密钥算邮箱摘要，和当前生效配置合并，输出一份候选 JSON。输入名单、输出候选和凭据均走受控渠道。
+1. 香港正式登录镜像和 0063 必须通过发布验收。用对应镜像的现有 operator 执行 `python -B -m deploy.hk.beta_users export-snapshot`。该命令先核对香港的已签名发布检查点，在只读事务中只导出账号池编号和绑定状态（待绑定、已绑定、已退役）。登录方式、绑定和最近登录时间随账号注销删除（`backend/storage-registry.json` 的 `business/signin-identities`），不写进会长期留在磁盘上的快照；快照也不含邮箱、身份摘要或验证码。
+2. 发布人员将有效输出写入专用目录 `/srv/g2c-beta/jt-workbench/beta-read` 的 `users.json`，属组合规授予工作台读取，推荐目录 0750、文件 0640。先写同一目录里的临时文件，校验命令成功后原子替换。`install.sh` 以这个目录是否存在作为开关：目录在（且不是软链），重装时自动在主 Compose 之后叠加 `compose.external-beta.yaml`，只读挂载该目录；`images.env` 里已批准的 `JT_WORKBENCH_BETA_FRONTEND_ORIGIN` 在重写时保留。只设了来源却没有该目录、来源不是 `*.go2china.space`、或写了两行来源时，脚本在改动任何东西之前退出。快照超过一小时或时间晚于工作台时钟，页面和 Vercel 片段都不再显示账号，只提示重新导出；每次核对现场状态时用同一命令刷新。回退功能：删掉 `images.env` 里的来源行，删除 `users.json` 并把目录移走（如改名为 `beta-read.off`），再重装或用主 Compose 重建 app。它只配快照，不改 CJ 数据库 ACL 或网络。
+3. 管理员在「外测用户」页录入并下载名单。每次下载（含格式不合格被拒的）都单独记为审计动作「下载外测名单」（`beta_roster_export`，迁移 005），和「导出评测」分开。取得外测开放批准后，发布人员在对应香港 worker 内执行 `python -B -m deploy.hk.beta_users prepare-allowlist`，从标准输入传入名单 JSON。命令在 worker 内用现有身份密钥算邮箱摘要，和当前生效配置合并，输出一份候选 JSON。输入名单、输出候选和凭据均走受控渠道。
 4. 核对候选变更、剩余账号池及共享的 50 名外测名额。由既有发布流程写入 `CJ_FORMAL_SIGNIN_ALLOWLIST_JSON` 并读回，再小范围验证。下载名单和两个工具命令均不会自己写入准入配置、开户或发信。
+
+## 迁移 005（外测名单下载审计）与回滚
+
+- 迁移 `005`（schema 版本 5）由同一 `migrate` 一次性任务应用，可重复运行，整体在一个事务内。内容只有两项：审计动作取值新增 `beta_roster_export`；新增只读版本标记表 `beta_roster_audit_version`。不改账号、会话或既有审计行，不碰 CJ 的库、角色和 Caddy。
+- 回滚应用：`images.env` 改回上一个 `JT_WORKBENCH_IMAGE` 重建 app，上一版忽略新增的版本标记表。回滚期间已写入的「下载外测名单」审计，上一版审计页无法渲染，需先升回新版。
+- 回滚数据库结构：`python -m jt.workbench.postgres down --steps 1` 只撤销 005；审计表已有 `beta_roster_export` 记录时拒绝执行（审计只追加）。
 
 ## 现场验证和回滚
 

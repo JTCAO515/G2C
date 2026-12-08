@@ -31,13 +31,29 @@ esac
 awk '/^MemTotal:/{total=$2} /^MemAvailable:/{available=$2} END{exit !(available > total/5+512*1024)}' /proc/meminfo
 [[ $(df -Pm "$root" | awk 'END{print $4}') -ge 4096 ]]
 
+# External beta page (#1883): the private snapshot directory opts the overlay in, so a reinstall keeps it.
+# The approved Vercel origin already in images.env survives the rewrite below; it needs the overlay to take effect.
+beta_origin=
+if [[ -f $home/images.env ]]; then
+  beta_origin=$(sed -n 's/^JT_WORKBENCH_BETA_FRONTEND_ORIGIN=//p' "$home/images.env")
+fi
+beta_origin_pattern='^https://[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.go2china\.space$'
+[[ -z $beta_origin || $beta_origin =~ $beta_origin_pattern ]] || exit 1
+compose_files=(-f "$host_bundle/compose.yaml")
+if [[ -d $home/beta-read && ! -L $home/beta-read ]]; then
+  [[ -r $bundle/compose.external-beta.yaml ]] || exit 1
+  compose_files+=(-f "$host_bundle/compose.external-beta.yaml")
+else
+  [[ -z $beta_origin ]] || exit 1  # an approved origin without the snapshot overlay would silently do nothing
+fi
+
 # Prepare files without changing anything reachable from the public listener.
 install -d -m 0700 "$home"
 install -d -o 0 -g 10031 -m 0750 "$home/db"
 install -d -o 10001 -g 10001 -m 0700 "$home/backups"
 install -d -o 10031 -g 0 -m 2750 "$root/caddy-config/jt-workbench"
 install -d -m 0755 "$host_bundle"
-for file in compose.yaml backup.py offboard.py recover_admin.py; do install -m 0644 "$bundle/$file" "$host_bundle/$file"; done
+for file in compose.yaml compose.external-beta.yaml backup.py offboard.py recover_admin.py; do install -m 0644 "$bundle/$file" "$host_bundle/$file"; done
 python3 - "$home" <<'PY'
 import os, secrets, stat, sys
 from pathlib import Path
@@ -85,6 +101,9 @@ docker build --pull=false --network=none --label "org.opencontainers.image.revis
   --build-arg "JT_WORKBENCH_RUNTIME_IMAGE=$base_tag" -f "$source_dir/jt/workbench/Dockerfile" -t "$image" "$source_dir"
 [[ $(docker image inspect --format '{{.Architecture}} {{index .Config.Labels "org.opencontainers.image.revision"}}' "$image") == "amd64 $revision" ]]
 printf 'JT_WORKBENCH_IMAGE=%s\nJT_WORKBENCH_BACKUP_IMAGE=%s\n' "$image" "$backup_image" > "$home/images.env"
+if [[ -n $beta_origin ]]; then
+  printf 'JT_WORKBENCH_BETA_FRONTEND_ORIGIN=%s\n' "$beta_origin" >> "$home/images.env"
+fi
 
 # Add only the dedicated database authentication rule. PostgreSQL is reloaded, never restarted.
 include="include jt_workbench_hba.conf"
@@ -122,7 +141,7 @@ for unit in jt-workbench-postgres.service jt-workbench-postgres.socket jt-workbe
 done
 systemctl daemon-reload
 systemctl enable --now jt-workbench-postgres.socket
-compose() { docker compose --env-file "$home/images.env" -f "$host_bundle/compose.yaml" "$@"; }
+compose() { docker compose --env-file "$home/images.env" "${compose_files[@]}" "$@"; }
 compose config --quiet
 compose run --rm --no-deps -T migrate
 compose up -d --no-deps --wait --wait-timeout 35 app

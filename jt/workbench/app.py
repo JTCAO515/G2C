@@ -7,7 +7,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
 from pathlib import Path
-from typing import cast
+from typing import TYPE_CHECKING, cast
 from urllib.parse import parse_qsl, urlencode
 from uuid import UUID
 
@@ -26,6 +26,9 @@ from .operations import DemoOperations, EvidenceRequired, OperationConflict, Ope
 from .queue import MemoryQueue, QueueItem, QueueStore, Review, display_text
 from .security import TOKEN, USERNAME, new_token
 from .store import AuditAction, AuditEvent, AuditResult, CaseAuditDetail, OperationsAuditDetail, Role, Session
+
+if TYPE_CHECKING:
+    from cj_auth.beta_roster import BetaSnapshot
 
 
 SESSION_COOKIE = "__Host-jt-session"
@@ -236,18 +239,26 @@ def create_app(
     def accounts(request: Request) -> Response:
         return pages.accounts_page(*auth.inspect_accounts(session_token(request)))
 
-    def beta_state():
+    def beta_state() -> tuple["BetaSnapshot | None", bool]:
+        """The snapshot if it is readable and current, else None and whether it was refused as expired."""
         if beta_snapshot is None:
-            return None
+            return None, False
         try:
-            return beta_users.read_snapshot(beta_snapshot)
+            from cj_auth.beta_roster import StaleSnapshot
+        except ImportError:  # runtime image predates the sign-in projection: show it as unavailable
+            return None, False
+        try:
+            return beta_users.read_snapshot(beta_snapshot, now=datetime.fromtimestamp(auth.clock(), UTC)), False
+        except StaleSnapshot:
+            return None, True
         except (OSError, ValueError):
-            return None
+            return None, False
 
     def beta_page(session: Session, *, state: str = "", invalid_batch: bool = False) -> Response:
+        snapshot, expired = beta_state()
         return beta_user_pages.user_management(
-            session, beta_state(), state=state, configured=beta_snapshot is not None,
-            now=datetime.fromtimestamp(auth.clock(), UTC), invalid_batch=invalid_batch,
+            session, snapshot, state=state, configured=beta_snapshot is not None,
+            expired=expired, invalid_batch=invalid_batch,
         )
 
     def inspect_beta_users(request: Request) -> tuple[Session, str]:
@@ -269,9 +280,10 @@ def create_app(
         if beta_frontend_origin is None or request.headers.getlist("origin") != [beta_frontend_origin]:
             return Response(status_code=404)
         session, state = inspect_beta_users(request)
+        snapshot, expired = beta_state()
         return HTMLResponse(beta_user_pages.user_management_content(
-            session, beta_state(), state=state, configured=beta_snapshot is not None,
-            now=datetime.fromtimestamp(auth.clock(), UTC), workbench_origin=origin,
+            session, snapshot, state=state, configured=beta_snapshot is not None,
+            expired=expired, workbench_origin=origin,
         ))
 
     @app.post("/admin/beta-users/intake")
@@ -291,9 +303,9 @@ def create_app(
                     batch = EnrollmentBatch(version=BATCH_VERSION, emails=emails)
                 except ValueError:
                     auth.store.append_audit(AuditEvent(
-                        auth.clock(), AuditAction.EXPORT, session.username, result=AuditResult.DENIED))
+                        auth.clock(), AuditAction.BETA_ROSTER_EXPORT, session.username, result=AuditResult.DENIED))
                 else:
-                    auth.store.append_audit(AuditEvent(auth.clock(), AuditAction.EXPORT, session.username))
+                    auth.store.append_audit(AuditEvent(auth.clock(), AuditAction.BETA_ROSTER_EXPORT, session.username))
                     return JSONResponse(
                         batch.model_dump(mode="json"),
                         headers={"Content-Disposition": 'attachment; filename="go2china-beta-enrollment.json"'},

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from datetime import datetime, timedelta
+from datetime import datetime
 from html import escape
 from typing import TYPE_CHECKING
 from zoneinfo import ZoneInfo
@@ -16,31 +16,35 @@ if TYPE_CHECKING:
 
 
 STATES = {'unbound': '待绑定', 'bound': '已绑定', 'retired': '已退役'}
-PROVIDERS = {'apple': 'Apple', 'google': 'Google', 'email': '邮箱'}
 _TIMEZONE = ZoneInfo('Asia/Shanghai')
 
 
-def _time(value: datetime | None) -> str:
-    return '—' if value is None else value.astimezone(_TIMEZONE).strftime('%Y-%m-%d %H:%M')
+UNAVAILABLE = '登录库快照暂不可用。接入快照后显示账号池状态。'
+EXPIRED = '登录库快照已超过一小时或时间异常，不再显示。请发布人员重新导出后刷新。'
+
+
+def _time(value: datetime) -> str:
+    return value.astimezone(_TIMEZONE).strftime('%Y-%m-%d %H:%M')
 
 
 def user_management(
     session: Session, snapshot: BetaSnapshot | None, *, state: str = '', configured: bool,
-    now: datetime, invalid_batch: bool = False,
+    expired: bool = False, invalid_batch: bool = False,
 ):
     content = user_management_content(session, snapshot, state=state, configured=configured,
-                                      now=now, invalid_batch=invalid_batch)
+                                      expired=expired, invalid_batch=invalid_batch)
     return pages.page('外测用户', content, session=session, status=400 if invalid_batch else 200)
 
 
 def user_management_content(
     session: Session, snapshot: BetaSnapshot | None, *, state: str = '', configured: bool,
-    now: datetime, invalid_batch: bool = False, workbench_origin: str = '',
+    expired: bool = False, invalid_batch: bool = False, workbench_origin: str = '',
 ) -> str:
+    # Only a snapshot already checked against the reader's clock reaches here (beta_users.read_snapshot).
     filter_action = '/' if workbench_origin else '/admin/beta-users'
     intake_action = escape(workbench_origin + '/admin/beta-users/intake', quote=True)
     if snapshot is None:
-        roster = '<div class="panel"><p class="muted">登录库快照暂不可用。接入快照后显示真实账号状态。</p></div>'
+        roster = f'<div class="panel"><p class="muted">{EXPIRED if expired else UNAVAILABLE}</p></div>'
     else:
         counts = Counter(user.state for user in snapshot.users)
         indicators = ''.join(
@@ -48,26 +52,22 @@ def user_management_content(
         )
         rows = ''.join(
             f'<tr><td><code>{escape(user.subject)}</code></td>'
-            f'<td><span class="operation-status">{STATES[user.state]}</span></td>'
-            f'<td>{"、".join(PROVIDERS[provider] for provider in user.providers) or "—"}</td>'
-            f'<td><time>{_time(user.bound_at)}</time></td><td><time>{_time(user.last_signin_at)}</time></td></tr>'
+            f'<td><span class="operation-status">{STATES[user.state]}</span></td></tr>'
             for user in snapshot.users if not state or user.state == state
         )
-        stale = ' · 已超过一小时，请以更新的快照核对。' if now - snapshot.captured_at > timedelta(hours=1) else ''
         roster = f'''
           <dl class="beta-metrics" aria-label="账号池状态">{indicators}</dl>
           <div class="panel beta-roster">
             <div class="beta-roster-heading">
-              <div><h2 id="beta-roster">账号池</h2><p class="muted">快照更新于 <time>{_time(snapshot.captured_at)}</time> 北京时间{stale}</p></div>
+              <div><h2 id="beta-roster">账号池</h2><p class="muted">快照更新于 <time>{_time(snapshot.captured_at)}</time> 北京时间，一小时后失效</p></div>
               <form method="get" action="{filter_action}" class="beta-filter">
                 <label>绑定状态<select name="state"><option value="">全部</option>{pages.select_options(STATES, state)}</select></label>
                 <button class="secondary">筛选</button>
               </form>
             </div>
             <div class="table-panel">
-              <table aria-labelledby="beta-roster"><thead><tr><th scope="col">账号 ID</th><th scope="col">绑定状态</th>
-              <th scope="col">登录方式</th><th scope="col">绑定时间</th><th scope="col">最近登录</th></tr></thead>
-              <tbody>{rows or '<tr><td colspan="5">没有符合条件的账号。</td></tr>'}</tbody></table>
+              <table aria-labelledby="beta-roster"><thead><tr><th scope="col">账号 ID</th><th scope="col">绑定状态</th></tr></thead>
+              <tbody>{rows or '<tr><td colspan="2">没有符合条件的账号。</td></tr>'}</tbody></table>
             </div>
           </div>'''
     error = '<p class="error" role="alert">请检查邮箱格式，每批填写 1 至 50 个邮箱。</p>' if invalid_batch else ''
@@ -89,7 +89,7 @@ def user_management_content(
     return f'''
       <section class="beta-heading">
         <h1>外测用户</h1>
-        <p class="muted">核对 Go2China 账号与登录方式，为下一批 TestFlight 测试者准备准入名单。</p>
+        <p class="muted">核对 Go2China 账号池状态，为下一批 TestFlight 测试者准备准入名单。</p>
       </section>
       <div class="beta-layout">
         <section class="beta-main" aria-label="Go2China 账号状态">{roster}</section>

@@ -164,13 +164,13 @@ def main(config):
         conn.execute('SET TRANSACTION READ ONLY')
         snapshot = read_snapshot(conn)
         bound, unbound = snapshot.users
-        assert (bound.subject, bound.state, bound.providers) == (
-            'm4-synthetic-demo-000000000001', 'bound', ('apple', 'email'))
-        assert bound.bound_at is not None and bound.last_signin_at is not None
-        assert (unbound.state, unbound.providers) == ('unbound', ())
+        assert (bound.subject, bound.state) == ('m4-synthetic-demo-000000000001', 'bound')
+        assert unbound.state == 'unbound'
         projected = snapshot.model_dump_json()
         assert apple not in projected and email not in projected and invited not in projected
-    print('PASS external beta snapshot: actual PG bindings, excludes invitation accounts and identity digests')
+        assert set(json.loads(projected)['users'][0]) == {'subject', 'state'}
+    print('PASS external beta snapshot: pool number and state only (no methods or sign-in times, erased with '
+          'the account), excludes invitation accounts and identity digests')
 
     # 6. Challenges: shapes, 10-minute bound, attempts +1 up to 5, consumed once, never after expiry.
     nonce, code, link = cid(), cid(), cid()

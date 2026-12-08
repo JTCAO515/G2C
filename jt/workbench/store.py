@@ -35,6 +35,8 @@ class AuditAction(StrEnum):
     EXPORT = "export"
     REVEAL = "reveal"
     DECIDE = "decide"
+    # Download of an external beta enrollment list (#1883); kept apart from evaluation exports.
+    BETA_ROSTER_EXPORT = "beta_roster_export"
 
 
 class AuditResult(StrEnum):
