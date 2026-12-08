@@ -180,7 +180,7 @@ runtime 卡片、c0 固定与取证宿主仍只接受 DashScope；装了 DeepSee
 | `CJ_DIRECTMAIL_ACCOUNT_NAME` | 邮件推送控制台里登记的发信地址（小写，例如 `mail.go2china.space` 下的地址） | JT 定，C9 可写 |
 
 - 只有 `CJ_FORMAL_SIGNIN_METHODS` 含 `email` **且** 开关为 `directmail` 时才会发信；开关开着、三个凭据缺任何一个或格式不对，worker 拒绝启动，报错里不带键值。开关和测试发信 `CJ_FORMAL_SIGNIN_TEST_MAILER=log` 不能同时写。
-- 发信：`https://dm.ap-southeast-1.aliyuncs.com/`，`SingleSendMail`（版本 2015-11-23，HMAC-SHA1 签名），每个验证码 1 次请求，不重试、不跟随跳转；收件人只有用户填的那 1 个地址，正文是固定模板（发信人名 `Go2China`、验证码、10 分钟有效），纯文本，不开点击跟踪。代码：`backend/auth/cj_auth/directmail.py`。
+- 发信：`https://dm.ap-southeast-1.aliyuncs.com/`，`SingleSendMail`（版本 2015-11-23，HMAC-SHA1 签名），每个验证码 1 次请求，不重试、不跟随跳转；收件人只有用户填的那 1 个地址，正文是固定模板（发信人名 `Go2China`、主题「你的验证码 / Your verification code」，主题不含数字，正文第一行是「验证码：」加 6 位验证码，之后才出现品牌字样；发信人名里的「2」是否被 Apple 当成验证码，由 JT 真机验收核对，10 分钟有效；同一模板覆盖登录、注册、重设密码和确认新登录方式），纯文本，不开点击跟踪。代码：`backend/auth/cj_auth/directmail.py`。
 - 每次发信有 6 秒总时限，含名字解析（解析卡住时，那个解析线程留到系统解析器自己超时，发信照样按时返回）。失败只记 `ACCOUNT_SIGNIN_MAIL_FAILED <类型>`：`MailRejected`（非 200）、`MailBadResponse`（应答看不懂）、`MailTransportFailed`（连不上、TLS、超时），以及 `MailFailure`（地址不是单个纯 ASCII 地址等，发信前就拒绝，没有请求）；不记邮箱、验证码、密钥或响应正文。
 - 跟其他新键一样，先让香港跑上含本改动的镜像（回滚目标也认识这些键），再写值；开关打开前，发信域名要在邮件推送控制台验证通过。
 - 文档核对日期 2026-12-08：[SingleSendMail](https://www.alibabacloud.com/help/en/direct-mail/api-dm-2015-11-23-singlesendmail)、[服务接入点](https://help.aliyun.com/en/direct-mail/api-endpoints)、[签名](https://www.alibabacloud.com/help/en/direct-mail/signature)。

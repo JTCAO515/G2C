@@ -3,8 +3,8 @@
 SigninIdentityHook is the CLEANUP@1.1 hook for business/signin-identities. Under the original account
 operation it deletes the account's identity bindings, password hash (0065, ADR-0013) and link codes, and
 retires its pool row so the account is never handed to anyone again. Invitation accounts have no pool row and no identities; the hook
-confirms that too. purge_expired is the retention step (challenges 24 hours after expiry, revocation rows
-once done or expired), run as cj_local_cleanup; no scheduler is wired here.
+confirms that too. purge_expired uses cj_local_cleanup to remove challenges 24 hours after expiry
+and completed or expired revocation rows.
 """
 
 ERASE = ('DELETE FROM cj_signin_identity WHERE scope=%s',
@@ -58,17 +58,18 @@ class SigninIdentityHook:
         return value if value is not None else receipt_for(request, 'unknown')
 
 
-def purge_expired(connect):
+def purge_expired(connect, *, before_transaction=lambda cursor: None):
     """Delete challenges 24 hours after expiry and revocation rows once done or expired.
 
     `connect` opens a cj_local_cleanup connection. Returns (challenges, revocations) deleted. The
     policies, not this code, bound what can be deleted: nothing younger is visible to the DELETE.
     """
-    with connect() as connection, connection.transaction():
-        connection.execute("SELECT set_config('cj.cleanup_purpose','signin_challenge_retention',true)")
-        challenges = connection.execute(
+    with connect() as connection, connection.transaction(), connection.cursor() as cursor:
+        before_transaction(cursor)
+        cursor.execute("SELECT set_config('cj.cleanup_purpose','signin_challenge_retention',true)")
+        challenges = cursor.execute(
             "DELETE FROM cj_signin_challenge WHERE expires_at < clock_timestamp() - interval '24 hours'").rowcount
-        connection.execute("SELECT set_config('cj.cleanup_purpose','signin_revocation_retention',true)")
-        revocations = connection.execute(
+        cursor.execute("SELECT set_config('cj.cleanup_purpose','signin_revocation_retention',true)")
+        revocations = cursor.execute(
             'DELETE FROM cj_signin_revocation WHERE done_at IS NOT NULL OR expires_at < clock_timestamp()').rowcount
     return challenges, revocations
