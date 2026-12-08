@@ -2,7 +2,7 @@
 
 #2536: taxi search has a per-account daily quota (taxi_tools.DAILY_LIMIT=50 per Shanghai day, route and
 didi:maps_textsearch each), and every run logs in as the same @88 seat. taxi and english together now use 5 searches
-(was 13), so about 10 runs fit in one day. A search refused with exactly `429 {"error":"quota_exceeded"}` ends the
+(was 13), so about 10 runs fit in one day. A taxi search or link refused with exactly `429 {"error":"quota_exceeded"}` ends the
 feature with status QUOTA (exit 3): not verified, run it again after 00:00 Asia/Shanghai; it is never a PASS. Any
 other 429, 5xx or bad response stays FAIL.
 """
