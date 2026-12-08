@@ -22,13 +22,16 @@ from .authorization_deadlines import boundary,deadline
 from .metered_exit import BudgetUnknown
 
 # JT 2026-11-07, #495/6708986558. Keep the previous count limits and unit holds.
+# #2565 (JT 2026-12-08 via the coordinator, reminders 137): the shared model call count is ten times the old
+# 10000-13, the tool cash ¥2,000 (was ¥500), the model cash unchanged; the coordinator 12-08 also raised Lio's own
+# lifetime Gaode counts tenfold (place 1200, route 600, weather 200 before). Each can be overridden in CJ_M4_LIMITS_JSON.
 MODEL_STOP_CNY=10000
 MODEL_TOTAL_CNY=10000
 MODEL_M1_HOLD_CNY=13
-LIMITS={'model':(min(MODEL_STOP_CNY,MODEL_TOTAL_CNY)-MODEL_M1_HOLD_CNY,1),
-        'place':(1200,1),'route':(600,1),'weather':(200,1),'fact':(240,0)}
+LIMITS={'model':(10*(min(MODEL_STOP_CNY,MODEL_TOTAL_CNY)-MODEL_M1_HOLD_CNY),1),
+        'place':(12000,1),'route':(6000,1),'weather':(2000,1),'fact':(240,0)}
 TOOL_STOP_CNY=10000
-TOOL_TOTAL_CNY=500
+TOOL_TOTAL_CNY=2000
 # Fixed point in 10^-7 CNY. Gross public prices exclude free quota, discounts
 # and cache deductions. These estimates do not settle the supplier invoice.
 CNY_SCALE=10_000_000
@@ -52,6 +55,8 @@ MODEL_PRICES={
 # 30 CNY per 10,000 in the highest tier; weather 30 CNY per 10,000. Neither page names an API version, so POI 2.0 (v5)
 # takes the same price as v3; 30 CNY per 10,000 is the highest per-call price either page lists.
 AMAP_PRICE=30_000
+# #2565: what an unsettled Gaode attempt holds (see unit_hold): its list price.
+AMAP_UNIT_HOLD=AMAP_PRICE
 # Only RECEIVED rows whose receipt names one of these exact endpoints and carries a 64-hex
 # response_sha256 are priced; every other row keeps its full unit hold. Receipts already in the
 # journal are priced when read, so adding an endpoint here changes no stored row.
@@ -67,6 +72,75 @@ AMAP_ENDPOINTS={
                         'https://restapi.amap.com/v3/direction/transit/integrated')),
     'weather': frozenset(('https://restapi.amap.com/v3/weather/weatherInfo',)),
 }
+# #2565 (JT 2026-12-08 via the coordinator): the shared M4 allowances can be changed in common.env without a release.
+# CJ_M4_LIMITS_JSON is a JSON object naming some of these, each an int from 0 to its bound; a name it leaves out keeps
+# the code's own value (the module constant beside each use). Read on every check. Malformed (not an object, a
+# duplicate or unknown name, a value that is not an int in range): every check that reads it fails closed
+# (BudgetUnknown, nothing sent), and Runtime.load refuses to start.
+M4_LIMITS_ENV='CJ_M4_LIMITS_JSON'
+MAX_M4_CALLS=1_000_000
+M4_LIMIT_BOUNDS={
+    'transit':MAX_M4_CALLS,'metro_nearby':MAX_M4_CALLS,'nearby':MAX_M4_CALLS,'hotel':MAX_M4_CALLS,
+    'roadbook_amap':MAX_M4_CALLS,'model_calls':MAX_M4_CALLS,
+    'lio_place':MAX_M4_CALLS,'lio_route':MAX_M4_CALLS,'lio_weather':MAX_M4_CALLS,
+    'tool_cny':TOOL_STOP_CNY,'model_cny':MODEL_STOP_CNY,'translation_cny':MODEL_STOP_CNY,
+}
+
+
+def m4_limit_overrides(raw=None):
+    """The overrides in CJ_M4_LIMITS_JSON (`raw`, else the environment), or BudgetUnknown."""
+    if raw is None:
+        raw=os.environ.get(M4_LIMITS_ENV)
+        if raw is None:return {}
+    try:
+        from cj_strict_json import reject_duplicates
+        values=json.loads(raw,object_pairs_hook=reject_duplicates(ValueError))
+    except (ValueError,RecursionError):
+        raise BudgetUnknown('M4 limits configuration invalid') from None
+    if (type(values) is not dict or not set(values)<=set(M4_LIMIT_BOUNDS)
+            or any(type(value) is not int or not 0<=value<=M4_LIMIT_BOUNDS[name] for name,value in values.items())):
+        raise BudgetUnknown('M4 limits configuration invalid')
+    return values
+
+
+def m4_limit(name,default):
+    """`name`'s value from CJ_M4_LIMITS_JSON, else `default` (the caller's module constant)."""
+    if name not in M4_LIMIT_BOUNDS:raise BudgetUnknown('M4 limits configuration invalid')
+    return m4_limit_overrides().get(name,default)
+
+
+def tool_ceiling():
+    """The shared tool cash ceiling, fixed point."""
+    return min(TOOL_STOP_CNY,m4_limit('tool_cny',TOOL_TOTAL_CNY))*CNY_SCALE
+
+
+def model_ceiling():
+    """The shared model cash ceiling, fixed point."""
+    return min(MODEL_STOP_CNY,m4_limit('model_cny',MODEL_TOTAL_CNY))*CNY_SCALE
+
+
+def model_call_limit():
+    return m4_limit('model_calls',LIMITS['model'][0])
+
+
+def call_limit(kind):
+    """The lifetime count of `kind` (Lio's own Gaode calls: separately counted services excluded)."""
+    if kind=='model':return model_call_limit()
+    if kind in AMAP_ENDPOINTS:return m4_limit('lio_'+kind,LIMITS[kind][0])
+    return LIMITS[kind][0]
+
+
+def unit_hold(kind):
+    """What an unresolved or unpriced attempt of `kind` holds, fixed point.
+
+    #2565: a Gaode kind (place, route, weather: every attempt is one Gaode request) holds AMAP_UNIT_HOLD, the highest
+    Gaode per-call list price, instead of the ¥1 unit that let a few hundred unsettled calls close the tool cash.
+    Model and fact attempts keep their original unit. Line sublimits (sublimits.py) and the smoke and evidence
+    reports keep the original ¥1 unit for every kind: more conservative, and none of them gates the shared tool cash.
+    """
+    return AMAP_UNIT_HOLD if kind in AMAP_ENDPOINTS else LIMITS[kind][1]*CNY_SCALE
+
+
 # #2 / PR507 is outside this SQLite ledger: 8 complete Beijing receipts and
 # five unresolved original holds. Keep the older 13-hold count cap above.
 M1_ESTIMATED=1294*MODEL_INPUT_PRICE+129*MODEL_OUTPUT_PRICE
@@ -181,7 +255,7 @@ def authorization_usage(db):
         counts[kind]+=1
         estimate=_price_receipt(kind,receipt) if state=='RECEIVED' else None
         if estimate is None:
-            holds[kind]+=LIMITS[kind][1]*CNY_SCALE
+            holds[kind]+=unit_hold(kind)
         else:
             estimates[kind]+=estimate
     estimates['model']+=M1_ESTIMATED
@@ -286,12 +360,13 @@ class AuthorizationBudget:
                 # Separately authorized services (Nearby, hotel search, intercity trains)
                 # share cash, not the legacy Lio place or route allowance.
                 count-=separately_counted(db,kind)
-            if count>=LIMITS[kind][0]:raise BudgetUnknown('M4 call allowance exhausted')
-            reserve=LIMITS[kind][1]*CNY_SCALE
+            if count>=call_limit(kind):
+                raise BudgetUnknown('M4 call allowance exhausted')
+            reserve=unit_hold(kind)
             if kind=='model':
-                if estimates[kind]+holds[kind]+reserve>min(MODEL_STOP_CNY,MODEL_TOTAL_CNY)*CNY_SCALE:
+                if estimates[kind]+holds[kind]+reserve>model_ceiling():
                     raise BudgetUnknown('M4 model authorization ceiling')
-            elif sum(estimates[k]+holds[k] for k in LIMITS if k!='model')+reserve>min(TOOL_STOP_CNY,TOOL_TOTAL_CNY)*CNY_SCALE:
+            elif sum(estimates[k]+holds[k] for k in LIMITS if k!='model')+reserve>tool_ceiling():
                 raise BudgetUnknown('M4 tool authorization ceiling')
             from .sublimits import snapshot,admit
             line=admit(db,attempt,kind) if snapshot(db) is not None else None

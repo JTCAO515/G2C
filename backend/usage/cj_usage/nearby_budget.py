@@ -5,7 +5,7 @@ from uuid import UUID
 from zoneinfo import ZoneInfo
 
 from .authorization_budget import (
-    CNY_SCALE, LIMITS, TOOL_STOP_CNY, TOOL_TOTAL_CNY, authorization_usage, canonical,
+    CNY_SCALE, LIMITS, TOOL_STOP_CNY, TOOL_TOTAL_CNY, authorization_usage, canonical, m4_limit, unit_hold,
 )
 from .metered_exit import BudgetUnknown
 from .sublimits import scope_hash
@@ -19,7 +19,7 @@ OPERATIONS = {
     'reverse': '/v3/geocode/regeo',
 }
 DAILY_ACCOUNT_LIMIT = 100
-M4_OPERATION_LIMIT = 3000
+M4_OPERATION_LIMIT = 30000  # #2565: ten times the first allowance; CJ_M4_LIMITS_JSON 'nearby' overrides it
 SHANGHAI = ZoneInfo('Asia/Shanghai')
 
 
@@ -51,11 +51,11 @@ class NearbyBudget:
                    FROM attempt WHERE kind='place' AND id GLOB ?""",
                 (f'{SERVICE}:{owner}:*:{operation}:{day}', f'{SERVICE}:*:{operation}:*'),
             ).fetchone()
-            if total >= M4_OPERATION_LIMIT or (daily or 0) >= DAILY_ACCOUNT_LIMIT:
+            if total >= m4_limit('nearby', M4_OPERATION_LIMIT) or (daily or 0) >= DAILY_ACCOUNT_LIMIT:
                 raise NearbyLimit('Nearby operation count exhausted')
             _, estimates, holds = authorization_usage(db)
             used = sum(estimates[kind]+holds[kind] for kind in LIMITS if kind != 'model')
-            if used + LIMITS['place'][1]*CNY_SCALE > min(TOOL_STOP_CNY, TOOL_TOTAL_CNY)*CNY_SCALE:
+            if used + unit_hold('place') > min(TOOL_STOP_CNY, m4_limit('tool_cny', TOOL_TOTAL_CNY)) * CNY_SCALE:
                 raise NearbyLimit('original Gaode cash allowance exhausted')
             # Keep the original HK ledger's NULL receipt contract for unsettled attempts.
             db.execute("INSERT INTO attempt VALUES(?,?,?,'INTENT',NULL)",

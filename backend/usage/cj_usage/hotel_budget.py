@@ -1,8 +1,8 @@
 """Hotel search limits in the existing HK Gaode cash journal (M4 entry 12 item 3, #1511).
 
 JT 2026-11-25 (#1508, #1523, revised in #1534): at most 50 hotel searches per account per day and at most
-three Gaode calls per search. Like Nearby, hotel calls have their own count (at most 3000 Gaode calls), stay
-out of entry 3's place allowance and share only the ¥500 tool cash total.
+three Gaode calls per search. Like Nearby, hotel calls have their own count (at most M4_OPERATION_LIMIT Gaode calls), stay
+out of entry 3's place allowance and share only the shared tool cash total.
 """
 
 import hashlib
@@ -10,7 +10,7 @@ from uuid import UUID
 from zoneinfo import ZoneInfo
 
 from .authorization_budget import (
-    CNY_SCALE, LIMITS, TOOL_STOP_CNY, TOOL_TOTAL_CNY, authorization_usage, canonical,
+    CNY_SCALE, LIMITS, TOOL_STOP_CNY, TOOL_TOTAL_CNY, authorization_usage, canonical, m4_limit, unit_hold,
 )
 from .metered_exit import BudgetUnknown
 from .sublimits import scope_hash
@@ -27,7 +27,7 @@ OPERATIONS = {
 }
 DAILY_SEARCH_LIMIT = 50
 CALLS_PER_SEARCH = 3
-M4_OPERATION_LIMIT = 3000
+M4_OPERATION_LIMIT = 30000  # #2565: ten times the first allowance; CJ_M4_LIMITS_JSON 'hotel' overrides it
 SHANGHAI = ZoneInfo('Asia/Shanghai')
 
 
@@ -66,11 +66,11 @@ class HotelBudget:
                     raise HotelLimit('daily hotel search count exhausted')
             total = db.execute("SELECT count(*) FROM attempt WHERE kind='place' AND id GLOB ?",
                                (f'{SERVICE}:*',)).fetchone()[0]
-            if total >= M4_OPERATION_LIMIT:
+            if total >= m4_limit('hotel', M4_OPERATION_LIMIT):
                 raise HotelLimit('hotel search call count exhausted for M4')
             _, estimates, holds = authorization_usage(db)
             used = sum(estimates[kind]+holds[kind] for kind in LIMITS if kind != 'model')
-            if used + LIMITS['place'][1]*CNY_SCALE > min(TOOL_STOP_CNY, TOOL_TOTAL_CNY)*CNY_SCALE:
+            if used + unit_hold('place') > min(TOOL_STOP_CNY, m4_limit('tool_cny', TOOL_TOTAL_CNY)) * CNY_SCALE:
                 raise HotelLimit('original Gaode cash allowance exhausted')
             # Keep the original HK ledger's NULL receipt contract for unsettled attempts.
             db.execute("INSERT INTO attempt VALUES(?,?,?,'INTENT',NULL)",

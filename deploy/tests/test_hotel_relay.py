@@ -17,6 +17,7 @@ from cj_api.lio_hotel_search import HANDOFF_PATH, ROUTE, TRIP_LIST, HandoffStore
 from cj_auth.interfaces import AdmissionDecision, AdmissionReason, AdmissionStatus
 from cj_usage.authorization_budget import AuthorizationBudget
 from cj_usage.hotel_budget import HotelBudget, SHANGHAI
+from deploy.hk import plugin_roster
 from deploy.hk.hotel_relay import (
     hotel_handoff_request, hotel_search_request, hotel_socket, register_hotel_routes,
 )
@@ -181,7 +182,7 @@ def test_hotel_refuses_rosters_outside_the_authorized_cohort(monkeypatch, subjec
     from deploy.hk import hotel_relay
     from deploy.hk.demo_login import invitation_subject
 
-    cohort = hotel_relay.generate_plugin_subjects()
+    cohort = plugin_roster.generate_plugin_subjects()
     subjects = {'cohort+outside': [*cohort, invitation_subject('CJ_Tester@01')],
                 'cohort+duplicate': [*cohort, cohort[0]]}.get(subjects, subjects) if type(subjects) is str else subjects
 

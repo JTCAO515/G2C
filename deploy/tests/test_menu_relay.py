@@ -20,6 +20,7 @@ from cj_auth.interfaces import AdmissionDecision, AdmissionReason, AdmissionStat
 from cj_usage.authorization_budget import AuthorizationBudget
 from cj_usage.menu_budget import BEIJING, MenuBudget
 from cj_usage.translation_budget import TranslationBudget
+from deploy.hk import plugin_roster
 from deploy.hk import menu_relay
 from deploy.hk.menu_relay import MAX_BODY, menu_request, menu_socket, register_menu_routes
 
@@ -169,7 +170,7 @@ def test_menu_accepts_the_authorized_cohort_with_both_budgets(monkeypatch):
 def test_menu_refuses_rosters_outside_the_authorized_cohort(monkeypatch, subjects):
     from deploy.hk.demo_login import invitation_subject
 
-    cohort = menu_relay.generate_plugin_subjects()
+    cohort = plugin_roster.generate_plugin_subjects()
     subjects = {'cohort+outside': [*cohort, invitation_subject('CJ_Tester@01')],
                 'cohort+duplicate': [*cohort, cohort[0]]}.get(subjects, subjects) if type(subjects) is str else subjects
 

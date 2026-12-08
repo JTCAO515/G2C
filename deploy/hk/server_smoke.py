@@ -830,7 +830,8 @@ def main():
             raw_roster = os.environ.get(TRANSLATION_INTERNAL_SUBJECTS)
             if raw_roster is not None or quick_mode:
                 from cj_api.local_account_admission_v2 import account_checker_for
-                from deploy.hk.plugin_roster import configured_translation_subjects, generate_plugin_subjects
+                from deploy.hk.plugin_roster import (configured_translation_subjects, formal_pool,
+                                                     generate_plugin_subjects)
 
                 translation_token = envelope.get('translation_access_token')
                 eligibility = ('eligible_quick_plugin_session_required' if quick_mode
@@ -841,7 +842,7 @@ def main():
                 if raw_roster is None:
                     roster = frozenset(generate_plugin_subjects())
                 else:
-                    roster = configured_translation_subjects(raw_roster)
+                    roster = configured_translation_subjects(raw_roster, formal_pool())  # #2565
                     if quick_mode:
                         roster = roster.intersection(generate_plugin_subjects())
                 translation = account_checker_for(runtime.auth, runtime.database(), selected_subjects=roster).check(
