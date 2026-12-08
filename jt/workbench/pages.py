@@ -37,6 +37,7 @@ ACTION_LABELS = {
     AuditAction.EXPORT: "导出评测",
     AuditAction.REVEAL: "揭示",
     AuditAction.DECIDE: "人工决策",
+    AuditAction.BETA_ROSTER_EXPORT: "下载外测名单",
 }
 RESULT_LABELS = {AuditResult.SUCCESS: "成功", AuditResult.DENIED: "拒绝"}
 CASE_ACTION_LABELS = {"claim": "认领", "advance": "推进", "confirm": "确认草稿", "reject": "驳回草稿"}
@@ -65,7 +66,8 @@ def page(
         if session.role == Role.OPERATOR:
             sections += '<a href="/cases">案件</a><a href="/operations">运营台</a>'
         if session.role == Role.ADMIN:
-            sections = '<a href="/admin/accounts">用户管理</a><a href="/admin/audit">审计日志</a>'
+            sections = ('<a href="/admin/accounts">员工账号</a><a href="/admin/beta-users">外测用户</a>'
+                        '<a href="/admin/audit">审计日志</a>')
         nav = (
             f'<nav aria-label="工作台导航"><a href="/">首页</a>{sections}</nav>'
             f'<form method="post" action="/logout">{csrf_field(session.csrf)}'
@@ -176,9 +178,9 @@ def accounts_page(
     rows = [f'<tr><td><code>{escape(account.username)}</code></td><td>{ROLE_LABELS[account.role]}</td>'
             f'<td>{account_status(account)}</td><td>{account_controls(session, account)}</td></tr>'
             for account in accounts]
-    return page("用户管理", f'''
+    return page("员工账号", f'''
         <div class="page-heading">
-          <h1>用户管理</h1>
+          <h1>员工账号</h1>
           <button popovertarget="new-staff">添加账号</button>
         </div>
         {notice}

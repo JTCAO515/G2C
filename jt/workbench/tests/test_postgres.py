@@ -465,8 +465,38 @@ def test_upgrade_retires_half_finished_accounts_and_first_admin_command(database
     with psycopg.connect(runtime, autocommit=True) as db:
         assert db.execute("SELECT version FROM jt_workbench.case_audit_version").fetchall() == [(2,)]
         assert db.execute("SELECT version FROM jt_workbench.password_auth_version").fetchall() == [(4,)]
+        assert db.execute("SELECT version FROM jt_workbench.beta_roster_audit_version").fetchall() == [(5,)]
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             db.execute("UPDATE jt_workbench.audit SET operations_action = 'request:completed'")
+
+
+def test_beta_roster_audit_migration_rolls_back_one_step_and_reapplies(database):
+    store, runtime = prepare(database)
+    owner, _ = database
+    with store.locked():
+        store.append_audit(AuditEvent(NOW, AuditAction.BETA_ROSTER_EXPORT, ADMIN))
+    with psycopg.connect(runtime, autocommit=True) as db:
+        assert db.execute("SELECT version FROM jt_workbench.beta_roster_audit_version").fetchall() == [(5,)]
+    with pytest.raises(psycopg.errors.RaiseException, match="beta roster"):
+        migrate(owner, down=True, steps=1)
+    PostgresStore(runtime).check_ready()
+    with psycopg.connect(owner, autocommit=True) as db:
+        db.execute("DELETE FROM jt_workbench.audit WHERE action = 'beta_roster_export'")
+    migrate(owner, down=True, steps=1)
+    with pytest.raises(RuntimeError, match="schema version"):
+        PostgresStore(runtime).check_ready()
+    with psycopg.connect(runtime, autocommit=True) as db:
+        assert db.execute("SELECT to_regclass('jt_workbench.beta_roster_audit_version')").fetchone() == (None,)
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute("INSERT INTO jt_workbench.audit (timestamp, action, result) "
+                       "VALUES (0, 'beta_roster_export', 'success')")
+        db.execute("INSERT INTO jt_workbench.audit (timestamp, action, result) VALUES (0, 'password_reset', 'success')")
+    migrate(owner)
+    migrate(owner)
+    PostgresStore(runtime).check_ready()
+    with store.locked():
+        store.append_audit(AuditEvent(NOW, AuditAction.BETA_ROSTER_EXPORT, ADMIN))
+        assert store.audit_events()[-1].action is AuditAction.BETA_ROSTER_EXPORT
 
 
 def test_password_auth_migration_rolls_back_one_step_and_reapplies(database):
@@ -474,12 +504,13 @@ def test_password_auth_migration_rolls_back_one_step_and_reapplies(database):
     owner, _ = database
     with store.locked():
         store.append_audit(AuditEvent(NOW, AuditAction.PASSWORD_RESET, ADMIN, staff_target=ADMIN))
+    # Steps count from the newest migration: 005 first, then 004. The pair runs in one transaction.
     with pytest.raises(psycopg.errors.RaiseException, match="narrow"):
-        migrate(owner, down=True, steps=1)
+        migrate(owner, down=True, steps=2)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action = 'password_reset'")
-    migrate(owner, down=True, steps=1)
+    migrate(owner, down=True, steps=2)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
