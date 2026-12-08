@@ -213,6 +213,9 @@ def test_the_real_manifest_names_existing_host_side_files_and_no_secret_env_file
     assert not any(repo.endswith('.env') or '.env.' in repo for repo in manifest)
     assert manifest['deploy/hk/compose.yaml'][0] == '/srv/g2c-beta/deploy/hk/compose.yaml'
     assert manifest['deploy/hk/g2c-beta-backup.service'][0] == '/etc/systemd/system/g2c-beta-backup.service'
+    # the sign-in retention units (#2542) are host files too: a release diff shows them until they are installed
+    for unit in ('g2c-signin-retention.service', 'g2c-signin-retention.timer'):
+        assert manifest['deploy/hk/' + unit] == ('/etc/systemd/system/' + unit, 'systemctl daemon-reload')
 
 
 def applied(world):

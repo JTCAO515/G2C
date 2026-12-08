@@ -60,7 +60,9 @@ MANIFEST = {
     'deploy/hk/ops_alerts.py': (ROOT + '/deploy/hk/ops_alerts.py', 'next alert or backup run'),
     **{'deploy/hk/' + unit: (UNITS + '/' + unit, 'systemctl daemon-reload') for unit in (
         'g2c-beta-backup.service', 'g2c-beta-backup.timer', 'g2c-beta-ops-alerts.service', 'g2c-beta-ops-alerts.timer',
-        'g2c-rejected-intakes-prune.service', 'g2c-rejected-intakes-prune.timer')},
+        'g2c-rejected-intakes-prune.service', 'g2c-rejected-intakes-prune.timer',
+        # #2542 / #1883: sign-in retention (deletes expired challenges); first installed by C9 after S21 (coordinator 12-09)
+        'g2c-signin-retention.service', 'g2c-signin-retention.timer')},
 }
 # Written in place (same inode), because caddy mounts it as a single file; the others are replaced by rename.
 INPLACE = {'deploy/hk/Caddyfile'}
