@@ -14,14 +14,21 @@ usage (from the operator Mac, through rel.sh):
       process alone sets METHODS=<methods> (and MAILER=directmail when email/password is among them and no MAILER
       line exists), so the keys JT wrote in step 1 are checked before anything is switched on.
   s-signin-flag.py set worker KEY=VALUE
-      KEY: CJ_FORMAL_SIGNIN_METHODS | _ADMISSION | _MAILER | _APPLE_AUDIENCE | _GOOGLE_AUDIENCE
+      KEY: CJ_FORMAL_SIGNIN_METHODS | _ADMISSION | _MAILER | _APPLE_AUDIENCE | _GOOGLE_AUDIENCE | _APPLE_TEAM_ID |
+      _APPLE_KEY_ID (the last two from #2408: the running image must register them, as for every `set`)
   s-signin-flag.py set worker CJ_FORMAL_SIGNIN_ALLOWLIST_JSON --from <file name in /srv/g2c-beta/probes>
       The compact JSON array `python -B -m deploy.hk.beta_users prepare-allowlist` printed (JT's run, redirected to
       /srv/g2c-beta/probes/allowlist-<UTC stamp>.json); its digests are never printed, only their number.
   s-signin-flag.py set api CJ_FORMAL_SIGNIN_METHODS=VALUE
-  s-signin-flag.py unset worker|api KEY <sha256-after-removal|unchecked>
-      Removes the line (off = no line; an empty value is refused by the loader). worker also takes the six names JT
-      writes (CJ_SIGNIN_WORKER_URI, the two HMAC keys, the three CJ_DIRECTMAIL_*): removal only, values never read.
+  s-signin-flag.py unset worker|api KEY <sha256-after-removal|unchecked> [--stopped]
+      Removes the line (off = no line; an empty value is refused by the loader). worker also takes the names JT
+      writes (CJ_SIGNIN_WORKER_URI, the two HMAC keys, the three CJ_DIRECTMAIL_*, and from #2408 the Apple private key
+      and the revocation key): removal only, values never read.
+      --stopped (C9 review of runbook v4.3: the 1b window, the disaster re-open): only while that role's container is
+      not running (stopped or absent). Same lock, order checks and offline pre-check (image: compose.env's
+      CJ_BETA_IMAGE), then the file alone is replaced: no read-back from a container, no recreate. Start the role
+      afterwards with `docker compose ... up -d --no-deps --force-recreate <role>`, never `docker start`: the file is a
+      single-file bind mount and is replaced by rename, so a restarted (not recreated) container keeps the old file.
   s-signin-flag.py rollback-check
       Read-only. Exit 0 only when no formal sign-in or DirectMail name is a line of worker.env, api.env or
       common.env: an image that does not register them (before the 0063 registration, or before #2501 for the mailer
@@ -58,10 +65,14 @@ MAILER='CJ_FORMAL_SIGNIN_MAILER'
 ALLOWLIST='CJ_FORMAL_SIGNIN_ALLOWLIST_JSON'
 APPLE='CJ_FORMAL_SIGNIN_APPLE_AUDIENCE'
 GOOGLE='CJ_FORMAL_SIGNIN_GOOGLE_AUDIENCE'
+TEAM_ID='CJ_FORMAL_SIGNIN_APPLE_TEAM_ID'                 # #2408 (coordinator 12-08): C9 writes, JT gives the value
+KEY_ID='CJ_FORMAL_SIGNIN_APPLE_KEY_ID'
 SECRETS=('CJ_SIGNIN_WORKER_URI','CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64','CJ_FORMAL_SIGNIN_CODE_KEY_B64',
-         'CJ_DIRECTMAIL_ACCESS_KEY_ID','CJ_DIRECTMAIL_ACCESS_KEY_SECRET','CJ_DIRECTMAIL_ACCOUNT_NAME')
+         'CJ_DIRECTMAIL_ACCESS_KEY_ID','CJ_DIRECTMAIL_ACCESS_KEY_SECRET','CJ_DIRECTMAIL_ACCOUNT_NAME',
+         # #2408: written by JT only; this tool removes them and rollback-check counts them, never writes or reads them
+         'CJ_FORMAL_SIGNIN_APPLE_PRIVATE_KEY_B64','CJ_FORMAL_SIGNIN_REVOCATION_KEY_B64')
 TEST_ONLY=('CJ_FORMAL_SIGNIN_TEST_JWKS_JSON','CJ_FORMAL_SIGNIN_TEST_MAILER')
-SHOWN=(METHODS,ADMISSION,MAILER,APPLE,GOOGLE)          # values shown (after validation), never secret
+SHOWN=(METHODS,ADMISSION,MAILER,APPLE,GOOGLE,TEAM_ID,KEY_ID)   # values shown (after validation), never secret
 WRITABLE={'worker':SHOWN+(ALLOWLIST,),'api':(METHODS,)}  # what `set` may write per file
 REMOVABLE={'worker':WRITABLE['worker']+SECRETS,'api':(METHODS,)}
 ALL=SHOWN+(ALLOWLIST,)+SECRETS+TEST_ONLY                 # every name this tool knows; rollback-check counts them all
@@ -83,6 +94,7 @@ def valid(key,value):
     if key==ADMISSION:return value in ('closed','allowlist','open')
     if key==MAILER:return value=='directmail'
     if key==APPLE:return len(value)<=100 and re.fullmatch(r'[a-z][a-z0-9-]*(\.[a-z0-9-]+){2,5}',value) is not None
+    if key in (TEAM_ID,KEY_ID):return re.fullmatch(r'[A-Z0-9]{10}',value) is not None   # Apple's 10-character ids
     if key==GOOGLE:return re.fullmatch(r'[0-9]{6,20}-[a-z0-9]{20,40}\.apps\.googleusercontent\.com',value) is not None
     if key==ALLOWLIST:
         try:items=json.loads(value)
@@ -99,7 +111,7 @@ def methods_of(value):
 
 def parse(argv):
     """argv (after the program name) -> dict; ValueError with a usage line when refused. Same check on both sides."""
-    if not argv:raise ValueError('show | check [--assume M] | set worker|api KEY=VALUE | set worker '+ALLOWLIST+' --from FILE | unset worker|api KEY SHA|unchecked | rollback-check')
+    if not argv:raise ValueError('show | check [--assume M] | set worker|api KEY=VALUE | set worker '+ALLOWLIST+' --from FILE | unset worker|api KEY SHA|unchecked [--stopped] | rollback-check')
     if any(WORD.fullmatch(a) is None for a in argv):raise ValueError('arguments: letters, digits and _=,.- only')
     mode,rest=argv[0],argv[1:]
     if mode in ('show','rollback-check'):
@@ -119,9 +131,11 @@ def parse(argv):
         raise ValueError('set worker '+'|'.join(k for k in WRITABLE['worker'] if k!=ALLOWLIST)+'=VALUE | set worker '+ALLOWLIST+
                          ' --from allowlist-<YYYYMMDDTHHMMSSZ>.json | set api '+METHODS+'=VALUE (values as validated in valid())')
     if mode=='unset':
-        if len(rest)==3 and rest[0] in REMOVABLE and rest[1] in REMOVABLE[rest[0]] and (rest[2]=='unchecked' or HEX64.fullmatch(rest[2])):
-            return dict(mode=mode,role=rest[0],key=rest[1],expect=rest[2])
-        raise ValueError('unset worker|api KEY <sha256 of the file after removal|unchecked>')
+        stopped=rest[3:]==['--stopped']
+        if (len(rest)==3 or stopped and len(rest)==4) and rest[0] in REMOVABLE and rest[1] in REMOVABLE[rest[0]] \
+                and (rest[2]=='unchecked' or HEX64.fullmatch(rest[2])):
+            return dict(mode=mode,role=rest[0],key=rest[1],expect=rest[2],stopped=stopped)
+        raise ValueError('unset worker|api KEY <sha256 of the file after removal|unchecked> [--stopped]')
     raise ValueError('unknown mode '+mode)
 
 
@@ -320,14 +334,25 @@ def host(argv):
         if type(got) is not dict:return frozenset(),None
         return frozenset(got.get('known') or ()),masked_seen(got.get('seen'))
 
+    def compose_tag():
+        tags=[l.split(b'=',1)[1].strip() for l in (R/'compose.env').read_bytes().split(b'\n') if l.split(b'=',1)[0]==b'CJ_BETA_IMAGE']
+        return tags[0].decode() if len(tags)==1 else None
+
+    def not_running(role):
+        """--stopped: the container is absent, or present and neither running nor restarting. Any other inspect
+        failure counts as running (refused)."""
+        code,out=sh(['docker','inspect','--format','{{.State.Running}} {{.State.Restarting}}',NAMES[role]])
+        if code!=0:return re.search(r'No such (object|container)',out) is not None
+        return out=='false false'
+
     def preflight(role):
         """image_matches: the recreate uses compose.env's CJ_BETA_IMAGE; the running container must be that tag and
         image id. common_names_known: the recreate adds no common.env name the running container was not created with."""
         s0=state(role)
-        tags=[l.split(b'=',1)[1].strip() for l in (R/'compose.env').read_bytes().split(b'\n') if l.split(b'=',1)[0]==b'CJ_BETA_IMAGE']
+        tag=compose_tag()
         image_matches=False
-        if len(tags)==1 and tags[0].decode()==s0['Config']['Image']:
-            code,image_id=sh(['docker','image','inspect','--format','{{.Id}}',tags[0].decode()])
+        if tag is not None and tag==s0['Config']['Image']:
+            code,image_id=sh(['docker','image','inspect','--format','{{.Id}}',tag])
             image_matches=code==0 and image_id==s0['Image']
         created={e.split('=',1)[0].encode() for e in s0['Config']['Env']}
         common={l.split(b'=',1)[0].strip() for l in COMMON.read_bytes().split(b'\n') if l.strip() and not l.lstrip().startswith(b'#')}
@@ -407,18 +432,27 @@ def host(argv):
     if why:raise SystemExit(why+'; nothing written')
     others=lambda b:[l for l in b.split(b'\n') if l.split(b'=',1)[0]!=key.encode()]
     assert others(new)==others(raw),'a line other than the key would change'
-    checks=preflight(role)
-    assert checks['image_matches'],'running '+role+' image differs from compose.env CJ_BETA_IMAGE'
-    assert checks['common_names_known'],'common.env has names the running '+role+' was not created with'
-    known,pre=probe(role)
-    assert pre is not None,'read-back before the change failed'
-    assert removed or key in known,'the running '+role+' image does not register '+key
+    stopped=request.get('stopped',False)
+    if stopped:
+        # Nothing runs to read back or recreate: the pre-check uses the image the next recreate will use.
+        assert not_running(role),'the '+role+' is running: --stopped is only for a stopped '+role+' (drop --stopped)'
+        tag=compose_tag();assert tag is not None,'compose.env must hold one CJ_BETA_IMAGE line'
+        code,image=sh(['docker','image','inspect','--format','{{.Id}}',tag])
+        assert code==0 and re.fullmatch(r'sha256:[0-9a-f]{64}',image),'compose.env CJ_BETA_IMAGE is not a local image'
+        checks=dict(image=image);pre=None
+    else:
+        checks=preflight(role)
+        assert checks['image_matches'],'running '+role+' image differs from compose.env CJ_BETA_IMAGE'
+        assert checks['common_names_known'],'common.env has names the running '+role+' was not created with'
+        known,pre=probe(role)
+        assert pre is not None,'read-back before the change failed'
+        assert removed or key in known,'the running '+role+' image does not register '+key
     if role=='api' and not removed:
         # Opus P3-6: the order is checked on the files above; the running worker must also read them already.
         worker_seen=probe('worker')[1]
         assert worker_seen is not None and worker_seen[METHODS] not in (None,'unexpected') and \
             methods_of(value)<=methods_of(worker_seen[METHODS]),'the running worker does not read these methods yet: recreate it (set worker) first'
-    mount_stale=pre!=expected_seen(raw)   # reported only: the recreate below resolves the mount again
+    mount_stale=None if stopped else pre!=expected_seen(raw)   # reported only: the recreate resolves the mount again
     backup=sh(['systemctl','is-active','g2c-beta-backup.service'])[1]
     assert backup in ('inactive','failed'),'backup running'
     signal.signal(signal.SIGHUP,signal.SIG_IGN);signal.signal(signal.SIGTERM,signal.SIG_IGN)
@@ -479,12 +513,30 @@ def host(argv):
         assert started[:19]>=written[:19],role+' did not start after the write'
         return started
 
-    report=dict(mode=mode,role=role,key=key,before=before,after=digest(new),probe=str(B),seen_before=pre,precheck=pre_check,mount_stale=mount_stale)
+    report=dict(mode=mode,role=role,key=key,before=before,after=digest(new),probe=str(B),seen_before=pre,precheck=pre_check,
+                mount_stale=mount_stale,stopped=stopped)
 
     def save():
         try:
             with open(str(B/'result.json'),'w') as f:json.dump(report,f,sort_keys=True)
         except OSError:pass
+
+    if stopped:
+        try:
+            write(new,raw);report.update(written_at=datetime.now(timezone.utc).isoformat(),recreated=False)
+        except BaseException as error:
+            report.update(ok=False,error=type(error).__name__+(': '+str(error) if isinstance(error,AssertionError) else ''),
+                          replaced=bool(wrote));save();print(json.dumps(report,sort_keys=True),flush=True)
+            raise SystemExit('write failed; '+('the file was replaced but reads back differently: check now ('+str(B)+')'
+                                               if wrote else role+'.env untouched'))
+        # Started while we wrote: it may hold the old file (renamed away under its bind mount).
+        report.update(still_stopped=not_running(role),ok=True,
+                      next='start with: docker compose ... up -d --no-deps --force-recreate '+role+' (never docker start), then show')
+        if not report['still_stopped']:report.update(ok=False,error='the '+role+' was started meanwhile')
+        save();print(json.dumps(report,sort_keys=True),flush=True)
+        if not report['ok']:raise SystemExit(role+'.env written, but the '+role+' was started meanwhile and may read the old '
+                                             'file: recreate it now (up -d --no-deps --force-recreate '+role+'), then show')
+        return 0
 
     try:
         write(new,raw);written=datetime.now(timezone.utc).isoformat();report.update(written_at=written)
