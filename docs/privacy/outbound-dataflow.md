@@ -48,6 +48,8 @@
 | 22 | Spacemail（Spaceship 旗下邮箱服务） | 邮箱 `hello@go2china.space`（MX `mx1/mx2.spacemail.com`，SPF `include:spf.spacemail.com`） | `spacemail.com` | 用户来信；人工回复抢先体验与（开放后）官网服务请求 | **邮箱地址**与邮件内容；官网服务请求开放后可能含时间、地点、电话 | DNS 记录（2026-11-26 查询）；JT 2026-11-26 定回复用该邮箱 |
 | — | Airalo | 无 | — | eSIM 预览（无链接） | 无 | `LioESIMPreviewView.swift:64-70` |
 | — | 阿里云邮件推送（DirectMail，新加坡） | 服务端 API（香港 worker） | `dm.ap-southeast-1.aliyuncs.com`（新加坡，ap-southeast-1）；发信域名 `mail.go2china.space` 已建、未验证 | 59 正式登录的邮箱验证码、关联验证码（[#1883](https://github.com/JTCAO515/G2C/issues/1883)） | **邮箱地址**、验证码（固定模板纯文本，不开点击跟踪） | **未上线（#1883，59）**：代码 `backend/auth/cj_auth/directmail.py`、`deploy/hk/formal_signin.py`（`load_worker`）；只有 worker.env 写 `CJ_FORMAL_SIGNIN_MAILER=directmail` 且开了邮箱登录才发信，默认关；按跨境传输处理（邮件推送没有香港地域）；地域由 JT 本人 2026-11-26 确认（此前转述的「杭州」作废）。上线前同 PR 补代码依据，并在隐私政策接收方表与跨境一节加入（与 Apple、Google 登录一起） |
+| — | Apple（通过 Apple 登录：公钥、令牌撤销） | 服务端 API（香港 worker） | `appleid.apple.com`：`/auth/keys`（公钥）；`/auth/token`、`/auth/revoke`（注销时撤销） | 公钥：Apple 登录验证 ID 令牌时按需拉取，并在签名锁外定时预热；撤销：注销账号时（CLEANUP-API@1.1，#2408） | 公钥：无；撤销：App 交来的一次性授权码、本 App 的 client secret（ES256，5 分钟），换到的令牌立即撤销 | **未上线（正式登录开关默认关；撤销另需 worker.env 四个 `CJ_FORMAL_SIGNIN_*` 撤销变量齐全，默认没有）**：`backend/auth/cj_auth/provider_keys.py`、`backend/auth/cj_auth/apple_revocation.py`、`deploy/hk/formal_signin.py`（`load_revocation`、`provider_warmup`）；撤销失败的令牌 AES-GCM 加密后暂存 `cj_signin_revocation`，最多 7 天（迁移 0063）。隐私政策第 12 节已写（#2587），开放前挪进正文 |
+| — | Google（Google 登录公钥） | 服务端 API（香港 worker） | `www.googleapis.com/oauth2/v3/certs` | Google 登录验证 ID 令牌时按需拉取，并在签名锁外定时预热 | 无（只下载公开密钥） | **未上线（正式登录开关默认关）**：`backend/auth/cj_auth/provider_keys.py`。隐私政策第 12 节已写（#2587） |
 
 ## 2. 定位字段去向
 
