@@ -72,6 +72,15 @@
 
 第 12 步之后按需跑其余 @88 冒烟：`s60-lio-smoke.py $R plan3plain|plan2d|lio|ask`、`s63-tripfacts-smoke.py $R facts`（只在 CJ_LIO_TRIP_FACTS 打开时）。它们和 s55 一样依赖 batch 与 quick-restore 的结果文件，必须串在后面。`plan3plain` 复用 plan3，同样要求读回通过。`s60-lio-smoke.py $R status lio-dialogue-<另一个账号的会话 id>`（#2230，CJ_LIO_TIMELINE_STATUS=1 时）用 @88 的冒烟凭据跑 `deploy/hk/lio_status_smoke.py` 的带登录三项：自己的会话 200 且字段正好、别人的会话 400、连发 80 次出现 429 quota；约 85 次只读 GET，不发消息，接在第 12 步后。注意：单跑 `status` 时 own_explicit 读的是 @88 的**默认**会话，而每次冒烟都开新会话，默认会话一直是空的（契约规定返回 null），所以 own_explicit 会以「no conversation yet」失败（12-08 第十六步就是这样；跑过 `richpre` 之后默认会话有了一行，own_explicit 就会通过）。要验证 own_explicit，改跑 `s60-lio-smoke.py $R plan3status lio-dialogue-<同上>`（#2230）：先跑一遍 plan3（同样要求读回通过），再在同一次登录里用它刚规划的会话做状态检查，多出一行 `own_planned`；只有「默认会话为空」这一项失败可以由 own_planned 代替，其他任何一项失败都判 FAIL。代价是多一次规划（模型和高德各一次规划的量）。会话 id 在本机是命令行参数，到香港只经 stdin，不进输出和证据文件；要用另一个真实账号已有的会话 id（不存在的 id 也会得到 400，验证不到「别人的会话」）。第 12 步只适用于 L 发布：s60 要求 `$R` 是本次 L 发布的 `b-smoke-20261118-NN`，并且 forward-gate、batch-chat-verdict、smoke-restore 都已产生；schema 升级（step 程序）发布不产生这些文件，规划冒烟按该次执行单另行安排，不要拿旧 run 号凑数。
 
+v2 与日历路由的判定口径（#2510，12-08 定）：App 正式组装和 Demo 走 v2（`/v2/lio/messages`）。61 不切日历路由，切换另见 #2513。
+- **行程保存的主判是 `plan3` 和 `plan3plain`**，它们走日历路由（v3）。
+- **`plan2d`**：v2 上带日期、按天列景点的规划。
+  - 能不能存出行程，取决于 `CJ_LIO_FIXED_PARTIAL_SAVE_SUBJECTS_JSON`。S17 发布后的 0b 起，香港这个值是 `all`，对所有账号生效，所以 `trip_save` 要判：PASS 要求行程已存出，并且能从 `/v2/lio/trip` 读回同一个行程。
+  - 名单退回成具体账号时，只有名单内的账号能 PASS（@88 在名单里）。
+  - `sights` 只记录三个景点有几个出现在卡上，不判定。
+- **`lio`**：v2 上没写日期的规划。按设计走讨论回复，不保存行程。所以最后一行 `trip_saved=false`、`status=FAIL`、exit 3 都是预期结果，不算冒烟失败。只看 `followup_question` 行：`status=completed`，并且 actions 或 chips 不为空。App 切到日历路由（#2513）之后，再把 App 实际走的路由设为主判。
+- `s65-content-smoke.py` 没有规划模式，不受这一条影响。
+
 s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on` 并 unset `CJ_LIO_TRIP_AUTOSAVE`）的功能读回分两次跑，都不带参数、用同一个 `$R`：
 - **开关之前**跑 `s60-lio-smoke.py $R richpre`：不带 accepts、不带 conversation_id 读 @88 的 v2 时间线（默认会话），只留原始字节的 sha256 和长度（`rich_pre` 行），正文不进输出和证据文件。默认会话为空时（每次冒烟都开新会话，所以通常是空的），先往默认会话发一条普通问题（两个会话字段都不写），等它答完再读；代价是一次普通回答。要求每一行都已结束（completed 或 failed）。
 - **开关之后**（脚本 ok、进程读到 RICH=on、AUTOSAVE=null 之后）跑 `s60-lio-smoke.py $R richpost`：从这个 `$R` 最后一次 richpre（`richpre`，重跑过就是编号最大的 `richpreN`）的证据文件取 sha256 和长度（那次没有 PASS 就在登录前拒绝，见下面重跑一条），再用同样的请求读一次，逐字节相同才 PASS（`rich_post` 行 `same_bytes`）。不发消息。
