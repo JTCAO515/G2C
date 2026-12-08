@@ -97,6 +97,10 @@ def test_release_program_is_the_63_to_67_chain():
     assert 'demo_schema.rollback_step_rows(db,67)' in qualify and 'demo_schema.rollback_rows(' not in qualify
     assert 'demo_schema._signin_email_match_guard(db)' in qualify
     assert 'schema_chain.signed_anchors(67)' in qualify and 'range(64,67)' in qualify
+    # grants, policies, triggers and RLS are read back here (the checkpoint export compares tables, rows, sequences)
+    assert repr(sorted(module['READBACK'].items())) in qualify and len(module['READBACK']) == 8
+    rehearsal = (ROOT / 'scripts/hk_demo_local_check.py').read_text()
+    assert "for query,want in step_readback().items():" in rehearsal and "==['READBACK']]" in rehearsal
     assert module['POOL_ROWS'] not in qualify  # checked at 63 by EXPECT; the row comparison covers 67
     assert module['CHAIN_PROGRAM'].endswith('schema_chain.CHAIN_FROM.get(67))')
     preflight = PROGRAM[:PROGRAM.index('STEP%d_PREFLIGHT_PASS')]

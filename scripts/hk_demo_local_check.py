@@ -469,11 +469,20 @@ def check_schema53_resume(control,backups,operator,schema_root,*,target=53):
             assert db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_signin_worker'").fetchall()==[(False,)]
         if target>=demo_schema.SIGNIN_ADMIN_SCHEMA:
             assert db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname IN ('cj_signin_admin','cj_signin_email_match')").fetchall()==[(False,),(False,)]
-        if target>=67:
-            # the step-21 QUALIFY readback (L3 12-08 point 6), as the HK operator sees it
-            assert db.execute("SELECT count(*) FROM information_schema.column_privileges WHERE grantee='cj_signin_admin'").fetchone()==(18,)
-            assert db.execute("SELECT count(*) FROM information_schema.role_table_grants WHERE grantee='cj_signin_admin'").fetchone()==(0,)
+        if target==67:
+            # the step-21 QUALIFY readback table, as the HK operator sees it
+            for query,want in step_readback().items():
+                assert [list(r) for r in db.execute(query).fetchall()]==want,query
     print(f'PASS original schema{target} rollback/export/latest/release/marker interruptions reconciled without replay')
+
+
+def step_readback():
+    """READBACK of deploy/release-tools/step-release-program.py (a host program, so read with ast, never imported)."""
+    import ast
+    program=Path(__file__).resolve().parents[1]/'deploy/release-tools/step-release-program.py'
+    [value]=[n.value for n in ast.parse(program.read_text()).body if isinstance(n,ast.Assign)
+             and [t.id for t in n.targets if isinstance(t,ast.Name)]==['READBACK']]
+    return ast.literal_eval(value)
 
 
 def check_chain_start(control,backups,operator,schema_root,target):

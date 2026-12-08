@@ -110,6 +110,36 @@ def snapshot_program(tables=None,sequences=None):
         "   data[t]=dict(count=len(rows),sha256=hashlib.sha256(''.join(x[0] for x in rows).encode('ascii')).hexdigest())\n"
         "  print(json.dumps({'tables':tables,'data':data,'sequences':staging.sequence_state(db,names)},sort_keys=True))")
 
+# Read-only at 67, as the HK operator (initdb superuser) sees the catalog; each query's rows must be exactly these
+# (L1 0065 and L3 0066/0067 expectations 12-08; values read from PostgreSQL 17 at 67). scripts/hk_demo_local_check.py
+# runs the same table in the rehearsal.
+READBACK={
+    # cj_signin_admin: 18 column privileges, no table-level grant (so no DELETE anywhere)
+    "SELECT count(*) FROM information_schema.column_privileges WHERE grantee='cj_signin_admin'":[[18]],
+    "SELECT count(*) FROM information_schema.role_table_grants WHERE grantee='cj_signin_admin'":[[0]],
+    # the one SECURITY DEFINER function in public (0066; owner and ACL checked by _signin_email_match_guard)
+    "SELECT p.oid::regprocedure::text FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace "
+    "WHERE n.nspname='public' AND p.prosecdef ORDER BY 1":[['cj_signin_admin_find_email(text)']],
+    "SELECT tablename||'.'||policyname||'.'||cmd FROM pg_policies WHERE 'cj_signin_admin'=ANY(roles) ORDER BY 1":[
+        ['cj_message_scope.signin_admin_act.UPDATE'],['cj_message_scope.signin_admin_read.SELECT'],
+        ['cj_signin_identity.signin_admin_read.SELECT'],['cj_signin_password.signin_admin_read.SELECT'],
+        ['cj_signin_pool.signin_admin_read.SELECT'],['cj_signin_staff_audit.signin_admin_audit.INSERT']],
+    "SELECT tablename,count(*) FROM pg_policies WHERE tablename IN "
+    "('cj_roadbook_place_cache','cj_signin_password','cj_signin_staff_audit') GROUP BY 1 ORDER BY 1":[
+        ['cj_roadbook_place_cache',4],['cj_signin_password',6],['cj_signin_staff_audit',5]],
+    # cj_message_scope keeps exactly its 63 trigger; the new tables carry only their reviewed ones
+    "SELECT tgname FROM pg_trigger WHERE tgrelid='public.cj_message_scope'::regclass AND NOT tgisinternal ORDER BY 1":[
+        ['cj_demo_guard_invitation']],
+    "SELECT tgrelid::regclass::text||'.'||tgname FROM pg_trigger WHERE tgrelid IN ('public.cj_roadbook_place_cache'::regclass,"
+    "'public.cj_signin_password'::regclass,'public.cj_signin_staff_audit'::regclass) AND NOT tgisinternal ORDER BY 1":[
+        ['cj_roadbook_place_cache.cj_roadbook_place_cache_stamp'],['cj_signin_password.cj_signin_password_guard'],
+        ['cj_signin_password.cj_signin_password_no_truncate'],['cj_signin_staff_audit.cj_signin_staff_audit_append_only'],
+        ['cj_signin_staff_audit.cj_signin_staff_audit_no_truncate']],
+    "SELECT relname,relrowsecurity,relforcerowsecurity FROM pg_class WHERE oid IN ('public.cj_roadbook_place_cache'::regclass,"
+    "'public.cj_signin_password'::regclass,'public.cj_signin_staff_audit'::regclass) ORDER BY 1":[
+        ['cj_roadbook_place_cache',True,True],['cj_signin_password',True,True],['cj_signin_staff_audit',True,True]],
+}
+
 QUALIFY=PREFIX+(
     "from deploy.hk import demo_schema,schema_chain;import migrate\n"
     "with checkpoint.operator()as pair:\n db=pair[0]\n with db.transaction():\n"
@@ -122,9 +152,9 @@ QUALIFY=PREFIX+(
     "  demo_schema.require_login_gated_roles(db,Path('/control'),checkpoint.identity(db)[1])\n"
     # 0066's email match owner: NOLOGIN, no members, the definer function as reviewed.
     "  demo_schema._signin_email_match_guard(db)\n"
-    # cj_signin_admin (L3 12-08 readback 6): 18 column privileges, no table-level grant, so no DELETE anywhere.
-    "  assert db.execute(\"SELECT count(*) FROM information_schema.column_privileges WHERE grantee='cj_signin_admin'\").fetchone()==(18,)\n"
-    "  assert db.execute(\"SELECT count(*) FROM information_schema.role_table_grants WHERE grantee='cj_signin_admin'\").fetchone()==(0,)\n"
+    # Grants, policies, triggers and RLS: the checkpoint export compares tables, rows and sequences only (L3 on #2590).
+    "  for query,want in "+repr(sorted(READBACK.items()))+":\n"
+    "   assert [list(r) for r in db.execute(query).fetchall()]==want,query\n"
     # Pool rows: none before formal sign-in opens; from then on the byte-identical row comparison covers them.
     +("  assert db.execute("+repr(POOL_ROWS)+").fetchone()==(0,)\n" if TARGET==63 else "")
     +"".join("  assert db.execute("+repr('SELECT count(*) FROM '+table+' WHERE NOT ('+predicate+')')+").fetchone()==(0,)\n"
