@@ -971,7 +971,8 @@ def test_hk_roles_create_ops_console_without_login():
     migrate=schema.migrate
     sources=[line for m in migrate.load()
              for line in (migrate.ROOT/m['file']).read_text().splitlines() if line.startswith('CREATE ROLE ')]
-    assert [r.split()[2] for r in roles]==['cj_m1_runtime','cj_local_cleanup','cj_ops_console','cj_signin_worker']
+    assert [r.split()[2] for r in roles]==['cj_m1_runtime','cj_local_cleanup','cj_ops_console','cj_signin_worker',
+                                         'cj_signin_admin']
     assert roles[:2]==sources[:2]  # the two existing roles stay exactly as committed
     ops=roles[2]
     assert ' NOLOGIN ' in ops and ' LOGIN ' not in ops and 'NOBYPASSRLS' in ops
@@ -994,6 +995,38 @@ def test_hk_roles_create_signin_worker_without_login(monkeypatch):
     assert [r.split()[2] for r in schema.application_roles()]==['cj_m1_runtime','cj_local_cleanup','cj_ops_console']
     monkeypatch.setattr(migrate,'load',lambda:[m for m in full if m['version']!=11])  # a committed role missing
     with pytest.raises(ValueError,match='exact_committed_application_roles_required'):schema.application_roles()
+
+
+def test_hk_roles_create_signin_admin_without_login(monkeypatch):
+    # #1883 user admin P1 (0066): Hong Kong creates cj_signin_admin only for the committed grants; login and
+    # credential are JT's step.
+    from deploy.hk import schema
+    roles=schema.application_roles()
+    migrate=schema.migrate
+    sources=[line for m in migrate.load()
+             for line in (migrate.ROOT/m['file']).read_text().splitlines() if line.startswith('CREATE ROLE ')]
+    admin=roles[4]
+    assert admin.split()[2]=='cj_signin_admin' and sources[4].split()[2]=='cj_signin_admin'
+    assert ' NOLOGIN ' in admin and ' LOGIN ' not in admin and 'NOBYPASSRLS' in admin and 'NOINHERIT' in admin
+    assert admin==sources[4].replace(' LOGIN ',' NOLOGIN ')  # every other attribute unchanged
+    full=migrate.load()
+    monkeypatch.setattr(migrate,'load',lambda:[m for m in full if m['version']<=65])  # chains cut before 0066
+    assert [r.split()[2] for r in schema.application_roles()]==['cj_m1_runtime','cj_local_cleanup','cj_ops_console',
+                                                                 'cj_signin_worker']
+
+
+def test_demo_schema_keeps_signin_admin_nologin():
+    from deploy.hk import demo_schema
+    class Db:
+        def __init__(self,login):self.login,self.statements=login,[]
+        def execute(self,statement,*args):
+            self.statements.append(statement)
+            if statement.startswith('ALTER ROLE'):self.login=False
+            return SimpleNamespace(fetchall=lambda:[(self.login,)])
+    db=Db(True);demo_schema._signin_admin_nologin(db,apply=True)
+    assert db.statements[0]=='ALTER ROLE cj_signin_admin NOLOGIN' and db.login is False
+    with pytest.raises(ValueError,match='must stay NOLOGIN'):demo_schema._signin_admin_nologin(Db(True),apply=False)
+    assert demo_schema.SIGNIN_ADMIN_SCHEMA==66
 
 
 def test_demo_schema_keeps_signin_worker_nologin():

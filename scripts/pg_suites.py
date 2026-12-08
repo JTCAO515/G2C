@@ -956,6 +956,15 @@ def group_signin_password():
 GROUPS.update(signin_password=group_signin_password)
 
 
+def group_signin_admin():
+    # #1883 user admin P1: 0066 staff admin role boundary, account list and email lookup with audit, retention, down.
+    return _fresh_runtime_check('signin_admin',55894,'cj1883_admin',
+        f'/tmp/cj1883-admin-{os.getpid()}','backend/auth/tests/signin_admin_pg.py')
+
+
+GROUPS.update(signin_admin=group_signin_admin)
+
+
 def group_memory_sensitive_count():
     # #2067: HK read-only count of health/religion memory items (counts only, READ ONLY, refuses an RLS-hidden role).
     return _fresh_runtime_check('memory_sensitive_count',55891,'cj2067_count',
@@ -1009,6 +1018,8 @@ MINUTES = {
     'lio_pipeline_replan': 4.0,
     # #2540: local run 0.49 min (scrypt at 128 MiB per hash dominates). Refresh from CI.
     'signin_password': 0.5,
+    # #1883 user admin P1: estimate (no scrypt, a few statements). Refresh from CI.
+    'signin_admin': 0.3,
 }
 DEFAULT_MINUTES = 0.1
 

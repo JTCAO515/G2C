@@ -96,7 +96,10 @@ FORMAL_SIGNIN_WORKER=frozenset({'CJ_FORMAL_SIGNIN_METHODS','CJ_FORMAL_SIGNIN_ADM
     'CJ_FORMAL_SIGNIN_APPLE_AUDIENCE','CJ_FORMAL_SIGNIN_GOOGLE_AUDIENCE','CJ_SIGNIN_WORKER_URI',
     'CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64','CJ_FORMAL_SIGNIN_CODE_KEY_B64',
     # Real email codes (Aliyun DirectMail): the switch and the three credentials JT writes himself; worker only.
-    'CJ_FORMAL_SIGNIN_MAILER','CJ_DIRECTMAIL_ACCESS_KEY_ID','CJ_DIRECTMAIL_ACCESS_KEY_SECRET','CJ_DIRECTMAIL_ACCOUNT_NAME'})
+    'CJ_FORMAL_SIGNIN_MAILER','CJ_DIRECTMAIL_ACCESS_KEY_ID','CJ_DIRECTMAIL_ACCESS_KEY_SECRET','CJ_DIRECTMAIL_ACCOUNT_NAME',
+    # #1883 user admin P1: the staff admin socket switch (absent = off) and the cj_signin_admin connection, which JT
+    # writes himself; worker only.
+    'CJ_SIGNIN_ADMIN_ENABLED','CJ_SIGNIN_ADMIN_URI'})
 
 # 58.2 performance switches (#2210): non-secret, default-off knobs that today reach the containers through
 # common.env (a compose env_file, unchecked). Only the names are registered here; absent means the default and no
@@ -577,7 +580,7 @@ def assembly_cleanup(database):
     key_id='hk-beta-assembly'
     inventory=('business/message','business/usage','business/memory-authoritative','business/trip-authoritative',
         'business/needs-current-planning','business/feedback-private-actions','business/cleanup-metadata',
-        'business/memory-management-actions','business/service-requests','business/service-sessions','business/service-staff-audit','business/signin-identities','checkpoints/run','memory-derived',*TARGETS,'external-processing')
+        'business/memory-management-actions','business/service-requests','business/service-sessions','business/service-staff-audit','business/signin-identities','business/signin-staff-audit','checkpoints/run','memory-derived',*TARGETS,'external-processing')
     config=Configuration({key_id:decoded('CJ_BETA_CLEANUP_B64',length=32)},key_id,3600,inventory,
         Path(__file__).resolve().parents[2]/'backend/storage-registry.json',extra_hooks=account_hooks,control_records=True)
     local=local_database_target()

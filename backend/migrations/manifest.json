@@ -522,6 +522,14 @@
       "sha256": "6f74af4711db02552fcf183e98f00e18ab70153c03622150987819989a51e773",
       "down": "backend/migrations/down/0065_signin_password.down.sql",
       "down_sha256": "d34748bed6737b002c1611c2c54a3cc929fee3432dda395780dbc3b535066270"
+    },
+    {
+      "version": 66,
+      "name": "signin_admin",
+      "file": "backend/migrations/0066_signin_admin.sql",
+      "sha256": "793fea03277414785f29ff38594100ec42c018156d733c6138b96530b7e6a01b",
+      "down": "backend/migrations/down/0066_signin_admin.down.sql",
+      "down_sha256": "ac974ae8e5133220220a5fdecd98dd229134279c9ea51eeeabeca85af2a99af7"
     }
   ]
 }

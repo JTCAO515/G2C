@@ -153,6 +153,7 @@ def worker_pulse():
 
 def worker(runtime, *, tool_evidence=None,runtime_manifest=None,app_smoke_manifest=None,simulator_manifest=None,start_simulator=False):
     from .demo_login import signing_socket
+    from .signin_admin import admin_socket  # #1883 user admin P1; off unless CJ_SIGNIN_ADMIN_ENABLED=1
     from .translation_relay import active_translation
     from .nearby_relay import active_nearby
     from .hotel_relay import active_hotel
@@ -160,7 +161,7 @@ def worker(runtime, *, tool_evidence=None,runtime_manifest=None,app_smoke_manife
     from .roadbook_relay import active_roadbook
     from .metro_relay import active_metro
     from .menu_relay import active_menu
-    with signing_socket(runtime), active_translation(runtime, authorization), active_nearby(runtime, authorization), \
+    with signing_socket(runtime), admin_socket(), active_translation(runtime, authorization), active_nearby(runtime, authorization), \
             active_hotel(runtime, authorization), active_transit(runtime, authorization), \
             active_roadbook(runtime, authorization), active_metro(runtime, authorization), \
             active_menu(runtime, authorization):

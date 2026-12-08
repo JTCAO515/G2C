@@ -334,6 +334,26 @@
           "cleanup_protocol": "CLEANUP@1.1"
         },
         {
+          "id": "signin-staff-audit",
+          "owner": "L3 formal sign-in user admin #1883 (coord/design-signin-A/USER-ADMIN-SCOPE.md); cleanup CJ-024",
+          "objects": [
+            "cj_signin_staff_audit"
+          ],
+          "source": "backend/migrations/0066_signin_admin.sql",
+          "status": "candidate/local_only; production_not_provisioned; CJ_SIGNIN_ADMIN_ENABLED default off",
+          "principal_binding": "Written only by the Demo signing worker's staff admin socket as cj_signin_admin, one row per staff call in the same transaction as its read; the caller is the JT workbench, which passes its own staff username; never projected to customers; not readable by cj_m1_runtime, cj_signin_worker or cj_signin_admin",
+          "sensitive_fields": [
+            "append-only staff audit: workbench staff username, action time, action (list, lookup)",
+            "for a lookup that matched: the pool account scope (a pseudonymous number that is never reused and stays as a retired row after account erasure); no email, digest or identity is stored, and a lookup that matched nothing stores no account"
+          ],
+          "retention": "12 months after the action, deleted via cj_auth.signin_cleanup.purge_expired as cj_local_cleanup from deploy/hk/g2c-signin-retention.timer (every five minutes). Account erasure keeps staff, time and action and clears the account from the row (as business/service-staff-audit).",
+          "cleanup_hook": "cj_auth.signin_cleanup.SigninStaffAuditHook: same original account operation; sets the account to null on the erased account's rows and confirms none remain; deletes nothing. SigninIdentityHook does the same in its own transaction after locking the table, so a racing staff lookup is either de-linked or sees the account gone",
+          "restore_fence": "Restore before the worker's admin socket is enabled; the FOREIGN KEY to cj_signin_pool refuses rows naming an unknown account",
+          "owner_line": "formal sign-in user admin line",
+          "retention_category": "employee_access_and_append_only_audit",
+          "cleanup_protocol": "CLEANUP@1.1"
+        },
+        {
           "id": "cleanup-metadata",
           "owner": "CJ-024 / CJ-005",
           "objects": [

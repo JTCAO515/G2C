@@ -19,23 +19,23 @@ def migration_identity():return [dict(version=m['version'],sha256=m['sha256']) f
 
 
 def application_roles():
-    """Committed CREATE ROLE lines; the operations console role (0058, #1771) and the formal sign-in
-    worker role (0063, #1883) are NOLOGIN here.
+    """Committed CREATE ROLE lines; the operations console role (0058, #1771), the formal sign-in
+    worker role (0063, #1883) and the sign-in staff admin role (0066, #1883) are NOLOGIN here.
 
-    Hong Kong creates cj_ops_console and cj_signin_worker only so the committed grants apply; they get
+    Hong Kong creates cj_ops_console, cj_signin_worker and cj_signin_admin only so the committed grants apply; they get
     no login, no pg_hba/pg_ident entry and no credential (JT stop point). Local migrations keep LOGIN.
     """
     roles=[];migrations=migrate.load()
     for migration in migrations:
-        roles+=re.findall(r'^CREATE ROLE cj_(?:m1_runtime|local_cleanup|ops_console|signin_worker)\b[^\n]*;', (migrate.ROOT/migration['file']).read_text(),re.M)
+        roles+=re.findall(r'^CREATE ROLE cj_(?:m1_runtime|local_cleanup|ops_console|signin_worker|signin_admin)\b[^\n]*;', (migrate.ROOT/migration['file']).read_text(),re.M)
     # The expected set follows the migrations actually loaded (a chain cut before 0058 has two).
     versions={m['version'] for m in migrations}
     expected=(['cj_m1_runtime','cj_local_cleanup']+(['cj_ops_console'] if 58 in versions else [])
-              +(['cj_signin_worker'] if 63 in versions else []))
+              +(['cj_signin_worker'] if 63 in versions else [])+(['cj_signin_admin'] if 66 in versions else []))
     if [line.split()[2] for line in roles]!=expected:raise ValueError('exact_committed_application_roles_required')
     out=[]
     for line in roles:
-        if line.startswith(('CREATE ROLE cj_ops_console ','CREATE ROLE cj_signin_worker ')):
+        if line.startswith(('CREATE ROLE cj_ops_console ','CREATE ROLE cj_signin_worker ','CREATE ROLE cj_signin_admin ')):
             if line.count(' LOGIN ')!=1:raise ValueError('exact_committed_application_roles_required')
             line=line.replace(' LOGIN ',' NOLOGIN ')
         out.append(line)

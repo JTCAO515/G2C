@@ -122,6 +122,20 @@ def _signin_worker_nologin(db,*,apply):
         raise ValueError('HK formal sign-in worker role must stay NOLOGIN')
 
 
+SIGNIN_ADMIN_SCHEMA=66
+
+
+def _signin_admin_nologin(db,*,apply):
+    """0066 creates cj_signin_admin LOGIN for local runtimes; Hong Kong keeps it NOLOGIN (#1883 user admin P1).
+
+    Same rule as cj_signin_worker: the role exists only so the committed grants apply. A login and a credential
+    for the staff admin socket are a later, separate JT step (CJ_SIGNIN_ADMIN_ENABLED stays off until then).
+    """
+    if apply:db.execute('ALTER ROLE cj_signin_admin NOLOGIN')
+    if db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_signin_admin'").fetchall()!=[(False,)]:
+        raise ValueError('HK sign-in admin role must stay NOLOGIN')
+
+
 # Tables created by 0056-0059. Reverting 59 -> 55 drops them, so the Hong Kong rollback runbook
 # first proves each is empty (JT stop point: deleting real HK user data, 2026-11-27).
 ROLLBACK59_TABLES=('cj_service_request_scope','cj_service_request','cj_service_request_history',
@@ -279,6 +293,7 @@ def upgrade(control,backups,*,target=49,schema_root=None):
             migrate.up(db,migrate.load(),target)
             if target>=59:_ops_console_nologin(db,apply=target==59)
             if target>=SIGNIN_SCHEMA:_signin_worker_nologin(db,apply=target==SIGNIN_SCHEMA)
+            if target>=SIGNIN_ADMIN_SCHEMA:_signin_admin_nologin(db,apply=target==SIGNIN_ADMIN_SCHEMA)
             if target==EXTENSION_SCHEMA:
                 created,existing=demo_period_extension.provision(db)
                 print(f'Demo extension period: {created} ledgers created, {existing} already present')
@@ -393,12 +408,14 @@ def _resume_origin_schema(control,backups,*,target,schema_root):
             migrate.up(db,migrate.load(),target)
             if target>=59:_ops_console_nologin(db,apply=target==59)
             if target>=SIGNIN_SCHEMA:_signin_worker_nologin(db,apply=target==SIGNIN_SCHEMA)
+            if target>=SIGNIN_ADMIN_SCHEMA:_signin_admin_nologin(db,apply=target==SIGNIN_ADMIN_SCHEMA)
             if target==EXTENSION_SCHEMA:demo_period_extension.provision(db)
         elif applied!=expected:
             raise ValueError('original wire-origin schema unavailable')
         else:
             if target>=59:_ops_console_nologin(db,apply=False)
             if target>=SIGNIN_SCHEMA:_signin_worker_nologin(db,apply=False)
+            if target>=SIGNIN_ADMIN_SCHEMA:_signin_admin_nologin(db,apply=False)
             if target==EXTENSION_SCHEMA:demo_period_extension.verify_applied(db)
         if not original_release:
             manifest=_resume_publication(db,control,destination,intent,release,instance)
