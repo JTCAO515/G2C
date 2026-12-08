@@ -15,6 +15,7 @@ connection line into worker.env and never prints it. No credential, email, diges
 import json
 from pathlib import Path
 import re
+import secrets
 import sys
 
 import psycopg
@@ -141,6 +142,13 @@ def open_login(db, role, password):
         # proves the reloaded rule and the password together (C9 review P2-6).
         if _login_as(db, role, password) != (role, role):
             raise RuntimeError('login check returned another user')
+        # And the rule asks for this password, not any (#2554 review P3-3): a wrong one must be refused.
+        try:
+            _login_as(db, role, secrets.token_urlsafe(32))
+        except psycopg.OperationalError:
+            pass
+        else:
+            raise RuntimeError('a wrong password logged in')
     except BaseException:
         close_login(db, role)
         raise RuntimeError('login check failed; the role is NOLOGIN again') from None
