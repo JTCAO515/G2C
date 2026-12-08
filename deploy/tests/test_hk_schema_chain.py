@@ -106,10 +106,10 @@ def test_release_program_is_the_63_to_67_chain():
 
 def test_source_list_matches_the_gate_script():
     contains = ast.literal_eval(constant('SOURCE_CONTAINS'))
-    assert len(contains) == 15 and len(set(contains.values())) == 15
+    assert len(contains) == 18 and len(set(contains.values())) == 18
     assert all(re.fullmatch('#[0-9]{4} .+', k) and re.fullmatch('[0-9a-f]{40}', v) for k, v in contains.items())
     assert {k.split()[0] for k in contains} >= {'#2534', '#2545', '#2551', '#2573'}
-    assert f'-eq {len(contains)} ]]' in GATE and 'S21 list must have 15 merges' in GATE
+    assert f'-eq {len(contains)} ]]' in GATE and 'S21 list must have 18 merges' in GATE
     assert 'DIR=/srv/g2c-beta/probes/step67-release-2026MMDD' in GATE and 'step67-release-20261[12][0-9]{2}$' in GATE
     assert 'CONTENT_B' not in GATE and 'content_b' not in GATE
     assert 'merge-base --is-ancestor "$FIXED_BY" "$SOURCE"' in GATE

@@ -31,8 +31,9 @@ ROOT=Path('/srv/g2c-beta')
 # the selector named 9c2deba0 while backup.image held 86effffb), and it is only saved and then moved, never compared.
 # Every image is still checked by id and by its revision label against them below; the new operator must know 63.
 SOURCE=OLD=OLD_OPERATOR=None
-# The S21 gate list (coord/reminders.md 12-08 lines 104, 107, 121, 125, 146, 164): the step-21 source must contain each
-# of these merges. HK has no git: step-gate.sh checks every one with `git merge-base --is-ancestor` before it writes
+# The S21 gate list (coord/reminders.md 12-08 lines 104, 107, 121, 125, 146, 164; coordinator 12-09: plus #2570,
+# #2569 and #2554, which change the images; #2558, #2564 and #2572 are workstation tools and tests only): the step-21
+# source must contain each of these merges. HK has no git: step-gate.sh checks every one with `git merge-base --is-ancestor` before it writes
 # the gate and records the list there; this program refuses a gate whose list is not exactly this one.
 SOURCE_CONTAINS={
     '#2534 0064_roadbook_place_cache':'dbdb026d290d35394ab0e02113de6fcfc21d9ffa',
@@ -50,6 +51,9 @@ SOURCE_CONTAINS={
     '#2578 P0-B entry rules':'190c0b817fdf9b8b2bafcdcdccf5e87ee2f6d887',
     '#2580 P0-A dialogue history':'0e5951685e24547541f04c4094d503ff95e408dd',
     '#2583 Apple revocation':'791c84e5c785f2f0f52fdc4eef4fdd4847ad5722',
+    '#2570 sign-in pool plugin and quota':'9915103c0895e20d416900a77ec96ceed0b7f3ae',
+    '#2569 user admin P2 live lookup':'949ef9970d2f8ffeb570f5b4029c0375865266ea',
+    '#2554 migration checks by registry':'fbb5cfae86865601eadc6e8da7ce130a5dd0348e',
 }
 FROM,TARGET=63,67
 FILES=('common.env','api.env','worker.env','operator.env','deploy/hk/compose.yaml','deploy/hk/compose.local-pg.yaml')

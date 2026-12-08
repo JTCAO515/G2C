@@ -28,7 +28,7 @@ tree=ast.parse(open(sys.argv[1]).read())
 for k,v in ast.literal_eval(value).items():print(v,k.replace(' ','_'))
 PY
 )
-[[ $(wc -l <<<"$LIST") -eq 15 ]] || { echo "S21 list must have 15 merges" >&2; exit 2; }
+[[ $(wc -l <<<"$LIST") -eq 18 ]] || { echo "S21 list must have 18 merges" >&2; exit 2; }
 git -C "$REPO" cat-file -e "$SOURCE^{commit}" || { echo "SOURCE $SOURCE not in $REPO (fetch first)" >&2; exit 2; }
 while read -r c name; do
   git -C "$REPO" merge-base --is-ancestor "$c" "$SOURCE" || { echo "NOT IN SOURCE: $name $c" >&2; exit 2; }
