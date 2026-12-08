@@ -210,7 +210,12 @@ extension View {
     /// Lists and forms on the page background (`paper`, or the Ask Lio background inside the tab app); pair with `lioRow()`
     /// on their rows.
     public func lioPage() -> some View {
+        #if os(iOS)
         scrollContentBackground(.hidden).lioPageCanvas()
+        #else
+        // The tab app and its background (`LioGlassChrome.swift`) are iOS only; the macOS host build keeps `paper`.
+        scrollContentBackground(.hidden).background(LioTheme.paper)
+        #endif
     }
 
     /// A list or form row on `surface`.
