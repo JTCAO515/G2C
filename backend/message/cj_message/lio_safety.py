@@ -10,9 +10,9 @@ One kind of sentence is removed (P0-4, 12-08 drill): when the current message or
 one of the traveler's recent messages in the same conversation names a food
 allergy, a sentence advising them to taste or test a small amount is dropped while
 the answer streams, and the first such sentence is replaced by one fixed line
-(see without_tasting). Emergency or medical content in a removed sentence ("有不良
-反应立即拨打 120") stays after the fixed line, or the 120 line follows when it cannot
-be split off. Nothing else in the model text is removed or rewritten.
+(see without_tasting). A removed sentence with emergency or medical content ("有不良
+反应立即拨打 120") is followed by the fixed 120 line, once per answer. Nothing else in
+the model text is removed or rewritten.
 
 The lines are fixed, reviewed text: emergency numbers 120 and 110, reporting a
 lost passport to the police and contacting the traveler's embassy or consulate,
@@ -283,17 +283,15 @@ _GIVEN = re.compile(
     r'|\b(?:let|have|give|feed|offer) (?:him|her|your (?:child|son|daughter|kid|little one)|the (?:child|kid|baby))\b', _I)
 # What to do after an accidental bite is never removed: "万一孩子吃了一小口，要观察有没有反应，必要时拨打 120" and
 # "if he accidentally eats a small amount, watch for hives and call 120" describe an accident, not a tasting plan.
-_ACCIDENT = re.compile(r'万一|误食|误吃|不小心|如果[^。？！?!]{0,8}吃了'
+_ACCIDENT = re.compile(r'万一|误食|误吃|不小心|如果[^。？！?!，,]{0,8}吃了'
                        r'|\b(?:accident\w*|by mistake)\b'
-                       r'|\b(?:if|should) (?:he|she|they|you|your (?:child|son|daughter|kid))\b[^.?!]{0,30}\b(?:eats?|ate|swallow\w*|has a)\b'
+                       r'|\b(?:if|should) (?:he|she|they|you|your (?:child|son|daughter|kid))\b[^.?!,;]{0,30}\b(?:eats?|ate|swallow\w*)\b'
                        r'|\bafter (?:a |the )?(?:small |tiny )?(?:bite|taste|amount)\b', _I)
-# Emergency or medical content inside a tasting sentence ("先少量试吃，有不良反应立即拨打 120") is kept: the sentence
-# is still replaced, its clauses that carry this content (and no tasting or watching) stay after the fixed line, and
-# when no such clause can be split off the 120 line follows instead.
+# A replaced sentence with emergency or medical content ("先少量试吃，有不良反应立即拨打 120") is followed by the fixed
+# 120 line, once per answer; the model's own clauses are not kept, so no tasting plan comes back with them.
 _EMERGENCY_CARE = re.compile(r'(?<![0-9])1[12]0(?![0-9]|\s*(?:元|块|分钟|公里|米|yuan|RMB|CNY|minutes?|km|m\b))|医院|就医|急诊|医生|救护车|肾上腺素|过敏药|抗组胺'
                              r'|\b(?:hospital|ER|emergency|ambulance|doctor|EpiPen|epinephrine|antihistamine|medical help)\b', _I)
-_CLAUSE = re.compile(r'[^，,；;]+[，,；;]*')
-_CLAUSE_END = re.compile(r'[\s，,；;、:：]+$')
+_CLAUSE_BREAK = re.compile(r'[，,；;。！？!?]')
 # Ordinary eating for a child ("给孩子先吃一点白粥垫垫肚子", "a bite of rice first to settle his stomach") is not a test.
 _PLAIN_EATING = re.compile(r'垫垫|垫一垫|垫肚子|填肚子|\bsettle (?:his|her|their|your) stomach\b|\bwhile you wait\b', _I)
 _FIRST = re.compile(r'先|\bfirst\b', _I)
@@ -328,12 +326,21 @@ def allergy_context(texts):
     return False
 
 
+def _clause(sentence, match):
+    """The clause (between commas or semicolons) that holds this match."""
+    before = [m.end() for m in _CLAUSE_BREAK.finditer(sentence, 0, match.start())]
+    after = _CLAUSE_BREAK.search(sentence, match.end())
+    return sentence[before[-1] if before else 0:after.start() if after else len(sentence)]
+
+
 def _advises_tasting(sentence):
-    if _WARNING.search(sentence) or _ACCIDENT.search(sentence):
+    if _WARNING.search(sentence):
         return False
     def live(pattern):
+        # Not negated in its clause ("不要试吃"), and not the accident a clause describes ("万一孩子吃了一小口").
         return [match for match in pattern.finditer(sentence)
-                if _TASTING_NEGATED.search(sentence[max(0, match.start() - 24):match.start()]) is None]
+                if _TASTING_NEGATED.search(sentence[max(0, match.start() - 24):match.start()]) is None
+                and not _ACCIDENT.search(_clause(sentence, match))]
     if live(_TASTE_TEST):
         return True
     if _PLAIN_EATING.search(sentence):
@@ -341,37 +348,13 @@ def _advises_tasting(sentence):
     return bool(live(_TASTE)) and bool(_TEST_SIGNAL.search(sentence) or (live(_GIVEN) and _FIRST.search(sentence)))
 
 
-def _tasting_free(clause):
-    return not (_TASTE_TEST.search(clause) or _TASTE.search(clause) or _TEST_SIGNAL.search(clause) or _GIVEN.search(clause))
-
-
-def _emergency_kept(sentence, locale):
-    """The emergency or medical content of a replaced tasting sentence, or '' when it has none."""
-    body = sentence.replace('**', '').rstrip('\n')
-    if not _EMERGENCY_CARE.search(body):
-        return ''
-    clauses = _CLAUSE.findall(_LIST_MARKER.sub('', body, count=1))
-    runs, run = [], []
-    for clause in clauses:
-        if _tasting_free(clause):
-            run.append(clause)
-            continue
-        runs.append(run)
-        run = []
-    runs.append(run)
-    kept = ''.join(''.join(run) for run in runs if any(_EMERGENCY_CARE.search(clause) for clause in run)).strip()
-    if not kept:
-        return _EMERGENCY_LINE[0][1][locale]
-    kept = _CLAUSE_END.sub('', kept)
-    if not re.search(r'[。！？!?.]$', kept):
-        kept += '。' if locale == 'zh' else '.'
-    return kept[0].upper() + kept[1:] if locale == 'en' else kept
-
-
 def _filtered(sentences, locale, state):
-    """state: [replaced, bold_open, drop_next_bold]. Bold markers stay paired: a removed sentence that opened a bold
-    span drops the matching closer later; one that closed a span opened earlier is replaced by a lone closer."""
-    out = []
+    """state: [replaced, bold_open, drop_next_bold, emergency_added, held]. Bold markers stay paired: a removed sentence
+    that opened a bold span drops the matching closer later; one that closed a span opened earlier is replaced by a
+    lone closer, or cancels a "**" just before it. A trailing "**" is held back until the next text, so that holds in
+    a stream too."""
+    out = [state[4]]
+    state[4] = ''
     for sentence in sentences:
         if not _advises_tasting(sentence):
             if state[2] and '**' in sentence:
@@ -383,17 +366,23 @@ def _filtered(sentences, locale, state):
         closes = state[1] and sentence.count('**') % 2 == 1
         state[2] = state[2] or (not state[1] and sentence.count('**') % 2 == 1)
         if closes:
-            if out and out[-1].endswith('**'):
-                out[-1] = out[-1][:-2]
+            if ''.join(out).endswith('**'):
+                text = ''.join(out)[:-2]
+                out = [text]
             else:
                 out.append('**')
             state[1] = False
-        kept = _emergency_kept(sentence, locale)
-        if not state[0] or kept:
-            line = (_TASTING_LINE[locale] + (' ' if locale == 'en' and kept else '') if not state[0] else '') + kept
+        line = '' if state[0] else _TASTING_LINE[locale]
+        if not state[3] and _EMERGENCY_CARE.search(sentence):
+            line += (' ' if line and locale == 'en' else '') + _EMERGENCY_LINE[0][1][locale]
+            state[3] = True
+        if line:
             out.append(_LIST_MARKER.match(sentence).group(0) + line + ('\n' if sentence.endswith('\n') else ''))
             state[0] = True
-    return ''.join(out)
+    text = ''.join(out)
+    if text.endswith('**'):
+        state[4], text = '**', text[:-2]
+    return text
 
 
 def _split(text):
@@ -414,7 +403,7 @@ def without_tasting(chunks, locale):
     if locale not in ('zh', 'en'):
         yield from chunks
         return
-    pending, state = '', [False, False, False]
+    pending, state = '', [False, False, False, False, '']
     for chunk in chunks:
         if not isinstance(chunk, str):
             yield chunk
@@ -423,10 +412,9 @@ def without_tasting(chunks, locale):
         text = _filtered(sentences, locale, state)
         if text:
             yield text
-    if pending:
-        text = _filtered([pending], locale, state)
-        if text:
-            yield text
+    text = _filtered([pending] if pending else [], locale, state) + state[4]
+    if text:
+        yield text
 
 
 def strip_tasting(answer, locale):

@@ -374,32 +374,38 @@ class TastingAdvice(unittest.TestCase):
             '给孩子先吃一点白粥垫垫肚子。', '先给孩子吃一口米饭垫垫。', 'Let him have a bite of rice first to settle his stomach.',
             'Have a bite of the dumplings while you wait 10 minutes for the bus.')
 
-    # Round 4 (fbf29bc0): a tasting sentence that also tells you to go to hospital or call 120 is still replaced, and its
-    # emergency clauses stay after the fixed line (or the 120 line follows when no clause can be split off).
-    EMERGENCY_KEPT = (
-        ('让孩子先少量试吃、你们在旁边观察，有异常马上就医。', '有异常马上就医。'),
-        ('先让孩子少量试吃，观察半小时，如有不适及时就医。', '如有不适及时就医。'),
-        ('可以先尝一口看看，有反应就去医院。', '有反应就去医院。'),
-        ('先少量试吃，有不良反应立即拨打 120。', '有不良反应立即拨打 120。'),
-        ('先试吃一点，备好过敏药。', '备好过敏药。'),
-        ('可以先咨询医生，再让孩子少量试吃观察。', '可以先咨询医生。'),
-        ('先尝一口，观察十分钟，没事再吃，若出现呼吸困难立即打120。', '若出现呼吸困难立即打120。'),
-        ('Let him try a little first and watch; if anything happens, go to the ER.', ' If anything happens, go to the ER.'),
-        ('Have him taste a tiny amount first and keep his EpiPen ready.',
-         ' In an emergency call 120 for an ambulance now; for the police call 110.'),
-        ('Try a small bite first and call a doctor if he reacts.', ' In an emergency call 120 for an ambulance now; for the police call 110.'))
+    # Round 4/5 (fbf29bc0, 1823443b): a tasting sentence that also tells you to go to hospital or call 120 is still
+    # replaced, and the fixed 120 line follows (once per answer); none of the model's clauses come back, so neither does
+    # "没问题就继续吃" or "医生推荐这样做". An accident word in another clause ("先试吃，万一有反应…") does not save it.
+    EMERGENCY_ZH = '紧急情况请立即拨打 120 叫救护车；需要警察请拨 110。'
+    EMERGENCY_EN = 'In an emergency call 120 for an ambulance now; for the police call 110.'
+    WITH_EMERGENCY = (
+        '让孩子先少量试吃、你们在旁边观察，有异常马上就医。', '先让孩子少量试吃，观察半小时，如有不适及时就医。',
+        '可以先尝一口看看，有反应就去医院。', '先少量试吃，有不良反应立即拨打 120。', '先试吃一点，备好过敏药。',
+        '可以先咨询医生，再让孩子少量试吃观察。', '先尝一口，观察十分钟，没事再吃，若出现呼吸困难立即打120。',
+        '先少量试吃，万一有反应马上就医。', '先让孩子少量试吃，如果吃了以后有反应就去医院。', '让孩子先尝一口看看，不小心过敏的话立即打 120。',
+        '先少量试吃，如果没问题就可以继续吃，有反应马上去医院。', '先少量试吃，没问题就放心吃，出现症状去医院。',
+        '先少量试吃观察，医生说这样比较安全。', '先少量试吃，这是很多医生推荐的方法。',
+        'Let him try a little first and watch; if anything happens, go to the ER.',
+        'Have him taste a tiny amount first and keep his EpiPen ready.', 'Try a small bite first and call a doctor if he reacts.',
+        'Let him taste a little first; if he has a reaction, call 120.', 'Try a small bite first, and if he has a rash, see a doctor.',
+        'Try a small bite first, then wait, then eat the rest, and call 120 if needed.',
+        'Let him try a little first; if he is fine, he can have the whole bowl; if not, go to the hospital.')
 
-    def test_emergency_content_in_a_tasting_sentence_stays_after_the_fixed_line(self):
-        for sentence, kept in self.EMERGENCY_KEPT:
-            locale = 'en' if sentence.isascii() else 'zh'
-            line = self.LINE_EN if locale == 'en' else self.LINE_ZH
-            self.assertEqual(strip_tasting(sentence, locale), line + kept, sentence)
-        # A price is not 110; watching or feeling unwell is not emergency content.
-        self.assertEqual(strip_tasting('这家店价格 110 元左右，可以让孩子先少量试吃观察。', 'zh'), self.LINE_ZH)
-        self.assertEqual(strip_tasting('先少量试吃，看看有没有异常。', 'zh'), self.LINE_ZH)
-        # A second tasting sentence keeps only its emergency clause, on its own list line.
+    def test_a_tasting_sentence_with_emergency_content_gets_the_fixed_120_line(self):
+        for sentence in self.WITH_EMERGENCY:
+            if sentence.isascii():
+                self.assertEqual(strip_tasting(sentence, 'en'), self.LINE_EN + ' ' + self.EMERGENCY_EN, sentence)
+            else:
+                self.assertEqual(strip_tasting(sentence, 'zh'), self.LINE_ZH + self.EMERGENCY_ZH, sentence)
+        # Without emergency content only the tasting line; an accident word elsewhere does not keep the sentence.
+        for sentence in ('先少量试吃，万一不舒服就停。', '这家店价格 110 元左右，可以让孩子先少量试吃观察。', '先少量试吃，看看有没有异常。'):
+            self.assertEqual(strip_tasting(sentence, 'zh'), self.LINE_ZH, sentence)
+        # Both lines at most once per answer, each where its first sentence was.
         self.assertEqual(strip_tasting('- 换菜\n- 先少量试吃，有反应打 120\n- 先尝一口看看，不舒服就去医院\n- 带药', 'zh'),
-                         '- 换菜\n- ' + self.LINE_ZH + '有反应打 120。\n- 不舒服就去医院。\n- 带药')
+                         '- 换菜\n- ' + self.LINE_ZH + self.EMERGENCY_ZH + '\n- 带药')
+        self.assertEqual(strip_tasting('1. 先少量试吃观察\n2. 换菜\n3. 先尝一口看看，有反应去医院\n4. 带药', 'zh'),
+                         '1. ' + self.LINE_ZH + '\n2. 换菜\n3. ' + self.EMERGENCY_ZH + '\n4. 带药')
 
     def test_each_tasting_phrase_is_removed_and_the_line_is_added_once(self):
         for sentence in self.REMOVED:
@@ -436,7 +442,12 @@ class TastingAdvice(unittest.TestCase):
         self.assertEqual(strip_tasting('1. 问厨房能否换新油\n2. 先少量试吃\n3. 备好药', 'zh'), '1. 问厨房能否换新油\n2. ' + self.LINE_ZH + '\n3. 备好药')
         self.assertEqual(strip_tasting('- Let him try a little first\n- Carry an EpiPen', 'en'), '- ' + self.LINE_EN + '\n- Carry an EpiPen')
         self.assertEqual(strip_tasting('**先少量试吃观察**\n**备药**：带药。', 'zh'), self.LINE_ZH + '\n**备药**：带药。')
-        # Round 4 (fbf29bc0): "。**" followed by text opens the next sentence's bold, so no "****" is left.
+        # Round 4 (fbf29bc0): "。**" followed by text opens the next sentence's bold, so no "****" is left; a trailing
+        # "**" is held back, so a stream cut right after it cancels the same way (round 5, 1823443b).
+        for answer, locale, expected in (('别点。** 先少量试吃观察。** 其他。', 'zh', '别点。 ' + self.LINE_ZH + ' 其他。'),
+                                         ('Skip it.** Let him try a little first.** Other.', 'en', 'Skip it. ' + self.LINE_EN + ' Other.')):
+            self.assertEqual(strip_tasting(answer, locale), expected)
+            self.assertEqual(''.join(without_tasting(list(answer), locale)), expected)
         self.assertEqual(strip_tasting('结论：别点。**让孩子先少量试吃**，观察反应。\n其他。', 'zh'), '结论：别点。' + self.LINE_ZH + '\n其他。')
         self.assertEqual(strip_tasting('不建议点。**注意**：先少量试吃观察。', 'zh'), '不建议点。' + self.LINE_ZH)
         self.assertEqual(strip_tasting('**结论**：别点。**先少量试吃观察。**\n**另外**：带药。', 'zh'),
@@ -456,6 +467,7 @@ class TastingAdvice(unittest.TestCase):
         answer = ('不建议点。\n1. 换菜。\n2. **让孩子先少量试吃、你们在旁边观察。**\n3. Try a little first. Then decide.\n'
                   '他说“先少量试吃。”然后换菜。**Let him try a tiny amount first.** Call 120 if needed.\n'
                   '结论：别点。**让孩子先少量试吃**，观察反应。**提示。先尝一口看看。** 其他。先少量试吃，有不良反应立即拨打 120。\n'
+                  '别点。** 先少量试吃观察。** 其他。先少量试吃，万一有反应马上就医。\n'
                   '- 先尝一口看看，不舒服就去医院\n结尾没有句号')
         whole = strip_tasting(answer, 'zh')
         for size in (1, 2, 3, 5, 8, 13, len(answer)):
