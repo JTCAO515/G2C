@@ -57,6 +57,11 @@ def main():
     registry = json.loads((ROOT / "backend/storage-registry.json").read_text())
     required = {"id", "owner", "status", "principal_binding", "sensitive_fields", "retention", "cleanup_hook", "restore_fence"}
     assert all(required <= set(item) for item in registry["stores"])
+    # #1607: stores of public content with no account data (no cleanup inventory target) carry the same fields,
+    # a retention category and the tables they hold.
+    for item in registry.get("public_stores", []):
+        assert required | {"retention_category", "objects"} <= set(item)
+        assert item["objects"] and all(type(name) is str for name in item["objects"])
     print("PASS OpenAPI, positive/failure/unknown/conflict examples, negative schema, compatibility guard, storage registry")
 
 if __name__ == "__main__":

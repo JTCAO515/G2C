@@ -1167,6 +1167,23 @@
       "retention_category": "employee_access_and_append_only_audit"
     }
   ],
+  "public_stores": [
+    {
+      "id": "roadbook-place-cache",
+      "owner": "Roadbook line (#1509) / S line (roles, RLS, deployment)",
+      "status": "local_and_hk_demo; read and written only while the ROADBOOK.1 relay is open (ROADBOOK_INTERNAL_SUBJECTS set)",
+      "principal_binding": "No principal is stored. The runtime reads and inserts only inside the caller's own account-bound connection (LocalDatabase.connect sets cj.message_scope; 0064's policies require a non-empty scope whose account is not retired; the policy does not itself prove the scope is a real account, the runtime code is trusted to set only the caller's); the row itself carries no scope.",
+      "sensitive_fields": "None. cj_roadbook_place_cache (#1607, migration 0064): place_key (prompt version plus a Gaode POI id, or a city and Chinese place name), prompt_version, the place's ROADBOOK.1 public content (bilingual summary fields checked against Gaode facts, nearby metro stations and restaurants from Gaode) and database-stamped created_at. No account, scope, request id, caller, trip or time of a request. A name key holds the Chinese place name the App sent (at most 100 characters), written only after Gaode and the model both returned content for that place.",
+      "retention": "90 days from created_at: cj_api.lio_roadbook_cache.purge_expired as cj_local_cleanup (purpose roadbook_cache_retention; the DELETE policy, not the caller, bounds the rows). No scheduler is wired by 0064. A new prompt version starts afresh; old-version rows age out the same way. Before a rollback of 0064 the operator clears the cache (cj_api.lio_roadbook_cache.clear, purpose roadbook_cache_clear), since its down refuses a non-empty table.",
+      "cleanup_hook": "None for accounts: the store holds no account data, so it is not a CJ account cleanup target (not in the stores tree or any cleanup inventory). Time-based retention and the pre-rollback clear above are its only deletions.",
+      "restore_fence": "Public content only; a restored cache needs no revocation replay. It may be cleared at any time and is rebuilt by later enrichment (new supplier calls are billed under the ROADBOOK.1 budgets).",
+      "owner_line": "C3 server line",
+      "retention_category": "public_content_cache",
+      "objects": [
+        "cj_roadbook_place_cache"
+      ]
+    }
+  ],
   "evidence_tree": "3c52f72daf1d8e2304c0c569b47e68d92a4b323e",
   "production_activation": "BLOCKED; source/local acceptance does not provision production",
   "candidate_sources": {

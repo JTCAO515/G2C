@@ -185,21 +185,22 @@ def cache_key(place):
 
 
 class MemoryRoadbookCache:
-    """Process cache of public place content (no account data), bounded; a Postgres table replaces it later."""
+    """Process cache of public place content (no account data), bounded. Hong Kong's worker uses PgRoadbookCache
+    (lio_roadbook_cache, #1607); this one stays for tests and local runs. `scope` is accepted and not used."""
 
     def __init__(self, capacity=5_000):
         self.capacity = capacity
         self.values = OrderedDict()
         self._lock = Lock()
 
-    def get(self, key):
+    def get(self, key, *, scope=None):
         with self._lock:
             value = self.values.get((key, PROMPT_VERSION))
             if value is not None:
                 self.values.move_to_end((key, PROMPT_VERSION))
             return copy.deepcopy(value)
 
-    def put(self, key, value):
+    def put(self, key, value, *, scope=None):
         with self._lock:
             self.values[(key, PROMPT_VERSION)] = copy.deepcopy(value)
             self.values.move_to_end((key, PROMPT_VERSION))
@@ -461,7 +462,7 @@ class RoadbookService:
         outer()
         results, todo = {}, []
         for place in request.places:
-            cached = self.cache.get(cache_key(place))
+            cached = self.cache.get(cache_key(place), scope=scope)
             if cached is not None:
                 results[place.id] = dict(id=place.id, status='ready', **cached)
             else:
@@ -497,7 +498,7 @@ class RoadbookService:
                 if value is None:
                     results[place.id] = dict(id=place.id, status='unavailable')
                     continue
-                self.cache.put(cache_key(place), value)
+                self.cache.put(cache_key(place), value, scope=scope)
                 results[place.id] = dict(id=place.id, status='ready', **value)
         outer()
         return dict(version=VERSION, places=[results[place.id] for place in request.places])

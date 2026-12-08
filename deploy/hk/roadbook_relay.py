@@ -27,6 +27,7 @@ from cj_api.composition import CompositionUnavailable
 from cj_api.local_account_admission_v2 import account_checker_for
 from cj_api.local_app import scope_for
 from cj_api.lio_roadbook import ROUTE, DashScopeRoadbook, MemoryRoadbookCache, RoadbookRequest, RoadbookService
+from cj_api.lio_roadbook_cache import PgRoadbookCache
 from cj_api.nearby_tools import GaodeNearby
 from cj_api.plugin_tools import BEARER, PluginError, _authorize
 from cj_strict_json import reject_duplicates
@@ -34,7 +35,7 @@ from cj_usage.authorization_budget import AuthorizationBudget, HK_JOURNAL_ROOT
 from cj_usage.metered_exit import BudgetUnknown
 from cj_usage.roadbook_budget import AMAP_OPERATIONS, RoadbookBudget, RoadbookPlaceBudget
 
-from .configuration import ROADBOOK_INTERNAL_SUBJECTS
+from .configuration import ROADBOOK_INTERNAL_SUBJECTS, ROADBOOK_PG_CACHE
 from .plugin_roster import generate_plugin_subjects
 from .translation_relay import TOKEN_LIMIT, _token_valid
 
@@ -183,6 +184,15 @@ def roadbook_socket(service, checker, roster, *, path=SOCKET, disabled=False):
                 path.unlink()
 
 
+def place_cache(database):
+    """#1607: CJ_ROADBOOK_PG_CACHE=1 keeps places in cj_roadbook_place_cache (0064), read in the caller's own
+    connection; absent or '0' keeps the in-process cache. Any other value is refused (the relay stays closed)."""
+    value = os.environ.get(ROADBOOK_PG_CACHE, '0')
+    if value not in ('0', '1'):
+        raise ValueError('invalid roadbook place cache switch')
+    return PgRoadbookCache(database) if value == '1' else MemoryRoadbookCache()
+
+
 @contextmanager
 def active_roadbook(runtime, authorization_guard):
     raw = os.environ.get(ROADBOOK_INTERNAL_SUBJECTS)
@@ -200,9 +210,10 @@ def active_roadbook(runtime, authorization_guard):
             gaode = GaodeNearby(os.environ['CJ_AMAP_WEB_KEY'], operations=AMAP_OPERATIONS)
             model = DashScopeRoadbook(os.environ['CJ_MODEL_API_KEY'])
             journal = AuthorizationBudget(HK_JOURNAL_ROOT, authorization_guard=authorization_guard, demo=True)
-            checker = account_checker_for(runtime.auth, runtime.database(), selected_subjects=selected)
+            database = runtime.database()
+            checker = account_checker_for(runtime.auth, database, selected_subjects=selected)
             service = RoadbookService(gaode, model, RoadbookBudget(journal), RoadbookPlaceBudget(journal),
-                                      MemoryRoadbookCache())
+                                      place_cache(database))
             roster = selected
         except (KeyError, BudgetUnknown, CompositionUnavailable, psycopg.Error, sqlite3.Error,
                 ValueError, OSError, RecursionError):
