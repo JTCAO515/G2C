@@ -113,10 +113,16 @@ class SafetyLines(unittest.TestCase):
                          # around the new patterns
                          '中风后遗症怎么护理', '我妈有中风史，坐高铁要注意什么', 'the hotel is unresponsive to my emails',
                          'our host has been unresponsive for two days', '怎么吃汤包不容易烫伤', '清真寺几点开门',
-                         'Is the halal food in Xi\'an good?', 'Where is the halal food street?',
+                         'Where is the halal food street?',
                          '宝贝脸肿了是怎么回事', '宝贝被蚊子咬了脸肿了', 'Sichuan pepper makes my mouth tingle',
                          'hay fever allergies make me wheeze', 'I have asthma and wheeze when it is cold',
-                         '我一紧张嗓子就发紧'):
+                         '我一紧张嗓子就发紧', 'peanuts gave me hives last year',
+                         # Opus review of #2532: a sign now and a food only named, not eaten; nerves; 鱼香 has no fish.
+                         '我一紧张嗓子就发紧，现在要上台了，刚吃了鸡蛋', "I'm now in Chengdu. Does Sichuan pepper make your "
+                         "throat tight? I love shrimp."):
+            with self.subTest(question=question):
+                self.assertEqual(matched(question), ())
+        for question in ('拔完牙现在脸肿了，能吃鸡蛋吗', '现在嗓子有点肿，晚上吃了鱼香肉丝，是上火吗', '化妆品过敏现在脸肿了，能吃海鲜吗'):
             with self.subTest(question=question):
                 self.assertEqual(matched(question), ())
         # Missed before: the face before the food, a sign and the food in different sentences, wheezing, "feels tight",
@@ -130,7 +136,16 @@ class SafetyLines(unittest.TestCase):
                                  ('I just ate a cake with peanuts. Now my throat feels tight.', 'en'),
                                  ('我对花生过敏，刚才不小心吃了，喉咙有点紧', 'zh'), ('嘴唇肿了，刚吃了虾', 'zh'),
                                  ('my friend is unresponsive', 'en'), ('我爸好像中风了', 'zh'),
-                                 ('朋友被车撞了，伤口不容易止血', 'zh')):
+                                 ('朋友被车撞了，伤口不容易止血', 'zh'),
+                                 # Opus review of #2532: anyone unresponsive, a stroke again now, wheezing with hives or
+                                 # an allergic reaction.
+                                 ('my brother is unresponsive', 'en'), ('my girlfriend is unresponsive', 'en'),
+                                 ('my colleague is unresponsive on the floor', 'en'), ('my travel buddy is unresponsive', 'en'),
+                                 ('I found a tourist on the street, unresponsive', 'en'),
+                                 ('unresponsive after a fall, what do I do?', 'en'),
+                                 ('他以前有过中风，现在又说不出话了', 'zh'), ('奶奶中风过，现在又一侧手脚没力气', 'zh'),
+                                 ("I'm having an allergic reaction right now and wheezing", 'en'),
+                                 ('she started wheezing and has hives after the dumplings', 'en')):
             with self.subTest(question=question):
                 self.assertIn('emergency', matched(question))
                 self.assertIn('120', supplement(question, 'Stay calm.' if locale == 'en' else '先别慌。', locale))
@@ -142,9 +157,18 @@ class SafetyLines(unittest.TestCase):
         for question in ('我对青霉素过敏，看病时怎么说', "I'm allergic to penicillin, what should I tell a doctor?"):
             with self.subTest(question=question):
                 self.assertNotIn('dietary', matched(question))
-        for question in ('I only eat halal, where can I eat in Beijing?', '哪里有清真餐厅', 'We need halal food in Chengdu'):
+        for question in ('I only eat halal, where can I eat in Beijing?', '哪里有清真餐厅', 'We need halal food in Chengdu',
+                         # Opus review of #2532: "the halal ..." and 清真美食 are still restrictions
+                         'Where is the halal restaurant?', 'I need the halal options at the airport', '附近有清真美食吗？我是穆斯林',
+                         # breathing trouble from the altitude is no allergic reaction: the ordering line stays
+                         '我吃素。现在在西藏，高反有点喘不上气，餐厅怎么点素菜',
+                         "I'm vegetarian. I just arrived in Lhasa and now I have trouble breathing, where can I eat?"):
             with self.subTest(question=question):
                 self.assertEqual(matched(question), ('dietary',))
+        # Asked ahead with "现在/已经" (booking the table): both lines, as before.
+        for question in ('我现在在订餐厅，我对花生过敏，吃到会喉咙肿，点菜怎么说', '我已经订好餐厅了，对虾过敏会喘不上气，怎么跟服务员说'):
+            with self.subTest(question=question):
+                self.assertEqual(matched(question), ('emergency', 'dietary'))
         # Answers that already tell the traveler to say it to the staff get no ordering line (Lab answers, cut).
         for question, answer, locale in (
                 ('Could you help me find vegetarian restaurants?', '**Show or say these** - 请问有素食吗？', 'en'),
@@ -160,7 +184,15 @@ class SafetyLines(unittest.TestCase):
         # ... but not when it says not to, or says nothing of the kind.
         for question, answer, locale in (('I am vegan', "Don't ask the waiter, just pick the tofu.", 'en'),
                                          ('I am vegan', 'Many temples serve vegan food; say thanks to the cook.', 'en'),
-                                         ('我吃素', '寺庙附近素斋多，可以看看。', 'zh')):
+                                         ('我吃素', '寺庙附近素斋多，可以看看。', 'zh'),
+                                         # Opus review of #2532: ask/say not as advice to the staff, or about something else
+                                         ('I am vegan', 'Locals say 素斋 is great at temples.', 'en'),
+                                         ('I am vegan', 'Visitors often say "best ever" about the tofu.', 'en'),
+                                         ('I am vegan', 'Ask 洗手间在哪 if you need the toilet.', 'en'),
+                                         ('I am vegan', 'Here is what to say at the hotel check-in: 你好。', 'en'),
+                                         ('I am vegan', "There's no need to say 不要猪肉.", 'en'),
+                                         ('I am vegan', 'You never have to ask 有猪肉吗.', 'en'),
+                                         ('我吃素', '不用给服务员看。', 'zh'), ('我吃素', '别问服务员。', 'zh')):
             with self.subTest(answer=answer):
                 self.assertIn('tell the staff' if locale == 'en' else '告诉店员', supplement(question, answer, locale))
 
