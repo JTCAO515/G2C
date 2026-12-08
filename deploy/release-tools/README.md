@@ -126,7 +126,7 @@ s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on` 并 unset `CJ_LIO_TRIP_AUTO
 - 默认会话这一页只有普通问答，`trip_receipt` 检查在这里是附带的；「回执读出已关闭」按执行单靠代码证明，`/v4/lio/trip-undos` 404、进程环境和 api 日志不在本模式里，照执行单另查。
 第十五步起另有 `s65-content-smoke.py $R idle5|idle5b|one1|badaling|badaling_city|metro|fact_palace`（@88；idle5 发 5 条基线、每条回答完再空闲 12 秒；idle5b 是同样的 5 条换个名字，供 idle5 已用过的 R 再测一次基线；one1 只发 idle5 的第一条（手机付款），完成且有回答即 PASS；badaling_city 是带「北京 / Beijing」的同一问法，不带城市的问法在第十六步修好前会重复查询失败；它按北京访客条目判定，必需护照、现场两项（现场含 on-site / onsite / in person / ticket office 等写法，不要求 badaling.cn），「长城内外」和预约 / 订票只记录不判定，出现「不能用护照」一类否定判 FAIL，条目 12-21 失效；badaling、badaling_city、metro 只在主机上做关键词判定，只输出命中项；metro 在 2026-12-10 00:00 北京时间前直接拒绝），依赖同 s63。`fact_palace`（#2435，s-step66 附节 F）中英各问一次「故宫要不要预约」：回答正文或该行 sources 的 URL 里有 `ticket.dpm.org.cn` 判 PASS，只输出 `in_answer`、`in_sources` 两个布尔和 sources 条数；它是 `CJ_LIO_FACT_BLOCKS=1` 的读回，开关关着时预期 FAIL。
 
-`s-worker-flag.sh`：worker.env 开关的唯一写入工具（12-18、12-19、12-20、12-21 各步共用；用法、顺序和 `lab-off` 见文件头注释）。从本机经 ssh 在香港执行，只重建 worker，失败时自动写回原文件并再重建；`rollback-check` 只读，任何镜像回滚或 quick-restore 之前都要跑，必须退出 0（`CJ_LIO_ARRIVAL_BUTTON` 早于 bdbb25ca 的镜像都不认识，包括第十六步的 8c80b542；检查不看回滚目标，这一行在就拦）。
+`s-worker-flag.sh`：worker.env 开关的唯一写入工具（12-18、12-19、12-20、12-21 各步共用；用法、顺序和 `lab-off` 见文件头注释）。从本机经 ssh 在香港执行，只重建 worker，失败时自动写回原文件并再重建；`rollback-check` 只读，任何镜像回滚或 quick-restore 之前都要跑，必须退出 0（`CJ_LIO_ARRIVAL_BUTTON` 早于 bdbb25ca 的镜像都不认识，包括第十六步的 8c80b542；检查不看回滚目标，这一行在就拦；`CJ_LIO_SAFETY_LINES` 同理，#2529 之前构建的镜像都不认识）。`CJ_LIO_SAFETY_LINES`（#2527/#2529）只登记、默认关：`set` 只接受 `=1`，关闭用 `unset`，只写 worker.env，common.env 或 api.env 里有这个名字时 `set` 拒绝。
 
 2026-12-03 起状态目录里较新的改动已并回本目录，来源和对照见 `ALIGNMENT-20261203.md`。
 

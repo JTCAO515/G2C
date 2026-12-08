@@ -70,6 +70,14 @@
 #   it refuses while the line is there even when the target registers it: unset it before every image rollback or
 #   quick-restore. No order with any other key; `lab-off` leaves it. Turn it on only after the App build with
 #   G2CArrivalModeEnabled is out and the rollback target registers it (#1595 comment 7486696403).
+# CJ_LIO_SAFETY_LINES (#2527/#2529, coordinator 12-08; registered only, whether Hong Kong turns it on is decided apart):
+#   safety must-include lines appended after the answer (lio_safety). `set CJ_LIO_SAFETY_LINES=1` /
+#   `unset CJ_LIO_SAFETY_LINES <sha256|unchecked>`, worker.env only, one recreate each. Only `1` is written: the reader
+#   takes only 0/1 and raises before the model call on anything else (worker.py and local_lio_exploration.py, both in
+#   the worker), so a wrong value would fail Lio answers. Off is `unset` (the reader's default 0). Never in common.env
+#   (#2466) or api.env (the API does not read it); `set` refuses while either file holds the name. The image must
+#   register it (first by the #2529 change, LIO_SWITCHES, worker only); every older image does not, so rollback-check
+#   counts it in worker.env, api.env and common.env, as ARRIVAL. No order with any other key; `lab-off` leaves it.
 # usage: s-worker-flag.sh set KEY=on                       (the three Lio switches and the two memory switches)
 #        s-worker-flag.sh set CJ_LIO_PLAN_MEMORY=on --unset CJ_LIO_TRIP_AUTOSAVE
 #        s-worker-flag.sh unset CJ_LIO_PLAN_MEMORY <sha256-before-the-set> --restore CJ_LIO_TRIP_AUTOSAVE
@@ -78,6 +86,7 @@
 #        s-worker-flag.sh set CJ_LIO_PROMPT_V2=1 | s-worker-flag.sh set CJ_LIO_TARGETED_MAX=1
 #        s-worker-flag.sh set CJ_LIO_FACT_BLOCKS=1
 #        s-worker-flag.sh set CJ_LIO_ARRIVAL_BUTTON=on
+#        s-worker-flag.sh set CJ_LIO_SAFETY_LINES=1
 #        s-worker-flag.sh rollback-check
 #        s-worker-flag.sh unset KEY <sha256-before-the-set|unchecked>
 #            the sha256 is the "before" value printed by the `set` run being undone. The line is removed only if the
@@ -91,12 +100,12 @@
 #        s-worker-flag.sh show
 #            worker.env sha256, which of these names it holds, and what the running worker reads for them.
 set -euo pipefail
-KEYS='^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_MODEL_PROVIDER|CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_ARRIVAL_BUTTON)'
+KEYS='^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_MODEL_PROVIDER|CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_ARRIVAL_BUTTON|CJ_LIO_SAFETY_LINES)'
 MODE=${1:?set|unset|show|rollback-check|lab-off}; shift
 case "$MODE" in
-    set) { { [ $# -eq 1 ] && [[ "$1" =~ ^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_LIO_ARRIVAL_BUTTON)=on$|^CJ_MODEL_PROVIDER=deepseek$|^(CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS)=1$ ]]; } \
+    set) { { [ $# -eq 1 ] && [[ "$1" =~ ^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_LIO_ARRIVAL_BUTTON)=on$|^CJ_MODEL_PROVIDER=deepseek$|^(CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_SAFETY_LINES)=1$ ]]; } \
              || { [ $# -eq 3 ] && [ "$1" = CJ_LIO_PLAN_MEMORY=on ] && [ "$2" = --unset ] && [ "$3" = CJ_LIO_TRIP_AUTOSAVE ]; }; } \
-             || { echo 'set KEY=on | CJ_MODEL_PROVIDER=deepseek | CJ_LIO_PROMPT_V2=1 | CJ_LIO_TARGETED_MAX=1 | CJ_LIO_FACT_BLOCKS=1 | CJ_LIO_ARRIVAL_BUTTON=on (one key) | CJ_LIO_PLAN_MEMORY=on --unset CJ_LIO_TRIP_AUTOSAVE' >&2; exit 1; };;
+             || { echo 'set KEY=on | CJ_MODEL_PROVIDER=deepseek | CJ_LIO_PROMPT_V2=1 | CJ_LIO_TARGETED_MAX=1 | CJ_LIO_FACT_BLOCKS=1 | CJ_LIO_ARRIVAL_BUTTON=on | CJ_LIO_SAFETY_LINES=1 (one key) | CJ_LIO_PLAN_MEMORY=on --unset CJ_LIO_TRIP_AUTOSAVE' >&2; exit 1; };;
     unset) { { [ $# -eq 2 ] && { [[ "$1" =~ $KEYS$ ]] || [ "$1" = CJ_LIO_TRIP_AUTOSAVE ]; } && [[ "$2" =~ ^([0-9a-f]{64}|unchecked)$ ]]; } \
              || { [ $# -eq 4 ] && [ "$1" = CJ_LIO_PLAN_MEMORY ] && [[ "$2" =~ ^[0-9a-f]{64}$ ]] && [ "$3" = --restore ] && [ "$4" = CJ_LIO_TRIP_AUTOSAVE ]; }; } \
                || { echo 'unset KEY <sha256|unchecked> | unset CJ_LIO_PLAN_MEMORY <sha256> --restore CJ_LIO_TRIP_AUTOSAVE' >&2; exit 1; };;
@@ -118,10 +127,11 @@ PROVIDER='CJ_MODEL_PROVIDER';SECRET='CJ_DEEPSEEK_API_KEY';GUARD='CJ_LIO_MEMORY_G
 PROMPT='CJ_LIO_PROMPT_V2';MAX='CJ_LIO_TARGETED_MAX';LAB=(PROMPT,MAX)   # step 17 ⑦, in the order they go on
 FACT='CJ_LIO_FACT_BLOCKS'                         # #2435: set/unset with no order; also counted by rollback-check
 ARRIVAL='CJ_LIO_ARRIVAL_BUTTON'                   # #1595: as FACT, value `on`; worker.env only; counted by rollback-check
-NEWER=LAB+(FACT,ARRIVAL)                          # first registered after 86effffb: rollback-check counts these
+SAFETY='CJ_LIO_SAFETY_LINES'                      # #2529: as ARRIVAL, value `1`; worker.env only; counted by rollback-check
+NEWER=LAB+(FACT,ARRIVAL,SAFETY)                   # first registered after 86effffb: rollback-check counts these
 LABOFF=(MAX,PROMPT,PROVIDER)                      # `lab-off` removes these in one write (GUARD stays)
-ON=dict({k:'on' for k in LIO+MEMORY},**{PROVIDER:'deepseek'},**{k:'1' for k in LAB+(FACT,)},**{ARRIVAL:'on'})   # the only value `set` writes
-KEYS=LIO+MEMORY+(PROVIDER,)+LAB+(FACT,ARRIVAL)                  # the keys this script may change
+ON=dict({k:'on' for k in LIO+MEMORY},**{PROVIDER:'deepseek'},**{k:'1' for k in LAB+(FACT,SAFETY)},**{ARRIVAL:'on'})   # the only value `set` writes
+KEYS=LIO+MEMORY+(PROVIDER,)+LAB+(FACT,ARRIVAL,SAFETY)           # the keys this script may change
 SHOWN=KEYS+(AUTOSAVE,SECRET)                                      # the names reported; SECRET only as a count and "loaded"
 OWNER=(10001,10001);LIMIT=65536   # compose runs the worker as 10001:10001; the loader reads at most 65536 bytes
 mode=sys.argv[1];pair=False;confirm=None
@@ -154,11 +164,11 @@ def names(raw):
     return [l.split(b'=',1)[0] for l in raw.split(b'\n')]
 def count(raw,k):return names(raw).count(k.encode())
 def newer(raw):
-    """Names first registered after 86effffb, counted in worker.env and api.env, and ARRIVAL also in common.env, where it
-    must never be (#2466) and an older image would not know it either (names only, values never read)."""
+    """Names first registered after 86effffb, counted in worker.env and api.env, and ARRIVAL and SAFETY also in common.env,
+    where they must never be (#2466) and an older image would not know them either (names only, values never read)."""
     api=(R/'api.env').read_bytes();common=COMMON.read_bytes()
     return {'worker.env':{k:count(raw,k) for k in NEWER},'api.env':{k:count(api,k) for k in NEWER},
-            'common.env':{ARRIVAL:count(common,ARRIVAL)}}
+            'common.env':{k:count(common,k) for k in (ARRIVAL,SAFETY)}}
 def clear(present):return not any(n for counts in present.values() for n in counts.values())
 def provider_on(raw):
     # Any CJ_MODEL_PROVIDER line other than the reader's default (dashscope) counts as DeepSeek being on.
@@ -180,7 +190,7 @@ PROBE=("import json,os\nimport deploy.hk.configuration as c\n"
 def probe():
     """(the running image registers what `key` needs, what the worker's loader reads for these names) in one process.
     A Lio key needs all three Lio switches registered (as in b7c1e8a6); a memory key (s-step68), a Lab key (step 17 ⑦)
-    CJ_LIO_FACT_BLOCKS (#2435) or CJ_LIO_ARRIVAL_BUTTON (#1595) needs itself registered; lab-off and AUTOSAVE only remove lines and need nothing;
+    CJ_LIO_FACT_BLOCKS (#2435), CJ_LIO_ARRIVAL_BUTTON (#1595) or CJ_LIO_SAFETY_LINES (#2529) needs itself registered; lab-off and AUTOSAVE only remove lines and need nothing;
     the provider needs both MODEL_SUPPLIER_KEYS."""
     got=in_worker(PROBE)
     if not isinstance(got,dict) or not isinstance(got.get('seen'),dict) or set(got['seen'])!=set(SHOWN):return False,'readback_failed'
@@ -223,7 +233,7 @@ if mode=='show':
     raw=read_worker()
     got=in_worker(PROBE);reg=set(got.get('known') or ()) if isinstance(got,dict) else set()
     print(json.dumps(dict(sha256=digest(raw),present={k:count(raw,k) for k in SHOWN},seen=readback(),preflight=preflight(),
-                          registered=dict(lio=set(LIO)<=reg,memory=set(MEMORY)<=reg,provider={PROVIDER,SECRET}<=reg,lab=set(LAB)<=reg,fact=FACT in reg,arrival=ARRIVAL in reg),
+                          registered=dict(lio=set(LIO)<=reg,memory=set(MEMORY)<=reg,provider={PROVIDER,SECRET}<=reg,lab=set(LAB)<=reg,fact=FACT in reg,arrival=ARRIVAL in reg,safety=SAFETY in reg),
                           rollback_ready=ready_or_none(raw)),sort_keys=True));sys.exit(0)
 if mode=='rollback-check':
     # Step 17 ⑦: image 86effffb and older refuse a worker.env/api.env name they do not register, so these names must be
@@ -232,7 +242,7 @@ if mode=='rollback-check':
     print(json.dumps(dict(sha256=digest(raw),present=present,rollback_ready=ready,
                           older_than_d3422fb3_also_needs_removed={k:count(raw,k) for k in (PROVIDER,SECRET)}),sort_keys=True))
     if not ready:raise SystemExit('a name newer than 86effffb is still in worker.env, api.env or common.env: unset '+MAX+', then '+PROMPT+
-                                  ', and '+FACT+' (this script, worker.env) and '+ARRIVAL+' (this script, worker.env) before rolling back to 86effffb or 7c355eb1 ('+ARRIVAL+': to any image older than bdbb25ca)')
+                                  ', and '+FACT+' (this script, worker.env) and '+ARRIVAL+', '+SAFETY+' (this script, worker.env) before rolling back to 86effffb or 7c355eb1 ('+ARRIVAL+': to any image older than bdbb25ca; '+SAFETY+': to any image built before #2529)')
     sys.exit(0)
 # One api/worker change at a time: the same lock as s-common-flag.sh, which also recreates the worker.
 lockfile=open(str(R/'probes/common-flag.lock'),'a')
@@ -244,9 +254,9 @@ for k in KEYS+(AUTOSAVE,):assert count(raw,k)<=1,'a switch appears twice in work
 # The loader refuses to start when a worker.env name is already in the environment (common.env is an env_file).
 touched=LABOFF if mode=='lab-off' else (key,AUTOSAVE) if pair else (key,)
 for k in touched:assert k.encode() not in names(COMMON.read_bytes()),'key is in common.env; the worker would refuse to start'
-if mode=='set' and key==ARRIVAL:
-    # #1595: worker only (unset is never refused for this, so it can always be undone). In api.env it is not this script's to remove; the API does not read it and an image older than bdbb25ca refuses it there.
-    assert ARRIVAL.encode() not in names((R/'api.env').read_bytes()),ARRIVAL+' is in api.env: it belongs in worker.env only; nothing written'
+if mode=='set' and key in (ARRIVAL,SAFETY):
+    # #1595, #2529: worker only (unset is never refused for this, so it can always be undone). In api.env it is not this script's to remove; the API does not read it and an image older than bdbb25ca refuses it there.
+    assert key.encode() not in names((R/'api.env').read_bytes()),key+' is in api.env: it belongs in worker.env only; nothing written'
 if mode=='set' and key==PROVIDER:
     # s-step67 ②/③: the key JT wrote, exactly once, and neither name anywhere the loader would refuse (names only).
     assert count(raw,SECRET)==1,'CJ_DEEPSEEK_API_KEY must be in worker.env exactly once'

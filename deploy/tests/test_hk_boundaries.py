@@ -200,7 +200,7 @@ def test_lio_switches_are_optional_keys_of_both_api_and_worker_secret_files(tmp_
     through the container environment."""
     assert configuration.LIO_SWITCHES>={'CJ_LIO_ANSWER_LAYOUT','CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON',
         'CJ_LIO_PLAN_DEGRADED_SAVE','CJ_LIO_TRIP_AUTOSAVE','CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON','CJ_LIO_ANSWER_RICH','CJ_LIO_MEMORY_CONSENT_REQUIRED',
-        'CJ_LIO_PROMPT_V2','CJ_LIO_TARGETED_MAX','CJ_LIO_FACT_BLOCKS','CJ_LIO_ARRIVAL_BUTTON'}
+        'CJ_LIO_PROMPT_V2','CJ_LIO_TARGETED_MAX','CJ_LIO_FACT_BLOCKS','CJ_LIO_ARRIVAL_BUTTON','CJ_LIO_SAFETY_LINES'}
     for role in ('api','worker'):
         base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES[role][role]))
         path=tmp_path/(role+'.env')
@@ -273,9 +273,10 @@ def test_no_common_env_name_is_refused_by_the_api_or_worker_loader(tmp_path):
                 pytest.raises(ValueError,match='persistent_container_secret_environment_refused'):
             configuration.load_secret_environment(role,root=root)
         if role in ('api','worker'):
-            with patch.dict(os.environ,{'CJ_LIO_FACT_BLOCKS':'1'},clear=True),\
-                    pytest.raises(ValueError,match='persistent_container_secret_environment_refused'):
-                configuration.load_secret_environment(role,root=root)
+            for name in ('CJ_LIO_FACT_BLOCKS','CJ_LIO_SAFETY_LINES'):
+                with patch.dict(os.environ,{name:'1'},clear=True),\
+                        pytest.raises(ValueError,match='persistent_container_secret_environment_refused'):
+                    configuration.load_secret_environment(role,root=root)
 
 
 def test_perf_switches_are_registered_per_reading_role_without_breaking_common_env(tmp_path):
