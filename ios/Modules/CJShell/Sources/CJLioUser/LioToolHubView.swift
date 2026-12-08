@@ -33,7 +33,7 @@ struct LioToolHubView: View {
             }
             .padding(LioTheme.Spacing.md)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("lio.tools.hub")

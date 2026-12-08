@@ -91,7 +91,7 @@ import XCTest
                                "-lio.ui.appearance.v1", dark ? "dark" : "light", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]
         app.launch()
         defer { app.terminate() }
-        let trips = app.tabBars.buttons[chinese ? "行程" : "Trips"]
+        let trips = app.tabBars.buttons[chinese ? "行程" : "Trip"]
         XCTAssertTrue(trips.waitForExistence(timeout: 12))
         trips.tap()
         let card = app.buttons["Draft"]
@@ -150,7 +150,7 @@ import XCTest
             capture(app, "list-return-\(visit)")
         }
         try audit(app)
-        app.tabBars.buttons[chinese ? "聊天" : "Chat"].tap()
+        app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"].tap()
         let show = app.buttons["lio.trip.show"]
         XCTAssertTrue(show.waitForExistence(timeout: 8))
         if !show.isHittable { app.swipeUp() }
@@ -163,7 +163,7 @@ import XCTest
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(card.waitForExistence(timeout: 8))
         XCTAssertTrue(card.isHittable)
-        app.tabBars.buttons[chinese ? "聊天" : "Chat"].tap()
+        app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"].tap()
         XCTAssertTrue(show.waitForExistence(timeout: 8))
         XCTAssertTrue(show.isHittable)
         capture(app, "chat-return")

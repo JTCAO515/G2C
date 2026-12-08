@@ -53,11 +53,10 @@ struct LioCurrencyView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .foregroundStyle(LioTheme.ink)
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .navigationTitle(language.text("Currency Converter", "汇率换算"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(LioTheme.paper, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .lioNavigationBarBackground()
         .toolbarColorScheme(colorScheme, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .principal) {

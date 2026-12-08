@@ -6,7 +6,6 @@ with `unset`, and counts it in rollback-check. Nothing here reaches Hong Kong: s
 import ast
 import os
 from pathlib import Path
-import re
 import subprocess
 from unittest.mock import patch
 
@@ -111,4 +110,13 @@ def test_host_program_writes_only_1_and_rollback_check_counts_it():
     # rollback-check also counts it in common.env, and `set` refuses while api.env holds it.
     assert NAME in c['WORKER_ONLY']
     assert "'common.env':{k:count(common,k) for k in WORKER_ONLY}" in text
-    assert re.search(r"if mode=='set' and key in WORKER_ONLY:\n.*\n    assert key\.encode\(\) not in names\(\(R/'api\.env'\)", text)
+
+
+def test_set_refuses_while_api_env_holds_it_on_a_fake_host(tmp_path):
+    from deploy.tests.test_release_tools_worker_flag_dialogue import host
+    from deploy.tests.worker_flag_fake_host import FakeHost
+    secrets = ''.join(name + '=fixture-only\n' for name in sorted(configuration.SECRET_FILES['worker']['worker']))
+    fake = FakeHost(tmp_path, worker=secrets, api=NAME + '=1\n', common='CJ_BETA_SUBJECTS_JSON=[]\n')
+    before = fake.read('worker.env')
+    code, report, err = fake.run('set', NAME + '=1', constants=host())
+    assert code != 0 and 'is in api.env' in err and fake.read('worker.env') == before and fake.recreates() == 0

@@ -143,7 +143,7 @@
         save.tap()
         XCTAssertTrue(element(app, "lio.plan.saved").waitForExistence(timeout: 5), app.debugDescription)
         app.buttons["lio.plan.done"].tap()
-        let trips = app.tabBars.buttons[chinese ? "行程" : "Trips"]
+        let trips = app.tabBars.buttons[chinese ? "行程" : "Trip"]
         XCTAssertTrue(trips.waitForExistence(timeout: 5)); trips.tap()
         XCTAssertTrue(element(app, "lio.trip-home").waitForExistence(timeout: 8), app.debugDescription)
         return app

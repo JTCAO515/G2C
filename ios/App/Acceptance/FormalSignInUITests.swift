@@ -189,6 +189,14 @@ import XCTest
         typeEmail(app, address)
         let field = app.secureTextFields["lio.signin.a.password"]
         field.tap()
+        // A tap from the email field to the password field keeps the keyboard there (on iOS 26 a deferred focus call
+        // pulled it back to the email field).
+        let stays = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hasKeyboardFocus == true"), object: field)
+        XCTAssertEqual(XCTWaiter.wait(for: [stays], timeout: 3), .completed, "password field keeps the keyboard")
+        RunLoop.current.run(until: Date().addingTimeInterval(0.5))
+        XCTAssertTrue(field.value(forKey: "hasKeyboardFocus") as? Bool == true, "password field still has the keyboard")
+        XCTAssertFalse(app.textFields["lio.signin.a.email"].value(forKey: "hasKeyboardFocus") as? Bool == true,
+                       "email field gave up the keyboard")
         field.typeText(password)
         app.buttons["lio.signin.a.submit"].tap()
         agreeToDemoNotice(app)

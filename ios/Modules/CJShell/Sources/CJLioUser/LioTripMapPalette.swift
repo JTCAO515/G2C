@@ -18,7 +18,7 @@ enum LioTripMapPalette {
     static let entries: [Entry] = [
         Entry(name: "vermilion", themeSwatch: "vermilion", asset: "LioVermilion", light: 0xC0352B, dark: 0xE86655),
         Entry(name: "lapis", themeSwatch: nil, asset: "LioMapLapis", light: 0x2B5EA7, dark: 0x7FA8E8),
-        Entry(name: "jade", themeSwatch: "jade", asset: "LioJade", light: 0x1D7556, dark: 0x4FB893),
+        Entry(name: "jade", themeSwatch: "jade", asset: "LioJade", light: 0x145C42, dark: 0x4FB893),
         Entry(name: "plum", themeSwatch: nil, asset: "LioMapPlum", light: 0x8A3F8F, dark: 0xC58BCB),
         Entry(name: "gold", themeSwatch: "gold", asset: "LioGold", light: 0x866116, dark: 0xD4AE5C),
         Entry(name: "slate", themeSwatch: nil, asset: "LioMapSlate", light: 0x4F6272, dark: 0x9DB1C2)

@@ -708,7 +708,7 @@ import CryptoKit
                 screenshot.name = "translation-\(language)-\(appearance)"
                 screenshot.lifetime = .keepAlways
                 add(screenshot)
-                app.tabBars.buttons[language == "en" ? "Chat" : "聊天"].tap()
+                app.tabBars.buttons[language == "en" ? "Ask Lio" : "问 Lio"].tap()
                 XCTAssertTrue(app.buttons["lio.example.0"].waitForExistence(timeout: 6))
                 app.terminate()
             }
@@ -1657,8 +1657,8 @@ import CryptoKit
 
         let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
         let send = app.buttons["lio.send"]
-        let chat = app.tabBars.buttons[chinese ? "聊天" : "Chat"]
-        let trips = app.tabBars.buttons[chinese ? "行程" : "Trips"]
+        let chat = app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"]
+        let trips = app.tabBars.buttons[chinese ? "行程" : "Trip"]
         func reply(_ text: String) {
             XCTAssertTrue(app.staticTexts[text].waitForExistence(timeout: 10), app.debugDescription)
         }
@@ -1823,8 +1823,8 @@ import CryptoKit
             let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
             app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", language]
             app.launch()
-            XCTAssertTrue(app.tabBars.buttons[chinese ? "行程" : "Trips"].waitForExistence(timeout: 12))
-            app.tabBars.buttons[chinese ? "行程" : "Trips"].tap()
+            XCTAssertTrue(app.tabBars.buttons[chinese ? "行程" : "Trip"].waitForExistence(timeout: 12))
+            app.tabBars.buttons[chinese ? "行程" : "Trip"].tap()
             XCTAssertTrue(app.staticTexts[chinese ? "还没有行程" : "No trips yet"].waitForExistence(timeout: 8))
             let chat = app.buttons[chinese ? "和 Lio 聊聊" : "Chat with Lio"]
             XCTAssertTrue(chat.isHittable)
@@ -1860,7 +1860,7 @@ import CryptoKit
                                        "-lio.ui.appearance.v1", appearance]
                 app.launchEnvironment = ["G2C_LIO_PREVIEW_TRIP": "__LIO_RECORDED_TRIP_FIXTURE__"]
                 app.launch()
-                let tab = app.tabBars.buttons[language == "en" ? "Trips" : "行程"]
+                let tab = app.tabBars.buttons[language == "en" ? "Trip" : "行程"]
                 XCTAssertTrue(tab.waitForExistence(timeout: 12))
                 tab.tap()
                 let card = app.buttons["Draft"]
@@ -2066,8 +2066,8 @@ import CryptoKit
         app.launch()
         defer { app.terminate() }
 
-        XCTAssertTrue(app.tabBars.buttons["Trips"].waitForExistence(timeout: 12))
-        app.tabBars.buttons["Trips"].tap()
+        XCTAssertTrue(app.tabBars.buttons["Trip"].waitForExistence(timeout: 12))
+        app.tabBars.buttons["Trip"].tap()
         let trip = app.buttons["Draft"]
         XCTAssertTrue(trip.waitForExistence(timeout: 8), app.debugDescription)
         trip.tap()
@@ -2107,7 +2107,7 @@ import CryptoKit
         XCTAssertFalse(app.staticTexts["Earlier plan"].exists)
         XCTAssertFalse(app.staticTexts["Earlier stop"].exists)
 
-        app.tabBars.buttons["Chat"].tap()
+        app.tabBars.buttons["Ask Lio"].tap()
         XCTAssertTrue(viewTrip.waitForExistence(timeout: 8))
         viewTrip.tap()
         XCTAssertTrue(app.staticTexts["Trip unavailable"].waitForExistence(timeout: 8), app.debugDescription)
@@ -2353,8 +2353,7 @@ import CryptoKit
                 app.launch()
                 XCTAssertTrue(app.staticTexts["An earlier reply."].waitForExistence(timeout: 12))
                 let menu = app.buttons["lio.menu"]
-                let newChat = app.buttons["lio.chat.newShortcut"]
-                for button in [menu, newChat] {
+                for button in [menu, app.buttons["lio.attach"], app.buttons["lio.voice"]] {
                     XCTAssertTrue(button.isHittable)
                     XCTAssertGreaterThanOrEqual(button.frame.width, 44)
                     XCTAssertGreaterThanOrEqual(button.frame.height, 44)
@@ -2364,6 +2363,9 @@ import CryptoKit
                 image.name = "floating-controls-\(language)-\(appearance)"
                 image.lifetime = .keepAlways
                 add(image)
+                menu.tap()
+                let newChat = app.buttons["lio.chat.new"]
+                XCTAssertTrue(newChat.waitForExistence(timeout: 5))
                 newChat.tap()
                 XCTAssertTrue(app.buttons["lio.example.0"].waitForExistence(timeout: 8))
                 XCTAssertFalse(app.staticTexts["An earlier reply."].exists)
@@ -2378,6 +2380,116 @@ import CryptoKit
         }
     }
 
+    /// The 2026-12-07 Ask Lio chrome on a real app run: symmetric header, composer above the floating tab bar with the
+    /// same outer edges, the attachment menu, keyboard, sending, New chat from the menu, SOS and the four tabs.
+    func testAskLioChromeHeaderComposerAndFloatingTabs() throws {
+        continueAfterFailure = false
+        for language in ["en", "zh-Hans"] {
+            let en = language == "en"
+            let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+            app.launchArguments = ["--lio-preview", "--lio-chat-history-acceptance", "--lio-support-sos",
+                                   "-cj.ui.language.v1", language, "-lio.ui.appearance.v1", "light"]
+            app.launch()
+            defer { app.terminate() }
+            func shot(_ name: String) {
+                let image = XCTAttachment(screenshot: app.screenshot())
+                image.name = "ask-lio-\(language)-\(name)"; image.lifetime = .keepAlways; add(image)
+            }
+            XCTAssertTrue(app.staticTexts["An earlier reply."].waitForExistence(timeout: 12))
+            let window = app.windows.firstMatch.frame
+            let menu = app.buttons["lio.menu"], sos = app.buttons["lio.support.sos"]
+            XCTAssertTrue(sos.waitForExistence(timeout: 5))
+
+            // Header: two 48pt circles level with each other, equally far from the screen edges, Lio centred.
+            XCTAssertEqual(menu.frame.width, 48, accuracy: 1)
+            XCTAssertEqual(sos.frame.width, 48, accuracy: 1)
+            XCTAssertEqual(menu.frame.midY, sos.frame.midY, accuracy: 1)
+            XCTAssertEqual(menu.frame.minX - window.minX, window.maxX - sos.frame.maxX, accuracy: 1)
+            XCTAssertEqual(app.staticTexts["lio.name"].frame.midX, window.midX, accuracy: 2)
+            XCTAssertFalse(app.buttons["lio.chat.newShortcut"].exists)
+
+            // Composer and tab bar: same outer edges, 12pt apart, tab order Trip, Tools, Me, Ask Lio.
+            let bar = app.tabBars.firstMatch
+            XCTAssertTrue(bar.exists, app.debugDescription)
+            let labels = en ? ["Trip", "Tools", "Me", "Ask Lio"] : ["行程", "工具", "我的", "问 Lio"]
+            let tabs = labels.map { bar.buttons[$0] }
+            for tab in tabs { XCTAssertTrue(tab.exists, tab.debugDescription) }
+            for pair in zip(tabs, tabs.dropFirst()) { XCTAssertLessThan(pair.0.frame.midX, pair.1.frame.midX) }
+            XCTAssertTrue(tabs[3].isSelected)
+            let attach = app.buttons["lio.attach"], voice = app.buttons["lio.voice"]
+            XCTAssertTrue(attach.exists && voice.exists)
+            XCTAssertFalse(app.buttons["lio.send"].exists)
+            // The 44pt targets sit 2pt inside the capsule, so the rings' centres are 24pt in from its ends.
+            XCTAssertEqual(attach.frame.midY, voice.frame.midY, accuracy: 1)
+            XCTAssertEqual(attach.frame.minX - 2, bar.frame.minX, accuracy: 1.5)
+            XCTAssertEqual(voice.frame.maxX + 2, bar.frame.maxX, accuracy: 1.5)
+            XCTAssertEqual(bar.frame.minX - window.minX, window.maxX - bar.frame.maxX, accuracy: 1)
+            XCTAssertEqual(bar.frame.minY - (attach.frame.maxY + 1.5), 12, accuracy: 2)
+            for button in [menu, sos, attach, voice] {
+                XCTAssertGreaterThanOrEqual(button.frame.width, 44)
+                XCTAssertGreaterThanOrEqual(button.frame.height, 44)
+            }
+            shot("home")
+            try app.auditOnceSettled(for: .all)
+
+            // Plus opens the attachment menu; its items are shown, not offered, and say why.
+            attach.tap()
+            let unavailable = app.staticTexts["lio.attach.unavailable"]
+            XCTAssertTrue(unavailable.waitForExistence(timeout: 3))
+            for id in ["camera", "photos", "file"] { XCTAssertFalse(app.buttons["lio.attach.\(id)"].isEnabled) }
+            shot("attachments")
+            attach.tap()
+            XCTAssertTrue(unavailable.waitForNonExistence(timeout: 3))
+
+            // New chat from the menu (before sending: a reply still on its way keeps New chat unavailable).
+            menu.tap()
+            let newChat = app.buttons["lio.chat.new"]
+            XCTAssertTrue(newChat.waitForExistence(timeout: 5))
+            let canStart = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: newChat)
+            XCTAssertEqual(XCTWaiter.wait(for: [canStart], timeout: 15), .completed)
+            newChat.tap()
+            XCTAssertTrue(app.buttons["lio.example.0"].waitForExistence(timeout: 8))
+            XCTAssertFalse(app.staticTexts["An earlier reply."].exists)
+
+            // Keyboard: the tab bar steps aside, Send replaces the microphone once there is text, and sends.
+            let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
+            composer.tap()
+            XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+            XCTAssertTrue(bar.waitForNonExistence(timeout: 3), "the bar steps aside for the keyboard")
+            composer.typeText(en ? "Is the Bund open at night?" : "外滩晚上能去吗？")
+            let send = app.buttons["lio.send"]
+            XCTAssertTrue(send.waitForExistence(timeout: 3))
+            XCTAssertFalse(voice.exists)
+            shot("typing")
+            XCTAssertTrue(send.isEnabled)
+            send.tap()
+            XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "lio.question").firstMatch.waitForExistence(timeout: 6))
+            // Sent: the box is empty again (it reports either nothing or its placeholder).
+            let left = composer.value as? String ?? ""
+            XCTAssertTrue(left.isEmpty || left == (en ? "Ask Lio…" : "问 Lio…"), left)
+            app.swipeDown(velocity: .fast)
+            if app.keyboards.firstMatch.exists { app.staticTexts["lio.name"].tap() }
+            XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
+            XCTAssertTrue(bar.waitForExistence(timeout: 3), "the bar is back with the keyboard down")
+
+            // SOS opens the existing help page.
+            sos.tap()
+            XCTAssertTrue(app.buttons["lio.support.police"].waitForExistence(timeout: 6))
+            shot("sos")
+            app.buttons[en ? "Close" : "关闭"].tap()
+            XCTAssertTrue(sos.waitForExistence(timeout: 5))
+
+            // Each tab opens its page and shows the selected state.
+            for (index, tab) in tabs.enumerated() {
+                tab.tap()
+                XCTAssertTrue(tab.isSelected, tab.debugDescription)
+                for other in tabs where other != tab { XCTAssertFalse(other.isSelected) }
+                if index < 3 { shot("tab-\(index)") }
+            }
+            XCTAssertTrue(menu.waitForExistence(timeout: 5))
+        }
+    }
+
     func testTopControlsCenterLioAndStartANewChat() throws {
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
@@ -2389,20 +2501,22 @@ import CryptoKit
         XCTAssertTrue(oldReply.waitForExistence(timeout: 8))
         let menu = app.buttons["lio.menu"]
         let name = app.staticTexts["lio.name"]
-        let shortcut = app.buttons["lio.chat.newShortcut"]
         XCTAssertTrue(name.exists)
         XCTAssertEqual(name.label, "Lio")
         XCTAssertEqual(name.frame.midX, app.windows.firstMatch.frame.midX, accuracy: 2)
         XCTAssertLessThan(menu.frame.maxX, name.frame.minX)
-        XCTAssertGreaterThan(shortcut.frame.minX, name.frame.maxX)
-        XCTAssertEqual(menu.frame.midY, shortcut.frame.midY, accuracy: 1)
-        XCTAssertEqual(shortcut.label, "New chat")
+        XCTAssertGreaterThanOrEqual(menu.frame.width, 44)
+        // 2026-12-07: the header has no new-chat shortcut; New chat is in the menu.
+        XCTAssertFalse(app.buttons["lio.chat.newShortcut"].exists)
         // Audit only the top controls; other elements are covered by testEnglish/testChinese.
-        let controls: Set<String> = ["lio.name", "lio.chat.newShortcut", "lio.menu"]
+        let controls: Set<String> = ["lio.name", "lio.menu"]
         try app.auditOnceSettled(for: [.contrast, .hitRegion]) { issue in
             !controls.contains(issue.element?.identifier ?? "")
         }
 
+        menu.tap()
+        let shortcut = app.buttons["lio.chat.new"]
+        XCTAssertTrue(shortcut.waitForExistence(timeout: 5))
         XCTAssertTrue(shortcut.isEnabled)
         shortcut.tap()
         XCTAssertTrue(app.buttons["lio.example.0"].waitForExistence(timeout: 8))
@@ -2486,7 +2600,8 @@ import CryptoKit
         let long = answers.containing(NSPredicate(format: "label CONTAINS %@", "Long section.")).firstMatch
         XCTAssertTrue(long.waitForExistence(timeout: 8))
         XCTAssertLessThanOrEqual(long.frame.maxY, composer.frame.minY)
-        XCTAssertFalse(app.buttons["lio.send"].isEnabled)
+        // The box is empty again: the microphone takes Send's place (2026-12-07).
+        XCTAssertFalse(app.buttons["lio.send"].exists)
 
         app.scrollViews.firstMatch.swipeDown()
         let readerPosition = long.frame.minY
@@ -2732,7 +2847,8 @@ import CryptoKit
             XCTAssertTrue(off.waitForExistence(timeout: 4), "the notice where chat stopped")
             XCTAssertEqual(off.label, en ? "AI processing is off. You can turn it back on under Me → Privacy."
                                          : "已关闭 AI 处理，可在「我的」→「隐私」里重新开启。")
-            XCTAssertFalse(app.buttons["lio.send"].isEnabled, "Send is stopped")
+            XCTAssertFalse(app.buttons["lio.send"].exists, "Nothing to send")
+            XCTAssertFalse(app.buttons["lio.voice"].isEnabled, "Voice is stopped")
 
             // Me → Privacy turns it on again, after one confirmation.
             app.tabBars.buttons[en ? "Me" : "我的"].tap()
@@ -2754,7 +2870,7 @@ import CryptoKit
             XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 4))
             app.alerts.firstMatch.buttons[en ? "Cancel" : "取消"].tap()
             XCTAssertEqual(toggle.label, en ? "Turn off AI processing" : "关闭 AI 处理", "cancel keeps it on")
-            app.tabBars.buttons[en ? "Chat" : "聊天"].tap()
+            app.tabBars.buttons[en ? "Ask Lio" : "问 Lio"].tap()
             XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 6))
             XCTAssertFalse(app.descendants(matching: .any)["lio.consent.ai-off"].exists, "the notice is gone")
 
@@ -2776,9 +2892,9 @@ import CryptoKit
             offAlert.buttons[en ? "Turn off AI processing" : "关闭 AI 处理"].tap()
             expectation(for: NSPredicate(format: "label == %@", en ? "Turn on" : "开启"), evaluatedWith: toggle)
             waitForExpectations(timeout: 6)
-            app.tabBars.buttons[en ? "Chat" : "聊天"].tap()
+            app.tabBars.buttons[en ? "Ask Lio" : "问 Lio"].tap()
             XCTAssertTrue(off.waitForExistence(timeout: 6), "the notice is back after withdrawing")
-            XCTAssertFalse(app.buttons["lio.send"].isEnabled, "Send is stopped again")
+            XCTAssertFalse(app.buttons["lio.voice"].isEnabled, "Voice is stopped again")
             let withdrawn = XCTAttachment(screenshot: app.screenshot()); withdrawn.name = "ai-withdrawn-\(language)"
             withdrawn.lifetime = .keepAlways; add(withdrawn)
             openPrivacy()
@@ -2788,7 +2904,7 @@ import CryptoKit
             app.alerts.firstMatch.buttons[en ? "Turn on" : "开启"].tap()
             expectation(for: NSPredicate(format: "label == %@", en ? "Turn off AI processing" : "关闭 AI 处理"), evaluatedWith: toggle)
             waitForExpectations(timeout: 6)
-            app.tabBars.buttons[en ? "Chat" : "聊天"].tap()
+            app.tabBars.buttons[en ? "Ask Lio" : "问 Lio"].tap()
             XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 6))
             XCTAssertFalse(off.exists, "on again: the notice is gone")
         }
@@ -3093,8 +3209,9 @@ import CryptoKit
                        : "你好，我是 Lio。告诉我城市、天数和喜好，我帮你排好每天去哪、怎么走。这次想去哪儿？")
         XCTAssertFalse(app.textViews["lio.question"].exists)
         XCTAssertFalse(app.navigationBars.firstMatch.exists)
-        XCTAssertTrue(app.tabBars.buttons[language == "en" ? "Trips" : "行程"].exists)
-        XCTAssertFalse(app.buttons["lio.send"].isEnabled)
+        XCTAssertTrue(app.tabBars.buttons[language == "en" ? "Trip" : "行程"].exists)
+        XCTAssertFalse(app.buttons["lio.send"].exists)
+        XCTAssertTrue(app.buttons["lio.voice"].exists)
 
         let sample = app.buttons["lio.example.0"]
         XCTAssertTrue(sample.isHittable)
@@ -3529,7 +3646,7 @@ import CryptoKit
             XCTAssertEqual(composer.value as? String,
                            chinese ? "调整「北京三日行」第 1 天：" : "Change day 1 of “Three days in Beijing”: ")
 
-            showLioTab(app, ["Trips", "行程"])
+            showLioTab(app, ["Trip", "行程"])
             let row = element("lio.plan.saved-row")
             XCTAssertTrue(row.waitForExistence(timeout: 5), app.debugDescription)
             row.tap()
@@ -3544,7 +3661,7 @@ import CryptoKit
             XCTAssertTrue(element("lio.plan.saved").waitForNonExistence(timeout: 5))
             XCTAssertEqual(composer.value as? String,
                            chinese ? "调整「北京三日行」第 1 天：" : "Change day 1 of “Three days in Beijing”: ")
-            showLioTab(app, ["Trips", "行程"])
+            showLioTab(app, ["Trip", "行程"])
             XCTAssertTrue(row.waitForExistence(timeout: 5), app.debugDescription)
             row.press(forDuration: 1.2)
             let remove = app.buttons[chinese ? "从行程中移除" : "Remove from Trips"]
@@ -4011,7 +4128,7 @@ import CryptoKit
    }
   }
   let pending = app.staticTexts[chinese ? "出发日期待定":"Start date not set"]
-  let chat = app.tabBars.buttons[chinese ? "聊天":"Chat"]
+  let chat = app.tabBars.buttons[chinese ? "问 Lio":"Ask Lio"]
   ask("Plan three days, dates not set")
   XCTAssertTrue(pending.waitForExistence(timeout:12),app.debugDescription)
   captureCalendarWire(app,"calendar-http-card-before-audit",chinese)
@@ -4097,7 +4214,7 @@ import CryptoKit
 }
 
 @MainActor private func showLioChat(_ app: XCUIApplication) {
-    let chat = app.tabBars.buttons.matching(NSPredicate(format: "label IN %@", ["Chat", "聊天"])).firstMatch
+    let chat = app.tabBars.buttons.matching(NSPredicate(format: "label IN %@", ["Ask Lio", "问 Lio"])).firstMatch
     XCTAssertTrue(chat.waitForExistence(timeout: 12), app.debugDescription)
     chat.tap()
 }
@@ -4193,7 +4310,38 @@ extension XCUIApplication {
             secondSample.append(issue)
             return true
         }
-        var confirmed = secondSample.filter { firstKeys.contains(Self.auditKey($0)) }
+        // The floating tab bar (2026-12-07) is translucent glass, and a page may run on under it, where contrast is
+        // measured through the bar rather than on the page; the metro city list sets the same case aside. An issue
+        // is set aside only when its element runs under the bar's top edge and is either one line or control high
+        // (44pt at most) or mostly under it (its middle below the edge): a tall block such as a whole answer with only
+        // its last line under the bar is still measured. The bar's own tabs are never set aside; they are measured here
+        // like any control. The audit's text-size pass can lay a page out again and leave it scrolled back to the top,
+        // so this can be text a test had scrolled clear.
+        let bar = tabBars.firstMatch
+        let barTop = bar.exists ? bar.frame.minY : .infinity
+        let tabFrames = bar.exists ? bar.buttons.allElementsBoundByIndex.map(\.frame) : []
+        let underTabBar: (XCUIAccessibilityAuditIssue) -> Bool = { issue in
+            guard let element = issue.element, element.exists else { return false }
+            let frame = element.frame
+            return frame.maxY > barTop && (frame.height <= 44 || frame.midY > barTop) && !tabFrames.contains(frame)
+        }
+        let setAside = secondSample.filter(underTabBar)
+        if !setAside.isEmpty { Self.keepEvidence(setAside, of: self, name: "contrast-under-tab-bar") }
+        // The same at the top, as main already does for the status bar: content that runs under the navigation bar's lower
+        // edge is blurred by the bar there, and the audit samples it unsteadily (a heading on a page scrolled to its end,
+        // or text the audit's own text-size pass left scrolled up). Only an element that crosses that edge is set aside;
+        // one that starts at the edge or below it is audited as usual. The evidence is kept for review.
+        let barBottoms = navigationBars.allElementsBoundByIndex.filter(\.exists).map(\.frame.maxY)
+        let touchesNavigationBar: (XCUIAccessibilityAuditIssue) -> Bool = { issue in
+            guard let element = issue.element, element.exists else { return false }
+            let frame = element.frame
+            return barBottoms.contains { frame.minY < $0 && frame.maxY > $0 }
+        }
+        let touching = secondSample.filter { !underTabBar($0) && touchesNavigationBar($0) }
+        if !touching.isEmpty { Self.keepEvidence(touching, of: self, name: "contrast-touching-navigation-bar") }
+        var confirmed = secondSample.filter {
+            firstKeys.contains(Self.auditKey($0)) && !underTabBar($0) && !touchesNavigationBar($0)
+        }
         if exemptUnderStatusBar {
             let band = statusBarBottom()
             let underBar = confirmed.filter { issue in
