@@ -42,6 +42,27 @@ import Testing
         #expect(LioSplashMode.choose(enabled: false, alreadyPlayed: false, reduceMotion: false) == .none)
     }
 
+    /// #2566 review P1: a cold start that opens signed in (or restoring a session) spends the splash, so signing out
+    /// later lands on the sign-in page without it.
+    @Test func otherFirstScreenSpendsTheSplash() throws {
+        var fresh = LioSplashOnce()
+        #expect(fresh.mode(enabled: true, reduceMotion: false) == .full)
+        #expect(fresh.mode(enabled: true, reduceMotion: true) == .fade)
+        fresh.played()
+        #expect(fresh.mode(enabled: true, reduceMotion: false) == .none)
+
+        var signedIn = LioSplashOnce()
+        signedIn.otherScreenShown()
+        #expect(signedIn.mode(enabled: true, reduceMotion: false) == .none)
+        #expect(signedIn.mode(enabled: true, reduceMotion: true) == .none)
+
+        // The demo root reports every screen that is not the sign-in page, from its first frame on.
+        let ios = Self.shell.deletingLastPathComponent().deletingLastPathComponent()
+        let root = try String(contentsOf: ios.appendingPathComponent("App/DemoBetaApp.swift"), encoding: .utf8)
+        #expect(root.contains(".onChange(of: showsSignIn, initial: true)"))
+        #expect(root.contains("if !signIn { LioSplashLaunch.otherScreenShown() }"))
+    }
+
     @Test func timeline() {
         #expect(LioSplashTimeline.intro == 2.97)
         #expect(LioSplashTimeline.hold == 0.2)

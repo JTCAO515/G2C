@@ -20,6 +20,26 @@ enum LioSplashFeature {
     }
 }
 
+/// SPEC §9: the splash plays only when the process opens on the sign-in page, and at most once. `spent` turns true when
+/// it starts, or when the app's first screen is something else (signed in, restoring a session): a sign-out later
+/// lands on the sign-in page without it.
+struct LioSplashOnce: Equatable, Sendable {
+    private(set) var spent = false
+    mutating func otherScreenShown() { spent = true }
+    mutating func played() { spent = true }
+    func mode(enabled: Bool, reduceMotion: Bool) -> LioSplashMode {
+        .choose(enabled: enabled, alreadyPlayed: spent, reduceMotion: reduceMotion)
+    }
+}
+
+/// The process-wide `LioSplashOnce`. The app's root calls `otherScreenShown()` whenever it shows anything but the
+/// sign-in page.
+@MainActor
+public enum LioSplashLaunch {
+    static var once = LioSplashOnce()
+    public static func otherScreenShown() { once.otherScreenShown() }
+}
+
 /// What UI tests read from `lio.splash.state` (DEBUG, `--lio-splash-probe`): bridge → playing → transition → done.
 enum LioSplashState: String, Sendable, Equatable, CaseIterable {
     case bridge, playing, transition, done
