@@ -134,7 +134,7 @@ def test_status_fails_on_a_failed_check_or_an_error_type_only(monkeypatch, capsy
 
 def test_status_takes_exactly_one_well_formed_foreign_identifier():
     assert "assert len(rest)==(feature=='status') and all(re.fullmatch(r'lio-dialogue-[0-9a-f]{32}',value) for value in rest)" in SOURCE
-    assert "'plan3plain','status','memplan')" in SOURCE and 'compact(dict(feature=feature,ends_at=envelope[\'ends_at\'],**extra,**grant))' in SOURCE
+    assert "'plan3plain','status','memplan','memused')" in SOURCE and 'compact(dict(feature=feature,ends_at=envelope[\'ends_at\'],**extra,**grant))' in SOURCE
 
 
 def test_status_stops_with_a_reason_when_the_window_is_nearly_spent(monkeypatch, capsys):
