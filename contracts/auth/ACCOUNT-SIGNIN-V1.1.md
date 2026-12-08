@@ -3,7 +3,8 @@
 Frozen additive version. Decision: [ADR-0013](../../docs/adr/0013-password-sign-in.md) (#2540), on top of
 ADR-0011. Storage: migration 0065 (on top of 0063). Everything in [ACCOUNT-SIGNIN@1](ACCOUNT-SIGNIN-V1.md)
 is retained unchanged; V1 bytes stay as they are. Only the differences below apply. With `password` not
-enabled (the default) the wire is exactly @1.
+enabled (the default) the wire is exactly @1 (apart from the @1 implementation correction under Gate,
+which applies either way).
 
 Request and answer `version` strings are unchanged (`ACCOUNT-signin-options.1`, `ACCOUNT-email-challenge.1`,
 `ACCOUNT-signin.1`, `ACCOUNT-session.1`). An @1 App rejects an options answer that lists `password` and then
@@ -15,9 +16,13 @@ the hands of testers understands it.
   password.
 - `POST /v2/account-email-challenges` exists when `email` **or** `password` is enabled (`password` needs it for
   `password-setup`). Code sign-in (`method:"email"`) still exists only when `email` is enabled.
-- A mailer is required when `email` or `password` is enabled (same rules as @1). Since @1.1 the worker also
-  builds the configured mailer when only `apple`/`google` are enabled, for link codes; with no mailer a link
-  code is not issued and the answer is 503 (not 409).
+- A mailer is required when `email` or `password` is enabled (same rules as @1).
+- @1 implementation correction (not a wire change, applies whether or not `password` is enabled): @1's 409
+  promises that a link code was sent, but with only `apple`/`google` enabled the worker built no mailer and
+  answered 409 for a code that was never sent. The worker now also builds the configured mailer when only
+  `apple`/`google` are enabled; with no mailer no link code is issued and the answer is 503 (@1's "dependency
+  failure"). This changes what Hong Kong answers when only Apple/Google are on. A configured mailer whose send
+  fails still answers 409 (out of scope here).
 
 ## GET /v2/account-signin-options
 `methods` may contain `password`: the App shows the email + password form with its register and
@@ -32,7 +37,9 @@ which, and neither does the mail.
 - `{"version":"ACCOUNT-signin.1","method":"password-setup","challenge_id":"...","code":"<6 digits>","password":"<1..256 code points>"}`
 
 `password` is any JSON string. The API checks only its type and length (1..256 code points) and forwards it
-unchanged; for these two bodies the request limit is 8192 bytes (a fully `\u`-escaped password fits). The
+unchanged; for these two bodies the request limit is 8192 bytes (a fully `\u`-escaped password fits). For
+`password`, an `email` that does not normalize to one `@` and a dotted domain is 400 `INVALID_INPUT`, as for
+email challenges (the shape rule is public, so this reveals nothing about accounts). The
 password never appears in a log line, an error body, an exception message or any answer.
 
 Success: the @1 four-field grant (`ACCOUNT-session.1`).
@@ -77,9 +84,10 @@ Refusals added to the @1 table:
    code sign-in does (wrong: one attempt counted, 401); compare the new password with the challenge's email
    digest (equal: roll back, 400 `email`); find the account holding the verified email or, when admitted, take
    a pool account and bind `(email, HMAC(E))`; write the password row (count and cooldown cleared); raise the
-   account's `demo_session_floor` to `floor(database epoch) + 1` (exactly one row, else roll back, 503); consume
+   account's `demo_session_floor` to `floor(epoch of clock_timestamp()) + 1`, taken when the row is written (not
+   the transaction start), read back with `RETURNING` (exactly one row, else roll back, 503); consume
    the code. Write order: identity, password row, `demo_session_floor`, challenge.
-4. After commit the worker waits until its clock reaches the new floor (at most one second) and signs the new
+4. After commit the worker waits until its clock reaches the returned floor (at most one second) and signs the new
    session, whose `iat` is therefore >= the floor. Every session signed before the reset has `iat` < floor and
    is refused from then on, on each request and on renewal.
 
@@ -90,7 +98,8 @@ day).
 ## Worker socket
 `password` and `password-setup` go to a second private socket, `/run/g2c-demo/password.sock` (same directory
 and owner as the signer socket, mode 0600), created only when `password` is enabled: one hashing thread, at
-most 4 waiting, full -> 503. The signer socket keeps serving everything else, one request at a time.
+most 4 waiting, full -> 503. The signer lock is taken with a 2-second timeout (timeout -> 503, code not
+consumed), so a request never waits past the API's 15-second socket timeout. The signer socket keeps serving everything else, one request at a time.
 
 ## Erasure
 Account erasure deletes the password row in the same transaction as the identities; it takes SHARE on
