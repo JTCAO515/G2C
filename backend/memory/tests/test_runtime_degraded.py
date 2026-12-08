@@ -1,20 +1,19 @@
 """#2614: a selection past its byte budget is truncated by budget_order (or, when nothing fits, gives no Memory)
-instead of denying the RUN; unreadable stored Memory is RuntimeUnusable (data), while identity/owner denials stay
-plain RuntimeDenied."""
+instead of denying the RUN; every other capture failure is still a plain RuntimeDenied."""
 from datetime import datetime, timezone
 import json
 import logging
 
 import pytest
 
-from cj_memory.domain import Command, Context, InvalidInput, Item, StoredMismatch, Unavailable
-from cj_memory.runtime import RuntimeDenied, RuntimeMemory, RuntimeUnusable, Selection, budget_order
+from cj_memory.domain import Command, Context, InvalidInput, Item, Unavailable
+from cj_memory.runtime import RuntimeDenied, RuntimeMemory, Selection, budget_order
 from cj_run.core import Binding
 from cj_strict_json import compact
 
 BINDING = Binding('scope', 'chat', 'g', 'm', 'r', 1)
 SECRET = '我喜欢豪华酒店。'
-SLOTS = ('diet.spicy', 'lodging.style', 'travel.budget', 'travel.pace')
+SLOTS = ('diet.spicy', 'lodging.style', 'travel.budget', 'travel.interests', 'travel.pace')
 
 
 def item(n, slot, text, *, day, extent='long_term'):
@@ -110,24 +109,27 @@ def test_budget_order_is_current_first_then_newest_then_slot():
     assert budget_order(items) == budget_order(tuple(items))   # deterministic
 
 
-@pytest.mark.parametrize('error', [InvalidInput('invalid JSON'), StoredMismatch('stored memory projection mismatch')])
-def test_unreadable_stored_memory_is_unusable(error):
-    with pytest.raises(RuntimeUnusable) as raised:
+def test_a_long_newest_item_is_skipped_and_the_rest_still_fit(caplog):
+    long = item(4, 'travel.interests', 'Synthetic long preference ' + 'x' * 600, day=5)
+    items = (*ITEMS, long)
+    run = capture(caplog, items, size(ITEMS))
+    assert [i['source_id'] for i in json.loads(run.payload)['items']] == [f'source-{n}' for n in range(4)]
+    line, = audit(caplog, 'LIO_MEMORY_')
+    assert line.startswith('LIO_MEMORY_TRUNCATED run_id=r items=5 dropped=1 slots=travel.interests ')
+
+
+@pytest.mark.parametrize('error', [InvalidInput('invalid JSON'), Unavailable('stored memory projection mismatch')])
+def test_unreadable_stored_memory_is_still_denied(caplog, error):
+    with caplog.at_level(logging.INFO, logger='cj_usage.audit'), pytest.raises(RuntimeDenied) as raised:
         memory(Ctx(ITEMS, error), 32768).capture(BINDING)
-    assert raised.value.__cause__ is error and isinstance(raised.value, RuntimeDenied)
+    assert type(raised.value) is RuntimeDenied and raised.value.__cause__ is error
+    assert audit(caplog, 'LIO_MEMORY_') == []
 
 
-def test_other_unavailable_and_owner_denials_are_not_unusable():
-    with pytest.raises(RuntimeDenied) as raised:
-        memory(Ctx(ITEMS, Unavailable('fresh actual admission required')), 32768).capture(BINDING)
-    assert type(raised.value) is RuntimeDenied
+def test_an_owner_mismatch_is_still_denied():
     with pytest.raises(RuntimeDenied) as raised:
         memory(Ctx(ITEMS), 32768, principal=('issuer', 'other')).capture(BINDING)
     assert type(raised.value) is RuntimeDenied and str(raised.value) == 'memory RUN owner mismatch'
-
-
-def test_a_stored_mismatch_is_still_unavailable_for_other_callers():
-    assert issubclass(StoredMismatch, Unavailable)
 
 
 def test_a_budget_below_the_empty_envelope_is_configuration_and_still_denies(caplog):

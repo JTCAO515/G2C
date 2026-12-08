@@ -12,19 +12,12 @@ import re
 import threading
 from psycopg import Error as DatabaseError
 
-from .domain import Context, Conflict, InvalidInput, Unavailable, CommitUnknown, StoredMismatch
+from .domain import Context, Conflict, InvalidInput, Unavailable, CommitUnknown
 from .operation import OperationWithheld
 
 
 class RuntimeDenied(Exception):
     """Current memory/identity no longer authorizes new output."""
-
-
-class RuntimeUnusable(RuntimeDenied):
-    """#2614: the stored Memory of this subject cannot be read (unparseable or projection mismatch).
-
-    Data, not authority: the host may answer this RUN without Memory. Identity, owner and lease denials stay a
-    plain RuntimeDenied."""
 
 
 class RuntimeUnknown(Exception):
@@ -60,7 +53,9 @@ def budget_order(items):
     """#2614: indexes of `items`, most worth keeping first, when a selection exceeds its byte budget.
 
     Deterministic: a `current` (this trip) item before a `long_term` one, then the most recently recorded first (the
-    preference the traveler just saved survives), then slot and source id as a stable tie-break."""
+    preference the traveler just saved survives), then slot and source id as a stable tie-break.
+    Precondition for any future change (61 lead, 2026-12-09): once safety slots exist (allergy, mobility, ...),
+    they must sort before every other item here, so truncation never drops them first."""
     def recorded(n):
         value = items[n].recorded_at
         if not isinstance(value, datetime):
@@ -122,7 +117,6 @@ class RuntimeMemory:
         snapshot = None
         principal = None
         fitted = None
-        misconfigured = False
 
         def guard(stage):
             nonlocal principal
@@ -136,7 +130,7 @@ class RuntimeMemory:
             return admitted
 
         def consume(view):
-            nonlocal snapshot, fitted, misconfigured
+            nonlocal snapshot, fitted
             # Keep the entire canonical snapshot for invalidation, even when the
             # explicit prompt selection contains only some of its slots.
             snapshot = Context(view.items, view.epoch)
@@ -158,19 +152,17 @@ class RuntimeMemory:
                 except UnicodeError:
                     raise InvalidInput('memory context is not UTF-8') from None
             payload = encode(items)
-            if len(payload) > selected.max_bytes and len(encode([])) > selected.max_bytes:
-                # A budget below the empty envelope is operator configuration, not data: deny as before.
-                misconfigured = True
-            elif len(payload) > selected.max_bytes:
-                # #2614: past its byte budget every new RUN of this subject used to end as context_invalid. Keep the
-                # longest prefix of budget_order() that fits, in the original (slot) order; none fits: no Memory.
-                # Nothing is deleted, and the snapshot (all current items) stays the invalidation fence.
-                order = budget_order(chosen)
-                count = len(order)
-                while count and len(encode([items[n] for n in sorted(order[:count])])) > selected.max_bytes:
-                    count -= 1
-                kept = sorted(order[:count])
-                fitted = (len(items), [items[n]['slot'] for n in sorted(order[count:])], len(payload))
+            if len(payload) > selected.max_bytes:
+                # #2614: past its byte budget every new RUN of this subject used to end as context_invalid. Walk
+                # budget_order() and keep each item that still fits (a long one is skipped, not a stop), in the
+                # original slot order; nothing fits: no Memory. Nothing is deleted, the RuntimeRun and its snapshot
+                # (all current items) stay the invalidation fence. A budget below the empty envelope still fails.
+                kept = []
+                for n in budget_order(chosen):
+                    if len(encode([items[k] for k in sorted(kept + [n])])) <= selected.max_bytes:
+                        kept.append(n)
+                kept.sort()
+                fitted = (len(items), [items[n]['slot'] for n in range(len(items)) if n not in kept], len(payload))
                 payload = encode([items[n] for n in kept])
             return payload
 
@@ -182,11 +174,7 @@ class RuntimeMemory:
             payload = self.service.with_operation(guard,operation)
         except OperationWithheld as error:
             raise RuntimeUnknown('memory capture withheld') from error
-        except (InvalidInput, StoredMismatch) as error:
-            if misconfigured:
-                raise RuntimeDenied('memory capture unavailable') from error
-            raise RuntimeUnusable('memory capture unusable') from error
-        except (Conflict, Unavailable) as error:
+        except (InvalidInput, Conflict, Unavailable) as error:
             raise RuntimeDenied('memory capture unavailable') from error
         except (CommitUnknown, DatabaseError) as error:
             raise RuntimeUnknown('memory capture outcome unavailable') from error

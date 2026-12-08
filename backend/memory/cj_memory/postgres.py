@@ -56,8 +56,7 @@ class Transaction:
         expected = (command.context_kind,command.item_id,command.subject,command.slot,
                     command.extent,command.context_id or '',command.source_id,command.source_version)
         if row[4:] != expected:
-            from .domain import StoredMismatch
-            raise StoredMismatch('stored memory projection mismatch')
+            raise Unavailable('stored memory projection mismatch')
         return Item(command,*row[1:4])
 
     def _columns(self, prefix=''):
