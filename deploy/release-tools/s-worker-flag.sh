@@ -41,11 +41,11 @@
 #   `unset CJ_LIO_MEMORY_GUARD` is also refused while either is there (a hand-edited file only; Opus s67w P3-4).
 #   Unsetting CJ_LIO_TARGETED_MAX is never restricted, so every state the script can write can be undone (one recreate
 #   per key). Exception, as in 17ce70d3: a duplicated switch line refuses every run (the loader refuses it too); fix by hand.
-# - `rollback-check`: read-only, no lock, no recreate. Exit 0 only when neither Lab key nor CJ_LIO_FACT_BLOCKS (#2435,
-#   registered the same way, C2 12-07) is a line of worker.env or api.env. Images 86effffb (step 15) and 7c355eb1 do not
-#   register them and their loader refuses an unknown name in those files, so the container would not start: run it
-#   right before an image rollback or quick-restore to either, and stop on a non-zero exit. It covers only these three
-#   names: an image older than d3422fb3 (b7c1e8a6 and before) also lacks CJ_MODEL_PROVIDER / CJ_DEEPSEEK_API_KEY, which
+# - `rollback-check`: read-only, no lock, no recreate. Exit 0 only when none of the names in NEWER (the two Lab keys,
+#   CJ_LIO_FACT_BLOCKS #2435, CJ_LIO_ARRIVAL_BUTTON #1595, CJ_LIO_SAFETY_LINES #2529) is a line of worker.env or api.env,
+#   and neither of the last two is a line of common.env. Images 86effffb (step 15) and 7c355eb1 do not register them
+#   and their loader refuses an unknown name in those files, so the container would not start: run it right before an
+#   image rollback or quick-restore, and stop on a non-zero exit. It covers only these names: an image older than d3422fb3 (b7c1e8a6 and before) also lacks CJ_MODEL_PROVIDER / CJ_DEEPSEEK_API_KEY, which
 #   step 17 ⑥ removes first (present counts are reported for them, not checked).
 # Unified 12-07 (coordinator): one script for steps 16, 17 and 21 (12-18, 12-19, 12-21); built on 17ce70d3 by merging
 #   s-step68 6c7eaebd (memory switches, AUTOSAVE pairs) and s-step67 2d24cb15 (Lab switches, rollback-check), plus:

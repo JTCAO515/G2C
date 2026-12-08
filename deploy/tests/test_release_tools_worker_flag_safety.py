@@ -54,14 +54,19 @@ def test_reader_refuses_any_value_but_0_or_1(value):
 
 
 def run(*args, tmp_path):
-    """Run the script with a fake `timeout` first on PATH: an accepted argument list reaches it (and stops there,
-    recorded), a refused one never does."""
+    """Run the script with a fake `timeout` and a failing `ssh` first on PATH: an accepted argument list reaches the
+    fake `timeout` (and stops there, recorded), a refused one never does."""
     bin_dir = tmp_path / 'bin'
     bin_dir.mkdir(exist_ok=True)
     log = tmp_path / 'reached'
     fake = bin_dir / 'timeout'
     fake.write_text('#!/bin/sh\necho "$@" > "%s"\ncat > /dev/null\nexit 0\n' % log)
     fake.chmod(0o755)
+    # Second line of defence: should the script ever call ssh without going through `timeout`, it fails here instead
+    # of reaching Hong Kong.
+    ssh = bin_dir / 'ssh'
+    ssh.write_text('#!/bin/sh\necho "fake ssh must never run" >&2\nexit 97\n')
+    ssh.chmod(0o755)
     result = subprocess.run(['bash', str(SCRIPT), *args], env=dict(os.environ, PATH=str(bin_dir) + ':' + os.environ['PATH']),
                             stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=30)
     reached = log.read_text() if log.exists() else None
