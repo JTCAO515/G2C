@@ -53,7 +53,7 @@
 | 8 batch smoke | `s-build53-batch-smoke.py $R` | 窗口剩余不到 145 秒时，改用 `s-build53-batch-smoke-late.py`。 |
 | 9 drain | `s-build52-drain.py $R drain $S <新镜像 ID>` | |
 | 10 quick-restore | `s-build52-quick-restore.py $R` | |
-| 11 s55 功能冒烟 | `s55-smoke.py $R taxi\|nearby\|english` | 每项最后一行 `status` 为 `PASS` 才算通过。**`QUOTA`（退出码 3）= 未验证，不能当 PASS**（#2536）：只在打车搜索或 link 返回 `429 {"error":"quota_exceeded"}` 时出现，说明 @88 这个账号当天（上海日）的打车次数已用完（每项每天 50 次；taxi 加 english 每轮用 5 次搜索、1 次 link）。执行记录里要写明「该项未验证」，等 00:00 Asia/Shanghai 配额重置后补跑这一项，补跑结果 PASS 才算完成；如果补跑不了（run 号或窗口限制），就在下一次发布里补，补上之前一直算未验证。其他 429、5xx 和结构错误仍然是 `FAIL`，按冒烟失败处理。执行单里每次都要写上这一条。 |
+| 11 s55 功能冒烟 | `s55-smoke.py $R taxi\|nearby\|english` | 每项最后一行 `status` 为 `PASS` 才算通过。**`QUOTA`（退出码 3）= 未验证，不能当 PASS**（#2536）：只在打车搜索或 link 返回 `429 {"error":"quota_exceeded"}` 时出现，说明 @88 这个账号当天（上海日）的打车次数已用完（每项每天 50 次；taxi 加 english 每轮用 5 次搜索、1 次 link）。执行记录里要写明「该项未验证」，等 00:00 Asia/Shanghai 配额重置后补跑这一项，补跑结果 PASS 才算完成；如果补跑不了（run 号或窗口限制），就在下一次发布里补，补上之前一直算未验证。其他 429、5xx 和结构错误仍然是 `FAIL`，按冒烟失败处理。执行单里每次都要写上这一条。 `s55-smoke.py $R currency`（1b 第 7b 项，总控 12-09）：用 @88 调一次汇率插件（`POST /v1/tools/currency/rates`，欧洲央行参考汇率，没有每日配额），回答要有 `source=ECB`、`base=EUR`、`EUR=1` 和 `CNY`，只输出日期和币种数。池号名单写坏时启动不拒绝，但九个带名单的插件对 G2C@01–99 一起关掉，所以 1b 和补号窗口每次写过名单、启动之后都要跑它，不通过就按 1b「中途失败」还原。它不是发布冒烟：用当前在跑镜像对应的发布 R（forward-gate、batch、smoke-restore 都要已产生）；同一个 R 上每个证据名只能用一次，再跑一次用 `currency2`…`currency5`。任何 4xx/5xx（包括 429）都是 `FAIL`，不会出 `QUOTA`。 |
 | 12 规划、保存、读回（**必跑**，#1726） | `s60-lio-smoke.py $R plan3` | 接在 s55 后面。期望最后一行 `{"kind":"plan3","status":"PASS","trip_saved":true,"trip_read":true}`：@88 在日历路由规划北京 2 天，时间线报告已存入行程，再用 `GET /v3/lio/trip` 独立读回同一个行程（`trip_readback` 行只有版本、是否同一行程、天数）。FAIL 按冒烟失败处理；结果原样贴进本次发布记录。 |
 
 ### 第 5b 步细则（host-files.py，#2243）

@@ -13,13 +13,19 @@ import pytest
 
 import deploy.hk.server_smoke as smoke
 from cj_api.taxi_tools import LINK, SEARCH
+from cj_api.currency_tools import ROUTE as CURRENCY
 
 PROGRAM = runpy.run_path(str(Path(__file__).resolve().parents[2] / 'deploy/release-tools/s55-smoke.py'))['PROGRAM']
 LINK_URL = 'https://v.didi.cn/XvYQEWe?slat=39.9&slng=116.4&dlat=39.9&dlng=116.4'
 
 
-def fake_api(refusal):
-    """`refusal` is None (answer everything) or (status, body) for the second taxi search."""
+RATES = dict(version='CURRENCY.1', source='ECB', base='EUR', date='2026-12-08',
+             rates={'EUR': '1', 'CNY': '7.6543', 'USD': '1.0812'})
+
+
+def fake_api(refusal, currency=(200, RATES)):
+    """`refusal` is None (answer everything) or (status, body) for the second taxi search; `currency` is the
+    (status, body) of the rates route."""
     seen = []
 
     class Handler(BaseHTTPRequestHandler):
@@ -40,6 +46,8 @@ def fake_api(refusal):
                 status, answer = 200, dict(version='TAXI.1', items=[row])
             elif self.path == LINK:
                 status, answer = 200, dict(version='TAXI.1', url=LINK_URL)
+            elif self.path == CURRENCY:
+                status, answer = currency
             else:
                 status, answer = 404, dict(error='not_found')
             raw = json.dumps(answer).encode()
@@ -52,8 +60,8 @@ def fake_api(refusal):
     return ThreadingHTTPServer(('127.0.0.1', 0), Handler), seen
 
 
-def run(monkeypatch, capsys, feature, refusal=None):
-    server, seen = fake_api(refusal)
+def run(monkeypatch, capsys, feature, refusal=None, currency=(200, RATES)):
+    server, seen = fake_api(refusal, currency)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     monkeypatch.setattr(smoke, 'ORIGIN', f'http://127.0.0.1:{server.server_address[1]}')
@@ -99,3 +107,37 @@ def test_only_a_quota_exceeded_429_is_quota(monkeypatch, capsys, feature):
 def test_any_other_refusal_stays_fail(monkeypatch, capsys, refusal):
     code, lines, _ = run(monkeypatch, capsys, 'taxi', refusal)
     assert code == 1 and lines[-1] == dict(kind='taxi', status='FAIL', reason=f'http_{refusal[0]}')
+
+
+def test_currency_is_one_rates_call_and_reports_only_date_and_count(monkeypatch, capsys):
+    code, lines, seen = run(monkeypatch, capsys, 'currency')
+    assert code == 0 and lines == [dict(kind='currency', status='PASS', date='2026-12-08', currencies=3)]
+    assert seen == [(CURRENCY, None, None, None)]
+
+
+@pytest.mark.parametrize('body', [
+    dict(RATES, rates={'EUR': '1', 'USD': '1.08'}),          # no CNY
+    dict(RATES, source='other'),
+    dict(RATES, base='USD'),
+    dict(RATES, date='08/12/2026'),
+    dict(RATES, rates={'EUR': '1', 'CNY': 'abc'}),
+    dict(RATES, rates={'EUR': '1', 'CNY': '-1'}),
+    dict(RATES, rates={'EUR': '1', 'CNY': 7.6}),
+])
+def test_currency_bad_rates_are_a_structure_fail(monkeypatch, capsys, body):
+    code, lines, _ = run(monkeypatch, capsys, 'currency', currency=(200, body))
+    assert code == 2 and lines[-1] == dict(kind='currency', status='FAIL', reason='response_structure')
+
+
+@pytest.mark.parametrize('status', [403, 404, 429, 503])
+def test_currency_refused_is_fail_never_quota(monkeypatch, capsys, status):
+    code, lines, _ = run(monkeypatch, capsys, 'currency', currency=(status, dict(error='quota_exceeded')))
+    assert code == 1 and lines[-1] == dict(kind='currency', status='FAIL', reason=f'http_{status}')
+
+
+@pytest.mark.parametrize('feature', ['currency6', 'currency1', 'Currency', 'currency22', 'menu'])
+def test_unknown_feature_is_refused_before_anything_runs(monkeypatch, feature):
+    main = runpy.run_path(str(Path(__file__).resolve().parents[2] / 'deploy/release-tools/s55-smoke.py'))['main']
+    monkeypatch.setattr(sys, 'argv', ['s55-smoke.py', 'b-smoke-20261118-83', feature])
+    with pytest.raises(AssertionError):
+        main()

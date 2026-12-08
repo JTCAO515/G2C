@@ -5,6 +5,13 @@ didi:maps_textsearch each), and every run logs in as the same @88 seat. taxi and
 (was 13), so about 10 runs fit in one day. A taxi search or link refused with exactly `429 {"error":"quota_exceeded"}` ends the
 feature with status QUOTA (exit 3): not verified, run it again after 00:00 Asia/Shanghai; it is never a PASS. Any
 other 429, 5xx or bad response stays FAIL.
+
+`currency` (1b 7b, coordinator 12-09): one ECB reference-rate call (POST /v1/tools/currency/rates) as the same @88
+seat. A broken formal-pool roster (CJ_SIGNIN_POOL_SUBJECTS_JSON) does not stop start-up but closes every plug-in roster
+for G2C@01-99 too, so after each roster write in a 1b or top-up window this is the G2C@ read-back. The route has no
+daily quota (limit=None); after the first call of a Frankfurt day the API answers from its stored snapshot, so it
+costs at most one ECB fetch a day. It writes no traveller data (the API counts one plug-in call). Each evidence name is used once, so a window
+that needs it again on the same R runs `currency2` ... `currency5` (same check).
 """
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
@@ -29,6 +36,8 @@ from urllib.parse import parse_qs,urlsplit
 from uuid import uuid4
 from cj_api.nearby_tools import SEARCH as NEARBY, VERSION as NEAR_VERSION
 from cj_api.taxi_tools import LINK, SEARCH as TAXI, VERSION as TAXI_VERSION
+from cj_api.currency_tools import ROUTE as CURRENCY, VERSION as CURRENCY_VERSION
+from decimal import Decimal
 import deploy.hk.server_smoke as smoke
 from deploy.hk.server_smoke import request,SmokeResult
 
@@ -123,12 +132,26 @@ def nearby():
     assert all(row['coordinate_system']=='GCJ-02' and row['name_zh'].strip() for row in result['items'])
     print(json.dumps(dict(kind='nearby',status='PASS',items=len(result['items']))),flush=True)
 
+def currency():
+    # The rates route has no daily quota, so even a quota_exceeded 429 is a FAIL here, never QUOTA.
+    try:
+        value=call(CURRENCY,dict(version=CURRENCY_VERSION))
+    except SmokeResult as error:
+        if error.status=='QUOTA':raise SmokeResult('FAIL','http_429') from None
+        raise
+    assert value['version']==CURRENCY_VERSION and value['source']=='ECB' and value['base']=='EUR'
+    datetime.strptime(value['date'],'%Y-%m-%d')
+    rates=value['rates']
+    assert rates['EUR']=='1' and 'CNY' in rates
+    assert all(type(code) is str and len(code)==3 and type(rate) is str and Decimal(rate)>0 for code,rate in rates.items())
+    print(json.dumps(dict(kind='currency',status='PASS',date=value['date'],currencies=len(rates))),flush=True)
+
 try:
-    dict(taxi=taxi,nearby=nearby,english=english)[packet['feature']]()
+    dict(taxi=taxi,nearby=nearby,english=english,currency=currency)[packet['feature']]()
 except SmokeResult as error:
     print(json.dumps(dict(kind=packet['feature'],status=error.status,reason=error.reason)),flush=True)
     raise SystemExit(3 if error.status=='QUOTA' else 1) from None
-except (AssertionError,KeyError,TypeError,ValueError):
+except (AssertionError,KeyError,TypeError,ValueError,ArithmeticError):
     print(json.dumps(dict(kind=packet['feature'],status='FAIL',reason='response_structure')),flush=True)
     raise SystemExit(2) from None
 """
@@ -136,7 +159,8 @@ except (AssertionError,KeyError,TypeError,ValueError):
 
 def main():
     run,feature=sys.argv[1:]
-    assert re.fullmatch(r'b-smoke-20261118-[3-9][0-9]',run) and feature in ('taxi','nearby','english')
+    assert re.fullmatch(r'b-smoke-20261118-[3-9][0-9]',run)
+    assert feature in ('taxi','nearby','english') or re.fullmatch(r'currency[2-5]?',feature)
     quick=runpy.run_path(str(CODE / 's-build52-quick.py'))
     private=quick['private']
     auth=runpy.run_path(str(quick['ORIGINAL']))
@@ -159,7 +183,7 @@ def main():
     name=run+'-s55-'+feature
     ops['save'](STATE/(name+'-intent.json'),compact(envelope))
     output=ops['captured'](['flock','-n',ops['LOCK'],'python3','-I','-B','-c',auth['ROLES'],source,image,PROGRAM],
-                           compact(dict(feature=feature,ends_at=envelope['ends_at'],**grant)),name=name,timeout=240)
+                           compact(dict(feature=re.sub(r'[2-5]$','',feature),ends_at=envelope['ends_at'],**grant)),name=name,timeout=240)
     for line in output.stdout.splitlines():
         print(json.dumps(json.loads(line),ensure_ascii=False))
     return output.returncode
