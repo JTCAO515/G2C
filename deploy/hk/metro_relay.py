@@ -1,7 +1,7 @@
 """Private worker relay for the closed-by-default METRO-NEARBY.1 station surroundings (#1450, M4 entry 12⑤).
 
 The worker owns the Gaode key, the HK cash journal (`amap-metro-nearby.1`, place kind, separately counted: 40 a
-day per account, 2000 in all) and the station cache. Requests carry a bundled station id, never a user position.
+day per account, metro_nearby_budget.M4_OPERATION_LIMIT in all) and the station cache. Requests carry a bundled station id, never a user position.
 The API process forwards the caller's own bearer and body over the private socket.
 """
 
@@ -36,7 +36,7 @@ from cj_usage.metered_exit import BudgetUnknown
 from cj_usage.metro_nearby_budget import MetroNearbyBudget
 
 from .configuration import METRO_NEARBY_INTERNAL_SUBJECTS
-from .plugin_roster import generate_plugin_subjects
+from .plugin_roster import allowed_plugin_subjects, formal_pool
 from .taxi_runtime import relay_translator
 from .translation_relay import TOKEN_LIMIT, _token_valid
 
@@ -185,7 +185,8 @@ def active_metro(runtime, authorization_guard):
                 raise ValueError('explicit metro roster required')
             selected = frozenset(values)
             # M4 entry 12⑤ (JT 2026-11-25, #1577): a non-empty subset of the G2C@01-99 internal cohort.
-            if len(selected) != len(values) or not selected.issubset(generate_plugin_subjects()):
+            # #2565 (coordinator 12-08): or formal sign-in pool subjects, sharing the cohort's counts.
+            if len(selected) != len(values) or not selected.issubset(allowed_plugin_subjects(formal_pool())):
                 raise ValueError('invalid metro roster')
             provider = GaodeNearby(os.environ['CJ_AMAP_WEB_KEY'], operations=metro_nearby_budget.OPERATIONS)
             journal = AuthorizationBudget(HK_JOURNAL_ROOT, authorization_guard=authorization_guard, demo=True)

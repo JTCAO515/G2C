@@ -1,7 +1,7 @@
 """Private worker relay for TRANSPORT.1 trains: one metered AMap cross-city transit call per search (#1520).
 
 The worker owns the AMap key and the HK cash journal (M4 entry 12 item 4: `amap-transit.1`, route kind,
-separately counted, 30 a day per account, 1500 in all). The API's TransportService reaches it through
+separately counted, 30 a day per account, transit_budget.M4_OPERATION_LIMIT in all). The API's TransportService reaches it through
 `TransitRelayClient.trains(token, request_id, origin_id, destination_id, day, period)` with the caller's own bearer.
 A morning search (#1657 default) sends only the four original fields, which every earlier worker accepts.
 """
@@ -32,7 +32,7 @@ from cj_usage.metered_exit import BudgetUnknown
 from cj_usage.transit_budget import TransitBudget
 
 from .configuration import TRANSIT_INTERNAL_SUBJECTS
-from .plugin_roster import generate_plugin_subjects
+from .plugin_roster import allowed_plugin_subjects, formal_pool
 from .translation_relay import TOKEN_LIMIT, _token_valid
 
 
@@ -186,7 +186,8 @@ def active_transit(runtime, authorization_guard):
                 raise ValueError('explicit transit roster required')
             selected = frozenset(values)
             # M4 entry 12 item 4 (JT 2026-11-25, #1531): a non-empty subset of the G2C@01-99 internal cohort.
-            if len(selected) != len(values) or not selected.issubset(generate_plugin_subjects()):
+            # #2565 (coordinator 12-08): or formal sign-in pool subjects, sharing the cohort's counts.
+            if len(selected) != len(values) or not selected.issubset(allowed_plugin_subjects(formal_pool())):
                 raise ValueError('invalid transit roster')
             provider = transit_provider(os.environ['CJ_AMAP_WEB_KEY'])
             journal = AuthorizationBudget(HK_JOURNAL_ROOT, authorization_guard=authorization_guard, demo=True)

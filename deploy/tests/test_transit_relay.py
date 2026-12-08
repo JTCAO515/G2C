@@ -264,10 +264,10 @@ def test_transit_accepts_the_authorized_cohort_with_the_transit_operation(monkey
 @pytest.mark.parametrize('subjects', [[], 'not-a-list', ['outside-the-internal-cohort'], 'cohort+outside',
                                       'cohort+duplicate', [7]])
 def test_transit_refuses_rosters_outside_the_authorized_cohort(monkeypatch, subjects):
-    from deploy.hk import transit_relay
+    from deploy.hk import plugin_roster, transit_relay
     from deploy.hk.demo_login import invitation_subject
 
-    cohort = transit_relay.generate_plugin_subjects()
+    cohort = plugin_roster.generate_plugin_subjects()
     subjects = {'cohort+outside': [*cohort, invitation_subject('CJ_Tester@01')],
                 'cohort+duplicate': [*cohort, cohort[0]]}.get(subjects, subjects) if type(subjects) is str else subjects
 
