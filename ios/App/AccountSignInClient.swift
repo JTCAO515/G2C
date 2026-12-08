@@ -60,17 +60,34 @@ final class AccountSignInClient: NSObject {
 
     // MARK: Steps
 
+    /// Waits before each options attempt: a dropped connection or a busy server (503) is tried twice more, 1 s and
+    /// then 3 s later (C8 review). 404 (formal sign-in off) and a malformed answer are final: no method is shown.
+    static let optionsRetryDelays: [Duration] = [.zero, .seconds(1), .seconds(3)]
+
     private func methods() async -> [LioSignInChannel] {
-        guard let (body, http) = try? await read(AccountSignIn.optionsRequest()),
-              let listed = try? AccountSignIn.verifyOptions(body, status: http.statusCode, contentType: contentType(http)) else {
-            passwordListed = false
-            return []
+        passwordListed = false
+        for delay in Self.optionsRetryDelays {
+            if delay > .zero {
+                do { try await Task.sleep(for: delay) } catch { return [] }
+            }
+            let listed: [AccountSignIn.Method]
+            do {
+                let (body, http) = try await read(AccountSignIn.optionsRequest())
+                listed = try AccountSignIn.verifyOptions(body, status: http.statusCode, contentType: contentType(http))
+            } catch AccountSignIn.Failure.unavailable {
+                continue
+            } catch is URLError {
+                continue
+            } catch {
+                return []
+            }
+            passwordListed = listed.contains(.password)
+            return listed.compactMap { method in
+                if method == .google && Self.googleClientID == nil { return nil }
+                return LioSignInChannel(rawValue: method.rawValue)
+            }
         }
-        passwordListed = listed.contains(.password)
-        return listed.compactMap { method in
-            if method == .google && Self.googleClientID == nil { return nil }
-            return LioSignInChannel(rawValue: method.rawValue)
-        }
+        return []
     }
 
     private func provider(_ channel: LioSignInChannel) async -> LioFormalOutcome {
@@ -167,9 +184,9 @@ final class AccountSignInClient: NSObject {
         case AccountSignIn.Failure.linkRequired(let challenge):
             return .code(LioFormalCodeRequest(challenge: challenge.id, link: true, email: nil))
         case AccountSignIn.Failure.cancelled, is CancellationError: return .cancelled
-        case AccountSignIn.Failure.denied: return .failed(.denied)
+        case AccountSignIn.Failure.denied, AccountSignIn.Failure.invalidInput:
+            return .failed(provider == nil ? .denied : .providerDenied)
         case AccountSignIn.Failure.notOpen: return .failed(.notOpen)
-        case AccountSignIn.Failure.invalidInput: return .failed(.denied)
         case GoogleUnreachable.network: return .failed(.providerUnreachable)
         default: return .failed(.unavailable)
         }

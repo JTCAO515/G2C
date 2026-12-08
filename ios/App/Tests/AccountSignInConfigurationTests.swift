@@ -159,6 +159,29 @@ struct AccountSignInConfigurationTests {
         }
     }
 
+    /// C8 review: options, nonce, challenge and refusals go through StrictJSONReader, so a duplicated key (which
+    /// Foundation would quietly resolve to one of the two values) or trailing garbage fails closed.
+    @Test func answersWithDuplicateKeysOrTrailingBytesAreRefused() throws {
+        let bodies: [(String, Int, (Data) throws -> Void)] = [
+            (#"{"version":"ACCOUNT-signin-options.1","methods":["apple"],"methods":["apple","google","email"]}"#, 200,
+             { _ = try AccountSignIn.verifyOptions($0, status: 200, contentType: self.json) }),
+            (#"{"version":"ACCOUNT-signin-options.1","methods":["apple"]} x"#, 200,
+             { _ = try AccountSignIn.verifyOptions($0, status: 200, contentType: self.json) }),
+            (#"{"version":"ACCOUNT-signin-nonce.1","nonce_id":"\#(id)","nonce":"\#(nonceValue)","nonce":"\#(nonceValue)","expires_at":"x"}"#, 200,
+             { _ = try AccountSignIn.verifyNonce($0, status: 200, contentType: self.json) }),
+            (#"{"version":"ACCOUNT-email-challenge.1","challenge_id":"\#(id)","challenge_id":"\#(id)","expires_at":"x"}"#, 202,
+             { _ = try AccountSignIn.verifyChallenge($0, status: 202, contentType: self.json) }),
+            (#"{"request_id":"\#(UUID().uuidString)","error":{"code":"ACCOUNT_SIGNIN_DENIED","code":"ACCOUNT_SIGNIN_NOT_OPEN"}}"#, 401,
+             { _ = try AccountSignIn.verifyChallenge($0, status: 401, contentType: self.json) }),
+        ]
+        for (body, _, verify) in bodies {
+            #expect(throws: AccountSignIn.Failure.invalidResponse) { try verify(Data(body.utf8)) }
+        }
+        // The same shapes without the duplicate still pass.
+        #expect(try AccountSignIn.verifyOptions(Data(#"{"version":"ACCOUNT-signin-options.1","methods":["apple"]}"#.utf8),
+                                                status: 200, contentType: json) == [.apple])
+    }
+
     @Test func refusalsMapByStatusAndCodeTogether() throws {
         let cases: [(Int, String, AccountSignIn.Failure)] = [
             (400, "INVALID_INPUT", .invalidInput), (401, "ACCOUNT_SIGNIN_DENIED", .denied),

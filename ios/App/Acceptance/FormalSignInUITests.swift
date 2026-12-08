@@ -5,6 +5,8 @@ import XCTest
 /// The Apple system sheet is replaced in the generated copy; real providers are not exercised.
 @MainActor final class FormalSignInUITests: XCTestCase {
     private let endpoint = "__SIGNIN_ENDPOINT__"
+    /// check_formal_signin.py --signin-a: the design A first screen (#2546) with the password group (ACCOUNT-SIGNIN@1.1).
+    private let designA = __SIGNIN_A__
 
     override func setUp() async throws {
         continueAfterFailure = false
@@ -19,6 +21,7 @@ import XCTest
     }
 
     func testEmailSignInThenSignOut() async throws {
+        try XCTSkipIf(designA, "design A signs in with a password; the email code serves register and reset")
         let app = try launchSignedOut()
         app.buttons["lio.signin.email"].tap()
         agreeToDemoNotice(app)
@@ -51,6 +54,55 @@ import XCTest
         try signOut(app, subject: subject)
     }
 
+    /// Design A, real worker: register (email code + new password), sign out, sign in with the password, reset it
+    /// (same account), then the old password is refused with the one answer and the new one signs in.
+    func testPasswordRegisterSignInAndReset() async throws {
+        try XCTSkipUnless(designA, "design A only")
+        let address = "__UI_PASSWORD_EMAIL__"
+        // Register.
+        var app = try launchSignedOut()
+        typeEmail(app, address)
+        app.buttons["lio.signin.a.register"].tap()
+        agreeToDemoNotice(app)
+        XCTAssertTrue(app.staticTexts["lio.signin.a.register.heading"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.textFields["lio.signin.a.register.email"].value as? String, address)
+        try await setPassword(app, flow: "register", password: "lantern-river-42", address: address)
+        let subject = try assertSignedIn(app, method: "password-register")
+        try signOut(app, subject: subject)
+
+        // Sign in with the password.
+        app = try launchSignedOut()
+        try signInWithPassword(app, address, "lantern-river-42")
+        XCTAssertEqual(try assertSignedIn(app, method: "password"), subject)
+        try signOut(app, subject: subject)
+
+        // Reset from "Forgot password?", which carries the email.
+        app = try launchSignedOut()
+        typeEmail(app, address)
+        app.buttons["lio.signin.a.forgot"].tap()
+        agreeToDemoNotice(app)
+        XCTAssertTrue(app.staticTexts["lio.signin.a.reset.heading"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.textFields["lio.signin.a.reset.email"].value as? String, address)
+        try await setPassword(app, flow: "reset", password: "harbour-lights-7", address: address)
+        XCTAssertEqual(try assertSignedIn(app, method: "password-reset"), subject)
+        try signOut(app, subject: subject)
+
+        // The old password now gets the one answer; the new one signs in.
+        app = try launchSignedOut()
+        try signInWithPassword(app, address, "lantern-river-42")
+        let status = app.staticTexts["lio.signin.status"]
+        XCTAssertTrue(status.waitForExistence(timeout: 20))
+        XCTAssertTrue(status.label.contains("Email or password is incorrect."), status.label)
+        keep(app, "password-old-refused")
+        let password = app.secureTextFields["lio.signin.a.password"]
+        password.tap()
+        password.typeText("harbour-lights-7")
+        app.buttons["lio.signin.a.submit"].tap()
+        agreeToDemoNotice(app)
+        XCTAssertEqual(try assertSignedIn(app, method: "password-after-reset"), subject)
+        try signOut(app, subject: subject)
+    }
+
     // MARK: Steps
 
     private func launchSignedOut() throws -> XCUIApplication {
@@ -59,10 +111,16 @@ import XCTest
         app.launchArguments = ["-cj.ui.language.v1", "en", "-lio.ui.appearance.v1", "light"]
         app.launch()
         XCTAssertTrue(app.staticTexts["lio.signin.heading"].waitForExistence(timeout: 20))
-        // The server lists apple, google, email; Google shows only because the copy carries a client ID.
-        for id in ["lio.signin.apple", "lio.signin.google", "lio.signin.email"] {
+        // The server lists apple, google, email, password; Google shows only because the copy carries a client ID.
+        // Design A shows the password group instead of the email-code button.
+        for id in ["lio.signin.apple", "lio.signin.google"] + (designA ? [] : ["lio.signin.email"]) {
             XCTAssertTrue(app.buttons[id].waitForExistence(timeout: 15), id)
             XCTAssertTrue(app.buttons[id].isHittable, id)
+        }
+        if designA {
+            XCTAssertTrue(app.textFields["lio.signin.a.email"].waitForExistence(timeout: 15), "password listed")
+            XCTAssertTrue(app.secureTextFields["lio.signin.a.password"].exists)
+            XCTAssertFalse(app.buttons["lio.signin.email"].exists)
         }
         try expectLabel(app, "fixture.signin.state", "not-signed-in")
         app.buttons["fixture.signin.inspect"].tap()
@@ -90,7 +148,9 @@ import XCTest
 
     private func signOut(_ app: XCUIApplication, subject: String) throws {
         // The account menu (LioHome's `menu` content: settings, Delete account, Sign out) lives on the Me tab.
-        let me = app.buttons["person.crop.circle"]
+        // iOS 27 tab bars fill the symbol (the image reads person.crop.circle.fill) and the button carries only its
+        // title, so find the tab by the English title the launch arguments pin.
+        let me = app.tabBars.buttons["Me"]
         XCTAssertTrue(me.waitForExistence(timeout: 10))
         me.tap()
         let out = app.buttons["Sign out"]
@@ -115,6 +175,44 @@ import XCTest
         try expectLabel(app, "fixture.signin.state", "not-signed-in")
         keep(app, "signed-out-\(subject)")
         app.terminate()
+    }
+
+    // MARK: Design A
+
+    private func typeEmail(_ app: XCUIApplication, _ address: String) {
+        let email = app.textFields["lio.signin.a.email"]
+        email.tap()
+        email.typeText(address)
+    }
+
+    private func signInWithPassword(_ app: XCUIApplication, _ address: String, _ password: String) throws {
+        typeEmail(app, address)
+        let field = app.secureTextFields["lio.signin.a.password"]
+        field.tap()
+        field.typeText(password)
+        app.buttons["lio.signin.a.submit"].tap()
+        agreeToDemoNotice(app)
+    }
+
+    /// The register or reset page: the new password is typed shown (the simulator's Strong Password suggestion would
+    /// take over a hidden new-password field), then the real code from the capturing mailer.
+    private func setPassword(_ app: XCUIApplication, flow: String, password: String, address: String) async throws {
+        app.buttons["lio.signin.a.new-password.reveal"].tap()
+        let field = app.textFields["lio.signin.a.new-password"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText(password)
+        let send = app.buttons["lio.signin.a.\(flow).send"]
+        XCTAssertTrue(send.isEnabled, "all three rules met")
+        keep(app, "\(flow)-ready")
+        send.tap()
+        XCTAssertTrue(app.staticTexts["lio.signin.a.code.heading"].waitForExistence(timeout: 20))
+        let digits = try await emailCode(address)
+        let code = app.textFields["lio.formal.code"]
+        code.tap()
+        code.typeText(digits)
+        keep(app, "\(flow)-code")
+        app.buttons["lio.formal.code.submit"].tap()
     }
 
     // MARK: Helpers
