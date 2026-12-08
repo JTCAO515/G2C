@@ -15,6 +15,7 @@ import pytest
 from cj_usage.authorization_budget import DEMO_DEADLINE
 from cj_memory.typed_local import TypedConfiguration
 from cj_memory.typed_runtime import TypedRuntimeConfiguration
+from cj_api import lio_memory_gate
 from deploy.hk import configuration
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,7 +35,7 @@ def b64(raw):
     return base64.b64encode(raw).decode()
 
 
-def files(*, gz=True, spaced=False, demo=DEMO, profile_of=lambda s: PROFILE):
+def files(*, gz=True, spaced=False, demo=DEMO, profile_of=lambda s: PROFILE, gate='full'):
     everyone = PAIR + demo
     collection = dict(version='local-memory-typed.1', collection=dict(
         version='local-memory-policy.1', expires_at=DEMO_DEADLINE.isoformat(),
@@ -44,8 +45,10 @@ def files(*, gz=True, spaced=False, demo=DEMO, profile_of=lambda s: PROFILE):
     suffix = '_GZIP_B64' if gz else '_B64'
     dump = (lambda v: json.dumps(v)) if spaced else (lambda v: json.dumps(v, separators=(',', ':')))
     common = '\n'.join(['CJ_ENV=local', 'CJ_BETA_SUBJECTS_JSON=' + dump(everyone), 'CJ_BETA_DEMO_SUBJECTS_JSON=' + dump(demo),
-                        'CJ_BETA_ASSEMBLY_SUBJECTS_JSON=' + dump(PAIR), 'CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON=' + dump(demo[:1]),
-                        'CJ_BETA_DB_TARGET=hk-local', '']).encode()
+                        'CJ_BETA_ASSEMBLY_SUBJECTS_JSON=' + dump(PAIR), 'CJ_LIO_MEMORY_EXTRACT_GATE=1']
+                       + ([] if gate is None else ['CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON=' + dump(gate)] if type(gate) is list
+                          else ['CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON=' + dump(demo)])
+                       + ['CJ_BETA_DB_TARGET=hk-local', '']).encode()
     api = '\n'.join(['CJ_SUPABASE_RUNTIME_URI=postgresql://x', 'CJ_BETA_TYPED_MEMORY_POLICY' + suffix + '=' + enc(collection),
                      'CJ_BETA_TYPED_MESSAGE_SUBJECTS_JSON=' + dump(everyone), 'CJ_FORMAL_SIGNIN_METHODS=email', '']).encode()
     worker = '\n'.join(['CJ_SUPABASE_RUNTIME_URI=postgresql://y', 'CJ_BETA_MEMORY_RUN_POLICY' + suffix + '=' + enc(run),
@@ -78,9 +81,12 @@ def test_add_puts_the_subjects_in_every_roster_the_loaders_read(gz, spaced, monk
     # worker.env: the run policy parses; its selections equal its profiles and cover the planning subjects.
     run = TypedRuntimeConfiguration.from_bytes(configuration.memory_run_policy_bytes())
     assert frozenset(run.selections) == frozenset(run.collection.collection.profiles) >= frozenset(DEMO + NEW)
-    # Not touched: the assembly pair and its worker lists, the optional gate list, everything else.
+    # common.env: the full memory-gate list (P3-8) now names the new subjects too, as the gate module reads it.
+    from cj_api.local_app import ISSUER, scope_for
+    assert json.loads(common[lio_memory_gate.SUBJECTS]) == DEMO + NEW
+    assert all(lio_memory_gate.gate_for(scope_for(ISSUER, s)) for s in DEMO + NEW)
+    # Not touched: the assembly pair and its worker lists, everything else.
     assert common['CJ_BETA_ASSEMBLY_SUBJECTS_JSON'] == env_of(before['common'])['CJ_BETA_ASSEMBLY_SUBJECTS_JSON']
-    assert common['CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON'] == env_of(before['common'])['CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON']
     assert worker['CJ_BETA_ASSEMBLY_RUN_CREDENTIAL_SUBJECTS_JSON'] == env_of(before['worker'])['CJ_BETA_ASSEMBLY_RUN_CREDENTIAL_SUBJECTS_JSON']
     for f in before:
         b, a = before[f].split(b'\n'), after[f].split(b'\n')
@@ -103,7 +109,7 @@ def test_restore_lines_give_back_the_files_byte_for_byte():
     after = HOST['add'](before, NEW)
     saved = HOST['changed_lines'](before, after)
     assert set(saved) == {'common', 'api', 'worker'}
-    assert set(saved['common']) == {'CJ_BETA_SUBJECTS_JSON', 'CJ_BETA_DEMO_SUBJECTS_JSON'}
+    assert set(saved['common']) == {'CJ_BETA_SUBJECTS_JSON', 'CJ_BETA_DEMO_SUBJECTS_JSON', lio_memory_gate.SUBJECTS}
     assert set(saved['api']) == {'CJ_BETA_TYPED_MEMORY_POLICY_GZIP_B64', 'CJ_BETA_TYPED_MESSAGE_SUBJECTS_JSON'}
     assert set(saved['worker']) == {'CJ_BETA_MEMORY_RUN_POLICY_GZIP_B64'}
     assert HOST['restored'](after, json.loads(json.dumps(saved))) == before  # saved.json round trip
@@ -256,7 +262,8 @@ def test_wrapper_sends_the_program_on_stdin(monkeypatch):
 
 def test_rosters_follow_the_configuration_names():
     keys = HOST['KEYS']
-    assert keys['common'] == ('CJ_BETA_SUBJECTS_JSON', configuration.DEMO_SUBJECTS)
+    assert keys['common'] == ('CJ_BETA_SUBJECTS_JSON', configuration.DEMO_SUBJECTS, lio_memory_gate.SUBJECTS)
+    assert lio_memory_gate.SUBJECTS in configuration.COMMON_ENV_NAMES  # common.env carries it in Hong Kong
     assert set(keys['api']) == {configuration.TYPED_POLICY, configuration.TYPED_POLICY_GZIP, configuration.TYPED_MESSAGE_SUBJECTS}
     assert set(keys['worker']) == {configuration.MEMORY_RUN_POLICY, configuration.MEMORY_RUN_POLICY_GZIP}
     assert HOST['MAX_DEMO'] == configuration.MAX_DEMO_SUBJECTS
@@ -277,3 +284,26 @@ def test_a_failed_inspect_counts_as_running_and_show_lists_leftover_candidates()
     assert "return r.stdout.strip()!=b'false'" in main
     assert "LEFTOVER=('.common.env.roster*','.api.env.roster*','.worker.env.roster*')" in main
     assert "leftover=sorted(p.name for g in LEFTOVER for p in R.glob(g))" in main
+
+
+def test_an_absent_memory_gate_list_stays_absent():
+    before = files(gate=None)
+    after = HOST['add'](before, NEW)
+    assert b'CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON' not in after['common']
+    assert HOST['restored'](after, HOST['changed_lines'](before, after)) == before
+    assert 'memory_gate' not in HOST['sizes'](before)
+
+
+def test_a_memory_gate_subset_is_refused_and_restore_gives_the_full_list_back():
+    for gate in (DEMO[:1], [], DEMO + [DEMO[0]]):
+        with pytest.raises(AssertionError, match='must list every demo subject'):
+            HOST['add'](files(gate=gate), NEW)
+    with pytest.raises(AssertionError, match='already in a memory roster'):
+        HOST['add'](files(gate=DEMO + [NEW[0]]), NEW)
+    before = files()
+    after = HOST['add'](before, NEW)
+    saved = HOST['changed_lines'](before, after)
+    assert set(saved['common']) == {'CJ_BETA_SUBJECTS_JSON', 'CJ_BETA_DEMO_SUBJECTS_JSON', lio_memory_gate.SUBJECTS}
+    assert HOST['restored'](after, saved) == before
+    assert HOST['sizes'](before)['memory_gate'] == 3 and HOST['sizes'](before)['memory_gate_full'] is True
+    assert HOST['sizes'](after)['memory_gate'] == 5 and HOST['sizes'](files(gate=DEMO[:1]))['memory_gate_full'] is False
