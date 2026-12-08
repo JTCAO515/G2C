@@ -153,6 +153,15 @@ def _signin_worker_nologin(db,*,apply,control=None,lineage=None):
     _gated_role_nologin(db,'cj_signin_worker',apply=apply,control=control,lineage=lineage)
 
 
+def _login_gated_roles_nologin(db,target,*,applying,control,lineage):
+    """Every gated role whose migration is at or below `target`: forced NOLOGIN by the migration that creates it
+    (when `applying` it), otherwise NOLOGIN or LOGIN with its marker. Driven by LOGIN_GATED_ROLES only, so a new
+    gated role (L3's 0066 cj_signin_admin) needs one registry entry here (#2549 review P2-2)."""
+    for role,created in sorted(LOGIN_GATED_ROLES.items()):
+        if target>=created:
+            _gated_role_nologin(db,role,apply=applying and target==created,control=control,lineage=lineage)
+
+
 def require_login_gated_roles(db,control,lineage):
     """Release-program check: every gated role that exists is NOLOGIN, or LOGIN with its marker for this lineage."""
     for role in sorted(LOGIN_GATED_ROLES):
@@ -335,7 +344,7 @@ def upgrade(control,backups,*,target=49,schema_root=None):
             _migration_session(db)
             migrate.up(db,migrate.load(),target)
             if target>=59:_ops_console_nologin(db,apply=target==59)
-            if target>=SIGNIN_SCHEMA:_signin_worker_nologin(db,apply=target==SIGNIN_SCHEMA,control=control,lineage=release['lineage'])
+            _login_gated_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])
             if target==EXTENSION_SCHEMA:
                 created,existing=demo_period_extension.provision(db)
                 print(f'Demo extension period: {created} ledgers created, {existing} already present')
@@ -449,13 +458,13 @@ def _resume_origin_schema(control,backups,*,target,schema_root):
             _migration_session(db)
             migrate.up(db,migrate.load(),target)
             if target>=59:_ops_console_nologin(db,apply=target==59)
-            if target>=SIGNIN_SCHEMA:_signin_worker_nologin(db,apply=target==SIGNIN_SCHEMA,control=control,lineage=release['lineage'])
+            _login_gated_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])
             if target==EXTENSION_SCHEMA:demo_period_extension.provision(db)
         elif applied!=expected:
             raise ValueError('original wire-origin schema unavailable')
         else:
             if target>=59:_ops_console_nologin(db,apply=False)
-            if target>=SIGNIN_SCHEMA:_signin_worker_nologin(db,apply=False,control=control,lineage=release['lineage'])
+            _login_gated_roles_nologin(db,target,applying=False,control=control,lineage=release['lineage'])
             if target==EXTENSION_SCHEMA:demo_period_extension.verify_applied(db)
         if not original_release:
             manifest=_resume_publication(db,control,destination,intent,release,instance)
