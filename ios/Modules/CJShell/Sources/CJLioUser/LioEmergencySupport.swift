@@ -106,11 +106,16 @@ private struct LioEmergencySupportFallback: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .overlay(alignment: .topTrailing) {
-                if enabled {
-                    LioEmergencySupportButton(language: language) { showSupport = true }
-                        .padding(16)
+            .overlayPreferenceValue(LioSplashChromeKey.self, alignment: .topTrailing) { chrome in
+                // Not there while the sign-in splash plays (SPEC §9); then it fades in with the page.
+                ZStack {
+                    if enabled && !chrome.hidden {
+                        LioEmergencySupportButton(language: language) { showSupport = true }
+                            .padding(16)
+                            .transition(.opacity)
+                    }
                 }
+                .animation(.easeOut(duration: chrome.reveal), value: chrome.hidden)
             }
             .sheet(isPresented: $showSupport) {
                 LioEmergencySupportSheet(language: language, draftStorage: draftStorage)

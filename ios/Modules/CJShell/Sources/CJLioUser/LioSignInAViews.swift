@@ -254,7 +254,9 @@ struct LioSignInAAvatar: View {
     @State private var pressStart: Date?
     @State private var longFired = false
 
-    private var paused: Bool { LioSignInAMotionState(reduceMotion: reduceMotion, phase: phase).paused }
+    @Environment(\.signInEntranceProgress) private var entrance
+    /// Still while the splash hands over (SPEC §9): the float and the blinks start once the transition ends.
+    private var paused: Bool { LioSignInAMotionState(reduceMotion: reduceMotion, phase: phase).paused || entrance < 1 }
     private var scale: CGFloat { size / LioSignInAMetrics.avatar }
 
     var body: some View {
@@ -285,8 +287,8 @@ struct LioSignInAAvatar: View {
         .accessibilityHidden(true)
         .onAppear { clock.run(!paused) }
         .onChange(of: paused) { _, now in clock.run(!now) }
-        .task(id: phase == .active) {
-            guard phase == .active else { model.stop(); return }
+        .task(id: phase == .active && entrance >= 1) {
+            guard phase == .active, entrance >= 1 else { model.stop(); return }
             await model.blinkLoop()
         }
         .onDisappear { model.stop() }
@@ -860,6 +862,8 @@ struct LioSignInAMessage: View {
 
 /// Wordmark and BETA tag.
 struct LioSignInAWordmark: View {
+    /// 24 on the sign-in page, 30 on the splash (SPEC §2, §9).
+    var nameSize: CGFloat = 24
     @ScaledMetric(relativeTo: .caption2) private var badgeX: CGFloat = 6
     @ScaledMetric(relativeTo: .caption2) private var badgeY: CGFloat = 3
 
@@ -878,7 +882,7 @@ struct LioSignInAWordmark: View {
     }
 
     private var name: some View {
-        Text("Go2China").lioSignInAFont(24, .bold, relativeTo: .title2).foregroundStyle(Color.white)
+        Text("Go2China").lioSignInAFont(nameSize, .bold, relativeTo: .title2).foregroundStyle(Color.white)
             .fixedSize()
     }
 
