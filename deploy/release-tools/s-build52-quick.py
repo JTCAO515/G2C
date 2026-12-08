@@ -15,7 +15,6 @@ CODE = Path(__file__).resolve().parent
 STATE = Path(os.environ.get('G2C_RELEASE_STATE', '~/.local/share/g2c/b-server-smoke-20261118')).expanduser().resolve()
 ORIGINAL = CODE / 'build52-quick-translation.py'
 OPERATOR = CODE / 'hk-operator.py'
-LOGIN_ANCHOR = 'configured_plugin_subjects'
 PROGRAM = """
 import json,subprocess,sys
 source,image,action=sys.argv[1:]
@@ -42,12 +41,8 @@ def main():
     ops=runpy.run_path(str(OPERATOR))
     verified=runpy.run_path(str(ORIGINAL))
     legacy_login=verified['login']
-    code=legacy_login.__globals__['LOGIN']
-    assert code.count(LOGIN_ANCHOR)==2
-    old_grant="invite_code=packet['code']))"
-    assert code.count(old_grant)==1
-    legacy_login.__globals__['LOGIN']=code.replace(LOGIN_ANCHOR,'configured_translation_subjects').replace(
-        old_grant,"invite_code=packet['code'], consent=True))")
+    legacy_login.__globals__['LOGIN']=runpy.run_path(str(CODE / 'translation_login.py'))['login_code'](
+        legacy_login.__globals__['LOGIN'])
     raw=private(Path(envelope_path))
     envelope=json.loads(raw)
     source,image=(envelope[name] for name in ('source','image'))

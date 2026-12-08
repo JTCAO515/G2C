@@ -165,20 +165,7 @@ def program_feature(feature):
     return re.sub(r'[2-5]$','',feature)
 
 
-def login_code(old):
-    """The quick-translation LOGIN with the translation roster check (s55 signs in through the translation roster)
-    and consent. #2611 review P1-1: after `s-signin-pool-roster.py plugins` the translation roster also holds pool
-    subjects, which configured_translation_subjects refuses unless it is given the pool. An image without #2565 has
-    neither formal_pool nor the pool parameter (both came with 88b01d6b), so there the call keeps its one argument."""
-    anchor="invite_code=packet['code']))"
-    load='configured_translation_subjects(os.environ[TRANSLATION_INTERNAL_SUBJECTS])'
-    imported='from deploy.hk.plugin_roster import configured_translation_subjects\n'
-    assert old.count('configured_plugin_subjects')==2 and old.count(anchor)==1
-    new=old.replace('configured_plugin_subjects','configured_translation_subjects').replace(
-        anchor,"invite_code=packet['code'], consent=True))")
-    assert new.count(load)==1 and new.count(imported)==1
-    return new.replace(load,load[:-1]+',*(() if formal_pool is None else (formal_pool(),)))').replace(imported,
-        imported+'try:\n from deploy.hk.plugin_roster import formal_pool\nexcept ImportError:\n formal_pool=None\n')
+login_code = runpy.run_path(str(CODE / 'translation_login.py'))['login_code']
 
 
 def main():

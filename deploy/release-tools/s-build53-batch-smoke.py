@@ -79,11 +79,7 @@ def main():
                  translation_subjects=101,taxi_subjects=99,taxi_key_configured=True,counter_mount_verified=True)
     auth = runpy.run_path(str(quick['ORIGINAL']))
     login = auth['login']
-    code = login.__globals__['LOGIN']
-    old_grant = "invite_code=packet['code']))"
-    assert code.count('configured_plugin_subjects')==2 and code.count(old_grant)==1
-    login.__globals__['LOGIN'] = code.replace('configured_plugin_subjects','configured_translation_subjects').replace(
-        old_grant,"invite_code=packet['code'], consent=True))")
+    login.__globals__['LOGIN'] = runpy.run_path(str(CODE / 'translation_login.py'))['login_code'](login.__globals__['LOGIN'])
     span = dict(starts_at=now.isoformat(),ends_at=end.isoformat())
     ops['save'](STATE/(run+'-quick-intent.json'),compact(dict(span,source=source,image=image,run=run)))
     g2c = login(auth['SAMPLES']/'group-g2c.invite',dict(span,source=source,image=image),ops,expected_member=True)
