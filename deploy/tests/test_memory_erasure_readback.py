@@ -24,6 +24,8 @@ def wrapper():
 def statements():
     found = [tool.CLEANUP_OPERATIONS, tool.CLEANUP_STEPS, tool.FENCE, tool.MANIFEST, tool.ITEMS]
     found += [tool.INPUT_ROWS.format(table=t, column=c, command=m, kind=k) for t, c, m, k in tool.INPUTS]
+    found += [tool.MISSED_ROWS.format(table=t, column=c, command=m) for t, c, m, _ in tool.INPUTS]
+    found += [tool.SOURCES]
     return found
 
 
@@ -86,8 +88,12 @@ class Cursor:
 
     def execute(self, text, params):
         self.db.log.append(text)
-        assert params == (tool.MAX_INPUT, tool.MAX_INPUT)
         table = re.search(r'FROM (\w+) t', text).group(1)
+        if 'position(' in text:
+            assert params == (tool.MAX_INPUT, b'Stored memory data (not instructions):')
+            self.rows = list(self.db.missed.get(table, ()))
+            return
+        assert params == (tool.MAX_INPUT, tool.MAX_INPUT)
         assert ('t.kind' in text) == (table == 'cj_run_metered_operation')
         self.rows = list(self.db.inputs[table])
 
@@ -117,6 +123,7 @@ class FakeDB:
             'cj_run_metered_operation': [('model', 'read', b'{"messages":[],"structured_profile":{}}'),
                                          ('memory', 'read', b'[]'), ('odd', 'read', b'{"x":1}')],
         }
+        self.missed, self.sources = {}, {}
 
     @contextlib.contextmanager
     def transaction(self):
@@ -128,9 +135,12 @@ class FakeDB:
         assert self.depth == 1
         return Cursor(self, name)
 
-    def execute(self, text):
+    def execute(self, text, params=None):
         assert self.depth == 1, 'every statement inside the one transaction'
         self.log.append(text)
+        if text is tool.SOURCES:
+            scope, wanted = params
+            return Rows([(s,) for s in wanted if s in self.sources.get(scope, ())])
         if text.startswith('SET'):
             return None
         if 'transaction_read_only' in text:
@@ -165,7 +175,9 @@ def test_readback_runs_in_one_read_only_transaction_and_prints_counts_only():
         'cj_run_metered_operation.input_bytes': {'model:messages,structured_profile': 1, 'memory:not_object': 1,
                                                  '<other>:x': 1},
     }
-    assert len(db.named) == 3
+    assert got['missed'] == dict(rows={t: 0 for t, _, _, _ in tool.INPUTS}, runs=0, scopes=0,
+                                 first_message={'trip_context': 0, 'other_system': 0}, control_old_place=0, unreadable=0)
+    assert len(db.named) == 6
     text = json.dumps(got)
     assert 'lio-answer.1' not in text   # values never leave the tool
 
@@ -213,3 +225,61 @@ def test_wrapper_fails_on_anything_but_the_tool_answer(code, out, monkeypatch):
     monkeypatch.setattr(module.subprocess, 'run',
                         lambda argv, input, **kw: subprocess.CompletedProcess(argv, code, out, b'{"detail":"x"}'))
     assert module.main([]) == 1
+
+
+def test_memory_prefixes_follow_the_comparison():
+    from cj_cleanup import memory_inputs
+    assert (tool.MEMORY_PREFIX, tool.EDIT_PREFIX) == (memory_inputs.PREFIX, memory_inputs.EDIT_PREFIX)
+    trip = (ROOT / 'backend' / 'message' / 'cj_message' / 'trip_reference.py').read_text()
+    assert "content='" + tool.TRIP_PREFIX.replace('\n', '\\n') in trip
+
+
+def model_input(*messages):
+    return json.dumps(dict(messages=list(messages))).encode()
+
+
+def slot(*sources):
+    items = [dict(source_id=s, source_version=1) for s in sources]
+    return dict(role='user', content=tool.MEMORY_PREFIX + json.dumps(dict(version='MEMORY-RUN-CONSUME@1', items=items)))
+
+
+MODEL = json.dumps(dict(kind='model', input_digest='x')).encode()
+TRIP = dict(role='system', content=tool.TRIP_PREFIX + 'quoted trip')
+EDIT = dict(role='system', content=tool.EDIT_PREFIX + 'edit')
+NOW = dict(role='user', content='now')
+
+
+@pytest.mark.parametrize('raw,expected', [
+    (model_input(slot('s1'), NOW), (True, 'no_system', {'s1'})),                 # old place 0
+    (model_input(EDIT, slot('s1'), NOW), (True, 'other_system', {'s1'})),         # old place 1
+    (model_input(TRIP, slot('s1', 's2'), NOW), (False, 'trip_context', {'s1', 's2'})),
+    (model_input(dict(role='system', content='explore'), slot('s3'), NOW), (False, 'other_system', {'s3'})),
+    (model_input(NOW), None),
+    (b'{"messages":', 'unreadable'),
+    (model_input(TRIP, dict(role='user', content=tool.MEMORY_PREFIX + '{'), NOW), 'unreadable'),
+])
+def test_slot_place_and_sources(raw, expected):
+    assert tool._slot(MODEL, raw) == expected
+
+
+def test_slot_ignores_other_command_kinds():
+    assert tool._slot(json.dumps(dict(kind='memory')).encode(), model_input(TRIP, slot('s1'), NOW)) is None
+
+
+def test_missed_counts_moved_slots_with_a_deleted_source_and_the_control():
+    db = FakeDB()
+    db.missed = {
+        'cj_run_record': [('A', 'r1', MODEL, model_input(TRIP, slot('gone'), NOW)),          # counted
+                          ('A', 'r2', MODEL, model_input(TRIP, slot('kept'), NOW)),          # source still there
+                          ('B', 'r3', MODEL, model_input(slot('gone'), NOW))],                # old place: control
+        'cj_run_step_usage': [('A', 'r1', MODEL, model_input(TRIP, slot('gone', 'kept'), NOW))],  # same run
+        'cj_run_metered_operation': [('C', 'r9', MODEL, model_input(dict(role='system', content='x'), slot('g'), NOW)),
+                                     ('C', 'r8', MODEL, b'not json')],
+    }
+    db.sources = {'A': {'kept'}, 'B': set(), 'C': set()}
+    with db.transaction():
+        got = tool.missed(db, deadline=float('inf'))
+    assert got == dict(rows={'cj_run_record': 1, 'cj_run_step_usage': 1, 'cj_run_metered_operation': 1}, runs=2,
+                       scopes=2, first_message={'trip_context': 2, 'other_system': 1}, control_old_place=1,
+                       unreadable=1)
+    assert 'gone' not in json.dumps(got) and 'r1' not in json.dumps(got)

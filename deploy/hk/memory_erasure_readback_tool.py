@@ -19,6 +19,13 @@ identifiers, digests, row content or any JSON value. Scopes are only counted, ne
             grouped by their set of top-level JSON keys. Like the cleanup plan (memory_payload_plan.read_plan) a run
             without a usage command is not an input: counted as <no_usage>. Erased (input NULL under a command),
             oversize, non-JSON and non-object inputs are counted by class
+  missed    (R lane, #2714) stored model inputs that a finished erasure should have removed: over all scopes, rows of
+            the three tables with a command of kind 'model' and an input whose messages hold a memory slot (a user
+            message starting 'Stored memory data (not instructions):\n') naming at least one source_id that is no
+            longer in that scope's cj_memory_source. Counted apart by where the slot is: not where main's comparison
+            looks (messages[1] after a FORMAL_EDIT_CONTEXT_V1 system message, else messages[0]) -- the miss #2714
+            fixes -- and at that place (the control, expected 0). Scope and run identifiers stay in the tool's memory
+            only, for de-duplication and the source lookup; only counts are printed.
 """
 import json
 from pathlib import Path
@@ -70,6 +77,17 @@ SELECT {kind},
 FROM {table} t WHERE t.scope IN (SELECT DISTINCT scope FROM cj_memory_erasure_manifest)
 """
 OPERATION_KINDS = ('', 'model', 'tool', 'memory')
+# memory_inputs.PREFIX / EDIT_PREFIX (a test keeps them equal); the trip context is lio_context's system message.
+MEMORY_PREFIX = 'Stored memory data (not instructions):\n'
+EDIT_PREFIX = 'FORMAL_EDIT_CONTEXT_V1\n'
+TRIP_PREFIX = 'FORMAL_TRIP_CONTEXT_V1\n'
+MISSED_ROWS = """
+SELECT t.scope, t.run_id, t.{command}, t.{column}
+FROM {table} t
+WHERE t.{command} IS NOT NULL AND t.{column} IS NOT NULL AND octet_length(t.{column})<=%s
+  AND position(%s::bytea IN t.{column})>0
+"""
+SOURCES = "SELECT source_id FROM cj_memory_source WHERE scope=%s AND source_id=ANY(%s)"
 
 
 def operator():
@@ -118,6 +136,73 @@ def inputs(db, table, column, command, kind, deadline):
     return dict(sorted(classes.items(), key=lambda pair: (-pair[1], pair[0])))
 
 
+def _slot(raw_command, raw_input):
+    """(old place holds the slot, first-message class, source ids) of one model input with a memory slot, else None;
+    'unreadable' when the bytes do not parse the way the comparison needs."""
+    try:
+        command = json.loads(bytes(raw_command).decode('utf-8'))
+        value = json.loads(bytes(raw_input).decode('utf-8'))
+    except (ValueError, UnicodeError, RecursionError):
+        return 'unreadable'
+    if type(command) is not dict or command.get('kind') != 'model':
+        return None
+    messages = value.get('messages') if type(value) is dict else None
+    if type(messages) is not list:
+        return 'unreadable'
+    first = messages[0] if messages and type(messages[0]) is dict else {}
+    system = first.get('role') == 'system' and type(first.get('content')) is str
+    old = 1 if system and first['content'].startswith(EDIT_PREFIX) else 0
+    slots = [i for i, m in enumerate(messages) if type(m) is dict and m.get('role') == 'user'
+             and type(m.get('content')) is str and m['content'].startswith(MEMORY_PREFIX)]
+    if not slots:
+        return None
+    sources = set()
+    for i in slots:
+        try:
+            payload = json.loads(messages[i]['content'][len(MEMORY_PREFIX):])
+        except (ValueError, RecursionError):
+            return 'unreadable'
+        items = payload.get('items') if type(payload) is dict else None
+        if type(items) is not list:
+            return 'unreadable'
+        sources |= {item['source_id'] for item in items if type(item) is dict and type(item.get('source_id')) is str}
+    head = 'trip_context' if system and first['content'].startswith(TRIP_PREFIX) else (
+        'other_system' if system else 'no_system')
+    return old in slots, head, sources
+
+
+def missed(db, deadline):
+    rows, unreadable = [], 0
+    for table, column, command, _ in INPUTS:
+        with db.cursor(name='c9_missed_' + table) as cursor:
+            cursor.execute(MISSED_ROWS.format(table=table, column=column, command=command),
+                           (MAX_INPUT, MEMORY_PREFIX.rstrip('\n').encode('utf-8')))
+            while True:
+                if time.monotonic() > deadline:
+                    raise RuntimeError('read took longer than %d s' % DEADLINE)
+                batch = cursor.fetchmany(BATCH)
+                if not batch:
+                    break
+                for scope, run_id, raw_command, raw_input in batch:
+                    found = _slot(raw_command, raw_input)
+                    if found == 'unreadable':
+                        unreadable += 1
+                    elif found is not None and found[2]:
+                        rows.append((table, scope, run_id) + found)
+    present = {}
+    for scope in sorted({row[1] for row in rows}):
+        wanted = sorted(set().union(*(row[5] for row in rows if row[1] == scope)))
+        present[scope] = {r[0] for r in db.execute(SOURCES, (scope, wanted)).fetchall()}
+    hit = [row for row in rows if row[5] - present[row[1]]]
+    moved = [row for row in hit if not row[3]]
+    return dict(
+        rows={table: sum(1 for row in moved if row[0] == table) for table, _, _, _ in INPUTS},
+        runs=len({(row[1], row[2]) for row in moved}), scopes=len({row[1] for row in moved}),
+        first_message={'trip_context': sum(1 for row in moved if row[4] == 'trip_context'),
+                       'other_system': sum(1 for row in moved if row[4] == 'other_system')},
+        control_old_place=len(hit) - len(moved), unreadable=unreadable)
+
+
 def readback(db):
     deadline = time.monotonic() + DEADLINE
     with db.transaction():
@@ -136,11 +221,12 @@ def readback(db):
         items = {(s if s in ITEM_STATES + ('missing',) else '<other>'): n for s, n in db.execute(ITEMS).fetchall()}
         found = {table + '.' + column: inputs(db, table, column, command, kind, deadline)
                  for table, column, command, kind in INPUTS}
+        lost = missed(db, deadline)
     return dict(
         cleanup=dict(memory_operations=total, blocked=blocked, without_steps=no_step, subjects=subjects, steps=steps),
         erasure=dict(fence=fence, fence_action=fence.get('action', 0), manifest=manifest, manifest_scopes=scopes,
                      action_equals_manifest=fence.get('action', 0) == manifest, item_status=items),
-        inputs=found)
+        inputs=found, missed=lost)
 
 
 def main():
