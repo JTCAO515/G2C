@@ -105,4 +105,45 @@ class OriginalMemoryInputChecks(unittest.TestCase):
             with self.subTest(odd=odd),self.assertRaises(Denied):
                 consumes_sources(self.raw([odd,dict(role='user',content='current instruction')]),'current instruction',refs)
 
+    def test_trip_reference_before_the_slot_is_matched_2709(self):
+        # Regression (#2709): with a formal Trip reference the system message comes first and the slot second. main
+        # returned False here, so that RUN's copied input was not erased (too little deleted).
+        refs=[dict(source_id='original-source',source_version=1)]
+        trip=dict(role='system',content='FORMAL_TRIP_CONTEXT_V1\nNo formal Trip is selected.\n{}')
+        current=dict(role='user',content='current instruction')
+        for messages in ([trip,self.memory(),current],
+                         [trip,dict(role='system',content=EDIT_PREFIX+'quoted source'),self.memory(),current]):
+            with self.subTest(messages=len(messages)):
+                self.assertTrue(consumes_sources(self.raw(messages),'current instruction',refs))
+        self.assertFalse(consumes_sources(self.raw([trip,self.memory('explicit-new-source'),current]),'current instruction',refs))
+
+    def test_a_server_slot_that_cannot_be_read_is_denied_2709(self):
+        refs=[dict(source_id='original-source',source_version=1)]
+        item=json.loads(self.memory()['content'][len(PREFIX):])['items'][0]
+        current=dict(role='user',content='current instruction')
+        for content in (PREFIX+'not json',PREFIX+json.dumps(dict(version='MEMORY-RUN-CONSUME@9',items=[item])),
+                        PREFIX+json.dumps(dict(version='MEMORY-RUN-CONSUME@1',items=[item],extra=1)),
+                        PREFIX+json.dumps(dict(version='MEMORY-RUN-CONSUME@1',items=[dict(item,source_version='1')])),
+                        PREFIX+json.dumps(dict(version='MEMORY-RUN-CONSUME@1',items='x'))):
+            with self.subTest(content=content[len(PREFIX):][:40]),self.assertRaises(Denied):
+                # Not a traveler original of this scope, so it is the server's own slot and must parse.
+                consumes_sources(self.raw([dict(role='user',content=content),current]),'current instruction',refs,
+                                 traveler_texts=('current instruction',))
+
+    def test_each_input_is_bound_to_its_run_by_the_usage_command_2709(self):
+        # The plan reads every copied input through UsageBinding (memory_payload_plan.read_plan) before matching: the
+        # command's input digest must equal the stored bytes and its run must be the row's run. So an input cannot be
+        # moved to another RUN, which is why the slot no longer has to sit next to the current instruction.
+        import hashlib
+        from cj_run.usage_binding import UsageBinding
+        raw=self.raw([self.memory(),dict(role='user',content='current instruction')])
+        command=json.dumps(dict(attempt_id='a',operation_id='o',run_id='run-1',kind='model',
+                                input_digest=hashlib.sha256(raw).hexdigest(),reserve=1,output_limit=1)).encode()
+        binding=UsageBinding(command,raw);binding.check_run('run-1')
+        with self.assertRaises(ValueError):binding.check_run('run-2')
+        with self.assertRaises(ValueError):UsageBinding(command,raw+b' ')
+        from pathlib import Path
+        plan=(Path(__file__).resolve().parents[1]/'cj_cleanup'/'memory_payload_plan.py').read_text()
+        self.assertIn('original=UsageBinding(command_raw,payload);original.check_run(rid)',plan)
+
 if __name__=='__main__':unittest.main()
