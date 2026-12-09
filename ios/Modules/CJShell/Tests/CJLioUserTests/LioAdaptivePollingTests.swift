@@ -226,20 +226,21 @@ struct LioAdaptivePollingTests {
     @Test(.timeLimit(.minutes(1)))
     func anUnchangedAnswerIsReadEveryStallIntervalOnceItHasNotMovedForTheSlowAfterTime() async throws {
         let log = ReadLog { _ in ("Hel", "answering") }
-        let tuning = stallTuning(slowAfter: .milliseconds(40), interval: .milliseconds(150))
+        // Windows are wide on purpose: on a loaded CI host the ordinary pace can be far slower than the tuning says.
+        let tuning = stallTuning(slowAfter: .milliseconds(400), interval: .milliseconds(500))
         let consumer = Task { for await _ in observe(log, tuning: tuning, clock: LioStallClock()) {} }
         await Self.waitUntil { await log.reads >= 2 }
         let first = await log.times[0]
         // Wait for three reads that began well after the slow-down started.
-        await Self.waitUntil { await log.times.filter { first.duration(to: $0) > .milliseconds(80) }.count >= 3 }
+        await Self.waitUntil { await log.times.filter { first.duration(to: $0) > .milliseconds(600) }.count >= 3 }
         consumer.cancel()
         _ = await consumer.value
         let times = await log.times
-        let early = times.filter { first.duration(to: $0) < .milliseconds(40) }
-        let late = times.filter { first.duration(to: $0) > .milliseconds(80) }
+        let early = times.filter { first.duration(to: $0) < .milliseconds(300) }
+        let late = times.filter { first.duration(to: $0) > .milliseconds(600) }
         #expect(early.count >= 3, "before the slow-down it read at the ordinary pace: \(early.count)")
         for (earlier, later) in zip(late, late.dropFirst()) {
-            #expect(earlier.duration(to: later) >= .milliseconds(145), "slowed reads \(earlier.duration(to: later)) apart")
+            #expect(earlier.duration(to: later) >= .milliseconds(495), "slowed reads \(earlier.duration(to: later)) apart")
         }
     }
 
@@ -262,7 +263,7 @@ struct LioAdaptivePollingTests {
     func afterTheStopTimeTheObserverPausesAndANewObservationOfTheSameAnswerPausesAtItsFirstRead() async throws {
         let clock = LioStallClock()
         let log = ReadLog { _ in ("", "sending") }
-        let tuning = stallTuning(slowAfter: .milliseconds(20), interval: .milliseconds(5), stopAfter: .milliseconds(80))
+        let tuning = stallTuning(slowAfter: .milliseconds(100), interval: .milliseconds(5), stopAfter: .milliseconds(500))
         var first: [String] = []
         for await update in observe(log, tuning: tuning, clock: clock) {
             if case .paused(let ids) = update { first.append("paused:\(ids == [Data("m1".utf8)])") }
@@ -338,7 +339,8 @@ struct LioAdaptivePollingTests {
     @Test(.timeLimit(.minutes(1)))
     func anOlderStalledAnswerDoesNotPauseTheWaitForANewMessageNotOnTheTimelineYet() async throws {
         let clock = LioStallClock()
-        let tuning = stallTuning(slowAfter: .seconds(60), interval: .milliseconds(5), stopAfter: .milliseconds(150))
+        // The stop time is wide so a loaded CI host still reads several times before it.
+        let tuning = stallTuning(slowAfter: .seconds(60), interval: .milliseconds(5), stopAfter: .seconds(1))
         let old = try Self.rows([("p", "Hel", "answering")])
         let oldTurn = old.turns[0]
         // "p" has not changed for far longer than the stop time.
