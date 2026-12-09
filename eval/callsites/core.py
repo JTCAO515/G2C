@@ -6,6 +6,7 @@ system fingerprint the supplier reported. Nothing is sent over the network unles
 a real client always carries a cost ceiling (Ledger) that stops the run before it can be crossed.
 """
 from dataclasses import dataclass, field
+import fcntl
 import json
 import math
 import os
@@ -102,11 +103,12 @@ def body(candidate, request):
 
 def cost_cny(candidate, reply, worst):
     """What the call cost. A failed call, or one without usage, may still have been billed: it is charged at the
-    worst case computed before sending. Thinking tokens beyond the reported output are added to it."""
+    worst case computed before sending. Reported thinking tokens are added to the output tokens."""
     if reply.error is not None or (reply.input_tokens == 0 and reply.output_tokens == 0):
         return worst
     price_in, price_out = candidate.price()
-    output = reply.output_tokens + max(0, reply.reasoning_tokens - reply.output_tokens)
+    # Whether the supplier counts thinking inside completion_tokens is not documented: charge both, an upper bound.
+    output = reply.output_tokens + reply.reasoning_tokens
     return (reply.input_tokens * price_in + output * price_out) / 1e7
 
 
@@ -138,6 +140,13 @@ class Ledger:
     book: dict = field(default_factory=dict)
 
     def __post_init__(self):
+        if self.path:
+            # One run at a time per ledger: a second run would overwrite the first one's charges.
+            self._lock = open(self.path + '.lock', 'w')
+            try:
+                fcntl.flock(self._lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise BudgetReached(f'another run holds {self.path}') from None
         if self.path and os.path.exists(self.path):
             with open(self.path, encoding='utf-8') as handle:
                 self.book = json.load(handle)['spent']

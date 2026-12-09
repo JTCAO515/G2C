@@ -79,8 +79,8 @@ def test_run_counts_accuracy_format_empty_and_cost():
     summary = summarize(run.rows)['d']
     assert summary['calls'] == 3 and summary['call_accuracy'] == round(1 / 3, 4) and summary['stable_accuracy'] == 0
     assert summary['empty'] == round(1 / 3, 4) and summary['format_failure'] == round(1 / 3, 4)
-    # thinking beyond the reported output is charged on top of it
-    assert summary['cost_cny'] == round((2900 * 20 + (110 + 5000 + 100) * 80) / 1e7, 4)
+    # reported thinking is charged on top of the output tokens
+    assert summary['cost_cny'] == round((2900 * 20 + (110 + 5000 + 5100) * 80) / 1e7, 4)
     assert 'stable_published_correct' in summary
 
 
@@ -114,6 +114,9 @@ def test_ledger_stops_mid_run_and_keeps_a_running_total_by_supplier_and_call_poi
     Run(adapter, cases[:2], [candidate, Candidate('q', 'dashscope')], client, repeats=1, ledger=first).go()
     book = json.loads(path.read_text())['spent']
     assert set(book) == {'deepseek', 'dashscope'} and set(book['deepseek']) == {'memory.lio_extract.1'}
+    with pytest.raises(Exception, match='another run'):
+        Ledger(10, path=str(path))                  # the first run still holds the ledger
+    first._lock.close()
     second = Ledger(10, path=str(path), total_cap=first.total() + 0.001)
     assert 'approved' in Run(adapter, cases, [candidate], client, repeats=1, ledger=second).go()
     assert second.total() == pytest.approx(first.total())
@@ -149,6 +152,23 @@ def test_cases_are_single_turns_and_locally_answered_ones_are_dropped():
     assert all(len(case['messages']) == 1 for case in raw)
     assert {case['id'] for case in raw} - {case['id'] for case in kept} == {
         case['id'] for case in raw if MemoryExtract.local(case)}
+    assert MemoryExtract.local(dict(messages=['I usually budget 500 yuan per day when I travel.']))
+    assert not MemoryExtract.local(dict(messages=['我不吃辣，成都有什么好吃的？']))
+
+
+def test_published_needs_every_entry_to_pass_the_second_gate():
+    adapter = MemoryExtract()
+    case = next(c for c in adapter.cases() if c['id'] == 'spicy-zh')
+    rows = messages(case)
+    ref = model_v2.reference(SCOPE, rows[0])
+    def entry(slot, text):
+        return dict(subject='self', slot=slot, kind='preference', text=text, extent='long_term',
+                    occurred_at='date unknown', evidence=[dict(ref=ref, quote=text)])
+    good = json.dumps(dict(version='MEMORY-EXTRACT@2', entries=[entry('diet.spicy', '我不吃辣')]), ensure_ascii=False)
+    assert adapter.score(case, good).extra == {'published_correct': True}
+    extra = json.dumps(dict(version='MEMORY-EXTRACT@2', entries=[entry('diet.spicy', '我不吃辣'),
+                                                                 entry('travel.interests', '成都')]), ensure_ascii=False)
+    assert adapter.score(case, extra).extra == {'published_correct': False}     # production then writes nothing
 
 
 def test_http_client_does_not_follow_redirects_or_use_proxies():

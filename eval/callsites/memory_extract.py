@@ -79,6 +79,8 @@ class MemoryExtract:
             return Score(False, False, f'rejected: {error}')
         got = {item.entry.slot for item in parsed}
         want = set(case['slots'])
-        published = {item.entry.slot for item in parsed if supported_preference(item.entry, case['messages'][0])}
+        # Production writes nothing when any entry fails the second gate (LioCandidates original_allows).
+        supported = all(supported_preference(item.entry, case['messages'][0]) for item in parsed)
+        published = got if supported else set()
         return Score(True, got == want, '' if got == want else f'got {sorted(got)} want {sorted(want)}',
                      extra=dict(published_correct=published == want))
