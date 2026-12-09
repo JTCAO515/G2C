@@ -31,12 +31,38 @@ public struct LioAppearancePicker: View {
     }
 
     public var body: some View {
-        Picker(language.text("Appearance", "外观"), selection: $appearance) {
+        Picker(selection: $appearance) {
             ForEach(LioAppearance.allCases, id: \.self) { choice in
                 Text(choice.title(language)).tag(choice)
             }
+        } label: {
+            HStack(spacing: 12) {
+                LioMeRowIcon("circle.lefthalf.filled")
+                Text(language.text("Appearance", "外观"))
+            }
         }
         .pickerStyle(.menu)
+        // #2683: the chosen value in secondary ink, like Language beside it; not the inherited vermilion.
+        .tint(LioTheme.inkSecondary)
         .accessibilityIdentifier("lio.appearance")
+    }
+}
+
+/// The icon well of every row on Me (#2683): memory, profile, plans, invite and the host's settings rows share it, so the
+/// page has one row style. Ink on `surfaceSunken`: vermilion is kept for the passport's seal (§2).
+public struct LioMeRowIcon: View {
+    private let symbol: String
+
+    public init(_ symbol: String) {
+        self.symbol = symbol
+    }
+
+    public var body: some View {
+        Image(systemName: symbol)
+            .font(.body.weight(.semibold))
+            .foregroundStyle(LioTheme.ink)
+            .frame(width: 36, height: 36)
+            .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+            .accessibilityHidden(true)
     }
 }
