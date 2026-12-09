@@ -205,6 +205,12 @@ if __name__=='__main__':
     from lio_history_visibility_pg import check_history
     with patch('lio_dispatch_concurrency_pg.check_dispatch', check_history):
         harness.main()
+    from lio_memory_mask_pg import check_mask
+    # P-3 (#2643) needs a second remembered slot; extra_preference only adds it when no preference flow runs.
+    harness.exercise=lambda auth,conninfo:exercise(auth.parent/'lio-projection',conninfo,dispatch_check=True,
+                                                   extra_preference='second slot only')
+    with patch('lio_dispatch_concurrency_pg.check_dispatch', check_mask):
+        harness.main()
     for locale,preference,stored_text in (
             ('en','I prefer luxury hotels.','I prefer luxury hotels.'),
             ('zh','我喜欢豪华酒店。','我喜欢豪华酒店。'),
