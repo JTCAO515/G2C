@@ -647,6 +647,16 @@ def main(config, conninfo):
     assert ops6.prompt_file() == (saved1, preview1, None)                # same state, same lines
     assert ops6.prompt_file(as_of=started) == (saved0, preview0, version0)   # the segment start: before both
     assert '5' * 32 not in '\n'.join(saved1 + preview1) and pf.proposal_ref not in '\n'.join(saved1 + preview1)
+    with owner_db() as clock:                                            # review P3: the edges of the as_of reads
+        created = clock.execute('SELECT created_at FROM cj_journey WHERE journey_id=%s', (jf.journey_id,)).fetchone()[0]
+        recorded = clock.execute("SELECT recorded_at FROM cj_needs_revision WHERE action_id=%s",
+                                 (ops6._needs_action('app-f-1'),)).fetchone()[0]
+        now = clock.execute('SELECT clock_timestamp()').fetchone()[0]
+    import datetime as _dt
+    assert ops6.prompt_file(as_of=created - _dt.timedelta(microseconds=1)) == (('还没有进行中的出行。',), (), None)
+    assert '人数：2' in ops6.prompt_file(as_of=recorded)[0]                # recorded exactly then: already there
+    assert '人数：2' not in ops6.prompt_file(as_of=recorded - _dt.timedelta(microseconds=1))[0]
+    assert ops6.prompt_file(as_of=now) == ops6.prompt_file()             # the latest revision, not the first
     print('PASS P4-f: propose takes the caller\'s trip-ops- key (same key same proposal, other ops id_reused, '
           'query reconciles); prompt_file says unknown facts, lists pending proposals and reads the segment start')
 
