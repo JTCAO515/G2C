@@ -188,6 +188,24 @@ def _span(item):
     return start, _clock(schedule['end']['time'])
 
 
+def _span_on(item, day):
+    """(start, end) seconds the item occupies on ``day``; a multi-day item covers the rest of its first
+    day, whole middle days and its last day up to its end. None when the item has no known time there."""
+    schedule = item['schedule']
+    first, last = schedule['start']['day_index'], schedule['end']['day_index']
+    if first == last:
+        return _span(item) if day == first else None
+    if not first <= day <= last:
+        return None
+    start = _clock(schedule['start']['time'])
+    if start is None:
+        return None
+    end = _clock(schedule['end']['time'])
+    if day == last and end is None:
+        return None
+    return (start if day == first else 0), (end if day == last else 24 * 3600)
+
+
 def _overlaps(a, b):
     """Same-day spans intersect; an unknown end makes that item a point at its start."""
     if a is None or b is None:
@@ -307,35 +325,37 @@ class _Trip:
         item['schedule']['start']['time'] = _known(start) if start is not None else dict(state='unknown')
         item['schedule']['end']['time'] = _known(end) if end is not None else dict(state='unknown')
 
-    def fits(self, item):
-        """True when ``item``'s time overlaps nothing on its day and agrees with the day's order."""
-        span = _span(item)
+    def conflict(self, item):
+        """('overlap', other id) when ``item``'s time meets another item on any day it covers (multi-day
+        items included), ('order', id) when its start contradicts the order of its start day, else None."""
+        first, last = _day(item), item['schedule']['end']['day_index']
+        for day in range(first, last + 1):
+            span = _span_on(item, day)
+            if span is None:
+                continue
+            for other in self.items():
+                if other is not item and _overlaps(span, _span_on(other, day)):
+                    return 'overlap', other['id']
+        span = _span_on(item, first)
         if span is None:
-            return True
-        day = self.day_items(_day(item))
-        position = next(k for k, other in enumerate(day) if other is item)
-        for k, other in enumerate(day):
-            if other is item:
+            return None
+        same = self.day_items(first)
+        position = next(k for k, other in enumerate(same) if other is item)
+        for k, other in enumerate(same):
+            other_span = _span_on(other, first)
+            if other is item or other_span is None:
                 continue
-            other_span = _span(other)
-            if other_span is None:
-                continue
-            if _overlaps(span, other_span):
-                return False
             if (k < position and other_span[0] > span[0]) or (k > position and other_span[0] < span[0]):
-                return False
-        return True
+                return 'order', item['id']
+        return None
 
     def settle(self, index, item, explicit):
         """Keep a valid time; clear a kept time that no longer fits; refuse an explicit one."""
-        if self.fits(item):
+        found = self.conflict(item)
+        if found is None:
             return False
         if explicit:
-            span = _span(item)
-            for other in self.day_items(_day(item)):
-                if other is not item and _overlaps(span, _span(other)):
-                    raise OpRejected('overlap', index, other['id'])
-            raise OpRejected('order', index, item['id'])
+            raise OpRejected(found[0], index, found[1])
         self.clear_time(item)
         return True
 
@@ -532,7 +552,10 @@ class _Trip:
     def op_set_dates(self, index, op):
         calendar = self.doc['calendar']
         before = calendar.get('start_date')
-        if before is not None and before != op['start_date']:
+        if before == op['start_date']:
+            self.diff.append(dict(op=index, kind='set_dates', before=before, after=before))
+            return
+        if before is not None:
             self.shiftable(index, 1)
         self.doc['calendar'] = dict(state='dated', start_date=op['start_date'])
         self.redate()
@@ -597,17 +620,22 @@ class _Trip:
 def apply_ops(document, ops, *, protected_ids=frozenset(), verify_place=None):
     """Return :class:`Applied` for ``ops`` on ``document`` (a parsed structured.3/.4 dict).
 
-    ``document`` is not modified. ``protected_ids`` are item ids the caller treats as fixed
-    (for example NEEDS fixed items). ``verify_place(place) -> bool`` accepts a matched place whose
-    provider observation the caller holds. Raises :class:`OpRejected` and applies nothing.
+    ``document`` and ``ops`` are not modified and share no object with the result. ``protected_ids``
+    (any iterable of item id strings) are items the caller treats as fixed, for example NEEDS fixed
+    items. ``verify_place(place) -> bool`` is called with a copy of every new place that claims
+    provenance (matched, ``source`` or ``name_en_source``). Raises :class:`OpRejected` and applies
+    nothing; an error raised while an op is applied becomes ``OpRejected('invalid', index)``.
     """
     _version(document)
     _validate(document)
     validate_ops(ops)
-    if isinstance(protected_ids, (str, bytes)) or not all(isinstance(x, str) for x in protected_ids):
+    if isinstance(protected_ids, (str, bytes)):
+        raise TypeError('protected_ids must be a collection of item ids')
+    protected = frozenset(protected_ids)   # once: an iterator is read a single time
+    if not all(isinstance(x, str) for x in protected):
         raise TypeError('protected_ids must be a collection of item ids')
     seed = sha256(packed(document) + packed(ops)).hexdigest()
-    trip = _Trip(document, frozenset(protected_ids), verify_place, seed)
+    trip = _Trip(document, protected, verify_place, seed)
     for index, op in enumerate(ops):
         try:
             trip.apply(index, op)

@@ -500,3 +500,42 @@ def test_structured3_days_and_dates():
     assert [d['date'] for d in after['days']] == ['2027-05-01', '2027-05-02', '2027-05-03']
     structured_v3.validate_document(after)
     _rejected(before, [dict(op='add_day', after_day=1, theme='X')], 'unsupported')
+
+
+def test_protected_ids_may_be_any_iterable():
+    before = doc4([[('x', 'X', None, None)], [('y', 'Y', None, None)]])
+    _rejected(before, [dict(op='move_item', item='x', to_day=2)], 'fixed', protected_ids=iter(['x']))
+    _rejected(before, [dict(op='add_day', after_day=0)], 'fixed', protected_ids=(i for i in ['x']))
+
+
+def test_multi_day_items_take_part_in_overlap_checks():
+    before = _night_train()   # 夜车 day 1 22:00 -> day 2 07:00
+    _rejected(before, [dict(op='add_item', day=1, text='夜宵', start='23:00')], 'overlap')
+    _rejected(before, [dict(op='add_item', day=2, text='早饭', start='06:00', end='06:30')], 'overlap')
+    _rejected(before, [dict(op='set_time', item='z', start='06:00', end='06:30')], 'overlap')
+    result = apply_ops(before, [dict(op='set_time', item='z', start='08:00', end='09:00')])
+    assert _item_of(result.document, 'z')['schedule']['start']['time']['value'] == '08:00'
+    # A kept time inside the night train's span on its arrival day is cleared when moved there.
+    early = _night_train()
+    w = _item_of(early, 'w')
+    w['schedule']['start']['time'] = dict(state='known', value='06:00')
+    w['schedule']['end']['time'] = dict(state='known', value='06:30')
+    structured_v4.validate_document(early)
+    result = apply_ops(early, [dict(op='move_item', item='w', to_day=2)])
+    assert _item_of(result.document, 'w')['schedule']['start']['time'] == dict(state='unknown')
+    assert result.diff[0]['time_cleared'] is True
+
+
+def test_set_dates_on_a_dated_trip_without_fixed_items_and_same_date():
+    before = doc4(BEIJING, start_date='2027-03-12')
+    after = apply_ops(before, [dict(op='set_dates', start_date='2027-04-01')]).document
+    assert [d['date'] for d in after['days']] == ['2027-04-01', '2027-04-02', '2027-04-03']
+    assert all(c['reason'] == 'changed_after_check' for c in after['date_checks'])
+    same = apply_ops(before, [dict(op='set_dates', start_date='2027-03-12')]).document
+    assert same == before
+
+
+def test_after_item_removed_earlier_in_the_same_list_is_unknown():
+    error = _rejected(doc4(BEIJING), [dict(op='remove_item', item='palace'),
+                                      dict(op='add_item', day=2, text='X', after_item='palace')], 'unknown_item')
+    assert error.index == 1
