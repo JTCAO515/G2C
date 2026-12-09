@@ -137,7 +137,11 @@ class PlanningConsult(unittest.TestCase):
                  # #2830 review P2-C: a question form alone is not a fact question; the words must name a fact.
                  '什么景点可以省掉？', '是不是去一个就够了？', '熊猫和大佛哪个可以放弃？', '杜甫草堂是不是可以跳过？', '有没有时间去趟青城山？',
                  'Is the panda base skippable?', 'Is the museum a must?', 'Is it smarter to do the pandas in the morning?',
-                 'Hi, do I need the whole morning at the panda base?', 'How many sights per day are realistic for kids?')
+                 'Hi, do I need the whole morning at the panda base?', 'How many sights per day are realistic for kids?',
+                 # A fact first, then a change to the plan: every sentence must name a fact.
+                 '下雨天熊猫基地还开吗？不开就改室内', '熊猫基地几点开门？能第一个去吗', '乐山坐高铁多久？当天来回行不行？',
+                 'Is the hotpot place open late? Maybe dinner there after the show?',
+                 'How long is the train to Leshan? Could that be a day trip from here?')
         answered = ('故宫需要提前预约吗？', '故宫周一开门吗？', '熊猫基地几点开门？', '成都有什么好吃的？', '故宫不要门票吗',
                     '火锅店要排队吗', '熊猫基地离市区多远？', '能用支付宝吗？', 'How much is the Forbidden City ticket?',
                     'Do I need cash or is Alipay fine?', 'What should I wear in December?', 'Is the metro safe at night?',
@@ -145,7 +149,9 @@ class PlanningConsult(unittest.TestCase):
                     '成都地铁可以用Apple Pay吗？', '十二月成都冷不冷？', '熊猫基地里面有吃饭的地方吗？', '地铁上可以喝水吗？',
                     '熊猫基地适合带小孩去吗？', 'Any tips for haggling at the market?', 'Hey, is the zoo open today?',
                     'What\u2019s the ticket price for the zoo?', 'Is there a left-luggage office at the station?',
-                    '熊猫基地可以喂熊猫吗？', '火锅辣不辣？', "Can I take a plane to Xi'an?", 'Where is the nearest ATM?')
+                    '熊猫基地可以喂熊猫吗？', '火锅辣不辣？', "Can I take a plane to Xi'an?", 'Where is the nearest ATM?',
+                    '熊猫基地里有卫生间吗？', '青城山有缆车吗？', '武侯祠周一开吗？', 'Is there an English audio guide at the museum?',
+                    'Is the panda base wheelchair accessible?', '故宫几点开门？门票多少钱？')
         self.assertEqual([text for text in stays if plain_fact_question(text)], [])
         self.assertEqual([text for text in answered if not plain_fact_question(text)], [])
         # End to end, a request said as a question keeps the plan; a factual question is answered.

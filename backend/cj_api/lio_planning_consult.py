@@ -76,20 +76,27 @@ _FACT_TOPIC = re.compile(
     r'怎么(?:去|走|坐|乘|买|付|用|订|预约|打车|过去|到|进|换|退|联系|叫)|如何(?:去|走|买|付|用|预约)|多远|在哪|哪里(?:买|有|可以|能)|'
     r'支付|付款|付钱|现金|刷卡|支付宝|微信|银联|外国卡|外卡|信用卡|美元|护照|签证|身份证|证件|能带|可以带|能用|可以用|能喝|可以喝|能吃|可以吃|'
     r'拍照|wifi|WiFi|信号|电话卡|上网|厕所|洗手间|寄存|行李|地铁|公交|打车|出租|叫车|高铁|火车|大巴|机场|退税|换钱|汇率|小费|插座|充电|'
-    r'允许|适合|喂|人多|拥挤|贵|便宜|门口|入口|出口|停运|末班|首班|吃饭|餐厅|交通卡|银行卡|取钱|取现|ATM|atm|'
+    r'允许|适合|喂|人多|拥挤|贵|便宜|门口|入口|出口|停运|末班|首班|吃饭|餐厅|交通卡|银行卡|取钱|取现|ATM|atm|卫生间|人均|缆车|索道|开吗|还开|爬多久|挤|英文|菜单|无障碍|轮椅|'
     r"(?<![a-z])(?:open\w*|clos\w*|hours|ticket\w*|price\w*|cost\w*|fee\w*|free|how much|what time|book\w*|reserv\w*|queue\w*|"
     r'safe\w*|weather|wear|cold|hot|rain\w*|snow\w*|pay\w*|cash|card\w*|alipay|wechat|didi|passport\w*|visa\w*|id|bring|allowed|'
     r'photo\w*|wifi|sim|internet|toilet\w*|restroom\w*|bathroom\w*|luggage|metro|subway|bus|buses|taxi\w*|train\w*|'
     r'airport|flight\w*|planes?|atm|get to|tip|tips|exchange|currency|dollars?|refund\w*|plug\w*|charg\w*|eat|food|spicy|drink\w*|'
-    r'crowded|busy|expensive|cheap|entrance|exit|last (?:train|bus|metro|subway))(?![a-z])',
+    r'crowded|busy|expensive|cheap|entrance|exit|english|menu\w*|signs?|audio guides?|accessib\w*|wheelchair\w*|last (?:train|bus|metro|subway))(?![a-z])',
     re.I)
+
+_SENTENCE_END = re.compile(r'[？?。！!；;\n]+')
 
 
 def plain_fact_question(text):
     """True when the words are clearly a question about a fact and not a request about the plan (#2807)."""
     straight = text.replace('\u2019', "'").replace('\u2018', "'")
-    return (bool(_FACT_QUESTION.search(straight)) and bool(_FACT_TOPIC.search(straight)) and not _REQUEST.search(straight)
-            and not _PLAN_WORDS.search(text))
+    if _REQUEST.search(straight) or _PLAN_WORDS.search(text):
+        return False
+    if not _FACT_QUESTION.search(straight):
+        return False
+    # #2830 review: "熊猫基地几点开门？能第一个去吗" asks a fact and then edits the plan. Every sentence must name a fact.
+    sentences = [part for part in _SENTENCE_END.split(straight) if part.strip(' \t,，、')]
+    return bool(sentences) and all(_FACT_TOPIC.search(part) for part in sentences)
 
 
 def planning_consult_enabled():
