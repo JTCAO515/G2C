@@ -92,6 +92,7 @@ import OpenAPIRuntime
         }
         try requireResolvedOriginals()
         try check(binding,token)
+        try removeResolvedOriginals();try check(binding,token)
         let record = TypedMemoryPending(command)
         guard record.originalUTF8.count <= endpoint.maximumRequestBytes else { throw MemoryFailure.invalidInput }
         try store.append(record) { try check(binding,token) };try check(binding,token)
@@ -115,6 +116,21 @@ import OpenAPIRuntime
         if let records = try store.managementRecords(create:false) {
             for pending in try records.pending() where !managementConfirmed.contains(managementKey(pending)) {
                 guard try records.rejection(for:pending,domain:"CJMemoryTypedManagementRejectionsV2") != nil else { throw MemoryFailure.pendingRequiresQuery }
+            }
+        }
+    }
+    /// #2762: every original was just checked resolved. If a journal is full, drop the resolved ones and their
+    /// rejections before the next write appends, so a full journal never blocks every later change. Only a
+    /// verified receipt or a durable rejection counts; an original still waiting for its query is never removed.
+    /// Save operation ids are fresh per save (`TypedMemoryContainerHost`), so a dropped one is not offered again.
+    private func removeResolvedOriginals() throws {
+        try store.storage.removeResolved(rejectionDomain:"CJMemoryTypedRejectionsV2") { record in
+            try confirmed.contains(Data(record.operationID.utf8)) || store.rejection(for:record) != nil
+        }
+        if let records = try store.managementRecords(create:false) {
+            try records.removeResolved(rejectionDomain:"CJMemoryTypedManagementRejectionsV2") { pending in
+                try managementConfirmed.contains(managementKey(pending))
+                    || records.rejection(for:pending,domain:"CJMemoryTypedManagementRejectionsV2") != nil
             }
         }
     }
@@ -264,6 +280,7 @@ extension TypedMemoryClient {
         try validatePriorOriginals();try check(binding,token)
         guard !usedManagementReads.contains(read.stamp) else { throw MemoryFailure.pendingRequiresQuery }
         try requireResolvedOriginals();try check(binding,token)
+        try removeResolvedOriginals();try check(binding,token)
         guard let records = try store.managementRecords(create:true) else { throw MemoryFailure.storageUnavailable }
         let original = try TypedMemoryManagementPending(operation:operation,read:read,text:text,travel:travelContext)
         try validateRead(read,binding:binding)
