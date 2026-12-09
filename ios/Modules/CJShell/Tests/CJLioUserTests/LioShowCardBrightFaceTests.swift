@@ -18,7 +18,7 @@ struct LioShowCardBrightFaceTests {
             for input in [LioShowCardInput(), LioShowCardInput(hotel: .init(nameZH: "北京王府井希尔顿酒店", addressZH: "北京市东城区王府井东街8号"), nights: 2)] {
                 let face = kind.content(input).brightFace
                 #expect(!face.main.isEmpty, "\(kind)")
-                #expect(!(face.greeting.hasPrefix("您好") && face.main.hasPrefix("您好")), "\(kind)")
+                #expect(!((face.greeting ?? "").hasPrefix("您好") && face.main.hasPrefix("您好")), "\(kind)")
             }
         }
     }
@@ -39,5 +39,20 @@ struct LioShowCardBrightFaceTests {
         let bare = LioShowCardContent(mainZH: "您好，", presentation: .frontDesk)
         #expect(bare.brightFace.greeting == "您好，我想办理：")
         #expect(bare.brightFace.main == "您好，")
+    }
+
+    @Test func aLeadLineThatGreetsReplacesTheOpeningLine() {
+        let meeting = LioShowCardContent.meeting(LioMeetingCardInput(contact: "张经理", time: "", address: ""))
+        #expect(meeting.brightFace.greeting == nil)
+        #expect(meeting.brightFace.main == "张经理")
+
+        let menu = LioShowCardContent(leadZH: "您好，我想点这些菜：", mainZH: "宫保鸡丁")
+        #expect(menu.brightFace.greeting == nil)
+
+        let plainLead = LioShowCardContent(leadZH: "请送我到这个火车站", mainZH: "北京南站")
+        #expect(plainLead.brightFace.greeting == "您好：")
+
+        let driver = LioShowCardContent(leadZH: "您好，请送我到", mainZH: "北京南站", presentation: .driver)
+        #expect(driver.brightFace.greeting == "师傅您好，请送我到：")
     }
 }

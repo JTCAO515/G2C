@@ -28,14 +28,15 @@ struct LioShowCardContent: Equatable, Sendable {
     var noteEN: String?
     var presentation: Presentation = .general
 
-    /// The opening line and the main sentence on the visitor-facing side (R1 §7.12). A main sentence that already opens
-    /// with 您好， loses it and the opening line becomes the plain 您好：, so the card never greets twice, as the front-desk
-    /// cards did under 您好，我想办理： (#2676). The driver's opening line keeps its own wording.
-    var brightFace: (greeting: String, main: String) {
+    /// The opening line and the main sentence on the visitor-facing side (R1 §7.12), so the card never greets twice
+    /// (#2676). A lead line that already opens with 您好 (the meeting and menu cards) takes the opening line's place. A main
+    /// sentence that opens with 您好， loses it and the opening line becomes the plain 您好：, as the front-desk cards did
+    /// under 您好，我想办理：. The driver's opening line is its own request and keeps its wording.
+    var brightFace: (greeting: String?, main: String) {
         let hello = "您好，"
-        guard presentation != .driver, mainZH.hasPrefix(hello), mainZH.count > hello.count else {
-            return (presentation.greeting, mainZH)
-        }
+        guard presentation != .driver else { return (presentation.greeting, mainZH) }
+        if leadZH?.hasPrefix("您好") == true { return (nil, mainZH) }
+        guard mainZH.hasPrefix(hello), mainZH.count > hello.count else { return (presentation.greeting, mainZH) }
         return (Presentation.general.greeting, String(mainZH.dropFirst(hello.count)))
     }
 

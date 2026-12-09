@@ -55,8 +55,9 @@ struct LioShowCardBrightFace: View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
             // The sentence sits near the middle of the screen, where the person shown looks first (#2676).
             Spacer(minLength: 0)
-            Text(content.brightFace.greeting)
-                .lioTypeface(.showCardPolite)
+            if let greeting = content.brightFace.greeting {
+                Text(greeting).lioTypeface(.showCardPolite)
+            }
             if let lead = content.leadZH {
                 Text(lead).lioTypeface(.showCardPolite)
             }
