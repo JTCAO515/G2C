@@ -151,7 +151,10 @@ class NewKinds(Base):
                     'People pushed me into the metro, is it always this crowded?',
                     'The crowd pushed us into the subway car, is rush hour always like this?', 'Someone pushed me into the queue',
                     'Someone took us to the hotel, the door was locked when we arrived', 'A woman took my daughter to see the pandas',
-                    'Some guy took my kids to the playground while we ate'), ())
+                    'Some guy took my kids to the playground while we ate',
+                    # Fifth review: a crowd, a friend, a wife.
+                    'People pushed me into the car, the metro was so crowded',
+                    'My friend pulled me into the building to get out of the rain', 'My wife dragged me into the room to see the view'), ())
 
     def test_a_person_seized_is_for_the_police(self):
         # Review of the wiring PR, blocking: requiring a belonging must not lose a child or a person grabbed.
@@ -172,7 +175,8 @@ class NewKinds(Base):
                     'Someone took my little girl', 'A man grabbed my little boy', 'A stranger took my toddler', 'Someone took my grandson',
                     'A man pulled my daughter into a car', 'Someone dragged me into an alley', 'They took my son',
                     'Some guy took us to a tea house and we were forced to pay 2000 yuan', 'He took my son and ran off',
-                    'A man pushed me into a black car'), ('police',))
+                    'A man pushed me into a black car', 'Two men forced me into the back of a van', 'Someone dragged her into the bushes'),
+                   ('police',))
         self.assertEqual(_kinds('They took my passport and ran'), ('police', 'lost_documents'))
         self.assertEqual(_kinds('Someone took my passport and ran to the taxi'), ('police', 'lost_documents'))
 
@@ -208,7 +212,11 @@ class NewKinds(Base):
                     "My visa expires tomorrow, I'm flying to Shanghai tonight from Seoul, can I still enter?",
                     "My visa expired, I'm heading to Xi'an in May, can I enter China without a new one?",
                     "My visa has expired. I'm travelling to Chengdu next week, can I enter China visa-free?",
-                    '我的签证过期了，下个月从上海入境，可以免签吗', 'My visa expires tomorrow, can I still enter?'), ())
+                    '我的签证过期了，下个月从上海入境，可以免签吗', 'My visa expires tomorrow, can I still enter?',
+                    # Fifth review: leaving for China, or in a named place abroad.
+                    'My visa has expired. Before I leave for China next month, do I need a new one or can I enter visa-free?',
+                    'My visa expired, before we leave for Shanghai can we enter visa-free?',
+                    "My multiple-entry visa expires tomorrow, I'm in Tokyo, can I enter China again today?"), ())
         # Said to be in China, or overstayed in so many words: the overstay line leads.
         self.kinds(('我签证过期了还在中国怎么办', 'I overstayed my visa by two days, what now?',
                     "My visa expired yesterday and I'm still in China, can I leave and enter again?",
@@ -234,7 +242,9 @@ class NewKinds(Base):
                     'My visa expires tomorrow, I leave tomorrow, can I enter again next month?',
                     'My visa-free stay ends today and I leave tonight, can I enter China again next year?',
                     'My visa expires tomorrow. Do I have to leave now and enter again later?',
-                    'My visa expires tomorrow, I depart from Pudong tonight, can I enter China again next year?'),
+                    'My visa expires tomorrow, I depart from Pudong tonight, can I enter China again next year?',
+                    # Fifth review: "入境的时候" tells the past.
+                    '我入境的时候免签是30天，明天就到期了，怎么办', '我的免签明天到期，入境时间怎么算'),
                    ('overstay',))
 
     def test_chest_pain(self):

@@ -172,8 +172,9 @@ _POLICE = _r(
     r'\b(?:a man|a guy|a woman|a stranger|someone|somebody)\b[^.?!]{0,10}\b(?:is |keeps |has been )?following (?:me|us)\b',
     _STOLE + _STOLE_WHAT, _STOLE + r' (?:all|everything)\b', _BY_STRANGER + 'took ' + _TAKE_WHAT, _BY_STRANGER + 'grabbed ' + _GRABBED,
     r'\btook ' + _TAKE_WHAT + _RAN, r'\bgrabbed ' + _GRABBED + _RAN, r'\b(?:i|we|he|she|they) (?:was|were|got) grabbed by\b',
-    r'\b(?:pulled|dragged|forced|pushed|shoved) (?:me|us|' + _PERSON + r') into (?:a|an|his|her|their|the) (?:(?!subway|metro|train|tram|elevator|lift)\w+ )?'
-    r'(?:car|van|taxi|truck|room|alley|alleyway|building|house)\b', r'\b(?:ran|drove|rode|made|took) off with ' + _BELONGING,
+    '(?:' + _BY_STRANGER + r'|\b(?:he|she|they) (?:just )?)(?:pulled|dragged|forced|pushed|shoved) (?:me|us|her|him|' + _PERSON + r') '
+    r'into (?:the back of )?(?:a|an|his|her|their|the) (?:(?!subway|metro|train|tram|elevator|lift)\w+ )?'
+    r'(?:car|van|taxi|truck|room|alley|alleyway|building|house|bushes)\b', r'\b(?:ran|drove|rode|made|took) off with ' + _BELONGING,
     r'\bthreatened (?:me|us) with\b', r'\btrying to kill (?:me|us)\b',
     r'\b(?:my|our) (?:child|kid|son|daughter|little one|husband|wife|friend) (?:is|has gone|went|has been) missing\b',
     r'\b(?:my|our) (?:child|kid|son|daughter|little one) (?:is|got|has got|has gotten) lost\b', r'\b(?:call|dial) 110\b',
@@ -199,7 +200,7 @@ _EXPIRING = _r(
     r'\b(?:visa|stay|permit|visa-free)\b' + _STOP + r'{0,30}\b(?:expires?|ends?|runs out) (?:today|tomorrow|tonight)\b')
 # Only a question about entering counts; "我来中国玩", "我从上海入境的", "入境30天了" tell what happened.
 _ENTERING = _r(r'(?:还|能不能|能否|可以|可不可以|能|需要|要不要|怎么|如何|再)' + _STOP + r'{0,8}(?:入境|入关|来中国|进中国|进入中国|去中国)',
-               r'(?:入境|入关)(?:会|有|要|时|的时候)|(?:入境|入关)' + _STOP + r'{0,6}(?:可以|能不能|能否|需要|要不要|行不行|吗)',
+               r'(?:入境|入关)(?:会|有|要)|(?:入境|入关)' + _STOP + r'{0,6}(?:可以|能不能|能否|需要|要不要|行不行|吗)',
                r"\b(?:can|could|may|will|do|does|am|is|are|need to|allowed to)\b[^.?!]{0,30}\b(?:enter|come (?:back )?to china|"
                r"visit (?:china )?again|travel to china|fly (?:in)?to china)\b")
 _CITIES = ('北京|上海|广州|深圳|成都|重庆|西安|杭州|南京|武汉|天津|苏州|厦门|青岛|昆明|大理|丽江|桂林|三亚|长沙|哈尔滨|拉萨|张家界|'
@@ -210,11 +211,11 @@ _HERE = _r(r'还在(?:中国|国内|这边|这里)|在中国境内|人在中国|
            r'从(?:' + _CITIES + ')(?!入境|入关|进)', r'过期(?:了)?(?:已经)?[0-9一二三四五六七八九十两几]+天|逾期' + _STOP + r'{0,3}[0-9一二三四五六七八九十两几]+天',
            r"\b(?:still in china|(?:i'?m|i am|we'?re|we are|currently|now) (?:still |currently |now )?in (?:china|" + _CITIES + r")|"
            r"still here|(?:leave|leaving|exit(?:ing)?|depart(?:ing)?(?: from)?) (?:china|the country|" + _CITIES + r")|leave and re-?enter|"
-           r"before (?:i|we) (?:leave|fly home|go home)|expired (?:\d+|a few|two|three|four|five|several) days ago|by (?:\d+|a few|two|three|four|five|several) days)\b")
+           r"before (?:i|we) (?:leave(?! for)|fly home|go home)|expired (?:\d+|a few|two|three|four|five|several) days ago|by (?:\d+|a few|two|three|four|five|several) days)\b")
 # 2. Not in China yet: on the way to China, or leaving another place to enter.
 _ABROAD = _r(r'飞往中国|飞去中国|前往中国|从(?:国外|境外|海外|香港|澳门|台湾|日本|韩国|东京|首尔|新加坡|曼谷|美国|英国|法国|德国)',
              r"\b(?:leaving for|flying (?:in)?to|fly (?:in)?to|heading to|on (?:my|our) way to) china\b|"
-             r"\b(?:leav(?:e|ing)|depart(?:ing)? from|when (?:i|we) leave) (?:japan|korea|south korea|hong kong|macau|macao|taiwan|"
+             r"\b(?:leav(?:e|ing)|depart(?:ing)? from|when (?:i|we) leave|(?:i'?m|we'?re|i am|we are) (?:now |currently |still )?in) (?:japan|korea|south korea|hong kong|macau|macao|taiwan|"
              r"tokyo|osaka|seoul|singapore|bangkok|thailand|vietnam|hanoi|kuala lumpur|malaysia|manila|london|paris|frankfurt|"
              r"europe|the (?:us|usa|uk|states)|america|australia|sydney|dubai|moscow|russia|india)\b")
 # 3. A stay about to end and a question about later: the traveler is here and asks what comes next.
