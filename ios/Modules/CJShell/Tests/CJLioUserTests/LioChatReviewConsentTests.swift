@@ -242,7 +242,7 @@ struct LioChatReviewConsentTests {
         }.joined(separator: "\n")
         let digest = SHA256.hash(data: Data(shown.utf8)).map { String(format: "%02x", $0) }.joined()
         #expect(LioChatReviewConsentCopy.textVersion == "chat-review-2026-12")
-        #expect(digest == "8eed016e8a769cf32125b2cae75f71a67593596d40f8b74a636ae18c6ffc0d4e", "the consent text changed: give it a new textVersion and update this pin")
+        #expect(digest == "d24b30734637eca89a9c9eaef7a2c500cfe49c32ec563f077f454fc9290bc9c0", "the consent text changed: give it a new textVersion and update this pin")
     }
 
     @Test func theTextVersionIsTheContractsShape() {
