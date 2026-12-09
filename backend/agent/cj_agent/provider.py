@@ -497,7 +497,9 @@ PROVIDER_ERROR_BODY_SECONDS=2.0
 PROVIDER_CODE_ALERT_AFTER=3   # the same code on this many model calls in a row prints one ALERT line
 PROVIDER_CODE_ALERT_EVERY=50  # and again every this many more while it lasts
 _PROVIDER_CODE=re.compile(r'[A-Za-z][A-Za-z0-9_.-]{0,63}')
-_provider_code_streak=[None,0]
+# A supplier that echoed a credential where its code belongs would put it in the log: what looks like a key is no code.
+_KEY_SHAPED=re.compile(r'(?:sk|ak|pk|rk)[-_][A-Za-z0-9_.-]{8,}',re.I)
+_provider_code_streak={}  # supplier name -> [code, calls in a row]
 _provider_code_lock=threading.Lock()
 
 
@@ -514,21 +516,28 @@ def provider_error_code(body):
     code=error.get('code') if type(error) is dict else None
     if code is None:code=value.get('code')
     if code is None:return '-'
-    return code if type(code) is str and _PROVIDER_CODE.fullmatch(code) is not None else '<other>'
+    if type(code) is not str or _PROVIDER_CODE.fullmatch(code) is None or _KEY_SHAPED.fullmatch(code) is not None:return '<other>'
+    return code
 
 
-def _provider_code_seen(code):
-    """Count model calls in a row rejected with the same supplier code; any other outcome ends the count. One
-    `ALERT model_provider_<code>` line on stderr at the third in a row, then every fiftieth, so arrears or a revoked
-    key shows in the alerts without a smoke run."""
-    with _provider_code_lock:
-        if code is None or _PROVIDER_CODE.fullmatch(code) is None:
-            _provider_code_streak[:]=[None,0]
-            return
-        count=_provider_code_streak[1]+1 if _provider_code_streak[0]==code else 1
-        _provider_code_streak[:]=[code,count]
-    if count==PROVIDER_CODE_ALERT_AFTER or count>PROVIDER_CODE_ALERT_AFTER and (count-PROVIDER_CODE_ALERT_AFTER)%PROVIDER_CODE_ALERT_EVERY==0:
-        print('ALERT model_provider_'+code,file=sys.stderr,flush=True)
+def _provider_code_seen(code,supplier='-'):
+    """Count model calls in a row to one supplier rejected with the same code; any other outcome of a call to that
+    supplier ends its count (a call to another supplier does not: DashScope in arrears while DeepSeek answers still
+    alerts). One `ALERT model_provider_<code>` line on stderr at the third in a row, then every fiftieth, so arrears
+    or a revoked key shows in the alerts without a smoke run. Never raises: an alert that cannot be written must not
+    replace the outcome of the call that was being reported."""
+    try:
+        with _provider_code_lock:
+            if type(code) is not str or _PROVIDER_CODE.fullmatch(code) is None:
+                _provider_code_streak.pop(supplier,None)
+                return
+            streak=_provider_code_streak.get(supplier)
+            count=streak[1]+1 if streak is not None and streak[0]==code else 1
+            _provider_code_streak[supplier]=[code,count]
+        if count==PROVIDER_CODE_ALERT_AFTER or count>PROVIDER_CODE_ALERT_AFTER and (count-PROVIDER_CODE_ALERT_AFTER)%PROVIDER_CODE_ALERT_EVERY==0:
+            print('ALERT model_provider_'+code,file=sys.stderr,flush=True)
+    except Exception:
+        pass
 
 
 async def _rejected_response_code(connection,reader,deadline):
@@ -1274,7 +1283,9 @@ class MeteredDashScopeProvider:
             failure_reason='parse_error'
             raise ProviderUnknown('M4 original model outcome unknown') from None
         finally:
-            _provider_code_seen(observation.get('provider_code'))
+            # #2799: the configured key is never a code, whatever its form.
+            if type(observation.get('provider_code')) is str and self.config.api_key and self.config.api_key in observation['provider_code']:
+                observation['provider_code']='<other>'
             if 'sent_at' in observation:
                 sent=observation['sent_at']
                 first=observation.get('first_body_at')
@@ -1317,3 +1328,5 @@ class MeteredDashScopeProvider:
                     # Separate event preserves the existing UNKNOWN log format.
                     audit.warning('M4_NATIVE_ENVELOPE_SHAPE attempt_sha256=%s present_mask=%d extra_count=%d',
                                   attempt_sha,*envelope_shape)
+            # #2799: after every line above, so an alert can neither come before them nor take their place.
+            _provider_code_seen(observation.get('provider_code'),self.supplier.name)

@@ -27,9 +27,9 @@ QUESTION = [{'role': 'user', 'content': '北京有什么可看的？'}]
 
 @pytest.fixture(autouse=True)
 def fresh_streak():
-    _provider_code_seen(None)
+    provider._provider_code_streak.clear()
     yield
-    _provider_code_seen(None)
+    provider._provider_code_streak.clear()
 
 
 @pytest.mark.parametrize('body,expected', [
@@ -51,6 +51,12 @@ def fresh_streak():
     (dict(error=dict(code='')), '<other>'),
     (dict(error=dict(code=400)), '<other>'),
     (dict(error=dict(code=['Arrearage'])), '<other>'),
+    # What is shaped like a credential is not a code, whoever put it there (review of #2925).
+    (dict(error=dict(code='sk-' + 'a' * 32)), '<other>'),
+    (dict(error=dict(code='SK_live_0123456789abcdef')), '<other>'),
+    (dict(code='ak-0123456789abcdef'), '<other>'),
+    (dict(error=dict(code='InvalidApiKey')), 'InvalidApiKey'),
+    (dict(error=dict(code='skill_not_found')), 'skill_not_found'),
 ])
 def test_the_code_alone_and_only_when_it_looks_like_one(body, expected):
     assert provider_error_code(json.dumps(body, ensure_ascii=False).encode()) == expected
@@ -132,10 +138,57 @@ def test_three_rejected_calls_in_a_row_alert_and_a_good_call_between_them_does_n
     assert 'ALERT' not in capsys.readouterr().err
     rejected(tmp_path / 'third', 400, json.dumps(ARREARS).encode(), caplog)
     assert capsys.readouterr().err.splitlines() == ['ALERT model_provider_Arrearage']
-    assert provider._provider_code_streak == ['Arrearage', 3]
+    assert list(provider._provider_code_streak.values()) == [['Arrearage', 3]]
     # A call that ends any other way resets it.
     rejected(tmp_path / 'other', 200, b'data: not json\n\n', caplog, headers={'content-type': 'text/event-stream'})
-    assert provider._provider_code_streak == [None, 0]
+    assert provider._provider_code_streak == {}
+
+
+def test_each_supplier_is_counted_on_its_own(capsys):
+    """Review of #2925: with one count for all, DeepSeek answering between DashScope's rejections kept the arrears
+    alert from ever being printed."""
+    for _ in range(2):
+        _provider_code_seen('Arrearage', 'dashscope')
+        _provider_code_seen(None, 'deepseek')
+    assert capsys.readouterr().err == ''
+    _provider_code_seen('Arrearage', 'dashscope')
+    assert capsys.readouterr().err.splitlines() == ['ALERT model_provider_Arrearage']
+    # The same supplier answering ends its own count; the other supplier's count is its own.
+    _provider_code_seen(None, 'dashscope')
+    for _ in range(2):
+        _provider_code_seen('Arrearage', 'dashscope')
+        _provider_code_seen('insufficient_quota', 'deepseek')
+    assert capsys.readouterr().err == ''
+    _provider_code_seen('insufficient_quota', 'deepseek')
+    assert capsys.readouterr().err.splitlines() == ['ALERT model_provider_insufficient_quota']
+
+
+def test_an_alert_that_cannot_be_written_changes_nothing_of_the_call(tmp_path, caplog, monkeypatch):
+    """Review of #2925: the alert was printed first in the finally block and unguarded; a closed stderr replaced the
+    rejection and dropped the M4_MODEL_UNKNOWN line."""
+    class Closed:
+        def write(self, text):
+            raise ValueError('I/O operation on closed file')
+
+        def flush(self):
+            raise ValueError('I/O operation on closed file')
+    for index in range(2):
+        rejected(tmp_path / str(index), 400, json.dumps(ARREARS).encode(), caplog)
+    caplog.clear()
+    monkeypatch.setattr(provider.sys, 'stderr', Closed())
+    error, lines, budget = rejected(tmp_path / 'third', 400, json.dumps(ARREARS).encode(), caplog)
+    assert type(error) is ProviderUnknown and error.args == ('M4 model response rejected; billing unknown',)
+    assert [line.split()[0] for line in lines] == ['M4_MODEL_UNKNOWN', 'M4_MODEL_PROVIDER_CODE']
+    assert [row['state'] for row in budget.inspect()] == ['INTENT']
+
+
+def test_the_configured_key_is_never_logged_as_a_code(tmp_path, caplog, capsys):
+    """Whatever form the installed key has, a supplier echoing it where the code belongs gets `<other>`."""
+    assert provider_error_code(json.dumps(dict(error=dict(code=KEY))).encode()) in (KEY, '<other>')
+    for _ in range(3):
+        error, lines, _ = rejected(tmp_path / str(_), 401, json.dumps(dict(error=dict(code=KEY, message=MESSAGE))).encode(), caplog)
+    assert lines[-1].endswith('http_status=401 provider_code=<other>')
+    assert KEY not in caplog.text + capsys.readouterr().err + repr(error)
 
 
 class Reader:
@@ -217,6 +270,19 @@ def test_the_real_wire_does_not_wait_past_the_calls_own_deadline(monkeypatch):
     error, observation = wire(monkeypatch, http(400, json.dumps(ARREARS).encode())[:80], hang=True, timeout_seconds=0.04)
     assert error.reason in ('wire_status', 'wire_timeout')
     assert observation.get('provider_code', '-') == '-'
+
+
+def test_reading_the_body_stops_at_the_calls_own_deadline_and_the_rejection_stands(monkeypatch):
+    """Review of #2925: a deadline shorter than the body window, with a body that never finishes. The read ends
+    before the deadline (not after PROVIDER_ERROR_BODY_SECONDS), and what is raised is still the status rejection."""
+    import time
+    assert provider.PROVIDER_ERROR_BODY_SECONDS > 0.5
+    started = time.monotonic()
+    error, observation = wire(monkeypatch, http(400, json.dumps(ARREARS).encode())[:80], hang=True, timeout_seconds=0.5)
+    elapsed = time.monotonic() - started
+    assert error.reason == 'wire_status'
+    assert observation['provider_code'] == '-'
+    assert elapsed < 0.5, elapsed
 
 
 def test_an_accepted_response_is_read_as_before(monkeypatch):
