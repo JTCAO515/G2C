@@ -23,11 +23,16 @@ memory_inputs.consumes_sources with no selected source, and classed:
   other:*   not_json, not_object, optional_value, synthetic_only, system, native_tools, external_tools_disabled,
             messages, message_shape (a slot message with other fields, or non-text content quoting the prefix),
             unexplained (refused and none of the above found)
+  other:error:<class>  the deployed comparison itself raised something other than Denied (e.g. TypeError on an
+            endpoint that is a list): the real erasure would crash on this row instead of refusing it
   mismatch  this diagnosis found a reason but consumes_sources accepted (a tool error; expected 0)
 
 The first failing check wins, in the order memory_inputs applies them. Traveler originals are not loaded: a traveler
 message that quotes the prefix would be judged as a slot here (the deployed comparison skips it); such a row lands in
-'slot' or 'accepted', so 'slot' is an upper bound. Printed besides counts: for 'keys' the unknown and missing key
+'slot' or 'accepted'. Every refusal class is an upper bound, not only 'slot': memory_payload_plan.read_plan never
+compares some rows at all (a run already related through message references, trip derivation or an earlier row of
+the same run, and a payload equal to the message's own raw bytes), and this tool judges every row. '<oversize>' (over
+1 MiB, not fetched) is itself a refusal in the real flow. Printed besides counts: for 'keys' the unknown and missing key
 names, for 'model' the model names and endpoint hosts, for 'profile' the profile values -- each only when it looks like
 a field or model name, else '<other>'; plus sha256 of each source text and the worker image id. Never printed:
 account, scope, run or operation identifiers, digests of data, message text or any other JSON value.
@@ -46,9 +51,11 @@ MAX_INPUT = 1024 * 1024
 BATCH = 20
 DEADLINE = 90
 NAME = re.compile(r'[A-Za-z_][A-Za-z0-9_]{0,39}')
+MODULE = re.compile(r'[a-z_][a-z0-9_.]{0,60}')
 VALUE = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.@:/-]{0,63}')
 HOST = re.compile(r'https://([a-z0-9.-]{1,80})(/[A-Za-z0-9/_.-]{0,80})?')
-HEXLIKE = re.compile(r'[0-9A-Fa-f_]{16,}|.*[0-9]{6,}.*')
+HEXLIKE = re.compile(r'[0-9A-Fa-f_-]{16,}|.*[0-9]{6,}.*')   # digests, UUIDs and long numbers are never shown
+AT = re.compile(r'[^@]*@[0-9]{1,3}')   # '@' only as a version suffix (MODEL-TOOL-TURN-STREAM@2), never an address
 SOURCE_NAMES = ('cj_strict_json', 'cj_cleanup.memory_inputs')
 
 INPUTS = (('cj_run_record', 'usage_input_bytes', 'usage_command_bytes', 'NULL'),
@@ -82,6 +89,7 @@ def load(sources):
     core.Denied = type('Denied', (Exception,), {})
     names = ('cj_cleanup', 'cj_cleanup.core') + SOURCE_NAMES
     saved = {name: sys.modules[name] for name in names if name in sys.modules}
+    before = {name for name in sys.modules if name.startswith('cj_')}
     loaded = {}
     try:   # the imports inside the sources resolve to these modules only while they load
         sys.modules.update({'cj_cleanup': package, 'cj_cleanup.core': core})
@@ -92,6 +100,10 @@ def load(sources):
             sys.modules[name] = module
             exec(compile(sources[name], module.__file__, 'exec'), module.__dict__)
             loaded[name] = module
+        # Any other cj_ import would come from this (operator) image, not from the worker: refuse rather than mix.
+        extra = sorted({name for name in sys.modules if name.startswith('cj_')} - before - set(names))
+        if extra:
+            raise RuntimeError('worker sources import other modules: ' + ','.join(_shown(n, MODULE) for n in extra))
     finally:
         for name in names:
             sys.modules.pop(name, None)
@@ -101,7 +113,8 @@ def load(sources):
 
 
 def _shown(value, pattern):
-    ok = isinstance(value, str) and pattern.fullmatch(value) and not HEXLIKE.fullmatch(value)
+    ok = (isinstance(value, str) and pattern.fullmatch(value) and not HEXLIKE.fullmatch(value)
+          and ('@' not in value or AT.fullmatch(value)))
     return value if ok else '<other>'
 
 
@@ -123,9 +136,10 @@ def diagnose(mi, value):
             '-' + k for k in sorted(missing))
     if not all(mi._OPTIONAL[k](value[k]) for k in optional):
         return 'other:optional_value', ()
-    core = fields - optional
+    core = fields - optional   # always within _HK_LIO_FIELDS and holding _HK_FIELDS here
     if core not in (mi._HK_FIELDS, mi._HK_NATIVE_FIELDS, mi._HK_LIO_FIELDS):
-        return 'keys', tuple('+' + _shown(k, NAME) for k in sorted(core - mi._HK_FIELDS))
+        nearest = mi._HK_NATIVE_FIELDS if core <= mi._HK_NATIVE_FIELDS else mi._HK_LIO_FIELDS
+        return 'keys', tuple('-' + k for k in sorted(nearest - core))
     if (value['endpoint'], value['model']) not in mi.REGISTERED_MODELS:
         return 'model', (_shown(value['model'], VALUE) + '@' + _host(value['endpoint']),)
     if value['synthetic_only'] is not True:
@@ -174,6 +188,8 @@ def judge(mi, Denied, raw):
         refused = False
     except Denied:
         refused = True
+    except Exception as error:   # the deployed comparison would crash here, not refuse; only the class is shown
+        return 'other:error:' + _shown(type(error).__name__, NAME), ()
     try:
         value = mi.decode(raw)
     except Denied:
@@ -259,6 +275,10 @@ def main():
                          separators=(',', ':'), sort_keys=True))
     except (psycopg.Error, OSError, ValueError, RuntimeError, KeyError, SyntaxError) as error:
         detail = type(error).__name__ if isinstance(error, psycopg.Error) else str(error)
+        print(json.dumps(dict(result='MEMORY_INPUTS_REASONS_FAILED', detail=detail)), file=sys.stderr)
+        raise SystemExit(2)
+    except Exception as error:   # anything else: its class only, never its text
+        detail = type(error).__name__
         print(json.dumps(dict(result='MEMORY_INPUTS_REASONS_FAILED', detail=detail)), file=sys.stderr)
         raise SystemExit(2)
 

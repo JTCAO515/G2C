@@ -68,7 +68,11 @@ SLOT = PREFIX + json.dumps({'version': 'MEMORY-RUN-CONSUME@1', 'items': []})
     (lio(structured_profile='p.1', current_source_index=2), ('accepted', ())),
     (lio(extra_field=1), ('keys', ('+extra_field',))),
     (lio(endpoint=DROP), ('keys', ('-endpoint',))),
-    (lio(external_tools_disabled=DROP), ('keys', ('+answer_format_profile', '+native_turn_profile'))),
+    (lio(external_tools_disabled=DROP), ('keys', ('-external_tools_disabled',))),
+    (lio(native_tools=DROP), ('keys', ('-native_tools',))),
+    (lio(answer_format_profile=DROP, native_turn_profile=DROP), ('keys', ('-native_turn_profile',))),
+    (lio(native_turn_profile=DROP), ('keys', ('-native_turn_profile',))),
+    (lio(endpoint=['x']), ('other:error:TypeError', ())),
     (lio(discussion_preview_days=-1), ('other:optional_value', ())),
     (lio(model='qwen3.6-flash'), ('model', ('qwen3.6-flash@dashscope.aliyuncs.com',))),
     (lio(endpoint='http://x'), ('model', ('qwen3.8-flash@<other>',))),
@@ -243,3 +247,57 @@ def test_wrapper_fails_on_anything_but_the_tool_answer(code, out, monkeypatch, c
         returncode, stdout, stderr = code, out, b'boom'
     monkeypatch.setattr(module.subprocess, 'run', lambda *a, **k: Done())
     assert module.main([]) == 1
+
+
+@pytest.mark.parametrize('value', ['a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d', 'someone@example.com', 'x@abc'])
+def test_identifier_like_values_are_not_shown(value):
+    assert tool._shown(value, tool.VALUE) == '<other>'
+
+
+@pytest.mark.parametrize('value', ['MODEL-TOOL-TURN-STREAM@2', 'qwen3.8-flash', 'deepseek-flash', 'lio-user.1'])
+def test_field_like_values_are_shown(value):
+    assert tool._shown(value, tool.VALUE) == value
+
+
+def test_load_refuses_sources_importing_other_cj_modules(tmp_path, monkeypatch):
+    (tmp_path / 'cj_c9_probe_module.py').write_text('')
+    monkeypatch.syspath_prepend(str(tmp_path))
+    sources = dict(SOURCES)
+    sources['cj_cleanup.memory_inputs'] += '\nimport cj_c9_probe_module\n'
+    try:
+        with pytest.raises(RuntimeError, match='import other modules: cj_c9_probe_module'):
+            tool.load(sources)
+    finally:
+        sys.modules.pop('cj_c9_probe_module', None)
+
+
+class Shim:
+    """The deployed module with consumes_sources replaced."""
+    def __init__(self, mi, consumes):
+        self._mi, self.consumes_sources = mi, consumes
+
+    def __getattr__(self, name):
+        return getattr(self._mi, name)
+
+
+def test_mismatch_and_unexplained(loaded):
+    mi, denied = loaded
+
+    def refuse(*args):
+        raise denied('x')
+    assert tool.judge(Shim(mi, lambda *a: False), denied, json.dumps(lio(model='m')).encode()) == ('mismatch', ())
+    assert tool.judge(Shim(mi, refuse), denied, json.dumps(lio()).encode()) == ('other:unexplained', ())
+    assert tool.judge(Shim(mi, lambda *a: False), denied, b'\xff') == ('mismatch', ())
+
+
+def test_main_prints_only_the_class_of_an_unexpected_error(monkeypatch, capsys):
+    monkeypatch.setitem(tool.__dict__, 'WORKER_IMAGE', 'sha256:' + 'a' * 64)
+    monkeypatch.setitem(tool.__dict__, 'SOURCES', SOURCES)
+
+    def boom():
+        raise AttributeError('secret text')
+    monkeypatch.setattr(tool, 'operator', boom)
+    with pytest.raises(SystemExit):
+        tool.main()
+    err = capsys.readouterr().err
+    assert 'AttributeError' in err and 'secret' not in err
