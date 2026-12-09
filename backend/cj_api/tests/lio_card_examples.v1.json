@@ -369,6 +369,33 @@
     "observed_at": "2026-12-01"
    },
    "code": "card:url:url"
+  },
+  {
+   "id": "driver-only-filler",
+   "card": {
+    "kind": "driver",
+    "destination_zh": "ㅤ⠀"
+   },
+   "code": "card:character:destination_zh",
+   "code_only": true
+  },
+  {
+   "id": "driver-only-marks",
+   "card": {
+    "kind": "driver",
+    "destination_zh": "́︀"
+   },
+   "code": "card:character:destination_zh",
+   "code_only": true
+  },
+  {
+   "id": "driver-text-in-flag-tags",
+   "card": {
+    "kind": "driver",
+    "destination_zh": "外滩🏴󠁰󠁡󠁹󠁮󠁯󠁷󠁿"
+   },
+   "code": "card:character:destination_zh",
+   "code_only": true
   }
  ]
 }

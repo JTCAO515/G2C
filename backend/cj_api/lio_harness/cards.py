@@ -57,13 +57,20 @@ KINDS = {kind.key: kind for kind in (
 MIN_STEPS, MAX_STEPS = 2, 6
 
 # Control, format (zero-width, bidi), separator and private-use characters never go on a one-line field written by
-# code. A plain space does, and so do the joiner and selectors that emoji are built of; tag characters only inside a
-# flag (🏴 then tags then CANCEL TAG), so no hidden ASCII rides along. Unassigned code points (Cn) pass, so a newer
-# emoji than this Python knows does not drop a card; noncharacters do not. A one-line field needs at least one
-# visible letter, digit, mark, punctuation or symbol.
+# code. A plain space does, and so do the joiner and selectors that emoji are built of; tag characters only as one
+# of the three subdivision flags Unicode recommends (England, Scotland, Wales), so no hidden text rides along.
+# Unassigned code points (Cn) pass, so a newer emoji than this Python knows does not drop a card next to other text;
+# noncharacters do not. A one-line field needs at least one visible letter, digit, punctuation or symbol: marks,
+# fillers and default-ignorable characters do not count (a field of only a new emoji counts as empty: code fills
+# these fields, so that is acceptable).
 _BAD_CATEGORIES = {'Cc', 'Cf', 'Cs', 'Co', 'Zl', 'Zp'}
 _EMOJI_PARTS = {'\u200d', '\ufe0e', '\ufe0f'}
 _FLAG, _TAGS, _CANCEL_TAG = '\U0001F3F4', range(0xE0020, 0xE007F), '\U000E007F'
+_FLAG_TAGS = {''.join(chr(0xE0000 + ord(ch)) for ch in name) for name in ('gbeng', 'gbsct', 'gbwls')}
+# Letters and symbols that show nothing: Hangul fillers, the braille blank, and the default-ignorable ones that are not
+# format characters (variation selectors, the grapheme joiner, Mongolian selectors, Khmer inherent vowels).
+_INVISIBLE = {'\u3164', '\u115f', '\u1160', '\uffa0', '\u2800', '\u034f', '\u17b4', '\u17b5',
+              *map(chr, range(0x180b, 0x1810)), *map(chr, range(0xfe00, 0xfe10)), *map(chr, range(0xe0100, 0xe01f0))}
 
 
 def _noncharacter(ch):
@@ -79,7 +86,7 @@ def _bad_char(text):
             end = at + 1
             while end < len(text) and ord(text[end]) in _TAGS:
                 end += 1
-            if end >= len(text) or text[end] != _CANCEL_TAG:
+            if end >= len(text) or text[end] != _CANCEL_TAG or text[at + 1:end] not in _FLAG_TAGS:
                 return True
             at = end + 1
             continue
@@ -87,7 +94,7 @@ def _bad_char(text):
                 unicodedata.category(ch) in _BAD_CATEGORIES or unicodedata.category(ch) == 'Zs')):
             return True
         at += 1
-    return not any(unicodedata.category(ch)[0] in 'LNMPS' for ch in text if ch not in _EMOJI_PARTS)
+    return not any(unicodedata.category(ch)[0] in 'LNPS' and ch not in _INVISIBLE for ch in text)
 
 
 def _line_problem(value, field):
