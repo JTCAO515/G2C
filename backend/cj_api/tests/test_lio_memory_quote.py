@@ -3,6 +3,7 @@ import random
 import unittest
 
 from cj_api.lio_memory_quote import has_identifier, identifier_kinds, locate, verified
+from cj_api.text_numbers import fold_numbers
 
 TURNS = (
     '我对花生过敏，帮我找家不辣的餐厅',
@@ -165,6 +166,17 @@ class Identifier(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(identifier_kinds(text), frozenset())
                 self.assertFalse(has_identifier(text))
+
+
+class FoldNumbers(unittest.TestCase):
+    def test_every_way_of_writing_a_digit_becomes_ascii_and_offsets_point_back(self):
+        text = '电\u200b话：１３８\u00a0٠٠١٣–८०००\u2060'
+        folded, offsets = fold_numbers(text)
+        self.assertEqual(folded, '电话:138 0013-8000')
+        self.assertEqual(len(folded), len(offsets))
+        self.assertEqual([text[offset] for offset in offsets][:2], ['电', '话'])
+        self.assertEqual(text[offsets[folded.index('8000')]], '८')
+        self.assertEqual(fold_numbers(''), ('', []))
 
 
 if __name__ == '__main__':

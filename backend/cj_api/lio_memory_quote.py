@@ -14,15 +14,16 @@ five digits in a sentence with a word like "passport", "phone" or "卡号", is n
 numbers stay out because of their length or the way they are grouped. Some Chinese debit cards fail the Luhn check; they
 are still caught when the sentence says "card" or "卡号".
 
-`fold_numbers` is the one place that turns how a number may be written (zero-width characters, special spaces and dashes,
-full-width or non-ASCII digits) into plain ASCII; other checks that look for numbers should use it too (#2881).
+`text_numbers.fold_numbers` is the one place that turns how a number may be written (zero-width characters, special
+spaces and dashes, full-width or non-ASCII digits) into plain ASCII; the card masking of #2881 uses it too.
 """
 import re
 import unicodedata
 
+from .text_numbers import fold_numbers
+
 _SENTENCE_END = frozenset('。！？!?；;\n')
 _JOINERS = frozenset("-'‐‑’ʼ")   # one of these alone between two Latin letters joins a word: non-vegetarian, we're
-_DASHES = frozenset('‐‑‒–—―−﹘﹣－')
 
 
 def _clusters(text):
@@ -116,29 +117,6 @@ def verified(quote, original):
 
 
 # --- numbers ------------------------------------------------------------------------------------------------------
-def fold_numbers(text):
-    """`(folded, offsets)`: `text` with zero-width and other format characters removed, every decimal digit in any
-    script made ASCII, every special space made ' ' and every dash made '-', everything else NFKC; `offsets[i]` is where
-    `folded[i]` came from in `text`. Shared with the card masking of #2881 so both see the same numbers."""
-    folded, offsets = [], []
-    for offset, char in enumerate(text):
-        category = unicodedata.category(char)
-        if category == 'Cf':
-            continue
-        if category == 'Nd':
-            pieces = str(unicodedata.digit(char))
-        elif category == 'Zs' or char == '\t':
-            pieces = ' '
-        elif char in _DASHES or category == 'Pd':
-            pieces = '-'
-        else:
-            pieces = unicodedata.normalize('NFKC', char)
-        for piece in pieces:
-            folded.append(piece)
-            offsets.append(offset)
-    return ''.join(folded), offsets
-
-
 _GROUP = re.compile(r'[0-9]+(?:[Xx](?![A-Za-z]))?')
 _JOIN = re.compile(r' {0,2}[().\-]? {0,2}[()]? {0,2}')   # what may stand between two groups of one number
 _PASSPORT = re.compile(r'(?<![0-9A-Za-z])[A-Za-z]{1,2}[ \-]?[0-9]{7,8}(?![0-9A-Za-z])')
