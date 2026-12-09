@@ -2306,7 +2306,16 @@ private func developmentCleanupHash(_ value: Data) -> String {
         do {
             try LioAttractionReminderPurge.requireAbsent(snapshot, of: reminders)
             try LioAttractionReminderPurge.requireLegacyAbsent(snapshot)
-        } catch { throw CleanupFailure.unavailable }
+        } catch {
+            // A-8 (#2852): the native cleanup does not run again once confirmed, so whatever is still listed here
+            // (a reminder that went off between the read and the removal, or old sight reminders left by a build
+            // from before A-8 that ran the cleanup) is removed now, and the next pass reads again before the
+            // receipt. The same scope as the cleanup step: this account's prefix and the ones without a segment.
+            let notifications = LioSystemReminderNotifications()
+            try? LioAttractionReminderPurge.erase(snapshot, of: reminders, in: notifications)
+            try? LioAttractionReminderPurge.eraseLegacy(snapshot, in: notifications)
+            throw CleanupFailure.unavailable
+        }
         #endif
     }
 
