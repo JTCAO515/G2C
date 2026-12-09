@@ -119,8 +119,7 @@ def check_state(api, headers, database, auth, subject, scope, memory, root):
     keep_all = lambda database, scope, turns: turns
     erased = HarnessState(database, masker=keep_all).load(request)
     assert erased.stretch.turns == len(prior) - 1 and not erased.stretch.withheld, erased.stretch
-    assert [t.role for t in erased.history].count('traveler') == [t.role for t in state.history].count('traveler') - 1 \
-        or not clear, erased.history
+    assert [t.role for t in erased.history].count('traveler') == len(prior) - 1, erased.history
     assert HarnessState(database).load(request).stretch.withheld   # without a mask: the fence withholds everything
     print('PASS harness state on PG: a fenced original is left out even when the mask keeps every turn', flush=True)
 

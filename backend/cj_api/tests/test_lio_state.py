@@ -114,13 +114,25 @@ class Load(unittest.TestCase):
 
     def test_a_fenced_original_is_left_out_whatever_the_mask_says(self):
         """#2717: erasure keeps raw_input; the fence row is what marks the original. With or without the R mask."""
-        rows = chat(Row('m1', T0, 'We cannot eat peanuts'), Row('m2', T0, 'kept'))
+        rows = chat(Row('m0', T0 - timedelta(days=2), 'We are halal', reply='Noted.'),
+                    Row('m1', T0 - timedelta(days=2, hours=-1), 'Where is the Bund?', reply='On the river.'),
+                    Row('m2', T0, 'We cannot eat peanuts'), Row('m3', T0, 'kept'))
         keep_all = lambda database, scope, turns: turns
         for masker in (None, keep_all):
-            state = lio_state.HarnessState(FakeDatabase(rows, fenced={'m1'}), masker=masker).load(ask('m9'))
-            texts = [t.text for t in state.history]
+            unfenced = lio_state.HarnessState(FakeDatabase(rows), masker=masker).load(ask('m9'))
+            self.assertIn('We are halal', unfenced.earlier)               # the earlier summary would carry it
+            state = lio_state.HarnessState(FakeDatabase(rows, fenced={'m0', 'm2'}), masker=masker).load(ask('m9'))
             self.assertEqual([t.text for t in state.history if t.role == 'traveler'], ['kept'], masker)
-            self.assertNotIn('We cannot eat peanuts', ' '.join(texts) + state.earlier)
+            self.assertIn('Where is the Bund?', state.earlier)
+            self.assertNotIn('We are halal', state.earlier)
+            self.assertNotIn('We cannot eat peanuts', ' '.join(t.text for t in state.history) + state.earlier)
+            self.assertEqual((state.stretch.start_message_id, state.stretch.turns), ('m3', 1))
+
+    def test_a_fenced_current_message_is_still_the_question(self):
+        """The traveler's own current question stays (the publication fence still decides the turn)."""
+        rows = chat(Row('m1', T0, 'kept'))
+        state = lio_state.HarnessState(FakeDatabase(rows, fenced={'m9'})).load(ask('m9'))
+        self.assertEqual(([t.text for t in state.history if t.role == 'traveler'], state.stretch.turns), (['kept'], 1))
 
     def test_an_unreadable_fence_raises_like_the_messages(self):
         with self.assertRaises(DatabaseError):
