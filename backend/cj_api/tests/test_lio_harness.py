@@ -983,7 +983,7 @@ class AnswerChecks(unittest.TestCase):
         self.assertEqual([(check.key, check.mode) for check in verify.CHECKS], [
             ('not_empty', 'enforce'), ('write_claims', 'enforce'), ('no_internal_ids', 'enforce'), ('share_safe', 'enforce'),
             ('sourced', 'observe'), ('no_absolutes', 'observe'), ('invented_party', 'observe'), ('contract', 'observe'),
-            ('lost_passport_steps', 'observe')])
+            ('contract_labels', 'observe'), ('lost_passport_steps', 'observe')])
         with self.assertRaises(ValueError):
             verify.Check('x', lambda *a: (), 'sometimes')
         # An observing check is traced with its mode and the sentence it would stop, and nothing is done about it.
@@ -1177,6 +1177,52 @@ class AnswerChecks(unittest.TestCase):
         # Without a card there is nothing to point to; a plain contract asks for nothing.
         self.assertEqual(self.codes(checks.contract, 'Ask the embassy.', intent='entry_policy'), [])
         self.assertEqual(self.codes(checks.contract, 'Anything.', cards=[card]), [])
+
+    def test_contract_reads_the_day_in_the_usual_ways(self):
+        """#2656 follow-up 2: a Chinese answer writes 2026年12月1日, an English one Dec 1, 2026; both name the day."""
+        from cj_api.lio_harness import checks
+        from cj_api.lio_harness.data import FactCard
+        card = FactCard('entry-rules', 'entry', 'Visa-free for 30 days.',
+                        (Source('entry-1', '国家移民管理局：免签政策', 'https://www.nia.gov.cn/', '2026-12-01T10:00:00+08:00'),))
+        for text in ('以国家移民管理局为准（2026年12月1日核对）。', '以国家移民管理局为准，2026 年 12 月 1 日核对。',
+                     '国家移民管理局 2026年12月01日 公布。', 'Per the 国家移民管理局, checked Dec 1, 2026.',
+                     'Per nia.gov.cn, checked December 1, 2026.', 'Per nia.gov.cn (checked 1 Dec 2026).',
+                     'Per nia.gov.cn, checked 2026-12-01.'):
+            self.assertEqual(self.codes(checks.contract, text, intent='entry_policy', cards=[card]), [], text)
+        for text in ('以国家移民管理局为准（2026年12月10日核对）。', 'Per nia.gov.cn, checked Dec 11, 2026.',
+                     'Per nia.gov.cn, checked 2025-12-01.'):
+            self.assertEqual(self.codes(checks.contract, text, intent='entry_policy', cards=[card]),
+                             ['contract_missing:checked_on'], text)
+        self.assertEqual(checks.date_forms('not a date'), {'not a date'})
+        self.assertEqual(checks.date_forms(''), set())
+
+    def test_contract_labels_observe_the_words_of_each_element(self):
+        """#2656 follow-up 1: the text_label elements of the two-dimensional table, in a check of their own that only
+        observes, so the source elements of `contract` read as before."""
+        from cj_api.lio_harness import checks, contracts
+        from cj_api.lio_harness.data import FactCard
+        card = FactCard('entry-rules', 'entry', 'Visa-free for 30 days.',
+                        (Source('entry-1', 'National Immigration Administration', 'https://www.nia.gov.cn/', '2026-12-01'),))
+        self.assertEqual(self.codes(checks.contract_labels, 'Visa-free for 30 days, per nia.gov.cn.', intent='entry_policy',
+                                    cards=[card]), ['contract_missing:conclusion', 'contract_missing:conditions'])
+        self.assertEqual(self.codes(checks.contract_labels, 'You can stay 30 days if your passport is valid.',
+                                    intent='entry_policy', cards=[card]), [])
+        # A policy cell needs a source: without a fact card nothing is checked.
+        self.assertEqual(self.codes(checks.contract_labels, 'Visa-free.', intent='entry_policy'), [])
+        self.assertEqual(self.codes(checks.contract_labels, 'Take line 2.', intent='city_transport'),
+                         ['contract_missing:conclusion', 'contract_missing:steps', 'contract_missing:payment',
+                          'contract_missing:fallback'])
+        self.assertEqual(self.codes(checks.contract_labels, 'Anything.'), [])
+        # A cut-off draft is not_empty's to report.
+        from cj_api.lio_harness.data import Draft
+        from cj_api.lio_harness.router import Route
+        cut = Draft('Take line 2', finish='length')
+        self.assertEqual(checks.contract_labels(cut, ask('q'), TurnState(), Route(intents.BY_KEY['city_transport']), ()), ())
+        # Both contract checks observe; an element moved to enforce needs a check of its own that enforces.
+        modes = {check.key: check.mode for check in verify.CHECKS}
+        self.assertEqual((modes['contract'], modes['contract_labels']), ('observe', 'observe'))
+        self.assertEqual({element.mode for cells in contracts.CONTRACTS.values() for cell in cells.values()
+                          for element in cell.must}, {'observe'})
 
     def test_an_internal_id_is_retried_not_hidden(self):
         """#2655: the old chain hid the whole reply when an internal identifier showed; now the model writes it again."""

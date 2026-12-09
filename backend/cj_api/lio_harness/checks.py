@@ -297,21 +297,104 @@ def channel_names(sources):
     return names
 
 
+_MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
+           'November', 'December')
+
+
+def date_forms(observed):
+    """The ways an answer may write the day of `observed` ('2026-12-01T10:00:00+08:00'): 2026-12-01, 2026年12月1日
+    (or 01日), Dec 1, 2026, December 1, 2026, 1 Dec 2026. Lower case. A value that is not a date is only itself."""
+    head = (observed or '')[:10]
+    match = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})', head)
+    if not match or not 1 <= int(match.group(2)) <= 12:
+        return {head.lower()} if head else set()
+    year, month, day = match.group(1), int(match.group(2)), int(match.group(3))
+    forms = {head, f'{year}年{month}月{day}日', f'{year}年{month:02d}月{day:02d}日', f'{year}/{month}/{day}'}
+    for name in (_MONTHS[month - 1], _MONTHS[month - 1][:3]):
+        forms |= {f'{name} {day}, {year}', f'{name} {day} {year}', f'{day} {name} {year}', f'{day} {name}, {year}'}
+    return {form.lower() for form in forms}
+
+
+def _squeezed(text):
+    """Lower case, every run of whitespace one space, no space next to 年月日 (so '2026 年 12 月 1 日' still matches)."""
+    return re.sub(r'\s*([年月日])\s*', r'\1', re.sub(r'\s+', ' ', text.lower()))
+
+
+_SOURCE_ORDER = ('title', 'url', 'observed_at')  # problems in this order, whatever the order of the cell
+
+
+def _source_missing(attr, text, sources):
+    """None when the answer shows the value of `attr` of some source (or no source has one); otherwise the value
+    to name in the problem."""
+    if attr == 'observed_at':
+        values = [source.observed_at for source in sources if source.observed_at]
+        found = any(form in _squeezed(text) for value in values for form in date_forms(value))
+        return None if not values or found else values[0][:10]
+    if attr == 'url':
+        values = [source.url for source in sources if source.url]
+        hosts = {match.group(1).lower() for match in map(_HOST.match, values) if match}
+        found = any(value.lower() in text.lower() for value in values) or any(host in text.lower() for host in hosts)
+        return None if not values or found else values[0]
+    names = channel_names(sources)
+    return None if not names or any(name in text.lower() for name in names) else sorted(names)[0]
+
+
+_SOURCE_PROBLEMS = {
+    'title': 'Name the official channel from the fact card so the traveler can check it there.',
+    'url': 'Give the link of the official channel from the fact card ({}).',
+    'observed_at': 'Say on which date the fact card was checked ({}).',
+}
+
+
+def _cell(route, sources):
+    """The traveler cell of this turn's contract (#2837), or None when it has nothing to check this turn."""
+    from .contracts import cell
+    wanted = cell(route.intent.contract)
+    if wanted is None or ('source' in wanted.requires and not sources):
+        return None
+    return wanted
+
+
 def contract(draft, request, state, route, cards):
-    """The elements of the output contract that code can see: a named official channel and a checked-on date, when
-    this turn's fact cards give them. The other elements (conclusion, steps, payment, fallback) are not checked."""
-    from .intents import CONTRACTS
-    wanted = CONTRACTS[route.intent.contract]
+    """The `source:` elements of the turn's contract (#2837, `contracts.CONTRACTS[key]['traveler']`): what the fact
+    cards give that the answer should pass on (the official channel, its link, the day it was checked). A cell that
+    requires a source is skipped on a turn without one; an element whose value no source has is not checked."""
     sources = [source for card in cards for source in card.sources]
-    text = draft.text.lower()
+    wanted = _cell(route, sources)
+    if wanted is None:
+        return ()
+    attrs = {element.how.partition(':')[2]: element for element in wanted.must if element.how.startswith('source:')}
     problems = []
-    if 'official_channel' in wanted and sources:
-        if not any(name in text for name in channel_names(sources)):
-            problems.append(Problem('contract_missing:official_channel', 'Name the official channel from the fact '
-                                                                         'card so the traveler can check it there.'))
-    if 'checked_on' in wanted and sources:
-        dates = [source.observed_at[:10] for source in sources if source.observed_at]
-        if dates and not any(day in draft.text for day in dates):
-            problems.append(Problem('contract_missing:checked_on', 'Say on which date the fact card was checked ('
-                                                                   + dates[0] + ').'))
+    for attr in (attr for attr in _SOURCE_ORDER if attr in attrs):
+        value = _source_missing(attr, draft.text, sources)
+        if value is not None:
+            problems.append(Problem('contract_missing:' + attrs[attr].key, _SOURCE_PROBLEMS[attr].format(value)))
     return tuple(problems)
+
+
+_NOT_WHOLE = ('length', 'content_filter', 'step_limit')
+_LABEL_PROBLEMS = {
+    'conclusion': 'Start with the answer itself: can the traveler do it or not.',
+    'conditions': 'Say what the answer depends on (the conditions the traveler has to meet).',
+    'steps': 'Give the steps in order.',
+    'payment': 'Say how to pay.',
+    'fallback': 'Say what to do if this does not work.',
+    'action_first': 'Say first whom to call (110, 120 or 119).',
+}
+
+
+def contract_labels(draft, request, state, route, cards):
+    """The `text_label` elements of the turn's contract (#2837): words that usually mark a conclusion, the conditions,
+    the steps, how to pay, a fallback, or a number to call. Weak evidence (a model can write the word and not the
+    thing), so this check observes only. A draft that is not a whole answer (empty, cut off, stopped) is `not_empty`'s
+    to report: what it lacks says nothing about the contract."""
+    if not draft.text.strip() or draft.finish in _NOT_WHOLE:
+        return ()
+    wanted = _cell(route, [source for card in cards for source in card.sources])
+    if wanted is None:
+        return ()
+    text = draft.text.lower()
+    return tuple(Problem('contract_missing:' + element.key,
+                         _LABEL_PROBLEMS.get(element.key, 'The answer leaves out: ' + element.key + '.'))
+                 for element in wanted.must
+                 if element.how == 'text_label' and not any(label.lower() in text for label in element.labels))
