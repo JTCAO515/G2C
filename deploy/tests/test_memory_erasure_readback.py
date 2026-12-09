@@ -23,7 +23,7 @@ def wrapper():
 
 def statements():
     found = [tool.CLEANUP_OPERATIONS, tool.CLEANUP_STEPS, tool.FENCE, tool.MANIFEST, tool.ITEMS]
-    found += [tool.INPUT_ROWS.format(table=t, column=c) for t, c in tool.INPUTS]
+    found += [tool.INPUT_ROWS.format(table=t, column=c, command=m, kind=k) for t, c, m, k in tool.INPUTS]
     return found
 
 
@@ -36,12 +36,19 @@ def test_every_statement_is_a_plain_select(text):
 
 
 def test_inputs_are_the_three_registered_payload_columns():
-    assert tool.INPUTS == (('cj_run_record', 'usage_input_bytes'), ('cj_run_step_usage', 'input_bytes'),
-                           ('cj_run_metered_operation', 'input_bytes'))
+    assert tool.INPUTS == (('cj_run_record', 'usage_input_bytes', 'usage_command_bytes', "''"),
+                           ('cj_run_step_usage', 'input_bytes', 'command_bytes', "''"),
+                           ('cj_run_metered_operation', 'input_bytes', 'command_bytes', 't.kind'))
     # The same columns the cleanup plan reads (memory_payload_plan) and 0045 lets cleanup erase.
     erasure = (ROOT / 'backend' / 'migrations' / '0045_memory_payload_erasure.sql').read_text()
-    for table, column in tool.INPUTS:
+    for table, column, _, _ in tool.INPUTS:
         assert table in erasure and column in erasure
+    # read_plan skips runs without a usage command; so does the tool (they are <no_usage>, not erased).
+    plan = (ROOT / 'backend' / 'cleanup' / 'cj_cleanup' / 'memory_payload_plan.py').read_text()
+    assert '{command_col} IS NOT NULL' in plan
+    for table, column, command, _ in tool.INPUTS:
+        text = tool.INPUT_ROWS.format(table=table, column=column, command=command, kind="''")
+        assert "WHEN t.%s IS NULL THEN 'no_usage'" % command in text
 
 
 def test_tool_takes_no_input():
@@ -58,6 +65,9 @@ def test_tool_takes_no_input():
     (b'\xff\xfe', 'not_json'),
     (b'{"messages":', 'not_json'),
     (memoryview(b'{"x":1}'), 'x'),
+    (b'{"' + b'a' * 41 + b'":1}', '<other>'),                              # longer than a field name
+    (b'{"a3f9c0d1e2b4a5f6":1,"user_1234567":2,"ok":3}', '<other>,ok'),     # digests and ids
+    (b'{"response_format_sha256":1}', 'response_format_sha256'),
 ])
 def test_input_class_is_its_key_names_only(raw, expected):
     assert tool._keys(raw) == expected
@@ -78,6 +88,7 @@ class Cursor:
         self.db.log.append(text)
         assert params == (tool.MAX_INPUT, tool.MAX_INPUT)
         table = re.search(r'FROM (\w+) t', text).group(1)
+        assert ('t.kind' in text) == (table == 'cj_run_metered_operation')
         self.rows = list(self.db.inputs[table])
 
     def fetchmany(self, n):
@@ -97,12 +108,14 @@ class Rows:
 
 
 class FakeDB:
-    def __init__(self, read_only='on'):
-        self.read_only, self.log, self.named, self.depth = read_only, [], [], 0
+    def __init__(self, read_only='on', superuser='on'):
+        self.read_only, self.superuser, self.log, self.named, self.depth = read_only, superuser, [], [], 0
         self.inputs = {
-            'cj_run_record': [('read', b'{"messages":[],"response_mode":"lio-answer.1"}'), ('erased', None)],
-            'cj_run_step_usage': [('read', b'{"messages":[]}')] * 250 + [('oversize', None)],
-            'cj_run_metered_operation': [('read', b'{"messages":[],"structured_profile":{}}'), ('read', b'[]')],
+            'cj_run_record': [('', 'read', b'{"messages":[],"response_mode":"lio-answer.1"}'), ('', 'erased', None),
+                              ('', 'no_usage', None), ('', 'no_usage', None)],
+            'cj_run_step_usage': [('', 'read', b'{"messages":[]}')] * 250 + [('', 'oversize', None)],
+            'cj_run_metered_operation': [('model', 'read', b'{"messages":[],"structured_profile":{}}'),
+                                         ('memory', 'read', b'[]'), ('odd', 'read', b'{"x":1}')],
         }
 
     @contextlib.contextmanager
@@ -122,6 +135,8 @@ class FakeDB:
             return None
         if 'transaction_read_only' in text:
             return Rows([(self.read_only == 'on',)])
+        if 'is_superuser' in text:
+            return Rows([(self.superuser == 'on',)])
         if text is tool.CLEANUP_OPERATIONS:
             return Rows([(4, 0, 0, 1)])
         if text is tool.CLEANUP_STEPS:
@@ -145,9 +160,10 @@ def test_readback_runs_in_one_read_only_transaction_and_prints_counts_only():
     assert got['erasure'] == dict(fence={'action': 4, 'item': 4}, fence_action=4, manifest=4, manifest_scopes=1,
                                   action_equals_manifest=True, item_status={'withdrawn': 4})
     assert got['inputs'] == {
-        'cj_run_record.usage_input_bytes': {'<erased>': 1, 'messages,response_mode': 1},
+        'cj_run_record.usage_input_bytes': {'<no_usage>': 2, '<erased>': 1, 'messages,response_mode': 1},
         'cj_run_step_usage.input_bytes': {'messages': 250, '<oversize>': 1},
-        'cj_run_metered_operation.input_bytes': {'messages,structured_profile': 1, 'not_object': 1},
+        'cj_run_metered_operation.input_bytes': {'model:messages,structured_profile': 1, 'memory:not_object': 1,
+                                                 '<other>:x': 1},
     }
     assert len(db.named) == 3
     text = json.dumps(got)
@@ -157,6 +173,18 @@ def test_readback_runs_in_one_read_only_transaction_and_prints_counts_only():
 def test_readback_refuses_a_writable_transaction():
     with pytest.raises(RuntimeError, match='read-only'):
         tool.readback(FakeDB(read_only='off'))
+
+
+def test_readback_refuses_anyone_but_the_superuser_operator():
+    with pytest.raises(RuntimeError, match='operator'):
+        tool.readback(FakeDB(superuser='off'))
+
+
+def test_readback_stops_at_its_deadline(monkeypatch):
+    clock = iter([0.0] + [0.0] * 3 + [tool.DEADLINE + 1] * 1000)
+    monkeypatch.setattr(tool.time, 'monotonic', lambda: next(clock))
+    with pytest.raises(RuntimeError, match='longer than'):
+        tool.readback(FakeDB())
 
 
 def test_wrapper_takes_no_arguments(capsys):

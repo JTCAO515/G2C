@@ -1,10 +1,12 @@
 """Read-only counts behind the Hong Kong memory-erasure 503s (P0, R lane note r-p0-memory-erasure-503.md).
 
 Runs inside g2c-beta-postgres-1 with the operator connection of /local-pg/local-db.env, like signin_db_tool.py;
-standalone (psycopg and the standard library only), because deploy/release-tools/memory-erasure-readback.py passes
-it with `python -B -c`. It takes no input: every statement is fixed here, nothing from stdin or argv reaches SQL.
+standalone (psycopg and the standard library only), because deploy/release-tools/memory-erasure-readback.py sends
+its source on stdin to `python -B -`. It takes no input: every statement is fixed here, nothing from argv reaches SQL.
 
-One REPEATABLE READ READ ONLY transaction, statement_timeout 20s. Prints one JSON line of counts, states, cleanup
+One REPEATABLE READ READ ONLY transaction as the superuser operator (the tables are FORCE RLS: anyone else would read
+zero rows), statement_timeout 20s per statement and a 90 s limit on the whole read checked between batches; it holds
+AccessShareLock while it runs, so not during a deployment or migration. Prints one JSON line of counts, states, cleanup
 target names and top-level JSON key names. Never printed: account, scope, subject, item, operation, action or run
 identifiers, digests, row content or any JSON value. Scopes are only counted, never listed.
 
@@ -13,21 +15,26 @@ identifiers, digests, row content or any JSON value. Scopes are only counted, ne
   erasure   cj_memory_erasure_fence rows by kind, cj_memory_erasure_manifest rows, and the cj_memory_item status of
             each manifest item ('missing' when the item row is gone)
   inputs    for the scopes named in the manifest: the stored original model inputs of cj_run_record
-            (usage_input_bytes), cj_run_step_usage and cj_run_metered_operation (input_bytes), grouped by their set of
-            top-level JSON keys; erased (NULL), oversize, non-JSON and non-object inputs are counted by class
+            (usage_input_bytes), cj_run_step_usage and cj_run_metered_operation (input_bytes; per operation kind),
+            grouped by their set of top-level JSON keys. Like the cleanup plan (memory_payload_plan.read_plan) a run
+            without a usage command is not an input: counted as <no_usage>. Erased (input NULL under a command),
+            oversize, non-JSON and non-object inputs are counted by class
 """
 import json
 from pathlib import Path
 import re
 import sys
+import time
 
 import psycopg
 
-MAX_INPUT = 4 * 1024 * 1024   # larger inputs are counted as 'oversize' and never fetched
-BATCH = 200
+MAX_INPUT = 1024 * 1024   # larger inputs are counted as 'oversize' and never fetched
+BATCH = 20                # at most 20 MiB of inputs in hand: the PG container's limit is 768 MiB, shared with PG
+DEADLINE = 90             # seconds for the whole read
 # A cleanup target or a top-level key is printed only when it looks like a field name; anything else is '<other>'.
 TARGET = re.compile(r'[a-z][a-z0-9_-]{0,40}(/[a-z][a-z0-9_-]{0,60})?')
-KEY = re.compile(r'[A-Za-z_][A-Za-z0-9_]{0,63}')
+KEY = re.compile(r'[A-Za-z_][A-Za-z0-9_]{0,39}')
+HEXLIKE = re.compile(r'[0-9A-Fa-f_]{16,}|.*[0-9]{6,}.*')   # digests and ids are '<other>' even when KEY matches
 STATES = ('in_progress', 'unknown', 'failed', 'confirmed')
 ITEM_STATES = ('active', 'candidate', 'disabled', 'withdrawn')
 
@@ -50,14 +57,19 @@ SELECT coalesce(i.status, 'missing'), count(*)
 FROM cj_memory_erasure_manifest m LEFT JOIN cj_memory_item i ON (i.scope, i.item_id)=(m.scope, m.item_id)
 GROUP BY 1 ORDER BY 1
 """
-# (table, column): fixed pairs only.
-INPUTS = (('cj_run_record', 'usage_input_bytes'), ('cj_run_step_usage', 'input_bytes'),
-          ('cj_run_metered_operation', 'input_bytes'))
+# (table, input column, command column, kind expression): fixed only. The command columns are the ones read_plan
+# requires; cj_run_metered_operation.kind is one of model/tool/memory (0017), read_plan compares only 'model'.
+INPUTS = (('cj_run_record', 'usage_input_bytes', 'usage_command_bytes', "''"),
+          ('cj_run_step_usage', 'input_bytes', 'command_bytes', "''"),
+          ('cj_run_metered_operation', 'input_bytes', 'command_bytes', 't.kind'))
 INPUT_ROWS = """
-SELECT CASE WHEN t.{column} IS NULL THEN 'erased' WHEN octet_length(t.{column})>%s THEN 'oversize' ELSE 'read' END,
-       CASE WHEN t.{column} IS NOT NULL AND octet_length(t.{column})<=%s THEN t.{column} END
+SELECT {kind},
+       CASE WHEN t.{command} IS NULL THEN 'no_usage' WHEN t.{column} IS NULL THEN 'erased'
+            WHEN octet_length(t.{column})>%s THEN 'oversize' ELSE 'read' END,
+       CASE WHEN t.{command} IS NOT NULL AND octet_length(t.{column})<=%s THEN t.{column} END
 FROM {table} t WHERE t.scope IN (SELECT DISTINCT scope FROM cj_memory_erasure_manifest)
 """
+OPERATION_KINDS = ('', 'model', 'tool', 'memory')
 
 
 def operator():
@@ -69,7 +81,8 @@ def operator():
 
 
 def _name(value, pattern):
-    return value if isinstance(value, str) and pattern.fullmatch(value) else '<other>'
+    ok = isinstance(value, str) and pattern.fullmatch(value) and not (pattern is KEY and HEXLIKE.fullmatch(value))
+    return value if ok else '<other>'
 
 
 def _keys(raw):
@@ -87,25 +100,33 @@ def _add(counts, key, n=1):
     counts[key] = counts.get(key, 0) + n
 
 
-def inputs(db, table, column):
+def inputs(db, table, column, command, kind, deadline):
     classes = {}
     with db.cursor(name='c9_' + table) as rows:   # server-side cursor: inputs arrive in batches
-        rows.execute(INPUT_ROWS.format(table=table, column=column), (MAX_INPUT, MAX_INPUT))
+        rows.execute(INPUT_ROWS.format(table=table, column=column, command=command, kind=kind), (MAX_INPUT, MAX_INPUT))
         while True:
+            if time.monotonic() > deadline:
+                raise RuntimeError('read took longer than %d s' % DEADLINE)
             batch = rows.fetchmany(BATCH)
             if not batch:
                 break
-            for kind, raw in batch:
-                _add(classes, _keys(raw) if kind == 'read' else '<' + kind + '>')
+            for operation, state, raw in batch:
+                label = _keys(raw) if state == 'read' else '<' + state + '>'
+                if operation:
+                    label = (operation if operation in OPERATION_KINDS else '<other>') + ':' + label
+                _add(classes, label)
     return dict(sorted(classes.items(), key=lambda pair: (-pair[1], pair[0])))
 
 
 def readback(db):
+    deadline = time.monotonic() + DEADLINE
     with db.transaction():
         db.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
         db.execute("SET LOCAL statement_timeout='20s'")
         if db.execute("SELECT current_setting('transaction_read_only')='on'").fetchone()[0] is not True:
             raise RuntimeError('read-only transaction required')
+        if db.execute("SELECT current_setting('is_superuser')='on'").fetchone()[0] is not True:
+            raise RuntimeError('local PostgreSQL operator required')   # FORCE RLS would show zero rows
         total, blocked, no_step, subjects = db.execute(CLEANUP_OPERATIONS).fetchone()
         steps = {}
         for target, state, n in db.execute(CLEANUP_STEPS).fetchall():
@@ -113,7 +134,8 @@ def readback(db):
         fence = {(kind if KEY.fullmatch(kind) else '<other>'): n for kind, n in db.execute(FENCE).fetchall()}
         manifest, scopes = db.execute(MANIFEST).fetchone()
         items = {(s if s in ITEM_STATES + ('missing',) else '<other>'): n for s, n in db.execute(ITEMS).fetchall()}
-        found = {table + '.' + column: inputs(db, table, column) for table, column in INPUTS}
+        found = {table + '.' + column: inputs(db, table, column, command, kind, deadline)
+                 for table, column, command, kind in INPUTS}
     return dict(
         cleanup=dict(memory_operations=total, blocked=blocked, without_steps=no_step, subjects=subjects, steps=steps),
         erasure=dict(fence=fence, fence_action=fence.get('action', 0), manifest=manifest, manifest_scopes=scopes,
