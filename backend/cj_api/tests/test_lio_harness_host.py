@@ -405,15 +405,17 @@ class FromTheProvider(unittest.TestCase):
             return error
         marked = lambda error: getattr(error, 'content_filtered', None) is True
         with mock.patch('cj_agent.provider.content_filtered', marked, create=True):
-            worker = Worker([withheld(), withheld()])
+            worker = Worker([withheld()])
             outcome, lines = logged(self, lambda: run('What should I wear to a temple?', worker))
-            # The skeleton's own handling for now: one retry, then the conservative answer; the RUN completes.
+            # The failure handling of #2655: a refused answer is not asked for again; the conservative answer, and the
+            # RUN completes.
             self.assertEqual([kind for kind, _ in worker.events], ['text_delta', 'completed'])
-            self.assertEqual(lines, ['LIO_HARNESS_MODEL_FILTERED run_id=run-1 step=0', 'LIO_HARNESS_MODEL_FILTERED run_id=run-1 step=0',
+            self.assertEqual(worker.script, [])
+            self.assertEqual(lines, ['LIO_HARNESS_MODEL_FILTERED run_id=run-1 step=0',
                                      'LIO_HARNESS_TURN run_id=run-1 outcome=conservative intent=general'])
             # An emergency keeps its reviewed lines.
             from cj_message.lio_safety import supplement
-            worker = Worker([withheld(), withheld()])
+            worker = Worker([withheld()])
             run('I lost my passport in a taxi', worker)
             self.assertEqual(worker.events[0], ('text_delta', supplement('I lost my passport in a taxi', '', 'en').strip()))
             # Any other unknown outcome of the model call still ends the RUN as the worker decides.
