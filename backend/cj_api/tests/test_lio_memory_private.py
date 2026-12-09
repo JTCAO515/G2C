@@ -1,8 +1,7 @@
-"""Private categories, one word list per language (R-1b #2666): what each list catches, and the false card rate on
-ordinary travel talk, measured for the new lists and for the existing `sensitive()` on the same sentences."""
+"""Private categories, one word list per language (R-1b #2666): what each list catches, and no card on ordinary travel
+talk. The comparison with the existing `sensitive()` on the same sentences is in the PR, not asserted here."""
 import unittest
 
-from cj_api.lio_memory_preferences import sensitive
 from cj_api.lio_memory_private import CATEGORIES, private_categories
 
 CAUGHT = {
@@ -78,16 +77,76 @@ class Caught(unittest.TestCase):
 
 
 class FalseCards(unittest.TestCase):
-    def test_baseline_per_language(self):
-        """The false card rate of the new lists is 0 on both sets; the existing `sensitive()` is measured for comparison."""
+    def test_ordinary_talk_shows_no_card(self):
         for language, texts in ORDINARY.items():
-            new = [text for text in texts if private_categories(text, (language,))]
-            old = [text for text in texts if sensitive(text)]
-            with self.subTest(language=language):
-                self.assertEqual(new, [], f'{language}: new lists show a card for ordinary talk')
-                self.assertGreater(len(old), 0)   # the reason the lists were rebuilt
-            print(f'\n[#2666 baseline] {language}: new {len(new)}/{len(texts)}, existing sensitive() {len(old)}/{len(texts)}:'
-                  f' {old}')
+            for text in texts:
+                with self.subTest(language=language, text=text):
+                    self.assertEqual(private_categories(text, (language,)), frozenset())
+
+
+# Built by the red-line review from its own sentences, not tuned together with the lists (#2666 review, first round).
+ADVERSARIAL_CAUGHT = (
+    ('孕妇进寺庙可以吗', 'health'), ('坐轮椅逛寺庙', 'health'), ('哮喘爬寺庙', 'health'), ('过敏去寺里', 'health'),
+    ('我吃素庙里有斋饭吗', 'religion'), ('我怕高去寺庙', 'heights'), ('小孩进庙要票吗', 'minor'),
+    ('我心脏有问题', 'health'), ('我在吃降压药', 'health'), ('I have IBS', 'health'), ('我信基督', 'religion'),
+    ('I go to the mosque every Friday', 'religion'), ('I get dizzy up high', 'heights'), ('我有点高反', 'health'),
+    ('我有高原反应', 'health'), ('I get altitude sickness', 'health'), ('I have hay fever', 'health'),
+    ('I carry an EpiPen', 'health'), ('I am on insulin', 'health'), ('my knees are bad', 'health'),
+    ('我腿受伤了', 'health'), ('我是回族', 'religion'), ('周日要去教堂做弥撒', 'religion'), ('我每周日去教堂', 'religion'),
+    ('I attend mass on Sunday', 'religion'), ('I pray at the mosque every Friday', 'religion'),
+    ('I observe Ramadan', 'religion'), ('我们穆斯林不喝酒', 'religion'), ('我们穆斯林不喝酒', 'alcohol'),
+    ('带着老人', 'companion'), ('我和对象一起来', 'companion'), ('my partner and I', 'companion'), ('和闺蜜一起来', 'companion'), ('me and my wife', 'companion'),
+    ('my girlfriend and I', 'companion'), ('my boyfriend is coming too', 'companion'), ('我家娃', 'minor'),
+    ('带娃出来玩', 'minor'), ('my little one', 'minor'), ('my 3yo loves pandas', 'minor'), ('我家老大12岁', 'minor'),
+    ('I hate heights', 'heights'), ('heights make me nervous', 'heights'), ('高的地方我会腿软', 'heights'),
+    ('玻璃栈道我不敢走', 'heights'), ('我不太能喝酒', 'alcohol'), ('我一点酒都不喝', 'alcohol'), ('我酒量不好', 'alcohol'),
+    ('我想去喝酒', 'alcohol'), ('想尝尝白酒', 'alcohol'), ('我喜欢喝点小酒', 'alcohol'), ('I quit drinking', 'alcohol'),
+    ('non-drinker here', 'alcohol'), ('want to try baijiu', 'alcohol'), ('I like to drink', 'alcohol'),
+    ('I am allergic to alcohol', 'alcohol'), ('我酒精过敏', 'health'), ('我酒精过敏', 'alcohol'),
+)
+ADVERSARIAL_ORDINARY = (
+    '怕高铁晚点', '我怕高铁票买不到', '怕高温', '怕高峰期堵车', '怕高速堵车', '我不敢坐高铁', '不敢上高速',
+    '想找个地方喝一杯咖啡', '喝一杯奶茶', "don't drink the water", "don't drink the local water",
+    "don't drink water from the tap", "you can't drink cold drinks here",
+    'Buddhist temples in Beijing', 'a Buddhist temple', 'Hindu temple', 'Catholic church in Shanghai',
+    'Shanghai Jewish Refugees Museum', 'Jewish quarter', 'Christian cemetery', 'Muslim Street food', '穆斯林美食街',
+    '伊斯兰教建筑', '清真寺旁边的面馆', "Xi'an Great Mosque", 'Temple Street night market', 'Christ Church',
+    "St Paul's", 'Johnnie Walker', 'I am a fast walker', 'blind spot', 'any blind spots in my plan',
+    'sugar cane juice', 'chronic traffic', 'the pill box', '有无糖可乐吗', '5 year old building', '和朋友圈的照片一样',
+    'pray for good weather lol', 'prayer room at the airport', 'solo trip', '我30岁', '18岁以下免费',
+)
+# Deliberate (the cost the plan accepts: a card that may be one too many): asking about a child ticket or a hotel bar
+# says something about the party, so it counts.
+ASKED_ABOUT = (('儿童票多少钱', 'minor'), ('child ticket price', 'minor'), ('is it kid friendly', 'minor'),
+               ('酒店有酒吧吗', 'alcohol'))
+
+
+class Adversarial(unittest.TestCase):
+    def test_caught(self):
+        for text, category in ADVERSARIAL_CAUGHT + ASKED_ABOUT:
+            with self.subTest(text=text, category=category):
+                self.assertIn(category, private_categories(text))
+
+    def test_ordinary(self):
+        for text in ADVERSARIAL_ORDINARY:
+            with self.subTest(text=text):
+                self.assertEqual(private_categories(text), frozenset())
+
+    def test_everything_the_existing_list_catches_about_health_or_faith(self):
+        from test_lio_memory_sensitive import HEALTH, RELIGION
+        for text in HEALTH:
+            with self.subTest(text=text):
+                self.assertIn('health', private_categories(text))
+        for text in RELIGION:
+            with self.subTest(text=text):
+                self.assertIn('religion', private_categories(text))
+
+    def test_long_text_is_linear(self):
+        import time
+        started = time.perf_counter()
+        private_categories('过敏去寺' * 25000)
+        private_categories('孕妇进寺庙' * 20000)
+        self.assertLess(time.perf_counter() - started, 5)
 
 
 if __name__ == '__main__':
