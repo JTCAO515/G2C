@@ -68,6 +68,7 @@ struct LioLocalSupportDraftEditor: View {
     private func message(_ issue: LocalSupportDraft.Problem) -> String {
         switch issue {
         case .tooLong: language.text("Use up to 1,000 characters.", "最多可输入 1000 字。")
+        case .tooLarge: language.text("This draft is too long to save. Please shorten it.", "草稿太长，无法保存。请删减一些内容。")
         case .cannotLoad: language.text("This device couldn’t show the draft.", "此设备暂无法显示草稿。")
         case .cannotSave: language.text("This device couldn’t save the draft.", "此设备暂无法保存草稿。")
         case .cannotClear: language.text("This device couldn’t clear the draft.", "此设备暂无法清空草稿。")

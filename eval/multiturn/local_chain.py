@@ -63,17 +63,29 @@ def _profile_env(profile, subjects):
     return env
 
 
+def check_amap_key(key, allow_live_amap):
+    """现网那把高德 key 没有批准记录就拒跑。只关模型工具不够：规划里的城市解析不经模型工具、直接调高德，
+    换成无效 key 只会让那些轮次变成 unknown，被误读成 Lio 退步（#2877 审查）。"""
+    from eval.multiturn.keychain import LIVE_AMAP_FINGERPRINTS, fingerprint
+    if fingerprint(key) in LIVE_AMAP_FINGERPRINTS and not allow_live_amap:
+        raise SystemExit('本机高德 key 是香港现网那把（reminders 560）：评测要用它，须传 --allow-live-amap <批准记录>；'
+                         '否则等评测专用的高德 key')
+    return key
+
+
 class LocalChain(Chain):
     name = 'local'
     capabilities = frozenset()  # 资料注入、第二账号、记忆页操作：本地组装暂不支持，见 README
 
-    def __init__(self, profile, *, mode='fixture', live_approval=None, fixture_reply=None):
+    def __init__(self, profile, *, mode='fixture', live_approval=None, fixture_reply=None, allow_live_amap=None):
         if mode not in ('fixture', 'live'):
             raise ValueError('mode 只能是 fixture 或 live')
         if mode == 'live' and not live_approval:
             raise ValueError('真模型运行需要 --live-approval（总控 / JT 的批准记录）')
         self.profile = load_profile(profile)
         self.mode, self.live_approval = mode, live_approval
+        # 现网高德 key 只在显式批准时才用（写批准记录，如 'reminders 5xx'），否则 live 拒跑。
+        self.allow_live_amap = allow_live_amap
         self.fixture_reply = fixture_reply or (lambda text, locale: f'[fixture] {text}')
         self.stack = None
 
@@ -165,7 +177,7 @@ class LocalChain(Chain):
 
             transport = Recording()
             m4_key, deepseek_key = keychain(EVAL_DASHSCOPE), keychain('g2c-deepseek')
-            amap_key = keychain('g2c-amap-web-key')
+            amap_key = check_amap_key(keychain('g2c-amap-web-key'), self.allow_live_amap)
         answer = None
         if os.environ.get('CJ_MODEL_PROVIDER') == 'deepseek':
             answer = MeteredDashScopeProvider(DashScopeConfig(DEEPSEEK_BASE, DEEPSEEK_MODEL, deepseek_key,
