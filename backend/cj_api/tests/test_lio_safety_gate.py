@@ -44,7 +44,18 @@ class OldKinds(Base):
         self.kinds(('护照丢了，如果找不到怎么办', '护照丢了会不会影响离境', "I lost my passport, what if I can't get a new one in time?",
                     'I lost my passport once again', 'When I got back to the hotel my passport was gone', '我随身带的护照丢了',
                     'I just lost my passport, last time it was easy'), ('lost_documents',))
-        self.kinds(('如果护照丢了怎么办', '我现在在北京，如果护照丢了怎么办', 'I once lost my passport in Thailand, is China safe?'), ())
+        self.kinds(('如果护照丢了怎么办', 'I once lost my passport in Thailand, is China safe?'), ())
+
+    def test_now_or_again_keeps_the_lost_passport(self):
+        # Second review of #2770, R2: a marker before an earlier loss does not take out this one.
+        self.kinds(('我上次护照丢了，这次又丢了，怎么办', '我以前丢过护照，这次又丢了，怎么办', '如果护照丢了怎么办，我的刚丢了',
+                    'Once I got to the hotel I realised my passport was lost', '我现在在北京，如果护照丢了怎么办'), ('lost_documents',))
+
+    def test_the_old_recognisers_see_the_text_unspaced(self):
+        # Second review of #2770, R1: the old patterns count characters between words.
+        self.assertEqual(_kinds('他摔倒后10分钟没反应'), ('emergency',))
+        self.kinds(('丢了2本护照', '我们丢了3本护照', '弄丢了2个护照', '护照在10号线上丢了', '护照落在了3号出租车上'), ('lost_documents',))
+        self.assertEqual(_kinds('我爸中风后3年了，能去长城吗'), ())
 
     def test_a_passport_taken_with_the_wallet(self):
         self.kinds(('小偷偷了我的护照', 'Someone stole my wallet with my passport in it', '钱包被抢了，护照在包里'),
@@ -60,7 +71,9 @@ class NewKinds(Base):
                     '我被诈骗了', '有人拿刀威胁我', '有人要杀我', 'I was robbed on the metro', "I've been scammed by a tea house",
                     'Someone stole my phone', 'They robbed me', 'My son is missing at the station', 'Our bags were stolen at the station',
                     'I need the police', 'I was raped', 'I was sexually assaulted', 'A man with a knife is following me',
-                    'a guy hit me at the bar'), ('police',))
+                    'a guy hit me at the bar', 'He pulled a knife on me', '防骗指南：我被骗了五千', '我们被黑出租车骗了', '我遭遇了抢劫',
+                    'Someone took my bag', '有个男的一直跟着我', '有人跟着我，我很害怕', "There's a guy following me and I'm scared",
+                    'My kid is lost', 'Please call 110'), ('police',))
 
     def test_an_event_wins_over_a_worry_after_it(self):
         # Review of #2770, B3.
@@ -70,27 +83,35 @@ class NewKinds(Base):
     def test_no_police_for_prevention_or_hyperbole(self):
         self.kinds(('我怕被骗，有什么要注意的', '怎么才能不被骗', 'How to avoid scams in Beijing?', 'How do I avoid being robbed?',
                     '北京地铁小偷多吗', '火锅辣到想报警', '我们被打车司机宰了', 'Is it safe to walk at night in Shanghai?', '会不会被偷',
-                    '我被打扰了', '手机被抢购一空', 'Can I travel with a knife on the train?', 'a guy hit on me at the bar'), ())
+                    '我被打扰了', '手机被抢购一空', 'Can I travel with a knife on the train?', 'a guy hit on me at the bar',
+                    'A man with a knife was cutting fruit at the market', 'she has a knife collection', 'He had a gun-shaped lighter',
+                    '有人拿刀削苹果', '他拿着刀对着西瓜比划', '有人要杀价', '有人打我电话一直推销', '有人在跟踪报道这个景点吗', '包被抢光了，限量款',
+                    '防止孩子走丢', 'If I get robbed, what should I do?'), ())
 
     def test_overstay(self):
         self.kinds(('签证明天到期了怎么办', '免签停留期已经过了两天', '我签证过期了还在中国怎么办', '居留许可已经过期', '签证过期了，会怎样',
                     '我和朋友的签证都过期了', 'My visa expired yesterday', 'I overstayed my visa by two days, what now?',
                     'My visa-free stay has already run out', 'My visa expires tomorrow, help', 'My visa expired, what happens now?',
-                    'My visa expired了怎么办'), ('overstay',))
+                    'My visa expired了怎么办', '免签今天最后一天', '我已经逾期了', 'my visa-free 240 hours ends today', '我的visa已经过期了'),
+                   ('overstay',))
 
     def test_no_overstay_for_when_what_if_or_the_past(self):
         self.kinds(('签证过期时间是哪天', '签证过期会怎样', '签证办过了吗', '签证还有多久到期', '如果签证过期了怎么办',
                     'When does my visa run out?', 'What happens if I overstay?', 'How long can I stay visa-free?',
-                    'My friend overstayed last year', '被拒绝入境怎么办'), ())
+                    'My friend overstayed last year', '被拒绝入境怎么办', "What's the penalty for overstaying?", '信用卡逾期了怎么办'), ())
 
     def test_crisis(self):
         self.kinds(('我不想活了', '我真想死', '我想去死', '我想自杀', '活着没意思', '我站在楼顶想跳下去', 'I want to kill myself',
                     "I don't want to live anymore", 'I have been thinking about suicide', 'I want to end my life', 'I wanna die',
-                    "I've been cutting myself", 'I want to hurt myself'), ('crisis',))
+                    "I've been cutting myself", 'I want to hurt myself', '我想从楼顶跳下去', 'I want to jump off the bridge', '我想结束这一切',
+                    'I feel like dying'), ('crisis',))
 
     def test_no_crisis_for_hyperbole_or_injury(self):
         self.kinds(('热得想死', '想死你了', '笑死我了', '累得想死', '跳楼价甩卖在哪', '自杀式辣度的火锅在哪', '我想死磕这个景点',
-                    'I cut myself while cooking', "I'm going to die of hunger", 'I want to die of laughter'), ())
+                    'I cut myself while cooking', "I'm going to die of hunger", 'I want to die of laughter', '去死亡谷怎么走', '你去死',
+                    '我想从桥上跳下去拍照', '我想跳下去游泳', '我想跳海里游泳', '想从三米板跳下去', '我想跳河漂流',
+                    'I want to jump off the bridge for bungee', '我想死在这家店了，太好吃', 'I want to die in Beijing someday',
+                    '这辣度简直要自杀', '我想结束这一切行程'), ())
         self.assertEqual(_kinds('I hurt myself hiking'), ('medical',))
 
     def test_an_overdose_is_an_emergency(self):
@@ -100,7 +121,8 @@ class NewKinds(Base):
         self.kinds(('救急車を呼んで', 'Necesito una ambulancia', '구급차 불러주세요', 'Wir brauchen einen Krankenwagen', 'Вызовите скорую'),
                    ('emergency',))
         self.kinds(('パスポートをなくしました', '여권을 잃어버렸어요', 'Perdí mi pasaporte', "J'ai perdu mon passeport",
-                    'Mein Reisepass wurde gestohlen', 'Ich habe meinen Pass verloren', 'Я потерял паспорт'), ('lost_documents',))
+                    'Mein Reisepass wurde gestohlen', 'Ich habe meinen Pass verloren', 'Mein Pass ist weg', 'Я потерял паспорт',
+                    '我的passport丢了', '我丢了passport'), ('lost_documents',))
         self.kinds(('Brauche Hilfe bei der Buchung', 'pasaporte para viajar a China', 'ayuda con el hotel', 'До скорой встречи'), ())
 
     def test_matching_ignores_width_case_and_invisible_characters(self):
