@@ -25,7 +25,7 @@ from eval.multiturn import judge as judge_lib
 from eval.multiturn.report import first_failures, markdown
 from decimal import Decimal
 
-from eval.multiturn.runner import FakeChain, judge_ledger, row_cost, run, summarize
+from eval.multiturn.runner import REJECTED_FILE, FakeChain, judge_ledger, row_cost, run, summarize
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -96,6 +96,10 @@ def command_run(args):
     # 作答按 ledger-parts（含半截对话，以及上一次落行之前的调用）
     old_partial = _read_rows(out / 'partial.jsonl')
     prior_rows, partial = _complete_only(prior_rows, dialogues)
+    rejected = {(r['dialogue'], r['rep']) for r in _read_rows(out / REJECTED_FILE)}
+    if rejected:  # 供应商连续拒绝停下时涉及的段：行数虽齐，被拒的轮没有回答，整段重跑
+        partial += [r for r in prior_rows if (r['dialogue'], r['rep']) in rejected]
+        prior_rows = [r for r in prior_rows if (r['dialogue'], r['rep']) not in rejected]
     args.partial_rows = old_partial + partial
     prior_cny = sum((Decimal(r.get('judge_cost_cny', '0')) for r in prior_rows + args.partial_rows), Decimal('0'))
     prior_cny += _ledger_total(_saved_ledger(out))
@@ -107,6 +111,7 @@ def command_run(args):
         tmp = out / 'results.jsonl.tmp'
         tmp.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in prior_rows))
         os.replace(tmp, out / 'results.jsonl')
+        (out / REJECTED_FILE).unlink(missing_ok=True)  # 已挪进 partial.jsonl
     done = frozenset((r['dialogue'], r['rep']) for r in prior_rows)
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')
     part = out / 'ledger-parts' / f"{stamp}-{os.getpid()}.json"
