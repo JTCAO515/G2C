@@ -72,6 +72,8 @@ struct LioAttractionBookingView: View {
             VStack(alignment: .leading, spacing: 6) {
                 // G4 (#2681): the Chinese name on top, as on the gate and the booking page; English under it.
                 Text(rule.nameZH).lioTypeface(.hanziStop, text: rule.nameZH)
+                    // R1 (#2782): VoiceOver reads the Chinese name in a Chinese voice on English screens too.
+                    .accessibilityLabel(LioSpeech.chinese(rule.nameZH))
                 if language == .english {
                     Text(rule.nameEN).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                 }
@@ -168,6 +170,7 @@ struct LioAttractionBookingDetail: View {
                 VStack(alignment: .leading, spacing: 6) {
                     // G4 (#2681): the Chinese name on top, the English one under it.
                     Text(rule.nameZH).lioTypeface(.hanziTitle, text: rule.nameZH).accessibilityAddTraits(.isHeader)
+                        .accessibilityLabel(LioSpeech.chinese(rule.nameZH))
                     if language == .english { Text(rule.nameEN).foregroundStyle(LioTheme.inkSecondary) }
                     LioAttractionBookingBadge(rule: rule, language: language, today: today)
                 }
@@ -438,4 +441,12 @@ struct LioAttractionBookingStopSample: View {
     }
 }
 #endif
+/// R1 (#2782): a Chinese name spoken by a Chinese voice, whatever the screen language.
+enum LioSpeech {
+    static func chinese(_ text: String) -> Text {
+        var spoken = AttributedString(text)
+        spoken.languageIdentifier = "zh-Hans"
+        return Text(spoken)
+    }
+}
 #endif
