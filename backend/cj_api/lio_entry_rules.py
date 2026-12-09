@@ -26,6 +26,7 @@ import os
 import re
 
 from cj_fact.arrival import load_rules, review_due
+from cj_fact.policy import FactFailure
 
 _VISA = re.compile(r'签证|免签|入境(?:政策|要求|条件|规定|材料|手续|需要|要带|要准备|要办)|能不能入境|怎么入境|能入境吗|'
                    r'\bvisas?\b|visa[- ]free|\bentry (?:requirements?|rules?|polic(?:y|ies))\b|'
@@ -107,6 +108,19 @@ _STATEMENTS = (
     (re.compile(r'\bcitizens? of\s+(?:the\s+)?' + _NAME_EN + r'(?=$|[\s,.;!?])'), True),
     (re.compile(r"\bpassport (?:is(?: not)?|isn['’]t)\s+(?:an?\s+)?" + _NAME_EN + r'(?=$|[\s,.;!?])'), True),
 )
+# #2581: a third-person nationality ("智利人旅游12天要签证吗", "Do Chileans need a visa?") is the traveler's only when
+# the same message is the visa question and says nothing in the first person, and only for the current message: it
+# is never kept for a later turn (#2724 review: "美国人说中国很安全，我要签证吗", "Do Americans need to tip?" first).
+# Chinese takes the full name of a country in the rules file at the start of a clause; English only need/require.
+_THIRD_PERSON = (
+    # The visa question follows in the same clause with no other subject in between: not "日本人的老婆…",
+    # "美国人开的旅行社说…", "德国人导游问…", "日本人都说…", "智利人和日本人…" (#2724 review 3).
+    (re.compile(r'(?:^|(?<=[，,。.!！?？；;\s]))' + _NAME_ZH + r'人(?![员民们口气家士])'
+                r'(?=[^，,。.!！?？；;、的说讲告开都导问朋友老妻夫孩家同和与及跟]{0,14}(?:签证|免签))'), 'zh'),
+    (re.compile(r'\b(?:Do|Does|Can|Are|Must|Should|Would|Will)\s+' + _NAME_EN
+                + r'\s+(?:need|require|have to|qualify for)\b'), 'en'),
+)
+_FIRST_PERSON = re.compile(r'我|咱|\b(?:I|me|my|we|us|our)\b|\bI[\'’]', re.I)
 _PLACE_WORDS = frozenset(('Airport', 'Station', 'Hotel', 'Street', 'Road', 'District', 'City', 'Province', 'Hostel',
                           'Terminal', 'Beijing', 'Shanghai', 'Chengdu', 'Guangzhou', 'Shenzhen', 'Hangzhou', "Xi'an",
                           'Hong', 'Kong', 'Macau', 'Taiwan', 'Pudong', 'Hongqiao', 'Daxing', 'Capital'))
@@ -177,7 +191,7 @@ class EntryReply:
 
 def entry_question(text):
     """'card', 'visa' or None. A plan request goes to the planning path."""
-    if _PLAN.search(text) or (_STAY.search(text) and not _PASSPORT_SAID.search(text)):
+    if _PLAN.search(text) or (_STAY.search(text) and not _PASSPORT_SAID.search(text) and not _nationality_said(text)):
         return None
     if _CARD.search(text):
         return 'card'
@@ -186,6 +200,16 @@ def entry_question(text):
     if _VISA.search(text) or (_TRANSIT.search(text) and _TRANSIT_ENTRY.search(text)):
         return 'visa'
     return None
+
+
+def _nationality_said(text):
+    """#2581: the message itself says the traveler's nationality ("我来自智利", "智利人", "I am from Japan")."""
+    if not (_VISA.search(text) or _TRANSIT.search(text)):
+        return False
+    try:
+        return stated_nationality([text], load_rules()) is not None
+    except FactFailure:
+        return False
 
 
 def _lookup(rules):
@@ -235,10 +259,28 @@ _OTHER_STATES = tuple(name.casefold() for name in (
     'Papua New Guinea|Paraguay|Rwanda|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Samoa|'
     'San Marino|Sao Tome and Principe|Senegal|Seychelles|Sierra Leone|Solomon Islands|Somalia|South Sudan|Sudan|Suriname|'
     'Syria|Tajikistan|Tanzania|Timor-Leste|Togo|Tonga|Trinidad and Tobago|Tunisia|Turkmenistan|Tuvalu|Uganda|Uzbekistan|'
-    'Vanuatu|Venezuela|Yemen|Zambia|Zimbabwe|British Virgin Islands|American Samoa').split('|'))
+    'Vanuatu|Venezuela|Yemen|Zambia|Zimbabwe|British Virgin Islands|American Samoa|'
+    # #2581 (#2604 review): names that were not recognised when the traveler corrected an earlier passport.
+    'Kosovo|Democratic Republic of the Congo|DR Congo|Republic of the Congo|Burma').split('|'))
+# #2581: other states in Chinese, for a bare reply to "你持哪国护照？" (肯尼亚). Not in the rules file or _UNLISTED.
+_ZH_OTHER_STATES = frozenset((
+    '阿富汗', '阿尔及利亚', '安哥拉', '亚美尼亚', '阿塞拜疆', '巴哈马', '巴巴多斯', '伯利兹', '贝宁', '不丹', '玻利维亚',
+    '博茨瓦纳', '布基纳法索', '布隆迪', '佛得角', '喀麦隆', '中非', '乍得', '科摩罗', '刚果', '刚果（金）', '刚果（布）',
+    '刚果民主共和国', '哥斯达黎加', '古巴', '吉布提', '多米尼克', '多米尼加', '厄瓜多尔', '萨尔瓦多', '赤道几内亚',
+    '厄立特里亚', '斯威士兰', '埃塞俄比亚', '斐济', '加蓬', '冈比亚', '格鲁吉亚', '加纳', '格林纳达', '危地马拉', '几内亚',
+    '几内亚比绍', '圭亚那', '海地', '洪都拉斯', '伊拉克', '科特迪瓦', '牙买加', '约旦', '肯尼亚', '基里巴斯', '朝鲜', '老挝',
+    '黎巴嫩', '莱索托', '利比里亚', '利比亚', '马达加斯加', '马拉维', '马尔代夫', '马里', '马绍尔群岛', '毛里塔尼亚',
+    '毛里求斯', '密克罗尼西亚', '摩尔多瓦', '莫桑比克', '纳米比亚', '瑙鲁', '尼加拉瓜', '尼日尔', '帕劳', '巴勒斯坦',
+    '巴拿马', '巴布亚新几内亚', '巴拉圭', '卢旺达', '萨摩亚', '圣马力诺', '塞内加尔', '塞舌尔', '塞拉利昂', '所罗门群岛',
+    '索马里', '南苏丹', '苏丹', '苏里南', '叙利亚', '塔吉克斯坦', '坦桑尼亚', '东帝汶', '多哥', '汤加', '特立尼达和多巴哥',
+    '突尼斯', '土库曼斯坦', '图瓦卢', '乌干达', '乌兹别克斯坦', '瓦努阿图', '委内瑞拉', '也门', '赞比亚', '津巴布韦',
+    '科索沃', '缅甸'))
 # "from the Japanese Embassy" or "from Japan Post" is where a passport is collected, not who issued it: a known name
 # followed by such a word, or by any other capitalised word, is not an issuer.
-_NOT_AN_ISSUER = (r'(?!\s+(?i:embassy|consulate|post|visa|office|airport|counter|desk|cent(?:er|re)|mission)\b)'
+_NOT_AN_ISSUER = (r'(?!\s+(?i:embassy|consulate|post|visa|office|airport|counter|desk|cent(?:er|re)|mission'
+                  # #2581 (#2604 review): "from the Korean travel agency", "the Japanese school", "the German receptionist".
+                  r'|travel|agency|agent|school|university|college|company|firm|hotel|airline|bank|receptionist|friend'
+                  r'|colleague|teacher|shop|store|courier|service|staff|guide|host|landlord)\b)'
                   r'(?!\s+(?!(?:I|And|Or|But|Nor|So|For|Now|Anymore|Either|Do|Does|Can|Will|Is|What|How|Government|'
                   r'Department|Ministry|Passport)\b)[A-Z])')
 
@@ -279,7 +321,12 @@ def _classify(name, names, *, coordinated=False):
         return 'rules', names[name]
     if name.casefold() in names:
         return 'rules', names[name.casefold()]
+    if name.casefold() in _OTHER_STATES:
+        return 'other', name           # #2581: "Papua New Guinea", "Democratic Republic of the Congo" ('New', 'The')
     if re.fullmatch(r'[\u4e00-\u9fff]+', name):
+        # #2581: "我要去日本大使馆取护照" names where the passport is collected, not who issued it.
+        if re.search(r'使馆|领馆|领事|大使|旅行社|学校|公司|中心|机构|酒店|那里|那儿|这里', name):
+            return None
         if '籍' in name:
             prefix = name.split('籍')[0]
             return ('rules', _ZH_ABBREVIATION[prefix]) if prefix in _ZH_ABBREVIATION else None
@@ -297,6 +344,13 @@ def _classify(name, names, *, coordinated=False):
         return None
     if _NOT_THE_COUNTRY.intersection(words):
         return 'other', name
+    if not coordinated:
+        # #2581: a word in front that is not in the lead list ("Under Japanese passport", "Tourist Japanese citizens"):
+        # the longest known name at the end.
+        for start in range(1, len(words)):
+            suffix = ' '.join(words[start:])
+            if suffix.casefold() in names:
+                return 'rules', names[suffix.casefold()]
     if len(words) == 1 and words[0].endswith('s') and words[0][:-1].casefold() in names:
         return 'rules', names[words[0][:-1].casefold()]
     # In a list, “US visa nor a Japanese passport” denies a visa, not a US passport.
@@ -343,12 +397,40 @@ def stated_nationality(texts, rules):
             latest = next(iter(affirmed)) if len(affirmed) == 1 and affirmed.isdisjoint(denied) else None
         elif latest in denied:
             latest = None
+    if texts:
+        third = _third_person(texts[-1], rules, names)
+        if third is not None and not _stated_in_first_person(texts[-1], names):
+            return third
     return latest
 
 
-_REPLY_PREFIX = re.compile(r"^(?:我(?:们)?(?:这次|本次)?(?:是|持有|持|用|拿的是|拿)?\s*|"
+def _third_person(text, rules, names):
+    """#2581: the nationality of "智利人…要签证吗" / "Do Chileans need a visa?" when that is the whole visa question."""
+    if _FIRST_PERSON.search(text) or not (_VISA.search(text) or _TRANSIT.search(text)):
+        return None
+    zh = {country['name']['zh']: country['code'] for country in rules['countries']}
+    found = set()
+    for pattern, kind in _THIRD_PERSON:
+        for match in pattern.finditer(text):
+            name = match.group(1).strip()
+            if kind == 'zh':
+                if name in zh:
+                    found.add(('rules', zh[name]))
+            else:
+                value = _classify(name, names)
+                if value is not None and value[0] == 'rules':
+                    found.add(value)
+    return next(iter(found)) if len(found) == 1 else None
+
+
+def _stated_in_first_person(text, names):
+    return any(_classify(name.strip(), names) is not None
+               for pattern, _ in _STATEMENTS for match in pattern.finditer(text) for name in match.groups())
+
+
+_REPLY_PREFIX = re.compile(r"^(?:我(?:们)?(?:这次|本次)?(?:是|持有|持|用|拿的是|拿|来自)?\s*|来自\s*|"
                            r"(?:I am|I['’]m|I hold|I have|We are|We['’]re|(?:I|we)(?:['’]ll| will) use)"
-                           r"\s+(?:(?:an?|the)\s+)?|an?\s+)", re.I)
+                           r"\s+(?:from\s+)?(?:(?:an?|the)\s+)?|an?\s+|from\s+(?:the\s+)?)", re.I)
 _REPLY_SUFFIX = re.compile(r'(?:的)?(?:普通)?(?:人|护照|国籍)$|(?:\s+(?:ordinary|regular))?\s+(?:passport|citizen|national)s?$', re.I)
 _ASK_EMBASSY = {'zh': '请向中国驻该国使领馆确认，或拨打国家移民管理局热线 12367。',
                 'en': 'Please confirm with the Chinese embassy or consulate in that country, or call the National '
@@ -366,7 +448,7 @@ def nationality_reply(text, rules):
         return 'rules', names[value.casefold()]
     if value.endswith('s') and value[:-1].casefold() in names:
         return 'rules', names[value[:-1].casefold()]
-    if value.casefold() in _UNLISTED:
+    if value.casefold() in _UNLISTED or value.casefold() in _OTHER_STATES or value in _ZH_OTHER_STATES:
         return 'other', value
     return None
 
