@@ -10,7 +10,7 @@ from dataclasses import dataclass
 import re
 
 TABLE_VERSION = 'intents.1'
-CHANNELS = ('model', 'program', 'fixed', 'legacy')
+CHANNELS = ('model', 'program', 'fixed', 'fixed_only', 'legacy')
 # The tools the model can call today (real_services.NATIONAL_TOOLS); #2658 regroups them.
 TOOL_NAMES = ('place_search', 'place_detail', 'place_route', 'weather', 'fact', 'visitor_fact')
 CONTRACTS = {
@@ -26,7 +26,9 @@ _I = re.I
 @dataclass(frozen=True)
 class Intent:
     key: str
-    channel: str  # 'model' the tool loop | 'program' code answers | 'fixed' reviewed lines first | 'legacy' the old chain
+    # 'model' the tool loop | 'program' code answers | 'fixed' reviewed lines first, then the model |
+    # 'fixed_only' reviewed lines and no model call | 'legacy' the old chain
+    channel: str
     patterns: tuple = ()  # any match makes this row a candidate
     unless: tuple = ()  # same keyword, different need: any match rules this row out
     needs: tuple = ()  # what must be known before answering; a missing one is asked, one at a time
@@ -46,6 +48,8 @@ def _p(*patterns):
 INTENTS = (
     # Recognised by the safety gate, never by its own keywords (#2661 writes the fixed lines and the violations).
     Intent('emergency', 'fixed', tools=('visitor_fact',), step_limit=2, contract='fixed_safety', risk='high'),
+    # A request the gate turns down (#2661): the answer is the reviewed sentence and nothing else; no model call.
+    Intent('decline', 'fixed_only', contract='fixed_safety', risk='high'),
     # Remember, change, forget, "don't note this" / "what do you remember about me": code does it and reports the real
     # result. Neither row has keywords here: which messages are memory instructions is decided by the memory line's own
     # recogniser (ports.memory_intent, #2660), tested there on both sides, and only for a message that is nothing else.
@@ -112,7 +116,7 @@ def validate(intents=INTENTS, packs=None):
                 or not 1 <= intent.step_limit <= 8 or len(intent.aux_packs) > 2
                 or any(key not in packs for key in (*((intent.pack,) if intent.pack else ()), *intent.aux_packs))
                 or any(tool not in TOOL_NAMES for tool in intent.tools)
-                or intent.channel in ('program', 'legacy') and (intent.pack or intent.tools)):
+                or intent.channel in ('program', 'legacy', 'fixed_only') and (intent.pack or intent.tools)):
             raise ValueError('intent row: ' + intent.key)
 
 
