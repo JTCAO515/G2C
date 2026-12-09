@@ -26,7 +26,8 @@ from . import structured_v3, structured_v4
 ADOPT_BASIS = 'journey-adopt.1'
 OPS_USER_BASIS = 'trip-ops-user.1'
 OPS_CONFIRMED_BASIS = 'trip-ops-confirmed.1'
-JOURNEY_BASES = frozenset({ADOPT_BASIS, OPS_USER_BASIS, OPS_CONFIRMED_BASIS})
+UNDO_BASIS = 'journey-undo.1'
+JOURNEY_BASES = frozenset({ADOPT_BASIS, OPS_USER_BASIS, OPS_CONFIRMED_BASIS, UNDO_BASIS})
 ORIGINS = ('auto', 'user', 'adopted')
 END_REASONS = ('expired', 'new_journey', 'user_ended')
 ADOPTABLE = (structured_v3.VERSION, structured_v4.VERSION)
@@ -101,7 +102,8 @@ class JourneyConfirm:
     transaction (:meth:`expect`), after it checked the authority itself under the scope lock: the
     adoption copy read the source bytes (``journey-adopt.1``); the traveler's App request was
     authenticated and its ops applied by code (``trip-ops-user.1``); the ``jc1.`` confirmation, the
-    proposal and the re-applied diff were checked (``trip-ops-confirmed.1``). The candidate must be
+    proposal and the re-applied diff were checked (``trip-ops-confirmed.1``); the App undo request named the
+    latest version and the bytes are the previous version's (``journey-undo.1``). The candidate must be
     exactly the registered bytes under the registered basis. Nothing else is accepted for these bases.
     """
 
@@ -291,38 +293,118 @@ class JourneyStore:
                         (action_id, self.scope, journey_id))
             return self.journey_in(cur, journey_id)
 
-    def read_snapshot(self):
-        """The active journey with its Trip, item origins, present wishes and pending unexpired proposals."""
+    def read_snapshot(self, *, as_of=None):
+        """The active journey with its Trip, item origins, present wishes and pending unexpired proposals.
+
+        ``as_of`` (an aware datetime, database clock): the state in effect at that instant instead — the
+        Trip version committed at or before it (``cj_trip_commit_time``), the wishes present then and the
+        proposals pending and unexpired then. None when there is no active journey or it started after
+        ``as_of``. :meth:`changes_since` with the same instant lists exactly what came after.
+        """
         with self.repository.transaction() as cur:
             journey = self.active_in(cur)
             if journey is None:
                 return None
-            trip = document = None
-            origins = {}
-            if journey.trip_id is not None:
-                cur.execute('SELECT version,content FROM cj_trip_record WHERE scope=%s AND trip_id=%s',
-                            (self.scope, journey.trip_id))
-                row = cur.fetchone()
-                cur.execute('SELECT 1 FROM cj_trip_withdrawal WHERE scope=%s AND trip_id=%s', (self.scope, journey.trip_id))
-                if row is not None and cur.fetchone() is None:
-                    trip = Trip(journey.trip_id, row[0], bytes(row[1]))
-                    document = json.loads(trip.content)
-                    cur.execute('SELECT item_id,origin FROM cj_trip_item_origin WHERE scope=%s AND trip_id=%s '
-                                'AND trip_version=%s', (self.scope, trip.trip_id, trip.version))
-                    recorded = dict(cur.fetchall())
-                    # ADR-0012: an item without a recorded origin counts as the person's.
-                    origins = {item['id']: recorded.get(item['id'], 'user') for item in document['items']}
+            if as_of is not None:
+                cur.execute('SELECT %s::timestamptz < created_at FROM cj_journey WHERE scope=%s AND journey_id=%s',
+                            (as_of, self.scope, journey.journey_id))
+                if cur.fetchone()[0]:
+                    return None
+            return self.snapshot_in(cur, journey, as_of)
+
+    def trip_at(self, cur, journey, as_of):
+        """``Trip`` of the journey in effect at ``as_of`` (None: current), or None (none yet, or withdrawn)."""
+        if journey.trip_id is None:
+            return None
+        if as_of is None:
+            cur.execute('SELECT version,content FROM cj_trip_record WHERE scope=%s AND trip_id=%s',
+                        (self.scope, journey.trip_id))
+            row = cur.fetchone()
+            cur.execute('SELECT 1 FROM cj_trip_withdrawal WHERE scope=%s AND trip_id=%s', (self.scope, journey.trip_id))
+        else:
+            cur.execute("SELECT r.committed_version,p.content FROM cj_trip_receipt r "
+                        "JOIN cj_trip_commit_time t ON (t.scope,t.action_id)=(r.scope,r.action_id) "
+                        "JOIN cj_trip_proposal p ON (p.scope,p.proposal_id)=(r.scope,r.proposal_id) "
+                        "WHERE r.scope=%s AND r.trip_id=%s AND r.kind='accept' AND t.committed_at<=%s "
+                        "ORDER BY r.committed_version DESC LIMIT 1", (self.scope, journey.trip_id, as_of))
+            row = cur.fetchone()
+            cur.execute('SELECT 1 FROM cj_trip_withdrawal WHERE scope=%s AND trip_id=%s AND created_at<=%s',
+                        (self.scope, journey.trip_id, as_of))
+        if row is None or cur.fetchone() is not None:
+            return None
+        return Trip(journey.trip_id, row[0], bytes(row[1]))
+
+    def wishes_at(self, cur, journey, as_of=None):
+        if as_of is None:
             cur.execute('SELECT wish_id,text,place,note,origin,added_at FROM cj_journey_wish WHERE scope=%s '
                         'AND journey_id=%s AND removed_at IS NULL ORDER BY added_at,wish_id',
                         (self.scope, journey.journey_id))
-            wishes = tuple(Wish(r[0], r[1], json.loads(bytes(r[2])) if r[2] is not None else None, r[3], r[4], r[5])
-                           for r in cur.fetchall())
+        else:
+            cur.execute('SELECT wish_id,text,place,note,origin,added_at FROM cj_journey_wish WHERE scope=%s '
+                        'AND journey_id=%s AND added_at<=%s AND (removed_at IS NULL OR removed_at>%s) '
+                        'ORDER BY added_at,wish_id', (self.scope, journey.journey_id, as_of, as_of))
+        return tuple(Wish(r[0], r[1], json.loads(bytes(r[2])) if r[2] is not None else None, r[3], r[4], r[5])
+                     for r in cur.fetchall())
+
+    def snapshot_in(self, cur, journey, as_of=None):
+        trip = self.trip_at(cur, journey, as_of)
+        document, origins = None, {}
+        if trip is not None:
+            document = json.loads(trip.content)
+            cur.execute('SELECT item_id,origin FROM cj_trip_item_origin WHERE scope=%s AND trip_id=%s '
+                        'AND trip_version=%s', (self.scope, trip.trip_id, trip.version))
+            recorded = dict(cur.fetchall())
+            # ADR-0012: an item without a recorded origin counts as the person's.
+            origins = {item['id']: recorded.get(item['id'], 'user') for item in document['items']}
+        wishes = self.wishes_at(cur, journey, as_of)
+        if as_of is None:
             cur.execute('SELECT proposal_id,base_version,ops,diff,expires_at FROM cj_trip_ops_proposal WHERE scope=%s '
                         'AND journey_id=%s AND status=%s AND expires_at>clock_timestamp() ORDER BY created_at,proposal_id',
                         (self.scope, journey.journey_id, 'pending'))
-            proposals = tuple(PendingProposal(r[0], r[1], json.loads(bytes(r[2])), json.loads(bytes(r[3])), r[4])
-                              for r in cur.fetchall())
-            return Snapshot(journey, trip, document, origins, wishes, proposals)
+        else:
+            cur.execute('SELECT proposal_id,base_version,ops,diff,expires_at FROM cj_trip_ops_proposal WHERE scope=%s '
+                        'AND journey_id=%s AND created_at<=%s AND (decided_at IS NULL OR decided_at>%s) AND expires_at>%s '
+                        'ORDER BY created_at,proposal_id', (self.scope, journey.journey_id, as_of, as_of, as_of))
+        proposals = tuple(PendingProposal(r[0], r[1], json.loads(bytes(r[2])), json.loads(bytes(r[3])), r[4])
+                          for r in cur.fetchall())
+        return Snapshot(journey, trip, document, origins, wishes, proposals)
+
+    def changes_since(self, since, lang='zh'):
+        """What changed in the active journey after ``since`` (database clock), one traveler-readable line
+        each, oldest first, without internal ids: App edits, Lio proposals and the traveler's decisions,
+        undo and withdrawal. Pairs with ``read_snapshot(as_of=since)``."""
+        if lang != 'zh':
+            raise ValueError('only zh lines are written today')
+        with self.repository.transaction() as cur:
+            journey = self.active_in(cur)
+            if journey is None:
+                return ()
+            events = []
+            cur.execute('SELECT committed_at,basis,diff FROM cj_trip_ops_basis WHERE scope=%s AND journey_id=%s '
+                        'AND committed_at>%s', (self.scope, journey.journey_id, since))
+            for at, basis, diff in cur.fetchall():
+                head = '你在 App 里改了' if basis == OPS_USER_BASIS else '你确认了 Lio 的修改'
+                events.append((at, _change_line(head, json.loads(bytes(diff)))))
+            cur.execute('SELECT created_at,diff FROM cj_trip_ops_proposal WHERE scope=%s AND journey_id=%s '
+                        'AND created_at>%s', (self.scope, journey.journey_id, since))
+            for at, diff in cur.fetchall():
+                events.append((at, _change_line('Lio 提议修改（还没保存，等你确认）', json.loads(bytes(diff)))))
+            cur.execute("SELECT decided_at,diff FROM cj_trip_ops_proposal WHERE scope=%s AND journey_id=%s "
+                        "AND status='declined' AND decided_at>%s", (self.scope, journey.journey_id, since))
+            for at, diff in cur.fetchall():
+                events.append((at, _change_line('你没有采用 Lio 的提议', json.loads(bytes(diff)))))
+            if journey.trip_id is not None:
+                cur.execute("SELECT t.committed_at FROM cj_trip_receipt r "
+                            "JOIN cj_trip_commit_time t ON (t.scope,t.action_id)=(r.scope,r.action_id) "
+                            "JOIN cj_trip_proposal p ON (p.scope,p.proposal_id)=(r.scope,r.proposal_id) "
+                            "WHERE r.scope=%s AND r.trip_id=%s AND p.basis_version=%s AND t.committed_at>%s",
+                            (self.scope, journey.trip_id, UNDO_BASIS, since))
+                events.extend((row[0], '你撤销了上一次修改，行程回到之前的样子') for row in cur.fetchall())
+                cur.execute('SELECT created_at FROM cj_trip_withdrawal WHERE scope=%s AND trip_id=%s AND created_at>%s',
+                            (self.scope, journey.trip_id, since))
+                events.extend((row[0], '这份行程已撤回') for row in cur.fetchall())
+            events.sort(key=lambda event: event[0])
+            return tuple(line for _at, line in events)
 
 
 # ---------------------------------------------------------------------- prompt rendering
@@ -384,6 +466,10 @@ def diff_line(entry):
         if kind == 'wish_remove':
             return f'- 想去：去掉「{text}」'
         return f"- 想去「{text}」排进第 {wish.get('day')} 天{marks}"
+    if kind in ('add_day', 'remove_day'):
+        return f"- {'加一天' if kind == 'add_day' else '删掉空的一天'}：第 {entry.get('day')} 天"
+    if kind in ('set_dates', 'rename_trip'):
+        return f"- {'日期' if kind == 'set_dates' else '标题'}：{entry.get('before')} → {entry.get('after')}"
     before, after = _where_text(entry.get('before')), _where_text(entry.get('after'))
     if before and after:
         return f'- {before} → {after}{marks}'
@@ -391,14 +477,15 @@ def diff_line(entry):
         return f'- 新增 {after}{marks}'
     if before:
         return f'- 删除 {before}{marks}'
-    if kind in ('add_day', 'remove_day'):
-        return f"- {'加一天' if kind == 'add_day' else '删掉空的一天'}：第 {entry.get('day')} 天"
-    if kind in ('set_dates', 'rename_trip'):
-        return f"- {'日期' if kind == 'set_dates' else '标题'}：{entry.get('before')} → {entry.get('after')}"
     return f'- {kind}'
 
 
 _diff_line = diff_line
+
+
+def _change_line(head, diff):
+    lines = [diff_line(entry)[2:] for entry in diff]
+    return f"{head}：{'；'.join(lines)}" if lines else head
 
 
 def prompt_lines(snapshot, facts_lines=()):

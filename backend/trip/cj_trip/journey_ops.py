@@ -18,8 +18,10 @@ together. Times come from the database clock.
   proposal accepted and commits with basis ``trip-ops-confirmed.1``. A changed Trip gives ``stale``.
 - ``decline`` and ``query`` (reconciliation by the original action id).
 
-Not here yet (P4-d2): NEEDS fact operations (``set_fact``, ``fixed_item_*``; refused as ``invalid``),
-NEEDS fixed items as protected ids, and undo (``journey-undo.1``).
+- ``undo``: the App undoes the latest Trip version, basis ``journey-undo.1`` (writer undo).
+
+Not here yet (P4-d3): NEEDS fact operations (``set_fact``, ``fixed_item_*``; refused as ``invalid``) and
+NEEDS fixed items as protected ids.
 """
 from dataclasses import dataclass, field
 from hashlib import sha256
@@ -28,8 +30,7 @@ import json
 import re
 
 from .domain import Action, Proposal, packed
-from .journey import (OPS_CONFIRMED_BASIS, OPS_USER_BASIS, Wish, diff_line, handles, trip_id_for)
-from .journey import Snapshot as _Snapshot
+from .journey import (OPS_CONFIRMED_BASIS, OPS_USER_BASIS, UNDO_BASIS, Wish, diff_line, handles, trip_id_for)
 from .structured import FieldRejected, SourceRejected, _text
 from . import structured_v4
 from .trip_ops import MAX_OPS, OpRejected, apply_ops, create_document
@@ -148,30 +149,37 @@ class JourneyOps:
                                      ops=request['ops'], request_sha=request_sha)
             return WriteResult(action_id, 'saved', trip=committed, diff=tuple(plan.diff))
 
-    def propose(self, *, run_id, n, ops, message_scope):
+    def propose(self, *, run_id, n, ops, message_scope, handles_as_of=None):
         """Lio's ``edit_trip``: a pending proposal; the Trip does not change. Handles (``d1.2``, ``w1``) in
-        ``item``, ``after_item``, ``items`` and ``wish`` are resolved here; the model never sees ids."""
+        ``item``, ``after_item``, ``items`` and ``wish`` are resolved here; the model never sees ids.
+
+        ``handles_as_of``: the instant of the snapshot the model was shown (``read_snapshot(as_of=...)``);
+        handles are numbered on that snapshot. A handle whose item or wish is gone from the current journey
+        gives ``stale``. Omitted: the current snapshot. A retry of the same action id is checked first and
+        resolved the same way (omitted: on the snapshot at the time the proposal was stored).
+        """
         action_id = f'trip-ops-{run_id}-{n}'
         if type(n) is not int or n < 1 or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,100}', str(run_id)):
             raise ValueError('run id and a positive call number required')
         with self.repository.transaction() as cur:
-            journey = self.store.active_in(cur)
+            cur.execute('SELECT proposal_id,ops_sha256,diff,journey_id,created_at FROM cj_trip_ops_proposal '
+                        'WHERE scope=%s AND lio_action_id=%s', (self.scope, action_id))
+            row = cur.fetchone()
+            journey = self.store.active_in(cur) if row is None else self.store.journey_in(cur, row[3])
             if journey is None:
                 return WriteResult(action_id, 'not_saved', 'journey')
-            trip, document = self._trip(cur, journey)
             try:
-                resolved = self._resolve(cur, journey, document, ops)
+                resolved = self._resolve(cur, journey, ops, handles_as_of if row is None or handles_as_of is not None
+                                         else row[4], check_current=row is None)
             except Refused as refused:
                 return self._not_saved(action_id, refused)
             ops_bytes = packed(resolved)
-            cur.execute('SELECT proposal_id,ops_sha256,diff FROM cj_trip_ops_proposal WHERE scope=%s AND lio_action_id=%s',
-                        (self.scope, action_id))
-            row = cur.fetchone()
             if row is not None:
                 if row[1] != _sha(ops_bytes):
                     return WriteResult(action_id, 'not_saved', 'id_reused')
                 return WriteResult(action_id, 'proposed', diff=tuple(json.loads(bytes(row[2]))), proposal_ref=row[0])
             try:
+                trip, document = self._trip(cur, journey)
                 plan = self._plan(cur, journey, document, resolved, action_id=action_id)
             except Refused as refused:
                 return self._not_saved(action_id, refused)
@@ -184,6 +192,68 @@ class JourneyOps:
                          message_scope, str(run_id), action_id, 'pending'))
             self.store.touch_in(cur, journey.journey_id)
             return WriteResult(action_id, 'proposed', diff=tuple(plan.diff), proposal_ref=proposal_id)
+
+    def undo(self, request):
+        """Undo the latest Trip version (App): ``{client_action_id, journey_id, trip_id, expected_version,
+        content_sha256}``. Commits the previous version's bytes with basis ``journey-undo.1`` (writer undo,
+        ADR-0012 decision 5). Not version 1; not a version whose action also changed wishes or NEEDS."""
+        action_id = self._app_id(request, {'client_action_id', 'journey_id', 'trip_id', 'expected_version',
+                                           'content_sha256'})
+        commit_id = 'jundo-' + _sha(f'{self.scope}\x00{action_id}'.encode())[:32]
+        with self.repository.transaction() as cur:
+            previous = self.repository._receipt(cur, action_id)
+            if previous is not None:
+                receipt = previous[0]
+                cur.execute('SELECT trip_id,expected_version FROM cj_trip_proposal WHERE scope=%s AND proposal_id=%s',
+                            (self.scope, receipt.proposal_id))
+                if (receipt.proposal_id != commit_id or cur.fetchone() != (request['trip_id'], request['expected_version'])
+                        or self._content_sha_at(cur, request['trip_id'], request['expected_version'])
+                        != request['content_sha256']):
+                    return WriteResult(action_id, 'not_saved', 'id_reused')
+                return WriteResult(action_id, 'saved', trip=dict(
+                    trip_id=receipt.trip_id, version=receipt.committed_version,
+                    content_sha256=self._content_sha_at(cur, receipt.trip_id, receipt.committed_version)))
+            if self._previous(cur, action_id, None) is not None:
+                return WriteResult(action_id, 'not_saved', 'id_reused')
+            try:
+                journey = self._journey(cur, request['journey_id'])
+                trip, _document = self._trip(cur, journey)
+                if (trip is None or request['trip_id'] != journey.trip_id or request['expected_version'] != trip[1]
+                        or request['content_sha256'] != _sha(trip[2])):
+                    raise Refused('version')
+                if trip[1] < 2:
+                    raise Refused('undo_unavailable', None, 'version 1 cannot be undone')
+                cur.execute('SELECT diff FROM cj_trip_ops_basis WHERE scope=%s AND trip_id=%s AND trip_version=%s',
+                            (self.scope, trip[0], trip[1]))
+                row = cur.fetchone()
+                if row is not None and any(entry.get('kind') in WISH_OPS | FACT_OPS for entry in json.loads(bytes(row[0]))):
+                    raise Refused('undo_unavailable', None, 'the latest version also changed wishes or trip facts')
+                content = self._content_at(cur, trip[0], trip[1] - 1)
+                if content is None:
+                    raise Refused('undo_unavailable', None, 'previous version unavailable')
+            except Refused as refused:
+                return self._not_saved(action_id, refused)
+            proposal = Proposal(commit_id, trip[0], trip[1], UNDO_BASIS, int(_now(cur)) + 300, content)
+            digest = self.repository._publish_in_tx(cur, proposal)
+            self.confirm.expect(self.scope, commit_id, UNDO_BASIS, content)
+            try:
+                receipt, _ = self.repository._act_in_tx(cur, Action(action_id, 'accept', commit_id, digest, 'journey-undo'))
+            finally:
+                self.confirm.forget(self.scope, commit_id)
+            self.store.touch_in(cur, journey.journey_id)
+            return WriteResult(action_id, 'saved', trip=dict(trip_id=trip[0], version=receipt.committed_version,
+                                                             content_sha256=_sha(content)))
+
+    def _content_at(self, cur, trip_id, version):
+        cur.execute("SELECT p.content FROM cj_trip_receipt r JOIN cj_trip_proposal p ON (p.scope,p.proposal_id)="
+                    "(r.scope,r.proposal_id) WHERE r.scope=%s AND r.trip_id=%s AND r.kind='accept' "
+                    "AND r.committed_version=%s", (self.scope, trip_id, version))
+        row = cur.fetchone()
+        return bytes(row[0]) if row else None
+
+    def _content_sha_at(self, cur, trip_id, version):
+        content = self._content_at(cur, trip_id, version)
+        return _sha(content) if content is not None else None
 
     def confirmation(self, journey_id, proposal_ref, op_ids=None):
         """Issue a ``jc1.`` reference for the chosen ops of a pending proposal, with the diff to show."""
@@ -379,11 +449,19 @@ class JourneyOps:
         return WriteResult(action_id, 'not_saved', refused.reason, detail=dict(index=refused.index))
 
     # ================================================================== planning
-    def _resolve(self, cur, journey, document, ops):
-        """Replace model handles by ids (items ``d<day>.<k>``, wishes ``w<k>``); anything else is refused."""
+    def _resolve(self, cur, journey, ops, as_of=None, *, check_current=True):
+        """Replace model handles by ids (items ``d<day>.<k>``, wishes ``w<k>``), numbered on the snapshot at
+        ``as_of`` (None: now); anything else is refused. ``check_current``: every resolved id must still be in
+        the current journey, else ``stale``."""
         if type(ops) is not list or not 1 <= len(ops) <= MAX_OPS:
             raise Refused('invalid', None, f'1..{MAX_OPS} ops required')
-        names = handles(_Snapshot(journey, None, document, {}, tuple(self._wishes(cur, journey)), ()))
+        shown = self.store.snapshot_in(cur, journey, as_of)
+        names = handles(shown)
+        if check_current and as_of is not None:
+            current = self.store.snapshot_in(cur, journey)
+            present = set(handles(current).values())
+        else:
+            present = None
 
         def one(index, value):
             if type(value) is not str or not _HANDLE.fullmatch(value) or value not in names:
@@ -401,6 +479,11 @@ class JourneyOps:
                 op['after_item'] = one(index, op['after_item'])
             if type(op.get('items')) is list and op.get('op') == 'reorder_day':
                 op['items'] = [one(index, h) for h in op['items']]
+            if present is not None:
+                named = [op.get(k) for k in ('item', 'wish', 'after_item')] + list(
+                    op['items'] if op.get('op') == 'reorder_day' and type(op.get('items')) is list else ())
+                if any(type(x) is str and x not in present for x in named):
+                    raise Refused('stale', index, 'the shown item or wish is no longer in the journey')
             resolved.append(op)
         return resolved
 
@@ -411,13 +494,13 @@ class JourneyOps:
             raise Refused('stale')
         ops = [proposal['ops'][k] for k in chosen]
         try:
-            plan = self._plan(cur, journey, document, ops, action_id=proposal['lio_action_id'])
+            plan = self._plan(cur, journey, document, ops, action_id=proposal['lio_action_id'], indices=chosen)
         except Refused as refused:
             raise Refused('stale', None if refused.index is None else chosen[refused.index], refused.reason) from None
         plan.diff = [dict(entry, op=chosen[entry['op']]) for entry in plan.diff]
         return plan
 
-    def _plan(self, cur, journey, document, ops, *, action_id):
+    def _plan(self, cur, journey, document, ops, *, action_id, indices=None):
         """Apply ``ops`` by code: Trip ops through the engine (one atomic call), wishes here. Refused on error."""
         if type(ops) is not list or not 1 <= len(ops) <= MAX_OPS:
             raise Refused('invalid', None, f'1..{MAX_OPS} ops required')
@@ -430,7 +513,7 @@ class JourneyOps:
                 raise Refused('invalid', index, 'op object required')
             kind = op['op']
             if kind in FACT_OPS:
-                raise Refused('invalid', index, 'trip facts are written through NEEDS (P4-d2)')
+                raise Refused('invalid', index, 'trip facts are written through NEEDS (P4-d3)')
             if kind == CREATE:
                 if index != 0 or document is not None or journey.trip_id is not None:
                     raise Refused('invalid', index, 'create_trip only first, and only before the journey has a Trip')
@@ -450,7 +533,9 @@ class JourneyOps:
                 place = op.get('place')
                 if place is not None:
                     place = self._wish_place(place, index)
-                wish_id = 'w-' + _sha(f'{self.scope}\x00{action_id}\x00{index}'.encode())[:32]
+                # Same wish id whether the op is accepted alone or with the others: the proposal's op index.
+                origin_index = indices[index] if indices is not None else index
+                wish_id = 'w-' + _sha(f'{self.scope}\x00{action_id}\x00{origin_index}'.encode())[:32]
                 present[wish_id] = Wish(wish_id, text, place, _optional_text(op.get('note'), 1000, index, 'note'),
                                         'user', None)
                 plan.wish_adds.append((wish_id, text, place, present[wish_id].note))
@@ -493,7 +578,7 @@ class JourneyOps:
             origin_of.append(index)
         if engine:
             try:
-                applied = apply_ops(document, engine, verify_place=self.verify_place)
+                applied = apply_ops(document, engine, verify_place=self.verify_place, seed=action_id)
             except OpRejected as error:
                 index = None if error.index is None else origin_of[error.index]
                 raise Refused(_REASONS[error.code], index, error.detail) from None
