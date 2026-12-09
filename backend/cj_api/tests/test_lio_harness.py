@@ -927,6 +927,49 @@ class Failure(unittest.TestCase):
                     self.assertEqual(supplement(question, value[language], language), expected,
                                      (name, language, question))
 
+    def test_the_tiers_and_their_order_come_from_the_intent_contract(self):
+        """#2656 follow-up 3: the conservative tiers are the fallback of the intent's contract (#2837), tried in order;
+        each tier still needs its own conditions. Differs from before only on fixed_safety (emergency with no fixed
+        lead): plain, never a trimmed model answer."""
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from cj_api.lio_harness import contracts, failure
+        from cj_api.lio_harness.router import Route
+        for intent in intents.INTENTS:
+            self.assertEqual(failure.fallback(Route(intent)), contracts.cell(intent.contract).fallback, intent.key)
+        self.assertEqual(failure.TIERS, contracts.TIERS)
+        draft = SimpleNamespace(text='Fine. It opens at 9.', sources=())
+        cut = [Problem('unsourced_fact', 'm', quote='It opens at 9.')]
+        state = TurnState(city=City('上海', '310000'))
+        official = (SimpleNamespace(sources=(Source('Gov', 'https://gov.example', '2026-12-01'),)),)
+
+        def tier(key, problems=cut, cards=official, shows=True):
+            return failure.conservative(ask('How do I get there?'), state, Route(intents.BY_KEY[key]), draft, problems,
+                                        cards, recheck=lambda text: [], shows_cards=shows).tier
+        # Trimmable: every contract with 'trimmed' first takes it; fixed_safety has only plain.
+        self.assertEqual([tier(key) for key in ('general', 'entry_policy', 'city_transport', 'emergency')],
+                         ['trimmed', 'trimmed', 'trimmed', 'plain'])
+        # Not trimmable: plain and how_to_get_there offer the card; policy names the channel; weather has no card line.
+        self.assertEqual([tier(key, ()) for key in ('general', 'city_transport', 'entry_policy', 'weather', 'emergency')],
+                         ['ask_card', 'ask_card', 'official', 'plain', 'plain'])
+        # The official tier is the policy contract's: a fact card source does not make it for a plain question.
+        self.assertEqual(tier('general', (), shows=False), 'plain')
+        # The order is the contract's: with ask_card before trimmed, a trimmable answer still gets the card.
+        swapped = dict(contracts.CONTRACTS['plain'], traveler=contracts.Contract('plain', 'traveler',
+                                                                               fallback=('ask_card', 'trimmed', 'plain')))
+        with patch.dict(contracts.CONTRACTS, plain=swapped):
+            self.assertEqual(tier('general'), 'ask_card')
+
+    def test_every_contract_tier_has_an_answer_and_every_fallback_ends_with_plain(self):
+        from unittest.mock import patch
+        from cj_api.lio_harness import contracts, failure
+        failure._validate()
+        no_plain = dict(contracts.CONTRACTS['plain'], traveler=contracts.Contract('plain', 'traveler', fallback=('trimmed',)))
+        with patch.dict(contracts.CONTRACTS, plain=no_plain), self.assertRaises(ValueError):
+            failure._validate()
+        with patch.object(failure, 'HANDLED', ('trimmed', 'official', 'plain')), self.assertRaises(ValueError):
+            failure._validate()
+
     def test_a_host_that_cannot_show_cards_never_gets_the_ask_card(self):
         """#2814 review P2-1 (coordinator reminders 538): the wiring writes no ShowCard yet, so a reply must not say
         "the card below". Ports itself defaults to no cards; only the test host says it can show them."""
