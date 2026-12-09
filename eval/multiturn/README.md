@@ -114,7 +114,7 @@ uv run --locked python -B -m eval.multiturn merge <目录>/s1 … <目录>/s6 --
   - `hk-live`：照 `coord/notes/hk-switches-20261209.md`，即 C9 在 12-09 的只读读回。
   - `new-chain`：继承 `hk-live`，再加 M 线新链路的开关 `CJ_LIO_HARNESS=1` 和 `CJ_LIO_HARNESS_SUBJECTS_JSON`（评测号名单）。接线票 #2687 合并前开关没有效果，执行器拒跑。
 - **授权时钟**：本机授权账本已过期，执行器给 `AuthorizationBudget` 注入固定时钟（JT 12-09 批准）。只在评测执行器里，只认 `m4-synthetic-*` 合成号、`CJ_ENV=local`、本次起的私有 PG，任一不满足就不组装；生产代码不改。
-- 真模型还要用到本机钥匙串里的三把密钥：`g2c-dashscope-eval`（评测专用的百炼密钥）、`g2c-deepseek`、`g2c-amap-web-key`。**不要用 `g2c-dashscope`**：它就是香港现网那把，2026-12-09 评测把它的余额跑光，现网 Lio 跟着停了。开跑前先比对指纹（sha256 前 12 位），和香港的不同才跑。
+- 真模型还要用到本机钥匙串里的三把密钥：`g2c-dashscope`、`g2c-amap-web-key` 已有，`g2c-deepseek` 还没有，要由 JT 放入。
 - `--chain module:factory` 可以接任意实现了 `runner.Chain` 的链路。`fake` 是不依赖数据库和模型的假链路，测执行器本身用。
 
 **本地组装与香港的差别：**
