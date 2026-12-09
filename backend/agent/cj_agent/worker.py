@@ -144,28 +144,46 @@ def _log_context_invalid(binding, error):
     carry an input value, so its cause_site is `-`. phase: the `phase` of _execute when it raised (`-` before the
     first one, e.g. Memory capture); line: the deepest worker.py line. A logging failure never changes the outcome."""
     try:
-        from .run_unknown import _CLASS, site_of
-        cause = error.__cause__ if error.__cause__ is not None else (None if error.__suppress_context__ else error.__context__)
-        def name(value):
-            return '-' if value is None else type(value).__name__ if _CLASS.fullmatch(type(value).__name__) else 'other'
-        def site(value):
-            if value is None or not type(value).__module__.startswith('cj_'):
-                return '-'
-            return site_of(value.args[0] if len(value.args) == 1 and type(value.args[0]) is str else '')
-        phase, line, tb = '-', '-', error.__traceback__
-        while tb is not None:
-            frame = tb.tb_frame
-            if frame.f_code.co_filename == __file__:
-                line = tb.tb_lineno
-                if frame.f_code.co_name == '_execute':
-                    value = frame.f_locals.get('phase')
-                    phase = value if type(value) is str and value.replace('_', '').isalnum() and len(value) <= 40 else '-'
-            tb = tb.tb_next
         logging.getLogger('cj_usage.audit').warning(
             'LIO_CONTEXT_INVALID run_id=%s error=%s site=%s cause=%s cause_site=%s phase=%s line=%s', binding.run_id,
-            name(error), site(error), name(cause), site(cause), phase, line)
+            *_stop_fields(error))
     except Exception:
         pass
+
+
+def _log_run_stopped(binding, status, error):
+    """#2807: every RUN that ends failed or unknown on a path that wrote no other line says why, in the same fields as
+    LIO_CONTEXT_INVALID (class names, code-literal hashes, phase, line; never message text). Not behind a switch: a
+    turn that ends with no answer and no reason cannot be told apart from a slow one. A logging failure never changes
+    the outcome."""
+    try:
+        logging.getLogger('cj_usage.audit').warning(
+            'LIO_RUN_STOPPED run_id=%s status=%s error=%s site=%s cause=%s cause_site=%s phase=%s line=%s',
+            binding.run_id, status, *_stop_fields(error))
+    except Exception:
+        pass
+
+
+def _stop_fields(error):
+    """error, site, cause, cause_site, phase and line for LIO_CONTEXT_INVALID and LIO_RUN_STOPPED."""
+    from .run_unknown import _CLASS, site_of
+    cause = error.__cause__ if error.__cause__ is not None else (None if error.__suppress_context__ else error.__context__)
+    def name(value):
+        return '-' if value is None else type(value).__name__ if _CLASS.fullmatch(type(value).__name__) else 'other'
+    def site(value):
+        if value is None or not type(value).__module__.startswith('cj_'):
+            return '-'
+        return site_of(value.args[0] if len(value.args) == 1 and type(value.args[0]) is str else '')
+    phase, line, tb = '-', '-', error.__traceback__
+    while tb is not None:
+        frame = tb.tb_frame
+        if frame.f_code.co_filename == __file__:
+            line = tb.tb_lineno
+            if frame.f_code.co_name == '_execute':
+                value = frame.f_locals.get('phase')
+                phase = value if type(value) is str and value.replace('_', '').isalnum() and len(value) <= 40 else '-'
+        tb = tb.tb_next
+    return name(error), site(error), name(cause), site(cause), phase, line
 
 
 @dataclass(frozen=True)
@@ -584,20 +602,22 @@ class RunWorker:
             return self._execute(receipt, binding)
         except _Stopped as stopped:
             return self._finish(receipt, stopped.state)
-        except BudgetUnknown:
+        except BudgetUnknown as error:
             current = self.runs.snapshot(binding)
             if current.status != 'running':
                 # No execution retry/terminal rewrite for queued or terminal RUN.
                 # Terminal RUN is durable; expose failed stop reconciliation rather
                 # than retrying the accounting mutation inside this invocation.
                 raise
+            _log_run_stopped(binding, 'unknown', error)
             current = self._event(binding, current, 'unknown')
             return self._finish(receipt, current)
-        except (LeaseUnavailable, _PublicationUncertain, RuntimeUnknown,PlaceSourceUnavailable):
+        except (LeaseUnavailable, _PublicationUncertain, RuntimeUnknown,PlaceSourceUnavailable) as error:
             current = self.runs.snapshot(binding)
             if self.message_context is not None and current.status=='queued':
                 raise
             if current.status not in TERMINAL:
+                _log_run_stopped(binding, 'unknown', error)
                 current = self._event(binding, current, 'unknown')
             return self._finish(receipt, current)
         except (Denied, NeedsDenied, RuntimeDenied) as error:
@@ -853,9 +873,11 @@ class RunWorker:
             if publish_memory is not None:
                 phase='memory_publish'
                 publish_memory()
-        except BudgetExceeded:
+        except BudgetExceeded as error:
+            _log_run_stopped(binding, 'failed', error)
             state = self._budget_rejection(binding,'answer')
-        except ProviderFailed:
+        except ProviderFailed as error:
+            _log_run_stopped(binding, 'failed', error)
             state = self._event(binding, self.runs.snapshot(binding), 'failed')
         except CompleteUnsettledAnswer as answer:
             from cj_message.lio_context import UNSETTLED_VISIBLE_ANSWER
@@ -887,10 +909,13 @@ class RunWorker:
                                                   'model.runtime_reflection.1',payload):
                 state=self._event(binding,state,'text_delta',chunk)
             state=self._event(binding,state,'completed')
-        except BudgetExceeded:
+        except BudgetExceeded as error:
+            _log_run_stopped(binding,'failed',error)
             state=self._budget_rejection(binding,'answer')
-        except ProviderFailed:
+        except ProviderFailed as error:
+            _log_run_stopped(binding,'failed',error)
             state=self._event(binding,self.runs.snapshot(binding),'failed')
-        except ProviderUnknown:
+        except ProviderUnknown as error:
+            _log_run_stopped(binding,'unknown',error)
             state=self._event(binding,self.runs.snapshot(binding),'unknown')
         return self._finish(receipt,state)
