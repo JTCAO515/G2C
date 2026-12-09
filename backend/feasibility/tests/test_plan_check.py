@@ -126,6 +126,8 @@ def test_a_taxi_leg_is_called_a_taxi():
     assert '打车约 15 分钟' in traveler_lines(result, document, 'zh')[0]
     assert 'by taxi' in traveler_lines(result, document, 'en')[0]
     assert 'by taxi' in model_lines(result, lambda i: 'd1.' + str('ab'.index(i) + 1))[0]
+    walk = estimate(doc([[('a', '天坛', '09:00', '11:00'), ('b', '故宫', '11:05', '12:00')]]), 'a', 'b', 'walking', 900)
+    assert '15 min on foot' in traveler_lines(check_plan(walk, today=TODAY), walk, 'en')[0]
 
 
 # 3 ---------------------------------------------------------------------------------------------------------------
@@ -166,7 +168,7 @@ def booking(today, start_date=MONDAY, **values):
 
 def test_booking_lead_time():
     assert booking(date(2027, 3, 1)) == [('booking_opens_later', WARN, ('a',))]
-    assert booking(date(2027, 3, 8)) == [('booking_needed', WARN, ('a',))]
+    assert booking(date(2027, 3, 8)) == [('booking_opens_today', WARN, ('a',))]
     assert booking(date(2027, 3, 14)) == [('booking_needed', WARN, ('a',))]
     assert booking(date(2027, 3, 1), start_date=None) == [('booking_required', WARN, ('a',))]
     assert booking(date(2027, 3, 14), min_lead_days=2) == [('booking_too_late', CONFLICT, ('a',))]
@@ -306,8 +308,12 @@ def every_code():
     undated = doc([[('u', '故宫', '09:00', '10:00')]], None)
     undated_facts = cards(booking=dict(u=dict(requirement='required', window_days=7)),
                           closed=dict(u=dict(closed_weekdays=(1,))), hours=dict(u=HOURS))
+    holiday = doc([[('v', '故宫', '09:00', '10:00')]], '2027-10-04')  # a Monday in the National Day break
+    holiday_facts = cards(booking=dict(v=dict(requirement='required', window_days=217, release_time='20:00')),
+                          closed=dict(v=dict(closed_weekdays=(1,))), hours=dict(v=HOURS))
     return (document, check_plan(document, today=TODAY, facts=facts)), \
-        (undated, check_plan(undated, today=TODAY, facts=undated_facts))
+        (undated, check_plan(undated, today=TODAY, facts=undated_facts)), \
+        (holiday, check_plan(holiday, today=TODAY, facts=holiday_facts))
 
 
 def test_every_code_has_words_in_both_languages_and_for_the_model():
@@ -330,7 +336,7 @@ def test_every_code_has_words_in_both_languages_and_for_the_model():
 
 
 def test_unverified_says_so_once_per_kind_after_conflicts_and_warnings():
-    (document, result), _ = every_code()
+    (document, result), *_ = every_code()
     zh = traveler_lines(result, document, 'zh')
     shown = len(result.findings) - len(result.unverified)
     assert not any('核实' in line for line in zh[:shown])
@@ -346,10 +352,92 @@ def test_unverified_says_so_once_per_kind_after_conflicts_and_warnings():
 
 
 def test_model_lines_carry_no_internal_ids():
-    (document, result), _ = every_code()
+    (document, result), *_ = every_code()
     handles = {'a': 'd1.1', 'b': 'd1.2'}
     lines = model_lines(result, handles.get)
     assert lines and all(line.split(' ')[0] in ('d1.1', 'd1.2') for line in lines)
     ids = {item['id'] for item in document['items']}
     for line in lines:
         assert line.split(' (')[0].split(' ')[-1] in MODEL and not any(f' {i} ' in f' {line} ' for i in ids - {'a', 'b'})
+
+
+# review of 275052aa8 ------------------------------------------------------------------------------------------------
+def test_a_booking_card_without_values_is_unverified_not_silent():
+    """values_on past the hard deadline gives {}: the card is there, its requirement is not known."""
+    for values in ({}, dict(requirement=None), dict(requirement='sometimes')):
+        document = doc([[('a', '故宫', '09:00', '12:00')]])
+        result = check_plan(document, today=TODAY, facts=cards(booking=dict(a=values)))
+        assert codes(result, 'booking') == [('booking_unverified', UNVERIFIED, ('a',))]
+        assert result.fact_keys == ('test.booking.a',)
+
+
+def test_a_past_day_is_not_booked_whatever_the_lead():
+    """A trip edited while under way: day 1 is yesterday."""
+    document = doc([[('a', '故宫', '09:00', '12:00')], [('b', '天坛', '09:00', '12:00')]])
+    facts = cards(booking=dict(a=dict(BOOKING, min_lead_days=1), b=dict(BOOKING, min_lead_days=1)))
+    assert codes(check_plan(document, today=date(2027, 3, 16), facts=facts), 'booking') == [
+        ('booking_too_late', CONFLICT, ('b',))]
+
+
+def test_booking_opens_today_is_not_open_yet():
+    assert booking(date(2027, 3, 8)) == [('booking_opens_today', WARN, ('a',))]
+    assert booking(date(2027, 3, 8), release_time=None) == [('booking_needed', WARN, ('a',))]
+    assert booking(date(2027, 3, 9)) == [('booking_needed', WARN, ('a',))]
+
+
+def test_a_rechecked_item_is_compared_with_the_untouched_ones():
+    document = doc([[('a', '天坛', '09:00', '11:00'), ('b', '故宫', '10:30', '12:00'), ('c', '景山', '13:00', '14:00')]])
+    assert codes(check_plan(document, today=TODAY, items={'b'}), 'overlap') == [('overlap', CONFLICT, ('a', 'b'))]
+    assert codes(check_plan(document, today=TODAY, items={'c'}), 'overlap') == []
+    assert codes(check_plan(document, today=TODAY, days={1}), 'overlap') == [('overlap', CONFLICT, ('a', 'b'))]
+
+
+def test_an_item_over_two_days_covers_both():
+    """trip_ops _span_on: a night train from 20:00 on day 1 to 07:00 on day 2."""
+    document = doc([[('t', '夜车', '20:00', None, 'transport'), ('n', '夜景', '21:00', '22:00')],
+                    [('m', '早饭', '06:30', '07:30', 'meal'), ('s', '外滩', '08:00', '09:00')]])
+    train = document['items'][0]
+    train['schedule']['end'] = _event(2, '07:00')
+    structured_v4.validate_document(document)
+    assert codes(check_plan(document, today=TODAY), 'overlap') == [
+        ('overlap', CONFLICT, ('t', 'n')), ('overlap', CONFLICT, ('t', 'm'))]
+
+
+@pytest.mark.parametrize('start,end,expected', [
+    ('19:00', '21:00', None),
+    ('23:30', '23:59', None),
+    ('01:00', '01:30', None),  # the small hours of the evening before
+    ('17:00', '19:00', 'before_opening'),
+    ('01:30', '01:50', 'after_last_entry'),
+    ('03:00', '04:00', 'before_opening'),
+])
+def test_opening_past_midnight(start, end, expected):
+    document = doc([[('a', '夜市', start, end)]])
+    facts = cards(hours=dict(a=dict(opens='18:00', closes='02:00', last_entry='01:00')),
+                  closed=dict(a=dict(closed_weekdays=())))
+    assert codes(check_plan(document, today=TODAY, facts=facts), 'hours') == (
+        [] if expected is None else [(expected, CONFLICT, ('a',))])
+
+
+@pytest.mark.parametrize('start,end', [('16:00', '16:50'), ('15:00', '17:00'), ('08:30', '09:00')])
+def test_hours_boundaries_pass(start, end):
+    document = doc([[('a', '故宫', start, end)]])
+    assert codes(check_plan(document, today=TODAY, facts=cards(hours=dict(a=HOURS))), 'hours') == []
+
+
+def test_leaving_at_the_last_service_passes():
+    document = doc([[('a', '后海', '20:00', '23:00', 'free_time'), ('b', '酒店', '23:59', None, 'hotel')]])
+    estimate(document, 'a', 'b', 'transit', 60)
+    facts = cards(last_service={'a>b': dict(last_service='23:00')})
+    assert codes(check_plan(document, today=TODAY, facts=facts), 'last_service') == []
+
+
+def test_a_closed_weekday_on_a_holiday_is_unverified():
+    """2027-10-04 is a Monday in the National Day break: the holiday exception may apply (rich_notices rule)."""
+    facts = cards(closed=dict(a=dict(closed_weekdays=(1,))))
+    holiday = doc([[('a', '故宫', '09:00', '12:00')]], '2027-10-04')
+    result = check_plan(holiday, today=TODAY, facts=facts)
+    assert codes(result, 'closed') == [('closed_holiday_unverified', UNVERIFIED, ('a',))]
+    assert traveler_lines(result, holiday, 'zh')[-1] == '这些地方逢节假日是否照常闭馆未核实，以官方为准：第1天 故宫。'
+    workday = doc([[('a', '故宫', '09:00', '12:00')]], '2027-10-11')
+    assert codes(check_plan(workday, today=TODAY, facts=facts), 'closed') == [('closed_on_date', CONFLICT, ('a',))]

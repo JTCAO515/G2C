@@ -13,7 +13,7 @@ A taxi leg is called a taxi; a time is only ever the leg's own (#977).
 from .plan_check import CONFLICT, WARN
 
 MODES = dict(zh=dict(walking='步行', transit='公共交通', taxi='打车'),
-             en=dict(walking='walking', transit='public transport', taxi='taxi'))
+             en=dict(walking='on foot', transit='by public transport', taxi='by taxi'))
 WEEKDAYS = dict(zh=('周一', '周二', '周三', '周四', '周五', '周六', '周日'),
                 en=('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'))
 NOT_VERIFIED = dict(zh='未核实，以官方为准', en='not verified, check the official source')
@@ -24,7 +24,7 @@ TRAVELER = {
                 'Day {day}: {a} and {b} overlap in time.'),
     'transfer_too_tight': ('第{day}天从「{a}」到「{b}」{mode}约 {travel_minutes} 分钟，加上缓冲要 {need_minutes} 分钟，'
                            '中间只留了 {gap_minutes} 分钟。',
-                           'Day {day}: {a} to {b} takes about {travel_minutes} min by {mode}, {need_minutes} min with '
+                           'Day {day}: {a} to {b} takes about {travel_minutes} min {mode}, {need_minutes} min with '
                            'a buffer, but only {gap_minutes} min are left.'),
     'before_opening': ('第{day}天「{a}」{opens} 才开门，行程里 {start} 就到。',
                        'Day {day}: {a} opens at {opens}, but the plan arrives at {start}.'),
@@ -38,6 +38,9 @@ TRAVELER = {
     'booking_opens_later': ('第{day}天「{a}」需要预约，{opens_on}{release}开放预约（提前 {window_days} 天）。',
                             'Day {day}: {a} needs booking; booking opens on {opens_on}{release} ({window_days} days '
                             'ahead).'),
+    'booking_opens_today': ('第{day}天「{a}」需要预约，今天 {release_time} 开放预约（提前 {window_days} 天），可能很快约满。',
+                            'Day {day}: {a} needs booking; booking opens today at {release_time} ({window_days} days '
+                            'ahead) and may sell out fast.'),
     'booking_needed': ('第{day}天「{a}」需要预约，现在已经可以订，可能约满，请尽早预约。',
                        'Day {day}: {a} needs booking; booking is open now and may sell out, so book soon.'),
     'booking_required': ('「{a}」需要预约，最多提前 {window_days} 天{release}放票。',
@@ -61,6 +64,8 @@ UNVERIFIED_TRAVELER = {
     'booking_unverified': ('这些地方需要预约，提前几天放票{nv}：{list}。',
                            'These need booking; how far ahead tickets are released is {nv}: {list}.'),
     'closed_unverified': ('这些地方的闭馆日{nv}：{list}。', 'Closed days {nv}: {list}.'),
+    'closed_holiday_unverified': ('这些地方逢节假日是否照常闭馆{nv}：{list}。',
+                                  'Whether these stay closed on the holiday is {nv}: {list}.'),
     'last_service_unverified': ('这些晚间公共交通的末班时间{nv}：{list}。',
                                 'Last public transport time {nv} for these late legs: {list}.'),
 }
@@ -68,7 +73,7 @@ UNVERIFIED_TRAVELER = {
 # code -> instruction for the model (English, like the rest of the tool results).
 MODEL = {
     'overlap': 'These two overlap. Change the time of one of them, or move one to another day.',
-    'transfer_too_tight': 'Not enough time to get from the first to the second ({travel_minutes} min by {mode} plus '
+    'transfer_too_tight': 'Not enough time to get from the first to the second ({travel_minutes} min {mode} plus '
                           'a buffer needs {need_minutes} min, {gap_minutes} min left). Move the second later, end the '
                           'first earlier, or swap one of them for a nearer place.',
     'transfer_unverified': 'The travel time between these is not known. Do not tell the traveler it fits.',
@@ -79,6 +84,7 @@ MODEL = {
     'booking_too_late': 'Needs booking at least {min_lead_days} days ahead, too late for {visit_date}. Move it to a '
                         'later day or choose another place.',
     'booking_opens_later': 'Needs booking; booking opens on {opens_on}. Tell the traveler when to book.',
+    'booking_opens_today': 'Needs booking; booking opens today at {release_time}. Tell the traveler to book then.',
     'booking_needed': 'Needs booking and booking is open now. Tell the traveler to book soon.',
     'booking_required': 'Needs booking up to {window_days} days ahead. Tell the traveler.',
     'booking_advised': 'Booking advised (tickets also on site). Mention it.',
@@ -86,6 +92,8 @@ MODEL = {
     'closed_on_date': 'Closed on this day of the week. Move it to another day or choose another place.',
     'closed_weekdays': 'Closed on some weekdays. Mention it; it matters once the dates are set.',
     'closed_unverified': 'Closed days are not known. Do not say it is open.',
+    'closed_holiday_unverified': 'Usually closed on this weekday; whether the holiday changes that is not known. Do '
+                                 'not say it is open or closed; tell the traveler to check.',
     'after_last_service': 'Leaving at {leaves} misses the last public transport at {last_service}. End earlier or '
                           'say the way back is by taxi.',
     'last_service_unverified': 'Late public transport and the last service time is not known. Do not promise it.',
@@ -117,7 +125,9 @@ def _values(finding, locale):
 def _subject(finding, by_id, language):
     names = [_name(by_id[i], language) for i in finding.item_ids]
     if len(names) == 1:
-        return names[0]
+        if finding.code != 'closed_holiday_unverified':
+            return names[0]
+        return f'第{finding.day_index}天 {names[0]}' if language == 'zh' else f'{names[0]} (day {finding.day_index})'
     return f'第{finding.day_index}天 {names[0]}→{names[-1]}' if language == 'zh' else \
         f'day {finding.day_index} {names[0]} → {names[-1]}'
 

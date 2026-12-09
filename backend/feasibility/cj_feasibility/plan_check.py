@@ -5,15 +5,21 @@ read only), today's date in Beijing, and the facts. Design: issue #2737 (F-5 des
 
 Checks (`CHECKS`, in this order):
 
-1. `overlap`       timed items of one day do not intersect (an item with an unknown end is a point at its start).
+1. `overlap`       timed items of one day do not intersect (an item with an unknown end is a point at its start; an
+                   item over several days covers the rest of its first day, whole middle days and its last day up to
+                   its end, as in trip_ops).
 2. `transfer`      adjacent timed items leave room for their own leg's duration plus `RULES.transfer_buffer_minutes`.
                    Only that leg's own mode and duration count; an `unconfirmed` leg is never taken as 0 seconds and
                    never replaced by another mode's time (#977). A taxi leg is a real taxi estimate, and the text says
                    taxi.
-3. `hours`         a sight starts no earlier than it opens, no later than its last entry, and ends by closing time.
+3. `hours`         a sight starts no earlier than it opens, no later than its last entry, and ends by closing time
+                   (a closing time at or before the opening time is after midnight).
 4. `booking`       a sight that needs booking: when its booking window opens, whether it is open now, and whether the
                    visit is too close to book at all (`min_lead_days`).
-5. `closed`        a dated sight does not fall on its closed weekday; an undated trip is told the closed weekdays.
+5. `closed`        a dated sight does not fall on its closed weekday; an undated trip is told the closed weekdays. On a
+                   named holiday break (or a date the holiday calendar does not cover) a closed weekday is unverified:
+                   whether the public-holiday exception applies is not known (`cj_trip.rich_calendar`, the same rule
+                   as the rich notices).
 6. `last_service`  a transit leg does not leave after the line's last service; late transit with no data is flagged.
 
 Every finding has one level:
@@ -33,14 +39,17 @@ empty = no fixed closed day), `opens` / `closes` / `last_entry` / `last_service`
 
 Not here (later steps of #2737): calling it from P4's `propose_ops` (F5-b, P4's own PR), the tool result and the
 bounded lookups of `edit_trip` (F5-c; the limits are in `RULES` already), weather and the #976 fields (F5-d).
-Public-holiday exceptions to closed days are not checked: F-1 has no holiday rule yet.
+`booking_or_on_site` only advises booking (the data gives it no window yet).
 """
 from dataclasses import dataclass
 from datetime import date, timedelta
 import math
 
+from cj_trip.rich_calendar import classify, statutory_exception
+
 CHECKS = ('overlap', 'transfer', 'hours', 'booking', 'closed', 'last_service')
 CONFLICT, WARN, UNVERIFIED = 'conflict', 'warn', 'unverified'
+DAY = 24 * 3600
 LEVELS = (CONFLICT, WARN, UNVERIFIED)
 
 
@@ -125,6 +134,24 @@ def _span(item):
     return day, start, _clock(_known(schedule['end']['time']))
 
 
+def _spans(item):
+    """(day, start, end) for every day the item has a known time on (trip_ops `_span_on`)."""
+    schedule = item['schedule']
+    first, last = schedule['start']['day_index'], schedule['end']['day_index']
+    if first == last:
+        span = _span(item)
+        return () if span is None else (span,)
+    start = _clock(_known(schedule['start']['time']))
+    if start is None:
+        return ()
+    end = _clock(_known(schedule['end']['time']))
+    out = [(first, start, DAY)]
+    out.extend((day, 0, DAY) for day in range(first + 1, last))
+    if end is not None:
+        out.append((last, 0, end))
+    return tuple(out)
+
+
 def _intersect(a, b):
     """Same rule as trip_ops: equal starts intersect; an unknown end makes the item a point at its start."""
     if a[1] == b[1]:
@@ -167,18 +194,21 @@ def _pack(**values):
 
 
 def _hhmm(seconds):
-    seconds %= 24 * 3600
+    seconds %= DAY
     return f'{seconds // 3600:02d}:{seconds % 3600 // 60:02d}'
 
 
 # ----------------------------------------------------------------------------------------------------------------
 def _overlap(document, items, ctx):
+    """Every pair of the day is compared when either item is in scope: a re-checked item against an untouched one."""
     out = []
-    spans = [(item, _span(item)) for item in items]
-    spans = [(item, span) for item, span in spans if span is not None]
+    wanted = {item['id'] for item in items}
+    spans = [(item, span) for item in document['items'] for span in _spans(item)]
     for i, (a, sa) in enumerate(spans):
         for b, sb in spans[i + 1:]:
-            if sa[0] == sb[0] and _intersect(sa, sb):
+            if a['id'] == b['id'] or sa[0] != sb[0] or (a['id'] not in wanted and b['id'] not in wanted):
+                continue
+            if _intersect(sa, sb):
                 out.append(Finding('overlap', 'overlap', CONFLICT, sa[0], (a['id'], b['id']),
                                    _pack(first_start=_hhmm(sa[1]), second_start=_hhmm(sb[1]))))
     return out
@@ -229,6 +259,13 @@ def _hours(document, items, ctx):
             continue
         shown = _pack(opens=_hhmm(opens), closes=_hhmm(closes), last_entry=None if last is None else _hhmm(last),
                       start=_hhmm(start), end=None if end is None else _hhmm(end))
+        if closes <= opens:  # open past midnight: the small-hours part belongs to the evening before
+            closes += DAY
+            if last is not None and last < opens:
+                last += DAY
+            if start < opens and start + DAY <= closes:
+                start += DAY
+                end = None if end is None else end + DAY
         if start < opens:
             code = 'before_opening'
         elif last is not None and start > last:
@@ -247,12 +284,18 @@ def _booking(document, items, ctx):
         if not _sight(item):
             continue
         found = ctx.facts('booking', item)
+        if found is None:
+            continue  # no booking card: nothing known to require booking
         values = _values(found)
         requirement = values.get('requirement')
-        if found is None or requirement in (None, 'not_required'):
-            continue  # no booking card: nothing known to require booking
         day = item['schedule']['start']['day_index']
         visit = ctx.dates.get(day)
+        if requirement == 'not_required' or (visit is not None and visit < ctx.today):
+            continue  # nothing to book, or a day already past (a trip edited while under way)
+        if requirement not in ('required', 'booking_or_on_site'):
+            # A card without the requirement: unknown data or past its hard deadline (values_on gives {}).
+            out.append(Finding('booking', 'booking_unverified', UNVERIFIED, day, (item['id'],), fact_key=found.key))
+            continue
         window, release, lead = values.get('window_days'), values.get('release_time'), values.get('min_lead_days')
         if requirement == 'booking_or_on_site':
             out.append(Finding('booking', 'booking_advised', WARN, day, (item['id'],),
@@ -269,12 +312,14 @@ def _booking(document, items, ctx):
             out.append(Finding('booking', 'booking_required', WARN, day, (item['id'],),
                                _pack(window_days=window, release_time=release), found.key))
             continue
-        if visit < ctx.today:
-            continue
         opens = visit - timedelta(days=window)
         if ctx.today < opens:
             out.append(Finding('booking', 'booking_opens_later', WARN, day, (item['id'],),
                                _pack(opens_on=opens.isoformat(), release_time=release, window_days=window), found.key))
+        elif ctx.today == opens and _clock(release) is not None:
+            # No clock here: on the opening day booking may not be open yet.
+            out.append(Finding('booking', 'booking_opens_today', WARN, day, (item['id'],),
+                               _pack(release_time=release, window_days=window), found.key))
         else:
             out.append(Finding('booking', 'booking_needed', WARN, day, (item['id'],),
                                _pack(window_days=window), found.key))
@@ -304,8 +349,12 @@ def _closed(document, items, ctx):
             out.append(Finding('closed', 'closed_weekdays', WARN, day, (item['id'],),
                                _pack(closed_weekdays=weekdays), found.key))
         elif visit.isoweekday() in weekdays:
-            out.append(Finding('closed', 'closed_on_date', CONFLICT, day, (item['id'],),
-                               _pack(visit_date=visit.isoformat(), weekday=visit.isoweekday()), found.key))
+            shown = _pack(visit_date=visit.isoformat(), weekday=visit.isoweekday())
+            if statutory_exception(classify(visit)) is None:
+                out.append(Finding('closed', 'closed_holiday_unverified', UNVERIFIED, day, (item['id'],), shown,
+                                   found.key))
+            else:
+                out.append(Finding('closed', 'closed_on_date', CONFLICT, day, (item['id'],), shown, found.key))
     return out
 
 
@@ -333,7 +382,7 @@ def _last_service(document, items, ctx):
                                    found.key if found else None))
             continue
         if last < _clock(ctx.rules.next_day_before):
-            last += 24 * 3600
+            last += DAY
         if leaves > last:
             out.append(Finding('last_service', 'after_last_service', CONFLICT, leg['day_index'], (a['id'], b['id']),
                                _pack(leaves=_hhmm(leaves), last_service=_hhmm(last)), found.key))
