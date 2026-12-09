@@ -94,10 +94,11 @@ struct LioTripTimeline: View {
                             .foregroundStyle(LioTheme.inkSecondary)
                         Link(destination: URL(string: "https://www.apple.com/legal/internet-services/maps/")!) {
                             RunReadableText(text: language.text("Apple Maps legal information", "Apple 地图法律信息"),
-                                            style: .footnote, color: ink)
+                                            style: .footnote, color: LioTheme.porcelain)
                                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                 .contentShape(Rectangle())
                         }
+                        .lioExternalLink()
                     }
                 }
                 ScrollView(.horizontal) {

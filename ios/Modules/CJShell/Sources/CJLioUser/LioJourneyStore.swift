@@ -36,7 +36,7 @@ final class LioJourneyStore {
     /// Writes whose outcome is not known yet, oldest first.
     private(set) var unresolved: [String] = []
 
-    @ObservationIgnored private let client: LioJourneyClient
+    @ObservationIgnored private var client: LioJourneyClient
     @ObservationIgnored private let pause: @MainActor (Duration) async throws -> Void
     @ObservationIgnored private let now: @MainActor () -> ContinuousClock.Instant
     @ObservationIgnored private var owner: UUID?
@@ -49,6 +49,13 @@ final class LioJourneyStore {
         self.client = client
         self.pause = pause
         self.now = now
+    }
+
+    /// #2831 review: the same account's next session (a resume from the background, a retry). Everything stays — the
+    /// last read, the writes not settled yet — and from now on goes through `client`. A write the previous client
+    /// had sent and lost with its session is reconciled through this one by the same id.
+    func rebind(client: LioJourneyClient) {
+        self.client = client
     }
 
     /// Reads the journey again. `owner` is the signed-in session: when it changes, the previous account's journey

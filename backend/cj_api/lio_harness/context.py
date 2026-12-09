@@ -28,6 +28,7 @@ _WRITE_LINES = {
     'done': 'done',
     'failed': 'failed, nothing was changed',
     'stopping': 'no longer used, still being cleared',
+    'proposed': 'proposed, waiting for the traveler to confirm; nothing is changed yet',
 }
 
 
@@ -101,7 +102,8 @@ def dynamic_text(request, state, route, cards):
         parts.append('Noted during this chat:\n' + '\n'.join('- ' + line for line in state.updates))
     if state.writes:
         parts.append('Status lines:\n' + '\n'.join(
-            f'- {write.kind} ({write.label}): {_WRITE_LINES[write.state]}' for write in state.writes))
+            f'- {write.kind} ({write.label}): {_WRITE_LINES[write.state]}' + (f' — {write.reason}' if write.reason else '')
+            for write in state.writes))
     return '\n\n'.join(parts)
 
 

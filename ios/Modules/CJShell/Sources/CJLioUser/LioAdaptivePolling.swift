@@ -53,6 +53,36 @@ final class LioProbeAvailability: @unchecked Sendable {
     func markUnavailable() { lock.withLock { missing = true } }
 }
 
+/// #2632: when each awaited message was first probed, shared by every observation of the process, so the 60 s probe limit
+/// (#2635) counts per message rather than per observation. Without it every new observation of the same unanswered
+/// message (the App back in front, the chat screen taking over after the send gave up) probed for another 60 s at
+/// 400 ms. Kept in memory only; a restart starts afresh. Tests pass their own.
+final class LioProbeBudget: @unchecked Sendable {
+    static let shared = LioProbeBudget()
+    /// Entries older than this are dropped when a new one is added (they are long past any limit).
+    static let retention: Duration = .seconds(600)
+    private let lock = NSLock()
+    private var firstProbed: [Data: ContinuousClock.Instant] = [:]
+
+    /// The probing time already spent on `messages` (since the earliest of them was first probed), recording `now` for
+    /// those not seen before. Zero for no messages (an observation that waits for nothing has no budget).
+    func used(by messages: Set<Data>, at now: ContinuousClock.Instant) -> Duration {
+        guard !messages.isEmpty else { return .zero }
+        return lock.withLock {
+            if messages.contains(where: { firstProbed[$0] == nil }) {
+                firstProbed = firstProbed.filter { $0.value.duration(to: now) < Self.retention }
+            }
+            var earliest = now
+            for message in messages {
+                let first = firstProbed[message] ?? now
+                firstProbed[message] = first
+                earliest = min(earliest, first)
+            }
+            return earliest.duration(to: now)
+        }
+    }
+}
+
 /// What the observer needs to poll adaptively. The service layer knows nothing of UIKit: the foreground check is a closure.
 struct LioAdaptivePolling: Sendable {
     var tuning: LioPollSchedule.Tuning = .standard
@@ -63,10 +93,14 @@ struct LioAdaptivePolling: Sendable {
     /// The status probe (LIO-timeline-status.1); nil (the default) means none: adaptive full reads only.
     var probe: LioStatusProbe?
     var probeAvailability: LioProbeAvailability = .shared
+    /// #2632: the per-message probe time, shared across observations (the App's is `.shared`, see `standard`; a value
+    /// made directly, as in tests, has its own).
+    var probeBudget = LioProbeBudget()
 
     /// `probe` is used only when `LioTimelineProbeFeature` says both switches are on; its interval is 400 ms.
     static func standard(probe: LioStatusProbe? = nil, probeSwitch: Bool = false) -> Self {
         var value = Self(isForeground: { LioForeground.shared.isForeground })
+        value.probeBudget = .shared
         if LioTimelineProbeFeature.applies(adaptive: true, probe: probeSwitch), let probe {
             value.tuning.probeInterval = .milliseconds(400)
             value.probe = probe
