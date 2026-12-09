@@ -101,6 +101,10 @@ LIO_SWITCHES=frozenset({
     # #1731 / P0-3: visa and arrival-card questions answered from the arrival rules table (worker; only '0' or '1',
     # anything else fails the answer). Registered only: absent stays off.
     'CJ_LIO_ENTRY_RULES',
+    # #2626: one way of saying what is saved (lio_plan_memory; only 'off' or 'on', anything else fails). The worker
+    # adds the memory status to the answer prompt; the API, which shows answers, replaces "just saved" sentences, so
+    # write it to both. Registered only: absent stays off.
+    'CJ_LIO_MEMORY_STATUS',
     # #2622: stored Memory that cannot be read gives that RUN no Memory with every fence kept, instead of failing every
     # new answer of the account (cj_memory.runtime; worker reads it; only 'off'/'on', anything else is off and one audit
     # line). Registered only: absent stays off. Hong Kong writes it to worker.env only.

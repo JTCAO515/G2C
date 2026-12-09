@@ -1762,6 +1762,43 @@ class Boundaries(unittest.TestCase):
         self.assertEqual(run([],lio_layout=True),[LioDestinationUnclear()])
         self.assertEqual(self.sent,[])
 
+    def test_memory_status_reaches_only_the_worker_answer_prompt(self):
+        # #2626 B (CJ_LIO_MEMORY_STATUS): the worker's answer (lio_layout=True) is told what the memory data means;
+        # another caller, or no status, adds nothing.
+        from cj_api.local_app import ISSUER,scope_for
+        from cj_message.lio_plan_memory import status_prompt
+
+        provider = self.provider(sse())
+        subject = 'm4-synthetic-one'
+        tools = RealTools(RealServices(provider,KEY,frozenset({subject})))
+        binding = SimpleNamespace(scope=scope_for(ISSUER,subject), run_id='synthetic-memory-status')
+
+        def system(status, **options):
+            seen = []
+            class Worker:
+                lio_planning=None
+                lio_memory_status=status
+                def _model_history(self, *args):
+                    pass
+
+                def _registered_stream(self, binding, key, registration, argument, *, progress=None):
+                    seen.append(argument.system)
+                    yield json.dumps(dict(version='MODEL-tool-turn.1',kind='answer',
+                        answer=dict(zh='好的。',en='Okay.'),calls=[]))
+
+            worker = Worker()
+            worker.provider = provider
+            list(tools.answer(worker,binding,[dict(role='user',content='Is my pace saved?')],lio_locale='en',**options))
+            return seen[0]
+
+        with patch.dict(os.environ,{'CJ_LIO_MEMORY_STATUS':'on'}):
+            for status in ('saved','empty','not_granted'):
+                with self.subTest(status=status):
+                    self.assertIn(status_prompt(status),system(status,lio_layout=True))
+                    self.assertNotIn('Memory status:',system(status))
+            self.assertNotIn('Memory status:',system(None,lio_layout=True))
+        self.assertEqual(self.sent,[])
+
     def test_lio_observed_route_links_the_registered_endpoints(self):
         from cj_api.local_app import ISSUER, scope_for
         from cj_message.lio_context import LioCitation
