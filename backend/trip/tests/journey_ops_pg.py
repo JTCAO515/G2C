@@ -650,6 +650,38 @@ def main(config, conninfo):
     print('PASS P4-f: propose takes the caller\'s trip-ops- key (same key same proposal, other ops id_reused, '
           'query reconciles); prompt_file says unknown facts, lists pending proposals and reads the segment start')
 
+    # ============================== P4-f: Gaode place provenance (observed records only; held places pass)
+    from hashlib import sha256 as _sha256
+    from cj_trip.journey_places import observed_place_verifier, place_from_record, resolve_places
+    seen = dict(amap_id='B000A8UIN8', name_zh='故宫博物院', address='景山前街4号', coordinate_role='poi_center',
+                coordinate=dict(raw='116.397029,39.917839', longitude='116.397029', latitude='39.917839', crs='GCJ-02'))
+    rec = dict(provider='amap', kind='place', reference='op-1:poi:B000A8UIN8',
+               sha256=_sha256(packed(seen)).hexdigest(), payload=seen)
+    palace = place_from_record(rec)
+    lio = JourneyOps(store6, key=KEY, needs_scope=nscope6, verify_place=observed_place_verifier([rec]))
+    bare = JourneyOps(store6, key=KEY, needs_scope=nscope6)                # no verifier: the App's JourneyOps
+    wish = resolve_places([dict(op='wish_add', text='故宫', place='B000A8UIN8')], [rec])
+    assert lio.propose(run_id='fp', n=1, message_scope='m-6', ops=wish).state == 'proposed'
+    assert bare.propose(run_id='fp', n=2, message_scope='m-6', ops=wish).reason == 'place'   # not held, not observed
+    forged = [dict(op='wish_add', text='故宫', place=dict(palace, address='别处'))]
+    assert lio.propose(run_id='fp', n=3, message_scope='m-6', ops=forged).reason == 'place'
+    unseen = resolve_places([dict(op='wish_add', text='故宫', place='B0NOTSEEN')], [rec])
+    assert lio.propose(run_id='fp', n=4, message_scope='m-6', ops=unseen).reason == 'place'
+    held = lio.apply(dict(client_action_id='app-f-p1', journey_id=jf.journey_id, trip_id=None, expected_version=0,
+                          ops=wish))
+    assert held.state == 'saved', held
+    wid = next(w.wish_id for w in store6.read_snapshot().wishes if w.text == '故宫')
+    create = dict(op='create_trip', title='北京一日', days=[dict(theme='景山', area='东城')],
+                  items=[dict(day=1, text='景山', start='13:00', end='14:00')],
+                  lodging=dict(area='东城', recommendations=[HOTEL('酒店甲'), HOTEL('酒店乙')]))
+    moved = bare.apply(dict(client_action_id='app-f-p2', journey_id=jf.journey_id, trip_id=None, expected_version=0,
+                            ops=[create, dict(op='wish_to_day', wish=wid, day=1)]))
+    assert moved.state == 'saved', moved                                # the held wish place needs no record
+    snap = store6.read_snapshot()
+    assert [i['place'] for i in snap.document['items'] if i['text'] == '故宫'] == [palace], snap.document['items']
+    print('PASS P4-f places: a matched place passes only as this run observed it (forged or unseen: place); '
+          'a place the journey already holds passes without a record (the App moves a Lio wish onto a day)')
+
     import journey_http_pg
     journey_http_pg.main(config, conninfo)
 

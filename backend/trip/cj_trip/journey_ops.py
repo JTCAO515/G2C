@@ -674,6 +674,7 @@ class JourneyOps:
             raise Refused('invalid', None, f'1..{MAX_OPS} ops required')
         plan = _Plan()
         present = {wish.wish_id: wish for wish in self._wishes(cur, journey)}
+        verify = self._place_verifier(present, document)
         engine, origin_of = [], []   # engine ops and the request index of each
         wish_entries = []
         for index, op in enumerate(ops):
@@ -687,7 +688,7 @@ class JourneyOps:
                 if index != 0 or document is not None or journey.trip_id is not None:
                     raise Refused('invalid', index, 'create_trip only first, and only before the journey has a Trip')
                 try:
-                    created = create_document(op, verify_place=self.verify_place)
+                    created = create_document(op, verify_place=verify)
                 except OpRejected as error:
                     raise Refused(_REASONS[error.code], index, error.detail) from None
                 document = created.document
@@ -701,7 +702,7 @@ class JourneyOps:
                     raise Refused('invalid', index, 'text')
                 place = op.get('place')
                 if place is not None:
-                    place = self._wish_place(place, index)
+                    place = self._wish_place(place, index, verify)
                 # Same wish id whether the op is accepted alone or with the others: the proposal's op index.
                 origin_index = indices[index] if indices is not None else index
                 wish_id = 'w-' + _sha(f'{self.scope}\x00{action_id}\x00{origin_index}'.encode())[:32]
@@ -747,7 +748,7 @@ class JourneyOps:
             origin_of.append(index)
         if engine:
             try:
-                applied = apply_ops(document, engine, verify_place=self.verify_place, seed=action_id)
+                applied = apply_ops(document, engine, verify_place=verify, seed=action_id)
             except OpRejected as error:
                 index = None if error.index is None else origin_of[error.index]
                 raise Refused(_REASONS[error.code], index, error.detail) from None
@@ -842,13 +843,26 @@ class JourneyOps:
         if len(compact(plan.needs_fields)) > NEEDS_RECORD_LIMIT:
             raise Refused('too_large', None, 'trip facts too large')
 
-    def _wish_place(self, place, index):
+    def _place_verifier(self, wishes, document):
+        """``verify_place`` for one plan: a place this journey already holds (a wish's place, a Trip item's place)
+        was verified when it came in, so a wish moved onto a day (by the App, or in a later chat turn) keeps its
+        place; any other place that claims provenance must pass the caller's ``verify_place`` (Lio: the run's own
+        provider observations, :func:`journey_places.observed_place_verifier`)."""
+        held = {packed(wish.place) for wish in wishes.values() if wish.place is not None}
+        if document is not None:
+            held.update(packed(item['place']) for item in document['items'] if type(item.get('place')) is dict)
+
+        def verify(place):
+            return packed(place) in held or (self.verify_place is not None and self.verify_place(place) is True)
+        return verify
+
+    def _wish_place(self, place, index, verify):
         try:
             structured_v4._place(place)
         except (FieldRejected, SourceRejected, ValueError, KeyError, TypeError):
             raise Refused('place', index, 'exact rich place required') from None
         claims = place['state'] == 'matched' or place.get('source') is not None or place.get('name_en_source') is not None
-        if claims and (self.verify_place is None or not self.verify_place(json.loads(packed(place)))):
+        if claims and not verify(json.loads(packed(place))):
             raise Refused('place', index, 'place provenance needs verification')
         return json.loads(packed(place))
 
