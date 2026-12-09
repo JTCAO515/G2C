@@ -690,7 +690,9 @@ struct LioInternalTestPage<Settings: View>: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.vertical, LioTheme.Spacing.xs)
                 .frame(maxWidth: .infinity, minHeight: buttonHeight)
-                .overlay { Capsule().stroke(LioSignInPalette.line, lineWidth: focusWidth).accessibilityHidden(true) }
+                .overlay {
+                    Capsule().stroke(LioSignInPalette.line, lineWidth: LioTheme.outlineWidth).accessibilityHidden(true)
+                }
                 .contentShape(Capsule())
         }
         .buttonStyle(LioSignInPressStyle())
@@ -727,8 +729,11 @@ struct LioSignInBackButton: ViewModifier {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { beforeDismiss(); dismiss() } label: {
-                        Image(systemName: "chevron.backward").font(.body.weight(.semibold))
-                            .foregroundStyle(color.map { AnyShapeStyle($0) } ?? AnyShapeStyle(.tint))
+                        if let color {
+                            Image(systemName: "chevron.backward").font(.body.weight(.semibold)).foregroundStyle(color)
+                        } else {
+                            Image(systemName: "chevron.backward").font(.body.weight(.semibold))
+                        }
                     }
                     .accessibilityLabel(LioSignInBack.label(language))
                     .accessibilityIdentifier("lio.signin.back")
