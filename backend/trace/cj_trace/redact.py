@@ -5,21 +5,29 @@ Rules (version VERSION; changing a rule bumps it so stored rows say which rules 
 1. Private fields by key. A JSON object key naming a private field (KEY_CLASSES: e-mail, phone, ID/passport,
    date of birth, address, health, this-trip private details such as companions) has its whole value replaced
    by "[<class>]", whatever its type.
-2. Coordinates. Keys lat/lng/latitude/longitude/lon with a number keep 2 decimals (about 1 km); a "lng,lat"
-   pair with 3 or more decimals inside text is rounded the same way.
+2. Coordinates. Keys lat/lng/latitude/longitude/lon with a number (or a numeric string) keep 2 decimals (about
+   1 km), as do location/coordinates/center/position values that are a pair of numbers; a pair of decimals with 3
+   or more places inside text ("lng,lat" or "lat, lng") is rounded the same way. Key names are matched in
+   snake_case, camelCase or kebab-case (phoneNumber, date-of-birth).
 3. Text, in this order: secrets ("sk-..." keys, bearer tokens) -> [secret]; e-mail -> [email];
-   Chinese resident ID (17 digits + digit/X) and passport-shaped tokens (1-2 capital letters + 6-9 digits),
-   and any value after a passport/ID label -> [id]; digit runs of 8-15 digits (with +, spaces or dashes between)
-   -> [phone] and 16-19 digits -> [number], except calendar dates (2026-12-09, 20261209) and year/hour
+   Chinese resident ID (17 digits + digit/X) and passport-shaped tokens (1-2 letters + 6-9 digits),
+   and any value after a passport/ID label -> [id]; digit runs of 13-19 digits that pass the Luhn check (bank
+   cards) -> [card]; other runs of 8-15 digits (with +, spaces or dashes between) -> [phone] and 16-19 -> [number], except calendar dates (2026-12-09, 20261209) and year/hour
    ranges (2025-2026, 0900-1730).
 4. Sensitive sentences. A sentence (ended by '. ', ; ! ? newline or their full-width forms) that names a health
-   matter (allergy, illness, medication, pregnancy, disability ...) becomes [health]; one in which the traveler
-   names their religion or a religious diet becomes [religion]. Other sentences are kept. Whole sentences go,
-   not just the word, so a list such as "peanuts, shellfish" after "allergic to" does not survive.
+   matter (allergy, illness, medication, pregnancy, disability ...) becomes [health]. This is deliberately
+   broad: public facts such as "wheelchair accessible" or "free for pregnant women" are masked too. A sentence in
+   which someone says what they believe ("I am Muslim", "我们是穆斯林") or keeps a religious diet ("only eat halal",
+   "keep kosher") becomes [religion]; places such as the Muslim Quarter, a mosque or a cathedral are kept.
+   Whole sentences go, not just the word, so a list such as "peanuts, shellfish" after "allergic to" does not
+   survive.
 
-Not covered (documented in docs/quality/lio-trace.md): personal names, free-text home or hotel addresses, and
-private details written in words the lists above do not contain. Numbers inside JSON (not strings) are kept,
-except under a private key.
+Every pattern is bounded, so a hostile or huge value (a megabyte of spaces) costs linear time on the writer
+thread. NUL characters are dropped (PostgreSQL jsonb cannot hold them).
+
+Not covered (documented in docs/quality/lio-trace.md): personal names, free-text home or hotel addresses, local
+phone numbers shorter than 8 digits, and private details written in words the lists above do not contain.
+Numbers inside JSON (not strings) are kept, except under a private or coordinate key.
 """
 import json
 import re
@@ -41,6 +49,7 @@ KEY_CLASSES = {
 }
 _KEY_CLASS = {key: label for label, keys in KEY_CLASSES.items() for key in keys}
 _COORDINATE_KEYS = frozenset({'lat', 'lng', 'lon', 'latitude', 'longitude'})
+_POSITION_KEYS = frozenset({'location', 'coordinates', 'coordinate', 'center', 'position', 'lnglat', 'latlng'})
 
 HEALTH_TERMS = (
     '过敏', '哮喘', '糖尿病', '心脏病', '高血压', '低血糖', '癫痫', '怀孕', '孕期', '孕妇', '轮椅', '残疾', '残障',
@@ -51,25 +60,31 @@ HEALTH_TERMS = (
     'cancer', 'chemo', 'dialysis', 'depression', 'anxiety disorder', 'celiac', 'coeliac', 'lactose intoleran',
     'gluten intoleran', 'mobility aid', 'crutches', 'hearing aid', 'blind', 'deaf',
 )
-# Words that say what the traveler believes, not places they visit (a mosque or a halal street is a sight).
-RELIGION_TERMS = (
-    '穆斯林', '伊斯兰教徒', '犹太人', '犹太教徒', '佛教徒', '基督徒', '天主教徒', '印度教徒', '锡克教徒', '只吃清真', '斋戒',
-    'muslim', 'jewish', 'buddhist', 'christian', 'catholic', 'hindu', 'sikh', 'kosher', 'only eat halal',
-    'halal only', 'i eat halal', 'ramadan', 'fasting for',
-)
+# Someone saying what they believe, or a religious diet they keep. Places (Muslim Quarter, a mosque, a cathedral,
+# the Jewish Refugees Museum, a halal food street) are sights and are kept.
+_FAITHS_EN = r'(?:muslims?|jewish|jews|buddhists?|christians?|catholics?|hindus?|sikhs?|orthodox jews?)'
+_FAITHS_ZH = r'(?:穆斯林|伊斯兰教徒?|犹太教徒?|犹太人|佛教徒?|基督教徒?|基督徒|天主教徒?|印度教徒?|锡克教徒?|回族)'
+_RELIGION = re.compile(
+    r"(?i)\b(?:i\s{0,2}am|i'm|im|we\s{0,2}are|we're|as\s{1,2}an?|(?:my|our)\s{1,2}[a-z]{2,12}(?:\s{1,2}[a-z]{2,12})?"
+    r"\s{1,2}(?:is|are))\s{1,2}(?:(?:an?|practi[cs]ing|devout|observant|strict)\s{1,2}){0,2}" + _FAITHS_EN + r'\b'
+    r'|(?:我|我们|我家|家人|全家|我太太|我先生|我丈夫|我妻子|我父母|孩子)(?:都|全)?(?:是|信|信仰)' + _FAITHS_ZH +
+    r"|only\s{1,2}eat\s{1,2}halal|halal\s{1,2}only|(?:i|we)\s{1,2}(?:only\s{1,2})?eat\s{1,2}halal|keep\s{1,2}kosher"
+    r'|eat\s{1,2}kosher|kosher\s{1,2}only|fasting\s{1,2}for\s{1,2}ramadan|(?:i|we)\s{1,2}(?:am|are)\s{1,2}fasting'
+    r'|只吃清真|(?:我|我们)(?:只)?吃清真|斋戒|封斋|把斋')
 # A sentence: up to . followed by a space or the end, or ; ! ? newline and their full-width forms.
 _CLAUSE = re.compile(r'(?:[^.;!?\n。；！？]|\.(?=\S))+')
-_SECRET = re.compile(r'(?<![A-Za-z0-9])(?:sk-[A-Za-z0-9_-]{16,}|Bearer\s+[A-Za-z0-9._~+/-]{16,}=*)')
+_SECRET = re.compile(r'(?<![A-Za-z0-9])(?:sk-[A-Za-z0-9_-]{16,512}|Bearer\s{1,3}[A-Za-z0-9._~+/-]{16,2048}=*)')
 _EMAIL = re.compile(r'(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(?:\.[A-Za-z0-9-]{1,63})*\.[A-Za-z]{2,24}')
 _RESIDENT_ID = re.compile(r'(?<![A-Za-z0-9])\d{17}[\dXx](?![A-Za-z0-9])')
-_PASSPORT = re.compile(r'(?<![A-Za-z0-9])[A-Z]{1,2}\d{6,9}(?![A-Za-z0-9])')
+_PASSPORT = re.compile(r'(?<![A-Za-z0-9])[A-Za-z]{1,2}\d{6,9}(?![A-Za-z0-9])')
 _LABELLED_ID = re.compile(r'(?i)(passport|护照|身份证|证件|id card|id number|visa number|签证号)'
-                          r'(\s*(?:号码|号|number|no\.?|#)?\s*[:：#]?\s*)([A-Za-z0-9-]{5,20})')
-_COORDINATE_PAIR = re.compile(r'(?<![\d.])(-?\d{1,3}\.\d{3,})(\s*,\s*)(-?\d{1,3}\.\d{3,})(?![\d.])')
+                          r'(\s{0,3}(?:号码|号|number|no\.?|#)?\s{0,3}[:：#]?\s{0,3})([A-Za-z0-9-]{5,20})')
+_COORDINATE_PAIR = re.compile(r'(?<![\d.])(-?\d{1,3}\.\d{3,12})(\s{0,3},\s{0,3})(-?\d{1,3}\.\d{3,12})(?![\d.])')
 # Not inside a word or a decimal number (3.14159265), but a sentence may end right after it ("call 13800138000.").
 # ASCII boundaries only: Chinese text puts digits right next to characters ("电话13800138000").
-_DIGITS = re.compile(r'(?<![A-Za-z0-9_])(?<!\d\.)\+?\d[\d -]{6,}\d(?![A-Za-z0-9_]|\.\d)')
-_DATE = re.compile(r'\d{4}-\d{1,2}-\d{1,2}|(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])')
+_DIGITS = re.compile(r'(?<![A-Za-z0-9_])(?<!\d\.)\+?\d[\d -]{6,40}\d(?![A-Za-z0-9_]|\.\d)')
+_ONE_DATE = r'(?:\d{4}-\d{1,2}-\d{1,2}|(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01]))'
+_DATE = re.compile(_ONE_DATE + r'(?: ?- ?' + _ONE_DATE + ')?')
 _RANGE = re.compile(r'(\d{4}) ?- ?(\d{4})')
 
 
@@ -84,11 +99,11 @@ def _round(value):
 
 
 def _pair(match, counts):
-    lng, lat = float(match.group(1)), float(match.group(3))
-    if not (-180 <= lng <= 180 and -90 <= lat <= 90):
+    a, b = float(match.group(1)), float(match.group(3))
+    if not (-180 <= a <= 180 and -90 <= b <= 90 or -90 <= a <= 90 and -180 <= b <= 180):
         return match.group(0)
     counts.add('coordinate')
-    return f'{_round(lng):.2f}{match.group(2)}{_round(lat):.2f}'
+    return f'{_round(a):.2f}{match.group(2)}{_round(b):.2f}'
 
 
 def _range_like(text):
@@ -101,11 +116,19 @@ def _range_like(text):
     return years or hours
 
 
+def _luhn(text):
+    digits = [int(c) for c in text if c.isdigit()][::-1]
+    return sum(d if i % 2 == 0 else (d * 2 - 9 if d > 4 else d * 2) for i, d in enumerate(digits)) % 10 == 0
+
+
 def _digits(match, counts):
     text = match.group(0)
     if _DATE.fullmatch(text) or _range_like(text):
         return text
     n = sum(c.isdigit() for c in text)
+    if 13 <= n <= 19 and not text.startswith('+') and _luhn(text):
+        counts.add('card')
+        return '[card]'
     if 8 <= n <= 15:
         counts.add('phone')
         return '[phone]'
@@ -123,7 +146,7 @@ def _clauses(text, counts):
         if any(term in folded for term in HEALTH_TERMS):
             counts.add('health')
             return lead + '[health]'
-        if any(term in folded for term in RELIGION_TERMS):
+        if _RELIGION.search(clause):
             counts.add('religion')
             return lead + '[religion]'
         return clause
@@ -133,6 +156,7 @@ def _clauses(text, counts):
 def redact_text(text, counts=None):
     """De-identify one string. `counts` (a Counts) collects how many of each kind were masked."""
     counts = Counts() if counts is None else counts
+    text = text.replace('\x00', '')
     def sub(pattern, label, value):
         def replace(match):
             counts.add(label)
@@ -151,6 +175,26 @@ def redact_text(text, counts=None):
     return _clauses(text, counts)
 
 
+def _folded(key):
+    """phoneNumber, Phone-Number and phone_number all -> phone_number."""
+    if not isinstance(key, str):
+        return key
+    return re.sub(r'(?<=[a-z0-9])(?=[A-Z])', '_', key[:64]).lower().replace('-', '_').replace(' ', '_')
+
+
+def _number(value):
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    if isinstance(value, str) and len(value) <= 24:
+        try:
+            return float(value)
+        except ValueError:
+            return None
+    return None
+
+
 def redact_value(value, counts=None):
     """De-identify a JSON value (dict/list/str/number/bool/None); returns a new value."""
     counts = Counts() if counts is None else counts
@@ -161,14 +205,21 @@ def redact_value(value, counts=None):
     if isinstance(value, dict):
         out = {}
         for key, item in value.items():
-            folded = key.lower() if isinstance(key, str) else key
+            if isinstance(key, str):
+                key = key.replace('\x00', '')
+            folded = _folded(key)
             label = _KEY_CLASS.get(folded)
             if label is not None and item not in (None, '', [], {}):
                 counts.add(label)
                 out[key] = f'[{label}]'
-            elif folded in _COORDINATE_KEYS and isinstance(item, (int, float)) and not isinstance(item, bool):
+            elif folded in _COORDINATE_KEYS and _number(item) is not None:
                 counts.add('coordinate')
-                out[key] = _round(float(item))
+                rounded = _round(_number(item))
+                out[key] = f'{rounded:.2f}' if isinstance(item, str) else rounded
+            elif (folded in _POSITION_KEYS and isinstance(item, list) and len(item) == 2
+                    and all(_number(v) is not None and not isinstance(v, str) for v in item)):
+                counts.add('coordinate')
+                out[key] = [_round(float(v)) for v in item]
             else:
                 out[key] = redact_value(item, counts)
         return out

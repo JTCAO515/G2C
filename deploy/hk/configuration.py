@@ -54,9 +54,9 @@ ROADBOOK_INTERNAL_SUBJECTS='CJ_ROADBOOK_INTERNAL_SUBJECTS_JSON'
 # #1607 (M5): worker only; absent or '0' keeps the in-process place cache, '1' uses cj_roadbook_place_cache (0064),
 # anything else closes the roadbook relay. Registered only; Hong Kong sets it after schema 64 is applied.
 ROADBOOK_PG_CACHE='CJ_ROADBOOK_PG_CACHE'
-# #2646 (build 100 E-1): worker only. CJ_LIO_TRACE '1' records the per-RUN trace (cj_trace, table 0068) for the accounts
+# #2646 (build 100 E-1): worker only. CJ_LIO_TRACE '1' records the per-RUN trace (cj_trace, table 0069) for the accounts
 # in CJ_LIO_TRACE_SUBJECTS_JSON (a subject list or exactly `all`); absent or '0' records nothing, anything else is off.
-# Registered only: Hong Kong sets them after schema 68 is applied and JT agrees which accounts are traced.
+# Registered only: Hong Kong sets them after schema 69 is applied and JT agrees which accounts are traced.
 LIO_TRACE_SWITCHES=frozenset({'CJ_LIO_TRACE','CJ_LIO_TRACE_SUBJECTS_JSON'})
 METRO_NEARBY_INTERNAL_SUBJECTS='CJ_METRO_NEARBY_INTERNAL_SUBJECTS_JSON'
 MENU_INTERNAL_SUBJECTS='CJ_MENU_INTERNAL_SUBJECTS_JSON'

@@ -27,6 +27,12 @@ CREATE TABLE public.cj_lio_turn_trace (
  -- Writer's wall clock when the call began (ordering inside a RUN); retention never reads it.
  started_at timestamptz NOT NULL,
  duration_ms integer CHECK(duration_ms IS NULL OR duration_ms BETWEEN 0 AND 3600000),
+ -- Token counts of a model call as the supplier reported them (input, output, cache hits within input, thinking
+ -- within output); NULL when not known. Written by whoever reads the supplier's usage (#2687 for the new chain).
+ input_tokens integer CHECK(input_tokens IS NULL OR input_tokens BETWEEN 0 AND 100000000),
+ output_tokens integer CHECK(output_tokens IS NULL OR output_tokens BETWEEN 0 AND 100000000),
+ cached_tokens integer CHECK(cached_tokens IS NULL OR cached_tokens BETWEEN 0 AND 100000000),
+ reasoning_tokens integer CHECK(reasoning_tokens IS NULL OR reasoning_tokens BETWEEN 0 AND 100000000),
  input jsonb NOT NULL CHECK(octet_length(input::text)<=2097152),
  output jsonb CHECK(output IS NULL OR octet_length(output::text)<=2097152),
  meta jsonb NOT NULL CHECK(jsonb_typeof(meta)='object' AND octet_length(meta::text)<=16384),
@@ -54,7 +60,7 @@ CREATE POLICY lio_trace_runtime_delete ON public.cj_lio_turn_trace FOR DELETE TO
 CREATE POLICY account_retired ON public.cj_lio_turn_trace AS RESTRICTIVE FOR INSERT TO cj_m1_runtime
  WITH CHECK(public.cj_account_scope_current(scope));
 GRANT INSERT(scope,run_id,conversation_id,message_id,chain,kind,name,attempt_id,status,started_at,duration_ms,
-             input,output,meta,redaction) ON public.cj_lio_turn_trace TO cj_m1_runtime;
+             input_tokens,output_tokens,cached_tokens,reasoning_tokens,input,output,meta,redaction) ON public.cj_lio_turn_trace TO cj_m1_runtime;
 GRANT SELECT(id,scope,expires_at),DELETE ON public.cj_lio_turn_trace TO cj_m1_runtime;
 
 -- created_at/expires_at are the database's; UPDATE and TRUNCATE are refused for every role.

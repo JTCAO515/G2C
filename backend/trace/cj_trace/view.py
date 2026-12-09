@@ -21,12 +21,14 @@ from datetime import datetime, timezone
 import hashlib
 import html
 import json
+import os
 import sys
 
 SEES_EVERY_SCOPE = 'SELECT rolsuper OR rolbypassrls FROM pg_roles WHERE rolname = current_user'
 LIVE = 'expires_at>clock_timestamp()'
 COLUMNS = ('id', 'scope', 'run_id', 'conversation_id', 'message_id', 'chain', 'kind', 'name', 'attempt_id', 'status',
-           'started_at', 'duration_ms', 'input', 'output', 'meta', 'redaction', 'expires_at')
+           'started_at', 'duration_ms', 'input_tokens', 'output_tokens', 'cached_tokens', 'reasoning_tokens', 'input',
+           'output', 'meta', 'redaction', 'expires_at')
 _SELECT = 'SELECT ' + ','.join(COLUMNS) + ' FROM cj_lio_turn_trace '
 
 
@@ -53,11 +55,13 @@ def _rows(cursor):
 def runs(cursor, *, hours=24, limit=200):
     cursor.execute(
         'SELECT min(started_at),scope,conversation_id,run_id,count(*),'
-        "count(*) FILTER (WHERE status NOT IN ('ok','pass')),array_agg(DISTINCT chain ORDER BY chain) "
+        "count(*) FILTER (WHERE status NOT IN ('ok','pass')),array_agg(DISTINCT chain ORDER BY chain),"
+        'sum(input_tokens),sum(output_tokens),sum(cached_tokens) '
         'FROM cj_lio_turn_trace WHERE ' + LIVE + ' AND created_at>clock_timestamp()-make_interval(hours=>%s) '
         'GROUP BY scope,conversation_id,run_id ORDER BY 1 DESC LIMIT %s', (hours, limit))
     return [dict(started_at=r[0], account=account(r[1]), conversation_id=r[2], run_id=r[3], calls=r[4],
-                 failures=r[5], chains=list(r[6])) for r in cursor.fetchall()]
+                 failures=r[5], chains=list(r[6]), input_tokens=r[7], output_tokens=r[8], cached_tokens=r[9])
+            for r in cursor.fetchall()]
 
 
 def run(cursor, run_id):
@@ -116,6 +120,10 @@ def _pieces(value):
 
 def _title(index, row):
     timing = '' if row['duration_ms'] is None else f" {row['duration_ms']} ms"
+    tokens = [f'{label} {row[key]}' for key, label in (('input_tokens', 'in'), ('output_tokens', 'out'),
+              ('cached_tokens', 'cached'), ('reasoning_tokens', 'thinking')) if row.get(key) is not None]
+    if tokens:
+        timing += ' tokens ' + ' '.join(tokens)
     return (f"#{index} {row['kind']} {row['name']} [{row['chain']}] {row['status']}{timing} "
             f"at {_when(row['started_at'])}" + (f" attempt {row['attempt_id']}" if row['attempt_id'] else ''))
 
@@ -183,12 +191,17 @@ def cli(connection, argv=None, out=sys.stdout):
     args = parser.parse_args(argv)
     if getattr(args, 'hours', 1) < 1 or getattr(args, 'hours', 1) > 24 * 31:
         parser.error('--hours must be 1..744')
+    if not 1 <= getattr(args, 'limit', 1) <= 1000:
+        parser.error('--limit must be 1..1000')
     with reader(connection) as cursor:
         if args.command == 'runs':
             for item in runs(cursor, hours=args.hours, limit=args.limit):
                 out.write(f"{_when(item['started_at'])}  {item['account']}  {item['conversation_id']}  "
                           f"{item['run_id']}  calls={item['calls']} failures={item['failures']} "
-                          f"chains={','.join(item['chains'])}\n")
+                          f"chains={','.join(item['chains'])}"
+                          + ('' if item['input_tokens'] is None else
+                             f" tokens_in={item['input_tokens']} cached={item['cached_tokens'] or 0}"
+                             f" out={item['output_tokens'] or 0}") + '\n')
             return 0
         if args.command == 'export':
             for line in export(cursor, hours=args.hours):
@@ -196,7 +209,8 @@ def cli(connection, argv=None, out=sys.stdout):
             return 0
         rows = run(cursor, args.id) if args.command == 'run' else conversation(cursor, args.id)
     if args.html:
-        with open(args.html, 'w', encoding='utf-8') as handle:
+        # Owner-only and never over an existing file: the page holds de-identified traveler text.
+        with os.fdopen(os.open(args.html, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), 'w', encoding='utf-8') as handle:
             handle.write(render_html(rows, title=f'Lio {args.command} {args.id}'))
         out.write(f'wrote {len(rows)} rows to {args.html}\n')
     else:

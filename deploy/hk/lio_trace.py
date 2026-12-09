@@ -6,7 +6,7 @@
     python -B -m deploy.hk.lio_trace export --hours 24 > trace.jsonl
 
 Connects as the operator (the cluster superuser, like memory_sensitive_count) and reads inside one READ ONLY
-transaction: unexpired, already de-identified cj_lio_turn_trace rows only (migration 0068). Writes nothing to the
+transaction: unexpired, already de-identified cj_lio_turn_trace rows only (migration 0069). Writes nothing to the
 database. --html writes one page inside the container; copy it out with docker cp and delete it afterwards.
 """
 import sys

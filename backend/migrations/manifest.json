@@ -540,11 +540,11 @@
       "down_sha256": "ab209580864191fa63d880855f2ff66c598db454a74310cc15f88d0756c7cabd"
     },
     {
-      "version": 68,
+      "version": 69,
       "name": "lio_turn_trace",
-      "file": "backend/migrations/0068_lio_turn_trace.sql",
-      "sha256": "5518ab9b86987fc50e073d0b637332bc25b2218419d59cec4ab95d71fc375e97",
-      "down": "backend/migrations/down/0068_lio_turn_trace.down.sql",
+      "file": "backend/migrations/0069_lio_turn_trace.sql",
+      "sha256": "c64a2b13864cfae913b59f806570dd513850c89fdb3ebcdca33e81473bf3bd45",
+      "down": "backend/migrations/down/0069_lio_turn_trace.down.sql",
       "down_sha256": "3d2a7928ffc7012cb035ab005ad50e6e9255ceec03cdeaa43120fd4e95739197"
     }
   ]

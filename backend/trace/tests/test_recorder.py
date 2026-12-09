@@ -204,13 +204,13 @@ def test_writer_redacts_before_insert_and_groups_by_account():
     rows = [entry[1] for entry in db.log if entry[0] == 'rows']
     first = rows[0][0]
     assert first[:9] == (SCOPE, 'run-1', 'chat-1', 'msg-1', 'old', 'model', 'model.answer', 'att-1', 'ok')
-    stored_input, stored_output, meta = json.loads(first[11]), json.loads(first[12]), json.loads(first[13])
+    stored_input, stored_output, meta = json.loads(first[15]), json.loads(first[16]), json.loads(first[17])
     assert stored_input == {'messages': [{'role': 'user', 'content': '[health]. Call [phone]'}]}
     assert stored_output == {'answer': 'ok, [email]'}
     assert meta == {'chunks': 1, 'redacted': {'health': 1, 'phone': 1, 'email': 1}}
-    assert first[14] == cj_trace.REDACTION_VERSION
+    assert first[18] == cj_trace.REDACTION_VERSION
     second = rows[1][0]
-    assert json.loads(second[11]) == {'passport': '[id]'} and second[12] is None
+    assert json.loads(second[15]) == {'passport': '[id]'} and second[16] is None
     assert sink.written == 2 and sink.failed == 0
     assert '13800138000' not in json.dumps(rows, ensure_ascii=False) and 'asthma' not in json.dumps(rows)
 
@@ -220,8 +220,12 @@ def test_writer_bounds_huge_values_and_strips_nul():
     sink = cj_trace.PgSink(db)
     sink.write([item(input=('a' * 2_000_000).encode(), output='x\u0000y')])
     row = [entry[1] for entry in db.log if entry[0] == 'rows'][0][0]
-    assert json.loads(row[11])['truncated'] is True and json.loads(row[13])['truncated'] is True
-    assert json.loads(row[12]) == 'xy'
+    assert json.loads(row[15])['truncated'] is True and json.loads(row[17])['truncated'] is True
+    assert json.loads(row[16]) == 'xy'
+    # JSON whose text holds an escaped backslash before "u0000" stays valid; a NUL inside a value or key goes.
+    sink.write([item(input=json.dumps({'a\u0000': 'p\\u0000q', 'b': 'r\u0000s'}).encode(), output=None)])
+    row = [entry[1] for entry in db.log if entry[0] == 'rows'][-1][0]
+    assert json.loads(row[15]) == {'a': 'p\\u0000q', 'b': 'rs'}
 
 
 def test_writer_failure_is_counted_and_logged_without_content(caplog):
@@ -263,6 +267,35 @@ def test_full_queue_drops_instead_of_blocking(caplog):
     assert sink.dropped == 1 and any('LIO_TRACE_DROPPED count=1' in r.getMessage() for r in caplog.records)
 
 
+def test_queue_is_bounded_by_bytes_too():
+    sink = cj_trace.PgSink(Database(), max_bytes=1000)
+    sink._thread = object()
+    sink.submit(item(input=b'x' * 600, output=None))
+    sink.submit(item(input=b'x' * 600, output=None))       # would pass 1000 bytes: dropped
+    assert sink.dropped == 1 and sink.queue.qsize() == 1 and sink.queued_bytes == 600
+    sink.step()                                             # the writer takes it: the budget is free again
+    assert sink.queued_bytes == 0 and sink.written == 1
+    sink.submit(item(input=b'x' * 600, output=None))
+    assert sink.dropped == 1 and sink.queue.qsize() == 1
+
+
+def test_the_writer_step_purges_when_due_without_the_worker_loop():
+    now = [1000.0]
+    db = Database(deleted=[3])
+    sink = cj_trace.PgSink(db, clock=lambda: now[0], purge_scope=SCOPE)
+    sink.step()
+    sink.step()                                              # within the hour: no second purge
+    assert [e for e in db.log if e[0] == 'sql'] == [('sql', recorder.PURGE)]
+    assert [e for e in db.log if e[0] == 'connect'] == [('connect', SCOPE)]
+    assert cj_trace.PgSink(Database()).purge_scope is None   # no scope given: the step never purges
+
+
+def test_a_call_never_shows_its_raw_input():
+    call = recorder.Call(SCOPE, 'run-1', 'chat-1', 'msg-1', 'model', 'model.answer', None, b'13800138000 asthma')
+    call.chunks.append('x@y.com')
+    assert '13800138000' not in repr(call) and 'x@y.com' not in repr(call)
+
+
 def test_maintain_purges_hourly_in_bounded_batches():
     now = [1000.0]
     db = Database(deleted=[1000, 7])
@@ -288,3 +321,19 @@ def test_erase_scope_deletes_the_bound_accounts_rows():
     calls = []
     cursor = SimpleNamespace(execute=lambda sql: calls.append(sql), rowcount=3)
     assert cj_trace.erase_scope(cursor) == 3 and calls == [recorder.ERASE]
+
+
+def test_token_counts_go_to_their_columns_and_bad_values_are_dropped(sink, monkeypatch):
+    monkeypatch.setenv(cj_trace.SWITCH, '1')
+    monkeypatch.setenv(cj_trace.SUBJECTS, json.dumps(['alice']))
+    call = cj_trace.begin(BINDING, kind='model', name='model.answer', raw=b'{}')
+    cj_trace.attach_usage(call, input_tokens=1200, cached_tokens=1024, output_tokens=80, reasoning_tokens=40,
+                          bogus=1)
+    cj_trace.attach_usage(None, input_tokens=1)                       # untraced: nothing happens
+    list(cj_trace.observe(call, iter(['ok'])))
+    cj_trace.record(BINDING, 'note', 'harness.context', usage={'input_tokens': -1, 'output_tokens': True})
+    traced, note = sink.items
+    assert traced['usage'] == {'input_tokens': 1200, 'cached_tokens': 1024, 'output_tokens': 80,
+                               'reasoning_tokens': 40}
+    assert recorder._prepare(traced)[11:15] == (1200, 80, 1024, 40)
+    assert recorder._prepare(note)[11:15] == (None, None, None, None)

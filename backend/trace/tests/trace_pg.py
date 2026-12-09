@@ -46,10 +46,8 @@ class Sink(cj_trace.PgSink):
         pass
 
     def drain(self):
-        items = []
         while not self.queue.empty():
-            items.append(self.queue.get_nowait())
-        self.write(items)
+            self.step()
 
 
 def binding(scope, run):
@@ -60,7 +58,7 @@ def main(config, conninfo):
     owner = lambda: psycopg.connect(**config, autocommit=True)
     runtime = lambda: psycopg.connect(**dict(config, user='cj_m1_runtime'), autocommit=True)
     with owner() as conn:
-        assert conn.execute('SELECT max(version) FROM cj.schema_migrations').fetchone()[0] >= 68
+        assert conn.execute('SELECT max(version) FROM cj.schema_migrations').fetchone()[0] >= 69
         for scope, run in ((ALICE, 'run-a1'), (ALICE, 'run-a2'), (BOB, 'run-b1'), (ERIN, 'run-e1')):
             conn.execute('INSERT INTO cj_message_scope(scope) VALUES(%s) ON CONFLICT DO NOTHING', (scope,))
             conn.execute("INSERT INTO cj_message_chat(scope,conversation_id,generation,epoch,active) "
@@ -70,7 +68,7 @@ def main(config, conninfo):
                          "input_sha256,raw_input) VALUES(%s,%s,%s,'g',%s,%s,%s,%s)",
                          (scope, 'msg-' + run, CHAT[scope], sequence, run, '0' * 64, b'{}'))
         assert conn.execute("SELECT count(*) FROM pg_roles WHERE rolname LIKE 'cj_lio%'").fetchone()[0] == 0
-    print('PASS 0068 applied; no new role')
+    print('PASS 0069 applied; no new role')
 
     # --- writes: switch off writes nothing, on writes de-identified rows ---------------------------------
     sink = Sink(LocalDatabase(conninfo))
@@ -84,6 +82,7 @@ def main(config, conninfo):
                           'native_tools': [{'type': 'function', 'function': {'name': 'lio_poi2'}}]}).encode()
     call = cj_trace.begin(binding(ALICE, 'run-a1'), kind='model', name='model.answer', raw=request,
                           step=SimpleNamespace(command=SimpleNamespace(attempt_id='att-1')))
+    cj_trace.attach_usage(call, input_tokens=2048, cached_tokens=1024, output_tokens=12, reasoning_tokens=0)
     assert list(cj_trace.observe(call, (c for c in ['{"answer":', '"Try Da Dong, mail ', 'x@y.com"}']))) == \
         ['{"answer":', '"Try Da Dong, mail ', 'x@y.com"}']
     tool = cj_trace.begin(binding(ALICE, 'run-a1'), kind='tool', name='tool.lio_poi2.1', raw=b'{"keywords":"duck"}')
@@ -106,6 +105,10 @@ def main(config, conninfo):
     assert model[5]['messages'][0]['content'] == 'Call me on [phone]. Where to eat near 116.40,39.91?'
     assert model[6] == {'answer': 'Try Da Dong, mail [email]'}
     assert model[7]['input_sha256'] == sha256(request).hexdigest() and model[7]['redacted']['health'] == 1
+    with owner() as conn:
+        tokens = conn.execute('SELECT kind,input_tokens,output_tokens,cached_tokens,reasoning_tokens '
+                              'FROM cj_lio_turn_trace ORDER BY id').fetchall()
+    assert tokens[0] == ('model', 2048, 12, 1024, 0) and tokens[1] == ('tool', None, None, None, None)
     assert rows[1][6] == {'pois': [{'name': 'Da Dong', 'tel': '[phone]'}]}
     stored = json.dumps([list(r[5:8]) for r in rows], ensure_ascii=False)
     assert PHONE not in stored and 'peanut' not in stored and 'x@y.com' not in stored and '116.397428' not in stored
@@ -155,10 +158,12 @@ def main(config, conninfo):
         listing = out.getvalue()
         assert 'run-a1' in listing and 'run-b1' in listing and ALICE not in listing
         assert view.account(ALICE) in listing and 'calls=3 failures=1' in listing
+        assert 'tokens_in=2048 cached=1024 out=12' in listing
         out = io.StringIO()
         view.cli(conn, ['run', 'run-a1'], out=out)
         text = out.getvalue()
         assert '--- input.system' in text and '[health]' in text and 'output.json' in text
+        assert 'tokens in 2048 out 12 cached 1024 thinking 0' in text
         assert 'input.tools' in text and 'lio_poi2' in text and PHONE not in text
         page = Path(os.environ.get('TMPDIR', '/tmp')) / f'trace-2646-{os.getpid()}.html'
         try:
@@ -224,15 +229,15 @@ def main(config, conninfo):
     migrations = migrate.load()
     with owner() as conn:
         try:
-            migrate.down(conn, migrations, 67)
+            migrate.down(conn, migrations, 68)
         except psycopg.Error as error:
             assert 'down refused' in str(error)
         else:
             raise AssertionError('down dropped retained trace rows')
         conn.execute("DELETE FROM cj_message_receipt WHERE run_id='run-a2'")
-        migrate.down(conn, migrations, 67)
+        migrate.down(conn, migrations, 68)
         assert conn.execute("SELECT to_regclass('public.cj_lio_turn_trace')").fetchone()[0] is None
-        migrate.up(conn, migrations, 68)
+        migrate.up(conn, migrations, 69)
         assert conn.execute("SELECT to_regclass('public.cj_lio_turn_trace')").fetchone()[0] is not None
     cj_trace.uninstall()
     print('PASS a failed write is counted, not raised; down refuses retained rows, then drops the table; up again')

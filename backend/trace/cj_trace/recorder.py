@@ -5,7 +5,8 @@ logged as a content-free LIO_TRACE_* line on cj_usage.audit, never raised into t
 copies references (input bytes, output chunks) and puts one dict on a bounded queue; de-identification
 (cj_trace.redact) and the database write happen on the writer thread.
 
-Switch (worker only, read on every call so a hot switch takes effect at once):
+Switch (worker only). It is read from the process environment on every call, so tests and an in-process change
+take effect at once; in Hong Kong a new value in worker.env takes effect when the worker restarts.
   CJ_LIO_TRACE                '1' traces the accounts below; absent or '0' traces nothing; anything else is off
                               and logs LIO_TRACE_SWITCH_INVALID.
   CJ_LIO_TRACE_SUBJECTS_JSON  a JSON list of invited subjects, or exactly `all`. Absent or empty traces nobody.
@@ -30,6 +31,7 @@ KINDS = ('model', 'tool', 'memory', 'check', 'note')
 _NEW_CHAIN_PREFIXES = ['harness.', 'model.harness.', 'tool.harness.', 'memory.harness.']
 STORED_LIMIT = 1_500_000
 PURGE_INTERVAL_SECONDS = 3600
+QUEUE_BYTES = 64 * 1024 * 1024       # a full queue drops rows; so does one holding more than this
 
 _audit = logging.getLogger('cj_usage.audit')
 _lock = threading.Lock()
@@ -117,11 +119,12 @@ class Call:
     kind: str
     name: str
     attempt_id: str | None
-    raw: bytes
+    raw: bytes = field(repr=False)            # not de-identified yet: never in a repr or a log line
     started_at: float = field(default_factory=time.time)
     started: float = field(default_factory=time.monotonic)
-    chunks: list = field(default_factory=list)
+    chunks: list = field(default_factory=list, repr=False)
     first_chunk_ms: int | None = None
+    usage: dict = field(default_factory=dict)
 
 
 def begin(binding, *, kind, name, raw, step=None, attempt_id=None):
@@ -169,6 +172,25 @@ def observe(call, stream):
             _finish(call, status)
 
 
+USAGE_KEYS = ('input_tokens', 'output_tokens', 'cached_tokens', 'reasoning_tokens')
+
+
+def attach_usage(call, **usage):
+    """Token counts for a traced call, as the supplier reported them: input_tokens, output_tokens, cached_tokens
+    (cache hits within the input), reasoning_tokens (thinking within the output). `call` is the Call that
+    begin() returned (or None: nothing happens); call it before the stream ends. Never raises."""
+    try:
+        if call is not None:
+            call.usage.update({k: v for k, v in usage.items() if k in USAGE_KEYS})
+    except Exception as error:
+        _warn_once('LIO_TRACE_USAGE_FAILED', reason=type(error).__name__)
+
+
+def _tokens(usage, key):
+    value = (usage or {}).get(key)
+    return value if type(value) is int and 0 <= value <= 100_000_000 else None
+
+
 def _finish(call, status):
     try:
         current = _installed
@@ -179,19 +201,20 @@ def _finish(call, status):
             scope=call.scope, run_id=call.run_id, conversation_id=call.conversation_id, message_id=call.message_id,
             chain=chain_of(call.name), kind=call.kind, name=call.name, attempt_id=call.attempt_id, status=status,
             started_at=call.started_at, duration_ms=min(int((time.monotonic() - call.started) * 1000), 3600000),
-            input=call.raw, output=output if output else None,
+            input=call.raw, output=output if output else None, usage=dict(call.usage),
             meta=dict(input_bytes=len(call.raw), input_sha256=hashlib.sha256(call.raw).hexdigest(),
                       output_chars=len(output), chunks=len(call.chunks), first_chunk_ms=call.first_chunk_ms)))
     except Exception as error:
         _warn_once('LIO_TRACE_FINISH_FAILED', reason=type(error).__name__)
 
 
-def record(binding, kind, name, *, input=None, output=None, status='ok', meta=None):
+def record(binding, kind, name, *, input=None, output=None, status='ok', meta=None, usage=None):
     """One line for anything that is not a registered exit: a check result, a context note, a decision.
 
     `input`/`output` are JSON-able values (de-identified before storage). `status` e.g. 'ok', 'pass', 'fail'.
     Example (M line, after a validator):  cj_trace.record(binding, 'check', 'harness.facts', input=claims,
     output=verdict, status='pass' if verdict.ok else 'fail')
+    `usage` takes the same token keys as attach_usage (for a model call recorded this way).
     """
     try:
         current = _installed
@@ -201,7 +224,7 @@ def record(binding, kind, name, *, input=None, output=None, status='ok', meta=No
             scope=binding.scope, run_id=binding.run_id, conversation_id=binding.conversation_id,
             message_id=binding.message_id, chain=chain_of(name), kind=kind, name=name, attempt_id=None,
             status=status, started_at=time.time(), duration_ms=None, input=input, output=output,
-            meta=dict(meta or {})))
+            meta=dict(meta or {}), usage=dict(usage or {})))
     except Exception as error:
         _warn_once('LIO_TRACE_RECORD_FAILED', reason=type(error).__name__)
 
@@ -222,19 +245,19 @@ def _prepare(item):
     meta = dict(item['meta'], redacted=dict(counts))
 
     def bounded(v):
-        text = json.dumps(v, ensure_ascii=False).replace('\\u0000', '')
+        text = json.dumps(v, ensure_ascii=False)     # redact already dropped NUL characters
         if len(text.encode('utf-8')) > STORED_LIMIT:
             meta['truncated'] = True
             text = json.dumps(dict(truncated=True, head=text[:STORED_LIMIT // 4]), ensure_ascii=False)
         return text
     return (item['scope'], item['run_id'], item['conversation_id'], item['message_id'], item['chain'], item['kind'],
             item['name'], item['attempt_id'], item['status'], item['started_at'], item['duration_ms'],
-            bounded(value), None if output is None else bounded(output), json.dumps(meta), redact.VERSION)
+            *(_tokens(item.get('usage'), key) for key in USAGE_KEYS), bounded(value), None if output is None else bounded(output), json.dumps(meta), redact.VERSION)
 
 
 INSERT = ('INSERT INTO cj_lio_turn_trace(scope,run_id,conversation_id,message_id,chain,kind,name,attempt_id,status,'
-          'started_at,duration_ms,input,output,meta,redaction) '
-          'VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,to_timestamp(%s),%s,%s::jsonb,%s::jsonb,%s::jsonb,%s)')
+          'started_at,duration_ms,input_tokens,output_tokens,cached_tokens,reasoning_tokens,input,output,meta,redaction) '
+          'VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,to_timestamp(%s),%s,%s,%s,%s,%s,%s::jsonb,%s::jsonb,%s::jsonb,%s)')
 PURGE = ('DELETE FROM cj_lio_turn_trace WHERE id IN (SELECT id FROM cj_lio_turn_trace '
          'WHERE expires_at<clock_timestamp() ORDER BY expires_at LIMIT 1000)')
 ERASE = "DELETE FROM cj_lio_turn_trace WHERE scope=nullif(current_setting('cj.message_scope',true),'')"
@@ -244,25 +267,55 @@ class PgSink:
     """Bounded queue + one daemon writer thread over the worker's runtime database (cj_m1_runtime).
 
     Each row is written in a transaction bound to its own account (database.connect(scope)), so the table's
-    RLS insert policy holds. A full queue drops the row (LIO_TRACE_DROPPED); a failed write drops its batch
-    (LIO_TRACE_WRITE_FAILED reason=<exception class>). Neither ever reaches the RUN.
+    RLS insert policy holds. A full queue (`capacity` rows or QUEUE_BYTES) drops the row (LIO_TRACE_DROPPED); a
+    failed write is retried row by row and a row that still fails is dropped (LIO_TRACE_WRITE_FAILED
+    reason=<exception class>). Neither ever reaches the RUN. With `purge_scope`, the same thread also deletes
+    expired rows once an hour (through that account's connection), so the worker loop never waits on it.
     """
-    def __init__(self, database, *, capacity=1024, batch=32, clock=time.monotonic):
+    def __init__(self, database, *, capacity=1024, batch=32, clock=time.monotonic, purge_scope=None,
+                 max_bytes=QUEUE_BYTES):
         self.database, self.batch, self.clock = database, batch, clock
+        self.purge_scope, self.max_bytes = purge_scope, max_bytes
         self.queue = queue.Queue(maxsize=capacity)
         self.dropped = self.written = self.failed = 0
+        self.queued_bytes = 0
+        self._bytes_lock = threading.Lock()
         self._thread = None
         self._start_lock = threading.Lock()
         self._next_purge = 0.0
 
+    @staticmethod
+    def _size(item):
+        size = 0
+        for key in ('input', 'output'):
+            value = item.get(key)
+            if isinstance(value, (bytes, bytearray, str)):
+                size += len(value)
+            elif value is not None:
+                size += 1024                  # record() values are small JSON; counted roughly
+        return size
+
     def submit(self, item):
         self._ensure_thread()
-        try:
-            self.queue.put_nowait(item)
-        except queue.Full:
-            self.dropped += 1
-            if self.dropped in (1, 10, 100) or self.dropped % 1000 == 0:
-                _audit.warning('LIO_TRACE_DROPPED count=%d', self.dropped)
+        size = self._size(item)
+        with self._bytes_lock:
+            full = self.queued_bytes + size > self.max_bytes
+            if not full:
+                self.queued_bytes += size
+        if not full:
+            try:
+                self.queue.put_nowait(item)
+                return
+            except queue.Full:
+                with self._bytes_lock:
+                    self.queued_bytes -= size
+        self.dropped += 1
+        if self.dropped in (1, 10, 100) or self.dropped % 1000 == 0:
+            _audit.warning('LIO_TRACE_DROPPED count=%d', self.dropped)
+
+    def start(self):
+        """Start the writer now (the worker host calls this so the hourly purge runs before any row is traced)."""
+        self._ensure_thread()
 
     def _ensure_thread(self):
         if self._thread is not None:
@@ -272,15 +325,37 @@ class PgSink:
                 self._thread = threading.Thread(target=self._run, name='g2c-lio-trace', daemon=True)
                 self._thread.start()
 
+    def _take(self, timeout):
+        item = self.queue.get(timeout=timeout)
+        with self._bytes_lock:
+            self.queued_bytes -= self._size(item)
+        return item
+
     def _run(self):
         while True:
-            items = [self.queue.get()]
-            while len(items) < self.batch:
-                try:
-                    items.append(self.queue.get_nowait())
-                except queue.Empty:
-                    break
+            self.step(timeout=60)
+
+    def step(self, timeout=None):
+        """One writer-thread step: purge when due, then write what is queued (waiting up to `timeout`)."""
+        if self.purge_scope is not None:
+            self.maintain(self.purge_scope)
+        try:
+            items = [self._take(timeout)] if timeout is not None else []
+        except queue.Empty:
+            return
+        while len(items) < self.batch:
+            try:
+                items.append(self._take_nowait())
+            except queue.Empty:
+                break
+        if items:
             self.write(items)
+
+    def _take_nowait(self):
+        item = self.queue.get_nowait()
+        with self._bytes_lock:
+            self.queued_bytes -= self._size(item)
+        return item
 
     def write(self, items):
         """Write queued items now (the thread's step; tests call it directly)."""
@@ -327,7 +402,7 @@ class PgSink:
         return total
 
     def maintain(self, scope):
-        """Hourly purge from the worker loop (runs whether or not the switch is on). Never raises."""
+        """Hourly purge (runs whether or not the switch is on). Never raises."""
         now = self.clock()
         if now < self._next_purge:
             return None

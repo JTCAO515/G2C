@@ -1,5 +1,6 @@
 """#2646: de-identification rules. Synthetic strings only."""
 import json
+import time
 
 import pytest
 
@@ -108,3 +109,48 @@ def test_text_that_is_not_json_is_redacted_as_text():
 
 def test_version_is_stamped():
     assert VERSION == 'lio-trace-redact.1'
+
+
+@pytest.mark.parametrize('text', [
+    'Walk through the Muslim Quarter in Xi\'an', '西什库天主教堂和上海犹太难民纪念馆', 'Visit the Christian church',
+    'Stay 2026-12-09 - 2026-12-12', 'Stay 20261209-20261212',
+])
+def test_places_and_date_ranges_are_kept(text):
+    assert masked(text) == (text, {})
+
+
+@pytest.mark.parametrize('text', [
+    'My wife is a devout Catholic', 'Our kids are practicing Buddhists', '我们全家都是穆斯林', 'We keep kosher', '我只吃清真',
+])
+def test_what_someone_believes_is_masked(text):
+    assert masked(text)[0] == '[religion]'
+
+
+def test_keys_in_any_case_style_and_coordinates_in_any_form():
+    counts = Counts()
+    value = redact_value({'phoneNumber': '+1 555', 'Date-Of-Birth': '1990-01-01', 'homeAddress': 'x',
+                          'latitude': '39.909230', 'location': [116.397428, 39.90923],
+                          'note': 'meet at 39.909230, 116.397428'}, counts)
+    assert value == {'phoneNumber': '[phone]', 'Date-Of-Birth': '[birth]', 'homeAddress': '[address]',
+                     'latitude': '39.91', 'location': [116.4, 39.91], 'note': 'meet at 39.91, 116.40'}
+
+
+@pytest.mark.parametrize('text', [
+    'passport' + ' ' * 50000 + '!', '护照' + '\n' * 50000 + '！', '1 ' * 50000 + 'a', '1.' + '1' * 50000,
+    '1.111,' * 20000, 'Bearer ' + ' ' * 50000, 'sk-' + 'a' * 100000 + '!', 'a' * 100000 + '@', 'a.' * 100000,
+    'my ' * 50000 + 'x', 'i am ' * 30000, 'my wife is a a a a ' * 20000,
+])
+def test_hostile_input_costs_linear_time(text):
+    started = time.monotonic()
+    redact_text(text)
+    assert time.monotonic() - started < 1.0
+
+
+@pytest.mark.parametrize('text, expected', [
+    ('card 4111 1111 1111 1111', 'card [card]'), ('卡号6222021234567890128', '卡号[card]'),
+    ('amex 378282246310005', 'amex [card]'), ('5555-5555-5555-4444', '[card]'),
+    ('ref 4111111111111112', 'ref [number]'), ('passport e1234567 lost', 'passport [id] lost'),
+    ('see E12345678.', 'see [id].'), ('11010519491231002X', '[id]'),
+])
+def test_cards_ids_and_passports(text, expected):
+    assert masked(text)[0] == expected
