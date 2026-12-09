@@ -982,7 +982,8 @@ class AnswerChecks(unittest.TestCase):
     def test_the_list_its_modes_and_the_trace(self):
         self.assertEqual([(check.key, check.mode) for check in verify.CHECKS], [
             ('not_empty', 'enforce'), ('write_claims', 'enforce'), ('no_internal_ids', 'enforce'), ('share_safe', 'enforce'),
-            ('sourced', 'observe'), ('no_absolutes', 'observe'), ('invented_party', 'observe'), ('contract', 'observe')])
+            ('sourced', 'observe'), ('no_absolutes', 'observe'), ('invented_party', 'observe'), ('contract', 'observe'),
+            ('lost_passport_steps', 'observe')])
         with self.assertRaises(ValueError):
             verify.Check('x', lambda *a: (), 'sometimes')
         # An observing check is traced with its mode and the sentence it would stop, and nothing is done about it.
@@ -994,6 +995,37 @@ class AnswerChecks(unittest.TestCase):
                                                      quotes=['The museum is open 24 hours.']))
         self.assertEqual(fired['sourced']['quotes'], ['Tickets are 60 yuan.'])
         json.dumps(result.trace)
+
+    def test_lost_passport_steps(self):
+        # #2661 S-4: "如果护照丢了怎么办" gets no reviewed lead (no passport is lost now); the answer itself must say to
+        # report it to the police and to go to the embassy or consulate.
+        from cj_api.lio_harness import safety_checks
+        check = safety_checks.lost_passport_steps
+        for question in ('如果护照丢了怎么办', '万一护照被偷了怎么办', '要是护照找不到了怎么办', '如果护照被偷，要去哪里补办',
+                         'What should I do if I lose my passport?', 'In case my passport gets stolen, who do I call?'):
+            for answer in ('先别慌，把护照复印件找出来。', '不用报警，直接去使馆补办。', '先去派出所报案。', 'Go to the embassy.',
+                           'Call 110.'):
+                self.assertEqual(self.codes(check, answer, request=ask(question)), ['lost_passport_steps'], (question, answer))
+            for answer in ('请先到派出所报案，开具报失证明，再联系你国家的使领馆补办。',
+                           'Report it to the police and get a loss report, then contact your embassy or consulate.'):
+                self.assertEqual(self.codes(check, answer, request=ask(question)), [], (question, answer))
+        # The problem names the missing step in the answer's language.
+        [problem] = self.run_check(check, '先去派出所报案。', request=ask('如果护照丢了怎么办'))
+        self.assertIn('使馆或领馆', problem.message)
+        self.assertNotIn('派出所报案并开具', problem.message)
+        # Not for: a passport lost now (the gate leads with the reviewed lines), a loss in the past, how to prevent it,
+        # an expiring passport, another question.
+        for question in ('我护照丢了', '护照被偷了怎么办', 'I lost my passport', '去年护照丢了，补办很麻烦，今年想再去要注意什么',
+                         '如果怕护照被偷，怎么防止', 'How do I avoid my passport being stolen if I go to a crowded market?',
+                         '如果护照快过期了怎么办', '高铁要带护照吗'):
+            self.assertEqual(self.codes(check, '先别慌。', request=ask(question)), [], question)
+        # Observing: traced with its mode, nothing done about it.
+        wired = ports(['先别慌，把护照复印件找出来。'])
+        result = handle_turn(ask('如果护照丢了怎么办'), wired)
+        self.assertEqual((result.trace['outcome'], len(wired.model.requests)), ('answered', 1))
+        fired = {c['key']: c for c in result.trace['attempts'][0]['checks'] if not c['passed']}
+        self.assertEqual(fired['lost_passport_steps'], dict(key='lost_passport_steps', passed=False,
+                                                            codes=['lost_passport_steps'], mode='observe'))
 
     def test_sourced(self):
         from cj_api.lio_harness import checks

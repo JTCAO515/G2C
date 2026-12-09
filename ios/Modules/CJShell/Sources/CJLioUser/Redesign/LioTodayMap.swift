@@ -46,15 +46,25 @@ struct LioTodayMap: Equatable, Sendable {
     }
 }
 
+/// Whether the trip home itself is what the traveler sees: nothing pushed, no sheet, no full-screen cover over it.
+/// The arrival-day welcome plays only then (`LioTripHeroHeader`). #2871: the today map's full-screen sheet (#2826)
+/// covers the home without pushing a page, so it counts too.
+enum LioTripHomeVisibility {
+    static func isVisible(pushed: Bool, sheet: Bool, medicalCard: Bool, confirmsEnd: Bool, todayMapFullScreen: Bool) -> Bool {
+        !pushed && !sheet && !medicalCard && !confirmsEnd && !todayMapFullScreen
+    }
+}
+
 #if os(iOS)
 /// The card under "Now": a small, still map of the day with its numbered stops and the lines between them. The map
 /// itself is hidden from VoiceOver and takes no touches; the whole card is one button that opens the full map.
 struct LioTodayMapCard: View {
     let map: LioTodayMap
     let language: LioLanguage
+    /// #2871: owned by the trip home, so it knows the map covers it (`isHomeVisible`).
+    @Binding var fullScreen: Bool
     let open: () -> Void
     @ScaledMetric(relativeTo: .body) private var mapHeight: CGFloat = 168
-    @State private var fullScreen = false
 
     var body: some View {
         Button {
