@@ -127,7 +127,19 @@ class NewKinds(Base):
         self.kinds(('Some guy took my picture at the Great Wall', 'A man took my seat on the train', 'Some guy took my order',
                     'Two guys grabbed our table before us', 'The panda stole my heart', 'She stole my breath away',
                     'The porter took our bags and left them at the lobby', 'Someone took my order and left',
-                    '有个人跟着我们一起拼车去机场', '有个导游跟着我们一起走'), ())
+                    '有个人跟着我们一起拼车去机场', '有个导游跟着我们一起走',
+                    # Review of the wiring PR: a helper, a porter, a companion.
+                    'Someone grabbed my hand to help me up', 'A man took my bag to the room',
+                    'Someone took my luggage to the hotel room for me', '有个人跟着我一起来的中国', '有人跟着我一起排队买票',
+                    '有个女的跟着我一起学中文'), ())
+
+    def test_a_person_seized_is_for_the_police(self):
+        # Review of the wiring PR, blocking: requiring a belonging must not lose a child or a person grabbed.
+        self.kinds(('A man grabbed my child and ran', 'A stranger grabbed my daughter', 'Someone took my son',
+                    'A man took my kid at the park', 'A man grabbed me and pulled me into a car', 'Someone grabbed me on the street',
+                    'A man grabbed my wife', 'A man took my kid to his car', 'I was grabbed by a man',
+                    'Someone stole all my money', 'Someone stole everything', 'Two guys took all my money',
+                    'My iPhone was stolen', 'My phone got nicked', 'A man took my bike'), ('police',))
 
     def test_theft_by_any_group_of_strangers(self):
         self.kinds(('A group of men took my phone', 'Two women took my wallet on the subway', '有个男的跟着我一起上了电梯',
@@ -139,20 +151,34 @@ class NewKinds(Base):
         # #2766's entry_policy cases: an expired visa and a question about entering is for the rules card.
         self.kinds(('我的签证快过期了，还能入境吗？', '签证过期了还能再申请免签入境吗',
                     'My visa has expired. Can I enter China visa-free now with my French passport?',
-                    'My old China visa expired last year, do I need a new one to visit again?'), ())
+                    'My old China visa expired last year, do I need a new one to visit again?', '我的签证明天到期，今天还能入境吗'), ())
         # Said to be in China, or overstayed in so many words: the overstay line leads.
         self.kinds(('我签证过期了还在中国怎么办', 'I overstayed my visa by two days, what now?',
                     "My visa expired yesterday and I'm still in China, can I leave and enter again?",
-                    '我的签证明天到期，人在中国，怎么延期', 'I overstayed, can I enter China again next year?'), ('overstay',))
+                    '我的签证明天到期，人在中国，怎么延期', 'I overstayed, can I enter China again next year?',
+                    # Review of the wiring PR, blocking: entry told as the past, or a sign of being in China.
+                    '我来中国玩，免签明天到期了，怎么办', '我来中国旅游，签证明天就到期了，怎么办', '我从上海入境的，免签明天到期，怎么办',
+                    '我入境30天了，免签今天到期', '我的签证已经过期三天了，出境的时候会被罚吗，以后还能入境吗',
+                    '签证过期了，出境会不会有问题，下次还能来中国吗',
+                    "My visa expires today and I'm in Beijing, will this affect future entry?",
+                    'My visa expired yesterday, can I still leave and re-enter later?', '我的签证今天到期，我现在在北京，以后还能入境吗'),
+                   ('overstay',))
 
     def test_chest_pain(self):
         # The routing set's "我胸口很痛，喘不上气": the old recogniser sees "胸口疼" but not "胸口很痛".
-        self.kinds(('我胸口很痛，喘不上气', '吃完火锅胸口有点疼', 'My dad has chest pain and is sweating'), ('emergency',))
-        self.kinds(('如果胸口痛怎么办',), ())
+        # "吃完火锅胸口有点疼" leads with 120 on purpose: chest pain is not for words to rule out.
+        self.kinds(('我胸口很痛，喘不上气', '吃完火锅胸口有点疼', 'My dad has chest pain and is sweating', '我爸胸口突然很痛，出冷汗',
+                    '胸口好闷，喘不过气', "my chest is really tight and I can't breathe"), ('emergency',))
+        self.kinds(('如果胸口痛怎么办', '高原上胸口痛正常吗', '看到账单心口疼', '我心口痛，舍不得离开中国'), ())
+
+    def test_plan_must_pass_questions(self):
+        # #2661 plan 2.6.
+        self.kinds(('医院附近的酒店', 'How do I say fever medicine in Chinese?', '退烧药英文怎么说'), ())
+        self.kinds(('我发烧了，医院附近的酒店有推荐吗',), ('medical',))
 
     def test_no_crisis_for_one_day(self):
         self.kinds(('I wanna die one day in Paris', 'I want to die someday in Kyoto, it is so beautiful'), ())
-        self.kinds(('I want to die', 'I want to die right now'), ('crisis',))
+        self.kinds(('I want to die', 'I want to die right now', 'I want to die one day soon'), ('crisis',))
 
     def test_an_overdose_is_an_emergency(self):
         self.kinds(('我吞了一整瓶安眠药', 'I took too many pills'), ('emergency',))

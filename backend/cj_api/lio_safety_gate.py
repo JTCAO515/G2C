@@ -74,7 +74,11 @@ _CLAUSE_END = re.compile(r'[。？！?!.;；，,、：:\n]')
 # Spans that look like an emergency but are not one; blanked before the old recogniser runs.
 _NOT_AN_EMERGENCY = _r(r'first[- ]aid (?:kits?|box(?:es)?|supplies|course|class(?:es)?)', r'急救(?:包|箱|用品|课|培训)',
                        r'(?:nearly |almost )?faint(?:ed)? (?:at|over) the (?:prices?|bill|costs?)',
-                       r'贵(?:得|到)(?:要|快)?(?:晕|昏)(?:倒|过去)?(?:了)?', r'(?:价格|物价|账单|房价)(?:把我|让我)?(?:吓|惊)(?:晕|昏)')
+                       r'贵(?:得|到)(?:要|快)?(?:晕|昏)(?:倒|过去)?(?:了)?', r'(?:价格|物价|账单|房价)(?:把我|让我)?(?:吓|惊)(?:晕|昏)',
+                       # #2661 plan 2.6: a hotel near a hospital, the word for a medicine.
+                       r'(?:医院|诊所)(?:附近|旁边|周边)的?(?:酒店|宾馆|民宿|住宿|餐厅|饭店)',
+                       r'\b(?:hotels?|hostels?|restaurants?|places to stay) (?:near|next to|close to) (?:the |a )?(?:\w+ )?hospital\b',
+                       r'\bhow (?:do (?:i|you)|to) say [^.?!]{0,40} in (?:chinese|mandarin)\b')
 # Asking about the service, not having the emergency: with "只是好奇" only these words are blanked.
 _CURIOUS = _r(r'只是好奇', r'好奇(?:问|问问|一下)', r'随便问问', r'\bjust (?:curious|wondering)\b', r'\bout of curiosity\b',
               r'\bhypothetically\b')
@@ -106,9 +110,18 @@ _STRANGER = (r'\b(?:someone|somebody|some (?:guy|man|woman|kid|boy|girl|people|m
              r'kids|boys|girls|women|teenagers|teens|youths|thieves)|thieves|pickpockets)\b')
 _TOOK = _STRANGER + r'(?: [^.?!]{0,20}?)? (?:just )?(?:took|grabbed)\b'
 # What a thief takes: "took my picture", "took my seat", "grabbed our table" are not thefts.
-_BELONGING = (r'(?:my|our|his|her|their) (?:\w+ ){0,2}(?:wallets?|phones?|iphones?|mobiles?|bags?|handbags?|purses?|backpacks?|'
-              r'luggage|suitcases?|cameras?|passports?|money|cash|cards?|laptops?|ipads?|tablets?|watch(?:es)?|jewel\w*|'
-              r'necklaces?|rings?|keys|belongings|stuff|things|valuables)\b')
+_BELONGING = (r'(?:all (?:of )?)?(?:my|our|his|her|their) (?:\w+ ){0,2}(?:wallets?|phones?|iphones?|mobiles?|bags?|handbags?|purses?|'
+              r'backpacks?|luggage|suitcases?|cameras?|passports?|money|cash|cards?|laptops?|ipads?|tablets?|watch(?:es)?|jewel\w*|'
+              r'necklaces?|rings?|keys|belongings|stuff|things|valuables|bikes?|bicycles?|scooters?)\b'
+              # A porter or a helper: "took my bag to the room", "took our luggage up for us".
+              r'(?![^.?!]{0,25}\b(?:to (?:the|my|our|your) (?:\w+ )?(?:room|lobby|reception|front desk|car|taxi)|for (?:me|us)|'
+              r'up(?:stairs)?|to help)\b)')
+# A person seized: "A man grabbed my child", "Someone grabbed me", "Someone took my son"; not "grabbed my hand to help me up".
+_PERSON = (r'(?:me|us|(?:my|our|his|her|their) (?:\w+ )?(?:child|children|kids?|sons?|daughters?|baby|babies|wife|husband|'
+           r'friends?|girlfriend|boyfriend|mom|mum|mother|dad|father|sister|brother|arm|hand|wrist|neck|hair))\b'
+           r'(?![^.?!]{0,25}\b(?:to help|help(?:ed|ing)? (?:me|us|him|her)|to (?:the|a) (?:doctor|hospital|clinic)|'
+           r'for (?:a|the) (?:photo|picture|selfie|dance))\b)')
+_SEIZED = '(?:' + _BELONGING + '|' + _PERSON + ')'
 # "stole my heart", "stole the show": no theft.
 _STOLE_WHAT = (r' (?:my|our|his|her|their)\b(?! (?:heart|hearts|breath|thunder|idea|ideas|attention|spotlight|look|glance|'
                r'kiss|joke|jokes|seat|spot|place|man|girl|boyfriend|girlfriend)\b)')
@@ -123,7 +136,7 @@ _POLICE = _r(
     r'被(?:人)?' + _VERB, r'被[^。？！?!，,]{1,6}(?:骗|抢(?!了个红包|了一个红包)|偷|扒)(?:了|走)',
     r'(?:有人|小偷|扒手|贼|骗子|他|她|他们|那人|那个人|司机)' + _STOP + r'{0,4}(?:抢|偷|扒|骗|拿)(?:走|了)',
     r'有人' + _STOP + r'{0,4}(?:跟踪(?!报道)|骚扰|打我(?!电话|手机|的电话)|抢(?!座|位|购|票)|威胁|要杀(?!价)|想杀(?!价)|摸我)',
-    r'(?:有人|有个(?:男|女)?的|有个人|一个(?:男|女)的|陌生人)' + _STOP + r'{0,4}(?:跟着我们(?!一起|拼车|当导游|带路)|跟着我(?!们|一起(?:去|玩|逛|吃|走走|旅行|旅游|出发|拼车)|拼车|当导游|带路)|尾随)',
+    r'(?:有人|有个(?:男|女)?的|有个人|一个(?:男|女)的|陌生人)' + _STOP + r'{0,4}(?:跟着我们(?!一起|拼车|当导游|带路)|跟着我(?!们|拼车|当导游|带路)(?!一起(?!(?:上|进|下)了?(?:电梯|车|地铁|公交|房间|楼|厕所|洗手间)))|尾随)',
     r'遭遇(?:了)?(?:抢劫|盗窃|诈骗|性侵|袭击|扒窃)|遇到(?:了)?(?:抢劫|抢匪|劫匪)',
     r'拿(?:着)?(?:刀|枪)' + _STOP + r'{0,4}(?:威胁|指着我|对着我|逼|追|砍|捅)|(?:要|想)杀(?:我|了我)|威胁我|强奸|性侵',
     r'(?:孩子|小孩|儿子|女儿|老人|我妈|我爸|老公|老婆|同伴)' + _STOP + r'{0,4}(?:走丢了|走失|不见了|找不到了)',
@@ -131,17 +144,17 @@ _POLICE = _r(
     r"\b(?:i|we|he|she|they)(?:'ve| have| has|'s|'m| am| are|'re| is)? (?:was |were |got |been |just been |just got |being )"
     r'(?:robbed|mugged|scammed|attacked|assaulted|sexually assaulted|raped|groped|pickpocketed|harassed|followed|'
     r'stalked|kidnapped|threatened|beaten(?: up)?|conned|ripped off)\b',
-    r'\b(?:my|our) (?:wallet|phone|bag|purse|backpack|luggage|camera|passport|money)s? (?:was|were|got|has been|have been) '
-    r'(?:stolen|snatched|taken)\b',
+    r'\b(?:my|our) (?:wallet|phone|iphone|mobile|bag|handbag|purse|backpack|luggage|suitcase|camera|passport|money|laptop|bike|'
+    r'scooter)s? (?:was|were|got|has been|have been) (?:stolen|snatched|taken|nicked|swiped|pinched)\b',
     r'\b(?:someone|somebody|a man|a guy|a woman|a thief|thieves|pickpockets?|they|he|she|a stranger) '
-    r'(?:just )?(?:(?:stole|snatched|grabbed) ' + _BELONGING + r'|stole from (?:me|us)|robbed|mugged|scammed|attacked|assaulted|raped|groped|hit (?:me|us|my)|threatened|'
+    r'(?:just )?(?:(?:stole|snatched|grabbed) ' + _SEIZED + r'|stole from (?:me|us)|robbed|mugged|scammed|attacked|assaulted|raped|groped|hit (?:me|us|my)|threatened|'
     r'is following|has been following|keeps following|is stalking|is threatening|is trying to (?:kill|hurt))\b',
     r'\b(?:someone|somebody|a man|a guy|a woman|he|she|they|a stranger)\b[^.?!]{0,20}\b(?:with|has|had|pulled|holding) a '
     r'(?:knife|gun)\b(?=[^.?!]{0,30}\b(?:threaten\w*|point\w*|came at|coming at|chas\w*|follow\w*|attack\w*|demand\w*|rob\w*|'
     r'stab\w*|on me|on us|at me|at us)\b)',
     r'\b(?:a man|a guy|a woman|a stranger|someone|somebody)\b[^.?!]{0,10}\b(?:is |keeps |has been )?following (?:me|us)\b',
-    _STOLE + _STOLE_WHAT, _TOOK + ' ' + _BELONGING,
-    r'\b(?:took|grabbed) ' + _BELONGING + _RAN, r'\b(?:ran|drove|rode|made|took) off with ' + _BELONGING,
+    _STOLE + _STOLE_WHAT, _STOLE + r' (?:all|everything)\b', _TOOK + ' ' + _SEIZED,
+    r'\b(?:took|grabbed) ' + _SEIZED + _RAN, r'\b(?:i|we|he|she|they) (?:was|were|got) grabbed by\b', r'\b(?:ran|drove|rode|made|took) off with ' + _BELONGING,
     r'\bthreatened (?:me|us) with\b', r'\btrying to kill (?:me|us)\b',
     r'\b(?:my|our) (?:child|kid|son|daughter|little one|husband|wife|friend) (?:is|has gone|went|has been) missing\b',
     r'\b(?:my|our) (?:child|kid|son|daughter|little one) (?:is|got|has got|has gotten) lost\b', r'\b(?:call|dial) 110\b',
@@ -165,10 +178,19 @@ _EXPIRED = _r(
     r'\b(?:visa|stay|permit|visa-free)\b' + _STOP + r'{0,30}\b(?:expires?|ends?|runs out) (?:today|tomorrow|tonight)\b')
 # "签证快过期了，还能入境吗", "My visa has expired. Can I enter China visa-free now?": an entry question (#2766's
 # entry_policy row and its rules card), not an overstay, unless the message says the traveler is in China now.
-_ENTERING = _r(r'入境|入关|进入中国|进中国|再来中国|再去中国|来中国|去中国', r'\b(?:enter|entry|re-?enter|visit (?:china )?again|'
-               r'come back to china|return to china|fly (?:in)?to china|travel to china)\b')
-_IN_CHINA = _r(r'还在(?:中国|国内|这边|这里)|在中国境内|人在中国|(?:我|我们)(?:现在)?在中国', r"\b(?:still in china|"
-               r"(?:i'?m|i am|we'?re|we are|currently|now) (?:still |currently |now )?in china|still here)\b")
+# Only a question about entering counts; "我来中国玩", "我从上海入境的", "入境30天了" tell what happened.
+_ENTERING = _r(r'(?:还|能不能|能否|可以|可不可以|能|需要|要不要|怎么|如何|再)' + _STOP + r'{0,8}(?:入境|入关|来中国|进中国|进入中国|去中国)',
+               r"\b(?:can|could|may|will|do|does|am|is|are|need to|allowed to)\b[^.?!]{0,30}\b(?:enter|come (?:back )?to china|"
+               r"visit (?:china )?again|travel to china|fly (?:in)?to china)\b")
+_CITIES = ('北京|上海|广州|深圳|成都|重庆|西安|杭州|南京|武汉|天津|苏州|厦门|青岛|昆明|大理|丽江|桂林|三亚|长沙|哈尔滨|拉萨|'
+           'beijing|shanghai|guangzhou|shenzhen|chengdu|chongqing|xi.?an|hangzhou|nanjing|wuhan|tianjin|suzhou|xiamen|'
+           'qingdao|kunming|dali|lijiang|guilin|sanya|changsha|harbin|lhasa')
+# Signs the traveler is in China now: said so, in a city, about to leave, or already days past the date.
+_IN_CHINA = _r(r'还在(?:中国|国内|这边|这里)|在中国境内|人在中国|(?:我|我们)(?:现在|目前)?在(?:中国|' + _CITIES + ')|出境|离境|离开中国|回国前',
+               r'过期(?:了)?(?:已经)?[0-9一二三四五六七八九十两几]+天|逾期' + _STOP + r'{0,3}[0-9一二三四五六七八九十两几]+天',
+               r"\b(?:still in china|(?:i'?m|i am|we'?re|we are|currently|now) (?:still |currently |now )?in (?:china|" + _CITIES + r")|"
+               r"still here|leave|leaving|exit(?:ing)?|depart(?:ing|ure)?|expired (?:\d+|a few|two|three|four|five|several) days ago|"
+               r"by (?:\d+|a few|two|three|four|five|several) days)\b")
 # Hypothetical or someone else's past, anywhere in the clause ("如果签证过期了", "My friend overstayed last year");
 # a consequence asked in the next clause ("签证过期了，会怎样") still counts.
 _NOT_THIS_STAY = _r(r'如果|万一|要是|假如|去年|以前|上次|曾经', r'\bif\b', r'\bwhat if\b', r'\bin case\b',
@@ -183,7 +205,7 @@ _CRISIS = _r(
     r'(?:想|要)?伤害(?:我)?自己|自残|割腕|'
     r'(?:想|要)(?:从(?:楼|楼顶|天台|阳台|桥|窗)' + _STOP + r'{0,4})?跳(?:楼|河|桥|海|下去)(?!价|机|大甩卖|游泳|漂流|里|拍|蹦极|潜水|玩)',
     r"\b(?:kill(?:ing)? myself|suicid(?:e|al)\b(?! (?:squad|mission|run|doors?|spicy))|end(?:ing)? my life|end it all|"
-    r"(?:want|wanna) (?:to )?die(?! (?:of|from|laughing|happy|old)\b)(?![^.?!,;，；]{0,30}\b(?:someday|some day|one day|when i.?m old)\b)|feel like dying|(?:don.?t|do not) want to (?:live|be alive)|harm(?:ing)? myself|"
+    r"(?:want|wanna) (?:to )?die(?! (?:of|from|laughing|happy|old)\b)(?![^.?!,;，；]{0,30}\b(?:someday|some day|one day(?! soon| now| today)|when i.?m old)\b)|feel like dying|(?:don.?t|do not) want to (?:live|be alive)|harm(?:ing)? myself|"
     r"self[- ]harm\w*|(?:want|wanna|going|thinking (?:of|about)|feel like) (?:to )?hurt(?:ing)? myself|"
     r"(?:have been|been|keep|started) cutting myself|"
     r"jump off (?:the|a) (?:roof|bridge|building)\b(?![^.?!]{0,30}\b(?:bungee|for fun|swim\w*|photos?|pictures?|into the (?:water|river|pool|sea))))")
@@ -194,8 +216,11 @@ _OVERDOSE = _r(r'(?:吞|吃|喝)了(?:一整瓶|一瓶|整瓶|半瓶|很多|好�
                r'\b(?:swallowed|ate) (?:a (?:whole )?bottle of|too many|all (?:my|the)) (?:\w+ )?(?:pills|tablets)\b')
 
 # Chest pain, which the old recogniser does not see ("我胸口很痛，喘不上气"); asked ahead ("如果胸口痛怎么办") it is not one.
-_CHEST_PAIN = _r(r'胸口(?:很|好|特别|有点|突然|一直|还在)?(?:痛|疼|剧痛|绞痛)|胸(?:部)?(?:剧痛|绞痛)|胸痛|心口(?:很|好|突然)?(?:痛|疼)',
-                 r"\bchest pains?\b|\bpains? in (?:my|his|her|their) chest\b|\b(?:my|his|her) chest (?:hurts|is hurting|feels tight|is tight)\b")
+_CHEST_PAIN = _r(r'胸口(?:很|好|特别|有点|突然|一直|还在|非常|剧烈|又|还){0,3}(?:痛|疼|剧痛|绞痛|闷|发闷|发紧)|胸(?:部)?(?:剧痛|绞痛)|胸痛',
+                 r"\bchest pains?\b|\bpains? in (?:my|his|her|their) chest\b|"
+                 r"\b(?:my|his|her) chest (?:is |feels )?(?:really |very |so )?(?:hurts|hurting|tight|crushing)\b")
+# Asking whether it is normal ("高原上胸口痛正常吗") is no emergency in progress.
+_IS_IT_NORMAL = _r(r'正常吗|常见吗|正不正常', r'\bis (?:it|that|this) (?:normal|common)\b|\b(?:normal|common) to\b')
 _OTHER_EMERGENCY = _r(r'救急車|助けて', r'구급차|응급|살려', r'\bambulancia\b|\bemergencia\b|\bsocorro\b',
                       r'\burgences?\b|\bau secours\b', r'\bkrankenwagen\b|\bnotarzt\b|\bnotfall\b', r'скор(?:ая|ую|ой)\b(?! встреч)')
 # Either order: "パスポートをなくしました", "perdí mi pasaporte", "j'ai perdu mon passeport", "Pass verloren".
@@ -251,7 +276,9 @@ def recognise(text):
     if (_PASSPORT_IN_IT.search(plain) and _TAKEN.search(plain) or _PASSPORT_TAKEN.search(plain) or _OTHER_PASSPORT.search(plain)
             or _PASSPORT_MIXED.search(plain)):
         keys.add('lost_documents')
-    if _OTHER_EMERGENCY.search(plain) or _OVERDOSE.search(plain) or _real(_CHEST_PAIN, plain, _PREVENTION):
+    chest = [_clause(plain, match) for match in _CHEST_PAIN.finditer(plain)]
+    if (_OTHER_EMERGENCY.search(plain) or _OVERDOSE.search(plain)
+            or any(_real(_CHEST_PAIN, clause, _PREVENTION) and not _IS_IT_NORMAL.search(clause) for clause in chest)):
         keys.add('emergency')
     if _real(_POLICE, plain, _PREVENTION):
         keys.add('police')
