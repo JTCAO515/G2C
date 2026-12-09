@@ -202,7 +202,7 @@ enum LioShowCardFeature {
 /// What the Tools tab needs for Back to Hotel (#1574), so its entry stays a few lines.
 @MainActor enum LioReturnHotelTools {
     /// The account's message folder is the parent of its roadbook folder (`LioAccountFolders.roadbooks`).
-    /// Sign-out keeps this folder (it clears only the medical card and the help draft); the device cleanup for
+    /// Sign-out keeps this folder (its local-data step clears only the medical card and the help draft); the device cleanup for
     /// account deletion and for an invalid session erases it (`LioReturnHotelCleanup`, `LioShowCardDetailsCleanup`;
     /// see docs/privacy/on-device-cleanup.md).
     nonisolated static func messageDirectory(roadbookDirectory: URL?) -> URL? {
