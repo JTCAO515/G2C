@@ -64,6 +64,8 @@ struct LioTripChangeFlowTests {
             return nextUndo
         }
         func reconcile() async { reconciled += 1 }
+        var learned: [String: LioJourneyStore.Settled] = [:]
+        func takeSettled(_ id: String) -> LioJourneyStore.Settled? { learned.removeValue(forKey: id) }
     }
 
     private func flow(_ journey: Journey) throws -> LioTripChangeFlow {
@@ -162,7 +164,7 @@ struct LioTripChangeFlowTests {
         #expect(flow.decisions[2] == .accepted)
     }
 
-    @Test func anUnknownUndoIsNotSentAgainButReadFromTheTrip() async throws {
+    @Test func anUnknownUndoIsSettledByWhatTheStoreLearnedNotByTheTripVersion() async throws {
         let journey = Journey()
         journey.nextConfirmation = { try Self.confirmation(ops: $0) }
         journey.nextAccept = [.saved(try Self.result("saved", version: 4))]
@@ -175,15 +177,19 @@ struct LioTripChangeFlowTests {
         journey.unresolved = ["id-2"]
         await flow.undo()
         #expect(journey.undos.count == 1)
-        // The store settled it and read the trip again: it moved past the version undone, so the undo was saved.
+        // Another write moved the trip meanwhile, but the store learned the undo was not saved.
         journey.unresolved = []
         journey.currentTripVersion = 5
+        journey.learned["id-2"] = .result(try Self.result("not_saved", "undo_unavailable"))
         await flow.refresh()
         #expect(journey.undos.count == 1, "an undo is never sent again: its body names the version it undoes")
-        #expect(flow.status == .undone)
+        #expect(flow.status == .undoFailed(reason: "之后行程又改过，没法撤销了"))
+        #expect(flow.line(title: "北京") == "没能撤销这次修改：之后行程又改过，没法撤销了")
+        #expect(flow.tone == .failed)
+        #expect(flow.decisions.values.allSatisfy { $0 == .accepted })
     }
 
-    @Test func anUnknownUndoThatDidNotHappenLeavesTheTripAsAccepted() async throws {
+    @Test func anUnknownUndoTheStoreFoundSavedIsUndoneEvenIfTheReadFailed() async throws {
         let journey = Journey()
         journey.nextConfirmation = { try Self.confirmation(ops: $0) }
         journey.nextAccept = [.saved(try Self.result("saved", version: 4))]
@@ -192,9 +198,42 @@ struct LioTripChangeFlowTests {
         await flow.acceptAll()
         journey.nextUndo = .unknown(actionID: "id-2")
         await flow.undo()
+        // The trip was not read again (still version 4), but the outcome was learned.
+        journey.learned["id-2"] = .result(try Self.result("saved", version: 5))
+        await flow.refresh()
+        #expect(flow.status == .undone)
+    }
+
+    @Test func anAcceptNotFoundAfterTheWindowIsNotSavedAndMaySendAgainWithANewID() async throws {
+        let journey = Journey()
+        journey.nextConfirmation = { try Self.confirmation(ops: $0) }
+        journey.nextAccept = [.unknown(actionID: "id-1")]
+        let flow = try flow(journey)
+        flow.choose(2)
+        await flow.send()
+        journey.learned["id-1"] = .missing
         await flow.refresh()
         #expect(flow.status == .failed(reason: ""))
-        #expect(flow.decisions.values.allSatisfy { $0 == .accepted })
+        #expect(flow.isChoosing)
+        #expect(journey.accepts.count == 1, "nothing sent again by itself")
+        journey.nextAccept = [.saved(try Self.result("saved", version: 4))]
+        await flow.send()
+        #expect(journey.accepts.map(\.id) == ["id-1", "id-2"])
+        #expect(flow.status == .saved)
+    }
+
+    @Test func anAcceptTheStoreLearnedIsShownWithoutSendingAgain() async throws {
+        let journey = Journey()
+        journey.nextConfirmation = { try Self.confirmation(ops: $0) }
+        journey.nextAccept = [.unknown(actionID: "id-1")]
+        let flow = try flow(journey)
+        flow.choose(2)
+        await flow.send()
+        journey.learned["id-1"] = .result(try Self.result("saved", version: 4))
+        await flow.refresh()
+        #expect(journey.accepts.count == 1)
+        #expect(flow.decisions[2] == .accepted)
+        #expect(flow.status == .saved)
     }
 
     @Test func skippingEverythingThenSendingDeclinesTheProposal() async throws {

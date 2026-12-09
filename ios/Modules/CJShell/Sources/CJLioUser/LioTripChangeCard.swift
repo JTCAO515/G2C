@@ -37,7 +37,9 @@ struct LioTripChangeCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
         .accessibilityIdentifier("lio.tripChange.card")
-        // A write whose outcome is not known yet is settled by itself, by the same id (U-5: "updates by itself").
+        // A write whose outcome is not known yet is settled by itself, by the same id (U-5: "updates by itself"),
+        // and again whenever the card comes back on screen.
+        .task { await flow.refresh() }
         .task(id: flow.status == .unknown) {
             while flow.status == .unknown, !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(5))
@@ -240,6 +242,8 @@ public struct LioTripChangePreview: View {
         }
 
         func reconcile() async {}
+
+        func takeSettled(_ id: String) -> LioJourneyStore.Settled? { nil }
 
         private func result(_ version: Int?) -> LioJourneyStore.Outcome {
             let trip = version.map { #"{"trip_id":"t","version":\#($0),"content_sha256":"\#(String(repeating: "a", count: 64))"}"# } ?? "null"
