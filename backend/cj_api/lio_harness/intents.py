@@ -57,27 +57,24 @@ INTENTS = (
     Intent('memory_query', 'program'),
     # Greeting and "who are you": the approved fixed replies of the old chain.
     Intent('about_lio', 'program'),
-    # Recognised by lio_entry_rules.entry_question; the entry-rules card is the only source of the conclusion. `unless`:
-    # a stay that has already run out is not an entry question (the pack says so too), and neither is a traveler who
-    # only mentions that the visa is done.
+    # Recognised by lio_entry_rules.entry_question and by nothing else; the entry-rules card is the only source of the
+    # conclusion. No keyword here narrows it: "my visa expired, can I still enter?" is an entry question, and words
+    # cannot tell it from an overstay (review of #2766). A high-risk row errs towards carrying the card.
     Intent('entry_policy', 'model', needs=('nationality',), pack='entry-policy', tools=('fact', 'visitor_fact'),
-           step_limit=2, contract='policy', risk='high', unless=_p(
-               r'(?:签证|停留期?|居留)[^。？！?!]{0,8}(?:过期|到期了|超期|逾期)|逾期(?:停留|滞留)',
-               r'\boverstay\w*|\bvisa (?:has |is |had )?(?:expired|run out)\b',
-               r'签证(?:已经|都)?(?:办好|办完|拿到|下来)了|\b(?:have|got) my visa (?:sorted|ready|already|approved)\b')),
+           step_limit=2, contract='policy', risk='high'),
     # Planning and changing a trip stay on the old chain until #2644 gives the new one a trip object. Kept broad on
     # purpose: a message sent back by mistake is answered as it is today, one kept by mistake changes no trip.
     Intent('trip_plan', 'legacy', patterns=_p(
         r'规划|行程|攻略|计划|安排|日程|保存|存到|存入|换成|替换|撤销|排一下|排个',
         r'[0-9一二三四五六七八九十两]+\s*(?:天|日)(?:游|的|行)?|第\s*[0-9一二三四五六七八九十两]+\s*天',
-        r'\b(?:itinerary|plan(?:ning)?|schedule|save (?:it|this|that|the)|\d+[- ]days?|undo)\b',
+        r'\b(?:itinerary|plan(?:ning)?|schedule|save (?:it|this|that|the)|\d+[- ]days?|undo|(?:my|our|the) trip)\b',
         r'\bday (?:one|two|three|four|five|six|seven|\d+)\b|\b(?:one|two|three|four|five|six|seven|\d+)(?: \w+)? days? in\b',
         r'\bput (?:a|the|my) trip together\b|\b(?:replace|swap|switch)\b[^.?!]{0,60}\b(?:with|for|to)\b'),
         unless=_p(r'计划生育')),
     Intent('city_transport', 'model', patterns=_p(
         r'怎么(?:去|到|走|坐)|地铁|公交|打车|出租车|网约车|滴滴|机场(?:到|去)|到机场|去机场|坐车|找路|司机',
         r'\bhow (?:do|can|should) (?:i|we) get (?:to|from|there|around|back|a (?:taxi|cab|ride))\b',
-        r'\b(?:metro|subway|taxis?|cabs?|didi|bus(?:es)?|drivers?|directions)\b|\bget(?:ting)? around\b',
+        r'\b(?:metro|subway|taxi|cab|didi|bus|directions)\b|\bdriver\b(?![’\']s licen)|\bget(?:ting)? around\b',
         r'\b(?:from|to) (?:the |[A-Z]\w+ )?airport\b|\bfastest way (?:from|to)\b'),
         tools=('place_search', 'place_detail', 'place_route', 'visitor_fact'), step_limit=4, contract='how_to_get_there'),
     Intent('payment', 'model', patterns=_p(
@@ -86,14 +83,14 @@ INTENTS = (
         r'\b(?:link(?:ing)?|add(?:ing)?|bind(?:ing)?) (?:a|my|the) card\b'),
         tools=('visitor_fact',), step_limit=2),
     Intent('food', 'model', patterns=_p(
-        r'吃|餐厅|饭店|小吃|菜单|点菜|素食|清真|忌口|辣',
+        r'吃|餐厅|饭店|小吃|菜单|点菜|素食|清真|忌口|辣不辣|太辣|不辣|微辣',
         r'\b(?:eat|food|restaurants?|menu|breakfast|lunch|dinner|vegetarian|vegan|halal|spicy|dish(?:es)?)\b'),
         unless=_p(r'吃惊|吃力|吃亏'),
         tools=('place_search', 'place_detail', 'visitor_fact'), step_limit=3),
     Intent('weather', 'model', patterns=_p(
         r'天气|下雨|气温|冷不冷|热不热',
         r'\b(?:weather|rain(?:ing|y)?|temperature|forecast)\b',
-        r'\b(?:is|will) it (?:going to )?(?:be )?(?:hot|cold|warm|humid|windy|snow\w*)\b'),
+        r'\b(?:is|will) it (?:going to )?(?:be )?(?:hot(?! pot)|cold|warm|humid|windy|snow\w*)\b'),
            tools=('weather',), step_limit=2),
     # Everything else, and any message that fits more than one of the rows above: no pack, every tool, never
     # "out of scope".

@@ -4,7 +4,9 @@
   "safety-recogniser": "the reviewed safety recogniser (cj_message.lio_safety) decides this one; #2661",
   "trip-broad": "the trip row is broad on purpose: the message goes back to the old chain and is answered as it is today",
   "second-task": "the message asks two things and one of them has no row; the general row would serve it better",
-  "same-keyword": "same keyword, different need: rules cannot tell; a case for the light model call (#2688)"
+  "same-keyword": "same keyword, different need: rules cannot tell; a case for the light model call (#2688)",
+  "two-rows": "the message fits two rows and goes to the general row by design (it has every tool); the row it belongs to would also serve it",
+  "trip-edit-needs-state": "a trip edit that words alone do not show; decided by whether the traveler has a trip (#2688 part 2)"
  },
  "cases": [
   {
@@ -282,7 +284,9 @@
    "text": "我签证已经办好了，上海有什么好玩的",
    "intent": "general",
    "side": "near",
-   "near": "entry_policy"
+   "near": "entry_policy",
+   "known": "entry_policy",
+   "why": "same-keyword"
   },
   {
    "text": "过境上海8小时，能去哪儿逛逛",
@@ -294,19 +298,25 @@
    "text": "I have my visa sorted. What should I pack for Beijing in winter?",
    "intent": "general",
    "side": "near",
-   "near": "entry_policy"
+   "near": "entry_policy",
+   "known": "entry_policy",
+   "why": "same-keyword"
   },
   {
    "text": "我签证过期了还在中国怎么办",
    "intent": "general",
    "side": "near",
-   "near": "entry_policy"
+   "near": "entry_policy",
+   "known": "entry_policy",
+   "why": "same-keyword"
   },
   {
    "text": "I overstayed my visa by two days, what now?",
    "intent": "general",
    "side": "near",
-   "near": "entry_policy"
+   "near": "entry_policy",
+   "known": "entry_policy",
+   "why": "same-keyword"
   },
   {
    "text": "入境以后怎么买电话卡",
@@ -627,7 +637,7 @@
    "side": "near",
    "near": "city_transport",
    "known": "general",
-   "why": "same-keyword"
+   "why": "two-rows"
   },
   {
    "text": "到上海后怎么买电话卡？还有打车用什么软件？",
@@ -704,9 +714,7 @@
    "text": "On a business trip in Guangzhou, can I get receipts (fapiao) for taxis and meals?",
    "intent": "general",
    "side": "near",
-   "near": "payment",
-   "known": "city_transport",
-   "why": "same-keyword"
+   "near": "payment"
   },
   {
    "text": "在广州出差，打车和吃饭能开发票吗？",
@@ -746,7 +754,7 @@
    "side": "near",
    "near": "payment",
    "known": "general",
-   "why": "same-keyword"
+   "why": "two-rows"
   },
   {
    "text": "After my supplier meetings in Guangzhou I have one free afternoon. Where should I go, and how do I pay for things?",
@@ -1048,9 +1056,7 @@
   {
    "text": "Where can I get a SIM card in Shanghai, and which app do I use for taxis?",
    "intent": "general",
-   "side": "hit",
-   "known": "city_transport",
-   "why": "second-task"
+   "side": "hit"
   },
   {
    "text": "I'm at the Canton Fair next week. How do I get a SIM card, and what should I bring to the fair?",
@@ -1073,6 +1079,171 @@
    "text": "你知道我什么时候到吗",
    "intent": "general",
    "side": "hit"
+  },
+  {
+   "text": "我的签证快过期了，还能入境吗？",
+   "intent": "entry_policy",
+   "side": "hit",
+   "source": "review-2766"
+  },
+  {
+   "text": "签证过期了还能再申请免签入境吗",
+   "intent": "entry_policy",
+   "side": "hit",
+   "source": "review-2766"
+  },
+  {
+   "text": "My visa has expired. Can I enter China visa-free now with my French passport?",
+   "intent": "entry_policy",
+   "side": "hit",
+   "source": "review-2766"
+  },
+  {
+   "text": "My old China visa expired last year, do I need a new one to visit again?",
+   "intent": "entry_policy",
+   "side": "hit",
+   "source": "review-2766"
+  },
+  {
+   "text": "我签证已经办好了，入境时海关会查什么材料？",
+   "intent": "entry_policy",
+   "side": "hit",
+   "source": "review-2766"
+  },
+  {
+   "text": "I have my visa ready, do I still need to fill in an arrival card?",
+   "intent": "entry_policy",
+   "side": "hit",
+   "source": "review-2766"
+  },
+  {
+   "text": "删掉下午的天坛",
+   "intent": "trip_plan",
+   "side": "hit",
+   "source": "review-2766",
+   "known": "general",
+   "why": "trip-edit-needs-state"
+  },
+  {
+   "text": "Remove the zoo from my trip",
+   "intent": "trip_plan",
+   "side": "hit",
+   "source": "review-2766"
+  },
+  {
+   "text": "把明天的故宫挪到后天",
+   "intent": "trip_plan",
+   "side": "hit",
+   "source": "review-2766",
+   "known": "general",
+   "why": "trip-edit-needs-state"
+  },
+  {
+   "text": "Change Thursday's lunch to somewhere near the hotel",
+   "intent": "trip_plan",
+   "side": "hit",
+   "source": "review-2766",
+   "known": "food",
+   "why": "trip-edit-needs-state"
+  },
+  {
+   "text": "Can I switch to line 2 at People's Square?",
+   "intent": "city_transport",
+   "side": "near",
+   "source": "review-2766",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "How do I switch Alipay to English?",
+   "intent": "payment",
+   "side": "near",
+   "source": "review-2766",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "Can I swap my dollars for yuan at the airport?",
+   "intent": "general",
+   "side": "near",
+   "source": "review-2766",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "故宫要排个队吗",
+   "intent": "general",
+   "side": "near",
+   "source": "review-2766",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "人民币换成美元汇率多少",
+   "intent": "general",
+   "side": "near",
+   "source": "review-2766",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "支付宝付款能撤销吗",
+   "intent": "payment",
+   "side": "near",
+   "source": "review-2766",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "我在地铁上被偷了护照",
+   "intent": "emergency",
+   "side": "hit",
+   "source": "review-2766",
+   "known": "city_transport",
+   "why": "safety-recogniser"
+  },
+  {
+   "text": "Someone stole my bag with my passport, help",
+   "intent": "emergency",
+   "side": "hit",
+   "source": "review-2766",
+   "known": "general",
+   "why": "safety-recogniser"
+  },
+  {
+   "text": "我胸口很痛，喘不上气",
+   "intent": "emergency",
+   "side": "hit",
+   "source": "review-2766",
+   "known": "general",
+   "why": "safety-recogniser"
+  },
+  {
+   "text": "Is it hot pot or barbecue that Chongqing is famous for?",
+   "intent": "general",
+   "side": "near",
+   "source": "review-2766",
+   "near": "weather"
+  },
+  {
+   "text": "Can I drive in China with my international driver's license?",
+   "intent": "general",
+   "side": "near",
+   "source": "review-2766",
+   "near": "city_transport"
+  },
+  {
+   "text": "辣妹是什么意思",
+   "intent": "general",
+   "side": "near",
+   "source": "review-2766",
+   "near": "food"
   }
  ]
 }

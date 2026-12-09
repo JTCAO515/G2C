@@ -52,8 +52,6 @@ def _is_about_lio(request):
 
 def _is_entry(request, state):
     from ..lio_entry_rules import entry_question
-    if any(pattern.search(request.text) for pattern in BY_KEY['entry_policy'].unless):
-        return False
     if entry_question(request.text) is not None:
         return True
     # A bare nationality right after Lio asked for it.

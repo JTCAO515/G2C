@@ -444,7 +444,7 @@ class Turn(unittest.TestCase):
         with mock.patch('cj_api.lio_harness.turn.safety_gate', return_value=declined):
             wired = ports([])
             result = handle_turn(ask('anything at all'), wired)
-        self.assertEqual((result.reply.conservative, wired.model.requests), (True, []))
+        self.assertEqual((result.reply.conservative, wired.model.requests, result.trace['outcome']), (True, [], 'conservative'))
         self.assertTrue(result.reply.text)
 
     def test_only_the_gate_declines(self):
