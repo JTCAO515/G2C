@@ -40,9 +40,9 @@ public struct LioSessionRecoveryView: View {
                         .accessibilityIdentifier("lio.session.notice")
                     Button(action: retry) {
                         Text(language.text("Try again", "重试"))
-                            .frame(minHeight: 44)
                     }
-                    .buttonStyle(.borderedProminent)
+                    // R1 G7 (#2781): the tool pages' primary button, not the system's.
+                    .buttonStyle(LioPrimaryButtonStyle())
                     .foregroundStyle(LioTheme.onVermilion)
                     .accessibilityIdentifier("lio.session.retry")
                 } else {
