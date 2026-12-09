@@ -184,7 +184,8 @@ enum LioReminderPlanner {
             all += leaveRequests(stops: profile.stops, now: now, leadMinutes: settings.leadMinutes, language: language,
                                  scope: scope).map { (.leave, $0) }
         }
-        if settings.notifies(.visaStay), let stay = stay(profile: profile, rules: rules, today: LioArrivalDay(date: now)) {
+        if settings.notifies(.visaStay), let stay = stay(profile: profile, rules: rules, today: LioArrivalDay(date: now)),
+           settings.notifiesStay(transit: stay.isTransit) {
             all += stayRequests(stay, now: now, language: language, scope: scope).map { (.visaStay, $0) }
         }
         return all

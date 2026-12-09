@@ -64,6 +64,9 @@ public enum LioReminderLevel: Int, CaseIterable, Sendable, Comparable {
 struct LioReminderSettings: Equatable, Sendable {
     private var chosen: [LioReminderKind: LioReminderLevel] = [:]
     var leadMinutes = LioReminderPlanner.defaultLeadMinutes
+    /// The visa-free stay level came from the old switch (#1790) and the traveler has not chosen one since: it sets
+    /// notifications for a visa-free stay only; a transit stay stays in the app (A-1 §2).
+    fileprivate(set) var stayFromOldSwitch = false
 
     init(levels: [LioReminderKind: LioReminderLevel] = [:], leadMinutes: Int = LioReminderPlanner.defaultLeadMinutes) {
         for (kind, level) in levels { chosen[kind] = level }
@@ -71,13 +74,14 @@ struct LioReminderSettings: Equatable, Sendable {
     }
 
     /// The old two switches (#1790) as levels: a switch that was on sets its kind's notifications; a switch that was
-    /// off leaves the kind at its default. Visa-free stay at the third level is what the old switch did; transit is
-    /// left as the stay planner treats it (A-5 #2849 owns that rule).
+    /// off leaves the kind at its default. The old stay switch counts for a visa-free stay only: a transit stay is
+    /// shown in the app (`notifies(.visaStay, transit: true)` is false until the traveler chooses a level).
     init(_ options: LioReminderOptions) {
         var levels: [LioReminderKind: LioReminderLevel] = [:]
         if options.leave { levels[.leave] = .inAppAndNotify }
         if options.stay { levels[.visaStay] = .inAppAndNotify }
         self.init(levels: levels, leadMinutes: options.leadMinutes)
+        stayFromOldSwitch = options.stay
     }
 
     func level(_ kind: LioReminderKind) -> LioReminderLevel {
@@ -87,10 +91,14 @@ struct LioReminderSettings: Equatable, Sendable {
 
     mutating func set(_ kind: LioReminderKind, _ level: LioReminderLevel) {
         chosen[kind] = kind.canNotify ? level : min(level, .inApp)
+        if kind == .visaStay { stayFromOldSwitch = false }
     }
 
     /// Whether this kind sets notifications by itself.
     func notifies(_ kind: LioReminderKind) -> Bool { level(kind) == .inAppAndNotify }
+
+    /// The visa-free stay countdown: a transit stay notifies only when the traveler chose the third level here.
+    func notifiesStay(transit: Bool) -> Bool { notifies(.visaStay) && !(transit && stayFromOldSwitch) }
 
     /// The kinds that are on at all, as the trigger route takes them (`kinds=`).
     var enabledKinds: [LioReminderKind] { LioReminderKind.allCases.filter { level($0) != .off } }
@@ -100,7 +108,8 @@ struct LioReminderSettings: Equatable, Sendable {
 
     /// Equal when every kind has the same level, whether it was chosen or is the default.
     static func == (a: Self, b: Self) -> Bool {
-        a.leadMinutes == b.leadMinutes && LioReminderKind.allCases.allSatisfy { a.level($0) == b.level($0) }
+        a.leadMinutes == b.leadMinutes && a.stayFromOldSwitch == b.stayFromOldSwitch
+            && LioReminderKind.allCases.allSatisfy { a.level($0) == b.level($0) }
     }
 
     /// Nothing chosen differs from the defaults.
@@ -121,6 +130,7 @@ struct LioReminderSettingsStore {
         return "g2c.reminder-levels.\(segment)"
     }
     private static let leadKey = "lead"
+    private static let oldStayKey = "stay_old_switch"
 
     func load() -> LioReminderSettings {
         guard let stored = defaults.dictionary(forKey: key) else {
@@ -130,11 +140,14 @@ struct LioReminderSettingsStore {
         for kind in LioReminderKind.allCases {
             if let raw = stored[kind.key] as? Int, let level = LioReminderLevel(rawValue: raw) { levels[kind] = level }
         }
-        return LioReminderSettings(levels: levels, leadMinutes: stored[Self.leadKey] as? Int ?? LioReminderPlanner.defaultLeadMinutes)
+        var settings = LioReminderSettings(levels: levels,
+                                           leadMinutes: stored[Self.leadKey] as? Int ?? LioReminderPlanner.defaultLeadMinutes)
+        settings.stayFromOldSwitch = (stored[Self.oldStayKey] as? Int) == 1
+        return settings
     }
 
     func save(_ settings: LioReminderSettings) {
-        var stored: [String: Int] = [Self.leadKey: settings.leadMinutes]
+        var stored: [String: Int] = [Self.leadKey: settings.leadMinutes, Self.oldStayKey: settings.stayFromOldSwitch ? 1 : 0]
         for kind in LioReminderKind.allCases { stored[kind.key] = settings.level(kind).rawValue }
         defaults.set(stored, forKey: key)
         // The old switches follow, so a build from before A-8 still does what the traveler chose here.
@@ -169,5 +182,69 @@ enum LioReminderBudget {
             left -= taken.count
         }
         return result
+    }
+}
+
+// MARK: - Words
+
+extension LioReminderKind {
+    /// The settings page lists the kinds in this order: the ones that guard the trip first.
+    static let pageOrder: [LioReminderKind] = [.visaStay, .bookingRelease, .closedDay, .lastService, .trainCheck, .leave,
+                                               .weatherAlert, .flightChange]
+
+    func name(_ language: LioLanguage) -> String {
+        switch self {
+        case .bookingRelease: language.text("Ticket release", "放票提醒")
+        case .closedDay: language.text("Closed days", "闭馆提醒")
+        case .lastService: language.text("Last metro and bus", "末班车提醒")
+        case .weatherAlert: language.text("Weather warnings", "天气预警")
+        case .visaStay: language.text("Visa-free stay countdown", "免签停留倒计时")
+        case .flightChange: language.text("Flight changes", "航班变动")
+        case .trainCheck: language.text("Train check", "车次核对")
+        case .leave: language.text("Time to leave", "该出发了")
+        }
+    }
+
+    func summary(_ language: LioLanguage) -> String {
+        switch self {
+        case .bookingRelease:
+            language.text("When tickets open for a place in your plan that takes bookings ahead.",
+                          "计划里需要预约的地方开放预约时提醒你。")
+        case .closedDay:
+            language.text("When a place in your plan is closed on the day you go.", "计划里的地方在你去的那天闭馆时提醒你。")
+        case .lastService:
+            language.text("Before the last metro or bus back on a late day.", "晚归的日子，在回程末班地铁或公交之前提醒你。")
+        case .weatherAlert:
+            language.text("Official weather warnings where you are going. Shown in the app only.",
+                          "目的地的官方天气预警，只在 App 里显示。")
+        case .visaStay:
+            language.text("Counts the days of your stay against the rule for your passport and warns you before the last allowed day.",
+                          "按你护照适用的规则数停留天数，在最后允许的那天之前提醒你。")
+        case .flightChange:
+            language.text("Changes to a flight in your plan. Shown in the app only.", "计划里航班的变动，只在 App 里显示。")
+        case .trainCheck:
+            language.text("Before a train in your plan, a reminder to check the ticket and the station.",
+                          "计划里的火车出发前，提醒你核对车票和车站。")
+        case .leave:
+            language.text("A reminder before each place in your plan that has a start time.", "计划里每个有开始时间的地方，提前提醒你出门。")
+        }
+    }
+}
+
+extension LioReminderLevel {
+    func name(_ language: LioLanguage) -> String {
+        switch self {
+        case .off: language.text("Off", "关")
+        case .inApp: language.text("In the app", "只在 App 里")
+        case .inAppAndNotify: language.text("App and notification", "App 里加通知")
+        }
+    }
+
+    var identifier: String {
+        switch self {
+        case .off: "off"
+        case .inApp: "app"
+        case .inAppAndNotify: "notify"
+        }
     }
 }

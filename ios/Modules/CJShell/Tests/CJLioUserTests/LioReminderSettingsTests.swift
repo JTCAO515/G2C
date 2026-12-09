@@ -173,3 +173,31 @@ struct LioReminderSettingsTests {
         #expect(center.pending.isEmpty)
     }
 }
+
+extension LioReminderSettingsTests {
+    @Test func theOldStaySwitchNotifiesForAVisaFreeStayOnly() {
+        var settings = LioReminderSettings(LioReminderOptions(leave: false, stay: true))
+        #expect(settings.notifiesStay(transit: false))
+        #expect(!settings.notifiesStay(transit: true), "a transit stay stays in the app")
+        // Kept across a save and a load.
+        let store = defaults()
+        let scope = LioAttractionReminderScope(account: "transit")
+        LioReminderSettingsStore(defaults: store, scope: scope).save(settings)
+        #expect(!LioReminderSettingsStore(defaults: store, scope: scope).load().notifiesStay(transit: true))
+        // Once the traveler chooses the third level here, transit notifies too.
+        settings.set(.visaStay, .inAppAndNotify)
+        #expect(settings.notifiesStay(transit: true))
+    }
+
+    @Test func everyKindAndLevelHasWordsInBothLanguages() {
+        #expect(Set(LioReminderKind.pageOrder) == Set(LioReminderKind.allCases))
+        #expect(LioReminderKind.pageOrder.count == LioReminderKind.allCases.count)
+        for language in [LioLanguage.english, .chinese] {
+            let names = LioReminderKind.allCases.map { $0.name(language) }
+            #expect(Set(names).count == names.count)
+            for kind in LioReminderKind.allCases { #expect(!kind.summary(language).isEmpty) }
+            for level in LioReminderLevel.allCases { #expect(!level.name(language).isEmpty) }
+        }
+        #expect(LioReminderLevel.allCases.map(\.identifier) == ["off", "app", "notify"])
+    }
+}
