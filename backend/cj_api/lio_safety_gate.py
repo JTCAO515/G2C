@@ -184,10 +184,15 @@ def _real(pattern, text, before):
                for match in pattern.finditer(text))
 
 
+def _old_text(text):
+    """The text the old recognisers see: normalised, Latin and CJK apart, the not-an-emergency spans blanked."""
+    return _blank(_NOT_AN_EMERGENCY, _MIXED.sub(' ', normalize(text)))
+
+
 def recognise(text):
     """The kinds this message is about, in lead order; () for an ordinary travel question."""
     plain = _MIXED.sub(' ', normalize(text))
-    blanked = _blank(_NOT_AN_EMERGENCY, plain)
+    blanked = _old_text(text)
     keys = set(lio_safety.matched(blanked))
     if 'emergency' in keys and _CURIOUS.search(plain) and 'emergency' not in lio_safety.matched(_blank(_SERVICE_WORDS, blanked)):
         keys.discard('emergency')
@@ -209,25 +214,26 @@ def recognise(text):
     return tuple(key for key in ORDER if key in keys)
 
 
-def _old_lines(key, locale):
-    """Every reviewed line the old chain has for a kind (the three emergency requirements share one line)."""
-    lines = []
-    for requirement in lio_safety.REQUIREMENTS:
-        if requirement.key == key:
-            lines += [line[locale] for _, line in requirement.essentials if line[locale] not in lines]
-    return lines
+def _old_lines(key, given, locale):
+    """The old chain's reviewed lines for a kind: those `lio_safety.supplement` gives this message (a severe allergic
+    reaction gets the ambulance line, other emergencies the 120 and 110 line), else those of the kind's first
+    requirement (a kind found only here, such as an overdose or a stolen wallet with the passport)."""
+    requirements = [requirement for requirement in lio_safety.REQUIREMENTS if requirement.key == key]
+    own = [line[locale] for requirement in requirements for _, line in requirement.essentials]
+    return [line for line in given if line in own] or [line[locale] for _, line in requirements[0].essentials]
 
 
-def lead(keys, locale):
-    """The reviewed lines for these kinds, one per line, most urgent first; '' when none of them leads.
+def lead(keys, text, locale):
+    """The reviewed lines for these kinds of this message, one per line, most urgent first; '' when none of them leads.
 
     Dietary is added only next to a leading kind."""
     keys = set(keys)
     if not LEAD_KEYS & keys:
         return ''
     locale = 'zh' if locale == 'zh' else 'en'
+    given = lio_safety.supplement(_old_text(text), '', locale).split('\n')
     out = []
     for key in ORDER:
         if key in keys:
-            out += [line for line in ([LINES[key][locale]] if key in LINES else _old_lines(key, locale)) if line not in out]
+            out += [line for line in ([LINES[key][locale]] if key in LINES else _old_lines(key, given, locale)) if line not in out]
     return '\n'.join(out)

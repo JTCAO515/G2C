@@ -140,30 +140,37 @@ class Lead(unittest.TestCase):
                       'someone, you can call 12356, the national mental health assistance hotline.'}})
 
     def test_lead_for_each_kind(self):
-        self.assertEqual(g.lead(('police',), 'zh'), g.LINES['police']['zh'])
-        self.assertEqual(g.lead(('overstay',), 'en'), g.LINES['overstay']['en'])
-        self.assertEqual(g.lead(('emergency',), 'zh'), '紧急情况请立即拨打 120 叫救护车；需要警察请拨 110。')
-        self.assertEqual(g.lead(('lost_documents',), 'zh').split('\n'),
+        self.assertEqual(g.lead(('police',), '我被抢了', 'zh'), g.LINES['police']['zh'])
+        self.assertEqual(g.lead(('overstay',), 'My visa expired', 'en'), g.LINES['overstay']['en'])
+        self.assertEqual(g.lead(('lost_documents',), '护照丢了', 'zh').split('\n'),
                          ['护照丢失请先到附近派出所报案并开具报失证明，或拨打 110。', '再联系你本国驻华使馆或领馆，办理补发护照或临时旅行证件。'])
 
+    def test_emergency_lines_follow_the_old_chain(self):
+        full, ambulance = '紧急情况请立即拨打 120 叫救护车；需要警察请拨 110。', '紧急情况请立即拨打 120 叫救护车。'
+        self.assertEqual(g.lead(('emergency',), '我朋友晕倒了', 'zh'), full)
+        self.assertEqual(g.lead(('emergency',), '吃了花生喉咙肿了', 'zh'), ambulance)  # #2715
+        self.assertEqual(g.lead(('emergency',), '我朋友晕倒了，吃了花生喉咙肿了', 'zh'), full)
+        self.assertEqual(g.lead(('emergency',), '我吞了一整瓶安眠药', 'zh'), full)  # found only here
+        self.assertEqual(g.lead(('lost_documents',), 'Perdí mi pasaporte', 'en').count('\n'), 1)  # both lines
+
     def test_other_languages_get_english(self):
-        self.assertEqual(g.lead(('crisis',), 'fr'), g.LINES['crisis']['en'])
+        self.assertEqual(g.lead(('crisis',), 'Je veux mourir', 'fr'), g.LINES['crisis']['en'])
 
     def test_dietary_only_next_to_a_leading_kind(self):
-        self.assertEqual(g.lead(('dietary',), 'zh'), '')
-        self.assertEqual(g.lead((), 'zh'), '')
-        both = g.lead(('emergency', 'dietary'), 'zh').split('\n')
+        self.assertEqual(g.lead(('dietary',), '我对花生过敏', 'zh'), '')
+        self.assertEqual(g.lead((), '故宫要预约吗', 'zh'), '')
+        both = g.lead(('emergency', 'dietary'), '我朋友晕倒了，我对花生过敏', 'zh').split('\n')
         self.assertEqual(len(both), 2)
         self.assertTrue(both[0].startswith('紧急情况'))
 
     def test_a_robbery_with_the_passport_keeps_the_police_line(self):
         # Review of #2770: a violent theft must still lead with "call 110 now".
-        lines = g.lead(_kinds('我被抢了，护照在包里'), 'zh').split('\n')
+        lines = g.lead(_kinds('我被抢了，护照在包里'), '我被抢了，护照在包里', 'zh').split('\n')
         self.assertEqual(lines[0], g.LINES['police']['zh'])
         self.assertIn('护照丢失请先到附近派出所报案并开具报失证明，或拨打 110。', lines)
 
     def test_order_and_no_repeats(self):
-        lines = g.lead(('medical', 'crisis', 'emergency', 'emergency'), 'en').split('\n')
+        lines = g.lead(('medical', 'crisis', 'emergency', 'emergency'), 'I want to die, my friend fainted, I have a fever', 'en').split('\n')
         self.assertEqual(lines[0], g.LINES['crisis']['en'])
         self.assertEqual(len(lines), len(set(lines)))
 
