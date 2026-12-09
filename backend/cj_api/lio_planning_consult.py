@@ -115,8 +115,12 @@ def _current_sources(intake, current):
 
 
 def consult_in_planning(intake, text, *, current, planning, booking_unclear, held):
-    """True when this planning-conversation turn is a question to answer, not a step of the plan."""
-    if not planning or intake.intent != 'consult' or booking_unclear or held:
+    """True when this planning-conversation turn is a question to answer, not a step of the plan.
+
+    #2807 L2 (reminders 568): the intake may also call a plain fact question "plan" ("熊猫基地几点开门？" came back as
+    a three-day itinerary). That label alone does not keep it in the plan flow: the turn must still give the plan
+    nothing (no field sourced from it), not be the planning request itself, and pass the plain-fact fence."""
+    if not planning or intake.intent not in ('consult', 'plan') or booking_unclear or held:
         return False
     if intake.planning_request_index == current or intake.publication_hold:
         return False

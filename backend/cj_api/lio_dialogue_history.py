@@ -69,10 +69,16 @@ def cut(text, language='zh'):
     return text if len(text) <= REPLY_CHARACTERS else text[:REPLY_CHARACTERS].rstrip() + TRUNCATED[language]
 
 
-def read_answers(database, binding, message_ids):
+def read_answers(database, binding, message_ids, mask=None):
     """(replies, answered). replies: {message_id: visible text} of completed RUNs with text; None when no reply text may be
     used (Memory was ever stopped, or that is unreadable), and then answered holds the ids whose RUN completed with text.
-    Raises DatabaseError when the RUN rows cannot be read."""
+    With a P-3 `mask` (#2643): the replies it does not withhold, and in answered the ids answered but withheld; a mask that
+    went stale or cannot be applied falls back to the rule above. Raises DatabaseError when the RUN rows cannot be read."""
+    if mask is not None:
+        from .lio_memory_mask import masked_replies
+        masked = masked_replies(database, binding, mask, message_ids)
+        if masked is not None:
+            return masked
     replies = visible_replies(database, binding, message_ids)
     if replies is not None:
         return {mid: text for mid, text in replies.items() if text.strip()}, set()
@@ -92,7 +98,8 @@ def alternate(history, texts, refs, replies, answered, locale):
     """history, then each earlier original followed by one assistant message, then the current text.
 
     texts: earlier originals oldest first plus the current text last; refs: aligned with texts[:-1].
-    replies: {message_id: text} or None (no reply text may be used); answered: ids known to have a reply when replies is None.
+    replies: {message_id: text} or None (no reply text may be used); answered: ids known to have a reply when replies is None,
+    and (P-3) ids answered but withheld when replies is a dict.
     """
     prior, current = texts[:-1], texts[-1]
     if len(prior) != len(refs):
@@ -105,7 +112,8 @@ def alternate(history, texts, refs, replies, answered, locale):
         if replies is None:
             reply = NOT_SHOWN[language] if mid in answered else NO_ANSWER[language]
         else:
-            reply = cut(replies[mid], language) if mid in replies else NO_ANSWER[language]
+            reply = (cut(replies[mid], language) if mid in replies else NOT_SHOWN[language] if mid in answered
+                     else NO_ANSWER[language])
         messages.append(dict(role='assistant', content=reply))
     messages.append(dict(role='user', content=current))
     return messages
@@ -116,7 +124,7 @@ def roles(messages, current_index):
     return ''.join('U' if index == current_index else letters.get(m.get('role'), '?') for index, m in enumerate(messages))
 
 
-def answer_context(database, binding, history, texts, refs, question):
+def answer_context(database, binding, history, texts, refs, question, *, mask=None):
     """The alternating context, or None when the RUN rows cannot be read (the caller keeps the switch-off context).
 
     Placeholders follow the answer language: the interface language of this message, then the question's own wording,
@@ -125,7 +133,7 @@ def answer_context(database, binding, history, texts, refs, question):
         from cj_message.lio_context import answer_locale, selected_lio_original_for
         original = selected_lio_original_for(database, binding)
         locale = answer_locale(question, None if original is None else original.locale)
-        replies, answered = read_answers(database, binding, [ref['message_id'] for ref in refs])
+        replies, answered = read_answers(database, binding, [ref['message_id'] for ref in refs], mask)
     except DatabaseError:
         _audit.info('LIO_ANSWER_CONTEXT_SKIPPED run_id=%s reason=replies_unavailable', binding.run_id)
         return None

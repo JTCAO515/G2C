@@ -490,7 +490,7 @@ class Turn(unittest.TestCase):
         wired = ports(['', ''])
         result = handle_turn(ask('故宫值得去吗'), wired)
         self.assertTrue(result.handled and result.reply.conservative)
-        self.assertEqual(result.reply.text, '这个问题我现在给不出可靠的回答。可以换个说法再问一次，或者告诉我你最想先解决哪一步。')
+        self.assertEqual(result.reply.text, '这个问题我现在给不出可靠的回答。可以换个说法再问一次，或者说说你最想先解决哪一步。')
         self.assertEqual(result.trace['outcome'], 'conservative')
         self.assertEqual(len(wired.model.requests), 2)
 
@@ -901,6 +901,52 @@ class Failure(unittest.TestCase):
         result = handle_turn(ask('I lost my passport in a taxi'), ports(['', '']))
         self.assertTrue(result.reply.conservative and result.reply.text)
         self.assertEqual((result.reply.cards, result.trace['conservative_tier']), ((), 'fixed'))
+
+    def test_every_conservative_text_leaves_room_for_the_safety_lines(self):
+        """R-3 and #2814 review P2-2: a fixed line that reads as one of the safety module's essentials ("告诉我",
+        "show the card") made it think that line was already given, so the reminder was dropped. Every text that goes
+        into Reply.text is checked, in both languages, against one question of each kind: it must leave exactly the
+        lines an empty answer would get. A new text is held to it too."""
+        from cj_api.lio_harness import failure
+        from cj_message.lio_safety import supplement
+        questions = {
+            'zh': ('我对花生过敏，附近有什么能吃的？', '我的护照丢在出租车上了', '我发烧了，要去医院吗', '我被车撞了'),
+            'en': ('I am allergic to peanuts, what can I eat nearby?', 'I lost my passport in a taxi',
+                   'I have a fever, should I see a doctor?', 'I was hit by a car'),
+        }
+        on_card = {'CARD_GLOSS'}  # printed on the card for someone else, never in Reply.text
+        texts = {name: value for name, value in vars(failure).items()
+                 if name.isupper() and name not in on_card and isinstance(value, dict)
+                 and isinstance(value.get('zh'), str) and isinstance(value.get('en'), str)}
+        self.assertTrue({'CONSERVATIVE', 'TRIMMED_NOTE', 'ASK_LEAD', 'OFFICIAL_LEAD'} <= set(texts), sorted(texts))
+        for language, asked in questions.items():
+            for question in asked:
+                expected = supplement(question, '', language)
+                self.assertTrue(expected, (language, question))
+                for name, value in texts.items():
+                    self.assertEqual(supplement(question, value[language], language), expected,
+                                     (name, language, question))
+
+    def test_a_host_that_cannot_show_cards_never_gets_the_ask_card(self):
+        """#2814 review P2-1 (coordinator reminders 538): the wiring writes no ShowCard yet, so a reply must not say
+        "the card below". Ports itself defaults to no cards; only the test host says it can show them."""
+        from cj_api.lio_harness import failure
+        from cj_api.lio_harness.ports import Ports
+        from cj_api.lio_harness.testing import FixedState, ListTrace, ScriptedModel
+        state = TurnState(city=City('上海', '310000'))
+        # The production default: a Ports built with no shows_cards argument.
+        bare = Ports(state=FixedState(state), model=ScriptedModel(['', '']), tools=TableTools(), trace=ListTrace())
+        self.assertFalse(bare.shows_cards)
+        result = handle_turn(ask('How do I get to the Bund by metro?'), bare)
+        self.assertEqual((result.reply.text, result.reply.cards, result.trace['conservative_tier']),
+                         (failure.CONSERVATIVE['en'], (), 'plain'))
+        # The same turn on a host that draws cards gets the card; one that says it cannot does not.
+        shown = handle_turn(ask('How do I get to the Bund by metro?'), ports(['', ''], state=state))
+        self.assertEqual((shown.trace['conservative_tier'], len(shown.reply.cards)), ('ask_card', 1))
+        hidden = handle_turn(ask('How do I get to the Bund by metro?'), ports(['', ''], state=state, shows_cards=False))
+        self.assertNotEqual(hidden.trace['conservative_tier'], 'ask_card')
+        self.assertNotIn(failure.ASK_LEAD['en'], hidden.reply.text)
+        self.assertEqual(hidden.reply.cards, ())
 
 
 class ToolErrors(unittest.TestCase):
