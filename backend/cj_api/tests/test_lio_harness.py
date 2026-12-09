@@ -649,10 +649,11 @@ class Failure(unittest.TestCase):
         self.assertEqual(len(wired.model.requests), 1)
         self.assertEqual((result.reply.text, result.reply.conservative), (failure.CONSERVATIVE['zh'], True))
         self.assertEqual([c['codes'] for c in result.trace['attempts'][0]['checks'] if not c['passed']], [['content_filter']])
-        from cj_api.lio_harness.gate import fixed_lines
-        emergency = handle_turn(ask('I lost my passport in a taxi'), ports([stopped]))
+        from cj_api.lio_harness.gate import fixed_lines, safety_gate
+        lost = ask('I lost my passport in a taxi')
+        emergency = handle_turn(lost, ports([stopped]))
         self.assertEqual((emergency.reply.text, emergency.trace['conservative_tier']),
-                         (fixed_lines(ask('I lost my passport in a taxi')), 'fixed'))
+                         (fixed_lines(lost, safety_gate(lost, TurnState())), 'fixed'))
 
     def test_a_blocking_problem_is_not_retried(self):
         with self.checks(flagging('leak', 'secret', severity='block')):

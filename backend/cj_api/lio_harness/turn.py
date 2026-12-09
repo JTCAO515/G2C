@@ -12,7 +12,7 @@ from .context import assemble
 from .facts import collect_cards
 from dataclasses import replace
 
-from .failure import GiveConservative, conservative, decide
+from .failure import GiveConservative, conservative, conservative_text, decide
 from .gate import fixed_lines, safety_gate
 from .intents import TABLE_VERSION
 from .loop import run_loop
