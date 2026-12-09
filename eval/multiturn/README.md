@@ -93,6 +93,10 @@ CJ_ENV=local uv run --locked python -B -m eval.multiturn run --chain local --pro
     --live-approval '<谁、何时、上限>' --max-cny 120 --splits optimize validate --reps 3 \
     --judge dashscope --judge-model qwen-max --shard 1/6 --out <目录>/s1
 uv run --locked python -B -m eval.multiturn merge <目录>/s1 … <目录>/s6 --out <目录>/all
+# 进程中途被停：同一条命令加 --resume、同一个 --out 再跑一次。参数必须和原来一样；
+# 整段跑完的（对话, 第几次）跳过，半截的整段重跑（旧行挪到 partial.jsonl），之前花的钱（含半截行）计入上限。
+# 题集、代码（source_commit）和 --max-cny 也必须和原来一样：到上限停下后不能靠调高上限续跑。
+# 输出目录放在 scratchpad 之外（会话重启会清空 scratchpad），长跑用 nohup 脱离会话
 ```
 
 **产出：**
