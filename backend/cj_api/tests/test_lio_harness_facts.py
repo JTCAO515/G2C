@@ -80,6 +80,52 @@ class FactCards(unittest.TestCase):
             result, tail = turn('北京故宫需要提前预约吗')
         self.assertEqual(result.trace['cards'], ['beijing.palace-museum'])
 
+    def _routed(self, text, cards):
+        from dataclasses import replace
+        from cj_api.lio_harness import router
+        from cj_api.lio_harness.gate import safety_gate
+        request, state = ask(text), TurnState()
+        route = router.route_intent(request, state, safety_gate(request, state))
+        intent = route.intent
+        # The intent table gets `cards` in M's PR; a stand-in row carries it here.
+        stub = type('Row', (), {**{name: getattr(intent, name) for name in intent.__dataclass_fields__}, 'cards': cards})()
+        return request, state, replace(route, intent=stub)
+
+    def test_an_intent_row_names_cards_and_they_come_first(self):
+        overstay = 'entry.stay_overstay.stay-overstay'
+        request, state, route = self._routed('北京故宫需要提前预约吗', (overstay,))
+        cards, dropped = facts.collect_cards_and_dropped(request, state, route)
+        self.assertEqual([card.key for card in cards], [overstay, 'attraction.booking.beijing-palace-museum'])
+        self.assertEqual(dropped, ())
+        self.assertIn('公安机关出入境管理', cards[0].text)
+        self.assertTrue(cards[0].sources and all(source.observed_at is None and source.title.endswith('（2026-12-09核对）')
+                                                 for source in cards[0].sources))
+        # Named by the row and matched by the words: once.
+        request, state, route = self._routed('北京故宫需要提前预约吗', ('attraction.booking.beijing-palace-museum',))
+        cards, _ = facts.collect_cards_and_dropped(request, state, route)
+        self.assertEqual([card.key for card in cards], ['attraction.booking.beijing-palace-museum'])
+
+    def test_an_unknown_key_or_no_catalogue_does_not_fail_the_turn(self):
+        request, state, route = self._routed('I overstayed my visa', ('entry.nope.nope',))
+        with self.assertLogs('cj_usage.audit', 'INFO') as logged:
+            cards, _ = facts.collect_cards_and_dropped(request, state, route)
+        self.assertEqual(cards, ())
+        self.assertIn('LIO_HARNESS_INTENT_CARD_MISSING code=unknown_key', logged.output[-1])
+        import cj_fact.card_adapters
+        request, state, route = self._routed('I overstayed my visa', ('entry.stay_overstay.stay-overstay',))
+        with mock.patch.object(cj_fact.card_adapters, 'all_cards', side_effect=KeyError('title')):
+            cards, _ = facts.collect_cards_and_dropped(request, state, route)
+        self.assertEqual(cards, ())
+
+    def test_past_the_hard_deadline_the_named_card_is_the_official_channel(self):
+        from dataclasses import replace as replaced
+        request, state, route = self._routed('I overstayed my visa', ('entry.stay_overstay.stay-overstay',))
+        late = replaced(request, today=date(2027, 1, 8))
+        cards, _ = facts.collect_cards_and_dropped(late, state, route)
+        self.assertEqual([card.key for card in cards], ['entry.stay_overstay.stay-overstay'])
+        self.assertIn('12367', cards[0].text)
+        self.assertNotIn('illegal residence', cards[0].text)
+
     def test_collect_cards_keeps_its_signature(self):
         from cj_api.lio_harness import router
         from cj_api.lio_harness.gate import safety_gate
