@@ -145,6 +145,7 @@
     { "setting": "G2C_RD_LION_STATES_ENABLED", "plist": "G2CRDLionStatesEnabled" },
     { "setting": "G2C_RD_SHARE_LION_ENABLED", "plist": "G2CRDShareLionEnabled" },
     { "setting": "G2C_RD_LANDING_TRIP_ENABLED", "plist": "G2CRDLandingTripEnabled" },
+    { "setting": "G2C_RD_TRIP_MAP_SHEET_ENABLED", "plist": "G2CRDTripMapSheetEnabled" },
     { "setting": "G2C_RD_TODAY_MAP_ENABLED", "plist": "G2CRDTodayMapEnabled" },
     { "setting": "G2C_ADAPTIVE_POLLING_ENABLED", "plist": "G2CAdaptivePollingEnabled" },
     { "setting": "G2C_TIMELINE_PROBE_ENABLED", "plist": "G2CTimelineProbeEnabled" },
