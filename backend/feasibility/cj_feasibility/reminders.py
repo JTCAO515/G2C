@@ -1,0 +1,280 @@
+"""Proactive reminder triggers (A-2 #2846, plan: docs/plan/build100/proactive-reminders.md, #2859).
+
+Pure: no database, HTTP, model, clock or environment. The caller gives the trip, the facts, the current instant and
+the kinds the traveler has on; the result is a tuple of `Trigger`, each one `REMINDER-TRIGGER.1` record. Code decides
+whether and when a reminder fires; a model only words a trigger that already exists (A-7).
+
+Kinds computed here:
+
+* `booking_release`: a dated sight whose booking rule needs booking (`required` or `booking_or_on_site`) and states
+  how many days ahead booking opens (`window_days`). The rule is the App's `LioAttractionReminder.plan` (#1588), so a
+  sight booked from the booking page on the phone and the same sight in a trip give the same moment and the same
+  notification: ten minutes before the stated release time on the first bookable day, else 09:00 that day. Both sides
+  run the shared vectors in `contracts/reminders/booking-release-vectors.v1.json`. Once the reminder moment has passed the
+  trigger is a card only (`fire_at` null): tickets open within minutes (`opens_at` later than now) or booking is open.
+* `closed_day`: `plan_check`'s own closed check gives `closed_on_date` for a dated sight on a day not yet past. Not a
+  separate rule: a day `plan_check` cannot settle (`closed_holiday_unverified`: a named holiday break, or a date past
+  the holiday library) gives nothing. The booking rules' `open_on_public_holidays` is not read: where it is true the
+  venue opens on public holidays, so the closure is cleared and there is nothing to say either; where it is false the
+  sources do not state the holiday rule (the Mao Mausoleum: "节假日另行通知"), so it cannot make the day a closure.
+  `fire_at` is 18:00 the day before, used only if the traveler asks for a reminder on the card (`set_reminder`).
+
+Facts come through one callable, `facts(topic, item) -> Fact | None`, topic `booking` or `closed`. The caller resolves
+the rule or place record. A fact on or past its `review_due` day is not used: no reminder repeats a value that may
+have changed (the App withholds a booking rule the same way). No fact, no reminder.
+
+Times are Beijing time (UTC+08:00, no daylight saving). `now` must carry a timezone; the "today" of the plan is its
+Beijing date.
+"""
+from dataclasses import dataclass
+from datetime import date, datetime, time, timedelta, timezone
+
+from .plan_check import FactValues, check_plan
+
+VERSION = 'REMINDER-TRIGGER.1'
+BEIJING = timezone(timedelta(hours=8))
+# Every kind of the plan's table, in the order notifications are kept when over the limit (section 5), then the rest.
+KINDS = ('visa_stay', 'closed_day', 'last_service', 'booking_release', 'train_check', 'leave', 'weather_alert',
+         'flight_change')
+COMPUTED = ('booking_release', 'closed_day')
+LEAD_MINUTES = 10  # LioAttractionReminder.leadMinutes
+MORNING_HOUR = 9  # LioAttractionReminder.morningHour
+CLOSED_EVENING_HOUR = 18
+NOTIFY, ASK, PROPOSE = 'notify', 'ask', 'propose'
+ACTIONS = ('open_official', 'set_reminder', 'review_change', 'dismiss', 'mute_kind')
+ALLOWED = {
+    'booking_release': ('open_official', 'set_reminder', 'dismiss', 'mute_kind'),
+    'closed_day': ('review_change', 'set_reminder', 'open_official', 'dismiss', 'mute_kind'),
+}
+
+
+@dataclass(frozen=True)
+class Source:
+    title: str
+    url: str
+    checked_at: str  # yyyy-mm-dd
+
+    def record(self):
+        return {'title': self.title, 'url': self.url, 'checked_at': self.checked_at}
+
+
+@dataclass(frozen=True)
+class Fact:
+    key: str  # the data file's own id: a booking rule id (beijing.palace-museum) or a place id (pl_bj_cstm)
+    values: dict  # plan_check value keys: requirement, window_days, release_time, closed_weekdays
+    sources: tuple  # Source, at least one
+    review_due: date  # first Beijing day on which the fact counts as possibly changed
+    official_url: str | None = None
+
+
+@dataclass(frozen=True)
+class Trigger:
+    kind: str
+    trip_id: str
+    item_id: str
+    key: str
+    day: date
+    fire_at: datetime | None
+    expires_at: datetime
+    level: str
+    facts: tuple  # sorted (name, value) pairs
+    sources: tuple
+    proposal: tuple
+    variant: str | None = None
+
+    @property
+    def dedupe_key(self):
+        base = f'{self.kind}:{self.key}:{self.day.isoformat()}'
+        return base if self.variant is None else f'{base}:{self.variant}'
+
+    def record(self):
+        return {
+            'version': VERSION, 'kind': self.kind,
+            'subject': {'trip_id': self.trip_id, 'item_id': self.item_id, 'key': self.key},
+            'day': self.day.isoformat(),
+            'fire_at': None if self.fire_at is None else self.fire_at.isoformat(),
+            'expires_at': self.expires_at.isoformat(),
+            'level': self.level, 'facts': dict(self.facts),
+            'sources': [s.record() for s in self.sources],
+            'dedupe_key': self.dedupe_key, 'proposal': list(self.proposal),
+        }
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# Booking release: the App's LioAttractionReminder.plan, one to one.
+
+@dataclass(frozen=True)
+class Plan:
+    """`name` is one of exact, first_day, opens_soon, already_open, unknown_window, not_needed, past_visit, stale."""
+    name: str
+    first_day: date | None = None
+    opens: datetime | None = None
+    fire: datetime | None = None
+
+
+def _clock(text):
+    if type(text) is not str or len(text) != 5 or text[2] != ':' or not (text[:2] + text[3:]).isdigit():
+        return None
+    hour, minute = int(text[:2]), int(text[3:])
+    return time(hour, minute) if hour < 24 and minute < 60 else None
+
+
+def _at(day, clock):
+    return datetime.combine(day, clock, BEIJING)
+
+
+def _midnight(day):
+    return _at(day, time(0, 0))
+
+
+def booking_plan(values, review_due, visit, now):
+    """The App's plan for one rule and visit day. `values`: requirement, window_days, release_time; `review_due`: the
+    rule's first possibly-changed Beijing day; `visit`: a date; `now`: an aware datetime."""
+    now = now.astimezone(BEIJING)
+    if visit < now.date():
+        return Plan('past_visit')
+    stale_from = _midnight(review_due)
+    if now >= stale_from:
+        return Plan('stale')
+    requirement = values.get('requirement')
+    if requirement == 'not_required':
+        return Plan('not_needed')
+    if requirement not in ('required', 'booking_or_on_site'):
+        return Plan('unknown_window')
+    window = values.get('window_days')
+    if type(window) is not int:
+        return Plan('unknown_window')
+    first_day = visit - timedelta(days=window)
+    release = values.get('release_time')
+    if release is not None:
+        clock = _clock(release)
+        if clock is None:
+            return Plan('unknown_window')
+        opens = _at(first_day, clock)
+        fire = opens - timedelta(minutes=LEAD_MINUTES)
+        if opens <= now:
+            return Plan('already_open', first_day, opens)
+        if fire <= now:
+            return Plan('opens_soon', first_day, opens)
+        return Plan('stale') if fire >= stale_from else Plan('exact', first_day, opens, fire)
+    fire = _at(first_day, time(MORNING_HOUR, 0))
+    if fire <= now:
+        return Plan('already_open', first_day)
+    # A reminder must not fire after the rule is due for review: it would repeat a number that may have changed.
+    return Plan('stale') if fire >= stale_from else Plan('first_day', first_day, None, fire)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+def _dates(document):
+    if document.get('calendar', {}).get('state') != 'dated':
+        return {}
+    out = {}
+    for day in document['days']:
+        try:
+            out[day['day_index']] = date.fromisoformat(day['date'])
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out
+
+
+def _end_of(day):
+    return _at(day, time(23, 59, 59))
+
+
+def _usable(fact, today):
+    return fact is not None and type(fact) is Fact and fact.sources and today < fact.review_due
+
+
+def _proposal(kind, *, can_remind, official):
+    return tuple(a for a in ALLOWED[kind]
+                 if (a != 'set_reminder' or can_remind) and (a != 'open_official' or official))
+
+
+def _booking(trip_id, document, facts, now, dates):
+    out = []
+    for item in document['items']:
+        if item.get('kind') != 'sight':
+            continue
+        visit = dates.get(item['schedule']['start']['day_index'])
+        if visit is None:
+            continue
+        fact = facts('booking', item)
+        if not _usable(fact, now.date()):
+            continue
+        plan = booking_plan(fact.values, fact.review_due, visit, now)
+        if plan.name not in ('exact', 'first_day', 'opens_soon', 'already_open'):
+            continue
+        out.append(Trigger(
+            'booking_release', trip_id, item['id'], fact.key, visit, plan.fire, _end_of(visit), NOTIFY,
+            tuple(sorted({'visit_day': visit.isoformat(), 'window_days': fact.values['window_days'],
+                          'first_day': plan.first_day.isoformat(),
+                          'opens_at': None if plan.opens is None else plan.opens.isoformat()}.items())),
+            tuple(fact.sources),
+            _proposal('booking_release', can_remind=plan.fire is not None, official=fact.official_url is not None)))
+    return out
+
+
+def _closed(trip_id, document, facts, now, dates):
+    today = now.date()
+    seen = {}
+
+    def adapted(topic, subject):
+        if topic != 'closed':
+            return None
+        fact = facts('closed', subject)
+        if not _usable(fact, today):
+            return None
+        seen[subject['id']] = fact
+        return FactValues(fact.key, dict(fact.values))
+
+    found = check_plan(document, today=today, facts=adapted)
+    by_id = {item['id']: item for item in document['items']}
+    out = []
+    for finding in found.findings:
+        if finding.code != 'closed_on_date':
+            continue
+        item_id = finding.item_ids[0]
+        visit = date.fromisoformat(finding.value('visit_date'))
+        if visit < today or item_id not in seen or by_id.get(item_id) is None:
+            continue
+        fact = seen[item_id]
+        fire = _at(visit - timedelta(days=1), time(CLOSED_EVENING_HOUR, 0))
+        fire = fire if fire > now else None
+        out.append(Trigger(
+            'closed_day', trip_id, item_id, fact.key, visit, fire, _end_of(visit), ASK,
+            tuple(sorted({'visit_day': visit.isoformat(), 'weekday': visit.isoweekday()}.items())),
+            tuple(fact.sources),
+            _proposal('closed_day', can_remind=fire is not None, official=fact.official_url is not None)))
+    return out
+
+
+_RUN = {'booking_release': _booking, 'closed_day': _closed}
+
+
+def triggers(trip, facts, now, enabled_kinds):
+    """Triggers for one trip, never changing it.
+
+    trip: {'trip_id': ..., 'content': structured.3 / structured.4 document}. facts: `(topic, item) -> Fact | None`.
+    now: an aware datetime. enabled_kinds: the kinds the traveler has on (any of `KINDS`); a kind left out gives
+    nothing, and kinds computed elsewhere give nothing here. One trigger per dedupe key, the first item in content
+    order winning; sorted by day, kind, key."""
+    if type(now) is not datetime or now.tzinfo is None or now.utcoffset() is None:
+        raise TypeError('now must be an aware datetime')
+    enabled = tuple(enabled_kinds)
+    unknown = [kind for kind in enabled if kind not in KINDS]
+    if unknown:
+        raise ValueError(f'unknown reminder kinds: {sorted(unknown)}')
+    now = now.astimezone(BEIJING)
+    document = trip['content']
+    dates = _dates(document)
+    out, keys = [], set()
+    for kind in COMPUTED:
+        if kind not in enabled:
+            continue
+        for trigger in _RUN[kind](trip['trip_id'], document, facts, now, dates):
+            if trigger.dedupe_key not in keys:
+                keys.add(trigger.dedupe_key)
+                out.append(trigger)
+    order = {kind: n for n, kind in enumerate(KINDS)}
+    out.sort(key=lambda t: (t.day, order[t.kind], t.key, t.item_id))
+    return tuple(out)
