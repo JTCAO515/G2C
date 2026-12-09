@@ -76,8 +76,13 @@ _REMEMBER_EN = re.compile(_LIO_EN + _PLEASE_EN + r'(?:remember|note|keep in mind
 # slot (`lio_memory_preferences.stated_slots`), or one plain allergy statement (answered "not stored"). Anything else -
 # a second clause, a request, an unsupported wording - goes the ordinary way (3.2's note and #2626 still apply there).
 _CLAUSE_END = re.compile(r'[。.！!\s]+$')
-_ALLERGY_ALONE = re.compile(r'(?:我|我们)对[^，,。.！!？?\s、；;：:]{1,12}过敏|'
-                            r"(?:I am|I'm|we are|we're) allergic to (?!(?:\w+ )?(?:and|or|so|but|then|plus)\b)[A-Za-z]+(?: [A-Za-z]+)?", re.I)
+# The allergen is a short name: 1-6 characters / one or two words, never a question or request ("我对什么过敏",
+# "allergic to what", "allergic to peanuts recommend": #2800 third review).
+_NOT_ALLERGEN_ZH = r'(?![^过]*?(?:什么|哪|谁|啥|几|推荐|帮|给|避|找|订|排|吗|呢))'
+_NOT_ALLERGEN_EN = (r'(?!(?:\w+ )?(?:and|or|so|but|then|plus|what|which|who|how|recommend|suggest|find|book|plan|show|'
+                    r'give|tell|please|help|avoid|any|some)\b)')
+_ALLERGY_ALONE = re.compile(r'(?:我|我们)对' + _NOT_ALLERGEN_ZH + r'[^，,。.！!？?\s、；;：:过]{1,6}过敏|'
+                            r"(?:I am|I'm|we are|we're) allergic to " + _NOT_ALLERGEN_EN + r'[A-Za-z]+(?: [A-Za-z]+)?', re.I)
 _CHANGE = (
     re.compile(_LIO_ZH + _PLEASE_ZH + r'把(?:我的?)?(?:' + _MEMORY_ZH + r'(?:里|中)?的?)' + r'.{0,12}?(?:改成|改为|换成|更新为|设为).+' + _END_ZH, re.I),
     re.compile(_LIO_ZH + _PLEASE_ZH + r'把(?:我的?)?.{1,10}?(?:偏好|记忆)(?:改成|改为|换成|更新为|设为).+' + _END_ZH, re.I),

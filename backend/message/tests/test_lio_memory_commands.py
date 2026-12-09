@@ -75,6 +75,9 @@ NEGATIVE = [
     "remember we're vegetarian.Dinner ideas please", 'Remember I like slow pace and get me tickets',
     'Remember I like slow pace and put together a 3-day trip', '记住我对花生过敏，晚饭吃什么', '记住我对花生过敏 晚饭去哪',
     'Remember I am allergic to peanuts and find dinner', 'Remember my flight is CA123', '记住我护照号E12345678',
+    # #2800 third review: an "allergen" that is a question or a request is not an allergy statement.
+    '记住我对花生过敏帮我避开容易过敏', '记住我对推荐一家没有花生的餐厅过敏', '记住我对什么过敏', '记着我对哪些东西过敏',
+    "remember I'm allergic to what", 'remember we are allergic to which foods', "remember I'm allergic to peanuts recommend",
     # Wordings the store could not hold (no supported slot form): the ordinary way, where 3.2's note says it was not saved.
     '帮我记住我们预算是每天500', '记一下我喜欢住民宿', '记住我平时喜欢早起', 'remember: my pace is slow', 'remember that our budget is tight',
     # #2800 review: a preference plus a request is a mixed message; the request must not be swallowed.
@@ -196,6 +199,7 @@ def test_every_program_sentence_is_shown_exactly_as_written():
 def test_only_what_the_store_could_hold_is_taken():
     # Whitelist (#2800 second review): the whole body is a supported statement of a slot, or one plain allergy statement.
     for text in ('记住我喜欢慢节奏。我喜欢博物馆。', '记住我喜欢博物馆和美术馆', '记住我们对海鲜过敏', 'Remember I am allergic to tree nuts',
+                 '记住我对青霉素过敏',
                  'remember we are allergic to shellfish.', 'Remember I prefer mild food', 'remember that I prefer quiet hotels!'):
         command = classify(text)
         assert command is not None and command.kind == 'remember', text
