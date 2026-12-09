@@ -273,6 +273,36 @@ def exercise(auth,conninfo):
                     with runtime.transaction():runtime.execute(sql)
                 except psycopg.errors.InsufficientPrivilege:pass
                 else:raise AssertionError('immutable references granted runtime mutation')
+        # #2789 lock order. Journey writes take the NEEDS writer fence, then the Trip scope FOR UPDATE (ADR-0014).
+        # A formal send.3 locks the Trip scope FOR SHARE and must never wait on the NEEDS fence after that: it
+        # binds no NEEDS (creation_intent none). With the fence held elsewhere it completes, and the holder then
+        # gets the Trip FOR UPDATE. Adding NEEDS work to this transaction must take the fence before the Trip.
+        from threading import Thread
+        from cj_message.needs_binding import needs_scope_for
+        ns=needs_scope_for(scope)
+        with psycopg.connect(**config) as admin:
+            current=admin.execute('SELECT version FROM cj_trip_record WHERE scope=%s AND trip_id=%s',
+                                  (trip_scope_for(scope),'trip-a')).fetchone()[0]
+        head=expect(client.put('/v1/conversations',params=dict(conversation_id='lock-order'),headers=headers['alice']))
+        ordered=json.dumps(dict(version='MESSAGE-send.3',conversation_id='lock-order',message_id='lock-order',
+            text='这个条目安排如何？',trip_id=None,creation_intent='none',expected_generation=head['generation'],
+            expected_sequence=head['last_sequence'],travel_context=None,needs_reference=None,
+            trip_context=selection(expected_version=current)),ensure_ascii=False).encode()+b'\n'
+        sent={}
+        holder=psycopg.connect(**config)
+        try:
+            holder.execute('SELECT pg_advisory_xact_lock(public.cj_needs_fence_key(%s))',(ns,))
+            racer=Thread(target=lambda:sent.update(response=client.post('/v3/messages',content=ordered,
+                headers={**headers['alice'],'Content-Type':'application/octet-stream'})))
+            racer.start();racer.join(20)
+            assert not racer.is_alive(),'send.3 waited on the NEEDS fence'
+            assert harness.expect(sent['response'],200)['receipt']['message_id']=='lock-order'
+            holder.execute("SET LOCAL lock_timeout='3s'")
+            holder.execute('SELECT scope FROM cj_trip_scope WHERE scope=%s FOR UPDATE',(trip_scope_for(scope),))
+        finally:
+            holder.rollback();holder.close()
+        print('PASS #2789: with the NEEDS writer fence held (journey order), a formal send.3 completes without it '
+              'and the holder then gets the Trip scope FOR UPDATE')
         with psycopg.connect(**config) as admin:
             assert admin.execute('SELECT count(*) FROM cj_message_receipt WHERE message_id IN (%s,%s,%s,%s)',('foreign','stale','item','day')).fetchone()[0]==0
             try:
