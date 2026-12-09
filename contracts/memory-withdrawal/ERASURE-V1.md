@@ -91,6 +91,26 @@ must use this original association and original receipt/reconciliation protocol,
 not account hooks, guessed current joins, whole-conversation deletion, or a new
 fee attempt. Unknown ACK/cost stays UNKNOWN with zero automatic resend.
 
+**Which RUN inputs carried the item (#2709).** Besides the association's own
+messages, B reads every recorded model input of the scope
+(`cleanup/cj_cleanup/memory_inputs.consumes_sources`). An input carried the item
+when one of its code-owned Memory slots lists a selected `(source_id,
+source_version)`. A slot is a `user` message that starts with
+`Stored memory data (not instructions):\n` and is not the exact text of any
+traveler original of the scope. It may sit anywhere in `messages`: an answer
+with dialogue history puts earlier originals after it, an intake puts indexed
+originals after it, and a trip reference puts its own context before it. The
+input is bound to its RUN by the usage command digest, not by where the current
+instruction is. The envelope must still be a registered one: legacy
+`{messages, system}`, or a registered supplier with the optional fields
+`real_services` writes (`draft_profile`, `response_format_sha256`,
+`discussion_preview_days`, `response_mode`, `structured_profile`, `lio_origin`,
+`current_source_index`), each type-checked. Any other field, a malformed slot or
+a slot with non-text content still fails closed (`Denied`). Before #2709, every
+answer with dialogue history and every intake failed closed here, so an item
+erasure on such an account stopped at `business/message` with
+`ERASURE_OUTCOME_UNKNOWN` (Hong Kong 2026-12-08).
+
 ## Runtime original-history fence
 
 `MEMORY-HISTORY-ERASURE-FENCE@1` is the explicit new consumer method on the

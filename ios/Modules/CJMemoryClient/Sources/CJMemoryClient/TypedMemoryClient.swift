@@ -314,6 +314,33 @@ extension TypedMemoryClient {
         case .default:throw MemoryFailure.exchangeUnknown
         }
     }
+    /// #2642: an original whose receipt read answers explicit null was not applied when that read ran, so it
+    /// cannot keep every later change blocked. Called only when the traveller retries a change: a fresh read
+    /// decides; null records a local NOT_APPLIED rejection (the original then resolves like a 409), a receipt
+    /// settles as usual. The original is never resent. If a late copy of it still lands, the item version it
+    /// carries is checked by the service, so at most one of it and the retry applies.
+    public func retireUnobservedManagement(actionID: String,binding: MemoryBinding) async throws -> TypedMemoryManagementResult {
+        let token = try begin(binding);try store.validate(binding)
+        guard let records = try store.managementRecords(create:false),
+              let original = try records.pending().first(where:{ same($0.actionID,actionID) }) else { throw MemoryFailure.invalidInput }
+        let result = try await queryManagement(actionID:actionID,binding:binding)
+        guard case .notObserved = result else { return result }
+        try check(binding,token)
+        try records.recordRejection(original,status:409,code:MemoryFailure.notAppliedCode,domain:"CJMemoryTypedManagementRejectionsV2") { try check(binding,token) }
+        try check(binding,token)
+        return .rejected(409,MemoryFailure.notAppliedCode)
+    }
+    /// Same rule for a save original: a fresh null receipt read retires it as NOT_APPLIED.
+    public func retireUnobservedSave(operationID: String,binding: MemoryBinding) async throws -> MemorySaveResult {
+        let token = try begin(binding);try store.validate(binding)
+        guard let record = try store.records().first(where:{ same($0.operationID,operationID) }) else { throw MemoryFailure.invalidInput }
+        let result = try await query(operationID:operationID,binding:binding)
+        guard case .notObserved = result else { return result }
+        try check(binding,token)
+        try store.recordRejection(record,status:409,code:MemoryFailure.notAppliedCode) { try check(binding,token) }
+        try check(binding,token)
+        return .rejected(409,MemoryFailure.notAppliedCode)
+    }
     private func settleManagement(_ receipt: Components.Schemas.MemoryManagementReceiptV2,original: TypedMemoryManagementPending,
                                   binding: MemoryBinding,token: UUID) throws -> TypedMemoryManagementResult {
         try check(binding,token)
