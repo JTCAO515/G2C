@@ -380,7 +380,7 @@ class FromTheProvider(unittest.TestCase):
         self.assertEqual((records[0]['calls'][0]['prompt_tokens'], records[0]['calls'][0]['cache_hit_tokens']), (0, None))
 
     def test_the_intents_effort_is_sent_only_with_the_switch_and_a_provider_that_takes_it(self):
-        from dataclasses import dataclass
+        from dataclasses import dataclass, fields, make_dataclass
         import os
 
         @dataclass(frozen=True)
@@ -395,8 +395,15 @@ class FromTheProvider(unittest.TestCase):
         self.assertEqual(sent({'CJ_LIO_HARNESS_EFFORT': '1'}, WithEffort).effort, 'low')
         self.assertIsNone(sent({'CJ_LIO_HARNESS_EFFORT': '0'}, WithEffort).effort)
         self.assertIsNone(sent({}, WithEffort).effort)
-        # Before the provider part is on main there is no such field, switch or not.
-        self.assertFalse(hasattr(sent({'CJ_LIO_HARNESS_EFFORT': '1'}, ModelInput), 'effort'))
+        # The provider part (#2783) is on main: the real input takes the field, and is given it only with the switch.
+        self.assertEqual(sent({'CJ_LIO_HARNESS_EFFORT': '1'}, ModelInput).effort, 'low')
+        self.assertIsNone(sent({'CJ_LIO_HARNESS_EFFORT': '0'}, ModelInput).effort)
+        self.assertIsNone(sent({}, ModelInput).effort)
+        # An input without the field (a provider part that is not there) is given none, switch or not.
+        from dataclasses import MISSING
+        Older = make_dataclass('Older', [(field.name, field.type) if field.default is MISSING else (field.name, field.type, field.default)
+                                         for field in fields(ModelInput) if field.name != 'effort'], frozen=True)
+        self.assertFalse(hasattr(sent({'CJ_LIO_HARNESS_EFFORT': '1'}, Older), 'effort'))
 
     def test_a_content_filter_is_an_empty_turn_with_its_own_finish_not_a_failed_run(self):
         def withheld():
