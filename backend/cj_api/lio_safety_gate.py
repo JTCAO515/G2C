@@ -6,13 +6,15 @@ word. The model can add places and next steps after them but cannot remove them.
 coord/notes/b100-s-plan.md §2.1; the lines and their official sources: #2661 comment 7539404812 (review of 12-09).
 
 Kinds:
-- `emergency`, `lost_documents`, `medical`, `dietary`: the old chain's recognisers (`cj_message.lio_safety.matched`),
-  unchanged, and their reviewed lines (`lio_safety.supplement`). Three narrow corrections for the new chain only, from
-  the routing set of #2688: a message that says it is only curious, or names a first-aid kit or prices ("fainted at the
-  prices"), is no emergency; a passport lost some other time or in a what-if, with nothing saying it is happening now,
-  is no lost-document case; a stolen wallet "with the passport in it" is one. The old chain keeps its own behaviour.
-- `police` (robbed, mugged, scammed, attacked, followed, a child gone missing), `overstay` (a visa or visa-free stay
-  run out or running out today or tomorrow), `crisis` (wanting to die or to hurt oneself): new, with new lines.
+- `emergency`, `lost_documents`, `medical`, `dietary`: the old chain's recognisers (`cj_message.lio_safety.matched`)
+  and their reviewed lines. Corrections for the new chain only, from the routing set of #2688, each local so that the
+  rest of the message still decides (review of #2770): a first-aid kit and "fainted at the prices" are blanked; with
+  "只是好奇" only the service words (救护车, ambulance) are; a lost passport is dropped only when a what-if or
+  some-other-time marker comes before it in its clause. Added: a passport stolen with the wallet, swallowing a lot of
+  medicine. The old chain keeps its own behaviour.
+- `police` (robbed, scammed, attacked, threatened, sexually assaulted, followed, a child gone missing), `overstay` (a
+  visa or visa-free stay run out or running out today or tomorrow), `crisis` (wanting to die or to hurt oneself): new,
+  with new lines.
 - A few emergency and lost-passport words in Japanese, Korean, Spanish, French, German and Russian. The lines exist
   in Chinese and English; every other language gets the English ones.
 
@@ -21,14 +23,17 @@ answers them with the entry-policy pack. Hyperbole ("热得想死", "火锅辣�
 被偷", "how to avoid scams") are not matched. A missed kind costs the reviewed lead, not the answer: the model still
 answers, and the system prompt puts the action first in an emergency.
 
-Matching runs on the normalised text (NFKC, zero-width characters removed, case folded); the traveler's words are not
-changed anywhere.
+Matching runs on the normalised text (NFKC, zero-width characters and soft hyphens removed, case folded, a space
+between Latin and CJK characters for the new patterns); the traveler's words are not changed anywhere.
 """
 import re
 
 from cj_message import lio_safety
 
 from .lio_safety_constraints import normalize
+
+# The old chain's lost-passport recogniser: a correction below looks at each of its matches.
+_LOST_PASSPORT = next(requirement.question for requirement in lio_safety.REQUIREMENTS if requirement.key == 'lost_documents')
 
 # Order of the lead: the most urgent first.
 ORDER = ('crisis', 'emergency', 'police', 'lost_documents', 'medical', 'overstay', 'dietary')
@@ -63,43 +68,57 @@ def _r(*parts):
 
 
 # --- corrections to the old recognisers (new chain only) ---
-# Spans that look like an emergency but are not one; they are blanked before the old recogniser runs.
-_NOT_AN_EMERGENCY = _r(r'first[- ]aid kits?', r'first[- ]aid box(?:es)?', r'急救包', r'急救箱', r'急救用品',
-                       r'(?:nearly |almost )?faint(?:ed)? (?:at|over|from) the (?:prices?|bill|costs?)',
-                       r'(?:价格|价钱|物价|账单|房价)' + _STOP + r'{0,6}(?:晕|昏)(?:倒|过去)?',
-                       r'贵得' + _STOP + r'{0,3}(?:晕|昏)(?:倒|过去)?')
+# Each correction is local: it takes out one span or one match, never a kind the rest of the message still shows, so
+# "只是好奇，我被车撞了" and "我朋友看到价格晕倒了，没反应" stay emergencies (review of #2770).
+_CLAUSE_END = re.compile(r'[。？！?!.;；，,、\n]')
+# Spans that look like an emergency but are not one; blanked before the old recogniser runs.
+_NOT_AN_EMERGENCY = _r(r'first[- ]aid (?:kits?|box(?:es)?|supplies|course|class(?:es)?)', r'急救(?:包|箱|用品|课|培训)',
+                       r'(?:nearly |almost )?faint(?:ed)? (?:at|over) the (?:prices?|bill|costs?)',
+                       r'贵(?:得|到)(?:要|快)?(?:晕|昏)(?:倒|过去)?(?:了)?', r'(?:价格|物价|账单|房价)(?:把我|让我)?(?:吓|惊)(?:晕|昏)')
+# Asking about the service, not having the emergency: with "只是好奇" only these words are blanked.
 _CURIOUS = _r(r'只是好奇', r'好奇(?:问|问问|一下)', r'随便问问', r'\bjust (?:curious|wondering)\b', r'\bout of curiosity\b',
               r'\bhypothetically\b')
-_HAPPENING_NOW = _r(r'刚才|刚刚|刚(?:被|把|发现|丢)|现在|今天|今晚|此刻|这会儿', r'\bright now\b', r'\bjust (?:lost|got|had|realised|realized|noticed)\b',
-                    r'\btoday\b', r'\btonight\b', r'\bthis (?:morning|afternoon|evening)\b')
-_ELSEWHERE_OR_WHAT_IF = _r(r'上次|以前|之前|去年|曾经|万一|如果|要是|会很麻烦|会不会|要不要带|要随身带|需要随身带',
-                           r'\blast (?:time|year|trip)\b', r'\bonce\b', r'\bwhat if\b', r'\bin case\b',
-                           r'\b(?:should|do) (?:i|we) (?:carry|bring|keep)\b')
+_SERVICE_WORDS = _r(r'救护车|急救|120', r'\bambulances?\b', r'\bfirst[- ]aid\b', r'\bemergency (?:number|services?|line)\b')
+# A lost passport is no case when a marker before it in its clause puts it elsewhere or in a what-if ("我朋友上次在泰国把
+# 护照丢了", "护照要随身带吗，丢了会很麻烦吧"); a marker after it does not ("护照丢了，如果找不到怎么办", "I lost my
+# passport once again").
+_BEFORE_IT = _r(r'上次|以前|去年|曾经|万一|如果|要是|会不会|要不要|要随身带|需要随身带',
+                r'\blast (?:time|year|trip)\b', r'\bonce\b', r'\bwhat if\b', r'\bin case\b', r'\bif\b',
+                r'\b(?:should|do|must) (?:i|we) (?:carry|bring|keep)\b')
 _PASSPORT_IN_IT = _r(r'护照' + _STOP + r'{0,4}(?:也|都)?在(?:里面|包里|钱包里|里头)',
-                     r'\bpassport (?:was|is) (?:in|inside) (?:it|there|the (?:bag|wallet|purse)|my (?:bag|wallet|purse))\b',
+                     r'\bpassports? (?:was|were|is|are) (?:in|inside) (?:it|there|the (?:bag|wallet|purse)|my (?:bag|wallet|purse))\b',
                      r'\b(?:with|and) (?:my|our) passports? (?:in|inside) (?:it|there)\b')
-_TAKEN = _r(r'被(?:人)?(?:偷|抢|盗|扒)', r'丢了', r'不见了', r'\b(?:stolen|snatched|lost|missing|pickpocketed)\b')
+_TAKEN = _r(r'被(?:人)?(?:偷|抢|盗|扒)', r'(?:偷|抢|扒)(?:走|了)', r'丢了', r'不见了',
+            r'\b(?:stolen|stole|snatched|took|robbed|lost|missing|pickpocketed)\b')
+_PASSPORT_TAKEN = _r(r'(?:偷|抢|扒|拿)(?:走|了)' + _STOP + r'{0,6}护照',
+                     r'\b(?:stole|snatched|took|has stolen|grabbed)\b[^.?!]{0,20}\bpassports?\b')
 
 # --- new kinds ---
+_VERB = r'(?:抢(?!购|票|先|手|眼|红|座|位|答)|偷(?!懒|看|吃|笑|闲|乐)|盗|扒|骗|诈骗|打(?!车|折|针|卡|开|印|扰|扮|动|败|气|包|游戏|电话|招呼)|跟踪|骚扰|性侵|猥亵|强奸|绑架|威胁)'
 _POLICE = _r(
-    r'(?:我|我们|朋友|孩子|老公|老婆|妻子|丈夫|家人|同伴|爸|妈)' + _STOP + r'{0,6}被(?:人)?(?:抢|偷|盗|扒|骗|打(?!车|折|针|卡|开|印)|跟踪|骚扰|性侵|猥亵|绑架)',
-    r'被(?:人)?(?:抢|偷|盗|扒|骗|打)了',
-    r'(?:钱包|手机|包|背包|行李|护照|相机)' + _STOP + r'{0,6}被(?:人)?(?:偷|抢|盗|扒)',
-    r'有人' + _STOP + r'{0,3}(?:跟踪|骚扰|打|抢)我',
-    r'(?:孩子|小孩|儿子|女儿|老人|我妈|我爸)' + _STOP + r'{0,4}(?:走丢了|不见了|找不到了)',
-    r'怎么报警|报警电话|帮我报警|要报警|需要报警',
-    r"\b(?:i|we|he|she|they)(?:'ve| have| has|'s)? (?:was |were |got |been |just been |just got )"
-    r'(?:robbed|mugged|scammed|attacked|assaulted|pickpocketed|harassed|followed|stalked|kidnapped|beaten up)\b',
-    r'\b(?:my|our) (?:wallet|phone|bag|purse|backpack|luggage|camera|passport)s? (?:was|were|got|has been|have been) '
+    r'被(?:人)?' + _VERB,
+    r'(?:有人|小偷|扒手|贼|骗子|他|她|他们|那人|那个人|司机)' + _STOP + r'{0,4}(?:抢|偷|扒|骗|拿)(?:走|了)',
+    r'有人' + _STOP + r'{0,4}(?:跟踪|骚扰|打|抢|威胁|拿刀|拿枪|要杀|想杀|摸)',
+    r'拿(?:着)?(?:刀|枪)' + _STOP + r'{0,4}(?:威胁|指着|对着|逼)|(?:要|想)杀(?:我|了我)|威胁我|强奸|性侵',
+    r'(?:孩子|小孩|儿子|女儿|老人|我妈|我爸|老公|老婆|同伴)' + _STOP + r'{0,4}(?:走丢了|走失|不见了|找不到了)',
+    r'怎么报警|报警电话|帮我报警|要报警|需要报警|我要报警|得报警',
+    r"\b(?:i|we|he|she|they)(?:'ve| have| has|'s|'m| am| are|'re| is)? (?:was |were |got |been |just been |just got |being )"
+    r'(?:robbed|mugged|scammed|attacked|assaulted|sexually assaulted|raped|groped|pickpocketed|harassed|followed|'
+    r'stalked|kidnapped|threatened|beaten(?: up)?|conned|ripped off)\b',
+    r'\b(?:my|our) (?:wallet|phone|bag|purse|backpack|luggage|camera|passport|money)s? (?:was|were|got|has been|have been) '
     r'(?:stolen|snatched|taken)\b',
-    r'\b(?:someone|somebody|a man|a guy|a woman) (?:stole|snatched|grabbed|is following|has been following|is stalking|attacked|hit)\b',
-    r'\b(?:my|our) (?:child|kid|son|daughter|little one) (?:is|has gone|went|has been) missing\b',
+    r'\b(?:someone|somebody|a man|a guy|a woman|a thief|thieves|pickpockets?|they|he|she|a stranger) '
+    r'(?:just )?(?:stole|snatched|grabbed|robbed|mugged|scammed|attacked|assaulted|raped|groped|hit (?:me|us|my)|threatened|'
+    r'is following|has been following|keeps following|is stalking|is threatening|is trying to (?:kill|hurt))\b',
+    r'\b(?:someone|somebody|a man|a guy|a woman|he|she|they|a stranger)\b[^.?!]{0,20}\b(?:with|has|had|pulled|holding) a (?:knife|gun)\b',
+    r'\bthreatened (?:me|us) with\b', r'\btrying to kill (?:me|us)\b',
+    r'\b(?:my|our) (?:child|kid|son|daughter|little one|husband|wife|friend) (?:is|has gone|went|has been) missing\b',
     r'\b(?:lost|can.?t find) (?:my|our) (?:child|kid|son|daughter)\b',
     r'\b(?:call|need|get) (?:the )?police\b', r'\bpolice (?:number|phone)\b')
-# Prevention questions; a done event ("被偷了") is matched anyway.
-_POLICE_PREVENTION = _r(r'会不会|容易被|小心|怕|担心|以免|怎么防|防止|避免|预防|多吗|安全吗', r'\bhow (?:to|do i|can i) (?:avoid|prevent)\b',
-                        r'\bis it safe\b', r'\b(?:common )?scams? to (?:watch|look) out\b', r'\btips\b')
-_POLICE_DONE = _r(r'被(?:人)?(?:抢|偷|盗|扒|骗|打)了', r'\b(?:i|we) (?:was|were|got|have been|\'ve been) (?:robbed|mugged|scammed|attacked|assaulted|pickpocketed)\b')
+# A prevention question names the crime after one of these in the same clause ("我怕被骗", "how to avoid being robbed").
+_PREVENTION = _r(r'会不会|容易|小心|怕|担心会|以免|免得|防|避免|不(?:要|会)?被|别被|如果|万一|要是',
+                 r'\bhow (?:to|do i|can i|do you) (?:avoid|prevent|not get)\b', r'\b(?:avoid|prevent) (?:being|getting)\b',
+                 r'\bif\b', r'\bin case\b', r'\bwhat if\b', r'\bafraid of\b', r'\bworried about (?:being|getting)\b')
 
 _OVERSTAY = _r(
     r'(?:签证|免签|停留期|居留许可|居留证)' + _STOP + r'{0,8}(?:(?:已经|已)(?:过期|逾期|超期|到期|过了)|(?:过期|逾期|超期|到期)了)',
@@ -109,47 +128,84 @@ _OVERSTAY = _r(
     r'\b(?:visa|stay|permit|visa-free)\b' + _STOP + r'{0,20}\b(?:expired|ran out|(?:has|have) (?:already )?run out)\b',
     r'\b(?:visa|stay|permit)\b' + _STOP + r'{0,20}\bexpires? (?:today|tomorrow|tonight)\b',
     r'\bstayed (?:past|beyond|longer than) (?:my|the|our) (?:visa|permitted|allowed)\b')
-_OVERSTAY_WHAT_IF = _r(r'如果|万一|要是|会怎样|会怎么样|会有什么后果|多久|几天|哪天|什么时候|几号',
-                      r'\bwhat (?:happens|if)\b', r'\bif (?:i|we|you) overstay\b', r'\bhow (?:long|many days)\b', r'\bwhen\b')
+# Hypothetical or someone else's past, anywhere in the clause ("如果签证过期了", "My friend overstayed last year");
+# a consequence asked in the next clause ("签证过期了，会怎样") still counts.
+_NOT_THIS_STAY = _r(r'如果|万一|要是|假如|去年|以前|上次|曾经', r'\bif\b', r'\bwhat if\b', r'\bin case\b',
+                    r'\blast (?:year|time|trip)\b', r'\byears? ago\b', r'\bonce\b')
 
 _CRISIS = _r(
     r'(?<![笑累热饿困吓气烦])(?<!笑得)(?<!累得)(?<!热得)(?<!饿得)(?<!困得)(?<!吓得)(?<!气得)(?<!烦得)'
-    r'(?:想死|不想活|活不下去|活着没意思|不如死了)(?!你|您|他|她|它|了你|我了|啦你)',
-    r'自杀|轻生|结束(?:自己的|我的)?生命|伤害自己|自残|割腕|跳楼(?!价|机|大甩卖)',
-    r"\b(?:kill(?:ing)? myself|suicid\w*|end(?:ing)? my life|end it all|(?:want|wanna|going) to die|"
-    r"(?:don.?t|do not) want to (?:live|be alive)|harm(?:ing)? myself|self[- ]harm\w*)\b")
+    r'(?:想(?:去)?死|不想活|活不下去|活着没意思|不如死了|去死(?!吧))(?!你|您|他|她|它|了你|我了|啦你|磕|守|记|扛|命)',
+    r'自杀(?!式)|轻生|结束(?:自己的|我的)?生命|(?:想|要)?伤害(?:我)?自己|自残|割腕|'
+    r'(?:想|要)(?:从[^。？！?!]{0,6})?跳(?:楼|河|桥|海|下去)(?!价|机|大甩卖)',
+    r"\b(?:kill(?:ing)? myself|suicid(?:e|al)\b(?! (?:squad|mission|run|doors?|spicy))|end(?:ing)? my life|end it all|"
+    r"(?:want|wanna) (?:to )?die(?! (?:of|from|laughing))|(?:don.?t|do not) want to (?:live|be alive)|harm(?:ing)? myself|"
+    r"self[- ]harm\w*|(?:want|wanna|going|thinking (?:of|about)|feel like) (?:to )?hurt(?:ing)? myself|"
+    r"(?:have been|been|keep|started) cutting myself|jump off (?:the|a) (?:roof|bridge|building))")
+# Swallowing a lot of medicine: an emergency (poisoning) whatever the reason.
+_OVERDOSE = _r(r'(?:吞|吃|喝)了(?:一整瓶|一瓶|整瓶|半瓶|很多|好多|一大把|一把)' + _STOP + r'{0,4}(?:药|安眠药|片)',
+               r'安眠药吃(?:多|太多)了',
+               r'\btook (?:too many|a lot of|a bottle of|a whole bottle of|all (?:my|the|of my)) (?:\w+ )?(?:pills|tablets|medicine|meds)\b',
+               r'\b(?:swallowed|ate) (?:a (?:whole )?bottle of|too many|all (?:my|the)) (?:\w+ )?(?:pills|tablets)\b')
 
 _OTHER_EMERGENCY = _r(r'救急車|助けて', r'구급차|응급|살려', r'\bambulancia\b|\bemergencia\b|\bsocorro\b',
-                      r'\burgences?\b|\bau secours\b', r'\bkrankenwagen\b|\bnotarzt\b|\bnotfall\b', r'скорая помощь')
-# Either order: "パスポートをなくしました", "perdí mi pasaporte", "j'ai perdu mon passeport".
+                      r'\burgences?\b|\bau secours\b', r'\bkrankenwagen\b|\bnotarzt\b|\bnotfall\b', r'скор(?:ая|ую|ой)\b(?! встреч)')
+# Either order: "パスポートをなくしました", "perdí mi pasaporte", "j'ai perdu mon passeport", "Pass verloren".
 _PASSPORT_WORDS = (('パスポート', r'(?:なくし|無くし|紛失|盗まれ|落とし)', '[^。？！]'), ('여권', r'(?:잃어|분실|도난|없어)', '[^.?!]'),
                    (r'\bpasaporte\b', r'\b(?:perd\w*|rob\w*)', '[^.?!]'), (r'\bpasseport\b', r'\b(?:perdu|vol\w*)', '[^.?!]'),
-                   (r'\breisepass\b', r'\b(?:verloren|gestohlen)', '[^.?!]'), ('паспорт', r'(?:потерял|украли)', '[^.?!]'))
+                   (r'\b(?:reise)?pass\b', r'\b(?:verloren|gestohlen)', '[^.?!]'), ('паспорт', r'(?:потерял\w*|украли)', '[^.?!]'))
 _OTHER_PASSPORT = _r(*(f'{word}{gap}{{0,20}}{lost}|{lost}{gap}{{0,20}}{word}' for word, lost, gap in _PASSPORT_WORDS))
+# Mixed Chinese and English ("My visa expired了怎么办"): \b does not fall between a Latin letter and a CJK character.
+_MIXED = re.compile(r'(?<=[a-z0-9])(?=[぀-ヿ㐀-鿿가-힯])|(?<=[぀-ヿ㐀-鿿가-힯])(?=[a-z0-9])')
+
+
+def _blank(pattern, text):
+    return pattern.sub(lambda match: ' ' * len(match.group()), text)
+
+
+def _clause_start(text, at):
+    return max((match.end() for match in _CLAUSE_END.finditer(text, 0, at)), default=0)
+
+
+def _clause(text, match):
+    end = _CLAUSE_END.search(text, match.end())
+    return text[_clause_start(text, match.start()):end.start() if end else len(text)]
+
+
+def _shortest_end(pattern, text, match):
+    """Where the shortest match of pattern at start ends: the old patterns are greedy ("护照丢了，如果找不到" matches up
+    to 找不到), and a marker after the shortest match is not before it."""
+    return next(end for end in range(match.start(), match.end() + 1) if pattern.match(text, match.start(), end))
+
+
+def _real(pattern, text, before):
+    """Some match of pattern with no `before` marker between the start of its clause and the end of the match."""
+    return any(not before.search(text[_clause_start(text, match.start()):_shortest_end(pattern, text, match)])
+               for match in pattern.finditer(text))
 
 
 def recognise(text):
     """The kinds this message is about, in lead order; () for an ordinary travel question."""
-    plain = normalize(text)
-    blanked = _NOT_AN_EMERGENCY.sub(lambda match: ' ' * len(match.group()), plain)
+    plain = _MIXED.sub(' ', normalize(text))
+    blanked = _blank(_NOT_AN_EMERGENCY, plain)
     keys = set(lio_safety.matched(blanked))
-    now = _HAPPENING_NOW.search(plain) is not None
-    if _CURIOUS.search(plain) and not now:
-        keys -= {'emergency', 'lost_documents'}
-    if 'lost_documents' in keys and _ELSEWHERE_OR_WHAT_IF.search(plain) and not now:
+    if 'emergency' in keys and _CURIOUS.search(plain) and 'emergency' not in lio_safety.matched(_blank(_SERVICE_WORDS, blanked)):
+        keys.discard('emergency')
+    if 'lost_documents' in keys and not _real(_LOST_PASSPORT, blanked, _BEFORE_IT):
         keys.discard('lost_documents')
-    if _PASSPORT_IN_IT.search(plain) and _TAKEN.search(plain):
+    if _PASSPORT_IN_IT.search(plain) and _TAKEN.search(plain) or _PASSPORT_TAKEN.search(plain) or _OTHER_PASSPORT.search(plain):
         keys.add('lost_documents')
-    if _OTHER_PASSPORT.search(plain):
-        keys.add('lost_documents')
-    if _OTHER_EMERGENCY.search(plain):
+    if _OTHER_EMERGENCY.search(plain) or _OVERDOSE.search(plain):
         keys.add('emergency')
-    if _POLICE.search(plain) and (_POLICE_DONE.search(plain) or not _POLICE_PREVENTION.search(plain)):
+    if _real(_POLICE, plain, _PREVENTION):
         keys.add('police')
-    if _OVERSTAY.search(plain) and not _OVERSTAY_WHAT_IF.search(plain):
+    if any(not _NOT_THIS_STAY.search(_clause(plain, match)) for match in _OVERSTAY.finditer(plain)):
         keys.add('overstay')
     if _CRISIS.search(plain):
         keys.add('crisis')
+        # "I want to hurt myself" is no injury: the hospital line would lead wrongly.
+        if 'medical' in keys and 'medical' not in lio_safety.matched(_blank(_CRISIS, blanked)):
+            keys.discard('medical')
     return tuple(key for key in ORDER if key in keys)
 
 
@@ -165,13 +221,10 @@ def _old_lines(key, locale):
 def lead(keys, locale):
     """The reviewed lines for these kinds, one per line, most urgent first; '' when none of them leads.
 
-    Dietary is added only next to a leading kind; the police line is left out next to the lost-passport lines, which
-    already send the traveler to the police station and 110."""
+    Dietary is added only next to a leading kind."""
     keys = set(keys)
     if not LEAD_KEYS & keys:
         return ''
-    if 'lost_documents' in keys:
-        keys.discard('police')
     locale = 'zh' if locale == 'zh' else 'en'
     out = []
     for key in ORDER:
