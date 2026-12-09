@@ -8,7 +8,9 @@
 后端：
 - ``none``：不跑评委，评委判据记为“未判”，只出代码判据的结果；
 - ``fake``：测试用，按固定规则回答；
-- ``dashscope``：通义千问（与作答的 DeepSeek 不同厂商），通过 OpenAI 兼容接口调用，费用按回执 token 估算。
+- ``dashscope``：通义千问；``doubao``、``hunyuan``、``kimi``：豆包、混元、Kimi（#2648，都是境内服务）。
+  都走 OpenAI 兼容接口，费用按回执 token 和公开刊例估算，密钥只读钥匙串里的评测专用条目。
+  不评同厂商：评委厂商和作答模型的厂商相同就拒跑，除非明说只作对照（``--allow-same-vendor``，结果里记下）。
 """
 import json
 import time
@@ -85,36 +87,70 @@ class FakeJudge:
                          for q in questions})
 
 
-# 公开价，元 / 百万 token（输入, 输出），按高峰价、不算缓存折扣。
-DASHSCOPE_PRICES = {'qwen-max': (Decimal('2.4'), Decimal('9.6')), 'qwen-plus': (Decimal('0.8'), Decimal('2'))}
+# 评委厂商（#2648）：都走 OpenAI 兼容的 chat/completions；单价是公开刊例，元 / 百万 token（输入, 输出），
+# 按高峰价、不算缓存折扣（来源与核对日期同 lab/lib/pricing.ts）。密钥只读本机钥匙串里的评测专用条目，
+# 没有就拒跑，不回落到环境变量或现网密钥。豆包按账号建的推理接入点调用，接入点 id 从环境变量读（不是密钥）。
+VENDORS = {
+    'dashscope': dict(url='https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+                      keychain='g2c-dashscope-eval', default='qwen-max',
+                      prices={'qwen-max': (Decimal('2.4'), Decimal('9.6')), 'qwen-plus': (Decimal('0.8'), Decimal('2'))}),
+    'doubao': dict(url='https://ark.cn-beijing.volces.com/api/v3/chat/completions', keychain='g2c-ark-eval',
+                   default='doubao-seed-2-1-pro', endpoint_env='G2C_EVAL_ARK_ENDPOINT',
+                   prices={'doubao-seed-2-1-pro': (Decimal('6'), Decimal('30'))}),
+    'hunyuan': dict(url='https://tokenhub.tencentmaas.com/v1/chat/completions', keychain='g2c-hunyuan-eval',
+                    default='hy4', prices={'hy4': (Decimal('6'), Decimal('18'))}),
+    'kimi': dict(url='https://api.moonshot.cn/v1/chat/completions', keychain='g2c-moonshot-eval',
+                 default='kimi-k2.6', prices={'kimi-k2.6': (Decimal('6.5'), Decimal('27'))}),
+}
+DASHSCOPE_PRICES = VENDORS['dashscope']['prices']
+# 作答一侧用到的厂商：链路里结构化调用走通义，作答按 CJ_MODEL_PROVIDER 走 DeepSeek 或通义
+ANSWER_VENDORS = {'deepseek': 'deepseek', None: 'dashscope'}
 
 
-class DashScopeJudge:
-    name = 'dashscope'
-    URL = 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions'
+def answer_vendor(profile_env):
+    """开关组里作答模型的厂商：不评同厂商时拿评委厂商和它比。"""
+    return ANSWER_VENDORS.get(profile_env.get('CJ_MODEL_PROVIDER'), 'dashscope')
 
-    def __init__(self, model, key, *, client=None, timeout=120, backoff=2):
+
+def _strip_fence(raw):
+    text = (raw or '').strip()
+    if text.startswith('```'):
+        text = text.split('\n', 1)[1] if '\n' in text else ''
+        text = text.rsplit('```', 1)[0]
+    return text
+
+
+class ChatJudge:
+    """OpenAI 兼容接口的评委。一轮一个调用；漏答整轮重问，最多三次；花的钱（含失败重试）全部记账。"""
+
+    def __init__(self, vendor, model, key, *, client=None, timeout=120, backoff=2, endpoint=None):
         import httpx
-        self.backoff = backoff
-        if model not in DASHSCOPE_PRICES:
-            raise ValueError(f'评委模型 {model} 没有登记单价')
-        self.model, self._key = model, key
+        if vendor not in VENDORS:
+            raise ValueError(f'评委厂商 {vendor} 没有登记')
+        spec = VENDORS[vendor]
+        if model not in spec['prices']:
+            raise ValueError(f'评委模型 {vendor}:{model} 没有登记单价')
+        if spec.get('endpoint_env') and not endpoint:
+            raise ValueError(f"{vendor} 要推理接入点 id（环境变量 {spec['endpoint_env']}）")
+        self.vendor, self.model, self._key = vendor, model, key
+        self.name, self.url, self.backoff = vendor, spec['url'], backoff
+        self.wire_model = endpoint or model
         self.client = client or httpx.Client(timeout=timeout)
 
     def __repr__(self):  # 不打印密钥
-        return f'DashScopeJudge({self.model})'
+        return f'ChatJudge({self.vendor}:{self.model})'
 
     def judge(self, context, turn, answer, questions):
         prompt = render(context, turn, answer, questions)
-        body = {'model': self.model, 'temperature': 0, 'response_format': {'type': 'json_object'},
+        body = {'model': self.wire_model, 'temperature': 0, 'response_format': {'type': 'json_object'},
                 'messages': [{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': prompt}]}
         last, cost, calls, best = '', Decimal('0'), 0, None
         tokens = {'prompt_tokens': 0, 'completion_tokens': 0}
-        price_in, price_out = DASHSCOPE_PRICES[self.model]
+        price_in, price_out = VENDORS[self.vendor]['prices'][self.model]
         for attempt in range(3):
             try:
                 calls += 1
-                response = self.client.post(self.URL, json=body, headers={'Authorization': 'Bearer ' + self._key})
+                response = self.client.post(self.url, json=body, headers={'Authorization': 'Bearer ' + self._key})
                 response.raise_for_status()
                 data = response.json()
                 # 先记账再解析：回复格式不对也已经花了钱，失败重试的费用同样计入
@@ -124,7 +160,7 @@ class DashScopeJudge:
                 tokens['completion_tokens'] += completion
                 cost += (Decimal(prompt) * price_in + Decimal(completion) * price_out) / Decimal(1_000_000)
                 raw = data['choices'][0]['message']['content']
-                answers = parse(raw, questions)
+                answers = parse(_strip_fence(raw), questions)
                 if any(a['verdict'] == 'judge_error' for a in answers.values()) and attempt < 2:
                     best, last = (answers, raw), f'评委漏答：{raw[:200]}'
                     continue  # 漏答或答非 pass/fail：整轮重问，最后一次的结果照收
@@ -138,6 +174,17 @@ class DashScopeJudge:
             return Verdicts(best[0], cost, best[1], error=last, tokens=tokens, calls=calls)
         return Verdicts({q['id']: {'verdict': 'judge_error', 'reason': last} for q in questions}, cost,
                         error=last, tokens=tokens, calls=calls)
+
+
+class DashScopeJudge(ChatJudge):
+    name = 'dashscope'
+    URL = VENDORS['dashscope']['url']
+
+    def __init__(self, model, key, **kwargs):
+        super().__init__('dashscope', model, key, **kwargs)
+
+    def __repr__(self):
+        return f'DashScopeJudge({self.model})'
 
 
 def parse(raw, questions):

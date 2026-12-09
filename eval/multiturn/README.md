@@ -104,6 +104,10 @@ uv run --locked python -B -m eval.multiturn merge <目录>/s1 … <目录>/s6 --
 # 题集摘要必须和作答时相同；真评委同样要批准记录和 --max-cny（只算评委的钱）
 uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge dashscope --judge-model qwen-max \
     --live-approval '<谁、何时、上限>' --max-cny 5 --out <新目录>
+
+# 多家评委合议、同轮配对（只读结果文件，不花钱）
+uv run --locked python -B -m eval.multiturn panel <评判甲> <评判乙> <评判丙> --out <目录>
+uv run --locked python -B -m eval.multiturn pair <判过的结果 A> <判过的结果 B> --label-a 关 --label-b 开 --out <目录>
 ```
 
 **产品代码必须来自本次检出。** 共用的虚拟环境可能用 `.pth` 把 `backend/` 指向别的工作树（#2807 L2 第一次运行就因此跑了旧代码）。`--chain local` 组装后和每轮开始前都会核对已加载的产品模块，路径不在本检出的 `backend/`、`scripts/` 下就报错停下。遇到时把本检出的 `backend` 各目录放到 `PYTHONPATH` 前面，或者用本检出自己的虚拟环境（`uv run --locked`）。
@@ -138,7 +142,11 @@ uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge d
 - 旧链路没有“只今天”这一选项，按“不点”处理，并在结果里标出。
 
 **评委：**
-- 用通义 qwen-max，和作答的 DeepSeek 不是同一家厂商。
+- 厂商（#2648）：`dashscope`（通义 qwen-max）、`doubao`（豆包 doubao-seed-2-1-pro）、`hunyuan`（混元 hy4）、`kimi`（kimi-k2.6），都是境内服务，走 OpenAI 兼容接口，单价是公开刊例（与 `lab/lib/pricing.ts` 同源）。
+- 密钥只读本机钥匙串里的评测专用条目：`g2c-dashscope-eval`、`g2c-ark-eval`、`g2c-hunyuan-eval`、`g2c-moonshot-eval`，没有就拒跑，不回落到环境变量或现网密钥。豆包另要推理接入点 id，放环境变量 `G2C_EVAL_ARK_ENDPOINT`（不是密钥）。
+- **不评同厂商**：评委厂商和开关组里作答模型的厂商（`CJ_MODEL_PROVIDER=deepseek` 是 DeepSeek，否则是通义）相同就拒跑；只作对照时加 `--allow-same-vendor`，`meta.same_vendor_reference` 记下。
+- **合议**（`panel`）：同一份回答由几家评委各判一遍（`judge` 子命令各出一份），逐条判据取多数；票数相同记“分歧”，不算通过也不算不通过。另报每两家评委在每类判据上的一致率。几份评判必须来自同一份作答结果、回答逐行相同。
+- **同轮配对**（`pair`）：两份用同一评委判过的结果（同一套题，开关关 / 开或提示词现役 / 候选），按（对话，第几次，会话，轮）配对，报通过率差、只一边通过的轮数、按判据的不通过数，区间按对话整段重抽样 2000 次（种子 2648，可复算）。评委不同的两份先用 `judge` 换成同一评委再配对。
 - 一轮只调用一次，逐条给出 pass 或 fail 和理由。
 - 评委看得到：本会话之前各轮、本轮资料、本轮模型手里的资料（`evidence`，工具返回和事实卡等，#2648）、系统状态（记忆条目、确认卡和操作记录）、本轮的问题和回答。判“编造、无据推断、没用上资料”时以模型手里的资料为准。
 - 没有正文的轮次，评委判据一律记为不通过，不调用评委。

@@ -659,5 +659,135 @@ class EvidenceTest(unittest.TestCase):
         self.assertIn('assert_own_checkout()', inspect.getsource(LocalChain.send))
 
 
+class PanelJudgeTest(unittest.TestCase):
+    """#2648 第 2 个 PR：多厂商评委、不评同厂商、同轮配对、多评委合议（全部不出网）。"""
+
+    class Client:
+        def __init__(self, content, usage=None):
+            self.content, self.usage, self.sent = content, usage or {'prompt_tokens': 1000, 'completion_tokens': 100}, []
+
+        def post(self, url, json, headers):
+            self.sent.append((url, json, headers))
+            body = {'choices': [{'message': {'content': self.content}}], 'usage': self.usage}
+            return type('R', (), {'raise_for_status': lambda self: None, 'json': lambda self: body})()
+
+    def test_vendors_bill_by_their_own_price_and_strip_code_fences(self):
+        from eval.multiturn.judge import VENDORS, ChatJudge
+        turn = JudgeTest.TURN
+        reply = '```json\n' + json.dumps({'answers': [{'id': 'expect', 'verdict': 'pass', 'reason': 'ok'},
+                                                         {'id': 'followup:should_not', 'verdict': 'fail', 'reason': 'x'}]}) + '\n```'
+        for vendor, spec in VENDORS.items():
+            client = self.Client(reply)
+            judge = ChatJudge(vendor, spec['default'], 'secret-key', client=client, backoff=0,
+                              endpoint='ep-test' if spec.get('endpoint_env') else None)
+            got = judge.judge({'history': [], 'state': {}}, turn, 'a', questions_for(turn))
+            url, body, headers = client.sent[0]
+            price_in, price_out = spec['prices'][spec['default']]
+            self.assertEqual(url, spec['url'])
+            self.assertEqual(body['model'], 'ep-test' if spec.get('endpoint_env') else spec['default'])
+            self.assertEqual(got.cost_cny, (1000 * price_in + 100 * price_out) / Decimal(1_000_000))
+            self.assertEqual({k: v['verdict'] for k, v in got.answers.items()},
+                             {'expect': 'pass', 'followup:should_not': 'fail'})
+            self.assertNotIn('secret-key', repr(judge))
+            self.assertTrue(spec['keychain'].endswith('-eval'), spec)
+        with self.assertRaises(ValueError):
+            ChatJudge('doubao', 'doubao-seed-2-1-pro', 'k', client=self.Client(''))  # 没有接入点
+        with self.assertRaises(ValueError):
+            ChatJudge('kimi', 'kimi-unknown', 'k', client=self.Client(''))  # 没登记单价
+
+    def test_judge_keys_come_only_from_eval_keychain_items(self):
+        from argparse import Namespace
+        from unittest.mock import patch
+        from eval.multiturn.__main__ import make_judge
+        asked = []
+
+        def fake_keychain(name):
+            asked.append(name)
+            if name == 'g2c-moonshot-eval':
+                raise ValueError('missing')
+            return 'k'
+
+        with patch('eval.multiturn.keychain.keychain', fake_keychain):
+            judge = make_judge(Namespace(judge='hunyuan', judge_model='hy4'))
+            self.assertEqual(judge.vendor, 'hunyuan')
+            with self.assertRaises(SystemExit):
+                make_judge(Namespace(judge='kimi', judge_model='kimi-k2.6'))
+        self.assertEqual(asked, ['g2c-hunyuan-eval', 'g2c-moonshot-eval'])
+
+    def test_no_judge_from_the_answering_vendor_unless_marked_as_reference(self):
+        from argparse import Namespace
+        from unittest.mock import patch
+        from eval.multiturn.__main__ import check_vendor
+        check_vendor(Namespace(judge='dashscope', allow_same_vendor=False), 'hk-live')  # 作答是 DeepSeek
+        with patch('eval.multiturn.local_chain.load_profile', lambda name: {'env': {}}):  # 作答走通义的开关组
+            with self.assertRaises(SystemExit):
+                check_vendor(Namespace(judge='dashscope', allow_same_vendor=False), 'qwen-answers')
+            check_vendor(Namespace(judge='dashscope', allow_same_vendor=True), 'qwen-answers')
+            check_vendor(Namespace(judge='kimi', allow_same_vendor=False), 'qwen-answers')
+            check_vendor(Namespace(judge='fake', allow_same_vendor=False), 'qwen-answers')
+
+    @staticmethod
+    def rows(verdicts, judge_verdicts=None):
+        out = []
+        for (dialogue, turn), verdict in verdicts.items():
+            items = [{'id': 'followup:should_not', 'category': 'followup', 'verdict': (judge_verdicts or {}).get(
+                (dialogue, turn), verdict)}]
+            out.append({'dialogue': dialogue, 'rep': 1, 'session': 's1', 'turn': turn, 'judged': True,
+                        'answer': f'{dialogue}{turn}', 'verdict': verdict, 'code': [], 'judge': items})
+        return out
+
+    def test_pair_counts_discordant_turns_and_a_reproducible_interval(self):
+        from eval.multiturn.compare import pair
+        a = self.rows({('d1', 't1'): 'fail', ('d1', 't2'): 'fail', ('d2', 't1'): 'pass', ('d3', 't1'): 'fail',
+                       ('d9', 't1'): 'pass'})
+        b = self.rows({('d1', 't1'): 'pass', ('d1', 't2'): 'pass', ('d2', 't1'): 'pass', ('d3', 't1'): 'fail'})
+        got = pair(a, b)
+        self.assertEqual((got['n'], got['a_pass'], got['b_pass'], got['a_only'], got['b_only']), (4, 1, 3, 0, 2))
+        self.assertEqual((got['diff'], got['only_in_a'], got['only_in_b'], got['dialogues']), (0.5, 1, 0, 3))
+        self.assertEqual(got, pair(a, b))  # 种子固定，重算一致
+        low, high = got['interval']
+        self.assertTrue(low <= 0.5 <= high)
+        self.assertEqual(got['by_category']['followup:should_not'], {'n_a': 4, 'fail_a': 3, 'n_b': 4, 'fail_b': 1})
+
+    def test_panel_takes_the_majority_and_reports_agreement(self):
+        from eval.multiturn.compare import panel
+        cells = {('d1', 't1'): 'pass', ('d1', 't2'): 'fail', ('d2', 't1'): 'pass'}
+        x = self.rows(cells)
+        y = self.rows(cells, {('d1', 't2'): 'pass'})
+        z = self.rows(cells, {('d2', 't1'): 'fail'})
+        merged, table = panel({'x': x, 'y': y, 'z': z})
+        self.assertEqual([r['verdict'] for r in merged], ['pass', 'fail', 'pass'])
+        self.assertEqual(merged[1]['judge'][0]['votes'], {'x': 'fail', 'y': 'pass', 'z': 'fail'})
+        rates = {(t['a'], t['b']): (t['agree'], t['n']) for t in table}
+        self.assertEqual(rates, {('x', 'y'): (2, 3), ('x', 'z'): (2, 3), ('y', 'z'): (1, 3)})
+        tie, _ = panel({'x': x, 'y': y})
+        self.assertEqual(tie[1]['verdict'], 'split')
+        other = self.rows(cells)
+        other[0]['answer'] = 'different'
+        with self.assertRaises(ValueError):
+            panel({'x': x, 'o': other})
+
+    def test_pair_and_panel_commands_on_rejudged_answers(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            main(['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '1',
+                  '--judge', 'none', '--out', str(root / 'answers')])
+            for name in ('fa', 'fb'):
+                main(['judge', str(root / 'answers'), '--judge', 'fake', '--judge-model', name,
+                      '--out', str(root / name)])
+            main(['panel', str(root / 'fa'), str(root / 'fb'), '--out', str(root / 'panel')])
+            info = json.loads((root / 'panel/panel.json').read_text())
+            self.assertEqual(info['judges'], ['fake:fa', 'fake:fb'])
+            self.assertTrue(all(t['rate'] == 1.0 for t in info['agreement']))
+            with self.assertRaises(SystemExit):  # 同一家评委传两份
+                main(['panel', str(root / 'fa'), str(root / 'fa'), '--out', str(root / 'p2')])
+            main(['pair', str(root / 'fa'), str(root / 'fa'), '--out', str(root / 'pair')])
+            result = json.loads((root / 'pair/pair.json').read_text())
+            self.assertEqual((result['diff'], result['a_only'], result['b_only']), (0.0, 0, 0))
+            self.assertTrue((root / 'pair/pair.md').read_text().startswith('# 同轮配对'))
+            with self.assertRaises(SystemExit):  # 评委不同不能直接配对
+                main(['pair', str(root / 'fa'), str(root / 'fb'), '--out', str(root / 'pair2')])
+
+
 if __name__ == '__main__':
     unittest.main()
