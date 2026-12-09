@@ -8,7 +8,18 @@ lets the mask ask what each reply really saw instead.
 While a RUN works, every reader that hands earlier traveler originals or earlier replies to a model notes the message ids
 here, keyed by the RUN (`note`). The readers are listed in `READERS`; `test_lio_context_given` fails when a new module
 reads `raw_input` or reply text without being listed. A reader that shows a placeholder instead of the text does not
-note that message (`suspended` lets the answer context read originals itself and note only those it shows as text).
+note that message (`suspended`: the read-only answer context reads originals without noting them and then notes only
+those it shows as text; the suspension holds for its own execution context only, a context variable, so a concurrent
+reader in another thread or task still notes).
+
+The notes live in this process: every reader that notes runs inside the worker's own call stack for the RUN (the
+national, planning and exploration hosts, including the pipeline fan-out, which uses no threads), in the same process
+as the worker that writes the record. A reader moved to another process or thread must call `fail(run_id)` instead,
+so the record is incomplete rather than silently short.
+
+Only originals and reply text are counted. Derived data a model also sees (the current Trip and its drafts, profile
+fact values, NEEDS) is not: a reply that saw only a Trip built from a stopped item's words is not withheld for it. The
+Trip is the traveler's own data, shown in the App; clearing what a stopped item put there is R-1a's (#2665).
 
 At completion the worker writes the effect `lio_context_given:{"memory":..,"originals":[..],"replies":[..],
 "complete":true}`: `sha256(message_id)` only, never text. `memory` says whether the RUN had a Memory run at all, so a
@@ -18,6 +29,7 @@ reply that had none counts as given no Memory. More than MAX_IDS ids, or a reade
 """
 from collections import OrderedDict
 from contextlib import contextmanager
+from contextvars import ContextVar
 from hashlib import sha256
 import json
 import re
@@ -59,8 +71,24 @@ NOT_MODEL = {
 }
 # What the guard looks for: reading stored originals or reply text.
 READ_PATTERN = r"raw_input|active_source_original|kind ?== ?'text_delta'|kind='text_delta'"
+# And reading a stored original through the message repository by any id but the current message's (review by R).
+STORE_PATTERN = r"\.messages\.query\((?!binding\.message_id\)|receipt\.message_id\))|\btx\.(find|history)\("
+STORE_READERS = {
+    'backend/message/cj_message/demo_dialogue.py': 'send idempotency of the message being sent',
+    'backend/message/cj_message/domain.py': 'MESSAGE routes: send, the App history pages',
+    'backend/message/cj_message/edit_reference.py': 'write checks of the current and replaced original',
+    'backend/message/cj_message/erasure_history.py': 'erasure',
+    'backend/message/cj_message/lio_timeline.py': "the App's own chat timeline",
+    'backend/message/cj_message/source.py': 'Memory extraction sources (they make items, not replies)',
+    'backend/message/cj_message/travel_reference.py': 'the M frame reader of one original; its callers note',
+    'backend/message/cj_message/trip_reference.py': 'selection check of the latest Trip reference; no text to a model',
+    'backend/trip/cj_trip/needs_discovery.py': 'NEEDS route: the original the request names',
+    'backend/trip/cj_trip/scoped_discovery.py': 'scoped discovery route: the original the request names',
+    'backend/trip/cj_trip/scoped_result_read.py': 'scoped result route: the original the request names',
+}
 
 _lock = threading.Lock()
+_suspended = ContextVar('lio_context_given_suspended', default=None)   # the run_id whose originals are not noted here
 _runs = OrderedDict()
 _begun = OrderedDict()   # RUNs begun whose notes were forgotten: take still knows to report them incomplete
 
@@ -73,7 +101,7 @@ def _run(run_id):
     """This RUN's notes, created on first use; the oldest are forgotten past MAX_RUNS (take then reports incomplete)."""
     run = _runs.get(run_id)
     if run is None:
-        run = _runs[run_id] = dict(originals=set(), replies=set(), suspended=0, failed=False, begun=False)
+        run = _runs[run_id] = dict(originals=set(), replies=set(), failed=False, begun=False)
         while len(_runs) > MAX_RUNS:
             old, notes = _runs.popitem(last=False)
             if notes['begun']:
@@ -99,7 +127,7 @@ def note(run_id, *, originals=(), replies=()):
         return
     with _lock:
         run = _run(run_id)
-        if not run['suspended']:
+        if _suspended.get() != run_id:
             run['originals'].update(originals)
         run['replies'].update(replies)
 
@@ -112,19 +140,13 @@ def fail(run_id):
 
 @contextmanager
 def suspended(run_id):
-    """Originals noted inside are not kept; the caller notes the ones it shows as text."""
-    if run_id is None:
-        yield
-        return
-    with _lock:
-        _run(run_id)['suspended'] += 1
+    """Originals noted inside, in this execution context and for this RUN, are not kept; the caller notes the ones it
+    shows as text."""
+    token = _suspended.set(run_id)
     try:
         yield
     finally:
-        with _lock:
-            run = _runs.get(run_id)
-            if run is not None:
-                run['suspended'] -= 1
+        _suspended.reset(token)
 
 
 def take(run_id, *, memory):

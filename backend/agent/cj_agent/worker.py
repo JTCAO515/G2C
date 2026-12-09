@@ -578,6 +578,10 @@ class RunWorker:
                 return outcome
             finally:
                 owned.run_timing.log(status)
+                # P-3 follow-up (#2643): this attempt's notes end with it (a completed answer already took them; an
+                # interrupted RUN is never resumed, it ends as unknown, and a waiting one reads again).
+                from cj_message.lio_context_given import forget
+                forget(binding.run_id)
 
     def _owned(self, receipt, binding):
         try:

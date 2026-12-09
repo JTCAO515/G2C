@@ -48,6 +48,21 @@ class Noting(unittest.TestCase):
         parsed = c.parse_context(c.take('r1', memory=False))
         self.assertEqual((parsed.originals, parsed.replies), ({c.message_digest('m3')}, {c.message_digest('m2')}))
 
+    def test_a_suspension_holds_for_its_own_execution_context_and_run_only(self):
+        import threading
+        c.begin('r1')
+        with c.suspended('r1'):
+            # Another thread reading for the same RUN meanwhile (say, the safety originals) still notes; so does
+            # another RUN in this context.
+            worker = threading.Thread(target=lambda: c.note('r1', originals=['m4']))
+            worker.start()
+            worker.join()
+            c.note('r2', originals=['m5'])
+        parsed = c.parse_context(c.take('r1', memory=False))
+        self.assertEqual(parsed.originals, {c.message_digest('m4')})
+        c.begin('r2')
+        self.assertEqual(c.parse_context(c.take('r2', memory=False)).originals, {c.message_digest('m5')})
+
     def test_too_many_or_a_failed_reader_gives_an_incomplete_record(self):
         c.begin('r1')
         c.note('r1', originals=['m%d' % i for i in range(c.MAX_IDS + 1)])
@@ -123,6 +138,16 @@ class Readers(unittest.TestCase):
                                                 '(lio_context_given) and list it in READERS, or list it in NOT_MODEL')
         self.assertEqual(listed - found, set(), 'listed but no longer reads')
         self.assertEqual(set(c.READERS) & set(c.NOT_MODEL), set())
+
+    def test_every_read_of_an_earlier_original_through_the_message_repository_is_listed(self):
+        pattern = re.compile(c.STORE_PATTERN)
+        found = {path.relative_to(ROOT).as_posix() for path in (ROOT / 'backend').rglob('*.py')
+                 if '/tests/' not in path.relative_to(ROOT).as_posix()
+                 and pattern.search(path.read_text(encoding='utf-8'))}
+        self.assertEqual(found, set(c.STORE_READERS), 'a new read of another message through the repository: if it '
+                                                       'reaches a model, note it (lio_context_given); then list it')
+        self.assertTrue(pattern.search('worker.messages.query(older_id)'))
+        self.assertIsNone(pattern.search('worker.messages.query(binding.message_id)'))
 
 
 if __name__ == '__main__':
