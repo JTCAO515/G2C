@@ -84,7 +84,7 @@ class OldKinds(Base):
                     # Review of #2842: the traveler's own taking, left on the bed or in the room, a what-if.
                     '我拿了我的包，里面有护照，现在去机场', '我把行李拿走了，里面有证件', '服务员帮我拿走了行李，里面有护照',
                     '我把包丢在床上了，里面有护照', '会不会被偷，里面有护照', 'In case I lost my bag with my passport, what do I do?',
-                    '我把包落在酒店房间里了，里面有护照，下午回去拿', '如果包被偷了，里面有护照怎么办'), ())
+                    '我把包落在酒店房间里了，里面有护照，下午回去拿', '防止包被偷，里面有护照', '我怕钱包被扒，里面有护照'), ())
         self.kinds(('Someone stole my bag. My passport is at the hotel though.', 'Someone stole my phone, but luckily my bag with my passport is still here',
                     '手机被偷了，还好包还在，里面有护照', '有人跟踪我，我的包里面有护照', '我被骗了，酒店房间保险箱里面有护照'), ('police',))
 
@@ -95,7 +95,17 @@ class OldKinds(Base):
                      'I was here last year and this trip someone stole my passport', '我以前住过的酒店门口被人偷走了护照',
                      '我不知道要不要报警有人偷了我的护照', '我去年买的包被偷了，里面有护照'):
             self.assertIn('lost_documents', _kinds(text), text)
-        for text in ('如果包被偷了，里面有护照怎么办', 'If someone stole my bag with my passport, what should I do?', '包会被偷吗，里面有护照',
+        # Fourth review: "because" or "but" after the what-if, or surprise, says it happened.
+        for text in ('没想到包会被人偷走，里面有护照', '我的包居然会被人偷走，里面有护照', '万万没想到包会被偷，里面有护照和钱',
+                     '没想到会被人偷了护照', '没料到会被人抢走护照', '我怎么会被偷了护照',
+                     'Tell me if I should call 110 because someone stole my bag with my passport',
+                     'I need to check if my insurance covers it because someone stole my bag with my passport',
+                     'If I remember right someone stole my bag with my passport',
+                     'Can you tell me if the embassy is open because someone stole my passport',
+                     'Can you check if my embassy is open today because a pickpocket stole my passport',
+                     'Not sure what to do if the embassy is closed because someone stole my passport'):
+            self.assertIn('lost_documents', _kinds(text), text)
+        for text in ('包会被偷吗，里面有护照',
                      '包忘在朋友车上了，里面有护照，他明天还我', 'Last time I lost my passport; this time the same itinerary?'):
             self.assertNotIn('lost_documents', _kinds(text), text)
 

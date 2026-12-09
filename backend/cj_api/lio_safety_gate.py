@@ -109,19 +109,38 @@ _PASSPORT_IN_IT = _r(r'护照' + _STOP + r'{0,4}(?:也|都)?在(?:里面|包里|
                      r'\bpassports? (?:was|were|is|are) (?:in|inside) (?:it|there|the (?:bag|wallet|purse)|my (?:bag|wallet|purse))\b',
                      r'\b(?:with|and) (?:my|our) passports? (?:in|inside) (?:it|there)\b')
 # The passport (or the papers) said to be inside the very thing just taken or lost ("包被偷了，里面有护照", "Someone stole
-# my backpack with my passport"; #2834 review), with no what-if before it in its clause ("会不会被偷，里面有
-# 护照", "In case I lost my bag with my passport"). Said anywhere else in the message it is no loss ("手机被偷了，还好包还
-# 在，里面有护照"). Taking that may be the traveler's own or a helper's ("拿走", "拎走", "took", "grabbed") counts only with
+# my backpack with my passport"; #2834 review), with no what-if before it in its clause (_WHAT_IF). Said anywhere else
+# in the message it is no loss ("手机被偷了，还好包还在，里面有护照"). Taking that may be the traveler's own or a helper's ("拿走", "拎走", "took", "grabbed") counts only with
 # a theft found; left behind counts only in a vehicle or a public place, not "丢在床上" or "落在酒店房间" (review of #2842).
 _BAG_ZH = r'(?:我|我们|他|她|他们)?的?[^。？！?!.，,]{0,4}?(?:包|钱包|背包|手提包|行李|箱子)'
 _LEFT_IN_ZH = (r'(?:出租车|的士|计程车|滴滴|网约车|专车|公交车|地铁|公交|巴士|大巴|火车|高铁|动车|飞机|机场|车站|(?<!酒)店|餐厅|饭馆|商场|超市|景区|公园|'
                r'路边|路上|街上|厕所|洗手间)')
 _INSIDE_ZH = (r'了?[，,。.！!…\s]{0,3}(?:里面|里头|里边)[^。？！?!.，,]{0,8}?(?:有|装着|装了|放着|放了)[^。？！?!.，,]{0,8}(?:护照|证件)')
-# A what-if before it in its clause: "会不会被偷，里面有护照", "In case I lost my bag with my passport", "if someone stole my
-# bag"; not "not sure if it matters but someone stole..." and not a past word, which only dates something else ("我去年买
-# 的包被偷了") (third review of #2842).
-_WHAT_IF = _r(r'如果|万一|要是|假如|假设|会不会|会被', r'\bin case\b', r'\bwhat if\b',
-              r"(?<!not sure )(?<!sure )(?<!know )(?<!wonder )(?<!wondering )\bif (?:someone|somebody|a |my |our |i |we |they |he |she |the )")
+# A what-if or a fear before it in its clause, with no "because" or "but" between: "会不会被偷，里面有护照", "防止包被偷，
+# 里面有护照", "In case I lost my bag with my passport"; not "Can you tell me if the embassy is open because someone stole
+# my bag with my passport", "If I remember right...", "没想到包会被人偷走，里面有护照" (reviews of #2842). No past words:
+# they date something else ("我去年买的包被偷了").
+_WHAT_IF = _r(r'如果|万一|要是|假如|假设|会不会|会被|怕|担心|防|避免|小心|容易',
+              r'\bin case\b', r'\bwhat if\b', r'\b(?:afraid|worried|scared)\b',
+              r"(?<!not sure )(?<!sure )(?<!know )(?<!wonder )(?<!wondering )\bif (?!i remember|i recall|i.m not mistaken)"
+              r"(?:someone|somebody|a |my |our |i |we |they |he |she |the )")
+# Surprise says it happened ("没想到包会被人偷走", "我怎么会被偷了护照"); a "because" or "but" after the what-if starts what
+# happened ("Tell me if I should call 110 because someone stole my bag with my passport").
+_SURPRISE = _r(r'没想到|没料到|想不到|居然|竟然|怎么会|万万')
+_BUT = _r(r'因为|由于|但是|可是|不过|结果', r'\b(?:because|cause|since|but|however)\b')
+
+
+def _not_what_if(pattern, text):
+    """Some match of pattern with no what-if before it in its clause, or with surprise in that span, or with "because" or
+    "but" after the what-if."""
+    for match in pattern.finditer(text):
+        window = text[_clause_start(text, match.start()):_shortest_end(pattern, text, match)]
+        what_if = _WHAT_IF.search(window)
+        if what_if is None or _SURPRISE.search(window) or _BUT.search(window, what_if.end()):
+            return True
+    return False
+
+
 _CONTAINER_EN = r'\b(?:wallets?|bags?|handbags?|purses?|backpacks?|suitcases?|luggage|pouch(?:es)?)\b'
 _WITH_PASSPORT_EN = (r' (?:with|containing|that had|which had|that has|which has) (?:all )?(?:my|our|his|her|their|the) '
                      r'(?:\w+ ){0,2}passports?\b')
@@ -340,7 +359,7 @@ def recognise(text):
             and not any(_THIS_TIME.search(clause) and (_LOSS.search(clause) or _SAME_AGAIN.search(clause))
                         for clause in _CLAUSE_END.split(plain))):
         keys.discard('lost_documents')
-    if (_PASSPORT_IN_IT.search(plain) and _TAKEN.search(plain) or _real(_PASSPORT_TAKEN, plain, _WHAT_IF) or _OTHER_PASSPORT.search(plain)
+    if (_PASSPORT_IN_IT.search(plain) and _TAKEN.search(plain) or _PASSPORT_TAKEN.search(plain) or _OTHER_PASSPORT.search(plain)
             or _PASSPORT_MIXED.search(plain)):
         keys.add('lost_documents')
     chest = any(not _PREVENTION.search(plain[_clause_start(plain, match.start()):match.end()])
@@ -349,7 +368,7 @@ def recognise(text):
         keys.add('emergency')
     if _real(_POLICE, plain, _PREVENTION):
         keys.add('police')
-    if _real(_PASSPORT_WITH, plain, _WHAT_IF) or 'police' in keys and _real(_PASSPORT_WITH_TOOK, plain, _WHAT_IF):
+    if _not_what_if(_PASSPORT_WITH, plain) or 'police' in keys and _not_what_if(_PASSPORT_WITH_TOOK, plain):
         keys.add('lost_documents')
     # An entry question is not an overstay unless the traveler is here: said so (first), not on the way (second), or a
     # stay about to end and a question about later (last).
