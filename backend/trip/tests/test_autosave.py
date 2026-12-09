@@ -41,9 +41,21 @@ def test_user_write_marks_new_or_changed_items_user_and_keeps_unchanged_origins(
     previous = [item('a'), item('b'), item('c')]
     origins = {'a': LIO, 'b': LIO, 'c': USER}
     new = [item('b'), item('a', 'renamed'), item('c'), item('e')]
-    assert item_origins(USER, previous, origins, new) == dict(b=LIO, a=USER, c=USER, e=USER)
-    # A move only (same bytes) keeps the origin; the comparison is by packed item bytes.
-    assert item_origins(USER, previous, origins, [item('c'), item('b'), item('a')]) == dict(c=USER, b=LIO, a=LIO)
+    assert item_origins(USER, previous, origins, new) == dict(b=USER, a=USER, c=USER, e=USER)
+    # Even the middle point with the same absolute index changes order relative to its peers.
+    assert item_origins(USER, previous, origins, [item('c'), item('b'), item('a')]) == dict(c=USER, b=USER, a=USER)
+
+
+def test_drag_then_autosave_preserves_order_without_claiming_unmoved_items():
+    previous = [item(k) for k in ('a', 'b', 'c', 'd')]
+    origins = dict.fromkeys('abcd', LIO)
+    reordered = [item(k) for k in ('b', 'a', 'c', 'd')]
+    moved = item_origins(USER, previous, origins, reordered)
+    assert moved == dict(a=USER, b=USER, c=LIO, d=LIO)
+    refused('user_order_changed', reordered, moved, [], previous)
+    check_lio_write(reordered, moved, [], [item(k) for k in ('b', 'a', 'd', 'c')])
+    # Adding or removing items shifts array indices without reordering any surviving pair.
+    assert item_origins(USER, previous, origins, [item(k) for k in ('x', 'b', 'c')]) == dict(x=USER, b=LIO, c=LIO)
 
 
 def test_undo_restores_previous_origins_but_never_turns_user_back_to_lio():
