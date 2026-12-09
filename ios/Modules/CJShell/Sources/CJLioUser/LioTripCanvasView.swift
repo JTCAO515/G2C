@@ -56,7 +56,8 @@ struct LioTripCanvasScreen: View {
             if let model {
                 LioTripCanvasView(language: language, model: model, openChat: openChat, map: map,
                                   memoryLabel: .make(for: plan, labelEnabled: memoryLabelEnabled, canvasEnabled: canvasEnabled),
-                                  templateCity: plan?.templateCityID, changes: model.isJourney ? changes : nil)
+                                  templateCity: plan?.templateCityID,
+                                  changes: LioTripChangeBoard.shown(changes, onJourneyCanvas: model.isJourney))
             } else {
                 LioPageCanvas()
             }
@@ -68,6 +69,7 @@ struct LioTripCanvasScreen: View {
                 changes = board
             }
         }
+        .onChange(of: language) { changes?.use(language) }
         // U-4 (#2839): proposals arriving or leaving with the journey's reads.
         .onChange(of: journey?.snapshot?.proposals.map(\.proposalRef) ?? []) {
             changes?.receive(journey?.snapshot?.proposals ?? [])

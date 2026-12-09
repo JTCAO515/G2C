@@ -9,7 +9,7 @@ import Observation
 final class LioTripChangeBoard {
     private(set) var flows: [LioTripChangeFlow] = []
     @ObservationIgnored private let journey: any LioTripChangeJourney
-    @ObservationIgnored private let language: LioLanguage
+    @ObservationIgnored private var language: LioLanguage
 
     init(journey: any LioTripChangeJourney, language: LioLanguage) {
         self.journey = journey
@@ -21,12 +21,24 @@ final class LioTripChangeBoard {
         journey.map { LioTripChangeBoard(journey: $0, language: language) }
     }
 
+    /// The cards on the trip page: only on the journey's canvas. A canvas of the phone's own (a plan that is not the
+    /// journey's Trip) never shows them: its stops are not the Trip's items.
+    static func shown(_ board: LioTripChangeBoard?, onJourneyCanvas: Bool) -> LioTripChangeBoard? {
+        onJourneyCanvas ? board : nil
+    }
+
+    /// The language the cards speak; the page's language changing moves every card's words, refusals included.
+    func use(_ language: LioLanguage) {
+        self.language = language
+        for flow in flows { flow.language = language }
+    }
+
     /// Takes the journey's pending proposals (`snapshot.proposals`, in their order). A card already on screen keeps
     /// its state; a card the traveler acted on stays (its result shown) after the proposal leaves the list; a card
-    /// nobody touched leaves with its proposal (expired, or decided elsewhere).
+    /// nobody sent leaves with its proposal (expired, or decided elsewhere), changes only marked on it included.
     func receive(_ proposals: [JourneyV1.Proposal]) {
         let pending = Set(proposals.map(\.proposalRef))
-        var kept = flows.filter { pending.contains($0.proposalRef) || $0.wasActedOn }
+        var kept = flows.filter { pending.contains($0.proposalRef) || $0.wasSent }
         let known = Set(kept.map(\.proposalRef))
         for proposal in proposals where !known.contains(proposal.proposalRef) {
             kept.append(LioTripChangeFlow(proposal: proposal, journey: journey, language: language))
@@ -34,17 +46,25 @@ final class LioTripChangeBoard {
         flows = kept
     }
 
-    /// The stops to mark on the day list: those of every card still to decide or just accepted.
+    /// The stops to mark on the day list: those of every card still to decide. Once a card is sent its changes are
+    /// no longer suggestions (accepted ones are the trip now), so it marks nothing.
     var touchedStops: Set<String> {
         flows.reduce(into: Set<String>()) { result, flow in
-            if flow.status != .undone, flow.status != .declined { result.formUnion(flow.touchedStops) }
+            if flow.isChoosing || { if case .review = flow.status { true } else { false } }() {
+                result.formUnion(flow.touchedStops)
+            }
         }
     }
 }
 
 extension LioTripChangeFlow {
-    /// The traveler chose or sent something on this card.
-    var wasActedOn: Bool { status != nil || decisions.values.contains { $0 != .open } }
+    /// Something was sent from this card (whatever came of it): its result stays on the page.
+    var wasSent: Bool {
+        switch status {
+        case nil, .review?: decisions.values.contains { $0 == .accepted || $0 == .notTaken }
+        default: true
+        }
+    }
 }
 
 #if os(iOS)
