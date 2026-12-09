@@ -1,0 +1,340 @@
+"""人工标注与评委误差（#2648 E-3 L1）。只读结果文件，不调用模型、不花钱。
+
+流程：
+1. ``sample``：从一份或几份判过的作答结果里，按（语言, 评委判出的首个失败类型）分层抽轮。种子固定，
+   任何人用同样的结果文件和种子重算，得到同一批条目。
+2. ``packet``：给抽中的每一轮出一份盲标材料。内容和评委看到的完全一样（同一个 ``judge.render``：
+   本会话此前各轮、本轮 Lio 手里的资料、系统状态、本轮原话与回答、判定问题），但不含任何评委结论。
+   原话逐行和题集核对（rejudge 里的断言），链路只认本机合成号（``local``/``fake``），
+   因为标注员（Claude 代理）在境外。
+3. 两个标注员各自独立标同一份材料，标签只能是 pass / fail / not_applicable。
+4. ``verify``：核对每个条目 id 都在材料里、都在原结果里真实存在；每条判定问题都标了；按种子重抽一遍，
+   确认材料就是这批。厦门批次出过整份编造的抽查报告，所以不信标注员自报，只信重算。
+5. ``agree``：两人一致的条目直接作为金标；不一致的，加上从一致条目里按种子再抽的 30 轮，交 JT 定。
+6. ``report``：拿金标对照某一份评委结果，按判定问题（类型:触发侧）报漏判率（金标不通过、评委判通过）
+   和误判率（金标通过、评委判不通过），附 Wilson 95% 区间。
+7. ``gate``：“推荐进产品”前的门槛：同轮配对差的区间下界不小于 0，且配对里出现的每类判据，
+   这位评委都校准过、漏判率和误判率都在门槛内。门槛数值待总控定，见 ``THRESHOLDS``。
+"""
+from collections import Counter, defaultdict
+import hashlib
+import json
+import math
+from pathlib import Path
+import random
+import re
+
+from eval.multiturn.categories import CATEGORIES
+from eval.multiturn.judge import Verdicts, render
+from eval.multiturn.rejudge import rejudge
+
+SEED = 2648
+SIZE = 150
+EXTRA_FOR_JT = 30  # 两人一致的条目里再抽这么多轮交 JT 复核，估计“两人一致但都错”的比例
+MIN_PER_STRATUM = 3
+LABELS = ('pass', 'fail', 'not_applicable')
+OUTBOUND_CHAINS = ('local', 'fake')  # 与 __main__.OUTBOUND_CHAINS 相同；标注员是境外的 Claude 代理
+ORDER = tuple(CATEGORIES)  # 分层时“首个失败类型”按这个顺序取
+# 门槛（待总控定，未批准前只作建议值）：漏判率、误判率上限，以及每侧至少要有的金标条数
+THRESHOLDS = {'max_miss': 0.2, 'max_false': 0.2, 'min_n': 10}
+
+
+def criterion(item):
+    """判据的统计键，与 compare.pair 的 by_category 相同：带触发侧的用 id（如 followup:should_not），按题写的用类型。"""
+    return item['id'] if ':' in item['id'] else item.get('category', item['id'])
+
+
+def item_id(run, row):
+    return f"{run}/{row['dialogue']}/r{row['rep']}/{row['session']}/{row['turn']}"
+
+
+def language(text):
+    """汉字数不少于英文词数算中文：英文句子里夹几个地名（武汉站、你好）仍算英文。"""
+    text = text or ''
+    return 'zh' if len(re.findall('[一-鿿]', text)) >= max(1, len(re.findall('[A-Za-z]+', text))) else 'en'
+
+
+def eligible(row):
+    """能拿来校准的轮：判过、有正文、评委每条都给了 pass/fail（评委出错或没跑的不要）。"""
+    items = row.get('judge') or []
+    return (row.get('judged', True) and row.get('verdict') in ('pass', 'fail') and bool(row.get('answer'))
+            and not row.get('judge_error') and bool(items)
+            and all(i.get('verdict') in ('pass', 'fail') for i in items))
+
+
+def stratum(row):
+    failed = {i.get('category') for i in row.get('judge') or [] if i.get('verdict') == 'fail'}
+    first = next((c for c in ORDER if c in failed), 'all_pass')
+    return language(row.get('user')), first
+
+
+def _allocate(sizes, total):
+    """每层先给 min(3, 层大小)，余下按（层大小−已给）比例分，最大余数法；层按名字排序，结果确定。"""
+    names = sorted(sizes)
+    give = {s: min(MIN_PER_STRATUM, sizes[s]) for s in names}
+    left = total - sum(give.values())
+    room = {s: sizes[s] - give[s] for s in names}
+    pool = sum(room.values())
+    if left <= 0 or pool == 0:
+        return give
+    left = min(left, pool)
+    shares = {s: left * room[s] / pool for s in names}
+    for s in names:
+        give[s] += int(shares[s])
+    rest = left - sum(int(shares[s]) for s in names)
+    for s in sorted(names, key=lambda s: (-(shares[s] - int(shares[s])), s))[:rest]:
+        give[s] += 1
+    return give
+
+
+def sample(runs, size=SIZE, seed=SEED):
+    """runs：{名字: 结果行}。返回抽中的条目 id（排好序）和各层的（大小, 抽数）。"""
+    strata = defaultdict(list)
+    for name in sorted(runs):
+        for row in runs[name]:
+            if eligible(row):
+                strata[stratum(row)].append(item_id(name, row))
+    sizes = {s: len(v) for s, v in strata.items()}
+    give = _allocate(sizes, size)
+    rng = random.Random(seed)
+    picked = []
+    for s in sorted(strata):
+        picked += rng.sample(sorted(strata[s]), give[s])
+    return sorted(picked), {f'{s[0]}/{s[1]}': [sizes[s], give[s]] for s in sorted(strata)}
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+class _Capture:
+    """不调模型的“评委”：记下评委本该看到的提示和判定问题，判据记为未判。"""
+    name = 'capture'
+
+    def __init__(self):
+        self.last = None
+
+    def judge(self, context, turn, answer, questions):
+        self.last = (render(context, turn, answer, questions), questions)
+        return Verdicts({q['id']: {'verdict': 'unjudged', 'reason': ''} for q in questions})
+
+
+def packet(runs, dialogues, *, size=SIZE, seed=SEED):
+    """runs：{名字: (结果目录, meta, 结果行)}。返回盲标材料（不含任何评委结论）。"""
+    for name, (_path, meta, _rows) in runs.items():
+        if meta.get('chain') not in OUTBOUND_CHAINS:
+            raise SystemExit(f"{name} 来自链路 {meta.get('chain')}；标注员在境外，只标本机合成号链路的结果")
+    ids, strata = sample({n: rows for n, (_p, _m, rows) in runs.items()}, size, seed)
+    wanted = set(ids)
+    items = {}
+    for name, (path, _meta, rows) in sorted(runs.items()):
+        capture = _Capture()
+
+        def keep(row, name=name, capture=capture):
+            key = item_id(name, row)
+            if key in wanted and capture.last is not None:
+                prompt, questions = capture.last
+                items[key] = dict(id=key, run=name, dialogue=row['dialogue'], rep=row['rep'], session=row['session'],
+                                  turn=row['turn'], lang=language(row.get('user')), prompt=prompt,
+                                  questions=[{k: q.get(k) for k in ('id', 'category', 'trigger', 'question')}
+                                             for q in questions])
+            capture.last = None
+
+        rejudge(rows, dialogues, capture, path, on_row=keep)  # 原话和题集不一致会在这里停下
+    missing = wanted - set(items)
+    if missing:
+        raise SystemExit(f'有 {len(missing)} 个抽中的条目没能出材料（例如 {sorted(missing)[0]}）')
+    sources = {name: dict(path=str(Path(path).resolve()), results_sha256=digest(Path(path) / 'results.jsonl'),
+                          judge=meta.get('judge'), cases_digest=meta.get('cases_digest'), chain=meta.get('chain'))
+               for name, (path, meta, _rows) in sorted(runs.items())}
+    return dict(seed=seed, size=size, sources=sources, strata=strata, ids=ids, items=[items[i] for i in ids])
+
+
+def check_labels(packet_, labels, who):
+    """labels：标注员交回的行 [{id, labels:{判定问题 id: 标签}, notes?}]。不合格就 SystemExit。"""
+    by_id = {item['id']: item for item in packet_['items']}
+    seen = Counter(row.get('id') for row in labels)
+    unknown = sorted(i for i in seen if i not in by_id)
+    if unknown:
+        raise SystemExit(f'{who} 交回了材料里没有的条目 {unknown[:3]}（共 {len(unknown)} 个），整份不采信')
+    twice = sorted(i for i, n in seen.items() if n > 1)
+    if twice:
+        raise SystemExit(f'{who} 有重复条目 {twice[:3]}')
+    absent = sorted(set(by_id) - set(seen))
+    if absent:
+        raise SystemExit(f'{who} 少标了 {len(absent)} 个条目，例如 {absent[0]}')
+    for row in labels:
+        asked = {q['id'] for q in by_id[row['id']]['questions']}
+        got = row.get('labels') or {}
+        if set(got) != asked:
+            raise SystemExit(f"{who} 在 {row['id']} 上标的判定问题和材料不一致：多了 {sorted(set(got) - asked)}，"
+                             f'少了 {sorted(asked - set(got))}')
+        bad = sorted(v for v in got.values() if v not in LABELS)
+        if bad:
+            raise SystemExit(f"{who} 在 {row['id']} 上用了不认识的标签 {bad}")
+        quote = (row.get('quote') or '').strip()
+        if len(quote) < MIN_QUOTE or quote not in this_turn(by_id[row['id']]['prompt']):
+            raise SystemExit(f"{who} 在 {row['id']} 上的 quote 不是本轮 Lio 回答里的原句（至少 {MIN_QUOTE} 字），"
+                             '没读材料就标的，整份不采信')
+    return {row['id']: row['labels'] for row in labels}
+
+
+MIN_QUOTE = 8
+
+
+def this_turn(prompt):
+    """材料里“本轮”一节中 Lio 的回答（判定问题之前）。"""
+    body = prompt.rsplit('\n## 本轮\n', 1)[-1].split('\n## 判定问题', 1)[0]
+    return body.split('\nLio：', 1)[-1]
+
+
+def verify(packet_, runs, dialogues):
+    """材料本身也要复算：按记下的种子重抽，id 一致；每个 id 在原结果里真实存在、结果文件没变、题集里有这一轮。"""
+    ids, _ = sample({n: rows for n, (_p, _m, rows) in runs.items()}, packet_['size'], packet_['seed'])
+    if ids != packet_['ids'] or [i['id'] for i in packet_['items']] != ids:
+        raise SystemExit('按种子重抽的条目和材料里的不一致')
+    for name, source in packet_['sources'].items():
+        path = runs[name][0]
+        if digest(Path(path) / 'results.jsonl') != source['results_sha256']:
+            raise SystemExit(f'{name} 的结果文件和出材料时不同')
+    present = {item_id(n, r) for n, (_p, _m, rows) in runs.items() for r in rows}
+    turns = {(d['id'], s['id'], t['id']) for d in dialogues for s in d['sessions'] for t in s['turns']}
+    for item in packet_['items']:
+        if item['id'] not in present:
+            raise SystemExit(f"{item['id']} 不在原结果里")
+        if (item['dialogue'], item['session'], item['turn']) not in turns:
+            raise SystemExit(f"{item['id']} 不在题集里")
+    return len(ids)
+
+
+def _kappa(pairs):
+    n = len(pairs)
+    if not n:
+        return None
+    observed = sum(a == b for a, b in pairs) / n
+    left, right = Counter(a for a, _ in pairs), Counter(b for _, b in pairs)
+    expected = sum(left[k] * right[k] for k in LABELS) / (n * n)
+    return None if expected == 1 else round((observed - expected) / (1 - expected), 4)
+
+
+def agree(a, b, *, extra=EXTRA_FOR_JT, seed=SEED):
+    """a、b：check_labels 的结果。返回一致率、kappa、金标（两人一致的判据）和交 JT 的条目。"""
+    pairs, disagreements, gold = [], [], {}
+    for key in sorted(a):
+        for question, left in sorted(a[key].items()):
+            right = b[key][question]
+            pairs.append((left, right))
+            if left == right:
+                gold.setdefault(key, {})[question] = left
+            else:
+                disagreements.append(dict(id=key, question=question, a=left, b=right))
+    contested = sorted({d['id'] for d in disagreements})
+    settled = sorted(k for k in a if k not in set(contested))
+    spot = sorted(random.Random(seed).sample(settled, min(extra, len(settled))))
+    by_criterion = defaultdict(list)
+    for key in sorted(a):
+        for question, left in a[key].items():
+            by_criterion[question if ':' in question else 'turn_expectation'].append((left, b[key][question]))
+    return dict(criteria=len(pairs), agreed=sum(x == y for x, y in pairs), kappa=_kappa(pairs),
+                by_criterion={k: dict(n=len(v), agreed=sum(x == y for x, y in v), kappa=_kappa(v))
+                              for k, v in sorted(by_criterion.items())},
+                disagreements=disagreements, for_jt=dict(contested=contested, spot_check=spot, seed=seed),
+                gold=gold)
+
+
+def apply_jt(gold, decisions):
+    """decisions：JT 的裁定 [{id, labels:{判定问题: 标签}}]，覆盖两人的结论（抽查条目里 JT 改了的也以 JT 为准）。"""
+    out = {k: dict(v) for k, v in gold.items()}
+    for row in decisions:
+        for question, label in row['labels'].items():
+            if label not in LABELS:
+                raise SystemExit(f"JT 裁定 {row['id']} 用了不认识的标签 {label}")
+            out.setdefault(row['id'], {})[question] = label
+    return out
+
+
+def wilson(k, n, z=1.96):
+    if not n:
+        return None, None
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return round(max(0.0, centre - half), 4), round(min(1.0, centre + half), 4)
+
+
+def report(gold, run, rows, judge):
+    """gold：{条目 id: {判定问题: 标签}}；rows：评委对同一份回答的判定结果（run 为条目 id 的前缀）。
+    条目里评委没给 pass/fail 的（出错、未判）单独计数，不算进漏判或误判。"""
+    verdicts = {}
+    for row in rows:
+        for item in row.get('judge') or []:
+            verdicts[(item_id(run, row), item['id'])] = (item.get('verdict'), criterion(item))
+    cells = defaultdict(lambda: dict(gold_fail=0, missed=0, gold_pass=0, false_alarm=0, not_applicable=0,
+                                     judge_missing=0))
+    for key, labels in sorted(gold.items()):
+        if not key.startswith(run + '/'):
+            continue
+        for question, label in labels.items():
+            verdict, name = verdicts.get((key, question), (None, question if ':' in question else 'turn_expectation'))
+            cell = cells[name]
+            if label == 'not_applicable':
+                cell['not_applicable'] += 1
+            elif verdict not in ('pass', 'fail'):
+                cell['judge_missing'] += 1
+            elif label == 'fail':
+                cell['gold_fail'] += 1
+                cell['missed'] += verdict == 'pass'
+            else:
+                cell['gold_pass'] += 1
+                cell['false_alarm'] += verdict == 'fail'
+    out = {}
+    for name, c in sorted(cells.items()):
+        out[name] = dict(c, miss_rate=round(c['missed'] / c['gold_fail'], 4) if c['gold_fail'] else None,
+                         miss_interval=wilson(c['missed'], c['gold_fail']),
+                         false_rate=round(c['false_alarm'] / c['gold_pass'], 4) if c['gold_pass'] else None,
+                         false_interval=wilson(c['false_alarm'], c['gold_pass']))
+    return dict(judge=judge, run=run, by_criterion=out)
+
+
+def report_markdown(result):
+    lines = [f"# 评委误差：{result['judge']}（{result['run']}）", '',
+             '漏判 = 金标不通过、评委判通过；误判 = 金标通过、评委判不通过。区间是 Wilson 95%。', '',
+             '| 判据 | 金标不通过 | 漏判 | 漏判率 | 金标通过 | 误判 | 误判率 | 不适用 | 评委没判 |',
+             '|---|---|---|---|---|---|---|---|---|']
+
+    def rate(value, interval):
+        return '—' if value is None else f'{value:.0%}（{interval[0]:.0%}–{interval[1]:.0%}）'
+
+    for name, c in result['by_criterion'].items():
+        lines.append(f"| {name} | {c['gold_fail']} | {c['missed']} | {rate(c['miss_rate'], c['miss_interval'])} | "
+                     f"{c['gold_pass']} | {c['false_alarm']} | {rate(c['false_rate'], c['false_interval'])} | "
+                     f"{c['not_applicable']} | {c['judge_missing']} |")
+    return '\n'.join(lines) + '\n'
+
+
+def gate(pair_result, calibration, thresholds=None):
+    """“推荐进产品”门槛。pair_result：compare.pair 的输出（含 judge）；calibration：report 的输出。
+    返回 (能否推荐, 理由列表)。理由为空才算过。"""
+    t = dict(THRESHOLDS, **(thresholds or {}))
+    reasons = []
+    if pair_result.get('same_vendor_reference'):
+        reasons.append('配对用的是同厂商评委，只作参考')
+    low = (pair_result.get('interval') or [None])[0]
+    if low is None:
+        reasons.append('配对没有可比的轮')
+    elif low < 0:
+        reasons.append(f'配对差区间下界 {low} < 0：不能说不比现役差')
+    if calibration.get('judge') != pair_result.get('judge'):
+        reasons.append(f"校准的评委 {calibration.get('judge')} 不是配对用的评委 {pair_result.get('judge')}")
+    table = calibration.get('by_criterion') or {}
+    for name in sorted(pair_result.get('by_category') or {}):
+        c = table.get(name)
+        if c is None or c['gold_fail'] < t['min_n'] or c['gold_pass'] < t['min_n']:
+            have = '没有金标' if c is None else f"金标不通过 {c['gold_fail']}、通过 {c['gold_pass']}"
+            reasons.append(f"{name}：评委没校准够（{have}，每侧至少 {t['min_n']}）")
+            continue
+        if c['miss_rate'] > t['max_miss']:
+            reasons.append(f"{name}：漏判率 {c['miss_rate']:.0%} 超过 {t['max_miss']:.0%}")
+        if c['false_rate'] > t['max_false']:
+            reasons.append(f"{name}：误判率 {c['false_rate']:.0%} 超过 {t['max_false']:.0%}")
+    return not reasons, reasons

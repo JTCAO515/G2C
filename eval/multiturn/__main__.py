@@ -318,7 +318,7 @@ def command_merge(args):
                                    for p in row.get('model_inputs', [])]
             rows.append(row)
     keys = ('chain', 'profile', 'mode', 'judge', 'reps', 'cases_digest', 'source_commit', 'splits', 'sources',
-            'ids', 'max_cny', 'live_approval', 'judge_skipped', 'same_vendor_reference')
+            'ids', 'max_cny', 'live_approval', 'judge_skipped', 'same_vendor_reference', 'judge_wire_model')
     for key in keys:
         if len({json.dumps(m.get(key)) for m in metas}) != 1:
             raise SystemExit(f'分片的 {key} 不一致，不能合并')
@@ -469,6 +469,70 @@ def command_panel(args):
                           verdicts=dict(Counter(r.get('verdict') for r in merged))), ensure_ascii=False))
 
 
+def _labelled_runs(specs):
+    """--run 名字=目录：读判过的结果；题集必须和现在的一样（判定问题要对得上）。"""
+    runs = {}
+    for spec in specs:
+        name, _, path = spec.partition('=')
+        if not name or not path or '/' in name or name in runs:
+            raise SystemExit(f'--run 要写成 名字=目录，名字不重复、不含 /：{spec}')
+        meta, rows = _judged_dir(path)
+        if meta.get('cases_digest') != case_lib.digest():
+            raise SystemExit(f'{path} 的题集和现在的不同，判定问题对不上')
+        runs[name] = (Path(path), meta, rows)
+    return runs
+
+
+def _write_new(path, text):
+    path = Path(path)
+    if path.exists():
+        raise FileExistsError(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+
+
+def command_labels(args):
+    """人工标注与评委误差（不花钱）：出盲标材料、核对标注、两人比对、误差报告、推荐门槛。"""
+    from eval.multiturn import labels as lab
+    if args.action == 'packet':
+        dialogues = case_lib.load(None)
+        made = lab.packet(_labelled_runs(args.run), dialogues, size=args.size, seed=args.seed)
+        _write_new(args.out, json.dumps(made, ensure_ascii=False, indent=1))
+        print(json.dumps(dict(items=len(made['ids']), strata=made['strata']), ensure_ascii=False))
+    elif args.action == 'verify':
+        made = json.loads(Path(args.packet).read_text())
+        count = lab.verify(made, _labelled_runs(args.run), case_lib.load(None))
+        for path in args.labels:
+            lab.check_labels(made, _read_rows(Path(path)), path)
+        print(json.dumps(dict(items=count, labels_checked=len(args.labels)), ensure_ascii=False))
+    elif args.action == 'agree':
+        made = json.loads(Path(args.packet).read_text())
+        a = lab.check_labels(made, _read_rows(Path(args.a)), args.a)
+        b = lab.check_labels(made, _read_rows(Path(args.b)), args.b)
+        result = lab.agree(a, b, seed=made['seed'])
+        result.update(a=args.a, b=args.b, packet=str(Path(args.packet).resolve()))
+        _write_new(args.out, json.dumps(result, ensure_ascii=False, indent=1))
+        print(json.dumps({k: result[k] for k in ('criteria', 'agreed', 'kappa')} |
+                         {'for_jt': len(result['for_jt']['contested']) + len(result['for_jt']['spot_check'])},
+                         ensure_ascii=False))
+    elif args.action == 'report':
+        agreed = json.loads(Path(args.agreement).read_text())
+        gold = lab.apply_jt(agreed['gold'], _read_rows(Path(args.jt)) if args.jt else [])
+        if len(args.run) != 1:
+            raise SystemExit('report 只对照一份评委结果：--run 写一个')
+        (name, (_path, meta, rows)), = _labelled_runs(args.run).items()
+        result = lab.report(gold, name, rows, meta.get('judge'))
+        result['jt_reviewed'] = bool(args.jt)
+        _write_new(Path(args.out) / 'calibration.json', json.dumps(result, ensure_ascii=False, indent=1))
+        _write_new(Path(args.out) / 'calibration.md', lab.report_markdown(result))
+        print(json.dumps(dict(judge=result['judge'], criteria=len(result['by_criterion'])), ensure_ascii=False))
+    elif args.action == 'gate':
+        ok, reasons = lab.gate(json.loads(Path(args.pair).read_text()), json.loads(Path(args.calibration).read_text()))
+        print(json.dumps(dict(recommend=ok, reasons=reasons), ensure_ascii=False))
+        if not ok:
+            raise SystemExit(1)
+
+
 def command_inventory(args):
     dialogues = case_lib.load(args.files)
     print(json.dumps(case_lib.inventory(dialogues), ensure_ascii=False, indent=1))
@@ -521,6 +585,21 @@ def main(argv=None):
     pa.add_argument('judged', nargs='+')
     pa.add_argument('--out', required=True)
     pa.set_defaults(func=command_panel)
+    lb = sub.add_parser('labels', help='人工标注与评委误差（不花钱）')
+    lb.add_argument('action', choices=('packet', 'verify', 'agree', 'report', 'gate'))
+    lb.add_argument('--run', action='append', default=[], help='名字=判过的结果目录（packet、verify 可多个；report 一个）')
+    lb.add_argument('--size', type=int, default=150)
+    lb.add_argument('--seed', type=int, default=2648)
+    lb.add_argument('--packet', help='packet 的输出文件')
+    lb.add_argument('--labels', nargs='*', default=[], help='verify：要核对的标注文件')
+    lb.add_argument('--a', help='agree：标注员 A 的文件')
+    lb.add_argument('--b', help='agree：标注员 B 的文件')
+    lb.add_argument('--agreement', help='report：agree 的输出')
+    lb.add_argument('--jt', help='report：JT 的裁定文件（可选；没有就只用两人一致的金标）')
+    lb.add_argument('--pair', help='gate：pair 子命令的 pair.json')
+    lb.add_argument('--calibration', help='gate：report 输出的 calibration.json')
+    lb.add_argument('--out', help='packet、agree：输出文件；report：输出目录')
+    lb.set_defaults(func=command_labels)
     i = sub.add_parser('inventory')
     i.add_argument('--files', nargs='*')
     i.set_defaults(func=command_inventory)
