@@ -158,3 +158,19 @@ class AroundTheAnswer(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_every_program_sentence_is_shown_exactly_as_written():
+    # The timeline's display filters (#1976 drops "tap Remember ... save" sentences; #2626 replaces "just saved") must
+    # never cut a sentence the program wrote, with the status switch off or on.
+    import os
+    from unittest.mock import patch
+    from cj_message.lio_context import display_answer
+    from cj_message import lio_memory_commands as rules
+    texts = [(locale, text) for replies in rules.REPLIES.values() for locale, text in replies.items()]
+    texts += [(locale, rules.reply('list', locale, 'saved', ('慢节奏', 'Luxury hotels'))) for locale in ('zh', 'en')]
+    texts += [(locale, text) for fixed in (rules.NOTE, rules.HINT) for locale, text in fixed.items()]
+    for status in ('off', 'on'):
+        with patch.dict(os.environ, {'CJ_LIO_MEMORY_STATUS': status}):
+            for locale, text in texts:
+                assert display_answer(text, locale) == text, (status, locale, text)

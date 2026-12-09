@@ -162,7 +162,7 @@ REPLIES = {
     ('remember', 'not_saved'): {'zh': '这条我没存上。这次对话里我会照这个来；也可以在「记忆」页手动添加。',
                                 'en': "I couldn't save this. I'll follow it in this conversation; you can also add it yourself on the Memory page."},
     ('remember', 'candidate'): {'zh': '这条还没有保存：点下方的「记住」才会存下来。这次对话里我会照这个来。',
-                                'en': "This isn't saved yet: tap Remember below to save it. I'll follow it in this conversation."},
+                                'en': "This isn't saved yet. Tap Remember below if you want to keep it. I'll follow it in this conversation."},
     ('change', None): {'zh': '在聊天里我还改不了已保存的记忆，请在「记忆」页修改。这次对话里我会按你刚说的来。',
                        'en': "I can't change saved memories in chat yet; please change it on the Memory page. In this conversation I'll go by what you just said."},
     ('forget', None): {'zh': '在聊天里我还不能停用或删除记忆，请在「记忆」页操作；在那之前它还会被用到。',
