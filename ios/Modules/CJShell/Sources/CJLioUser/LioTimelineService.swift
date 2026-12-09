@@ -545,8 +545,10 @@ private actor LioTimelineSession {
                         }
                         if adaptive != nil { readProgress = .init(timeline.turns, waiting: waitingIDs) }
                         lastFullRead = clock.now
-                        if let adaptive, knownActive {
-                            // #2632: an answer the server never moves is read less often, then not at all.
+                        if let adaptive {
+                            // #2632: an answer the server never moves, or a message waited for that never shows on the
+                            // timeline (nothing active: read every recovery interval before), is read less often, then
+                            // not at all. With nothing waited for and nothing active there is nothing to count.
                             let stalled = LioTimelineSessionStall.entries(timeline.turns, waiting: waitingIDs)
                             let quiet = adaptive.stallClock.quiet(stalled, at: clock.now)
                             if quiet >= adaptive.tuning.stallStopAfter {

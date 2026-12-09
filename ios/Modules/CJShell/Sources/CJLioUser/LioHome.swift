@@ -2029,10 +2029,11 @@ public struct LioHome<MenuContent: View>: View {
         }
     }
 
-    /// #2632: automatic reads of this answer stopped after a long time without any change; reading again is the person's call.
+    /// #2632: automatic reads of this answer stopped after a long time without any progress (or a message that never showed);
+    /// reading again is the person's call.
     private var pausedReadsRow: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Text(language.text("No change for a while, so Lio stopped checking.", "这条回答很久没有变化，已暂停自动刷新。"))
+            Text(language.text("No progress for a while. Auto-refresh paused.", "很久没有新进展，已暂停自动刷新。"))
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
             Button {
