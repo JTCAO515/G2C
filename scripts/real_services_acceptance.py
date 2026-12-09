@@ -335,7 +335,9 @@ def capture_passed(batch,*,coordinate=False):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('command',choices=('run','inspect','resume-setup','verify-native','verify-base-search','verify-diagnostics','verify-route','capture-route-geometry','capture-route-coordinate'));args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('command',choices=('run','inspect','resume-setup','verify-native','verify-base-search','verify-diagnostics','verify-route','capture-route-geometry','capture-route-coordinate'))
+    parser.add_argument('--prod',action='store_true',help='明确要用现网百炼密钥；除 inspect 外的命令都读钥匙串 g2c-dashscope');args=parser.parse_args()
+    if args.command!='inspect' and not args.prod:parser.error('读现网百炼密钥要显式加 --prod（本机评测用 g2c-dashscope-eval，见 eval/multiturn/README.md）')
     if args.command=='inspect':
         path=STATE/'acceptance.json'
         result=dict(batch=None if not path.exists() else json.loads(path.read_text()),attempts=AuthorizationBudget(STATE).inspect())
