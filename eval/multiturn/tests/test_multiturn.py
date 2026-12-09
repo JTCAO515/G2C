@@ -1077,7 +1077,14 @@ class PanelJudgeTest(unittest.TestCase):
                       '--out', str(root / 'j')])
             meta = json.loads((root / 'j/summary.json').read_text())['meta']
             self.assertIn('g2c-anthropic-eval', meta['judge_skipped'])
-            self.assertIn('**评委跳过**', (root / 'j/report.md').read_text())
+            report = (root / 'j/report.md').read_text()
+            self.assertIn('**评委跳过**', report)
+            self.assertIn('—（评委跳过）', report)
+            self.assertNotIn('| 单次通过率 | 0.0%', report)
+            for command in (['pair', str(root / 'j'), str(root / 'a')], ['panel', str(root / 'j'), str(root / 'a')]):
+                with self.assertRaises(SystemExit):  # 跳过的结果不能当真评判去配对、合议
+                    main(command + ['--out', str(root / 'x')])
+            self.assertFalse((root / 'x').exists())
             rows = [json.loads(x) for x in (root / 'j/results.jsonl').read_text().splitlines()]
             self.assertTrue(all(i['verdict'] == 'unjudged' for r in rows for i in r.get('judge') or []))
 
@@ -1094,6 +1101,7 @@ class PanelJudgeTest(unittest.TestCase):
                     cases_digest='0' * 16, source_commit='0' * 12, started='s', finished='f', same_vendor_reference=True)
         text = markdown(got, meta, [])
         self.assertIn('同厂商评判，仅供参考', text)
+        self.assertIn('60.0%（3/5）（同厂商评判，仅供参考）', text)
         self.assertIn('同厂商评判（仅供参考）的单次通过率', text)
 
     def test_judge_turn_marks_same_vendor_rows(self):
@@ -1102,6 +1110,44 @@ class PanelJudgeTest(unittest.TestCase):
         self.assertFalse(judge_turn(judge, JudgeTest.TURN, 'a', [], {}, [], [], {})['judge_same_vendor'])
         judge.same_vendor = True
         self.assertTrue(judge_turn(judge, JudgeTest.TURN, 'a', [], {}, [], [], {})['judge_same_vendor'])
+
+    def test_pair_refuses_mixing_same_vendor_and_independent_judging(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in ('a', 'b'):
+                main(['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '1',
+                      '--out', str(root / name)])
+
+            def mark(name, value):
+                path = root / name / 'summary.json'
+                data = json.loads(path.read_text())
+                data['meta']['same_vendor_reference'] = value
+                path.write_text(json.dumps(data))
+            mark('b', True)
+            with self.assertRaises(SystemExit):
+                main(['pair', str(root / 'a'), str(root / 'b'), '--out', str(root / 'p')])
+            self.assertFalse((root / 'p').exists())
+            mark('a', True)
+            main(['pair', str(root / 'a'), str(root / 'b'), '--out', str(root / 'p')])
+            self.assertTrue(json.loads((root / 'p/pair.json').read_text())['same_vendor_reference'])
+            self.assertIn('同厂商评判，仅供参考', (root / 'p/pair.md').read_text())
+
+    def test_resume_refuses_switching_between_skipped_and_real_judge(self):
+        from unittest.mock import patch
+        from eval.multiturn.judge import SkippedJudge
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / 'r'
+            base = ['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '1',
+                    '--out', str(out), '--resume']
+
+            def skipped(args):
+                args.judge_skipped = '钥匙串里没有 g2c-anthropic-eval'
+                return SkippedJudge('fake', args.judge_skipped)
+            with patch('eval.multiturn.__main__.make_judge', skipped):
+                main(base)
+            self.assertTrue(json.loads((out / 'run.json').read_text())['judge_skipped'])
+            with self.assertRaises(SystemExit):  # 换成真评委续跑：新旧结果会混在一起
+                main(base)
 
 
 if __name__ == '__main__':

@@ -185,6 +185,13 @@ def command_run(args):
     part.parent.mkdir(exist_ok=True)
     chain, judge = make_chain(args), make_judge(args)
     judge.same_vendor = args.same_vendor_reference
+    record = json.loads((out / 'run.json').read_text())
+    skipped = getattr(args, 'judge_skipped', None)
+    if prior_rows and record.get('judge_skipped') != skipped:  # 跳过评委跑的一半和真评委跑的一半不能混在一起
+        raise SystemExit(f"续跑时评委状态和原来不同（原来：{record.get('judge_skipped') or '正常评判'}；"
+                         f"现在：{skipped or '正常评判'}），换个目录重跑")
+    record['judge_skipped'] = skipped
+    (out / 'run.json').write_text(json.dumps(record, ensure_ascii=False))
     if hasattr(chain, 'prepare'):
         chain.prepare(dialogues, args.reps, out)
 
@@ -295,7 +302,7 @@ def command_merge(args):
                                    for p in row.get('model_inputs', [])]
             rows.append(row)
     keys = ('chain', 'profile', 'mode', 'judge', 'reps', 'cases_digest', 'source_commit', 'splits', 'sources',
-            'ids', 'max_cny', 'live_approval')
+            'ids', 'max_cny', 'live_approval', 'judge_skipped', 'same_vendor_reference')
     for key in keys:
         if len({json.dumps(m.get(key)) for m in metas}) != 1:
             raise SystemExit(f'分片的 {key} 不一致，不能合并')
@@ -376,8 +383,12 @@ def command_judge(args):
 
 
 def _judged_dir(path):
+    """读一份判过的结果。评委被跳过的（缺 Key，判据全是“未判”）不能拿去配对或合议，当成真评判会得出没有意义的数字。"""
     path = Path(path)
-    return json.loads((path / 'summary.json').read_text())['meta'], _read_rows(path / 'results.jsonl')
+    meta = json.loads((path / 'summary.json').read_text())['meta']
+    if meta.get('judge_skipped'):
+        raise SystemExit(f"{path} 的评委被跳过（{meta['judge_skipped']}），不能配对或合议")
+    return meta, _read_rows(path / 'results.jsonl')
 
 
 def command_pair(args):
@@ -388,12 +399,16 @@ def command_pair(args):
         raise SystemExit('两份结果的题集摘要不同，不能配对')
     if meta_a.get('judge') != meta_b.get('judge'):
         raise SystemExit(f"两份结果的评委不同（{meta_a.get('judge')} / {meta_b.get('judge')}），先用 judge 子命令换成同一评委")
+    same_a, same_b = bool(meta_a.get('same_vendor_reference')), bool(meta_b.get('same_vendor_reference'))
+    if same_a != same_b:  # 例如千问评 DeepSeek 对千问评通义：一边是独立评委、一边是同厂商，不能放在一起比
+        raise SystemExit(f"一份是同厂商评判（仅供参考）、一份不是（{args.a}: {same_a} / {args.b}: {same_b}），不能配对；"
+                         '换一家和两边作答都不同厂商的评委再比')
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=False)
     labels = (args.label_a or meta_a.get('profile') or 'A', args.label_b or meta_b.get('profile') or 'B')
     result = pair(rows_a, rows_b)
     result.update(a=str(Path(args.a).resolve()), b=str(Path(args.b).resolve()), labels=list(labels),
-                  judge=meta_a.get('judge'))
+                  judge=meta_a.get('judge'), same_vendor_reference=same_a)
     (out / 'pair.json').write_text(json.dumps(result, ensure_ascii=False, indent=1))
     (out / 'pair.md').write_text(pair_markdown(result, *labels))
     print(json.dumps({k: result[k] for k in ('n', 'a_pass', 'b_pass', 'diff', 'interval')}, ensure_ascii=False))

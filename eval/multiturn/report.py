@@ -46,11 +46,17 @@ def markdown(summary, meta, failures):
                      f"输出 {j['completion_tokens']} token，¥{j['cny']}")
     lines.append('')
     runs, every = summary['runs'], summary['all_reps_pass']
+    if meta.get('judge_skipped'):  # 评委没跑：通过率没有意义，不写 0%
+        rate_cell = every_cell = '—（评委跳过）'
+    else:
+        note = '（同厂商评判，仅供参考）' if meta.get('same_vendor_reference') else ''
+        rate_cell = f"{pct(runs['rate'])}（{runs['pass']}/{runs['n']}）{note}"
+        every_cell = f"{pct(every['rate'])}（{every['pass']}/{every['n']}）{note}"
     lines += ['## 总体', '',
               '| 指标 | 数值 |', '|---|---|',
               f"| 判定轮（可跑 / 全部） | {summary['applicable_turns']} / {summary['turns']} |",
-              f"| 单次通过率 | {pct(runs['rate'])}（{runs['pass']}/{runs['n']}） |",
-              f"| 连跑 {meta['reps']} 次全对的比例 | {pct(every['rate'])}（{every['pass']}/{every['n']}） |",
+              f"| 单次通过率 | {rate_cell} |",
+              f"| 连跑 {meta['reps']} 次全对的比例 | {every_cell} |",
               f"| 无正文 | {summary['no_answer']} |",
               f"| 受链路做不了的操作影响（记忆页操作、只今天等）的判次 | {summary['degraded']['n']}，其中通过 {summary['degraded']['pass']} |",
               f"| 去掉这些判次后的单次通过率 | {pct(summary['clean']['rate'])}（{summary['clean']['pass']}/{summary['clean']['n']}） |",
