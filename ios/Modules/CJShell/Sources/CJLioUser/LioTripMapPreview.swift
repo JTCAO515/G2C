@@ -24,6 +24,13 @@ enum LioTripMapPreview {
 
     enum Variant: String { case full, unplaced, none }
 
+    /// `--lio-trip-map-select <point id>`: the place whose card the full-screen map opens on.
+    static var selection: String? {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: "--lio-trip-map-select"), index + 1 < arguments.count else { return nil }
+        return arguments[index + 1]
+    }
+
     static var variant: Variant {
         let arguments = ProcessInfo.processInfo.arguments
         guard let index = arguments.firstIndex(of: "--lio-trip-map-preview"), index + 1 < arguments.count else { return .full }
@@ -55,7 +62,20 @@ private struct LioTripMapPreviewPage: View {
         input.days.flatMap(\.points).first { $0.id == selected }?.name
     }
 
+    /// #2695: with `RDTripMapSheet` on, the full map opens over the page at once, on day 2 (the sample's today).
+    @State private var full = LioRedesignFlags.current[.tripMapSheet]
+
     var body: some View {
+        scrolling
+            .fullScreenCover(isPresented: $full) {
+                LioTripMapFullScreen(input: input,
+                                     places: LioTripMapPlaces.from(itinerary: LioRoadbookPreview.beijing(language).itinerary),
+                                     language: language, layer: LioMapKitTripLayer(), initialDay: 2,
+                                     initialSelection: LioTripMapPreview.selection)
+            }
+    }
+
+    private var scrolling: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
                 Text(language.text("Trip map", "行程地图")).font(LioTheme.display(.title2)).foregroundStyle(LioTheme.ink)
