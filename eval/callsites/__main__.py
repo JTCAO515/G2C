@@ -54,7 +54,11 @@ def main(argv=None):
     out = open(args.out, 'w', encoding='utf-8') if args.out else None
     try:
         run = Run(adapter, cases, candidates, client, args.repeats, ledger)
-        stopped = run.go(on_row=(lambda row: out.write(json.dumps(row, ensure_ascii=False) + '\n')) if out else None)
+        def on_row(row):
+            # One line per call, flushed at once: a run that is stopped or crashes keeps every call it paid for.
+            out.write(json.dumps(row, ensure_ascii=False) + '\n')
+            out.flush()
+        stopped = run.go(on_row=on_row if out else None)
     finally:
         if out:
             out.close()
