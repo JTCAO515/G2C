@@ -323,6 +323,103 @@ struct LioAdaptivePollingTests {
         #expect(model.pausedIDs.isEmpty && model.turns.last?.status == .finished)
     }
 
+    private static func rows(_ rows: [(id: String, answer: String, status: String)]) throws -> LioTimelinePage {
+        let data = try JSONSerialization.data(withJSONObject: [
+            "version": "LIO-timeline.1", "conversation_id": "lio-dialogue-0123456789abcdef0123456789abcdef",
+            "messages": rows.map { ["message_id": $0.id, "text": "Q", "answer": $0.answer, "status": $0.status, "sources": []] },
+            "next_before": NSNull()
+        ])
+        return LioTimelinePage(try LioTimelineWire.decodePage(
+            data, for: "lio-dialogue-0123456789abcdef0123456789abcdef", version: .v1))
+    }
+
+    /// Review of #2860 (B1): an older answer that stalled long ago must not pause the wait for a message just sent that
+    /// the timeline does not show yet.
+    @Test(.timeLimit(.minutes(1)))
+    func anOlderStalledAnswerDoesNotPauseTheWaitForANewMessageNotOnTheTimelineYet() async throws {
+        let clock = LioStallClock()
+        let tuning = stallTuning(slowAfter: .seconds(60), interval: .milliseconds(5), stopAfter: .milliseconds(150))
+        let old = try Self.rows([("p", "Hel", "answering")])
+        let oldTurn = old.turns[0]
+        // "p" has not changed for far longer than the stop time.
+        _ = clock.quiet([(oldTurn.id, LioTimelineSessionStall.signature(oldTurn))],
+                        at: ContinuousClock.now.advanced(by: .seconds(-10)))
+        let reads = Counter()
+        var adaptive = LioAdaptivePolling(tuning: tuning)
+        adaptive.stallClock = clock
+        let service = LioService.timeline(send: { _ in .uncertain }, read: { _, _ in
+            reads.add()
+            return try LioAdaptivePollingTests.wirePage([("p", "Hel", "answering")])
+        }, pollInterval: .milliseconds(5), observationWindow: .seconds(30), adaptive: adaptive)
+        var paused: Set<Data>?
+        for await update in service.updates!([Data("m1".utf8)]) {
+            if case .paused(let ids) = update { paused = ids }
+        }
+        #expect(reads.value >= 5, "the new message was waited for, not paused at the first read: \(reads.value) reads")
+        #expect(paused?.contains(Data("m1".utf8)) == true, "when it did pause, after the stop time, it named the new message")
+        #expect(LioTimelineSessionStall.entries(old.turns, waiting: [Data("m1".utf8)]).map(\.id) == [Data("m1".utf8)])
+        #expect(LioTimelineSessionStall.entries(old.turns, waiting: []).map(\.id) == [oldTurn.id])
+    }
+
+    private static func wirePage(_ rows: [(String, String, String)]) throws -> LioTimelineWire.Page {
+        let data = try JSONSerialization.data(withJSONObject: [
+            "version": "LIO-timeline.1", "conversation_id": "lio-dialogue-0123456789abcdef0123456789abcdef",
+            "messages": rows.map { ["message_id": $0.0, "text": "Q", "answer": $0.1, "status": $0.2, "sources": []] },
+            "next_before": NSNull()
+        ])
+        return try LioTimelineWire.decodePage(data, for: "lio-dialogue-0123456789abcdef0123456789abcdef", version: .v1)
+    }
+
+    /// A paused answer that a later read (for another answer still followed) shows finished stops offering a refresh,
+    /// without the person refreshing it.
+    @MainActor @Test func aPausedAnswerShownFinishedByAReadForAnotherAnswerDropsItsRefresh() async throws {
+        let first = try Self.rows([("p", "Hel", "answering"), ("q", "Hi", "answering")])
+        let second = try Self.rows([("p", "Hello", "completed"), ("q", "Hi", "answering")])
+        let calls = Counter()
+        let service = LioService(updates: { _ in
+            calls.add()
+            let isFirst = calls.value == 1
+            return AsyncStream {
+                if isFirst { $0.yield(.snapshot(first)); $0.yield(.paused([Data("p".utf8)])) } else { $0.yield(.snapshot(second)) }
+                $0.finish()
+            }
+        }) { _ in AsyncStream { $0.finish() } }
+        let model = LioConversation(service: service)
+        await model.refreshTimeline()
+        #expect(model.pausedIDs == [Data("p".utf8)])
+        await model.refreshTimeline()
+        #expect(calls.value == 2, "q is still followed, so the timeline is read")
+        #expect(model.pausedIDs.isEmpty, "p is finished: no refresh offered any more")
+    }
+
+    /// The send's own observation pausing: the question stays as it was (not "no answer yet"), the send is over and the
+    /// message offers a refresh.
+    @MainActor @Test func aSendWhoseAnswerPausesKeepsItsStateAndOffersARefresh() async throws {
+        let service = LioService(updates: nil) { question in
+            AsyncStream { $0.yield(.paused([question.id])); $0.finish() }
+        }
+        let model = LioConversation(service: service)
+        #expect(model.send("Where is the metro?", language: .english))
+        let question = try #require(model.pending)
+        await model.receive(question)
+        #expect(model.pending == nil)
+        #expect(model.pausedIDs == [question.id])
+        #expect(model.turns.last?.status == .thinking)
+    }
+
+    /// Defensive: a pause naming only other answers does not leave the question waiting forever without a refresh.
+    @MainActor @Test func aPauseThatDoesNotNameTheQuestionEndsItsWaitAsBefore() async throws {
+        let service = LioService(updates: nil) { _ in
+            AsyncStream { $0.yield(.paused([Data("other".utf8)])); $0.finish() }
+        }
+        let model = LioConversation(service: service)
+        #expect(model.send("Where is the metro?", language: .english))
+        let question = try #require(model.pending)
+        await model.receive(question)
+        #expect(model.pausedIDs.isEmpty)
+        #expect(model.turns.last?.status == .failed(.waiting))
+    }
+
     private final class Counter: @unchecked Sendable {
         private let lock = NSLock()
         private var count = 0

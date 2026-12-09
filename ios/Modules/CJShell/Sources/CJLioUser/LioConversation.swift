@@ -266,6 +266,9 @@ final class LioConversation {
                 turns[index].status = .failed(.waiting)
                 continue
             case .paused(let ids):
+                // Defensive: a pause that does not name this question is not this question's pause; the stream ends
+                // after it, so the wait ends as a stream that ran out does (`.failed(.waiting)` without a result).
+                guard ids.contains(question.id) else { continue }
                 pausedIDs.formUnion(ids)
                 return
             case .activity(let activity):

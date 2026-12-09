@@ -547,9 +547,8 @@ private actor LioTimelineSession {
                         lastFullRead = clock.now
                         if let adaptive, knownActive {
                             // #2632: an answer the server never moves is read less often, then not at all.
-                            let stalled = LioTimelineSessionStall.turns(timeline.turns, waiting: waitingIDs)
-                            let quiet = adaptive.stallClock.quiet(stalled.map { ($0.id, LioTimelineSessionStall.signature($0)) },
-                                                                  at: clock.now)
+                            let stalled = LioTimelineSessionStall.entries(timeline.turns, waiting: waitingIDs)
+                            let quiet = adaptive.stallClock.quiet(stalled, at: clock.now)
                             if quiet >= adaptive.tuning.stallStopAfter {
                                 continuation.yield(.paused(Set(stalled.map(\.id))))
                                 return
@@ -654,13 +653,21 @@ private actor LioTimelineSession {
 
 /// #2632: what the observer compares between reads to tell an answer the server never moves.
 enum LioTimelineSessionStall {
-    /// #2632: the active answers whose progress decides whether reading is slowed: those waited for, or every active one
-    /// when the observation waits for nothing in particular (or none of those waited for is active).
-    static func turns(_ turns: [LioTimelineTurn], waiting: Set<Data>) -> [LioTimelineTurn] {
+    /// #2632: the answers whose progress decides whether reading is slowed, each with its signature.
+    /// - The messages waited for that are active, and those not on the timeline yet (a message just sent, counted from
+    ///   when it was first missed): an older stalled answer never pauses the wait for a new one.
+    /// - Every active answer only when nothing is waited for, or every message waited for is on the timeline and settled.
+    static func entries(_ turns: [LioTimelineTurn], waiting: Set<Data>) -> [(id: Data, signature: Int)] {
         let active = turns.filter(\.isActive)
-        let waited = active.filter { waiting.contains($0.id) }
-        return waited.isEmpty ? active : waited
+        let present = Set(turns.map(\.id))
+        var waited = active.filter { waiting.contains($0.id) }.map { (id: $0.id, signature: signature($0)) }
+        waited += waiting.subtracting(present).sorted { $0.lexicographicallyPrecedes($1) }
+            .map { (id: $0, signature: missingSignature) }
+        return waited.isEmpty ? active.map { (id: $0.id, signature: signature($0)) } : waited
     }
+
+    /// The signature of a message waited for that the timeline does not show yet.
+    static let missingSignature = 0
 
     /// #2632: what counts as a change of an active answer: its state, the length of its text, or its progress line.
     static func signature(_ turn: LioTimelineTurn) -> Int {
