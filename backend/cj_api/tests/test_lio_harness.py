@@ -339,7 +339,7 @@ class Turn(unittest.TestCase):
         self.assertEqual([tool['function']['name'] for tool in request.tools], list(intents.TOOL_NAMES))
         trace = wired.trace.records[0]
         self.assertEqual((trace['chain'], trace['prompt'], trace['intents'], trace['outcome']),
-                         ('harness.0', 'lio-system.1', 'intents.0', 'answered'))
+                         ('harness.0', 'lio-system.1', intents.TABLE_VERSION, 'answered'))
         self.assertEqual(trace['route']['intent'], 'general')
         json.dumps(trace)  # the whole record is plain JSON
 

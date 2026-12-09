@@ -52,6 +52,8 @@ def _is_about_lio(request):
 
 def _is_entry(request, state):
     from ..lio_entry_rules import entry_question
+    if any(pattern.search(request.text) for pattern in BY_KEY['entry_policy'].unless):
+        return False
     if entry_question(request.text) is not None:
         return True
     # A bare nationality right after Lio asked for it.
@@ -66,10 +68,16 @@ def _is_entry(request, state):
 
 
 def _by_rule(text):
-    for intent in INTENTS:
-        if any(pattern.search(text) for pattern in intent.patterns) and not any(pattern.search(text) for pattern in intent.unless):
-            return intent
-    return None
+    """The row whose keywords this message has. A trip row wins over the others; a message that fits more than one
+    of the remaining rows asks for more than one thing and goes to the general row, which has every tool."""
+    rows = [intent for intent in INTENTS if any(pattern.search(text) for pattern in intent.patterns)
+            and not any(pattern.search(text) for pattern in intent.unless)]
+    legacy = next((intent for intent in rows if intent.channel == 'legacy'), None)
+    if legacy is not None:
+        return legacy
+    if len(rows) > 1:
+        return GENERAL
+    return rows[0] if rows else None
 
 
 _MEMORY_KEYS = ('memory_command', 'memory_query')
