@@ -2,17 +2,29 @@
 
 A check is independent, named, logged in the trace, and can be left out by key to compare with and without it.
 It reports problems written for the model that will retry; it never edits the text.
+
+Mode: an `enforce` check's problems are acted on (retry, then a conservative answer, #2655). An `observe` check runs
+and is traced the same way, but nothing is done about it: the heuristic ones start there until the regression set
+measures how often they stop a good answer (#2647, #2649); moving one to `enforce` is a one-word change and a reviewed PR.
 """
 from dataclasses import dataclass
 from typing import Callable
 
+from . import checks
 from .data import CheckResult, Problem
+
+MODES = ('enforce', 'observe')
 
 
 @dataclass(frozen=True)
 class Check:
     key: str
     run: Callable  # (draft, request, state, route, cards) -> iterable of Problem
+    mode: str = 'enforce'
+
+    def __post_init__(self):
+        if self.mode not in MODES:
+            raise ValueError('check mode')
 
 
 def _not_empty(draft, request, state, route, cards):
@@ -33,10 +45,36 @@ def _not_empty(draft, request, state, route, cards):
     return (Problem('empty_answer', 'The answer was empty. Write the answer itself.', effort='down'),)
 
 
-CHECKS = (Check('not_empty', _not_empty),)
+CHECKS = (
+    Check('not_empty', _not_empty),
+    Check('write_claims', checks.write_claims),
+    Check('no_internal_ids', checks.internal_ids),
+    Check('share_safe', checks.share_safe),
+    Check('sourced', checks.sourced, 'observe'),
+    Check('no_absolutes', checks.no_absolutes, 'observe'),
+    Check('invented_party', checks.invented_party, 'observe'),
+    Check('contract', checks.contract, 'observe'),
+)
 
 
 def verify(draft, request, state, route, cards=(), *, checks=None, disabled=frozenset()):
     # CHECKS is read at call time, so a test or a Lab run can put a list of its own in place.
-    return tuple(CheckResult(check.key, tuple(check.run(draft, request, state, route, cards)))
+    return tuple(CheckResult(check.key, tuple(check.run(draft, request, state, route, cards)), check.mode)
                  for check in (CHECKS if checks is None else checks) if check.key not in disabled)
+
+
+def enforced(results):
+    """The problems that are acted on."""
+    return [problem for result in results if result.mode == 'enforce' for problem in result.problems]
+
+
+def trace_entry(result):
+    """One check of one attempt in the trace. `mode` is only written for an observing check and `quotes` (the stopped
+    sentences; traveler-facing text, private) only when there are some, so an enforced pass reads as before."""
+    entry = dict(key=result.key, passed=result.passed, codes=[problem.code for problem in result.problems])
+    if result.mode != 'enforce':
+        entry['mode'] = result.mode
+    quotes = [problem.quote for problem in result.problems if problem.quote]
+    if quotes:
+        entry['quotes'] = quotes
+    return entry

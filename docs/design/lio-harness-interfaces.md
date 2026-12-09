@@ -56,7 +56,7 @@ FileEntry(key, text, origin='stated', safety=False)     # origin: stated | infer
 TripFile(saved: tuple[str], preview: tuple[str], version=None)   # 已保存和未保存的预览分开
 HistoryTurn(role, text)                                  # role: traveler | lio
 City(name, adcode)
-WriteStatus(kind, label, state)   # state: submitted_unknown | done | failed | stopping
+WriteStatus(kind, label, state, reason='')   # state: submitted_unknown | done | failed | stopping | proposed；reason 是旅客听得懂的失败原因
 
 Gate(risk=None, keys=())                                 # risk: None | emergency | decline
 FactCard(key, kind, text, sources)
@@ -70,8 +70,11 @@ ToolResult(content, ok=True, sources=())
 
 Problem(code, message, severity='retry', effort=None, quote=None)
     # message 是写给要重试的模型看的具体错误；effort 是档位或 'down'（比失败那次低一档）；quote 是被拦的原句
-CheckResult(key, problems)
-Draft(text, sources, steps, finish, tool_names, transcript)
+Draft(text, sources, steps, finish, tool_names, transcript, evidence=(), show=())
+    # evidence：本轮各次尝试里成功查询的返回，是检查的证据；show：回答要给第三方看的 ShowCard
+CheckResult(key, problems, mode='enforce')
+WriteAction(kind, label, target, payload, key)          # data.write_action(request, kind, label, target, payload) 生成；key 是幂等键
+    # key = sha256(账号, 消息号, 类型, target)，不含 payload：同一条消息重发、模型这次写出的内容不同，也是同一个键
 Reply(text, sources=(), cards=(), conservative=False)    # cards 是 ShowCard
 ShowCard(kind, zh, gloss, original='')                  # 可出示的卡：zh 给中国人看，gloss 用旅客的语言说明用途，original 是旅客这句话原文
 TurnResult(kind, reply=None, reason=None, trace={})
@@ -79,7 +82,7 @@ TurnResult(kind, reply=None, reason=None, trace={})
 
 `TurnState` 有一条硬约定，M-3、P-5、R、P4 都要守：`traveler`、`trip`、`earlier` 是这一段聊天开始时的快照，同一段内每一轮读出来都相同；这一段里新记下的、行程新改的放 `updates`，写操作的结果放 `writes`。这样前四段才不变，缓存才吃得到（第 5 节）。“一段”的定义归 P-5（#2645，起点是中间空档不超过 6 小时）。
 
-`WriteStatus.label` 用旅客听得懂的话写对象（“上海第一天”），不放内部编号。四种状态对应 #2654 的四句话：已提交但结果未知、已完成、失败、已停止使用但还在清理。
+`WriteStatus.label` 用旅客听得懂的话写对象（“上海第一天”），不放内部编号。四种状态对应 #2654 的四句话：已提交但结果未知、已完成、失败、已停止使用但还在清理；另有 `proposed`（提议已生成、等旅客点确认，不能说已改）。和 P4 的映射：saved→done，not_saved→failed（带 reason），unknown→submitted_unknown，proposed→proposed。
 
 ## 4. 四个端口（`lio_harness/ports.py`）
 
@@ -98,7 +101,12 @@ class ToolPort:
 class TracePort:
     def record(self, trace: dict) -> None
 
-Ports(state, model, tools, trace=None, programs={}, classify=None, memory_intent=None)
+class WritePort:                            # #2690
+    def submit(self, action: WriteAction) -> WriteStatus
+    def query(self, action: WriteAction) -> WriteStatus
+    # 同一个键已是 done、submitted_unknown 时不重写；上次是 failed 可以用同一个键重写（旅客说“再试一次”）
+
+Ports(state, model, tools, trace=None, programs={}, classify=None, memory_intent=None, writes=None)
 ```
 
 - `ModelPort.complete` 抛出的计量、授权、预算类异常，新链路不吞，原样抛给宿主，RUN 的终态仍由 worker 决定。
@@ -176,7 +184,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 | 最近一段原样、更早的按天整理 | `TurnState.history` 只放这一段；整理结果放 `TurnState.earlier`，在这一段开始时算好并存下，段内不重算 |
 | 段快照 | `traveler`、`trip`、`earlier` 取这一段开始时的值；之后的变化进 `updates` |
 | 任务声明 | 改 `context.task_text(request, state, route)` |
-| 写操作状态行 | 填 `TurnState.writes`；措辞在 `context._WRITE_LINES`，四种状态已有测试 |
+| 写操作状态行 | 填 `TurnState.writes`；措辞在 `context._WRITE_LINES`，每种状态都有测试 |
 | intake 的输入也改成交替记录 | 新链路唯一的判定是 `ports.classify(request, state)`，它拿到的 `state.history` 就是交替记录 |
 | 旧规划对话是否还开着 | 填 `TurnState.legacy_planning_open`，为真时这一轮退回旧链路 |
 
@@ -215,10 +223,24 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 
 | 要做的事 | 挂在哪 |
 |---|---|
-| 每项检查独立、有日志、可单独关掉 | `verify.Check(key, run)`，加进 `verify.CHECKS`；`run(draft, request, state, route, cards)` 返回若干 `Problem`。结果按检查逐项写进追踪的 `attempts[].checks`；`handle_turn(..., disabled_checks=)` 按键关掉做对照 |
-| 事实来源、诚实、内部标识、绝对说法、对外内容 | 各写一个 `Check`。检查只报告，不改文本；要拦下不重试的用 `severity='block'` |
-| 输出契约的必含要素 | 按 `route.intent.contract` 查 `intents.CONTRACTS` |
-| 写操作可回查、不重复提交 | 新开 `WritePort`（#2690）：`submit(action) -> WriteStatus`、`query(原动作) -> WriteStatus`；结果经 `TurnState.writes` 告诉模型，内部编号不进上下文 |
+| 每项检查独立、有日志、可单独关掉 | `verify.Check(key, run, mode='enforce')`，加进 `verify.CHECKS`；`run(draft, request, state, route, cards)` 返回若干 `Problem`。结果按检查逐项写进追踪的 `attempts[].checks`（`key`、`passed`、`codes`；观察模式的加 `mode`，有被拦原句的加 `quotes`）；`handle_turn(..., disabled_checks=)` 按键关掉做对照 |
+| 执行和观察 | `mode='enforce'` 的问题触发重试和保守回答；`mode='observe'` 的照跑、照记追踪，不做任何处理。启发式的几项先观察，误拦率在回归集上量过再改成执行（改一个词，单独 PR） |
+| 事实来源、诚实、内部标识、绝对说法、对外内容 | 都在 `checks.py`（包里除 `intents.py` 外唯一能有正则的文件；路由不导入它，有测试）。检查只报告，不改文本；要拦下不重试的用 `severity='block'` |
+| 输出契约的必含要素 | `checks.contract`：按 `route.intent.contract` 查 `intents.CONTRACTS` 里代码能看出来的两项（事实卡的官方渠道、核对日期）；结论、步骤、付款、备选判断不了，不查 |
+| 写操作可回查、不重复提交 | `WritePort`（#2690）和 `ports.perform(port, action)`：先 `submit`，结果未知就 `query` 原动作，不再提交；幂等键是账号、消息号、类型和写入对象（target）的哈希，不含内容，同一条消息重发得到同一个键；上次失败的可以用同一个键重写。结果经 `TurnState.writes` 告诉模型，`WriteStatus` 没有编号字段，键和内容不进任何一段（有测试）。保存行程、写记忆、删记忆的真实端口由 P4（#2644）、R（#2659）或接线（#2687）实现 |
+
+首批检查（`verify.CHECKS`）：
+
+| 键 | 查什么 | 模式 |
+|---|---|---|
+| `not_empty` | 空回答、截断、步数用尽 | enforce |
+| `write_claims` | 说了“已保存、记下了、删掉了、改好了”，而状态行里没有对应种类的 `done` | enforce |
+| `no_internal_ids` | UUID、长十六进制串、工具名、卡片和来源键、`run_id` 等原值、`snake_case` 内部词；链接里的不算 | enforce |
+| `share_safe` | 给第三方看的卡里有旅客档案条目、之前的话、账号或编号（旅客这句话原文除外）；`severity='block'` | enforce |
+| `sourced` | 营业时间、票价、百分比、提前预约天数，在本轮查询、事实卡和旅客说过的话里找不到 | observe |
+| `no_absolutes` | “随时、全天、24 小时、保证、不用预约 / any time, always, guaranteed”等，证据里没有同样说法 | observe |
+| `invented_party` | 回答里有人数，而旅客没说过 | observe |
+| `contract` | 见上 | observe |
 
 旧链路的六层事后改写，在新链路里都不搬：开场白过滤、事实卡链接校正、过敏句删除、内部词过滤、自我介绍覆盖改成检查后重写；安全行追加改成护栏的固定通道加 S 线的检查。
 
@@ -230,7 +252,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 
 | 线 | 挂在哪 |
 |---|---|
-| E-1 追踪（#2646） | 实现 `TracePort.record(trace)`。`trace` 是纯 JSON：三个版本号、`gate`、`route`、`sections[]`（每段的全文、字符数、哈希、`private` 标记）、`prefix_key`、`calls[]`（每次模型调用的完整消息、输出、token 和缓存命中数；每次工具调用的入参和返回）、`attempts[]`、`outcome`。`private` 为真的段和 `calls[].messages` 含旅客数据，落库时打码 |
+| E-1 追踪（#2646） | 实现 `TracePort.record(trace)`。`trace` 是纯 JSON：三个版本号、`gate`、`route`、`sections[]`（每段的全文、字符数、哈希、`private` 标记）、`prefix_key`、`calls[]`（每次模型调用的完整消息、输出、token 和缓存命中数；每次工具调用的入参和返回）、`attempts[]`（每次尝试的步数、工具、`checks[]`）、`outcome`、`conservative_tier`。`checks[].quotes` 是回答原句，按旅客数据打码。`private` 为真的段和 `calls[].messages` 含旅客数据，落库时打码 |
 | E-2、E-3、E-6 | 用 `handle_turn` 加内存端口或真实端口跑题；`TurnResult.trace['outcome']` 有 `answered`、`answered_after_retry`、`conservative`、`program`、`fixed`（只出固定句）、`declined` 六种 |
 | E-5 调用点 × 模型 | 新链路的调用点只有两个：`ModelRequest.purpose` 为 `answer` 和 `route` |
 | F 事实与工具（#2658） | 事实卡在 `facts.collect_cards`；工具重组改 `ToolPort.definitions()` 和 `intents.TOOL_NAMES`、各行的 `tools` |

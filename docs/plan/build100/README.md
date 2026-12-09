@@ -7,6 +7,7 @@
 | [harness-redo-plan.md](harness-redo-plan.md) | 《入境游 agent harness 重做规划》：一条消息的八步、主链路重做、事实与工具、呈现、记忆、评测与护栏；第九节是推进顺序和 12-09 的拍板结果 |
 | [memory-plan-v3.md](memory-plan-v3.md) | 《Lio 记忆专项方案》第三版：四层记忆、确认方式、本趟出行信息、记忆页、剧本题 |
 | [simulation-comparison.md](simulation-comparison.md) | Codex 四组游客模拟与 12-09 五用户记忆模拟的对照汇总，及其对重做规划的改动 |
+| [proactive-reminders.md](proactive-reminders.md) | 主动提醒方案（A-1 #2845）：提醒规则表、触发记录格式、计算位置与送达、本机通知上限、与现有实现的关系、开关与停点 |
 
 说明：
 

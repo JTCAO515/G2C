@@ -35,6 +35,15 @@ public enum JourneyV1 {
         public let origin: Origin
         public let createdAt: String
         public let lastActiveAt: String
+        /// `adopted_from` (section 2): the old Trip, and its version, this journey's Trip was copied from (origin
+        /// `adopted`); nil otherwise, or when the server does not send it or sends it in a shape this build cannot
+        /// read. The App uses it only to not list a copy of that old Trip beside the journey's own.
+        public var adoptedFrom: AdoptedFrom? = nil
+    }
+
+    public struct AdoptedFrom: Sendable, Equatable {
+        public let tripID: String
+        public let version: Int
     }
 
     public struct Trip: Sendable {
@@ -447,7 +456,15 @@ public enum JourneyV1 {
                        state: try row.required("state").safeText(40),
                        origin: Origin(try row.required("origin").text()),
                        createdAt: try time(row.required("created_at")),
-                       lastActiveAt: try time(row.required("last_active_at")))
+                       lastActiveAt: try time(row.required("last_active_at")),
+                       adoptedFrom: row["adopted_from"].flatMap(readAdoptedFrom))
+    }
+
+    /// Never fails the page: a missing, null or unreadable `adopted_from` is nil.
+    private static func readAdoptedFrom(_ raw: StrictJSONValue) -> AdoptedFrom? {
+        guard let row = try? raw.object(), let id = try? row.required("trip_id"), let version = try? row.required("version"),
+              let tripID = try? tripWireID(id), let number = try? tripWireVersion(version) else { return nil }
+        return AdoptedFrom(tripID: tripID, version: number)
     }
 
     private static func readTrip(_ raw: StrictJSONValue) throws -> Trip {
