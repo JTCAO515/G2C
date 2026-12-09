@@ -9,6 +9,10 @@
         --mode live --live-approval '<总控批准的消息时间与上限>' --splits optimize validate \
         --reps 3 --judge dashscope --judge-model qwen-max --out <目录>
 
+    # 只评判：拿已跑完的作答结果换评委重判，不再作答（#2648；作答用 run --judge none）
+    uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge dashscope --judge-model qwen-max \
+        --live-approval '<批准记录>' --max-cny 5 --out <目录>
+
     # 只看题集数量与分类
     uv run --locked python -B -m eval.multiturn inventory
 """
@@ -195,6 +199,7 @@ def write_outputs(out, rows, args, started):
                 reps=args.reps, splits=args.splits or list(case_lib.SPLITS), sources=args.sources, ids=args.ids,
                 cases_digest=case_lib.digest(), source_commit=commit, live_approval=args.live_approval,
                 shard=getattr(args, 'shard', None), merged_from=getattr(args, 'merged_from', None),
+                rejudged_from=getattr(args, 'rejudged_from', None),
                 max_cny=getattr(args, 'max_cny', None), cap_cny=getattr(args, 'cap_cny', None),
                 stopped=getattr(args, 'stopped', None),
                 started=started, finished=datetime.now(timezone.utc).isoformat(timespec='seconds'))
@@ -252,6 +257,48 @@ def command_merge(args):
     write_outputs(out, rows, ns, min(m['started'] for m in metas))
 
 
+def command_judge(args):
+    """只评判：读一份作答结果（run 或 merge 的输出目录），按题集重算判据，结果写到新目录。"""
+    from eval.multiturn.rejudge import rejudge
+    source = Path(args.answers)
+    meta = json.loads((source / 'summary.json').read_text())['meta']
+    if meta.get('cases_digest') != case_lib.digest():
+        raise SystemExit('作答结果的题集摘要和当前题集不同，不能重判（判据可能已经改了）')
+    paid = args.judge == 'dashscope'
+    if paid and (not args.live_approval or args.max_cny is None):
+        raise SystemExit('真评委要 --live-approval 和 --max-cny')
+    try:
+        cap = None if args.max_cny is None else Decimal(args.max_cny)
+    except ArithmeticError:
+        raise SystemExit('--max-cny 要写成正数（元）') from None
+    if cap is not None and (not cap.is_finite() or cap <= 0):
+        raise SystemExit('--max-cny 要写成有限的正数（元）')
+    judge = make_judge(args)  # 先建评委（缺密钥等就停），再建输出目录，失败不留空目录
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=False)
+    started = datetime.now(timezone.utc).isoformat(timespec='seconds')
+    rows, stopped = rejudge(_read_rows(source / 'results.jsonl'), case_lib.load(None), judge, source,
+                            max_cny=cap, on_row=lambda r: print(
+                                f"{r['dialogue']}/{r['session']}/{r['turn']} r{r['rep']} {r.get('verdict', '-')}",
+                                flush=True))
+    with (out / 'results.jsonl').open('w') as stream:
+        stream.writelines(json.dumps(r, ensure_ascii=False) + '\n' for r in rows)
+    missing = sum(1 for r in rows if (r.get('evidence') or {}).get('inputs_missing'))
+    if missing:
+        print(f'注意：{missing} 轮找不到模型请求文件，评委没看到这些轮的资料', flush=True)
+    notes = [n for n in (f"作答时：{meta['stopped']}" if meta.get('stopped') else None, stopped,
+                         f'{missing} 轮找不到模型请求文件' if missing else None) if n]
+    ns = argparse.Namespace(chain=meta['chain'], profile=meta['profile'], mode=meta['mode'], judge=args.judge,
+                            judge_model=args.judge_model, reps=meta['reps'], splits=meta['splits'],
+                            sources=meta['sources'], ids=meta['ids'], live_approval=args.live_approval,
+                            rejudged_from=dict(path=str(source.resolve()), source_commit=meta.get('source_commit'),
+                                               judge=meta.get('judge')),
+                            max_cny=args.max_cny, cap_cny=args.max_cny, stopped='；'.join(notes) or None)
+    write_outputs(out, rows, ns, started)
+    if stopped:
+        print(stopped, flush=True)
+
+
 def command_inventory(args):
     dialogues = case_lib.load(args.files)
     print(json.dumps(case_lib.inventory(dialogues), ensure_ascii=False, indent=1))
@@ -283,6 +330,14 @@ def main(argv=None):
     m.add_argument('shards', nargs='+')
     m.add_argument('--out', required=True)
     m.set_defaults(func=command_merge)
+    j = sub.add_parser('judge', help='只评判：拿已跑完的作答结果换评委重判，不再作答')
+    j.add_argument('answers', help='run 或 merge 的输出目录')
+    j.add_argument('--judge', default='fake', choices=('none', 'fake', 'dashscope'))
+    j.add_argument('--judge-model', default='qwen-max')
+    j.add_argument('--live-approval', help='真评委的批准记录（谁、何时、上限）')
+    j.add_argument('--max-cny', help='评委费用硬上限（元）；真评委必填')
+    j.add_argument('--out', required=True)
+    j.set_defaults(func=command_judge)
     i = sub.add_parser('inventory')
     i.add_argument('--files', nargs='*')
     i.set_defaults(func=command_inventory)
