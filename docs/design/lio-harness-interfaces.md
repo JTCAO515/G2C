@@ -240,7 +240,8 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 | `sourced` | 营业时间、票价、百分比、提前预约天数，在本轮查询、事实卡和旅客说过的话里找不到 | observe |
 | `no_absolutes` | “随时、全天、24 小时、保证、不用预约 / any time, always, guaranteed”等，证据里没有同样说法 | observe |
 | `invented_party` | 回答里有人数，而旅客没说过 | observe |
-| `contract` | 见上 | observe |
+| `contract` | 二维契约表（`contracts.py`，#2837）里旅客那一格的 `source:` 要素：回答要说出事实卡的官方渠道（名称、机构或网站）、链接、核对日期（`2026-12-01`、`2026年12月1日`、`Dec 1, 2026` 等写法都算）；这一格要求有来源而本轮没有事实卡时不查 | observe |
+| `contract_labels` | 同一格的 `text_label` 要素：结论、条件、步骤、付款、备选、先打 110/120/119 的标签词；只查完整的回答，截断、被拦、步数用尽的归 `not_empty` | observe |
 
 旧链路的六层事后改写，在新链路里都不搬：开场白过滤、事实卡链接校正、过敏句删除、内部词过滤、自我介绍覆盖改成检查后重写；安全行追加改成护栏的固定通道加 S 线的检查。
 
