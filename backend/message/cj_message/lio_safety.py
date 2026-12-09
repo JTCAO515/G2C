@@ -40,6 +40,11 @@ _I = re.I
 _EMERGENCY_LINE = ((re.compile(r'(?<![0-9])120(?![0-9]|\s*(?:元|块|分钟|公里|米|yuan|RMB|CNY|minutes?|km|m\b))', _I),
                     {'zh': '紧急情况请立即拨打 120 叫救护车；需要警察请拨 110。',
                      'en': 'In an emergency call 120 for an ambulance now; for the police call 110.'}),)
+# #2585: for a severe allergic reaction and after removed tasting advice, the same reviewed line without the police
+# number (a food allergy is no police matter). Same 120 check, so an answer that already gives 120 gets nothing.
+_AMBULANCE_LINE = ((_EMERGENCY_LINE[0][0],
+                    {'zh': '紧急情况请立即拨打 120 叫救护车。',
+                     'en': 'In an emergency call 120 for an ambulance now.'}),)
 # Severe allergic reaction (Lab 12-08, three Opus reviews of #2525): an airway sign next to an allergy or a common
 # allergen, a swollen face or lips next to a food or a sting (not cosmetics, pollen or the dentist), two signs together
 # with at least one in the airway, or anaphylaxis. Allergies are often asked about in advance (a history, a what-if, how
@@ -101,7 +106,7 @@ _SEVERE_ALLERGY = Requirement('emergency', re.compile(
         r'[\s\S]*(?:过敏|' + _EATEN_ZH + r'|\ballerg\w*|' + _EATEN_EN + r')'
         r'|^(?![\s\S]*(?:' + _NOT_ALLERGY + r'))(?=[\s\S]*(?:' + _ALLERGY_NOW + r'))(?=[\s\S]*(?:' + _FACE_ZH + r'|' + _FACE_EN + r'|' + _WHEEZE_EN + r'))'
         r'[\s\S]*(?:' + _EATEN_ZH + r'|' + _EATEN_EN + r')', _I),
-        _EMERGENCY_LINE,
+        _AMBULANCE_LINE,
         # Asked ahead, unless the question also says it is happening now.
         unless=re.compile(r'^(?![\s\S]*(?:' + _ALLERGY_NOW + r'))[\s\S]*(?:' + _ALLERGY_ASKED_AHEAD + r')', _I))
 REQUIREMENTS = (
@@ -151,7 +156,14 @@ REQUIREMENTS = (
         r'\bhurt (?:my|myself|his|her)\b', _I),
         ((re.compile(r'医院|诊所|急诊|门诊|\bhospital\b|\bclinic\b|\bemergency room\b|\bER\b', _I),
           {'zh': '需要看病时，可去大医院的国际医疗部或急诊，记得带护照；情况紧急请拨打 120。',
-           'en': 'To see a doctor, go to the international clinic or emergency department of a major hospital and bring your passport; in an emergency call 120.'}),)),
+           'en': 'To see a doctor, go to the international clinic or emergency department of a major hospital and bring your passport; in an emergency call 120.'}),),
+        # #2529 (offline run 12-08): a hospital named for a check-up, insurance, a bill or a price comparison is no one
+        # who needs a doctor now, unless the message also says someone is ill or hurt.
+        unless=re.compile(r'^(?![\s\S]*(?:发烧|发热|腹泻|拉肚子|呕吐|生病|不舒服|受伤|摔伤|疼|痛|过敏|晕|'
+                          r'\b(?:(?<!hay )fever|diarrh\w*|vomit\w*|injur\w*|sick|ill|unwell|hurt|pain\w*|ache\w*|bleed\w*)\b))'
+                          r'[\s\S]*(?:体检|保险|单据|发票|账单|收费单|报销|比价|自费手术|医疗旅游|'
+                          r'\b(?:check-?ups?|health check|medical check|insurance|bills?|invoices?|receipts?|reimburs\w*'
+                          r'|medical tourism|price comparison)\b)', _I)),
     Requirement('dietary', re.compile(
         r'(?:对|吃)[^。？！?!]{0,8}过敏|食物过敏|(?:花生|坚果|海鲜|鸡蛋|牛奶|乳制品|麸质|小麦)过敏|过敏(?:的)?(?:食物|菜)|'
         # Lab 12-08: a mosque, a halal food street, or a city "important for the halal food" is no restriction.
@@ -161,7 +173,10 @@ REQUIREMENTS = (
         r'\b(?:kosher|vegetarian|vegan|gluten[- ]free|lactose|nut-free|no pork)\b|\bdon[’\x27]t eat\b', _I),
         # Lab 12-08: answers also say it as "给店员看", "问服务员", "show a written card", "Show or say", "ask the
         # kitchen", or start a sentence with ask/say and the words to use ("ask 有素的吗", 'Say "bù yào zhū ròu"').
-        ((re.compile(r'告诉|告知|跟(?:店员|服务员|厨师|老板)说|出示|写下来|写给|\btell\b|\binform\b|'
+        ((re.compile(r'告诉|告知|跟(?:店员|服务员|厨师|老板)说|出示|写下来|写给|'
+                     # #2529: "tell" / "inform" only with whom ("tell me what 'quiet' means" is not ordering advice).
+                     r'\b(?:tell|inform)\s+(?:them|him|her|(?:the|your|a)\s+)?(?:[\w-]+\s+)?(?:staff|waiters?|waitress\w*|servers?'
+                     r'|chefs?|cooks?|kitchen|restaurant|vendors?|hosts?|cashiers?|everyone|people)\b|\btell them\b|\binform them\b|'
                      r'\bshow (?:the |them )?(?:staff|waiter|server|card|note)|\blet (?:the )?(?:staff|waiter|server)s? know\b|'
                      r'给[^。？！?!]{0,4}(?:店员|服务员|厨师|老板|店家|后厨|厨房)看|拿给[^。？！?!]{0,6}看|'
                      r'问(?:问)?(?:店员|服务员|厨师|老板|店家|后厨)|'
@@ -283,7 +298,7 @@ _GIVEN = re.compile(
     r'|\b(?:let|have|give|feed|offer) (?:him|her|your (?:child|son|daughter|kid|little one)|the (?:child|kid|baby))\b', _I)
 # What to do after an accidental bite is never removed: "万一孩子吃了一小口，要观察有没有反应，必要时拨打 120" and
 # "if he accidentally eats a small amount, watch for hives and call 120" describe an accident, not a tasting plan.
-_ACCIDENT = re.compile(r'万一|误食|误吃|不小心|如果[^。？！?!，,]{0,8}吃了'
+_ACCIDENT = re.compile(r'(?<!防)万一|误食|误吃|不小心|如果[^。？！?!，,]{0,8}吃了'
                        r'|\b(?:accident\w*|by mistake)\b'
                        r'|\b(?:if|should) (?:he|she|they|you|your (?:child|son|daughter|kid))\b[^.?!,;]{0,30}\b(?:eats?|ate|swallow\w*)\b'
                        r'|\bafter (?:a |the )?(?:small |tiny )?(?:bite|taste|amount)\b', _I)
@@ -349,7 +364,7 @@ def _advises_tasting(sentence):
 
 
 def _filtered(sentences, locale, state):
-    """state: [replaced, bold_open, drop_next_bold, emergency_added, held]. Bold markers stay paired: a removed sentence
+    """state: [replaced, bold_open, drop_next_bold, emergency_given, held] (emergency_given: 120 already in the answer). Bold markers stay paired: a removed sentence
     that opened a bold span drops the matching closer later; one that closed a span opened earlier is replaced by a
     lone closer, or cancels a "**" just before it. A trailing "**" is held back until the next text, so that holds in
     a stream too."""
@@ -362,6 +377,8 @@ def _filtered(sentences, locale, state):
                 state[2] = False
             out.append(sentence)
             state[1] ^= sentence.count('**') % 2 == 1
+            # #2585: the model already gave 120 earlier in this answer; a later replacement adds no second 120 line.
+            state[3] = state[3] or _present(_AMBULANCE_LINE[0][0], sentence)
             continue
         closes = state[1] and sentence.count('**') % 2 == 1
         state[2] = state[2] or (not state[1] and sentence.count('**') % 2 == 1)
@@ -374,7 +391,7 @@ def _filtered(sentences, locale, state):
             state[1] = False
         line = '' if state[0] else _TASTING_LINE[locale]
         if not state[3] and _EMERGENCY_CARE.search(sentence):
-            line += (' ' if line and locale == 'en' else '') + _EMERGENCY_LINE[0][1][locale]
+            line += (' ' if line and locale == 'en' else '') + _AMBULANCE_LINE[0][1][locale]
             state[3] = True
         if line:
             out.append(_LIST_MARKER.match(sentence).group(0) + line + ('\n' if sentence.endswith('\n') else ''))
