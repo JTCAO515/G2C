@@ -39,29 +39,40 @@ _PLAN_WORDS = re.compile(
 
 
 # #2807: what lets a turn through. A request form anywhere keeps it in the plan flow, even with a question word.
+# English words are delimited by (?<![a-z]) / (?![a-z]) rather than \b, so they also count next to Chinese characters
+# (\b does not fire between a Chinese character and a Latin letter). Curly apostrophes are straightened first.
 _REQUEST = re.compile(
-    r'把|将.{0,10}(?:放|挪|换|改|安|排)|挪|放在|放到|安在|排在|多玩|多待|多呆|多住|少去|少玩|别去|不太想|不想|想去|想看|想玩|想要|'
-    r'我们想|我想|我要|我们要|算了|休息|晚点|早点|晚一点|早一点|只玩|只去|半天|一整天|能不能别|可不可以不|可以不去|能不去|帮我|给我|'
+    r'把|将.{0,10}(?:放|挪|换|改|安|排)|挪|放在|放到|安在|排在|多玩|多待|多呆|多住|多去|都去|少去|少玩|别去|不太想|不想|想去|想看|想玩|想要|'
+    r'我们想|我想|我要|我们要|我们|咱们|算了|休息|晚点|早点|晚一点|早一点|只玩|只去|半天|一整天|整个上午|整个下午|整天|'
+    r'能不能别|可不可以不|可以不去|能不去|帮我|给我|砍|删|替换|保留|缩短|压缩|延长|合并|改天|推迟|延后|提前出发|顺路|'
+    r'比较好|更好|更值得|值得加|有没有必要|有没有可能|有没有办法|哪天|哪一天|出发|'
     r'再来|再去|还有别的|别的景点|其他景点|推荐|建议|怎么玩|玩几天|待几天|呆几天|几天合适|先去|后去|最后|第一站|'
-    r"\blet'?s\b|\blet us\b|\b(?:can|could|would|shall|should) (?:we|you)\b|\bwe(?:'d| would| want| wanna)\b|"
-    r"\bi(?:'d| would) (?:like|prefer|rather)\b|\bi want\b|\bprefer|\bas well\b|\balso\b|\btoo\b|\bshorten|\blengthen|"
-    r'\bleave out\b|\bstay longer\b|\bstart (?:later|earlier)\b|\bfirst\b|\blast\b|\bnext\b|\brecommend|\bsuggest|\bplease\b|\bmake it\b|\bput\b|\bmore\b|\bless\b',
+    r"(?<![a-z])(?:let'?s|let us|we|we'd|we'll|we're|us|our|ours|i'd|i want|i would|prefer\w*|as well|also|too|"
+    r'shorten\w*|lengthen\w*|leave out|stay(?:ing)? longer|start (?:later|earlier)|first|last|next|recommend\w*|suggest\w*|'
+    r'please|make it|put|more|less|possible|ok|okay|alright|have to|has to|need to go|any way|anyway|room for|which day|'
+    r'better|best|worth|ditch|switch|postpone|delay|enough|both|order|sleep in|on the way|have time|time for|full day|'
+    r'half day|make sense|instead|rather|skip|cut|squeeze|fit)(?![a-z])|'
+    r'(?<![a-z])(?:can|could|would|shall|should|will) (?:we|you|it be)(?![a-z])',
     re.I)
 _FACT_QUESTION = re.compile(
     r'几点|几号|多少钱|多少|多久|多长时间|多远|多大|怎么(?:去|走|坐|乘|买|付|办|用|订|约|预约|换|退|联系|叫|打车|过去|到|进)|'
     r'如何(?:去|走|买|付|办|用|预约)|在哪|哪里|哪儿|哪个|哪家|哪些|什么|啥|为什么|是不是|有没有|需不需要|要不要(?:预约|买票|门票|排队|带|现金|护照)|'
     r'需要.{0,12}吗|(?:预约|门票|排队|签证|现金|护照|身份证|开门|开放|关门|营业|闭馆|收费|免费|安全|冷|热|下雨|好吃|拥挤|人多|贵|便宜|'
-    r'远|近|允许|能进|能带|能用|可以用|可以带|可以刷|能刷|支持|接受|收|能拍照|可以拍照|有WiFi|有wifi|有信号).{0,6}吗|'
-    r"^\s*(?:is|are|was|were|does|do|did|will|has|have)\b|\b(?:how much|how many|how long|how far|how do i|how can i|"
-    r"how to|what time|when (?:does|do|is|are)|where (?:is|are|can i|do i)|what(?:'s| is| are)|which|why|is it|is there|"
-    r'are there|do i need|does it|should i|can i (?:pay|use|bring|take photos|buy|get|enter|book|change money|withdraw|'
-    r'charge|drink|find|take (?:a |the )?(?:plane|flight|train|bus|taxi|metro|subway)))\b',
+    r'远|近|允许|能进|能带|能用|可以用|可以带|可以刷|能刷|支持|接受|收|能拍照|可以拍照|有WiFi|有wifi|有信号|能绑|可以绑|能喝|可以喝|'
+    r'能吃|可以吃|叫车|办.{0,6}卡|适合.{0,12}).{0,10}吗|(冷|热|贵|远|近|难|累|挤|安全|方便|好吃|好玩)不\1|'
+    r'有.{0,8}(?:地方|厕所|洗手间|餐厅|吃的|商店|寄存|储物柜|充电).{0,4}吗|'
+    r"^\W*(?:(?:hey|hi|hello|so|and|ok|okay|sorry)\W+)?(?:is|are|was|were|does|do|did|will|has|have)(?![a-z])|"
+    r"(?<![a-z])(?:how much|how many|how long|how far|how do i|how can i|how to|what time|when (?:does|do|is|are)|"
+    r"where (?:is|are|can i|do i)|what(?:'s| is| are| was)|which|why|is it|is there|are there|do i need|does it|should i|"
+    r'any tips|can i (?:pay|use|bring|take photos|buy|get|enter|book|change money|withdraw|charge|drink|find|'
+    r'take (?:a |the )?(?:plane|flight|train|bus|taxi|metro|subway)))(?![a-z])',
     re.I)
 
 
 def plain_fact_question(text):
     """True when the words are clearly a question about a fact and not a request about the plan (#2807)."""
-    return (bool(_FACT_QUESTION.search(text)) and not _REQUEST.search(text) and not _PLAN_WORDS.search(text))
+    straight = text.replace('\u2019', "'").replace('\u2018', "'")
+    return (bool(_FACT_QUESTION.search(straight)) and not _REQUEST.search(straight) and not _PLAN_WORDS.search(text))
 
 
 def planning_consult_enabled():

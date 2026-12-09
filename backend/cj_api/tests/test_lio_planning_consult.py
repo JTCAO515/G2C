@@ -126,11 +126,21 @@ class PlanningConsult(unittest.TestCase):
                  'Can we leave out the temple?', 'Is it possible to stay longer at the market?', 'Can we add a night market?',
                  'Is it OK to skip the temple?', 'Could the panda base be on day one?', 'Can we see Leshan?',
                  'Should we drop the museum?', 'Can I swap the zoo for a hike?', 'Can we sleep in tomorrow?',
-                 'Can I visit the opera on the last night?', 'Is there time to add Leshan?')
+                 'Can I visit the opera on the last night?', 'Is there time to add Leshan?',
+                 # #2830 review: polite English forms, curly apostrophes, cut/keep/compress, mixed scripts.
+                 '哪些景点可以砍掉？', '有没有办法多去一个景点？', '熊猫基地需要整个上午吗？能缩短吗？', '都江堰换青城山是不是更好？',
+                 '春熙路这站有没有必要保留？', '宽窄巷子要逛多久？能压缩成一小时吗？', '什么时候出发比较好，八点还是十点？',
+                 'Is it possible to visit both the zoo and the panda base?', 'Do we have to go to the museum?',
+                 'Which day is best for Leshan?', 'Does it make sense to ditch the opera?', 'Will we have time to see the giant Buddha?',
+                 'Is there room for a cooking class?', 'We\u2019d like to visit Leshan, is it far?', 'Let\u2019s see the zoo, is it open?',
+                 '乐山大佛多远，can we顺路去吗', '门票多少钱，能as well去乐山吗')
         answered = ('故宫需要提前预约吗？', '故宫周一开门吗？', '熊猫基地几点开门？', '成都有什么好吃的？', '故宫不要门票吗',
                     '火锅店要排队吗', '熊猫基地离市区多远？', '能用支付宝吗？', 'How much is the Forbidden City ticket?',
                     'Do I need cash or is Alipay fine?', 'What should I wear in December?', 'Is the metro safe at night?',
-                    'Can I pay by card at the zoo?', 'Where can I buy a SIM card?', 'What time does the panda base open?')
+                    'Can I pay by card at the zoo?', 'Where can I buy a SIM card?', 'What time does the panda base open?',
+                    '成都地铁可以用Apple Pay吗？', '十二月成都冷不冷？', '熊猫基地里面有吃饭的地方吗？', '地铁上可以喝水吗？',
+                    '熊猫基地适合带小孩去吗？', 'Any tips for haggling at the market?', 'Hey, is the zoo open today?',
+                    'What\u2019s the ticket price for the zoo?', 'Is there a left-luggage office at the station?')
         self.assertEqual([text for text in stays if plain_fact_question(text)], [])
         self.assertEqual([text for text in answered if not plain_fact_question(text)], [])
         # End to end, a request said as a question keeps the plan; a factual question is answered.
