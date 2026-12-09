@@ -175,8 +175,9 @@ def test_machine_readable_values_for_trip_checks():
 
 def test_country_cards_follow_policy_dates():
     rules = copy.deepcopy(arrival.load_rules())
-    checked = arrival.review_due(rules) - timedelta(days=rules['review_every_days'])
     uk = next(row for row in rules['policies'] if row['id'] == 'uk-canada-visa-free-2026')
+    # The policy's own check day: the file's can be later once another policy is re-checked.
+    checked = date.fromisoformat(uk['checked_at'])
     gb = next(row for row in rules['countries'] if row['code'] == 'GB')
     # Not yet in force on the check day: listed with its start day.
     uk['valid_from'] = (checked + timedelta(days=60)).isoformat()

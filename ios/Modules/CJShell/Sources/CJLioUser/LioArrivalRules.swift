@@ -151,6 +151,9 @@ struct LioArrivalDecision: Equatable, Sendable {
     let outcome: Outcome
     let sources: [LioArrivalSource]
     let checkedAt: LioArrivalDay
+    /// For `.checkOfficial(.stayAtLimit)`: the policy the plan is one day over, so the question card can name it and
+    /// its limit (A-5 #2849). Nil for every other outcome.
+    var limitPolicy: LioArrivalPolicy? = nil
 }
 
 /// Entry rules bundled as `LioArrivalRules.v1.json`. Every rule names an official source and the day it was
@@ -193,8 +196,10 @@ struct LioArrivalRules: Decodable, Equatable, Sendable {
     func policy(_ id: String) -> LioArrivalPolicy? { policies.first { $0.id == id } }
     func country(_ code: String) -> LioArrivalCountry? { countries.first { $0.code == code } }
 
+    /// The first day the rules count as possibly changed: from this day on nothing is answered from them. The same
+    /// day the booking rules go stale (A-5 #2849; stop 6 approved, reminders 539).
     var reviewDue: LioArrivalDay { checkedAt.adding(days: reviewEveryDays) }
-    func isOverdue(today: LioArrivalDay) -> Bool { today > reviewDue }
+    func isOverdue(today: LioArrivalDay) -> Bool { today >= reviewDue }
 
     func evaluate(_ trip: LioArrivalTrip, today: LioArrivalDay) -> LioArrivalDecision {
         guard let country = country(trip.countryCode) else {
@@ -214,7 +219,8 @@ struct LioArrivalRules: Decodable, Equatable, Sendable {
         if isOverdue(today: today) { return decision(.checkOfficial(.overdueForReview)) }
 
         let own = country.policies.compactMap(policy)
-        var ended = false, mayEnd = false, atLimit = false
+        var ended = false, mayEnd = false
+        var atLimit: LioArrivalPolicy?
         for kind in [LioArrivalPolicy.Kind.visaFree, .transit] {
             for policy in own where policy.kind == kind {
                 if kind == .transit && !trip.onwardToThirdCountry { continue }
@@ -224,11 +230,15 @@ struct LioArrivalRules: Decodable, Equatable, Sendable {
                     if trip.arrival > until { ended = true; continue }
                     if trip.lastDay > until { mayEnd = true; continue }
                 }
-                if trip.stayDays == policy.maxStayDays + 1 { atLimit = true; continue }
+                if trip.stayDays == policy.maxStayDays + 1 { atLimit = atLimit ?? policy; continue }
                 return decision(kind == .visaFree ? .visaFree(policy) : .transit(policy))
             }
         }
-        if atLimit { return decision(.checkOfficial(.stayAtLimit)) }
+        if let atLimit {
+            var found = decision(.checkOfficial(.stayAtLimit))
+            found.limitPolicy = atLimit
+            return found
+        }
         if mayEnd { return decision(.checkOfficial(.policyMayEndDuringTrip)) }
         if ended { return decision(.checkOfficial(.policyEnded)) }
         switch country.otherwise {
