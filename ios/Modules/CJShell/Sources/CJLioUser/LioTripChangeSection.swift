@@ -39,6 +39,9 @@ final class LioTripChangeBoard {
     func receive(_ proposals: [JourneyV1.Proposal]) {
         let pending = Set(proposals.map(\.proposalRef))
         var kept = flows.filter { pending.contains($0.proposalRef) || $0.wasSent }
+        // A kept card whose proposal left can send nothing more (#2939 review): a refused one would otherwise
+        // still offer its buttons and its outlines.
+        for flow in kept where !pending.contains(flow.proposalRef) { flow.end() }
         let known = Set(kept.map(\.proposalRef))
         for proposal in proposals where !known.contains(proposal.proposalRef) {
             kept.append(LioTripChangeFlow(proposal: proposal, journey: journey, language: language))
@@ -50,7 +53,7 @@ final class LioTripChangeBoard {
     /// no longer suggestions (accepted ones are the trip now), so it marks nothing.
     var touchedStops: Set<String> {
         flows.reduce(into: Set<String>()) { result, flow in
-            if flow.isChoosing || { if case .review = flow.status { true } else { false } }() {
+            if flow.isChoosing || flow.isReviewing {
                 result.formUnion(flow.touchedStops)
             }
         }

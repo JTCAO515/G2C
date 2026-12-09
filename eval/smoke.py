@@ -23,6 +23,7 @@ from real import (ROOT, STATE, save, keychain, private_database, tcp_app, run_ca
                   DashScopeConfig, M4_BASE, M4_MODEL, AuthorizationBudget, ABI,
                   dev_auth, local_run_context)
 from real import create_real_services, NETWORK
+from multiturn.amap_quota import allow_live_amap
 from hk import active as hk_active
 from hk import source_candidate, require_output
 from hk import source_info
@@ -287,7 +288,9 @@ def require_full_ready(path, candidate):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--allow-live-amap',help='允许用现网高德 key 的批准记录（#2928）；不给就在读 key 前停')
     args=parser.parse_args()
+    allow_live_amap(args.allow_live_amap)
     if args.output.exists():
         print('READ_ONLY: original smoke retained; no request/retry');return 0
     if claimed('smoke'):
