@@ -3,6 +3,7 @@ from decimal import Decimal
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from eval.multiturn import cases as case_lib
@@ -356,6 +357,21 @@ class ProfileTest(unittest.TestCase):
         self.assertEqual(load_profile('main-default')['env'], {'CJ_MODEL_PROVIDER': 'deepseek'})
         with self.assertRaises(ValueError):  # #2687 合并前拒跑
             load_profile('new-chain')
+
+    def test_the_live_amap_key_needs_its_own_approval(self):
+        # reminders 560: the local g2c-amap-web-key is the Hong Kong worker's key.
+        from eval.multiturn import keychain
+        from eval.multiturn.local_chain import AMAP_NATIVE, amap_access
+        from cj_api.real_services import NATIVE_TOOLS
+        live, other = 'synthetic-live-amap-key', 'synthetic-eval-amap-key'
+        with patch.object(keychain, 'LIVE_AMAP_FINGERPRINTS', frozenset({keychain.fingerprint(live)})):
+            key, tools = amap_access(live, None)
+            self.assertEqual((key, tools), ('eval-amap-disabled-live-key', False))
+            self.assertEqual(amap_access(live, 'reminders 999'), (live, True))
+            self.assertEqual(amap_access(other, None), (other, True))
+        self.assertEqual(AMAP_NATIVE, {'place_search', 'place_detail', 'place_route', 'weather'})
+        self.assertTrue(AMAP_NATIVE < NATIVE_TOOLS and NATIVE_TOOLS - AMAP_NATIVE == {'fact'})  # visitor_fact rides on fact
+        self.assertEqual(keychain.LIVE_AMAP_FINGERPRINTS, {'5086f9598d68'})
 
     def test_live_mode_needs_an_approval_record(self):
         from eval.multiturn.local_chain import LocalChain
