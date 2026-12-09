@@ -165,7 +165,9 @@ private struct LioPrivacyPage: ViewModifier {
     let on: Bool
     func body(content: Content) -> some View {
         if on {
+            // R1 (#2782): an inline title like the Lio tool pages, not the system large title.
             content.lioPage().foregroundStyle(LioTheme.ink).tint(LioTheme.porcelain)
+                .navigationBarTitleDisplayMode(.inline)
         } else {
             content
         }

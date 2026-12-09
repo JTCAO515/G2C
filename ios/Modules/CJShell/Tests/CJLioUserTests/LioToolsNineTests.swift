@@ -62,4 +62,15 @@ struct LioToolsNineTests {
         #expect(LioTool.hotels.name(.chinese) == "住")
         #expect(LioTool.transport.name(.chinese) == "大交通")
     }
+
+    /// #2675 (#2769 review): only the grouped layout lets a lone card fill its row. With the switch off the flat
+    /// grid keeps main's layout: nine cards in two columns, the ninth in one column.
+    @Test func loneCardFillsRowOnlyWhenGrouped() {
+        let cards = LioToolCatalog.cards(Self.everything)
+        let lastRow = cards.count % 2 == 0 ? 2 : 1
+        #expect(lastRow == 1)
+        #expect(!LioToolCatalog.cardSpansRow(cardsInRow: lastRow, grouped: false))
+        #expect(LioToolCatalog.cardSpansRow(cardsInRow: 1, grouped: true))
+        #expect(!LioToolCatalog.cardSpansRow(cardsInRow: 2, grouped: true))
+    }
 }

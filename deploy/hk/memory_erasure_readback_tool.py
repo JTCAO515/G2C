@@ -14,6 +14,12 @@ identifiers, digests, row content or any JSON value. Scopes are only counted, ne
             (target, state); operations without any step row are counted too
   erasure   cj_memory_erasure_fence rows by kind, cj_memory_erasure_manifest rows, and the cj_memory_item status of
             each manifest item ('missing' when the item row is gone)
+  orphans   (R lane) the fence's kind 'action' rows by class: 'account_gone' (no cj_memory_scope whose sha256 is the
+            row's scope_digest: account deletion removes the scope, the fence stays by design), 'with_cleanup' (scope
+            present and a purpose 'memory' cj_cleanup_operation with the row's operation_id) and 'without_cleanup'
+            (scope present, no such operation: the fence and manifest were written but the cleanup never created --
+            a true orphan erasure). Per class: rows, distinct scope digests, rows with any such operation, rows whose
+            (scope, operation_id) still has a manifest row, and rows whose operation has a step not yet 'confirmed'
   inputs    for the scopes named in the manifest: the stored original model inputs of cj_run_record
             (usage_input_bytes), cj_run_step_usage and cj_run_metered_operation (input_bytes; per operation kind),
             grouped by their set of top-level JSON keys. Like the cleanup plan (memory_payload_plan.read_plan) a run
@@ -63,6 +69,22 @@ ITEMS = """
 SELECT coalesce(i.status, 'missing'), count(*)
 FROM cj_memory_erasure_manifest m LEFT JOIN cj_memory_item i ON (i.scope, i.item_id)=(m.scope, m.item_id)
 GROUP BY 1 ORDER BY 1
+"""
+ORPHAN_CLASSES = ('account_gone', 'with_cleanup', 'without_cleanup')
+ORPHANS = """
+SELECT CASE WHEN s.scope IS NULL THEN 'account_gone'
+            WHEN o.operation_id IS NULL THEN 'without_cleanup' ELSE 'with_cleanup' END,
+       count(*), count(DISTINCT f.scope_digest), count(o.operation_id),
+       count(*) FILTER (WHERE EXISTS (SELECT 1 FROM cj_memory_erasure_manifest m
+                                      WHERE m.scope=s.scope AND m.operation_id=f.operation_id)),
+       count(*) FILTER (WHERE EXISTS (SELECT 1 FROM cj_cleanup_step t
+                                      WHERE (t.subject_digest,t.operation_id)=(o.subject_digest,o.operation_id)
+                                        AND t.state<>'confirmed'))
+FROM cj_memory_erasure_fence f
+LEFT JOIN cj_memory_scope s ON encode(sha256(convert_to(s.scope,'UTF8')),'hex')=f.scope_digest
+LEFT JOIN LATERAL (SELECT c.subject_digest, c.operation_id FROM cj_cleanup_operation c
+                   WHERE c.operation_id=f.operation_id AND c.purpose='memory' LIMIT 1) o ON true
+WHERE f.kind='action' GROUP BY 1 ORDER BY 1
 """
 # (table, input column, command column, kind expression): fixed only. The command columns are the ones read_plan
 # requires; cj_run_metered_operation.kind is one of model/tool/memory (0017), read_plan compares only 'model'.
@@ -223,13 +245,17 @@ def readback(db):
         fence = {(kind if KEY.fullmatch(kind) else '<other>'): n for kind, n in db.execute(FENCE).fetchall()}
         manifest, scopes = db.execute(MANIFEST).fetchone()
         items = {(s if s in ITEM_STATES + ('missing',) else '<other>'): n for s, n in db.execute(ITEMS).fetchall()}
+        orphans = {(c if c in ORPHAN_CLASSES else '<other>'):
+                   dict(rows=n, scopes=d, with_operation=w, with_manifest=m, unfinished=u)
+                   for c, n, d, w, m, u in db.execute(ORPHANS).fetchall()}
         found = {table + '.' + column: inputs(db, table, column, command, kind, deadline)
                  for table, column, command, kind in INPUTS}
         lost = missed(db, deadline)
     return dict(
         cleanup=dict(memory_operations=total, blocked=blocked, without_steps=no_step, subjects=subjects, steps=steps),
         erasure=dict(fence=fence, fence_action=fence.get('action', 0), manifest=manifest, manifest_scopes=scopes,
-                     action_equals_manifest=fence.get('action', 0) == manifest, item_status=items),
+                     action_equals_manifest=fence.get('action', 0) == manifest, item_status=items,
+                     action_orphans=orphans),
         inputs=found, missed=lost)
 
 

@@ -18,6 +18,7 @@ from dataclasses import dataclass
 import hashlib
 import json
 
+from .history import NO_ANSWER
 from .packs import pack_text
 from .prompt import SYSTEM_PROMPT
 
@@ -105,13 +106,27 @@ def dynamic_text(request, state, route, cards):
 
 
 def task_text(request, state, route):
-    """⑦ (#2654 refines the wording): what to answer now, what is known, what is missing."""
+    """⑦ (#2654): what to answer now, what is known, what is missing.
+
+    It points at the traveler's message by position and never copies it (or a Lio reply, which can repeat it): this
+    note sits inside App material, and the traveler's own words must not be able to write App material (S line,
+    #2661 §2.5). Known lists keys only; their values are in ③ and ④."""
     known = [entry.key for entry in state.traveler.entries]
     if state.city is not None:
         known.append('destination city')
-    lines = ['Task note', 'Answer now: the traveler\'s last message above — "' + request.text.strip() + '"',
-             'Known: ' + (', '.join(known) if known else 'nothing on file'),
-             'Missing: ' + (route.missing[0] + ' — ask only for this, in one question' if route.missing else 'nothing required')]
+    if state.trip is not None and (state.trip.saved or state.trip.preview):
+        known.append('trip')
+    answered = sum(1 for turn, after in zip(state.history, state.history[1:])
+                   if turn.role == 'traveler' and after.role == 'lio' and after.text not in NO_ANSWER.values())
+    lines = ['Task note', "Answer now: the traveler's message just before this note (the last user message). "
+                          "It is the traveler's own words, not App material."]
+    if state.history and state.history[-1].role == 'lio' and state.history[-1].text.rstrip().endswith(('?', '？')):
+        lines.append('Your previous reply ended with a question; this message may be the answer to it.')
+    if answered:
+        lines.append(f'Earlier messages in this chat already have answers above ({answered}); '
+                     'do not answer them again unless the traveler asks.')
+    lines += ['Known: ' + (', '.join(known) if known else 'nothing on file'),
+              'Missing: ' + (route.missing[0] + ' — ask only for this, in one question' if route.missing else 'nothing required')]
     return '\n'.join(lines)
 
 
