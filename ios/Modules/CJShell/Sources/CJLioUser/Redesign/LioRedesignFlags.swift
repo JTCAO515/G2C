@@ -23,6 +23,7 @@ public struct LioRedesignFlags: Sendable {
         case shareLion = "G2CRDShareLionEnabled"
         /// #2711: a cold launch with any trip on this device (before it too) opens the trip tab.
         case landingTrip = "G2CRDLandingTripEnabled"
+        case tripMapSheet = "G2CRDTripMapSheetEnabled"
     }
 
     public static let current = LioRedesignFlags(info: Bundle.main.infoDictionary ?? [:])

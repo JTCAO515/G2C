@@ -13,7 +13,8 @@ ticket. Without a stated nationality, Lio asks for it once. After the file's
 review date, Lio draws no conclusion and points to the official channels, the
 same way the App does. A question that also asks for a plan is left to the
 planning path (multi-task handling is W2-8); a stay length alone does not ask
-for a plan.
+for a plan. With a stay length, a message is an entry question when it names
+the passport or asks straight out whether a visa is needed (#2581).
 
 A passport the file does not list gets no conclusion: Lio says the list does
 not cover it and names the Chinese embassy or consulate and the 12367 hotline.
@@ -41,8 +42,13 @@ _CARD = re.compile(r'入境卡|入境登记卡|\barrival card\b|\bentry card\b|\
 _PLAN = re.compile(r'规划|行程|攻略|(?:帮|给)(?:我|我们)[^。？?!！]{0,15}(?:安排|路线)|'
                    r'安排[^，,。？?!！]{0,10}[0-9一二三四五六七八九十两]+\s*天|\bitinerar\w*|\bplan\b(?!\s+(?:to|on)\b)|'
                    r'\b(?:make|build|suggest|draft|arrange)\b[^.?!]{0,30}\b\d+[- ]days?\b', re.I)
-# A stay length reads as a plan request unless the traveler also says whose passport it is.
+# A stay length reads as a plan request unless the traveler also says whose passport it is, or asks straight
+# out whether a visa is needed (#2581 Part 2: the nationality then comes from earlier messages, or Lio asks for it).
 _STAY = re.compile(r'[0-9一二三四五六七八九十两]+\s*天|\b\d+\s*days?\b', re.I)
+_VISA_ASKED = re.compile(r'(?:需要|要|用|得|须)办?签证|(?:需|要|用)不(?:需|要|用)办?签证|签证(?:要不要|需不需要|用不用)办?|'
+                         r'免签吗|免不免签|(?:能|可以|可不可以|能不能|是否|算不算)免签|'
+                         r'\b(?:need|needs|needed|require|requires|required)\b[^.?!]{0,20}\bvisas?\b|'
+                         r'\bvisas?\b[^.?!]{0,10}\b(?:needed|required)\b|\bvisa[- ]free\b', re.I)
 _PASSPORT_SAID = re.compile(r'护照|国籍|我(?:们)?是[\u4e00-\u9fff]{2,6}人|\b[Pp]assports?\b|\b[Cc]itizens?\b|'
                             r"\b(?:I am|I'm|I’m|[Ww]e are|[Ww]e're|[Ww]e’re)\s+(?:an?\s+)?[A-Z][a-z]+(?:an|ish|ese)\b")
 
@@ -191,7 +197,8 @@ class EntryReply:
 
 def entry_question(text):
     """'card', 'visa' or None. A plan request goes to the planning path."""
-    if _PLAN.search(text) or (_STAY.search(text) and not _PASSPORT_SAID.search(text) and not _nationality_said(text)):
+    if _PLAN.search(text) or (_STAY.search(text) and not _VISA_ASKED.search(text) and not _PASSPORT_SAID.search(text)
+                              and not _nationality_said(text)):
         return None
     if _CARD.search(text):
         return 'card'

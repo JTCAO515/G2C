@@ -8,11 +8,12 @@ from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import logging
+import os
 import re
 import threading
 from psycopg import Error as DatabaseError
 
-from .domain import Context, Conflict, InvalidInput, Unavailable, CommitUnknown
+from .domain import Context, Conflict, InvalidInput, Unavailable, CommitUnknown, StoredMemoryUnusable
 from .operation import OperationWithheld
 
 
@@ -45,6 +46,17 @@ class Selection:
 
 
 _LEGACY_CONTEXT=object()
+FENCE_ONLY='CJ_LIO_MEMORY_FENCE_ONLY'
+
+
+def fence_only_enabled():
+    """#2622 switch, read at each capture: exactly `on` turns it on; `off` (the default) and any other value are off, and an
+    unknown value is one audit line, never a failed capture."""
+    value = os.environ.get(FENCE_ONLY, 'off')
+    if value not in ('off', 'on'):
+        logging.getLogger('cj_usage.audit').warning('LIO_MEMORY_FENCE_ONLY_INVALID value_length=%d mode=off', len(value))
+        return False
+    return value == 'on'
 _SLOT = re.compile(r'[a-z][a-z0-9_.-]{0,63}')
 _OLDEST = datetime.min.replace(tzinfo=timezone.utc)
 
@@ -175,6 +187,8 @@ class RuntimeMemory:
         except OperationWithheld as error:
             raise RuntimeUnknown('memory capture withheld') from error
         except (InvalidInput, Conflict, Unavailable) as error:
+            if isinstance(error, StoredMemoryUnusable) and principal is not None and fence_only_enabled():
+                return self._fence_only(binding, context, principal, guard, error)
             raise RuntimeDenied('memory capture unavailable') from error
         except (CommitUnknown, DatabaseError) as error:
             raise RuntimeUnknown('memory capture outcome unavailable') from error
@@ -189,14 +203,49 @@ class RuntimeMemory:
                 binding.run_id, total, len(dropped), slots, size, selected.max_bytes)
         return RuntimeRun(self, binding, principal, snapshot, payload,context=context)
 
+    def _fence_only(self, binding, context, principal, guard, error):
+        """#2622: stored Memory that cannot be read gives this RUN no Memory at all, with every fence kept.
+
+        The payload is the empty envelope; no stored item is parsed. The snapshot holds no item and the scope epoch read
+        here, under the same reference lease and a fresh check of the same principal; every hold() compares that epoch
+        (a save, edit, pause, withdrawal or erasure during the RUN bumps it, so publication fails) and re-checks the
+        principal, and a history run still checks its original references and the erasure actions on every effect.
+        Only data faults reach here (StoredMemoryUnusable); configuration, identity, owner and lease denials do not."""
+        try:
+            guard('runtime_fence_only')
+            with self.service.repository.transaction() as tx:
+                epoch = tx.lock_scope()
+            payload = compact({'version': self.payload_version, 'items': []}, allow_nan=True)
+            if len(payload) > self.selection.max_bytes:
+                raise InvalidInput('memory selection budget below the empty envelope')
+        except (InvalidInput, Conflict, Unavailable) as denied:
+            raise RuntimeDenied('memory capture unavailable') from denied
+        except (CommitUnknown, DatabaseError) as unknown:
+            raise RuntimeUnknown('memory capture outcome unavailable') from unknown
+        # The class name only: never the stored bytes, a message, an id or a slot.
+        logging.getLogger('cj_usage.audit').warning('LIO_MEMORY_DEGRADED run_id=%s reason=unusable error=%s',
+                                                    binding.run_id, type(error).__name__)
+        return RuntimeRun(self, binding, principal, Context((), epoch), payload, context=context, epoch_only=True)
+
 
 class RuntimeRun:
-    """Host-owned captured input; each publication requires a new canonical lease."""
-    def __init__(self, owner, binding, principal, snapshot, payload,*,context=_LEGACY_CONTEXT):
+    """Host-owned captured input; each publication requires a new canonical lease.
+
+    `epoch_only` (#2622, from `RuntimeMemory._fence_only`): the run gave the model no Memory because the stored items
+    could not be read; its hold compares the scope epoch instead of re-reading those items."""
+    def __init__(self, owner, binding, principal, snapshot, payload,*,context=_LEGACY_CONTEXT,epoch_only=False):
         self.owner, self.binding, self.principal = owner, binding, principal
         self.snapshot, self.payload = snapshot, payload
         self.context=binding.conversation_id if context is _LEGACY_CONTEXT else context
+        self.epoch_only = epoch_only is True
         self._check = None
+
+    def _require_memory(self, tx):
+        if self.epoch_only:
+            if tx.lock_scope() != self.snapshot.epoch:
+                raise Conflict('memory epoch changed')
+            return
+        tx.require_current(self.snapshot,self.owner.selection.subject,self.context)
 
     def _check_additional(self,tx):
         pass
@@ -221,7 +270,7 @@ class RuntimeRun:
                             raise RuntimeDenied('memory lease expired')
                         if owner.guard('runtime_publication') != self.principal:
                             raise RuntimeDenied('memory identity changed')
-                        tx.require_current(self.snapshot,owner.selection.subject,self.context)
+                        self._require_memory(tx)
                         self._check_additional(tx)
                     check()
                     self._check=check
