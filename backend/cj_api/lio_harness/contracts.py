@@ -24,8 +24,9 @@ must be left out of that recheck, or stay `observe`.
 `requires`: what must be true before the cell is checked at all. `('source',)`: the turn has a fact card with a
 source; without one there is nothing to name, and the cell is skipped.
 
-`fallback`: the conservative tiers, in order, once retries run out: `failure.conservative` tries the traveler cell's
-tiers one by one and the first whose conditions hold answers (#2655, #2656). Every traveler cell ends with `plain`
+`fallback`: the conservative tiers once retries run out: `failure.conservative` tries the traveler cell's tiers one by
+one and the first whose conditions hold answers (#2655, #2656). `validate` keeps them in the order of `TIERS`, so a
+cell chooses which tiers, not their order. Every traveler cell ends with `plain`
 (checked when failure.py loads). A missing element first goes back to the model with a `contract_missing:<element>`
 problem; only when retries are spent does the fallback run. The `ask_card` tier also needs a host that shows cards
 (`Ports.shows_cards`), a confirmed city, a question kind with a card line (`failure.ASK_NEARBY`), an answer not stopped

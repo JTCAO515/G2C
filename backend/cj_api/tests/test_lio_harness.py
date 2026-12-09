@@ -937,7 +937,7 @@ class Failure(unittest.TestCase):
         from cj_api.lio_harness.router import Route
         for intent in intents.INTENTS:
             self.assertEqual(failure.fallback(Route(intent)), contracts.cell(intent.contract).fallback, intent.key)
-        self.assertEqual(failure.TIERS, contracts.TIERS)
+        self.assertEqual(failure.HANDLED, contracts.TIERS)
         draft = SimpleNamespace(text='Fine. It opens at 9.', sources=())
         cut = [Problem('unsourced_fact', 'm', quote='It opens at 9.')]
         state = TurnState(city=City('上海', '310000'))
@@ -954,7 +954,8 @@ class Failure(unittest.TestCase):
                          ['ask_card', 'ask_card', 'official', 'plain', 'plain'])
         # The official tier is the policy contract's: a fact card source does not make it for a plain question.
         self.assertEqual(tier('general', (), shows=False), 'plain')
-        # The order is the contract's: with ask_card before trimmed, a trimmable answer still gets the card.
+        # conservative() reads the cell, not a fixed order of its own. contracts.validate would refuse this cell (a
+        # cell's order is that of TIERS); patched in after the check, it only shows that nothing in failure.py is fixed.
         swapped = dict(contracts.CONTRACTS['plain'], traveler=contracts.Contract('plain', 'traveler',
                                                                                fallback=('ask_card', 'trimmed', 'plain')))
         with patch.dict(contracts.CONTRACTS, plain=swapped):

@@ -211,7 +211,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 
 保守回答（`TurnResult.trace['outcome']` 仍是 `conservative`，另记 `trace['conservative_tier']`）。
 
-- **试哪几级、按什么顺序**：由意图所用输出契约的旅客格决定，`contracts.cell(intent.contract).fallback`（#2837，`failure.fallback(route)`）。逐级试，第一级条件满足的就用它。
+- **试哪几级**：由意图所用输出契约的旅客格决定，`contracts.cell(intent.contract).fallback`（#2837，`failure.fallback(route)`）。顺序固定是 `TIERS` 的顺序（`contracts.validate` 保证），契约只决定用哪几级。逐级试，第一级条件满足的就用它。
 - **现在的契约**：
   - `plain`（付款、吃饭、天气、通用）和 `how_to_get_there`（交通）是 trimmed → ask_card → plain；
   - `policy`（入境）是 trimmed → official → plain；

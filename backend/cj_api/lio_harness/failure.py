@@ -2,10 +2,11 @@
 
 1. Retry: the specific errors go back to the model, at most MAX_RETRIES times; an empty answer goes one thinking level
    down. A `block` problem is never retried.
-2. Still failing: a conservative answer chosen by code (the model is the part that just failed). The tiers tried, and
-   their order, are the `fallback` of the turn's output contract (`contracts.cell(intent.contract).fallback`, #2837);
-   the first tier whose own conditions hold answers. Every traveler cell ends with `plain`, so one always does (both
-   checked at import). The tiers (`TIERS`, defined once in contracts.py):
+2. Still failing: a conservative answer chosen by code (the model is the part that just failed). Which tiers are
+   tried is the `fallback` of the turn's output contract (`contracts.cell(intent.contract).fallback`, #2837); they are
+   tried in that order, which `contracts.validate` keeps equal to the order of `TIERS`, so a contract chooses tiers,
+   not their order. The first tier whose own conditions hold answers. Every traveler cell ends with `plain`, so one
+   always does (checked at import). The tiers (`TIERS`, defined once in contracts.py):
    - trimmed: every problem left names a sentence that can go (an unsourced detail, an absolute claim). Those sentences
      are cut, the rest is checked again, and the answer says some details were left out.
    - ask_card: the traveler is somewhere with people to ask. Needs a host that shows cards (`Ports.shows_cards`), a
@@ -205,7 +206,7 @@ def ask_card(request, route):
 
 
 def fallback(route):
-    """The tiers this turn may use, in order: the traveler cell of the intent's contract."""
+    """The tiers this turn may use, in the order of `TIERS`: the traveler cell of the intent's contract."""
     return cell(route.intent.contract).fallback
 
 
@@ -237,7 +238,7 @@ def conservative(request, state, route, draft, problems, fact_cards, *, recheck,
             if channels:
                 return Conservative(OFFICIAL_LEAD[language] + '\n' + '\n'.join('- ' + line for line in channels),
                                     'official')
-        else:
+        elif tier == 'plain':
             return Conservative(CONSERVATIVE[language], 'plain')
     raise AssertionError('a traveler fallback without plain: ' + route.intent.contract)  # ruled out at import
 
