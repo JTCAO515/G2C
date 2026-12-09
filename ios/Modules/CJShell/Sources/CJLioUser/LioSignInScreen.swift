@@ -544,9 +544,12 @@ struct LioInternalTestPage<Settings: View>: View {
     var body: some View {
         GeometryReader { proxy in
             ScrollView {
-                // The form sits about a third of the way down; the language row stays at the bottom.
+                // #2685: the language row sits at the top, where the welcome page has its language control; the form
+                // follows it, so the lower half no longer opens up between the buttons and the language row.
                 VStack(alignment: .leading, spacing: 0) {
-                    Spacer(minLength: LioTheme.Spacing.md)
+                    settingsRow
+                        .padding(.top, LioTheme.Spacing.md)
+                    Spacer(minLength: LioTheme.Spacing.lg).frame(maxHeight: LioTheme.Spacing.xl)
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
                         header
                         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
@@ -565,8 +568,6 @@ struct LioInternalTestPage<Settings: View>: View {
                         }
                     }
                     Spacer(minLength: LioTheme.Spacing.xl)
-                    Spacer(minLength: 0)
-                    settingsRow
                 }
                 .frame(maxWidth: 480, alignment: .leading)
                 .padding(.horizontal, LioTheme.Spacing.lg)
@@ -582,6 +583,7 @@ struct LioInternalTestPage<Settings: View>: View {
         // A chevron-only back button whose spoken name follows the App language (#1934); the system one follows
         // the device language.
         .lioSignInBackButton(language)
+        .environment(\.lioSignInBackColor, LioSignInPalette.ink)
         // A solid bar in the page colour, as on the existing page, so the title never sits on the glow.
         .toolbarBackground(LioSignInPalette.base, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
@@ -615,8 +617,10 @@ struct LioInternalTestPage<Settings: View>: View {
             .padding(.horizontal, LioTheme.Spacing.sm).padding(.vertical, LioTheme.Spacing.xxs)
             .background(LioSignInPalette.field, in: Capsule())
             .overlay { Capsule().stroke(LioSignInPalette.line, lineWidth: LioTheme.outlineWidth).accessibilityHidden(true) }
+            // #2685: the page title in the display face, like the other Lio pages.
             Text(language.text("Enter your invitation code", "输入邀请码"))
-                .font(.system(.title, design: .default, weight: .bold))
+                .lioTypeface(language == .chinese ? .hanziTitle : .displayEN,
+                             text: language.text("Enter your invitation code", "输入邀请码"))
                 .foregroundStyle(LioSignInPalette.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
@@ -678,13 +682,16 @@ struct LioInternalTestPage<Settings: View>: View {
 
     private var restore: some View {
         Button(action: onRestore) {
+            // #2685: an outlined capsule under the primary button, so it reads as a button and not as plain text.
             Text(language.text("Continue with your account", "继续使用账号"))
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(isBusy ? LioSignInPalette.inkSecondary : LioSignInPalette.ink)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, minHeight: LioSignInLayout.textButtonHeight)
-                .contentShape(Rectangle())
+                .padding(.vertical, LioTheme.Spacing.xs)
+                .frame(maxWidth: .infinity, minHeight: buttonHeight)
+                .overlay { Capsule().stroke(LioSignInPalette.line, lineWidth: focusWidth).accessibilityHidden(true) }
+                .contentShape(Capsule())
         }
         .buttonStyle(LioSignInPressStyle())
         .disabled(isBusy)
@@ -709,6 +716,8 @@ struct LioInternalTestPage<Settings: View>: View {
 struct LioSignInBackButton: ViewModifier {
     let language: LioLanguage
     let beforeDismiss: () -> Void
+    /// #2685: the internal test page draws the chevron in ink like the other Lio pages; nil keeps the tint (design A).
+    @Environment(\.lioSignInBackColor) private var color
     @Environment(\.dismiss) private var dismiss
 
     func body(content: Content) -> some View {
@@ -719,6 +728,7 @@ struct LioSignInBackButton: ViewModifier {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { beforeDismiss(); dismiss() } label: {
                         Image(systemName: "chevron.backward").font(.body.weight(.semibold))
+                            .foregroundStyle(color.map { AnyShapeStyle($0) } ?? AnyShapeStyle(.tint))
                     }
                     .accessibilityLabel(LioSignInBack.label(language))
                     .accessibilityIdentifier("lio.signin.back")
@@ -731,6 +741,18 @@ struct LioSignInBackButton: ViewModifier {
 extension View {
     func lioSignInBackButton(_ language: LioLanguage, beforeDismiss: @escaping () -> Void = {}) -> some View {
         modifier(LioSignInBackButton(language: language, beforeDismiss: beforeDismiss))
+    }
+}
+
+/// #2685: the back chevron's colour on a sign-in page; nil keeps the tint.
+private struct LioSignInBackColorKey: EnvironmentKey {
+    static let defaultValue: Color? = nil
+}
+
+extension EnvironmentValues {
+    var lioSignInBackColor: Color? {
+        get { self[LioSignInBackColorKey.self] }
+        set { self[LioSignInBackColorKey.self] = newValue }
     }
 }
 
