@@ -569,7 +569,8 @@ class FollowUp2581(unittest.TestCase):
     def test_a_bare_reply_after_the_passport_question(self):
         from cj_api.lio_entry_rules import nationality_reply
         for text, expected in (('肯尼亚', ('other', '肯尼亚')), ('Kenya', ('other', 'Kenya')), ('from India', ('other', 'India')),
-                               ("I'm from Kenya", ('other', 'Kenya')), ('缅甸', ('other', '缅甸')), ('from Japan', ('rules', 'JP')),
+                               ("I'm from Kenya", ('other', 'Kenya')), ('缅甸', ('other', '缅甸')), ('来自印度', ('other', '印度')),
+                               ('来自智利', ('rules', 'CL')), ('from Japan', ('rules', 'JP')),
                                ('我来自智利', ('rules', 'CL'))):
             with self.subTest(text=text):
                 self.assertEqual(nationality_reply(text, RULES), expected)

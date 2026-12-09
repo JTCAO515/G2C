@@ -392,7 +392,7 @@ def stated_nationality(texts, rules):
     return latest
 
 
-_REPLY_PREFIX = re.compile(r"^(?:我(?:们)?(?:这次|本次)?(?:是|持有|持|用|拿的是|拿|来自)?\s*|"
+_REPLY_PREFIX = re.compile(r"^(?:我(?:们)?(?:这次|本次)?(?:是|持有|持|用|拿的是|拿|来自)?\s*|来自\s*|"
                            r"(?:I am|I['’]m|I hold|I have|We are|We['’]re|(?:I|we)(?:['’]ll| will) use)"
                            r"\s+(?:from\s+)?(?:(?:an?|the)\s+)?|an?\s+|from\s+(?:the\s+)?)", re.I)
 _REPLY_SUFFIX = re.compile(r'(?:的)?(?:普通)?(?:人|护照|国籍)$|(?:\s+(?:ordinary|regular))?\s+(?:passport|citizen|national)s?$', re.I)
