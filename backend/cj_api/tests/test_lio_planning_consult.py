@@ -95,6 +95,33 @@ class PlanningConsult(unittest.TestCase):
                 self.assertEqual(context(events)['status'], 'plan_preview')
                 self.assertNotIn('national-message', context(events).get('nonplanning_message_ids', []))
 
+    def test_on_the_usual_ways_of_changing_a_plan_stay_in_the_plan_flow(self):
+        # #2747 review P2-1: adding, dropping, swapping and pacing, said as questions the intake may call consult.
+        os.environ[SWITCH] = '1'
+        for current, locale in (('把故宫加进去', 'zh'), ('故宫不想去了', 'zh'), ('换一个景点吧', 'zh'), ('节奏慢一点', 'zh'),
+                                ('能轻松一点吗', 'zh'), ('多留点时间吃美食', 'zh'), ('把故宫删了', 'zh'), ('不要故宫了', 'zh'),
+                                ('也想看看熊猫', 'zh'), ('晚上能不能空出来', 'zh'),
+                                ('Can we include the Summer Palace?', 'en'), ("Let's do the Great Wall instead", 'en'),
+                                ("I don't want to go to the Great Wall", 'en'), ('Make it more relaxed', 'en'),
+                                ("That's too tiring for my parents", 'en'), ('Could we fit in a cooking class?', 'en'),
+                                ('Less walking please', 'en')):
+            first, city = ('去成都玩三天', '成都') if locale == 'zh' else ('Chengdu for three days', 'Chengdu')
+            with self.subTest(current=current):
+                stored = preview(first, city, locale)
+                _, events, _, result, _ = followup(first, stored, current, locale)
+                self.assertIsNotNone(result)
+                self.assertEqual(context(events)['status'], 'plan_preview')
+
+    def test_on_a_plane_is_no_plan(self):
+        os.environ[SWITCH] = '1'
+        first, city = 'Chengdu for three days', 'Chengdu'
+        for current in ("Can I take a plane to Xi'an?", 'Is the planetarium open on Monday?'):
+            with self.subTest(current=current):
+                stored = preview(first, city, 'en')
+                published, events, lookups, result, _ = followup(first, stored, current, 'en')
+                self.assertIsNone(result)
+                self.assertEqual((published, lookups, answer(events)), ([], [], ''))
+
     def test_on_other_intents_are_untouched(self):
         os.environ[SWITCH] = '1'
         first, city, current, locale = CASES[0]
