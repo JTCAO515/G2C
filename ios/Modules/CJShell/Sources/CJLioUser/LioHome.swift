@@ -246,7 +246,7 @@ public struct LioHome<MenuContent: View>: View {
         _autosaveUndo = State(initialValue: LioAutosaveUndoFeature.activeInBuild ? tripUndo.map { LioAutosaveUndo(client: $0) } : nil)
         let savedPlansModel = LioSavedPlansModel(store: plans)
         _savedPlans = State(initialValue: savedPlansModel)
-        let initialTab = LioLandingTab.initial(phase: LioLandingTab.tripPhase(store: tripHomeStore, plans: savedPlansModel.plans))
+        let initialTab = LioLandingTab.initial(trip: LioLandingTab.trip(store: tripHomeStore, plans: savedPlansModel.plans))
         _router = State(initialValue: LioRouter(tab: initialTab, toolsShown: showsTools))
         self.toolsSessionIsCurrent = toolsSessionIsCurrent
         self.answerFeedback = LioAnswerFeedbackFeature.enabledInBuild ? answerFeedback : nil

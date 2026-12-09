@@ -105,6 +105,9 @@ LIO_SWITCHES=frozenset({
     # adds the memory status to the answer prompt; the API, which shows answers, replaces "just saved" sentences, so
     # write it to both. Registered only: absent stays off.
     'CJ_LIO_MEMORY_STATUS',
+    # #2633: a factual question inside an ongoing plan goes to the answer path (lio_planning_consult; worker only; only
+    # '0' or '1', anything else fails the turn). Registered only: absent stays off.
+    'CJ_LIO_PLANNING_CONSULT_ANSWER',
     # #2687 (build 100): the new Lio chain behind the old one (cj_api.lio_harness.switch; worker reads it). The main
     # switch only '0'/'1' with a subject list (or exactly `all`); the two safety switches of #2661 and the
     # thinking-effort switch only '0'/'1'. Registered only: absent stays off. C9 counted these five names in the three
