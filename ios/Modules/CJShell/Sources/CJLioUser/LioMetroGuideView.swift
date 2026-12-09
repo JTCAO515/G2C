@@ -25,8 +25,9 @@ struct LioMetroGuideView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                // R1 (#2680): a section heading under the page title, not a second title (§3).
                 Text(language.text("Choose a city", "选择城市"))
-                    .font(LioTheme.display(.title2).weight(.semibold))
+                    .lioTypeface(.section)
                     .foregroundStyle(LioTheme.ink)
                     .accessibilityAddTraits(.isHeader)
                 // Cities only, no regions (JT 2026-11-25): the best-known first, then the rest by pinyin.
@@ -60,7 +61,9 @@ struct LioMetroGuideView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { finding = true } label: {
+                    // Ink, not the inherited vermilion: search is not this page's main action (§2).
                     Label(language.text("Find a city", "查找城市"), systemImage: "magnifyingglass")
+                        .foregroundStyle(LioTheme.ink)
                 }
                 .accessibilityIdentifier("lio.metro.city.find")
             }
@@ -77,27 +80,21 @@ struct LioMetroGuideView: View {
     }
 }
 
-/// One city card, laid out like a Tools card: an icon, the city's name, and below it the
-/// Chinese name (to match signs) in English or the province in Chinese. Text wraps instead of truncating.
+/// One city card (R1 §3, #2680): the Chinese name large, as on the station signs, and under it the English name in
+/// English or the province in Chinese. Twelve identical metro icons said nothing, so the card has none. Text wraps
+/// instead of truncating.
 private struct LioMetroCityCard: View {
     let city: LioMetroCity
     let language: LioLanguage
 
     var body: some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            // The Tools card's icon well. A Chinese initial here failed the Dynamic Type audit (#1450).
-            Image(systemName: "tram.fill")
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(LioTheme.vermilion)
-                .frame(width: 36, height: 36)
-                .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-                .accessibilityHidden(true)
-            Text(city.name(in: language))
-                .font(.headline)
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+            Text(city.nameZH)
+                .lioTypeface(.hanziTitle, text: city.nameZH)
                 .foregroundStyle(LioTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(city.detail(in: language))
-                .font(.footnote)
+            Text(language == .english ? city.nameEN : city.provinceZH)
+                .font(.subheadline)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)

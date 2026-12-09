@@ -109,7 +109,8 @@ struct LioShowCardSheet<Accessory: View>: View {
             ToolbarItem(placement: .topBarTrailing) {
                 // Navigation-bar text does not follow Dynamic Type; this label does.
                 Button { dismiss() } label: {
-                    RunReadableText(text: language.text("Close", "关闭"), color: LioTheme.vermilion).fixedSize()
+                    // R1 G2 (#2782): ink, not vermilion; closing is not the card's action.
+                    RunReadableText(text: language.text("Close", "关闭"), color: LioTheme.ink).fixedSize()
                         .frame(minHeight: 44)
                 }
                 .accessibilityLabel(language.text("Close", "关闭"))
@@ -186,6 +187,8 @@ struct LioShowCardsView: View {
     let detailScenes: Bool
     /// The section a route asked for (#1765); the page scrolls to it once when it opens.
     let opensAt: LioShowCardSection?
+    /// #2854: the offline view reads the saved details but never writes or clears them; changes stay on screen.
+    let readOnly: Bool
     @State private var scrolledToSection = false
     @State private var input: LioShowCardInput
     @State private var loaded = false
@@ -196,8 +199,9 @@ struct LioShowCardsView: View {
     @Environment(\.lioTaxiEntry) private var taxiEntry
 
     init(language: LioLanguage, hotel: LioStayHotel?, detailsStore: LioShowCardDetailsStore? = nil,
-         detailScenes: Bool = true, section: LioShowCardSection? = nil) {
+         detailScenes: Bool = true, section: LioShowCardSection? = nil, readOnly: Bool = false) {
         self.language = language
+        self.readOnly = readOnly
         self.hotel = hotel
         self.detailsStore = detailsStore
         self.detailScenes = detailScenes
@@ -311,7 +315,7 @@ struct LioShowCardsView: View {
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.show-card.help")
                 }
-                if detailScenes, detailsStore != nil {
+                if detailScenes, detailsStore != nil, !readOnly {
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                         Text(language.text("Your name, allergies and similar details are kept on this phone only.",
                                            "你填的姓名、过敏等信息只保存在这台手机上。"))
@@ -333,7 +337,8 @@ struct LioShowCardsView: View {
             }
             .padding(LioTheme.Spacing.md)
         }
-        .background(LioTheme.paper)
+        // R1 (#2676): the list sits on the same canvas as the Tools tab it opens from.
+        .lioPageCanvas()
         .navigationTitle(language.text("Show Cards", "出示卡"))
         .navigationBarTitleDisplayMode(.inline)
         .lioHidesTabBar()
@@ -343,7 +348,7 @@ struct LioShowCardsView: View {
             guard let detailsStore else { return }
             do {
                 try detailsStore.load().apply(to: &input)
-                canSave = true
+                canSave = !readOnly
             } catch is CancellationError {
                 return
             } catch {
@@ -453,7 +458,7 @@ struct LioShowCardEditor: View {
             }
             .padding(LioTheme.Spacing.md)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .foregroundStyle(LioTheme.ink)
         .navigationTitle(kind.title(language))
         .navigationBarTitleDisplayMode(.inline)
@@ -549,10 +554,15 @@ struct LioShowCardEditor: View {
     private func text(_ title: String, _ value: Binding<String?>, keyboard: UIKeyboardType = .default) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
-            TextField(title, text: Binding(get: { value.wrappedValue ?? "" }, set: { value.wrappedValue = $0 }))
+            // R1 (#2676): a `surface` field with a `hairline` outline, like the cards around it; the label above
+            // already names it, so no placeholder repeats it.
+            TextField(title, text: Binding(get: { value.wrappedValue ?? "" }, set: { value.wrappedValue = $0 }),
+                      prompt: Text(verbatim: ""))
                 .keyboardType(keyboard)
-                .textFieldStyle(.roundedBorder)
+                .textFieldStyle(.plain)
+                .padding(.horizontal, LioTheme.Spacing.sm)
                 .frame(minHeight: 44)
+                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
         }
     }
 
@@ -569,7 +579,7 @@ struct LioShowCardEditor: View {
                         Text(label(item)).foregroundStyle(LioTheme.ink)
                         Spacer()
                         Image(systemName: selection.wrappedValue.contains(item) ? "checkmark.circle.fill" : "circle")
-                            .foregroundStyle(selection.wrappedValue.contains(item) ? LioTheme.vermilion : LioTheme.inkSecondary)
+                            .foregroundStyle(selection.wrappedValue.contains(item) ? LioTheme.porcelain : LioTheme.inkSecondary)
                             .accessibilityHidden(true)
                     }
                     .frame(minHeight: 44)

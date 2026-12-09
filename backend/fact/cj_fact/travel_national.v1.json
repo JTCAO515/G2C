@@ -69,6 +69,24 @@
       ],
       "checked_on": "2026-12-08",
       "expires_on": "2027-01-07"
+    },
+    {
+      "id": "travel.stay-overstay",
+      "topic": "stay_overstay",
+      "title": {
+        "zh": "停留期快到期或已逾期怎么办",
+        "en": "When your permitted stay is about to end or has ended"
+      },
+      "text_zh": "本卡讲签证、免签的停留期或居留证件的居留期快到期、或者已经逾期时怎么办，不判断免签资格，也不推算还能停留多久。快到期、需要继续停留：持签证的，要向停留地县级以上公安机关出入境管理机构申请延长签证停留期限，法律规定在签证注明的停留期限届满七日前提出；是否准予延期由公安机关审查决定，不予延长的要按期离境，延长后累计不得超过签证原注明的停留期限。免签入境的，原则上应当在免签停留期届满前出境；需要超过免签期限继续停留的，要在免签停留期届满前向公安机关出入境管理部门申请办理停留手续（外国人停留证件），能否办理由公安机关决定。持居留证件的，要在居留证件有效期届满三十日前向居留地县级以上公安机关出入境管理机构申请延期，不予延长的要按期离境。原则上本人到场办理；未满16周岁或已满60周岁、因疾病等原因行动不便、非首次入境且在华停留居留记录良好等情形，可以由邀请单位或个人、申请人的亲属代为申请。要带：本人有效护照或其他国际旅行证件，填写《外国人签证证件申请表》，一张符合要求的照片，以及与申请事由相关的证明材料；具体材料以当地出入境管理部门的要求为准。受理后护照被收存的，可以凭受理回执在回执有效期内合法停留。已经逾期：超过签证、停留居留证件规定的停留居留期限停留居留，或者免签入境超过免签期限停留且没有办理停留居留证件的，属于非法居留。按《出境入境管理法》，非法居留的会被给予警告，情节严重的可能被罚款或拘留，也可能被遣送出境，被遣送出境的在一定年限内不准入境；具体怎么处理由公安机关依法决定。已经逾期的，应当到当地公安机关出入境管理部门接受处理。本卡没有、要以当地出入境管理部门答复为准的：能否获准延期或办理停留证件，离届满已不足七日（居留证件为三十日）时能否受理，当地的具体材料清单、办理时长和收费，逾期后的具体处理结果。可拨打国家移民管理局12367服务热线咨询。",
+      "text_en": "This card is about what to do when the permitted stay on a visa or a visa-free entry, or a residence permit, is about to end or has already ended. It does not judge eligibility for visa-free entry or work out how much longer anyone may stay. About to end and you need to stay longer: if you hold a visa, apply to the exit-entry administration of the public security authority at or above county level where you are staying to extend the stay on your visa; the law says to apply no later than seven days before the stay period on the visa ends. The public security authority decides whether to grant it; if it is refused you must leave on time, and extensions together may not exceed the stay originally stated on the visa. If you entered visa-free, you should as a rule leave before the visa-free period ends; if you need to stay beyond it, apply to the public security exit-entry administration for a stay permit before the visa-free period ends, and the public security authority decides whether to issue it. With a residence permit, apply to the public security exit-entry administration at or above county level where you reside to extend it no later than thirty days before it expires; if refused, leave on time. As a rule you apply in person; the inviting organisation or person, or a relative, may apply for you if, for example, you are under 16 or 60 or older, cannot easily get about because of illness, or have entered China before with a good record of stays. Bring: your valid passport or other international travel document, a completed Visa and Residence Permit Application Form for foreigners, one photo that meets the requirements, and documents supporting the reason for your application; the local exit-entry office decides the exact list. If your passport is kept while the application is processed, the acceptance receipt lets you stay legally while the receipt is valid. Already past the end of your stay: staying beyond the period set by your visa or stay or residence permit, or staying beyond a visa-free period without getting a stay or residence permit, is illegal residence. Under the Exit and Entry Administration Law, illegal residence brings a warning and, in serious cases, a fine or detention, and you may be repatriated; someone repatriated is barred from re-entering for a number of years. The public security authority decides each case under the law. If you have already overstayed, go to the local public security exit-entry administration to have it dealt with. Not covered here; ask the local exit-entry office: whether an extension or stay permit will be granted, whether an application can still be accepted when fewer than seven days (thirty for a residence permit) are left, the exact local document list, processing time and fees, and how a particular overstay will be dealt with. You can call the National Immigration Administration's 12367 service hotline.",
+      "source_urls": [
+        "https://www.nia.gov.cn/n741440/n741547/c1013311/content.html",
+        "https://www.nia.gov.cn/n741440/n741577/c1731181/content.html",
+        "https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1356497/content.html",
+        "https://www.nia.gov.cn/n741440/n741547/c1014161/content.html"
+      ],
+      "checked_on": "2026-12-10",
+      "expires_on": "2027-01-09"
     }
   ]
 }
