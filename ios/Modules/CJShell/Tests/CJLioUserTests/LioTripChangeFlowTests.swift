@@ -72,21 +72,48 @@ struct LioTripChangeFlowTests {
                                  makeID: { n += 1; return "id-\(n)" })
     }
 
-    @Test func acceptingOneTakesWhatItNeedsAfterAConfirmation() async throws {
+    @Test func choosingOneTakesWhatItNeedsAndSendingAcceptsOnlyTheChosen() async throws {
         let journey = Journey()
         journey.nextConfirmation = { try Self.confirmation(ops: $0) }
         journey.nextAccept = [.saved(try Self.result("saved", version: 4))]
         journey.currentTripVersion = 4
         let flow = try flow(journey)
-        await flow.accept(1)
-        #expect(journey.confirmations == [[0, 1]], "the move needs the addition")
+        flow.choose(1)
+        #expect(flow.decisions == [0: .chosen, 1: .chosen, 2: .open], "the move needs the addition")
+        #expect(journey.confirmations.isEmpty, "choosing sends nothing")
+        await flow.send()
+        #expect(journey.confirmations == [[0, 1]])
         #expect(journey.accepts.map(\.ops) == [[0, 1]])
         #expect(journey.accepts.first?.confirmation == "jc1.ok")
-        #expect(flow.decisions == [0: .accepted, 1: .accepted, 2: .open])
+        #expect(flow.decisions == [0: .accepted, 1: .accepted, 2: .notTaken], "the rest ends with the proposal")
         #expect(flow.status == .saved)
         #expect(flow.line(title: "北京") == "已保存「北京」")
         #expect(flow.canUndo)
         #expect(flow.touchedStops == ["n1"])
+    }
+
+    @Test func theProposalIsSentOnceAndCannotBeChosenFromAgain() async throws {
+        let journey = Journey()
+        journey.nextConfirmation = { try Self.confirmation(ops: $0) }
+        journey.nextAccept = [.saved(try Self.result("saved", version: 4))]
+        journey.currentTripVersion = 4
+        let flow = try flow(journey)
+        flow.choose(2)
+        await flow.send()
+        #expect(!flow.isChoosing)
+        flow.choose(0)
+        await flow.send()
+        await flow.acceptAll()
+        await flow.declineAll()
+        #expect(journey.accepts.count == 1)
+        #expect(journey.declines.isEmpty)
+        #expect(flow.decisions[0] == .notTaken)
+        // Undone: the proposal stays decided; nothing opens again.
+        journey.nextUndo = .saved(try Self.result("saved", version: 5))
+        await flow.undo()
+        #expect(flow.status == .undone)
+        #expect(!flow.isChoosing)
+        #expect(flow.decisions == [0: .notTaken, 1: .notTaken, 2: .accepted])
     }
 
     @Test func whenTheTripMovedTheChangesAreShownAgainBeforeAccepting() async throws {
@@ -94,13 +121,19 @@ struct LioTripChangeFlowTests {
         journey.nextConfirmation = { try Self.confirmation(ops: $0, moved: true) }
         journey.nextAccept = [.saved(try Self.result("saved", version: 5))]
         let flow = try flow(journey)
-        await flow.accept(0)
+        flow.choose(0)
+        await flow.send()
         guard case .review(let now) = flow.status else { Issue.record("expected review"); return }
         #expect(now.first?.entries.first?.after?.time == "14:00-15:00")
         #expect(journey.accepts.isEmpty, "nothing is accepted before the traveler looks again")
+        flow.leaveReview()
+        #expect(flow.status == nil)
+        #expect(flow.isChoosing)
+        await flow.send()
         await flow.acceptReviewed()
         #expect(journey.accepts.map(\.confirmation) == ["jc1.m"])
         #expect(flow.status == .saved)
+        #expect(flow.changes.first?.entries.first?.after?.time == "14:00-15:00", "the card shows what was saved")
     }
 
     @Test func anUnknownWriteKeepsItsIdAndIsSettledBySendingTheSameOne() async throws {
@@ -108,16 +141,19 @@ struct LioTripChangeFlowTests {
         journey.nextConfirmation = { try Self.confirmation(ops: $0) }
         journey.nextAccept = [.unknown(actionID: "id-1")]
         let flow = try flow(journey)
-        await flow.accept(2)
+        flow.choose(2)
+        await flow.send()
         #expect(flow.status == .unknown)
         #expect(flow.line(title: "北京") == "正在确认「北京」是否已保存")
         // Tapping again while the store still does not know: nothing new is sent.
         journey.unresolved = ["id-1"]
-        await flow.accept(2)
+        await flow.send()
         await flow.acceptAll()
+        await flow.declineAll()
         #expect(journey.accepts.count == 1)
         #expect(journey.confirmations.count == 1)
-        #expect(journey.reconciled == 2)
+        #expect(journey.declines.isEmpty)
+        #expect(journey.reconciled == 3)
         // Settled: the same request with the same id brings back what the server recorded.
         journey.unresolved = []
         journey.nextAccept = [.saved(try Self.result("saved", version: 4))]
@@ -126,28 +162,80 @@ struct LioTripChangeFlowTests {
         #expect(flow.decisions[2] == .accepted)
     }
 
-    @Test func skippingEverythingDeclinesTheProposalAndTakesDependentsAlong() async throws {
-        let journey = Journey()
-        journey.nextDecline = .saved(try Self.result("saved"))
-        let flow = try flow(journey)
-        await flow.skip(0)
-        #expect(flow.decisions[1] == .skipped, "the move needs the addition")
-        #expect(journey.declines.isEmpty)
-        await flow.skip(2)
-        #expect(journey.declines == ["id-1"])
-        #expect(flow.status == .declined)
-        #expect(flow.touchedStops.isEmpty)
-    }
-
-    @Test func skippingTheRestAfterAnAcceptDeclinesNothing() async throws {
+    @Test func anUnknownUndoIsNotSentAgainButReadFromTheTrip() async throws {
         let journey = Journey()
         journey.nextConfirmation = { try Self.confirmation(ops: $0) }
         journey.nextAccept = [.saved(try Self.result("saved", version: 4))]
+        journey.currentTripVersion = 4
         let flow = try flow(journey)
-        await flow.accept(2)
-        await flow.skip(0)
-        #expect(journey.declines.isEmpty)
-        #expect(flow.open.isEmpty)
+        await flow.acceptAll()
+        journey.nextUndo = .unknown(actionID: "id-2")
+        await flow.undo()
+        #expect(flow.status == .unknown)
+        journey.unresolved = ["id-2"]
+        await flow.undo()
+        #expect(journey.undos.count == 1)
+        // The store settled it and read the trip again: it moved past the version undone, so the undo was saved.
+        journey.unresolved = []
+        journey.currentTripVersion = 5
+        await flow.refresh()
+        #expect(journey.undos.count == 1, "an undo is never sent again: its body names the version it undoes")
+        #expect(flow.status == .undone)
+    }
+
+    @Test func anUnknownUndoThatDidNotHappenLeavesTheTripAsAccepted() async throws {
+        let journey = Journey()
+        journey.nextConfirmation = { try Self.confirmation(ops: $0) }
+        journey.nextAccept = [.saved(try Self.result("saved", version: 4))]
+        journey.currentTripVersion = 4
+        let flow = try flow(journey)
+        await flow.acceptAll()
+        journey.nextUndo = .unknown(actionID: "id-2")
+        await flow.undo()
+        await flow.refresh()
+        #expect(flow.status == .failed(reason: ""))
+        #expect(flow.decisions.values.allSatisfy { $0 == .accepted })
+    }
+
+    @Test func skippingEverythingThenSendingDeclinesTheProposal() async throws {
+        let journey = Journey()
+        journey.nextDecline = .saved(try Self.result("saved"))
+        let flow = try flow(journey)
+        flow.skip(0)
+        #expect(flow.decisions[1] == .skipped, "the move needs the addition")
+        await flow.send()
+        #expect(journey.declines.isEmpty, "op 2 is still to decide")
+        flow.skip(2)
+        await flow.send()
+        #expect(journey.declines == ["id-1"])
+        #expect(flow.status == .declined)
+        #expect(flow.decisions.values.allSatisfy { $0 == .notTaken })
+        #expect(flow.touchedStops.isEmpty)
+    }
+
+    @Test func skippingAChangeTakesWhatNeedsItThroughAnotherOne() async throws {
+        let json = #"{"version":"journey.1","journey":{"journey_id":"j-1","state":"active","origin":"auto","created_at":"2026-12-09T03:00:00Z","last_active_at":"2026-12-09T03:00:00Z"},"trip":null,"facts":{"needs_version":0,"fields":{}},"wishes":[],"proposals":[{"proposal_ref":"p-2","base_version":1,"expires_at":"2026-12-09T04:00:00Z","summary":"","ops":[{"op":0,"diff":[],"depends_on":[]},{"op":1,"diff":[],"depends_on":[0]},{"op":2,"diff":[],"depends_on":[1]},{"op":3,"diff":[],"depends_on":[]}]}]}"#
+        let proposal = try #require(try JourneyV1.snapshot(Data(json.utf8)).proposals.first)
+        let flow = LioTripChangeFlow(proposal: proposal, journey: Journey(), language: .chinese)
+        flow.choose(2)
+        #expect(flow.chosen == [0, 1, 2], "op 2 needs op 1, which needs op 0")
+        flow.skip(0)
+        #expect(flow.decisions == [0: .skipped, 1: .skipped, 2: .skipped, 3: .open])
+        flow.reset(1)
+        #expect(flow.decisions[1] == .open)
+    }
+
+    @Test func aChangeWithNoDiffInTheConfirmationIsNotTakenAsMoved() async throws {
+        let journey = Journey()
+        journey.nextConfirmation = { _ in
+            try JourneyV1.confirmation(Data(#"{"confirmation":"jc1.e","expires_at":"2026-12-10T03:00:00Z","diff":[]}"#.utf8))
+        }
+        journey.nextAccept = [.saved(try Self.result("saved", version: 4))]
+        let json = #"{"version":"journey.1","journey":{"journey_id":"j-1","state":"active","origin":"auto","created_at":"2026-12-09T03:00:00Z","last_active_at":"2026-12-09T03:00:00Z"},"trip":null,"facts":{"needs_version":0,"fields":{}},"wishes":[],"proposals":[{"proposal_ref":"p-3","base_version":1,"expires_at":"2026-12-09T04:00:00Z","summary":"","ops":[{"op":0,"diff":[],"depends_on":[]}]}]}"#
+        let proposal = try #require(try JourneyV1.snapshot(Data(json.utf8)).proposals.first)
+        let flow = LioTripChangeFlow(proposal: proposal, journey: journey, language: .chinese)
+        await flow.acceptAll()
+        #expect(flow.status == .saved)
     }
 
     @Test func undoIsOnlyForTheLatestVersion() async throws {
@@ -160,23 +248,28 @@ struct LioTripChangeFlowTests {
         #expect(journey.accepts.map(\.ops) == [[0, 1, 2]])
         journey.currentTripVersion = 5
         #expect(!flow.canUndo, "the trip changed since")
+        await flow.undo()
+        #expect(journey.undos.isEmpty)
         journey.currentTripVersion = 4
         journey.nextUndo = .saved(try Self.result("saved", version: 5))
         await flow.undo()
         #expect(journey.undos.count == 1)
         #expect(flow.status == .undone)
-        #expect(flow.decisions.values.allSatisfy { $0 == .open })
+        #expect(flow.line(title: "北京") == "已撤销，行程回到修改之前的样子。")
     }
 
-    @Test func aRefusalIsSaidInTheTravelersWords() async throws {
+    @Test func aRefusalIsSaidInTheTravelersWordsAndTheChoiceStays() async throws {
         let journey = Journey()
         journey.nextConfirmation = { try Self.confirmation(ops: $0) }
         journey.nextAccept = [.notSaved(try Self.result("not_saved", "expired"))]
         let flow = try flow(journey)
-        await flow.accept(2)
+        flow.choose(2)
+        await flow.send()
         #expect(flow.status == .failed(reason: "这条建议已经过期，请再问一次 Lio"))
         #expect(flow.line(title: "北京") == "没能保存「北京」：这条建议已经过期，请再问一次 Lio")
         #expect(flow.tone == .failed)
+        #expect(flow.isChoosing, "not saved: the traveler may send again")
+        #expect(flow.decisions[2] == .chosen)
         // An unknown reason code is never shown.
         #expect(LioTripChangeFlow.reason(.other("weird_code"), .chinese).isEmpty)
         #expect(LioTripChangeFlow.reason(nil, .english).isEmpty)

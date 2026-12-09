@@ -23,12 +23,7 @@ struct LioTripChangeCard: View {
                 review(now)
             } else {
                 ForEach(flow.changes) { change in row(change) }
-                if flow.open.count > 1 {
-                    Button(language.text("Accept all", "全部接受")) { Task { await flow.acceptAll() } }
-                        .buttonStyle(LioPrimaryButtonStyle())
-                        .disabled(flow.isBusy)
-                        .accessibilityIdentifier("lio.tripChange.acceptAll")
-                }
+                if flow.isChoosing { sendButtons }
             }
             statusLine
             if flow.canUndo {
@@ -42,6 +37,28 @@ struct LioTripChangeCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
         .accessibilityIdentifier("lio.tripChange.card")
+        // A write whose outcome is not known yet is settled by itself, by the same id (U-5: "updates by itself").
+        .task(id: flow.status == .unknown) {
+            while flow.status == .unknown, !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(5))
+                await flow.refresh()
+            }
+        }
+    }
+
+    @ViewBuilder private var sendButtons: some View {
+        let chosen = flow.chosen.count
+        Button(chosen == 0 ? language.text("Accept all", "全部接受")
+                           : language.text("Accept the \(chosen) chosen", "接受选中的 \(chosen) 项")) {
+            Task { if chosen == 0 { await flow.acceptAll() } else { await flow.send() } }
+        }
+        .buttonStyle(LioPrimaryButtonStyle())
+        .disabled(flow.isBusy || (chosen == 0 && flow.open.isEmpty))
+        .accessibilityIdentifier("lio.tripChange.send")
+        Button(language.text("None of these", "都不要")) { Task { await flow.declineAll() } }
+            .buttonStyle(LioSecondaryButtonStyle())
+            .disabled(flow.isBusy)
+            .accessibilityIdentifier("lio.tripChange.declineAll")
     }
 
     private func row(_ change: LioTripChange) -> some View {
@@ -52,18 +69,22 @@ struct LioTripChangeCard: View {
                 Text(note).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            switch decision {
-            case .open:
+            if flow.isChoosing {
                 ViewThatFits(in: .horizontal) {
-                    HStack(spacing: LioTheme.Spacing.xs) { buttons(change) }
-                    VStack(spacing: LioTheme.Spacing.xs) { buttons(change) }
+                    HStack(spacing: LioTheme.Spacing.xs) { buttons(change, decision) }
+                    VStack(spacing: LioTheme.Spacing.xs) { buttons(change, decision) }
                 }
-            case .accepted:
-                Label(language.text("Accepted", "已接受"), systemImage: "checkmark.circle.fill")
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.jade)
-            case .skipped:
-                Label(language.text("Not taken", "没有采用"), systemImage: "minus.circle")
-                    .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+            } else {
+                switch decision {
+                case .accepted:
+                    Label(flow.status == .undone ? language.text("Undone", "已撤销") : language.text("Accepted", "已接受"),
+                          systemImage: flow.status == .undone ? "arrow.uturn.backward.circle" : "checkmark.circle.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(flow.status == .undone ? LioTheme.inkSecondary : LioTheme.jade)
+                default:
+                    Label(language.text("Not taken", "没有采用"), systemImage: "minus.circle")
+                        .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                }
             }
         }
         .padding(.vertical, LioTheme.Spacing.xs)
@@ -90,15 +111,31 @@ struct LioTripChangeCard: View {
         }
     }
 
-    @ViewBuilder private func buttons(_ change: LioTripChange) -> some View {
-        Button(language.text("Accept", "接受")) { Task { await flow.accept(change.op) } }
-            .buttonStyle(LioSecondaryButtonStyle())
-            .disabled(flow.isBusy)
-            .accessibilityIdentifier("lio.tripChange.\(change.op).accept")
-        Button(language.text("Not this one", "不要")) { Task { await flow.skip(change.op) } }
-            .buttonStyle(LioSecondaryButtonStyle())
-            .disabled(flow.isBusy)
-            .accessibilityIdentifier("lio.tripChange.\(change.op).skip")
+    /// "Accept" / "Not this one" mark the change on the phone; tapping the marked one again clears it. Nothing is sent
+    /// until the buttons under the list.
+    @ViewBuilder private func buttons(_ change: LioTripChange, _ decision: LioTripChangeFlow.Decision) -> some View {
+        mark(language.text("Accept", "接受"), on: decision == .chosen, id: "\(change.op).accept") {
+            decision == .chosen ? flow.reset(change.op) : flow.choose(change.op)
+        }
+        mark(language.text("Not this one", "不要"), on: decision == .skipped, id: "\(change.op).skip") {
+            decision == .skipped ? flow.reset(change.op) : flow.skip(change.op)
+        }
+    }
+
+    private func mark(_ title: String, on: Bool, id: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(title, systemImage: on ? "checkmark" : "circle").labelStyle(.titleAndIcon)
+        }
+        .buttonStyle(LioSecondaryButtonStyle())
+        .overlay {
+            if on {
+                RoundedRectangle(cornerRadius: LioTheme.Radius.card)
+                    .stroke(LioTheme.ink, lineWidth: 2).allowsHitTesting(false)
+            }
+        }
+        .disabled(flow.isBusy)
+        .accessibilityAddTraits(on ? .isSelected : [])
+        .accessibilityIdentifier("lio.tripChange.\(id)")
     }
 
     private func review(_ now: [LioTripChange]) -> some View {
@@ -108,6 +145,10 @@ struct LioTripChangeCard: View {
                 .buttonStyle(LioPrimaryButtonStyle())
                 .disabled(flow.isBusy)
                 .accessibilityIdentifier("lio.tripChange.acceptReviewed")
+            Button(language.text("Back", "返回")) { flow.leaveReview() }
+                .buttonStyle(LioSecondaryButtonStyle())
+                .disabled(flow.isBusy)
+                .accessibilityIdentifier("lio.tripChange.leaveReview")
         }
     }
 

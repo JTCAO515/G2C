@@ -21,21 +21,31 @@ extension LioJourneyStore: LioTripChangeJourney {
     var currentTripVersion: Int? { snapshot?.trip?.version }
 }
 
-/// U-4 (#2839): one proposal on the change card. The traveler takes changes one by one ("Accept", "Not this one") or
-/// all at once; each accept asks for a confirmation on the current trip first and shows the changes again when the
-/// trip moved meanwhile (4.2); an accepted change can be undone while it is still the latest version (4.3).
+/// U-4 (#2839): one proposal on the change card.
+///
+/// The server decides a proposal once: the first accept takes the chosen changes and ends the rest with it, a decline
+/// ends all of them (4.2; there is no per-change accept or decline on the server). So the traveler first marks each
+/// change "Accept" or "Not this one" on the phone, then sends their choice once. The accept asks for a confirmation on
+/// the current trip first and shows the changes again when the trip moved meanwhile. The accepted version can be
+/// undone while it is still the latest (4.3); the proposal stays decided after that.
 ///
 /// A write keeps its action id until its outcome is known: tapping again while it is unknown sends nothing new, and
-/// the store's `reconcile()` settles it by the same id (no second change on a weak network). Words come from
+/// `refresh()` settles it after the store's reconciliation (no second change on a weak network). Words come from
 /// `LioStatusCopy` (U-5).
 @MainActor @Observable
 final class LioTripChangeFlow {
-    enum Decision: Equatable { case open, accepted, skipped }
+    /// The traveler's mark on one change, before or after sending.
+    enum Decision: Equatable {
+        case open, chosen, skipped
+        /// Sent and saved.
+        case accepted
+        /// Ended with the proposal without being accepted.
+        case notTaken
+    }
 
-    /// Where the last write of this card stands, as the status line shows it.
     enum Status: Equatable {
         case working
-        /// The trip moved: these are the changes as they would be now. Look again, then accept them.
+        /// The trip moved: these are the chosen changes as they would be now. Look again, then accept them or go back.
         case review([LioTripChange])
         case saved
         case unknown
@@ -50,21 +60,31 @@ final class LioTripChangeFlow {
     private(set) var changes: [LioTripChange]
     private(set) var decisions: [Int: Decision]
     private(set) var status: Status?
+    /// The version the accept made: undo goes back exactly that one while it is the latest.
+    private(set) var acceptedVersion: Int?
 
     @ObservationIgnored private let journey: any LioTripChangeJourney
     @ObservationIgnored private let makeID: @MainActor () -> String
     @ObservationIgnored private let language: LioLanguage
-    /// The write on its way, with its id and what it was for, kept until its outcome is known.
-    @ObservationIgnored private var pending: (id: String, ops: Set<Int>, confirmation: String?, kind: PendingKind)?
-    /// The version the last accept made: undo goes back exactly that one while it is the latest.
-    private(set) var acceptedVersion: Int?
+    /// The write on its way, kept with its id until its outcome is known.
+    @ObservationIgnored private var pending: Pending?
 
-    private enum PendingKind: Equatable { case accept, decline, undo }
+    private struct Pending {
+        enum Kind: Equatable { case accept, decline, undo }
+        let id: String
+        let kind: Kind
+        var ops: Set<Int> = []
+        var confirmation: String?
+        /// The confirmation's diff, shown once saved.
+        var shown: [LioTripChange] = []
+        /// `undo`: the version it undoes.
+        var undoing: Int?
+    }
 
     init(proposal: JourneyV1.Proposal, journey: any LioTripChangeJourney, language: LioLanguage,
          makeID: @escaping @MainActor () -> String = { JourneyV1.newActionID() }) {
-        self.proposalRef = proposal.proposalRef
         let changes = LioTripChange.changes(of: proposal)
+        self.proposalRef = proposal.proposalRef
         self.changes = changes
         self.decisions = Dictionary(changes.map { ($0.op, Decision.open) }, uniquingKeysWith: { first, _ in first })
         self.journey = journey
@@ -74,13 +94,21 @@ final class LioTripChangeFlow {
 
     var isBusy: Bool { status == .working }
 
-    /// Changes still to decide on.
+    /// Still being chosen: nothing was sent, or what was sent was not saved and may be sent again.
+    var isChoosing: Bool {
+        switch status {
+        case nil, .failed?: !decisions.values.contains { $0 == .accepted || $0 == .notTaken }
+        default: false
+        }
+    }
+
+    var chosen: Set<Int> { Set(decisions.filter { $0.value == .chosen }.keys) }
     var open: [LioTripChange] { changes.filter { decisions[$0.op] == .open } }
 
-    /// The stops this proposal touches, for the day list, the map and Today (only while it is still to decide or
-    /// was just accepted).
+    /// The stops to mark on the day list, the map and Today: those of changes not turned down.
     var touchedStops: Set<String> {
-        changes.filter { decisions[$0.op] != .skipped }.reduce(into: Set<String>()) { $0.formUnion($1.touchedStops) }
+        changes.filter { [.open, .chosen, .accepted].contains(decisions[$0.op]) }
+            .reduce(into: Set<String>()) { $0.formUnion($1.touchedStops) }
     }
 
     var canUndo: Bool {
@@ -88,30 +116,63 @@ final class LioTripChangeFlow {
         return journey.currentTripVersion == version
     }
 
-    // MARK: - Actions
+    // MARK: - Choosing (nothing is sent)
 
-    func accept(_ op: Int) async { await accept(LioTripChange.closure([op], in: changes).intersection(openOps)) }
-
-    func acceptAll() async { await accept(openOps) }
-
-    /// "Not this one": only on this card; the contract has no per-change decline. When nothing is left to decide and
-    /// nothing was accepted, the proposal is declined on the server; a change another one needs goes with it.
-    func skip(_ op: Int) async {
-        guard !isBusy, decisions[op] == .open else { return }
-        decisions[op] = .skipped
-        for change in changes where decisions[change.op] == .open && change.dependsOn.contains(op) {
-            decisions[change.op] = .skipped
-        }
-        if openOps.isEmpty, !decisions.values.contains(.accepted) { await declineAll() }
+    /// "Accept" on one change: it and every change it needs are chosen.
+    func choose(_ op: Int) {
+        guard isChoosing, !isBusy else { return }
+        for needed in LioTripChange.closure([op], in: changes) where decisions[needed] != nil { decisions[needed] = .chosen }
     }
 
-    func declineAll() async {
-        guard !isBusy else { return }
+    /// "Not this one": it and every change that needs it, directly or through another, are skipped.
+    func skip(_ op: Int) {
+        guard isChoosing, !isBusy, decisions[op] != nil else { return }
+        var gone: Set<Int> = [op]
+        var grew = true
+        while grew {
+            grew = false
+            for change in changes where !gone.contains(change.op) && !gone.isDisjoint(with: change.dependsOn) {
+                gone.insert(change.op)
+                grew = true
+            }
+        }
+        for skipped in gone { decisions[skipped] = .skipped }
+    }
+
+    /// Back to undecided.
+    func reset(_ op: Int) {
+        guard isChoosing, !isBusy, decisions[op] != nil else { return }
+        decisions[op] = .open
+    }
+
+    // MARK: - Sending
+
+    /// Sends the choice: the chosen changes are accepted (the rest end with the proposal); with none chosen and every
+    /// one skipped, the proposal is declined.
+    func send() async {
         if status == .unknown { await refresh(); return }
-        let id = pending?.kind == .decline ? pending!.id : makeID()
-        pending = (id, [], nil, .decline)
-        status = .working
-        settle(await journey.decline(proposalRef: proposalRef, actionID: id))
+        guard isChoosing, !isBusy else { return }
+        if chosen.isEmpty {
+            guard open.isEmpty else { return }
+            await decline()
+        } else {
+            await accept(chosen)
+        }
+    }
+
+    /// "Accept all": every change not skipped.
+    func acceptAll() async {
+        if status == .unknown { await refresh(); return }
+        guard isChoosing, !isBusy else { return }
+        for change in changes where decisions[change.op] == .open { decisions[change.op] = .chosen }
+        await accept(chosen)
+    }
+
+    /// "Not these": the whole proposal.
+    func declineAll() async {
+        if status == .unknown { await refresh(); return }
+        guard isChoosing, !isBusy else { return }
+        await decline()
     }
 
     /// The traveler looked at the changes again (`.review`) and still wants them.
@@ -122,57 +183,76 @@ final class LioTripChangeFlow {
                                     actionID: pending.id))
     }
 
+    /// The traveler looked again and does not want them as they are now: back to choosing; nothing was sent.
+    func leaveReview() {
+        guard case .review = status else { return }
+        pending = nil
+        status = nil
+    }
+
     func undo() async {
         if status == .unknown { await refresh(); return }
-        guard canUndo else { return }
-        let id = pending?.kind == .undo ? pending!.id : makeID()
-        pending = (id, [], nil, .undo)
+        guard canUndo, let version = acceptedVersion else { return }
+        let id = makeID()
+        pending = Pending(id: id, kind: .undo, undoing: version)
         status = .working
         settle(await journey.undo(actionID: id))
     }
 
-    /// A write whose outcome was unknown: once the store's reconciliation has settled its id, the same request is
-    /// sent again with the same id, and the server answers with the outcome it recorded (contract section 6). While
-    /// the id is still unsettled nothing is sent.
+    /// A write whose outcome was unknown, once the store's reconciliation settled its id (it read the journey again):
+    /// - accept / decline: the same request with the same id; the server answers with what it recorded (section 6);
+    /// - undo: not sent again (its body names the version undone, which the new read no longer shows): it was saved
+    ///   exactly when the trip is no longer at the version it undid.
+    /// While the id is still unsettled nothing is sent.
     func refresh() async {
         guard status == .unknown, let pending else { return }
         await journey.reconcile()
         guard !journey.unresolved.contains(pending.id) else { return }
-        status = .working
         switch pending.kind {
         case .accept:
             guard let confirmation = pending.confirmation else { return }
+            status = .working
             settle(await journey.accept(proposalRef: proposalRef, opIDs: pending.ops.sorted(), confirmation: confirmation,
                                         actionID: pending.id))
-        case .decline: settle(await journey.decline(proposalRef: proposalRef, actionID: pending.id))
-        case .undo: settle(await journey.undo(actionID: pending.id))
+        case .decline:
+            status = .working
+            settle(await journey.decline(proposalRef: proposalRef, actionID: pending.id))
+        case .undo:
+            self.pending = nil
+            if let version = pending.undoing, let now = journey.currentTripVersion, now != version {
+                acceptedVersion = nil
+                status = .undone
+            } else {
+                status = .failed(reason: "")
+            }
         }
     }
 
     // MARK: - Internals
 
-    private var openOps: Set<Int> { Set(open.map(\.op)) }
+    private func decline() async {
+        let id = makeID()
+        pending = Pending(id: id, kind: .decline)
+        status = .working
+        settle(await journey.decline(proposalRef: proposalRef, actionID: id))
+    }
 
     private func accept(_ ops: Set<Int>) async {
-        guard !isBusy, !ops.isEmpty else { return }
-        // A write still unknown is never sent again as a new one: settle it first.
-        if status == .unknown {
-            await refresh()
-            return
-        }
+        guard !ops.isEmpty else { return }
         status = .working
         switch await journey.confirmation(proposalRef: proposalRef, opIDs: ops.sorted()) {
         case .failure(let failure):
-            status = failure == .unavailable ? .failed(reason: "") : .failed(reason: Self.reason(failure, language))
+            status = .failed(reason: Self.reason(failure, language))
         case .success(.refused(let result)):
             status = .failed(reason: Self.reason(result.reason, language))
         case .success(.issued(let confirmation)):
-            let id = pending?.kind == .accept && pending?.ops == ops ? pending!.id : makeID()
-            pending = (id, ops, confirmation.reference, .accept)
             let now = LioTripChange.changes(proposalRef: proposalRef, diff: confirmation.diff)
+            let id = makeID()
+            pending = Pending(id: id, kind: .accept, ops: ops, confirmation: confirmation.reference, shown: now)
+            let nowByOp = Dictionary(now.map { ($0.op, $0.entries) }, uniquingKeysWith: { first, _ in first })
             let shown = changes.filter { ops.contains($0.op) }
-            if now.map(\.entries) != shown.map(\.entries) {
-                status = .review(now)
+            if shown.contains(where: { nowByOp[$0.op] ?? [] != $0.entries }) {
+                status = .review(now.filter { ops.contains($0.op) })
                 return
             }
             settle(await journey.accept(proposalRef: proposalRef, opIDs: ops.sorted(), confirmation: confirmation.reference,
@@ -186,14 +266,18 @@ final class LioTripChangeFlow {
         case .saved(let result):
             switch pending.kind {
             case .accept:
-                for op in pending.ops { decisions[op] = .accepted }
+                // The changes as the confirmation applied them are what was saved.
+                let saved = Dictionary(pending.shown.map { ($0.op, $0) }, uniquingKeysWith: { first, _ in first })
+                changes = changes.map { saved[$0.op] ?? $0 }
+                for change in changes {
+                    decisions[change.op] = pending.ops.contains(change.op) ? .accepted : .notTaken
+                }
                 acceptedVersion = result.trip?.version
                 status = .saved
             case .decline:
-                for change in changes where decisions[change.op] == .open { decisions[change.op] = .skipped }
+                for change in changes { decisions[change.op] = .notTaken }
                 status = .declined
             case .undo:
-                for op in decisions.keys where decisions[op] == .accepted { decisions[op] = .open }
                 acceptedVersion = nil
                 status = .undone
             }
