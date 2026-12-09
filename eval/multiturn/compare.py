@@ -81,9 +81,15 @@ def _majority(votes):
     return top
 
 
-def panel(results):
-    """results：{评委名: 行列表}，同一份回答（行按 _key 对齐）。返回 (合议后的行, 一致率表, 各评委少判的条数)。"""
+def panel(results, reference=frozenset()):
+    """results：{评委名: 行列表}，同一份回答（行按 _key 对齐）。返回 (合议后的行, 一致率表, 各评委少判的条数)。
+
+    reference：和作答模型同厂商的评委（不评同厂商，#2648）。它们的判定照样记在 votes 里、照样算一致率（标出），
+    但不进多数票；例如通义作答的轮只看 Claude 的结论，千问那份仅供参考。"""
     names = sorted(results)
+    voters = [name for name in names if name not in reference]
+    if not voters:
+        raise ValueError('除了同厂商对照，没有能投票的评委')
     indexed = {name: {_key(r): r for r in rows} for name, rows in results.items()}
     keys = sorted(set.intersection(*(set(i) for i in indexed.values()))) if indexed else []
     every = set().union(*(set(i) for i in indexed.values())) if indexed else set()
@@ -108,7 +114,8 @@ def panel(results):
             verdicts = {name: votes[name].get('verdict') for name in names if name in votes}
             first = next(iter(votes.values()))
             judged.append({'id': qid, 'category': first.get('category'), 'trigger': first.get('trigger'),
-                           'verdict': _majority(verdicts.values()), 'votes': verdicts})
+                           'verdict': _majority(v for n, v in verdicts.items() if n not in reference),
+                           'votes': verdicts, 'reference_only': sorted(n for n in verdicts if n in reference)})
             if not base.get('answer'):
                 continue  # 没有正文：各家都没调评委，算“一致”会抬高一致率
             for i, x in enumerate(names):
@@ -124,7 +131,8 @@ def panel(results):
                    else 'judge_error' if 'judge_error' in verdicts else 'pass')
         base.update(judge=judged, verdict=verdict, panel=names)
         merged.append(base)
-    table = [{'a': x, 'b': y, 'category': c, 'agree': n, 'n': total, 'rate': round(n / total, 4)}
+    table = [{'a': x, 'b': y, 'category': c, 'agree': n, 'n': total, 'rate': round(n / total, 4),
+              'reference': x in reference or y in reference}
              for (x, y, c), (n, total) in sorted(agree.items())]
     return merged, table, missing
 
@@ -142,9 +150,12 @@ def pair_markdown(result, label_a, label_b):
     return '\n'.join(lines) + '\n'
 
 
-def panel_markdown(table, names, missing=None):
+def panel_markdown(table, names, missing=None, reference=()):
     lines = [f"# 评委合议：{'、'.join(names)}", '', '多数票为准；票数相同记“分歧”，不算通过也不算不通过。'
              '没有正文的轮不计入一致率。', '']
+    if reference:
+        lines += ['**同厂商、仅供参考**：' + '、'.join(sorted(reference)) + ' 和作答模型同厂商（不评同厂商），'
+                  '判定只列出、不进多数票；结论只看其余评委。下表里含它们的一致率也只供参考。', '']
     short = {k: v for k, v in (missing or {}).items() if v}
     if short:
         lines += ['**少判的轮不合议**：' + '；'.join(f'{k} 少 {v} 轮' for k, v in sorted(short.items())), '']

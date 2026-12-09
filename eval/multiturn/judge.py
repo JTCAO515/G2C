@@ -97,12 +97,17 @@ VENDORS = {
                       keychain='g2c-dashscope-eval', default='qwen-max',
                       # qwen-max 未在 lab/lib/pricing.ts 登记：按 qwen4-max 刊例（10 / 30）保守计，宁可高估、上限不被低估
                       prices={'qwen-max': (Decimal('10'), Decimal('30')), 'qwen4-max': (Decimal('10'), Decimal('30'))}),
-    'claude': dict(kind='anthropic', keychain='g2c-anthropic-eval', default='claude-opus-5-5',
-                   # Opus 5.5：4 / 20 美元；思考 token 按输出计费
+    # 出处：Anthropic 官方价格页 https://platform.claude.com/docs/en/about-claude/pricing（2026-12-09 读取）
+    # Model pricing 表 “Claude Opus 5.5 | $4 / MTok | … | $20 / MTok”（基础输入 / 输出）。全局路由、不设 inference_geo，
+    # 不加 1.1 倍；1M 上下文同价。思考 token 计入 output_tokens，按输出价。
+    'claude': dict(kind='anthropic', keychain='g2c-anthropic-eval', default='claude-opus-5-5', abroad=True,
                    prices={'claude-opus-5-5': (4 * USD_CNY, 20 * USD_CNY)}),
 }
-# 拒答时服务端改由别的型号作答（fallbacks: default），那部分按 Opus 系列较高的 5 / 25 美元保守计
-CLAUDE_FALLBACK_PRICE = (5 * USD_CNY, 25 * USD_CNY)
+# 缓存写入（5 分钟 $5、1 小时 $8）贵于基础输入；评委请求不设 cache_control，万一有写入按 1 小时价 $8 计
+CLAUDE_CACHE_WRITE = 8 * USD_CNY
+# 拒答回退（fallbacks: default）：价格页没写回退怎么计费，回退到哪个型号由服务端按拒答类别定。
+# 这一次调用的全部 token（含 usage.iterations 里被拒那段）按价格页上现役、非预览型号的最高价 $10 / $50（Fable 5 / 5.1）计
+CLAUDE_FALLBACK_PRICE = (10 * USD_CNY, 50 * USD_CNY)
 DASHSCOPE_PRICES = VENDORS['dashscope']['prices']
 MAX_TOKENS = 4096
 # 作答一侧用到的厂商：链路里结构化调用走通义，作答按 CJ_MODEL_PROVIDER 走 DeepSeek 或通义
@@ -242,15 +247,23 @@ class ClaudeJudge:
                 last = f'{type(error).__name__}: {error}'[:300]
                 continue
             usage = response.usage
-            prompt_tokens = int(getattr(usage, 'input_tokens', 0) or 0) + int(
-                getattr(usage, 'cache_creation_input_tokens', 0) or 0) + int(getattr(usage, 'cache_read_input_tokens', 0) or 0)
-            completion = int(getattr(usage, 'output_tokens', 0) or 0)
-            tokens['prompt_tokens'] += prompt_tokens
+            iterations = list(getattr(usage, 'iterations', None) or [])
+            fallback = response.model != self.model or any(
+                getattr(item, 'type', '') == 'fallback_message' for item in iterations)
+            parts = iterations if fallback and iterations else [usage]  # 回退时逐段算，被拒那段也计费
+
+            def count(item, name):
+                return int(getattr(item, name, 0) or 0)
+
+            fresh = sum(count(i, 'input_tokens') + count(i, 'cache_read_input_tokens') for i in parts)
+            written = sum(count(i, 'cache_creation_input_tokens') for i in parts)
+            completion = sum(count(i, 'output_tokens') for i in parts)
+            tokens['prompt_tokens'] += fresh + written
             tokens['completion_tokens'] += completion
-            price_in, price_out = (VENDORS['claude']['prices'][self.model] if response.model == self.model
-                                   else CLAUDE_FALLBACK_PRICE)
-            cost += (Decimal(prompt_tokens) * price_in + Decimal(completion) * price_out) / Decimal(1_000_000)
-            served = '' if response.model == self.model else f'（由 {response.model} 回退作答）'
+            price_in, price_out = CLAUDE_FALLBACK_PRICE if fallback else VENDORS['claude']['prices'][self.model]
+            cost += (Decimal(fresh) * price_in + Decimal(written) * max(price_in, CLAUDE_CACHE_WRITE)
+                     + Decimal(completion) * price_out) / Decimal(1_000_000)
+            served = f'（由 {response.model} 回退作答）' if fallback else ''
             if response.stop_reason == 'refusal':
                 category = getattr(getattr(response, 'stop_details', None), 'category', None)
                 last = f'Claude 拒答（{category}）{served}'

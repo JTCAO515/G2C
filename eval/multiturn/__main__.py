@@ -78,6 +78,17 @@ def check_vendor(args, chain, profile):
         args.same_vendor_reference = True
 
 
+OUTBOUND_CHAINS = ('local', 'fake')
+
+
+def check_outbound(judge, chain):
+    """出境数据（#2648）：送给境外评委（Claude）的只能是合成题和本机产品链路的作答、工具返回、事实卡，
+    不能含任何香港真实用户数据。只认两种链路：``local``（组装时已断言合成号、CJ_ENV=local、本次起的私有 PG，
+    见 local_chain.assert_synthetic_only）和 ``fake``；自定义链路、读别处结果的一律拒跑。逐行原话另在 rejudge 里核对。"""
+    if judge_lib.VENDORS.get(judge, {}).get('abroad') and chain not in OUTBOUND_CHAINS:
+        raise SystemExit(f'境外评委 {judge} 只评本机合成号链路（{"/".join(OUTBOUND_CHAINS)}）的结果，这份来自 {chain}')
+
+
 def make_judge(args):
     if args.judge == 'none':
         return judge_lib.NoJudge()
@@ -113,6 +124,7 @@ def command_run(args):
         raise SystemExit('封存集只在发版前跑：加 --release 或去掉 sealed')
     resolve_judge_model(args)
     check_vendor(args, args.chain, args.profile)
+    check_outbound(args.judge, args.chain)
     paid = args.mode == 'live' or args.judge in judge_lib.VENDORS
     if paid and not args.live_approval:
         raise SystemExit('真模型或真评委都要 --live-approval（总控 / JT 的批准记录）')
@@ -316,6 +328,7 @@ def command_judge(args):
         raise SystemExit('作答结果的题集摘要和当前题集不同，不能重判（判据可能已经改了）')
     resolve_judge_model(args)
     check_vendor(args, meta.get('chain'), meta.get('profile'))
+    check_outbound(args.judge, meta.get('chain'))
     paid = args.judge in judge_lib.VENDORS
     if paid and (not args.live_approval or args.max_cny is None):
         raise SystemExit('真评委要 --live-approval 和 --max-cny')
@@ -379,7 +392,7 @@ def command_pair(args):
 def command_panel(args):
     """多评委合议：同一份回答的几份评判逐条取多数，并报两两一致率（不花钱）。"""
     from eval.multiturn.compare import panel, panel_markdown
-    results, sources, vendors = {}, set(), set()
+    results, sources, vendors, reference = {}, set(), set(), set()
     for directory in args.judged:
         meta, rows = _judged_dir(directory)
         name = meta.get('judge')
@@ -389,7 +402,7 @@ def command_panel(args):
         if vendor in judge_lib.VENDORS and vendor in vendors:
             raise SystemExit(f'同一厂商 {vendor} 的两个型号不能各算一票')
         if meta.get('same_vendor_reference'):
-            raise SystemExit(f'{directory} 是同厂商对照，不进合议')
+            reference.add(name)  # 同厂商：只列出、不投票
         vendors.add(vendor)
         results[name] = rows
         sources.add((meta.get('rejudged_from') or {}).get('path') or str(Path(directory).resolve()))
@@ -398,7 +411,7 @@ def command_panel(args):
     if len(sources) != 1:
         raise SystemExit(f'几份评判不是来自同一份作答结果：{sorted(sources)}')
     try:
-        merged, table, missing = panel(results)
+        merged, table, missing = panel(results, frozenset(reference))
     except ValueError as error:
         raise SystemExit(str(error)) from None
     out = Path(args.out)
@@ -407,11 +420,11 @@ def command_panel(args):
         stream.writelines(json.dumps(r, ensure_ascii=False) + '\n' for r in merged)
     names = sorted(results)
     (out / 'panel.json').write_text(json.dumps(dict(judges=names, source=next(iter(sources)), agreement=table,
-                                                    missing_turns=missing,
+                                                    missing_turns=missing, reference_only=sorted(reference),
                                                     verdicts=dict(Counter(r.get('verdict') for r in merged))),
                                                ensure_ascii=False, indent=1))
-    (out / 'panel.md').write_text(panel_markdown(table, names, missing))
-    print(json.dumps(dict(judges=names, missing_turns=missing,
+    (out / 'panel.md').write_text(panel_markdown(table, names, missing, reference))
+    print(json.dumps(dict(judges=names, reference_only=sorted(reference), missing_turns=missing,
                           verdicts=dict(Counter(r.get('verdict') for r in merged))), ensure_ascii=False))
 
 

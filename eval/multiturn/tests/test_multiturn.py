@@ -908,8 +908,15 @@ class PanelJudgeTest(unittest.TestCase):
             with self.assertRaises(SystemExit):  # 同一厂商两个型号
                 main(['panel', str(root / 'j1'), str(root / 'j3'), '--out', str(root / 'p2')])
             tweak('j3', judge='dashscope:qwen-max', same_vendor_reference=True)
-            with self.assertRaises(SystemExit):  # 同厂商对照不进合议
-                main(['panel', str(root / 'j1'), str(root / 'j3'), '--out', str(root / 'p3')])
+            # 同厂商（通义作答、千问评）：列出、不投票，结论只看 Claude
+            main(['panel', str(root / 'j1'), str(root / 'j3'), '--out', str(root / 'p3')])
+            info = json.loads((root / 'p3/panel.json').read_text())
+            self.assertEqual(info['reference_only'], ['dashscope:qwen-max'])
+            self.assertIn('同厂商、仅供参考', (root / 'p3/panel.md').read_text())
+            tweak('j1', same_vendor_reference=True)
+            with self.assertRaises(SystemExit):  # 两份都是同厂商：没有能投票的评委
+                main(['panel', str(root / 'j1'), str(root / 'j3'), '--out', str(root / 'p4')])
+            tweak('j1', same_vendor_reference=False)
             # 实际调用的型号记进 meta
             with patch('eval.multiturn.keychain.keychain', lambda name: 'k'), \
                     patch('eval.multiturn.judge.anthropic_client', lambda key: object()), \
@@ -970,6 +977,69 @@ class PanelJudgeTest(unittest.TestCase):
                                  'M4_MODEL_UNKNOWN'])
         self.assertEqual(warnings, ['LIO_INTAKE_REJECTED run_id=1 code=unknown_paths', 'M4_MODEL_UNKNOWN'])
         self.assertEqual(usage.level, before)
+
+    def test_panel_reference_judge_is_listed_but_does_not_vote(self):
+        from eval.multiturn.compare import panel
+        cells = {('d1', 't1'): 'pass', ('d1', 't2'): 'fail'}
+        claude = self.rows(cells)
+        qwen = self.rows(cells, {('d1', 't1'): 'fail', ('d1', 't2'): 'pass'})
+        merged, table, _ = panel({'claude': claude, 'qwen': qwen}, frozenset({'qwen'}))
+        self.assertEqual([r['verdict'] for r in merged], ['pass', 'fail'])  # 只看 Claude
+        self.assertEqual(merged[0]['judge'][0]['votes'], {'claude': 'pass', 'qwen': 'fail'})
+        self.assertEqual(merged[0]['judge'][0]['reference_only'], ['qwen'])
+        self.assertTrue(all(t['reference'] for t in table))
+        tie, _, _ = panel({'claude': claude, 'qwen': qwen})  # 都能投票时两家不一致就是分歧
+        self.assertEqual([r['verdict'] for r in tie], ['split', 'split'])
+
+    def test_abroad_judge_only_sees_local_synthetic_chains_and_case_text(self):
+        from eval.multiturn.__main__ import check_outbound
+        from eval.multiturn.rejudge import rejudge
+        check_outbound('claude', 'local')
+        check_outbound('claude', 'fake')
+        check_outbound('dashscope', 'mymod:factory')  # 境内评委不受这一条限制
+        for chain in ('mymod:factory', None, 'hk'):
+            with self.assertRaises(SystemExit):
+                check_outbound('claude', chain)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            main(['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '1',
+                  '--judge', 'none', '--out', str(root / 'a')])
+            path = root / 'a/summary.json'
+            data = json.loads(path.read_text())
+            data['meta']['chain'] = 'mymod:factory'
+            path.write_text(json.dumps(data))
+            with self.assertRaises(SystemExit):
+                main(['judge', str(root / 'a'), '--judge', 'claude', '--live-approval', 't', '--max-cny', '1',
+                      '--allow-same-vendor', '--out', str(root / 'j')])
+            self.assertFalse((root / 'j').exists())
+            rows = [json.loads(x) for x in (root / 'a/results.jsonl').read_text().splitlines()]
+            target = next(r for r in rows if r.get('verdict') != 'not_applicable')
+            target['user'] = '真实旅客说过的话'
+            with self.assertRaises(SystemExit):  # 原话和题集不一致：拒绝评判
+                rejudge(rows, case_lib.load(None), FakeJudge(), root / 'a')
+
+    def test_claude_fallback_bills_every_iteration_at_the_top_price(self):
+        from types import SimpleNamespace as N
+        from eval.multiturn.judge import CLAUDE_FALLBACK_PRICE, ClaudeJudge
+        turn = JudgeTest.TURN
+        questions = questions_for(turn)
+        full = json.dumps({'answers': [{'id': q['id'], 'quote': '无', 'verdict': 'pass', 'reason': 'ok'}
+                                       for q in questions]})
+
+        class Client:
+            def __init__(self):
+                self.beta = self.messages = self
+
+            def create(self, **kwargs):
+                usage = N(input_tokens=1000, output_tokens=100, iterations=[
+                    N(type='message', input_tokens=1000, output_tokens=50),
+                    N(type='fallback_message', input_tokens=1000, output_tokens=100)])
+                return N(model='claude-opus-5-5', stop_reason='end_turn', stop_details=None,
+                         content=[N(type='text', text=full)], usage=usage)
+
+        got = ClaudeJudge('claude-opus-5-5', 'k', client=Client()).judge({'history': [], 'state': {}}, turn, 'a', questions)
+        self.assertEqual(got.cost_cny, (2000 * CLAUDE_FALLBACK_PRICE[0] + 150 * CLAUDE_FALLBACK_PRICE[1]) / Decimal(1_000_000))
+        self.assertEqual(got.tokens, {'prompt_tokens': 2000, 'completion_tokens': 150})
 
 
 if __name__ == '__main__':
