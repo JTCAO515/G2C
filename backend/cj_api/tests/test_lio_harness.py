@@ -1192,6 +1192,26 @@ class AnswerChecks(unittest.TestCase):
                 ('allergy:peanut', '花生', card('staff', request_zh='不要放花生'))):
             state = TurnState(traveler=TravelerFile((FileEntry(key, words, safety=True),)))
             self.assertEqual(self.codes(checks.share_safe, '', state=state, show=[shown]), [], key)
+        # #2911 review, second round: a condition with no category word is still a reason, word for word.
+        for key, words, shown in (
+                ('health.condition', '乙肝携带者', card('staff', request_zh='我是乙肝携带者，请给我单独的餐具')),
+                ('health.condition', 'HIV', card('staff', request_zh='I am hiv positive, please use gloves')),
+                ('health.condition', '抑郁症', card('driver', destination_zh='前门', pickup_note='我有抑郁症，请别按喇叭')),
+                ('health.condition', '一型糖尿', card('driver', destination_zh='前门', pickup_note='我有一型糖尿，请开快点')),
+                ('medical.mental', '惊恐障碍', card('driver', destination_zh='前门', pickup_note='我有惊恐障碍，请开慢点')),
+                ('medication', '每天打针', card('staff', request_zh='我每天打针，请给我冰箱放药')),
+                ('pregnant', '孕妇', card('officer', request_zh='我是孕妇，请让我先过')),
+                ('religion', '穆斯林', card('staff', request_zh='我是穆斯林，请问有清真的菜吗'))):
+            state = TurnState(traveler=TravelerFile((FileEntry(key, words, safety=True),)))
+            self.assertEqual(self.codes(checks.share_safe, '', state=state, show=[shown]), ['share_leak:reason'], key)
+        # Every constraint key of the safety table is sorted: a request, an allergy, or a reason (pregnant).
+        from cj_api import lio_safety_constraints
+        from cj_api.lio_harness import contracts
+        keys = set(json.loads(lio_safety_constraints.PATH.read_text(encoding='utf-8'))['constraints'])
+        self.assertEqual({key for key in keys if not checks.is_request(key) and contracts.category(key) != 'allergy'},
+                         {'pregnant'})
+        self.assertFalse(checks.is_request('diet.allergy.peanut'))
+        self.assertTrue(checks.is_request('diet.spicy'))
         # Full-width letters and invisible characters do not hide a category word.
         for written in ('I AM ＡＬＬＥＲＧＩＣ', '过\u200b敏，请不要放花生', '过\u00ad敏'):
             self.assertEqual(self.codes(checks.share_safe, '', state=allergic, show=[card('staff', request_zh=written)]),

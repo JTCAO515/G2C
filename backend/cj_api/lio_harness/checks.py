@@ -267,10 +267,11 @@ def share_leaks(card, request, state):
     `zh`, or one of `contracts.REASON_FIELDS`: the card's face) holds a word of the category of one of the traveler's
     safety entries (`contracts.CATEGORY_WORDS`): "no peanuts" may go on a card, "I go into shock" may not.
 
-    On the face a safety entry's own words are not matched: there they are either the reason, which its category words
-    catch ('花生过敏' holds '过敏'), or the very thing to do ('清真', '坐轮椅', an allergy entry that is just '花生'),
-    which is the card's job (#2911 review). Elsewhere on the card (the gloss), and for every other entry, the words
-    are matched as before."""
+    A safety entry's own words on the face are a reason too ('乙肝携带者', 'HIV', '抑郁症' have no category word), except
+    where they are the very thing to do, which is the card's job (#2911 review): a request key (`REQUEST_KEYS`: '清真',
+    '不吃猪肉', '坐轮椅') and an allergy entry, whose words are often just the food ('花生'); an allergy is caught by its
+    category words ('过敏', '休克'). Off the face (the gloss), and for an entry that is not a safety one, the words are
+    matched as before and reported under the entry key."""
     values = values_of(card)
     face_names = ('zh', *REASON_FIELDS)
     written = ' '.join(str(value) for name, value in values.items() if value and name != 'original' and name not in NAME_FIELDS)
@@ -281,7 +282,8 @@ def share_leaks(card, request, state):
     for entry in state.traveler.entries:
         text = entry.text.strip()
         words = CATEGORY_WORDS.get(category(entry.key), ()) if entry.safety else ()
-        if any(_plain(word) in face for word in words):
+        own = entry.safety and len(text) >= 2 and not is_request(entry.key) and category(entry.key) != 'allergy'
+        if any(_plain(word) in face for word in words) or own and _plain(text) in face:
             leaks.append('reason:' + entry.key)
         elif len(text) >= 2 and text in (off_face if entry.safety else written):
             leaks.append(entry.key)
@@ -289,6 +291,19 @@ def share_leaks(card, request, state):
     leaks += ['id' for value in (request.run_id, request.message_id, request.account)
               if len(value) >= 6 and value in written + ' ' + str(values.get('original') or '')]
     return leaks
+
+
+# Safety entry keys whose words are a request, not a reason: what the card is there to ask for. The constraint keys of
+# lio_safety_constraints.v1.json (a test keeps every one of them sorted into a request, an allergy or a reason), and the
+# traveler file's 'diet.*' keys other than 'diet.allergy'.
+REQUEST_KEYS = ('halal', 'no_pork', 'vegetarian', 'vegan', 'no_stairs', 'wheelchair', 'no_heights', 'infant', 'diet')
+
+
+def is_request(entry_key):
+    """'halal', 'wheelchair', 'diet.spicy' -> True; 'diet.allergy.peanut', 'pregnant', 'health.condition' -> False."""
+    if category(entry_key) is not None:
+        return False
+    return any(entry_key == key or entry_key.startswith(key + '.') or entry_key.startswith(key + ':') for key in REQUEST_KEYS)
 
 
 def _plain(text):
