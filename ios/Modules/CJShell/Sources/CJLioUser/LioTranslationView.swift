@@ -129,6 +129,8 @@ struct LioTextTranslationView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 if editingText {
                     Button(language.text("Done", "完成")) { editingText = false }
+                        // R1 (#2782): ink like the history button; vermilion stays on the mic.
+                        .tint(LioTheme.ink)
                         .accessibilityIdentifier("lio.translation.keyboard-done")
                 } else {
                     Button { presentation.setHistoryOpen(true) } label: {
@@ -181,6 +183,8 @@ struct LioTextTranslationView: View {
             } label: {
                 Image(systemName: stacked ? "arrow.up.arrow.down" : "arrow.left.arrow.right")
                     .foregroundStyle(LioTheme.porcelain)
+                    // R1 (#2782): the glyph stays inside its 44pt circle at the largest text sizes.
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     .frame(width: 44, height: 44)
                     .background(LioTheme.surfaceSunken, in: Circle())
             }
@@ -274,6 +278,9 @@ struct LioTextTranslationView: View {
                         RoundedRectangle(cornerRadius: LioTheme.Radius.card).stroke(LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
                             .allowsHitTesting(false)
                     }
+                    // R1 (#2782): the whole rounded field focuses the text, not only the line of text inside its padding.
+                    .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                    .simultaneousGesture(TapGesture().onEnded { editingText = true })
                     .accessibilityLabel(language.text("Text to translate", "要翻译的文本"))
                     .accessibilityIdentifier("lio.translation.input")
                 if hasTypedText {
@@ -281,6 +288,7 @@ struct LioTextTranslationView: View {
                         Image(systemName: "arrow.up")
                             .font(.title3.weight(.bold))
                             .foregroundStyle(LioTheme.onVermilion)
+                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                             .frame(width: 44, height: 44)
                             .background(LioTheme.vermilion, in: Circle())
                     }
@@ -295,6 +303,7 @@ struct LioTextTranslationView: View {
                         guard captureIsCurrent() else { return }
                         begin(.recording(recording))
                     }, prompt: $voicePrompt, notice: $inputNotice)
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 }
             }
         }
