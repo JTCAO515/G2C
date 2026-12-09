@@ -48,7 +48,8 @@
 | 17 | 点餐解释（直连） | — `lio_menu.py` | 系统：`RULES`。用户侧：菜单 OCR 文本（OCR 用 `qwen-vl-ocr`） | json_object | `qwen3.8-flash` | `CJ_MENU_INTERNAL_SUBJECTS_JSON` | 插件，不重选 |
 | 18 | 翻译（直连） | — `translation.py` | 文本、语音或图片 | 文本或音频 | `qwen-mt-flash`、`qwen3-asr-flash`、`qwen-vl-ocr`、`qwen3-tts-flash` | `CJ_TRANSLATION_INTERNAL_SUBJECTS_JSON` | 插件，不重选 |
 | 19 | 入境事实裁判（直连，评测） | — `eval/lio_entry_judge.py` | 回答原文加该国政策 | json | `qwen3.8-flash` | 只在评测 | 评测用 |
-| 20 | 调用点对比运行器（直连，评测） | — `eval/callsites/core.py` | 与被评调用点相同（从生产代码导入） | 与被评调用点相同 | 按候选配置 | 只在显式 `--real --max-cost-cny` 时发出 | 评测用（本票） |
+| 20 | 多轮回归集评委（直连，评测，#2647） | — `eval/multiturn/judge.py` | 本会话之前各轮、资料、系统状态、本轮问答 | json，逐条 pass/fail | `qwen-max`（DashScope） | 只在评测 | 评测用 |
+| 21 | 调用点对比运行器（直连，评测） | — `eval/callsites/core.py` | 与被评调用点相同（从生产代码导入） | 与被评调用点相同 | 按候选配置 | 只在显式 `--real --max-cost-cny` 时发出 | 评测用（本票） |
 
 另外三种情况：
 - 只接假模型、不上线的出口：`model.needs_preview`（步骤 `model.needs_preview.0`，在 `local_needs_preview.py`）；`eval/smoke.py` 的 `model.tool_turn.0` 是冒烟夹具。
@@ -145,5 +146,6 @@ direct backend/cj_api/lio_menu.py
 direct backend/cj_api/translation.py
 direct backend/agent/cj_agent/provider.py
 direct eval/lio_entry_judge.py
+direct eval/multiturn/judge.py
 direct eval/callsites/core.py
 ```
