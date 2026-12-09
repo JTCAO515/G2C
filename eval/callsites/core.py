@@ -328,6 +328,7 @@ def summarize(rows):
         for key in sorted({key for row in mine for key in row} - set(BASE_KEYS)):
             values = {}
             for row in mine:
-                values.setdefault(row['case'], []).append(bool(row.get(key)))
+                if key in row:                      # only the cases the adapter reports this measure for
+                    values.setdefault(row['case'], []).append(bool(row[key]))
             out[name]['stable_' + key] = round(sum(all(v) for v in values.values()) / len(values), 4)
     return out

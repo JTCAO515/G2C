@@ -177,3 +177,26 @@ def test_http_client_does_not_follow_redirects_or_use_proxies():
     # An empty ProxyHandler replaces the default one that reads *_proxy from the environment (and has no methods,
     # so build_opener leaves it out): no handler routes through a proxy.
     assert 'ProxyHandler' not in handlers
+
+
+def test_main_positives_reach_the_model_and_their_expected_entries_would_be_written():
+    """No model: if anyone changes the local rule, _FORMS or the mixed-turn rule, this names the case that stopped
+    measuring anything (R line, 12-09)."""
+    from cj_api.lio_memory_preferences import supported_preference
+    from cj_memory_jobs.extraction import Entry, Evidence
+    adapter = MemoryExtract()
+    raw = json.loads(adapter.cases.__defaults__[0].read_text(encoding='utf-8'))['cases']
+    main = [case for case in raw if case['group'] == 'main' and case['slots']]
+    assert len(main) == 18 and len([c for c in raw if c['group'] == 'beyond_rules']) == 17
+    for case in main:
+        assert not MemoryExtract.local(case), case['id']
+        assert len(case['expect']) == len(case['slots']), case['id']
+        for slot, text in zip(case['slots'], case['expect']):
+            entry = Entry('self', slot, 'preference', text, 'long_term', 'date unknown', (Evidence('m', text),))
+            assert supported_preference(entry, case['messages'][0]), (case['id'], slot)
+
+
+def test_beyond_rules_cases_report_correct_only():
+    adapter = MemoryExtract()
+    case = next(c for c in adapter.cases() if c['group'] == 'beyond_rules')
+    assert adapter.score(case, valid_output(case, case['slots'])).extra == {}

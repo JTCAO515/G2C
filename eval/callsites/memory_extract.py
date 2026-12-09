@@ -9,6 +9,8 @@ failure. `correct`: the extracted slots equal the labelled set (empty for messag
 `published_correct`: the same, counting only entries that also pass production's second gate
 (lio_memory_preferences.supported_preference), i.e. what production would actually write as a candidate.
 Cases production's local rule already answers (explicit_pilot_preferences) never reach the model and are dropped.
+Group `main` (default) is reported on both; group `beyond_rules` (phrasings the model may extract but today's rules
+cannot write) on `correct` only.
 """
 from hashlib import sha256
 import json
@@ -53,8 +55,8 @@ class MemoryExtract:
         data = json.loads(Path(path).read_text(encoding='utf-8'))
         for case in data['cases']:
             unknown = set(case['slots']) - PREFERENCE_SLOTS
-            if unknown or len(case['messages']) != 1:
-                raise ValueError(f"{case['id']}: one message and known slots only")
+            if unknown or len(case['messages']) != 1 or case.get('group', 'main') not in ('main', 'beyond_rules'):
+                raise ValueError(f"{case['id']}: one message, known slots and group main/beyond_rules only")
         return [case for case in data['cases'] if not self.local(case)]
 
     @staticmethod
@@ -82,5 +84,6 @@ class MemoryExtract:
         # Production writes nothing when any entry fails the second gate (LioCandidates original_allows).
         supported = all(supported_preference(item.entry, case['messages'][0]) for item in parsed)
         published = got if supported else set()
-        return Score(True, got == want, '' if got == want else f'got {sorted(got)} want {sorted(want)}',
-                     extra=dict(published_correct=published == want))
+        # beyond_rules cases are phrasings today's rules cannot write: only `correct` means anything there.
+        extra = dict(published_correct=published == want) if case.get('group', 'main') == 'main' else {}
+        return Score(True, got == want, '' if got == want else f'got {sorted(got)} want {sorted(want)}', extra=extra)
