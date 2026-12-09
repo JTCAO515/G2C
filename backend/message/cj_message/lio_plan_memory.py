@@ -90,6 +90,70 @@ def allowed(worker, binding):
         return False
 
 
+# #2626 (CJ_LIO_MEMORY_STATUS, off by default): the answer prompt says what the memory data means, so "is it saved?"
+# gets one answer. The memory message itself is never changed: cleanup (`cj_cleanup.memory_inputs`) reads its exact
+# {version, items} envelope, so the status rides the system prompt instead. Only the worker's answer path reads it.
+STATUS_PROMPTS = {
+    'saved': ' Memory status: on. Only the preferences listed in the stored memory data are saved; never say that '
+             'anything else is saved.',
+    'empty': ' Memory status: on, with no saved preferences. If asked what is saved, say that no preferences are saved '
+             'yet (目前没有保存的偏好).',
+    'not_granted': ' Memory status: not turned on for this traveler. If asked what is saved, say that memory is not '
+                   'turned on (记忆未开启).',
+}
+STATUS_RULE = (' A preference the traveler states in this conversation is not saved by your reply: never say it is saved, '
+               'added to their preferences or remembered for later; say you will follow it in this conversation.')
+
+
+def status_enabled():
+    value = os.environ.get('CJ_LIO_MEMORY_STATUS', 'off')
+    if value not in ('off', 'on'):
+        raise ValueError('explicit CJ_LIO_MEMORY_STATUS value required')
+    return value == 'on'
+
+
+def status_prompt(status):
+    """The system prompt sentences for a status from `answer_guarded`, or '' (no status: nothing is added)."""
+    return STATUS_PROMPTS[status] + STATUS_RULE if status in STATUS_PROMPTS else ''
+
+
+def _listed(messages):
+    """True/False whether the memory message lists an item; None when it cannot be read (no status is then given)."""
+    found = False
+    for message in messages:
+        if not _is_memory(message):
+            continue
+        if type(message['content']) is not str:
+            return None
+        try:
+            items = json.loads(message['content'][len(MEMORY_PREFIX):])['items']
+        except Exception:
+            return None
+        if type(items) is not list:
+            return None
+        found = found or bool(items)
+    return found
+
+
+def answer_guarded(worker, binding, messages):
+    """`guarded` for the worker's answer, plus its memory status: `(messages, given, status)`.
+
+    The messages and `given` are exactly what `guarded` returns. `status` is None while CJ_LIO_MEMORY_STATUS is off;
+    on, 'not_granted' (consent required and not granted), 'saved' (an item is left for the model) or 'empty'. Health
+    and religion items removed by the guard are not listed, so they count as not saved (#2626 C3, until JT decides)."""
+    if not guard_enabled():
+        result, given, permitted = messages, None, True
+    else:
+        permitted = allowed(worker, binding)
+        result, given = shape(messages, permitted)
+    if not status_enabled():
+        return result, given, None
+    if not permitted:
+        return result, given, 'not_granted'
+    listed = _listed(result)
+    return result, given, None if listed is None else 'saved' if listed else 'empty'
+
+
 def guarded(worker, binding, messages):
     """`(messages, given)`. Switch off: the same list object and `given` None. On: `shape` under `allowed`, and
     `given` says whether any memory is left for the model."""

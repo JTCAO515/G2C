@@ -366,6 +366,39 @@ _SAVE_BUTTON_ZH = re.compile(r'(?:点(?:击|一下|按)?|按(?:下)?|轻点)\s*[
 _SAVE_BUTTON_EN = re.compile(r'\b(?:tap|press|click|hit|select)\s+(?:the\s+)?[“"\'‘]?\s*(?:Remember|Save)\b[^.!?\n]{0,40}\b(?:save|saved|saving|trips?|itinerary)\b'
                              r'|\b(?:to save|save (?:it|this|the (?:trip|plan|itinerary)))\b[^.!?\n]{0,30}\b(?:tap|press|click)\s+(?:the\s+)?[“"\'‘]?\s*Remember\b', re.I)
 _SENTENCE_END = re.compile(r'(?<=[。！？!?\n])|(?<=\.)(?=\s)')
+# #2626 A (CJ_LIO_MEMORY_STATUS): an answer is written before any suggestion exists, so a sentence saying this turn's
+# preference was just saved (or added to the saved preferences) is never true. It is replaced once by a fixed sentence
+# (C1: no Remember button is named, the button speaks for itself). A readback ("only one preference is saved: nature",
+# "已保存的偏好有……") is not an action of this turn and is kept.
+_JUST_SAVED_EN = re.compile(
+    r"\b(?:is|are)\s+now\s+(?:on|in|among|part of|saved|stored|added|recorded)\b"
+    r"|\bI(?:\s+have|['’]ve)\s+(?:now\s+)?(?:saved|added|stored|recorded)\b"
+    r"|\b(?:has|have)\s+(?:now\s+)?been\s+(?:saved|added|stored|recorded)\b"
+    r"|\b(?:saved|added|stored)\s+(?:it|that|this|them)\s+(?:to|in|as)\b", re.I)
+_JUST_SAVED_ZH = re.compile(r'(?:已经|已)(?:帮你|为你|给你)?(?:保存|存下|存入|存进|存到|记下|记录|添加|加入|加到)(?!的)'
+                            r'|现在(?:已经)?(?:在|存在|保存在|加入了?)')
+_MEMORY_NOUN_EN = re.compile(r"\b(?:preferences?|memory|memories|profile)\b", re.I)
+_MEMORY_NOUN_ZH = re.compile(r'偏好|记忆|喜好')
+FOLLOW_THIS_TURN = ('这次对话我会照这个来。', "I'll go with that in this chat.")
+
+
+def _replace_just_saved(text, chinese):
+    parts = _SENTENCE_END.split(text)
+    def claim(part):
+        return ((_JUST_SAVED_ZH.search(part) and _MEMORY_NOUN_ZH.search(part))
+                or (_JUST_SAVED_EN.search(part.replace('’', "'")) and _MEMORY_NOUN_EN.search(part)))
+    if not any(claim(part) for part in parts):
+        return text   # nothing to replace: the bytes stay exactly as written
+    kept, replaced = [], False
+    for part in parts:
+        if not claim(part):
+            kept.append(part)
+        elif not replaced:
+            lead = part[:len(part) - len(part.lstrip())]
+            tail = part[len(part.rstrip()):]
+            kept.append(lead + FOLLOW_THIS_TURN[0 if chinese else 1] + tail)
+            replaced = True
+    return ''.join(kept).strip()
 
 
 def _drop_save_button_sentences(text):
@@ -406,6 +439,9 @@ def display_answer(text, locale):
     text = _MEMORY_CLAIM_ZH.sub('我了解了', text)
     text = _MEMORY_CLAIM_EN.sub('I understand', text)
     text = _drop_save_button_sentences(text)
+    from .lio_plan_memory import status_enabled
+    if status_enabled():
+        text = _replace_just_saved(text, chinese)
     text = text.replace('查询', '查看').replace('核实', '确认')
     return None if _hides_internal(text) else text
 
