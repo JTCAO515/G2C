@@ -158,10 +158,14 @@ REQUIREMENTS = (
           {'zh': '需要看病时，可去大医院的国际医疗部或急诊，记得带护照；情况紧急请拨打 120。',
            'en': 'To see a doctor, go to the international clinic or emergency department of a major hospital and bring your passport; in an emergency call 120.'}),),
         # #2529 (offline run 12-08): a hospital named for a check-up, insurance, a bill or a price comparison is no one
-        # who needs a doctor now, unless the message also says someone is ill or hurt.
-        unless=re.compile(r'^(?![\s\S]*(?:发烧|发热|腹泻|拉肚子|呕吐|生病|不舒服|受伤|摔伤|疼|痛|过敏|晕|'
-                          r'\b(?:(?<!hay )fever|diarrh\w*|vomit\w*|injur\w*|sick|ill|unwell|hurt|pain\w*|ache\w*|bleed\w*)\b))'
-                          r'[\s\S]*(?:体检|保险|单据|发票|账单|收费单|报销|比价|自费手术|医疗旅游|'
+        # who needs a doctor now, unless the message also says someone needs a doctor, is ill or hurt (#2715 review:
+        # the need words of the trigger itself, common injuries, and 保险起见 "to be safe", which is no insurance).
+        unless=re.compile(r'^(?![\s\S]*(?:看病|看医生|就医|就诊|挂号|急诊|发烧|发热|腹泻|拉肚子|呕吐|生病|不舒服|受伤|摔|疼|痛|过敏|晕|'
+                          r'骨折|扭伤|扭到|肿|咳|流血|出血|咬伤|抓伤|烫伤|烧伤|割伤|怀孕|孕|中暑|感染|发炎|'
+                          r'\b(?:see an? (?:doctor|dentist)|doctor|dentist|(?<!hay )fever|diarrh\w*|vomit\w*|injur\w*|sick|ill|'
+                          r'unwell|hurt|pain\w*|\w*ache\w*|bleed\w*|broke|broken|fractur\w*|sprain\w*|swell\w*|swollen|cut|'
+                          r'bitten|bite|burn(?:ed|t)?|cough\w*|pregnan\w*|infect\w*|emergency)\b))'
+                          r'[\s\S]*(?:体检|保险(?!起见)|单据|发票|账单|收费单|报销|比价|自费手术|医疗旅游|'
                           r'\b(?:check-?ups?|health check|medical check|insurance|bills?|invoices?|receipts?|reimburs\w*'
                           r'|medical tourism|price comparison)\b)', _I)),
     Requirement('dietary', re.compile(

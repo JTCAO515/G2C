@@ -572,7 +572,15 @@ class SafetyFollowups2529(unittest.TestCase):
             with self.subTest(question=question):
                 self.assertNotIn('medical', matched(question))
         for question in ('发烧了，医院收费单看不懂', '孩子受伤了，旅行保险能在哪家医院用', 'I have a fever, which hospital takes my insurance?',
-                         '想去医院看病', 'Where is the nearest hospital?', '牙疼，诊所要预约吗'):
+                         '想去医院看病', 'Where is the nearest hospital?', '牙疼，诊所要预约吗',
+                         # #2715 review: the need words of the trigger, common injuries, and 保险起见.
+                         '想去医院看病，能用旅行保险吗', '我要看医生，哪家医院能用我的保险',
+                         'I need to see a doctor, which hospital takes my travel insurance?',
+                         'I have a toothache, does my insurance cover a dental clinic?',
+                         '孩子骨折了，医院发票怎么报销', '脚扭伤了，哪家医院能用保险', '咳嗽一周了，医院收费贵吗',
+                         'My son broke his arm, which hospital accepts insurance?',
+                         'I sprained my ankle; can I claim the clinic bill on insurance?',
+                         '保险起见，要不要去医院看看', '怀孕了，医院产检能用保险吗'):
             with self.subTest(question=question):
                 self.assertIn('medical', matched(question))
 
