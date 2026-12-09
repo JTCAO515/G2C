@@ -443,3 +443,24 @@ def test_quiet_poll_records_a_200_that_did_not_complete(tmp_path):
             asyncio.run(log(scope,receive,send))
     assert [(row['status'],row['outcome']) for row in lines(directory)]==[(200,'incomplete'),(200,'incomplete')]
     assert len(lines(directory,phase='started'))==1       # only the sampled first exchange has an arrival line
+
+
+def test_quiet_poll_records_a_200_whose_body_never_finished(tmp_path):
+    """#2707 review round 2 P3-1: no exception, but the body never completed -> still a completion line."""
+    directory=private_dir(tmp_path)
+
+    async def app(scope,receive,send):
+        await send({'type':'http.response.start','status':200,'headers':[]})
+        await send({'type':'http.response.body','body':b'{"state":','more_body':True})
+
+    log=AccessLog(app,Sink(directory),clock=lambda:1_800_000_000.0,quiet_sample=1000)
+    scope={'type':'http','method':'GET','path':QUIET,'headers':[]}
+
+    async def receive():return {'type':'http.request','body':b'','more_body':False}
+
+    async def send(message):pass
+
+    for _ in range(2):
+        asyncio.run(log(scope,receive,send))
+    assert [(row['status'],row['outcome']) for row in lines(directory)]==[(200,'incomplete'),(200,'incomplete')]
+    assert len(lines(directory,phase='started'))==1
