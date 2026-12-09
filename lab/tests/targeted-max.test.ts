@@ -52,6 +52,11 @@ test('a whole G2C prompt as base: the experiment plays every question, the rule 
   }
   assert.match(G2C_PROMPTS['g2c-v2-800'].zh, /up to 800 characters or 500 words in total/);
   assert.match(G2C_PROMPTS['g2c-2442'].zh, /up to 1000 characters or 600 words in total/);
+  // g2c-v2-800 with the two P0-A host sections right after the role (paragraph 0), nothing else changed.
+  const dialogue = G2C_PROMPTS['g2c-v2-800-dialogue'].en;
+  assert.ok(dialogue.includes(' The last user message is the current request.'));
+  assert.ok(dialogue.includes('advise skipping the dish. '));
+  assert.equal(dialogue.replace(/ The last user message is the current request\..*?advise skipping the dish\./, ''), G2C_PROMPTS['g2c-v2-800'].en);
   const parsed = parseInjection({ kind: 'depth', depth: 'max', when: { rule: 'c2-max-v3' }, base: 'g2c-2442' }, ['practical']);
   assert.deepEqual(parsed, { when: { rule: 'c2-max-v3', all: true }, text: null, depth: 'high' });
   if ('error' in parsed) return;

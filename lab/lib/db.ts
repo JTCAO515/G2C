@@ -116,6 +116,10 @@ const SCHEMA = [
     id text primary key, experiment text not null, item_key text not null, arm text not null, rep int not null,
     locale text not null, turns jsonb not null, inject jsonb, transcript jsonb, calls jsonb, error text,
     created_at timestamptz not null default now(), unique (experiment, item_key, arm, rep))`,
+  // #2627: the base prompt (flat or a G2C prompt id) and the sentences the "on" arm replaced in it, kept with the replay.
+  // Rows from before #2627 have null in both; since then the off arm stores [] edits.
+  `alter table replays add column if not exists base text`,
+  `alter table replays add column if not exists prompt_edits jsonb`,
 ];
 
 const OPENAI_CREDIT_REFRESH = 'migration:openai-astra-credit-refill-2026-12-03';
