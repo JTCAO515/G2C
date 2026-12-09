@@ -1173,6 +1173,59 @@ class PanelJudgeTest(unittest.TestCase):
             with self.assertRaises(SystemExit):  # 换成真评委续跑：新旧结果会混在一起
                 main(base)
 
+    def test_abroad_judge_commands_stop_before_reading_keys_or_building_chains(self):
+        """run 和 judge 子命令都要先过出境检查：钥匙串读得到、链路也建得出来，境外评委照样在读 Key 之前停下。"""
+        from unittest.mock import patch
+        asked = []
+
+        def readable(name):
+            asked.append(name)
+            return 'k'
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            main(['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '1',
+                  '--judge', 'none', '--out', str(root / 'a')])
+            path = root / 'a/summary.json'
+            data = json.loads(path.read_text())
+            data['meta']['chain'] = 'eval.multiturn.tests.test_multiturn:custom_chain'
+            path.write_text(json.dumps(data))
+            CUSTOM_CHAINS.clear()
+            with patch('eval.multiturn.keychain.keychain', readable):
+                with self.assertRaises(SystemExit) as stop:
+                    main(['run', '--chain', 'eval.multiturn.tests.test_multiturn:custom_chain', '--files', 'gaps',
+                          '--splits', 'optimize', '--reps', '1', '--judge', 'claude', '--allow-same-vendor',
+                          '--live-approval', 't', '--max-cny', '1', '--out', str(root / 'r')])
+                self.assertIn('境外评委', str(stop.exception))
+                with self.assertRaises(SystemExit) as stop:
+                    main(['judge', str(root / 'a'), '--judge', 'claude', '--allow-same-vendor', '--live-approval', 't',
+                          '--max-cny', '1', '--out', str(root / 'j')])
+                self.assertIn('境外评委', str(stop.exception))
+            # 对照（不出网）：把出境检查换成空操作，同样的命令就会走到建评委这一步，说明上面是出境检查拦下的
+            class Reached(Exception):
+                pass
+
+            def reached(args):
+                raise Reached
+
+            with patch('eval.multiturn.__main__.check_outbound', lambda judge, chain: None), \
+                    patch('eval.multiturn.__main__.make_judge', reached):
+                with self.assertRaises(Reached):
+                    main(['judge', str(root / 'a'), '--judge', 'claude', '--allow-same-vendor', '--live-approval', 't',
+                          '--max-cny', '1', '--out', str(root / 'k')])
+            self.assertEqual(asked, [])  # Claude 的 Key 一次都没读
+            self.assertEqual(CUSTOM_CHAINS, [])
+            self.assertFalse((root / 'r').exists() or (root / 'j').exists())
+
+
+CUSTOM_CHAINS = []
+
+
+def custom_chain(**kwargs):
+    """命令级出境测试用的自定义链路：被建出来就记一笔（出境检查应当在这之前就拦下）。"""
+    CUSTOM_CHAINS.append(kwargs)
+    from eval.multiturn.runner import FakeChain
+    return FakeChain()
+
 
 if __name__ == '__main__':
     unittest.main()
