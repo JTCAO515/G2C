@@ -140,7 +140,7 @@ from pathlib import Path
 R=Path('/srv/g2c-beta');W=R/'worker.env';COMMON=R/'common.env';NAME='g2c-beta-worker-1'
 LIO=('CJ_LIO_MEMORY_GUARD','CJ_LIO_OPENING_FILTER','CJ_LIO_PRACTICAL_STANDALONE')
 MEMORY=('CJ_LIO_PLAN_MEMORY','CJ_LIO_MEMORY_USED')   # s-step68: each needs GUARD=on in worker.env to be set
-RETIRED='CJ_LIO_TRIP_AUTOSAVE'                        # #2657 batch 1: never written; a worker.env line of it refuses every write
+RETIRED=('CJ_LIO_TRIP_AUTOSAVE','CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON')  # #2657 batch 1: never written; a worker.env line of either refuses every write
 PROVIDER='CJ_MODEL_PROVIDER';SECRET='CJ_DEEPSEEK_API_KEY';GUARD='CJ_LIO_MEMORY_GUARD'
 PROMPT='CJ_LIO_PROMPT_V2';MAX='CJ_LIO_TARGETED_MAX';LAB=(PROMPT,MAX)   # step 17 ⑦, in the order they go on
 FACT='CJ_LIO_FACT_BLOCKS'                         # #2435: set/unset with no order; also counted by rollback-check
@@ -276,7 +276,7 @@ def ready_or_none(raw):
 if mode=='show':
     raw=read_worker()
     got=in_worker(PROBE);reg=set(got.get('known') or ()) if isinstance(got,dict) else set()
-    print(json.dumps(dict(sha256=digest(raw),present={k:count(raw,k) for k in SHOWN},retired=count(raw,RETIRED),seen=readback(),preflight=preflight(),
+    print(json.dumps(dict(sha256=digest(raw),present={k:count(raw,k) for k in SHOWN},retired=sum(count(raw,k) for k in RETIRED),seen=readback(),preflight=preflight(),
                           registered=dict(lio=set(LIO)<=reg,memory=set(MEMORY)<=reg,provider={PROVIDER,SECRET}<=reg,lab=set(LAB)<=reg,fact=FACT in reg,arrival=ARRIVAL in reg,safety=SAFETY in reg,
                                           dialogue={DIALOG,ROSTER}<=reg,entry=ENTRY in reg),
                           rollback_ready=ready_or_none(raw)),sort_keys=True));sys.exit(0)
@@ -296,8 +296,8 @@ except OSError:raise SystemExit('another api/worker flag change is running')
 raw=read_worker();before=digest(raw)
 assert count(raw,SECRET)<=1,'CJ_DEEPSEEK_API_KEY appears more than once: JT must remove the duplicate first (the worker would not start)'
 for k in KEYS:assert count(raw,k)<=1,'a switch appears twice in worker.env'
-# #2657 batch 1: the image does not register the retired name, so the recreate below would not start the worker.
-assert count(raw,RETIRED)==0,RETIRED+' is in worker.env: it is retired and the worker would not start; remove the line by hand with the coordinator first; nothing written'
+# #2657 batch 1: the image no longer registers the retired names, so the recreate below would not start the worker.
+assert not any(count(raw,k) for k in RETIRED),'/'.join(k for k in RETIRED if count(raw,k))+' is in worker.env: it is retired and an image without it would not start the worker; remove the line by hand with the coordinator first; nothing written'
 # The loader refuses to start when a worker.env name is already in the environment (common.env is an env_file).
 touched=LABOFF if mode=='lab-off' else (key,)
 for k in touched:assert k.encode() not in names(COMMON.read_bytes()),'key is in common.env; the worker would refuse to start'
