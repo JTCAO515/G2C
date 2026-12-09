@@ -174,7 +174,7 @@ _TIME_CUE = re.compile(r'开放|开门|开馆|开到|营业|关门|闭馆|闭园
 # 护照" still states a price. A softer "一般 / usually" still states a fact and is not an estimate (#2864 review B4).
 _BUDGET = re.compile(r'预算|粗算|小面额|零钱|小钞|\b(?:budget|cash float|buffer|rough(?:ly)?|small (?:notes|bills|change))\b', _I)
 _ESTIMATE = re.compile(r'预算|备用|备着|带上|身上带|带\s*\d|零钱|小钞|现金|能吃好|就够|备好|留出|一天留|每天留|粗算|估计|大约|大概|大致|(?<!预)约|人均|左右|上下|前后|以内|多数|不少|很多|部分|'
-                       rf'(?:一天|每天|每日)\s*[\d{_CN}]|很常见|(?:^|(?<=\s))[~～](?=\d)|'
+                       rf'(?:一天|每天|每日)\s*[\d{_CN}]|很常见|(?:^|(?<=[\s(（]))[~～](?=\d)|'
                        r'\b(?:budget|carry|keep|in cash|cash float|about|around|rough(?:ly)?|approximately|'
                        r'up to you|allow)\b|(?:yuan|元|rmb)\s+(?:in\s+)?cash\b', _I)
 # A condition is not a claim: "even where entry is free", "如果门票是60元".
@@ -193,7 +193,9 @@ _RANGE = r'(?:\s*(?:[-–—~～至到]|to)\s*' + rf'({_NUM}))?'
 _MONEY_BEFORE = re.compile(r'(?:¥|￥|\bRMB|\bCNY|人民币)\s*' + rf'(\d+(?:,\d{{3}})*(?:\.\d+)?)(?!\d|[.,]\d)' + _RANGE +
                            r'(?!s\b|\s*(?:notes?|bills?|纸币|钞|面额))', _I)
 _MONEY_AFTER = re.compile(rf'(?<![\d.,几数上好多{_CN}])({_NUM})' + _RANGE +
-                          r'\s*(?:元|块钱|(?<=\d)块(?!儿)|(?<=\d\s)块(?!儿)|圆|\byuan\b|\bRMB\b|\bCNY\b)', _I)
+                          r'\s*(?:元|块钱|(?<=\d)块(?!儿)|(?<=\d\s)块(?!儿)|圆|\byuan\b|\bRMB\b|\bCNY\b)'
+                          # 三元桥, 三元里: a place name, not 3 yuan
+                          r'(?<![一二两三四五六七八九十百千零〇]元(?=[桥里路街村坊区]))', _I)
 # Free admission only: 免费 Wi-Fi, 免费取消 and a free riverside walk are not a price to look up.
 _FREE = re.compile(r'门票免费|免费(?:参观|入场|入园|进入|开放|游览)|免门票|免票|不收门票|'
                    r'(?<![-‐])\bfree (?:admission|entry)\b|\b(?:admission|entry) is free\b|\bno (?:admission|entrance) fee\b', _I)
@@ -388,10 +390,13 @@ def _flatten(text):
                 walk(value, key)
         elif node is not None and not isinstance(node, bool):
             lines.append(f'{key}: {node}' if key else str(node))
-            leaves.append(node)
+            leaves.append((key, node))
     leaves = []
     walk(data)
     return '\n'.join(lines), leaves
+
+
+_PRICE_KEY = re.compile(r'price|cost|fee|ticket|admission|门票|票价|价格|费用', _I)
 
 
 def _leaf_number(leaf):
@@ -416,8 +421,10 @@ def index(texts):
         times.add(value)
         if loose:  # "3点" in the evidence holds 15:00 too
             times.add((value + 720) % 1440)
-    numbers = frozenset(number for number in map(_leaf_number, leaves) if number is not None)
-    free = frozenset(0.0 for leaf in leaves if isinstance(leaf, str) and _FREE_VALUE.fullmatch(leaf.strip()))
+    numbers = frozenset(number for _, leaf in leaves for number in (_leaf_number(leaf),) if number is not None and number)
+    # Free only from a price field: a 0 elsewhere ("count": 0, "status": 0) says nothing about entry.
+    free = frozenset(0.0 for key, leaf in leaves if _PRICE_KEY.search(key)
+                     and (_leaf_number(leaf) == 0 or isinstance(leaf, str) and _FREE_VALUE.fullmatch(leaf.strip())))
     return Index(times=frozenset(times),
                  amounts=frozenset(value for _, value in _amounts(flat)) | free,
                  numbers=numbers,
@@ -508,8 +515,8 @@ def known(value, evidence):
         # "3点" with no part of the day can be 03:00 or 15:00; "晚上8点半", "8:30 pm" or "20:30" cannot (#2864 B5).
         return value.loose and (value.value + 720) % 1440 in evidence.times
     if value.kind == 'money':
-        # Free: a price of 0 in the lookup ("price": 0) or a whole value that says so ("cost": "免费").
-        return value.value in evidence.amounts or value.value in evidence.numbers
+        # Free: a price field of 0 in the lookup ("price": 0) or one that says so ("cost": "免费"), held in amounts.
+        return value.value in evidence.amounts or bool(value.value) and value.value in evidence.numbers
     if value.kind == 'percent':
         return value.value in evidence.percents or value.value in evidence.numbers
     if value.kind == 'phone':

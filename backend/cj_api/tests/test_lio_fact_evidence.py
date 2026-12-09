@@ -247,6 +247,7 @@ class Comparison(unittest.TestCase):
             ('能否提前一天取，请提前问清楚。', []),
             ('Take the train that lands ~11:00 rather than the very first train.', []),
             ('- **Buffer**: add 15–20% for card fees.', []),
+            ('机场快轨到三元桥或东直门换地铁。', []), ('Use the metro between stops (~3–7 yuan).', []),
         )
         for answer, evidence in cases:
             with self.subTest(answer=answer):
@@ -269,6 +270,9 @@ class Comparison(unittest.TestCase):
         self.assertEqual(misses('周一免费参观。', '{"cost":"免费"}'), [])
         self.assertEqual(misses('Free admission on Mondays.', '{"price":"free"}'), [])
         self.assertEqual(misses('周一免费参观。', '{"note":"免费 Wi-Fi"}'), [('money', '免费参观')])
+        # A 0 outside a price field does not make entry free (found re-checking the E-2 counts).
+        self.assertEqual(misses('Entry is free.', '{"count":0,"status":0,"cost":"60"}'), [('money', 'Entry is free')])
+        self.assertEqual(misses('Entry is free.', '{"ticket_price":0}'), [])
 
     def test_long_input_stays_fast(self):
         """#2864 review B1: no pattern is tried again from inside a run of digits, spaces, numerals or labels."""
