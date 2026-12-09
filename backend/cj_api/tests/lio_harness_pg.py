@@ -1,0 +1,168 @@
+"""The new Lio chain through the real worker and database (#2687): signed messages, the registered model and tool
+exits with their usage journal, the RUN events and the signed timeline. Only the supplier's wire is canned.
+
+What this shows that the stub-worker tests cannot: the operation keys and the calls the new chain makes are accepted
+by the real metered exit, a RUN it answers completes like any other and its journal rows are settled, and an account
+that is not listed — or any account while the switch is off — is answered by the old chain exactly as before.
+"""
+from datetime import datetime, timezone
+import json
+import logging
+import os
+from unittest.mock import patch
+
+import lio_projection_pg as projection
+import lio_dispatch_concurrency_pg
+from cj_agent.provider import _M4_REQUEST_SENT, DashScopeConfig, M4_BASE, M4_MODEL, MeteredDashScopeProvider
+from cj_api.lio_harness import prompt
+from cj_api.lio_harness.switch import SUBJECTS, SWITCH
+from cj_api.local_app import load_confirmation_signer
+from cj_api.local_worker_context import checker_for
+from cj_api.real_services import NATIONAL_TOOLS, RealServices, RealTools
+from cj_message.lio_context import IDENTITY_EN
+from cj_usage.authorization_budget import AuthorizationBudget
+from runtime_adapter.contract import encode
+import run_worker
+
+QUESTION = 'First time in China, any tips?'
+ANSWER = 'Start in one city and leave time for its neighbourhoods and museums.'
+AFTER_LOOKUP = 'Set up a payment app before you land; cards work in fewer places.'
+ALL_TOOLS = [tool['function']['name'] for tool in NATIONAL_TOOLS]
+
+
+class Lines(logging.Handler):
+    def __init__(self):
+        super().__init__(logging.INFO)
+        self.lines = []
+
+    def emit(self, record):
+        message = record.getMessage()
+        if message.startswith('LIO_HARNESS_'):
+            self.lines.append(message)
+
+
+@patch('asyncio.open_connection', new=lio_dispatch_concurrency_pg.reject_unmocked_connection)
+def check_harness(api, headers, database, auth, subject, scope, memory, root):
+    subjects = frozenset({subject})
+    signer = load_confirmation_signer(auth)
+    audit = Lines()
+    logging.getLogger('cj_usage.audit').addHandler(audit)
+    logging.getLogger('cj_usage.audit').setLevel(logging.INFO)
+    listed = {SWITCH: '1', SUBJECTS: json.dumps([subject])}
+    cases = (
+        # tag, environment, text, canned model turns, expected chain
+        ('off', {}, QUESTION, [ANSWER], 'old'),
+        ('not-listed', {SWITCH: '1', SUBJECTS: json.dumps(['m4-synthetic-someone-else'])}, QUESTION, [ANSWER], 'old'),
+        ('answered', listed, QUESTION, [ANSWER], 'new'),
+        ('lookup', listed, 'How do I pay for things in China?',
+         [[dict(index=0, id='local-visitor', type='function', function=dict(name='visitor_fact', arguments='{"topic":"payment"}'))],
+          AFTER_LOOKUP], 'new'),
+        ('program', listed, 'Who are you?', [], 'new'),
+    )
+    for tag, environment, text, turns, chain in cases:
+        budget = AuthorizationBudget(root / tag, clock=lambda: datetime(2026, 11, 18, tzinfo=timezone.utc))
+        model = MeteredDashScopeProvider(
+            DashScopeConfig(M4_BASE, M4_MODEL, 'local-harness-fixture-only', max_output_tokens=1536), budget)
+        services = RealServices(model, 'local-harness-fixture-only', subjects, demo_subjects=subjects, national_subjects=subjects)
+        tools = RealTools(services, buffered_streaming_subjects=subjects)
+        worker = run_worker._worker_for_scope(database, model, auth, scope, checker_for(auth),
+            memory_configuration=memory, tools_configuration=tools, draft_profile='needs-structured.1',
+            assembly_planning=True, demo_planning=True, national_planning=True,
+            lio_confirmation=signer, lio_memory_enabled=False)
+        mid = 'harness-' + tag
+        received = api.post('/v2/lio/messages', headers=headers, content=encode(dict(
+            version='LIO-message.2', message_id=mid, text=text, locale='en', new_conversation=True)))
+        assert received.status_code == 200
+        cid = received.json()['conversation_id']
+        packets, pending = [], list(turns)
+
+        async def wire(config, raw, guard, observation, *, send_under_fence=None):
+            await lio_dispatch_concurrency_pg.confirm_model_write(guard, send_under_fence)
+            packet = json.loads(raw)
+            packets.append(packet)
+            turn = pending.pop(0)
+            yield _M4_REQUEST_SENT
+            observation['http_status'] = 200
+            called = not isinstance(turn, str)
+            value = dict(id=mid + '-' + str(len(packets)), model=M4_MODEL,
+                         choices=[dict(index=0, delta={'tool_calls': turn} if called else {'content': turn},
+                                       finish_reason='tool_calls' if called else 'stop')],
+                         usage=dict(prompt_tokens=100, completion_tokens=20, total_tokens=120,
+                                    prompt_tokens_details=dict(cached_tokens=64)))
+            yield ('data: ' + json.dumps(value, ensure_ascii=False) + '\n\ndata: [DONE]\n\n').encode('utf-8')
+
+        audit.lines.clear()
+        with patch.dict(os.environ, environment), patch('cj_agent.provider._m4_wire', wire):
+            for name in (SWITCH, SUBJECTS):
+                if name not in environment:
+                    os.environ.pop(name, None)
+            outcome, = worker.process()
+        assert pending == [], (tag, 'canned turns left', len(pending))
+        assert outcome.status == 'completed' and outcome.proposal_id is None, (tag, outcome.status)
+        signed = api.get('/v2/lio/timeline', headers=headers, params={'conversation_id': cid})
+        assert signed.status_code == 200
+        message, = signed.json()['messages']
+        assert message['message_id'] == mid and message['status'] == 'completed' and message['trip'] is None
+        binding = worker._binding(worker.messages.query(mid).receipt)
+        native = worker.runs.snapshot(binding)
+        assert native.status == 'completed'
+        rows = budget.inspect()
+        systems = [packet['messages'][0]['content'] for packet in packets]
+        offered = [[tool['function']['name'] for tool in packet['tools']] for packet in packets]
+        if chain == 'old':
+            # Exactly today's answer path: its own prompt, and without a confirmed city only the two fact tools.
+            assert message['answer'] == ANSWER and len(packets) == 1
+            assert not systems[0].startswith(prompt.SYSTEM_PROMPT) and offered == [['fact', 'visitor_fact']]
+            assert [row['state'] for row in rows] == ['RECEIVED']
+            assert audit.lines == [], (tag, audit.lines)
+            continue
+        if tag == 'program':
+            # A fixed reply by code: no model call, nothing in the journal.
+            assert message['answer'] == IDENTITY_EN and packets == [] and rows == []
+            assert audit.lines == [f'LIO_HARNESS_TURN run_id={binding.run_id} outcome=program intent=about_lio']
+            continue
+        # The new chain's requests: the one system prompt first, the same full tool list on every call.
+        assert all(system.startswith(prompt.SYSTEM_PROMPT) for system in systems), tag
+        assert offered == [ALL_TOOLS] * len(packets), (tag, offered)
+        roles = [m['role'] for m in packets[0]['messages']]
+        assert roles == ['system', 'user', 'user'] and packets[0]['messages'][1]['content'] == text
+        assert packets[0]['messages'][2]['content'].startswith('[This turn — ')
+        if tag == 'answered':
+            assert message['answer'] == ANSWER and len(packets) == 1
+            assert [(row['kind'], row['state']) for row in rows] == [('model', 'RECEIVED')]
+            assert audit.lines == [f'LIO_HARNESS_TURN run_id={binding.run_id} outcome=answered intent=general']
+        else:
+            # A tool round through the registered exits: two settled model calls (the reviewed-guidance lookup is local
+            # and has no supplier row), and the second request carries the assistant round and the lookup's own result.
+            assert message['answer'] == AFTER_LOOKUP and len(packets) == 2
+            assert [(row['kind'], row['state']) for row in rows] == [('model', 'RECEIVED')] * 2, (tag, rows)
+            tail = packets[1]['messages'][-2:]
+            assert [m['role'] for m in tail] == ['assistant', 'tool'] and tail[1]['tool_call_id'] == 'local-visitor'
+            result, = json.loads(tail[1]['content'])['results']
+            assert (result['name'], result['tool']) == ('visitor_fact', 'visitor_fact') and 'entries' in result['result'], tail[1]['content'][:200]
+            assert packets[1]['tool_choice'] == 'none'
+            assert audit.lines == [f'LIO_HARNESS_TURN run_id={binding.run_id} outcome=answered intent=payment'], audit.lines
+            with database.connect(scope) as db:
+                operations = [row[0] for row in db.execute(
+                    'SELECT operation_key FROM cj_run_metered_operation WHERE scope=%s AND run_id=%s ORDER BY operation_key',
+                    (scope, binding.run_id)).fetchall()]
+            assert operations == ['model.tool_turn.0', 'model.tool_turn.1', 'tool.0.0'], operations
+        with database.connect(scope) as db:
+            kinds = [row[0] for row in db.execute(
+                'SELECT kind FROM cj_run_event WHERE scope=%s AND run_id=%s ORDER BY sequence', (scope, binding.run_id)).fetchall()]
+        assert kinds[0] == 'started' and kinds[-2:] == ['text_delta', 'completed'], (tag, kinds)
+    logging.getLogger('cj_usage.audit').removeHandler(audit)
+    print('PASS new Lio chain through the real worker: answered, tool round, program reply; off and unlisted stay on the old chain',
+          flush=True)
+
+
+def main():
+    harness = projection.harness
+    with patch.object(lio_dispatch_concurrency_pg, 'check_dispatch', check_harness), \
+         patch.object(harness, 'exercise', lambda auth, config: projection.exercise(
+             auth.parent / 'lio-harness', config, dispatch_check=True)):
+        harness.main()
+
+
+if __name__ == '__main__':
+    main()
