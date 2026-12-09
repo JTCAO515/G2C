@@ -191,7 +191,7 @@ struct LioTripChangeFlowTests {
         journey.learned["id-2"] = .result(try Self.result("not_saved", "undo_unavailable"))
         await flow.refresh()
         #expect(journey.undos.count == 1, "an undo is never sent again: its body names the version it undoes")
-        #expect(flow.status == .undoFailed(reason: "之后行程又改过，没法撤销了"))
+        #expect(flow.status == .undoFailed(.reason(.undoUnavailable)))
         #expect(flow.line(title: "北京") == "没能撤销这次修改：之后行程又改过，没法撤销了")
         #expect(flow.tone == .failed)
         #expect(flow.decisions.values.allSatisfy { $0 == .accepted })
@@ -221,7 +221,7 @@ struct LioTripChangeFlowTests {
         await flow.send()
         journey.learned["id-1"] = .missing
         await flow.refresh()
-        #expect(flow.status == .failed(reason: ""))
+        #expect(flow.status == .failed(.failure(.unknownAction)))
         #expect(flow.isChoosing)
         #expect(journey.accepts.count == 1, "nothing sent again by itself")
         journey.nextAccept = [.saved(try Self.result("saved", version: 4))]
@@ -327,7 +327,7 @@ struct LioTripChangeFlowTests {
         let flow = try flow(journey)
         flow.choose(2)
         await flow.send()
-        #expect(flow.status == .failed(reason: "这条建议已经过期，请再问一次 Lio"))
+        #expect(flow.status == .failed(.reason(.expired)))
         #expect(flow.line(title: "北京") == "没能保存「北京」：这条建议已经过期，请再问一次 Lio")
         #expect(flow.tone == .failed)
         #expect(flow.isChoosing, "not saved: the traveler may send again")
