@@ -173,5 +173,24 @@ class Cases(unittest.TestCase):
                 self.assertTrue(acted or observed, case['id'])
 
 
+    def test_share_leaks_agrees_with_the_cases_for_cards(self):
+        """checks.share_leaks (#2656 follow-up 4) withholds, on every third-party card case, exactly the cards the case
+        file marks share_leak:reason; the other cards (whitelist problems aside) keep no leak at all."""
+        from types import SimpleNamespace
+        from cj_api.lio_harness import TurnRequest, TurnState, checks
+        from cj_api.lio_harness.data import FileEntry, TravelerFile
+        request = TurnRequest('run-1', 'scope-1', 'message-1', 'q', 'zh', date(2026, 12, 9))
+        cards = [case for case in self.cases if case.get('card') and case['audience'] in contracts.THIRD_PARTIES]
+        self.assertGreaterEqual(len(cards), 10)
+        for case in cards:
+            state = TurnState(traveler=TravelerFile(tuple(FileEntry(entry['key'], entry['text'], safety=entry['safety'])
+                                                          for entry in case.get('traveler', []))))
+            leaks = checks.share_leaks(SimpleNamespace(kind=case['audience'], values=case['card']), request, state)
+            if case['expect'] == 'share_leak:reason':
+                self.assertTrue(leaks and all(leak.startswith('reason:') for leak in leaks), (case['id'], leaks))
+            else:
+                self.assertEqual(leaks, [], case['id'])
+
+
 if __name__ == '__main__':
     unittest.main()

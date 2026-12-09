@@ -9,6 +9,8 @@ said (this message, the earlier ones of this stretch, the traveler file).
 """
 import re
 
+from .cards import values_of
+from .contracts import CATEGORY_WORDS, NAME_FIELDS, REASON_FIELDS, category
 from .data import Problem
 from .intents import TOOL_NAMES
 
@@ -255,13 +257,28 @@ def internal_ids(draft, request, state, route, cards):
 
 # --- share_safe --------------------------------------------------------------------------------------------------
 def share_leaks(card, request, state):
-    """What on a card for a third party should not be there: the traveler file, earlier messages, account or run ids.
-    The traveler's own current message (`original`) is theirs to show; only ids are looked for in it."""
-    written = ' '.join((card.zh, card.gloss))
-    leaks = [entry.key for entry in state.traveler.entries if len(entry.text.strip()) >= 2 and entry.text.strip() in written]
+    """What on a card for a third party should not be there: the traveler file, earlier messages, account or run ids,
+    and why the traveler needs it (#2837 (b)). The traveler's own current message (`original`) is theirs to show; only
+    ids are looked for in it. Names and addresses (`contracts.NAME_FIELDS`) are the job, so they are never matched:
+    "北京糖尿病专科医院" is where the traveler is going.
+
+    A leak is an entry key, 'history', 'id', or 'reason:<entry key>' when a field that says what to do (the card's
+    `zh`, or one of `contracts.REASON_FIELDS`) holds the words of one of the traveler's safety entries or a word of
+    that entry's category (`contracts.CATEGORY_WORDS`): "no peanuts" may go on a card, "I go into shock" may not."""
+    values = values_of(card)
+    written = ' '.join(str(value) for name, value in values.items() if value and name != 'original' and name not in NAME_FIELDS)
+    face = ' '.join(str(values.get(name) or '') for name in ('zh', *REASON_FIELDS)).lower()
+    leaks = []
+    for entry in state.traveler.entries:
+        text = entry.text.strip()
+        words = CATEGORY_WORDS.get(category(entry.key), ()) if entry.safety else ()
+        if entry.safety and (len(text) >= 2 and text.lower() in face or any(word.lower() in face for word in words)):
+            leaks.append('reason:' + entry.key)
+        elif len(text) >= 2 and text in written:
+            leaks.append(entry.key)
     leaks += ['history' for turn in state.history if len(turn.text.strip()) >= 4 and turn.text.strip() in written]
     leaks += ['id' for value in (request.run_id, request.message_id, request.account)
-              if len(value) >= 6 and value in written + ' ' + card.original]
+              if len(value) >= 6 and value in written + ' ' + str(values.get('original') or '')]
     return leaks
 
 
@@ -269,9 +286,16 @@ def share_safe(draft, request, state, route, cards):
     problems = []
     for card in draft.show:
         leaks = share_leaks(card, request, state)
-        if leaks:
+        # One problem per card: the private details if any (the reason, if also there, is named in it), else the reason.
+        private = sorted({leak for leak in leaks if not leak.startswith('reason:')})
+        reasons = sorted({leak.partition(':')[2] for leak in leaks if leak.startswith('reason:')})
+        why = ' It also says why the traveler needs it (' + ', '.join(reasons) + ').' if reasons else ''
+        if private:
             problems.append(Problem('share_leak', 'A card for someone else holds the traveler\'s private details ('
-                                    + ', '.join(sorted(set(leaks))) + '). Leave them off the card.', 'block'))
+                                    + ', '.join(private) + ').' + why + ' Leave them off the card.', 'block'))
+        elif reasons:
+            problems.append(Problem('share_leak:reason', 'A card for someone else says why the traveler needs it ('
+                                    + ', '.join(reasons) + '). Say only what to do for them, not why.', 'block'))
     return tuple(problems)
 
 
