@@ -207,3 +207,13 @@ def test_transit_only_countries_keep_the_transit_warning():
 def test_policy_titles_are_distinct():
     titles = [card.title['zh'] for card in CARDS if card.source_id.startswith('arrival:policy:')]
     assert len(set(titles)) == len(titles)
+
+
+def test_the_overstay_card_is_high_risk_with_no_grace_and_the_hotline():
+    from datetime import timedelta
+    card, = (card for card in all_cards() if card.key == 'entry.stay_overstay.stay-overstay')
+    assert (card.domain, card.risk, card.hotline) == ('entry', 'high', '12367')
+    assert card.hard_deadline == card.review_on
+    assert render(card, 'zh', card.review_on - timedelta(days=1)).state == 'current'
+    gone = render(card, 'zh', card.review_on)
+    assert gone.state == 'expired' and '非法居留' not in gone.text and '12367' in gone.text
