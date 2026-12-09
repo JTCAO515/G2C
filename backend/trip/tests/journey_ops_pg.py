@@ -666,14 +666,23 @@ def main(config, conninfo):
         now = clock.execute('SELECT clock_timestamp()').fetchone()[0]
     assert '人数：3' in ops6.prompt_file(as_of=now)[0]                    # the latest revision, not the first
     assert ops6.prompt_file(as_of=now) == ops6.prompt_file()
-    # #2827: Lio's propose refuses the ops the tool does not offer (the NEEDS fixed items), whatever the schema said
+    # #2827: Lio's propose refuses the ops the tool does not offer (the NEEDS fixed items), whatever the schema said.
+    # Both ops are ones the engine would plan (a held item to remove, a complete new item): without the check in
+    # propose they would be stored as a proposal and this part fails.
+    stay = ops6.apply(dict(client_action_id='app-f-4', journey_id=jf.journey_id, trip_id=None, expected_version=0,
+                           ops=[dict(op='fixed_item_upsert', item=hotel)], expected_needs_version=2))
+    assert stay.state == 'saved' and stay.needs_version == 3, stay
+    held_view = ops6.prompt_file()
     for k, op in enumerate((dict(op='fixed_item_remove', item_id='hotel-1'),
-                            dict(op='fixed_item_upsert', item=dict(item_id='h-new')))):
+                            dict(op='fixed_item_upsert', item=dict(hotel, item_id='hotel-9')))):
         lio_only = ops6.propose(run_id='f2827', n=k + 1, message_scope='m-6', ops=[dict(op='wish_add', text='x'), op])
         assert lio_only.state == 'not_saved' and lio_only.reason == 'invalid' and lio_only.detail == dict(index=1), \
             lio_only
         assert ops6.query(lio_only.action_id) is None                    # never stored
-    assert ops6.prompt_file() == ops6.prompt_file(as_of=now)              # nothing was stored
+        opened = lio_all.propose(run_id='f2827o', n=k + 1, message_scope='m-6',
+                                 ops=[dict(op='wish_add', text='x'), op])   # the same ops, explicitly opened
+        assert opened.state == 'proposed', opened
+    assert ops6.prompt_file()[0] == held_view[0]                           # nothing saved
     print('PASS P4-f: propose takes the caller\'s trip-ops- key (same key same proposal, other ops id_reused, '
           'query reconciles); prompt_file says unknown facts, lists pending proposals and reads the segment start')
 

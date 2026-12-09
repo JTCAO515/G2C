@@ -229,6 +229,10 @@ class JourneyOps:
         gives ``stale``. Omitted: the current snapshot. A retry of the same action id is checked first and
         resolved the same way (omitted: on the snapshot at the time the proposal was stored).
 
+        Only the ops in ``lio_ops`` are taken (#2827): any other (the NEEDS fixed items by default) is refused as
+        ``invalid`` at its index before anything else is read, so the same id with such an op is ``invalid`` even
+        if a proposal was stored under it, and ``invalid`` comes before ``journey`` or ``id_reused``.
+
         ``action_id``: the caller's own idempotency id (``trip-ops-`` and up to 119 of ``A-Za-z0-9_.:-``), e.g.
         the new chain's write key; omitted: ``trip-ops-<run_id>-<n>``. ``run_id`` is still recorded.
         """

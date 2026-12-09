@@ -1,13 +1,16 @@
 """Lio's edit_trip tool definition and result wording (#2644 P4-f); the PG path is in journey_ops_pg.py."""
+import ast
 import json
+import os
 from pathlib import Path
 import re
+from types import SimpleNamespace
 
 import jsonschema
 import pytest
 
 from cj_trip.journey import facts_lines
-from cj_trip.journey_ops import WriteResult
+from cj_trip.journey_ops import JourneyOps, WriteResult
 from cj_trip.journey_ops import FACT_FIELDS, FACT_OPS, LIO_OPS as ENGINE_LIO_OPS, WISH_ARGS
 from cj_trip.journey_tool import EDIT_TRIP_TOOL, LIO_OPS, NAME, parse_arguments, tool_result
 from cj_trip.trip_ops import _ARGS, _CREATE_ITEM, CREATE_FIELDS
@@ -103,21 +106,45 @@ def test_facts_lines_say_unknown_and_never_show_ids():
     assert lines == facts_lines(dict(party_size=known(2), arrival=event('2027-03-01'), fixed_items=[hotel, ride]))
 
 
+def _code_files(root):
+    """Every non-test .py file of the repository (hidden directories such as .venv and .claude skipped)."""
+    for directory, names, files in os.walk(root):
+        names[:] = [n for n in names if not n.startswith('.') and n not in ('node_modules', 'tests')]
+        for name in files:
+            if name.endswith('.py') and not name.startswith('test_'):
+                yield Path(directory) / name
+
+
 def test_no_code_but_tests_lets_lio_propose_the_fixed_items():
-    """#2827, stop point 6 (reminders 455): outside tests, ``lio_ops`` is never given anything but the default
-    LIO_OPS, and no ``lio_ops`` line names FACT_OPS. Opening the fixed items to Lio means changing this test first,
-    as a stop point."""
+    """#2827, stop point 6 (reminders 455): outside tests nothing can give Lio the NEEDS fixed items. No other code
+    file names ``lio_ops`` at all; in journey_ops.py the default is LIO_OPS, no call passes ``lio_ops=``, and the
+    attribute is set once, from the checked parameter. Opening the fixed items to Lio means changing this test
+    first, as a stop point."""
     root = Path(__file__).resolve().parents[3]
+    engine = root / 'backend/trip/cj_trip/journey_ops.py'
     assert FACT_OPS - ENGINE_LIO_OPS == {'fixed_item_upsert', 'fixed_item_remove'}
     assert tuple(sorted(ENGINE_LIO_OPS)) == LIO_OPS
-    found = []
-    for path in root.rglob('*.py'):
-        parts = set(path.relative_to(root).parts)
-        if parts & {'tests', '.venv', 'node_modules', '.git'} or path.name.startswith('test_'):
-            continue
-        for number, line in enumerate(path.read_text(encoding='utf-8', errors='replace').splitlines(), 1):
-            # every ``lio_ops=<value>`` keyword (a default or an argument; not ``self.lio_ops = ...``)
-            for value in re.findall(r'(?<![\w.])lio_ops\s*=(?!=)\s*([^,)\n]+)', line.split('#')[0]):
-                found.append((str(path.relative_to(root)), number, value.strip()))
-    assert found and all(value == 'LIO_OPS' for _, _, value in found), found
-    assert {where for where, _, _ in found} == {'backend/trip/cj_trip/journey_ops.py'}, found
+    others = [str(path.relative_to(root)) for path in _code_files(root) if path != engine
+              and re.search(r'\blio_ops\b', path.read_text(encoding='utf-8', errors='replace'))]
+    assert others == [], others
+    tree = ast.parse(engine.read_text(encoding='utf-8'))
+    init = next(node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef) and node.name == '__init__'
+                and any(a.arg == 'lio_ops' for a in node.args.kwonlyargs))
+    default = init.args.kw_defaults[[a.arg for a in init.args.kwonlyargs].index('lio_ops')]
+    assert isinstance(default, ast.Name) and default.id == 'LIO_OPS'
+    assert not [n for n in ast.walk(tree) if isinstance(n, ast.keyword) and n.arg == 'lio_ops']
+    sets = [n for n in ast.walk(tree) if isinstance(n, (ast.Assign, ast.AugAssign, ast.AnnAssign))
+            and any(isinstance(t, ast.Attribute) and t.attr == 'lio_ops'
+                    for t in (n.targets if isinstance(n, ast.Assign) else [n.target]))]
+    assert [ast.unparse(n) for n in sets] == ['self.lio_ops = lio_ops']
+    assert 'setattr' not in engine.read_text(encoding='utf-8') and '__kwdefaults__' not in engine.read_text()
+
+
+def test_lio_ops_must_be_a_frozen_subset_of_the_journey_ops():
+    store = SimpleNamespace(repository=SimpleNamespace(confirm=None), scope='s')
+    key = b'k' * 32
+    assert JourneyOps(store, key=key).lio_ops == ENGINE_LIO_OPS
+    assert JourneyOps(store, key=key, lio_ops=ENGINE_LIO_OPS | FACT_OPS).lio_ops == ENGINE_LIO_OPS | FACT_OPS
+    for bad in (set(ENGINE_LIO_OPS), frozenset({'drop_table'}), ENGINE_LIO_OPS | {'x'}, None, list(FACT_OPS)):
+        with pytest.raises(ValueError):
+            JourneyOps(store, key=key, lio_ops=bad)
