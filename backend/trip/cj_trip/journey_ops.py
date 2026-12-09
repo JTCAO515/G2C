@@ -68,12 +68,16 @@ def retryable(error):
     return getattr(error, 'sqlstate', None) in RETRYABLE_SQLSTATES and not getattr(error, 'commit_possible', False)
 
 
-def _busy_is_not_saved(method):
-    """App writes: a timeout before the commit is ``not_saved/busy`` with the request's own id (JOURNEY@1 5)."""
+def _app_write(method):
+    """App writes answer with the request's own id (JOURNEY@1 5): a refusal raised inside the transaction (it
+    rolled back, e.g. at the commit step) is ``not_saved/<reason>``; a timeout before the commit is
+    ``not_saved/busy``."""
     @functools.wraps(method)
     def write(self, request):
         try:
             return method(self, request)
+        except Refused as refused:
+            return self._not_saved(request['client_action_id'], refused)
         except Exception as error:
             if not retryable(error):
                 raise
@@ -170,7 +174,7 @@ class JourneyOps:
         self._fenced = threading.local()   # the cursor holding the NEEDS fence, per thread
 
     # ================================================================== public actions
-    @_busy_is_not_saved
+    @_app_write
     def apply(self, request):
         """The traveler's own edit (authenticated App route): ``{client_action_id, journey_id, trip_id,
         expected_version, ops}``; ``expected_needs_version`` only with fact ops (P4-d2)."""
@@ -244,7 +248,7 @@ class JourneyOps:
             self.store.touch_in(cur, journey.journey_id)
             return WriteResult(action_id, 'proposed', diff=tuple(plan.diff), proposal_ref=proposal_id)
 
-    @_busy_is_not_saved
+    @_app_write
     def undo(self, request):
         """Undo the latest Trip version (App): ``{client_action_id, journey_id, trip_id, expected_version,
         content_sha256}``. Commits the previous version's bytes with basis ``journey-undo.1`` (writer undo,
@@ -333,7 +337,7 @@ class JourneyOps:
             mac = self._mac(proposal['proposal_id'], chosen, diff_sha, version, needs_version, expires_at)
             return Confirmation(f'jc1.{expires_at}.{version}.{needs_version}.{diff_sha}.{mac}', expires_at, tuple(diff))
 
-    @_busy_is_not_saved
+    @_app_write
     def accept(self, request):
         """Accept the chosen ops of a proposal with the traveler's ``jc1.`` reference: ``{client_action_id,
         journey_id, proposal_ref, op_ids, confirmation}``."""
@@ -368,7 +372,7 @@ class JourneyOps:
                                                     proposal_id=proposal['proposal_id'])
             return WriteResult(action_id, 'saved', trip=committed, diff=tuple(plan.diff), needs_version=needs_version)
 
-    @_busy_is_not_saved
+    @_app_write
     def decline(self, request):
         """Decline a pending proposal: ``{client_action_id, journey_id, proposal_ref}``."""
         action_id = self._app_id(request, {'client_action_id', 'journey_id', 'proposal_ref'})
@@ -412,7 +416,7 @@ class JourneyOps:
         self.store.ensure(origin='user', adopt_trip_id=adopt_trip_id)
         return self.view()
 
-    @_busy_is_not_saved
+    @_app_write
     def end(self, request):
         """``POST /v1/journey/end`` (4.4): ``{client_action_id, journey_id}``. The same id again returns the
         saved end; an id another write entry already used is ``id_reused`` (not a unique-key error)."""
@@ -421,7 +425,8 @@ class JourneyOps:
             raise ValueError('journey id required')
         with self.repository.transaction() as cur:
             journey = self.store.journey_in(cur, request['journey_id'])
-            if journey is not None and journey.state == 'ended' and journey.ended_action_id == action_id:
+            if (journey is not None and journey.state == 'ended' and journey.ended_action_id == action_id
+                    and journey.ended_reason == 'user_ended'):
                 return WriteResult(action_id, 'saved')
             if self._previous(cur, action_id, '') is not None:   # any other use of this id is a reuse
                 return WriteResult(action_id, 'not_saved', 'id_reused')

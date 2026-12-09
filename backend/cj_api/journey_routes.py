@@ -63,7 +63,13 @@ def journey_key(signer):
 
 
 class JourneyBoundary(Boundary):
-    """The caller's Trip repository with the journey confirmation adapter (structured.4 consumer)."""
+    """The caller's Trip repository with the journey confirmation adapter (structured.4 consumer).
+
+    The routes bind with ``_bind`` instead of ``with_operation``: a journey action is one
+    ``Repository.transaction`` whose guard re-checks the token at the transaction, commit and return stages
+    (a failed return check is ``commit_possible``, answered as ``unknown``). ``OperationContext`` has no
+    journey methods; the per-operation entry and serialized-return checks it adds are not used here.
+    """
 
     def __init__(self, database, checker, signer, *, provision=False):
         self.database = database
@@ -112,33 +118,38 @@ def register_journey_routes(app, database, checker, signer):
     """Register the JOURNEY@1 routes, only while CJ_JOURNEY is `on` (otherwise nothing changes)."""
     if not journey_enabled():
         return False
-    boundary = JourneyBoundary(database, checker, signer)
-    provisioning = JourneyBoundary(database, checker, signer, provision=True)
+    # Every route registers the caller's Trip scope first (idempotent): an admitted account that never had a
+    # Trip reads "no journey", not a denial (JOURNEY@1 2).
+    boundary = JourneyBoundary(database, checker, signer, provision=True)
 
-    async def run(token, work, *, action_id=None, provision=False):
+    async def run(token, work, *, action_id=None):
         """Run ``work(ops, owner)`` in a worker thread and map failures. ``action_id``: a write's own id."""
         def perform():
-            ops, owner = (provisioning if provision else boundary).journey(token)
+            ops, owner = boundary.journey(token)
             return work(ops, owner)
         try:
             return _json(_wire(await run_in_threadpool(perform)))
-        except UnknownAction:
-            return _error(404, 'unknown_action')
-        except Refused as refused:   # confirmation: no action id of its own
-            if refused.reason == 'dependency_missing':
-                return _error(400, 'dependency_missing')
-            return _json(dict(action_id=None, state='not_saved', reason=refused.reason, trip=None,
-                              needs_version=None, diff=[], summary=''))
-        except ValueError:
-            return _error(400, 'invalid_request')
         except Exception as error:
+            # First: a write whose commit may have started is unknown, whatever the exception type.
             if action_id is not None and getattr(error, 'commit_possible', False):
                 return _unknown(action_id)
-            if retryable(error):
-                return _error(503, 'busy')
-            if isinstance(error, (Denied, Conflict)):
-                return _error(403, 'denied')
-            return _error(503, 'unavailable')
+            return failure(error)
+
+    def failure(error):
+        if isinstance(error, UnknownAction):
+            return _error(404, 'unknown_action')
+        if isinstance(error, Refused):   # confirmation: no action id of its own
+            if error.reason == 'dependency_missing':
+                return _error(400, 'dependency_missing')
+            return _json(dict(action_id=None, state='not_saved', reason=error.reason, trip=None,
+                              needs_version=None, diff=[], summary=''))
+        if isinstance(error, ValueError):
+            return _error(400, 'invalid_request')
+        if retryable(error):
+            return _error(503, 'busy')
+        if isinstance(error, (Denied, Conflict)):
+            return _error(403, 'denied')
+        return _error(503, 'unavailable')
 
     async def body(request, required, optional=()):
         raw = await _read_body(request, MAX_BODY_BYTES)
@@ -187,7 +198,7 @@ def register_journey_routes(app, database, checker, signer):
             return _error(error.status, 'invalid_request' if error.status < 500 else 'unavailable')
         except (ValueError, UnicodeError, RecursionError):
             return _error(400, 'invalid_request')
-        return await run(token, ensure, provision=True)
+        return await run(token, ensure)
 
     @app.post('/v1/journey/ops')
     async def apply(request: Request):

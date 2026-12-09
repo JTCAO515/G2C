@@ -572,6 +572,24 @@ def main(config, conninfo):
     print('PASS view: journey head, Trip with content hash and origins of every item, facts as the NEEDS record, '
           'pending proposals with per-op diffs')
 
+    # --- the Trip scope row lock held elsewhere: decline, undo and end (no NEEDS fence) also answer busy -------
+    trip_now = ops6.view()['trip']
+    waits = dict(
+        decline=lambda: ops6.decline(dict(client_action_id='app-e-3', journey_id=j6.journey_id,
+                                          proposal_ref=p11.proposal_ref)),
+        undo=lambda: ops6.undo(dict(client_action_id='app-e-4', journey_id=j6.journey_id, trip_id=trip_now['trip_id'],
+                                    expected_version=trip_now['version'], content_sha256=trip_now['content_sha256'])),
+        end=lambda: ops6.end(dict(client_action_id='app-e-5', journey_id=j6.journey_id)))
+    with owner_db() as holder:
+        holder.execute('SELECT 1 FROM cj_trip_scope WHERE scope=%s FOR UPDATE', (repo6.scope,))
+        for name, call in waits.items():
+            result = call()
+            assert result.state == 'not_saved' and result.reason == 'busy', (name, result)
+        holder.rollback()
+    assert all(ops6.query(f'app-e-{n}') is None for n in (3, 4, 5))
+    assert ops6.view()['journey']['journey_id'] == j6.journey_id and ops6.view()['trip'] == trip_now
+    print('PASS a held Trip scope lock: decline, undo and end answer not_saved/busy with nothing written')
+
     # --- end (4.4), ensure (4.0), and ids reused across entries --------------------------------------------
     end = dict(client_action_id='app-e-end', journey_id=j6.journey_id)
     assert ops6.end(dict(end, client_action_id='app-d3-1')).reason == 'id_reused'   # an ops id is not an end id
@@ -587,6 +605,9 @@ def main(config, conninfo):
                            expected_version=0, ops=[dict(op='wish_add', text='景山')])).reason == 'id_reused'
     newer = store6.start_new('app-e-new')
     assert store6.start_new('app-e-new') == newer
+    replaced = newer.journey_id
+    store6.start_new('app-e-new2')                                   # ends `newer` with reason new_journey
+    assert ops6.end(dict(client_action_id='app-e-new2', journey_id=replaced)).reason == 'id_reused'   # not a user end
     for reused, origin in (('app-e-new', 'auto'), ('app-e-end', 'user')):
         try:
             store6.start_new(reused, origin=origin)

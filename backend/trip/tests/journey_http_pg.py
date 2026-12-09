@@ -19,9 +19,12 @@ from cj_api.local_app import AUDIENCE, ISSUER, KEY_ID, InvitedSubjects, LocalDat
 from cj_auth.admission import AdmissionChecker  # noqa: E402
 from cj_auth.jwt_adapter import JWTConfiguration, PyJWTVerifier, StaticPublicKeys, VerificationKey  # noqa: E402
 from cj_trip.confirmation import ConfirmationSigner  # noqa: E402
+from cj_trip.domain import Denied  # noqa: E402
+from cj_trip.journey_ops import JourneyOps  # noqa: E402
 
 SUBJECT = 'm4-synthetic-demo-journeyhttp07'
 OTHER = 'm4-synthetic-demo-journeyhttp08'
+FRESH = 'm4-synthetic-demo-journeyhttp09'   # invited, never had a Trip scope
 
 
 def main(config, conninfo):
@@ -31,7 +34,7 @@ def main(config, conninfo):
 
 def exercise(auth, conninfo):
     import dev_auth
-    dev_auth.init(auth, [SUBJECT, OTHER])
+    dev_auth.init(auth, [SUBJECT, OTHER, FRESH])
     database = LocalDatabase(conninfo, needs_context=True)
     for subject in (SUBJECT, OTHER):
         database.provision(scope_for(ISSUER, subject))
@@ -80,7 +83,11 @@ def exercise(auth, conninfo):
         assert journey['journey']['origin'] == 'user' and journey['facts'] == dict(needs_version=0, fields={})
         assert post(api, '/v1/journey/ensure', {}).json()['journey']['journey_id'] == jid
         assert api.get('/v1/journey', headers=other).json()['journey'] is None      # each account its own journey
-        print('PASS 401 without a token, 403 for a bad one; octet-stream JSON only, duplicate keys refused; ensure '
+        fresh = {'Authorization': 'Bearer ' + dev_auth.token(auth, FRESH, 30)}
+        first = api.get('/v1/journey', headers=fresh)
+        assert first.status_code == 200 and first.json()['journey'] is None, (first.status_code, first.text)
+        assert api.get('/v1/journey/actions?id=app-x-1', headers=fresh).status_code == 404
+        print('PASS 401 without a token, 403 for a bad one; an admitted account that never had a Trip reads no journey; octet-stream JSON only, duplicate keys refused; ensure '
               'creates one user journey per account and repeats it')
 
         # --- the traveler's own edit, reconciliation ----------------------------------------------------------
@@ -137,6 +144,18 @@ def exercise(auth, conninfo):
                                                                proposal_ref=ref)).json()['reason'] == 'already_decided'
         print('PASS a Lio proposal is listed, its confirmation names the chosen op diff, a forged reference is '
               'refused, the accepted op saves and the decided proposal cannot be declined')
+
+        # --- an error after the commit may have started is unknown, whatever its type -------------------------
+        for kind in (Denied, ValueError):
+            def late(self, request, kind=kind):
+                error = kind('after the commit started')
+                error.commit_possible = True
+                raise error
+            with patch.object(JourneyOps, 'end', late):
+                answer = post(api, '/v1/journey/end', dict(client_action_id='app-h-late', journey_id=jid))
+            assert answer.status_code == 200 and answer.json()['state'] == 'unknown', (kind, answer.text)
+            assert answer.json()['action_id'] == 'app-h-late'
+        print('PASS a write error with commit_possible (Denied or ValueError) is state unknown with the original id')
 
         # --- undo, end ----------------------------------------------------------------------------------------
         assert post(api, '/v1/journey/undo', dict(client_action_id='app-h-7', journey_id=jid, trip_id=None,
