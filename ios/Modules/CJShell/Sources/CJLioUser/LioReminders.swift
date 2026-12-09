@@ -41,12 +41,13 @@ enum LioReminderPlanner {
 
     static let leaveKind = "go-"
     static let stayKind = "stay-"
-    /// A-8 (#2852): the kinds the unified schedule adds under the same account prefix (closed day, last service, train
-    /// check). They are owned here only now that one sync plans every kind, so a sync never removes them unasked.
+    /// A-8 (#2852): the prefixes the other kinds will use under the same account prefix (A-1 §5). Each joins
+    /// `engineKinds` only in the change that adds it to `requests(settings:)`: a sync removes what this engine owns and
+    /// does not want, so owning one earlier would remove the notifications a card's "remind me" sets for it.
     static let closedKind = "closed-"
     static let lastKind = "last-"
     static let trainKind = "train-"
-    static let engineKinds = [leaveKind, stayKind, closedKind, lastKind, trainKind]
+    static let engineKinds = [leaveKind, stayKind]
 
     /// `HH:mm` from a plan time (which may carry seconds), or nil when it is not a clock time.
     static func clock(_ text: String) -> String? {

@@ -163,14 +163,18 @@ struct LioReminderSettingsTests {
         #expect(center.pending == [other, legacy], "off takes this account's away; another account's and old ones stay")
     }
 
-    @Test func theNewPrefixesAreOwnedSoTheSyncClearsThem() async throws {
-        let ids = ["closed-1.2026-12-08", "last-2300.2026-12-08", "train-G1.2026-12-08"].map { scopeA.prefix + $0 }
-        for id in ids { #expect(LioReminderPlanner.owns(id, scope: scopeA)) }
-        #expect(!LioReminderPlanner.owns(scopeB.prefix + "closed-1.2026-12-08", scope: scopeA))
+    @Test func theOtherKindsPrefixesAreNotOwnedUntilTheyAreScheduledHere() async throws {
+        // A-1 §5: a sync removes what the engine owns and does not want. Until closed day, last service and train
+        // check are planned in `requests(settings:)`, a notification a card set for them must survive every sync.
+        let ids = [LioReminderPlanner.closedKind + "1.2026-12-08", LioReminderPlanner.lastKind + "2300.2026-12-08",
+                   LioReminderPlanner.trainKind + "G1.2026-12-08"].map { scopeA.prefix + $0 }
+        for id in ids { #expect(!LioReminderPlanner.owns(id, scope: scopeA)) }
         let center = SharedFakeNotificationCenter(pending: Set(ids))
+        var settings = LioReminderSettings()
+        settings.set(.leave, .inAppAndNotify)
         _ = try await LioReminderSync(center: center, scope: scopeA)
-            .apply(settings: LioReminderSettings(), profile: profile(stops: 0), rules: nil, now: now, language: .english)
-        #expect(center.pending.isEmpty)
+            .apply(settings: settings, profile: profile(stops: 2), rules: nil, now: now, language: .english)
+        #expect(center.pending.isSuperset(of: Set(ids)))
     }
 }
 
