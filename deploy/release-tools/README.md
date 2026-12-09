@@ -82,9 +82,9 @@ v2 与日历路由的判定口径（#2510，12-08 定）：App 正式组装和 D
 - **`lio`**：v2 上没写日期的规划。按设计走讨论回复，不保存行程，所以最后一行 `trip_saved=false`、`status=FAIL`、exit 3 都是预期结果，不算冒烟失败。**#2633 修复上线并读回之前，`lio` 只判 `followup_question` 行的 `status=completed`，followups 不判**（62 总控 12-09 定）。原因：第二轮「故宫需要提前预约吗？」虽然判为 consult，但这个会话里 `planning` 仍为真（authority 不为 none，规划请求仍指向第一轮），consult 分支全部跳过，回到 `plan_preview` 讨论回复。这条路不写版式，所以 `layout=single`、actions 0、chips 0 是已知路由问题，不算失败。追问 chips 由 `ask` 项覆盖（判据：`layout=split`，并且 actions 或 chips 不为空）。S17 的 -76/-77 能拿到 split，是因为当时 intake 被 `core:overlap` 拒收，落到了回答路径；#2518 之后不再如此。#2633 上线并按它的执行单读回后，恢复判 followups（actions 或 chips 不为空）。App 切到日历路由（#2513）之后，再把 App 实际走的路由设为主判。
 - `s65-content-smoke.py` 没有规划模式，不受这一条影响。
 
-s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on` 并 unset `CJ_LIO_TRIP_AUTOSAVE`）的功能读回分两次跑，都不带参数、用同一个 `$R`：
+s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on`，并去掉自动保存开关；这个开关已在 #2657 第 1 批清退，发布工具不再写它）的功能读回分两次跑，都不带参数、用同一个 `$R`：
 - **开关之前**跑 `s60-lio-smoke.py $R richpre`：不带 accepts、不带 conversation_id 读 @88 的 v2 时间线（默认会话），只留原始字节的 sha256 和长度（`rich_pre` 行），正文不进输出和证据文件。默认会话为空时（每次冒烟都开新会话，所以通常是空的），先往默认会话发一条普通问题（两个会话字段都不写），等它答完再读；代价是一次普通回答。要求每一行都已结束（completed 或 failed）。
-- **开关之后**（脚本 ok、进程读到 RICH=on、AUTOSAVE=null 之后）跑 `s60-lio-smoke.py $R richpost`：从这个 `$R` 最后一次 richpre（`richpre`，重跑过就是编号最大的 `richpreN`）的证据文件取 sha256 和长度（那次没有 PASS 就在登录前拒绝，见下面重跑一条），再用同样的请求读一次，逐字节相同才 PASS（`rich_post` 行 `same_bytes`）。不发消息。
+- **开关之后**（脚本 ok、进程读到 RICH=on 之后）跑 `s60-lio-smoke.py $R richpost`：从这个 `$R` 最后一次 richpre（`richpre`，重跑过就是编号最大的 `richpreN`）的证据文件取 sha256 和长度（那次没有 PASS 就在登录前拒绝，见下面重跑一条），再用同样的请求读一次，逐字节相同才 PASS（`rich_post` 行 `same_bytes`）。不发消息。
 - 两次都检查：`accepts=LIO-answer-rich.1` 返回 200；`LIO-answer-rich.2`、逗号列表、重复的 accepts 参数都返回 400（`rich_accepts` 行列出 4 个状态码）；rich.1 那一页任何深度都没有 `trip_receipt` 键（`rich_receipt` 行，`rows_with_rich` 只是参考：开关后带 `rich` 的行数）。RICH 关着时 rich.1 也返回 200（读起来和 followups.1 一样），所以 pre 也必须全过。
 - pre 在读到之后等 15 秒再读一次，两次字节相同才 PASS（`stable`）：回答刚结束时记忆任务可能还在写这一行的 `memory`。`rows_with_memory` 是带 `memory` 的行数，只供判断失败原因。
 - 每个证据文件名只能用一次。某次失败（网络抖动、503、429 等）要重跑同一阶段时，用同一个 `$R` 跑 `richpre2`…`richpre5` 或 `richpost2`…`richpost5`（例如 `s60-lio-smoke.py $R richpost2`）。post 只认这个 `$R` 编号最大的那次 pre，它必须是 PASS，并且有输出（那次 ssh 断掉没留下输出时 post 拒绝，不回落到更早的 pre）；开关之后不能再补 pre，这个 `$R` 已经跑过任何一次 richpost 时 richpre 在登录前就拒绝。post 因记忆在 15 秒之后才写入而字节不同（`rows_with_memory` 变了）时，按执行单撤回该步。
