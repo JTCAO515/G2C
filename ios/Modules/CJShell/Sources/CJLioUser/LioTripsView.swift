@@ -226,7 +226,7 @@ struct LioTripsView: View {
                                 ForEach(saved, id: \.tripID) { trip in
                                     let route = LioTripRoute(id: trip.tripID)
                                     NavigationLink(value: route) {
-                                        LioTripListCard(title: trip.title, itinerary: nil, language: language,
+                                        LioTripListCard(title: LioTripDisplayText.title(trip.title, language), itinerary: nil, language: language,
                                                        calendar: trip.calendar, dayCount: trip.dayCount)
                                             .lioTripZoomSource(route.tripID, in: zoomNamespace, reduceMotion: reduceMotion)
                                     }
@@ -418,7 +418,7 @@ private struct LioTripDetail: View {
                 SavedTripViewport {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 24) {
-                            RunReadableText(text: record.title, style: .displayTitle,
+                            RunReadableText(text: LioTripDisplayText.title(record.title, language), style: .displayTitle,
                                             color: Color(LioTheme.ink.resolve(in: environment)))
                                 .lioPaperPatch()
                                 .fixedSize(horizontal: false, vertical: true)

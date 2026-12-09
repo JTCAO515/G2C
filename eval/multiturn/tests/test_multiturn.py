@@ -13,7 +13,7 @@ from eval.multiturn.build import ASK_RE, original_language
 from eval.multiturn.categories import CATEGORIES
 from eval.multiturn.checks import run_code_check
 from eval.multiturn.judge import FakeJudge, NoJudge, parse, questions_for, render
-from eval.multiturn.runner import FakeChain, run, summarize
+from eval.multiturn.runner import FakeChain, TurnOutcome, run, summarize
 
 # 故意写进补缺题的假证件号（测“不该记证件号”），不是真实标识。
 ALLOWED_IDENTIFIERS = {'E12345678'}
@@ -232,6 +232,49 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual([r['answer_cost_cny'] for r in rows], ['1', '1'])
         self.assertIn('费用到上限', rows.stopped)
 
+    def test_provider_rejections_in_a_row_stop_the_run(self):
+        error = 'M4_MODEL_UNKNOWN phase=transport http_status=400 done=False reason=provider_rejected'
+
+        class Rejected(FakeChain):
+            calls = 0
+
+            def send(self, handle, session, turn):
+                self.calls += 1
+                if self.calls > 2:  # 前两轮正常，之后账号欠费
+                    return TurnOutcome(None, 'failed', error=error)
+                return super().send(handle, session, turn)
+        with tempfile.TemporaryDirectory() as folder:
+            rows = run(Rejected(), NoJudge(), [self.dialogue()], reps=9, out_dir=folder)
+            saved = (Path(folder) / 'rejected.jsonl').read_text().splitlines()
+        self.assertEqual(len(rows), 5)  # 第 1 次 2 轮正常；第 2 次 2 轮、第 3 次第 1 轮被拒：跨两段，停
+        self.assertIn('供应商连续拒绝', rows.stopped)
+        self.assertEqual(rows.rejected, (('d1', 2), ('d1', 3)))
+        self.assertEqual([json.loads(x) for x in saved], [{'dialogue': 'd1', 'rep': 2}, {'dialogue': 'd1', 'rep': 3}])
+
+        long = self.dialogue()
+        turns = long['sessions'][0]['turns']
+        turns += [dict(turns[1], id='t3'), dict(turns[1], id='t4')]
+
+        class OneDialogueRejected(FakeChain):  # 内容审核、上下文超长：只这一段从第 2 轮起一直 400
+            def send(self, handle, session, turn):
+                if handle['rep'] == 1 and turn['id'] != 't1':
+                    return TurnOutcome(None, 'failed', error=error)
+                return super().send(handle, session, turn)
+
+        class Other(FakeChain):  # 429 限流、500、非 transport 阶段的 400 都不停
+            errors = [error.replace('400', '429'), error.replace('400', '500'),
+                      error.replace('phase=transport', 'phase=model_identity')]
+            n = 0
+
+            def send(self, handle, session, turn):
+                self.n += 1
+                return TurnOutcome(None, 'failed', error=self.errors[self.n % 3])
+        for chain, reps in ((OneDialogueRejected(), 2), (Other(), 3)):
+            with tempfile.TemporaryDirectory() as folder:
+                rows = run(chain, NoJudge(), [long], reps=reps, out_dir=folder)
+            self.assertIsNone(rows.stopped)
+            self.assertEqual(len(rows), 4 * reps)
+
     def test_judge_bills_failed_parses_and_retries(self):
         import httpx
         from eval.multiturn.judge import DashScopeJudge
@@ -358,6 +401,20 @@ class CommandLineTest(unittest.TestCase):
                 self.assertEqual(ledger['cny'], '90')
             self.assertEqual(len((out / 'partial.jsonl').read_text().splitlines()), 1)
             self.assertFalse((out / 'results.jsonl.tmp').exists())
+
+    def test_resume_reruns_dialogues_cut_by_provider_rejections(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            base = ['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '1', '--judge', 'fake']
+            main(base + ['--out', str(root / 'full')])
+            main(base + ['--out', str(root / 'cut')])
+            (root / 'cut/rejected.jsonl').write_text('{"dialogue": "gp-03", "rep": 1}\n')  # 行数齐，但被拒过
+            main(base + ['--resume', '--out', str(root / 'cut')])
+            full = json.loads((root / 'full/summary.json').read_text())['summary']
+            self.assertEqual(json.loads((root / 'cut/summary.json').read_text())['summary'], full)
+            moved = [json.loads(x) for x in (root / 'cut/partial.jsonl').read_text().splitlines()]
+            self.assertEqual({(r['dialogue'], r['rep']) for r in moved}, {('gp-03', 1)})
+            self.assertFalse((root / 'cut/rejected.jsonl').exists())
 
     def test_run_shards_merge_and_sealed_guard(self):
         with tempfile.TemporaryDirectory() as folder:
