@@ -64,7 +64,13 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         if reply is None:
             return _finish(ports, request, TurnResult('declined', reason='no_program', trace=dict(trace, outcome='declined')))
         return _finish(ports, request, TurnResult('reply', reply, trace=dict(trace, outcome='program')))
-    lead = fixed_lines(request) if channel == 'fixed' else ''
+    if channel == 'fixed_only':
+        # No model call. Without a reviewed sentence the traveler still gets an answer, the conservative one.
+        lines = fixed_lines(request, gate)
+        reply = Reply(lines, conservative=False) if lines else Reply(conservative_text(request), conservative=True)
+        outcome = 'fixed' if lines else 'conservative'
+        return _finish(ports, request, TurnResult('reply', reply, trace=dict(trace, outcome=outcome)))
+    lead = fixed_lines(request, gate) if channel == 'fixed' else ''
     cards = collect_cards(request, state, route)
     context = assemble(request, state, route, ports.tools.definitions(), cards)
     trace.update(
