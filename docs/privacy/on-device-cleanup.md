@@ -5,7 +5,7 @@
 | 时机 | 代码位置 | 清掉什么 | 保留什么 |
 | --- | --- | --- | --- |
 | 退出登录 | `DevelopmentTripHost.signOutWithLocalSupportCleanup` | 本账号的医疗卡、本账号和访客的求助草稿 | 账号消息目录里的其他内容（回酒店卡、出示卡个人项、路书、已存计划、翻译记录、打车常用地点等），重新登录同一账号还能看到 |
-| 删账号（`account_cleanup`） | 设备清理 `erase(.encryptedMessage, …)` 等全部目标 | 账号消息目录里的全部内容（`eraseFiles(for: .encryptedMessage)` 列出的各项）、医疗卡、求助草稿、各类待发文件和密钥；另外清共享 UserDefaults 里的国籍、入境清单进度、定位同意撤回记录、景点预约提醒（`LioDeviceDefaultsCleanup.applies`） | 其他账号的数据 |
+| 删账号（`account_cleanup`） | 设备清理 `erase(.encryptedMessage, …)` 等全部目标 | 账号消息目录里的全部内容（`eraseFiles(for: .encryptedMessage)` 列出的各项）、医疗卡、求助草稿、各类待发文件和密钥；另外清国籍、入境清单进度（共享 UserDefaults）、定位同意撤回记录、唤醒回执，以及本账号设的景点预约提醒（系统通知），这些只在删账号时清（`LioDeviceDefaultsCleanup.applies`） | 其他账号的数据；访客的求助草稿 |
 | 会话失效（`session_invalid`） | 同上，同一段设备清理 | 与删账号相同的设备目标：账号消息目录全部内容、医疗卡、求助草稿、待发文件和密钥 | 国籍、入境清单进度、定位同意撤回记录、景点预约提醒（JT 2026-11-25：这些只在删账号时清） |
 | 离线数据过期（`offline_expired`） | `DeviceCleanupTypes.swift` 中 `expected` 只含三个离线目标 | 离线行程、离线密钥、离线写入残留 | 账号消息目录、医疗卡、求助草稿都不动 |
 | 删除 App | iOS 删除 App 沙盒 | 沙盒里的全部文件，包括加密的医疗卡和加密的求助草稿 | 钥匙串里的条目会留下，但只有密钥：医疗卡和求助草稿（#2906 起）的密文随沙盒删掉，留下的密钥读不出任何内容，下次保存时换新密钥。例外：升级到 #2906 后，某个访客或账号还没有读写过草稿，它的旧明文条目还没迁移，仍会留下，下次重装后在它自己的访客或账号下迁移 |
