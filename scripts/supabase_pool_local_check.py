@@ -73,6 +73,20 @@ def runtime_pool(config,scopes,root):
             with database.connect(scopes[0]) as connection:
                 assert connection.info.backend_pid==replacement
                 assert connection.execute('SELECT scope FROM cj_message_scope').fetchall()==[(scopes[0],)]
+            # P-3 follow-up (#2643, reminders 618): pooled and dedicated runtime connections carry the noting cursor,
+            # so a RUN that reads derived rows (here a session-local stand-in table) is marked derived.
+            from cj_message.lio_context_given import begin,parse_context,running,take
+            for name,opened in (('pooled',database._open_runtime_connection),
+                                ('dedicated',database._open_dedicated_runtime_connection)):
+                begin('pool-derived-'+name)
+                with running('pool-derived-'+name),opened() as connection:
+                    assert type(connection.cursor()).__name__.startswith('Noting'),(name,type(connection.cursor()))
+                    connection.execute('CREATE TEMP TABLE cj_trip_probe (trip_id text)')
+                    connection.execute("INSERT INTO cj_trip_probe VALUES ('probe')")
+                    connection.execute('SELECT trip_id FROM cj_trip_probe').fetchall()
+                    connection.execute('DROP TABLE cj_trip_probe')
+                assert parse_context(take('pool-derived-'+name,memory=False)).derived is True,name
+            print('PASS P-3 derived: pooled and dedicated runtime connections carry the noting cursor')
         finally:
             database.close()
 

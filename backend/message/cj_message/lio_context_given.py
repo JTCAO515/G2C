@@ -83,6 +83,18 @@ NOT_MODEL = {
     'backend/message/cj_message/service_session.py': 'human service conversations, not Lio',
     'backend/trip/cj_trip/manual_origin.py': 'manual trip edit provenance',
 }
+# Every database connection factory in backend (review by R): the worker's carry the noting cursor (`instrument`).
+CONNECTION_PATTERN = r"psycopg\.connect\(|ConnectionPool\(|_TimedConnection\.connect"
+WORKER_CONNECTIONS = {
+    'backend/cj_api/local_app.py': 'LocalDatabase: the local and test worker',
+    'backend/cj_api/supabase_test_database.py': 'SupabaseTestDatabase: the Hong Kong worker (pooled and dedicated)',
+}
+OTHER_CONNECTIONS = {
+    'backend/cj_api/local_cleanup.py': 'account cleanup',
+    'backend/cj_api/supabase_cleanup.py': 'account cleanup',
+    'backend/cj_api/edit_result_profile.py': 'profile activation (an operator command), no RUN',
+}
+
 # What the guard looks for: reading stored originals or reply text.
 READ_PATTERN = (r"raw_input|active_source_original|kind ?== ?'text_delta'|kind='text_delta'"
                 r"|query_lio_message\(|\.original_message\(|parse_original\(")

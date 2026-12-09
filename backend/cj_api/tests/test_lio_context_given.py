@@ -150,6 +150,14 @@ class Derived(unittest.TestCase):
         for relative, count in (('backend/cj_api/local_app.py', 1), ('backend/cj_api/supabase_test_database.py', 2)):
             source = (ROOT / relative).read_text(encoding='utf-8')
             self.assertEqual(source.count('instrument('), count, relative)
+        pattern = re.compile(c.CONNECTION_PATTERN)
+        found = {path.relative_to(ROOT).as_posix() for path in (ROOT / 'backend').rglob('*.py')
+                 if '/tests/' not in path.relative_to(ROOT).as_posix()
+                 and pattern.search(path.read_text(encoding='utf-8'))}
+        self.assertEqual(found, set(c.WORKER_CONNECTIONS) | set(c.OTHER_CONNECTIONS),
+                         'a new connection factory: if the worker can use it, install the noting cursor (instrument)')
+        for relative in c.WORKER_CONNECTIONS:
+            self.assertIn('instrument(', (ROOT / relative).read_text(encoding='utf-8'), relative)
         self.assertIn('with running(binding.run_id):', (ROOT / 'backend/agent/cj_agent/worker.py').read_text(encoding='utf-8'))
 
 
