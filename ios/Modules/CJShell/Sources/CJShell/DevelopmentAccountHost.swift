@@ -48,6 +48,13 @@ public enum DevelopmentAccountState: Equatable, Sendable {
     /// A foreground check is still the same sign-in, not a new login attempt.
     public var isResuming: Bool { state == .paused || resuming?.generation == shell.generation }
 
+    /// #2854: the saved sign-in that could not be checked because the server could not be reached. Nil after the server
+    /// refused it, after it expired, or after sign-out: only "could not connect" opens the offline view. Never activates.
+    public var unreachableSignIn: SessionMaterial? {
+        guard state == .networkUnknown, let resuming, resuming.generation == shell.generation else { return nil }
+        return resuming.material
+    }
+
     public init(shell: ShellState, choices: [DevelopmentAccountChoice], persistence: any SessionPersistence, demoMode: Bool = false,
                 material: @escaping (String) throws -> SessionMaterial,
                 verify: @escaping (SessionMaterial) async -> DevelopmentSessionCheck,

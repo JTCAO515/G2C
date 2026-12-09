@@ -50,6 +50,8 @@ struct LioTextTranslationView: View {
     @State private var problem: LioTranslationFailure?
     /// #2854: a problem with translation on this phone (no connection, offline switch on).
     @State private var localProblem: LioLocalTranslationFailure?
+    /// #2854 (E1): with AI processing turned off, translation stops on this phone too, as the privacy policy says.
+    @Environment(\.lioConsent) private var consent
     @State private var speaker = AVSpeechSynthesizer()
     @State private var recent: [LioRecentTranslation] = []
     @State private var confirmsClearHistory = false
@@ -696,8 +698,9 @@ struct LioTextTranslationView: View {
     /// #2854: with the offline switch on and no connection, text and photos are translated on this phone; nothing is
     /// sent. The check is made when the attempt starts, from the system's own network status.
     private var translatesOnPhone: Bool {
-        LioLocalTranslation.usesPhone(offlineMode: LioOfflineModeFeature.enabledInBuild,
-                                      isOffline: LioNetworkStatus.shared.isOffline)
+        consent.allowsAIProcessing
+            && LioLocalTranslation.usesPhone(offlineMode: LioOfflineModeFeature.enabledInBuild,
+                                             isOffline: LioNetworkStatus.shared.isOffline)
     }
 
     private func translateOnPhone(_ attempt: Attempt) async {

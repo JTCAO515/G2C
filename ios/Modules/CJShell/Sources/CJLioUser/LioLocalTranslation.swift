@@ -9,11 +9,11 @@ import Vision
 /// #2854 (A-10): translation without a connection, done on this phone. Nothing here sends anything to a server: text
 /// goes to the system's Translation framework with languages already downloaded, and photos are read with Vision.
 enum LioLocalTranslationFailure: Error, Equatable, Sendable {
-    /// Translation on the phone needs iOS 26 (a session for installed languages only).
+    /// Translation on the phone requires iOS 26 (a session for installed languages only).
     case unsupportedSystem
     /// The language pair is not downloaded on this phone; the system's Translate settings can download it.
     case languageNotInstalled
-    /// Voice needs the online service.
+    /// Voice uses the online service only.
     case voiceNeedsConnection
     case noText
     case failed
@@ -21,13 +21,13 @@ enum LioLocalTranslationFailure: Error, Equatable, Sendable {
     func message(_ language: LioLanguage) -> String {
         switch self {
         case .unsupportedSystem:
-            language.text("Offline translation needs iOS 26 or later. Connect to the internet to translate.",
+            language.text("Offline translation works on iOS 26 or later. Connect to the internet to translate.",
                           "离线翻译需要 iOS 26 或更高版本。请联网后翻译。")
         case .languageNotInstalled:
-            language.text("Offline translation needs the Chinese and English languages downloaded. Go to Settings > Apps > Translate > Downloaded Languages, then try again.",
+            language.text("For offline translation, download Chinese and English first: Settings > Apps > Translate > Downloaded Languages. Then try again.",
                           "离线翻译需要先下载中文和英文语言包：前往「设置」>「App」>「翻译」>「已下载的语言」，下载后再试。")
         case .voiceNeedsConnection:
-            language.text("Voice translation needs a connection. Type or take a photo instead.",
+            language.text("Voice translation works only with a connection. Type or take a photo instead.",
                           "语音翻译需要联网。可以改用文字或拍照翻译。")
         case .noText:
             language.text("No text found. Try another angle.", "没有识别到文字，请换个角度重拍")

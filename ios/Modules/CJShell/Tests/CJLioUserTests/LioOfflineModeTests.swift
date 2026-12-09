@@ -105,4 +105,57 @@ import Testing
         #expect(LioLocalTranslationFailure.languageNotInstalled.message(.chinese).contains("已下载的语言"))
         #expect(LioLocalTranslationFailure.voiceNeedsConnection.message(.english).contains("Voice"))
     }
+
+    // MARK: The offline view's data
+
+    private func folder() throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("offline-view-" + UUID().uuidString)
+        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        return url
+    }
+
+    @Test func todayIsTheSavedTripsDayDatedTodayAndPopularRoutesAreLeftOut() throws {
+        let directory = try folder()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let account = LioOfflineAccount(messageDirectory: directory, accountID: "a", isCurrent: { true })
+        #expect(account.roadbooks(language: .english).isEmpty, "nothing saved: no trips, and no popular routes either")
+        try LioOfflineFixture.seed(messageDirectory: directory)
+        let books = account.roadbooks(language: .english)
+        #expect(books.count == 1 && books.allSatisfy { $0.source != .template })
+        let today = try #require(LioOfflineToday.find(in: books, language: .english))
+        #expect(today.day.stops.map(\.place.nameZH) == [LioOfflineFixture.stopName])
+        let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: .now)!
+        #expect(LioOfflineToday.find(in: books, today: tomorrow, language: .english) == nil)
+        #expect(try account.hotelStore.load()?.phone == "010 6512 8899")
+    }
+
+    @Test func anAccountThatIsNoLongerCurrentReadsNothing() throws {
+        let directory = try folder()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        try LioOfflineFixture.seed(messageDirectory: directory)
+        let account = LioOfflineAccount(messageDirectory: directory, accountID: "a", isCurrent: { false })
+        #expect(account.roadbooks(language: .english).isEmpty)
+        #expect(throws: CancellationError.self) { try account.hotelStore.load() }
+        #expect(throws: CancellationError.self) { try account.detailsStore.load() }
+    }
+
+    @Test func readingTheOfflineViewWritesNothing() throws {
+        let directory = try folder()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        try LioOfflineFixture.seed(messageDirectory: directory)
+        func snapshot() throws -> [String: Date] {
+            var files: [String: Date] = [:]
+            for case let url as URL in FileManager.default.enumerator(at: directory, includingPropertiesForKeys: [.contentModificationDateKey])! {
+                files[url.path] = try url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
+            }
+            return files
+        }
+        let before = try snapshot()
+        let account = LioOfflineAccount(messageDirectory: directory, accountID: "a", isCurrent: { true })
+        _ = account.roadbooks(language: .chinese)
+        _ = try account.hotelStore.load()
+        _ = try account.detailsStore.load()
+        _ = account.allowsTranslation
+        #expect(try snapshot() == before, "no file is created or changed by reading")
+    }
 }
