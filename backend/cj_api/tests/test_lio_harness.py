@@ -1184,6 +1184,18 @@ class AnswerChecks(unittest.TestCase):
                              (diabetic, card('driver', destination_zh='北京糖尿病专科医院', address_zh='东四北大街')),
                              (TurnState(), card('staff', request_zh='我花生过敏，请不要放花生'))):
             self.assertEqual(self.codes(checks.share_safe, '', state=state, show=[shown]), [], shown)
+        # #2911 review P2: a safety entry whose words are the request itself is the card's job, not a reason.
+        for key, words, shown in (
+                ('halal', '清真', card('staff', request_zh='请问有清真的菜吗？不要猪肉。')),
+                ('no_pork', '不吃猪肉', card('staff', request_zh='我不吃猪肉，请不要放猪肉')),
+                ('wheelchair', '坐轮椅', card('driver', destination_zh='前门', pickup_note='我坐轮椅，请停在无障碍坡道旁')),
+                ('allergy:peanut', '花生', card('staff', request_zh='不要放花生'))):
+            state = TurnState(traveler=TravelerFile((FileEntry(key, words, safety=True),)))
+            self.assertEqual(self.codes(checks.share_safe, '', state=state, show=[shown]), [], key)
+        # Full-width letters and invisible characters do not hide a category word.
+        for written in ('I AM ＡＬＬＥＲＧＩＣ', '过\u200b敏，请不要放花生', '过\u00ad敏'):
+            self.assertEqual(self.codes(checks.share_safe, '', state=allergic, show=[card('staff', request_zh=written)]),
+                             ['share_leak:reason'], written)
         # A category word counts only for a safety entry of that category; a plain entry is matched word for word.
         plain = TurnState(traveler=TravelerFile((FileEntry('health.condition', '一型糖尿病'),)))
         self.assertEqual(self.codes(checks.share_safe, '', state=plain, show=[card('driver', destination_zh='前门',

@@ -8,6 +8,7 @@ What counts as evidence for a detail: this turn's tool results (every attempt), 
 said (this message, the earlier ones of this stretch, the traveler file).
 """
 import re
+import unicodedata
 
 from .cards import values_of
 from .contracts import CATEGORY_WORDS, NAME_FIELDS, REASON_FIELDS, category
@@ -263,23 +264,37 @@ def share_leaks(card, request, state):
     "北京糖尿病专科医院" is where the traveler is going.
 
     A leak is an entry key, 'history', 'id', or 'reason:<entry key>' when a field that says what to do (the card's
-    `zh`, or one of `contracts.REASON_FIELDS`) holds the words of one of the traveler's safety entries or a word of
-    that entry's category (`contracts.CATEGORY_WORDS`): "no peanuts" may go on a card, "I go into shock" may not."""
+    `zh`, or one of `contracts.REASON_FIELDS`: the card's face) holds a word of the category of one of the traveler's
+    safety entries (`contracts.CATEGORY_WORDS`): "no peanuts" may go on a card, "I go into shock" may not.
+
+    On the face a safety entry's own words are not matched: there they are either the reason, which its category words
+    catch ('花生过敏' holds '过敏'), or the very thing to do ('清真', '坐轮椅', an allergy entry that is just '花生'),
+    which is the card's job (#2911 review). Elsewhere on the card (the gloss), and for every other entry, the words
+    are matched as before."""
     values = values_of(card)
+    face_names = ('zh', *REASON_FIELDS)
     written = ' '.join(str(value) for name, value in values.items() if value and name != 'original' and name not in NAME_FIELDS)
-    face = ' '.join(str(values.get(name) or '') for name in ('zh', *REASON_FIELDS)).lower()
+    off_face = ' '.join(str(value) for name, value in values.items()
+                        if value and name != 'original' and name not in NAME_FIELDS and name not in face_names)
+    face = _plain(' '.join(str(values.get(name) or '') for name in face_names))
     leaks = []
     for entry in state.traveler.entries:
         text = entry.text.strip()
         words = CATEGORY_WORDS.get(category(entry.key), ()) if entry.safety else ()
-        if entry.safety and (len(text) >= 2 and text.lower() in face or any(word.lower() in face for word in words)):
+        if any(_plain(word) in face for word in words):
             leaks.append('reason:' + entry.key)
-        elif len(text) >= 2 and text in written:
+        elif len(text) >= 2 and text in (off_face if entry.safety else written):
             leaks.append(entry.key)
     leaks += ['history' for turn in state.history if len(turn.text.strip()) >= 4 and turn.text.strip() in written]
     leaks += ['id' for value in (request.run_id, request.message_id, request.account)
               if len(value) >= 6 and value in written + ' ' + str(values.get('original') or '')]
     return leaks
+
+
+def _plain(text):
+    """NFKC, without format characters (zero-width, soft hyphen), case folded: 'ＡＬＬＥＲＧＩＣ' and '过\u200b敏' read
+    as 'allergic' and '过敏'."""
+    return ''.join(ch for ch in unicodedata.normalize('NFKC', text) if unicodedata.category(ch) != 'Cf').casefold()
 
 
 def share_safe(draft, request, state, route, cards):
