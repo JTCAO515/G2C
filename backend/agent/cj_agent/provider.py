@@ -11,6 +11,8 @@ import json
 import logging
 import os
 import ssl
+import sys
+import threading
 from typing import Generator, Protocol
 import hashlib
 import re
@@ -488,6 +490,68 @@ def _m4_native_contract_rejection(error,value,allowed):
     }.get(code,'native_contract_invalid')
 
 
+# #2799: what a rejected (non-200) model response says about why, kept to the supplier's error code alone. On
+# 2026-12-09 the DashScope account was in arrears and the worker log showed only http_status=400.
+PROVIDER_ERROR_BODY_BOUND=16384
+PROVIDER_ERROR_BODY_SECONDS=2.0
+PROVIDER_CODE_ALERT_AFTER=3   # the same code on this many model calls in a row prints one ALERT line
+PROVIDER_CODE_ALERT_EVERY=50  # and again every this many more while it lasts
+_PROVIDER_CODE=re.compile(r'[A-Za-z][A-Za-z0-9_.-]{0,63}')
+_provider_code_streak=[None,0]
+_provider_code_lock=threading.Lock()
+
+
+def provider_error_code(body):
+    """The supplier's error code in a rejected response body: `error.code` (DashScope compatible mode, DeepSeek) or a
+    top-level `code` (DashScope native). '-' when there is none or the body is not a JSON object; '<other>' when
+    there is one that does not look like an identifier. Never the body, its message or anything else in it."""
+    try:
+        value=json.loads(body)
+    except (ValueError,UnicodeError,RecursionError):
+        return '-'
+    if type(value) is not dict:return '-'
+    error=value.get('error')
+    code=error.get('code') if type(error) is dict else None
+    if code is None:code=value.get('code')
+    if code is None:return '-'
+    return code if type(code) is str and _PROVIDER_CODE.fullmatch(code) is not None else '<other>'
+
+
+def _provider_code_seen(code):
+    """Count model calls in a row rejected with the same supplier code; any other outcome ends the count. One
+    `ALERT model_provider_<code>` line on stderr at the third in a row, then every fiftieth, so arrears or a revoked
+    key shows in the alerts without a smoke run."""
+    with _provider_code_lock:
+        if code is None or _PROVIDER_CODE.fullmatch(code) is None:
+            _provider_code_streak[:]=[None,0]
+            return
+        count=_provider_code_streak[1]+1 if _provider_code_streak[0]==code else 1
+        _provider_code_streak[:]=[code,count]
+    if count==PROVIDER_CODE_ALERT_AFTER or count>PROVIDER_CODE_ALERT_AFTER and (count-PROVIDER_CODE_ALERT_AFTER)%PROVIDER_CODE_ALERT_EVERY==0:
+        print('ALERT model_provider_'+code,file=sys.stderr,flush=True)
+
+
+async def _rejected_response_code(connection,reader,deadline):
+    """provider_error_code of a rejected response, from at most PROVIDER_ERROR_BODY_BOUND bytes of its body read
+    within PROVIDER_ERROR_BODY_SECONDS and inside the call's own deadline. Whatever goes wrong while reading is '-':
+    the caller raises the rejection it always raised."""
+    loop=asyncio.get_running_loop()
+    until=min(loop.time()+PROVIDER_ERROR_BODY_SECONDS,deadline-0.05)
+    if until<=loop.time():return '-'
+    body=bytearray()
+    try:
+        async with asyncio.timeout_at(until):
+            while len(body)<=PROVIDER_ERROR_BODY_BOUND:
+                event=connection.next_event()
+                if event is h11.NEED_DATA:connection.receive_data(await reader.read(8192))
+                elif isinstance(event,h11.Data):body+=event.data
+                else:break
+    except Exception:
+        return '-'
+    if len(body)>PROVIDER_ERROR_BODY_BOUND:return '-'
+    return provider_error_code(bytes(body))
+
+
 async def _m4_wire(config,raw,guard,observation=None,*,send_under_fence=None):
     """Single fixed POST with one total deadline across DNS/TLS/write/read."""
     loop=asyncio.get_running_loop();deadline=loop.time()+config.timeout_seconds
@@ -528,6 +592,8 @@ async def _m4_wire(config,raw,guard,observation=None,*,send_under_fence=None):
                     connection.receive_data(chunk)
                 elif isinstance(event,h11.Response):
                     if observation is not None:observation['http_status']=event.status_code
+                    if not headers and event.status_code!=200 and observation is not None:
+                        observation['provider_code']=await _rejected_response_code(connection,reader,deadline)
                     if headers or event.status_code!=200:raise _M4Rejection('wire_status','M4 model response rejected; billing unknown')
                     fields={}
                     for key,value in event.headers:
@@ -613,7 +679,14 @@ class MeteredDashScopeProvider:
                 with client.stream('POST',self.supplier.base_url+'/chat/completions',content=raw,headers={
                         'Authorization':'Bearer '+self.config.api_key,'Content-Type':'application/json'}) as response:
                     observation['http_status']=response.status_code
-                    if response.status_code!=200:raise ProviderUnknown('M4 model response rejected; billing unknown')
+                    if response.status_code!=200:
+                        # Offline fixture: the whole body is at hand. Whatever goes wrong reading it is no code, and the
+                        # rejection below is the one that was always raised.
+                        try:body=response.read()
+                        except Exception:body=None
+                        observation['provider_code']=('-' if body is None or len(body)>PROVIDER_ERROR_BODY_BOUND
+                                                      else provider_error_code(body))
+                        raise ProviderUnknown('M4 model response rejected; billing unknown')
                     yield response.iter_raw()
         else:
             loop=asyncio.new_event_loop();queue=asyncio.Queue(maxsize=1)
@@ -1201,6 +1274,7 @@ class MeteredDashScopeProvider:
             failure_reason='parse_error'
             raise ProviderUnknown('M4 original model outcome unknown') from None
         finally:
+            _provider_code_seen(observation.get('provider_code'))
             if 'sent_at' in observation:
                 sent=observation['sent_at']
                 first=observation.get('first_body_at')
@@ -1218,6 +1292,11 @@ class MeteredDashScopeProvider:
                     attempt_sha,phase,observation['http_status'],done,finished,
                     usage is not None,sum(map(len,texts)),len(calls),failure_reason,choice_rejection,observed_finish,
                     sum(len(call['arguments']) for call in calls.values()))
+                if observation['http_status'] not in (None,200):
+                    # #2799: its own line, so the M4_MODEL_UNKNOWN format and everything that parses it stay as they are.
+                    # The supplier's code only ('-' none, '<other>' not an identifier): never the body or its message.
+                    audit.warning('M4_MODEL_PROVIDER_CODE attempt_sha256=%s http_status=%s provider_code=%s',
+                                  attempt_sha,observation['http_status'],observation.get('provider_code','-'))
                 if identity_rejection is not None:
                     # Fingerprints distinguish missing/changed stream metadata
                     # without publishing provider IDs, error bodies or deltas.
