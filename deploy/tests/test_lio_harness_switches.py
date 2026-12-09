@@ -1,5 +1,5 @@
 """#2687: the new Lio chain's switch names are known to the worker's env loader before any value is written, and
-never come from common.env. C9's read-back of the three Hong Kong env files on 2026-12-09 02:11Z holds none of them."""
+never come from common.env. C9 counted them in the three Hong Kong env files on 2026-12-09 05:46:40Z: 0 lines each."""
 from deploy.hk import configuration
 from cj_api.lio_harness import switch
 
