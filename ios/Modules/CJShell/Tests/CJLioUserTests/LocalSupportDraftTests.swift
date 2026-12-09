@@ -66,4 +66,16 @@ import Testing
         #expect(draft.problem == .cannotLoad)
         #expect(writes == 0)
     }
+
+    @Test func aDraftOverTheByteLimitIsTooLongAndKeepsTheLastSavedText() {
+        var saved: String?
+        let draft = LocalSupportDraft(storage: .init(load: { saved }, save: { saved = $0 }, clear: { saved = nil }))
+        draft.load()
+        draft.edit("Short")
+        let family = String(repeating: "👨‍👩‍👧‍👦", count: 700)
+        #expect(family.count <= LocalSupportDraft.limit && family.utf8.count > LocalSupportDraft.byteLimit)
+        draft.edit(family)
+        #expect(draft.problem == .tooLong)
+        #expect(saved == "Short")
+    }
 }
