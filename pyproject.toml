@@ -22,6 +22,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "anthropic>=1",
     "datamodel-code-generator>=0.86.0",
     "jsonschema>=4.26.0",
     "openapi-spec-validator>=0.9.0",

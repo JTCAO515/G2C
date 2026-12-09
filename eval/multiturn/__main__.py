@@ -89,12 +89,14 @@ def make_judge(args):
         key = keychain(spec['keychain'])
     except ValueError:
         raise SystemExit(f"钥匙串里没有评测专用密钥 {spec['keychain']}（不打印）；不用现网密钥评测") from None
-    endpoint = os.environ.get(spec['endpoint_env']) if spec.get('endpoint_env') else None
     try:
-        judge = judge_lib.ChatJudge(args.judge, args.judge_model, key, endpoint=endpoint)
+        if spec['kind'] == 'anthropic':
+            judge = judge_lib.ClaudeJudge(args.judge_model, key)
+        else:
+            judge = judge_lib.ChatJudge(args.judge, args.judge_model, key)
     except ValueError as error:
         raise SystemExit(str(error)) from None
-    args.judge_wire = judge.wire_model  # 豆包是接入点 id，记进 meta 以便对账
+    args.judge_wire = judge.wire_model
     return judge
 
 

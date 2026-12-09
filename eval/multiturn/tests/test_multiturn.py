@@ -677,24 +677,82 @@ class PanelJudgeTest(unittest.TestCase):
         turn = JudgeTest.TURN
         reply = '```json\n' + json.dumps({'answers': [{'id': 'expect', 'verdict': 'pass', 'reason': 'ok'},
                                                          {'id': 'followup:should_not', 'verdict': 'fail', 'reason': 'x'}]}) + '\n```'
+        self.assertEqual(set(VENDORS), {'dashscope', 'claude'})  # JT 12-09：评委只用千问和 Claude
         for vendor, spec in VENDORS.items():
+            self.assertTrue(spec['keychain'].endswith('-eval'), spec)
+            if spec['kind'] != 'openai':
+                continue
             client = self.Client(reply)
-            judge = ChatJudge(vendor, spec['default'], 'secret-key', client=client, backoff=0,
-                              endpoint='ep-test' if spec.get('endpoint_env') else None)
+            judge = ChatJudge(vendor, spec['default'], 'secret-key', client=client, backoff=0)
             got = judge.judge({'history': [], 'state': {}}, turn, 'a', questions_for(turn))
             url, body, headers = client.sent[0]
             price_in, price_out = spec['prices'][spec['default']]
             self.assertEqual(url, spec['url'])
-            self.assertEqual(body['model'], 'ep-test' if spec.get('endpoint_env') else spec['default'])
+            self.assertEqual(body['model'], spec['default'])
             self.assertEqual(got.cost_cny, (1000 * price_in + 100 * price_out) / Decimal(1_000_000))
             self.assertEqual({k: v['verdict'] for k, v in got.answers.items()},
                              {'expect': 'pass', 'followup:should_not': 'fail'})
             self.assertNotIn('secret-key', repr(judge))
-            self.assertTrue(spec['keychain'].endswith('-eval'), spec)
         with self.assertRaises(ValueError):
-            ChatJudge('doubao', 'doubao-seed-2-1-pro', 'k', client=self.Client(''))  # 没有接入点
+            ChatJudge('claude', 'claude-opus-5-5', 'k', client=self.Client(''))  # Claude 不走 OpenAI 兼容接口
         with self.assertRaises(ValueError):
-            ChatJudge('kimi', 'kimi-unknown', 'k', client=self.Client(''))  # 没登记单价
+            ChatJudge('dashscope', 'qwen-unknown', 'k', client=self.Client(''))  # 没登记单价
+
+    class Anthropic:
+        """假 anthropic 客户端：按顺序回放回复，记下请求参数。"""
+
+        def __init__(self, replies):
+            self.replies, self.sent = list(replies), []
+            self.beta = self
+            self.messages = self
+
+        def create(self, **kwargs):
+            self.sent.append(kwargs)
+            reply = self.replies.pop(0)
+            if isinstance(reply, Exception):
+                raise reply
+            text, stop, model = reply
+            from types import SimpleNamespace as N
+            return N(model=model, stop_reason=stop, stop_details=N(category='cyber') if stop == 'refusal' else None,
+                     content=[N(type='thinking', thinking=''), N(type='text', text=text)],
+                     usage=N(input_tokens=1000, output_tokens=100, cache_creation_input_tokens=0,
+                             cache_read_input_tokens=0))
+
+    def test_claude_judge_structured_output_fallback_pricing_and_refusal(self):
+        from eval.multiturn.judge import CLAUDE_FALLBACK_PRICE, USD_CNY, ClaudeJudge
+        turn = JudgeTest.TURN
+        questions = questions_for(turn)
+        full = json.dumps({'answers': [{'id': q['id'], 'quote': '无', 'verdict': 'pass', 'reason': 'ok'}
+                                       for q in questions]})
+        partial = json.dumps({'answers': [{'id': questions[0]['id'], 'quote': '无', 'verdict': 'pass', 'reason': 'ok'}]})
+        one = (1000 * 4 * USD_CNY + 100 * 20 * USD_CNY) / Decimal(1_000_000)
+        client = self.Anthropic([(partial, 'end_turn', 'claude-opus-5-5'), (full, 'end_turn', 'claude-opus-5-5')])
+        judge = ClaudeJudge('claude-opus-5-5', 'secret-key', client=client)
+        got = judge.judge({'history': [], 'state': {}}, turn, 'a', questions)
+        self.assertEqual((got.calls, got.cost_cny, got.error), (2, 2 * one, ''))  # 漏答整轮重问，两次都记账
+        self.assertEqual({v['verdict'] for v in got.answers.values()}, {'pass'})
+        sent = client.sent[0]
+        self.assertEqual((sent['model'], sent['thinking'], sent['output_config']['effort'], sent['fallbacks']),
+                         ('claude-opus-5-5', {'type': 'adaptive'}, 'medium', 'default'))
+        self.assertEqual(sent['output_config']['format']['type'], 'json_schema')
+        self.assertNotIn('temperature', sent)
+        self.assertNotIn('secret-key', repr(judge))
+        # 拒答回退：别的型号作答，按较高单价记账，理由里注明
+        client = self.Anthropic([(full, 'end_turn', 'claude-opus-4-8')])
+        got = ClaudeJudge('claude-opus-5-5', 'k', client=client).judge({'history': [], 'state': {}}, turn, 'a', questions)
+        self.assertEqual(got.cost_cny, (1000 * CLAUDE_FALLBACK_PRICE[0] + 100 * CLAUDE_FALLBACK_PRICE[1]) / Decimal(1_000_000))
+        self.assertTrue(all('claude-opus-4-8' in v['reason'] for v in got.answers.values()))
+        # 整条回退链拒答：记评委失败，不重问
+        client = self.Anthropic([('', 'refusal', 'claude-opus-5-5')])
+        got = ClaudeJudge('claude-opus-5-5', 'k', client=client).judge({'history': [], 'state': {}}, turn, 'a', questions)
+        self.assertEqual((got.calls, {v['verdict'] for v in got.answers.values()}), (1, {'judge_error'}))
+        self.assertIn('拒答', got.error)
+        # 网络错误三次：评委失败，不记钱
+        client = self.Anthropic([RuntimeError('x')] * 3)
+        got = ClaudeJudge('claude-opus-5-5', 'k', client=client).judge({'history': [], 'state': {}}, turn, 'a', questions)
+        self.assertEqual((got.calls, got.cost_cny), (3, Decimal('0')))
+        with self.assertRaises(ValueError):
+            ClaudeJudge('claude-unknown', 'k', client=client)
 
     def test_judge_keys_come_only_from_eval_keychain_items(self):
         from argparse import Namespace
@@ -704,16 +762,16 @@ class PanelJudgeTest(unittest.TestCase):
 
         def fake_keychain(name):
             asked.append(name)
-            if name == 'g2c-moonshot-eval':
+            if name == 'g2c-anthropic-eval':
                 raise ValueError('missing')
             return 'k'
 
         with patch('eval.multiturn.keychain.keychain', fake_keychain):
-            judge = make_judge(Namespace(judge='hunyuan', judge_model='hy4'))
-            self.assertEqual(judge.vendor, 'hunyuan')
+            judge = make_judge(Namespace(judge='dashscope', judge_model='qwen-max'))
+            self.assertEqual(judge.vendor, 'dashscope')
             with self.assertRaises(SystemExit):
-                make_judge(Namespace(judge='kimi', judge_model='kimi-k2.6'))
-        self.assertEqual(asked, ['g2c-hunyuan-eval', 'g2c-moonshot-eval'])
+                make_judge(Namespace(judge='claude', judge_model='claude-opus-5-5'))
+        self.assertEqual(asked, ['g2c-dashscope-eval', 'g2c-anthropic-eval'])
 
     def test_no_judge_from_the_answering_vendor_unless_marked_as_reference(self):
         from argparse import Namespace
@@ -731,12 +789,12 @@ class PanelJudgeTest(unittest.TestCase):
             args = ns('dashscope', allow=True)
             check_vendor(args, 'local', 'qwen-answers')
             self.assertTrue(args.same_vendor_reference)
-            check_vendor(ns('kimi'), 'local', 'qwen-answers')
+            check_vendor(ns('claude'), 'local', 'qwen-answers')
             check_vendor(ns('fake'), 'local', 'qwen-answers')
-        check_vendor(ns('kimi'), 'fake', None)
+        check_vendor(ns('claude'), 'fake', None)
         with self.assertRaises(SystemExit):  # 自定义链路判断不了作答厂商
-            check_vendor(ns('kimi'), 'mymod:factory', None)
-        args = ns('kimi', allow=True)
+            check_vendor(ns('claude'), 'mymod:factory', None)
+        args = ns('claude', allow=True)
         check_vendor(args, 'mymod:factory', None)
         self.assertEqual((args.answer_vendor, args.same_vendor_reference), ('unknown', False))
 
@@ -845,22 +903,23 @@ class PanelJudgeTest(unittest.TestCase):
                 path.write_text(json.dumps(data))
 
             main(['judge', str(root / 'a1'), '--judge', 'fake', '--judge-model', 'z', '--out', str(root / 'j3')])
-            tweak('j1', judge='kimi:kimi-k2.6')
-            tweak('j3', judge='kimi:kimi-k3')
+            tweak('j1', judge='claude:claude-opus-5-5')
+            tweak('j3', judge='claude:claude-sonnet-5-5')
             with self.assertRaises(SystemExit):  # 同一厂商两个型号
                 main(['panel', str(root / 'j1'), str(root / 'j3'), '--out', str(root / 'p2')])
-            tweak('j3', judge='hunyuan:hy4', same_vendor_reference=True)
+            tweak('j3', judge='dashscope:qwen-max', same_vendor_reference=True)
             with self.assertRaises(SystemExit):  # 同厂商对照不进合议
                 main(['panel', str(root / 'j1'), str(root / 'j3'), '--out', str(root / 'p3')])
-            # 豆包实际调用的接入点记进 meta
+            # 实际调用的型号记进 meta
             with patch('eval.multiturn.keychain.keychain', lambda name: 'k'), \
-                    patch.dict(os.environ, {'G2C_EVAL_ARK_ENDPOINT': 'ep-123'}), \
-                    patch('eval.multiturn.judge.ChatJudge.judge', lambda self, c, t, a, q: __import__(
+                    patch('eval.multiturn.judge.anthropic_client', lambda key: object()), \
+                    patch('eval.multiturn.judge.ClaudeJudge.judge', lambda self, c, t, a, q: __import__(
                         'eval.multiturn.judge', fromlist=['Verdicts']).Verdicts(
                             {x['id']: {'verdict': 'pass', 'reason': ''} for x in q})):
-                main(['judge', str(root / 'a1'), '--judge', 'doubao', '--live-approval', 'test', '--max-cny', '1',
+                main(['judge', str(root / 'a1'), '--judge', 'claude', '--live-approval', 'test', '--max-cny', '1',
                       '--out', str(root / 'jd')])
-            self.assertEqual(json.loads((root / 'jd/summary.json').read_text())['meta']['judge_wire_model'], 'ep-123')
+            meta = json.loads((root / 'jd/summary.json').read_text())['meta']
+            self.assertEqual((meta['judge'], meta['judge_wire_model']), ('claude:claude-opus-5-5', 'claude-opus-5-5'))
 
     def test_route_and_month_lines_drop_the_empty_lookup_sentence(self):
         from eval.multiturn.evidence import extract

@@ -106,7 +106,7 @@ uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge d
     --live-approval '<谁、何时、上限>' --max-cny 5 --out <新目录>
 
 # 多家评委合议、同轮配对（只读结果文件，不花钱）
-uv run --locked python -B -m eval.multiturn panel <评判甲> <评判乙> <评判丙> --out <目录>
+uv run --locked python -B -m eval.multiturn panel <千问的评判> <Claude 的评判> --out <目录>
 uv run --locked python -B -m eval.multiturn pair <判过的结果 A> <判过的结果 B> --label-a 关 --label-b 开 --out <目录>
 ```
 
@@ -143,10 +143,12 @@ uv run --locked python -B -m eval.multiturn pair <判过的结果 A> <判过的�
 - 旧链路没有“只今天”这一选项，按“不点”处理，并在结果里标出。
 
 **评委：**
-- 厂商（#2648）：`dashscope`（通义 qwen-max）、`doubao`（豆包 doubao-seed-2-1-pro）、`hunyuan`（混元 hy4）、`kimi`（kimi-k2.6），都是境内服务，走 OpenAI 兼容接口，单价是公开刊例（与 `lab/lib/pricing.ts` 同源；qwen-max 那里没登记，按 qwen4-max 的 10/30 元每百万 token 保守计）。每次调用 `max_tokens` 4096 封顶；没有关思考，推理 token 按输出计费。各家是否支持 `json_object`、思考型号能否用 `temperature 0`，第一次真跑前每家先做一次小调用确认。豆包实际调用的接入点记在 `meta.judge_wire_model`。
-- 密钥只读本机钥匙串里的评测专用条目：`g2c-dashscope-eval`、`g2c-ark-eval`、`g2c-hunyuan-eval`、`g2c-moonshot-eval`，没有就拒跑，不回落到环境变量或现网密钥。豆包另要推理接入点 id，放环境变量 `G2C_EVAL_ARK_ENDPOINT`（不是密钥）。
+- 厂商（#2648，JT 12-09 定：评委只用千问和 Claude）：
+  - `dashscope`：通义 qwen-max，走 OpenAI 兼容接口。qwen-max 在 `lab/lib/pricing.ts` 里没登记，按 qwen4-max 的 10/30 元每百万 token 保守计；每次调用 `max_tokens` 4096 封顶。
+  - `claude`：Claude Opus 5.5（`claude-opus-5-5`），用官方 `anthropic` SDK（dev 依赖组，不进生产镜像）。按 4/20 美元每百万 token、汇率 7.2 计（与 `lab/lib/pricing.ts` 相同）。自适应思考常开，effort 默认 `medium`，思考 token 按输出计费；用结构化输出保证回的是判定 JSON；不传 temperature。打开服务端拒答回退（`fallbacks: default`）：拒答时同一次调用里换型号作答，那部分按 5/25 美元保守计，理由里注明实际作答型号；整条回退链都拒答记评委失败，不重问。Claude 是境外服务，评测对话都是合成号。
+- 密钥只读本机钥匙串里的评测专用条目：`g2c-dashscope-eval`、`g2c-anthropic-eval`，没有就拒跑，不回落到环境变量或现网密钥。实际调用的型号记在 `meta.judge_wire_model`。
 - **不评同厂商**：评委厂商和开关组里作答模型的厂商（`CJ_MODEL_PROVIDER=deepseek` 是 DeepSeek，否则是通义；结构化调用总走通义，不算作答）相同就拒跑；只作对照时加 `--allow-same-vendor`，真同厂商时 `meta.same_vendor_reference` 才记为真，报告里标出。自定义链路（`module:factory`）判断不了作答厂商，真评委要加 `--allow-same-vendor` 表示核对过，`meta.answer_vendor` 记 `unknown`。
-- **合议**（`panel`）：同一份回答由几家评委各判一遍（`judge` 子命令各出一份），逐条判据取多数；票数相同记“分歧”，不算通过也不算不通过。另报每两家评委在每类判据上的一致率（只算 pass/fail 票；没有正文的轮各家都没调评委，不计入）。几份评判必须来自同一份作答结果、回答逐行相同；同一厂商只能出一票，同厂商对照的评判不进合议；某家少判的轮（如到上限停下）不合议，`panel.json` 的 `missing_turns` 按评委报条数。
+- **合议**（`panel`）：同一份回答由几家评委各判一遍（`judge` 子命令各出一份），逐条判据取多数；票数相同记“分歧”，不算通过也不算不通过。现在只有千问和 Claude 两家：两家一致就是结论，不一致都记“分歧”，交人工标注或单列。另报每两家评委在每类判据上的一致率（只算 pass/fail 票；没有正文的轮各家都没调评委，不计入）。几份评判必须来自同一份作答结果、回答逐行相同；同一厂商只能出一票，同厂商对照的评判不进合议；某家少判的轮（如到上限停下）不合议，`panel.json` 的 `missing_turns` 按评委报条数。
 - **同轮配对**（`pair`）：两份用同一评委判过的结果（同一套题，开关关 / 开或提示词现役 / 候选），按（对话，第几次，会话，轮）配对，报通过率差、只一边通过的轮数、按判据的不通过数，区间按对话整段重抽样 2000 次（种子 2648，可复算）。评委不同的两份先用 `judge` 换成同一评委再配对。
 - 一轮只调用一次，逐条给出 pass 或 fail 和理由。
 - 评委看得到：本会话之前各轮、本轮资料、本轮模型手里的资料（`evidence`，工具返回和事实卡等，#2648）、系统状态（记忆条目、确认卡和操作记录）、本轮的问题和回答。判“编造、无据推断、没用上资料”时以模型手里的资料为准。

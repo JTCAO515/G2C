@@ -8,9 +8,11 @@
 后端：
 - ``none``：不跑评委，评委判据记为“未判”，只出代码判据的结果；
 - ``fake``：测试用，按固定规则回答；
-- ``dashscope``：通义千问；``doubao``、``hunyuan``、``kimi``：豆包、混元、Kimi（#2648，都是境内服务）。
-  都走 OpenAI 兼容接口，费用按回执 token 和公开刊例估算，密钥只读钥匙串里的评测专用条目。
-  不评同厂商：评委厂商和作答模型的厂商相同就拒跑，除非明说只作对照（``--allow-same-vendor``，结果里记下）。
+- ``dashscope``：通义千问，走 OpenAI 兼容接口；
+- ``claude``：Anthropic Claude（#2648，JT 12-09 定：评委只用千问和 Claude），用官方 ``anthropic`` SDK。
+  评测对话都是合成号，Claude 是境外服务，只在评测进程里调用。
+费用按回执 token 和公开刊例估算，密钥只读钥匙串里的评测专用条目。
+不评同厂商：评委厂商和作答模型的厂商相同就拒跑，除非明说只作对照（``--allow-same-vendor``，结果里记下）。
 """
 import json
 import time
@@ -87,22 +89,20 @@ class FakeJudge:
                          for q in questions})
 
 
-# 评委厂商（#2648）：都走 OpenAI 兼容的 chat/completions；单价是公开刊例，元 / 百万 token（输入, 输出），
-# 按高峰价、不算缓存折扣（来源与核对日期同 lab/lib/pricing.ts）。密钥只读本机钥匙串里的评测专用条目，
-# 没有就拒跑，不回落到环境变量或现网密钥。豆包按账号建的推理接入点调用，接入点 id 从环境变量读（不是密钥）。
+# 评委厂商（#2648）。单价：元 / 百万 token（输入, 输出），公开刊例，不算缓存折扣（来源与核对日期同 lab/lib/pricing.ts）。
+# 密钥只读本机钥匙串里的评测专用条目，没有就拒跑，不回落到环境变量或现网密钥。
+USD_CNY = Decimal('7.2')  # 与 lab/lib/pricing.ts 相同
 VENDORS = {
-    'dashscope': dict(url='https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+    'dashscope': dict(kind='openai', url='https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
                       keychain='g2c-dashscope-eval', default='qwen-max',
                       # qwen-max 未在 lab/lib/pricing.ts 登记：按 qwen4-max 刊例（10 / 30）保守计，宁可高估、上限不被低估
-                      prices={'qwen-max': (Decimal('10'), Decimal('30')), 'qwen-plus': (Decimal('0.8'), Decimal('2'))}),
-    'doubao': dict(url='https://ark.cn-beijing.volces.com/api/v3/chat/completions', keychain='g2c-ark-eval',
-                   default='doubao-seed-2-1-pro', endpoint_env='G2C_EVAL_ARK_ENDPOINT',
-                   prices={'doubao-seed-2-1-pro': (Decimal('6'), Decimal('30'))}),
-    'hunyuan': dict(url='https://tokenhub.tencentmaas.com/v1/chat/completions', keychain='g2c-hunyuan-eval',
-                    default='hy4', prices={'hy4': (Decimal('6'), Decimal('18'))}),
-    'kimi': dict(url='https://api.moonshot.cn/v1/chat/completions', keychain='g2c-moonshot-eval',
-                 default='kimi-k2.6', prices={'kimi-k2.6': (Decimal('6.5'), Decimal('27'))}),
+                      prices={'qwen-max': (Decimal('10'), Decimal('30')), 'qwen4-max': (Decimal('10'), Decimal('30'))}),
+    'claude': dict(kind='anthropic', keychain='g2c-anthropic-eval', default='claude-opus-5-5',
+                   # Opus 5.5：4 / 20 美元；思考 token 按输出计费
+                   prices={'claude-opus-5-5': (4 * USD_CNY, 20 * USD_CNY)}),
 }
+# 拒答时服务端改由别的型号作答（fallbacks: default），那部分按 Opus 系列较高的 5 / 25 美元保守计
+CLAUDE_FALLBACK_PRICE = (5 * USD_CNY, 25 * USD_CNY)
 DASHSCOPE_PRICES = VENDORS['dashscope']['prices']
 MAX_TOKENS = 4096
 # 作答一侧用到的厂商：链路里结构化调用走通义，作答按 CJ_MODEL_PROVIDER 走 DeepSeek 或通义
@@ -125,18 +125,16 @@ def _strip_fence(raw):
 class ChatJudge:
     """OpenAI 兼容接口的评委。一轮一个调用；漏答整轮重问，最多三次；花的钱（含失败重试）全部记账。"""
 
-    def __init__(self, vendor, model, key, *, client=None, timeout=120, backoff=2, endpoint=None):
+    def __init__(self, vendor, model, key, *, client=None, timeout=120, backoff=2):
         import httpx
-        if vendor not in VENDORS:
-            raise ValueError(f'评委厂商 {vendor} 没有登记')
+        if VENDORS.get(vendor, {}).get('kind') != 'openai':
+            raise ValueError(f'评委厂商 {vendor} 没有登记为 OpenAI 兼容接口')
         spec = VENDORS[vendor]
         if model not in spec['prices']:
             raise ValueError(f'评委模型 {vendor}:{model} 没有登记单价')
-        if spec.get('endpoint_env') and not endpoint:
-            raise ValueError(f"{vendor} 要推理接入点 id（环境变量 {spec['endpoint_env']}）")
         self.vendor, self.model, self._key = vendor, model, key
         self.name, self.url, self.backoff = vendor, spec['url'], backoff
-        self.wire_model = endpoint or model
+        self.wire_model = model
         self.client = client or httpx.Client(timeout=timeout)
 
     def __repr__(self):  # 不打印密钥
@@ -189,6 +187,95 @@ class DashScopeJudge(ChatJudge):
 
     def __repr__(self):
         return f'DashScopeJudge({self.model})'
+
+
+ANSWER_SCHEMA = {
+    'type': 'object',
+    'properties': {'answers': {'type': 'array', 'items': {
+        'type': 'object',
+        'properties': {'id': {'type': 'string'}, 'quote': {'type': 'string'},
+                       'verdict': {'type': 'string', 'enum': ['pass', 'fail']}, 'reason': {'type': 'string'}},
+        'required': ['id', 'quote', 'verdict', 'reason'], 'additionalProperties': False}}},
+    'required': ['answers'], 'additionalProperties': False,
+}
+
+
+def anthropic_client(key):
+    """只用钥匙串里的评测密钥建客户端，不读环境变量里的凭据。"""
+    import anthropic
+    return anthropic.Anthropic(api_key=key)
+
+
+class ClaudeJudge:
+    """Claude 评委（官方 anthropic SDK）。一轮一个调用；结构化输出保证回的是上面的 JSON；漏答整轮重问，最多三次。
+
+    - 自适应思考常开（Opus 5.5 关不掉），用 effort 控深浅，默认 medium；不传 temperature（新型号会 400）。
+    - 打开服务端拒答回退（fallbacks: default）：拒答时同一次调用里改由别的型号作答，按较高单价保守记账，
+      实际作答型号记进 reason 便于核对；整条回退链都拒答就记评委失败，不重问。
+    - 每次调用（含失败重试）的 token 都记账；SDK 自身的网络重试由 SDK 处理。"""
+    name = 'claude'
+
+    def __init__(self, model, key, *, client=None, effort='medium', max_tokens=16000):
+        if model not in VENDORS['claude']['prices']:
+            raise ValueError(f'评委模型 claude:{model} 没有登记单价')
+        self.vendor, self.model, self.wire_model = 'claude', model, model
+        self.effort, self.max_tokens = effort, max_tokens
+        self.client = client if client is not None else anthropic_client(key)
+
+    def __repr__(self):  # 不打印密钥
+        return f'ClaudeJudge({self.model})'
+
+    def judge(self, context, turn, answer, questions):
+        prompt = render(context, turn, answer, questions)
+        cost, calls, last, best = Decimal('0'), 0, '', None
+        tokens = {'prompt_tokens': 0, 'completion_tokens': 0}
+        for attempt in range(3):
+            calls += 1
+            try:
+                response = self.client.beta.messages.create(
+                    model=self.model, max_tokens=self.max_tokens, system=SYSTEM,
+                    messages=[{'role': 'user', 'content': prompt}],
+                    thinking={'type': 'adaptive'}, output_config={'effort': self.effort, 'format': {
+                        'type': 'json_schema', 'schema': ANSWER_SCHEMA}},
+                    betas=['server-side-fallback-2026-07-01'], fallbacks='default')
+            except Exception as error:  # noqa: BLE001 - SDK 已按自己的策略重试过；这里记下，三次都失败记评委失败
+                last = f'{type(error).__name__}: {error}'[:300]
+                continue
+            usage = response.usage
+            prompt_tokens = int(getattr(usage, 'input_tokens', 0) or 0) + int(
+                getattr(usage, 'cache_creation_input_tokens', 0) or 0) + int(getattr(usage, 'cache_read_input_tokens', 0) or 0)
+            completion = int(getattr(usage, 'output_tokens', 0) or 0)
+            tokens['prompt_tokens'] += prompt_tokens
+            tokens['completion_tokens'] += completion
+            price_in, price_out = (VENDORS['claude']['prices'][self.model] if response.model == self.model
+                                   else CLAUDE_FALLBACK_PRICE)
+            cost += (Decimal(prompt_tokens) * price_in + Decimal(completion) * price_out) / Decimal(1_000_000)
+            served = '' if response.model == self.model else f'（由 {response.model} 回退作答）'
+            if response.stop_reason == 'refusal':
+                category = getattr(getattr(response, 'stop_details', None), 'category', None)
+                last = f'Claude 拒答（{category}）{served}'
+                break  # 回退链都拒答：重问也一样，不再花钱
+            if response.stop_reason == 'max_tokens':
+                last = f'评委输出到 max_tokens 被截断{served}'
+                continue
+            raw = next((b.text for b in response.content if b.type == 'text'), '')
+            try:
+                answers = parse(raw, questions)
+            except Exception as error:  # noqa: BLE001
+                last = f'{type(error).__name__}: {error}'[:300]
+                continue
+            if served:
+                for item in answers.values():
+                    item['reason'] = (item['reason'] + served)[:500]
+            if any(a['verdict'] == 'judge_error' for a in answers.values()) and attempt < 2:
+                best, last = (answers, raw), f'评委漏答：{raw[:200]}'
+                continue
+            error = '' if all(a['verdict'] != 'judge_error' for a in answers.values()) else f'评委漏答：{raw[:200]}'
+            return Verdicts(answers, cost, raw, tokens=tokens, calls=calls, error=error)
+        if best is not None:
+            return Verdicts(best[0], cost, best[1], error=last, tokens=tokens, calls=calls)
+        return Verdicts({q['id']: {'verdict': 'judge_error', 'reason': last} for q in questions}, cost,
+                        error=last, tokens=tokens, calls=calls)
 
 
 def parse(raw, questions):
