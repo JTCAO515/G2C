@@ -129,15 +129,98 @@ struct LioLocationConsentTests {
         // A new session for the same account reads the same choice.
         let again = LioLocationConsent(store: store(root, session), isCurrent: { session.current })
         #expect(again.allowed)
-        #expect(try store(root, session).load() == when)
+        guard case .allowed(let restoredDate) = try store(root, session).record() else { Issue.record("missing recorded consent"); return }
+        #expect(restoredDate == when)
         // Another account's folder has no choice.
         let other = try temporaryRoot()
         defer { try? FileManager.default.removeItem(at: other) }
         #expect(!LioLocationConsent(store: store(other, session), isCurrent: { true }).allowed)
         // Turning it off removes the file.
         again.withdraw()
-        #expect(try store(root, session).load() == nil)
+        guard case .off = try store(root, session).record() else { Issue.record("expected off"); return }
         #expect(!LioLocationConsent(store: store(root, session), isCurrent: { session.current }).allowed)
+    }
+
+    @Test func failedFileRemovalDeniesReadsAfterReopenAndCanBeRetried() throws {
+        let files = FileManager.default, root = try temporaryRoot()
+        let environment = UUID(), account = UUID(), otherAccount = UUID()
+        let env = root.appendingPathComponent(environment.uuidString)
+        let accountRoot = env.appendingPathComponent(account.uuidString)
+        let directory = LioLocationConsentStore.storageDirectory(inMessageDirectory: accountRoot)
+        let other = LioLocationConsentStore.storageDirectory(inMessageDirectory: env.appendingPathComponent(otherAccount.uuidString))
+        let suite = "g2c.location-withdrawal.\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer {
+            try? files.setAttributes([.posixPermissions: 0o700], ofItemAtPath: accountRoot.path)
+            try? files.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
+            try? files.removeItem(at: root)
+            defaults.removePersistentDomain(forName: suite)
+        }
+        func open(_ dir: URL, _ prefs: UserDefaults) -> LioLocationConsent {
+            LioLocationConsent(store: .init(directory: dir, defaults: prefs, isCurrent: { true }), isCurrent: { true })
+        }
+        let first = open(directory, defaults)
+        #expect(first.allow())
+        #expect(open(other, defaults).allow())
+        let token = try first.requireAllowed()
+        // Both account directories reject writes. The old grant remains readable and byte-for-byte intact.
+        let file = directory.appendingPathComponent(LioLocationConsentStore.fileName)
+        let original = try Data(contentsOf: file)
+        try files.setAttributes([.posixPermissions: 0o500], ofItemAtPath: directory.path)
+        try files.setAttributes([.posixPermissions: 0o500], ofItemAtPath: accountRoot.path)
+        first.withdraw()
+        #expect(first.withdrawalIssue == .pendingRemoval)
+        #expect(throws: LioLocationConsentFailure.withdrawn) { try first.admit(1, token: token) }
+        #expect(try Data(contentsOf: file) == original)
+        let newPreferences = try #require(UserDefaults(suiteName: suite))
+        let reopened = open(directory, newPreferences)
+        #expect(reopened.withdrawalIssue == .pendingRemoval)
+        #expect(throws: LioLocationConsentFailure.consentNeeded) { try reopened.requireAllowed() }
+        #expect(!reopened.allow())
+        #expect(open(other, newPreferences).allowed)
+        // Clearing another account's preferences at account deletion never re-enables this grant.
+        try LioLocationConsentStore.eraseWithdrawal(environment: environment, account: otherAccount, defaults: newPreferences)
+        #expect(!open(directory, newPreferences).allowed)
+        try files.setAttributes([.posixPermissions: 0o700], ofItemAtPath: accountRoot.path)
+        try files.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
+        reopened.withdraw()
+        #expect(reopened.withdrawalIssue == nil)
+        #expect(!files.fileExists(atPath: file.path))
+        let final = open(directory, defaults)
+        #expect(!final.allowed && final.withdrawalIssue == nil)
+        #expect(final.allow(), "only a fresh explicit grant enables location")
+    }
+
+    @Test func unavailablePreferencesAndFileDoNotReportDurableWithdrawal() throws {
+        final class Preferences: UserDefaults {
+            var available = true
+            override func synchronize() -> Bool { available && super.synchronize() }
+            override func set(_ value: Bool, forKey key: String) {
+                if available { super.set(value, forKey: key) }
+            }
+        }
+        let files = FileManager.default, root = try temporaryRoot()
+        let directory = LioLocationConsentStore.storageDirectory(inMessageDirectory: root)
+        let suite = "g2c.location-unavailable.\(UUID())"
+        let defaults = try #require(Preferences(suiteName: suite))
+        defer {
+            try? files.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
+            try? files.removeItem(at: root)
+            defaults.removePersistentDomain(forName: suite)
+        }
+        let store = LioLocationConsentStore(directory: directory, defaults: defaults, isCurrent: { true })
+        let first = LioLocationConsent(store: store, isCurrent: { true })
+        #expect(first.allow())
+        try files.setAttributes([.posixPermissions: 0o500], ofItemAtPath: directory.path)
+        defaults.available = false
+        first.withdraw()
+        #expect(first.withdrawalIssue == .notSaved && !first.allowed)
+        let reopened = LioLocationConsent(store: store, isCurrent: { true })
+        #expect(reopened.withdrawalIssue == .notSaved && !reopened.allowed)
+        defaults.available = true
+        reopened.withdraw()
+        #expect(reopened.withdrawalIssue == .pendingRemoval && !reopened.allowed)
+        #expect(!LioLocationConsent(store: store, isCurrent: { true }).allowed)
     }
 
     @Test func aDamagedOrNewerFileReadsAsNotAllowed() throws {
@@ -178,7 +261,7 @@ struct LioLocationConsentTests {
         defer { try? FileManager.default.removeItem(at: root) }
         let session = Session()
         session.current = false
-        #expect(throws: CancellationError.self) { try store(root, session).load() }
+        #expect(throws: CancellationError.self) { try store(root, session).record() }
         #expect(throws: CancellationError.self) { try store(root, session).allow(at: .now) }
         #expect(throws: CancellationError.self) { try store(root, session).clear() }
         #expect(!FileManager.default.fileExists(atPath: LioLocationConsentStore.storageDirectory(inMessageDirectory: root).path))

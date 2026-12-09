@@ -19,23 +19,49 @@ enum LioLocationConsentFeature {
     }
 }
 
-/// The traveller's choice for one account, on this device only: one file in the account's message folder, removed
+/// The traveller's choice for one account, on this device only: the grant and any pending withdrawal are removed
 /// with the account's other files on account deletion. Nothing is uploaded.
 @MainActor public struct LioLocationConsentStore {
     nonisolated public static let directoryName = "location-consent"
     nonisolated public static let fileName = "location-consent.json"
+    // Only a denial is kept independently of the account's files. The supported storage layout is
+    // <environment>/<account>/location-consent; no location or grant is copied into preferences.
+    private static func withdrawalKey(environment: String, account: String) -> String {
+        "lio.location.withdrawal.\(environment).\(account)"
+    }
+    private let withdrawalKey: String
+    private let defaults: UserDefaults
+    enum Record {
+        case off, allowed(Date), pendingRemoval
+    }
 
     nonisolated public static func storageDirectory(inMessageDirectory directory: URL) -> URL {
         directory.appendingPathComponent(directoryName, isDirectory: true)
     }
 
-    let directory: URL
-    private let isCurrent: @MainActor () -> Bool
+    private let directory: URL
+    fileprivate var isCurrent: @MainActor () -> Bool
     private var file: URL { directory.appendingPathComponent(Self.fileName) }
 
-    public init(directory: URL, isCurrent: @escaping @MainActor () -> Bool) {
+    public init(directory: URL, defaults: UserDefaults = .standard, isCurrent: @escaping @MainActor () -> Bool) {
         self.directory = directory
+        self.defaults = defaults
         self.isCurrent = isCurrent
+        let account = directory.deletingLastPathComponent()
+        withdrawalKey = Self.withdrawalKey(environment: account.deletingLastPathComponent().lastPathComponent,
+                                           account: account.lastPathComponent)
+    }
+
+    /// Called after cleanup has proved the original grant file absent, including a resumed deletion.
+    public static func eraseWithdrawal(environment: UUID, account: UUID, defaults: UserDefaults = .standard) throws {
+        try forgetWithdrawal(Self.withdrawalKey(environment: environment.uuidString, account: account.uuidString), in: defaults)
+    }
+
+    private static func forgetWithdrawal(_ key: String, in defaults: UserDefaults) throws {
+        defaults.removeObject(forKey: key)
+        guard defaults.synchronize(), defaults.object(forKey: key) == nil else {
+            throw LioLocationConsentFailure.storageUnavailable
+        }
     }
 
     private struct Archive: Codable {
@@ -43,17 +69,19 @@ enum LioLocationConsentFeature {
         let allowedAt: Date
     }
 
-    /// When the traveller allowed location, or nil. A damaged or newer file reads as not allowed.
-    func load() throws -> Date? {
+    /// A pending withdrawal takes precedence over a grant. Damaged and newer records deny access.
+    func record() throws -> Record {
         guard isCurrent() else { throw CancellationError() }
+        guard defaults.synchronize() else { throw LioLocationConsentFailure.storageUnavailable }
+        if defaults.object(forKey: withdrawalKey) != nil { return .pendingRemoval }
         let data: Data
         do {
             data = try Data(contentsOf: file)
         } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
-            return nil
+            return .off
         }
-        guard let archive = try? JSONDecoder().decode(Archive.self, from: data), archive.version == 1 else { return nil }
-        return archive.allowedAt
+        guard let archive = try? JSONDecoder().decode(Archive.self, from: data), archive.version == 1 else { return .off }
+        return .allowed(archive.allowedAt)
     }
 
     func allow(at date: Date) throws {
@@ -74,20 +102,29 @@ enum LioLocationConsentFeature {
 
     func clear() throws {
         guard isCurrent() else { throw CancellationError() }
+        // Persist denial before unlinking. A read-only account directory cannot make a still-readable
+        // old grant valid again. If preferences fail, a successful unlink still revokes the grant.
+        defaults.set(true, forKey: withdrawalKey)
+        let denialSaved = defaults.synchronize()
         do {
             try FileManager.default.removeItem(at: file)
         } catch let error as CocoaError where error.code == .fileNoSuchFile {
-            return
+            // Already removed; a pending marker can now be retired.
+        } catch {
+            if !denialSaved { throw LioLocationConsentFailure.withdrawalNotSaved }
+            throw error
         }
+        try Self.forgetWithdrawal(withdrawalKey, in: defaults)
     }
 }
 
-/// Why a location read did not happen (#1748).
+/// Location permission or its persistence prevented the operation (#1748).
 enum LioLocationConsentFailure: Error, Equatable {
     /// The traveller has not allowed location in the app yet (or turned it off); ask before reading.
     case consentNeeded
     /// The choice changed, or the account did, while a read was under way; its result is dropped.
     case withdrawn
+    case storageUnavailable, withdrawalNotSaved
 }
 
 /// The current account's choice (#1748). Reads check it before asking the system and again when a result arrives,
@@ -97,6 +134,8 @@ final class LioLocationConsent {
     @ObservationIgnored private var store: LioLocationConsentStore?
     @ObservationIgnored private var isCurrent: @MainActor () -> Bool
     private var allowedAt: Date?
+    enum WithdrawalIssue { case pendingRemoval, notSaved }
+    private(set) var withdrawalIssue: WithdrawalIssue?
     /// Bumped by every change, so a read can tell that the choice changed while it waited.
     private(set) var revision = 0
 
@@ -104,7 +143,18 @@ final class LioLocationConsent {
     init(store: LioLocationConsentStore?, isCurrent: @escaping @MainActor () -> Bool) {
         self.store = store
         self.isCurrent = isCurrent
-        allowedAt = (try? store?.load()) ?? nil
+        do {
+            switch try store?.record() {
+            case .allowed(let date): allowedAt = date
+            case .pendingRemoval: withdrawalIssue = .pendingRemoval
+            case .off, nil: break
+            }
+        } catch is CancellationError {
+            // A retired session cannot read this account.
+        } catch {
+            // Unreadable consent never grants access. Let the owner clear it through Settings.
+            withdrawalIssue = .notSaved
+        }
     }
 
     /// Points the choice at the session the home screen has now. Coming back from the background builds a new session
@@ -113,7 +163,7 @@ final class LioLocationConsent {
     /// screen; changes nothing the screen observes.
     func rebind(isCurrent newCheck: @escaping @MainActor () -> Bool) {
         isCurrent = newCheck
-        if let directory = store?.directory { store = LioLocationConsentStore(directory: directory, isCurrent: newCheck) }
+        store?.isCurrent = newCheck
     }
 
     var allowed: Bool { allowedAt != nil && isCurrent() }
@@ -121,7 +171,7 @@ final class LioLocationConsent {
     /// Records the choice; false (and nothing changes) when the account is no longer current or the file can't be written.
     @discardableResult
     func allow(at date: Date = .now) -> Bool {
-        guard isCurrent() else { return false }
+        guard isCurrent(), withdrawalIssue == nil else { return false }
         do { try store?.allow(at: date) } catch { return false }
         allowedAt = date
         revision += 1
@@ -132,7 +182,15 @@ final class LioLocationConsent {
     func withdraw() {
         allowedAt = nil
         revision += 1
-        try? store?.clear()
+        guard isCurrent() else { return }
+        do {
+            try store?.clear()
+            withdrawalIssue = nil
+        } catch LioLocationConsentFailure.withdrawalNotSaved {
+            withdrawalIssue = .notSaved
+        } catch {
+            withdrawalIssue = .pendingRemoval
+        }
     }
 
     /// Call before reading: throws unless the traveller allowed location for the current account. Returns a token

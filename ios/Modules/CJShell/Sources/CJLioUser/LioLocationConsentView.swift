@@ -159,7 +159,8 @@ struct LioLocationSettingsView: View {
         List {
             Section {
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-                    Text(consent.allowed ? language.text("Location is on", "位置已开启")
+                    Text(consent.withdrawalIssue == .notSaved ? language.text("Location stopped for this session", "本次使用已停止定位")
+                                         : consent.allowed ? language.text("Location is on", "位置已开启")
                                          : language.text("Location is off", "位置已关闭"))
                         .font(.headline)
                     Text(consent.allowed
@@ -172,7 +173,15 @@ struct LioLocationSettingsView: View {
                 .padding(.vertical, 4)
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("lio.location-settings.status")
-                if consent.allowed {
+                if let issue = consent.withdrawalIssue {
+                    Text(issue == .notSaved
+                         ? language.text("Your choice could not be saved. Turn off location in iOS Settings before closing the app, or retry here.",
+                                         "未能保存关闭设置。请在退出前重试，或前往系统设置关闭定位。")
+                         : language.text("Location is off. Retry to finish removing the saved permission.",
+                                         "位置已关闭。请重试以清除之前保存的授权。"))
+                    Button(language.text("Retry turning off location", "重试关闭位置")) { consent.withdraw() }
+                        .accessibilityIdentifier("lio.location-settings.retry")
+                } else if consent.allowed {
                     Button(role: .destructive) { consent.withdraw() } label: {
                         Text(language.text("Turn off location", "关闭位置")).frame(minHeight: 44)
                     }
