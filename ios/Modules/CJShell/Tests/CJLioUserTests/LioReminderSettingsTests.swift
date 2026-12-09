@@ -179,18 +179,15 @@ struct LioReminderSettingsTests {
 }
 
 extension LioReminderSettingsTests {
-    @Test func theOldStaySwitchNotifiesForAVisaFreeStayOnly() {
+    @Test func aTransitStayNeverNotifies() {
+        // A-1 §2, stop point 6 (reminders 539): transit is shown in the app only, migrated or chosen here.
         var settings = LioReminderSettings(LioReminderOptions(leave: false, stay: true))
         #expect(settings.notifiesStay(transit: false))
-        #expect(!settings.notifiesStay(transit: true), "a transit stay stays in the app")
-        // Kept across a save and a load.
-        let store = defaults()
-        let scope = LioAttractionReminderScope(account: "transit")
-        LioReminderSettingsStore(defaults: store, scope: scope).save(settings)
-        #expect(!LioReminderSettingsStore(defaults: store, scope: scope).load().notifiesStay(transit: true))
-        // Once the traveler chooses the third level here, transit notifies too.
+        #expect(!settings.notifiesStay(transit: true))
         settings.set(.visaStay, .inAppAndNotify)
-        #expect(settings.notifiesStay(transit: true))
+        #expect(!settings.notifiesStay(transit: true))
+        settings.set(.visaStay, .inApp)
+        #expect(!settings.notifiesStay(transit: false))
     }
 
     @Test func everyKindAndLevelHasWordsInBothLanguages() {

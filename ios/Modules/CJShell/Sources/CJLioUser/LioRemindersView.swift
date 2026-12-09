@@ -146,10 +146,10 @@ struct LioRemindersView: View {
                 .font(.subheadline)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("lio.reminders.stay.status")
-            if let stay, stay.isTransit, settings.notifies(.visaStay), !settings.notifiesStay(transit: true) {
-                // Carried over from the old switch, which never notified for a transit stay (A-1 §2).
-                Text(language.text("For a transit stay this shows in the app only. Tap “App and notification” again to get notifications too.",
-                                   "过境停留目前只在 App 里显示。要收到通知，请再点一次「App 里加通知」。"))
+            if let stay, stay.isTransit, settings.notifies(.visaStay) {
+                // A-1 §2: a transit stay is shown in the app only, whatever the level.
+                Text(language.text("A transit stay is shown in the app only; no notification is set for it.",
+                                   "过境停留只在 App 里显示，不设通知。"))
                     .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("lio.reminders.stay.transit")

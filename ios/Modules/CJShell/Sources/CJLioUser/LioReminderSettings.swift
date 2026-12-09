@@ -64,9 +64,6 @@ public enum LioReminderLevel: Int, CaseIterable, Sendable, Comparable {
 struct LioReminderSettings: Equatable, Sendable {
     private var chosen: [LioReminderKind: LioReminderLevel] = [:]
     var leadMinutes = LioReminderPlanner.defaultLeadMinutes
-    /// The visa-free stay level came from the old switch (#1790) and the traveler has not chosen one since: it sets
-    /// notifications for a visa-free stay only; a transit stay stays in the app (A-1 §2).
-    fileprivate(set) var stayFromOldSwitch = false
 
     init(levels: [LioReminderKind: LioReminderLevel] = [:], leadMinutes: Int = LioReminderPlanner.defaultLeadMinutes) {
         for (kind, level) in levels { chosen[kind] = level }
@@ -74,14 +71,12 @@ struct LioReminderSettings: Equatable, Sendable {
     }
 
     /// The old two switches (#1790) as levels: a switch that was on sets its kind's notifications; a switch that was
-    /// off leaves the kind at its default. The old stay switch counts for a visa-free stay only: a transit stay is
-    /// shown in the app (`notifies(.visaStay, transit: true)` is false until the traveler chooses a level).
+    /// off leaves the kind at its default. A transit stay never notifies (`notifiesStay(transit:)`).
     init(_ options: LioReminderOptions) {
         var levels: [LioReminderKind: LioReminderLevel] = [:]
         if options.leave { levels[.leave] = .inAppAndNotify }
         if options.stay { levels[.visaStay] = .inAppAndNotify }
         self.init(levels: levels, leadMinutes: options.leadMinutes)
-        stayFromOldSwitch = options.stay
     }
 
     func level(_ kind: LioReminderKind) -> LioReminderLevel {
@@ -91,14 +86,14 @@ struct LioReminderSettings: Equatable, Sendable {
 
     mutating func set(_ kind: LioReminderKind, _ level: LioReminderLevel) {
         chosen[kind] = kind.canNotify ? level : min(level, .inApp)
-        if kind == .visaStay { stayFromOldSwitch = false }
     }
 
     /// Whether this kind sets notifications by itself.
     func notifies(_ kind: LioReminderKind) -> Bool { level(kind) == .inAppAndNotify }
 
-    /// The visa-free stay countdown: a transit stay notifies only when the traveler chose the third level here.
-    func notifiesStay(transit: Bool) -> Bool { notifies(.visaStay) && !(transit && stayFromOldSwitch) }
+    /// The visa-free stay countdown. A transit stay is shown in the app only, at any level: the rules do not yet
+    /// carry the transit stay areas, too little to remind on (A-1 §2; stop point 6, approved in reminders 539).
+    func notifiesStay(transit: Bool) -> Bool { notifies(.visaStay) && !transit }
 
     /// The kinds that are on at all, as the trigger route takes them (`kinds=`).
     var enabledKinds: [LioReminderKind] { LioReminderKind.allCases.filter { level($0) != .off } }
@@ -108,8 +103,7 @@ struct LioReminderSettings: Equatable, Sendable {
 
     /// Equal when every kind has the same level, whether it was chosen or is the default.
     static func == (a: Self, b: Self) -> Bool {
-        a.leadMinutes == b.leadMinutes && a.stayFromOldSwitch == b.stayFromOldSwitch
-            && LioReminderKind.allCases.allSatisfy { a.level($0) == b.level($0) }
+        a.leadMinutes == b.leadMinutes && LioReminderKind.allCases.allSatisfy { a.level($0) == b.level($0) }
     }
 
     /// Nothing chosen differs from the defaults.
@@ -130,7 +124,6 @@ struct LioReminderSettingsStore {
         return "g2c.reminder-levels.\(segment)"
     }
     private static let leadKey = "lead"
-    private static let oldStayKey = "stay_old_switch"
 
     func load() -> LioReminderSettings {
         guard let stored = defaults.dictionary(forKey: key) else {
@@ -140,14 +133,12 @@ struct LioReminderSettingsStore {
         for kind in LioReminderKind.allCases {
             if let raw = stored[kind.key] as? Int, let level = LioReminderLevel(rawValue: raw) { levels[kind] = level }
         }
-        var settings = LioReminderSettings(levels: levels,
-                                           leadMinutes: stored[Self.leadKey] as? Int ?? LioReminderPlanner.defaultLeadMinutes)
-        settings.stayFromOldSwitch = (stored[Self.oldStayKey] as? Int) == 1
-        return settings
+        return LioReminderSettings(levels: levels,
+                                   leadMinutes: stored[Self.leadKey] as? Int ?? LioReminderPlanner.defaultLeadMinutes)
     }
 
     func save(_ settings: LioReminderSettings) {
-        var stored: [String: Int] = [Self.leadKey: settings.leadMinutes, Self.oldStayKey: settings.stayFromOldSwitch ? 1 : 0]
+        var stored: [String: Int] = [Self.leadKey: settings.leadMinutes]
         for kind in LioReminderKind.allCases { stored[kind.key] = settings.level(kind).rawValue }
         defaults.set(stored, forKey: key)
         // The old switches follow, so a build from before A-8 still does what the traveler chose here.
