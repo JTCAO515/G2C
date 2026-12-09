@@ -421,9 +421,12 @@ policy 覆盖的主体在 canonical MESSAGE resolver 建行/入队前保持不�
    - 用邮箱登录的账号（#2816）：先确认来信地址就是对方登录用的邮箱，再用 `--email`，从 stdin 读入这个邮箱，
      其余步骤与邀请码相同。邮箱先在本机规范化，然后只放在经 ssh stdin 送到香港的程序里，不出现在任何命令行，也不打印。
      香港主机上用 worker.env（10001 0600）里的身份密钥算出摘要后，邮箱和密钥都丢弃，只把摘要交给数据库工具。
-     工具只查 provider 为 'email' 的身份。输出里的 `scope_digest` 是账号 scope 摘要的前 12 位；找不到账号时为 null。
-   - Apple、Google 登录的账号：靠邮箱对不上是哪个账号，工具也不会去查。这类账号目前排除在读取范围外
-     （总控 reminders 423，E1 的抽取条件），收到邮件请报总控，不要猜。
+     工具只查 provider 为 'email' 的身份。只要找到账号，输出里的 `scope_digest` 就是账号 scope 摘要的前 12 位，
+     账号没有同意记录时也一样；找不到账号时为 null。
+     `has_provider_identity` 为 true，表示这个账号同时用 Apple 或 Google 登录：登录时带了已验证邮箱，所以也有
+     email 身份。撤回照常进行（只追加一行撤回，方向安全），并把结果报总控。
+   - Apple、Google 登录、没有 email 身份的账号：凭邮箱对不上是哪个账号。Apple、Google 账号目前一律排除在读取范围外
+     （总控 reminders 423，E1 的抽取条件），收到这类邮件请报总控，不要猜。
 2. 先干跑（默认，什么都不写）。邀请码不要写进命令行、执行单或聊天：把它放进 0600 的文件，用重定向输入，
    或者从剪贴板 `pbpaste |` 输入：
    `G2C_RELEASE_WORKTREE=<干净的发布源检出> deploy/release-tools/rel.sh chat-review-withdraw.py < <0600 文件>`
@@ -432,7 +435,7 @@ policy 覆盖的主体在 canonical MESSAGE resolver 建行/入队前保持不�
    输出一行 JSON，`outcome` 为下列之一：
    - `would_withdraw`；
    - `already_withdrawn`；
-   - `no_record`：要同时看 `account_known`。`account_known` 为 false 时，说明码输错了或账号已注销，回信请对方核对邀请码，
+   - `no_record`：要同时看 `account_known`。`account_known` 为 false 时，说明码（`--email` 时是邮箱）输错了、对方从没登录过，或者账号已注销。回信请对方核对邀请码或登录邮箱，
      不要回「没有记录」。
    JSON 里另有计数和摘要前 12 位。
 3. 写之前报总控批准。执行单里不写邀请码，只写干跑输出的摘要前 12 位，以及码文件放在哪里。

@@ -12,8 +12,10 @@ they are refused as unsupported_account_kind (report to the coordinator; do not 
 key that only the Hong Kong worker.env holds, so it cannot be worked out here: the address is normalised here
 (cj_auth.formal_signin.normalize_email) and goes inside the program on ssh's stdin (never on a command line, never
 printed); that program reads the key from worker.env (10001 0600) on the host, computes the digest, forgets the
-address and the key, and gives only the digest to the database tool with --email-identity. Only provider 'email' is
-looked up: Apple/Google accounts cannot be found from an address and stay out of reading (总控 reminders 423).
+address and the key, and gives only the digest to the database tool with --email-identity. Only provider 'email'
+identities are looked up. An Apple/Google account that signed in with a verified email holds one too and is found;
+the answer says has_provider_identity: true (report it to the coordinator with the result). An Apple/Google account
+without one cannot be found from an address. Apple/Google accounts stay out of reading (总控 reminders 423).
 
 Without --apply: a dry run that changes nothing and says what would be written. With --apply: one row 'withdrawn'
 appended and read back (deploy/hk/chat_review_withdraw_tool.py, which goes on stdin to
@@ -40,18 +42,18 @@ TOOL = HERE.parents[1] / 'hk' / 'chat_review_withdraw_tool.py'
 SSH = ['ssh', '-i', str(Path.home() / '.ssh' / 'g2c-beta.pem'), '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes',
        '-o', 'ConnectTimeout=8', 'root@47.83.147.176']
 REMOTE = ['timeout', '60', 'docker', 'exec', '-i', 'g2c-beta-postgres-1', 'python', '-B', '-']
-HOST_REMOTE = ['timeout', '90', 'python3', '-E', '-']
+HOST_REMOTE = ['timeout', '90', 'python3', '-I', '-']
 DIGEST = re.compile(r'[0-9a-f]{64}')
 
 
 HOST = r'''
 import base64,hashlib,hmac,os,stat,subprocess,sys
-if not __debug__:raise SystemExit('run with assertions on (python3 -E, no -O)')
+if not __debug__:raise SystemExit('run with assertions on (python3 -I, no -O)')
 WORKER='/srv/g2c-beta/worker.env';PG='g2c-beta-postgres-1';NAME=b'CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64'
 def refuse(condition):
     print('REFUSED '+condition);sys.exit(2)
 def identity_key():
-    try:fd=os.open(WORKER,os.O_RDONLY|os.O_NOFOLLOW)
+    try:fd=os.open(WORKER,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
     except OSError:refuse('worker_env_unavailable')
     with os.fdopen(fd,'rb') as f:
         st=os.fstat(f.fileno())
@@ -119,7 +121,7 @@ def email_for(line):
 
 def email_program(email, apply):
     """The host program: the address and the tool source are Python literals in it, on stdin only."""
-    return ('EMAIL=%r\nAPPLY=%r\nTOOL_SOURCE=%r\n' % (email, bool(apply), TOOL.read_text())) + HOST
+    return ('EMAIL=%r\nAPPLY=%r\nTOOL_SOURCE=%r\n' % (email, bool(apply), TOOL.read_text(encoding='utf-8'))) + HOST
 
 
 def main(argv, stdin=sys.stdin, run=subprocess.run):

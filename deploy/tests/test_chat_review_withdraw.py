@@ -24,7 +24,8 @@ def wrapper():
 
 
 def test_the_only_write_is_one_withdrawn_row():
-    reads = [tool.TABLE, tool.SEES_EVERY_SCOPE, tool.CAN_INSERT, tool.KNOWN, tool.SCOPES, tool.LOCK, tool.LAST]
+    reads = [tool.TABLE, tool.SEES_EVERY_SCOPE, tool.CAN_INSERT, tool.KNOWN, tool.SCOPES, tool.LOCK, tool.LAST,
+             tool.IDENTITY_TABLE, tool.EMAIL_SCOPE, tool.PROVIDER]
     assert tool.READ_ONLY == 'SHOW transaction_read_only'
     for text in reads:
         assert text.strip().upper().startswith('SELECT')
@@ -135,6 +136,7 @@ def test_tool_takes_the_email_identity_flag():
     with pytest.raises(tool.Refused):
         tool.parse([D, '--email-identity', '--email-identity'])
     assert "provider='email'" in tool.EMAIL_SCOPE and 'apple' not in tool.EMAIL_SCOPE
+    assert tool.PROVIDER.startswith('SELECT EXISTS') and "('apple','google')" in tool.PROVIDER
 
 
 def test_email_mode_sends_the_address_only_inside_the_program_on_stdin(capsys):

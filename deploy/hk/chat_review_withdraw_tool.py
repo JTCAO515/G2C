@@ -11,7 +11,10 @@ Two ways to name the account (#2806, #2816):
                     worker-only identity key of 'email' and the normalised address). The host program of
                     deploy/release-tools/chat-review-withdraw.py --email computes it on the Hong Kong host from
                     worker.env, the address having arrived on stdin; the address never reaches this tool. Only
-                    provider 'email' is looked up: Apple/Google accounts stay out of reading (总控 reminders 423).
+                    provider 'email' identities are looked up. An Apple/Google account whose sign-in carried a
+                    verified email also holds an 'email' identity (formal_signin.py, first sign-in) and so is found
+                    too; the answer then says has_provider_identity: true. Withdrawing it is the safe direction;
+                    such accounts stay out of reading anyway (总控 reminders 423).
 
 Runs inside g2c-beta-postgres-1 with the operator connection of /local-pg/local-db.env, like
 memory_erasure_readback_tool.py; standalone (psycopg and the standard library only), because
@@ -33,7 +36,8 @@ Prints one JSON line: result CHAT_REVIEW_WITHDRAW, outcome (would_withdraw | wit
 no_record), applied, rows_before, rows_after, last_state_after, readback_ok, account_known (the digest names an existing
 message scope: no_record with false means a mistyped code or a deleted account, so ask again before replying) and the
 first 12 hex digits of the scope digest (of the input digest when no account was found; null for
---email-identity then, so an identity digest is never printed).
+--email-identity then, so an identity digest is never printed). With --email-identity also has_provider_identity:
+the account also signs in with Apple or Google.
 Never printed: scope, subject, invitation code, text version, request id or times. Refusals print one line
 `REFUSED <condition>` and exit 2: chat_review_table_missing (0070 not migrated; the table is never created here),
 digest_invalid, ambiguous_digest, signin_identity_table_missing (--email-identity without 0063), operator_does_not_see_every_scope, operator_cannot_insert (checked in the dry run
@@ -56,6 +60,7 @@ CAN_INSERT = "SELECT has_table_privilege(current_user,'public.cj_lio_chat_review
 READ_ONLY = 'SHOW transaction_read_only'
 IDENTITY_TABLE = "SELECT to_regclass('public.cj_signin_identity') IS NOT NULL"
 EMAIL_SCOPE = "SELECT scope FROM cj_signin_identity WHERE provider='email' AND identity_digest=%s"
+PROVIDER = "SELECT EXISTS(SELECT 1 FROM cj_signin_identity WHERE scope=%s AND provider IN ('apple','google'))"
 KNOWN = ("SELECT EXISTS(SELECT 1 FROM cj_message_scope "
          "WHERE encode(sha256(convert_to(scope,'UTF8')),'hex')=%s)")
 SCOPES = ("SELECT DISTINCT scope FROM cj_lio_chat_review_consent "
@@ -111,14 +116,13 @@ def _last(db, scope):
 
 
 def _email_scope(db, digest):
-    """(account known, its scope if it has any consent row) for an email identity digest."""
+    """(the account's scope or None, has an Apple/Google identity) for an email identity digest."""
     if db.execute(IDENTITY_TABLE).fetchone() != (True,):
         raise Refused('signin_identity_table_missing')
     row = db.execute(EMAIL_SCOPE, (digest,)).fetchone()
     if row is None:
-        return False, None
-    has_rows = db.execute(LAST, (row[0], row[0])).fetchone() is not None
-    return True, row[0] if has_rows else None
+        return None, False
+    return row[0], db.execute(PROVIDER, (row[0],)).fetchone()[0] is True
 
 
 def run(connect, digest, apply, email_identity=False):
@@ -134,8 +138,11 @@ def run(connect, digest, apply, email_identity=False):
                 raise Refused('dry_run_not_read_only')
             _checks(db)
             if email_identity:
-                known, scope = _email_scope(db, digest)
-                answer.update(account_known=known)
+                account, provider = _email_scope(db, digest)
+                answer.update(account_known=account is not None, has_provider_identity=provider)
+                if account is not None:   # found: its scope digest prefix even when it has no consent row
+                    answer.update(scope_digest=hashlib.sha256(account.encode('utf-8')).hexdigest()[:12])
+                scope = account if account is not None and db.execute(LAST, (account, account)).fetchone() else None
             else:
                 answer.update(account_known=db.execute(KNOWN, (digest,)).fetchone()[0] is True)
                 scope = _scope(db, digest)
