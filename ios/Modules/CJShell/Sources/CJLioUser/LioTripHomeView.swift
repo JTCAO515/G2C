@@ -50,6 +50,8 @@ struct LioTripHome: View {
     @State private var sheet: Sheet?
     @State private var showsMedicalCard = false
     @State private var confirmsEnd = false
+    /// #2871: the today map's full-screen sheet (#2826) is up; it covers the home without changing `path`.
+    @State private var todayMapFullScreen = false
     @State private var shownDone: Set<LioTripStage> = []
     @State private var showsPast = false
     /// The step rows whose words are open (#1979).
@@ -98,7 +100,9 @@ struct LioTripHome: View {
                         if LioRedesignFlags.current[.tripHome] {
                             LioTripHeroPresentation(language: language, list: list, model: model,
                                                     phaseSymbol: phaseSymbol(list.phase), photoOnTop: !plansUnreadable,
-                                                    isHomeVisible: path.isEmpty && sheet == nil && !showsMedicalCard && !confirmsEnd) {
+                                                    isHomeVisible: LioTripHomeVisibility.isVisible(
+                                                        pushed: !path.isEmpty, sheet: sheet != nil, medicalCard: showsMedicalCard,
+                                                        confirmsEnd: confirmsEnd, todayMapFullScreen: todayMapFullScreen)) {
                                 header(list)
                             } nowCard: {
                                 if let now = list.now { nowCard(now, list, nowDate: nowDate) }
@@ -111,7 +115,7 @@ struct LioTripHome: View {
                         #if os(iOS)
                         // #2691: today's stops on a map, right under "Now".
                         if LioRedesignFlags.current[.todayMap], let map = LioTodayMap(list: list, language: language) {
-                            LioTodayMapCard(map: map, language: language) { path.append(.todayMap) }
+                            LioTodayMapCard(map: map, language: language, fullScreen: $todayMapFullScreen) { path.append(.todayMap) }
                         }
                         #endif
                         if LioRedesignFlags.current[.share] {
