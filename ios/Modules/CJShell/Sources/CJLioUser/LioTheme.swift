@@ -199,8 +199,9 @@ public enum LioTheme {
 extension View {
     /// #2810 (spec §2): a link that leaves the app (an official page, a source) is `porcelain`, text and symbol alike.
     /// Put it on the `Link`, with no colour of its own on the label; a secondary line inside (a host, a date) may keep
-    /// `inkSecondary`.
-    func lioExternalLink() -> some View {
+    /// `inkSecondary`. Public for CJShell's map pages (#2810). A `RunReadableText` label (a UILabel) ignores it: pass
+    /// `color: LioTheme.porcelain` to that label as well.
+    public func lioExternalLink() -> some View {
         foregroundStyle(LioTheme.porcelain).tint(LioTheme.porcelain)
     }
 
