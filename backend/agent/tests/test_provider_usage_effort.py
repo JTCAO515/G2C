@@ -2,7 +2,7 @@
 
 1. native_reply['usage']: the supplier's token counts under the trace table's names (#2646), cache hits included.
 2. effort=: the thinking effort of a DeepSeek answer turn, named by the caller.
-3. ContentFiltered: the supplier withheld the output for its content; still a ProviderUnknown.
+3. content_filtered(error): the supplier withheld the output for its content; the exception itself is unchanged.
 """
 import json
 
@@ -10,7 +10,7 @@ import pytest
 
 from cj_agent.provider import (
     DEEPSEEK_MODEL, DEEPSEEK_REASONING_TOKENS, DEEPSEEK_REASONING_TOKENS_MAX, M4_MODEL, M4_NATIVE_TURN_BUFFERED,
-    M4_NATIVE_TURN_PROFILE_V2, THINKING_EFFORTS, USAGE_KEYS, ContentFiltered, ProviderFailed, ProviderUnknown)
+    M4_NATIVE_TURN_PROFILE_V2, THINKING_EFFORTS, USAGE_KEYS, ProviderFailed, ProviderUnknown, _M4Rejection, content_filtered)
 from cj_usage.authorization_budget import _price_receipt, canonical
 from test_provider_deepseek import (ATTEMPT, QWEN_USAGE, TOOLS, USAGE, budget, event, install, models, qwen_compact_reply,
                                     run, thinking_answer, thinking_tool_call, wire)
@@ -107,7 +107,8 @@ def test_a_call_without_native_reply_is_as_it_was(tmp_path, monkeypatch):
 
 def test_the_caller_names_the_thinking_effort(tmp_path, monkeypatch):
     assert THINKING_EFFORTS == ('low', 'high', 'max')
-    for effort, extra in (('low', DEEPSEEK_REASONING_TOKENS), ('high', DEEPSEEK_REASONING_TOKENS),
+    # Any effort above low gets the larger thinking allowance (and, as before, the longer deadline).
+    for effort, extra in (('low', DEEPSEEK_REASONING_TOKENS), ('high', DEEPSEEK_REASONING_TOKENS_MAX),
                           ('max', DEEPSEEK_REASONING_TOKENS_MAX)):
         _, _, sent, _ = deepseek_turn(tmp_path / effort, monkeypatch, thinking_answer(), effort=effort)
         assert (sent[0]['reasoning_effort'], sent[0]['max_tokens']) == (effort, 1536 + extra)
@@ -148,39 +149,95 @@ def test_dashscope_ignores_the_effort_byte_for_byte(tmp_path, monkeypatch):
     assert bodies[0] == bodies[1]
 
 
-def test_a_content_filter_finish_is_content_filtered_and_still_unknown(tmp_path, monkeypatch):
+def test_a_named_effort_that_runs_out_is_asked_once_more_at_low_whatever_the_old_switch_says(tmp_path, monkeypatch, caplog):
+    """A caller that names max or high gets the low retry the targeted-max switch gives; the old switch stays off."""
+    import logging
+    from test_lio_thinking import HK_ATTEMPT, ran_out
+    monkeypatch.delenv('CJ_LIO_TARGETED_MAX', raising=False)
+    for effort in ('max', 'high'):
+        qwen, deepseek = models(budget(tmp_path / effort))
+        sent = []
+        install(monkeypatch, deepseek, sent, ran_out(), thinking_answer(rid='ds-low'))
+        with caplog.at_level(logging.INFO, logger='cj_usage.audit'):
+            output, _ = run(qwen, attempt=HK_ATTEMPT, native_reply={}, guarded_connect=True, effort=effort, **BUFFERED)
+        assert [body['reasoning_effort'] for body in sent] == [effort, 'low']
+        assert ''.join(chunk for chunk in output if isinstance(chunk, str)) == '先去故宫，再去景山。'
+    # A named low turn that runs out is not retried, and a call that names nothing is as it was: no retry while the switch is off.
+    for options in (dict(effort='low'), {}):
+        qwen, deepseek = models(budget(tmp_path / ('low' + str(len(options)))))
+        sent = []
+        install(monkeypatch, deepseek, sent, ran_out(), thinking_answer(rid='ds-low'))
+        with pytest.raises(ProviderUnknown):
+            run(qwen, attempt=HK_ATTEMPT, native_reply={}, guarded_connect=True, **options, **BUFFERED)
+        assert len(sent) == 1
+
+
+def test_a_part_larger_than_its_whole_is_none(tmp_path, monkeypatch):
+    usage = dict(USAGE, prompt_cache_hit_tokens=1001, completion_tokens_details=dict(reasoning_tokens=301))
+    native_reply, receipt, _, _ = deepseek_turn(tmp_path, monkeypatch, thinking_answer(usage=usage))
+    assert native_reply['usage'] == dict(input_tokens=1000, output_tokens=300, cached_tokens=None, reasoning_tokens=None)
+    # The receipt keeps what the supplier said, as before.
+    assert receipt['usage']['reasoning_tokens'] == 301
+
+
+def test_a_content_filter_finish_is_marked_and_is_the_exception_it_always_was(tmp_path, monkeypatch):
     start = event({'role': 'assistant', 'content': '…'})
-    # The supplier may put the usage on the finish chunk or send the finish alone; the reason code is the one each
-    # shape always had.
-    for name, reply, reason in (('with_usage', wire(start, event({}, 'content_filter', USAGE)), 'provider_rejected'),
-                                ('alone', wire(start, event({}, 'content_filter')), 'choice_rejected')):
+    # The supplier may put the usage on the finish chunk or send the finish alone. Class, message and reason are what
+    # each shape raised before; only the mark is new.
+    for name, reply, kind, message, reason in (
+            ('with_usage', wire(start, event({}, 'content_filter', USAGE)), ProviderUnknown, 'M4 usage before terminal choice', None),
+            ('alone', wire(start, event({}, 'content_filter')), _M4Rejection, 'M4 model output incomplete', 'choice_rejected')):
         journal = budget(tmp_path / name)
         qwen, deepseek = models(journal)
         install(monkeypatch, deepseek, [], reply)
-        native_reply = {}
-        with pytest.raises(ContentFiltered) as raised:
-            run(qwen, native_reply=native_reply, **BUFFERED)
-        assert isinstance(raised.value, ProviderUnknown) and raised.value.reason == reason
+        native_reply, counts = {}, {}
+        with pytest.raises(ProviderUnknown) as raised:
+            run(qwen, native_reply=native_reply, usage_out=counts, **BUFFERED)
+        error = raised.value
+        assert (type(error), error.args, getattr(error, 'reason', None)) == (kind, (message,), reason)
+        assert content_filtered(error) is True
         # The journal holds what it held for any incomplete output: an unknown attempt. Nothing is handed back.
-        assert [row['state'] for row in journal.inspect()] == ['INTENT'] and native_reply == {}
+        assert [row['state'] for row in journal.inspect()] == ['INTENT'] and (native_reply, counts) == ({}, {})
 
 
-def test_another_incomplete_finish_is_not_content_filtered(tmp_path, monkeypatch):
+def test_another_incomplete_finish_is_not_marked(tmp_path, monkeypatch):
     qwen, deepseek = models(budget(tmp_path))
     install(monkeypatch, deepseek, [], wire(event({'role': 'assistant', 'content': '…'}), event({}, 'length', USAGE)))
     with pytest.raises(ProviderUnknown) as raised:
         run(qwen, native_reply={}, **BUFFERED)
-    assert not isinstance(raised.value, ContentFiltered)
+    assert content_filtered(raised.value) is False and content_filtered(ValueError('x')) is False
 
 
-def test_dashscope_data_inspection_in_the_stream_is_content_filtered(tmp_path, monkeypatch):
-    for code, filtered in (('data_inspection_failed', True), ('Throttling', False), (None, False)):
+def test_dashscope_data_inspection_in_the_stream_is_marked(tmp_path, monkeypatch):
+    # Offline fixture only: the error frame carries the model and id the stream identity check wants. What DashScope
+    # really sends for an inspected output has not been seen on the wire.
+    for code, filtered in (('data_inspection_failed', True), ('Throttling', False), (None, False), (7, False)):
         journal = budget(tmp_path / str(code))
         qwen, _ = models(journal)
         error = dict(id='qwen', model=M4_MODEL, error=dict(code=code, message='supplier text') if code else 'supplier text')
         install(monkeypatch, qwen, [], wire(error))
         with pytest.raises(ProviderUnknown) as raised:
             run(qwen, tools=TOOLS, native_turn_profile=M4_NATIVE_TURN_PROFILE_V2, native_reply={})
-        assert isinstance(raised.value, ContentFiltered) is filtered
-        assert 'supplier text' not in str(raised.value)
+        assert type(raised.value) is ProviderUnknown and raised.value.args == ('M4 supplier reported a stream error',)
+        assert content_filtered(raised.value) is filtered
         assert [row['state'] for row in journal.inspect()] == ['INTENT']
+
+
+def test_the_offline_site_map_still_finds_every_raise_site():
+    """Review of #2783: scripts/lio_unknown_sites.py maps a LIO_RUN_UNKNOWN site back to its raise; the three marked
+    raises keep their literal message in a plain constructor call, so each site maps as it did."""
+    import importlib.util
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[3]
+    spec = importlib.util.spec_from_file_location('lio_unknown_sites', root / 'scripts/lio_unknown_sites.py')
+    sites = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sites)
+    assert sites.nonliteral() == []
+    found = {}
+    for site, where, message in sites.sites():
+        found.setdefault(message, []).append(where)
+    for message, count in (('M4 model output incomplete', 2), ('M4 supplier reported a stream error', 2),
+                           ('M4 usage before terminal choice', 2)):
+        here = [where for where in found[message] if where.startswith('backend/agent/cj_agent/provider.py:')]
+        assert len(here) == count, (message, here)
+    assert not any(message in ('choice_rejected', 'provider_rejected') for message in found)
