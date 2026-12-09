@@ -245,10 +245,8 @@ class DisplayAnswer2465(unittest.TestCase):
                 with self.subTest(word=word, locale=locale):
                     self.assertIsNone(display_answer('The ' + word + ' is 7.', locale))
         for text in ('Your trip ID is on the ticket.', 'Runs daily; the trip identity check is quick.', 'Bring your ID.',
-                     'Job IDs are not needed.', 'RunIdle mode', 'The source is open.', 'TripId is not a word here: trip idea.'):
+                     'Job IDs are not needed.', 'RunIdle mode', 'The source is open.', 'A trip idea for runners.'):
             with self.subTest(text=text):
-                if 'TripId' in text:
-                    continue
                 self.assertEqual(display_answer(text, 'en'), text)
 
     def test_full_width_unknown_is_rewritten(self):
