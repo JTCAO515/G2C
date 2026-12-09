@@ -115,6 +115,9 @@ struct LioTimelineTurn: Sendable {
 enum LioTimelineUpdate: Sendable {
     case snapshot(LioTimelinePage)
     case failed(LioRequestProblem)
+    /// #2632: these active answers have not changed for `stallStopAfter`; automatic reads stopped (the stream ends after
+    /// this). The message offers a manual refresh.
+    case paused(Set<Data>)
 }
 
 struct LioTimelinePage: Sendable {
@@ -318,6 +321,7 @@ extension LioService {
                             switch update {
                             case .snapshot(let page): timeline = page
                             case .failed(let failure): continuation.yield(.readFailed(failure)); continue
+                            case .paused(let ids): continuation.yield(.paused(ids)); return
                             }
                             continuation.yield(.snapshot(timeline))
                             if let status = timeline.turns.first(where: { $0.id == question.id })?.status {
@@ -451,6 +455,8 @@ private actor LioTimelineSession {
                 /// #2444: failed reads in a row. One failure says nothing about whether the answer is still being
                 /// written, so the last known activity carries over until `activeReadFailureLimit` reads fail.
                 var failedReads = 0
+                /// #2632: the last read showed only answers unchanged for `stallSlowAfter`: the next read waits `stallInterval`.
+                var stallSlowed = false
                 /// In the background nothing is requested; false when the observation was cancelled meanwhile.
                 func foreground() async -> Bool {
                     guard let adaptive else { return true }
@@ -539,6 +545,19 @@ private actor LioTimelineSession {
                         }
                         if adaptive != nil { readProgress = .init(timeline.turns, waiting: waitingIDs) }
                         lastFullRead = clock.now
+                        if let adaptive, knownActive {
+                            // #2632: an answer the server never moves is read less often, then not at all.
+                            let stalled = LioTimelineSessionStall.turns(timeline.turns, waiting: waitingIDs)
+                            let quiet = adaptive.stallClock.quiet(stalled.map { ($0.id, LioTimelineSessionStall.signature($0)) },
+                                                                  at: clock.now)
+                            if quiet >= adaptive.tuning.stallStopAfter {
+                                continuation.yield(.paused(Set(stalled.map(\.id))))
+                                return
+                            }
+                            stallSlowed = quiet >= adaptive.tuning.stallSlowAfter
+                        } else {
+                            stallSlowed = false
+                        }
                         if probeGated {
                             // Probing serves only the wait for the first text: once a read shows the answer streaming
                             // (or a settled one was read), the ordinary adaptive schedule goes on.
@@ -579,14 +598,17 @@ private actor LioTimelineSession {
                     if let failureDelay {
                         delay = withinWindow ? failureDelay : max(failureDelay, recoveryInterval ?? failureDelay)
                     } else if let readProgress, schedule != nil {
-                        delay = schedule!.afterRead(readProgress, knownActive: knownActive, withinWindow: withinWindow,
-                                                    at: start.duration(to: now), recovery: recoveryInterval)
+                        let adaptiveDelay = schedule!.afterRead(readProgress, knownActive: knownActive,
+                                                                withinWindow: withinWindow, at: start.duration(to: now),
+                                                                recovery: recoveryInterval)
+                        delay = stallSlowed ? max(adaptiveDelay, adaptive?.tuning.stallInterval ?? adaptiveDelay) : adaptiveDelay
                     } else if knownActive || withinWindow {
                         delay = interval
                     } else {
                         // The foreground observer keeps only read access after the send task ends.
                         delay = recoveryInterval ?? interval
                     }
+                    if stallSlowed { probing = nil }
                     if failureDelay == nil, probing != nil, knownActive || withinWindow, await probeTarget().applicable {
                         // The probe decides when the next full read is due (and never before the floor).
                         continue
@@ -628,6 +650,27 @@ private actor LioTimelineSession {
 
 @MainActor private final class LioOperationObservation {
     var value: LioTimelineHTTP.Observation?
+}
+
+/// #2632: what the observer compares between reads to tell an answer the server never moves.
+enum LioTimelineSessionStall {
+    /// #2632: the active answers whose progress decides whether reading is slowed: those waited for, or every active one
+    /// when the observation waits for nothing in particular (or none of those waited for is active).
+    static func turns(_ turns: [LioTimelineTurn], waiting: Set<Data>) -> [LioTimelineTurn] {
+        let active = turns.filter(\.isActive)
+        let waited = active.filter { waiting.contains($0.id) }
+        return waited.isEmpty ? active : waited
+    }
+
+    /// #2632: what counts as a change of an active answer: its state, the length of its text, or its progress line.
+    static func signature(_ turn: LioTimelineTurn) -> Int {
+        var hasher = Hasher()
+        hasher.combine(String(describing: turn.status))
+        hasher.combine(turn.answer.unicodeScalars.count)
+        hasher.combine(turn.exploration.map { String(describing: $0) })
+        return hasher.finalize()
+    }
+
 }
 
 extension LioPollSchedule.Progress {

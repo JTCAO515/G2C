@@ -1673,6 +1673,7 @@ public struct LioHome<MenuContent: View>: View {
                 tripReceiptBlock(receipt, turnID: turn.id)
             }
             messageStatus(turn)
+            if conversation.pausedIDs.contains(turn.id) { pausedReadsRow }
             if answerShown(turn) {
                 LioAnswerFooter(language: language, showsDisclosure: showsAIDisclosure, feedback: feedbackControl(turn))
                     .onAppear {
@@ -2000,6 +2001,28 @@ public struct LioHome<MenuContent: View>: View {
             }
             .accessibilityIdentifier("lio.read.problems")
         }
+    }
+
+    /// #2632: automatic reads of this answer stopped after a long time without any change; reading again is the person's call.
+    private var pausedReadsRow: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            Text(language.text("No change for a while, so Lio stopped checking.", "这条回答很久没有变化，已暂停自动刷新。"))
+                .font(.footnote)
+                .foregroundStyle(LioTheme.inkSecondary)
+            Button {
+                conversation.resumePausedReads()
+                refreshRequest += 1
+            } label: {
+                Text(language.text("Tap to refresh", "点此刷新"))
+                    .foregroundStyle(LioTheme.ink)
+                    .frame(minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.bordered)
+            .disabled(scenePhase != .active || conversation.pending != nil)
+            .accessibilityIdentifier("lio.paused.refresh")
+        }
+        .accessibilityIdentifier("lio.paused")
     }
 
     @ViewBuilder

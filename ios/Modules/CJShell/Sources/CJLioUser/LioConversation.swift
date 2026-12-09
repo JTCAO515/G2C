@@ -53,6 +53,8 @@ enum LioEvent: Sendable {
     case snapshot(LioTimelinePage)
     case readFailed(LioRequestProblem)
     case sendFailed(LioRequestProblem)
+    /// #2632: automatic reads of these unchanged answers stopped; the message offers a manual refresh.
+    case paused(Set<Data>)
     case activity(LioActivity)
     /// 58.2: the send is waiting for the server (true), or is on its way again (false).
     case queued(Bool)
@@ -133,6 +135,9 @@ final class LioConversation {
     private var service: LioService
     private(set) var sessionSuspended = false
     private(set) var turns: [LioTurn] = []
+    /// #2632: answers whose automatic reads stopped because they did not change for a long time; each offers a manual
+    /// refresh. Cleared for an answer once a read shows it is no longer in progress.
+    private(set) var pausedIDs: Set<Data> = []
     private(set) var conversationID: String?
     var itineraries: [LioItinerary] {
         var seen: Set<String> = []
@@ -260,6 +265,9 @@ final class LioConversation {
                 turns[index].readFailure = failure
                 turns[index].status = .failed(.waiting)
                 continue
+            case .paused(let ids):
+                pausedIDs.formUnion(ids)
+                return
             case .activity(let activity):
                 if turns[index].answer.isEmpty { turns[index].status = .working(activity) }
             case .queued(let waiting):
@@ -309,12 +317,17 @@ final class LioConversation {
             default: nil
             }
         }
+        // #2632: answers whose automatic reads stopped are read again only when the person asks.
+        if !waiting.isEmpty, hasLoadedTimeline, Set(waiting).isSubset(of: pausedIDs) { return }
         for await update in updates(waiting) {
             guard !Task.isCancelled, generation == sendGeneration, pending == nil else { return }
             switch update {
             case .failed(let problem):
                 timelineFailure = problem
                 timelineUnavailable = true
+            case .paused(let ids):
+                pausedIDs.formUnion(ids)
+                return
             case .snapshot(let timeline):
                 display(timeline)
                 if !waiting.isEmpty && !timeline.turns.contains(where: \.isActive)
@@ -386,6 +399,18 @@ final class LioConversation {
             nextBefore = page.nextBefore
         }
         turns = previous + page.turns.map { makeTurn($0, question: existing[$0.id]) } + local
+        if !pausedIDs.isEmpty {
+            let settled = Set(page.turns.filter { !$0.isActive }.map(\.id))
+            pausedIDs.subtract(settled)
+        }
+    }
+
+    /// #2632: the person asked to refresh answers whose automatic reads had stopped: the count starts again (the caller
+    /// then starts a new read).
+    func resumePausedReads(clock: LioStallClock = .shared) {
+        guard !pausedIDs.isEmpty else { return }
+        clock.restart(pausedIDs)
+        pausedIDs.removeAll()
     }
 
     private func makeTurn(_ row: LioTimelineTurn, question: LioQuestion? = nil) -> LioTurn {
