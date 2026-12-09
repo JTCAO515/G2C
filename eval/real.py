@@ -74,7 +74,8 @@ def create_real_services(subjects):
         return hk.services(subjects)
     if (STATE/'transfer.json').exists():
         raise ValueError('sealed_Mac_producer_is_read_only')
-    model_key=keychain('g2c-dashscope');amap_key=keychain('g2c-amap-web-key')
+    # 评测专用百炼密钥；现网那把不许本机评测用，读不到就报错（reminders 376）
+    model_key=keychain('g2c-dashscope-eval');amap_key=keychain('g2c-amap-web-key')
     model=MeteredDashScopeProvider(DashScopeConfig(M4_BASE,M4_MODEL,model_key,
         max_output_tokens=1024),AuthorizationBudget(STATE))
     return RealServices(model,amap_key,subjects)

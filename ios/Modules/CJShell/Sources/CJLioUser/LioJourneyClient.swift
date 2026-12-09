@@ -29,14 +29,24 @@ enum LioJourneyFailure: Error, Equatable {
 @MainActor public struct LioJourneyClient {
     typealias Exchange = @MainActor (URLRequest) async throws -> (Data, URLResponse)
 
+    /// The signed-in account a client sends for: one host session's client and the next one's (a resume, a retry)
+    /// have the same owner. nil when the builder does not say (tests); such a client's journey is never carried over.
+    public struct Owner: Hashable, Sendable {
+        let environment: UUID
+        let account: UUID
+        public init(environment: UUID, account: UUID) { self.environment = environment; self.account = account }
+    }
+
     static let maximumResponseBytes = JourneyV1.maximumResponseBytes
+    let owner: Owner?
     private let baseURL: URL
     private let isCurrent: @MainActor () -> Bool
     private let bearer: @MainActor () -> String?
     private let exchange: Exchange
 
-    init(baseURL: URL, isCurrent: @escaping @MainActor () -> Bool, bearer: @escaping @MainActor () -> String?,
-         exchange: @escaping Exchange) {
+    init(baseURL: URL, owner: Owner? = nil, isCurrent: @escaping @MainActor () -> Bool,
+         bearer: @escaping @MainActor () -> String?, exchange: @escaping Exchange) {
+        self.owner = owner
         self.baseURL = baseURL
         self.isCurrent = isCurrent
         self.bearer = bearer
@@ -140,10 +150,10 @@ enum LioJourneyFeature {
 #if os(iOS)
 extension LioJourneyClient {
     /// nil unless the endpoint allows the beta and `G2CJourneyEnabled` is on.
-    public static func internalBeta(endpoint: MessageEndpoint, isCurrent: @escaping @MainActor () -> Bool,
+    public static func internalBeta(endpoint: MessageEndpoint, owner: Owner, isCurrent: @escaping @MainActor () -> Bool,
                                     bearer: @escaping @MainActor () -> String?) -> LioJourneyClient? {
         guard endpoint.allowsDemoBetaActivation, LioJourneyFeature.enabledInBuild else { return nil }
-        return LioJourneyClient(baseURL: endpoint.url, isCurrent: isCurrent, bearer: bearer) { request in
+        return LioJourneyClient(baseURL: endpoint.url, owner: owner, isCurrent: isCurrent, bearer: bearer) { request in
             let policy = URLSessionConfiguration.ephemeral
             policy.timeoutIntervalForResource = 30
             policy.urlCache = nil
