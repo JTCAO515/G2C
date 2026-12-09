@@ -129,6 +129,8 @@ struct LioMeView<Menu: View>: View {
                 .lioRow()
             }
             .lioPage()
+            // R1 (#2782): the passport starts just under the bar instead of below the list's first-section gap.
+            .contentMargins(.top, LioRedesignFlags.current[.passport] ? LioTheme.Spacing.xs : 0, for: .scrollContent)
             .navigationTitle(language.text("Me", "我的"))
             // #2683: with the passport its own heading is the page's big title, so "Me" sits in the bar (no two titles).
             .navigationBarTitleDisplayMode(LioRedesignFlags.current[.passport] ? .inline : .automatic)
