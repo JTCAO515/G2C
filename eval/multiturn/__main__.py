@@ -206,6 +206,8 @@ def command_run(args):
                    skip=done, prior_cny=prior_cny, prior_dearest=prior_dearest)
         if hasattr(chain, 'ledger'):
             part.write_text(json.dumps(chain.ledger(), ensure_ascii=False))
+        # 高德只记本次进程的调用；续跑之前用掉的次数在日计数文件里（跨进程共用），不在这里
+        args.amap_ledger = chain.amap_ledger() if hasattr(chain, 'amap_ledger') else None
     finally:
         if hasattr(chain, 'finish'):
             chain.finish()
@@ -233,7 +235,11 @@ def _complete_only(rows, dialogues):
         groups.setdefault((r['dialogue'], r['rep']), []).append(r)
     keep, partial = [], []
     for (dialogue, _rep), group in groups.items():
-        need = judged[dialogue] if group[0].get('verdict') == 'not_applicable' else turns.get(dialogue)
+        # 缺能力的段只写判定轮，且每行都不适用；高德到日上限的行也是 not_applicable，但那一段照常跑完每一轮，
+        # 要按全部轮数算（#2897 审查）
+        first = group[0]
+        unsupported = first.get('verdict') == 'not_applicable' and 'amap_cap' not in first.get('flags', ())
+        need = judged[dialogue] if unsupported else turns.get(dialogue)
         (keep if len(group) == need else partial).extend(group)
     return keep, partial
 
@@ -265,6 +271,8 @@ def write_outputs(out, rows, args, started):
                          'judge': judge_ledger(list(rows) + getattr(args, 'partial_rows', []),
                                                f'{args.judge}:{args.judge_model}')}
     # 两边 ledger 都含续跑时整段重跑掉的半截行；按行的 cost 和通过率只算整段跑完的
+    if getattr(args, 'amap_ledger', None) is not None:
+        summary['ledger']['amap'] = args.amap_ledger  # 高德按接口分开记，便于和现网分开统计
     commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     meta = dict(chain=args.chain, profile=args.profile, mode=args.mode, judge=f'{args.judge}:{args.judge_model}',
                 reps=args.reps, splits=args.splits or list(case_lib.SPLITS), sources=args.sources, ids=args.ids,
@@ -286,11 +294,18 @@ def write_outputs(out, rows, args, started):
 
 def command_merge(args):
     """把几个分片的结果合成一份报告；分片必须是同一链路、开关组、评委、次数和题集。"""
-    metas, rows, ledger = [], [], {}
+    metas, rows, ledger, amap = [], [], {}, None
     for directory in args.shards:
         directory = Path(directory)
         shard = json.loads((directory / 'summary.json').read_text())
         metas.append(shard['meta'])
+        part = (shard['summary'].get('ledger') or {}).get('amap')
+        if part is not None:  # 高德账本：次数、被拒次数、按接口逐项相加
+            amap = amap or dict(calls=0, refused=0, by_path={}, daily_cap=part.get('daily_cap'))
+            amap['calls'] += part['calls']
+            amap['refused'] += part['refused']
+            for path, count in part['by_path'].items():
+                amap['by_path'][path] = amap['by_path'].get(path, 0) + count
         for key, item in (shard['summary'].get('ledger') or {}).get('answer', {}).items():
             total = ledger.setdefault(key, {'calls': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'cny': '0'})
             for field in ('calls', 'prompt_tokens', 'completion_tokens'):
@@ -326,7 +341,7 @@ def command_merge(args):
                             reps=first['reps'], splits=first['splits'], sources=first['sources'], ids=first['ids'],
                             live_approval=first['live_approval'], shard=None,
                             merged_from=[str(Path(d).resolve()) for d in args.shards],
-                            max_cny=first.get('max_cny'), cap_cny=None, answer_ledger=ledger,
+                            max_cny=first.get('max_cny'), cap_cny=None, answer_ledger=ledger, amap_ledger=amap,
                             same_vendor_reference=any(m.get('same_vendor_reference') for m in metas),
                             answer_vendor=first.get('answer_vendor'), judge_wire=first.get('judge_wire_model'),
                             judge_skipped=first.get('judge_skipped'),

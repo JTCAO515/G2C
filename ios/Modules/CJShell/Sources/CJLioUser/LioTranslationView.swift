@@ -29,6 +29,9 @@ struct LioTextTranslationView: View {
     let enabled: Bool
     let isCurrent: @MainActor () -> Bool
     let relay: LioRelayTranslationClient?
+    /// #2854: the offline view, where the server cannot be reached even when the phone is online, translates on the
+    /// phone only and never asks the relay.
+    var onPhoneOnly = false
     @State private var source: LioTranslationLanguage = .english
     @State private var target: LioTranslationLanguage = .chinese
     @State private var input = ""
@@ -83,6 +86,8 @@ struct LioTextTranslationView: View {
         let id = UUID()
         var request: LioTranslationRequest
         let input: Input
+        /// Decided once when the attempt starts, so a change of connection mid-way never leaves it waiting.
+        let onPhone: Bool
         var preparedPayload: LioRelayTranslationRequest.Payload?
         var uploadSent = false
 
@@ -168,11 +173,15 @@ struct LioTextTranslationView: View {
         .task { reloadHistory() }
         .task(id: attempt?.id) {
             guard let attempt, isCurrent() else { return }
-            if translatesOnPhone {
+            if attempt.onPhone {
                 await translateOnPhone(attempt)
                 return
             }
-            guard let relay else { return }
+            guard let relay else {
+                self.attempt = nil
+                problem = .accessDenied
+                return
+            }
             await translateWithRelay(attempt, using: relay)
         }
     }
@@ -683,15 +692,16 @@ struct LioTextTranslationView: View {
         guard enabled, isCurrent(), !presentation.isHistoryOpen else { return }
         presentation.select(input.mode)
         resetResult()
-        if translatesOnPhone, case .recording = input {
+        let onPhone = translatesOnPhone
+        if onPhone, case .recording = input {
             localProblem = .voiceNeedsConnection
             return
         }
-        guard relay != nil || translatesOnPhone else {
+        guard relay != nil || onPhone else {
             problem = .accessDenied
             return
         }
-        attempt = Attempt(request: .init(source: source, target: target, text: text), input: input,
+        attempt = Attempt(request: .init(source: source, target: target, text: text), input: input, onPhone: onPhone,
                           preparedPayload: preparedPayload)
     }
 
@@ -699,8 +709,8 @@ struct LioTextTranslationView: View {
     /// sent. The check is made when the attempt starts, from the system's own network status.
     private var translatesOnPhone: Bool {
         consent.allowsAIProcessing
-            && LioLocalTranslation.usesPhone(offlineMode: LioOfflineModeFeature.enabledInBuild,
-                                             isOffline: LioNetworkStatus.shared.isOffline)
+            && (onPhoneOnly || LioLocalTranslation.usesPhone(offlineMode: LioOfflineModeFeature.enabledInBuild,
+                                                            isOffline: LioNetworkStatus.shared.isOffline))
     }
 
     private func translateOnPhone(_ attempt: Attempt) async {

@@ -5,7 +5,8 @@ _lio_tool_result) and the real harness run underneath.
 """
 from datetime import date
 import json
-from types import SimpleNamespace
+import os
+from types import MappingProxyType, SimpleNamespace
 import unittest
 from unittest import mock
 
@@ -41,7 +42,10 @@ class Worker:
             services=SimpleNamespace(national_subjects=frozenset({SUBJECT}) if national else frozenset()),
             buffered_streaming_scopes=frozenset({SCOPE}) if buffered else frozenset(),
             streaming_scopes=frozenset({SCOPE}) if streaming else frozenset(),
-            national_tools=json.loads(json.dumps(NATIONAL_TOOLS)), resolve_city=self._resolve)
+            national_tools=json.loads(json.dumps(NATIONAL_TOOLS)), resolve_city=self._resolve,
+            registrations={'model.tool_turn': ('model', 'the worker\'s own'), 'tool.weather': ('tool', 'the worker\'s own')})
+        # As in a RUN of the real worker: the exit made for this RUN, with the registry the RUN runs on.
+        self.budget_exit = SimpleNamespace(registrations=MappingProxyType(dict(self.tools.registrations)))
         self._city = city
 
     def _resolve(self, worker, binding, query):
@@ -316,6 +320,23 @@ class Tools(unittest.TestCase):
         run('Will it rain tomorrow?', worker, Legacy(previous=previous))
         self.assertEqual(worker.city_queries[0]['query'], '成都')
 
+    def test_a_city_inside_another_name_in_this_message_does_not_fall_back_to_an_older_city(self):
+        """Review of #2814 (R-2): after "我上周在北京", a question about 成都… was confirmed as Beijing."""
+        # Street food in Chengdu is Chengdu now, whatever was said before.
+        worker = self.weather_turn(tools_table={'tool.weather': WEATHER})
+        run('成都街头小吃推荐', worker, Legacy(texts=['我上周在北京']), locale='zh')
+        self.assertEqual(worker.city_queries[0]['query'], '成都')
+        # A street named after a city: which city is not known, and the older one is not looked up.
+        for text, previous in (('南京路怎么走', None), ('Where can I get Beijing duck?', None),
+                               ('苏州河边散步怎么样', dict(status='discussion', facts=dict(city=dict(value=dict(query='成都')))))):
+            worker = Worker(['Which city are you in?'])
+            run(text, worker, Legacy(texts=['我上周在北京'], previous=previous), locale='zh' if text.isascii() is False else 'en')
+            self.assertEqual(worker.city_queries, [], text)
+        # No city name in this message at all: the older message's city still counts.
+        worker = self.weather_turn(tools_table={'tool.weather': WEATHER})
+        run('明天会下雨吗', worker, Legacy(texts=['我上周在北京']), locale='zh')
+        self.assertEqual(worker.city_queries[0]['query'], '北京')
+
     def test_an_unresolved_city_is_no_city(self):
         for city in (None, ProviderUnknown('city lookup')):
             worker = Worker(['Which city do you mean?'], city=city)
@@ -450,7 +471,7 @@ class Trace(unittest.TestCase):
         worker = Worker(script, city=SHANGHAI, tools_table={'tool.weather': WEATHER})
         (binding, kind, name, fields), = self.traced('Will it rain in Shanghai tomorrow?', worker)
         self.assertEqual((binding.run_id, kind, name, fields['output'], fields['status']), ('run-1', 'note', 'harness.turn', 'answered', 'ok'))
-        self.assertEqual(fields['meta'], dict(chain='harness.0', prompt='lio-system.1', intents='intents.1'))
+        self.assertEqual(fields['meta'], dict(chain='harness.0', prompt='lio-system.1', intents='intents.2'))
         trace = fields['input']
         json.dumps(trace)
         # A call carries the operation key of its own row in the store, not the messages again; a withheld call has no row.
@@ -535,6 +556,45 @@ class BackToTheOldChain(unittest.TestCase):
             self.assert_old_chain(outcome, worker)
             self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=declined:profile intent=-'])
 
+    def test_a_run_whose_exits_are_not_the_workers_own_goes_back(self):
+        """Review of #2814 (R-1): runtime candidate text is never on worker.tools. It is on a copy made for one RUN, and
+        what the RUN carries is its exit's registry; so that registry decides, not the account."""
+        def bound(worker):  # real_services.runtime_registrations: every registration made anew over a copy
+            return {name: (kind, 'a copy bound to this RUN') for name, (kind, _) in worker.tools.registrations.items()}
+        def wrapped(worker):  # the simulator wraps the exits of its RUNs
+            return {**worker.tools.registrations, 'model.tool_turn': ('model', 'wrapped')}
+        for registry in (bound, wrapped, lambda worker: {}, lambda worker: None):
+            worker = Worker([])
+            self.assertIsNone(getattr(worker.tools, 'runtime_fragments', None))
+            worker.budget_exit = SimpleNamespace(registrations=registry(worker))
+            legacy = Legacy(error=AssertionError('nothing is read for such a RUN'))
+            outcome, lines = logged(self, lambda: run('Is the Forbidden City worth it?', worker, legacy))
+            self.assert_old_chain(outcome, worker)
+            self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=declined:profile intent=-'])
+        # An exit with no registry at all (the unregistered local exit) cannot carry the new chain's operations.
+        worker = Worker([])
+        worker.budget_exit = SimpleNamespace()
+        outcome, lines = logged(self, lambda: run('Is the Forbidden City worth it?', worker, Legacy()))
+        self.assert_old_chain(outcome, worker)
+        # The same account's ordinary RUN, on the worker's own exits, is answered by the new chain.
+        worker = Worker(['Yes, go early.'])
+        outcome, lines = logged(self, lambda: run('Is the Forbidden City worth it?', worker, Legacy()))
+        self.assertEqual(lines[-1], 'LIO_HARNESS_TURN run_id=run-1 outcome=answered intent=general')
+
+    def test_while_the_memory_mask_is_on_every_turn_goes_back(self):
+        """#2726 (CJ_LIO_MEMORY_MASK): the old answer path masks erased and stopped Memory in the history and records
+        what each answer was given; the history read by this module does not, so it does not answer while that is on."""
+        for value, new_chain in (('on', False), ('off', True), ('', True), ('ON', True)):
+            worker = Worker(['Yes, go early.'])
+            legacy = Legacy(error=AssertionError('nothing is read while the mask is on')) if not new_chain else Legacy()
+            with mock.patch.dict(os.environ, {'CJ_LIO_MEMORY_MASK': value}):
+                outcome, lines = logged(self, lambda: run('Is the Forbidden City worth it?', worker, legacy))
+            if new_chain:
+                self.assertEqual(lines[-1], 'LIO_HARNESS_TURN run_id=run-1 outcome=answered intent=general', value)
+            else:
+                self.assert_old_chain(outcome, worker)
+                self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=declined:memory_mask intent=-'])
+
     def test_an_error_before_anything_began_goes_back(self):
         worker = Worker([])
         outcome, lines = logged(self, lambda: run('Is the Forbidden City worth it?', worker, Legacy(error=KeyError('rows'))))
@@ -578,6 +638,23 @@ class CityTerm(unittest.TestCase):
                  (('I like shanghainese food',), None), (('guilinggao is a dessert',), None))
         for texts, expected in cases:
             self.assertEqual(host.city_term(texts), expected, texts)
+
+    def test_a_word_that_only_begins_like_a_street_or_a_gate_leaves_the_city(self):
+        """Review of #2814 (R-2): 街头, 街边, 门票, 菜市场 are not names the city is part of."""
+        for text, expected in (('成都街头小吃推荐', '成都'), ('西安门票多少钱', '西安'),
+                               ('上海菜市场在哪', '上海'), ('成都街边有什么吃的', '成都'), ('Shanghai street food?', '上海'),
+                               ('Best Chengdu street snacks?', '成都'),
+                               # Still inside another name, or not clear enough to say.
+                               # 路线 stays out: 上海南京路线 is a line of Nanjing Road, in Shanghai (review of #2858).
+                               ('北京路线怎么走', None), ('上海南京路线怎么走', '上海'),
+                               ('成都街上人多吗', None), ('北京路在广州', '广州'), ('西安门在哪', None), ('杭州菜好吃吗', None),
+                               ('去上海路上要多久', None), ('Which Shanghai street is best?', None)):
+            self.assertEqual(host.city_term((text,)), expected, text)
+
+    def test_which_texts_write_a_city_name_at_all(self):
+        for text, expected in (('南京路怎么走', True), ('I am on Nanjing Road', True), ('Where can I get Beijing duck?', True),
+                               ('我在上海', True), ('Is it far?', False), ('I like shanghainese food', False), ('', False)):
+            self.assertEqual(host.writes_a_city_name(text), expected, text)
 
 
 if __name__ == '__main__':

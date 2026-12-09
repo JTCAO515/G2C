@@ -386,6 +386,24 @@ class CommandLineTest(unittest.TestCase):
             done = [json.loads(x) for x in (root / 'cut/results.jsonl').read_text().splitlines()]
             self.assertEqual(len(done), len((root / 'full/results.jsonl').read_text().splitlines()))
 
+    def test_resume_counts_a_dialogue_whose_first_turn_hit_the_amap_cap_by_all_its_turns(self):
+        # #2897 review: an amap_cap row is not_applicable too, but its dialogue ran every turn
+        from eval.multiturn.__main__ import _complete_only
+        dialogue = {'id': 'd', 'sessions': [{'id': 's', 'turns': [
+            {'id': 't1', 'checks': [{'type': 'code', 'id': 'c'}]}, {'id': 't2', 'judged': False, 'checks': []},
+            {'id': 't3', 'checks': [{'type': 'code', 'id': 'c'}]}]}]}
+        judged = len(list(case_lib.judged_turns(dialogue)))
+        self.assertEqual(judged, 2)
+        capped = {'dialogue': 'd', 'rep': 1, 'verdict': 'not_applicable', 'missing': ['amap_cap'], 'flags': ['amap_cap']}
+        unjudged = {'dialogue': 'd', 'rep': 1, 'judged': False, 'flags': []}
+        passed = {'dialogue': 'd', 'rep': 1, 'verdict': 'pass', 'flags': []}
+        whole = [capped, unjudged, passed]
+        self.assertEqual(_complete_only(whole, [dialogue]), (whole, []))          # finished: kept, not rerun
+        half = [capped, unjudged]                                                  # stopped before t3
+        self.assertEqual(_complete_only(half, [dialogue]), ([], half))            # partial: rerun
+        missing = [{'dialogue': 'd', 'rep': 1, 'verdict': 'not_applicable', 'missing': ['memory_page']}] * judged
+        self.assertEqual(_complete_only(missing, [dialogue]), (missing, []))      # missing capability: as before
+
     def test_resume_twice_still_counts_money_spent_on_partial_dialogues(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder) / 'r'
@@ -472,6 +490,143 @@ class ProfileTest(unittest.TestCase):
             self.assertEqual(check_amap_key(live, 'reminders 999'), live)
             self.assertEqual(check_amap_key(other, None), other)
         self.assertEqual(keychain.LIVE_AMAP_FINGERPRINTS, {'5086f9598d68'})
+
+    def test_amap_daily_cap_is_shared_and_kept_per_shanghai_day(self):
+        # reminders 590: the live AMap key at most 100 calls a day across runs, counted on this machine.
+        from datetime import datetime, timedelta, timezone
+        from eval.multiturn.amap_quota import AmapQuota
+        clock = [datetime(2026, 12, 9, 15, 59, tzinfo=timezone.utc)]          # 23:59 in Shanghai
+        with tempfile.TemporaryDirectory() as folder:
+            state = Path(folder, 'amap.json')
+            first, second = AmapQuota(3, state, lambda: clock[0]), AmapQuota(3, state, lambda: clock[0])
+            self.assertEqual([first.take(), first.take(), second.take(), second.take()], [True, True, True, False])
+            self.assertEqual((first.calls, second.calls, second.refused), (2, 1, 1))
+            self.assertEqual(json.loads(state.read_text()), {'2026-12-09': 3})
+            clock[0] += timedelta(minutes=2)                                    # 00:01 the next day in Shanghai
+            self.assertTrue(second.take())
+            self.assertEqual(json.loads(state.read_text()), {'2026-12-10': 1})
+            # #2897 review: an unreadable count stops the run, never starts again from 0
+            for broken in ('not json', '', '[]', '{"2026-12-10": "100"}', '{"2026-12-10": -1}', '{"2026-12-10": true}'):
+                with self.subTest(broken=broken):
+                    state.write_text(broken)
+                    with self.assertRaises(SystemExit):
+                        second.take()
+                    self.assertEqual(state.read_text(), broken)            # left as it was for a person to check
+            # a failed write keeps the old count
+            state.write_text(json.dumps({'2026-12-10': 2}))
+            with patch('eval.multiturn.amap_quota.os.fsync', side_effect=OSError('disk full')):
+                with self.assertRaises(OSError):
+                    second.take()
+            self.assertEqual(json.loads(state.read_text()), {'2026-12-10': 2})
+
+    def test_amap_connections_are_counted_by_path_and_refused_over_the_cap(self):
+        import asyncio
+        from eval.multiturn.amap_quota import AmapQuota, metered
+        opened, written = [], []
+
+        class Writer:
+            def write(self, data):
+                written.append(data)
+
+        async def fake_open(host, port, *args, **kwargs):
+            opened.append(host)
+            return object(), Writer()
+
+        async def use(host, request):
+            _, writer = await asyncio.open_connection(host, 443)
+            writer.write(request)
+
+        with tempfile.TemporaryDirectory() as folder, patch.object(asyncio, 'open_connection', fake_open):
+            quota = AmapQuota(2, Path(folder, 'amap.json'))
+            with metered(quota):
+                asyncio.run(use('restapi.amap.com', b'GET /v3/config/district?key=SECRET&keywords=x HTTP/1.1\r\nHost: a\r\n\r\n'))
+                asyncio.run(use('restapi.amap.com', b'GET /v5/place/text?key=SECRET HTTP/1.1\r\n\r\n'))
+                asyncio.run(use('dashscope.example', b'POST /v1 HTTP/1.1\r\n\r\n'))      # other hosts: not counted
+                with self.assertRaises(ConnectionRefusedError):
+                    asyncio.run(use('restapi.amap.com', b'GET /v3/config/district HTTP/1.1\r\n\r\n'))
+            self.assertIs(asyncio.open_connection, fake_open)                    # put back after the run
+        self.assertEqual(opened, ['restapi.amap.com', 'restapi.amap.com', 'dashscope.example'])
+        self.assertEqual(len(written), 3)                                          # the request itself still goes out
+        ledger = quota.ledger()
+        self.assertEqual(ledger, dict(calls=2, refused=1, by_path={'/v3/config/district': 1, '/v5/place/text': 1},
+                                      daily_cap=2))
+        self.assertNotIn('SECRET', json.dumps(ledger))
+
+    def test_the_eval_chain_never_wires_the_taxi_search(self):
+        # reminders 590: the DiDi taxi search (50 a day) stays for the live app; only deploy/hk wires it.
+        root = Path(__file__).resolve().parents[1]
+        for path in root.glob('*.py'):
+            imports = [line for line in path.read_text(encoding='utf-8').splitlines()
+                       if line.strip().startswith(('import ', 'from '))]
+            for name in ('taxi_runtime', 'taxi_tools', 'didi_mcp', 'DiDi'):
+                self.assertFalse([line for line in imports if name in line], path.name)
+
+    def test_a_turn_over_the_amap_cap_is_not_judged(self):
+        from eval.multiturn.runner import TurnOutcome
+
+        class Capped(FakeChain):
+            def send(self, handle, session, turn):
+                outcome = super().send(handle, session, turn)
+                outcome.flags = ['amap_cap']
+                return outcome
+
+        judge = FakeJudge()
+        with tempfile.TemporaryDirectory() as folder:
+            rows = run(Capped(), judge, [RunnerTest.dialogue(self)], reps=1, out_dir=folder)
+        judged = [r for r in rows if r['judged']]
+        self.assertTrue(judged)
+        self.assertEqual({(r['verdict'], tuple(r['missing']), tuple(r['flags'])) for r in judged},
+                         {('not_applicable', ('amap_cap',), ('amap_cap',))})
+        self.assertEqual(summarize(rows, reps=1)['applicable_turns'], 0)
+        self.assertEqual(TurnOutcome(None, 'completed').flags, [])
+
+    def test_amap_cap_counts_per_repetition(self):
+        # #2897 review: with 2 repetitions only the capped one is left out, and the turn is not in "every time"
+        from eval.multiturn.runner import TurnOutcome
+
+        def chain(capped_rep):
+            class Capped(FakeChain):
+                def open(self, dialogue, rep, out_dir):
+                    self.rep = rep
+                    return super().open(dialogue, rep, out_dir)
+
+                def send(self, handle, session, turn):
+                    outcome = super().send(handle, session, turn)
+                    if self.rep == capped_rep:
+                        outcome.flags = ['amap_cap']
+                    return outcome
+            return Capped()
+
+        for capped_rep in (1, 2):
+            with self.subTest(capped_rep=capped_rep), tempfile.TemporaryDirectory() as folder:
+                rows = run(chain(capped_rep), FakeJudge(), [RunnerTest.dialogue(self)], reps=2, out_dir=folder)
+                summary = summarize(rows, reps=2)
+                judged = [r for r in rows if r['judged']]
+                kept = [r for r in judged if 'amap_cap' not in r['flags']]
+                self.assertEqual(summary['runs']['n'], len(kept))                   # the capped run is not a failure
+                self.assertEqual(summary['runs']['pass'], sum(r['verdict'] == 'pass' for r in kept))
+                self.assertEqual(summary['applicable_turns'], len({(r['session'], r['turn']) for r in kept}))
+                self.assertEqual(summary['all_reps_pass']['n'], 0)                  # one repetition is missing
+                self.assertEqual(summary['amap_cap'], {'runs': len(judged) - len(kept),
+                                                       'turns': len({(r['session'], r['turn']) for r in judged})})
+        with tempfile.TemporaryDirectory() as folder:                              # no cap: as before
+            rows = run(FakeChain(), FakeJudge(), [RunnerTest.dialogue(self)], reps=2, out_dir=folder)
+        self.assertEqual(summarize(rows, reps=2)['amap_cap'], {'runs': 0, 'turns': 0})
+        self.assertEqual(TurnOutcome(None, 'completed').flags, [])
+
+    def test_amap_ledger_in_the_report(self):
+        from eval.multiturn.report import markdown
+        with tempfile.TemporaryDirectory() as folder:
+            rows = run(FakeChain(), FakeJudge(), [RunnerTest.dialogue(self)], reps=1, out_dir=folder)
+        summary = summarize(rows, reps=1)
+        summary['amap_cap'] = {'runs': 2, 'turns': 1}
+        summary['ledger'] = dict(answer={}, judge=None,
+                                 amap=dict(calls=3, refused=1, by_path={'/v3/config/district': 3}, daily_cap=100))
+        meta = dict(chain='fake', profile='p', mode='fixture', judge='fake:x', reps=1, splits=['optimize'],
+                    cases_digest='0' * 16, source_commit='0' * 12, started='s', finished='f')
+        text = markdown(summary, meta, [])
+        self.assertIn('高德到了评测日上限**：2 次判次（1 个轮次）没判', text)
+        self.assertIn('高德记账（现网 key，评测日上限 100）：3 次，被日上限拒绝 1 次；按接口：/v3/config/district 3', text)
 
     def test_live_mode_needs_an_approval_record(self):
         from eval.multiturn.local_chain import LocalChain
@@ -653,6 +808,31 @@ class EvidenceTest(unittest.TestCase):
         out, stopped = rejudge(rows, [dialogue], Spy(), '.', max_cny=Decimal('0.025'))
         self.assertEqual(len(out), 2)
         self.assertIn('上限', stopped)
+
+    def test_rejudge_leaves_an_amap_capped_turn_unjudged_but_in_the_history(self):
+        # #2897: the capped turn was answered, only not judged; the next turn's judge must see it
+        from eval.multiturn.rejudge import rejudge
+        seen = []
+
+        class Spy:
+            name = 'spy'
+
+            def judge(self, context, turn, answer, questions):
+                from eval.multiturn.judge import Verdicts
+                seen.append((turn['id'], [h['user'] for h in context['history']]))
+                return Verdicts({q['id']: {'verdict': 'pass', 'reason': ''} for q in questions}, Decimal('0.01'))
+
+        def turn(tid, user):
+            return {'id': tid, 'user': user, 'checks': [{'id': 'expect', 'type': 'judge', 'category': 'followup',
+                                                         'question': 'ok?'}], 'triggers': {}}
+        dialogue = {'id': 'd', 'setup': {}, 'sessions': [{'id': 's1', 'turns': [turn('t1', 'a'), turn('t2', 'b')]}]}
+        capped = {'dialogue': 'd', 'rep': 1, 'session': 's1', 'turn': 't1', 'user': 'a', 'answer': 'xa',
+                  'verdict': 'not_applicable', 'missing': ['amap_cap'], 'flags': ['amap_cap']}
+        rows = [capped, {'dialogue': 'd', 'rep': 1, 'session': 's1', 'turn': 't2', 'user': 'b', 'answer': 'xb'}]
+        out, stopped = rejudge(rows, [dialogue], Spy(), '.')
+        self.assertIsNone(stopped)
+        self.assertEqual(seen, [('t2', ['a'])])
+        self.assertEqual(out[0], capped)
 
     def test_product_code_must_come_from_this_checkout(self):
         from types import SimpleNamespace
