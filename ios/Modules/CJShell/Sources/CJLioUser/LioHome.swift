@@ -635,9 +635,7 @@ public struct LioHome<MenuContent: View>: View {
                     // #2644: the journey is read (and earlier writes settled) when the Trips tab shows or the session
                     // changes; the phone's own list or the chat's trips changing reads nothing.
                     guard let journeyClient, journeyRead.shown else { return }
-                    let store = journeySource.store(client: journeyClient, session: journeyRead.session)
-                    await store.refresh(owner: journeyRead.session)
-                    await store.reconcile()
+                    await journeySource.refresh(client: journeyClient, session: journeyRead.session)
                 }
         } else {
             LioTripsView(itineraries: conversation.itineraries, language: language, library: tripLibrary,

@@ -205,7 +205,11 @@ def conservative(request, state, route, draft, problems, fact_cards, *, recheck)
     # A message the provider's moderation refused is not put on a card for someone else to read.
     refused = any(problem.code == 'content_filter' for problem in problems)
     if route.intent.key in ASK_NEARBY and state.city is not None and not refused:
-        return Conservative(ASK_LEAD[language], 'ask_card', cards=(ask_card(request, route),))
+        from .checks import share_leaks
+        card = ask_card(request, route)
+        # The card is read by someone else: a card that would carry private details is not offered (#2656 share_safe).
+        if not share_leaks(card, request, state):
+            return Conservative(ASK_LEAD[language], 'ask_card', cards=(card,))
     seen, channels = set(), []
     for source in (source for card in fact_cards if route.intent.key in ASK_OFFICIAL for source in card.sources):
         if source.url and source.url not in seen:
