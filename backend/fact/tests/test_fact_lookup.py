@@ -30,6 +30,8 @@ def test_the_definition_lists_every_topic_and_takes_only_known_arguments():
     ({}, 'Unknown topic'),
     ({'topic': 'entry.country'}, 'needs "passport"'),
     ({'topic': 'attraction.booking', 'city': '北京'}, 'needs "place"'),
+    ({'topic': 'attraction.booking', 'place': '故宫'}, 'needs "city"'),
+    ({'topic': 'booking.passport_booking.none'}, 'Unknown topic'),
     ({'topic': 'payment', 'when': 'now'}, 'Send an object'),
     ({'topic': 'payment', 'city': ''}, 'short non-empty string'),
     ({'topic': 'payment', 'city': 3}, 'short non-empty string'),
@@ -47,8 +49,10 @@ def test_entry_rules_one_policy_type_at_a_time():
     assert all(url.startswith('https://') and title.endswith('（2026-12-08核对）') for _, title, url in result.sources)
     _, body = call(topic='entry.transit', passport='智利')
     assert [card['key'] for card in body['cards']] == ['entry.transit.240h']
-    _, body = call(topic='entry.visa_free', passport='AL')
-    assert body['status'] == 'not_applicable' and 'entry.country' in body['text']
+    # Not on this policy's list: the passport's own card, never a bare "does not apply" (#2821 review B1).
+    for passport, key in (('AL', 'entry.country.al'), ('Singapore', 'entry.country.sg'), ('USA', 'entry.country.us')):
+        result, body = call(topic='entry.visa_free', passport=passport)
+        assert [card['key'] for card in body['cards']] == [key] and result.sources
     _, body = call(topic='entry.arrival_card')
     assert [card['key'] for card in body['cards']] == ['entry.arrival_card']
     _, body = call(topic='entry.country', passport='GB', locale='en')
@@ -124,3 +128,27 @@ def test_call_never_raises_and_returns_plain_data():
     with mock.patch('cj_fact.card_lookup._catalogue', side_effect=OSError('disk')):
         ok, payload = card_lookup.call({'topic': 'payment'}, TODAY)
     assert not ok and 'not available' in payload['error']
+
+
+def test_passport_names_people_use():
+    for name, key in (('UK', 'entry.country.gb'), ('U.K.', 'entry.country.gb'), ('英国', 'entry.country.gb'),
+                      ('US', 'entry.country.us'), ('Korea', 'entry.country.kr'), ('Czechia', 'entry.country.cz')):
+        _, body = call(topic='entry.country', passport=name)
+        assert body['status'] == 'found' and body['cards'][0]['key'] == key, name
+
+
+def test_without_a_city_only_nationwide_cards_or_a_request_for_the_city():
+    _, body = call(topic='transport')
+    assert body['cards'] and all(not card['key'].startswith(('transport.beijing', 'transport.chengdu', 'transport.shanghai'))
+                                 for card in body['cards'])
+    result = lookup({'topic': 'entry.visa_channel'}, today=TODAY, locale='en')
+    body = json.loads(result.content)
+    assert not result.ok and body['cities'] == ['guangzhou'] and 'send "city"' in body['error']
+
+
+def test_a_malformed_catalogue_is_unavailable_not_an_exception():
+    from unittest import mock
+    with mock.patch('cj_fact.card_lookup._catalogue', side_effect=KeyError('title')):
+        ok, payload = card_lookup.call({'topic': 'payment'}, TODAY)
+        assert not ok and 'not available' in payload['error']
+        assert 'enum' not in definition()['function']['parameters']['properties']['topic']

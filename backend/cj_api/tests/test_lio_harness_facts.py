@@ -74,6 +74,12 @@ class FactCards(unittest.TestCase):
         self.assertEqual(result.trace['cards'], ['beijing.palace-museum'])
         self.assertIn('[beijing.palace-museum] ', tail)
 
+    def test_a_broken_card_catalogue_falls_back_to_the_old_block(self):
+        import cj_fact.card_adapters
+        with mock.patch.object(cj_fact.card_adapters, 'all_cards', side_effect=KeyError('title')):
+            result, tail = turn('北京故宫需要提前预约吗')
+        self.assertEqual(result.trace['cards'], ['beijing.palace-museum'])
+
     def test_collect_cards_keeps_its_signature(self):
         from cj_api.lio_harness import router
         from cj_api.lio_harness.gate import safety_gate

@@ -27,7 +27,15 @@ MAX_CARDS = 3  # cards in one tool result
 ENTRY_TOPICS = {'entry.visa_free': 'visa_free', 'entry.transit': 'transit'}
 NEEDS_PASSPORT = frozenset(('entry.country',))
 NEEDS_PLACE = frozenset(('attraction.booking',))
+NEEDS_CITY = NEEDS_PLACE  # a place name alone can be a homonym in another city (#2453)
 
+# Common names the rules file does not spell out; mapped to ISO codes, checked against the list as usual.
+_PASSPORT_ALIASES = {
+    'uk': 'gb', 'britain': 'gb', 'great britain': 'gb', 'england': 'gb', 'united kingdom of great britain and northern ireland': 'gb',
+    'british': 'gb', '英国': 'gb', 'usa': 'us', 'america': 'us', 'united states of america': 'us', 'american': 'us',
+    '美国': 'us', 'korea': 'kr', 'south korea': 'kr', 'republic of korea': 'kr', '韩国': 'kr', 'czechia': 'cz',
+    'czech republic': 'cz', 'holland': 'nl', 'the netherlands': 'nl', 'uae': 'ae', 'russia': 'ru',
+}
 _EXTRA_CITIES = {'guangzhou': ('guangzhou', '广州', '广州市', '440100'), 'xian': ('西安',)}
 
 
@@ -58,7 +66,12 @@ def topics():
 
 
 def definition():
-    """The tool definition, in the format of real_services.NATIONAL_TOOLS."""
+    """The tool definition, in the format of real_services.NATIONAL_TOOLS. Without a readable catalogue the topic is
+    a plain string; call() then answers that the facts are unavailable."""
+    try:
+        topic = {'type': 'string', 'enum': list(topics())}
+    except Exception:
+        topic = {'type': 'string'}
     return {'type': 'function', 'function': {
         'name': NAME,
         'description': ('Get one reviewed fact card: visa-free entry, transit, the arrival card, attraction booking, '
@@ -66,7 +79,7 @@ def definition():
                         'its conclusion, conditions, what it does not cover ("unknown"), its sources and the day it was '
                         'checked. Quote it; never fill an unknown from memory. Entry topics take one policy type each.'),
         'parameters': {'type': 'object', 'additionalProperties': False, 'required': ['topic'], 'properties': {
-            'topic': {'type': 'string', 'enum': list(topics())},
+            'topic': topic,
             'passport': {'type': 'string', 'description': 'Issuing country of the passport, as the traveler said it '
                                                           '(name or ISO code). Needed for entry.country.'},
             'city': {'type': 'string', 'description': 'City name, in Chinese or English.'},
@@ -89,7 +102,8 @@ def _passport(value):
     if value is None:
         return None
     from .arrival import load_rules
-    key = value.strip().casefold()
+    key = value.strip().casefold().replace('.', '')
+    key = _PASSPORT_ALIASES.get(key, key)
     for row in load_rules()['countries']:
         if key in {row['code'].casefold(), row['name']['zh'].casefold(), row['name']['en'].casefold()}:
             return 'rules', row['code']
@@ -161,6 +175,8 @@ def lookup(arguments, *, today, locale):
     city = _city(arguments.get('city'))
     if topic in NEEDS_PASSPORT and passport is None:
         return _error('This topic needs "passport": ask the traveler which country issued their passport.')
+    if topic in NEEDS_CITY and city is None:
+        return _error('This topic needs "city": the city the place is in.')
     if topic in NEEDS_PLACE and not arguments.get('place'):
         return _error('This topic needs "place": the attraction name.')
     if passport and passport[0] == 'other' and topic.startswith('entry.') and topic != 'entry.arrival_card':
@@ -178,14 +194,20 @@ def lookup(arguments, *, today, locale):
         if passport and topic in ENTRY_TOPICS | {'entry.country': None}:
             chosen = [card for card in chosen if passport[1] in card.countries]
             if not chosen and topic in ENTRY_TOPICS:
-                return Result(True, json.dumps({'status': 'not_applicable', 'text': (
-                    '名单里没有适用于这本护照的这类政策。这本护照的全部情况请查 entry.country。' if locale == 'zh' else
-                    'No policy of this type on the list applies to this passport. For everything about this passport, '
-                    'look up entry.country.')}, ensure_ascii=False), ())
+                # Not on this policy's list says nothing about other arrangements (a bilateral agreement, say):
+                # the answer is the passport's own card, which lists what applies and leaves the rest to the
+                # official channel, never "a visa is needed" by omission (#2821 review).
+                chosen = [card for card in by_topic.get('entry.country', ()) if passport[1] in card.countries]
         if city is not None:
             # A city-specific card for this city first, then nationwide ones; other cities' cards are left out.
             chosen = sorted((card for card in chosen if not card.cities or city in card.cities),
                             key=lambda card: not card.cities)
+        else:
+            # No city: nationwide cards only, never another city's card; with none, ask for the city.
+            local = sorted({slug for card in chosen for slug in card.cities})
+            chosen = [card for card in chosen if not card.cities]
+            if not chosen and local:
+                return _error('This topic is city by city: send "city".', cities=local)
     if not chosen:
         return Result(True, json.dumps({'status': 'not_found', 'text': (
             '没有经过核实的资料，这一项未知，请以官方为准。' if locale == 'zh' else
@@ -203,7 +225,7 @@ def call(arguments, today, locale='en'):
     """The tool entry point for the new chain's ToolPort: (ok, payload). Never raises; payload is plain JSON data."""
     try:
         result = lookup(arguments, today=today, locale=locale if locale in ('zh', 'en') else 'en')
-    except (FactFailure, OSError, ValueError):
+    except Exception:  # a broken data file must not break the turn: the model is told the facts are unavailable
         return False, {'error': 'The reviewed facts are not available right now. Answer without them and say what '
                                 'you could not confirm.'}
     payload = json.loads(result.content)

@@ -30,7 +30,7 @@ def _fact_cards():
     from cj_fact.policy import FactFailure
     try:
         return {card.source_id: card for card in all_cards()}
-    except (FactFailure, OSError) as error:
+    except Exception as error:  # any failure falls back to the old block text, never fails the turn
         code = error.args[0] if isinstance(error, FactFailure) and error.args and isinstance(error.args[0], str) else type(error).__name__
         _audit.info('LIO_HARNESS_FACT_CARDS_UNAVAILABLE code=%s', code if code.isidentifier() else 'unknown')
         return {}
