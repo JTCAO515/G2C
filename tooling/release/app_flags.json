@@ -114,14 +114,6 @@
       "plist": "G2CMemoryNoteEnabled"
     },
     {
-      "setting": "G2C_AUTOSAVE_NOTICE_ENABLED",
-      "plist": "G2CAutosaveNoticeEnabled"
-    },
-    {
-      "setting": "G2C_AUTOSAVE_UNDO_ENABLED",
-      "plist": "G2CAutosaveUndoEnabled"
-    },
-    {
       "setting": "G2C_TRIP_MEMORY_LABEL_ENABLED",
       "plist": "G2CTripMemoryLabelEnabled"
     },
@@ -159,7 +151,8 @@
     { "setting": "G2C_APPLE_REVOCATION_ENABLED", "plist": "G2CAppleRevocationEnabled" },
     { "setting": "G2C_SPLASH_E_ENABLED", "plist": "G2CSplashEEnabled" },
     { "setting": "G2C_SIGN_IN_HANDOFF_ENABLED", "plist": "G2CSignInHandoffEnabled" },
-    { "setting": "G2C_JOURNEY_ENABLED", "plist": "G2CJourneyEnabled" }
+    { "setting": "G2C_JOURNEY_ENABLED", "plist": "G2CJourneyEnabled" },
+    { "setting": "G2C_OFFLINE_MODE_ENABLED", "plist": "G2COfflineModeEnabled" }
   ],
   "release": {
     "about": "The TestFlight build tooling/release/build_app.py makes. The coordinating thread updates build, previous and on before each release; turning a flag on for a build is JT's decision.",

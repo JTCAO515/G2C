@@ -15,6 +15,8 @@ protocol LioTripChangeJourney: AnyObject {
     func decline(proposalRef: String, actionID: String) async -> LioJourneyStore.Outcome
     func undo(actionID: String) async -> LioJourneyStore.Outcome
     func reconcile() async
+    /// The outcome `reconcile()` learned for this id, once.
+    func takeSettled(_ id: String) -> LioJourneyStore.Settled?
 }
 
 extension LioJourneyStore: LioTripChangeJourney {
@@ -54,9 +56,14 @@ final class LioTripChangeFlow {
         /// The traveler turned the whole proposal down.
         case declined
         case undone
+        /// The undo was not saved: the accepted version stays.
+        case undoFailed(reason: String)
     }
 
     let proposalRef: String
+    /// The proposal's summary as the server wrote it, when the display rules permit it (else empty: the card shows
+    /// none).
+    let summary: String
     private(set) var changes: [LioTripChange]
     private(set) var decisions: [Int: Decision]
     private(set) var status: Status?
@@ -68,6 +75,8 @@ final class LioTripChangeFlow {
     @ObservationIgnored private let language: LioLanguage
     /// The write on its way, kept with its id until its outcome is known.
     @ObservationIgnored private var pending: Pending?
+    /// One `refresh()` at a time: the card calls it when it appears and every 5 s while the outcome is unknown.
+    @ObservationIgnored private var refreshing = false
 
     private struct Pending {
         enum Kind: Equatable { case accept, decline, undo }
@@ -85,6 +94,7 @@ final class LioTripChangeFlow {
          makeID: @escaping @MainActor () -> String = { JourneyV1.newActionID() }) {
         let changes = LioTripChange.changes(of: proposal)
         self.proposalRef = proposal.proposalRef
+        self.summary = LioTripDisplayText.permits(proposal.summary) ? proposal.summary : ""
         self.changes = changes
         self.decisions = Dictionary(changes.map { ($0.op, Decision.open) }, uniquingKeysWith: { first, _ in first })
         self.journey = journey
@@ -112,7 +122,8 @@ final class LioTripChangeFlow {
     }
 
     var canUndo: Bool {
-        guard status == .saved, let version = acceptedVersion else { return false }
+        guard status == .saved || { if case .undoFailed = status { true } else { false } }(),
+              let version = acceptedVersion else { return false }
         return journey.currentTripVersion == version
     }
 
@@ -199,31 +210,37 @@ final class LioTripChangeFlow {
         settle(await journey.undo(actionID: id))
     }
 
-    /// A write whose outcome was unknown, once the store's reconciliation settled its id (it read the journey again):
-    /// - accept / decline: the same request with the same id; the server answers with what it recorded (section 6);
-    /// - undo: not sent again (its body names the version undone, which the new read no longer shows): it was saved
-    ///   exactly when the trip is no longer at the version it undid.
-    /// While the id is still unsettled nothing is sent.
+    /// A write whose outcome was unknown, once the store's reconciliation settled its id: the outcome it learned is
+    /// shown as it is (saved, or not saved; not found after the in-flight window is not saved, and the traveler may
+    /// send again, with a new id). While the id is still unsettled nothing is sent.
+    ///
+    /// Without a learned outcome (taken elsewhere), an accept or decline is sent again with the same id and the same
+    /// body, and the server answers with what it recorded (section 6); an undo is not (its body names the version it
+    /// undoes, which the store no longer shows) and counts as not saved.
     func refresh() async {
-        guard status == .unknown, let pending else { return }
+        guard status == .unknown, !refreshing, let pending else { return }
+        refreshing = true
+        defer { refreshing = false }
         await journey.reconcile()
-        guard !journey.unresolved.contains(pending.id) else { return }
-        switch pending.kind {
-        case .accept:
-            guard let confirmation = pending.confirmation else { return }
-            status = .working
-            settle(await journey.accept(proposalRef: proposalRef, opIDs: pending.ops.sorted(), confirmation: confirmation,
-                                        actionID: pending.id))
-        case .decline:
-            status = .working
-            settle(await journey.decline(proposalRef: proposalRef, actionID: pending.id))
-        case .undo:
-            self.pending = nil
-            if let version = pending.undoing, let now = journey.currentTripVersion, now != version {
-                acceptedVersion = nil
-                status = .undone
-            } else {
-                status = .failed(reason: "")
+        // Settled meanwhile (another tap, the card coming back): nothing more to do here.
+        guard status == .unknown, self.pending?.id == pending.id, !journey.unresolved.contains(pending.id) else { return }
+        switch journey.takeSettled(pending.id) {
+        case .result(let result)?:
+            settle(result.state == .saved || result.state == .proposed ? .saved(result) : .notSaved(result))
+        case .missing?:
+            settle(.failed(.unknownAction))
+        case nil:
+            switch pending.kind {
+            case .accept:
+                guard let confirmation = pending.confirmation else { return }
+                status = .working
+                settle(await journey.accept(proposalRef: proposalRef, opIDs: pending.ops.sorted(),
+                                            confirmation: confirmation, actionID: pending.id))
+            case .decline:
+                status = .working
+                settle(await journey.decline(proposalRef: proposalRef, actionID: pending.id))
+            case .undo:
+                settle(.failed(.unknownAction))
             }
         }
     }
@@ -284,12 +301,14 @@ final class LioTripChangeFlow {
             self.pending = nil
         case .notSaved(let result):
             self.pending = nil
-            status = .failed(reason: Self.reason(result.reason, language))
+            let reason = Self.reason(result.reason, language)
+            status = pending.kind == .undo ? .undoFailed(reason: reason) : .failed(reason: reason)
         case .unknown:
             status = .unknown
         case .failed(let failure):
             self.pending = nil
-            status = .failed(reason: Self.reason(failure, language))
+            let reason = Self.reason(failure, language)
+            status = pending.kind == .undo ? .undoFailed(reason: reason) : .failed(reason: reason)
         }
     }
 
@@ -307,13 +326,16 @@ final class LioTripChangeFlow {
         case .failed(let reason)?: LioStatusCopy.line(.tripSave, .failed, label: title, reason: reason, language)
         case .declined?: language.text("You turned these changes down. Your trip is as it was.", "这些修改你没有采用，行程没有变。")
         case .undone?: language.text("Undone. Your trip is back to how it was before.", "已撤销，行程回到修改之前的样子。")
+        case .undoFailed(let reason)?:
+            reason.isEmpty ? language.text("Could not undo the changes.", "没能撤销这次修改。")
+                           : language.text("Could not undo the changes: \(reason)", "没能撤销这次修改：\(reason)")
         }
     }
 
     var tone: LioStatusTone? {
         switch status {
         case .saved?: .done
-        case .failed?: .failed
+        case .failed?, .undoFailed?: .failed
         case .unknown?, .review?, .declined?, .undone?: .waiting
         case nil, .working?: nil
         }
