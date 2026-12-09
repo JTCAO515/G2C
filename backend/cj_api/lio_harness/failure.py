@@ -41,8 +41,8 @@ TRIMMED_NOTE = {
 }
 ASK_LEAD = {
     'zh': '这个问题我现在给不出可靠的回答。下面这张卡可以直接给工作人员或身边的人看，请他们帮你。',
-    'en': 'I can’t give you a reliable answer to this right now. The card below asks, in Chinese, for help with your '
-          'question: staff or someone nearby can read it.',
+    'en': 'I can’t give you a reliable answer to this right now. Hand the card below to staff or someone nearby: it '
+          'asks them, in Chinese, to help with your question.',
 }
 OFFICIAL_LEAD = {
     'zh': '这个问题我现在给不出可靠的回答，请以官方渠道为准：',
