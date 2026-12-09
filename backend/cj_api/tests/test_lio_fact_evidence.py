@@ -19,6 +19,8 @@ PLACE_DETAIL = json.dumps(dict(status='ok', item=dict(id='B000A8UIN8', name='故
                                                       cost='60', website='https://www.dpm.org.cn',
                                                       business=dict(opentime_week='Tue-Sun 8:30 a.m.-5:00 p.m.'))),
                           ensure_ascii=False)
+WEATHER_SUMMER = json.dumps(dict(status='ok', forecasts=[dict(date='2026-07-10', day_temp=30, night_temp=24, text='晴'),
+                                                         dict(date='2026-07-11', day_temp=15, night_temp=7, text='雨')]))
 PLACE_ROUTE = json.dumps(dict(status='ok', mode='driving', distance_m=5200, duration_s=1500, taxi_cost='32'))
 WEATHER = json.dumps(dict(status='ok', forecasts=[dict(date='2026-12-10', day_temp=3, night_temp=-6, text='晴')]))
 FACT = json.dumps(dict(status='ok', excerpts=[
@@ -45,11 +47,14 @@ class EvidenceIndex(unittest.TestCase):
         detail = index([PLACE_DETAIL])
         self.assertIn('01085007421', detail.phones)
         self.assertTrue({510, 1020} <= detail.times)
-        self.assertIn(60.0, detail.numbers)
+        self.assertIn(60.0, detail.prices)
         self.assertIn(('dpm.org.cn', ''), detail.urls)
-        self.assertIn(32.0, index([PLACE_ROUTE]).numbers)
-        self.assertIn(-6.0, index([WEATHER]).numbers)
-        self.assertNotIn(8.0, search.numbers)  # B5: no number is taken out of 08:30, a date or an id
+        route, weather = index([PLACE_ROUTE]), index([WEATHER])
+        self.assertIn(32.0, route.prices)  # taxi_cost is a fare
+        # C1: a distance, a duration or a temperature is not a price, a stay or a discount
+        for found in (route, weather):
+            self.assertFalse(found.prices - {32.0} or found.day_numbers or found.percent_numbers)
+        self.assertNotIn(8.0, search.prices)  # B5: no number is taken out of 08:30, a date or an id
         self.assertIn(('hour', 240.0), index([FACT]).days)
         self.assertIn(('nia.gov.cn', 'n741440/n741567/c1731181/content.html'), index([FACT]).urls)
         visitor = index([VISITOR_FACT])
@@ -223,6 +228,28 @@ class Comparison(unittest.TestCase):
             ('故宫开到20:30。', [place], [('time', '20:30')]),
             ('The museum closes at 8:30 pm.', [place], [('time', '8:30 pm')]),
             ('It is open until 5 a.m.', [place], [('time', '5 a.m')]),
+            # C1: a temperature, a distance or a duration in the lookup is not a price, a stay or a discount
+            ('免签可停留30天。', [WEATHER_SUMMER, PLACE_ROUTE], [('days', '30天')]),
+            ('The visa-free stay is 15 days.', [WEATHER_SUMMER, PLACE_ROUTE], [('days', '15 days')]),
+            ('需提前7天预约。', [WEATHER_SUMMER, PLACE_ROUTE], [('days', '7天')]),
+            ('门票30元。', [WEATHER_SUMMER, PLACE_ROUTE], [('money', '30元')]),
+            ('Tickets are ¥24.', [WEATHER_SUMMER, PLACE_ROUTE], [('money', '¥24')]),
+            ('学生票享受30%优惠。', [WEATHER_SUMMER, PLACE_ROUTE], [('percent', '30%')]),
+            ('Refund up to 24 hours before.', [WEATHER_SUMMER, PLACE_ROUTE], [('days', '24 hours')]),
+            # C1: a 0 under "ticket_ordering", "ticket_count" or a taxi fare is not free entry
+            ('免费参观。', ['{"ticket_ordering":"0","ticket_count":0,"taxi_cost":0}'], [('money', '免费参观')]),
+            # C2: a daily opening time is a time, and a daily ticket price is a price
+            ('每天9:00-17:00开放。', [], [('time', '9:00'), ('time', '17:00')]),
+            ('开放时间：每天9:00-17:00。', [], [('time', '9:00'), ('time', '17:00')]),
+            ('营业时间每天10:00-22:00。', [], [('time', '10:00'), ('time', '22:00')]),
+            ('每天8点半开门。', [], [('time', '8点半')]),
+            ('周二至周日每天9:00开馆。', [], [('time', '9:00')]),
+            ('门票每天60元。', [], [('money', '60元')]),
+            # notes 1 and 2: a ticket price beside an estimate in another clause; a bare "where"
+            ('门票80元，地铁3元左右。', [], [('money', '80元')]),
+            ('门票80元，部分时段60元。', [], [('money', '80元')]),
+            ('The Palace Museum, where tickets are ¥60, opens at 8:30.', [], [('time', '8:30'), ('money', '¥60')]),
+            ('Tickets are ¥60 where I checked.', [], [('money', '¥60')]),
         )
         for answer, evidence, expected in cases:
             with self.subTest(answer=answer):
@@ -248,6 +275,8 @@ class Comparison(unittest.TestCase):
             ('Take the train that lands ~11:00 rather than the very first train.', []),
             ('- **Buffer**: add 15–20% for card fees.', []),
             ('机场快轨到三元桥或东直门换地铁。', []), ('Use the metro between stops (~3–7 yuan).', []),
+            # C2: a daily allowance is still a budget
+            ('每天300元就够。', []), ('吃饭一天50块。', []), ('每日200元。', []),
         )
         for answer, evidence in cases:
             with self.subTest(answer=answer):
@@ -278,11 +307,16 @@ class Comparison(unittest.TestCase):
         """#2864 review B1: no pattern is tried again from inside a run of digits, spaces, numerals or labels."""
         import time
         for text in ('1' * 50000, ' ' * 50000, '一' * 50000, 'a.' * 25000, '8:30 ' * 10000, '免签1天，' * 10000,
-                     '？' * 50000, '60元，' * 10000, '门票60元电话010-12345678开放8:30 ' * 2000):
+                     '？' * 50000, '60元，' * 10000, '门票60元电话010-12345678开放8:30 ' * 2000,
+                     # C3: a numeral before a run of spaces; a run of stops not followed by a space
+                     '8' + ' ' * 11998 + 'x', 'a' + '.' * 11998 + 'x', 'a' + '?' * 11998 + 'x'):
             with self.subTest(text=text[:8]):
                 started = time.perf_counter()
                 unsupported(text, index([text, text * 4]))
                 self.assertLess(time.perf_counter() - started, 2.0)
+        started = time.perf_counter()
+        index(['8' + ' ' * 199998 + 'x'])  # the evidence limit
+        self.assertLess(time.perf_counter() - started, 2.0)
 
     def test_known_rejects_an_unknown_kind(self):
         from cj_api.lio_fact_evidence import Value

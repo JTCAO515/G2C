@@ -51,7 +51,11 @@ class Miss:
 class Index:
     times: frozenset = frozenset()
     amounts: frozenset = frozenset()
-    numbers: frozenset = frozenset()  # JSON values that are a number as a whole ("price": 0, "cost": "60")
+    # JSON values that are a number as a whole, kept only under a key of their kind: a temperature or a route distance
+    # is not a price, a stay or a discount (#2864 review C1).
+    prices: frozenset = frozenset()          # "cost": "60", "price": 0 is in amounts as free
+    day_numbers: frozenset = frozenset()     # "booking_days": 7, "stay_hours": 240
+    percent_numbers: frozenset = frozenset()  # "discount_rate": 50
     percents: frozenset = frozenset()
     phones: frozenset = frozenset()
     days: frozenset = frozenset()
@@ -174,11 +178,16 @@ _TIME_CUE = re.compile(r'开放|开门|开馆|开到|营业|关门|闭馆|闭园
 # 护照" still states a price. A softer "一般 / usually" still states a fact and is not an estimate (#2864 review B4).
 _BUDGET = re.compile(r'预算|粗算|小面额|零钱|小钞|\b(?:budget|cash float|buffer|rough(?:ly)?|small (?:notes|bills|change))\b', _I)
 _ESTIMATE = re.compile(r'预算|备用|备着|带上|身上带|带\s*\d|零钱|小钞|现金|能吃好|就够|备好|留出|一天留|每天留|粗算|估计|大约|大概|大致|(?<!预)约|人均|左右|上下|前后|以内|多数|不少|很多|部分|'
-                       rf'(?:一天|每天|每日)\s*[\d{_CN}]|很常见|(?:^|(?<=[\s(（]))[~～](?=\d)|'
+                       r'很常见|(?:^|(?<=[\s(（]))[~～](?=\d)|'
                        r'\b(?:budget|carry|keep|in cash|cash float|about|around|rough(?:ly)?|approximately|'
                        r'up to you|allow)\b|(?:yuan|元|rmb)\s+(?:in\s+)?cash\b', _I)
-# A condition is not a claim: "even where entry is free", "如果门票是60元".
-_CONDITION = re.compile(r'如果|假如|要是|\b(?:if|unless|even where|where)\b', _I)
+# A daily allowance is a budget ("每天300元", "一天50块"), but only for money: "每天9:00-17:00开放" states hours, and a
+# ticket price stays a price ("门票每天60元") (#2864 review C2).
+_DAILY_MONEY = re.compile(rf'(?:一天|每天|每日)\s*[\d{_CN}][\d{_CN}.,]*\s*(?:元|块|rmb|yuan)', _I)
+_TICKET = re.compile(r'门票|票价|\b(?:tickets?|admission|entry)\b', _I)
+# A condition is not a claim: "even where entry is free", "如果门票是60元". A bare "where" is not one: "The Palace
+# Museum, where tickets are ¥60, opens at 8:30" states both.
+_CONDITION = re.compile(r'如果|假如|要是|\b(?:if|unless|even where)\b', _I)
 # Telling the traveler to check is not a claim: "看开放时间是否覆盖 14:00–17:00", "ask whether entry is free today".
 _VERIFY = re.compile(r'是否|能否|可否|覆盖|确认|核实|问清|查一下|\b(?:whether|check|confirm)\b', _I)
 # A question to the traveler ("under 1,500 or above 3,000 yuan?") asks, it does not state. Only the clause that asks is
@@ -284,7 +293,7 @@ def _phone_known(digits, phones):
 
 
 # --- days of stay, of validity, of booking ahead -----------------------------------------------------------------
-_DAYS = re.compile(rf'(?<![\d.月几数{_CN}])(?<!前台\s)(?<!前台)(?<!营业)(?<!全天)({_NUM})\s*(?:个)?\s*(天|日(?!\d)|小时|晚)(?!\s*(?:行程|游|之内的行程))|'
+_DAYS = re.compile(rf'(?<![\d.月几数{_CN}])(?<!前台\s)(?<!前台)(?<!营业)(?<!全天)({_NUM})\s*(?:个\s*)?(天|日(?!\d)|小时|晚)(?!\s*(?:行程|游|之内的行程))|'
                    r'(?<![\d.])(\d+)[\s-]*(days?|hours?|nights?)\b', _I)
 _ORDINAL = re.compile(r'第\s*$|\bday\s*$', _I)
 # Days are a fact only about staying, entering, transit, validity, or booking ahead. "3天行程" is the traveler's plan.
@@ -396,7 +405,31 @@ def _flatten(text):
     return '\n'.join(lines), leaves
 
 
-_PRICE_KEY = re.compile(r'price|cost|fee|ticket|admission|门票|票价|价格|费用', _I)
+# Keys by kind, matched on the words of the key ("ticket_price", "stayDays"), so "ticket_ordering", "ticket_count" or
+# "day_temp" are not a price or a stay (#2864 review C1). Chinese keys are matched as they are.
+_PRICE_WORDS = frozenset({'price', 'prices', 'cost', 'fee', 'fees', 'fare', 'ticket', 'tickets', 'admission'})
+_DAY_WORDS = frozenset({'day', 'days', 'stay', 'advance', 'night', 'nights', 'hour', 'hours', 'validity', 'valid'})
+_PERCENT_WORDS = frozenset({'rate', 'percent', 'percentage', 'discount', 'ratio'})
+_NOT_OF_KIND = frozenset({'ordering', 'order', 'count', 'num', 'number', 'type', 'level', 'id', 'temp', 'temperature',
+                          'date', 'week', 'weather', 'wind', 'distance', 'duration'})
+_NOT_ENTRY = frozenset({'taxi', 'parking', 'transit', 'toll'})  # a 0 there is not free entry
+_KEY_KIND = (('money', _PRICE_WORDS, re.compile(r'门票|票价|价格|费用')),
+             ('days', _DAY_WORDS, re.compile(r'天数|停留|提前|有效期|小时')),
+             ('percent', _PERCENT_WORDS, re.compile(r'折扣|比例|优惠|百分')))
+
+
+def _key_words(key):
+    return {word.lower() for word in re.findall(r'[A-Z]?[a-z]+|[A-Z]+(?![a-z])', key)}
+
+
+def _key_kind(key):
+    words = _key_words(key)
+    if words & _NOT_OF_KIND:
+        return None
+    for kind, english, chinese in _KEY_KIND:
+        if words & english or chinese.search(key):
+            return kind
+    return None
 
 
 def _leaf_number(leaf):
@@ -421,13 +454,22 @@ def index(texts):
         times.add(value)
         if loose:  # "3点" in the evidence holds 15:00 too
             times.add((value + 720) % 1440)
-    numbers = frozenset(number for _, leaf in leaves for number in (_leaf_number(leaf),) if number is not None and number)
-    # Free only from a price field: a 0 elsewhere ("count": 0, "status": 0) says nothing about entry.
-    free = frozenset(0.0 for key, leaf in leaves if _PRICE_KEY.search(key)
-                     and (_leaf_number(leaf) == 0 or isinstance(leaf, str) and _FREE_VALUE.fullmatch(leaf.strip())))
+    numbers = {'money': set(), 'days': set(), 'percent': set()}
+    free = set()
+    for key, leaf in leaves:
+        kind = _key_kind(key)
+        if kind is None:
+            continue
+        number = _leaf_number(leaf)
+        if number:
+            numbers[kind].add(number)
+        # Free only from a price field: a 0 elsewhere ("count": 0, "status": 0) says nothing about entry.
+        elif kind == 'money' and not _key_words(key) & _NOT_ENTRY and (number == 0 or isinstance(leaf, str) and _FREE_VALUE.fullmatch(leaf.strip())):
+            free.add(0.0)
     return Index(times=frozenset(times),
                  amounts=frozenset(value for _, value in _amounts(flat)) | free,
-                 numbers=numbers,
+                 prices=frozenset(numbers['money']), day_numbers=frozenset(numbers['days']),
+                 percent_numbers=frozenset(numbers['percent']),
                  percents=frozenset(value for _, value in _percents(flat)),
                  phones=frozenset(digits for _, digits in _phones(flat)) | frozenset(
                      _digits(match.group(0)) for match in re.finditer(r'\+?\d[\d \t()-]{5,}\d', flat)),
@@ -473,16 +515,21 @@ def extract(text):
         return clauses[key]
 
     budget = bool(_BUDGET.search(text))  # a budget anywhere in the sentence: "粗算：住宿300–600元、吃100–200元"
+
+    def estimate(match):  # of money: an estimate word, or a daily allowance that is not a ticket price
+        return has(_ESTIMATE, match) or has(_DAILY_MONEY, match) and not has(_TICKET, match)
     for match, minutes, loose in _times(text):
         if has(_TIME_CUE, match) and not has(_ESTIMATE, match) and not has(_VERIFY, match) and not has(_CONDITION, match):
             values.append(Value('time', minutes, match.group(0).strip().rstrip('.'), loose))
     seen = set()
     amounts = _amounts(text)
-    # A list of prices where any one is an estimate is a breakdown: "约150到200元，吃80到100元，交通20元左右".
-    budget = budget or len({match.span() for match, _ in amounts}) >= 2 and any(has(_ESTIMATE, match) for match, _ in amounts)
+    # A list of prices where any one is an estimate is a breakdown: "约150到200元，吃80到100元，交通20元左右". A ticket
+    # price in its own clause is still stated: "门票80元，部分时段60元" (#2864 review, note 1).
+    breakdown = len({match.span() for match, _ in amounts}) >= 2 and any(estimate(match) for match, _ in amounts)
     for kind, found in (('money', amounts), ('percent', _percents(text))):
         for match, amount in found:
-            if budget or has(_ESTIMATE, match) or has(_VERIFY, match) or has(_CONDITION, match):
+            if (budget or breakdown and not has(_TICKET, match) or estimate(match) or has(_VERIFY, match)
+                    or has(_CONDITION, match)):
                 continue
             if (kind, match.span(), amount) not in seen:
                 seen.add((kind, match.span(), amount))
@@ -516,13 +563,13 @@ def known(value, evidence):
         return value.loose and (value.value + 720) % 1440 in evidence.times
     if value.kind == 'money':
         # Free: a price field of 0 in the lookup ("price": 0) or one that says so ("cost": "免费"), held in amounts.
-        return value.value in evidence.amounts or bool(value.value) and value.value in evidence.numbers
+        return value.value in evidence.amounts or bool(value.value) and value.value in evidence.prices
     if value.kind == 'percent':
-        return value.value in evidence.percents or value.value in evidence.numbers
+        return value.value in evidence.percents or value.value in evidence.percent_numbers
     if value.kind == 'phone':
         return _phone_known(value.value, evidence.phones)
     if value.kind == 'days':
-        return _days_known(value.value, evidence.days, evidence.numbers)
+        return _days_known(value.value, evidence.days, evidence.day_numbers)
     if value.kind == 'url':
         return _url_known(value.value, evidence.urls)
     if value.kind == 'name':
@@ -535,7 +582,7 @@ def known(value, evidence):
 
 
 # ? and ! end a sentence before a space or the end of the line, like the period: "buy?id=3" stays in its link (B3).
-_SENTENCE = re.compile(r'[^。！？\n]+?(?:[。！？]+|[.!?]+(?=\s|$)|$)|[^\n]+', re.M)
+_SENTENCE = re.compile(r'[^。！？\n]+?(?:[。！？]+|(?<![.!?])[.!?]+(?=\s|$)|$)|[^\n]+', re.M)
 
 
 def sentences(text):
