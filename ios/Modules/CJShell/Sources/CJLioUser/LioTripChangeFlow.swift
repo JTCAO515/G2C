@@ -61,6 +61,9 @@ final class LioTripChangeFlow {
     }
 
     let proposalRef: String
+    /// The proposal's summary as the server wrote it, when the display rules permit it (else empty: the card shows
+    /// none).
+    let summary: String
     private(set) var changes: [LioTripChange]
     private(set) var decisions: [Int: Decision]
     private(set) var status: Status?
@@ -91,6 +94,7 @@ final class LioTripChangeFlow {
          makeID: @escaping @MainActor () -> String = { JourneyV1.newActionID() }) {
         let changes = LioTripChange.changes(of: proposal)
         self.proposalRef = proposal.proposalRef
+        self.summary = LioTripDisplayText.permits(proposal.summary) ? proposal.summary : ""
         self.changes = changes
         self.decisions = Dictionary(changes.map { ($0.op, Decision.open) }, uniquingKeysWith: { first, _ in first })
         self.journey = journey

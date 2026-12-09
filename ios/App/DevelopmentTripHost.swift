@@ -1270,6 +1270,32 @@ private var developmentHostEnvironment: [String: String] {
         }
     }
 
+    #if G2C_DEMO_BETA
+    /// #2854 (A-10): the offline view's folder for the sign-in the App could not reach (never one the server refused).
+    /// Read only: it does not activate the session, create a folder or contact a server. Nil when the switch is off or
+    /// the account has no folder on this phone.
+    func lioOfflineAccount() -> LioOfflineAccount? {
+        guard LioOfflineModeFeature.enabledInBuild, let material = accounts.unreachableSignIn,
+              let configuration = try? sessionInputs(material)?.configuration,
+              let support = try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                                                         appropriateFor: nil, create: false) else { return nil }
+        let directory = support.appendingPathComponent("G2CDevelopmentMessages", isDirectory: true)
+            .appendingPathComponent(configuration.environmentID.uuidString, isDirectory: true)
+            .appendingPathComponent(configuration.accountID.uuidString, isDirectory: true)
+            .resolvingSymlinksInPath()
+        var isDirectory: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: directory.path, isDirectory: &isDirectory), isDirectory.boolValue else {
+            return nil
+        }
+        let environment = configuration.environmentID, account = configuration.accountID
+        return LioOfflineAccount(messageDirectory: directory, accountID: account.uuidString, isCurrent: { [weak self] in
+            guard let self, let current = self.accounts.unreachableSignIn,
+                  let now = try? self.sessionInputs(current)?.configuration else { return false }
+            return now.environmentID == environment && now.accountID == account
+        })
+    }
+    #endif
+
     func localMedicalCardStorage() -> LocalMedicalCardStorage? {
         let scope = localSupportDraftScope
         guard case .account(let environment, let account) = scope, let trip,
