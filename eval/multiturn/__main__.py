@@ -22,7 +22,9 @@ import subprocess
 from eval.multiturn import cases as case_lib
 from eval.multiturn import judge as judge_lib
 from eval.multiturn.report import first_failures, markdown
-from eval.multiturn.runner import FakeChain, run, summarize
+from decimal import Decimal
+
+from eval.multiturn.runner import FakeChain, judge_ledger, run, summarize
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -60,6 +62,17 @@ def command_run(args):
         raise SystemExit('没有选中任何题')
     if any(d['split'] == 'sealed' for d in dialogues) and not args.release:
         raise SystemExit('封存集只在发版前跑：加 --release 或去掉 sealed')
+    paid = args.mode == 'live' or args.judge == 'dashscope'
+    if paid and not args.live_approval:
+        raise SystemExit('真模型或真评委都要 --live-approval（总控 / JT 的批准记录）')
+    if paid and args.max_cny is None:
+        raise SystemExit('真模型或真评委都要 --max-cny（作答加评委的硬上限，分片时是总数）')
+    cap = None
+    if args.max_cny is not None:
+        cap = Decimal(args.max_cny)
+        if args.shard:  # 几份并行时每份只拿总上限的 1/N，合起来不超总数
+            cap = (cap / int(args.shard.split('/')[1])).quantize(Decimal('0.0001'))
+    args.cap_cny = None if cap is None else str(cap)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=False)
     chain, judge = make_chain(args), make_judge(args)
@@ -67,45 +80,69 @@ def command_run(args):
     if hasattr(chain, 'prepare'):
         chain.prepare(dialogues, args.reps, out)
     try:
-        rows = run(chain, judge, dialogues, reps=args.reps, out_dir=out,
+        rows = run(chain, judge, dialogues, reps=args.reps, out_dir=out, max_cny=cap,
                    on_row=lambda r: print(f"{r['dialogue']}/{r['session']}/{r['turn']} r{r['rep']} "
                                           f"{r.get('verdict', '-')}", flush=True))
+        args.answer_ledger = chain.ledger() if hasattr(chain, 'ledger') else {}
     finally:
         if hasattr(chain, 'finish'):
             chain.finish()
+    args.stopped = rows.stopped
     write_outputs(out, rows, args, started)
+    if rows.stopped:
+        print(rows.stopped, flush=True)
 
 
 def write_outputs(out, rows, args, started):
     summary = summarize(rows, reps=args.reps)
+    # 分开记账：作答一侧按模型（DeepSeek、通义结构化调用），评委单列
+    summary['ledger'] = {'answer': getattr(args, 'answer_ledger', None) or {},
+                         'judge': judge_ledger(rows, f'{args.judge}:{args.judge_model}')}
     commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     meta = dict(chain=args.chain, profile=args.profile, mode=args.mode, judge=f'{args.judge}:{args.judge_model}',
                 reps=args.reps, splits=args.splits or list(case_lib.SPLITS), sources=args.sources, ids=args.ids,
                 cases_digest=case_lib.digest(), source_commit=commit, live_approval=args.live_approval,
                 shard=getattr(args, 'shard', None), merged_from=getattr(args, 'merged_from', None),
+                max_cny=getattr(args, 'max_cny', None), cap_cny=getattr(args, 'cap_cny', None),
+                stopped=getattr(args, 'stopped', None),
                 started=started, finished=datetime.now(timezone.utc).isoformat(timespec='seconds'))
     (out / 'summary.json').write_text(json.dumps(dict(meta=meta, summary=summary), ensure_ascii=False, indent=1))
     (out / 'report.md').write_text(markdown(summary, meta, first_failures(rows)))
     print(json.dumps(dict(out=str(out), runs=summary['runs'], all_reps_pass=summary['all_reps_pass'],
-                          cost=summary['cost_cny']), ensure_ascii=False))
+                          cost=summary['cost_cny'], ledger=summary['ledger']), ensure_ascii=False))
 
 
 def command_merge(args):
     """把几个分片的结果合成一份报告；分片必须是同一链路、开关组、评委、次数和题集。"""
-    metas, rows = [], []
+    metas, rows, ledger = [], [], {}
     for directory in args.shards:
         directory = Path(directory)
-        metas.append(json.loads((directory / 'summary.json').read_text())['meta'])
+        shard = json.loads((directory / 'summary.json').read_text())
+        metas.append(shard['meta'])
+        for key, item in (shard['summary'].get('ledger') or {}).get('answer', {}).items():
+            total = ledger.setdefault(key, {'calls': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'cny': '0'})
+            for field in ('calls', 'prompt_tokens', 'completion_tokens'):
+                total[field] += item[field]
+            total['cny'] = str(Decimal(total['cny']) + Decimal(item['cny']))
         for line in (directory / 'results.jsonl').read_text().splitlines():
             row = json.loads(line)
             # 模型输入留在各分片目录里，合并后的路径写成「分片目录名/原路径」
             row['model_inputs'] = [f'{directory.name}/{p}' if isinstance(p, str) else p
                                    for p in row.get('model_inputs', [])]
             rows.append(row)
-    keys = ('chain', 'profile', 'mode', 'judge', 'reps', 'cases_digest', 'source_commit')
+    keys = ('chain', 'profile', 'mode', 'judge', 'reps', 'cases_digest', 'source_commit', 'splits', 'sources',
+            'ids', 'max_cny', 'live_approval')
     for key in keys:
-        if len({json.dumps(m[key]) for m in metas}) != 1:
+        if len({json.dumps(m.get(key)) for m in metas}) != 1:
             raise SystemExit(f'分片的 {key} 不一致，不能合并')
+    if len({str(Path(d).resolve()) for d in args.shards}) != len(args.shards):
+        raise SystemExit('同一个分片目录传了不止一次')
+    shards = [m.get('shard') for m in metas]
+    if None in shards:
+        raise SystemExit('只能合并带 --shard 跑出来的分片')
+    totals = {s.split('/')[1] for s in shards}
+    if len(totals) != 1 or sorted(int(s.split('/')[0]) for s in shards) != list(range(1, int(next(iter(totals))) + 1)):
+        raise SystemExit(f'分片不齐：{sorted(shards)}，要 1/N 到 N/N 各一份')
     first = metas[0]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=False)
@@ -116,7 +153,10 @@ def command_merge(args):
                             judge=first['judge'].split(':')[0], judge_model=first['judge'].split(':', 1)[1],
                             reps=first['reps'], splits=first['splits'], sources=first['sources'], ids=first['ids'],
                             live_approval=first['live_approval'], shard=None,
-                            merged_from=[str(Path(d).resolve()) for d in args.shards])
+                            merged_from=[str(Path(d).resolve()) for d in args.shards],
+                            max_cny=first.get('max_cny'), cap_cny=None, answer_ledger=ledger,
+                            stopped='；'.join(f"{Path(d).name}：{m['stopped']}" for d, m in zip(args.shards, metas)
+                                             if m.get('stopped')) or None)
     write_outputs(out, rows, ns, min(m['started'] for m in metas))
 
 
@@ -142,6 +182,7 @@ def main(argv=None):
     r.add_argument('--judge-model', default='qwen-max')
     r.add_argument('--release', action='store_true', help='发版前：允许跑封存集')
     r.add_argument('--shard', help='i/N：只跑第 i 份（按对话轮转分），几份并行后用 merge 合并')
+    r.add_argument('--max-cny', help='硬费用上限（元，作答加评委）；真模型必填，分片时写总数')
     r.add_argument('--out', required=True)
     r.set_defaults(func=command_run)
     m = sub.add_parser('merge')

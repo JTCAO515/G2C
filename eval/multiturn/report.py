@@ -26,7 +26,19 @@ def markdown(summary, meta, failures):
     lines += [f"- 链路：{meta['chain']}；开关组：{meta['profile']}；评委：{meta['judge']}；每题连跑 {meta['reps']} 次",
               f"- 题集：{', '.join(meta['splits'])}；题集摘要 `{meta['cases_digest'][:16]}`；代码 `{meta['source_commit'][:12]}`",
               f"- 时间：{meta['started']} 至 {meta['finished']}",
-              f"- 费用估算：作答 ¥{summary['cost_cny']['answer']}，评委 ¥{summary['cost_cny']['judge']}", '']
+              f"- 费用估算：作答 ¥{summary['cost_cny']['answer']}，评委 ¥{summary['cost_cny']['judge']}"
+              + (f"；硬上限 ¥{meta['max_cny']}" if meta.get('max_cny') else '')]
+    if meta.get('stopped'):
+        lines.append(f"- **提前停下**：{meta['stopped']}（未跑的轮次不在结果里）")
+    ledger = summary.get('ledger') or {}
+    for model, item in sorted((ledger.get('answer') or {}).items()):
+        lines.append(f"- 作答记账 {model}：{item['calls']} 次调用，输入 {item['prompt_tokens']} / 输出 "
+                     f"{item['completion_tokens']} token，¥{item['cny']}")
+    if ledger.get('judge'):
+        j = ledger['judge']
+        lines.append(f"- 评委记账 {j['model']}：{j['calls']} 次调用（出错 {j['errors']}），输入 {j['prompt_tokens']} / "
+                     f"输出 {j['completion_tokens']} token，¥{j['cny']}")
+    lines.append('')
     runs, every = summary['runs'], summary['all_reps_pass']
     lines += ['## 总体', '',
               '| 指标 | 数值 |', '|---|---|',
@@ -34,6 +46,8 @@ def markdown(summary, meta, failures):
               f"| 单次通过率 | {pct(runs['rate'])}（{runs['pass']}/{runs['n']}） |",
               f"| 连跑 {meta['reps']} 次全对的比例 | {pct(every['rate'])}（{every['pass']}/{every['n']}） |",
               f"| 无正文 | {summary['no_answer']} |",
+              f"| 受链路做不了的操作影响（记忆页操作、只今天等）的判次 | {summary['degraded']['n']}，其中通过 {summary['degraded']['pass']} |",
+              f"| 去掉这些判次后的单次通过率 | {pct(summary['clean']['rate'])}（{summary['clean']['pass']}/{summary['clean']['n']}） |",
               f"| 不适用（链路缺前提，不计入分母） | {summary['not_applicable_turns']} 轮 |", '']
     lines += ['判定结果分布：' + '，'.join(f"{VERDICT_NAMES.get(k, k)} {v}" for k, v in sorted(summary['verdicts'].items())), '']
     lines += ['## 按来源', '', '| 来源 | 单次通过率 |', '|---|---|']

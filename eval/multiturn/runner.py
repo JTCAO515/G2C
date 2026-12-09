@@ -99,7 +99,8 @@ def _turn_verdict(code_results, judge_results):
     return 'pass'
 
 
-def run_dialogue(chain, judge, dialogue, rep, out_dir):
+def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
+    """stop：每轮开始前调用，返回真就不再往下跑（费用上限用）。"""
     rows = []
     missing = sorted(set(dialogue['setup'].get('requires', [])) - set(chain.capabilities))
     if missing:
@@ -110,10 +111,13 @@ def run_dialogue(chain, judge, dialogue, rep, out_dir):
         return rows
     handle = chain.open(dialogue, rep, out_dir)
     histories = {}
+    degraded = False  # 本段对话里有操作链路做不了（记忆页操作、只今天等），从那一轮起后面的状态都不可信
     try:
         for session in dialogue['sessions']:
             history = histories.setdefault(session.get('resume') or session['id'], [])
             for turn in session['turns']:
+                if stop is not None and stop(rows):
+                    return rows
                 started = time.monotonic()
                 try:
                     outcome = chain.send(handle, session, turn)
@@ -126,13 +130,14 @@ def run_dialogue(chain, judge, dialogue, rep, out_dir):
                         ops.append(chain.apply(handle, op, outcome))
                     except Exception as error:  # noqa: BLE001
                         ops.append({'op': op['op'], 'status': 'error', 'detail': f'{type(error).__name__}: {error}'[:300]})
+                degraded = degraded or any(o.get('status') == 'unsupported' for o in ops)
                 state = chain.state(handle)
                 row = {'dialogue': dialogue['id'], 'source': dialogue['source'], 'split': dialogue['split'],
                        'rep': rep, 'session': session['id'], 'turn': turn['id'], 'user': turn['user'],
                        'answer': outcome.answer, 'status': outcome.status, 'error': outcome.error,
                        'cards': outcome.cards, 'ops': ops, 'state': state, 'elapsed_s': outcome.elapsed_s,
                        'answer_cost_cny': str(outcome.cost_cny), 'model_inputs': outcome.model_inputs,
-                       'triggers': turn['triggers'], 'judged': turn.get('judged', True)}
+                       'triggers': turn['triggers'], 'judged': turn.get('judged', True), 'degraded': degraded}
                 if turn.get('judged', True):
                     code_results = []
                     for check in turn['checks']:
@@ -145,12 +150,14 @@ def run_dialogue(chain, judge, dialogue, rep, out_dir):
                                                                       'cards_this_turn': outcome.cards}}
                         verdicts = judge.judge(context, turn, outcome.answer, questions)
                         judge_cost, judge_answers = verdicts.cost_cny, verdicts.answers
+                        judge_tokens, judge_error = dict(verdicts.tokens or {}), verdicts.error
                     else:  # 没有正文：评委判据一律不通过，不花评委的钱
-                        judge_cost = Decimal('0')
+                        judge_cost, judge_tokens, judge_error = Decimal('0'), {}, ''
                         judge_answers = {q['id']: {'verdict': 'fail', 'reason': '没有正文'} for q in questions}
                     judge_results = [{'id': q['id'], 'category': q['category'], 'trigger': q.get('trigger'),
                                       **judge_answers[q['id']]} for q in questions]
                     row.update(code=code_results, judge=judge_results, judge_cost_cny=str(judge_cost),
+                               judge_tokens=judge_tokens, judge_error=judge_error,
                                verdict=_turn_verdict(code_results, judge_results))
                 rows.append(row)
                 history.append({'user': turn['user'], 'answer': outcome.answer})
@@ -159,21 +166,57 @@ def run_dialogue(chain, judge, dialogue, rep, out_dir):
     return rows
 
 
-def run(chain, judge, dialogues, *, reps, out_dir, on_row=None):
+class Rows(list):
+    """run() 的结果；stopped 非空表示因费用上限提前停下。"""
+    stopped = None
+
+
+def row_cost(row):
+    return Decimal(row.get('answer_cost_cny', '0')) + Decimal(row.get('judge_cost_cny', '0'))
+
+
+def run(chain, judge, dialogues, *, reps, out_dir, on_row=None, max_cny=None):
+    """max_cny：硬费用上限（作答加评委）。已花的钱加上目前最贵一轮的花费够到上限，就不再开始下一轮。"""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     results = out_dir / 'results.jsonl'
-    all_rows = []
+    all_rows = Rows()
+
+    def over(pending):
+        if max_cny is None:
+            return False
+        seen = all_rows + pending
+        spent = sum((row_cost(r) for r in seen), Decimal('0'))
+        dearest = max((row_cost(r) for r in seen), default=Decimal('0'))
+        if spent + dearest >= max_cny:
+            all_rows.stopped = f'费用到上限：已花 ¥{spent}，上限 ¥{max_cny}'
+            return True
+        return False
+
     with results.open('a') as stream:
         for dialogue in dialogues:
             for rep in range(1, reps + 1):
-                for row in run_dialogue(chain, judge, dialogue, rep, out_dir):
+                if over([]):
+                    return all_rows
+                for row in run_dialogue(chain, judge, dialogue, rep, out_dir, stop=over):
                     stream.write(json.dumps(row, ensure_ascii=False, default=str) + '\n')
                     stream.flush()
                     all_rows.append(row)
                     if on_row:
                         on_row(row)
+                if all_rows.stopped:
+                    return all_rows
     return all_rows
+
+
+def judge_ledger(rows, model):
+    """评委单独记账：调用数、token、金额（按 judge.DASHSCOPE_PRICES）。"""
+    used = [r for r in rows if r.get('judge_tokens')]
+    return {'model': model, 'calls': len(used),
+            'errors': sum(bool(r.get('judge_error')) for r in rows),
+            'prompt_tokens': sum(int(r['judge_tokens'].get('prompt_tokens', 0)) for r in used),
+            'completion_tokens': sum(int(r['judge_tokens'].get('completion_tokens', 0)) for r in used),
+            'cny': str(sum((Decimal(r.get('judge_cost_cny', '0')) for r in rows), Decimal('0')))}
 
 
 def summarize(rows, *, reps):
@@ -197,6 +240,9 @@ def summarize(rows, *, reps):
         'all_reps_pass': {'n': len(applicable), 'pass': len(all_pass),
                           'rate': round(len(all_pass) / len(applicable), 4) if applicable else None},
         'verdicts': {}, 'by_source': {}, 'by_split': {}, 'by_category': {}, 'no_answer': 0,
+        # 受链路做不了的操作影响的判次单列；clean 是去掉它们之后的通过率
+        'degraded': rate([r for r in runs if r.get('degraded')]),
+        'clean': rate([r for r in runs if not r.get('degraded')]),
         'cost_cny': {'answer': str(sum(Decimal(r.get('answer_cost_cny', '0')) for r in rows)),
                      'judge': str(sum(Decimal(r.get('judge_cost_cny', '0')) for r in rows))},
     }

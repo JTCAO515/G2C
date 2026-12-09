@@ -1,4 +1,5 @@
 """多轮回归集与执行器的单元测试（#2647），不需要数据库和模型。"""
+from decimal import Decimal
 import json
 import tempfile
 import unittest
@@ -186,7 +187,83 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual((summary['applicable_turns'], summary['not_applicable_turns']), (0, 1))
 
 
+    def test_hard_cost_cap_stops_before_the_next_turn(self):
+        class Dear(FakeChain):
+            def send(self, handle, session, turn):
+                outcome = super().send(handle, session, turn)
+                outcome.cost_cny = Decimal('1')
+                return outcome
+        with tempfile.TemporaryDirectory() as folder:
+            rows = run(Dear(), NoJudge(), [self.dialogue()], reps=3, out_dir=folder, max_cny=Decimal('4'))
+        # 每轮 ¥1：已花 2 + 最贵一轮 1 < 4 还能跑第 3 轮；已花 3 + 1 ≥ 4 就停
+        self.assertEqual(len(rows), 3)
+        self.assertIn('费用到上限', rows.stopped)
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertIsNone(run(Dear(), NoJudge(), [self.dialogue()], reps=1, out_dir=folder).stopped)
+
+
+    def test_unsupported_ops_mark_the_rest_of_the_dialogue_degraded(self):
+        class NoMemoryPage(FakeChain):
+            def apply(self, handle, op, outcome):
+                return {'op': op['op'], 'status': 'unsupported', 'detail': ''}
+        with tempfile.TemporaryDirectory() as folder:
+            rows = run(NoMemoryPage(), FakeJudge(), [self.dialogue()], reps=1, out_dir=folder)
+        self.assertEqual([r['degraded'] for r in rows], [True, True])
+        summary = summarize(rows, reps=1)
+        self.assertEqual((summary['degraded']['n'], summary['clean']['n']), (1, 0))
+
+
+class LedgerTest(unittest.TestCase):
+    def test_answer_ledger_by_model_and_unpriced_is_conservative(self):
+        from eval.multiturn.local_chain import UNKNOWN_CALL_CNY, model_ledger
+        usage = lambda p, c: {'prompt_tokens': p, 'completion_tokens': c, 'total_tokens': p + c}
+        attempts = [
+            {'kind': 'model', 'state': 'RECEIVED', 'receipt': {'model_id': 'deepseek-flash', 'region': 'cn-mainland',
+                                                               'usage': usage(1_000_000, 0)}},
+            {'kind': 'model', 'state': 'RECEIVED', 'receipt': {'model_id': 'qwen3.8-flash', 'region': 'cn-beijing',
+                                                               'usage': usage(0, 1_000_000)}},
+            {'kind': 'model', 'state': 'INTENT', 'receipt': None},
+            {'kind': 'place', 'state': 'RECEIVED', 'receipt': {}},
+        ]
+        ledger = model_ledger(attempts)
+        self.assertEqual(Decimal(ledger['deepseek-flash@cn-mainland']['cny']), Decimal('2'))
+        self.assertEqual(Decimal(ledger['qwen3.8-flash@cn-beijing']['cny']), Decimal('2.7'))
+        self.assertEqual((ledger['unpriced']['calls'], Decimal(ledger['unpriced']['cny'])), (1, UNKNOWN_CALL_CNY))
+
+    def test_fixed_clock_only_for_synthetic_subjects_and_private_pg(self):
+        from unittest.mock import patch
+        from eval.multiturn.local_chain import assert_synthetic_only
+        with tempfile.TemporaryDirectory(prefix='g2c-eval-') as folder:
+            root = Path(folder)
+            conninfo = root / 'conninfo.json'
+            conninfo.write_text(json.dumps({'host': str(root / 's')}))
+            env = {'CJ_ENV': 'local', 'CJ_M4_SYNTHETIC_ONLY': '1'}
+            with patch.dict('os.environ', env):
+                assert_synthetic_only({'m4-synthetic-mt-a'}, conninfo, root)
+                with self.assertRaises(RuntimeError):
+                    assert_synthetic_only({'m4-synthetic-mt-a', 'real-user'}, conninfo, root)
+                conninfo.write_text(json.dumps({'host': '/var/run/postgresql'}))
+                with self.assertRaises(RuntimeError):
+                    assert_synthetic_only({'m4-synthetic-mt-a'}, conninfo, root)
+            conninfo.write_text(json.dumps({'host': str(root / 's')}))
+            with patch.dict('os.environ', {'CJ_ENV': 'production', 'CJ_M4_SYNTHETIC_ONLY': '1'}):
+                with self.assertRaises(RuntimeError):
+                    assert_synthetic_only({'m4-synthetic-mt-a'}, conninfo, root)
+
+
 class CommandLineTest(unittest.TestCase):
+    def test_live_needs_a_cost_cap_and_shards_split_it(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            with self.assertRaises(SystemExit):
+                main(['run', '--chain', 'fake', '--mode', 'live', '--files', 'gaps', '--splits', 'optimize',
+                      '--out', str(root / 'x')])
+            main(['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '1',
+                  '--judge', 'fake', '--max-cny', '120', '--shard', '1/4', '--out', str(root / 'a')])
+            meta = json.loads((root / 'a/summary.json').read_text())['meta']
+            self.assertEqual((meta['max_cny'], meta['cap_cny'], meta['stopped']), ('120', '30.0000', None))
+
+
     def test_run_shards_merge_and_sealed_guard(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -204,6 +281,15 @@ class CommandLineTest(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 main(['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'sealed', '--reps', '1',
                       '--out', str(root / 's')])
+            for bad in ([str(root / 'a'), str(root / 'a')], [str(root / 'a')]):  # 同一份传两次、缺一份
+                with self.assertRaises(SystemExit):
+                    main(['merge', *bad, '--out', str(root / f'bad{len(bad)}')])
+            main(base[:-1] + ['none', '--shard', '2/2', '--out', str(root / 'c')])
+            with self.assertRaises(SystemExit):  # 评委不同
+                main(['merge', str(root / 'a'), str(root / 'c'), '--out', str(root / 'bad3')])
+            with self.assertRaises(SystemExit):  # 真评委也要批准记录
+                main(['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--judge', 'dashscope',
+                      '--max-cny', '1', '--out', str(root / 'j')])
 
 
 class ProfileTest(unittest.TestCase):
@@ -215,7 +301,7 @@ class ProfileTest(unittest.TestCase):
         env = _profile_env(hk, ['m4-synthetic-b', 'm4-synthetic-a'])
         self.assertEqual(env['CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON'], '["m4-synthetic-a", "m4-synthetic-b"]')
         self.assertEqual(load_profile('main-default')['env'], {'CJ_MODEL_PROVIDER': 'deepseek'})
-        with self.assertRaises(ValueError):
+        with self.assertRaises(ValueError):  # #2687 合并前拒跑
             load_profile('new-chain')
 
     def test_live_mode_needs_an_approval_record(self):

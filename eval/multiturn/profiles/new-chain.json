@@ -1,7 +1,10 @@
 {
  "id": "new-chain",
- "description": "新链路入口（M 线）。M-1 #2652 / M-2 #2653 定开关名后，在 env 里加上那一个开关即可，其余沿用 hk-live。开关名未定前执行器拒跑本组。",
+ "description": "新链路入口（M 线，12-09 定名）：worker 读 CJ_LIO_HARNESS=1 加 CJ_LIO_HARNESS_SUBJECTS_JSON（subject 数组或 all），两个都给才开。入口不变，仍是 POST /v2/lio/messages 加 run_worker，不需要 --chain。新链路不接的消息会在模型调用前退回旧链路，按 #2687 的每轮审计行分开统计。接线票 #2687 合并前开关没有效果，所以执行器先拒跑本组。",
  "extends": "hk-live",
- "env": {},
- "pending": "M 线新链路开关名"
+ "env": {
+  "CJ_LIO_HARNESS": "1",
+  "CJ_LIO_HARNESS_SUBJECTS_JSON": "<eval-subjects>"
+ },
+ "pending": "接线票 #2687 合并后删掉本行"
 }

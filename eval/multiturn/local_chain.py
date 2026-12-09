@@ -31,6 +31,9 @@ from eval.multiturn.runner import Chain, TurnOutcome
 ROOT = Path(__file__).resolve().parents[2]
 PROFILES = Path(__file__).resolve().parent / 'profiles'
 EVAL_SUBJECT_TOKEN = '<eval-subjects>'
+SYNTHETIC_PREFIX = 'm4-synthetic-'
+# 回执里读不到 token 或单价未知的模型调用，按这个保守价计入（硬费用上限用，宁多不少）
+UNKNOWN_CALL_CNY = Decimal('0.05')
 
 
 def load_profile(name):
@@ -134,7 +137,9 @@ class LocalChain(Chain):
             version='local-memory-typed.1', collection=dict(version='local-memory-policy.1', expires_at='2099-01-01T00:00:00Z',
             profiles={s: profile for s in subjects}), travel_contexts={s: [] for s in subjects}),
             selections={s: dict(subject='self', slots=slots, max_bytes=4000) for s in subjects})).encode())
-        # 授权账本：fixture 用临时目录和固定时钟（与现有本地检查相同）；live 同样做法，必须带批准记录。
+        # 授权账本：临时目录加固定时钟（与现有本地检查相同）。JT 12-09 批准 live 也这样跑，条件是：
+        # 只在评测执行器里、只给 m4-synthetic-* 合成号、只连本次起的私有库；生产代码不改、不加开关。
+        assert_synthetic_only(subjects, connection, temporary)
         budget = AuthorizationBudget(temporary / 'journal', clock=lambda: datetime(2026, 11, 12, tzinfo=timezone.utc))
         self.calls = []
         current = {}
@@ -283,14 +288,48 @@ class LocalChain(Chain):
                             'extent': i['command']['extent'], 'status': i['status'], 'version': i['version']}
                            for i in items]}
 
+    def ledger(self):
+        """作答一侧按模型分开记账：调用数、token、金额（eval/fees.py 的公开价）。"""
+        return model_ledger(self.budget.inspect())
+
     def _spent(self):
-        """按回执 token 和公开价估算（eval/fees.py 的单价）。"""
-        from eval.fees import token_estimate
-        try:
-            estimate = token_estimate(self.budget.inspect())
-            return Decimal(estimate['known_receipt_subtotal_cny'])
-        except Exception:  # noqa: BLE001 - 费用只是估算，读不到不影响结果
-            return Decimal('0')
+        return sum((Decimal(item['cny']) for item in self.ledger().values()), Decimal('0'))
+
+
+def assert_synthetic_only(subjects, connection, temporary):
+    """固定授权时钟的前提：评测进程、合成号、私有库。任何一条不满足就不组装。"""
+    bad = sorted(s for s in subjects if not s.startswith(SYNTHETIC_PREFIX))
+    if not subjects or bad:
+        raise RuntimeError(f'评测执行器只给 {SYNTHETIC_PREFIX}* 合成号用，拒绝：{bad[:3]}')
+    if os.environ.get('CJ_ENV') != 'local' or os.environ.get('CJ_M4_SYNTHETIC_ONLY') != '1':
+        raise RuntimeError('评测执行器只在 CJ_ENV=local、CJ_M4_SYNTHETIC_ONLY=1 下组装')
+    # 私有库：eval.runtime.private_database 起的临时 PG，连接走它自己目录下的 Unix socket
+    host = str(json.loads(Path(connection).read_text()).get('host', ''))
+    if not Path(temporary).name.startswith('g2c-eval-') or not host.startswith(str(temporary)):
+        raise RuntimeError('评测执行器只连本次起的私有库')
+
+
+def model_ledger(attempts):
+    from eval.fees import PRICES, receipt_tokens
+    out = {}
+    for row in attempts:
+        if row.get('kind') != 'model':
+            continue
+        usage = receipt_tokens(row)
+        receipt = row.get('receipt') or {}
+        supplier = (receipt.get('model_id'), receipt.get('region'))
+        price = PRICES.get(supplier) if usage is not None else None
+        key = f'{supplier[0]}@{supplier[1]}' if price is not None else 'unpriced'
+        item = out.setdefault(key, {'calls': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'cny': '0'})
+        item['calls'] += 1
+        if price is None:
+            cost = UNKNOWN_CALL_CNY
+        else:
+            item['prompt_tokens'] += usage['prompt_tokens']
+            item['completion_tokens'] += usage['completion_tokens']
+            cost = (Decimal(usage['prompt_tokens']) * price[0] + Decimal(usage['completion_tokens']) * price[1]) / Decimal(1_000_000)
+        item['cny'] = str(Decimal(item['cny']) + cost)
+    return out
 
 
 def _app_locale(locale):

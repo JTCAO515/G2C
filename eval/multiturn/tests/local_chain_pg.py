@@ -23,8 +23,8 @@ def check(profile):
         main(['run', '--chain', 'local', '--profile', profile, '--mode', 'fixture', '--ids', 'gp-04',
               '--reps', '1', '--judge', 'fake', '--out', str(out)])
         rows = [json.loads(line) for line in (out / 'results.jsonl').read_text().splitlines()]
-        assert [(r['session'], r['turn']) for r in rows] == [('s1', 't1'), ('s2', 't1')], rows
-        first, second = rows
+        assert [(r['session'], r['turn']) for r in rows] == [('s1', 't1'), ('s1', 't2'), ('s2', 't1')], rows
+        first, second = rows[0], rows[-1]
         assert first['status'] == 'completed' and first['answer'], first
         assert first['cards'] and first['ops'][0]['status'] == 'done' and 'remembered' in first['ops'][0]['detail'], first
         assert [m['slot'] for m in first['state']['memory']] == ['travel.pace'], first['state']
@@ -35,7 +35,8 @@ def check(profile):
                 body = json.loads((out / name).read_text())
                 assert body['messages'], name
         summary = json.loads((out / 'summary.json').read_text())
-        assert summary['meta']['profile'] == profile and summary['summary']['runs']['n'] == 2, summary
+        assert summary['meta']['profile'] == profile and summary['summary']['runs']['n'] == 3, summary
+        print('ledger', json.dumps(summary['summary']['ledger'], ensure_ascii=False), flush=True)
         assert (out / 'report.md').read_text().startswith('# 多轮回归集结果')
     print('PASS multiturn local chain', profile, flush=True)
 
