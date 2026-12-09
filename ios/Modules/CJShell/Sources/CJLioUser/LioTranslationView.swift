@@ -130,7 +130,7 @@ struct LioTextTranslationView: View {
                 if editingText {
                     Button(language.text("Done", "完成")) { editingText = false }
                         // R1 (#2782): ink like the history button; vermilion stays on the mic.
-                        .foregroundStyle(LioTheme.ink)
+                        .tint(LioTheme.ink)
                         .accessibilityIdentifier("lio.translation.keyboard-done")
                 } else {
                     Button { presentation.setHistoryOpen(true) } label: {
@@ -264,8 +264,6 @@ struct LioTextTranslationView: View {
                     guard captureIsCurrent() else { return }
                     begin(.photo(data))
                 }, notice: $inputNotice)
-                // R1 (#2782): the 44pt round buttons keep their glyph inside the circle at the largest text sizes.
-                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 TextField(language.text("Type, or hold the mic to talk", "输入文字，或按住麦克风说话"),
                           text: $input, axis: .vertical)
                     .lineLimit(1...5)
