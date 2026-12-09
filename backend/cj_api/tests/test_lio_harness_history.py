@@ -46,6 +46,12 @@ class Stretches(unittest.TestCase):
         self.assertEqual([t.message_id for t in laid.stretch], ['m0', 'm3'])
         self.assertEqual(laid.current, current)
 
+    def test_a_later_message_of_the_same_chat_is_out_even_at_the_same_time(self):
+        """Review of #2792: turns taken in one worker loop share a time; the chat's own order still decides."""
+        current = turn(5, T0)
+        laid = h.layout([turn(4, T0), turn(6, T0), turn(7, T0, conversation='z')], current)
+        self.assertEqual([t.message_id for t in laid.stretch], ['m4', 'm7'])
+
     def test_two_conversations_make_one_timeline(self):
         """JT 12-09: one conversation. Two trip chats interleaved in time are read in time order, a message id once,
         and the gap rule runs over the merged timeline."""
@@ -217,8 +223,8 @@ class StretchTrace(unittest.TestCase):
     def test_a_declined_turn_carries_it_too(self):
         stretch = Stretch('m0', T0, 0)
         result = handle_turn(request('Plan a 3-day trip to Beijing for me'), ports([], state=TurnState(stretch=stretch)))
-        if result.kind == 'declined':
-            self.assertEqual(result.trace['stretch']['start_message_id'], 'm0')
+        self.assertEqual(result.kind, 'declined')
+        self.assertEqual(result.trace['stretch']['start_message_id'], 'm0')
 
     def test_classify_reads_the_real_turns(self):
         """#2654: the one intake decision of the new chain sees the alternating record."""

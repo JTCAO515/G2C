@@ -102,6 +102,11 @@ def _city(context):
     return None
 
 
+def _noted(entry):
+    """One update line in ⑥ (App material): the entry may carry the traveler's words, so it stays on its line."""
+    return f"Noted: {' '.join(entry.key.split())}: {' '.join(entry.text.split())}"
+
+
 class HarnessState:
     def __init__(self, database, *, masker=None, traveler_reader=None, trip_snapshot=None, trip_changes=None,
                  write_reader=None, safety_extract=None, id_mask=None):
@@ -135,7 +140,8 @@ class HarnessState:
             return TurnState()
         prior = [turn for turn in turns if turn.message_id != current.message_id]
         masked, withheld = self._mask(scope, prior)
-        count = len(prior) - len(masked) + sum(1 for turn in masked if turn not in prior)
+        before = set(prior)
+        count = len(prior) - len(masked) + sum(1 for turn in masked if turn not in before)
         if self.id_mask is not None:
             masked = [replace(turn, text=self.id_mask(turn.text),
                               reply=None if turn.reply is None else self.id_mask(turn.reply)) for turn in masked]
@@ -212,7 +218,7 @@ class HarnessState:
             if changed_at <= started:
                 kept.append(entry)
             else:
-                updates.append(f'Noted: {entry.key}: {entry.text}')
+                updates.append(_noted(entry))
         return TravelerFile(tuple(kept))
 
     def _safety(self, laid, started, traveler, updates):
@@ -225,7 +231,7 @@ class HarnessState:
         then = tuple(self.safety_extract(before))
         now = tuple(self.safety_extract([*before, *(turn.text for turn in laid.stretch)]))
         kept = [entry for entry in then if entry in now]
-        updates += [f'Noted: {entry.key}: {entry.text}' for entry in now if entry not in then]
+        updates += [_noted(entry) for entry in now if entry not in then]
         return TravelerFile((*traveler.entries, *kept))
 
     @staticmethod

@@ -88,6 +88,12 @@ def _size(turn):
     return len(turn.text) + len(shown_reply(turn) or '')
 
 
+def _after(turn, current):
+    """A later message of the current one's own conversation: never in its view, whatever its time says."""
+    return ((turn.conversation_id, turn.generation) == (current.conversation_id, current.generation)
+            and turn.sequence > current.sequence)
+
+
 def layout(turns, current, *, gap=STRETCH_GAP, max_turns=STRETCH_MAX_TURNS, max_chars=STRETCH_MAX_CHARS):
     """Cut the timeline of earlier turns plus the current message (always last) into stretches.
 
@@ -95,7 +101,7 @@ def layout(turns, current, *, gap=STRETCH_GAP, max_turns=STRETCH_MAX_TURNS, max_
     Counting for the size cut starts at the first gap inside what was read, so where a cut falls does not depend on how
     far back the host read (a read window starting in the middle of a gap-free run would otherwise move the cuts)."""
     turns = (*(turn for turn in ordered(turns) if turn.message_id != current.message_id
-               and turn.received_at <= current.received_at), current)
+               and turn.received_at <= current.received_at and not _after(turn, current)), current)
     anchor = next((i for i in range(1, len(turns)) if turns[i].received_at - turns[i - 1].received_at > gap), 0)
     start, chars, forced = anchor, 0, False
     for index in range(anchor, len(turns)):

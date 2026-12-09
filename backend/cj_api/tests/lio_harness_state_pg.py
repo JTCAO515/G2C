@@ -6,9 +6,11 @@ last (a later message is not in its view, nor the current one's own reply), anot
 Memory rule (nothing earlier is sent once the account stopped Memory and the R mask is not there).
 """
 from datetime import date, datetime, timedelta, timezone
+from hashlib import sha256
 from unittest.mock import patch
 
 from cj_agent.provider import FakeProvider
+from cj_api.lio_assistant_context import _REPLY_ALLOWED
 from cj_api.lio_harness import TurnRequest
 from cj_api.lio_state import HarnessState
 from cj_api.local_app import ISSUER, load_confirmation_signer, scope_for
@@ -65,10 +67,9 @@ def check_state(api, headers, database, auth, subject, scope, memory, root):
     after = datetime.now(timezone.utc)
 
     with database.connect(scope) as db:
-        clear = db.execute('SELECT NOT EXISTS(SELECT 1 FROM cj_memory_item WHERE scope=%s AND status IN (%s,%s)) '
-                           'AND NOT EXISTS(SELECT 1 FROM cj_memory_management_action WHERE scope=%s '
-                           'AND operation IN (%s,%s))',
-                           (scope, 'disabled', 'withdrawn', scope, 'pause', 'withdraw')).fetchone()[0]
+        # The same rule the state uses when the R mask is not there.
+        clear = db.execute('SELECT ' + _REPLY_ALLOWED,
+                           dict(scope=scope, digest=sha256(scope.encode()).hexdigest())).fetchone()[0]
         # Every trip turn of this account that has a RUN, in receive order (the projection check ran a few turns
         # minutes earlier, so they belong to the same stretch).
         taken = db.execute('SELECT m.message_id, r.expires_at FROM cj_message_receipt m JOIN cj_run_record r '
