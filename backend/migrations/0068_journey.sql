@@ -1,4 +1,4 @@
--- #2644 (P4-c, ADR-0014, JOURNEY@1 candidate): the account-level journey ("this trip to China") and the
+-- local runtime only: #2644 (P4-c, ADR-0014, JOURNEY@1 candidate): the account-level journey ("this trip to China") and the
 -- operation-based edits of its Trip. New tables only; no column is added to an existing table and no existing
 -- table, function or policy is changed. The old chat chain never reads these tables.
 --   cj_journey             one row per journey; at most one active per Trip scope; active -> ended only. Its
@@ -26,16 +26,20 @@ CREATE TABLE public.cj_journey (
  ended_at timestamptz,
  ended_reason text CHECK(ended_reason IN ('expired','new_journey','user_ended')),
  ended_action_id text CHECK(ended_action_id ~ '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$'),
+ -- The traveler action that started this journey with start_new (NULL for chat or ensure); retries find it.
+ created_action_id text CHECK(created_action_id ~ '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$'),
  -- The traveler agreed to copy the phone's arrival day, flights, hotels and canvas into this journey.
  device_import_at timestamptz,
  device_import_action_id text CHECK(device_import_action_id ~ '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$'),
  PRIMARY KEY(scope,journey_id),
  UNIQUE(scope,trip_id),
  UNIQUE(scope,adopted_trip_id),   -- an old Trip is adopted (copied) at most once
+ UNIQUE(scope,ended_action_id),
+ UNIQUE(scope,created_action_id),
  FOREIGN KEY(scope,trip_id) REFERENCES public.cj_trip_record(scope,trip_id),
  FOREIGN KEY(scope,adopted_trip_id) REFERENCES public.cj_trip_record(scope,trip_id),
  CHECK(trip_id IS NULL OR trip_id='trip-'||journey_id),
- CHECK(adopted_trip_id IS NULL OR adopted_trip_id<>'trip-'||journey_id),
+ CHECK(adopted_trip_id IS NULL OR adopted_trip_id !~ '^trip-j-'),   -- a journey Trip is never an adoption source
  CHECK((origin='adopted')=(adopted_trip_id IS NOT NULL)),
  CHECK((adopted_trip_id IS NULL)=(adopted_trip_version IS NULL)),
  CHECK((state='active')=(ended_at IS NULL)),
@@ -68,7 +72,8 @@ CREATE TABLE public.cj_trip_ops_proposal (
  trip_id text,
  base_version bigint NOT NULL CHECK(base_version>=0),
  base_sha256 text CHECK(base_sha256 ~ '^[0-9a-f]{64}$'),
- -- NEEDS version the proposal was tried on (0 = no NEEDS yet); accepting fact ops on a newer one is stale.
+ -- NEEDS version the proposal was tried on (0 = no NEEDS yet), for audit and display only; acceptance compares
+ -- the version its jc1 confirmation bound at issue time (ADR-0014 decision 5).
  base_needs_version bigint NOT NULL CHECK(base_needs_version>=0),
  ops bytea NOT NULL CHECK(octet_length(ops) BETWEEN 2 AND 262144),
  ops_sha256 text NOT NULL CHECK(ops_sha256 ~ '^[0-9a-f]{64}$'),
@@ -176,8 +181,8 @@ BEGIN
             RAISE EXCEPTION USING ERRCODE='42501', MESSAGE='a journey starts active, without end or import';
         END IF;
         IF NEW.adopted_trip_id IS NOT NULL AND NOT EXISTS(SELECT 1 FROM public.cj_trip_record
-                WHERE scope=NEW.scope AND trip_id=NEW.adopted_trip_id AND version>=NEW.adopted_trip_version) THEN
-            RAISE EXCEPTION USING ERRCODE='42501', MESSAGE='an adopted journey names an existing Trip version';
+                WHERE scope=NEW.scope AND trip_id=NEW.adopted_trip_id AND version=NEW.adopted_trip_version) THEN
+            RAISE EXCEPTION USING ERRCODE='42501', MESSAGE='an adopted journey names the current Trip version';
         END IF;
         NEW.created_at := clock_timestamp();
         NEW.last_active_at := NEW.created_at;
@@ -189,7 +194,8 @@ BEGIN
     IF NEW.scope IS DISTINCT FROM OLD.scope OR NEW.journey_id IS DISTINCT FROM OLD.journey_id
        OR NEW.origin IS DISTINCT FROM OLD.origin OR NEW.created_at IS DISTINCT FROM OLD.created_at
        OR NEW.adopted_trip_id IS DISTINCT FROM OLD.adopted_trip_id
-       OR NEW.adopted_trip_version IS DISTINCT FROM OLD.adopted_trip_version THEN
+       OR NEW.adopted_trip_version IS DISTINCT FROM OLD.adopted_trip_version
+       OR NEW.created_action_id IS DISTINCT FROM OLD.created_action_id THEN
         RAISE EXCEPTION USING ERRCODE='42501', MESSAGE='journey identity is fixed';
     END IF;
     IF OLD.trip_id IS NOT NULL AND NEW.trip_id IS DISTINCT FROM OLD.trip_id THEN
@@ -272,6 +278,10 @@ BEGIN
         RAISE EXCEPTION USING ERRCODE='42501', MESSAGE='a proposal is decided once';
     END IF;
     NEW.decided_at := clock_timestamp();
+    IF NEW.status='accepted' AND NOT EXISTS(SELECT 1 FROM public.cj_journey
+            WHERE scope=NEW.scope AND journey_id=NEW.journey_id AND state='active') THEN
+        RAISE EXCEPTION USING ERRCODE='42501', MESSAGE='a proposal is accepted only while its journey is active';
+    END IF;
     IF NEW.status='accepted' AND NEW.decided_at>=OLD.expires_at THEN
         RAISE EXCEPTION USING ERRCODE='42501', MESSAGE='an expired proposal cannot be accepted';
     END IF;

@@ -31,7 +31,7 @@ ORIGINS = ('auto', 'user', 'adopted')
 END_REASONS = ('expired', 'new_journey', 'user_ended')
 ADOPTABLE = (structured_v3.VERSION, structured_v4.VERSION)
 _COLUMNS = ('journey_id,state,origin,trip_id,adopted_trip_id,adopted_trip_version,created_at,last_active_at,'
-            'ended_at,ended_reason,ended_action_id,device_import_at,device_import_action_id')
+            'ended_at,ended_reason,ended_action_id,device_import_at,device_import_action_id,created_action_id')
 
 
 @dataclass(frozen=True)
@@ -49,6 +49,7 @@ class Journey:
     ended_action_id: str | None
     device_import_at: object
     device_import_action_id: str | None
+    created_action_id: str | None = None
 
     @property
     def needs_id(self):
@@ -105,6 +106,14 @@ class JourneyConfirm:
         self.fallback = fallback
         self._copies = {}
 
+    def check_before_commit(self, scope, action, proposal, database_now):
+        """Forward the final pre-commit recheck to the wrapped confirmer (journey bases need none)."""
+        if proposal.basis_version in JOURNEY_BASES:
+            return
+        final = getattr(self.fallback, 'check_before_commit', None)
+        if final is not None:
+            final(scope, action, proposal, database_now)
+
     def expect_copy(self, scope, proposal_id, content):
         self._copies[(scope, proposal_id)] = sha256(content).hexdigest()
 
@@ -154,14 +163,14 @@ class JourneyStore:
         if cur.rowcount != 1:
             raise Denied('active journey unavailable')
 
-    def create_in(self, cur, *, origin, adopt_trip_id=None):
+    def create_in(self, cur, *, origin, adopt_trip_id=None, action_id=None):
         """Insert a new active journey (the caller made sure none is active); adopt by copy if asked."""
         if origin not in ORIGINS or (origin == 'adopted') != (adopt_trip_id is not None):
             raise ValueError('journey origin and adoption must agree')
         journey_id = self.new_id()
         if adopt_trip_id is None:
-            cur.execute('INSERT INTO cj_journey(scope,journey_id,state,origin) VALUES(%s,%s,%s,%s)',
-                        (self.scope, journey_id, 'active', origin))
+            cur.execute('INSERT INTO cj_journey(scope,journey_id,state,origin,created_action_id) VALUES(%s,%s,%s,%s,%s)',
+                        (self.scope, journey_id, 'active', origin, action_id))
             return self.journey_in(cur, journey_id)
         source = self._adoptable(cur, adopt_trip_id)
         cur.execute('INSERT INTO cj_journey(scope,journey_id,state,origin,adopted_trip_id,adopted_trip_version) '
@@ -189,7 +198,7 @@ class JourneyStore:
 
     def _copy_in(self, cur, journey_id, source):
         repository, confirm = self.repository, self.repository.confirm
-        proposal_id = 'adopt-' + journey_id
+        proposal_id = 'journey-adopt-' + journey_id   # server action ids start with journey- (ADR-0014)
         cur.execute('SELECT EXTRACT(EPOCH FROM clock_timestamp())::bigint')
         expires_at = int(cur.fetchone()[0]) + 300
         proposal = Proposal(proposal_id, trip_id_for(journey_id), 0, ADOPT_BASIS, expires_at, source.content)
@@ -226,21 +235,34 @@ class JourneyStore:
             if journey is not None:
                 self.touch_in(cur, journey.journey_id)
                 return self.journey_in(cur, journey.journey_id)
-            if adopt_trip_id is not None:
-                cur.execute('SELECT 1 FROM cj_journey WHERE scope=%s AND adopted_trip_id=%s',
-                            (self.scope, identifier(adopt_trip_id)))
-                if cur.fetchone() is None:
-                    return self.create_in(cur, origin='adopted', adopt_trip_id=adopt_trip_id)
+            if adopt_trip_id is not None and self._can_adopt(cur, adopt_trip_id):
+                return self.create_in(cur, origin='adopted', adopt_trip_id=adopt_trip_id)
             return self.create_in(cur, origin=origin)
+
+    def _can_adopt(self, cur, trip_id):
+        """Not adopted before and adoptable; anything else starts a plain journey (JOURNEY@1 4.0)."""
+        cur.execute('SELECT 1 FROM cj_journey WHERE scope=%s AND adopted_trip_id=%s', (self.scope, identifier(trip_id)))
+        if cur.fetchone() is not None:
+            return False
+        try:
+            self._adoptable(cur, trip_id)
+        except Denied:
+            return False
+        return True
 
     def start_new(self, action_id, *, origin='user'):
         """End the active journey (reason new_journey) and start another, in one transaction."""
         identifier(action_id)
         with self.repository.transaction() as cur:
+            cur.execute(f'SELECT {_COLUMNS} FROM cj_journey WHERE scope=%s AND created_action_id=%s',
+                        (self.scope, action_id))
+            row = cur.fetchone()
+            if row is not None:
+                return Journey(*row)   # the same action again: the journey it started
             current = self.active_in(cur)
             if current is not None:
                 self.end_in(cur, current.journey_id, 'new_journey', action_id)
-            return self.create_in(cur, origin=origin)
+            return self.create_in(cur, origin=origin, action_id=action_id)
 
     def end(self, journey_id, reason, action_id):
         """End a journey. Same action id on an already ended journey returns it (idempotent)."""

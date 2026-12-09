@@ -76,7 +76,8 @@ def main(config, conninfo):
     # --- adoption copies: the old Trip and its bytes are untouched -----------------------------------
     old = commit('trip-old', BASE)
     old_bytes = repo.detail('trip-old').content
-    refused(Denied, lambda: store.ensure(adopt_trip_id='trip-missing'))
+    with repo.transaction() as cur:
+        assert store._can_adopt(cur, 'trip-missing') is False         # ensure would start a plain journey
     journey = store.ensure(adopt_trip_id='trip-old')
     assert (journey.state, journey.origin, journey.adopted_trip_id, journey.adopted_trip_version) == (
         'active', 'adopted', 'trip-old', old.committed_version)
@@ -216,7 +217,8 @@ def main(config, conninfo):
                        structured=True, calendar=True, rich=True)
     other_store = JourneyStore(other, new_id=lambda: next(ids))
     assert other_store.read_snapshot() is None
-    refused(Denied, lambda: other_store.ensure(adopt_trip_id='trip-old'))         # another scope's Trip
+    with other.transaction() as cur:
+        assert other_store._can_adopt(cur, 'trip-old') is False      # another scope's Trip
     with other.transaction() as cur:
         for table in ('cj_journey', 'cj_journey_wish', 'cj_trip_ops_proposal', 'cj_trip_ops_basis'):
             cur.execute(f'SELECT count(*) FROM {table}')
@@ -230,8 +232,15 @@ def main(config, conninfo):
 
     # --- end, start a new one, ended journeys are read-only ----------------------------------------------------------
     refused(ValueError, lambda: store.end(jid, 'withdrawn', 'app-end-0'))
+    p3 = 'p-' + 'e' * 32
+    propose(p3, 'trip-ops-run-1-3')                                    # still pending when the journey ends
     fresh = store.start_new('app-new-1')
     assert fresh.journey_id != jid and fresh.origin == 'user' and fresh.trip_id is None
+    assert fresh.created_action_id == 'app-new-1'
+    assert store.start_new('app-new-1') == fresh                       # the same action again: no second journey
+    sqlstate('42501', lambda: in_tx("UPDATE cj_trip_ops_proposal SET status='accepted',decided_action_id='app-a3' "
+                                    'WHERE proposal_id=%s', (p3,)))   # its journey ended
+    sqlstate('42501', lambda: in_tx('UPDATE cj_journey SET created_action_id=%s WHERE journey_id=%s', ('app-x', fresh.journey_id)))
     with owner_db() as conn:
         ended = conn.execute('SELECT state,ended_reason,ended_action_id,ended_at IS NOT NULL FROM cj_journey WHERE journey_id=%s',
                              (jid,)).fetchone()
@@ -251,8 +260,20 @@ def main(config, conninfo):
     assert plain_again.state == 'ended'
     once = store.ensure(adopt_trip_id='trip-old')
     assert once.origin == 'auto' and once.trip_id is None and once.adopted_trip_id is None
+    current_old = repo.detail('trip-old').version
     sqlstate('23505', lambda: in_tx('INSERT INTO cj_journey(scope,journey_id,state,origin,adopted_trip_id,adopted_trip_version) '
-                                    "VALUES(%s,%s,'active','adopted','trip-old',1)", (scope, 'j-' + 'e' * 32)))
+                                    "VALUES(%s,%s,'active','adopted','trip-old',%s)", (scope, 'j-' + 'e' * 32, current_old)))
+    in_tx('UPDATE cj_journey SET state=%s,ended_reason=%s,ended_action_id=%s WHERE journey_id=%s',
+          ('ended', 'user_ended', 'app-end-4', once.journey_id))
+    if current_old > 1:
+        sqlstate('42501', lambda: in_tx('INSERT INTO cj_journey(scope,journey_id,state,origin,adopted_trip_id,adopted_trip_version) '
+                                        "VALUES(%s,%s,'active','adopted','trip-old',1)", (scope, 'j-' + 'd' * 32)))
+    sqlstate('23514', lambda: in_tx('INSERT INTO cj_journey(scope,journey_id,state,origin,adopted_trip_id,adopted_trip_version) '
+                                    "VALUES(%s,%s,'active','adopted',%s,%s)",
+                                    (scope, 'j-' + 'd' * 32, journey.trip_id, repo.detail(journey.trip_id).version)))
+    in_tx('INSERT INTO cj_journey(scope,journey_id,state,origin) VALUES(%s,%s,%s,%s)', (scope, 'j-' + 'c' * 32, 'active', 'auto'))
+    sqlstate('23505', lambda: in_tx('UPDATE cj_journey SET state=%s,ended_reason=%s,ended_action_id=%s WHERE journey_id=%s',
+                                    ('ended', 'user_ended', 'app-end-4', 'j-' + 'c' * 32)))   # an end action ends one journey
     old_after = commit('trip-old', BASE, action_id='old-chain-write')      # old chain still writes its Trip
     assert old_after.committed_version == old.committed_version + 1 and repo.detail('trip-old').version == old_after.committed_version
     assert repo.detail(journey.trip_id).version == v2.version          # the copy is unaffected
@@ -261,7 +282,8 @@ def main(config, conninfo):
     print('PASS adoption happens once (unique key; asking again gives a plain journey, no second copy); after the '
           'copy was edited the old chain still reads and writes the old Trip; the legacy list omits journey Trips')
     print('PASS end and start new (reason and action kept, database time); ended journeys read-only; '
-          'end idempotent by action id; a plain journey has no Trip')
+          'end and start_new idempotent by action id; no acceptance after the journey ended; adoption names the '
+          'current version and never a journey Trip; a plain journey has no Trip')
 
     # --- structured.1/.2 Trips are not adopted ------------------------------------------------------------------------
     from test_structured import document as structured1
@@ -269,9 +291,10 @@ def main(config, conninfo):
                        confirm=JourneyConfirm(local_confirmation), structured=True, calendar=True, rich=True)
     legacy = Proposal('p-legacy1', 'trip-legacy1', 0, USER_EDIT, int(time.time()) + 3600, packed(structured1()))
     third.act(Action('a-legacy1', 'accept', 'p-legacy1', third.publish(legacy), 'ref'))
-    refused(Denied, lambda: JourneyStore(third, new_id=lambda: next(ids)).ensure(adopt_trip_id='trip-legacy1'))
-    assert JourneyStore(third, new_id=lambda: next(ids)).read_snapshot() is None
-    print('PASS a structured.1 Trip is not adopted (nothing written)')
+    plain3 = JourneyStore(third, new_id=lambda: next(ids)).ensure(adopt_trip_id='trip-legacy1')
+    assert plain3.origin == 'auto' and plain3.trip_id is None and plain3.adopted_trip_id is None
+    assert [t.trip_id for t in third.list_trips(limit=100)] == ['trip-legacy1']   # no copy written
+    print('PASS a structured.1 Trip is not adopted: a plain journey, no copy written')
 
     # --- down refused while rows exist ----------------------------------------------------------------------------------
     with owner_db() as conn:
