@@ -3,6 +3,7 @@ import SwiftUI
 import MapKit
 import CJTripClient
 import CJRunClient
+import CJLioUser
 
 struct TripPlaceMapView: View {
     let document: StructuredTripDocument
@@ -46,9 +47,9 @@ struct TripPlaceMapView: View {
                             #if DEBUG && G2C_AMAP_LOCAL && canImport(MAMapKit) && !targetEnvironment(simulator)
                             if usesAMap {
                                 Link(destination: URL(string: "https://lbs.amap.com/pages/privacy/")!) {
-                                    RunReadableText(text: language.text("AMap SDK privacy policy", "高德 SDK 隐私政策"))
+                                    RunReadableText(text: language.text("AMap SDK privacy policy", "高德 SDK 隐私政策"), color: LioTheme.porcelain)
                                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
-                                }.buttonStyle(ShellReadableButtonStyle()).accessibilityIdentifier("trip.map.privacy")
+                                }.buttonStyle(ShellReadableButtonStyle()).lioExternalLink().accessibilityIdentifier("trip.map.privacy")
                                 if amapConsent {
                                     AMapRecordedPlaceMap(places: places, language: language, failed: { failed = true }, loaded: { failed = false })
                                         .id(language)
@@ -90,8 +91,8 @@ struct TripPlaceMapView: View {
             RecordedPlaceMap(places: places, language: language, failed: { failed = true })
                 .frame(height: 320).accessibilityIdentifier("trip.map.canvas")
             Link(destination: URL(string:"https://www.apple.com/legal/internet-services/maps/")!) {
-                RunReadableText(text:language.text("Apple Maps legal information","Apple 地图法律信息")).frame(maxWidth:.infinity,minHeight:44,alignment:.leading).contentShape(Rectangle())
-            }.buttonStyle(ShellReadableButtonStyle()).accessibilityIdentifier("trip.map.legal")
+                RunReadableText(text:language.text("Apple Maps legal information","Apple 地图法律信息"), color: LioTheme.porcelain).frame(maxWidth:.infinity,minHeight:44,alignment:.leading).contentShape(Rectangle())
+            }.buttonStyle(ShellReadableButtonStyle()).lioExternalLink().accessibilityIdentifier("trip.map.legal")
         }
     }
     private var projection: Result<[TripPlaceProjection], any Error> {
