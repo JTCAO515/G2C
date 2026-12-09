@@ -22,11 +22,10 @@
 # - `set` of either needs exactly one CJ_LIO_MEMORY_GUARD=on line in worker.env (GUARD keeps health/religion items
 #   out of what memory hands the model). `unset CJ_LIO_MEMORY_GUARD` is NOT further restricted by them (its 17ce70d3
 #   behaviour is kept): take the memory keys off first by procedure.
-# - CJ_LIO_TRIP_AUTOSAVE (coordinator 12-07: 61 keeps autosave off) can only be removed, never set; s-step68 step 3
-#   removes it in the same run as `set CJ_LIO_PLAN_MEMORY=on` (`--unset`): one write, one recreate, one "before" sha.
-#   Undoing the pair (`--restore`) puts the AUTOSAVE line back at its old place: the place and value (on/off) are the
-#   ones that give the "before" sha, so no copy of worker.env is ever kept. Putting AUTOSAVE=on back is refused while
-#   api.env still has a CJ_LIO_ANSWER_RICH line (coordinator 12-07: RICH off before AUTOSAVE goes back on; names only).
+# - CJ_LIO_TRIP_AUTOSAVE is retired (#2657 batch 1; JT chose no automatic save, privacy policy 1.4): no image after the
+#   retirement registers it, so a worker.env line of it would stop the worker from starting. This script never writes
+#   it in any form (the s-step68 `--unset` / `--restore` pair is gone; Hong Kong has no such line, C9 12-09), and every
+#   run but `show` and `rollback-check` refuses while worker.env holds it; `show` reports its count as `retired`.
 # - CJ_LIO_ANSWER_RICH lives in api.env and is handled by s-api-flag.sh (same lock).
 # Step-17 ⑦ extension (s-step67-deepseek.md ⑦, JT 12-07: the two Lab switches go on with DeepSeek; built on 17ce70d3,
 # whose four keys behave as before):
@@ -48,7 +47,7 @@
 #   image rollback or quick-restore, and stop on a non-zero exit. It covers only these names: an image older than d3422fb3 (b7c1e8a6 and before) also lacks CJ_MODEL_PROVIDER / CJ_DEEPSEEK_API_KEY, which
 #   step 17 ⑥ removes first (present counts are reported for them, not checked).
 # Unified 12-07 (coordinator): one script for steps 16, 17 and 21 (12-18, 12-19, 12-21); built on 17ce70d3 by merging
-#   s-step68 6c7eaebd (memory switches, AUTOSAVE pairs) and s-step67 2d24cb15 (Lab switches, rollback-check), plus:
+#   s-step68 6c7eaebd (memory switches; its AUTOSAVE pair is retired) and s-step67 2d24cb15 (Lab switches, rollback-check), plus:
 # - `lab-off`: the emergency DeepSeek undo in one write and one recreate. It removes the CJ_LIO_TARGETED_MAX,
 #   CJ_LIO_PROMPT_V2 and CJ_MODEL_PROVIDER lines (whichever are there) and keeps GUARD and every other line byte for
 #   byte. Without an argument it is a dry run: it writes nothing and prints the lines it would remove (name and value,
@@ -100,9 +99,6 @@
 #   #2578); every older image does not, so rollback-check counts it in worker.env, api.env and common.env: unset it
 #   before rolling back to an image built before 190c0b81. No order with any other key; `lab-off` leaves it.
 # usage: s-worker-flag.sh set KEY=on                       (the three Lio switches and the two memory switches)
-#        s-worker-flag.sh set CJ_LIO_PLAN_MEMORY=on --unset CJ_LIO_TRIP_AUTOSAVE
-#        s-worker-flag.sh unset CJ_LIO_PLAN_MEMORY <sha256-before-the-set> --restore CJ_LIO_TRIP_AUTOSAVE
-#        s-worker-flag.sh unset CJ_LIO_TRIP_AUTOSAVE <sha256|unchecked>
 #        s-worker-flag.sh set CJ_MODEL_PROVIDER=deepseek
 #        s-worker-flag.sh set CJ_LIO_PROMPT_V2=1 | s-worker-flag.sh set CJ_LIO_TARGETED_MAX=1
 #        s-worker-flag.sh set CJ_LIO_FACT_BLOCKS=1
@@ -127,12 +123,10 @@ set -euo pipefail
 KEYS='^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_MODEL_PROVIDER|CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_ARRIVAL_BUTTON|CJ_LIO_SAFETY_LINES|CJ_LIO_DIALOGUE_HISTORY|CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON|CJ_LIO_ENTRY_RULES)'
 MODE=${1:?set|unset|show|rollback-check|lab-off}; shift
 case "$MODE" in
-    set) { { [ $# -eq 1 ] && [[ "$1" =~ ^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_LIO_ARRIVAL_BUTTON)=on$|^CJ_MODEL_PROVIDER=deepseek$|^(CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_SAFETY_LINES|CJ_LIO_DIALOGUE_HISTORY|CJ_LIO_ENTRY_RULES)=1$|^CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=(all|m4-synthetic-[a-z0-9-]{1,80}(,m4-synthetic-[a-z0-9-]{1,80}){0,255})$ ]]; } \
-             || { [ $# -eq 3 ] && [ "$1" = CJ_LIO_PLAN_MEMORY=on ] && [ "$2" = --unset ] && [ "$3" = CJ_LIO_TRIP_AUTOSAVE ]; }; } \
-             || { echo 'set KEY=on | CJ_MODEL_PROVIDER=deepseek | CJ_LIO_PROMPT_V2=1 | CJ_LIO_TARGETED_MAX=1 | CJ_LIO_FACT_BLOCKS=1 | CJ_LIO_ARRIVAL_BUTTON=on | CJ_LIO_SAFETY_LINES=1 | CJ_LIO_DIALOGUE_HISTORY=1 | CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=all|<subject>,... | CJ_LIO_ENTRY_RULES=1 (one key) | CJ_LIO_PLAN_MEMORY=on --unset CJ_LIO_TRIP_AUTOSAVE' >&2; exit 1; };;
-    unset) { { [ $# -eq 2 ] && { [[ "$1" =~ $KEYS$ ]] || [ "$1" = CJ_LIO_TRIP_AUTOSAVE ]; } && [[ "$2" =~ ^([0-9a-f]{64}|unchecked)$ ]]; } \
-             || { [ $# -eq 4 ] && [ "$1" = CJ_LIO_PLAN_MEMORY ] && [[ "$2" =~ ^[0-9a-f]{64}$ ]] && [ "$3" = --restore ] && [ "$4" = CJ_LIO_TRIP_AUTOSAVE ]; }; } \
-               || { echo 'unset KEY <sha256|unchecked> | unset CJ_LIO_PLAN_MEMORY <sha256> --restore CJ_LIO_TRIP_AUTOSAVE' >&2; exit 1; };;
+    set) { [ $# -eq 1 ] && [[ "$1" =~ ^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_LIO_ARRIVAL_BUTTON)=on$|^CJ_MODEL_PROVIDER=deepseek$|^(CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_SAFETY_LINES|CJ_LIO_DIALOGUE_HISTORY|CJ_LIO_ENTRY_RULES)=1$|^CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=(all|m4-synthetic-[a-z0-9-]{1,80}(,m4-synthetic-[a-z0-9-]{1,80}){0,255})$ ]]; } \
+             || { echo 'set KEY=on | CJ_MODEL_PROVIDER=deepseek | CJ_LIO_PROMPT_V2=1 | CJ_LIO_TARGETED_MAX=1 | CJ_LIO_FACT_BLOCKS=1 | CJ_LIO_ARRIVAL_BUTTON=on | CJ_LIO_SAFETY_LINES=1 | CJ_LIO_DIALOGUE_HISTORY=1 | CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=all|<subject>,... | CJ_LIO_ENTRY_RULES=1 (one key)' >&2; exit 1; };;
+    unset) { [ $# -eq 2 ] && [[ "$1" =~ $KEYS$ ]] && [[ "$2" =~ ^([0-9a-f]{64}|unchecked)$ ]]; } \
+               || { echo 'unset KEY <sha256|unchecked>' >&2; exit 1; };;
     show|rollback-check) [ $# -eq 0 ] || { echo "$MODE takes no argument" >&2; exit 1; };;
     lab-off) [ $# -eq 0 ] || { [ $# -eq 1 ] && [[ "$1" =~ ^[0-9a-f]{64}$ ]]; } || { echo 'lab-off [<sha256 from the dry run>]' >&2; exit 1; };;
     *) echo 'set|unset|show|rollback-check|lab-off' >&2; exit 1;;
@@ -146,7 +140,7 @@ from pathlib import Path
 R=Path('/srv/g2c-beta');W=R/'worker.env';COMMON=R/'common.env';NAME='g2c-beta-worker-1'
 LIO=('CJ_LIO_MEMORY_GUARD','CJ_LIO_OPENING_FILTER','CJ_LIO_PRACTICAL_STANDALONE')
 MEMORY=('CJ_LIO_PLAN_MEMORY','CJ_LIO_MEMORY_USED')   # s-step68: each needs GUARD=on in worker.env to be set
-AUTOSAVE='CJ_LIO_TRIP_AUTOSAVE'                       # s-step68: only ever removed (or put back by --restore)
+RETIRED='CJ_LIO_TRIP_AUTOSAVE'                        # #2657 batch 1: never written; a worker.env line of it refuses every write
 PROVIDER='CJ_MODEL_PROVIDER';SECRET='CJ_DEEPSEEK_API_KEY';GUARD='CJ_LIO_MEMORY_GUARD'
 PROMPT='CJ_LIO_PROMPT_V2';MAX='CJ_LIO_TARGETED_MAX';LAB=(PROMPT,MAX)   # step 17 ⑦, in the order they go on
 FACT='CJ_LIO_FACT_BLOCKS'                         # #2435: set/unset with no order; also counted by rollback-check
@@ -161,7 +155,7 @@ NEWER=LAB+(FACT,)+WORKER_ONLY                     # first registered after 86eff
 LABOFF=(MAX,PROMPT,PROVIDER)                      # `lab-off` removes these in one write (GUARD stays)
 ON=dict({k:'on' for k in LIO+MEMORY},**{PROVIDER:'deepseek'},**{k:'1' for k in LAB+(FACT,SAFETY,DIALOG,ENTRY)},**{ARRIVAL:'on'})   # the only value `set` writes (ROSTER: below)
 KEYS=LIO+MEMORY+(PROVIDER,)+LAB+(FACT,)+WORKER_ONLY             # the keys this script may change
-SHOWN=KEYS+(AUTOSAVE,SECRET)                                      # the names reported; SECRET only as a count and "loaded"
+SHOWN=KEYS+(SECRET,)                                      # the names reported; SECRET only as a count and "loaded"
 OWNER=(10001,10001);LIMIT=65536   # compose runs the worker as 10001:10001; the loader reads at most 65536 bytes
 def roster_value(arg):
     """The compact JSON array (or `all`) written for ROSTER, from the comma-separated subjects on the command line."""
@@ -182,15 +176,14 @@ def shown(k,v):
         if type(x) is not list or not x or any(type(s) is not str or not s for s in x) or len(set(x))!=len(x):return 'unexpected'
         return 'n=%d'%len(x)
     return v if isinstance(v,str) and re.fullmatch(r'[a-z0-9]{1,8}',v) else 'unexpected'
-mode=sys.argv[1];pair=False;confirm=None;VALUE=None
+mode=sys.argv[1];confirm=None;VALUE=None
 if mode=='set':
     key,value=sys.argv[2].split('=',1);assert key in KEYS and (key==ROSTER or value==ON[key]),'bad argument'
     VALUE=roster_value(value) if key==ROSTER else ON[key]
-    assert sys.argv[3:] in ([],['--unset',AUTOSAVE]) and (len(sys.argv)==3 or key=='CJ_LIO_PLAN_MEMORY'),'bad argument';pair=len(sys.argv)>3
+    assert len(sys.argv)==3,'bad argument'
 elif mode=='unset':
-    key,expect=sys.argv[2],sys.argv[3];assert key in KEYS+(AUTOSAVE,) and re.fullmatch(r'[0-9a-f]{64}|unchecked',expect),'bad argument'
-    assert sys.argv[4:] in ([],['--restore',AUTOSAVE]),'bad argument';pair=len(sys.argv)>4
-    assert not pair or (key=='CJ_LIO_PLAN_MEMORY' and expect!='unchecked'),'bad argument'
+    key,expect=sys.argv[2],sys.argv[3];assert key in KEYS and re.fullmatch(r'[0-9a-f]{64}|unchecked',expect),'bad argument'
+    assert len(sys.argv)==4,'bad argument'
 elif mode=='lab-off':
     assert len(sys.argv)==2 or (len(sys.argv)==3 and re.fullmatch(r'[0-9a-f]{64}',sys.argv[2])),'bad argument'
     key=None;confirm=sys.argv[2] if len(sys.argv)==3 else None
@@ -236,17 +229,17 @@ def in_worker(code):
 PROBE=("import json,os\nimport deploy.hk.configuration as c\n"
        "k=sorted((c.LIO_SWITCHES|getattr(c,'MODEL_SUPPLIER_KEYS',frozenset()))&set(%r))\nc.load_secret_environment('worker')\n"
        "s={x:os.environ.get(x) for x in %r}\ns[%r]='loaded' if os.environ.get(%r) else None\n"
-       "print(json.dumps(dict(known=k,seen=s)))")%(SHOWN,KEYS+(AUTOSAVE,),SECRET,SECRET)
+       "print(json.dumps(dict(known=k,seen=s)))")%(SHOWN,KEYS,SECRET,SECRET)
 def probe():
     """(the running image registers what `key` needs, what the worker's loader reads for these names) in one process.
     A Lio key needs all three Lio switches registered (as in b7c1e8a6); a memory key (s-step68), a Lab key (step 17 ⑦)
     CJ_LIO_FACT_BLOCKS (#2435), CJ_LIO_ARRIVAL_BUTTON (#1595), CJ_LIO_SAFETY_LINES (#2529), either dialogue-history
-    name (#2580) or CJ_LIO_ENTRY_RULES (#2578) needs itself registered; lab-off and AUTOSAVE only remove lines and need nothing;
+    name (#2580) or CJ_LIO_ENTRY_RULES (#2578) needs itself registered; lab-off only removes lines and needs nothing;
     the provider needs both MODEL_SUPPLIER_KEYS."""
     got=in_worker(PROBE)
     if not isinstance(got,dict) or not isinstance(got.get('seen'),dict) or set(got['seen'])!=set(SHOWN):return False,'readback_failed'
     registered=set(got.get('known') or ())
-    needed=(set(LIO) if key in LIO else {key} if key in MEMORY+NEWER else set() if key==AUTOSAVE or mode=='lab-off'
+    needed=(set(LIO) if key in LIO else {key} if key in MEMORY+NEWER else set() if mode=='lab-off'
             else {PROVIDER,SECRET})
     # Only these names and their values leave the host; anything but a short lowercase word or number is masked.
     return needed<=registered,{k:shown(k,v) for k,v in got['seen'].items()}
@@ -283,7 +276,7 @@ def ready_or_none(raw):
 if mode=='show':
     raw=read_worker()
     got=in_worker(PROBE);reg=set(got.get('known') or ()) if isinstance(got,dict) else set()
-    print(json.dumps(dict(sha256=digest(raw),present={k:count(raw,k) for k in SHOWN},seen=readback(),preflight=preflight(),
+    print(json.dumps(dict(sha256=digest(raw),present={k:count(raw,k) for k in SHOWN},retired=count(raw,RETIRED),seen=readback(),preflight=preflight(),
                           registered=dict(lio=set(LIO)<=reg,memory=set(MEMORY)<=reg,provider={PROVIDER,SECRET}<=reg,lab=set(LAB)<=reg,fact=FACT in reg,arrival=ARRIVAL in reg,safety=SAFETY in reg,
                                           dialogue={DIALOG,ROSTER}<=reg,entry=ENTRY in reg),
                           rollback_ready=ready_or_none(raw)),sort_keys=True));sys.exit(0)
@@ -302,9 +295,11 @@ try:fcntl.flock(lockfile,fcntl.LOCK_EX|fcntl.LOCK_NB)
 except OSError:raise SystemExit('another api/worker flag change is running')
 raw=read_worker();before=digest(raw)
 assert count(raw,SECRET)<=1,'CJ_DEEPSEEK_API_KEY appears more than once: JT must remove the duplicate first (the worker would not start)'
-for k in KEYS+(AUTOSAVE,):assert count(raw,k)<=1,'a switch appears twice in worker.env'
+for k in KEYS:assert count(raw,k)<=1,'a switch appears twice in worker.env'
+# #2657 batch 1: the image does not register the retired name, so the recreate below would not start the worker.
+assert count(raw,RETIRED)==0,RETIRED+' is in worker.env: it is retired and the worker would not start; remove the line by hand with the coordinator first; nothing written'
 # The loader refuses to start when a worker.env name is already in the environment (common.env is an env_file).
-touched=LABOFF if mode=='lab-off' else (key,AUTOSAVE) if pair else (key,)
+touched=LABOFF if mode=='lab-off' else (key,)
 for k in touched:assert k.encode() not in names(COMMON.read_bytes()),'key is in common.env; the worker would refuse to start'
 if mode=='set' and key in WORKER_ONLY:
     # #1595, #2529, #2580, #2578 (WORKER_ONLY): worker only (unset is never refused for this, so it can always be undone).
@@ -333,31 +328,11 @@ if mode=='set' and key==PROVIDER:
     assert (SECRET+'_FILE').encode() not in names(raw),'CJ_DEEPSEEK_API_KEY_FILE is in worker.env'
 lines=raw.split(b'\n');line=(key+'='+(VALUE if mode=='set' else ON.get(key,''))).encode() if key else b''
 has=lambda k,v:(k+'='+v).encode() in lines and count(raw,k)==1
-without=lambda ls,k:[l for l in ls if l.split(b'=',1)[0]!=k.encode()]
-restored=None
 if mode=='set' and key in LAB:
     # Step 17 ⑦ order, before the no-op test so that a hand-made out-of-order file is reported, not passed.
     assert has(GUARD,'on') and has(PROVIDER,'deepseek'),'CJ_LIO_MEMORY_GUARD=on and CJ_MODEL_PROVIDER=deepseek must be in worker.env first'
     assert key==PROMPT or has(PROMPT,ON[PROMPT]),PROMPT+'='+ON[PROMPT]+' must be in worker.env first'
-if mode=='set' and pair:
-    # s-step68 step 3: PLAN=on and AUTOSAVE removed in one write. Same checks as a single set (GUARD below).
-    assert count(raw,key)==0 or line in lines,'key already in worker.env with another value; unset it first'
-    assert (GUARD+'=on').encode() in lines and count(raw,GUARD)==1,'CJ_LIO_MEMORY_GUARD=on must be in worker.env first'
-    base=without(lines,AUTOSAVE)
-    new=b'\n'.join(base) if line in base else (b'\n'.join(base)+line+b'\n' if raw.endswith(b'\n') or not raw else b'\n'.join(base)+b'\n'+line)
-    if new==raw:print(json.dumps(dict(changed=False,mode=mode,key=key,sha256=before),sort_keys=True));sys.exit(0)
-elif mode=='unset' and pair:
-    # The AUTOSAVE line that `set ... --unset` removed: the one place and value (on/off) that give `expect`.
-    assert count(raw,key)==1 and count(raw,AUTOSAVE)==0,'--restore needs CJ_LIO_PLAN_MEMORY in worker.env and no AUTOSAVE line'
-    base=without(lines,key)
-    found=[(v,i) for v in ('on','off') for i in range(len(base)+1)
-           if digest(b'\n'.join(base[:i]+[(AUTOSAVE+'='+v).encode()]+base[i:]))==expect]
-    assert found,'no place for the AUTOSAVE line gives the expected file; nothing written (if worker.env had no AUTOSAVE line before the set, use unset CJ_LIO_PLAN_MEMORY <sha256> without --restore; or a step opened after this one, such as CJ_LIO_MEMORY_USED, is still on: undo it first)'
-    v,i=found[0];restored=v;new=b'\n'.join(base[:i]+[(AUTOSAVE+'='+v).encode()]+base[i:])
-    if v=='on':
-        # Coordinator 12-07: AUTOSAVE goes back on only after RICH is off, or old autosave receipts would show.
-        assert b'CJ_LIO_ANSWER_RICH' not in names((R/'api.env').read_bytes()),'CJ_LIO_ANSWER_RICH is still in api.env: undo step 2 (s-api-flag.sh unset CJ_LIO_ANSWER_RICH ... --restore) first; nothing written'
-elif mode=='lab-off':
+if mode=='lab-off':
     # Coordinator 12-07: the emergency DeepSeek undo, MAX, PROMPT and the provider in one write and one recreate.
     gone=[k for k in LABOFF if count(raw,k)]
     if not gone:print(json.dumps(dict(changed=False,mode=mode,sha256=before),sort_keys=True));sys.exit(0)
@@ -370,10 +345,6 @@ elif mode=='lab-off':
                               backup=sh(['systemctl','is-active','g2c-beta-backup.service'])[1]),sort_keys=True));sys.exit(0)
     assert confirm==before,'worker.env is not the file the dry run read (sha256 differs): run lab-off again without an argument; nothing written'
 elif mode=='set':
-    if key==MEMORY[0]:
-        # Opus v2 P3-1 (v3 P3-a: before the no-op test, as api.env's RICH): PLAN does not go on beside AUTOSAVE;
-        # step 3 removes it in the same write.
-        assert count(raw,AUTOSAVE)==0,'CJ_LIO_TRIP_AUTOSAVE is in worker.env: use set CJ_LIO_PLAN_MEMORY=on --unset CJ_LIO_TRIP_AUTOSAVE'
     if line in lines:print(json.dumps(dict(changed=False,mode=mode,key=key,sha256=before),sort_keys=True));sys.exit(0)
     assert count(raw,key)==0,'key already in worker.env with another value; unset it first'
     if key==PROVIDER:
@@ -452,13 +423,11 @@ def save_result():
         with open(str(B/'result.json'),'w') as f:json.dump(report,f,sort_keys=True)
     except OSError:pass
 report=dict(mode=mode,key=key,before=before,after=digest(new),probe=str(B),seen_before=pre);wrote=[]
-if pair:report.update(pair=True)   # only on paired runs: single-key reports keep 17ce70d3's fields
 try:
     write(new,raw);written=datetime.now(timezone.utc).isoformat();report.update(written_at=written)
     report.update(worker_started_at=recreate(written))
     got=readback();report.update(seen=got)
     want=dict(pre,**({k:None for k in LABOFF} if mode=='lab-off' else {key:shown(key,VALUE) if mode=='set' else None}))
-    if pair:want[AUTOSAVE]=None if mode=='set' else restored
     assert same(got,want),'worker reads other values'
     assert provider_ok(got),'worker reads CJ_MODEL_PROVIDER=deepseek without CJ_DEEPSEEK_API_KEY'
     report.update(ok=True)

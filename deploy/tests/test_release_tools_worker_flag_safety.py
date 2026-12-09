@@ -80,7 +80,7 @@ def test_script_set_accepts_only_1_and_unset_needs_a_sha_or_unchecked(tmp_path):
     for bad in ('on', '0', 'true', '11', '1 ', ''):
         code, reached = run('set', NAME + '=' + bad, tmp_path=tmp_path)
         assert code == 1 and reached is None, bad
-    code, reached = run('set', NAME + '=1', '--unset', 'CJ_LIO_TRIP_AUTOSAVE', tmp_path=tmp_path)
+    code, reached = run('set', NAME + '=1', '--unset', 'CJ_LIO_PLAN_MEMORY', tmp_path=tmp_path)
     assert code == 1 and reached is None
     for expect in ('unchecked', 'a' * 64):
         code, reached = run('unset', NAME, expect, tmp_path=tmp_path)
