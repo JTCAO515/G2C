@@ -28,6 +28,27 @@ struct LioTripCanvasScreen: View {
     /// writes through it.
     @Environment(\.lioJourneyStore) private var journey
 
+    /// #2644 P4-g4: the journey's canvas when the plan is the journey's Trip (or there is none), else the phone's.
+    private func makeModel() -> LioTripCanvasModel {
+        guard let journey else { return LioTripCanvasModel(plan: plan, store: store) }
+        let journeyTrip: String? = journey.snapshot?.trip?.tripID
+        let planTrip: String? = plan?.tripID
+        if planTrip == nil || planTrip == journeyTrip { return LioTripCanvasModel(journey: journey) }
+        return LioTripCanvasModel(plan: plan, store: store)
+    }
+
+    /// What the canvas follows in the journey: the Trip version, the wishes, and the writes still unresolved. Built in
+    /// steps with plain types: one expression was too slow for the type checker on CI.
+    private var journeyKey: [String] {
+        guard let journey else { return [] }
+        let snapshot = journey.snapshot
+        var key: [String] = [String(snapshot?.trip?.version ?? 0)]
+        for wish in snapshot?.wishes ?? [] { key.append(wish.wishID) }
+        key.append("|")
+        key.append(contentsOf: journey.unresolved)
+        return key
+    }
+
     var body: some View {
         Group {
             if let model {
@@ -38,21 +59,9 @@ struct LioTripCanvasScreen: View {
                 LioPageCanvas()
             }
         }
-        .task {
-            if model == nil {
-                if let journey, plan == nil || plan?.tripID == journey.snapshot?.trip?.tripID {
-                    model = LioTripCanvasModel(journey: journey)
-                } else {
-                    model = LioTripCanvasModel(plan: plan, store: store)
-                }
-            }
-        }
+        .task { if model == nil { model = makeModel() } }
         // #2644 P4-g4: the journey read again (a Lio change accepted elsewhere) while the canvas is open.
-        .onChange(of: journey.map {
-            [String($0.snapshot?.trip?.version ?? 0)] + ($0.snapshot?.wishes.map(\.wishID) ?? []) + ["|"] + $0.unresolved
-        }) {
-            model?.receiveJourney()
-        }
+        .onChange(of: journeyKey) { model?.receiveJourney() }
         // #2332: a newer version of the plan arriving while the canvas is open (the trip home reads the server again).
         .onChange(of: plan?.tripVersion) { model?.receive(plan) }
     }
