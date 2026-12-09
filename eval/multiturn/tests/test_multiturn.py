@@ -749,10 +749,18 @@ class PanelJudgeTest(unittest.TestCase):
         got = ClaudeJudge('claude-opus-5-5', 'k', client=client).judge({'history': [], 'state': {}}, turn, 'a', questions)
         self.assertEqual((got.calls, {v['verdict'] for v in got.answers.values()}), (1, {'judge_error'}))
         self.assertIn('拒答', got.error)
-        # 网络错误三次：评委失败，不记钱
-        client = self.Anthropic([RuntimeError('x')] * 3)
+        # 网络错误三次：评委失败，不记钱。用 api_errors() 给的类型造错误：装了 SDK（CI 的 uv run 装 dev 组）时是
+        # anthropic.APIError，没装时是 Exception；只有接口错误才算这次调用失败
+        from eval.multiturn.judge import api_errors
+        network = type('NetworkError', (api_errors(),), {'__init__': lambda self, *a: Exception.__init__(self, 'x')})
+        client = self.Anthropic([network()] * 3)
         got = ClaudeJudge('claude-opus-5-5', 'k', client=client).judge({'history': [], 'state': {}}, turn, 'a', questions)
         self.assertEqual((got.calls, got.cost_cny), (3, Decimal('0')))
+        # 编程错误（不是接口错误）照常抛出，不当成评委失败吞掉
+        if api_errors() is not Exception:
+            with self.assertRaises(RuntimeError):
+                ClaudeJudge('claude-opus-5-5', 'k', client=self.Anthropic([RuntimeError('bug')])).judge(
+                    {'history': [], 'state': {}}, turn, 'a', questions)
         with self.assertRaises(ValueError):
             ClaudeJudge('claude-unknown', 'k', client=client)
 
