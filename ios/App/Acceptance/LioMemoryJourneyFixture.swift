@@ -86,6 +86,8 @@ private actor JourneyMemoryBackend: ClientTransport {
     /// #2642: the first lifecycle action is refused with 503 "outcome unknown" and not applied, as a domain
     /// refusal reaches the App today. Its receipt then reads null.
     private var refuseFirstAction = ProcessInfo.processInfo.arguments.contains("--lio-memory-unobserved-acceptance")
+    /// #2761: the deletion request takes a while to answer, so the page is seen while it is being sent.
+    private let slowErasure = ProcessInfo.processInfo.arguments.contains("--lio-memory-slow-erasure-acceptance")
 
     init(language: LioLanguage) {
         self.language = language
@@ -163,6 +165,7 @@ private actor JourneyMemoryBackend: ClientTransport {
             guard let body, preference != nil, deletion == nil else { throw MemoryFailure.invalidInput }
             let original = try MemoryErasureAction(originalUTF8: await Data(collecting: body, upTo: 32_768))
             guard original.itemID == selectedID, original.expectedVersion == version else { throw MemoryFailure.invalidInput }
+            if slowErasure { try await Task.sleep(for: .seconds(15)) }
             preference = nil
             deletion = original
             throw URLError(.networkConnectionLost)
