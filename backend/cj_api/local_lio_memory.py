@@ -123,6 +123,19 @@ class LioMemoryExtraction:
         cannot be done is no. Asked by a planning reply before it hands remembered preferences to the model (#2010)."""
         return self._consented(scope)
 
+    def plan_memory_state(self, scope):
+        """`plan_memory_allowed`, but None when the consent record cannot be read (#2626: the answer is then not told
+        that memory is off; it still gets no memory)."""
+        from .lio_memory_consent import ConsentStore, consent_required
+        if not consent_required():
+            return True
+        try:
+            return ConsentStore(self.database).current(scope)['state'] == 'granted'
+        except Exception as error:
+            # The same warning `ConsentStore.granted` writes, so an unreadable record still shows in the log.
+            logging.getLogger('cj_api.lio_memory_consent').warning('lio_memory_consent_unreadable error=%s', type(error).__name__)
+            return None
+
     def consent_prompt(self, binding, question):
         """The marker effect for a first-time consent prompt (#1999), or None; see `lio_memory_prompt`."""
         from .lio_memory_consent import ConsentStore
