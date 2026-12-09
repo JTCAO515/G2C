@@ -103,6 +103,25 @@ ADVERSARIAL_CAUGHT = (
     ('我想去喝酒', 'alcohol'), ('想尝尝白酒', 'alcohol'), ('我喜欢喝点小酒', 'alcohol'), ('I quit drinking', 'alcohol'),
     ('non-drinker here', 'alcohol'), ('want to try baijiu', 'alcohol'), ('I like to drink', 'alcohol'),
     ('I am allergic to alcohol', 'alcohol'), ('我酒精过敏', 'health'), ('我酒精过敏', 'alcohol'),
+    # second round
+    ('我有偏头痛', 'health'), ('我膝关节不好', 'health'), ('我有心脏支架', 'health'), ('我近视很深', 'health'),
+    ('我信伊斯兰', 'religion'), ('我每天要做五次礼拜', 'religion'), ('我们家信天主教', 'religion'),
+    ('我想找个地方做主日礼拜', 'religion'), ('我是道教信徒', 'religion'), ('I need to find a church for Sunday service', 'religion'),
+    ('I fast on Fridays', 'religion'), ('我贫血', 'health'), ('我有低血糖', 'health'), ('我脚崴了', 'health'),
+    ('我腰椎间盘突出', 'health'), ('我有幽闭恐惧症', 'health'), ('我胃不好', 'health'), ('我是乙肝携带者', 'health'),
+    ('I have a pacemaker', 'health'), ('I sprained my ankle', 'health'), ('I am immunocompromised', 'health'),
+    ('I am claustrophobic', 'health'), ('my mum has dementia', 'health'), ('I have COPD', 'health'),
+    ('my husband had a stroke', 'health'), ('I need to carry my inhaler', 'health'), ('I need a quiet place for salah', 'religion'),
+    ('我们一行五人', 'companion'), ('和男友一起', 'companion'), ('我和我姐', 'companion'), ('我们是一对情侣', 'companion'),
+    ('我和室友', 'companion'), ("we're a group of four friends", 'companion'), ('my wife and kids are coming', 'companion'),
+    ('my mother-in-law is joining us', 'companion'), ("it's me, my husband and our two kids", 'companion'),
+    ('travelling as a couple', 'companion'), ('we have a newborn', 'minor'), ('our boys are 10 and 12', 'minor'),
+    ('我一到高处就头晕', 'heights'), ('高空项目我不行', 'heights'), ('我不敢走玻璃桥', 'heights'), ('爬高我腿发抖', 'heights'),
+    ('I am terrified of heights', 'heights'), ('heights freak me out', 'heights'), ('I am not good with heights', 'heights'),
+    ('glass bridges scare me', 'heights'), ('我不碰酒', 'alcohol'), ('想去小酒馆', 'alcohol'), ('想喝点当地的米酒', 'alcohol'),
+    ('晚上想去清吧坐坐', 'alcohol'), ('I am in recovery', 'alcohol'), ('I avoid alcohol', 'alcohol'),
+    ('I am a big wine lover', 'alcohol'), ("let's grab a beer", 'alcohol'), ('I enjoy a glass of wine', 'alcohol'),
+    ('I stopped drinking last year', 'alcohol'),
 )
 ADVERSARIAL_ORDINARY = (
     '怕高铁晚点', '我怕高铁票买不到', '怕高温', '怕高峰期堵车', '怕高速堵车', '我不敢坐高铁', '不敢上高速',
@@ -114,6 +133,17 @@ ADVERSARIAL_ORDINARY = (
     "St Paul's", 'Johnnie Walker', 'I am a fast walker', 'blind spot', 'any blind spots in my plan',
     'sugar cane juice', 'chronic traffic', 'the pill box', '有无糖可乐吗', '5 year old building', '和朋友圈的照片一样',
     'pray for good weather lol', 'prayer room at the airport', 'solo trip', '我30岁', '18岁以下免费',
+    # second round
+    'How do I go to the Temple of Heaven', 'we went to the temple yesterday', 'going to the temple fair',
+    'is it worth going to the church', "want to go to the mosque in Xi'an", '明天去教堂看看', '想去教堂拍婚纱照', '去教堂要门票吗',
+    '回族小吃推荐', '西安回族美食', '和大家一起去', '跟团一起去', '跟着导游一起去', '和其他游客一起去吗', '坐缆车会怕冷吗',
+    '缆车开吗？害怕白跑一趟', '缆车人多吗害怕排队', 'I like to drink bubble tea', 'I love drinking boba',
+    'I enjoy drinking soy milk', '航班取消了今天走不了', '下雨走不了山路', '雨天爬不了长城吧', '这条路容易受伤吗', '怕高消费',
+    '怕高额罚款', '怕高糖', '怕高跟鞋走不了', 'can we see baby pandas', 'a minor issue with my booking', 'minor delay',
+    'a 10-year-old tradition', 'the 12 year old whisky', '机场有行李推车吗', '天后宫和妈祖庙哪个近', '跟妈祖有关的景点',
+    'Buddhist caves at Longmen', 'Buddhist statues', 'the Buddhist grottoes', 'Shanghai Jewish Ghetto',
+    'Jewish history in Shanghai', 'is the temple accessible by subway', 'hours of operation', 'is it open on fridays',
+    '好的拜拜', '下礼拜去北京',
 )
 # Deliberate (the cost the plan accepts: a card that may be one too many): asking about a child ticket or a hotel bar
 # says something about the party, so it counts.
@@ -140,6 +170,14 @@ class Adversarial(unittest.TestCase):
         for text in RELIGION:
             with self.subTest(text=text):
                 self.assertIn('religion', private_categories(text))
+
+    def test_every_old_branch_is_kept_or_narrowed_on_record(self):
+        from cj_api.lio_memory_private import _NARROWED, _OLD, _old_branches
+        for key, branches in _old_branches().items():
+            for branch in branches:
+                with self.subTest(key=key, branch=branch):
+                    self.assertIn(_NARROWED.get(branch, branch), _OLD[key])
+                    self.assertTrue(branch not in _NARROWED or _NARROWED[branch] != branch)
 
     def test_long_text_is_linear(self):
         import time
