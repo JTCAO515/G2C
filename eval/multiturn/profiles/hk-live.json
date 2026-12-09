@@ -1,0 +1,37 @@
+{
+ "id": "hk-live",
+ "description": "香港现役开关组，来源 coord/notes/hk-switches-20261209.md（C9 2026-12-09T02:11:15Z 只读读回；worker.env fd44913f1462、api.env 8eb9b1c99d90、common.env 169b20a0f222）。香港有变化时按该文件的变更记录同步改这里。",
+ "source": "coord/notes/hk-switches-20261209.md@2026-12-09T02:11:15Z",
+ "env": {
+  "CJ_MODEL_PROVIDER": "deepseek",
+  "CJ_LIO_PLAN_DEGRADED_SAVE": "1",
+  "CJ_LIO_MEMORY_GUARD": "on",
+  "CJ_LIO_OPENING_FILTER": "on",
+  "CJ_LIO_PRACTICAL_STANDALONE": "on",
+  "CJ_LIO_PLAN_MEMORY": "on",
+  "CJ_LIO_FACT_BLOCKS": "1",
+  "CJ_LIO_PROMPT_V2": "1",
+  "CJ_LIO_MEMORY_USED": "on",
+  "CJ_LIO_SAFETY_LINES": "1",
+  "CJ_LIO_ENTRY_RULES": "1",
+  "CJ_LIO_DIALOGUE_HISTORY": "1",
+  "CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON": "all",
+  "CJ_LIO_ANSWER_RICH": "on",
+  "CJ_LIO_PERF_STREAM": "1",
+  "CJ_LIO_TIMELINE_STATUS": "1",
+  "CJ_LIO_FIXED_PARTIAL_SAVE": "1",
+  "CJ_LIO_FIXED_PARTIAL_SAVE_SUBJECTS_JSON": "all",
+  "CJ_LIO_MEMORY_PREFILTER": "1",
+  "CJ_LIO_MEMORY_EXTRACT_GATE": "1",
+  "CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON": "<eval-subjects>",
+  "CJ_LIO_USER_MAX_PENDING": "3",
+  "CJ_LIO_PROMPT_TEMPLATE": "1",
+  "CJ_LIO_TRIP_FACTS": "1"
+ },
+ "subject_lists": {
+  "CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON": "香港名单 206 条，覆盖几乎全部内测号，评测号按在名单内处理（写成评测号名单）",
+  "CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON": "香港名单 4 条，评测号按不在名单内处理，所以不设 ANSWER_LAYOUT",
+  "CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON": "香港名单 4 条，评测号按不在名单内处理，所以不设 SKIP_INTAKE"
+ },
+ "omitted": {"CJ_MODEL_API_KEY": "密钥，执行器从本机钥匙串取，不写进文件"}
+}
