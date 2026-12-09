@@ -338,6 +338,8 @@ _INTERNAL_ANSWER = re.compile(
     r'(?i:(?:run_id|message_id|conversation_id|scope_id|trip_id|job_id|attempt_id|operation_id|'
     r'candidate_id|source_id|input_sha256|tripproposal|message-send|commit_unknown)s?(?![A-Za-z0-9]))|'
     r'(?i:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})|'
+    # #2465: the same identifiers in camelCase, case-sensitive so that ordinary English ("runs", "trip ID") still shows.
+    r'(?<![A-Za-z0-9])(?:run|message|conversation|scope|trip|job|attempt|operation|candidate|source)Ids?(?![A-Za-z0-9])|'
     r'规划候选|消息投递|原回执'
 )
 _COORDINATE_PAIR = re.compile(
@@ -345,14 +347,23 @@ _COORDINATE_PAIR = re.compile(
     r'([+-]?\d{1,3}\.\d+)(?!\w|\.\d)')
 _LABELLED_COORDINATES = re.compile(
     r'(?:\b(?:lat(?:itude)?|lon(?:gitude)?|lng)\b|纬度|经度|[东西]经|[南北]纬)["\']?\s*[:=：]?\s*'
-    r'[+-]?\d{1,3}(?:\.\d+)?\s*[°度]?(?:\s*[,，;；]\s*|\s+)["\']?'
+    # #2465: degrees, minutes and seconds ("北纬39°54′，东经116°24′", "lat 39°54'27\"").
+    r'[+-]?\d{1,3}(?:\.\d+)?\s*[°度]?(?:\s*\d{1,2}(?:\.\d+)?\s*[′\'’分](?:\s*\d{1,2}(?:\.\d+)?\s*(?:[″"”秒]|\'\'))?)?'
+    r'(?:\s*[NSEW](?![A-Za-z]))?(?:\s*[,，;；]\s*|\s+)["\']?'
     r'(?:\b(?:lat(?:itude)?|lon(?:gitude)?|lng)\b|纬度|经度|[东西]经|[南北]纬)["\']?\s*[:=：]?\s*'
     r'[+-]?\d{1,3}(?:\.\d+)?', re.I)
-_UNKNOWN_LABEL = re.compile(r'(?<![A-Za-z0-9_])UNKNOWN(?![A-Za-z0-9_])')
+# #2465: also in full-width letters (ＵＮＫＮＯＷＮ).
+_UNKNOWN_LABEL = re.compile(r'(?<![A-Za-z0-9_Ａ-Ｚａ-ｚ０-９＿])(?:UNKNOWN|ＵＮＫＮＯＷＮ)(?![A-Za-z0-9_Ａ-Ｚａ-ｚ０-９＿])')
 _SUPPLIER_HOST = r'(?:restapi\.amap\.com|dashscope(?:-intl)?\.aliyuncs\.com|api-beta\.go2china\.space)'
+# #2465: invisible characters a model may put between a host and its path or inside a word.
+_INVISIBLE = '\u00ad\u180e\u200b\u200c\u200d\u2060\ufeff'
 _TECHNICAL_ADDRESS = re.compile(
     r'(?:https?://)?' + _SUPPLIER_HOST +
-    r'(?::[0-9]{1,5})?(?:[/?#／][^\s，。；！、）】<>\"\'\)\]]*)?', re.I)
+    # #2465: a full-width port, and a path after invisible characters, a backslash or an encoded slash.
+    r'(?:[:：][0-9０-９]{1,5})?(?:[' + _INVISIBLE + r']*(?:[/?#／\\＼]|%2[Ff])[^\s，。；！、）】<>\"\'\)\]]*)?', re.I)
+_INVISIBLE_CHARS = re.compile('[' + _INVISIBLE + ']')
+# Hyphen look-alikes (U+2010–U+2015, minus, small and full-width hyphen-minus) read as "-" for the checks only.
+_HYPHENS = re.compile('[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]')
 # #2461: a port followed by a decimal ("space:44339.9042,116.4074") may have swallowed the first digits of a coordinate.
 _PORT_BEFORE_DECIMAL = re.compile(_SUPPLIER_HOST + r':[0-9]+\.[0-9]', re.I)
 _MEMORY_CLAIM_EN = re.compile(
@@ -390,10 +401,20 @@ def _hides_internal(text):
     # where full-width letters and digits read as ASCII ("ｒｕｎ＿ｉｄ"); a host that only the NFKC form shows
     # ("restapi．amap．com") is never rewritten, so it is held back; so is a port that may have swallowed the start of a
     # coordinate. (Full-width punctuation such as "，" also reads as ASCII there, so addresses are not compared whole.)
+    # #2465: also checked with invisible characters removed and hyphen look-alikes read as "-" (run\u200b_id, a UUID
+    # written with U+2011), and, for supplier hosts only, with "。" read as a dot (restapi。amap。com). The shown text
+    # itself is never changed by these forms.
     folded = unicodedata.normalize('NFKC', text)
+    plain = _plain(folded)
+    rest = _TECHNICAL_ADDRESS.sub(' ', text)   # what the rewrite leaves; a host only a checked form shows is held back
     return (any(_shows_internal(form) or _shows_internal(_TECHNICAL_ADDRESS.sub(' ', form))
-                or _PORT_BEFORE_DECIMAL.search(form) for form in (text, folded))
-            or _TECHNICAL_ADDRESS.search(unicodedata.normalize('NFKC', _TECHNICAL_ADDRESS.sub(' ', text))) is not None)
+                or _PORT_BEFORE_DECIMAL.search(form) for form in (text, folded, plain))
+            or _TECHNICAL_ADDRESS.search(unicodedata.normalize('NFKC', rest)) is not None
+            or _TECHNICAL_ADDRESS.search(_plain(unicodedata.normalize('NFKC', rest)).replace('。', '.')) is not None)
+
+
+def _plain(text):
+    return _HYPHENS.sub('-', _INVISIBLE_CHARS.sub('', text))
 
 
 def display_answer(text, locale):

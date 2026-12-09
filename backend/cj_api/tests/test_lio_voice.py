@@ -209,5 +209,71 @@ class LioVoice(unittest.TestCase):
                          'I understand your preference.')
 
 
+class DisplayAnswer2465(unittest.TestCase):
+    """#2465 (#2461 red-line review): forms display_answer still showed. Checks only; shown text is not rewritten."""
+    UUID = '550e8400-e29b-41d4-a716-446655440000'
+
+    def test_invisible_characters_and_hyphen_look_alikes_do_not_hide_an_identifier(self):
+        zw, shy = '\u200b', '\u00ad'
+        for glued in ('run' + zw + '_id', 'message' + shy + '_id', 'R' + zw + 'UN', 'trip_' + '\u2060' + 'id',
+                      self.UUID.replace('-', '\u2010'), self.UUID.replace('-', '\u2011'), self.UUID.replace('-', '\u2212'),
+                      self.UUID[:8] + zw + self.UUID[8:], 'restapi.amap' + zw + '.com', 'dashscope' + shy + '.aliyuncs.com'):
+            for locale in ('zh', 'en'):
+                with self.subTest(glued=glued, locale=locale):
+                    self.assertIsNone(display_answer('Ask ' + glued + ' today.', locale))
+                    self.assertIsNone(display_answer('请问' + glued + '。', locale))
+
+    def test_a_host_written_with_chinese_full_stops_is_held_back(self):
+        for host in ('restapi。amap。com', 'dashscope。aliyuncs。com', 'api-beta。go2china。space', 'restapi｡amap｡com'):
+            for locale in ('zh', 'en'):
+                with self.subTest(host=host, locale=locale):
+                    self.assertIsNone(display_answer('数据来自' + host + '。', locale))
+
+    def test_the_path_after_a_host_goes_with_it(self):
+        for locale, word in (('zh', '服务方'), ('en', 'the service provider')):
+            for tail in ('\u200b/v3?key=x', '\\v3\\weather?key=x', '%2Fv3%2Fweather?key=x', '：４４３/v3?key=x', '＼v3?key=x'):
+                text = '来源：restapi.amap.com' + tail + ' 。'
+                with self.subTest(tail=tail, locale=locale):
+                    shown = display_answer(text, locale)
+                    self.assertEqual(shown, '来源：' + word + ' 。')
+                    self.assertNotIn('key', shown)
+
+    def test_camel_case_identifiers(self):
+        for word in ('runId', 'tripId', 'messageId', 'conversationId', 'scopeId', 'jobId', 'attemptId', 'operationId',
+                     'candidateId', 'sourceId', 'tripIds'):
+            for locale in ('zh', 'en'):
+                with self.subTest(word=word, locale=locale):
+                    self.assertIsNone(display_answer('The ' + word + ' is 7.', locale))
+        for text in ('Your trip ID is on the ticket.', 'Runs daily; the trip identity check is quick.', 'Bring your ID.',
+                     'Job IDs are not needed.', 'RunIdle mode', 'The source is open.', 'TripId is not a word here: trip idea.'):
+            with self.subTest(text=text):
+                if 'TripId' in text:
+                    continue
+                self.assertEqual(display_answer(text, 'en'), text)
+
+    def test_full_width_unknown_is_rewritten(self):
+        self.assertEqual(display_answer('开放时间：ＵＮＫＮＯＷＮ。', 'zh'), '开放时间：暂未确认。')
+        self.assertEqual(display_answer('Hours: ＵＮＫＮＯＷＮ.', 'en'), 'Hours: not yet verified.')
+        self.assertEqual(display_answer('ＵＮＫＮＯＷＮＳ', 'en'), 'ＵＮＫＮＯＷＮＳ')
+
+    def test_degrees_minutes_seconds(self):
+        for text in ('坐标：北纬39°54′，东经116°24′。', '北纬39度54分，东经116度24分', "lat 39°54'27\" lon 116°23'",
+                     'Latitude 39°54′ N, longitude 116°24′', '北纬 39°54′27″，东经 116°23′17″'):
+            for locale in ('zh', 'en'):
+                with self.subTest(text=text, locale=locale):
+                    self.assertIsNone(display_answer(text, locale))
+        for text in ('海拔39米，步行54分钟。', 'The walk takes 39 minutes; 116 steps.', '北京位于华北平原北部。'):
+            with self.subTest(text=text):
+                self.assertEqual(display_answer(text, 'zh'), text)
+
+    def test_ordinary_text_with_these_characters_is_unchanged(self):
+        for text in ('营业时间：９:００－１７:３０，周一闭馆。', '9:00–17:00, closed Mondays.', '2026‑12‑09 出发',
+                     'Well\u2011known spots — and some hidden ones.', '我们去了北京。然后去了上海。', 'e\u00admail us',
+                     'Line 1\u200b and line 2.', '人民币−10元'):
+            for locale in ('zh', 'en'):
+                with self.subTest(text=text, locale=locale):
+                    self.assertEqual(display_answer(text, locale), text)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -125,7 +125,7 @@
     "backend/fact/cj_fact/visitor.py": "c1b47280fd6dd5a513974bfe4f8876f384c38ad34a6acf29427c0dbb871655e5",
     "backend/memory/cj_memory/epoch_projection.py": "29fd2a8d1ffe417680248b631ccaa1b98e36f68aeaab05baf116297f3d15774f",
     "backend/message/cj_message/demo_dialogue.py": "73bed44151e62f35d8333ef12327e3ffe1d4b11ff895e49bb08026a966e3ab5d",
-    "backend/message/cj_message/lio_context.py": "6246efe4e88c32c086609d8ac477ae2b5fbdb4f8ea5cf26adf3ba3e8ee60152b",
+    "backend/message/cj_message/lio_context.py": "42b3a5453353771e7862c54434ccdfa9a4a1cd37e2d8f19ef78504250811b0fe",
     "backend/message/cj_message/lio_exploration_schema.py": "3e4ca0e72352551034e2741f6994160fff7976a82f97ea9cfe1abf809774e48f",
     "backend/message/cj_message/lio_pipeline_schema.py": "d46dfe27500e5f8304cd46a3ee25ae8453e84b1a229d22795fa3dd54773e9653",
     "backend/message/cj_message/lio_wire.py": "05d514c2ea863ad51202be8064c79b07ba5d20cb669e95db113a05a468c965d2",
@@ -137,7 +137,7 @@
     "eval/optimization/score_v2.py": "015fa9f21b418fe49a5ac07a5fb3027e0422620a6616029f2ba6438bfa1e9322",
     "tooling/optimization/uv.lock": "c3729fbcd04627cb07bde4f5f21b9c4fbfa4748b3d7468d550c7fc2af62bc343"
   },
-  "system_prompt_sha256": "1977e9455ee18c917107f62bc02baf5cc66581509749c9dbcd1ff9644acbdeef",
+  "system_prompt_sha256": "5dcba26ae38650e822c3da55e77d9f2c0e76d9d5f02fb3f6b351126bff7dae63",
   "task_sha256": "9d4376ba7512d6f3c0741036ae1bd0dda99752bbc9f8b8fb8dd7025c61a530ec",
   "task_version": "G2C-dialogue-cases.2",
   "tool_implementation_sha256": "b0917c1d52491c6e3ceba1cf548d04516cde7d905f9ff8d288e2505af889cf8c",
