@@ -269,7 +269,7 @@ class SevenSections(unittest.TestCase):
         for earlier, later in (('Today in China: 2026-12-09. Confirmed destination: 上海 (310000).', 'Noted during this chat:'),
                                ('- prefers window seats', 'Status lines:'),
                                ('- trip_save (Shanghai day 1): submitted, result not known yet', 'Task note'),
-                               ('Task note', 'Answer now: the traveler\'s last message above — "Will it rain tomorrow?"')):
+                               ('Task note', "Answer now: the traveler's message just before this note")):
             self.assertLess(tail.index(earlier), tail.index(later))
         self.assertTrue(tail.endswith('Missing: nothing required'))
         self.assertEqual(context.history_messages, 4)

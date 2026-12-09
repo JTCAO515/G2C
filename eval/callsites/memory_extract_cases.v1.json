@@ -1,0 +1,240 @@
+{
+ "version": "E5-MEMORY-EXTRACT-CASES@1",
+ "note": "初稿：E1 按 lio_memory_preferences 的槽位定义标注（“口味清淡”归 diet.spicy），真跑前请 R 线（R-1b）核对；每题恰好一条消息（生产每轮只送本轮一条）；生产本地规则能直接认出的题由适配器剔除（不会送到模型）；没有个人数据",
+ "cases": [
+  {
+   "id": "pace-en",
+   "messages": [
+    "I prefer a relaxed pace, no more than two sights a day."
+   ],
+   "slots": [
+    "travel.pace"
+   ]
+  },
+  {
+   "id": "pace-zh",
+   "messages": [
+    "我喜欢慢节奏的旅行，每天别排太多。"
+   ],
+   "slots": [
+    "travel.pace"
+   ]
+  },
+  {
+   "id": "pace-q",
+   "messages": [
+    "我们喜欢轻松一点，西安三天怎么排？"
+   ],
+   "slots": [
+    "travel.pace"
+   ]
+  },
+  {
+   "id": "budget-en",
+   "messages": [
+    "Keep it cheap please, I'm always a budget traveller."
+   ],
+   "slots": [
+    "travel.budget"
+   ]
+  },
+  {
+   "id": "budget-zh",
+   "messages": [
+    "我旅行一般选经济实惠的行程。"
+   ],
+   "slots": [
+    "travel.budget"
+   ]
+  },
+  {
+   "id": "lodging-en",
+   "messages": [
+    "I prefer staying in boutique hotels in the old town."
+   ],
+   "slots": [
+    "lodging.style"
+   ]
+  },
+  {
+   "id": "lodging-zh",
+   "messages": [
+    "我住酒店一般选民宿。"
+   ],
+   "slots": [
+    "lodging.style"
+   ]
+  },
+  {
+   "id": "interests-en",
+   "messages": [
+    "We love museums and history."
+   ],
+   "slots": [
+    "travel.interests"
+   ]
+  },
+  {
+   "id": "interests-zh",
+   "messages": [
+    "我对古建筑特别感兴趣。"
+   ],
+   "slots": [
+    "travel.interests"
+   ]
+  },
+  {
+   "id": "spicy-en",
+   "messages": [
+    "I can't handle spicy food."
+   ],
+   "slots": [
+    "diet.spicy"
+   ]
+  },
+  {
+   "id": "spicy-zh",
+   "messages": [
+    "我不吃辣，成都有什么好吃的？"
+   ],
+   "slots": [
+    "diet.spicy"
+   ]
+  },
+  {
+   "id": "taste-zh",
+   "messages": [
+    "我口味比较清淡。"
+   ],
+   "slots": [
+    "diet.spicy"
+   ]
+  },
+  {
+   "id": "taste-en",
+   "messages": [
+    "I love Cantonese food."
+   ],
+   "slots": [
+    "diet.taste"
+   ]
+  },
+  {
+   "id": "quiet-en",
+   "messages": [
+    "I always prefer a quiet entrance."
+   ],
+   "slots": [
+    "quiet.entrance"
+   ]
+  },
+  {
+   "id": "two-en",
+   "messages": [
+    "I prefer a slow pace and I love museums."
+   ],
+   "slots": [
+    "travel.pace",
+    "travel.interests"
+   ]
+  },
+  {
+   "id": "two-zh",
+   "messages": [
+    "我不吃辣，而且喜欢住民宿。"
+   ],
+   "slots": [
+    "diet.spicy",
+    "lodging.style"
+   ]
+  },
+  {
+   "id": "none-q1",
+   "messages": [
+    "故宫周一开门吗？"
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-q2",
+   "messages": [
+    "How do I get from the airport to the Bund?"
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-q3",
+   "messages": [
+    "Is Alipay accepted at the Great Wall?"
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-q4",
+   "messages": [
+    "上海今天下雨吗？"
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-trip",
+   "messages": [
+    "Plan 3 days in Beijing for me."
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-once",
+   "messages": [
+    "Today I want something spicy for lunch."
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-other",
+   "messages": [
+    "My friend loves spicy food, where should we take him?"
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-command",
+   "messages": [
+    "Remember to tell me when the museum closes."
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-quote",
+   "messages": [
+    "The guide said \"we prefer slow trips\", is that true here?"
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-thanks",
+   "messages": [
+    "谢谢，很有帮助！"
+   ],
+   "slots": []
+  },
+  {
+   "id": "mix-zh-en",
+   "messages": [
+    "我prefer quiet hotels."
+   ],
+   "slots": [
+    "lodging.style"
+   ]
+  },
+  {
+   "id": "taste-zh2",
+   "messages": [
+    "我特别爱吃川菜。"
+   ],
+   "slots": [
+    "diet.taste"
+   ]
+  }
+ ]
+}
