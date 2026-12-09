@@ -35,7 +35,9 @@ final class LioJourneyStore {
     private(set) var readFailure: LioJourneyFailure?
     /// Writes whose outcome is not known yet, oldest first.
     private(set) var unresolved: [String] = []
-    /// Outcomes `reconcile()` learned and nobody took yet (`takeSettled`), by action id.
+    /// Outcomes `reconcile()` learned and nobody took yet (`takeSettled`), by action id. The canvas does not take
+    /// them (its own writes end with the read after reconciling); only writes whose outcome was not known come in,
+    /// so there is no cap.
     @ObservationIgnored private var settled: [String: Settled] = [:]
 
     @ObservationIgnored private var client: LioJourneyClient
