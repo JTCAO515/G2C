@@ -522,6 +522,21 @@ struct LioShowCardEditor: View {
             multiSelect(language.text("Allergic to", "过敏的食物"), LioFoodAllergen.allCases, $input.foodAllergies) {
                 language == .chinese ? $0.chinese : $0.english
             }
+        case .rememberDiet:
+            if let need = kind.dietaryNeed {
+                // #2853 placeholder copy until JT confirms it.
+                VStack(alignment: .leading, spacing: 4) {
+                    Toggle(language.text("Remember: tick it when I order from a menu", "记住，点餐时自动勾选"),
+                           isOn: Binding(get: { input.diet.contains(need) },
+                                         set: { if $0 { input.diet.insert(need) } else { input.diet.remove(need) } }))
+                        .tint(LioTheme.vermilion)
+                        .frame(minHeight: 44)
+                        .accessibilityIdentifier("lio.show-card.remember-diet")
+                    Text(language.text("Kept on this phone only. Never uploaded.", "只存在这台手机上，不会上传。"))
+                        .font(.footnote)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                }
+            }
         case .wallet:
             picker(language.text("I'm paying with", "我用的是"), LioPaymentWallet.allCases, optional: $input.wallet) {
                 $0.title(language)

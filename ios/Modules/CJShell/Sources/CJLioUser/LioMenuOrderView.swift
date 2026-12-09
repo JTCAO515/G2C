@@ -26,6 +26,8 @@ struct LioMenuOrderView: View {
     /// "no spicy food"; it stays in this page's memory and is never stored or sent.
     let memoryNotes: [LioMenuDietNote]?
     @State private var needs: [LioDietaryNeed] = []
+    /// #2853: halal, vegetarian and allergies ticked here are kept with the show cards; nil keeps nothing.
+    let detailsStore: LioShowCardDetailsStore?
     @State private var appliedMemory = false
     @State private var photo: Data?
     @State private var reading: LioMenuReading?
@@ -37,11 +39,22 @@ struct LioMenuOrderView: View {
     @State private var cameraProblem: String?
 
     /// `needs` are ticked when the page opens (#1739: the show-card food allergies); the traveller can untick them.
-    init(language: LioLanguage, service: LioMenuService, memoryNotes: [LioMenuDietNote]?, needs: [LioDietaryNeed] = []) {
+    init(language: LioLanguage, service: LioMenuService, memoryNotes: [LioMenuDietNote]?, needs: [LioDietaryNeed] = [],
+         detailsStore: LioShowCardDetailsStore? = nil) {
         self.language = language
+        self.detailsStore = detailsStore
         self.service = service
         self.memoryNotes = memoryNotes
         _needs = State(initialValue: needs)
+    }
+
+    /// The Tools page. Server memory is not read by Tools; the diets and allergies kept with the show cards on this
+    /// device are ticked (#1739), and what is ticked here is kept there too (#2853). Built here rather than in the
+    /// registry so the files that touch those details stay apart from the network clients (659 guard test).
+    @MainActor static func inTools(_ context: LioToolContext, service: LioMenuService) -> Self {
+        Self(language: context.language, service: service, memoryNotes: nil,
+             needs: context.travelProfile().profile.menuNeeds,
+             detailsStore: context.services.get(LioTravelProfileSource.self)?.showCardDetails())
     }
 
     private var spicyMemory: String? { memoryNotes.flatMap(LioMenuMemory.noSpicySource) }
@@ -63,6 +76,11 @@ struct LioMenuOrderView: View {
                     }
                 }
                 .padding(18)
+            }
+            .onChange(of: needs) { _, needs in
+                // Best effort, like the ticks themselves: a file that cannot be written now keeps its old ticks.
+                guard let detailsStore else { return }
+                try? LioDietSync.keep(needs, in: detailsStore)
             }
             .onChange(of: statusKey) {
                 guard reading == nil, photo != nil || failure != nil || cameraProblem != nil else { return }
