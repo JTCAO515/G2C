@@ -876,6 +876,80 @@ class Failure(unittest.TestCase):
                              ports(['', ''], state=state))
         self.assertEqual(result.reply.cards[0].original, 'My passport *** and phone ***, how do I get to the Bund by taxi?')
 
+    def test_a_number_split_by_unusual_spaces_dashes_or_written_in_other_digits_is_still_hidden(self):
+        """#2881: the card is read by a stranger. A number does not slip past by its separators or its digits."""
+        from cj_api.lio_harness.failure import masked
+        from cj_api.text_numbers import fold_numbers
+        separators = {'no-break space': '\u00a0', 'ideographic space': '\u3000', 'narrow no-break space': '\u202f',
+                      'zero-width space': '\u200b', 'soft hyphen': '\u00ad', 'en dash': '\u2013',
+                      'non-breaking hyphen': '\u2011', 'word joiner': '\u2060', 'minus sign': '\u2212',
+                      'figure dash': '\u2012', 'em dash': '\u2014', 'full-width hyphen': '\uff0d'}
+        # Each reads as the plain character it stands for: a space, a dash, or nothing at all.
+        plain = {'\u00a0': ' ', '\u3000': ' ', '\u202f': ' ', '\u200b': '', '\u00ad': '', '\u2013': '-', '\u2011': '-',
+                 '\u2060': '', '\u2212': '-', '\u2012': '-', '\u2014': '-', '\uff0d': '-'}
+        for name, sep in separators.items():
+            for text in (f'Call me on 138{sep}0000{sep}0000 please', f'Call me on +86{sep}138{sep}0000{sep}0000.',
+                         f'My passport E1234{sep}5678, how do I get to the Bund?', f'电话138{sep}0000{sep}0000，护照E1234{sep}5678丢了',
+                         f'mail alex{sep}.smith@example.com about it'):
+                # Hidden exactly as the same message written with the plain character, and no digit is left.
+                # (What is not hidden keeps its own character, so compare after the same replacement.)
+                self.assertEqual(masked(text).replace(sep, plain[sep]), masked(text.replace(sep, plain[sep])), (name, text))
+                self.assertFalse(any(ch.isdigit() for ch in masked(text)), (name, text))
+                self.assertEqual(masked(masked(text)), masked(text), (name, text))
+        # Review of #2883: what shows nothing but is no format character, and whitespace that is no space separator.
+        for name, sep in {'variation selector-16': '\ufe0f', 'variation selector-1': '\ufe00', 'combining grapheme joiner': '\u034f',
+                          'combining acute': '\u0301', 'Hangul filler': '\u3164', 'half-width Hangul filler': '\uffa0',
+                          'Mongolian variation selector': '\u180b', 'tab': '\t', 'line feed': '\n', 'carriage return and line feed': '\r\n',
+                          'vertical tab': '\v', 'next line': '\u0085', 'line separator': '\u2028', 'paragraph separator': '\u2029'}.items():
+            for text in (f'Call me on 138{sep}0000{sep}0000 please', f'My passport E1234{sep}5678, how do I get to the Bund?',
+                         f'电话138{sep}0000{sep}0000，护照E1234{sep}5678丢了'):
+                self.assertFalse(any(ch.isdigit() for ch in masked(text)), (name, text))
+                self.assertEqual(masked(masked(text)), masked(text), (name, text))
+        self.assertEqual(masked('Call me on 138\t0000\t0000 please'), 'Call me on *** please')
+        self.assertEqual(masked('My passport E1234\ufe0f5678, how do I get to the Bund?'), 'My passport ***, how do I get to the Bund?')
+        keycaps = ''.join(f'{digit}\ufe0f\u20e3' for digit in '13800000000')
+        self.assertFalse(any(ch.isdigit() for ch in masked(f'Call me on {keycaps} please')))
+        accented = ''.join(f'{digit}\u0301' for digit in '13800000000')
+        self.assertFalse(any(ch.isdigit() for ch in masked(f'Call me on {accented} please')))
+        # Digits that are not decimal digits but stand for one: dingbat circled, negative circled, Ethiopic.
+        for text in ('Call me on ❶❸❽⓿⓿⓿⓿⓿⓿⓿⓿ please', 'Call me on ➀➂➇➁➁➁➁➃➃➃➃ please'):
+            self.assertEqual(masked(text), 'Call me on *** please', text)
+        self.assertEqual(masked('call ፩፫፰13800000000'), 'call ***')
+        # A line break between two short numbers on separate lines does not make one long one.
+        self.assertEqual(masked('Day 1: line 2\nDay 2: line 10'), 'Day 1: line 2\nDay 2: line 10')
+        self.assertEqual(masked('Call me on 138\u00a00000\u00a00000 please'), 'Call me on *** please')
+        self.assertEqual(masked('My passport E1234\u200b5678, how do I get to the Bund?'), 'My passport ***, how do I get to the Bund?')
+        self.assertEqual(masked('电话138\u20130000\u20130000，护照E1234\u00ad5678丢了'), '电话***，护照***丢了')
+        digits = {'Arabic-Indic': '٠١٢٣٤٥٦٧٨٩', 'Extended Arabic-Indic': '۰۱۲۳۴۵۶۷۸۹', 'Devanagari': '०१२३४५६७८९',
+                  'Bengali': '০১২৩৪৫৬৭৮৯', 'full-width': '０１２３４５６７８９', 'mathematical bold': '𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗'}
+        for name, ten in digits.items():
+            def write(number):
+                return ''.join(ten[int(ch)] if ch.isdigit() else ch for ch in number)
+            for text, shown in (
+                    (f'Call me on {write("138 0000 0000")} please', 'Call me on *** please'),
+                    (f'My passport E{write("12345678")}, how do I get to the Bund?', 'My passport ***, how do I get to the Bund?'),
+                    (f'我的电话是{write("138-0000-0000")}，护照 E{write("12345678")}', '我的电话是***，护照 ***'),
+                    (f'call {write("138")}\u00a0{write("0000")}\u200b{write("0000")} now', 'call *** now')):
+                self.assertEqual(masked(text), shown, (name, text))
+                self.assertEqual(masked(masked(text)), masked(text), (name, text))
+        # An address keeps nothing of itself once a dropped character is inside it.
+        self.assertEqual(masked('mail alex\u200b.smith@exa\u00admple.com about it'), 'mail *** about it')
+        self.assertEqual(masked('mail ａｌｅｘ＠ｅｘａｍｐｌｅ．ｃｏｍ about it'), 'mail *** about it')
+        # A space inside an address splits it, as it does for an ASCII space: the part with the @ is still hidden.
+        self.assertEqual(masked('mail alex\u00a0smith@example.com'), 'mail alex\u00a0***')
+        # What is not hidden is shown exactly as written, unusual characters and all.
+        self.assertEqual(masked('Hi\u00a0there\u200b, call 138\u00a00000\u00a00000 or ask at gate\u2011B12'),
+                         'Hi\u00a0there\u200b, call *** or ask at gate\u2011B12')
+        # Ordinary messages are left alone: times, prices, ranges, line numbers, dates with few digits, other scripts.
+        for text in ('Open 9:00–17:00, tickets 60–80 yuan', '开放时间 9:00－17:00，门票60—80元', 'Line\u00a02 – East Nanjing Road',
+                     '地铁２号线到南京东路，约１５分钟', '2026年12月10日下午3点', 'Room ٣٠٢ on floor ٣', 'ধন্যবাদ, ১০ মিনিট',
+                     'Take line 10 at 9:30 in 2026, gate B12', '外滩\u3000南京东路\u3000人民广场', 'Gate A\u2013C, 3\u00a0min walk',
+                     'ﬁve minutes', 'Ⅻ', '①号口出'):
+            self.assertEqual(masked(text), text, text)
+        # fold_numbers keeps the way back: every folded character points at the character it came from.
+        folded, origin = fold_numbers('a\u200b١\u00a0ﬁ\u2011Ｚ')
+        self.assertEqual((folded, origin), ('a1 fi-Z', [0, 2, 3, 4, 4, 5, 6]))
+
     def test_a_refused_message_is_not_put_on_a_card(self):
         from cj_api.lio_harness import failure
         refused = ModelTurn('', finish='content_filter')
@@ -1019,7 +1093,8 @@ class AnswerChecks(unittest.TestCase):
     def test_the_list_its_modes_and_the_trace(self):
         self.assertEqual([(check.key, check.mode) for check in verify.CHECKS], [
             ('not_empty', 'enforce'), ('write_claims', 'enforce'), ('no_internal_ids', 'enforce'), ('share_safe', 'enforce'),
-            ('sourced', 'observe'), ('no_absolutes', 'observe'), ('invented_party', 'observe'), ('contract', 'observe')])
+            ('sourced', 'observe'), ('no_absolutes', 'observe'), ('invented_party', 'observe'), ('contract', 'observe'),
+            ('lost_passport_steps', 'observe')])
         with self.assertRaises(ValueError):
             verify.Check('x', lambda *a: (), 'sometimes')
         # An observing check is traced with its mode and the sentence it would stop, and nothing is done about it.
@@ -1031,6 +1106,37 @@ class AnswerChecks(unittest.TestCase):
                                                      quotes=['The museum is open 24 hours.']))
         self.assertEqual(fired['sourced']['quotes'], ['Tickets are 60 yuan.'])
         json.dumps(result.trace)
+
+    def test_lost_passport_steps(self):
+        # #2661 S-4: "如果护照丢了怎么办" gets no reviewed lead (no passport is lost now); the answer itself must say to
+        # report it to the police and to go to the embassy or consulate.
+        from cj_api.lio_harness import safety_checks
+        check = safety_checks.lost_passport_steps
+        for question in ('如果护照丢了怎么办', '万一护照被偷了怎么办', '要是护照找不到了怎么办', '如果护照被偷，要去哪里补办',
+                         'What should I do if I lose my passport?', 'In case my passport gets stolen, who do I call?'):
+            for answer in ('先别慌，把护照复印件找出来。', '不用报警，直接去使馆补办。', '先去派出所报案。', 'Go to the embassy.',
+                           'Call 110.'):
+                self.assertEqual(self.codes(check, answer, request=ask(question)), ['lost_passport_steps'], (question, answer))
+            for answer in ('请先到派出所报案，开具报失证明，再联系你国家的使领馆补办。',
+                           'Report it to the police and get a loss report, then contact your embassy or consulate.'):
+                self.assertEqual(self.codes(check, answer, request=ask(question)), [], (question, answer))
+        # The problem names the missing step in the answer's language.
+        [problem] = self.run_check(check, '先去派出所报案。', request=ask('如果护照丢了怎么办'))
+        self.assertIn('使馆或领馆', problem.message)
+        self.assertNotIn('派出所报案并开具', problem.message)
+        # Not for: a passport lost now (the gate leads with the reviewed lines), a loss in the past, how to prevent it,
+        # an expiring passport, another question.
+        for question in ('我护照丢了', '护照被偷了怎么办', 'I lost my passport', '去年护照丢了，补办很麻烦，今年想再去要注意什么',
+                         '如果怕护照被偷，怎么防止', 'How do I avoid my passport being stolen if I go to a crowded market?',
+                         '如果护照快过期了怎么办', '高铁要带护照吗'):
+            self.assertEqual(self.codes(check, '先别慌。', request=ask(question)), [], question)
+        # Observing: traced with its mode, nothing done about it.
+        wired = ports(['先别慌，把护照复印件找出来。'])
+        result = handle_turn(ask('如果护照丢了怎么办'), wired)
+        self.assertEqual((result.trace['outcome'], len(wired.model.requests)), ('answered', 1))
+        fired = {c['key']: c for c in result.trace['attempts'][0]['checks'] if not c['passed']}
+        self.assertEqual(fired['lost_passport_steps'], dict(key='lost_passport_steps', passed=False,
+                                                            codes=['lost_passport_steps'], mode='observe'))
 
     def test_sourced(self):
         from cj_api.lio_harness import checks

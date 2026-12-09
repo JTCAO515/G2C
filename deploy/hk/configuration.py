@@ -115,6 +115,9 @@ LIO_SWITCHES=frozenset({
     # new answer of the account (cj_memory.runtime; worker reads it; only 'off'/'on', anything else is off and one audit
     # line). Registered only: absent stays off. Hong Kong writes it to worker.env only.
     'CJ_LIO_MEMORY_FENCE_ONLY',
+    # #2846 (A-2): GET /v1/trip-reminders, the reminder triggers of a saved trip (cj_trip.local_reminder_read; api
+    # only; read on every request; only '1' turns it on, anything else answers 404). Registered only: absent stays off.
+    'CJ_LIO_TRIP_REMINDERS',
     # #2687 (build 100): the new Lio chain behind the old one (cj_api.lio_harness.switch; worker reads it). The main
     # switch only '0'/'1' with a subject list (or exactly `all`); the two safety switches of #2661 and the
     # thinking-effort switch only '0'/'1'. Registered only: absent stays off. C9 counted these five names in the three
@@ -562,6 +565,10 @@ class Runtime:
                 selected_subjects=planning)
             register_assembly_erasure(app,database,self.auth,cleanup,planning)
         if self.demo_subjects:
+            # #2846: the trip reminder read, for the same subjects as the rich trip read; 404 unless
+            # CJ_LIO_TRIP_REMINDERS=1 at request time.
+            from cj_trip.local_reminder_read import register_local_reminder_routes
+            register_local_reminder_routes(app,database=database,auth_dir=self.auth,selected_subjects=self.demo_subjects)
             from .demo_login import register_demo_login
             register_demo_login(app)
 
