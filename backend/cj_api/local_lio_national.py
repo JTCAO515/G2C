@@ -515,7 +515,11 @@ class NationalLioPlanning:
         # discard a clarification and send an incomplete plan to native tools.
         planning=authority!='none'and intake.planning_request_index is not None
         from .lio_planning_consult import consult_in_planning
-        if consult_in_planning(intake,text,current=len(turns)-1,planning=planning,booking_unclear=booking_unclear,
+        # #2807 L2 (reminders 568): the intake may drop the planning request index on a later question while the
+        # conversation still holds a plan with authority ("Is the metro safe at night?"). For this answer decision
+        # only, the held plan counts as planning; every other branch keeps `planning` as it was.
+        if consult_in_planning(intake,text,current=len(turns)-1,
+                               planning=planning or authority!='none' and previous is not None,booking_unclear=booking_unclear,
                                held=publication_held(text)):
             # #2633 (CJ_LIO_PLANNING_CONSULT_ANSWER=1): a question inside an ongoing plan is answered by the answer path;
             # the plan context stays exactly as it was, and this message is never a later planning source.
