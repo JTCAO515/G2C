@@ -339,6 +339,25 @@ class CommandLineTest(unittest.TestCase):
             done = [json.loads(x) for x in (root / 'cut/results.jsonl').read_text().splitlines()]
             self.assertEqual(len(done), len((root / 'full/results.jsonl').read_text().splitlines()))
 
+    def test_resume_twice_still_counts_money_spent_on_partial_dialogues(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / 'r'
+            base = ['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '1', '--judge', 'fake',
+                    '--max-cny', '100', '--out', str(out)]
+            main(base)
+            rows = [json.loads(x) for x in (out / 'results.jsonl').read_text().splitlines()]
+            whole = [dict(r, judge_cost_cny='30') for r in rows if r['dialogue'] == 'gp-01']
+            half = [dict(r, judge_cost_cny='60') for r in rows if r['dialogue'] == 'gp-03'][:1]
+            (out / 'results.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in whole + half))
+            for _ in range(2):  # 第二次续跑时半截行已在 partial.jsonl 里，钱仍要算上
+                main(base + ['--resume'])
+                meta = json.loads((out / 'summary.json').read_text())['meta']
+                self.assertEqual(meta['stopped'], '费用到上限：已花 ¥90，上限 ¥100')
+                ledger = json.loads((out / 'summary.json').read_text())['summary']['ledger']['judge']
+                self.assertEqual(ledger['cny'], '90')
+            self.assertEqual(len((out / 'partial.jsonl').read_text().splitlines()), 1)
+            self.assertFalse((out / 'results.jsonl.tmp').exists())
+
     def test_run_shards_merge_and_sealed_guard(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

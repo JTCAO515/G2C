@@ -16,6 +16,7 @@ import argparse
 from datetime import datetime, timezone
 import importlib
 import json
+import os
 from pathlib import Path
 import subprocess
 
@@ -87,21 +88,28 @@ def command_run(args):
             raise SystemExit(f'续跑参数和原来不同：{before["args"]}')
         started = before['started']
         if (out / 'results.jsonl').exists():
-            prior_rows = [json.loads(x) for x in (out / 'results.jsonl').read_text().splitlines() if x.strip()]
+            prior_rows = _read_rows(out / 'results.jsonl')
     else:
         out.mkdir(parents=True, exist_ok=False)
         (out / 'run.json').write_text(json.dumps({'args': _run_args(args), 'started': started}, ensure_ascii=False))
-    # 之前已花的钱：评委按每行记的数，作答按 ledger-parts（含半截对话和没有落行的调用）
-    prior_cny = sum((Decimal(r.get('judge_cost_cny', '0')) for r in prior_rows), Decimal('0'))
-    prior_cny += _ledger_total(_saved_ledger(out))
+    # 之前已花的钱：评委按每行记的数（含之前续跑挪进 partial.jsonl 的半截行），
+    # 作答按 ledger-parts（含半截对话，以及上一次落行之前的调用）
+    old_partial = _read_rows(out / 'partial.jsonl')
     prior_rows, partial = _complete_only(prior_rows, dialogues)
-    if partial:  # 半截的对话整段重跑：旧行挪到 partial.jsonl 留档，钱已计入 prior_cny
+    args.partial_rows = old_partial + partial
+    prior_cny = sum((Decimal(r.get('judge_cost_cny', '0')) for r in prior_rows + args.partial_rows), Decimal('0'))
+    prior_cny += _ledger_total(_saved_ledger(out))
+    prior_dearest = max((row_cost(r) for r in prior_rows + args.partial_rows), default=Decimal('0'))
+    if partial:  # 半截的对话整段重跑：旧行挪到 partial.jsonl 留档，钱已计入 prior_cny；先追加再重写 results
         with (out / 'partial.jsonl').open('a') as stream:
             stream.writelines(json.dumps(r, ensure_ascii=False) + '\n' for r in partial)
-    if args.resume:
-        (out / 'results.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in prior_rows))
+    if args.resume:  # 先写临时文件再替换，重写途中被停也不丢已完成的行
+        tmp = out / 'results.jsonl.tmp'
+        tmp.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in prior_rows))
+        os.replace(tmp, out / 'results.jsonl')
     done = frozenset((r['dialogue'], r['rep']) for r in prior_rows)
-    part = out / 'ledger-parts' / f"{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')}.json"
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')
+    part = out / 'ledger-parts' / f"{stamp}-{os.getpid()}.json"
     part.parent.mkdir(exist_ok=True)
     chain, judge = make_chain(args), make_judge(args)
     if hasattr(chain, 'prepare'):
@@ -114,7 +122,7 @@ def command_run(args):
 
     try:
         rows = run(chain, judge, dialogues, reps=args.reps, out_dir=out, max_cny=cap, on_row=on_row,
-                   skip=done, prior_cny=prior_cny)
+                   skip=done, prior_cny=prior_cny, prior_dearest=prior_dearest)
         if hasattr(chain, 'ledger'):
             part.write_text(json.dumps(chain.ledger(), ensure_ascii=False))
     finally:
@@ -128,8 +136,11 @@ def command_run(args):
 
 
 def _run_args(args):
-    return {k: getattr(args, k, None) for k in ('chain', 'profile', 'mode', 'files', 'splits', 'sources', 'ids', 'reps',
-                                                 'judge', 'judge_model', 'release', 'shard', 'max_cny')}
+    # 题集和代码也要一致，否则同一份结果会混进两版；上限也算参数：到上限停下后不能靠调高上限续跑
+    commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    keys = ('chain', 'profile', 'mode', 'files', 'splits', 'sources', 'ids', 'reps', 'judge', 'judge_model', 'release',
+            'shard', 'max_cny')
+    return {**{k: getattr(args, k, None) for k in keys}, 'cases_digest': case_lib.digest(), 'source_commit': commit}
 
 
 def _complete_only(rows, dialogues):
@@ -144,6 +155,10 @@ def _complete_only(rows, dialogues):
         need = judged[dialogue] if group[0].get('verdict') == 'not_applicable' else turns.get(dialogue)
         (keep if len(group) == need else partial).extend(group)
     return keep, partial
+
+
+def _read_rows(path):
+    return [json.loads(x) for x in path.read_text().splitlines() if x.strip()] if path.exists() else []
 
 
 def _saved_ledger(out):
@@ -166,7 +181,9 @@ def write_outputs(out, rows, args, started):
     summary = summarize(rows, reps=args.reps)
     # 分开记账：作答一侧按模型（DeepSeek、通义结构化调用），评委单列
     summary['ledger'] = {'answer': getattr(args, 'answer_ledger', None) or {},
-                         'judge': judge_ledger(rows, f'{args.judge}:{args.judge_model}')}
+                         'judge': judge_ledger(list(rows) + getattr(args, 'partial_rows', []),
+                                               f'{args.judge}:{args.judge_model}')}
+    # 两边 ledger 都含续跑时整段重跑掉的半截行；按行的 cost 和通过率只算整段跑完的
     commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     meta = dict(chain=args.chain, profile=args.profile, mode=args.mode, judge=f'{args.judge}:{args.judge_model}',
                 reps=args.reps, splits=args.splits or list(case_lib.SPLITS), sources=args.sources, ids=args.ids,

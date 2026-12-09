@@ -184,10 +184,11 @@ def row_cost(row):
 
 
 def run(chain, judge, dialogues, *, reps, out_dir, on_row=None, max_cny=None, skip=frozenset(),
-        prior_cny=Decimal('0')):
+        prior_cny=Decimal('0'), prior_dearest=Decimal('0')):
     """max_cny：硬费用上限（作答加评委）。已花的钱加上目前最贵一轮的花费够到上限，就不再开始下一轮。
 
-    续跑：skip 是已经跑完的 (对话 id, 第几次)，不再跑；prior_cny 是之前几次运行已花的钱，计入上限。
+    续跑：skip 是已经跑完的 (对话 id, 第几次)，不再跑；prior_cny 是之前几次运行已花的钱，计入上限；
+    prior_dearest 是之前最贵一轮的花费，续跑后的第一轮也按它留余量。
     """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -203,7 +204,8 @@ def run(chain, judge, dialogues, *, reps, out_dir, on_row=None, max_cny=None, sk
         if total is not None:  # 作答一侧以链路累计数为准（含不在任何一行里的花费）
             spent = total + sum((Decimal(r.get('judge_cost_cny', '0')) for r in seen), Decimal('0'))
         spent += prior_cny
-        dearest = max((row_cost(r) for r in seen), default=Decimal('0'))
+        dearest = max((row_cost(r) for r in seen), default=prior_dearest)
+        dearest = max(dearest, prior_dearest)
         if spent + dearest >= max_cny:
             all_rows.stopped = f'费用到上限：已花 ¥{spent}，上限 ¥{max_cny}'
             return True
