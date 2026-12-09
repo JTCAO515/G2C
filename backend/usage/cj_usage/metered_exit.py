@@ -179,8 +179,9 @@ class MeteredExitCore:
         if run is None:
             # #2660: no metered call was ever reserved for this RUN (a program-answered turn), so nothing was spent and
             # there is no start to measure max_seconds from; only the period still bounds the publication. Logged (no
-            # user content) so a ledger that failed to record a real start cannot hide here unnoticed.
-            LOGGER.info('BUDGET_PUBLICATION_WITHOUT_RUN_START run_id=%s unit=%s',binding.run_id,self.config.unit)
+            # user content; a LIO_ line, so Hong Kong keeps it in /lio-log with the run id hashed) so a ledger that
+            # failed to record a real start cannot hide here unnoticed.
+            LOGGER.info('LIO_BUDGET_PUBLICATION_WITHOUT_RUN_START run_id=%s unit=%s',binding.run_id,self.config.unit)
             return self._period_only(previous)
         return self._deadline(run.started,previous)
 

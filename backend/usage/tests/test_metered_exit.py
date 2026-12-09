@@ -136,7 +136,7 @@ class PublicationWithoutRunStartTests(unittest.TestCase):
     def test_a_run_not_in_the_ledger_checks_only_the_period_and_is_logged(self):
         with self.assertLogs('cj_usage.audit', 'INFO') as logged:
             check = self.core.prepare_publication(self.binding)
-        self.assertEqual(logged.output, ['INFO:cj_usage.audit:BUDGET_PUBLICATION_WITHOUT_RUN_START run_id=run unit=synthetic-unit'])
+        self.assertEqual(logged.output, ['INFO:cj_usage.audit:LIO_BUDGET_PUBLICATION_WITHOUT_RUN_START run_id=run unit=synthetic-unit'])
         self.assertNotIn('run', self.repo.ledger.runs)
         self.time = 999               # far past any max_seconds from 100: no start to measure, still inside the period
         check()
@@ -155,6 +155,23 @@ class PublicationWithoutRunStartTests(unittest.TestCase):
         self.time = -1
         with self.assertRaises(BudgetUnknown):
             self.core.check_publication(self.binding)
+
+    def test_the_period_start_itself_is_inside(self):
+        self.time = 0
+        self.core.check_publication(self.binding)
+
+    def test_the_line_survives_the_hong_kong_log_filter(self):
+        import importlib.util, pathlib
+        path = pathlib.Path(__file__).resolve().parents[3] / 'deploy' / 'hk' / 'lio_log.py'
+        spec = importlib.util.spec_from_file_location('lio_log_for_test', path)
+        lio_log = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(lio_log)
+        with self.assertLogs('cj_usage.audit', 'INFO') as logged:
+            self.core.prepare_publication(self.binding)
+        kept = lio_log.sanitize(logged.records[0].getMessage())
+        self.assertTrue(kept.startswith('LIO_BUDGET_PUBLICATION_WITHOUT_RUN_START run_id='), kept)
+        self.assertNotIn('run_id=run ', kept + ' ')          # the run id is hashed
+        self.assertTrue(kept.endswith(' unit=synthetic-unit'), kept)
 
 
 class RegisteredToolOutputTests(unittest.TestCase):
