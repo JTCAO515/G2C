@@ -198,7 +198,10 @@ class NationalLioPlanning:
         # P0-4 (12-08 drill): the traveler's own recent originals in this conversation (at most MAX_TURNS), read the
         # same way as the answer context, for the safety lines' allergy check.
         today=question_day or datetime.now(ZoneInfo('Asia/Shanghai')).date()
-        texts,_,_=self.context(binding,PlanningTurn(text,today),answer_only=True)
+        # Read for code only (lio_safety.allergy_context), never a model: not noted (lio_context_given).
+        from cj_message.lio_context_given import suspended
+        with suspended(getattr(binding,'run_id',None)):
+            texts,_,_=self.context(binding,PlanningTurn(text,today),answer_only=True)
         return tuple(texts[:-1])
 
     def context(self,binding,current,*,answer_only=False):

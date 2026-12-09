@@ -131,7 +131,7 @@ class Readers(unittest.TestCase):
             relative = path.relative_to(ROOT).as_posix()
             if '/tests/' in relative or relative.startswith('backend/.') or 'site-packages' in relative:
                 continue
-            if pattern.search(path.read_text(encoding='utf-8')):
+            if pattern.search(path.read_text(encoding='utf-8')) and not relative.startswith(tuple(c.NOT_MODEL_AREAS)):
                 found.add(relative)
         listed = set(c.READERS) | set(c.NOT_MODEL)
         self.assertEqual(found - listed, set(), 'a new reader of earlier originals or replies: note what it gives a model '

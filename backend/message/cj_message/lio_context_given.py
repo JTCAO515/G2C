@@ -53,14 +53,24 @@ READERS = {
     'backend/message/cj_message/travel_reference.py': 'the M frame reader of one original; its callers note',
 }
 NOT_MODEL = {
+    'backend/cj_api/lio_dialogue_routes.py': 'App route (API process)',
+    'backend/cj_api/lio_exploration_routes.py': 'App route (API process)',
+    'backend/cj_api/lio_memory_routes.py': 'App route (API process)',
+    'backend/cj_api/lio_profile_cards.py': 'profile cards shown in the App',
+    'backend/cj_api/local_lio_calendar_source.py': 'calendar compiler: quote checks against the current and cited originals',
+    'backend/cj_api/local_lio_rich_source.py': 'plan trigger capture of the current original; no model inside',
+    'backend/cj_api/local_memory_history.py': 'the current original for Memory history',
+    'backend/draft/cj_draft/calendar_source.py': 'calendar compiler: ordinal source checks',
+    'backend/memory/cj_memory/epoch_projection.py': 'Memory epoch projection',
+    'backend/message/cj_message/auth_boundary.py': 'MESSAGE frame (the reads its callers make are listed)',
+    'backend/message/cj_message/domain.py': 'MESSAGE routes: send, the App history pages',
+    'backend/message/cj_message/erasure_history.py': 'erasure',
+    'backend/message/cj_message/source.py': 'Memory extraction sources (they make items, not replies)',
+    'backend/trip/cj_trip/calendar_history.py': 'calendar undo: hash check of the historical original',
+    'backend/trip/cj_trip/needs_source.py': 'NEEDS source capture of the current original',
+    'backend/trip/cj_trip/rich_history.py': 'rich undo: the historical original reference',
     'backend/agent/cj_agent/run_timing.py': 'timing of the current RUN',
     'backend/run/cj_run/core.py': 'RUN state of the current RUN',
-    'backend/cj_api/app_smoke_capture.py': 'release smoke capture',
-    'backend/cj_api/app_smoke_originals.py': 'release smoke capture',
-    'backend/cj_api/runtime_originals.py': 'release evidence of originals',
-    'backend/cj_api/runtime_simulator_dut.py': 'simulator device under test',
-    'backend/cleanup/cj_cleanup/memory_payload_plan.py': 'erasure planning',
-    'backend/memory_withdrawal/cj_memory_withdrawal/erasure_evidence.py': 'erasure evidence',
     'backend/message/cj_message/erasure_headers.py': 'erasure headers (digests only)',
     'backend/message/cj_message/lio_context_given.py': 'this module (names only)',
     'backend/message/cj_message/lio_timeline.py': "the App's own chat timeline",
@@ -70,7 +80,17 @@ NOT_MODEL = {
     'backend/trip/cj_trip/manual_origin.py': 'manual trip edit provenance',
 }
 # What the guard looks for: reading stored originals or reply text.
-READ_PATTERN = r"raw_input|active_source_original|kind ?== ?'text_delta'|kind='text_delta'"
+READ_PATTERN = (r"raw_input|active_source_original|kind ?== ?'text_delta'|kind='text_delta'"
+                r"|query_lio_message\(|\.original_message\(|parse_original\(")
+# Whole areas that never build a Lio answer's model input (Opus pre-review: the guard must also see reads through the
+# MESSAGE frame and Command.parse_original).
+NOT_MODEL_AREAS = {
+    'backend/cj_api/runtime_': 'release evaluation harness: DUT, simulator, fixtures, claims',
+    'backend/cj_api/app_smoke_': 'release smoke capture',
+    'backend/cleanup/': 'erasure and account cleanup',
+    'backend/memory_withdrawal/': 'Memory withdrawal and erasure evidence',
+    'backend/memory_jobs/': 'Memory extraction jobs (they make items, not replies)',
+}
 # And reading a stored original through the message repository by any id but the current message's (review by R).
 STORE_PATTERN = r"\.messages\.query\((?!binding\.message_id\)|receipt\.message_id\))|\btx\.(find|history)\("
 STORE_READERS = {
