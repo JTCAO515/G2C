@@ -1,0 +1,242 @@
+"""The real StatePort of the new Lio chain: M-3 (#2654) and P-5 (#2645).
+
+`HarnessState(database, ...).load(request)` reads the account's Lio messages and their RUNs and builds the TurnState
+of docs/design/lio-harness-interfaces.md §3:
+
+* one timeline: every active trip conversation of the account (JT 12-09, "one conversation"); service conversations
+  are not read. A message id appears once.
+* this stretch of chat (cj_api.lio_harness.history): the real traveler/Lio turns go to `history`, the stretches before
+  it go to `earlier` as a by-day summary cut from the turns themselves (no model).
+* the snapshot rule: `traveler`, `trip` and `earlier` are what held when the stretch began; what changed since goes to
+  `updates`. Removals (a stopped or erased Memory item, a withdrawn diet note, a mask) apply at once, even when that
+  changes the prefix (privacy before cache); `stretch.prefix_break` records it.
+* the Memory mask (#2643) is the R line's: `masker(database, scope, turns)` returns the masked turns, or None when it
+  cannot decide or its switch is off. Then nothing earlier is sent when the account ever stopped or erased Memory
+  (or that cannot be read): the old all-or-nothing rule only hid replies, and across conversations it would send an
+  erased original. `withheld` marks it.
+
+Message times: receipts have no time column yet (#2742). The worker creates a message's RUN when it takes the
+message, with `expires_at = now + RUN_RETENTION` fixed when run_worker builds the scope's host (once per loop), so the
+time read here is `expires_at - RECEIVED_FROM_EXPIRY`: when the worker took the message, to the loop. A message the
+worker has not taken yet has no RUN and is not read; the current one always has its RUN. Turns taken in one loop share
+a time and keep conversation/sequence order. A test pins the constant to local_app.RUN_RETENTION.
+
+The hooks of other lines default to nothing until they land; #2687 passes the real ones when it wires the chain:
+`traveler_reader` (R-1), `trip_snapshot` / `trip_changes` (P4-d2, with `as_of` / `since` = stretch start),
+`write_reader` (P4 write records, R write results), `safety_extract` (S-2) and `id_mask` (S-5).
+
+Reads only; writes nothing. A failing main read raises (the host keeps the old chain for that turn).
+"""
+from collections import OrderedDict
+from dataclasses import replace
+from datetime import timedelta
+from hashlib import sha256
+import json
+import logging
+
+from psycopg import Error as DatabaseError
+
+from cj_message.demo_dialogue import LIO_VERSION
+from cj_message.domain import Command, InvalidInput
+
+from .lio_assistant_context import _REPLY_ALLOWED
+from .lio_harness.data import City, Stretch, TravelerFile, TurnState
+from .lio_harness.history import CHINA, EARLIER_DAYS, Turn, day_digest, history, layout
+
+RECEIVED_FROM_EXPIRY = timedelta(days=30)  # must equal local_app.RUN_RETENTION (pinned by a test)
+READ_DAYS = EARLIER_DAYS + 16  # enough to find a gap before this stretch and cover the summary window
+PLANNING_CONTEXT = 'lio_planning_context.1:'  # local_lio_national.CONTEXT
+# Old national planning statuses that wait for the traveler's answer: the next message belongs to that dialogue.
+PLANNING_WAITS = ('needs_city', 'needs_details', 'ambiguous', 'confirmation_required', 'not_found', 'plan_preview')
+_KEYS_KEPT = 4096
+_audit = logging.getLogger('cj_usage.audit')
+
+_READ = (
+    'WITH here AS (SELECT r.expires_at FROM cj_message_receipt m JOIN cj_run_record r USING(scope,run_id) '
+    'WHERE m.scope=%(scope)s AND m.message_id=%(message)s) '
+    'SELECT m.conversation_id,m.generation,m.sequence,m.message_id,m.run_id,m.input_sha256,m.raw_input,r.status,'
+    'r.expires_at,'
+    "(SELECT string_agg(e.value,'' ORDER BY e.sequence) FROM cj_run_event e WHERE e.scope=m.scope AND e.run_id=m.run_id "
+    "AND e.kind='text_delta'),"
+    "(SELECT e.value FROM cj_run_event e WHERE e.scope=m.scope AND e.run_id=m.run_id AND e.kind='effect_committed' "
+    'AND e.value LIKE %(context)s ORDER BY e.sequence DESC LIMIT 1) '
+    'FROM cj_message_receipt m JOIN cj_run_record r USING(scope,run_id) '
+    'JOIN cj_message_chat c ON c.scope=m.scope AND c.conversation_id=m.conversation_id AND c.generation=m.generation '
+    'CROSS JOIN here '
+    "WHERE m.scope=%(scope)s AND c.active AND c.conversation_kind='trip' AND m.demo_dialogue_protocol=%(protocol)s "
+    'AND r.expires_at<=here.expires_at AND r.expires_at>=here.expires_at-%(window)s')
+
+
+def _original_text(raw, conversation_id, message_id, digest):
+    """The traveler's text, or None when the original is gone (erased) or does not match its receipt."""
+    if raw is None:
+        return None
+    try:
+        command = Command.parse_original(bytes(raw))
+        if (command.conversation_id != conversation_id or command.message_id != message_id
+                or sha256(command.raw).hexdigest() != digest):
+            return None
+        text = json.loads(command.raw)['text']
+    except (InvalidInput, ValueError, KeyError, TypeError):
+        return None
+    return text if type(text) is str else None
+
+
+def _planning(value):
+    try:
+        return json.loads(value.removeprefix(PLANNING_CONTEXT))
+    except (AttributeError, ValueError):
+        return None
+
+
+def _city(context):
+    try:
+        city = context['city']
+        if city['status'] != 'resolved' or len(city['candidates']) != 1:
+            return None
+        name, adcode = city['candidates'][0]['name'], city['candidates'][0]['adcode']
+    except (TypeError, KeyError, IndexError):
+        return None
+    if type(name) is str and name and type(adcode) is str and len(adcode) == 6 and adcode.isdigit():
+        return City(name, adcode)
+    return None
+
+
+def _noted(entry):
+    """One update line in ⑥ (App material): the entry may carry the traveler's words, so it stays on its line."""
+    return f"Noted: {' '.join(entry.key.split())}: {' '.join(entry.text.split())}"
+
+
+class HarnessState:
+    def __init__(self, database, *, masker=None, traveler_reader=None, trip_snapshot=None, trip_changes=None,
+                 write_reader=None, safety_extract=None, id_mask=None):
+        self.database = database
+        self.masker = masker  # (database, scope, turns) -> tuple[Turn] | None
+        self.traveler_reader = traveler_reader  # (scope) -> iterable of (FileEntry, changed_at)
+        self.trip_snapshot = trip_snapshot  # (scope, as_of) -> TripFile | None
+        self.trip_changes = trip_changes  # (scope, since, locale) -> tuple[str]
+        self.write_reader = write_reader  # (scope, run_ids) -> tuple[WriteStatus]
+        self.safety_extract = safety_extract  # (texts) -> tuple[FileEntry]
+        self.id_mask = id_mask  # (text) -> str
+        self._pending = OrderedDict()  # (scope, message_id) -> (stretch start, snapshot key), until commit
+        self._committed = OrderedDict()  # (scope, stretch start) -> snapshot key of the last committed turn
+
+    # Step 1 ---------------------------------------------------------------------------------------------------
+    def load(self, request):
+        scope = request.account
+        rows = self._read(scope, request.message_id)
+        turns, contexts = [], {}
+        for conversation, generation, sequence, mid, run, digest, raw, status, expires, reply, context in rows:
+            text = _original_text(raw, conversation, mid, digest)
+            if text is None and mid != request.message_id:
+                continue  # an erased or unreadable original is left out, never shown
+            turns.append(Turn(conversation, generation, sequence, mid, run, digest, expires - RECEIVED_FROM_EXPIRY,
+                              request.text if mid == request.message_id else text, status, reply))
+            if context is not None:
+                contexts[mid] = _planning(context)
+        current = next((turn for turn in turns if turn.message_id == request.message_id), None)
+        if current is None:
+            _audit.info('LIO_HARNESS_STATE run_id=%s outcome=no_current_message', request.run_id)
+            return TurnState()
+        prior = [turn for turn in turns if turn.message_id != current.message_id]
+        masked, withheld = self._mask(scope, prior)
+        before = set(prior)
+        count = len(prior) - len(masked) + sum(1 for turn in masked if turn not in before)
+        if self.id_mask is not None:
+            masked = [replace(turn, text=self.id_mask(turn.text),
+                              reply=None if turn.reply is None else self.id_mask(turn.reply)) for turn in masked]
+        laid = layout(masked, current)
+        # Withheld: no earlier text is sent, but the stretch still begins where it really began (times only), so the
+        # snapshot time and the prefix do not move every turn.
+        bounds = layout(prior, current) if withheld else laid
+        first = bounds.stretch[0] if bounds.stretch else current
+        started, start_id = first.received_at, first.message_id
+        updates = []
+        traveler = self._traveler(scope, started, updates)
+        traveler = self._safety(laid, started, traveler, updates)
+        trip = None if self.trip_snapshot is None else self.trip_snapshot(scope, started)
+        if self.trip_changes is not None:
+            updates += self.trip_changes(scope, started, request.locale)
+        writes = () if self.write_reader is None else tuple(self.write_reader(scope, tuple(t.run_id for t in bounds.stretch)))
+        earlier = day_digest(laid.earlier, started)
+        same_chat = [turn for turn in prior if turn.conversation_id == current.conversation_id]
+        latest = max(same_chat, key=lambda turn: turn.sequence, default=None)
+        planning = None if latest is None else contexts.get(latest.message_id)
+        city = next((_city(contexts[t.message_id]) for t in sorted(same_chat, key=lambda t: t.sequence, reverse=True)
+                     if contexts.get(t.message_id) is not None), None)
+        key = sha256(json.dumps([[(e.key, e.text, e.origin, e.safety) for e in traveler.entries],
+                                 None if trip is None else [trip.saved, trip.preview, trip.version], earlier],
+                                ensure_ascii=False).encode()).hexdigest()
+        previous = self._committed.get((scope, start_id))
+        self._remember(self._pending, (scope, request.message_id), (start_id, key))
+        stretch = Stretch(start_id, started, len(laid.stretch), forced=laid.forced, masked=count, withheld=withheld,
+                          prefix_break=None if previous is None else previous != key)
+        _audit.info('LIO_HARNESS_STATE run_id=%s turns=%d stretch_turns=%d earlier_turns=%d forced=%s masked=%d '
+                    'withheld=%s', request.run_id, len(prior), len(laid.stretch), len(laid.earlier), laid.forced, count,
+                    withheld)
+        return TurnState(traveler=traveler, trip=trip, earlier=earlier, history=history(laid.stretch, request.locale),
+                         city=city, updates=tuple(updates), writes=writes,
+                         legacy_planning_open=planning is not None and planning.get('status') in PLANNING_WAITS,
+                         stretch=stretch)
+
+    # Step 8 ---------------------------------------------------------------------------------------------------
+    def commit(self, request, result):
+        """Remembers this stretch's snapshot key so the next turn can tell whether ①–⑤a changed (in this process
+        only: after a restart prefix_break is unknown). Writes nothing to the database."""
+        pending = self._pending.pop((request.account, request.message_id), None)
+        if pending is not None:
+            start_id, key = pending
+            self._remember(self._committed, (request.account, start_id), key)
+
+    # ---------------------------------------------------------------------------------------------------------
+    def _read(self, scope, message_id):
+        with self.database.connect(scope) as db:
+            return db.execute(_READ, dict(scope=scope, message=message_id, context=PLANNING_CONTEXT + '%',
+                                          protocol=LIO_VERSION, window=timedelta(days=READ_DAYS))).fetchall()
+
+    def _mask(self, scope, prior):
+        """(turns to use, withheld). The R line's mask when it decides; otherwise all or nothing."""
+        if self.masker is not None and prior:
+            masked = self.masker(self.database, scope, tuple(prior))
+            if masked is not None:
+                return list(masked), False
+        if not prior:
+            return [], False
+        try:
+            with self.database.connect(scope) as db:
+                clear = db.execute('SELECT ' + _REPLY_ALLOWED,
+                                   dict(scope=scope, digest=sha256(scope.encode()).hexdigest())).fetchone()[0]
+        except DatabaseError:
+            clear = False
+        return (list(prior), False) if clear else ([], True)
+
+    def _traveler(self, scope, started, updates):
+        if self.traveler_reader is None:
+            return TravelerFile()
+        kept = []
+        for entry, changed_at in self.traveler_reader(scope):
+            if changed_at <= started:
+                kept.append(entry)
+            else:
+                updates.append(_noted(entry))
+        return TravelerFile(tuple(kept))
+
+    def _safety(self, laid, started, traveler, updates):
+        """S-2: diet, allergy and mobility said in the chat the model can see (the summary window), never long-term
+        Memory. Said before the stretch: in the snapshot; said in it: an update; taken back: gone at once."""
+        if self.safety_extract is None:
+            return traveler
+        first = started.astimezone(CHINA).date() - timedelta(days=EARLIER_DAYS - 1)
+        before = [turn.text for turn in laid.earlier if turn.received_at.astimezone(CHINA).date() >= first]
+        then = tuple(self.safety_extract(before))
+        now = tuple(self.safety_extract([*before, *(turn.text for turn in laid.stretch)]))
+        kept = [entry for entry in then if entry in now]
+        updates += [_noted(entry) for entry in now if entry not in then]
+        return TravelerFile((*traveler.entries, *kept))
+
+    @staticmethod
+    def _remember(table, key, value):
+        table[key] = value
+        table.move_to_end(key)
+        while len(table) > _KEYS_KEPT:
+            table.popitem(last=False)
