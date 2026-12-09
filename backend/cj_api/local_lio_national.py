@@ -269,6 +269,8 @@ class NationalLioPlanning:
                 if {row[0]for row in saved}!=older or not sourced and any(row[-1]!='completed'for row in saved):
                     raise Unavailable('original nationwide fact source unavailable')
                 continuous=sorted([*continuous,*saved],key=lambda row:row[1],reverse=True)
+        if not answer_only and continuous:
+            continuous,previous=self._without_erased(binding,continuous,previous)
         originals=[];refs=[]
         for mid,sequence,raw,digest,day,status in continuous:
             if sourced:
@@ -303,6 +305,51 @@ class NationalLioPlanning:
                 barrier=max([*holds,*([existing]if existing is not None else [])],key=ids.index)
                 previous=dict(previous,authority='none',status='discussion',authority_barrier_message_id=barrier)
         return (*turns,current),refs,previous
+
+    def _without_erased(self,binding,rows,previous):
+        """#2717 (with P-3's switch CJ_LIO_MEMORY_MASK, off by default): the planning context leaves out an earlier
+        original under the erasure fence, as P-3 does for the answer context (the same `lio_memory_mask.read_mask`, so
+        every path leaves out the same messages). Kept, the publication fence refuses the whole turn (context_invalid)
+        for as long as the original stays in the window. This only puts less in the context; it relaxes no fence.
+
+        A planning context that leaned on a left-out message falls back to the conservative one a failed answer gets
+        (no facts, no planning grant, the known date boundary and publication barrier kept). When the left-out message
+        is that barrier or date boundary, or itself holds publication, nothing is left out: the turn ends as before
+        rather than lose a hold. Unreadable: unchanged."""
+        from cj_memory.given import mask_enabled
+        if not mask_enabled():return rows,previous
+        from .lio_memory_mask import read_mask
+        refs=[dict(conversation_id=binding.conversation_id,generation=binding.generation,message_id=mid,sequence=sequence,
+                   input_sha256=digest)for mid,sequence,_,digest,_,_ in rows]
+        mask=read_mask(self.database,binding,refs)
+        if mask is None or not mask.dropped:return rows,previous
+        audit=logging.getLogger('cj_usage.audit')
+        dropped=mask.dropped
+        held=False
+        for mid,_,raw,_,_,_ in rows:
+            if mid in dropped:
+                try:held=held or publication_held(json.loads(Command.parse_original(bytes(raw)).raw)['text'])
+                except Exception:held=True
+        anchors={previous.get(key)for key in ('authority_barrier_message_id','date_boundary_message_id')}if previous else set()
+        if held or anchors&dropped:
+            audit.info('LIO_PLANNING_ERASED_KEPT run_id=%s dropped=%d reason=%s',binding.run_id,len(dropped),
+                       'held'if held else'anchor')
+            return rows,previous
+        kept=[row for row in rows if row[0]not in dropped]
+        if previous is not None:
+            used={ref.get('message_id')for fact in previous.get('facts',{}).values()for ref in fact.get('sources',())}
+            used.add(previous.get('resolved_city_source_message_id'))
+            for key in ('nonplanning_message_ids','read_only_data_message_ids','uncompleted_request_message_ids'):
+                used.update(previous.get(key,()))
+            reset=bool(used&dropped)
+            if reset:
+                previous=dict(authority='none',status='consult',facts={},
+                    **{key:previous[key]for key in ('authority_barrier_message_id','date_boundary_message_id')
+                       if previous.get(key)is not None},
+                    nonplanning_message_ids=[mid for mid in previous.get('nonplanning_message_ids',())if mid not in dropped])
+        else:reset=False
+        audit.info('LIO_PLANNING_ERASED_DROPPED run_id=%s dropped=%d context_reset=%s',binding.run_id,len(rows)-len(kept),reset)
+        return kept,previous
 
     def answer_context(self,binding,messages):
         # This profile already classifies complete original user context. The
