@@ -69,7 +69,7 @@
 | 行程时间线 `LioItineraryTimelineView` | 已保存到行程 / Saved to Trips | `title(.saved)`，加 `detail(.saved)` |
 | 行程列表 `LioTripsView` | 已保存到行程 · 查看 | `title(.saved)` · 查看 |
 | 对话里的行程卡 `LioChatTripCard` | 印章上写「已存 / SAVED」；「已保存」只是无障碍标签 | 印章保留，无障碍标签用 `title(.saved)` |
-| 自动保存回执 `LioAutosaveNotice`、地点气泡 `LioPlaceBubble`、住宿页 `LioStayView` | 已加入行程 | 保持不变：这是行程项的增减，不是保存状态 |
+| 地点气泡 `LioPlaceBubble`、住宿页 `LioStayView` | 已加入行程 | 保持不变：这是行程项的增减，不是保存状态 |
 | 地点页、首页「今天」里需要预约的项目 | 只写需要预约 | 按 NEEDS 的 `booking_status` 选 `ticketPending` 或 `bookAhead` |
 | 行程修改卡（U-4，#2839）、画布的写入状态 | P4 的写入状态 | 用第 3 节的 `line`、`next`、`tone` |
 | 对话里的状态行（M-5b） | 还没有 | 用第 3 节；旅客能看到的「已保存、已记下、已删除」只能来自这里 |

@@ -97,7 +97,10 @@ struct CJProbeRoot: View {
                 #elseif DEBUG && (targetEnvironment(simulator) || (os(iOS) && G2C_M4_DEVICE_ACCEPTANCE))
                 #if targetEnvironment(simulator)
                 #if G2C_LIO_APP
-                if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery") {
+                if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-trip-change-preview") {
+                    // U-4 (#2839): the change card on its own, with a made-up proposal.
+                    LioTripChangePreview(language: shell.language.lio)
+                } else if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery") {
                     if ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery-typeface") {
                         LioRedesignTypefaceGallery(language: shell.language.lio)
                     } else {
