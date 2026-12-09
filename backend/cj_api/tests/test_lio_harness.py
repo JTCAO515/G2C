@@ -819,7 +819,8 @@ class Turn(unittest.TestCase):
                          (['emergency', 'overstay'], 'emergency', []))
 
     def test_overstays_said_as_a_stay_that_has_passed_or_run_over_by_days(self):
-        """The gate did not see these as overstays until #2868 and #2884 ("停留期过了", "过期两天了", "超了几天"); they went
+        """The gate did not see these as overstays until #2868, #2884 and #2898 ("停留期过了", "过期两天了", "超了几天",
+        "过期一周了", "届满", lapsed); they went
         to the entry-policy row with the stay-period card, or to the old chain for their day count. The first is the
         sentence the safety line asked to have pinned: the overstay row and its card alone."""
         from cj_api.lio_harness.facts import collect_cards_and_dropped
@@ -828,7 +829,14 @@ class Turn(unittest.TestCase):
                               ('我的免签停留期过了两天，240小时过境还能用吗', True), ('签证到期两天了还没走，免签停留期多久', True),
                               ('签证过期两天了怎么办', False), ('广州签证办理渠道，免签逾期', False),
                               # Seen since #2884.
-                              ('签证超了几天，过境免签怎么算', True), ('我免签停留期过了还在中国怎么办', True)):
+                              ('签证超了几天，过境免签怎么算', True), ('我免签停留期过了还在中国怎么办', True),
+                              # Seen since #2898: a time after "expired", 届满, a stay longer than the days allowed, and
+                              # the same in English. Before, six of these went to the entry-policy row with the card.
+                              ('签证过期一周了，免签停留期怎么算', True), ('停留期届满了还在中国，免签可以待几天', True),
+                              ('我的居留许可到期好几天了，免签多久', True), ('我待了35天了，30天免签是不是超了', True),
+                              ('I stayed 35 days on a 30-day visa-free entry, how long is visa-free', True),
+                              ("My visa-free 30 days ended last week and I'm in Shanghai, how long is visa-free stay?", True),
+                              ('My stay permit lapsed, how many days visa-free can I get?', True)):
             with self.subTest(text=text):
                 request = ask(text)
                 state = TurnState()
