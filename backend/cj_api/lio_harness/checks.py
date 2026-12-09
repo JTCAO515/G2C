@@ -9,7 +9,10 @@ said (this message, the earlier ones of this stretch, the traveler file).
 """
 from datetime import date
 import re
+import unicodedata
 
+from .cards import values_of
+from .contracts import CATEGORY_WORDS, NAME_FIELDS, REASON_FIELDS, category
 from .data import Problem
 from .intents import TOOL_NAMES
 
@@ -256,23 +259,74 @@ def internal_ids(draft, request, state, route, cards):
 
 # --- share_safe --------------------------------------------------------------------------------------------------
 def share_leaks(card, request, state):
-    """What on a card for a third party should not be there: the traveler file, earlier messages, account or run ids.
-    The traveler's own current message (`original`) is theirs to show; only ids are looked for in it."""
-    written = ' '.join((card.zh, card.gloss))
-    leaks = [entry.key for entry in state.traveler.entries if len(entry.text.strip()) >= 2 and entry.text.strip() in written]
+    """What on a card for a third party should not be there: the traveler file, earlier messages, account or run ids,
+    and why the traveler needs it (#2837 (b)). The traveler's own current message (`original`) is theirs to show; only
+    ids are looked for in it. Names and addresses (`contracts.NAME_FIELDS`) are the job, so they are never matched:
+    "北京糖尿病专科医院" is where the traveler is going.
+
+    A leak is an entry key, 'history', 'id', or 'reason:<entry key>' when a field that says what to do (the card's
+    `zh`, or one of `contracts.REASON_FIELDS`: the card's face) holds a word of the category of one of the traveler's
+    safety entries (`contracts.CATEGORY_WORDS`): "no peanuts" may go on a card, "I go into shock" may not.
+
+    A safety entry's own words on the face are a reason too ('乙肝携带者', 'HIV', '抑郁症' have no category word), except
+    where they are the very thing to do, which is the card's job (#2911 review): a request key (`REQUEST_KEYS`: '清真',
+    '不吃猪肉', '坐轮椅') and an allergy entry, whose words are often just the food ('花生'); an allergy is caught by its
+    category words ('过敏', '休克'). Off the face (the gloss), and for an entry that is not a safety one, the words are
+    matched as before and reported under the entry key."""
+    values = values_of(card)
+    face_names = ('zh', *REASON_FIELDS)
+    written = ' '.join(str(value) for name, value in values.items() if value and name != 'original' and name not in NAME_FIELDS)
+    off_face = ' '.join(str(value) for name, value in values.items()
+                        if value and name != 'original' and name not in NAME_FIELDS and name not in face_names)
+    face = _plain(' '.join(str(values.get(name) or '') for name in face_names))
+    leaks = []
+    for entry in state.traveler.entries:
+        text = entry.text.strip()
+        words = CATEGORY_WORDS.get(category(entry.key), ()) if entry.safety else ()
+        own = entry.safety and len(text) >= 2 and not is_request(entry.key) and category(entry.key) != 'allergy'
+        if any(_plain(word) in face for word in words) or own and _plain(text) in face:
+            leaks.append('reason:' + entry.key)
+        elif len(text) >= 2 and text in (off_face if entry.safety else written):
+            leaks.append(entry.key)
     leaks += ['history' for turn in state.history if len(turn.text.strip()) >= 4 and turn.text.strip() in written]
     leaks += ['id' for value in (request.run_id, request.message_id, request.account)
-              if len(value) >= 6 and value in written + ' ' + card.original]
+              if len(value) >= 6 and value in written + ' ' + str(values.get('original') or '')]
     return leaks
+
+
+# Safety entry keys whose words are a request, not a reason: what the card is there to ask for. The constraint keys of
+# lio_safety_constraints.v1.json; a test keeps every one of them sorted into a request, an allergy or a reason. Any
+# other key, 'diet.*' included ('diet.gluten_free' may say '乳糜泻'), is matched word for word (#2911 review).
+REQUEST_KEYS = ('halal', 'no_pork', 'vegetarian', 'vegan', 'no_stairs', 'wheelchair', 'no_heights', 'infant')
+
+
+def is_request(entry_key):
+    """'halal', 'wheelchair:electric' -> True; 'diet.spicy', 'diet.allergy.peanut', 'pregnant' -> False."""
+    if category(entry_key) is not None:
+        return False
+    return any(entry_key == key or entry_key.startswith(key + '.') or entry_key.startswith(key + ':') for key in REQUEST_KEYS)
+
+
+def _plain(text):
+    """NFKC, without format characters (zero-width, soft hyphen), case folded: 'ＡＬＬＥＲＧＩＣ' and '过\u200b敏' read
+    as 'allergic' and '过敏'."""
+    return ''.join(ch for ch in unicodedata.normalize('NFKC', text) if unicodedata.category(ch) != 'Cf').casefold()
 
 
 def share_safe(draft, request, state, route, cards):
     problems = []
     for card in draft.show:
         leaks = share_leaks(card, request, state)
-        if leaks:
+        # One problem per card: the private details if any (the reason, if also there, is named in it), else the reason.
+        private = sorted({leak for leak in leaks if not leak.startswith('reason:')})
+        reasons = sorted({leak.partition(':')[2] for leak in leaks if leak.startswith('reason:')})
+        why = ' It also says why the traveler needs it (' + ', '.join(reasons) + ').' if reasons else ''
+        if private:
             problems.append(Problem('share_leak', 'A card for someone else holds the traveler\'s private details ('
-                                    + ', '.join(sorted(set(leaks))) + '). Leave them off the card.', 'block'))
+                                    + ', '.join(private) + ').' + why + ' Leave them off the card.', 'block'))
+        elif reasons:
+            problems.append(Problem('share_leak:reason', 'A card for someone else says why the traveler needs it ('
+                                    + ', '.join(reasons) + '). Say only what to do for them, not why.', 'block'))
     return tuple(problems)
 
 

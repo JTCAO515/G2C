@@ -1582,6 +1582,94 @@ class AnswerChecks(unittest.TestCase):
             result = handle_turn(ask('How do I get to the Bund by metro?'), ports(['', ''], state=TurnState(city=City('上海', '310000'))))
         self.assertEqual((result.reply.cards, result.trace['conservative_tier']), ((), 'plain'))
 
+    def test_share_safe_withholds_a_card_that_says_why(self):
+        """#2656 follow-up 4 (#2837 (b)): a card for someone else may say what to do for the traveler, never why. A
+        field that says what to do (zh, request_zh, landmark, pickup_note) holding a safety entry's words or a word of
+        its category is share_leak:reason; a name or address never is."""
+        from types import SimpleNamespace
+        from cj_api.lio_harness import checks, failure
+        from cj_api.lio_harness.data import ShowCard
+        from cj_api.lio_harness.router import Route
+
+        def card(kind, **values):
+            return SimpleNamespace(kind=kind, values=values)
+
+        allergic = TurnState(traveler=TravelerFile((FileEntry('diet.allergy', '花生过敏', safety=True),)))
+        diabetic = TurnState(traveler=TravelerFile((FileEntry('health.condition', '一型糖尿病', safety=True),)))
+        self.assertEqual(self.codes(checks.share_safe, '', state=allergic,
+                                    show=[card('staff', request_zh='我会休克，请不要放花生')]), ['share_leak:reason'])
+        self.assertEqual(self.codes(checks.share_safe, '', state=allergic,
+                                    show=[card('driver', destination_zh='前门', pickup_note='我花生过敏，请开快一点')]),
+                         ['share_leak:reason'])
+        self.assertEqual([p.severity for p in self.run_check(checks.share_safe, '', state=diabetic, show=[
+            card('driver', destination_zh='前门', landmark='我有糖尿病，在门口等')])], ['block'])
+        # What to do is fine; so is a name or address with a category word in it.
+        for state, shown in ((allergic, card('staff', request_zh='请不要放花生，也不要用炸过花生的油。')),
+                             (diabetic, card('driver', destination_zh='北京糖尿病专科医院', address_zh='东四北大街')),
+                             (TurnState(), card('staff', request_zh='我花生过敏，请不要放花生'))):
+            self.assertEqual(self.codes(checks.share_safe, '', state=state, show=[shown]), [], shown)
+        # #2911 review P2: a safety entry whose words are the request itself is the card's job, not a reason.
+        for key, words, shown in (
+                ('halal', '清真', card('staff', request_zh='请问有清真的菜吗？不要猪肉。')),
+                ('no_pork', '不吃猪肉', card('staff', request_zh='我不吃猪肉，请不要放猪肉')),
+                ('wheelchair', '坐轮椅', card('driver', destination_zh='前门', pickup_note='我坐轮椅，请停在无障碍坡道旁')),
+                ('allergy:peanut', '花生', card('staff', request_zh='不要放花生'))):
+            state = TurnState(traveler=TravelerFile((FileEntry(key, words, safety=True),)))
+            self.assertEqual(self.codes(checks.share_safe, '', state=state, show=[shown]), [], key)
+        # #2911 review, second round: a condition with no category word is still a reason, word for word.
+        for key, words, shown in (
+                ('health.condition', '乙肝携带者', card('staff', request_zh='我是乙肝携带者，请给我单独的餐具')),
+                ('health.condition', 'HIV', card('staff', request_zh='I am hiv positive, please use gloves')),
+                ('health.condition', '抑郁症', card('driver', destination_zh='前门', pickup_note='我有抑郁症，请别按喇叭')),
+                ('health.condition', '一型糖尿', card('driver', destination_zh='前门', pickup_note='我有一型糖尿，请开快点')),
+                ('medical.mental', '惊恐障碍', card('driver', destination_zh='前门', pickup_note='我有惊恐障碍，请开慢点')),
+                ('medication', '每天打针', card('staff', request_zh='我每天打针，请给我冰箱放药')),
+                ('pregnant', '孕妇', card('officer', request_zh='我是孕妇，请让我先过')),
+                ('religion', '穆斯林', card('staff', request_zh='我是穆斯林，请问有清真的菜吗'))):
+            state = TurnState(traveler=TravelerFile((FileEntry(key, words, safety=True),)))
+            self.assertEqual(self.codes(checks.share_safe, '', state=state, show=[shown]), ['share_leak:reason'], key)
+        # Every constraint key of the safety table is sorted: a request, an allergy, or a reason (pregnant).
+        from cj_api import lio_safety_constraints
+        from cj_api.lio_harness import contracts
+        keys = set(json.loads(lio_safety_constraints.PATH.read_text(encoding='utf-8'))['constraints'])
+        self.assertEqual({key for key in keys if not checks.is_request(key) and contracts.category(key) != 'allergy'},
+                         {'pregnant'})
+        self.assertFalse(checks.is_request('diet.allergy.peanut'))
+        self.assertTrue(checks.is_request('wheelchair:electric'))
+        for key in ('diet.spicy', 'diet.gluten_free', 'infant_formula', 'halal_cert'):
+            self.assertFalse(checks.is_request(key), key)
+        # A diet key other than the allergy is matched word for word: '乳糜泻' is a condition.
+        coeliac = TurnState(traveler=TravelerFile((FileEntry('diet.gluten_free', '乳糜泻', safety=True),)))
+        self.assertEqual(self.codes(checks.share_safe, '', state=coeliac, show=[card('staff', request_zh='我有乳糜泻，不要放面粉')]),
+                         ['share_leak:reason'])
+        # Full-width letters and invisible characters do not hide a category word.
+        for written in ('I AM ＡＬＬＥＲＧＩＣ', '过\u200b敏，请不要放花生', '过\u00ad敏'):
+            self.assertEqual(self.codes(checks.share_safe, '', state=allergic, show=[card('staff', request_zh=written)]),
+                             ['share_leak:reason'], written)
+        # A category word counts only for a safety entry of that category; a plain entry is matched word for word.
+        plain = TurnState(traveler=TravelerFile((FileEntry('health.condition', '一型糖尿病'),)))
+        self.assertEqual(self.codes(checks.share_safe, '', state=plain, show=[card('driver', destination_zh='前门',
+                                                                                 pickup_note='我有糖尿病')]), [])
+        self.assertEqual(self.codes(checks.share_safe, '', state=plain, show=[card('driver', destination_zh='前门',
+                                                                                 pickup_note='我一型糖尿病')]),
+                         ['share_leak'])
+        # One problem per card: a card with both private details and a reason is share_leak, naming the reason too.
+        both = self.run_check(checks.share_safe, '', state=TurnState(
+            traveler=TravelerFile((FileEntry('diet.allergy', '花生过敏', safety=True), FileEntry('hotel', '和平饭店')))),
+            show=[card('staff', request_zh='我花生过敏，送到和平饭店')])
+        self.assertEqual([(p.code, p.severity) for p in both], [('share_leak', 'block')])
+        self.assertIn('diet.allergy', both[0].message)
+        # The ask card's Chinese is fixed by code: it never says why, so the ask_card tier is still offered.
+        every = TurnState(traveler=TravelerFile(tuple(FileEntry(key, '某某', safety=True) for key in (
+            'diet.allergy', 'allergy:peanut', 'health.condition', 'pregnant', 'medication'))))
+        for intent in failure.CARD_ZH:
+            for locale in ('zh', 'en'):
+                shown = failure.ask_card(ask('我对花生过敏，附近有什么能吃的？', locale=locale), Route(intents.BY_KEY[intent]))
+                self.assertEqual(checks.share_leaks(shown, ask('q'), every), [], (intent, locale))
+        # The traveler's own words stay theirs to show.
+        mine = ShowCard('ask', failure.CARD_ZH['food'], failure.CARD_GLOSS['en'], 'I am allergic to peanuts, I go into shock')
+        self.assertEqual(checks.share_leaks(mine, ask('q'), allergic), [])
+
     def test_contract(self):
         from cj_api.lio_harness import checks
         from cj_api.lio_harness.data import FactCard

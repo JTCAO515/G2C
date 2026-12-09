@@ -25,6 +25,7 @@ class TurnOutcome:
     cost_cny: Decimal = Decimal('0')
     error: str = ''
     evidence: dict = field(default_factory=dict)       # 本轮模型手里的资料（evidence.extract），给评委看
+    audit: list = field(default_factory=list)          # 本轮产品审计日志（告警，以及规划 / intake 去向），见 local_chain
 
 
 class Chain:
@@ -127,7 +128,8 @@ def judge_turn(judge, turn, answer, history, state, ops, cards, evidence):
     judge_results = [{'id': q['id'], 'category': q['category'], 'trigger': q.get('trigger'), **judge_answers[q['id']]}
                      for q in questions]
     return dict(code=code_results, judge=judge_results, judge_cost_cny=str(judge_cost), judge_tokens=judge_tokens,
-                judge_error=judge_error, judge_calls=judge_calls, verdict=_turn_verdict(code_results, judge_results))
+                judge_error=judge_error, judge_calls=judge_calls, verdict=_turn_verdict(code_results, judge_results),
+                judge_same_vendor=bool(getattr(judge, 'same_vendor', False)))
 
 
 def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
@@ -171,7 +173,7 @@ def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
                        'answer': outcome.answer, 'status': outcome.status, 'error': outcome.error,
                        'cards': outcome.cards, 'ops': ops, 'state': state, 'elapsed_s': outcome.elapsed_s,
                        'answer_cost_cny': str(outcome.cost_cny), 'model_inputs': outcome.model_inputs,
-                       'evidence': outcome.evidence,
+                       'evidence': outcome.evidence, 'audit': outcome.audit,
                        'triggers': turn['triggers'], 'judged': turn.get('judged', True), 'degraded': degraded}
                 if turn.get('judged', True):
                     row.update(judge_turn(judge, turn, outcome.answer, history, state, ops, outcome.cards,
@@ -306,6 +308,9 @@ def summarize(rows, *, reps):
         # 受链路做不了的操作影响的判次单列；clean 是去掉它们之后的通过率
         'degraded': rate([r for r in runs if r.get('degraded')]),
         'clean': rate([r for r in runs if not r.get('degraded')]),
+        # 评委和作答模型同厂商的判次（#2648：通义作答、只有千问评委），仅供参考，单独统计
+        'same_vendor': rate([r for r in runs if r.get('judge_same_vendor')]),
+        'independent': rate([r for r in runs if not r.get('judge_same_vendor')]),
         'cost_cny': {'answer': str(sum(Decimal(r.get('answer_cost_cny', '0')) for r in rows)),
                      'judge': str(sum(Decimal(r.get('judge_cost_cny', '0')) for r in rows))},
     }
