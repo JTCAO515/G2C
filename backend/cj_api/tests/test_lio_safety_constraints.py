@@ -264,3 +264,24 @@ class ItemCheckReview(unittest.TestCase):
         self.assertTrue(C.food_conflicts('roast geese', ('vegetarian',)))
         self.assertTrue(C.activity_conflicts('we climbed the peak', ('no_stairs',)))
         self.assertEqual(C.activity_conflicts("for safety's sake, prices climb in summer", ('no_stairs',)), ())
+
+    def test_review_of_2900(self):
+        # Beef, lamb, chicken and fish balls, slices and mince stay theirs: no pork word starts inside 牛肉 or 羊肉.
+        for text in ('牛肉丸', '鸡肉丸', '鱼肉丸', '羊肉丸子', '牛肉丝', '鸡肉丝', '牛肉片', '羊肉片', '羊肉馅', '牛肉馅', '牛肉末',
+                     '鸡肉末', '牛肉丝炒面', '鸡肉丝炒面', '牛肉末茄子', '素肉丝', '鸡胸肉', '牛腩肉', '肉眼牛排', '肉眼可见'):
+            self.assertEqual(self.pork(text), set(), text)
+        # A fish that smells good is still a fish; much meat is still meat.
+        for text in ('清蒸鱼香气扑鼻', '红烧鱼香辣入味', '鲈鱼香煎'):
+            self.assertTrue(C.food_conflicts(text, ('allergy:fish',)), text)
+        for text in ('很多肉', '汁多肉嫩', '更多肉类'):
+            self.assertTrue(self.pork(text), text)
+        self.assertTrue(C.activity_conflicts('you cannot avoid stairs here', ('wheelchair',)))
+        # A shop named after a place is not the activity; a restaurant at the top of a ropeway still is.
+        for text in ('楼梯口小面', '阶梯茶室', 'The Climbing Vine', '摩天轮下的烧烤', '索道站餐厅'):
+            self.assertEqual(C.activity_conflicts(text, ('wheelchair', 'no_heights', 'no_stairs')), (), text)
+        self.assertTrue(C.activity_conflicts('山顶索道餐厅', ('no_heights',)))
+
+
+
+if __name__ == '__main__':
+    unittest.main()
