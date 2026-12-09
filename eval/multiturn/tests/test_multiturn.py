@@ -4,6 +4,7 @@ import json
 import re
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from eval.multiturn import cases as case_lib
@@ -455,6 +456,20 @@ class ProfileTest(unittest.TestCase):
         self.assertEqual(load_profile('main-default')['env'], {'CJ_MODEL_PROVIDER': 'deepseek'})
         with self.assertRaises(ValueError):  # #2687 合并前拒跑
             load_profile('new-chain')
+
+    def test_the_live_amap_key_needs_its_own_approval(self):
+        # reminders 560: the local g2c-amap-web-key is the Hong Kong worker's key; without an approval the run stops.
+        from eval.multiturn import keychain
+        from eval.multiturn.local_chain import check_amap_key
+        live, other = 'synthetic-live-amap-key', 'synthetic-eval-amap-key'
+        with patch.object(keychain, 'LIVE_AMAP_FINGERPRINTS', frozenset({keychain.fingerprint(live)})):
+            for approval in (None, ''):
+                with self.assertRaises(SystemExit) as stop:
+                    check_amap_key(live, approval)
+                self.assertNotIn(live, str(stop.exception))
+            self.assertEqual(check_amap_key(live, 'reminders 999'), live)
+            self.assertEqual(check_amap_key(other, None), other)
+        self.assertEqual(keychain.LIVE_AMAP_FINGERPRINTS, {'5086f9598d68'})
 
     def test_live_mode_needs_an_approval_record(self):
         from eval.multiturn.local_chain import LocalChain

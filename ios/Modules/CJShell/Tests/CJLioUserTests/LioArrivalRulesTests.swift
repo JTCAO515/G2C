@@ -185,7 +185,9 @@ struct LioArrivalRulesTests {
     @Test func overdueRulesAreNotShownAsAnswers() throws {
         let rules = try LioArrivalRules.bundled()
         #expect(rules.reviewDue == Self.day("2027-01-08"))
-        #expect(!rules.isOverdue(today: Self.day("2027-01-08")))
+        // The review day itself counts as overdue (stop 6 approved, reminders 539).
+        #expect(!rules.isOverdue(today: Self.day("2027-01-07")))
+        #expect(rules.isOverdue(today: Self.day("2027-01-08")))
         let late = Self.day("2027-01-09")
         #expect(rules.isOverdue(today: late))
         #expect(rules.evaluate(trip("DE"), today: late).outcome == .checkOfficial(.overdueForReview))

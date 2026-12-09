@@ -247,11 +247,12 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 | `not_empty` | 空回答、截断、步数用尽 | enforce |
 | `write_claims` | 说了“已保存、记下了、删掉了、改好了”，而状态行里没有对应种类的 `done` | enforce |
 | `no_internal_ids` | UUID、长十六进制串、工具名、卡片和来源键、`run_id` 等原值、`snake_case` 内部词；链接里的不算 | enforce |
-| `share_safe` | 给第三方看的卡里有旅客档案条目、之前的话、账号或编号（旅客这句话原文除外）；`severity='block'` | enforce |
+| `share_safe` | 给第三方看的卡里有旅客档案条目、之前的话、账号或编号（旅客这句话原文除外），报 `share_leak`；卡上说“要做什么”的字段（`zh`、`request_zh`、`landmark`、`pickup_note`）写了安全条目的原话或它所属类别的词（`contracts.CATEGORY_WORDS`，如“过敏、休克、糖尿病、怀孕”），报 `share_leak:reason`；名称、地址字段不查；`severity='block'` | enforce |
 | `sourced` | 营业时间、票价、百分比、提前预约天数，在本轮查询、事实卡和旅客说过的话里找不到 | observe |
 | `no_absolutes` | “随时、全天、24 小时、保证、不用预约 / any time, always, guaranteed”等，证据里没有同样说法 | observe |
 | `invented_party` | 回答里有人数，而旅客没说过 | observe |
-| `contract` | 见上 | observe |
+| `contract` | 二维契约表（`contracts.py`，#2837）里旅客那一格的 `source:` 要素：回答要说出事实卡的官方渠道（名称、机构或网站）、链接、核对日期（`2026-12-01`、`2026年12月1日`、`Dec 1, 2026` 等写法都算）；这一格要求有来源而本轮没有事实卡时不查 | observe |
+| `contract_labels` | 同一格的 `text_label` 要素：结论、条件、步骤、付款、备选、先打 110/120/119 的标签词；只查完整的回答，截断、被拦、步数用尽的归 `not_empty` | observe |
 
 旧链路的六层事后改写，在新链路里都不搬：开场白过滤、事实卡链接校正、过敏句删除、内部词过滤、自我介绍覆盖改成检查后重写；安全行追加改成护栏的固定通道加 S 线的检查。
 
