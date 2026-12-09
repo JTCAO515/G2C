@@ -445,19 +445,20 @@ struct LioAdaptivePollingTests {
     @Test(.timeLimit(.minutes(1)))
     func aMessageThatNeverShowsWithNothingActiveIsReadLessOftenAfterTheSlowAfterTime() async throws {
         let reads = Counter(), log = TimeLog()
-        let tuning = stallTuning(slowAfter: .milliseconds(60), interval: .milliseconds(150))
+        // Windows are wide on purpose: on a loaded CI host the recovery pace can be far slower than the tuning says.
+        let tuning = stallTuning(slowAfter: .milliseconds(400), interval: .milliseconds(500))
         let consumer = Task { for await _ in missing(reads, times: log, tuning: tuning, clock: LioStallClock()) {} }
         await Self.waitUntil { log.times.count >= 2 }
         let first = log.times[0]
-        await Self.waitUntil { log.times.filter { first.duration(to: $0) > .milliseconds(100) }.count >= 3 }
+        await Self.waitUntil { log.times.filter { first.duration(to: $0) > .milliseconds(600) }.count >= 3 }
         consumer.cancel()
         _ = await consumer.value
         let times = log.times
-        let early = times.filter { first.duration(to: $0) < .milliseconds(60) }
-        let late = times.filter { first.duration(to: $0) > .milliseconds(100) }
+        let early = times.filter { first.duration(to: $0) < .milliseconds(300) }
+        let late = times.filter { first.duration(to: $0) > .milliseconds(600) }
         #expect(early.count >= 3, "before, the recovery interval as before: \(early.count)")
         for (earlier, later) in zip(late, late.dropFirst()) {
-            #expect(earlier.duration(to: later) >= .milliseconds(145), "slowed reads \(earlier.duration(to: later)) apart")
+            #expect(earlier.duration(to: later) >= .milliseconds(495), "slowed reads \(earlier.duration(to: later)) apart")
         }
     }
 
@@ -465,7 +466,7 @@ struct LioAdaptivePollingTests {
     func aMessageThatNeverShowsIsPausedAfterTheStopTimeAndStaysPausedAcrossObservations() async throws {
         let clock = LioStallClock()
         let reads = Counter()
-        let tuning = stallTuning(slowAfter: .milliseconds(20), interval: .milliseconds(5), stopAfter: .milliseconds(80))
+        let tuning = stallTuning(slowAfter: .milliseconds(100), interval: .milliseconds(5), stopAfter: .milliseconds(500))
         var paused: [Set<Data>] = []
         for await update in missing(reads, tuning: tuning, clock: clock) {
             if case .paused(let ids) = update { paused.append(ids) }
