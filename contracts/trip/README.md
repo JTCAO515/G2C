@@ -36,8 +36,10 @@ App write route may use it. `journey-adopt.1` is a byte-identical copy of the sa
 scope's current non-withdrawn Trip version, checked inside the transaction.
 `journey-undo.1` is a byte-identical copy of the same journey Trip's previous version,
 authorized by the authenticated App undo request and checked inside the transaction.
-For a proposal that commits no Trip version (wishes or NEEDS only) every `jc1.` check
-runs in the action's transaction before any write; on Trip commits `confirm` repeats it.
+Every `jc1.` check runs in the accepting action's transaction, after the NEEDS writer fence
+(when the operations touch NEEDS) and the scope lock are taken and before any write, whether
+or not the action commits a Trip version; on a Trip commit `confirm` accepts only the exact
+candidate bytes and basis registered by that check in the same transaction.
 
 `Repository` is internal and scope-bound, never exposed as caller-selected storage.
 `Boundary` consumes existing AUTH AdmissionChecker ALLOWED/TrustedPrincipal and a
