@@ -48,11 +48,19 @@ public enum DevelopmentAccountState: Equatable, Sendable {
     /// A foreground check is still the same sign-in, not a new login attempt.
     public var isResuming: Bool { state == .paused || resuming?.generation == shell.generation }
 
-    /// #2854: the saved sign-in that could not be checked because the server could not be reached. Nil after the server
-    /// refused it, after it expired, or after sign-out: only "could not connect" opens the offline view. Never activates.
-    public var unreachableSignIn: SessionMaterial? {
-        guard state == .networkUnknown, let resuming, resuming.generation == shell.generation else { return nil }
-        return resuming.material
+    /// #2854: the saved sign-in whose last check could not reach the server. Kept while the same sign-in is checked
+    /// again on returning to the App (a phone call, the dial prompt); cleared by any answer from the server, a new
+    /// sign-in, sign-out or cleanup.
+    private var unreachable: SessionMaterial?
+
+    /// #2854: reads the saved sign-in that could not be checked because the server could not be reached, for the
+    /// offline view only. Nil after the server refused it, after it expired, after sign-out, or once the server
+    /// answered: only "could not connect" opens the offline view. Never activates; the credential is lent to `read`
+    /// and never handed out.
+    public func unreachableSignIn<Value>(_ read: (SessionMaterial) throws -> Value?) -> Value? {
+        guard let unreachable, [.networkUnknown, .checking, .paused].contains(state),
+              let resuming, resuming.generation == shell.generation else { return nil }
+        return try? read(unreachable)
     }
 
     public init(shell: ShellState, choices: [DevelopmentAccountChoice], persistence: any SessionPersistence, demoMode: Bool = false,
@@ -75,10 +83,11 @@ public enum DevelopmentAccountState: Equatable, Sendable {
     func belongs(to shell: ShellState) -> Bool { self.shell === shell }
 
     /// Fence every private projection synchronously, before a callback or an await.
-    private func begin(cancelTask: Bool = true, cleanup: Bool = false) -> (UUID, ShellGeneration)? {
+    private func begin(cancelTask: Bool = true, cleanup: Bool = false, keepUnreachable: Bool = false) -> (UUID, ShellGeneration)? {
         let id = UUID(); request = id
         active = nil
         resuming = nil
+        if !keepUnreachable { unreachable = nil }
         let old = task; task = nil; if cancelTask { old?.cancel() }
         guard request == id else { return nil }
         let generation = cleanup ? shell.retireBusinessForCleanup() : shell.invalidateIdentity()
@@ -300,11 +309,11 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         let previous = active.map { ($0.0, $0.1, false) } ?? resuming.flatMap { candidate in
             candidate.generation == shell.generation ? (candidate.material, candidate.operation, candidate.save) : nil
         }
-        guard begin() != nil else { return }
+        guard begin(keepUnreachable: true) != nil else { return }
         if let previous, session.isCurrent(previous.1) {
             resuming = (previous.0, previous.1, shell.generation, previous.2)
             state = .paused
-        } else { state = .signedOut }
+        } else { unreachable = nil; state = .signedOut }
     }
 
     /// Revalidate only the already-active in-memory session, never load Keychain automatically.
@@ -312,7 +321,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         guard state == .paused || (state == .networkUnknown && isResuming) else { return }
         let enteringForeground = state == .paused
         let previous = active.map { ($0.0, $0.1, false) } ?? resuming.map { ($0.material, $0.operation, $0.save) }
-        guard let previous, session.isCurrent(previous.1), let (id, generation) = begin() else { return }
+        guard let previous, session.isCurrent(previous.1), let (id, generation) = begin(keepUnreachable: true) else { return }
         resuming = (previous.0, previous.1, generation, previous.2)
         guard demoMode, enteringForeground, !previous.2, let refresh else {
             start(previous.0, operation: previous.1, id: id, generation: generation, save: previous.2)
@@ -396,8 +405,11 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         case .expired: state = .expired
         case .networkUnknown:
             session.noteNetworkUnknown()
+            // Only a saved sign-in being resumed has something on this phone to show.
+            unreachable = resuming != nil ? candidate : nil
             state = .networkUnknown
         }
+        if result != .networkUnknown { unreachable = nil }
         if request == id {
             task = nil
             let localActivationFailed: Bool
