@@ -47,7 +47,7 @@ struct LioVisaStayVectorTests {
     @Test func theVectorRulesAreAValidRulesFile() throws {
         let rules = try LioArrivalRules.decode(Self.canonical(try #require(Self.vectors()["rules"])))
         #expect(rules.reviewDue.description == "2027-03-08")
-        #expect(rules.policies.count == 3 && rules.countries.count == 4)
+        #expect(rules.policies.count == 4 && rules.countries.count == 5)
     }
 
     @Test func everySharedCaseGivesTheExpectedOutcomeAndRecords() throws {
@@ -76,6 +76,37 @@ struct LioVisaStayVectorTests {
             let expected = try #require(expect["triggers"] as? [Any], "\(name)")
             #expect(try Self.canonical(records) == Self.canonical(expected), "\(name)")
         }
+    }
+
+    /// The notifications the phone really schedules (`stay` then `stayRequests`) fire exactly at the records'
+    /// `fire_at`, case by case: the shared vectors pin the production path too, not only `stayTriggers` (review P2).
+    @Test func theScheduledNotificationsFireAtTheRecordsFireAt() throws {
+        let vectors = try Self.vectors()
+        let rules = try LioArrivalRules.decode(Self.canonical(try #require(vectors["rules"])))
+        let scope = LioAttractionReminderScope(account: "6F1B0C52-4F2E-4C58-9E57-0C1B8E6A7D01")
+        var scheduled = 0
+        for item in try #require(vectors["cases"] as? [[String: Any]]) {
+            let name = item["name"] as? String ?? "?"
+            let trip = try #require(item["trip"] as? [String: Any], "\(name)")
+            let now = try #require(Self.instant(item["now"] as? String ?? ""), "\(name)")
+            let arrival = try #require(LioArrivalDay(trip["arrival"] as? String ?? ""), "\(name)")
+            let stayDays = trip["stay_days"] as? Int ?? -1
+            let onward = trip["onward"] as? Bool ?? false
+            var profile = LioTravelProfile()
+            profile.nationality = trip["country"] as? String
+            profile.arrival = LioTripDay(arrival.description)
+            profile.stayDays = stayDays
+            profile.onwardToThirdCountry = onward
+            let fired = LioReminderPlanner.stay(profile: profile, rules: rules, today: LioArrivalDay(date: now))
+                .map { LioReminderPlanner.stayRequests($0, now: now, language: .english, scope: scope).map(\.fire) } ?? []
+            let travel = LioArrivalTrip(countryCode: trip["country"] as? String ?? "", arrival: arrival,
+                                        stayDays: stayDays, onwardToThirdCountry: onward)
+            let expected = LioReminderPlanner.stayTriggers(trip: travel, tripLastDay: nil, rules: rules, now: now)
+                .compactMap(\.fireAt)
+            #expect(fired == expected, "\(name)")
+            scheduled += fired.count
+        }
+        #expect(scheduled >= 10)
     }
 
     @Test func recordsCarryTheirOwnDedupeKey() throws {

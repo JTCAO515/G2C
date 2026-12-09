@@ -92,6 +92,32 @@
       "published": null
      }
     ]
+   },
+   {
+    "id": "p-free-20-open",
+    "kind": "visa_free",
+    "max_stay_days": 20,
+    "valid_from": null,
+    "valid_until": null,
+    "checked_at": "2026-12-08",
+    "summary": {
+     "zh": "测试用免签政策，未设施行期限，最多 20 天。",
+     "en": "Test visa-free policy with no end date, up to 20 days."
+    },
+    "not_covered": {
+     "zh": "不符合的需办签证。",
+     "en": "Otherwise get a visa."
+    },
+    "sources": [
+     {
+      "url": "https://www.nia.gov.cn/n741440/n741577/c1829939/content.html",
+      "publisher": {
+       "zh": "国家移民管理局：单方面免签政策常见问题解答",
+       "en": "NIA: unilateral visa-free FAQ"
+      },
+      "published": "2026-12-01"
+     }
+    ]
    }
   ],
   "countries": [
@@ -140,6 +166,18 @@
      "p-free-15-later"
     ],
     "otherwise": "check_official",
+    "checked_at": "2026-12-08"
+   },
+   {
+    "code": "EE",
+    "name": {
+     "zh": "戊国",
+     "en": "Country E"
+    },
+    "policies": [
+     "p-free-20-open"
+    ],
+    "otherwise": "visa_required",
     "checked_at": "2026-12-08"
    }
   ],
@@ -1737,6 +1775,127 @@
     "outcome": "visa_free",
     "policy": "p-free-30",
     "triggers": []
+   }
+  },
+  {
+   "name": "arrival on the day a policy starts: counted (valid_from is inclusive)",
+   "trip": {
+    "country": "DD",
+    "arrival": "2027-03-01",
+    "stay_days": 10,
+    "onward": false,
+    "trip_last_day": null
+   },
+   "now": "2027-02-01T09:00:00+08:00",
+   "expect": {
+    "outcome": "visa_free",
+    "policy": "p-free-15-later",
+    "triggers": []
+   }
+  },
+  {
+   "name": "arrival on the last day a policy is valid: counted (valid_until is inclusive)",
+   "trip": {
+    "country": "AA",
+    "arrival": "2028-12-31",
+    "stay_days": 1,
+    "onward": false,
+    "trip_last_day": null
+   },
+   "now": "2026-12-10T08:00:00+08:00",
+   "expect": {
+    "outcome": "visa_free",
+    "policy": "p-free-30",
+    "triggers": []
+   }
+  },
+  {
+   "name": "a visa-free policy with no end date: counted and reminded like any other",
+   "trip": {
+    "country": "EE",
+    "arrival": "2026-12-10",
+    "stay_days": 20,
+    "onward": false,
+    "trip_last_day": null
+   },
+   "now": "2026-12-10T08:00:00+08:00",
+   "expect": {
+    "outcome": "visa_free",
+    "policy": "p-free-20-open",
+    "triggers": [
+     {
+      "version": "REMINDER-TRIGGER.1",
+      "kind": "visa_stay",
+      "subject": {
+       "trip_id": null,
+       "item_id": null,
+       "key": "p-free-20-open"
+      },
+      "day": "2026-12-29",
+      "fire_at": "2026-12-26T09:00:00+08:00",
+      "expires_at": "2026-12-26T23:59:59+08:00",
+      "level": "notify",
+      "facts": {
+       "policy_id": "p-free-20-open",
+       "kind": "visa_free",
+       "max_days": 20,
+       "arrival_day": "2026-12-10",
+       "last_allowed_day": "2026-12-29",
+       "planned_last_day": "2026-12-29",
+       "days_left": 3
+      },
+      "sources": [
+       {
+        "title": "国家移民管理局：单方面免签政策常见问题解答",
+        "url": "https://www.nia.gov.cn/n741440/n741577/c1829939/content.html",
+        "checked_at": "2026-12-08"
+       }
+      ],
+      "dedupe_key": "visa_stay:p-free-20-open:2026-12-29:3",
+      "proposal": [
+       "open_official",
+       "set_reminder",
+       "dismiss",
+       "mute_kind"
+      ]
+     },
+     {
+      "version": "REMINDER-TRIGGER.1",
+      "kind": "visa_stay",
+      "subject": {
+       "trip_id": null,
+       "item_id": null,
+       "key": "p-free-20-open"
+      },
+      "day": "2026-12-29",
+      "fire_at": "2026-12-28T09:00:00+08:00",
+      "expires_at": "2026-12-28T23:59:59+08:00",
+      "level": "notify",
+      "facts": {
+       "policy_id": "p-free-20-open",
+       "kind": "visa_free",
+       "max_days": 20,
+       "arrival_day": "2026-12-10",
+       "last_allowed_day": "2026-12-29",
+       "planned_last_day": "2026-12-29",
+       "days_left": 1
+      },
+      "sources": [
+       {
+        "title": "国家移民管理局：单方面免签政策常见问题解答",
+        "url": "https://www.nia.gov.cn/n741440/n741577/c1829939/content.html",
+        "checked_at": "2026-12-08"
+       }
+      ],
+      "dedupe_key": "visa_stay:p-free-20-open:2026-12-29:1",
+      "proposal": [
+       "open_official",
+       "set_reminder",
+       "dismiss",
+       "mute_kind"
+      ]
+     }
+    ]
    }
   }
  ]
