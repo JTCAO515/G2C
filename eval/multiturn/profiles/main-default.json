@@ -1,0 +1,6 @@
+{
+ "id": "main-default",
+ "description": "main 的默认开关：代码里的默认值，CJ_LIO_* 全部不设（一般为关）。模型供应商按香港用 DeepSeek 作答，否则比的是另一个模型。",
+ "env": {"CJ_MODEL_PROVIDER": "deepseek"},
+ "subject_lists": {}
+}

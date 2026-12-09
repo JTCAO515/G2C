@@ -53,8 +53,11 @@ struct LioShowCardBrightFace: View {
 
     private func face(compact: Bool, height: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
-            Text(content.presentation.greeting)
-                .lioTypeface(.showCardPolite)
+            // The sentence sits near the middle of the screen, where the person shown looks first (#2676).
+            Spacer(minLength: 0)
+            if let greeting = content.brightFace.greeting {
+                Text(greeting).lioTypeface(.showCardPolite)
+            }
             if let lead = content.leadZH {
                 Text(lead).lioTypeface(.showCardPolite)
             }
@@ -90,22 +93,12 @@ struct LioShowCardBrightFace: View {
         .onTapGesture(perform: flipBack)
     }
 
-    private var mainSentence: String {
-        let repeatedGreeting = "您好，"
-        guard content.presentation == .general,
-              content.mainZH.hasPrefix(repeatedGreeting),
-              content.mainZH.count > repeatedGreeting.count else {
-            return content.mainZH
-        }
-        return String(content.mainZH.dropFirst(repeatedGreeting.count))
-    }
-
     @ViewBuilder private func mainText(compact: Bool) -> some View {
         if compact {
-            Text(mainSentence).font(LioTheme.ShowCard.compactMain)
+            Text(content.brightFace.main).font(LioTheme.ShowCard.compactMain)
                 .lineSpacing(LioTheme.ShowCard.compactLineSpacing)
         } else {
-            Text(mainSentence).lioTypeface(.showCardZH)
+            Text(content.brightFace.main).lioTypeface(.showCardZH)
         }
     }
 }

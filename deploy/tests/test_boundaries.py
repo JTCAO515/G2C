@@ -131,7 +131,9 @@ def test_build_context_uses_committed_allowed_blobs_only(tmp_path):
                  'eval/lio_simulated_user/tests/test_core.py',
                  'eval/lio_simulated_user/private-profile-notes.json',
                  'eval/lio_simulated_user/profiles.backup.json',
-                 'deploy/release-tools/hk-operator.py','deploy/release-tools/README.md'):
+                 'deploy/release-tools/hk-operator.py','deploy/release-tools/README.md',
+                 'backend/auth/cj_auth/common_passwords.txt','backend/auth/cj_auth/other-list.txt',
+                 'backend/auth/tests/common_passwords.txt'):
         path=repo/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(name)
     subprocess.run(['git','add','.'],cwd=repo,check=True)
     subprocess.run(['git','-c','user.name=Synthetic','-c','user.email=synthetic@example.invalid','commit','-qm','fixture'],cwd=repo,check=True)
@@ -152,8 +154,35 @@ def test_build_context_uses_committed_allowed_blobs_only(tmp_path):
     assert (destination/'scripts/module.py').read_text()=='COMMITTED=True\n'
     assert sorted(p.name for p in (destination/'scripts').iterdir())==['module.py']
     assert sorted(str(path.relative_to(destination)) for path in destination.rglob('*') if path.is_file())==[
+        'backend/auth/cj_auth/common_passwords.txt',
         'eval/lio_simulated_user/__init__.py','eval/lio_simulated_user/core.py',
         'eval/lio_simulated_user/profiles.v1.json','eval/lio_simulated_user/runner.py',
         'eval/optimization/cases.v2.json','eval/optimization/score_v2.py',
         'scripts/module.py','tooling/optimization/uv.lock']
     assert (destination/'eval/lio_simulated_user/core.py').read_text()=='eval/lio_simulated_user/core.py'
+    assert (destination/'backend/auth/cj_auth/common_passwords.txt').read_text()=='backend/auth/cj_auth/common_passwords.txt'
+
+
+def test_every_committed_backend_runtime_file_reaches_the_build_context():
+    """#2632 follow-up: a runtime data file with a new suffix must be added to RUNTIME_DATA, not silently dropped."""
+    import subprocess
+    from deploy.build import ROOT, RUNTIME_DATA, exported
+    names=subprocess.check_output(['git','ls-tree','-r','--name-only','HEAD','--','backend'],cwd=ROOT,text=True).split()
+    dropped=[name for name in names if not exported(name)
+             and not any(part.startswith('.') or part in ('tests','evidence','private-pg') for part in name.split('/'))]
+    assert dropped==[]
+    assert all(exported(name) and name in names for name in RUNTIME_DATA)
+
+
+def test_build_context_carries_the_reviewed_common_password_list(tmp_path):
+    """The real list, byte for byte from the commit, with the SecLists source line formal_signin checks on HK."""
+    import subprocess
+    from deploy.build import ROOT, source_context
+    destination=tmp_path/'context';destination.mkdir()
+    source_context(ROOT,destination)
+    name='backend/auth/cj_auth/common_passwords.txt'
+    raw=(destination/name).read_bytes()
+    assert raw==subprocess.check_output(['git','show','HEAD:'+name],cwd=ROOT)
+    from cj_auth import formal_signin
+    source,entries=formal_signin.common_passwords(destination/name)
+    assert source.startswith('https://github.com/danielmiessler/SecLists/') and len(entries)>=1000
