@@ -295,6 +295,8 @@ LioGlyphBadge(_ glyph: Character, size: .compact(20) | .regular(24) | .header(32
 
 冷启动时，若当前旅行阶段是「今天到达」「在华第 N 天」「最后一天」「旅行已结束」，默认选中行程 Tab；其余情况保持聊天。只影响冷启动的初始选中；从后台回来保持离开时的 Tab。
 
+`RDLandingTrip`（#2711，构建 100）开着时改为：本机有行程（出发前也算）就选中行程 Tab，没有行程才落聊天。依据 JT 12-09「首页以今天、行程、地图为主」。
+
 ## 8. 新增文案
 
 所有新增用户文案都要中英成对，并通过静态文案扫描。集中放在各功能自己的 `*Copy.swift`，本文各节里已经给出的文案为准。
@@ -335,3 +337,4 @@ LioGlyphBadge(_ glyph: Character, size: .compact(20) | .regular(24) | .header(32
 | RDNaming | `G2C_RD_NAMING_ENABLED` | `G2CRDNamingEnabled` | 名词收敛 |
 | RDLionStates | `G2C_RD_LION_STATES_ENABLED` | `G2CRDLionStatesEnabled` | 工具页空状态、出错、离线用醒狮贴纸（#2330，61） |
 | RDShareLion | `G2C_RD_SHARE_LION_ENABLED` | `G2CRDShareLionEnabled` | 分享物用全身醒狮：到访盖章卡、回顾末页欢呼（#2339），Lio 说卡片（#2340），海报签名（#2341）（61） |
+| RDLandingTrip | `G2C_RD_LANDING_TRIP_ENABLED` | `G2CRDLandingTripEnabled` | 有行程（含出发前）冷启动落行程页（#2711，100） |

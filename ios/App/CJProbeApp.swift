@@ -359,6 +359,8 @@ extension ShellLanguage {
 
 struct LioLanguagePicker: View {
     let shell: ShellState
+    /// The Me icon well; off on the invitation and sign-in pages, whose design is settled (#2683).
+    var showsIcon = false
 
     var body: some View {
         Menu {
@@ -368,12 +370,16 @@ struct LioLanguagePicker: View {
                 Text("简体中文").tag(ShellLanguage.chinese)
             }
         } label: {
-            HStack {
+            HStack(spacing: showsIcon ? 12 : nil) { // default spacing where the picker has no icon (invite and sign-in pages)
+                if showsIcon { LioMeRowIcon("globe") } // #2683: the same icon well as the other Me rows.
                 RunReadableText(text: shell.language.text("Language", "语言"), color: LioTheme.ink)
                 Spacer(minLength: 8)
                 RunReadableText(text: shell.language.text("English", "简体中文"), color: LioTheme.inkSecondary)
                     .fixedSize(horizontal: true, vertical: true)
-                Image(systemName: "chevron.up.chevron.down").font(.caption).accessibilityHidden(true)
+                Image(systemName: "chevron.up.chevron.down").font(.caption)
+                    // On Me the chevron matches Appearance's; the invitation and sign-in pages keep theirs.
+                    .foregroundStyle(showsIcon ? AnyShapeStyle(LioTheme.inkSecondary) : AnyShapeStyle(.tint))
+                    .accessibilityHidden(true)
             }
             .frame(minHeight: 44)
             .contentShape(Rectangle())
@@ -389,14 +395,31 @@ struct LioMenuSettings: View {
     @Environment(LioInformationPresentation.self) private var information
 
     var body: some View {
-        LioLanguagePicker(shell: shell)
+        LioLanguagePicker(shell: shell, showsIcon: true)
         LioAppearancePicker(language: shell.language.lio)
-        Button(shell.language.text("Internal demo information", "内部演示说明")) { information.isPresented = true }
-            .frame(minHeight: 44, alignment: .leading)
-            .accessibilityIdentifier("lio.information")
+        // #2683: an ink row with the Me icon well, not a vermilion text button (§2).
+        Button { information.isPresented = true } label: {
+            HStack(spacing: 12) {
+                LioMeRowIcon("info.circle")
+                Text(shell.language.text("Internal demo information", "内部演示说明")).foregroundStyle(LioTheme.ink)
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.forward").font(.footnote.weight(.semibold))
+                    .foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .frame(minHeight: 44, alignment: .leading)
+        .accessibilityLabel(shell.language.text("Internal demo information", "内部演示说明"))
+        .accessibilityIdentifier("lio.information")
         // #1880: the privacy summary (policy 1.0), reachable from Me in every Lio build.
-        NavigationLink(PrivacySummary.title(shell.language)) {
+        NavigationLink {
             PrivacyNoticeView(language: shell.language, showsSupportLink: false)
+        } label: {
+            HStack(spacing: 12) {
+                LioMeRowIcon("hand.raised")
+                Text(PrivacySummary.title(shell.language))
+            }
         }
         .frame(minHeight: 44, alignment: .leading)
         .accessibilityIdentifier("lio.privacy-summary")
