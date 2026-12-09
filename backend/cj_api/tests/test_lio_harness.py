@@ -447,9 +447,11 @@ class Turn(unittest.TestCase):
                 reply = result.reply.text
                 report, embassy = (line[locale] for _, line in lost.essentials)
                 # Both reviewed lines of a lost passport are in the answer once, and the corrected emergency line is not.
+                # Where the report line stands is not pinned: the lead leaves it out today and it comes after the
+                # model's words; once the lead has it (#2834) nothing is appended.
                 self.assertEqual((reply.count(report), reply.count(embassy)), (1, 1))
                 self.assertTrue(reply.startswith(fixed_lines(request, safety_gate(request, TurnState()))))
-                self.assertTrue(reply.endswith('MODEL\n\n' + report))
+                self.assertIn('MODEL', reply)
                 emergency = supplement(text, '', locale).strip().split('\n')[0]
                 self.assertNotIn(emergency, (report, embassy))
                 self.assertNotIn(emergency, reply)
