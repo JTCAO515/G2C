@@ -142,6 +142,27 @@ struct LioProbeScheduleTests {
         #expect(probe.next(at: at(60)) == .finished, "nothing more is asked")
     }
 
+    /// #2635: a row the server never moves (`sending`, or `answering` without text) is probed for 60 s at most.
+    @Test func aRowTheServerNeverMovesIsProbedForAtMostSixtySeconds() {
+        #expect(LioPollSchedule.Tuning.standard.probeLimit == .seconds(60))
+        var run = Run(schedule())
+        run.play(until: 300) { _ in reading(0) }
+        #expect(run.time < 60.5, "probing ended at the limit, not at the end of the run: \(run.time)")
+        #expect(run.probes.count > 100, "the probe ran at its own pace until then: \(run.probes.count)")
+        #expect(run.probes.allSatisfy { $0 < 60 } && run.reads.allSatisfy { $0.start < 60 })
+        #expect(run.probes.last.map { $0 > 59 } == true, "and right up to it")
+        // The safety net (2 s after the end of the last read) went on meanwhile.
+        #expect(zip(run.reads, run.reads.dropFirst()).allSatisfy { $1.start - $0.end < 2.5 } && run.reads.count > 20,
+                "reads: \(run.reads.map(\.start))")
+        #expect(run.schedule.next(at: at(60)) == .finished)
+        #expect(run.schedule.next(at: at(600)) == .finished)
+        // A wait never runs past the limit.
+        var quiet = schedule()
+        quiet.probed(reading(0), at: at(59.7))
+        quiet.fullReadDone(at: at(59.8))
+        #expect(quiet.next(at: at(59.8)) == .wait(.milliseconds(200)))
+    }
+
     @Test func theFirstReadThatShowsTheAnswerStreamingEndsProbingForGood() {
         var probe = schedule()
         probe.probed(reading(0), at: at(0.1))

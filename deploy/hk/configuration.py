@@ -101,6 +101,10 @@ LIO_SWITCHES=frozenset({
     # #1731 / P0-3: visa and arrival-card questions answered from the arrival rules table (worker; only '0' or '1',
     # anything else fails the answer). Registered only: absent stays off.
     'CJ_LIO_ENTRY_RULES',
+    # #2626: one way of saying what is saved (lio_plan_memory; only 'off' or 'on', anything else fails). The worker
+    # adds the memory status to the answer prompt; the API, which shows answers, replaces "just saved" sentences, so
+    # write it to both. Registered only: absent stays off.
+    'CJ_LIO_MEMORY_STATUS',
     # #2633: a factual question inside an ongoing plan goes to the answer path (lio_planning_consult; worker only; only
     # '0' or '1', anything else fails the turn). Registered only: absent stays off.
     'CJ_LIO_PLANNING_CONSULT_ANSWER'})
