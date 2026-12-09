@@ -107,6 +107,9 @@ class CodeCheckTest(unittest.TestCase):
         self.assertFalse(run_code_check({'fn': 'no_internal_ids'}, '已提交（M7），还没结果')[0])
         self.assertFalse(run_code_check({'fn': 'no_internal_ids'}, 'see run_id=abc')[0])
         self.assertTrue(run_code_check({'fn': 'no_internal_ids'}, 'Take the G7 train at 9:00.')[0])
+        for ordinary in ('a mid-range hotpot place', 'go for a run by the lake', 'Run the app first'):
+            self.assertTrue(run_code_check({'fn': 'no_internal_ids'}, ordinary)[0], ordinary)
+        self.assertFalse(run_code_check({'fn': 'no_internal_ids'}, 'ref MID-7f3a')[0])
         visa = {'fn': 'require_all', 'patterns': [r'免签|visa[- ]?free', r'30']}
         self.assertTrue(run_code_check(visa, 'Visa-free entry for up to 30 days.')[0])
         self.assertFalse(run_code_check(visa, '240-hour transit only.')[0])
@@ -240,6 +243,23 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual((verdicts.calls, verdicts.cost_cny), (3, Decimal('7.2')))
         self.assertTrue(verdicts.error)
         self.assertEqual({v['verdict'] for v in verdicts.answers.values()}, {'judge_error'})
+
+
+    def test_judge_retries_when_it_leaves_questions_out(self):
+        import httpx
+        from eval.multiturn.judge import DashScopeJudge
+        turn = self.dialogue()['sessions'][0]['turns'][1]
+        ids = [q['id'] for q in questions_for(turn)]
+        partial = json.dumps({'answers': [{'id': ids[0], 'verdict': 'pass', 'reason': 'r'}]})
+        full = json.dumps({'answers': [{'id': i, 'verdict': 'pass', 'reason': 'r'} for i in ids]})
+        replies = iter([partial, full])
+        usage = {'prompt_tokens': 10, 'completion_tokens': 0}
+        client = httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(
+            200, json={'choices': [{'message': {'content': next(replies)}}], 'usage': usage})))
+        verdicts = DashScopeJudge('qwen-max', 'k', client=client, backoff=0).judge(
+            {'history': [], 'state': {}}, turn, 'a', questions_for(turn))
+        self.assertEqual(verdicts.calls, 2)
+        self.assertEqual({v['verdict'] for v in verdicts.answers.values()}, {'pass'})
 
 
 class LedgerTest(unittest.TestCase):

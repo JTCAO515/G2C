@@ -149,8 +149,17 @@ class LocalChain(Chain):
             m4_key, deepseek_key, amap_key = 'fixture-key-not-live', 'fixture-key-not-live', 'fixture-amap-key-not-live'
         else:
             from eval.multiturn.keychain import keychain
-            real = httpx.HTTPTransport()
-            transport = httpx.MockTransport(lambda request: self._record(request, real.handle_request(request)))
+            chain = self
+
+            class Recording(httpx.HTTPTransport):
+                # provider 走 transport 时用 iter_raw 读原始字节，生产路径自己发 Accept-Encoding: identity；
+                # httpx 默认要 gzip，DeepSeek 就回压缩流，解析失败。这里补上 identity，与生产路径一致。
+                def handle_request(self, request):
+                    chain._save_input(json.loads(request.content))
+                    request.headers['Accept-Encoding'] = 'identity'
+                    return super().handle_request(request)
+
+            transport = Recording()
             m4_key, deepseek_key = keychain('g2c-dashscope'), keychain('g2c-deepseek')
             amap_key = keychain('g2c-amap-web-key')
         answer = None
@@ -191,10 +200,6 @@ class LocalChain(Chain):
         name = f'model-inputs/{mid}.{index}.json'
         (self.out_dir / name).write_text(json.dumps(body, ensure_ascii=False))
         self.current.setdefault('inputs', []).append(name)
-
-    def _record(self, request, response):
-        self._save_input(json.loads(request.content))
-        return response
 
     def _fixture_exchange(self, request):
         import httpx
@@ -243,7 +248,8 @@ class LocalChain(Chain):
             return TurnOutcome(None, 'error', error=f'send {sent.status_code}: {sent.text[:300]}')
         cid = sent.json()['conversation_id']
         handle['conversations'][key] = cid
-        outcomes = self.process()
+        with _audit_warnings() as warnings:
+            outcomes = self.process()
         elapsed = round(time.monotonic() - started, 2)
         shown = self.api.get('/v2/lio/timeline', params=dict(conversation_id=cid), headers=self._headers(handle))
         rows = [m for m in shown.json().get('messages', []) if m.get('message_id') == mid]
@@ -254,7 +260,10 @@ class LocalChain(Chain):
         cards = [{'target': tag['target'], 'label': tag.get('label') or tag.get('text') or ''}
                  for tag in ((row.get('memory') or {}).get('tags') or [])]
         handle['last_cards'] = cards
-        return TurnOutcome(answer=row.get('answer') or None, status=row.get('status', 'unknown'), cards=cards,
+        answer = row.get('answer') or None
+        # 没有正文时把 worker 的审计告警记进 error，便于分开“链路失败”和“模型答错”（只有审计码，不含原文）
+        error = '' if answer else ' | '.join(warnings)[:1000]
+        return TurnOutcome(answer=answer, status=row.get('status', 'unknown'), cards=cards, error=error,
                            model_inputs=list(self.current.get('inputs', [])), elapsed_s=elapsed,
                            cost_cny=self.spent() - before)
 
@@ -296,6 +305,27 @@ class LocalChain(Chain):
         if getattr(self, 'budget', None) is None:
             return Decimal('0')
         return sum((Decimal(item['cny']) for item in self.ledger().values()), Decimal('0'))
+
+
+@contextmanager
+def _audit_warnings():
+    """收集本轮 cj_provider / cj_usage 审计日志里 WARNING 及以上的行（M4_MODEL_UNKNOWN、LIO_RUN_UNKNOWN 等）。"""
+    import logging
+    found = []
+
+    class Collect(logging.Handler):
+        def emit(self, record):
+            found.append(record.getMessage()[:300])
+
+    handler = Collect(level=logging.WARNING)
+    loggers = [logging.getLogger(name) for name in ('cj_provider.audit', 'cj_usage.audit')]
+    for logger in loggers:
+        logger.addHandler(handler)
+    try:
+        yield found
+    finally:
+        for logger in loggers:
+            logger.removeHandler(handler)
 
 
 def assert_synthetic_only(subjects, connection, temporary):

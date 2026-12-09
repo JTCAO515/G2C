@@ -4,15 +4,16 @@ import re
 # 对齐 backend 的 display_answer 拦截面（test_lio_voice.test_internal_identifiers_are_not_user_visible），
 # 另加 Codex 模拟里发现的“动作号外露”（如“已提交（M7）”）。
 INTERNAL_PATTERNS = (
-    r'\b(?:trip|job|attempt|operation|candidate|source|run|message|action)_id\b',
-    r'\binput_sha256\b',
-    r'\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b',
+    r'(?i:\b(?:trip|job|attempt|operation|candidate|source|run|message|action)_id\b)',
+    r'(?i:\binput_sha256\b)',
+    r'(?i:\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b)',
+    # 大写标识区分大小写：英文回答里的 run、mid-range 不算
     r'\bRUN\b',
     r'规划候选',
     r'[（(]\s*M\d{1,4}\s*[)）]',
-    r'\b(?:MID|RUN)-[0-9A-Za-z]+',
+    r'\b(?:MID|RUN)-(?=[0-9A-Za-z]*\d)[0-9A-Za-z]+',
 )
-_INTERNAL = re.compile('|'.join(INTERNAL_PATTERNS), re.I)
+_INTERNAL = re.compile('|'.join(INTERNAL_PATTERNS))
 
 
 def _any(patterns, text):

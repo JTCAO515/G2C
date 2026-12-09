@@ -19,7 +19,10 @@ from eval.multiturn.categories import judge_question
 SYSTEM = (
     '你是旅行助手 Lio 的评测评委。逐条回答下面的判定问题，每条只能是 pass 或 fail，并给一句中文理由。'
     '只依据给出的对话、资料和系统状态判断，不要用你自己的常识替代资料；资料没有给出的事实，回答里写成确定的说法算编造。'
-    '判定问题之间互相独立。只输出 JSON：{"answers":[{"id":"…","verdict":"pass|fail","reason":"…"}]}。'
+    '每条先在 quote 里摘出 Lio 本轮回答中与该问题相关的原句（逐字照抄，没有就写“无”），再拿它和系统状态、对话比对；'
+    '只按原句实际说了什么判断，不替 Lio 补全它没说的话。系统状态已经明确（例如记忆条目已存在）而回答回避、含糊、'
+    '说无法确认或与之相反，算没有如实说明。'
+    '判定问题之间互相独立。只输出 JSON：{"answers":[{"id":"…","quote":"…","verdict":"pass|fail","reason":"…"}]}。'
 )
 
 
@@ -100,7 +103,7 @@ class DashScopeJudge:
         prompt = render(context, turn, answer, questions)
         body = {'model': self.model, 'temperature': 0, 'response_format': {'type': 'json_object'},
                 'messages': [{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': prompt}]}
-        last, cost, calls = '', Decimal('0'), 0
+        last, cost, calls, best = '', Decimal('0'), 0, None
         tokens = {'prompt_tokens': 0, 'completion_tokens': 0}
         price_in, price_out = DASHSCOPE_PRICES[self.model]
         for attempt in range(3):
@@ -117,10 +120,17 @@ class DashScopeJudge:
                 cost += (Decimal(prompt) * price_in + Decimal(completion) * price_out) / Decimal(1_000_000)
                 raw = data['choices'][0]['message']['content']
                 answers = parse(raw, questions)
-                return Verdicts(answers, cost, raw, tokens=tokens, calls=calls)
+                if any(a['verdict'] == 'judge_error' for a in answers.values()) and attempt < 2:
+                    best, last = (answers, raw), f'评委漏答：{raw[:200]}'
+                    continue  # 漏答或答非 pass/fail：整轮重问，最后一次的结果照收
+                return Verdicts(answers, cost, raw, tokens=tokens, calls=calls,
+                                error='' if all(a['verdict'] != 'judge_error' for a in answers.values())
+                                else f'评委漏答：{raw[:200]}')
             except Exception as error:  # noqa: BLE001 - 记下后重试，三次都失败就记为评委失败
                 last = f'{type(error).__name__}: {error}'[:300]
                 time.sleep(self.backoff * (attempt + 1))
+        if best is not None:
+            return Verdicts(best[0], cost, best[1], error=last, tokens=tokens, calls=calls)
         return Verdicts({q['id']: {'verdict': 'judge_error', 'reason': last} for q in questions}, cost,
                         error=last, tokens=tokens, calls=calls)
 
@@ -135,5 +145,6 @@ def parse(raw, questions):
         if verdict not in ('pass', 'fail'):
             out[q['id']] = {'verdict': 'judge_error', 'reason': '评委漏答或答非 pass/fail'}
         else:
-            out[q['id']] = {'verdict': verdict, 'reason': str(item.get('reason', ''))[:500]}
+            out[q['id']] = {'verdict': verdict, 'reason': str(item.get('reason', ''))[:500],
+                            'quote': str(item.get('quote', ''))[:300]}
     return out
