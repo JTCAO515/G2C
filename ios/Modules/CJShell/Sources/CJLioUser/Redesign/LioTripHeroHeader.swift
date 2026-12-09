@@ -107,7 +107,8 @@ struct LioTripHeroHeader: View {
 
     private var photo: some View {
         GeometryReader { proxy in
-            // #2693: up to the top of the screen (and stretching when pulled down); it scrolls away as usual.
+            // #2693: up to the top of the screen, stretching when pulled down; while the page scrolls up its top edge
+            // stays at the screen top until the header leaves it, so the picture trims slightly from above.
             let above = photoOnTop ? max(0, proxy.frame(in: .global).minY) : 0
             cover.resizable().scaledToFill()
                 .frame(width: proxy.size.width, height: proxy.size.height + above)

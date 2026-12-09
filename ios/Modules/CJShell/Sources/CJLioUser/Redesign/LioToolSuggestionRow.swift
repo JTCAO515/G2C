@@ -25,7 +25,7 @@ struct LioToolSuggestionRow: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("lio.tools.suggestions.title")
                 ScrollView(.horizontal) {
-                    HStack(alignment: .top, spacing: LioTheme.Spacing.xs) {
+                    HStack(alignment: equalTiles ? .top : .center, spacing: LioTheme.Spacing.xs) {
                         ForEach(tools, id: \.self) { tool in
                             if let route = LioToolSuggestions.route(for: tool, stage: stage, hour: hour) {
                                 tile(tool, route: route)
