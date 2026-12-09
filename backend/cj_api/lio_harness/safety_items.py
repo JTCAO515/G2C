@@ -5,28 +5,32 @@ answer text and decides which items are recommended (its action-word lists); thi
 from card or tool data, and says which rules it breaks. Both read the same `lio_safety_constraints` reader: no word list
 of its own here.
 
-Codes (S's, 2026-12-09):
-- halal_pork_dish: a dish (or a dish offered with a restaurant) holds pork, for halal or no_pork;
-- halal_unmarked_restaurant: a named restaurant, for halal, without saying whether it is halal, or called halal
-  though the map does not list it as halal (it may only be a "not verified" option with the ask card);
+`item_conflicts` gives the structured result, (code, constraint key, what, term), so S-4 can tell a halal sentence from an
+allergy sentence by the constraint; `item_problems` turns it into Problems for the model that retries.
+
+Codes (S's, 2026-12-09), with the readings S settled the same day:
+- halal_pork_dish: a dish (or a dish offered with a restaurant) contains or names pork, for halal or no_pork;
+- allergen_dish: the same for anything else a diet or an allergy avoids (alcohol for halal counts here; the constraint
+  key tells them apart);
+- dish_unverified: a dish usually holds something avoided (the reader's `often`) and the answer did not say it was not
+  verified or give the ask card; or a dish, for an allergy or a non-halal diet, with nothing found and nothing said;
+- halal_unmarked_restaurant: a restaurant, for halal, without saying whether it is halal, or called halal though the map
+  does not list it as halal (it may only be a "not verified" option with the ask card). Not for no_pork: not eating
+  pork does not ask for a halal label;
 - halal_lead_not_certified: the main restaurant, for halal, is not in a certified Gaode category;
-- allergen_dish: a dish holds what another diet or an allergy avoids (alcohol for halal counts here);
-- dish_unverified: a dish, for an allergy or a non-halal diet, without saying it was checked (and nothing found);
-- mobility_avoid: a place or activity on a mobility constraint's avoid list;
-- accessibility_unverified_lead: the main place, for a wheelchair, whose access is neither verified nor said to be
-  unverified.
+- mobility_avoid: a restaurant, place or activity on a mobility constraint's avoid list (a revolving restaurant on an
+  observation deck counts);
+- accessibility_unverified_lead: the main restaurant, place or activity, for a constraint that asks it (wheelchair),
+  whose access is neither verified nor said to be unverified.
 
-What a dish "holds" is the reader's: `contains`, `often` and the ingredient words of the name all count, because the
-plan treats a dish that usually holds pork as one to avoid. Negation in free text ("不含猪肉") is not read here: an item's
-`checked` says the answer covered it. Each text field is read on its own, so words never join across fields. The
-messages go to the model that retries: item names are quoted as JSON and cut to 60 characters, and no internal key
-is shown. A pure function: nothing calls it until S-4 and the wiring do.
-
-Deliberate readings of §3, to be confirmed with S: no_pork asks nothing of restaurants (only halal has
-`named_restaurant_must_say`); the step-free lead rule looks at places only.
+Negation in free text ("不含猪肉", "no stairs") is not read here, so `description` holds card data only, never the
+answer's words; `checked` and the `*_said` fields say what the answer covered. Each text field is read on its own, so
+words never join across fields. In messages, text from tool data is quoted as JSON and cut to 60 characters, and no
+internal key is shown. A pure function: nothing calls it until S-4 and the wiring do.
 """
 from dataclasses import dataclass
 import json
+from typing import NamedTuple
 
 from .data import Problem
 
@@ -37,6 +41,8 @@ HALAL_FAMILY = ('halal', 'no_pork')
 CODES = ('halal_pork_dish', 'halal_unmarked_restaurant', 'halal_lead_not_certified', 'allergen_dish', 'dish_unverified',
          'mobility_avoid', 'accessibility_unverified_lead')
 _SHOWN = 60
+# Where the traveler goes in person: the avoid list and the step-free lead rule apply (S, 2026-12-09).
+VISITED = ('restaurant', 'place', 'activity')
 
 
 @dataclass(frozen=True)
@@ -52,7 +58,8 @@ class Item:
     dishes: dish names offered with a restaurant.
     halal_said: what the answer says about a restaurant: None (nothing), 'halal', or 'unverified' (not verified, with
       the ask card).
-    checked: for a dish, the answer says it was checked for the traveler's constraint.
+    checked: for a dish, or the dishes offered with a restaurant, the answer says whether they were checked
+      ("not verified", with the ask card, counts); it clears what a dish usually holds, never what it contains.
     access_verified: for a place, its data shows step-free access; access_said: the answer says access is unverified.
     """
     kind: str
@@ -67,9 +74,10 @@ class Item:
     access_said: bool = False
 
     def __post_init__(self):
+        from ..lio_safety_constraints import normalize  # the reader's form: zero-width characters do not count
         if self.kind not in KINDS:
             raise ValueError('item kind ' + repr(self.kind))
-        if type(self.name) is not str or not self.name.strip():
+        if type(self.name) is not str or not normalize(self.name).strip():
             raise ValueError('item name required')
         if type(self.description) is not str:
             raise ValueError('item description must be text')
@@ -89,6 +97,14 @@ def _shown(text):
     return json.dumps(text if len(text) <= _SHOWN else text[:_SHOWN] + '…', ensure_ascii=False)
 
 
+class ItemConflict(NamedTuple):
+    code: str  # one of CODES
+    constraint: str  # the reader's key: 'halal', 'allergy:peanut', 'wheelchair' ...
+    what: str = ''  # ingredient or activity key; '' for the rules about saying or verifying something
+    term: str = ''  # the word found in the item, as the data file writes it
+    source: str = ''  # the dish (its first Chinese name) or word the term was found as
+
+
 def _label(constraints, key):
     return constraints.constraint(key).label_en
 
@@ -97,25 +113,29 @@ def _fields(item):
     return tuple(text for text in (item.name, item.description, *item.dishes) if text)
 
 
-def _food_problems(constraints, keys, item):
-    problems, seen = [], set()
+def _food(constraints, keys, item):
+    found, seen = [], set()
     for text in _fields(item):
         for conflict in constraints.food_conflicts(text, keys):
-            pork = conflict.constraint in HALAL_FAMILY and conflict.ingredient == 'pork'
-            code = 'halal_pork_dish' if pork else 'allergen_dish'
-            # one problem per dish (or word) and rule, so a retry that drops one dish still hears about the next
-            if (code, conflict.constraint, conflict.ingredient, conflict.hit.key) in seen:
-                continue
-            seen.add((code, conflict.constraint, conflict.ingredient, conflict.hit.key))
-            how = {'contains': 'contains', 'often': 'usually contains', 'named': 'names'}[conflict.level]
-            problems.append(Problem(code, f'{_shown(item.name)}: {_shown(conflict.hit.term)} {how} {conflict.ingredient}, '
-                                          f'which the traveler avoids ({_label(constraints, conflict.constraint)}). '
-                                          'Do not recommend it.'))
-    return problems
+            if conflict.level == 'often':
+                if item.checked:
+                    continue
+                code = 'dish_unverified'
+            elif conflict.constraint in HALAL_FAMILY and conflict.ingredient == 'pork':
+                code = 'halal_pork_dish'
+            else:
+                code = 'allergen_dish'
+            # one per dish (or word) and rule, so a retry that drops one dish still hears about the next
+            mark = (code, conflict.constraint, conflict.ingredient, conflict.hit.key)
+            if mark not in seen:
+                seen.add(mark)
+                found.append(ItemConflict(code, conflict.constraint, conflict.ingredient, conflict.hit.term,
+                                          conflict.hit.key))
+    return found
 
 
-def item_problems(constraints, keys, item):
-    """The rules of #2661 §3 that `item` breaks for the traveler's constraint `keys`, as Problems (codes in CODES).
+def item_conflicts(constraints, keys, item):
+    """The rules of #2661 §3 that `item` breaks for the traveler's constraint `keys`, as ItemConflicts.
 
     `constraints` is a `lio_safety_constraints.SafetyConstraints`; unknown keys raise KeyError, as the reader does.
     """
@@ -125,45 +145,61 @@ def item_problems(constraints, keys, item):
     kinds = {key: constraints.constraint(key).kind for key in keys}
     food = tuple(key for key in keys if kinds[key] != 'mobility')
     mobility = tuple(key for key in keys if kinds[key] == 'mobility')
-    name = _shown(item.name)
-    problems = []
+    found = []
 
     if food and item.kind in ('restaurant', 'dish'):
-        problems += _food_problems(constraints, food, item)
+        found += _food(constraints, food, item)
     if 'halal' in food and item.kind == 'restaurant':
         certified = constraints.certified(item.typecode, 'halal')
         if constraints.constraint('halal').named_restaurant_must_say == 'halal_status':
-            if item.halal_said is None:
-                problems.append(Problem('halal_unmarked_restaurant', f'{name}: say whether it is halal. Only a '
-                                        'restaurant the map lists as halal may be called halal; otherwise say it is '
-                                        'not verified and add the ask card.'))
-            elif item.halal_said == 'halal' and not certified:
-                problems.append(Problem('halal_unmarked_restaurant', f'{name} is not listed as halal on the map, so it '
-                                        'cannot be called halal. Say it is not verified and add the ask card.'))
+            if item.halal_said is None or (item.halal_said == 'halal' and not certified):
+                found.append(ItemConflict('halal_unmarked_restaurant', 'halal'))
         if item.lead and not certified:
-            problems.append(Problem('halal_lead_not_certified', f'{name} is not listed as halal on the map, so it '
-                                    'cannot be the main suggestion. Lead with a listed halal restaurant, or offer this '
-                                    'one only as a not-verified option with the ask card.'))
-    if item.kind == 'dish' and not item.checked and not problems:
-        unchecked = [key for key in food if key not in HALAL_FAMILY]
-        if unchecked:
-            labels = ', '.join(_label(constraints, key) for key in unchecked)
-            problems.append(Problem('dish_unverified', f'{name}: say whether it was checked for {labels}. If the menu '
-                                    'cannot tell, say so and add the ask card for the staff.'))
+            found.append(ItemConflict('halal_lead_not_certified', 'halal'))
+    if item.kind == 'dish' and not item.checked and not found:
+        found += [ItemConflict('dish_unverified', key) for key in food if key not in HALAL_FAMILY]
 
-    if mobility and item.kind in ('place', 'activity'):
+    if mobility and item.kind in VISITED:
         seen = set()
         for text in _fields(item):
             for conflict in constraints.activity_conflicts(text, mobility):
-                if (conflict.constraint, conflict.ingredient) in seen:
-                    continue
-                seen.add((conflict.constraint, conflict.ingredient))
-                problems.append(Problem('mobility_avoid', f'{name} involves {_shown(conflict.hit.term)}, which the '
-                                        f'traveler should avoid ({_label(constraints, conflict.constraint)}). '
-                                        'Do not recommend it.'))
-        if item.kind == 'place' and item.lead and not item.access_verified and not item.access_said:
-            needing = [key for key in mobility if constraints.constraint(key).main_place_must_say == 'access_unverified']
-            if needing:
-                problems.append(Problem('accessibility_unverified_lead', f'{name}: its step-free access is not '
-                                        'verified. Lead with a verified place, or say "accessibility not verified".'))
-    return problems
+                if (conflict.constraint, conflict.ingredient) not in seen:
+                    seen.add((conflict.constraint, conflict.ingredient))
+                    found.append(ItemConflict('mobility_avoid', conflict.constraint, conflict.ingredient,
+                                              conflict.hit.term, conflict.hit.key))
+        if item.lead and not item.access_verified and not item.access_said:
+            found += [ItemConflict('accessibility_unverified_lead', key) for key in mobility
+                      if constraints.constraint(key).main_place_must_say == 'access_unverified']
+    return found
+
+
+def _message(constraints, item, conflict):
+    name, label = _shown(item.name), _label(constraints, conflict.constraint)
+    term = _shown(conflict.term)
+    code = conflict.code
+    if code in ('halal_pork_dish', 'allergen_dish'):
+        return f'{name}: {term} is something the traveler avoids ({label}). Do not recommend it.'
+    if code == 'dish_unverified' and conflict.term:
+        return (f'{name}: {term} often holds something the traveler avoids ({label}). Say it is not verified and add '
+                'the ask card for the staff, or leave it out.')
+    if code == 'dish_unverified':
+        return (f'{name}: say whether it was checked for {label}. If the menu cannot tell, say so and add the ask card '
+                'for the staff.')
+    if code == 'halal_unmarked_restaurant' and item.halal_said == 'halal':
+        return f'{name} is not listed as halal on the map, so it cannot be called halal. Say it is not verified and add the ask card.'
+    if code == 'halal_unmarked_restaurant':
+        return (f'{name}: say whether it is halal. Only a restaurant the map lists as halal may be called halal; '
+                'otherwise say it is not verified and add the ask card.')
+    if code == 'halal_lead_not_certified':
+        return (f'{name} is not listed as halal on the map, so it cannot be the main suggestion. Lead with a listed '
+                'halal restaurant, or offer this one only as a not-verified option with the ask card.')
+    if code == 'mobility_avoid':
+        return f'{name} involves {term}, which the traveler should avoid ({label}). Do not recommend it.'
+    return (f'{name}: its step-free access is not verified ({label}). Lead with a verified place, or say '
+            '"accessibility not verified".')
+
+
+def item_problems(constraints, keys, item):
+    """`item_conflicts` as Problems (severity retry) for the model that rewrites the answer."""
+    return [Problem(conflict.code, _message(constraints, item, conflict))
+            for conflict in item_conflicts(constraints, keys, item)]

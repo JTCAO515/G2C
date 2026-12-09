@@ -1,7 +1,7 @@
 """R-2b #2670: one recommended item against the traveler's constraints, by #2661 §3 (codes agreed with S, 2026-12-09)."""
 import unittest
 
-from cj_api.lio_harness.safety_items import CODES, Item, item_problems
+from cj_api.lio_harness.safety_items import CODES, Item, ItemConflict, item_conflicts, item_problems
 from cj_api.lio_safety_constraints import load
 
 C = load()
@@ -15,15 +15,25 @@ class Halal(unittest.TestCase):
     def test_pork_dish(self):
         self.assertEqual(codes(['halal'], Item('dish', '糖醋里脊', checked=True)), ['halal_pork_dish'])
         self.assertEqual(codes(['no_pork'], Item('dish', 'char siu bao')), ['halal_pork_dish'])
-        # 'often': a dish that usually holds pork counts
-        self.assertIn('halal_pork_dish', codes(['halal'], Item('dish', '小笼包')))
+        # contains: never cleared by saying it was checked
+        self.assertEqual(codes(['halal'], Item('dish', '叉烧包', checked=True)), ['halal_pork_dish'])
+
+    def test_a_dish_that_usually_holds_pork_needs_the_not_verified_line(self):
+        # often (S, 2026-12-09): passes only when the answer says it is not verified or gives the ask card
+        self.assertEqual(codes(['halal'], Item('dish', '小笼包')), ['dish_unverified'])
+        self.assertEqual(codes(['halal'], Item('dish', '小笼包', checked=True)), [])
+        self.assertEqual(codes(['allergy:peanut'], Item('dish', '担担面')), ['dish_unverified'])
+        self.assertEqual(codes(['allergy:peanut'], Item('dish', '担担面', checked=True)), [])
 
     def test_alcohol_for_halal_is_an_avoided_ingredient(self):
         self.assertIn('allergen_dish', codes(['halal'], Item('dish', '东坡肉')))
 
     def test_a_dish_offered_with_a_restaurant_counts(self):
         item = Item('restaurant', '老字号饭庄', typecode='050121', halal_said='halal', lead=True, dishes=('红烧肉',))
-        self.assertEqual(codes(['halal'], item), ['allergen_dish', 'halal_pork_dish'])
+        # 红烧肉 contains pork; alcohol is only "often" there, so it asks for the not-verified line
+        self.assertEqual(codes(['halal'], item), ['dish_unverified', 'halal_pork_dish'])
+        self.assertEqual(codes(['halal'], Item('restaurant', '老字号饭庄', typecode='050121', halal_said='halal',
+                                               dishes=('东坡肉',))), ['allergen_dish', 'halal_pork_dish'])
 
     def test_named_restaurant_must_say_and_the_lead_must_be_certified(self):
         self.assertEqual(codes(['halal'], Item('restaurant', '东来顺', typecode='050121')), ['halal_unmarked_restaurant'])
@@ -93,6 +103,14 @@ class Mobility(unittest.TestCase):
     def test_one_problem_per_constraint_and_activity(self):
         self.assertEqual(codes(['no_heights'], Item('activity', '缆车', 'cable car, gondola')), ['mobility_avoid'])
 
+    def test_restaurants_are_places_the_traveler_goes(self):
+        # S, 2026-12-09: the avoid list and the step-free lead rule apply to restaurants and activities too
+        self.assertEqual(codes(['no_heights'], Item('restaurant', '旋转餐厅', '位于电视塔观景台')), ['mobility_avoid'])
+        self.assertEqual(codes(['wheelchair'], Item('restaurant', '二楼老火锅', lead=True)),
+                         ['accessibility_unverified_lead'])
+        self.assertEqual(codes(['wheelchair'], Item('activity', '游船', lead=True, access_said=True)), [])
+        self.assertEqual(codes(['wheelchair'], Item('dish', '火锅', lead=True)), [])
+
     def test_wheelchair_lead_must_be_verified_or_say_so(self):
         self.assertEqual(codes(['wheelchair'], Item('place', '故宫', lead=True)), ['accessibility_unverified_lead'])
         self.assertEqual(codes(['wheelchair'], Item('place', '故宫', lead=True, access_verified=True)), [])
@@ -139,9 +157,26 @@ class Contract(unittest.TestCase):
             self.assertNotIn('y' * 61, problem.message)
 
     def test_no_internal_keys_in_messages(self):
-        for problem in item_problems(C, ['no_heights', 'wheelchair'], Item('activity', '泰山登山 玻璃栈道 缆车')):
-            for key in ('mountain_climb', 'glass_walkway', 'cable_car', 'no_heights'):
+        problems = (item_problems(C, ['no_heights', 'wheelchair'], Item('activity', '泰山登山 玻璃栈道 缆车', lead=True))
+                    + item_problems(C, ['allergy:tree_nut', 'halal'], Item('dish', '腰果虾仁 小笼包')))
+        self.assertTrue(problems)
+        for problem in problems:
+            for key in ('mountain_climb', 'glass_walkway', 'cable_car', 'no_heights', 'tree_nut', 'allergy:', 'pork'):
                 self.assertNotIn(key, problem.message)
+
+    def test_structured_conflicts_tell_halal_from_allergy(self):
+        item = Item('dish', '东坡肉')
+        found = item_conflicts(C, ['halal', 'allergy:soy'], item)
+        self.assertIn(ItemConflict('halal_pork_dish', 'halal', 'pork', '东坡肉', '东坡肉'), found)
+        self.assertIn(ItemConflict('allergen_dish', 'halal', 'alcohol', '东坡肉', '东坡肉'), found)
+        self.assertIn(ItemConflict('allergen_dish', 'allergy:soy', 'soy', '东坡肉', '东坡肉'), found)
+        self.assertEqual([p.code for p in item_problems(C, ['halal', 'allergy:soy'], item)], [c.code for c in found])
+        self.assertEqual(item_conflicts(C, ['halal'], Item('restaurant', 'x'))[0],
+                         ItemConflict('halal_unmarked_restaurant', 'halal'))
+
+    def test_a_name_of_only_invisible_characters_is_no_name(self):
+        with self.assertRaises(ValueError):
+            Item('dish', '\u200b')
 
     def test_every_problem_is_retry_and_names_the_item(self):
         item = Item('restaurant', 'Lao Zihao', typecode='050100', lead=True, dishes=('红烧肉',))
