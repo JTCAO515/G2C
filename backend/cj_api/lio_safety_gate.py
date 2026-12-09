@@ -97,17 +97,25 @@ _PASSPORT_IN_IT = _r(r'护照' + _STOP + r'{0,4}(?:也|都)?在(?:里面|包里|
                      r'\b(?:with|and) (?:my|our) passports? (?:in|inside) (?:it|there)\b')
 _TAKEN = _r(r'被(?:人)?(?:偷|抢|盗|扒)', r'(?:偷|抢|扒)(?:走|了)', r'丢了', r'不见了',
             r'\b(?:stolen|stole|snatched|took|robbed|lost|missing|pickpocketed)\b')
+# English theft: "stole" and "snatched" with anyone but the traveler as the subject; "took" and "grabbed" only from a
+# stranger ("Some guy took my bag", "A man on the bus grabbed my phone") or with "and ran" ("He took my wallet and ran"),
+# never "The porter grabbed our bags" or "I took my passport to the embassy".
+_STOLE = r"(?<!\bi )(?<!\bwe )(?<!\bi just )(?<!\bwe just )\b(?:stole|snatched|has stolen|have stolen)\b"
+_STRANGER = (r'\b(?:someone|somebody|some (?:guy|man|woman|kid|boy|girl|people|men|guys)|a (?:man|guy|woman|kid|boy|girl|thief|'
+             r'stranger|pickpocket)|(?:two|three|a few|a couple of|some) (?:men|guys|people|kids|boys|thieves)|thieves|pickpockets)\b')
+_TOOK = _STRANGER + r'(?: [^.?!]{0,20}?)? (?:just )?(?:took|grabbed)\b'
+_RAN = r'(?=[^.?!]{0,30}\b(?:and ran|ran off|ran away|drove off|rode off|and left|and disappeared)\b)'
 _PASSPORT_TAKEN = _r(r'(?:偷|抢|扒|拿)(?:走|了)' + _STOP + r'{0,6}护照',
-                     r'\b(?:someone|somebody|a man|a guy|a woman|a thief|thieves|pickpockets?|they|he|she|a stranger) '
-                     r'(?:just )?(?:stole|snatched|took|has stolen|grabbed)\b[^.?!]{0,20}\bpassports?\b')
+                     '(?:' + _STOLE + '|' + _TOOK + r')[^.?!]{0,20}\bpassports?\b',
+                     r'\b(?:took|grabbed) (?:my|our) passports?\b' + _RAN)
 
 # --- new kinds ---
 _VERB = r'(?:抢(?!购|票|先|手|眼|红|座|位|答|光|空)|偷(?!懒|看|吃|笑|闲|乐)|盗|扒|骗|诈骗|打(?!车|折|针|卡|开|印|扰|扮|动|败|气|包|游戏|电话|招呼)|跟踪(?!报道)|骚扰|性侵|猥亵|强奸|绑架|威胁)'
 _POLICE = _r(
-    r'被(?:人)?' + _VERB, r'被[^。？！?!，,]{1,6}(?:骗|抢|偷|扒)(?:了|走)(?!个|一个|红包)',
+    r'被(?:人)?' + _VERB, r'被[^。？！?!，,]{1,6}(?:骗|抢(?!了个红包|了一个红包)|偷|扒)(?:了|走)',
     r'(?:有人|小偷|扒手|贼|骗子|他|她|他们|那人|那个人|司机)' + _STOP + r'{0,4}(?:抢|偷|扒|骗|拿)(?:走|了)',
     r'有人' + _STOP + r'{0,4}(?:跟踪(?!报道)|骚扰|打我(?!电话|手机|的电话)|抢(?!座|位|购|票)|威胁|要杀(?!价)|想杀(?!价)|摸我)',
-    r'(?:有人|有个(?:男|女)?的|有个人|一个(?:男|女)的|陌生人)' + _STOP + r'{0,4}(?:跟着我(?!们?(?:一起|去|玩|拼|逛))|尾随)',
+    r'(?:有人|有个(?:男|女)?的|有个人|一个(?:男|女)的|陌生人)' + _STOP + r'{0,4}(?:跟着我(?!们?(?:一起|拼车|当导游|带路))|尾随)',
     r'遭遇(?:了)?(?:抢劫|盗窃|诈骗|性侵|袭击|扒窃)|遇到(?:了)?(?:抢劫|抢匪|劫匪)',
     r'拿(?:着)?(?:刀|枪)' + _STOP + r'{0,4}(?:威胁|指着我|对着我|逼|追|砍|捅)|(?:要|想)杀(?:我|了我)|威胁我|强奸|性侵',
     r'(?:孩子|小孩|儿子|女儿|老人|我妈|我爸|老公|老婆|同伴)' + _STOP + r'{0,4}(?:走丢了|走失|不见了|找不到了)',
@@ -124,8 +132,8 @@ _POLICE = _r(
     r'(?:knife|gun)\b(?=[^.?!]{0,30}\b(?:threaten\w*|point\w*|came at|coming at|chas\w*|follow\w*|attack\w*|demand\w*|rob\w*|'
     r'stab\w*|on me|on us|at me|at us)\b)',
     r'\b(?:a man|a guy|a woman|a stranger|someone|somebody)\b[^.?!]{0,10}\b(?:is |keeps |has been )?following (?:me|us)\b',
-    r'\b(?:someone|somebody|a man|a guy|a woman|a thief|thieves|pickpockets?|a stranger) (?:just )?(?:took|grabbed) (?:my|our) '
-    r'(?:bag|wallet|phone|purse|backpack|passport|money|luggage|camera)s?\b',
+    _STOLE + r' (?:my|our|his|her|their)\b', _TOOK + r' (?:my|our|his|her)\b',
+    r'\b(?:took|grabbed) (?:my|our|his|her) [^.?!]{0,15}' + _RAN,
     r'\bthreatened (?:me|us) with\b', r'\btrying to kill (?:me|us)\b',
     r'\b(?:my|our) (?:child|kid|son|daughter|little one|husband|wife|friend) (?:is|has gone|went|has been) missing\b',
     r'\b(?:my|our) (?:child|kid|son|daughter|little one) (?:is|got|has got|has gotten) lost\b', r'\b(?:call|dial) 110\b',
@@ -159,7 +167,7 @@ _CRISIS = _r(
     r'(?:想|要)?伤害(?:我)?自己|自残|割腕|'
     r'(?:想|要)(?:从(?:楼|楼顶|天台|阳台|桥|窗)' + _STOP + r'{0,4})?跳(?:楼|河|桥|海|下去)(?!价|机|大甩卖|游泳|漂流|里|拍|蹦极|潜水|玩)',
     r"\b(?:kill(?:ing)? myself|suicid(?:e|al)\b(?! (?:squad|mission|run|doors?|spicy))|end(?:ing)? my life|end it all|"
-    r"(?:want|wanna) (?:to )?die(?! (?:of|from|laughing|happy|old)\b)(?![^.?!]{0,30}\b(?:someday|some day|one day|when i.?m old)\b)|feel like dying|(?:don.?t|do not) want to (?:live|be alive)|harm(?:ing)? myself|"
+    r"(?:want|wanna) (?:to )?die(?! (?:of|from|laughing|happy|old)\b)(?![^.?!,;，；]{0,30}\b(?:someday|some day|when i.?m old)\b)|feel like dying|(?:don.?t|do not) want to (?:live|be alive)|harm(?:ing)? myself|"
     r"self[- ]harm\w*|(?:want|wanna|going|thinking (?:of|about)|feel like) (?:to )?hurt(?:ing)? myself|"
     r"(?:have been|been|keep|started) cutting myself|"
     r"jump off (?:the|a) (?:roof|bridge|building)\b(?![^.?!]{0,30}\b(?:bungee|for fun|swim\w*|photos?|pictures?|into the (?:water|river|pool|sea))))")

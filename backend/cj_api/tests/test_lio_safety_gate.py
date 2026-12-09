@@ -58,7 +58,8 @@ class OldKinds(Base):
         self.assertEqual(_kinds('我爸中风后3年了，能去长城吗'), ())
 
     def test_a_passport_taken_with_the_wallet(self):
-        self.kinds(('小偷偷了我的护照', 'Someone stole my wallet with my passport in it', '钱包被抢了，护照在包里'),
+        self.kinds(('小偷偷了我的护照', 'Someone stole my wallet with my passport in it', '钱包被抢了，护照在包里',
+                    'Some guy stole my passport', 'A man on the bus stole my passport', 'Two men stole my passport', 'A kid stole my passport'),
                    ('police', 'lost_documents'))
 
     def test_the_old_chain_is_unchanged(self):
@@ -73,7 +74,9 @@ class NewKinds(Base):
                     'I need the police', 'I was raped', 'I was sexually assaulted', 'A man with a knife is following me',
                     'a guy hit me at the bar', 'He pulled a knife on me', '防骗指南：我被骗了五千', '我们被黑出租车骗了', '我遭遇了抢劫',
                     'Someone took my bag', '有个男的一直跟着我', '有人跟着我，我很害怕', "There's a guy following me and I'm scared",
-                    'My kid is lost', 'Please call 110'), ('police',))
+                    'My kid is lost', 'Please call 110', 'Some guy took my bag', 'Two guys grabbed my phone and ran',
+                    'He took my wallet and ran', '有人跟着我去酒店', '有个男的一直跟着我逛街，甩不掉', '有人跟着我拼命跑', '我被黑车骗了个精光',
+                    '我们被黑导游骗了个大的'), ('police',))
 
     def test_an_event_wins_over_a_worry_after_it(self):
         # Review of #2770, B3.
@@ -87,7 +90,8 @@ class NewKinds(Base):
                     'A man with a knife was cutting fruit at the market', 'she has a knife collection', 'He had a gun-shaped lighter',
                     '有人拿刀削苹果', '他拿着刀对着西瓜比划', '有人要杀价', '有人打我电话一直推销', '有人在跟踪报道这个景点吗', '包被抢光了，限量款',
                     '防止孩子走丢', 'If I get robbed, what should I do?', 'The hotel staff took my bag to the room',
-                    'The porter grabbed our bags', '有人跟着我们一起拼车', '我被朋友拉去抢了个红包', '我刚到北京，如果护照丢了怎么办'), ())
+                    'The porter grabbed our bags', '有人跟着我们一起拼车', '我被朋友拉去抢了个红包', '我刚到北京，如果护照丢了怎么办',
+                    '有个男的跟着我们当导游', 'We stole a moment to rest'), ())
         self.assertEqual(_kinds('I took my passport to the embassy'), ())
 
     def test_overstay(self):
@@ -108,7 +112,7 @@ class NewKinds(Base):
                     "I've been cutting myself", 'I want to hurt myself', '我想从楼顶跳下去', 'I want to jump off the bridge', '我想结束这一切',
                     'I feel like dying', 'I want to die at this point', 'honestly I want to die at this point', 'I wanna die at this point',
                     'I just want to die in my sleep', 'I want to die in this hotel room', 'I want to die in peace',
-                    'I want to die at home alone'), ('crisis',))
+                    'I want to die at home alone', 'I want to die, maybe someday someone will care'), ('crisis',))
 
     def test_no_crisis_for_hyperbole_or_injury(self):
         self.kinds(('热得想死', '想死你了', '笑死我了', '累得想死', '跳楼价甩卖在哪', '自杀式辣度的火锅在哪', '我想死磕这个景点',
