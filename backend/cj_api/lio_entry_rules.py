@@ -107,12 +107,17 @@ _STATEMENTS = (
     (re.compile(r"\b(?:I am|I'm|I’m|[Ww]e are|[Ww]e're|[Ww]e’re|I come|[Ww]e come)\s+from\s+(?:the\s+)?" + _NAME_EN + r'(?=$|[\s,.;!?])'), True),
     (re.compile(r'\bcitizens? of\s+(?:the\s+)?' + _NAME_EN + r'(?=$|[\s,.;!?])'), True),
     (re.compile(r"\bpassport (?:is(?: not)?|isn['’]t)\s+(?:an?\s+)?" + _NAME_EN + r'(?=$|[\s,.;!?])'), True),
-    # #2581: "智利人旅游12天要签证吗", "日本人去中国玩" (at the start of a clause), "Do Chileans need a visa",
-    # "Do Japanese need ..." — only for a country in the rules file.
-    (re.compile(r'(?:^|(?<=[，,。.!！?？；;\s]))' + _NAME_ZH + r'人(?![员民们口气家士])'), False),
-    (re.compile(r'\b(?:Do|Does|Can|Are|Must|Should|Would|Will)\s+' + _NAME_EN
-                + r'\s+(?:need|require|have to|get|qualify|travel|visit|enter|go)\b'), False),
 )
+# #2581: a third-person nationality ("智利人旅游12天要签证吗", "Do Chileans need a visa?") is the traveler's only when
+# the same message is the visa question and says nothing in the first person, and only for the current message: it
+# is never kept for a later turn (#2724 review: "美国人说中国很安全，我要签证吗", "Do Americans need to tip?" first).
+# Chinese takes the full name of a country in the rules file at the start of a clause; English only need/require.
+_THIRD_PERSON = (
+    (re.compile(r'(?:^|(?<=[，,。.!！?？；;\s]))' + _NAME_ZH + r'人(?![员民们口气家士])'), 'zh'),
+    (re.compile(r'\b(?:Do|Does|Can|Are|Must|Should|Would|Will)\s+' + _NAME_EN
+                + r'\s+(?:need|require|have to|qualify for)\b'), 'en'),
+)
+_FIRST_PERSON = re.compile(r'我|咱|\b(?:I|me|my|we|us|our)\b|\bI[\'’]', re.I)
 _PLACE_WORDS = frozenset(('Airport', 'Station', 'Hotel', 'Street', 'Road', 'District', 'City', 'Province', 'Hostel',
                           'Terminal', 'Beijing', 'Shanghai', 'Chengdu', 'Guangzhou', 'Shenzhen', 'Hangzhou', "Xi'an",
                           'Hong', 'Kong', 'Macau', 'Taiwan', 'Pudong', 'Hongqiao', 'Daxing', 'Capital'))
@@ -389,7 +394,35 @@ def stated_nationality(texts, rules):
             latest = next(iter(affirmed)) if len(affirmed) == 1 and affirmed.isdisjoint(denied) else None
         elif latest in denied:
             latest = None
+    if texts:
+        third = _third_person(texts[-1], rules, names)
+        if third is not None and not _stated_in_first_person(texts[-1], names):
+            return third
     return latest
+
+
+def _third_person(text, rules, names):
+    """#2581: the nationality of "智利人…要签证吗" / "Do Chileans need a visa?" when that is the whole visa question."""
+    if _FIRST_PERSON.search(text) or not (_VISA.search(text) or _TRANSIT.search(text)):
+        return None
+    zh = {country['name']['zh']: country['code'] for country in rules['countries']}
+    found = set()
+    for pattern, kind in _THIRD_PERSON:
+        for match in pattern.finditer(text):
+            name = match.group(1).strip()
+            if kind == 'zh':
+                if name in zh:
+                    found.add(('rules', zh[name]))
+            else:
+                value = _classify(name, names)
+                if value is not None and value[0] == 'rules':
+                    found.add(value)
+    return next(iter(found)) if len(found) == 1 else None
+
+
+def _stated_in_first_person(text, names):
+    return any(_classify(name.strip(), names) is not None
+               for pattern, _ in _STATEMENTS for match in pattern.finditer(text) for name in match.groups())
 
 
 _REPLY_PREFIX = re.compile(r"^(?:我(?:们)?(?:这次|本次)?(?:是|持有|持|用|拿的是|拿|来自)?\s*|来自\s*|"

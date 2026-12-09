@@ -566,6 +566,21 @@ class FollowUp2581(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertIsNone(stated_nationality([text], RULES))
 
+    def test_someone_elses_nationality_is_not_the_travelers(self):
+        # #2724 review: a third-person nationality counts only in the visa question itself, never in the first person
+        # and never from an earlier message.
+        for texts in (['我和日本人结婚了，要签证吗'], ['很多日本人来中国旅游，我要签证吗'], ['美国人说中国很安全，我要签证吗'],
+                      ['听说日本人免签，我去玩5天要签证吗'], ['日本人开的店好吃吗', '我要签证吗'],
+                      ['Do Americans need to tip in China?', 'Do I need a visa?'],
+                      ['Can Americans get a SIM card at the airport?', 'Do I need a visa?'],
+                      ['Do Japanese travel a lot in China?', 'Do I need a visa?'],
+                      ['Do Americans need a visa?', 'Do I need a visa?']):
+            with self.subTest(texts=texts):
+                self.assertIsNone(stated_nationality(texts, RULES))
+        self.assertEqual(stated_nationality(['日本人免签吗？我是印度人'], RULES), ('other', '印度'))
+        self.assertEqual(stated_nationality(['我持日本护照', '美国人要签证吗'], RULES), ('rules', 'US'))
+        self.assertEqual(stated_nationality(['我持日本护照', '那停留12天要签证吗'], RULES), ('rules', 'JP'))
+
     def test_a_bare_reply_after_the_passport_question(self):
         from cj_api.lio_entry_rules import nationality_reply
         for text, expected in (('肯尼亚', ('other', '肯尼亚')), ('Kenya', ('other', 'Kenya')), ('from India', ('other', 'India')),
