@@ -155,12 +155,13 @@ def test_machine_readable_values_for_trip_checks():
     assert values_on(palace, palace.review_on) == palace.values
     assert values_on(palace, palace.hard_deadline) == {}
     mausoleum = BY_KEY['attraction.booking.beijing-mao-mausoleum']
-    assert 'release_time' not in mausoleum.values and mausoleum.values['passport_accepted'] is False
+    assert 'release_time' not in mausoleum.values and 'passport_accepted' not in mausoleum.values
     assert BY_KEY['attraction.booking.beijing-badaling'].values['closed_weekdays'] == ()
     for rule in attraction.load_rules()['rules']:
         card = BY_KEY['attraction.booking.' + rule['id'].replace('.', '-')]
         for name in ('window_days', 'release_time', 'closed_weekdays'):
             assert (name in card.values) == (rule[name] is not None)
+        assert card.values.get('passport_accepted') == (True if rule['passport'] == 'accepted' else None)
     for card in CARDS:
         assert card_keys.check_values(card.values) == card.values and card.place_ids == ()
     good = {'min_lead_days': 1, 'visit_minutes': 90, 'walking_load': 'high', 'stairs': True, 'outdoor': False,
@@ -170,3 +171,39 @@ def test_machine_readable_values_for_trip_checks():
                 {'walking_load': 'extreme'}, {'stairs': 1}, {'min_lead_days': -1}, {'visit_minutes': True}):
         with pytest.raises(FactFailure):
             card_keys.check_values(bad)
+
+
+def test_country_cards_follow_policy_dates():
+    rules = copy.deepcopy(arrival.load_rules())
+    checked = arrival.review_due(rules) - timedelta(days=rules['review_every_days'])
+    uk = next(row for row in rules['policies'] if row['id'] == 'uk-canada-visa-free-2026')
+    gb = next(row for row in rules['countries'] if row['code'] == 'GB')
+    # Not yet in force on the check day: listed with its start day.
+    uk['valid_from'] = (checked + timedelta(days=60)).isoformat()
+    card = next(card for card in from_arrival(rules) if card.key == 'entry.country.gb')
+    assert f'自 {uk["valid_from"]} 起' in card.conclusion['zh'] and f'from {uk["valid_from"]}' in card.conclusion['en']
+    # Ending before the file's review date: the country card ends with it.
+    uk['valid_from'] = None
+    uk['valid_until'] = (checked + timedelta(days=5)).isoformat()
+    card = next(card for card in from_arrival(rules) if card.key == 'entry.country.gb')
+    assert card.review_on == card.hard_deadline == checked + timedelta(days=6)
+    # Already over when checked: no policy card, the country card leaves it out, and loading does not fail.
+    uk['valid_until'] = (checked - timedelta(days=1)).isoformat()
+    cards = {card.key: card for card in from_arrival(rules)}
+    assert 'entry.visa_free.uk-canada' not in cards
+    assert '免签入境' not in cards['entry.country.gb'].conclusion['zh']
+    assert '过境免签' in cards['entry.country.gb'].conclusion['zh']
+
+
+def test_transit_only_countries_keep_the_transit_warning():
+    rules = arrival.load_rules()
+    transit_only = [row for row in rules['countries'] if row['policies'] == ['transit-240h']]
+    assert transit_only
+    for row in transit_only:
+        card = BY_KEY[f'entry.country.{row["code"].lower()}']
+        assert any('不能用来判断单纯来华旅游' in line for line in card.exceptions['zh'])
+
+
+def test_policy_titles_are_distinct():
+    titles = [card.title['zh'] for card in CARDS if card.source_id.startswith('arrival:policy:')]
+    assert len(set(titles)) == len(titles)

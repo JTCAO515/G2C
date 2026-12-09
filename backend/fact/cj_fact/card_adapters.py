@@ -66,6 +66,26 @@ def _period(policy, locale):
     return f'valid from {start or "now"} to {end or "no end date set"}'
 
 
+def _ends(policy):
+    """The first day the policy no longer holds, or None."""
+    return _day(policy['valid_until']) + timedelta(days=1) if policy['valid_until'] else None
+
+
+def _dated_line(policy, locale, verified_on):
+    line = _policy_line(policy, locale)
+    start = _day(policy['valid_from']) if policy['valid_from'] else None
+    if start is not None and start > verified_on:
+        line += f'，自 {start.isoformat()} 起' if locale == 'zh' else f', from {start.isoformat()}'
+    if policy['valid_until']:
+        line += f'，至 {policy["valid_until"]}' if locale == 'zh' else f', until {policy["valid_until"]}'
+    return line
+
+
+_TRANSIT_ONLY = ('上面是过境政策，只适用于经中国前往第三国或地区，不能用来判断单纯来华旅游要不要签证。',
+                 'These are transit rules for travellers going on to a third country or region; they do not tell '
+                 'whether a visit to China alone needs a visa.')
+
+
 def from_arrival(rules=None):
     rules = arrival.load_rules() if rules is None else rules
     review_on = arrival.review_due(rules)
@@ -73,12 +93,15 @@ def from_arrival(rules=None):
     policies = {row['id']: row for row in rules['policies']}
     cards = []
     for policy in rules['policies']:
+        checked, cap = _day(policy['checked_at']), _ends(policy)
+        if cap is not None and cap <= checked:
+            continue  # already over when it was checked: no card, as entry_reply lists only policies in force
         key = card_keys.policy_key(policy)
-        cap = _day(policy['valid_until']) + timedelta(days=1) if policy['valid_until'] else None
         listed = [row['name'] for row in rules['countries'] if policy['id'] in row['policies']]
+        title = _policy_line(policy, 'zh')[:-1] + f'，名单 {len(listed)} 国）', \
+            (_policy_line(policy, 'en')[:-1] + f', {len(listed)} countries listed)').capitalize()
         cards.append(FactCard(
-            key, f'arrival:policy:{policy["id"]}',
-            {'zh': _policy_line(policy, 'zh'), 'en': _policy_line(policy, 'en').capitalize()},
+            key, f'arrival:policy:{policy["id"]}', {'zh': title[0], 'en': title[1]},
             dict(policy['summary']),
             _pair([_period(policy, 'zh'), f'最长停留 {policy["max_stay_days"]} 天'],
                   [_period(policy, 'en').capitalize(), f'stay of up to {policy["max_stay_days"]} days']),
@@ -86,16 +109,26 @@ def from_arrival(rules=None):
             _pair(['适用国家：' + '、'.join(name['zh'] for name in listed)],
                   ['Countries: ' + ', '.join(name['en'] for name in listed)]),
             _pair(['名单外国家是否适用'], ['whether it applies to a country not on the list']),
-            _sourced(policy['sources']), official, ENTRY_HOTLINE, _day(policy['checked_at']), None,
+            _sourced(policy['sources']), official, ENTRY_HOTLINE, checked, None,
             min(review_on, cap) if cap else review_on, _hard(key, review_on, cap=cap)))
     for country in rules['countries']:
         key = card_keys.check(f'entry.country.{country["code"].lower()}')
-        own = [policies[name] for name in country['policies'] if name in policies]
-        zh = [_policy_line(row, 'zh') for row in own]
-        en = [_policy_line(row, 'en') for row in own]
+        checked = _day(country['checked_at'])
+        # Policies already over when the country was checked are left out; one that ends later ends the card too,
+        # and one that starts later is listed with its start day.
+        own = [policies[name] for name in country['policies'] if name in policies
+               and (_ends(policies[name]) is None or _ends(policies[name]) > checked)]
+        ends = [_ends(row) for row in own if _ends(row) is not None]
+        country_review = min([review_on, *ends])
+        zh = [_dated_line(row, 'zh', checked) for row in own]
+        en = [_dated_line(row, 'en', checked) for row in own]
         otherwise = country['otherwise']
-        exceptions = (_pair(['不符合以上条件的，需要在出发前办好签证。'], ['If none of these apply, get a visa before you travel.'])
-                      if otherwise == 'visa_required' else _EMPTY)
+        exceptions_zh, exceptions_en = [], []
+        if own and all(row['kind'] == 'transit' for row in own):
+            exceptions_zh.append(_TRANSIT_ONLY[0]); exceptions_en.append(_TRANSIT_ONLY[1])
+        if otherwise == 'visa_required':
+            exceptions_zh.append('不符合以上条件的，需要在出发前办好签证。')
+            exceptions_en.append('If none of these apply, get a visa before you travel.')
         unknown = (_pair(['其他情况（不符合以上政策时要不要签证）'], ['anything else (whether a visa is needed outside these policies)'])
                    if otherwise == 'check_official' else _EMPTY)
         sources = tuple(source for row in own for source in _sourced(row['sources']))
@@ -104,10 +137,10 @@ def from_arrival(rules=None):
             {'zh': f'持{country["name"]["zh"]}普通护照入境', 'en': f'Entry with an ordinary passport issued by {country["name"]["en"]}'},
             {'zh': '名单里可适用：' + '；'.join(zh) + '。' if zh else '名单里没有可适用的免签或过境政策。',
              'en': 'On the list: ' + '; '.join(en) + '.' if en else 'No visa-free or transit policy on the list applies.'},
-            _pair([], []), exceptions,
+            _pair([], []), _pair(exceptions_zh, exceptions_en),
             _pair([country['name']['zh']], [country['name']['en']]), unknown,
-            sources or official, official, ENTRY_HOTLINE, _day(country['checked_at']), None,
-            review_on, _hard(key, review_on)))
+            sources or official, official, ENTRY_HOTLINE, checked, None,
+            country_review, _hard(key, country_review)))
     card = rules['arrival_card']
     key = card_keys.check('entry.arrival_card')
     cards.append(FactCard(
@@ -138,7 +171,9 @@ def from_attractions(doc=None):
         if rule['requirement'] not in _REQUIREMENT:
             raise FactFailure('invalid_fact_card')
         zh, en, unknown_zh, unknown_en = [], [], [], []
-        values = {'requirement': rule['requirement'], 'passport_accepted': rule['passport'] == 'accepted'}
+        values = {'requirement': rule['requirement']}
+        if rule['passport'] == 'accepted':
+            values['passport_accepted'] = True  # 'not_stated' is unknown, never False
         for name in ('window_days', 'release_time'):
             if rule[name] is not None:
                 values[name] = rule[name]

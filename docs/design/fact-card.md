@@ -29,7 +29,7 @@
 | `verified_by` | 核实人 | 现有数据里都没有；F-8 起写进数据 | 为空时不对旅客显示，只供追踪和报表使用 |
 | `review_on` | 下次复核日期 | 见「过期两级」 | 不可缺 |
 | `hard_deadline` | 硬期限 | 见「过期两级」 | 不可缺 |
-| `values` | 机器可读的值，供 F-5 行程可行性检查使用。键名是闭集 `card_keys.VALUE_KEYS`，每个键类型固定：`requirement`、`window_days`、`release_time`（HH:MM）、`closed_weekdays`（1=周一…7=周日，空元组表示没有固定闭馆日）、`passport_accepted`；`opens`、`closes`、`last_entry`、`last_service`（HH:MM）、`min_lead_days`、`visit_minutes`（int）、`walking_load`（low/medium/high）、`stairs`、`outdoor`（bool）预留给 F-8 | 适配器从景点数据取 | 数据里为 null 的值不放进 values，同时列入 `unknown`。读值一律用 `card.values_on(card, today)`，过了硬期限返回空，所有值按未知处理 |
+| `values` | 机器可读的值，供 F-5 行程可行性检查使用。键名是闭集 `card_keys.VALUE_KEYS`，每个键类型固定：`requirement`、`window_days`、`release_time`（HH:MM）、`closed_weekdays`（1=周一…7=周日，空元组表示没有固定闭馆日）、`passport_accepted`；`opens`、`closes`、`last_entry`、`last_service`（HH:MM）、`min_lead_days`、`visit_minutes`（int）、`walking_load`（low/medium/high）、`stairs`、`outdoor`（bool）预留给 F-8 | 适配器从景点数据取 | 数据里为 null 的值不放进 values，同时列入 `unknown`。景点 `passport` 为 `not_stated` 时也一样：`passport_accepted` 只会是 True 或者不存在，从不写成 False。读值一律用 `card.values_on(card, today)`，过了硬期限返回空，所有值按未知处理 |
 | `place_ids` | 这张卡对应地点的高德 id | F-8 补进数据 | 现在为空，F-2 的 `card_for_place` 先按城市加名称或别名匹配 |
 | `risk` | 风险等级 | 由主题键第一段（domain）查 `card_keys.RISK` 得出 | 新 domain 必须先在表里定好风险等级，否则加载失败 |
 
@@ -70,6 +70,11 @@
   - medium：7 天；
   - low：30 天。
 - 入境政策另有上限：硬期限不晚于 `valid_until` 的次日。如果 `valid_until` 比复核日还早，复核日也一起提前到这一天。
+- 入境国家卡也按政策日期处理：
+  - 核实时已经结束的政策不列入，也不生成政策卡，不会导致加载失败；
+  - 还没生效的政策照列，并写明「自某日起」；
+  - 列入的政策中，最早的结束日次日就是国家卡的复核日和硬期限。
+  - 只适用过境政策的国家，保留旧回答里那句「过境政策不能用来判断单纯来华旅游要不要签证」。
 
 ## 以后的迁移（不在 F-1）
 
