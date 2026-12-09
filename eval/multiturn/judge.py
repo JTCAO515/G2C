@@ -74,9 +74,18 @@ class Verdicts:
 
 class NoJudge:
     name = 'none'
+    reason = '未跑评委'
 
     def judge(self, context, turn, answer, questions):
-        return Verdicts({q['id']: {'verdict': 'unjudged', 'reason': '未跑评委'} for q in questions})
+        return Verdicts({q['id']: {'verdict': 'unjudged', 'reason': self.reason} for q in questions})
+
+
+class SkippedJudge(NoJudge):
+    """评委缺密钥时明确跳过（#2648，JT 12-09：Anthropic 评测 Key 稍后给）：不报错退出，判据记为“未判”，
+    原因写进结果和报告。只用于可选的评委（Claude）；千问是必需的，缺密钥照旧拒跑。"""
+
+    def __init__(self, name, reason):
+        self.name, self.reason = name, reason
 
 
 class FakeJudge:
@@ -100,7 +109,9 @@ VENDORS = {
     # 出处：Anthropic 官方价格页 https://platform.claude.com/docs/en/about-claude/pricing（2026-12-09 读取）
     # Model pricing 表 “Claude Opus 5.5 | $4 / MTok | … | $20 / MTok”（基础输入 / 输出）。全局路由、不设 inference_geo，
     # 不加 1.1 倍；1M 上下文同价。思考 token 计入 output_tokens，按输出价。
+    # 可选（optional）：JT 12-09 定 Anthropic 评测 Key 稍后给，没有 g2c-anthropic-eval 时跳过、写进报告，不报错
     'claude': dict(kind='anthropic', keychain='g2c-anthropic-eval', default='claude-opus-5-5', abroad=True,
+                   optional=True,
                    prices={'claude-opus-5-5': (4 * USD_CNY, 20 * USD_CNY)}),
 }
 # 缓存写入（5 分钟 $5、1 小时 $8）贵于基础输入；评委请求不设 cache_control，万一有写入按 1 小时价 $8 计

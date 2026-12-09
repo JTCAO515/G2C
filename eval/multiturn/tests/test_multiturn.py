@@ -770,8 +770,15 @@ class PanelJudgeTest(unittest.TestCase):
         with patch('eval.multiturn.keychain.keychain', fake_keychain):
             judge = make_judge(Namespace(judge='dashscope', judge_model='qwen-max'))
             self.assertEqual(judge.vendor, 'dashscope')
-            with self.assertRaises(SystemExit):
-                make_judge(Namespace(judge='claude', judge_model='claude-opus-5-5'))
+            args = Namespace(judge='claude', judge_model='claude-opus-5-5')
+            skipped = make_judge(args)  # Claude 可选：没 Key 就跳过、写明原因，不报错
+            self.assertIn('g2c-anthropic-eval', args.judge_skipped)
+            got = skipped.judge({}, JudgeTest.TURN, 'a', questions_for(JudgeTest.TURN))
+            self.assertEqual({v['verdict'] for v in got.answers.values()}, {'unjudged'})
+            self.assertEqual(got.cost_cny, Decimal('0'))
+        with patch('eval.multiturn.keychain.keychain', lambda name: (_ for _ in ()).throw(ValueError('missing'))):
+            with self.assertRaises(SystemExit):  # 千问是必需的：缺 Key 照旧拒跑
+                make_judge(Namespace(judge='dashscope', judge_model='qwen-max'))
         self.assertEqual(asked, ['g2c-dashscope-eval', 'g2c-anthropic-eval'])
 
     def test_no_judge_from_the_answering_vendor_unless_marked_as_reference(self):
@@ -785,11 +792,9 @@ class PanelJudgeTest(unittest.TestCase):
         check_vendor(args, 'local', 'hk-live')  # 作答是 DeepSeek：放行了也不算同厂商对照
         self.assertEqual((args.answer_vendor, args.same_vendor_reference), ('deepseek', False))
         with patch('eval.multiturn.local_chain.load_profile', lambda name: {'env': {}}):  # 作答走通义的开关组
-            with self.assertRaises(SystemExit):
-                check_vendor(ns('dashscope'), 'local', 'qwen-answers')
-            args = ns('dashscope', allow=True)
+            args = ns('dashscope')  # 通义作答、千问评：照跑，标成同厂商评判（JT 12-09）
             check_vendor(args, 'local', 'qwen-answers')
-            self.assertTrue(args.same_vendor_reference)
+            self.assertEqual((args.answer_vendor, args.same_vendor_reference), ('dashscope', True))
             check_vendor(ns('claude'), 'local', 'qwen-answers')
             check_vendor(ns('fake'), 'local', 'qwen-answers')
         check_vendor(ns('claude'), 'fake', None)
@@ -1060,6 +1065,43 @@ class PanelJudgeTest(unittest.TestCase):
             self.assertIs(api_errors(), APIError)
         self.assertEqual(made, [{'api_key': 'eval-key', 'base_url': ANTHROPIC_BASE_URL, 'max_retries': 1}])
         self.assertEqual(ANTHROPIC_BASE_URL, 'https://api.anthropic.com')
+
+    def test_claude_without_key_is_skipped_and_reported(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            main(['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '1',
+                  '--judge', 'none', '--out', str(root / 'a')])
+            with patch('eval.multiturn.keychain.keychain', lambda name: (_ for _ in ()).throw(ValueError('missing'))):
+                main(['judge', str(root / 'a'), '--judge', 'claude', '--live-approval', 't', '--max-cny', '1',
+                      '--out', str(root / 'j')])
+            meta = json.loads((root / 'j/summary.json').read_text())['meta']
+            self.assertIn('g2c-anthropic-eval', meta['judge_skipped'])
+            self.assertIn('**评委跳过**', (root / 'j/report.md').read_text())
+            rows = [json.loads(x) for x in (root / 'j/results.jsonl').read_text().splitlines()]
+            self.assertTrue(all(i['verdict'] == 'unjudged' for r in rows for i in r.get('judge') or []))
+
+    def test_same_vendor_turns_are_counted_separately(self):
+        from eval.multiturn.runner import summarize
+        rows = [{'dialogue': 'd', 'session': 's', 'turn': f't{i}', 'rep': 1, 'source': 'x', 'split': 'optimize',
+                 'verdict': 'pass' if i < 3 else 'fail', 'answer': 'a', 'judge': [], 'code': [],
+                 'judge_same_vendor': i % 2 == 0} for i in range(5)]
+        got = summarize(rows, reps=1)
+        self.assertEqual((got['same_vendor']['n'], got['same_vendor']['pass']), (3, 2))
+        self.assertEqual((got['independent']['n'], got['independent']['pass']), (2, 1))
+        from eval.multiturn.report import markdown
+        meta = dict(chain='local', profile='p', judge='dashscope:qwen-max', reps=1, splits=['optimize'],
+                    cases_digest='0' * 16, source_commit='0' * 12, started='s', finished='f', same_vendor_reference=True)
+        text = markdown(got, meta, [])
+        self.assertIn('同厂商评判，仅供参考', text)
+        self.assertIn('同厂商评判（仅供参考）的单次通过率', text)
+
+    def test_judge_turn_marks_same_vendor_rows(self):
+        from eval.multiturn.runner import judge_turn
+        judge = FakeJudge()
+        self.assertFalse(judge_turn(judge, JudgeTest.TURN, 'a', [], {}, [], [], {})['judge_same_vendor'])
+        judge.same_vendor = True
+        self.assertTrue(judge_turn(judge, JudgeTest.TURN, 'a', [], {}, [], [], {})['judge_same_vendor'])
 
 
 if __name__ == '__main__':

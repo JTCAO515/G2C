@@ -58,9 +58,10 @@ def resolve_judge_model(args):
 
 
 def check_vendor(args, chain, profile):
-    """不评同厂商（#2648）：评委厂商和开关组里作答模型的厂商相同，就拒跑，除非明说只作对照。
+    """不评同厂商（#2648）：评委厂商和开关组里作答模型的厂商相同时，照跑，但结果标成“同厂商评判，仅供参考”、
+    单独统计（JT 12-09：先只有千问一家评委，通义作答的轮没有独立评委）。
 
-    记下 args.answer_vendor 和 args.same_vendor_reference（只有真同厂商且放行时才为真）。
+    记下 args.answer_vendor 和 args.same_vendor_reference（只有真同厂商时才为真）；每行另记 judge_same_vendor。
     自定义链路（module:factory）判断不了作答厂商，真评委要加 --allow-same-vendor 表示自己核对过。"""
     args.answer_vendor, args.same_vendor_reference = None, False
     if args.judge not in judge_lib.VENDORS or chain == 'fake':
@@ -73,9 +74,9 @@ def check_vendor(args, chain, profile):
     from eval.multiturn.local_chain import load_profile
     args.answer_vendor = judge_lib.answer_vendor(load_profile(profile)['env'])
     if args.judge == args.answer_vendor:
-        if not args.allow_same_vendor:
-            raise SystemExit(f'评委 {args.judge} 和作答模型同厂商（开关组 {profile}）；只作对照时加 --allow-same-vendor')
+        # JT 12-09：只有千问一家评委时，通义作答的轮没有独立评委，照跑，但标成“同厂商评判，仅供参考”、单独统计
         args.same_vendor_reference = True
+        print(f'评委 {args.judge} 和作答模型同厂商（开关组 {profile}）：结果标成“同厂商评判，仅供参考”', flush=True)
 
 
 OUTBOUND_CHAINS = ('local', 'fake')
@@ -99,6 +100,10 @@ def make_judge(args):
     try:
         key = keychain(spec['keychain'])
     except ValueError:
+        if spec.get('optional'):
+            args.judge_skipped = f"钥匙串里没有 {spec['keychain']}，评委 {args.judge} 跳过，评委判据记为未判"
+            print(args.judge_skipped, flush=True)
+            return judge_lib.SkippedJudge(args.judge, args.judge_skipped)
         raise SystemExit(f"钥匙串里没有评测专用密钥 {spec['keychain']}（不打印）；不用现网密钥评测") from None
     try:
         if spec['kind'] == 'anthropic':
@@ -179,6 +184,7 @@ def command_run(args):
     part = out / 'ledger-parts' / f"{stamp}-{os.getpid()}.json"
     part.parent.mkdir(exist_ok=True)
     chain, judge = make_chain(args), make_judge(args)
+    judge.same_vendor = args.same_vendor_reference
     if hasattr(chain, 'prepare'):
         chain.prepare(dialogues, args.reps, out)
 
@@ -260,6 +266,7 @@ def write_outputs(out, rows, args, started):
                 same_vendor_reference=bool(getattr(args, 'same_vendor_reference', False)),
                 answer_vendor=getattr(args, 'answer_vendor', None), judge_wire_model=getattr(args, 'judge_wire', None),
                 inputs_missing_turns=getattr(args, 'inputs_missing_turns', None),
+                judge_skipped=getattr(args, 'judge_skipped', None),
                 max_cny=getattr(args, 'max_cny', None), cap_cny=getattr(args, 'cap_cny', None),
                 stopped=getattr(args, 'stopped', None),
                 started=started, finished=datetime.now(timezone.utc).isoformat(timespec='seconds'))
@@ -314,6 +321,7 @@ def command_merge(args):
                             max_cny=first.get('max_cny'), cap_cny=None, answer_ledger=ledger,
                             same_vendor_reference=any(m.get('same_vendor_reference') for m in metas),
                             answer_vendor=first.get('answer_vendor'), judge_wire=first.get('judge_wire_model'),
+                            judge_skipped=first.get('judge_skipped'),
                             stopped='；'.join(f"{Path(d).name}：{m['stopped']}" for d, m in zip(args.shards, metas)
                                              if m.get('stopped')) or None)
     write_outputs(out, rows, ns, min(m['started'] for m in metas))
@@ -339,6 +347,7 @@ def command_judge(args):
     if cap is not None and (not cap.is_finite() or cap <= 0):
         raise SystemExit('--max-cny 要写成有限的正数（元）')
     judge = make_judge(args)  # 先建评委（缺密钥等就停），再建输出目录，失败不留空目录
+    judge.same_vendor = args.same_vendor_reference
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=False)
     started = datetime.now(timezone.utc).isoformat(timespec='seconds')
@@ -359,6 +368,7 @@ def command_judge(args):
                                                judge=meta.get('judge')),
                             same_vendor_reference=args.same_vendor_reference, answer_vendor=args.answer_vendor,
                             judge_wire=getattr(args, 'judge_wire', None), inputs_missing_turns=missing or None,
+                            judge_skipped=getattr(args, 'judge_skipped', None),
                             max_cny=args.max_cny, cap_cny=args.max_cny, stopped='；'.join(notes) or None)
     write_outputs(out, rows, ns, started)
     if stopped:
@@ -448,7 +458,7 @@ def main(argv=None):
     r.add_argument('--reps', type=int, default=3)
     r.add_argument('--judge', default='none', choices=JUDGES)
     r.add_argument('--judge-model', help='评委型号；不写用该厂商的默认评委')
-    r.add_argument('--allow-same-vendor', action='store_true', help='评委和作答同厂商：只作对照，结果里记下')
+    r.add_argument('--allow-same-vendor', action='store_true', help='自定义链路判断不了作答厂商时，表示已核对过')
     r.add_argument('--release', action='store_true', help='发版前：允许跑封存集')
     r.add_argument('--shard', help='i/N：只跑第 i 份（按对话轮转分），几份并行后用 merge 合并')
     r.add_argument('--resume', action='store_true', help='续跑：同一 --out 目录，只跑还没写进 results.jsonl 的对话')
@@ -463,7 +473,7 @@ def main(argv=None):
     j.add_argument('answers', help='run 或 merge 的输出目录')
     j.add_argument('--judge', default='fake', choices=JUDGES)
     j.add_argument('--judge-model', help='评委型号；不写用该厂商的默认评委')
-    j.add_argument('--allow-same-vendor', action='store_true', help='评委和作答同厂商：只作对照，结果里记下')
+    j.add_argument('--allow-same-vendor', action='store_true', help='自定义链路判断不了作答厂商时，表示已核对过')
     j.add_argument('--live-approval', help='真评委的批准记录（谁、何时、上限）')
     j.add_argument('--max-cny', help='评委费用硬上限（元）；真评委必填')
     j.add_argument('--out', required=True)
