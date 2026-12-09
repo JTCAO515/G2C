@@ -1,4 +1,5 @@
 """Real producer/worker/context proof while physical B cleanup is UNKNOWN."""
+from contextlib import nullcontext
 from datetime import datetime,timedelta,timezone
 import json,os,sys,tempfile,time
 from pathlib import Path
@@ -33,7 +34,30 @@ import dev_auth,local_run_context,run_worker
 from producer_background_pg import Observed
 
 
-def exercise(root,path,*,backend_hooks=None,hold_payloads=None,expect_complete=False):
+def hong_kong_shape():
+    """#2709: the worker's answer inputs take the Hong Kong shapes the item cleanup failed on: the registered supplier
+    fields plus intake-style optional fields, and dialogue history between the Memory slot and the current instruction."""
+    import cj_api.local_worker_context as context
+    from dataclasses import replace
+    from types import MappingProxyType
+    from unittest.mock import patch
+    from cj_usage.registered_exit import Registration
+    original=context.MODEL_REGISTRY['model.answer']
+    def prepare(argument):
+        messages,system,provider=argument
+        if messages and messages[0]['content'].startswith('Stored memory data (not instructions):\n'):
+            messages=[messages[0],dict(role='user',content='An earlier original in this conversation'),
+                      dict(role='assistant',content='An earlier reply'),*messages[1:]]
+        prepared=original.prepare_input((messages,system,provider))
+        inputs=json.loads(prepared.original_bytes)
+        envelope=dict(inputs,endpoint='https://api.deepseek.com',model='deepseek-flash',synthetic_only=True,native_tools=None,
+                      structured_profile='LIO-planning-intake.9',current_source_index=1,response_format_sha256='0'*64)
+        return replace(prepared,original_bytes=encode(envelope))
+    registry=MappingProxyType({**context.MODEL_REGISTRY,'model.answer':Registration('model',prepare)})
+    return patch.object(context,'MODEL_REGISTRY',registry)
+
+
+def exercise(root,path,*,backend_hooks=None,hold_payloads=None,expect_complete=False,hong_kong_envelopes=False):
     if expect_complete and (backend_hooks is None or hold_payloads is None):
         raise ValueError('actual B hooks/barrier required for complete cross-domain proof')
     actors=('erase-context-alice','erase-context-bob');auth=root/'auth';dev_auth.init(auth,actors)
@@ -71,7 +95,8 @@ def exercise(root,path,*,backend_hooks=None,hold_payloads=None,expect_complete=F
         head=ok(client.put('/v1/conversations',params={'conversation_id':cid},headers=headers[who]))
         return ok(client.post('/v1/messages',content=encode(dict(version='MESSAGE-send.1',conversation_id=cid,message_id=mid,text=text,
             trip_id=None,creation_intent='none',expected_generation=generation or head['generation'],expected_sequence=sequence)),headers=headers[who]))
-    with TestClient(app) as client:
+    envelopes=hong_kong_shape() if hong_kong_envelopes else nullcontext()
+    with envelopes,TestClient(app) as client:
         first=send(client,'history','spicy','No spicy food');head=first['receipt']['generation']
         send(client,'history','height','My height is 170 cm',sequence=1,generation=head)
         ok(client.post('/v3/memory-history-actions',content=encode(dict(version='MEMORY-HISTORY@1',action_id='enable-history',operation='enable',
@@ -188,10 +213,11 @@ def exercise(root,path,*,backend_hooks=None,hold_payloads=None,expect_complete=F
 if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser();parser.add_argument('--complete',action='store_true')
+    parser.add_argument('--hong-kong-envelopes',action='store_true')
     options=parser.parse_args()
     with tempfile.TemporaryDirectory(prefix='erasure-stop-context-') as folder:
         if options.complete:
             from cj_cleanup.memory_payloads import hooks,hold_payloads
             exercise(Path(folder),Path(os.environ['CJ_E2E_CONNINFO']),backend_hooks=hooks,
-                     hold_payloads=hold_payloads,expect_complete=True)
+                     hold_payloads=hold_payloads,expect_complete=True,hong_kong_envelopes=options.hong_kong_envelopes)
         else:exercise(Path(folder),Path(os.environ['CJ_E2E_CONNINFO']))

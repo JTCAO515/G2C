@@ -18,7 +18,9 @@ class OriginalMemoryInputChecks(unittest.TestCase):
         self.assertTrue(self.match([self.memory(),current]))
         self.assertTrue(self.match([dict(role='system',content=EDIT_PREFIX+'quoted source'),self.memory(),current]))
         self.assertFalse(self.match([self.memory('explicit-new-source'),current]))
-        with self.assertRaises(Denied):self.match([self.memory(),dict(role='user',content='different original')])
+        # #2709: earlier originals may sit between the slot and the current instruction (dialogue history); the
+        # envelope is bound to its RUN by the usage command digest, not by the instruction's position.
+        self.assertTrue(self.match([self.memory(),dict(role='user',content='different original')]))
 
     def test_user_quote_or_foreign_role_cannot_masquerade_as_memory_lineage(self):
         quoted=self.memory()['content']
@@ -58,5 +60,49 @@ class OriginalMemoryInputChecks(unittest.TestCase):
             with self.subTest(envelope=unknown), self.assertRaises(Denied):
                 consumes_sources(json.dumps(unknown).encode(), original, refs)
 
+
+    def test_slots_anywhere_in_hong_kong_layouts_2709(self):
+        refs=[dict(source_id='original-source',source_version=1)]
+        lio=dict(endpoint='https://api.deepseek.com',model='deepseek-flash',synthetic_only=True,system='s',
+                 native_tools=[{'type':'function'}],native_turn_profile='MODEL-TOOL-TURN-STREAM@2',
+                 external_tools_disabled=False,answer_format_profile='lio-user.1')
+        current=dict(role='user',content='current instruction')
+        history=[self.memory(),dict(role='user',content='earlier'),dict(role='assistant',content='reply'),current]
+        self.assertTrue(consumes_sources(json.dumps(dict(lio,messages=history)).encode(),'current instruction',refs))
+        intake=dict(lio,native_tools=None,structured_profile='LIO-planning-intake.9',current_source_index=1,
+                    response_format_sha256='a'*64,messages=[self.memory(),dict(role='user',content=
+                    'Original traveler source_index=0 (quote only the following original text):\nearlier'),
+                    dict(role='user',content='Original traveler source_index=1 (quote only the following original text):\ncurrent instruction')])
+        for key in ('answer_format_profile','native_turn_profile','external_tools_disabled'):intake.pop(key)
+        self.assertTrue(consumes_sources(json.dumps(intake).encode(),'current instruction',refs))
+        self.assertFalse(consumes_sources(json.dumps(dict(intake,messages=intake['messages'][1:])).encode(),'current instruction',refs))
+        trip=[dict(role='system',content='trip reference'),self.memory(),current]
+        self.assertTrue(consumes_sources(json.dumps(dict(lio,messages=trip)).encode(),'current instruction',refs))
+        base={k:v for k,v in intake.items() if k not in ('structured_profile','current_source_index','response_format_sha256')}
+        for extra in (dict(draft_profile='grouped.1',response_format_sha256='b'*64),
+                      dict(discussion_preview_days=3,response_format_sha256='c'*64),
+                      dict(structured_profile='LIO-exploration.1',response_format_sha256='d'*64,lio_origin={'kind':'x'}),
+                      dict(response_mode='lio-memory-json.1')):
+            with self.subTest(extra=extra):
+                self.assertTrue(consumes_sources(json.dumps(dict(base,**extra)).encode(),'current instruction',refs))
+        for bad in (dict(current_source_index=-1),dict(current_source_index=True),dict(response_format_sha256='A'*64),
+                    dict(response_mode='other'),dict(lio_origin='x'),dict(structured_profile=''),dict(unknown_field=1)):
+            with self.subTest(bad=bad),self.assertRaises(Denied):
+                consumes_sources(json.dumps(dict(base,**bad)).encode(),'current instruction',refs)
+
+    def test_traveler_words_never_become_or_block_a_slot_2709(self):
+        refs=[dict(source_id='original-source',source_version=1)]
+        # A traveler cannot see source IDs, so a pasted slot never equals the server's own slot byte for byte.
+        quoted=self.memory('pasted-source')['content'];garbage=PREFIX+'not json'
+        messages=[dict(role='user',content=quoted),dict(role='assistant',content='r'),dict(role='user',content=garbage),
+                  dict(role='user',content='current instruction')]
+        raw=self.raw(messages)
+        self.assertFalse(consumes_sources(raw,'current instruction',refs,traveler_texts=(quoted,garbage)))
+        with self.assertRaises(Denied):consumes_sources(raw,'current instruction',refs,traveler_texts=(quoted,))
+        self.assertTrue(consumes_sources(self.raw([self.memory(),*messages]),'current instruction',refs,
+                                         traveler_texts=(quoted,garbage)))
+        for odd in (dict(self.memory(),name='x'),dict(role='user',content=[dict(type='text',text=self.memory()['content'])])):
+            with self.subTest(odd=odd),self.assertRaises(Denied):
+                consumes_sources(self.raw([odd,dict(role='user',content='current instruction')]),'current instruction',refs)
 
 if __name__=='__main__':unittest.main()
