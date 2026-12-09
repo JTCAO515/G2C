@@ -201,7 +201,9 @@ class RuntimeMemory:
                  if len(dropped) == total else
                  'LIO_MEMORY_TRUNCATED run_id=%s items=%d dropped=%d slots=%s bytes=%d max_bytes=%d'),
                 binding.run_id, total, len(dropped), slots, size, selected.max_bytes)
-        return RuntimeRun(self, binding, principal, snapshot, payload,context=context)
+        # #2721: items exist but none fit, so the model gets none: "no Memory this RUN", not "nothing saved".
+        return RuntimeRun(self, binding, principal, snapshot, payload,context=context,
+                          unavailable=fitted is not None and fitted[0] > 0 and len(fitted[1]) == fitted[0])
 
     def _fence_only(self, binding, context, principal, guard, error):
         """#2622: stored Memory that cannot be read gives this RUN no Memory at all, with every fence kept.
@@ -232,12 +234,18 @@ class RuntimeRun:
     """Host-owned captured input; each publication requires a new canonical lease.
 
     `epoch_only` (#2622, from `RuntimeMemory._fence_only`): the run gave the model no Memory because the stored items
-    could not be read; its hold compares the scope epoch instead of re-reading those items."""
-    def __init__(self, owner, binding, principal, snapshot, payload,*,context=_LEGACY_CONTEXT,epoch_only=False):
+    could not be read; its hold compares the scope epoch instead of re-reading those items.
+
+    `memory_unavailable` (#2721): the model was given no Memory although the account may have saved items: an
+    epoch-only run, or (`unavailable`) one whose every item was dropped by the byte budget (#2614). The answer's memory
+    status then says Memory could not be read this time, never that nothing is saved."""
+    def __init__(self, owner, binding, principal, snapshot, payload,*,context=_LEGACY_CONTEXT,epoch_only=False,
+                 unavailable=False):
         self.owner, self.binding, self.principal = owner, binding, principal
         self.snapshot, self.payload = snapshot, payload
         self.context=binding.conversation_id if context is _LEGACY_CONTEXT else context
         self.epoch_only = epoch_only is True
+        self.memory_unavailable = self.epoch_only or unavailable is True
         self._check = None
 
     def _require_memory(self, tx):

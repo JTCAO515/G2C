@@ -63,6 +63,7 @@ def exercise(root,path):
     scope=fixture['scope'];digest=sha256(scope.encode()).hexdigest()
     readable,_,_=in_history(capture)
     assert b'very slow pace' in readable.payload and not readable.epoch_only
+    assert readable.memory_unavailable is False      # #2721
     print('PASS readable Memory is given to the model unchanged')
 
     faults=(("projection mismatch","UPDATE cj_memory_item SET slot='pace-broken' WHERE scope=%s AND status='active'",
@@ -79,6 +80,7 @@ def exercise(root,path):
         with patch.dict(os.environ,{FENCE_ONLY:'on'}):
             run,binding,ref=in_history(capture)
             assert run.epoch_only and run.erasure_protocol=='MEMORY-HISTORY-ERASURE-FENCE@1'
+            assert run.memory_unavailable is True    # #2721: the answer's status says "cannot be read", not "none saved"
             assert json.loads(run.payload)=={'version':'MEMORY-RUN-CONSUME@1','items':[]},name
             with run.hold(binding) as check:check()                       # a normal answer can complete
             identity['changed']=True
