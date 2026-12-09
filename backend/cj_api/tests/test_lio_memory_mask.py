@@ -171,11 +171,13 @@ class Replies(unittest.TestCase):
 
 
 
-def seen(*mids, replies=(), memory=False, complete=True):
-    """A lio_context_given record: these originals and replies were given as text."""
+def seen(*mids, replies=(), memory=False, complete=True, derived=False):
+    """A lio_context_given record: these originals and replies were given as text (derived: a Trip, draft, NEEDS or
+    stored profile too)."""
     from cj_message.lio_context_given import CONTEXT_EFFECT, message_digest
     return CONTEXT_EFFECT + json.dumps(dict(memory=memory, originals=sorted(message_digest(x) for x in mids),
-                                            replies=sorted(message_digest(x) for x in replies), complete=complete),
+                                            replies=sorted(message_digest(x) for x in replies), derived=derived,
+                                            trips=[], drafts=[], complete=complete),
                                        separators=(',', ':'), sort_keys=True)
 
 
@@ -257,9 +259,38 @@ class ContextRecords(unittest.TestCase):
         self.assertEqual(m.read_mask(db, BINDING, REFS).withheld, {'m2'})
 
 
+class DerivedData(unittest.TestCase):
+    """Reminders 618: a reply that saw a Trip, draft, NEEDS or stored profile keeps the rule before records until R-1a's
+    clearing watermark (#2665) lands: the Trip may carry a stopped origin's words, and R-1a may clear the Trip later."""
+
+    def test_a_reply_that_saw_derived_data_after_the_origin_keeps_the_old_rule(self):
+        # m1 is the origin; m3 saw only a Trip built from it (no original text): withheld as before.
+        db = Db(items={'x': 'disabled'}, origins={'x': ['m1']}, receipts=IDS,
+                records={'m1': [given(), seen()], 'm2': [given(), seen()], 'm3': [given(), seen(derived=True)],
+                         'm4': [given(), seen()]})
+        self.assertEqual(m.read_mask(db, BINDING, REFS).withheld, {'m1', 'm3'})
+
+    def test_derived_data_with_no_memory_run_keeps_the_ever_stopped_rule(self):
+        db = Db(items={'keep': 'active'}, actions=['pause'], receipts=IDS,
+                records={'m1': [seen()], 'm2': [seen(derived=True)]})
+        self.assertEqual(m.read_mask(db, BINDING, REFS[:2]).withheld, {'m2'})
+
+    def test_derived_data_before_the_origin_and_nothing_stopped_is_used(self):
+        db = Db(items={'x': 'disabled'}, origins={'x': ['m3']}, receipts=IDS,
+                records={'m1': [given(), seen(derived=True)], 'm2': [given(), seen(derived=True)],
+                         'm3': [given(), seen()], 'm4': [given(), seen(derived=True)]})
+        self.assertEqual(m.read_mask(db, BINDING, REFS).withheld, {'m3', 'm4'})
+
+    def test_a_derived_reply_that_saw_a_withheld_reply_is_withheld_even_before_the_cutoff(self):
+        db = Db(items={'x': 'disabled'}, receipts=IDS,
+                records={'m1': [given('x'), seen(memory=True)], 'm2': [given(), seen(replies=['m1'], derived=True)]})
+        self.assertEqual(m.read_mask(db, BINDING, REFS[:2]).withheld, {'m1', 'm2'})
+
+
 class NeverLooser(unittest.TestCase):
     """Reminders 608: on the same conversation, every reply that saw a stopped or erased original before the stop (or saw
-    a reply that did) is withheld under the new rule, and the new rule withholds nothing the old one used."""
+    a reply that did) is withheld under the new rule, and the new rule withholds nothing the old one used. Reminders
+    618: a reply that saw derived data (a Trip that may hold the origin's words) from the origin on is withheld too."""
 
     def simulate(self, rng, n, window, origin, stop_after, erase):
         """Messages m1..mn; m<origin> holds a Memory origin (or is erased) and is stopped after message <stop_after>.
@@ -275,8 +306,12 @@ class NeverLooser(unittest.TestCase):
                 originals = [i for i in originals if i != origin]
             candidates = [i for i in earlier if not (stopped and ('m%d' % i in truth or i == origin))]
             shown = rng.sample(candidates, min(len(candidates), rng.randint(0, 3)))
-            records['m%d' % s] = [given(), seen(*('m%d' % i for i in originals), replies=['m%d' % i for i in shown])]
-            if s == origin or origin in originals or any('m%d' % i in truth for i in shown):
+            # Reminders 618: some replies also saw a Trip built from earlier messages (perhaps the origin's words).
+            derived = rng.random() < 0.3
+            records['m%d' % s] = [given(), seen(*('m%d' % i for i in originals), replies=['m%d' % i for i in shown],
+                                                derived=derived)]
+            if (s == origin or origin in originals or any('m%d' % i in truth for i in shown)
+                    or (derived and s >= origin)):
                 truth.add('m%d' % s)
         return ids, records, truth
 

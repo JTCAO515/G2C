@@ -22,7 +22,7 @@ class Noting(unittest.TestCase):
         self.assertTrue(value.startswith(c.CONTEXT_EFFECT))
         record = json.loads(value.removeprefix(c.CONTEXT_EFFECT))
         self.assertEqual(record, dict(memory=True, complete=True, originals=sorted([c.message_digest('m1'), c.message_digest('m2')]),
-                                      replies=[c.message_digest('m1')]))
+                                      replies=[c.message_digest('m1')], derived=False, trips=[], drafts=[]))
         self.assertNotIn('m1', value)
         self.assertIsNone(c.take('r1', memory=True))
         parsed = c.parse_context(value)
@@ -74,11 +74,13 @@ class Noting(unittest.TestCase):
         self.assertIsNone(c.parse_context(c.take('r1', memory=False)))
 
     def test_parse_refuses_anything_but_a_complete_record(self):
-        good = dict(memory=False, originals=[c.message_digest('m1')], replies=[], complete=True)
+        good = dict(memory=False, originals=[c.message_digest('m1')], replies=[], derived=True,
+                    trips=[dict(t=c.message_digest('t'), v=3)], drafts=[], complete=True)
         def text(**change):
             return c.CONTEXT_EFFECT + json.dumps(dict(good, **change))
         self.assertIsNotNone(c.parse_context(text()))
-        for bad in (text(complete=False), text(memory=0), text(originals=['M1']), text(replies='x'),
+        for bad in (text(complete=False), text(memory=0), text(originals=['M1']), text(replies='x'), text(derived=1),
+                    text(trips=[dict(t='x', v=1)]), text(trips=[dict(t=c.message_digest('t'), v='1')]),
                     c.CONTEXT_EFFECT + json.dumps(dict(good, extra=1)), c.CONTEXT_EFFECT + '{', 'lio_memory_given:{}'):
             self.assertIsNone(c.parse_context(bad), bad)
 
@@ -93,6 +95,62 @@ class Noting(unittest.TestCase):
         self.assertIsNotNone(c.parse_context(c.take('x%d' % (c.MAX_RUNS + 4), memory=False)))
         for i in range(c.MAX_RUNS + 5):
             c.forget('x%d' % i)
+
+
+class Derived(unittest.TestCase):
+    """Reminders 618: Trip, draft, NEEDS and stored profile reads mark the RUN; Trip and draft versions are kept for
+    R-1a's clearing watermark (#2665)."""
+
+    def test_a_derived_read_in_the_running_context_marks_the_run_with_the_version(self):
+        c.begin('r1')
+        c.note_derived(trip=('trip-1', 3))                # outside `running`: nothing
+        with c.running('r1'):
+            c.note_derived(trip=('trip-1', 3))
+            c.note_derived(draft=('p-1', 2))
+        parsed = c.parse_context(c.take('r1', memory=False))
+        self.assertTrue(parsed.derived)
+        self.assertEqual(parsed.trips, {(c._digest('trip', 'trip-1'), 3)})
+        self.assertEqual(parsed.drafts, {(c._digest('draft', 'p-1'), 2)})
+
+    def test_the_noting_cursor_marks_statements_on_derived_tables_that_touched_rows(self):
+        class Base:
+            rowcount = 0
+            def execute(self, query, params=None, **kwargs):
+                self.rowcount = self.next_rows
+                return self
+            def executemany(self, query, params_seq, **kwargs):
+                self.rowcount = -1
+                return self
+        Cursor = c.noting_cursor(Base)
+        self.assertIs(c.noting_cursor(Base), Cursor)
+        def run(*statements):
+            c.begin('r1')
+            with c.running('r1'):
+                for query, rows in statements:
+                    cursor = Cursor(); cursor.next_rows = rows
+                    cursor.execute(query)
+            return c.parse_context(c.take('r1', memory=False)).derived
+        self.assertFalse(run(('SELECT 1 FROM cj_message_receipt', 3), ('SELECT scope FROM cj_trip_scope', 1),
+                             ('SELECT version FROM cj_trip_record WHERE scope=%s', 0),
+                             ('SELECT version,active FROM cj_travel_context WHERE scope=%s FOR SHARE', 1),
+                             ('SELECT pg_advisory_xact_lock_shared(public.cj_needs_fence_key(%s))', 1)))
+        self.assertTrue(run(('SELECT * FROM public.cj_travel_context_action a', 1)))
+        self.assertTrue(run(('INSERT INTO cj_needs_record VALUES (%s)', 1)))
+        self.assertTrue(run(('SELECT c.trip_id FROM x c JOIN cj_trip_record r ON true', 1)))
+        self.assertTrue(run(('SELECT version,content FROM cj_trip_record WHERE scope=%s', 1)))
+        self.assertTrue(run(('SELECT n.content FROM cj_needs_record n', -1)))
+        self.assertTrue(run(('SELECT * FROM cj_trip_proposal', 2)))
+        # Outside a RUN the worker executes, nothing is noted.
+        c.begin('r1')
+        cursor = Cursor(); cursor.next_rows = 1
+        cursor.execute('SELECT * FROM cj_trip_record')
+        self.assertFalse(c.parse_context(c.take('r1', memory=False)).derived)
+
+    def test_both_worker_databases_install_the_noting_cursor(self):
+        for relative, count in (('backend/cj_api/local_app.py', 1), ('backend/cj_api/supabase_test_database.py', 2)):
+            source = (ROOT / relative).read_text(encoding='utf-8')
+            self.assertEqual(source.count('instrument('), count, relative)
+        self.assertIn('with running(binding.run_id):', (ROOT / 'backend/agent/cj_agent/worker.py').read_text(encoding='utf-8'))
 
 
 class NoMemoryRun(unittest.TestCase):

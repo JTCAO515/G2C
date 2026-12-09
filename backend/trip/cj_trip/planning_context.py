@@ -36,6 +36,9 @@ def current_in_tx(cur,repository,needs_scope,needs_id):
     if withdrawn(repository,cur,row[0]):return None
     if row[1]!=row[2]:raise Denied('current selected Trip version mismatch')
     trip=Trip(row[0],row[2],repository._content(bytes(row[3])))
+    # P-3 follow-up (#2643): which Trip version a worker RUN read (lio_context_given; R-1a's clearing watermark).
+    from cj_message.lio_context_given import note_derived
+    note_derived(trip=(row[0],row[2]))
     from .needs_lineage import current_origin
     origin=current_origin(cur,repository,trip)
     if (origin['needs_scope'],origin['needs_id'])!=(needs_scope,needs_id):raise Denied('selected source identity mismatch')

@@ -568,19 +568,23 @@ class RunWorker:
                               runs=Service(OwnedRepository(), runs.valid))
             owned.run_timing = RunTiming(binding)
             status = 'exception'
+            from cj_message.lio_context_given import forget, running
             try:
-                if self.edit_publisher is not None:
-                    with self.message_context.worker_repository(owned.runs.repository):
-                        outcome = owned._owned(receipt,binding)
-                else:
-                    outcome = owned._owned(receipt, binding)
+                # P-3 follow-up (#2643): reads of Trip/draft/NEEDS rows in this context count for this RUN.
+                with running(binding.run_id):
+                    if self.edit_publisher is not None:
+                        with self.message_context.worker_repository(owned.runs.repository):
+                            outcome = owned._owned(receipt,binding)
+                    else:
+                        outcome = owned._owned(receipt, binding)
                 status = outcome.status
                 return outcome
             finally:
                 owned.run_timing.log(status)
-                # P-3 follow-up (#2643): this attempt's notes end with it (a completed answer already took them; an
-                # interrupted RUN is never resumed, it ends as unknown, and a waiting one reads again).
-                from cj_message.lio_context_given import forget
+                # P-3 follow-up (#2643): this attempt's notes end with it. A completed answer already took them. Every
+                # 'waiting' outcome comes before the 'started' event, so before any model call; once started, a RUN
+                # ends terminal (an interrupted one as unknown) and is never resumed, so no later answer joins the
+                # output of a model call whose notes are forgotten here.
                 forget(binding.run_id)
 
     def _owned(self, receipt, binding):

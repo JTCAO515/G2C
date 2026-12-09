@@ -290,6 +290,11 @@ class NationalLioPlanning:
             originals.append((json.loads(command.raw)['text'],day))
             refs.append(dict(conversation_id=binding.conversation_id,generation=binding.generation,message_id=mid,sequence=sequence,input_sha256=digest))
         refs=tuple(reversed(refs))
+        if previous is not None and previous.get('facts'):
+            # P-3 follow-up (#2643): a stored planning context's fact values are derived data (reminders 618): a reply
+            # that saw them keeps the old rule.
+            from cj_message.lio_context_given import note_derived
+            note_derived(getattr(binding,'run_id',None))
         # P-3 follow-up (#2643): every earlier original this read hands on counts as given as text to this RUN's models,
         # unless the answer context reads it under `suspended` and notes only what it shows (lio_context_given).
         from cj_message.lio_context_given import note

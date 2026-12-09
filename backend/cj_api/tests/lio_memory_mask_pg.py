@@ -120,12 +120,21 @@ def check_mask(api, headers, database, auth, subject, scope, memory, root):
                     'mask-after-1-on': ['mask-museums-only', 'mask-after-0-on']}
         for mid, replies in expected.items():
             record, = context(mid)
+            # No Trip, draft or NEEDS exists in this account: nothing derived was read.
             assert record == dict(memory=True, complete=True, originals=digests(*order[:order.index(mid)]),
-                                  replies=digests(*replies)), (mid, record)
+                                  replies=digests(*replies), derived=False, trips=[], drafts=[]), (mid, record)
         with database.connect(scope) as db:
             values = [v for v, in db.execute("SELECT value FROM cj_run_event WHERE scope=%s AND value LIKE "
                                               "'lio_context_given:%%'", (scope,)).fetchall()]
         assert len(values) == 4 and not any('mask-' in v or question in v for v in values), values
+        # Reminders 618: the worker's connections carry the noting cursor, which marks a RUN that read derived rows.
+        from cj_message.lio_context_given import begin, parse_context, running, take
+        with database.connect(scope) as db:
+            assert type(db.cursor()).__name__.startswith('Noting'), type(db.cursor())
+        begin('mask-derived-probe')
+        with running('mask-derived-probe'), database.connect(scope) as db:
+            db.execute('SELECT 1 FROM cj_message_receipt WHERE scope=%s', (scope,)).fetchall()
+        assert parse_context(take('mask-derived-probe', memory=False)).derived is False
     print('PASS P-3 mask: off records nothing and keeps the all-or-nothing rule; on records sha256(item_id) only, '
           'withholds the replies given the paused item (and unrecorded ones) and keeps the reply given only the active item; '
           'records sha256(message_id) of the originals and replies each answer was given as text')

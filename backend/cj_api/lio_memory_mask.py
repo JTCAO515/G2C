@@ -162,7 +162,13 @@ def _withheld(mid, sequence, cutoff, ever_stopped, active, given_records, contex
     given_records / context_records: () no record, None an unreadable one, else the list of the RUN's parsed records."""
     context = None if not context_records else ContextGiven(
         any(c.memory for c in context_records), frozenset().union(*(c.originals for c in context_records)),
-        frozenset().union(*(c.replies for c in context_records)))
+        frozenset().union(*(c.replies for c in context_records)), any(c.derived for c in context_records))
+    if context is not None and context.derived:
+        # It saw a Trip, draft, NEEDS or stored profile (reminders 618): until R-1a's clearing watermark (#2665) can
+        # tell whether that version was cleared since, the rule before records; a withheld reply it saw still counts.
+        return (_withheld(mid, sequence, cutoff, ever_stopped, active, given_records, (), stopped_originals,
+                          bad_digests, withheld_digests)
+                or bool(context.replies & withheld_digests))
     if given_records is None:
         memory = None                      # an unreadable Memory record
     elif given_records:
