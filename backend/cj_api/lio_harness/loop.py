@@ -1,5 +1,7 @@
 """Step 5: the bounded tool loop. The model calls tools and writes a draft; code decides how many steps there are,
 which tools this intent may use, and what a failed call tells the model (#2655: a tool error never voids the turn)."""
+import json
+
 from .data import Draft, ModelRequest, ToolResult
 
 NOT_FOR_THIS = ('This tool is not used for this kind of question. Answer from the fact cards and results you have, '
@@ -16,6 +18,14 @@ MAX_CALLS_PER_TURN = 8
 MAX_CALLS_PER_STEP = 4
 
 
+def query_of(call):
+    """What a lookup asks, whatever order the model wrote its arguments in."""
+    try:
+        return call.name, json.dumps(json.loads(call.arguments), sort_keys=True, ensure_ascii=False)
+    except ValueError:
+        return call.name, call.arguments
+
+
 def gated(call, route, state, *, ran=(), in_step=0):
     """The error a withheld call returns, or None when the call may run. `ran` holds the (name, arguments) pairs that
     already ran in this turn and `in_step` how many calls this model step made before this one."""
@@ -23,7 +33,7 @@ def gated(call, route, state, *, ran=(), in_step=0):
         return NOT_FOR_THIS
     if call.name in _CITY_TOOLS and state.city is None:
         return NEEDS_CITY
-    if (call.name, call.arguments) in ran:
+    if query_of(call) in ran:
         return ALREADY_LOOKED_UP
     if len(ran) >= MAX_CALLS_PER_TURN or in_step >= MAX_CALLS_PER_STEP:
         return TOO_MANY
@@ -55,7 +65,7 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
         for index, call in enumerate(turn.tool_calls):
             withheld = gated(call, route, state, ran=ran, in_step=index)
             if withheld is None:
-                ran.append((call.name, call.arguments))
+                ran.append(query_of(call))
                 result = ports.tools.call(call, request, state)
             else:
                 result = ToolResult(withheld, ok=False)

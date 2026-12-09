@@ -28,6 +28,7 @@ QUESTION = 'First time in China, any tips?'
 ANSWER = 'Start in one city and leave time for its neighbourhoods and museums.'
 AFTER_LOOKUP = 'Set up a payment app before you land; cards work in fewer places.'
 ALL_TOOLS = [tool['function']['name'] for tool in NATIONAL_TOOLS]
+CUT_OFF = object()
 
 
 class Lines(logging.Handler):
@@ -58,6 +59,8 @@ def check_harness(api, headers, database, auth, subject, scope, memory, root):
          [[dict(index=0, id='local-visitor', type='function', function=dict(name='visitor_fact', arguments='{"topic":"payment"}'))],
           AFTER_LOOKUP], 'new'),
         ('program', listed, 'Who are you?', [], 'new'),
+        # The supplier's output is cut off: the RUN ends unknown as the worker decides, and the old chain is not asked.
+        ('cut-off', listed, QUESTION, [CUT_OFF], 'new'),
     )
     for tag, environment, text, turns, chain in cases:
         budget = AuthorizationBudget(root / tag, clock=lambda: datetime(2026, 11, 18, tzinfo=timezone.utc))
@@ -83,10 +86,10 @@ def check_harness(api, headers, database, auth, subject, scope, memory, root):
             turn = pending.pop(0)
             yield _M4_REQUEST_SENT
             observation['http_status'] = 200
-            called = not isinstance(turn, str)
+            called = turn is not CUT_OFF and not isinstance(turn, str)
             value = dict(id=mid + '-' + str(len(packets)), model=M4_MODEL,
-                         choices=[dict(index=0, delta={'tool_calls': turn} if called else {'content': turn},
-                                       finish_reason='tool_calls' if called else 'stop')],
+                         choices=[dict(index=0, delta={'tool_calls': turn} if called else {'content': 'Start in' if turn is CUT_OFF else turn},
+                                       finish_reason='length' if turn is CUT_OFF else 'tool_calls' if called else 'stop')],
                          usage=dict(prompt_tokens=100, completion_tokens=20, total_tokens=120,
                                     prompt_tokens_details=dict(cached_tokens=64)))
             yield ('data: ' + json.dumps(value, ensure_ascii=False) + '\n\ndata: [DONE]\n\n').encode('utf-8')
@@ -98,6 +101,15 @@ def check_harness(api, headers, database, auth, subject, scope, memory, root):
                     os.environ.pop(name, None)
             outcome, = worker.process()
         assert pending == [], (tag, 'canned turns left', len(pending))
+        if tag == 'cut-off':
+            # One model call, by the new chain; its journal row stays an unknown attempt; nothing was answered twice.
+            assert outcome.status == 'unknown' and len(packets) == 1, (tag, outcome.status, len(packets))
+            assert packets[0]['messages'][0]['content'].startswith(prompt.SYSTEM_PROMPT)
+            assert [(row['kind'], row['state']) for row in budget.inspect()] == [('model', 'INTENT')]
+            assert not any(line.startswith('LIO_HARNESS_TURN') for line in audit.lines), audit.lines
+            failed = api.get('/v2/lio/timeline', headers=headers, params={'conversation_id': cid}).json()['messages'][0]
+            assert failed['status'] == 'failed' and not failed['answer']
+            continue
         assert outcome.status == 'completed' and outcome.proposal_id is None, (tag, outcome.status)
         signed = api.get('/v2/lio/timeline', headers=headers, params={'conversation_id': cid})
         assert signed.status_code == 200
@@ -152,7 +164,7 @@ def check_harness(api, headers, database, auth, subject, scope, memory, root):
                 'SELECT kind FROM cj_run_event WHERE scope=%s AND run_id=%s ORDER BY sequence', (scope, binding.run_id)).fetchall()]
         assert kinds[0] == 'started' and kinds[-2:] == ['text_delta', 'completed'], (tag, kinds)
     logging.getLogger('cj_usage.audit').removeHandler(audit)
-    print('PASS new Lio chain through the real worker: answered, tool round, program reply; off and unlisted stay on the old chain',
+    print('PASS new Lio chain through the real worker: answered, tool round, program reply, cut-off output unknown; off and unlisted stay on the old chain',
           flush=True)
 
 

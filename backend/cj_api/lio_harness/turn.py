@@ -11,7 +11,9 @@ from .compose import compose
 from .context import assemble
 from .facts import collect_cards
 from .failure import GiveConservative, conservative_text, decide
-from .gate import fixed_lines, safety_gate
+from dataclasses import replace
+
+from .gate import fixed_lines, safe_text, safety_gate
 from .intents import TABLE_VERSION
 from .loop import run_loop
 from .packs import PACKS
@@ -97,4 +99,5 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         context = context.with_feedback(draft, action.feedback)
         effort = action.effort or effort
         attempt += 1
+    reply = replace(reply, text=safe_text(reply.text, request, gate))
     return _finish(ports, request, TurnResult('reply', reply, trace=trace))

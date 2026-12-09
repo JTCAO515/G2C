@@ -249,16 +249,25 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 - `HarnessDispatch(legacy, database, *, enabled=, mask=, memory_intent=, programs=, trace=)`：包在 worker 的 `lio_planning` 外面（`scripts/run_worker.py` 组装处）。开关关时 `execute` 原样转给旧对象；其余属性（`scene_context`、`answer_context`、`legacy` 等）一律是旧对象的。
 - 开关开且账号在名单里时的顺序：账号要有原生回合档（`MODEL-TOOL-TURN-STREAM` 或缓冲档）和全国工具，否则退回 → 读状态 → 只用规则路由一次 → 规划类或没有处理程序的程序类意图退回（这时还没有任何计量调用）→ 确认城市 → `handle_turn` → 把来源、正文、`completed` 写成 RUN 事件。
 - 退回旧链路的三种情况都留一条审计行 `LIO_HARNESS_TURN run_id=… outcome=declined:…|error:… intent=…`；新链路答了的轮次 `outcome` 是 `answered`、`answered_after_retry`、`conservative`、`program`、`fixed`。审计行不带任何文本。
-- `WorkerModel`（`ModelPort`）：经注册出口 `model.tool_turn` 调模型，键是 `model.tool_turn.N`；每次调用前照旧走 `worker._model_history`（记忆围栏）；assistant 消息原样回传。
+- `WorkerModel`（`ModelPort`）：经注册出口 `model.tool_turn` 调模型，键是 `model.tool_turn.N`；每次调用前照旧走 `worker._model_history`（记忆围栏），并带上历史里每条旅客原话的引用，这一轮进行中有消息被撤回或擦除时调用会被拦下；assistant 消息原样回传。
 - `WorkerTools`（`ToolPort`）：定义就是 `worker.tools.national_tools`；执行经 `canonical_tool` 和 `tool.place`、`tool.weather`、`tool.fact`、`tool.visitor_fact` 出口，结果按旧链路的办法整形（`_lio_tool_result`），进度和来源事件与旧链路同形。参数不合规、工具自身失败（`ProviderUnknown`、`ProviderFailed`）都变成给模型的说明，这一轮继续；预算和授权类异常原样抛出。
 - 整轮追踪：默认的 `TracePort` 是 `TraceStore`，每轮调一次 `cj_trace.record(binding, 'note', 'harness.turn', ...)`（#2646）。存进去的是瘦身后的记录（`slim_trace`）：每次模型和工具调用只留操作键（`model.tool_turn.N`、`tool.N.M`，和追踪表里该次注册调用的那一行对应）、步数、思考档、token 数，工具另留入参和返回；完整的消息不再存第二遍。追踪包没合并、账号不在追踪名单里时什么也不做。
 - 回答写完后照旧链路普通回答的收尾：`completed` 之前发这句话的记忆抽取（`worker.lio_memory.extract`），之后发布；固定身份回答不抽取。
 - 模型出口抛出的异常不吞。只有“还没有开始任何计量调用、也没有写任何事件”时出的错才退回旧链路。
 - `ConversationState`：最小的 `StatePort`，读本对话的旅客原话和 Lio 的回答（和旧链路同一个读法，停用过记忆时用占位句）。段快照、按天整理、旅客档案、行程由 #2654 的 `cj_api/lio_state.py` 接替。
-- 已确认城市：取旅客最后提到的城市名（本条消息、之前的消息、对话的规划上下文），经注册出口 `tool.lio_city.1` 解析到唯一一个行政区才算数。城市名表只有 14 个城市，是权宜之计，等工具自己带城市参数（#2735）后去掉。
-- 当前这句话在构造 `TurnRequest` 时过 `mask`（S-5 的遮盖函数，默认不遮），和历史用同一个函数，下一轮它进历史时字节不变。
+- 已确认城市：取旅客最后提到的城市名（本条消息、之前的消息、对话的规划上下文），经注册出口 `tool.lio_city.1` 解析到唯一一个行政区才算数。城市名表只有 14 个城市，夹在路名、河名、菜名里的不算（“南京路”“北京烤鸭”），是权宜之计，仍可能认错，等工具自己带城市参数（#2735）后去掉。城市解析算在每个 RUN 的 8 次工具额度里。
+- 当前这句话在构造 `TurnRequest` 时过 `mask`（S-5 的遮盖函数，默认不遮），历史里的旅客原话过同一个函数，所以同一句话每一轮送出去的字节相同。`mask` 现在没有人传：`CJ_LIO_HARNESS_PII_MASK`、`CJ_LIO_HARNESS_DECLINE` 两个开关只登记了名字，由 S 线的函数自己读。
+- 追踪写入失败不影响回答：只留一条审计行 `LIO_HARNESS_TRACE_FAILED`。
+- 端到端测试 `backend/cj_api/tests/lio_harness_pg.py`：真实的 worker、数据库、计量出口和签名时间线，只有服务商的网络是假的。覆盖开关关、账号不在名单、普通回答、一轮工具调用、固定身份回答、模型输出被截断（RUN 以未知结束，不退回旧链路）。
 
-和旧链路的普通回答相比，新链路答的轮次现在没有这些，切换前（#2657）逐项定去留：回答下方的追问按钮和工具卡片（一屏两个气泡的布局）、地点实体链接、“用了哪些记忆”标记、记忆同意提示、忌口类的固定提醒行（由 S 线的检查接替）、任务指导调用。
+安全上和旧链路保持一致的两处（在 #2661 的检查接替之前由 `gate.safe_text` 做，逐字复用 `lio_safety` 审过的函数，不看 `CJ_LIO_SAFETY_LINES`）：对话里说过食物过敏（或旅客档案有安全字段）时，回答里“尝一点试试”的建议被删掉并换成固定提醒；回答缺少的必说行（急症电话、忌口提醒等）补在末尾。
+
+和旧链路的普通回答相比，新链路答的轮次现在没有这些，切换前（#2657）逐项定去留：
+
+- App 上看得见的：回答下方的追问按钮和工具卡片（一屏两个气泡的布局）、地点实体链接、“用了哪些记忆”标记、记忆同意提示、入境按钮；回答整段出现，不再逐字流出。
+- 回答内容上的：入境规则的代码直答（新链路把同一份规则作为事实卡交给模型转述）、过境免签的专门处理、回答里的链接与事实卡来源的核对、开场自我介绍的过滤、“今天、明天”天气的日期改写（模型自己填日期）、独立问题不带历史的处理、任务指导调用。
+- 账号范围：没有原生回合档、没有全国工具、或者绑定了运行时候选文本的账号，新链路不接，退回旧链路。
+- 运维：发布工具 `s-worker-flag.sh` 还不认识这五个开关名，香港要写值之前先补（#2657）。
 
 来自 provider 的三项（provider 的改动在另一个 PR，c0 槽；它合并之前这三项只是没有，不会出错）：
 

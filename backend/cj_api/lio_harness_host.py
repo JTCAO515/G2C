@@ -37,6 +37,8 @@ _audit = logging.getLogger('cj_usage.audit')
 CHINA = ZoneInfo('Asia/Shanghai')
 BAD_ARGUMENTS = ('The arguments of this lookup were not valid, so it was not made. Use exactly the fields in the tool '
                  'definition, or answer without this lookup and say what you could not confirm.')
+TOO_MANY_LOOKUPS = ('Too many lookups for one answer; this one was not made. Answer from the results you have and say what '
+                    'they do not cover.')
 LOOKUP_FAILED = ('This lookup failed just now and returned nothing. Answer from what you have and say what you could not '
                  'confirm; do not make the same lookup again.')
 ACTIVITY = {'place': 'checking_places', 'weather': 'checking_weather', 'fact': 'checking_travel_information',
@@ -49,12 +51,30 @@ CITY_TERMS = (('北京', ('beijing',)), ('上海', ('shanghai',)), ('成都', ('
               ('昆明', ('kunming',)), ('桂林', ('guilin',)))
 
 
+# A city name that is part of another name is not where the traveler is: 南京路 is a street in Shanghai, 北京烤鸭 a dish.
+NOT_THE_CITY = ('路', '东路', '西路', '南路', '北路', '中路', '街', '大道', '大街', '河', '门', '啤酒', '烤鸭', '菜', '话')
+NOT_THE_CITY_WORDS = ('road', 'street', 'avenue', 'river', 'duck', 'beer', 'gate', 'cuisine', 'style', 'opera', 'dialect')
+
+
+def _last(text, term, followers, *, word=False):
+    """Where `term` is written last in `text` as a city, or -1: an occurrence followed by one of `followers` is skipped."""
+    position = len(text)
+    while True:
+        position = text.rfind(term, 0, position)
+        if position < 0:
+            return -1
+        rest = text[position + len(term):]
+        if not (rest.lstrip().startswith(followers) if word else rest.startswith(followers)):
+            return position
+
+
 def city_term(texts):
     """The city name written last, in the newest of these texts that names one (texts: newest first); else None."""
     for text in texts:
         folded = text.casefold().replace('’', "'")
         words = ' ' + ''.join(c if c.isalnum() or c == "'" else ' ' for c in folded) + ' '
-        found = [(max(text.rfind(name), *(words.rfind(' ' + alias + ' ') for alias in aliases)), name)
+        found = [(max(_last(text, name, NOT_THE_CITY),
+                      *(_last(words, ' ' + alias + ' ', NOT_THE_CITY_WORDS, word=True) for alias in aliases)), name)
                  for name, aliases in CITY_TERMS]
         position, name = max(found)
         if position >= 0:
@@ -67,7 +87,8 @@ class _Run:
 
     def __init__(self, worker, binding, state):
         self.worker, self.binding, self.state, self.first = worker, binding, state, state
-        self.model_calls = self.step_tools = self.begun = 0
+        self.model_calls = self.step_tools = self.begun = self.lookups = 0
+        self.refs = ()  # the earlier originals whose text is in the model input: the Memory fence checks them
 
     def event(self, kind, value=''):
         self.state = self.worker._event(self.binding, self.state, kind, value)
@@ -88,7 +109,11 @@ class WorkerModel:
         named = ({'effort': request.effort} if effort_enabled() and any(f.name == 'effort' for f in fields(ModelInput)) else {})
         filtered = getattr(provider, 'content_filtered', None)
         messages = [dict(message) for message in request.messages]
-        run.worker._model_history(run.binding, messages, request.system)
+        # As the old answer path does: the erasure fence gets the references of every earlier original it is sent.
+        if run.refs:
+            run.worker._model_history(run.binding, messages, request.system, message_refs=run.refs)
+        else:
+            run.worker._model_history(run.binding, messages, request.system)
         native_reply = {}
         key = 'model.tool_turn.' + str(run.model_calls)
         run.model_calls += 1
@@ -143,6 +168,11 @@ class WorkerTools:
             name, arguments = canonical_tool(call.name, call.arguments, city=self.city)
         except (ProviderUnknown, ValueError, KeyError, TypeError, StopIteration):
             return ToolResult(BAD_ARGUMENTS, ok=False)
+        # The old chain's allowance for one RUN, the city lookup included (real_services.MAX_TOOLS_PER_RUN).
+        from .lio_harness.loop import MAX_CALLS_PER_TURN
+        if run.lookups >= MAX_CALLS_PER_TURN:
+            return ToolResult(TOO_MANY_LOOKUPS, ok=False)
+        run.lookups += 1
         key = 'tool.' + str(run.model_calls - 1) + '.' + str(run.step_tools)
         run.step_tools += 1
         run.begun += 1
@@ -212,16 +242,20 @@ class ConversationState:
     def __init__(self, planning, database, binding, original):
         self.planning, self.database, self.binding, self.original = planning, database, binding, original
 
-    def load(self, request):
+    def load(self, request, mask=None):
+        """(state, the conversation's planning context, the references of the earlier originals in the history)."""
         from .lio_dialogue_history import alternate, read_answers
         from .lio_planning_grounding import PlanningTurn
         texts, refs, previous = self.planning.context(self.binding, PlanningTurn(request.text, request.today), answer_only=True)
         texts = list(texts)
         replies, answered = read_answers(self.database, self.binding, [ref['message_id'] for ref in refs])
         earlier = alternate([], texts, refs, replies, answered, request.locale)[:-1]
-        history = tuple(HistoryTurn('traveler' if message['role'] == 'user' else 'lio', message['content']) for message in earlier)
+        # The traveler's earlier words get the same masking as the current message, so each is the same bytes on
+        # every turn it is sent.
+        history = tuple(HistoryTurn('traveler', message['content'] if mask is None else mask(message['content']))
+                        if message['role'] == 'user' else HistoryTurn('lio', message['content']) for message in earlier)
         waiting = type(previous) is dict and previous.get('status') == 'needs_details'
-        return TurnState(history=history, legacy_planning_open=waiting), previous
+        return TurnState(history=history, legacy_planning_open=waiting), previous, tuple(refs)
 
     def commit(self, request, result):
         pass
@@ -245,6 +279,8 @@ def slim_trace(trace):
     exact input and output, so a call here keeps only what ties it to that row (the operation key, within this RUN)
     and what the row does not have: the step, the effort, the token counts, and for a tool what was asked and what
     the model was told (a withheld call has no row at all)."""
+    # A call the tool port answered without dispatching (arguments refused, allowance used up) has no row either.
+    undispatched = (BAD_ARGUMENTS, TOO_MANY_LOOKUPS)
     calls, model_index, tool_index = [], -1, 0
     for call in trace.get('calls', ()):
         if call['kind'] == 'model':
@@ -256,7 +292,7 @@ def slim_trace(trace):
                               cache_miss_tokens=call['cache_miss_tokens']))
         else:
             key = None
-            if not call['withheld']:
+            if not call['withheld'] and not (call['ok'] is False and call['content'] in undispatched):
                 key, tool_index = 'tool.' + str(model_index) + '.' + str(tool_index), tool_index + 1
             calls.append(dict(kind='tool', key=key, step=call['step'], name=call['name'], arguments=call['arguments'],
                               ok=call['ok'], withheld=call['withheld'], content=call['content']))
@@ -275,8 +311,12 @@ class TraceStore:
             import cj_trace
         except ImportError:
             return
-        cj_trace.record(self.binding, 'note', 'harness.turn', input=slim_trace(trace), output=trace.get('outcome'), status='ok',
-                        meta={key: trace.get(key) for key in ('chain', 'prompt', 'intents')})
+        try:
+            cj_trace.record(self.binding, 'note', 'harness.turn', input=slim_trace(trace), output=trace.get('outcome'),
+                            status='ok', meta={key: trace.get(key) for key in ('chain', 'prompt', 'intents')})
+        except Exception as error:
+            # Best effort: an answer already paid for is never lost to its own trace.
+            _audit.info('LIO_HARNESS_TRACE_FAILED run_id=%s error=%s', self.binding.run_id, type(error).__name__)
 
 
 class HarnessDispatch:
@@ -287,7 +327,12 @@ class HarnessDispatch:
 
     def __getattr__(self, name):
         # Everything but `execute` is the old object's: scene_context, answer_context, safety_originals, legacy, ...
-        return getattr(self._old, name)
+        # (`_old` itself is read without coming back here, so a copy that has no state yet fails plainly.)
+        try:
+            old = object.__getattribute__(self, '_old')
+        except AttributeError:
+            raise AttributeError(name) from None
+        return getattr(old, name)
 
     def execute(self, worker, binding, state, text, original):
         if not self._enabled(binding.scope):
@@ -317,6 +362,10 @@ class HarnessDispatch:
         tools = worker.tools
         if tools is None or binding.scope not in {scope_for(ISSUER, subject) for subject in tools.services.national_subjects}:
             return None
+        # An account bound to runtime candidate text has its answer prompt rewritten from the old prompt's own anchors;
+        # the new prompt has none of them and every call would end unknown.
+        if getattr(tools, 'runtime_fragments', None) is not None:
+            return None
         if binding.scope in tools.buffered_streaming_scopes:
             return M4_NATIVE_TURN_BUFFERED
         if binding.scope in tools.streaming_scopes:
@@ -335,7 +384,7 @@ class HarnessDispatch:
         request = TurnRequest(binding.run_id, binding.scope, binding.message_id, text if self._mask is None else self._mask(text),
                               original.locale, today)
         inner = ConversationState(getattr(self._old, 'legacy', self._old), self.database, binding, original)
-        state, previous = inner.load(request)
+        state, previous, run.refs = inner.load(request, self._mask)
         programs = {**BUILT_IN_PROGRAMS, **self._programs}
         # Routed once here, by rules only, so a turn that goes back to the old chain has begun no metered call.
         route = route_intent(request, state, safety_gate(request, state), memory_intent=self._memory_intent)
@@ -384,6 +433,7 @@ class HarnessDispatch:
         if term is None:
             return None
         run.begun += 1
+        run.lookups += 1
         try:
             resolution = run.worker.tools.resolve_city(run.worker, run.binding, dict(query=term, normalized_name=None, province=None))
         except (ProviderUnknown, ProviderFailed) as error:

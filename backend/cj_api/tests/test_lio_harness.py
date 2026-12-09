@@ -362,12 +362,45 @@ class Turn(unittest.TestCase):
 
     def test_a_tool_without_a_city_tells_the_model_what_to_do(self):
         """#2655: the old chain failed the whole RUN here (real_services.py, unconfirmed_destination)."""
-        wired = ports([call('place_search', '{"keyword":"vegetarian"}'), 'Which city are you in?'])
-        result = handle_turn(ask('Any vegetarian restaurant nearby?'), wired)
+        wired = ports([call('place_search', '{"keyword":"noodle"}'), 'Which city are you in?'])
+        result = handle_turn(ask('Any noodle restaurant nearby?'), wired)
         self.assertEqual(result.reply.text, 'Which city are you in?')
         self.assertEqual(wired.tools.calls, [])
         self.assertEqual(wired.model.requests[1].messages[-1]['content'], loop.NEEDS_CITY)
         self.assertTrue(result.trace['calls'][1]['withheld'])
+
+    def test_the_same_turn_with_a_diet_word_also_gets_the_reviewed_reminder(self):
+        """The question the test above used until #2814. With a dietary word the answer is the model's sentence and
+        then the reviewed reminder line of lio_safety, word for word; the lookup is withheld just the same."""
+        from cj_message.lio_safety import supplement
+        question = 'Any vegetarian restaurant nearby?'
+        reminder = supplement(question, 'Which city are you in?', 'en')
+        self.assertTrue(reminder.startswith('\n\n') and 'tell the staff' in reminder)
+        wired = ports([call('place_search', '{"keyword":"vegetarian"}'), 'Which city are you in?'])
+        result = handle_turn(ask(question), wired)
+        self.assertEqual(result.reply.text, 'Which city are you in?' + reminder)
+        self.assertEqual(wired.tools.calls, [])
+        self.assertEqual(wired.model.requests[1].messages[-1]['content'], loop.NEEDS_CITY)
+        self.assertTrue(result.trace['calls'][1]['withheld'])
+
+    def test_safe_text_takes_out_tasting_advice_only_with_an_allergy_and_adds_only_what_is_missing(self):
+        from cj_api.lio_harness.gate import safe_text
+        from cj_message.lio_safety import strip_tasting, supplement
+        advice = 'Ask the staff. You can taste a small bite first to see how you react.'
+        plain = ask('What street food should I try?')
+        # No allergy anywhere: the text is left alone (this is the old path's behaviour too).
+        self.assertEqual(safe_text(advice, plain, safety_gate(plain, TurnState())), advice)
+        said = TurnState(history=(HistoryTurn('traveler', 'I am allergic to peanuts'), HistoryTurn('lio', 'Noted.')))
+        self.assertEqual(safe_text(advice, plain, safety_gate(plain, said)),
+                         strip_tasting(advice, 'en') + supplement(plain.text, strip_tasting(advice, 'en'), 'en'))
+        self.assertNotIn('taste a small bite', safe_text(advice, plain, safety_gate(plain, said)))
+        # An answer that already says the must-say things gains nothing.
+        lost = ask('I lost my passport in a taxi')
+        lines = supplement(lost.text, '', 'en').strip()
+        self.assertEqual(safe_text(lines, lost, safety_gate(lost, TurnState())), lines)
+        # A fixed program reply is not touched: who-are-you stays the approved text.
+        from cj_message.lio_context import IDENTITY_EN
+        self.assertEqual(handle_turn(ask('Who are you?'), ports([])).reply.text, IDENTITY_EN)
 
     def test_a_tool_outside_the_intent_is_withheld(self):
         wired = ports([call('place_search', '{"keyword":"bank"}'), 'Cash works in most shops.'], state=TurnState(city=City('上海', '310000')))
@@ -405,6 +438,17 @@ class Turn(unittest.TestCase):
         route = Route(intents.BY_KEY['general'])
         self.assertEqual(loop.gated(call('place_search', 'new'), route, city, ran=ran), loop.TOO_MANY)
         self.assertIsNone(loop.gated(call('place_search', 'new'), route, city, ran=ran[:-1]))
+
+    def test_the_same_lookup_with_its_arguments_in_another_order_is_the_same_lookup(self):
+        """Review of #2814: the repeat was told apart by the argument text, so reordered keys were looked up and metered twice."""
+        city = TurnState(city=City('上海', '310000'))
+        first = call('weather', '{"start_date":"2026-12-10","end_date":"2026-12-10"}')
+        again = call('weather', '{"end_date": "2026-12-10", "start_date": "2026-12-10"}', id='call-2')
+        wired = ports([first, again, 'Light rain.'], state=city, table={'weather': ToolResult('{"forecast":"light rain"}')})
+        handle_turn(ask('Will it rain tomorrow?'), wired)
+        self.assertEqual(len(wired.tools.calls), 1)
+        self.assertEqual(loop.query_of(first), loop.query_of(again))
+        self.assertEqual(loop.query_of(call('weather', 'not json')), ('weather', 'not json'))
 
     def test_an_unreadable_rules_file_does_not_fail_the_turn(self):
         from unittest import mock

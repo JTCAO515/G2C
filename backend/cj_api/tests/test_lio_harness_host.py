@@ -53,7 +53,7 @@ class Worker:
         return dict(status='resolved', candidates=[self._city])
 
     def _model_history(self, binding, messages, system, **options):
-        self.histories.append((list(messages), system))
+        self.histories.append((list(messages), system, options))
 
     def _event(self, binding, state, kind, value=''):
         self.events.append((kind, value))
@@ -137,6 +137,11 @@ class SwitchOff(unittest.TestCase):
         inner.legacy, inner.exploration = 'national planning', 'exploration'
         wrapped = host.HarnessDispatch(inner, 'database')
         self.assertEqual((wrapped.legacy, wrapped.exploration), ('national planning', 'exploration'))
+        # An object that has no state yet (a copy being built) fails plainly, not by recursing.
+        import copy
+        self.assertEqual(copy.copy(wrapped).legacy, 'national planning')
+        with self.assertRaises(AttributeError):
+            object.__new__(host.HarnessDispatch).legacy
 
 
 class Answered(unittest.TestCase):
@@ -159,7 +164,11 @@ class Answered(unittest.TestCase):
         self.assertEqual([m['content'] for m in argument.messages[:3]], ['Is the Bund far?', 'reply 0', 'What should I wear to a temple?'])
         self.assertIn('No destination city is confirmed.', argument.messages[3]['content'])
         # The Memory fence sees every model call's input, as in the old answer path.
-        self.assertEqual(worker.histories, [(argument.messages, prompt.SYSTEM_PROMPT)])
+        # ... with the references of the earlier originals it is sent, so a message erased meanwhile stops the call.
+        self.assertEqual(worker.histories, [(argument.messages, prompt.SYSTEM_PROMPT, dict(message_refs=(dict(message_id='m-0'),)))])
+        first = Worker(['ok'])
+        run('What should I wear to a temple?', first)
+        self.assertEqual(first.histories[0][2], {})
 
     def test_fact_card_sources_are_written_before_the_text(self):
         worker = Worker(['Book ahead on the official site.'])
@@ -209,6 +218,29 @@ class Answered(unittest.TestCase):
         run('My passport is E12345678, is the Forbidden City worth it?', worker, mask=lambda text: text.replace('E12345678', '[number]'))
         self.assertEqual(worker.operations[0][2].messages[0]['content'], 'My passport is [number], is the Forbidden City worth it?')
         self.assertNotIn('E12345678', json.dumps(worker.operations[0][2].messages))
+        # The same words are the same bytes when they come back as history on the next turn.
+        worker = Worker(['ok'])
+        run('thanks', worker, Legacy(texts=['My passport is E12345678']), mask=lambda text: text.replace('E12345678', '[number]'))
+        self.assertEqual(worker.operations[0][2].messages[0]['content'], 'My passport is [number]')
+        self.assertNotIn('E12345678', json.dumps(worker.operations[0][2].messages))
+
+    def test_with_an_allergy_in_the_conversation_tasting_advice_never_reaches_the_traveler(self):
+        """Review of #2814: the old answer path removes this advice and appends the reminder lines; so does the new one."""
+        from cj_message.lio_safety import strip_tasting, supplement
+        advice = 'Ask the staff. You can taste a small bite first to see how you react.'
+        self.assertNotEqual(strip_tasting(advice, 'en'), advice, 'the reviewed filter removes this sentence')
+        worker = Worker([advice])
+        run('What street food should I try?', worker, Legacy(texts=['I am allergic to peanuts']))
+        shown = worker.events[0][1]
+        self.assertNotIn('taste a small bite', shown)
+        self.assertEqual(shown, strip_tasting(advice, 'en') + supplement('What street food should I try?', strip_tasting(advice, 'en'), 'en'))
+        # A dietary question gets the reviewed reminder line the answer lacks, whatever CJ_LIO_SAFETY_LINES says.
+        question = 'I am allergic to peanuts, what should I watch for when ordering?'
+        line = supplement(question, 'Stick to steamed dishes.', 'en')
+        self.assertTrue(line.strip())
+        worker = Worker(['Stick to steamed dishes.'])
+        run(question, worker)
+        self.assertEqual(worker.events[0], ('text_delta', 'Stick to steamed dishes.' + line))
 
     def test_who_are_you_is_answered_without_a_model_call(self):
         from cj_message.lio_context import IDENTITY_EN
@@ -301,6 +333,19 @@ class Tools(unittest.TestCase):
         run('Will it rain in Shanghai tomorrow?', worker)
         self.assertEqual([registration for _, registration, _ in worker.operations], ['model.tool_turn', 'model.tool_turn'])
         self.assertEqual(worker.operations[1][2].messages[-1]['content'], host.BAD_ARGUMENTS)
+
+    def test_the_city_lookup_counts_towards_the_runs_allowance(self):
+        from cj_api.lio_harness import loop
+        self.assertEqual(loop.MAX_CALLS_PER_TURN, 8)
+        searches = [[call('place_search', dict(keyword='k%d' % (step * 4 + n), city='310000', page=1, page_size=5), id='c%d' % (step * 4 + n))
+                     for n in range(4)] for step in range(2)]
+        place = dict(query={}, outcome='found', places=[], routes=[], source=None)
+        worker = Worker([*searches, 'Here is what I found.', 'unused'], city=SHANGHAI, tools_table={'tool.place': place})
+        run('How do I get to the Bund in Shanghai by metro?', worker)
+        dispatched = [key for key, registration, _ in worker.operations if registration.startswith('tool.')]
+        # One allowance went to confirming the city: seven lookups run, the eighth is told why not.
+        self.assertEqual(len(dispatched), 7)
+        self.assertEqual(worker.operations[-1][2].messages[-1]['content'], host.TOO_MANY_LOOKUPS)
 
     def test_the_tool_list_is_the_one_the_registered_exit_sends(self):
         worker = Worker(['ok'])
@@ -406,6 +451,27 @@ class Trace(unittest.TestCase):
         self.assertEqual([n[3]['output'] for n in self.traced('Who are you?', Worker([]))], ['program'])
         self.assertEqual(self.traced('Plan 3 days in Shanghai for me', Worker([])), [])
 
+    def test_a_trace_that_cannot_be_written_never_costs_the_answer(self):
+        import sys
+
+        def refuse(*args, **fields):
+            raise RuntimeError('trace store down')
+        worker = Worker(['ok'])
+        with mock.patch.dict(sys.modules, {'cj_trace': SimpleNamespace(record=refuse)}):
+            outcome, lines = logged(self, lambda: run('What should I wear to a temple?', worker))
+        self.assertEqual(worker.events, [('text_delta', 'ok'), ('completed', '')])
+        self.assertEqual(lines, ['LIO_HARNESS_TRACE_FAILED run_id=run-1 error=RuntimeError',
+                                 'LIO_HARNESS_TURN run_id=run-1 outcome=answered intent=general'])
+
+    def test_a_call_that_was_never_dispatched_has_no_key_and_the_next_one_keeps_its_own(self):
+        script = [[call('weather', dict(when='tomorrow')), call('weather', dict(start_date='2026-12-10', end_date='2026-12-10'), id='call_2')],
+                  'Light rain tomorrow.']
+        worker = Worker(script, city=SHANGHAI, tools_table={'tool.weather': WEATHER})
+        (_, _, _, fields), = self.traced('Will it rain in Shanghai tomorrow?', worker)
+        self.assertEqual([(c['kind'], c['key']) for c in fields['input']['calls']],
+                         [('model', 'model.tool_turn.0'), ('tool', None), ('tool', 'tool.0.0'), ('model', 'model.tool_turn.1')])
+        self.assertEqual([key for key, registration, _ in worker.operations if registration == 'tool.weather'], ['tool.0.0'])
+
     def test_without_the_trace_package_nothing_happens(self):
         import sys
         worker = Worker(['ok'])
@@ -445,8 +511,10 @@ class BackToTheOldChain(unittest.TestCase):
         self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=declined:no_program intent=memory_command'])
 
     def test_an_account_without_a_native_turn_or_the_nationwide_tools_goes_back(self):
-        for options in (dict(buffered=False), dict(national=False)):
+        for options in (dict(buffered=False), dict(national=False), dict(fragments=b'runtime candidate text')):
+            fragments = options.pop('fragments', None)
             worker = Worker([], **options)
+            worker.tools.runtime_fragments = fragments
             legacy = Legacy(error=AssertionError('nothing is read for such an account'))
             outcome, lines = logged(self, lambda: run('Is the Forbidden City worth it?', worker, legacy))
             self.assert_old_chain(outcome, worker)
@@ -485,6 +553,10 @@ class NotSwallowed(unittest.TestCase):
 class CityTerm(unittest.TestCase):
     def test_the_city_written_last_in_the_newest_text_that_names_one(self):
         cases = ((('Will it rain in Shanghai tomorrow?',), '上海'), (('从北京到上海怎么走',), '上海'), (('先去上海再去北京',), '北京'),
+                 # Review of #2814: a city name inside a street, a river, a gate or a dish is not where the traveler is.
+                 (('南京路怎么走',), None), (('我在上海想吃北京烤鸭',), '上海'), (('苏州河边散步',), None), (('西安门在哪',), None),
+                 (('青岛啤酒好喝吗',), None), (('重庆路上有什么',), None), (('I am on Nanjing Road',), None),
+                 (('Where can I get Beijing duck in Shanghai?',), '上海'), (('南京路在上海',), '上海'), (('南京的南京路',), '南京'),
                  (('Is Xi’an cold?',), '西安'), (("Xi'an or Chengdu?",), '成都'), (('thanks', 'I am in Hangzhou now'), '杭州'),
                  (('What about Suzhou?', 'I am in Hangzhou now'), '苏州'), (('Is it far?',), None), ((), None),
                  # A name inside another word is not a city.
