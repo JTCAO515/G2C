@@ -87,9 +87,10 @@ uv run --locked python -B -m eval.multiturn inventory
 CJ_ENV=local uv run --locked python -B -m eval.multiturn run --chain local --profile hk-live \
     --mode fixture --ids gp-04 --reps 1 --judge fake --out <空目录>
 
-# 真模型：必须带批准记录。用 --shard 并行，再用 merge 合并
+# 真模型（或真评委）：必须带批准记录和硬费用上限 --max-cny（元，作答加评委，分片时写总数，每份拿 1/N）。
+# 够到上限就停在下一轮之前，summary 的 meta.stopped 写明。用 --shard 并行，再用 merge 合并（分片要齐、不重复）
 CJ_ENV=local uv run --locked python -B -m eval.multiturn run --chain local --profile hk-live --mode live \
-    --live-approval '<谁、何时、上限>' --splits optimize validate --reps 3 \
+    --live-approval '<谁、何时、上限>' --max-cny 120 --splits optimize validate --reps 3 \
     --judge dashscope --judge-model qwen-max --shard 1/6 --out <目录>/s1
 uv run --locked python -B -m eval.multiturn merge <目录>/s1 … <目录>/s6 --out <目录>/all
 ```
@@ -101,8 +102,9 @@ uv run --locked python -B -m eval.multiturn merge <目录>/s1 … <目录>/s6 --
   - 记忆状态；
   - 代码判据和评委判据的逐条结果与理由；
   - 费用；
+  - `degraded`：本段对话里之前有链路做不了的操作（记忆页操作、只今天），这一轮的状态不可信；
   - `model_inputs`，指向这一轮每次送给模型的完整请求体，存在 `model-inputs/`，包括系统提示、历史、事实卡和工具返回。
-- `summary.json`：汇总数字。
+- `summary.json`：汇总数字。`ledger` 分开记账：作答一侧按模型（DeepSeek、通义结构化调用）列调用数、token、金额，没有回执的调用按 ¥0.05 保守计入 `unpriced`；评委单列。
 - `report.md`：中文报告，包含总体通过率、连跑全对的比例、按来源、按分组、按失败类型的数字，以及每道不通过的题。
 
 **链路：**
@@ -110,14 +112,15 @@ uv run --locked python -B -m eval.multiturn merge <目录>/s1 … <目录>/s6 --
 - **开关组** 放在 `profiles/`：
   - `main-default`：代码默认值。
   - `hk-live`：照 `coord/notes/hk-switches-20261209.md`，即 C9 在 12-09 的只读读回。
-  - `new-chain`：继承 `hk-live`，再加 M 线新链路的开关。开关名没定之前拒跑。
+  - `new-chain`：继承 `hk-live`，再加 M 线新链路的开关 `CJ_LIO_HARNESS=1` 和 `CJ_LIO_HARNESS_SUBJECTS_JSON`（评测号名单）。接线票 #2687 合并前开关没有效果，执行器拒跑。
+- **授权时钟**：本机授权账本已过期，执行器给 `AuthorizationBudget` 注入固定时钟（JT 12-09 批准）。只在评测执行器里，只认 `m4-synthetic-*` 合成号、`CJ_ENV=local`、本次起的私有 PG，任一不满足就不组装；生产代码不改。
 - 真模型还要用到本机钥匙串里的三把密钥：`g2c-dashscope`、`g2c-amap-web-key` 已有，`g2c-deepseek` 还没有，要由 JT 放入。
 - `--chain module:factory` 可以接任意实现了 `runner.Chain` 的链路。`fake` 是不依赖数据库和模型的假链路，测执行器本身用。
 
 **本地组装与香港的差别：**
 - 本地没有香港的附近、酒店、交通、地铁、菜单、翻译中继。
 - 香港的记忆策略写在 env 里，没进仓库；本地按代码里 7 个偏好槽位、`max_bytes 4000` 近似。
-- 本地暂不支持三项：注入 Codex 剧本的资料（`fixture_context`）、第二个账号、记忆页上的停用和删除操作。用到这些的题记为“不适用”，不计入通过率的分母，在报告里单列。脚本里要在记忆页上操作的轮次照常发原话，结果里标出 `unsupported`。
+- 本地暂不支持三项：注入 Codex 剧本的资料（`fixture_context`）、第二个账号、记忆页上的停用和删除操作。用到这些的题记为“不适用”，不计入通过率的分母，在报告里单列。脚本里要在记忆页上操作的轮次照常发原话，结果里标出 `unsupported`，从那一轮起本段对话的判次标 `degraded`，报告里单列，并给出去掉它们之后的通过率。
 - 旧链路没有“只今天”这一选项，按“不点”处理，并在结果里标出。
 
 **评委：**
