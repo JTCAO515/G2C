@@ -39,7 +39,10 @@ empty = no fixed closed day), `opens` / `closes` / `last_entry` / `last_service`
 
 Not here (later steps of #2737): calling it from P4's `propose_ops` (F5-b, P4's own PR), the tool result and the
 bounded lookups of `edit_trip` (F5-c; the limits are in `RULES` already), weather and the #976 fields (F5-d).
-`booking_or_on_site` only advises booking (the data gives it no window yet).
+`booking_or_on_site` only advises booking (the data gives it no window yet). A sight over several days is not checked
+against opening hours. An item that ends before it starts on one day (refused by trip_ops, possible in old
+structured.3 documents) is taken as written. The holiday calendar (chinese-calendar) covers a year at a time: dates
+past it make a closed weekday unverified until the library is upgraded.
 """
 from dataclasses import dataclass
 from datetime import date, timedelta
@@ -200,15 +203,18 @@ def _hhmm(seconds):
 
 # ----------------------------------------------------------------------------------------------------------------
 def _overlap(document, items, ctx):
-    """Every pair of the day is compared when either item is in scope: a re-checked item against an untouched one."""
-    out = []
+    """Every pair of the day is compared when either item is in scope: a re-checked item against an untouched one.
+
+    Two items over the same days are reported once, on the first day they meet."""
+    out, seen = [], set()
     wanted = {item['id'] for item in items}
     spans = [(item, span) for item in document['items'] for span in _spans(item)]
     for i, (a, sa) in enumerate(spans):
         for b, sb in spans[i + 1:]:
             if a['id'] == b['id'] or sa[0] != sb[0] or (a['id'] not in wanted and b['id'] not in wanted):
                 continue
-            if _intersect(sa, sb):
+            if _intersect(sa, sb) and (a['id'], b['id']) not in seen:
+                seen.add((a['id'], b['id']))
                 out.append(Finding('overlap', 'overlap', CONFLICT, sa[0], (a['id'], b['id']),
                                    _pack(first_start=_hhmm(sa[1]), second_start=_hhmm(sb[1]))))
     return out
@@ -221,10 +227,12 @@ def _transfer(document, items, ctx):
     for day, a, b in _pairs(document):
         if a['id'] not in wanted and b['id'] not in wanted:
             continue
-        sa, sb = _span(a), _span(b)
-        if sa is None or sb is None or sa[2] is None or sb[1] < sa[2]:
+        # The next item only needs its start that day (a night train may end tomorrow). A first item that runs
+        # into the next day overlaps what follows it, which the overlap check reports.
+        sa, start = _span(a), _clock(_known(b['schedule']['start']['time']))
+        if sa is None or start is None or sa[2] is None or start < sa[2]:
             continue  # no gap to measure (unknown times), or an overlap the first check reports
-        gap = sb[1] - sa[2]
+        gap = start - sa[2]
         leg = legs.get((a['id'], b['id']))
         seen = ctx.legs.get((a['id'], b['id']))
         if leg is not None and leg.get('state') == 'estimated':

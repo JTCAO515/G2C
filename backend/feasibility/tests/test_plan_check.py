@@ -441,3 +441,25 @@ def test_a_closed_weekday_on_a_holiday_is_unverified():
     assert traveler_lines(result, holiday, 'zh')[-1] == '这些地方逢节假日是否照常闭馆未核实，以官方为准：第1天 故宫。'
     workday = doc([[('a', '故宫', '09:00', '12:00')]], '2027-10-11')
     assert codes(check_plan(workday, today=TODAY, facts=facts), 'closed') == [('closed_on_date', CONFLICT, ('a',))]
+
+
+def test_a_night_train_as_the_next_item_is_still_checked():
+    """Review of b2f9c42: the next item ends tomorrow; its start today is what the transfer needs."""
+    def plan():
+        document = doc([[('a', '鸟巢', '16:00', '17:00'), ('t', '夜车', '20:00', None, 'transport')], [('m', '早饭', '08:00', '09:00', 'meal')]])
+        document['items'][1]['schedule']['end'] = _event(2, '07:00')
+        structured_v4.validate_document(document)
+        return document
+    assert codes(check_plan(plan(), today=TODAY), 'transfer') == [('transfer_unverified', UNVERIFIED, ('a', 't'))]
+    tight = estimate(plan(), 'a', 't', 'transit', 180 * 60)
+    assert codes(check_plan(tight, today=TODAY), 'transfer') == [('transfer_too_tight', CONFLICT, ('a', 't'))]
+    fits = estimate(plan(), 'a', 't', 'transit', 170 * 60)
+    assert codes(check_plan(fits, today=TODAY), 'transfer') == []
+
+
+def test_two_items_over_the_same_days_overlap_once():
+    document = doc([[('t', '夜车', '20:00', None, 'transport'), ('h', '卧铺', '21:00', None, 'hotel')], []])
+    document['items'][0]['schedule']['end'] = _event(2, '07:00')
+    document['items'][1]['schedule']['end'] = _event(2, '06:00')
+    structured_v4.validate_document(document)
+    assert codes(check_plan(document, today=TODAY), 'overlap') == [('overlap', CONFLICT, ('t', 'h'))]
