@@ -114,7 +114,8 @@ enum LioLocalTranslation {
 
     /// Whether this attempt goes to the phone instead of the online service: only with the offline switch on and no
     /// connection. Voice is never local; it gets its own message.
-    static func usesPhone(offlineMode: Bool, isOffline: Bool) -> Bool { offlineMode && isOffline }
+    /// The connection is only asked about with the offline switch on, so a build with it off never starts the monitor.
+    static func usesPhone(offlineMode: Bool, isOffline: @autoclosure () -> Bool) -> Bool { offlineMode && isOffline() }
 
     /// Reads (for a photo) and translates on the phone. Returns the source lines and their translations, paired.
     static func run(text: [String], photo: Data?, source: LioTranslationLanguage, target: LioTranslationLanguage,
