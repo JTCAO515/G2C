@@ -46,11 +46,16 @@ def rejudge(rows, dialogues, judge, answers_dir, *, max_cny=None, on_row=None):
         dialogue = by_id.get(row['dialogue'])
         if dialogue is None:
             raise SystemExit(f"结果里的对话 {row['dialogue']} 不在题集里（题集变了？）")
-        if row.get('verdict') == 'not_applicable':
+        if row.get('verdict') == 'not_applicable' and 'amap_cap' not in row.get('flags', ()):
             out.append(dict(row))
             continue
         key, turn = _turns(dialogue)[(row['session'], row['turn'])]
         history = histories.setdefault((row['dialogue'], row['rep'], key), [])
+        if row.get('verdict') == 'not_applicable':
+            # 高德到日上限的一轮（#2897）：照常作答过但不判；后面各轮的历史要带上它
+            out.append(dict(row))
+            history.append({'user': row.get('user', turn['user']), 'answer': row.get('answer')})
+            continue
         new = dict(row)
         # 作答的钱在原结果里已经记过；这里只记评委的钱，原数留档
         new['answer_cost_cny'], new['answer_cost_cny_source'] = '0', row.get('answer_cost_cny', '0')

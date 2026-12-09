@@ -807,6 +807,31 @@ class EvidenceTest(unittest.TestCase):
         self.assertEqual(len(out), 2)
         self.assertIn('上限', stopped)
 
+    def test_rejudge_leaves_an_amap_capped_turn_unjudged_but_in_the_history(self):
+        # #2897: the capped turn was answered, only not judged; the next turn's judge must see it
+        from eval.multiturn.rejudge import rejudge
+        seen = []
+
+        class Spy:
+            name = 'spy'
+
+            def judge(self, context, turn, answer, questions):
+                from eval.multiturn.judge import Verdicts
+                seen.append((turn['id'], [h['user'] for h in context['history']]))
+                return Verdicts({q['id']: {'verdict': 'pass', 'reason': ''} for q in questions}, Decimal('0.01'))
+
+        def turn(tid, user):
+            return {'id': tid, 'user': user, 'checks': [{'id': 'expect', 'type': 'judge', 'category': 'followup',
+                                                         'question': 'ok?'}], 'triggers': {}}
+        dialogue = {'id': 'd', 'setup': {}, 'sessions': [{'id': 's1', 'turns': [turn('t1', 'a'), turn('t2', 'b')]}]}
+        capped = {'dialogue': 'd', 'rep': 1, 'session': 's1', 'turn': 't1', 'user': 'a', 'answer': 'xa',
+                  'verdict': 'not_applicable', 'missing': ['amap_cap'], 'flags': ['amap_cap']}
+        rows = [capped, {'dialogue': 'd', 'rep': 1, 'session': 's1', 'turn': 't2', 'user': 'b', 'answer': 'xb'}]
+        out, stopped = rejudge(rows, [dialogue], Spy(), '.')
+        self.assertIsNone(stopped)
+        self.assertEqual(seen, [('t2', ['a'])])
+        self.assertEqual(out[0], capped)
+
     def test_product_code_must_come_from_this_checkout(self):
         from types import SimpleNamespace
         from eval.multiturn.local_chain import ROOT, assert_own_checkout, foreign_product_modules
