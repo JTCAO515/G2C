@@ -167,7 +167,7 @@ class LocalChain(Chain):
                     return super().handle_request(request)
 
             transport = Recording()
-            m4_key, deepseek_key = keychain('g2c-dashscope'), keychain('g2c-deepseek')
+            m4_key, deepseek_key = keychain('g2c-dashscope-eval'), keychain('g2c-deepseek')
             amap_key = keychain('g2c-amap-web-key')
         answer = None
         if os.environ.get('CJ_MODEL_PROVIDER') == 'deepseek':
