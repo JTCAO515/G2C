@@ -43,7 +43,8 @@ struct LioRemindersView: View {
             .padding(.horizontal, LioTheme.Spacing.md)
             .padding(.vertical, 18)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
+        .lioNavigationBarBackground()
         .navigationTitle(LioTool.reminders.name(language))
         .navigationBarTitleDisplayMode(.inline)
         .task {
@@ -70,12 +71,14 @@ struct LioRemindersView: View {
                                "计划里每个有开始时间的地方，提前提醒你出门。"))
                 .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
             if options.leave {
-                Picker(language.text("Remind me", "提前"), selection: binding(\.leadMinutes)) {
-                    ForEach(LioReminderPlanner.leadChoices, id: \.self) { minutes in
-                        Text(language.text("\(minutes) min", "\(minutes) 分钟")).tag(minutes)
-                    }
+                // R1 (#2781): the same selection chips as Nearby, not a system-grey segmented control.
+                // In a row while the three fit; stacked at the largest text sizes so no label wraps.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: LioTheme.Spacing.xs) { leadChips }
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { leadChips }
                 }
-                .pickerStyle(.segmented)
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel(language.text("Remind me", "提前"))
                 .accessibilityIdentifier("lio.reminders.lead")
                 Text(leaveStatus(stops.count))
                     .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.ink)
@@ -84,6 +87,17 @@ struct LioRemindersView: View {
         }
         .padding(LioTheme.Spacing.md)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+    }
+
+    private var leadChips: some View {
+        ForEach(LioReminderPlanner.leadChoices, id: \.self) { minutes in
+            LioFilterChip(title: language.text("\(minutes) min", "\(minutes) 分钟"),
+                          selected: options.leadMinutes == minutes,
+                          identifier: "lio.reminders.lead.\(minutes)") {
+                binding(\.leadMinutes).wrappedValue = minutes
+            }
+            .fixedSize()
+        }
     }
 
     private func leaveStatus(_ count: Int) -> String {
@@ -110,8 +124,8 @@ struct LioRemindersView: View {
             Text(language.text("Counts the days of your stay against the rule for your passport and warns you before the last allowed day.",
                                "按你护照适用的规则数停留天数，在最后允许的那天之前提醒你。"))
                 .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
-            Text(stayStatus(stay, today: LioTripDay(today.description) ?? LioTripDay(date: .now)))
-                .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.ink)
+            stayStatusText(stayStatus(stay, today: LioTripDay(today.description) ?? LioTripDay(date: .now)))
+                .font(.subheadline)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("lio.reminders.stay.status")
         }
@@ -119,24 +133,33 @@ struct LioRemindersView: View {
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
     }
 
-    private func stayStatus(_ stay: LioReminderPlanner.Stay?, today: LioTripDay) -> String {
-        if options.stay, case .notAllowed = result { return notAllowedText }
+    /// R1 (#2781): only the day count is bold ink; the rule, the check date and the source note are secondary.
+    /// The words are unchanged: `lead` and `detail` join back into the same sentence as before.
+    private func stayStatusText(_ status: (lead: String, detail: String)) -> Text {
+        let lead = Text(status.lead).fontWeight(.semibold).foregroundStyle(LioTheme.ink)
+        guard !status.detail.isEmpty else { return lead }
+        let detail = Text(status.detail).foregroundStyle(LioTheme.inkSecondary)
+        return status.lead.isEmpty ? detail : lead + detail
+    }
+
+    private func stayStatus(_ stay: LioReminderPlanner.Stay?, today: LioTripDay) -> (lead: String, detail: String) {
+        if options.stay, case .notAllowed = result { return (notAllowedText, "") }
         guard let stay else {
-            return language.text("No visa-free answer for this trip yet. Add your passport, arrival day and days in China in Arrival Mode, or check the official sources.",
-                                 "这趟行程暂时没有免签结论。请在落地模式里补上护照、入境日期和停留天数，或查看官方渠道。")
+            return ("", language.text("No visa-free answer for this trip yet. Add your passport, arrival day and days in China in Arrival Mode, or check the official sources.",
+                                 "这趟行程暂时没有免签结论。请在落地模式里补上护照、入境日期和停留天数，或查看官方渠道。"))
         }
         let last = LioAttractionBookingRule.day(stay.lastAllowedDay.description)
             .map { LioAttractionReminder.visitText($0, language) } ?? stay.lastAllowedDay.description
         let rule = language.text("Up to \(stay.maxDays) days from arrival, so the last day is \(last). Rule checked on \(stay.checkedOn); confirm with the official source.",
                                  "自入境当天起最多 \(stay.maxDays) 天，最后一天是 \(last)。规则核对于 \(stay.checkedOn)，请以官方渠道为准。")
-        guard let number = stay.dayNumber(today: today) else { return rule }
+        guard let number = stay.dayNumber(today: today) else { return ("", rule) }
         let left = stay.daysLeft(today: today)
         if left < 0 {
-            return language.text("Day \(number). This is past the day the rule counts to. Check the official sources now.",
-                                 "第 \(number) 天，已超过规则算到的那一天，请立即查看官方渠道。")
+            return (language.text("Day \(number). This is past the day the rule counts to. Check the official sources now.",
+                                  "第 \(number) 天，已超过规则算到的那一天，请立即查看官方渠道。"), "")
         }
-        return language.text("Day \(number); \(left) \(left == 1 ? "day" : "days") to the last allowed day. \(rule)",
-                             "今天是第 \(number) 天，离最后允许的那天还有 \(left) 天。\(rule)")
+        return (language.text("Day \(number); \(left) \(left == 1 ? "day" : "days") to the last allowed day. ",
+                              "今天是第 \(number) 天，离最后允许的那天还有 \(left) 天。"), rule)
     }
 
     // MARK: - Shared

@@ -49,7 +49,8 @@ TurnRequest(run_id, account, message_id, text, locale, today, entry=None)
     # entry：从工具页或卡片动作进入对话时，由入口直接指定意图键
 
 TurnState(traveler=TravelerFile(), trip=None, earlier='', history=(), city=None,
-          updates=(), writes=(), legacy_planning_open=False)
+          updates=(), writes=(), legacy_planning_open=False, stretch=None)
+Stretch(start_message_id, started_at, turns, forced=False, masked=0, withheld=False, prefix_break=None)  # 只有元数据
 TravelerFile(entries: tuple[FileEntry])
 FileEntry(key, text, origin='stated', safety=False)     # origin: stated | inferred | system
 TripFile(saved: tuple[str], preview: tuple[str], version=None)   # 已保存和未保存的预览分开
@@ -178,6 +179,18 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 | 写操作状态行 | 填 `TurnState.writes`；措辞在 `context._WRITE_LINES`，四种状态已有测试 |
 | intake 的输入也改成交替记录 | 新链路唯一的判定是 `ports.classify(request, state)`，它拿到的 `state.history` 就是交替记录 |
 | 旧规划对话是否还开着 | 填 `TurnState.legacy_planning_open`，为真时这一轮退回旧链路 |
+
+**已实现（#2654、#2645）：** 真实端口是 `cj_api/lio_state.py` 的 `HarnessState`（读库，不在新链路包里）；分段、按天整理是 `lio_harness/history.py` 的纯函数；任务声明在 `context.task_text`。要点：
+
+- **一条时间线**：账号所有 active 的 trip 对话按接收时间合成一条，service 对话不读，消息 id 去重。接收时间暂由 `cj_run_record.expires_at − RUN_RETENTION` 推出（测试钉住常量），正式列见 #2742。
+- **分段**：相邻两条旅客消息间隔超过 6 小时切段；一段超过 40 轮或 24000 字符时强制切段。尺寸计数从读取窗口里的第一个空档开始，切点不随读取范围移动。比当前消息晚到的消息不算进来。
+- **按天整理（⑤a）**：纯程序拼接，不用模型。只取段开始那天往前 14 天，每天最多 5 条，每条引文 80 字，总长 2000 字。引文先合并空白成一行、方括号换全角、写成 JSON 字符串，旅客的话拼不出 App 资料的段落或标题。已保存的行程、偏好不写进整理（③④ 有权威版本）。
+- **段快照**：`traveler`、`trip` 取段开始时刻 T 的值（R 的条目按 `changed_at`、P4 的 `read_snapshot(as_of=T)`），之后的变化进 `updates`（P4 的 `changes_since(T)`）。删除、停用、遮盖立即生效，可以打破前缀；`TurnState.stretch.prefix_break` 记下（同一进程内比较 ③④⑤a 的摘要，重启后为 `None`）。
+- **遮盖**：R 线的 `masker(database, scope, turns)` 返回遮盖后的轮次；它返回 `None`（开关关、读失败、判定中 epoch 变了）或还没接上时，账号只要停用、撤回、擦除过记忆，`history` 和 `earlier` 都不送（`stretch.withheld`）。
+- **S 线**：`safety_extract` 只读按天整理同一窗口里的原话；`id_mask` 用在 history 和 earlier 上，当前这句话由接线 #2687 构造 `TurnRequest.text` 时过同一函数。
+- **任务声明**不抄旅客原话，也不抄 Lio 的回答，只用位置和计数（防冒充，#2661 §2.5）。
+- `TurnState.stretch`（`Stretch`）只有元数据，不进七段、不进 `prefix_key`；`turn.py` 把 `as_trace()` 写进 `trace['stretch']`。`stretch.started_at` 是 P4 `edit_trip` 的 `handles_as_of`。
+- 其他线的读取器（`traveler_reader`、`trip_snapshot`、`trip_changes`、`write_reader`、`safety_extract`、`id_mask`）都是 `HarnessState` 的构造参数，缺省为空，由 #2687 组装时传入。
 
 ### M-4（#2655）：失败处理
 

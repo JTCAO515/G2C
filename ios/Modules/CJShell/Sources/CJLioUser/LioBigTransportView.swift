@@ -104,7 +104,8 @@ private struct LioBigTransportTabBar: View {
                         .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.horizontal, LioTheme.Spacing.xs)
-                        .frame(maxWidth: .infinity, minHeight: 36)
+                        // R1 (#2782): each segment is a 44pt target, as on the other tool pages.
+                        .frame(maxWidth: .infinity, minHeight: 44)
                         .background {
                             if selected {
                                 RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
