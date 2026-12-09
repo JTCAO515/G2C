@@ -9,6 +9,9 @@ public enum MemoryFailure: Error, Equatable, Sendable {
     case unconfigured, staleBinding, invalidInput, invalidResponse, storageUnavailable
     case keyUnavailable, pendingRequiresQuery, liveWriteUnavailable, exchangeUnknown
     case rejected(Int, String)
+    /// #2642: local code for an original whose fresh receipt read answered null when the traveller retried.
+    /// Recorded beside server rejections; it never comes from the service.
+    public static let notAppliedCode = "NOT_APPLIED"
 }
 public struct MemoryBinding: Hashable, Sendable {
     public let environment: UUID
@@ -323,6 +326,25 @@ struct MemoryRejectedOperation<Original: MemoryJournalRecord>: MemoryJournalReco
             throw MemoryFailure.exchangeUnknown
         }
         for proof in plan.inventory where !plan.selected.contains(proof.filename) { try validateDurability(proof) }
+    }
+    /// #2762: when this journal or its rejections are full, drop records the caller has resolved (a verified
+    /// receipt or a durable rejection), with the same checked removal item erasure uses. Without it the journal
+    /// only grew until `maximumRecords` refused every later change on the device. Below the limit nothing is
+    /// removed, so a resolved original still answers "never posted again" as before. Originals go first and
+    /// rejections whose original is gone after: a crash in between leaves only an orphan rejection, which resolves
+    /// nothing and is dropped next time, never an unresolved original.
+    func removeResolved(rejectionDomain: String, where resolved: (Record) throws -> Bool) throws {
+        let rejections: MemoryEncryptedRecords<MemoryRejectedOperation<Record>>? =
+            try adjacentRecords(domain: rejectionDomain, create: false)
+        guard try pending().count >= maximumRecords || (try rejections?.pending().count ?? 0) >= maximumRecords else { return }
+        let plan = try prepareRemoval(where: resolved)
+        if !plan.selected.isEmpty || !plan.temporaries.isEmpty { try performRemoval(plan) }
+        guard let rejections else { return }
+        let remaining = try pending()
+        let orphans = try rejections.prepareRemoval { rejection in
+            !remaining.contains { same($0.journalID, rejection.journalID) }
+        }
+        if !orphans.selected.isEmpty || !orphans.temporaries.isEmpty { try rejections.performRemoval(orphans) }
     }
     func pending() throws -> [Record] {
         try validateDirectory()

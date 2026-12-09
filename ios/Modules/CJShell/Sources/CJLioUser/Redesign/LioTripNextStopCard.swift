@@ -22,12 +22,15 @@ struct LioTripNextStopCard: View {
                 .lioTypeface(.kicker)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .accessibilityAddTraits(.isHeader)
-            Text(next.name)
-                .lioTypeface(.hanziHero, text: next.name)
+            // #2692: Chinese name in the display face on top, English under it; an English-only name is not set in Song.
+            let names = LioTripHomeTypeRoles.nextStopNames(next, placeZH: route.stop?.place.nameZH,
+                                                           placeEN: route.stop?.place.nameEN, language: language)
+            Text(names.title)
+                .lioTypeface(LioTripHomeTypeRoles.nextStop(names.title), text: names.title)
                 .dynamicTypeSize(...DynamicTypeSize.large)
                 .foregroundStyle(LioTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            if language == .english, let name = next.nameEN, name != next.name {
+            if let name = names.subtitle {
                 Text(name).lioTypeface(.secondary).foregroundStyle(LioTheme.inkSecondary)
             }
             if let leg = route.leg, leg.estimate != nil {

@@ -18,6 +18,8 @@ final class LocalSupportDraft {
     enum Problem { case tooLong, cannotLoad, cannotSave, cannotClear }
 
     static let limit = 1000
+    /// #2906: characters are grapheme clusters of any length; this keeps a saved draft well inside the file limit.
+    static let byteLimit = 16_000
     private let storage: LocalSupportDraftStorage
     private(set) var text = ""
     private(set) var canEdit = false
@@ -46,7 +48,7 @@ final class LocalSupportDraft {
 
     func edit(_ value: String) {
         guard canEdit else { return }
-        guard value.count <= Self.limit else {
+        guard value.count <= Self.limit, value.utf8.count <= Self.byteLimit else {
             problem = .tooLong
             return
         }

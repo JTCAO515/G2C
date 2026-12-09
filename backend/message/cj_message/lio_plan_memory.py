@@ -100,6 +100,10 @@ STATUS_PROMPTS = {
              'yet (目前没有保存的偏好).',
     'not_granted': ' Memory status: not turned on for this traveler. If asked what is saved, say that memory is not '
                    'turned on (记忆未开启).',
+    # #2721: the RUN got no Memory although some may be saved (fence-only RUN, or every item past the byte budget).
+    'unavailable': ' Memory status: on, but the saved preferences could not be read for this answer. If asked what is '
+                   'saved, say that you cannot check them right now (暂时无法查看已保存的偏好); never say that nothing '
+                   'is saved.',
 }
 STATUS_RULE = (' A preference the traveler states in this conversation is not saved by your reply: never say it is saved, '
                'added to their preferences or remembered for later; say you will follow it in this conversation.')
@@ -158,7 +162,9 @@ def answer_guarded(worker, binding, messages):
     CJ_LIO_MEMORY_STATUS off: exactly `guarded`, and no status. On, the status needs CJ_LIO_MEMORY_GUARD=on (without the
     guard health and religion items would be listed as saved, against #2626 C3): no guard, or a consent record that cannot
     be read, gives no status (None, nothing is added to the prompt). Otherwise 'not_granted' (consent required and not
-    granted), 'saved' (an item is left for the model) or 'empty'. The messages are shaped by the same consent answer
+    granted), 'saved' (an item is left for the model) or 'empty'; 'unavailable' instead of 'empty' when the memory run
+    gave the model nothing although items may be saved (#2721: `memory_unavailable`, a fence-only RUN or every item past
+    the byte budget). The messages are shaped by the same consent answer
     (a read that fails is no memory, as in `allowed`), read once. Health and religion items removed by the guard are not
     listed, so they count as not saved (#2626 C3, until #2631)."""
     if not status_enabled() or not guard_enabled():
@@ -173,6 +179,8 @@ def answer_guarded(worker, binding, messages):
     else:
         listed = _listed(result)
         status = None if listed is None else 'saved' if listed else 'empty'
+        if status == 'empty' and getattr(getattr(worker, 'memory_run', None), 'memory_unavailable', False) is True:
+            status = 'unavailable'
     _log_status(binding, status, messages, result)
     return result, given, status
 
