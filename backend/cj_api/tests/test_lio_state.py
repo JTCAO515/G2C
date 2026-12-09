@@ -181,6 +181,40 @@ class Mask(unittest.TestCase):
         self.assertEqual(state.history[0].text, 'passport 〔证件号已隐去〕')
 
 
+class ContextGiven(unittest.TestCase):
+    """P-3 follow-up (#2643): load notes the earlier originals and replies it hands the models (history and the by-day
+    summary), never the current message; a placeholder reply still counts (stricter); withheld notes nothing."""
+
+    def taken(self, port, mid='m9'):
+        from cj_message.lio_context_given import begin, forget, parse_context, take
+        forget('run-' + mid)  # other tests load the same RUN outside begin/take
+        begin('run-' + mid)
+        port.load(ask(mid))
+        return parse_context(take('run-' + mid, memory=False))
+
+    def test_history_and_the_by_day_summary_are_noted(self):
+        rows = chat(Row('m1', T0 - timedelta(days=2), 'Where is the Bund?', reply='On the river.'),
+                    Row('m2', T0, 'Is it far?', reply=None, status='failed'),
+                    Row('m3', T0, 'secret', erased=True))
+        record = self.taken(lio_state.HarnessState(FakeDatabase(rows)))
+        digest = lambda *ids: {sha256(i.encode()).hexdigest() for i in ids}
+        self.assertEqual((record.originals, record.replies, record.derived), (digest('m1', 'm2'), digest('m1'), False))
+
+    def test_a_masked_turn_is_not_noted_and_a_placeholder_reply_still_is(self):
+        rows = chat(Row('m1', T0 - timedelta(days=1), 'We eat halal'), Row('m2', T0, 'Is it far?', reply='No.'))
+        masker = lambda db, scope, turns: tuple(replace(t, reply='(hidden)') if t.message_id == 'm2' else t
+                                                for t in turns if t.message_id != 'm1')
+        record = self.taken(lio_state.HarnessState(FakeDatabase(rows, clear=False), masker=masker))
+        m2 = {sha256(b'm2').hexdigest()}
+        self.assertEqual((record.originals, record.replies), (m2, m2))
+
+    def test_withheld_notes_nothing_and_a_planning_context_is_derived(self):
+        rows = chat(Row('m1', T0, 'Plan Shanghai', context=dict(status='needs_city')))
+        withheld = self.taken(lio_state.HarnessState(FakeDatabase(rows, clear=False)))
+        self.assertEqual((withheld.originals, withheld.replies), (frozenset(), frozenset()))
+        self.assertTrue(self.taken(lio_state.HarnessState(FakeDatabase(rows))).derived)
+
+
 class Snapshot(unittest.TestCase):
     def test_traveler_trip_writes_split_at_the_stretch_start(self):
         rows = chat(Row('m1', T0 - timedelta(days=1), 'We are vegetarian'), Row('m2', T0, 'Actually we eat fish too'),

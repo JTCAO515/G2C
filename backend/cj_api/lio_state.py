@@ -25,6 +25,10 @@ time read here is `expires_at - RECEIVED_FROM_EXPIRY`: when the worker took the 
 worker has not taken yet has no RUN and is not read; the current one always has its RUN. Turns taken in one loop share
 a time and keep conversation/sequence order. A test pins the constant to local_app.RUN_RETENTION.
 
+P-3 follow-up (#2643): `load` notes (cj_message.lio_context_given) the earlier originals and replies it hands the models
+and marks a stored planning context as derived. When #2687 wires the chain into the worker, the record's `memory` must be
+true whenever `traveler_reader` hands Memory entries (the worker sets it from its Memory run today).
+
 The hooks of other lines default to nothing until they land; #2687 passes the real ones when it wires the chain:
 `traveler_reader` (R-1), `trip_snapshot` / `trip_changes` (P4-d2, with `as_of` / `since` = stretch start),
 `write_reader` (P4 write records, R write results), `safety_extract` (S-2) and `id_mask` (S-5).
@@ -42,6 +46,7 @@ from psycopg import Error as DatabaseError
 
 from cj_message.demo_dialogue import LIO_VERSION
 from cj_message.domain import Command, InvalidInput
+from cj_message.lio_context_given import note, note_derived
 from cj_strict_json import compact
 
 from .lio_assistant_context import _REPLY_ALLOWED
@@ -187,6 +192,13 @@ class HarnessState:
         self._remember(self._pending, (scope, request.message_id), (start_id, key))
         stretch = Stretch(start_id, started, len(laid.stretch), forced=laid.forced, masked=count, withheld=withheld,
                           prefix_break=None if previous is None else previous != key)
+        # P-3 follow-up (#2643): the earlier originals and replies this RUN hands its models (the stretch as history,
+        # the turns before it in the by-day summary), and the stored planning context (derived data) when one was read.
+        shown = [turn for turn in (*laid.stretch, *laid.earlier) if turn.message_id != request.message_id]
+        note(request.run_id, originals=[turn.message_id for turn in shown],
+             replies=[turn.message_id for turn in shown if turn.reply is not None])
+        if contexts:
+            note_derived(request.run_id)
         _audit.info('LIO_HARNESS_STATE run_id=%s turns=%d stretch_turns=%d earlier_turns=%d forced=%s masked=%d '
                     'withheld=%s', request.run_id, len(prior), len(laid.stretch), len(laid.earlier), laid.forced, count,
                     withheld)

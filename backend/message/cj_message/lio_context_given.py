@@ -47,6 +47,7 @@ _DIGEST = re.compile(r'[0-9a-f]{64}')
 # Modules that read earlier originals (`raw_input`) or earlier replies (`text_delta`) for a model, each noting here, and
 # modules that read them for something else (display, smoke, erasure, write checks), with why. The guard test keeps it.
 READERS = {
+    'backend/cj_api/lio_state.py': 'notes: HarnessState.load (the new chain\'s history and by-day summary; planning context as derived)',
     'backend/cj_api/local_lio_national.py': 'notes: _read_context (every answer, planning, safety and entry read)',
     'backend/cj_api/local_lio_planning.py': 'notes: planning_texts',
     'backend/cj_api/local_lio_exploration_profile.py': 'notes: capture (the exploration profile and its plan turns)',
