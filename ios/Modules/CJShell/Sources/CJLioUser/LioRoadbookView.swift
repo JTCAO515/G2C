@@ -48,17 +48,20 @@ struct LioRoadbookLibraryView: View {
                         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
                         .accessibilityIdentifier("lio.roadbook.empty")
                 }
-                LazyVGrid(columns: columns, spacing: LioTheme.Spacing.sm) {
-                    ForEach(books) { book in
-                        NavigationLink {
-                            LioRoadbookView(roadbook: book, language: language, store: store, savedPlans: savedPlans,
-                                            canvasUse: canvasUse, onChange: reload)
-                                .environment(\.lioRoadbookEnricher, enricher)
-                        } label: {
-                            LioRoadbookCard(roadbook: book, language: language, kept: kept.contains { $0.id == book.id })
+                if redesigned {
+                    // #2696: every card with a cover, the cards of a row one height.
+                    LioRoadbookLibraryGrid(books: books, columns: columns.count) { book in
+                        link(book) {
+                            LioRoadbookLibraryCard(roadbook: book, language: language, kept: kept.contains { $0.id == book.id })
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("lio.roadbook.row.\(book.id)")
+                    }
+                } else {
+                    LazyVGrid(columns: columns, spacing: LioTheme.Spacing.sm) {
+                        ForEach(books) { book in
+                            link(book) {
+                                LioRoadbookCard(roadbook: book, language: language, kept: kept.contains { $0.id == book.id })
+                            }
+                        }
                     }
                 }
             }
@@ -66,7 +69,7 @@ struct LioRoadbookLibraryView: View {
             .padding(.vertical, 18)
         }
         .foregroundStyle(LioTheme.ink)
-        .background(LioTheme.paper)
+        .modifier(LioRoadbookPageBackground(redesigned: redesigned))
         .navigationTitle((fromOfflineAndExport ? LioNaming.savedRoutes : .popularRoutes).text(language))
         .navigationBarTitleDisplayMode(.inline)
         .tint(LioTheme.vermilion)
@@ -74,6 +77,21 @@ struct LioRoadbookLibraryView: View {
     }
 
     private func reload() { kept = store?.load() ?? [] }
+
+    /// #2696: the R1 library (Ask Lio background, covers on every card). Off, the page is as before.
+    private var redesigned: Bool { LioRedesignFlags.current[.tripHome] }
+
+    private func link<Label: View>(_ book: LioRoadbook, @ViewBuilder label: () -> Label) -> some View {
+        NavigationLink {
+            LioRoadbookView(roadbook: book, language: language, store: store, savedPlans: savedPlans,
+                            canvasUse: canvasUse, onChange: reload)
+                .environment(\.lioRoadbookEnricher, enricher)
+        } label: {
+            label()
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("lio.roadbook.row.\(book.id)")
+    }
 }
 
 /// One roadbook as a card: city, the plan's title, days and dates, and whether it is kept on this phone.
