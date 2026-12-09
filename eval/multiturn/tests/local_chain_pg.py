@@ -1,7 +1,8 @@
 """本地链路自测（#2647）：私有 PG + 假模型，零费用、不出网。
 
 跑一道补缺题（gp-04：说“记住慢节奏”→ 点记住 → 新对话），核对：
-确认卡出现并被点上、记忆状态读得到、每轮送给模型的请求体都落了盘、结果和报告文件齐全。
+确认卡出现并被点上、记忆状态读得到、每轮送给模型的请求体都落了盘、结果和报告文件齐全；
+每行带从请求体抽出的资料（#2648，新会话那一轮带已存记忆），产品代码来自本检出，只评判能拿这份回答重判。
 pg_suites 的 multiturn_local 组调用本文件。
 """
 import json
@@ -29,6 +30,9 @@ def check(profile):
         assert first['cards'] and first['ops'][0]['status'] == 'done' and 'remembered' in first['ops'][0]['detail'], first
         assert [m['slot'] for m in first['state']['memory']] == ['travel.pace'], first['state']
         assert all(m['status'] == 'active' for m in second['state']['memory']), second['state']
+        keys = {'tool_results', 'fact_cards', 'route_facts', 'travel_month', 'memory'}
+        assert all(set(r['evidence']) == keys for r in rows), [r['evidence'] for r in rows]
+        assert any('travel.pace' in m or 'slow' in m.lower() for m in second['evidence']['memory']), second['evidence']
         for row in rows:
             assert row['model_inputs'], row
             for name in row['model_inputs']:
@@ -38,6 +42,10 @@ def check(profile):
         assert summary['meta']['profile'] == profile and summary['summary']['runs']['n'] == 3, summary
         print('ledger', json.dumps(summary['summary']['ledger'], ensure_ascii=False), flush=True)
         assert (out / 'report.md').read_text().startswith('# 多轮回归集结果')
+        main(['judge', str(out), '--judge', 'fake', '--out', str(Path(folder) / 'judged')])
+        judged = [json.loads(line) for line in (Path(folder) / 'judged/results.jsonl').read_text().splitlines()]
+        assert [(r['turn'], r['answer']) for r in judged] == [(r['turn'], r['answer']) for r in rows], judged
+        assert [r['evidence'] for r in judged] == [r['evidence'] for r in rows]
     print('PASS multiturn local chain', profile, flush=True)
 
 

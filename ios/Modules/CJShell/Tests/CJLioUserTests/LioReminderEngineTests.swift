@@ -184,13 +184,13 @@ struct LioReminderEngineTests {
         #expect(LioReminderPlanner.stayRequests(stay, now: now, language: .english, scope: scopeA).isEmpty)
     }
 
-    @Test func aTransitTripWithOnwardTravelIsCountedAgainstItsOwnLimit() throws {
+    @Test func aTransitTripWithOnwardTravelIsCountedAgainstItsOwnLimitButNotScheduled() throws {
         let stay = try #require(LioReminderPlanner.stay(profile: profile(nationality: "US", arrival: "2026-12-09", stayDays: 10, onward: true),
                                                         rules: rules(), today: LioArrivalDay(date: now)))
         #expect(stay.isTransit && stay.maxDays == 10)
         #expect(stay.lastAllowedDay == day("2026-12-18"))
-        #expect(LioReminderPlanner.stayRequests(stay, now: now, language: .english, scope: scopeA).map(\.fire)
-            == [beijing("2026-12-15", 9), beijing("2026-12-17", 9)])
+        // Transit is a card only until the rules carry the transit areas (stop 6 approved, reminders 539).
+        #expect(LioReminderPlanner.stayRequests(stay, now: now, language: .english, scope: scopeA).isEmpty)
     }
 
     // MARK: - Options and identifiers

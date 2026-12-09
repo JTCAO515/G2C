@@ -7,6 +7,7 @@ these patterns can never become a second intent recogniser (test: IntentTable).
 What counts as evidence for a detail: this turn's tool results (every attempt), the fact cards, and what the traveler
 said (this message, the earlier ones of this stretch, the traveler file).
 """
+from datetime import date
 import re
 import unicodedata
 
@@ -351,21 +352,122 @@ def channel_names(sources):
     return names
 
 
+_MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
+           'November', 'December')
+
+
+def date_forms(observed):
+    """The ways an answer may write the day of `observed` ('2026-12-01T10:00:00+08:00'): 2026-12-01, 2026/12/1,
+    2026.12.01 (padded or not), 2026年12月1日 (or 01日, 1号), Dec 1, 2026, Dec. 1, 2026, December 1, 2026, 1 Dec 2026.
+    Lower case; `_names_day` matches them only where no digit touches them, so 2026/12/10 is not 2026/12/1. A value that is not a real day ('2026-12-32')
+    is only itself. Every form carries the year: '12月1日' alone names no particular day."""
+    head = (observed or '')[:10]
+    try:
+        day_of = date.fromisoformat(head) if re.fullmatch(r'\d{4}-\d{2}-\d{2}', head) else None
+    except ValueError:
+        day_of = None
+    if day_of is None:
+        return {head.lower()} if head else set()
+    year, month, day = f'{day_of.year:04d}', day_of.month, day_of.day
+    forms = {head}
+    for m, d in ((month, day), (f'{month:02d}', f'{day:02d}')):
+        forms |= {f'{year}年{m}月{d}日', f'{year}年{m}月{d}号', f'{year}/{m}/{d}', f'{year}.{m}.{d}'}
+    names = {_MONTHS[month - 1], _MONTHS[month - 1][:3], _MONTHS[month - 1][:3] + '.'}
+    if month == 9:
+        names |= {'Sept', 'Sept.'}
+    for name in names:
+        forms |= {f'{name} {day}, {year}', f'{name} {day} {year}', f'{day} {name} {year}', f'{day} {name}, {year}'}
+    return {form.lower() for form in forms}
+
+
+def _names_day(text, forms):
+    """One of `forms` stands in `text` (squeezed) with no digit right before or after it."""
+    squeezed = _squeezed(text)
+    return any(re.search(r'(?<!\d)' + re.escape(form) + r'(?!\d)', squeezed) for form in forms)
+
+
+def _squeezed(text):
+    """Lower case, every run of whitespace one space, no space next to 年月日 (so '2026 年 12 月 1 日' still matches)."""
+    return re.sub(r'\s*([年月日])\s*', r'\1', re.sub(r'\s+', ' ', text.lower()))
+
+
+_SOURCE_ORDER = ('title', 'url', 'observed_at')  # problems in this order, whatever the order of the cell
+
+
+def _source_missing(attr, text, sources):
+    """None when the answer shows the value of `attr` of some source (or no source has one); otherwise the value
+    to name in the problem."""
+    if attr == 'observed_at':
+        values = [source.observed_at for source in sources if source.observed_at]
+        found = any(_names_day(text, date_forms(value)) for value in values)
+        return None if not values or found else values[0][:10]
+    if attr == 'url':
+        values = [source.url for source in sources if source.url]
+        hosts = {match.group(1).lower() for match in map(_HOST.match, values) if match}
+        found = any(value.lower() in text.lower() for value in values) or any(host in text.lower() for host in hosts)
+        return None if not values or found else values[0]
+    names = channel_names(sources)
+    return None if not names or any(name in text.lower() for name in names) else sorted(names)[0]
+
+
+_SOURCE_PROBLEMS = {
+    'title': 'Name the official channel from the fact card so the traveler can check it there.',
+    'url': 'Give the link of the official channel from the fact card ({}).',
+    'observed_at': 'Say on which date the fact card was checked ({}).',
+}
+
+
+def _cell(route, sources):
+    """The traveler cell of this turn's contract (#2837), or None when it has nothing to check this turn."""
+    from .contracts import cell
+    wanted = cell(route.intent.contract)
+    if wanted is None or ('source' in wanted.requires and not sources):
+        return None
+    return wanted
+
+
 def contract(draft, request, state, route, cards):
-    """The elements of the output contract that code can see: a named official channel and a checked-on date, when
-    this turn's fact cards give them. The other elements (conclusion, steps, payment, fallback) are not checked."""
-    from .intents import CONTRACTS
-    wanted = CONTRACTS[route.intent.contract]
+    """The `source:` elements of the turn's contract (#2837, `contracts.CONTRACTS[key]['traveler']`): what the fact
+    cards give that the answer should pass on (the official channel, its link, the day it was checked). A cell that
+    requires a source is skipped on a turn without one; an element whose value no source has is not checked."""
     sources = [source for card in cards for source in card.sources]
-    text = draft.text.lower()
+    wanted = _cell(route, sources)
+    if wanted is None:
+        return ()
+    attrs = {element.how.partition(':')[2]: element for element in wanted.must if element.how.startswith('source:')}
     problems = []
-    if 'official_channel' in wanted and sources:
-        if not any(name in text for name in channel_names(sources)):
-            problems.append(Problem('contract_missing:official_channel', 'Name the official channel from the fact '
-                                                                         'card so the traveler can check it there.'))
-    if 'checked_on' in wanted and sources:
-        dates = [source.observed_at[:10] for source in sources if source.observed_at]
-        if dates and not any(day in draft.text for day in dates):
-            problems.append(Problem('contract_missing:checked_on', 'Say on which date the fact card was checked ('
-                                                                   + dates[0] + ').'))
+    for attr in (attr for attr in _SOURCE_ORDER if attr in attrs):
+        value = _source_missing(attr, draft.text, sources)
+        if value is not None:
+            problems.append(Problem('contract_missing:' + attrs[attr].key, _SOURCE_PROBLEMS[attr].format(value)))
     return tuple(problems)
+
+
+_NOT_WHOLE = ('length', 'content_filter', 'step_limit')
+_LABEL_PROBLEMS = {
+    'conclusion': 'Start with the answer itself: can the traveler do it or not.',
+    'conditions': 'Say what the answer depends on (the conditions the traveler has to meet).',
+    'steps': 'Give the steps in order.',
+    'payment': 'Say how to pay.',
+    'fallback': 'Say what to do if this does not work.',
+    'action_first': 'Say first whom to call (110, 120 or 119).',
+}
+
+
+def contract_labels(draft, request, state, route, cards):
+    """The `text_label` elements of the turn's contract (#2837): words that usually mark a conclusion, the conditions,
+    the steps, how to pay, a fallback, or a number to call. Weak evidence (a model can write the word and not the
+    thing), so this check observes only. A draft that is not a whole answer (empty, cut off by the length limit, refused
+    by moderation, stopped at the step limit) is not checked: what it lacks says nothing about the contract.
+    On a `fixed` intent (emergency) only the model's text is read, not the reviewed lead lines in front of it, so
+    `action_first` there is counted high; read the regression set with that in mind."""
+    if not draft.text.strip() or draft.finish in _NOT_WHOLE:
+        return ()
+    wanted = _cell(route, [source for card in cards for source in card.sources])
+    if wanted is None:
+        return ()
+    text = draft.text.lower()
+    return tuple(Problem('contract_missing:' + element.key,
+                         _LABEL_PROBLEMS.get(element.key, 'The answer leaves out: ' + element.key + '.'))
+                 for element in wanted.must
+                 if element.how == 'text_label' and not any(label.lower() in text for label in element.labels))
