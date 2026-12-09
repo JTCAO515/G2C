@@ -86,7 +86,7 @@ class WorkerModel:
         run = self.run
         # Only with the provider part of #2687 on main does ModelInput take an effort; only with the switch on is it sent.
         named = ({'effort': request.effort} if effort_enabled() and any(f.name == 'effort' for f in fields(ModelInput)) else {})
-        filtered = getattr(provider, 'ContentFiltered', ())
+        filtered = getattr(provider, 'content_filtered', None)
         messages = [dict(message) for message in request.messages]
         run.worker._model_history(run.binding, messages, request.system)
         native_reply = {}
@@ -107,7 +107,9 @@ class WorkerModel:
                         called = True
                     elif chunk:
                         text.append(chunk)
-        except filtered:
+        except provider.ProviderUnknown as error:
+            if filtered is None or filtered(error) is not True:
+                raise
             # The supplier withheld the output for its content. The attempt stays unknown in the usage journal, as it
             # always did; the turn goes on to its fixed lead or the conservative answer (#2661).
             _audit.info('LIO_HARNESS_MODEL_FILTERED run_id=%s step=%d', run.binding.run_id, request.step)

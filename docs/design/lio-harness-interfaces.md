@@ -264,7 +264,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 
 - token 和缓存命中数：`native_reply['usage']`（`input_tokens`、`output_tokens`、`cached_tokens`、`reasoning_tokens`）读进 `ModelTurn.usage`，写进追踪的 `calls[]`。
 - 按意图配置思考档：`ModelInput.effort`，只在 `CJ_LIO_HARNESS_EFFORT=1` 时才传（默认关，这时仍由 provider 自己定档）。
-- 服务商内容审核拒绝：`provider.ContentFiltered` 变成 `ModelTurn(finish='content_filter')`，留一条审计行 `LIO_HARNESS_MODEL_FILTERED`，RUN 不失败。现在骨架把它当空回答重试一次再给保守回答（有固定开头时只出固定开头）；不重试的处理由 #2655、#2661 定。
+- 服务商内容审核拒绝：`provider.content_filtered(error)` 为真的 `ProviderUnknown` 变成 `ModelTurn(finish='content_filter')`，留一条审计行 `LIO_HARNESS_MODEL_FILTERED`，RUN 不失败。现在骨架把它当空回答重试一次再给保守回答（有固定开头时只出固定开头）；不重试的处理由 #2655、#2661 定。
 
 还没做、留在 #2687 后续的：
 

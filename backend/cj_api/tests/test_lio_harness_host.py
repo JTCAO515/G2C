@@ -348,10 +348,13 @@ class FromTheProvider(unittest.TestCase):
         self.assertFalse(hasattr(sent({'CJ_LIO_HARNESS_EFFORT': '1'}, ModelInput), 'effort'))
 
     def test_a_content_filter_is_an_empty_turn_with_its_own_finish_not_a_failed_run(self):
-        class ContentFiltered(ProviderUnknown):
-            pass
-        with mock.patch('cj_agent.provider.ContentFiltered', ContentFiltered, create=True):
-            worker = Worker([ContentFiltered('withheld'), ContentFiltered('withheld')])
+        def withheld():
+            error = ProviderUnknown('M4 model output incomplete')
+            error.content_filtered = True
+            return error
+        marked = lambda error: getattr(error, 'content_filtered', None) is True
+        with mock.patch('cj_agent.provider.content_filtered', marked, create=True):
+            worker = Worker([withheld(), withheld()])
             outcome, lines = logged(self, lambda: run('What should I wear to a temple?', worker))
             # The skeleton's own handling for now: one retry, then the conservative answer; the RUN completes.
             self.assertEqual([kind for kind, _ in worker.events], ['text_delta', 'completed'])
@@ -359,12 +362,17 @@ class FromTheProvider(unittest.TestCase):
                                      'LIO_HARNESS_TURN run_id=run-1 outcome=conservative intent=general'])
             # An emergency keeps its reviewed lines.
             from cj_message.lio_safety import supplement
-            worker = Worker([ContentFiltered('withheld'), ContentFiltered('withheld')])
+            worker = Worker([withheld(), withheld()])
             run('I lost my passport in a taxi', worker)
             self.assertEqual(worker.events[0], ('text_delta', supplement('I lost my passport in a taxi', '', 'en').strip()))
-        # Any other unknown outcome of the model call still ends the RUN as the worker decides.
-        with self.assertRaises(ProviderUnknown):
-            run('What should I wear to a temple?', Worker([ProviderUnknown('model')]))
+            # Any other unknown outcome of the model call still ends the RUN as the worker decides.
+            with self.assertRaises(ProviderUnknown):
+                run('What should I wear to a temple?', Worker([ProviderUnknown('model')]))
+        # Before the provider part is on main nothing is marked, and a marked-looking error is raised like any other.
+        import cj_agent.provider as provider
+        if not hasattr(provider, 'content_filtered'):
+            with self.assertRaises(ProviderUnknown):
+                run('What should I wear to a temple?', Worker([withheld()]))
 
 
 class Trace(unittest.TestCase):
