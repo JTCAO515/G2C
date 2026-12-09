@@ -102,6 +102,7 @@ def panel(results, reference=frozenset()):
     merged = []
     for key in keys:
         base = dict(indexed[names[0]][key])
+        base['judge_same_vendor'] = False  # 合议结论只来自非同厂商的评委
         if not base.get('judged', True) or base.get('verdict') == 'not_applicable':
             merged.append(base)
             continue
@@ -138,7 +139,10 @@ def panel(results, reference=frozenset()):
 
 
 def pair_markdown(result, label_a, label_b):
-    lines = [f'# 同轮配对：{label_a} 对 {label_b}', '',
+    lines = [f'# 同轮配对：{label_a} 对 {label_b}', '']
+    if result.get('same_vendor_reference'):
+        lines += ['**同厂商评判，仅供参考**：两份结果的评委都和作答模型同厂商，这份对比不作正式结论。', '']
+    lines += [
              f"- 两边都判过的轮：{result['n']}（{result['dialogues']} 段对话）；只在一边出现：{result['only_in_a']} / {result['only_in_b']}",
              f"- 通过：{label_a} {result['a_pass']}，{label_b} {result['b_pass']}；"
              f"只 {label_a} 过 {result['a_only']} 轮，只 {label_b} 过 {result['b_only']} 轮",
