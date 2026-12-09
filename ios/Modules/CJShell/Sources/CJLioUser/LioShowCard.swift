@@ -109,7 +109,8 @@ struct LioShowCardSheet<Accessory: View>: View {
             ToolbarItem(placement: .topBarTrailing) {
                 // Navigation-bar text does not follow Dynamic Type; this label does.
                 Button { dismiss() } label: {
-                    RunReadableText(text: language.text("Close", "关闭"), color: LioTheme.vermilion).fixedSize()
+                    // R1 G2 (#2782): ink, not vermilion; closing is not the card's action.
+                    RunReadableText(text: language.text("Close", "关闭"), color: LioTheme.ink).fixedSize()
                         .frame(minHeight: 44)
                 }
                 .accessibilityLabel(language.text("Close", "关闭"))
@@ -333,7 +334,8 @@ struct LioShowCardsView: View {
             }
             .padding(LioTheme.Spacing.md)
         }
-        .background(LioTheme.paper)
+        // R1 (#2676): the list sits on the same canvas as the Tools tab it opens from.
+        .lioPageCanvas()
         .navigationTitle(language.text("Show Cards", "出示卡"))
         .navigationBarTitleDisplayMode(.inline)
         .lioHidesTabBar()
@@ -453,7 +455,7 @@ struct LioShowCardEditor: View {
             }
             .padding(LioTheme.Spacing.md)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .foregroundStyle(LioTheme.ink)
         .navigationTitle(kind.title(language))
         .navigationBarTitleDisplayMode(.inline)
@@ -549,10 +551,15 @@ struct LioShowCardEditor: View {
     private func text(_ title: String, _ value: Binding<String?>, keyboard: UIKeyboardType = .default) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
-            TextField(title, text: Binding(get: { value.wrappedValue ?? "" }, set: { value.wrappedValue = $0 }))
+            // R1 (#2676): a `surface` field with a `hairline` outline, like the cards around it; the label above
+            // already names it, so no placeholder repeats it.
+            TextField(title, text: Binding(get: { value.wrappedValue ?? "" }, set: { value.wrappedValue = $0 }),
+                      prompt: Text(verbatim: ""))
                 .keyboardType(keyboard)
-                .textFieldStyle(.roundedBorder)
+                .textFieldStyle(.plain)
+                .padding(.horizontal, LioTheme.Spacing.sm)
                 .frame(minHeight: 44)
+                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
         }
     }
 
@@ -569,7 +576,7 @@ struct LioShowCardEditor: View {
                         Text(label(item)).foregroundStyle(LioTheme.ink)
                         Spacer()
                         Image(systemName: selection.wrappedValue.contains(item) ? "checkmark.circle.fill" : "circle")
-                            .foregroundStyle(selection.wrappedValue.contains(item) ? LioTheme.vermilion : LioTheme.inkSecondary)
+                            .foregroundStyle(selection.wrappedValue.contains(item) ? LioTheme.porcelain : LioTheme.inkSecondary)
                             .accessibilityHidden(true)
                     }
                     .frame(minHeight: 44)

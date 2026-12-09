@@ -182,6 +182,73 @@ private actor TypedLifecycleWire: ClientTransport {
         await #expect(throws:MemoryFailure.pendingRequiresQuery) { try await client.manage(.pause,read:current,binding:f.binding) }
         #expect(await wire.posts.count == 1)
     }
+    /// #2642: the five-user run's stuck edit/pause. An unknown outcome whose receipt reads null blocked every later
+    /// change. A retry first re-reads it; a fresh null retires it as NOT_APPLIED (never resent) and the change goes ahead.
+    @Test func retryRetiresAnUnobservedOriginalAndReleasesTheNextChange() async throws {
+        let f = try Fixture();defer { cleanup(f) }
+        let wire = TypedLifecycleWire();await wire.configure("unknown")
+        let client = try f.typedClient(wire),initial = try await read(client,f)
+        await #expect(throws:MemoryFailure.exchangeUnknown) { try await client.manage(.pause,read:initial,binding:f.binding) }
+        let original = try #require(try client.managementPending(binding:f.binding).first)
+        client.invalidate()
+        let reopened = try f.typedClient(wire)
+        guard case .rejected(409,MemoryFailure.notAppliedCode) = try await reopened.retireUnobservedManagement(actionID:original.actionID,binding:f.binding)
+        else { Issue.record("null receipt not retired");return }
+        guard case .rejected(409,MemoryFailure.notAppliedCode) = try await reopened.queryManagement(actionID:original.actionID,binding:f.binding)
+        else { Issue.record("retirement not durable");return }
+        guard case .historicalReceipt(let paused) = try await reopened.manage(.pause,read:read(reopened,f),binding:f.binding)
+        else { Issue.record("next change still blocked");return }
+        #expect(paused.status == .disabled)
+        let posted = await wire.posts
+        #expect(posted.count == 2 && posted[0] == original.originalUTF8 && posted[1] != original.originalUTF8)
+    }
+    @Test func retryKeepsAnAppliedOriginalAndADeniedReadStillBlocks() async throws {
+        let f = try Fixture();defer { cleanup(f) }
+        let wire = TypedLifecycleWire();await wire.configure("lostACK")
+        let client = try f.typedClient(wire)
+        await #expect(throws:MemoryFailure.exchangeUnknown) { try await client.manage(.pause,read:read(client,f),binding:f.binding) }
+        let original = try #require(try client.managementPending(binding:f.binding).first)
+        guard case .historicalReceipt = try await client.retireUnobservedManagement(actionID:original.actionID,binding:f.binding)
+        else { Issue.record("applied original retired");return }
+        let denied = TypedLifecycleWire();await denied.configure("unknown",denyQuery:true)
+        let g = try Fixture();defer { cleanup(g) }
+        let other = try g.typedClient(denied)
+        await #expect(throws:MemoryFailure.exchangeUnknown) { try await other.manage(.pause,read:read(other,g),binding:g.binding) }
+        let blocked = try #require(try other.managementPending(binding:g.binding).first)
+        await #expect(throws:MemoryFailure.exchangeUnknown) { try await other.retireUnobservedManagement(actionID:blocked.actionID,binding:g.binding) }
+        await #expect(throws:MemoryFailure.pendingRequiresQuery) { try await other.manage(.pause,read:read(other,g),binding:g.binding) }
+        #expect(await denied.posts.count == 1)
+    }
+    /// #2762: a full management journal drops resolved originals (receipts and rejections) and keeps working.
+    @Test func fullManagementJournalDropsResolvedOriginalsAndKeepsChanging() async throws {
+        let f = try Fixture();defer { cleanup(f) }
+        let wire = TypedLifecycleWire();await wire.configure("failed")
+        let client = try f.typedClient(wire,maximumRecords:3)
+        guard case .rejected = try await client.manage(.pause,read:read(client,f),binding:f.binding)
+        else { Issue.record("first change not rejected");return }
+        for operation in [TypedMemoryOperation.pause,.resume,.pause,.resume,.pause] {
+            guard case .historicalReceipt = try await client.manage(operation,read:read(client,f),binding:f.binding)
+            else { Issue.record("\(operation) refused");return }
+        }
+        #expect(await wire.posts.count == 6)
+        #expect(try client.managementPending(binding:f.binding).count <= 3)
+    }
+    /// #2762: an original this client has not resolved stays, even with the journal full.
+    @Test func fullManagementJournalKeepsAnOriginalNotResolvedHere() async throws {
+        let f = try Fixture();defer { cleanup(f) }
+        let wire = TypedLifecycleWire(),client = try f.typedClient(wire,maximumRecords:2)
+        for operation in [TypedMemoryOperation.pause,.resume] {
+            guard case .historicalReceipt = try await client.manage(operation,read:read(client,f),binding:f.binding)
+            else { Issue.record("\(operation) refused");return }
+        }
+        client.invalidate()
+        let reopened = try f.typedClient(wire,maximumRecords:2)
+        await #expect(throws:MemoryFailure.pendingRequiresQuery) {
+            try await reopened.manage(.pause,read:read(reopened,f),binding:f.binding)
+        }
+        #expect(try reopened.managementPending(binding:f.binding).count == 2)
+        #expect(await wire.posts.count == 2)
+    }
     @Test func rereadOrAnotherClientCannotReuseOldReadAndEditCannotChangeTravel() async throws {
         let f = try Fixture();defer { cleanup(f) }
         let wire = TypedLifecycleWire(),client = try f.typedClient(wire),old = try await read(client,f)

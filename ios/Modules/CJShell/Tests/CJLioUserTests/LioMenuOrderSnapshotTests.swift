@@ -44,9 +44,10 @@ import UIKit
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .background(LioTheme.vermilion, in: Capsule())
                     Label(language.text("Choose photo", "从相册选"), systemImage: "photo.on.rectangle")
-                        .foregroundStyle(LioTheme.vermilion)
+                        .foregroundStyle(LioTheme.ink)
                         .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(LioTheme.surfaceSunken, in: Capsule())
+                        .background(LioTheme.surface, in: Capsule())
+                        .overlay { Capsule().stroke(LioTheme.hairline, lineWidth: LioTheme.outlineWidth) }
                 }
             }.padding(18))
             try shot("2-dishes-\(suffix)", LioMenuResults(language: language, reading: reading,
