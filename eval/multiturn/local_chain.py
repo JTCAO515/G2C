@@ -160,7 +160,7 @@ class LocalChain(Chain):
             transport = httpx.MockTransport(self._fixture_exchange)
             m4_key, deepseek_key, amap_key = 'fixture-key-not-live', 'fixture-key-not-live', 'fixture-amap-key-not-live'
         else:
-            from eval.multiturn.keychain import keychain
+            from eval.multiturn.keychain import EVAL_DASHSCOPE, keychain
             chain = self
 
             class Recording(httpx.HTTPTransport):
@@ -172,7 +172,7 @@ class LocalChain(Chain):
                     return super().handle_request(request)
 
             transport = Recording()
-            m4_key, deepseek_key = keychain('g2c-dashscope'), keychain('g2c-deepseek')
+            m4_key, deepseek_key = keychain(EVAL_DASHSCOPE), keychain('g2c-deepseek')
             amap_key = check_amap_key(keychain('g2c-amap-web-key'), self.allow_live_amap)
         answer = None
         if os.environ.get('CJ_MODEL_PROVIDER') == 'deepseek':

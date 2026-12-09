@@ -18,6 +18,11 @@ def fingerprint(key):
     return hashlib.sha256(key.encode()).hexdigest()[:12]
 
 
+# 百炼：评测专用账号的密钥（JT 2026-12-09 新建，reminders 373/376）。现网那把不许本机评测用：
+# 12-09 评测与现网共用一把，评测把账号用到欠费，现网跟着停了。读不到就报错，不回落到现网那把。
+EVAL_DASHSCOPE = 'g2c-dashscope-eval'
+
+
 def keychain(name):
     result = subprocess.run(['security', 'find-generic-password', '-s', name, '-w',
                              str(Path.home() / 'Library/Keychains/login.keychain-db')],
