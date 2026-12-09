@@ -24,6 +24,9 @@ struct LioTripCanvasScreen: View {
     var memoryLabelEnabled = LioTripMemoryLabelFeature.enabledInBuild
     var canvasEnabled = LioTripCanvasFeature.enabledInBuild
     @State private var model: LioTripCanvasModel?
+    /// #2644 P4-g4: set while the journey is on; the canvas of the journey's Trip (or of a journey with no Trip yet)
+    /// writes through it.
+    @Environment(\.lioJourneyStore) private var journey
 
     var body: some View {
         Group {
@@ -36,7 +39,17 @@ struct LioTripCanvasScreen: View {
             }
         }
         .task {
-            if model == nil { model = LioTripCanvasModel(plan: plan, store: store) }
+            if model == nil {
+                if let journey, plan == nil || plan?.tripID == journey.snapshot?.trip?.tripID {
+                    model = LioTripCanvasModel(journey: journey)
+                } else {
+                    model = LioTripCanvasModel(plan: plan, store: store)
+                }
+            }
+        }
+        // #2644 P4-g4: the journey read again (a Lio change accepted elsewhere) while the canvas is open.
+        .onChange(of: journey.map { [String($0.snapshot?.trip?.version ?? 0)] + ($0.snapshot?.wishes.map(\.wishID) ?? []) }) {
+            model?.receiveJourney()
         }
         // #2332: a newer version of the plan arriving while the canvas is open (the trip home reads the server again).
         .onChange(of: plan?.tripVersion) { model?.receive(plan) }

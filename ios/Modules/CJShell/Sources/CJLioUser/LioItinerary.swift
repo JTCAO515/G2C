@@ -70,11 +70,17 @@ struct LioItinerary: Equatable, Identifiable, Sendable {
     let days: [Day]
     let calendar: CalendarState?
 
+    /// Titles, descriptions and stop names go through `LioTripDisplayText` (#2297, #2831 review): a refused title is
+    /// replaced, a refused description is left out, a stop whose name is refused is not listed.
     init(id: String, title: String, description: String?, days: [Day], calendar: CalendarState? = nil) {
         self.id = id
-        self.title = title
-        self.description = description
-        self.days = days
+        self.title = LioTripDisplayText.title(title)
+        self.description = description.flatMap { LioTripDisplayText.permits($0) ? $0 : nil }
+        self.days = days.map { day in
+            day.stops.allSatisfy({ LioTripDisplayText.permits($0.name) }) ? day
+                : Day(number: day.number, stops: day.stops.filter { LioTripDisplayText.permits($0.name) },
+                      date: day.date, datePending: day.datePending)
+        }
         self.calendar = calendar
     }
 
