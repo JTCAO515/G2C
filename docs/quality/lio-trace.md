@@ -1,0 +1,83 @@
+# Lio 每轮追踪（E-1，#2646）
+
+构建 100 [#2639](https://github.com/JTCAO515/G2C/issues/2639) 的 E-1。目标：每一轮 Lio（旧链路和构建 100 的新链路）送给模型的完整输入、模型输出、工具调用和结果、代码侧检查结果，都能按 RUN 回看，供错误分析（E-4 [#2649](https://github.com/JTCAO515/G2C/issues/2649)）使用。JT 定：追踪和评分工具自托管，真实对话先去标识。
+
+## 1. 选型：自建一张表，不部署第三方追踪平台
+
+2026-12-09 读过三家 LICENSE 原文和自托管文档：
+
+| 方案 | 许可证（原文） | 自托管需要的资源 | 结论 |
+|---|---|---|---|
+| Langfuse | 仓库根 LICENSE：`ee/`、`web/src/ee/`、`worker/src/ee/` 目录外为 MIT（Copyright ClickHouse, Inc.），`ee/` 内为商业许可 | 7 个服务：web、worker、PostgreSQL、ClickHouse、Redis/Valkey、S3 兼容存储（MinIO）等；官方建议单机至少 4 核、16 GiB 内存、100 GiB 磁盘 | 许可可用，但要在香港新增 ClickHouse、Redis、对象存储，超出现有 ECS 规格，属新增云资源和费用 |
+| Arize Phoenix | Elastic License 2.0（不是 OSI 开源；禁止作为托管服务提供给第三方） | 单容器，SQLite 或 PostgreSQL ≥ 14；遥测与外部资源默认开启，需 `PHOENIX_TELEMETRY_ENABLED=false` 等关掉；官方未给资源数字 | 许可对内部使用可行，但默认外联；要再开一个对外端口和登录面 |
+| Opik（Comet） | Apache-2.0 | MySQL、Redis、ClickHouse、ZooKeeper、MinIO 加后端和前端；docker compose 只用于本地，生产要 Kubernetes；未给资源数字 | 组件最多，香港单机放不下 |
+
+结论：在现有香港 PostgreSQL 里加一张表（迁移 0068），写入、打码、清理、查看全部在本仓库代码里，不新增服务、端口、云资源或费用，不外联。字段按 OpenTelemetry GenAI 的常见划分（输入、输出、工具、耗时、状态）组织，日后如果改用上述平台，可以用 `export` 子命令导出的 JSON 行回灌。
+
+## 2. 记录什么
+
+表 `cj_lio_turn_trace`，一次调用一行：
+
+- `kind`：`model`、`tool`、`memory`（计量出口的三类调用），`check`（代码侧检查，例如事实核对），`note`（上下文说明、决定）。
+- `name`：计量出口的 registration id（如 `model.answer`、`tool.lio_poi2.1`），或 `record()` 传入的名字。
+- `chain`：`old`（现有 Lio 链路）或 `new`（构建 100 新链路，见第 6 节）。
+- `input`：送出的完整请求 JSON（系统提示词、消息、工具清单、参数），打码后存。
+- `output`：流式输出拼接后的文本（JSON 则存为 JSON），打码后存。
+- `status`：`ok`、`closed`（调用方提前关流）、`error:<异常类名>`，检查可用 `pass`、`fail`。
+- `started_at`、`duration_ms`、`attempt_id`（与计量账本对应）、`meta`（输入字节数、输入 SHA-256、输出字符数、块数、首块毫秒、各类打码计数、是否截断）。
+- `run_id`、`conversation_id`、`message_id`，外键指向该 RUN 的 `cj_message_receipt`。
+
+接入点：`cj_usage.registered_exit.RegisteredExit`。旧链路所有模型、工具、记忆外呼都经过它，所以旧链路不用改任何调用方，也不碰 c0 快照里的文件。请求路径只复制引用、放进有界队列；打码和写库在后台线程 `g2c-lio-trace` 完成。队列满则丢弃并记 `LIO_TRACE_DROPPED`；写失败记 `LIO_TRACE_WRITE_FAILED`，整批失败会逐行重试，一行坏不拖累同批。追踪出任何错都不影响旅客拿到的回答。所有日志只有代码和计数，不含内容。
+
+## 3. 打码规则（`cj_trace.redact`，版本 `lio-trace-redact.1`，写在每行 `redaction` 列）
+
+写库前打码，表里从不落原文：
+
+1. 按键名整值替换：邮箱、电话（含 tel、wechat、whatsapp）、证件（护照、身份证、签证号等）、生日、住址键（home_address、street_address、residential_address）、健康（过敏、病情、用药、行动不便、饮食限制、safety_critical 等）、行程私密键（同行人、儿童年龄、travel_info 等）。值换成 `[email]`、`[phone]`、`[id]`、`[birth]`、`[address]`、`[health]`、`[trip_private]`。
+2. 坐标键（lat、lng、lon、latitude、longitude）保留 2 位小数（约 1 公里）。
+3. 文本内：密钥（`sk-…`、`Bearer …`）→ `[secret]`；邮箱 → `[email]`；带标签的证件号、18 位身份证号、护照形号码 → `[id]`；经纬度对保留 2 位小数；8–15 位数字串 → `[phone]`，16–19 位 → `[number]`（日期、年份区间、营业时间区间除外；紧贴中文的数字也会识别）。
+4. 含健康词的整句 → `[health]`；旅客自述宗教身份或饮食（穆斯林、只吃清真、kosher 等）的整句 → `[religion]`。地名里的“清真寺”“清真街”和“礼拜天”不算。
+
+已知识别不到：人名、自由文本里的住址、列表之外的健康或宗教说法。所以追踪仍按个人数据管理（第 4 节），只开给受邀测试账号。
+
+## 4. 存放、保留与删除
+
+- 位置：香港现有 PostgreSQL，与业务表同库，不出境、不出机器。
+- 保留：30 天。`created_at`、`expires_at` 由数据库触发器写入，写入方不能指定；worker 每小时删一次过期行（开关关着也删）。查看只显示未过期行。镜像恢复会重新打戳，过期时间最多顺延恢复耗时。
+- 删除账号：账号清理删除 RUN 的 receipt 时，追踪行随外键级联删除，不需要新的清理钩子（PG 测试用清理角色验证过）。
+- 清空历史、删除单条记忆：目前不立即删追踪行，最长 30 天后过期删除。负责这些路径的线可以在删除事务里加一行 `cj_trace.erase_scope(cursor)`，删掉该账号全部追踪行。
+- 运行时角色 `cj_m1_runtime` 只能为当前绑定的账号插入（退役账号拒绝），只能读 `id`、`scope`、`expires_at` 三列（足够删除），读不到内容列；没有任何角色可以 UPDATE 或 TRUNCATE。
+
+## 5. 开关（只在 worker.env，默认关）
+
+- `CJ_LIO_TRACE`：`1` 开，缺省或 `0` 关，其他值视为关并记 `LIO_TRACE_SWITCH_INVALID`。
+- `CJ_LIO_TRACE_SUBJECTS_JSON`：要追踪的账号 subject 的 JSON 数组；恰为 `all` 表示全部账号。缺省或空表示谁也不追踪。
+
+每次调用都读环境变量，改完重启 worker 即生效。建议先只开 JT 的测试账号。
+
+## 6. 构建 100 新链路怎么接（M 线）
+
+- 新链路的模型、工具、记忆调用只要走计量出口，就会自动记录，不用写代码。registration id 以 `model.harness.`、`tool.harness.`、`memory.harness.` 开头的记为 `chain='new'`；其他前缀可以在启动时调 `cj_trace.declare_new_chain('<前缀>.')` 声明。
+- 不经过计量出口的检查或说明，一行接入：
+
+  ```python
+  cj_trace.record(binding, 'check', 'harness.facts', input=claims, output=verdict,
+                  status='pass' if verdict.ok else 'fail')
+  ```
+
+  `binding` 是该 RUN 的 `cj_run.core.Binding`；名字以 `harness.` 开头即记为新链路。开关关着时这一行什么都不做，也不会抛异常。
+
+## 7. 查看（只读）
+
+```bash
+python -m cj_trace.view --conninfo-json PATH runs --hours 24
+```
+
+香港由 C9 在 worker 镜像里跑：`python -B -m deploy.hk.lio_trace runs --hours 24`，还有 `run <run_id> [--html FILE]`、`conversation <id> [--html FILE]`、`export --hours 24`。连接用 operator（集群超级用户，与 `memory_sensitive_count` 相同），在 READ ONLY 事务里读；看不到全部账号的角色会被拒绝，避免把“读到 0 行”误当成“没有追踪”。账号只显示 SHA-256(scope) 的前 12 位。
+
+## 8. #2646 关闭条件
+
+- [L0] 选型：本文第 1 节，已读三家 LICENSE 原文并写明资源。
+- [L1] 本地落库可按 RUN 回看：`backend/trace/tests/trace_pg.py`（`scripts/pg_suites.py lio_turn_trace`）用真实 runtime 连接写入，并用查看命令读出 RUN、会话和 HTML。
+- [L1] 写入时打码，删除账号时跟着删：同上 PG 测试加 `backend/trace/tests/test_redact.py`。清空历史和删除单条记忆最长 30 天删除（第 4 节），立即删除需负责线接入 `erase_scope`，已另行跟进。
+- [L2 → #32] 香港部署后，用 JT 测试账号开开关问一轮，C9 用 `runs` 和 `run` 读回，去敏摘要贴回 #2646。

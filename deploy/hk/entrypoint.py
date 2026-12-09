@@ -192,6 +192,7 @@ def _run_worker(runtime, *, tool_evidence=None,runtime_manifest=None,app_smoke_m
                                      if runtime.demo_subjects else frozenset()),controlled_probe=binding,
         tool_evidence=tool_evidence)
     database=runtime.database()
+    install_lio_trace(database)
     lio_confirmation = None
     if runtime.demo_subjects and 'CJ_BETA_CONFIRMATION_B64' in os.environ:
         lio_confirmation = ConfirmationSigner(decoded('CJ_BETA_CONFIRMATION_B64', length=32))
@@ -242,6 +243,22 @@ def idle_sleep(previous,had_work,cap):
     return min(cap,max(1,previous)*2)
 
 
+def install_lio_trace(database):
+    """#2646: the RUN trace writer on the worker's runtime database. It records nothing until CJ_LIO_TRACE=1 names an
+    account (read on every call); its hourly purge of expired rows runs either way."""
+    import cj_trace
+    cj_trace.install(cj_trace.PgSink(database),lambda subject:scope_for(ISSUER,subject))
+
+
+def maintain_lio_trace(runtime):
+    """#2646: hourly deletion of trace rows past their 30 days, through one invited account's runtime connection."""
+    import cj_trace
+    sink=cj_trace.installed_sink()
+    subjects=getattr(runtime,'subjects',None)
+    if sink is not None and subjects:
+        sink.maintain(scope_for(ISSUER,sorted(subjects)[0]))
+
+
 def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,*,smoke_capture=None,simulator=None):
     from cj_api.rejected_intake_capture import RejectedIntakeSink,use_rejected_intake_sink
     rejected=RejectedIntakeSink('/rejected-intakes')
@@ -264,6 +281,7 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
         try:
             _runtime_gate(database,runtime)
             rejected.prune()
+            maintain_lio_trace(runtime)
             with use_rejected_intake_sink(rejected),worker_pulse(), \
                     (nullcontext() if simulator is None else simulator.execution_lock):
                 outcomes=_run_once_isolating(run_worker.run_once,database,services.model,runtime.auth,tools_configuration=tools,real_services=services,account_admission=True,

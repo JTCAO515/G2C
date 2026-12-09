@@ -1,0 +1,13 @@
+"""Lio per-RUN trace (#2646, build 100 E-1). Design and rules: docs/quality/lio-trace.md.
+
+Automatic: every registered exit (cj_usage.registered_exit: model, tool and memory calls of the old chain and of
+any chain that meters through it) is recorded with its exact prepared input and its output, while CJ_LIO_TRACE
+names the account. Everything else is one line: cj_trace.record(binding, 'check', name, input=..., output=...).
+"""
+from .recorder import (SWITCH, SUBJECTS, EVERYONE, Call, PgSink, begin, chain_of, declare_new_chain, erase_scope,
+                       install, installed_sink, observe, record, traced_scope, uninstall)
+from .redact import VERSION as REDACTION_VERSION, redact_bytes, redact_text, redact_value
+
+__all__ = ['SWITCH', 'SUBJECTS', 'EVERYONE', 'Call', 'PgSink', 'begin', 'chain_of', 'declare_new_chain',
+           'erase_scope', 'install', 'installed_sink', 'observe', 'record', 'traced_scope', 'uninstall',
+           'REDACTION_VERSION', 'redact_bytes', 'redact_text', 'redact_value']

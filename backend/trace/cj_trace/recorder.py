@@ -1,0 +1,352 @@
+"""Per-RUN trace recorder (#2646): switch, call capture, and the background writer.
+
+Nothing here may change what a traveler gets. Every entry point is best effort: a tracing failure is counted and
+logged as a content-free LIO_TRACE_* line on cj_usage.audit, never raised into the RUN. The request path only
+copies references (input bytes, output chunks) and puts one dict on a bounded queue; de-identification
+(cj_trace.redact) and the database write happen on the writer thread.
+
+Switch (worker only, read on every call so a hot switch takes effect at once):
+  CJ_LIO_TRACE                '1' traces the accounts below; absent or '0' traces nothing; anything else is off
+                              and logs LIO_TRACE_SWITCH_INVALID.
+  CJ_LIO_TRACE_SUBJECTS_JSON  a JSON list of invited subjects, or exactly `all`. Absent or empty traces nobody.
+"""
+from dataclasses import dataclass, field
+import hashlib
+import json
+import logging
+import os
+import queue
+import threading
+import time
+
+from . import redact
+
+SWITCH = 'CJ_LIO_TRACE'
+SUBJECTS = 'CJ_LIO_TRACE_SUBJECTS_JSON'
+EVERYONE = 'all'
+KINDS = ('model', 'tool', 'memory', 'check', 'note')
+# Names from the build-100 chain start with one of these: registration ids '<kind>.harness.*', and 'harness.*' for
+# record() names (checks, notes). cj_trace.declare_new_chain adds more.
+_NEW_CHAIN_PREFIXES = ['harness.', 'model.harness.', 'tool.harness.', 'memory.harness.']
+STORED_LIMIT = 1_500_000
+PURGE_INTERVAL_SECONDS = 3600
+
+_audit = logging.getLogger('cj_usage.audit')
+_lock = threading.Lock()
+_installed = None          # (sink, scope_of)
+_subjects_cache = (None, frozenset())
+_warned = set()
+
+
+def _warn_once(code, **fields):
+    key = (code, tuple(sorted(fields.items())))
+    if key in _warned:
+        return
+    _warned.add(key)
+    _audit.warning(code + ''.join(f' {k}={v}' for k, v in sorted(fields.items())))
+
+
+def install(sink, scope_of):
+    """Called once by the worker host. `scope_of(subject)` maps an invited subject to its message scope."""
+    global _installed
+    with _lock:
+        _installed = (sink, scope_of)
+
+
+def uninstall():
+    global _installed, _subjects_cache
+    with _lock:
+        _installed, _subjects_cache = None, (None, frozenset())
+        _warned.clear()
+
+
+def installed_sink():
+    current = _installed
+    return None if current is None else current[0]
+
+
+def declare_new_chain(prefix):
+    """Registration ids starting with `prefix` are recorded as chain 'new' (M line, build 100)."""
+    if type(prefix) is not str or not prefix.endswith('.') or prefix in _NEW_CHAIN_PREFIXES:
+        return
+    _NEW_CHAIN_PREFIXES.append(prefix)
+
+
+def chain_of(name):
+    return 'new' if any(name.startswith(p) for p in _NEW_CHAIN_PREFIXES) else 'old'
+
+
+def traced_scope(scope):
+    """True only while the switch is '1' and the subject list names this account (or is `all`)."""
+    global _subjects_cache
+    current = _installed
+    if current is None or type(scope) is not str:
+        return False
+    value = os.environ.get(SWITCH, '0')
+    if value not in ('0', '1'):
+        _warn_once('LIO_TRACE_SWITCH_INVALID', value_length=len(value))
+        return False
+    if value == '0':
+        return False
+    raw = os.environ.get(SUBJECTS)
+    if raw is None or not raw.strip():
+        return False
+    if raw == EVERYONE:
+        return True
+    cached_raw, scopes = _subjects_cache
+    if raw != cached_raw:
+        try:
+            subjects = json.loads(raw)
+            if (type(subjects) is not list or len(set(subjects)) != len(subjects)
+                    or any(type(s) is not str or not s for s in subjects)):
+                raise ValueError
+            scopes = frozenset(current[1](s) for s in subjects)
+        except Exception:
+            _warn_once('LIO_TRACE_SUBJECTS_UNREADABLE')
+            scopes = frozenset()
+        _subjects_cache = (raw, scopes)
+    return scope in scopes
+
+
+@dataclass(eq=False)
+class Call:
+    scope: str
+    run_id: str
+    conversation_id: str
+    message_id: str
+    kind: str
+    name: str
+    attempt_id: str | None
+    raw: bytes
+    started_at: float = field(default_factory=time.time)
+    started: float = field(default_factory=time.monotonic)
+    chunks: list = field(default_factory=list)
+    first_chunk_ms: int | None = None
+
+
+def begin(binding, *, kind, name, raw, step=None, attempt_id=None):
+    """A Call for this registered exit, or None when this account is not traced. Never raises.
+
+    `step` (the Meter operation) is read only for a traced account: its command's attempt id links the row to
+    the usage journal.
+    """
+    try:
+        if _installed is None or kind not in KINDS or not traced_scope(binding.scope):
+            return None
+        if attempt_id is None and step is not None:
+            attempt_id = step.command.attempt_id
+        return Call(binding.scope, binding.run_id, binding.conversation_id, binding.message_id, kind, name,
+                    attempt_id, bytes(raw))
+    except Exception as error:
+        _warn_once('LIO_TRACE_BEGIN_FAILED', reason=type(error).__name__)
+        return None
+
+
+def observe(call, stream):
+    """Pass every chunk of `stream` through unchanged, keeping a copy of the text, then hand the Call over."""
+    status = 'incomplete'
+    stream = iter(stream)
+    try:
+        for chunk in stream:
+            if type(chunk) is str and chunk:
+                if call.first_chunk_ms is None:
+                    call.first_chunk_ms = int((time.monotonic() - call.started) * 1000)
+                call.chunks.append(chunk)
+            yield chunk
+        status = 'ok'
+    except GeneratorExit:
+        status = 'closed'
+        raise
+    except BaseException as error:
+        status = 'error:' + type(error).__name__
+        raise
+    finally:
+        try:
+            close = getattr(stream, 'close', None)
+            if close is not None:
+                close()
+        finally:
+            _finish(call, status)
+
+
+def _finish(call, status):
+    try:
+        current = _installed
+        if current is None:
+            return
+        output = ''.join(call.chunks)
+        current[0].submit(dict(
+            scope=call.scope, run_id=call.run_id, conversation_id=call.conversation_id, message_id=call.message_id,
+            chain=chain_of(call.name), kind=call.kind, name=call.name, attempt_id=call.attempt_id, status=status,
+            started_at=call.started_at, duration_ms=min(int((time.monotonic() - call.started) * 1000), 3600000),
+            input=call.raw, output=output if output else None,
+            meta=dict(input_bytes=len(call.raw), input_sha256=hashlib.sha256(call.raw).hexdigest(),
+                      output_chars=len(output), chunks=len(call.chunks), first_chunk_ms=call.first_chunk_ms)))
+    except Exception as error:
+        _warn_once('LIO_TRACE_FINISH_FAILED', reason=type(error).__name__)
+
+
+def record(binding, kind, name, *, input=None, output=None, status='ok', meta=None):
+    """One line for anything that is not a registered exit: a check result, a context note, a decision.
+
+    `input`/`output` are JSON-able values (de-identified before storage). `status` e.g. 'ok', 'pass', 'fail'.
+    Example (M line, after a validator):  cj_trace.record(binding, 'check', 'harness.facts', input=claims,
+    output=verdict, status='pass' if verdict.ok else 'fail')
+    """
+    try:
+        current = _installed
+        if current is None or kind not in KINDS or not traced_scope(binding.scope):
+            return
+        current[0].submit(dict(
+            scope=binding.scope, run_id=binding.run_id, conversation_id=binding.conversation_id,
+            message_id=binding.message_id, chain=chain_of(name), kind=kind, name=name, attempt_id=None,
+            status=status, started_at=time.time(), duration_ms=None, input=input, output=output,
+            meta=dict(meta or {})))
+    except Exception as error:
+        _warn_once('LIO_TRACE_RECORD_FAILED', reason=type(error).__name__)
+
+
+def _prepare(item):
+    """Writer thread: one queued dict -> the row values, de-identified and bounded."""
+    counts = redact.Counts()
+    raw = item['input']
+    if isinstance(raw, (bytes, bytearray)):
+        value = redact.redact_bytes(raw, counts)
+    else:
+        value = redact.redact_value({} if raw is None else raw, counts)
+    output = item['output']
+    if isinstance(output, str):
+        output = redact.redact_bytes(output, counts)
+    elif output is not None:
+        output = redact.redact_value(output, counts)
+    meta = dict(item['meta'], redacted=dict(counts))
+
+    def bounded(v):
+        text = json.dumps(v, ensure_ascii=False).replace('\\u0000', '')
+        if len(text.encode('utf-8')) > STORED_LIMIT:
+            meta['truncated'] = True
+            text = json.dumps(dict(truncated=True, head=text[:STORED_LIMIT // 4]), ensure_ascii=False)
+        return text
+    return (item['scope'], item['run_id'], item['conversation_id'], item['message_id'], item['chain'], item['kind'],
+            item['name'], item['attempt_id'], item['status'], item['started_at'], item['duration_ms'],
+            bounded(value), None if output is None else bounded(output), json.dumps(meta), redact.VERSION)
+
+
+INSERT = ('INSERT INTO cj_lio_turn_trace(scope,run_id,conversation_id,message_id,chain,kind,name,attempt_id,status,'
+          'started_at,duration_ms,input,output,meta,redaction) '
+          'VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,to_timestamp(%s),%s,%s::jsonb,%s::jsonb,%s::jsonb,%s)')
+PURGE = ('DELETE FROM cj_lio_turn_trace WHERE id IN (SELECT id FROM cj_lio_turn_trace '
+         'WHERE expires_at<clock_timestamp() ORDER BY expires_at LIMIT 1000)')
+ERASE = "DELETE FROM cj_lio_turn_trace WHERE scope=nullif(current_setting('cj.message_scope',true),'')"
+
+
+class PgSink:
+    """Bounded queue + one daemon writer thread over the worker's runtime database (cj_m1_runtime).
+
+    Each row is written in a transaction bound to its own account (database.connect(scope)), so the table's
+    RLS insert policy holds. A full queue drops the row (LIO_TRACE_DROPPED); a failed write drops its batch
+    (LIO_TRACE_WRITE_FAILED reason=<exception class>). Neither ever reaches the RUN.
+    """
+    def __init__(self, database, *, capacity=1024, batch=32, clock=time.monotonic):
+        self.database, self.batch, self.clock = database, batch, clock
+        self.queue = queue.Queue(maxsize=capacity)
+        self.dropped = self.written = self.failed = 0
+        self._thread = None
+        self._start_lock = threading.Lock()
+        self._next_purge = 0.0
+
+    def submit(self, item):
+        self._ensure_thread()
+        try:
+            self.queue.put_nowait(item)
+        except queue.Full:
+            self.dropped += 1
+            if self.dropped in (1, 10, 100) or self.dropped % 1000 == 0:
+                _audit.warning('LIO_TRACE_DROPPED count=%d', self.dropped)
+
+    def _ensure_thread(self):
+        if self._thread is not None:
+            return
+        with self._start_lock:
+            if self._thread is None:
+                self._thread = threading.Thread(target=self._run, name='g2c-lio-trace', daemon=True)
+                self._thread.start()
+
+    def _run(self):
+        while True:
+            items = [self.queue.get()]
+            while len(items) < self.batch:
+                try:
+                    items.append(self.queue.get_nowait())
+                except queue.Empty:
+                    break
+            self.write(items)
+
+    def write(self, items):
+        """Write queued items now (the thread's step; tests call it directly)."""
+        by_scope = {}
+        for item in items:
+            by_scope.setdefault(item['scope'], []).append(item)
+        for scope, group in by_scope.items():
+            rows = []
+            for item in group:
+                try:
+                    rows.append(_prepare(item))
+                except Exception as error:
+                    self._failed(error, 1)
+            if not self._insert(scope, rows) and len(rows) > 1:
+                for row in rows:            # one bad row must not take the rest of the batch with it
+                    self._insert(scope, [row])
+
+    def _insert(self, scope, rows):
+        if not rows:
+            return True
+        try:
+            with self.database.connect(scope) as connection, connection.cursor() as cursor:
+                cursor.executemany(INSERT, rows)
+        except Exception as error:
+            if len(rows) == 1:
+                self._failed(error, 1)
+            return False
+        self.written += len(rows)
+        return True
+
+    def _failed(self, error, count):
+        self.failed += count
+        _audit.warning('LIO_TRACE_WRITE_FAILED reason=%s rows=%d', type(error).__name__, count)
+
+    def purge(self, scope):
+        """Delete expired rows of every account through one runtime connection; returns how many."""
+        total = 0
+        with self.database.connect(scope) as connection:
+            for _ in range(100):
+                deleted = connection.execute(PURGE).rowcount
+                total += deleted
+                if deleted < 1000:
+                    break
+        return total
+
+    def maintain(self, scope):
+        """Hourly purge from the worker loop (runs whether or not the switch is on). Never raises."""
+        now = self.clock()
+        if now < self._next_purge:
+            return None
+        self._next_purge = now + PURGE_INTERVAL_SECONDS
+        try:
+            deleted = self.purge(scope)
+        except Exception as error:
+            _audit.warning('LIO_TRACE_PURGE_FAILED reason=%s', type(error).__name__)
+            return None
+        if deleted:
+            _audit.info('LIO_TRACE_PURGED rows=%d', deleted)
+        return deleted
+
+
+def erase_scope(cursor):
+    """Delete every trace row of the account bound to `cursor` (cj.message_scope), inside the caller's transaction.
+
+    For erasure paths that must also clear de-identified copies (e.g. a traveler deleting a memory item):
+    one line in that transaction. Returns the number of rows deleted.
+    """
+    cursor.execute(ERASE)
+    return cursor.rowcount

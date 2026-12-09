@@ -993,6 +993,15 @@ def group_roadbook_cache():
 GROUPS.update(roadbook_cache=group_roadbook_cache)
 
 
+def group_lio_turn_trace():
+    # #2646: 0068 RUN trace: PgSink writes via LocalDatabase, RLS/column grants, reader role, retention, erasure, down.
+    return _fresh_runtime_check('lio_turn_trace',55896,'cj2646_trace',
+        f'/tmp/cj2646-trace-{os.getpid()}','backend/trace/tests/trace_pg.py')
+
+
+GROUPS.update(lio_turn_trace=group_lio_turn_trace)
+
+
 # CI minutes per group: median of ci runs 45380910374, 45390074551 and 45418513962 on
 # 2026-11-24 (ubuntu-latest, eatmydata; the last one with two lanes per runner). Groups under 0.2
 # minutes are left to DEFAULT_MINUTES. Used only to balance --shard; every group still runs on
