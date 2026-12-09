@@ -84,6 +84,16 @@
     "gloss": "g",
     "original": " 两个问题：\r\n１）出口在哪　２）有电梯吗 🏴󠁧󠁢󠁥󠁮󠁧󠁿​ "
    }
+  },
+  {
+   "id": "steps-england-flag",
+   "card": {
+    "kind": "steps",
+    "steps": [
+     "在 🏴󠁧󠁢󠁥󠁮󠁧󠁿 酒吧门口集合",
+     "往东走 5 分钟"
+    ]
+   }
   }
  ],
  "invalid": [
@@ -322,6 +332,43 @@
     "observed_at": "0001-01-01"
    },
    "code": "card:date:observed_at"
+  },
+  {
+   "id": "driver-only-invisible",
+   "card": {
+    "kind": "driver",
+    "destination_zh": "‍️"
+   },
+   "code": "card:character:destination_zh",
+   "code_only": true
+  },
+  {
+   "id": "driver-hidden-tags",
+   "card": {
+    "kind": "driver",
+    "destination_zh": "外滩󠁡󠁢"
+   },
+   "code": "card:character:destination_zh",
+   "code_only": true
+  },
+  {
+   "id": "driver-noncharacter",
+   "card": {
+    "kind": "driver",
+    "destination_zh": "外滩￾"
+   },
+   "code": "card:character:destination_zh",
+   "code_only": true
+  },
+  {
+   "id": "source-empty-port",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "https://www.gov.cn:/",
+    "observed_at": "2026-12-01"
+   },
+   "code": "card:url:url"
   }
  ]
 }

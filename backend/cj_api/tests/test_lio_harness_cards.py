@@ -104,10 +104,11 @@ class SchemaFollowsCodeTest(unittest.TestCase):
     def test_every_card_the_code_lets_through_passes_the_schema(self):
         # The App will read with this schema: a card the server sends must never fail it.
         validator = Draft202012Validator(SCHEMA)
-        words = ['外滩', '', ' 外滩', '外滩 ', '外 滩', '外\u200b滩', '👨\u200d👩\u200d👧', 'x' * 40, 'x' * 41, '外\u3000滩', '\u0378', 'a\tb']
+        words = ['\u200d', '\ufe0f', '\U000e0061', '外\ufffe', '🏴\U000e0067\U000e007f', '🏴\U000e0067', '外滩', '', ' 外滩', '外滩 ', '外 滩', '外\u200b滩', '👨\u200d👩\u200d👧', 'x' * 40, 'x' * 41, '外\u3000滩', '\u0378', 'a\tb']
         urls = ['https://www.gov.cn/', 'https://www.gov.cn', 'https://www.gov.cn?x=1', 'https://www.gov.cn#a', 'https://WWW.gov.cn/',
                 'https://www.gov.cn:443/a b', 'https://www.gov.cn:0/', 'https://a-b.gov.cn/x', 'https://-a.gov.cn/', 'https://gov.xn--fiqs8s/',
-                'https://www.gov.cn:65536/', 'https://www.gov.cn/\u4e2d']
+                'https://www.gov.cn:65536/', 'https://www.gov.cn/\u4e2d', 'https://www.gov.cn:/', 'https://www.gov.cn:/a',
+                'https://www.gov.cn:000443/', 'https://www.gov.cn:443/', 'https://www.gov.cn:４４３/']
         dates = ['2026-12-01', '2026-02-30', '1999-12-31', '2100-01-01', '２０２６-１２-０１', '2026-1-01']
         candidates = []
         for word in words:

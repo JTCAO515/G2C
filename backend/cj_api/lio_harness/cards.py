@@ -57,15 +57,37 @@ KINDS = {kind.key: kind for kind in (
 MIN_STEPS, MAX_STEPS = 2, 6
 
 # Control, format (zero-width, bidi), separator and private-use characters never go on a one-line field written by
-# code; a plain space does, and so do the joiners and selectors that emoji are built of. Unassigned code points (Cn)
-# pass: a newer emoji than this Python knows must not drop a card.
+# code. A plain space does, and so do the joiner and selectors that emoji are built of; tag characters only inside a
+# flag (🏴 then tags then CANCEL TAG), so no hidden ASCII rides along. Unassigned code points (Cn) pass, so a newer
+# emoji than this Python knows does not drop a card; noncharacters do not. A one-line field needs at least one
+# visible letter, digit, mark, punctuation or symbol.
 _BAD_CATEGORIES = {'Cc', 'Cf', 'Cs', 'Co', 'Zl', 'Zp'}
-_EMOJI_PARTS = {'\u200d', '\ufe0e', '\ufe0f', *map(chr, range(0xE0020, 0xE0080))}
+_EMOJI_PARTS = {'\u200d', '\ufe0e', '\ufe0f'}
+_FLAG, _TAGS, _CANCEL_TAG = '\U0001F3F4', range(0xE0020, 0xE007F), '\U000E007F'
+
+
+def _noncharacter(ch):
+    code = ord(ch)
+    return 0xFDD0 <= code <= 0xFDEF or code & 0xFFFE == 0xFFFE
 
 
 def _bad_char(text):
-    return any(ch != ' ' and ch not in _EMOJI_PARTS
-               and (unicodedata.category(ch) in _BAD_CATEGORIES or unicodedata.category(ch) == 'Zs') for ch in text)
+    at = 0
+    while at < len(text):
+        ch = text[at]
+        if ch == _FLAG and at + 1 < len(text) and ord(text[at + 1]) in _TAGS:
+            end = at + 1
+            while end < len(text) and ord(text[end]) in _TAGS:
+                end += 1
+            if end >= len(text) or text[end] != _CANCEL_TAG:
+                return True
+            at = end + 1
+            continue
+        if _noncharacter(ch) or (ch != ' ' and ch not in _EMOJI_PARTS and (
+                unicodedata.category(ch) in _BAD_CATEGORIES or unicodedata.category(ch) == 'Zs')):
+            return True
+        at += 1
+    return not any(unicodedata.category(ch)[0] in 'LNMPS' for ch in text if ch not in _EMOJI_PARTS)
 
 
 def _line_problem(value, field):
@@ -119,6 +141,9 @@ def _https(value):
     host = parts.hostname or ''
     labels = host.split('.')
     rest = value[len('https://') + len(parts.netloc):]
+    _, colon, raw_port = parts.netloc.partition(':')
+    if colon and not (1 <= len(raw_port) <= 5 and raw_port.isascii() and raw_port.isdigit()):
+        return False  # urlsplit reads 'host:' as no port and '000443' as 443; the schema wants 1-5 digits
     return (parts.scheme == 'https' and value.startswith('https://') and '@' not in parts.netloc
             and set(host) <= _HOST_CHARS and len(labels) >= 2
             and all(label and label[0] != '-' and label[-1] != '-' for label in labels)
