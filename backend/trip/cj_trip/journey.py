@@ -269,8 +269,11 @@ class JourneyStore:
                 if row[2] != origin:
                     raise Conflict('action id reused with another origin')
                 return Journey(*row)   # the same action again: the journey it started
-            cur.execute('SELECT 1 FROM cj_journey WHERE scope=%s AND %s IN (ended_action_id,device_import_action_id)',
-                        (self.scope, action_id))
+            cur.execute('SELECT 1 FROM cj_journey WHERE scope=%s AND %s IN (ended_action_id,device_import_action_id) '
+                        'UNION ALL SELECT 1 FROM cj_trip_ops_basis WHERE scope=%s AND action_id=%s '
+                        'UNION ALL SELECT 1 FROM cj_trip_ops_proposal WHERE scope=%s AND %s IN (lio_action_id,decided_action_id) '
+                        'UNION ALL SELECT 1 FROM cj_trip_receipt WHERE scope=%s AND action_id=%s',
+                        (self.scope, action_id) * 4)
             if cur.fetchone() is not None:   # another entry's id: a Conflict, not the unique-key error
                 raise Conflict('action id reused')
             current = self.active_in(cur)

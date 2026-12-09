@@ -608,7 +608,8 @@ def main(config, conninfo):
     replaced = newer.journey_id
     store6.start_new('app-e-new2')                                   # ends `newer` with reason new_journey
     assert ops6.end(dict(client_action_id='app-e-new2', journey_id=replaced)).reason == 'id_reused'   # not a user end
-    for reused, origin in (('app-e-new', 'auto'), ('app-e-end', 'user')):
+    for reused, origin in (('app-e-new', 'auto'), ('app-e-end', 'user'), ('app-d3-1', 'user'), ('app-e-2', 'user'),
+                           ('trip-ops-e-1', 'user')):   # an end, an ops basis, a decision, a Lio proposal
         try:
             store6.start_new(reused, origin=origin)
         except Conflict:
