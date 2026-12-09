@@ -486,6 +486,32 @@ def main(config, conninfo):
     print('PASS an action is timed by its last write: since its Trip commit, the wish written after it is listed')
 
 
+    # --- review r1: commit-time NEEDS checks refused at planning; Lio fixed items; NEEDS-free proposals ------
+    friend = dict(hotel, item_id='hotel-2', applies_to=['companion:bob'])
+    lonely = facts('app-d3-19', [dict(op='fixed_item_upsert', item=friend)], 8, trip_version=3)
+    assert lonely.state == 'not_saved' and lonely.reason == 'invalid', lonely      # no companion bob in NEEDS
+    assert needs_row()[0] == 8
+    p7 = ops6.propose(run_id='d3', n=2, message_scope='m-6', ops=[dict(op='fixed_item_upsert', item=hotel)])
+    assert p7.state == 'proposed' and p7.diff[0]['item'] == 'hotel-1', p7
+    c7 = ops6.confirmation(j6.journey_id, p7.proposal_ref)
+    take = dict(client_action_id='app-d3-20', journey_id=j6.journey_id, proposal_ref=p7.proposal_ref, op_ids=None,
+                confirmation=c7.confirmation)
+    took = ops6.accept(take)
+    assert took.state == 'saved' and took.needs_version == 9 and needs_row()[1]['fixed_items'] == [hotel], took
+    assert ops6.accept(take).needs_version == 9                                  # same id, same result
+    p8 = ops6.propose(run_id='d3', n=3, message_scope='m-6', ops=[dict(op='rename_trip', title='北京九日')])
+    c8 = ops6.confirmation(j6.journey_id, p8.proposal_ref)
+    facts('app-d3-21', [dict(op='set_fact', field='pace', value=known('慢'))], 9, trip_version=3)
+    trip_only = ops6.accept(dict(client_action_id='app-d3-22', journey_id=j6.journey_id, proposal_ref=p8.proposal_ref,
+                                 op_ids=None, confirmation=c8.confirmation))
+    assert trip_only.state == 'saved' and trip_only.trip['version'] == 4 and trip_only.needs_version is None, trip_only
+    assert facts('app-d3-23', [dict(op='set_fact', field='pace', value=known('快'))], True, trip_version=4).reason \
+        in ('invalid', 'version')
+    assert needs_row()[0] == 10
+    print('PASS a companion the NEEDS record lacks is refused at planning; Lio proposes a fixed item and its '
+          'acceptance replays with needs_version; a trip-only proposal survives a NEEDS change')
+
+
 if __name__ == '__main__':
     path = Path(os.environ['CJ_E2E_CONNINFO'])
     main(json.loads(path.read_text()), path)
