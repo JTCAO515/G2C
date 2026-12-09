@@ -197,6 +197,13 @@ public enum LioTheme {
 }
 
 extension View {
+    /// #2810 (spec §2): a link that leaves the app (an official page, a source) is `porcelain`, text and symbol alike.
+    /// Put it on the `Link`, with no colour of its own on the label; a secondary line inside (a host, a date) may keep
+    /// `inkSecondary`.
+    func lioExternalLink() -> some View {
+        foregroundStyle(LioTheme.porcelain).tint(LioTheme.porcelain)
+    }
+
     /// A `surface` card with a `hairline` outline and no shadow. The outline doesn't change layout.
     func lioCard<S: Shape>(_ shape: S) -> some View {
         background(LioTheme.surface, in: shape)

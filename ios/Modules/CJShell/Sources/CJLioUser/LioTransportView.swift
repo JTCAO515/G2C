@@ -629,7 +629,7 @@ private struct LioTransportTips: View {
                                        "来源（核对于 \(LioTransportGuide.checkedOn)）"))
                         .font(.footnote.weight(.semibold))
                     ForEach(LioTransportGuide.sources(for: mode), id: \.url) { source in
-                        Link(source.name, destination: source.url).font(.footnote)
+                        Link(source.name, destination: source.url).font(.footnote).lioExternalLink()
                     }
                 }
                 .foregroundStyle(LioTheme.inkSecondary)

@@ -334,18 +334,18 @@ struct LioAttractionBookingDetail: View {
             Link(destination: rule.officialChannel.url) {
                 Label(language.text("Book on \(rule.officialChannel.nameEN)", "去\(rule.officialChannel.nameZH)预约"),
                       systemImage: "arrow.up.right.square")
-                    // G2 (#2681): ink links; the reminder button is this page's one vermilion action.
-                    .foregroundStyle(LioTheme.ink)
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             }
+            // #2810 (spec §2): porcelain links; the reminder button stays this page's one vermilion action.
+            .lioExternalLink()
             .accessibilityIdentifier("lio.booking.official")
             ForEach(partners, id: \.url) { link in
                 Link(destination: link.url) {
                     Label(language.text("Tickets on \(link.partner.name(language))", "在 \(link.partner.name(language)) 看门票"),
                           systemImage: "ticket")
-                        .foregroundStyle(LioTheme.ink)
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 }
+                .lioExternalLink()
                 .accessibilityIdentifier("lio.booking.partner")
             }
             Text(LioAttractionPartner.paymentNote(language, for: rule))
@@ -367,6 +367,7 @@ struct LioAttractionBookingDetail: View {
                     Text(source.absoluteString).lineLimit(1).truncationMode(.middle)
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 }
+                .lioExternalLink()
             }
         }
         .font(.footnote)
