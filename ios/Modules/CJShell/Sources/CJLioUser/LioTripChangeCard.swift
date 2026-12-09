@@ -37,7 +37,9 @@ struct LioTripChangeCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
         .accessibilityIdentifier("lio.tripChange.card")
-        // A write whose outcome is not known yet is settled by itself, by the same id (U-5: "updates by itself").
+        // A write whose outcome is not known yet is settled by itself, by the same id (U-5: "updates by itself"),
+        // and again whenever the card comes back on screen.
+        .task { await flow.refresh() }
         .task(id: flow.status == .unknown) {
             while flow.status == .unknown, !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(5))
@@ -189,8 +191,8 @@ public struct LioTripChangePreview: View {
     public var body: some View {
         ScrollView {
             if let flow {
-                LioTripChangeCard(flow: flow, summary: language.text("Add the Temple of Heaven and rename the trip",
-                                                                     "加上天坛，并改行程名"),
+                LioTripChangeCard(flow: flow, summary: language.text("Add Beihai Park, move Jingshan Park and rename the trip",
+                                                                     "加上北海公园、挪动景山公园，并改行程名"),
                                   tripTitle: language.text("Beijing", "北京"), language: language)
                     .padding(LioTheme.Spacing.md)
             }
@@ -202,13 +204,19 @@ public struct LioTripChangePreview: View {
         }
     }
 
-    static let proposalJSON = #"{"version":"journey.1","journey":{"journey_id":"j-1","state":"active","origin":"auto","created_at":"2026-12-09T03:00:00Z","last_active_at":"2026-12-09T03:00:00Z"},"trip":null,"facts":{"needs_version":0,"fields":{}},"wishes":[],"proposals":[{"proposal_ref":"p-1","base_version":3,"expires_at":"2026-12-09T04:00:00Z","summary":"","ops":[{"op":0,"diff":[{"op":0,"kind":"add_item","item":"n1","before":null,"after":{"day":2,"time":"10:00-11:00","name":"天坛 / Temple of Heaven"},"time_cleared":false}],"depends_on":[]},{"op":1,"diff":[{"op":1,"kind":"move_item","item":"n2","before":{"day":1,"time":"14:00-16:00","name":"景山公园 / Jingshan Park"},"after":{"day":2,"time":"15:00-16:00","name":"景山公园 / Jingshan Park"},"time_cleared":false,"marks":["user"]}],"depends_on":[]},{"op":2,"diff":[{"op":2,"kind":"rename_trip","before":"北京","after":"北京三日","time_cleared":false}],"depends_on":[]}]}]}"#
+    /// `--lio-trip-change-canvas-preview`: the trip page (the trip home's sample Beijing plan) with the card under its
+    /// header and the stop it moves marked.
+    public static func canvas(language: LioLanguage) -> some View {
+        LioTripChangeCanvasPreview(language: language)
+    }
+
+    static let proposalJSON = #"{"version":"journey.1","journey":{"journey_id":"j-1","state":"active","origin":"auto","created_at":"2026-12-09T03:00:00Z","last_active_at":"2026-12-09T03:00:00Z"},"trip":null,"facts":{"needs_version":0,"fields":{}},"wishes":[],"proposals":[{"proposal_ref":"p-1","base_version":3,"expires_at":"2026-12-09T04:00:00Z","summary":"","ops":[{"op":0,"diff":[{"op":0,"kind":"add_item","item":"n1","before":null,"after":{"day":2,"time":"10:00-11:00","name":"北海公园 / Beihai Park"},"time_cleared":false}],"depends_on":[]},{"op":1,"diff":[{"op":1,"kind":"move_item","item":"2b","before":{"day":2,"time":"14:00","name":"景山公园 / Jingshan Park"},"after":{"day":4,"time":"16:30","name":"景山公园 / Jingshan Park"},"time_cleared":false,"marks":["user"]}],"depends_on":[]},{"op":2,"diff":[{"op":2,"kind":"rename_trip","before":"北京五日","after":"北京五日慢游","time_cleared":false}],"depends_on":[]}]}]}"#
 
     static var proposal: JourneyV1.Proposal? {
         (try? JourneyV1.snapshot(Data(proposalJSON.utf8)))?.proposals.first
     }
 
-    @MainActor private final class SampleJourney: LioTripChangeJourney {
+    @MainActor final class SampleJourney: LioTripChangeJourney {
         var currentTripVersion: Int? = 4
         var unresolved: [String] = []
         private var version = 3
@@ -241,11 +249,34 @@ public struct LioTripChangePreview: View {
 
         func reconcile() async {}
 
+        func takeSettled(_ id: String) -> LioJourneyStore.Settled? { nil }
+
         private func result(_ version: Int?) -> LioJourneyStore.Outcome {
             let trip = version.map { #"{"trip_id":"t","version":\#($0),"content_sha256":"\#(String(repeating: "a", count: 64))"}"# } ?? "null"
             let body = #"{"action_id":"x","state":"saved","reason":null,"trip":\#(trip),"needs_version":null,"diff":[],"summary":""}"#
             guard let value = try? JourneyV1.writeResult(Data(body.utf8)) else { return .failed(.unavailable) }
             return .saved(value)
+        }
+    }
+}
+
+private struct LioTripChangeCanvasPreview: View {
+    let language: LioLanguage
+    @State private var model: LioTripCanvasModel?
+    @State private var board: LioTripChangeBoard?
+
+    var body: some View {
+        NavigationStack {
+            if let model, let board {
+                LioTripCanvasView(language: language, model: model, changes: board)
+            }
+        }
+        .task {
+            guard model == nil else { return }
+            model = LioTripCanvasModel(plan: LioTripHomePreview.plan(language), store: nil)
+            let board = LioTripChangeBoard(journey: LioTripChangePreview.SampleJourney(), language: language)
+            board.receive(LioTripChangePreview.proposal.map { [$0] } ?? [])
+            self.board = board
         }
     }
 }

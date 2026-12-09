@@ -68,6 +68,7 @@ private nonisolated final class WarmRootHTTP: URLProtocol, @unchecked Sendable {
     @State private var acknowledgedMode = "unknown"
     @State private var materialState = "unknown"
     @State private var inspectedProblem = "not inspected"
+    @State private var offlineSeed = "not seeded"
     var body: some Scene {
         WindowGroup {
             VStack(spacing: 0) {
@@ -88,6 +89,21 @@ private nonisolated final class WarmRootHTTP: URLProtocol, @unchecked Sendable {
                             Button("Inspect problem") { inspectProblem() }
                                 .accessibilityIdentifier("fixture.root.inspect-problem")
                             Text(inspectedProblem).accessibilityIdentifier("fixture.root.inspected-problem")
+                        }
+                        .font(.caption2)
+                    }
+                    if ProcessInfo.processInfo.environment["B691_OFFLINE_VIEW"] == "1" {
+                        // #2854: today's trip, a hotel with its phone, written into the signed-in account's folder.
+                        HStack {
+                            Button("Seed offline") {
+                                do {
+                                    guard let directory = root.trip?.messages.lioMessageDirectory else { throw URLError(.fileDoesNotExist) }
+                                    try LioOfflineFixture.seed(messageDirectory: directory)
+                                    offlineSeed = "seeded"
+                                } catch { offlineSeed = "failed" }
+                            }
+                            .accessibilityIdentifier("fixture.root.seed-offline")
+                            Text(offlineSeed).accessibilityIdentifier("fixture.root.seeded")
                         }
                         .font(.caption2)
                     }

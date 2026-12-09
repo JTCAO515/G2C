@@ -456,6 +456,10 @@ def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configura
                 exploration=ExplorationPlanning(database,lio_planning,enabled=enabled,
                     generation=lio_generation_factory()if enabled else None)
                 lio_planning=ExplorationDispatch(lio_planning,exploration)
+                # #2687 (build 100): the new chain sits in front of the old one. With CJ_LIO_HARNESS off (the default)
+                # it passes every call on untouched.
+                from cj_api.lio_harness_host import HarnessDispatch
+                lio_planning=HarnessDispatch(lio_planning,database)
                 lio_edit=ExplorationEditDispatch(database,lio_edit,exploration)
     return RunWorker(scope=scope, messages=messages, runs=runs, provider=model, drafts=drafts,
         memory=memory,edit_publisher=None if edit_config is None else edit_config.publisher,edit_results=database.edit_results,

@@ -17,6 +17,7 @@
     uv run --locked python -B -m eval.multiturn inventory
 """
 import argparse
+from collections import Counter
 from datetime import datetime, timezone
 import importlib
 import json
@@ -48,13 +49,67 @@ def make_chain(args):
                                                              live_approval=args.live_approval)
 
 
+JUDGES = ('none', 'fake', *judge_lib.VENDORS)
+
+
+def resolve_judge_model(args):
+    """没写 --judge-model 时用该厂商的默认评委；none / fake 沿用 qwen-max（与旧结果的参数一致，续跑不受影响）。"""
+    if args.judge_model is None:
+        args.judge_model = judge_lib.VENDORS[args.judge]['default'] if args.judge in judge_lib.VENDORS else 'qwen-max'
+
+
+def check_vendor(args, chain, profile):
+    """不评同厂商（#2648）：评委厂商和开关组里作答模型的厂商相同，就拒跑，除非明说只作对照。
+
+    记下 args.answer_vendor 和 args.same_vendor_reference（只有真同厂商且放行时才为真）。
+    自定义链路（module:factory）判断不了作答厂商，真评委要加 --allow-same-vendor 表示自己核对过。"""
+    args.answer_vendor, args.same_vendor_reference = None, False
+    if args.judge not in judge_lib.VENDORS or chain == 'fake':
+        return
+    if chain != 'local':
+        if not args.allow_same_vendor:
+            raise SystemExit(f'链路 {chain} 判断不了作答厂商；确认评委 {args.judge} 不同厂商（或只作对照）后加 --allow-same-vendor')
+        args.answer_vendor = 'unknown'
+        return
+    from eval.multiturn.local_chain import load_profile
+    args.answer_vendor = judge_lib.answer_vendor(load_profile(profile)['env'])
+    if args.judge == args.answer_vendor:
+        if not args.allow_same_vendor:
+            raise SystemExit(f'评委 {args.judge} 和作答模型同厂商（开关组 {profile}）；只作对照时加 --allow-same-vendor')
+        args.same_vendor_reference = True
+
+
+OUTBOUND_CHAINS = ('local', 'fake')
+
+
+def check_outbound(judge, chain):
+    """出境数据（#2648）：送给境外评委（Claude）的只能是合成题和本机产品链路的作答、工具返回、事实卡，
+    不能含任何香港真实用户数据。只认两种链路：``local``（组装时已断言合成号、CJ_ENV=local、本次起的私有 PG，
+    见 local_chain.assert_synthetic_only）和 ``fake``；自定义链路、读别处结果的一律拒跑。逐行原话另在 rejudge 里核对。"""
+    if judge_lib.VENDORS.get(judge, {}).get('abroad') and chain not in OUTBOUND_CHAINS:
+        raise SystemExit(f'境外评委 {judge} 只评本机合成号链路（{"/".join(OUTBOUND_CHAINS)}）的结果，这份来自 {chain}')
+
+
 def make_judge(args):
     if args.judge == 'none':
         return judge_lib.NoJudge()
     if args.judge == 'fake':
         return judge_lib.FakeJudge()
-    from eval.multiturn.keychain import EVAL_DASHSCOPE, keychain
-    return judge_lib.DashScopeJudge(args.judge_model, keychain(EVAL_DASHSCOPE))
+    from eval.multiturn.keychain import keychain
+    spec = judge_lib.VENDORS[args.judge]
+    try:
+        key = keychain(spec['keychain'])
+    except ValueError:
+        raise SystemExit(f"钥匙串里没有评测专用密钥 {spec['keychain']}（不打印）；不用现网密钥评测") from None
+    try:
+        if spec['kind'] == 'anthropic':
+            judge = judge_lib.ClaudeJudge(args.judge_model, key)
+        else:
+            judge = judge_lib.ChatJudge(args.judge, args.judge_model, key)
+    except ValueError as error:
+        raise SystemExit(str(error)) from None
+    args.judge_wire = judge.wire_model
+    return judge
 
 
 def command_run(args):
@@ -68,7 +123,10 @@ def command_run(args):
         raise SystemExit('没有选中任何题')
     if any(d['split'] == 'sealed' for d in dialogues) and not args.release:
         raise SystemExit('封存集只在发版前跑：加 --release 或去掉 sealed')
-    paid = args.mode == 'live' or args.judge == 'dashscope'
+    resolve_judge_model(args)
+    check_vendor(args, args.chain, args.profile)
+    check_outbound(args.judge, args.chain)
+    paid = args.mode == 'live' or args.judge in judge_lib.VENDORS
     if paid and not args.live_approval:
         raise SystemExit('真模型或真评委都要 --live-approval（总控 / JT 的批准记录）')
     if paid and args.max_cny is None:
@@ -200,6 +258,9 @@ def write_outputs(out, rows, args, started):
                 cases_digest=case_lib.digest(), source_commit=commit, live_approval=args.live_approval,
                 shard=getattr(args, 'shard', None), merged_from=getattr(args, 'merged_from', None),
                 rejudged_from=getattr(args, 'rejudged_from', None),
+                same_vendor_reference=bool(getattr(args, 'same_vendor_reference', False)),
+                answer_vendor=getattr(args, 'answer_vendor', None), judge_wire_model=getattr(args, 'judge_wire', None),
+                inputs_missing_turns=getattr(args, 'inputs_missing_turns', None),
                 max_cny=getattr(args, 'max_cny', None), cap_cny=getattr(args, 'cap_cny', None),
                 stopped=getattr(args, 'stopped', None),
                 started=started, finished=datetime.now(timezone.utc).isoformat(timespec='seconds'))
@@ -252,6 +313,8 @@ def command_merge(args):
                             live_approval=first['live_approval'], shard=None,
                             merged_from=[str(Path(d).resolve()) for d in args.shards],
                             max_cny=first.get('max_cny'), cap_cny=None, answer_ledger=ledger,
+                            same_vendor_reference=any(m.get('same_vendor_reference') for m in metas),
+                            answer_vendor=first.get('answer_vendor'), judge_wire=first.get('judge_wire_model'),
                             stopped='；'.join(f"{Path(d).name}：{m['stopped']}" for d, m in zip(args.shards, metas)
                                              if m.get('stopped')) or None)
     write_outputs(out, rows, ns, min(m['started'] for m in metas))
@@ -264,7 +327,10 @@ def command_judge(args):
     meta = json.loads((source / 'summary.json').read_text())['meta']
     if meta.get('cases_digest') != case_lib.digest():
         raise SystemExit('作答结果的题集摘要和当前题集不同，不能重判（判据可能已经改了）')
-    paid = args.judge == 'dashscope'
+    resolve_judge_model(args)
+    check_vendor(args, meta.get('chain'), meta.get('profile'))
+    check_outbound(args.judge, meta.get('chain'))
+    paid = args.judge in judge_lib.VENDORS
     if paid and (not args.live_approval or args.max_cny is None):
         raise SystemExit('真评委要 --live-approval 和 --max-cny')
     try:
@@ -286,17 +352,81 @@ def command_judge(args):
     missing = sum(1 for r in rows if (r.get('evidence') or {}).get('inputs_missing'))
     if missing:
         print(f'注意：{missing} 轮找不到模型请求文件，评委没看到这些轮的资料', flush=True)
-    notes = [n for n in (f"作答时：{meta['stopped']}" if meta.get('stopped') else None, stopped,
-                         f'{missing} 轮找不到模型请求文件' if missing else None) if n]
+    notes = [n for n in (f"作答时：{meta['stopped']}" if meta.get('stopped') else None, stopped) if n]
     ns = argparse.Namespace(chain=meta['chain'], profile=meta['profile'], mode=meta['mode'], judge=args.judge,
                             judge_model=args.judge_model, reps=meta['reps'], splits=meta['splits'],
                             sources=meta['sources'], ids=meta['ids'], live_approval=args.live_approval,
                             rejudged_from=dict(path=str(source.resolve()), source_commit=meta.get('source_commit'),
                                                judge=meta.get('judge')),
+                            same_vendor_reference=args.same_vendor_reference, answer_vendor=args.answer_vendor,
+                            judge_wire=getattr(args, 'judge_wire', None), inputs_missing_turns=missing or None,
                             max_cny=args.max_cny, cap_cny=args.max_cny, stopped='；'.join(notes) or None)
     write_outputs(out, rows, ns, started)
     if stopped:
         print(stopped, flush=True)
+
+
+def _judged_dir(path):
+    path = Path(path)
+    return json.loads((path / 'summary.json').read_text())['meta'], _read_rows(path / 'results.jsonl')
+
+
+def command_pair(args):
+    """同轮配对：两份判过的结果按同一轮配对，报通过率差和按对话重抽样的区间（不花钱）。"""
+    from eval.multiturn.compare import pair, pair_markdown
+    (meta_a, rows_a), (meta_b, rows_b) = _judged_dir(args.a), _judged_dir(args.b)
+    if meta_a.get('cases_digest') != meta_b.get('cases_digest'):
+        raise SystemExit('两份结果的题集摘要不同，不能配对')
+    if meta_a.get('judge') != meta_b.get('judge'):
+        raise SystemExit(f"两份结果的评委不同（{meta_a.get('judge')} / {meta_b.get('judge')}），先用 judge 子命令换成同一评委")
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=False)
+    labels = (args.label_a or meta_a.get('profile') or 'A', args.label_b or meta_b.get('profile') or 'B')
+    result = pair(rows_a, rows_b)
+    result.update(a=str(Path(args.a).resolve()), b=str(Path(args.b).resolve()), labels=list(labels),
+                  judge=meta_a.get('judge'))
+    (out / 'pair.json').write_text(json.dumps(result, ensure_ascii=False, indent=1))
+    (out / 'pair.md').write_text(pair_markdown(result, *labels))
+    print(json.dumps({k: result[k] for k in ('n', 'a_pass', 'b_pass', 'diff', 'interval')}, ensure_ascii=False))
+
+
+def command_panel(args):
+    """多评委合议：同一份回答的几份评判逐条取多数，并报两两一致率（不花钱）。"""
+    from eval.multiturn.compare import panel, panel_markdown
+    results, sources, vendors, reference = {}, set(), set(), set()
+    for directory in args.judged:
+        meta, rows = _judged_dir(directory)
+        name = meta.get('judge')
+        vendor = name.split(':')[0]
+        if name in results:
+            raise SystemExit(f'评委 {name} 传了不止一份')
+        if vendor in judge_lib.VENDORS and vendor in vendors:
+            raise SystemExit(f'同一厂商 {vendor} 的两个型号不能各算一票')
+        if meta.get('same_vendor_reference'):
+            reference.add(name)  # 同厂商：只列出、不投票
+        vendors.add(vendor)
+        results[name] = rows
+        sources.add((meta.get('rejudged_from') or {}).get('path') or str(Path(directory).resolve()))
+    if len(results) < 2:
+        raise SystemExit('合议至少要两家评委')
+    if len(sources) != 1:
+        raise SystemExit(f'几份评判不是来自同一份作答结果：{sorted(sources)}')
+    try:
+        merged, table, missing = panel(results, frozenset(reference))
+    except ValueError as error:
+        raise SystemExit(str(error)) from None
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=False)
+    with (out / 'results.jsonl').open('w') as stream:
+        stream.writelines(json.dumps(r, ensure_ascii=False) + '\n' for r in merged)
+    names = sorted(results)
+    (out / 'panel.json').write_text(json.dumps(dict(judges=names, source=next(iter(sources)), agreement=table,
+                                                    missing_turns=missing, reference_only=sorted(reference),
+                                                    verdicts=dict(Counter(r.get('verdict') for r in merged))),
+                                               ensure_ascii=False, indent=1))
+    (out / 'panel.md').write_text(panel_markdown(table, names, missing, reference))
+    print(json.dumps(dict(judges=names, reference_only=sorted(reference), missing_turns=missing,
+                          verdicts=dict(Counter(r.get('verdict') for r in merged))), ensure_ascii=False))
 
 
 def command_inventory(args):
@@ -318,8 +448,9 @@ def main(argv=None):
     r.add_argument('--sources', nargs='*')
     r.add_argument('--ids', nargs='*')
     r.add_argument('--reps', type=int, default=3)
-    r.add_argument('--judge', default='none', choices=('none', 'fake', 'dashscope'))
-    r.add_argument('--judge-model', default='qwen-max')
+    r.add_argument('--judge', default='none', choices=JUDGES)
+    r.add_argument('--judge-model', help='评委型号；不写用该厂商的默认评委')
+    r.add_argument('--allow-same-vendor', action='store_true', help='评委和作答同厂商：只作对照，结果里记下')
     r.add_argument('--release', action='store_true', help='发版前：允许跑封存集')
     r.add_argument('--shard', help='i/N：只跑第 i 份（按对话轮转分），几份并行后用 merge 合并')
     r.add_argument('--resume', action='store_true', help='续跑：同一 --out 目录，只跑还没写进 results.jsonl 的对话')
@@ -332,12 +463,24 @@ def main(argv=None):
     m.set_defaults(func=command_merge)
     j = sub.add_parser('judge', help='只评判：拿已跑完的作答结果换评委重判，不再作答')
     j.add_argument('answers', help='run 或 merge 的输出目录')
-    j.add_argument('--judge', default='fake', choices=('none', 'fake', 'dashscope'))
-    j.add_argument('--judge-model', default='qwen-max')
+    j.add_argument('--judge', default='fake', choices=JUDGES)
+    j.add_argument('--judge-model', help='评委型号；不写用该厂商的默认评委')
+    j.add_argument('--allow-same-vendor', action='store_true', help='评委和作答同厂商：只作对照，结果里记下')
     j.add_argument('--live-approval', help='真评委的批准记录（谁、何时、上限）')
     j.add_argument('--max-cny', help='评委费用硬上限（元）；真评委必填')
     j.add_argument('--out', required=True)
     j.set_defaults(func=command_judge)
+    pr = sub.add_parser('pair', help='同轮配对：两份判过的结果比通过率（不花钱）')
+    pr.add_argument('a')
+    pr.add_argument('b')
+    pr.add_argument('--label-a')
+    pr.add_argument('--label-b')
+    pr.add_argument('--out', required=True)
+    pr.set_defaults(func=command_pair)
+    pa = sub.add_parser('panel', help='多评委合议：同一份回答的几份评判取多数（不花钱）')
+    pa.add_argument('judged', nargs='+')
+    pa.add_argument('--out', required=True)
+    pa.set_defaults(func=command_panel)
     i = sub.add_parser('inventory')
     i.add_argument('--files', nargs='*')
     i.set_defaults(func=command_inventory)

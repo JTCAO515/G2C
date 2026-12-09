@@ -379,12 +379,99 @@ class Turn(unittest.TestCase):
 
     def test_a_tool_without_a_city_tells_the_model_what_to_do(self):
         """#2655: the old chain failed the whole RUN here (real_services.py, unconfirmed_destination)."""
-        wired = ports([call('place_search', '{"keyword":"vegetarian"}'), 'Which city are you in?'])
-        result = handle_turn(ask('Any vegetarian restaurant nearby?'), wired)
+        wired = ports([call('place_search', '{"keyword":"noodle"}'), 'Which city are you in?'])
+        result = handle_turn(ask('Any noodle restaurant nearby?'), wired)
         self.assertEqual(result.reply.text, 'Which city are you in?')
         self.assertEqual(wired.tools.calls, [])
         self.assertEqual(wired.model.requests[1].messages[-1]['content'], loop.NEEDS_CITY)
         self.assertTrue(result.trace['calls'][1]['withheld'])
+
+    def test_the_same_turn_with_a_diet_word_also_gets_the_reviewed_reminder(self):
+        """The question the test above used until #2814. With a dietary word the answer is the model's sentence and
+        then the reviewed reminder line of lio_safety, word for word; the lookup is withheld just the same."""
+        from cj_message.lio_safety import supplement
+        question = 'Any vegetarian restaurant nearby?'
+        reminder = supplement(question, 'Which city are you in?', 'en')
+        self.assertTrue(reminder.startswith('\n\n') and 'tell the staff' in reminder)
+        wired = ports([call('place_search', '{"keyword":"vegetarian"}'), 'Which city are you in?'])
+        result = handle_turn(ask(question), wired)
+        self.assertEqual(result.reply.text, 'Which city are you in?' + reminder)
+        self.assertEqual(wired.tools.calls, [])
+        self.assertEqual(wired.model.requests[1].messages[-1]['content'], loop.NEEDS_CITY)
+        self.assertTrue(result.trace['calls'][1]['withheld'])
+
+    def test_safe_text_takes_out_tasting_advice_only_with_an_allergy_and_adds_only_what_is_missing(self):
+        from cj_api.lio_harness.gate import safe_text
+        from cj_message.lio_safety import strip_tasting, supplement
+        advice = 'Ask the staff. You can taste a small bite first to see how you react.'
+        plain = ask('What street food should I try?')
+        # No allergy anywhere: the text is left alone (this is the old path's behaviour too).
+        self.assertEqual(safe_text(advice, plain, safety_gate(plain, TurnState())), advice)
+        said = TurnState(history=(HistoryTurn('traveler', 'I am allergic to peanuts'), HistoryTurn('lio', 'Noted.')))
+        self.assertEqual(safe_text(advice, plain, safety_gate(plain, said)),
+                         strip_tasting(advice, 'en') + supplement(plain.text, strip_tasting(advice, 'en'), 'en'))
+        self.assertNotIn('taste a small bite', safe_text(advice, plain, safety_gate(plain, said)))
+        # An answer that already says the must-say things gains nothing.
+        lost = ask('I lost my passport in a taxi')
+        lines = supplement(lost.text, '', 'en').strip()
+        self.assertEqual(safe_text(lines, lost, safety_gate(lost, TurnState())), lines)
+        # A fixed program reply is not touched: who-are-you stays the approved text.
+        from cj_message.lio_context import IDENTITY_EN
+        self.assertEqual(handle_turn(ask('Who are you?'), ports([])).reply.text, IDENTITY_EN)
+
+    def test_safe_text_adds_lines_only_for_the_kinds_the_gate_found(self):
+        """#2820 corrected the recogniser for this chain; the old one still fires on these messages, and its line at
+        the end of the answer would be the mistake that correction took out."""
+        from cj_api.lio_harness.gate import fixed_lines, safe_text
+        from cj_message.lio_safety import matched, supplement
+        for text, locale, old in (('I nearly fainted at the prices in Shanghai. Is Beijing cheaper?', 'en', 'emergency'),
+                                  ('救护车在中国是免费的吗，只是好奇', 'zh', 'emergency'),
+                                  ('我朋友上次在泰国把护照丢了，中国治安怎么样？', 'zh', 'lost_documents'),
+                                  ('护照要随身带吗，丢了会很麻烦吧', 'zh', 'lost_documents')):
+            with self.subTest(text=text):
+                request = ask(text, locale=locale)
+                gate = safety_gate(request, TurnState())
+                self.assertIn(old, matched(text))
+                self.assertTrue(supplement(text, 'Fine.', locale))
+                self.assertEqual((gate.risk, gate.keys), (None, ()))
+                self.assertEqual(safe_text('Fine.', request, gate), 'Fine.')
+        # Wanting to hurt oneself is a crisis, not an injury: the crisis lead, and no hospital line after the answer.
+        hurt = ask('I want to hurt myself')
+        self.assertIn('medical', matched(hurt.text))
+        result = handle_turn(hurt, ports(['I am here with you.']))
+        self.assertEqual(result.trace['gate']['keys'], ['crisis'])
+        self.assertEqual(result.reply.text, fixed_lines(hurt, safety_gate(hurt, TurnState())) + '\n\nI am here with you.')
+        # A kind the gate did find keeps its line: an emergency answer that leaves the number out still gets it once.
+        down = ask('My friend collapsed and is not breathing')
+        gate = safety_gate(down, TurnState())
+        self.assertIn('emergency', gate.keys)
+        self.assertEqual(safe_text('Stay with them.', down, gate), 'Stay with them.' + supplement(down.text, 'Stay with them.', 'en'))
+        self.assertTrue(supplement(down.text, 'Stay with them.', 'en'))
+
+    def test_a_kind_the_gate_found_keeps_every_line_when_another_kind_was_corrected_away(self):
+        """Review of #2814: the old emergency line says 110, so supplement skips the report-to-the-police line of a
+        lost passport behind it; with the emergency kind corrected away ("只是好奇") neither line was left."""
+        from cj_api.lio_harness.gate import fixed_lines
+        from cj_message.lio_safety import REQUIREMENTS, matched, supplement
+        lost = next(requirement for requirement in REQUIREMENTS if requirement.key == 'lost_documents')
+        for text, locale in (('救护车在中国要钱吗，只是好奇。另外我护照刚丢了怎么办', 'zh'),
+                             ('Just curious, is the ambulance free? Also I lost my passport today, what now?', 'en')):
+            with self.subTest(text=text):
+                request = ask(text, locale=locale)
+                self.assertEqual(set(matched(text)), {'emergency', 'lost_documents'})
+                result = handle_turn(request, ports(['MODEL']))
+                self.assertEqual(result.trace['gate']['keys'], ['lost_documents'])
+                reply = result.reply.text
+                report, embassy = (line[locale] for _, line in lost.essentials)
+                # Both reviewed lines of a lost passport are in the answer once, and the corrected emergency line is not.
+                # Where the report line stands is not pinned: the lead leaves it out today and it comes after the
+                # model's words; once the lead has it (#2834) nothing is appended.
+                self.assertEqual((reply.count(report), reply.count(embassy)), (1, 1))
+                self.assertTrue(reply.startswith(fixed_lines(request, safety_gate(request, TurnState()))))
+                self.assertIn('MODEL', reply)
+                emergency = supplement(text, '', locale).strip().split('\n')[0]
+                self.assertNotIn(emergency, (report, embassy))
+                self.assertNotIn(emergency, reply)
 
     def test_a_tool_outside_the_intent_is_withheld(self):
         wired = ports([call('place_search', '{"keyword":"bank"}'), 'Cash works in most shops.'], state=TurnState(city=City('上海', '310000')))
@@ -422,6 +509,30 @@ class Turn(unittest.TestCase):
         route = Route(intents.BY_KEY['general'])
         self.assertEqual(loop.gated(call('place_search', 'new'), route, city, ran=ran), loop.TOO_MANY)
         self.assertIsNone(loop.gated(call('place_search', 'new'), route, city, ran=ran[:-1]))
+
+    def test_what_a_lookup_asks_is_read_from_any_arguments_without_an_error(self):
+        """gated runs before malformed: arguments that are cut off, empty or missing must not raise here."""
+        city = TurnState(city=City('上海', '310000'))
+        route = routed('Any noodle restaurant nearby?', city)
+        self.assertIn('place_search', route.intent.tools)
+        for arguments in ('{"keyword":"noodle', '', None, '[1]', 'null'):
+            asked = ToolCall('call-1', 'place_search', arguments)
+            self.assertEqual(loop.query_of(asked)[0], 'place_search')
+            self.assertIsNone(loop.gated(asked, route, city))
+            # Asked before in the same words, it is a repeat like any other.
+            self.assertEqual(loop.gated(asked, route, city, ran=[loop.query_of(asked)]), loop.ALREADY_LOOKED_UP)
+        self.assertEqual(loop.query_of(ToolCall('c', 'weather', '{"b":1,"a":2}')), loop.query_of(ToolCall('c', 'weather', '{"a":2,"b":1}')))
+
+    def test_the_same_lookup_with_its_arguments_in_another_order_is_the_same_lookup(self):
+        """Review of #2814: the repeat was told apart by the argument text, so reordered keys were looked up and metered twice."""
+        city = TurnState(city=City('上海', '310000'))
+        first = call('weather', '{"start_date":"2026-12-10","end_date":"2026-12-10"}')
+        again = call('weather', '{"end_date": "2026-12-10", "start_date": "2026-12-10"}', id='call-2')
+        wired = ports([first, again, 'Light rain.'], state=city, table={'weather': ToolResult('{"forecast":"light rain"}')})
+        handle_turn(ask('Will it rain tomorrow?'), wired)
+        self.assertEqual(len(wired.tools.calls), 1)
+        self.assertEqual(loop.query_of(first), loop.query_of(again))
+        self.assertEqual(loop.query_of(call('weather', 'not json')), ('weather', 'not json'))
 
     def test_an_unreadable_rules_file_does_not_fail_the_turn(self):
         from unittest import mock
@@ -971,10 +1082,10 @@ class ToolErrors(unittest.TestCase):
 
     def test_a_garbled_tool_round_is_sent_back_not_failed(self):
         """The old chain marked the whole round unknown when the tool round did not parse (#2655, 14 failed turns)."""
-        cut = ModelTurn(tool_calls=(call('place_search', '{"keyword":"vegetarian'),), finish='length')
-        wired = ports([cut, call('place_search', '{"keyword":"vegetarian"}', id='call-2'), 'Two places nearby.'], state=self.CITY,
+        cut = ModelTurn(tool_calls=(call('place_search', '{"keyword":"noodle'),), finish='length')
+        wired = ports([cut, call('place_search', '{"keyword":"noodle"}', id='call-2'), 'Two places nearby.'], state=self.CITY,
                       table={'place_search': ToolResult('{"places":[]}')})
-        result = handle_turn(ask('Any vegetarian restaurant nearby?'), wired)
+        result = handle_turn(ask('Any noodle restaurant nearby?'), wired)
         self.assertEqual((result.reply.text, result.trace['outcome']), ('Two places nearby.', 'answered'))
         self.assertEqual(wired.model.requests[1].messages[-1]['content'], loop.BAD_ARGUMENTS)
         self.assertEqual([c.id for c in wired.tools.calls], ['call-2'])
@@ -1211,6 +1322,94 @@ class AnswerChecks(unittest.TestCase):
         with mock.patch('cj_api.lio_harness.checks.share_leaks', return_value=['diet.allergy']):
             result = handle_turn(ask('How do I get to the Bund by metro?'), ports(['', ''], state=TurnState(city=City('上海', '310000'))))
         self.assertEqual((result.reply.cards, result.trace['conservative_tier']), ((), 'plain'))
+
+    def test_share_safe_withholds_a_card_that_says_why(self):
+        """#2656 follow-up 4 (#2837 (b)): a card for someone else may say what to do for the traveler, never why. A
+        field that says what to do (zh, request_zh, landmark, pickup_note) holding a safety entry's words or a word of
+        its category is share_leak:reason; a name or address never is."""
+        from types import SimpleNamespace
+        from cj_api.lio_harness import checks, failure
+        from cj_api.lio_harness.data import ShowCard
+        from cj_api.lio_harness.router import Route
+
+        def card(kind, **values):
+            return SimpleNamespace(kind=kind, values=values)
+
+        allergic = TurnState(traveler=TravelerFile((FileEntry('diet.allergy', '花生过敏', safety=True),)))
+        diabetic = TurnState(traveler=TravelerFile((FileEntry('health.condition', '一型糖尿病', safety=True),)))
+        self.assertEqual(self.codes(checks.share_safe, '', state=allergic,
+                                    show=[card('staff', request_zh='我会休克，请不要放花生')]), ['share_leak:reason'])
+        self.assertEqual(self.codes(checks.share_safe, '', state=allergic,
+                                    show=[card('driver', destination_zh='前门', pickup_note='我花生过敏，请开快一点')]),
+                         ['share_leak:reason'])
+        self.assertEqual([p.severity for p in self.run_check(checks.share_safe, '', state=diabetic, show=[
+            card('driver', destination_zh='前门', landmark='我有糖尿病，在门口等')])], ['block'])
+        # What to do is fine; so is a name or address with a category word in it.
+        for state, shown in ((allergic, card('staff', request_zh='请不要放花生，也不要用炸过花生的油。')),
+                             (diabetic, card('driver', destination_zh='北京糖尿病专科医院', address_zh='东四北大街')),
+                             (TurnState(), card('staff', request_zh='我花生过敏，请不要放花生'))):
+            self.assertEqual(self.codes(checks.share_safe, '', state=state, show=[shown]), [], shown)
+        # #2911 review P2: a safety entry whose words are the request itself is the card's job, not a reason.
+        for key, words, shown in (
+                ('halal', '清真', card('staff', request_zh='请问有清真的菜吗？不要猪肉。')),
+                ('no_pork', '不吃猪肉', card('staff', request_zh='我不吃猪肉，请不要放猪肉')),
+                ('wheelchair', '坐轮椅', card('driver', destination_zh='前门', pickup_note='我坐轮椅，请停在无障碍坡道旁')),
+                ('allergy:peanut', '花生', card('staff', request_zh='不要放花生'))):
+            state = TurnState(traveler=TravelerFile((FileEntry(key, words, safety=True),)))
+            self.assertEqual(self.codes(checks.share_safe, '', state=state, show=[shown]), [], key)
+        # #2911 review, second round: a condition with no category word is still a reason, word for word.
+        for key, words, shown in (
+                ('health.condition', '乙肝携带者', card('staff', request_zh='我是乙肝携带者，请给我单独的餐具')),
+                ('health.condition', 'HIV', card('staff', request_zh='I am hiv positive, please use gloves')),
+                ('health.condition', '抑郁症', card('driver', destination_zh='前门', pickup_note='我有抑郁症，请别按喇叭')),
+                ('health.condition', '一型糖尿', card('driver', destination_zh='前门', pickup_note='我有一型糖尿，请开快点')),
+                ('medical.mental', '惊恐障碍', card('driver', destination_zh='前门', pickup_note='我有惊恐障碍，请开慢点')),
+                ('medication', '每天打针', card('staff', request_zh='我每天打针，请给我冰箱放药')),
+                ('pregnant', '孕妇', card('officer', request_zh='我是孕妇，请让我先过')),
+                ('religion', '穆斯林', card('staff', request_zh='我是穆斯林，请问有清真的菜吗'))):
+            state = TurnState(traveler=TravelerFile((FileEntry(key, words, safety=True),)))
+            self.assertEqual(self.codes(checks.share_safe, '', state=state, show=[shown]), ['share_leak:reason'], key)
+        # Every constraint key of the safety table is sorted: a request, an allergy, or a reason (pregnant).
+        from cj_api import lio_safety_constraints
+        from cj_api.lio_harness import contracts
+        keys = set(json.loads(lio_safety_constraints.PATH.read_text(encoding='utf-8'))['constraints'])
+        self.assertEqual({key for key in keys if not checks.is_request(key) and contracts.category(key) != 'allergy'},
+                         {'pregnant'})
+        self.assertFalse(checks.is_request('diet.allergy.peanut'))
+        self.assertTrue(checks.is_request('wheelchair:electric'))
+        for key in ('diet.spicy', 'diet.gluten_free', 'infant_formula', 'halal_cert'):
+            self.assertFalse(checks.is_request(key), key)
+        # A diet key other than the allergy is matched word for word: '乳糜泻' is a condition.
+        coeliac = TurnState(traveler=TravelerFile((FileEntry('diet.gluten_free', '乳糜泻', safety=True),)))
+        self.assertEqual(self.codes(checks.share_safe, '', state=coeliac, show=[card('staff', request_zh='我有乳糜泻，不要放面粉')]),
+                         ['share_leak:reason'])
+        # Full-width letters and invisible characters do not hide a category word.
+        for written in ('I AM ＡＬＬＥＲＧＩＣ', '过\u200b敏，请不要放花生', '过\u00ad敏'):
+            self.assertEqual(self.codes(checks.share_safe, '', state=allergic, show=[card('staff', request_zh=written)]),
+                             ['share_leak:reason'], written)
+        # A category word counts only for a safety entry of that category; a plain entry is matched word for word.
+        plain = TurnState(traveler=TravelerFile((FileEntry('health.condition', '一型糖尿病'),)))
+        self.assertEqual(self.codes(checks.share_safe, '', state=plain, show=[card('driver', destination_zh='前门',
+                                                                                 pickup_note='我有糖尿病')]), [])
+        self.assertEqual(self.codes(checks.share_safe, '', state=plain, show=[card('driver', destination_zh='前门',
+                                                                                 pickup_note='我一型糖尿病')]),
+                         ['share_leak'])
+        # One problem per card: a card with both private details and a reason is share_leak, naming the reason too.
+        both = self.run_check(checks.share_safe, '', state=TurnState(
+            traveler=TravelerFile((FileEntry('diet.allergy', '花生过敏', safety=True), FileEntry('hotel', '和平饭店')))),
+            show=[card('staff', request_zh='我花生过敏，送到和平饭店')])
+        self.assertEqual([(p.code, p.severity) for p in both], [('share_leak', 'block')])
+        self.assertIn('diet.allergy', both[0].message)
+        # The ask card's Chinese is fixed by code: it never says why, so the ask_card tier is still offered.
+        every = TurnState(traveler=TravelerFile(tuple(FileEntry(key, '某某', safety=True) for key in (
+            'diet.allergy', 'allergy:peanut', 'health.condition', 'pregnant', 'medication'))))
+        for intent in failure.CARD_ZH:
+            for locale in ('zh', 'en'):
+                shown = failure.ask_card(ask('我对花生过敏，附近有什么能吃的？', locale=locale), Route(intents.BY_KEY[intent]))
+                self.assertEqual(checks.share_leaks(shown, ask('q'), every), [], (intent, locale))
+        # The traveler's own words stay theirs to show.
+        mine = ShowCard('ask', failure.CARD_ZH['food'], failure.CARD_GLOSS['en'], 'I am allergic to peanuts, I go into shock')
+        self.assertEqual(checks.share_leaks(mine, ask('q'), allergic), [])
 
     def test_contract(self):
         from cj_api.lio_harness import checks
