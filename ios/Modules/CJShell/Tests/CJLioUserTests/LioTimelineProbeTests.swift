@@ -321,6 +321,26 @@ struct LioTimelineProbeTests {
         }
     }
 
+    /// #2635: a row the server never moves stops being probed at the limit; the ordinary full reads carry on.
+    @Test(.timeLimit(.minutes(1)))
+    func aRowStuckWithoutTextIsProbedOnlyUntilTheLimitThenFullReadsCarryOn() async throws {
+        var tuning = Self.fast
+        tuning.probeLimit = .milliseconds(50)
+        // The probe never changes and the safety net is 30 s away, so before the limit only the first read happens.
+        let backend = Backend(pages: [.success(("", "sending"))], probes: [reading(0)])
+        let consumer = Task { await events(updates(backend, adaptive: polling(backend, tuning: tuning))) }
+        // Wait for reads that only the ordinary schedule makes, rather than for a fixed time (a loaded CI runner).
+        await Self.waitUntil { await backend.reads >= 4 }
+        let probes = await backend.probeCount, reads = await backend.reads
+        await Self.waitUntil { await backend.reads >= reads + 3 }
+        consumer.cancel()
+        _ = await consumer.value
+        #expect(reads >= 4, "full reads went on after the limit: \(reads)")
+        #expect(probes >= 2, "the probe ran before the limit: \(probes)")
+        #expect(await backend.probeCount == probes, "no probe after the limit")
+        #expect(await backend.reads >= reads + 3)
+    }
+
     @Test(.timeLimit(.minutes(1)))
     func theSlowSafetyNetStillReadsWhenTheProbeSeesNothingNew() async throws {
         var tuning = Self.fast
