@@ -20,6 +20,31 @@ ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT/'scripts'))
 import migrate,pg_suites
 
 
+_TRACE_INSERT=('INSERT INTO cj_lio_turn_trace(scope,run_id,conversation_id,message_id,chain,kind,name,status,started_at,input,meta,redaction) '
+               "VALUES(%s,%s,'chat-2731','msg-2731','old','note','harness.turn','ok',now(),'{\"text\":\"very slow pace\"}','{}','lio-trace-redact.1')")
+
+
+def _seed_trace(path,scope):
+    """#2731: two trace rows on the deleting account's own RUN, one on another account's RUN (owner inserts)."""
+    other='local:trace-2731:other'
+    with psycopg.connect(**json.loads(path.read_text())) as conn:
+        own=conn.execute('SELECT run_id FROM cj_message_receipt WHERE scope=%s ORDER BY run_id LIMIT 1',(scope,)).fetchone()
+        assert own is not None,'fixture lacks a RUN receipt for the deleting account'
+        conn.execute('INSERT INTO cj_message_scope(scope) VALUES(%s)',(other,))
+        conn.execute("INSERT INTO cj_message_chat(scope,conversation_id,generation,epoch,active) VALUES(%s,'chat-2731','g',0,true)",(other,))
+        conn.execute('INSERT INTO cj_message_receipt(scope,message_id,conversation_id,generation,sequence,run_id,input_sha256,raw_input) '
+                     "VALUES(%s,'msg-2731','chat-2731','g',1,'run-2731',%s,%s)",(other,'0'*64,b'{}'))
+        for _ in range(2):conn.execute(_TRACE_INSERT,(scope,own[0]))
+        conn.execute(_TRACE_INSERT,(other,'run-2731'))
+    assert _trace_counts(path,scope,other)==(2,1)
+    return other
+
+
+def _trace_counts(path,scope,other):
+    with psycopg.connect(**json.loads(path.read_text())) as conn:
+        return tuple(conn.execute('SELECT count(*) FROM cj_lio_turn_trace WHERE scope=%s',(s,)).fetchone()[0] for s in (scope,other))
+
+
 def exercise(root,path,*,composition=1):
     f=seed(root,path);registry=root/'registry.json'
     stores=[dict(id='memory-derived',cleanup_protocol='CLEANUP@1.1'),
@@ -61,6 +86,7 @@ def exercise(root,path,*,composition=1):
                  cleanup_configuration=config,resolve_backend_hooks=backend)
     app=create_erasure_app_v2(**options,hold_payloads=hold_payloads) if composition==2 else create_erasure_app(**options)
     raw=encode(dict(version=VERSION,action_id='delete-action',item_id=f['item_id'],expected_version=3,derived_range='owned_trip_derived_scope'))
+    other=_seed_trace(path,f['scope'])
     with TestClient(app) as client:
         if composition==2:
             busy=client.post('/v1/memory-erasures',content=raw,headers=f['headers']['graph-alice'])
@@ -71,6 +97,7 @@ def exercise(root,path,*,composition=1):
         response=client.post('/v1/memory-erasures',content=raw,headers=f['headers']['graph-alice'])
         assert response.status_code==200,response.text
         result=response.json()['result'];assert result['stop_use']=='stopped' and result['online_status']=='unknown'
+        assert _trace_counts(path,f['scope'],other)==(0,1)  # #2731: the freeze cleared this account's trace only
         assert observed==[('execute','business/message')]
         response=client.get('/v1/memory-erasure-progress',params={'action_id':'delete-action'},headers=f['headers']['graph-alice'])
         assert response.status_code==200 and response.json()['result']['online_status']=='unknown',response.text
@@ -96,6 +123,8 @@ def exercise(root,path,*,composition=1):
     with psycopg.connect(**json.loads(path.read_text())) as conn:
         assert conn.execute('SELECT status FROM cj_memory_item WHERE scope=%s AND item_id=%s',(f['scope'],f['item_id'])).fetchone()==('withdrawn',)
         assert conn.execute('SELECT count(*) FROM cj_memory_erasure_manifest WHERE scope=%s',(f['scope'],)).fetchone()==(1,)
+    assert _trace_counts(path,f['scope'],other)==(0,1)  # repeated POSTs reconcile; nothing re-runs or resurrects
+    print('PASS #2731 deleting a memory clears the account\'s Lio trace rows in the freeze transaction; another account keeps its rows')
     print('PASS candidate signed API freezes exact selected item, stops use, reports genuine UNKNOWN with no fake B erasure; read/repeated POST reconcile original without redispatch, byte alias conflicts, other owner/final-encode withdrawal deny. Backend test hooks observation-only, complete deletion UNRUN')
 
 
