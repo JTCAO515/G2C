@@ -54,13 +54,10 @@ struct LioBigTransportView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Picker(language.text("Section", "分区"), selection: $tab) {
-                ForEach(tabs) { item in Text(item.name(language)).tag(item) }
-            }
-            .pickerStyle(.segmented)
-            .padding(.horizontal, LioTheme.Spacing.md)
-            .padding(.vertical, LioTheme.Spacing.xs)
-            .accessibilityIdentifier("lio.bigtransport.tabs")
+            // R1 (#2680): a segmented control whose labels wrap; the system one cut "Airports & Stations" short.
+            LioBigTransportTabBar(language: language, tabs: tabs, selection: $tab)
+                .padding(.horizontal, LioTheme.Spacing.md)
+                .padding(.vertical, LioTheme.Spacing.xs)
             switch hubsVisible || tab != .hubs ? tab : .compare {
             case .compare:
                 LioTransportView(language: language, service: service, from: from, to: to, date: date)
@@ -73,9 +70,61 @@ struct LioBigTransportView: View {
                 LioTransportHubsView(language: language, pack: pack, focus: focusedHub)
             }
         }
-        .background(LioTheme.paper)
+        // The same canvas as the Tools tab it opens from (G1).
+        .lioPageCanvas()
         .navigationTitle(language.text("Transport", "大交通"))
         .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// The three parts of 大交通 as one segmented row (#2680). Each label may take two lines, so a long English name is
+/// never cut; at accessibility sizes the parts stack.
+private struct LioBigTransportTabBar: View {
+    let language: LioLanguage
+    let tabs: [LioBigTransportTab]
+    @Binding var selection: LioBigTransportTab
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: LioTheme.Spacing.xxs))
+            : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.xxs))
+        layout {
+            ForEach(tabs) { item in
+                let selected = item == selection
+                Button {
+                    withAnimation(LioTheme.Motion.animation(LioTheme.Motion.change, reduceMotion: reduceMotion)) {
+                        selection = item
+                    }
+                } label: {
+                    Text(item.name(language))
+                        .font(.subheadline.weight(selected ? .semibold : .regular))
+                        .foregroundStyle(LioTheme.ink)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, LioTheme.Spacing.xs)
+                        // R1 (#2782): each segment is a 44pt target, as on the other tool pages.
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background {
+                            if selected {
+                                RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
+                                    .fill(LioTheme.surface)
+                            }
+                        }
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(selected ? .isSelected : [])
+                .accessibilityIdentifier("lio.bigtransport.tab." + item.rawValue)
+            }
+        }
+        .padding(LioTheme.Spacing.xxs)
+        .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small + LioTheme.Spacing.xxs,
+                                                                  style: .continuous))
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(language.text("Section", "分区"))
+        .accessibilityIdentifier("lio.bigtransport.tabs")
     }
 }
 
@@ -387,11 +436,13 @@ struct LioTransportLookupView: View {
                 Label(language.text("Open 12306 train lookup", "打开 12306 查车次"), systemImage: "arrow.up.right.square")
                     .frame(minHeight: 44)
             }
+            .lioExternalLink()
             .accessibilityIdentifier("lio.bigtransport.trainlink")
             Link(destination: LioTrainLookup.englishURL) {
                 Label(language.text("12306 in English", "12306 英文入口"), systemImage: "globe")
                     .frame(minHeight: 44)
             }
+            .lioExternalLink()
             .accessibilityIdentifier("lio.bigtransport.trainlinken")
         }
         .padding(LioTheme.Spacing.md)
@@ -535,6 +586,7 @@ struct LioTransportHubsView: View {
                     Label(language.text("Official page", "官方页面"), systemImage: "arrow.up.right.square")
                         .frame(minHeight: 44)
                 }
+                .lioExternalLink()
             }
             if let checked = hub.checkedOn {
                 Text(language.text("Checked \(checked)", "核对于 \(checked)"))
