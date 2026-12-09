@@ -50,7 +50,8 @@ def test_overstay_card_covers_residence_permits():
     assert '不在本卡范围' not in zh and 'residence permits are not covered' not in en
     assert '居留证件有效期届满三十日前向居留地县级以上公安机关出入境管理机构申请延期' in zh
     assert 'thirty days before it expires' in en
-    assert '超过签证、停留居留证件规定的停留期限停留' in zh and 'stay or residence permit' in en  # illegal residence
+    assert '超过签证、停留居留证件规定的停留居留期限停留居留' in zh and 'stay or residence permit' in en  # regulation art. 25(1)
+    assert 'at or above county level where you reside to extend it' in en
 
 
 def test_tax_refund_card_uses_the_current_threshold():
