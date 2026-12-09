@@ -13,7 +13,8 @@ struct LioToolSuggestionRow: View {
 
     /// #2693 (`RDTripHome`): tiles of one height, the name in two reserved lines, so a one-line name ("翻译")
     /// and a two-line one ("Payment guide") line up. Off: as before.
-    private var equalTiles: Bool { LioRedesignFlags.current[.tripHome] }
+    // #2782 (agreed with UI-1): the Tools page's row is even too when only the tool groups are on.
+    private var equalTiles: Bool { LioRedesignFlags.current[.tripHome] || LioRedesignFlags.current[.toolsGroups] }
 
     var body: some View {
         let tools = LioToolSuggestions.pick(stage: stage, hour: hour, available: available)

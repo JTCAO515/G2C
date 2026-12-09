@@ -68,4 +68,41 @@ struct LioTodayMapTests {
         ])
         #expect(LioTodayMap(list: try list(chat, on: "2026-12-08"), language: .chinese) == nil)
     }
+
+    /// #2826: the sheet's places are the map's points: same ids, days and stop numbers; an unplaced stop is listed
+    /// with no position.
+    @Test func theSheetPlacesMatchTheWholeTripPoints() throws {
+        let day2 = [stop("2a", "故宫博物院", (39.9163, 116.3972)), stop("2b", "景山公园", nil)]
+        let map = try #require(LioTodayMap(list: try list(plan(day2: day2), on: "2026-12-09"), language: .chinese))
+        let points = map.wholeTrip.days.flatMap { day in day.points.map { (day.number, $0) } }
+        #expect(map.places.map(\.id) == points.map(\.1.id))
+        for (dayNumber, point) in points {
+            let place = try #require(map.places.first { $0.id == point.id })
+            #expect(place.day == dayNumber)
+            #expect(place.number == point.number)
+            #expect((place.coordinate == nil) == (point.coordinate == nil))
+        }
+        #expect(LioTripMapPlaces.places(map.places, day: map.dayNumber).map(\.nameZH) == ["故宫博物院", "景山公园"])
+    }
+
+    /// #2826: the card opens the trip map's sheet only when both maps are on; with the today map alone it keeps its page.
+    @Test func theCardOpensTheSheetOnlyWithBothFlags() {
+        let today = LioRedesignFlags.Flag.todayMap.rawValue, sheet = LioRedesignFlags.Flag.tripMapSheet.rawValue
+        #expect(LioTodayMap.opensSheet(LioRedesignFlags(info: [today: "YES", sheet: "YES"])))
+        #expect(!LioTodayMap.opensSheet(LioRedesignFlags(info: [today: "YES"])))
+        #expect(!LioTodayMap.opensSheet(LioRedesignFlags(info: [sheet: "YES"])))
+        #expect(!LioTodayMap.opensSheet(LioRedesignFlags(info: [:])))
+    }
+
+    /// #2871: the today map's full-screen sheet hides the home like a pushed page does, so the arrival-day welcome waits.
+    @Test func theTodayMapSheetHidesTheHome() {
+        #expect(LioTripHomeVisibility.isVisible(pushed: false, sheet: false, medicalCard: false, confirmsEnd: false,
+                                                todayMapFullScreen: false))
+        #expect(!LioTripHomeVisibility.isVisible(pushed: false, sheet: false, medicalCard: false, confirmsEnd: false,
+                                                 todayMapFullScreen: true))
+        for covered in [(true, false, false, false), (false, true, false, false), (false, false, true, false), (false, false, false, true)] {
+            #expect(!LioTripHomeVisibility.isVisible(pushed: covered.0, sheet: covered.1, medicalCard: covered.2,
+                                                     confirmsEnd: covered.3, todayMapFullScreen: false))
+        }
+    }
 }

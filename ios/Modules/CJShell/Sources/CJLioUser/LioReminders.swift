@@ -41,6 +41,13 @@ enum LioReminderPlanner {
 
     static let leaveKind = "go-"
     static let stayKind = "stay-"
+    /// A-8 (#2852): the prefixes the other kinds will use under the same account prefix (A-1 §5). Each joins
+    /// `engineKinds` only in the change that adds it to `requests(settings:)`: a sync removes what this engine owns and
+    /// does not want, so owning one earlier would remove the notifications a card's "remind me" sets for it.
+    static let closedKind = "closed-"
+    static let lastKind = "last-"
+    static let trainKind = "train-"
+    static let engineKinds = [leaveKind, stayKind]
 
     /// `HH:mm` from a plan time (which may carry seconds), or nil when it is not a clock time.
     static func clock(_ text: String) -> String? {
@@ -55,7 +62,7 @@ enum LioReminderPlanner {
     static func owns(_ id: String, scope: LioAttractionReminderScope) -> Bool {
         guard scope.owns(id) else { return false }
         let rest = id.dropFirst(scope.prefix.count)
-        return rest.hasPrefix(leaveKind) || rest.hasPrefix(stayKind)
+        return engineKinds.contains { rest.hasPrefix($0) }
     }
 
     // MARK: - Time to leave
@@ -170,6 +177,23 @@ enum LioReminderPlanner {
 
     // MARK: - Everything
 
+    /// A-8 (#2852): the notifications the levels ask for, by kind, before the budget. Only the kinds the phone plans
+    /// today (time to leave, visa-free stay) and only at the third level; the other kinds come with their own rules.
+    static func requests(settings: LioReminderSettings, profile: LioTravelProfile, rules: LioArrivalRules?, now: Date,
+                         language: LioLanguage, scope: LioAttractionReminderScope)
+        -> [(LioReminderKind, LioAttractionReminder.Request)] {
+        var all: [(LioReminderKind, LioAttractionReminder.Request)] = []
+        if settings.notifies(.leave) {
+            all += leaveRequests(stops: profile.stops, now: now, leadMinutes: settings.leadMinutes, language: language,
+                                 scope: scope).map { (.leave, $0) }
+        }
+        if settings.notifies(.visaStay), let stay = stay(profile: profile, rules: rules, today: LioArrivalDay(date: now)),
+           settings.notifiesStay(transit: stay.isTransit) {
+            all += stayRequests(stay, now: now, language: language, scope: scope).map { (.visaStay, $0) }
+        }
+        return all
+    }
+
     /// All the reminders the options ask for, as of `now`.
     static func requests(options: LioReminderOptions, profile: LioTravelProfile, rules: LioArrivalRules?, now: Date,
                          language: LioLanguage, scope: LioAttractionReminderScope) -> [LioAttractionReminder.Request] {
@@ -212,13 +236,30 @@ struct LioReminderSync: Sendable {
 
     func apply(options: LioReminderOptions, profile: LioTravelProfile, rules: LioArrivalRules?, now: Date,
                language: LioLanguage) async throws -> Outcome {
-        let wanted = LioReminderPlanner.requests(options: options, profile: profile, rules: rules, now: now,
-                                                 language: language, scope: scope)
+        try await apply(settings: LioReminderSettings(options), profile: profile, rules: rules, now: now, language: language)
+    }
+
+    /// A-8 (#2852): one sync for every kind. The sight booking reminders the traveler set by hand count against the
+    /// booking cap and are kept, unless the traveler turned that kind off, which takes them away too.
+    func apply(settings: LioReminderSettings, profile: LioTravelProfile, rules: LioArrivalRules?, now: Date,
+               language: LioLanguage) async throws -> Outcome {
+        let pending = await center.pendingIDs()
+        let booking = pending.compactMap(LioAttractionReminderItem.init(id:)).filter {
+            !LioReminderPlanner.owns($0.id, scope: scope) && ($0.account == scope.segment || $0.account == nil) && $0.rule != nil
+        }
+        if settings.level(.bookingRelease) == .off {
+            for item in booking where item.account == scope.segment { await center.remove(item.id) }
+        }
+        let held = settings.level(.bookingRelease) == .off ? booking.filter { $0.account == nil }.count : booking.count
+        let wanted = LioReminderBudget.allocate(
+            LioReminderPlanner.requests(settings: settings, profile: profile, rules: rules, now: now, language: language,
+                                        scope: scope),
+            held: held > 0 ? [.bookingRelease: held] : [:])
         if !wanted.isEmpty {
             guard await center.requestAuthorization() else { return .notAllowed }
         }
         let ids = Set(wanted.map(\.id))
-        for id in await center.pendingIDs() where LioReminderPlanner.owns(id, scope: scope) && !ids.contains(id) {
+        for id in pending where LioReminderPlanner.owns(id, scope: scope) && !ids.contains(id) {
             await center.remove(id)
         }
         for request in wanted { try await center.add(request) }

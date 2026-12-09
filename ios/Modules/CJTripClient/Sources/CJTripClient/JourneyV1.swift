@@ -35,6 +35,15 @@ public enum JourneyV1 {
         public let origin: Origin
         public let createdAt: String
         public let lastActiveAt: String
+        /// `adopted_from` (section 2): the old Trip, and its version, this journey's Trip was copied from (origin
+        /// `adopted`); nil otherwise, or when the server does not send it or sends it in a shape this build cannot
+        /// read. The App uses it only to not list a copy of that old Trip beside the journey's own.
+        public var adoptedFrom: AdoptedFrom? = nil
+    }
+
+    public struct AdoptedFrom: Sendable, Equatable {
+        public let tripID: String
+        public let version: Int
     }
 
     public struct Trip: Sendable {
@@ -78,6 +87,10 @@ public enum JourneyV1 {
         /// `user` (touches a point the traveler placed), `tombstone` (adds back a deleted place), or a mark this
         /// build does not know (kept, shown as nothing).
         public let marks: [String]
+        /// `replace_item`: the item the new one replaces (the server sends it beside `item`).
+        public var replaced: String? = nil
+        /// `add_day` / `remove_day`: the day added or removed.
+        public var day: Int? = nil
     }
 
     public struct ProposalOp: Sendable, Equatable {
@@ -447,7 +460,15 @@ public enum JourneyV1 {
                        state: try row.required("state").safeText(40),
                        origin: Origin(try row.required("origin").text()),
                        createdAt: try time(row.required("created_at")),
-                       lastActiveAt: try time(row.required("last_active_at")))
+                       lastActiveAt: try time(row.required("last_active_at")),
+                       adoptedFrom: row["adopted_from"].flatMap(readAdoptedFrom))
+    }
+
+    /// Never fails the page: a missing, null or unreadable `adopted_from` is nil.
+    private static func readAdoptedFrom(_ raw: StrictJSONValue) -> AdoptedFrom? {
+        guard let row = try? raw.object(), let id = try? row.required("trip_id"), let version = try? row.required("version"),
+              let tripID = try? tripWireID(id), let number = try? tripWireVersion(version) else { return nil }
+        return AdoptedFrom(tripID: tripID, version: number)
     }
 
     private static func readTrip(_ raw: StrictJSONValue) throws -> Trip {
@@ -490,9 +511,12 @@ public enum JourneyV1 {
         let marks = try row["marks"].map { try $0.elements().compactMap { try? $0.text() } } ?? []
         var cleared = false
         if let value = row["time_cleared"], case .boolean(let flag) = value { cleared = flag }
+        // `replaced` and `day` are read leniently: an odd value is left out, never fails the page.
+        let day: Int? = row["day"].flatMap { try? count($0) }
         return DiffEntry(op: try count(row.required("op")), kind: try row.required("kind").text(),
                          item: try optionalText(row, "item"), beforeJSON: json(row["before"]),
-                         afterJSON: json(row["after"]), timeCleared: cleared, marks: marks)
+                         afterJSON: json(row["after"]), timeCleared: cleared, marks: marks,
+                         replaced: (try? optionalText(row, "replaced")) ?? nil, day: day)
     }
 
     private static func readProposal(_ raw: StrictJSONValue) throws -> Proposal {

@@ -17,6 +17,7 @@ The turn is never thrown away and the RUN never fails because of a draft.
 from dataclasses import dataclass
 
 from .data import ShowCard
+from ..text_numbers import fold_numbers
 
 MAX_RETRIES = 1
 # One level down from the effort the failed attempt used. 'low' is the floor, and every row of intents.0 runs at 'low',
@@ -31,7 +32,7 @@ ASK_NEARBY = frozenset({'city_transport', 'payment', 'food', 'general'})
 ASK_OFFICIAL = frozenset({'entry_policy'})
 
 CONSERVATIVE = {
-    'zh': '这个问题我现在给不出可靠的回答。可以换个说法再问一次，或者告诉我你最想先解决哪一步。',
+    'zh': '这个问题我现在给不出可靠的回答。可以换个说法再问一次，或者说说你最想先解决哪一步。',
     'en': 'I can’t give you a reliable answer to this right now. Try asking it another way, or tell me which step '
           'you want to sort out first.',
 }
@@ -41,8 +42,8 @@ TRIMMED_NOTE = {
 }
 ASK_LEAD = {
     'zh': '这个问题我现在给不出可靠的回答。下面这张卡可以直接给工作人员或身边的人看，请他们帮你。',
-    'en': 'I can’t give you a reliable answer to this right now. You can show the card below to staff or someone '
-          'nearby: it asks them in Chinese to help with your question.',
+    'en': 'I can’t give you a reliable answer to this right now. Hand the card below to staff or someone nearby: it '
+          'asks them, in Chinese, to help with your question.',
 }
 OFFICIAL_LEAD = {
     'zh': '这个问题我现在给不出可靠的回答，请以官方渠道为准：',
@@ -143,8 +144,6 @@ def trim(text, problems):
 
 
 _PHONE_CHARS = frozenset('0123456789 -+()/')
-# Full-width digits and letters (Ｅ１２３…) read as their ASCII forms before anything is looked for.
-_HALF = {code: code - 0xFEE0 for code in range(0xFF01, 0xFF5F)}
 _TOKEN_CHARS = frozenset('@._-')
 
 
@@ -164,9 +163,11 @@ def _spans(text, member, hide):
 def masked(text):
     """The traveler's message as it may go on a card for a stranger: a word with five or more digits (passport, ID,
     booking numbers), an email address, and a phone-like run with seven or more digits (spaces, dashes, slashes or
-    brackets between them) become ***. Full-width letters and digits count as their ASCII forms; everything that is not
-    hidden is shown exactly as written."""
-    norm = text.translate(_HALF)  # one character for one, so positions match
+    brackets between them) become ***. The search runs on `fold_numbers(text)` (#2881): full-width letters, any digit,
+    any whitespace and any dash count as their plain forms, and what shows nothing (format characters, combining marks,
+    Hangul fillers) inside a number does not split it. Everything that is not hidden is shown exactly as written, and
+    masked(masked(text)) == masked(text)."""
+    norm, origin = fold_numbers(text)
 
     def word(run):
         core = run.rstrip('.-_')  # a full stop after a number belongs to the sentence
@@ -179,6 +180,8 @@ def masked(text):
     for a, b in _spans(norm, lambda ch: ch in _PHONE_CHARS, phone):
         run = norm[a:b]
         hidden.append((a + len(run) - len(run.lstrip()), b - (len(run) - len(run.rstrip()))))
+    # Back to the original: a folded run [a, b) covers text[origin[a]:origin[b - 1] + 1], with anything dropped inside.
+    hidden = [(origin[a], origin[b - 1] + 1) for a, b in hidden if b > a]
     out, at = [], 0
     for a, b in sorted(hidden):
         if a < at:  # inside a span already hidden
@@ -195,17 +198,22 @@ def ask_card(request, route):
     return ShowCard('ask', CARD_ZH[route.intent.key], CARD_GLOSS[_language(request)], masked(request.text.strip()))
 
 
-def conservative(request, state, route, draft, problems, fact_cards, *, recheck):
+def conservative(request, state, route, draft, problems, fact_cards, *, recheck, shows_cards=False):
     """The conservative answer for a turn whose retries ran out. `recheck(text)` runs the enforced checks on a trimmed
-    text and returns its problems."""
+    text and returns its problems. `shows_cards` is the host's `Ports.shows_cards`: without it the ask card tier is
+    skipped."""
     language = _language(request)
     trimmed = trim(draft.text, problems)
     if trimmed and not recheck(trimmed):
         return Conservative(trimmed + '\n\n' + TRIMMED_NOTE[language], 'trimmed', sources=draft.sources)
     # A message the provider's moderation refused is not put on a card for someone else to read.
     refused = any(problem.code == 'content_filter' for problem in problems)
-    if route.intent.key in ASK_NEARBY and state.city is not None and not refused:
-        return Conservative(ASK_LEAD[language], 'ask_card', cards=(ask_card(request, route),))
+    if shows_cards and route.intent.key in ASK_NEARBY and state.city is not None and not refused:
+        from .checks import share_leaks
+        card = ask_card(request, route)
+        # The card is read by someone else: a card that would carry private details is not offered (#2656 share_safe).
+        if not share_leaks(card, request, state):
+            return Conservative(ASK_LEAD[language], 'ask_card', cards=(card,))
     seen, channels = set(), []
     for source in (source for card in fact_cards if route.intent.key in ASK_OFFICIAL for source in card.sources):
         if source.url and source.url not in seen:

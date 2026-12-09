@@ -9,6 +9,10 @@
         --mode live --live-approval '<总控批准的消息时间与上限>' --splits optimize validate \
         --reps 3 --judge dashscope --judge-model qwen-max --out <目录>
 
+    # 只评判：拿已跑完的作答结果换评委重判，不再作答（#2648；作答用 run --judge none）
+    uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge dashscope --judge-model qwen-max \
+        --live-approval '<批准记录>' --max-cny 5 --out <目录>
+
     # 只看题集数量与分类
     uv run --locked python -B -m eval.multiturn inventory
 """
@@ -16,6 +20,7 @@ import argparse
 from datetime import datetime, timezone
 import importlib
 import json
+import os
 from pathlib import Path
 import subprocess
 
@@ -24,7 +29,7 @@ from eval.multiturn import judge as judge_lib
 from eval.multiturn.report import first_failures, markdown
 from decimal import Decimal
 
-from eval.multiturn.runner import FakeChain, judge_ledger, run, summarize
+from eval.multiturn.runner import REJECTED_FILE, FakeChain, judge_ledger, row_cost, run, summarize
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -47,8 +52,8 @@ def make_judge(args):
         return judge_lib.NoJudge()
     if args.judge == 'fake':
         return judge_lib.FakeJudge()
-    from eval.multiturn.keychain import keychain
-    return judge_lib.DashScopeJudge(args.judge_model, keychain('g2c-dashscope'))
+    from eval.multiturn.keychain import EVAL_DASHSCOPE, keychain
+    return judge_lib.DashScopeJudge(args.judge_model, keychain(EVAL_DASHSCOPE))
 
 
 def command_run(args):
@@ -79,35 +84,121 @@ def command_run(args):
             cap = (cap / int(args.shard.split('/')[1])).quantize(Decimal('0.0001'))
     args.cap_cny = None if cap is None else str(cap)
     out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=False)
+    prior_rows, started = [], datetime.now(timezone.utc).isoformat(timespec='seconds')
+    if args.resume and (out / 'run.json').exists():
+        # 续跑：同一目录、同一组参数；已写进 results.jsonl 的 (对话, 第几次) 不再跑，之前花的钱计入上限
+        before = json.loads((out / 'run.json').read_text())
+        if before['args'] != _run_args(args):
+            raise SystemExit(f'续跑参数和原来不同：{before["args"]}')
+        started = before['started']
+        if (out / 'results.jsonl').exists():
+            prior_rows = _read_rows(out / 'results.jsonl')
+    else:
+        out.mkdir(parents=True, exist_ok=False)
+        (out / 'run.json').write_text(json.dumps({'args': _run_args(args), 'started': started}, ensure_ascii=False))
+    # 之前已花的钱：评委按每行记的数（含之前续跑挪进 partial.jsonl 的半截行），
+    # 作答按 ledger-parts（含半截对话，以及上一次落行之前的调用）
+    old_partial = _read_rows(out / 'partial.jsonl')
+    prior_rows, partial = _complete_only(prior_rows, dialogues)
+    rejected = {(r['dialogue'], r['rep']) for r in _read_rows(out / REJECTED_FILE)}
+    if rejected:  # 供应商连续拒绝停下时涉及的段：行数虽齐，被拒的轮没有回答，整段重跑
+        partial += [r for r in prior_rows if (r['dialogue'], r['rep']) in rejected]
+        prior_rows = [r for r in prior_rows if (r['dialogue'], r['rep']) not in rejected]
+    args.partial_rows = old_partial + partial
+    prior_cny = sum((Decimal(r.get('judge_cost_cny', '0')) for r in prior_rows + args.partial_rows), Decimal('0'))
+    prior_cny += _ledger_total(_saved_ledger(out))
+    prior_dearest = max((row_cost(r) for r in prior_rows + args.partial_rows), default=Decimal('0'))
+    if partial:  # 半截的对话整段重跑：旧行挪到 partial.jsonl 留档，钱已计入 prior_cny；先追加再重写 results
+        with (out / 'partial.jsonl').open('a') as stream:
+            stream.writelines(json.dumps(r, ensure_ascii=False) + '\n' for r in partial)
+    if args.resume:  # 先写临时文件再替换，重写途中被停也不丢已完成的行
+        tmp = out / 'results.jsonl.tmp'
+        tmp.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in prior_rows))
+        os.replace(tmp, out / 'results.jsonl')
+        (out / REJECTED_FILE).unlink(missing_ok=True)  # 已挪进 partial.jsonl
+    done = frozenset((r['dialogue'], r['rep']) for r in prior_rows)
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')
+    part = out / 'ledger-parts' / f"{stamp}-{os.getpid()}.json"
+    part.parent.mkdir(exist_ok=True)
     chain, judge = make_chain(args), make_judge(args)
-    started = datetime.now(timezone.utc).isoformat(timespec='seconds')
     if hasattr(chain, 'prepare'):
         chain.prepare(dialogues, args.reps, out)
+
+    def on_row(r):
+        print(f"{r['dialogue']}/{r['session']}/{r['turn']} r{r['rep']} {r.get('verdict', '-')}", flush=True)
+        if hasattr(chain, 'ledger'):  # 每行都落一次作答记账，进程中途被停也不丢
+            part.write_text(json.dumps(chain.ledger(), ensure_ascii=False))
+
     try:
-        rows = run(chain, judge, dialogues, reps=args.reps, out_dir=out, max_cny=cap,
-                   on_row=lambda r: print(f"{r['dialogue']}/{r['session']}/{r['turn']} r{r['rep']} "
-                                          f"{r.get('verdict', '-')}", flush=True))
-        args.answer_ledger = chain.ledger() if hasattr(chain, 'ledger') else {}
+        rows = run(chain, judge, dialogues, reps=args.reps, out_dir=out, max_cny=cap, on_row=on_row,
+                   skip=done, prior_cny=prior_cny, prior_dearest=prior_dearest)
+        if hasattr(chain, 'ledger'):
+            part.write_text(json.dumps(chain.ledger(), ensure_ascii=False))
     finally:
         if hasattr(chain, 'finish'):
             chain.finish()
     args.stopped = rows.stopped
-    write_outputs(out, rows, args, started)
+    args.answer_ledger = _saved_ledger(out)
+    write_outputs(out, prior_rows + list(rows), args, started)
     if rows.stopped:
         print(rows.stopped, flush=True)
+
+
+def _run_args(args):
+    # 题集和代码也要一致，否则同一份结果会混进两版；上限也算参数：到上限停下后不能靠调高上限续跑
+    commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    keys = ('chain', 'profile', 'mode', 'files', 'splits', 'sources', 'ids', 'reps', 'judge', 'judge_model', 'release',
+            'shard', 'max_cny')
+    return {**{k: getattr(args, k, None) for k in keys}, 'cases_digest': case_lib.digest(), 'source_commit': commit}
+
+
+def _complete_only(rows, dialogues):
+    """只留整段跑完的 (对话, 第几次)：行数等于该段的轮数（不适用的段等于判定轮数）。"""
+    turns = {d['id']: sum(len(s['turns']) for s in d['sessions']) for d in dialogues}
+    judged = {d['id']: len(list(case_lib.judged_turns(d))) for d in dialogues}
+    groups = {}
+    for r in rows:
+        groups.setdefault((r['dialogue'], r['rep']), []).append(r)
+    keep, partial = [], []
+    for (dialogue, _rep), group in groups.items():
+        need = judged[dialogue] if group[0].get('verdict') == 'not_applicable' else turns.get(dialogue)
+        (keep if len(group) == need else partial).extend(group)
+    return keep, partial
+
+
+def _read_rows(path):
+    return [json.loads(x) for x in path.read_text().splitlines() if x.strip()] if path.exists() else []
+
+
+def _saved_ledger(out):
+    """把 ledger-parts/ 下每次运行的作答记账按模型相加。"""
+    total = {}
+    for path in sorted((Path(out) / 'ledger-parts').glob('*.json')):
+        for key, item in json.loads(path.read_text()).items():
+            into = total.setdefault(key, {'calls': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'cny': '0'})
+            for field in ('calls', 'prompt_tokens', 'completion_tokens'):
+                into[field] += item[field]
+            into['cny'] = str(Decimal(into['cny']) + Decimal(item['cny']))
+    return total
+
+
+def _ledger_total(ledger):
+    return sum((Decimal(item['cny']) for item in ledger.values()), Decimal('0'))
 
 
 def write_outputs(out, rows, args, started):
     summary = summarize(rows, reps=args.reps)
     # 分开记账：作答一侧按模型（DeepSeek、通义结构化调用），评委单列
     summary['ledger'] = {'answer': getattr(args, 'answer_ledger', None) or {},
-                         'judge': judge_ledger(rows, f'{args.judge}:{args.judge_model}')}
+                         'judge': judge_ledger(list(rows) + getattr(args, 'partial_rows', []),
+                                               f'{args.judge}:{args.judge_model}')}
+    # 两边 ledger 都含续跑时整段重跑掉的半截行；按行的 cost 和通过率只算整段跑完的
     commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     meta = dict(chain=args.chain, profile=args.profile, mode=args.mode, judge=f'{args.judge}:{args.judge_model}',
                 reps=args.reps, splits=args.splits or list(case_lib.SPLITS), sources=args.sources, ids=args.ids,
                 cases_digest=case_lib.digest(), source_commit=commit, live_approval=args.live_approval,
                 shard=getattr(args, 'shard', None), merged_from=getattr(args, 'merged_from', None),
+                rejudged_from=getattr(args, 'rejudged_from', None),
                 max_cny=getattr(args, 'max_cny', None), cap_cny=getattr(args, 'cap_cny', None),
                 stopped=getattr(args, 'stopped', None),
                 started=started, finished=datetime.now(timezone.utc).isoformat(timespec='seconds'))
@@ -165,6 +256,48 @@ def command_merge(args):
     write_outputs(out, rows, ns, min(m['started'] for m in metas))
 
 
+def command_judge(args):
+    """只评判：读一份作答结果（run 或 merge 的输出目录），按题集重算判据，结果写到新目录。"""
+    from eval.multiturn.rejudge import rejudge
+    source = Path(args.answers)
+    meta = json.loads((source / 'summary.json').read_text())['meta']
+    if meta.get('cases_digest') != case_lib.digest():
+        raise SystemExit('作答结果的题集摘要和当前题集不同，不能重判（判据可能已经改了）')
+    paid = args.judge == 'dashscope'
+    if paid and (not args.live_approval or args.max_cny is None):
+        raise SystemExit('真评委要 --live-approval 和 --max-cny')
+    try:
+        cap = None if args.max_cny is None else Decimal(args.max_cny)
+    except ArithmeticError:
+        raise SystemExit('--max-cny 要写成正数（元）') from None
+    if cap is not None and (not cap.is_finite() or cap <= 0):
+        raise SystemExit('--max-cny 要写成有限的正数（元）')
+    judge = make_judge(args)  # 先建评委（缺密钥等就停），再建输出目录，失败不留空目录
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=False)
+    started = datetime.now(timezone.utc).isoformat(timespec='seconds')
+    rows, stopped = rejudge(_read_rows(source / 'results.jsonl'), case_lib.load(None), judge, source,
+                            max_cny=cap, on_row=lambda r: print(
+                                f"{r['dialogue']}/{r['session']}/{r['turn']} r{r['rep']} {r.get('verdict', '-')}",
+                                flush=True))
+    with (out / 'results.jsonl').open('w') as stream:
+        stream.writelines(json.dumps(r, ensure_ascii=False) + '\n' for r in rows)
+    missing = sum(1 for r in rows if (r.get('evidence') or {}).get('inputs_missing'))
+    if missing:
+        print(f'注意：{missing} 轮找不到模型请求文件，评委没看到这些轮的资料', flush=True)
+    notes = [n for n in (f"作答时：{meta['stopped']}" if meta.get('stopped') else None, stopped,
+                         f'{missing} 轮找不到模型请求文件' if missing else None) if n]
+    ns = argparse.Namespace(chain=meta['chain'], profile=meta['profile'], mode=meta['mode'], judge=args.judge,
+                            judge_model=args.judge_model, reps=meta['reps'], splits=meta['splits'],
+                            sources=meta['sources'], ids=meta['ids'], live_approval=args.live_approval,
+                            rejudged_from=dict(path=str(source.resolve()), source_commit=meta.get('source_commit'),
+                                               judge=meta.get('judge')),
+                            max_cny=args.max_cny, cap_cny=args.max_cny, stopped='；'.join(notes) or None)
+    write_outputs(out, rows, ns, started)
+    if stopped:
+        print(stopped, flush=True)
+
+
 def command_inventory(args):
     dialogues = case_lib.load(args.files)
     print(json.dumps(case_lib.inventory(dialogues), ensure_ascii=False, indent=1))
@@ -187,6 +320,7 @@ def main(argv=None):
     r.add_argument('--judge-model', default='qwen-max')
     r.add_argument('--release', action='store_true', help='发版前：允许跑封存集')
     r.add_argument('--shard', help='i/N：只跑第 i 份（按对话轮转分），几份并行后用 merge 合并')
+    r.add_argument('--resume', action='store_true', help='续跑：同一 --out 目录，只跑还没写进 results.jsonl 的对话')
     r.add_argument('--max-cny', help='硬费用上限（元，作答加评委）；真模型必填，分片时写总数')
     r.add_argument('--out', required=True)
     r.set_defaults(func=command_run)
@@ -194,6 +328,14 @@ def main(argv=None):
     m.add_argument('shards', nargs='+')
     m.add_argument('--out', required=True)
     m.set_defaults(func=command_merge)
+    j = sub.add_parser('judge', help='只评判：拿已跑完的作答结果换评委重判，不再作答')
+    j.add_argument('answers', help='run 或 merge 的输出目录')
+    j.add_argument('--judge', default='fake', choices=('none', 'fake', 'dashscope'))
+    j.add_argument('--judge-model', default='qwen-max')
+    j.add_argument('--live-approval', help='真评委的批准记录（谁、何时、上限）')
+    j.add_argument('--max-cny', help='评委费用硬上限（元）；真评委必填')
+    j.add_argument('--out', required=True)
+    j.set_defaults(func=command_judge)
     i = sub.add_parser('inventory')
     i.add_argument('--files', nargs='*')
     i.set_defaults(func=command_inventory)
