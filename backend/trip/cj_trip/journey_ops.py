@@ -20,10 +20,16 @@ together. Times come from the database clock.
 
 - ``undo``: the App undoes the latest Trip version, basis ``journey-undo.1`` (writer undo).
 
-Not here yet (P4-d3): NEEDS fact operations (``set_fact``, ``fixed_item_*``; refused as ``invalid``) and
-NEEDS fixed items as protected ids.
+- ``view``, ``ensure`` and ``end`` serve the App routes of JOURNEY@1 sections 2, 4.0 and 4.4 (#2644 P4-e).
+
+Trip fact ops (``set_fact``, ``fixed_item_*``) write the journey's NEEDS record under the NEEDS writer fence,
+taken before the Trip scope lock (ADR-0014). While Lio holds its NEEDS revision lease that fence waits up
+to the 5 second lock timeout; a lock or statement timeout raised before the commit started wrote nothing
+and comes back as ``not_saved/busy`` (retry with the same id and input), never as an error.
 """
 from dataclasses import dataclass, field
+from datetime import timezone
+import functools
 from hashlib import sha256
 import hmac
 import json
@@ -53,6 +59,26 @@ _HANDLE = re.compile(r'(d[1-9][0-9]{0,2}\.[1-9][0-9]{0,2}|w[1-9][0-9]{0,2})')
 _REASONS = {'invalid': 'invalid', 'unsupported': 'invalid', 'unknown_item': 'invalid', 'unknown_day': 'invalid',
             'fixed': 'protected', 'overlap': 'overlap', 'order': 'order', 'not_empty': 'invalid',
             'empty_trip': 'invalid', 'too_large': 'too_large', 'place': 'place'}
+# lock_not_available, query_canceled: the 5 s lock timeout or the 10 s statement timeout of Repository.transaction.
+RETRYABLE_SQLSTATES = frozenset({'55P03', '57014'})
+
+
+def retryable(error):
+    """A lock or statement timeout raised before the commit started: the transaction wrote nothing."""
+    return getattr(error, 'sqlstate', None) in RETRYABLE_SQLSTATES and not getattr(error, 'commit_possible', False)
+
+
+def _busy_is_not_saved(method):
+    """App writes: a timeout before the commit is ``not_saved/busy`` with the request's own id (JOURNEY@1 5)."""
+    @functools.wraps(method)
+    def write(self, request):
+        try:
+            return method(self, request)
+        except Exception as error:
+            if not retryable(error):
+                raise
+            return WriteResult(request['client_action_id'], 'not_saved', 'busy')
+    return write
 
 
 class Refused(Exception):
@@ -144,6 +170,7 @@ class JourneyOps:
         self._fenced = threading.local()   # the cursor holding the NEEDS fence, per thread
 
     # ================================================================== public actions
+    @_busy_is_not_saved
     def apply(self, request):
         """The traveler's own edit (authenticated App route): ``{client_action_id, journey_id, trip_id,
         expected_version, ops}``; ``expected_needs_version`` only with fact ops (P4-d2)."""
@@ -217,6 +244,7 @@ class JourneyOps:
             self.store.touch_in(cur, journey.journey_id)
             return WriteResult(action_id, 'proposed', diff=tuple(plan.diff), proposal_ref=proposal_id)
 
+    @_busy_is_not_saved
     def undo(self, request):
         """Undo the latest Trip version (App): ``{client_action_id, journey_id, trip_id, expected_version,
         content_sha256}``. Commits the previous version's bytes with basis ``journey-undo.1`` (writer undo,
@@ -305,6 +333,7 @@ class JourneyOps:
             mac = self._mac(proposal['proposal_id'], chosen, diff_sha, version, needs_version, expires_at)
             return Confirmation(f'jc1.{expires_at}.{version}.{needs_version}.{diff_sha}.{mac}', expires_at, tuple(diff))
 
+    @_busy_is_not_saved
     def accept(self, request):
         """Accept the chosen ops of a proposal with the traveler's ``jc1.`` reference: ``{client_action_id,
         journey_id, proposal_ref, op_ids, confirmation}``."""
@@ -339,6 +368,7 @@ class JourneyOps:
                                                     proposal_id=proposal['proposal_id'])
             return WriteResult(action_id, 'saved', trip=committed, diff=tuple(plan.diff), needs_version=needs_version)
 
+    @_busy_is_not_saved
     def decline(self, request):
         """Decline a pending proposal: ``{client_action_id, journey_id, proposal_ref}``."""
         action_id = self._app_id(request, {'client_action_id', 'journey_id', 'proposal_ref'})
@@ -359,7 +389,46 @@ class JourneyOps:
     def query(self, action_id):
         """Reconcile by the original action id; None when no action with that id was saved or proposed."""
         with self.repository.transaction() as cur:
-            return self._previous(cur, action_id, None)
+            found = self._previous(cur, action_id, None)
+            if found is None:
+                cur.execute('SELECT 1 FROM cj_journey WHERE scope=%s AND ended_action_id=%s', (self.scope, action_id))
+                if cur.fetchone() is not None:   # an App end (4.4)
+                    found = WriteResult(action_id, 'saved')
+            return found
+
+    def view(self):
+        """``GET /v1/journey`` (JOURNEY@1 2): the active journey, read in one transaction."""
+        with self.repository.transaction() as cur:
+            journey = self.store.active_in(cur)
+            if journey is None:
+                return dict(version='journey.1', journey=None, trip=None, facts=None, wishes=[], proposals=[])
+            snapshot = self.store.snapshot_in(cur, journey)
+            needs_version, fields = self._needs(cur, journey)
+        return journey_wire(snapshot, needs_version, fields)
+
+    def ensure(self, *, adopt_trip_id=None):
+        """``POST /v1/journey/ensure`` (4.0): the active journey, created by the traveler when there is none
+        (origin ``user``; ``adopted`` when ``adopt_trip_id`` can be adopted, else a plain journey)."""
+        self.store.ensure(origin='user', adopt_trip_id=adopt_trip_id)
+        return self.view()
+
+    @_busy_is_not_saved
+    def end(self, request):
+        """``POST /v1/journey/end`` (4.4): ``{client_action_id, journey_id}``. The same id again returns the
+        saved end; an id another write entry already used is ``id_reused`` (not a unique-key error)."""
+        action_id = self._app_id(request, {'client_action_id', 'journey_id'})
+        if type(request['journey_id']) is not str:
+            raise ValueError('journey id required')
+        with self.repository.transaction() as cur:
+            journey = self.store.journey_in(cur, request['journey_id'])
+            if journey is not None and journey.state == 'ended' and journey.ended_action_id == action_id:
+                return WriteResult(action_id, 'saved')
+            if self._previous(cur, action_id, '') is not None:   # any other use of this id is a reuse
+                return WriteResult(action_id, 'not_saved', 'id_reused')
+            if journey is None or journey.state != 'active':
+                return WriteResult(action_id, 'not_saved', 'journey')
+            self.store.end_in(cur, journey.journey_id, 'user_ended', action_id)
+            return WriteResult(action_id, 'saved')
 
     # ================================================================== checks
     def _app_id(self, request, required, optional=frozenset()):
@@ -520,7 +589,9 @@ class JourneyOps:
             if type(op) is not dict:
                 raise Refused('invalid', index, 'op object required')
             op = json.loads(packed(op))
-            if op.get('op') in FACT_OPS:   # facts name NEEDS fields and fixed item ids, never handles
+            if type(op.get('op')) is not str:
+                raise Refused('invalid', index, 'op name required')
+            if op['op'] in FACT_OPS:   # facts name NEEDS fields and fixed item ids, never handles
                 resolved.append(op)
                 continue
             for key in ('item', 'wish'):
@@ -560,7 +631,7 @@ class JourneyOps:
         engine, origin_of = [], []   # engine ops and the request index of each
         wish_entries = []
         for index, op in enumerate(ops):
-            if type(op) is not dict or 'op' not in op:
+            if type(op) is not dict or type(op.get('op')) is not str:
                 raise Refused('invalid', index, 'op object required')
             kind = op['op']
             if kind in FACT_OPS:
@@ -825,6 +896,36 @@ class JourneyOps:
                      request_sha, ops_bytes, _sha(ops_bytes), packed(plan.diff)))
         self.store.touch_in(cur, journey.journey_id)
         return committed, needs_version
+
+
+def _iso(value):
+    return value.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ') if value is not None else None
+
+
+def journey_wire(snapshot, needs_version, fields):
+    """JOURNEY@1 section 2 for a :class:`cj_trip.journey.Snapshot` and the journey's NEEDS record."""
+    journey = snapshot.journey
+    trip = None
+    if snapshot.trip is not None:
+        trip = dict(trip_id=snapshot.trip.trip_id, version=snapshot.trip.version,
+                    content_sha256=_sha(snapshot.trip.content), content=snapshot.document, origins=snapshot.origins)
+    proposals = []
+    for proposal in snapshot.proposals:
+        needs = depends_on(proposal.ops, proposal.diff)
+        proposals.append(dict(
+            proposal_ref=proposal.proposal_id, base_version=proposal.base_version, expires_at=_iso(proposal.expires_at),
+            summary='\n'.join(diff_line(entry) for entry in proposal.diff),
+            ops=[dict(op=index, diff=[entry for entry in proposal.diff if entry.get('op') == index],
+                      depends_on=sorted(needs[index])) for index in range(len(proposal.ops))]))
+    return dict(
+        version='journey.1',
+        journey=dict(journey_id=journey.journey_id, state=journey.state, origin=journey.origin,
+                     created_at=_iso(journey.created_at), last_active_at=_iso(journey.last_active_at)),
+        trip=trip,
+        facts=dict(needs_version=needs_version, fields=fields),
+        wishes=[dict(wish_id=w.wish_id, text=w.text, place=w.place, note=w.note, origin=w.origin,
+                     added_at=_iso(w.added_at)) for w in snapshot.wishes],
+        proposals=proposals)
 
 
 def _has_facts(ops):

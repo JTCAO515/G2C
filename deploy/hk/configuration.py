@@ -100,7 +100,10 @@ LIO_SWITCHES=frozenset({
     'CJ_LIO_DIALOGUE_HISTORY','CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON',
     # #1731 / P0-3: visa and arrival-card questions answered from the arrival rules table (worker; only '0' or '1',
     # anything else fails the answer). Registered only: absent stays off.
-    'CJ_LIO_ENTRY_RULES'})
+    'CJ_LIO_ENTRY_RULES',
+    # #2644 P4-e: the JOURNEY@1 App routes (/v1/journey…; API reads it; only 'off' or 'on', anything else is off).
+    # Registered only: absent stays off. Hong Kong must have #2789 merged before it is turned on.
+    'CJ_JOURNEY'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.
