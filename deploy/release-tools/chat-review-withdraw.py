@@ -13,6 +13,11 @@ appended and read back (deploy/hk/chat_review_withdraw_tool.py, which goes on st
 `docker exec -i g2c-beta-postgres-1 python -B - <digest> [--apply]`; no SQL can be given from outside). Every real
 write is run by C9 from an execution note approved by the coordinator; runbook deploy/hk/README.md.
 
+Run it through rel.sh from the clean release-source checkout (G2C_RELEASE_WORKTREE): rel.sh sets
+PYTHONPATH=.:scripts:backend there, which is where invitation_subject and scope_for are imported from. Give the code
+from a file, not on the command line: `< <0600 file>` or `pbpaste |`, so it stays out of shell history and notes.
+After any failure, dry-run again to see the state before running anything else.
+
 Prints the tool's JSON line (counts, booleans, outcome and the first 12 hex digits of the digest only); exit 0 only
 when that line parses, says CHAT_REVIEW_WITHDRAW and its read-back is consistent.
 """
@@ -38,6 +43,8 @@ class Refused(Exception):
 def digest_for(line, by_digest):
     """The scope digest for one stdin line; never echoes the line."""
     value = line.strip()
+    if not value:
+        raise Refused('empty_input')
     if by_digest:
         if DIGEST.fullmatch(value) is None:
             raise Refused('digest_invalid')
@@ -67,8 +74,12 @@ def main(argv, stdin=sys.stdin, run=subprocess.run):
         else:
             print('REFUSED %s' % refused.args[0], file=sys.stderr)
         return 2
-    done = run(SSH + REMOTE + [digest] + (['--apply'] if apply else []), input=TOOL.read_bytes(),
-               stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+    try:
+        done = run(SSH + REMOTE + [digest] + (['--apply'] if apply else []), input=TOOL.read_bytes(),
+                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+    except subprocess.TimeoutExpired:   # its message would carry the whole command line, digest included
+        print('FAILED timeout: the write may still have committed; dry-run again before anything else', file=sys.stderr)
+        return 1
     lines = done.stdout.decode('utf-8', 'replace').strip().splitlines()
     try:
         answer = json.loads(lines[-1]) if lines else None

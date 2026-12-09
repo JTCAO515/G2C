@@ -16,13 +16,18 @@ says what would be written. With --apply, one READ WRITE transaction as the supe
 takes the account's scope row lock (the same lock the order trigger takes), reads the last row, appends
 (seq = last + 1, 'withdrawn', the last row's text version, request_id 'ops-withdraw:<random>') unless the last row is
 already 'withdrawn' or there is no row, and reads it back in the same transaction; after the commit a new connection
-reads the last row again.
+reads the last row again. The row has exactly the columns the App's own withdrawal writes (scope, seq, state,
+consent_text_version, request_id; changed_at is set by the order trigger); only the request_id prefix says it came
+from here.
 
 Prints one JSON line: result CHAT_REVIEW_WITHDRAW, outcome (would_withdraw | withdrawn | already_withdrawn |
-no_record), applied, rows_before, rows_after, last_state_after, readback_ok and the first 12 hex digits of the digest.
+no_record), applied, rows_before, rows_after, last_state_after, readback_ok, account_known (the digest names an existing
+message scope: no_record with false means a mistyped code or a deleted account, so ask again before replying) and the
+first 12 hex digits of the digest.
 Never printed: scope, subject, invitation code, text version, request id or times. Refusals print one line
 `REFUSED <condition>` and exit 2: chat_review_table_missing (0070 not migrated; the table is never created here),
-digest_invalid, ambiguous_digest, operator_does_not_see_every_scope.
+digest_invalid, ambiguous_digest, operator_does_not_see_every_scope, operator_cannot_insert (checked in the dry run
+too, so a missing grant shows before any --apply), dry_run_not_read_only.
 """
 import json
 from pathlib import Path
@@ -36,6 +41,10 @@ DIGEST = re.compile(r'[0-9a-f]{64}')
 VERSION = 'G2C-chat-review-withdraw.1'
 TABLE = "SELECT to_regclass('public.cj_lio_chat_review_consent') IS NOT NULL"
 SEES_EVERY_SCOPE = 'SELECT rolsuper OR rolbypassrls FROM pg_roles WHERE rolname = current_user'
+CAN_INSERT = "SELECT has_table_privilege(current_user,'public.cj_lio_chat_review_consent','INSERT')"
+READ_ONLY = 'SHOW transaction_read_only'
+KNOWN = ("SELECT EXISTS(SELECT 1 FROM cj_message_scope "
+         "WHERE encode(sha256(convert_to(scope,'UTF8')),'hex')=%s)")
 SCOPES = ("SELECT DISTINCT scope FROM cj_lio_chat_review_consent "
           "WHERE encode(sha256(convert_to(scope,'UTF8')),'hex')=%s")
 LOCK = 'SELECT 1 FROM cj_message_scope WHERE scope=%s FOR UPDATE'
@@ -71,6 +80,8 @@ def _checks(db):
         raise Refused('chat_review_table_missing')
     if db.execute(SEES_EVERY_SCOPE).fetchone() != (True,):
         raise Refused('operator_does_not_see_every_scope')
+    if db.execute(CAN_INSERT).fetchone() != (True,):
+        raise Refused('operator_cannot_insert')
 
 
 def _scope(db, digest):
@@ -93,7 +104,10 @@ def run(connect, digest, apply):
             db.execute('SET TRANSACTION ISOLATION LEVEL READ COMMITTED' + ('' if apply else ' READ ONLY'))
             db.execute("SET LOCAL statement_timeout='20s'")
             db.execute("SET LOCAL lock_timeout='5s'")
+            if not apply and db.execute(READ_ONLY).fetchone() != ('on',):
+                raise Refused('dry_run_not_read_only')
             _checks(db)
+            answer.update(account_known=db.execute(KNOWN, (digest,)).fetchone()[0] is True)
             scope = _scope(db, digest)
             if scope is None:
                 return dict(answer, outcome='no_record', rows_before=0, rows_after=0, last_state_after=None,
@@ -101,6 +115,9 @@ def run(connect, digest, apply):
             if apply:
                 db.execute(LOCK, (scope,))
             seq, state, version, count = _last(db, scope)
+            if seq is None:   # the account went away between finding it and taking the lock
+                return dict(answer, outcome='no_record', rows_before=0, rows_after=0, last_state_after=None,
+                            readback_ok=True)
             answer.update(rows_before=count)
             if state == 'withdrawn':
                 return dict(answer, outcome='already_withdrawn', rows_after=count, last_state_after=state,

@@ -49,7 +49,7 @@ def main(config):
 
     dry = tool.run(connect, digest(A), False)
     assert dry == dict(result='CHAT_REVIEW_WITHDRAW', version=tool.VERSION, scope_digest=digest(A)[:12], applied=False,
-                       outcome='would_withdraw', rows_before=2, rows_after=2, last_state_after='granted',
+                       account_known=True, outcome='would_withdraw', rows_before=2, rows_after=2, last_state_after='granted',
                        readback_ok=True), dry
     with connect() as conn:
         assert rows(conn) == before
@@ -73,9 +73,16 @@ def main(config):
     assert again['outcome'] == 'already_withdrawn' and again['applied'] is False and again['rows_after'] == 3, again
     unknown = tool.run(connect, digest(scope_for(ISSUER, 'm4-synthetic-demo-bbbbbbbbbbbb')), True)
     assert unknown['outcome'] == 'no_record' and unknown['applied'] is False, unknown
+    assert unknown['account_known'] is False, 'a mistyped code or deleted account is told apart'
+    C = scope_for(ISSUER, 'm4-synthetic-demo-cccccccccccc')
+    with connect() as conn:
+        conn.execute('INSERT INTO cj_message_scope(scope) VALUES(%s)', (C,))
+    never = tool.run(connect, digest(C), True)
+    assert never['outcome'] == 'no_record' and never['account_known'] is True and never['applied'] is False, never
     with connect() as conn:
         assert len(rows(conn)) == 4
-    print('PASS a second run is already_withdrawn; an account with no record is no_record; nothing more written')
+    print('PASS a second run is already_withdrawn; no_record says whether the account exists (account_known); '
+          'nothing more written')
 
     with psycopg.connect(**dict(config, user='cj_m1_runtime'), autocommit=True) as runtime:
         try:
@@ -86,6 +93,19 @@ def main(config):
             raise AssertionError('ran as a role that RLS hides rows from')
         runtime.close()
     print('PASS a role without superuser/BYPASSRLS is refused')
+
+    with connect() as conn:
+        conn.execute('CREATE ROLE cj2806_bypass LOGIN BYPASSRLS')
+        conn.execute('GRANT SELECT ON cj_lio_chat_review_consent, cj_message_scope TO cj2806_bypass')
+        try:
+            tool.run(lambda: psycopg.connect(**dict(config, user='cj2806_bypass'), autocommit=True), digest(B), False)
+        except tool.Refused as refused:
+            assert refused.args[0] == 'operator_cannot_insert', refused.args
+        else:
+            raise AssertionError('a dry run did not notice the missing INSERT grant')
+        conn.execute('REVOKE ALL ON cj_lio_chat_review_consent, cj_message_scope FROM cj2806_bypass')
+        conn.execute('DROP ROLE cj2806_bypass')
+    print('PASS a role without INSERT on the table is refused already in the dry run')
 
     with connect() as conn:
         conn.execute('CREATE SCHEMA hide_2806')

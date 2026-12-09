@@ -24,10 +24,12 @@ def wrapper():
 
 
 def test_the_only_write_is_one_withdrawn_row():
-    reads = [tool.TABLE, tool.SEES_EVERY_SCOPE, tool.SCOPES, tool.LOCK, tool.LAST]
+    reads = [tool.TABLE, tool.SEES_EVERY_SCOPE, tool.CAN_INSERT, tool.KNOWN, tool.SCOPES, tool.LOCK, tool.LAST]
+    assert tool.READ_ONLY == 'SHOW transaction_read_only'
     for text in reads:
         assert text.strip().upper().startswith('SELECT')
         text = text.replace(' FOR UPDATE', '')   # the scope row lock the order trigger also takes
+        text = text.replace(",'INSERT')", ')')     # has_table_privilege asks about INSERT; it writes nothing
         assert not set(re.findall(r'[A-Z_]+', text.upper())) & {'INSERT', 'UPDATE', 'DELETE', 'TRUNCATE', 'CREATE',
                                                                  'DROP', 'ALTER', 'GRANT'}
     assert tool.APPEND.startswith('INSERT INTO cj_lio_chat_review_consent(') and "'withdrawn'" in tool.APPEND
@@ -60,9 +62,22 @@ def test_wrapper_turns_a_code_into_the_scope_digest_locally():
     expected = hashlib.sha256(scope_for(ISSUER, invitation_subject('G2C@01')).encode()).hexdigest()
     assert w.digest_for('G2C@01\n', False) == expected
     assert w.digest_for(D + '\n', True) == D
-    for line, by_digest in [('someone@example.com', False), ('', False), ('G2C@01', True), ('A' * 64, True)]:
-        with pytest.raises(w.Refused):
+    for line, by_digest, reason in [('someone@example.com', False, 'unsupported_account_kind'),
+                                    ('', False, 'empty_input'), ('\n', True, 'empty_input'),
+                                    ('G2C@01', True, 'digest_invalid'), ('A' * 64, True, 'digest_invalid')]:
+        with pytest.raises(w.Refused) as refused:
             w.digest_for(line, by_digest)
+        assert refused.value.args[0] == reason
+
+
+def test_a_local_timeout_prints_no_digest(capsys):
+    w = wrapper()
+
+    def slow(args, **kwargs):
+        raise subprocess.TimeoutExpired(args, 120)
+    assert w.main(['--apply'], stdin=io.StringIO('G2C@01\n'), run=slow) == 1
+    err = capsys.readouterr().err
+    assert w.digest_for('G2C@01', False) not in err and 'G2C@01' not in err and 'dry-run again' in err
 
 
 class Ran:
@@ -95,8 +110,11 @@ def test_wrapper_sends_only_the_digest_and_the_tool_on_stdin(capsys):
 
 @pytest.mark.parametrize('stdout,code', [(b'REFUSED chat_review_table_missing', 2), (answer(readback_ok=False), 0),
                                          (b'', 0), (b'not json', 0), (answer(result='OTHER'), 0)])
-def test_wrapper_fails_unless_the_tool_says_it_read_back(stdout, code):
-    assert wrapper().main([], stdin=io.StringIO('G2C@01\n'), run=Ran(stdout, code)) == 1
+def test_wrapper_fails_unless_the_tool_says_it_read_back(stdout, code, capsys):
+    w = wrapper()
+    assert w.main([], stdin=io.StringIO('G2C@01\n'), run=Ran(stdout, code)) == 1
+    err = capsys.readouterr().err
+    assert 'G2C@01' not in err and w.digest_for('G2C@01', False) not in err
 
 
 def test_wrapper_refuses_without_contacting_the_host():
