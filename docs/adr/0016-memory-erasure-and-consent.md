@@ -155,13 +155,13 @@ ADR-0015 留给本 ADR 的系统删除有五种：
 - 动作：把这个 scope 的全部 `archived` 条目做系统删除，`reason=retention`。
 - 天数和这个开关本身都要等法务意见（#2664）。
 
-### 6. 系统删除不清行程提议
+### 6. 系统删除与行程提议（有条件排除）
 
-系统删除的 plan **不含 `business/trip-authoritative` 目标**。
+**默认（条件证明之前）**：系统删除的 plan 是完整的 8 个目标，**包括 `business/trip-authoritative`**。
 
-原因是这个目标会删掉整个 trip scope 下全部未接受的提议和派生结果。trip scope 是按账号算的，所以出行中途删一条当天的出行信息，或者重新启用一条存档，都会把旅客正在确认的提议一起删掉。
+这个目标会删掉整个 trip scope 下全部未接受的提议和派生结果。trip scope 是按账号算的，所以出行中途删一条当天的出行信息，或者重新启用一条存档，都会把旅客正在确认的提议一起删掉。**旅客看到的说法从默认情况起就要写明这一点**（R-1c），例如「到期删除出行信息时，正在确认的行程建议会一起清掉，需要重新生成」。
 
-后果：可能参考过这条出行信息的未接受提议还会留着。它们会随这趟出行结束、或者被新提议取代而不再显示。
+**条件证明成立以后**：系统删除的 plan 不含 trip-authoritative，只有 7 个目标。那时可能参考过这条出行信息的未接受提议会留着，它们会随这趟出行结束、或者被新提议取代而不再显示；说法里「提议一起清掉」那句随之去掉。
 
 **总控的条件（reminders 545）**：提议和派生结果里**不能存私密原文**，只能存目录代码，或者已经规范化的字段（例如「清真餐厅」这类类别标签）。
 
@@ -178,22 +178,22 @@ ADR-0015 留给本 ADR 的系统删除有五种：
   - 是否算证明成立，由这个 PR 的红线审查判定。
 - **做不到时的两条路。** 一是保持清整个目标，那么旅客正在确认的提议会一起被删，旅客看到的说法里要如实写出这一点。二是在同一个 PR 里，把对应的列精确涂掉，例如 `model_input`，再重新证明一遍。
 
-实现要改的地方：
+实现要改的地方。第一条两种情况都要做；其余几条**只在条件证明成立、要排除这个目标时才做**，可以放在那个证明 PR 里：
 
-- **新的命令类和服务方法**：
+- **新的命令类和服务方法**（两种情况都要）：
   - `ErasureCommand.parse` 只认 `MEMORY-ERASURE@1`（`erasure_command.py:21-23`）。系统字节要用新的 `SystemErasureCommand` 解析，走新方法 `ErasureService.system_delete(context, command)`，不经过 `delete()`。
-  - 系统动作字节的 `derived_range` 固定为 `none`。
-- **plan 只含 7 个目标**：
+  - 系统动作字节的 `derived_range`：默认是 `owned_trip_derived_scope`，和旅客删除相同，plan 是 8 个目标，关联里写的也名实相符；排除以后改为 `none`。
+- **（排除以后）plan 只含 7 个目标**：
   - 建 plan 的推导式（`erasure_service.py:103`）改为按传入的目标表来建，系统删除传 `ORDER` 去掉 trip-authoritative 后的 7 个。
   - `store.create` 对 memory 用途按 plan 的键取目标，本身不用改。
-- **两处循环**：
+- **（排除以后）两处循环**：
   - `_advance_targets` 里两处 `next(...)`（`erasure_service.py:125,134`）只在 plan 里有这个目标时才执行，没有就跳过，不能让它抛 `StopIteration`。
   - `ErasureServiceV2._clean` 第二阶段的 `ORDER[len(BACKEND_TARGETS):]`（`erasure_driver_v2.py:37`）改为只遍历 plan 里有的目标。
-- **关联里的 `derived_range`**：
+- **（排除以后）关联里的 `derived_range`**：
   - `freeze` 写进关联的 `derived_range`（`erasure_store.py:58`）**保留**为 `owned_trip_derived_scope`。关联编码不升级，`association_codec.py:87-88` 和 `hold_payloads` 的校验都不用改。
   - 对系统删除来说，这个字段只表示「原本旅客删除的范围」，不代表这一次真的清了行程派生数据。这一次清了哪些目标，以 plan 和动作字节里的 `derived_range=none` 为准。
   - 这是有意接受的名实不符。代码里要写注释，测试要钉住：系统删除的关联里虽然写着 `owned_trip_derived_scope`，trip-authoritative 却没有执行。
-- **测试**：证明系统删除不会碰 `cj_trip_scoped_result` 和提议表。
+- **测试**：默认情况下，证明系统删除清了 trip-authoritative（和旅客删除一致）；排除以后，证明系统删除不会碰第 6 节列出的 11 张表。
 
 旅客自己发起的删除不变，仍然清这个目标。
 
@@ -329,7 +329,7 @@ ADR-0015 留给本 ADR 的系统删除有五种：
 | `CJ_LIO_MEMORY_TRIP_INFO` | off | 出行信息的写入，以及出行信息进提示词。**不管删除**：只要库里有出行信息条目，维护入口的到期、撤回和删除照常执行，不看这个开关，也不看名单 | `CJ_LIO_MEMORY_MODEL_V3` 已开；P-3 已上线且 `CJ_LIO_MEMORY_MASK=on`；**P-3 截断规则的收窄已上线**；#2717 已合并并且香港镜像读回确认；本 ADR 的实现已合并；香港旧单已经按执行单处理完 |
 | `CJ_LIO_MEMORY_TRIP_INFO_SUBJECTS_JSON` | 空 | 名单：只有名单里的账号能写出行信息、出行信息能进提示词。同样不管删除 | 只在 `CJ_LIO_MEMORY_TRIP_INFO=on` 时起作用。写法照 `lio_memory_gate.gate_subjects`：JSON 数组；不认 `all`；为空或取值不合法时按关闭处理，并写审计行。API 和 worker 两边都要登记。新名单变量要先登记，切换前不能写进香港环境 |
 | `CJ_LIO_MEMORY_ARCHIVE` | off | 存档 | `CJ_LIO_MEMORY_TRIP_INFO` 已开；法务 #2664 |
-| `CJ_LIO_MEMORY_MODEL_V3` | off | 维护入口里一般偏好的过期；撤回基础记忆同意时删除 | 见 ADR-0015 |
+| `CJ_LIO_MEMORY_MODEL_V3` | off | 维护入口里一般偏好的过期；撤回基础记忆同意时删除。撤回事件记录时开关是开着的，这次撤回引起的删除就照常执行，之后开关回滚也不停 | 见 ADR-0015 |
 
 开关的取值写法和 P-3 一致，都用 `on` / `off`；名单变量的写法见上表。登记在 API 和 worker 两边的环境里。依赖不满足时当作关闭，并写审计行。
 
