@@ -5,6 +5,8 @@
   里各轮不独立；种子固定，任何人重算得到同样的数。
 - ``panel(results)``：同一份回答被几家评委各判一遍（``judge`` 子命令的输出），逐条判据取多数，
   并报每两家评委在每类判据上的一致率；三家各执一词或票数相同记为“分歧”，不算通过也不算不通过。
+  没有正文的轮不调评委（各家都记不通过），不计入一致率；某家评委少判的轮（例如重判到上限停下）不合议，
+  按评委报出条数。
 
 只读结果文件，不调用模型、不花钱。
 """
@@ -80,10 +82,12 @@ def _majority(votes):
 
 
 def panel(results):
-    """results：{评委名: 行列表}，同一份回答（行按 _key 对齐）。返回 (合议后的行, 一致率表)。"""
+    """results：{评委名: 行列表}，同一份回答（行按 _key 对齐）。返回 (合议后的行, 一致率表, 各评委少判的条数)。"""
     names = sorted(results)
     indexed = {name: {_key(r): r for r in rows} for name, rows in results.items()}
     keys = sorted(set.intersection(*(set(i) for i in indexed.values()))) if indexed else []
+    every = set().union(*(set(i) for i in indexed.values())) if indexed else set()
+    missing = {name: len(every - set(indexed[name])) for name in names}
     for name in names:
         answers = {k: indexed[name][k].get('answer') for k in keys}
         if answers != {k: indexed[names[0]][k].get('answer') for k in keys}:
@@ -105,6 +109,8 @@ def panel(results):
             first = next(iter(votes.values()))
             judged.append({'id': qid, 'category': first.get('category'), 'trigger': first.get('trigger'),
                            'verdict': _majority(verdicts.values()), 'votes': verdicts})
+            if not base.get('answer'):
+                continue  # 没有正文：各家都没调评委，算“一致”会抬高一致率
             for i, x in enumerate(names):
                 for y in names[i + 1:]:
                     vx, vy = verdicts.get(x), verdicts.get(y)
@@ -120,7 +126,7 @@ def panel(results):
         merged.append(base)
     table = [{'a': x, 'b': y, 'category': c, 'agree': n, 'n': total, 'rate': round(n / total, 4)}
              for (x, y, c), (n, total) in sorted(agree.items())]
-    return merged, table
+    return merged, table, missing
 
 
 def pair_markdown(result, label_a, label_b):
@@ -136,9 +142,13 @@ def pair_markdown(result, label_a, label_b):
     return '\n'.join(lines) + '\n'
 
 
-def panel_markdown(table, names):
-    lines = [f"# 评委合议：{'、'.join(names)}", '', '多数票为准；票数相同记“分歧”，不算通过也不算不通过。', '',
-             '| 评委甲 | 评委乙 | 判据 | 一致 |', '|---|---|---|---|']
+def panel_markdown(table, names, missing=None):
+    lines = [f"# 评委合议：{'、'.join(names)}", '', '多数票为准；票数相同记“分歧”，不算通过也不算不通过。'
+             '没有正文的轮不计入一致率。', '']
+    short = {k: v for k, v in (missing or {}).items() if v}
+    if short:
+        lines += ['**少判的轮不合议**：' + '；'.join(f'{k} 少 {v} 轮' for k, v in sorted(short.items())), '']
+    lines += ['| 评委甲 | 评委乙 | 判据 | 一致 |', '|---|---|---|---|']
     for row in table:
         lines.append(f"| {row['a']} | {row['b']} | {row['category']} | {row['rate']:.1%}（{row['agree']}/{row['n']}） |")
     return '\n'.join(lines) + '\n'

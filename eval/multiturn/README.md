@@ -142,10 +142,10 @@ uv run --locked python -B -m eval.multiturn pair <判过的结果 A> <判过的�
 - 旧链路没有“只今天”这一选项，按“不点”处理，并在结果里标出。
 
 **评委：**
-- 厂商（#2648）：`dashscope`（通义 qwen-max）、`doubao`（豆包 doubao-seed-2-1-pro）、`hunyuan`（混元 hy4）、`kimi`（kimi-k2.6），都是境内服务，走 OpenAI 兼容接口，单价是公开刊例（与 `lab/lib/pricing.ts` 同源）。
+- 厂商（#2648）：`dashscope`（通义 qwen-max）、`doubao`（豆包 doubao-seed-2-1-pro）、`hunyuan`（混元 hy4）、`kimi`（kimi-k2.6），都是境内服务，走 OpenAI 兼容接口，单价是公开刊例（与 `lab/lib/pricing.ts` 同源；qwen-max 那里没登记，按 qwen4-max 的 10/30 元每百万 token 保守计）。每次调用 `max_tokens` 4096 封顶；没有关思考，推理 token 按输出计费。各家是否支持 `json_object`、思考型号能否用 `temperature 0`，第一次真跑前每家先做一次小调用确认。豆包实际调用的接入点记在 `meta.judge_wire_model`。
 - 密钥只读本机钥匙串里的评测专用条目：`g2c-dashscope-eval`、`g2c-ark-eval`、`g2c-hunyuan-eval`、`g2c-moonshot-eval`，没有就拒跑，不回落到环境变量或现网密钥。豆包另要推理接入点 id，放环境变量 `G2C_EVAL_ARK_ENDPOINT`（不是密钥）。
-- **不评同厂商**：评委厂商和开关组里作答模型的厂商（`CJ_MODEL_PROVIDER=deepseek` 是 DeepSeek，否则是通义）相同就拒跑；只作对照时加 `--allow-same-vendor`，`meta.same_vendor_reference` 记下。
-- **合议**（`panel`）：同一份回答由几家评委各判一遍（`judge` 子命令各出一份），逐条判据取多数；票数相同记“分歧”，不算通过也不算不通过。另报每两家评委在每类判据上的一致率。几份评判必须来自同一份作答结果、回答逐行相同。
+- **不评同厂商**：评委厂商和开关组里作答模型的厂商（`CJ_MODEL_PROVIDER=deepseek` 是 DeepSeek，否则是通义；结构化调用总走通义，不算作答）相同就拒跑；只作对照时加 `--allow-same-vendor`，真同厂商时 `meta.same_vendor_reference` 才记为真，报告里标出。自定义链路（`module:factory`）判断不了作答厂商，真评委要加 `--allow-same-vendor` 表示核对过，`meta.answer_vendor` 记 `unknown`。
+- **合议**（`panel`）：同一份回答由几家评委各判一遍（`judge` 子命令各出一份），逐条判据取多数；票数相同记“分歧”，不算通过也不算不通过。另报每两家评委在每类判据上的一致率（只算 pass/fail 票；没有正文的轮各家都没调评委，不计入）。几份评判必须来自同一份作答结果、回答逐行相同；同一厂商只能出一票，同厂商对照的评判不进合议；某家少判的轮（如到上限停下）不合议，`panel.json` 的 `missing_turns` 按评委报条数。
 - **同轮配对**（`pair`）：两份用同一评委判过的结果（同一套题，开关关 / 开或提示词现役 / 候选），按（对话，第几次，会话，轮）配对，报通过率差、只一边通过的轮数、按判据的不通过数，区间按对话整段重抽样 2000 次（种子 2648，可复算）。评委不同的两份先用 `judge` 换成同一评委再配对。
 - 一轮只调用一次，逐条给出 pass 或 fail 和理由。
 - 评委看得到：本会话之前各轮、本轮资料、本轮模型手里的资料（`evidence`，工具返回和事实卡等，#2648）、系统状态（记忆条目、确认卡和操作记录）、本轮的问题和回答。判“编造、无据推断、没用上资料”时以模型手里的资料为准。

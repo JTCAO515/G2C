@@ -93,7 +93,8 @@ class FakeJudge:
 VENDORS = {
     'dashscope': dict(url='https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
                       keychain='g2c-dashscope-eval', default='qwen-max',
-                      prices={'qwen-max': (Decimal('2.4'), Decimal('9.6')), 'qwen-plus': (Decimal('0.8'), Decimal('2'))}),
+                      # qwen-max 未在 lab/lib/pricing.ts 登记：按 qwen4-max 刊例（10 / 30）保守计，宁可高估、上限不被低估
+                      prices={'qwen-max': (Decimal('10'), Decimal('30')), 'qwen-plus': (Decimal('0.8'), Decimal('2'))}),
     'doubao': dict(url='https://ark.cn-beijing.volces.com/api/v3/chat/completions', keychain='g2c-ark-eval',
                    default='doubao-seed-2-1-pro', endpoint_env='G2C_EVAL_ARK_ENDPOINT',
                    prices={'doubao-seed-2-1-pro': (Decimal('6'), Decimal('30'))}),
@@ -103,6 +104,7 @@ VENDORS = {
                  default='kimi-k2.6', prices={'kimi-k2.6': (Decimal('6.5'), Decimal('27'))}),
 }
 DASHSCOPE_PRICES = VENDORS['dashscope']['prices']
+MAX_TOKENS = 4096
 # 作答一侧用到的厂商：链路里结构化调用走通义，作答按 CJ_MODEL_PROVIDER 走 DeepSeek 或通义
 ANSWER_VENDORS = {'deepseek': 'deepseek', None: 'dashscope'}
 
@@ -142,7 +144,9 @@ class ChatJudge:
 
     def judge(self, context, turn, answer, questions):
         prompt = render(context, turn, answer, questions)
-        body = {'model': self.wire_model, 'temperature': 0, 'response_format': {'type': 'json_object'},
+        # max_tokens 给每次调用的费用封顶（判定 JSON 远小于此）；思考类型号的推理 token 也按输出计费
+        body = {'model': self.wire_model, 'temperature': 0, 'max_tokens': MAX_TOKENS,
+                'response_format': {'type': 'json_object'},
                 'messages': [{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': prompt}]}
         last, cost, calls, best = '', Decimal('0'), 0, None
         tokens = {'prompt_tokens': 0, 'completion_tokens': 0}

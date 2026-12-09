@@ -1,6 +1,7 @@
 """多轮回归集与执行器的单元测试（#2647），不需要数据库和模型。"""
 from decimal import Decimal
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -283,7 +284,7 @@ class RunnerTest(unittest.TestCase):
         judge = DashScopeJudge('qwen-max', 'k', client=client, backoff=0)
         turn = self.dialogue()['sessions'][0]['turns'][1]
         verdicts = judge.judge({'history': [], 'state': {}}, turn, 'a', questions_for(turn))
-        self.assertEqual((verdicts.calls, verdicts.cost_cny), (3, Decimal('7.2')))
+        self.assertEqual((verdicts.calls, verdicts.cost_cny), (3, Decimal('30')))  # 3 次 × 100 万输入 token × ¥10
         self.assertTrue(verdicts.error)
         self.assertEqual({v['verdict'] for v in verdicts.answers.values()}, {'judge_error'})
 
@@ -718,13 +719,26 @@ class PanelJudgeTest(unittest.TestCase):
         from argparse import Namespace
         from unittest.mock import patch
         from eval.multiturn.__main__ import check_vendor
-        check_vendor(Namespace(judge='dashscope', allow_same_vendor=False), 'hk-live')  # 作答是 DeepSeek
+        def ns(judge, allow=False):
+            return Namespace(judge=judge, allow_same_vendor=allow)
+
+        args = ns('dashscope', allow=True)
+        check_vendor(args, 'local', 'hk-live')  # 作答是 DeepSeek：放行了也不算同厂商对照
+        self.assertEqual((args.answer_vendor, args.same_vendor_reference), ('deepseek', False))
         with patch('eval.multiturn.local_chain.load_profile', lambda name: {'env': {}}):  # 作答走通义的开关组
             with self.assertRaises(SystemExit):
-                check_vendor(Namespace(judge='dashscope', allow_same_vendor=False), 'qwen-answers')
-            check_vendor(Namespace(judge='dashscope', allow_same_vendor=True), 'qwen-answers')
-            check_vendor(Namespace(judge='kimi', allow_same_vendor=False), 'qwen-answers')
-            check_vendor(Namespace(judge='fake', allow_same_vendor=False), 'qwen-answers')
+                check_vendor(ns('dashscope'), 'local', 'qwen-answers')
+            args = ns('dashscope', allow=True)
+            check_vendor(args, 'local', 'qwen-answers')
+            self.assertTrue(args.same_vendor_reference)
+            check_vendor(ns('kimi'), 'local', 'qwen-answers')
+            check_vendor(ns('fake'), 'local', 'qwen-answers')
+        check_vendor(ns('kimi'), 'fake', None)
+        with self.assertRaises(SystemExit):  # 自定义链路判断不了作答厂商
+            check_vendor(ns('kimi'), 'mymod:factory', None)
+        args = ns('kimi', allow=True)
+        check_vendor(args, 'mymod:factory', None)
+        self.assertEqual((args.answer_vendor, args.same_vendor_reference), ('unknown', False))
 
     @staticmethod
     def rows(verdicts, judge_verdicts=None):
@@ -755,12 +769,13 @@ class PanelJudgeTest(unittest.TestCase):
         x = self.rows(cells)
         y = self.rows(cells, {('d1', 't2'): 'pass'})
         z = self.rows(cells, {('d2', 't1'): 'fail'})
-        merged, table = panel({'x': x, 'y': y, 'z': z})
+        merged, table, missing = panel({'x': x, 'y': y, 'z': z})
+        self.assertEqual(missing, {'x': 0, 'y': 0, 'z': 0})
         self.assertEqual([r['verdict'] for r in merged], ['pass', 'fail', 'pass'])
         self.assertEqual(merged[1]['judge'][0]['votes'], {'x': 'fail', 'y': 'pass', 'z': 'fail'})
         rates = {(t['a'], t['b']): (t['agree'], t['n']) for t in table}
         self.assertEqual(rates, {('x', 'y'): (2, 3), ('x', 'z'): (2, 3), ('y', 'z'): (1, 3)})
-        tie, _ = panel({'x': x, 'y': y})
+        tie, _, _ = panel({'x': x, 'y': y})
         self.assertEqual(tie[1]['verdict'], 'split')
         other = self.rows(cells)
         other[0]['answer'] = 'different'
@@ -787,6 +802,99 @@ class PanelJudgeTest(unittest.TestCase):
             self.assertTrue((root / 'pair/pair.md').read_text().startswith('# 同轮配对'))
             with self.assertRaises(SystemExit):  # 评委不同不能直接配对
                 main(['pair', str(root / 'fa'), str(root / 'fb'), '--out', str(root / 'pair2')])
+
+    def test_panel_edge_rows_code_checks_and_short_judges(self):
+        from eval.multiturn.compare import panel
+        cells = {('d1', 't1'): 'pass', ('d1', 't2'): 'pass', ('d2', 't1'): 'fail', ('d3', 't1'): 'pass'}
+        x, y = self.rows(cells), self.rows(cells)
+        for rows in (x, y):
+            rows[1]['code'] = [{'id': 'c', 'passed': False}]  # 代码判据不通过：评委全过也是不通过
+            rows[2]['answer'] = ''  # 没有正文：不计入一致率
+            rows[3].update(verdict='not_applicable', judge=[])  # 不适用：原样带过
+        y = y[:3] + [dict(y[3])] + [{**y[0], 'dialogue': 'd9'}]  # y 多判一轮
+        merged, table, missing = panel({'x': x, 'y': y})
+        self.assertEqual([r['verdict'] for r in merged], ['pass', 'fail', 'fail', 'not_applicable'])
+        self.assertEqual({(t['a'], t['b']): t['n'] for t in table}, {('x', 'y'): 2})
+        self.assertEqual(missing, {'x': 1, 'y': 0})
+
+    def test_pair_interval_resamples_whole_dialogues(self):
+        from eval.multiturn.compare import pair
+        cells = {('d1', f't{i}'): 'pass' if i % 2 else 'fail' for i in range(10)}
+        a, b = self.rows(cells), self.rows({k: 'pass' for k in cells})
+        got = pair(a, b)
+        # 只有一段对话：按对话整段抽，每次抽到的都是它，区间退化成点；逐轮抽就会散开
+        self.assertEqual(got['interval'], [got['diff'], got['diff']])
+        self.assertEqual(pair([], [])['interval'], [None, None])
+
+    def test_panel_command_refuses_same_vendor_models_references_and_other_answers(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in ('a1', 'a2'):
+                main(['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '1',
+                      '--judge', 'none', '--out', str(root / name)])
+            main(['judge', str(root / 'a1'), '--judge', 'fake', '--judge-model', 'x', '--out', str(root / 'j1')])
+            main(['judge', str(root / 'a2'), '--judge', 'fake', '--judge-model', 'y', '--out', str(root / 'j2')])
+            with self.assertRaises(SystemExit):  # 来自不同的作答结果
+                main(['panel', str(root / 'j1'), str(root / 'j2'), '--out', str(root / 'p1')])
+
+            def tweak(directory, **fields):
+                path = root / directory / 'summary.json'
+                data = json.loads(path.read_text())
+                data['meta'].update(fields)
+                path.write_text(json.dumps(data))
+
+            main(['judge', str(root / 'a1'), '--judge', 'fake', '--judge-model', 'z', '--out', str(root / 'j3')])
+            tweak('j1', judge='kimi:kimi-k2.6')
+            tweak('j3', judge='kimi:kimi-k3')
+            with self.assertRaises(SystemExit):  # 同一厂商两个型号
+                main(['panel', str(root / 'j1'), str(root / 'j3'), '--out', str(root / 'p2')])
+            tweak('j3', judge='hunyuan:hy4', same_vendor_reference=True)
+            with self.assertRaises(SystemExit):  # 同厂商对照不进合议
+                main(['panel', str(root / 'j1'), str(root / 'j3'), '--out', str(root / 'p3')])
+            # 豆包实际调用的接入点记进 meta
+            with patch('eval.multiturn.keychain.keychain', lambda name: 'k'), \
+                    patch.dict(os.environ, {'G2C_EVAL_ARK_ENDPOINT': 'ep-123'}), \
+                    patch('eval.multiturn.judge.ChatJudge.judge', lambda self, c, t, a, q: __import__(
+                        'eval.multiturn.judge', fromlist=['Verdicts']).Verdicts(
+                            {x['id']: {'verdict': 'pass', 'reason': ''} for x in q})):
+                main(['judge', str(root / 'a1'), '--judge', 'doubao', '--live-approval', 'test', '--max-cny', '1',
+                      '--out', str(root / 'jd')])
+            self.assertEqual(json.loads((root / 'jd/summary.json').read_text())['meta']['judge_wire_model'], 'ep-123')
+
+    def test_route_and_month_lines_drop_the_empty_lookup_sentence(self):
+        from eval.multiturn.evidence import extract
+        body = {'messages': [{'role': 'system', 'content': 'x\nroute_facts: A to B 40 min The fact lookup returned no '
+                              'verifiable excerpts. Answer the original request.'}]}
+        self.assertEqual(extract([body])['route_facts'], ['route_facts: A to B 40 min'])
+
+    def test_pair_interval_matches_an_independent_percentile_bootstrap(self):
+        import random
+        from eval.multiturn.compare import pair
+        cells_a, cells_b = {}, {}
+        for d in range(8):
+            for t in range(3):
+                cells_a[(f'd{d}', f't{t}')] = 'pass' if (d + t) % 3 else 'fail'
+                cells_b[(f'd{d}', f't{t}')] = 'pass' if (d * t) % 4 != 1 else 'fail'
+        got = pair(self.rows(cells_a), self.rows(cells_b))
+        clusters = []
+        for d in range(8):
+            clusters.append((sum(cells_a[(f'd{d}', f't{t}')] == 'pass' for t in range(3)),
+                             sum(cells_b[(f'd{d}', f't{t}')] == 'pass' for t in range(3)), 3))
+        rng, diffs = random.Random(2648), []
+        for _ in range(2000):
+            picks = [clusters[rng.randrange(8)] for _ in clusters]
+            diffs.append((sum(c[1] for c in picks) - sum(c[0] for c in picks)) / sum(c[2] for c in picks))
+        diffs.sort()
+        self.assertEqual(got['interval'], [round(diffs[50], 4), round(diffs[1949], 4)])  # 2.5% 与 97.5% 分位
+
+    def test_panel_agreement_counts_only_pass_and_fail_votes(self):
+        from eval.multiturn.compare import panel
+        cells = {('d1', 't1'): 'pass', ('d1', 't2'): 'pass'}
+        x = self.rows(cells)
+        y = self.rows(cells, {('d1', 't2'): 'judge_error'})
+        _, table, _ = panel({'x': x, 'y': y})
+        self.assertEqual([(t['agree'], t['n']) for t in table], [(1, 1)])
 
 
 if __name__ == '__main__':

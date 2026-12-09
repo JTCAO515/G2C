@@ -57,14 +57,25 @@ def resolve_judge_model(args):
         args.judge_model = judge_lib.VENDORS[args.judge]['default'] if args.judge in judge_lib.VENDORS else 'qwen-max'
 
 
-def check_vendor(args, profile):
-    """不评同厂商（#2648）：评委厂商和开关组里作答模型的厂商相同，就拒跑，除非明说只作对照。"""
-    if args.judge not in judge_lib.VENDORS or profile is None:
+def check_vendor(args, chain, profile):
+    """不评同厂商（#2648）：评委厂商和开关组里作答模型的厂商相同，就拒跑，除非明说只作对照。
+
+    记下 args.answer_vendor 和 args.same_vendor_reference（只有真同厂商且放行时才为真）。
+    自定义链路（module:factory）判断不了作答厂商，真评委要加 --allow-same-vendor 表示自己核对过。"""
+    args.answer_vendor, args.same_vendor_reference = None, False
+    if args.judge not in judge_lib.VENDORS or chain == 'fake':
+        return
+    if chain != 'local':
+        if not args.allow_same_vendor:
+            raise SystemExit(f'链路 {chain} 判断不了作答厂商；确认评委 {args.judge} 不同厂商（或只作对照）后加 --allow-same-vendor')
+        args.answer_vendor = 'unknown'
         return
     from eval.multiturn.local_chain import load_profile
-    answering = judge_lib.answer_vendor(load_profile(profile)['env'])
-    if args.judge == answering and not args.allow_same_vendor:
-        raise SystemExit(f'评委 {args.judge} 和作答模型同厂商（开关组 {profile}）；只作对照时加 --allow-same-vendor')
+    args.answer_vendor = judge_lib.answer_vendor(load_profile(profile)['env'])
+    if args.judge == args.answer_vendor:
+        if not args.allow_same_vendor:
+            raise SystemExit(f'评委 {args.judge} 和作答模型同厂商（开关组 {profile}）；只作对照时加 --allow-same-vendor')
+        args.same_vendor_reference = True
 
 
 def make_judge(args):
@@ -80,9 +91,11 @@ def make_judge(args):
         raise SystemExit(f"钥匙串里没有评测专用密钥 {spec['keychain']}（不打印）；不用现网密钥评测") from None
     endpoint = os.environ.get(spec['endpoint_env']) if spec.get('endpoint_env') else None
     try:
-        return judge_lib.ChatJudge(args.judge, args.judge_model, key, endpoint=endpoint)
+        judge = judge_lib.ChatJudge(args.judge, args.judge_model, key, endpoint=endpoint)
     except ValueError as error:
         raise SystemExit(str(error)) from None
+    args.judge_wire = judge.wire_model  # 豆包是接入点 id，记进 meta 以便对账
+    return judge
 
 
 def command_run(args):
@@ -97,7 +110,7 @@ def command_run(args):
     if any(d['split'] == 'sealed' for d in dialogues) and not args.release:
         raise SystemExit('封存集只在发版前跑：加 --release 或去掉 sealed')
     resolve_judge_model(args)
-    check_vendor(args, args.profile if args.chain == 'local' else None)
+    check_vendor(args, args.chain, args.profile)
     paid = args.mode == 'live' or args.judge in judge_lib.VENDORS
     if paid and not args.live_approval:
         raise SystemExit('真模型或真评委都要 --live-approval（总控 / JT 的批准记录）')
@@ -230,8 +243,9 @@ def write_outputs(out, rows, args, started):
                 cases_digest=case_lib.digest(), source_commit=commit, live_approval=args.live_approval,
                 shard=getattr(args, 'shard', None), merged_from=getattr(args, 'merged_from', None),
                 rejudged_from=getattr(args, 'rejudged_from', None),
-                same_vendor_reference=getattr(args, 'same_vendor_reference', None) or bool(
-                    getattr(args, 'allow_same_vendor', False)),
+                same_vendor_reference=bool(getattr(args, 'same_vendor_reference', False)),
+                answer_vendor=getattr(args, 'answer_vendor', None), judge_wire_model=getattr(args, 'judge_wire', None),
+                inputs_missing_turns=getattr(args, 'inputs_missing_turns', None),
                 max_cny=getattr(args, 'max_cny', None), cap_cny=getattr(args, 'cap_cny', None),
                 stopped=getattr(args, 'stopped', None),
                 started=started, finished=datetime.now(timezone.utc).isoformat(timespec='seconds'))
@@ -284,6 +298,8 @@ def command_merge(args):
                             live_approval=first['live_approval'], shard=None,
                             merged_from=[str(Path(d).resolve()) for d in args.shards],
                             max_cny=first.get('max_cny'), cap_cny=None, answer_ledger=ledger,
+                            same_vendor_reference=any(m.get('same_vendor_reference') for m in metas),
+                            answer_vendor=first.get('answer_vendor'), judge_wire=first.get('judge_wire_model'),
                             stopped='；'.join(f"{Path(d).name}：{m['stopped']}" for d, m in zip(args.shards, metas)
                                              if m.get('stopped')) or None)
     write_outputs(out, rows, ns, min(m['started'] for m in metas))
@@ -297,7 +313,7 @@ def command_judge(args):
     if meta.get('cases_digest') != case_lib.digest():
         raise SystemExit('作答结果的题集摘要和当前题集不同，不能重判（判据可能已经改了）')
     resolve_judge_model(args)
-    check_vendor(args, meta['profile'] if meta.get('chain') == 'local' else None)
+    check_vendor(args, meta.get('chain'), meta.get('profile'))
     paid = args.judge in judge_lib.VENDORS
     if paid and (not args.live_approval or args.max_cny is None):
         raise SystemExit('真评委要 --live-approval 和 --max-cny')
@@ -320,14 +336,14 @@ def command_judge(args):
     missing = sum(1 for r in rows if (r.get('evidence') or {}).get('inputs_missing'))
     if missing:
         print(f'注意：{missing} 轮找不到模型请求文件，评委没看到这些轮的资料', flush=True)
-    notes = [n for n in (f"作答时：{meta['stopped']}" if meta.get('stopped') else None, stopped,
-                         f'{missing} 轮找不到模型请求文件' if missing else None) if n]
+    notes = [n for n in (f"作答时：{meta['stopped']}" if meta.get('stopped') else None, stopped) if n]
     ns = argparse.Namespace(chain=meta['chain'], profile=meta['profile'], mode=meta['mode'], judge=args.judge,
                             judge_model=args.judge_model, reps=meta['reps'], splits=meta['splits'],
                             sources=meta['sources'], ids=meta['ids'], live_approval=args.live_approval,
                             rejudged_from=dict(path=str(source.resolve()), source_commit=meta.get('source_commit'),
                                                judge=meta.get('judge')),
-                            same_vendor_reference=bool(args.allow_same_vendor),
+                            same_vendor_reference=args.same_vendor_reference, answer_vendor=args.answer_vendor,
+                            judge_wire=getattr(args, 'judge_wire', None), inputs_missing_turns=missing or None,
                             max_cny=args.max_cny, cap_cny=args.max_cny, stopped='；'.join(notes) or None)
     write_outputs(out, rows, ns, started)
     if stopped:
@@ -361,12 +377,18 @@ def command_pair(args):
 def command_panel(args):
     """多评委合议：同一份回答的几份评判逐条取多数，并报两两一致率（不花钱）。"""
     from eval.multiturn.compare import panel, panel_markdown
-    results, sources = {}, set()
+    results, sources, vendors = {}, set(), set()
     for directory in args.judged:
         meta, rows = _judged_dir(directory)
         name = meta.get('judge')
+        vendor = name.split(':')[0]
         if name in results:
             raise SystemExit(f'评委 {name} 传了不止一份')
+        if vendor in judge_lib.VENDORS and vendor in vendors:
+            raise SystemExit(f'同一厂商 {vendor} 的两个型号不能各算一票')
+        if meta.get('same_vendor_reference'):
+            raise SystemExit(f'{directory} 是同厂商对照，不进合议')
+        vendors.add(vendor)
         results[name] = rows
         sources.add((meta.get('rejudged_from') or {}).get('path') or str(Path(directory).resolve()))
     if len(results) < 2:
@@ -374,7 +396,7 @@ def command_panel(args):
     if len(sources) != 1:
         raise SystemExit(f'几份评判不是来自同一份作答结果：{sorted(sources)}')
     try:
-        merged, table = panel(results)
+        merged, table, missing = panel(results)
     except ValueError as error:
         raise SystemExit(str(error)) from None
     out = Path(args.out)
@@ -383,10 +405,12 @@ def command_panel(args):
         stream.writelines(json.dumps(r, ensure_ascii=False) + '\n' for r in merged)
     names = sorted(results)
     (out / 'panel.json').write_text(json.dumps(dict(judges=names, source=next(iter(sources)), agreement=table,
+                                                    missing_turns=missing,
                                                     verdicts=dict(Counter(r.get('verdict') for r in merged))),
                                                ensure_ascii=False, indent=1))
-    (out / 'panel.md').write_text(panel_markdown(table, names))
-    print(json.dumps(dict(judges=names, verdicts=dict(Counter(r.get('verdict') for r in merged))), ensure_ascii=False))
+    (out / 'panel.md').write_text(panel_markdown(table, names, missing))
+    print(json.dumps(dict(judges=names, missing_turns=missing,
+                          verdicts=dict(Counter(r.get('verdict') for r in merged))), ensure_ascii=False))
 
 
 def command_inventory(args):
