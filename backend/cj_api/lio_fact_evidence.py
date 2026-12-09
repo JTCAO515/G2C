@@ -21,8 +21,8 @@ KINDS = ('time', 'money', 'phone', 'days', 'url', 'name')
 # What `unsupported` reports unless asked otherwise. Names are indexed and extracted, but a famous place named without
 # a lookup is common and usually right, so they are only reported when a caller asks for them.
 VOLATILE = ('time', 'money', 'phone', 'days', 'url')
-# Numbers everyone knows: the emergency lines. Saying them needs no lookup.
-COMMON_PHONES = frozenset({'110', '119', '120', '122'})
+# Numbers that do not change: the emergency lines, the immigration hotline, the city service line.
+COMMON_PHONES = frozenset({'110', '119', '120', '122', '12367', '12345'})
 
 _I = re.I
 
@@ -122,6 +122,9 @@ def _times(text):
     for match in _TIME_ZH.finditer(text):
         if any(start <= match.start() < end for start, end in taken):
             continue
+        if not match.group(2)[0].isdigit() and not (match.group(1) or match.group(3) or match.group(4)
+                                                    or match.group(0).endswith('整')):
+            continue
         hour = _number(match.group(2))
         minute = 30 if match.group(3) else (_number(match.group(4)) if match.group(4) else 0)
         if hour is not None and minute is not None and hour == int(hour):
@@ -130,17 +133,30 @@ def _times(text):
 
 
 # A time is a fact only in a clause about when something is open, starts, runs or stops. "建议9点出发" is advice.
-_TIME_CUE = re.compile(r'开放|开门|开馆|营业|关门|闭馆|闭园|关闭|停止|截止|入场|入园|检票|售票|首班|末班|最后一班|发车|运营|'
-                       r'开始|结束|到\s*\d|至\s*\d|[-–—~～]\s*\d|'
-                       r'\b(?:open|opens|opening|close|closes|closing|closed|hours|last (?:entry|admission|train|bus|metro)|'
-                       r'first (?:train|bus|metro)|departs?|departures?|runs?|until|till|from|ticket office)\b', _I)
+# A range on its own ("14:00–15:30 看展") is a plan, not opening hours: the clause must say open, close or last entry.
+_TIME_CUE = re.compile(r'开放|开门|开馆|营业|关门|闭馆|闭园|停止入场|停止售票|停止检票|最晚入场|最后入场|入场时间|截止入场|'
+                       r'首班|末班|最后一班|运营时间|'
+                       r'\b(?:open|opens|opening hours|close(?!\s+to\b)|closes|closing|closed|hours are|last (?:entry|admission|train|bus|'
+                       r'metro|subway)|first (?:train|bus|metro|subway))\b', _I)
+# Advice and estimates are not facts to look up: a budget, cash to carry, "about", "most museums".
+_ESTIMATE = re.compile(r'预算|备用|备着|带上|身上带|带\s*\d|零钱|小钞|现金|能吃好|就够|备好|留出|一天留|每天留|粗算|估计|大约|大概|大致|(?<!预)约|人均|左右|上下|前后|以内|多数|不少|很多|部分|一般|通常|经常|常常|'
+                       r'\b(?:budget|carry|keep|in cash|cash float|about|around|rough(?:ly)?|approximately|typical(?:ly)?|usually|many|most|some|say|'
+                       r'up to you|allow)\b', _I)
+# Telling the traveler to check is not a claim: "看开放时间是否覆盖 14:00–17:00", "ask whether entry is free today".
+_VERIFY = re.compile(r'是否|覆盖|确认|核实|问清|查一下|\b(?:whether|check|confirm)\b', _I)
+# A question to the traveler ("under 1,500 or above 3,000 yuan?") asks, it does not state.
+_ASKS = re.compile(r'[?？]\s*$')
+# What the traveler is told to say or show ("ask: “这笔订单680元可以免费取消吗？”") is not Lio's claim.
+_QUOTED = re.compile(r'“[^”]*(?:”|$)|「[^」]*(?:」|$)|"[^"]*(?:"|$)')
 
 # --- money --------------------------------------------------------------------------------------------------------
 _RANGE = r'(?:\s*(?:[-–—~～至到]|to)\s*' + rf'({_NUM}))?'
-_MONEY_BEFORE = re.compile(r'(?:¥|￥|\bRMB|\bCNY|人民币)\s*' + rf'(\d+(?:,\d{{3}})*(?:\.\d+)?)' + _RANGE, _I)
-_MONEY_AFTER = re.compile(rf'(?<![\d.,])({_NUM})' + _RANGE + r'\s*(?:元|块钱|块(?!儿)|圆|\byuan\b|\bRMB\b|\bCNY\b)', _I)
-_FREE = re.compile(r'免费|不收费|免门票|免票|\bfree (?:admission|entry|of charge)\b|\b(?:admission|entry) is free\b|'
-                   r'\bno (?:admission|entrance) fee\b', _I)
+_MONEY_BEFORE = re.compile(r'(?:¥|￥|\bRMB|\bCNY|人民币)\s*' + rf'(\d+(?:,\d{{3}})*(?:\.\d+)?)' + _RANGE +
+                           r'(?!\s*(?:notes?|bills?|纸币|钞|面额))', _I)
+_MONEY_AFTER = re.compile(rf'(?<![\d.,几数上好多])({_NUM})' + _RANGE + r'\s*(?:元|块钱|块(?!儿)|圆|\byuan\b|\bRMB\b|\bCNY\b)', _I)
+# Free admission only: 免费 Wi-Fi, 免费取消 and a free riverside walk are not a price to look up.
+_FREE = re.compile(r'门票免费|免费(?:参观|入场|入园|进入|开放|游览)|免门票|免票|不收门票|'
+                   r'(?<![-‐])\bfree (?:admission|entry)\b|\b(?:admission|entry) is free\b|\bno (?:admission|entrance) fee\b', _I)
 
 
 def _amounts(text):
@@ -164,7 +180,7 @@ def _amounts(text):
 _PHONE = re.compile(r'(?<![\w.])(?:\+?86[\s-]?)?(?:\(?0\d{2,3}\)?[\s-]?\d{3,4}[\s-]?\d{4}|1[3-9]\d[\s-]?\d{4}[\s-]?\d{4}|'
                     r'[48]00[\s-]?\d{3}[\s-]?\d{4}|\d{3}-\d{3,4}-\d{4})(?!\w|\.\d)')
 # Short hotlines (12367, 12345, 110) only next to a word that makes them a phone number.
-_HOTLINE = re.compile(r'(?:电话|热线|拨打|致电|打|联系|咨询|hotline|call|dial|phone|tel\.?|telephone)[^\d\n]{0,8}?(?<!\d)(1\d{2,4})(?!\d)|'
+_HOTLINE = re.compile(r'(?:电话|热线|拨打|致电|联系电话|咨询电话|hotline|call|dial|phone|tel\.?|telephone)[^\d\n]{0,8}?(?<!\d)(1\d{2,4})(?![\da-zA-Z元年]|[.,]\d)|'
                       r'(?<!\d)(1\d{2,4})(?!\d)\s*(?:热线|服务热线|hotline)', _I)
 
 
@@ -213,7 +229,7 @@ def _phone_known(digits, phones):
 
 
 # --- days of stay, of validity, of booking ahead -----------------------------------------------------------------
-_DAYS = re.compile(rf'(?<![\d.])({_NUM})\s*(?:个)?\s*(天|日|小时|晚)(?!\s*(?:行程|游|之内的行程))|'
+_DAYS = re.compile(rf'(?<![\d.月几数])(?<!前台\s)(?<!前台)(?<!营业)(?<!全天)({_NUM})\s*(?:个)?\s*(天|日(?!\d)|小时|晚)(?!\s*(?:行程|游|之内的行程))|'
                    r'(?<![\d.])(\d+)[\s-]*(days?|hours?|nights?)\b', _I)
 _ORDINAL = re.compile(r'第\s*$|\bday\s*$', _I)
 # Days are a fact only about staying, entering, transit, validity, or booking ahead. "3天行程" is the traveler's plan.
@@ -331,22 +347,32 @@ def index(texts):
                  text=' '.join(flat.lower().split()))
 
 
+_CLAUSE_MARKS = '，,、；;。！？!?\n'
+
+
 def _clause(text, match):
     """The clause around a match: a cue counts only when it is in the same clause as the value."""
-    start = max(text.rfind(mark, 0, match.start()) for mark in '，,；;。！？!?\n')
-    ends = [position for position in (text.find(mark, match.end()) for mark in '，,；;。！？!?\n') if position != -1]
+    start = max(text.rfind(mark, 0, match.start()) for mark in _CLAUSE_MARKS)
+    ends = [position for position in (text.find(mark, match.end()) for mark in _CLAUSE_MARKS) if position != -1]
     return text[start + 1:min(ends) if ends else len(text)]
 
 
 def extract(text):
     """Value for each changeable fact in `text`, in the order found per kind. Times and days are kept only in a clause
     that makes them a fact (opening, closing, last entry; stay, visa, booking ahead), not when they are advice."""
+    text = _QUOTED.sub(lambda match: ' ' * len(match.group(0)), text)
     values = []
+    if _ASKS.search(text) and len(sentences(text)) <= 1:
+        return ()
+    hedged = bool(_ESTIMATE.search(text))  # an estimate anywhere in the sentence: "粗算：住宿300–600元、吃100–200元"
     for match, minutes in _times(text):
-        if _TIME_CUE.search(_clause(text, match)):
+        clause = _clause(text, match)
+        if _TIME_CUE.search(clause) and not _ESTIMATE.search(clause) and not _VERIFY.search(clause):
             values.append(Value('time', minutes, match.group(0).strip().rstrip('.')))
     seen = set()
     for match, amount in _amounts(text):
+        if hedged or _VERIFY.search(_clause(text, match)):
+            continue
         if (match.span(), amount) not in seen:
             seen.add((match.span(), amount))
             values.append(Value('money', amount, match.group(0).strip()))
@@ -357,9 +383,13 @@ def extract(text):
         taken.append(match.span())
         values.append(Value('phone', digits, match.group(0).strip()))
     for match, days in _day_values(text):
-        if _DAYS_CUE.search(_clause(text, match)):
+        clause = _clause(text, match)
+        if _DAYS_CUE.search(clause) and not _VERIFY.search(clause) and not _ESTIMATE.search(clause):
             values.append(Value('days', days, match.group(0).strip()))
     for match in _URL.finditer(text):
+        # A bare brand name (Booking.com, baidu.com) is not a link Lio gives; a scheme, www or a path makes it one.
+        if not re.match(r'(?:https?://|www\.)', match.group(0), _I) and '/' not in match.group(0):
+            continue
         values.append(Value('url', _url(match.group(0)), match.group(0).strip().rstrip('.,;:!?')))
     for match, name in _names(text):
         values.append(Value('name', name.lower(), name))
@@ -406,6 +436,7 @@ def unsupported(answer, evidence, *, kinds=VOLATILE):
     misses = []
     for sentence in sentences(answer):
         for value in extract(sentence):
-            if value.kind in kinds and not known(value, evidence):
-                misses.append(Miss(sentence, value.kind, value.written))
+            miss = Miss(sentence, value.kind, value.written)
+            if value.kind in kinds and not known(value, evidence) and miss not in misses:  # a range is one miss
+                misses.append(miss)
     return tuple(misses)
