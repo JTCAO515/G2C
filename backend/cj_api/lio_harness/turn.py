@@ -105,7 +105,8 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                 return enforced(verify(replace(draft, text=text, finish='stop', sources=tuple(sources)), request, state,
                                        route, cards, disabled=disabled_checks))
 
-            fallback = conservative(request, state, route, replace(draft, sources=tuple(sources)), problems, cards, recheck=recheck)
+            fallback = conservative(request, state, route, replace(draft, sources=tuple(sources)), problems, cards,
+                                    recheck=recheck, shows_cards=ports.shows_cards)
             # A trimmed answer keeps what it is based on (a policy answer cites its rules card); the official tier names
             # the cards' channels. The card and plain tiers state nothing, so they cite nothing.
             cited = cards if fallback.tier in ('trimmed', 'official') else ()
