@@ -83,6 +83,51 @@ final class LioProbeBudget: @unchecked Sendable {
     }
 }
 
+/// #2632: when each active answer last changed (its state, text length or progress), shared by every observation of the
+/// process, so an answer the server never moves is slowed after `stallSlowAfter` and left after `stallStopAfter` however
+/// often the App comes back to the front. A manual refresh (`restart`) starts the count again. In memory only.
+final class LioStallClock: @unchecked Sendable {
+    static let shared = LioStallClock()
+    /// Entries not touched for this long are dropped when a new one is added.
+    static let retention: Duration = .seconds(3600)
+    private struct Entry { var signature: Int; var changed: ContinuousClock.Instant; var seen: ContinuousClock.Instant }
+    private let lock = NSLock()
+    private var entries: [Data: Entry] = [:]
+
+    /// Records what a read showed of `turns` (id and a signature of state, text and progress) and returns how long the
+    /// most recently changed of them has been unchanged. Zero for no turns, and for a turn seen for the first time.
+    func quiet(_ turns: [(id: Data, signature: Int)], at now: ContinuousClock.Instant) -> Duration {
+        guard !turns.isEmpty else { return .zero }
+        return lock.withLock {
+            if turns.contains(where: { entries[$0.id] == nil }) {
+                entries = entries.filter { $0.value.seen.duration(to: now) < Self.retention }
+            }
+            var latest: ContinuousClock.Instant?
+            for turn in turns {
+                var entry = entries[turn.id] ?? Entry(signature: turn.signature, changed: now, seen: now)
+                if entry.signature != turn.signature {
+                    entry.signature = turn.signature
+                    entry.changed = now
+                }
+                entry.seen = now
+                entries[turn.id] = entry
+                latest = max(latest ?? entry.changed, entry.changed)
+            }
+            return (latest ?? now).duration(to: now)
+        }
+    }
+
+    /// A manual refresh: the count for these answers starts again now.
+    func restart(_ ids: Set<Data>, at now: ContinuousClock.Instant = .now) {
+        lock.withLock {
+            for id in ids where entries[id] != nil {
+                entries[id]?.changed = now
+                entries[id]?.seen = now
+            }
+        }
+    }
+}
+
 /// What the observer needs to poll adaptively. The service layer knows nothing of UIKit: the foreground check is a closure.
 struct LioAdaptivePolling: Sendable {
     var tuning: LioPollSchedule.Tuning = .standard
@@ -96,11 +141,14 @@ struct LioAdaptivePolling: Sendable {
     /// #2632: the per-message probe time, shared across observations (the App's is `.shared`, see `standard`; a value
     /// made directly, as in tests, has its own).
     var probeBudget = LioProbeBudget()
+    /// #2632: when each active answer last changed, shared across observations (`.shared` in the App, see `standard`).
+    var stallClock = LioStallClock()
 
     /// `probe` is used only when `LioTimelineProbeFeature` says both switches are on; its interval is 400 ms.
     static func standard(probe: LioStatusProbe? = nil, probeSwitch: Bool = false) -> Self {
         var value = Self(isForeground: { LioForeground.shared.isForeground })
         value.probeBudget = .shared
+        value.stallClock = .shared
         if LioTimelineProbeFeature.applies(adaptive: true, probe: probeSwitch), let probe {
             value.tuning.probeInterval = .milliseconds(400)
             value.probe = probe
