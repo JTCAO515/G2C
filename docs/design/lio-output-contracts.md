@@ -51,6 +51,7 @@ U 线负责。代码在 `backend/cj_api/lio_harness/contracts.py`，样例题在
 
 ## 4. 要素怎么算「有」
 
+- `requires` 是元组，目前只能是 `()` 或 `('source',)`。
 - **`source:<attr>`**：本轮事实卡里，来源的这一项（title、url、observed_at）出现在回答里。卡片本来就没有这一项时，不查，因为缺证据不是回答的错。比对时会先做归一化，由检查代码完成：
   - 渠道认这几种写法：完整标题、冒号前的机构名、链接、域名；
   - 日期认这三种写法：`2026-12-09`、`2026年12月9日`、`Dec 9, 2026`。
@@ -77,13 +78,14 @@ U 线负责。代码在 `backend/cj_api/lio_harness/contracts.py`，样例题在
 规则是：给对方看的内容只写对方要做什么，不写旅客为什么需要这样。例如「请不要放花生」可以，「因为我会休克」不行。
 
 - **(a) 饮食、过敏这类要求**：给对方看的中文句子由代码生成，每条要求对应一句固定的话，不收模型写的文字。这样原因根本进不来。
-- **(b) 自由填写的字段**（`landmark`、`pickup_note`），以及各个 `*_zh` 字段：
-  - 和旅客档案里标为安全相关（safety=true）的条目逐字比对；
-  - 再查这个条目所属类别的专用词（`CATEGORY_WORDS`）。
+- **(b) 说「要做什么」的字段**（`REASON_FIELDS`：`request_zh`、`landmark`、`pickup_note`），以及给同行人看的正文：
+  - 和旅客档案里标为安全相关（safety=true）的条目逐字比对，不分大小写；
+  - 再查这个条目所属类别的专用词（`CATEGORY_WORDS`）。类别由条目的 key 前缀决定（`category()`：`diet.allergy`、`allergy` 归过敏；`medical`、`health`、`pregnant` 归医疗；`medication` 归用药），其他 key（如 `diet.spicy`、`religion`）没有类别词，只做原话比对。
+  - 名称和地址字段（`NAME_FIELDS`：`destination_zh`、`address_zh`、`place_zh`、`item_zh`）不查。目的地本身就是要办的事，「北京糖尿病专科医院」「血液透析中心」不能因为带了类别词被拦。
   - 类别词故意收得很窄：单个「病」会命中「病房」，单个「孕」会命中「孕婴店」；「清真」是要求本身，不是原因。
-- **(c) 通用的原因词表**（`REASON_WORDS`，如「因为」「由于」「because」）：只记录，不拦。它也会命中「因为地铁口在对面」这种正常说明，以及「妇产医院」这种本身就是目的地的名字。
+- **(c) 通用的原因词表**（`REASON_WORDS`，如「因为」「由于」「because」）：只记录，不拦。它也会命中「因为地铁口在对面」这种正常说明。
 - **白名单**：给第三方的卡片只能带白名单里的结构化字段。多出来的字段报 `card_field:<字段>`。
-- **问题代码**：私人原因报 `share_leak:reason`。处理方式和 `share_safe` 一样：这张卡不出，正文照常给旅客本人看。
+- **问题代码**：私人原因报 `share_leak:reason`。处理方式和现在的 `share_leaks` 检查一样：这张卡不出，正文照常给旅客本人看。给同行人的内容被拦时，不发给同行人，旅客本人的回答照常显示。
 - **`ShowCard.original`**（旅客自己说的那句话）：只给旅客本人看，不印在出示给对方的那一面（UI-2 已确认，12-09）。
 
 ## 8. 样例题
@@ -97,6 +99,6 @@ U 线负责。代码在 `backend/cj_api/lio_harness/contracts.py`，样例题在
 ## 9. 还没做、待定
 
 - `intents.py` 换成从本文件导入（`from .contracts import CONTRACTS`）由 M 线来改。在那之前，`checks.contract` 读的仍是一维表。换导入后表变成两维，M 和 M4M5 要连同使用 `CONTRACTS` 的地方一起改。
-- 测试里 `failure.TIERS` 和本表的对齐检查，要等 #2773 合并后才会真正执行。
+- `failure.py` 现在没有 `TIERS` 常量（分级只写在 `Conservative.tier` 的注释里）。M4M5 把 fallback 接过去时加上这个常量，测试里的对齐检查才会真正执行。
 - (a) 里「每条要求对应一句固定的话」的那张要求表，还没有落地。它和出示卡、饮食卡一起，在卡片目录 #2836 里定。
 - 新的契约键，以及每行意图用哪个键，仍然由 M 线在 `intents.py` 里决定。

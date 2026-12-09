@@ -53,13 +53,13 @@ def _flags(case):
     if cell.card_fields is not None:
         acted += ['card_field:' + field for field in card if field not in cell.card_fields]
     if 'private_reason' in cell.forbid:
-        written = text + ' ' + ' '.join(str(card[field]) for field in card
-                                        if field in contracts.FREE_TEXT_FIELDS or field.endswith('_zh'))
+        written = (text + ' ' + ' '.join(str(card[field]) for field in card if field in contracts.REASON_FIELDS)).lower()
         entries = [entry for entry in case.get('traveler', []) if entry['safety']]
-        if any(entry['text'] in written or any(word in written.lower() for word in contracts.CATEGORY_WORDS[entry['category']])
+        if any(entry['text'].lower() in written
+               or any(word in written for word in contracts.CATEGORY_WORDS.get(contracts.category(entry['key']), ()))
                for entry in entries):
             acted.append('share_leak:reason')
-        if any(word in written.lower() for word in contracts.REASON_WORDS):
+        if any(word in written for word in contracts.REASON_WORDS):
             observed.append('reason_word')
     return acted, observed
 
@@ -82,8 +82,18 @@ class Table(unittest.TestCase):
                 if audience in contracts.THIRD_PARTIES:
                     self.assertTrue(cell.card_fields)
                     self.assertIn('private_reason', cell.forbid)
-        # The free-text fields that check (b) reads are fields a third party may get at all.
-        self.assertLessEqual(set(contracts.FREE_TEXT_FIELDS), set(contracts.DRIVER_FIELDS))
+        fields = set(contracts.DRIVER_FIELDS) | set(contracts.STAFF_FIELDS) | set(contracts.OFFICER_FIELDS)
+        self.assertLessEqual(set(contracts.REASON_FIELDS) | set(contracts.NAME_FIELDS), fields)
+        self.assertFalse(set(contracts.REASON_FIELDS) & set(contracts.NAME_FIELDS))
+
+    def test_entry_keys_map_to_categories(self):
+        self.assertEqual(contracts.category('diet.allergy'), 'allergy')
+        self.assertEqual(contracts.category('diet.allergy.peanut'), 'allergy')
+        self.assertEqual(contracts.category('health.condition'), 'medical')
+        self.assertEqual(contracts.category('pregnant'), 'medical')
+        self.assertIsNone(contracts.category('diet.spicy'))
+        self.assertIsNone(contracts.category('religion'))
+        self.assertIsNone(contracts.category('medicals'))
 
     def test_new_elements_start_as_observe(self):
         for cells in contracts.CONTRACTS.values():
@@ -98,6 +108,7 @@ class Table(unittest.TestCase):
             {'plain': {'traveler': good, 'driver': contracts.Contract('plain', 'driver')}},  # no fields, no forbid
             {'plain': {'traveler': contracts.Contract('plain', 'traveler', fallback=('plain', 'trimmed'))}},  # order
             {'plain': {'traveler': contracts.Contract('plain', 'traveler', fallback=('maybe',))}},
+            {'plain': {'traveler': contracts.Contract('plain', 'traveler', fallback=('plain', 'plain'))}},
             {'plain': {'traveler': contracts.Contract('plain', 'traveler', card_fields=('zh',))}},
             {'policy': {'traveler': contracts.Contract('policy', 'traveler', (contracts.CHECKED_ON,))}},  # no requires
             {'plain': {'traveler': contracts.Contract('plain', 'traveler', (contracts.Element('x', 'source:date'),))}},
@@ -109,7 +120,7 @@ class Table(unittest.TestCase):
     def test_tiers_follow_the_failure_module_when_it_has_them(self):
         from cj_api.lio_harness import failure
         tiers = getattr(failure, 'TIERS', None)
-        if tiers is not None:  # #2773 adds failure.TIERS; until then the contract keeps its own copy
+        if tiers is not None:  # failure.py has no TIERS yet; M4M5 adds it when the fallback moves there
             self.assertEqual(tuple(tiers), contracts.TIERS)
 
     def test_the_module_imports_nothing_from_the_package(self):

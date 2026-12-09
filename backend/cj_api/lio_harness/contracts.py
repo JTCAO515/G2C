@@ -33,11 +33,14 @@ Third parties (driver, staff, officer) and the traveler's private reasons:
 - A card for a third party carries only the structured fields in `card_fields`, never free model text. It says what
   to do for the traveler, never why ("no peanuts", not "because I go into shock").
 - (a) Diet and allergy requests: the shown Chinese line is made by code, one fixed sentence per requirement, so no
-  reason can get in. (b) The free-text fields in `FREE_TEXT_FIELDS` (`landmark`, `pickup_note`) are matched against
-  the traveler file's `safety=True` entries word for word, and against the words of that entry's category
-  (`CATEGORY_WORDS`). (c) The general reason words (`REASON_WORDS`) are `observe` only: they also hit "因为地铁口在对面"
-  and "妇产医院", so they are counted, not acted on.
+  reason can get in. (b) The fields in `REASON_FIELDS` (`request_zh`, `landmark`, `pickup_note`: the ones that say
+  what to do) and a companion's text are matched, case ignored, against the traveler file's `safety=True` entries word
+  for word, and against the words of that entry's category (`CATEGORY_WORDS`, the category from the entry key by
+  `category()`). Names and addresses (`NAME_FIELDS`) are not: "北京糖尿病专科医院" is where the traveler is going.
+  (c) The general reason words (`REASON_WORDS`) are `observe` only: they also hit "因为地铁口在对面", so they are
+  counted, not acted on.
 - Problem code `share_leak:reason`; the card is withheld and the reply text, which only the traveler reads, stays.
+  For a companion the shared text is withheld (not sent to the companion); the traveler's own reply stays.
 - `ShowCard.original` (the traveler's own words) is shown to the traveler only, never on the face turned to the
   other person (UI-2, 12-09).
 """
@@ -50,7 +53,8 @@ AUDIENCES = ('traveler', 'driver', 'staff', 'officer', 'companion')
 THIRD_PARTIES = ('driver', 'staff', 'officer')
 MODES = ('observe', 'enforce')
 SOURCE_ATTRS = ('title', 'url', 'observed_at')
-# The conservative tiers of failure.TIERS (#2655), in its order. A test pins the two equal once #2773 lands.
+# The conservative tiers of #2655 (`failure.Conservative.tier`), in their order. failure.py has no TIERS constant yet;
+# when the fallback moves there (M4M5), a test pins the two equal.
 TIERS = ('trimmed', 'ask_card', 'official', 'plain')
 FORBIDS = ('private_reason',)
 
@@ -84,9 +88,9 @@ def _label(key, *labels, mode='observe'):
 CONCLUSION = _label('conclusion', '结论', '简单说', '可以', '不可以', '不能', '需要', '不需要',
                     'in short', 'yes,', 'no,', 'you can', "you can't", 'you cannot', 'you need', "you don't need")
 CONDITIONS = _label('conditions', '条件', '前提', '只要', '如果', '须', 'if ', 'provided', 'as long as', 'only if', 'must')
-STEPS = _label('steps', '第一步', '步骤', '1.', '1、', '先', '然后', 'step', 'first', 'then')
+STEPS = _label('steps', '第一步', '步骤', '1.', '1、', '然后', '再坐', 'step', 'first', 'then')
 PAYMENT = _label('payment', '付款', '支付', '付钱', '微信', '支付宝', '现金', '刷卡',
-                 'pay', 'alipay', 'wechat', 'cash', 'card')
+                 'pay', 'alipay', 'wechat', 'cash', 'credit card', 'bank card')
 FALLBACK = _label('fallback', '如果不行', '实在不行', '备选', '也可以', '否则', '万一',
                   'if that', 'otherwise', 'alternatively', 'backup', 'if not')
 ACTION_FIRST = _label('action_first', '拨打', '打 110', '打 120', '打 119', '110', '120', '119', 'call')
@@ -97,8 +101,11 @@ OFFICIAL_CHANNEL = Element('official_channel', 'source:title')
 DRIVER_FIELDS = ('destination_zh', 'address_zh', 'landmark', 'pickup_note')
 STAFF_FIELDS = ('request_zh', 'item_zh', 'quantity', 'time')
 OFFICER_FIELDS = ('request_zh', 'place_zh', 'time')
-# Of those, the ones that take free text and so get check (b); the rest are made by code or are names and numbers.
-FREE_TEXT_FIELDS = ('landmark', 'pickup_note')
+# Check (b) reads these: the fields that say what to do for the traveler. Diet lines in `request_zh` are made by code
+# (a), so (b) only ever catches a model-written one.
+REASON_FIELDS = ('request_zh', 'landmark', 'pickup_note')
+# Never matched for reasons: a name or address is the job, even "北京糖尿病专科医院" or "血液透析中心".
+NAME_FIELDS = ('destination_zh', 'address_zh', 'place_zh', 'item_zh')
 
 # Check (b): words of a safety entry's category, matched only when the traveler file has an entry of that category.
 # Kept narrow on purpose: '病' alone hits '病房', '孕' alone hits '孕婴店'; '清真' is a request, not a reason.
@@ -108,6 +115,21 @@ CATEGORY_WORDS = {
                 'diabetes', 'heart condition', 'asthma', 'epilep', 'pregnan', 'chemo', 'dialysis'),
     'medication': ('药物', '服药', '胰岛素', 'insulin', 'medication'),
 }
+# A traveler file entry's category, from its key (`FileEntry.key`, e.g. 'diet.allergy'): the longest prefix wins.
+# Keys of no category here ('diet.spicy', 'religion', 'mobility') get no category words; their own text still counts.
+CATEGORY_PREFIXES = {
+    'diet.allergy': 'allergy', 'allergy': 'allergy',
+    'medical': 'medical', 'health': 'medical', 'pregnant': 'medical',
+    'medication': 'medication',
+}
+
+
+def category(entry_key):
+    """'diet.allergy.peanut' -> 'allergy'; None when no prefix matches."""
+    matches = [prefix for prefix in CATEGORY_PREFIXES if entry_key == prefix or entry_key.startswith(prefix + '.')]
+    return CATEGORY_PREFIXES[max(matches, key=len)] if matches else None
+
+
 # Check (c), observe only: words that usually introduce a reason. Counted, never acted on.
 REASON_WORDS = ('因为', '由于', '原因是', '所以', 'because', 'due to', 'since i', 'as i have')
 
@@ -173,11 +195,13 @@ def validate(contracts=CONTRACTS):
             if contract.key != key or contract.audience != audience or audience not in AUDIENCES:
                 raise ValueError('contract cell: ' + name)
             if not contract.fallback or any(tier not in TIERS for tier in contract.fallback) \
+                    or len(set(contract.fallback)) != len(contract.fallback) \
                     or list(contract.fallback) != sorted(contract.fallback, key=TIERS.index):
                 raise ValueError('contract fallback: ' + name)
             if any(item not in FORBIDS for item in contract.forbid) or any(item != 'source' for item in contract.requires):
                 raise ValueError('contract forbid/requires: ' + name)
-            if audience in THIRD_PARTIES and (not contract.card_fields or 'private_reason' not in contract.forbid
+            if audience in THIRD_PARTIES and (not contract.card_fields or not set(contract.card_fields) & set(REASON_FIELDS)
+                                              or 'private_reason' not in contract.forbid
                                               or contract.must or 'ask_card' in contract.fallback):
                 raise ValueError('third-party cell: ' + name)
             if audience not in THIRD_PARTIES and contract.card_fields is not None:
