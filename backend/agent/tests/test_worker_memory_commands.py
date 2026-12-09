@@ -1,0 +1,166 @@
+"""R-0 #2660 (CJ_LIO_MEMORY_COMMANDS, off by default): memory commands are answered by the program from what really
+happened; an ordinary answer gets at most one program line. Off, the worker is exactly as before."""
+import os
+from unittest.mock import patch
+
+import pytest
+
+from cj_agent.worker import RunWorker
+from cj_message.lio_context import LioOriginal
+from cj_message.lio_memory_commands import HINT, NOTE, REPLIES
+from cj_run.core import Binding, Service
+from cj_run.fixture import MemoryRepository
+from test_worker_cancel import Drafts
+from test_worker_memory_guard import Memory, Recording, Run
+from test_worker_safety_lines import Messages, Planning
+
+SWITCHES = ('CJ_LIO_MEMORY_COMMANDS', 'CJ_LIO_MEMORY_GUARD', 'CJ_LIO_MEMORY_CONSENT_REQUIRED', 'CJ_LIO_MEMORY_STATUS',
+            'CJ_LIO_MEMORY_USED', 'CJ_LIO_SAFETY_LINES')
+ON = {'CJ_LIO_MEMORY_COMMANDS': 'on', 'CJ_LIO_MEMORY_GUARD': 'on'}
+
+
+@pytest.fixture(autouse=True)
+def clean_switches():
+    with patch.dict(os.environ):
+        for name in SWITCHES:
+            os.environ.pop(name, None)
+        yield
+
+
+class Extraction:
+    """`LioMemoryExtraction`'s surface: consent, the outcome of this turn's extraction and its publish step."""
+    def __init__(self, granted=True, outcome='candidate'):
+        self.granted, self.outcome = granted, outcome
+        self.calls, self.events, self.paused = [], [], []
+
+    def plan_memory_allowed(self, scope):
+        return self.granted
+
+    def plan_memory_state(self, scope):
+        return self.granted
+
+    def consent_prompt(self, binding, question):
+        return 'lio_memory_consent_prompt:{}'
+
+    def extract(self, worker, binding):
+        return self.extract_outcome(worker, binding)[0]
+
+    def extract_outcome(self, worker, binding):
+        self.calls.append(binding.run_id)
+        # The worker that runs a message is its own per-message copy: what it decided is seen here.
+        self.paused.append(worker.lio_memory_paused == binding.run_id)
+        if self.paused[-1]:
+            return None, 'paused'
+        status = worker.runs.snapshot(binding).status
+        return (lambda: self.events.append(('published', status, worker.runs.snapshot(binding).status))), self.outcome
+
+
+def run(question, env, *, extraction=None, earlier=(), answer='好的。\n\n推荐这几家。', locale='zh', history_fails=False, run=None):
+    runs = Service(MemoryRepository(), lambda _: True)
+    tools = Recording()
+    tools.text = answer
+    extraction = extraction if extraction is not None else Extraction()
+    worker = RunWorker(scope='scope', messages=Messages(question), runs=runs, provider=None, tools=tools,
+                       drafts=Drafts(), memory=Memory(run or Run()), lio_memory=extraction,
+                       lio_original=lambda binding: LioOriginal(locale, None),
+                       lio_planning=Planning(earlier, fails=history_fails))
+    with patch.dict(os.environ, env):
+        outcome, = worker.process()
+    state = runs.snapshot(Binding('scope', 'chat', 'g', 'm', 'r', 1))
+    return outcome.status, state, tools, extraction, worker
+
+
+def test_off_a_command_goes_the_ordinary_way_and_nothing_is_added():
+    for question in ('你记得我什么', '记住我喜欢慢节奏', '先别记', '我对花生过敏，晚饭吃什么'):
+        status, state, tools, extraction, worker = run(question, {})
+        assert status == 'completed' and tools.inputs is not None
+        assert state.text == '好的。\n\n推荐这几家。'
+        assert extraction.paused == [False]
+
+
+def test_without_the_guard_nothing_is_taken():
+    status, state, tools, _, _ = run('你记得我什么', {'CJ_LIO_MEMORY_COMMANDS': 'on'})
+    assert tools.inputs is not None and state.text == '好的。\n\n推荐这几家。'
+
+
+def test_list_is_answered_from_the_guarded_items_without_the_model():
+    status, state, tools, extraction, _ = run('你记得我什么', ON)
+    assert status == 'completed' and tools.inputs is None and extraction.calls == []
+    # The health item of the run is not listed (#2626 C3); titles come from derive_title.
+    assert state.text == '我目前保存了这些偏好：\n- 慢节奏的旅行\n- Museums\n可以在「记忆」页查看和修改。'
+    assert '花生' not in state.text
+
+
+def test_list_says_nothing_saved_memory_off_or_unreadable():
+    _, state, _, _, _ = run('What do you remember about me?', ON, run=Run(('我对花生过敏',)), locale='en')
+    assert state.text == REPLIES[('list', 'empty')]['en']
+    consent = dict(ON, CJ_LIO_MEMORY_CONSENT_REQUIRED='1')
+    _, state, _, _, _ = run('你记得我什么', consent, extraction=Extraction(granted=False))
+    assert state.text == REPLIES[('list', 'not_granted')]['zh']
+    _, state, _, _, _ = run('你记得我什么', consent, extraction=Extraction(granted=None))
+    assert state.text == REPLIES[('list', 'unreadable')]['zh']
+
+
+def test_remember_says_what_the_extraction_really_came_to_and_publishes_after_completion():
+    status, state, tools, extraction, _ = run('记住我喜欢慢节奏', ON)
+    assert status == 'completed' and tools.inputs is None
+    assert state.text == REPLIES[('remember', 'candidate')]['zh']
+    assert extraction.events == [('published', 'running', 'completed')]
+    for outcome in ('none', 'rejected', 'held', 'gated'):
+        _, state, _, extraction, _ = run('Please remember: I prefer slow-paced trips.', ON, extraction=Extraction(outcome=outcome),
+                                         locale='en')
+        assert state.text == REPLIES[('remember', 'not_saved')]['en'], outcome
+        assert '已保存' not in state.text and 'saved.' not in state.text
+
+
+def test_remember_without_consent_or_with_a_health_word_prepares_nothing():
+    consent = dict(ON, CJ_LIO_MEMORY_CONSENT_REQUIRED='1')
+    _, state, _, extraction, _ = run('记住我喜欢慢节奏', consent, extraction=Extraction(granted=False))
+    assert state.text == REPLIES[('remember', 'not_granted')]['zh'] and extraction.calls == []
+    assert state.effects == ('lio_memory_consent_prompt:{}',)
+    _, state, _, extraction, _ = run('记住我对花生过敏', ON)
+    assert state.text == REPLIES[('remember', 'sensitive')]['zh'] and extraction.calls == [] and state.effects == ()
+
+
+def test_change_forget_pause_and_resume_get_their_fixed_sentence():
+    for question, kind, locale in (('把我记忆里的预算改成500', 'change', 'zh'), ('forget my pace', 'forget', 'en'),
+                                   ('先别记', 'pause', 'zh'), ('resume memory', 'resume', 'en')):
+        status, state, tools, extraction, _ = run(question, ON, locale=locale)
+        assert status == 'completed' and tools.inputs is None and extraction.calls == []
+        assert state.text == REPLIES[(kind, None)][locale]
+
+
+def test_a_pause_earlier_in_the_conversation_stops_extraction_until_resumed():
+    _, state, tools, extraction, _ = run('推荐酒店', ON, earlier=('先别记', '北京有什么好玩的'))
+    assert tools.inputs is not None and extraction.paused == [True]
+    _, _, _, extraction, _ = run('推荐酒店', ON, earlier=('先别记', '恢复记忆'))
+    assert extraction.paused == [False]
+    # History that cannot be read may hide a pause: nothing is extracted.
+    _, _, _, extraction, _ = run('推荐酒店', ON, history_fails=True)
+    assert extraction.paused == [True]
+    # An explicit "remember" in a paused conversation is the traveler's latest wish: it is extracted.
+    _, state, _, extraction, _ = run('记住我喜欢慢节奏', ON, earlier=('先别记',))
+    assert extraction.paused == [False] and state.text == REPLIES[('remember', 'candidate')]['zh']
+
+
+def test_an_ordinary_answer_says_once_that_a_stated_constraint_was_not_saved():
+    _, state, _, _, _ = run('我对花生过敏，晚饭吃什么', ON, extraction=Extraction(outcome='none'))
+    assert state.text == '好的。\n\n推荐这几家。\n\n' + NOTE['zh']
+    _, state, _, _, _ = run('I prefer slow trips, what should I see?', ON, extraction=Extraction(outcome='rejected'), locale='en')
+    assert state.text.endswith('\n\n' + NOTE['en'])
+    # A candidate is offered by the button; nothing is added. Not first person: nothing either.
+    _, state, _, _, _ = run('推荐酒店', ON, extraction=Extraction(outcome='candidate'))
+    assert state.text == '好的。\n\n推荐这几家。'
+    _, state, _, _, _ = run('我想看清真寺建筑，推荐酒店', ON, extraction=Extraction(outcome='none'))
+    assert state.text == '好的。\n\n推荐这几家。'
+
+
+def test_the_first_food_question_without_any_constraint_gets_the_hint_once():
+    _, state, _, _, _ = run('成都有什么好吃的', ON, extraction=Extraction(outcome='none'))
+    assert state.text == '好的。\n\n推荐这几家。\n\n' + HINT['zh']
+    for earlier in (('成都有什么好吃的',), ('我们不吃辣',)):
+        _, state, _, _, _ = run('晚饭吃什么', ON, extraction=Extraction(outcome='none'), earlier=earlier)
+        assert state.text == '好的。\n\n推荐这几家。', earlier
+    # Earlier words that cannot be read: no hint (it could repeat).
+    _, state, _, _, _ = run('成都有什么好吃的', ON, extraction=Extraction(outcome='none'), history_fails=True)
+    assert state.text == '好的。\n\n推荐这几家。'

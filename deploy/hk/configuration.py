@@ -104,7 +104,11 @@ LIO_SWITCHES=frozenset({
     # #2626: one way of saying what is saved (lio_plan_memory; only 'off' or 'on', anything else fails). The worker
     # adds the memory status to the answer prompt; the API, which shows answers, replaces "just saved" sentences, so
     # write it to both. Registered only: absent stays off.
-    'CJ_LIO_MEMORY_STATUS'})
+    'CJ_LIO_MEMORY_STATUS',
+    # R-0 #2660: memory commands answered by the program, "not saved" line and the one-time diet/mobility hint
+    # (lio_memory_commands; worker only; only 'off' or 'on', anything else fails the answer; needs CJ_LIO_MEMORY_GUARD=on,
+    # without it nothing is taken). Registered only: absent stays off.
+    'CJ_LIO_MEMORY_COMMANDS'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.
