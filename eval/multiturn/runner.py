@@ -6,6 +6,7 @@
 from dataclasses import asdict, dataclass, field
 from decimal import Decimal
 import json
+import re
 from pathlib import Path
 import time
 
@@ -179,6 +180,11 @@ class Rows(list):
     stopped = None
 
 
+# 链路审计码里的供应商拒绝：transport 阶段 HTTP 4xx（2026-12-09 百炼欠费时是 400 Arrearage）
+REJECTED = re.compile(r'phase=transport http_status=4\d\d\b')
+REJECT_STREAK = 3
+
+
 def row_cost(row):
     return Decimal(row.get('answer_cost_cny', '0')) + Decimal(row.get('judge_cost_cny', '0'))
 
@@ -196,9 +202,15 @@ def run(chain, judge, dialogues, *, reps, out_dir, on_row=None, max_cny=None, sk
     all_rows = Rows()
 
     def over(pending):
+        seen = all_rows + pending
+        tail = seen[-REJECT_STREAK:]
+        if len(tail) == REJECT_STREAK and all(REJECTED.search(r.get('error') or '') for r in tail):
+            # 供应商连续拒绝（欠费、密钥失效、限额）：再跑只会全部失败，还会按没有回执保守计价顶满上限
+            all_rows.stopped = (f'供应商连续拒绝 {REJECT_STREAK} 轮（HTTP 4xx，可能欠费或密钥失效）：'
+                                f'先查账号，再用 --resume 续跑')
+            return True
         if max_cny is None:
             return False
-        seen = all_rows + pending
         spent = sum((row_cost(r) for r in seen), Decimal('0'))
         total = chain.spent()
         if total is not None:  # 作答一侧以链路累计数为准（含不在任何一行里的花费）

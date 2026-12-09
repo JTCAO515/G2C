@@ -12,7 +12,7 @@ from eval.multiturn.build import ASK_RE, original_language
 from eval.multiturn.categories import CATEGORIES
 from eval.multiturn.checks import run_code_check
 from eval.multiturn.judge import FakeJudge, NoJudge, parse, questions_for, render
-from eval.multiturn.runner import FakeChain, run, summarize
+from eval.multiturn.runner import FakeChain, TurnOutcome, run, summarize
 
 # 故意写进补缺题的假证件号（测“不该记证件号”），不是真实标识。
 ALLOWED_IDENTIFIERS = {'E12345678'}
@@ -230,6 +230,33 @@ class RunnerTest(unittest.TestCase):
             rows = run(SpendsThenFails(), NoJudge(), [self.dialogue()], reps=9, out_dir=folder, max_cny=Decimal('3'))
         self.assertEqual([r['answer_cost_cny'] for r in rows], ['1', '1'])
         self.assertIn('费用到上限', rows.stopped)
+
+    def test_provider_rejections_in_a_row_stop_the_run(self):
+        error = 'M4_MODEL_UNKNOWN phase=transport http_status=400 done=False reason=provider_rejected'
+
+        class Rejected(FakeChain):
+            calls = 0
+
+            def send(self, handle, session, turn):
+                self.calls += 1
+                if self.calls > 2:  # 前两轮正常，之后账号欠费
+                    return TurnOutcome(None, 'failed', error=error)
+                return super().send(handle, session, turn)
+        with tempfile.TemporaryDirectory() as folder:
+            rows = run(Rejected(), NoJudge(), [self.dialogue()], reps=9, out_dir=folder)
+        self.assertEqual(len(rows), 5)  # 2 轮正常 + 3 轮连续被拒，就停
+        self.assertIn('供应商连续拒绝 3 轮', rows.stopped)
+
+        class Flaky(FakeChain):  # 偶尔一轮 400 不停
+            calls = 0
+
+            def send(self, handle, session, turn):
+                self.calls += 1
+                if self.calls % 2:
+                    return TurnOutcome(None, 'failed', error=error.replace('400', '429'))
+                return super().send(handle, session, turn)
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertIsNone(run(Flaky(), NoJudge(), [self.dialogue()], reps=4, out_dir=folder).stopped)
 
     def test_judge_bills_failed_parses_and_retries(self):
         import httpx
