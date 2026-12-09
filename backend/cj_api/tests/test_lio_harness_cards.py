@@ -100,6 +100,24 @@ class CatalogueTest(unittest.TestCase):
                 self.assertEqual(cards.check('ask', dict(zh=zh, gloss=gloss)), (), key)
 
 
+class AskCardLineTest(unittest.TestCase):
+    def test_the_line_points_at_nothing_the_other_person_cannot_see(self):
+        """#2934: the other person sees `zh` only; `original` (the traveler's own words) is the traveler's side (UI-2,
+        12-09). So no fixed line says the question is below or on the phone, and each fits the catalogue."""
+        from cj_api.lio_harness.contracts import CATEGORY_WORDS
+        limit = next(field for field in cards.KINDS['ask'].fields if field.name == 'zh').max_chars
+        words = {word for group in CATEGORY_WORDS.values() for word in group}
+        for key, zh in failure.CARD_ZH.items():
+            with self.subTest(key):
+                self.assertFalse([word for word in ('下面', '下方', '以下', '写在', '手机上', '屏幕') if word in zh])
+                self.assertLessEqual(len(zh), limit)
+                self.assertFalse([word for word in words if word.lower() in zh.lower()])
+                self.assertEqual(cards.check('ask', dict(zh=zh, gloss=failure.CARD_GLOSS['en'])), ())
+        for example in EXAMPLES['valid']:
+            if example['card']['kind'] == 'ask':
+                self.assertNotIn('下面', example['card']['zh'], example['id'])
+
+
 class SchemaFollowsCodeTest(unittest.TestCase):
     def test_every_card_the_code_lets_through_passes_the_schema(self):
         # The App will read with this schema: a card the server sends must never fail it.
