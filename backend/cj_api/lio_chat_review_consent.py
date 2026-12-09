@@ -6,7 +6,7 @@ be changed at any time under Me -> Privacy. Saying no changes nothing else: no r
 anything. Its only reader besides the account itself is the sample export, which takes an account only while its
 last record is `granted` for the current consent text version (`consented_scopes`).
 
-The record is the server's own, append-only (migration 0068, same rules as 0060 memory consent) and written by the
+The record is the server's own, append-only (migration 0070, same rules as 0060 memory consent) and written by the
 account itself through `PUT /v1/lio/chat-review/consent`. Every read fails closed: a read that cannot be completed
 counts as not consented.
 """
@@ -157,18 +157,19 @@ def register_lio_chat_review_consent_routes(app, boundary, store):
 
 
 # The export's read (#2790 with E1): every account whose last record is `granted` for exactly this consent text
-# version. Runs as a role that sees every scope (the HK operator role), in the caller's READ ONLY transaction.
-CONSENTED = ('SELECT scope FROM (SELECT DISTINCT ON (scope) scope,state,consent_text_version '
+# version, with that record's database time (only chats after it are read). Runs as a role that sees every scope (the
+# HK operator role), in the caller's REPEATABLE READ READ ONLY transaction, the same snapshot as the chats it reads.
+CONSENTED = ('SELECT scope,changed_at FROM (SELECT DISTINCT ON (scope) scope,state,consent_text_version,changed_at '
              'FROM cj_lio_chat_review_consent ORDER BY scope,seq DESC) last '
              "WHERE state='granted' AND consent_text_version=%s")
 SEES_EVERY_SCOPE = 'SELECT rolsuper OR rolbypassrls FROM pg_roles WHERE rolname = current_user'
 
 
 def consented_scopes(cur, consent_text_version):
-    """frozenset of scopes consenting to this text version. `cur` must see every scope: the table has FORCE ROW LEVEL
+    """{scope: changed_at of its last record} for the scopes consenting to this text version. `cur` must see every scope: the table has FORCE ROW LEVEL
     SECURITY, so any other role reads zero rows, which would look like "nobody consented"; refuse instead."""
     if type(consent_text_version) is not str or _TEXT_VERSION.fullmatch(consent_text_version) is None:
         raise ValueError('invalid consent text version')
     if cur.execute(SEES_EVERY_SCOPE).fetchone() != (True,):
         raise RuntimeError('chat_review_consent_role_does_not_see_every_scope')
-    return frozenset(row[0] for row in cur.execute(CONSENTED, (consent_text_version,)).fetchall())
+    return {row[0]: row[1] for row in cur.execute(CONSENTED, (consent_text_version,)).fetchall()}

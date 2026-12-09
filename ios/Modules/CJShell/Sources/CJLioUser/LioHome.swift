@@ -39,6 +39,9 @@ public struct LioHome<MenuContent: View>: View {
     private let memoryActions: LioMemoryActionsClient?
     /// #1999: carries the traveller's memory choice to the server. Nil where the host has no signed Lio client.
     private let memoryConsent: LioMemoryConsentClient?
+    /// #2790: the account's separate consent to having its chats read to improve Lio (`G2CChatReviewConsentEnabled`).
+    private let chatReviewClient: LioChatReviewConsentClient?
+    @State private var chatReview: LioChatReviewConsent?
     /// #1994: the Undo of an automatic save; nil where the host has no signed Lio client or the build has it off.
     @State private var autosaveUndo: LioAutosaveUndo?
     /// #1994: bumped after an undo so the trip list is read again (a withdrawn first save no longer appears in it).
@@ -148,6 +151,13 @@ public struct LioHome<MenuContent: View>: View {
         let session: UUID?
         let ready: Bool
     }
+    /// What starts (or restarts) the server check and the write of the chat review choice (#2790).
+    private struct ChatReviewWork: Equatable {
+        let active: Bool
+        let session: UUID?
+        let ready: Bool
+        let request: String?
+    }
     /// What starts (or restarts) the write of the memory choice to the server (#1999).
     private struct MemoryConsentWrite: Equatable {
         let active: Bool
@@ -182,6 +192,7 @@ public struct LioHome<MenuContent: View>: View {
                 tripHistory: LioTripHistoryClient? = nil,
                 memoryActions: LioMemoryActionsClient? = nil,
                 memoryConsent: LioMemoryConsentClient? = nil,
+                chatReviewConsent: LioChatReviewConsentClient? = nil,
                 tripUndo: LioTripUndoClient? = nil,
                 savedMemory: AnyView? = nil,
                 recordedMap: (@MainActor (StructuredTripDocument) -> AnyView)? = nil,
@@ -239,6 +250,11 @@ public struct LioHome<MenuContent: View>: View {
                 LioLocationConsentStore(directory: LioLocationConsentStore.storageDirectory(inMessageDirectory: $0),
                                         isCurrent: toolsSessionIsCurrent)
             }, isCurrent: toolsSessionIsCurrent) : nil)
+        chatReviewClient = chatReviewConsent
+        _chatReview = State(initialValue: LioChatReviewConsentFeature.enabledInBuild ? LioChatReviewConsent(
+            store: messageDirectory.map {
+                LioChatReviewConsentStore(directory: LioChatReviewConsentStore.storageDirectory(inMessageDirectory: $0))
+            }, hasServer: chatReviewConsent != nil) : nil)
         _consent = State(initialValue: LioConsentFeature.enabledInBuild ? LioConsent(
             store: messageDirectory.map { LioConsentStore(directory: LioConsentStore.storageDirectory(inMessageDirectory: $0)) }) : nil)
         _autosaveNotice = State(initialValue: LioAutosaveNoticeFeature.activeInBuild
@@ -303,6 +319,13 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     /// #1999: shown as buttons, asked about first, or not shown (withdrawn). Always `.show` with the flag off.
+    /// #2790: the question is up while the account still has to answer it, after the first-launch page.
+    private var chatReviewAsking: Bool {
+        guard let chatReview, chatReview.needsAsking, scenePhase == .active, !chatReviewFailed else { return false }
+        return consent.map(\.storageAgreed) ?? true
+    }
+    @State private var chatReviewFailed = false
+
     private var memoryGate: LioMemoryCandidateGate { consent.memoryCandidateGate(featureOn: memoryConsentOn) }
 
     /// The turn that gets the one-time question: the newest answer that has a suggestion waiting, or that the server
@@ -398,6 +421,7 @@ public struct LioHome<MenuContent: View>: View {
         .environment(\.lioTaxiEntry, taxiEntry)
         .environment(\.lioLocationConsent, locationConsent)
         .environment(\.lioConsent, consent)
+        .environment(\.lioChatReviewConsent, chatReview)
         // The latest check, not the one from when this screen was first made: the app going to the background and
         // coming back builds a new session for the same account without rebuilding this screen.
         .environment(\.lioConsentSessionIsCurrent, toolsSessionIsCurrent)
@@ -553,6 +577,13 @@ public struct LioHome<MenuContent: View>: View {
                 LioDiagnosticLog.shared.record(error: error, stage: .localRecord)
             }
             if let pending { memoryPending = pending }
+        }
+        .task(id: ChatReviewWork(active: scenePhase == .active, session: session?.revision,
+                                 ready: session?.available != false, request: chatReview?.unsynced?.requestID)) {
+            guard scenePhase == .active, session?.available != false, let chatReview else { return }
+            await LioChatReviewConsentSync.check(consent: chatReview, client: chatReviewClient, isCurrent: toolsSessionIsCurrent)
+            guard chatReview.unsynced != nil else { return }
+            _ = await LioChatReviewConsentSync.run(consent: chatReview, client: chatReviewClient, isCurrent: toolsSessionIsCurrent)
         }
         .task(id: MemoryConsentWrite(active: scenePhase == .active, session: session?.revision,
                                      ready: session?.available != false, request: consent?.memoryUnsynced?.requestID)) {
@@ -885,6 +916,16 @@ public struct LioHome<MenuContent: View>: View {
             if let consent {
                 LioConsentView(language: language, consent: consent) { leaveToSignIn?() }
             }
+        }
+        // #2790: asked once, after the first-launch page (when the build has one) and only once the server has said
+        // whether this account already chose.
+        .sheet(isPresented: Binding(get: { chatReviewAsking }, set: { _ in })) {
+            LioChatReviewConsentSheet(language: language) { granted in
+                if chatReview?.set(granted, isCurrent: toolsSessionIsCurrent) != true { chatReviewFailed = true }
+            }
+        }
+        .alert(LioChatReviewConsentCopy.failed(language), isPresented: $chatReviewFailed) {
+            Button(language.text("OK", "好")) {}
         }
         .sheet(isPresented: $menuOpen) {
             NavigationStack {

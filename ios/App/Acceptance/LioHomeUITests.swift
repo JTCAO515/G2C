@@ -2838,6 +2838,67 @@ import CryptoKit
         }
     }
 
+    /// #2790: with `G2CChatReviewConsentEnabled` (Debug: `--lio-chat-review-consent-preview`) the separate consent to
+    /// having chats read is asked once, two equal answers; "Don't agree" closes it and leaves the chat as it was; Me →
+    /// Privacy (here without the first-launch page) reads the choice back and changes it both ways. Without the flag
+    /// nothing is asked and Me has no Privacy row.
+    func testChatReviewConsentIsAskedOnceAndChangedUnderPrivacy() throws {
+        continueAfterFailure = false
+        for language in ["en", "zh-Hans"] {
+            let en = language == "en"
+            let launch = { (flag: Bool) -> XCUIApplication in
+                let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+                app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", language]
+                    + (flag ? ["--lio-chat-review-consent-preview"] : [])
+                app.launch()
+                return app
+            }
+            let plain = launch(false)
+            XCTAssertTrue(plain.buttons["lio.menu"].waitForExistence(timeout: 12))
+            XCTAssertFalse(plain.staticTexts["lio.chat-review.consent.title"].waitForExistence(timeout: 2))
+            plain.tabBars.buttons[en ? "Me" : "我的"].tap()
+            XCTAssertFalse(plain.buttons["lio.me.privacy"].waitForExistence(timeout: 2), "no Privacy row without a flag")
+            plain.terminate()
+
+            let app = launch(true)
+            defer { app.terminate() }
+            let title = app.staticTexts["lio.chat-review.consent.title"]
+            XCTAssertTrue(title.waitForExistence(timeout: 12), app.debugDescription)
+            XCTAssertEqual(title.label, en ? "May we read your chats to improve Lio?" : "可以阅读你的对话来改进 Lio 吗？")
+            let agree = app.buttons["lio.chat-review.consent.agree"], decline = app.buttons["lio.chat-review.consent.decline"]
+            for _ in 0..<6 where !decline.isHittable { app.swipeUp() }
+            XCTAssertTrue(agree.exists && decline.exists)
+            XCTAssertEqual(decline.label, en ? "Don’t agree" : "不同意")
+            let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "chat-review-consent-\(language)"
+            shot.lifetime = .keepAlways; add(shot)
+            app.swipeDown(velocity: .fast)
+            XCTAssertTrue(title.exists, "it is answered, not swiped away")
+
+            decline.tap()
+            XCTAssertFalse(title.waitForExistence(timeout: 3))
+            XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 6))
+            XCTAssertTrue(app.buttons["lio.voice"].isEnabled, "saying no stops nothing")
+            XCTAssertFalse(title.waitForExistence(timeout: 2), "asked once")
+
+            app.tabBars.buttons[en ? "Me" : "我的"].tap()
+            let privacy = app.buttons["lio.me.privacy"]
+            XCTAssertTrue(privacy.waitForExistence(timeout: 6))
+            privacy.tap()
+            let toggle = app.buttons["lio.privacy.chat-review-toggle"]
+            XCTAssertTrue(toggle.waitForExistence(timeout: 6))
+            XCTAssertEqual(toggle.label, en ? "Agree" : "同意")
+            XCTAssertTrue(app.staticTexts["lio.privacy.chat-review-detail"].label.hasPrefix(en ? "Off:" : "未同意"))
+            toggle.tap()
+            expectation(for: NSPredicate(format: "label == %@", en ? "Withdraw consent" : "撤回同意"), evaluatedWith: toggle)
+            waitForExpectations(timeout: 6)
+            XCTAssertTrue(app.staticTexts["lio.privacy.chat-review-detail"].label.hasPrefix(en ? "On:" : "已同意"))
+            toggle.tap()
+            expectation(for: NSPredicate(format: "label == %@", en ? "Agree" : "同意"), evaluatedWith: toggle)
+            waitForExpectations(timeout: 6)
+            XCTAssertFalse(title.exists, "withdrawing under Privacy does not ask again")
+        }
+    }
+
     /// #1747: with `G2CConsentEnabled` (Debug: `--lio-consent-preview`) the first page comes before anything else: three
     /// answers, none preselected; declining stays on the page and offers the policy and Leave; "keep AI processing off"
     /// goes in with the AI features stopped (the notice shows, Send is disabled); Me → Privacy turns it back on; turning

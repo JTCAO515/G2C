@@ -22,6 +22,7 @@ struct DemoBetaRootView: View {
                         tripHistory: trip.messages.lioTripHistory,
                         memoryActions: trip.messages.lioMemoryActions,
                         memoryConsent: trip.messages.lioMemoryConsent,
+                        chatReviewConsent: trip.messages.lioChatReviewConsent,
                         tripUndo: trip.messages.lioTripUndo,
                         savedMemory: trip.typedMemory.map { AnyView(LioSavedMemoryView(host: $0.host, language: shell.language).id(trip.id)) },
                         recordedMap: { document in

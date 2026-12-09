@@ -34,7 +34,7 @@ def expect(sqlstate, fn):
 
 def main(config, conninfo):
     with psycopg.connect(**config, autocommit=True) as conn:
-        assert conn.execute('SELECT max(version) FROM cj.schema_migrations').fetchone()[0] >= 68
+        assert conn.execute('SELECT max(version) FROM cj.schema_migrations').fetchone()[0] >= 70
     owner = lambda: psycopg.connect(**config)
     runtime = lambda: psycopg.connect(**dict(config, user='cj_m1_runtime'))
     alice, bob = scope_for(ISSUER, 'm4-synthetic-demo-aaaaaaaaaaaa'), scope_for(ISSUER, 'm4-synthetic-demo-bbbbbbbbbbbb')
@@ -125,9 +125,12 @@ def main(config, conninfo):
 
     # --- #2790: the export's read -------------------------------------------------------------------------------------
     with owner() as conn:
-        assert consented_scopes(conn, 'chat-review-2027-01') == {alice}          # last record granted for this version
-        assert consented_scopes(conn, TEXT) == frozenset()                       # an older version is not consent now
-        assert consented_scopes(conn, 'chat-review-2027-02') == frozenset()      # granted then withdrawn: not consent
+        got = consented_scopes(conn, 'chat-review-2027-01')                      # last record granted for this version
+        last = conn.execute('SELECT changed_at FROM cj_lio_chat_review_consent WHERE scope=%s ORDER BY seq DESC LIMIT 1',
+                            (alice,)).fetchone()[0]
+        assert got == {alice: last}, got                                         # with the database time of that grant
+        assert consented_scopes(conn, TEXT) == {}                                # an older version is not consent now
+        assert consented_scopes(conn, 'chat-review-2027-02') == {}               # granted then withdrawn: not consent
     with runtime() as conn:
         conn.execute("SELECT set_config('cj.message_scope',%s,false)", (alice,))
         try:
@@ -260,16 +263,16 @@ def main(config, conninfo):
         conn.autocommit = True
         migrations = migrate.load()
         try:
-            migrate.down(conn, migrations, 67)
+            migrate.down(conn, migrations, 69)
         except psycopg.Error as error:
             assert 'retained private data' in str(error)
         else:
             raise AssertionError('down ran with consent records present')
         for scope in (bob, scope_for(ISSUER, 'm4-synthetic-demo-cccccccccccc'), scope_for(ISSUER, 'm4-synthetic-demo-dddddddddddd')):
             conn.execute('DELETE FROM cj_message_scope WHERE scope=%s', (scope,))
-        migrate.down(conn, migrations, 67)
+        migrate.down(conn, migrations, 69)
         assert conn.execute("SELECT to_regclass('public.cj_lio_chat_review_consent')").fetchone()[0] is None
-        migrate.up(conn, migrations, 68)
+        migrate.up(conn, migrations, 70)
         assert conn.execute("SELECT to_regclass('public.cj_lio_chat_review_consent')").fetchone()[0] is not None
     print('PASS down refused while records exist; after they are gone it drops the table and up re-applies')
 

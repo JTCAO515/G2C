@@ -58,8 +58,9 @@ class Cursor:
 
 class Export(unittest.TestCase):
     def test_returns_the_scopes_for_exactly_the_given_text_version(self):
-        cur = Cursor(True, [('local:a',), ('local:b',)])
-        self.assertEqual(consent.consented_scopes(cur, TEXT), frozenset({'local:a', 'local:b'}))
+        at = datetime(2026, 12, 9, tzinfo=timezone.utc)
+        cur = Cursor(True, [('local:a', at), ('local:b', at)])
+        self.assertEqual(consent.consented_scopes(cur, TEXT), {'local:a': at, 'local:b': at})
         self.assertEqual(cur.asked[-1], (consent.CONSENTED, (TEXT,)))
         self.assertIn("state='granted' AND consent_text_version=%s", consent.CONSENTED)
         self.assertIn('DISTINCT ON (scope)', consent.CONSENTED)          # only each account's last record counts

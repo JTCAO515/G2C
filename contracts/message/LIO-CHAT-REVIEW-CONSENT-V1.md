@@ -10,6 +10,10 @@ Privacy policy 1.3 says a de-identified sample of Lio chats is read by staff and
 - **The sample export** takes an account only while its **last** record is `granted` **and** that record's `consent_text_version` is the version the export was told is current. A record for an older text version is not consent to the current text: the App asks again when the text version changes.
 - The consent record is the only input. No request field, header or body of any other route carries this consent.
 
+## When the consent text version changes
+
+The App's consent text restates privacy policy sections 3, 5 and 6 (policy 1.3, #2775). Whenever any of what it restates changes there (the recipient and its contact, the purpose, the method, the kinds of information, how to exercise rights with the recipient, the effect of sensitive information left in the text, the 30-day retention), the App's `consent_text_version` must change in the same release, so that earlier grants stop counting and everyone is asked again. Policy changes that the consent text does not restate do not change the version.
+
 ## Routes
 
 Same signed account and `application/octet-stream` body convention as `LIO-memory-consent.1`; no query string.
@@ -36,10 +40,23 @@ An account that has never chosen reads `{"state":"withdrawn","recorded":false,"c
 
 ## The record
 
-Append-only (migration 0068, the same rules as 0060): each grant or withdrawal is one row (number, state, consent text version, request id, server time); the current state is the last row; rows are never changed or deleted by the application and go away with the account. The signed account can only read and append its own rows.
+Append-only (migration 0070, the same rules as 0060): each grant or withdrawal is one row (number, state, consent text version, request id, server time); the current state is the last row; rows are never changed or deleted by the application and go away with the account. The signed account can only read and append its own rows.
 
 ## The export's read
 
-`cj_api.lio_chat_review_consent.consented_scopes(cur, consent_text_version)` returns the scopes (`local:{issuer}:{subject}`, the same scope as the chat tables) whose last record is `granted` for exactly that text version. It must run as a role that sees every scope (the HK operator role) and refuses otherwise, so a role limited by row-level security never reads as "nobody consented". The caller owns the transaction (READ ONLY).
+The sample export (E1) reads consent with this SQL, inside its own `REPEATABLE READ READ ONLY` transaction, so consent and chats come from one snapshot and a withdrawal cannot fall between two reads:
+
+```sql
+SELECT scope, changed_at FROM (
+  SELECT DISTINCT ON (scope) scope, state, consent_text_version, changed_at
+  FROM cj_lio_chat_review_consent ORDER BY scope, seq DESC) last
+WHERE state = 'granted' AND consent_text_version = %s   -- the current consent text version
+```
+
+- `scope` is `local:{issuer}:{subject}`, the same scope as the chat tables (`cj_run_record`, `cj_message_receipt`).
+- Only the **last** record of a scope counts. A scope whose last record is `withdrawn`, or a grant of another text version, is not returned: nothing of it is read. Already exported copies follow the policy's 30-day deletion.
+- `changed_at` is the database time (`clock_timestamp()`, set by the insert trigger, never the client's) of that last grant. Only chats after it are read; after a withdrawal and a new grant, counting starts again from the new grant. A grant of a newer text version is its own row, so its time is the one returned.
+- `seq` is strictly increasing within a scope (trigger-enforced: each row is the previous number + 1).
+- It must run as a role that sees every scope (the HK operator role): the table has FORCE ROW LEVEL SECURITY, so any other role reads zero rows. `cj_api.lio_chat_review_consent.consented_scopes(cur, version)` runs the same SQL after checking the role, and returns `{scope: changed_at}`.
 
 JSON shapes: `lio-chat-review-consent-schema.1.json`; examples: `lio-chat-review-consent-examples.1.json`.

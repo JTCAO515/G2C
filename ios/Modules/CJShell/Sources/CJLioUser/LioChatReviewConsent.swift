@@ -1,0 +1,386 @@
+import CJMessageHTTP
+import Foundation
+import Observation
+import SwiftUI
+
+/// #2790 (E-4 #2649): the separate consent (PIPL art. 39) to having a de-identified sample of the account's chats read
+/// by staff and analysed with Anthropic's model in the United States to improve Lio (privacy policy 1.3). Behind
+/// `G2CChatReviewConsentEnabled`, off unless the build says YES; with it off nothing is asked, kept or sent.
+///
+/// The question is asked once per account, for every account. Saying no changes nothing else in the App: no feature
+/// reads this choice. It can be changed at any time under Me → Privacy. It does not depend on the first-launch consent
+/// (`G2CConsentEnabled`): the choice has its own file.
+enum LioChatReviewConsentFeature {
+    static let infoKey = "G2CChatReviewConsentEnabled"
+    static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }
+
+    static var enabledInBuild: Bool {
+        if enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey)) { return true }
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments.contains("--lio-chat-review-consent-preview")
+        #else
+        return false
+        #endif
+    }
+}
+
+/// The traveller's choice for one account, on this device: one file in the account's message folder, removed with the
+/// account's other files on account deletion (`LioChatReviewConsentCleanup`). The server keeps its own record, written
+/// from this one (`LioChatReviewConsentSync`).
+@MainActor public struct LioChatReviewConsentStore {
+    nonisolated public static let directoryName = "chat-review-consent"
+    nonisolated public static let fileName = "chat-review-consent.json"
+
+    nonisolated public static func storageDirectory(inMessageDirectory directory: URL) -> URL {
+        directory.appendingPathComponent(directoryName, isDirectory: true)
+    }
+
+    let directory: URL
+    private var file: URL { directory.appendingPathComponent(Self.fileName) }
+
+    public init(directory: URL) {
+        self.directory = directory
+    }
+
+    struct Record: Codable, Equatable {
+        let version: Int
+        let state: LioChatReviewConsentWire.State
+        let changedAt: Date
+        /// The `request_id` of the write that carries this choice to the server; a retry sends the same one.
+        let requestID: String
+        /// The consent text the traveller answered. A grant of an older text is asked again.
+        let textVersion: String
+        /// The server has answered this choice. Until then the choice is only on this device.
+        let synced: Bool
+    }
+
+    /// The saved choice, or nil. A damaged or newer file reads as no choice (the server is asked before the question).
+    func load() throws -> Record? {
+        let data: Data
+        do {
+            data = try Data(contentsOf: file)
+        } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
+            return nil
+        }
+        guard let record = try? JSONDecoder().decode(Record.self, from: data), record.version == 1 else { return nil }
+        return record
+    }
+
+    func save(_ record: Record) throws {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
+                                                attributes: [.posixPermissions: 0o700])
+        var storedDirectory = directory
+        var attributes = URLResourceValues()
+        attributes.isExcludedFromBackup = true
+        try storedDirectory.setResourceValues(attributes)
+        let data = try JSONEncoder().encode(record)
+        #if os(iOS)
+        try data.write(to: file, options: [.atomic, .completeFileProtection])
+        #else
+        try data.write(to: file, options: .atomic)
+        #endif
+    }
+}
+
+enum LioChatReviewChoice: Equatable { case undecided, granted, withdrawn }
+
+/// The account's choice, read once from its own folder when the home screen is made. A change is saved before it
+/// takes effect, so a choice that could not be saved never looks made, and only for a session that is still current.
+@MainActor @Observable
+final class LioChatReviewConsent {
+    @ObservationIgnored private let store: LioChatReviewConsentStore?
+    private var record: LioChatReviewConsentStore.Record?
+    /// The server was asked this launch whether the account has already chosen (or there is no server to ask).
+    private(set) var serverChecked: Bool
+    private(set) var revision = 0
+
+    /// `store` nil keeps the choice in memory for this session only (previews). `hasServer` false (previews, tests)
+    /// means there is no server record to consult before asking.
+    init(store: LioChatReviewConsentStore?, hasServer: Bool) {
+        self.store = store
+        record = (try? store?.load()) ?? nil
+        serverChecked = !hasServer
+    }
+
+    var choice: LioChatReviewChoice {
+        switch record?.state {
+        case .granted?: .granted
+        case .withdrawn?: .withdrawn
+        case nil: .undecided
+        }
+    }
+
+    /// Consent to the text the App shows now. A grant of an older text is not.
+    var grantedCurrentText: Bool {
+        record?.state == .granted && record?.textVersion == LioChatReviewConsentCopy.textVersion
+    }
+
+    /// Whether this account still has to be asked: never answered here, or it agreed to an older text. A refusal is
+    /// never asked again. Nothing is asked until the server has said whether the account already chose elsewhere.
+    var needsAsking: Bool {
+        guard serverChecked else { return false }
+        switch record?.state {
+        case nil: return true
+        case .granted?: return !grantedCurrentText
+        case .withdrawn?: return false
+        }
+    }
+
+    /// The choice the server has not answered yet, to be written with exactly these values; nil when it has.
+    var unsynced: LioChatReviewConsentWire.Request? {
+        guard let record, !record.synced else { return nil }
+        return LioChatReviewConsentWire.Request(state: record.state, textVersion: record.textVersion, requestID: record.requestID)
+    }
+
+    /// The answer to the question or a later change under Me → Privacy. Every change is a new user action with its own
+    /// `request_id`; choosing what is already chosen (for the current text) changes nothing.
+    @discardableResult
+    func set(_ granted: Bool, requestID: String = LioChatReviewConsentSync.newRequestID(), at date: Date = .now,
+             isCurrent: @MainActor () -> Bool = { true }) -> Bool {
+        guard isCurrent() else { return false }
+        let state: LioChatReviewConsentWire.State = granted ? .granted : .withdrawn
+        if let record, record.state == state, !granted || record.textVersion == LioChatReviewConsentCopy.textVersion {
+            return true
+        }
+        return replace(.init(version: 1, state: state, changedAt: date, requestID: requestID,
+                             textVersion: LioChatReviewConsentCopy.textVersion, synced: false))
+    }
+
+    /// The server answered the write with this `request_id`. A later choice has another id and stays unsynced.
+    func markSynced(requestID: String) {
+        guard let record, record.requestID == requestID, !record.synced else { return }
+        _ = replace(.init(version: 1, state: record.state, changedAt: record.changedAt, requestID: record.requestID,
+                          textVersion: record.textVersion, synced: true))
+    }
+
+    /// The server's answer to "has this account chosen?", read once per launch when nothing is known here (a new device
+    /// or a reinstall); nil when there was nothing to ask because a choice is already here. A choice the server already
+    /// has is kept here as answered, so one account is not asked twice. A choice made on this device meanwhile wins.
+    func finishServerCheck(_ receipt: LioChatReviewConsentWire.Receipt?, at date: Date = .now) {
+        serverChecked = true
+        guard record == nil, let receipt, receipt.recorded, let textVersion = receipt.textVersion else { return }
+        _ = replace(.init(version: 1, state: receipt.state, changedAt: date, requestID: "server",
+                          textVersion: textVersion, synced: true))
+    }
+
+    private func replace(_ new: LioChatReviewConsentStore.Record) -> Bool {
+        do { try store?.save(new) } catch { return false }
+        record = new
+        revision += 1
+        return true
+    }
+}
+
+/// Carries the device's choice to the server (`PUT /v1/lio/chat-review/consent`), with the same `request_id` on every
+/// retry. Until the server has answered, a withdrawal is only on this device: the screen says so.
+@MainActor
+enum LioChatReviewConsentSync {
+    /// One per user action. `A-Za-z0-9._:-`, at most 128 characters.
+    static func newRequestID() -> String { "cr-" + UUID().uuidString.lowercased() }
+
+    enum Result: Equatable { case upToDate, refused(Int), unavailable }
+
+    static func run(consent: LioChatReviewConsent, client: LioChatReviewConsentClient?, attempts: Int = 4,
+                    isCurrent: @MainActor () -> Bool = { true },
+                    pause: (Int) async -> Bool = { failures in
+                        (try? await Task.sleep(for: .seconds(min(60, 2 << failures)))) != nil
+                    }) async -> Result {
+        guard let client else { return consent.unsynced == nil ? .upToDate : .unavailable }
+        var failures = 0
+        while let request = consent.unsynced {
+            guard !Task.isCancelled, isCurrent() else { return .unavailable }
+            do {
+                switch try await client.put(request) {
+                case .accepted(let receipt) where receipt.state == request.state:
+                    consent.markSynced(requestID: request.requestID)
+                    continue
+                case .accepted:
+                    failures += 1
+                case .refused(let status):
+                    return .refused(status)
+                }
+            } catch {
+                if error is CancellationError || Task.isCancelled { return .unavailable }
+                failures += 1
+            }
+            guard failures < attempts, await pause(failures) else { return .unavailable }
+        }
+        return .upToDate
+    }
+
+    /// Before asking on a device that knows nothing: has the account already chosen? Any failure asks nothing now; the
+    /// check runs again on the next launch.
+    static func check(consent: LioChatReviewConsent, client: LioChatReviewConsentClient?,
+                      isCurrent: @MainActor () -> Bool = { true }) async {
+        guard !consent.serverChecked else { return }
+        guard consent.choice == .undecided else { consent.finishServerCheck(nil); return }
+        guard let client else { return }
+        guard case .accepted(let receipt)? = try? await client.current(), isCurrent(), !Task.isCancelled else { return }
+        consent.finishServerCheck(receipt)
+    }
+}
+
+/// The wording. DRAFT (#2790): it restates privacy policy 1.3 §6 (#2775, E1's final basis paragraph) and waits for
+/// JT's approval together with the policy; `textVersion` changes with every approved text, which asks everyone who
+/// agreed to an older one again.
+enum LioChatReviewConsentCopy {
+    /// Sent as `consent_text_version`; only the version leaves the device. It must change whenever policy §3, §5 or §6
+    /// changes anything these lines restate (contract `LIO-CHAT-REVIEW-CONSENT-V1.md`), and only then.
+    static let textVersion = "chat-review-2026-12"
+
+    static func title(_ l: LioLanguage) -> String {
+        l.text("May we read your chats to improve Lio?", "可以阅读你的对话来改进 Lio 吗？")
+    }
+    /// One screen, one answer, covering what policy 1.3 §6 says the consent tells: who receives it (name, country,
+    /// contact), our purpose and method, Anthropic's own processing, the kinds of information, how to exercise rights
+    /// with Anthropic, the main effect on the traveller, retention, and what changes on withdrawal.
+    static func lines(_ l: LioLanguage) -> [String] {
+        [l.text("What: from time to time we take a small sample of your Lio chats after you agree (what you sent and Lio’s replies, not your saved memories). A program de-identifies it on our servers in Hong Kong first.",
+                "做什么：你同意之后，我们会不定期从你的 Lio 对话里抽取一小部分（你发的文字和 Lio 的回答，不含你保存的记忆），先在我们位于中国香港的服务器上由程序去标识。"),
+         l.text("Why and how: our staff read it on their work computers, and analyse it with the AI model Claude from Anthropic, PBC in the United States, to find where Lio got things wrong. We do not use it to train AI models.",
+                "目的和方式：由我们的工作人员在工作电脑上阅读，并用美国 Anthropic, PBC 的 AI 模型 Claude 分析，找出 Lio 答错或没帮上的地方。我们不用它训练 AI 模型。"),
+         l.text("Anthropic also processes it for its own purposes under its privacy policy (providing and maintaining its service, safety and misuse review, legal compliance) and keeps it for a period it sets. Contact: privacy@anthropic.com, www.anthropic.com/legal/privacy, where you can also exercise your rights with Anthropic.",
+                "Anthropic 也会按其隐私政策为自己的目的处理（提供和维护服务、安全与防滥用审查、遵守法律等），保存期限由它确定。联系方式：privacy@anthropic.com；隐私政策：www.anthropic.com/legal/privacy，你也可以通过这些方式向 Anthropic 行使权利。"),
+         l.text("Main effect on you: de-identification only catches common formats. Names, addresses, where you went, or health information put in other words can stay in the text. They are not needed to improve the service, but once sent, Anthropic may keep them under its terms.",
+                "对你的主要影响：去标识只能处理常见格式，人名、地址、行踪、换了说法的健康信息等可能留在文字里。这些信息不是改进服务所必需的，但一旦发出，可能由 Anthropic 按其条款保存。"),
+         l.text("Our copy is deleted once read, and kept no longer than 30 days.",
+                "我们这边的副本读完即删，最长保存 30 天。"),
+         l.text("If you don’t agree, we do not read your chats, and nothing else in the app changes. You can withdraw at any time under Me → Privacy; withdrawing does not affect processing that already took place.",
+                "不同意的，我们不读取你的对话，App 其他功能都不受影响。你可以随时在「我的」→「隐私」里撤回；撤回不影响撤回前已经进行的处理。")]
+    }
+    static func agree(_ l: LioLanguage) -> String { l.text("Agree", "同意") }
+    static func decline(_ l: LioLanguage) -> String { l.text("Don’t agree", "不同意") }
+
+    // Me → Privacy
+    static func settingTitle(_ l: LioLanguage) -> String { l.text("Reading chats to improve Lio", "为改进服务阅读对话") }
+    static func settingOnDetail(_ l: LioLanguage) -> String {
+        l.text("On: from the time you agreed, a de-identified sample of your chats may be read by our staff and analysed by Anthropic in the United States.",
+               "已同意：从你同意时起，你的对话可能被抽取、去标识后由工作人员阅读，并发给位于美国的 Anthropic 分析。")
+    }
+    static func settingOffDetail(_ l: LioLanguage) -> String {
+        l.text("Off: we do not read your chats. Samples already taken are deleted within 30 days; withdrawing does not affect processing before it.",
+               "未同意：我们不读取你的对话。已经抽取的副本最长 30 天内删除；撤回不影响撤回前已经进行的处理。")
+    }
+    static func turnOn(_ l: LioLanguage) -> String { l.text("Agree", "同意") }
+    static func turnOff(_ l: LioLanguage) -> String { l.text("Withdraw consent", "撤回同意") }
+    static func syncing(_ l: LioLanguage) -> String {
+        l.text("Saving your choice with your account…", "正在把你的选择保存到账号……")
+    }
+    static func failed(_ l: LioLanguage) -> String {
+        l.text("Couldn’t save your choice. Try again.", "没能保存你的选择，请再试一次。")
+    }
+}
+
+#if os(iOS)
+/// The one-time question. Two answers, none preselected; "Don't agree" is an answer and is never asked again.
+struct LioChatReviewConsentSheet: View {
+    let language: LioLanguage
+    let answer: (Bool) -> Void
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                Text(LioChatReviewConsentCopy.title(language))
+                    .font(.title3.weight(.semibold)).foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("lio.chat-review.consent.title")
+                ForEach(LioChatReviewConsentCopy.lines(language), id: \.self) { line in
+                    Text(line).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                VStack(spacing: LioTheme.Spacing.xs) {
+                    choice(LioChatReviewConsentCopy.agree(language), id: "lio.chat-review.consent.agree") { answer(true) }
+                    choice(LioChatReviewConsentCopy.decline(language), id: "lio.chat-review.consent.decline") { answer(false) }
+                }
+                .padding(.top, LioTheme.Spacing.xs)
+            }
+            .padding(LioTheme.Spacing.md)
+        }
+        .background(LioTheme.paper)
+        .interactiveDismissDisabled()
+        .accessibilityIdentifier("lio.chat-review.consent")
+    }
+
+    /// Both answers look the same, so neither reads as the expected one.
+    private func choice(_ title: String, id: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.body.weight(.semibold)).foregroundStyle(LioTheme.vermilion)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity, minHeight: 48)
+                .overlay(RoundedRectangle(cornerRadius: LioTheme.Radius.card)
+                    .stroke(LioTheme.vermilion, lineWidth: LioTheme.outlineWidth))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(id)
+    }
+}
+
+/// Me → Privacy: the choice, on or off. Withdrawing needs no confirmation (never harder than agreeing).
+struct LioChatReviewSection: View {
+    let language: LioLanguage
+    let consent: LioChatReviewConsent
+    @State private var couldNotSave = false
+    @Environment(\.lioConsentSessionIsCurrent) private var sessionIsCurrent
+
+    var body: some View {
+        let on = consent.grantedCurrentText
+        Section {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                Text(LioChatReviewConsentCopy.settingTitle(language)).font(.headline).foregroundStyle(LioTheme.ink)
+                Text(on ? LioChatReviewConsentCopy.settingOnDetail(language) : LioChatReviewConsentCopy.settingOffDetail(language))
+                    .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.privacy.chat-review-detail")
+                if consent.unsynced != nil {
+                    Text(LioChatReviewConsentCopy.syncing(language))
+                        .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                        .accessibilityIdentifier("lio.privacy.chat-review-syncing")
+                }
+                Button {
+                    if !consent.set(!on, isCurrent: sessionIsCurrent) { couldNotSave = true }
+                } label: {
+                    Text(on ? LioChatReviewConsentCopy.turnOff(language) : LioChatReviewConsentCopy.turnOn(language))
+                        .font(.body.weight(.semibold)).foregroundStyle(LioTheme.vermilion)
+                        .frame(minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("lio.privacy.chat-review-toggle")
+            }
+            .padding(.vertical, 4)
+        }
+        .lioRow()
+        .alert(LioChatReviewConsentCopy.failed(language), isPresented: $couldNotSave) {
+            Button(language.text("OK", "好")) {}
+        }
+    }
+}
+
+/// Me → Privacy in a build without the first-launch consent page: only this choice.
+struct LioChatReviewPrivacyView: View {
+    let language: LioLanguage
+    let consent: LioChatReviewConsent
+
+    var body: some View {
+        List { LioChatReviewSection(language: language, consent: consent) }
+            .lioPage()
+            .navigationTitle(LioConsentCopy.privacyTitle(language))
+            .navigationBarTitleDisplayMode(.inline)
+    }
+}
+#endif
+
+private struct LioChatReviewConsentKey: EnvironmentKey {
+    static let defaultValue: LioChatReviewConsent? = nil
+}
+
+extension EnvironmentValues {
+    /// The account's chat review consent (#2790); nil when the build does not ask for it.
+    var lioChatReviewConsent: LioChatReviewConsent? {
+        get { self[LioChatReviewConsentKey.self] }
+        set { self[LioChatReviewConsentKey.self] = newValue }
+    }
+}
