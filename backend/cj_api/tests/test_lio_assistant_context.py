@@ -48,7 +48,7 @@ class AssistantContext(unittest.TestCase):
         with self.assertRaises(ValueError):
             interleave([], ('a', 'b'), (), {})
 
-    def database(self, *, withdrawn=False, erased=False, fail=False, calls=None):
+    def database(self, *, withdrawn=False, erased=False, paused=False, fail=False, calls=None):
         calls = [] if calls is None else calls
         rows = [('m1', '你好，'), ('m1', '成都'), ('m2', 'OK')]
 
@@ -57,11 +57,11 @@ class AssistantContext(unittest.TestCase):
             def __exit__(self, *args): return False
             def execute(self, sql, params):
                 calls.append((sql, params))
-                if 'cj_memory_item' in sql:
+                if sql.startswith('SELECT NOT EXISTS'):
                     if fail:
                         from psycopg import errors
                         raise errors.InsufficientPrivilege('denied')
-                    return SimpleNamespace(fetchone=lambda: (withdrawn, erased))
+                    return SimpleNamespace(fetchone=lambda: (not (withdrawn or erased or paused),))
                 return SimpleNamespace(fetchall=lambda: rows)
 
         class Database:
@@ -76,20 +76,21 @@ class AssistantContext(unittest.TestCase):
         self.assertEqual(read_replies(self.database(calls=calls), binding, ['m1', 'm2']), {'m1': '你好，成都', 'm2': 'OK'})
         memory_sql, memory_params = calls[1]
         self.assertIn("status IN ('disabled','withdrawn')", memory_sql)
-        self.assertIn('cj_memory_erasure_fence WHERE scope_digest=%s', memory_sql)
+        self.assertIn('cj_memory_erasure_fence WHERE scope_digest=%(digest)s', memory_sql)
         from hashlib import sha256
-        self.assertEqual(memory_params, ('s', sha256(b's').hexdigest()))
+        self.assertEqual(memory_params, dict(scope='s', digest=sha256(b's').hexdigest()))
+        self.assertIn("operation IN ('pause','withdraw')", memory_sql)
         sql, params = calls[3]
-        for clause in ("r.status='completed'", "e.kind='text_delta'", 'm.conversation_id=%s', 'm.sequence<%s',
-                       'm.message_id=ANY(%s)'):
+        for clause in ("r.status='completed'", "e.kind='text_delta'", 'm.conversation_id=%(conversation)s', 'm.sequence<%(sequence)s',
+                       'm.message_id=ANY(%(ids)s)'):
             self.assertIn(clause, sql)
-        self.assertEqual(params, ('s', 'c', 'g', 5, ['m1', 'm2']))
+        self.assertEqual(params, dict(memory_params, conversation='c', generation='g', sequence=5, ids=['m1', 'm2']))
         self.assertEqual(read_replies(self.database(), binding, []), {})
 
     def test_no_reply_once_any_memory_was_paused_withdrawn_or_erased_or_unreadable(self):
         # Review of #1827: a reply may repeat a Memory item that was later stopped or erased.
         binding = SimpleNamespace(scope='s', conversation_id='c', generation='g', message_sequence=5)
-        for state in (dict(withdrawn=True), dict(erased=True), dict(fail=True)):
+        for state in (dict(withdrawn=True), dict(erased=True), dict(paused=True), dict(fail=True)):
             with self.subTest(**state):
                 calls = []
                 self.assertEqual(read_replies(self.database(calls=calls, **state), binding, ['m1']), {})

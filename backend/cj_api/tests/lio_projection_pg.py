@@ -202,6 +202,9 @@ def exercise(root,conninfo,*,preference=None,locale='en',stored_text=None,extra_
 if __name__=='__main__':
     harness.exercise=lambda auth,conninfo:exercise(auth.parent/'lio-projection',conninfo,dispatch_check=True)
     harness.main()
+    from lio_history_visibility_pg import check_history
+    with patch('lio_dispatch_concurrency_pg.check_dispatch', check_history):
+        harness.main()
     for locale,preference,stored_text in (
             ('en','I prefer luxury hotels.','I prefer luxury hotels.'),
             ('zh','我喜欢豪华酒店。','我喜欢豪华酒店。'),

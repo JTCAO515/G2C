@@ -25,6 +25,8 @@ import os
 
 from psycopg import Error as DatabaseError
 
+from .lio_assistant_context import visible_replies
+
 SWITCH = 'CJ_LIO_DIALOGUE_HISTORY'
 SUBJECTS = 'CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON'
 EVERYONE = 'all'
@@ -67,42 +69,23 @@ def cut(text, language='zh'):
     return text if len(text) <= REPLY_CHARACTERS else text[:REPLY_CHARACTERS].rstrip() + TRUNCATED[language]
 
 
-_STOPPED = ("NOT EXISTS(SELECT 1 FROM cj_memory_item i WHERE i.scope=m.scope AND i.status IN ('disabled','withdrawn')) "
-            'AND NOT EXISTS(SELECT 1 FROM cj_memory_erasure_fence f WHERE f.scope_digest=%s)')
-
-
 def read_answers(database, binding, message_ids):
     """(replies, answered). replies: {message_id: visible text} of completed RUNs with text; None when no reply text may be
     used (Memory was ever stopped, or that is unreadable), and then answered holds the ids whose RUN completed with text.
     Raises DatabaseError when the RUN rows cannot be read."""
-    from hashlib import sha256
-    from .lio_assistant_context import memory_ever_withdrawn
-    if not message_ids:
-        return {}, set()
-    withheld = memory_ever_withdrawn(database, binding)
+    replies = visible_replies(database, binding, message_ids)
+    if replies is not None:
+        return {mid: text for mid, text in replies.items() if text.strip()}, set()
     with database.connect(binding.scope) as db:
-        if withheld:
-            # Only whether each RUN completed with text: no reply text is read.
-            rows = db.execute(
-                'SELECT m.message_id FROM cj_message_receipt m JOIN cj_run_record r USING(scope,run_id) '
-                'WHERE m.scope=%s AND m.conversation_id=%s AND m.generation=%s AND m.sequence<%s AND m.message_id=ANY(%s) '
-                "AND r.status='completed' AND EXISTS(SELECT 1 FROM cj_run_event e WHERE e.scope=m.scope AND e.run_id=m.run_id "
-                "AND e.kind='text_delta' AND length(btrim(e.value,E' \\t\\r\\n'))>0)",
-                (binding.scope, binding.conversation_id, binding.generation, binding.message_sequence,
-                 list(message_ids))).fetchall()
-            return None, {row[0] for row in rows}
+        # Only whether each RUN completed with text: no reply text is returned.
         rows = db.execute(
-            'SELECT m.message_id,e.value FROM cj_message_receipt m JOIN cj_run_record r USING(scope,run_id) '
-            'JOIN cj_run_event e USING(scope,run_id) WHERE m.scope=%s AND m.conversation_id=%s '
-            "AND m.generation=%s AND m.sequence<%s AND m.message_id=ANY(%s) AND r.status='completed' "
-            # Re-checked in the same statement: a stop between the check above and this read still reads no text.
-            "AND e.kind='text_delta' AND " + _STOPPED + ' ORDER BY m.sequence,e.sequence',
+            'SELECT m.message_id FROM cj_message_receipt m JOIN cj_run_record r USING(scope,run_id) '
+            'WHERE m.scope=%s AND m.conversation_id=%s AND m.generation=%s AND m.sequence<%s AND m.message_id=ANY(%s) '
+            "AND r.status='completed' AND EXISTS(SELECT 1 FROM cj_run_event e WHERE e.scope=m.scope AND e.run_id=m.run_id "
+            "AND e.kind='text_delta' AND length(btrim(e.value,E' \\t\\r\\n'))>0)",
             (binding.scope, binding.conversation_id, binding.generation, binding.message_sequence,
-             list(message_ids), sha256(binding.scope.encode()).hexdigest())).fetchall()
-    replies = {}
-    for message_id, value in rows:
-        replies[message_id] = replies.get(message_id, '') + value
-    return {mid: text for mid, text in replies.items() if text.strip()}, set()
+             list(message_ids))).fetchall()
+    return None, {row[0] for row in rows}
 
 
 def alternate(history, texts, refs, replies, answered, locale):
