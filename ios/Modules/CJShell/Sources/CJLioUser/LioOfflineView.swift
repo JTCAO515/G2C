@@ -109,6 +109,7 @@ public struct LioOfflineView: View {
     @State private var notice: String?
     @State private var driverSign: DriverSign?
     @State private var loaded = false
+    @State private var nationality: LioNationalityStore
 
     private struct DriverSign: Identifiable {
         let id = UUID()
@@ -122,6 +123,7 @@ public struct LioOfflineView: View {
         self.language = language
         self.account = account
         self.close = close
+        _nationality = State(initialValue: .readOnly(account: account.accountID))
     }
 
     public var body: some View {
@@ -157,7 +159,7 @@ public struct LioOfflineView: View {
             }
         }
         .tint(LioTheme.vermilion)
-        .environment(\.lioNationality, LioNationalityStore(account: account.accountID))
+        .environment(\.lioNationality, nationality)
         .task {
             guard !loaded else { return }
             loaded = true

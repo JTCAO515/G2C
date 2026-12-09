@@ -158,4 +158,18 @@ import Testing
         _ = account.allowsTranslation
         #expect(try snapshot() == before, "no file is created or changed by reading")
     }
+
+    @Test @MainActor func theOfflineNationalityIsReadButNeverWrittenOrMigrated() throws {
+        let suite = "offline-nationality-" + UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        defaults.set("FR", forKey: LioNationalityStore.legacyKey)
+        let legacy = LioNationalityStore.readOnly(account: "a", defaults: defaults)
+        #expect(legacy.value == "FR")
+        legacy.value = "DE"
+        #expect(defaults.string(forKey: LioNationalityStore.legacyKey) == "FR", "not migrated")
+        #expect(defaults.object(forKey: LioNationalityStore.key(account: "a")) == nil, "not written")
+        defaults.set("JP", forKey: LioNationalityStore.key(account: "a"))
+        #expect(LioNationalityStore.readOnly(account: "a", defaults: defaults).value == "JP")
+    }
 }
