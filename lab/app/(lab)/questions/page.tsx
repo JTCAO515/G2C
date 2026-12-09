@@ -1,5 +1,7 @@
 import Link from 'next/link';
-import { SCENARIOS } from '@/lib/config';
+import { ROUND_SOURCES, SCENARIOS } from '@/lib/config';
+import { QUESTION_EVIDENCE } from '@/lib/question-evidence';
+import { roundMode } from '@/lib/models';
 import { q } from '@/lib/db';
 import { BUILTIN_BATCHES } from '@/lib/question-import';
 import { addQuestion, generateNow, importQuestions } from '../../actions';
@@ -11,21 +13,23 @@ type Search = { scenario?: string; locale?: string; text?: string; multi?: strin
 
 export default async function Questions({ searchParams }: { searchParams: Promise<Search> }) {
   const { source = '', error, sort, batch = '', imported, skipped, import_error, scenario = '', locale = '', text = '', multi } = await searchParams;
+  const mode = roundMode();
   const order = sort === 'weak' ? 'avg_score asc nulls last' : 'created_at desc';
   const [rows, batches] = await Promise.all([
     q<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; runs: number; avg_score: number | null; status: string; created_at: string; why: string | null; reference_answer: string | null; tags: string[] | null; batch: string | null }>(
-      `select * from questions where ($1 = '' or source = $1) and ($2 = '' or batch = $2)
-       and ($3 = '' or scenario = $3) and ($4 = '' or locale = $4)
-       and ($5 = '' or strpos(lower(turns::text), lower($5)) > 0)
-       and (not $6::boolean or jsonb_array_length(turns) > 1)
-       order by status = 'active' desc, ${order} limit 300`, [source, batch, scenario, locale, text.slice(0, 160), multi === '1']),
+      `${QUESTION_EVIDENCE} select * from mode_questions where ($2 = '' or source = $2) and ($3 = '' or batch = $3)
+       and ($4 = '' or scenario = $4) and ($5 = '' or locale = $5)
+       and ($6 = '' or strpos(lower(turns::text), lower($6)) > 0)
+       and (not $7::boolean or jsonb_array_length(turns) > 1)
+       order by status = 'active' desc, ${order} limit 300`, [mode, source, batch, scenario, locale, text.slice(0, 160), multi === '1']),
     q<{ batch: string; n: number; played: number }>(
-      `select batch, count(*)::int as n, count(*) filter (where runs > 0)::int as played from questions where batch is not null group by batch`),
+      `${QUESTION_EVIDENCE} select batch, count(*)::int as n, count(*) filter (where runs > 0)::int as played from mode_questions where batch is not null group by batch`, [mode]),
   ]);
   const imported_ = new Map(batches.map((b) => [b.batch, b]));
   return (
     <>
       <h1>题库</h1>
+      <p className="small muted">本页轮数、现役得分与弱题排序均取自{ROUND_SOURCES[mode]}。</p>
 
       <form method="get" className="card row scorecard-filters">
         <input type="hidden" name="source" value={source} />

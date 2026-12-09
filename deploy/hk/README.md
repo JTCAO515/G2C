@@ -479,9 +479,16 @@ Typed 保存、管理及既有 `/v1/memory-erasures` 不安装 V1 记忆写入�
 ## 正式登录保留期定时器（#1883）
 
 0063 和登录镜像通过香港发布验收后，由发布线安装并启用 `g2c-signin-retention.timer`。
-它每五分钟用 API 容器已有的 `cj_local_cleanup` 连接处理过期挑战及撤销记录，
+两个单元在 `deploy/release-tools/host-files.py` 的 `MANIFEST` 里：首次安装用 `host-files.py diff/apply`（新文件 0644、属主 root），
+再 `systemctl daemon-reload` 和 `systemctl enable --now g2c-signin-retention.timer`，读回 `systemctl list-timers` 的下次触发时间；
+此后每次发布的 5b 比对都会列出它们的差异，由执行单决定同步（accept）还是保留（keep；主机上没有时写 `{"from": null, "keep": true}`）。
+撤回顺序：先 `systemctl disable --now g2c-signin-retention.timer`，再 `host-files.py restore <backup>`（restore 不动 systemd，
+已启用的定时器要先停用，否则单元文件移走后 wants 链接还在），然后 `systemctl daemon-reload`，读回 `systemctl is-enabled`
+和 `list-timers` 里已没有它。发布回滚时一起跑的 restore 同样先停用。
+它每五分钟用 API 容器已有的 `cj_local_cleanup` 连接处理过期挑战及撤销记录（0066 起还有 12 个月前的员工审计），
 同一事务先核对当前发布检查点，再由数据库策略限制删除范围。日志只记录删除数量或固定失败码。
-开放正式登录前确认定时器有一次成功执行。回退到不含 0063 的版本前先停用定时器。
+API 停着时（发布维护窗口）每次运行都会失败，属预期；开放正式登录前，在窗口外确认定时器有一次成功执行。
+回退到不含 0063 的版本前先停用定时器。
 
 ## 需要 JT 开通登录的数据库角色（#1883）
 

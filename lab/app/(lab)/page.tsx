@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { callLimit, LIVE_ID } from '@/lib/config';
+import { callLimit, LIVE_ID, ROUND_SOURCES, type RoundSource } from '@/lib/config';
 import { getSettings, one, q } from '@/lib/db';
 import { HARNESS_AREAS } from '@/lib/prompts';
 import { RuntimePanel } from '../runtime-panel';
@@ -20,8 +20,8 @@ export default async function Overview() {
     roundsToday(),
     q<{ model: string; calls: number; failures: number; input_tokens: string; output_tokens: string }>(
       `select model, calls, failures, input_tokens, output_tokens from usage where day = (now() at time zone 'Asia/Shanghai')::date`),
-    q<{ id: string; created_at: string; question_id: string; turns: string[]; base: number | null; answers: number; better: number; has_reference: boolean; status: string }>(
-      `select r.id, r.created_at, r.question_id, qn.turns, r.status, qn.reference_answer is not null as has_reference,
+    q<{ id: string; created_at: string; question_id: string; turns: string[]; base: number | null; answers: number; better: number; has_reference: boolean; status: string; data_mode: RoundSource }>(
+      `select r.id, r.created_at, r.question_id, qn.turns, r.status, r.data_mode, qn.reference_answer is not null as has_reference,
          (select composite from answers a where a.round_id = r.id and a.contestant_id = '${LIVE_ID}') as base,
          (select count(*)::int from answers a where a.round_id = r.id) as answers,
          (select count(*)::int from judgments j where j.round_id = r.id and j.better_answer is not null) as better
@@ -141,7 +141,7 @@ export default async function Overview() {
         <tbody>
           {recent.map((r) => (
             <tr key={r.id}>
-              <td className="small muted">{when(r.created_at)}</td>
+              <td className="small muted">{when(r.created_at)} · {ROUND_SOURCES[r.data_mode]}</td>
               <td><Link href={`/rounds/${r.id}?reveal=1`}>{r.turns.join(' → ').slice(0, 80)}</Link>
                 {r.answers > 1 && <span className="small muted"> · {r.answers} 份回答</span>}</td>
               <td className="num">{r.status === 'running' ? <span className="tag warn">进行中</span> : <ScoreTag value={r.base} />}</td>

@@ -3,11 +3,11 @@ import { acquire, invariants, json, logEvent, newId, one, q, release } from './d
 import type { Question } from './engine';
 import { applyChange, type Change } from './harness-change';
 import { harnessMap } from './harness-map';
-import { benchmarkConclusion, matrixEvidence, queuePostTrainingMatrix, readMatrix, type Matrix } from './matrix';
+import { benchmarkConclusion, historyMode, matrixEvidence, roundHistory, queuePostTrainingMatrix, readMatrix, type Matrix } from './matrix';
 import { ANSWER_MODELS, DEEPSEEK_FLASH, JUDGE_MODELS, REPORT_REVIEWERS, canAnswer } from './model-policy';
 import { pairedDiagnostics } from './score-statistics';
 import { SCORECARD_LIMITS } from './model-scorecard';
-import { available, callModel, fakeMode, parseJsonObject, pickReportReviewer, vendorOf } from './models';
+import { available, callModel, fakeMode, roundMode, parseJsonObject, pickReportReviewer, vendorOf } from './models';
 
 const PREFIX = 'posttrain:';
 const HOLDOUT_SIZE = 12;
@@ -135,15 +135,16 @@ async function trainingExamples(source: Matrix) {
   return picked;
 }
 
-export function eligibleSource(source: Matrix): boolean {
+export async function eligibleSource(source: Matrix): Promise<boolean> {
   return source.state === 'done' && !!source.suite && source.suite.kind !== 'post_training'
     && source.sourceCommit === harnessMap.source_commit && source.fake === fakeMode()
-    && source.cells.every((cell) => ANSWER_MODELS.includes(cell.model));
+    && source.cells.every((cell) => ANSWER_MODELS.includes(cell.model))
+    && historyMode(source.rounds, await roundHistory(source.rounds)) === roundMode();
 }
 
 export async function preparePostTraining(sourceId: string, teacher = DEEPSEEK_FLASH): Promise<{ id: string } | { error: string }> {
   const source = await readMatrix(sourceId);
-  if (!source || !eligibleSource(source)) return { error: '需要已完成、同一 G2C 快照和模式的三模型专项' } as const;
+  if (!source || !(await eligibleSource(source))) return { error: '需要已完成、同一 G2C 快照和模式的三模型专项' } as const;
   if (!available(teacher) || !await pickReportReviewer(vendorOf(teacher))) return { error: '提炼模型或独立评委暂不可用' } as const;
   const [training, holdout] = await Promise.all([trainingExamples(source), prepareHoldout(source)]);
   if (training.length < 4) return { error: '至少需要 4 道不同题的有效好坏对照，才能提炼规则' } as const;
@@ -169,7 +170,7 @@ export async function runPostTraining(id: string) {
     await write({ ...job, stage: 'distilling' });
     try {
       const source = await readMatrix(job.sourceId);
-      if (!source || !eligibleSource(source)) throw new Error('源实验不可复验');
+      if (!source || !(await eligibleSource(source))) throw new Error('源实验不可复验');
       const blocks = harnessMap.prompt_blocks.filter((block) => block.in_lab_en || block.in_lab_zh);
       const train = JSON.stringify(job.training);
       const teacher = await callModel({
@@ -241,9 +242,18 @@ export async function runPostTraining(id: string) {
 }
 
 export async function postTrainingEvidence(job: PostTrainingJob) {
-  const matrix = job.matrixId ? await readMatrix(job.matrixId) : undefined;
-  if (!matrix) return { matrix, benchmark: null, transfer: [], decision: 'pending' };
+  const [source, matrix] = await Promise.all([
+    readMatrix(job.sourceId), job.matrixId ? readMatrix(job.matrixId) : undefined,
+  ]);
+  const sourceMode = source && job.training.length && job.training.every((item) => source.rounds.includes(item.roundId))
+    ? historyMode(source.rounds, await roundHistory(source.rounds)) : 'unknown';
+  if (!matrix) return { matrix, mode: sourceMode, benchmark: null, transfer: [], decision: 'pending' };
   const evidence = await matrixEvidence(matrix);
+  const mode = sourceMode === evidence.mode ? sourceMode
+    : sourceMode === 'unknown' || evidence.mode === 'unknown' ? 'unknown' : 'mixed';
+  if (mode !== (job.fake ? 'fake' : 'real') || mode !== (matrix.fake ? 'fake' : 'real')) {
+    return { matrix, mode, benchmark: null, transfer: [], decision: matrix.state === 'done' ? 'inconclusive' : 'pending' };
+  }
   const transfer = matrix.cells.filter((cell) => cell.variant === 'a').map((cell) => {
     const compared = evidence.pairs.find((pair) => pair.kind === 'harness' && pair.cell_id === cell.id);
     const baseline = matrix.cells.find((item) => item.variant === 'base' && item.model === cell.model);
@@ -266,5 +276,5 @@ export async function postTrainingEvidence(job: PostTrainingJob) {
     : transfer.some((model) => model.regression) ? 'regression'
       : transfer.every((model) => model.fullyPaired) && transfer.filter((model) => model.supports).length >= 2
         ? 'supported' : 'inconclusive';
-  return { matrix, benchmark: benchmarkConclusion(matrix, evidence), transfer, decision };
+  return { matrix, mode, benchmark: benchmarkConclusion(matrix, evidence), transfer, decision };
 }

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { benchmarkConclusion, matrixEvidence, matrixVerdict, readMatrix } from '@/lib/matrix';
+import { benchmarkConclusion, matrixEvidence, MATRIX_SOURCES, matrixVerdict, readMatrix } from '@/lib/matrix';
 import { MODEL_WEIGHTS, SPEED_WEIGHTS } from '@/lib/model-scorecard';
 import { costCny } from '@/lib/pricing';
 import { thinkingMode } from '@/lib/providers';
@@ -34,7 +34,7 @@ export default async function MatrixReport({ params }: { params: Promise<{ id: s
         <p>{matrix.suite ? `固定题集 ${matrix.suite.questions.length} 道，中英和多轮分布已固定，提示词快照 ${matrix.sourceCommit.slice(0, 8)}。` : matrix.question.turns.join(' → ')}</p>
         <div className="actions">
           <span className="tag">{STATUS[matrix.state]} · {finished}/{matrix.repeats} 轮</span>
-          <span className={`tag ${matrix.fake ? 'warn' : 'accent'}`}>{matrix.fake ? '假模型' : '真模型实验'}</span>
+          <span className={`tag ${evidence.mode === 'real' ? 'accent' : 'warn'}`}>{MATRIX_SOURCES[evidence.mode]}</span>
           {mayRun && <form action={runMatrixNow}>
             <input type="hidden" name="id" value={id} /><button type="submit" className="primary">运行下一轮</button>
           </form>}
@@ -132,7 +132,7 @@ export default async function MatrixReport({ params }: { params: Promise<{ id: s
         const round = rounds.find((item) => item.id === roundId);
         return (
           <section className="matrix-example" key={roundId}>
-            <h2>第 {index + 1} 轮原答</h2>
+            <h2>第 {index + 1} 轮原答 · {MATRIX_SOURCES[round?.data_mode ?? 'unknown']}</h2>
             {matrix.suite && <p className="small">{testedQuestion.turns.join(' → ')}</p>}
             {round && <Link href={`/rounds/${roundId}?reveal=1`}>打开完整问答和裁判理由</Link>}
             {round?.error && <p className="notice">{round.error}</p>}
@@ -141,7 +141,7 @@ export default async function MatrixReport({ params }: { params: Promise<{ id: s
                 <summary>{matrix.cells.find((cell) => cell.model === model)?.name}</summary>
                 <div className="experiment-variants">
                   {matrix.cells.filter((cell) => cell.model === model).map((cell) => {
-                    const reply = answers.find((answer) => answer.round_id === roundId && answer.contestant_id === cell.id);
+                    const reply = evidence.historyAnswers.find((answer) => answer.round_id === roundId && answer.contestant_id === cell.id);
                     const failed = reply?.rule_checks?.filter((check) => !check.passed) ?? [];
                     return (
                       <div className="experiment-variant" key={cell.id}>

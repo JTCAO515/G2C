@@ -708,6 +708,7 @@ struct LioInternalTestPage<Settings: View>: View {
 /// button also turns off the edge swipe, so the page re-enables it while it is on screen.
 struct LioSignInBackButton: ViewModifier {
     let language: LioLanguage
+    let beforeDismiss: () -> Void
     @Environment(\.dismiss) private var dismiss
 
     func body(content: Content) -> some View {
@@ -716,7 +717,7 @@ struct LioSignInBackButton: ViewModifier {
             .background(LioSwipeBackEnabler().frame(width: 0, height: 0).accessibilityHidden(true))
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button { dismiss() } label: {
+                    Button { beforeDismiss(); dismiss() } label: {
                         Image(systemName: "chevron.backward").font(.body.weight(.semibold))
                     }
                     .accessibilityLabel(LioSignInBack.label(language))
@@ -728,7 +729,9 @@ struct LioSignInBackButton: ViewModifier {
 }
 
 extension View {
-    func lioSignInBackButton(_ language: LioLanguage) -> some View { modifier(LioSignInBackButton(language: language)) }
+    func lioSignInBackButton(_ language: LioLanguage, beforeDismiss: @escaping () -> Void = {}) -> some View {
+        modifier(LioSignInBackButton(language: language, beforeDismiss: beforeDismiss))
+    }
 }
 
 /// Keeps the edge swipe back working while the system back button is hidden: the navigation controller's pop

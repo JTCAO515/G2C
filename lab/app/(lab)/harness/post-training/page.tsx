@@ -8,7 +8,8 @@ import { when } from '../../../ui';
 
 export default async function PostTrainingPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const [params, matrices, jobs] = await Promise.all([searchParams, recentMatrices(), listPostTraining()]);
-  const sources = matrices.filter(eligibleSource);
+  const eligible = await Promise.all(matrices.map(eligibleSource));
+  const sources = matrices.filter((_, index) => eligible[index]);
   return (
     <>
       <p className="small"><Link href="/harness">← Harness 实验</Link></p>

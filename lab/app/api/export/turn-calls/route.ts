@@ -1,3 +1,4 @@
+import { roundMode } from '@/lib/models';
 // Per-call timing for one harness report's arms (e.g. the targeted-max A/C groups), so G2C can count, under its own
 // limits, how often a max turn was cut by the token cap, ran past a per-call time limit, or came back empty.
 // Timings, flags and question ids only; no answer text leaves the Lab.
@@ -20,6 +21,7 @@ export async function GET(request: Request) {
   const report = url.searchParams.get('report');
   if (!report) return new Response('report is required', { status: 400 });
   const limits = (url.searchParams.get('limits') || '60,90,150').split(',').map(Number).filter((n) => n > 0);
+  const mode = roundMode();
   const rows = await q<Row>(
     `select i.id as item_id, i.title, a.contestant_id, a.id as answer_id, r.question_id, qn.locale,
        jsonb_array_length(qn.turns) as turns, a.turn_calls, a.error, a.created_at,
@@ -30,8 +32,8 @@ export async function GET(request: Request) {
      join answers a on a.contestant_id = c.id
      join rounds r on r.id = a.round_id
      join questions qn on qn.id = r.question_id
-     where i.report_id = $1
-     order by i.idx, a.created_at`, [report]);
+     where i.report_id = $1 and r.data_mode = $2
+     order by i.idx, a.created_at`, [report, mode]);
   const arms = new Map<string, { item_id: string; title: string; answers: number; errors: string[]; calls: FlatCall[] }>();
   for (const row of rows) {
     const arm = arms.get(row.item_id) ?? { item_id: row.item_id, title: row.title, answers: 0, errors: [], calls: [] };
@@ -62,6 +64,7 @@ export async function GET(request: Request) {
     };
   };
   const body = {
+    data_mode: mode,
     report, limits_s: limits,
     note: 'calls = 每条游客消息一轮回答；targeted = 该轮命中定向 max 规则并按产品口径限 max_tokens；cut = 达到上限被截断且没重答；empty = 该轮回答正文为空；ms = 整轮耗时（含 low 重答）。retried = max 回答为空后 low 重答成功的轮数（#2506 口径），retry_ms 为重答本身耗时。errors 为整题失败（例如 max 轮超过 90 秒，或重答后仍没答出，后者另计 max_empty_failed），这些题不产生 calls。',
     arms: [...arms.values()].map((arm) => ({

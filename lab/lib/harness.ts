@@ -4,9 +4,9 @@
 // Markdown brief Claude turns into a change to the G2C repository. Nothing here edits the product.
 import { harnessMap } from './harness-map';
 import { CHECK_CATALOG } from './checks';
-import { LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, type Settings } from './config';
+import { LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, ROUND_SOURCES, type RoundSource, type Settings } from './config';
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release } from './db';
-import { available, callModel, fakeMode, parseJsonObject, pausedModels, pickReportReviewer, vendorOf } from './models';
+import { available, callModel, roundMode, parseJsonObject, pausedModels, pickReportReviewer, vendorOf } from './models';
 import { applyChange, describeInjection, isInjectChange, isPromptChange, parseInjection, parseSkillDraft, type Change, type Injection, type SkillDraft } from './harness-change';
 import { COMPARISON_MAX_ATTEMPTS, COMPARISON_REPEATS, HARNESS_COMPARISON_PAIRS, HARNESS_PAIRS } from './paired-evidence';
 import { G2C_PROMPTS, isG2cPrompt } from './g2c-prompts';
@@ -44,7 +44,7 @@ export type ReportReview = {
   model: string; status: 'reviewed' | 'unavailable'; summary: string; items: ReportReviewItem[];
 };
 export type HarnessReport = {
-  id: string; status: string; trigger: string; round_mark: number; window_rounds: number; evidence?: { data_mode?: 'fake' | 'real'; source_commit?: string; review?: ReportReview } | null; evidence_md: string | null;
+  id: string; status: string; trigger: string; round_mark: number; window_rounds: number; evidence?: { data_mode?: RoundSource; round_ids?: string[]; source_commit?: string; review?: ReportReview } | null; evidence_md: string | null;
   drafts: { model: string; text: string; error?: string }[] | null; summary: string | null; synthesizer: string | null;
   error: string | null; created_at: string; finished_at: string | null; synth_errors: { model: string; error: string }[] | null;
 };
@@ -61,6 +61,7 @@ export type QuestionPair = {
   sample_round: string | null;
 };
 export type PairedResult = {
+  data_mode?: RoundSource;
   n: number;
   delta: number | null;
   jury_delta: number | null;
@@ -93,10 +94,12 @@ const cut = (s: string | null | undefined, max: number) => (!s ? '' : s.length >
 
 /** Mean difference on completed rounds with shared jury scores and the matching baseline prompt. */
 export async function paired(contestantId: string, controlled = false): Promise<PairedResult> {
+  const mode = roundMode();
   const row = controlled
-    ? await one<PairedResult>(HARNESS_COMPARISON_PAIRS, [contestantId, BASE, JUDGE_MODELS])
-    : await one<PairedResult>(HARNESS_PAIRS, [contestantId, BASE]);
+    ? await one<PairedResult>(HARNESS_COMPARISON_PAIRS, [contestantId, BASE, JUDGE_MODELS, mode])
+    : await one<PairedResult>(HARNESS_PAIRS, [contestantId, BASE, mode]);
   return {
+    data_mode: row?.n ? mode : 'unknown',
     n: Number(row?.n ?? 0), delta: n0(row?.delta), jury_delta: n0(row?.jury_delta), composite: n0(row?.composite),
     base: n0(row?.base), latency_delta: n0(row?.latency_delta), sample_rounds: row?.sample_rounds ?? [],
     distinct_questions: row?.distinct_questions ?? 0, wins: row?.wins ?? 0, losses: row?.losses ?? 0,
@@ -107,18 +110,23 @@ export async function paired(contestantId: string, controlled = false): Promise<
 
 // ---------- evidence ----------
 export async function buildEvidence(windowRounds: number): Promise<{ data: Record<string, unknown>; markdown: string; rounds: number }> {
-  const recent = `(select id from rounds where status = 'done' order by created_at desc limit ${Math.max(10, Math.floor(windowRounds))})`;
+  const mode = roundMode();
+  const rounds = await q<{ id: string; data_mode: 'fake' | 'real' }>(
+    `select id, data_mode from rounds where status = 'done' and data_mode = $1
+     order by created_at desc, id desc limit $2`, [mode, Math.max(10, Math.floor(windowRounds))]);
+  const ids = rounds.map((round) => round.id);
+  const roundCount = ids.length;
+  const dataMode = rounds[0]?.data_mode ?? 'unknown';
   const md: string[] = [];
-  const roundCount = (await one<{ n: number }>(`select count(*)::int as n from ${recent} x`))?.n ?? 0;
 
   const board = await q<{ id: string; label: string; model: string; thinking: boolean; grp: string; harness_item: string | null; n: number; errors: number; composite: number | null; jury: number | null; rules: number | null; latency: number | null; out_tok: number | null }>(
     `select c.id, c.label, c.model, c.thinking, c.grp, c.harness_item, count(a.id)::int as n, count(a.error)::int as errors,
        avg(a.composite) filter (where a.jury_score is not null) as composite, avg(a.jury_score) as jury, avg(a.rule_rate) as rules, avg(a.latency_ms) as latency,
        avg(a.output_tokens) as out_tok
-     from contestants c join answers a on a.contestant_id = c.id and a.round_id in ${recent}
-     group by c.id order by composite desc nulls last`,
+     from contestants c join answers a on a.contestant_id = c.id and a.round_id = any($1::text[])
+     group by c.id order by composite desc nulls last`, [ids],
   );
-  md.push(`# 证据包\n\n窗口：最近 ${roundCount} 轮（每轮一道题；现役必答，提示词变体和命中条件的 harness 实验同题作答）。评委：Claude Opus 5.5、千问 4 Max，两位都评每份回答。分数 0–100；“现役”指 ${BASE}（${PRODUCTION_MODEL}，${thinkingMode(PRODUCTION_MODEL, true, PRODUCTION_DEPTH)}，现役提示词）。`);
+  md.push(`# 证据包\n\n数据来源：${dataMode}。窗口：最近 ${roundCount} 轮（每轮一道题；现役必答，提示词变体和命中条件的 harness 实验同题作答）。评委：Claude Opus 5.5、千问 4 Max，两位都评每份回答。分数 0–100；“现役”指 ${BASE}（${PRODUCTION_MODEL}，${thinkingMode(PRODUCTION_MODEL, true, PRODUCTION_DEPTH)}，现役提示词）。`);
   md.push('## 1. 选手总表（窗口内）\n\n| 选手 | 模型 | 类型 | 轮数 | 出错 | 综合 | 评审 | 代码检查通过率 | 平均延迟 s | 平均输出 token |\n|---|---|---|---|---|---|---|---|---|---|\n' +
     board.map((c) => `| ${c.label} (${c.id}) | ${c.model}${c.thinking ? ' 思考' : ''} | ${c.harness_item ? 'harness 实验' : c.id === BASE ? '现役' : c.grp === 'prod' ? '提示词变体' : `历史 ${c.grp}`} | ${c.n} | ${c.errors} | ${r1(n0(c.composite))} | ${r1(n0(c.jury))} | ${c.rules === null ? '—' : `${Math.round(Number(c.rules) * 100)}%`} | ${c.latency === null ? '—' : r1(Number(c.latency) / 1000)} | ${c.out_tok === null ? '—' : Math.round(Number(c.out_tok))} |`).join('\n'));
 
@@ -128,7 +136,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
     `select qn.scenario, qn.locale, count(distinct a.id)::int as n, avg(a.composite) as composite, ${dimSql}
      from answers a join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
      left join answer_scores s on s.answer_id = a.id
-     where a.round_id in ${recent} and a.contestant_id = $1 and a.jury_score is not null group by 1, 2 order by avg(a.composite) asc`, [BASE]);
+     where a.round_id = any($2::text[]) and a.contestant_id = $1 and a.jury_score is not null group by 1, 2 order by avg(a.composite) asc`, [BASE, ids]);
   md.push(`## 2. 现役按题型和语言（综合分升序；后面 ${DIMENSIONS.length} 列是评审维度均分，1–4）\n\n| 题型/语言 | 回答数 | 综合 | ${DIMENSIONS.map((d) => d.name).join(' | ')} |\n|${'---|'.repeat(DIMENSIONS.length + 3)}\n` +
     (cells.map((c) => `| ${SCENARIOS[c.scenario] ?? c.scenario}/${c.locale} | ${c.n} | ${r1(n0(c.composite))} | ${DIMENSIONS.map((d) => r1(n0(c[d.key]))).join(' | ')} |`).join('\n') || '暂无数据'));
 
@@ -139,7 +147,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
        avg((a.format_stats->>'headings')::float) as headings, avg((a.format_stats->>'messages')::float) as messages,
        avg((a.format_stats->>'links')::float) as links, avg((a.format_stats->>'bold')::float) as bold, avg(a.composite) as composite
      from answers a join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
-     where a.round_id in ${recent} and a.format_stats is not null and a.contestant_id = $1 group by 1, 2`, [BASE]);
+     where a.round_id = any($2::text[]) and a.format_stats is not null and a.contestant_id = $1 group by 1, 2`, [BASE, ids]);
   md.push('## 3. 现役的长度和版式（平均：全文字数或词数 / 第一句 / 列表项 / 标题 / 加粗 / 消息条数 / 链接）\n\n'
     + (fmtRows.length
       ? '| 题型/语言 | 回答数 | 版式 | 综合 |\n|---|---|---|---|\n' + fmtRows.map((r) =>
@@ -151,8 +159,8 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
     `select regexp_replace(e->>'id', '_[0-9]+$', '') as id, count(*)::int as n,
        sum(case when (e->>'passed')::boolean then 0 else 1 end)::int as failed
      from answers a, jsonb_array_elements(a.rule_checks) e
-     where a.round_id in ${recent} and a.rule_checks is not null and a.contestant_id = $1 group by 1 order by 1`,
-    [BASE],
+     where a.round_id = any($2::text[]) and a.rule_checks is not null and a.contestant_id = $1 group by 1 order by 1`,
+    [BASE, ids],
   );
   md.push('## 4. 现役的代码检查失败率\n\n| 检查 | 失败率 |\n|---|---|\n' +
     checks.map((c) => `| ${CHECK_CATALOG.find((x) => x.id === c.id)?.label ?? c.id} | ${c.n ? `${Math.round((c.failed / c.n) * 100)}%（${c.failed}/${c.n}）` : '—'} |`).join('\n'));
@@ -161,8 +169,8 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
   const worst = await q<{ id: string; round_id: string; final_text: string | null; composite: number; turns: string[]; scenario: string; locale: string; rule_checks: { label: string; passed: boolean }[] | null }>(
     `select a.id, a.round_id, a.final_text, a.composite, qn.turns, qn.scenario, qn.locale, a.rule_checks from answers a
      join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
-     where a.contestant_id = $1 and a.jury_score is not null and a.round_id in ${recent} order by a.composite asc limit 8`,
-    [BASE],
+     where a.contestant_id = $1 and a.jury_score is not null and a.round_id = any($2::text[]) order by a.composite asc limit 8`,
+    [BASE, ids],
   );
   const lows: string[] = [];
   for (const w of worst) {
@@ -188,25 +196,25 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
        select distinct on (qn.id) r.id, qn.id as question_id, qn.scenario, qn.locale, qn.turns, a.composite
        from rounds r join questions qn on qn.id = r.question_id
        join answers a on a.round_id = r.id and a.contestant_id = $1
-       where r.id in ${recent} and a.jury_score is not null
+       where r.id = any($2::text[]) and a.jury_score is not null
        order by qn.id, r.created_at desc, r.id desc
      ), ranked as (
        select *, row_number() over (partition by scenario, locale order by composite, id) as rank
        from cases
      )
-     select id, scenario, locale, turns from ranked order by rank, scenario, locale, id limit 36`, [BASE]);
+     select id, scenario, locale, turns from ranked order by rank, scenario, locale, id limit 36`, [BASE, ids]);
   md.push('## 候选 Skill 的问题样本（每道题仅列最近有效一轮）\n\n' +
     (skillCases.map((c) => `- ${c.id} · ${SCENARIOS[c.scenario] ?? c.scenario}/${c.locale} · ${cut(c.turns.join(' → '), 260)}`).join('\n') || '暂无有裁判分的问题样本。'));
 
   // Fact issues the judges flagged on live answers.
   const facts = await q<{ round_id: string; fact_issue: string }>(
     `select a.round_id, s.fact_issue from answer_scores s join answers a on a.id = s.answer_id
-     where a.contestant_id = $1 and a.round_id in ${recent} and s.fact_issue is not null and s.fact_issue <> '' order by a.created_at desc limit 12`,
-    [BASE],
+     where a.contestant_id = $1 and a.round_id = any($2::text[]) and s.fact_issue is not null and s.fact_issue <> '' order by a.created_at desc limit 12`,
+    [BASE, ids],
   );
   const factTotal = await one<{ n: number; flagged: number }>(
     `select count(distinct a.id)::int as n, count(distinct a.id) filter (where s.fact_issue is not null and s.fact_issue <> '')::int as flagged
-     from answers a join answer_scores s on s.answer_id = a.id where a.contestant_id = $1 and a.round_id in ${recent}`, [BASE]);
+     from answers a join answer_scores s on s.answer_id = a.id where a.contestant_id = $1 and a.round_id = any($2::text[])`, [BASE, ids]);
   md.push(`## 6. 评审标出的事实疑点（现役）\n\n${factTotal?.flagged ?? 0}/${factTotal?.n ?? 0} 份现役回答被至少一位评审标出事实疑点。最近的：\n` +
     facts.map((f) => `- ${f.round_id}：${cut(f.fact_issue, 200)}`).join('\n'));
 
@@ -228,7 +236,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
     `select rv.round_id, rv.note, rv.rewrite, rv.tie, c.label as picked, qn.turns from reviews rv
      join rounds r on r.id = rv.round_id join questions qn on qn.id = r.question_id
      left join answers a on a.id = rv.pick_answer_id left join contestants c on c.id = a.contestant_id
-     order by rv.created_at desc limit 15`);
+     where r.data_mode = $1 order by rv.created_at desc limit 15`, [mode]);
   md.push('## 8. JT 的要求和抽查\n\n' +
     (rules.length ? `要求（最高优先级）：\n${rules.map((r) => `- ${r.text}`).join('\n')}\n\n` : '还没有写要求。\n\n') +
     (reviews.length ? `抽查：\n${reviews.map((r) => `- ${r.round_id}（${cut(r.turns.join(' → '), 80)}）：${r.tie ? '打平' : r.picked ? `选了 ${r.picked}` : '没选'}${r.note ? `；意见：${r.note}` : ''}${r.rewrite ? `；改写：${cut(r.rewrite, 300)}` : ''}`).join('\n')}` : '还没有抽查记录。'));
@@ -236,13 +244,14 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
   // Earlier reports: what JT adopted or rejected, so analysts do not repeat rejected ideas.
   const past = await q<{ title: string; decision: string; note: string | null; test_result: PairedResult | null; created_at: string }>(
     `select i.title, i.decision, i.note, i.test_result, r.created_at from harness_items i join harness_reports r on r.id = i.report_id
-     where r.status = 'ready' order by r.created_at desc, i.idx limit 30`);
+     where r.status = 'ready' and r.evidence ? 'round_ids' and r.evidence->>'data_mode' = $1
+     order by r.created_at desc, i.idx limit 30`, [mode]);
   const decided = { adopt: '采纳', reject: '不采纳', later: '待定', pending: '未决定' } as Record<string, string>;
   md.push('## 9. 之前的 harness 报告\n\n' + (past.length
-    ? past.map((p) => `- [${decided[p.decision] ?? p.decision}] ${p.title}${p.test_result?.n ? `（${p.test_result.sample_rounds ? '同裁判配对' : '历史配对'} ${p.test_result.n} 轮，${p.test_result.delta! >= 0 ? '+' : ''}${r1(p.test_result.delta)}）` : ''}${p.note ? `；JT：${p.note}` : ''}`).join('\n')
+    ? past.map((p) => `- [${decided[p.decision] ?? p.decision}] ${p.title}${p.test_result?.data_mode === mode && p.test_result.n ? `（${p.test_result.sample_rounds ? '同裁判配对' : '历史配对'} ${p.test_result.n} 轮，${p.test_result.delta! >= 0 ? '+' : ''}${r1(p.test_result.delta)}）` : ''}${p.note ? `；JT：${p.note}` : ''}`).join('\n')
     : '这是第一份。'));
 
-  const data = { data_mode: fakeMode() ? 'fake' : 'real', source_commit: harnessMap.source_commit, rounds: roundCount, board, cells, checks, worst: worst.map((w) => w.round_id) };
+  const data = { data_mode: dataMode, round_ids: ids, source_commit: harnessMap.source_commit, rounds: roundCount, board, cells, checks, worst: worst.map((w) => w.round_id) };
   return { data, markdown: md.join('\n\n'), rounds: roundCount };
 }
 
@@ -276,7 +285,7 @@ export async function lookupExamples(cited: { round?: string; note?: string }[],
     if (!round || seen.has(round)) continue;
     seen.add(round);
     const qn = await one<{ id: string; scenario: string; locale: string; turns: string[] }>(
-      `select qn.id, qn.scenario, qn.locale, qn.turns from rounds r join questions qn on qn.id = r.question_id where r.id = $1`, [round]);
+      `select qn.id, qn.scenario, qn.locale, qn.turns from rounds r join questions qn on qn.id = r.question_id where r.id = $1 and r.data_mode = $2`, [round, roundMode()]);
     if (!qn) { out.push({ round, note: String(c.note ?? ''), found: false }); continue; }
     const live = await one<{ id: string; final_text: string | null; composite: number | null; rule_checks: { label: string; passed: boolean }[] | null }>(
       `select id, final_text, composite, rule_checks from answers where round_id = $1 and contestant_id = $2`, [round, BASE]);
@@ -759,7 +768,7 @@ export async function queueManualPrompt(
      insert into harness_items (id, report_id, idx, area, title, change, test_status, details, target)
      select item.id, report.id, item.idx, item.area, item.title, item.change, 'queued', item.details, $4::jsonb
      from report cross join jsonb_to_recordset($2::jsonb) as item(id text, idx int, area text, title text, change jsonb, details jsonb)`,
-    [id, json(items), json({ data_mode: fakeMode() ? 'fake' : 'real', source_commit: harnessMap.source_commit }), json([harnessMap.prompt_file])],
+    [id, json(items), json({ data_mode: 'unknown', round_ids: [], source_commit: harnessMap.source_commit }), json([harnessMap.prompt_file])],
   );
   return { id };
 }
@@ -773,7 +782,7 @@ const DECISION: Record<string, string> = { adopt: '采纳', reject: '不采纳',
 
 export function testLine(item: Pick<HarnessItem, 'test_status' | 'test_note' | 'test_result'> & { details?: ItemDetails | null }, rounds: number): string {
   const r = item.test_result;
-  const delta = r && r.n ? `${r.sample_rounds ? '同裁判配对' : '历史配对'} ${r.n} 轮，综合 ${r.delta! >= 0 ? '+' : ''}${r1(r.delta)}（${r1(r.base)} → ${r1(r.composite)}），评审 ${r.jury_delta! >= 0 ? '+' : ''}${r1(r.jury_delta)}${r.latency_delta === null ? '' : `，延迟 ${r.latency_delta >= 0 ? '+' : ''}${r1(r.latency_delta / 1000)} s`}` : '';
+  const delta = r && r.n ? `${ROUND_SOURCES[r.data_mode ?? 'unknown']} · ${r.sample_rounds ? '同裁判配对' : '历史配对'} ${r.n} 轮，综合 ${r.delta! >= 0 ? '+' : ''}${r1(r.delta)}（${r1(r.base)} → ${r1(r.composite)}），评审 ${r.jury_delta! >= 0 ? '+' : ''}${r1(r.jury_delta)}${r.latency_delta === null ? '' : `，延迟 ${r.latency_delta >= 0 ? '+' : ''}${r1(r.latency_delta / 1000)} s`}` : '';
   switch (item.test_status) {
     case 'queued': return '排队等待工作台实测';
     case 'running': return `工作台实测中（目标 ${item.details?.question_ids ? `每种问法 ${COMPARISON_REPEATS}` : rounds} 轮）${delta ? `：${delta}` : ''}`;
@@ -781,6 +790,11 @@ export function testLine(item: Pick<HarnessItem, 'test_status' | 'test_note' | '
     case 'invalid': return `工作台测不了：${item.test_note ?? ''}`;
     default: return '工作台不实测这类改动（只测提示词块和注入）';
   }
+}
+
+// Older reports labelled the environment when the report was generated. Only a pinned round window establishes provenance.
+export function reportMode(report: HarnessReport) {
+  return report.evidence?.round_ids?.length ? report.evidence.data_mode ?? 'unknown' : 'unknown';
 }
 
 export async function exportAgentPacket(id: string, opts: { all?: boolean; origin?: string } = {}) {
@@ -801,7 +815,7 @@ export async function exportAgentPacket(id: string, opts: { all?: boolean; origi
     lab_url: opts.origin ? `${opts.origin}/harness/${id}` : null,
     review_scope: opts.all ? 'all_non_rejected' : 'adopted_only',
     evidence: {
-      mode: report.evidence?.data_mode ?? 'unknown',
+      mode: reportMode(report),
       snapshot_commit: report.evidence?.source_commit ?? null,
       completed_rounds_in_window: report.window_rounds,
       summary: report.summary,
@@ -820,7 +834,7 @@ export async function exportAgentPacket(id: string, opts: { all?: boolean; origi
       })),
       examples: item.details?.examples ?? [],
       baseline_prompt_id: item.baseline_prompt_id, experiment_prompt_id: item.prompt_id,
-      lab_test: { status: item.test_status, note: item.test_note, result: item.test_result },
+      lab_test: { status: item.test_status, data_mode: item.test_result?.data_mode ?? 'unknown', note: item.test_note, result: item.test_result },
       product_validation: 'unrun',
     })),
   };
@@ -848,7 +862,7 @@ export async function exportMarkdown(id: string, opts: { all?: boolean; origin?:
       '- 工作台实测覆盖回答提示词和按题型的注入（只在命中条件的题上和现役配对）。新配对结果使用同轮、同裁判、同评分维度，基线固定为实验创建时的提示词。历史配对采用当时的评分口径。',
       '- 注入里的事实卡由模型起草、评委无法上网核实：落进产品前逐条对官方来源核对，核对不了的删掉或改成核验路径。',
       '- 先复现问题和核对目标文件，再落最小改动。以相同的题保留原失败和改后证据，另挑几道相似和边界题验证。回报实际差值、失败和未验证项。',
-      `- Lab 本报告的数据来源：${report.evidence?.data_mode ?? '历史报告未记录'}。G2C 工具、真实数据和端到端验收需要在实现后执行。`,
+      `- Lab 本报告的数据来源：${reportMode(report)}。G2C 工具、真实数据和端到端验收需要在实现后执行。`,
     ].join('\n'),
   ];
   const review = report.evidence?.review;

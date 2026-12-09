@@ -2060,6 +2060,7 @@ private func developmentCleanupHash(_ value: Data) -> String {
                 LioDeviceDefaultsCleanup.erase()
                 // #1741: the nationality now lives under this account's own key; only this account's is removed.
                 LioNationalityStore.erase(account: scope.account.uuidString)
+                try LioLocationConsentStore.eraseWithdrawal(environment: scope.environment, account: scope.account)
                 LioWakeReceipt().erase(for: .init(environment: scope.environment, account: scope.account))
                 // #1689 / #1922: the sight booking reminders this account set, waiting and shown; other notifications,
                 // other accounts' reminders and reminders set before #1922 stay.
@@ -2099,6 +2100,7 @@ private func developmentCleanupHash(_ value: Data) -> String {
                 // #1741 / #1689: the same holds for the account's nationality and the sight booking reminders:
                 // remove again (harmless), then read back and fail the step if anything is left.
                 LioNationalityStore.erase(account: scope.account.uuidString)
+                try LioLocationConsentStore.eraseWithdrawal(environment: scope.environment, account: scope.account)
                 guard LioNationalityStore.isAbsent(account: scope.account.uuidString) else { throw CleanupFailure.unavailable }
                 let wakeReceipt = LioWakeReceipt()
                 let wakeScope = LioWakeReceipt.Scope(environment: scope.environment, account: scope.account)

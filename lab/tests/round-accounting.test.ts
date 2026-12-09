@@ -1,0 +1,204 @@
+import assert from 'node:assert/strict';
+import { registerHooks } from 'node:module';
+import { extname } from 'node:path';
+import { test } from 'node:test';
+import { PGlite } from '@electric-sql/pglite';
+import type { Matrix } from '../lib/matrix.ts';
+import type { Question } from '../lib/engine.ts';
+
+// Production runs in Next's bundler. Resolve its extensionless local imports and bundled JSON in Node's test process.
+const source = new URL('../lib/', import.meta.url).href;
+registerHooks({
+  resolve(specifier, context, next) {
+    if (context.parentURL?.startsWith(source) && specifier.startsWith('.')) {
+      if (!extname(specifier)) return next(specifier + '.ts', context);
+      if (specifier.endsWith('.json')) return { ...next(specifier, context), importAttributes: { type: 'json' } };
+    }
+    return next(specifier, context);
+  },
+});
+
+test('concurrent last seat, failures and stored evidence survive a mode change in the same database', async (t) => {
+  const pg = new PGlite();
+  // The application SQL and schema run unchanged. Bind its connection to this in-memory database even if the shell
+  // running the test has a DATABASE_URL. Refuse every outgoing request, including during the real-mode readback.
+  let loseReceipt = false;
+  Object.assign(globalThis, { __labRunner: Promise.resolve(async (sql: string, params = []) => {
+    if (loseReceipt && sql.startsWith('update usage set failures')) throw new Error('simulated accounting interruption');
+    return (await pg.query(sql, params)).rows;
+  }) });
+  t.mock.method(globalThis, 'fetch', () => { throw new Error('network disabled in regression test'); });
+  process.env.LAB_FAKE_MODELS = '1';
+  try {
+    const { callModel, ModelUnavailable } = await import('../lib/models.ts');
+    const { getSettings, saveSettings, one, q } = await import('../lib/db.ts');
+    const { PRODUCTION_MODEL } = await import('../lib/config.ts');
+    const { runRound, leaderboard, pickQuestion } = await import('../lib/engine.ts');
+    const { buildEvidence, exportAgentPacket } = await import('../lib/harness.ts');
+    const input = { model: PRODUCTION_MODEL, purpose: 'answer' as const, system: 'test', messages: [],
+      context: { model: PRODUCTION_MODEL, locale: 'en', turns: ['hello'] } };
+    const settings = await getSettings();
+
+    await t.test('failed and unacknowledged attempts retain their seats; eight contenders share one remaining seat', async () => {
+      // An invalid historical configuration must not become an unlimited SQL reservation.
+      await q("update settings set value = jsonb_set(value, '{dailyCallLimit}', to_jsonb('invalid'::text)) where key = 'main'");
+      await assert.rejects(callModel(input), /每日调用上限配置无效/);
+      assert.equal(await one('select calls from usage where model = $1', [PRODUCTION_MODEL]), undefined);
+      // One known model failure still consumes one call. Of the next eight contenders only one can reserve seat two.
+      await saveSettings({ dailyCallLimit: 2, liveCallLimit: 2 });
+      await assert.rejects(callModel({ ...input, context: {} }), TypeError);
+      const all = await Promise.allSettled(Array.from({ length: 8 }, () => callModel(input)));
+      assert.equal(all.filter(r => r.status === 'fulfilled').length, 1);
+      for (const r of all) if (r.status === 'rejected') assert.ok(r.reason instanceof ModelUnavailable);
+      const used = await one('select calls, failures, output_tokens from usage where model = $1', [PRODUCTION_MODEL]);
+      assert.equal(used?.calls, 2);
+      assert.equal(used?.failures, 1);
+      assert.ok(Number(used?.output_tokens) > 0);
+      // A reservation with an unknown outcome has no completion counters and must still count against the cap.
+      await saveSettings({ dailyCallLimit: 3, liveCallLimit: 3 });
+      loseReceipt = true;
+      await assert.rejects(callModel(input), /simulated accounting interruption/);
+      loseReceipt = false;
+      await assert.rejects(callModel(input), ModelUnavailable);
+      assert.deepEqual(await one('select calls, failures from usage where model = $1', [PRODUCTION_MODEL]), { calls: 3, failures: 1 });
+    });
+
+    await t.test('ten simulated rounds stay simulated across mode switches, old rows stay unknown', async () => {
+      await saveSettings(settings);
+      const question = await one<Question>("select * from questions where jsonb_array_length(turns) = 1 limit 1");
+      assert.ok(question);
+      const roundIds = [];
+      for (let i = 0; i < 10; i++) roundIds.push(await runRound(question, settings));
+      const fake = await buildEvidence(10);
+      assert.equal(fake.rounds, 10);
+      assert.equal(fake.data.data_mode, 'fake');
+      assert.deepEqual(new Set(fake.data.round_ids as string[]), new Set(roundIds));
+
+      // Older writers did not set a mode. Preserve that row for history but never count it as model evidence.
+      await q("insert into rounds (id, question_id, status) values ('old', $1, 'done')", [question.id]);
+      assert.equal((await one("select data_mode from rounds where id = 'old'"))?.data_mode, 'unknown');
+      await q("insert into harness_reports (id, status, trigger, evidence) values ('legacy', 'ready', 'manual', $1::jsonb), ('saved', 'ready', 'manual', $2::jsonb)",
+        [JSON.stringify({ data_mode: 'real' }), JSON.stringify(fake.data)]);
+
+      process.env.LAB_FAKE_MODELS = '0';
+      assert.equal((await pickQuestion(question.id))?.runs, 0);
+      const real = await buildEvidence(10);
+      assert.equal(real.rounds, 0);
+      assert.equal(real.data.data_mode, 'unknown');
+      assert.deepEqual(real.data.board, []);
+      assert.ok((await leaderboard()).every(row => row.n === 0));
+      assert.equal((await exportAgentPacket('legacy'))?.evidence.mode, 'unknown');
+      assert.equal((await exportAgentPacket('saved'))?.evidence.mode, 'fake');
+      assert.equal((await one("select count(*)::int as n from rounds where data_mode = 'fake'"))?.n, 10);
+
+      // A stored real-mode fixture exercises cohort selection only; it is not a real provider run.
+      await q("insert into rounds (id, question_id, status, data_mode) values ('real-fixture', $1, 'done', 'real')", [question.id]);
+      const mixed = await buildEvidence(10);
+      assert.equal(mixed.data.data_mode, 'real');
+      assert.deepEqual(mixed.data.round_ids, ['real-fixture']);
+    });
+    await t.test('question bank, baseline moving average and weak replay use only completed rounds of the selected mode', async (t) => {
+      const { QUESTION_EVIDENCE } = await import('../lib/question-evidence.ts');
+      const { LIVE_ID } = await import('../lib/config.ts');
+      await q("update questions set status = 'retired'");
+      await q(`insert into questions (id, source, author, locale, scenario, turns, runs, avg_score)
+        values ('fake-weak', 'manual', 'fixture', 'en', 'a', '["A"]', 100, 1),
+               ('real-weak', 'manual', 'fixture', 'en', 'b', '["B"]', 100, 99)`);
+      await q(`insert into rounds (id, question_id, status, data_mode, created_at) values
+        ('fa', 'fake-weak', 'done', 'fake', '2025-01-01'), ('fb', 'real-weak', 'done', 'fake', '2025-01-01'),
+        ('old-weak', 'real-weak', 'done', 'unknown', '2025-01-02'),
+        ('r1', 'real-weak', 'done', 'real', '2025-01-01'), ('r2', 'real-weak', 'done', 'real', '2025-01-02'),
+        ('r3', 'real-weak', 'done', 'real', '2025-01-03'), ('r4', 'real-weak', 'done', 'real', '2025-01-04'),
+        ('failed-weak', 'fake-weak', 'failed', 'real', '2025-01-01'), ('mx-weak', 'fake-weak', 'matrix_done', 'real', '2025-01-01')`);
+      await q(`insert into answers (id, round_id, contestant_id, blind_label, transcript, composite)
+        select 'a-' || rid, rid, $1, 'A', '[]', score from (values
+          ('fa', 1), ('fb', 100), ('old-weak', 4), ('r1', 80), ('r2', null), ('r3', 90), ('r4', 40),
+          ('failed-weak', 0), ('mx-weak', 0)) f(rid, score)`, [LIVE_ID]);
+      const readBank = (mode: string) => q(`${QUESTION_EVIDENCE} select id, runs, avg_score from mode_questions
+        where id in ('fake-weak', 'real-weak') order by avg_score asc nulls last`, [mode]);
+      const [real, unplayed] = await readBank('real');
+      assert.equal(real.id, 'real-weak');
+      assert.equal(real.runs, 4);
+      assert.ok(Math.abs(real.avg_score - ((80 * 0.6 + 90 * 0.4) * 0.6 + 40 * 0.4)) < 1e-10);
+      assert.deepEqual(unplayed, { id: 'fake-weak', runs: 0, avg_score: null });
+      assert.deepEqual(await readBank('fake'), [
+        { id: 'fake-weak', runs: 1, avg_score: 1 }, { id: 'real-weak', runs: 1, avg_score: 100 },
+      ]);
+      t.mock.method(Math, 'random', () => 0.6); // Exercise the actual weak-question scheduler branch.
+      process.env.LAB_FAKE_MODELS = '0';
+      assert.equal((await pickQuestion())?.id, 'real-weak');
+      process.env.LAB_FAKE_MODELS = '1';
+      assert.equal((await pickQuestion())?.id, 'fake-weak');
+    });
+
+    await t.test('historical matrices keep original answers but require consistent stored round provenance to score and recommend', async () => {
+      const { benchmarkConclusion, matrixEvidence, readMatrix } = await import('../lib/matrix.ts');
+      const { postTrainingEvidence } = await import('../lib/post-training.ts');
+      const questions = await q<Question>('select * from questions order by id limit 10');
+      const ids = questions.map((_, i) => 'matrix-history-' + i);
+      const plan: Matrix = {
+        id: 'history', createdAt: '', question: questions[0], hypothesis: 'offline fixture', minimumDelta: 1,
+        repeats: ids.length, rounds: ids, state: 'done', message: null, rules: [], jury: [], today: '', tomorrow: '',
+        variants: [{ key: 'base', title: 'base', promptId: 'p', blockText: {} }], sourceCommit: 'fixture', fake: false,
+        cells: [{ id: 'history-cell', model: PRODUCTION_MODEL, name: 'fixture', depth: 'off', variant: 'base', promptId: 'p' }],
+        suite: { kind: 'depth', version: 'fixture', questions },
+      };
+      await q('insert into settings (key, value) values ($1, $2::jsonb)', ['matrix:history', JSON.stringify(plan)]);
+      // Omit data_mode exactly as the pre-provenance writer did.
+      await q(`insert into rounds (id, question_id, status)
+        select id, qid, 'matrix_done' from unnest($1::text[], $2::text[]) r(id, qid)`, [ids, questions.map((row) => row.id)]);
+      await q(`insert into answers (id, round_id, contestant_id, blind_label, transcript, final_text,
+          rule_checks, rule_rate, turns, first_token_ms, turn_ms, input_tokens, output_tokens)
+        select 'a-' || id, id, 'history-cell', 'A', '[]', 'Fixture answer', '[]', 1, 1, 40, 90, 8, 8
+        from unnest($1::text[]) id`, [ids]);
+      await q(`insert into answer_scores (answer_id, judge_model, dims, overall)
+        select 'a-' || id, judge, '{"accuracy":4,"task":4,"concrete":4,"reading":4,"format":4,"followup":4}', 100
+        from unnest($1::text[]) id cross join (values ('fixture-j1'), ('fixture-j2')) j(judge)`, [ids]);
+      const saved = await readMatrix('history');
+      assert.ok(saved);
+      const old = await matrixEvidence(saved);
+      assert.equal(old.mode, 'unknown');
+      assert.equal(old.historyAnswers.length, 10);
+      assert.equal(old.rounds[0].data_mode, 'unknown');
+      assert.equal(old.answers.length, 0);
+      assert.deepEqual(old.pairs, []);
+      assert.equal(benchmarkConclusion(saved, old)?.winner, null);
+      // Change only the declared source of the synthetic rows to test positive and mixed readback, without a provider.
+      await q("update rounds set data_mode = 'real' where id = any($1::text[])", [ids]);
+      const real = await matrixEvidence(saved);
+      assert.equal(real.mode, 'real');
+      assert.deepEqual(real.pairs.map((pair) => pair.n), [10, 10]);
+      assert.equal(benchmarkConclusion(saved, real)?.winner?.cell.id, 'history-cell');
+      await q("update rounds set data_mode = 'fake' where id = $1", [ids[0]]);
+      const mixed = await matrixEvidence(saved);
+      assert.equal(mixed.mode, 'mixed');
+      assert.equal(mixed.historyAnswers.length, 10);
+      assert.equal(mixed.answers.length, 0);
+      assert.deepEqual(mixed.pairs, []);
+      assert.equal(benchmarkConclusion(saved, mixed)?.winner, null);
+      const holdout = await postTrainingEvidence({
+        id: 'job', sourceId: saved.id, matrixId: saved.id, fake: false, createdAt: '', teacher: 'fixture',
+        sourceCommit: saved.sourceCommit, stage: 'holdout', holdout: questions, holdoutFingerprint: 'fixture',
+        artifact: null, review: null, error: null, training: [{
+          id: 'e1', questionId: questions[0].id, roundId: ids[0], model: PRODUCTION_MODEL, scenario: 'fixture',
+          locale: 'en', question: ['A'], weaker: 'A', stronger: 'B', delta: 3, accuracyDelta: 0, weakerFailedChecks: [],
+        }],
+      });
+      assert.equal(holdout.mode, 'mixed');
+      assert.equal(holdout.decision, 'inconclusive');
+      assert.deepEqual(holdout.transfer, []);
+      const missing = await matrixEvidence({ ...saved, rounds: [...ids, 'absent'] });
+      assert.equal(missing.mode, 'unknown');
+      assert.deepEqual(missing.pairs, []);
+      await q("update rounds set data_mode = 'fake' where id = any($1::text[])", [ids]);
+      const fakePlan = { ...saved, fake: true };
+      const fake = await matrixEvidence(fakePlan);
+      assert.equal(fake.mode, 'fake');
+      assert.deepEqual(fake.pairs.map((pair) => pair.n), [10, 10]);
+      assert.equal(benchmarkConclusion(fakePlan, fake)?.winner, null);
+    });
+
+  } finally {
+    await pg.close();
+  }
+});

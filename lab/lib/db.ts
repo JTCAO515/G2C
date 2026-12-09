@@ -32,6 +32,9 @@ const SCHEMA = [
     id text primary key, question_id text not null, status text not null, disagreement double precision,
     needs_review boolean not null default false, review_reason text, reviewed boolean not null default false,
     error text, created_at timestamptz not null default now())`,
+  // Rows from a deployment predating per-round provenance cannot be attributed to a provider.
+  `alter table rounds add column if not exists data_mode text not null default 'unknown'
+     check (data_mode in ('fake', 'real', 'unknown'))`,
   `create table if not exists answers (
     id text primary key, round_id text not null, contestant_id text not null, prompt_id text,
     blind_label text not null, transcript jsonb not null, final_text text, error text, latency_ms int,

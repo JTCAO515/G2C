@@ -358,9 +358,13 @@ struct LioTabBarHost: UIViewRepresentable {
     let toolsShown: Bool
     @Binding var selection: LioTab
     let reselect: (LioTab) -> Void
+    /// The sign-in hand-off's clock (SPEC §10). The bar lives in its own hosting controller, which does not inherit
+    /// SwiftUI's environment, so it is handed over explicitly.
+    @Environment(\.lioHandoffFrame) private var handoff
 
     private var bar: LioFloatingTabBar {
-        LioFloatingTabBar(language: language, toolsShown: toolsShown, selection: $selection, reselect: reselect)
+        LioFloatingTabBar(language: language, toolsShown: toolsShown, selection: $selection, reselect: reselect,
+                          handoff: handoff)
     }
 
     func makeUIView(context: Context) -> Container { Container(rootView: bar) }
@@ -446,6 +450,8 @@ struct LioFloatingTabBar: View {
     @Binding var selection: LioTab
     /// A tap on the tab that is already selected.
     var reselect: (LioTab) -> Void = { _ in }
+    /// SPEC §10: after signing in the tabs come in at 0.40 and the round Ask Lio button at 0.44.
+    var handoff: LioHandoffFrame? = nil
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -460,12 +466,15 @@ struct LioFloatingTabBar: View {
             .frame(maxWidth: .infinity)
             .frame(height: LioGlassMetrics.tabHeight)
             .lioFloatingSurface(Capsule(), interactive: true, style: .clear)
+            .lioHandoffEntrance(.tabBar)
             askLio
                 .frame(width: LioGlassMetrics.tabHeight, height: LioGlassMetrics.tabHeight)
                 .lioFloatingSurface(Circle(), interactive: true, style: .clear)
+                .lioHandoffEntrance(.askLio)
         }
         .lioFloatingGroup()
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        .environment(\.lioHandoffFrame, handoff)
     }
 
     private func select(_ tab: LioTab) {

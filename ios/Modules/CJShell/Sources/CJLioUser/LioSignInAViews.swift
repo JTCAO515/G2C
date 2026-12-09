@@ -254,15 +254,19 @@ struct LioSignInAAvatar: View {
     @State private var pressStart: Date?
     @State private var longFired = false
 
-    private var paused: Bool { LioSignInAMotionState(reduceMotion: reduceMotion, phase: phase).paused }
+    @Environment(\.signInEntranceProgress) private var entrance
+    /// "Lio comes home" (SPEC §10): happy, then eyes open; the float settles; no blinks.
+    @Environment(\.lioHandoffFrame) private var handoff
+    /// Still while the splash hands over (SPEC §9): the float and the blinks start once the transition ends.
+    private var paused: Bool { LioSignInAMotionState(reduceMotion: reduceMotion, phase: phase).paused || entrance < 1 }
     private var scale: CGFloat { size / LioSignInAMetrics.avatar }
 
     var body: some View {
-        let face = model.face
+        let face = handoff?.face ?? model.face
         TimelineView(.animation(minimumInterval: 1.0 / 60, paused: paused)) { context in
             let time = clock.elapsed(at: context.date)
             let lift = -(float ?? LioSignInAMetrics.floatHeight * scale)
-                * (1 - cos(2 * .pi * time / LioSignInAMetrics.floatPeriod)) / 2
+                * (1 - cos(2 * .pi * time / LioSignInAMetrics.floatPeriod)) / 2 * (handoff?.float ?? 1)
             ZStack(alignment: .bottom) {
                 shadow
                 head(face)
@@ -285,8 +289,8 @@ struct LioSignInAAvatar: View {
         .accessibilityHidden(true)
         .onAppear { clock.run(!paused) }
         .onChange(of: paused) { _, now in clock.run(!now) }
-        .task(id: phase == .active) {
-            guard phase == .active else { model.stop(); return }
+        .task(id: phase == .active && entrance >= 1 && handoff == nil) {
+            guard phase == .active, entrance >= 1, handoff == nil else { model.stop(); return }
             await model.blinkLoop()
         }
         .onDisappear { model.stop() }
@@ -810,6 +814,8 @@ struct LioSignInAPrimary: View {
     var busy = false
     /// Conditions not met yet: dimmed and not tappable (SPEC §8).
     var enabled = true
+    /// SPEC §10, the welcome page's Sign in: pressed it shrinks and darkens; busy it spins and says "Signing in…".
+    var busyTitle: String?
     let identifier: String
     let action: () -> Void
     @ScaledMetric(relativeTo: .body) private var height = LioSignInAMetrics.fieldHeight
@@ -817,8 +823,10 @@ struct LioSignInAPrimary: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 8) {
-                if busy { ProgressView().tint(.white).accessibilityHidden(true) }
-                Text(title)
+                if busy {
+                    if busyTitle != nil { LioSignInASpinner() } else { ProgressView().tint(.white).accessibilityHidden(true) }
+                }
+                Text(busy ? busyTitle ?? title : title)
                     .lioSignInAFont(17, .semibold)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
@@ -827,14 +835,14 @@ struct LioSignInAPrimary: View {
             .padding(.vertical, 8)
             .frame(maxWidth: .infinity, minHeight: height)
             .background {
-                RoundedRectangle(cornerRadius: LioSignInAMetrics.fieldRadius, style: .continuous)
-                    .fill(LioSignInAPalette.color(LioSignInAColors.primary, enabled || busy ? 1 : LioSignInAColors.primaryDimmed))
+                LioSignInAPrimaryFill(alpha: enabled || busy ? 1 : LioSignInAColors.primaryDimmed,
+                                      pressable: busyTitle != nil)
                     .shadow(color: Color(white: 0, opacity: LioSignInAMetrics.fieldShadow.alpha),
                             radius: LioSignInAMetrics.fieldShadow.blur / 2, y: LioSignInAMetrics.fieldShadow.y)
             }
             .contentShape(RoundedRectangle(cornerRadius: LioSignInAMetrics.fieldRadius, style: .continuous))
         }
-        .buttonStyle(LioSignInPressStyle())
+        .buttonStyle(LioSignInAPrimaryPressStyle(pressable: busyTitle != nil))
         .disabled(busy || !enabled)
         .accessibilityIdentifier(identifier)
     }
@@ -860,6 +868,8 @@ struct LioSignInAMessage: View {
 
 /// Wordmark and BETA tag.
 struct LioSignInAWordmark: View {
+    /// 24 on the sign-in page, 30 on the splash (SPEC §2, §9).
+    var nameSize: CGFloat = 24
     @ScaledMetric(relativeTo: .caption2) private var badgeX: CGFloat = 6
     @ScaledMetric(relativeTo: .caption2) private var badgeY: CGFloat = 3
 
@@ -878,7 +888,7 @@ struct LioSignInAWordmark: View {
     }
 
     private var name: some View {
-        Text("Go2China").lioSignInAFont(24, .bold, relativeTo: .title2).foregroundStyle(Color.white)
+        Text("Go2China").lioSignInAFont(nameSize, .bold, relativeTo: .title2).foregroundStyle(Color.white)
             .fixedSize()
     }
 

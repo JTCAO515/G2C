@@ -43,36 +43,49 @@ def shorten(text, limit=REPLY_CHARACTERS):
     return text if len(text) <= limit else text[:limit - 1].rstrip() + ELLIPSIS
 
 
-def memory_ever_withdrawn(database, binding):
-    """True when any Memory item of this scope was paused, withdrawn or erased, or the read fails."""
+# The current item covers legacy disabled rows without a management action. The
+# immutable action receipt survives resume. The erasure fence survives cleanup.
+_REPLY_ALLOWED = (
+    "NOT EXISTS(SELECT 1 FROM cj_memory_item WHERE scope=%(scope)s AND status IN ('disabled','withdrawn')) "
+    "AND NOT EXISTS(SELECT 1 FROM cj_memory_management_action WHERE scope=%(scope)s AND operation IN ('pause','withdraw')) "
+    "AND NOT EXISTS(SELECT 1 FROM cj_memory_erasure_fence WHERE scope_digest=%(digest)s)"
+)
+
+
+def visible_replies(database, binding, message_ids):
+    """Completed reply text by original message, or None when the scope's history must be withheld."""
+    if not message_ids:
+        return {}
+    params = dict(scope=binding.scope, digest=sha256(binding.scope.encode()).hexdigest())
     try:
         with database.connect(binding.scope) as db:
-            disabled, erased = db.execute(
-                "SELECT EXISTS(SELECT 1 FROM cj_memory_item WHERE scope=%s AND status IN ('disabled','withdrawn')),"
-                'EXISTS(SELECT 1 FROM cj_memory_erasure_fence WHERE scope_digest=%s)',
-                (binding.scope, sha256(binding.scope.encode()).hexdigest())).fetchone()
-        return bool(disabled or erased)
+            if not db.execute('SELECT ' + _REPLY_ALLOWED, params).fetchone()[0]:
+                return None
     except DatabaseError:
         logging.getLogger('cj_usage.audit').info('LIO_ASSISTANT_CONTEXT_SKIPPED reason=memory_state_unavailable')
-        return True
+        return None
+
+    # A pause may commit after the first check. Decide whether to return the
+    # non-null event text in the same statement that reads it.
+    with database.connect(binding.scope) as db:
+        rows = db.execute(
+            'SELECT m.message_id,CASE WHEN ' + _REPLY_ALLOWED + ' THEN e.value END '
+            'FROM cj_message_receipt m JOIN cj_run_record r USING(scope,run_id) '
+            'JOIN cj_run_event e USING(scope,run_id) WHERE m.scope=%(scope)s AND m.conversation_id=%(conversation)s '
+            "AND m.generation=%(generation)s AND m.sequence<%(sequence)s AND m.message_id=ANY(%(ids)s) "
+            "AND r.status='completed' AND e.kind='text_delta' ORDER BY m.sequence,e.sequence",
+            dict(params, conversation=binding.conversation_id, generation=binding.generation,
+                 sequence=binding.message_sequence, ids=list(message_ids))).fetchall()
+    replies = {}
+    for message_id, value in rows:
+        if value is None:
+            return None
+        replies[message_id] = replies.get(message_id, '') + value
+    return replies
 
 
 def read_replies(database, binding, message_ids):
-    """Visible text of completed RUNs answering these originals, in this conversation only."""
-    if not message_ids or memory_ever_withdrawn(database, binding):
-        return {}
-    with database.connect(binding.scope) as db:
-        rows = db.execute(
-            'SELECT m.message_id,e.value FROM cj_message_receipt m JOIN cj_run_record r USING(scope,run_id) '
-            'JOIN cj_run_event e USING(scope,run_id) WHERE m.scope=%s AND m.conversation_id=%s '
-            "AND m.generation=%s AND m.sequence<%s AND m.message_id=ANY(%s) AND r.status='completed' "
-            "AND e.kind='text_delta' ORDER BY m.sequence,e.sequence",
-            (binding.scope, binding.conversation_id, binding.generation, binding.message_sequence,
-             list(message_ids))).fetchall()
-    replies = {}
-    for message_id, value in rows:
-        replies[message_id] = replies.get(message_id, '') + value
-    return replies
+    return visible_replies(database, binding, message_ids) or {}
 
 
 def interleave(history, texts, refs, replies, *, turns=ASSISTANT_TURNS):

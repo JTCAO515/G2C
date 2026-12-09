@@ -1,3 +1,4 @@
+import { roundMode } from '@/lib/models';
 import Link from 'next/link';
 import { isLive } from '@/lib/config';
 import { q } from '@/lib/db';
@@ -50,7 +51,7 @@ export default async function SpeedPage({ searchParams }: { searchParams: Promis
            a.reasoning_tokens::float / ${perTurn} as reasoning_turn, a.cached_tokens::float / ${perTurn} as cached_turn
          from answers a join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
          join contestants c on c.id = a.contestant_id
-         where a.error is null and a.latency_ms is not null and c.prompt_id in (select id from prompts where author = 'repo')
+         where r.data_mode = $2 and a.error is null and a.latency_ms is not null and c.prompt_id in (select id from prompts where author = 'repo')
            and a.created_at > now() - make_interval(days => $1))
        select model, thinking, depth, count(*)::int as n, avg(composite) as score,
          percentile_cont(0.5) within group (order by turn_ms) as p50, percentile_cont(0.9) within group (order by turn_ms) as p90,
@@ -59,16 +60,16 @@ export default async function SpeedPage({ searchParams }: { searchParams: Promis
          avg(out_turn) as out_turn, avg(in_turn) as in_turn, avg(reasoning_turn) as reasoning_turn, avg(cached_turn) as cached_turn,
          avg(case when first_token_ms is not null and turn_ms > first_token_ms + 200 then out_turn / ((turn_ms - first_token_ms) / 1000.0) end) as tps
        from x group by model, thinking, depth`,
-      [window]),
+      [window, roundMode()]),
     q<SlowRow>(
       `select r.id as round_id, c.label, c.model, c.thinking, ${turnMs} as turn_ms, a.first_token_ms,
          a.output_tokens::float / ${perTurn} as out_turn, a.reasoning_tokens::float / ${perTurn} as reasoning_turn,
          ${perTurn} as turns, a.created_at, qn.turns as question
        from answers a join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
        join contestants c on c.id = a.contestant_id
-       where a.error is null and a.latency_ms is not null and a.created_at > now() - make_interval(days => $1)
+       where r.data_mode = $2 and a.error is null and a.latency_ms is not null and a.created_at > now() - make_interval(days => $1)
        order by ${turnMs} desc limit 15`,
-      [window]),
+      [window, roundMode()]),
     q<SpendRow>(
       `select model, sum(calls)::int as calls, sum(failures)::int as failures, sum(input_tokens)::text as input_tokens,
          sum(output_tokens)::text as output_tokens from usage where day >= $1 group by model order by model`,
