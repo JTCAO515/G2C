@@ -15,25 +15,38 @@ import SwiftUI
 
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored public let key: String
+    /// False on the offline view (#2854): it reads the account's value and keeps a change for that visit only.
+    @ObservationIgnored private let persists: Bool
 
     public var value: String {
         didSet {
-            guard value != oldValue else { return }
+            guard persists, value != oldValue else { return }
             if value.isEmpty { defaults.removeObject(forKey: key) } else { defaults.set(value, forKey: key) }
         }
     }
 
     /// `account` is the signed-in account's id; nil (signed out, previews) keeps the device-wide key and neither
     /// migrates nor removes it.
-    public init(account: String?, defaults: UserDefaults = .standard) {
+    public convenience init(account: String?, defaults: UserDefaults = .standard) {
+        self.init(account: account, defaults: defaults, persists: true)
+    }
+
+    /// The offline view's read-only copy (#2854): nothing is migrated or written; the account's own value is shown,
+    /// or the device-wide one not yet migrated.
+    public static func readOnly(account: String, defaults: UserDefaults = .standard) -> LioNationalityStore {
+        LioNationalityStore(account: account, defaults: defaults, persists: false)
+    }
+
+    private init(account: String?, defaults: UserDefaults, persists: Bool) {
         self.defaults = defaults
+        self.persists = persists
         if let account, !account.isEmpty {
-            Self.migrateLegacyValue(toAccount: account, in: defaults)
+            if persists { Self.migrateLegacyValue(toAccount: account, in: defaults) }
             key = Self.key(account: account)
         } else {
             key = Self.legacyKey
         }
-        value = defaults.string(forKey: key) ?? ""
+        value = defaults.string(forKey: key) ?? (persists ? nil : defaults.string(forKey: Self.legacyKey)) ?? ""
     }
 
     /// Moves the device-wide value into this account once, then removes the device-wide key. An account that

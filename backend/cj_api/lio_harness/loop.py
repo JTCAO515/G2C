@@ -27,19 +27,27 @@ MAX_CALLS_PER_TURN = 8
 MAX_CALLS_PER_STEP = 4
 
 
+def query_of(call):
+    """What a lookup asks, whatever order the model wrote its arguments in."""
+    try:
+        return call.name, json.dumps(json.loads(call.arguments), sort_keys=True, ensure_ascii=False)
+    except (TypeError, ValueError):  # cut off, empty or missing: `malformed` answers those; here they are just themselves
+        return call.name, call.arguments
+
+
 def gated(call, route, state, *, ran=(), in_step=0, failed=()):
-    """The error a withheld call returns, or None when the call may run. `ran` holds the (name, arguments) pairs that
-    already ran in this turn, `failed` those of them that failed, and `in_step` how many calls this model step made
-    before this one."""
+    """The error a withheld call returns, or None when the call may run. `ran` holds what the lookups that already ran
+    in this turn asked (`query_of`: the name and the arguments in one order), `failed` those of them that failed, and
+    `in_step` how many calls this model step made before this one."""
     if call.name not in TOOL_NAMES:
         return NO_SUCH_TOOL.format(name=call.name, tools=', '.join(route.intent.tools) or 'none')
     if call.name not in route.intent.tools:
         return NOT_FOR_THIS
     if call.name in _CITY_TOOLS and state.city is None:
         return NEEDS_CITY
-    if (call.name, call.arguments) in failed:
+    if query_of(call) in failed:
         return FAILED_BEFORE
-    if (call.name, call.arguments) in ran:
+    if query_of(call) in ran:
         return ALREADY_LOOKED_UP
     if len(ran) >= MAX_CALLS_PER_TURN or in_step >= MAX_CALLS_PER_STEP:
         return TOO_MANY
@@ -85,7 +93,7 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
             if withheld is None:
                 withheld = malformed(call)
             if withheld is None:
-                ran.append((call.name, call.arguments))
+                ran.append(query_of(call))
                 try:
                     result = ports.tools.call(call, request, state)
                 except ToolFailed as failure:
@@ -93,7 +101,7 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
             else:
                 result = ToolResult(withheld, ok=False)
             if withheld is None and not result.ok:
-                failed.append((call.name, call.arguments))
+                failed.append(query_of(call))
             if result.ok:
                 names.append(call.name)
                 sources += result.sources

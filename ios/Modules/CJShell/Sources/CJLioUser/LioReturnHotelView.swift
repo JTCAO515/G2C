@@ -12,6 +12,7 @@ struct LioReturnHotelView: View {
     let taxiEntry: LioTaxiEntry?
     @State private var hotel: LioStayHotel?
     @State private var room = ""
+    @State private var phone = ""
     @State private var sheet: Sheet?
     @State private var notice: String?
 
@@ -28,6 +29,7 @@ struct LioReturnHotelView: View {
         self.taxiEntry = taxiEntry
         _hotel = State(initialValue: initialHotel)
         _room = State(initialValue: initialHotel?.roomNumber ?? "")
+        _phone = State(initialValue: initialHotel?.phone ?? "")
     }
 
     var body: some View {
@@ -81,6 +83,7 @@ struct LioReturnHotelView: View {
             do {
                 hotel = try store.load()
                 room = hotel?.roomNumber ?? ""
+                phone = hotel?.phone ?? ""
             } catch is CancellationError {
                 return
             } catch {
@@ -135,13 +138,14 @@ struct LioReturnHotelView: View {
                     .textFieldStyle(.roundedBorder)
                     .onChange(of: room) { _, value in
                         // Keep the text as typed (so "12 A" can be entered); the stored copy is cleaned.
-                        let updated = LioStayHotel(place: hotel.place, roomNumber: value, source: hotel.source)
+                        let updated = hotel.with(roomNumber: value, phone: hotel.phone)
                         guard updated != hotel else { return }
                         save(updated, keepTypedRoom: true)
                     }
                     .accessibilityIdentifier("lio.return-hotel.room")
             }
             .frame(minHeight: 44)
+            if LioOfflineModeFeature.enabledInBuild { phoneRow(hotel) }
             if taxiEntry != nil {
                 Button {
                     sheet = .taxi
@@ -170,6 +174,33 @@ struct LioReturnHotelView: View {
         }
         .padding(LioTheme.Spacing.md)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+    }
+
+    /// #2854: the hotel's phone, typed here and kept on this device; one tap calls it, with or without a connection.
+    @ViewBuilder private func phoneRow(_ hotel: LioStayHotel) -> some View {
+        HStack {
+            Text(language.text("Phone", "酒店电话")).foregroundStyle(LioTheme.inkSecondary)
+            TextField(language.text("Optional", "选填"), text: $phone)
+                .keyboardType(.phonePad)
+                .textContentType(.telephoneNumber)
+                .textFieldStyle(.roundedBorder)
+                .onChange(of: phone) { _, value in
+                    let updated = hotel.with(roomNumber: hotel.roomNumber, phone: value)
+                    guard updated != hotel else { return }
+                    save(updated, keepTypedRoom: true)
+                }
+                .accessibilityIdentifier("lio.return-hotel.phone")
+            if let url = hotel.dialURL {
+                Link(destination: url) {
+                    Image(systemName: "phone.fill")
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityLabel(language.text("Call the hotel", "给酒店打电话"))
+                .accessibilityIdentifier("lio.return-hotel.call")
+            }
+        }
+        .frame(minHeight: 44)
     }
 
     private var emptyState: some View {
@@ -214,7 +245,10 @@ struct LioReturnHotelView: View {
 
     private func save(_ new: LioStayHotel, keepTypedRoom: Bool = false) {
         hotel = new
-        if !keepTypedRoom { room = new.roomNumber ?? "" }
+        if !keepTypedRoom {
+            room = new.roomNumber ?? ""
+            phone = new.phone ?? ""
+        }
         guard let store else { return }
         do {
             try store.save(new)
