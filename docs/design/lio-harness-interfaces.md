@@ -101,7 +101,7 @@ Ports(state, model, tools, trace=None, programs={}, classify=None)
 - `ModelPort.complete` 抛出的计量、授权、预算类异常，新链路不吞，原样抛给宿主，RUN 的终态仍由 worker 决定。
 - `ToolPort.call`：模型能照着改的失败，返回 `ToolResult(ok=False, content=错误说明)`，不抛异常。
 - `programs`：程序类意图的处理函数，`{意图键: (request, state) -> Reply | None}`。没有处理函数或返回 `None`，这一轮退回旧链路。
-- `classify`：规则都没认出来时的那一次轻量模型调用，`(request, state) -> 意图键`。不给就走通用路径。它不能打开高风险固定通道，也不能造出表里没有的意图。
+- `classify`：规则都没认出来时的那一次轻量模型调用，`(request, state) -> 意图键`。不给就走通用路径。它只能在 `model` 通道的行里选：不能打开高风险固定通道，不能造出表里没有的意图，也不能把消息退回旧链路或交给程序（退回只由规则决定，所以退回之前不会花模型调用）。
 - 测试和后续各线用 `lio_harness/testing.py` 里的内存端口：`ports(script, state=, table=, programs=, classify=)`、`ScriptedModel`、`TableTools`、`FixedState`、`ListTrace`。不需要模型、网络和数据库。
 
 真实端口（把 `ModelPort` 接到 `worker._registered_stream(..., 'model.tool_turn', ModelInput(...))`，把 `ToolPort` 接到现有的 `tool.place`、`tool.weather`、`tool.fact`、`tool.visitor_fact` 注册出口，把 `Reply` 转成 `text_delta` 和 `LioCitation` 事件）在接线票 #2687 里做，计量、授权和记忆租约沿用现有出口，不另开通道。
@@ -128,9 +128,9 @@ Intent(key, channel, patterns=(), unless=(), needs=(), pack=None, aux_packs=(),
 
 表在导入时自检（`intents.validate`）：指令包、工具、契约不存在，或步数越界，就直接报错。
 
-首批十行：`emergency`（fixed，只由护栏触发）、`memory_command`（program）、`about_lio`（program，沿用旧链路审过的固定回答）、`entry_policy`（model，带 `entry-policy` 包）、`trip_plan`（legacy）、`city_transport`、`payment`、`food`、`weather`、`general`（兜底，不带包，全部工具，不判“超出范围”）。这是第 0 版：意图清单要按 #2649 的错误分析定稿，每一行的识别规则要在路由评测集上测过（#2688）。
+首批十一行：`emergency`（fixed，只由护栏触发，入口指定和轻量调用都打不开）、`memory_command`（program：记、改、删、“先别记”，只认整句就是指令的话；同时带着问题的话按问题路由）、`memory_query`（program：“你记得我什么”）、`about_lio`（program，沿用旧链路审过的固定回答）、`entry_policy`（model，带 `entry-policy` 包）、`trip_plan`（legacy）、`city_transport`、`payment`、`food`、`weather`、`general`（兜底，不带包，全部工具，不判“超出范围”）。这是第 0 版：意图清单要按 #2649 的错误分析定稿，每一行的识别规则要在路由评测集上测过（#2688）。
 
-路由顺序（`router.route_intent`）：护栏命中 → 入口指定 → 旧规划对话还开着 → 固定身份问答 → 记忆指令 → 入境政策（沿用 `lio_entry_rules.entry_question`）→ 表内规则按行序 → 轻量模型调用 → `general`。新链路里只有这一处判定，没有第二套 intake。
+路由顺序（`router.route_intent`）：护栏命中 → 入口指定（不能指定 `fixed`）→ 旧规划对话还开着 → 固定身份问答 → 入境政策（沿用 `lio_entry_rules.entry_question`）→ 表内规则按行序（记忆指令两行在最前）→ 轻量模型调用（只能在 `model` 通道的行里选）→ `general`。新链路里只有这一处判定，没有第二套 intake；包里除 `intents.py` 外没有别的正则（有测试）。
 
 ### 5.2 七段的来源与位置（`lio_harness/context.py`）
 
@@ -211,7 +211,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 | E-5 调用点 × 模型 | 新链路的调用点只有两个：`ModelRequest.purpose` 为 `answer` 和 `route` |
 | F 事实与工具（#2658） | 事实卡在 `facts.collect_cards`；工具重组改 `ToolPort.definitions()` 和 `intents.TOOL_NAMES`、各行的 `tools` |
 | S 安全（#2661） | 高风险识别在 `gate.safety_gate`，固定话术在 `gate.fixed_lines`（现在逐字取自 `lio_safety`）；忌口、过敏、行动限制用 `FileEntry(safety=True)`，每轮都带；推荐条目的检查写成 `Check` |
-| R 记忆（#2659、#2660） | 读：填 `TurnState.traveler` 和 `updates`。记忆指令：给 `Ports.programs['memory_command']` 一个处理函数，回答里的状态来自真实操作结果 |
+| R 记忆（#2659、#2660） | 读：填 `TurnState.traveler` 和 `updates`。记忆指令：给 `Ports.programs['memory_command']`（记、改、删、先别记）和 `Ports.programs['memory_query']`（查）各一个处理函数，回答里的状态来自真实操作结果。一句话里既有记忆指令又有问题时，这一轮按问题走模型通道，记忆那一半怎么办由 R 线定 |
 | P4 行程（#2644） | 读：填 `TurnState.trip`（已保存和预览分开）。对话里改行程：等 `WritePort` 和行程对象就绪后，把 `trip_plan` 从 `legacy` 改成 `model` |
 | U 呈现（#2662） | `Reply.cards`、`intents.CONTRACTS`、`compose.compose` |
 
@@ -236,4 +236,6 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 - 现有 provider 会在系统提示词后面追加两句固定后缀。第一版接线沿用原出口，后缀还在；它每轮相同，不影响缓存。要去掉需要改 `provider.py`（在快照名单里），放到 #2687 之后单独做。
 - 回答先整段检查再显示，和逐字显示冲突，见第 2 节。
 - 意图清单、识别规则、指令包都是第 0 版，没有在回归集上验证过。
+- 发给模型的消息里有相邻的 user 消息（资料消息、旅客原话、末尾消息）。旧链路今天也这样发，但 `deepseek-flash` 对相邻同角色消息的处理要在 #2687 用真实端口确认一次。
+- 已经在中国、停留期过了的问法（“我签证过期了还在中国怎么办”）现在和旧链路一样被认成入境政策，和 `entry-policy` 包的“不适用”不一致，在 #2688 处理。
 - 语言现在按 `zh` 和其他两类处理（事实卡和固定话术只有中英两版）。加语言时改 `facts.py` 和 `gate.py` 的取法。

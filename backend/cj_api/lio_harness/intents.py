@@ -46,11 +46,20 @@ def _p(*patterns):
 INTENTS = (
     # Recognised by the safety gate, never by its own keywords (#2661 writes the fixed lines and the violations).
     Intent('emergency', 'fixed', tools=('visitor_fact',), step_limit=2, contract='fixed_safety', risk='high'),
-    # Remember, change, forget, show: code does it and reports the real result (#2660).
+    # Remember, change, forget, "don't note this": code does it and reports the real result (#2660). Only a message that
+    # is nothing but the instruction: one that also asks something ("记住我是美国护照，去上海需要签证吗") is routed by its
+    # question, and a traveler who forgot a thing ("忘记带护照了怎么办") is not telling Lio to forget.
     Intent('memory_command', 'program', patterns=_p(
-        r'^\s*(?:please\s+)?(?:remember|forget|don[’\']t remember|stop remembering)\b',
-        r'\bwhat do you (?:remember|know) about me\b', r'^\s*(?:请|麻烦)?(?:帮我)?(?:记住|记下|记一下|忘掉|忘记|别记|不要记|先别记)',
-        r'你(?:都)?(?:记得|记住了|了解|知道)我(?:什么|哪些)')),
+        r'^\s*(?:please\s+)?(?:remember|note)(?:\s+that\b|\s*:)',
+        r'^\s*(?:please\s+)?(?:forget|don[’\']t remember|do not remember|stop remembering)\s+(?:that|what i (?:said|told you)|(?:about\s+)?my)\b',
+        r'^\s*(?:请|麻烦)?(?:帮我)?(?:记住|记下|记一下)',
+        r'^\s*(?:请|麻烦)?(?:帮我)?(?:忘掉|忘了|忘记|删掉|删除)(?:我(?:刚才|刚刚|之前|以前)?(?:说|讲|提)|刚才|刚刚|那条|这条|关于我|我的(?:偏好|记忆|信息|习惯))',
+        r'^\s*(?:请|麻烦)?先?(?:别|不要)记(?:这个|这条|这句|下来|住)?[。.!！\s]*$'),
+        unless=_p(r'[?？]|吗|怎么|如何|什么|哪|多少|能不能|可不可以|有没有',
+                  r'[,;.]\s*(?:how|what|where|when|which|who|can|could|do|does|is|are|should|will)\b')),
+    # "What do you remember about me": code reads the real memory state and answers (#2660).
+    Intent('memory_query', 'program', patterns=_p(
+        r'^\s*what do you (?:remember|know) about me\s*[?.!]*\s*$', r'^\s*你(?:都)?(?:记得|记住了|了解|知道)我(?:什么|哪些)[^，,。？?]{0,6}[？?。]*\s*$')),
     # Greeting and "who are you": the approved fixed replies of the old chain.
     Intent('about_lio', 'program'),
     # Recognised by lio_entry_rules.entry_question; the entry-rules card is the only source of the conclusion.

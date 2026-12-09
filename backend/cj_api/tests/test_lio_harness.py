@@ -74,7 +74,14 @@ class IntentTable(unittest.TestCase):
             intents.validate((general, intents.Intent('x', 'model')))
 
     def test_one_intake_and_one_keyword_table(self):
-        """#2652: the new chain has no second recogniser table beside INTENTS and the reused reviewed ones."""
+        """#2652: the new chain has no second recogniser table beside INTENTS and the reused reviewed ones: no other
+        module of the package compiles or searches a pattern of its own."""
+        from pathlib import Path
+        import cj_api.lio_harness as package
+        for path in sorted(Path(package.__file__).parent.glob('*.py')):
+            if path.name != 'intents.py':
+                source = path.read_text()
+                self.assertIsNone(re.search(r'\bimport re\b|\bre\.(?:compile|search|match|fullmatch|findall|sub)\(', source), path.name)
         self.assertEqual({intent.channel for intent in intents.INTENTS}, set(intents.CHANNELS))
 
 
@@ -82,8 +89,9 @@ class Routing(unittest.TestCase):
     """Both sides for every row: messages that belong, and same-keyword messages that do not."""
     CASES = (
         ('emergency', 'gate', ('我朋友晕倒了叫不醒', 'I lost my passport in a taxi', '孩子发烧了要去哪家医院')),
-        ('memory_command', 'rule', ('Please remember: I prefer slow-paced trips.', '请记住我不吃辣', '你记得我什么',
-                                    'What do you remember about me?', 'forget that I like museums')),
+        ('memory_command', 'rule', ('Please remember: I prefer slow-paced trips.', '请记住我不吃辣', 'forget that I like museums',
+                                    'Remember that I travel with my mother', '忘掉我刚才说的预算', '先别记这个', "Don't remember my hotel")),
+        ('memory_query', 'rule', ('你记得我什么', 'What do you remember about me?', '你都知道我哪些信息？')),
         ('about_lio', 'program', ('你是谁', 'Who are you?')),
         ('entry_policy', 'rule', ('Do I need a visa for China?', '美国护照去上海要签证吗', '入境卡怎么填')),
         ('trip_plan', 'rule', ('帮我规划北京三天的行程', 'Plan a 3-day itinerary for Chengdu', '把这个保存到我的行程')),
@@ -93,7 +101,9 @@ class Routing(unittest.TestCase):
         ('weather', 'rule', ('明天上海天气怎么样', 'Will it rain in Beijing tomorrow?')),
         ('general', 'default', ('故宫值得去吗', 'What should I wear to a temple?', 'Tell me about tea culture',
                                 # The same keywords with another need stay on the general path.
-                                '这个价格让我很吃惊', 'I remember reading that the Bund is crowded')),
+                                '这个价格让我很吃惊', 'I remember reading that the Bund is crowded',
+                                # A traveler who forgot something, or an idiom, is not a memory instruction.
+                                '忘记带充电器了', '忘记密码了', 'Forget it.', 'Remember the Great Wall is far out of town')),
     )
 
     def test_each_row_both_sides(self):
@@ -101,6 +111,19 @@ class Routing(unittest.TestCase):
             for text in texts:
                 route = routed(text)
                 self.assertEqual((route.intent.key, route.by), (key, by), text)
+
+    def test_a_memory_word_with_a_question_is_routed_by_the_question(self):
+        """Review of #2698: these all went to memory_command, where a handler would have deleted or stored something
+        and the question (one of them a visa question) would have had no answer."""
+        for text, key in (('记住我是美国护照，去上海需要签证吗', 'entry_policy'),
+                          ('Remember to tell me if I need a visa, I am American', 'entry_policy'),
+                          ('忘记带护照了怎么办', 'general'),
+                          ('忘记密码了，支付宝登不上', 'payment'),
+                          ('先别记这个，附近有什么吃的', 'food'),
+                          ('Forget it, how do I get to the airport?', 'city_transport'),
+                          ('请记住我不吃辣，附近有什么好吃的吗', 'food'),
+                          ('Please remember that I am vegetarian. Where can I eat near the Bund?', 'food')):
+            self.assertEqual(routed(text).intent.key, key, text)
 
     def test_the_gate_wins_over_keywords(self):
         # A visa word in a lost-passport message stays with the safety lines (as #1856 decided for the old chain).
@@ -138,11 +161,14 @@ class Routing(unittest.TestCase):
     def test_entry_point_open_planning_and_the_light_call(self):
         self.assertEqual(router.route_intent(ask('这个呢', entry='payment'), TurnState(), Gate()).by, 'entry')
         self.assertEqual(router.route_intent(ask('这个呢', entry='nonsense'), TurnState(), Gate()).intent.key, 'general')
+        # Only the gate opens the fixed channel: an entry point cannot.
+        self.assertEqual(router.route_intent(ask('这个呢', entry='emergency'), TurnState(), Gate()).intent.key, 'general')
         self.assertEqual(routed('三天', TurnState(legacy_planning_open=True)).intent.key, 'trip_plan')
         self.assertEqual(routed('故宫值得去吗', classify=lambda request, state: 'food').by, 'model')
-        # The light call can neither invent a row nor open the fixed channel.
-        self.assertEqual(routed('故宫值得去吗', classify=lambda request, state: 'made_up').intent.key, 'general')
-        self.assertEqual(routed('故宫值得去吗', classify=lambda request, state: 'emergency').intent.key, 'general')
+        # The light call can neither invent a row nor open the fixed channel, and it cannot send a message back to the
+        # old chain or to a program: a decline is decided by rules, before any model call.
+        for key in ('made_up', 'emergency', 'trip_plan', 'memory_command', 'memory_query', 'about_lio'):
+            self.assertEqual(routed('故宫值得去吗', classify=lambda request, state: key).intent.key, 'general', key)
         # It is not asked when a rule already decided.
         self.assertEqual(routed('明天上海天气怎么样', classify=lambda request, state: self.fail('asked')).intent.key, 'weather')
 
@@ -436,6 +462,8 @@ class Turn(unittest.TestCase):
         text = 'Please remember: I prefer slow-paced trips.'
         declined = handle_turn(ask(text), ports([]))
         self.assertEqual((declined.kind, declined.reason), ('declined', 'no_program'))
+        asked = handle_turn(ask('What do you remember about me?'), ports([]))
+        self.assertEqual((asked.kind, asked.reason, asked.trace['route']['intent']), ('declined', 'no_program', 'memory_query'))
         from cj_api.lio_harness.data import Reply
         wired = ports([], programs={'memory_command': lambda request, state: Reply('Saved: slow-paced trips.')})
         result = handle_turn(ask(text), wired)
@@ -484,11 +512,14 @@ class Turn(unittest.TestCase):
         question = '故宫需要提前预约吗'
         blocks = collect(question, 'zh', today=DAY)
         self.assertTrue(blocks, 'the reviewed attraction rules cover the Palace Museum')
-        self.assertNotEqual(os.environ.get('CJ_LIO_FACT_BLOCKS'), '1')
-        wired = ports(['需要，提前在官方渠道预约。'])
-        result = handle_turn(ask(question), wired)
-        self.assertIn('[' + blocks[0].key + '] ', wired.model.requests[0].messages[-1]['content'])
-        self.assertEqual([source.url for source in result.reply.sources][:len(blocks[0].sources)], [url for _, _, url in blocks[0].sources])
+        from unittest import mock
+        for old in ({'CJ_LIO_FACT_BLOCKS': '0', 'CJ_LIO_ENTRY_RULES': '0'}, {'CJ_LIO_FACT_BLOCKS': '1', 'CJ_LIO_ENTRY_RULES': '1'}):
+            with mock.patch.dict(os.environ, old):
+                wired = ports(['需要，提前在官方渠道预约。'])
+                result = handle_turn(ask(question), wired)
+            self.assertIn('[' + blocks[0].key + '] ', wired.model.requests[0].messages[-1]['content'])
+            self.assertEqual([source.url for source in result.reply.sources][:len(blocks[0].sources)],
+                             [url for _, _, url in blocks[0].sources])
 
     def test_the_trace_marks_private_sections_and_keeps_the_full_input(self):
         wired = ports(['ok'], state=stretch())

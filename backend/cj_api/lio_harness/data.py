@@ -1,7 +1,8 @@
 """Data that crosses the harness boundary (docs/design/lio-harness-interfaces.md §3).
 
 Everything here is plain, frozen data: the host (worker adapter, Lab, tests) builds the inputs through the
-ports and reads the outputs; the harness itself reads no database, network or environment.
+ports and reads the outputs. The harness itself reads no database and no network; the only environment it reads is
+the switch (switch.py).
 """
 from dataclasses import dataclass, field
 from datetime import date
@@ -107,7 +108,7 @@ class FactCard:
 
 @dataclass(frozen=True)
 class Gate:
-    risk: str | None = None  # None | 'emergency' | 'entry_policy'
+    risk: str | None = None  # None | 'emergency'
     keys: tuple = ()  # the safety requirements that matched
 
 

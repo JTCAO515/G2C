@@ -77,15 +77,14 @@ def route_intent(request, state, gate, *, classify=None):
         return Route(intent, _missing(intent, request, state), by)
     if gate.risk == 'emergency':
         return route(BY_KEY['emergency'], 'gate')
-    if request.entry is not None and request.entry in BY_KEY:
+    # An entry point may name any row but the fixed channel: only the gate opens that one.
+    if request.entry is not None and request.entry in BY_KEY and BY_KEY[request.entry].channel != 'fixed':
         return route(BY_KEY[request.entry], 'entry')
     if state.legacy_planning_open:
         return route(BY_KEY['trip_plan'], 'state')
     if _is_about_lio(request):
         return route(BY_KEY['about_lio'], 'program')
-    memory = BY_KEY['memory_command']
-    if any(pattern.search(request.text) for pattern in memory.patterns):
-        return route(memory, 'rule')
+    # Before the table's own rows: an entry question that also says "remember" is an entry question.
     if _is_entry(request, state):
         return route(BY_KEY['entry_policy'], 'rule')
     matched = _by_rule(request.text)
@@ -93,6 +92,8 @@ def route_intent(request, state, gate, *, classify=None):
         return route(matched, 'rule')
     if classify is not None:
         key = classify(request, state)
-        if key in BY_KEY and key != 'emergency':  # only the gate opens the fixed channel
+        # The light call picks among the rows the tool loop answers. It cannot open the fixed channel, and a row that
+        # goes back to the old chain or to a program is decided by rules only, so a decline never costs a model call.
+        if key in BY_KEY and BY_KEY[key].channel == 'model':
             return route(BY_KEY[key], 'model')
     return route(GENERAL, 'default')
