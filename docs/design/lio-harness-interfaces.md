@@ -11,8 +11,8 @@
 - 新模块是一个包：`backend/cj_api/lio_harness/`（导入名 `cj_api.lio_harness`）。它不读数据库、不发网络请求、不读环境变量（开关那一个文件除外），所有输入输出都经过第 4 节的四个端口。
 - 旧链路的文件（`worker.py`、`real_services.py`、`provider.py`、`local_lio_national.py`、`lio_prompt.py` 等）不改。新包只读地导入旧链路里已经做对的函数和数据（第 7 节）。
 - 新包不在 `backend/runtime_adapter/c0.source.json` 的文件名单里，只改新包不需要重生成快照。
-- 开关：`CJ_LIO_HARNESS`（只认 `0`、`1`）加 `CJ_LIO_HARNESS_SUBJECTS_JSON`（账号数组，或恰好是 `all`）。读法在 `lio_harness/switch.py` 的 `harness_enabled(scope)`，和 `CJ_LIO_DIALOGUE_HISTORY` 同一个形状：值不合法就当关，并留一条审计码，不让回答失败。两个键现在还没有登记到 `deploy/hk/configuration.py`，登记放在接线票（#2687），登记前先请 C9 只读查香港三个 env 文件里有没有同名键。
-- 分叉点（#2687 实现）：`scripts/run_worker.py` 组装 `RunWorker` 时，把 `lio_planning` 包一层。开关开且账号在名单里时，这一层先调 `handle_turn`；结果是 `reply` 就用它结束这个 RUN，结果是 `declined` 就原样交给旧对象。这个位置不碰被快照的文件。
+- 开关：`CJ_LIO_HARNESS`（只认 `0`、`1`）加 `CJ_LIO_HARNESS_SUBJECTS_JSON`（账号数组，或恰好是 `all`）。读法在 `lio_harness/switch.py` 的 `harness_enabled(scope)`，和 `CJ_LIO_DIALOGUE_HISTORY` 同一个形状：值不合法就当关，并留一条审计码，不让回答失败。这两个键和 S 线的 `CJ_LIO_HARNESS_DECLINE`、`CJ_LIO_HARNESS_PII_MASK` 已登记到 `deploy/hk/configuration.py` 的 `LIO_SWITCHES`（只进 worker.env；C9 12-09 02:11Z 读回，香港三份 env 文件里都没有同名键），香港还没有写任何值。
+- 分叉点（已接，见第 9 节）：`scripts/run_worker.py` 组装 `RunWorker` 时，把 `lio_planning` 包一层。开关开且账号在名单里时，这一层先调 `handle_turn`；结果是 `reply` 就用它结束这个 RUN，结果是 `declined` 就原样交给旧对象。这个位置不碰被快照的文件。
 - 新链路现在不接的消息会退回旧链路：规划和修改行程（等 P4 的行程对象），以及没有处理程序的程序类意图（记忆指令，等 R 线）。退回发生在任何模型调用之前，旧链路看到的输入和今天完全一样。
 - 同题对比（M-6）：同一道题用两个账号各跑一次，一个在名单里，一个不在。每条追踪记录带 `chain`、`prompt`、`intents` 三个版本号和各指令包的版本号。回退办法是把账号移出名单，或把开关写回 `0`。
 
@@ -233,7 +233,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 
 ## 8. 没做和待定
 
-- 接线（#2687）没做，所以现在新链路只能在测试和 Lab 里用内存端口跑，线上没有任何入口。
+- 接线第一步已做（第 9 节），开关默认关。香港没有写开关，线上行为不变。
 - 现有 provider 会在系统提示词后面追加两句固定后缀。第一版接线沿用原出口，后缀还在；它每轮相同，不影响缓存。要去掉需要改 `provider.py`（在快照名单里），放到 #2687 之后单独做。
 - 回答先整段检查再显示，和逐字显示冲突，见第 2 节。
 - 意图清单和指令包没有在回归集上验证过；识别规则只在路由评测集上测过规则本身，轻量模型调用还没做（#2688）。
@@ -241,3 +241,29 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 - 没有接上 `Ports.memory_intent` 之前，“请记住……”这类话在新链路里是普通消息，由模型回答；系统提示词要求“已保存”只能来自状态行，诚实检查在 #2656。接线（#2687）时把 #2660 的识别函数接上。
 - 已经在中国、停留期过了的问法（“我签证过期了还在中国怎么办”）仍和旧链路一样被认成入境政策：只看字面分不开它和“签证过期了还能入境吗”。评测集里标了 `known`，留给轻量模型调用和 #2661。
 - 语言现在按 `zh` 和其他两类处理（事实卡和固定话术只有中英两版）。加语言时改 `facts.py` 和 `gate.py` 的取法。
+
+## 9. 接线（#2687 第一步）
+
+宿主适配在包外：`backend/cj_api/lio_harness_host.py`。包本身仍然不读库、不发网络。
+
+- `HarnessDispatch(legacy, database, *, enabled=, mask=, memory_intent=, programs=, trace=)`：包在 worker 的 `lio_planning` 外面（`scripts/run_worker.py` 组装处）。开关关时 `execute` 原样转给旧对象；其余属性（`scene_context`、`answer_context`、`legacy` 等）一律是旧对象的。
+- 开关开且账号在名单里时的顺序：账号要有原生回合档（`MODEL-TOOL-TURN-STREAM` 或缓冲档）和全国工具，否则退回 → 读状态 → 只用规则路由一次 → 规划类或没有处理程序的程序类意图退回（这时还没有任何计量调用）→ 确认城市 → `handle_turn` → 把来源、正文、`completed` 写成 RUN 事件。
+- 退回旧链路的三种情况都留一条审计行 `LIO_HARNESS_TURN run_id=… outcome=declined:…|error:… intent=…`；新链路答了的轮次 `outcome` 是 `answered`、`answered_after_retry`、`conservative`、`program`、`fixed`。审计行不带任何文本。
+- `WorkerModel`（`ModelPort`）：经注册出口 `model.tool_turn` 调模型，键是 `model.tool_turn.N`；每次调用前照旧走 `worker._model_history`（记忆围栏）；assistant 消息原样回传。
+- `WorkerTools`（`ToolPort`）：定义就是 `worker.tools.national_tools`；执行经 `canonical_tool` 和 `tool.place`、`tool.weather`、`tool.fact`、`tool.visitor_fact` 出口，结果按旧链路的办法整形（`_lio_tool_result`），进度和来源事件与旧链路同形。参数不合规、工具自身失败（`ProviderUnknown`、`ProviderFailed`）都变成给模型的说明，这一轮继续；预算和授权类异常原样抛出。
+- 回答写完后照旧链路普通回答的收尾：`completed` 之前发这句话的记忆抽取（`worker.lio_memory.extract`），之后发布；固定身份回答不抽取。
+- 模型出口抛出的异常不吞。只有“还没有开始任何计量调用、也没有写任何事件”时出的错才退回旧链路。
+- `ConversationState`：最小的 `StatePort`，读本对话的旅客原话和 Lio 的回答（和旧链路同一个读法，停用过记忆时用占位句）。段快照、按天整理、旅客档案、行程由 #2654 的 `cj_api/lio_state.py` 接替。
+- 已确认城市：取旅客最后提到的城市名（本条消息、之前的消息、对话的规划上下文），经注册出口 `tool.lio_city.1` 解析到唯一一个行政区才算数。城市名表只有 14 个城市，是权宜之计，等工具自己带城市参数（#2735）后去掉。
+- 当前这句话在构造 `TurnRequest` 时过 `mask`（S-5 的遮盖函数，默认不遮），和历史用同一个函数，下一轮它进历史时字节不变。
+
+和旧链路的普通回答相比，新链路答的轮次现在没有这些，切换前（#2657）逐项定去留：回答下方的追问按钮和工具卡片（一屏两个气泡的布局）、地点实体链接、“用了哪些记忆”标记、记忆同意提示、忌口类的固定提醒行（由 S 线的检查接替）、任务指导调用。
+
+第一步没做、留在 #2687 后续的：
+
+- token 和缓存命中数：provider 不把用量交给调用方，也没有解析缓存命中数。要改 `provider.py`（在 c0 名单里），已向总控要槽位。现在追踪里这几项是空的。
+- 按意图配置思考档：现在由 provider 自己定档，`ModelRequest.effort` 没有传下去。同一个槽位里做。
+- 服务商内容审核拒绝映射成 `finish='content_filter'`：同上，要改 provider。
+- 追踪存储（#2646 的 `TracePort`）、记忆识别函数（#2660）、真实的 `StatePort`（#2654）：各线合并后在这里接上。没接识别函数之前不把任何账号加进名单。
+- 本地用真实模型跑通一轮。
+

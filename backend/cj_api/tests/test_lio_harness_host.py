@@ -1,0 +1,385 @@
+"""The new Lio chain wired to the worker's RUN exit (#2687): cj_api.lio_harness_host on a stub worker.
+
+The stub records every registered operation and every RUN event; the real tool codecs (canonical_tool,
+_lio_tool_result) and the real harness run underneath.
+"""
+from datetime import date
+import json
+from types import SimpleNamespace
+import unittest
+from unittest import mock
+
+from cj_agent.provider import M4_NATIVE_TURN_BUFFERED, M4_NATIVE_TURN_STREAM, ProviderUnknown
+from cj_api import lio_harness_host as host
+from cj_api.lio_harness import prompt
+from cj_api.local_app import ISSUER, scope_for
+from cj_api.real_services import NATIONAL_TOOLS, ModelInput
+from cj_usage.metered_exit import BudgetUnknown
+
+SUBJECT = 'm4-synthetic-one'
+SCOPE = scope_for(ISSUER, SUBJECT)
+DAY = date(2026, 12, 9)
+SHANGHAI = dict(adcode='310000', name='上海市', province='上海市', parent_city=None, level='province', timezone='Asia/Shanghai')
+WEATHER = dict(source_url='https://restapi.amap.com/v3/weather/weatherInfo', retrieved_at='2026-12-09T08:00:00+08:00',
+               forecasts=[dict(date='2026-12-10', dayweather='小雨')], provider_reporttime='2026-12-09 07:30:00')
+
+
+def call(name, arguments, id='call_1'):
+    return dict(id=id, type='function', function=dict(name=name, arguments=json.dumps(arguments)))
+
+
+class Worker:
+    """Records what the new chain asks of the worker. `script`: one entry per model call, a str (the answer) or a
+    list of native tool calls. `tools_table`: registration name -> JSON-able result, or an exception to raise."""
+
+    def __init__(self, script=(), *, tools_table=None, buffered=True, streaming=False, national=True, city=None):
+        self.script, self.table = list(script), dict(tools_table or {})
+        self.operations, self.events, self.histories = [], [], []
+        self.provider = object()
+        self.city_queries = []
+        self.tools = SimpleNamespace(
+            services=SimpleNamespace(national_subjects=frozenset({SUBJECT}) if national else frozenset()),
+            buffered_streaming_scopes=frozenset({SCOPE}) if buffered else frozenset(),
+            streaming_scopes=frozenset({SCOPE}) if streaming else frozenset(),
+            national_tools=json.loads(json.dumps(NATIONAL_TOOLS)), resolve_city=self._resolve)
+        self._city = city
+
+    def _resolve(self, worker, binding, query):
+        self.city_queries.append(query)
+        if isinstance(self._city, Exception):
+            raise self._city
+        if self._city is None:
+            return dict(status='not_found', candidates=[])
+        return dict(status='resolved', candidates=[self._city])
+
+    def _model_history(self, binding, messages, system, **options):
+        self.histories.append((list(messages), system))
+
+    def _event(self, binding, state, kind, value=''):
+        self.events.append((kind, value))
+        return SimpleNamespace(sequence=state.sequence + 1)
+
+    def _registered_stream(self, binding, key, registration, argument, *, progress=None, message_refs=()):
+        self.operations.append((key, registration, argument))
+        if progress is not None:
+            yield progress
+        if registration == 'model.tool_turn':
+            item = self.script.pop(0)
+            if isinstance(item, Exception):
+                raise item
+            if isinstance(item, str):
+                yield item
+                return
+            argument.native_reply['assistant'] = dict(role='assistant', content=None, tool_calls=item, reasoning_content='thought')
+            yield json.dumps(dict(calls=[c['function'] for c in item]))
+            return
+        result = self.table[registration]
+        if isinstance(result, Exception):
+            raise result
+        yield json.dumps(result, ensure_ascii=False)
+
+
+class Legacy:
+    def __init__(self, texts=(), previous=None, error=None):
+        self.texts, self.previous, self.error = list(texts), previous, error
+        self.executed = []
+
+    def context(self, binding, current, *, answer_only=False):
+        if self.error is not None:
+            raise self.error
+        refs = [dict(message_id='m-%d' % index) for index in range(len(self.texts))]
+        return [*self.texts, current.text], refs, self.previous
+
+    def execute(self, worker, binding, state, text, original):
+        self.executed.append((worker, binding, state, text, original))
+        return 'answered by the old chain'
+
+    def scene_context(self, binding, now):
+        return 'scene'
+
+
+def run(text, worker, legacy=None, *, enabled=True, locale='en', replies=None, **options):
+    legacy = legacy or Legacy()
+    dispatch = host.HarnessDispatch(legacy, 'database', enabled=lambda scope: enabled and scope == SCOPE, **options)
+    binding = SimpleNamespace(scope=SCOPE, run_id='run-1', message_id='m-current', message_sequence=len(legacy.texts) + 1)
+    original = SimpleNamespace(locale=locale, question_day=DAY)
+    state = SimpleNamespace(sequence=1)
+    answers = (replies if replies is not None else {'m-%d' % i: 'reply %d' % i for i in range(len(legacy.texts))}, set())
+    with mock.patch('cj_api.lio_dialogue_history.read_answers', return_value=answers):
+        result = dispatch.execute(worker, binding, state, text, original)
+    return SimpleNamespace(result=result, legacy=legacy, state=state, dispatch=dispatch)
+
+
+def logged(test, body):
+    with test.assertLogs('cj_usage.audit', 'INFO') as logs:
+        value = body()
+    return value, [line.split(':', 2)[2] for line in logs.output]
+
+
+class SwitchOff(unittest.TestCase):
+    def test_everything_passes_through_untouched(self):
+        worker = Worker(['never used'])
+        legacy = Legacy(error=AssertionError('the context is not read while the switch is off'))
+        outcome = run('故宫值得去吗', worker, legacy, enabled=False)
+        self.assertEqual(outcome.result, 'answered by the old chain')
+        self.assertEqual((worker.operations, worker.events, worker.city_queries), ([], [], []))
+        (same_worker, binding, state, text, original), = legacy.executed
+        self.assertIs(same_worker, worker)
+        self.assertIs(state, outcome.state)
+        self.assertEqual(text, '故宫值得去吗')
+
+    def test_the_old_objects_other_methods_are_the_old_objects(self):
+        dispatch = host.HarnessDispatch(Legacy(), 'database')
+        self.assertEqual(dispatch.scene_context(None, None), 'scene')
+        self.assertIsNone(getattr(dispatch, 'safety_originals', None))
+        # Code that reaches through the old dispatch (`.legacy`, `.exploration`) still finds the old object's own.
+        inner = Legacy()
+        inner.legacy, inner.exploration = 'national planning', 'exploration'
+        wrapped = host.HarnessDispatch(inner, 'database')
+        self.assertEqual((wrapped.legacy, wrapped.exploration), ('national planning', 'exploration'))
+
+
+class Answered(unittest.TestCase):
+    def test_a_plain_answer_is_one_registered_model_call_and_two_events(self):
+        worker = Worker(['Yes, give it half a day.'])
+        legacy = Legacy(texts=['Is the Bund far?'])
+        outcome, lines = logged(self, lambda: run('What should I wear to a temple?', worker, legacy))
+        self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=answered intent=general'])
+        self.assertEqual(legacy.executed, [])
+        self.assertEqual(worker.events, [('text_delta', 'Yes, give it half a day.'), ('completed', '')])
+        self.assertEqual(outcome.result.sequence, 3)
+        (key, registration, argument), = worker.operations
+        self.assertEqual((key, registration, type(argument)), ('model.tool_turn.0', 'model.tool_turn', ModelInput))
+        self.assertEqual((argument.system, argument.final_answer, argument.turn_profile, argument.lio_answer, argument.national,
+                          argument.confirmed_destination, argument.retain_unsettled_answer),
+                         (prompt.SYSTEM_PROMPT, False, M4_NATIVE_TURN_BUFFERED, True, True, True, False))
+        self.assertIs(argument.provider, worker.provider)
+        # The real alternating history, then the message as written, then this turn's block.
+        self.assertEqual([m['role'] for m in argument.messages], ['user', 'assistant', 'user', 'user'])
+        self.assertEqual([m['content'] for m in argument.messages[:3]], ['Is the Bund far?', 'reply 0', 'What should I wear to a temple?'])
+        self.assertIn('No destination city is confirmed.', argument.messages[3]['content'])
+        # The Memory fence sees every model call's input, as in the old answer path.
+        self.assertEqual(worker.histories, [(argument.messages, prompt.SYSTEM_PROMPT)])
+
+    def test_fact_card_sources_are_written_before_the_text(self):
+        worker = Worker(['Book ahead on the official site.'])
+        run('Is the Forbidden City worth it?', worker)
+        kinds = [kind for kind, _ in worker.events]
+        self.assertEqual((kinds[-2:], set(kinds[:-2])), (['text_delta', 'completed'], {'effect_committed'}))
+        self.assertTrue(all(value.startswith('lio_source:') for _, value in worker.events[:-2]))
+        self.assertIn('[beijing.palace-museum] ', worker.operations[0][2].messages[-1]['content'])
+
+    def test_memory_extraction_brackets_the_completion_as_in_the_old_answer_path(self):
+        order = []
+
+        def extract(worker, binding):
+            order.append(('extract', len(worker.events)))
+            return lambda: order.append(('publish', len(worker.events)))
+        worker = Worker(['ok'])
+        worker.lio_memory = SimpleNamespace(extract=extract)
+        run('What should I wear to a temple?', worker)
+        # Sent after the text and before `completed`; published after it.
+        self.assertEqual(order, [('extract', 1), ('publish', 2)])
+        self.assertEqual([kind for kind, _ in worker.events], ['text_delta', 'completed'])
+        # A fixed program reply sends none, and a run marked no-extract sends none.
+        for text, marked in (('Who are you?', None), ('What should I wear to a temple?', 'run-1')):
+            order.clear()
+            worker = Worker(['ok'])
+            worker.lio_memory, worker.lio_no_memory_extract = SimpleNamespace(extract=extract), marked
+            run(text, worker)
+            self.assertEqual(order, [], text)
+
+    def test_a_streaming_account_uses_its_own_profile(self):
+        worker = Worker(['ok'], buffered=False, streaming=True)
+        run('Is the Forbidden City worth it?', worker)
+        self.assertEqual(worker.operations[0][2].turn_profile, M4_NATIVE_TURN_STREAM)
+
+    def test_a_reply_that_may_not_be_shown_is_a_placeholder_turn(self):
+        worker = Worker(['ok'])
+        with mock.patch('cj_api.lio_dialogue_history.read_answers', return_value=(None, {'m-0'})):
+            dispatch = host.HarnessDispatch(Legacy(texts=['first', 'second']), 'database', enabled=lambda scope: True)
+            dispatch.execute(worker, SimpleNamespace(scope=SCOPE, run_id='r', message_id='m', message_sequence=3),
+                             SimpleNamespace(sequence=1), 'third', SimpleNamespace(locale='en', question_day=DAY))
+        contents = [m['content'] for m in worker.operations[0][2].messages[:5]]
+        from cj_api.lio_dialogue_history import NO_ANSWER, NOT_SHOWN
+        self.assertEqual(contents, ['first', NOT_SHOWN['en'], 'second', NO_ANSWER['en'], 'third'])
+
+    def test_the_message_is_masked_before_anything_reads_it(self):
+        worker = Worker(['ok'])
+        run('My passport is E12345678, is the Forbidden City worth it?', worker, mask=lambda text: text.replace('E12345678', '[number]'))
+        self.assertEqual(worker.operations[0][2].messages[0]['content'], 'My passport is [number], is the Forbidden City worth it?')
+        self.assertNotIn('E12345678', json.dumps(worker.operations[0][2].messages))
+
+    def test_who_are_you_is_answered_without_a_model_call(self):
+        from cj_message.lio_context import IDENTITY_EN
+        worker = Worker([])
+        outcome, lines = logged(self, lambda: run('Who are you?', worker))
+        self.assertEqual((worker.operations, worker.events), ([], [('text_delta', IDENTITY_EN), ('completed', '')]))
+        self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=program intent=about_lio'])
+
+    def test_an_emergency_leads_with_the_reviewed_lines(self):
+        from cj_message.lio_safety import supplement
+        worker = Worker(['Also ask the taxi company.'])
+        run('I lost my passport in a taxi', worker)
+        lines = supplement('I lost my passport in a taxi', '', 'en').strip()
+        self.assertEqual(worker.events[0], ('text_delta', lines + '\n\nAlso ask the taxi company.'))
+
+
+class Tools(unittest.TestCase):
+    def weather_turn(self, **options):
+        script = [[call('weather', dict(start_date='2026-12-10', end_date='2026-12-10'))], 'Light rain tomorrow.']
+        worker = Worker(script, city=SHANGHAI, **options)
+        return worker
+
+    def test_a_city_named_by_the_traveler_is_confirmed_by_the_registered_lookup(self):
+        worker = self.weather_turn(tools_table={'tool.weather': WEATHER})
+        outcome = run('Will it rain in Shanghai tomorrow?', worker)
+        self.assertEqual(worker.city_queries, [dict(query='上海', normalized_name=None, province=None)])
+        kinds = [kind for kind, _ in worker.events]
+        self.assertEqual(kinds, ['effect_committed'] * 4 + ['text_delta', 'completed'])
+        from cj_api.lio_weather import CITY_EFFECT
+        self.assertEqual(worker.events[0][1], CITY_EFFECT + json.dumps(SHANGHAI, ensure_ascii=False, separators=(',', ':')))
+        # Progress on, progress off, then the source, then the text.
+        progress = [json.loads(value.split(':', 1)[1]) for _, value in worker.events[1:3]]
+        self.assertEqual(progress, [dict(key='tool.0.0', activity='checking_weather'), dict(key='tool.0.0', activity=None)])
+        source = json.loads(worker.events[3][1].split(':', 1)[1])
+        self.assertEqual(source, dict(key='tool.0.0', title='Amap Weather', url=None, observed_at='2026-12-09T08:00:00+08:00'))
+        self.assertEqual(worker.events[4], ('text_delta', 'Light rain tomorrow.'))
+        # The registered operations, in order, with the confirmed city on the tool call.
+        self.assertEqual([(key, registration) for key, registration, _ in worker.operations],
+                         [('model.tool_turn.0', 'model.tool_turn'), ('tool.0.0', 'tool.weather'), ('model.tool_turn.1', 'model.tool_turn')])
+        arguments, reference, city = worker.operations[1][2]
+        self.assertEqual((city.adcode, city.name, len(reference)), ('310000', '上海市', 67))
+        self.assertTrue(reference.startswith('op-'))
+        # The second model call reads the assistant round as the supplier gave it and the projected result.
+        second = worker.operations[2][2]
+        self.assertEqual(second.messages[-2]['reasoning_content'], 'thought')
+        tool = second.messages[-1]
+        self.assertEqual((tool['role'], tool['tool_call_id']), ('tool', 'call_1'))
+        result = json.loads(tool['content'])['results'][0]
+        self.assertEqual((result['name'], result['tool'], result['result']['forecasts']), ('weather', 'weather', WEATHER['forecasts']))
+        self.assertTrue(second.final_answer)
+        self.assertIn('Confirmed destination: 上海市 (310000).', worker.operations[0][2].messages[-1]['content'])
+
+    def test_without_a_named_city_a_city_tool_is_withheld_and_nothing_is_dispatched(self):
+        worker = Worker([[call('weather', dict(start_date='2026-12-10', end_date='2026-12-10'))], 'Which city are you in?'])
+        run('Will it rain tomorrow?', worker)
+        self.assertEqual(worker.city_queries, [])
+        self.assertEqual([registration for _, registration, _ in worker.operations], ['model.tool_turn', 'model.tool_turn'])
+        from cj_api.lio_harness import loop
+        self.assertEqual(worker.operations[1][2].messages[-1]['content'], loop.NEEDS_CITY)
+
+    def test_the_city_can_come_from_an_earlier_message_or_the_planning_context(self):
+        worker = self.weather_turn(tools_table={'tool.weather': WEATHER})
+        run('Will it rain tomorrow?', worker, Legacy(texts=['I am in Hangzhou now', 'thanks']))
+        self.assertEqual(worker.city_queries[0]['query'], '杭州')
+        worker = self.weather_turn(tools_table={'tool.weather': WEATHER})
+        previous = dict(status='discussion', facts=dict(city=dict(value=dict(query='成都'))))
+        run('Will it rain tomorrow?', worker, Legacy(previous=previous))
+        self.assertEqual(worker.city_queries[0]['query'], '成都')
+
+    def test_an_unresolved_city_is_no_city(self):
+        for city in (None, ProviderUnknown('city lookup')):
+            worker = Worker(['Which city do you mean?'], city=city)
+            run('Will it rain in Shanghai tomorrow?', worker)
+            self.assertEqual(len(worker.city_queries), 1)
+            self.assertEqual(worker.events, [('text_delta', 'Which city do you mean?'), ('completed', '')])
+            self.assertIn('No destination city is confirmed.', worker.operations[0][2].messages[-1]['content'])
+
+    def test_a_failed_lookup_tells_the_model_and_the_turn_goes_on(self):
+        worker = self.weather_turn(tools_table={'tool.weather': ProviderUnknown('weather')})
+        outcome, lines = logged(self, lambda: run('Will it rain in Shanghai tomorrow?', worker))
+        self.assertEqual(worker.operations[2][2].messages[-1]['content'], host.LOOKUP_FAILED)
+        self.assertEqual(worker.events[-2:], [('text_delta', 'Light rain tomorrow.'), ('completed', '')])
+        self.assertEqual(lines[0], 'LIO_HARNESS_TOOL_FAILED run_id=run-1 tool=weather error=ProviderUnknown')
+        # The progress line is closed even though the lookup failed, and no source is shown.
+        self.assertEqual([json.loads(value.split(':', 1)[1])['activity'] for _, value in worker.events[1:3]], ['checking_weather', None])
+        self.assertEqual(len(worker.events), 5)
+
+    def test_arguments_the_codec_refuses_are_an_error_the_model_can_act_on(self):
+        worker = Worker([[call('weather', dict(when='tomorrow'))], 'I could not check.'], city=SHANGHAI)
+        run('Will it rain in Shanghai tomorrow?', worker)
+        self.assertEqual([registration for _, registration, _ in worker.operations], ['model.tool_turn', 'model.tool_turn'])
+        self.assertEqual(worker.operations[1][2].messages[-1]['content'], host.BAD_ARGUMENTS)
+
+    def test_the_tool_list_is_the_one_the_registered_exit_sends(self):
+        worker = Worker(['ok'])
+        tools = host.WorkerTools(host._Run(worker, None, None), None, False)
+        self.assertEqual(list(tools.definitions()), worker.tools.national_tools)
+
+
+class BackToTheOldChain(unittest.TestCase):
+    def assert_old_chain(self, outcome, worker):
+        self.assertEqual(outcome.result, 'answered by the old chain')
+        self.assertEqual((worker.operations, worker.events, worker.city_queries), ([], [], []))
+        self.assertIs(outcome.legacy.executed[0][2], outcome.state)
+
+    def test_planning_goes_back_before_any_metered_call(self):
+        worker = Worker([])
+        outcome, lines = logged(self, lambda: run('Plan 3 days in Shanghai for me', worker))
+        self.assert_old_chain(outcome, worker)
+        self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=declined:legacy_intent intent=trip_plan'])
+
+    def test_an_open_planning_question_goes_back(self):
+        worker = Worker([])
+        outcome = run('Shanghai', worker, Legacy(texts=['Plan a trip'], previous=dict(status='needs_details')))
+        self.assert_old_chain(outcome, worker)
+
+    def test_a_memory_instruction_without_a_handler_goes_back(self):
+        worker = Worker([])
+        outcome, lines = logged(self, lambda: run('Please remember: I like slow mornings in Shanghai.', worker,
+                                                  memory_intent=lambda request, state: 'memory_command'))
+        self.assert_old_chain(outcome, worker)
+        self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=declined:no_program intent=memory_command'])
+
+    def test_an_account_without_a_native_turn_or_the_nationwide_tools_goes_back(self):
+        for options in (dict(buffered=False), dict(national=False)):
+            worker = Worker([], **options)
+            legacy = Legacy(error=AssertionError('nothing is read for such an account'))
+            outcome, lines = logged(self, lambda: run('Is the Forbidden City worth it?', worker, legacy))
+            self.assert_old_chain(outcome, worker)
+            self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=declined:profile intent=-'])
+
+    def test_an_error_before_anything_began_goes_back(self):
+        worker = Worker([])
+        outcome, lines = logged(self, lambda: run('Is the Forbidden City worth it?', worker, Legacy(error=KeyError('rows'))))
+        self.assert_old_chain(outcome, worker)
+        self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=error:KeyError intent=-'])
+
+
+class NotSwallowed(unittest.TestCase):
+    def test_a_metering_error_of_the_model_call_ends_the_run_as_the_worker_decides(self):
+        for error in (BudgetUnknown('budget'), ProviderUnknown('model')):
+            worker = Worker([error])
+            legacy = Legacy()
+            with self.assertRaises(type(error)):
+                run('Is the Forbidden City worth it?', worker, legacy)
+            self.assertEqual((legacy.executed, worker.events), ([], []))
+
+    def test_a_budget_error_of_a_tool_is_not_turned_into_a_tool_error(self):
+        worker = Worker([[call('weather', dict(start_date='2026-12-10', end_date='2026-12-10'))]], city=SHANGHAI,
+                        tools_table={'tool.weather': BudgetUnknown('budget')})
+        legacy = Legacy()
+        with self.assertRaises(BudgetUnknown):
+            run('Will it rain in Shanghai tomorrow?', worker, legacy)
+        self.assertEqual(legacy.executed, [])
+
+    def test_an_error_before_the_context_is_read_but_of_the_never_swallowed_kind_is_raised(self):
+        worker = Worker([])
+        with self.assertRaises(BudgetUnknown):
+            run('Is the Forbidden City worth it?', worker, Legacy(error=BudgetUnknown('fence')))
+
+
+class CityTerm(unittest.TestCase):
+    def test_the_city_written_last_in_the_newest_text_that_names_one(self):
+        cases = ((('Will it rain in Shanghai tomorrow?',), '上海'), (('从北京到上海怎么走',), '上海'), (('先去上海再去北京',), '北京'),
+                 (('Is Xi’an cold?',), '西安'), (("Xi'an or Chengdu?",), '成都'), (('thanks', 'I am in Hangzhou now'), '杭州'),
+                 (('What about Suzhou?', 'I am in Hangzhou now'), '苏州'), (('Is it far?',), None), ((), None),
+                 # A name inside another word is not a city.
+                 (('I like shanghainese food',), None), (('guilinggao is a dessert',), None))
+        for texts, expected in cases:
+            self.assertEqual(host.city_term(texts), expected, texts)
+
+
+if __name__ == '__main__':
+    unittest.main()
