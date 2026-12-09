@@ -87,7 +87,7 @@ This policy covers the Go2China iOS app and the website go2china.space.
 - 单独记录的位置坐标只保留到约 1 公里；
 - 账号和对话编号换成这一批内部的序号，对照关系在导出后立即删除。
 
-程序认不出的内容会原样留下，例如人名、你在对话里写的住址或酒店名、较短或带括号的电话号码，以及换了说法的健康或宗教信息。这些内容会随样本一起被阅读，也会发给 Anthropic。阅读的人不会尝试辨认你是谁，留下的统计和测试题里也不会有这些内容。所以请不要在对话里写这类信息（见上文）。
+程序认不出的内容会原样留下，例如人名、你在对话里写的住址或酒店名、较短或带括号的电话号码，以及换了说法的健康或宗教信息。这些内容会随样本一起被阅读，也会发给 Anthropic。阅读的人不会尝试辨认你是谁，留下的统计和测试题里也不会有这些内容。如果你不希望被这样阅读，可以告诉我们不参加（见第 8 节）；健康、证件、宗教信息仍请不要写在对话里（见上文）。
 
 我们不把这些对话用来推断你个人的情况，也不用来训练 AI 模型。读完、归纳出错误类型后，我们手里的这份副本立即删除，包括阅读时在工作电脑上留下的记录，最长保存 30 天（见第 7 节）；Anthropic 一侧的保存见第 5 节。之后只留下不含个人信息的统计，以及改写成虚构内容的测试题。如果你不希望自己的对话被这样阅读，可以随时告诉我们（见第 8 节）。
 
@@ -97,7 +97,7 @@ This policy covers the Go2China iOS app and the website go2china.space.
 - location coordinates recorded on their own are kept only to about 1 km;
 - account and conversation identifiers are replaced with numbers used only within that sample, and the link between them is deleted as soon as the sample is exported.
 
-Anything the program does not recognise stays as it is, for example names, a home or hotel address you wrote in the chat, short phone numbers or ones written with brackets, and health or religious information put in other words. That content is read with the sample and also goes to Anthropic. Whoever reads the sample does not try to work out who you are, and none of it goes into the statistics or test questions that remain. So please do not write this kind of information in chats (see above).
+Anything the program does not recognise stays as it is, for example names, a home or hotel address you wrote in the chat, short phone numbers or ones written with brackets, and health or religious information put in other words. That content is read with the sample and also goes to Anthropic. Whoever reads the sample does not try to work out who you are, and none of it goes into the statistics or test questions that remain. If you do not want this, you can tell us to leave you out (see section 8); please still do not write health, ID or religious information in chats (see above).
 
 We do not use these chats to draw conclusions about you personally, and we do not use them to train AI models. Once the sample has been read and the errors sorted into types, our copy is deleted at once, including any records left on work computers while reading, and it is never kept longer than 30 days (see section 7); Anthropic's own retention is set out in section 5. All that remains is statistics with no personal information and test questions rewritten with made-up content. If you do not want your chats read this way, tell us at any time (see section 8).
 
@@ -115,9 +115,9 @@ We do not use these chats to draw conclusions about you personally, and we do no
 
 ## 5. 我们与谁共享 / Who we share with {#recipients}
 
-我们只把完成你所用功能需要的信息发给下列接收方。发给阿里云百炼、DeepSeek、高德、滴滴、飞常准、Anthropic 的请求不带你的账号、邮箱或手机号。
+我们只把完成你所用功能需要的信息发给下列接收方。发给阿里云百炼、DeepSeek、高德、滴滴、飞常准、Anthropic 的请求不带你的账号，也不单独附上你账号的邮箱或手机号（你自己写在对话里的内容，发给 Anthropic 前怎么处理见第 3 节）。
 
-We send each recipient only what the feature you use needs. Requests to Alibaba Cloud Model Studio, DeepSeek, AMap, DiDi, VariFlight and Anthropic do not include your account, email or phone number.
+We send each recipient only what the feature you use needs. Requests to Alibaba Cloud Model Studio, DeepSeek, AMap, DiDi, VariFlight and Anthropic do not include your account and do not attach your account's email or phone number (for what you write in chats yourself, section 3 explains how it is handled before it goes to Anthropic).
 
 | 接收方 / Recipient | 所在地 / Location | 收到什么 / What they receive | 用途 / Purpose |
 |---|---|---|---|
@@ -192,7 +192,7 @@ Your account, chats, trips and memories are stored on our servers in Hong Kong, 
 
 - 在 App 内：在「我的」里查看、修改和删除记忆，或注销账号。
 - 撤回 AI 处理（App 内同意界面开放后适用，见第 12 节）：在「我的」→「隐私」里关闭。关闭后，聊天、行程规划、翻译和点餐停用，不再向阿里云百炼和 DeepSeek 发送新的内容，其他功能照常（打车、酒店、地铁周边的地点名只显示中文，路书不生成地点说明）；已经发出的请求无法在传输途中召回，但我们会依法协助删除。
-- 不参加「为改进服务阅读对话」（第 3 节）：发邮件到 hello@go2china.space，并说明你的账号（例如邀请码），我们核对后从下一次抽取起排除你的账号。已经导出的副本里，对照关系导出后就删除了，所以无法再找出你的对话，会按第 7 节到期删除。
+- 不参加「为改进服务阅读对话」（第 3 节）：发邮件到 hello@go2china.space，并说明你的账号（例如邀请码），我们核对后从下一次抽取起排除你的账号。已经导出的副本里，对照关系导出后就删除了，所以无法再按账号找出你的对话，会按第 7 节到期删除。
 - 其他请求（包括删除抢先体验申请、邮件往来）：发邮件到 hello@go2china.space。我们会先核对你就是当时提交信息时使用的邮箱或账号，在 15 个工作日内答复，最迟 30 天内处理完。
 - 撤回同意不影响撤回前已进行的处理；已经发出的请求无法在传输途中召回，但我们会依法协助删除。
 
@@ -200,7 +200,7 @@ You can access, correct and delete your information, withdraw consent, close you
 
 - In the app: under Me, view, edit and delete memories, or close your account.
 - Withdrawing AI processing (applies once the in-app consent screens launch, see section 12): turn it off under Me → Privacy. Once it is off, chat, trip planning, translation and the menu helper stop and no new content is sent to Alibaba Cloud Model Studio or DeepSeek; everything else keeps working (place names in taxi, hotel and metro-nearby results show in Chinese only, and roadbooks have no generated place descriptions). Requests already sent cannot be recalled in transit, but we will help delete them as the law requires.
-- Opting out of "Reading chats to improve the service" (section 3): email hello@go2china.space and tell us which account is yours (for example your invite code). Once we have checked it, we leave your account out from the next sample on. In samples already exported, the link to accounts was deleted at export, so your chats can no longer be picked out; those copies are deleted on schedule as set out in section 7.
+- Opting out of "Reading chats to improve the service" (section 3): email hello@go2china.space and tell us which account is yours (for example your invite code). Once we have checked it, we leave your account out from the next sample on. In samples already exported, the link to accounts was deleted at export, so your chats can no longer be picked out by account; those copies are deleted on schedule as set out in section 7.
 - Other requests (including deleting an early access application or emails with us): email hello@go2china.space. We first check that you are using the same email address or account you used when you gave us the information, reply within 15 business days, and complete the request within 30 days at the latest.
 - Withdrawing consent does not affect processing before withdrawal. Requests already sent cannot be recalled in transit, but we will help delete them as the law requires.
 
