@@ -307,6 +307,35 @@ class _M4Rejection(ProviderUnknown):
         self.reason=reason
 
 
+class ContentFiltered(_M4Rejection):
+    """The supplier withheld this output for its content: finish_reason `content_filter`, or DashScope's
+    `data_inspection_failed` stream error. Still a ProviderUnknown with the reason it always had, so every existing
+    caller and the usage journal treat it exactly as before; a caller that knows what to say instead may catch it
+    (#2687, #2661). An HTTP rejection is not read and stays a plain ProviderUnknown."""
+
+
+# Thinking efforts a caller may name for a DeepSeek answer turn (#2687). None: lio_thinking decides, as before.
+THINKING_EFFORTS=('low','high','max')
+# Token counts handed back to a native-turn caller in native_reply['usage'], named as the trace table names them
+# (#2646): cached_tokens are cache hits within the input, reasoning_tokens thinking within the output; either is None
+# when the supplier did not report it. The usage journal and the receipt are not changed by this.
+USAGE_KEYS=('input_tokens','output_tokens','cached_tokens','reasoning_tokens')
+
+
+def _reported_count(value):
+    return value if type(value) is int and 0<=value<=1000000 else None
+
+
+def _caller_usage(supplied):
+    """The four counts of USAGE_KEYS from one validated supplier usage object."""
+    prompt_details,completion_details=supplied.get('prompt_tokens_details'),supplied.get('completion_tokens_details')
+    cached=_reported_count(supplied.get('prompt_cache_hit_tokens'))   # DeepSeek
+    if cached is None and type(prompt_details) is dict:cached=_reported_count(prompt_details.get('cached_tokens'))
+    reasoning=_reported_count(completion_details.get('reasoning_tokens')) if type(completion_details) is dict else None
+    return dict(input_tokens=supplied['prompt_tokens'],output_tokens=supplied['completion_tokens'],
+                cached_tokens=cached,reasoning_tokens=reasoning)
+
+
 # Keywords DeepSeek documents as unsupported in function parameters. STREAM@2 tools are not strict on
 # DashScope either; the registered tool hosts check every argument after the turn.
 _DEEPSEEK_DROPPED=frozenset({'minLength','maxLength','minItems','maxItems','oneOf'})
@@ -681,8 +710,11 @@ class MeteredDashScopeProvider:
                native_turn_profile=None,final_answer=False,release_after_send=False,lio_answer=False,structured_profile=None,intake_source_index=None,wire_observer=None,
                draft_profile=None,draft_schema_sha256=None,exploration_schema_sha256=None,
                unsettled_answer_limit=None,guarded_connect=False,discussion_reply=False,
-               discussion_preview_days=None,discussion_preview_sha256=None,_trial=None,_effort=None,_timeout=None):
+               discussion_preview_days=None,discussion_preview_sha256=None,effort=None,_trial=None,_effort=None,_timeout=None):
         from cj_usage.authorization_budget import canonical
+        # #2687: a caller may name the thinking effort of a DeepSeek answer turn. Absent, nothing changes; the low
+        # retry's own _effort still wins. DashScope calls do not think and ignore it.
+        if effort is not None and effort not in THINKING_EFFORTS:raise ProviderFailed('explicit thinking effort required')
         native_tools=tools or []
         buffered=native_turn_profile==M4_NATIVE_TURN_BUFFERED
         incremental=native_turn_profile in (M4_NATIVE_TURN_STREAM,M4_NATIVE_TURN_BUFFERED)
@@ -821,7 +853,7 @@ class MeteredDashScopeProvider:
             if native_turn_profile!=M4_NATIVE_TURN_BUFFERED or wire_observer is not None:
                 # Structured calls and captured-wire hosts are pinned to DashScope.
                 raise ProviderFailed('DeepSeek serves only free-text STREAM@2 turns')
-            body=_deepseek_body(body,self.supplier,effort=_effort)
+            body=_deepseek_body(body,self.supplier,effort=_effort if _effort is not None else effort)
             if _trial is not None:_trial['effort']=body['reasoning_effort']
         # Only a targeted (not low) thinking turn gets the longer deadline, on both wire and stream clocks.
         call_config=(self.config if self.supplier.strict_schema or body.get('reasoning_effort')=='low'
@@ -838,6 +870,7 @@ class MeteredDashScopeProvider:
             wire_observer(raw)
         self.calls+=1
         finished=False;done=False;response_ids=set();usage=None;calls={};texts=[];pending='';first_output=None
+        caller_usage=None
         observation=dict(http_status=None)
         phase='transport';committed=False;failure_reason='none';observed_finish='unseen';choice_rejection='none'
         envelope_shape=None;identity_rejection=None;identity_fields=None;identity_missing=False
@@ -896,6 +929,10 @@ class MeteredDashScopeProvider:
                             identity_fields={k:value[k] for k in ('model','id','error') if k in value}
                             raise ProviderUnknown('M4 model response identity changed')
                     if 'error' in value:
+                        supplier_error=value['error']
+                        if type(supplier_error) is dict and supplier_error.get('code')=='data_inspection_failed':
+                            # Same reason code as any other stream error; only the class tells a caller more.
+                            raise ContentFiltered('provider_rejected','M4 supplier reported a stream error')
                         raise ProviderUnknown('M4 supplier reported a stream error')
                     phase='usage'
                     supplied=value.get('usage')
@@ -913,6 +950,7 @@ class MeteredDashScopeProvider:
                             count=details.get('reasoning_tokens') if type(details) is dict else None
                             reasoning_tokens=count if type(count) is int and 0<=count<=1000000 else None
                         usage=tokens
+                        caller_usage=_caller_usage(supplied)
                     phase='choice'
                     choices=value.get('choices',[])
                     if type(choices) is not list or len(choices)>1:
@@ -924,6 +962,8 @@ class MeteredDashScopeProvider:
                         if (_trial is not None and choices and type(choices[0]) is dict
                                 and choices[0].get('finish_reason')=='length'):
                             _trial['empty']='length'
+                        if choices and type(choices[0]) is dict and choices[0].get('finish_reason')=='content_filter':
+                            raise ContentFiltered('provider_rejected','M4 usage before terminal choice')
                         raise ProviderUnknown('M4 usage before terminal choice')
                     if finished and choices:
                         choices_after_stop=True
@@ -937,7 +977,8 @@ class MeteredDashScopeProvider:
                                 else 'other' if type(finish) is str else 'invalid_type')
                             if finish not in ('stop','tool_calls'):
                                 if _trial is not None and finish=='length':_trial['empty']='length'
-                                choice_rejection='incomplete_finish';raise _M4Rejection('choice_rejected','M4 model output incomplete')
+                                choice_rejection='incomplete_finish'
+                                raise (ContentFiltered if finish=='content_filter' else _M4Rejection)('choice_rejected','M4 model output incomplete')
                             # A forced named function can end with stop. Its
                             # complete call, identity, envelope, usage and DONE
                             # are checked below before settling or dispatching.
@@ -1119,6 +1160,7 @@ class MeteredDashScopeProvider:
                 phase='receipt_commit'
                 self.authorization.finish(attempt,metadata);receipt.update(metadata);committed=True
                 if native_reply is not None and native_tools and (not incremental or calls):native_reply['assistant']=assistant
+                if native_reply is not None and caller_usage is not None:native_reply['usage']=caller_usage
                 if incremental:
                     if calls:yield encoded
                     elif not stream_text:yield ''.join(texts)
