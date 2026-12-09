@@ -66,7 +66,7 @@ enum LioRoadbookEssentials {
         .init(id: "payment", title: language.text("Paying", "支付"), symbol: "wallet.pass", items: [
             .init(id: "payment-apps",
                   title: language.text("Set up Alipay or Weixin Pay before you go", "出发前开通支付宝或微信支付"),
-                  detail: language.text("Most shops, taxis and metro stations take them. Link your international card in the official app; Tools → Payment Setup Guide has the steps.",
+                  detail: language.text("Most shops, taxis and metro stations take them. Link your international card in the official app; Tools → Payment setup guide has the steps.",
                                         "大多数商店、出租车和地铁都能用。在官方 App 里绑定境外银行卡，步骤见「工具 → 支付开通指南」。")),
             .init(id: "payment-backup",
                   title: language.text("Keep a backup", "准备备用方式"),
