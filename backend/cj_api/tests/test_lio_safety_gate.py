@@ -288,6 +288,12 @@ class NewKinds(Base):
                     '免签停留不超30天吗', '签证不能超30天', 'our stay is over 30 days, do we need a visa',
                     'the visa-free period is over 30 days long', 'my visa-free stay is over 240 hours?', 'My stay is over budget',
                     'my 30 days are up to me to plan'), ())
+        # Second review of #2884: days left after a bare "已经过了" are the days to go; days gone and then days left are
+        # how long the traveler has been here.
+        self.kinds(('我的停留期已经过了，还有3天就走', '停留期已经过了，我还有两天就回国了', '停留期已经过了，还有两天要待',
+                    '停留期已经过了，机票还有3天', 'my visa-free stay was over yesterday', 'my stay was already over when I noticed'),
+                   ('overstay',))
+        self.kinds(('停留期过了10天，还有20天', '免签期过了一周，还剩三周'), ())
 
     def test_a_high_fever_said_in_chinese(self):
         # #2858 review P2-B: "签证明天到期，我发高烧" was an overstay only.
