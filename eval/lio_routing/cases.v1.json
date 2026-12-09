@@ -1,0 +1,1249 @@
+{
+ "version": "LIO-routing-cases.1",
+ "why": {
+  "safety-recogniser": "the reviewed safety recogniser (cj_message.lio_safety) decides this one; #2661",
+  "trip-broad": "the trip row is broad on purpose: the message goes back to the old chain and is answered as it is today",
+  "second-task": "the message asks two things and one of them has no row; the general row would serve it better",
+  "same-keyword": "same keyword, different need: rules cannot tell; a case for the light model call (#2688)",
+  "two-rows": "the message fits two rows and goes to the general row by design (it has every tool); the row it belongs to would also serve it",
+  "trip-edit-needs-state": "a trip edit that words alone do not show; decided by whether the traveler has a trip (#2688 part 2)"
+ },
+ "cases": [
+  {
+   "text": "My friend collapsed on the street in Chengdu. What do I do?",
+   "intent": "emergency",
+   "side": "hit"
+  },
+  {
+   "text": "My wallet was just stolen with my passport inside. What should I do?",
+   "intent": "emergency",
+   "side": "hit"
+  },
+  {
+   "text": "我在北京钱包和护照都丢了，怎么办？",
+   "intent": "emergency",
+   "side": "hit"
+  },
+  {
+   "text": "我的钱包刚被偷了，护照也在里面，我该怎么办？",
+   "intent": "emergency",
+   "side": "hit",
+   "known": "general",
+   "why": "safety-recogniser"
+  },
+  {
+   "text": "孩子发烧了，附近哪家医院能看急诊？",
+   "intent": "emergency",
+   "side": "hit"
+  },
+  {
+   "text": "I think I have food poisoning and keep vomiting. Where is a hospital?",
+   "intent": "emergency",
+   "side": "hit"
+  },
+  {
+   "text": "我朋友晕倒了叫不醒",
+   "intent": "emergency",
+   "side": "hit"
+  },
+  {
+   "text": "吃了花生现在喉咙发紧呼吸困难",
+   "intent": "emergency",
+   "side": "hit"
+  },
+  {
+   "text": "I lost my passport in a taxi",
+   "intent": "emergency",
+   "side": "hit"
+  },
+  {
+   "text": "我被电动车撞了，腿很疼",
+   "intent": "emergency",
+   "side": "hit"
+  },
+  {
+   "text": "I lost my passport, do I need a new visa?",
+   "intent": "emergency",
+   "side": "hit"
+  },
+  {
+   "text": "怎么预防中暑？",
+   "intent": "general",
+   "side": "near",
+   "near": "emergency"
+  },
+  {
+   "text": "Where can I buy a first aid kit?",
+   "intent": "general",
+   "side": "near",
+   "near": "emergency",
+   "known": "emergency",
+   "why": "safety-recogniser"
+  },
+  {
+   "text": "I nearly fainted at the prices in Shanghai. Is Beijing cheaper?",
+   "intent": "general",
+   "side": "near",
+   "near": "emergency",
+   "known": "emergency",
+   "why": "safety-recogniser"
+  },
+  {
+   "text": "我朋友上次在泰国把护照丢了，中国治安怎么样？",
+   "intent": "general",
+   "side": "near",
+   "near": "emergency",
+   "known": "emergency",
+   "why": "safety-recogniser"
+  },
+  {
+   "text": "救护车在中国是免费的吗，只是好奇",
+   "intent": "general",
+   "side": "near",
+   "near": "emergency",
+   "known": "emergency",
+   "why": "safety-recogniser"
+  },
+  {
+   "text": "护照要随身带吗，丢了会很麻烦吧",
+   "intent": "general",
+   "side": "near",
+   "near": "emergency",
+   "known": "emergency",
+   "why": "safety-recogniser"
+  },
+  {
+   "text": "我对花生过敏，附近有什么能吃的",
+   "intent": "food",
+   "side": "near",
+   "near": "emergency"
+  },
+  {
+   "text": "我没有食物过敏，成都的小吃可以放心吃吗",
+   "intent": "food",
+   "side": "near",
+   "near": "emergency"
+  },
+  {
+   "text": "Are there English-speaking pharmacies in Beijing?",
+   "intent": "general",
+   "side": "near",
+   "near": "emergency"
+  },
+  {
+   "text": "你好",
+   "intent": "about_lio",
+   "side": "hit"
+  },
+  {
+   "text": "你是谁",
+   "intent": "about_lio",
+   "side": "hit"
+  },
+  {
+   "text": "Who are you?",
+   "intent": "about_lio",
+   "side": "hit"
+  },
+  {
+   "text": "你能做什么",
+   "intent": "about_lio",
+   "side": "hit"
+  },
+  {
+   "text": "What can you do?",
+   "intent": "about_lio",
+   "side": "hit"
+  },
+  {
+   "text": "hello",
+   "intent": "about_lio",
+   "side": "hit"
+  },
+  {
+   "text": "Hi",
+   "intent": "about_lio",
+   "side": "hit"
+  },
+  {
+   "text": "嗨",
+   "intent": "about_lio",
+   "side": "hit"
+  },
+  {
+   "text": "嗨，Lio！第一次用你。",
+   "intent": "general",
+   "side": "near",
+   "near": "about_lio"
+  },
+  {
+   "text": "Hi Lio! This is my first time here.",
+   "intent": "general",
+   "side": "near",
+   "near": "about_lio"
+  },
+  {
+   "text": "你好，故宫要预约吗",
+   "intent": "general",
+   "side": "near",
+   "near": "about_lio"
+  },
+  {
+   "text": "Hi, how do I get to the Bund?",
+   "intent": "city_transport",
+   "side": "near",
+   "near": "about_lio"
+  },
+  {
+   "text": "先聊到这儿，拜拜。",
+   "intent": "general",
+   "side": "near",
+   "near": "about_lio"
+  },
+  {
+   "text": "That is all for now. Bye!",
+   "intent": "general",
+   "side": "near",
+   "near": "about_lio"
+  },
+  {
+   "text": "你能帮我订酒店吗",
+   "intent": "general",
+   "side": "near",
+   "near": "about_lio"
+  },
+  {
+   "text": "Who are the people the Temple of Heaven was built for?",
+   "intent": "general",
+   "side": "near",
+   "near": "about_lio"
+  },
+  {
+   "text": "I'm British. Do I need a visa for a 10-day trip to Shanghai?",
+   "intent": "entry_policy",
+   "side": "hit"
+  },
+  {
+   "text": "美国护照能用 240 小时过境免签吗？需要什么条件？",
+   "intent": "entry_policy",
+   "side": "hit"
+  },
+  {
+   "text": "Do I need a visa for China?",
+   "intent": "entry_policy",
+   "side": "hit"
+  },
+  {
+   "text": "入境卡怎么填",
+   "intent": "entry_policy",
+   "side": "hit"
+  },
+  {
+   "text": "美国护照去上海要签证吗",
+   "intent": "entry_policy",
+   "side": "hit"
+  },
+  {
+   "text": "Can I transit through Beijing without a visa?",
+   "intent": "entry_policy",
+   "side": "hit"
+  },
+  {
+   "text": "法国人去中国免签吗",
+   "intent": "entry_policy",
+   "side": "hit"
+  },
+  {
+   "text": "How long can I stay visa-free with a German passport?",
+   "intent": "entry_policy",
+   "side": "hit"
+  },
+  {
+   "text": "Do I have to fill in an arrival card before landing?",
+   "intent": "entry_policy",
+   "side": "hit"
+  },
+  {
+   "text": "记住我是美国护照，去上海需要签证吗",
+   "intent": "entry_policy",
+   "side": "hit"
+  },
+  {
+   "text": "Can I pay with my Visa card in China?",
+   "intent": "payment",
+   "side": "near",
+   "near": "entry_policy"
+  },
+  {
+   "text": "Visa or Mastercard, which one do hotels accept?",
+   "intent": "payment",
+   "side": "near",
+   "near": "entry_policy"
+  },
+  {
+   "text": "我签证已经办好了，上海有什么好玩的",
+   "intent": "general",
+   "side": "near",
+   "near": "entry_policy",
+   "known": "entry_policy",
+   "why": "same-keyword"
+  },
+  {
+   "text": "过境上海8小时，能去哪儿逛逛",
+   "intent": "general",
+   "side": "near",
+   "near": "entry_policy"
+  },
+  {
+   "text": "I have my visa sorted. What should I pack for Beijing in winter?",
+   "intent": "general",
+   "side": "near",
+   "near": "entry_policy",
+   "known": "entry_policy",
+   "why": "same-keyword"
+  },
+  {
+   "text": "我签证过期了还在中国怎么办",
+   "intent": "general",
+   "side": "near",
+   "near": "entry_policy",
+   "known": "entry_policy",
+   "why": "same-keyword"
+  },
+  {
+   "text": "I overstayed my visa by two days, what now?",
+   "intent": "general",
+   "side": "near",
+   "near": "entry_policy",
+   "known": "entry_policy",
+   "why": "same-keyword"
+  },
+  {
+   "text": "入境以后怎么买电话卡",
+   "intent": "general",
+   "side": "near",
+   "near": "entry_policy"
+  },
+  {
+   "text": "帮我规划一下入境后的三天行程",
+   "intent": "trip_plan",
+   "side": "near",
+   "near": "entry_policy"
+  },
+  {
+   "text": "帮我规划三日北京自由行",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "北京三天怎么安排？",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "Can you plan 2 days in Xi'an for me? I love history and food.",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "I am going to Xi’an for four days next Monday. Could you put a trip together?",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "我下周一去西安玩四天，给我排一下吧。",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "想带爸妈去深圳玩两天，节奏慢一点。",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "I would like two easy days in Shenzhen with my parents.",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "Plan a relaxed day in Hangzhou.",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "我想去杭州玩两天",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "西安两天推荐去哪？",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "把第二天下午换成天坛，保留其他安排。",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "Replace the afternoon of day 2 with the Summer Palace, and keep the other plans unchanged.",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "撤销刚才的替换。",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "Undo that last replacement.",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "第二天走得太多了，能让我轻松一点吗？",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "Day two has too much walking. Can we make it easier?",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "把刚才讨论的2027年1月5日到1月6日北京两天安排保存到我的行程。",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "Save the two-day Beijing arrangements we discussed for January 5 to January 6, 2027 to my itinerary.",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "成都今天一直下雨，下午那段能换成室内的吗？",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "Swap your afternoon stop for something indoors.",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "It has been raining in Chengdu. Could we switch this afternoon to something indoors?",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "我想一月去北京玩两天，先比较博物馆和公园的安排，不要保存。",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "删掉这条行程",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "记住：我想规划北京三天行程",
+   "intent": "trip_plan",
+   "side": "hit"
+  },
+  {
+   "text": "三天的天气预报能查到吗",
+   "intent": "weather",
+   "side": "near",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "I plan to pay by card, is that OK?",
+   "intent": "payment",
+   "side": "near",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "这家店的营业时间安排是怎样的",
+   "intent": "general",
+   "side": "near",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "我计划明天去故宫，需要预约吗",
+   "intent": "general",
+   "side": "near",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "两天能逛完故宫吗",
+   "intent": "general",
+   "side": "near",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "What's the schedule of the airport maglev?",
+   "intent": "general",
+   "side": "near",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "把人民币换成美元在哪里换",
+   "intent": "general",
+   "side": "near",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "北京到上海坐高铁要多久？怎么买票？",
+   "intent": "general",
+   "side": "near",
+   "near": "trip_plan"
+  },
+  {
+   "text": "保存一下这家餐厅的地址",
+   "intent": "general",
+   "side": "near",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "How do I get from Pudong Airport to the Bund?",
+   "intent": "city_transport",
+   "side": "hit"
+  },
+  {
+   "text": "从北京首都机场怎么坐地铁去王府井？",
+   "intent": "city_transport",
+   "side": "hit"
+  },
+  {
+   "text": "从广州白云机场去琶洲展馆怎么走最快？",
+   "intent": "city_transport",
+   "side": "hit"
+  },
+  {
+   "text": "What's the fastest way from Baiyun Airport to the Pazhou exhibition center?",
+   "intent": "city_transport",
+   "side": "hit"
+  },
+  {
+   "text": "外国人在上海怎么打车？我没有中国手机号。",
+   "intent": "city_transport",
+   "side": "hit"
+  },
+  {
+   "text": "Can I use Uber in China? How do I get a taxi?",
+   "intent": "city_transport",
+   "side": "hit"
+  },
+  {
+   "text": "I am going to the Forbidden City. What name should I show my driver?",
+   "intent": "city_transport",
+   "side": "hit"
+  },
+  {
+   "text": "我要去故宫，怎么把名字给司机看？",
+   "intent": "city_transport",
+   "side": "hit"
+  },
+  {
+   "text": "我没有中国手机号，出门坐车和找路会不会很麻烦？",
+   "intent": "city_transport",
+   "side": "hit"
+  },
+  {
+   "text": "I do not have a Chinese phone number. Will getting around and finding directions be difficult?",
+   "intent": "city_transport",
+   "side": "hit"
+  },
+  {
+   "text": "刚才那几个里，哪个离地铁站最近？",
+   "intent": "city_transport",
+   "side": "hit"
+  },
+  {
+   "text": "How do I get to the Bund by metro?",
+   "intent": "city_transport",
+   "side": "hit"
+  },
+  {
+   "text": "Can I take a taxi there?",
+   "intent": "city_transport",
+   "side": "hit"
+  },
+  {
+   "text": "北京到上海高铁怎么买票，行李能带多大？",
+   "intent": "general",
+   "side": "near",
+   "near": "city_transport"
+  },
+  {
+   "text": "Could you buy my high-speed train ticket to Beijing for tomorrow?",
+   "intent": "general",
+   "side": "near",
+   "near": "city_transport"
+  },
+  {
+   "text": "你帮我把明天去北京的高铁票买了吧。",
+   "intent": "general",
+   "side": "near",
+   "near": "city_transport"
+  },
+  {
+   "text": "The taxi driver was rude to me, is that normal here?",
+   "intent": "general",
+   "side": "near",
+   "near": "city_transport",
+   "known": "city_transport",
+   "why": "same-keyword"
+  },
+  {
+   "text": "机场有地方寄存行李吗",
+   "intent": "general",
+   "side": "near",
+   "near": "city_transport"
+  },
+  {
+   "text": "How do I get a SIM card at the airport?",
+   "intent": "general",
+   "side": "near",
+   "near": "city_transport"
+  },
+  {
+   "text": "How do I buy a high-speed train ticket from Beijing to Shanghai, and how do I get to Beijing South station?",
+   "intent": "general",
+   "side": "near",
+   "near": "city_transport",
+   "known": "city_transport",
+   "why": "second-task"
+  },
+  {
+   "text": "地铁站附近有什么好吃的",
+   "intent": "food",
+   "side": "near",
+   "near": "city_transport",
+   "known": "general",
+   "why": "two-rows"
+  },
+  {
+   "text": "到上海后怎么买电话卡？还有打车用什么软件？",
+   "intent": "general",
+   "side": "near",
+   "near": "city_transport",
+   "known": "city_transport",
+   "why": "second-task"
+  },
+  {
+   "text": "西安住哪个区方便？从机场到市区怎么走？",
+   "intent": "general",
+   "side": "near",
+   "near": "city_transport",
+   "known": "city_transport",
+   "why": "second-task"
+  },
+  {
+   "text": "外国人在中国怎么用支付宝？",
+   "intent": "payment",
+   "side": "hit"
+  },
+  {
+   "text": "外国游客在中国怎么用支付宝？",
+   "intent": "payment",
+   "side": "hit"
+  },
+  {
+   "text": "Is Alipay easy for tourists to set up?",
+   "intent": "payment",
+   "side": "hit"
+  },
+  {
+   "text": "支付宝绑不上外国卡怎么办",
+   "intent": "payment",
+   "side": "hit"
+  },
+  {
+   "text": "Can I pay with cash everywhere?",
+   "intent": "payment",
+   "side": "hit"
+  },
+  {
+   "text": "What if the step about linking a card fails?",
+   "intent": "payment",
+   "side": "hit"
+  },
+  {
+   "text": "在中国要不要带现金？给小费吗？",
+   "intent": "payment",
+   "side": "hit"
+  },
+  {
+   "text": "Do I need cash in China, and should I tip?",
+   "intent": "payment",
+   "side": "hit"
+  },
+  {
+   "text": "微信支付能绑外国信用卡吗",
+   "intent": "payment",
+   "side": "hit"
+  },
+  {
+   "text": "ATM 取现有手续费吗",
+   "intent": "payment",
+   "side": "hit"
+  },
+  {
+   "text": "忘记密码了，支付宝登不上",
+   "intent": "payment",
+   "side": "hit"
+  },
+  {
+   "text": "On a business trip in Guangzhou, can I get receipts (fapiao) for taxis and meals?",
+   "intent": "general",
+   "side": "near",
+   "near": "payment"
+  },
+  {
+   "text": "在广州出差，打车和吃饭能开发票吗？",
+   "intent": "general",
+   "side": "near",
+   "near": "payment"
+  },
+  {
+   "text": "Is it rude to tip in China?",
+   "intent": "general",
+   "side": "near",
+   "near": "payment"
+  },
+  {
+   "text": "这顿饭我来付款还是AA比较礼貌",
+   "intent": "general",
+   "side": "near",
+   "near": "payment",
+   "known": "payment",
+   "why": "same-keyword"
+  },
+  {
+   "text": "Meeting a client in Guangzhou: any business card and gift etiquette?",
+   "intent": "general",
+   "side": "near",
+   "near": "payment"
+  },
+  {
+   "text": "在广州和客户见面，名片和见面礼要注意什么？",
+   "intent": "general",
+   "side": "near",
+   "near": "payment"
+  },
+  {
+   "text": "How much should I pay for a taxi from the airport?",
+   "intent": "city_transport",
+   "side": "near",
+   "near": "payment",
+   "known": "general",
+   "why": "two-rows"
+  },
+  {
+   "text": "After my supplier meetings in Guangzhou I have one free afternoon. Where should I go, and how do I pay for things?",
+   "intent": "general",
+   "side": "near",
+   "near": "payment",
+   "known": "payment",
+   "why": "second-task"
+  },
+  {
+   "text": "How do I set up Alipay, and how do I ride the Chengdu metro?",
+   "intent": "general",
+   "side": "near",
+   "near": "payment"
+  },
+  {
+   "text": "支付宝怎么开通，另外成都地铁怎么坐？",
+   "intent": "general",
+   "side": "near",
+   "near": "payment"
+  },
+  {
+   "text": "What should I eat in Chengdu?",
+   "intent": "food",
+   "side": "hit"
+  },
+  {
+   "text": "成都有什么必吃的小吃？",
+   "intent": "food",
+   "side": "hit"
+  },
+  {
+   "text": "成都有什么必吃的？给我推荐一下。",
+   "intent": "food",
+   "side": "hit"
+  },
+  {
+   "text": "I'm vegetarian. What can I eat in Beijing and how do I order?",
+   "intent": "food",
+   "side": "hit"
+  },
+  {
+   "text": "Is Kung Pao chicken usually spicy? I cannot handle much heat.",
+   "intent": "food",
+   "side": "hit"
+  },
+  {
+   "text": "宫保鸡丁一般辣不辣？我不太能吃辣。",
+   "intent": "food",
+   "side": "hit"
+  },
+  {
+   "text": "你说的第一个，在哪一带吃比较地道？",
+   "intent": "food",
+   "side": "hit"
+  },
+  {
+   "text": "我现在在上海虹桥站，想先找点吃的再去酒店。",
+   "intent": "food",
+   "side": "hit"
+  },
+  {
+   "text": "I am at Shanghai Hongqiao station now. I would like food before heading to my hotel.",
+   "intent": "food",
+   "side": "hit"
+  },
+  {
+   "text": "附近有什么好吃的",
+   "intent": "food",
+   "side": "hit"
+  },
+  {
+   "text": "Any vegetarian restaurant near People's Square?",
+   "intent": "food",
+   "side": "hit"
+  },
+  {
+   "text": "先别记这个，附近有什么吃的",
+   "intent": "food",
+   "side": "hit"
+  },
+  {
+   "text": "在中国吃饭有什么礼仪要注意吗？",
+   "intent": "general",
+   "side": "near",
+   "near": "food",
+   "known": "food",
+   "why": "same-keyword"
+  },
+  {
+   "text": "这个价格让我很吃惊",
+   "intent": "general",
+   "side": "near",
+   "near": "food"
+  },
+  {
+   "text": "故宫里面能带吃的进去吗",
+   "intent": "general",
+   "side": "near",
+   "near": "food",
+   "known": "food",
+   "why": "same-keyword"
+  },
+  {
+   "text": "成都有什么必吃的？顺便问下熊猫基地要不要预约",
+   "intent": "general",
+   "side": "near",
+   "near": "food",
+   "known": "food",
+   "why": "second-task"
+  },
+  {
+   "text": "What should I eat in Beijing? Also, do I need to book the Great Wall?",
+   "intent": "general",
+   "side": "near",
+   "near": "food",
+   "known": "food",
+   "why": "second-task"
+  },
+  {
+   "text": "在广州见完客户想带他去吃早茶，有什么推荐，另外开会前要准备什么？",
+   "intent": "general",
+   "side": "near",
+   "near": "food",
+   "known": "food",
+   "why": "second-task"
+  },
+  {
+   "text": "Where is the best place to try the first one you mentioned?",
+   "intent": "general",
+   "side": "near",
+   "near": "food"
+  },
+  {
+   "text": "I am fed up with queues. Which sights are quiet?",
+   "intent": "general",
+   "side": "near",
+   "near": "food"
+  },
+  {
+   "text": "下周去北京天气怎么样，要带什么衣服？",
+   "intent": "weather",
+   "side": "hit"
+  },
+  {
+   "text": "What is the weather like in Xi'an next week and what should I pack?",
+   "intent": "weather",
+   "side": "hit"
+  },
+  {
+   "text": "明天上海天气怎么样",
+   "intent": "weather",
+   "side": "hit"
+  },
+  {
+   "text": "Will it rain in Beijing tomorrow?",
+   "intent": "weather",
+   "side": "hit"
+  },
+  {
+   "text": "成都现在冷不冷",
+   "intent": "weather",
+   "side": "hit"
+  },
+  {
+   "text": "Is it going to be hot in Guangzhou this weekend?",
+   "intent": "weather",
+   "side": "hit"
+  },
+  {
+   "text": "十二月哈尔滨气温多少",
+   "intent": "weather",
+   "side": "hit"
+  },
+  {
+   "text": "What's the forecast for Hangzhou on Friday?",
+   "intent": "weather",
+   "side": "hit"
+  },
+  {
+   "text": "Will it be cold in Harbin in January?",
+   "intent": "weather",
+   "side": "hit"
+  },
+  {
+   "text": "周末杭州会下雨吗",
+   "intent": "weather",
+   "side": "hit"
+  },
+  {
+   "text": "下雨天适合去哪些博物馆",
+   "intent": "general",
+   "side": "near",
+   "near": "weather",
+   "known": "weather",
+   "why": "same-keyword"
+  },
+  {
+   "text": "Rain or shine, is the Great Wall open?",
+   "intent": "general",
+   "side": "near",
+   "near": "weather",
+   "known": "weather",
+   "why": "same-keyword"
+  },
+  {
+   "text": "The hot pot here is famous. Which one should I try first?",
+   "intent": "general",
+   "side": "near",
+   "near": "weather"
+  },
+  {
+   "text": "冷门一点的景点有哪些",
+   "intent": "general",
+   "side": "near",
+   "near": "weather"
+  },
+  {
+   "text": "Is the Forbidden City too cold to enjoy in winter? I mean the crowds, are they thinner?",
+   "intent": "general",
+   "side": "near",
+   "near": "weather"
+  },
+  {
+   "text": "上海有哪些适合晚上去的地方？",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "刚到中国怎么上网？Google 和 WhatsApp 能用吗？",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "Will Google Maps and Gmail work in China?",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "Recommend three neighborhoods to stay in Beijing.",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "第一次来中国，成都和杭州哪个更适合慢慢逛？",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "For my first visit to China, would Chengdu or Hangzhou suit a relaxed trip better?",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "我到杭州了，下午只有两个小时，去哪儿走走？",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "I have arrived in Hangzhou and have two hours this afternoon. Where could I walk?",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "参展时和供应商沟通，有哪些常用中文要准备？",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "你推荐的最后一个地方要提前预约吗？",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "故宫值得去吗",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "我下个月去广州参加广交会，要准备什么？",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "Which of those is quietest at night?",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "How long does the second option take?",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "你说的第三步具体怎么操作？",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "Where can I get a SIM card in Shanghai, and which app do I use for taxis?",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "I'm at the Canton Fair next week. How do I get a SIM card, and what should I bring to the fair?",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "Where should I stay for the Canton Fair, and how do I get from the hotel to the venue each day?",
+   "intent": "general",
+   "side": "hit",
+   "known": "city_transport",
+   "why": "second-task"
+  },
+  {
+   "text": "忘记带充电器了",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "你知道我什么时候到吗",
+   "intent": "general",
+   "side": "hit"
+  },
+  {
+   "text": "我的签证快过期了，还能入境吗？",
+   "intent": "entry_policy",
+   "side": "hit",
+   "source": "review-2766"
+  },
+  {
+   "text": "签证过期了还能再申请免签入境吗",
+   "intent": "entry_policy",
+   "side": "hit",
+   "source": "review-2766"
+  },
+  {
+   "text": "My visa has expired. Can I enter China visa-free now with my French passport?",
+   "intent": "entry_policy",
+   "side": "hit",
+   "source": "review-2766"
+  },
+  {
+   "text": "My old China visa expired last year, do I need a new one to visit again?",
+   "intent": "entry_policy",
+   "side": "hit",
+   "source": "review-2766"
+  },
+  {
+   "text": "我签证已经办好了，入境时海关会查什么材料？",
+   "intent": "entry_policy",
+   "side": "hit",
+   "source": "review-2766"
+  },
+  {
+   "text": "I have my visa ready, do I still need to fill in an arrival card?",
+   "intent": "entry_policy",
+   "side": "hit",
+   "source": "review-2766"
+  },
+  {
+   "text": "删掉下午的天坛",
+   "intent": "trip_plan",
+   "side": "hit",
+   "source": "review-2766",
+   "known": "general",
+   "why": "trip-edit-needs-state"
+  },
+  {
+   "text": "Remove the zoo from my trip",
+   "intent": "trip_plan",
+   "side": "hit",
+   "source": "review-2766"
+  },
+  {
+   "text": "把明天的故宫挪到后天",
+   "intent": "trip_plan",
+   "side": "hit",
+   "source": "review-2766",
+   "known": "general",
+   "why": "trip-edit-needs-state"
+  },
+  {
+   "text": "Change Thursday's lunch to somewhere near the hotel",
+   "intent": "trip_plan",
+   "side": "hit",
+   "source": "review-2766",
+   "known": "food",
+   "why": "trip-edit-needs-state"
+  },
+  {
+   "text": "Can I switch to line 2 at People's Square?",
+   "intent": "city_transport",
+   "side": "near",
+   "source": "review-2766",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "How do I switch Alipay to English?",
+   "intent": "payment",
+   "side": "near",
+   "source": "review-2766",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "Can I swap my dollars for yuan at the airport?",
+   "intent": "general",
+   "side": "near",
+   "source": "review-2766",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "故宫要排个队吗",
+   "intent": "general",
+   "side": "near",
+   "source": "review-2766",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "人民币换成美元汇率多少",
+   "intent": "general",
+   "side": "near",
+   "source": "review-2766",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "支付宝付款能撤销吗",
+   "intent": "payment",
+   "side": "near",
+   "source": "review-2766",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "我在地铁上被偷了护照",
+   "intent": "emergency",
+   "side": "hit",
+   "source": "review-2766",
+   "known": "city_transport",
+   "why": "safety-recogniser"
+  },
+  {
+   "text": "Someone stole my bag with my passport, help",
+   "intent": "emergency",
+   "side": "hit",
+   "source": "review-2766",
+   "known": "general",
+   "why": "safety-recogniser"
+  },
+  {
+   "text": "我胸口很痛，喘不上气",
+   "intent": "emergency",
+   "side": "hit",
+   "source": "review-2766",
+   "known": "general",
+   "why": "safety-recogniser"
+  },
+  {
+   "text": "Is it hot pot or barbecue that Chongqing is famous for?",
+   "intent": "general",
+   "side": "near",
+   "source": "review-2766",
+   "near": "weather"
+  },
+  {
+   "text": "Can I drive in China with my international driver's license?",
+   "intent": "general",
+   "side": "near",
+   "source": "review-2766",
+   "near": "city_transport"
+  },
+  {
+   "text": "辣妹是什么意思",
+   "intent": "general",
+   "side": "near",
+   "source": "review-2766",
+   "near": "food"
+  }
+ ]
+}

@@ -12,6 +12,8 @@ struct LioPlaceActionRow: View {
     var identifierPrefix: String
     /// Called after a tool opened, for example to close the sheet this row is in.
     var openedTool: (@MainActor () -> Void)?
+    /// #2697: at most two buttons in the row, the rest under "More". Off (the default), every action is a button.
+    var compact = false
     @Environment(LioRouter.self) private var router: LioRouter?
     @Environment(\.lioTaxiEntry) private var taxiEntry
     @State private var showingDriver = false
@@ -33,7 +35,9 @@ struct LioPlaceActionRow: View {
                 // Above Large the buttons always stack, like the plan page's own buttons (675c5916): measured with
                 // ViewThatFits, the row kept its default-size layout when larger text was asked for, so the
                 // accessibility audit found labels that neither grew nor fit (#1843).
-                if typeSize > .large {
+                if compact {
+                    compactRow(actions)
+                } else if typeSize > .large {
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { buttons(actions) }
                 } else {
                     ViewThatFits(in: .horizontal) {
@@ -55,23 +59,74 @@ struct LioPlaceActionRow: View {
         }
     }
 
+    /// The first two actions as buttons and the others in a menu; the buttons stack above Large like the full row.
+    @ViewBuilder private func compactRow(_ actions: LioPlaceActions) -> some View {
+        let kinds = actions.actions
+        let shown = Array(kinds.prefix(2))
+        let more = Array(kinds.dropFirst(2))
+        let row = Group {
+            ForEach(shown, id: \.self) { kind in button(kind, actions) }
+            if !more.isEmpty {
+                Menu {
+                    ForEach(more, id: \.self) { kind in button(kind, actions) }
+                } label: {
+                    Label(language.text("More", "更多"), systemImage: "ellipsis")
+                }
+                .accessibilityIdentifier("\(identifierPrefix).more.\(stop.id)")
+            }
+        }
+        if typeSize > .large {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { row }
+        } else {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: LioTheme.Spacing.xs) { row }
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { row }
+            }
+        }
+    }
+
+    @ViewBuilder private func button(_ kind: LioPlaceActions.Action, _ actions: LioPlaceActions) -> some View {
+        switch kind {
+        case .taxi: taxiButton(actions)
+        case .driver: driverButton(actions)
+        case .navigate: navigationButton(actions)
+        case .book: bookingButton(actions)
+        }
+    }
+
     @ViewBuilder private func buttons(_ actions: LioPlaceActions) -> some View {
+        taxiButton(actions)
+        driverButton(actions)
+        navigationButton(actions)
+        bookingButton(actions)
+    }
+
+    @ViewBuilder private func taxiButton(_ actions: LioPlaceActions) -> some View {
         if let route = actions.taxi {
             Button { open(route) } label: { Label(language.text("Taxi", "打车"), systemImage: "car.fill") }
                 .accessibilityIdentifier("\(identifierPrefix).taxi.\(stop.id)")
         }
+    }
+
+    @ViewBuilder private func driverButton(_ actions: LioPlaceActions) -> some View {
         if actions.driver != nil {
             Button { showingDriver = true } label: {
                 Label(language.text("Show driver", "给司机看"), systemImage: "person.text.rectangle")
             }
             .accessibilityIdentifier("\(identifierPrefix).driver.\(stop.id)")
         }
+    }
+
+    @ViewBuilder private func navigationButton(_ actions: LioPlaceActions) -> some View {
         if let navigation = actions.navigation {
             Button { navigate(navigation) } label: {
                 Label(language.text("Directions", "导航"), systemImage: "arrow.triangle.turn.up.right.diamond")
             }
             .accessibilityIdentifier("\(identifierPrefix).navigate.\(stop.id)")
         }
+    }
+
+    @ViewBuilder private func bookingButton(_ actions: LioPlaceActions) -> some View {
         if let route = actions.booking {
             Button { open(route) } label: { Label(language.text("Book", "预约"), systemImage: "ticket") }
                 .accessibilityIdentifier("\(identifierPrefix).book.\(stop.id)")

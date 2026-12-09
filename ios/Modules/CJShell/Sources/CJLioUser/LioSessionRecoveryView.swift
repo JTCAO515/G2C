@@ -24,7 +24,8 @@ public struct LioSessionRecoveryView: View {
             VStack(spacing: LioTheme.Spacing.xs) {
                 LioPortrait(size: 44)
                 Text("Lio")
-                    .font(.headline)
+                    // R1 (#2781): the Lio name in the app's type, not the system headline.
+                    .lioTypeface(.cardTitle)
                     .foregroundStyle(LioTheme.ink)
             }
             .padding(.top, LioTheme.Spacing.md)
@@ -40,10 +41,9 @@ public struct LioSessionRecoveryView: View {
                         .accessibilityIdentifier("lio.session.notice")
                     Button(action: retry) {
                         Text(language.text("Try again", "重试"))
-                            .frame(minHeight: 44)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .foregroundStyle(LioTheme.onVermilion)
+                    // R1 G7 (#2781): the tool pages' primary button, not the system's.
+                    .buttonStyle(LioPrimaryButtonStyle())
                     .accessibilityIdentifier("lio.session.retry")
                 } else {
                     ProgressView {
