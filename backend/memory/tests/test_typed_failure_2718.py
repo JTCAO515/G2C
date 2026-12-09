@@ -47,7 +47,7 @@ class Fields(unittest.TestCase):
 class Execute(unittest.TestCase):
     """typed_guarded.execute decides 'certainly not applied' only from where the failure happened."""
 
-    def run_execute(self, *, operation, lease_close=None, edit=True, probe=lambda: b'0'):
+    def run_execute(self, *, operation, lease_close=None, edit=True, probe=lambda: b'0', report=True, call=None):
         action = object.__new__(TypedEdit)
         action.__dict__.update(action_id='act', context={'k': 'v'} if edit else None)
 
@@ -71,7 +71,9 @@ class Execute(unittest.TestCase):
         repository = SimpleNamespace(scope='s')
         authority = SimpleNamespace(repository=SimpleNamespace(scope='s'), hold_current=hold_current)
         with patch.object(tg, 'parse_action', lambda raw: action), patch.object(tg, 'GuardedService', Service):
-            return tg.execute(repository, None, None, authority, b'raw', lambda value: value)
+            run = lambda: tg.execute(repository, None, None, authority, b'raw', lambda value: value,
+                                     **(dict(report_not_applied=True) if report else {}))
+            return run() if call is None else call(run)
 
     def test_success_is_unchanged(self):
         self.assertEqual(self.run_execute(operation=lambda: b'{}'), b'{}')
@@ -99,11 +101,41 @@ class Execute(unittest.TestCase):
             self.assertTrue(raised.exception.commit_possible)
             self.assertEqual(failure_fields(True, raised.exception)[3], 'unknown')
 
-    def test_a_failure_before_the_operation_is_not_applied(self):
+    def test_a_failed_probe_or_an_action_stored_before_stays_unknown(self):
+        # Review N1: only a probe that showed this action ID absent makes a failure certain; an earlier request with
+        # the same ID may have applied it.
         def probe():
             raise Unavailable('probe')
-        with self.assertRaises(tg.NotApplied):
+        with self.assertRaises(Unavailable) as raised:
             self.run_execute(operation=lambda: b'{}', probe=probe)
+        self.assertEqual(failure_fields(True, raised.exception)[3], 'unknown')
+        with self.assertRaises(Unavailable) as raised:
+            def fail():
+                raise Unavailable('x')
+            self.run_execute(operation=fail, probe=lambda: b'1')
+        self.assertEqual(failure_fields(True, raised.exception)[3], 'unknown')
+
+    def test_other_callers_see_the_original_errors(self):
+        # Review B1: runtime stop-use (cj_api.runtime_memory_stop) maps the original classes; nothing is wrapped there.
+        for error in (Unavailable('x'), Conflict('x'), OperationWithheld('entry'), ContextDenied('x')):
+            with self.subTest(error=type(error).__name__), self.assertRaises(type(error)):
+                def fail(error=error):
+                    raise error
+                self.run_execute(operation=fail, report=False)
+        with self.assertRaises(ContextDenied):
+            self.run_execute(operation=lambda: b'{}', lease_close=ContextDenied('changed'), report=False)
+
+    def test_runtime_stop_use_keeps_its_native_mapping(self):
+        from cj_api.runtime_memory_stop import NativeMemoryStop
+        from runtime_adapter.contract import Unavailable as RuntimeUnavailable
+        for error, code in ((Conflict('x'), 'NATIVE_STOP_USE_ORIGINAL_UNAVAILABLE'),
+                            (Unavailable('x'), 'NATIVE_STOP_USE_ORIGINAL_UNAVAILABLE'),
+                            (OperationWithheld('entry'), 'NATIVE_STOP_USE_ACK_UNCERTAIN_QUERY_ONLY')):
+            def fail(error=error):
+                raise error
+            with self.subTest(code=code, error=type(error).__name__), self.assertRaises(RuntimeUnavailable) as raised:
+                self.run_execute(operation=fail, report=False, edit=False, call=lambda run: NativeMemoryStop._native(run))
+            self.assertEqual(str(raised.exception), code)
 
 
 class Audit(unittest.TestCase):

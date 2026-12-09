@@ -19,42 +19,53 @@ class NotApplied(Exception):
         self.cause=cause
 
 
-def execute(repository,policy,guard,authority,raw,project):
+def execute(repository,policy,guard,authority,raw,project,*,report_not_applied=False):
+    """Apply one typed action. Only `report_not_applied` (the typed HTTP route, #2718) changes what it raises: a
+    failure that certainly applied nothing becomes NotApplied, one after the guarded operation returned becomes
+    OperationWithheld(commit_possible=True). Other callers (runtime stop-use) see exactly the original errors."""
+    state=dict(new=False,returned=False,action_id=None)
+    if not report_not_applied:
+        return _execute(repository,policy,guard,authority,raw,project,state)
     from cj_memory.domain import CommitUnknown
     from cj_memory.operation import OperationWithheld
-    action=None
-    returned=False
     try:
-        action=parse_action(raw)
-        if authority.repository.scope!=repository.scope:
-            raise Unavailable('typed lifecycle owner binding mismatch')
-        probe=GuardedService(repository,manual_policy=policy)
-        exists=probe.with_operation(guard,lambda context:b'1' if context.query(action.action_id) is not None else b'0')==b'1'
-        held=(authority.hold_current(action.context)
-              if isinstance(action,TypedEdit) and action.context is not None and not exists else nullcontext(None))
-        with held as lease:
-            def check(current):
-                if isinstance(current,TypedEdit) and current.context is not None:
-                    if lease is None or lease.context!=current.context:
-                        raise Unavailable('original current-context lease required for typed edit')
-                    lease.check()
-            adapter=LifecycleAdapterV2(lambda value:parse_action(value).action_id,
-                lambda transaction,value:apply_in_transaction(transaction,parse_action(value),policy,check),
-                query_in_transaction)
-            service=GuardedService(repository,manual_policy=policy,lifecycle_adapter=adapter)
-            result=service.with_operation(guard,lambda context:project(context.apply(raw)))
-            returned=True
-        return result
+        return _execute(repository,policy,guard,authority,raw,project,state)
     except CommitUnknown:
         raise
-    except OperationWithheld as withheld:
-        # A guard failure before any write is certain too; a possible commit stays unknown.
-        if withheld.commit_possible or returned:raise
-        raise NotApplied(withheld) from withheld
     except Exception as error:
-        if returned:
-            raise OperationWithheld('lease_close',None if action is None else action.action_id,True) from error
+        if state['returned'] or (isinstance(error,OperationWithheld) and error.commit_possible):
+            if isinstance(error,OperationWithheld):raise
+            raise OperationWithheld('lease_close',state['action_id'],True) from error
+        if not state['new']:
+            # The probe did not show this action ID absent (it failed, or an earlier request stored it): an earlier
+            # request may have applied it, so the outcome stays unknown.
+            raise
         raise NotApplied(error) from error
+
+
+def _execute(repository,policy,guard,authority,raw,project,state):
+    action=parse_action(raw)
+    state['action_id']=action.action_id
+    if authority.repository.scope!=repository.scope:
+        raise Unavailable('typed lifecycle owner binding mismatch')
+    probe=GuardedService(repository,manual_policy=policy)
+    exists=probe.with_operation(guard,lambda context:b'1' if context.query(action.action_id) is not None else b'0')==b'1'
+    state['new']=not exists
+    held=(authority.hold_current(action.context)
+          if isinstance(action,TypedEdit) and action.context is not None and not exists else nullcontext(None))
+    with held as lease:
+        def check(current):
+            if isinstance(current,TypedEdit) and current.context is not None:
+                if lease is None or lease.context!=current.context:
+                    raise Unavailable('original current-context lease required for typed edit')
+                lease.check()
+        adapter=LifecycleAdapterV2(lambda value:parse_action(value).action_id,
+            lambda transaction,value:apply_in_transaction(transaction,parse_action(value),policy,check),
+            query_in_transaction)
+        service=GuardedService(repository,manual_policy=policy,lifecycle_adapter=adapter)
+        result=service.with_operation(guard,lambda context:project(context.apply(raw)))
+        state['returned']=True
+    return result
 
 
 def query(repository,policy,guard,action_id,project):

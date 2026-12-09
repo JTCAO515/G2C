@@ -211,7 +211,7 @@ def _register_typed_routes(app,*,database,auth_dir,configuration,max_body_bytes,
                 expected='MEMORY-STOP-USE@2' if kind=='withdraw' else 'MEMORY-management.2'
                 if version!=expected:raise InvalidInput('typed operation endpoint/version mismatch')
                 return execute(service.repository,service.manual_policy,guard,authority,argument,
-                               lambda value:project(request,kind,value))
+                               lambda value:project(request,kind,value),report_not_applied=True)
             if with_titles:
                 return _RequestBoundary(boundary,authority,
                     title_projection=lambda value,titles:project(request,kind,value,titles=titles)
