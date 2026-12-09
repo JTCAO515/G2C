@@ -22,17 +22,19 @@ struct LioChatTripCard<Content: View>: View {
     let days: Int
     let dates: [String]
     let language: LioLanguage
-    var receipt: LioTripReceiptBlock? = nil
+    /// A received save result: the only evidence the stamp shows as saved. Nothing sends one since the automatic save
+    /// was removed (#1994), so the stamp stays pending.
+    var receipt: LioTimelineWire.TripReceipt? = nil
     var animateSeal = false
     @ViewBuilder let content: () -> Content
     @Environment(\.lioChatTripFlags) private var flags
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var press = false
 
-    private var saveState: LioChatTripSealState { .init(receipt: receipt?.receipt) }
+    private var saveState: LioChatTripSealState { .init(receipt: receipt) }
 
     private var city: LioTimelineWire.CardCity? {
-        receipt?.receipt.summary?.days.compactMap(\.city).first
+        receipt?.summary?.days.compactMap(\.city).first
     }
 
     var body: some View {
@@ -101,7 +103,6 @@ struct LioChatTripCard<Content: View>: View {
     private var stampBand: some View {
         let overlapsCover = flags[.unroll]
         return HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
-            if let receipt { receipt.padding(.top, LioTheme.Spacing.sm) }
             Spacer(minLength: 0)
             seal
                 .lioPress(trigger: press)
