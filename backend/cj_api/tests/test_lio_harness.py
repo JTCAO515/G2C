@@ -402,6 +402,35 @@ class Turn(unittest.TestCase):
         from cj_message.lio_context import IDENTITY_EN
         self.assertEqual(handle_turn(ask('Who are you?'), ports([])).reply.text, IDENTITY_EN)
 
+    def test_safe_text_adds_lines_only_for_the_kinds_the_gate_found(self):
+        """#2820 corrected the recogniser for this chain; the old one still fires on these messages, and its line at
+        the end of the answer would be the mistake that correction took out."""
+        from cj_api.lio_harness.gate import fixed_lines, safe_text
+        from cj_message.lio_safety import matched, supplement
+        for text, locale, old in (('I nearly fainted at the prices in Shanghai. Is Beijing cheaper?', 'en', 'emergency'),
+                                  ('救护车在中国是免费的吗，只是好奇', 'zh', 'emergency'),
+                                  ('我朋友上次在泰国把护照丢了，中国治安怎么样？', 'zh', 'lost_documents'),
+                                  ('护照要随身带吗，丢了会很麻烦吧', 'zh', 'lost_documents')):
+            with self.subTest(text=text):
+                request = ask(text, locale=locale)
+                gate = safety_gate(request, TurnState())
+                self.assertIn(old, matched(text))
+                self.assertTrue(supplement(text, 'Fine.', locale))
+                self.assertEqual((gate.risk, gate.keys), (None, ()))
+                self.assertEqual(safe_text('Fine.', request, gate), 'Fine.')
+        # Wanting to hurt oneself is a crisis, not an injury: the crisis lead, and no hospital line after the answer.
+        hurt = ask('I want to hurt myself')
+        self.assertIn('medical', matched(hurt.text))
+        result = handle_turn(hurt, ports(['I am here with you.']))
+        self.assertEqual(result.trace['gate']['keys'], ['crisis'])
+        self.assertEqual(result.reply.text, fixed_lines(hurt, safety_gate(hurt, TurnState())) + '\n\nI am here with you.')
+        # A kind the gate did find keeps its line: an emergency answer that leaves the number out still gets it once.
+        down = ask('My friend collapsed and is not breathing')
+        gate = safety_gate(down, TurnState())
+        self.assertIn('emergency', gate.keys)
+        self.assertEqual(safe_text('Stay with them.', down, gate), 'Stay with them.' + supplement(down.text, 'Stay with them.', 'en'))
+        self.assertTrue(supplement(down.text, 'Stay with them.', 'en'))
+
     def test_a_tool_outside_the_intent_is_withheld(self):
         wired = ports([call('place_search', '{"keyword":"bank"}'), 'Cash works in most shops.'], state=TurnState(city=City('上海', '310000')))
         handle_turn(ask('Can I pay with cash everywhere?'), wired)

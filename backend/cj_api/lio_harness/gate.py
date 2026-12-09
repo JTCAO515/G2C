@@ -35,10 +35,18 @@ def safe_text(text, request, gate):
     """The old answer path's two reviewed safety rewrites, applied to every answer of the new chain until the checks
     of #2661 take their place. With a food allergy said in this conversation (or a safety entry in the traveler file),
     advice to taste or try a little is taken out and the fixed reminder put in its place (lio_safety.strip_tasting,
-    the fix of the 12-08 drill). Then every must-say line the answer lacks is appended (lio_safety.supplement).
-    Both are the reviewed functions, word for word, and neither waits for CJ_LIO_SAFETY_LINES."""
-    from cj_message.lio_safety import strip_tasting, supplement
+    the fix of the 12-08 drill). Then every must-say line the answer lacks is appended (lio_safety.supplement), for
+    the kinds the gate found and no other: the old recogniser alone also fires where lio_safety_gate.recognise was
+    corrected for this chain ("fainted at the prices", "只是好奇", a passport lost some other time, "I want to hurt
+    myself"), and its line there would be the mistake that correction took out. A fixed-channel answer already starts
+    with the lead, so its lines are not said twice. Both are the reviewed functions and lines, word for word, and
+    neither waits for CJ_LIO_SAFETY_LINES."""
+    from cj_message.lio_safety import REQUIREMENTS, strip_tasting, supplement
+    from ..lio_safety_constraints import normalize
     locale = 'zh' if request.locale == 'zh' else 'en'
     if 'safety_profile' in gate.keys:
         text = strip_tasting(text, locale)
-    return text + supplement(request.text, text, locale)
+    found = {line[locale] for requirement in REQUIREMENTS if requirement.key in gate.keys for _, line in requirement.essentials}
+    # The gate matched on the normalised text, so the lines are asked for with the same text.
+    missing = [line for line in supplement(normalize(request.text), text, locale).split('\n') if line in found]
+    return text + ('\n\n' + '\n'.join(missing) if missing else '')

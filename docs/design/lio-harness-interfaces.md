@@ -235,7 +235,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 |---|---|
 | 入境规则表与代码直答：`lio_entry_rules.entry_question`、`entry_turn`、`stated_nationality`、`nationality_reply`，数据在 `cj_fact/arrival_rules.v1.json` | 识别入境政策意图；`entry_turn` 的结果作为 `entry-rules` 事实卡。名单没覆盖、过了复核期不下结论，这两种情况都保留 |
 | 事实卡：`lio_fact_blocks.collect`（景点预约、广州商务、全国出行；过期不出，每轮最多 3 块） | `facts.collect_cards` 直接调用，来源随回答带出 |
-| 安全识别与固定文案：`lio_safety.matched`、`allergy_context`、`supplement` | 护栏和固定通道；文案逐字沿用，没有新写安全文案 |
+| 安全识别与固定文案：`lio_safety.matched`、`allergy_context`、`supplement`、`strip_tasting` | 护栏（#2820 起经 `cj_api.lio_safety_gate.recognise`，在旧识别上做了纠正并加了报警、逾期停留、危机三类及其新文案）、固定通道和回答末尾的必说行；旧类别的文案逐字沿用 |
 | 固定身份回答：`lio_context.self_description`、`greeting_reply` | `about_lio` 的程序回答 |
 | 六个工具的定义与执行：`real_services.NATIONAL_TOOLS`、`canonical_tool`，以及 `tool.*` 注册出口 | ② 段用同一份定义；执行经接线层走原出口 |
 | 模型调用、计量与授权：`MeteredDashScopeProvider`、注册出口 `model.tool_turn`、显式低思考档、`reasoning_content` 回传 | 经接线层走原出口；`ModelTurn.message` 原样回传 assistant 消息 |
@@ -273,7 +273,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 - 追踪写入失败不影响回答：只留一条审计行 `LIO_HARNESS_TRACE_FAILED`。
 - 端到端测试 `backend/cj_api/tests/lio_harness_pg.py`：真实的 worker、数据库、计量出口和签名时间线，只有服务商的网络是假的。覆盖开关关、账号不在名单、普通回答、一轮工具调用、固定身份回答、模型输出被截断（RUN 以未知结束，不退回旧链路）。
 
-安全上和旧链路保持一致的两处（在 #2661 的检查接替之前由 `gate.safe_text` 做，逐字复用 `lio_safety` 审过的函数，不看 `CJ_LIO_SAFETY_LINES`）：对话里说过食物过敏（或旅客档案有安全字段）时，回答里“尝一点试试”的建议被删掉并换成固定提醒；回答缺少的必说行（急症电话、忌口提醒等）补在末尾。
+安全上和旧链路保持一致的两处（在 #2661 的检查接替之前由 `gate.safe_text` 做，逐字复用 `lio_safety` 审过的函数，不看 `CJ_LIO_SAFETY_LINES`）：对话里说过食物过敏（或旅客档案有安全字段）时，回答里“尝一点试试”的建议被删掉并换成固定提醒；回答缺少的必说行（急症电话、忌口提醒等）补在末尾，只补护栏这一轮认定的类别（`gate.keys`）：旧识别规则单独还会在“只是好奇”“上次把护照丢了”“想伤害自己”这类句子上命中，#2820 已为新链路纠正，末尾不再补它们的行。
 
 和旧链路的普通回答相比，新链路答的轮次现在没有这些，切换前（#2657）逐项定去留：
 
