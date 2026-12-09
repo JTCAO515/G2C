@@ -105,6 +105,7 @@ class Quote(unittest.TestCase):
             ('不辣', '不——辣的可以'), ('不辣', '不—辣'), ('不辣', '不―辣'), ('不辣', '不⸺辣'),
             ("we're vegetarian no meat", TURNS[3]),
             ('不辣', '不：辣的可以'), ('不辣', '不:辣'), ('不辣', '不﹕辣'), ('no spicy', 'No: spicy is fine'),
+            ('35 people', 'we are 3 - 5 people'), ('3 5 people', 'we are 3 — 5 people'),   # a range keeps its gap; an em dash stops
             ('记住我喜欢慢节奏的旅行', TURNS[1]),
         )
         for quote, turn in rejected:
@@ -116,6 +117,9 @@ class Quote(unittest.TestCase):
             ('不——辣的可以', '不——辣的可以'), ('不：辣的可以', '不：辣的可以'), ('记住：我喜欢', TURNS[1]),
             ('辣的可以', '不……辣的可以'),
             ('non-vegetarian', 'I eat non-vegetarian food'), ('3-5天', '玩3-5天'),   # a hyphen alone joins, as before
+            # between two digits a dash with space is a range, not a stop (reminders 674)
+            ('3 - 5 people', 'we are 3 - 5 people'), ('3-5 people', 'we are 3 - 5 people'),
+            ('3 – 5 people', 'we are 3-5 people'), ('3-5人', '我们3 – 5人'), ('3 -- 5 people', 'we are 3 -- 5 people'),
         )
         for quote, turn in found:
             with self.subTest(quote=quote, turn=turn):

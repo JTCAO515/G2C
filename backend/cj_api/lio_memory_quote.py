@@ -34,15 +34,16 @@ _STOPS = frozenset(',、。.;?!:\n\r\x0b\x0c\x85\u2028\u2029'
                    '।॥'            # Devanagari danda and double danda
                    '\u2014\u2015\u2e3a\u2e3b')   # em dash, horizontal bar, two- and three-em dash
 # Dashes and other Pd marks stop only with space beside them ("No - spicy", "No – spicy"); alone between two letters
-# they join a word (non-vegetarian), and between two digits they are a range (3-5) as before.
+# they join a word (non-vegetarian), and between two digits, with space or without, they are a range (3-5, 3 - 5
+# people), as before (reminders 674).
 
 
-def _stop(gap_chars):
+def _stop(gap_chars, between_digits=False):
     """Whether the ignored characters between two folded pieces hold a stop."""
     for char in gap_chars:
         if char in _STOPS or any(part in _STOPS for part in unicodedata.normalize('NFKC', char)):
             return True
-    return (any(unicodedata.category(char) == 'Pd' for char in gap_chars)
+    return (not between_digits and any(unicodedata.category(char) == 'Pd' for char in gap_chars)
             and any(unicodedata.category(char)[0] == 'Z' for char in gap_chars))
 
 
@@ -105,8 +106,9 @@ def _fold(text):
             continue
         if gap and pieces:
             # A dot, comma or colon between two digits is part of the number (1.5, 3,500, 10:30): a gap, not a stop.
-            in_number = _number_mark(gap_chars) and pieces[-1][0].isdigit() and folded[0].isdigit()
-            if not in_number and _stop(gap_chars):
+            between_digits = pieces[-1][0].isdigit() and folded[0].isdigit()
+            in_number = between_digits and _number_mark(gap_chars)
+            if not in_number and _stop(gap_chars, between_digits):
                 pieces.append((_STOP, start, start, False))
             elif _word(pieces[-1][0]) and _word(folded[0]):
                 joined = len(gap_chars) == 1 and gap_chars in _JOINERS and not folded[0].isdigit()
