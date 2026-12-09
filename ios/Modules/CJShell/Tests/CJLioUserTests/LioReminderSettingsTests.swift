@@ -191,3 +191,28 @@ struct LioReminderSettingsTests {
         #expect(center.pending.isSuperset(of: Set(ids)))
     }
 }
+
+extension LioReminderSettingsTests {
+    @Test func aTransitStayNeverNotifies() {
+        // A-1 §2, stop point 6 (reminders 539): transit is shown in the app only, migrated or chosen here.
+        var settings = LioReminderSettings(LioReminderOptions(leave: false, stay: true))
+        #expect(settings.notifiesStay(transit: false))
+        #expect(!settings.notifiesStay(transit: true))
+        settings.set(.visaStay, .inAppAndNotify)
+        #expect(!settings.notifiesStay(transit: true))
+        settings.set(.visaStay, .inApp)
+        #expect(!settings.notifiesStay(transit: false))
+    }
+
+    @Test func everyKindAndLevelHasWordsInBothLanguages() {
+        #expect(Set(LioReminderKind.pageOrder) == Set(LioReminderKind.allCases))
+        #expect(LioReminderKind.pageOrder.count == LioReminderKind.allCases.count)
+        for language in [LioLanguage.english, .chinese] {
+            let names = LioReminderKind.allCases.map { $0.name(language) }
+            #expect(Set(names).count == names.count)
+            for kind in LioReminderKind.allCases { #expect(!kind.summary(language).isEmpty) }
+            for level in LioReminderLevel.allCases { #expect(!level.name(language).isEmpty) }
+        }
+        #expect(LioReminderLevel.allCases.map(\.identifier) == ["off", "app", "notify"])
+    }
+}

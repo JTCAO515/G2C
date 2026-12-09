@@ -40,7 +40,9 @@ extension LioAttractionReminderPurge {
     /// before #1922 stay (they may be another traveler's on a shared phone; deletion removes them).
     public static func signOut(account: String, in center: any LioReminderNotifications,
                                defaults: UserDefaults = .standard) async throws {
-        forgetServerRecords(account: account, defaults: defaults)
+        // The notifications first: were the ledger forgotten while they stayed, a later read would take the ones the
+        // server set for the traveler's own. The ledger goes whatever happens: it belongs to an account signing out.
+        defer { forgetServerRecords(account: account, defaults: defaults) }
         try await purge(of: LioAttractionReminderScope(account: account), in: center)
     }
 

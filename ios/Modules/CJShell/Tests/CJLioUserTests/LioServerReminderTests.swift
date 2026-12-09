@@ -220,8 +220,17 @@ struct LioServerReminderTests {
         #expect(center.pending == [id])
         // The kind turned off takes it away, read or not.
         _ = try await sync.apply(settings: settings([.closedDay: .off]), profile: .init(), rules: nil, now: now,
-                                 language: .chinese)
+                                 language: .chinese, server: .records([]))
         #expect(center.pending.isEmpty)
+        // Back on, what the traveler chose is still there.
+        _ = try await sync.apply(settings: inApp, profile: .init(), rules: nil, now: now, language: .chinese,
+                                 server: .records(triggers([closed])))
+        #expect(center.pending == [id])
+        // After the day, the choice is dropped.
+        let after = calendar.date(byAdding: .day, value: 10, to: now)!
+        _ = try await sync.apply(settings: inApp, profile: .init(), rules: nil, now: after, language: .chinese,
+                                 server: .records([]))
+        #expect(LioReminderCardChoices(defaults: store, scope: scope).remind.isEmpty)
     }
 
     @Test func theWordsFollowTheTripAsLastOpenedInBeijingTime() throws {

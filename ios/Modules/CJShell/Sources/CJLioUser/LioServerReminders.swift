@@ -33,7 +33,8 @@ struct LioServerReminderLedger {
 
 /// What the traveler did on the reminder cards, per account: the closed-day records they asked to be reminded of
 /// (`set_reminder`) and the ones they put away (`dismiss`), by `dedupe_key`. A key of a day that has passed is
-/// dropped when the records are read again.
+/// dropped at the next sync; a key the latest read does not carry stays (the kind may be off for now, or the server's
+/// switch off), so turning it back on keeps what the traveler chose.
 struct LioReminderCardChoices {
     let defaults: UserDefaults
     let scope: LioAttractionReminderScope
@@ -58,8 +59,14 @@ struct LioReminderCardChoices {
     func chooseReminder(_ dedupeKey: String) { write(remind: remind.union([dedupeKey]), dismissed: dismissed) }
     func dismiss(_ dedupeKey: String) { write(remind: remind, dismissed: dismissed.union([dedupeKey])) }
 
-    /// Keeps only the keys the latest records still carry.
-    func keep(_ keys: Set<String>) { write(remind: remind.intersection(keys), dismissed: dismissed.intersection(keys)) }
+    /// Drops the keys of days before `today` (`yyyy-MM-dd`, the third part of a `dedupe_key`).
+    func dropPast(before today: String) {
+        func current(_ key: String) -> Bool {
+            let parts = key.split(separator: ":", omittingEmptySubsequences: false)
+            return parts.count >= 3 && String(parts[2]) >= today
+        }
+        write(remind: remind.filter(current), dismissed: dismissed.filter(current))
+    }
 
     func clear() { defaults.removeObject(forKey: key) }
 }

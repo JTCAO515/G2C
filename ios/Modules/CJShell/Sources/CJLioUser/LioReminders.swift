@@ -271,7 +271,7 @@ struct LioReminderSync: Sendable {
         switch server {
         case .records(let triggers):
             let choices = LioReminderCardChoices(defaults: defaults, scope: scope)
-            choices.keep(Set(triggers.map(\.dedupeKey)))
+            choices.dropPast(before: LioAttractionReminder.dayKey(now))
             for planned in LioServerReminderPlanner.requests(triggers, settings: settings, remind: choices.remind, now: now,
                                                              language: language, scope: scope)
             where !(pending.contains(planned.request.id) && recorded[planned.request.id] == nil) {
