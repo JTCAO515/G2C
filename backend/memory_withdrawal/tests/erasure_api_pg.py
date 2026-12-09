@@ -93,6 +93,7 @@ def exercise(root,path,*,composition=1):
             assert busy.status_code==200,busy.text
             pending=busy.json()['result'];assert pending['online_status']=='in_progress'
             assert observed==[] and all(s['state']=='pending' for s in pending['steps'])
+            assert _trace_counts(path,f['scope'],other)==(0,1)  # #2731: the busy POST already froze, so already erased
             state['ready']=True
         response=client.post('/v1/memory-erasures',content=raw,headers=f['headers']['graph-alice'])
         assert response.status_code==200,response.text
