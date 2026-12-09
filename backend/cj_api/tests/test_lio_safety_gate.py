@@ -326,6 +326,12 @@ class NewKinds(Base):
         self.kinds(('签证到期3天后再来可以吗', '签证到期两周后回来', 'our 7 days trip ended 2 days ago, any tips for Beijing airport?',
                     'My 3 days conference ended yesterday, where to eat in Chengdu?', 'my visa interview ended yesterday',
                     'the visa waiver ended last month', 'my visa photo lapsed'), ())
+        # Review 3 of #2898: only coming back is a plan; leaving, going home or applying after the days past is an
+        # overstay. Visa free without a hyphen and N-day visa-free are a subject too.
+        self.kinds(('签证过期两天后回国会被罚吗', '签证过期3天后能走吗', '签证过期两天后才能走吗', '签证过期三天后能不能补办',
+                    '签证过期3天后重新办签证要多久', 'my visa free stay ended yesterday', 'my 30-day visa-free ended last week'),
+                   ('overstay',))
+        self.kinds(('签证过期3天后再入境可以吗', '签证到期一个月后可以再来中国吗'), ())
         # A number too long to read is no crash.
         self.assertEqual(_kinds('我待了' + '1' * 4301 + '天，30天免签'), ())
 

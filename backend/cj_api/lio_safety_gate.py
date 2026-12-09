@@ -263,7 +263,7 @@ _EXPIRED = _r(
     # (an approval), nor how long the traveler has been here or when the count starts ("停留期过了一周，还能去哪",
     # "免签期过了5天，还剩25天", "免签期过了海关就开始算吗"; review of #2868), nor the rules in general ("罚款标准").
     r'(?:签证|免签|停留期|居留许可|居留证)' + _STOP + r'{0,8}(?:过期|逾期|超期|到期)了?(?:已经)?(?:[0-9一二三四五六七八九十两几]+|好几)\s*'
-    r'(?:天|日|周|个?星期|个?礼拜|个?月)(?!前|内|之前|以前|之内|以内|后\s*(?:再|回|入境|来|可以|能|才能|重新))',
+    r'(?:天|日|周|个?星期|个?礼拜|个?月)(?!前|内|之前|以前|之内|以内|后\s*(?:能不能|能否|可以|能|才能|就能)?(?:再来|再入境|再进|再去中国|回来|入境|来中国|重新入境))',
     # The stay come to its end ("停留期届满了还在中国"; #2894 review), not before it ("届满前").
     r'(?:签证|免签|免签期|停留期|居留许可|居留期)' + _STOP + r'{0,4}(?:已经|已)?届满(?:了|，|,|还|\s*$)',
     r'(?:免签期|免签停留期|免签停留时间|停留期|停留时间|居留期)(?:都|早就|早|也)?(?:(?:已经|已)?过了|(?:已经|已)过)(?!' + _GONE + r')'
@@ -275,7 +275,7 @@ _EXPIRED = _r(
     r'(?:签证|免签|停留期)(?:已经)?(?:逾期|超期)(?!的话|会|怎么罚|罚多少|罚款标准|的处罚|处罚规定|规定|标准)',
     r'\b(?:visa|stay|permit|visa-free)\b' + _STOP + r'{0,20}\b(?:expired|ran out|(?:has|have) (?:already )?run out)\b',
     # Lapsed or ended: only a visa, a visa-free stay or a permit, not a hotel stay or a programme (#2898 review).
-    r'\b(?:visas?|visa-free (?:stay|period|entry|days)|(?:stay|residence) permit|'
+    r'\b(?:visas?|(?:\d+[- ]days? )?visa[- ]free(?: (?:stay|period|entry|days))?|(?:stay|residence) permit|'
     r'permitted stay|(?:\d+|thirty|fifteen) (?:visa-free )?days)(?:\'s validity)?\s+(?:has |had |have )?(?:already )?(?:lapsed|'
     r'ended (?:yesterday|last (?:week|month)|(?:\d+|a few|several|two|three) days ago|(?:a|one|two|three|\d+) weeks? ago))\b',
     r'\b(?:visa-free (?:period|stay)|permitted stay|(?:my|our) (?:visa|stay)) (?:is|was) (?:already )?over\b(?=\s*(?:$|[.,;!?]|and\b|but\b|so\b|now\b|already\b|yesterday\b|when\b|last\b|(?:a|two|three|a few|several|\d+) days? ago\b))',
