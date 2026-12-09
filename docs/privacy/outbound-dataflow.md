@@ -58,6 +58,7 @@
 - App 读设备定位的代码只有一处：`ios/Modules/CJShell/Sources/CJLioUser/LioTaxiPickupLocation.swift`（`requestWhenInUseAuthorization` + 一次性 `requestLocation`，WGS-84 原始精度，`:15-46`）。**打车**和**附近**两个功能复用它。
 - **打车**：「当前位置」起点 → 香港 `/v1/tools/taxi/*` → 服务端转 GCJ-02、保留 6 位小数（约 0.1 米） → **滴滴 MCP**，只用于该次请求；滴滴返回的 `v.didi.cn` 叫车链接也带这组坐标，App 交给滴滴 App 打开。搜索偏置 `near` 降到 3 位小数（约 100 米）。服务端不落盘、不写日志、不进缓存键（`backend/cj_api/taxi_tools.py`，#1875 合并 c5da5dab 起）。
 - **附近**：设备坐标 → 香港 `/v1/tools/nearby/*` → 降到 3 位小数（约 100 米）→ **高德 Web**（坐标转换、周边搜索、逆地理，三类请求都用降精度坐标，转换结果也再降一次）；服务端进程内缓存 60 秒 / 32 条，缓存键用降精度后的坐标（`backend/cj_api/nearby_tools.py` 的 `_coarse`，#1875 合并 c5da5dab 起）。
+- **「我在哪」**（本地协助与紧急求助入口，#1260）：复用上面同一次定位读取和 App 内同意，走 `/v1/tools/nearby/reverse`，与「附近」相同，降到约 100 米后发高德逆地理，结果不缓存。受 `G2C_LOCAL_ADDRESS_ENABLED` 控制，默认关；开关打开的构建里，App 内同意弹层和「我的 → 位置」会写明「我在哪」（#2353）。
 - **没有**发现设备坐标进入百炼或任何模型、长期记忆、Trip.com、Klook、12306、飞常准、和风、ECB。
 - 用户自己在对话、翻译、搜索框里输入的地址和地名，会作为原文发给百炼（对话、翻译）、滴滴（打车搜索词）、高德（酒店地标、Lio 检索词）。
 - 两条 GPS 流都只对内部名单 G2C@01–99 开放（M4 授权条目 10、12）。
