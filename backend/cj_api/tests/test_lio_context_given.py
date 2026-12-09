@@ -80,6 +80,34 @@ class Noting(unittest.TestCase):
             c.forget('x%d' % i)
 
 
+class NoMemoryRun(unittest.TestCase):
+    """Review by R: a RUN without a Memory run is recorded memory=false and read as given no item. That holds only if
+    nothing earlier brings Memory back: a stored exploration profile's Memory facts are dropped when it is restored
+    without a Memory run (they are rebuilt from the current capture only)."""
+
+    def test_a_stored_profile_with_memory_facts_restored_without_a_memory_run_has_none(self):
+        from types import SimpleNamespace
+        from cj_api.lio_exploration_profile import memory_prefill, merge, restore, snapshot
+        payload = json.dumps(dict(items=[dict(subject='self', slot='travel.pace', source_id='m-pace', source_version=1,
+                                              version=1, text='Quiet travel pace, please.')]))
+        run = SimpleNamespace(payload=payload)
+        profile = merge({}, (), memory_prefill(run))
+        self.assertEqual({fact.state for fact in profile.values()}, {'memory'})
+        raw = json.dumps(snapshot(profile), separators=(',', ':'), sort_keys=True)
+        self.assertEqual(restore(raw, (), None), {})
+        self.assertNotIn('Quiet travel pace', json.dumps(snapshot(restore(raw, (), None))))
+        # With a Memory run the fact comes back from that run, not from the stored copy.
+        self.assertEqual({fact.state for fact in restore(raw, (), run).values()}, {'memory'})
+
+    def test_memory_says_whether_the_run_had_a_memory_run_not_how_many_items_it_gave(self):
+        c.begin('r1')
+        self.assertTrue(c.parse_context(c.take('r1', memory=True)).memory)     # a Memory run that gave nothing
+        c.begin('r1')
+        self.assertFalse(c.parse_context(c.take('r1', memory=False)).memory)   # no Memory run at all
+        source = (ROOT / 'backend/agent/cj_agent/worker.py').read_text(encoding='utf-8')
+        self.assertIn("take(binding.run_id, memory=self.memory_run is not None)", source)
+
+
 class Readers(unittest.TestCase):
     def test_every_module_that_reads_originals_or_replies_is_listed(self):
         pattern = re.compile(c.READ_PATTERN)
