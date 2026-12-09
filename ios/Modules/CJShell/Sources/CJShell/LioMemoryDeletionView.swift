@@ -56,13 +56,15 @@ struct LioMemoryDeletionView: View {
             .navigationTitle(language.text("Delete memory", "删除记忆"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                // #2642: always closable. A deletion already sent finishes in its own task and is reconciled from
+                // the device journal next time; a progress read is only a read. Disabling Done while busy left the
+                // page stuck whenever that state did not settle.
                 ToolbarItem(placement: .confirmationAction) {
                     Button(language.text("Done", "完成")) { dismiss() }
-                        .disabled(model.state.isBusy)
+                        .accessibilityIdentifier("lio.memory.deletion.done")
                 }
             }
         }
-        .interactiveDismissDisabled(model.state.isBusy)
         .task { await loadDeletions() }
         .task(id: activeDeletion) {
             if let activeDeletion { await observeDeletion(activeDeletion) }

@@ -106,6 +106,25 @@ class Attraction(unittest.TestCase):
                                          'Great Wall needed?', 'en', today=TODAY)
         self.assertEqual([block.key for block in found], ['beijing.badaling'])
 
+    def test_where_the_traveler_comes_from_does_not_hide_the_place(self):
+        # #2453: a place name only takes the Palace Museum away when it is that rule's namesake and sits right on the name.
+        for question, key in (('香港人去故宫要带什么', 'beijing.palace-museum'), ('我在香港想去故宫', 'beijing.palace-museum'),
+                              ('台湾朋友问故宫要预约吗', 'beijing.palace-museum'),
+                              ('台湾人去兵马俑需要什么证件', 'xian.qin-mausoleum-museum'),
+                              ('澳门朋友想去成都熊猫基地', 'chengdu.panda-base'),
+                              ('I am from Hong Kong, do I need to book the Palace Museum?', 'beijing.palace-museum'),
+                              ('Coming from Taipei, how do I book the Forbidden City?', 'beijing.palace-museum')):
+            with self.subTest(question=question):
+                locale = 'en' if question.isascii() else 'zh'
+                self.assertEqual([block.key for block in blocks.attraction_blocks(question, locale, today=TODAY)], [key])
+        # In a list, the other place belongs to its own item only.
+        self.assertEqual([block.key for block in blocks.attraction_blocks('中国国家博物馆和台北故宫', 'zh', today=TODAY)],
+                         ['beijing.national-museum'])
+        for question in ('故宫（台北）要预约吗', 'Palace Museum, Taipei: opening hours', 'the Palace Museum of Taiwan'):
+            with self.subTest(question=question):
+                locale = 'en' if question.isascii() else 'zh'
+                self.assertEqual(blocks.attraction_blocks(question, locale, today=TODAY), [])
+
     def test_at_most_three_blocks(self):
         question = '故宫、国家博物馆、毛主席纪念堂、天安门城楼、恭王府要预约吗？'
         self.assertEqual(len(blocks.attraction_blocks(question, 'zh', today=TODAY)), blocks.MAX_BLOCKS)
@@ -223,9 +242,18 @@ class Travel(unittest.TestCase):
                                  ('Re-entry permit for my residence card, and is Japan visa-free?', 'en'),
                                  ('我回来再问你免签的事', 'zh'), ('玩完回来，免签城市推荐哪些？', 'zh'), ('回来的时候免签通道在哪', 'zh'),
                                  ('我想第三地免签政策哪里查', 'zh'), ('免签入境后打车软件要重置吗', 'zh'),
-                                 ('third country passport holders visa-free list?', 'en')):
+                                 ('third country passport holders visa-free list?', 'en'),
+                                 # #2529 items 5 and 6: where a traveler comes from, and the border lane.
+                                 ('I am from a third country, which transit hub is best?', 'en'),
+                                 ('We are a third-country family; which transit airport has the best lounge?', 'en'),
+                                 ('香港出境回来的免签通道在哪', 'zh'), ('从澳门回来，免签窗口在几楼', 'zh')):
             with self.subTest(question=question):
                 self.assertEqual(self.keys(question, locale), [])
+        for question, locale in (('From Hong Kong, is Macau a third region for visa-free transit?', 'en'),
+                                 ('Is Hong Kong considered a third country for 144-hour transit?', 'en'),
+                                 ('香港出境回来还能免签吗', 'zh')):
+            with self.subTest(question=question):
+                self.assertEqual(self.keys(question, locale), ['travel.visa-free-stay-periods'])
 
     def test_a_card_past_its_review_date_is_left_out(self):
         self.assertEqual(self.keys('免签能待多久？', today=date(2027, 1, 7)), [])

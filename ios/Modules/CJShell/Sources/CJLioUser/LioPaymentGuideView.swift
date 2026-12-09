@@ -7,16 +7,15 @@ struct LioPaymentGuideView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 12) {
+            VStack(spacing: LioTheme.Spacing.sm) {
+                // R1 (#2677): each row says where it goes (its own pictogram, a chevron), like the hub rows around it.
                 ForEach(LioPaymentGuideProvider.allCases) { provider in
                     NavigationLink {
                         LioPaymentProviderGuideView(provider: provider, language: language)
                     } label: {
-                        Label(provider.title(in: language), systemImage: "wallet.pass")
-                            .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
-                            .padding(.horizontal, 16)
-                            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-                            .foregroundStyle(LioTheme.ink)
+                        LioPaymentGuideRow(title: provider.title(in: language)) {
+                            LioGlyphBadge("钱", symbol: provider.symbol, size: .header, tint: .porcelain)
+                        }
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.payment.provider." + provider.rawValue)
@@ -24,19 +23,17 @@ struct LioPaymentGuideView: View {
                 NavigationLink {
                     LioPaymentFailuresView(language: language)
                 } label: {
-                    Label(language.text("If a payment fails", "付款失败排查"), systemImage: "exclamationmark.bubble")
-                        .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
-                        .padding(.horizontal, 16)
-                        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-                        .foregroundStyle(LioTheme.ink)
+                    LioPaymentGuideRow(title: language.text("If a payment fails", "付款失败排查")) {
+                        LioGlyphBadge("钱", symbol: "exclamationmark.bubble.fill", size: .header, tint: .porcelain)
+                    }
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("lio.payment.failures")
             }
-            .padding(18)
+            .padding(LioTheme.Spacing.md)
         }
         .lioPageCanvas()
-        .navigationTitle(language.text("Payment Setup Guide", "支付开通指南"))
+        .navigationTitle(language.text("Payment setup guide", "支付开通指南"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -99,17 +96,19 @@ private struct LioPaymentProviderGuideView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                // R1 (#2677): the steps are cards numbered in order; the official page and the common problems are
+                // cards too, so every row starts its text at the same place.
                 Link(destination: provider.officialInstructions) {
-                    Label(language.text("Official setup guide", "官方开通指南"), systemImage: "arrow.up.right")
-                        .foregroundStyle(LioTheme.ink)
-                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                        .contentShape(Rectangle())
+                    LioPaymentGuideRow(title: language.text("Official setup guide", "官方开通指南"),
+                                       trailingSymbol: "arrow.up.right") {
+                        LioGlyphBadge("钱", symbol: "safari.fill", size: .header, tint: .porcelain)
+                    }
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("lio.payment.official")
 
-                ForEach(provider.steps(in: language)) { step in
+                ForEach(Array(provider.steps(in: language).enumerated()), id: \.element.id) { index, step in
                     NavigationLink {
                         ScrollView {
                             card(step).padding(18)
@@ -117,12 +116,10 @@ private struct LioPaymentProviderGuideView: View {
                         .lioPageCanvas()
                         .navigationBarTitleDisplayMode(.inline)
                     } label: {
-                        Label(step.title, systemImage: step.icon)
-                            .foregroundStyle(LioTheme.ink)
-                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                            .contentShape(Rectangle())
+                        LioPaymentGuideRow(title: step.title) { LioPaymentStepNumber(number: index + 1) }
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(language.text("Step \(index + 1): \(step.title)", "第 \(index + 1) 步：\(step.title)"))
                     .accessibilityIdentifier("lio.payment.open-step." + step.id)
                 }
 
@@ -147,16 +144,15 @@ private struct LioPaymentProviderGuideView: View {
                         }
                     }
                 } label: {
-                    Label(language.text("Common problems", "常见问题"), systemImage: "questionmark.circle")
-                        .foregroundStyle(LioTheme.ink)
-                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                        .contentShape(Rectangle())
+                    LioPaymentGuideRow(title: language.text("Common problems", "常见问题")) {
+                        LioGlyphBadge("钱", symbol: "questionmark", size: .header, tint: .porcelain)
+                    }
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("lio.payment.problems")
             }
             .foregroundStyle(LioTheme.ink)
-            .padding(18)
+            .padding(LioTheme.Spacing.md)
         }
         .lioPageCanvas()
         .navigationTitle(provider.title(in: language))
@@ -184,6 +180,48 @@ private struct LioPaymentProviderGuideView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+    }
+}
+/// A row on the payment guide pages (#2677): a pictogram, the title and where it leads, on a `surface` card.
+private struct LioPaymentGuideRow<Leading: View>: View {
+    let title: String
+    var trailingSymbol = "chevron.right"
+    @ViewBuilder let leading: () -> Leading
+
+    var body: some View {
+        HStack(spacing: LioTheme.Spacing.sm) {
+            leading()
+            Text(title)
+                .font(.body)
+                .foregroundStyle(LioTheme.ink)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+            Image(systemName: trailingSymbol)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(LioTheme.inkSecondary)
+                .accessibilityHidden(true)
+        }
+        .padding(.horizontal, LioTheme.Spacing.md)
+        .padding(.vertical, LioTheme.Spacing.sm)
+        .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+        .contentShape(Rectangle())
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+    }
+}
+
+/// The step's place in the order (#2677), in the badges' size and `porcelain` outline.
+private struct LioPaymentStepNumber: View {
+    let number: Int
+
+    var body: some View {
+        Text(verbatim: "\(number)")
+            .font(.subheadline.weight(.semibold).monospacedDigit())
+            .minimumScaleFactor(0.6)
+            .lineLimit(1)
+            .foregroundStyle(LioTheme.porcelain)
+            .frame(width: LioTheme.GlyphBadge.headerDiameter, height: LioTheme.GlyphBadge.headerDiameter)
+            .background { Circle().strokeBorder(LioTheme.porcelain, lineWidth: LioTheme.GlyphBadge.stroke) }
+            .accessibilityHidden(true)
     }
 }
 #endif
