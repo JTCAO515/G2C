@@ -163,6 +163,10 @@ def test_machine_readable_values_for_trip_checks():
             assert (name in card.values) == (rule[name] is not None)
     for card in CARDS:
         assert card_keys.check_values(card.values) == card.values and card.place_ids == ()
-    for bad in ({'window_days': '7'}, {'release_time': '25:00'}, {'closed_weekdays': (0,)}, {'hours': '9'}):
+    good = {'min_lead_days': 1, 'visit_minutes': 90, 'walking_load': 'high', 'stairs': True, 'outdoor': False,
+            'opens': '08:30', 'closes': '17:00', 'last_entry': '16:10', 'last_service': '23:00'}
+    assert card_keys.check_values(good) == good
+    for bad in ({'window_days': '7'}, {'release_time': '25:00'}, {'closed_weekdays': (0,)}, {'hours': '9'},
+                {'walking_load': 'extreme'}, {'stairs': 1}, {'min_lead_days': -1}, {'visit_minutes': True}):
         with pytest.raises(FactFailure):
             card_keys.check_values(bad)

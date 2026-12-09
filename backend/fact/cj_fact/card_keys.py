@@ -59,6 +59,12 @@ VALUE_KEYS = {
     'passport_accepted': bool,  # a passport is accepted for booking
     # Reserved for F-8 data (no source yet): opening hours and last services.
     'opens': str, 'closes': str, 'last_entry': str, 'last_service': str,
+    # Reserved for F-8 data, read by F-5 (reminders 426).
+    'min_lead_days': int,       # fewest days ahead a booking can be made; 1 when same-day booking is not possible
+    'visit_minutes': int,       # suggested shortest visit
+    'walking_load': str,        # 'low' / 'medium' / 'high'
+    'stairs': bool,             # the visit cannot avoid steps
+    'outdoor': bool,            # mainly outdoors (weather notes)
 }
 
 
@@ -70,6 +76,10 @@ def check_values(values):
         if type(value) is not kind:
             raise FactFailure('invalid_fact_card_values')
         if name in ('release_time', 'opens', 'closes', 'last_entry', 'last_service') and re.fullmatch(r'(?:[01][0-9]|2[0-3]):[0-5][0-9]', value) is None:
+            raise FactFailure('invalid_fact_card_values')
+        if name == 'walking_load' and value not in ('low', 'medium', 'high'):
+            raise FactFailure('invalid_fact_card_values')
+        if name in ('window_days', 'min_lead_days', 'visit_minutes') and value < 0:
             raise FactFailure('invalid_fact_card_values')
         if name == 'closed_weekdays' and not all(type(day) is int and 1 <= day <= 7 for day in value):
             raise FactFailure('invalid_fact_card_values')
