@@ -89,9 +89,6 @@ class Routing(unittest.TestCase):
     """Both sides for every row: messages that belong, and same-keyword messages that do not."""
     CASES = (
         ('emergency', 'gate', ('我朋友晕倒了叫不醒', 'I lost my passport in a taxi', '孩子发烧了要去哪家医院')),
-        ('memory_command', 'rule', ('Please remember: I prefer slow-paced trips.', '请记住我不吃辣', 'forget that I like museums',
-                                    'Remember that I travel with my mother', '忘掉我刚才说的预算', '先别记这个', "Don't remember my hotel")),
-        ('memory_query', 'rule', ('你记得我什么', 'What do you remember about me?', '你都知道我哪些信息？')),
         ('about_lio', 'program', ('你是谁', 'Who are you?')),
         ('entry_policy', 'rule', ('Do I need a visa for China?', '美国护照去上海要签证吗', '入境卡怎么填')),
         ('trip_plan', 'rule', ('帮我规划北京三天的行程', 'Plan a 3-day itinerary for Chengdu', '把这个保存到我的行程')),
@@ -112,18 +109,37 @@ class Routing(unittest.TestCase):
                 route = routed(text)
                 self.assertEqual((route.intent.key, route.by), (key, by), text)
 
-    def test_a_memory_word_with_a_question_is_routed_by_the_question(self):
-        """Review of #2698: these all went to memory_command, where a handler would have deleted or stored something
-        and the question (one of them a visa question) would have had no answer."""
+    def test_memory_words_are_not_recognised_by_this_table(self):
+        """Reviews of #2698: a keyword row for "remember / forget / delete" took visa questions, forgotten things and
+        trip edits. The table has no such keywords; without the memory line's recogniser every message is routed by
+        what else it says."""
         for text, key in (('记住我是美国护照，去上海需要签证吗', 'entry_policy'),
                           ('Remember to tell me if I need a visa, I am American', 'entry_policy'),
-                          ('忘记带护照了怎么办', 'general'),
-                          ('忘记密码了，支付宝登不上', 'payment'),
-                          ('先别记这个，附近有什么吃的', 'food'),
-                          ('Forget it, how do I get to the airport?', 'city_transport'),
-                          ('请记住我不吃辣，附近有什么好吃的吗', 'food'),
-                          ('Please remember that I am vegetarian. Where can I eat near the Bund?', 'food')):
+                          ('忘记带护照了怎么办', 'general'), ('忘记密码了，支付宝登不上', 'payment'),
+                          ('先别记这个，附近有什么吃的', 'food'), ('Forget it, how do I get to the airport?', 'city_transport'),
+                          ('删掉这条行程', 'trip_plan'), ('忘掉这条，我改成去杭州三天', 'trip_plan'),
+                          ('记住：我想规划北京三天行程', 'trip_plan'), ('删掉刚才那个景点', 'general'),
+                          ('你知道我什么时候到吗', 'general'), ('Note that the museum is closed on Mondays', 'general'),
+                          ('Forget about my hotel, find me a restaurant near the Bund', 'food'),
+                          ('Please remember: I prefer slow-paced trips.', 'general'), ('你记得我什么', 'general')):
             self.assertEqual(routed(text).intent.key, key, text)
+        self.assertEqual([i.patterns for i in intents.INTENTS if i.key in ('memory_command', 'memory_query')], [(), ()])
+
+    def test_the_memory_recogniser_decides_and_comes_after_safety_entry_and_trip(self):
+        said = lambda key: (lambda request, state: key)
+        for key in ('memory_command', 'memory_query'):
+            route = routed('Please remember: I prefer slow-paced trips.', memory_intent=said(key))
+            self.assertEqual((route.intent.key, route.by), (key, 'memory'))
+            # Even a recogniser that says yes to everything cannot take these.
+            for text, expected in (('I lost my passport in a taxi, remember that', 'emergency'),
+                                   ('记住我是美国护照，去上海需要签证吗', 'entry_policy'),
+                                   ('删掉这条行程', 'trip_plan'), ('记住：我想规划北京三天行程', 'trip_plan'), ('你是谁', 'about_lio')):
+                self.assertEqual(routed(text, memory_intent=said(key)).intent.key, expected, text)
+            # It is asked before the ordinary rows, so an instruction that names food is still an instruction.
+            self.assertEqual(routed('请记住我不吃辣', memory_intent=said(key)).intent.key, key)
+        # It cannot name any other row.
+        for key in (None, 'emergency', 'trip_plan', 'general', 'made_up'):
+            self.assertEqual(routed('请记住我不吃辣', memory_intent=said(key)).intent.key, 'food', key)
 
     def test_the_gate_wins_over_keywords(self):
         # A visa word in a lost-passport message stays with the safety lines (as #1856 decided for the old chain).
@@ -460,16 +476,21 @@ class Turn(unittest.TestCase):
 
     def test_a_memory_command_is_answered_by_code_or_declined(self):
         text = 'Please remember: I prefer slow-paced trips.'
-        declined = handle_turn(ask(text), ports([]))
+        command = lambda request, state: 'memory_command'
+        declined = handle_turn(ask(text), ports([], memory_intent=command))
         self.assertEqual((declined.kind, declined.reason), ('declined', 'no_program'))
-        asked = handle_turn(ask('What do you remember about me?'), ports([]))
+        asked = handle_turn(ask('What do you remember about me?'), ports([], memory_intent=lambda request, state: 'memory_query'))
         self.assertEqual((asked.kind, asked.reason, asked.trace['route']['intent']), ('declined', 'no_program', 'memory_query'))
         from cj_api.lio_harness.data import Reply
-        wired = ports([], programs={'memory_command': lambda request, state: Reply('Saved: slow-paced trips.')})
+        wired = ports([], memory_intent=command, programs={'memory_command': lambda request, state: Reply('Saved: slow-paced trips.')})
         result = handle_turn(ask(text), wired)
         self.assertEqual((result.reply.text, wired.model.requests, result.trace['outcome']), ('Saved: slow-paced trips.', [], 'program'))
         # A handler that cannot answer this one declines too.
-        self.assertFalse(handle_turn(ask(text), ports([], programs={'memory_command': lambda request, state: None})).handled)
+        self.assertFalse(handle_turn(ask(text), ports([], memory_intent=command,
+                                                      programs={'memory_command': lambda request, state: None})).handled)
+        # Without the recogniser the message is an ordinary one for the model.
+        plain = ports(['Tell me more about the pace you like.'])
+        self.assertEqual(handle_turn(ask(text), plain).trace['route']['intent'], 'general')
 
     def test_who_are_you_is_the_approved_fixed_reply(self):
         from cj_message.lio_context import IDENTITY_EN, IDENTITY_ZH

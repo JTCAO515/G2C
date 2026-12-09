@@ -44,3 +44,6 @@ class Ports:
     programs: Mapping[str, Program] = field(default_factory=dict)
     # One light model call for a message no rule recognised; None keeps it on the general path (#2652).
     classify: Callable | None = None
+    # The memory line's recogniser (#2660): (request, state) -> 'memory_command' | 'memory_query' | None. It answers
+    # with a key only when the whole message is a memory instruction and nothing else. None: no message is one.
+    memory_intent: Callable | None = None

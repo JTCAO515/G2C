@@ -51,7 +51,7 @@ def _finish(ports, request, result):
 def handle_turn(request, ports, *, disabled_checks=frozenset()):
     state = ports.state.load(request)
     gate = safety_gate(request, state)
-    route = route_intent(request, state, gate, classify=ports.classify)
+    route = route_intent(request, state, gate, classify=ports.classify, memory_intent=ports.memory_intent)
     trace = _trace(request, gate, route)
     channel = route.intent.channel
     if channel == 'legacy':

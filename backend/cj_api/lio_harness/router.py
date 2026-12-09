@@ -9,7 +9,7 @@ from .intents import BY_KEY, GENERAL, INTENTS, Intent
 class Route:
     intent: Intent
     missing: tuple = ()
-    by: str = 'default'  # 'entry' | 'gate' | 'state' | 'program' | 'rule' | 'model' | 'default'
+    by: str = 'default'  # 'entry' | 'gate' | 'state' | 'program' | 'memory' | 'rule' | 'model' | 'default'
 
 
 def _rules():
@@ -72,7 +72,10 @@ def _by_rule(text):
     return None
 
 
-def route_intent(request, state, gate, *, classify=None):
+_MEMORY_KEYS = ('memory_command', 'memory_query')
+
+
+def route_intent(request, state, gate, *, classify=None, memory_intent=None):
     def route(intent, by):
         return Route(intent, _missing(intent, request, state), by)
     if gate.risk == 'emergency':
@@ -88,6 +91,14 @@ def route_intent(request, state, gate, *, classify=None):
     if _is_entry(request, state):
         return route(BY_KEY['entry_policy'], 'rule')
     matched = _by_rule(request.text)
+    # A message about the trip goes back to the old chain whatever else it says ("删掉这条行程" changes a trip, it does
+    # not delete a memory). Otherwise the memory line's recogniser is asked before the remaining rows.
+    if matched is not None and matched.channel == 'legacy':
+        return route(matched, 'rule')
+    if memory_intent is not None:
+        key = memory_intent(request, state)
+        if key in _MEMORY_KEYS:
+            return route(BY_KEY[key], 'memory')
     if matched is not None:
         return route(matched, 'rule')
     if classify is not None:

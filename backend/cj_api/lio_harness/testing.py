@@ -66,6 +66,6 @@ class ListTrace:
         self.records.append(trace)
 
 
-def ports(script, *, state=None, tools=None, table=None, programs=None, classify=None):
+def ports(script, *, state=None, tools=None, table=None, programs=None, classify=None, memory_intent=None):
     return Ports(state=FixedState(state), model=ScriptedModel(script), tools=tools or TableTools(table=table),
-                 trace=ListTrace(), programs=programs or {}, classify=classify)
+                 trace=ListTrace(), programs=programs or {}, classify=classify, memory_intent=memory_intent)
