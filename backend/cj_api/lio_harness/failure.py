@@ -19,7 +19,9 @@ from dataclasses import dataclass
 from .data import ShowCard
 
 MAX_RETRIES = 1
-# One level down from the effort the failed attempt used; 'low' is the floor.
+# One level down from the effort the failed attempt used. 'low' is the floor, and every row of intents.0 runs at 'low',
+# so today a retry of an empty answer runs at the same level; giving that retry a larger output allowance is for the
+# real model port (#2687).
 LOWER = {'max': 'high', 'high': 'low', 'low': 'low'}
 # Problems whose quoted sentence can simply be left out of the answer.
 TRIMMABLE = frozenset({'unsourced_fact', 'absolute_claim'})
@@ -75,7 +77,7 @@ class Conservative:
     text: str
     tier: str  # 'trimmed' | 'ask_card' | 'official' | 'plain'
     cards: tuple = ()  # ShowCard
-    sources: tuple = ()  # Source kept from the trimmed draft
+    sources: tuple = ()  # Source kept from the trimmed draft (the fact cards' sources are added by the caller)
 
 
 def decide(attempt, problems, *, max_retries=MAX_RETRIES, effort='low'):
@@ -96,19 +98,83 @@ def conservative_text(request):
     return CONSERVATIVE[_language(request)]
 
 
+SENTENCE_ENDS = '。！？!?.'
+
+
+def _cut_once(text, quote):
+    """`text` without the first `quote`, or None unless the quote stands as a whole sentence there: it starts the text,
+    a line or follows a sentence end or a space, and it ends with a sentence end or at the end of a line. A phrase
+    inside another sentence is never cut ("Not 24 hours on Mon." stays as it is)."""
+    quote = quote.strip()
+    at = text.find(quote) if quote else -1
+    if at < 0:
+        return None
+    before, after = text[:at], text[at + len(quote):]
+    starts = not before or before[-1].isspace() or before[-1] in SENTENCE_ENDS
+    ends = quote[-1] in SENTENCE_ENDS or not after or after[0] == '\n'
+    if not (starts and ends):
+        return None
+    if before.endswith('\n') and after.startswith('\n'):
+        after = after[1:]  # the sentence was a line of its own: the line goes too
+    return before + after
+
+
 def trim(text, problems):
-    """The draft without the quoted sentences, or None when a problem cannot be cut out (not trimmable, no quote, or
-    the quote is not in the text)."""
-    if not problems or any(p.code not in TRIMMABLE or not p.quote or p.quote not in text for p in problems):
+    """The draft without the quoted sentences (each cut once), or None when a problem cannot be cut out: not
+    trimmable, no quote, or the quote is not a whole sentence of the text. '' when nothing worth reading is left."""
+    if not problems or any(p.code not in TRIMMABLE or not p.quote for p in problems):
         return None
     for problem in problems:
-        text = text.replace(problem.quote, '')
-    lines = [' '.join(line.split()) for line in text.splitlines()]
-    return '\n'.join(lines).strip()
+        text = _cut_once(text, problem.quote)
+        if text is None:
+            return None
+    text = '\n'.join(' '.join(line.split()) for line in text.splitlines()).strip()
+    return text if any(ch.isalpha() for ch in text) else ''
+
+
+_PHONE_CHARS = frozenset('0123456789 -+()')
+_TOKEN_CHARS = frozenset('@._-')
+
+
+def masked(text):
+    """The traveler's message as it may go on a card for a stranger: a word with five or more digits (passport, ID,
+    booking numbers), an email address, and a phone-like run with seven or more digits become ***."""
+    out, word = [], []
+
+    def flush():
+        value = ''.join(word)
+        core = value.rstrip('.-_')  # a full stop after a number belongs to the sentence
+        hidden = sum(ch.isdigit() for ch in core) >= 5 or ('@' in core and '.' in core)
+        out.append('***' + value[len(core):] if hidden else value)
+        word.clear()
+    for ch in text:
+        if ch.isascii() and (ch.isalnum() or ch in _TOKEN_CHARS):
+            word.append(ch)
+        else:
+            flush()
+            out.append(ch)
+    flush()
+    text, out, run = ''.join(out), [], []
+
+    def close():
+        value = ''.join(run)
+        if sum(ch.isdigit() for ch in value) >= 7:
+            core = value.strip()
+            value = value[:len(value) - len(value.lstrip())] + '***' + value[len(value.rstrip()):] if core else value
+        out.append(value)
+        run.clear()
+    for ch in text:
+        if ch in _PHONE_CHARS:
+            run.append(ch)
+        else:
+            close()
+            out.append(ch)
+    close()
+    return ''.join(out)
 
 
 def ask_card(request, route):
-    return ShowCard('ask', CARD_ZH[route.intent.key], CARD_GLOSS[_language(request)], request.text.strip())
+    return ShowCard('ask', CARD_ZH[route.intent.key], CARD_GLOSS[_language(request)], masked(request.text.strip()))
 
 
 def conservative(request, state, route, draft, problems, fact_cards, *, recheck):
@@ -118,7 +184,9 @@ def conservative(request, state, route, draft, problems, fact_cards, *, recheck)
     trimmed = trim(draft.text, problems)
     if trimmed and not recheck(trimmed):
         return Conservative(trimmed + '\n\n' + TRIMMED_NOTE[language], 'trimmed', sources=draft.sources)
-    if route.intent.key in ASK_NEARBY and state.city is not None:
+    # A message the provider's moderation refused is not put on a card for someone else to read.
+    refused = any(problem.code == 'content_filter' for problem in problems)
+    if route.intent.key in ASK_NEARBY and state.city is not None and not refused:
         return Conservative(ASK_LEAD[language], 'ask_card', cards=(ask_card(request, route),))
     seen, channels = set(), []
     for source in (source for card in fact_cards if route.intent.key in ASK_OFFICIAL for source in card.sources):
