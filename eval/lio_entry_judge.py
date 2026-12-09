@@ -8,18 +8,19 @@ correctness belongs to model review).
 
 Cost (JT 2026-11-26, authorization entry 4): one-time acceptance of about 300
 labeled sentences, then 2 judge calls per evaluation run (the two entry cases).
-The key comes only from CJ_MODEL_API_KEY and is never printed.
+The key comes only from the eval-only DashScope keychain item `g2c-dashscope-eval` and is
+never printed. CJ_MODEL_API_KEY is ignored: on 2026-12-09 evaluation and production shared
+one key and evaluation drained the account (reminders 376/382). No fallback.
 
 Usage:
-  CJ_MODEL_API_KEY=... python -m eval.lio_entry_judge validate <acceptance.json> [--limit N]
-  CJ_MODEL_API_KEY=... python -m eval.lio_entry_judge score <answers.json>
+  python -m eval.lio_entry_judge validate <acceptance.json> [--limit N]
+  python -m eval.lio_entry_judge score <answers.json>
 
 JT 2026-11-26 chose option A: score only flags entry answers for human review; it is
 never a pass/fail gate and has no pass rate.
 """
 import argparse
 import json
-import os
 from pathlib import Path
 import sys
 import time
@@ -210,9 +211,12 @@ def main(argv=None):
     score = sub.add_parser('score')
     score.add_argument('answers')
     args = parser.parse_args(argv)
-    key = os.environ.get('CJ_MODEL_API_KEY')
-    if not key:
-        raise SystemExit('CJ_MODEL_API_KEY is required (never printed)')
+    from eval.multiturn.keychain import EVAL_DASHSCOPE, keychain
+    try:
+        key = keychain(EVAL_DASHSCOPE)  # 只读评测专用密钥，不看 CJ_MODEL_API_KEY，读不到不回落
+    except ValueError:
+        raise SystemExit(f'keychain item {EVAL_DASHSCOPE} is required (never printed); '
+                         'the production key is not used for evaluation') from None
     judge = model_judge(key)
     if args.command == 'validate':
         rows = json.loads(Path(args.acceptance).read_text())['rows'][:args.limit]

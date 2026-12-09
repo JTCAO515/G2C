@@ -89,6 +89,8 @@ def read_plan(cursor,scope,association):
         message=by_run.get(rid)
         if message is None or (message.message_id,message.conversation_id,message.generation,message.sequence)!=(mid,cid,generation,sequence):
             raise Denied('original RUN/MESSAGE association unavailable')
+    # #2709: every traveler original of the scope is the traveler's own words, wherever an envelope carries it.
+    texts=frozenset(m.document['text'] for m in messages.values() if type(m.document.get('text')) is str)
     inputs=[];erased=[]
     for table,key_col,command_col,payload_col in (
         ('cj_run_record',"'original'",'usage_command_bytes','usage_input_bytes'),
@@ -104,7 +106,7 @@ def read_plan(cursor,scope,association):
                 erased.append((table,rid,key,command_raw));continue
             payload=bytes(payload);original=UsageBinding(command_raw,payload);original.check_run(rid)
             if rid not in related and original.command.kind=='model' and payload!=message.raw:
-                if consumes_sources(payload,message.document['text'],association['source_refs']):related.add(rid)
+                if consumes_sources(payload,message.document['text'],association['source_refs'],traveler_texts=texts):related.add(rid)
             inputs.append(Input(table,rid,key,command_raw,original.command.input_digest,False))
     for table,rid,key,raw in erased:
         original=erased_original(cursor,scope,table,rid,key,raw)
