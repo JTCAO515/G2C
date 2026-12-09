@@ -50,6 +50,8 @@ def rejudge(rows, dialogues, judge, answers_dir, *, max_cny=None, on_row=None):
             out.append(dict(row))
             continue
         key, turn = _turns(dialogue)[(row['session'], row['turn'])]
+        if row.get('user') not in (None, turn['user']):  # 旅客原话必须是题集里的合成原话，不能换成别的文本再送评委
+            raise SystemExit(f"{row['dialogue']}/{row['session']}/{row['turn']} 的原话和题集不一致，拒绝评判")
         history = histories.setdefault((row['dialogue'], row['rep'], key), [])
         new = dict(row)
         # 作答的钱在原结果里已经记过；这里只记评委的钱，原数留档
