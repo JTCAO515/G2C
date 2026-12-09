@@ -514,6 +514,20 @@ class NationalLioPlanning:
         # Facts choose the planning flow; advisory intent/needs_tools cannot
         # discard a clarification and send an incomplete plan to native tools.
         planning=authority!='none'and intake.planning_request_index is not None
+        from .lio_planning_consult import consult_in_planning
+        if consult_in_planning(intake,text,current=len(turns)-1,planning=planning,booking_unclear=booking_unclear,
+                               held=publication_held(text)):
+            # #2633 (CJ_LIO_PLANNING_CONSULT_ANSWER=1): a question inside an ongoing plan is answered by the answer path;
+            # the plan context stays exactly as it was, and this message is never a later planning source.
+            logging.getLogger('cj_usage.audit').info('LIO_PLANNING_CONSULT_ANSWERED run_id=%s status=%s',
+                binding.run_id,previous.get('status')if previous is not None else'-')
+            if previous is not None:
+                self._context(worker,binding,state,dict(previous,nonplanning_message_ids=list(dict.fromkeys(
+                    [*previous.get('nonplanning_message_ids',[]),binding.message_id]))))
+                prior=previous.get('city')
+                if prior is not None and prior.get('status')=='resolved'and len(prior.get('candidates',[]))==1:
+                    worker.lio_city_context=CityReference(**prior['candidates'][0])
+            return None
         readonly_request=read_only.city is not None and readonly_plan_requested(text,read_only.city)
         if (not readonly_request and read_only.city is not None and previous is not None
                 and previous.get('status')not in AUTHORITY_BARRIERS

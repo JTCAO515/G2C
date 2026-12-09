@@ -83,6 +83,9 @@ private actor JourneyMemoryBackend: ClientTransport {
     private var status = "active"
     private var managementReceipts: [String: [String: Any]] = [:]
     private var deletion: MemoryErasureAction?
+    /// #2642: the first lifecycle action is refused with 503 "outcome unknown" and not applied, as a domain
+    /// refusal reaches the App today. Its receipt then reads null.
+    private var refuseFirstAction = ProcessInfo.processInfo.arguments.contains("--lio-memory-unobserved-acceptance")
 
     init(language: LioLanguage) {
         self.language = language
@@ -119,6 +122,16 @@ private actor JourneyMemoryBackend: ClientTransport {
             fields = ["item": parameter("item_id").flatMap(item).map { $0 as Any } ?? NSNull()]
         case "applyTypedMemoryManagement":
             guard let body, preference != nil else { throw MemoryFailure.invalidInput }
+            if refuseFirstAction {
+                refuseFirstAction = false
+                _ = try await Data(collecting: body, upTo: 32_768)
+                var refused = HTTPResponse(status: .serviceUnavailable)
+                refused.headerFields[.contentType] = "application/json"
+                refused.headerFields[HTTPField.Name("X-Request-ID")!] = trace
+                let error: [String: Any] = ["request_id": trace, "error": ["code": "MEMORY_OUTCOME_UNKNOWN", "category": "dependency",
+                    "message_en": "Unknown", "message_zh": "未知", "outcome": "unknown", "recovery": "reconcile_original"]]
+                return (refused, HTTPBody(try JSONSerialization.data(withJSONObject: error)))
+            }
             let raw = try await Data(collecting: body, upTo: 32_768)
             guard let command = try JSONSerialization.jsonObject(with: raw) as? [String: Any],
                   command["item_id"] as? String == selectedID,
@@ -144,10 +157,8 @@ private actor JourneyMemoryBackend: ClientTransport {
             managementReceipts[action] = ["action_id": action, "item_id": selectedID, "version": version, "status": status, "input_sha256": CJMemoryClient.digest(raw)]
             throw URLError(.networkConnectionLost)
         case "getTypedMemoryManagementReceipt":
-            guard let action = parameter("action_id"), let receipt = managementReceipts[action] else {
-                throw MemoryFailure.invalidInput
-            }
-            fields = ["receipt": receipt]
+            guard let action = parameter("action_id") else { throw MemoryFailure.invalidInput }
+            fields = ["receipt": managementReceipts[action] ?? NSNull()]
         case "eraseMemoryV1":
             guard let body, preference != nil, deletion == nil else { throw MemoryFailure.invalidInput }
             let original = try MemoryErasureAction(originalUTF8: await Data(collecting: body, upTo: 32_768))
