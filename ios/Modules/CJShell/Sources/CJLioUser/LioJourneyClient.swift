@@ -128,6 +128,9 @@ enum LioJourneyFailure: Error, Equatable {
 /// #2644 P4-g2: `G2CJourneyEnabled` in the build's Info.plist; off unless it says YES. Off, the trip home, the tools'
 /// travel profile and every other page keep their current sources, exactly as before, and nothing reads
 /// `/v1/journey`.
+///
+/// Turn it on only with the new chat link (P4-f, server `CJ_JOURNEY` on) for the same accounts: on, the trip home no
+/// longer lists the server's other trips (#2297), so a trip the old chat saves shows under "All trips" only.
 enum LioJourneyFeature {
     static let infoKey = "G2CJourneyEnabled"
     static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }

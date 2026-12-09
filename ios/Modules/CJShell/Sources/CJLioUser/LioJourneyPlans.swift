@@ -1,4 +1,6 @@
 import CJTripClient
+import Foundation
+import Observation
 
 /// #2644 P4-g2: what the trip home and the tools' travel profile list while the journey is the source
 /// (`G2CJourneyEnabled`). The journey's Trip leads, as the account's one trip; the plans saved on this phone follow,
@@ -25,5 +27,25 @@ enum LioJourneyPlans {
             return LioPlanSummary(serverTrip: .calendar(CalendarStructuredTripRecord(
                 tripID: trip.tripID, version: trip.version, content: .legacy(document))))
         }
+    }
+}
+
+/// #2831 review: the journey store of the host's current session. The host builds a new client whenever it
+/// rebuilds the session (sign-in, a resume from the background, a retry); a store kept from before would hold a
+/// client that is no longer current and read nothing. A new session gets a new store with the current client.
+@MainActor @Observable
+final class LioJourneySource {
+    private(set) var store: LioJourneyStore?
+    @ObservationIgnored private var binding: UUID?
+
+    var snapshot: JourneyV1.Snapshot? { store?.snapshot }
+
+    /// The store for `session`: the same one while the session is the same, else a new one with `client`.
+    func store(client: LioJourneyClient, session: UUID?) -> LioJourneyStore {
+        if let store, binding == session { return store }
+        let fresh = LioJourneyStore(client: client)
+        store = fresh
+        binding = session
+        return fresh
     }
 }

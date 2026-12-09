@@ -18,11 +18,11 @@ struct LioJourneyPlansTests {
         return try #require(cases[name]?["content"] as? [String: Any])
     }
 
-    private func calendarContent() throws -> [String: Any] {
+    private func calendarContent(_ name: String = "dated detail") throws -> [String: Any] {
         let data = try Data(contentsOf: Self.root.appendingPathComponent("contracts/trip/structured-read-examples.2.json"))
         let file = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
         let examples = try #require(file["positive"] as? [[String: Any]])
-        let value = try #require(examples.first { $0["name"] as? String == "dated detail" }?["value"] as? [String: Any])
+        let value = try #require(examples.first { $0["name"] as? String == name }?["value"] as? [String: Any])
         return try #require((value["trip"] as? [String: Any])?["content"] as? [String: Any])
     }
 
@@ -63,8 +63,29 @@ struct LioJourneyPlansTests {
         let content = try calendarContent()
         let hash = try CalendarStructuredTripDocument.decode(canonical(content)).contentSHA256
         let plan = try #require(LioJourneyPlans.plan(of: snapshot(content: content, hash: hash)))
-        #expect(plan.tripID == "trip-j-1" && plan.startDate == "2026-12-01")
+        #expect(plan.tripID == "trip-j-1" && plan.tripVersion == 4 && plan.startDate == "2026-12-01")
         #expect(plan.itinerary.days.flatMap(\.stops).allSatisfy { !$0.place.matched })
+    }
+
+    @Test func anOlderTripShowsToo() throws {
+        let content = try calendarContent("structured.1 content unchanged")
+        let hash = try StructuredTripDocument.decode(canonical(content)).contentSHA256
+        let plan = try #require(LioJourneyPlans.plan(of: snapshot(content: content, hash: hash)))
+        #expect(plan.tripID == "trip-j-1" && plan.tripVersion == 4 && plan.stopCount > 0)
+    }
+
+    @MainActor @Test func theSourceFollowsTheHostsCurrentSession() {
+        func client() -> LioJourneyClient {
+            LioJourneyClient(baseURL: URL(string: "https://api-beta.go2china.space")!, isCurrent: { true }, bearer: { "t" }) { _ in
+                throw URLError(.notConnectedToInternet)
+            }
+        }
+        let source = LioJourneySource()
+        let first = UUID(), resumed = UUID()
+        let a = source.store(client: client(), session: first)
+        #expect(source.store(client: client(), session: first) === a)      // same session: the same store
+        let b = source.store(client: client(), session: resumed)          // a resumed session: its own store
+        #expect(b !== a && source.store === b)
     }
 
     @Test func withoutAJourneyOrATripThePhonesPlansStayAsTheyWere() throws {
