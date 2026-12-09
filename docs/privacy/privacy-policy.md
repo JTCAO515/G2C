@@ -8,6 +8,7 @@
 运营主体出处：JT 2026-11-09 更正为广州创竞科技有限公司（#225 正文「JT 2026-11-09 事实更正 · 运营主体」、docs/scope.md「处理方与地域」行）；此前 #159 与构建 57 App 内说明写的 Context Jump LLC 是主体假设。#225 正式意见以美国主体为前提的段落是否需补充意见，见 #33 放行清单「需要 JT 确认」第 3 项。
 营业执照信息：JT 本人 2026-11-26 提供（统筹转达）。英文名称 JT 原写「Guangzhou Chuangjing Technology Co.LTd」，按通行写法规范为「Guangzhou Chuangjing Technology Co., Ltd.」，只是格式规范，不是改名。
 1.2（2026-12-09，构建 100 L 线，Refs #2664）：第 5 节接收方加 DirectMail，第 6 节加新加坡一条，第 12 节加「把手机上的行程信息同步到账号」（P4 #2644）。阿里云一方「阿里云计算有限公司」照中国站公开的《邮件推送服务条款》《阿里云产品服务协议》《阿里云用户协议》原文（2026-12-09 读，见 coord 笔记 research-r2-phase2-directmail-crossborder.md 第 10 节）；协议写以盖章文本为准，PR 审查时由 JT 下载签署件复核。英文法定名称未核实，英文版只写 Alibaba Cloud，不自译。DirectMail 的单独同意与否（E1/E2）、发信记录保存期限（E7）等律师和 JT 答复后再改，见 #2664。
+1.3（2026-12-09 起草，构建 100 E-4 #2649）：JT 定「改政策，选C」「不等律师」（coord reminders 326、327）。第 3 节加「为改进服务阅读对话」（目的、去标识办法、读完即删），第 5 节接收方加 Anthropic（美国），第 6 节加美国一条及依据说明，第 7 节加保存期限，第 8 节加不参加的办法。生效日期在 JT 批准文本后定；按第 11 节，开始阅读之前先提示外部测试者。中国律师意见（B-8）回来后按意见调整，尤其是第 6 节依据和是否另取单独同意。
 公开页不出现占位（官网生成器 `scripts/build_privacy_page.cjs --strict`）。
 依赖（统筹 2026-11-26 按 JT 预授权决定，随 12-01 一起上线）：
 - 第 5、6 节 Vercel 香港区域：#1872（`web/vercel.json` 固定 `/api/*` 到 hkg1）须在公开前合并。
@@ -16,8 +17,8 @@
 锚点按生成器写法写在对应行的行尾（生成器只给英文版写 id，所以第 12 节中英两条都写）：recipients（第 5 节，避免生成器按节号默认给第 5 节 cross-border）、cross-border（第 6 节）、in-person-services、website-requests、trip-autosave、trip-sync（第 12 节）。
 -->
 
-- 版本：1.2　生效日期：2026 年 12 月 9 日
-- Version: 1.2　Effective date: 9 December 2026
+- 版本：1.3　生效日期：2026 年 12 月 10 日
+- Version: 1.3　Effective date: 10 December 2026
 - 中英文如有不一致，以中文版为准。/ If the Chinese and English versions differ, the Chinese version prevails.
 
 ## 1. 我们是谁 / Who we are
@@ -55,6 +56,7 @@ This policy covers the Go2China iOS app and the website go2china.space.
 | 景点预约提醒 | 你选的景点和日期 | 在你的设备上按时提醒（本机通知，不发给我们的服务器） |
 | 问题反馈 | App 内目前没有提交反馈的入口；受邀测试者在内部测试群里发截图、问题记录和发生时间 | 处理问题 |
 | 用量与诊断 | 用量计数、错误记录 | 额度控制、排查故障 |
+| 改进服务 | 从 Lio 对话里抽取的一部分（你发的文字和 Lio 的回答），先去标识 | 由我们的工作人员或 AI 阅读，找出 Lio 答错或没帮上的地方，用来改进 Lio（见本节下文「为改进服务阅读对话」） |
 | 官网抢先体验申请 | 称呼、邮箱、得知渠道、所在国家、计划出行时间、目的地、需求、备注 | 处理你的申请、通过邮件联系你 |
 | 和我们的邮件往来 | 你发给 hello@go2china.space 的邮件内容与邮箱地址 | 回复你 |
 
@@ -71,12 +73,29 @@ This policy covers the Go2China iOS app and the website go2china.space.
 | Sight booking reminders | The sight and date you choose | Reminders on your device (local notifications, not sent to our servers) |
 | Feedback | There is no way to submit feedback in the app yet; invited testers share screenshots, the issue record and the time in the internal testing group | Handling the issue |
 | Usage and diagnostics | Usage counts, error records | Quotas, troubleshooting |
+| Improving the service | A sample of Lio chats (what you sent and Lio's replies), de-identified first | Read by our staff or by AI to find where Lio got things wrong or did not help, so we can improve Lio (see "Reading chats to improve the service" below in this section) |
 | Website early access application | Name, email, how you heard of us, country, planned travel time, destinations, needs, notes | Handling your application and contacting you by email |
 | Emails with us | The content of emails you send to hello@go2china.space and your email address | Replying to you |
 
 **我们不收集**护照号等证件号码、支付卡号和你的通讯录；App 内不付款。我们不出售你的个人信息，也不用于广告。请不要在对话、翻译或申请表里填写健康、证件、宗教等敏感信息，或可识别他人的信息。
 
 **We do not collect** passport or other ID numbers, payment card numbers, or your contacts, and nothing is paid for in the app. We do not sell your personal information or use it for advertising. Please do not enter health, ID or religious information, or information that identifies other people, in chats, translation or application forms.
+
+**为改进服务阅读对话**：我们会不定期从 Lio 的对话里抽取一部分（每次约 100 到 150 段），先在我们位于中国香港的服务器上去标识，再由我们的工作人员或 AI（Anthropic 的 Claude，见第 5 节）阅读，找出 Lio 答错或没帮上的地方。去标识的做法：
+- 手机号、邮箱、证件号、银行卡号、密钥、地址这类内容换成占位词；
+- 涉及健康、宗教的句子整句替换；
+- 位置坐标只保留到约 1 公里；
+- 账号和对话编号换成这一批内部的序号，对照关系不离开香港的服务器。
+
+去标识以后，对话里仍可能留下你自己写的人名等少量内容。阅读的人发现时会再去掉，也不会尝试辨认你是谁。我们不把这些对话用来推断你个人的情况，也不用来训练 AI 模型。读完、归纳出错误类型后，这份副本立即删除，最长保存 30 天（见第 7 节）；之后只留下不含个人信息的统计，以及改写成虚构内容的测试题。如果你不希望自己的对话被这样阅读，可以随时告诉我们（见第 8 节）。
+
+**Reading chats to improve the service**: from time to time we take a sample of Lio chats (about 100 to 150 conversations each time), de-identify it on our servers in Hong Kong, China, and then have it read by our staff or by AI (Anthropic's Claude, see section 5) to find where Lio got things wrong or did not help. De-identification works like this:
+- phone numbers, email addresses, ID numbers, bank card numbers, keys and addresses are replaced with placeholders;
+- sentences about health or religion are replaced whole;
+- location coordinates are kept only to about 1 km;
+- account and conversation identifiers are replaced with numbers used only within that sample, and the link between them never leaves our servers in Hong Kong.
+
+After de-identification, a little of what you wrote yourself, such as names, may remain. Whoever reads the sample removes it when they find it and does not try to work out who you are. We do not use these chats to draw conclusions about you personally, and we do not use them to train AI models. Once the sample has been read and the errors sorted into types, the copy is deleted at once, and it is never kept longer than 30 days (see section 7); all that remains is statistics with no personal information and test questions rewritten with made-up content. If you do not want your chats read this way, tell us at any time (see section 8).
 
 ## 4. 位置 / Location
 
@@ -92,9 +111,9 @@ This policy covers the Go2China iOS app and the website go2china.space.
 
 ## 5. 我们与谁共享 / Who we share with {#recipients}
 
-我们只把完成你所用功能需要的信息发给下列接收方。发给阿里云百炼、DeepSeek、高德、滴滴、飞常准的请求不带你的账号、邮箱或手机号。
+我们只把完成你所用功能需要的信息发给下列接收方。发给阿里云百炼、DeepSeek、高德、滴滴、飞常准、Anthropic 的请求不带你的账号、邮箱或手机号。
 
-We send each recipient only what the feature you use needs. Requests to Alibaba Cloud Model Studio, DeepSeek, AMap, DiDi and VariFlight do not include your account, email or phone number.
+We send each recipient only what the feature you use needs. Requests to Alibaba Cloud Model Studio, DeepSeek, AMap, DiDi, VariFlight and Anthropic do not include your account, email or phone number.
 
 | 接收方 / Recipient | 所在地 / Location | 收到什么 / What they receive | 用途 / Purpose |
 |---|---|---|---|
@@ -108,6 +127,7 @@ We send each recipient only what the feature you use needs. Requests to Alibaba 
 | Jotform Inc. | 美国 / United States | 抢先体验申请的全部字段 / All fields of the early access application | 代我们保存和管理抢先体验申请 / Storing and managing early access applications on our behalf |
 | Spacemail（Spaceship 旗下邮箱服务）/ Spacemail (Spaceship's email service) | 服务商位于美国，邮件可能存储在中国境外 / Provider based in the United States; emails may be stored outside China | 你和 hello@go2china.space 之间的邮件 / Emails between you and hello@go2china.space | 收发邮件 / Sending and receiving email |
 | 阿里云计算有限公司（邮件推送，服务地域：新加坡）/ Alibaba Cloud DirectMail, provided by the Alibaba Cloud company named in the Chinese version of this policy | 新加坡（服务地域）/ Singapore (service region) | 你的邮箱地址、验证码和邮件语言（中文或英文）/ Your email address, the code and the email language (Chinese or English) | 发送登录与验证邮件（邮箱验证码登录、创建账号、关联登录方式、重设密码；开放后适用，见第 12 节）。邮件是固定格式的纯文本，不带点击跟踪；阿里云会保存发信记录，保存期限由阿里云确定 / Sending sign-in and verification emails (email code sign-in, creating an account, linking sign-in methods, password resets; applies once launched, see section 12). The email is fixed plain text with no click tracking; Alibaba Cloud keeps sending records for a period it sets |
+| Anthropic, PBC | 美国 / United States | 去标识后的一部分对话文字（你发的文字和 Lio 的回答）/ A de-identified sample of chat text (what you sent and Lio's replies) | 代我们阅读这些对话、找出 Lio 的错误（见第 3 节「为改进服务阅读对话」）；保存期限由 Anthropic 确定 / Reading these chats on our behalf to find Lio's errors (see "Reading chats to improve the service" in section 3); Anthropic keeps them for a period it sets |
 | Apple | 美国等 / United States and elsewhere | 通过 TestFlight 分发 App；你在 TestFlight 里提交的反馈和崩溃报告；App 内地图由 Apple MapKit 显示 / App distribution through TestFlight; feedback and crash reports you submit in TestFlight; in-app maps shown by Apple MapKit | 按 Apple 的隐私政策处理 / Handled under Apple's privacy policy |
 
 **你点开的第三方链接**：打开 Trip.com（酒店、火车、机票、景点）时，链接里会带上你查询的城市、酒店、日期和人数；打开滴滴叫车链接时带上车点和目的地坐标；打开高德地图或 Apple 地图导航时带目的地坐标或站名；打开 Klook、12306 和景点官网的链接不带你的信息。打开后由对方按其隐私政策处理。
@@ -122,9 +142,10 @@ We send each recipient only what the feature you use needs. Requests to Alibaba 
 - 生成回答、翻译、识别菜单、生成地点英文名和路书地点说明时，相关内容从香港发到北京的阿里云百炼（部分 Lio 聊天回答发到位于中国大陆的 DeepSeek）；使用地点、路线、打车、附近、航班工具时，查询条件从香港发到位于中国大陆的高德、滴滴、飞常准。
 - 官网抢先体验申请先传到中国香港处理（官网接口由 Vercel 托管，运行在香港区域），再转给位于美国的 Jotform；你和我们的邮件由位于美国的 Spacemail 收发，可能存储在中国境外。
 - 邮箱验证码登录或邮箱密码登录开放后（见第 12 节），发送登录与验证邮件时，你的邮箱地址、验证码和邮件语言从香港发到新加坡的阿里云邮件推送。
+- 为改进服务，去标识后的一部分对话文字从香港发到位于美国的 Anthropic（见第 3 节）。
 - 提交抢先体验申请前，请你勾选「同意传到中国大陆以外（中国香港和美国）处理」；不勾选无法提交。
 
-**依据**：上述传输是为向你提供你请求的服务、履行与你之间的约定所必需（《个人信息保护法》第十三条第一款第二项）；向境外提供个人信息，我们按《促进和规范数据跨境流动规定》中为订立、履行个人作为一方当事人的合同所必需的情形处理，并向你告知接收方、目的、方式和信息种类（见第 5 节）。其中设备位置和记忆建议目前只对受邀内部测试账号开放；对外部用户开放前，我们会另行取得你的单独同意（见第 12 节）。邮箱登录开放前，我们会按法律意见确定发送登录与验证邮件这项出境是否另取你的单独同意（见第 12 节）。这些依据将在公开首发前另请法律意见复核。
+**依据**：上述传输是为向你提供你请求的服务、履行与你之间的约定所必需（《个人信息保护法》第十三条第一款第二项）；向境外提供个人信息，我们按《促进和规范数据跨境流动规定》中为订立、履行个人作为一方当事人的合同所必需的情形处理，并向你告知接收方、目的、方式和信息种类（见第 5 节）。其中设备位置和记忆建议目前只对受邀内部测试账号开放；对外部用户开放前，我们会另行取得你的单独同意（见第 12 节）。邮箱登录开放前，我们会按法律意见确定发送登录与验证邮件这项出境是否另取你的单独同意（见第 12 节）。为改进服务把去标识后的对话发给 Anthropic，不属于上面说的为履行约定所必需；这一项在开始前按第 11 节提示你，你可以要求不包括你的对话（见第 8 节），是否需要另取你的单独同意，我们按法律意见确定。这些依据将在公开首发前另请法律意见复核。
 
 **你的权利**：你可以向我们或境外接收方行使查阅、更正、删除等权利，方式见第 8 节；对跨境提供有疑问，可以发邮件到 hello@go2china.space。
 
@@ -134,9 +155,10 @@ Your account, chats, trips and memories are stored on our servers in Hong Kong, 
 - For replies, translation, menu reading, English place names and roadbook place descriptions, the relevant content goes from Hong Kong to Alibaba Cloud Model Studio in Beijing (some Lio chat replies go to DeepSeek in mainland China); for places, routes, taxi, nearby and flight tools, your search terms go from Hong Kong to AMap, DiDi and VariFlight in mainland China.
 - Website early access applications are first transferred to Hong Kong, China for processing (the website endpoint is hosted by Vercel and runs in its Hong Kong region), then go to Jotform in the United States; emails between you and us go through Spacemail, a provider in the United States, and may be stored outside China.
 - Once email code or email password sign-in launches (see section 12), sending a sign-in or verification email moves your email address, the code and the email language from Hong Kong to Alibaba Cloud DirectMail in Singapore.
+- To improve the service, a de-identified sample of chat text goes from Hong Kong to Anthropic in the United States (see section 3).
 - Before you submit an early access application, you tick "I agree to my information being processed outside mainland China (Hong Kong, China and the United States)". Without it, the application cannot be submitted.
 
-**Basis**: These transfers are necessary to provide the services you ask for and to perform our arrangement with you (Article 13(1)(2) of the Personal Information Protection Law). For transfers outside the Chinese mainland we rely on the situation in the Provisions on Promoting and Regulating Cross-Border Data Flows where a transfer is necessary to conclude or perform a contract to which you are a party, and we tell you the recipients, purposes, methods and types of information (see section 5). Device location and memory suggestions are currently available only to invited internal test accounts; before they are offered to external users, we will ask for your separate consent (see section 12). Before email sign-in launches, we will decide on legal advice whether sending sign-in and verification emails to Singapore needs your separate consent (see section 12). These bases will be reviewed by legal counsel before public launch.
+**Basis**: These transfers are necessary to provide the services you ask for and to perform our arrangement with you (Article 13(1)(2) of the Personal Information Protection Law). For transfers outside the Chinese mainland we rely on the situation in the Provisions on Promoting and Regulating Cross-Border Data Flows where a transfer is necessary to conclude or perform a contract to which you are a party, and we tell you the recipients, purposes, methods and types of information (see section 5). Device location and memory suggestions are currently available only to invited internal test accounts; before they are offered to external users, we will ask for your separate consent (see section 12). Before email sign-in launches, we will decide on legal advice whether sending sign-in and verification emails to Singapore needs your separate consent (see section 12). Sending a de-identified sample of chats to Anthropic to improve the service is not necessary to perform our arrangement with you in the sense above; we notify you before it starts as set out in section 11, you can ask for your chats to be left out (see section 8), and we will decide on legal advice whether it needs your separate consent. These bases will be reviewed by legal counsel before public launch.
 
 **Your rights**: You can exercise your rights to access, correct and delete your information with us or with the overseas recipients, as set out in section 8. For questions about cross-border transfers, email hello@go2china.space.
 
@@ -147,6 +169,7 @@ Your account, chats, trips and memories are stored on our servers in Hong Kong, 
 - 运行日志与诊断：政策目标 90 天。
 - 备份：按对象创建时间滚动保存 30 天；恢复时先重放删除记录，已删除的数据不会因恢复而重新出现。
 - 离线行程：最后一次成功同步起最多 14 天可读，到期停止读取。
+- 为改进服务抽取的去标识对话副本：读完、归纳出错误类型后删除，最长 30 天；留下的统计和测试题不含个人信息。
 - 抢先体验申请：收集后 12 个月删除。
 - 和我们的邮件往来：形成服务的，服务完成后 12 个月删除；没有形成服务的询问，最后一次往来后 6 个月删除。
 
@@ -155,6 +178,7 @@ Your account, chats, trips and memories are stored on our servers in Hong Kong, 
 - Operational logs and diagnostics: 90-day policy target.
 - Backups: rolling 30 days from object creation; restores replay deletions first, so deleted data does not come back.
 - Offline trips: readable for up to 14 days after the last successful sync, then reading stops.
+- De-identified chat samples taken to improve the service: deleted once read and the errors sorted into types, and never kept longer than 30 days; the statistics and test questions that remain contain no personal information.
 - Early access applications: deleted 12 months after collection.
 - Emails with us: if they led to a service, deleted 12 months after the service is completed; other enquiries, 6 months after the last message.
 
@@ -164,6 +188,7 @@ Your account, chats, trips and memories are stored on our servers in Hong Kong, 
 
 - 在 App 内：在「我的」里查看、修改和删除记忆，或注销账号。
 - 撤回 AI 处理（App 内同意界面开放后适用，见第 12 节）：在「我的」→「隐私」里关闭。关闭后，聊天、行程规划、翻译和点餐停用，不再向阿里云百炼和 DeepSeek 发送新的内容，其他功能照常（打车、酒店、地铁周边的地点名只显示中文，路书不生成地点说明）；已经发出的请求无法在传输途中召回，但我们会依法协助删除。
+- 不参加「为改进服务阅读对话」（第 3 节）：发邮件到 hello@go2china.space。我们从下一次抽取起排除你的账号；已经去标识的副本对应不到你，会按第 7 节到期删除。
 - 其他请求（包括删除抢先体验申请、邮件往来）：发邮件到 hello@go2china.space。我们会先核对你就是当时提交信息时使用的邮箱或账号，在 15 个工作日内答复，最迟 30 天内处理完。
 - 撤回同意不影响撤回前已进行的处理；已经发出的请求无法在传输途中召回，但我们会依法协助删除。
 
@@ -171,6 +196,7 @@ You can access, correct and delete your information, withdraw consent, close you
 
 - In the app: under Me, view, edit and delete memories, or close your account.
 - Withdrawing AI processing (applies once the in-app consent screens launch, see section 12): turn it off under Me → Privacy. Once it is off, chat, trip planning, translation and the menu helper stop and no new content is sent to Alibaba Cloud Model Studio or DeepSeek; everything else keeps working (place names in taxi, hotel and metro-nearby results show in Chinese only, and roadbooks have no generated place descriptions). Requests already sent cannot be recalled in transit, but we will help delete them as the law requires.
+- Opting out of "Reading chats to improve the service" (section 3): email hello@go2china.space. We leave your account out from the next sample on; copies already de-identified cannot be traced back to you and are deleted on schedule as set out in section 7.
 - Other requests (including deleting an early access application or emails with us): email hello@go2china.space. We first check that you are using the same email address or account you used when you gave us the information, reply within 15 business days, and complete the request within 30 days at the latest.
 - Withdrawing consent does not affect processing before withdrawal. Requests already sent cannot be recalled in transit, but we will help delete them as the law requires.
 

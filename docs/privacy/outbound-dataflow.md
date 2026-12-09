@@ -50,6 +50,7 @@
 | — | 阿里云邮件推送（DirectMail，新加坡） | 服务端 API（香港 worker） | `dm.ap-southeast-1.aliyuncs.com`（新加坡，ap-southeast-1）；发信域名 `mail.go2china.space` 2026-12-09 验证通过（DKIM/SPF/DMARC/MX），发信地址 `noreply@mail.go2china.space`（JT 专线在阿里云控制台只读核实，coord reminders 197；发信地址由 worker.env `CJ_DIRECTMAIL_ACCOUNT_NAME` 配置，不在代码里）；账号为阿里云中国站，服务方「阿里云计算有限公司」（照中国站公开条款，签署件待 JT 复核，#2664） | 59 正式登录的邮箱验证码、关联验证码（[#1883](https://github.com/JTCAO515/G2C/issues/1883)） | **邮箱地址**、验证码、邮件语言（固定模板纯文本，不开点击跟踪）；阿里云保留发送记录：控制台「发送详情」单次最多查 30 天、「发送数据」汇总可查 90 天，明细保留期限与能否提前删除未写明（JT 专线 2026-12-09 只读） | **未上线（#1883，59）**：代码 `backend/auth/cj_auth/directmail.py`、`deploy/hk/formal_signin.py`（`load_worker`）；只有 worker.env 写 `CJ_FORMAL_SIGNIN_MAILER=directmail` 且开了邮箱登录才发信，默认关；按跨境传输处理（邮件推送没有香港地域）；地域由 JT 本人 2026-11-26 确认（此前转述的「杭州」作废）。隐私政策 1.2 已加入第 5 节接收方表和第 6 节跨境一条（开放后适用）；香港 worker.env 已录 DirectMail 凭据（12-09 正式登录 1d/1e），邮箱登录未对外开放；单独同意与否等律师意见（#2664） |
 | — | Apple（通过 Apple 登录：公钥、令牌撤销） | 服务端 API（香港 worker） | `appleid.apple.com`：`/auth/keys`（公钥）；`/auth/token`、`/auth/revoke`（注销时撤销） | 公钥：Apple 登录验证 ID 令牌时按需拉取，并在签名锁外定时预热；撤销：注销账号时（CLEANUP-API@1.1，#2408） | 公钥：无；撤销：App 交来的一次性授权码、本 App 的 client secret（ES256，5 分钟），换到的令牌立即撤销 | **未上线（正式登录开关默认关；撤销另需 worker.env 四个 `CJ_FORMAL_SIGNIN_*` 撤销变量齐全，默认没有）**：`backend/auth/cj_auth/provider_keys.py`、`backend/auth/cj_auth/apple_revocation.py`、`deploy/hk/formal_signin.py`（`load_revocation`、`provider_warmup`）；撤销失败的令牌 AES-GCM 加密后暂存 `cj_signin_revocation`，最多 7 天（迁移 0063）。隐私政策第 12 节已写（#2587），开放前挪进正文 |
 | — | Google（Google 登录公钥） | 服务端 API（香港 worker） | `www.googleapis.com/oauth2/v3/certs` | Google 登录验证 ID 令牌时按需拉取，并在签名锁外定时预热 | 无（只下载公开密钥） | **未上线（正式登录开关默认关）**：`backend/auth/cj_auth/provider_keys.py`。隐私政策第 12 节已写（#2587） |
+| 25 | Anthropic, PBC（错误分析，#2649） | 人工流程：香港只读导出、去标识后由 Claude 会话阅读；不是服务端 API | `api.anthropic.com`（美国） | 不定期错误分析抽样（隐私政策 1.3 第 3 节） | 去标识后的原文（对话）和 Lio 回答；不带账号、邮箱、手机号 | 导出脚本待写（#2649）；打码规则 `backend/trace/cj_trace/redact.py`（#2722） |
 
 ## 2. 定位字段去向
 
@@ -499,3 +500,12 @@
 2. 内容：用户来信与人工回复；官网服务请求开放后，回复里会有时间、地点、电话（PIPIA 增补第 13 节）。
 3. 区域：服务商位于美国，邮件可能存储在中国境外；具体存储区域【待 JT 在 Spacemail 后台确认】。
 4. 保存：形成服务的，服务完成后 12 个月删除；未形成服务的询问，最后一次往来后 6 个月删除（统筹 2026-11-26 决定）。
+
+### 25. Anthropic（错误分析，#2649）
+
+1. 接入：不是服务端调用。由运维线在香港主机上只读导出一批对话，在香港完成去标识，再把导出文件交给阅读对话的 Claude 会话；Claude 经 `api.anthropic.com` 处理这些文字。
+2. 发出内容：抽到的对话里旅客发的文字和 Lio 的回答。在香港主机上去标识：手机号、邮箱、证件号、银行卡号（Luhn 校验）、密钥、地址类字段换成占位词，健康和宗教句子整句替换，坐标保留 2 位小数（`cj_trace.redact`），账号和对话 id 换成批次内编号，对照表不出香港主机。人名等规则认不出的内容，由阅读时人工再去掉。
+3. 抽样与排除：方案 C（JT 2026-12-09）。排除停用的对话、清过历史的旧代、已擦除的输入、做过记忆暂停、撤回或擦除的账号，以及按隐私政策第 8 节要求不参加的账号。
+4. 区域与出境：美国。依据见隐私政策 1.3 第 6 节；中国律师意见（B-8）回来后再确认是否另取单独同意。
+5. 保存：导出文件放在仓库外，权限 0600，读完、出表后删除，最长 30 天；仓库里只放失败类型统计和改写成虚构内容的回归题。Anthropic 一侧的保存期限由 Anthropic 确定。
+6. 状态：**未开始**。开读要三个条件都满足：隐私政策 1.3 经 JT 批准并上线；已按第 11 节提示外部测试者；#2722 已合并。
