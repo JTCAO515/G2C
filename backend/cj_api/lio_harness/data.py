@@ -5,7 +5,7 @@ ports and reads the outputs. The harness itself reads no database and no network
 the switch (switch.py).
 """
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime, timezone
 
 ROLES = ('traveler', 'lio')
 # What a write (save a trip, write or delete a memory) can report to the model (#2654, #2656).
@@ -77,6 +77,28 @@ class WriteStatus:
 
 
 @dataclass(frozen=True)
+class Stretch:
+    """Where this stretch of chat begins and how it was cut (#2645). Metadata only, no traveler text: it is not in any
+    of the seven sections and not in the prefix key; turn.py copies `as_trace()` into the trace."""
+    start_message_id: str
+    started_at: datetime  # timezone-aware; the boundary T handed to the trip snapshot (as_of) and to edit_trip
+    turns: int  # earlier turns of this stretch in `history`
+    forced: bool = False  # cut at the turn or size limit, not at a gap
+    masked: int = 0  # turns changed or dropped by the Memory mask (#2643)
+    withheld: bool = False  # the mask could not be decided: no earlier turn was sent at all
+    prefix_break: bool | None = None  # ①–⑤a differ from the last turn of this stretch; None when not known
+
+    def __post_init__(self):
+        if self.started_at.tzinfo is None or self.started_at.utcoffset() is None:
+            raise ValueError('stretch start needs a time zone')
+
+    def as_trace(self):
+        return dict(start_message_id=self.start_message_id,
+                    started_at=self.started_at.astimezone(timezone.utc).isoformat(), turns=self.turns,
+                    forced=self.forced, masked=self.masked, withheld=self.withheld, prefix_break=self.prefix_break)
+
+
+@dataclass(frozen=True)
 class TurnState:
     """What step 1 reads. `traveler`, `trip` and `earlier` are the snapshot taken when this stretch of chat began and
     stay the same for the whole stretch; anything that changed since goes in `updates` and `writes`."""
@@ -88,6 +110,7 @@ class TurnState:
     updates: tuple = ()  # lines: newly noted about the traveler or the trip during this stretch
     writes: tuple = ()  # WriteStatus
     legacy_planning_open: bool = False  # the old planning dialogue is waiting for an answer
+    stretch: Stretch | None = None  # where this stretch begins (#2645); metadata for the trace and edit_trip
 
 
 @dataclass(frozen=True)
