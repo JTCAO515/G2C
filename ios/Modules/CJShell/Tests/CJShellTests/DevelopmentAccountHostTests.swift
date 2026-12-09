@@ -57,6 +57,87 @@ import CJSession
             verify: { await checks.check($0) }, activate: { _, _, _ in activate() }, invalidate: {})
     }
 
+    // MARK: #2854 the offline view's gate
+
+    private func demoHost(_ shell: ShellState, _ store: DevelopmentStore, _ checks: DevelopmentChecks) -> DevelopmentAccountHost {
+        DevelopmentAccountHost(shell: shell, choices: [], persistence: store, demoMode: true,
+            material: { _ in throw SessionFailure.invalidConfiguration }, verify: { await checks.check($0) },
+            activate: { _, _, _ in }, invalidate: {})
+    }
+    private func unreachable(_ host: DevelopmentAccountHost) -> String? {
+        host.unreachableSignIn { material in try material.withBytes { String(decoding: $0, as: UTF8.self) } }
+    }
+
+    @Test func onlyAnUnreachableServerOpensTheOfflineViewAndItSurvivesReturningToTheApp() async throws {
+        let shell = try makeShell(), store = DevelopmentStore(), checks = DevelopmentChecks()
+        store.value = try SessionMaterial(trustedSDKBytes: Data("saved-a".utf8))
+        let host = demoHost(shell, store, checks)
+        #expect(unreachable(host) == nil, "signed out")
+        host.restore(); await wait { checks.replies.count == 1 }
+        #expect(unreachable(host) == nil, "still checking the first time")
+        checks.replies[0].resume(returning: .networkUnknown)
+        await wait { host.state == .networkUnknown }
+        #expect(unreachable(host) == "saved-a")
+        // A phone call or the dial prompt: the same sign-in is checked again on return, and the view stays.
+        host.suspend()
+        #expect(host.state == .paused && unreachable(host) == "saved-a")
+        host.resume(); await wait { checks.replies.count == 2 }
+        #expect(host.state == .checking && unreachable(host) == "saved-a")
+        checks.replies[1].resume(returning: .networkUnknown)
+        await wait { host.state == .networkUnknown }
+        #expect(unreachable(host) == "saved-a")
+        // The server answers: the ordinary App takes over.
+        host.resume(); await wait { checks.replies.count == 3 }
+        checks.replies[2].resume(returning: .accepted(account: "demo"))
+        await wait { host.state == .signedIn("demo") }
+        #expect(unreachable(host) == nil)
+        host.suspend()
+        #expect(unreachable(host) == nil, "paused after a verified sign-in is not offline")
+    }
+
+    @Test(arguments: [DevelopmentSessionCheck.serverRejected, .rejected, .expired])
+    func aServerAnswerClosesTheOfflineView(_ answer: DevelopmentSessionCheck) async throws {
+        let shell = try makeShell(), store = DevelopmentStore(), checks = DevelopmentChecks()
+        store.value = try SessionMaterial(trustedSDKBytes: Data("saved-a".utf8))
+        let host = demoHost(shell, store, checks)
+        host.restore(); await wait { checks.replies.count == 1 }
+        checks.replies[0].resume(returning: .networkUnknown)
+        await wait { host.state == .networkUnknown }
+        host.suspend(); host.resume(); await wait { checks.replies.count == 2 }
+        checks.replies[1].resume(returning: answer)
+        await wait { host.state != .checking }
+        #expect(unreachable(host) == nil)
+        host.restore()
+        #expect(unreachable(host) == nil, "nothing saved any more, or a fresh check")
+    }
+
+    @Test func signOutAndCleanupCloseTheOfflineViewAndAFreshSignInNeverOpensIt() async throws {
+        let shell = try makeShell(), store = DevelopmentStore(), checks = DevelopmentChecks()
+        store.value = try SessionMaterial(trustedSDKBytes: Data("saved-a".utf8))
+        let host = demoHost(shell, store, checks)
+        host.restore(); await wait { checks.replies.count == 1 }
+        checks.replies[0].resume(returning: .networkUnknown)
+        await wait { host.state == .networkUnknown }
+        host.signOut()
+        #expect(host.state == .signedOut && unreachable(host) == nil)
+
+        store.value = try SessionMaterial(trustedSDKBytes: Data("saved-a".utf8)); store.blocked = false
+        host.restore(); await wait { checks.replies.count == 2 }
+        #expect(host.state == .checking && unreachable(host) == nil, "a new restore starts from nothing")
+        checks.replies[1].resume(returning: .networkUnknown)
+        await wait { host.state == .networkUnknown }
+        try host.clearForAccountCleanup()
+        #expect(unreachable(host) == nil)
+
+        // A new sign-in that cannot reach the server has nothing on this phone yet to show.
+        let fresh = try SessionMaterial(trustedSDKBytes: Data("new-b".utf8))
+        host.signIn { fresh }
+        await wait { checks.replies.count == 3 }
+        checks.replies[2].resume(returning: .networkUnknown)
+        await wait { host.state == .networkUnknown }
+        #expect(unreachable(host) == nil)
+    }
+
     @Test func verifiedCredentialSurvivesLocalActivationFailureForAnExplicitRetry() async throws {
         let shell = try makeShell(), store = DevelopmentStore(), checks = DevelopmentChecks()
         let material = try SessionMaterial(trustedSDKBytes: Data("synthetic-local-activation".utf8))

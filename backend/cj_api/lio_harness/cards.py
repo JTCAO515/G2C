@@ -1,0 +1,237 @@
+"""The card catalogue, v1 (#2836, U-1): the native cards a new-chain reply may carry, each checked by code first.
+
+The model never builds an interface. Code picks a card from this catalogue and fills it; `keep` checks every card
+against its row before the reply goes out, and a card that fails is dropped on its own: the reply text stays and the
+drop is written to the trace (`show_dropped`). Docs: docs/design/lio-card-catalog.md; schema and examples:
+tests/lio_card_catalog.schema.v1.json, tests/lio_card_examples.v1.json (a test keeps the three in step).
+
+This module only checks. It imports nothing of the package at load, so any step may use it.
+
+Rows (`KINDS`):
+- `ask` (#2655, made by failure.ask_card): asks a stranger for help. `zh` is the only thing the other person sees
+  (#2934), `gloss` tells the traveler what the card is for, `original` is the traveler's message, shown to the traveler
+  only (UI-2, 12-09), with numbers, emails and phone numbers masked (`failure.masked`); a card whose `original` would
+  change if masked again is dropped.
+  `original` is checked for masking and nothing else (no character rule, no length): the conservative ask_card tier
+  tells the traveler to hand over the card below (`failure.ASK_LEAD`), so whatever the traveler sent must never fail
+  here. That tier is offered only on a host that draws cards (`Ports.shows_cards`). The App shows it as plain text.
+- `driver`: the destination a driver reads. The fields are the driver whitelist of the output contract (#2837).
+- `source` (#2838): where a fact comes from and when it was checked. https only.
+- `steps` (how_to_get_there, #2837): numbered steps, 2 to 6, each one line.
+
+Not here, because they do not travel in `Reply.cards`: the tool cards of LIO-answer-rich.1 (taxi, metro, transport,
+currency; checked by cj_message.lio_cards at write and at every read), place entities (same contract), the trip
+card and the trip change card (#2839; the App builds them from the trip it already has).
+"""
+from dataclasses import dataclass, fields as _dataclass_fields
+from datetime import date
+import unicodedata
+from urllib.parse import urlsplit
+
+VERSION = 'cards.1'
+MAX_CARDS = 4  # per reply: one per kind, so the order never decides which card goes
+
+
+@dataclass(frozen=True)
+class Field:
+    name: str
+    required: bool
+    max_chars: int
+    rule: str = 'line'  # 'line' | 'masked' | 'https' | 'date' | 'lines'
+
+
+@dataclass(frozen=True)
+class Kind:
+    key: str
+    fields: tuple  # Field
+    produced_by: str  # who makes it today; '' while no producer exists
+
+
+KINDS = {kind.key: kind for kind in (
+    Kind('ask', (Field('zh', True, 160), Field('gloss', True, 200), Field('original', False, 0, 'masked')),
+         'failure.ask_card'),
+    Kind('driver', (Field('destination_zh', True, 40), Field('address_zh', False, 80), Field('landmark', False, 40),
+                    Field('pickup_note', False, 60)), ''),
+    Kind('source', (Field('title', True, 80), Field('url', True, 500, 'https'), Field('observed_at', True, 10, 'date')),
+         ''),
+    Kind('steps', (Field('steps', True, 80, 'lines'), Field('destination_zh', False, 40)), ''),
+)}
+MIN_STEPS, MAX_STEPS = 2, 6
+
+# Control, format (zero-width, bidi), separator and private-use characters never go on a one-line field written by
+# code. A plain space does, and so do the joiner and selectors that emoji are built of; tag characters only as one
+# of the three subdivision flags Unicode recommends (England, Scotland, Wales), so no hidden text rides along.
+# Unassigned code points (Cn) pass, so a newer emoji than this Python knows does not drop a card next to other text;
+# noncharacters do not. A one-line field needs at least one visible letter, digit, punctuation or symbol: marks,
+# fillers and default-ignorable characters do not count (a field of only a new emoji counts as empty: code fills
+# these fields, so that is acceptable).
+_BAD_CATEGORIES = {'Cc', 'Cf', 'Cs', 'Co', 'Zl', 'Zp'}
+_EMOJI_PARTS = {'\u200d', '\ufe0e', '\ufe0f'}
+_FLAG, _TAGS, _CANCEL_TAG = '\U0001F3F4', range(0xE0020, 0xE007F), '\U000E007F'
+_FLAG_TAGS = {''.join(chr(0xE0000 + ord(ch)) for ch in name) for name in ('gbeng', 'gbsct', 'gbwls')}
+# Letters and symbols that show nothing: Hangul fillers, the braille blank, and the default-ignorable ones that are not
+# format characters (variation selectors, the grapheme joiner, Mongolian selectors, Khmer inherent vowels).
+_INVISIBLE = {'\u3164', '\u115f', '\u1160', '\uffa0', '\u2800', '\u034f', '\u17b4', '\u17b5',
+              *map(chr, range(0x180b, 0x1810)), *map(chr, range(0xfe00, 0xfe10)), *map(chr, range(0xe0100, 0xe01f0))}
+
+
+def _noncharacter(ch):
+    code = ord(ch)
+    return 0xFDD0 <= code <= 0xFDEF or code & 0xFFFE == 0xFFFE
+
+
+def _bad_char(text):
+    at = 0
+    while at < len(text):
+        ch = text[at]
+        if ch == _FLAG and at + 1 < len(text) and ord(text[at + 1]) in _TAGS:
+            end = at + 1
+            while end < len(text) and ord(text[end]) in _TAGS:
+                end += 1
+            if end >= len(text) or text[end] != _CANCEL_TAG or text[at + 1:end] not in _FLAG_TAGS:
+                return True
+            at = end + 1
+            continue
+        if _noncharacter(ch) or (ch != ' ' and ch not in _EMOJI_PARTS and (
+                unicodedata.category(ch) in _BAD_CATEGORIES or unicodedata.category(ch) == 'Zs')):
+            return True
+        at += 1
+    return not any(unicodedata.category(ch)[0] in 'LNPS' and ch not in _INVISIBLE for ch in text)
+
+
+def _line_problem(value, field):
+    if not isinstance(value, str):
+        return 'type'
+    if value != value.strip() or not value:
+        return 'blank'
+    if len(value) > field.max_chars:
+        return 'too_long'
+    if _bad_char(value):
+        return 'character'
+    return None
+
+
+def _field_problem(value, field):
+    if field.rule == 'masked':
+        if not isinstance(value, str):
+            return 'type'
+        from .failure import masked  # at call time: failure makes the card, this only checks it
+        return 'unmasked' if masked(value) != value else None
+    if field.rule == 'lines':
+        if not isinstance(value, (list, tuple)):
+            return 'type'
+        if not MIN_STEPS <= len(value) <= MAX_STEPS:
+            return 'count'
+        return next((problem for problem in (_line_problem(item, field) for item in value) if problem), None)
+    problem = _line_problem(value, field)
+    if problem:
+        return problem
+    if field.rule == 'https':
+        return None if _https(value) else 'url'
+    if field.rule == 'date':
+        return None if _date(value) else 'date'
+    return None
+
+
+_HOST_CHARS = set('abcdefghijklmnopqrstuvwxyz0123456789.-')
+
+
+def _https(value):
+    """An https link to a named host: no user or password, no spaces; host labels of letters, digits and inner
+    dashes, the last one letters only (no bare IP, no punycode top level); an optional port 1-65535; then nothing or
+    a path starting with '/'."""
+    if any(ch.isspace() for ch in value) or not value.isascii():
+        return False
+    try:
+        parts = urlsplit(value)
+        port = parts.port
+    except ValueError:
+        return False
+    host = parts.hostname or ''
+    labels = host.split('.')
+    rest = value[len('https://') + len(parts.netloc):]
+    _, colon, raw_port = parts.netloc.partition(':')
+    if colon and not (1 <= len(raw_port) <= 5 and raw_port.isascii() and raw_port.isdigit()):
+        return False  # urlsplit reads 'host:' as no port and '000443' as 443; the schema wants 1-5 digits
+    return (parts.scheme == 'https' and value.startswith('https://') and '@' not in parts.netloc
+            and set(host) <= _HOST_CHARS and len(labels) >= 2
+            and all(label and label[0] != '-' and label[-1] != '-' for label in labels)
+            and labels[-1].isalpha() and len(labels[-1]) >= 2 and (port is None or port > 0)
+            and (rest == '' or rest.startswith('/')))
+
+
+def _date(value):
+    """A real calendar day written YYYY-MM-DD, in 2000-2099."""
+    digits = value[:4] + value[5:7] + value[8:]
+    if len(value) != 10 or value[4] != '-' or value[7] != '-' or not (digits.isascii() and digits.isdigit()) \
+            or not value.startswith('20'):
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
+def check(kind, values):
+    """The problem codes of one card, `()` when it may go out. `values` maps field names to values. A missing optional
+    field and None are the same thing; an empty string is `blank`, except for `ask.original` (ShowCard's default)."""
+    row = KINDS.get(kind)
+    if row is None:
+        return ('card:unknown_kind',)
+    known = {field.name for field in row.fields}
+    problems = [f'card:unknown_field:{name}' for name in sorted(values) if name not in known]
+    for field in row.fields:
+        value = values.get(field.name)
+        if value is None or (value == '' and field.rule == 'masked'):
+            if field.required:
+                problems.append(f'card:missing:{field.name}')
+            continue
+        problem = _field_problem(value, field)
+        if problem:
+            problems.append(f'card:{problem}:{field.name}')
+    return tuple(problems)
+
+
+def values_of(card):
+    """A card object's fields without `kind`: a dataclass (ShowCard) or anything with a `values` mapping."""
+    if hasattr(card, 'values') and isinstance(card.values, dict):
+        return dict(card.values)
+    return {field.name: getattr(card, field.name) for field in _dataclass_fields(card) if field.name != 'kind'}
+
+
+def keep(cards):
+    """(kept cards, dropped [(kind, codes)]): every card checked on its own, in order; a second card of a kind and any
+    card past MAX_CARDS are dropped too."""
+    kept, dropped, seen = [], [], set()
+    for card in cards:
+        kind = getattr(card, 'kind', None)
+        try:
+            problems = check(kind, values_of(card))
+        except Exception:  # a card that cannot even be read is a card that fails
+            problems = ('card:unreadable',)
+        if not problems and kind in seen:
+            problems = ('card:duplicate_kind',)
+        if not problems and len(kept) >= MAX_CARDS:
+            problems = ('card:too_many',)
+        if problems:
+            dropped.append((kind if isinstance(kind, str) else repr(kind), problems))
+            continue
+        seen.add(kind)
+        kept.append(card)
+    return tuple(kept), dropped
+
+
+def validate():
+    """Checked at import: the table must make sense."""
+    for key, kind in KINDS.items():
+        names = [field.name for field in kind.fields]
+        if key != kind.key or len(set(names)) != len(names) or not any(field.required for field in kind.fields):
+            raise ValueError(f'card kind {key!r} is malformed')
+        for field in kind.fields:
+            if field.rule not in ('line', 'masked', 'https', 'date', 'lines') \
+                    or (field.max_chars <= 0) != (field.rule == 'masked'):
+                raise ValueError(f'card field {key}.{field.name} is malformed')
+
+
+validate()

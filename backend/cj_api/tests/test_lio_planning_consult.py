@@ -1,0 +1,273 @@
+"""#2633: a factual question inside an ongoing undated plan goes to the answer path, behind CJ_LIO_PLANNING_CONSULT_ANSWER."""
+import os
+import unittest
+from unittest.mock import patch
+
+from test_lio_planning_flow import answer, context, flow, original, run
+
+SWITCH = 'CJ_LIO_PLANNING_CONSULT_ANSWER'
+
+
+def preview(first, city, locale):
+    """The first turn: an undated plan, discussed and held as plan_preview with authority plan (the -83 smoke turn 1)."""
+    _, events, _, _ = run(flow(first, city=city, intent='plan', questions=()), first, locale=locale)
+    stored = context(events)
+    assert (stored['status'], stored['authority']) == ('plan_preview', 'plan'), stored
+    for fact in stored['facts'].values():
+        for source in fact['sources']:
+            source['message_id'] = 'prior-0'
+    return stored
+
+
+def followup(first, stored, current, locale, *, days=None, intent='consult', request_index=0):
+    wire = flow(current, city=None, days=days, intent=intent, index=1, questions=(), reply='可以。')
+    if days is None:
+        wire['field_sources'] = []
+    wire['planning_request_index'] = request_index
+    assert wire['planning_request_index'] == request_index
+    from cj_api.lio_city import CityReference
+    cities = []
+    with patch('cj_api.local_lio_national.CityReference', side_effect=lambda **c: cities.append(c) or CityReference(**c)):
+        published, events, lookups, result = run(wire, current, locale=locale, previous=stored,
+                                                 turns=(original(first), original(current)))
+    return published, events, lookups, result, cities
+
+
+CASES = (('去成都玩三天', '成都', '故宫需要提前预约吗？', 'zh'),
+         ('Chengdu for three days', 'Chengdu', 'Do I need to book the Forbidden City in advance?', 'en'))
+
+
+class PlanningConsult(unittest.TestCase):
+    def setUp(self):
+        self.saved = os.environ.pop(SWITCH, None)
+
+    def tearDown(self):
+        os.environ.pop(SWITCH, None)
+        if self.saved is not None:
+            os.environ[SWITCH] = self.saved
+
+    def test_off_the_question_continues_the_plan_as_before(self):
+        for first, city, current, locale in CASES:
+            for value in (None, '0'):
+                with self.subTest(locale=locale, value=value):
+                    os.environ.pop(SWITCH, None)
+                    if value is not None:
+                        os.environ[SWITCH] = value
+                    stored = preview(first, city, locale)
+                    published, events, _, result, _ = followup(first, stored, current, locale)
+                    self.assertEqual(published, [])
+                    self.assertIsNotNone(result)
+                    self.assertIn('第3天' if locale == 'zh' else 'Day 3', answer(events))
+                    self.assertEqual(context(events)['status'], 'plan_preview')
+
+    def test_on_the_question_goes_to_the_answer_path_and_the_plan_is_kept(self):
+        os.environ[SWITCH] = '1'
+        for first, city, current, locale in CASES:
+            with self.subTest(locale=locale):
+                stored = preview(first, city, locale)
+                with self.assertLogs('cj_usage.audit', 'INFO') as logs:
+                    published, events, lookups, result, cities = followup(first, stored, current, locale)
+                self.assertIsNone(result)                     # the worker's answer path writes the reply
+                self.assertEqual((published, lookups, answer(events)), ([], [], ''))
+                self.assertFalse(any(kind == 'discussion_input' for kind, _ in events))
+                kept = context(events)
+                self.assertEqual(kept['nonplanning_message_ids'], [*stored.get('nonplanning_message_ids', []), 'national-message'])
+                self.assertEqual(dict(kept, nonplanning_message_ids=None), dict(stored, nonplanning_message_ids=None))
+                self.assertEqual([c['adcode'] for c in cities], ['310000'])   # the plan's resolved city, no new lookup
+                self.assertTrue(any('LIO_PLANNING_CONSULT_ANSWERED' in line and 'status=plan_preview' in line
+                                    for line in logs.output))
+
+    def test_on_a_turn_that_touches_the_plan_stays_in_the_plan_flow(self):
+        os.environ[SWITCH] = '1'
+        for first, city, current, locale, days in (
+                ('去成都玩三天', '成都', '具体的行程呢', 'zh', None),
+                ('去成都玩三天', '成都', '第二天能换成熊猫基地吗？', 'zh', None),
+                ('去成都玩三天', '成都', '那门票要提前买吗？还有每天怎么安排比较好', 'zh', None),
+                ('Chengdu for three days', 'Chengdu', 'Can you swap the museum for the panda base?', 'en', None),
+                ('Chengdu for three days', 'Chengdu', 'Is the second day too busy?', 'en', None),
+                ('Chengdu for three days', 'Chengdu', "What's the itinerary?", 'en', None),
+                # The turn is the source of a planning field: the plan takes it, as before.
+                ('去成都玩三天', '成都', '改为四天', 'zh', 4),
+                ('去成都玩三天', '成都', '四天吧', 'zh', 4)):
+            with self.subTest(current=current):
+                stored = preview(first, city, locale)
+                published, events, _, result, _ = followup(first, stored, current, locale, days=days)
+                self.assertIsNotNone(result)
+                self.assertEqual(context(events)['status'], 'plan_preview')
+                self.assertNotIn('national-message', context(events).get('nonplanning_message_ids', []))
+
+    def test_on_the_usual_ways_of_changing_a_plan_stay_in_the_plan_flow(self):
+        # #2747 review P2-1: adding, dropping, swapping and pacing, said as questions the intake may call consult.
+        os.environ[SWITCH] = '1'
+        for current, locale in (('把故宫加进去', 'zh'), ('故宫不想去了', 'zh'), ('换一个景点吧', 'zh'), ('节奏慢一点', 'zh'),
+                                ('能轻松一点吗', 'zh'), ('多留点时间吃美食', 'zh'), ('把故宫删了', 'zh'), ('不要故宫了', 'zh'),
+                                ('也想看看熊猫', 'zh'), ('晚上能不能空出来', 'zh'),
+                                ('Can we include the Summer Palace?', 'en'), ("Let's do the Great Wall instead", 'en'),
+                                ("I don't want to go to the Great Wall", 'en'), ('Make it more relaxed', 'en'),
+                                ("That's too tiring for my parents", 'en'), ('Could we fit in a cooking class?', 'en'),
+                                ('Less walking please', 'en')):
+            first, city = ('去成都玩三天', '成都') if locale == 'zh' else ('Chengdu for three days', 'Chengdu')
+            with self.subTest(current=current):
+                stored = preview(first, city, locale)
+                _, events, _, result, _ = followup(first, stored, current, locale)
+                self.assertIsNotNone(result)
+                self.assertEqual(context(events)['status'], 'plan_preview')
+
+    def test_on_only_a_plainly_factual_question_leaves_the_plan_flow(self):
+        # #2807: the fence is turned around. Requests said as questions (the #2776 review's 21 leaks and question forms
+        # in both languages) stay in the plan flow; the review tables' factual questions still get an answer.
+        from cj_api.lio_planning_consult import plain_fact_question
+        stays = ('能不能把熊猫基地放在早上？', '宽窄巷子可以挪到最后一天吗', '我们想多玩一天', '少去几个景点吧', '能不能别去那么多博物馆',
+                 '我不太想爬山', '把晚饭安在锦里', '武侯祠就算了吧', '下午想休息一下', '早上起不来，晚点出发行吗', '可以只玩半天吗',
+                 '熊猫基地能放到第一天吗？', '可以把故宫换成颐和园吗？', '能不能多去一个景点？', '可以加一个夜市吗？', '第二天能晚点出发吗？',
+                 '能去乐山吗？', '可以不去宽窄巷子吗？', '能再加半天吗？', '晚上能去看川剧吗？', '要不要再加一天？',
+                 'Could we start later in the morning?', 'We want to visit the zoo too', 'Can you put the panda base first?',
+                 'Can we go to Leshan as well?', "Let's not do the hike", 'We would prefer a slower pace',
+                 'Could you shorten the second afternoon?', 'I would like to see the opera on the last night',
+                 'Can we leave out the temple?', 'Is it possible to stay longer at the market?', 'Can we add a night market?',
+                 'Is it OK to skip the temple?', 'Could the panda base be on day one?', 'Can we see Leshan?',
+                 'Should we drop the museum?', 'Can I swap the zoo for a hike?', 'Can we sleep in tomorrow?',
+                 'Can I visit the opera on the last night?', 'Is there time to add Leshan?',
+                 # #2830 review: polite English forms, curly apostrophes, cut/keep/compress, mixed scripts.
+                 '哪些景点可以砍掉？', '有没有办法多去一个景点？', '熊猫基地需要整个上午吗？能缩短吗？', '都江堰换青城山是不是更好？',
+                 '春熙路这站有没有必要保留？', '宽窄巷子要逛多久？能压缩成一小时吗？', '什么时候出发比较好，八点还是十点？',
+                 'Is it possible to visit both the zoo and the panda base?', 'Do we have to go to the museum?',
+                 'Which day is best for Leshan?', 'Does it make sense to ditch the opera?', 'Will we have time to see the giant Buddha?',
+                 'Is there room for a cooking class?', 'We\u2019d like to visit Leshan, is it far?', 'Let\u2019s see the zoo, is it open?',
+                 '乐山大佛多远，can we顺路去吗', '门票多少钱，能as well去乐山吗',
+                 # #2830 review P2-C: a question form alone is not a fact question; the words must name a fact.
+                 '什么景点可以省掉？', '是不是去一个就够了？', '熊猫和大佛哪个可以放弃？', '杜甫草堂是不是可以跳过？', '有没有时间去趟青城山？',
+                 'Is the panda base skippable?', 'Is the museum a must?', 'Is it smarter to do the pandas in the morning?',
+                 'Hi, do I need the whole morning at the panda base?', 'How many sights per day are realistic for kids?',
+                 # A fact first, then a change to the plan: every sentence must name a fact.
+                 '下雨天熊猫基地还开吗？不开就改室内', '熊猫基地几点开门？能第一个去吗', '乐山坐高铁多久？当天来回行不行？',
+                 'Is the hotpot place open late? Maybe dinner there after the show?',
+                 'How long is the train to Leshan? Could that be a day trip from here?')
+        answered = ('故宫需要提前预约吗？', '故宫周一开门吗？', '熊猫基地几点开门？', '成都有什么好吃的？', '故宫不要门票吗',
+                    '火锅店要排队吗', '熊猫基地离市区多远？', '能用支付宝吗？', 'How much is the Forbidden City ticket?',
+                    'Do I need cash or is Alipay fine?', 'What should I wear in December?', 'Is the metro safe at night?',
+                    'Can I pay by card at the zoo?', 'Where can I buy a SIM card?', 'What time does the panda base open?',
+                    '成都地铁可以用Apple Pay吗？', '十二月成都冷不冷？', '熊猫基地里面有吃饭的地方吗？', '地铁上可以喝水吗？',
+                    '熊猫基地适合带小孩去吗？', 'Any tips for haggling at the market?', 'Hey, is the zoo open today?',
+                    'What\u2019s the ticket price for the zoo?', 'Is there a left-luggage office at the station?',
+                    '熊猫基地可以喂熊猫吗？', '火锅辣不辣？', "Can I take a plane to Xi'an?", 'Where is the nearest ATM?',
+                    '熊猫基地里有卫生间吗？', '青城山有缆车吗？', '武侯祠周一开吗？', 'Is there an English audio guide at the museum?',
+                    'Is the panda base wheelchair accessible?', '故宫几点开门？门票多少钱？')
+        self.assertEqual([text for text in stays if plain_fact_question(text)], [])
+        self.assertEqual([text for text in answered if not plain_fact_question(text)], [])
+        # End to end, a request said as a question keeps the plan; a factual question is answered.
+        os.environ[SWITCH] = '1'
+        for current, locale, kept in (('可以只玩半天吗', 'zh', True), ('Can we go to Leshan as well?', 'en', True),
+                                      ('熊猫基地几点开门？', 'zh', False), ('What time does the panda base open?', 'en', False)):
+            first, city = ('去成都玩三天', '成都') if locale == 'zh' else ('Chengdu for three days', 'Chengdu')
+            with self.subTest(current=current):
+                stored = preview(first, city, locale)
+                _, events, _, result, _ = followup(first, stored, current, locale)
+                if kept:
+                    self.assertIsNotNone(result)
+                    self.assertEqual(context(events)['status'], 'plan_preview')
+                else:
+                    self.assertIsNone(result)
+
+    def test_on_a_plane_is_no_plan(self):
+        os.environ[SWITCH] = '1'
+        first, city = 'Chengdu for three days', 'Chengdu'
+        for current in ("Can I take a plane to Xi'an?", 'Is the planetarium open on Monday?'):
+            with self.subTest(current=current):
+                stored = preview(first, city, 'en')
+                published, events, lookups, result, _ = followup(first, stored, current, 'en')
+                self.assertIsNone(result)
+                self.assertEqual((published, lookups, answer(events)), ([], [], ''))
+
+    def test_on_a_discuss_intent_stays_in_the_plan_flow(self):
+        os.environ[SWITCH] = '1'
+        first, city, current, locale = CASES[0]
+        for intent in ('discuss',):
+            with self.subTest(intent=intent):
+                stored = preview(first, city, locale)
+                _, events, _, result, _ = followup(first, stored, current, locale, intent=intent)
+                self.assertIsNotNone(result)
+                self.assertEqual(context(events)['status'], 'plan_preview')
+
+    def test_plan_intent_pure_fact_question_answers_directly(self):
+        # #2807 L2 (reminders 568): "熊猫基地几点开门？" came back from the intake as intent=plan and got a new itinerary.
+        os.environ[SWITCH] = '1'
+        for first, city, current, locale in (*CASES, ('去成都玩三天', '成都', '熊猫基地几点开门？', 'zh'),
+                                              ('Chengdu for three days', 'Chengdu', 'What time does the panda base open?', 'en')):
+            with self.subTest(current=current):
+                stored = preview(first, city, locale)
+                with self.assertLogs('cj_usage.audit', 'INFO') as logs:
+                    published, events, lookups, result, _ = followup(first, stored, current, locale, intent='plan')
+                self.assertIsNone(result)
+                self.assertEqual((published, lookups, answer(events)), ([], [], ''))
+                kept = context(events)
+                self.assertEqual(dict(kept, nonplanning_message_ids=None), dict(stored, nonplanning_message_ids=None))
+                self.assertTrue(any('LIO_PLANNING_CONSULT_ANSWERED' in line for line in logs.output))
+
+    def test_plan_intent_stays_in_the_plan_flow_unless_it_is_a_pure_fact_question(self):
+        os.environ[SWITCH] = '1'
+        first, city, locale = '去成都玩三天', '成都', 'zh'
+        for label, current, days, request_index in (
+                # The turn gives the plan a field: the plan takes it.
+                ('sourced field', '熊猫基地几点开门？', 4, 0),
+                # A change to the plan said as a question.
+                ('plan change', '熊猫基地能放到第一天吗？', None, 0),
+                ('plan change', '熊猫基地几点开门？能第一个去吗', None, 0),
+                # The question is itself the planning request.
+                ('own request', '熊猫基地几点开门？', None, 1)):
+            with self.subTest(label=label, current=current):
+                stored = preview(first, city, locale)
+                _, events, _, result, _ = followup(first, stored, current, locale, days=days, intent='plan',
+                                                  request_index=request_index)
+                self.assertIsNotNone(result)
+                self.assertNotIn('national-message', context(events).get('nonplanning_message_ids', []))
+
+    def test_a_held_plan_counts_when_the_intake_drops_the_request_index(self):
+        # #2807 L2 (reminders 568): "Is the metro safe at night?" came back as consult with no planning request index.
+        for value, answered in (('1', True), ('0', False)):
+            os.environ[SWITCH] = value
+            for first, city, current, locale in (*CASES, ('Chengdu for three days', 'Chengdu', 'Is the metro safe at night?', 'en')):
+                with self.subTest(switch=value, current=current):
+                    stored = preview(first, city, locale)
+                    with self.assertLogs('cj_usage.audit', 'INFO') as logs:   # the disposition line is always written
+                        _, events, _, result, _ = followup(first, stored, current, locale, request_index=None)
+                    consulted = any('LIO_PLANNING_CONSULT_ANSWERED' in line for line in logs.output)
+                    self.assertEqual(consulted, answered)
+                    if answered:
+                        self.assertIsNone(result)
+                        self.assertEqual(answer(events), '')
+                        self.assertEqual(dict(context(events), nonplanning_message_ids=None),
+                                         dict(stored, nonplanning_message_ids=None))
+
+    def test_outside_a_plan_the_switch_changes_nothing(self):
+        os.environ[SWITCH] = 'yes'                            # never read: no planning, no new branch
+        text = '故宫需要提前预约吗？'
+        wire = flow(text, city=None, days=None, intent='consult', index=0, questions=(), reply='需要。')
+        wire['field_sources'] = []
+        _, events, _, result = run(wire, text)
+        self.assertIsNone(result)
+        self.assertEqual(context(events)['authority'], 'none')
+
+    def test_only_zero_or_one(self):
+        from cj_api.lio_planning_consult import planning_consult_enabled
+        for value, expected in (('0', False), ('1', True)):
+            with patch.dict(os.environ, {SWITCH: value}):
+                self.assertIs(planning_consult_enabled(), expected)
+        for value in ('on', 'true', ' 1', ''):
+            with self.subTest(value=value), patch.dict(os.environ, {SWITCH: value}), self.assertRaises(ValueError):
+                planning_consult_enabled()
+        first, city, current, locale = CASES[0]
+        stored = preview(first, city, locale)
+        with patch.dict(os.environ, {SWITCH: 'on'}), self.assertRaises(ValueError):
+            followup(first, stored, current, locale)
+
+    def test_registered_for_hong_kong(self):
+        import pathlib
+        path = pathlib.Path(__file__).resolve().parents[3] / 'deploy' / 'hk' / 'configuration.py'
+        if not path.exists():
+            self.skipTest('deploy tree not present')
+        self.assertIn("'" + SWITCH + "'", path.read_text(encoding='utf-8'))
+
+
+if __name__ == '__main__':
+    unittest.main()

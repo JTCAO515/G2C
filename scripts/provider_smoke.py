@@ -1,11 +1,14 @@
 """Real DashScope acceptance for the P2 provider path: 4 requests (zh/en answer + draft).
 
-  CJ_MODEL_API_BASE_URL=... CJ_MODEL_ID=qwen3.8-flash uv run --locked python -B scripts/provider_smoke.py
+  CJ_MODEL_API_BASE_URL=... CJ_MODEL_ID=qwen3.8-flash uv run --locked python -B scripts/provider_smoke.py --prod
 
 The key comes from CJ_MODEL_API_KEY or the macOS Keychain item `g2c-dashscope` and is
-never printed. Output: per case status, character counts, a short answer preview and
+never printed. Both are treated as the production key (an environment value cannot show
+where it came from), so the script refuses to run without an explicit --prod (2026-12-09:
+evaluation and production shared one key and the account was drained; reminders 382). Output: per case status, character counts, a short answer preview and
 whether the draft passes TRIP validation. Costs a few thousand tokens at most.
 """
+import argparse
 import os
 import subprocess
 import sys
@@ -22,7 +25,11 @@ def key_from_keychain():
     return result.stdout.strip() if result.returncode == 0 else ''
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--prod', action='store_true', help='明确要用现网百炼密钥')
+    if not parser.parse_args(argv).prod:
+        raise SystemExit('读现网百炼密钥要显式加 --prod（本机评测用 g2c-dashscope-eval，见 eval/multiturn/README.md）')
     environ = dict(os.environ)
     if not environ.get('CJ_MODEL_API_KEY') and sys.platform == 'darwin':
         environ['CJ_MODEL_API_KEY'] = key_from_keychain()
