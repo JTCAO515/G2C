@@ -11,18 +11,25 @@ Rules (b100-p4-trip-plan.md section 2.1):
   is added, replaced, moved, re-timed or reordered by an op; a day shift (``add_day`` /
   ``remove_day``) changes only ``schedule.*.day_index`` of the items after it.
 - Explicit times never overlap another timed item of the same day, and never contradict the
-  day's order; such an op is refused (``overlap`` / ``order``). A time an item merely *keeps*
-  while it is moved or reordered is cleared to unknown when it would overlap or contradict the
-  order. Items no op touched are never compared with each other, so an older overlapping Trip can
-  still be edited elsewhere.
+  day's order; such an op is refused (``overlap`` / ``order``). An item whose end is unknown is a
+  point: it overlaps an item whose span contains its start, or one starting at the same minute. A
+  time an item merely *keeps* while it is moved, reordered or replaced is cleared to unknown when
+  it would overlap or contradict the order, unless an earlier op of the same list set it
+  explicitly (then the op is refused). Items no op touched are never compared with each other, so
+  an older overlapping Trip can still be edited elsewhere.
 - Fixed items (``fixed`` known true, or listed in ``protected_ids``) cannot be moved, re-timed,
-  replaced or removed.
+  replaced or removed, and no ``add_day`` / ``remove_day`` may shift them to another day, nor
+  ``set_dates`` give a dated Trip that holds them other dates (``fixed``). Undated to dated is
+  allowed: it gives dates, it changes none. ``add_day`` cannot split an item that spans days.
 - Legs are rebuilt from the new adjacency: a pair whose two endpoints are unchanged keeps its
   estimate (with the new day index), any other pair becomes an explicit ``unconfirmed`` leg.
-- Date checks are kept only while what they cover is unchanged; otherwise they are reset to the
-  explicit not-yet-checked result (``unknown`` when dated, ``not_checked`` when undated).
-- A matched place on a new item must be accepted by the caller's ``verify_place``; without one
-  only unconfirmed places are accepted. This module never establishes provider provenance.
+- Date checks are kept only while the Trip's days, dates and items are unchanged (a rename keeps
+  them); any added, removed, moved, re-timed or reordered item resets every check to the explicit
+  not-yet-checked result (``unknown`` when dated, ``not_checked`` when undated).
+- A new item's place that claims any provenance (``matched``, ``source`` or ``name_en_source``)
+  must be accepted by the caller's ``verify_place``; without one only plain unconfirmed places are
+  accepted. This module never establishes provider provenance.
+- The result shares no object with the input document or the ops.
 - The result passes the structured.3 / structured.4 grammar check, else the list is refused.
 """
 from copy import deepcopy
@@ -182,11 +189,12 @@ def _span(item):
 
 
 def _overlaps(a, b):
+    """Same-day spans intersect; an unknown end makes that item a point at its start."""
     if a is None or b is None:
         return False
-    if a[1] is None or b[1] is None:
-        return a[0] == b[0]
-    return a[0] < b[1] and b[0] < a[1]
+    if a[0] == b[0]:
+        return True
+    return (a[1] is not None and a[0] < b[0] < a[1]) or (b[1] is not None and b[0] < a[0] < b[1])
 
 
 def _known(value):
@@ -227,7 +235,7 @@ class _Trip:
         self.verify_place = verify_place
         self.seed = seed
         self.touched, self.removed, self.added = set(), set(), set()
-        self.explicit = set()
+        self.explicit = set()  # items whose time an earlier op of this list set explicitly
         self.diff = []
         self.new_days = 0
         self.days_changed = False
@@ -331,6 +339,12 @@ class _Trip:
         self.clear_time(item)
         return True
 
+    def shiftable(self, index, from_day):
+        """Refuse a day shift that would move a fixed item to another day."""
+        for item in self.items():
+            if _day(item) >= from_day and _fixed(item, self.protected):
+                raise OpRejected('fixed', index, item['id'])
+
     def shift_days(self, from_day, delta):
         for item in self.items():
             if _day(item) >= from_day:
@@ -360,8 +374,11 @@ class _Trip:
                     structured_v4._place(place)
                 except (FieldRejected, SourceRejected, ValueError, KeyError, TypeError):
                     raise OpRejected('place', index, 'exact rich place required') from None
-                if place['state'] == 'matched' and (self.verify_place is None or not self.verify_place(place)):
-                    raise OpRejected('place', index, 'matched place needs verified provenance')
+                claims = (place['state'] == 'matched' or place.get('source') is not None
+                          or place.get('name_en_source') is not None)
+                if claims and (self.verify_place is None or not self.verify_place(deepcopy(place))):
+                    raise OpRejected('place', index, 'place provenance needs verification')
+                place = deepcopy(place)
         elif op.get('place') is not None or 'kind' in op:
             raise OpRejected('unsupported', index, 'structured.3 items carry no kind or place')
         event = dict(day_index=day, time=dict(state='unknown'), timezone=self.zone(day),
@@ -396,8 +413,10 @@ class _Trip:
         before = _where(item)
         self.items().remove(item)
         self.set_day(item, op['to_day'])
+        if item['schedule']['end']['day_index'] > self.day_count():
+            raise OpRejected('unknown_day', index, 'a multi-day item would end after the last day')
         self.insert(index, item, op['to_day'], op.get('after_item'))
-        cleared = self.settle(index, item, explicit=False)
+        cleared = self.settle(index, item, explicit=item['id'] in self.explicit)
         self.touched.add(item['id'])
         self.diff.append(dict(op=index, kind='move_item', item=item['id'], before=before,
                               after=_where(item), time_cleared=cleared))
@@ -434,6 +453,7 @@ class _Trip:
         fresh['schedule'] = deepcopy(old['schedule'])
         items = self.items()
         items[items.index(old)] = fresh
+        self.settle(index, fresh, explicit=False)
         self.removed.add(old['id'])
         self.touched.discard(old['id'])
         self.added.discard(old['id'])
@@ -472,7 +492,7 @@ class _Trip:
             items[slot] = item
         for item in moved:
             before = _where(item)
-            cleared = self.settle(index, item, explicit=False)
+            cleared = self.settle(index, item, explicit=item['id'] in self.explicit)
             self.touched.add(item['id'])
             self.diff.append(dict(op=index, kind='reorder_day', item=item['id'], before=before,
                                   after=_where(item), time_cleared=cleared))
@@ -481,6 +501,9 @@ class _Trip:
         after = op['after_day']
         if not 0 <= after <= self.day_count():
             raise OpRejected('unknown_day', index, str(after))
+        if any(_day(item) <= after < item['schedule']['end']['day_index'] for item in self.items()):
+            raise OpRejected('not_empty', index, 'a multi-day item spans that point')
+        self.shiftable(index, after + 1)
         self.new_days += 1
         self.shift_days(after + 1, 1)
         day = dict(day_index=after + 1)
@@ -501,6 +524,7 @@ class _Trip:
             raise OpRejected('not_empty', index, str(op['day']))
         if self.day_count() == 1:
             raise OpRejected('empty_trip', index, 'a Trip keeps at least one day')
+        self.shiftable(index, op['day'] + 1)
         del self.doc['days'][op['day'] - 1]
         self.shift_days(op['day'] + 1, -1)
         self.diff.append(dict(op=index, kind='remove_day', day=op['day'], before=None, after=None))
@@ -508,6 +532,8 @@ class _Trip:
     def op_set_dates(self, index, op):
         calendar = self.doc['calendar']
         before = calendar.get('start_date')
+        if before is not None and before != op['start_date']:
+            self.shiftable(index, 1)
         self.doc['calendar'] = dict(state='dated', start_date=op['start_date'])
         self.redate()
         self.days_changed = True
@@ -535,9 +561,9 @@ class _Trip:
         dated = self.doc['calendar']['state'] == 'dated'
         all_days = list(range(1, self.day_count() + 1))
         ids = {item['id'] for item in self.items()}
+        stale = self.days_changed or bool(self.touched or self.removed)
         checks = []
         for check in self.doc['date_checks']:
-            stale = self.days_changed or (check['kind'] == 'day_opening' and self.touched)
             if stale:
                 checks.append(dict(kind=check['kind'], state='unknown' if dated else 'not_checked',
                                    day_indices=all_days, item_ids=[],
@@ -557,7 +583,7 @@ class _Trip:
                          and all(packed(before_items[x]['place']) == packed(after_items[x]['place'])
                                  for x in (a, b)))
             if leg is not None and same_ends:
-                leg = dict(leg, day_index=day)
+                leg = dict(deepcopy(leg), day_index=day)
             else:
                 leg = dict(day_index=day, from_item_id=a, to_item_id=b, state='unconfirmed', mode=None,
                            duration_seconds=None, distance_m=None, source=None,
@@ -578,10 +604,17 @@ def apply_ops(document, ops, *, protected_ids=frozenset(), verify_place=None):
     _version(document)
     _validate(document)
     validate_ops(ops)
+    if isinstance(protected_ids, (str, bytes)) or not all(isinstance(x, str) for x in protected_ids):
+        raise TypeError('protected_ids must be a collection of item ids')
     seed = sha256(packed(document) + packed(ops)).hexdigest()
     trip = _Trip(document, frozenset(protected_ids), verify_place, seed)
     for index, op in enumerate(ops):
-        trip.apply(index, op)
+        try:
+            trip.apply(index, op)
+        except OpRejected:
+            raise
+        except (FieldRejected, SourceRejected, ValueError, KeyError, TypeError, OverflowError) as error:
+            raise OpRejected('invalid', index, f'op cannot be applied: {error}') from None
     trip.finish(document)
     _validate(trip.doc)
     return Applied(document=trip.doc, diff=tuple(trip.diff), touched=frozenset(trip.touched),
@@ -589,11 +622,20 @@ def apply_ops(document, ops, *, protected_ids=frozenset(), verify_place=None):
 
 
 def unchanged_outside(before, after, applied):
-    """Audit helper: every item no op touched keeps its bytes apart from a day shift."""
+    """Audit helper for the protection rule.
+
+    Every item of ``before`` is still in ``after`` unless an op removed it; every item no op
+    touched keeps its bytes apart from a day shift; untouched items keep their relative order; the
+    lodging keeps its bytes.
+    """
+    after_ids = {item['id'] for item in after['items']}
+    if any(item['id'] not in after_ids and item['id'] not in applied.removed for item in before['items']):
+        return False
+    old_by_id = {item['id']: item for item in before['items']}
     for item in after['items']:
         if item['id'] in applied.touched:
             continue
-        old = next((x for x in before['items'] if x['id'] == item['id']), None)
+        old = old_by_id.get(item['id'])
         if old is None:
             return False
         clean = deepcopy(item)
@@ -601,4 +643,9 @@ def unchanged_outside(before, after, applied):
             clean['schedule'][edge]['day_index'] = old['schedule'][edge]['day_index']
         if packed(clean) != packed(old):
             return False
+    untouched = [i['id'] for i in after['items'] if i['id'] not in applied.touched]
+    if untouched != [i['id'] for i in before['items'] if i['id'] in set(untouched)]:
+        return False
+    if 'lodging' in before and packed(before['lodging']) != packed(after.get('lodging')):
+        return False
     return True

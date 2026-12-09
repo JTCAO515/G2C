@@ -32,7 +32,7 @@ def _item(item_id, day, name, start=None, end=None, kind='sight', fixed=False, v
     return item
 
 
-def _leg(day, a, b, estimated=False):
+def _leg(day, a, b):
     leg = dict(day_index=day, from_item_id=a, to_item_id=b, state='unconfirmed', mode=None,
                duration_seconds=None, distance_m=None, source=None,
                time_semantics='provider_estimate_at_query_time', future_guaranteed=False)
@@ -227,9 +227,10 @@ def test_reorder_day_clears_times_that_contradict_the_new_order():
     before = doc4(BEIJING)
     result = apply_ops(before, [dict(op='reorder_day', day=2, items=['hutong', 'palace'])])
     assert ids_on(result.document, 2) == ['hutong', 'palace']
-    cleared = [i for i in result.document['items'] if i['id'] in ('hutong', 'palace')
-               and i['schedule']['start']['time'] == dict(state='unknown')]
-    assert cleared
+    times = {i['id']: i['schedule']['start']['time'] for i in result.document['items']}
+    # 胡同 14:00 now comes before 故宫 09:00: its kept time is cleared, 故宫 keeps 09:00.
+    assert times['hutong'] == dict(state='unknown') and times['palace'] == dict(state='known', value='09:00')
+    assert [d['time_cleared'] for d in result.diff] == [True, False]
     with pytest.raises(OpRejected):
         apply_ops(before, [dict(op='reorder_day', day=2, items=['hutong'])])
 
@@ -241,7 +242,6 @@ def test_legs_follow_new_adjacency_and_keep_unchanged_estimates():
     for leg in before['legs']:
         if (leg['from_item_id'], leg['to_item_id']) == ('temple', 'lunch'):
             leg.update(estimate)
-    before['items'] = [i for i in before['items']]
     result = apply_ops(before, [dict(op='move_item', item='duck', to_day=2, after_item='hutong'),
                                 dict(op='add_day', after_day=0)])
     pairs = {(l['from_item_id'], l['to_item_id']): l for l in result.document['legs']}
@@ -332,3 +332,171 @@ def test_too_many_new_items_refused():
     with pytest.raises(OpRejected) as error:
         apply_ops(before, ops)
     assert error.value.code == 'too_large'
+
+
+def _item_of(document, item_id):
+    return next(i for i in document['items'] if i['id'] == item_id)
+
+
+def _rejected(before, ops, code, **kwargs):
+    with pytest.raises(OpRejected) as error:
+        apply_ops(before, ops, **kwargs)
+    assert error.value.code == code, error.value
+    return error.value
+
+
+def test_item_without_end_is_a_point_that_cannot_sit_inside_another_span():
+    before = doc4(BEIJING)
+    # 烤鸭 12:00 (no end) would start inside 长城 09:00-13:00.
+    _rejected(before, [dict(op='set_time', item='duck', start='12:00')], 'overlap')
+    _rejected(before, [dict(op='add_item', day=2, text='景山', after_item='palace', start='10:00')], 'overlap')
+    # A kept point time inside another span is cleared, not kept.
+    pointy = doc4([[('a', 'A', '10:00', None)], [('b', 'B', '09:00', '12:00')]])
+    result = apply_ops(pointy, [dict(op='move_item', item='a', to_day=2, after_item='b')])
+    assert _item_of(result.document, 'a')['schedule']['start']['time'] == dict(state='unknown')
+    # A point after the span is fine.
+    result = apply_ops(before, [dict(op='set_time', item='duck', start='13:00')])
+    assert _item_of(result.document, 'duck')['schedule']['start']['time']['value'] == '13:00'
+
+
+def test_day_shifts_and_redating_never_move_fixed_items():
+    plan = [[('flight', '抵达航班', '08:00', '10:00', True), ('x', 'X', '12:00', '13:00')], [], [('y', 'Y', None, None)]]
+    dated = doc4(plan, start_date='2027-03-12')
+    _rejected(dated, [dict(op='add_day', after_day=0)], 'fixed')
+    _rejected(dated, [dict(op='add_day', after_day=0)], 'fixed', protected_ids={'x'})
+    _rejected(dated, [dict(op='set_dates', start_date='2027-03-13')], 'fixed')
+    moved = doc4([[('x', 'X', None, None)], [], [('flight', '离开航班', '18:00', '20:00', True)]], start_date='2027-03-12')
+    _rejected(moved, [dict(op='remove_day', day=2)], 'fixed')
+    _rejected(doc4([[('x', 'X', None, None)], [], [('y', 'Y', None, None)]]), [dict(op='remove_day', day=2)],
+              'fixed', protected_ids={'y'})
+    # Shifts after the fixed item, the same dates, and undated -> dated are fine.
+    assert apply_ops(dated, [dict(op='add_day', after_day=1)]).document['days'][0]['date'] == '2027-03-12'
+    assert apply_ops(dated, [dict(op='set_dates', start_date='2027-03-12')])
+    undated = apply_ops(doc4(plan), [dict(op='set_dates', start_date='2027-03-12')]).document
+    assert _item_of(undated, 'flight')['schedule'] == _item_of(doc4(plan), 'flight')['schedule']
+
+
+def _night_train():
+    document = doc4([[('train', '夜车', '22:00', None)], [('z', 'Z', '09:00', '10:00')], [('w', 'W', None, None)]])
+    train = _item_of(document, 'train')
+    train['schedule']['end'] = dict(train['schedule']['end'], day_index=2, time=dict(state='known', value='07:00'))
+    structured_v4.validate_document(document)
+    return document
+
+
+def test_multi_day_items_are_not_split_or_pushed_past_the_end():
+    before = _night_train()
+    _rejected(before, [dict(op='add_day', after_day=1)], 'not_empty')
+    _rejected(before, [dict(op='remove_day', day=2)], 'not_empty')
+    _rejected(before, [dict(op='move_item', item='train', to_day=3)], 'unknown_day')
+    result = apply_ops(before, [dict(op='add_day', after_day=0)])
+    train = _item_of(result.document, 'train')
+    assert (train['schedule']['start']['day_index'], train['schedule']['end']['day_index']) == (2, 3)
+
+
+def test_place_provenance_claims_need_verification():
+    before = doc4(BEIJING)
+    place = _place('景山公园')
+    place['name_en_source'] = dict(provider='wikidata', kind='name', reference='fake', sha256='2' * 64)
+    _rejected(before, [dict(op='add_item', day=2, text='景山公园', place=place)], 'place')
+    _rejected(before, [dict(op='replace_item', item='lunch', text='景山公园', place=place)], 'place')
+    _rejected(before, [dict(op='add_item', day=2, text='景山公园', place=place)], 'place',
+              verify_place=lambda p: False)
+    result = apply_ops(before, [dict(op='add_item', day=2, text='景山公园', place=place)], verify_place=lambda p: True)
+    assert next(iter(result.added))
+
+
+def test_date_checks_reset_when_items_change_even_by_removal_only():
+    before = doc4(BEIJING, start_date='2027-03-15')
+    for check in before['date_checks']:
+        check.update(state='conflict', day_indices=[1, 2], item_ids=['palace', 'wall'],
+                     reason='周一闭馆 / 天气', evidence_refs=['amap:check:1'])
+    structured_v4.validate_document(before)
+    for ops in ([dict(op='remove_item', item='palace')], [dict(op='move_item', item='wall', to_day=3)],
+                [dict(op='set_time', item='duck', start='19:00')]):
+        checks = apply_ops(before, ops).document['date_checks']
+        assert all(c['state'] == 'unknown' and c['reason'] == 'changed_after_check' and c['item_ids'] == []
+                   for c in checks), ops
+    undated = doc4(BEIJING)
+    checks = apply_ops(undated, [dict(op='remove_item', item='palace')]).document['date_checks']
+    assert all(c['state'] == 'not_checked' and c['reason'] == 'date_not_set' for c in checks)
+
+
+def test_removing_a_sourced_item_drops_its_unused_source():
+    import base64
+    from hashlib import sha256
+    before = doc4(BEIJING)
+    snapshot = packed(dict(display_text='故宫', record=dict(
+        source=dict(request_ref='query-1', evidence='synthetic'), query={}, place=dict(name_zh='故宫'))))
+    before['sources'] = [dict(id='source-1', kind='place', reference='query-1', text='故宫',
+                              snapshot_utf8_base64=base64.b64encode(snapshot).decode(),
+                              snapshot_sha256=sha256(snapshot).hexdigest(), evidence_level='synthetic')]
+    _item_of(before, 'palace').update(source_category='queried', source_refs=['source-1'])
+    structured_v4.validate_document(before)
+    kept = apply_ops(before, [dict(op='move_item', item='wall', to_day=2)]).document
+    assert kept['sources'] == before['sources']
+    for ops in ([dict(op='remove_item', item='palace')], [dict(op='replace_item', item='palace', text='景山')]):
+        assert apply_ops(before, ops).document['sources'] == []
+
+
+def test_result_shares_no_object_with_input_or_ops():
+    before = doc4(BEIJING)
+    for leg in before['legs']:
+        if (leg['from_item_id'], leg['to_item_id']) == ('temple', 'lunch'):
+            leg.update(state='estimated', mode='taxi', duration_seconds=900, distance_m=5000,
+                       source=dict(provider='amap', kind='route', reference='r', sha256='1' * 64))
+    snapshot = packed(before)
+    place = _place('景山公园')
+    op = dict(op='add_item', day=2, text='景山公园', place=place)
+    result = apply_ops(before, [op])
+    kept = next(l for l in result.document['legs'] if l['from_item_id'] == 'temple')
+    kept['source']['reference'] = 'changed'
+    _item_of(result.document, next(iter(result.added)))['place']['name_zh'] = 'changed'
+    assert packed(before) == snapshot and place['name_zh'] == '景山公园'
+
+
+def test_errors_inside_an_op_become_refusals():
+    error = _rejected(doc4(BEIJING, start_date='2027-03-12'), [dict(op='rename_trip', title='X'),
+                                                                 dict(op='set_dates', start_date='9999-12-30')],
+                      'invalid')
+    assert error.index == 1
+    with pytest.raises(TypeError):
+        apply_ops(doc4(BEIJING), [dict(op='rename_trip', title='X')], protected_ids='wall')
+
+
+def test_unchanged_outside_detects_a_lost_untouched_item():
+    before = doc4(BEIJING)
+    result = apply_ops(before, [dict(op='rename_trip', title='X')])
+    tampered = deepcopy(result.document)
+    tampered['items'] = [i for i in tampered['items'] if i['id'] != 'temple']
+    assert unchanged_outside(before, result.document, result)
+    assert not unchanged_outside(before, tampered, result)
+    swapped = deepcopy(result.document)
+    swapped['items'][0], swapped['items'][1] = swapped['items'][1], swapped['items'][0]
+    assert not unchanged_outside(before, swapped, result)
+
+
+def test_explicit_time_is_not_silently_cleared_by_a_later_op():
+    before = doc4([[('a', 'A', '09:00', '10:00'), ('b', 'B', None, None)]])
+    _rejected(before, [dict(op='set_time', item='b', start='11:00', end='12:00'),
+                       dict(op='reorder_day', day=1, items=['b', 'a'])], 'order')
+
+
+def test_replaced_item_does_not_keep_an_overlapping_time():
+    before = doc4([[('a', 'A', '09:00', '12:00'), ('b', 'B', '10:00', '11:00')]])
+    result = apply_ops(before, [dict(op='replace_item', item='b', text='C')])
+    (new_id,) = result.added
+    assert _item_of(result.document, new_id)['schedule']['start']['time'] == dict(state='unknown')
+
+
+def test_too_many_new_days_refused():
+    _rejected(doc4(BEIJING), [dict(op='add_day', after_day=3)] * 8, 'too_large')
+    assert apply_ops(doc4(BEIJING), [dict(op='add_day', after_day=3)] * 7)
+
+
+def test_structured3_days_and_dates():
+    before = doc3([[('a', 'A', '09:00', '10:00')], [('b', 'B', None, None)]])
+    after = apply_ops(before, [dict(op='add_day', after_day=2), dict(op='set_dates', start_date='2027-05-01')]).document
+    assert [d['date'] for d in after['days']] == ['2027-05-01', '2027-05-02', '2027-05-03']
+    structured_v3.validate_document(after)
+    _rejected(before, [dict(op='add_day', after_day=1, theme='X')], 'unsupported')
