@@ -1,6 +1,6 @@
 {
  "version": "cards.1",
- "about": "Examples for the card catalogue (#2836). 'valid' cards pass cards.check and the schema. Each 'invalid' card fails cards.check with 'code' as its first problem; 'code_only' marks the ones the schema cannot see (characters, masking, calendar dates), which the schema accepts.",
+ "about": "Examples for the card catalogue (#2836). 'valid' cards pass cards.check and the schema. Each 'invalid' card fails cards.check with 'code' as its first problem; 'code_only' marks the ones the schema cannot see (characters, masking, calendar validity), which the schema accepts.",
  "valid": [
   {
    "id": "ask-full",
@@ -65,6 +65,25 @@
     ],
     "destination_zh": "外滩"
    }
+  },
+  {
+   "id": "steps-emoji-joiner",
+   "card": {
+    "kind": "steps",
+    "steps": [
+     "在 👨‍👩‍👧 亲子区门口集合",
+     "坐电梯到 3 楼"
+    ]
+   }
+  },
+  {
+   "id": "ask-original-anything",
+   "card": {
+    "kind": "ask",
+    "zh": "您好",
+    "gloss": "g",
+    "original": " 两个问题：\r\n１）出口在哪　２）有电梯吗 🏴󠁧󠁢󠁥󠁮󠁧󠁿​ "
+   }
   }
  ],
  "invalid": [
@@ -110,16 +129,6 @@
     "gloss": "g"
    },
    "code": "card:character:zh"
-  },
-  {
-   "id": "ask-zh-zero-width",
-   "card": {
-    "kind": "ask",
-    "zh": "您​好",
-    "gloss": "g"
-   },
-   "code": "card:character:zh",
-   "code_only": true
   },
   {
    "id": "ask-original-unmasked-phone",
@@ -254,6 +263,65 @@
     ]
    },
    "code": "card:blank:steps"
+  },
+  {
+   "id": "ask-zh-zero-width",
+   "card": {
+    "kind": "ask",
+    "zh": "您​好",
+    "gloss": "g"
+   },
+   "code": "card:character:zh",
+   "code_only": true
+  },
+  {
+   "id": "ask-zh-bidi-override",
+   "card": {
+    "kind": "ask",
+    "zh": "您好‮谢谢",
+    "gloss": "g"
+   },
+   "code": "card:character:zh",
+   "code_only": true
+  },
+  {
+   "id": "driver-empty-optional",
+   "card": {
+    "kind": "driver",
+    "destination_zh": "外滩",
+    "address_zh": ""
+   },
+   "code": "card:blank:address_zh"
+  },
+  {
+   "id": "source-query-without-path",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "https://www.gov.cn?x=1",
+    "observed_at": "2026-12-01"
+   },
+   "code": "card:url:url"
+  },
+  {
+   "id": "source-dash-label",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "https://-bad-.com/",
+    "observed_at": "2026-12-01"
+   },
+   "code": "card:url:url"
+  },
+  {
+   "id": "source-date-out-of-range",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "https://www.gov.cn/",
+    "observed_at": "0001-01-01"
+   },
+   "code": "card:date:observed_at"
   }
  ]
 }

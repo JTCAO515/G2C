@@ -11,9 +11,8 @@ Rows (`KINDS`):
 - `ask` (#2655, made by failure.ask_card): asks a stranger to help with the question below. `zh` is what the other
   person reads, `gloss` tells the traveler what the card is for, `original` is the traveler's message with numbers,
   emails and phone numbers masked (`failure.masked`); a card whose `original` would change if masked again is dropped.
-  `original` is the one field that keeps line breaks and tabs, and its limit is wide (4000): the conservative ask_card
-  tier says "show the card below", so a real message must never fail here (a test runs failure.ask_card on long,
-  multi-line and emoji messages).
+  `original` is checked for masking and nothing else (no character rule, no length): the conservative ask_card tier
+  says "show the card below", so whatever the traveler sent must never fail here. The App shows it as plain text.
 - `driver`: the destination a driver reads. The fields are the driver whitelist of the output contract (#2837).
 - `source` (#2838): where a fact comes from and when it was checked. https only.
 - `steps` (how_to_get_there, #2837): numbered steps, 2 to 6, each one line.
@@ -28,7 +27,7 @@ import unicodedata
 from urllib.parse import urlsplit
 
 VERSION = 'cards.1'
-MAX_CARDS = 3  # per reply; one per kind
+MAX_CARDS = 4  # per reply: one per kind, so the order never decides which card goes
 
 
 @dataclass(frozen=True)
@@ -47,7 +46,7 @@ class Kind:
 
 
 KINDS = {kind.key: kind for kind in (
-    Kind('ask', (Field('zh', True, 160), Field('gloss', True, 200), Field('original', False, 4000, 'masked')),
+    Kind('ask', (Field('zh', True, 160), Field('gloss', True, 200), Field('original', False, 0, 'masked')),
          'failure.ask_card'),
     Kind('driver', (Field('destination_zh', True, 40), Field('address_zh', False, 80), Field('landmark', False, 40),
                     Field('pickup_note', False, 60)), ''),
@@ -57,14 +56,16 @@ KINDS = {kind.key: kind for kind in (
 )}
 MIN_STEPS, MAX_STEPS = 2, 6
 
-# Control, format (zero-width, bidi), separator and private-use characters never go on a card; a plain space does.
-_BAD_CATEGORIES = {'Cc', 'Cf', 'Cs', 'Co', 'Cn', 'Zl', 'Zp'}
+# Control, format (zero-width, bidi), separator and private-use characters never go on a one-line field written by
+# code; a plain space does, and so do the joiners and selectors that emoji are built of. Unassigned code points (Cn)
+# pass: a newer emoji than this Python knows must not drop a card.
+_BAD_CATEGORIES = {'Cc', 'Cf', 'Cs', 'Co', 'Zl', 'Zp'}
+_EMOJI_PARTS = {'\u200d', '\ufe0e', '\ufe0f', *map(chr, range(0xE0020, 0xE0080))}
 
 
-def _bad_char(text, breaks=False):
-    allowed = ' \n\t' if breaks else ' '
-    return any(ch not in allowed and (unicodedata.category(ch) in _BAD_CATEGORIES or unicodedata.category(ch) == 'Zs')
-               for ch in text)
+def _bad_char(text):
+    return any(ch != ' ' and ch not in _EMOJI_PARTS
+               and (unicodedata.category(ch) in _BAD_CATEGORIES or unicodedata.category(ch) == 'Zs') for ch in text)
 
 
 def _line_problem(value, field):
@@ -74,12 +75,17 @@ def _line_problem(value, field):
         return 'blank'
     if len(value) > field.max_chars:
         return 'too_long'
-    if _bad_char(value, breaks=field.rule == 'masked'):
+    if _bad_char(value):
         return 'character'
     return None
 
 
 def _field_problem(value, field):
+    if field.rule == 'masked':
+        if not isinstance(value, str):
+            return 'type'
+        from .failure import masked  # at call time: failure makes the card, this only checks it
+        return 'unmasked' if masked(value) != value else None
     if field.rule == 'lines':
         if not isinstance(value, (list, tuple)):
             return 'type'
@@ -89,9 +95,6 @@ def _field_problem(value, field):
     problem = _line_problem(value, field)
     if problem:
         return problem
-    if field.rule == 'masked':
-        from .failure import masked  # at call time: failure makes the card, this only checks it
-        return 'unmasked' if masked(value) != value else None
     if field.rule == 'https':
         return None if _https(value) else 'url'
     if field.rule == 'date':
@@ -103,8 +106,9 @@ _HOST_CHARS = set('abcdefghijklmnopqrstuvwxyz0123456789.-')
 
 
 def _https(value):
-    """An https link to a named host: no user or password, no spaces, a dotted host of letters, digits, dots and
-    dashes ending in a letter label (no bare IP), an optional numeric port."""
+    """An https link to a named host: no user or password, no spaces; host labels of letters, digits and inner
+    dashes, the last one letters only (no bare IP, no punycode top level); an optional port 1-65535; then nothing or
+    a path starting with '/'."""
     if any(ch.isspace() for ch in value) or not value.isascii():
         return False
     try:
@@ -114,14 +118,19 @@ def _https(value):
         return False
     host = parts.hostname or ''
     labels = host.split('.')
+    rest = value[len('https://') + len(parts.netloc):]
     return (parts.scheme == 'https' and value.startswith('https://') and '@' not in parts.netloc
-            and set(host) <= _HOST_CHARS and len(labels) >= 2 and all(labels)
-            and labels[-1].isalpha() and len(labels[-1]) >= 2 and (port is None or port > 0))
+            and set(host) <= _HOST_CHARS and len(labels) >= 2
+            and all(label and label[0] != '-' and label[-1] != '-' for label in labels)
+            and labels[-1].isalpha() and len(labels[-1]) >= 2 and (port is None or port > 0)
+            and (rest == '' or rest.startswith('/')))
 
 
 def _date(value):
-    """A real calendar day written YYYY-MM-DD."""
-    if len(value) != 10 or value[4] != '-' or value[7] != '-' or not (value[:4] + value[5:7] + value[8:]).isdigit():
+    """A real calendar day written YYYY-MM-DD, in 2000-2099."""
+    digits = value[:4] + value[5:7] + value[8:]
+    if len(value) != 10 or value[4] != '-' or value[7] != '-' or not (digits.isascii() and digits.isdigit()) \
+            or not value.startswith('20'):
         return False
     try:
         date.fromisoformat(value)
@@ -131,8 +140,8 @@ def _date(value):
 
 
 def check(kind, values):
-    """The problem codes of one card, `()` when it may go out. `values` maps field names to values; a missing optional
-    field and an empty optional string are the same thing (`ShowCard.original` defaults to '')."""
+    """The problem codes of one card, `()` when it may go out. `values` maps field names to values. A missing optional
+    field and None are the same thing; an empty string is `blank`, except for `ask.original` (ShowCard's default)."""
     row = KINDS.get(kind)
     if row is None:
         return ('card:unknown_kind',)
@@ -140,7 +149,7 @@ def check(kind, values):
     problems = [f'card:unknown_field:{name}' for name in sorted(values) if name not in known]
     for field in row.fields:
         value = values.get(field.name)
-        if value is None or (value == '' and not field.required):
+        if value is None or (value == '' and field.rule == 'masked'):
             if field.required:
                 problems.append(f'card:missing:{field.name}')
             continue
@@ -186,7 +195,8 @@ def validate():
         if key != kind.key or len(set(names)) != len(names) or not any(field.required for field in kind.fields):
             raise ValueError(f'card kind {key!r} is malformed')
         for field in kind.fields:
-            if field.rule not in ('line', 'masked', 'https', 'date', 'lines') or field.max_chars <= 0:
+            if field.rule not in ('line', 'masked', 'https', 'date', 'lines') \
+                    or (field.max_chars <= 0) != (field.rule == 'masked'):
                 raise ValueError(f'card field {key}.{field.name} is malformed')
 
 

@@ -63,6 +63,8 @@ class CatalogueTest(unittest.TestCase):
             self.assertEqual(set(branch['properties']) - {'kind'}, {field.name for field in row.fields})
             self.assertEqual(set(branch['required']) - {'kind'}, {field.name for field in row.fields if field.required})
             for field in row.fields:
+                if field.rule == 'masked':
+                    continue  # no length on the traveler's own words
                 prop = branch['properties'][field.name]
                 self.assertEqual((prop['items'] if field.rule == 'lines' else prop)['maxLength'], field.max_chars, field.name)
 
@@ -85,7 +87,10 @@ class CatalogueTest(unittest.TestCase):
             intent = Intent
 
         for text in ('How do I get to the Bund?', '外滩怎么走？\n我在南京东路。\t谢谢', '护照号 E12345678，电话 138 1234 5678，邮件 a@b.co',
-                     '😀🇨🇳 where is the 地铁 exit?', 'x' * 3990, '   leading and trailing spaces   '):
+                     '😀🇨🇳 where is the 地铁 exit?', 'x' * 50000, '   leading and trailing spaces   ',
+                     '出口\u3000在哪', 'gate\u00a0B\u202fplease', 'line one\r\nline two', '👨\u200d👩\u200d👧 family ticket?',
+                     '🏳️\u200d🌈 🏴\U000e0067\U000e0062\U000e0065\U000e006e\U000e0067\U000e007f', 'zero\u200bwidth\ufeffbom',
+                     'new emoji \U0001FAE9\u0378', 'ｐａｓｓｐｏｒｔ Ｅ１２３４５６７８', '\u202eRTL override'):
             Request.text = text
             card = failure.ask_card(Request, Route)
             with self.subTest(text[:20]):
@@ -93,6 +98,29 @@ class CatalogueTest(unittest.TestCase):
         for key, zh in failure.CARD_ZH.items():
             for gloss in failure.CARD_GLOSS.values():
                 self.assertEqual(cards.check('ask', dict(zh=zh, gloss=gloss)), (), key)
+
+
+class SchemaFollowsCodeTest(unittest.TestCase):
+    def test_every_card_the_code_lets_through_passes_the_schema(self):
+        # The App will read with this schema: a card the server sends must never fail it.
+        validator = Draft202012Validator(SCHEMA)
+        words = ['外滩', '', ' 外滩', '外滩 ', '外 滩', '外\u200b滩', '👨\u200d👩\u200d👧', 'x' * 40, 'x' * 41, '外\u3000滩', '\u0378', 'a\tb']
+        urls = ['https://www.gov.cn/', 'https://www.gov.cn', 'https://www.gov.cn?x=1', 'https://www.gov.cn#a', 'https://WWW.gov.cn/',
+                'https://www.gov.cn:443/a b', 'https://www.gov.cn:0/', 'https://a-b.gov.cn/x', 'https://-a.gov.cn/', 'https://gov.xn--fiqs8s/',
+                'https://www.gov.cn:65536/', 'https://www.gov.cn/\u4e2d']
+        dates = ['2026-12-01', '2026-02-30', '1999-12-31', '2100-01-01', '２０２６-１２-０１', '2026-1-01']
+        candidates = []
+        for word in words:
+            candidates += [dict(kind='driver', destination_zh='外滩', landmark=word), dict(kind='ask', zh=word or '好', gloss='g', original=word),
+                           dict(kind='steps', steps=['坐地铁', word]), dict(kind='driver', destination_zh=word)]
+        candidates += [dict(kind='source', title='t', url=url, observed_at=date) for url in urls for date in dates]
+        passed = 0
+        for card in candidates:
+            if cards.check(card['kind'], _values(card)) == ():
+                passed += 1
+                with self.subTest(card=card):
+                    self.assertEqual(list(validator.iter_errors(card)), [])
+        self.assertGreater(passed, 10)
 
 
 class KeepTest(unittest.TestCase):
@@ -123,9 +151,14 @@ class KeepTest(unittest.TestCase):
         source = _Card('source', dict(title='t', url='https://www.gov.cn/', observed_at='2026-12-01'))
         ask = ShowCard('ask', '您好', 'g')
         kept, dropped = cards.keep((_Card('business', dict(name='x')), ask, ask, steps, driver, source))
-        self.assertEqual(kept, (ask, steps, driver))
-        self.assertEqual(dropped, [('business', ('card:unknown_kind',)), ('ask', ('card:duplicate_kind',)),
-                                   ('source', ('card:too_many',))])
+        self.assertEqual(kept, (ask, steps, driver, source))  # one of each kind always fits
+        self.assertEqual(dropped, [('business', ('card:unknown_kind',)), ('ask', ('card:duplicate_kind',))])
+        saved = cards.MAX_CARDS
+        try:
+            cards.MAX_CARDS = 2
+            self.assertEqual(cards.keep((ask, steps, driver))[1], [('driver', ('card:too_many',))])
+        finally:
+            cards.MAX_CARDS = saved
 
     def test_an_unreadable_card_is_dropped(self):
         kept, dropped = cards.keep((object(),))
@@ -144,6 +177,7 @@ class TableTest(unittest.TestCase):
             for broken in (cards.Kind('x', (cards.Field('a', False, 5),), ''),
                            cards.Kind('x', (cards.Field('a', True, 5), cards.Field('a', True, 5)), ''),
                            cards.Kind('x', (cards.Field('a', True, 0),), ''),
+                           cards.Kind('x', (cards.Field('a', True, 5, 'masked'),), ''),
                            cards.Kind('x', (cards.Field('a', True, 5, 'html'),), '')):
                 cards.KINDS.clear()
                 cards.KINDS.update(x=broken)
