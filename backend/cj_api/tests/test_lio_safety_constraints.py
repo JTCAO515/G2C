@@ -277,9 +277,12 @@ class ItemCheckReview(unittest.TestCase):
             self.assertTrue(self.pork(text), text)
         self.assertTrue(C.activity_conflicts('you cannot avoid stairs here', ('wheelchair',)))
         # A shop named after a place is not the activity; a restaurant at the top of a ropeway still is.
-        for text in ('楼梯口小面', '阶梯茶室', 'The Climbing Vine', '摩天轮下的烧烤', '索道站餐厅'):
+        for text in ('楼梯口小面', '阶梯茶室', 'The Climbing Vine', '摩天轮下的烧烤', '索道下站餐厅', '索道入口旁的面馆'):
             self.assertEqual(C.activity_conflicts(text, ('wheelchair', 'no_heights', 'no_stairs')), (), text)
         self.assertTrue(C.activity_conflicts('山顶索道餐厅', ('no_heights',)))
+        # A ropeway station restaurant may be at the top station (R, 12-09).
+        self.assertTrue(C.activity_conflicts('索道站餐厅', ('no_heights',)))
+        self.assertTrue(C.activity_conflicts('索道上站餐厅', ('no_heights',)))
 
 
 
