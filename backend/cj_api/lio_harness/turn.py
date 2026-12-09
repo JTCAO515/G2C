@@ -9,7 +9,7 @@ import hashlib
 from . import VERSION
 from .compose import compose
 from .context import assemble
-from .facts import collect_cards
+from .facts import collect_cards_and_dropped
 from .failure import GiveConservative, conservative_text, decide
 from dataclasses import replace
 
@@ -71,13 +71,13 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         outcome = 'fixed' if lines else 'conservative'
         return _finish(ports, request, TurnResult('reply', reply, trace=dict(trace, outcome=outcome)))
     lead = fixed_lines(request, gate) if channel == 'fixed' else ''
-    cards = collect_cards(request, state, route)
+    cards, cards_dropped = collect_cards_and_dropped(request, state, route)
     context = assemble(request, state, route, ports.tools.definitions(), cards)
     trace.update(
         sections=[dict(number=s.number, name=s.name, chars=len(s.text), private=s.private,
                        sha256=hashlib.sha256(s.text.encode('utf-8', 'surrogatepass')).hexdigest(),
                        text=s.text) for s in context.sections],
-        prefix_key=context.prefix_key(), cards=[card.key for card in cards], calls=[], attempts=[])
+        prefix_key=context.prefix_key(), cards=[card.key for card in cards], cards_dropped=list(cards_dropped), calls=[], attempts=[])
     attempt, effort, ran, sources = 0, None, [], []
     while True:
         draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran)

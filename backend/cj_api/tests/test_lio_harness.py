@@ -665,9 +665,14 @@ class Turn(unittest.TestCase):
             with mock.patch.dict(os.environ, old):
                 wired = ports(['需要，提前在官方渠道预约。'])
                 result = handle_turn(ask(question), wired)
-            self.assertIn('[' + blocks[0].key + '] ', wired.model.requests[0].messages[-1]['content'])
-            self.assertEqual([source.url for source in result.reply.sources][:len(blocks[0].sources)],
-                             [url for _, _, url in blocks[0].sources])
+            # F-2 (#2734): the matched block is given as its F-1 card, with that card's sources in the card's order.
+            from cj_fact.card import render
+            from cj_fact.card_adapters import all_cards
+            card = next(card for card in all_cards() if card.source_id == f'{blocks[0].kind}:{blocks[0].key}')
+            citations = render(card, 'zh', DAY).citations
+            self.assertIn('[' + card.key + '] ', wired.model.requests[0].messages[-1]['content'])
+            self.assertEqual([source.url for source in result.reply.sources][:len(citations)],
+                             [url for _, _, url in citations])
 
     def test_the_trace_marks_private_sections_and_keeps_the_full_input(self):
         wired = ports(['ok'], state=stretch())

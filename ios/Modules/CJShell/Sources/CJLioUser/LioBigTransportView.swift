@@ -436,11 +436,13 @@ struct LioTransportLookupView: View {
                 Label(language.text("Open 12306 train lookup", "打开 12306 查车次"), systemImage: "arrow.up.right.square")
                     .frame(minHeight: 44)
             }
+            .lioExternalLink()
             .accessibilityIdentifier("lio.bigtransport.trainlink")
             Link(destination: LioTrainLookup.englishURL) {
                 Label(language.text("12306 in English", "12306 英文入口"), systemImage: "globe")
                     .frame(minHeight: 44)
             }
+            .lioExternalLink()
             .accessibilityIdentifier("lio.bigtransport.trainlinken")
         }
         .padding(LioTheme.Spacing.md)
@@ -584,6 +586,7 @@ struct LioTransportHubsView: View {
                     Label(language.text("Official page", "官方页面"), systemImage: "arrow.up.right.square")
                         .frame(minHeight: 44)
                 }
+                .lioExternalLink()
             }
             if let checked = hub.checkedOn {
                 Text(language.text("Checked \(checked)", "核对于 \(checked)"))

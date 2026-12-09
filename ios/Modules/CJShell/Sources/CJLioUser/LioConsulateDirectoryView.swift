@@ -63,11 +63,11 @@ private struct LioConsulateDetailView: View {
 
                 Link(destination: entry.source) {
                     Label(language.text("Official directory entry", "外交部官方目录"), systemImage: "arrow.up.right")
-                        .foregroundStyle(LioTheme.ink)
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .lioExternalLink()
                 .accessibilityIdentifier("lio.support.consulate.source")
 
                 if let address = language == .english ? entry.addressEn ?? entry.addressZh : entry.addressZh {
@@ -88,11 +88,11 @@ private struct LioConsulateDetailView: View {
                         Link(destination: source) {
                             Label(language.text("See Austria’s official directory", "查看奥地利外交部目录"),
                                   systemImage: "arrow.up.right")
-                                .foregroundStyle(LioTheme.ink)
                                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                 .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
+                        .lioExternalLink()
                         .accessibilityIdentifier("lio.support.consulate.additional-source")
                         Text(language.text("This office does not handle passports, visas or document certification.",
                                            "该馆不办理护照、签证或文件认证。"))
