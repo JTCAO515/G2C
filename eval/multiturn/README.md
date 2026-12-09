@@ -99,7 +99,14 @@ uv run --locked python -B -m eval.multiturn merge <目录>/s1 … <目录>/s6 --
 # 供应商连续拒绝 3 轮以上、且跨两段对话（transport HTTP 400-403，如欠费 Arrearage、密钥失效）也会停下，meta.stopped 写明；
 # 只在一段里连续 400（内容审核、上下文超长）不停。查好账号后用 --resume 续跑，被拒过的段（rejected.jsonl）整段重跑。
 # 输出目录放在 scratchpad 之外（会话重启会清空 scratchpad），长跑用 nohup 脱离会话
+
+# 作答和评判分开（#2648）：先只作答（--judge none），再拿同一份回答换评委判，可以反复判、不再花作答的钱。
+# 题集摘要必须和作答时相同；真评委同样要批准记录和 --max-cny（只算评委的钱）
+uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge dashscope --judge-model qwen-max \
+    --live-approval '<谁、何时、上限>' --max-cny 5 --out <新目录>
 ```
+
+**产品代码必须来自本次检出。** 共用的虚拟环境可能用 `.pth` 把 `backend/` 指向别的工作树（#2807 L2 第一次运行就因此跑了旧代码）。`--chain local` 组装后和每轮开始前都会核对已加载的产品模块，路径不在本检出的 `backend/`、`scripts/` 下就报错停下。遇到时把本检出的 `backend` 各目录放到 `PYTHONPATH` 前面，或者用本检出自己的虚拟环境（`uv run --locked`）。
 
 **产出：**
 - `results.jsonl`：每轮每次一行，包含：
@@ -109,7 +116,8 @@ uv run --locked python -B -m eval.multiturn merge <目录>/s1 … <目录>/s6 --
   - 代码判据和评委判据的逐条结果与理由；
   - 费用；
   - `degraded`：本段对话里之前有链路做不了的操作（记忆页操作、只今天），这一轮的状态不可信；
-  - `model_inputs`，指向这一轮每次送给模型的完整请求体，存在 `model-inputs/`，包括系统提示、历史、事实卡和工具返回。
+  - `model_inputs`，指向这一轮每次送给模型的完整请求体，存在 `model-inputs/`，包括系统提示、历史、事实卡和工具返回；
+  - `evidence`：从这些请求体里抽出的、本轮模型手里的资料（`evidence.py`）：工具返回原文、代码加进提示的事实卡、线路数据、出行月份、已存记忆。标记照产品代码写，产品改了标记就抽不到，评委看到的是“（本轮没有）”。
 - `summary.json`：汇总数字。`ledger` 分开记账：作答一侧按模型（DeepSeek、通义结构化调用）列调用数、token、金额，没有回执的调用按 ¥0.05 保守计入 `unpriced`；评委单列。
 - `report.md`：中文报告，包含总体通过率、连跑全对的比例、按来源、按分组、按失败类型的数字，以及每道不通过的题。
 
@@ -132,11 +140,11 @@ uv run --locked python -B -m eval.multiturn merge <目录>/s1 … <目录>/s6 --
 **评委：**
 - 用通义 qwen-max，和作答的 DeepSeek 不是同一家厂商。
 - 一轮只调用一次，逐条给出 pass 或 fail 和理由。
-- 评委看得到：本会话之前各轮、本轮资料、系统状态（记忆条目、确认卡和操作记录）、本轮的问题和回答。
+- 评委看得到：本会话之前各轮、本轮资料、本轮模型手里的资料（`evidence`，工具返回和事实卡等，#2648）、系统状态（记忆条目、确认卡和操作记录）、本轮的问题和回答。判“编造、无据推断、没用上资料”时以模型手里的资料为准。
 - 没有正文的轮次，评委判据一律记为不通过，不调用评委。
 - 评委自身的漏判率和误判率由 E-3（#2648）用人工标注来量。
 
 ## 四、测试
 
 - `uv run --locked python -B scripts/test.py` 里的 `eval/multiturn` 一项：检查题集、判据、执行器、分片合并和开关组，不需要数据库。
-- `uv run --locked python -B scripts/pg_suites.py multiturn_local`：用私有 PG 加假模型，两组开关各跑一道题。核对四件事：确认卡被点上、记忆状态能读到、模型请求体已落盘、报告文件齐全。
+- `uv run --locked python -B scripts/pg_suites.py multiturn_local`：用私有 PG 加假模型，两组开关各跑一道题。核对：确认卡被点上、记忆状态能读到、模型请求体已落盘、报告文件齐全、每行带 `evidence`（新会话那一轮带已存记忆）、只评判能拿同一份回答重判。

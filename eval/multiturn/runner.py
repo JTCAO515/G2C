@@ -24,6 +24,7 @@ class TurnOutcome:
     elapsed_s: float = 0.0
     cost_cny: Decimal = Decimal('0')
     error: str = ''
+    evidence: dict = field(default_factory=dict)       # 本轮模型手里的资料（evidence.extract），给评委看
 
 
 class Chain:
@@ -58,9 +59,10 @@ class FakeChain(Chain):
     name = 'fake'
     capabilities = frozenset({'memory_management'})
 
-    def __init__(self, answers=None, cards=None):
+    def __init__(self, answers=None, cards=None, evidence=None):
         self.answers = answers or {}
         self.cards = cards or {}
+        self.evidence = evidence or {}
 
     def open(self, dialogue, rep, out_dir):
         return {'dialogue': dialogue['id'], 'rep': rep, 'memory': [], 'log': []}
@@ -71,7 +73,8 @@ class FakeChain(Chain):
         cards = [{'target': f'card-{turn["id"]}', 'label': label} for label in self.cards.get(key, [])]
         handle['log'].append(key)
         return TurnOutcome(answer=answer or None, status='completed' if answer else 'failed', cards=cards,
-                           model_inputs=[{'system': 'fake', 'messages': [turn['user']]}])
+                           model_inputs=[{'system': 'fake', 'messages': [turn['user']]}],
+                           evidence=self.evidence.get(key, {}))
 
     def apply(self, handle, op, outcome):
         if op['op'] in ('accept_memory_candidate', 'memory_card'):
@@ -102,6 +105,29 @@ def _turn_verdict(code_results, judge_results):
     if 'unjudged' in verdicts:
         return 'unjudged'
     return 'pass'
+
+
+def judge_turn(judge, turn, answer, history, state, ops, cards, evidence):
+    """一轮的代码判据加评委判据；作答一侧（run_dialogue）和只评判（judge 子命令）共用。"""
+    code_results = []
+    for check in turn['checks']:
+        if check['type'] == 'code':
+            passed, detail = run_code_check(check, answer)
+            code_results.append({'id': check['id'], 'passed': passed, 'detail': detail})
+    questions = questions_for(turn)
+    if answer:
+        context = {'history': list(history), 'state': {**state, 'ops_this_turn': ops, 'cards_this_turn': cards},
+                   'evidence': evidence or {}}
+        verdicts = judge.judge(context, turn, answer, questions)
+        judge_cost, judge_answers = verdicts.cost_cny, verdicts.answers
+        judge_tokens, judge_error, judge_calls = dict(verdicts.tokens or {}), verdicts.error, verdicts.calls
+    else:  # 没有正文：评委判据一律不通过，不花评委的钱
+        judge_cost, judge_tokens, judge_error, judge_calls = Decimal('0'), {}, '', 0
+        judge_answers = {q['id']: {'verdict': 'fail', 'reason': '没有正文'} for q in questions}
+    judge_results = [{'id': q['id'], 'category': q['category'], 'trigger': q.get('trigger'), **judge_answers[q['id']]}
+                     for q in questions]
+    return dict(code=code_results, judge=judge_results, judge_cost_cny=str(judge_cost), judge_tokens=judge_tokens,
+                judge_error=judge_error, judge_calls=judge_calls, verdict=_turn_verdict(code_results, judge_results))
 
 
 def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
@@ -145,29 +171,11 @@ def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
                        'answer': outcome.answer, 'status': outcome.status, 'error': outcome.error,
                        'cards': outcome.cards, 'ops': ops, 'state': state, 'elapsed_s': outcome.elapsed_s,
                        'answer_cost_cny': str(outcome.cost_cny), 'model_inputs': outcome.model_inputs,
+                       'evidence': outcome.evidence,
                        'triggers': turn['triggers'], 'judged': turn.get('judged', True), 'degraded': degraded}
                 if turn.get('judged', True):
-                    code_results = []
-                    for check in turn['checks']:
-                        if check['type'] == 'code':
-                            passed, detail = run_code_check(check, outcome.answer)
-                            code_results.append({'id': check['id'], 'passed': passed, 'detail': detail})
-                    questions = questions_for(turn)
-                    if outcome.answer:
-                        context = {'history': list(history), 'state': {**state, 'ops_this_turn': ops,
-                                                                      'cards_this_turn': outcome.cards}}
-                        verdicts = judge.judge(context, turn, outcome.answer, questions)
-                        judge_cost, judge_answers = verdicts.cost_cny, verdicts.answers
-                        judge_tokens, judge_error = dict(verdicts.tokens or {}), verdicts.error
-                        judge_calls = verdicts.calls
-                    else:  # 没有正文：评委判据一律不通过，不花评委的钱
-                        judge_cost, judge_tokens, judge_error, judge_calls = Decimal('0'), {}, '', 0
-                        judge_answers = {q['id']: {'verdict': 'fail', 'reason': '没有正文'} for q in questions}
-                    judge_results = [{'id': q['id'], 'category': q['category'], 'trigger': q.get('trigger'),
-                                      **judge_answers[q['id']]} for q in questions]
-                    row.update(code=code_results, judge=judge_results, judge_cost_cny=str(judge_cost),
-                               judge_tokens=judge_tokens, judge_error=judge_error, judge_calls=judge_calls,
-                               verdict=_turn_verdict(code_results, judge_results))
+                    row.update(judge_turn(judge, turn, outcome.answer, history, state, ops, outcome.cards,
+                                          outcome.evidence))
                 rows.append(row)
                 history.append({'user': turn['user'], 'answer': outcome.answer})
     finally:
