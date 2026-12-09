@@ -380,10 +380,12 @@ class JourneyStore:
             if journey is None:
                 return ()
             events = []
-            # A Trip commit is timed by cj_trip_commit_time, as in read_snapshot(as_of); a wish-only action by its row.
-            cur.execute('SELECT coalesce(t.committed_at,b.committed_at) AS at,b.basis,b.diff FROM cj_trip_ops_basis b '
+            # One action writes the Trip (cj_trip_commit_time), then its wishes, then its basis row, each at the
+            # database clock. It is timed by the latest of them, the basis row, so a ``since`` falling between
+            # two of its writes lists the action instead of missing the part read_snapshot(as_of) did not show.
+            cur.execute('SELECT greatest(t.committed_at,b.committed_at) AS at,b.basis,b.diff FROM cj_trip_ops_basis b '
                         'LEFT JOIN cj_trip_commit_time t ON (t.scope,t.action_id)=(b.scope,b.action_id) '
-                        'WHERE b.scope=%s AND b.journey_id=%s AND coalesce(t.committed_at,b.committed_at)>%s',
+                        'WHERE b.scope=%s AND b.journey_id=%s AND greatest(t.committed_at,b.committed_at)>%s',
                         (self.scope, journey.journey_id, since))
             for at, basis, diff in cur.fetchall():
                 head = '你在 App 里改了' if basis == OPS_USER_BASIS else '你确认了 Lio 的修改'
@@ -455,6 +457,20 @@ def _where_text(where):
 
 
 _MARKS = {'user': '旅客定的', 'tombstone': '之前删掉过'}
+_FACT_NAMES = {'arrival': '抵达', 'departure': '离开', 'party_size': '人数', 'pace': '节奏'}
+
+
+def _fact_text(value):
+    """A NEEDS observation or event in a few words; unknown is said, never guessed."""
+    if type(value) is not dict:
+        return '未填'
+    if 'state' in value:
+        if value['state'] == 'known':
+            return str(value.get('value'))
+        return '不确定' if value['state'] == 'uncertain' else '未填'
+    parts = [_fact_text(value.get(k)) for k in ('date', 'time', 'place')]
+    parts = [x for x in parts if x not in ('未填', '不确定')]
+    return ' '.join(parts) if parts else '未填'
 
 
 def diff_line(entry):
@@ -469,6 +485,12 @@ def diff_line(entry):
         if kind == 'wish_remove':
             return f'- 想去：去掉「{text}」'
         return f"- 想去「{text}」排进第 {wish.get('day')} 天{marks}"
+    if kind == 'set_fact':
+        return f"- {_FACT_NAMES.get(entry.get('item'), entry.get('item'))}：{_fact_text(entry.get('before'))} → {_fact_text(entry.get('after'))}"
+    if kind in ('fixed_item_upsert', 'fixed_item_remove'):
+        item = entry.get('after') or entry.get('before') or {}
+        verb = '去掉' if kind == 'fixed_item_remove' else ('改' if entry.get('before') else '加')
+        return f"- 已定的安排：{verb}「{item.get('description', '')}」"
     if kind in ('add_day', 'remove_day'):
         return f"- {'加一天' if kind == 'add_day' else '删掉空的一天'}：第 {entry.get('day')} 天"
     if kind in ('set_dates', 'rename_trip'):

@@ -359,6 +359,133 @@ def main(config, conninfo):
           'changes_since lists it')
 
 
+    # ======================================================================= P4-d3: trip facts through NEEDS
+    from cj_message.needs_binding import needs_scope_for
+    fact_db = LocalDatabase(conninfo, needs_context=True)
+    owner6 = scope_for(ISSUER, 'm4-synthetic-demo-journeyops06')
+    fact_db.provision(owner6)
+    repo6 = Repository(lambda: fact_db.connect(owner6), trip_scope_for(owner6),
+                       confirm=JourneyConfirm(local_confirmation), structured=True, calendar=True, rich=True)
+    ids6 = iter(f'j-{n:032x}' for n in range(6000, 7000))
+    store6 = JourneyStore(repo6, new_id=lambda: next(ids6))
+    nscope6 = needs_scope_for(owner6)
+    ops6 = JourneyOps(store6, key=KEY, verify_place=lambda place: True, needs_scope=nscope6)
+    j6 = store6.ensure()
+    known = lambda value: dict(state='known', value=value)
+    missing = dict(state='missing')
+    arrival = dict(date=known('2027-03-01'), time=known('14:30'), timezone=known('Asia/Shanghai'), place=known('PEK'))
+    hotel = dict(item_id='hotel-1', kind='hotel', description='王府井的酒店', applies_to=['party'],
+                 locked=known(True), start=dict(date=known('2027-03-01'), time=missing, timezone=missing, place=missing),
+                 end=dict(date=known('2027-03-04'), time=missing, timezone=missing, place=missing),
+                 booking_status=known('booked'))
+
+    def needs_row():
+        found = rows('SELECT version,content FROM cj_needs_record WHERE scope=%s AND needs_id=%s',
+                     (nscope6, j6.needs_id))
+        return (found[0][0], json.loads(bytes(found[0][1]))) if found else (0, {})
+
+    def facts(action_id, op_list, needs_version, trip_version=0, through=None):
+        return (through or ops6).apply(dict(client_action_id=action_id, journey_id=j6.journey_id, trip_id=j6.trip_id,
+                                            expected_version=trip_version, ops=op_list,
+                                            expected_needs_version=needs_version))
+
+    # --- App fact edit: NEEDS revision under the NEEDS fence, CAS on its own version, idempotent ----------
+    first = facts('app-d3-1', [dict(op='set_fact', field='party_size', value=known(3)),
+                               dict(op='set_fact', field='arrival', value=arrival)], 0)
+    assert first.state == 'saved' and first.needs_version == 1 and first.trip is None, first
+    assert needs_row() == (1, dict(party_size=known(3), arrival=arrival)), needs_row()
+    assert [d['kind'] for d in first.diff] == ['set_fact', 'set_fact'] and first.diff[0]['before'] is None
+    assert rows("SELECT operation,source_kind FROM cj_needs_revision WHERE scope=%s AND needs_id=%s",
+                (nscope6, j6.needs_id)) == [('manual_patch', 'user_provided')]
+    again = facts('app-d3-1', [dict(op='set_fact', field='party_size', value=known(3)),
+                               dict(op='set_fact', field='arrival', value=arrival)], 0)
+    assert again.state == 'saved' and again.needs_version == 1, again
+    assert ops6.query('app-d3-1').needs_version == 1
+    assert facts('app-d3-2', [dict(op='set_fact', field='pace', value=known('慢'))], 0).reason == 'version'
+    assert needs_row()[0] == 1
+    print('PASS fact ops write a NEEDS revision (one per action), CAS on the NEEDS version, same id same result')
+
+    # --- shape: needs version goes with fact ops only; unsupported fields, bad values, no NEEDS scope ------
+    assert facts('app-d3-3', [dict(op='set_fact', field='budget_total', value=known(1))], 1).reason == 'invalid'
+    assert facts('app-d3-4', [dict(op='set_fact', field='party_size', value=known(0))], 1).reason == 'invalid'
+    assert facts('app-d3-5', [dict(op='fixed_item_remove', item_id='nope')], 1).reason == 'invalid'
+    no_version = ops6.apply(dict(client_action_id='app-d3-6', journey_id=j6.journey_id, trip_id=j6.trip_id,
+                                 expected_version=0, ops=[dict(op='set_fact', field='pace', value=known('慢'))]))
+    assert no_version.reason == 'invalid', no_version
+    stray = ops6.apply(dict(client_action_id='app-d3-7', journey_id=j6.journey_id, trip_id=j6.trip_id,
+                            expected_version=0, ops=[dict(op='wish_add', text='颐和园')], expected_needs_version=1))
+    assert stray.reason == 'invalid', stray
+    plain6 = JourneyOps(store6, key=KEY, verify_place=lambda place: True)
+    assert facts('app-d3-8', [dict(op='set_fact', field='pace', value=known('慢'))], 1, through=plain6).reason == 'invalid'
+    assert needs_row()[0] == 1
+    print('PASS fact shape: unsupported field, invalid value, unknown item, missing or stray expected_needs_version '
+          'and a JourneyOps without NEEDS scope are not saved')
+
+    # --- fixed items: upsert, replace, remove; whole list written --------------------------------------------
+    up = facts('app-d3-9', [dict(op='fixed_item_upsert', item=hotel)], 1)
+    assert up.state == 'saved' and up.needs_version == 2 and up.diff[0]['before'] is None, up
+    moved = dict(hotel, description='换到前门的酒店')
+    up2 = facts('app-d3-10', [dict(op='fixed_item_upsert', item=moved)], 2)
+    assert up2.needs_version == 3 and up2.diff[0]['before']['description'] == '王府井的酒店', up2
+    assert needs_row()[1]['fixed_items'] == [moved]
+    gone = facts('app-d3-11', [dict(op='fixed_item_remove', item_id='hotel-1')], 3)
+    assert gone.needs_version == 4 and needs_row()[1]['fixed_items'] == [], gone
+    print('PASS fixed items: add, change and remove one item; the NEEDS list is replaced as a whole')
+
+    # --- a trip edit and a fact in one action: one transaction, both or neither -------------------------------
+    t6 = db_now()
+    create6 = dict(op='create_trip', title='北京三日', days=[dict(theme='故宫', area='东城')],
+                   items=[dict(day=1, text='故宫', start='09:00', end='12:00')],
+                   lodging=dict(area='东城', recommendations=[HOTEL('酒店甲'), HOTEL('酒店乙')]))
+    both = facts('app-d3-12', [create6, dict(op='set_fact', field='pace', value=known('慢'))], 4)
+    assert both.state == 'saved' and both.trip['version'] == 1 and both.needs_version == 5, both
+    j6 = store6.ensure()
+    fail = facts('app-d3-13', [dict(op='set_fact', field='pace', value=known('快')), dict(op='remove_day', day=9)], 5,
+                 trip_version=1)
+    assert fail.state == 'not_saved' and needs_row()[0] == 5, fail
+    mix = facts('app-d3-13b', [dict(op='rename_trip', title='北京慢游'), dict(op='set_fact', field='pace', value=known('中'))],
+                5, trip_version=1)
+    assert mix.trip['version'] == 2 and mix.needs_version == 6, mix
+    undo6 = ops6.undo(dict(client_action_id='app-d3-14', journey_id=j6.journey_id, trip_id=j6.trip_id,
+                           expected_version=2, content_sha256=sha256(repo6.detail(j6.trip_id).content).hexdigest()))
+    assert undo6.reason == 'undo_unavailable', undo6
+    changes6 = store6.changes_since(t6)
+    assert any('节奏' in line for line in changes6), changes6
+    print('PASS a trip edit with a fact op commits both; a refused op writes neither; undo refuses fact versions; '
+          'changes_since says the fact change')
+
+    # --- Lio proposal with facts: jc1 binds the NEEDS version; a fact change after it is stale ---------------
+    p6 = ops6.propose(run_id='d3', n=1, message_scope='m-6', ops=[dict(op='set_fact', field='party_size', value=known(4))])
+    assert p6.state == 'proposed' and p6.diff[0]['before'] == known(3), p6
+    assert rows("SELECT base_needs_version FROM cj_trip_ops_proposal WHERE scope=%s AND run_id='d3'",
+                (repo6.scope,)) == [(6,)]
+    c6 = ops6.confirmation(j6.journey_id, p6.proposal_ref)
+    assert c6.confirmation.split('.')[3] == '6', c6.confirmation
+    facts('app-d3-15', [dict(op='set_fact', field='pace', value=known('快'))], 6, trip_version=2)
+    stale6 = ops6.accept(dict(client_action_id='app-d3-16', journey_id=j6.journey_id, proposal_ref=p6.proposal_ref,
+                              op_ids=None, confirmation=c6.confirmation))
+    assert stale6.reason == 'stale', stale6
+    c6b = ops6.confirmation(j6.journey_id, p6.proposal_ref)
+    ok6 = ops6.accept(dict(client_action_id='app-d3-17', journey_id=j6.journey_id, proposal_ref=p6.proposal_ref,
+                           op_ids=None, confirmation=c6b.confirmation))
+    assert ok6.state == 'saved' and ok6.needs_version == 8 and needs_row()[1]['party_size'] == known(4), ok6
+    print('PASS a fact proposal: jc1 binds the NEEDS version, a NEEDS change after confirmation is stale, a fresh '
+          'confirmation is accepted (trip-ops-confirmed.1)')
+
+
+    # --- one action, two writes: since = its Trip commit time still lists the wish part (P3-A) ----------------
+    split = ops6.apply(dict(client_action_id='app-d3-18', journey_id=j6.journey_id, trip_id=j6.trip_id, expected_version=2,
+                            ops=[dict(op='rename_trip', title='北京再慢一点'), dict(op='wish_add', text='景山公园')]))
+    assert split.state == 'saved' and split.trip['version'] == 3, split
+    t_trip = rows('SELECT committed_at FROM cj_trip_commit_time WHERE scope=%s AND action_id=%s',
+                  (repo6.scope, 'app-d3-18'))[0][0]
+    shown = store6.read_snapshot(as_of=t_trip)
+    assert shown.trip.version == 3 and '景山公园' not in [w.text for w in shown.wishes], shown
+    later = store6.changes_since(t_trip)
+    assert any('景山公园' in line for line in later), later
+    print('PASS an action is timed by its last write: since its Trip commit, the wish written after it is listed')
+
+
 if __name__ == '__main__':
     path = Path(os.environ['CJ_E2E_CONNINFO'])
     main(json.loads(path.read_text()), path)
