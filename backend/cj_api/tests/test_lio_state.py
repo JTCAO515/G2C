@@ -214,6 +214,16 @@ class ContextGiven(unittest.TestCase):
         self.assertEqual((withheld.originals, withheld.replies), (frozenset(), frozenset()))
         self.assertTrue(self.taken(lio_state.HarnessState(FakeDatabase(rows))).derived)
 
+    def test_a_trip_its_changes_or_write_results_are_derived(self):
+        rows = chat(Row('m1', T0, 'Hi'))
+        plain = lio_state.HarnessState(FakeDatabase(rows), trip_snapshot=lambda scope, at: None,
+                                       trip_changes=lambda scope, since, locale: (), write_reader=lambda scope, runs: ())
+        self.assertFalse(self.taken(plain).derived)
+        for hooks in (dict(trip_snapshot=lambda scope, at: TripFile(saved=('Day 1: Bund',), version='3')),
+                      dict(trip_changes=lambda scope, since, locale: ('Day 2 moved',)),
+                      dict(write_reader=lambda scope, runs: (WriteStatus('trip_save', 'Day 1', 'done'),))):
+            self.assertTrue(self.taken(lio_state.HarnessState(FakeDatabase(rows), **hooks)).derived, hooks)
+
 
 class Snapshot(unittest.TestCase):
     def test_traveler_trip_writes_split_at_the_stretch_start(self):

@@ -26,8 +26,13 @@ worker has not taken yet has no RUN and is not read; the current one always has 
 a time and keep conversation/sequence order. A test pins the constant to local_app.RUN_RETENTION.
 
 P-3 follow-up (#2643): `load` notes (cj_message.lio_context_given) the earlier originals and replies it hands the models
-and marks a stored planning context as derived. When #2687 wires the chain into the worker, the record's `memory` must be
-true whenever `traveler_reader` hands Memory entries (the worker sets it from its Memory run today).
+(a placeholder still counts) and marks the RUN derived when it hands a stored planning context, a Trip, Trip changes or
+write results. Conditions for #2687 when it wires the chain into the worker:
+* `load` runs between the worker's `begin(run_id)` and `take(run_id, ...)`, inside `running(run_id)`, in the worker's
+  own execution context (not another thread or process), so its notes and the noting cursor reach this RUN's record;
+* the record's `memory` is true whenever `traveler_reader` hands Memory entries (the worker sets it from its Memory run
+  today);
+* when `trip_snapshot` can return the Trip id, note `trip=(trip_id, version)` with it (R-1a's clearing watermark).
 
 The hooks of other lines default to nothing until they land; #2687 passes the real ones when it wires the chain:
 `traveler_reader` (R-1), `trip_snapshot` / `trip_changes` (P4-d2, with `as_of` / `since` = stretch start),
@@ -176,9 +181,14 @@ class HarnessState:
         traveler = self._traveler(scope, started, updates)
         traveler = self._safety(laid, started, traveler, updates)
         trip = None if self.trip_snapshot is None else self.trip_snapshot(scope, started)
-        if self.trip_changes is not None:
-            updates += self.trip_changes(scope, started, request.locale)
+        changes = () if self.trip_changes is None else tuple(self.trip_changes(scope, started, request.locale))
+        updates += changes
         writes = () if self.write_reader is None else tuple(self.write_reader(scope, tuple(t.run_id for t in bounds.stretch)))
+        if trip is not None or changes or writes:
+            # Derived data handed to the models, whatever connection the hook used (review by R): the Trip, its
+            # changes and write results keep the rule before records. TripFile has no Trip id yet; #2687 notes
+            # trip=(trip_id, version) when its hook returns one, for R-1a's clearing watermark.
+            note_derived(request.run_id)
         earlier = day_digest(laid.earlier, started)
         same_chat = [turn for turn in prior if turn.conversation_id == current.conversation_id]
         latest = max(same_chat, key=lambda turn: turn.sequence, default=None)
