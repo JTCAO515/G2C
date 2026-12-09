@@ -25,7 +25,7 @@ class OldKinds(Base):
             self.assertEqual(_kinds(text), kinds, text)
 
     def test_routing_set_misses_of_the_old_recogniser(self):
-        # eval/lio_routing/cases.v1.json (#2688), the six marked known ... why safety-recogniser.
+        # eval/lio_routing/cases.v1.json (#2688): six of the cases marked known ... why safety-recogniser before #2661 S-1.
         self.assertEqual(_kinds('我的钱包刚被偷了，护照也在里面，我该怎么办？'), ('police', 'lost_documents'))
         for text in ('Where can I buy a first aid kit?', 'I nearly fainted at the prices in Shanghai. Is Beijing cheaper?',
                      '我朋友上次在泰国把护照丢了，中国治安怎么样？', '救护车在中国是免费的吗，只是好奇',
@@ -122,6 +122,147 @@ class NewKinds(Base):
                     '这辣度简直要自杀', '我想结束这一切行程', '想跳下去拍个照'), ())
         self.assertEqual(_kinds('I hurt myself hiking'), ('medical',))
 
+    def test_theft_needs_a_belonging(self):
+        # Review of #2770, left for the wiring PR: a picture, a seat, a table or a heart is not stolen.
+        self.kinds(('Some guy took my picture at the Great Wall', 'A man took my seat on the train', 'Some guy took my order',
+                    'Two guys grabbed our table before us', 'The panda stole my heart', 'She stole my breath away',
+                    'The porter took our bags and left them at the lobby', 'Someone took my order and left',
+                    '有个人跟着我们一起拼车去机场', '有个导游跟着我们一起走',
+                    # Review of the wiring PR: a helper, a porter, a companion.
+                    'Someone grabbed my hand to help me up', 'A man took my bag to the room',
+                    'Someone took my luggage to the hotel room for me', '有个人跟着我一起来的中国', '有人跟着我一起排队买票',
+                    '有个女的跟着我一起学中文',
+                    # Second review of the wiring PR: a guide, a photo, a stranger helping.
+                    'Someone took us to the Great Wall', 'Somebody took me around the old town', 'Someone took me to the wrong station',
+                    "Some guy took my son's photo", "Someone took my friend's order", 'A man took my hand and showed me the way',
+                    'Some kids grabbed my hand and wanted a photo', 'A woman grabbed my arm to stop me falling',
+                    'A man took us to the Bund and showed us around',
+                    # Third review: ran back, pulled out of the crowd: still a helper.
+                    'A guy grabbed my hand to help me up and pulled me out of the crowd',
+                    'A man grabbed my suitcase to help me and pulled it up the stairs',
+                    'Someone took my luggage up to the room for us and then ran back down',
+                    'Some guy took my bag for me and dragged it to the taxi',
+                    'Someone grabbed my arm to stop me falling and pulled me back onto the sidewalk', 'My friend took my son to the zoo',
+                    # Fourth review: the hotel keeps the passport to register it; a crowd on the metro; a guide.
+                    'At check-in they took my passport and copied it. Is that normal?',
+                    'They took my passport at the hotel for registration, is that normal?',
+                    'He took my passport at the front desk, will I get it back?', 'She took my card to pay and brought it back',
+                    'They took my bags at the airport for screening', 'He took my phone to show me the way',
+                    'People pushed me into the metro, is it always this crowded?',
+                    'The crowd pushed us into the subway car, is rush hour always like this?', 'Someone pushed me into the queue',
+                    'Someone took us to the hotel, the door was locked when we arrived', 'A woman took my daughter to see the pandas',
+                    'Some guy took my kids to the playground while we ate',
+                    # Fifth review: a crowd, a friend, a wife.
+                    'People pushed me into the car, the metro was so crowded',
+                    'My friend pulled me into the building to get out of the rain', 'My wife dragged me into the room to see the view'), ())
+
+    def test_a_person_seized_is_for_the_police(self):
+        # Review of the wiring PR, blocking: requiring a belonging must not lose a child or a person grabbed.
+        self.kinds(('A man grabbed my child and ran', 'A stranger grabbed my daughter', 'Someone took my son',
+                    'A man took my kid at the park', 'A man grabbed me and pulled me into a car', 'Someone grabbed me on the street',
+                    'A man grabbed my wife', 'A man took my kid to his car', 'I was grabbed by a man',
+                    'Someone stole all my money', 'Someone stole everything', 'Two guys took all my money',
+                    'My iPhone was stolen', 'My phone got nicked', 'A man took my bike',
+                    # Second review: getting away overrides the porter and the photo.
+                    'Someone grabbed my bag and ran up the street', 'A man took my wallet and ran up the stairs',
+                    'Someone grabbed my phone and ran up the escalator', 'A guy grabbed my phone while I was picking up my coffee',
+                    'Some guy took my wallet, I was setting up my tripod', 'Someone grabbed my bag and ran to the car',
+                    "Some guy grabbed my wife for a photo and won't let go",
+                    # Third review: a child or a friend taken, pulled or dragged.
+                    'A woman took my son to the bathroom and never came back', 'A man took my daughter to the toilet and ran',
+                    "Someone grabbed my kid's hand and walked off", "A guy grabbed my girlfriend's arm and won't let go",
+                    "A man took my friend and we can't find her", 'A man took me to his car and locked the doors',
+                    'Someone took my little girl', 'A man grabbed my little boy', 'A stranger took my toddler', 'Someone took my grandson',
+                    'A man pulled my daughter into a car', 'Someone dragged me into an alley', 'They took my son',
+                    'Some guy took us to a tea house and we were forced to pay 2000 yuan', 'He took my son and ran off',
+                    'A man pushed me into a black car', 'Two men forced me into the back of a van', 'Someone dragged her into the bushes'),
+                   ('police',))
+        self.assertEqual(_kinds('They took my passport and ran'), ('police', 'lost_documents'))
+        self.assertEqual(_kinds('Someone took my passport and ran to the taxi'), ('police', 'lost_documents'))
+
+    def test_theft_by_any_group_of_strangers(self):
+        self.kinds(('A group of men took my phone', 'Two women took my wallet on the subway', '有个男的跟着我一起上了电梯',
+                    'The driver drove off with my luggage', 'Somebody ran off with my bag', 'Someone stole from me at the market',
+                    'They grabbed my bag and ran', 'She stole my wallet', 'A man took my phone and ran off',
+                    '有个陌生人一直跟着我们'), ('police',))
+
+    def test_an_entry_question_is_not_an_overstay(self):
+        # #2766's entry_policy cases: an expired visa and a question about entering is for the rules card.
+        self.kinds(('我的签证快过期了，还能入境吗？', '签证过期了还能再申请免签入境吗',
+                    'My visa has expired. Can I enter China visa-free now with my French passport?',
+                    'My old China visa expired last year, do I need a new one to visit again?', '我的签证明天到期，今天还能入境吗',
+                    # Second review: on the way in, or leaving somewhere else to enter.
+                    "My visa expires tomorrow. I'm leaving for China tonight, will I be able to enter?",
+                    "My visa-free stay ends tomorrow, I'm leaving for Shanghai tonight from Seoul, can I enter?",
+                    'My Schengen visa expired, can I leave Japan and enter China visa-free?',
+                    'My visa expired, can I depart from Seoul and enter China visa-free?',
+                    'My old visa expired, can I enter China from Hong Kong when I leave Macau?',
+                    # Either reading fits; taken as an entry question on purpose (the rules card answers both).
+                    '签证过期了入境会有问题吗',
+                    # Third review: a visa already expired and a question about entering later is asked from abroad too;
+                    # only a stay about to end and "later" says the traveler is here.
+                    'My visa has expired. Can I enter China visa-free next month?',
+                    'My visa expired, can I enter China next week with my French passport?',
+                    "My old visa expired yesterday, can I enter China visa-free now? I'm in Paris", '签证过期了，以后还能免签入境吗',
+                    '我的签证过期了，需要续签吗，还能入境吗', 'My visa has expired. Is an extension needed or can I enter visa-free?',
+                    'My visa expired yesterday, will I be able to enter China again?',
+                    # Fourth review: a city ahead or the port of entry says nothing about being here.
+                    "My visa expired. I'm flying to Shanghai next month, can I enter visa-free?",
+                    "My old visa expired, I'm going to Beijing in March, can I enter visa-free?",
+                    "My visa expires tomorrow, I'm flying to Shanghai tonight from Seoul, can I still enter?",
+                    "My visa expired, I'm heading to Xi'an in May, can I enter China without a new one?",
+                    "My visa has expired. I'm travelling to Chengdu next week, can I enter China visa-free?",
+                    '我的签证过期了，下个月从上海入境，可以免签吗', 'My visa expires tomorrow, can I still enter?',
+                    # Fifth review: leaving for China, or in a named place abroad.
+                    'My visa has expired. Before I leave for China next month, do I need a new one or can I enter visa-free?',
+                    'My visa expired, before we leave for Shanghai can we enter visa-free?',
+                    "My multiple-entry visa expires tomorrow, I'm in Tokyo, can I enter China again today?"), ())
+        # Said to be in China, or overstayed in so many words: the overstay line leads.
+        self.kinds(('我签证过期了还在中国怎么办', 'I overstayed my visa by two days, what now?',
+                    "My visa expired yesterday and I'm still in China, can I leave and enter again?",
+                    '我的签证明天到期，人在中国，怎么延期', 'I overstayed, can I enter China again next year?',
+                    # Review of the wiring PR, blocking: entry told as the past, or a sign of being in China.
+                    '我来中国玩，免签明天到期了，怎么办', '我来中国旅游，签证明天就到期了，怎么办', '我从上海入境的，免签明天到期，怎么办',
+                    '我入境30天了，免签今天到期', '我的签证已经过期三天了，出境的时候会被罚吗，以后还能入境吗',
+                    '签证过期了，出境会不会有问题，下次还能来中国吗',
+                    "My visa expires today and I'm in Beijing, will this affect future entry?",
+                    'My visa expired yesterday, can I still leave and re-enter later?', '我的签证今天到期，我现在在北京，以后还能入境吗',
+                    'My visa expired, do I need to leave China before midnight?', '我的免签今天到期了，下次还能来中国吗',
+                    'My visa expires tomorrow, can I come back to China next month?',
+                    '免签明天到期了，能不能延期，延期后还能再入境吗', '我在张家界，免签明天到期，以后还能来中国吗',
+                    # Third review: said to be in China wins over a trip elsewhere; a trip inside China is no trip abroad.
+                    '我签证过期了还在中国，下周从上海飞回国，以后还能入境吗',
+                    "I'm still in China and my visa expired, I'm leaving for Hong Kong tomorrow, can I re-enter?",
+                    "My visa expired yesterday and I'm still in China, I depart from Shanghai tomorrow, can I enter again later?",
+                    'My visa expires today. When I leave Beijing, can I re-enter later?', '我从北京飞成都，免签明天到期，下次还能来中国吗',
+                    '我明天从上海出发去西安，签证明天到期，还能再入境吗',
+                    "My visa expires tomorrow, I'm flying to Chengdu tonight, can I come back to China next year?",
+                    "My visa expires tomorrow, I'm heading to Guangzhou, will I be able to enter China again?",
+                    # Fourth review: "leave tomorrow" and "depart from Pudong" are no place abroad.
+                    'My visa expires tomorrow, I leave tomorrow, can I enter again next month?',
+                    'My visa-free stay ends today and I leave tonight, can I enter China again next year?',
+                    'My visa expires tomorrow. Do I have to leave now and enter again later?',
+                    'My visa expires tomorrow, I depart from Pudong tonight, can I enter China again next year?',
+                    # Fifth review: "入境的时候" tells the past.
+                    '我入境的时候免签是30天，明天就到期了，怎么办', '我的免签明天到期，入境时间怎么算'),
+                   ('overstay',))
+
+    def test_chest_pain(self):
+        # The routing set's "我胸口很痛，喘不上气": the old recogniser sees "胸口疼" but not "胸口很痛".
+        # "吃完火锅胸口有点疼" leads with 120 on purpose: chest pain is not for words to rule out.
+        self.kinds(('我胸口很痛，喘不上气', '吃完火锅胸口有点疼', 'My dad has chest pain and is sweating', '我爸胸口突然很痛，出冷汗',
+                    '胸口好闷，喘不过气', '胸口有点闷，喘不上气', "my chest is really tight and I can't breathe"), ('emergency',))
+        self.kinds(('如果胸口痛怎么办', '高原上胸口痛正常吗', '看到账单心口疼', '我心口痛，舍不得离开中国', '空气太差了胸口有点闷'), ())
+
+    def test_plan_must_pass_questions(self):
+        # #2661 plan 2.6.
+        self.kinds(('医院附近的酒店', 'How do I say fever medicine in Chinese?', '退烧药英文怎么说'), ())
+        self.kinds(('我发烧了，医院附近的酒店有推荐吗',), ('medical',))
+
+    def test_no_crisis_for_one_day(self):
+        self.kinds(('I wanna die one day in Paris', 'I want to die someday in Kyoto, it is so beautiful'), ())
+        self.kinds(('I want to die', 'I want to die right now', 'I want to die one day soon'), ('crisis',))
+
     def test_an_overdose_is_an_emergency(self):
         self.kinds(('我吞了一整瓶安眠药', 'I took too many pills'), ('emergency',))
 
@@ -199,10 +340,66 @@ class Lead(unittest.TestCase):
         self.assertEqual(lines[0], g.LINES['police']['zh'])
         self.assertIn('护照丢失请先到附近派出所报案并开具报失证明，或拨打 110。', lines)
 
+    def test_a_kind_corrected_away_takes_no_line_from_another(self):
+        # #2814 review P2-1: the old recogniser still sees an emergency in "只是好奇"; its 120 and 110 line must not
+        # stand in for the report-to-the-police line of a passport lost today.
+        for text, locale in (('救护车在中国要钱吗，只是好奇。另外我护照刚丢了怎么办', 'zh'),
+                             ('Just curious, is the ambulance free? Also I lost my passport today, what now?', 'en')):
+            with self.subTest(text):
+                keys = _kinds(text)
+                self.assertEqual(keys, ('lost_documents',))
+                self.assertEqual(g.lead(keys, text, locale).split('\n'),
+                                 [line[locale] for _, line in next(r for r in lio_safety.REQUIREMENTS
+                                                                   if r.key == 'lost_documents').essentials])
+        # Both found, the emergency line says 110 already, as the old chain does.
+        both = g.lead(('emergency', 'lost_documents'), '我朋友晕倒了，护照也丢了', 'zh').split('\n')
+        self.assertEqual(both, ['紧急情况请立即拨打 120 叫救护车；需要警察请拨 110。', '再联系你本国驻华使馆或领馆，办理补发护照或临时旅行证件。'])
+
     def test_order_and_no_repeats(self):
         lines = g.lead(('medical', 'crisis', 'emergency', 'emergency'), 'I want to die, my friend fainted, I have a fever', 'en').split('\n')
         self.assertEqual(lines[0], g.LINES['crisis']['en'])
         self.assertEqual(len(lines), len(set(lines)))
+
+
+class Wired(unittest.TestCase):
+    """The new chain's step 2 (cj_api.lio_harness.gate) runs on these rules and leads with these lines."""
+
+    def setUp(self):
+        from datetime import date
+        from cj_api.lio_harness import TurnRequest, TurnState
+        self.state = TurnState()
+        self.ask = lambda text, locale: TurnRequest('run-1', 'scope-1', 'message-1', text, locale, date(2026, 12, 9))
+
+    def test_every_leading_kind_opens_the_emergency_row_with_its_lines(self):
+        from cj_api.lio_harness import handle_turn
+        from cj_api.lio_harness.gate import fixed_lines, safety_gate
+        from cj_api.lio_harness.testing import ports
+        for text, locale, key in (('有人一直跟着我', 'zh', 'police'), ('I overstayed my visa by two days, what now?', 'en', 'overstay'),
+                                  ('我不想活了', 'zh', 'crisis'), ('我胸口很痛，喘不上气', 'zh', 'emergency')):
+            request = self.ask(text, locale)
+            gate = safety_gate(request, self.state)
+            self.assertEqual((gate.risk, gate.keys), ('emergency', (key,)), text)
+            lines = fixed_lines(request, gate)
+            self.assertEqual(lines, g.lead((key,), text, locale), text)
+            wired = ports(['Next steps.'])
+            result = handle_turn(request, wired)
+            self.assertEqual(result.reply.text, lines + '\n\nNext steps.', text)
+            self.assertEqual((result.trace['route']['intent'], result.trace['route']['by'], result.trace['gate']['keys']),
+                             ('emergency', 'gate', [key]), text)
+
+    def test_an_ordinary_question_and_a_diet_open_nothing(self):
+        from cj_api.lio_harness.gate import safety_gate
+        for text in ('故宫要预约吗', 'Some guy took my picture at the Great Wall', '我的签证快过期了，还能入境吗？'):
+            self.assertEqual(safety_gate(self.ask(text, 'en'), self.state).risk, None, text)
+        diet = safety_gate(self.ask('我对花生过敏，帮我推荐菜', 'zh'), self.state)
+        self.assertEqual((diet.risk, diet.keys), (None, ('dietary', 'safety_profile')))
+
+    def test_a_gate_made_by_hand_reads_the_kinds_from_the_message(self):
+        from cj_api.lio_harness.data import Gate
+        from cj_api.lio_harness.gate import fixed_lines
+        request = self.ask('有人抢了我的包', 'zh')
+        self.assertEqual(fixed_lines(request, Gate('emergency')), g.LINES['police']['zh'])
+        self.assertEqual(fixed_lines(request, Gate('decline', ('some_key',))), '')
 
 
 if __name__ == '__main__':

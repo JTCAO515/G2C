@@ -11,7 +11,11 @@ question about something else qualifies; anything that could touch the plan stay
 - the intake says `consult`, and the current turn is not itself the planning request;
 - the current turn is the source of no planning field (city, days, dates, party, fixed items ...);
 - no publication hold, no booking ambiguity;
-- the words do not ask for, continue or edit the plan (行程/计划/安排/第二天/改成/itinerary/day 2/swap ...).
+- the words do not ask for, continue or edit the plan (行程/计划/安排/第二天/改成/itinerary/day 2/swap ...);
+- #2807: the words are a plainly factual question (几点/多少钱/怎么去/需要预约吗/开门吗/is/does/how much/what time/
+  can I pay ...) and not a request (把…/挪/多玩/只玩/算了/can we/could you/let's/prefer/as well ...). The word list
+  above cannot hold every way of changing a plan; this turns the fence around: only what is clearly a question about a
+  fact is let through, everything else stays in the plan flow.
 """
 import os
 import re
@@ -32,6 +36,67 @@ _PLAN_WORDS = re.compile(
     r'less walking|fewer|more time|extra|slow(?:er)? down|too (?:much|many|busy|tiring|tired|rushed|long|far|packed))\b|\bday\s*[0-9]|\b(?:first|second|third|fourth|fifth|last)\s+day\b|'
     r'\b(?:swap|replace|change|move|add|remove|drop|skip|cancel|save|continue|keep going|more details?)\b',
     re.I)
+
+
+# #2807: what lets a turn through. A request form anywhere keeps it in the plan flow, even with a question word.
+# English words are delimited by (?<![a-z]) / (?![a-z]) rather than \b, so they also count next to Chinese characters
+# (\b does not fire between a Chinese character and a Latin letter). Curly apostrophes are straightened first.
+_REQUEST = re.compile(
+    r'把|将.{0,10}(?:放|挪|换|改|安|排)|挪|放在|放到|安在|排在|多玩|多待|多呆|多住|多去|都去|少去|少玩|别去|不太想|不想|想去|想看|想玩|想要|'
+    r'我们想|我想|我要|我们要|我们|咱们|算了|休息|晚点|早点|晚一点|早一点|只玩|只去|半天|一整天|整个上午|整个下午|整天|'
+    r'能不能别|可不可以不|可以不去|能不去|帮我|给我|砍|删|替换|保留|缩短|压缩|延长|合并|改天|推迟|延后|提前出发|顺路|'
+    r'比较好|更好|更值得|值得加|有没有必要|有没有可能|有没有办法|哪天|哪一天|出发|'
+    r'再来|再去|还有别的|别的景点|其他景点|推荐|建议|怎么玩|玩几天|待几天|呆几天|几天合适|先去|后去|最后|第一站|'
+    r"(?<![a-z])(?:let'?s|let us|we|we'd|we'll|we're|us|our|ours|i'd|i want|i would|prefer\w*|as well|also|too|"
+    r'shorten\w*|lengthen\w*|leave out|stay(?:ing)? longer|start (?:later|earlier)|first|last|next|recommend\w*|suggest\w*|'
+    r'please|make it|put|more|less|possible|ok|okay|alright|have to|has to|need to go|any way|anyway|room for|which day|'
+    r'better|best|worth|ditch|switch|postpone|delay|enough|both|order|sleep in|on the way|have time|time for|full day|'
+    r'half day|make sense|instead|rather|skip|cut|squeeze|fit)(?![a-z])|'
+    r'(?<![a-z])(?:can|could|would|shall|should|will) (?:we|you|it be)(?![a-z])',
+    re.I)
+_FACT_QUESTION = re.compile(
+    r'几点|几号|多少钱|多少|多久|多长时间|多远|多大|怎么(?:去|走|坐|乘|买|付|办|用|订|约|预约|换|退|联系|叫|打车|过去|到|进)|'
+    r'如何(?:去|走|买|付|办|用|预约)|在哪|哪里|哪儿|哪个|哪家|哪些|什么|啥|为什么|是不是|有没有|需不需要|要不要(?:预约|买票|门票|排队|带|现金|护照)|'
+    r'需要.{0,12}吗|(?:预约|门票|排队|签证|现金|护照|身份证|开门|开放|关门|营业|闭馆|收费|免费|安全|冷|热|下雨|好吃|拥挤|人多|贵|便宜|'
+    r'远|近|允许|能进|能带|能用|可以用|可以带|可以刷|能刷|支持|接受|收|能拍照|可以拍照|有WiFi|有wifi|有信号|能绑|可以绑|能喝|可以喝|'
+    r'能吃|可以吃|叫车|办.{0,6}卡|适合.{0,12}).{0,10}吗|(冷|热|贵|远|近|难|累|挤|辣|安全|方便|好吃|好玩)不\1|[吗呢][？?！!。.\s]*$|[？?]\s*$|'
+    r'有.{0,8}(?:地方|厕所|洗手间|餐厅|吃的|商店|寄存|储物柜|充电).{0,4}吗|'
+    r"^\W*(?:(?:hey|hi|hello|so|and|ok|okay|sorry)\W+)?(?:is|are|was|were|does|do|did|will|has|have)(?![a-z])|"
+    r"(?<![a-z])(?:how much|how many|how long|how far|how do i|how can i|how to|what time|when (?:does|do|is|are)|"
+    r"where (?:is|are|can i|do i)|what(?:'s| is| are| was)|which|why|is it|is there|are there|do i need|does it|should i|"
+    r'any tips|can i (?:pay|use|bring|take photos|buy|get|enter|book|change money|withdraw|charge|drink|find|'
+    r'take (?:a |the )?(?:plane|flight|train|bus|taxi|metro|subway)))(?![a-z])',
+    re.I)
+
+# #2830 review P2-C: a question form alone is not enough ("Is the museum a must?", "是不是去一个就够了"). The words must
+# also name a fact a traveler looks up: hours, price, booking, payment, documents, getting there, safety, weather,
+# what is allowed, food, facilities. Anything else stays in the plan flow.
+_FACT_TOPIC = re.compile(
+    r'几点|多少钱|票价|门票|收费|免费|开门|开放|关门|闭馆|营业|预约|排队|安全|天气|冷|热|下雨|下雪|穿什么|穿啥|好吃|吃什么|辣|'
+    r'怎么(?:去|走|坐|乘|买|付|用|订|预约|打车|过去|到|进|换|退|联系|叫)|如何(?:去|走|买|付|用|预约)|多远|在哪|哪里(?:买|有|可以|能)|'
+    r'支付|付款|付钱|现金|刷卡|支付宝|微信|银联|外国卡|外卡|信用卡|美元|护照|签证|身份证|证件|能带|可以带|能用|可以用|能喝|可以喝|能吃|可以吃|'
+    r'拍照|wifi|WiFi|信号|电话卡|上网|厕所|洗手间|寄存|行李|地铁|公交|打车|出租|叫车|高铁|火车|大巴|机场|退税|换钱|汇率|小费|插座|充电|'
+    r'允许|适合|喂|人多|拥挤|贵|便宜|门口|入口|出口|停运|末班|首班|吃饭|餐厅|交通卡|银行卡|取钱|取现|ATM|atm|卫生间|人均|缆车|索道|开吗|还开|爬多久|挤|英文|菜单|无障碍|轮椅|'
+    r"(?<![a-z])(?:open\w*|clos\w*|hours|ticket\w*|price\w*|cost\w*|fee\w*|free|how much|what time|book\w*|reserv\w*|queue\w*|"
+    r'safe\w*|weather|wear|cold|hot|rain\w*|snow\w*|pay\w*|cash|card\w*|alipay|wechat|didi|passport\w*|visa\w*|id|bring|allowed|'
+    r'photo\w*|wifi|sim|internet|toilet\w*|restroom\w*|bathroom\w*|luggage|metro|subway|bus|buses|taxi\w*|train\w*|'
+    r'airport|flight\w*|planes?|atm|get to|tip|tips|exchange|currency|dollars?|refund\w*|plug\w*|charg\w*|eat|food|spicy|drink\w*|'
+    r'crowded|busy|expensive|cheap|entrance|exit|english|menu\w*|signs?|audio guides?|accessib\w*|wheelchair\w*|last (?:train|bus|metro|subway))(?![a-z])',
+    re.I)
+
+_SENTENCE_END = re.compile(r'[？?。！!；;\n]+')
+
+
+def plain_fact_question(text):
+    """True when the words are clearly a question about a fact and not a request about the plan (#2807)."""
+    straight = text.replace('\u2019', "'").replace('\u2018', "'")
+    if _REQUEST.search(straight) or _PLAN_WORDS.search(text):
+        return False
+    if not _FACT_QUESTION.search(straight):
+        return False
+    # #2830 review: "熊猫基地几点开门？能第一个去吗" asks a fact and then edits the plan. Every sentence must name a fact.
+    sentences = [part for part in _SENTENCE_END.split(straight) if part.strip(' \t,，、')]
+    return bool(sentences) and all(_FACT_TOPIC.search(part) for part in sentences)
 
 
 def planning_consult_enabled():
@@ -57,6 +122,6 @@ def consult_in_planning(intake, text, *, current, planning, booking_unclear, hel
         return False
     if _current_sources(intake, current):
         return False
-    if _PLAN_WORDS.search(text):
+    if not plain_fact_question(text):
         return False
     return planning_consult_enabled()

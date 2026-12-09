@@ -42,6 +42,7 @@ TOPIC_DOMAIN = {
     'departure_tax_refund': 'payment',
     'rail_luggage': 'travel',
     'visa_free_stay_period': 'entry',
+    'stay_overstay': 'entry',   # F-8 #2740: high risk, no grace past review
     # business_guangzhou
     'trade_fair_registration': 'business',
     'venue_transport': 'transport',

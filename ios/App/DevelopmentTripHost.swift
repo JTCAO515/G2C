@@ -134,6 +134,7 @@ private var developmentHostEnvironment: [String: String] {
     let lioTransportRelay: LioTransportRelayClient?
     let lioRoadbookRelay: LioRoadbookRelayClient?
     let lioMenuRelay: LioMenuRelayClient?
+    let lioJourney: LioJourneyClient?
     #endif
     let messages: DevelopmentMessageHost
     #if DEBUG
@@ -260,6 +261,8 @@ private var developmentHostEnvironment: [String: String] {
         // MENU.1 replies are capped at 256 KB by the client; the menu photo is the request body.
         lioMenuRelay = LioMenuRelayClient.internalBeta(endpoint: endpoint, isCurrent: relaySessionIsCurrent,
                                                        bearer: relayBearer)
+        // JOURNEY@1 (#2644): replies carry a whole Trip; the client caps them at 4.5 MB.
+        lioJourney = LioJourneyClient.internalBeta(endpoint: endpoint, isCurrent: relaySessionIsCurrent, bearer: relayBearer)
         if tripEditingProfile != nil {
             lioTripLibrary = LioTripLibrary(list: {
                 var rows: [StructuredTripSummary] = []

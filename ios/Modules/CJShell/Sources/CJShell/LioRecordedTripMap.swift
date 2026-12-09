@@ -1,5 +1,6 @@
 #if os(iOS)
 import CJTripClient
+import CJLioUser
 import SwiftUI
 
 /// User-facing controls over the existing read-only MapKit canvas.
@@ -40,6 +41,7 @@ public struct LioRecordedTripMap: View {
                         Link(language.text("Apple Maps legal information", "Apple 地图法律信息"),
                              destination: URL(string: "https://www.apple.com/legal/internet-services/maps/")!)
                             .frame(minHeight: 44)
+                            .lioExternalLink()
                     }
                 }
             }

@@ -97,7 +97,8 @@ def from_arrival(rules=None):
         if cap is not None and cap <= checked:
             continue  # already over when it was checked: no card, as entry_reply lists only policies in force
         key = card_keys.policy_key(policy)
-        listed = [row['name'] for row in rules['countries'] if policy['id'] in row['policies']]
+        listed_rows = [row for row in rules['countries'] if policy['id'] in row['policies']]
+        listed = [row['name'] for row in listed_rows]
         title = _policy_line(policy, 'zh')[:-1] + f'，名单 {len(listed)} 国）', \
             (_policy_line(policy, 'en')[:-1] + f', {len(listed)} countries listed)').capitalize()
         cards.append(FactCard(
@@ -110,7 +111,8 @@ def from_arrival(rules=None):
                   ['Countries: ' + ', '.join(name['en'] for name in listed)]),
             _pair(['名单外国家是否适用'], ['whether it applies to a country not on the list']),
             _sourced(policy['sources']), official, ENTRY_HOTLINE, checked, None,
-            min(review_on, cap) if cap else review_on, _hard(key, review_on, cap=cap)))
+            min(review_on, cap) if cap else review_on, _hard(key, review_on, cap=cap),
+            countries=tuple(row['code'] for row in listed_rows)))
     for country in rules['countries']:
         key = card_keys.check(f'entry.country.{country["code"].lower()}')
         checked = _day(country['checked_at'])
@@ -140,7 +142,7 @@ def from_arrival(rules=None):
             _pair([], []), _pair(exceptions_zh, exceptions_en),
             _pair([country['name']['zh']], [country['name']['en']]), unknown,
             sources or official, official, ENTRY_HOTLINE, checked, None,
-            country_review, _hard(key, country_review)))
+            country_review, _hard(key, country_review), countries=(country['code'],)))
     card = rules['arrival_card']
     key = card_keys.check('entry.arrival_card')
     cards.append(FactCard(
@@ -207,18 +209,19 @@ def from_attractions(doc=None):
             _pair(rule['notes']['zh'], rule['notes']['en']),
             _pair([f'{rule["city"]["zh"]}·{rule["name"]["zh"]}'], [f'{rule["name"]["en"]}, {rule["city"]["en"]}']),
             _pair(unknown_zh, unknown_en), _urls(rule['sources']), (CardSource(channel['url'], dict(channel['name'])),),
-            None, _day(rule['checked_on']), None, review_on, _hard(key, review_on), values))
+            None, _day(rule['checked_on']), None, review_on, _hard(key, review_on), values,
+            cities=(rule['id'].split('.')[0],), names=(rule['name']['zh'], rule['name']['en'], *rule['aliases'])))
     return cards
 
 
 # Text entries: visitor, travel, business -----------------------------------------------------------------------------
 
-def _text_card(key, source_id, title, entry, covers, unknown):
+def _text_card(key, source_id, title, entry, covers, unknown, cities=()):
     sources = _urls(entry['source_urls'])
     review_on = _day(entry['expires_on'])
     return FactCard(key, source_id, title, {'zh': entry['text_zh'], 'en': entry['text_en']}, _pair([], []), _pair([], []),
                     covers, unknown, sources, sources[:1], ENTRY_HOTLINE if key.startswith('entry.') else None,
-                    _day(entry['checked_on']), None, review_on, _hard(key, review_on))
+                    _day(entry['checked_on']), None, review_on, _hard(key, review_on), cities=tuple(cities))
 
 
 def from_travel(doc=None):
@@ -232,7 +235,7 @@ def from_business(doc=None):
     city = doc['city']
     return [_text_card(card_keys.text_entry_key(entry['topic'], entry['id'], 'business.'), f'business:{entry["id"]}',
                        dict(entry['title']), entry, _pair([f'商务：{city}'], [f'business: {city}']),
-                       _pair(['其他城市的情况'], ['other cities'])) for entry in doc['entries']]
+                       _pair(['其他城市的情况'], ['other cities']), (city,)) for entry in doc['entries']]
 
 
 _VISITOR_TITLES = {
@@ -271,7 +274,8 @@ def from_visitor(directory=None):
             title = _VISITOR_TITLES[entry.topic]
             cards.append(_text_card(card_keys.text_entry_key(entry.topic, entry.entry_id, 'visitor.'),
                                     f'visitor:{entry.entry_id}', {'zh': title[0], 'en': title[1]},
-                                    entry.public_value(), covers, unknown))
+                                    entry.public_value(), covers, unknown,
+                                    () if set(entry.cities) == visitor.CITIES else entry.cities))
     return cards
 
 
