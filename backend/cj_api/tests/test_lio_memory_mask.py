@@ -23,8 +23,10 @@ def given(*ids, complete=True):
 
 class Db:
     """A scope's rows; `execute` answers the mask's own statements by their text."""
-    def __init__(self, *, epoch=3, items=None, actions=(), fenced=(), origins=None, records=None, replies=None):
+    def __init__(self, *, epoch=3, items=None, actions=(), fenced=(), origins=None, records=None, replies=None,
+                 receipts=()):
         self.epoch, self.items, self.actions, self.fenced = epoch, dict(items or {}), list(actions), set(fenced)
+        self.receipts = list(receipts)   # earlier message ids of this conversation, for the fence scan
         self.origins, self.records, self.replies = dict(origins or {}), dict(records or {}), dict(replies or {})
         self.after_read = None
 
@@ -44,6 +46,8 @@ class Db:
             return [(d,) for d in self.fenced]
         if "status='active'" in sql:
             return [(i,) for i, s in self.items.items() if s == 'active']
+        if sql.startswith('SELECT message_id,sequence,input_sha256 FROM cj_message_receipt'):
+            return [(mid, int(mid[1:]), '0' * 64) for mid in self.receipts]
         if 'origin_refs' in sql:
             return [(json.dumps([ref(mid) for mid in mids]),) for item, mids in self.origins.items()
                     if self.items.get(item) in ('disabled', 'withdrawn')]
@@ -98,20 +102,45 @@ class Decision(unittest.TestCase):
                 records={'m1': [given('a', complete=False)], 'm2': [GIVEN_EFFECT + 'x'], 'm3': [given('a')]})
         self.assertEqual(m.read_mask(db, BINDING, REFS[:3]).withheld, {'m1', 'm2'})
 
-    def test_last_record_of_a_run_counts(self):
-        db = Db(items={'a': 'active', 'b': 'withdrawn'}, records={'m1': [given('b'), given('a')]})
-        self.assertEqual(m.read_mask(db, BINDING, REFS[:1]).withheld, frozenset())
+    def test_every_record_of_a_run_counts(self):
+        db = Db(items={'a': 'active', 'b': 'withdrawn'}, records={'m1': [given('b'), given('a')], 'm2': [given('a'), given('a')],
+                                                                 'm3': [given('a'), GIVEN_EFFECT + 'x']})
+        self.assertEqual(m.read_mask(db, BINDING, REFS[:3]).withheld, {'m1', 'm3'})
 
     def test_fenced_original_is_dropped_and_origin_of_stopped_item_masked(self):
         db = Db(items={'a': 'active', 'b': 'withdrawn'}, fenced={m.ref_digest(ref('m1'))}, origins={'b': ['m2', 'm1']},
-                records={mid: [given('a')] for mid in IDS})
+                records={mid: [given('a')] for mid in IDS}, receipts=IDS)
         mask = m.read_mask(db, BINDING, REFS)
         self.assertEqual((mask.dropped, mask.masked), ({'m1'}, {'m2'}))
-        self.assertEqual(mask.withheld, {'m1', 'm2'})
+        # Review of #2726: every later reply may repeat the erased or stopped words, whatever Memory it was given.
+        self.assertEqual(mask.withheld, {'m1', 'm2', 'm3', 'm4'})
         texts, refs = m.apply_to_originals(mask, ('t1', 't2', 't3', 't4', 'now'), REFS, 'zh')
         self.assertEqual(texts, (m.PLACEHOLDER['zh'], 't3', 't4', 'now'))
         self.assertEqual([r['message_id'] for r in refs], ['m2', 'm3', 'm4'])
         self.assertEqual(m.apply_to_originals(mask, ('t1', 't2', 't3', 't4', 'now'), REFS, 'en')[0][0], m.PLACEHOLDER['en'])
+
+    def test_a_reply_after_a_stopped_origin_is_withheld_even_given_only_active_memory(self):
+        # M2 says "no spicy food"; R3 (given nothing) answers "since you avoid spicy food ..."; X is then saved from M2
+        # and stopped. R3 must not reach the model; R1, before the origin, may.
+        db = Db(items={'keep': 'active', 'x': 'disabled'}, origins={'x': ['m2']},
+                records={'m1': [given('keep')], 'm2': [given()], 'm3': [given()], 'm4': [given('keep')]})
+        mask = m.read_mask(db, BINDING, REFS)
+        self.assertEqual((mask.masked, mask.withheld), ({'m2'}, {'m2', 'm3', 'm4'}))
+
+    def test_an_origin_or_erased_original_before_the_window_still_counts(self):
+        window = REFS[2:]                                   # m3, m4 only; the origin m1 slid out
+        db = Db(items={'keep': 'active', 'x': 'withdrawn'}, origins={'x': ['m1']},
+                records={mid: [given('keep')] for mid in IDS})
+        self.assertEqual(m.read_mask(db, BINDING, window).withheld, {'m3', 'm4'})
+        erased = Db(items={'keep': 'active'}, fenced={m.ref_digest(ref('m1'))}, receipts=IDS,
+                    records={mid: [given('keep')] for mid in IDS})
+        mask = m.read_mask(erased, BINDING, window)
+        self.assertEqual((mask.dropped, mask.withheld), (frozenset(), {'m3', 'm4'}))
+        # Origins in another conversation or generation do not reach this one.
+        other = Db(items={'keep': 'active', 'x': 'withdrawn'}, origins={'x': ['m1']},
+                   records={mid: [given('keep')] for mid in IDS})
+        self.assertEqual(m.read_mask(other, SimpleNamespace(**dict(vars(BINDING), generation='g2')), window).withheld,
+                         frozenset())
 
     def test_a_failed_read_gives_none(self):
         from psycopg import OperationalError

@@ -50,6 +50,14 @@ def test_guard_filter_and_nothing_given(on):
     assert g.parse_given(g.given_effect(run(['a']), given=False)) == []
 
 
+def test_an_item_outside_the_snapshot_or_the_id_form_records_nothing(on):
+    # Review of #2726: never a complete record that silently skipped an item the model was given.
+    assert g.given_effect(run(['a'], payload_ids=['a', 'z'])) is None
+    assert g.given_effect(run(['bad id with spaces'])) is None
+    assert g.given_effect(run(['x' * 300])) is None
+    assert g.parse_given(g.given_effect(run(['history-item-v1:' + '0' * 64]))) == [g.item_digest('history-item-v1:' + '0' * 64)]
+
+
 def test_unreadable_payload_records_nothing(on):
     broken = SimpleNamespace(payload=b'not json', snapshot=SimpleNamespace(items=()))
     assert g.given_effect(broken) is None and g.given_effect(None) is None

@@ -12,7 +12,9 @@ given which item. That rule stays as the fallback; with the switch on it is narr
   reply with no record (older answers, planning answers) falls back to the old rule: withheld once the account ever
   stopped any item.
 * An earlier traveler message that is the origin of a stopped item (`cj_memory_history_origin`) is replaced by a fixed
-  placeholder, and its reply is withheld. The whole message, not the clause: the clause's position is not stored yet
+  placeholder, and its reply is withheld. So is every later reply of the same conversation (review of #2726): a reply may
+  repeat the traveler's words it saw, whatever Memory it was given. The same holds from the first erased original on,
+  inside the answer window or before it. The whole message, not the clause: the clause's position is not stored yet
   (R-1a #2665 adds it).
 * An earlier traveler message under the erasure fence (`cj_memory_erasure_fence` kind `message`, the erased item's
   original evidence) is left out of the context together with its reply and its source reference, so the publication
@@ -70,12 +72,30 @@ def read_mask(database, binding, refs):
                 (digest,)).fetchall()}
             active = {item_digest(row[0]) for row in db.execute(
                 "SELECT item_id FROM cj_memory_item WHERE scope=%s AND status='active'", (scope,)).fetchall()}
-            origins = set()
+            origins, cutoff = set(), None
             for (values,) in db.execute(
                     "SELECT o.origin_refs FROM cj_memory_history_origin o JOIN cj_memory_item i USING(scope,item_id) "
                     "WHERE o.scope=%s AND i.status IN ('disabled','withdrawn')", (scope,)).fetchall():
                 values = json.loads(values) if type(values) is str else values
-                origins.update(ref['message_id'] for ref in values if type(ref) is dict and type(ref.get('message_id')) is str)
+                for ref in values:
+                    if type(ref) is not dict or type(ref.get('message_id')) is not str:
+                        continue
+                    origins.add(ref['message_id'])
+                    if (ref.get('conversation_id'), ref.get('generation')) == (binding.conversation_id, binding.generation):
+                        sequence = ref.get('sequence')
+                        if type(sequence) is not int:
+                            raise ValueError('origin sequence')
+                        cutoff = sequence if cutoff is None else min(cutoff, sequence)
+            if fenced:
+                # Every earlier original of this conversation, inside the window or not, against the fence.
+                for message_id, sequence, input_sha256 in db.execute(
+                        'SELECT message_id,sequence,input_sha256 FROM cj_message_receipt WHERE scope=%s '
+                        'AND conversation_id=%s AND generation=%s AND sequence<%s',
+                        (scope, binding.conversation_id, binding.generation, binding.message_sequence)).fetchall():
+                    ref = dict(conversation_id=binding.conversation_id, generation=binding.generation,
+                               message_id=message_id, sequence=sequence, input_sha256=input_sha256)
+                    if ref_digest(ref) in fenced:
+                        cutoff = sequence if cutoff is None else min(cutoff, sequence)
             ever_stopped = db.execute(
                 "SELECT EXISTS(SELECT 1 FROM cj_memory_item WHERE scope=%(scope)s AND status IN ('disabled','withdrawn')) "
                 "OR EXISTS(SELECT 1 FROM cj_memory_management_action WHERE scope=%(scope)s AND operation IN ('pause','withdraw')) "
@@ -88,13 +108,22 @@ def read_mask(database, binding, refs):
                     "AND e.kind='effect_committed' AND e.value LIKE %s ORDER BY m.sequence,e.sequence",
                     (scope, binding.conversation_id, binding.generation, binding.message_sequence, ids,
                      GIVEN_EFFECT + '%')).fetchall():
-                records[message_id] = parse_given(value)       # the last record counts; an unreadable one is None
+                # Every record of the RUN counts (their union); one unreadable record makes the whole RUN None.
+                given = parse_given(value)
+                if message_id in records and (records[message_id] is None or given is None):
+                    records[message_id] = None
+                else:
+                    records[message_id] = (records.get(message_id) or []) + given if given is not None else None
     except (DatabaseError, ValueError, TypeError, KeyError) as error:
         _audit.info('LIO_MEMORY_MASK_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
         return None
     dropped = frozenset(ref['message_id'] for ref in refs if ref_digest(ref) in fenced)
     masked = frozenset(mid for mid in ids if mid in origins) - dropped
     withheld = set(dropped | masked)
+    if cutoff is not None:
+        # A reply may repeat any earlier traveler message it saw, not only the Memory it was given: from the first
+        # origin of a stopped item or erased original of this conversation on, no reply is used.
+        withheld.update(ref['message_id'] for ref in refs if ref['sequence'] >= cutoff)
     for mid in ids:
         given = records.get(mid)
         if given is None:

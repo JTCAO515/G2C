@@ -40,19 +40,22 @@ def mask_enabled():
 
 def given_item_ids(run, keep=None):
     """Ids of the items `run.payload` carried, in payload order, mapped through the run's own snapshot; `keep` filters the
-    snapshot commands (the guard's filter). None when the payload cannot be read: nothing is then recorded."""
+    snapshot commands (the guard's filter: an item it removed was not given). None when the payload cannot be read, or
+    one of its items is not in the snapshot or has an id outside the item id form: nothing is then recorded, and that
+    reply keeps the old rule."""
     try:
         payload = json.loads(bytes(run.payload).decode('utf-8'))
         sources = [item['source_id'] for item in payload['items']]
-        by_source = {item.command.source_id: item.command.item_id for item in run.snapshot.items
-                     if keep is None or keep(item.command)}
+        commands = {item.command.source_id: item.command for item in run.snapshot.items}
     except Exception:
         return None
     ids = []
     for source in sources:
-        item_id = by_source.get(source)
-        if type(item_id) is str and _ITEM_ID.fullmatch(item_id) and item_id not in ids:
-            ids.append(item_id)
+        command = commands.get(source)
+        if command is None or type(command.item_id) is not str or not _ITEM_ID.fullmatch(command.item_id):
+            return None
+        if (keep is None or keep(command)) and command.item_id not in ids:
+            ids.append(command.item_id)
     return ids
 
 
