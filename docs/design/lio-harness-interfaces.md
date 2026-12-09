@@ -32,8 +32,8 @@ handle_turn(request: TurnRequest, ports: Ports, *, disabled_checks=frozenset()) 
 | 4 装配 | `facts.collect_cards(...)`、`context.assemble(request, state, route, tools, cards)` | → `Context` |
 | 5 循环 | `loop.run_loop(context, route, ports, request, state, effort=, calls=, ran=)` | → `Draft` |
 | 6 校验 | `verify.verify(draft, request, state, route, cards, checks=, disabled=)` | → `tuple[CheckResult]` |
-| 失败处理 | `failure.decide(attempt, problems)` | → `Retry(feedback, effort)` 或 `GiveConservative()` |
-| 7 编排 | `compose.compose(text, lead=, draft_sources=, cards=, conservative=)` | → `Reply` |
+| 失败处理 | `failure.decide(attempt, problems, effort=)`；用完重试后 `failure.conservative(...)` | → `Retry(feedback, effort)` 或 `GiveConservative()`；→ `Conservative(text, tier, cards, sources)` |
+| 7 编排 | `compose.compose(text, lead=, draft_sources=, cards=, conservative=, show=)` | → `Reply` |
 | 8 写回与追踪 | `ports.state.commit(request, result)`、`ports.trace.record(trace)` | — |
 
 `TurnResult.kind` 只有两种：`reply`（新链路答了）和 `declined`（退回旧链路，`reason` 是 `legacy_intent` 或 `no_program`）。
@@ -68,10 +68,12 @@ Usage(prompt_tokens, completion_tokens, cache_hit_tokens=None, cache_miss_tokens
 ToolCall(id, name, arguments)                            # arguments 是模型给的原始 JSON 文本
 ToolResult(content, ok=True, sources=())
 
-Problem(code, message, severity='retry', effort=None)    # message 是写给要重试的模型看的具体错误
+Problem(code, message, severity='retry', effort=None, quote=None)
+    # message 是写给要重试的模型看的具体错误；effort 是档位或 'down'（比失败那次低一档）；quote 是被拦的原句
 CheckResult(key, problems)
 Draft(text, sources, steps, finish, tool_names, transcript)
-Reply(text, sources=(), cards=(), conservative=False)
+Reply(text, sources=(), cards=(), conservative=False)    # cards 是 ShowCard
+ShowCard(kind, zh, gloss, original='')                  # 可出示的卡：zh 给中国人看，gloss 用旅客的语言说明用途，original 是旅客这句话原文
 TurnResult(kind, reply=None, reason=None, trace={})
 ```
 
@@ -100,7 +102,7 @@ Ports(state, model, tools, trace=None, programs={}, classify=None, memory_intent
 ```
 
 - `ModelPort.complete` 抛出的计量、授权、预算类异常，新链路不吞，原样抛给宿主，RUN 的终态仍由 worker 决定。
-- `ToolPort.call`：模型能照着改的失败，返回 `ToolResult(ok=False, content=错误说明)`，不抛异常。
+- `ToolPort.call`：模型能照着改的失败，返回 `ToolResult(ok=False, content=错误说明)`，或抛 `ports.ToolFailed(错误说明)`，循环把它转成 `ok=False`，这一轮继续；其他异常（计量、授权）原样抛给宿主。
 - `programs`：程序类意图的处理函数，`{意图键: (request, state) -> Reply | None}`。没有处理函数或返回 `None`，这一轮退回旧链路。
 - `classify`：规则都没认出来时的那一次轻量模型调用，`(request, state) -> 意图键`。不给就走通用路径。它只能在 `model` 通道的行里选：不能打开高风险固定通道，不能造出表里没有的意图，也不能把消息退回旧链路或交给程序（退回只由规则决定，所以退回之前不会花模型调用）。
 - `memory_intent`：记忆线的识别函数，`(request, state) -> 'memory_command' | 'memory_query' | None`。约定：只有整句话就是记忆指令、没有别的请求时才返回键；它排在护栏、入境政策和行程之后，抢不走这三类。不给就没有任何消息算记忆指令。新链路自己不为“记住、忘掉、删掉”写关键词（两轮审查都在这里找到误判）。
@@ -195,12 +197,20 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 
 | 要做的事 | 挂在哪 |
 |---|---|
-| 带原因重试、重试上限 | `failure.decide(attempt, problems, max_retries=)`；`MAX_RETRIES` 现在是 1 |
-| 保守回答、可出示的询问卡 | 替换 `failure.conservative_text` 和 `turn.handle_turn` 里 `GiveConservative` 那一支；询问卡放进 `Reply.cards` |
-| 工具出错给能照着改的说明 | 工具自身的错误在 `ToolPort.call` 返回 `ToolResult(ok=False)`；链路层的拦截在 `loop.gated`（没确认城市、意图不允许、同一查询已查过、超过每轮 8 次或每步 4 次） |
-| 空回答检测并降一档 | `verify._not_empty` 报 `Problem('empty_answer', effort='low')`，`decide` 把档位带给下一次 `run_loop` |
+| 带原因重试、重试上限 | `failure.decide(attempt, problems, max_retries=, effort=)`；`MAX_RETRIES` 是 1；`severity='block'` 的问题不重试 |
+| 保守回答、可出示的询问卡 | `failure.conservative(...)`，三级，见下；询问卡是 `ShowCard`，放进 `Reply.cards` |
+| 工具出错给能照着改的说明 | 工具自身的错误在 `ToolPort.call` 返回 `ToolResult(ok=False)` 或抛 `ToolFailed`；链路层的拦截在 `loop.gated`（工具名不存在、意图不允许、没确认城市、同一查询已查过、超过每轮 8 次或每步 4 次）和 `loop.malformed`（参数不是一个 JSON 对象）；同一查询失败过再查，回 `FAILED_BEFORE`，不再说“用前面的结果” |
+| 空回答、截断检测并降一档 | `verify._not_empty` 报 `empty_answer`、`truncated`（`finish='length'` 且有半截正文）、`step_limit`；前两种 `effort='down'`，`decide` 按失败那次的档位降一级（`max→high→low`）。`low` 是最低档，`intents.0` 每行都是 `low`，所以现在重试仍在 `low`；重试时放宽输出额度在真实端口（#2687）做。`content_filter`（服务商审核拦截）报 `block`，不重试 |
 
-骨架已有的行为：工具失败不让整轮作废；同一查询不查第二遍，每轮最多 8 次工具（沿用旧链路的额度）；空回答重试一次并降到 low；两次都不行给保守回答，RUN 不失败；最后一步还要查工具时，告诉模型用已有结果回答。
+保守回答（`TurnResult.trace['outcome']` 仍是 `conservative`，另记 `trace['conservative_tier']`）：
+
+| 级 | 什么时候 | 旅客看到什么 |
+|---|---|---|
+| `trimmed` | 剩下的问题全是可删的（`unsourced_fact`、`absolute_claim`），且每条的 `quote` 在草稿里是一整句 | 每句只删一处，再按本轮全部来源查一遍，通过且剩下的有字可读，就用它，加一句“有些细节我没能核实，先略去了”；事实卡和查询的来源照带 |
+| `ask_card` | 意图在 `failure.ASK_NEARBY`（交通、付款、吃饭、通用）且已确认城市，且不是服务商审核拦下的（`content_filter`） | 一句说明不确定，加一张 `ShowCard`：按意图写好的中文固定句子＋旅客这句话原文（`failure.masked` 遮掉五位以上数字的词、邮箱、七位以上数字的电话样式）；不调模型，不放旅客资料。卡上只有开头是中文，具体问题仍是旅客的原话；中文旅客也拿到同一张卡。逐句翻成中文要调模型，留给 U 线 #2662 定 |
+| `official` | 意图在 `failure.ASK_OFFICIAL`（入境政策）且本轮事实卡带官方渠道 | 一句说明不确定，列出事实卡来源里的渠道名和链接；代码里不写电话和网址 |
+| `plain` | 其余（没确认城市、天气、没有事实卡） | 骨架原来那句话 |
+| `fixed` | 固定通道（紧急） | 审过的固定话术本身，不加别的 |
 
 ### M-5（#2656）：输出校验与写操作
 
