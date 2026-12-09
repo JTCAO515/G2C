@@ -110,8 +110,18 @@ def _cut_once(text, quote):
     if at < 0:
         return None
     before, after = text[:at], text[at + len(quote):]
-    starts = not before or before[-1].isspace() or before[-1] in SENTENCE_ENDS
-    ends = quote[-1] in SENTENCE_ENDS or not after or after[0] == '\n'
+    # Starts a sentence: nothing but spaces since the last sentence end or line break ("is not open on Mondays." is
+    # the end of a sentence, not one).
+    head = before.rstrip(' \t')
+    starts = not head or head[-1] == '\n' or head[-1] in SENTENCE_ENDS
+    # Ends one: a Chinese end mark, an English one followed by a space or the end ("It takes 3." is not a sentence of
+    # "It takes 3.5 hours."), or the end of a line.
+    if quote[-1] in '。！？':
+        ends = True
+    elif quote[-1] in '.!?':
+        ends = not after or after[0].isspace()
+    else:
+        ends = not after or after[0] == '\n'
     if not (starts and ends):
         return None
     if before.endswith('\n') and after.startswith('\n'):
@@ -124,52 +134,60 @@ def trim(text, problems):
     trimmable, no quote, or the quote is not a whole sentence of the text. '' when nothing worth reading is left."""
     if not problems or any(p.code not in TRIMMABLE or not p.quote for p in problems):
         return None
-    for problem in problems:
-        text = _cut_once(text, problem.quote)
+    for quote in dict.fromkeys(problem.quote.strip() for problem in problems):  # one sentence named twice is cut once
+        text = _cut_once(text, quote)
         if text is None:
             return None
     text = '\n'.join(' '.join(line.split()) for line in text.splitlines()).strip()
     return text if any(ch.isalpha() for ch in text) else ''
 
 
-_PHONE_CHARS = frozenset('0123456789 -+()')
+_PHONE_CHARS = frozenset('0123456789 -+()/')
+# Full-width digits and letters (Ｅ１２３…) read as their ASCII forms before anything is looked for.
+_HALF = {code: code - 0xFEE0 for code in range(0xFF01, 0xFF5F)}
 _TOKEN_CHARS = frozenset('@._-')
+
+
+def _spans(text, member, hide):
+    """(start, end) of each maximal run of characters for which `member` holds, when `hide(run)` says so."""
+    spans, start = [], None
+    for index, ch in enumerate(text + '\0'):
+        if index < len(text) and member(ch):
+            start = index if start is None else start
+        elif start is not None:
+            if hide(text[start:index]):
+                spans.append((start, index))
+            start = None
+    return spans
 
 
 def masked(text):
     """The traveler's message as it may go on a card for a stranger: a word with five or more digits (passport, ID,
-    booking numbers), an email address, and a phone-like run with seven or more digits become ***."""
-    out, word = [], []
+    booking numbers), an email address, and a phone-like run with seven or more digits (spaces, dashes, slashes or
+    brackets between them) become ***. Full-width letters and digits count as their ASCII forms; everything that is not
+    hidden is shown exactly as written."""
+    norm = text.translate(_HALF)  # one character for one, so positions match
 
-    def flush():
-        value = ''.join(word)
-        core = value.rstrip('.-_')  # a full stop after a number belongs to the sentence
-        hidden = sum(ch.isdigit() for ch in core) >= 5 or ('@' in core and '.' in core)
-        out.append('***' + value[len(core):] if hidden else value)
-        word.clear()
-    for ch in text:
-        if ch.isascii() and (ch.isalnum() or ch in _TOKEN_CHARS):
-            word.append(ch)
-        else:
-            flush()
-            out.append(ch)
-    flush()
-    text, out, run = ''.join(out), [], []
+    def word(run):
+        core = run.rstrip('.-_')  # a full stop after a number belongs to the sentence
+        return sum(ch.isdigit() for ch in core) >= 5 or ('@' in core and '.' in core)
 
-    def close():
-        value = ''.join(run)
-        if sum(ch.isdigit() for ch in value) >= 7:
-            core = value.strip()
-            value = value[:len(value) - len(value.lstrip())] + '***' + value[len(value.rstrip()):] if core else value
-        out.append(value)
-        run.clear()
-    for ch in text:
-        if ch in _PHONE_CHARS:
-            run.append(ch)
-        else:
-            close()
-            out.append(ch)
-    close()
+    def phone(run):
+        return sum(ch.isdigit() for ch in run) >= 7
+    hidden = [(a, a + len(norm[a:b].rstrip('.-_'))) for a, b in
+              _spans(norm, lambda ch: ch.isascii() and (ch.isalnum() or ch in _TOKEN_CHARS), word)]
+    for a, b in _spans(norm, lambda ch: ch in _PHONE_CHARS, phone):
+        run = norm[a:b]
+        hidden.append((a + len(run) - len(run.lstrip()), b - (len(run) - len(run.rstrip()))))
+    out, at = [], 0
+    for a, b in sorted(hidden):
+        if a < at:  # inside a span already hidden
+            if b > at:
+                at = b
+            continue
+        out += [text[at:a], '***']
+        at = b
+    out.append(text[at:])
     return ''.join(out)
 
 

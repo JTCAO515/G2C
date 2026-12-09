@@ -11,11 +11,13 @@ struct LioConsulateDirectoryView: View {
             switch Self.directory {
             case .success(let entries):
                 let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
-                let matches = query.isEmpty ? entries : entries.filter { $0.matches(query) }
+                let matches = LioConsulateDirectory.ordered(query.isEmpty ? entries : entries.filter { $0.matches(query) },
+                                           in: language)
                 if matches.isEmpty {
                     Text(language.text("No matching consulates. Try another country, city or district.",
                                        "没有找到匹配的总领馆，请换一个国家、城市或领区。"))
                         .foregroundStyle(LioTheme.inkSecondary)
+                        .lioRow()
                 }
                 ForEach(matches) { entry in
                     NavigationLink {
@@ -31,12 +33,17 @@ struct LioConsulateDirectoryView: View {
                         .frame(minHeight: 44, alignment: .leading)
                     }
                     .accessibilityIdentifier("lio.support.consulate." + entry.source.lastPathComponent)
+                    .lioRow()
                 }
             case .failure:
                 Text(language.text("Consulate information is unavailable.", "暂时无法显示总领馆目录。"))
                     .foregroundStyle(LioTheme.inkSecondary)
+                    .lioRow()
             }
         }
+        // R1 G1 (#2780): the Ask Lio background with `surface` rows, not the system's grey grouped list.
+        .lioPage()
+        .lioNavigationBarBackground()
         .searchable(text: $search, prompt: language.text("Country, city or district", "国家、城市或领区"))
         .navigationTitle(language.text("Consulates General", "总领馆"))
         .navigationBarTitleDisplayMode(.inline)
@@ -96,7 +103,8 @@ private struct LioConsulateDetailView: View {
             .padding(18)
         }
         .foregroundStyle(LioTheme.ink)
-        .background(LioTheme.paper)
+        .lioPageCanvas()
+        .lioNavigationBarBackground()
         .navigationBarTitleDisplayMode(.inline)
     }
 }

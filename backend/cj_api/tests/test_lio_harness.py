@@ -355,7 +355,7 @@ class Turn(unittest.TestCase):
         self.assertEqual([tool['function']['name'] for tool in request.tools], list(intents.TOOL_NAMES))
         trace = wired.trace.records[0]
         self.assertEqual((trace['chain'], trace['prompt'], trace['intents'], trace['outcome']),
-                         ('harness.0', 'lio-system.1', 'intents.0', 'answered'))
+                         ('harness.0', 'lio-system.1', intents.TABLE_VERSION, 'answered'))
         self.assertEqual(trace['route']['intent'], 'general')
         json.dumps(trace)  # the whole record is plain JSON
 
@@ -440,8 +440,37 @@ class Turn(unittest.TestCase):
         from cj_message.lio_safety import supplement
         text = 'I lost my passport in a taxi'
         other = TurnRequest('run-1', 'scope-1', 'message-1', text, 'ko', DAY)
-        self.assertEqual(fixed_lines(other), supplement(text, '', 'en').strip())
-        self.assertTrue(fixed_lines(other))
+        self.assertEqual(fixed_lines(other, Gate('emergency')), supplement(text, '', 'en').strip())
+        self.assertTrue(fixed_lines(other, Gate('emergency')))
+
+    def test_a_declined_request_gets_the_reviewed_sentence_and_no_model_call(self):
+        """#2661: the gate turns a request down; the answer is the reviewed sentence, word for word."""
+        from unittest import mock
+        declined = Gate('decline', ('some_key',))
+        with mock.patch('cj_api.lio_harness.turn.safety_gate', return_value=declined), \
+                mock.patch('cj_api.lio_harness.turn.fixed_lines', return_value='I can’t help with that.') as lines:
+            wired = ports([])
+            result = handle_turn(ask('anything at all'), wired)
+        self.assertEqual((result.reply.text, result.reply.conservative, wired.model.requests), ('I can’t help with that.', False, []))
+        self.assertEqual(lines.call_args.args[1], declined)
+        self.assertEqual((result.trace['route']['intent'], result.trace['route']['channel'], result.trace['route']['by'],
+                          result.trace['outcome']), ('decline', 'fixed_only', 'gate', 'fixed'))
+        self.assertEqual(len(wired.state.committed), 1)
+        # Until #2661 writes the sentence there is none: the traveler gets the conservative answer, still without a model call.
+        with mock.patch('cj_api.lio_harness.turn.safety_gate', return_value=declined):
+            wired = ports([])
+            result = handle_turn(ask('anything at all'), wired)
+        self.assertEqual((result.reply.conservative, wired.model.requests, result.trace['outcome']), (True, [], 'conservative'))
+        self.assertTrue(result.reply.text)
+
+    def test_only_the_gate_declines(self):
+        # An emergency comes first; neither an entry point, the light call nor the memory recogniser can open the row.
+        self.assertEqual(router.route_intent(ask('q'), TurnState(), Gate('decline')).intent.key, 'decline')
+        self.assertEqual(router.route_intent(ask('q', entry='payment'), TurnState(), Gate('decline')).intent.key, 'decline')
+        self.assertEqual(router.route_intent(ask('q', entry='decline'), TurnState(), Gate()).intent.key, 'general')
+        self.assertEqual(routed('故宫值得去吗', classify=lambda request, state: 'decline').intent.key, 'general')
+        self.assertEqual(routed('故宫值得去吗', memory_intent=lambda request, state: 'decline').intent.key, 'general')
+        self.assertEqual(safety_gate(ask('故宫值得去吗'), TurnState()).risk, None)
 
     def test_an_empty_answer_is_retried_once_one_level_down(self):
         empty = ModelTurn('', finish='length', usage=Usage(900, 1536, cache_hit_tokens=700, cache_miss_tokens=200))
@@ -641,10 +670,11 @@ class Failure(unittest.TestCase):
         self.assertEqual(len(wired.model.requests), 1)
         self.assertEqual((result.reply.text, result.reply.conservative), (failure.CONSERVATIVE['zh'], True))
         self.assertEqual([c['codes'] for c in result.trace['attempts'][0]['checks'] if not c['passed']], [['content_filter']])
-        from cj_api.lio_harness.gate import fixed_lines
-        emergency = handle_turn(ask('I lost my passport in a taxi'), ports([stopped]))
+        from cj_api.lio_harness.gate import fixed_lines, safety_gate
+        lost = ask('I lost my passport in a taxi')
+        emergency = handle_turn(lost, ports([stopped]))
         self.assertEqual((emergency.reply.text, emergency.trace['conservative_tier']),
-                         (fixed_lines(ask('I lost my passport in a taxi')), 'fixed'))
+                         (fixed_lines(lost, safety_gate(lost, TurnState())), 'fixed'))
 
     def test_a_blocking_problem_is_not_retried(self):
         with self.checks(flagging('leak', 'secret', severity='block')):
@@ -699,6 +729,13 @@ class Failure(unittest.TestCase):
         # A phrase inside a sentence is not a sentence: nothing is cut, the next tier answers.
         self.assertIsNone(cut('Open 24 hours daily. Not 24 hours on Mon.', '24 hours'))
         self.assertIsNone(cut('It is open.', 'It is open'))
+        # The end of a sentence is not a sentence (second review of #2655).
+        self.assertIsNone(cut('The museum is not open on Mondays.', 'open on Mondays.'))
+        self.assertIsNone(cut('Not 24 hours on Mon.', '24 hours on Mon.'))
+        self.assertIsNone(cut('Go early, it never closes.', 'it never closes.'))
+        self.assertIsNone(cut('It takes 3.5 hours. Go early.', 'It takes 3.'))
+        self.assertEqual(trim('A. It is always open. B.', [Problem('absolute_claim', 'x', quote='It is always open.'),
+                                                           Problem('unsourced_fact', 'y', quote='It is always open.')]), 'A. B.')
         self.assertEqual(cut('Go early. It is busy. It is busy.', 'It is busy.'), 'Go early. It is busy.')
         self.assertEqual(cut('先去外滩。随时都能进。', '随时都能进。'), '先去外滩。')
         self.assertEqual(cut('Line 2.\nIt never closes.\nWalk east.', 'It never closes.'), 'Line 2.\nWalk east.')
@@ -714,6 +751,8 @@ class Failure(unittest.TestCase):
                 ('my phone is 138-0000-0000.', 'my phone is ***.'),
                 ('mail alex.smith@example.com about it', 'mail *** about it'),
                 ('身份证11010519491231002X怎么办', '身份证***怎么办'),
+                ('护照Ｅ１２３４５６７８丢了，怎么办？', '护照***丢了，怎么办？'),
+                ('call 138/0000/0000', 'call ***'),
                 ('Take line 10 at 9:30 in 2026, gate B12', 'Take line 10 at 9:30 in 2026, gate B12')):
             self.assertEqual(masked(text), shown, text)
         state = TurnState(city=City('上海', '310000'))
@@ -1031,7 +1070,8 @@ class AnswerChecks(unittest.TestCase):
     def test_an_internal_id_is_retried_not_hidden(self):
         """#2655: the old chain hid the whole reply when an internal identifier showed; now the model writes it again."""
         wired = ports(['Your trip is saved as 3f2a9c1b-7d4e-4f6a-9b1c-2e3d4f5a6b7c.', 'Your Shanghai day one is in the Trip tab.'])
-        result = handle_turn(ask('Where is my trip?'), wired)
+        # A question the router answers itself (trip questions go to the old chain since #2688's routing set).
+        result = handle_turn(ask('故宫值得去吗'), wired)
         self.assertEqual((result.reply.text, result.trace['outcome']), ('Your Shanghai day one is in the Trip tab.', 'answered_after_retry'))
         self.assertIn('internal identifier', wired.model.requests[1].messages[-1]['content'])
         # The rejected sentence is in the trace as a quote, and that trace record is private traveler-facing text.
