@@ -59,7 +59,12 @@ private struct LioTripMapPreviewPage: View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
                 Text(language.text("Trip map", "行程地图")).font(LioTheme.display(.title2)).foregroundStyle(LioTheme.ink)
-                LioTripMapView(input: input, language: language, selectedPointID: selected) { selected = $0 }
+                if LioRedesignFlags.current[.placeImages] {
+                    LioTripMapByDay(input: input, language: language, layer: LioMapKitTripLayer(), initialDay: 1,
+                                    selected: $selected)
+                } else {
+                    LioTripMapView(input: input, language: language, selectedPointID: selected) { selected = $0 }
+                }
                 // The bubble card is another line's work; the preview only shows that the tap arrives.
                 if let selectedName {
                     Text(language.text("Selected: \(selectedName)", "已选中：\(selectedName)"))

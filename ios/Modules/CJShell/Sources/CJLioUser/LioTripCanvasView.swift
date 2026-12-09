@@ -224,12 +224,24 @@ struct LioTripCanvasView: View {
     private func dayCard(_ day: LioTripCanvas.Day) -> some View {
         let number = canvas.dayNumber(day.id) ?? 0
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text([language.text("Day \(number)", "第 \(number) 天"), day.date].compactMap { $0 }.joined(separator: " · "))
-                    .font(.headline).foregroundStyle(LioTheme.ink)
-                    .accessibilityAddTraits(.isHeader)
-                let sub = [day.theme, day.area].filter { !$0.isEmpty }.joined(separator: " · ")
-                if !sub.isEmpty { Text(sub).font(.footnote).foregroundStyle(LioTheme.inkSecondary) }
+            let sub = [day.theme, day.area].filter { !$0.isEmpty }.joined(separator: " · ")
+            if hasRedesignRows {
+                LioTripCanvasDayHeading(number: number, date: day.date, subtitle: sub, language: language)
+            } else {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text([language.text("Day \(number)", "第 \(number) 天"), day.date].compactMap { $0 }.joined(separator: " · "))
+                        .font(.headline).foregroundStyle(LioTheme.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    if !sub.isEmpty { Text(sub).font(.footnote).foregroundStyle(LioTheme.inkSecondary) }
+                }
+            }
+            // #2694: a day with no way between any of its stops says so once instead of between each pair.
+            let travelOpen = hasRedesignRows && day.points.count > 1
+                && zip(day.points, day.points.dropFirst()).allSatisfy { canvas.leg(from: $0.id, to: $1.id) == nil }
+            if travelOpen {
+                Label(LioTripCanvasDayCopy.allTravelOpen(language), systemImage: "arrow.triangle.swap")
+                    .lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary)
+                    .accessibilityIdentifier("lio.trip-canvas.travel-open")
             }
             if day.points.isEmpty {
                 Text(language.text("Nothing planned yet. Drag a place here.", "这一天还没有安排，把地点拖到这里。"))
@@ -238,7 +250,7 @@ struct LioTripCanvasView: View {
             }
             ForEach(Array(day.points.enumerated()), id: \.element.id) { index, point in
                 pointRow(point, position: .day(day, index))
-                if index + 1 < day.points.count { legRow(from: point, to: day.points[index + 1]) }
+                if index + 1 < day.points.count, !travelOpen { legRow(from: point, to: day.points[index + 1]) }
             }
         }
         .padding(LioTheme.Spacing.sm)
@@ -317,7 +329,8 @@ struct LioTripCanvasView: View {
             return LioTripCanvasStamp(point: point, in: canvas, dayID: day.id, templateCity: templateCity)
         }
         let hasArrived = stamp.map { passport.arrivals.contains($0) } ?? false
-        return HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
+        // #2694: the redesigned row centres against its menu button, so a one-line row leaves no gap under the name.
+        return HStack(alignment: hasRedesignRows ? .center : .top, spacing: LioTheme.Spacing.sm) {
             if hasRedesignRows {
                 LioTripCanvasPointPresentation(point: point, language: language,
                                                thumbnail: LioTripCanvasPointPresentation.image(for: point), stamped: hasArrived)
