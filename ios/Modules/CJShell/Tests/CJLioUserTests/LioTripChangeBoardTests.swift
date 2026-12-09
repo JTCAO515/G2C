@@ -56,6 +56,25 @@ struct LioTripChangeBoardTests {
         #expect(third.decisions[0] == .chosen)
     }
 
+    @Test func aRefusedCardWhoseProposalLeftCanSendNothingMore() async throws {
+        let journey = LioTripChangeFlowTests.Journey()
+        journey.nextConfirmation = { _ in .refused(try LioTripChangeFlowTests.result("not_saved", "busy")) }
+        let board = LioTripChangeBoard(journey: journey, language: .chinese)
+        board.receive([try Self.proposal("p-1", item: "n1")])
+        let flow = board.flows[0]
+        await flow.acceptAll()
+        #expect(flow.isChoosing, "refused while pending: it may be sent again")
+        #expect(board.touchedStops == ["n1"])
+        board.receive([])
+        #expect(board.flows.map(\.proposalRef) == ["p-1"], "what came of the send stays on the page")
+        #expect(!flow.isChoosing, "no buttons")
+        #expect(board.touchedStops.isEmpty, "no outlines")
+        #expect(flow.line(title: "北京") == "这条建议已经结束。还想这样改的话，请再问一次 Lio。")
+        let sends = journey.confirmations
+        await flow.acceptAll()
+        #expect(journey.confirmations == sends, "nothing is sent again")
+    }
+
     @Test func aSentCardStaysAfterItsProposalLeavesAndMarksNothing() async throws {
         let journey = LioTripChangeFlowTests.Journey()
         journey.nextConfirmation = { _ in

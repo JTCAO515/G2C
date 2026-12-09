@@ -120,11 +120,18 @@ final class LioTripChangeFlow {
 
     var isBusy: Bool { status == .working }
 
-    /// Still being chosen: nothing was sent, or what was sent was not saved and may be sent again.
+    /// The proposal is no longer pending (expired, or decided elsewhere): nothing more can be sent from the card.
+    private(set) var ended = false
+
+    func end() { ended = true }
+
+    /// Still being chosen: nothing was sent, or what was sent was not saved and may be sent again (while the proposal
+    /// is still pending).
     var isChoosing: Bool {
+        guard !ended else { return false }
         switch status {
-        case nil, .failed?: !decisions.values.contains { $0 == .accepted || $0 == .notTaken }
-        default: false
+        case nil, .failed?: return !decisions.values.contains { $0 == .accepted || $0 == .notTaken }
+        default: return false
         }
     }
 
@@ -339,6 +346,9 @@ final class LioTripChangeFlow {
                           "Lio 提出修改之后，行程又变过了。请再看一遍再接受。")
         case .saved?: LioStatusCopy.line(.tripSave, .done, label: title, language)
         case .unknown?: LioStatusCopy.line(.tripSave, .submittedUnknown, label: title, language)
+        case .failed? where ended:
+            language.text("This suggestion has ended. Ask Lio again if you still want these changes.",
+                          "这条建议已经结束。还想这样改的话，请再问一次 Lio。")
         case .failed(let refusal)?:
             LioStatusCopy.line(.tripSave, .failed, label: title, reason: refusal.text(language), language)
         case .declined?: language.text("You turned these changes down. Your trip is as it was.", "这些修改你没有采用，行程没有变。")
