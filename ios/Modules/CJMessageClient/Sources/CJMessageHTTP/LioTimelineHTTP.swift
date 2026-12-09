@@ -546,6 +546,35 @@ public final class LioTimelineHTTP {
         return try await memoryConsentOutcome(response, body)
     }
 
+    /// The account's chat review consent (#2790), the same answers as the memory consent. Problem notes file it under the
+    /// memory choice kind (a consent write of the same shape); that kind decides nothing.
+    func submitChatReviewConsent(_ request: LioChatReviewConsentWire.Request) async throws -> LioChatReviewConsentClient.Outcome {
+        observe(.memoryChoice)
+        let token = try await bearer()
+        let (response, body) = try await transport.sendLioChatReviewConsent(request, bearer: token)
+        observe(.memoryChoice, response)
+        return try await chatReviewConsentOutcome(response, body)
+    }
+
+    func readChatReviewConsent() async throws -> LioChatReviewConsentClient.Outcome {
+        observe(.memoryChoice)
+        let token = try await bearer()
+        let (response, body) = try await transport.readLioChatReviewConsent(bearer: token)
+        observe(.memoryChoice, response)
+        return try await chatReviewConsentOutcome(response, body)
+    }
+
+    private func chatReviewConsentOutcome(_ response: HTTPResponse, _ body: HTTPBody?) async throws -> LioChatReviewConsentClient.Outcome {
+        switch response.status.code {
+        case 200:
+            return .accepted(try LioChatReviewConsentWire.decodeReceipt(try await json(response, body, limit: 65_536)))
+        case 400, 401, 403, 409:
+            return .refused(status: response.status.code)
+        default:
+            throw MessageHTTPFailure.exchangeUnknown
+        }
+    }
+
     private func memoryConsentOutcome(_ response: HTTPResponse, _ body: HTTPBody?) async throws -> LioMemoryConsentClient.Outcome {
         switch response.status.code {
         case 200:

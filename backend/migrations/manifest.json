@@ -538,6 +538,14 @@
       "sha256": "47c7d16435187ab3f13d6361e2dca1dfcbad3e51e7a439caae07050dd156e2c0",
       "down": "backend/migrations/down/0067_signin_admin_actions.down.sql",
       "down_sha256": "ab209580864191fa63d880855f2ff66c598db454a74310cc15f88d0756c7cabd"
+    },
+    {
+      "version": 68,
+      "name": "lio_chat_review_consent",
+      "file": "backend/migrations/0068_lio_chat_review_consent.sql",
+      "sha256": "dfcd08e1d6ceafd4797cdee8c93b5d36ec153898a2a0636a0174b572489346a0",
+      "down": "backend/migrations/down/0068_lio_chat_review_consent.down.sql",
+      "down_sha256": "4e28449181ba1e53bc9d71d806905d12cc026ab71fe2ca9b02f4142f82e69b1b"
     }
   ]
 }
