@@ -217,7 +217,9 @@ class DisplayAnswer2465(unittest.TestCase):
         zw, shy = '\u200b', '\u00ad'
         for glued in ('run' + zw + '_id', 'message' + shy + '_id', 'R' + zw + 'UN', 'trip_' + '\u2060' + 'id',
                       self.UUID.replace('-', '\u2010'), self.UUID.replace('-', '\u2011'), self.UUID.replace('-', '\u2212'),
-                      self.UUID[:8] + zw + self.UUID[8:], 'restapi.amap' + zw + '.com', 'dashscope' + shy + '.aliyuncs.com'):
+                      self.UUID[:8] + zw + self.UUID[8:], 'restapi.amap' + zw + '.com', 'dashscope' + shy + '.aliyuncs.com',
+                      # #2727 review: other format characters, bidi marks and variation selectors.
+                      'run\u200e_id', 'run\u2061_id', 'run\u202a_id', 'trip\ufe0f_id', 'message\u034f_id'):
             for locale in ('zh', 'en'):
                 with self.subTest(glued=glued, locale=locale):
                     self.assertIsNone(display_answer('Ask ' + glued + ' today.', locale))
@@ -231,7 +233,8 @@ class DisplayAnswer2465(unittest.TestCase):
 
     def test_the_path_after_a_host_goes_with_it(self):
         for locale, word in (('zh', '服务方'), ('en', 'the service provider')):
-            for tail in ('\u200b/v3?key=x', '\\v3\\weather?key=x', '%2Fv3%2Fweather?key=x', '：４４３/v3?key=x', '＼v3?key=x'):
+            for tail in ('\u200b/v3?key=x', '\\v3\\weather?key=x', '%2Fv3%2Fweather?key=x', '：４４３/v3?key=x', '＼v3?key=x',
+                         '\u200e/v3?key=x', '\u2064/v3?key=x'):
                 text = '来源：restapi.amap.com' + tail + ' 。'
                 with self.subTest(tail=tail, locale=locale):
                     shown = display_answer(text, locale)
@@ -240,7 +243,7 @@ class DisplayAnswer2465(unittest.TestCase):
 
     def test_camel_case_identifiers(self):
         for word in ('runId', 'tripId', 'messageId', 'conversationId', 'scopeId', 'jobId', 'attemptId', 'operationId',
-                     'candidateId', 'sourceId', 'tripIds'):
+                     'candidateId', 'sourceId', 'tripIds', 'tripID', 'runID', 'RunId', 'runIDs', 'MessageID'):
             for locale in ('zh', 'en'):
                 with self.subTest(word=word, locale=locale):
                     self.assertIsNone(display_answer('The ' + word + ' is 7.', locale))
@@ -263,6 +266,10 @@ class DisplayAnswer2465(unittest.TestCase):
         for text in ('海拔39米，步行54分钟。', 'The walk takes 39 minutes; 116 steps.', '北京位于华北平原北部。'):
             with self.subTest(text=text):
                 self.assertEqual(display_answer(text, 'zh'), text)
+
+    def test_a_full_width_colon_before_a_date_is_no_port(self):
+        # #2727 review: the host is still replaced, the date after it stays.
+        self.assertEqual(display_answer('restapi.amap.com：12月起调整。', 'zh'), '服务方：12月起调整。')
 
     def test_ordinary_text_with_these_characters_is_unchanged(self):
         for text in ('营业时间：９:００－１７:３０，周一闭馆。', '9:00–17:00, closed Mondays.', '2026‑12‑09 出发',

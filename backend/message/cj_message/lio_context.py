@@ -339,7 +339,9 @@ _INTERNAL_ANSWER = re.compile(
     r'candidate_id|source_id|input_sha256|tripproposal|message-send|commit_unknown)s?(?![A-Za-z0-9]))|'
     r'(?i:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})|'
     # #2465: the same identifiers in camelCase, case-sensitive so that ordinary English ("runs", "trip ID") still shows.
-    r'(?<![A-Za-z0-9])(?:run|message|conversation|scope|trip|job|attempt|operation|candidate|source)Ids?(?![A-Za-z0-9])|'
+    # Also tripID / runIDs / RunId (the App's Swift spelling), still case-sensitive (#2727 review).
+    r'(?<![A-Za-z0-9])(?:[Rr]un|[Mm]essage|[Cc]onversation|[Ss]cope|[Tt]rip|[Jj]ob|[Aa]ttempt|[Oo]peration|[Cc]andidate|[Ss]ource)'
+    r'I[Dd]s?(?![A-Za-z0-9])|'
     r'规划候选|消息投递|原回执'
 )
 _COORDINATE_PAIR = re.compile(
@@ -356,11 +358,14 @@ _LABELLED_COORDINATES = re.compile(
 _UNKNOWN_LABEL = re.compile(r'(?<![A-Za-z0-9_Ａ-Ｚａ-ｚ０-９＿])(?:UNKNOWN|ＵＮＫＮＯＷＮ)(?![A-Za-z0-9_Ａ-Ｚａ-ｚ０-９＿])')
 _SUPPLIER_HOST = r'(?:restapi\.amap\.com|dashscope(?:-intl)?\.aliyuncs\.com|api-beta\.go2china\.space)'
 # #2465: invisible characters a model may put between a host and its path or inside a word.
-_INVISIBLE = '\u00ad\u180e\u200b\u200c\u200d\u2060\ufeff'
+# #2727 review: the whole class of format and joiner characters, bidi marks and variation selectors.
+_INVISIBLE = ('\u00ad\u034f\u061c\u180b-\u180f\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f'
+              '\ufe00-\ufe0f\ufeff')
 _TECHNICAL_ADDRESS = re.compile(
     r'(?:https?://)?' + _SUPPLIER_HOST +
     # #2465: a full-width port, and a path after invisible characters, a backslash or an encoded slash.
-    r'(?:[:：][0-9０-９]{1,5})?(?:[' + _INVISIBLE + r']*(?:[/?#／\\＼]|%2[Ff])[^\s，。；！、）】<>\"\'\)\]]*)?', re.I)
+    # A full-width colon is a port only when no Chinese follows ("restapi.amap.com：12月" keeps 12月).
+    r'(?::[0-9０-９]{1,5}|：[0-9０-９]{1,5}(?![0-9０-９\u4e00-\u9fff]))?(?:[' + _INVISIBLE + r']*(?:[/?#／\\＼]|%2[Ff])[^\s，。；！、）】<>\"\'\)\]]*)?', re.I)
 _INVISIBLE_CHARS = re.compile('[' + _INVISIBLE + ']')
 # Hyphen look-alikes (U+2010–U+2015, minus, small and full-width hyphen-minus) read as "-" for the checks only.
 _HYPHENS = re.compile('[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]')
