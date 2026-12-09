@@ -15,8 +15,8 @@ no provider request is made inside the journey's database transaction and none i
   "<id>"``): code fills in the observed place. An id the run did not observe, or observed with different fields, is
   left as written and the engine refuses it (``not_saved/place``).
 
-Places already held by the journey (a wish's place, a Trip item's place) were verified when they came in and pass
-without a record (``JourneyOps._place_verifier``).
+Places already held by the journey (a wish's place, a Trip item's place) and the places of a stored proposal being
+confirmed or accepted pass without a record, byte for byte (``JourneyOps._place_verifier``).
 """
 from copy import deepcopy
 from hashlib import sha256
@@ -50,22 +50,26 @@ def _observed(records):
         if record['provider'] == 'amap' and record['kind'] == 'place':
             if type(record['payload']) is not dict or set(record['payload']) != set(PLACE_FIELDS):
                 raise ValueError('place projection required')
-            out[tuple(record[k] for k in _REF)] = record['payload']
+            if not record['reference'].endswith(f":poi:{record['payload']['amap_id']}"):
+                raise ValueError('place record reference must name its POI')
+            out[tuple(record[k] for k in _REF)] = record
     return out
 
 
 def observed_place_verifier(records):
-    """``verify_place`` accepting exactly the matched places of this run's Gaode place records."""
+    """``verify_place`` accepting exactly the matched places of this run's Gaode place records: the whole place,
+    byte for byte, as :func:`place_from_record` builds it (so the English name is the pinyin one, never a model's)."""
     observed = _observed(records)
 
     def verify(place):
-        if type(place) is not dict or place.get('state') != 'matched' or place.get('name_en_source') is not None:
+        if type(place) is not dict or place.get('state') != 'matched':
             return False
         source = place.get('source')
-        if type(source) is not dict or set(source) != set(_REF):
+        if type(source) is not dict or set(source) != set(_REF) or any(type(source[k]) is not str for k in _REF):
             return False
-        payload = observed.get(tuple(source[k] for k in _REF))
-        return payload is not None and packed({k: place.get(k) for k in PLACE_FIELDS}) == packed(payload)
+        record = observed.get(tuple(source[k] for k in _REF))
+        expected = place_from_record(record) if record is not None else None
+        return expected is not None and packed(place) == packed(expected)
     return verify
 
 
@@ -98,7 +102,7 @@ def resolve_places(ops, records):
         return value
     out = []
     for op in deepcopy(ops) if type(ops) is list else ops:
-        if type(op) is dict and op.get('op') in _PLACE_OPS:
+        if type(op) is dict and type(op.get('op')) is str and op['op'] in _PLACE_OPS:
             op = fill(op)
         elif type(op) is dict and op.get('op') == 'create_trip':
             if type(op.get('items')) is list:

@@ -32,18 +32,21 @@ def test_only_an_observed_place_with_the_observed_fields_passes():
     verify = observed_place_verifier([GUGONG, ROUTE])
     place = place_from_record(GUGONG)
     assert verify(place) is True
-    assert verify(dict(place, name_en='Palace Museum')) is True          # the display name is not a provider field
+    assert verify(dict(place, name_en='Temple of Heaven')) is False     # no sourced English name: pinyin only
     for changed in (dict(place, address='别处'), dict(place, coordinate_role='entrance'), dict(place, amap_id='B0X'),
                     dict(place, name_zh='故宫'), dict(place, source=dict(place['source'], reference='op-9:poi:B0')),
                     dict(place, source=dict(place['source'], sha256='0' * 64)),
                     dict(place, name_en_source=dict(place['source'], kind='name')),
-                    dict(place, state='unconfirmed'), 'B000A8UIN8', None):
+                    dict(place, state='unconfirmed'), dict(place, extra=1), 'B000A8UIN8', None,
+                    dict(place, source=dict(place['source'], reference=['x'])),
+                    dict(place, source=dict(place['source'], sha256={'a': 1}))):
         assert verify(changed) is False, changed
     assert observed_place_verifier([])(place) is False
 
 
 def test_records_must_be_exact_observations():
     for bad in ([dict(GUGONG, sha256='0' * 64)], [dict(GUGONG, extra=1)], [dict(GUGONG, provider='google')], 'x',
+                [dict(GUGONG, reference='op-1:poi:B0OTHER')],
                 [dict(GUGONG, payload=dict(GUGONG['payload'], extra=1),
                       sha256=sha256(packed(dict(GUGONG['payload'], extra=1))).hexdigest())]):
         with pytest.raises(ValueError):
@@ -66,5 +69,7 @@ def test_a_provider_id_becomes_the_observed_place_only_when_it_is_unambiguous():
     assert again[0]['place'] == place_from_record(GUGONG)
     two = resolve_places(ops, [GUGONG, entrance])                                          # two observed points
     assert two[0]['place'] == 'B000A8UIN8'
+    odd = [dict(op=['add_item'], place='B000A8UIN8'), dict(op={'x': 1}), 'add_item', 7]
+    assert resolve_places(odd, [GUGONG]) == odd                                           # left for the engine
     verify = observed_place_verifier([GUGONG, hotel])
     assert verify(out[0]['place']) and verify(out[4]['lodging']['recommendations'][0]['place'])

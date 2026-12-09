@@ -139,6 +139,20 @@ def _sha(value):
     return sha256(value).hexdigest()
 
 
+def _op_places(ops):
+    """Packed places written in a stored op list: op places, create_trip items and lodging recommendations."""
+    out = set()
+    for op in ops if type(ops) is list else ():
+        if type(op) is not dict:
+            continue
+        values = [op] + [i for i in op.get('items') or () if op.get('op') == 'create_trip' and type(i) is dict]
+        lodging = op.get('lodging') if op.get('op') == 'create_trip' else None
+        if type(lodging) is dict:
+            values += [h for h in lodging.get('recommendations') or () if type(h) is dict]
+        out.update(packed(v['place']) for v in values if type(v.get('place')) is dict)
+    return frozenset(out)
+
+
 def _now(cur):
     cur.execute('SELECT EXTRACT(EPOCH FROM clock_timestamp())')
     return float(cur.fetchone()[0])
@@ -662,19 +676,20 @@ class JourneyOps:
             raise Refused('stale')
         ops = [proposal['ops'][k] for k in chosen]
         try:
-            plan = self._plan(cur, journey, document, ops, action_id=proposal['lio_action_id'], indices=chosen)
+            plan = self._plan(cur, journey, document, ops, action_id=proposal['lio_action_id'], indices=chosen,
+                              held=_op_places(proposal['ops']))
         except Refused as refused:
             raise Refused('stale', None if refused.index is None else chosen[refused.index], refused.reason) from None
         plan.diff = [dict(entry, op=chosen[entry['op']]) for entry in plan.diff]
         return plan
 
-    def _plan(self, cur, journey, document, ops, *, action_id, indices=None):
+    def _plan(self, cur, journey, document, ops, *, action_id, indices=None, held=frozenset()):
         """Apply ``ops`` by code: Trip ops through the engine (one atomic call), wishes here. Refused on error."""
         if type(ops) is not list or not 1 <= len(ops) <= MAX_OPS:
             raise Refused('invalid', None, f'1..{MAX_OPS} ops required')
         plan = _Plan()
         present = {wish.wish_id: wish for wish in self._wishes(cur, journey)}
-        verify = self._place_verifier(present, document)
+        verify = self._place_verifier(present, document, held)
         engine, origin_of = [], []   # engine ops and the request index of each
         wish_entries = []
         for index, op in enumerate(ops):
@@ -843,12 +858,15 @@ class JourneyOps:
         if len(compact(plan.needs_fields)) > NEEDS_RECORD_LIMIT:
             raise Refused('too_large', None, 'trip facts too large')
 
-    def _place_verifier(self, wishes, document):
-        """``verify_place`` for one plan: a place this journey already holds (a wish's place, a Trip item's place)
-        was verified when it came in, so a wish moved onto a day (by the App, or in a later chat turn) keeps its
-        place; any other place that claims provenance must pass the caller's ``verify_place`` (Lio: the run's own
-        provider observations, :func:`journey_places.observed_place_verifier`)."""
-        held = {packed(wish.place) for wish in wishes.values() if wish.place is not None}
+    def _place_verifier(self, wishes, document, held=frozenset()):
+        """``verify_place`` for one plan. A place the journey already holds (a wish's place, a Trip item's place)
+        passes as it is, byte for byte: it came in through this check, or through the Trip's own validated sources
+        (an adopted or legacy-pipeline Trip, checked by ``structured_v4`` when it was saved). So does a place of the
+        stored proposal being confirmed or accepted (``held``: verified by Lio's verifier when it was proposed, the
+        ops bound by ``ops_sha256``), so the traveler's App, which has no provider records, can accept it. Any
+        other place that claims provenance must pass the caller's ``verify_place`` (Lio: the run's own provider
+        observations, :func:`journey_places.observed_place_verifier`) with exactly ``True``."""
+        held = set(held) | {packed(wish.place) for wish in wishes.values() if wish.place is not None}
         if document is not None:
             held.update(packed(item['place']) for item in document['items'] if type(item.get('place')) is dict)
 
