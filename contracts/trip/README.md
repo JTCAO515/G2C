@@ -22,12 +22,15 @@ Adapters must not do network IO while the scope transaction lock is held.
 
 Revision (ADR-0014, JOURNEY@1): for basis `trip-ops-confirmed.1` the reviewed object
 is an exact set of operations and their per-operation diff, not exact content. The
-server issues a `jc1.` reference whose MAC binds scope, proposal id, the sorted chosen
-op ids, the SHA-256 of the per-operation diff shown to the user, the base version and
-an expiry no later than the proposal's. At accept the operations are re-applied on the
-current version; `confirm` MUST recompute that diff and require its hash to equal the
-bound one (else the action is refused as stale), besides the MAC, expiry, the same
-authenticated user and a pending unexpired proposal. `trip-ops-user.1` is authorized by
+server issues a `jc1.` reference whose MAC payload starts with the domain label
+`journey-confirmation-v1` (never accepted as `tc1.`, nor `tc1.` as `jc1.`) and binds
+scope, proposal id, the sorted chosen op ids, the SHA-256 of the per-operation diff
+computed at issue time on the then-current Trip and NEEDS versions (the diff shown to
+the user), those two versions and an expiry no later than the proposal's. At accept the
+operations are re-applied on the current version; `confirm` MUST recompute that diff and
+require its hash to equal the bound one, and the NEEDS version to be unchanged when the
+operations touch NEEDS (else the action is refused as stale), besides the MAC, expiry,
+the same authenticated user and a pending unexpired proposal. `trip-ops-user.1` is authorized by
 the authenticated App write request itself, like a manual save (ADR-0003), and only the
 App write route may use it. `journey-adopt.1` is a byte-identical copy of the same
 scope's current non-withdrawn Trip version, checked inside the transaction.
