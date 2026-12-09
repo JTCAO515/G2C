@@ -2,8 +2,9 @@ import Foundation
 
 /// U-5 (#2840): one set of words for where a trip and a write stand, in the trip pages, the home and the chat.
 ///
-/// Three trip states keep "saved", "ticket to confirm" and "not booked" apart: saving a plan never books anything, so
-/// no line here says booked, reserved or confirmed. Write results follow the new chain's `WriteStatus`
+/// Three trip states keep "saved", "ticket to confirm" and "book ahead" apart: saving a plan never books anything, so
+/// no line here says booked, reserved or confirmed. Lio cannot see an order, so no line says a place is or is not
+/// booked: only what the traveler told Lio and what the place asks for. Write results follow the new chain's `WriteStatus`
 /// (`lio_harness/data.py`: `WRITE_KINDS` × `WRITE_STATES`), case for case in the same order. The server names are
 /// mapped where the status line is decoded (a client module), not here: user-copy sources carry no wire words
 /// (`LioCopyTests.userCopyHasZeroBackendTerms`). Words only: the views pick them up in their own PRs
@@ -11,10 +12,12 @@ import Foundation
 public enum LioTripStatus: String, CaseIterable, Sendable {
     /// The plan is stored. Says nothing about tickets.
     case saved
-    /// The traveler noted a ticket that is not confirmed. No trip field carries this yet (P4/F add it); the words wait.
+    /// The traveler told Lio they have this ticket (the journey NEEDS' `fixed_items[].booking_status`, ADR-0014);
+    /// Lio cannot see the order, so it stays to be checked.
     case ticketPending
-    /// The place needs booking ahead (`LioPlace.ticket.booking == .required`) and nothing says it is booked.
-    case notBooked
+    /// The place needs booking ahead (`LioPlace.ticket.booking == .required`) and the traveler has not told Lio of a
+    /// ticket for it (no fixed item, or one that is only intended).
+    case bookAhead
 }
 
 /// `WriteStatus.kind` on the server, in its order: trip_save, memory_write, memory_delete.
@@ -41,7 +44,7 @@ public enum LioStatusCopy {
         switch status {
         case .saved: language.text("Trip saved", "行程已保存")
         case .ticketPending: language.text("Ticket to confirm", "票待确认")
-        case .notBooked: language.text("Not booked yet", "尚未预订")
+        case .bookAhead: language.text("Book ahead", "需要提前预订")
         }
     }
 
@@ -52,10 +55,10 @@ public enum LioStatusCopy {
             language.text("Your plan is kept. Saving it does not book any ticket.",
                           "这份计划已经存好。保存行程不等于订了票。")
         case .ticketPending:
-            language.text("You noted this ticket, but it is not confirmed. Check it with the official channel before you go.",
-                          "你记下了这张票，但还没有确认订好。出发前请到官方渠道核对。")
-        case .notBooked:
-            language.text("Book this ahead. Lio does not book it for you.",
+            language.text("You told Lio you have this ticket. Lio cannot see the order, so check it with the official channel before you go.",
+                          "你告诉过 Lio 有这张票。Lio 看不到订单，出发前请到官方渠道核对。")
+        case .bookAhead:
+            language.text("This place takes bookings ahead. Lio does not book it for you.",
                           "这里需要提前预订，Lio 不会替你订。")
         }
     }
@@ -63,7 +66,7 @@ public enum LioStatusCopy {
     public static func tone(_ status: LioTripStatus) -> LioStatusTone {
         switch status {
         case .saved: .done
-        case .ticketPending, .notBooked: .waiting
+        case .ticketPending, .bookAhead: .waiting
         }
     }
 
@@ -71,7 +74,7 @@ public enum LioStatusCopy {
         switch status {
         case .saved: "checkmark.circle.fill"
         case .ticketPending: "ticket"
-        case .notBooked: "exclamationmark.circle"
+        case .bookAhead: "exclamationmark.circle"
         }
     }
 
@@ -102,11 +105,14 @@ public enum LioStatusCopy {
             return failure(language.text("Lio could not remember \(object)", "没能记下\(object)"), cause, language)
         case (.failed, .memoryDelete):
             return failure(language.text("Could not delete \(object)", "没能删除\(object)"), cause, language)
+        case (.stopping, .tripSave):
+            return language.text("Saving \(object) was stopped; the stored copy is still being cleared",
+                                 "保存\(object)已停下，存储的副本还在清理")
         case (.stopping, _):
-            return language.text("\(object) is no longer used; Lio is still clearing it up",
-                                 "\(object)已停止使用，还在清理")
+            return language.text("\(object) is no longer used; the stored copy is still being cleared",
+                                 "\(object)已停止使用，存储的副本还在清理")
         case (.proposed, .tripSave):
-            return language.text("Change to \(object) ready. Nothing is changed until you confirm",
+            return language.text("A change to \(object) is ready. Nothing changes until you confirm",
                                  "\(object)的修改已准备好，你确认后才会改")
         case (.proposed, .memoryWrite):
             return language.text("Remember \(object)? Nothing is kept until you confirm", "要记下\(object)吗？你确认后才会记")
@@ -121,9 +127,9 @@ public enum LioStatusCopy {
         case .submittedUnknown:
             language.text("No need to send it again. This updates by itself.", "不用重发，结果出来会自动更新。")
         case .failed:
-            language.text("Ask Lio to try again.", "可以让 Lio 再试一次。")
+            language.text("You can try again.", "可以再试一次。")
         case .proposed:
-            language.text("Confirm or turn it down below.", "请在下面确认或不要。")
+            language.text("Confirm or turn it down below.", "请在下方确认或放弃。")
         case .done, .stopping:
             nil
         }
@@ -150,8 +156,9 @@ public enum LioStatusCopy {
     // MARK: Helpers
 
     /// Words that claim a booking. None of the lines above may contain them: saving a plan books nothing (a test).
-    static let bookingClaims = ["已订好", "订好了", "已预订", "已订票", "预订成功", "已出票", "is booked", "are booked",
-                                "booked for you", "reservation confirmed", "ticket confirmed", "ticketed"]
+    static let bookingClaims = ["已订好", "订好了", "已经订好", "订到了", "已预订", "已预约", "预约成功", "已订票", "预订成功",
+                                "已购票", "已买票", "已出票", "booked", "reserved", "reservation confirmed",
+                                "ticket confirmed", "ticketed", "purchased"]
 
     private static func quoted(_ label: String, _ kind: LioWriteKind, _ language: LioLanguage) -> String {
         let trimmed = label.trimmingCharacters(in: .whitespacesAndNewlines)
