@@ -146,6 +146,31 @@ class Derived(unittest.TestCase):
         cursor.execute('SELECT * FROM cj_trip_record')
         self.assertFalse(c.parse_context(c.take('r1', memory=False)).derived)
 
+    def test_no_statement_names_a_derived_table_where_the_noting_pattern_cannot_see_it(self):
+        # Red-line review P3: a quoted identifier or a comma join would slip past _DERIVED_TABLE.
+        quoted = re.compile(r'\\?"(?:public\\?"?\.\\?"?)?cj_(?:trip|needs|travel)_[a-z0-9_]+\\?"')
+        comma = re.compile(r'(?i:\bfrom\b)[^;\'"]*?,\s*(?:public\.)?cj_(?:trip|needs|travel)_[a-z0-9_]+')
+        digit = re.compile(r'cj_(?:trip|needs|travel)_[a-z_]*[0-9]')
+        found = [(path.relative_to(ROOT).as_posix(), pattern.pattern[:20])
+                 for path in (ROOT / 'backend').rglob('*.py') if '/tests/' not in path.relative_to(ROOT).as_posix()
+                 for pattern in (quoted, comma, digit) if pattern.search(path.read_text(encoding='utf-8'))]
+        self.assertEqual(found, [])
+        self.assertTrue(c._DERIVED_TABLE.search('select x from public.cj_trip_record r'))
+
+    def test_instrumenting_again_keeps_one_noting_cursor(self):
+        # Red-line review P0: a pooled connection is instrumented at every checkout and keeps its cursor_factory.
+        import psycopg
+        connection = psycopg.Connection.__new__(psycopg.Connection)
+        connection.cursor_factory = psycopg.Cursor
+        c.instrument(connection)
+        first = connection.cursor_factory
+        for _ in range(1000):
+            c.instrument(connection)
+        self.assertIs(connection.cursor_factory, first)
+        self.assertEqual(first.__name__, 'NotingCursor')
+        self.assertEqual(sum(1 for k in first.__mro__ if getattr(k, '__name__', '').startswith('Noting')), 1)
+        self.assertIs(c.noting_cursor(first), first)
+
     def test_both_worker_databases_install_the_noting_cursor(self):
         for relative, count in (('backend/cj_api/local_app.py', 1), ('backend/cj_api/supabase_test_database.py', 2)):
             source = (ROOT / relative).read_text(encoding='utf-8')

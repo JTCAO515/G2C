@@ -227,12 +227,18 @@ def observe_sql(query, cursor):
 
 
 def noting_cursor(base):
-    """A cursor class over `base` that reports every statement to observe_sql (installed on the worker's connections)."""
+    """A cursor class over `base` that reports every statement to observe_sql (installed on the worker's connections).
+    Idempotent: a pooled connection is instrumented at every checkout and keeps its cursor_factory between them, so a
+    base that already notes is returned as it is (never a cursor over a noting cursor)."""
+    if getattr(base, '_noting', False):
+        return base
     cached = _cursors.get(base)
     if cached is not None:
         return cached
 
     class NotingCursor(base):
+        _noting = True
+
         def execute(self, query, params=None, **kwargs):
             result = super().execute(query, params, **kwargs)
             observe_sql(query, self)

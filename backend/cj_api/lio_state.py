@@ -32,7 +32,10 @@ write results. Conditions for #2687 when it wires the chain into the worker:
   own execution context (not another thread or process), so its notes and the noting cursor reach this RUN's record;
 * the record's `memory` is true whenever `traveler_reader` hands Memory entries (the worker sets it from its Memory run
   today);
-* when `trip_snapshot` can return the Trip id, note `trip=(trip_id, version)` with it (R-1a's clearing watermark).
+* when `trip_snapshot` can return the Trip id, note `trip=(trip_id, version)` with it (R-1a's clearing watermark);
+* a RUN handed turns of another conversation is recorded incomplete (`fail`), so it keeps the rule before records:
+  read_mask weighs erased originals and withheld replies within one conversation. Narrowing it for the one timeline
+  needs read_mask to weigh the whole account first.
 
 The hooks of other lines default to nothing until they land; #2687 passes the real ones when it wires the chain:
 `traveler_reader` (R-1), `trip_snapshot` / `trip_changes` (P4-d2, with `as_of` / `since` = stretch start),
@@ -51,7 +54,7 @@ from psycopg import Error as DatabaseError
 
 from cj_message.demo_dialogue import LIO_VERSION
 from cj_message.domain import Command, InvalidInput
-from cj_message.lio_context_given import note, note_derived
+from cj_message.lio_context_given import fail, note, note_derived
 from cj_strict_json import compact
 
 from .lio_assistant_context import _REPLY_ALLOWED
@@ -207,6 +210,10 @@ class HarnessState:
         shown = [turn for turn in (*laid.stretch, *laid.earlier) if turn.message_id != request.message_id]
         note(request.run_id, originals=[turn.message_id for turn in shown],
              replies=[turn.message_id for turn in shown if turn.reply is not None])
+        if any(turn.conversation_id != current.conversation_id for turn in shown):
+            # read_mask weighs a record against its own conversation only: a RUN handed another conversation's turns
+            # keeps the rule before records until it weighs the whole account (red-line review P2).
+            fail(request.run_id)
         if contexts:
             note_derived(request.run_id)
         _audit.info('LIO_HARNESS_STATE run_id=%s turns=%d stretch_turns=%d earlier_turns=%d forced=%s masked=%d '

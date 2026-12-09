@@ -290,14 +290,18 @@ class DerivedData(unittest.TestCase):
 class NeverLooser(unittest.TestCase):
     """Reminders 608: on the same conversation, every reply that saw a stopped or erased original before the stop (or saw
     a reply that did) is withheld under the new rule, and the new rule withholds nothing the old one used. Reminders
-    618: a reply that saw derived data (a Trip that may hold the origin's words) from the origin on is withheld too."""
+    618: a reply that saw derived data (a Trip that may hold the origin's words) from the origin on is withheld too.
+    Red-line review P3: replies without a context record or with an incomplete one get exactly the old rule; a reply
+    without a Memory record (no Memory run) is weighed by what it saw, unless it saw derived data (then the old rule,
+    which withholds it once the account ever stopped Memory). The new rule withholds more than the old one only where
+    a reply saw a reply the old rule withholds."""
 
     def simulate(self, rng, n, window, origin, stop_after, erase):
         """Messages m1..mn; m<origin> holds a Memory origin (or is erased) and is stopped after message <stop_after>.
         Each reply's record is what the answer context would have shown: the last `window` originals as text (the
         stopped one as a placeholder once stopped), and up to three earlier replies not withheld at that time."""
         ids = numbered(n)
-        records, truth = {}, set()
+        records, truth, old, saw = {}, set(), {}, {}
         for s in range(1, n + 1):
             stopped = s > stop_after
             earlier = list(range(max(1, s - window), s))
@@ -308,30 +312,49 @@ class NeverLooser(unittest.TestCase):
             shown = rng.sample(candidates, min(len(candidates), rng.randint(0, 3)))
             # Reminders 618: some replies also saw a Trip built from earlier messages (perhaps the origin's words).
             derived = rng.random() < 0.3
-            records['m%d' % s] = [given(), seen(*('m%d' % i for i in originals), replies=['m%d' % i for i in shown],
-                                                derived=derived)]
-            if (s == origin or origin in originals or any('m%d' % i in truth for i in shown)
-                    or (derived and s >= origin)):
+            context = seen(*('m%d' % i for i in originals), replies=['m%d' % i for i in shown], derived=derived)
+            # Red-line review P3: some replies have no context record, an incomplete one, or no Memory record at all
+            # (memory=false: no Memory run). The first two keep the rule before records (from the origin on).
+            kind = rng.choices(('full', 'missing', 'incomplete', 'no_memory'), (7, 1, 1, 1))[0]
+            records['m%d' % s] = dict(
+                full=[given(), context], missing=[given()],
+                incomplete=[given(), seen(*('m%d' % i for i in originals), replies=['m%d' % i for i in shown],
+                                          derived=derived, complete=False)],
+                no_memory=[context])[kind]
+            # The old rule on the same rows: no Memory record withholds once the account ever stopped Memory.
+            old['m%d' % s] = [] if kind == 'no_memory' else [given()]
+            saw['m%d' % s] = {'m%d' % i for i in shown}
+            if kind in ('missing', 'incomplete'):
+                # Nothing (or not all) of what it saw is known: exactly the old rule, from the origin on.
+                if s >= origin:
+                    truth.add('m%d' % s)
+            elif (s == origin or origin in originals or any('m%d' % i in truth for i in shown)
+                    or (derived and (s >= origin or kind == 'no_memory'))):
                 truth.add('m%d' % s)
-        return ids, records, truth
+        return ids, records, truth, old, saw
 
     def test_random_conversations(self):
         import random
         rng = random.Random(608)
-        for case in range(300):
+        for case in range(600):
             n = rng.randint(3, 14)
             window, origin = rng.randint(1, 8), rng.randint(1, n - 1)
             stop_after, erase = rng.randint(origin, n), rng.random() < 0.5
-            ids, records, truth = self.simulate(rng, n, window, origin, stop_after, erase)
+            ids, records, truth, old_records, saw = self.simulate(rng, n, window, origin, stop_after, erase)
             refs = [ref(x) for x in ids]
             binding = SimpleNamespace(**dict(vars(BINDING), message_sequence=n + 1))
             stop = dict(fenced={m.ref_digest(ref('m%d' % origin))}) if erase else dict(
                 items={'x': 'disabled'}, origins={'x': ['m%d' % origin]})
             new = m.read_mask(Db(receipts=ids, records=records, **stop), binding, refs)
-            old = m.read_mask(Db(receipts=ids, records={x: [given()] for x in ids}, **stop), binding, refs)
+            old = m.read_mask(Db(receipts=ids, records=old_records, **stop), binding, refs)
             label = (case, n, window, origin, stop_after, erase)
             self.assertLessEqual(truth, set(new.withheld), label)          # everything that saw it stays withheld
-            self.assertLessEqual(set(new.withheld), set(old.withheld), label)   # never looser than the old rule
+            # Narrower than the old rule, except by the spread: every reply withheld beyond it saw a withheld reply (the
+            # old rule has no spread; a reply that keeps the old rule still spreads), and the spread starts at a reply
+            # the old rule withholds.
+            extra = set(new.withheld) - set(old.withheld)
+            self.assertTrue(all(saw[x] & set(new.withheld) for x in extra), (label, extra))
+            self.assertTrue(not extra or set(new.withheld) & set(old.withheld), (label, extra))
             self.assertEqual(new.withheld, frozenset(truth), label)        # and exactly what saw it
 
 
