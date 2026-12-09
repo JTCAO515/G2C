@@ -48,7 +48,8 @@ class EvidenceIndex(unittest.TestCase):
         self.assertIn(60.0, detail.numbers)
         self.assertIn(('dpm.org.cn', ''), detail.urls)
         self.assertIn(32.0, index([PLACE_ROUTE]).numbers)
-        self.assertIn(-6.0, index([WEATHER]).numbers | {-6.0})
+        self.assertIn(-6.0, index([WEATHER]).numbers)
+        self.assertNotIn(8.0, search.numbers)  # B5: no number is taken out of 08:30, a date or an id
         self.assertIn(('hour', 240.0), index([FACT]).days)
         self.assertIn(('nia.gov.cn', 'n741440/n741567/c1731181/content.html'), index([FACT]).urls)
         visitor = index([VISITOR_FACT])
@@ -180,6 +181,104 @@ class Comparison(unittest.TestCase):
     def test_the_sentence_is_quoted_whole(self):
         found = unsupported('故宫很好。门票80元，记得带护照。', index([PLACE_DETAIL]))
         self.assertEqual([(miss.sentence, miss.written) for miss in found], [('门票80元，记得带护照。', '80元')])
+
+    def test_review_of_2864_reported(self):
+        """#2864 review B2–B5: common shapes that were missed, and evidence that was read too loosely."""
+        place = json.dumps(dict(name='某馆', opentime='08:30-17:00', date='2026-12-10', location='116.397128,39.916527',
+                                id='B0FF30', price=0))
+        cases = (
+            # B2: a phone right after Chinese text, +86 or 0086 with a landline, a time after a full-width colon
+            ('请拨打010-12345678。', [], [('phone', '010-12345678')]),
+            ('电话010-12345678。', [], [('phone', '010-12345678')]),
+            ('咨询电话为13912345678。', [], [('phone', '13912345678')]),
+            ('客服热线400-820-8820。', [], [('phone', '400-820-8820')]),
+            ('Call +86-21-6321-1234.', [], [('phone', '+86-21-6321-1234')]),
+            ('电话 0086 21 6321 1234。', [], [('phone', '0086 21 6321 1234')]),
+            ('开放时间：8:30–17:00', [], [('time', '8:30'), ('time', '17:00')]),
+            # B3: only the clause that asks is left out; a ? inside a link is not a question
+            ('故宫门票60元，需要我帮你预约吗？', [], [('money', '60元')]),
+            ('Tickets are ¥60 and it opens at 8:30 — want me to book?', [], [('time', '8:30'), ('money', '¥60')]),
+            ('免签可停留30天，周一闭馆，营业时间9:00-17:00，电话 010-12345678，你还想知道什么？', [],
+             [('time', '9:00'), ('time', '17:00'), ('phone', '010-12345678'), ('days', '30天')]),
+            ('Buy tickets at https://fake-tickets.cn/buy?id=3 today.', [], [('url', 'https://fake-tickets.cn/buy?id=3')]),
+            ('预约网址：https://fake.cn/book?from=lio', [], [('url', 'https://fake.cn/book?from=lio')]),
+            # B4: a word in another clause, or a softer "一般 / usually", does not make a price an estimate
+            ('门票80元，记得带上护照。', [], [('money', '80元')]),
+            ('Tickets cost ¥80; remember to carry your passport.', [], [('money', '¥80')]),
+            ('Tickets are ¥80 and many visitors book online.', [], [('money', '¥80')]),
+            ('门票80元，部分展厅另收费。', [], [('money', '80元')]),
+            ('Entry is ¥80, and some halls are closed.', [], [('money', '¥80')]),
+            ('门票80元，上下车注意安全。', [], [('money', '80元')]),
+            ('Visa-free stay is 30 days for most passport holders.', [], [('days', '30 days')]),
+            ('故宫门票一般是60元。', [], [('money', '60元')]),
+            ('The Forbidden City usually opens at 8:30 and closes at 5pm.', [], [('time', '8:30'), ('time', '5pm')]),
+            # B5: numbers taken out of a time, a date, a coordinate or an id are not prices or days
+            ('门票30元。', [place], [('money', '30元')]),
+            ('门票8元。', [place], [('money', '8元')]),
+            ('门票17元。', [place], [('money', '17元')]),
+            ('需要提前17天预约。', [place], [('days', '17天')]),
+            ('免签可停留30天。', [place], [('days', '30天')]),
+            # B5: a time with its part of the day is compared exactly
+            ('故宫晚上8点半关门。', [place], [('time', '晚上8点半')]),
+            ('故宫开到20:30。', [place], [('time', '20:30')]),
+            ('The museum closes at 8:30 pm.', [place], [('time', '8:30 pm')]),
+            ('It is open until 5 a.m.', [place], [('time', '5 a.m')]),
+        )
+        for answer, evidence, expected in cases:
+            with self.subTest(answer=answer):
+                self.assertEqual(misses(answer, *evidence), expected)
+
+    def test_review_of_2864_not_reported(self):
+        cases = (
+            # B5: "前 / 内 / before / within" and a date range are not days of stay or booking
+            ('出发前一天去取票。', []), ('12月10日到14日住酒店。', []), ('我预订了10日到14日。', []), ('控制在两小时内。', []),
+            ('Arrive 2 hours before your flight.', []), ('酒店前一晚可以免费取消。', []),
+            # a whole question still asks; a link with another query is the same page; "3点" may be 15:00
+            ('Is your budget under 1,500 or above 3,000 yuan?', []), ('门票是60元吗？', []),
+            ('官网 https://www.dpm.org.cn/visit?lang=en', ['https://www.dpm.org.cn/visit']),
+            ('故宫3点关门。', ['15:00 停止入场']),
+            # seen on the E-2 and E-1–E-5 runs after the B4 change: words that are not money, breakdowns, conditions
+            ('想我先帮你理哪一块？', []), ('现在唯一缺的一块是住哪儿。', []), ('我们分两块走。', []),
+            ('Ask the bank for ¥10s and ¥20s.', []), ('Keep small notes — 10, 20, 50 yuan — for stalls.', []),
+            ('住经济型酒店一晚约150到200元，吃80到100元，市内交通20元左右。', []),
+            ('车费大约100–150元，另加10–15元过路费。', []),
+            ('带好小面额现金（10元、20元）。', []),
+            ('Museum desks ask for it, even where entry is free.', []),
+            ('能否提前一天取，请提前问清楚。', []),
+            ('Take the train that lands ~11:00 rather than the very first train.', []),
+            ('- **Buffer**: add 15–20% for card fees.', []),
+        )
+        for answer, evidence in cases:
+            with self.subTest(answer=answer):
+                self.assertEqual(misses(answer, *evidence), [])
+
+    def test_the_sourced_cases_of_2788(self):
+        """#2864 review B6: the part-two check keeps #2788's `sourced` assertions as they are."""
+        tool = '{"name":"上海博物馆","opening_hours":"09:00-17:00","price":0,"booking_days":7}'
+        for text in ('It opens at 8:30.', 'It opens at 9am and closes at 6 pm.', 'Tickets are ¥50.', '门票 50 元。',
+                     'Students get 50% off.', '需要提前3天预约。', 'Book 3 days in advance.'):
+            with self.subTest(stopped=text):
+                self.assertEqual(len(misses(text, tool)), 1)
+        for text in ('It opens at 9:00 and closes at 17:00.', 'It opens at 9 am and closes at 5pm.', 'Entry is free (0 yuan).',
+                     '需要提前7天预约。', 'Book 7 days ahead.', 'Line 2 has 30 stations.', '去2号线。'):
+            with self.subTest(through=text):
+                self.assertEqual(misses(text, tool), [])
+        self.assertEqual(misses('With 300 yuan a day you can eat well.', 'My budget is 300 yuan a day'), [])
+        self.assertEqual(misses('Tickets are ¥60 and it opens at 8:30.', 'Tickets 60 yuan; book 7 days ahead; opens 08:30.'), [])
+        # Free in the lookup, said as a whole value
+        self.assertEqual(misses('周一免费参观。', '{"cost":"免费"}'), [])
+        self.assertEqual(misses('Free admission on Mondays.', '{"price":"free"}'), [])
+        self.assertEqual(misses('周一免费参观。', '{"note":"免费 Wi-Fi"}'), [('money', '免费参观')])
+
+    def test_long_input_stays_fast(self):
+        """#2864 review B1: no pattern is tried again from inside a run of digits, spaces, numerals or labels."""
+        import time
+        for text in ('1' * 50000, ' ' * 50000, '一' * 50000, 'a.' * 25000, '8:30 ' * 10000, '免签1天，' * 10000,
+                     '？' * 50000, '60元，' * 10000, '门票60元电话010-12345678开放8:30 ' * 2000):
+            with self.subTest(text=text[:8]):
+                started = time.perf_counter()
+                unsupported(text, index([text, text * 4]))
+                self.assertLess(time.perf_counter() - started, 2.0)
 
     def test_known_rejects_an_unknown_kind(self):
         from cj_api.lio_fact_evidence import Value

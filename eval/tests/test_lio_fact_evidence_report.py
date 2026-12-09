@@ -39,5 +39,35 @@ class Report(unittest.TestCase):
         self.assertEqual(json.loads(out.getvalue())['fired'], 0)
 
 
+class E2Rows(unittest.TestCase):
+    """#2864 review, non-blocking 7: request files are looked up under the row's group, preferring the run it was seeded
+    from; missing files are counted apart from program answers, and two candidates are an error."""
+
+    def write(self, root, path, content):
+        path = Path(root, path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content if isinstance(content, str) else json.dumps(content), encoding='utf-8')
+
+    def test_lookup_counts_and_ambiguity(self):
+        from collections import Counter
+        from eval.lio_fact_evidence_report import e2_rows
+        request = dict(messages=[dict(role='tool', content='{"cost": "60"}'), dict(role='user', content='门票多少？')])
+        rows = [dict(dialogue='d', rep=1, session='s1', turn='t1', answer='门票80元。', model_inputs=['model-inputs/a.0.json'],
+                     seeded_from='old@abc'),
+                dict(dialogue='d', rep=1, session='s1', turn='t2', answer='好的。'),
+                dict(dialogue='d', rep=1, session='s1', turn='t3', answer='好。', model_inputs=['model-inputs/gone.0.json'])]
+        with tempfile.TemporaryDirectory() as root:
+            self.write(root, 'new/hk-live/results.jsonl', '\n'.join(json.dumps(row, ensure_ascii=False) for row in rows))
+            self.write(root, 'old/hk-live/s4/model-inputs/a.0.json', request)          # runner slot s4, not session s1
+            self.write(root, 'other/main-default/s1/model-inputs/a.0.json', dict(messages=[]))  # another group
+            skipped = Counter()
+            found = e2_rows(Path(root, 'new/hk-live/results.jsonl'), root, skipped)
+            self.assertEqual([(row['answer'], row['tools']) for row in found], [('门票80元。', ['{"cost": "60"}'])])
+            self.assertEqual(skipped, Counter(program_answer=1, request_files_missing=1))
+            self.write(root, 'old/hk-live/s5/model-inputs/a.0.json', request)
+            with self.assertRaises(ValueError):
+                e2_rows(Path(root, 'new/hk-live/results.jsonl'), root)
+
+
 if __name__ == '__main__':
     unittest.main()

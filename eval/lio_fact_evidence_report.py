@@ -49,22 +49,30 @@ def report(rows, *, sample=30, seed=2736, kinds=VOLATILE):
                 sample=[dict(entry, true_positive=None) for entry in picked])
 
 
-def _request_files(root, group, session, names):
-    """name -> path of each request file, preferring one under this switch group and session."""
-    found = {}
+def _request_files(root, group, names, runs):
+    """name -> path of each request file under this switch group, and the names not found. The run folder's s1..s6 are
+    runner slots, not the dialogue's session, so they do not narrow the search. A row seeded from an earlier run keeps
+    its request files there, so that run is preferred; two candidates are an error, never a guess (#2864 review 7)."""
+    found, missing = {}, []
     for name in names:
         base = Path(name).name
-        paths = sorted(Path(root).glob(f'**/model-inputs/{base}'))
-        best = [path for path in paths if group in path.parts and session in path.parts] or paths
-        if best:
-            found[name] = best[0]
-    return found
+        paths = [path for path in sorted(Path(root).glob(f'**/model-inputs/{base}')) if group in path.parts]
+        preferred = [path for path in paths if runs.intersection(path.parts)] or paths
+        if len(preferred) > 1:
+            raise ValueError(f'{base}: {len(preferred)} request files for group {group}')
+        if preferred:
+            found[name] = preferred[0]
+        else:
+            missing.append(name)
+    return found, missing
 
 
-def e2_rows(results, root):
-    """The rows of an E-2 results.jsonl, joined to their request files, in this report's input shape."""
+def e2_rows(results, root, skipped=None):
+    """The rows of an E-2 results.jsonl, joined to their request files, in this report's input shape. `skipped`, a
+    Counter when given, counts the rows left out: program answers, and rows whose request files were not found."""
     results = Path(results)
     group = results.parent.name
+    skipped = Counter() if skipped is None else skipped
     rows = []
     with results.open(encoding='utf-8') as source:
         for line in source:
@@ -72,10 +80,15 @@ def e2_rows(results, root):
             if not row or not row.get('answer'):
                 continue
             tools, cards, said = [], [], [row.get('user') or '']
-            requests = _request_files(root, group, row.get('session', ''), row.get('model_inputs') or ())
-            if not requests:
+            if not row.get('model_inputs'):
                 # No model request: a program answer (the old chain's reviewed entry rules, a fixed line). The check
                 # only ever reads model answers, so these are left out of the rate.
+                skipped['program_answer'] += 1
+                continue
+            runs = {results.parent.parent.name, str(row.get('seeded_from') or '').split('@')[0]} - {''}
+            requests, missing = _request_files(root, group, row['model_inputs'], runs)
+            if missing:
+                skipped['request_files_missing'] += 1
                 continue
             for path in requests.values():
                 for message in json.loads(path.read_text(encoding='utf-8')).get('messages', ()):
@@ -99,13 +112,16 @@ def main(argv=None):
     parser.add_argument('--seed', type=int, default=2736)
     parser.add_argument('--kinds', default=','.join(VOLATILE))
     args = parser.parse_args(argv)
+    skipped = Counter()
     if args.e2:
-        rows = e2_rows(args.e2, args.inputs or Path(args.e2).parent)
+        rows = e2_rows(args.e2, args.inputs or Path(args.e2).parent, skipped)
     else:
         with open(args.path, encoding='utf-8') as source:
             rows = [json.loads(line) for line in source if line.strip()]
-    print(json.dumps(report(rows, sample=args.sample, seed=args.seed, kinds=tuple(args.kinds.split(','))),
-                     ensure_ascii=False, indent=2))
+    result = report(rows, sample=args.sample, seed=args.seed, kinds=tuple(args.kinds.split(',')))
+    if args.e2:
+        result['skipped'] = dict(sorted(skipped.items()))
+    print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':

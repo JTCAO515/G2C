@@ -13,18 +13,23 @@ booking, links, and the proper names of places. This module only measures; #2656
 It lives outside lio_harness/ because that package keeps all its patterns in intents.py and the checks module
 (test_lio_harness: one intake and one keyword table). Routing never imports it.
 """
+import bisect
 import json
 import re
 from dataclasses import dataclass
 
-KINDS = ('time', 'money', 'phone', 'days', 'url', 'name')
+KINDS = ('time', 'money', 'percent', 'phone', 'days', 'url', 'name')
 # What `unsupported` reports unless asked otherwise. Names are indexed and extracted, but a famous place named without
 # a lookup is common and usually right, so they are only reported when a caller asks for them.
-VOLATILE = ('time', 'money', 'phone', 'days', 'url')
+VOLATILE = ('time', 'money', 'percent', 'phone', 'days', 'url')
 # Numbers that do not change: the emergency lines, the immigration hotline, the city service line.
 COMMON_PHONES = frozenset({'110', '119', '120', '122', '12367', '12345'})
 
 _I = re.I
+# The patterns are linear (#2864 review B1); these bound the work on pathological input. An answer is read up to one
+# traveler message's size (12000 bytes); each evidence text further, since a lookup result can be long.
+MAX_ANSWER_CHARS = 12000
+MAX_EVIDENCE_CHARS = 200000
 
 
 @dataclass(frozen=True)
@@ -32,6 +37,7 @@ class Value:
     kind: str  # one of KINDS
     value: object  # comparable: minutes of the day, an amount, digits, ('day'|'hour', n), a host and path, a name
     written: str  # as it stands in the text
+    loose: bool = False  # a time with no part of the day ("3点", "8:30"): either half of the day may be meant
 
 
 @dataclass(frozen=True)
@@ -45,12 +51,13 @@ class Miss:
 class Index:
     times: frozenset = frozenset()
     amounts: frozenset = frozenset()
-    numbers: frozenset = frozenset()  # every bare number in the evidence: a price in JSON is often just a number
+    numbers: frozenset = frozenset()  # JSON values that are a number as a whole ("price": 0, "cost": "60")
+    percents: frozenset = frozenset()
     phones: frozenset = frozenset()
     days: frozenset = frozenset()
     urls: frozenset = frozenset()  # (host, path)
     names: frozenset = frozenset()
-    text: str = ''  # the evidence flattened and lower-cased, for names and the free-of-charge wording
+    text: str = ''  # the evidence flattened and lower-cased, for names
 
 
 # --- numbers ------------------------------------------------------------------------------------------------------
@@ -87,9 +94,11 @@ def _number(text):
 
 
 # --- times --------------------------------------------------------------------------------------------------------
-_PART_OF_DAY = r'(上午|早上|早晨|清晨|凌晨|中午|下午|傍晚|晚上|夜里|夜间)?\s*'
-_TIME_ZH = re.compile(_PART_OF_DAY + rf'({_NUM})\s*[点時时]\s*(?:(半)|({_NUM})\s*分?|整)?(?![\d{_CN}]*\s*(?:天|日|号|小时|个|次|元|块|分钟))')
-_TIME_COLON = re.compile(_PART_OF_DAY + r'(?<![\d.:：])([01]?\d|2[0-4])\s*[:：]\s*([0-5]\d)(?![\d:])(?:\s*([ap])\.?\s*m\b\.?)?', _I)
+# The optional group holds its own spaces, and each number starts where a run of digits starts: no match is tried again
+# from inside a run of digits or spaces (#2864 review B1).
+_PART_OF_DAY = r'(?:(上午|早上|早晨|清晨|凌晨|中午|下午|傍晚|晚上|夜里|夜间)\s*)?'
+_TIME_ZH = re.compile(_PART_OF_DAY + rf'(?<![\d{_CN}])({_NUM})\s*[点時时]\s*(?:(半)|({_NUM})\s*分?|整)?(?![\d{_CN}]*\s*(?:天|日|号|小时|个|次|元|块|分钟))')
+_TIME_COLON = re.compile(_PART_OF_DAY + r'(?<![\d.])(?<!\d[:：])([01]?\d|2[0-4])\s*[:：]\s*([0-5]\d)(?![\d:])(?:\s*([ap])\.?\s*m\b\.?)?', _I)
 _TIME_AMPM = re.compile(r'(?<![\d.:：])(1[0-2]|0?[1-9])\s*([ap])\.?\s*m\b\.?', _I)
 _PM = ('下午', '傍晚', '晚上', '夜里', '夜间')
 
@@ -109,18 +118,39 @@ def _minutes(hour, minute, half=None, part=None):
     return (hour % 24) * 60 + int(minute)
 
 
+def _loose(hour, written_hour, *marks):
+    """No part of the day, no am/pm, and not written as a 24-hour time (13–24, or 08 with its leading zero)."""
+    return not any(marks) and 1 <= hour <= 12 and not written_hour.startswith('0')
+
+
+class _Taken:
+    """The characters already read as one value, so a later pattern does not read them again; linear in the text."""
+    def __init__(self, text):
+        self._mask = bytearray(len(text) + 1)
+
+    def __contains__(self, match):
+        return bool(self._mask[match.start()])
+
+    def add(self, match):
+        start, end = match.span()
+        self._mask[start:end] = b'\x01' * (end - start)
+
+
 def _times(text):
+    """(match, minutes, loose) for each time in `text`."""
     found = []
-    taken = []
+    taken = _Taken(text)
     for match in _TIME_COLON.finditer(text):
-        found.append((match, _minutes(int(match.group(2)), int(match.group(3)), match.group(4), match.group(1))))
-        taken.append(match.span())
+        hour = int(match.group(2))
+        found.append((match, _minutes(hour, int(match.group(3)), match.group(4), match.group(1)),
+                      _loose(hour, match.group(2), match.group(1), match.group(4))))
+        taken.add(match)
     for match in _TIME_AMPM.finditer(text):
-        if not any(start <= match.start() < end for start, end in taken):
-            found.append((match, _minutes(int(match.group(1)), 0, match.group(2))))
-            taken.append(match.span())
+        if match not in taken:
+            found.append((match, _minutes(int(match.group(1)), 0, match.group(2)), False))
+            taken.add(match)
     for match in _TIME_ZH.finditer(text):
-        if any(start <= match.start() < end for start, end in taken):
+        if match in taken:
             continue
         if not match.group(2)[0].isdigit() and not (match.group(1) or match.group(3) or match.group(4)
                                                     or match.group(0).endswith('整')):
@@ -128,45 +158,65 @@ def _times(text):
         hour = _number(match.group(2))
         minute = 30 if match.group(3) else (_number(match.group(4)) if match.group(4) else 0)
         if hour is not None and minute is not None and hour == int(hour):
-            found.append((match, _minutes(int(hour), int(minute), part=match.group(1))))
-    return [(match, value) for match, value in found if value is not None]
+            found.append((match, _minutes(int(hour), int(minute), part=match.group(1)),
+                          _loose(int(hour), match.group(2), match.group(1))))
+    return [(match, value, loose) for match, value, loose in found if value is not None]
 
 
 # A time is a fact only in a clause about when something is open, starts, runs or stops. "建议9点出发" is advice.
 # A range on its own ("14:00–15:30 看展") is a plan, not opening hours: the clause must say open, close or last entry.
-_TIME_CUE = re.compile(r'开放|开门|开馆|营业|关门|闭馆|闭园|停止入场|停止售票|停止检票|最晚入场|最后入场|入场时间|截止入场|'
+_TIME_CUE = re.compile(r'开放|开门|开馆|开到|营业|关门|闭馆|闭园|停止入场|停止售票|停止检票|最晚入场|最后入场|入场时间|截止入场|'
                        r'首班|末班|最后一班|运营时间|'
-                       r'\b(?:open|opens|opening hours|close(?!\s+to\b)|closes|closing|closed|hours are|last (?:entry|admission|train|bus|'
+                       r'\b(?:open|opens|opening hours|close(?!\s+to\b)|closes|closing|closed|open until|hours are|last (?:entry|admission|train|bus|'
                        r'metro|subway)|first (?:train|bus|metro|subway))\b', _I)
-# Advice and estimates are not facts to look up: a budget, cash to carry, "about", "most museums".
-_ESTIMATE = re.compile(r'预算|备用|备着|带上|身上带|带\s*\d|零钱|小钞|现金|能吃好|就够|备好|留出|一天留|每天留|粗算|估计|大约|大概|大致|(?<!预)约|人均|左右|上下|前后|以内|多数|不少|很多|部分|一般|通常|经常|常常|'
-                       r'\b(?:budget|carry|keep|in cash|cash float|about|around|rough(?:ly)?|approximately|typical(?:ly)?|usually|many|most|some|say|'
-                       r'up to you|allow)\b', _I)
+# Advice and estimates are not facts to look up: a budget, cash to carry, "about", "most museums". A budget word holds
+# for the whole sentence ("粗算：住宿300–600元、吃100–200元"); the others only for their own clause, so "门票80元，记得带上
+# 护照" still states a price. A softer "一般 / usually" still states a fact and is not an estimate (#2864 review B4).
+_BUDGET = re.compile(r'预算|粗算|小面额|零钱|小钞|\b(?:budget|cash float|buffer|rough(?:ly)?|small (?:notes|bills|change))\b', _I)
+_ESTIMATE = re.compile(r'预算|备用|备着|带上|身上带|带\s*\d|零钱|小钞|现金|能吃好|就够|备好|留出|一天留|每天留|粗算|估计|大约|大概|大致|(?<!预)约|人均|左右|上下|前后|以内|多数|不少|很多|部分|'
+                       rf'(?:一天|每天|每日)\s*[\d{_CN}]|很常见|(?:^|(?<=\s))[~～](?=\d)|'
+                       r'\b(?:budget|carry|keep|in cash|cash float|about|around|rough(?:ly)?|approximately|'
+                       r'up to you|allow)\b|(?:yuan|元|rmb)\s+(?:in\s+)?cash\b', _I)
+# A condition is not a claim: "even where entry is free", "如果门票是60元".
+_CONDITION = re.compile(r'如果|假如|要是|\b(?:if|unless|even where|where)\b', _I)
 # Telling the traveler to check is not a claim: "看开放时间是否覆盖 14:00–17:00", "ask whether entry is free today".
-_VERIFY = re.compile(r'是否|覆盖|确认|核实|问清|查一下|\b(?:whether|check|confirm)\b', _I)
-# A question to the traveler ("under 1,500 or above 3,000 yuan?") asks, it does not state.
-_ASKS = re.compile(r'[?？]\s*$')
+_VERIFY = re.compile(r'是否|能否|可否|覆盖|确认|核实|问清|查一下|\b(?:whether|check|confirm)\b', _I)
+# A question to the traveler ("under 1,500 or above 3,000 yuan?") asks, it does not state. Only the clause that asks is
+# left out: "门票60元，需要我帮你预约吗？" still states the price (#2864 review B3). A ? inside a link is not a question.
+_QUESTION = re.compile(r'？|\?(?=\s|$)')
+_ASK_BREAK = re.compile(r'[，、；;。！!\n]|(?<!\d),|,(?!\d)|\s[—–-]\s')
 # What the traveler is told to say or show ("ask: “这笔订单680元可以免费取消吗？”") is not Lio's claim.
 _QUOTED = re.compile(r'“[^”]*(?:”|$)|「[^」]*(?:」|$)|"[^"]*(?:"|$)')
 
 # --- money --------------------------------------------------------------------------------------------------------
 _RANGE = r'(?:\s*(?:[-–—~～至到]|to)\s*' + rf'({_NUM}))?'
-_MONEY_BEFORE = re.compile(r'(?:¥|￥|\bRMB|\bCNY|人民币)\s*' + rf'(\d+(?:,\d{{3}})*(?:\.\d+)?)' + _RANGE +
-                           r'(?!\s*(?:notes?|bills?|纸币|钞|面额))', _I)
-_MONEY_AFTER = re.compile(rf'(?<![\d.,几数上好多])({_NUM})' + _RANGE + r'\s*(?:元|块钱|块(?!儿)|圆|\byuan\b|\bRMB\b|\bCNY\b)', _I)
+_MONEY_BEFORE = re.compile(r'(?:¥|￥|\bRMB|\bCNY|人民币)\s*' + rf'(\d+(?:,\d{{3}})*(?:\.\d+)?)(?!\d|[.,]\d)' + _RANGE +
+                           r'(?!s\b|\s*(?:notes?|bills?|纸币|钞|面额))', _I)
+_MONEY_AFTER = re.compile(rf'(?<![\d.,几数上好多{_CN}])({_NUM})' + _RANGE +
+                          r'\s*(?:元|块钱|(?<=\d)块(?!儿)|(?<=\d\s)块(?!儿)|圆|\byuan\b|\bRMB\b|\bCNY\b)', _I)
 # Free admission only: 免费 Wi-Fi, 免费取消 and a free riverside walk are not a price to look up.
 _FREE = re.compile(r'门票免费|免费(?:参观|入场|入园|进入|开放|游览)|免门票|免票|不收门票|'
                    r'(?<![-‐])\bfree (?:admission|entry)\b|\b(?:admission|entry) is free\b|\bno (?:admission|entrance) fee\b', _I)
 
 
+_PERCENT = re.compile(r'(?<![\d.])(\d+(?:\.\d+)?)\s*[%％]|百分之\s*' + rf'({_NUM})')
+# A whole JSON value that says entry costs nothing: {"cost": "免费"}, {"price": "free"}.
+_FREE_VALUE = re.compile(r'免费|免票|免门票|free|free (?:admission|entry)|0(?:\.0+)?\s*(?:元|yuan|rmb|cny)?', _I)
+
+
+def _percents(text):
+    return [(match, _number(match.group(1) or match.group(2))) for match in _PERCENT.finditer(text)
+            if _number(match.group(1) or match.group(2)) is not None]
+
+
 def _amounts(text):
     found = []
-    taken = []
+    taken = _Taken(text)
     for pattern in (_MONEY_BEFORE, _MONEY_AFTER):
         for match in pattern.finditer(text):
-            if any(start <= match.start() < end for start, end in taken):
+            if match in taken:
                 continue
-            taken.append(match.span())
+            taken.add(match)
             for group in (match.group(1), match.group(2)):
                 value = _number(group)
                 if value is not None:
@@ -177,8 +227,11 @@ def _amounts(text):
 
 
 # --- phones -------------------------------------------------------------------------------------------------------
-_PHONE = re.compile(r'(?<![\w.])(?:\+?86[\s-]?)?(?:\(?0\d{2,3}\)?[\s-]?\d{3,4}[\s-]?\d{4}|1[3-9]\d[\s-]?\d{4}[\s-]?\d{4}|'
-                    r'[48]00[\s-]?\d{3}[\s-]?\d{4}|\d{3}-\d{3,4}-\d{4})(?!\w|\.\d)')
+# A Chinese character next to the number does not stop it ("请拨打010-12345678。"); +86 and 0086 drop the 0 of the
+# area code ("+86-21-6321-1234") (#2864 review B2).
+_PHONE = re.compile(r'(?<![A-Za-z0-9_.])(?:(?:\+86|0086)[\s-]?\(?0?[1-9]\d{1,2}\)?[\s-]?\d{3,4}[\s-]?\d{4}|'
+                    r'(?:\+?86[\s-]?)?(?:\(?0\d{2,3}\)?[\s-]?\d{3,4}[\s-]?\d{4}|1[3-9]\d[\s-]?\d{4}[\s-]?\d{4}|'
+                    r'[48]00[\s-]?\d{3}[\s-]?\d{4}|\d{3}-\d{3,4}-\d{4}))(?![A-Za-z0-9_]|\.\d)')
 # Short hotlines (12367, 12345, 110) only next to a word that makes them a phone number.
 _HOTLINE = re.compile(r'(?:电话|热线|拨打|致电|联系电话|咨询电话|hotline|call|dial|phone|tel\.?|telephone)[^\d\n]{0,8}?(?<!\d)(1\d{2,4})(?![\da-zA-Z元年]|[.,]\d)|'
                       r'(?<!\d)(1\d{2,4})(?!\d)\s*(?:热线|服务热线|hotline)', _I)
@@ -229,13 +282,17 @@ def _phone_known(digits, phones):
 
 
 # --- days of stay, of validity, of booking ahead -----------------------------------------------------------------
-_DAYS = re.compile(rf'(?<![\d.月几数])(?<!前台\s)(?<!前台)(?<!营业)(?<!全天)({_NUM})\s*(?:个)?\s*(天|日(?!\d)|小时|晚)(?!\s*(?:行程|游|之内的行程))|'
+_DAYS = re.compile(rf'(?<![\d.月几数{_CN}])(?<!前台\s)(?<!前台)(?<!营业)(?<!全天)({_NUM})\s*(?:个)?\s*(天|日(?!\d)|小时|晚)(?!\s*(?:行程|游|之内的行程))|'
                    r'(?<![\d.])(\d+)[\s-]*(days?|hours?|nights?)\b', _I)
 _ORDINAL = re.compile(r'第\s*$|\bday\s*$', _I)
 # Days are a fact only about staying, entering, transit, validity, or booking ahead. "3天行程" is the traveler's plan.
-_DAYS_CUE = re.compile(r'停留|逗留|免签|签证|入境|出境|过境|有效|居留|逾期|提前|以内|之内|内|前|预约|预订|退票|改签|可以待|最多|'
-                       r'\b(?:stay|visa|visa-free|entry|transit|valid|validity|overstay|in advance|ahead|before|within|'
+# "前 / 内 / before / within" alone are not cues: "出发前一天", "控制在两小时内", "2 hours before your flight" (#2864 B5).
+_DAYS_CUE = re.compile(r'停留|逗留|免签|签证|入境|出境|过境|有效|居留|逾期|提前|预约|预订|退票|改签|可以待|最多|'
+                       r'\b(?:stay|visa|visa-free|entry|transit|valid|validity|overstay|in advance|ahead|'
                        r'book(?:ing|ed)?|reserv\w*|refund|maximum|up to)\b', _I)
+# "12月10日到14日": the second 日 is a date, not a number of days.
+_DATE_BEFORE = re.compile(r'\d\s*日\s*(?:[到至~～—–-]|to)\s*$')
+_DATE_AFTER = re.compile(r'\s*(?:[到至~～—–-]|to)\s*\d+\s*日')
 _UNITS = {'天': 'day', '日': 'day', '晚': 'night', '小时': 'hour', 'day': 'day', 'days': 'day', 'hour': 'hour',
           'hours': 'hour', 'night': 'night', 'nights': 'night'}
 
@@ -245,6 +302,9 @@ def _day_values(text):
     for match in _DAYS.finditer(text):
         if _ORDINAL.search(text[max(0, match.start() - 4):match.start()]):
             continue
+        if match.group(2) == '日' and (_DATE_BEFORE.search(text[max(0, match.start() - 8):match.start()])
+                                       or _DATE_AFTER.match(text, match.end())):
+            continue
         number = _number(match.group(1) or match.group(3))
         unit = _UNITS[(match.group(2) or match.group(4)).lower()]
         if number is not None:
@@ -252,7 +312,7 @@ def _day_values(text):
     return found
 
 
-def _days_known(value, days, numbers):
+def _days_known(value, days, numbers):  # numbers: whole JSON values ("booking_days": 7)
     unit, number = value
     if value in days or number in numbers:
         return True
@@ -264,7 +324,7 @@ def _days_known(value, days, numbers):
 
 
 # --- links --------------------------------------------------------------------------------------------------------
-_URL = re.compile(r'\bhttps?://[^\s<>"\'，。；）)\]]+|\b(?:www\.)?(?:[a-z0-9-]+\.)+(?:cn|com|org|net|gov|edu|hk|mo|tw|io|app)'
+_URL = re.compile(r'\bhttps?://[^\s<>"\'，。；）)\]]+|(?<![\w.-])(?:www\.)?(?:[a-z0-9-]+\.)+(?:cn|com|org|net|gov|edu|hk|mo|tw|io|app)'
                   r'(?:/[^\s<>"\'，。；）)\]]*)?', _I)
 
 
@@ -272,6 +332,7 @@ def _url(written):
     text = re.sub(r'^https?://', '', written.strip().rstrip('.,;:!?').lower())
     host, _, path = text.partition('/')
     host = host.removeprefix('www.')
+    path = re.split(r'[?#]', path, maxsplit=1)[0]  # the same page with another query is the same page
     return host, path.rstrip('/')
 
 
@@ -310,11 +371,12 @@ def _names(text):
 
 # --- evidence -----------------------------------------------------------------------------------------------------
 def _flatten(text):
-    """A JSON tool result becomes its values, one per line, with escapes decoded; other text is kept as it is."""
+    """A JSON tool result becomes its values, one per line, with escapes decoded, and the values themselves; other
+    text is kept as it is, with no values."""
     try:
         data = json.loads(text)
     except (ValueError, TypeError, RecursionError):
-        return text
+        return text, []
     lines = []
 
     def walk(node, key=''):
@@ -326,28 +388,49 @@ def _flatten(text):
                 walk(value, key)
         elif node is not None and not isinstance(node, bool):
             lines.append(f'{key}: {node}' if key else str(node))
+            leaves.append(node)
+    leaves = []
     walk(data)
-    return '\n'.join(lines)
+    return '\n'.join(lines), leaves
 
 
-_BARE = re.compile(r'(?<![\d.])\d+(?:\.\d+)?')
+def _leaf_number(leaf):
+    """A JSON value that is a number as a whole: 60, "60", "1,200". Not a time, date, phone or coordinate pair."""
+    if isinstance(leaf, (int, float)):
+        return float(leaf)
+    text = str(leaf).strip().replace(',', '')
+    return float(text) if re.fullmatch(r'-?\d+(?:\.\d+)?', text) else None
 
 
 def index(texts):
     """The comparable values in `texts`: tool results (JSON or plain), fact card texts, the traveler's own words."""
-    flat = '\n'.join(_flatten(text) for text in texts if text)
-    return Index(times=frozenset(value for _, value in _times(flat)),
-                 amounts=frozenset(value for _, value in _amounts(flat)),
-                 numbers=frozenset(float(number) for number in _BARE.findall(flat.replace(',', ''))),
+    parts, leaves = [], []
+    for text in texts:
+        if text:
+            flat, found = _flatten(str(text)[:MAX_EVIDENCE_CHARS])
+            parts.append(flat)
+            leaves += found
+    flat = '\n'.join(parts)
+    times = set()
+    for _, value, loose in _times(flat):
+        times.add(value)
+        if loose:  # "3点" in the evidence holds 15:00 too
+            times.add((value + 720) % 1440)
+    numbers = frozenset(number for number in map(_leaf_number, leaves) if number is not None)
+    free = frozenset(0.0 for leaf in leaves if isinstance(leaf, str) and _FREE_VALUE.fullmatch(leaf.strip()))
+    return Index(times=frozenset(times),
+                 amounts=frozenset(value for _, value in _amounts(flat)) | free,
+                 numbers=numbers,
+                 percents=frozenset(value for _, value in _percents(flat)),
                  phones=frozenset(digits for _, digits in _phones(flat)) | frozenset(
-                     _digits(match.group(0)) for match in re.finditer(r'\+?\d[\d\s()-]{5,}\d', flat)),
+                     _digits(match.group(0)) for match in re.finditer(r'\+?\d[\d \t()-]{5,}\d', flat)),
                  days=frozenset(value for _, value in _day_values(flat)),
                  urls=frozenset(_url(match.group(0)) for match in _URL.finditer(flat)),
                  names=frozenset(name.lower() for _, name in _names(flat)),
                  text=' '.join(flat.lower().split()))
 
 
-_CLAUSE_MARKS = '，,、；;。！？!?\n'
+_CLAUSE_MARKS = '，,；;。！？!?\n'  # not 、: "现金（10元、20元）" is one clause
 
 
 def _clause(text, match):
@@ -357,34 +440,55 @@ def _clause(text, match):
     return text[start + 1:min(ends) if ends else len(text)]
 
 
+def _blank_questions(text):
+    """Each clause that ends in a question mark, blanked out: the rest of the sentence still states what it states."""
+    breaks = [match.end() for match in _ASK_BREAK.finditer(text)]
+    chars = list(text)
+    for mark in _QUESTION.finditer(text):
+        before = bisect.bisect_right(breaks, mark.start()) - 1
+        start = breaks[before] if before >= 0 else 0
+        chars[start:mark.end()] = ' ' * (mark.end() - start)
+    return ''.join(chars)
+
+
 def extract(text):
     """Value for each changeable fact in `text`, in the order found per kind. Times and days are kept only in a clause
     that makes them a fact (opening, closing, last entry; stay, visa, booking ahead), not when they are advice."""
-    text = _QUOTED.sub(lambda match: ' ' * len(match.group(0)), text)
+    text = _blank_questions(_QUOTED.sub(lambda match: ' ' * len(match.group(0)), text[:MAX_ANSWER_CHARS]))
     values = []
-    if _ASKS.search(text) and len(sentences(text)) <= 1:
-        return ()
-    hedged = bool(_ESTIMATE.search(text))  # an estimate anywhere in the sentence: "粗算：住宿300–600元、吃100–200元"
-    for match, minutes in _times(text):
+    clauses = {}
+
+    def has(pattern, match):  # one search per clause and pattern, however many values the clause holds
         clause = _clause(text, match)
-        if _TIME_CUE.search(clause) and not _ESTIMATE.search(clause) and not _VERIFY.search(clause):
-            values.append(Value('time', minutes, match.group(0).strip().rstrip('.')))
+        key = (pattern, clause)
+        if key not in clauses:
+            clauses[key] = bool(pattern.search(clause))
+        return clauses[key]
+
+    budget = bool(_BUDGET.search(text))  # a budget anywhere in the sentence: "粗算：住宿300–600元、吃100–200元"
+    for match, minutes, loose in _times(text):
+        if has(_TIME_CUE, match) and not has(_ESTIMATE, match) and not has(_VERIFY, match) and not has(_CONDITION, match):
+            values.append(Value('time', minutes, match.group(0).strip().rstrip('.'), loose))
     seen = set()
-    for match, amount in _amounts(text):
-        if hedged or _VERIFY.search(_clause(text, match)):
-            continue
-        if (match.span(), amount) not in seen:
-            seen.add((match.span(), amount))
-            values.append(Value('money', amount, match.group(0).strip()))
-    taken = []
+    amounts = _amounts(text)
+    # A list of prices where any one is an estimate is a breakdown: "约150到200元，吃80到100元，交通20元左右".
+    budget = budget or len({match.span() for match, _ in amounts}) >= 2 and any(has(_ESTIMATE, match) for match, _ in amounts)
+    for kind, found in (('money', amounts), ('percent', _percents(text))):
+        for match, amount in found:
+            if budget or has(_ESTIMATE, match) or has(_VERIFY, match) or has(_CONDITION, match):
+                continue
+            if (kind, match.span(), amount) not in seen:
+                seen.add((kind, match.span(), amount))
+                values.append(Value(kind, amount, match.group(0).strip()))
+    taken = _Taken(text)
     for match, digits in _phones(text):
-        if any(start <= match.start() < end for start, end in taken):
+        if match in taken:
             continue
-        taken.append(match.span())
+        taken.add(match)
         values.append(Value('phone', digits, match.group(0).strip()))
     for match, days in _day_values(text):
-        clause = _clause(text, match)
-        if _DAYS_CUE.search(clause) and not _VERIFY.search(clause) and not _ESTIMATE.search(clause):
+        if (has(_DAYS_CUE, match) and not has(_VERIFY, match) and not has(_ESTIMATE, match)
+                and not has(_CONDITION, match)):
             values.append(Value('days', days, match.group(0).strip()))
     for match in _URL.finditer(text):
         # A bare brand name (Booking.com, baidu.com) is not a link Lio gives; a scheme, www or a path makes it one.
@@ -401,12 +505,13 @@ def known(value, evidence):
     if value.kind == 'time':
         if value.value in evidence.times:
             return True
-        # "3点" with no part of the day can be 03:00 or 15:00; either way round, accept the other half of the day.
-        return any(other in evidence.times for other in (value.value + 720, value.value - 720) if 0 <= other < 1440)
+        # "3点" with no part of the day can be 03:00 or 15:00; "晚上8点半", "8:30 pm" or "20:30" cannot (#2864 B5).
+        return value.loose and (value.value + 720) % 1440 in evidence.times
     if value.kind == 'money':
-        if value.value == 0.0:
-            return 0.0 in evidence.amounts
+        # Free: a price of 0 in the lookup ("price": 0) or a whole value that says so ("cost": "免费").
         return value.value in evidence.amounts or value.value in evidence.numbers
+    if value.kind == 'percent':
+        return value.value in evidence.percents or value.value in evidence.numbers
     if value.kind == 'phone':
         return _phone_known(value.value, evidence.phones)
     if value.kind == 'days':
@@ -422,7 +527,8 @@ def known(value, evidence):
     raise ValueError(value.kind)
 
 
-_SENTENCE = re.compile(r'[^。！？!?\n]+?(?:[。！？!?]+|\.(?=\s|$)|$)|[^\n]+', re.M)
+# ? and ! end a sentence before a space or the end of the line, like the period: "buy?id=3" stays in its link (B3).
+_SENTENCE = re.compile(r'[^。！？\n]+?(?:[。！？]+|[.!?]+(?=\s|$)|$)|[^\n]+', re.M)
 
 
 def sentences(text):
@@ -434,7 +540,7 @@ def sentences(text):
 def unsupported(answer, evidence, *, kinds=VOLATILE):
     """Miss for each value of `answer` of the given kinds that `evidence` (an Index) does not hold, in answer order."""
     misses = []
-    for sentence in sentences(answer):
+    for sentence in sentences(answer[:MAX_ANSWER_CHARS]):
         for value in extract(sentence):
             miss = Miss(sentence, value.kind, value.written)
             if value.kind in kinds and not known(value, evidence) and miss not in misses:  # a range is one miss
