@@ -176,7 +176,13 @@ class Answered(unittest.TestCase):
         kinds = [kind for kind, _ in worker.events]
         self.assertEqual((kinds[-2:], set(kinds[:-2])), (['text_delta', 'completed'], {'effect_committed'}))
         self.assertTrue(all(value.startswith('lio_source:') for _, value in worker.events[:-2]))
-        self.assertIn('[beijing.palace-museum] ', worker.operations[0][2].messages[-1]['content'])
+        # F-2 (#2734): the matched block is given as its F-1 card, under that card's key.
+        from cj_api.lio_fact_blocks import collect
+        from cj_fact.card_adapters import all_cards
+        block = collect('Is the Forbidden City worth it?', 'en', today=DAY)[0]
+        card = next(card for card in all_cards() if card.source_id == f'{block.kind}:{block.key}')
+        self.assertEqual(block.key, 'beijing.palace-museum')
+        self.assertIn('[' + card.key + '] ', worker.operations[0][2].messages[-1]['content'])
 
     def test_memory_extraction_brackets_the_completion_as_in_the_old_answer_path(self):
         order = []
