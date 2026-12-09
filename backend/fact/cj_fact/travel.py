@@ -17,7 +17,8 @@ from .policy import FactFailure
 
 CATALOGUE_PATH = Path(__file__).with_name('travel_national.v1.json')
 VERSION = 'g2c-travel-knowledge.1'
-TOPICS = frozenset({'cross_border_rail_immigration', 'departure_tax_refund', 'rail_luggage', 'visa_free_stay_period'})
+TOPICS = frozenset({'cross_border_rail_immigration', 'departure_tax_refund', 'rail_luggage', 'stay_overstay',
+                    'visa_free_stay_period'})
 ENTRY_KEYS = frozenset({'id', 'topic', 'title', 'text_zh', 'text_en', 'source_urls', 'checked_on', 'expires_on'})
 MAX_BYTES = 65536
 MAX_REVIEW_DAYS = 90
