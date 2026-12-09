@@ -47,6 +47,9 @@ extension LioTripMapInput {
 }
 
 enum LioTripMapDays {
+    /// `day` while it still has something on the map (`days`); nil (every day) once it has not.
+    static func shown(_ day: Int?, in days: [Int]) -> Int? { day.flatMap { days.contains($0) ? $0 : nil } }
+
     /// The day the map opens on: the dated day that is today, day 1 before the trip or for an undated trip, and
     /// every day (nil) once every dated day has passed. `dates` are the days' "yyyy-MM-dd" dates in day order.
     static func initialDay(dates: [String?], numbers: [Int], today: LioTripDay) -> Int? {
@@ -59,7 +62,8 @@ enum LioTripMapDays {
 }
 
 /// #2695: the day chips and the map of the chosen day. It opens on `initialDay` when that day has something on the
-/// map, else on every day. With no point on the map at all it is the plain map page (its empty state and list).
+/// map, else on every day. With no point on the map at all it is the plain map page (its empty state and list). A chosen
+/// day that later has nothing on the map (deleted, or its places lost their locations) falls back to every day.
 struct LioTripMapByDay<Layer: LioTripMapLayer>: View {
     let input: LioTripMapInput
     let language: LioLanguage
@@ -68,25 +72,34 @@ struct LioTripMapByDay<Layer: LioTripMapLayer>: View {
     @Binding var selected: String?
     @State private var day: Int?
     @State private var started = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var legend: [LioTripMapScene.Legend] { LioTripMapScene(input, language: language).legend }
 
+    /// At accessibility text sizes a leg label is wider than the spacing `labelShareOfSpan` assumes, so none is drawn.
+    private func onMap(_ input: LioTripMapInput) -> LioTripMapInput {
+        typeSize.isAccessibilitySize ? input.withoutLegLabels : input
+    }
+
     var body: some View {
         let legend = legend
+        let days = legend.map(\.dayNumber)
+        let shown = LioTripMapDays.shown(day, in: days)
         VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
             if legend.isEmpty {
                 LioTripMapView(input: input, language: language, selectedPointID: selected, layer: layer) { selected = $0 }
             } else {
                 LioTripMapDayPicker(legend: legend, language: language,
-                                    selected: Binding(get: { day }, set: { day = $0; selected = nil }))
-                LioTripMapView(input: input.shown(day: day), language: language, selectedPointID: selected, layer: layer,
+                                    selected: Binding(get: { shown }, set: { day = $0; selected = nil }))
+                LioTripMapView(input: onMap(input.shown(day: shown)), language: language, selectedPointID: selected, layer: layer,
                                showsLegend: false) { selected = $0 }
             }
         }
-        .onAppear {
-            guard !started else { return }
+        // Starts on `initialDay` once there is something on the map (the points may arrive after the page opens).
+        .task(id: days) {
+            guard !started, !days.isEmpty else { return }
             started = true
-            day = initialDay.flatMap { start in legend.contains { $0.dayNumber == start } ? start : nil }
+            day = LioTripMapDays.shown(initialDay, in: days)
         }
     }
 }
@@ -125,7 +138,9 @@ struct LioTripMapDayPicker: View {
             .frame(minHeight: 36)
             .background(isSelected ? LioTheme.wash(colorScheme) : LioTheme.surface, in: Capsule())
             .overlay(Capsule().stroke(isSelected ? LioTheme.vermilion : LioTheme.hairline, lineWidth: LioTheme.outlineWidth))
-            .contentShape(Capsule())
+            // 44pt touch target around the 36pt chip.
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])

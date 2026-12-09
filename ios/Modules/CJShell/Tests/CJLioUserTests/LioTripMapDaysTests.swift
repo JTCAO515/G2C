@@ -65,4 +65,10 @@ struct LioTripMapDaysTests {
         #expect(LioTripMapDays.initialDay(dates: [nil, nil], numbers: [1, 2], today: try day("2026-12-20")) == 1)
         #expect(LioTripMapDays.initialDay(dates: [], numbers: [], today: try day("2026-12-20")) == nil)
     }
+
+    @Test func aChosenDayWithNothingOnTheMapFallsBackToEveryDay() {
+        #expect(LioTripMapDays.shown(2, in: [1, 2, 3]) == 2)
+        #expect(LioTripMapDays.shown(4, in: [1, 2, 3]) == nil)
+        #expect(LioTripMapDays.shown(nil, in: [1, 2]) == nil)
+    }
 }
