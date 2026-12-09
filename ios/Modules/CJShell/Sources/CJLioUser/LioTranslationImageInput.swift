@@ -51,6 +51,8 @@ struct LioTranslationImageInput: View {
             Image(systemName: "camera")
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(enabled ? LioTheme.ink : LioTheme.inkSecondary)
+                // R1 (#2782): the glyph stays inside its 44pt circle at the largest text sizes; the menu text still scales.
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .frame(width: 44, height: 44)
                 .background(LioTheme.surfaceSunken, in: Circle())
         }

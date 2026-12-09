@@ -1133,6 +1133,10 @@ class RealTools:
                 if not chinese:
                     # HK run -41 eval: an English Uber question was answered in Chinese.
                     system += ' Write the whole answer in English; Chinese appears only in the bold name brackets.'
+        if lio_locale is not None and lio_layout:
+            # #2626 (CJ_LIO_MEMORY_STATUS): what the memory data means, for the worker's answer only; off, None adds nothing.
+            from cj_message.lio_plan_memory import status_prompt
+            system+=status_prompt(getattr(worker,'lio_memory_status',None))
         if lio_locale is not None:
             # W2-8 (#1738): read the task call sent before intake; any failure keeps the old prompt.
             from .lio_tasks import guidance_text,take_pending
@@ -1229,6 +1233,10 @@ class RealTools:
                         'LIO_TOOL_CALL_WITHHELD run_id=%s code=answer_only_turn tool=%s',binding.run_id,turn.calls[0].name)
                 raise ProviderFailed('model requested a tool on an answer-only turn')
             if len(seen)+len(turn.calls)>tool_limit:
+                # Same silent failed RUN as the 10012 below (#2807 L2): counts only, no tool arguments.
+                logging.getLogger('cj_usage.audit').warning(
+                    'LIO_TOOL_LIMIT_REACHED run_id=%s used=%s requested=%s limit=%s',
+                    binding.run_id,len(seen),len(turn.calls),tool_limit)
                 raise ProviderFailed('M4 per-run tool limit reached')
             assistant=native_reply['assistant']
             messages.append(assistant)
@@ -1275,6 +1283,10 @@ class RealTools:
                     yield LioToolProgress(key, None)
                 data=json.loads(result)
                 if name=='place' and data.get('provider_code')=='10012':
+                    # The RUN still fails (operator action required), but no longer silently: only the supplier code
+                    # and the tool name, never the key, the request parameters or the traveler's words.
+                    logging.getLogger('cj_usage.audit').warning(
+                        'LIO_TOOL_PROVIDER_DENIED run_id=%s code=10012 tool=%s',binding.run_id,call.name)
                     raise ProviderFailed('place service permission denied; operator action required')
                 if name=='place' and lio_layout and lio_locale is not None:
                     # A map result that is not exactly one place also means "no single destination" for the answer.

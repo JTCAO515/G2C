@@ -128,7 +128,15 @@ uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge d
   - `hk-live`：照 `coord/notes/hk-switches-20261209.md`，即 C9 在 12-09 的只读读回。
   - `new-chain`：继承 `hk-live`，再加 M 线新链路的开关 `CJ_LIO_HARNESS=1` 和 `CJ_LIO_HARNESS_SUBJECTS_JSON`（评测号名单）。接线票 #2687 合并前开关没有效果，执行器拒跑。
 - **授权时钟**：本机授权账本已过期，执行器给 `AuthorizationBudget` 注入固定时钟（JT 12-09 批准）。只在评测执行器里，只认 `m4-synthetic-*` 合成号、`CJ_ENV=local`、本次起的私有 PG，任一不满足就不组装；生产代码不改。
-- 真模型还要用到本机钥匙串里的三把密钥：`g2c-dashscope`、`g2c-amap-web-key` 已有，`g2c-deepseek` 还没有，要由 JT 放入。
+- 真模型要用本机钥匙串里的三把密钥：`g2c-dashscope-eval`（百炼评测专用账号，旧链路意图层和评委都用它）、`g2c-deepseek`、`g2c-amap-web-key`。
+- **不要用现网的百炼密钥。** 12-09 评测与现网共用一把，评测把账号用到欠费，现网跟着停了。执行器只读 `g2c-dashscope-eval`，读不到就报错退出，不会回落到现网那把。
+- 开跑前比对指纹，确认评测密钥和现网的不是同一把（只比指纹，不输出密钥）：
+
+  ```bash
+  security find-generic-password -s g2c-dashscope-eval -w | tr -d '\n' | shasum -a 256 | cut -c1-12
+  ```
+
+  得到的结果要和现网 `CJ_MODEL_API_KEY` 的指纹（向 C9 要）不同。
 - `--chain module:factory` 可以接任意实现了 `runner.Chain` 的链路。`fake` 是不依赖数据库和模型的假链路，测执行器本身用。
 
 **本地组装与香港的差别：**

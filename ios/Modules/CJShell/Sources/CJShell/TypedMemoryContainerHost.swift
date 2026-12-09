@@ -397,6 +397,29 @@ public enum MemoryOriginalReference: Equatable,Sendable {
             present(surface,{ publish(result);working = false })
         } catch { present(surface,{ managementValue = .unknown;working = false }) }
     }
+    /// #2642: before retrying a change the traveller asked for again, read every typed original on this device.
+    /// Receipts settle; an original the service answers null for is retired as not applied, so one lost or
+    /// refused change no longer blocks every later edit, pause or resume. True when none is left unresolved.
+    public func resolveOriginalsForRetry(surface: TypedMemorySurface?) async -> Bool {
+        guard let surface = begin(surface) else { return false }
+        var resolved = true
+        do {
+            for command in try client.pending(binding:binding) {
+                do {
+                    if case .notObserved = try await client.retireUnobservedSave(operationID:command.operationID,binding:binding) { resolved = false }
+                } catch { resolved = false }
+                guard owns(surface) else { return false }
+            }
+            for record in try client.managementPending(binding:binding) {
+                do {
+                    if case .notObserved = try await client.retireUnobservedManagement(actionID:record.actionID,binding:binding) { resolved = false }
+                } catch { resolved = false }
+                guard owns(surface) else { return false }
+            }
+        } catch { resolved = false }
+        guard present(surface,{ working = false }) else { return false }
+        return resolved
+    }
     public func queryLegacySave(operationID: String,surface: TypedMemorySurface?) async {
         guard let surface = begin(surface) else { return }
         guard present(surface,{ saveValue = .saving;originalReferenceValue = .legacySave(operationID) }) else { return }

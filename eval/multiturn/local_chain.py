@@ -101,7 +101,7 @@ class LocalChain(Chain):
     def _assemble(self):
         import httpx
         from fastapi.testclient import TestClient
-        from eval.runtime import private_database
+        from eval.runtime import eval_budget, private_database
         import dev_auth
         import local_run_context
         import run_worker
@@ -116,7 +116,6 @@ class LocalChain(Chain):
         from cj_memory.typed_api import register_typed_routes
         from cj_memory.typed_runtime import TypedRuntimeConfiguration
         from cj_message.travel import ABI
-        from cj_usage.authorization_budget import AuthorizationBudget
 
         connection = self.stack.enter_context(private_database('multiturn'))
         temporary = connection.parent
@@ -145,7 +144,7 @@ class LocalChain(Chain):
         # 授权账本：临时目录加固定时钟（与现有本地检查相同）。JT 12-09 批准 live 也这样跑，条件是：
         # 只在评测执行器里、只给 m4-synthetic-* 合成号、只连本次起的私有库；生产代码不改、不加开关。
         assert_synthetic_only(subjects, connection, temporary)
-        budget = AuthorizationBudget(temporary / 'journal', clock=lambda: datetime(2026, 11, 12, tzinfo=timezone.utc))
+        budget = eval_budget(temporary / 'journal')  # #2807: AMap credentials valid against the real clock
         self.calls = []
         current = {}
         self.current = current
@@ -153,7 +152,7 @@ class LocalChain(Chain):
             transport = httpx.MockTransport(self._fixture_exchange)
             m4_key, deepseek_key, amap_key = 'fixture-key-not-live', 'fixture-key-not-live', 'fixture-amap-key-not-live'
         else:
-            from eval.multiturn.keychain import keychain
+            from eval.multiturn.keychain import EVAL_DASHSCOPE, keychain
             chain = self
 
             class Recording(httpx.HTTPTransport):
@@ -165,7 +164,7 @@ class LocalChain(Chain):
                     return super().handle_request(request)
 
             transport = Recording()
-            m4_key, deepseek_key = keychain('g2c-dashscope'), keychain('g2c-deepseek')
+            m4_key, deepseek_key = keychain(EVAL_DASHSCOPE), keychain('g2c-deepseek')
             amap_key = keychain('g2c-amap-web-key')
         answer = None
         if os.environ.get('CJ_MODEL_PROVIDER') == 'deepseek':

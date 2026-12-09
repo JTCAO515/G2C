@@ -41,6 +41,10 @@ typealias LioStatusProbe = @Sendable (String?) async throws -> LioStatusReading?
 ///   after `noticeThreshold` in a row hands over to full reads for this observation.
 /// - A settled answer that was being waited for (it failed or ended without text), once read, ends probing (`finished`).
 /// - The first full read that shows the answer streaming ends probing (`finished`): `fullReadDone(at:streaming:)`.
+/// - #2635: probing ends `probeLimit` (60 s) after the observation started (`finished`), for a row the server never moves.
+///   #2632: the 60 s count for the messages waited for, not for each observation: `alreadyUsed` is the time since an
+///   earlier observation first probed for them (`LioProbeBudget`), so a new observation of the same messages (the App
+///   back in front, the chat screen observing after the send gave up) does not start another 60 s.
 struct LioProbeSchedule: Sendable {
     enum Outcome: Sendable, Equatable {
         case reading(LioStatusReading?)
@@ -65,6 +69,8 @@ struct LioProbeSchedule: Sendable {
     let tuning: LioPollSchedule.Tuning
     /// The messages being waited for (utf8 of the ids sent). Empty: any message counts.
     private let watching: Set<Data>
+    /// #2632: probing time already spent on these messages by earlier observations (zero for the first one).
+    let alreadyUsed: Duration
     private(set) var mode = Mode.probing
     private(set) var consecutiveFailures = 0
     /// A settled answer was read after its probe said so.
@@ -80,15 +86,19 @@ struct LioProbeSchedule: Sendable {
     private var lastFullRead: Duration?
     private var nextProbe: Duration = .zero
 
-    init(_ tuning: LioPollSchedule.Tuning = .standard, watching: Set<Data> = []) {
+    init(_ tuning: LioPollSchedule.Tuning = .standard, watching: Set<Data> = [], alreadyUsed: Duration = .zero) {
         self.tuning = tuning
         self.watching = watching
+        self.alreadyUsed = max(alreadyUsed, .zero)
     }
+
+    /// When, counted from this observation's start, probing ends.
+    private var limit: Duration { tuning.probeLimit - alreadyUsed }
 
     private var interval: Duration { tuning.probeInterval ?? .milliseconds(400) }
 
     func next(at now: Duration) -> Action {
-        guard mode == .probing, !settledReadDone, !streamingStarted else { return .finished }
+        guard mode == .probing, !settledReadDone, !streamingStarted, now < limit else { return .finished }
         guard probedOnce else { return .probe }
         let fallback = lastFullRead.map { $0 + tuning.probeFallbackFullRead }
         if wantRead || fallback.map({ now >= $0 }) == true {
@@ -96,7 +106,7 @@ struct LioProbeSchedule: Sendable {
             return now >= notBefore ? .fullRead : .wait(notBefore - now)
         }
         if now >= nextProbe { return .probe }
-        return .wait(min(nextProbe, fallback ?? nextProbe) - now)
+        return .wait(min(nextProbe, fallback ?? nextProbe, limit) - now)
     }
 
     /// A probe finished (`now`: when). `jitter` is in 0..<1 (a random draw in the App) for the backoff.

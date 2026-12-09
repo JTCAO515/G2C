@@ -6,6 +6,8 @@ struct LioTripHeroPresentation<LegacyHeader: View, NowCard: View>: View {
     let list: LioTripChecklist
     let model: LioTripHomeModel
     let phaseSymbol: String
+    /// #2693: nothing sits above the header, so its photo runs up under the navigation bar.
+    var photoOnTop = false
     let isHomeVisible: Bool
     @ViewBuilder let legacyHeader: () -> LegacyHeader
     @ViewBuilder let nowCard: () -> NowCard
@@ -35,7 +37,8 @@ struct LioTripHeroPresentation<LegacyHeader: View, NowCard: View>: View {
             ZStack {
                 Group {
                     if let city, let cover = LioTripHeroHeader.cover(city: city.id) {
-                        LioTripHeroHeader(city: city, cover: cover, language: language, list: list, phaseSymbol: phaseSymbol)
+                        LioTripHeroHeader(city: city, cover: cover, language: language, list: list, phaseSymbol: phaseSymbol,
+                                          photoOnTop: photoOnTop)
                             .padding(.horizontal, -LioTheme.Spacing.gutter)
                     } else {
                         legacyHeader()
@@ -77,6 +80,7 @@ struct LioTripHeroHeader: View {
     let language: LioLanguage
     let list: LioTripChecklist
     let phaseSymbol: String
+    var photoOnTop = false
     @Environment(\.dynamicTypeSize) private var typeSize
 
     private static let imageHeight: CGFloat = 200
@@ -103,25 +107,48 @@ struct LioTripHeroHeader: View {
 
     private var photo: some View {
         GeometryReader { proxy in
+            // #2693: up to the top of the screen, stretching when pulled down; while the page scrolls up its top edge
+            // stays at the screen top until the header leaves it, so the picture trims slightly from above.
+            let above = photoOnTop ? max(0, proxy.frame(in: .global).minY) : 0
             cover.resizable().scaledToFill()
-                .frame(width: proxy.size.width, height: proxy.size.height)
+                .frame(width: proxy.size.width, height: proxy.size.height + above)
                 .clipped()
                 .overlay(alignment: .bottom) {
                     LioTheme.photoScrim.frame(height: proxy.size.height * LioTheme.photoScrimHeightRatio)
                 }
+                .overlay(alignment: .top) {
+                    // The status bar and the bar's buttons sit on a paper wash that fades into the photo, so they
+                    // read in light and dark mode whatever the picture is.
+                    if above > 0 {
+                        LinearGradient(stops: [.init(color: LioTheme.paper.opacity(0.9), location: 0),
+                                               .init(color: LioTheme.paper.opacity(0.75), location: 0.55),
+                                               .init(color: LioTheme.paper.opacity(0), location: 1)],
+                                       startPoint: .top, endPoint: .bottom)
+                            .frame(height: above + LioTheme.Spacing.xl)
+                    }
+                }
+                .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: LioTheme.Radius.hero,
+                                                  bottomTrailingRadius: LioTheme.Radius.hero))
+                .offset(y: -above)
         }
         .frame(height: Self.imageHeight)
-        .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: LioTheme.Radius.hero,
-                                          bottomTrailingRadius: LioTheme.Radius.hero))
         .accessibilityHidden(true)
     }
 
     @ViewBuilder private func caption(overPhoto: Bool) -> some View {
         if overPhoto {
-            HStack(alignment: .bottom, spacing: LioTheme.Spacing.xs) {
-                cityAndDate(overPhoto: true)
-                Spacer(minLength: 0)
-                phase.fixedSize(horizontal: false, vertical: true)
+            // #2693: the phase on one line beside the city, else on its own line under the dates; never wrapped.
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .bottom, spacing: LioTheme.Spacing.xs) {
+                    cityAndDate(overPhoto: true)
+                    Spacer(minLength: 0)
+                    phase.fixedSize()
+                }
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                    cityAndDate(overPhoto: true)
+                    phase.fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             .frame(maxWidth: .infinity)
         } else {

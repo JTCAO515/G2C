@@ -19,7 +19,8 @@ class Detection(unittest.TestCase):
         for text, kind in (('我需要签证吗？', 'visa'), ('美国人入境中国要办签证吗', 'visa'), ('过境北京能免签吗', 'visa'),
                            ('Do I need a visa for China?', 'visa'), ('I have a layover in Shanghai', None), ('I have a layover in Shanghai, do I need a visa?', 'visa'),
                            ('入境卡怎么填？', 'card'), ('How do I fill in the arrival card?', 'card'),
-                           ('去北京玩3天需要签证吗', None), ('Plan 3 days in Beijing, do I need a visa?', None),
+                           # #2581 Part 2 (stop 6 approved, reminders 318): a stay length with a straight visa question is one.
+                           ('去北京玩3天需要签证吗', 'visa'), ('Plan 3 days in Beijing, do I need a visa?', None),
                            ('故宫门票多少钱', None), ('Where can I buy a SIM card?', None),
                            # Review of #1856: card payments, public transport and post-arrival travel are not entry questions.
                            ('Can I pay with Visa?', None), ('Do you accept Visa or Mastercard?', None),
@@ -298,7 +299,7 @@ class FullTables(unittest.TestCase):
                            ('拿到签证了，北京待5天，有什么好吃的', None), ('I have a visa now, give me 5 days in Shanghai', None),
                            ('帮我安排成都5天，需要签证吗', None), ('给我一条北京路线，另外要签证吗', None),
                            ('Make me a 5 day Beijing route and tell me about the visa', None),
-                           ('去北京玩3天需要签证吗', None)):
+                           ('去北京玩3天需要签证吗', 'visa')):
             with self.subTest(text=text):
                 self.assertEqual(entry_question(text), kind)
 
@@ -532,6 +533,121 @@ class Dispatch(unittest.TestCase):
     def test_unreadable_rules_fall_back_to_the_old_path(self):
         result, events, delegated = self.run_dispatch('我需要签证吗？', switch='1', failure=True)
         self.assertEqual((result, events, len(delegated)), ('delegated', [], 1))
+
+
+class FollowUp2581(unittest.TestCase):
+    """#2581: phrasings that went to the model although the rules table could answer them."""
+
+    def test_a_stay_length_with_the_nationality_in_the_same_message(self):
+        for text, code in (('我来自智利，旅游12天要签证吗', 'CL'), ('智利人旅游12天要签证吗', 'CL'), ('日本人去中国玩12天需要签证吗', 'JP'),
+                           ('I am from Japan, visiting for 12 days. Do I need a visa?', 'JP'),
+                           ('Do Chileans need a visa for 12 days?', 'CL')):
+            with self.subTest(text=text):
+                self.assertEqual(entry_question(text), 'visa')
+                self.assertEqual(stated_nationality([text], RULES), ('rules', code))
+                reply = entry_turn(text, [], 'en' if text.isascii() else 'zh', TODAY, RULES)
+                self.assertIsNotNone(reply)
+                self.assertNotIn('哪国护照', reply.text)
+                self.assertNotIn('Which country issued', reply.text)
+        # A plan request still goes to planning (a stay with a straight visa question: Part 2 below).
+        for text in ('我是智利人，帮我规划北京12天', '拿到签证了，北京待5天，有什么好吃的'):
+            with self.subTest(text=text):
+                self.assertIsNone(entry_question(text))
+
+    def test_b_a_stay_length_and_a_straight_visa_question_without_a_nationality(self):
+        # Part 2: the nationality comes from an earlier message; without one Lio asks for the passport once.
+        for prior, text, code in ((['我持智利普通护照'], '那停留12天要签证吗？', 'CL'),
+                                  (["I'm Chilean"], 'Do I need a visa for 12 days?', 'CL'),
+                                  (['我是日本人'], '我打算在中国玩12天，要签证吗', 'JP'),
+                                  (['I hold a Japanese passport.'], 'I want to stay 12 days. Do I need a visa?', 'JP')):
+            with self.subTest(text=text):
+                self.assertEqual(entry_question(text), 'visa')
+                locale = 'en' if text.isascii() else 'zh'
+                reply = entry_turn(text, prior, locale, TODAY, RULES)
+                name = next(row for row in RULES['countries'] if row['code'] == code)['name'][locale]
+                self.assertIn(name, reply.text)
+                self.assertTrue(reply.citations)
+        for text, locale in (('去北京玩3天需要签证吗', 'zh'), ('我打算在中国玩12天，要签证吗', 'zh'), ('玩5天能免签吗', 'zh'),
+                             ('I want to stay 12 days. Do I need a visa?', 'en'), ('Is a visa required for a 10 day trip?', 'en'),
+                             ('Can I stay 15 days visa-free?', 'en')):
+            with self.subTest(text=text):
+                self.assertEqual(entry_question(text), 'visa')
+                reply = entry_turn(text, [], locale, TODAY, RULES)
+                self.assertIn('哪国护照' if locale == 'zh' else 'Which country issued', reply.text)
+                self.assertEqual(reply.citations, ())
+        # The bare answer to that question is then looked up against the stay question.
+        reply = entry_turn('智利', ['去北京玩3天需要签证吗'], 'zh', TODAY, RULES)
+        self.assertIn('智利', reply.text)
+        reply = entry_turn('Kenya', ['I want to stay 12 days. Do I need a visa?'], 'en', TODAY, RULES)
+        self.assertIn('does not cover', reply.text)
+
+    def test_b_a_stay_length_without_a_straight_visa_question_is_unchanged(self):
+        for text in ('拿到签证了，北京待5天，有什么好吃的', 'I have a visa now, give me 5 days in Shanghai',
+                     '北京待5天，签证已经办好了，住哪里好', 'Staying 12 days, my visa is sorted. Where should I eat?',
+                     '玩12天，我的签证要多久才能办下来', '帮我安排成都5天，需要签证吗', 'Plan 3 days in Beijing, do I need a visa?',
+                     'Make me a 5 day Beijing route and tell me about the visa'):
+            with self.subTest(text=text):
+                self.assertIsNone(entry_question(text))
+
+    def test_a_word_before_the_nationality_and_third_person_forms(self):
+        for text, code in (('Under Japanese passport do I need a visa?', 'JP'), ('Tourist Japanese citizens: visa?', 'JP'),
+                           ('智利人要签证吗', 'CL'), ('Do Chileans need a visa?', 'CL'), ('Do Japanese need a visa?', 'JP'),
+                           ('Do Americans need a visa for China?', 'US')):
+            with self.subTest(text=text):
+                self.assertEqual(stated_nationality([text], RULES), ('rules', code))
+        # Only a country in the rules file, only at the start of a clause; people and other words are not countries.
+        for text in ('中国人要签证吗', '外国人要签证吗', '我们一家人要签证吗', '工作人员说要签证', 'Do Chinese need a visa?',
+                     'Do tourists need a visa?'):
+            with self.subTest(text=text):
+                self.assertIsNone(stated_nationality([text], RULES))
+
+    def test_someone_elses_nationality_is_not_the_travelers(self):
+        # #2724 review: a third-person nationality counts only in the visa question itself, never in the first person
+        # and never from an earlier message.
+        for texts in (['我和日本人结婚了，要签证吗'], ['很多日本人来中国旅游，我要签证吗'], ['美国人说中国很安全，我要签证吗'],
+                      ['听说日本人免签，我去玩5天要签证吗'], ['日本人开的店好吃吗', '我要签证吗'],
+                      ['Do Americans need to tip in China?', 'Do I need a visa?'],
+                      ['Can Americans get a SIM card at the airport?', 'Do I need a visa?'],
+                      ['Do Japanese travel a lot in China?', 'Do I need a visa?'],
+                      ['Do Americans need a visa?', 'Do I need a visa?'],
+                      # Review 3: the visa question must follow X人 directly, with no other subject or a list.
+                      ['日本人的老婆是中国籍，需要签证吗'], ['美国人开的旅行社说要签证吗'], ['德国人导游问入境要签证吗'],
+                      ['日本人都说中国好玩，需要签证吗'], ['日本人说现在免签了，真的吗？还要签证吗'],
+                      ['美国人说中国很安全，要签证吗'], ['智利人和日本人要签证吗'], ['智利人、日本人要签证吗']):
+            with self.subTest(texts=texts):
+                self.assertIsNone(stated_nationality(texts, RULES))
+        self.assertEqual(stated_nationality(['日本人免签吗？我是印度人'], RULES), ('other', '印度'))
+        self.assertEqual(stated_nationality(['我持日本护照', '美国人要签证吗'], RULES), ('rules', 'US'))
+        self.assertEqual(stated_nationality(['我持日本护照', '那停留12天要签证吗'], RULES), ('rules', 'JP'))
+
+    def test_a_bare_reply_after_the_passport_question(self):
+        from cj_api.lio_entry_rules import nationality_reply
+        for text, expected in (('肯尼亚', ('other', '肯尼亚')), ('Kenya', ('other', 'Kenya')), ('from India', ('other', 'India')),
+                               ("I'm from Kenya", ('other', 'Kenya')), ('缅甸', ('other', '缅甸')), ('来自印度', ('other', '印度')),
+                               ('来自智利', ('rules', 'CL')), ('from Japan', ('rules', 'JP')),
+                               ('我来自智利', ('rules', 'CL'))):
+            with self.subTest(text=text):
+                self.assertEqual(nationality_reply(text, RULES), expected)
+        reply = entry_turn('Kenya', ['Do I need a visa?'], 'en', TODAY, RULES)
+        self.assertIsNotNone(reply)
+        self.assertIn('12367', reply.text)
+        for text in ('北京', 'tomorrow', 'from the airport', '好的'):
+            with self.subTest(text=text):
+                self.assertIsNone(nationality_reply(text, RULES))
+
+    def test_where_a_passport_is_collected_is_not_who_issued_it(self):
+        # #2604 review residues: an agency, school or embassy keeps the earlier passport; a corrected issuer replaces it.
+        for history, text in (('I hold a Japanese passport', 'I will collect my passport from the Korean travel agency'),
+                              ('I hold a Japanese passport', 'I get my passport back from the German receptionist'),
+                              ('我持日本护照', '我要去韩国大使馆取护照')):
+            with self.subTest(text=text):
+                self.assertEqual(stated_nationality([history, text], RULES), ('rules', 'JP'))
+        for text, expected in (('Actually my passport is from Papua New Guinea', 'Papua New Guinea'),
+                               ('Actually I have a passport from Kosovo', 'Kosovo'),
+                               ('My passport is from the Democratic Republic of the Congo', 'Democratic Republic of the Congo'),
+                               ('Actually my passport is from Burma', 'Burma')):
+            with self.subTest(text=text):
+                self.assertEqual(stated_nationality(['I hold a Japanese passport', text], RULES), ('other', expected))
 
 
 if __name__ == '__main__':

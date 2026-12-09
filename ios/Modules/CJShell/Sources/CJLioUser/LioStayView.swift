@@ -44,22 +44,28 @@ struct LioDevelopmentDataBanner: View {
     }
 }
 
-/// A filter chip: a selected one is vermilion, the rest sit on the surface with a hairline.
+/// A filter chip. R1 §2 (#2777): a selected chip is the `wash` capsule with a vermilion outline, not a solid vermilion
+/// fill — vermilion fill is kept for the seal and the one primary action, and a row of all-selected chips stayed a row
+/// of red blocks. The rest sit on the surface with a hairline.
 struct LioFilterChip: View {
     let title: String
     let selected: Bool
     let identifier: String
     let action: () -> Void
 
+    @Environment(\.colorScheme) private var colorScheme
+
     var body: some View {
         Button(action: action) {
             Text(title)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(selected ? LioTheme.onVermilion : LioTheme.ink)
+                .foregroundStyle(LioTheme.ink)
                 .padding(.horizontal, 14)
                 .frame(minHeight: 36)
-                .background(selected ? LioTheme.vermilion : LioTheme.surface, in: Capsule())
-                .overlay { if !selected { Capsule().stroke(LioTheme.hairline) } }
+                .background(selected ? LioTheme.wash(colorScheme) : LioTheme.surface, in: Capsule())
+                .overlay {
+                    Capsule().stroke(selected ? LioTheme.vermilion : LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
+                }
         }
         .buttonStyle(.plain)
         .frame(minHeight: 44)
