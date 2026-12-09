@@ -148,7 +148,7 @@ class LocalChain(Chain):
             transport = httpx.MockTransport(self._fixture_exchange)
             m4_key, deepseek_key, amap_key = 'fixture-key-not-live', 'fixture-key-not-live', 'fixture-amap-key-not-live'
         else:
-            from eval.real import keychain
+            from eval.multiturn.secrets import keychain
             real = httpx.HTTPTransport()
             transport = httpx.MockTransport(lambda request: self._record(request, real.handle_request(request)))
             m4_key, deepseek_key = keychain('g2c-dashscope'), keychain('g2c-deepseek')

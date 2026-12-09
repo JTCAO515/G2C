@@ -47,7 +47,7 @@ def make_judge(args):
         return judge_lib.NoJudge()
     if args.judge == 'fake':
         return judge_lib.FakeJudge()
-    from eval.real import keychain
+    from eval.multiturn.secrets import keychain
     return judge_lib.DashScopeJudge(args.judge_model, keychain('g2c-dashscope'))
 
 
