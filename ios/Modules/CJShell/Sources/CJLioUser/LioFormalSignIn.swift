@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 
 /// #1883 P4: formal sign-in (Apple, Google, email) on the #1891 buttons, behind `G2CFormalSignInEnabled`, off unless
 /// the build says YES. When on, the screen shows only the methods the server lists; everything that talks to the
@@ -76,6 +77,30 @@ public enum LioFormalOutcome: Sendable, Equatable {
     case cancelled
 }
 
+/// One submit per page. Leaving synchronously cancels that page's outstanding action; a late response
+/// cannot update navigation or clear a newer submission.
+@MainActor @Observable final class LioFormalSubmission {
+    private var task: Task<Void, Never>?
+    var busy: Bool { task != nil }
+
+    func start(_ action: @escaping @MainActor () async -> LioFormalOutcome,
+               then receive: @escaping @MainActor (LioFormalOutcome) -> Void) {
+        guard task == nil else { return }
+        task = Task {
+            guard !Task.isCancelled else { return }
+            let result = await action()
+            guard !Task.isCancelled else { return }
+            task = nil
+            receive(result)
+        }
+    }
+
+    func cancel() {
+        task?.cancel()
+        task = nil
+    }
+}
+
 /// What the App supplies. The screen never sees a provider token or a session.
 @MainActor
 public struct LioFormalSignInActions {
@@ -140,7 +165,8 @@ struct LioFormalEmailPage: View {
     let actions: LioFormalSignInActions
     let onCode: (LioFormalCodeRequest) -> Void
     @State private var address = ""
-    @State private var busy = false
+    @State private var submission = LioFormalSubmission()
+    private var busy: Bool { submission.busy }
     @State private var failure: LioFormalFailure?
     @FocusState private var focused: Bool
 
@@ -148,7 +174,7 @@ struct LioFormalEmailPage: View {
         LioFormalPage(language: language, title: language.text("Sign in with email", "使用邮箱登录"),
                       lead: language.text("We’ll email you a 6-digit code. It expires in 10 minutes.",
                                           "我们会给你的邮箱发送 6 位验证码，10 分钟内有效。"),
-                      failure: failure) {
+                      failure: failure, beforeDismiss: submission.cancel) {
             TextField(language.text("Email address", "邮箱地址"), text: $address)
                 .textContentType(.emailAddress).keyboardType(.emailAddress)
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
@@ -160,15 +186,14 @@ struct LioFormalEmailPage: View {
         }
         .onChange(of: address) { _, _ in failure = nil }
         .onAppear { focused = true }
+        .onDisappear(perform: submission.cancel)
     }
 
     private func send() {
         guard !busy else { return }
         guard let value = LioFormalInput.email(address) else { failure = .invalidEmail; return }
-        busy = true; failure = nil
-        Task {
-            let outcome = await actions.email(value)
-            busy = false
+        failure = nil
+        submission.start({ await actions.email(value) }) { outcome in
             switch outcome {
             case .code(let request): onCode(request)
             case .failed(let reason): failure = reason
@@ -184,12 +209,13 @@ struct LioFormalCodePage: View {
     let request: LioFormalCodeRequest
     let actions: LioFormalSignInActions
     @State private var digits = ""
-    @State private var busy = false
+    @State private var submission = LioFormalSubmission()
+    private var busy: Bool { submission.busy }
     @State private var failure: LioFormalFailure?
     @FocusState private var focused: Bool
 
     var body: some View {
-        LioFormalPage(language: language, title: language.text("Enter the code", "输入验证码"), lead: lead, failure: failure) {
+        LioFormalPage(language: language, title: language.text("Enter the code", "输入验证码"), lead: lead, failure: failure, beforeDismiss: submission.cancel) {
             TextField(language.text("6-digit code", "6 位验证码"), text: $digits)
                 .textContentType(.oneTimeCode).keyboardType(.numberPad)
                 .focused($focused)
@@ -201,6 +227,7 @@ struct LioFormalCodePage: View {
         }
         .onChange(of: digits) { _, _ in failure = nil }
         .onAppear { focused = true }
+        .onDisappear(perform: submission.cancel)
     }
 
     private var lead: String {
@@ -216,10 +243,8 @@ struct LioFormalCodePage: View {
     private func submit() {
         guard !busy else { return }
         guard let value = LioFormalInput.code(digits) else { failure = .invalidCode; return }
-        busy = true; failure = nil
-        Task {
-            let outcome = await actions.code(request, value)
-            busy = false
+        failure = nil
+        submission.start({ await actions.code(request, value) }) { outcome in
             if case .failed(let reason) = outcome { failure = reason; digits = "" }
         }
     }
@@ -230,6 +255,7 @@ private struct LioFormalPage<Content: View>: View {
     let title: String
     let lead: String
     let failure: LioFormalFailure?
+    let beforeDismiss: () -> Void
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -250,7 +276,7 @@ private struct LioFormalPage<Content: View>: View {
         .background(LioSignInBackdrop(quiet: true))
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
-        .lioSignInBackButton(language)
+        .lioSignInBackButton(language, beforeDismiss: beforeDismiss)
         .toolbarBackground(LioSignInPalette.base, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
     }

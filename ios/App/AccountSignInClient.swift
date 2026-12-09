@@ -98,15 +98,19 @@ final class AccountSignInClient: NSObject {
         guard let method = AccountSignIn.Method(rawValue: channel.rawValue), method.usesProviderToken else { return .cancelled }
         guard !providerRunning else { return .cancelled }
         providerRunning = true
+        let attempt = accounts.beginFormalSignInAttempt()
         defer { providerRunning = false }
         do {
             let (body, http) = try await read(AccountSignIn.nonceRequest(method))
             let nonce = try AccountSignIn.verifyNonce(body, status: http.statusCode, contentType: contentType(http))
+            try accounts.checkFormalSignIn(attempt)
             let token = method == .apple ? try await appleToken(nonce) : try await googleToken(nonce)
+            try accounts.checkFormalSignIn(attempt)
             linkingApple = false
-            return try await finish(AccountSignIn.tokenSessionRequest(method: method, nonce: nonce, idToken: token), email: nil,
-                                    apple: method == .apple)
+            return try await finish(AccountSignIn.tokenSessionRequest(method: method, nonce: nonce, idToken: token),
+                                    attempt: attempt, apple: method == .apple)
         } catch {
+            do { try accounts.checkFormalSignIn(attempt) } catch { return .cancelled }
             if case AccountSignIn.Failure.linkRequired = error { linkingApple = method == .apple }
             return outcome(error, email: nil, provider: method)
         }
@@ -115,7 +119,9 @@ final class AccountSignInClient: NSObject {
     private func email(_ address: String) async -> LioFormalOutcome {
         do {
             let request = try AccountSignIn.challengeRequest(email: address, language: language() == .chinese ? "zh" : "en")
+            let attempt = accounts.beginFormalSignInAttempt()
             let (body, http) = try await read(request)
+            try accounts.checkFormalSignIn(attempt)
             let challenge = try AccountSignIn.verifyChallenge(body, status: http.statusCode, contentType: contentType(http))
             return .code(LioFormalCodeRequest(challenge: challenge.id, link: false, email: address))
         } catch AccountSignIn.Failure.invalidInput {
@@ -129,7 +135,7 @@ final class AccountSignInClient: NSObject {
         do {
             let session = try AccountSignIn.codeSessionRequest(link: request.link,
                 challenge: .init(id: request.challenge, expiresAt: ""), code: digits)
-            return try await finish(session, email: request.email, apple: request.link && linkingApple)
+            return try await finish(session, attempt: accounts.beginFormalSignInAttempt(), apple: request.link && linkingApple)
         } catch AccountSignIn.Failure.invalidInput {
             return .failed(.invalidCode)
         } catch {
@@ -145,7 +151,7 @@ final class AccountSignInClient: NSObject {
         passwordRunning = true
         defer { passwordRunning = false }
         do {
-            return try await finish(AccountSignIn.passwordSessionRequest(email: address, password: password), email: address)
+            return try await finish(AccountSignIn.passwordSessionRequest(email: address, password: password), attempt: accounts.beginFormalSignInAttempt())
         } catch AccountSignIn.Failure.denied, AccountSignIn.Failure.invalidInput {
             return .failed(.passwordDenied)
         } catch AccountSignIn.Failure.linkRequired {
@@ -164,7 +170,7 @@ final class AccountSignInClient: NSObject {
         do {
             let setup = try AccountSignIn.passwordSetupRequest(challenge: .init(id: request.challenge, expiresAt: ""),
                                                                code: digits, password: password)
-            return try await finish(setup, email: request.email)
+            return try await finish(setup, attempt: accounts.beginFormalSignInAttempt())
         } catch AccountSignIn.Failure.passwordRejected(let rule) {
             return .failed(.passwordRejected(LioPasswordRule(rawValue: rule.rawValue) ?? .common))
         } catch AccountSignIn.Failure.invalidInput {
@@ -179,17 +185,18 @@ final class AccountSignInClient: NSObject {
     /// The session request; a grant goes to the account host, a 409 becomes a link-code page.
     /// `apple`: this grant came from Sign in with Apple (directly or through its link code). The account is then
     /// remembered so that deleting it asks Apple for a fresh authorization (#2408); nothing about Apple is kept.
-    private func finish(_ request: URLRequest, email: String?, apple: Bool = false) async throws -> LioFormalOutcome {
-        let (body, http) = try await read(request)
-        let grant = try AccountSignIn.verifySession(body, status: http.statusCode, contentType: contentType(http), now: Date())
-        try Task.checkCancellation()
-        let invite = DemoInviteSession.lio(grant: grant)
-        let material = try SessionMaterial(trustedSDKBytes: JSONEncoder().encode(invite))
-        if apple {
-            AppleSignInAccounts(defaults: .standard).remember(DevelopmentSessionConfiguration.demo(invite).accountID)
-            linkingApple = false
+    private func finish(_ request: URLRequest, attempt: DevelopmentAccountHost.FormalSignInAttempt, apple: Bool = false) async throws -> LioFormalOutcome {
+        try await accounts.finishFormalSignIn(attempt, exchange: { try await read(request) }) { response in
+            let (body, http) = response
+            let grant = try AccountSignIn.verifySession(body, status: http.statusCode, contentType: contentType(http), now: Date())
+            let invite = DemoInviteSession.lio(grant: grant)
+            let material = try SessionMaterial(trustedSDKBytes: JSONEncoder().encode(invite))
+            if apple {
+                AppleSignInAccounts(defaults: .standard).remember(DevelopmentSessionConfiguration.demo(invite).accountID)
+                linkingApple = false
+            }
+            return material
         }
-        accounts.signIn { material }
         return .signedIn
     }
 

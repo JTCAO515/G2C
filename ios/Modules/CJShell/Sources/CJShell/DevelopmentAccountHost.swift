@@ -40,6 +40,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
     @ObservationIgnored private let identityWillChange: (() -> Void)?
     @ObservationIgnored private let rejectedContext: ((SessionMaterial, SessionLifecycle, SessionOperation) async throws -> Void)?
     @ObservationIgnored private var request = UUID()
+    @ObservationIgnored private var formalSignInID: UUID?
     @ObservationIgnored private var task: Task<Void, Never>?
     @ObservationIgnored private var active: (SessionMaterial, SessionOperation)?
     @ObservationIgnored private var resuming: (material: SessionMaterial, operation: SessionOperation, generation: ShellGeneration, save: Bool)?
@@ -117,6 +118,60 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         }
         guard request == id, shell.generation == generation else { return nil }
         return try session.beginTrustedSDKSave()
+    }
+
+    public struct FormalSignInAttempt {
+        fileprivate let id: UUID
+        fileprivate let generation: ShellGeneration
+    }
+
+    /// Capture the page's attempt before waiting for the provider or network response.
+    public func beginFormalSignInAttempt() -> FormalSignInAttempt {
+        let attempt = FormalSignInAttempt(id: UUID(), generation: shell.generation)
+        formalSignInID = attempt.id
+        return attempt
+    }
+
+    public func checkFormalSignIn(_ attempt: FormalSignInAttempt) throws {
+        try Task.checkCancellation()
+        guard formalSignInID == attempt.id, shell.generation == attempt.generation else { throw CancellationError() }
+    }
+
+    /// Check again on the main actor before accepting the response or handing a grant to the session host.
+    public func finishFormalSignIn<Response>(_ attempt: FormalSignInAttempt,
+                                             exchange: @MainActor () async throws -> Response,
+                                             material: @MainActor (Response) throws -> SessionMaterial) async throws {
+        try checkFormalSignIn(attempt)
+        let response = try await exchange()
+        try checkFormalSignIn(attempt)
+        let candidate = try material(response)
+        // Verification can suspend after the grant arrives. Keep it inside the page's
+        // task, before changing shell generation or taking ownership of the candidate.
+        let result = await verify(candidate)
+        try checkFormalSignIn(attempt)
+        guard demoMode else { throw SessionFailure.invalidConfiguration }
+        identityWillChange?()
+        guard let (id, generation) = begin() else { throw CancellationError() }
+        let operation: SessionOperation
+        do {
+            guard let prepared = try prepareExplicitSignIn(id, generation) else { throw CancellationError() }
+            operation = prepared
+        } catch {
+            if request == id, shell.generation == generation { state = .storageUnavailable }
+            throw error
+        }
+        await settleVerification(result, candidate: candidate, operation: operation, id: id,
+                                 generation: generation, save: true, formalAttemptID: attempt.id)
+        try Task.checkCancellation()
+        guard formalSignInID == attempt.id else { throw CancellationError() }
+        switch state {
+        case .signedIn where current(id, generation, operation): return
+        case .rejected: throw DemoAccountExchangeFailure.rejected
+        case .expired: throw DemoAccountExchangeFailure.expired
+        case .storageUnavailable: throw SessionFailure.storageUnavailable
+        case .networkUnknown, .responseUnavailable: throw DemoAccountExchangeFailure.unavailable
+        default: throw CancellationError()
+        }
     }
 
     /// A signed Beta obtains candidate bytes from the fixed-origin invite
@@ -289,54 +344,62 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         task = Task { [weak self] in
             guard let self else { return }
             let result = await self.verify(candidate)
-            guard !Task.isCancelled, self.current(id, generation, operation) else { return }
-            if self.settleDemoDenial(result) { return }
-            switch result {
-            case .accepted(let account):
-                do {
-                    if save { try self.session.save(candidate, for: operation) }
-                    guard self.current(id, generation, operation) else { return }
-                    // Retire only this verified identity's local cleanup fence.
-                    // Each domain still requires its own current session/binding.
-                    self.shell.messageBindingBlocked = false
-                    try self.activate(candidate, self.session, operation)
-                    guard self.current(id, generation, operation) else { return }
-                    self.active = (candidate, operation)
-                    self.state = .signedIn(account)
-                } catch {
-                    guard self.request == id, self.shell.generation == generation,
-                          self.session.ownsOperation(operation) else { return }
-                    self.shell.messageBindingBlocked = true
-                    self.invalidate()
-                    guard self.request == id, self.shell.generation == generation else { return }
-                    self.state = .storageUnavailable
-                }
-            case .rejected: self.state = .rejected
-            case .serverRejected:
-                do {
-                    try self.serverRejected?(candidate)
-                    try await self.rejectedContext?(candidate, self.session, operation)
-                    guard self.current(id, generation, operation) else { return }
-                    self.state = .rejected
-                } catch {
-                    guard self.current(id, generation, operation) else { return }
-                    self.state = .storageUnavailable
-                }
-            case .expired: self.state = .expired
-            case .networkUnknown:
-                self.session.noteNetworkUnknown()
-                self.state = .networkUnknown
+            await self.settleVerification(result, candidate: candidate, operation: operation, id: id,
+                                          generation: generation, save: save)
+        }
+    }
+
+    private func settleVerification(_ result: DevelopmentSessionCheck, candidate: SessionMaterial,
+                                    operation: SessionOperation, id: UUID, generation: ShellGeneration,
+                                    save: Bool, formalAttemptID: UUID? = nil) async {
+        guard !Task.isCancelled, current(id, generation, operation),
+              formalAttemptID == nil || formalAttemptID == formalSignInID else { return }
+        if settleDemoDenial(result) { return }
+        switch result {
+        case .accepted(let account):
+            do {
+                if save { try session.save(candidate, for: operation) }
+                guard current(id, generation, operation) else { return }
+                // Retire only this verified identity's local cleanup fence.
+                // Each domain still requires its own current session/binding.
+                shell.messageBindingBlocked = false
+                try activate(candidate, session, operation)
+                guard current(id, generation, operation) else { return }
+                active = (candidate, operation)
+                state = .signedIn(account)
+            } catch {
+                guard request == id, shell.generation == generation,
+                      session.ownsOperation(operation) else { return }
+                shell.messageBindingBlocked = true
+                invalidate()
+                guard request == id, shell.generation == generation else { return }
+                state = .storageUnavailable
             }
-            if self.request == id {
-                self.task = nil
-                let localActivationFailed: Bool
-                if case .accepted = result {
-                    localActivationFailed = self.state == .storageUnavailable && self.session.isCurrent(operation)
-                } else { localActivationFailed = false }
-                // Preserve only a still-current verified candidate for explicit retry.
-                // Business remains fenced, and rejected/expired/uncertain-save sessions stay excluded.
-                if result != .networkUnknown && !localActivationFailed { self.resuming = nil }
+        case .rejected: state = .rejected
+        case .serverRejected:
+            do {
+                try serverRejected?(candidate)
+                try await rejectedContext?(candidate, session, operation)
+                guard current(id, generation, operation) else { return }
+                state = .rejected
+            } catch {
+                guard current(id, generation, operation) else { return }
+                state = .storageUnavailable
             }
+        case .expired: state = .expired
+        case .networkUnknown:
+            session.noteNetworkUnknown()
+            state = .networkUnknown
+        }
+        if request == id {
+            task = nil
+            let localActivationFailed: Bool
+            if case .accepted = result {
+                localActivationFailed = state == .storageUnavailable && session.isCurrent(operation)
+            } else { localActivationFailed = false }
+            // Preserve only a still-current verified candidate for explicit retry.
+            // Business remains fenced, and rejected/expired/uncertain-save sessions stay excluded.
+            if result != .networkUnknown && !localActivationFailed { resuming = nil }
         }
     }
 }

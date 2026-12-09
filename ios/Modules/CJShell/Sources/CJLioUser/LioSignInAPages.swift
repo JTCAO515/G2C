@@ -37,6 +37,7 @@ struct LioSignInAPage<Content: View>: View {
     let identifier: String
     /// The keyboard is up: Lio shrinks and the primary button is scrolled into view.
     let compact: Bool
+    var beforeDismiss: () -> Void = {}
     @ViewBuilder let content: Content
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -111,7 +112,7 @@ struct LioSignInAPage<Content: View>: View {
     /// signed-out root.
     private var topBar: some View {
         HStack(spacing: 10) {
-            Button { dismiss() } label: {
+            Button { beforeDismiss(); dismiss() } label: {
                 Image(systemName: "chevron.backward")
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(Color.white)
@@ -244,7 +245,8 @@ struct LioSignInASetupPage: View {
     @State private var email = ""
     @State private var password = ""
     @State private var revealed = false
-    @State private var busy = false
+    @State private var submission = LioFormalSubmission()
+    private var busy: Bool { submission.busy }
     @State private var failure: LioFormalFailure?
     /// The rule the server last refused this password for (sent back from the code page).
     @State private var rejected: LioPasswordRule?
@@ -260,7 +262,7 @@ struct LioSignInASetupPage: View {
     var body: some View {
         LioSignInAPage(language: language, selectLanguage: selectLanguage, face: face, title: flow.title(language),
                        lead: Text(flow.lead(language)), identifier: "lio.signin.a.\(flow.rawValue).heading",
-                       compact: emailFocused || passwordFocused) {
+                       compact: emailFocused || passwordFocused, beforeDismiss: submission.cancel) {
             LioSignInAEmailField(language: language, text: $email, focused: $emailFocused,
                                  identifier: "lio.signin.a.\(flow.rawValue).email") { passwordFocused = true }
             LioSignInAPasswordField(language: language, text: $password, focused: $passwordFocused, newPassword: true,
@@ -281,9 +283,10 @@ struct LioSignInASetupPage: View {
                 .id(LioSignInAPage<EmptyView>.primaryID)
             let footer = flow.footer(language)
             LioSignInAFooterLink(lead: footer.lead, action: footer.action,
-                                 identifier: "lio.signin.a.\(flow.rawValue).back") { dismiss() }
+                                 identifier: "lio.signin.a.\(flow.rawValue).back") { submission.cancel(); dismiss() }
         }
         .onAppear { if email.isEmpty { email = initialEmail } }
+        .onDisappear(perform: submission.cancel)
         .onChange(of: email) { _, _ in failure = nil; if rejected == .email { rejected = nil } }
         .onChange(of: password) { _, _ in failure = nil; rejected = nil }
         // Eyes shut while a hidden password is being typed; open again when it is shown (SPEC §8).
@@ -304,10 +307,8 @@ struct LioSignInASetupPage: View {
         guard let address = LioFormalInput.email(email) else { failure = .invalidEmail; emailFocused = true; return }
         emailFocused = false
         passwordFocused = false
-        busy = true; failure = nil
-        Task {
-            let outcome = await actions.email(address)
-            busy = false
+        failure = nil
+        submission.start({ await actions.email(address) }) { outcome in
             switch outcome {
             case .code(let next): request = next
             case .failed(let reason): failure = reason
@@ -330,7 +331,8 @@ struct LioSignInACodePage: View {
     let actions: LioFormalSignInActions
     let onRejected: (LioPasswordRule) -> Void
     @State private var code = ""
-    @State private var busy = false
+    @State private var submission = LioFormalSubmission()
+    private var busy: Bool { submission.busy || succeeded }
     @State private var failure: LioFormalFailure?
     /// Wrong codes for this challenge, counted here: the server answers one 401 and never says how many are left.
     @State private var wrongTries = 0
@@ -352,7 +354,7 @@ struct LioSignInACodePage: View {
         LioSignInAPage(language: language, selectLanguage: selectLanguage, face: face, title: LioSignInACopy.codeTitle(language),
                        lead: Text(LioSignInACopy.codeSentTo(language)) + Text(request.email ?? "").bold().foregroundColor(.white)
                            + Text("\n" + LioSignInACopy.codeExpiry(language)),
-                       identifier: "lio.signin.a.code.heading", compact: codeFocused) {
+                       identifier: "lio.signin.a.code.heading", compact: codeFocused, beforeDismiss: submission.cancel) {
             LioSignInACodeBoxes(language: language, code: $code, focused: $codeFocused, mark: boxState)
             if showsWrong {
                 LioSignInAReason(text: LioSignInACopy.wrongCode(language, left: LioPasswordInput.codeAttempts - wrongTries),
@@ -379,7 +381,7 @@ struct LioSignInACodePage: View {
                               busy: busy, enabled: code.count == 6, identifier: "lio.formal.code.submit", action: submit)
                 .padding(.top, 8)
                 .id(LioSignInAPage<EmptyView>.primaryID)
-            Button { dismiss() } label: {
+            Button { submission.cancel(); dismiss() } label: {
                 Text(LioSignInACopy.otherEmail(language))
                     .lioSignInAFont(14, .semibold, relativeTo: .subheadline)
                     .foregroundStyle(Color.white)
@@ -408,6 +410,7 @@ struct LioSignInACodePage: View {
             showsWrong = false
         }
         .onAppear { codeFocused = true }
+        .onDisappear(perform: submission.cancel)
     }
 
     /// The system paste control: reads the clipboard only when tapped, without the paste prompt.
@@ -457,11 +460,9 @@ struct LioSignInACodePage: View {
 
     private func sendAgain() {
         guard !busy, let email = request.email else { return }
-        busy = true; failure = nil
+        failure = nil
         resendAt = .now.addingTimeInterval(Self.resendWait)
-        Task {
-            let outcome = await actions.email(email)
-            busy = false
+        submission.start({ await actions.email(email) }) { outcome in
             switch outcome {
             case .code(let next):
                 request = next; code = ""; wrongTries = 0; showsWrong = false; codeFocused = true
@@ -472,12 +473,11 @@ struct LioSignInACodePage: View {
     }
 
     private func submit() {
-        guard !busy, !succeeded, let setup = actions.password else { return }
+        guard !busy, let setup = actions.password else { return }
         guard let digits = LioFormalInput.code(code) else { failure = .invalidCode; codeFocused = true; return }
         codeFocused = false
-        busy = true; failure = nil; showsWrong = false
-        Task {
-            let outcome = await setup.setPassword(request, digits, password)
+        failure = nil; showsWrong = false
+        submission.start({ await setup.setPassword(request, digits, password) }) { outcome in
             switch outcome {
             case .signedIn:
                 // Green boxes, a happy Lio, "Signing in…" until the root switches (SPEC §8).
@@ -485,22 +485,17 @@ struct LioSignInACodePage: View {
                 face.tap(animate: !reduceMotion)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
             case .failed(.denied):
-                busy = false
                 wrongTries += 1
                 showsWrong = true
                 resendAt = .now  // a wrong code makes "Resend" tappable at once
                 UINotificationFeedbackGenerator().notificationOccurred(.error)
             case .failed(.passwordRejected(let rule)):
-                busy = false
                 onRejected(rule)
             case .failed(let reason):
-                busy = false
                 failure = reason
             case .code(let next):
-                busy = false
                 request = next
-            case .cancelled:
-                busy = false
+            case .cancelled: break
             }
         }
     }
