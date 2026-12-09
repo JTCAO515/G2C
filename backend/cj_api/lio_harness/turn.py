@@ -20,7 +20,7 @@ from .packs import PACKS
 from .prompt import PROMPT_VERSION
 from .router import route_intent
 from .data import Reply, TurnResult
-from .verify import verify
+from .verify import enforced, trace_entry, verify
 
 
 def _about_lio(request, state):
@@ -72,14 +72,14 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                        sha256=hashlib.sha256(s.text.encode('utf-8', 'surrogatepass')).hexdigest(),
                        text=s.text) for s in context.sections],
         prefix_key=context.prefix_key(), cards=[card.key for card in cards], calls=[], attempts=[])
-    attempt, effort, ran, sources = 0, None, [], []
+    attempt, effort, ran, found, sources = 0, None, [], [], []
     while True:
-        draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran)
+        draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran, found=found)
         sources += draft.sources
         results = verify(draft, request, state, route, cards, disabled=disabled_checks)
-        problems = [problem for result in results for problem in result.problems]
+        problems = enforced(results)
         trace['attempts'].append(dict(steps=draft.steps, finish=draft.finish, tools=list(draft.tool_names),
-                                      checks=[dict(key=r.key, passed=r.passed, codes=[p.code for p in r.problems]) for r in results]))
+                                      checks=[trace_entry(result) for result in results]))
         if not problems:
             reply = compose(draft.text, lead=lead, draft_sources=sources, cards=cards)
             trace['outcome'] = 'answered' if attempt == 0 else 'answered_after_retry'
@@ -94,8 +94,8 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                 break
 
             def recheck(text):
-                again = verify(replace(draft, text=text, finish='stop'), request, state, route, cards, disabled=disabled_checks)
-                return [problem for result in again for problem in result.problems]
+                return enforced(verify(replace(draft, text=text, finish='stop'), request, state, route, cards,
+                                       disabled=disabled_checks))
 
             fallback = conservative(request, state, route, replace(draft, sources=tuple(sources)), problems, cards, recheck=recheck)
             # The official tier names the fact cards' channels, so their sources go with it; the others cite nothing.

@@ -6,10 +6,14 @@ the switch (switch.py).
 """
 from dataclasses import dataclass, field
 from datetime import date
+import hashlib
+import json
 
 ROLES = ('traveler', 'lio')
 # What a write (save a trip, write or delete a memory) can report to the model (#2654, #2656).
-WRITE_STATES = ('submitted_unknown', 'done', 'failed', 'stopping')
+# proposed: a change was drawn up and waits for the traveler to confirm it; nothing is changed yet (P4 #2644).
+WRITE_STATES = ('submitted_unknown', 'done', 'failed', 'stopping', 'proposed')
+WRITE_KINDS = ('trip_save', 'memory_write', 'memory_delete')
 ORIGINS = ('stated', 'inferred', 'system')
 EFFORTS = ('low', 'high', 'max')
 
@@ -70,10 +74,25 @@ class WriteStatus:
     kind: str  # 'trip_save' | 'memory_write' | 'memory_delete' | ...
     label: str  # what it is about in the traveler's words; never an internal identifier
     state: str
+    reason: str = ''  # why it failed, in the traveler's words (P4's not_saved reasons); never an internal code
 
     def __post_init__(self):
         if self.state not in WRITE_STATES:
             raise ValueError('write state')
+
+
+@dataclass(frozen=True)
+class WriteAction:
+    """One write the program makes for the traveler (#2690): save a trip, write or delete a memory. The model only
+    proposes; code builds the action with `write_action` and hands it to the WritePort.
+
+    `key` is the idempotency key: the same message sent again (same account and message_id, as a client does on a weak
+    network) with the same request builds the same key, and the port keeps one write per key. `payload` is JSON text
+    with sorted keys. Neither `key` nor `payload` ever reaches the model: what it sees is the WriteStatus line."""
+    kind: str  # 'trip_save' | 'memory_write' | 'memory_delete'
+    label: str  # the WriteStatus label: the object in the traveler's words
+    payload: str
+    key: str
 
 
 @dataclass(frozen=True)
@@ -176,6 +195,7 @@ class Problem:
 class CheckResult:
     key: str
     problems: tuple = ()  # Problem
+    mode: str = 'enforce'  # 'enforce' | 'observe' (verify.MODES)
 
     @property
     def passed(self):
@@ -190,6 +210,8 @@ class Draft:
     finish: str = 'stop'
     tool_names: tuple = ()  # the tools that really ran, in order
     transcript: tuple = ()  # the tool rounds of this attempt (assistant and tool messages), kept for a retry
+    evidence: tuple = ()  # what every successful lookup of this turn returned (all attempts): the checks' evidence
+    show: tuple = ()  # ShowCard the answer offers to a third party (#2662); checked by share_safe
 
 
 @dataclass(frozen=True)
@@ -221,3 +243,13 @@ class TurnResult:
     @property
     def handled(self):
         return self.kind == 'reply'
+
+
+def write_action(request, kind, label, payload):
+    """The WriteAction for `payload` (a JSON-able dict) asked for by this message. The key hashes the account, the
+    message id, the kind and the payload, so a resent message makes the same key and a different request a new one."""
+    if kind not in WRITE_KINDS:
+        raise ValueError('write kind')
+    text = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+    key = hashlib.sha256(json.dumps([request.account, request.message_id, kind, text], ensure_ascii=False).encode()).hexdigest()
+    return WriteAction(kind, label, text, key)

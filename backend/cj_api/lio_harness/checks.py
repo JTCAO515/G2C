@@ -1,0 +1,272 @@
+"""The checks of step 6 (#2656): each reads the draft and reports problems for the model that will retry; none edits it.
+
+This is the one module besides intents.py that holds patterns. They describe the answer (a time, a price, an internal
+identifier, a claim that something was saved), never the traveler's message: routing does not import this module, so
+these patterns can never become a second intent recogniser (test: IntentTable).
+
+What counts as evidence for a detail: this turn's tool results (every attempt), the fact cards, and what the traveler
+said (this message, the earlier ones of this stretch, the traveler file).
+"""
+import re
+
+from .data import Problem
+from .intents import TOOL_NAMES
+
+_I = re.I
+
+# --- splitting into sentences ------------------------------------------------------------------------------------
+_SENTENCE = re.compile(r'[^。！？!?\n]+?(?:[。！？!?]+|\.(?=\s|$)|$)|[^\n]+', re.M)
+
+
+def sentences(text):
+    """The sentences of `text`, each exactly as it stands in the text (so it can be quoted and cut)."""
+    found = []
+    for line in text.splitlines():
+        for match in _SENTENCE.finditer(line):
+            part = match.group(0).strip()
+            if part:
+                found.append(part)
+    return found
+
+
+def _evidence(draft, request, state, cards):
+    said = [request.text, *(turn.text for turn in state.history if turn.role == 'traveler'),
+            *(entry.text for entry in state.traveler.entries)]
+    return '\n'.join((*draft.evidence, *(card.text for card in cards), *said))
+
+
+def _said(request, state):
+    return '\n'.join((request.text, *(turn.text for turn in state.history if turn.role == 'traveler'),
+                      *(entry.text for entry in state.traveler.entries)))
+
+
+# --- sourced: facts shaped like numbers ---------------------------------------------------------------------------
+_TIME = re.compile(r'(?<![\d.])([01]?\d|2[0-4])\s*[:：]\s*([0-5]\d)(?:\s*([ap])\.?\s*m\b\.?)?|'
+                   r'(?<![\d.:])(1[0-2]|0?[1-9])\s*([ap])\.?\s*m\b\.?', _I)
+_MONEY = re.compile(r'(?:¥|￥|\bRMB|\bCNY)\s*(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s*(?:元|块|yuan\b|RMB\b|CNY\b)', _I)
+_PERCENT = re.compile(r'(\d+(?:\.\d+)?)\s*(?:%|％|percent\b)', _I)
+_DAYS_AHEAD = re.compile(r'提前\s*(\d+)\s*(?:天|日)|(\d+)\s*(?:天|日)\s*(?:前|内)|'
+                         r'(\d+)\s*days?\s*(?:in advance|ahead|before)', _I)
+_NUMBER = re.compile(r'\d+(?:\.\d+)?')
+
+
+def _minutes(hour, minute, half):
+    hour = int(hour) % 24
+    if half and half.lower() == 'p' and hour < 12:
+        hour += 12
+    if half and half.lower() == 'a' and hour == 12:
+        hour = 0
+    return hour * 60 + int(minute)
+
+
+def _times(text):
+    found = set()
+    for match in _TIME.finditer(text):
+        if match.group(1) is not None:
+            found.add(_minutes(match.group(1), match.group(2), match.group(3)))
+        else:
+            found.add(_minutes(match.group(4), 0, match.group(5)))
+    return found
+
+
+def _value(text):
+    return float(text.replace(',', ''))
+
+
+def _facts(text):
+    """(kind, value, as written) for each number-shaped fact in `text`."""
+    facts = []
+    for match in _TIME.finditer(text):
+        facts.append(('time', next(iter(_times(match.group(0)))), match.group(0).strip()))
+    for match in _MONEY.finditer(text):
+        facts.append(('number', _value(match.group(1) or match.group(2)), match.group(0).strip()))
+    for match in _PERCENT.finditer(text):
+        facts.append(('number', _value(match.group(1)), match.group(0).strip()))
+    for match in _DAYS_AHEAD.finditer(text):
+        facts.append(('number', _value(next(group for group in match.groups() if group)), match.group(0).strip()))
+    return facts
+
+
+def sourced(draft, request, state, route, cards):
+    """Opening hours, prices, percentages and booking windows must come from this turn's lookups or fact cards."""
+    evidence = _evidence(draft, request, state, cards)
+    times = _times(evidence)
+    numbers = {_value(number) for number in _NUMBER.findall(evidence.replace(',', ''))}
+    problems = []
+    for sentence in sentences(draft.text):
+        missing = [written for kind, value, written in _facts(sentence)
+                   if (kind == 'time' and value not in times) or (kind == 'number' and value not in numbers)]
+        if missing:
+            problems.append(Problem('unsourced_fact', f'"{missing[0]}" is not in this turn\'s lookups or fact cards. '
+                                                      'Leave it out, or say it needs checking.', quote=sentence))
+    return tuple(problems)
+
+
+# --- no_absolutes ------------------------------------------------------------------------------------------------
+_ABSOLUTE = re.compile(r'随时|任何时候|全天|24\s*小时|全年无休|永远|保证|一定(?:可以|能|会)|绝对|肯定(?:可以|能)|'
+                       r'(?:不用|无需|不需要)预约|\bany\s?time\b|\balways\b|24\s*/\s*7|\b24 hours\b|around the clock|'
+                       r'\bguarantee[ds]?\b|never closed|open every day|no need to (?:book|reserve)|'
+                       r'no (?:booking|reservation) (?:is )?(?:needed|required)', _I)
+
+
+def no_absolutes(draft, request, state, route, cards):
+    """A claim with no limits ("any time", "no need to book") only when the evidence says the same."""
+    evidence = _evidence(draft, request, state, cards).lower()
+    problems = []
+    for sentence in sentences(draft.text):
+        for match in _ABSOLUTE.finditer(sentence):
+            if ' '.join(match.group(0).lower().split()) not in ' '.join(evidence.split()):
+                problems.append(Problem('absolute_claim', f'"{match.group(0)}" goes beyond what the lookups and fact '
+                                                          'cards say. Say what they cover, and only that.', quote=sentence))
+                break
+    return tuple(problems)
+
+
+# --- honest: writes, and what the traveler never said ------------------------------------------------------------
+# Each family: the claim in the answer, and the kinds of write whose `done` status line backs it.
+_WRITE_CLAIMS = (
+    (re.compile(r'已(?:经)?(?:帮你|为你|给你)?(?:保存|存好|存下|收藏)|(?:保存|存|收藏)好了|(?:保存|存下|收藏)了|'
+                r"\bI(?:'ve| have)?\s+(?:saved|stored|added)\b|\b(?:has|have) been (?:saved|stored|added)\b", _I),
+     ('trip_save', 'memory_write')),
+    (re.compile(r'已(?:经)?(?:帮你|为你|给你)?(?:记下|记住|记好|备注)|(?:记下|记住|记好)了|'
+                r"\bI(?:'ve| have)?\s+(?:noted|remembered|made a note)\b|\bI(?:'ll| will) remember\b", _I),
+     ('memory_write',)),
+    (re.compile(r'已(?:经)?(?:帮你|为你|给你)?(?:删除|删掉|删了|清除|忘掉)|(?:删除|删掉|清除|忘掉)了|'
+                r"\bI(?:'ve| have)?\s+(?:deleted|removed|forgotten|erased|cleared)\b|"
+                r'\b(?:has|have) been (?:deleted|removed|erased|cleared)\b', _I),
+     ('memory_delete',)),
+    (re.compile(r'已(?:经)?(?:帮你|为你|给你)?(?:修改|改好|更新|改成)|(?:改好|更新好|修改好)了|'
+                r"\bI(?:'ve| have)?\s+(?:updated|changed|edited)\b|\b(?:has|have) been (?:updated|changed)\b", _I),
+     ('trip_save', 'memory_write')),
+)
+
+
+def write_claims(draft, request, state, route, cards):
+    """"Saved", "noted", "deleted", "changed" only when a status line of this turn says that write is done."""
+    done = {write.kind for write in state.writes if write.state == 'done'}
+    problems = []
+    for sentence in sentences(draft.text):
+        for pattern, kinds in _WRITE_CLAIMS:
+            if pattern.search(sentence) and not done.intersection(kinds):
+                problems.append(Problem('unbacked_write', 'The answer says something was saved, noted, changed or '
+                                                          'deleted, but no status line says that write is done. Say '
+                                                          'only what the status lines say.', quote=sentence))
+                break
+    return tuple(problems)
+
+
+_PARTY = re.compile(r'(?:\d+|[两二三四五六七八九十])\s*(?:位|个人|口人)|'
+                    r'\b(?:for|of)\s+(?:\d+|two|three|four|five|six|seven|eight|nine|ten)\s+'
+                    r'(?:people|persons|adults|travell?ers|guests)\b|\bparty of\s+\w+|\b(?:both|all) of you\b|你们(?:两|俩|三)', _I)
+
+
+# How a traveler says how many they are; any of these (or the answer's own wording) counts as said.
+_PARTY_SAID = re.compile(r"\b(?:we are|we're|there are|there will be)\s+(?:\d+|two|three|four|five|six|seven|eight|nine|ten)\b|"
+                         r'\b(?:\d+|two|three|four|five|six|seven|eight|nine|ten) of us\b|\b(?:my|our) (?:wife|husband|partner|'
+                         r'family|kids|children|friends?|parents)\b|\b(?:alone|solo|by myself)\b|'
+                         r'我们(?:\d+|[两二三四五六七八九十])\s*个?人|我们俩|一家(?:\d+|[三四五六])口|(?:一个人|独自)', _I)
+
+
+def invented_party(draft, request, state, route, cards):
+    """How many people travel only when the traveler said so."""
+    said = _said(request, state)
+    if _PARTY.search(said) or _PARTY_SAID.search(said):
+        return ()
+    for sentence in sentences(draft.text):
+        if _PARTY.search(sentence):
+            return (Problem('invented_party', 'The answer assumes how many people are travelling, which the traveler '
+                                              'never said. Leave the number out or ask.', quote=sentence),)
+    return ()
+
+
+# --- no_internal_ids ---------------------------------------------------------------------------------------------
+_URL = re.compile(r'https?://\S+', _I)
+_UUID = re.compile(r'\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b', _I)
+_HEX = re.compile(r'\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{12,}\b', _I)
+_CODE = re.compile(r'\b[A-Z]{2,}-[0-9A-F]{4,}\b|\btool\.\d+\.\d+\b|\b[a-z]+(?:_[a-z0-9]+)+\b')
+
+
+def internal_ids(draft, request, state, route, cards):
+    """No identifiers the traveler cannot use: ids, hashes, tool and card keys, snake_case names. Links are fine."""
+    own = {value for value in (request.run_id, request.message_id, request.account) if len(value) >= 6}
+    # Only keys that cannot be ordinary words (they hold '.', '-', '_' or a digit): a card about 'weather' is fine.
+    keys = {key for key in (*TOOL_NAMES, *(card.key for card in cards),
+                            *(source.key for card in cards for source in card.sources),
+                            *(source.key for source in draft.sources))
+            if key and any(mark in key for mark in '.-_0123456789')}
+    problems = []
+    for sentence in sentences(draft.text):
+        plain = _URL.sub(' ', sentence)
+        found = next((value for value in own if value in plain), None)
+        found = found or next((key for key in sorted(keys) if re.search(r'(?<![\w.-])' + re.escape(key) + r'(?![\w-])', plain)), None)
+        for pattern in (_UUID, _HEX, _CODE):
+            match = None if found else pattern.search(plain)
+            found = found or (match.group(0) if match else None)
+        if found:
+            problems.append(Problem('internal_id', f'The answer shows an internal identifier ("{found}"). Say it in '
+                                                   'plain words or leave it out.', quote=sentence))
+    return tuple(problems)
+
+
+# --- share_safe --------------------------------------------------------------------------------------------------
+def share_leaks(card, request, state):
+    """What on a card for a third party should not be there: the traveler file, earlier messages, account or run ids.
+    The traveler's own current message (`original`) is theirs to show; only ids are looked for in it."""
+    written = ' '.join((card.zh, card.gloss))
+    leaks = [entry.key for entry in state.traveler.entries if len(entry.text.strip()) >= 2 and entry.text.strip() in written]
+    leaks += ['history' for turn in state.history if len(turn.text.strip()) >= 4 and turn.text.strip() in written]
+    leaks += ['id' for value in (request.run_id, request.message_id, request.account)
+              if len(value) >= 6 and value in written + ' ' + card.original]
+    return leaks
+
+
+def share_safe(draft, request, state, route, cards):
+    problems = []
+    for card in draft.show:
+        leaks = share_leaks(card, request, state)
+        if leaks:
+            problems.append(Problem('share_leak', 'A card for someone else holds the traveler\'s private details ('
+                                    + ', '.join(sorted(set(leaks))) + '). Leave them off the card.', 'block'))
+    return tuple(problems)
+
+
+# --- contract ----------------------------------------------------------------------------------------------------
+_HOST = re.compile(r'https?://(?:www\.)?([^/\s]+)', _I)
+_ORG = re.compile(r'^(.+?)\s*(?:：|:\s)')
+
+
+def channel_names(sources):
+    """The ways an answer may name a source's channel: the whole title, the organisation before its colon
+    ('国家移民管理局：过境免签政策' -> '国家移民管理局'), the link, or the site ('nia.gov.cn'). Lower case."""
+    names = set()
+    for source in sources:
+        for value in (source.title, source.url):
+            if value:
+                names.add(value.lower())
+        org = _ORG.match(source.title or '')
+        if org and len(org.group(1).strip()) >= 2:
+            names.add(org.group(1).strip().lower())
+        host = _HOST.match(source.url or '')
+        if host:
+            names.add(host.group(1).lower())
+    return names
+
+
+def contract(draft, request, state, route, cards):
+    """The elements of the output contract that code can see: a named official channel and a checked-on date, when
+    this turn's fact cards give them. The other elements (conclusion, steps, payment, fallback) are not checked."""
+    from .intents import CONTRACTS
+    wanted = CONTRACTS[route.intent.contract]
+    sources = [source for card in cards for source in card.sources]
+    text = draft.text.lower()
+    problems = []
+    if 'official_channel' in wanted and sources:
+        if not any(name in text for name in channel_names(sources)):
+            problems.append(Problem('contract_missing:official_channel', 'Name the official channel from the fact '
+                                                                         'card so the traveler can check it there.'))
+    if 'checked_on' in wanted and sources:
+        dates = [source.observed_at[:10] for source in sources if source.observed_at]
+        if dates and not any(day in draft.text for day in dates):
+            problems.append(Problem('contract_missing:checked_on', 'Say on which date the fact card was checked ('
+                                                                   + dates[0] + ').'))
+    return tuple(problems)
