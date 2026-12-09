@@ -974,7 +974,9 @@ def journey_wire(snapshot, needs_version, fields):
     return dict(
         version='journey.1',
         journey=dict(journey_id=journey.journey_id, state=journey.state, origin=journey.origin,
-                     created_at=_iso(journey.created_at), last_active_at=_iso(journey.last_active_at)),
+                     created_at=_iso(journey.created_at), last_active_at=_iso(journey.last_active_at),
+                     adopted_from=None if journey.adopted_trip_id is None else dict(
+                         trip_id=journey.adopted_trip_id, version=journey.adopted_trip_version)),
         trip=trip,
         facts=dict(needs_version=needs_version, fields=fields),
         wishes=[dict(wish_id=w.wish_id, text=w.text, place=w.place, note=w.note, origin=w.origin,

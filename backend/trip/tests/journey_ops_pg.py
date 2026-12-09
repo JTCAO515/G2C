@@ -59,6 +59,8 @@ def main(config, conninfo):
                                                                        int(time.time()) + 3600, packed(BASE))), 'ref'))
     journey = store.ensure(adopt_trip_id='trip-old')
     jid, tid = journey.journey_id, journey.trip_id
+    # #2831 review: the read names the adopted Trip, so the App does not list the phone's copy of it as well.
+    assert ops.view()['journey']['adopted_from'] == dict(trip_id='trip-old', version=1), ops.view()['journey']
 
     def rows(sql, args=()):
         with owner_db() as conn:
@@ -559,6 +561,7 @@ def main(config, conninfo):
     view = ops6.view()
     assert view['version'] == 'journey.1' and view['journey']['journey_id'] == j6.journey_id, view['journey']
     assert view['journey']['state'] == 'active' and view['journey']['created_at'].endswith('Z')
+    assert view['journey']['adopted_from'] is None, view['journey']                 # not an adopted journey
     assert view['facts'] == dict(needs_version=needs_row()[0], fields=needs_row()[1]), view['facts']
     trip6 = view['trip']
     assert trip6['version'] == current() and set(trip6['origins']) == {i['id'] for i in trip6['content']['items']}
