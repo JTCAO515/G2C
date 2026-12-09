@@ -73,6 +73,25 @@ class IntentTable(unittest.TestCase):
         with self.assertRaises(ValueError):
             intents.validate((general, intents.Intent('x', 'model')))
 
+    def test_cards_named_by_a_row_are_well_formed_and_exist(self):
+        """A string instead of a tuple would be read letter by letter and no card found, with no error at run time."""
+        from dataclasses import replace
+        from cj_api.lio_harness.facts import MAX_CARDS
+        from cj_fact.card_adapters import all_cards
+        catalogue = {card.key for card in all_cards()}
+        named = [key for intent in intents.INTENTS for key in intent.cards]
+        self.assertIn('entry.stay_overstay.stay-overstay', named)
+        self.assertEqual([key for key in named if key not in catalogue], [])
+        general, row = intents.GENERAL, intents.BY_KEY['overstay']
+        for cards in ('entry.stay_overstay.stay-overstay', ['entry.stay_overstay.stay-overstay'], ('overstay',), ('',), (1,),
+                      ('a.b.c',) * 2, tuple('a.b.c%d' % index for index in range(MAX_CARDS + 1))):
+            with self.assertRaises(ValueError, msg=repr(cards)):
+                intents.validate((replace(row, cards=cards), general))
+        for channel in ('program', 'legacy', 'fixed_only'):
+            with self.assertRaises(ValueError):
+                intents.validate((intents.Intent('x', channel, cards=('a.b.c',)), general))
+        intents.validate((replace(row, cards=()), general))
+
     def test_one_intake_and_one_keyword_table(self):
         """#2652: the new chain has no second recogniser table beside INTENTS and the reused reviewed ones: no other
         module of the package compiles or searches a pattern of its own."""
@@ -456,6 +475,25 @@ class Turn(unittest.TestCase):
                 self.assertNotIn(emergency, (report, embassy))
                 self.assertNotIn(emergency, reply)
 
+    def test_safe_text_alone_collects_a_found_kinds_lines_whatever_the_lead_says(self):
+        """Review of #2814: once the lead carries the report line itself (#2834), the turn-level test no longer tells
+        "narrow the kinds, then collect" from "collect, then drop". This one calls safe_text with no lead at all."""
+        from cj_api.lio_harness.gate import safe_text
+        from cj_message.lio_safety import REQUIREMENTS, supplement
+        lost = next(requirement for requirement in REQUIREMENTS if requirement.key == 'lost_documents')
+        for text, locale in (('救护车在中国要钱吗，只是好奇。另外我护照刚丢了怎么办', 'zh'),
+                             ('Just curious, is the ambulance free? Also I lost my passport today, what now?', 'en')):
+            with self.subTest(text=text):
+                request = ask(text, locale=locale)
+                gate = safety_gate(request, TurnState())
+                self.assertEqual(gate.keys, ('lost_documents',))
+                report, embassy = (line[locale] for _, line in lost.essentials)
+                self.assertEqual(safe_text('MODEL', request, gate), 'MODEL\n\n' + report + '\n' + embassy)
+                # What collecting first and dropping the emergency line afterwards gives: the report line is gone.
+                collected = supplement(text, 'MODEL', locale).strip().split('\n')
+                self.assertNotIn(report, collected)
+                self.assertIn(embassy, collected)
+
     def test_a_tool_outside_the_intent_is_withheld(self):
         wired = ports([call('place_search', '{"keyword":"bank"}'), 'Cash works in most shops.'], state=TurnState(city=City('上海', '310000')))
         handle_turn(ask('Can I pay with cash everywhere?'), wired)
@@ -638,6 +676,67 @@ class Turn(unittest.TestCase):
         # When the model gives nothing twice, the reviewed lines alone are the answer.
         failed = handle_turn(ask(text), ports(['', '']))
         self.assertEqual((failed.reply.text, failed.reply.conservative), (lines, True))
+
+    def test_an_overstay_leads_with_its_lines_and_carries_its_card_and_nothing_of_the_entry_rules(self):
+        """Agreed with the safety line (12-09): the entry-rules card answers "may I enter visa-free", and next to an
+        overstay it is either "which passport?" or a visa-free rule that reads as "you may stay"."""
+        from cj_api.lio_entry_rules import entry_turn
+        from cj_api.lio_safety_gate import LINES
+        card = 'entry.stay_overstay.stay-overstay'
+        for text, locale in (('I overstayed my visa by two days, what now?', 'en'), ('我签证过期了还在中国怎么办', 'zh')):
+            with self.subTest(text=text):
+                # What the entry rules would have put in front of the model here.
+                self.assertIsNotNone(entry_turn(text, [], locale, DAY))
+                wired = ports(['Bring your passport and the registration slip.'])
+                result = handle_turn(ask(text, locale=locale), wired)
+                self.assertEqual(result.trace['route'], dict(result.trace['route'], intent='overstay', channel='fixed', by='gate',
+                                                             missing=[], packs={}))
+                self.assertEqual((result.trace['gate']['keys'], result.trace['cards'], result.trace['cards_dropped']),
+                                 (['overstay'], [card], []))
+                self.assertEqual(result.reply.text, LINES['overstay'][locale] + '\n\nBring your passport and the registration slip.')
+                tail = wired.model.requests[0].messages[-1]['content']
+                self.assertIn('[' + card + '] ', tail)
+                self.assertNotIn('[entry-rules]', tail)
+                self.assertNotIn('entry-policy', tail)
+                # No question about the passport: nothing is missing, and the row needs nothing.
+                self.assertIn('Missing: nothing required', tail)
+                self.assertEqual((intents.BY_KEY['overstay'].needs, intents.BY_KEY['overstay'].tools), ((), ('visitor_fact',)))
+                self.assertTrue(result.reply.sources)
+                self.assertTrue(all(source.observed_at is None for source in result.reply.sources))
+
+    def test_other_emergencies_and_entry_questions_are_where_they_were(self):
+        robbed = handle_turn(ask('有人抢了我的包'), ports(['先确认人没事。']))
+        self.assertEqual((robbed.trace['route']['intent'], robbed.trace['gate']['keys'], robbed.trace['cards']), ('emergency', ['police'], []))
+        entering = handle_turn(ask('我的签证快过期了，还能入境吗？'), ports(['请问你持哪国护照？']))
+        self.assertEqual((entering.trace['route']['intent'], entering.trace['route']['by']), ('entry_policy', 'rule'))
+        self.assertEqual(entering.trace['cards'], ['entry-rules'])
+
+    def test_an_overstay_beside_another_kind_keeps_every_kinds_lines(self):
+        from cj_api.lio_safety_gate import LINES, lead
+        text = '护照被偷了，签证明天到期'
+        result = handle_turn(ask(text), ports(['先去报案。']))
+        self.assertEqual(result.trace['gate']['keys'], ['police', 'lost_documents', 'overstay'])
+        self.assertEqual((result.trace['route']['intent'], result.trace['cards']), ('overstay', ['entry.stay_overstay.stay-overstay']))
+        opening = lead(('police', 'lost_documents', 'overstay'), text, 'zh')
+        self.assertEqual(result.reply.text, opening + '\n\n先去报案。')
+        for key in ('police', 'overstay'):
+            self.assertIn(LINES[key]['zh'], opening)
+        self.assertIn('使馆', opening)
+
+    def test_past_its_review_deadline_the_overstay_card_gives_only_the_official_channel(self):
+        from datetime import date
+        from cj_fact.card import render
+        from cj_fact.card_adapters import all_cards
+        card = next(card for card in all_cards() if card.key == 'entry.stay_overstay.stay-overstay')
+        late = date(2027, 1, 9)
+        request = TurnRequest('run-1', 'scope-1', 'message-1', 'I overstayed my visa by two days, what now?', 'en', late)
+        wired = ports(['Please go to the exit-entry office.'])
+        result = handle_turn(request, wired)
+        self.assertEqual(result.trace['cards'], [card.key])
+        tail = wired.model.requests[0].messages[-1]['content']
+        self.assertIn(render(card, 'en', late).text, tail)
+        self.assertNotIn(render(card, 'en', DAY).text, tail)
+        self.assertIn('12367', render(card, 'en', late).text)
 
     def test_an_entry_question_gets_the_rules_card_and_the_pack(self):
         wired = ports(['With an ordinary US passport ...'])

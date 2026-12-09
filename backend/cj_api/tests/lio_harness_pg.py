@@ -3,7 +3,8 @@ exits with their usage journal, the RUN events and the signed timeline. Only the
 
 What this shows that the stub-worker tests cannot: the operation keys and the calls the new chain makes are accepted
 by the real metered exit, a RUN it answers completes like any other and its journal rows are settled, and an account
-that is not listed — or any account while the switch is off — is answered by the old chain exactly as before.
+that is not listed — or any account while the switch is off, or a RUN whose exits were bound for it (runtime
+candidate text) — is answered by the old chain.
 """
 from datetime import datetime, timezone
 import json
@@ -22,6 +23,7 @@ from cj_api.real_services import NATIONAL_TOOLS, RealServices, RealTools
 from cj_message.lio_context import IDENTITY_EN
 from cj_usage.authorization_budget import AuthorizationBudget
 from runtime_adapter.contract import encode
+from runtime_adapter.profiles import C0
 import run_worker
 
 QUESTION = 'First time in China, any tips?'
@@ -54,6 +56,9 @@ def check_harness(api, headers, database, auth, subject, scope, memory, root):
         # tag, environment, text, canned model turns, expected chain
         ('off', {}, QUESTION, [ANSWER], 'old'),
         ('not-listed', {SWITCH: '1', SUBJECTS: json.dumps(['m4-synthetic-someone-else'])}, QUESTION, [ANSWER], 'old'),
+        # A listed account, but this RUN runs on a registry bound to it (runtime candidate text is on a copy of the
+        # tools made for the RUN, never on worker.tools): the old chain answers, with one audit line (#2814 review R-1).
+        ('run-bound', listed, QUESTION, [ANSWER], 'old'),
         ('answered', listed, QUESTION, [ANSWER], 'new'),
         ('lookup', listed, 'How do I pay for things in China?',
          [[dict(index=0, id='local-visitor', type='function', function=dict(name='visitor_fact', arguments='{"topic":"payment"}'))],
@@ -71,7 +76,8 @@ def check_harness(api, headers, database, auth, subject, scope, memory, root):
         worker = run_worker._worker_for_scope(database, model, auth, scope, checker_for(auth),
             memory_configuration=memory, tools_configuration=tools, draft_profile='needs-structured.1',
             assembly_planning=True, demo_planning=True, national_planning=True,
-            lio_confirmation=signer, lio_memory_enabled=False)
+            lio_confirmation=signer, lio_memory_enabled=False,
+            runtime_registrations_for_run=(lambda binding, tools=tools: tools.runtime_registrations(C0)) if tag == 'run-bound' else None)
         mid = 'harness-' + tag
         received = api.post('/v2/lio/messages', headers=headers, content=encode(dict(
             version='LIO-message.2', message_id=mid, text=text, locale='en', new_conversation=True)))
@@ -126,7 +132,8 @@ def check_harness(api, headers, database, auth, subject, scope, memory, root):
             assert message['answer'] == ANSWER and len(packets) == 1
             assert not systems[0].startswith(prompt.SYSTEM_PROMPT) and offered == [['fact', 'visitor_fact']]
             assert [row['state'] for row in rows] == ['RECEIVED']
-            assert audit.lines == [], (tag, audit.lines)
+            declined = [f'LIO_HARNESS_TURN run_id={binding.run_id} outcome=declined:profile intent=-'] if tag == 'run-bound' else []
+            assert audit.lines == declined, (tag, audit.lines)
             continue
         if tag == 'program':
             # A fixed reply by code: no model call, nothing in the journal.
@@ -164,7 +171,7 @@ def check_harness(api, headers, database, auth, subject, scope, memory, root):
                 'SELECT kind FROM cj_run_event WHERE scope=%s AND run_id=%s ORDER BY sequence', (scope, binding.run_id)).fetchall()]
         assert kinds[0] == 'started' and kinds[-2:] == ['text_delta', 'completed'], (tag, kinds)
     logging.getLogger('cj_usage.audit').removeHandler(audit)
-    print('PASS new Lio chain through the real worker: answered, tool round, program reply, cut-off output unknown; off and unlisted stay on the old chain',
+    print('PASS new Lio chain through the real worker: answered, tool round, program reply, cut-off output unknown; off, unlisted and a RUN on a bound registry stay on the old chain',
           flush=True)
 
 
