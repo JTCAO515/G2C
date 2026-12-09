@@ -21,7 +21,11 @@ export async function GET(request: Request) {
   const report = url.searchParams.get('report');
   if (!report) return new Response('report is required', { status: 400 });
   const limits = (url.searchParams.get('limits') || '60,90,150').split(',').map(Number).filter((n) => n > 0);
-  const mode = roundMode();
+  // Rounds from before run provenance (P1-07, 12-09) are 'unknown'; ?mode=unknown reads them on purpose (e.g. C3,
+  // hr-86e452b6) and the response says which evidence it is. Default: this deployment's own mode.
+  const asked = url.searchParams.get('mode');
+  if (asked && !['real', 'fake', 'unknown'].includes(asked)) return new Response('mode: real, fake or unknown', { status: 400 });
+  const mode = asked ?? roundMode();
   const rows = await q<Row>(
     `select i.id as item_id, i.title, a.contestant_id, a.id as answer_id, r.question_id, qn.locale,
        jsonb_array_length(qn.turns) as turns, a.turn_calls, a.error, a.created_at,
