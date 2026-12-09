@@ -55,14 +55,16 @@ def malformed(call):
         return BAD_ARGUMENTS
 
 
-def run_loop(context, route, ports, request, state, *, effort=None, calls=None, ran=None, failed=None):
+def run_loop(context, route, ports, request, state, *, effort=None, calls=None, ran=None, failed=None, found=None):
     """Returns the Draft. `calls` collects one trace record per model call and tool call. `ran` is the list of lookups
-    already made in this turn; a retry passes the same list on, so the allowance and the no-repeat rule hold per turn."""
+    already made in this turn; a retry passes the same list on, so the allowance and the no-repeat rule hold per turn.
+    `found` collects what the successful lookups returned, for every attempt of the turn (the checks' evidence)."""
     messages = list(context.messages)
     effort = effort or route.intent.effort
     sources, names = [], []
     ran = [] if ran is None else ran
     failed = [] if failed is None else failed  # the lookups of `ran` that failed, kept across a retry the same way
+    found = [] if found is None else found
     for step in range(route.intent.step_limit):
         last = step == route.intent.step_limit - 1
         asked = ModelRequest(context.system, context.tools, tuple(messages), effort=effort, allow_tools=not last, step=step)
@@ -76,7 +78,7 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
         if not turn.tool_calls or last:
             return Draft(turn.text if not turn.tool_calls else '', tuple(sources), step + 1,
                          turn.finish if not turn.tool_calls else 'step_limit', tuple(names),
-                         tuple(messages[len(context.messages):]))
+                         tuple(messages[len(context.messages):]), tuple(found))
         messages.append(turn.assistant_message())
         for index, call in enumerate(turn.tool_calls):
             withheld = gated(call, route, state, ran=ran, in_step=index, failed=failed)
@@ -95,6 +97,7 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
             if result.ok:
                 names.append(call.name)
                 sources += result.sources
+                found.append(result.content)
             if calls is not None:
                 calls.append(dict(kind='tool', step=step, name=call.name, arguments=call.arguments, ok=result.ok,
                                   withheld=withheld is not None, content=result.content))
