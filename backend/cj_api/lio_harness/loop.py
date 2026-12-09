@@ -16,6 +16,8 @@ NO_SUCH_TOOL = ('There is no tool called "{name}". The tools for this question a
                 'answer from what you have.')
 BAD_ARGUMENTS = ('The arguments of this call were not one JSON object, so nothing was looked up. Send the call again '
                  'with a single JSON object holding the fields the tool definition lists.')
+FAILED_BEFORE = ('This exact lookup already failed earlier in this answer; it was not tried again. Answer without it '
+                 'and say what you could not confirm.')
 TOOL_FAILED = 'This lookup failed and returned nothing. Answer without it and say what you could not confirm.'
 TOO_MANY = ('Too many lookups for one answer; this one was not made. Answer from the results you have and say what '
             'they do not cover.')
@@ -25,15 +27,18 @@ MAX_CALLS_PER_TURN = 8
 MAX_CALLS_PER_STEP = 4
 
 
-def gated(call, route, state, *, ran=(), in_step=0):
+def gated(call, route, state, *, ran=(), in_step=0, failed=()):
     """The error a withheld call returns, or None when the call may run. `ran` holds the (name, arguments) pairs that
-    already ran in this turn and `in_step` how many calls this model step made before this one."""
+    already ran in this turn, `failed` those of them that failed, and `in_step` how many calls this model step made
+    before this one."""
     if call.name not in TOOL_NAMES:
         return NO_SUCH_TOOL.format(name=call.name, tools=', '.join(route.intent.tools) or 'none')
     if call.name not in route.intent.tools:
         return NOT_FOR_THIS
     if call.name in _CITY_TOOLS and state.city is None:
         return NEEDS_CITY
+    if (call.name, call.arguments) in failed:
+        return FAILED_BEFORE
     if (call.name, call.arguments) in ran:
         return ALREADY_LOOKED_UP
     if len(ran) >= MAX_CALLS_PER_TURN or in_step >= MAX_CALLS_PER_STEP:
@@ -50,7 +55,7 @@ def malformed(call):
         return BAD_ARGUMENTS
 
 
-def run_loop(context, route, ports, request, state, *, effort=None, calls=None, ran=None, found=None):
+def run_loop(context, route, ports, request, state, *, effort=None, calls=None, ran=None, failed=None, found=None):
     """Returns the Draft. `calls` collects one trace record per model call and tool call. `ran` is the list of lookups
     already made in this turn; a retry passes the same list on, so the allowance and the no-repeat rule hold per turn.
     `found` collects what the successful lookups returned, for every attempt of the turn (the checks' evidence)."""
@@ -58,6 +63,7 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
     effort = effort or route.intent.effort
     sources, names = [], []
     ran = [] if ran is None else ran
+    failed = [] if failed is None else failed  # the lookups of `ran` that failed, kept across a retry the same way
     found = [] if found is None else found
     for step in range(route.intent.step_limit):
         last = step == route.intent.step_limit - 1
@@ -75,7 +81,7 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
                          tuple(messages[len(context.messages):]), tuple(found))
         messages.append(turn.assistant_message())
         for index, call in enumerate(turn.tool_calls):
-            withheld = gated(call, route, state, ran=ran, in_step=index)
+            withheld = gated(call, route, state, ran=ran, in_step=index, failed=failed)
             if withheld is None:
                 withheld = malformed(call)
             if withheld is None:
@@ -86,6 +92,8 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
                     result = ToolResult(str(failure) or TOOL_FAILED, ok=False)
             else:
                 result = ToolResult(withheld, ok=False)
+            if withheld is None and not result.ok:
+                failed.append((call.name, call.arguments))
             if result.ok:
                 names.append(call.name)
                 sources += result.sources

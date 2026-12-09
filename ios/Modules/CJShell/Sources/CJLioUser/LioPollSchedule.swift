@@ -41,6 +41,10 @@ struct LioPollSchedule: Sendable {
         /// With a probe, two full reads are never closer than this (end of one to start of the next): the probe makes
         /// full reads rarer, never more frequent than without it.
         var probeFullReadFloor: Duration = .milliseconds(650)
+        /// #2635: probing ends this long after the observation started, whatever the probe says, and the ordinary full
+        /// reads take over. Every answer the server finished on 12-09 took at most 31 s; a row stuck in `sending`, or in
+        /// `answering` without text, would otherwise be probed every 400 ms for as long as the App stays in front.
+        var probeLimit: Duration = .seconds(60)
 
         static let standard = Tuning()
     }

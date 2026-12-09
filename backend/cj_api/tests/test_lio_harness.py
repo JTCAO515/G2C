@@ -666,7 +666,11 @@ class Failure(unittest.TestCase):
         self.assertEqual(result.reply.text, 'The museum opens at nine. Entry is by passport.\n\n'
                                             'I left out some details I could not confirm.')
         self.assertTrue(result.reply.conservative)
-        self.assertEqual((result.reply.sources, result.reply.cards), ((found,), ()))
+        # The kept sentences cite what they came from: the museum's fact card and the lookup.
+        self.assertEqual(result.reply.sources[-1], found)
+        self.assertTrue(result.trace['cards'])
+        self.assertTrue((result.reply.sources[0].url or '').startswith('https://www.shanghaimuseum.cn/'), result.reply.sources)
+        self.assertEqual(result.reply.cards, ())
         self.assertEqual(result.trace['conservative_tier'], 'trimmed')
 
     def test_nothing_left_after_cutting_goes_to_the_next_tier(self):
@@ -679,6 +683,61 @@ class Failure(unittest.TestCase):
         self.assertIsNone(trim('A. B.', [Problem('absolute_claim', 'x')]))
         self.assertIsNone(trim('A. B.', [Problem('absolute_claim', 'x', quote='C.')]))
         self.assertEqual(trim('A. B.', [Problem('absolute_claim', 'x', quote='B.')]), 'A.')
+
+    def test_a_trimmed_policy_answer_keeps_its_rules_card_as_the_source(self):
+        """Review of #2655: the trimmed tier must not leave a visa conclusion without its source."""
+        draft = 'You can enter visa-free for 30 days. It costs 50 yuan.'
+        with self.checks(flagging('unsourced_fact', '50 yuan')):
+            result = handle_turn(ask('I am American. Do I need a visa for China?'), ports([draft, draft]))
+        self.assertEqual(result.trace['conservative_tier'], 'trimmed')
+        self.assertTrue(result.reply.text.startswith('You can enter visa-free for 30 days.\n\n'))
+        self.assertTrue(any((source.url or '').startswith('https://www.nia.gov.cn/') for source in result.reply.sources))
+
+    def test_only_whole_sentences_are_cut_and_only_once(self):
+        from cj_api.lio_harness.failure import trim
+        cut = lambda text, quote: trim(text, [Problem('absolute_claim', 'x', quote=quote)])
+        # A phrase inside a sentence is not a sentence: nothing is cut, the next tier answers.
+        self.assertIsNone(cut('Open 24 hours daily. Not 24 hours on Mon.', '24 hours'))
+        self.assertIsNone(cut('It is open.', 'It is open'))
+        self.assertEqual(cut('Go early. It is busy. It is busy.', 'It is busy.'), 'Go early. It is busy.')
+        self.assertEqual(cut('先去外滩。随时都能进。', '随时都能进。'), '先去外滩。')
+        self.assertEqual(cut('Line 2.\nIt never closes.\nWalk east.', 'It never closes.'), 'Line 2.\nWalk east.')
+        # What is left must be worth reading.
+        self.assertEqual(cut('OK. It is open all night.', 'It is open all night.'), 'OK.')
+        self.assertEqual(cut('1. It is open all night.', 'It is open all night.'), '')
+
+    def test_a_card_never_shows_numbers_or_addresses_from_the_message(self):
+        from cj_api.lio_harness.failure import masked
+        for text, shown in (
+                ('My passport E12345678, how do I get to the Bund?', 'My passport ***, how do I get to the Bund?'),
+                ('Call me on +86 138 0000 0000 please', 'Call me on *** please'),
+                ('my phone is 138-0000-0000.', 'my phone is ***.'),
+                ('mail alex.smith@example.com about it', 'mail *** about it'),
+                ('身份证11010519491231002X怎么办', '身份证***怎么办'),
+                ('Take line 10 at 9:30 in 2026, gate B12', 'Take line 10 at 9:30 in 2026, gate B12')):
+            self.assertEqual(masked(text), shown, text)
+        state = TurnState(city=City('上海', '310000'))
+        result = handle_turn(ask('My passport E12345678 and phone 13800000000, how do I get to the Bund by taxi?'),
+                             ports(['', ''], state=state))
+        self.assertEqual(result.reply.cards[0].original, 'My passport *** and phone ***, how do I get to the Bund by taxi?')
+
+    def test_a_refused_message_is_not_put_on_a_card(self):
+        from cj_api.lio_harness import failure
+        refused = ModelTurn('', finish='content_filter')
+        result = handle_turn(ask('How do I get to the Bund by metro?'), ports([refused], state=TurnState(city=City('上海', '310000'))))
+        self.assertEqual((result.reply.text, result.reply.cards, result.trace['conservative_tier']),
+                         (failure.CONSERVATIVE['en'], (), 'plain'))
+
+    def test_an_intent_that_thinks_harder_retries_one_level_down(self):
+        from dataclasses import replace
+        from unittest import mock
+        from cj_api.lio_harness.router import Route
+        deep = Route(replace(intents.GENERAL, effort='high'))
+        with mock.patch('cj_api.lio_harness.turn.route_intent', return_value=deep):
+            wired = ports([ModelTurn('', finish='length'), 'It is worth half a day.'])
+            result = handle_turn(ask('故宫值得去吗'), wired)
+        self.assertEqual([request.effort for request in wired.model.requests], ['high', 'low'])
+        self.assertEqual(result.trace['outcome'], 'answered_after_retry')
 
     def test_in_a_confirmed_city_the_traveler_gets_a_card_to_show(self):
         from cj_api.lio_harness import failure
@@ -764,6 +823,19 @@ class ToolErrors(unittest.TestCase):
             self.assertEqual(result.reply.text, 'I could not check the forecast.')
             self.assertEqual(wired.model.requests[1].messages[-1]['content'], told or message)
             self.assertFalse(result.trace['calls'][1]['ok'])
+
+    def test_a_lookup_that_failed_is_not_called_answered_before(self):
+        wired = ports([call('weather'), call('weather', id='call-2'), 'I could not check the forecast.'],
+                      state=self.CITY)
+        wired = type(wired)(state=wired.state, model=wired.model, tools=wired.tools, trace=wired.trace)
+        from dataclasses import replace
+        from unittest import mock
+        from cj_api.lio_harness.router import Route
+        with mock.patch('cj_api.lio_harness.turn.route_intent', return_value=Route(replace(intents.BY_KEY['weather'], step_limit=3))):
+            result = handle_turn(ask('Will it rain tomorrow?'), wired)
+        self.assertEqual(result.reply.text, 'I could not check the forecast.')
+        self.assertEqual(len(wired.tools.calls), 1)
+        self.assertEqual(wired.model.requests[2].messages[-1]['content'], loop.FAILED_BEFORE)
 
     def test_anything_else_a_tool_raises_reaches_the_host(self):
         class Budget(Exception):

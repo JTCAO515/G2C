@@ -192,15 +192,15 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 |---|---|
 | 带原因重试、重试上限 | `failure.decide(attempt, problems, max_retries=, effort=)`；`MAX_RETRIES` 是 1；`severity='block'` 的问题不重试 |
 | 保守回答、可出示的询问卡 | `failure.conservative(...)`，三级，见下；询问卡是 `ShowCard`，放进 `Reply.cards` |
-| 工具出错给能照着改的说明 | 工具自身的错误在 `ToolPort.call` 返回 `ToolResult(ok=False)` 或抛 `ToolFailed`；链路层的拦截在 `loop.gated`（工具名不存在、意图不允许、没确认城市、同一查询已查过、超过每轮 8 次或每步 4 次）和 `loop.malformed`（参数不是一个 JSON 对象） |
-| 空回答、截断检测并降一档 | `verify._not_empty` 报 `empty_answer`、`truncated`（`finish='length'` 且有半截正文）、`step_limit`；前两种 `effort='down'`，`decide` 按失败那次的档位降一级（`max→high→low`） |
+| 工具出错给能照着改的说明 | 工具自身的错误在 `ToolPort.call` 返回 `ToolResult(ok=False)` 或抛 `ToolFailed`；链路层的拦截在 `loop.gated`（工具名不存在、意图不允许、没确认城市、同一查询已查过、超过每轮 8 次或每步 4 次）和 `loop.malformed`（参数不是一个 JSON 对象）；同一查询失败过再查，回 `FAILED_BEFORE`，不再说“用前面的结果” |
+| 空回答、截断检测并降一档 | `verify._not_empty` 报 `empty_answer`、`truncated`（`finish='length'` 且有半截正文）、`step_limit`；前两种 `effort='down'`，`decide` 按失败那次的档位降一级（`max→high→low`）。`low` 是最低档，`intents.0` 每行都是 `low`，所以现在重试仍在 `low`；重试时放宽输出额度在真实端口（#2687）做。`content_filter`（服务商审核拦截）报 `block`，不重试 |
 
 保守回答（`TurnResult.trace['outcome']` 仍是 `conservative`，另记 `trace['conservative_tier']`）：
 
 | 级 | 什么时候 | 旅客看到什么 |
 |---|---|---|
-| `trimmed` | 剩下的问题全是可删的（`unsourced_fact`、`absolute_claim`）且都带 `quote` | 删掉这些句子、再查一遍通过后的正文，加一句“有些细节我没能核实，先略去了”；来源照带 |
-| `ask_card` | 意图在 `failure.ASK_NEARBY`（交通、付款、吃饭、通用）且已确认城市 | 一句说明不确定，加一张 `ShowCard`：按意图写好的中文固定句子＋旅客这句话原文；不调模型，不放旅客资料 |
+| `trimmed` | 剩下的问题全是可删的（`unsourced_fact`、`absolute_claim`），且每条的 `quote` 在草稿里是一整句 | 每句只删一处，再按本轮全部来源查一遍，通过且剩下的有字可读，就用它，加一句“有些细节我没能核实，先略去了”；事实卡和查询的来源照带 |
+| `ask_card` | 意图在 `failure.ASK_NEARBY`（交通、付款、吃饭、通用）且已确认城市，且不是服务商审核拦下的（`content_filter`） | 一句说明不确定，加一张 `ShowCard`：按意图写好的中文固定句子＋旅客这句话原文（`failure.masked` 遮掉五位以上数字的词、邮箱、七位以上数字的电话样式）；不调模型，不放旅客资料。卡上只有开头是中文，具体问题仍是旅客的原话；中文旅客也拿到同一张卡。逐句翻成中文要调模型，留给 U 线 #2662 定 |
 | `official` | 意图在 `failure.ASK_OFFICIAL`（入境政策）且本轮事实卡带官方渠道 | 一句说明不确定，列出事实卡来源里的渠道名和链接；代码里不写电话和网址 |
 | `plain` | 其余（没确认城市、天气、没有事实卡） | 骨架原来那句话 |
 | `fixed` | 固定通道（紧急） | 审过的固定话术本身，不加别的 |

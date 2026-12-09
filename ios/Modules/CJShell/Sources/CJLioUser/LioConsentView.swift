@@ -15,6 +15,13 @@ struct LioConsentView: View {
 
     private static let policy = URL(string: "https://go2china.space/privacy")!
 
+    /// One icon per `LioConsentCopy.items` section, in order: who runs it, where it is stored, AI processing, what we do
+    /// not do, asked separately, your choices.
+    private static let symbols = ["building.2", "externaldrive", "sparkles", "hand.raised", "questionmark.bubble",
+                                  "slider.horizontal.3"]
+
+    static func symbol(at index: Int) -> String { symbols.indices.contains(index) ? symbols[index] : "doc.text" }
+
     var body: some View {
         // A navigation bar (no title) keeps the text from running under the status bar while it scrolls.
         NavigationStack {
@@ -28,18 +35,34 @@ struct LioConsentView: View {
     private var page: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+                // #2684: the page title in the display face, like the other Lio pages (wording unchanged).
                 Text(LioConsentCopy.title(language))
-                    .font(.title2.weight(.semibold))
+                    .lioTypeface(language == .chinese ? .hanziTitle : .displayEN, text: LioConsentCopy.title(language))
                     .foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("lio.consent.title")
                 ForEach(LioConsentCopy.items(language).indices, id: \.self) { index in
                     let item = LioConsentCopy.items(language)[index]
-                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                        Text(item.heading).font(.headline).foregroundStyle(LioTheme.ink)
-                        Text(item.body).font(.body).foregroundStyle(LioTheme.ink)
-                            .fixedSize(horizontal: false, vertical: true)
+                    // #2684: one card per section with an icon, instead of one long page of text. Layout only: the
+                    // headings and bodies are `LioConsentCopy` as approved.
+                    HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
+                        Image(systemName: Self.symbol(at: index))
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(LioTheme.ink)
+                            .frame(width: 36, height: 36)
+                            .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                            Text(item.heading).lioTypeface(.cardTitle).foregroundStyle(LioTheme.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Text(item.body).font(.body).foregroundStyle(LioTheme.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
+                    .padding(LioTheme.Spacing.md)
+                    .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("lio.consent.item.\(index)")
                 }

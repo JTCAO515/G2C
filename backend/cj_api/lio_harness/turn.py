@@ -72,9 +72,10 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                        sha256=hashlib.sha256(s.text.encode('utf-8', 'surrogatepass')).hexdigest(),
                        text=s.text) for s in context.sections],
         prefix_key=context.prefix_key(), cards=[card.key for card in cards], calls=[], attempts=[])
-    attempt, effort, ran, found, sources = 0, None, [], [], []
+    attempt, effort, ran, failed, found, sources = 0, None, [], [], [], []
     while True:
-        draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran, found=found)
+        draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran,
+                         failed=failed, found=found)
         sources += draft.sources
         results = verify(draft, request, state, route, cards, disabled=disabled_checks)
         problems = enforced(results)
@@ -94,12 +95,15 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                 break
 
             def recheck(text):
-                return enforced(verify(replace(draft, text=text, finish='stop'), request, state, route, cards,
-                                       disabled=disabled_checks))
+                # Checked against every source of the turn, as the answer will cite them.
+                return enforced(verify(replace(draft, text=text, finish='stop', sources=tuple(sources)), request, state,
+                                       route, cards, disabled=disabled_checks))
 
             fallback = conservative(request, state, route, replace(draft, sources=tuple(sources)), problems, cards, recheck=recheck)
-            # The official tier names the fact cards' channels, so their sources go with it; the others cite nothing.
-            reply = compose(fallback.text, draft_sources=fallback.sources, cards=cards if fallback.tier == 'official' else (),
+            # A trimmed answer keeps what it is based on (a policy answer cites its rules card); the official tier names
+            # the cards' channels. The card and plain tiers state nothing, so they cite nothing.
+            cited = cards if fallback.tier in ('trimmed', 'official') else ()
+            reply = compose(fallback.text, draft_sources=fallback.sources, cards=cited,
                             conservative=True, show=fallback.cards)
             trace['conservative_tier'] = fallback.tier
             break
