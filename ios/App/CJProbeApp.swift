@@ -370,7 +370,7 @@ struct LioLanguagePicker: View {
                 Text("简体中文").tag(ShellLanguage.chinese)
             }
         } label: {
-            HStack(spacing: 12) {
+            HStack(spacing: showsIcon ? 12 : nil) { // default spacing where the picker has no icon (invite and sign-in pages)
                 if showsIcon { LioMeRowIcon("globe") } // #2683: the same icon well as the other Me rows.
                 RunReadableText(text: shell.language.text("Language", "语言"), color: LioTheme.ink)
                 Spacer(minLength: 8)
