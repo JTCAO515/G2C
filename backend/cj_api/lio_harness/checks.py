@@ -294,13 +294,13 @@ def share_leaks(card, request, state):
 
 
 # Safety entry keys whose words are a request, not a reason: what the card is there to ask for. The constraint keys of
-# lio_safety_constraints.v1.json (a test keeps every one of them sorted into a request, an allergy or a reason), and the
-# traveler file's 'diet.*' keys other than 'diet.allergy'.
-REQUEST_KEYS = ('halal', 'no_pork', 'vegetarian', 'vegan', 'no_stairs', 'wheelchair', 'no_heights', 'infant', 'diet')
+# lio_safety_constraints.v1.json; a test keeps every one of them sorted into a request, an allergy or a reason. Any
+# other key, 'diet.*' included ('diet.gluten_free' may say '乳糜泻'), is matched word for word (#2911 review).
+REQUEST_KEYS = ('halal', 'no_pork', 'vegetarian', 'vegan', 'no_stairs', 'wheelchair', 'no_heights', 'infant')
 
 
 def is_request(entry_key):
-    """'halal', 'wheelchair', 'diet.spicy' -> True; 'diet.allergy.peanut', 'pregnant', 'health.condition' -> False."""
+    """'halal', 'wheelchair:electric' -> True; 'diet.spicy', 'diet.allergy.peanut', 'pregnant' -> False."""
     if category(entry_key) is not None:
         return False
     return any(entry_key == key or entry_key.startswith(key + '.') or entry_key.startswith(key + ':') for key in REQUEST_KEYS)

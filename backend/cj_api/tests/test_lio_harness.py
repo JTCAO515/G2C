@@ -1211,7 +1211,13 @@ class AnswerChecks(unittest.TestCase):
         self.assertEqual({key for key in keys if not checks.is_request(key) and contracts.category(key) != 'allergy'},
                          {'pregnant'})
         self.assertFalse(checks.is_request('diet.allergy.peanut'))
-        self.assertTrue(checks.is_request('diet.spicy'))
+        self.assertTrue(checks.is_request('wheelchair:electric'))
+        for key in ('diet.spicy', 'diet.gluten_free', 'infant_formula', 'halal_cert'):
+            self.assertFalse(checks.is_request(key), key)
+        # A diet key other than the allergy is matched word for word: '乳糜泻' is a condition.
+        coeliac = TurnState(traveler=TravelerFile((FileEntry('diet.gluten_free', '乳糜泻', safety=True),)))
+        self.assertEqual(self.codes(checks.share_safe, '', state=coeliac, show=[card('staff', request_zh='我有乳糜泻，不要放面粉')]),
+                         ['share_leak:reason'])
         # Full-width letters and invisible characters do not hide a category word.
         for written in ('I AM ＡＬＬＥＲＧＩＣ', '过\u200b敏，请不要放花生', '过\u00ad敏'):
             self.assertEqual(self.codes(checks.share_safe, '', state=allergic, show=[card('staff', request_zh=written)]),
