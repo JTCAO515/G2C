@@ -37,8 +37,8 @@ class Row:
 
 
 class FakeDatabase:
-    def __init__(self, rows, *, clear=True):
-        self.rows, self.clear, self.reads = rows, clear, []
+    def __init__(self, rows, *, clear=True, fenced=()):
+        self.rows, self.clear, self.reads, self.fenced = rows, clear, [], fenced
 
     @contextmanager
     def connect(self, scope):
@@ -59,6 +59,11 @@ class FakeDatabase:
                 database.reads.append((scope, sql, params))
                 if sql.startswith('WITH here'):
                     return Cursor([row.value for row in database.rows])
+                if sql == lio_state._FENCED:
+                    if isinstance(database.fenced, Exception):
+                        raise database.fenced
+                    return Cursor([(lio_state.fence_digest(*row.value[:4], row.value[5]),) for row in database.rows
+                                   if row.value[3] in database.fenced])
                 if isinstance(database.clear, Exception):
                     raise database.clear
                 return Cursor([(database.clear,)])
@@ -106,6 +111,25 @@ class Load(unittest.TestCase):
         rows = chat(Row('m1', T0, 'secret', erased=True), Row('m2', T0, 'kept'))
         state = lio_state.HarnessState(FakeDatabase(rows)).load(ask('m9'))
         self.assertEqual([t.text for t in state.history if t.role == 'traveler'], ['kept'])
+
+    def test_a_fenced_original_is_left_out_whatever_the_mask_says(self):
+        """#2717: erasure keeps raw_input; the fence row is what marks the original. With or without the R mask."""
+        rows = chat(Row('m1', T0, 'We cannot eat peanuts'), Row('m2', T0, 'kept'))
+        keep_all = lambda database, scope, turns: turns
+        for masker in (None, keep_all):
+            state = lio_state.HarnessState(FakeDatabase(rows, fenced={'m1'}), masker=masker).load(ask('m9'))
+            texts = [t.text for t in state.history]
+            self.assertEqual([t.text for t in state.history if t.role == 'traveler'], ['kept'], masker)
+            self.assertNotIn('We cannot eat peanuts', ' '.join(texts) + state.earlier)
+
+    def test_an_unreadable_fence_raises_like_the_messages(self):
+        with self.assertRaises(DatabaseError):
+            lio_state.HarnessState(FakeDatabase(chat(Row('m1', T0, 'x')), fenced=DatabaseError('down'))).load(ask('m9'))
+
+    def test_the_fence_digest_is_the_erasure_fence_one(self):
+        from cj_memory.erasure_fence import References
+        ref = dict(conversation_id='c1', generation='g1', sequence=3, message_id='m3', input_sha256='a' * 64)
+        self.assertEqual({lio_state.fence_digest('c1', 'g1', 3, 'm3', 'a' * 64)}, set(References.capture([ref], []).messages))
 
     def test_no_current_message_gives_an_empty_state(self):
         state = lio_state.HarnessState(FakeDatabase([Row('m1', T0, 'x')])).load(ask('m9'))

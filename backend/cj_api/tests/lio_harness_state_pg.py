@@ -102,6 +102,28 @@ def check_state(api, headers, database, auth, subject, scope, memory, root):
     print('PASS harness state on PG: two trip chats as one timeline, replies, receive time, current last, '
           f'other account apart (memory clear={clear})', flush=True)
 
+    # #2717: an erased original keeps its raw_input; the fence row (written by the runtime role in the account's own
+    # scope, as a completed erasure writes it) keeps it out of the history even when a mask would keep every turn.
+    from cj_api.lio_state import fence_digest
+    from cj_memory.erasure_fence import References
+    with database.connect(scope) as db:
+        conversation, generation, sequence, digest = db.execute(
+            'SELECT conversation_id,generation,sequence,input_sha256 FROM cj_message_receipt WHERE scope=%s '
+            'AND message_id=%s', (scope, 'state-a2')).fetchone()
+        ref = dict(conversation_id=conversation, generation=generation, sequence=sequence, message_id='state-a2',
+                   input_sha256=digest)
+        fenced, = References.capture([ref], []).messages
+        assert fenced == fence_digest(conversation, generation, sequence, 'state-a2', digest)
+        db.execute("INSERT INTO cj_memory_erasure_fence(scope_digest,kind,reference_sha256,original_input_sha256) "
+                   "VALUES(%s,'message',%s,%s)", (sha256(scope.encode()).hexdigest(), fenced, digest))
+    keep_all = lambda database, scope, turns: turns
+    erased = HarnessState(database, masker=keep_all).load(request)
+    assert erased.stretch.turns == len(prior) - 1 and not erased.stretch.withheld, erased.stretch
+    assert [t.role for t in erased.history].count('traveler') == [t.role for t in state.history].count('traveler') - 1 \
+        or not clear, erased.history
+    assert HarnessState(database).load(request).stretch.withheld   # without a mask: the fence withholds everything
+    print('PASS harness state on PG: a fenced original is left out even when the mask keeps every turn', flush=True)
+
 
 if __name__ == '__main__':
     projection.harness.exercise = lambda auth, conninfo: projection.exercise(auth.parent / 'lio-projection', conninfo,
