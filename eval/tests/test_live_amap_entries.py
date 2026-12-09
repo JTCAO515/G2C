@@ -25,10 +25,13 @@ def no_key(*_, **__):
 
 @pytest.fixture
 def clean(monkeypatch, tmp_path):
-    monkeypatch.delenv(amap_quota.APPROVAL_ENV, raising=False)
+    saved = os.environ.pop(amap_quota.APPROVAL_ENV, None)  # monkeypatch.delenv 在变量本来不存在时不记还原
     monkeypatch.setenv('CJ_EVAL_AMAP_STATE', str(tmp_path / 'amap-daily.json'))
     yield tmp_path / 'amap-daily.json'
     amap_quota._reset_process_quota()
+    os.environ.pop(amap_quota.APPROVAL_ENV, None)
+    if saved is not None:
+        os.environ[amap_quota.APPROVAL_ENV] = saved
     assert 'metered' not in asyncio.open_connection.__qualname__  # 卸干净了
 
 
@@ -94,6 +97,13 @@ def test_real_and_smoke_pass_the_approval_to_their_worker_processes(clean, tmp_p
             patch.object(smoke, 'keychain', side_effect=no_key):
         assert smoke.main() == 0
     assert os.environ[amap_quota.APPROVAL_ENV] == 'reminders 762'
+    with patch.object(sys, 'argv', ['smoke.py', '--output', str(tmp_path)]):
+        assert smoke.main() == 0
+    assert amap_quota.APPROVAL_ENV not in os.environ  # 没给参数：shell 里残留的批准不算
+
+
+def test_the_approval_never_leaks_out_of_these_tests():
+    assert amap_quota.APPROVAL_ENV not in os.environ
 
 
 def test_no_entry_reads_the_amap_key_around_the_count():

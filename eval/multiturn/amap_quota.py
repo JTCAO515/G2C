@@ -121,9 +121,19 @@ _process_quota = None
 
 
 def allow_live_amap(approval):
-    """入口的 --allow-live-amap 写进环境变量，子进程（eval/real_worker.py）继承，同样要批准、同样计数。"""
+    """入口的 --allow-live-amap 写进环境变量，子进程（eval/real_worker.py）继承，同样要批准、同样计数。
+    入口没给这个参数时清掉 shell 里残留的同名变量：批准只认这次命令行（#2941 审查）。"""
     if approval:
         os.environ[APPROVAL_ENV] = approval
+    else:
+        os.environ.pop(APPROVAL_ENV, None)
+
+
+def require_live_amap():
+    """入口在写任何批次状态、读任何 key 之前先过这一关：没有批准、计数文件读不懂、当天已满都停（#2941 审查）。"""
+    if not os.environ.get(APPROVAL_ENV):
+        raise SystemExit('这个入口要用现网高德 key：须传 --allow-live-amap <批准记录>（#2928，每天合计 100 次）')
+    return AmapQuota().check()
 
 
 def live_amap_key(read_key):
@@ -131,11 +141,9 @@ def live_amap_key(read_key):
     （只装一次，进程结束时把本进程用量打到 stderr），再读 key。高德连接经 asyncio.open_connection，装上后各线程的
     事件循环都经过计数。"""
     global _process_quota
-    if not os.environ.get(APPROVAL_ENV):
-        raise SystemExit('这个入口要用现网高德 key：须传 --allow-live-amap <批准记录>（#2928，每天合计 100 次）')
     if _process_quota is None:
+        require_live_amap()
         quota = AmapQuota()
-        quota.check()
         _process.enter_context(metered(quota))
         _process_quota = quota
         atexit.register(lambda: print('AMAP_EVAL_USAGE ' + json.dumps(quota.ledger()), file=sys.stderr))

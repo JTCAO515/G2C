@@ -32,7 +32,7 @@ from cj_api.local_run_context import load_run_context
 from cj_usage.authorization_budget import AuthorizationBudget,canonical
 import dev_auth,local_run_context,migrate,pg_suites,run_worker
 sys.path.append(str(ROOT))
-from eval.multiturn.amap_quota import allow_live_amap,live_amap_key
+from eval.multiturn.amap_quota import allow_live_amap,live_amap_key,require_live_amap
 
 STATE=Path.home()/'.local/share/g2c/m4-real-services'
 ROUTE_KEYWORDS=('北海公园','恭王府')
@@ -346,6 +346,7 @@ def main():
     if args.command!='inspect' and not args.prod:parser.error('读现网百炼密钥要显式加 --prod（本机评测用 g2c-dashscope-eval，见 eval/multiturn/README.md）')
     if args.command!='inspect' and not args.allow_live_amap:parser.error('调高德要显式加 --allow-live-amap <批准记录>（#2928，和本机评测共用每天 100 次）')
     allow_live_amap(args.allow_live_amap)
+    if args.command!='inspect':require_live_amap()  # 写 INTENT、读百炼 key 之前就查高德额度，满了不占掉批次（#2941 审查）
     if args.command=='inspect':
         path=STATE/'acceptance.json'
         result=dict(batch=None if not path.exists() else json.loads(path.read_text()),attempts=AuthorizationBudget(STATE).inspect())
