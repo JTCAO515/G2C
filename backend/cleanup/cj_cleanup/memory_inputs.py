@@ -1,9 +1,14 @@
 """Comparison of B's original model envelope, never a deletion permission.
 
-Only the code-owned Memory slot before the original current instruction is
-eligible. A user quoting the same prefix/source ID cannot create a lineage.
+Only a code-owned Memory slot is eligible: a `user` message whose content starts with the reserved prefix and is not
+the text of any traveler original of the scope. A traveler quoting the prefix/source ID cannot create a lineage, and
+cannot block erasure either. Slots may be anywhere (#2709): an answer with dialogue history puts the earlier originals
+between the slot and the current instruction, an intake puts indexed originals after it, a trip reference puts its
+own context before it. The envelope is bound to its RUN by the usage command digest (`UsageBinding.check_run`), not by
+the position of the current instruction.
 """
 import json
+import re
 from .core import Denied
 from cj_strict_json import reject_duplicates
 
@@ -30,55 +35,86 @@ def decode(raw):
     except (ValueError,UnicodeError,RecursionError) as error:raise Denied('original model input unavailable') from error
 
 
+_HEX64 = re.compile(r'[0-9a-f]{64}')
+_PROFILE = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.@:-]{0,127}')
+
+
+def _count(value):
+    return type(value) is int and value >= 0
+
+
+# #2709: the optional fields `real_services._model_input` writes (grouped draft, discussion preview, Memory extraction,
+# national intake, exploration, task understanding, indexed intake). Each is checked on its own: none of them carries
+# Memory, which only ever travels in `messages`. Any other field stays unknown.
+_OPTIONAL = {
+    'draft_profile': lambda v: type(v) is str and _PROFILE.fullmatch(v) is not None,
+    'response_format_sha256': lambda v: type(v) is str and _HEX64.fullmatch(v) is not None,
+    'discussion_preview_days': _count,
+    'response_mode': lambda v: v == 'lio-memory-json.1',
+    'structured_profile': lambda v: type(v) is str and _PROFILE.fullmatch(v) is not None,
+    'lio_origin': lambda v: type(v) is dict,
+    'current_source_index': _count,
+}
+
+
 def _registered_model_envelope(value):
     fields = set(value)
     if fields == _LEGACY_FIELDS:
         return True
-    if fields not in (_HK_FIELDS, _HK_NATIVE_FIELDS, _HK_LIO_FIELDS):
+    optional = fields - _HK_LIO_FIELDS
+    if not _HK_FIELDS <= fields or not optional <= set(_OPTIONAL) or not all(_OPTIONAL[k](value[k]) for k in optional):
+        return False
+    core = fields - optional
+    if core not in (_HK_FIELDS, _HK_NATIVE_FIELDS, _HK_LIO_FIELDS):
         return False
     if ((value['endpoint'], value['model']) not in REGISTERED_MODELS or value['synthetic_only'] is not True
             or (value['system'] is not None and type(value['system']) is not str)):
         return False
-    if fields == _HK_FIELDS:
+    if core == _HK_FIELDS:
         return value['native_tools'] is None
     if (type(value['native_tools']) is not list or not value['native_tools']
             or value['native_turn_profile'] not in _HK_NATIVE_PROFILES
             or type(value['external_tools_disabled']) is not bool):
         return False
-    return fields == _HK_NATIVE_FIELDS or value['answer_format_profile'] == 'lio-user.1'
+    return core == _HK_NATIVE_FIELDS or value['answer_format_profile'] == 'lio-user.1'
 
 
-def consumes_sources(raw,original_text,source_refs):
-    """Read the registered model/legacy-step envelope after its command SHA check.
-
-    source_refs came from the original intent-bound C association. This function
-    neither authenticates that association nor matches arbitrary model/user text.
-    """
-    value=decode(raw)
-    if type(value) is not dict or not _registered_model_envelope(value) or type(value['messages']) is not list:
-        raise Denied('unknown original model envelope')
-    messages=value['messages']
-    offset=0
-    if messages and type(messages[0]) is dict and messages[0].get('role')=='system':
-        content=messages[0].get('content')
-        if type(content) is str and content.startswith(EDIT_PREFIX):offset=1
-    if len(messages)<=offset+1:return False
-    memory,current=messages[offset:offset+2]
-    if type(memory) is not dict or set(memory)!={'role','content'} or memory['role']!='user':return False
-    content=memory['content']
-    if type(content) is not str or not content.startswith(PREFIX):return False
-    if current!={'role':'user','content':original_text}:raise Denied('original current instruction differs')
+def _slot_items(content):
     payload=decode(content[len(PREFIX):].encode('utf-8'))
     if (type(payload) is not dict or set(payload)!={'version','items'}
             or payload['version'] not in ('MEMORY-RUN-CONSUME@1','MEMORY-RUN-CONSUME@2') or type(payload['items']) is not list):
         raise Denied('unknown original Memory context')
-    selected={(ref['source_id'],ref['source_version']) for ref in source_refs}
-    matched=False
     fields={'subject','slot','text','kind','extent','source_id','source_version','version'}
     if payload['version']=='MEMORY-RUN-CONSUME@2':fields|={'context'}
     for item in payload['items']:
         if (type(item) is not dict or set(item)!=fields or type(item['source_id']) is not str
                 or type(item['source_version']) is not int or item['source_version']<1):
             raise Denied('original Memory source fields unavailable')
-        matched|=(item['source_id'],item['source_version']) in selected
+    return payload['items']
+
+
+def consumes_sources(raw,original_text,source_refs,*,traveler_texts=()):
+    """Read the registered model/legacy-step envelope after its command SHA check.
+
+    source_refs came from the original intent-bound C association. This function
+    neither authenticates that association nor matches arbitrary model/user text.
+    original_text and traveler_texts: the texts of the scope's traveler originals; a message that is exactly one of
+    them is the traveler's own words, never a Memory slot.
+    """
+    value=decode(raw)
+    if type(value) is not dict or not _registered_model_envelope(value) or type(value['messages']) is not list:
+        raise Denied('unknown original model envelope')
+    own={original_text,*traveler_texts}
+    selected={(ref['source_id'],ref['source_version']) for ref in source_refs}
+    matched=False
+    for message in value['messages']:
+        if type(message) is not dict or message.get('role')!='user':continue
+        content=message.get('content')
+        if type(content) is not str:
+            if content is not None and PREFIX.strip() in json.dumps(content,ensure_ascii=False):
+                raise Denied('unknown original Memory context')
+            continue
+        if not content.startswith(PREFIX) or content in own:continue
+        if set(message)!={'role','content'}:raise Denied('unknown original Memory context')
+        matched|=any((item['source_id'],item['source_version']) in selected for item in _slot_items(content))
     return matched

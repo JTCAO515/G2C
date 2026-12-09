@@ -63,7 +63,6 @@ struct LioTransportView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .foregroundStyle(LioTheme.ink)
-        .background(LioTheme.paper)
         .tint(LioTheme.vermilion)
         .navigationTitle(language.text("Transport", "大交通"))
         .navigationBarTitleDisplayMode(.inline)
@@ -114,12 +113,22 @@ struct LioTransportView: View {
                 .accessibilityLabel(language.text("Swap cities", "交换出发和到达"))
                 .accessibilityIdentifier("lio.transport.swap")
             }
-            DatePicker(language.text("Date", "日期"), selection: $date,
-                       in: LioTransportQuery.calendar.startOfDay(for: Date())...LioTransportQuery.lastBookableDay(),
-                       displayedComponents: [.date])
-                .environment(\.locale, Locale(identifier: language == .chinese ? "zh_CN" : "en_US"))
-                .frame(minHeight: 44)
-                .accessibilityIdentifier("lio.transport.date")
+            // At accessibility sizes the label sits above the date (#2680); beside it, it broke one letter per line.
+            let dateLayout = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xxs))
+                : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.sm))
+            dateLayout {
+                Text(language.text("Date", "日期"))
+                    .accessibilityHidden(true)
+                if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                DatePicker(language.text("Date", "日期"), selection: $date,
+                           in: LioTransportQuery.calendar.startOfDay(for: Date())...LioTransportQuery.lastBookableDay(),
+                           displayedComponents: [.date])
+                    .labelsHidden()
+                    .environment(\.locale, Locale(identifier: language == .chinese ? "zh_CN" : "en_US"))
+                    .accessibilityIdentifier("lio.transport.date")
+            }
+            .frame(minHeight: 44)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: LioTheme.Spacing.xs) {
                     ForEach(LioTransportCity.all) { city in
@@ -132,15 +141,19 @@ struct LioTransportView: View {
                             .accessibilityIdentifier("lio.transport.city.\(city.id)")
                     }
                 }
+                .padding(.trailing, LioTheme.Spacing.lg)
             }
-            Button(action: compare) {
-                Text(language.text("Compare trains, flights and buses", "比较火车、飞机和大巴"))
-                    .font(.headline)
-                    .foregroundStyle(LioTheme.onVermilion)
-                    .frame(maxWidth: .infinity, minHeight: 48)
-                    .background(LioTheme.vermilion, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+            // R1 (#2680): the row fades at its trailing edge, so a cut-off chip reads as "more to scroll".
+            .mask {
+                HStack(spacing: 0) {
+                    Rectangle()
+                    LinearGradient(colors: [LioTheme.ink, LioTheme.ink.opacity(0)], startPoint: .leading, endPoint: .trailing)
+                        .frame(width: LioTheme.Spacing.lg)
+                }
             }
-            .buttonStyle(.plain)
+            // The page's one main action, in the shared primary style like the other tools (G7).
+            Button(language.text("Compare trains, flights and buses", "比较火车、飞机和大巴"), action: compare)
+            .buttonStyle(LioPrimaryButtonStyle())
             .disabled(pending != nil)
             .accessibilityIdentifier("lio.transport.compare")
         }
@@ -419,7 +432,7 @@ private struct LioTransportOptionDetail: View {
             .padding(18)
         }
         .foregroundStyle(LioTheme.ink)
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .navigationTitle(option.number)
         .navigationBarTitleDisplayMode(.inline)
     }

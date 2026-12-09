@@ -1811,6 +1811,18 @@ import CryptoKit
         XCTAssertTrue(otherMemory.waitForExistence(timeout: 8))
         XCTAssertEqual(otherMemory.value as? String, otherPreference)
         XCTAssertFalse(app.buttons["lio.memory.card.quiet-hotel"].exists)
+        // #2642: the deletion record opens and closes again; Done never stays disabled.
+        let deletions = app.buttons[chinese ? "记忆删除记录" : "Memory deletions"]
+        reveal(deletions)
+        deletions.tap()
+        let recordDone = app.buttons["lio.memory.deletion.done"]
+        XCTAssertTrue(recordDone.waitForExistence(timeout: 8), app.debugDescription)
+        XCTAssertTrue(recordDone.isEnabled)
+        XCTAssertTrue(app.staticTexts[chinese ? "Lio 已停止使用这条记忆。" : "Lio has stopped using this memory."]
+            .waitForExistence(timeout: 12))
+        recordDone.tap()
+        XCTAssertTrue(otherMemory.waitForExistence(timeout: 8))
+        XCTAssertFalse(recordDone.exists)
         closeLioMemory(app)
         chat.tap()
         ask(chinese ? "再说说我适合住哪种酒店" : "Remind me what kind of hotel suits me")
@@ -1963,6 +1975,38 @@ import CryptoKit
                 XCTAssertEqual(card.label.contains(chinese ? "已停用" : "Deactivated"), deactivated)
                 try app.auditOnceSettled(for: .all)
             }
+            app.terminate()
+        }
+    }
+
+    /// #2642: a pause the service refused with "outcome unknown" (receipt null) no longer blocks the next try.
+    func testMemoryPauseRetriesAfterAnUnobservedChange() throws {
+        continueAfterFailure = false
+        for language in ["en", "zh-Hans"] {
+            let chinese = language == "zh-Hans"
+            let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+            app.launchArguments = ["--lio-preview", "--lio-journey-acceptance", "--lio-memory-grid-acceptance",
+                                   "--lio-memory-titled-acceptance", "--lio-memory-unobserved-acceptance",
+                                   "-cj.ui.language.v1", language]
+            app.launch()
+            openLioMemory(app, chinese: chinese)
+            let card = app.buttons["lio.memory.card.quiet-hotel"]
+            XCTAssertTrue(card.waitForExistence(timeout: 8))
+            for _ in 0..<3 where !card.isHittable { app.swipeUp() }
+            card.tap()
+            let pause = app.buttons["lio.memory.pause"]
+            XCTAssertTrue(pause.waitForExistence(timeout: 8))
+            for _ in 0..<3 where !pause.isHittable { app.swipeUp() }
+            pause.tap()
+            let notApplied = app.staticTexts[chinese ? "这次修改没有生效，请再试一次。" : "This change didn’t go through. Try again."]
+            XCTAssertTrue(notApplied.waitForExistence(timeout: 12), app.debugDescription)
+            XCTAssertTrue(pause.waitForExistence(timeout: 8))
+            for _ in 0..<3 where !pause.isHittable { app.swipeUp() }
+            pause.tap()
+            XCTAssertTrue(app.buttons["lio.memory.resume"].waitForExistence(timeout: 12), app.debugDescription)
+            XCTAssertTrue(app.staticTexts[chinese ? "Lio 暂时不用这条记忆。" : "Lio isn’t using this memory."].exists)
+            XCTAssertFalse(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@",
+                chinese ? "可能还没完成" : "may still be pending")).firstMatch.exists)
             app.terminate()
         }
     }

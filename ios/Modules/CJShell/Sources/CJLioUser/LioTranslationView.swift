@@ -112,7 +112,8 @@ struct LioTextTranslationView: View {
         .accessibilityIdentifier("lio.translation.scroll")
         .scrollDismissesKeyboard(.interactively)
         .scrollBounceBehavior(editingText ? .always : .automatic, axes: .vertical)
-        .background(LioTheme.paper)
+        // R1 (#2678): the same canvas as the Tools tab the page opens from.
+        .lioPageCanvas()
         .navigationTitle(translationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -131,7 +132,9 @@ struct LioTextTranslationView: View {
                         .accessibilityIdentifier("lio.translation.keyboard-done")
                 } else {
                     Button { presentation.setHistoryOpen(true) } label: {
+                        // R1 (#2678): vermilion stays on the one main action (the mic); the toolbar button is ink.
                         Image(systemName: "clock")
+                            .foregroundStyle(LioTheme.ink)
                             .frame(minWidth: 44, minHeight: 44)
                     }
                     .accessibilityLabel(historyTitle)
@@ -164,7 +167,10 @@ struct LioTextTranslationView: View {
     }
 
     private var languages: some View {
-        HStack(spacing: 4) {
+        // At accessibility sizes the two names no longer fit side by side and broke mid-word (#2678), so they stack.
+        let stacked = typeSize.isAccessibilitySize
+        let layout = stacked ? AnyLayout(VStackLayout(spacing: 4)) : AnyLayout(HStackLayout(spacing: 4))
+        return layout {
             languagePicker(language.text("From", "源语言"), selection: $source, other: $target)
             Button {
                 withAnimation(LioTheme.Motion.animation(LioTheme.Motion.change, reduceMotion: reduceMotion)) {
@@ -173,8 +179,8 @@ struct LioTextTranslationView: View {
                     target = previous
                 }
             } label: {
-                Image(systemName: "arrow.left.arrow.right")
-                    .foregroundStyle(LioTheme.vermilion)
+                Image(systemName: stacked ? "arrow.up.arrow.down" : "arrow.left.arrow.right")
+                    .foregroundStyle(LioTheme.porcelain)
                     .frame(width: 44, height: 44)
                     .background(LioTheme.surfaceSunken, in: Circle())
             }
@@ -184,7 +190,13 @@ struct LioTextTranslationView: View {
             languagePicker(language.text("To", "目标语言"), selection: $target, other: $source)
         }
         .padding(5)
-        .background(LioTheme.surface, in: Capsule())
+        .background {
+            if stacked {
+                RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous).fill(LioTheme.surface)
+            } else {
+                Capsule().fill(LioTheme.surface)
+            }
+        }
     }
 
     /// Voice, photo and typed input share one bar, like a chat composer. Inputs pause
@@ -375,7 +387,8 @@ struct LioTextTranslationView: View {
         let title = language.text("Translations appear here", "译文会显示在这里")
         if LioStateKind.redesignEnabled {
             LioStateView(kind: .empty, title: title, identifier: "lio.translation.empty",
-                         message: { VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) { emptyInstructions(showIcons: false) } },
+                         // Centred like the title above them (#2678), not a left-aligned block under a centred title.
+                         message: { VStack(alignment: .center, spacing: LioTheme.Spacing.sm) { emptyInstructions(showIcons: false) } },
                          action: { EmptyView() })
         } else {
             VStack(alignment: .leading, spacing: 12) {
@@ -479,6 +492,7 @@ struct LioTextTranslationView: View {
                 }
             }
             .font(.subheadline.weight(.semibold))
+            .foregroundStyle(LioTheme.ink)
             .frame(maxWidth: .infinity, minHeight: 44)
         }
         .accessibilityLabel(title)
