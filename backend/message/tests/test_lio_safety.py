@@ -580,7 +580,11 @@ class SafetyFollowups2529(unittest.TestCase):
                          '孩子骨折了，医院发票怎么报销', '脚扭伤了，哪家医院能用保险', '咳嗽一周了，医院收费贵吗',
                          'My son broke his arm, which hospital accepts insurance?',
                          'I sprained my ankle; can I claim the clinic bill on insurance?',
-                         '保险起见，要不要去医院看看', '怀孕了，医院产检能用保险吗'):
+                         '保险起见，要不要去医院看看', '怀孕了，医院产检能用保险吗',
+                         '被狗咬了，医院打疫苗能报销吗', '孩子被猫抓了，哪家医院能用保险', '被蜜蜂蜇了，诊所收费贵吗',
+                         '狂犬疫苗哪家医院能报销', 'A dog bit my son, which hospital takes travel insurance?',
+                         'I was stung by a bee; can I claim the clinic bill?',
+                         'My kid scraped his knee, does insurance cover the clinic?'):
             with self.subTest(question=question):
                 self.assertIn('medical', matched(question))
 
