@@ -131,7 +131,7 @@ class FactCard:
 
 @dataclass(frozen=True)
 class Gate:
-    risk: str | None = None  # None | 'emergency'
+    risk: str | None = None  # None | 'emergency' | 'decline' (a request Lio turns down with a reviewed sentence)
     keys: tuple = ()  # the safety requirements that matched
 
 

@@ -18,8 +18,12 @@ def safety_gate(request, state):
     return Gate(risk, tuple(dict.fromkeys(keys)))
 
 
-def fixed_lines(request):
-    """The reviewed must-say lines for this message, word for word from lio_safety."""
+def fixed_lines(request, gate):
+    """The reviewed lines for this message and what the gate found. An emergency: the must-say lines, word for word
+    from lio_safety. A decline: the reviewed sentence for gate.keys, written and reviewed in #2661; until it is,
+    there is none and the turn gives the plain conservative answer."""
+    if gate.risk == 'decline':
+        return ''
     from cj_message.lio_safety import supplement
     # The reviewed lines exist in Chinese and English; any other answer language gets the English ones.
     return supplement(request.text, '', 'zh' if request.locale == 'zh' else 'en').strip()
