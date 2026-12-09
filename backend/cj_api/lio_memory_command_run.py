@@ -22,13 +22,13 @@ _AUDIT = logging.getLogger('cj_usage.audit')
 
 
 def _earlier(worker, binding, text):
-    """This conversation's earlier originals (oldest first, the planning context's own window), () when there is no
-    reader, or None when they cannot be read."""
-    reader = getattr(getattr(worker, 'lio_planning', None), 'safety_originals', None)
+    """This conversation's earlier originals (oldest first, read by the memory extraction itself, whatever planning
+    the worker has), () when the extraction has no reader, or None when they cannot be read."""
+    reader = getattr(getattr(worker, 'lio_memory', None), 'earlier_originals', None)
     if reader is None:
         return ()
     try:
-        return tuple(reader(binding, text, None))
+        return tuple(reader(binding))
     except Exception as error:
         _AUDIT.info('LIO_MEMORY_COMMAND_HISTORY_UNREAD run_id=%s error=%s', binding.run_id, type(error).__name__)
         return None
@@ -46,7 +46,8 @@ def respond(worker, binding, state, text, locale):
     command = rules.classify(text, locale)
     if command is None:
         # An unreadable history may hide a pause: extract nothing (a missed suggestion costs a tap).
-        if earlier is None or rules.paused(earlier):
+        paused = earlier is None or rules.paused(earlier)
+        if paused:
             worker.lio_memory_paused = binding.run_id
         return None
     if not guard_enabled():

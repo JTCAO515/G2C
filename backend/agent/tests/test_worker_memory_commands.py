@@ -32,6 +32,12 @@ class Extraction:
     def __init__(self, granted=True, outcome='candidate'):
         self.granted, self.outcome = granted, outcome
         self.calls, self.events, self.paused = [], [], []
+        self.earlier, self.history_fails = (), False
+
+    def earlier_originals(self, binding):
+        if self.history_fails:
+            raise RuntimeError('history unreadable')
+        return self.earlier
 
     def plan_memory_allowed(self, scope):
         return self.granted
@@ -55,15 +61,17 @@ class Extraction:
         return (lambda: self.events.append(('published', status, worker.runs.snapshot(binding).status))), self.outcome
 
 
-def run(question, env, *, extraction=None, earlier=(), answer='好的。\n\n推荐这几家。', locale='zh', history_fails=False, run=None):
+def run(question, env, *, extraction=None, earlier=(), answer='好的。\n\n推荐这几家。', locale='zh', history_fails=False, run=None,
+        planning=True):
     runs = Service(MemoryRepository(), lambda _: True)
     tools = Recording()
     tools.text = answer
     extraction = extraction if extraction is not None else Extraction()
+    extraction.earlier, extraction.history_fails = tuple(earlier), history_fails
     worker = RunWorker(scope='scope', messages=Messages(question), runs=runs, provider=None, tools=tools,
                        drafts=Drafts(), memory=Memory(run or Run()), lio_memory=extraction,
                        lio_original=lambda binding: LioOriginal(locale, None),
-                       lio_planning=Planning(earlier, fails=history_fails))
+                       lio_planning=Planning((), fails=False) if planning else None)
     with patch.dict(os.environ, env):
         outcome, = worker.process()
     state = runs.snapshot(Binding('scope', 'chat', 'g', 'm', 'r', 1))
@@ -164,3 +172,11 @@ def test_the_first_food_question_without_any_constraint_gets_the_hint_once():
     # Earlier words that cannot be read: no hint (it could repeat).
     _, state, _, _, _ = run('成都有什么好吃的', ON, extraction=Extraction(outcome='none'), history_fails=True)
     assert state.text == '好的。\n\n推荐这几家。'
+
+
+def test_a_pause_holds_without_any_planning_reader():
+    # The earlier texts come from the memory extraction itself, so a worker with no Lio planning still sees a pause.
+    status, state, tools, extraction, worker = run('我喜欢慢节奏', ON, earlier=('先别记',), planning=False)
+    assert status == 'completed' and extraction.paused == [True]
+    status, state, tools, extraction, worker = run('我喜欢慢节奏', ON, earlier=('先别记', '恢复记忆'), planning=False)
+    assert extraction.paused == [False]

@@ -142,6 +142,29 @@ class LioMemoryExtraction:
         from .lio_memory_prompt import effect
         return effect(question, ConsentStore(self.database), binding.scope)
 
+    def earlier_originals(self, binding):
+        """R-0 (#2660): the traveler's own earlier texts in this conversation, oldest first, with no turn window (a pause
+        lasts the whole conversation; every Lio wire version is stored under LIO_VERSION). Erased messages are left
+        out; a stored original that does not match its receipt raises, and the caller then treats it as paused."""
+        from cj_message.demo_dialogue import LIO_VERSION
+        from cj_message.domain import Command
+        with self.database.connect(binding.scope) as db:
+            rows = db.execute('SELECT message_id,raw_input,input_sha256 FROM cj_message_receipt '
+                              'WHERE scope=%s AND conversation_id=%s AND generation=%s AND sequence<%s '
+                              'AND demo_dialogue_protocol=%s ORDER BY sequence',
+                              (binding.scope, binding.conversation_id, binding.generation, binding.message_sequence,
+                               LIO_VERSION)).fetchall()
+        texts = []
+        for mid, raw, digest in rows:
+            if raw is None:
+                continue
+            command = Command.parse_original(bytes(raw))
+            if (command.conversation_id != binding.conversation_id or command.message_id != mid
+                    or sha256(command.raw).hexdigest() != digest):
+                raise MessageUnavailable('earlier original differs')
+            texts.append(json.loads(command.raw)['text'])
+        return tuple(texts)
+
     def extract(self, worker, binding):
         return self.extract_outcome(worker, binding)[0]
 
