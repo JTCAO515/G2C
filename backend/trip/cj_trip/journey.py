@@ -380,8 +380,11 @@ class JourneyStore:
             if journey is None:
                 return ()
             events = []
-            cur.execute('SELECT committed_at,basis,diff FROM cj_trip_ops_basis WHERE scope=%s AND journey_id=%s '
-                        'AND committed_at>%s', (self.scope, journey.journey_id, since))
+            # A Trip commit is timed by cj_trip_commit_time, as in read_snapshot(as_of); a wish-only action by its row.
+            cur.execute('SELECT coalesce(t.committed_at,b.committed_at) AS at,b.basis,b.diff FROM cj_trip_ops_basis b '
+                        'LEFT JOIN cj_trip_commit_time t ON (t.scope,t.action_id)=(b.scope,b.action_id) '
+                        'WHERE b.scope=%s AND b.journey_id=%s AND coalesce(t.committed_at,b.committed_at)>%s',
+                        (self.scope, journey.journey_id, since))
             for at, basis, diff in cur.fetchall():
                 head = '你在 App 里改了' if basis == OPS_USER_BASIS else '你确认了 Lio 的修改'
                 events.append((at, _change_line(head, json.loads(bytes(diff)))))

@@ -202,8 +202,11 @@ class JourneyOps:
         commit_id = 'jundo-' + _sha(f'{self.scope}\x00{action_id}'.encode())[:32]
         with self.repository.transaction() as cur:
             previous = self.repository._receipt(cur, action_id)
+            replayed = self.store.journey_in(cur, request['journey_id']) if previous is not None else None
             if previous is not None:
                 receipt = previous[0]
+                if replayed is None or replayed.trip_id != receipt.trip_id:
+                    return WriteResult(action_id, 'not_saved', 'id_reused')
                 cur.execute('SELECT trip_id,expected_version FROM cj_trip_proposal WHERE scope=%s AND proposal_id=%s',
                             (self.scope, receipt.proposal_id))
                 if (receipt.proposal_id != commit_id or cur.fetchone() != (request['trip_id'], request['expected_version'])
@@ -213,7 +216,7 @@ class JourneyOps:
                 return WriteResult(action_id, 'saved', trip=dict(
                     trip_id=receipt.trip_id, version=receipt.committed_version,
                     content_sha256=self._content_sha_at(cur, receipt.trip_id, receipt.committed_version)))
-            if self._previous(cur, action_id, None) is not None:
+            if self._previous(cur, action_id, '') is not None:   # any other use of this id is a reuse
                 return WriteResult(action_id, 'not_saved', 'id_reused')
             try:
                 journey = self._journey(cur, request['journey_id'])
@@ -223,10 +226,14 @@ class JourneyOps:
                     raise Refused('version')
                 if trip[1] < 2:
                     raise Refused('undo_unavailable', None, 'version 1 cannot be undone')
+                # Only a version this journey's own edit or accepted proposal made, with Trip ops only: not the
+                # adoption copy, not an undo (no redo, ADR-0012), not a version that also changed wishes or facts.
                 cur.execute('SELECT diff FROM cj_trip_ops_basis WHERE scope=%s AND trip_id=%s AND trip_version=%s',
                             (self.scope, trip[0], trip[1]))
                 row = cur.fetchone()
-                if row is not None and any(entry.get('kind') in WISH_OPS | FACT_OPS for entry in json.loads(bytes(row[0]))):
+                if row is None:
+                    raise Refused('undo_unavailable', None, 'the latest version was not an edit of this journey')
+                if any(entry.get('kind') in WISH_OPS | FACT_OPS for entry in json.loads(bytes(row[0]))):
                     raise Refused('undo_unavailable', None, 'the latest version also changed wishes or trip facts')
                 content = self._content_at(cur, trip[0], trip[1] - 1)
                 if content is None:
@@ -438,6 +445,14 @@ class JourneyOps:
                 return WriteResult(action_id, 'not_saved', 'id_reused')
             return WriteResult(action_id, 'proposed', diff=tuple(json.loads(bytes(row[1]))), proposal_ref=row[0],
                                detail=dict(status=row[2]))
+        if request_sha is None:
+            cur.execute("SELECT r.trip_id,r.committed_version,p.content FROM cj_trip_receipt r JOIN cj_trip_proposal p "
+                        "ON (p.scope,p.proposal_id)=(r.scope,r.proposal_id) WHERE r.scope=%s AND r.action_id=%s "
+                        "AND p.basis_version=%s", (self.scope, action_id, UNDO_BASIS))
+            row = cur.fetchone()
+            if row is not None:   # a journey undo: reconciled by its receipt (JOURNEY@1 4.3)
+                return WriteResult(action_id, 'saved', trip=dict(trip_id=row[0], version=row[1],
+                                                                 content_sha256=_sha(bytes(row[2]))))
         cur.execute('SELECT 1 FROM cj_journey WHERE scope=%s AND %s IN (ended_action_id,created_action_id,'
                     'device_import_action_id) UNION ALL SELECT 1 FROM cj_trip_receipt WHERE scope=%s AND action_id=%s',
                     (self.scope, action_id, self.scope, action_id))

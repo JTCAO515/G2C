@@ -330,15 +330,33 @@ def main(config, conninfo):
     assert same.trip == undone.trip, same
     assert ops3.undo(dict(client_action_id='app-d2-13', journey_id=jid3, trip_id=tid3, expected_version=latest.version - 1,
                           content_sha256='0' * 64)).reason == 'id_reused'
+    assert ops3.query('app-d2-13').trip == undone.trip                       # reconciled by its receipt
+    assert ops3.undo(dict(client_action_id='app-d2-13', journey_id=j4.journey_id, trip_id=tid3,
+                          expected_version=latest.version, content_sha256=sha256(latest.content).hexdigest())
+                     ).reason == 'id_reused'                                   # same id, another journey
+    redo, _ = undo('app-d2-13b')
+    assert redo.reason == 'undo_unavailable', redo                            # no redo (ADR-0012)
+    reused, _ = undo('app-d2-1')
+    assert reused.reason == 'id_reused', reused                                # an App edit's id
     edit('app-d2-14', undone.trip['version'], [dict(op='wish_add', text='丙'), dict(op='rename_trip', title='再改名')])
     blocked, _ = undo('app-d2-15')
     assert blocked.reason == 'undo_unavailable', blocked
+    repo5, store5, ops5 = account('m4-synthetic-demo-journeyops05')
+    pid5 = 'p-old5' + str(time.time_ns())
+    repo5.act(Action('a-old5', 'accept', pid5, repo5.publish(Proposal(pid5, 'trip-old', 0, 'needs-manual.2',
+                                                                    int(time.time()) + 3600, packed(BASE))), 'ref'))
+    j5 = store5.ensure(adopt_trip_id='trip-old')
+    copy5 = repo5.detail(j5.trip_id)
+    first = ops5.undo(dict(client_action_id='app-d2-17', journey_id=j5.journey_id, trip_id=j5.trip_id, expected_version=1,
+                           content_sha256=sha256(copy5.content).hexdigest()))
+    assert first.reason == 'undo_unavailable', first                          # the adoption copy, version 1
     stale_undo = ops3.undo(dict(client_action_id='app-d2-16', journey_id=jid3, trip_id=tid3, expected_version=1,
                                 content_sha256='0' * 64))
     assert stale_undo.reason == 'version'
     assert any('撤销' in line for line in store3.changes_since(t0))
-    print('PASS undo commits the previous bytes (journey-undo.1, no tombstone), same id same result, refused after a '
-          'version that also changed wishes; changes_since lists it')
+    print('PASS undo commits the previous bytes (journey-undo.1, no tombstone), same id same result, reconciled by '
+          'query; refused for another journey, a reused id, a redo, version 1 and a version that also changed wishes; '
+          'changes_since lists it')
 
 
 if __name__ == '__main__':
