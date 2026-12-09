@@ -32,8 +32,8 @@ def fixed_lines(request, gate):
 
 
 def safe_text(text, request, gate):
-    """The old answer path's two reviewed safety rewrites, applied to every answer of the new chain until the checks
-    of #2661 take their place. With a food allergy said in this conversation (or a safety entry in the traveler file),
+    """The old answer path's two reviewed safety rewrites, applied to every answer of the new chain until the
+    verification of #2661 takes their place. With a food allergy said in this conversation (or a safety entry in the traveler file),
     advice to taste or try a little is taken out and the fixed reminder put in its place (lio_safety.strip_tasting,
     the fix of the 12-08 drill). Then every must-say line the answer lacks is appended, for the kinds the gate found
     and no other: the old recogniser alone also fires where lio_safety_gate.recognise was corrected for this chain
