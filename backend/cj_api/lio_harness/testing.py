@@ -1,0 +1,71 @@
+"""In-memory ports for tests and for lines building on the harness (M-3 to M-6): a scripted model, a tool table and a
+fixed state. No network, no database."""
+from .ports import Ports
+from .data import ModelTurn, ToolCall, ToolResult, TurnState
+
+
+class FixedState:
+    def __init__(self, state=None):
+        self.state = state if state is not None else TurnState()
+        self.committed = []
+
+    def load(self, request):
+        return self.state
+
+    def commit(self, request, result):
+        self.committed.append((request, result))
+
+
+class ScriptedModel:
+    """Answers model calls from a list: a str is a final answer, a ToolCall or tuple of them is a tool round,
+    a ModelTurn is used as is. Every request is kept in `requests`."""
+
+    def __init__(self, script):
+        self.script = list(script)
+        self.requests = []
+
+    def complete(self, request):
+        self.requests.append(request)
+        if not self.script:
+            raise AssertionError('the scripted model was called more often than scripted')
+        item = self.script.pop(0)
+        if isinstance(item, ModelTurn):
+            return item
+        if isinstance(item, str):
+            return ModelTurn(item)
+        return ModelTurn(tool_calls=(item,) if isinstance(item, ToolCall) else tuple(item))
+
+
+class TableTools:
+    """`table` maps a tool name to a ToolResult or to a function (call, request, state) -> ToolResult."""
+
+    def __init__(self, definitions=None, table=None):
+        if definitions is None:
+            from ..real_services import NATIONAL_TOOLS
+            definitions = NATIONAL_TOOLS
+        self._definitions = tuple(definitions)
+        self.table = dict(table or {})
+        self.calls = []
+
+    def definitions(self):
+        return self._definitions
+
+    def call(self, call, request, state):
+        self.calls.append(call)
+        entry = self.table.get(call.name)
+        if entry is None:
+            return ToolResult('This lookup is not available right now. Answer without it and say what you could not confirm.', ok=False)
+        return entry(call, request, state) if callable(entry) else entry
+
+
+class ListTrace:
+    def __init__(self):
+        self.records = []
+
+    def record(self, trace):
+        self.records.append(trace)
+
+
+def ports(script, *, state=None, tools=None, table=None, programs=None, classify=None):
+    return Ports(state=FixedState(state), model=ScriptedModel(script), tools=tools or TableTools(table=table),
+                 trace=ListTrace(), programs=programs or {}, classify=classify)

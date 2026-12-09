@@ -1,0 +1,98 @@
+"""Step 3: which row of the intent table this message is (#2652). Rules first; the entry point and the gate come
+before the rules; one light model call (ports.classify) only for a message no rule recognised."""
+from dataclasses import dataclass
+
+from .intents import BY_KEY, GENERAL, INTENTS, Intent
+
+
+@dataclass(frozen=True)
+class Route:
+    intent: Intent
+    missing: tuple = ()
+    by: str = 'default'  # 'entry' | 'gate' | 'state' | 'program' | 'rule' | 'model' | 'default'
+
+
+def _rules():
+    """The arrival rules, or None when the file cannot be read: the message then is not treated as an entry question
+    here and collect_cards leaves the card out; the turn itself goes on."""
+    from cj_fact.arrival import load_rules
+    from cj_fact.policy import FactFailure
+    try:
+        return load_rules()
+    except FactFailure:
+        return None
+
+
+def _nationality_known(request, state):
+    if any(entry.key == 'nationality' for entry in state.traveler.entries):
+        return True
+    rules = _rules()
+    if rules is None:
+        return False
+    from ..lio_entry_rules import stated_nationality
+    said = [turn.text for turn in state.history if turn.role == 'traveler']
+    return stated_nationality((*said, request.text), rules) is not None
+
+
+# What an intent may need before answering, and how code tells whether it is already known.
+SLOTS = {
+    'nationality': _nationality_known,
+    'city': lambda request, state: state.city is not None,
+}
+
+
+def _missing(intent, request, state):
+    return tuple(slot for slot in intent.needs if not SLOTS[slot](request, state))
+
+
+def _is_about_lio(request):
+    from cj_message.lio_context import greeting_reply, self_description
+    return (self_description(request.text, request.locale) or greeting_reply(request.text, request.locale)) is not None
+
+
+def _is_entry(request, state):
+    from ..lio_entry_rules import entry_question
+    if entry_question(request.text) is not None:
+        return True
+    # A bare nationality right after Lio asked for it.
+    said = [turn.text for turn in state.history if turn.role == 'traveler']
+    if not said or entry_question(said[-1]) != 'visa':
+        return False
+    rules = _rules()
+    if rules is None:
+        return False
+    from ..lio_entry_rules import nationality_reply
+    return nationality_reply(request.text, rules) is not None
+
+
+def _by_rule(text):
+    for intent in INTENTS:
+        if any(pattern.search(text) for pattern in intent.patterns) and not any(pattern.search(text) for pattern in intent.unless):
+            return intent
+    return None
+
+
+def route_intent(request, state, gate, *, classify=None):
+    def route(intent, by):
+        return Route(intent, _missing(intent, request, state), by)
+    if gate.risk == 'emergency':
+        return route(BY_KEY['emergency'], 'gate')
+    if request.entry is not None and request.entry in BY_KEY:
+        return route(BY_KEY[request.entry], 'entry')
+    if state.legacy_planning_open:
+        return route(BY_KEY['trip_plan'], 'state')
+    if _is_about_lio(request):
+        return route(BY_KEY['about_lio'], 'program')
+    memory = BY_KEY['memory_command']
+    if any(pattern.search(request.text) for pattern in memory.patterns):
+        return route(memory, 'rule')
+    if _is_entry(request, state):
+        return route(BY_KEY['entry_policy'], 'rule')
+    matched = _by_rule(request.text)
+    if matched is not None:
+        return route(matched, 'rule')
+    if classify is not None:
+        key = classify(request, state)
+        if key in BY_KEY and key != 'emergency':  # only the gate opens the fixed channel
+            return route(BY_KEY[key], 'model')
+    return route(GENERAL, 'default')
