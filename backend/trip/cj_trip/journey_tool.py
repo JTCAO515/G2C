@@ -11,14 +11,13 @@ holds the definition and the result wording so both stay in one place with the e
 """
 import json
 
-from .journey_ops import FACT_FIELDS, WISH_ARGS
+from .journey_ops import FACT_FIELDS, LIO_OPS as _LIO_OPS, WISH_ARGS
 from .structured_v4 import KINDS
 from .trip_ops import _ARGS, _CREATE_ITEM, CREATE_FIELDS, MAX_OPS
 
 NAME = 'edit_trip'
-# The ops Lio may use. The NEEDS fixed items (fixed_item_upsert / fixed_item_remove) are left out until they have
-# model handles: the model cannot see their ids, so a change would add a second item (#2822 review P2-2).
-LIO_OPS = tuple(sorted(set(_ARGS) | set(WISH_ARGS) | {'set_fact', 'create_trip'}))
+# The ops Lio may use (journey_ops.LIO_OPS, also enforced by propose): no NEEDS fixed items until they have handles.
+LIO_OPS = tuple(sorted(_LIO_OPS))
 
 _DESCRIPTION = (
     'Propose changes to the traveler\'s trip (itinerary, places they want to visit, trip facts). Name items '
@@ -110,7 +109,8 @@ def _set_fact():
 def op_branches():
     """One JSON schema branch per op form, generated from the engine's own field tables."""
     branches = [_branch(op, *_ARGS[op]) for op in sorted(_ARGS)]
-    branches += [_branch(op, *WISH_ARGS[op]) for op in sorted(WISH_ARGS)]
+    wish_fields = dict(_FIELDS, text={'type': 'string', 'minLength': 1, 'maxLength': 200})   # the engine's bound
+    branches += [_branch(op, *WISH_ARGS[op], fields=wish_fields) for op in sorted(WISH_ARGS)]
     return branches + [_create_trip()] + _set_fact()
 
 

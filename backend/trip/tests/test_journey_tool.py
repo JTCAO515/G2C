@@ -1,5 +1,6 @@
 """Lio's edit_trip tool definition and result wording (#2644 P4-f); the PG path is in journey_ops_pg.py."""
 import json
+from pathlib import Path
 import re
 
 import jsonschema
@@ -7,7 +8,7 @@ import pytest
 
 from cj_trip.journey import facts_lines
 from cj_trip.journey_ops import WriteResult
-from cj_trip.journey_ops import FACT_FIELDS, WISH_ARGS
+from cj_trip.journey_ops import FACT_FIELDS, FACT_OPS, LIO_OPS as ENGINE_LIO_OPS, WISH_ARGS
 from cj_trip.journey_tool import EDIT_TRIP_TOOL, LIO_OPS, NAME, parse_arguments, tool_result
 from cj_trip.trip_ops import _ARGS, _CREATE_ITEM, CREATE_FIELDS
 
@@ -56,7 +57,8 @@ def test_the_schema_takes_good_ops_and_refuses_bad_ones():
     for bad in (dict(op='move_item', item='item-9', to_day=2), dict(op='move_item', item='d1.2'),
                 dict(op='set_time', item='d1.1', start='9:30'), dict(op='add_item', day=1, text='x', extra=1),
                 dict(op='fixed_item_remove', item_id='h-1'), dict(op='set_fact', field='budget', value=known(1)),
-                dict(op='set_fact', field='party_size', value=known('2')), dict(op='wish_remove', wish='w-abc')):
+                dict(op='set_fact', field='party_size', value=known('2')), dict(op='wish_remove', wish='w-abc'),
+                dict(op='wish_add', text='长' * 201)):
         with pytest.raises(jsonschema.ValidationError):
             jsonschema.validate(dict(ops=[bad]), schema)
 
@@ -99,3 +101,23 @@ def test_facts_lines_say_unknown_and_never_show_ids():
                      '- 城际交通「去上海的高铁」，时间 2027-03-04，是否已订未知')
     assert 'hotel-secret-1' not in '\n'.join(lines)
     assert lines == facts_lines(dict(party_size=known(2), arrival=event('2027-03-01'), fixed_items=[hotel, ride]))
+
+
+def test_no_code_but_tests_lets_lio_propose_the_fixed_items():
+    """#2827, stop point 6 (reminders 455): outside tests, ``lio_ops`` is never given anything but the default
+    LIO_OPS, and no ``lio_ops`` line names FACT_OPS. Opening the fixed items to Lio means changing this test first,
+    as a stop point."""
+    root = Path(__file__).resolve().parents[3]
+    assert FACT_OPS - ENGINE_LIO_OPS == {'fixed_item_upsert', 'fixed_item_remove'}
+    assert tuple(sorted(ENGINE_LIO_OPS)) == LIO_OPS
+    found = []
+    for path in root.rglob('*.py'):
+        parts = set(path.relative_to(root).parts)
+        if parts & {'tests', '.venv', 'node_modules', '.git'} or path.name.startswith('test_'):
+            continue
+        for number, line in enumerate(path.read_text(encoding='utf-8', errors='replace').splitlines(), 1):
+            # every ``lio_ops=<value>`` keyword (a default or an argument; not ``self.lio_ops = ...``)
+            for value in re.findall(r'(?<![\w.])lio_ops\s*=(?!=)\s*([^,)\n]+)', line.split('#')[0]):
+                found.append((str(path.relative_to(root)), number, value.strip()))
+    assert found and all(value == 'LIO_OPS' for _, _, value in found), found
+    assert {where for where, _, _ in found} == {'backend/trip/cj_trip/journey_ops.py'}, found
