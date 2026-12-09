@@ -1,6 +1,6 @@
 # 主动提醒方案：提醒规则表、计算位置、送达与开关
 
-A-1（[#2845](https://github.com/JTCAO515/G2C/issues/2845)），父票 [#2663](https://github.com/JTCAO515/G2C/issues/2663)「A 主动提醒与在途」。
+A-1（[#2845](https://github.com/JTCAO515/G2C/issues/2845)），父票 [#2663](https://github.com/JTCAO515/G2C/issues/2663)「A 主动提醒与在途」。票面写的路径是 `docs/plan/proactive-reminders.md`，现在和构建 100 的其他方案文档一起放在 `docs/plan/build100/` 下。
 
 - A-2 到 A-10 按这份文档实现。子票票面和这份文档不一致的，以这份文档为准；要改规则，先改文档。
 - 依据是《入境游 agent harness 重做规划》的「主动提醒：先提议、不代办，触发条件用客观规则」一节（[harness-redo-plan.md](harness-redo-plan.md)）。
@@ -24,7 +24,7 @@ A-1（[#2845](https://github.com/JTCAO515/G2C/issues/2845)），父票 [#2663](h
 - **提问**：例如「后天故宫闭馆，要不要看看改到别的日子？」
 - **给方案待确认**：改好的行程以差异的形式呈现，旅客逐项接受。
 
-**时间**：一律用北京时间。服务端的「今天」是北京日期。旅客手机的时区不是北京时，卡片和通知里的时刻同时写出北京时间和手机当地时间（A-7、A-8）。
+**时间**：一律用北京时间。服务端的「今天」是北京日期。本机通知的文字只写北京时间，因为文字在排通知时就写好了，旅客的手机换了时区以后，当地时间就会过时。卡片是每次显示时才生成的：手机时区不是北京时间时，卡片同时写出北京时间和手机当地时间（A-7、A-8）。
 
 ## 二、提醒规则表
 
@@ -36,11 +36,11 @@ A-1（[#2845](https://github.com/JTCAO515/G2C/issues/2845)），父票 [#2663](h
 | 类别 `kind` | 触发条件 | 数据与复核 | 计算位置 | 打扰 | 默认 | 允许的动作 |
 |---|---|---|---|---|---|---|
 | 预约放票 `booking_release` | 行程第 D 天有一处景点，它的预约规则要求预约（`requirement` 为 `required` 或 `booking_or_on_site`），并且有提前天数 `window_days`。<br>• 有放票时刻：在 D−window 那天的放票时刻前 10 分钟提醒。<br>• 没有放票时刻：在 D−window 那天的 9:00 提醒。<br>• 提醒时刻已过、但还没放票（现有的 `.opensSoon`）：卡片写「几分钟后放票」，不排通知。<br>• 已经放票：卡片写「已开放预约」，不排通知。 | `attraction_booking_rules`：15 条，其中 11 条有 `window_days`，6 条有 `release_time`。复核期 30 天。 | 行程里的景点在服务端算（A-2）；预约页里旅客手选的在本机算（现有 `LioAttractionReminder`）。两边规则一致，见第六节。 | 只通知 | 只在 App 里 | open_official、set_reminder、dismiss、mute_kind |
-| 闭馆日 `closed_day` | 行程第 D 天有一处景点，`plan_check._closed` 对它给出 `closed_on_date`（当天按 `closed_weekdays` 闭馆，并且不是法定节假日）。<br>• 算出来就出卡。<br>• 旅客点了 `set_reminder` 时，在 D−1 的 18:00 排一条通知。<br>• `_closed` 给出 `closed_holiday_unverified`（闭馆日恰好是法定节假日，现有假期数据无法判断是否开放，见 `rich_calendar.statutory_exception`）：按原则 4 不提醒。<br>• 预约规则里的 `open_on_public_holidays` 现在 `_closed` 不读。要不要用它把「未核实」改判为开放，由 A-2 读完规则来源后决定，并写测试。 | 地点库 `ticket.closed_weekdays` 非空的 43 条；预约规则里 `closed_weekdays` 非空的 9 条。 | 服务端（A-2） | 提问 | 只在 App 里 | review_change、set_reminder、open_official、dismiss、mute_kind |
+| 闭馆日 `closed_day` | 行程第 D 天有一处景点，`plan_check._closed` 对它给出 `closed_on_date`（当天按 `closed_weekdays` 闭馆，并且不是法定节假日）。<br>• 算出来就出卡。<br>• 旅客点了 `set_reminder` 时，在 D−1 的 18:00 排一条通知。<br>• `_closed` 给出 `closed_holiday_unverified`（闭馆日恰好是法定节假日，现有假期数据无法判断是否开放；日期超出假期库覆盖的年份时，也会给出这个结果，见 `rich_calendar.statutory_exception`）：按原则 4 不提醒。<br>• 预约规则里的 `open_on_public_holidays` 现在 `_closed` 不读。要不要用它把「未核实」改判为开放，由 A-2 读完规则来源后决定，并写测试。 | 地点库 `ticket.closed_weekdays` 非空的 43 条；预约规则里 `closed_weekdays` 非空的 9 条。 | 服务端（A-2） | 提问 | 只在 App 里 | review_change、set_reminder、open_official、dismiss、mute_kind |
 | 末班车 `last_service` | 判定复用 `plan_check._last_service`：当天的公共交通段，出发时刻晚于这条线的末班发车时刻，就是冲突。<br>• A-3 在 `plan_check.Rules` 里加一个缓冲分钟数（起点值 20 分钟），只在这一处定义，提醒和可行性检查共用。<br>• 冲突当天 16:00 可排通知。<br>• 跨午夜的项目现在 `_span` 不检查，A-3 要补上。<br>• 没有末班数据时：只在 App 里对 22:00 以后出发的公共交通段注一句「末班未核实」，不写具体时刻，不排通知。这与 `last_service_unverified` 一致。 | 现在没有数据：41 城的地铁图只有线路拓扑。要等 F-8（[#2740](https://github.com/JTCAO515/G2C/issues/2740)）的末班事实卡，只用官方来源。首批城市：北京、上海、成都、西安（已有预约规则的四城），再加广州、杭州。 | 服务端（A-3） | 提问 | 只在 App 里 | review_change（改打车或提早离开）、set_reminder、dismiss、mute_kind |
 | 天气 `weather_alert` | 行程城市在行程第 D 天有官方气象预警（D 在今天起 3 天以内），等级为黄色及以上。<br>• 类型：暴雨、高温、台风、大风、寒潮、暴雪、雷电、冰雹、大雾、沙尘。<br>• 和风返回的级别字段怎么对应黄色及以上，由 A-4 定。<br>• 普通下雨、降温、没有预警，都不提醒（#974）。 | 和风预警接口：预警原文、发布机构、发布时间。每位旅客每个行程日最多查一次，缓存 6 小时。 | 服务端（A-4） | 提问 | 只在 App 里 | review_change（户外项换室内）、open_official（预警原文）、dismiss、mute_kind |
 | 免签停留期 `visa_stay` | 见下面「免签」一段。 | `LioArrivalRules.v1.json` 和 `arrival_rules.v1.json`（两份逐字节相同）：3 条政策，65 国，核对于 2026-12-08，30 天复核。以内容 B 的免签条目为准：单方面免签已延期到 2028-12-31。 | 本机（A-5），国籍和入境日不上传 | 只通知；正好多一天时提问 | 只在 App 里 | open_official、set_reminder、dismiss、mute_kind |
-| 航班变动 `flight_change` | 只对旅客明确同意关注的航班自动查询。同意方式：在卡上点「关注这个航班」，或在 R-2a 出行信息卡里同意。<br>• 起飞前 24 小时内，打开 App 或今日页时查一次，两次至少隔 2 小时，每个航班最多查 6 次。<br>• 延误 30 分钟以上、取消、起飞时间改动 30 分钟以上，就提醒。<br>• 查询失败或超配额：不提醒，也不报错。 | 飞常准 `getFlightStatus`。每个账户每天 50 次，与机票查询共用，命中缓存也计数。服务端要打开 `flights_enabled` 才有这个路由。<br>号码来源：现在只有落地模式里的入境航班号 `arrivalNumber`。 | 本机发起，经服务端转发给飞常准（见第四节「隐私」） | 只通知 | 关 | set_reminder（调整「该出发了」）、open_official（航司或机场）、dismiss、mute_kind |
+| 航班变动 `flight_change` | 默认关。只有旅客同意以后才会自动查询。同意的方式只有两种：在设置页把这一类调到「只在 App 里」或第三档；或者在 R-2a 出行信息卡里同意。卡片上没有「关注这个航班」之类的同意按钮。<br>• 起飞前 24 小时内，打开 App 或今日页时查一次，两次至少隔 2 小时，每个航班最多查 6 次。<br>• 延误 30 分钟以上、取消、起飞时间改动 30 分钟以上，就提醒。<br>• 查询失败或超配额：不提醒，也不报错。 | 飞常准 `getFlightStatus`。每个账户每天 50 次，与机票查询共用，命中缓存也计数。服务端的 `flights_enabled` 没打开时，这个路由返回 `403 not_enabled`。<br>号码来源：现在只有落地模式里的入境航班号 `arrivalNumber`。 | 本机发起，经服务端转发给飞常准（见第四节「隐私」） | 只通知 | 关 | set_reminder（调整「该出发了」）、open_official（航司或机场）、dismiss、mute_kind |
 | 车次核对 `train_check` | 旅客保存了车次号：出发前一天 18:00 提醒「去 12306 核对车次」。不显示任何状态。 | 没有车次状态的数据源（`LioTrainLookup` 只校验车次号）。号码来源同航班。 | 本机（A-6） | 只通知 | 关 | open_official（12306）、dismiss、mute_kind |
 | 该出发了 `leave` | 行程里有开始时间的一项，开始前 30、60 或 90 分钟提醒（默认 60）。只排今天起 7 天内的。 | 本机的 `LioTravelProfile.stops` | 本机（现有，#1790） | 只通知 | 关（现有默认） | dismiss、mute_kind |
 
@@ -57,12 +57,14 @@ A-1（[#2845](https://github.com/JTCAO515/G2C/issues/2845)），父票 [#2663](h
   - 不晚于计划最后一天；
   - 不晚于规则复核到期日。
 - 计划最后一天 = 入境日 + 旅客填的停留天数 `stayDays` − 1，与现有代码一致。
-- 行程里最后一项的日期如果晚于这一天，另出一张卡：「行程天数和你填的停留天数不一致，请核对」。
+- 行程里最后一项的日期如果晚于这一天，另出一张卡：「行程天数和你填的停留天数不一致，请核对」。这张卡归在 `visa_stay` 下：去重键变体为 `mismatch`；`facts` 为 arrival_day、planned_last_day、trip_last_day；允许的动作为 dismiss、mute_kind；不排通知。
 
 **2. 正好多一天**（`checkOfficial(.stayAtLimit)`）
 
 - 现有规则的口径是：按我们的算法，计划正好比免签天数多一天。有的官方公告从入境次日 0 时起算，所以可能仍然合规，我们不替旅客下结论。
 - 处理：出一张提问卡，说「按我们的算法多出一天，请以官方口径核对」。不报剩余天数，不排通知。
+- 去重键变体为 `limit`。
+- 现有的判定结果只带原因、不带政策，所以填不出 `policy_id` 和 `max_days`。A-5 要扩展这个判定结果，让它带上政策。
 
 **3. 多出两天以上，或规则判为需要签证**
 
@@ -121,7 +123,7 @@ A-2 到 A-6 产出同一种记录，只放结构化事实。A-7 只拿这份记�
 | closed_day | visit_day, weekday |
 | last_service | day, line, last_departure, planned_departure, buffer_minutes |
 | weather_alert | day, city, alert_type, alert_level, sender, issued_at |
-| visa_stay | policy_id, kind（visa_free 或 transit）, max_days, arrival_day, last_allowed_day, planned_last_day, days_left（正好多一天时为空） |
+| visa_stay | policy_id, kind（visa_free 或 transit）, max_days, arrival_day, last_allowed_day, planned_last_day, days_left；变体 `limit` 不带 last_allowed_day 和 days_left；变体 `mismatch` 见第二节 |
 | flight_change | flight_number, scheduled_departure, new_departure（可空）, status, delay_minutes |
 | train_check | train_number, departure_day |
 | leave | item_name, starts_at, lead_minutes |
@@ -148,7 +150,12 @@ A-2 到 A-6 产出同一种记录，只放结构化事实。A-7 只拿这份记�
 
 **刷新结果怎么对账**：
 
-- 新结果里没有的 `dedupe_key`，撤掉对应的卡和本机通知。
+- 卡片：新结果里没有的 `dedupe_key`，卡片就撤掉。
+- 本机通知：
+  - App 按账户另记一张表，记下「按服务端记录排的通知 ID」以及对应的 `dedupe_key`。
+  - 对账只撤这张表里的、并且新结果里已经没有的。
+  - 旅客在预约页亲手设的放票提醒（#1588）不在表里，所以不受刷新影响。
+  - 同一个 ID 如果既是旅客手设的、又是服务端算的，按旅客手设的处理，不撤。
 - 刷新失败时（例如没网），已排的通知保留到 `expires_at`，不撤也不新增。
 
 **通知弹出时不会重新核对**：本机通知只能在事先排好的时刻弹出，弹出那一刻不会再查一次。通知文字要写明「按你上次打开 App 时的行程」。
@@ -190,7 +197,8 @@ A-2 到 A-6 产出同一种记录，只放结构化事实。A-7 只拿这份记�
 - 现有两种 ID 原样保留，所以服务端和本机对同一景点、同一天会得到同一个 ID，不会重复弹，也不需要迁移：
   - 放票：`g2c.attraction.<账户段>.<规则 id>.<日期>`（现有，不加类别）；
   - 该出发了和免签：现有的 `go-`、`stay-` 前缀。
-- 新类别在同一个账户前缀下用新前缀：`closed-`、`last-`、`train-`。A-8 要把这些前缀加进 `LioReminderPlanner.owns`，这样同步时能清掉旧通知；删除账户时，现有的 `LioAttractionReminderPurge` 也能一并删除。
+- 新类别在同一个账户前缀下用新前缀：`closed-`、`last-`、`train-`。删除账户时，现有的 `LioAttractionReminderPurge` 会一并删掉它们。
+- A-8 要把这三个前缀加进 `LioReminderPlanner.owns`，但必须在合并排程之后再加。原因：`LioReminderSync.apply` 会删掉 `owns` 认得、但这次要排的列表里没有的通知。如果先改 `owns`，而要排的列表里还只有 leave 和 stay，每次同步都会把这三类新通知删掉。
 - 天气和航班不排通知，所以没有 ID。
 
 **去重**：同一个 `dedupe_key` 只出一张卡、只排一条通知。
