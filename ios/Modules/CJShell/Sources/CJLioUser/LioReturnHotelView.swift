@@ -116,10 +116,13 @@ struct LioReturnHotelView: View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(language.text("Your hotel", "我住的酒店")).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
-                Text(hotel.place.name(in: language)).font(LioTheme.display(.title2).weight(.bold))
+                // R1 G4 (#2782, spec §3): the Chinese name on top, as the driver and the hotel's sign show it; the
+                // English one under it on English screens.
+                Text(hotel.place.nameZH).lioTypeface(.hanziTitle, text: hotel.place.nameZH)
+                    .accessibilityLabel(LioSpeech.chinese(hotel.place.nameZH))
                     .accessibilityIdentifier("lio.return-hotel.name")
-                if let secondary = hotel.place.secondaryName(in: language) {
-                    Text(secondary).font(.headline)
+                if language == .english, hotel.place.nameEN != hotel.place.nameZH {
+                    Text(hotel.place.nameEN).font(.headline)
                 }
                 if let address = hotel.place.address(in: language) {
                     Text(address).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)

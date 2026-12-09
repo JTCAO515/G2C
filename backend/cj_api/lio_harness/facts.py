@@ -8,6 +8,8 @@ answer carries the card's conditions, unknown items, sources and check date; a c
 taken with the lookup_fact tool. Both rule sets are called whatever CJ_LIO_FACT_BLOCKS and CJ_LIO_ENTRY_RULES say:
 the new chain has its own switch.
 
+An intent row may also name F-1 cards by key (`cards`, #2740): those come first, whatever the words.
+
 At most MAX_CARDS cards and MAX_CHARS characters go into one turn; the rest are dropped in order and their keys
 recorded in the trace.
 """
@@ -36,22 +38,62 @@ def _fact_cards():
         return {}
 
 
-def _block_card(block, catalogue, locale, today):
-    card = catalogue.get(f'{block.kind}:{block.key}')
-    if card is None:
-        return FactCard(block.key, block.kind, block.text, _sources(block.sources))
+def _rendered(card, kind, locale, today):
+    """An F-1 card as this turn's FactCard: past its hard deadline render() gives only the official channel."""
     from cj_fact.card import render
     from cj_fact.card_lookup import checked_title
     rendered = render(card, locale, today)
     checked = card.verified_on.isoformat()
-    return FactCard(card.key, block.kind, rendered.text,
+    return FactCard(card.key, kind, rendered.text,
                     tuple(Source(key, checked_title(title, checked, locale), url) for key, title, url in rendered.citations))
 
 
-def collect_cards_and_dropped(request, state, route):
-    """(cards, dropped keys): the cards for this turn within the injection limits, and the keys left out."""
-    locale = request.locale if request.locale == 'zh' else 'en'
+def _block_card(block, catalogue, locale, today):
+    card = catalogue.get(f'{block.kind}:{block.key}')
+    if card is None:
+        return FactCard(block.key, block.kind, block.text, _sources(block.sources))
+    return _rendered(card, block.kind, locale, today)
+
+
+def _intent_cards(route, catalogue, locale, today):
+    """The cards an intent row names (`cards`, F-1 keys; M adds the field, #2740), in the row's order. A key that is
+    not in the catalogue is left out with an audit line and no text; the turn goes on."""
+    keys = getattr(route.intent, 'cards', ()) or ()
+    if not keys:
+        return []
+    by_key = {card.key: card for card in catalogue.values()}
     cards = []
+    for key in keys:
+        card = by_key.get(key)
+        if card is None:
+            _audit.info('LIO_HARNESS_INTENT_CARD_MISSING code=%s', 'catalogue_unavailable' if not by_key else 'unknown_key')
+            continue
+        try:
+            cards.append(_rendered(card, card.domain, locale, today))
+        except Exception as error:  # a card that cannot be rendered is left out; the turn goes on
+            _audit.info('LIO_HARNESS_INTENT_CARD_MISSING code=%s', type(error).__name__)
+    return cards
+
+
+def _domain(block, catalogue):
+    """The F-1 domain of a keyword-matched block, or None when the catalogue could not be read."""
+    card = catalogue.get(f'{block.kind}:{block.key}')
+    return None if card is None else card.domain
+
+
+def collect_cards_and_dropped(request, state, route, *, without_domains=()):
+    """(cards, dropped keys): the cards for this turn within the injection limits, and the keys left out.
+
+    `without_domains` (F-1 domains such as 'entry'; #2740, S: an overstay turn carries no visa-free or entry-policy card
+    matched by its words) leaves out keyword-matched cards of those domains before the limits, so they take no room
+    and are not "dropped". When a block's domain cannot be told (the catalogue could not be read) it is left out too.
+    Cards an intent row names, and the entry-rules card of the entry_policy row, are never left out."""
+    locale = request.locale if request.locale == 'zh' else 'en'
+    catalogue = None
+    # Cards the intent row names come first, so the per-turn limit never drops them.
+    if getattr(route.intent, 'cards', ()):
+        catalogue = _fact_cards()
+    cards = _intent_cards(route, catalogue or {}, locale, request.today)
     if route.intent.key == 'entry_policy':
         from cj_fact.policy import FactFailure
         from ..lio_entry_rules import entry_turn
@@ -66,8 +108,17 @@ def collect_cards_and_dropped(request, state, route):
     from ..lio_fact_blocks import collect
     blocks = collect(request.text, locale, today=request.today)
     if blocks:
-        catalogue = _fact_cards()
-        cards += [_block_card(block, catalogue, locale, request.today) for block in blocks]
+        catalogue = _fact_cards() if catalogue is None else catalogue
+        if without_domains:
+            kept_blocks = [block for block in blocks if _domain(block, catalogue) not in (*without_domains, None)]
+            if len(kept_blocks) != len(blocks):
+                unknown = sum(1 for block in blocks if _domain(block, catalogue) is None)
+                _audit.info('LIO_HARNESS_CARDS_LEFT_OUT domains=%s count=%d unknown=%d',
+                            ','.join(sorted(without_domains)), len(blocks) - len(kept_blocks), unknown)
+            blocks = kept_blocks
+        named = {card.key for card in cards}
+        cards += [card for card in (_block_card(block, catalogue, locale, request.today) for block in blocks)
+                  if card.key not in named]
     kept, dropped, size = [], [], 0
     for card in cards:
         if len(kept) < MAX_CARDS and size + len(card.text) <= MAX_CHARS:
@@ -78,5 +129,5 @@ def collect_cards_and_dropped(request, state, route):
     return tuple(kept), tuple(dropped)
 
 
-def collect_cards(request, state, route):
-    return collect_cards_and_dropped(request, state, route)[0]
+def collect_cards(request, state, route, *, without_domains=()):
+    return collect_cards_and_dropped(request, state, route, without_domains=without_domains)[0]

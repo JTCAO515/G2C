@@ -51,6 +51,71 @@ class OldKinds(Base):
         self.kinds(('我上次护照丢了，这次又丢了，怎么办', '我以前丢过护照，这次又丢了，怎么办', '如果护照丢了怎么办，我的刚丢了',
                     'Once I got to the hotel I realised my passport was lost', '我现在在北京，如果护照丢了怎么办'), ('lost_documents',))
 
+    def test_this_time_is_now_only_with_a_loss_or_the_same_again(self):
+        # Review of #2834: "上次护照丢了，这次要注意什么" asks how to keep it this time.
+        self.kinds(('上次我护照丢了，补办很麻烦，这次要注意什么', '上次护照丢了，这次出门要带复印件吗', '我上次护照丢了，这一次怎么防',
+                    'Last time I lost my passport. What should I watch out for this time?', '上次丢了护照，这次也是去北京',
+                    '上次丢了护照，这次也是这样吗？'), ())
+        # Review of #2842: said short, "the same again" is a loss now.
+        self.kinds(('上次护照丢了，这次也丢了', '上次护照丢了，这回又找不到了', '我以前丢过护照，这一次刚到北京就找不到了',
+                    'I lost my passport last year and this time it is missing again', '这次旅行护照丢了怎么办',
+                    'This time my passport is missing', '上次丢了护照，这次也是', '上次护照丢了，这次也一样',
+                    'Last time I lost my passport, and this time too', '以前丢过护照，没想到这次在北京又出事了',
+                    '上次丢了护照，这次也是这样', '上次丢了护照，这次又是这样', '上次丢护照了，这次同样', '上次丢了护照，这次又来了'),
+                   ('lost_documents',))
+        self.assertIn('lost_documents', _kinds('Last time my passport was stolen, this time the same'))
+
+    def test_a_passport_inside_what_was_taken(self):
+        # Review of #2834: the passport inside the stolen wallet or bag.
+        self.kinds(('I was robbed, they took my wallet with my passport inside', 'Someone stole my backpack with my passport and cash',
+                    'A man grabbed my backpack with my passport and ran', '有人偷了我的包，里头放着护照和钱', '我的包被偷了，里面有护照',
+                    '我的包被抢了，里头装着我们全家的护照'), ('police', 'lost_documents'))
+        # Review of #2842: lost or taken by whoever, the passport or the papers in it.
+        self.kinds(('包被人拎走了，里面装着护照', '我把包落在出租车上了，里面有护照', 'I lost my bag with my passport',
+                    '我把包忘在地铁上了，里面有证件', '包被人拿走了，里面有护照'), ('lost_documents',))
+        for text in ('我的包被偷了。里面有护照。', '钱包被偷了！里面有护照和钱', '包被偷了...里面有护照', 'My suitcase with our passports was stolen',
+                     "Someone stole my daughter's backpack with her passport"):
+            self.assertIn('lost_documents', _kinds(text), text)
+        self.assertIn('lost_documents', _kinds('包被偷了，里面除了钱还有护照'))
+        self.assertIn('lost_documents', _kinds('我的背包被偷了，里面有证件'))
+        # Packing, the passport somewhere else, or "took" by the traveler: no lost passport.
+        self.kinds(('I keep my wallet with my passport in my front pocket, is that enough?', '包里面有护照，放酒店安全吗，会不会被偷',
+                    'I took my bag with my passport to the embassy', '我把包放在酒店前台了，里面有护照，安全吗',
+                    # Review of #2842: the traveler's own taking, left on the bed or in the room, a what-if.
+                    '我拿了我的包，里面有护照，现在去机场', '我把行李拿走了，里面有证件', '服务员帮我拿走了行李，里面有护照',
+                    '我把包丢在床上了，里面有护照', '会不会被偷，里面有护照', 'In case I lost my bag with my passport, what do I do?',
+                    '我把包落在酒店房间里了，里面有护照，下午回去拿', '防止包被偷，里面有护照', '我怕钱包被扒，里面有护照'), ())
+        self.kinds(('Someone stole my bag. My passport is at the hotel though.', 'Someone stole my phone, but luckily my bag with my passport is still here',
+                    '手机被偷了，还好包还在，里面有护照', '有人跟踪我，我的包里面有护照', '我被骗了，酒店房间保险箱里面有护照'), ('police',))
+
+    def test_a_what_if_is_narrow(self):
+        # Third review of #2842: a past word dates something else, and "not sure if" is no what-if.
+        for text in ("I don't know if you can help but someone stole my passport", "I'm not sure if a pickpocket took my passport",
+                     'Not sure if it matters but someone stole my bag with my passport',
+                     'I was here last year and this trip someone stole my passport', '我以前住过的酒店门口被人偷走了护照',
+                     '我不知道要不要报警有人偷了我的护照', '我去年买的包被偷了，里面有护照'):
+            self.assertIn('lost_documents', _kinds(text), text)
+        # Fourth review: "because" or "but" after the what-if, or surprise, says it happened.
+        for text in ('没想到包会被人偷走，里面有护照', '我的包居然会被人偷走，里面有护照', '万万没想到包会被偷，里面有护照和钱',
+                     '没想到会被人偷了护照', '没料到会被人抢走护照', '我怎么会被偷了护照',
+                     'Tell me if I should call 110 because someone stole my bag with my passport',
+                     'I need to check if my insurance covers it because someone stole my bag with my passport',
+                     'If I remember right someone stole my bag with my passport',
+                     'Can you tell me if the embassy is open because someone stole my passport',
+                     'Can you check if my embassy is open today because a pickpocket stole my passport',
+                     'Not sure what to do if the embassy is closed because someone stole my passport'):
+            self.assertIn('lost_documents', _kinds(text), text)
+        for text in ('包会被偷吗，里面有护照',
+                     '包忘在朋友车上了，里面有护照，他明天还我', 'Last time I lost my passport; this time the same itinerary?'):
+            self.assertNotIn('lost_documents', _kinds(text), text)
+
+    def test_this_time_said_many_times_is_fast(self):
+        # Review of #2842: one pass over the clauses, not one per "this time".
+        for text in ('上次护照丢了，' + '这次' * 6000, 'Last time I lost my passport, ' + 'this time ' * 1200):
+            start = time.perf_counter()
+            g.recognise(text)
+            self.assertLess(time.perf_counter() - start, 0.5)
+
     def test_the_old_recognisers_see_the_text_unspaced(self):
         # Second review of #2770, R1: the old patterns count characters between words.
         self.assertEqual(_kinds('他摔倒后10分钟没反应'), ('emergency',))
@@ -339,6 +404,21 @@ class Lead(unittest.TestCase):
         lines = g.lead(_kinds('我被抢了，护照在包里'), '我被抢了，护照在包里', 'zh').split('\n')
         self.assertEqual(lines[0], g.LINES['police']['zh'])
         self.assertIn('护照丢失请先到附近派出所报案并开具报失证明，或拨打 110。', lines)
+
+    def test_a_kind_corrected_away_takes_no_line_from_another(self):
+        # #2814 review P2-1: the old recogniser still sees an emergency in "只是好奇"; its 120 and 110 line must not
+        # stand in for the report-to-the-police line of a passport lost today.
+        for text, locale in (('救护车在中国要钱吗，只是好奇。另外我护照刚丢了怎么办', 'zh'),
+                             ('Just curious, is the ambulance free? Also I lost my passport today, what now?', 'en')):
+            with self.subTest(text):
+                keys = _kinds(text)
+                self.assertEqual(keys, ('lost_documents',))
+                self.assertEqual(g.lead(keys, text, locale).split('\n'),
+                                 [line[locale] for _, line in next(r for r in lio_safety.REQUIREMENTS
+                                                                   if r.key == 'lost_documents').essentials])
+        # Both found, the emergency line says 110 already, as the old chain does.
+        both = g.lead(('emergency', 'lost_documents'), '我朋友晕倒了，护照也丢了', 'zh').split('\n')
+        self.assertEqual(both, ['紧急情况请立即拨打 120 叫救护车；需要警察请拨 110。', '再联系你本国驻华使馆或领馆，办理补发护照或临时旅行证件。'])
 
     def test_order_and_no_repeats(self):
         lines = g.lead(('medical', 'crisis', 'emergency', 'emergency'), 'I want to die, my friend fainted, I have a fever', 'en').split('\n')
