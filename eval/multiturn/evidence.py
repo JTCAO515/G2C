@@ -40,7 +40,8 @@ def _facts(system):
 
 
 def _lines(system, mark):
-    return [line.strip() for line in system.split('\n') if line.strip().startswith(mark)]
+    # fact 查询为空的追加句接在系统提示末尾，可能正好落在线路或出行月份行后面
+    return [line.split(EMPTY_LOOKUP, 1)[0].strip() for line in system.split('\n') if line.strip().startswith(mark)]
 
 
 def extract(bodies):

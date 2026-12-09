@@ -32,6 +32,7 @@ def check(profile):
         assert all(m['status'] == 'active' for m in second['state']['memory']), second['state']
         keys = {'tool_results', 'fact_cards', 'route_facts', 'travel_month', 'memory'}
         assert all(set(r['evidence']) == keys for r in rows), [r['evidence'] for r in rows]
+        assert all(isinstance(r['audit'], list) for r in rows), rows  # 每轮都带审计行（含 LIO_INTAKE_REJECTED）
         assert any('travel.pace' in m or 'slow' in m.lower() for m in second['evidence']['memory']), second['evidence']
         for row in rows:
             assert row['model_inputs'], row
