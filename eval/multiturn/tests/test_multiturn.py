@@ -318,6 +318,47 @@ class CommandLineTest(unittest.TestCase):
             self.assertEqual((meta['max_cny'], meta['cap_cny'], meta['stopped']), ('120', '30.0000', None))
 
 
+    def test_resume_skips_finished_dialogues_and_reruns_partial_ones(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            base = ['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '2', '--judge', 'fake']
+            main(base + ['--out', str(root / 'full')])
+            main(base + ['--out', str(root / 'cut')])
+            rows = (root / 'cut/results.jsonl').read_text().splitlines()
+            key = [(json.loads(x)['dialogue'], json.loads(x)['rep']) for x in rows]
+            whole = [x for x, k in zip(rows, key) if k == ('gp-01', 1)]
+            kept = whole + [x for x, k in zip(rows, key) if k == ('gp-03', 1)][:1]  # 一段整的加两轮那段的第一行（半截）
+            (root / 'cut/results.jsonl').write_text('\n'.join(kept) + '\n')
+            (root / 'cut/summary.json').unlink()
+            with self.assertRaises(SystemExit):  # 参数不同不许续跑
+                main(base[:-2] + ['--reps', '1', '--judge', 'fake', '--resume', '--out', str(root / 'cut')])
+            main(base + ['--resume', '--out', str(root / 'cut')])
+            full = json.loads((root / 'full/summary.json').read_text())['summary']
+            resumed = json.loads((root / 'cut/summary.json').read_text())['summary']
+            self.assertEqual(resumed, full)
+            self.assertEqual(len((root / 'cut/partial.jsonl').read_text().splitlines()), 1)
+            done = [json.loads(x) for x in (root / 'cut/results.jsonl').read_text().splitlines()]
+            self.assertEqual(len(done), len((root / 'full/results.jsonl').read_text().splitlines()))
+
+    def test_resume_twice_still_counts_money_spent_on_partial_dialogues(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / 'r'
+            base = ['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '1', '--judge', 'fake',
+                    '--max-cny', '100', '--out', str(out)]
+            main(base)
+            rows = [json.loads(x) for x in (out / 'results.jsonl').read_text().splitlines()]
+            whole = [dict(r, judge_cost_cny='30') for r in rows if r['dialogue'] == 'gp-01']
+            half = [dict(r, judge_cost_cny='60') for r in rows if r['dialogue'] == 'gp-03'][:1]
+            (out / 'results.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in whole + half))
+            for _ in range(2):  # 第二次续跑时半截行已在 partial.jsonl 里，钱仍要算上
+                main(base + ['--resume'])
+                meta = json.loads((out / 'summary.json').read_text())['meta']
+                self.assertEqual(meta['stopped'], '费用到上限：已花 ¥90，上限 ¥100')
+                ledger = json.loads((out / 'summary.json').read_text())['summary']['ledger']['judge']
+                self.assertEqual(ledger['cny'], '90')
+            self.assertEqual(len((out / 'partial.jsonl').read_text().splitlines()), 1)
+            self.assertFalse((out / 'results.jsonl.tmp').exists())
+
     def test_run_shards_merge_and_sealed_guard(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
