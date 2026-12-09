@@ -152,6 +152,9 @@ class JustSaved(Env):
                          FOLLOW_THIS_TURN[0] + '我们按慢节奏来安排。')
         self.assertEqual(display_answer('我已经把慢节奏加到你的偏好里。', 'zh'), FOLLOW_THIS_TURN[0])
         self.assertEqual(display_answer("I've saved it as a preference.", 'en'), FOLLOW_THIS_TURN[1])
+        self.assertEqual(display_answer("Got it, I've saved that as a preference.", 'en'), FOLLOW_THIS_TURN[1])
+        for text in ('好的，我已经帮你保存到偏好里。', '我已为你记到偏好里了。', '我刚把慢节奏存进你的偏好。', '帮你加到偏好了。'):
+            with self.subTest(text=text):self.assertEqual(display_answer(text, 'zh'), FOLLOW_THIS_TURN[0])
 
     def test_on_readbacks_and_trip_saves_are_kept(self):
         os.environ['CJ_LIO_MEMORY_STATUS'] = 'on'
@@ -185,6 +188,17 @@ class JustSaved(Env):
             ('我存到你的偏好里的只有自然这一条。', 'zh'),
             ('我帮你记一下：偏好里目前只有自然。', 'zh'),
             ('Earlier I saved it to your preferences when you tapped Remember.', 'en'),
+            # Third Opus pass: plan sentences that name the saved preference behind a stop.
+            ("I've added a tea house, as your preferences favor tea.", 'en'),
+            ("I've added a slow first day as your profile shows you like a relaxed pace.", 'en'),
+            ("I've added a café as your profile suggests.", 'en'),
+            ("I've added a quiet morning on Day 1, according to your preferences.", 'en'),
+            ("I've added more museums, thanks to your preferences.", 'en'),
+            ("I've added two parks, true to your preferences.", 'en'),
+            ('我已经把它加到行程，偏好也满足了。', 'zh'),
+            ('我把故宫加在第一天，偏好里你说过喜欢历史。', 'zh'),
+            ('给你存到行程里，偏好不变。', 'zh'),
+            ('我已经加到你的行程中，偏好照旧。', 'zh'),
         ):
             with self.subTest(text=text):self.assertEqual(display_answer(text, locale), text)
 

@@ -372,15 +372,18 @@ _SENTENCE_END = re.compile(r'(?<=[。！？!?\n])|(?<=\.)(?=\s)')
 # itself). A readback ("your vegetarian preference has been saved", "素食偏好已经保存了", "No preferences are saved yet"),
 # a negation, and a plan that says which saved preference shaped it are kept (Opus review of #2626).
 _MEMORY_PLACE_EN = r"(?:your\s+)?(?:saved\s+)?(?:preferences?|memory|memories|profile)\b"
+_SAVE_ACTION_EN = (r"\bI(?:'ve| have)\s+(?:just\s+|now\s+)?(?:saved|added|stored|recorded|noted)\b"
+                   r"[^.,;:!?\n]{0,40}?")   # never across a comma: "I've added two parks, true to your preferences" is a plan
 _JUST_SAVED_EN = re.compile(
-    r"\bI(?:'ve| have)\s+(?:just\s+|now\s+)?(?:saved|added|stored|recorded|noted)\b[^.!?\n]{0,40}?"
-    r"\b(?:(?:to|in|into|among)\s+|as\s+(?:a\s+)?)" + _MEMORY_PLACE_EN +
+    _SAVE_ACTION_EN + r"(?<!according )(?<!thanks )(?<!due )(?<!true )(?<!nod )\b(?:to|in|into|among)\s+" + _MEMORY_PLACE_EN +
+    r"|" + _SAVE_ACTION_EN + r"\bas\s+(?:a\s+|your\s+)?(?:saved\s+)?preference\b(?=\s*(?:[.,;:!?\n]|$))"
     r"|\b(?:is|are)\s+now\s+(?:saved\s+)?(?:on|in|among)\s+your\s+" + _MEMORY_PLACE_EN, re.I)
-# Both Chinese forms need a direction (到/进/入/在) right after the verb, so "给你加了一个公园，正合你的偏好" (a plan naming
-# a preference) and "我存到你的偏好里的只有……" / "我帮你记一下：偏好里……" (readbacks) are kept (Opus review of #2626).
+# Both Chinese forms need a direction (到/进/入/在) right after the verb, and nothing between it and 偏好/记忆 crosses a
+# comma, so "给你加了一个公园，正合你的偏好" and "我把故宫加在第一天，偏好里……" (plans) and readbacks are kept (Opus review).
 _JUST_SAVED_ZH = re.compile(
-    r'(?:帮你|为你|给你)(?:保存|存|记|添加|加)(?:到|进|入|在)了?(?:你的)?[^。！？\n]{0,4}?(?:偏好|记忆)'
-    r'|我(?:(?:已经|已|刚刚?)(?:把[^。！？\n]{1,20}?)?|把[^。！？\n]{1,20}?)(?:保存|存|记|添加|加)(?:到|进|入|在)了?(?:你的)?[^。！？\n]{0,4}?(?:偏好|记忆)')
+    r'(?:帮你|为你|给你)(?:保存|存|记|添加|加)(?:到|进|入|在)了?(?:你的)?[^。！？，,；;：:\n]{0,4}?(?:偏好|记忆)'
+    r'|我(?:(?:已经|已|刚刚?)(?:把[^。！？，,；;：:\n]{1,20}?)?|把[^。！？，,；;：:\n]{1,20}?)(?:保存|存|记|添加|加)(?:到|进|入|在)了?'
+    r'(?:你的)?[^。！？，,；;：:\n]{0,4}?(?:偏好|记忆)')
 _NEGATED_EN = re.compile(r"\b(?:not|no|nothing|never|can't|cannot|won't)\b|n't\b", re.I)
 _NEGATED_ZH = re.compile(r'没|未|不会|不能|无法|并不')
 FOLLOW_THIS_TURN = ('这次对话我会照这个来。', "I'll go with that in this chat.")
