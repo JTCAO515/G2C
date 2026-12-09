@@ -22,7 +22,8 @@ struct LioTripChange: Identifiable, Equatable, Sendable {
         case wishAdd, wishRemove, wishToDay
         /// A travel fact (arrival, departure, party size, pace, a fixed item); `Entry.item` is the field.
         case fact
-        /// A kind this build does not know: shown as a change without details.
+        /// A kind this build does not know: shown as a change without details ("其他修改"). The text is the server's
+        /// wire name, never shown.
         case other(String)
 
         init(_ wire: String) {

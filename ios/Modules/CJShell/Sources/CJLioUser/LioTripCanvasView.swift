@@ -48,7 +48,9 @@ struct LioTripCanvasScreen: View {
             }
         }
         // #2644 P4-g4: the journey read again (a Lio change accepted elsewhere) while the canvas is open.
-        .onChange(of: journey.map { [String($0.snapshot?.trip?.version ?? 0)] + ($0.snapshot?.wishes.map(\.wishID) ?? []) }) {
+        .onChange(of: journey.map {
+            [String($0.snapshot?.trip?.version ?? 0)] + ($0.snapshot?.wishes.map(\.wishID) ?? []) + ["|"] + $0.unresolved
+        }) {
             model?.receiveJourney()
         }
         // #2332: a newer version of the plan arriving while the canvas is open (the trip home reads the server again).

@@ -9,7 +9,8 @@ import Testing
     // MARK: Fixtures
 
     private static func journeyJSON(version: Int = 3, items: [(id: String, day: Int, text: String)] = Self.items,
-                                    wishes: String = "[]", proposals: String = "[]", origins: [String: String] = [:]) -> String {
+                                    wishes: String = "[]", proposals: String = "[]", origins: [String: String] = [:],
+                                    times: [String: (start: String, end: String)] = [:]) -> String {
         var root = URL(fileURLWithPath: #filePath)
         for _ in 0..<6 { root.deleteLastPathComponent() }
         let file = try! JSONSerialization.jsonObject(with: Data(contentsOf: root.appendingPathComponent(
@@ -29,7 +30,8 @@ import Testing
             for edge in ["start", "end"] {
                 var side = schedule[edge] as! [String: Any]
                 side["day_index"] = item.day
-                side["time"] = ["state": "unknown"]
+                let clock = times[item.id].map { edge == "start" ? $0.start : $0.end }
+                side["time"] = clock.map { ["state": "known", "value": $0] } ?? ["state": "unknown"]
                 schedule[edge] = side
             }
             row["schedule"] = schedule
@@ -47,8 +49,9 @@ import Testing
     }
     private static let items: [(id: String, day: Int, text: String)] =
         [("a", 1, "故宫"), ("b", 1, "景山"), ("c", 2, "颐和园")]
-    private static func saved(_ id: String) -> String {
-        #"{"action_id":"\#(id)","state":"saved","reason":null,"trip":null,"needs_version":null,"diff":[],"summary":""}"#
+    private static func saved(_ id: String, version: Int? = nil) -> String {
+        let trip = version.map { #"{"trip_id":"trip-j-1","version":\#($0),"content_sha256":"\#(String(repeating: "a", count: 64))"}"# } ?? "null"
+        return #"{"action_id":"\#(id)","state":"saved","reason":null,"trip":\#(trip),"needs_version":null,"diff":[],"summary":""}"#
     }
     private static func notSaved(_ id: String, _ reason: String) -> String {
         #"{"action_id":"\#(id)","state":"not_saved","reason":"\#(reason)","trip":null,"needs_version":null,"diff":[],"summary":""}"#
@@ -176,7 +179,7 @@ import Testing
     @Test func undoIsTheJourneysUndoOfTheLatestVersion() async {
         let server = Server()
         let (model, _) = await model(server)
-        server.replies = [Self.saved("x"), Self.journeyJSON(version: 4, items: [("a", 1, "故宫"), ("b", 1, "景山")])]
+        server.replies = [Self.saved("x", version: 4), Self.journeyJSON(version: 4, items: [("a", 1, "故宫"), ("b", 1, "景山")])]
         model.remove("c")
         await model.writing?.value
         #expect(model.canUndo)
@@ -185,6 +188,68 @@ import Testing
         await model.writing?.value
         #expect(server.sent.contains { $0.route == "POST /v1/journey/undo" })
         #expect(model.canvas.point("c") != nil && !model.canUndo)
+    }
+
+    @Test func undoIsOfferedOnlyWhenItGoesBackExactlyThisWrite() async {
+        let server = Server()
+        let (model, store) = await model(server)
+        let moved = Self.journeyJSON(version: 4, items: [("b", 1, "景山"), ("a", 1, "故宫"), ("c", 2, "颐和园")])
+        server.replies = [Self.saved("x", version: 4), moved]
+        model.shift("a", by: 1)
+        await model.writing?.value
+        #expect(model.canUndo)
+        server.replies = [Self.saved("y"), moved]                               // a wish: no new Trip version
+        model.addWish("南锣鼓巷")
+        await model.writing?.value
+        #expect(model.journeyWrite == .saved && !model.canUndo)                 // undo would take back the move
+        server.replies = [Self.saved("z", version: 5), Self.journeyJSON(version: 5)]
+        model.moveToWishlist("c")                                               // the server cannot undo it
+        await model.writing?.value
+        #expect(!model.canUndo)
+        server.replies = [Self.saved("w", version: 6), Self.journeyJSON(version: 6)]
+        model.remove("c")
+        await model.writing?.value
+        #expect(model.canUndo)
+        server.replies = [Self.journeyJSON(version: 7)]                         // a Lio change accepted meanwhile
+        await store.refresh(owner: UUID())
+        model.receiveJourney()
+        #expect(!model.canUndo)
+    }
+
+    @Test func aNewStartKeepsTheEndItHad() async {
+        let server = Server()
+        let (model, _) = await model(server, journey: Self.journeyJSON(times: ["a": ("09:00", "11:00"), "b": ("12:00", "13:00")]))
+        for (id, time, end) in [("a", "09:30", "11:00"), ("b", "13:30", nil), ("a", "10:00-10:30", "10:30")] as [(String, String, String?)] {
+            server.sent = []
+            server.replies = [Self.saved("x"), Self.journeyJSON(times: ["a": ("09:00", "11:00"), "b": ("12:00", "13:00")])]
+            model.edit(id, time: time)
+            await model.writing?.value
+            let op = ops(server.sent.first { $0.route == "POST /v1/journey/ops" }?.body ?? "").first
+            #expect(op?["op"] as? String == "set_time" && op?["end"] as? String == end, "\(id) \(time) \(String(describing: op))")
+        }
+    }
+
+    @Test func noDayIsAddedWhereTheCanvasHasNoneOfTheTrips() async {
+        let server = Server()
+        let refused = Self.journeyJSON(items: [("a", 1, "调用高德 /v3/place")])  // nothing the display rules let show
+        let (model, _) = await model(server, journey: refused)
+        #expect(model.canvas.days.isEmpty)
+        model.addDay()
+        #expect(model.journeyWrite == .refused(nil) && !server.sent.contains { $0.route == "POST /v1/journey/ops" })
+    }
+
+    @Test func anUnknownWriteFoundNotSavedLeavesTheServersCanvas() async {
+        let server = Server()
+        let (model, store) = await model(server)
+        server.replies = [#"{"action_id":"x","state":"unknown","reason":null,"trip":null,"needs_version":null,"diff":[],"summary":""}"#]
+        model.remove("c")
+        await model.writing?.value
+        guard case .unknown(let id) = model.journeyWrite else { Issue.record("not unknown"); return }
+        server.replies = [Self.notSaved(id, "version"), Self.journeyJSON()]
+        await store.reconcile()
+        #expect(store.unresolved.isEmpty)
+        model.receiveJourney()
+        #expect(model.canvas.point("c") != nil && model.journeyWrite == nil)
     }
 
     @Test func aLioChangeReadMeanwhileIsFollowed() async {

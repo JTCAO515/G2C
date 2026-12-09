@@ -9,8 +9,38 @@ import Foundation
 /// nil: the gesture has no operation (reordering "want to go", which the server keeps in the order added; a time that
 /// is not a clock time); the canvas does not take it.
 enum LioJourneyCanvasOps {
-    static func ops(point id: String?, before: LioTripCanvas, after: LioTripCanvas) -> [JourneyV1.Op]? {
+    /// What the canvas does not show but an operation needs.
+    struct Context: Equatable {
+        /// The canvas's days are the Trip's days. False with no Trip, or when the display rules left nothing to show
+        /// (an empty canvas): a day added there would not be where the traveler sees it.
+        var hasDays: Bool
+        /// Each item's end time ("HH:MM"): the canvas shows the start only, and a new start keeps the end.
+        var ends: [String: String]
+
+        static let unknown = Context(hasDays: true, ends: [:])
+
+        static func of(_ snapshot: JourneyV1.Snapshot?) -> Context {
+            guard let snapshot, let trip = snapshot.trip, LioJourneyPlans.plan(of: snapshot) != nil else {
+                return Context(hasDays: false, ends: [:])
+            }
+            let items: [CalendarStructuredTripDocument.Item]
+            switch trip.content {
+            case .rich(let document): items = document.items.map(\.calendarItem)
+            case .calendar(let document): items = document.items
+            case .legacy: items = []
+            }
+            var ends: [String: String] = [:]
+            for item in items {
+                if let end = item.value.end.time.lioValue { ends[item.value.id] = String(end.prefix(5)) }
+            }
+            return Context(hasDays: true, ends: ends)
+        }
+    }
+
+    static func ops(point id: String?, before: LioTripCanvas, after: LioTripCanvas,
+                    context: Context = .unknown) -> [JourneyV1.Op]? {
         if after.days.count == before.days.count + 1, id == nil {
+            guard context.hasDays else { return nil }
             return [.addDay(after: before.days.count)]
         }
         guard let id else { return nil }
@@ -35,7 +65,10 @@ enum LioJourneyCanvasOps {
             if day != oldDay || after != oldAfter { ops.append(.moveItem(id, toDay: day, after: after)) }
             if new.time != old.time {
                 guard let time = clock(new.time) else { return nil }
-                ops.append(.setTime(id, start: time.start, end: time.end))
+                // A start alone keeps the end it had, while that end still follows it.
+                var end = time.end
+                if end == nil, let start = time.start, let kept = context.ends[id], kept > start { end = kept }
+                ops.append(.setTime(id, start: time.start, end: end))
             }
             // Last: a new name is a new item (replace_item), which keeps the time and day it was given above.
             if new.nameZH != old.nameZH || new.nameEN != old.nameEN {
