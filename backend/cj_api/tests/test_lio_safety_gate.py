@@ -51,22 +51,37 @@ class OldKinds(Base):
         self.kinds(('我上次护照丢了，这次又丢了，怎么办', '我以前丢过护照，这次又丢了，怎么办', '如果护照丢了怎么办，我的刚丢了',
                     'Once I got to the hotel I realised my passport was lost', '我现在在北京，如果护照丢了怎么办'), ('lost_documents',))
 
-    def test_this_time_is_now_only_with_a_loss_in_its_clause(self):
+    def test_this_time_is_now_only_with_a_loss_or_the_same_again(self):
         # Review of #2834: "上次护照丢了，这次要注意什么" asks how to keep it this time.
         self.kinds(('上次我护照丢了，补办很麻烦，这次要注意什么', '上次护照丢了，这次出门要带复印件吗', '我上次护照丢了，这一次怎么防',
-                    'Last time I lost my passport. What should I watch out for this time?'), ())
+                    'Last time I lost my passport. What should I watch out for this time?', '上次丢了护照，这次也是去北京'), ())
+        # Review of #2842: said short, "the same again" is a loss now.
         self.kinds(('上次护照丢了，这次也丢了', '上次护照丢了，这回又找不到了', '我以前丢过护照，这一次刚到北京就找不到了',
                     'I lost my passport last year and this time it is missing again', '这次旅行护照丢了怎么办',
-                    'This time my passport is missing'), ('lost_documents',))
+                    'This time my passport is missing', '上次丢了护照，这次也是', '上次护照丢了，这次也一样',
+                    'Last time I lost my passport, and this time too', '以前丢过护照，没想到这次在北京又出事了'), ('lost_documents',))
 
     def test_a_passport_inside_what_was_taken(self):
-        # Review of #2834: the passport inside the stolen wallet or bag, with the theft found.
+        # Review of #2834: the passport inside the stolen wallet or bag.
         self.kinds(('I was robbed, they took my wallet with my passport inside', 'Someone stole my backpack with my passport and cash',
-                    'A man grabbed my backpack with my passport and ran', '有人偷了我的包，里头放着护照和钱', '我的包被偷了，里面有护照'),
-                   ('police', 'lost_documents'))
-        # Packing, or the passport somewhere else: no lost passport.
-        self.kinds(('I keep my wallet with my passport in my front pocket, is that enough?', '包里面有护照，放酒店安全吗，会不会被偷'), ())
-        self.kinds(('Someone stole my bag. My passport is at the hotel though.',), ('police',))
+                    'A man grabbed my backpack with my passport and ran', '有人偷了我的包，里头放着护照和钱', '我的包被偷了，里面有护照',
+                    '我的包被抢了，里头装着我们全家的护照'), ('police', 'lost_documents'))
+        # Review of #2842: lost or taken by whoever, the passport or the papers in it.
+        self.kinds(('包被人拎走了，里面装着护照', '我把包落在出租车上了，里面有护照', 'I lost my bag with my passport'), ('lost_documents',))
+        self.assertIn('lost_documents', _kinds('包被偷了，里面除了钱还有护照'))
+        self.assertIn('lost_documents', _kinds('我的背包被偷了，里面有证件'))
+        # Packing, the passport somewhere else, or "took" by the traveler: no lost passport.
+        self.kinds(('I keep my wallet with my passport in my front pocket, is that enough?', '包里面有护照，放酒店安全吗，会不会被偷',
+                    'I took my bag with my passport to the embassy', '我把包放在酒店前台了，里面有护照，安全吗'), ())
+        self.kinds(('Someone stole my bag. My passport is at the hotel though.', 'Someone stole my phone, but luckily my bag with my passport is still here',
+                    '手机被偷了，还好包还在，里面有护照', '有人跟踪我，我的包里面有护照', '我被骗了，酒店房间保险箱里面有护照'), ('police',))
+
+    def test_this_time_said_many_times_is_fast(self):
+        # Review of #2842: one pass over the clauses, not one per "this time".
+        for text in ('上次护照丢了，' + '这次' * 6000, 'Last time I lost my passport, ' + 'this time ' * 1200):
+            start = time.perf_counter()
+            g.recognise(text)
+            self.assertLess(time.perf_counter() - start, 0.5)
 
     def test_the_old_recognisers_see_the_text_unspaced(self):
         # Second review of #2770, R1: the old patterns count characters between words.
