@@ -7,11 +7,15 @@ names; the Gaode halal category code decides which restaurant may be the main ha
 this file.
 
 Matching is plain and predictable, so a reviewer can tell why something was found:
-- text is normalised first (NFKC, zero-width characters removed, case folded); hit positions refer to that text;
-- a Chinese word matches as a substring, an English word only between non-letters;
-- dishes are matched first, longest name first, and their spans are left out of the ingredient search, so
-  "fish-fragrant pork" is pork and not fish, and "rice noodles" is not wheat;
-- among ingredient words the longest match wins as well ("soy sauce" before "soy").
+- text is normalised first (NFKC, zero-width characters removed, curly apostrophes and dashes made plain, case
+  folded); hit positions refer to that text;
+- a Chinese word matches as a substring; an English word only between non-letters, its last word also with a
+  plural -s or -es ("prawns", "cable cars");
+- words in `neutral` (蛋白质, 阶梯票价, Marco Polo ...) are left out of every search;
+- dishes are matched first and a word inside a dish name does not count on its own, so "fish-fragrant pork" is pork
+  and not fish, and "rice noodles" is not wheat;
+- a hit inside a longer hit is dropped ("soy sauce", not also "soy"; 登山缆车 is a cable car, not a climb); hits that
+  only overlap are both kept (观景台阶: a viewing deck and stairs).
 Negation ("不含猪肉"), whether a dish is recommended, and what an answer must say are the checks' business, not
 this reader's.
 """
@@ -27,7 +31,12 @@ from cj_strict_json import reject_duplicates
 VERSION = 'safety-constraints.1'
 PATH = Path(__file__).with_name('lio_safety_constraints.v1.json')
 KINDS = ('diet', 'allergy', 'mobility')
-_ZERO_WIDTH = dict.fromkeys(map(ord, '​‌‍⁠﻿­'))
+REQUIRED = ('halal', 'no_pork', 'vegetarian', 'vegan', 'allergy:peanut', 'allergy:tree_nut', 'allergy:shellfish',
+            'allergy:fish', 'allergy:egg', 'allergy:dairy', 'allergy:wheat', 'allergy:soy', 'allergy:sesame', 'no_stairs',
+            'wheelchair', 'no_heights', 'pregnant', 'infant')
+_PLAIN = {**dict.fromkeys(map(ord, '\u200b\u200c\u200d\u2060\ufeff\u00ad')),
+          **dict.fromkeys(map(ord, '\u2018\u2019\u02bc\u2032'), "'"),
+          **dict.fromkeys(map(ord, '\u2010\u2011\u2012\u2013\u2014\u2212'), '-')}
 _LATIN = re.compile(r'[a-z]')
 
 
@@ -37,7 +46,7 @@ class ConstraintsError(ValueError):
 
 def normalize(text):
     """The form every match runs on: NFKC (full-width to half-width), zero-width characters removed, case folded."""
-    return unicodedata.normalize('NFKC', text).translate(_ZERO_WIDTH).casefold()
+    return unicodedata.normalize('NFKC', text).translate(_PLAIN).casefold()
 
 
 @dataclass(frozen=True)
@@ -66,7 +75,8 @@ class Conflict:
 class Constraint:
     key: str
     kind: str
-    label: dict
+    label_zh: str
+    label_en: str
     avoid_ingredients: frozenset = frozenset()
     certified_typecodes: frozenset = frozenset()
     named_restaurant_must_say: str | None = None
@@ -76,9 +86,12 @@ class Constraint:
 
 
 def _pattern(term):
-    """English words between non-letters, spaces and hyphens interchangeable; Chinese words as substrings."""
+    """English words between non-letters, spaces and hyphens interchangeable, the last one also plural; Chinese
+    words as substrings."""
+    if not _LATIN.search(term):
+        return re.compile(re.escape(term))
     body = r'[\s\-]+'.join(re.escape(part) for part in re.split(r'[\s\-]+', term))
-    return re.compile(r'(?<![a-z])' + body + r'(?![a-z])') if _LATIN.search(term) else re.compile(re.escape(term))
+    return re.compile(r'(?<![a-z])' + body + r'(?:e?s)?(?![a-z])')
 
 
 def _words(entry, where):
@@ -106,22 +119,35 @@ def _keys(values, known, where):
 
 
 def _longest_first(candidates, taken=()):
-    """Non-overlapping hits, longest first, then leftmost; spans in `taken` are not available."""
+    """Hits not inside a longer (or equal, earlier) hit or a span in `taken`; partly overlapping hits are all kept."""
     chosen, used = [], list(taken)
-    for hit in sorted(candidates, key=lambda hit: (hit.start - hit.end, hit.start)):
-        if all(hit.end <= start or hit.start >= end for start, end in used):
+    for hit in sorted(candidates, key=lambda hit: (hit.start - hit.end, hit.start, hit.key)):
+        if not any(start <= hit.start and hit.end <= end for start, end in used):
             chosen.append(hit)
             used.append((hit.start, hit.end))
-    return tuple(sorted(chosen, key=lambda hit: hit.start))
+    return tuple(sorted(chosen, key=lambda hit: (hit.start, hit.key)))
 
 
 class SafetyConstraints:
     def __init__(self, data):
+        try:
+            self._read(data)
+        except ConstraintsError:
+            raise
+        except (TypeError, AttributeError, KeyError, ValueError) as error:
+            raise ConstraintsError('malformed: ' + type(error).__name__) from None
+
+    def _read(self, data):
         if type(data) is not dict or set(data) != {'version', 'checked_at', 'notes', 'ingredients', 'groups', 'dishes',
-                                                   'activities', 'constraints'}:
+                                                   'activities', 'neutral', 'constraints'}:
             raise ConstraintsError('top-level fields')
         if data['version'] != VERSION:
             raise ConstraintsError('version ' + repr(data['version']))
+        for field in ('ingredients', 'groups', 'activities', 'constraints', 'neutral'):
+            if type(data[field]) is not dict:
+                raise ConstraintsError(field + ': object required')
+        if type(data['dishes']) is not list:
+            raise ConstraintsError('dishes: list required')
         self.version, self.checked_at = data['version'], data['checked_at']
         self._ingredients = {key: tuple((word, _pattern(word)) for word in _words(entry, 'ingredients.' + key))
                              for key, entry in data['ingredients'].items()}
@@ -146,7 +172,11 @@ class SafetyConstraints:
             self._dishes.append((dish['zh'][0], tuple((word, _pattern(word)) for word in words), contains, often))
         self._activities = {key: tuple((word, _pattern(word)) for word in _words(entry, 'activities.' + key))
                             for key, entry in data['activities'].items()}
+        self._neutral = tuple(_pattern(word) for word in _words(data['neutral'], 'neutral'))
         self._constraints = {key: self._constraint(key, value) for key, value in data['constraints'].items()}
+        missing = [key for key in REQUIRED if key not in self._constraints]
+        if missing:
+            raise ConstraintsError('constraints missing: ' + ', '.join(missing))
 
     def _expand(self, keys):
         out = set()
@@ -183,12 +213,12 @@ class SafetyConstraints:
                 raise ConstraintsError(where + ': something to avoid, and nothing both avoided and suited')
             if value['main_place_must_say'] not in (None, 'access_unverified'):
                 raise ConstraintsError(where + ': main_place_must_say')
-            return Constraint(key, kind, dict(label), avoid_activities=avoid, suits=suits,
+            return Constraint(key, kind, label['zh'], label['en'], avoid_activities=avoid, suits=suits,
                               main_place_must_say=value['main_place_must_say'])
         avoid = _keys(value['avoid_ingredients'], food, where + '.avoid_ingredients')
         if not avoid:
             raise ConstraintsError(where + ': something to avoid')
-        return Constraint(key, kind, dict(label), avoid_ingredients=self._expand(avoid),
+        return Constraint(key, kind, label['zh'], label['en'], avoid_ingredients=self._expand(avoid),
                           certified_typecodes=frozenset(value.get('certified_typecodes', ())),
                           named_restaurant_must_say=value.get('named_restaurant_must_say'))
 
@@ -199,16 +229,20 @@ class SafetyConstraints:
     def constraint(self, key):
         return self._constraints[key]
 
+    def _neutral_spans(self, text):
+        return [(match.start(), match.end()) for pattern in self._neutral for match in pattern.finditer(text)]
+
     def scan_food(self, text):
         """(dish hits, ingredient-word hits outside the dishes) in normalize(text)."""
         text = normalize(text)
-        dishes = _longest_first(DishHit(name, word, match.start(), match.end(), contains, often)
-                                for name, words, contains, often in self._dishes
-                                for word, pattern in words for match in pattern.finditer(text))
+        neutral = self._neutral_spans(text)
+        dishes = _longest_first((DishHit(name, word, match.start(), match.end(), contains, often)
+                                 for name, words, contains, often in self._dishes
+                                 for word, pattern in words for match in pattern.finditer(text)), taken=neutral)
         words = _longest_first((Hit(key, word, match.start(), match.end())
                                 for key, words in self._ingredients.items()
                                 for word, pattern in words for match in pattern.finditer(text)),
-                               taken=[(hit.start, hit.end) for hit in dishes])
+                               taken=neutral + [(hit.start, hit.end) for hit in dishes])
         # A word listed under two ingredients ("soy sauce": soy and wheat) is one span with two keys.
         extra = tuple(Hit(key, hit.term, hit.start, hit.end) for hit in words
                       for key, entries in self._ingredients.items() if key != hit.key and any(word == hit.term for word, _ in entries))
@@ -216,9 +250,10 @@ class SafetyConstraints:
 
     def scan_activities(self, text):
         text = normalize(text)
-        return _longest_first(Hit(key, word, match.start(), match.end())
-                              for key, words in self._activities.items()
-                              for word, pattern in words for match in pattern.finditer(text))
+        return _longest_first((Hit(key, word, match.start(), match.end())
+                               for key, words in self._activities.items()
+                               for word, pattern in words for match in pattern.finditer(text)),
+                              taken=self._neutral_spans(text))
 
     def food_conflicts(self, text, keys):
         """Every dish or ingredient word in the text that one of the diet or allergy constraints `keys` avoids."""
