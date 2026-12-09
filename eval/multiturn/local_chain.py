@@ -58,17 +58,14 @@ def _profile_env(profile, subjects):
     return env
 
 
-# 用高德 Web key 的模型工具。
-AMAP_NATIVE = frozenset({'place_search', 'place_detail', 'place_route', 'weather'})
-
-
-def amap_access(key, allow_live_amap):
-    """(实际交给服务的 key, 是否开高德工具)。现网那把且没有批准时，工具不开，key 换成无效值：
-    万一还有别的路径调高德，也只会失败，不会用到现网额度。"""
+def check_amap_key(key, allow_live_amap):
+    """现网那把高德 key 没有批准记录就拒跑。只关模型工具不够：规划里的城市解析不经模型工具、直接调高德，
+    换成无效 key 只会让那些轮次变成 unknown，被误读成 Lio 退步（#2877 审查）。"""
     from eval.multiturn.keychain import LIVE_AMAP_FINGERPRINTS, fingerprint
     if fingerprint(key) in LIVE_AMAP_FINGERPRINTS and not allow_live_amap:
-        return 'eval-amap-disabled-live-key', False
-    return key, True
+        raise SystemExit('本机高德 key 是香港现网那把（reminders 560）：评测要用它，须传 --allow-live-amap <批准记录>；'
+                         '否则等评测专用的高德 key')
+    return key
 
 
 class LocalChain(Chain):
@@ -82,9 +79,8 @@ class LocalChain(Chain):
             raise ValueError('真模型运行需要 --live-approval（总控 / JT 的批准记录）')
         self.profile = load_profile(profile)
         self.mode, self.live_approval = mode, live_approval
-        # 现网高德 key 只在显式批准时才用（写批准记录，如 'reminders 5xx'），否则地点、路线、天气工具不开。
+        # 现网高德 key 只在显式批准时才用（写批准记录，如 'reminders 5xx'），否则 live 拒跑。
         self.allow_live_amap = allow_live_amap
-        self.amap_tools = True
         self.fixture_reply = fixture_reply or (lambda text, locale: f'[fixture] {text}')
         self.stack = None
 
@@ -121,7 +117,7 @@ class LocalChain(Chain):
         from cj_api.lio_memory_preferences import PREFERENCE_SLOTS
         from cj_api.lio_memory_routes import LioMemoryCards
         from cj_api.local_lio_memory import lio_candidates
-        from cj_api.real_services import NATIVE_TOOLS, RealServices, RealTools
+        from cj_api.real_services import RealServices, RealTools
         from cj_agent.provider import (DashScopeConfig, MeteredDashScopeProvider, M4_BASE, M4_MODEL,
                                        M4_REAL_OUTPUT_TOKENS, DEEPSEEK_BASE, DEEPSEEK_MODEL)
         from cj_memory.typed_api import register_typed_routes
@@ -177,9 +173,7 @@ class LocalChain(Chain):
 
             transport = Recording()
             m4_key, deepseek_key = keychain('g2c-dashscope'), keychain('g2c-deepseek')
-            amap_key, self.amap_tools = amap_access(keychain('g2c-amap-web-key'), self.allow_live_amap)
-            if not self.amap_tools:
-                print('高德 key 是现网那把，本次评测不开地点、路线、天气工具（要用须传 allow_live_amap）', file=sys.stderr, flush=True)
+            amap_key = check_amap_key(keychain('g2c-amap-web-key'), self.allow_live_amap)
         answer = None
         if os.environ.get('CJ_MODEL_PROVIDER') == 'deepseek':
             answer = MeteredDashScopeProvider(DashScopeConfig(DEEPSEEK_BASE, DEEPSEEK_MODEL, deepseek_key,
@@ -187,8 +181,7 @@ class LocalChain(Chain):
         model = MeteredDashScopeProvider(DashScopeConfig(M4_BASE, M4_MODEL, m4_key, max_output_tokens=M4_REAL_OUTPUT_TOKENS),
                                          budget, transport=transport, answer=answer)
         services = RealServices(model, amap_key, subjects, demo_subjects=subjects, national_subjects=subjects)
-        tools = RealTools(services, allowed_native=NATIVE_TOOLS if self.amap_tools else NATIVE_TOOLS - AMAP_NATIVE,
-                          buffered_streaming_subjects=subjects,
+        tools = RealTools(services, buffered_streaming_subjects=subjects,
                           visitor_catalogue_directory=ROOT / 'knowledge/visitor/entries')
         signer = load_confirmation_signer(auth)
 

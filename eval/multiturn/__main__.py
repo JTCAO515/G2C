@@ -179,7 +179,7 @@ def main(argv=None):
     r.add_argument('--profile', default='hk-live', help='开关组：profiles/ 下的文件名')
     r.add_argument('--mode', default='fixture', choices=('fixture', 'live'))
     r.add_argument('--live-approval', help='真模型运行的批准记录（谁、何时、上限）')
-    r.add_argument('--allow-live-amap', help='允许用现网高德 key 的批准记录；不给就不开地点、路线、天气工具')
+    r.add_argument('--allow-live-amap', help='允许用现网高德 key 的批准记录；本机 key 是现网那把时，不给就拒跑')
     r.add_argument('--files', nargs='*', help='只用这些题集文件（不带 .json）')
     r.add_argument('--splits', nargs='*', choices=case_lib.SPLITS)
     r.add_argument('--sources', nargs='*')
