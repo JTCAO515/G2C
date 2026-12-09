@@ -162,6 +162,12 @@ struct LioRoadbookView: View {
     @State private var filled: [String: LioRoadbookDetail] = [:]
     @State private var filling = false
     @State private var expanded: Set<String> = []
+    /// #2697: the poster composer, opened from the "More" menu (a menu cannot hold a NavigationLink).
+    @State private var composingPoster = false
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var typeSize
+    /// #2697: the outlined stop number grows with its digits, so large text stays inside the circle.
+    @ScaledMetric(relativeTo: .subheadline) private var numberDiameter: CGFloat = 28
     /// Owns the fill-in task: it is cancelled only when this roadbook screen goes away for good, not when
     /// another screen (Local Support, the driver card) covers it, so a request in flight is never thrown away.
     /// It starts as nil and is made in `fill()`: the view value the task captures then only holds nil,
@@ -172,6 +178,9 @@ struct LioRoadbookView: View {
     @Environment(\.lioRoadbookEnricher) private var enricher
     #endif
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// #2697: the R1 look (Ask Lio background, one main action, ink rather than vermilion). Off, the page is as before.
+    private var redesigned: Bool { LioRedesignFlags.current[.tripHome] }
 
     /// The roadbook as shown: places filled in during this visit on top of the ones it already had.
     private var book: LioRoadbook { roadbook.with(details: filled) }
@@ -185,7 +194,7 @@ struct LioRoadbookView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
-                cover
+                if redesigned { redesignedCover } else { cover }
                 if let notice {
                     Text(notice).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                         .accessibilityIdentifier("lio.roadbook.notice")
@@ -200,7 +209,7 @@ struct LioRoadbookView: View {
             .padding(.vertical, 18)
         }
         .foregroundStyle(LioTheme.ink)
-        .background(LioTheme.paper)
+        .modifier(LioRoadbookPageBackground(redesigned: redesigned))
         .navigationTitle(book.coverTitle(language))
         .navigationBarTitleDisplayMode(.inline)
         .tint(LioTheme.vermilion)
@@ -212,6 +221,9 @@ struct LioRoadbookView: View {
                 .disabled(exporting)
                 .accessibilityIdentifier("lio.roadbook.export")
             }
+        }
+        .navigationDestination(isPresented: $composingPoster) {
+            LioTripPosterComposer(data: LioTripPosterData(book: book, language: language), language: language)
         }
         .onAppear { kept = store?.contains(book.id) ?? false }
         // The exported PDF may hold a saved trip: it leaves the phone only through the share sheet
@@ -304,6 +316,88 @@ struct LioRoadbookView: View {
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
     }
 
+    /// #2697: the city photo on top, then where the route comes from, its title and dates, and one row of actions:
+    /// keeping it offline is the button, the poster and filling in places sit under "More" (PDF is in the toolbar).
+    private var redesignedCover: some View {
+        let photo = LioRedesignFlags.current[.placeImages] ? book.city : nil
+        return VStack(alignment: .leading, spacing: 0) {
+            if let photo { LioRoadbookCover(city: photo, language: language) }
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                Text(book.source.title(language)).lioTypeface(.kicker).foregroundStyle(LioTheme.inkSecondary)
+                Group {
+                    if photo != nil {
+                        Text(book.itinerary.title).lioTypeface(.section)
+                    } else {
+                        Text(book.coverTitle(language)).lioTypeface(.pageTitle)
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("lio.roadbook.cover.title")
+                if photo == nil, book.city != nil { Text(book.itinerary.title).lioTypeface(.cardTitle) }
+                Text(book.coverLine(language)).lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary)
+                    .accessibilityIdentifier("lio.roadbook.cover.line")
+                // At accessibility sizes the two buttons stack, so their labels are not squeezed a character a line.
+                let actions = typeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xs))
+                    : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.xs))
+                actions {
+                    keepAction
+                    moreMenu
+                }
+                .padding(.top, LioTheme.Spacing.xs)
+                useAsTrip
+            }
+            .padding(LioTheme.Spacing.md)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+    }
+
+    @ViewBuilder private var keepAction: some View {
+        if kept {
+            Label(language.text("On this phone", "已离线保存"), systemImage: "checkmark.circle.fill")
+                .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.jade)
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("lio.roadbook.kept")
+        } else if store != nil {
+            Button { keep() } label: {
+                Label(language.text("Keep offline", "离线保存"), systemImage: "arrow.down.circle")
+            }
+            .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
+            .accessibilityIdentifier("lio.roadbook.keep")
+        }
+    }
+
+    @ViewBuilder private var moreMenu: some View {
+        let poster = LioRedesignFlags.current[.share]
+        let canFill = enricher != nil && !book.placesToFillIn().isEmpty
+        if poster || canFill {
+            Menu {
+                if poster {
+                    Button { composingPoster = true } label: {
+                        Label(LioShareCopy.poster.text(language), systemImage: "photo.on.rectangle")
+                    }
+                    .accessibilityIdentifier("lio.roadbook.poster")
+                }
+                if canFill {
+                    Button { fill() } label: {
+                        Text(filling ? language.text("Filling in…", "正在补充…")
+                                     : language.text("Add place details", "补充景点信息"))
+                        Text(language.text("Sends only place names and the city.", "只发送地点名和城市。"))
+                    }
+                    .disabled(filling)
+                    .accessibilityIdentifier("lio.roadbook.fill")
+                }
+            } label: {
+                Label(language.text("More", "更多"), systemImage: "ellipsis.circle")
+            }
+            .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
+            .accessibilityIdentifier("lio.roadbook.more")
+        }
+    }
+
     private var dayPicker: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: LioTheme.Spacing.xs) {
@@ -318,11 +412,11 @@ struct LioRoadbookView: View {
                             Text(language.text("Day \(item.number)", "第 \(item.number) 天")).font(.subheadline.weight(.semibold))
                             if !item.area.isEmpty { Text(item.area).font(.caption).lineLimit(1) }
                         }
-                        .foregroundStyle(selected ? LioTheme.onVermilion : LioTheme.ink)
+                        .foregroundStyle(selected && !redesigned ? LioTheme.onVermilion : LioTheme.ink)
                         .padding(.horizontal, LioTheme.Spacing.md)
                         .frame(minHeight: 48)
-                        .background(selected ? LioTheme.vermilion : LioTheme.surface, in: Capsule())
-                        .overlay { Capsule().stroke(LioTheme.hairline, lineWidth: selected ? 0 : LioTheme.outlineWidth) }
+                        .background(dayFill(selected), in: Capsule())
+                        .overlay { dayOutline(selected) }
                         .contentShape(Capsule())
                     }
                     .buttonStyle(.plain)
@@ -331,6 +425,20 @@ struct LioRoadbookView: View {
                 }
             }
             .padding(.vertical, 2)
+        }
+    }
+
+    /// #2697: with the redesign the chosen day is a wash with a vermilion outline, not a solid vermilion pill.
+    private func dayFill(_ selected: Bool) -> Color {
+        guard selected else { return LioTheme.surface }
+        return redesigned ? LioTheme.wash(colorScheme) : LioTheme.vermilion
+    }
+
+    @ViewBuilder private func dayOutline(_ selected: Bool) -> some View {
+        if selected, redesigned {
+            Capsule().stroke(LioTheme.vermilion, lineWidth: LioTheme.outlineWidth)
+        } else {
+            Capsule().stroke(LioTheme.hairline, lineWidth: selected ? 0 : LioTheme.outlineWidth)
         }
     }
 
@@ -352,7 +460,7 @@ struct LioRoadbookView: View {
             ForEach(segments) { segment in
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                     Label(segment.period.title(language), systemImage: segment.period.symbol)
-                        .font(.headline).foregroundStyle(LioTheme.vermilion)
+                        .font(.headline).foregroundStyle(redesigned ? LioTheme.ink : LioTheme.vermilion)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("lio.roadbook.period.\(segment.period)")
                     ForEach(segment.entries) { entry in
@@ -375,13 +483,18 @@ struct LioRoadbookView: View {
         let address = LioRoadbook.driverAddress(stop.place)
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
-                Text("\(entry.number)").font(.subheadline.weight(.bold)).foregroundStyle(LioTheme.onVermilion)
-                    .frame(minWidth: 28, minHeight: 28).background(LioTheme.vermilion, in: Circle())
+                Text("\(entry.number)").font(.subheadline.weight(.bold))
+                    .foregroundStyle(redesigned ? LioTheme.ink : LioTheme.onVermilion)
+                    .frame(minWidth: redesigned ? numberDiameter : 28, minHeight: redesigned ? numberDiameter : 28)
+                    .background(redesigned ? Color.clear : LioTheme.vermilion, in: Circle())
+                    .overlay { if redesigned { Circle().stroke(LioTheme.ink, lineWidth: LioTheme.outlineWidth) } }
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(stop.place.displayName(language)).font(.headline)
-                    if language == .english, stop.place.nameEN != stop.place.nameZH {
-                        Text(stop.place.nameZH).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                    if redesigned { stopName(stop.place) } else {
+                        Text(stop.place.displayName(language)).font(.headline)
+                        if language == .english, stop.place.nameEN != stop.place.nameZH {
+                            Text(stop.place.nameZH).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                        }
                     }
                     let meta = [stop.kind.title(language), stop.time, stop.note].compactMap { $0 }.filter { !$0.isEmpty }
                     Text(meta.joined(separator: " · ")).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
@@ -408,20 +521,29 @@ struct LioRoadbookView: View {
                let line = LioAttractionBookingRule.roadbookLine(for: stop.place, language: language, on: .now) {
                 Label(line, systemImage: "ticket")
                     .font(.subheadline)
-                    .foregroundStyle(LioTheme.vermilion)
+                    .foregroundStyle(redesigned ? LioTheme.ink : LioTheme.vermilion)
                     .accessibilityIdentifier("lio.roadbook.booking.\(stop.id)")
             }
             if let detail = book.details[stop.id] {
                 detailSection(detail, stopID: stop.id)
             }
             // #1740: taxi, driver card, directions and booking through the shared row and the tool router.
-            LioPlaceActionRow(stop: stop, language: language, identifierPrefix: "lio.roadbook")
+            LioPlaceActionRow(stop: stop, language: language, identifierPrefix: "lio.roadbook", compact: redesigned)
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
         .accessibilityIdentifier("lio.roadbook.stop.\(stop.id)")
+    }
+
+    /// #2697: Chinese on top in the stop face, the English name under it in English (spec: 中文在上、英文在下).
+    @ViewBuilder private func stopName(_ place: LioRichItinerary.Place) -> some View {
+        let chinese = place.nameZH.isEmpty ? place.displayName(language) : place.nameZH
+        Text(chinese).lioTypeface(.hanziStop, text: chinese).fixedSize(horizontal: false, vertical: true)
+        if language == .english, !place.nameEN.isEmpty, place.nameEN != chinese {
+            Text(place.nameEN).lioTypeface(.secondary).foregroundStyle(LioTheme.inkSecondary)
+        }
     }
 
     // MARK: place details (ROADBOOK.1)
@@ -689,6 +811,19 @@ struct LioRoadbookShareSheet: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
+}
+
+/// #2697: the redesigned roadbook sits on the Ask Lio background like the other pages; off, it keeps `paper`.
+private struct LioRoadbookPageBackground: ViewModifier {
+    let redesigned: Bool
+
+    func body(content: Content) -> some View {
+        if redesigned {
+            content.lioPage().lioNavigationBarBackground()
+        } else {
+            content.background(LioTheme.paper)
+        }
+    }
 }
 
 #if DEBUG

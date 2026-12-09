@@ -64,11 +64,15 @@ _TRAVEL_WORDS = (
         r'|(?:免签|过境).{0,20}(?:再入境|再次入境|重新入境|重新(?:算|计算|起算)|接着算)'
         r'|免签.{0,20}(?:第三地|第三国|原地往返)|(?:算不算|是不是|是否|算)第三(?:地|国).{0,12}免签'
         r'|免签.{0,12}(?:天数|时间|期|天).{0,16}(?:重置|续上)'
-        r'|(?:港|澳|出境|出去).{0,10}(?:再入境|再进来|回来)[^。？！?!]{0,8}免签|(?:再入境|再次入境|再进来|重新入境)[^。？！?!]{0,8}免签'
+        # #2529: 免签通道 / 窗口 is the border lane, not the stay period ("香港出境回来的免签通道在哪").
+        r'|(?:港|澳|出境|出去).{0,10}(?:再入境|再进来|回来)[^。？！?!]{0,8}免签(?!通道|窗口|柜台|入口|口)'
+        r'|(?:再入境|再次入境|再进来|重新入境)[^。？！?!]{0,8}免签(?!通道|窗口|柜台|入口|口)'
         r'|visa[- ]free[^.?!;]{0,60}(?:re-?ent(?:er|ry)(?! permit)|reset|restart|start over|come back)'
         r'|(?:re-?ent(?:er|ry)(?! permit)|border run|come back into China)[^.?!;]{0,60}visa[- ]free'
         r'|re-?ent(?:er|ry)(?! permit)[^.?!;]{0,40}without a visa|\bcounts? as an? third (?:country|region)'
-        r'|\ba third (?:country|region)\b[^.?!;]{0,40}(?:visa[- ]free|transit|\b240\b|\b144\b)', re.I)),
+        # #2529: only whether a place is or counts as a third country, not "I am from a third country ... transit hub".
+        r'|\b(?:is|are|counts?|considered)\b[^.?!;]{0,25}\ba third (?:country|region)\b[^.?!;]{0,40}'
+        r'(?:visa[- ]free|transit|\b240\b|\b144\b)', re.I)),
 )
 
 
@@ -142,24 +146,31 @@ _NEAR = re.compile(r'(?:旁边|附近|周边|周围|对面|隔壁|边上)|(?:nea
 _NEAR_BEFORE = re.compile(r'(?:near|next to|around|close to|opposite|beside)\s+(?:the\s+)?$', re.I)
 _HAN = re.compile(r'[\u4e00-\u9fff]')
 # Words that may sit right before a Han name and still mean this place: 去故宫, 北京的故宫, 预约故宫, 买故宫门票.
-_LEAD_INS = ('预约', '预订', '参观', '游览', '买票', '订票', '门票', '去', '到', '逛', '看', '游', '玩', '的', '和', '及',
+# #2453: 问 (台湾朋友问故宫要预约吗).
+_LEAD_INS = ('预约', '预订', '参观', '游览', '买票', '订票', '门票', '去', '到', '逛', '看', '游', '玩', '问', '的', '和', '及',
              '与', '在', '或', '跟', '订', '买', '约', '、', '，', ',', '：', ':', '“', '「', '《')
-# Places with a namesake of a reviewed attraction (台北故宫, 沈阳故宫, Hong Kong Palace Museum). Named close to the
-# attraction's name, and with the attraction's own city nowhere in the question, they make it somebody else's.
-_OTHER_PLACES = re.compile(r'台北|臺北|台湾|臺灣|沈阳|瀋陽|香港|九龙|澳门|taipei|taiwan|shenyang|mukden|hong ?kong'
-                           r'|kowloon|maca[uo]', re.I)
-_OTHER_PLACE_REACH = 20
+# Places with a namesake of a reviewed attraction (台北故宫, 沈阳故宫, Hong Kong Palace Museum). Named right on the
+# attraction's name (沈阳故宫, 台北的故宫, Taiwan's National Palace Museum, Palace Museum in Taipei), and with the
+# attraction's own city nowhere in the question, they make it somebody else's.
+# #2453: only for the rules that have such a namesake. A traveler who says where they come from ("香港人去故宫",
+# "台湾人去兵马俑") still asks about the reviewed place, and a place in a list ("国家博物馆和台北故宫") is that item's own.
+_OTHER_PLACE = (r'(?:台北|臺北|台湾|臺灣|沈阳|瀋陽|香港|九龙|澳门|taipei|taiwan|shenyang|mukden|hong ?kong'
+                r'|kowloon|maca[uo])')
+_HOMONYM_RULES = frozenset({'beijing.palace-museum'})
+_OTHER_BEFORE = re.compile(_OTHER_PLACE + r"(?:的|之)?$|" + _OTHER_PLACE + r"(?:[’']s)?\s+(?:[a-z]+\s+)?$", re.I)
+_OTHER_AFTER = re.compile(r'^\s*(?:[（(]\s*)?(?:在|位于)?' + _OTHER_PLACE
+                          + r"|^\s*(?:,\s*)?(?:[（(]\s*)?(?:(?:in|at|of|from)\s+)?(?:the\s+)?" + _OTHER_PLACE, re.I)
 
 
-def _names_the_place(folded, name, city=()):
+def _names_the_place(folded, name, city=(), *, homonym=False):
     """Length of the name when the question names this place, else 0.
 
     Not a landmark mention (故宫旁边, near the museum), and not part of another place's name:
     a Han character right before a Han name (沈阳故宫, 台北故宫) or a letter before a Latin name
     makes it somebody else's, unless what comes before is the attraction's own city (北京故宫) or a
-    lead-in word (预约故宫, 去故宫). Another place named within _OTHER_PLACE_REACH characters
-    (National Palace Museum in Taipei) does too, unless the question also names the attraction's city.
-    `city` is the rule's city names, casefolded.
+    lead-in word (预约故宫, 去故宫). For a rule with a namesake elsewhere (`homonym`), another place named
+    right on the name (National Palace Museum in Taipei, 台北的故宫) does too, unless the question also
+    names the attraction's city. `city` is the rule's city names, casefolded.
     """
     if len(name) < 2:
         return 0
@@ -175,9 +186,8 @@ def _names_the_place(folded, name, city=()):
         else:
             part_of_other = bool(before) and before.isalpha()
         near = _NEAR.match(folded[end:end + 4]) or _NEAR_BEFORE.search(folded[max(0, start - 14):start])
-        elsewhere = not own_city and bool(
-            _OTHER_PLACES.search(folded[max(0, start - _OTHER_PLACE_REACH):start])
-            or _OTHER_PLACES.search(folded[end:end + _OTHER_PLACE_REACH]))
+        elsewhere = homonym and not own_city and bool(
+            _OTHER_BEFORE.search(folded[max(0, start - 24):start]) or _OTHER_AFTER.match(folded[end:end + 24]))
         if not part_of_other and not near and not elsewhere:
             return len(name)
         start = folded.find(name, end)
@@ -192,7 +202,9 @@ def attraction_blocks(question, locale, *, today=None, doc=None):
     hits = []
     for rule in doc['rules']:
         city = tuple(normalized(rule['city'][locale_key]) for locale_key in ('zh', 'en'))
-        best = max(((_names_the_place(folded, normalized(name), city), normalized(name)) for name in _names(rule)),
+        homonym = rule.get('id') in _HOMONYM_RULES
+        best = max(((_names_the_place(folded, normalized(name), city, homonym=homonym), normalized(name))
+                    for name in _names(rule)),
                    default=(0, ''))
         if best[0]:
             hits.append((best[1], rule))
