@@ -45,6 +45,13 @@ struct LioPollSchedule: Sendable {
         /// reads take over. Every answer the server finished on 12-09 took at most 31 s; a row stuck in `sending`, or in
         /// `answering` without text, would otherwise be probed every 400 ms for as long as the App stays in front.
         var probeLimit: Duration = .seconds(60)
+        /// #2632: an active answer whose state and text have not changed for this long (across observations, see
+        /// `LioStallClock`) is read only every `stallInterval`; an answer that is moving is never affected.
+        var stallSlowAfter: Duration = .seconds(180)
+        var stallInterval: Duration = .seconds(30)
+        /// #2632: after this long without a change, automatic reads stop and the message offers "Tap to refresh"; a manual
+        /// refresh starts the count again.
+        var stallStopAfter: Duration = .seconds(900)
 
         static let standard = Tuning()
     }
