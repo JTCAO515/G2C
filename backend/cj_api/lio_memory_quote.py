@@ -33,18 +33,21 @@ _STOPS = frozenset(',、。.;?!:\n\r\x0b\x0c\x85\u2028\u2029'
                    '،؛؟۔'          # Arabic comma, semicolon, question mark, full stop
                    '।॥'            # Devanagari danda and double danda
                    '\u2014\u2015\u2e3a\u2e3b')   # em dash, horizontal bar, two- and three-em dash
-# Dashes and other Pd marks stop only with space beside them ("No - spicy", "No – spicy"); alone between two letters
-# they join a word (non-vegetarian), and between two digits, with space or without, they are a range (3-5, 3 - 5
-# people), as before (reminders 674).
+# Other dashes (Pd: - – ‐ 〜 ...) are a stop too, except where they join: between two digits, with space or without,
+# they are a range (3-5, 3 - 5 people; reminders 674), and one dash alone with no space between two letters or digits
+# of a spaced script joins a word (non-vegetarian, COVID-19). So "No - spicy", "No--spicy", "不--辣", "不-辣" all stop.
 
 
-def _stop(gap_chars, between_digits=False):
-    """Whether the ignored characters between two folded pieces hold a stop."""
+def _stop(gap_chars, before, after):
+    """Whether the ignored characters between two folded pieces (`before` and `after`) hold a stop."""
     for char in gap_chars:
         if char in _STOPS or any(part in _STOPS for part in unicodedata.normalize('NFKC', char)):
             return True
-    return (not between_digits and any(unicodedata.category(char) == 'Pd' for char in gap_chars)
-            and any(unicodedata.category(char)[0] == 'Z' for char in gap_chars))
+    dashes = sum(unicodedata.category(char) == 'Pd' for char in gap_chars)
+    if not dashes or (before.isdigit() and after.isdigit()):
+        return False
+    spaced = any(char.isspace() or unicodedata.category(char)[0] == 'Z' for char in gap_chars)
+    return dashes > 1 or spaced or not (_word(before) and _word(after))
 
 
 def _number_mark(gap_chars):
@@ -106,9 +109,8 @@ def _fold(text):
             continue
         if gap and pieces:
             # A dot, comma or colon between two digits is part of the number (1.5, 3,500, 10:30): a gap, not a stop.
-            between_digits = pieces[-1][0].isdigit() and folded[0].isdigit()
-            in_number = between_digits and _number_mark(gap_chars)
-            if not in_number and _stop(gap_chars, between_digits):
+            in_number = _number_mark(gap_chars) and pieces[-1][0].isdigit() and folded[0].isdigit()
+            if not in_number and _stop(gap_chars, pieces[-1][0], folded[0]):
                 pieces.append((_STOP, start, start, False))
             elif _word(pieces[-1][0]) and _word(folded[0]):
                 joined = len(gap_chars) == 1 and gap_chars in _JOINERS and not folded[0].isdigit()

@@ -106,6 +106,10 @@ class Quote(unittest.TestCase):
             ("we're vegetarian no meat", TURNS[3]),
             ('不辣', '不：辣的可以'), ('不辣', '不:辣'), ('不辣', '不﹕辣'), ('no spicy', 'No: spicy is fine'),
             ('35 people', 'we are 3 - 5 people'), ('3 5 people', 'we are 3 — 5 people'),   # a range keeps its gap; an em dash stops
+            # dashes written without space, several in a row, beside a tab, or between two Chinese characters (review)
+            ('No spicy is fine', 'No--spicy is fine'), ('no spicy', 'no---spicy'), ('no spicy', 'no‐‐spicy'),
+            ('不辣', '不--辣的可以'), ('vegetarian no meat', 'vegetarian--no meat'), ('No spicy', 'No\t-\tspicy'),
+            ('不辣', '不-辣'), ('不辣', '不－辣'), ('不辣', '不〜辣'), ('北京上海', '北京-上海'),
             ('记住我喜欢慢节奏的旅行', TURNS[1]),
         )
         for quote, turn in rejected:
@@ -120,6 +124,8 @@ class Quote(unittest.TestCase):
             # between two digits a dash with space is a range, not a stop (reminders 674)
             ('3 - 5 people', 'we are 3 - 5 people'), ('3-5 people', 'we are 3 - 5 people'),
             ('3 – 5 people', 'we are 3-5 people'), ('3-5人', '我们3 – 5人'), ('3 -- 5 people', 'we are 3 -- 5 people'),
+            ('No--spicy is fine', 'No--spicy is fine'), ('不--辣的可以', '不--辣的可以'), ('北京-上海', '北京-上海'),
+            ('COVID-19', 'I had COVID-19 last year'), ('Wi-Fi', 'Is there Wi-Fi?'), ('2019-2020', 'in 2019 – 2020'),
         )
         for quote, turn in found:
             with self.subTest(quote=quote, turn=turn):
@@ -141,7 +147,7 @@ class Quote(unittest.TestCase):
         marks = ('，', '、', '。', '．', '｡', '､', '；', '？', '！', '﹐', '﹑', '﹒', '﹔', '﹖', '﹗', '︐', '︑', '︒', '︔', '︕',
                  '︖', '‼', '⁉', '⁇', '\u037e', '\u2024', '‥', '…', '︙', '：', '﹕', '︓', '—', '―', '﹘', '︱', '⸺', '⸻',
                  '\n', '\r', '\r\n', '\x0b', '\x0c', '\x85', '\u2028', '\u2029', '،', '؛', '؟', '۔', '।', '॥',
-                 ' ， ', '\u200b，\u200b', ' - ', ' – ', '\u3000—\u3000')
+                 ' ， ', '\u200b，\u200b', ' - ', ' – ', '\u3000—\u3000', '--', '---', '-', '－', '‐‐', '〜', '\t-\t')
         for mark in marks:
             with self.subTest(mark=repr(mark)):
                 self.assertFalse(verified('不辣', '不' + mark + '辣'))
