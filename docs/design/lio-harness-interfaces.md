@@ -11,7 +11,7 @@
 - 新模块是一个包：`backend/cj_api/lio_harness/`（导入名 `cj_api.lio_harness`）。它不读数据库、不发网络请求、不读环境变量（开关那一个文件除外），所有输入输出都经过第 4 节的四个端口。
 - 旧链路的文件（`worker.py`、`real_services.py`、`provider.py`、`local_lio_national.py`、`lio_prompt.py` 等）不改。新包只读地导入旧链路里已经做对的函数和数据（第 7 节）。
 - 新包不在 `backend/runtime_adapter/c0.source.json` 的文件名单里，只改新包不需要重生成快照。
-- 开关：`CJ_LIO_HARNESS`（只认 `0`、`1`）加 `CJ_LIO_HARNESS_SUBJECTS_JSON`（账号数组，或恰好是 `all`）。读法在 `lio_harness/switch.py` 的 `harness_enabled(scope)`，和 `CJ_LIO_DIALOGUE_HISTORY` 同一个形状：值不合法就当关，并留一条审计码，不让回答失败。这两个键和 S 线的 `CJ_LIO_HARNESS_DECLINE`、`CJ_LIO_HARNESS_PII_MASK` 已登记到 `deploy/hk/configuration.py` 的 `LIO_SWITCHES`（只进 worker.env；C9 12-09 02:11Z 读回，香港三份 env 文件里都没有同名键），香港还没有写任何值。
+- 开关：`CJ_LIO_HARNESS`（只认 `0`、`1`）加 `CJ_LIO_HARNESS_SUBJECTS_JSON`（账号数组，或恰好是 `all`）。读法在 `lio_harness/switch.py` 的 `harness_enabled(scope)`，和 `CJ_LIO_DIALOGUE_HISTORY` 同一个形状：值不合法就当关，并留一条审计码，不让回答失败。这两个键、S 线的 `CJ_LIO_HARNESS_DECLINE`、`CJ_LIO_HARNESS_PII_MASK` 和思考档开关 `CJ_LIO_HARNESS_EFFORT` 已登记到 `deploy/hk/configuration.py` 的 `LIO_SWITCHES`（只进 worker.env；C9 12-09 02:11Z 读回，香港三份 env 文件里都没有同名键），香港还没有写任何值。
 - 分叉点（已接，见第 9 节）：`scripts/run_worker.py` 组装 `RunWorker` 时，把 `lio_planning` 包一层。开关开且账号在名单里时，这一层先调 `handle_turn`；结果是 `reply` 就用它结束这个 RUN，结果是 `declined` 就原样交给旧对象。这个位置不碰被快照的文件。
 - 新链路现在不接的消息会退回旧链路：规划和修改行程（等 P4 的行程对象），以及没有处理程序的程序类意图（记忆指令，等 R 线）。退回发生在任何模型调用之前，旧链路看到的输入和今天完全一样。
 - 同题对比（M-6）：同一道题用两个账号各跑一次，一个在名单里，一个不在。每条追踪记录带 `chain`、`prompt`、`intents` 三个版本号和各指令包的版本号。回退办法是把账号移出名单，或把开关写回 `0`。
@@ -259,11 +259,14 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 
 和旧链路的普通回答相比，新链路答的轮次现在没有这些，切换前（#2657）逐项定去留：回答下方的追问按钮和工具卡片（一屏两个气泡的布局）、地点实体链接、“用了哪些记忆”标记、记忆同意提示、忌口类的固定提醒行（由 S 线的检查接替）、任务指导调用。
 
-第一步没做、留在 #2687 后续的：
+来自 provider 的三项（provider 的改动在另一个 PR，c0 槽；它合并之前这三项只是没有，不会出错）：
 
-- token 和缓存命中数：provider 不把用量交给调用方，也没有解析缓存命中数。要改 `provider.py`（在 c0 名单里），已向总控要槽位。现在追踪里这几项是空的。
-- 按意图配置思考档：现在由 provider 自己定档，`ModelRequest.effort` 没有传下去。同一个槽位里做。
-- 服务商内容审核拒绝映射成 `finish='content_filter'`：同上，要改 provider。
+- token 和缓存命中数：`native_reply['usage']`（`input_tokens`、`output_tokens`、`cached_tokens`、`reasoning_tokens`）读进 `ModelTurn.usage`，写进追踪的 `calls[]`。
+- 按意图配置思考档：`ModelInput.effort`，只在 `CJ_LIO_HARNESS_EFFORT=1` 时才传（默认关，这时仍由 provider 自己定档）。
+- 服务商内容审核拒绝：`provider.ContentFiltered` 变成 `ModelTurn(finish='content_filter')`，留一条审计行 `LIO_HARNESS_MODEL_FILTERED`，RUN 不失败。现在骨架把它当空回答重试一次再给保守回答（有固定开头时只出固定开头）；不重试的处理由 #2655、#2661 定。
+
+还没做、留在 #2687 后续的：
+
 - 追踪存储（#2646 的 `TracePort`）、记忆识别函数（#2660）、真实的 `StatePort`（#2654）：各线合并后在这里接上。没接识别函数之前不把任何账号加进名单。
 - 本地用真实模型跑通一轮。
 

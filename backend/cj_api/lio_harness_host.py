@@ -10,9 +10,11 @@ authorization and the Memory fence are the worker's own. Their exceptions are no
 ProviderUnknown / ProviderFailed, which becomes an error the model can act on (the operation's outcome stays in the
 usage journal as recorded).
 
-What the first wiring does not do, and where it goes:
-- thinking effort per intent and token counts (the provider picks the effort and keeps the usage to itself): the next
-  step of #2687, with a slot for provider.py;
+Three things come from the provider once its part of #2687 is on main, and are simply absent before it: the token
+counts of each model call (native_reply['usage']), the thinking effort the intent names (ModelInput.effort, sent only
+while CJ_LIO_HARNESS_EFFORT is 1), and a content-filter refusal as ModelTurn(finish='content_filter').
+
+What the wiring does not do, and where it goes:
 - the system prompt still gets the provider's fixed suffix;
 - the confirmed city comes from a short list of city names until the tools take a city themselves (#2735).
 """
@@ -25,7 +27,8 @@ import logging
 from zoneinfo import ZoneInfo
 
 from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled
-from .lio_harness.data import City, HistoryTurn, ModelTurn, Source, ToolCall, ToolResult, TurnState
+from .lio_harness.data import City, HistoryTurn, ModelTurn, Source, ToolCall, ToolResult, TurnState, Usage
+from .lio_harness.switch import effort_enabled
 from .lio_harness.gate import safety_gate
 from .lio_harness.router import route_intent
 from .lio_harness.turn import BUILT_IN_PROGRAMS
@@ -77,8 +80,13 @@ class WorkerModel:
         self.run, self.profile = run, profile
 
     def complete(self, request):
+        from dataclasses import fields
+        from cj_agent import provider
         from .real_services import ModelInput
         run = self.run
+        # Only with the provider part of #2687 on main does ModelInput take an effort; only with the switch on is it sent.
+        named = ({'effort': request.effort} if effort_enabled() and any(f.name == 'effort' for f in fields(ModelInput)) else {})
+        filtered = getattr(provider, 'ContentFiltered', ())
         messages = [dict(message) for message in request.messages]
         run.worker._model_history(run.binding, messages, request.system)
         native_reply = {}
@@ -87,21 +95,30 @@ class WorkerModel:
         run.begun += 1
         run.step_tools = 0
         # confirmed_destination stays True so the tool list is the same on every call; the harness loop withholds a city
-        # tool while no city is confirmed. The provider chooses the thinking effort itself (request.effort is not sent).
+        # tool while no city is confirmed.
         chunks = run.worker._registered_stream(run.binding, key, 'model.tool_turn', ModelInput(
             messages, request.system, run.worker.provider, native_reply, final_answer=not request.allow_tools,
-            turn_profile=self.profile, lio_answer=True, national=True, confirmed_destination=True))
+            turn_profile=self.profile, lio_answer=True, national=True, confirmed_destination=True, **named))
         text, called = [], False
-        with closing(chunks):
-            for chunk in chunks:
-                if 'assistant' in native_reply:
-                    called = True
-                elif chunk:
-                    text.append(chunk)
+        try:
+            with closing(chunks):
+                for chunk in chunks:
+                    if 'assistant' in native_reply:
+                        called = True
+                    elif chunk:
+                        text.append(chunk)
+        except filtered:
+            # The supplier withheld the output for its content. The attempt stays unknown in the usage journal, as it
+            # always did; the turn goes on to its fixed lead or the conservative answer (#2661).
+            _audit.info('LIO_HARNESS_MODEL_FILTERED run_id=%s step=%d', run.binding.run_id, request.step)
+            return ModelTurn(finish='content_filter')
+        counts = native_reply.get('usage') or {}
+        usage = Usage(counts.get('input_tokens') or 0, counts.get('output_tokens') or 0,
+                      counts.get('cached_tokens'), counts.get('reasoning_tokens'))
         if not called:
-            return ModelTurn(''.join(text))
+            return ModelTurn(''.join(text), usage=usage)
         assistant = native_reply['assistant']
-        return ModelTurn(message=assistant, tool_calls=tuple(
+        return ModelTurn(message=assistant, usage=usage, tool_calls=tuple(
             ToolCall(call['id'], call['function']['name'], call['function']['arguments']) for call in assistant['tool_calls']))
 
 

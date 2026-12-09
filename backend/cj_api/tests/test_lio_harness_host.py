@@ -308,6 +308,65 @@ class Tools(unittest.TestCase):
         self.assertEqual(list(tools.definitions()), worker.tools.national_tools)
 
 
+class FromTheProvider(unittest.TestCase):
+    """What the provider part of #2687 adds is used when it is there and simply absent before it."""
+
+    def test_token_counts_reach_the_turn_trace(self):
+        records = []
+        worker = Worker(['ok'])
+        stream = worker._registered_stream
+
+        def with_usage(binding, key, registration, argument, **options):
+            yield from stream(binding, key, registration, argument, **options)
+            argument.native_reply['usage'] = dict(input_tokens=1200, output_tokens=80, cached_tokens=1024, reasoning_tokens=40)
+        worker._registered_stream = with_usage
+        run('What should I wear to a temple?', worker, trace=SimpleNamespace(record=records.append))
+        model_call = records[0]['calls'][0]
+        self.assertEqual((model_call['prompt_tokens'], model_call['completion_tokens'], model_call['cache_hit_tokens']), (1200, 80, 1024))
+        # Without them (today's provider) the counts are empty, not an error.
+        records.clear()
+        run('What should I wear to a temple?', Worker(['ok']), trace=SimpleNamespace(record=records.append))
+        self.assertEqual((records[0]['calls'][0]['prompt_tokens'], records[0]['calls'][0]['cache_hit_tokens']), (0, None))
+
+    def test_the_intents_effort_is_sent_only_with_the_switch_and_a_provider_that_takes_it(self):
+        from dataclasses import dataclass
+        import os
+
+        @dataclass(frozen=True)
+        class WithEffort(ModelInput):
+            effort: str | None = None
+
+        def sent(environment, model_input):
+            worker = Worker(['ok'])
+            with mock.patch.dict(os.environ, environment), mock.patch('cj_api.real_services.ModelInput', model_input):
+                run('What should I wear to a temple?', worker)
+            return worker.operations[0][2]
+        self.assertEqual(sent({'CJ_LIO_HARNESS_EFFORT': '1'}, WithEffort).effort, 'low')
+        self.assertIsNone(sent({'CJ_LIO_HARNESS_EFFORT': '0'}, WithEffort).effort)
+        self.assertIsNone(sent({}, WithEffort).effort)
+        # Before the provider part is on main there is no such field, switch or not.
+        self.assertFalse(hasattr(sent({'CJ_LIO_HARNESS_EFFORT': '1'}, ModelInput), 'effort'))
+
+    def test_a_content_filter_is_an_empty_turn_with_its_own_finish_not_a_failed_run(self):
+        class ContentFiltered(ProviderUnknown):
+            pass
+        with mock.patch('cj_agent.provider.ContentFiltered', ContentFiltered, create=True):
+            worker = Worker([ContentFiltered('withheld'), ContentFiltered('withheld')])
+            outcome, lines = logged(self, lambda: run('What should I wear to a temple?', worker))
+            # The skeleton's own handling for now: one retry, then the conservative answer; the RUN completes.
+            self.assertEqual([kind for kind, _ in worker.events], ['text_delta', 'completed'])
+            self.assertEqual(lines, ['LIO_HARNESS_MODEL_FILTERED run_id=run-1 step=0', 'LIO_HARNESS_MODEL_FILTERED run_id=run-1 step=0',
+                                     'LIO_HARNESS_TURN run_id=run-1 outcome=conservative intent=general'])
+            # An emergency keeps its reviewed lines.
+            from cj_message.lio_safety import supplement
+            worker = Worker([ContentFiltered('withheld'), ContentFiltered('withheld')])
+            run('I lost my passport in a taxi', worker)
+            self.assertEqual(worker.events[0], ('text_delta', supplement('I lost my passport in a taxi', '', 'en').strip()))
+        # Any other unknown outcome of the model call still ends the RUN as the worker decides.
+        with self.assertRaises(ProviderUnknown):
+            run('What should I wear to a temple?', Worker([ProviderUnknown('model')]))
+
+
 class BackToTheOldChain(unittest.TestCase):
     def assert_old_chain(self, outcome, worker):
         self.assertEqual(outcome.result, 'answered by the old chain')

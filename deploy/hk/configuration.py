@@ -106,10 +106,12 @@ LIO_SWITCHES=frozenset({
     # write it to both. Registered only: absent stays off.
     'CJ_LIO_MEMORY_STATUS',
     # #2687 (build 100): the new Lio chain behind the old one (cj_api.lio_harness.switch; worker reads it). The main
-    # switch only '0'/'1' with a subject list (or exactly `all`); the two safety switches of #2661 only '0'/'1'.
-    # Registered only: absent stays off. C9's full read-back of the three Hong Kong env files on 2026-12-09 02:11Z
-    # (coord/notes/hk-switches-20261209.md) holds none of these four names, so common.env does not carry them.
-    'CJ_LIO_HARNESS','CJ_LIO_HARNESS_SUBJECTS_JSON','CJ_LIO_HARNESS_DECLINE','CJ_LIO_HARNESS_PII_MASK'})
+    # switch only '0'/'1' with a subject list (or exactly `all`); the two safety switches of #2661 and the
+    # thinking-effort switch only '0'/'1'. Registered only: absent stays off. C9's full read-back of the three Hong
+    # Kong env files on 2026-12-09 02:11Z (coord/notes/hk-switches-20261209.md) lists every CJ_LIO_* key they hold and
+    # none begins with CJ_LIO_HARNESS, so common.env carries none of these five names.
+    'CJ_LIO_HARNESS','CJ_LIO_HARNESS_SUBJECTS_JSON','CJ_LIO_HARNESS_DECLINE','CJ_LIO_HARNESS_PII_MASK',
+    'CJ_LIO_HARNESS_EFFORT'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.
