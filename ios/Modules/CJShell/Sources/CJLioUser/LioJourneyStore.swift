@@ -1,0 +1,263 @@
+import CJTripClient
+import Foundation
+import Observation
+
+/// #2644 P4-g: the App's one source for "this journey" (contracts/journey/V1.md): the last `GET /v1/journey` read,
+/// and every write to it. Pages project from `snapshot`; nothing here keeps a copy of its own that could drift
+/// from the server's (#2428).
+///
+/// Writes follow the contract's idempotency rules (section 6): a write keeps its `client_action_id` until its
+/// outcome is known. No answer, a 503 or an `unknown` state is reconciled through `GET /v1/journey/actions` with the
+/// same id, never sent again as a new action; `busy` is sent again unchanged; only a write known not to have been
+/// saved may be redone, and then by the caller, with a new id, on the fresh snapshot.
+@MainActor @Observable
+final class LioJourneyStore {
+    enum Outcome: Equatable {
+        /// Written (`saved`; `proposed` never comes back to an App write). The snapshot was read again.
+        case saved(JourneyV1.WriteResult)
+        /// Known not written. On `version` or `journey` the snapshot was read again: build the change again on
+        /// it, with a new id.
+        case notSaved(JourneyV1.WriteResult)
+        /// Not known yet: the id stays in `unresolved` until `reconcile()` learns the outcome.
+        case unknown(actionID: String)
+        /// Nothing was written and nothing will be (signed out, refused, or a request this build could not form).
+        case failed(LioJourneyFailure)
+    }
+
+    /// How long after a write was last sent a missing action (`unknown_action`) still may be on its way. After it,
+    /// the write is taken as not saved.
+    static let inFlightWindow: Duration = .seconds(120)
+    /// `busy` (503 or reason): the same request again after `Retry-After` (5 s), at most this many times in all.
+    static let busyAttempts = 3
+
+    private(set) var snapshot: JourneyV1.Snapshot?
+    /// The last read failed; `snapshot` still shows the last good read (a failure never empties a page).
+    private(set) var readFailure: LioJourneyFailure?
+    /// Writes whose outcome is not known yet, oldest first.
+    private(set) var unresolved: [String] = []
+
+    @ObservationIgnored private let client: LioJourneyClient
+    @ObservationIgnored private let pause: @MainActor (Duration) async throws -> Void
+    @ObservationIgnored private let now: @MainActor () -> ContinuousClock.Instant
+    @ObservationIgnored private var owner: UUID?
+    @ObservationIgnored private var generation = 0
+    @ObservationIgnored private var sentAt: [String: ContinuousClock.Instant] = [:]
+
+    init(client: LioJourneyClient,
+         pause: @escaping @MainActor (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
+         now: @escaping @MainActor () -> ContinuousClock.Instant = { .now }) {
+        self.client = client
+        self.pause = pause
+        self.now = now
+    }
+
+    /// Reads the journey again. `owner` is the signed-in session: when it changes, the previous account's journey
+    /// and unresolved writes are dropped before anything is read.
+    @discardableResult
+    func refresh(owner: UUID?) async -> Bool {
+        if owner != self.owner {
+            self.owner = owner
+            generation += 1
+            snapshot = nil
+            readFailure = nil
+            unresolved = []
+            sentAt = [:]
+        }
+        guard owner != nil else { return false }
+        return await read()
+    }
+
+    /// 4.0: the active journey, created when there is none (the App's only way to start one).
+    @discardableResult
+    func ensure() async -> JourneyV1.Journey? {
+        let mine = generation
+        guard let value = try? await retryingBusy({ try await self.client.ensure() }), mine == generation else {
+            return snapshot?.journey
+        }
+        snapshot = value
+        readFailure = nil
+        return value.journey
+    }
+
+    /// 4.1: the traveler's own change, applied to the snapshot's current versions. Without a journey one is
+    /// created first (4.0).
+    func apply(_ ops: [JourneyV1.Op], actionID: String = JourneyV1.newActionID()) async -> Outcome {
+        if snapshot?.journey == nil { await ensure() }
+        guard let snapshot, let journey = snapshot.journey else { return .failed(readFailure ?? .unavailable) }
+        let body: Data
+        do {
+            body = try JourneyV1.opsBody(actionID: actionID, journeyID: journey.journeyID, tripID: snapshot.trip?.tripID,
+                                         expectedVersion: snapshot.trip?.version ?? 0,
+                                         expectedNeedsVersion: snapshot.facts?.needsVersion ?? 0, ops: ops)
+        } catch {
+            return .failed(.invalidRequest)
+        }
+        return await write(actionID) { try await self.client.apply(body) }
+    }
+
+    /// 4.2 step 1: the confirmation to accept `opIDs` (nil: all) of a proposal, and the diff to show for it.
+    func confirmation(proposalRef: String, opIDs: [Int]?) async -> Result<JourneyV1.ConfirmationReply, LioJourneyFailure> {
+        guard let journey = snapshot?.journey,
+              let body = try? JourneyV1.confirmationBody(journeyID: journey.journeyID, proposalRef: proposalRef, opIDs: opIDs)
+        else { return .failure(.invalidRequest) }
+        do {
+            return .success(try await retryingBusy { try await self.client.confirmation(body) })
+        } catch let failure as LioJourneyFailure {
+            return .failure(failure)
+        } catch {
+            return .failure(.unavailable)
+        }
+    }
+
+    /// 4.2 step 2. On `stale` take a new confirmation and show its diff again.
+    func accept(proposalRef: String, opIDs: [Int], confirmation: String,
+                actionID: String = JourneyV1.newActionID()) async -> Outcome {
+        guard let journey = snapshot?.journey,
+              let body = try? JourneyV1.acceptBody(actionID: actionID, journeyID: journey.journeyID,
+                                                    proposalRef: proposalRef, opIDs: opIDs, confirmation: confirmation)
+        else { return .failed(.invalidRequest) }
+        return await write(actionID) { try await self.client.accept(body) }
+    }
+
+    func decline(proposalRef: String, actionID: String = JourneyV1.newActionID()) async -> Outcome {
+        guard let journey = snapshot?.journey,
+              let body = try? JourneyV1.declineBody(actionID: actionID, journeyID: journey.journeyID, proposalRef: proposalRef)
+        else { return .failed(.invalidRequest) }
+        return await write(actionID) { try await self.client.decline(body) }
+    }
+
+    /// 4.3: undo the latest version of the snapshot's Trip.
+    func undo(actionID: String = JourneyV1.newActionID()) async -> Outcome {
+        guard let journey = snapshot?.journey, let trip = snapshot?.trip,
+              let body = try? JourneyV1.undoBody(actionID: actionID, journeyID: journey.journeyID,
+                                                 trip: .init(tripID: trip.tripID, version: trip.version,
+                                                             contentSHA256: trip.contentSHA256))
+        else { return .failed(.invalidRequest) }
+        return await write(actionID) { try await self.client.undo(body) }
+    }
+
+    /// 4.4: end this journey. The next write starts a new one through `ensure()`.
+    func end(actionID: String = JourneyV1.newActionID()) async -> Outcome {
+        guard let journey = snapshot?.journey,
+              let body = try? JourneyV1.endBody(actionID: actionID, journeyID: journey.journeyID)
+        else { return .failed(.invalidRequest) }
+        return await write(actionID) { try await self.client.end(body) }
+    }
+
+    /// Asks the server about every unresolved write. A write found (saved or not) leaves the list and the journey
+    /// is read again; a write still missing stays while it may be on its way (`inFlightWindow`).
+    func reconcile() async {
+        let mine = generation
+        var learned = false
+        for id in unresolved {
+            switch await lookup(id) {
+            case .some: forget(id); learned = true
+            case nil: continue
+            }
+            guard mine == generation else { return }
+        }
+        if learned, mine == generation { await read() }
+    }
+
+    // MARK: - Internals
+
+    private enum Found { case result(JourneyV1.WriteResult), missing }
+
+    @discardableResult
+    private func read() async -> Bool {
+        let mine = generation
+        do {
+            let value = try await retryingBusy { try await self.client.read() }
+            guard mine == generation else { return false }
+            snapshot = value
+            readFailure = nil
+            return true
+        } catch let failure as LioJourneyFailure {
+            if mine == generation { readFailure = failure }
+            return false
+        } catch {
+            return false
+        }
+    }
+
+    private func write(_ id: String, _ send: @escaping @MainActor () async throws -> JourneyV1.WriteResult) async -> Outcome {
+        let mine = generation
+        for attempt in 1...Self.busyAttempts {
+            sentAt[id] = now()
+            let result: JourneyV1.WriteResult
+            do {
+                result = try await send()
+            } catch LioJourneyFailure.busy {
+                guard attempt < Self.busyAttempts, (try? await pause(.seconds(5))) != nil else { break }
+                continue
+            } catch let failure as LioJourneyFailure where failure != .unavailable {
+                sentAt[id] = nil
+                return .failed(failure)
+            } catch {
+                return await pending(id, mine)
+            }
+            guard mine == generation else { return .unknown(actionID: id) }
+            if result.state == .notSaved, result.reason == .busy, attempt < Self.busyAttempts {
+                guard (try? await pause(.seconds(5))) != nil else { break }
+                continue
+            }
+            return await settle(id, result)
+        }
+        // Still busy: nothing was written.
+        sentAt[id] = nil
+        return .failed(.busy)
+    }
+
+    private func settle(_ id: String, _ result: JourneyV1.WriteResult) async -> Outcome {
+        switch result.state {
+        case .saved, .proposed:
+            forget(id)
+            await read()
+            return .saved(result)
+        case .notSaved:
+            forget(id)
+            if result.reason == .version || result.reason == .journey { await read() }
+            return .notSaved(result)
+        case .unknown:
+            return await pending(id, generation)
+        }
+    }
+
+    /// No outcome yet: ask once by the same id; otherwise keep it for `reconcile()`.
+    private func pending(_ id: String, _ mine: Int) async -> Outcome {
+        if !unresolved.contains(id) { unresolved.append(id) }
+        if case .result(let result)? = await lookup(id), mine == generation, result.state != .unknown {
+            return await settle(id, result)
+        }
+        return .unknown(actionID: id)
+    }
+
+    /// nil: not known yet. `.missing`: not found and no longer possibly on its way (taken as not saved).
+    private func lookup(_ id: String) async -> Found? {
+        do {
+            let result = try await client.action(id)
+            return result.state == .unknown ? nil : .result(result)
+        } catch LioJourneyFailure.unknownAction {
+            guard let sent = sentAt[id], now() - sent >= Self.inFlightWindow else { return nil }
+            return .missing
+        } catch {
+            return nil
+        }
+    }
+
+    private func forget(_ id: String) {
+        unresolved.removeAll { $0 == id }
+        sentAt[id] = nil
+    }
+
+    private func retryingBusy<T>(_ send: @escaping @MainActor () async throws -> T) async throws -> T {
+        for attempt in 1...Self.busyAttempts {
+            do {
+                return try await send()
+            } catch LioJourneyFailure.busy where attempt < Self.busyAttempts {
+                try await pause(.seconds(5))
+            }
+        }
+        throw LioJourneyFailure.busy
+    }
+}

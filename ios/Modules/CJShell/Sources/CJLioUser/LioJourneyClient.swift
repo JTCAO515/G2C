@@ -1,0 +1,121 @@
+import CJTripClient
+import Foundation
+
+/// Why a JOURNEY@1 request got no answer the App can act on (contracts/journey/V1.md 5.1).
+enum LioJourneyFailure: Error, Equatable {
+    case signInRequired
+    /// 403: the token was refused, or the account is not on the new-link list.
+    case denied
+    /// 400 `invalid_request` / 413 / 415, or a request this build could not form: a program error, never retried.
+    case invalidRequest
+    /// 400 `dependency_missing` (4.2): a chosen op needs an op that was not chosen.
+    case dependencyMissing
+    /// 404 `unknown_action` (4.3): no such action, which does not prove the original never wrote.
+    case unknownAction
+    /// 503 `busy`: nothing was written; the same request may be sent again after `Retry-After`.
+    case busy
+    /// No answer (offline, timed out), 503 `unavailable`, or a reply this build cannot read. For a write the
+    /// outcome is unknown: reconcile by the same id.
+    case unavailable
+}
+
+/// The JOURNEY@1 routes, with the session's bearer. Nothing here retries or decides: `LioJourneyStore` does.
+/// Not constructed by any page yet: P4-g2 adds the live transport behind `G2CJourneyEnabled` (default off).
+@MainActor struct LioJourneyClient {
+    typealias Exchange = @MainActor (URLRequest) async throws -> (Data, URLResponse)
+
+    static let maximumResponseBytes = JourneyV1.maximumResponseBytes
+    private let baseURL: URL
+    private let isCurrent: @MainActor () -> Bool
+    private let bearer: @MainActor () -> String?
+    private let exchange: Exchange
+
+    init(baseURL: URL, isCurrent: @escaping @MainActor () -> Bool, bearer: @escaping @MainActor () -> String?,
+         exchange: @escaping Exchange) {
+        self.baseURL = baseURL
+        self.isCurrent = isCurrent
+        self.bearer = bearer
+        self.exchange = exchange
+    }
+
+    func read() async throws -> JourneyV1.Snapshot {
+        try decode(await send("GET", "v1/journey"), JourneyV1.snapshot)
+    }
+
+    /// 4.0: the active journey, created (by the traveler) when there is none. Safe to send again.
+    func ensure() async throws -> JourneyV1.Snapshot {
+        try decode(await send("POST", "v1/journey/ensure", body: Data("{}".utf8)), JourneyV1.snapshot)
+    }
+
+    func apply(_ body: Data) async throws -> JourneyV1.WriteResult { try await write("v1/journey/ops", body) }
+
+    func confirmation(_ body: Data) async throws -> JourneyV1.ConfirmationReply {
+        try decode(await send("POST", "v1/journey/proposals/confirmation", body: body), JourneyV1.confirmation)
+    }
+
+    func accept(_ body: Data) async throws -> JourneyV1.WriteResult { try await write("v1/journey/proposals/accept", body) }
+    func decline(_ body: Data) async throws -> JourneyV1.WriteResult { try await write("v1/journey/proposals/decline", body) }
+    func undo(_ body: Data) async throws -> JourneyV1.WriteResult { try await write("v1/journey/undo", body) }
+    func end(_ body: Data) async throws -> JourneyV1.WriteResult { try await write("v1/journey/end", body) }
+
+    /// 4.3: the result of an earlier write, by its id.
+    func action(_ id: String) async throws -> JourneyV1.WriteResult {
+        guard id.hasPrefix("app-"), id.utf8.count <= 128 else { throw LioJourneyFailure.invalidRequest }
+        return try decode(await send("GET", "v1/journey/actions", query: id), JourneyV1.writeResult)
+    }
+
+    private func write(_ path: String, _ body: Data) async throws -> JourneyV1.WriteResult {
+        try decode(await send("POST", path, body: body), JourneyV1.writeResult)
+    }
+
+    private func decode<T>(_ body: Data, _ read: (Data) throws -> T) throws -> T {
+        do { return try read(body) } catch { throw LioJourneyFailure.unavailable }
+    }
+
+    private func send(_ method: String, _ path: String, body: Data? = nil, query: String? = nil) async throws -> Data {
+        try Task.checkCancellation()
+        guard isCurrent(), let token = bearer(), !token.isEmpty else { throw LioJourneyFailure.signInRequired }
+        guard (body?.count ?? 0) <= JourneyV1.maximumRequestBytes else { throw LioJourneyFailure.invalidRequest }
+        var url = baseURL.appending(path: path)
+        if let query { url.append(queryItems: [URLQueryItem(name: "id", value: query)]) }
+        var request = URLRequest(url: url, timeoutInterval: 20)
+        request.httpMethod = method
+        request.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer " + token, forHTTPHeaderField: "Authorization")
+        if let body {
+            request.setValue("application/octet-stream", forHTTPHeaderField: "Content-Type")
+            request.httpBody = body
+        }
+
+        let data: Data
+        let response: URLResponse
+        do {
+            (data, response) = try await exchange(request)
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch {
+            try requireCurrentSession()
+            throw LioJourneyFailure.unavailable
+        }
+        try requireCurrentSession()
+        guard let http = response as? HTTPURLResponse, http.url == url, data.count <= Self.maximumResponseBytes else {
+            throw LioJourneyFailure.unavailable
+        }
+        guard http.statusCode != 200 else { return data }
+        switch (http.statusCode, JourneyV1.failureCode(data)) {
+        case (401, _): throw LioJourneyFailure.signInRequired
+        case (403, _): throw LioJourneyFailure.denied
+        case (400, .dependencyMissing): throw LioJourneyFailure.dependencyMissing
+        case (400, _), (413, _), (415, _): throw LioJourneyFailure.invalidRequest
+        case (404, .unknownAction): throw LioJourneyFailure.unknownAction
+        case (503, .busy): throw LioJourneyFailure.busy
+        default: throw LioJourneyFailure.unavailable
+        }
+    }
+
+    private func requireCurrentSession() throws {
+        try Task.checkCancellation()
+        guard isCurrent() else { throw CancellationError() }
+    }
+}
