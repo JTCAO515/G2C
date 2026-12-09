@@ -37,6 +37,9 @@ class Candidate:
     def __post_init__(self):
         if self.supplier not in SUPPLIERS or self.thinking not in THINKING or self.output not in ('json_object', 'text'):
             raise ValueError(f'unknown candidate {self}')
+        if self.supplier == 'dashscope' and self.thinking != 'off':
+            # No thinking budget is sent, so low/high/max would be the same request: only off is compared.
+            raise ValueError('dashscope candidates are compared with thinking off only')
 
     @property
     def model(self):
@@ -76,6 +79,7 @@ class Score:
     format_ok: bool
     correct: bool
     detail: str = ''
+    extra: dict = field(default_factory=dict)      # further per-call booleans an adapter reports (summarized too)
 
 
 def body(candidate, request):
@@ -84,7 +88,7 @@ def body(candidate, request):
     value = dict(model=candidate.model, messages=messages, stream=True, stream_options=dict(include_usage=True),
                  max_tokens=request['max_tokens'] + REASONING_TOKENS[candidate.thinking])
     if candidate.supplier == 'dashscope':
-        value['enable_thinking'] = candidate.thinking != 'off'
+        value['enable_thinking'] = False
     elif candidate.thinking == 'off':
         value['thinking'] = dict(type='disabled')
     else:
@@ -96,9 +100,14 @@ def body(candidate, request):
     return value
 
 
-def cost_cny(candidate, reply):
+def cost_cny(candidate, reply, worst):
+    """What the call cost. A failed call, or one without usage, may still have been billed: it is charged at the
+    worst case computed before sending. Thinking tokens beyond the reported output are added to it."""
+    if reply.error is not None or (reply.input_tokens == 0 and reply.output_tokens == 0):
+        return worst
     price_in, price_out = candidate.price()
-    return (reply.input_tokens * price_in + reply.output_tokens * price_out) / 1e7
+    output = reply.output_tokens + max(0, reply.reasoning_tokens - reply.output_tokens)
+    return (reply.input_tokens * price_in + output * price_out) / 1e7
 
 
 def worst_cost_cny(candidate, payload):
@@ -112,19 +121,47 @@ class BudgetReached(Exception):
     pass
 
 
+# reminders 302 (12-09, JT preauthorization via the build-100 coordinator): all real E-5 runs together stay under
+# 100 CNY, DeepSeek and DashScope combined.
+APPROVED_TOTAL_CNY = 100.0
+
+
 @dataclass
 class Ledger:
-    """A hard ceiling in CNY. A call goes out only if its worst case still fits."""
+    """Hard ceilings in CNY: this run's, and (with `path`) the total over every run so far, kept in a JSON file
+    outside the repository and split by supplier and call point. A call goes out only if its worst case still fits
+    under both; the file is rewritten after every call."""
     max_cny: float
+    path: str | None = None
+    total_cap: float = APPROVED_TOTAL_CNY
     spent: float = 0.0
+    book: dict = field(default_factory=dict)
+
+    def __post_init__(self):
+        if self.path and os.path.exists(self.path):
+            with open(self.path, encoding='utf-8') as handle:
+                self.book = json.load(handle)['spent']
+
+    def total(self):
+        return sum(sum(by_callsite.values()) for by_callsite in self.book.values())
 
     def admit(self, worst):
         if self.spent + worst > self.max_cny:
             raise BudgetReached(f'spent {self.spent:.4f} CNY; next call could reach {self.spent + worst:.4f}, '
-                                f'over the {self.max_cny} CNY ceiling')
+                                f'over the {self.max_cny} CNY ceiling of this run')
+        if self.total() + worst > self.total_cap:
+            raise BudgetReached(f'all runs have spent {self.total():.4f} CNY; next call could cross the approved '
+                                f'{self.total_cap} CNY')
 
-    def charge(self, amount):
+    def charge(self, supplier, callsite, amount):
         self.spent += amount
+        by_callsite = self.book.setdefault(supplier, {})
+        by_callsite[callsite] = round(by_callsite.get(callsite, 0.0) + amount, 6)
+        if self.path:
+            temporary = self.path + '.tmp'
+            with open(temporary, 'w', encoding='utf-8') as handle:
+                json.dump(dict(cap_cny=self.total_cap, spent=self.book), handle, indent=1)
+            os.replace(temporary, self.path)
 
 
 class FakeClient:
@@ -138,10 +175,16 @@ class FakeClient:
         return self.answer(candidate, payload)
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None       # never carry the Authorization header to another address
+
+
 class HttpClient:
     """Streams one call to the candidate's supplier. The key is read from its environment variable when sending
-    and never printed or stored."""
+    and never printed or stored. No proxy from the environment, no redirects, and one deadline for the whole call."""
     real = True
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
 
     def send(self, candidate, payload):
         base, _, _, variable = SUPPLIERS[candidate.supplier]
@@ -152,8 +195,10 @@ class HttpClient:
                                          headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
         started, first, parts, usage, finish, model, fingerprint = time.monotonic(), None, [], {}, None, None, None
         try:
-            with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+            with self.opener.open(request, timeout=TIMEOUT_SECONDS) as response:
                 for raw in response:
+                    if time.monotonic() - started > TIMEOUT_SECONDS:
+                        raise TimeoutError('whole call over the deadline')
                     line = raw.decode('utf-8', 'replace').strip()
                     if not line.startswith('data:') or line == 'data: [DONE]':
                         continue
@@ -203,26 +248,38 @@ class Run:
                 for repeat in range(self.repeats):
                     for candidate in self.candidates:
                         payload = body(candidate, request)
+                        worst = worst_cost_cny(candidate, payload)
                         if self.ledger is not None:
-                            self.ledger.admit(worst_cost_cny(candidate, payload))
+                            self.ledger.admit(worst)
                         reply = self.client.send(candidate, payload)
-                        cost = cost_cny(candidate, reply)
+                        cost = cost_cny(candidate, reply, worst)
                         if self.ledger is not None:
-                            self.ledger.charge(cost)
-                        empty = not reply.text.strip() or reply.finish == 'length'
-                        score = Score(False, False, 'empty') if empty or reply.error else self.adapter.score(case, reply.text)
+                            self.ledger.charge(candidate.supplier, self.adapter.name, cost)
+                        empty = reply.error is None and (not reply.text.strip() or reply.finish == 'length')
+                        if reply.error is not None:
+                            score = Score(False, False, f'error: {reply.error}')
+                        elif empty:
+                            score = Score(False, False, 'empty')
+                        else:
+                            score = self.adapter.score(case, reply.text)
                         row = dict(callsite=self.adapter.name, case=case['id'], repeat=repeat, candidate=candidate.name,
                                    format_ok=score.format_ok, correct=score.correct, empty=empty, error=reply.error,
                                    detail=score.detail, first_ms=reply.first_ms, total_ms=reply.total_ms,
                                    input_tokens=reply.input_tokens, output_tokens=reply.output_tokens,
                                    cached_tokens=reply.cached_tokens, reasoning_tokens=reply.reasoning_tokens,
-                                   cost_cny=round(cost, 6), model=reply.model, fingerprint=reply.fingerprint)
+                                   cost_cny=round(cost, 6), model=reply.model, fingerprint=reply.fingerprint,
+                                   **score.extra)
                         self.rows.append(row)
                         if on_row is not None:
                             on_row(row)
             return None
         except BudgetReached as stop:
             return str(stop)
+
+
+BASE_KEYS = ('callsite', 'case', 'repeat', 'candidate', 'format_ok', 'correct', 'empty', 'error', 'detail', 'first_ms',
+             'total_ms', 'input_tokens', 'output_tokens', 'cached_tokens', 'reasoning_tokens', 'cost_cny', 'model',
+             'fingerprint')
 
 
 def _percentile(values, q):
@@ -246,7 +303,8 @@ def summarize(rows):
             cases=len(by_case), calls=calls,
             stable_accuracy=round(sum(all(v) for v in by_case.values()) / len(by_case), 4),
             call_accuracy=round(sum(row['correct'] for row in mine) / calls, 4),
-            format_failure=round(sum(not row['format_ok'] and not row['empty'] for row in mine) / calls, 4),
+            format_failure=round(sum(not row['format_ok'] and not row['empty'] and row['error'] is None
+                                     for row in mine) / calls, 4),
             empty=round(sum(row['empty'] for row in mine) / calls, 4),
             errors=sum(row['error'] is not None for row in mine),
             first_ms_p50=_percentile([row['first_ms'] for row in mine], 0.5),
@@ -258,4 +316,9 @@ def summarize(rows):
             cached_share=round(sum(row['cached_tokens'] for row in mine) / max(1, sum(row['input_tokens'] for row in mine)), 4),
             models=sorted({row['model'] for row in mine if row['model']}),
             fingerprints=sorted({row['fingerprint'] for row in mine if row['fingerprint']}))
+        for key in sorted({key for row in mine for key in row} - set(BASE_KEYS)):
+            values = {}
+            for row in mine:
+                values.setdefault(row['case'], []).append(bool(row.get(key)))
+            out[name]['stable_' + key] = round(sum(all(v) for v in values.values()) / len(values), 4)
     return out

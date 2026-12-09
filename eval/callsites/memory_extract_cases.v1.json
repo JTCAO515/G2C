@@ -1,6 +1,6 @@
 {
  "version": "E5-MEMORY-EXTRACT-CASES@1",
- "note": "初稿：E1 按 PREFERENCE_SLOTS 和 lio_memory_gate_eval 的说法标注，真跑前请 R 线（R-1b）核对标注；没有个人数据",
+ "note": "初稿：E1 按 lio_memory_preferences 的槽位定义标注（“口味清淡”归 diet.spicy），真跑前请 R 线（R-1b）核对；每题恰好一条消息（生产每轮只送本轮一条）；生产本地规则能直接认出的题由适配器剔除（不会送到模型）；没有个人数据",
  "cases": [
   {
    "id": "pace-en",
@@ -32,7 +32,7 @@
   {
    "id": "budget-en",
    "messages": [
-    "I usually budget 500 yuan per day when I travel."
+    "Keep it cheap please, I'm always a budget traveller."
    ],
    "slots": [
     "travel.budget"
@@ -41,7 +41,7 @@
   {
    "id": "budget-zh",
    "messages": [
-    "我们预算有限，越便宜越好。"
+    "我旅行一般选经济实惠的行程。"
    ],
    "slots": [
     "travel.budget"
@@ -107,13 +107,13 @@
     "我口味比较清淡。"
    ],
    "slots": [
-    "diet.taste"
+    "diet.spicy"
    ]
   },
   {
    "id": "taste-en",
    "messages": [
-    "I like light, not too oily dishes."
+    "I love Cantonese food."
    ],
    "slots": [
     "diet.taste"
@@ -228,13 +228,12 @@
    ]
   },
   {
-   "id": "hist-two-msgs",
+   "id": "taste-zh2",
    "messages": [
-    "What should I see in Hangzhou?",
-    "By the way, keep it cheap, around 300 yuan a day is my usual budget."
+    "我特别爱吃川菜。"
    ],
    "slots": [
-    "travel.budget"
+    "diet.taste"
    ]
   }
  ]
