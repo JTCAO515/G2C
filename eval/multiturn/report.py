@@ -30,6 +30,12 @@ def markdown(summary, meta, failures):
               + (f"；硬上限 ¥{meta['max_cny']}" if meta.get('max_cny') else '')]
     if meta.get('stopped'):
         lines.append(f"- **提前停下**：{meta['stopped']}（未跑的轮次不在结果里）")
+    if meta.get('inputs_missing_turns'):
+        lines.append(f"- **资料未知**：{meta['inputs_missing_turns']} 轮找不到模型请求文件，评委没看到这些轮的资料")
+    if meta.get('judge_skipped'):
+        lines.append(f"- **评委跳过**：{meta['judge_skipped']}")
+    if meta.get('same_vendor_reference'):
+        lines.append('- **同厂商评判，仅供参考**：评委和作答模型同厂商（没有独立评委），这些判次单独统计，不作正式结论')
     ledger = summary.get('ledger') or {}
     for model, item in sorted((ledger.get('answer') or {}).items()):
         lines.append(f"- 作答记账 {model}：{item['calls']} 次调用，输入 {item['prompt_tokens']} / 输出 "
@@ -40,15 +46,27 @@ def markdown(summary, meta, failures):
                      f"输出 {j['completion_tokens']} token，¥{j['cny']}")
     lines.append('')
     runs, every = summary['runs'], summary['all_reps_pass']
+    if meta.get('judge_skipped'):  # 评委没跑：通过率没有意义，不写 0%
+        rate_cell = every_cell = '—（评委跳过）'
+    else:
+        note = '（同厂商评判，仅供参考）' if meta.get('same_vendor_reference') else ''
+        rate_cell = f"{pct(runs['rate'])}（{runs['pass']}/{runs['n']}）{note}"
+        every_cell = f"{pct(every['rate'])}（{every['pass']}/{every['n']}）{note}"
     lines += ['## 总体', '',
               '| 指标 | 数值 |', '|---|---|',
               f"| 判定轮（可跑 / 全部） | {summary['applicable_turns']} / {summary['turns']} |",
-              f"| 单次通过率 | {pct(runs['rate'])}（{runs['pass']}/{runs['n']}） |",
-              f"| 连跑 {meta['reps']} 次全对的比例 | {pct(every['rate'])}（{every['pass']}/{every['n']}） |",
+              f"| 单次通过率 | {rate_cell} |",
+              f"| 连跑 {meta['reps']} 次全对的比例 | {every_cell} |",
               f"| 无正文 | {summary['no_answer']} |",
               f"| 受链路做不了的操作影响（记忆页操作、只今天等）的判次 | {summary['degraded']['n']}，其中通过 {summary['degraded']['pass']} |",
               f"| 去掉这些判次后的单次通过率 | {pct(summary['clean']['rate'])}（{summary['clean']['pass']}/{summary['clean']['n']}） |",
-              f"| 不适用（链路缺前提，不计入分母） | {summary['not_applicable_turns']} 轮 |", '']
+              f"| 不适用（链路缺前提，不计入分母） | {summary['not_applicable_turns']} 轮 |"]
+    same = summary.get('same_vendor') or {}
+    if same.get('n'):
+        independent = summary['independent']
+        lines += [f"| 独立评委的单次通过率 | {pct(independent['rate'])}（{independent['pass']}/{independent['n']}） |",
+                  f"| 同厂商评判（仅供参考）的单次通过率 | {pct(same['rate'])}（{same['pass']}/{same['n']}） |"]
+    lines.append('')
     lines += ['判定结果分布：' + '，'.join(f"{VERDICT_NAMES.get(k, k)} {v}" for k, v in sorted(summary['verdicts'].items())), '']
     lines += ['## 按来源', '', '| 来源 | 单次通过率 |', '|---|---|']
     for name, item in summary['by_source'].items():

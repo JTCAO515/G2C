@@ -320,15 +320,36 @@ class NationalLioPlanning:
         from .lio_practical_question import practical_standalone
         if practical_standalone(current.text):return messages,()
         texts,refs,_=self.context(binding,current,answer_only=True)
+        mask=None
+        from .lio_memory_mask import mask_enabled
+        if mask_enabled():
+            # P-3 (#2643, CJ_LIO_MEMORY_MASK): an erased original is left out with its reference, the origin of a stopped
+            # item becomes a placeholder, and only replies that may carry a stopped item are withheld. Unreadable: the
+            # context below is unchanged (and its replies keep the all-or-nothing rule).
+            from .lio_memory_mask import apply_to_originals,read_mask
+            mask=read_mask(self.database,binding,refs)
+            if mask is not None:
+                from cj_message.lio_context import answer_locale,selected_lio_original_for
+                try:
+                    original=selected_lio_original_for(self.database,binding)
+                    locale=answer_locale(current.text,None if original is None else original.locale)
+                except Exception:
+                    locale=answer_locale(current.text,None)
+                texts,refs=apply_to_originals(mask,texts,refs,locale)
         if dialogue_history_enabled(binding):
             # P0-A (five-traveler drill 12-08): every earlier original is followed by its reply or a fixed placeholder; the
             # originals and refs are those of the switch-off context. A read failure keeps the switch-off context below.
             from .lio_dialogue_history import answer_context
-            alternating=answer_context(self.database,binding,messages[:-1],texts,refs,current.text)
+            alternating=answer_context(self.database,binding,messages[:-1],texts,refs,current.text,mask=mask)
             if alternating is not None:return alternating,refs
         elif assistant_context_enabled():
             # W2-2 (#1728): replies to originals already referenced; refs are unchanged.
-            replies=read_replies(self.database,binding,[ref['message_id']for ref in refs[-ASSISTANT_TURNS:]])
+            ids=[ref['message_id']for ref in refs[-ASSISTANT_TURNS:]]
+            masked=None
+            if mask is not None:
+                from .lio_memory_mask import masked_replies
+                masked=masked_replies(self.database,binding,mask,ids)
+            replies=read_replies(self.database,binding,ids) if masked is None else masked[0]
             return interleave(messages[:-1],texts,refs,replies),refs
         return [*messages[:-1],*(dict(role='user',content=text) for text in texts)],refs
 
@@ -515,7 +536,11 @@ class NationalLioPlanning:
         # discard a clarification and send an incomplete plan to native tools.
         planning=authority!='none'and intake.planning_request_index is not None
         from .lio_planning_consult import consult_in_planning
-        if consult_in_planning(intake,text,current=len(turns)-1,planning=planning,booking_unclear=booking_unclear,
+        # #2807 L2 (reminders 568): the intake may drop the planning request index on a later question while the
+        # conversation still holds a plan with authority ("Is the metro safe at night?"). For this answer decision
+        # only, the held plan counts as planning; every other branch keeps `planning` as it was.
+        if consult_in_planning(intake,text,current=len(turns)-1,
+                               planning=planning or authority!='none' and previous is not None,booking_unclear=booking_unclear,
                                held=publication_held(text)):
             # #2633 (CJ_LIO_PLANNING_CONSULT_ANSWER=1): a question inside an ongoing plan is answered by the answer path;
             # the plan context stays exactly as it was, and this message is never a later planning source.
@@ -609,12 +634,17 @@ class NationalLioPlanning:
             if _lio_transit_request(messages):
                 context(worker,binding,state,dict(authority='none',status='consult'))
                 return None
-        if not planning and intake.intent=='consult' and not (intake.needs_tools and intake.city is not None):
+        # #2437 (CJ_LIO_CONSULT_CITY): a consult that names a city has it resolved first, also when the intake needs no
+        # tools, so the answer gets that city's visitor entries (八达岭护照). Unresolved or ambiguous: answered as before.
+        from .lio_consult_city import consult_city_enabled
+        consult_city=(not planning and intake.intent=='consult' and not intake.needs_tools and intake.city is not None
+                      and consult_city_enabled())
+        if not planning and intake.intent=='consult' and not (intake.needs_tools and intake.city is not None) and not consult_city:
             # JT 2026-11-25 B/D: consult questions use the detailed answer path,
             # never the intake side reply or a city question (answer first, then ask).
             context(worker,binding,state,previous if authority!='none'else dict(authority='none',status='consult'))
             return None
-        if not planning and not (intake.intent=='consult'and intake.needs_tools):
+        if not planning and not (intake.intent=='consult'and (intake.needs_tools or consult_city)):
             state=context(worker,binding,state,previous if authority!='none'else dict(authority='none',status='consult'))
             if dialogue_history_enabled(binding):
                 # P0-A: Memory only where the side reply extracted it (consult), never more.
@@ -625,7 +655,17 @@ class NationalLioPlanning:
             state=context(worker,binding,state,dict(authority=authority,status='needs_city'))
             return self._clarify(worker,binding,state,original.locale,intake.reply,question_fields,['city'])
         resolution=self._previous_city(intake,previous,text)
-        if resolution is None:resolution=worker.tools.resolve_city(worker,binding,intake.city)
+        if resolution is None and consult_city:
+            # A refusal before any request (AMap guard) is a definite failure: answer without the city.
+            # An unknown outcome (BudgetUnknown) stays as on every registered exit.
+            from cj_agent.provider import ProviderFailed
+            try:resolution=worker.tools.resolve_city(worker,binding,intake.city)
+            except ProviderFailed:resolution=dict(status='failed')
+        elif resolution is None:resolution=worker.tools.resolve_city(worker,binding,intake.city)
+        if consult_city and resolution['status']!='resolved':
+            logging.getLogger('cj_usage.audit').info('LIO_CONSULT_CITY_UNRESOLVED run_id=%s status=%s',binding.run_id,resolution['status'])
+            context(worker,binding,state,previous if authority!='none'else dict(authority='none',status='consult'))
+            return None
         state=worker._event(binding,state,'effect_committed',CITY+json.dumps(resolution,ensure_ascii=False,separators=(',',':')))
         from cj_message.lio_context import LioCitation
         state=worker._event(binding,state,'effect_committed',LioCitation('city-resolution',

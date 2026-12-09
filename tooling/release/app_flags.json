@@ -114,14 +114,6 @@
       "plist": "G2CMemoryNoteEnabled"
     },
     {
-      "setting": "G2C_AUTOSAVE_NOTICE_ENABLED",
-      "plist": "G2CAutosaveNoticeEnabled"
-    },
-    {
-      "setting": "G2C_AUTOSAVE_UNDO_ENABLED",
-      "plist": "G2CAutosaveUndoEnabled"
-    },
-    {
       "setting": "G2C_TRIP_MEMORY_LABEL_ENABLED",
       "plist": "G2CTripMemoryLabelEnabled"
     },
@@ -145,6 +137,8 @@
     { "setting": "G2C_RD_LION_STATES_ENABLED", "plist": "G2CRDLionStatesEnabled" },
     { "setting": "G2C_RD_SHARE_LION_ENABLED", "plist": "G2CRDShareLionEnabled" },
     { "setting": "G2C_RD_LANDING_TRIP_ENABLED", "plist": "G2CRDLandingTripEnabled" },
+    { "setting": "G2C_RD_TRIP_MAP_SHEET_ENABLED", "plist": "G2CRDTripMapSheetEnabled" },
+    { "setting": "G2C_RD_TODAY_MAP_ENABLED", "plist": "G2CRDTodayMapEnabled" },
     { "setting": "G2C_ADAPTIVE_POLLING_ENABLED", "plist": "G2CAdaptivePollingEnabled" },
     { "setting": "G2C_TIMELINE_PROBE_ENABLED", "plist": "G2CTimelineProbeEnabled" },
     { "setting": "G2C_TRIP_HOME_SERVER_TRIPS_ENABLED", "plist": "G2CTripHomeServerTripsEnabled" },
@@ -156,7 +150,9 @@
     { "setting": "G2C_SIGN_IN_A_ENABLED", "plist": "G2CSignInAEnabled" },
     { "setting": "G2C_APPLE_REVOCATION_ENABLED", "plist": "G2CAppleRevocationEnabled" },
     { "setting": "G2C_SPLASH_E_ENABLED", "plist": "G2CSplashEEnabled" },
-    { "setting": "G2C_SIGN_IN_HANDOFF_ENABLED", "plist": "G2CSignInHandoffEnabled" }
+    { "setting": "G2C_SIGN_IN_HANDOFF_ENABLED", "plist": "G2CSignInHandoffEnabled" },
+    { "setting": "G2C_JOURNEY_ENABLED", "plist": "G2CJourneyEnabled" },
+    { "setting": "G2C_OFFLINE_MODE_ENABLED", "plist": "G2COfflineModeEnabled" }
   ],
   "release": {
     "about": "The TestFlight build tooling/release/build_app.py makes. The coordinating thread updates build, previous and on before each release; turning a flag on for a build is JT's decision.",

@@ -48,6 +48,10 @@ struct LioTextTranslationView: View {
     @State private var photoDisplay = PhotoResultDisplay.translated
     @State private var spokenText: String?
     @State private var problem: LioTranslationFailure?
+    /// #2854: a problem with translation on this phone (no connection, offline switch on).
+    @State private var localProblem: LioLocalTranslationFailure?
+    /// #2854 (E1): with AI processing turned off, translation stops on this phone too, as the privacy policy says.
+    @Environment(\.lioConsent) private var consent
     @State private var speaker = AVSpeechSynthesizer()
     @State private var recent: [LioRecentTranslation] = []
     @State private var confirmsClearHistory = false
@@ -129,6 +133,8 @@ struct LioTextTranslationView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 if editingText {
                     Button(language.text("Done", "完成")) { editingText = false }
+                        // R1 (#2782): ink like the history button; vermilion stays on the mic.
+                        .tint(LioTheme.ink)
                         .accessibilityIdentifier("lio.translation.keyboard-done")
                 } else {
                     Button { presentation.setHistoryOpen(true) } label: {
@@ -161,7 +167,12 @@ struct LioTextTranslationView: View {
         .onDisappear { resetResult() }
         .task { reloadHistory() }
         .task(id: attempt?.id) {
-            guard let attempt, let relay, isCurrent() else { return }
+            guard let attempt, isCurrent() else { return }
+            if translatesOnPhone {
+                await translateOnPhone(attempt)
+                return
+            }
+            guard let relay else { return }
             await translateWithRelay(attempt, using: relay)
         }
     }
@@ -181,6 +192,8 @@ struct LioTextTranslationView: View {
             } label: {
                 Image(systemName: stacked ? "arrow.up.arrow.down" : "arrow.left.arrow.right")
                     .foregroundStyle(LioTheme.porcelain)
+                    // R1 (#2782): the glyph stays inside its 44pt circle at the largest text sizes.
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     .frame(width: 44, height: 44)
                     .background(LioTheme.surfaceSunken, in: Circle())
             }
@@ -274,6 +287,9 @@ struct LioTextTranslationView: View {
                         RoundedRectangle(cornerRadius: LioTheme.Radius.card).stroke(LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
                             .allowsHitTesting(false)
                     }
+                    // R1 (#2782): the whole rounded field focuses the text, not only the line of text inside its padding.
+                    .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                    .simultaneousGesture(TapGesture().onEnded { editingText = true })
                     .accessibilityLabel(language.text("Text to translate", "要翻译的文本"))
                     .accessibilityIdentifier("lio.translation.input")
                 if hasTypedText {
@@ -281,6 +297,7 @@ struct LioTextTranslationView: View {
                         Image(systemName: "arrow.up")
                             .font(.title3.weight(.bold))
                             .foregroundStyle(LioTheme.onVermilion)
+                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                             .frame(width: 44, height: 44)
                             .background(LioTheme.vermilion, in: Circle())
                     }
@@ -295,6 +312,7 @@ struct LioTextTranslationView: View {
                         guard captureIsCurrent() else { return }
                         begin(.recording(recording))
                     }, prompt: $voicePrompt, notice: $inputNotice)
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 }
             }
         }
@@ -348,7 +366,24 @@ struct LioTextTranslationView: View {
                     retryButton()
                 }
             }
-            if attempt == nil, result == nil, problem == nil {
+            if let localProblem {
+                if LioStateKind.redesignEnabled {
+                    LioStateView(kind: localProblem == .noText ? .empty : .offline, title: localProblem.message(language),
+                                 identifier: "lio.translation.local-problem")
+                } else {
+                    Text(localProblem.message(language))
+                        .foregroundStyle(LioTheme.ink)
+                        .accessibilityIdentifier("lio.translation.local-problem")
+                }
+            }
+            if attempt == nil, result == nil, problem == nil, localProblem == nil {
+                if translatesOnPhone {
+                    Text(language.text("No connection: text and photos are translated on this phone.",
+                                       "没有网络：文字和拍照翻译会在本机完成。"))
+                        .font(.footnote)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .accessibilityIdentifier("lio.translation.on-phone")
+                }
                 emptyState
             }
         }
@@ -631,6 +666,7 @@ struct LioTextTranslationView: View {
         retryAttempt = nil
         spokenText = nil
         problem = nil
+        localProblem = nil
         speaker.stopSpeaking(at: .immediate)
     }
 
@@ -647,12 +683,42 @@ struct LioTextTranslationView: View {
         guard enabled, isCurrent(), !presentation.isHistoryOpen else { return }
         presentation.select(input.mode)
         resetResult()
-        guard relay != nil else {
+        if translatesOnPhone, case .recording = input {
+            localProblem = .voiceNeedsConnection
+            return
+        }
+        guard relay != nil || translatesOnPhone else {
             problem = .accessDenied
             return
         }
         attempt = Attempt(request: .init(source: source, target: target, text: text), input: input,
                           preparedPayload: preparedPayload)
+    }
+
+    /// #2854: with the offline switch on and no connection, text and photos are translated on this phone; nothing is
+    /// sent. The check is made when the attempt starts, from the system's own network status.
+    private var translatesOnPhone: Bool {
+        consent.allowsAIProcessing
+            && LioLocalTranslation.usesPhone(offlineMode: LioOfflineModeFeature.enabledInBuild,
+                                             isOffline: LioNetworkStatus.shared.isOffline)
+    }
+
+    private func translateOnPhone(_ attempt: Attempt) async {
+        let photo: Data? = if case .photo(let data) = attempt.input { data } else { nil }
+        do {
+            let output = try await LioLocalTranslation.run(text: attempt.request.text, photo: photo,
+                                                           source: attempt.request.source, target: attempt.request.target,
+                                                           translator: LioSystemTranslator(), reader: LioSystemTextReader())
+            guard self.attempt?.id == attempt.id, isCurrent() else { return }
+            self.attempt?.request = .init(source: attempt.request.source, target: attempt.request.target, text: output.source)
+            finish(attempt.id, result: .success(.init(text: output.translated)), offline: true)
+        } catch is CancellationError {
+            finish(attempt.id, result: nil)
+        } catch {
+            guard self.attempt?.id == attempt.id, isCurrent() else { return }
+            self.attempt = nil
+            localProblem = error as? LioLocalTranslationFailure ?? .failed
+        }
     }
 
     private func translateWithRelay(_ attempt: Attempt, using relay: LioRelayTranslationClient) async {
@@ -730,7 +796,7 @@ struct LioTextTranslationView: View {
     }
 
     private func finish(_ id: UUID, result outcome: Result<LioTranslationResult, LioTranslationFailure>?,
-                        relayOriginal: LioRelayTranslationRequest? = nil) {
+                        relayOriginal: LioRelayTranslationRequest? = nil, offline: Bool = false) {
         guard let attempt, attempt.id == id, isCurrent() else { return }
         self.attempt = nil
         switch outcome {
@@ -741,7 +807,7 @@ struct LioTextTranslationView: View {
             }
             let entry = LioRecentTranslation(source: attempt.request.source, target: attempt.request.target,
                                              input: attempt.request.text.joined(separator: "\n"),
-                                             output: value.text.joined(separator: "\n"), offline: false)
+                                             output: value.text.joined(separator: "\n"), offline: offline)
             do {
                 let saved: [LioRecentTranslation]?
                 if let relayOriginal {

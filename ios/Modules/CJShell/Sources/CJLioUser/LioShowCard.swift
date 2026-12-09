@@ -109,7 +109,8 @@ struct LioShowCardSheet<Accessory: View>: View {
             ToolbarItem(placement: .topBarTrailing) {
                 // Navigation-bar text does not follow Dynamic Type; this label does.
                 Button { dismiss() } label: {
-                    RunReadableText(text: language.text("Close", "关闭"), color: LioTheme.vermilion).fixedSize()
+                    // R1 G2 (#2782): ink, not vermilion; closing is not the card's action.
+                    RunReadableText(text: language.text("Close", "关闭"), color: LioTheme.ink).fixedSize()
                         .frame(minHeight: 44)
                 }
                 .accessibilityLabel(language.text("Close", "关闭"))
@@ -186,6 +187,8 @@ struct LioShowCardsView: View {
     let detailScenes: Bool
     /// The section a route asked for (#1765); the page scrolls to it once when it opens.
     let opensAt: LioShowCardSection?
+    /// #2854: the offline view reads the saved details but never writes or clears them; changes stay on screen.
+    let readOnly: Bool
     @State private var scrolledToSection = false
     @State private var input: LioShowCardInput
     @State private var loaded = false
@@ -196,8 +199,9 @@ struct LioShowCardsView: View {
     @Environment(\.lioTaxiEntry) private var taxiEntry
 
     init(language: LioLanguage, hotel: LioStayHotel?, detailsStore: LioShowCardDetailsStore? = nil,
-         detailScenes: Bool = true, section: LioShowCardSection? = nil) {
+         detailScenes: Bool = true, section: LioShowCardSection? = nil, readOnly: Bool = false) {
         self.language = language
+        self.readOnly = readOnly
         self.hotel = hotel
         self.detailsStore = detailsStore
         self.detailScenes = detailScenes
@@ -311,7 +315,7 @@ struct LioShowCardsView: View {
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.show-card.help")
                 }
-                if detailScenes, detailsStore != nil {
+                if detailScenes, detailsStore != nil, !readOnly {
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                         Text(language.text("Your name, allergies and similar details are kept on this phone only.",
                                            "你填的姓名、过敏等信息只保存在这台手机上。"))
@@ -344,7 +348,7 @@ struct LioShowCardsView: View {
             guard let detailsStore else { return }
             do {
                 try detailsStore.load().apply(to: &input)
-                canSave = true
+                canSave = !readOnly
             } catch is CancellationError {
                 return
             } catch {

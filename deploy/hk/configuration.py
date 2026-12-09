@@ -105,9 +105,30 @@ LIO_SWITCHES=frozenset({
     # adds the memory status to the answer prompt; the API, which shows answers, replaces "just saved" sentences, so
     # write it to both. Registered only: absent stays off.
     'CJ_LIO_MEMORY_STATUS',
+    # P-3 #2643: stopping one Memory item withholds only the earlier replies that may carry it, masks its origin message
+    # and leaves erased originals out of the answer context (cj_memory.given, cj_api.lio_memory_mask; worker reads it;
+    # only 'off'/'on', anything else is off and one audit line). Registered only: absent stays off. worker.env only.
+    'CJ_LIO_MEMORY_MASK',
     # #2633: a factual question inside an ongoing plan goes to the answer path (lio_planning_consult; worker only; only
     # '0' or '1', anything else fails the turn). Registered only: absent stays off.
-    'CJ_LIO_PLANNING_CONSULT_ANSWER'})
+    'CJ_LIO_PLANNING_CONSULT_ANSWER',
+    # #2437: a consult that names a city has it resolved before the answer (lio_consult_city; worker only; only '0' or
+    # '1', anything else fails the turn). Registered only: absent stays off.
+    'CJ_LIO_CONSULT_CITY',
+    # #2622: stored Memory that cannot be read gives that RUN no Memory with every fence kept, instead of failing every
+    # new answer of the account (cj_memory.runtime; worker reads it; only 'off'/'on', anything else is off and one audit
+    # line). Registered only: absent stays off. Hong Kong writes it to worker.env only.
+    'CJ_LIO_MEMORY_FENCE_ONLY',
+    # #2846 (A-2): GET /v1/trip-reminders, the reminder triggers of a saved trip (cj_trip.local_reminder_read; api
+    # only; read on every request; only '1' turns it on, anything else answers 404). Registered only: absent stays off.
+    'CJ_LIO_TRIP_REMINDERS',
+    # #2687 (build 100): the new Lio chain behind the old one (cj_api.lio_harness.switch; worker reads it). The main
+    # switch only '0'/'1' with a subject list (or exactly `all`); the two safety switches of #2661 and the
+    # thinking-effort switch only '0'/'1'. Registered only: absent stays off. C9 counted these five names in the three
+    # Hong Kong env files on 2026-12-09 05:46:40Z (key names only): 0 lines each in common.env, api.env and worker.env,
+    # and no key there begins with CJ_LIO_HARNESS.
+    'CJ_LIO_HARNESS','CJ_LIO_HARNESS_SUBJECTS_JSON','CJ_LIO_HARNESS_DECLINE','CJ_LIO_HARNESS_PII_MASK',
+    'CJ_LIO_HARNESS_EFFORT'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.
@@ -548,6 +569,10 @@ class Runtime:
                 selected_subjects=planning)
             register_assembly_erasure(app,database,self.auth,cleanup,planning)
         if self.demo_subjects:
+            # #2846: the trip reminder read, for the same subjects as the rich trip read; 404 unless
+            # CJ_LIO_TRIP_REMINDERS=1 at request time.
+            from cj_trip.local_reminder_read import register_local_reminder_routes
+            register_local_reminder_routes(app,database=database,auth_dir=self.auth,selected_subjects=self.demo_subjects)
             from .demo_login import register_demo_login
             register_demo_login(app)
 

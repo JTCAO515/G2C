@@ -106,7 +106,8 @@ struct LioHotelOffersView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .foregroundStyle(LioTheme.ink)
-        .background(LioTheme.paper)
+        .lioPageCanvas()
+        .lioNavigationBarBackground()
         .tint(LioTheme.vermilion)
         .navigationTitle(language.text("Hotels", "酒店"))
         .navigationBarTitleDisplayMode(.inline)
