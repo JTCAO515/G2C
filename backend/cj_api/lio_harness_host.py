@@ -402,6 +402,14 @@ class HarnessDispatch:
         if profile is None:
             self._log(binding, 'declined:profile', None)
             return None
+        # The Memory mask (#2643, CJ_LIO_MEMORY_MASK): with it on, the old answer path leaves erased originals out of
+        # what it sends the model, masks the origin of a stopped item, withholds replies that may repeat one, and
+        # records which items each answer was given. The history read here does none of that yet (it comes with
+        # cj_api.lio_state), so while the mask is on every turn stays on the old chain.
+        from cj_memory.given import mask_enabled
+        if mask_enabled():
+            self._log(binding, 'declined:memory_mask', None)
+            return None
         today = original.question_day or datetime.now(CHINA).date()
         # The same masking the history gets (#2661 S-5), so this message is byte-identical when it becomes history.
         request = TurnRequest(binding.run_id, binding.scope, binding.message_id, text if self._mask is None else self._mask(text),

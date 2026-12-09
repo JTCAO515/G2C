@@ -5,6 +5,7 @@ _lio_tool_result) and the real harness run underneath.
 """
 from datetime import date
 import json
+import os
 from types import MappingProxyType, SimpleNamespace
 import unittest
 from unittest import mock
@@ -572,6 +573,20 @@ class BackToTheOldChain(unittest.TestCase):
         worker = Worker(['Yes, go early.'])
         outcome, lines = logged(self, lambda: run('Is the Forbidden City worth it?', worker, Legacy()))
         self.assertEqual(lines[-1], 'LIO_HARNESS_TURN run_id=run-1 outcome=answered intent=general')
+
+    def test_while_the_memory_mask_is_on_every_turn_goes_back(self):
+        """#2726 (CJ_LIO_MEMORY_MASK): the old answer path masks erased and stopped Memory in the history and records
+        what each answer was given; the history read by this module does not, so it does not answer while that is on."""
+        for value, new_chain in (('on', False), ('off', True), ('', True), ('ON', True)):
+            worker = Worker(['Yes, go early.'])
+            legacy = Legacy(error=AssertionError('nothing is read while the mask is on')) if not new_chain else Legacy()
+            with mock.patch.dict(os.environ, {'CJ_LIO_MEMORY_MASK': value}):
+                outcome, lines = logged(self, lambda: run('Is the Forbidden City worth it?', worker, legacy))
+            if new_chain:
+                self.assertEqual(lines[-1], 'LIO_HARNESS_TURN run_id=run-1 outcome=answered intent=general', value)
+            else:
+                self.assert_old_chain(outcome, worker)
+                self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=declined:memory_mask intent=-'])
 
     def test_an_error_before_anything_began_goes_back(self):
         worker = Worker([])
