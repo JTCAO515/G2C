@@ -12,8 +12,9 @@ Rules (version VERSION; changing a rule bumps it so stored rows say which rules 
 3. Text, in this order: secrets ("sk-..." keys, bearer tokens) -> [secret]; e-mail -> [email];
    Chinese resident ID (17 digits + digit/X) and passport-shaped tokens (1-2 letters + 6-9 digits),
    and any value after a passport/ID label -> [id]; digit runs of 13-19 digits that pass the Luhn check (bank
-   cards) -> [card]; other runs of 8-15 digits (with +, spaces or dashes between) -> [phone] and 16-19 -> [number], except calendar dates (2026-12-09, 20261209) and year/hour
-   ranges (2025-2026, 0900-1730).
+   cards) -> [card]; other runs of 8-15 digits (with +, spaces or dashes between) -> [phone] and 16-19 -> [number]
+   (longer runs: each space-separated number on its own, else [number]), except calendar dates (2026-12-09,
+   20261209) and year/hour ranges (2025-2026, 0900-1730).
 4. Sensitive sentences. A sentence (ended by '. ', ; ! ? newline or their full-width forms) that names a health
    matter (allergy, illness, medication, pregnancy, disability ...) becomes [health]. This is deliberately
    broad: public facts such as "wheelchair accessible" or "free for pregnant women" are masked too. A sentence in
@@ -135,6 +136,14 @@ def _digits(match, counts):
     if 16 <= n <= 19:
         counts.add('number')
         return '[number]'
+    if n > 19:
+        # Numbers side by side run together ("13800138000 13900139000"): mask each part when each is a number of
+        # its own, otherwise the whole run (a grouped card next to a phone) rather than leave any of it.
+        parts = text.split(' ')
+        if len(parts) > 1 and all(sum(c.isdigit() for c in part) >= 8 for part in parts):
+            return ' '.join(_DIGITS.sub(lambda m: _digits(m, counts), part) for part in parts)
+        counts.add('number')
+        return '[number]'
     return text
 
 
@@ -179,7 +188,7 @@ def _folded(key):
     """phoneNumber, Phone-Number and phone_number all -> phone_number."""
     if not isinstance(key, str):
         return key
-    return re.sub(r'(?<=[a-z0-9])(?=[A-Z])', '_', key[:64]).lower().replace('-', '_').replace(' ', '_')
+    return re.sub(r'(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])', '_', key[:64]).lower().replace('-', '_').replace(' ', '_')
 
 
 def _number(value):

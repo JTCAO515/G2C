@@ -154,3 +154,10 @@ def test_hostile_input_costs_linear_time(text):
 ])
 def test_cards_ids_and_passports(text, expected):
     assert masked(text)[0] == expected
+
+
+def test_numbers_side_by_side_and_all_caps_key_words():
+    assert masked('call 13800138000 13900139000 now')[0] == 'call [phone] [phone] now'
+    assert masked('4111 1111 1111 1111 13800138000')[0] == '[number]'
+    assert masked('sha 12345678901234567890123')[0] == 'sha [number]'
+    assert redact_value({'IDNumber': 'E1', 'PhoneNumber': '1'}, Counts()) == {'IDNumber': '[id]', 'PhoneNumber': '[phone]'}
