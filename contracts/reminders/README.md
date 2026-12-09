@@ -5,7 +5,7 @@
 - 服务端计算：`backend/feasibility/cj_feasibility/reminders.py`，纯函数 `triggers(trip, facts, now, enabled_kinds)`。
   不连数据库、不联网、不调模型。现在算两类：`booking_release`、`closed_day`（A-2 #2846）。
 - 本机计算的类别（免签、车次、该出发了）产出同一种记录，由 A-5、A-6、A-8 落实。
-- 读取路由 `GET /v1/trip-reminders` 和服务端开关由 A-2 的第二个 PR 加，到时写进本目录。
+- 读取路由 `GET /v1/trip-reminders` 和服务端开关 `CJ_LIO_TRIP_REMINDERS`：见本目录 `TRIP-REMINDERS.1.md`。
 
 ## 记录
 

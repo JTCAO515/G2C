@@ -19,11 +19,12 @@ def preview(first, city, locale):
     return stored
 
 
-def followup(first, stored, current, locale, *, days=None, intent='consult'):
+def followup(first, stored, current, locale, *, days=None, intent='consult', request_index=0):
     wire = flow(current, city=None, days=days, intent=intent, index=1, questions=(), reply='可以。')
     if days is None:
         wire['field_sources'] = []
-    assert wire['planning_request_index'] == 0
+    wire['planning_request_index'] = request_index
+    assert wire['planning_request_index'] == request_index
     from cj_api.lio_city import CityReference
     cities = []
     with patch('cj_api.local_lio_national.CityReference', side_effect=lambda **c: cities.append(c) or CityReference(**c)):
@@ -178,15 +179,65 @@ class PlanningConsult(unittest.TestCase):
                 self.assertIsNone(result)
                 self.assertEqual((published, lookups, answer(events)), ([], [], ''))
 
-    def test_on_other_intents_are_untouched(self):
+    def test_on_a_discuss_intent_stays_in_the_plan_flow(self):
         os.environ[SWITCH] = '1'
         first, city, current, locale = CASES[0]
-        for intent in ('plan', 'discuss'):
+        for intent in ('discuss',):
             with self.subTest(intent=intent):
                 stored = preview(first, city, locale)
                 _, events, _, result, _ = followup(first, stored, current, locale, intent=intent)
                 self.assertIsNotNone(result)
                 self.assertEqual(context(events)['status'], 'plan_preview')
+
+    def test_plan_intent_pure_fact_question_answers_directly(self):
+        # #2807 L2 (reminders 568): "熊猫基地几点开门？" came back from the intake as intent=plan and got a new itinerary.
+        os.environ[SWITCH] = '1'
+        for first, city, current, locale in (*CASES, ('去成都玩三天', '成都', '熊猫基地几点开门？', 'zh'),
+                                              ('Chengdu for three days', 'Chengdu', 'What time does the panda base open?', 'en')):
+            with self.subTest(current=current):
+                stored = preview(first, city, locale)
+                with self.assertLogs('cj_usage.audit', 'INFO') as logs:
+                    published, events, lookups, result, _ = followup(first, stored, current, locale, intent='plan')
+                self.assertIsNone(result)
+                self.assertEqual((published, lookups, answer(events)), ([], [], ''))
+                kept = context(events)
+                self.assertEqual(dict(kept, nonplanning_message_ids=None), dict(stored, nonplanning_message_ids=None))
+                self.assertTrue(any('LIO_PLANNING_CONSULT_ANSWERED' in line for line in logs.output))
+
+    def test_plan_intent_stays_in_the_plan_flow_unless_it_is_a_pure_fact_question(self):
+        os.environ[SWITCH] = '1'
+        first, city, locale = '去成都玩三天', '成都', 'zh'
+        for label, current, days, request_index in (
+                # The turn gives the plan a field: the plan takes it.
+                ('sourced field', '熊猫基地几点开门？', 4, 0),
+                # A change to the plan said as a question.
+                ('plan change', '熊猫基地能放到第一天吗？', None, 0),
+                ('plan change', '熊猫基地几点开门？能第一个去吗', None, 0),
+                # The question is itself the planning request.
+                ('own request', '熊猫基地几点开门？', None, 1)):
+            with self.subTest(label=label, current=current):
+                stored = preview(first, city, locale)
+                _, events, _, result, _ = followup(first, stored, current, locale, days=days, intent='plan',
+                                                  request_index=request_index)
+                self.assertIsNotNone(result)
+                self.assertNotIn('national-message', context(events).get('nonplanning_message_ids', []))
+
+    def test_a_held_plan_counts_when_the_intake_drops_the_request_index(self):
+        # #2807 L2 (reminders 568): "Is the metro safe at night?" came back as consult with no planning request index.
+        for value, answered in (('1', True), ('0', False)):
+            os.environ[SWITCH] = value
+            for first, city, current, locale in (*CASES, ('Chengdu for three days', 'Chengdu', 'Is the metro safe at night?', 'en')):
+                with self.subTest(switch=value, current=current):
+                    stored = preview(first, city, locale)
+                    with self.assertLogs('cj_usage.audit', 'INFO') as logs:   # the disposition line is always written
+                        _, events, _, result, _ = followup(first, stored, current, locale, request_index=None)
+                    consulted = any('LIO_PLANNING_CONSULT_ANSWERED' in line for line in logs.output)
+                    self.assertEqual(consulted, answered)
+                    if answered:
+                        self.assertIsNone(result)
+                        self.assertEqual(answer(events), '')
+                        self.assertEqual(dict(context(events), nonplanning_message_ids=None),
+                                         dict(stored, nonplanning_message_ids=None))
 
     def test_outside_a_plan_the_switch_changes_nothing(self):
         os.environ[SWITCH] = 'yes'                            # never read: no planning, no new branch
