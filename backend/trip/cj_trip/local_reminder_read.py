@@ -1,0 +1,171 @@
+"""TRIP-REMINDERS.1: the reminder triggers of one saved trip (A-2 #2846, contract contracts/reminders/TRIP-REMINDERS.1.md).
+
+`GET /v1/trip-reminders?trip_id=<id>&kinds=<kind>,<kind>`: the signed-in owner only, through the same boundary as the
+rich trip read (`/v7/trip-structured`). The trip is read, never written; the triggers come from
+`cj_feasibility.reminders.triggers` (pure) over the attraction booking rules bundled with the server.
+
+Off unless `CJ_LIO_TRIP_REMINDERS=1` (api.env, read on every request, so a hot switch): with it absent, `0` or any other
+value the route answers exactly the 404 of an unregistered path, and the App treats that as "no server reminders".
+
+Facts: the booking rules (`cj_fact.attraction`, 15 rules with a 30-day review period) give both `booking` and
+`closed` values, matched to an item's place by its exact Chinese, then English, name or an alias, as the App matches
+(`LioAttractionBookingRule.match`): a café next to a museum does not inherit its rules, and an item's free text is not
+read.
+The place library's closed weekdays are not used yet: its records carry no review period, and a reminder never
+repeats a fact that cannot go stale.
+"""
+from datetime import datetime
+from functools import lru_cache
+import json
+import os
+from pathlib import Path
+
+from cj_strict_json import compact
+from fastapi import HTTPException, Request
+from starlette.concurrency import run_in_threadpool
+from fastapi.responses import Response
+from cj_api.app import create_app
+from cj_api.composition import CompositionUnavailable
+from cj_api.local_account_admission_v2 import account_checker_for
+from cj_api.local_app import LocalDatabase, trip_resolver
+from cj_api.message_routes import _error, _token
+from cj_fact import attraction
+from cj_feasibility import reminders
+from .auth_boundary import Boundary
+from .domain import Denied, identifier
+
+VERSION = 'TRIP-REMINDERS.1'
+PATH = '/v1/trip-reminders'
+SWITCH = 'CJ_LIO_TRIP_REMINDERS'
+CONTENT_VERSIONS = ('structured.3', 'structured.4')
+_ISO = {'monday': 1, 'tuesday': 2, 'wednesday': 3, 'thursday': 4, 'friday': 5, 'saturday': 6, 'sunday': 7}
+
+
+def enabled(environ=None):
+    """Only the exact value '1' turns the route on; anything else is off (fail closed)."""
+    return (os.environ if environ is None else environ).get(SWITCH) == '1'
+
+
+def parse_kinds(text):
+    """`a,b` -> ('a', 'b'): known kinds, at least one, no repeats; ValueError otherwise."""
+    if type(text) is not str or not text:
+        raise ValueError('kinds required')
+    kinds = tuple(text.split(','))
+    if len(set(kinds)) != len(kinds) or any(kind not in reminders.KINDS for kind in kinds):
+        raise ValueError('known distinct kinds required')
+    return kinds
+
+
+def _source(url, channel):
+    if url == channel['url']:
+        return reminders.Source(channel['name']['zh'], url, '')
+    return reminders.Source(url.split('/')[2], url, '')
+
+
+def rule_facts(doc=None):
+    """`facts(topic, item) -> reminders.Fact | None` from the booking rules: `booking` and `closed` values of the rule
+    whose name or alias equals the item's place name (zh first, then en); None when no rule matches or, for `closed`,
+    the rule does not state its closed weekdays."""
+    doc = attraction.load_rules() if doc is None else doc
+    index = {}
+    for rule in doc['rules']:
+        for name in (rule['name']['zh'], rule['name']['en'], *rule['aliases']):
+            index.setdefault(attraction.normalized(name), rule)
+
+    def fact_for(rule, topic):
+        checked = rule['checked_on']
+        channel = rule['official_channel']
+        # Only the rule's own sources are cited; the official channel is the card's "open official" link, not a source
+        # unless the rule lists it.
+        sources = tuple(reminders.Source(s.title, s.url, checked)
+                        for s in (_source(url, channel) for url in rule['sources']))
+        if topic == 'booking':
+            values = {'requirement': rule['requirement'], 'window_days': rule['window_days'],
+                      'release_time': rule['release_time']}
+        else:
+            if rule['closed_weekdays'] is None:
+                return None
+            values = {'closed_weekdays': tuple(_ISO[day] for day in rule['closed_weekdays'])}
+        return reminders.Fact(rule['id'], values, sources, attraction.review_due(doc, rule), channel['url'])
+
+    def facts(topic, item):
+        if topic not in ('booking', 'closed') or type(item) is not dict:
+            return None
+        place = item.get('place') if type(item.get('place')) is dict else {}
+        for name in (place.get('name_zh'), place.get('name_en')):
+            if type(name) is str and attraction.normalized(name) and attraction.normalized(name) in index:
+                return fact_for(index[attraction.normalized(name)], topic)
+        return None
+    return facts
+
+
+@lru_cache(maxsize=1)
+def _bundled_facts():
+    return rule_facts()
+
+
+def create_local_reminder_app(*, conninfo_path, auth_dir, run_context, max_response_bytes=1_000_000, clock=None,
+                              facts=None):
+    app = create_app()
+    database = LocalDatabase(conninfo_path, run_context=run_context, travel_context=True, needs_context=True)
+    register_local_reminder_routes(app, database=database, auth_dir=auth_dir, max_response_bytes=max_response_bytes,
+                                   clock=clock, facts=facts)
+    return app
+
+
+def register_local_reminder_routes(app, *, database, auth_dir, max_response_bytes=1_000_000, selected_subjects=None,
+                                   clock=None, facts=None):
+    """clock: `() -> aware datetime` (tests); facts: a facts callable (tests); both default to the real ones."""
+    if (os.environ.get('CJ_ENV') != 'local' or database.run_context is None
+            or type(max_response_bytes) is not int or max_response_bytes < 1):
+        raise CompositionUnavailable('explicit local reminder read host required')
+    resolve = trip_resolver(database, provision=True)
+    checker = account_checker_for(Path(auth_dir), database, selected_subjects=selected_subjects)
+    boundary = Boundary(checker, resolve, structured=True, calendar=True, rich=True)
+    return _routes(app, boundary, max_response_bytes=max_response_bytes, clock=clock, facts=facts)
+
+
+def _routes(app, boundary, *, max_response_bytes, clock=None, facts=None):
+    """The route over a boundary: `boundary.with_operation(token, encode)` runs `encode(context)` as the token's owner,
+    `context.detail(trip_id)` giving that owner's trip or None."""
+    now = clock or (lambda: datetime.now(reminders.BEIJING))
+
+    @app.get(PATH)
+    async def read(request: Request):
+        if not enabled():
+            raise HTTPException(status_code=404)  # the same answer as a path that is not registered
+        token = _token(request)
+        if token is None:
+            return _error(request, 401, 'ACCESS_DENIED', 'access', 'failed', 'do_not_retry')
+        pairs = list(request.query_params.multi_items())
+        query = dict(pairs)
+        try:
+            if len(query) != len(pairs) or set(query) != {'trip_id', 'kinds'}:
+                raise ValueError('exact trip and kinds query required')
+            identifier(query['trip_id'])
+            kinds = parse_kinds(query['kinds'])
+        except ValueError:
+            return _error(request, 400, 'INVALID_INPUT', 'input', 'failed', 'do_not_retry')
+
+        def operation():
+            def encode(context):
+                trip = context.detail(query['trip_id'])
+                content = None if trip is None else json.loads(trip.content)
+                found = []
+                if content is not None and content.get('content_version') in CONTENT_VERSIONS:
+                    found = reminders.triggers({'trip_id': trip.trip_id, 'content': content}, facts or _bundled_facts(),
+                                               now(), kinds)
+                raw = compact(dict(version=VERSION, request_id=request.state.request_id, trip_id=query['trip_id'],
+                                   trip_version=None if trip is None else trip.version,
+                                   triggers=[t.record() for t in found]))
+                if len(raw) > max_response_bytes:
+                    raise Denied('reminder private response exceeds bound')
+                return raw
+            return boundary.with_operation(token, encode)
+
+        try:
+            return Response(content=await run_in_threadpool(operation), media_type='application/json')
+        except Exception:
+            return _error(request, 503, 'TRIP_UNAVAILABLE', 'dependency', 'unknown', 'retry_safe_read')
+
+    return app
