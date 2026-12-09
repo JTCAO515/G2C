@@ -765,6 +765,59 @@ class Failure(unittest.TestCase):
                              ports(['', ''], state=state))
         self.assertEqual(result.reply.cards[0].original, 'My passport *** and phone ***, how do I get to the Bund by taxi?')
 
+    def test_a_number_split_by_unusual_spaces_dashes_or_written_in_other_digits_is_still_hidden(self):
+        """#2881: the card is read by a stranger. A number does not slip past by its separators or its digits."""
+        from cj_api.lio_harness.failure import masked
+        from cj_api.lio_harness.fold import fold
+        separators = {'no-break space': '\u00a0', 'ideographic space': '\u3000', 'narrow no-break space': '\u202f',
+                      'zero-width space': '\u200b', 'soft hyphen': '\u00ad', 'en dash': '\u2013',
+                      'non-breaking hyphen': '\u2011', 'word joiner': '\u2060', 'minus sign': '\u2212',
+                      'figure dash': '\u2012', 'em dash': '\u2014', 'full-width hyphen': '\uff0d'}
+        # Each reads as the plain character it stands for: a space, a dash, or nothing at all.
+        plain = {'\u00a0': ' ', '\u3000': ' ', '\u202f': ' ', '\u200b': '', '\u00ad': '', '\u2013': '-', '\u2011': '-',
+                 '\u2060': '', '\u2212': '-', '\u2012': '-', '\u2014': '-', '\uff0d': '-'}
+        for name, sep in separators.items():
+            for text in (f'Call me on 138{sep}0000{sep}0000 please', f'Call me on +86{sep}138{sep}0000{sep}0000.',
+                         f'My passport E1234{sep}5678, how do I get to the Bund?', f'电话138{sep}0000{sep}0000，护照E1234{sep}5678丢了',
+                         f'mail alex{sep}.smith@example.com about it'):
+                # Hidden exactly as the same message written with the plain character, and no digit is left.
+                # (What is not hidden keeps its own character, so compare after the same replacement.)
+                self.assertEqual(masked(text).replace(sep, plain[sep]), masked(text.replace(sep, plain[sep])), (name, text))
+                self.assertFalse(any(ch.isdigit() for ch in masked(text)), (name, text))
+                self.assertEqual(masked(masked(text)), masked(text), (name, text))
+        self.assertEqual(masked('Call me on 138\u00a00000\u00a00000 please'), 'Call me on *** please')
+        self.assertEqual(masked('My passport E1234\u200b5678, how do I get to the Bund?'), 'My passport ***, how do I get to the Bund?')
+        self.assertEqual(masked('电话138\u20130000\u20130000，护照E1234\u00ad5678丢了'), '电话***，护照***丢了')
+        digits = {'Arabic-Indic': '٠١٢٣٤٥٦٧٨٩', 'Extended Arabic-Indic': '۰۱۲۳۴۵۶۷۸۹', 'Devanagari': '०१२३४५६७८९',
+                  'Bengali': '০১২৩৪৫৬৭৮৯', 'full-width': '０１２３４５６７８９', 'mathematical bold': '𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗'}
+        for name, ten in digits.items():
+            def write(number):
+                return ''.join(ten[int(ch)] if ch.isdigit() else ch for ch in number)
+            for text, shown in (
+                    (f'Call me on {write("138 0000 0000")} please', 'Call me on *** please'),
+                    (f'My passport E{write("12345678")}, how do I get to the Bund?', 'My passport ***, how do I get to the Bund?'),
+                    (f'我的电话是{write("138-0000-0000")}，护照 E{write("12345678")}', '我的电话是***，护照 ***'),
+                    (f'call {write("138")}\u00a0{write("0000")}\u200b{write("0000")} now', 'call *** now')):
+                self.assertEqual(masked(text), shown, (name, text))
+                self.assertEqual(masked(masked(text)), masked(text), (name, text))
+        # An address keeps nothing of itself once a dropped character is inside it.
+        self.assertEqual(masked('mail alex\u200b.smith@exa\u00admple.com about it'), 'mail *** about it')
+        self.assertEqual(masked('mail ａｌｅｘ＠ｅｘａｍｐｌｅ．ｃｏｍ about it'), 'mail *** about it')
+        # A space inside an address splits it, as it does for an ASCII space: the part with the @ is still hidden.
+        self.assertEqual(masked('mail alex\u00a0smith@example.com'), 'mail alex\u00a0***')
+        # What is not hidden is shown exactly as written, unusual characters and all.
+        self.assertEqual(masked('Hi\u00a0there\u200b, call 138\u00a00000\u00a00000 or ask at gate\u2011B12'),
+                         'Hi\u00a0there\u200b, call *** or ask at gate\u2011B12')
+        # Ordinary messages are left alone: times, prices, ranges, line numbers, dates with few digits, other scripts.
+        for text in ('Open 9:00–17:00, tickets 60–80 yuan', '开放时间 9:00－17:00，门票60—80元', 'Line\u00a02 – East Nanjing Road',
+                     '地铁２号线到南京东路，约１５分钟', '2026年12月10日下午3点', 'Room ٣٠٢ on floor ٣', 'ধন্যবাদ, ১০ মিনিট',
+                     'Take line 10 at 9:30 in 2026, gate B12', '外滩\u3000南京东路\u3000人民广场', 'Gate A\u2013C, 3\u00a0min walk',
+                     'ﬁve minutes', 'Ⅻ', '①号口出'):
+            self.assertEqual(masked(text), text, text)
+        # fold keeps the way back: every folded character points at the character it came from.
+        folded, origin = fold('a\u200b١\u00a0ﬁ\u2011Ｚ')
+        self.assertEqual((folded, origin), ('a1 fi-Z', [0, 2, 3, 4, 4, 5, 6]))
+
     def test_a_refused_message_is_not_put_on_a_card(self):
         from cj_api.lio_harness import failure
         refused = ModelTurn('', finish='content_filter')
