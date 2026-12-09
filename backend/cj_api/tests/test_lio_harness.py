@@ -6,6 +6,7 @@ from datetime import date
 import json
 import re
 import unittest
+from urllib.parse import urlsplit
 
 from cj_api.lio_harness import TurnRequest, TurnState, handle_turn, harness_enabled
 from cj_api.lio_harness import context as context_module
@@ -1005,7 +1006,14 @@ class Failure(unittest.TestCase):
         self.assertTrue(result.reply.text.startswith(failure.OFFICIAL_LEAD['en']))
         urls = [source.url for source in result.reply.sources if source.url]
         self.assertTrue(urls and all(url in result.reply.text for url in urls))
-        self.assertTrue(all(url.startswith('https://www.nia.gov.cn/') for url in urls), urls)
+        # Official government hosts only (the app's LioArrivalRules.isOfficial): NIA, MFA, embassies, consulates.
+        def official(url):
+            parts = urlsplit(url)
+            host = parts.hostname or ''
+            return parts.scheme == 'https' and (host == 'gov.cn' or host.endswith('.gov.cn'))
+        for bad in ('https://evilgov.cn/x', 'https://gov.cn.example.com/x', 'http://www.nia.gov.cn/x', 'https:///x'):
+            self.assertFalse(official(bad), bad)
+        self.assertTrue(all(official(url) for url in urls), urls)
         self.assertEqual(result.reply.cards, ())
 
     def test_an_emergency_keeps_only_the_reviewed_lines(self):
