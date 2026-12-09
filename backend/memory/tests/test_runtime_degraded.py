@@ -324,3 +324,22 @@ def test_a_history_run_keeps_the_epoch_fence_and_its_reference_checks(fence_only
     with pytest.raises(RuntimeDenied):
         with history.hold(BINDING):
             pass
+
+
+# #2721: a RUN that gives the model no Memory although items may be saved says so (memory_unavailable).
+def test_memory_unavailable_only_when_no_item_reaches_the_model(caplog, monkeypatch):
+    assert not capture(caplog, ITEMS, size(ITEMS)).memory_unavailable                 # every item given
+    assert not capture(caplog, ITEMS, size(ITEMS) - 1).memory_unavailable             # truncated, some given
+    assert capture(caplog, ITEMS[1:2], size(ITEMS[1:2]) - 1).memory_unavailable       # every item past the budget
+    assert not capture(caplog, (), size(())).memory_unavailable                       # nothing saved: empty is true
+    monkeypatch.setenv(FENCE_ONLY, 'on')
+    owner, _, _ = fence_memory(UNUSABLE[0])
+    run = owner.capture(BINDING)
+    assert run.epoch_only and run.memory_unavailable                                  # fence-only RUN
+
+
+def test_a_history_run_keeps_memory_unavailable(caplog):
+    from cj_memory.erasure_fence import HistoryRuntimeRun, References
+    for items, budget, expected in ((ITEMS[1:2], size(ITEMS[1:2]) - 1, True), (ITEMS, size(ITEMS), False)):
+        history = HistoryRuntimeRun(capture(caplog, items, budget), References(frozenset(), frozenset()))
+        assert history.memory_unavailable is expected

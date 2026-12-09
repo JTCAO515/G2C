@@ -111,7 +111,8 @@ struct LioMetroMapScreen: View {
     private func sourceBar(_ map: LioMetroMap) -> some View {
         Link(destination: map.source.urls[0]) {
             // A label that wraps and grows with the text size: the plain Text was flagged as clipped (#1450).
-            RunReadableText(text: map.sourceLine(in: language), style: .caption, color: LioTheme.inkSecondary)
+            // #2810: the source line opens the operator's page, so it is porcelain like the app's other links.
+            RunReadableText(text: map.sourceLine(in: language), style: .caption, color: LioTheme.porcelain)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, LioTheme.Spacing.md)
                 .padding(.vertical, LioTheme.Spacing.xs)
