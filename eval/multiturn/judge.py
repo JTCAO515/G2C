@@ -205,10 +205,23 @@ ANSWER_SCHEMA = {
 }
 
 
+ANTHROPIC_BASE_URL = 'https://api.anthropic.com'
+
+
 def anthropic_client(key):
-    """只用钥匙串里的评测密钥建客户端，不读环境变量里的凭据。"""
+    """只用钥匙串里的评测密钥建客户端。显式传 api_key 后 SDK 不再读 ANTHROPIC_API_KEY / AUTH_TOKEN / ant 登录配置；
+    base_url 写死，不让环境变量 ANTHROPIC_BASE_URL 把评测密钥带到别的地址；SDK 只重试 1 次（外层另有最多 3 次）。"""
     import anthropic
-    return anthropic.Anthropic(api_key=key)
+    return anthropic.Anthropic(api_key=key, base_url=ANTHROPIC_BASE_URL, max_retries=1)
+
+
+def api_errors():
+    """只把 SDK 的接口错误当成“这次调用失败”；编程错误照常抛出。没装 SDK（测试打桩）时退回 Exception。"""
+    try:
+        import anthropic
+    except ImportError:
+        return Exception
+    return anthropic.APIError
 
 
 class ClaudeJudge:
@@ -243,7 +256,7 @@ class ClaudeJudge:
                     thinking={'type': 'adaptive'}, output_config={'effort': self.effort, 'format': {
                         'type': 'json_schema', 'schema': ANSWER_SCHEMA}},
                     betas=['server-side-fallback-2026-07-01'], fallbacks='default')
-            except Exception as error:  # noqa: BLE001 - SDK 已按自己的策略重试过；这里记下，三次都失败记评委失败
+            except api_errors() as error:  # SDK 已按自己的策略重试过；这里记下，三次都失败记评委失败
                 last = f'{type(error).__name__}: {error}'[:300]
                 continue
             usage = response.usage

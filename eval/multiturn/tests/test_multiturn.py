@@ -1,6 +1,7 @@
 """多轮回归集与执行器的单元测试（#2647），不需要数据库和模型。"""
 from decimal import Decimal
 import json
+import sys
 import os
 import tempfile
 import unittest
@@ -1040,6 +1041,25 @@ class PanelJudgeTest(unittest.TestCase):
         got = ClaudeJudge('claude-opus-5-5', 'k', client=Client()).judge({'history': [], 'state': {}}, turn, 'a', questions)
         self.assertEqual(got.cost_cny, (2000 * CLAUDE_FALLBACK_PRICE[0] + 150 * CLAUDE_FALLBACK_PRICE[1]) / Decimal(1_000_000))
         self.assertEqual(got.tokens, {'prompt_tokens': 2000, 'completion_tokens': 150})
+
+    def test_anthropic_client_pins_key_base_url_and_retries(self):
+        import types
+        from unittest.mock import patch
+        from eval.multiturn.judge import ANTHROPIC_BASE_URL, anthropic_client, api_errors
+        made = []
+        fake = types.ModuleType('anthropic')
+        fake.Anthropic = lambda **kwargs: made.append(kwargs) or 'client'
+
+        class APIError(Exception):
+            pass
+
+        fake.APIError = APIError
+        with patch.dict(sys.modules, {'anthropic': fake}), \
+                patch.dict(os.environ, {'ANTHROPIC_BASE_URL': 'https://proxy.example', 'ANTHROPIC_API_KEY': 'other'}):
+            self.assertEqual(anthropic_client('eval-key'), 'client')
+            self.assertIs(api_errors(), APIError)
+        self.assertEqual(made, [{'api_key': 'eval-key', 'base_url': ANTHROPIC_BASE_URL, 'max_retries': 1}])
+        self.assertEqual(ANTHROPIC_BASE_URL, 'https://api.anthropic.com')
 
 
 if __name__ == '__main__':
