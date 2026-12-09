@@ -10,6 +10,7 @@ struct LioTripCanvasMapView<Layer: LioTripMapLayer>: View {
     @State private var selected: String?
 
     private var input: LioTripMapInput { LioTripMapInput(canvas: canvas, language: language) }
+    private var byDay: Bool { LioRedesignFlags.current[.placeImages] }
 
     /// The name of the point with `id` in `canvas`, or nil when there is no such point (or no selection).
     static func name(ofPoint id: String?, in canvas: LioTripCanvas, language: LioLanguage) -> String? {
@@ -19,9 +20,20 @@ struct LioTripCanvasMapView<Layer: LioTripMapLayer>: View {
 
     private var selectedName: String? { Self.name(ofPoint: selected, in: canvas, language: language) }
 
+    private var initialDay: Int? {
+        let days = canvas.segments.flatMap(\.days)
+        return LioTripMapDays.initialDay(dates: days.map(\.date), numbers: days.indices.map { $0 + 1 },
+                                         today: LioTripDay(date: .now))
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            LioTripMapView(input: input, language: language, selectedPointID: selected, layer: layer) { selected = $0 }
+            if byDay {
+                // #2695: with `RDPlaceImages` on, one day at a time, starting on today.
+                LioTripMapByDay(input: input, language: language, layer: layer, initialDay: initialDay, selected: $selected)
+            } else {
+                LioTripMapView(input: input, language: language, selectedPointID: selected, layer: layer) { selected = $0 }
+            }
             if let selectedName {
                 Text(selectedName)
                     .font(.headline).foregroundStyle(LioTheme.ink)

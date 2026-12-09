@@ -1,0 +1,94 @@
+"""handle_turn: one traveler message through the eight steps (docs/design/lio-harness-interfaces.md §2).
+
+1 load state · 2 safety gate · 3 route · 4 assemble · 5 tool loop · 6 verify · 7 compose · 8 commit and trace.
+A turn the new chain does not take yet (planning, or a program intent with no handler) comes back `declined` before
+any model call, and the host hands the same message to the old chain unchanged.
+"""
+import hashlib
+
+from . import VERSION
+from .compose import compose
+from .context import assemble
+from .facts import collect_cards
+from .failure import GiveConservative, conservative_text, decide
+from .gate import fixed_lines, safety_gate
+from .intents import TABLE_VERSION
+from .loop import run_loop
+from .packs import PACKS
+from .prompt import PROMPT_VERSION
+from .router import route_intent
+from .data import Reply, TurnResult
+from .verify import verify
+
+
+def _about_lio(request, state):
+    from cj_message.lio_context import greeting_reply, self_description
+    text = self_description(request.text, request.locale) or greeting_reply(request.text, request.locale)
+    return None if text is None else Reply(text)
+
+
+BUILT_IN_PROGRAMS = {'about_lio': _about_lio}
+
+
+def _trace(request, gate, route):
+    packs = [key for key in (route.intent.pack, *route.intent.aux_packs) if key]
+    return dict(chain=VERSION, prompt=PROMPT_VERSION, intents=TABLE_VERSION, run_id=request.run_id,
+                message_id=request.message_id, locale=request.locale,
+                gate=dict(risk=gate.risk, keys=list(gate.keys)),
+                route=dict(intent=route.intent.key, channel=route.intent.channel, by=route.by, missing=list(route.missing),
+                           packs={key: PACKS[key].version for key in packs}, step_limit=route.intent.step_limit,
+                           effort=route.intent.effort, contract=route.intent.contract))
+
+
+def _finish(ports, request, result):
+    if result.handled:
+        ports.state.commit(request, result)
+    if ports.trace is not None:
+        ports.trace.record(result.trace)
+    return result
+
+
+def handle_turn(request, ports, *, disabled_checks=frozenset()):
+    state = ports.state.load(request)
+    gate = safety_gate(request, state)
+    route = route_intent(request, state, gate, classify=ports.classify, memory_intent=ports.memory_intent)
+    trace = _trace(request, gate, route)
+    channel = route.intent.channel
+    if channel == 'legacy':
+        return _finish(ports, request, TurnResult('declined', reason='legacy_intent', trace=dict(trace, outcome='declined')))
+    if channel == 'program':
+        program = {**BUILT_IN_PROGRAMS, **ports.programs}.get(route.intent.key)
+        reply = program(request, state) if program is not None else None
+        if reply is None:
+            return _finish(ports, request, TurnResult('declined', reason='no_program', trace=dict(trace, outcome='declined')))
+        return _finish(ports, request, TurnResult('reply', reply, trace=dict(trace, outcome='program')))
+    lead = fixed_lines(request) if channel == 'fixed' else ''
+    cards = collect_cards(request, state, route)
+    context = assemble(request, state, route, ports.tools.definitions(), cards)
+    trace.update(
+        sections=[dict(number=s.number, name=s.name, chars=len(s.text), private=s.private,
+                       sha256=hashlib.sha256(s.text.encode('utf-8', 'surrogatepass')).hexdigest(),
+                       text=s.text) for s in context.sections],
+        prefix_key=context.prefix_key(), cards=[card.key for card in cards], calls=[], attempts=[])
+    attempt, effort, ran, sources = 0, None, [], []
+    while True:
+        draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran)
+        sources += draft.sources
+        results = verify(draft, request, state, route, cards, disabled=disabled_checks)
+        problems = [problem for result in results for problem in result.problems]
+        trace['attempts'].append(dict(steps=draft.steps, finish=draft.finish, tools=list(draft.tool_names),
+                                      checks=[dict(key=r.key, passed=r.passed, codes=[p.code for p in r.problems]) for r in results]))
+        if not problems:
+            reply = compose(draft.text, lead=lead, draft_sources=sources, cards=cards)
+            trace['outcome'] = 'answered' if attempt == 0 else 'answered_after_retry'
+            break
+        action = decide(attempt, problems)
+        if isinstance(action, GiveConservative):
+            # A fixed lead already is the reviewed answer; without one the traveler gets the plain conservative text.
+            reply = compose('' if lead else conservative_text(request), lead=lead, cards=cards if lead else (), conservative=True)
+            trace['outcome'] = 'conservative'
+            break
+        context = context.with_feedback(draft, action.feedback)
+        effort = action.effort or effort
+        attempt += 1
+    return _finish(ports, request, TurnResult('reply', reply, trace=trace))

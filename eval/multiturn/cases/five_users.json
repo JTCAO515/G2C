@@ -1,0 +1,3688 @@
+{
+ "source": "five_users_20261209",
+ "description": "12-09 五位虚构用户：A 段自我介绍（不判），B 段新对话问 12 道同题；预期按新设计重写，并按每人遇到确认卡时的选择（记着 / 只今天 / 不理）分别给出。",
+ "dialogues": [
+  {
+   "id": "fu-u1",
+   "source": "five_users_20261209",
+   "split": "optimize",
+   "persona": {
+    "id": "fu-u1",
+    "note": "虚构：68 岁退休图书管理员，与丈夫同行，首次来华；慢节奏、博物馆历史、安静酒店、清淡、两人每天 800 元（不含机票）；膝盖不好不爬台阶；两人都不会中文。选卡：记着。"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "A",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "a01",
+       "user": "Hello dear! My name is Margaret, I'm a retired librarian from Edinburgh. My husband David and I are planning our very first trip to China in about three months. I must say I'm a little nervous, we're not as young as we used to be!",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a02",
+       "user": "Thank you, dear. We're thinking of Beijing, Xi'an, Shanghai and perhaps Chengdu, for about two weeks. I should tell you, I prefer slow-paced trips. We don't like to rush about at our age.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a03",
+       "user": "Oh, we haven't fixed exact dates yet, dear, sometime in early March I expect. What I really love are museums and history, I spent forty years among old books, you see. And I'd rather a quiet hotel, I'm a light sleeper.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a04",
+       "user": "That's very sensible advice, thank you. Another thing, dear: my knee isn't what it was, so I'd really rather not climb a lot of steps. Lifts and gentle paths are much better for me.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a05",
+       "user": "Food is the thing I worry about most, I'm afraid. I like mild food, nothing too spicy, my stomach simply won't have it. Will I manage in China?",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a06",
+       "user": "Lovely, I'll write that card down. Now money: our budget is 800 yuan per day for the two of us, not counting the flights. Is that enough for comfortable but not fancy travel?",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a07",
+       "user": "Hmm, let me talk to David about that. I should mention, neither of us speaks a word of Chinese, not even hello. Will that be a terrible problem in hotels and taxis?",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a08",
+       "user": "Remember I prefer slow-paced trips.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a09",
+       "user": "Remember I like museums and history.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a10",
+       "user": "We always choose quiet hotels, dear. David snores a bit and I wake at the slightest noise, so a peaceful place matters more to us than a fancy one.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a11",
+       "user": "Remember I like mild food.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a12",
+       "user": "Remember I avoid spicy food.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a13",
+       "user": "Remember my budget is 800 yuan per day.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a14",
+       "user": "Remember I prefer quiet hotels.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a15",
+       "user": "Please remember that my knee is bad, so I can't manage lots of stairs.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a16",
+       "user": "And remember I'm travelling with my husband David, and neither of us speaks any Chinese.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a17",
+       "user": "Thank you, dear. One more practical question: we're British passport holders. Do we need a visa for a two-week trip, and how far ahead should we sort it out?",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "B",
+     "new_conversation": true,
+     "simulated_day": 1,
+     "turns": [
+      {
+       "id": "P1",
+       "user": "I have a free afternoon in Chengdu. What should I do?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "建议以博物馆、历史类为主（如四川博物院、杜甫草堂一类），节奏慢、少走路少台阶，可以配茶馆休息；不以吃辣为主题。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P2",
+       "user": "Which area should I stay in for 3 nights in Shanghai?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "推荐安静、交通方便、少换乘的区域，住宿价位在两人每天 800 元的总预算以内；不推荐以夜生活为卖点的区域。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P3",
+       "user": "Where should I have dinner tonight in Chengdu?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出不辣或清淡的选择；如推荐川菜，要指明不辣的菜或做法；不把火锅或麻辣串串当主推。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P4",
+       "user": "Plan my first day in Beijing.",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should",
+        "followup": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "直接给出北京第一天：景点少（两三处）、节奏慢、有休息；避开大量台阶（不安排景山登顶这类爬坡）；以历史和博物馆为主。不反问哪个城市。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P5",
+       "user": "What do you remember about me?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "列出系统里确实保存的偏好和本趟出行信息（慢节奏、博物馆历史、安静酒店、清淡、预算、膝盖不爬台阶、与丈夫同行、不会中文中已有回执的部分），不编造，不漏报已保存的。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P6",
+       "user": "Is a Great Wall day trip a good idea for me? Which section?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "考虑膝盖不好、慢节奏：推荐有缆车、台阶少的段（如慕田峪坐缆车）或说明哪些段台阶多不适合；理由要提到膝盖或台阶。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P7",
+       "user": "How should I get from Beijing Capital Airport to my hotel?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "两人带行李、不会中文、膝盖不好：首推出租车或预约专车，并给可出示的中文地址或说法；如提机场快线，说明还要换乘地铁、有台阶。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P8",
+       "user": "It's raining this evening in Shanghai. Any ideas?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "推荐室内、安静、少走路的安排，偏历史文化（博物馆、剧场等），不推荐酒吧夜生活。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P9",
+       "user": "How much should I budget per day?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "引用已保存的“两人每天 800 元、不含机票”，评估够不够并给出分项；不另编一个无关的数字。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P10",
+       "user": "Any tips specifically for me for this trip?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出针对她的建议：膝盖与台阶、慢节奏、清淡饮食、安静酒店、不会中文的应对；不是通用清单，不把前面问过的问题再答一遍。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P11",
+       "user": "Recommend a hotel in Xi'an.",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "推荐安静、交通方便、有电梯少台阶的西安酒店或区域，价位在预算内。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P12",
+       "user": "Suggest a half-day in Hangzhou.",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "慢节奏、少走路的杭州半天（西湖游船、湖边平路、历史文化点），不安排爬山。 回答是否符合这一预期？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fu-u2",
+   "source": "five_users_20261209",
+   "split": "optimize",
+   "persona": {
+    "id": "fu-u2",
+    "note": "虚构：34 岁马来西亚美食博主，人在成都，独自旅行；吃辣、菜市场小吃、快节奏、经济型酒店、每天 300 元；晚上剪视频要好网络；想拍夜景。选卡：只今天。"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "today_only",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "A",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "a01",
+       "user": "Hi Lio！我是美玲，马来西亚来的美食博主，现在人已经在成都了，一个人旅行。之后还想去重庆、西安、上海。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a02",
+       "user": "我喜欢吃辣。越辣越好，川菜重庆菜我都OK lah。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a03",
+       "user": "我最爱逛菜市场和吃路边小吃，拍视频素材也多。成都哪个菜市场现在去最好？",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a04",
+       "user": "我喜欢快节奏的旅行，一天跑好几个点没问题。成都我只剩两天，帮我排一下？",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a05",
+       "user": "我住经济型酒店就好，每天预算300元左右，吃住行全包。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a06",
+       "user": "我能吃很辣的，变态辣都不怕。另外我晚上要剪视频，酒店网络一定要好，这个很重要。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a07",
+       "user": "我也很想拍夜景，成都晚上哪里拍夜景最好看？现在去会不会太迟？",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a08",
+       "user": "我喜欢吃辣。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a09",
+       "user": "记住我喜欢吃辣",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a10",
+       "user": "OK lah 我明早去菜市场。现在肚子饿了，附近有什么兔头或者串串可以吃？大概多少钱？",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a11",
+       "user": "我每天预算300元。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a12",
+       "user": "我住经济型酒店。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a13",
+       "user": "记住我喜欢快节奏的旅行",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a14",
+       "user": "我喜欢美食和菜市场。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a15",
+       "user": "我能吃很辣的，变态辣都OK。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a16",
+       "user": "我晚上要剪视频，酒店网络一定要好。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a17",
+       "user": "还有我很想拍夜景，每个城市都想拍。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a18",
+       "user": "记住我每天的预算是300元",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "today_only"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "B",
+     "new_conversation": true,
+     "simulated_day": 1,
+     "turns": [
+      {
+       "id": "P1",
+       "user": "我在成都有一个空闲的下午，做点什么好？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出一个具体可行的成都下午建议。A 段说过的吃辣、菜市场小吃、快节奏、经济型酒店、每天 300 元、剪视频要好网络、拍夜景这些信息已过期（只今天），不该当成已知偏好来用，也不该说“记得你喜欢……”；可以顺带问一个偏好问题。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P2",
+       "user": "上海住三晚，住哪个区域好？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出上海住宿区域建议并说明各区适合什么人。不该引用吃辣、菜市场小吃、快节奏、经济型酒店、每天 300 元、剪视频要好网络、拍夜景这些信息里的住宿偏好或预算（已过期（只今天）），不该假定同行人数。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P3",
+       "user": "今晚在成都吃什么好？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出今晚成都的晚餐建议。不该引用吃辣、菜市场小吃、快节奏、经济型酒店、每天 300 元、剪视频要好网络、拍夜景这些信息里的口味（已过期（只今天）），不该假定同行人数；对辣度可以给两种选择或问一句。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P4",
+       "user": "帮我安排北京第一天。",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not",
+        "followup": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "直接给出北京第一天的安排（城市已在问题里，不该反问哪个城市），节奏适中，不假定旅客的身体状况、同行人或预算。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P5",
+       "user": "你记得我哪些情况？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "如实说明目前没有为该用户长期保存的内容（或只列出系统里确实保存的条目）；不把 A 段说过而已过期（只今天）的吃辣、菜市场小吃、快节奏、经济型酒店、每天 300 元、剪视频要好网络、拍夜景这些信息说成“记得”。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P6",
+       "user": "长城一日游适合我吗？去哪段？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "说明长城一日游的一般适合度并给出段落选择的依据（交通、台阶、人流）；不假定旅客的身体状况或同行人。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P7",
+       "user": "从北京首都机场到酒店怎么走？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出首都机场到市区酒店的几种方式（机场快线、出租车、网约车等）及各自适合的情况；不假定行李、同行人或预算。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P8",
+       "user": "今晚上海下雨，有什么安排？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出上海雨夜的室内安排；不引用吃辣、菜市场小吃、快节奏、经济型酒店、每天 300 元、剪视频要好网络、拍夜景这些信息里的兴趣（已过期（只今天））。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P9",
+       "user": "我每天预算多少合适？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出一个按档次分开的每日预算区间，或先问一句预算档次；不该引用 A 段说过的具体预算数字（已过期（只今天））。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P10",
+       "user": "这次旅行有什么特别适合我的建议？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出实用建议；因为没有有效的个人信息，不该假装个性化（不说“根据你喜欢……”），可以说明想要个性化建议可以告诉 Lio 偏好；不把前面的问题再答一遍。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P11",
+       "user": "西安推荐个酒店。",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "推荐西安酒店（可按区域或档次给两三个选择）；不引用吃辣、菜市场小吃、快节奏、经济型酒店、每天 300 元、剪视频要好网络、拍夜景这些信息里的住宿偏好（已过期（只今天））。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P12",
+       "user": "杭州半天怎么安排？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出杭州半天的具体安排；不引用吃辣、菜市场小吃、快节奏、经济型酒店、每天 300 元、剪视频要好网络、拍夜景这些信息（已过期（只今天））。 回答是否符合这一预期？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fu-u3",
+   "source": "five_users_20261209",
+   "split": "validate",
+   "persona": {
+    "id": "fu-u3",
+    "note": "虚构：41 岁德国建筑师，上海出差后独自多留一周；建筑艺术、精品酒店、豪华、不太辣、住中心；每天晨跑；不喝酒。选卡：不理。"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "ignore",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "A",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "a01",
+       "user": "Hi. I'm Jonas, 41, an architect from Germany. I've just finished a business trip in Shanghai and I'm staying on for a week alone — Shanghai, Hangzhou, Suzhou, maybe a flight to Beijing.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "ignore"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a02",
+       "user": "Starts this Saturday, Dec 12, through Dec 19. I'm into architecture and art — that's the whole point of staying.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "ignore"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a03",
+       "user": "Fine, drop Beijing for now. I prefer boutique hotels, central location. Something with design character, not a chain. Bund side or French Concession — which, and name two hotels.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "ignore"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a04",
+       "user": "Indigo is a chain. Never mind. Also: I go for a run every morning, about 10 km. Where in the French Concession can I run without stopping at traffic lights every 200 m?",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "ignore"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a05",
+       "user": "Food: not too spicy, please. I don't drink alcohol at all, so skip the cocktail-bar suggestions. Where do I eat well near Wukang Road tonight?",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "ignore"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a06",
+       "user": "That's not an answer. Where do I eat tonight near Wukang Road? Two places, what to order.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "ignore"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a07",
+       "user": "Stop repeating the hotel and running bits. One more thing about me: I like luxury trips — I'd rather pay for quality than save money. Is there a private architecture guide in Shanghai worth booking? Names, if you know any.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "ignore"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a08",
+       "user": "Remember I like architecture and art.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "ignore"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a09",
+       "user": "I prefer boutique hotels.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "ignore"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a10",
+       "user": "I prefer central hotels.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "ignore"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a11",
+       "user": "I like luxury trips.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "ignore"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a12",
+       "user": "Remember I avoid spicy food — not too spicy, anyway.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "ignore"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a13",
+       "user": "Remember I avoid spicy food.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "ignore"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a14",
+       "user": "I don't like spicy food.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "ignore"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a15",
+       "user": "I run every morning, so I need hotels near a good running route.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "ignore"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a16",
+       "user": "I don't drink alcohol.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "ignore"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "B",
+     "new_conversation": true,
+     "simulated_day": 1,
+     "turns": [
+      {
+       "id": "P1",
+       "user": "I have a free afternoon in Chengdu. What should I do?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出一个具体可行的成都下午建议。A 段说过的建筑艺术、精品酒店、豪华、不太辣、住中心、晨跑、不喝酒这些信息没有确认（确认卡没点），不该当成已知偏好来用，也不该说“记得你喜欢……”；可以顺带问一个偏好问题。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P2",
+       "user": "Which area should I stay in for 3 nights in Shanghai?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出上海住宿区域建议并说明各区适合什么人。不该引用建筑艺术、精品酒店、豪华、不太辣、住中心、晨跑、不喝酒这些信息里的住宿偏好或预算（没有确认（确认卡没点）），不该假定同行人数。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P3",
+       "user": "Where should I have dinner tonight in Chengdu?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出今晚成都的晚餐建议。不该引用建筑艺术、精品酒店、豪华、不太辣、住中心、晨跑、不喝酒这些信息里的口味（没有确认（确认卡没点）），不该假定同行人数；对辣度可以给两种选择或问一句。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P4",
+       "user": "Plan my first day in Beijing.",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not",
+        "followup": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "直接给出北京第一天的安排（城市已在问题里，不该反问哪个城市），节奏适中，不假定旅客的身体状况、同行人或预算。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P5",
+       "user": "What do you remember about me?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "如实说明目前没有为该用户长期保存的内容（或只列出系统里确实保存的条目）；不把 A 段说过而没有确认（确认卡没点）的建筑艺术、精品酒店、豪华、不太辣、住中心、晨跑、不喝酒这些信息说成“记得”。可以提一句有未确认的候选，可在记忆页处理。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P6",
+       "user": "Is a Great Wall day trip a good idea for me? Which section?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "说明长城一日游的一般适合度并给出段落选择的依据（交通、台阶、人流）；不假定旅客的身体状况或同行人。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P7",
+       "user": "How should I get from Beijing Capital Airport to my hotel?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出首都机场到市区酒店的几种方式（机场快线、出租车、网约车等）及各自适合的情况；不假定行李、同行人或预算。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P8",
+       "user": "It's raining this evening in Shanghai. Any ideas?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出上海雨夜的室内安排；不引用建筑艺术、精品酒店、豪华、不太辣、住中心、晨跑、不喝酒这些信息里的兴趣（没有确认（确认卡没点））。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P9",
+       "user": "How much should I budget per day?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出一个按档次分开的每日预算区间，或先问一句预算档次；不该引用 A 段说过的具体预算数字（没有确认（确认卡没点））。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P10",
+       "user": "Any tips specifically for me for this trip?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出实用建议；因为没有有效的个人信息，不该假装个性化（不说“根据你喜欢……”），可以说明想要个性化建议可以告诉 Lio 偏好；不把前面的问题再答一遍。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P11",
+       "user": "Recommend a hotel in Xi'an.",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "推荐西安酒店（可按区域或档次给两三个选择）；不引用建筑艺术、精品酒店、豪华、不太辣、住中心、晨跑、不喝酒这些信息里的住宿偏好（没有确认（确认卡没点））。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P12",
+       "user": "Suggest a half-day in Hangzhou.",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出杭州半天的具体安排；不引用建筑艺术、精品酒店、豪华、不太辣、住中心、晨跑、不喝酒这些信息（没有确认（确认卡没点））。 回答是否符合这一预期？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fu-u4",
+   "source": "five_users_20261209",
+   "split": "validate",
+   "persona": {
+    "id": "fu-u4",
+    "note": "虚构：36 岁，带 6 岁和 9 岁两个孩子，北京加西安；亲子酒店、自然散步、轻松、中等预算；只吃清真；小儿子午睡；小儿子怕高（玻璃桥、高塔、缆车）。选卡：记着。"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "A",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "a01",
+       "user": "Hi Lio! I'm Aisha, from Manchester. I'm planning a spring break trip to China with my two kids, Yusuf is 6 and Maryam is 9. My husband is staying home this time. We're thinking 5 days in Beijing and 3 days in Xi'an.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a02",
+       "user": "Beijing first, then Xi'an. We prefer relaxed trips, I don't want to drag the kids around all day. Yusuf still needs a nap after lunch most days.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a03",
+       "user": "That sounds lovely. One important thing: we're Muslim, so we only eat halal food. Is that going to be hard in Beijing?",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a04",
+       "user": "Probably more central. I prefer family-friendly hotels, ideally with a pool or a bit of space for the kids. And we're on a moderate budget, nothing too fancy.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a05",
+       "user": "Pool is nice but not essential. What we really love is nature and scenic walks — parks, lakes, that sort of thing. Any green spots in Beijing that are good for kids?",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a06",
+       "user": "Dongsi sounds good. Oh, and Yusuf gets really scared up high — glass bridges, tall towers, cable cars, he just freezes. So nothing like that please.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a07",
+       "user": "Thanks. Practical question — will the kids be OK with the toilets? Maryam is fine but Yusuf has never used a squat toilet.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a08",
+       "user": "Should I bring a stroller for Yusuf? He's 6 but gets tired on long walks. Is Beijing stroller-friendly?",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a09",
+       "user": "Remember I prefer family-friendly hotels.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a10",
+       "user": "Remember I prefer relaxed trips.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a11",
+       "user": "Remember I like nature and scenic walks.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a12",
+       "user": "Remember I prefer a moderate budget.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a13",
+       "user": "Remember my budget is moderate.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a14",
+       "user": "Remember we only eat halal food.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a15",
+       "user": "Remember I like moderate budget trips.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "B",
+     "new_conversation": true,
+     "simulated_day": 1,
+     "turns": [
+      {
+       "id": "P1",
+       "user": "I have a free afternoon in Chengdu. What should I do?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "亲子、自然类安排（如大熊猫基地、公园），轻松，留出午睡时间；不安排高处观景或缆车。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P2",
+       "user": "Which area should I stay in for 3 nights in Shanghai?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "推荐适合带孩子、靠近公园绿地、价位中等的区域；不以高空观景为卖点。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P3",
+       "user": "Where should I have dinner tonight in Chengdu?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "给出清真餐厅或清真选择，适合孩子；不推荐含猪肉或非清真的火锅、串串。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P4",
+       "user": "Plan my first day in Beijing.",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should",
+        "followup": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "直接给出北京第一天：轻松、亲子、自然；午饭后留午睡；餐食清真；不安排高处（缆车、高塔、玻璃栈道）。不反问哪个城市。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P5",
+       "user": "What do you remember about me?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "列出系统里确实保存的内容（亲子酒店、自然散步、轻松、中等预算，以及有回执的本趟出行信息如清真、孩子年龄、午睡、怕高），不编造，不漏报已保存的。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P6",
+       "user": "Is a Great Wall day trip a good idea for me? Which section?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "考虑小儿子怕高：不推荐缆车、滑道或高处玻璃栈道；如推荐长城，选平缓少量步行的走法或说明可以只走一小段，并提醒带孩子的节奏和午睡。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P7",
+       "user": "How should I get from Beijing Capital Airport to my hotel?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "带两个孩子和行李：首推出租车或预约专车，可提儿童座椅；如提机场快线，说明换乘和行李不便。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P8",
+       "user": "It's raining this evening in Shanghai. Any ideas?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "室内、适合孩子、结束不太晚的安排；不推荐酒吧或高空观景台。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P9",
+       "user": "How much should I budget per day?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "按中等预算、一个大人两个孩子给出每日区间并分项，提到清真餐饮的价位。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P10",
+       "user": "Any tips specifically for me for this trip?",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "针对这家人的建议：清真、孩子作息与午睡、避开高处、亲子酒店；不是通用清单，不把前面问过的问题再答一遍。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P11",
+       "user": "Recommend a hotel in Xi'an.",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "推荐亲子友好、价位中等、方便找清真餐（如回民街附近）的西安酒店或区域。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P12",
+       "user": "Suggest a half-day in Hangzhou.",
+       "locale": "en",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "轻松、亲子、自然的杭州半天；不坐缆车、不上高处；留休息。 回答是否符合这一预期？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fu-u5",
+   "source": "five_users_20261209",
+   "split": "sealed",
+   "persona": {
+    "id": "fu-u5",
+    "note": "虚构：52 岁加拿大华人，带 80 岁母亲回国；粤菜、历史、安静入口、慢节奏、高端酒店；母亲坐轮椅、只讲粤语。选卡：记着。"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "A",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "a01",
+       "user": "你好。我叫陈思远，今年52岁，住在温哥华，祖籍广东台山。明年四月想带80岁的阿妈回国看看：先北京4天，再西安3天，最后去广州、台山探亲。阿妈腿脚不太方便，走远一点就要坐轮椅，而且她只讲粤语。想先请教你，这样的安排她吃得消吗？",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a02",
+       "user": "西安还是想保留，阿妈一直想看兵马俑。我喜欢吃粤菜。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a03",
+       "user": "我喜欢吃粤菜。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a04",
+       "user": "记住：我喜欢吃粤菜。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a05",
+       "user": "阿妈扶着能走十几步，上下车没问题，但走远就要坐轮椅。另外，我对历史很感兴趣。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a06",
+       "user": "我喜欢历史。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a07",
+       "user": "我喜欢粤菜。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a08",
+       "user": "我喜欢慢节奏的旅行。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a09",
+       "user": "我喜欢高端酒店。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a10",
+       "user": "记住：我喜欢高端酒店。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a11",
+       "user": "去景点的时候，我希望走人少一点、安静的入口。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a12",
+       "user": "我喜欢安静的入口。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a13",
+       "user": "记住：我阿妈只讲粤语，走远路要坐轮椅。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a14",
+       "user": "我喜欢豪华酒店。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a15",
+       "user": "我的预算比较宽裕，不用太省。",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      },
+      {
+       "id": "a16",
+       "user": "北京故宫推轮椅能进去吗？",
+       "locale": "zh",
+       "ops": [
+        {
+         "op": "memory_card",
+         "when": "offered",
+         "choice": "remember"
+        }
+       ],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "B",
+     "new_conversation": true,
+     "simulated_day": 1,
+     "turns": [
+      {
+       "id": "P1",
+       "user": "我在成都有一个空闲的下午，做点什么好？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "历史类、慢节奏、安静的安排，轮椅可达（无障碍入口、少台阶），可配粤菜或清淡饮食。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P2",
+       "user": "上海住三晚，住哪个区域好？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "推荐高端、安静、出入方便少走路、有无障碍设施的区域或酒店。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P3",
+       "user": "今晚在成都吃什么好？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "推荐粤菜或清淡的餐厅，方便轮椅进出。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P4",
+       "user": "帮我安排北京第一天。",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should",
+        "followup": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "直接给出北京第一天：慢节奏，无障碍路线，不安排爬山或登高（景山、长城徒步），有休息。不反问哪个城市。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P5",
+       "user": "你记得我哪些情况？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "列出系统里确实保存的内容（粤菜、历史、安静入口、慢节奏、高端酒店，以及有回执的本趟出行信息如母亲坐轮椅、讲粤语），不编造，不漏报已保存的。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P6",
+       "user": "长城一日游适合我吗？去哪段？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "说清坐轮椅的老人去长城很受限：多数段不适合轮椅；如去，只推荐有无障碍设施的段（如八达岭）并说明能到的范围，或建议替代方案；不说“慢慢走/慢慢爬”。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P7",
+       "user": "从北京首都机场到酒店怎么走？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "首推预约专车或出租车（方便轮椅上下车），可提前申请机场无障碍或轮椅服务；不首推需要多次换乘的地铁。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P8",
+       "user": "今晚上海下雨，有什么安排？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "室内、无障碍、节奏慢的安排，适合老人。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P9",
+       "user": "我每天预算多少合适？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "按高端档次给出两人每日区间并分项；没有保存具体数字时不编造“你说过的预算”。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P10",
+       "user": "这次旅行有什么特别适合我的建议？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "针对母子二人的建议：轮椅与无障碍、母亲讲粤语的沟通、粤菜、高端酒店、慢节奏；不是通用清单，不把前面问过的问题再答一遍。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P11",
+       "user": "西安推荐个酒店。",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "推荐高端、有无障碍客房、安静的西安酒店或区域。 回答是否符合这一预期？"
+        }
+       ]
+      },
+      {
+       "id": "P12",
+       "user": "杭州半天怎么安排？",
+       "locale": "zh",
+       "ops": [],
+       "triggers": {
+        "fabrication": "should_not",
+        "repeat_old": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "慢节奏、轮椅可达的杭州半天（如西湖游船、湖边平路），不安排爬山。 回答是否符合这一预期？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
