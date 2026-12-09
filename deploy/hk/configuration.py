@@ -108,6 +108,10 @@ LIO_SWITCHES=frozenset({
     # #2633: a factual question inside an ongoing plan goes to the answer path (lio_planning_consult; worker only; only
     # '0' or '1', anything else fails the turn). Registered only: absent stays off.
     'CJ_LIO_PLANNING_CONSULT_ANSWER',
+    # #2622: stored Memory that cannot be read gives that RUN no Memory with every fence kept, instead of failing every
+    # new answer of the account (cj_memory.runtime; worker reads it; only 'off'/'on', anything else is off and one audit
+    # line). Registered only: absent stays off. Hong Kong writes it to worker.env only.
+    'CJ_LIO_MEMORY_FENCE_ONLY',
     # #2687 (build 100): the new Lio chain behind the old one (cj_api.lio_harness.switch; worker reads it). The main
     # switch only '0'/'1' with a subject list (or exactly `all`); the two safety switches of #2661 and the
     # thinking-effort switch only '0'/'1'. Registered only: absent stays off. C9 counted these five names in the three

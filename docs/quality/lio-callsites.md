@@ -49,6 +49,7 @@
 | 18 | 翻译（直连） | — `translation.py` | 文本、语音或图片 | 文本或音频 | `qwen-mt-flash`、`qwen3-asr-flash`、`qwen-vl-ocr`、`qwen3-tts-flash` | `CJ_TRANSLATION_INTERNAL_SUBJECTS_JSON` | 插件，不重选 |
 | 19 | 入境事实裁判（直连，评测） | — `eval/lio_entry_judge.py` | 回答原文加该国政策 | json | `qwen3.8-flash` | 只在评测 | 评测用 |
 | 20 | 多轮回归集评委（直连，评测，#2647） | — `eval/multiturn/judge.py` | 本会话之前各轮、资料、系统状态、本轮问答 | json，逐条 pass/fail | `qwen-max`（DashScope） | 只在评测 | 评测用 |
+| 21 | 调用点对比运行器（直连，评测） | — `eval/callsites/core.py` | 与被评调用点相同（从生产代码导入） | 与被评调用点相同 | 按候选配置 | 只在显式 `--real --max-cost-cny` 时发出 | 评测用（本票） |
 
 另外三种情况：
 - 只接假模型、不上线的出口：`model.needs_preview`（步骤 `model.needs_preview.0`，在 `local_needs_preview.py`）；`eval/smoke.py` 的 `model.tool_turn.0` 是冒烟夹具。
@@ -66,7 +67,35 @@
 
 ## 4. 对比结果
 
-（待填。）每个要定的调用点用同一套题，在每个候选配置上跑 3 次，报告以下指标：
+运行器在 `eval/callsites/`。每个调用点一个适配器，提示词、输入格式和输出校验都从生产代码导入。
+
+已有适配器：
+- `memory_extract`（`memory.lio_extract.1`）：
+  - 输入：系统提示词是 `model_v2.SYSTEM` 加上 provider 追加的两句（测试会核对 provider 源码里还有这两句）。策略与 `local_lio_memory` 相同：只收 self、只收 long_term、最多 4 条、每条 500 字节。每题恰好一条消息。
+  - 格式：用生产的 `model_v2.parse_output` 校验，生产拒收的算格式失败。
+  - 两种“对”：一是摘出的槽位集合与标注相同；二是只算能过生产第二道关 `supported_preference` 的条目，槽位集合仍与标注相同。第二种才等于“生产会写成候选”。
+  - 剔除的题：生产本地规则能直接认出的题不会送到模型，适配器会剔除。
+  - 题目在 `memory_extract_cases.v1.json`，是初稿，真跑前请 R 线核对标注。
+- `route`：等 M 骨架 #2698 合并后再加。
+
+```bash
+# 不联网：打印计划调用数和最坏费用，用假模型把流程跑一遍
+python -m eval.callsites memory_extract --candidates dashscope:off deepseek:off deepseek:low
+# 真跑：本次上限 --max-cost-cny（≤ ¥100），另有跨次运行的累计账本 --ledger（仓库外的文件），按供应商、调用点分开记账，累计到 ¥100 就停
+python -m eval.callsites memory_extract --candidates dashscope:off deepseek:low --real --max-cost-cny 5 \
+    --ledger <仓库外路径>/e5-ledger.json --out <仓库外路径>/memory.jsonl
+```
+
+候选写成 `供应商:思考档[:输出方式]`：
+- DashScope 只评思考关（off）。它的思考档没有对应的预算参数，各档请求体除 `max_tokens` 外完全相同，比较没有意义。
+- DeepSeek 可评 off、low、high、max。
+- 输出方式是 json_object（默认）或 text。
+
+费用记账的规则：
+- 调用失败、超时、或没有返回 usage 时，按发出前的最坏值记账。
+- 思考 token 多于输出 token 时，按两者之和记。
+
+（结果待填。）每个要定的调用点用同一套题，在每个候选配置上跑 3 次，报告以下指标：
 - 正确率（3 次全对的比例）
 - 格式失败率
 - 空回答率
@@ -118,4 +147,5 @@ direct backend/cj_api/translation.py
 direct backend/agent/cj_agent/provider.py
 direct eval/lio_entry_judge.py
 direct eval/multiturn/judge.py
+direct eval/callsites/core.py
 ```
