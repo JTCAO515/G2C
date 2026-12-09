@@ -57,7 +57,7 @@ HistoryTurn(role, text)                                  # role: traveler | lio
 City(name, adcode)
 WriteStatus(kind, label, state)   # state: submitted_unknown | done | failed | stopping
 
-Gate(risk=None, keys=())                                 # risk: None | emergency
+Gate(risk=None, keys=())                                 # risk: None | emergency | decline
 FactCard(key, kind, text, sources)
 Source(key, title, url=None, observed_at=None)
 
@@ -109,7 +109,7 @@ Ports(state, model, tools, trace=None, programs={}, classify=None, memory_intent
 
 ## 5. 意图表与七段式上下文
 
-### 5.1 意图表（`lio_harness/intents.py`，版本 `intents.0`）
+### 5.1 意图表（`lio_harness/intents.py`，版本 `intents.1`）
 
 ```python
 Intent(key, channel, patterns=(), unless=(), needs=(), pack=None, aux_packs=(),
@@ -118,7 +118,7 @@ Intent(key, channel, patterns=(), unless=(), needs=(), pack=None, aux_packs=(),
 
 | 字段 | 含义 |
 |---|---|
-| `channel` | `model` 走工具循环；`program` 由程序回答；`fixed` 先出审过的固定话术，模型只补充；`legacy` 退回旧链路 |
+| `channel` | `model` 走工具循环；`program` 由程序回答；`fixed` 先出审过的固定话术，模型只补充；`fixed_only` 只出审过的固定话术，不调模型；`legacy` 退回旧链路 |
 | `patterns` / `unless` | 怎么识别；`unless` 管“关键词相同但需求不同” |
 | `needs` | 回答前必须知道什么（现在有 `nationality`、`city`），缺的由 `router.SLOTS` 判断，一次只问一个 |
 | `pack` / `aux_packs` | 一个主指令包，最多两个辅助包 |
@@ -129,9 +129,9 @@ Intent(key, channel, patterns=(), unless=(), needs=(), pack=None, aux_packs=(),
 
 表在导入时自检（`intents.validate`）：指令包、工具、契约不存在，或步数越界，就直接报错。
 
-首批十一行：`emergency`（fixed，只由护栏触发，入口指定和轻量调用都打不开）、`memory_command`（program：记、改、删、“先别记”）、`memory_query`（program：“你记得我什么”）；这两行在表里没有关键词，哪句话算记忆指令由记忆线的识别函数 `Ports.memory_intent` 决定、`about_lio`（program，沿用旧链路审过的固定回答）、`entry_policy`（model，带 `entry-policy` 包）、`trip_plan`（legacy）、`city_transport`、`payment`、`food`、`weather`、`general`（兜底，不带包，全部工具，不判“超出范围”）。这是第 0 版：意图清单要按 #2649 的错误分析定稿，每一行的识别规则要在路由评测集上测过（#2688）。
+首批十二行：`emergency`（fixed，只由护栏触发，入口指定和轻量调用都打不开）、`decline`（fixed_only：护栏判定要婉拒的请求，回答就是审过的那一句，同样只由护栏触发，#2661）、`memory_command`（program：记、改、删、“先别记”）、`memory_query`（program：“你记得我什么”）；这两行在表里没有关键词，哪句话算记忆指令由记忆线的识别函数 `Ports.memory_intent` 决定、`about_lio`（program，沿用旧链路审过的固定回答）、`entry_policy`（model，带 `entry-policy` 包）、`trip_plan`（legacy）、`city_transport`、`payment`、`food`、`weather`、`general`（兜底，不带包，全部工具，不判“超出范围”）。意图清单还要按 #2649 的错误分析定稿。每一行的识别规则在路由评测集上测（#2688）：`eval/lio_routing/cases.v1.json` 有 209 条带标签的问法，每行既有自己的问法，也有“关键词相同但需求不同”的反例；`python -m eval.lio_routing.report` 报各行命中率。规则判错的每一条都在文件里标了 `known` 和原因，测试 `test_lio_harness_routing.py` 保证这份清单和实际一致。现在规则路由 209 条里对 163 条；判错的 46 条里，9 条归安全识别（#2661），14 条是行程行故意放宽、退回旧链路，3 条是只看字面看不出来的行程修改（要结合旅客有没有行程来判，#2688 第二部分），其余 20 条是规则分不出来的（一句话问两件事、同词不同需求），留给轻量模型调用。这套规则是照着评测集调的，集外问法的命中率明显更低（独立审查另写的 60 条里只对了 27 条），所以这些数字只说明规则在这批题上的表现；关键词规则的上限就在这里，再往上要靠状态和轻量模型调用。
 
-路由顺序（`router.route_intent`）：护栏命中 → 入口指定（不能指定 `fixed`）→ 旧规划对话还开着 → 固定身份问答 → 入境政策（沿用 `lio_entry_rules.entry_question`）→ 表内规则命中 `legacy` 行（行程）就退回 → 记忆线的识别函数 → 表内其余规则按行序 → 轻量模型调用（只能在 `model` 通道的行里选）→ `general`。新链路里只有这一处判定，没有第二套 intake；包里除 `intents.py` 外没有别的正则（有测试）。
+路由顺序（`router.route_intent`）：护栏命中（先 `emergency`，再 `decline`）→ 入口指定（不能指定 `fixed`、`fixed_only`）→ 旧规划对话还开着 → 固定身份问答 → 入境政策（沿用 `lio_entry_rules.entry_question`）→ 表内规则命中 `legacy` 行（行程）就退回 → 记忆线的识别函数 → 表内其余规则（只命中一行就走那一行，命中多行走 `general`）→ 轻量模型调用（只能在 `model` 通道的行里选）→ `general`。同时命中多个 `model` 行的话算一句问了几件事，走 `general`（它有全部工具）；命中 `legacy` 行的优先退回。入境政策只由 `entry_question` 认，表里不再加关键词收窄它：带“签证过期、签证办好了”字样的话多数仍是入境问题，高风险的行宁可多带事实卡。新链路里只有这一处判定，没有第二套 intake；包里除 `intents.py` 外没有别的正则（有测试）。
 
 ### 5.2 七段的来源与位置（`lio_harness/context.py`）
 
@@ -208,10 +208,10 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 | 线 | 挂在哪 |
 |---|---|
 | E-1 追踪（#2646） | 实现 `TracePort.record(trace)`。`trace` 是纯 JSON：三个版本号、`gate`、`route`、`sections[]`（每段的全文、字符数、哈希、`private` 标记）、`prefix_key`、`calls[]`（每次模型调用的完整消息、输出、token 和缓存命中数；每次工具调用的入参和返回）、`attempts[]`、`outcome`。`private` 为真的段和 `calls[].messages` 含旅客数据，落库时打码 |
-| E-2、E-3、E-6 | 用 `handle_turn` 加内存端口或真实端口跑题；`TurnResult.trace['outcome']` 有 `answered`、`answered_after_retry`、`conservative`、`program`、`declined` 五种 |
+| E-2、E-3、E-6 | 用 `handle_turn` 加内存端口或真实端口跑题；`TurnResult.trace['outcome']` 有 `answered`、`answered_after_retry`、`conservative`、`program`、`fixed`（只出固定句）、`declined` 六种 |
 | E-5 调用点 × 模型 | 新链路的调用点只有两个：`ModelRequest.purpose` 为 `answer` 和 `route` |
 | F 事实与工具（#2658） | 事实卡在 `facts.collect_cards`；工具重组改 `ToolPort.definitions()` 和 `intents.TOOL_NAMES`、各行的 `tools` |
-| S 安全（#2661） | 高风险识别在 `gate.safety_gate`，固定话术在 `gate.fixed_lines`（现在逐字取自 `lio_safety`）；忌口、过敏、行动限制用 `FileEntry(safety=True)`，每轮都带；推荐条目的检查写成 `Check` |
+| S 安全（#2661） | 高风险识别在 `gate.safety_gate`（返回 `Gate(risk, keys)`，`risk` 为 `emergency` 或 `decline`；新的识别规则放包外，包内不写正则），固定话术在 `gate.fixed_lines(request, gate)`，按护栏的键取（急症类现在逐字取自 `lio_safety`；婉拒句等 S 线写好并审过，在那之前给保守回答）；忌口、过敏、行动限制用 `FileEntry(safety=True)`，每轮都带；推荐条目的检查写成 `Check` |
 | R 记忆（#2659、#2660） | 读：填 `TurnState.traveler` 和 `updates`。记忆指令：识别函数给 `Ports.memory_intent`（和旧链路 #2660 用同一个，正反例在记忆线测），处理函数给 `Ports.programs['memory_command']`（记、改、删、先别记）和 `Ports.programs['memory_query']`（查），回答里的状态来自真实操作结果。只给识别函数不给处理函数时，这类消息退回旧链路。一句话里既有记忆指令又有问题时，识别函数返回 `None`，这一轮按问题走模型通道，记忆那一半怎么办由 R 线定 |
 | P4 行程（#2644） | 读：填 `TurnState.trip`（已保存和预览分开）。对话里改行程：等 `WritePort` 和行程对象就绪后，把 `trip_plan` 从 `legacy` 改成 `model` |
 | U 呈现（#2662） | `Reply.cards`、`intents.CONTRACTS`、`compose.compose` |
@@ -236,8 +236,8 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 - 接线（#2687）没做，所以现在新链路只能在测试和 Lab 里用内存端口跑，线上没有任何入口。
 - 现有 provider 会在系统提示词后面追加两句固定后缀。第一版接线沿用原出口，后缀还在；它每轮相同，不影响缓存。要去掉需要改 `provider.py`（在快照名单里），放到 #2687 之后单独做。
 - 回答先整段检查再显示，和逐字显示冲突，见第 2 节。
-- 意图清单、识别规则、指令包都是第 0 版，没有在回归集上验证过。
+- 意图清单和指令包没有在回归集上验证过；识别规则只在路由评测集上测过规则本身，轻量模型调用还没做（#2688）。
 - 发给模型的消息里有相邻的 user 消息（资料消息、旅客原话、末尾消息）。旧链路今天也这样发，但 `deepseek-flash` 对相邻同角色消息的处理要在 #2687 用真实端口确认一次。
 - 没有接上 `Ports.memory_intent` 之前，“请记住……”这类话在新链路里是普通消息，由模型回答；系统提示词要求“已保存”只能来自状态行，诚实检查在 #2656。接线（#2687）时把 #2660 的识别函数接上。
-- 已经在中国、停留期过了的问法（“我签证过期了还在中国怎么办”）现在和旧链路一样被认成入境政策，和 `entry-policy` 包的“不适用”不一致，在 #2688 处理。
+- 已经在中国、停留期过了的问法（“我签证过期了还在中国怎么办”）仍和旧链路一样被认成入境政策：只看字面分不开它和“签证过期了还能入境吗”。评测集里标了 `known`，留给轻量模型调用和 #2661。
 - 语言现在按 `zh` 和其他两类处理（事实卡和固定话术只有中英两版）。加语言时改 `facts.py` 和 `gate.py` 的取法。
