@@ -37,10 +37,11 @@ extension LioTripHomePreview {
         return Scene(rawValue: arguments[index + 1]) ?? .before
     }
 
-    static var landingPhase: LioTripPhase {
+    static var landingTrip: LioLandingTab.Trip {
         let scene = scene
-        return LioTripChecklist(.init(now: now(scene), timeZone: beijing, profile: snapshot(scene).profile,
-                                      plans: scene == .none ? [] : [plan(.english)])).phase
+        let checklist = LioTripChecklist(.init(now: now(scene), timeZone: beijing, profile: snapshot(scene).profile,
+                                               plans: scene == .none ? [] : [plan(.english)]))
+        return .init(phase: checklist.phase, hasTrip: checklist.hasTrip)
     }
 
     static let beijing = LioTripChecklist.beijing

@@ -9,6 +9,9 @@ public enum MemoryFailure: Error, Equatable, Sendable {
     case unconfigured, staleBinding, invalidInput, invalidResponse, storageUnavailable
     case keyUnavailable, pendingRequiresQuery, liveWriteUnavailable, exchangeUnknown
     case rejected(Int, String)
+    /// #2642: local code for an original whose fresh receipt read answered null when the traveller retried.
+    /// Recorded beside server rejections; it never comes from the service.
+    public static let notAppliedCode = "NOT_APPLIED"
 }
 public struct MemoryBinding: Hashable, Sendable {
     public let environment: UUID

@@ -97,7 +97,7 @@ struct LioTripHome: View {
                         if plansUnreadable { newerPlansNotice }
                         if LioRedesignFlags.current[.tripHome] {
                             LioTripHeroPresentation(language: language, list: list, model: model,
-                                                    phaseSymbol: phaseSymbol(list.phase),
+                                                    phaseSymbol: phaseSymbol(list.phase), photoOnTop: !plansUnreadable,
                                                     isHomeVisible: path.isEmpty && sheet == nil && !showsMedicalCard && !confirmsEnd) {
                                 header(list)
                             } nowCard: {
@@ -140,7 +140,8 @@ struct LioTripHome: View {
             .lioPage()
             .navigationTitle(language.text("Trips", "行程"))
             .navigationBarTitleDisplayMode(.inline)
-            .lioNavigationBarBackground()
+            // #2693: with the city photo on top, the bar is clear until the page scrolls under it.
+            .lioNavigationBarBackground(alwaysVisible: !(LioRedesignFlags.current[.tripHome] && !plansUnreadable))
             .toolbarColorScheme(colorScheme, for: .navigationBar)
             .toolbar { toolbar }
             .navigationDestination(for: Page.self) { page in destination(page) }
@@ -853,12 +854,17 @@ struct LioTripHome: View {
                     ForEach(items) { item in
                         Button { path.append(item.page) } label: {
                             HStack(spacing: LioTheme.Spacing.sm) {
-                                Image(systemName: item.symbol)
-                                    .font(.body.weight(.semibold))
-                                    .foregroundStyle(LioTheme.vermilion)
-                                    .frame(width: 32, height: 32)
-                                    .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-                                    .accessibilityHidden(true)
+                                if LioRedesignFlags.current[.tripHome] {
+                                    // #2693: the same badge language as "Useful right now".
+                                    LioTripShortcutBadge(id: item.id, symbol: item.symbol)
+                                } else {
+                                    Image(systemName: item.symbol)
+                                        .font(.body.weight(.semibold))
+                                        .foregroundStyle(LioTheme.vermilion)
+                                        .frame(width: 32, height: 32)
+                                        .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                                        .accessibilityHidden(true)
+                                }
                                 Text(item.title).font(.headline).foregroundStyle(LioTheme.ink)
                                     .multilineTextAlignment(.leading)
                                     .fixedSize(horizontal: false, vertical: true)
