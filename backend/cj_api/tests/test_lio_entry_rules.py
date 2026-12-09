@@ -404,6 +404,27 @@ class IssuerAfterFrom(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(stated_nationality(['I hold a Japanese passport.', text], RULES), ('rules', code))
 
+    def test_where_a_passport_is_collected_or_who_issued_it_is_not_a_country(self):
+        # Review of 27e3db307: an embassy, a post office, a city or an authority after "from" changed the answer.
+        for text in ('I need to collect my passport from the Japanese Embassy.', 'I collect my passport from the US Embassy.',
+                     'I picked up my passport from the Canadian Consulate.', 'I get my passport from the German visa center.',
+                     'My passport is coming back from Japan Post.', 'I got my new passport from London.',
+                     'My passport is from Nanjing.', 'My sister has a passport from Canada.'):
+            with self.subTest(text=text):
+                self.assertEqual(stated_nationality(['I am from India', text], RULES), ('other', 'India'))
+        for text in ('I have a US passport issued by the Department of State.', 'I have a US passport issued by HMPO.',
+                     'I have a US passport issued by the Chicago Passport Agency.'):
+            with self.subTest(text=text):
+                self.assertEqual(stated_nationality([text], RULES), ('rules', 'US'))
+
+    def test_a_country_outside_the_rules_or_a_territory_still_counts(self):
+        for text, name in (('I have a passport from Kenya.', 'Kenya'), ('My passport was issued by India now.', 'India'),
+                           ('I have a passport from the British Virgin Islands.', 'British Virgin Islands'),
+                           ('I have a passport from American Samoa for this trip.', 'American Samoa')):
+            with self.subTest(text=text):
+                self.assertEqual(stated_nationality(['I hold a Japanese passport.', text], RULES), ('other', name))
+        self.assertIsNone(stated_nationality(['I hold a Japanese passport.', 'My passport is no longer from Japan.'], RULES))
+
     def test_other_things_from_a_country_are_not_a_passport(self):
         for text in ('Can you get my passport from us?', 'I collect my passport from the Canadian embassy.',
                      'I have one from Canada in my bag.', 'My wife has a passport from Canada.'):

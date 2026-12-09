@@ -157,7 +157,7 @@ _UNLISTED = frozenset(('印度', '泰国', '马来西亚', '菲律宾', '巴基�
                        'iran', 'iranian', 'morocco', 'moroccan'))
 # Somebody else's nationality never stands in for the traveler's own.
 _OTHER_PERSON = re.compile(r'朋友|同事|同伴|家人|妻子|老婆|丈夫|老公|太太|先生|孩子|儿子|女儿|父母|爸爸|妈妈|父亲|母亲|他们|她们|他|她|'
-                           r'\b(?:my|our) (?:friend|wife|husband|partner|colleague|son|daughter|child|children|kids?|parents?|'
+                           r'\b(?:my|our) (?:friend|wife|husband|partner|colleague|son|daughter|sister|brother|child|children|kids?|parents?|'
                            r'mother|father|mum|mom|dad|family|boyfriend|girlfriend|companion)s?\b|\b(?:he|she|they|his|her|their)\b', re.I)
 
 
@@ -220,21 +220,40 @@ def _clause_negated(text, match, names):
 
 
 # "passport from X", "passport issued by X" and, after a passport was mentioned, "one from X" / "nor from X".
-_FROM = (r'(?i:\b(?:passports?(?:\s+(?:is|was))?(?:\s+not)?|(?P<again>ones?|nor))\s+(?:from|issued\s+by)\s+(?:the\s+)?)')
+_FROM = (r'(?i:\b(?:passports?(?:\s+(?:is|was))?(?:\s+(?:not|no\s+longer))?|(?P<again>ones?|nor))'
+         r'\s+(?:from|issued\s+by)\s+(?:the\s+)?)')
+
+
+# Other states and territories that may follow "from"; with the rules file and _UNLISTED these are the only issuers there.
+_OTHER_STATES = tuple(name.casefold() for name in (
+    'Afghanistan|Algeria|Angola|Antigua and Barbuda|Armenia|Azerbaijan|Bahamas|Barbados|Belize|Benin|Bhutan|Bolivia|'
+    'Botswana|Burkina Faso|Burundi|Cabo Verde|Cape Verde|Cameroon|Central African Republic|Chad|Comoros|Congo|Costa Rica|'
+    'Cuba|Djibouti|Dominica|Dominican Republic|Ecuador|El Salvador|Equatorial Guinea|Eritrea|Eswatini|Ethiopia|Fiji|Gabon|'
+    'Gambia|Georgia|Ghana|Grenada|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Iraq|Ivory Coast|Jamaica|Jordan|'
+    'Kenya|Kiribati|North Korea|Laos|Lebanon|Lesotho|Liberia|Libya|Madagascar|Malawi|Maldives|Mali|Marshall Islands|'
+    'Mauritania|Mauritius|Micronesia|Moldova|Mozambique|Namibia|Nauru|Nicaragua|Niger|Palau|Palestine|Panama|'
+    'Papua New Guinea|Paraguay|Rwanda|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Samoa|'
+    'San Marino|Sao Tome and Principe|Senegal|Seychelles|Sierra Leone|Solomon Islands|Somalia|South Sudan|Sudan|Suriname|'
+    'Syria|Tajikistan|Tanzania|Timor-Leste|Togo|Tonga|Trinidad and Tobago|Tunisia|Turkmenistan|Tuvalu|Uganda|Uzbekistan|'
+    'Vanuatu|Venezuela|Yemen|Zambia|Zimbabwe|British Virgin Islands|American Samoa').split('|'))
+# "from the Japanese Embassy" or "from Japan Post" is where a passport is collected, not who issued it: a known name
+# followed by such a word, or by any other capitalised word, is not an issuer.
+_NOT_AN_ISSUER = (r'(?!\s+(?i:embassy|consulate|post|visa|office|airport|counter|desk|cent(?:er|re)|mission)\b)'
+                  r'(?!\s+(?!(?:I|And|Or|But|Nor|So|For|Now|Anymore|Either|Do|Does|Can|Will|Is|What|How|Government|'
+                  r'Department|Ministry|Passport)\b)[A-Z])')
 
 
 @functools.lru_cache(maxsize=4)
 def _issued(vocabulary):
-    """The issuer after "from" is a known country name, so words such as "anymore" or "for this trip" never join it.
-    A country outside the vocabulary counts only as capitalised words."""
+    """The issuer after "from" is a known country name, so words such as "anymore" or "for this trip" never join it,
+    and a city, an authority or any other word there is not a country."""
     known = '|'.join(re.escape(name) for name in sorted(vocabulary, key=len, reverse=True) if name != 'us')
-    return re.compile(_FROM + r'(?P<name>(?i:' + known + r')(?![A-Za-z])(?!\s+(?:Virgin|Samoa|Islands?|Overseas)\b)'
-                      r'|US|' + _NAME_EN[1:-1] + r')(?![A-Za-z])(?!\s+(?i:embassy|consulate|office|airport|counter|desk)\b)')
+    return re.compile(_FROM + r'(?P<name>(?i:' + known + r')|US)(?![A-Za-z])' + _NOT_AN_ISSUER)
 
 
 def _issued_statements(text, names):
     """(match, name, denied) for every issuer named after "from" or "issued by"."""
-    vocabulary = frozenset(name for name in (*names, *_UNLISTED) if name.isascii())
+    vocabulary = frozenset(name for name in (*names, *_UNLISTED, *_OTHER_STATES) if name.isascii())
     for match in _issued(vocabulary).finditer(text):
         if match.group('again') and 'passport' not in text[:match.start()].casefold():
             continue
