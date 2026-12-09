@@ -9,10 +9,12 @@
   不会调用；测试 test_the_eval_chain_never_wires_the_taxi_search 守着这一点。
 """
 import asyncio
+import atexit
 import fcntl
 import json
 import os
-from contextlib import contextmanager
+import sys
+from contextlib import ExitStack, contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -52,6 +54,17 @@ class AmapQuota:
             os.replace(temporary, self.path)
         self.calls += 1
         return True
+
+    def check(self):
+        """开跑前看一眼当天计数：文件读不懂就停（_read 抛 SystemExit），已到上限也停，返回已用次数。"""
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        day = self.now().astimezone(SHANGHAI).date().isoformat()
+        with open(self.path.with_name(self.path.name + '.lock'), 'a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            used = self._read(day)
+        if used >= self.cap:
+            raise SystemExit(f'今天（上海）评测已用满高德 {self.cap} 次，明天再跑')
+        return used
 
     def _read(self, day):
         if not self.path.exists():
@@ -98,3 +111,39 @@ def metered(quota):
         yield quota
     finally:
         asyncio.open_connection = original
+
+
+# 直接读高德 key 的老入口（eval/real.py 的 create_real_services，及经它的 smoke、real_worker 子进程；
+# scripts/real_services_acceptance.py）走这里，和 eval.multiturn 共用同一个日计数（#2928）。
+APPROVAL_ENV = 'CJ_EVAL_ALLOW_LIVE_AMAP'
+_process = ExitStack()
+_process_quota = None
+
+
+def allow_live_amap(approval):
+    """入口的 --allow-live-amap 写进环境变量，子进程（eval/real_worker.py）继承，同样要批准、同样计数。"""
+    if approval:
+        os.environ[APPROVAL_ENV] = approval
+
+
+def live_amap_key(read_key):
+    """没有 --allow-live-amap 批准记录就停，不读 key；有就先查计数文件（读不懂、已满都停），在本进程装上日计数
+    （只装一次，进程结束时把本进程用量打到 stderr），再读 key。高德连接经 asyncio.open_connection，装上后各线程的
+    事件循环都经过计数。"""
+    global _process_quota
+    if not os.environ.get(APPROVAL_ENV):
+        raise SystemExit('这个入口要用现网高德 key：须传 --allow-live-amap <批准记录>（#2928，每天合计 100 次）')
+    if _process_quota is None:
+        quota = AmapQuota()
+        quota.check()
+        _process.enter_context(metered(quota))
+        _process_quota = quota
+        atexit.register(lambda: print('AMAP_EVAL_USAGE ' + json.dumps(quota.ledger()), file=sys.stderr))
+    return read_key('g2c-amap-web-key')
+
+
+def _reset_process_quota():
+    """测试用：卸下本进程的计数。"""
+    global _process_quota
+    _process.close()
+    _process_quota = None
