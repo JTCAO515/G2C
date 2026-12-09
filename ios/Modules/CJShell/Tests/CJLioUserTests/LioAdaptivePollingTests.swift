@@ -155,6 +155,359 @@ struct LioAdaptivePollingTests {
         #expect(read(&schedule, at: 0) == .milliseconds(650), "full reads keep their own intervals")
     }
 
+    // MARK: #2632 an answer the server never moves
+
+    @Test func theStallClockCountsFromTheLastChangeOfTheMostRecentlyMovedAnswer() {
+        let clock = LioStallClock()
+        let t0 = ContinuousClock.now
+        let a = Data("a".utf8), b = Data("b".utf8)
+        #expect(clock.quiet([], at: t0) == .zero)
+        #expect(clock.quiet([(a, 1)], at: t0) == .zero, "first seen")
+        #expect(clock.quiet([(a, 1)], at: t0.advanced(by: .seconds(100))) == .seconds(100))
+        #expect(clock.quiet([(a, 2)], at: t0.advanced(by: .seconds(120))) == .zero, "it changed")
+        #expect(clock.quiet([(a, 2)], at: t0.advanced(by: .seconds(200))) == .seconds(80))
+        // Another answer that is moving keeps the pair from counting as stalled.
+        #expect(clock.quiet([(a, 2), (b, 1)], at: t0.advanced(by: .seconds(210))) == .zero)
+        #expect(clock.quiet([(a, 2), (b, 1)], at: t0.advanced(by: .seconds(250))) == .seconds(40))
+        // A manual refresh starts the count again.
+        clock.restart([a], at: t0.advanced(by: .seconds(300)))
+        #expect(clock.quiet([(a, 2)], at: t0.advanced(by: .seconds(310))) == .seconds(10))
+        // The numbers JT's coordinator approved.
+        #expect(Schedule.Tuning.standard.stallSlowAfter == .seconds(180))
+        #expect(Schedule.Tuning.standard.stallInterval == .seconds(30))
+        #expect(Schedule.Tuning.standard.stallStopAfter == .seconds(900))
+    }
+
+    @Test func theSignatureChangesWithStateTextOrProgressOnly() throws {
+        let one = try LioTimelinePage(Self.page("Hel", "answering")).turns[0]
+        let same = try LioTimelinePage(Self.page("Hel", "answering")).turns[0]
+        let longer = try LioTimelinePage(Self.page("Hell", "answering")).turns[0]
+        let done = try LioTimelinePage(Self.page("Hel", "completed")).turns[0]
+        #expect(LioTimelineSessionStall.signature(one) == LioTimelineSessionStall.signature(same))
+        #expect(LioTimelineSessionStall.signature(one) != LioTimelineSessionStall.signature(longer))
+        #expect(LioTimelineSessionStall.signature(one) != LioTimelineSessionStall.signature(done))
+    }
+
+    private actor ReadLog {
+        private(set) var times: [ContinuousClock.Instant] = []
+        private var count = 0
+        let answer: @Sendable (Int) -> (String, String)
+        init(answer: @escaping @Sendable (Int) -> (String, String)) { self.answer = answer }
+        func read() throws -> LioTimelineWire.Page {
+            times.append(.now)
+            count += 1
+            let (text, status) = answer(count)
+            return try LioAdaptivePollingTests.page(text, status)
+        }
+        var reads: Int { times.count }
+    }
+
+    private func stallTuning(slowAfter: Duration = .seconds(60), interval: Duration = .milliseconds(150),
+                             stopAfter: Duration = .seconds(60)) -> Schedule.Tuning {
+        var tuning = Self.fast
+        tuning.stallSlowAfter = slowAfter
+        tuning.stallInterval = interval
+        tuning.stallStopAfter = stopAfter
+        return tuning
+    }
+
+    private func observe(_ log: ReadLog, tuning: Schedule.Tuning, clock: LioStallClock) -> AsyncStream<LioTimelineUpdate> {
+        var adaptive = LioAdaptivePolling(tuning: tuning)
+        adaptive.stallClock = clock
+        let service = LioService.timeline(send: { _ in .uncertain }, read: { _, _ in try await log.read() },
+                                          pollInterval: .milliseconds(5), observationWindow: .seconds(30), adaptive: adaptive)
+        return service.updates!([Data("m1".utf8)])
+    }
+
+    private static func waitUntil(_ condition: () async -> Bool) async {
+        while !(await condition()) { try? await Task.sleep(for: .milliseconds(2)) }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func anUnchangedAnswerIsReadEveryStallIntervalOnceItHasNotMovedForTheSlowAfterTime() async throws {
+        let log = ReadLog { _ in ("Hel", "answering") }
+        // Windows are wide on purpose: on a loaded CI host the ordinary pace can be far slower than the tuning says.
+        let tuning = stallTuning(slowAfter: .milliseconds(400), interval: .milliseconds(500))
+        let consumer = Task { for await _ in observe(log, tuning: tuning, clock: LioStallClock()) {} }
+        await Self.waitUntil { await log.reads >= 2 }
+        let first = await log.times[0]
+        // Wait for three reads that began well after the slow-down started.
+        await Self.waitUntil { await log.times.filter { first.duration(to: $0) > .milliseconds(600) }.count >= 3 }
+        consumer.cancel()
+        _ = await consumer.value
+        let times = await log.times
+        let early = times.filter { first.duration(to: $0) < .milliseconds(300) }
+        let late = times.filter { first.duration(to: $0) > .milliseconds(600) }
+        #expect(early.count >= 3, "before the slow-down it read at the ordinary pace: \(early.count)")
+        for (earlier, later) in zip(late, late.dropFirst()) {
+            #expect(earlier.duration(to: later) >= .milliseconds(495), "slowed reads \(earlier.duration(to: later)) apart")
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func anAnswerWhoseTextKeepsGrowingIsNeverSlowedOrPaused() async throws {
+        let log = ReadLog { count in (String(repeating: "x", count: count), "answering") }
+        let tuning = stallTuning(slowAfter: .milliseconds(20), interval: .seconds(5), stopAfter: .milliseconds(40))
+        var events: [String] = []
+        let began = ContinuousClock.now
+        for await update in observe(log, tuning: tuning, clock: LioStallClock()) {
+            if case .paused = update { events.append("paused") }
+            if await log.reads >= 30, began.duration(to: .now) > .milliseconds(120) { break }
+        }
+        #expect(!events.contains("paused"))
+        let times = await log.times
+        #expect(zip(times, times.dropFirst()).allSatisfy { $0.duration(to: $1) < .seconds(1) }, "never slowed to 5 s")
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func afterTheStopTimeTheObserverPausesAndANewObservationOfTheSameAnswerPausesAtItsFirstRead() async throws {
+        let clock = LioStallClock()
+        let log = ReadLog { _ in ("", "sending") }
+        let tuning = stallTuning(slowAfter: .milliseconds(100), interval: .milliseconds(5), stopAfter: .milliseconds(500))
+        var first: [String] = []
+        for await update in observe(log, tuning: tuning, clock: clock) {
+            if case .paused(let ids) = update { first.append("paused:\(ids == [Data("m1".utf8)])") }
+        }
+        #expect(first == ["paused:true"], "the stream ended with the pause")
+        let reads = await log.reads
+        #expect(reads >= 2)
+
+        // The App comes back to the front: one read, and the answer is still paused.
+        var second: [String] = []
+        for await update in observe(log, tuning: tuning, clock: clock) {
+            if case .paused = update { second.append("paused") }
+        }
+        #expect(second == ["paused"])
+        #expect(await log.reads == reads + 1, "no new 15 minutes for the same answer")
+
+        // A manual refresh starts the count again: more than one read before the next pause.
+        clock.restart([Data("m1".utf8)])
+        for await _ in observe(log, tuning: tuning, clock: clock) {}
+        #expect(await log.reads >= reads + 3)
+    }
+
+    @MainActor @Test func aPausedAnswerIsNotReadAgainUntilThePersonRefreshes() async throws {
+        let page = try LioTimelinePage(Self.page("Hel", "answering"))
+        let calls = Counter()
+        let service = LioService(updates: { _ in
+            calls.add()
+            return AsyncStream { $0.yield(.snapshot(page)); $0.yield(.paused([Data("m1".utf8)])); $0.finish() }
+        }) { _ in AsyncStream { $0.finish() } }
+        let model = LioConversation(service: service)
+        await model.refreshTimeline()
+        #expect(model.pausedIDs == [Data("m1".utf8)])
+        #expect(calls.value == 1)
+        await model.refreshTimeline()
+        #expect(calls.value == 1, "the App coming back to the front does not read a paused answer again")
+        model.resumePausedReads(clock: LioStallClock())
+        #expect(model.pausedIDs.isEmpty)
+        await model.refreshTimeline()
+        #expect(calls.value == 2, "after the person asks, it is read again")
+    }
+
+    @MainActor @Test func aPausedAnswerThatTurnsOutFinishedNoLongerOffersARefresh() async throws {
+        let stuck = try LioTimelinePage(Self.page("Hel", "answering"))
+        let done = try LioTimelinePage(Self.page("Hello", "completed"))
+        let calls = Counter()
+        let service = LioService(updates: { _ in
+            calls.add()
+            let first = calls.value == 1
+            return AsyncStream {
+                if first { $0.yield(.snapshot(stuck)); $0.yield(.paused([Data("m1".utf8)])) } else { $0.yield(.snapshot(done)) }
+                $0.finish()
+            }
+        }) { _ in AsyncStream { $0.finish() } }
+        let model = LioConversation(service: service)
+        await model.refreshTimeline()
+        model.resumePausedReads(clock: LioStallClock())
+        await model.refreshTimeline()
+        #expect(model.pausedIDs.isEmpty && model.turns.last?.status == .finished)
+    }
+
+    private static func rows(_ rows: [(id: String, answer: String, status: String)]) throws -> LioTimelinePage {
+        let data = try JSONSerialization.data(withJSONObject: [
+            "version": "LIO-timeline.1", "conversation_id": "lio-dialogue-0123456789abcdef0123456789abcdef",
+            "messages": rows.map { ["message_id": $0.id, "text": "Q", "answer": $0.answer, "status": $0.status, "sources": []] },
+            "next_before": NSNull()
+        ])
+        return LioTimelinePage(try LioTimelineWire.decodePage(
+            data, for: "lio-dialogue-0123456789abcdef0123456789abcdef", version: .v1))
+    }
+
+    /// Review of #2860 (B1): an older answer that stalled long ago must not pause the wait for a message just sent that
+    /// the timeline does not show yet.
+    @Test(.timeLimit(.minutes(1)))
+    func anOlderStalledAnswerDoesNotPauseTheWaitForANewMessageNotOnTheTimelineYet() async throws {
+        let clock = LioStallClock()
+        // The stop time is wide so a loaded CI host still reads several times before it.
+        let tuning = stallTuning(slowAfter: .seconds(60), interval: .milliseconds(5), stopAfter: .seconds(1))
+        let old = try Self.rows([("p", "Hel", "answering")])
+        let oldTurn = old.turns[0]
+        // "p" has not changed for far longer than the stop time.
+        _ = clock.quiet([(oldTurn.id, LioTimelineSessionStall.signature(oldTurn))],
+                        at: ContinuousClock.now.advanced(by: .seconds(-10)))
+        let reads = Counter()
+        var adaptive = LioAdaptivePolling(tuning: tuning)
+        adaptive.stallClock = clock
+        let service = LioService.timeline(send: { _ in .uncertain }, read: { _, _ in
+            reads.add()
+            return try LioAdaptivePollingTests.wirePage([("p", "Hel", "answering")])
+        }, pollInterval: .milliseconds(5), observationWindow: .seconds(30), adaptive: adaptive)
+        var paused: Set<Data>?
+        for await update in service.updates!([Data("m1".utf8)]) {
+            if case .paused(let ids) = update { paused = ids }
+        }
+        #expect(reads.value >= 5, "the new message was waited for, not paused at the first read: \(reads.value) reads")
+        #expect(paused?.contains(Data("m1".utf8)) == true, "when it did pause, after the stop time, it named the new message")
+        #expect(LioTimelineSessionStall.entries(old.turns, waiting: [Data("m1".utf8)]).map(\.id) == [Data("m1".utf8)])
+        #expect(LioTimelineSessionStall.entries(old.turns, waiting: []).map(\.id) == [oldTurn.id])
+    }
+
+    private static func wirePage(_ rows: [(String, String, String)]) throws -> LioTimelineWire.Page {
+        let data = try JSONSerialization.data(withJSONObject: [
+            "version": "LIO-timeline.1", "conversation_id": "lio-dialogue-0123456789abcdef0123456789abcdef",
+            "messages": rows.map { ["message_id": $0.0, "text": "Q", "answer": $0.1, "status": $0.2, "sources": []] },
+            "next_before": NSNull()
+        ])
+        return try LioTimelineWire.decodePage(data, for: "lio-dialogue-0123456789abcdef0123456789abcdef", version: .v1)
+    }
+
+    /// A paused answer that a later read (for another answer still followed) shows finished stops offering a refresh,
+    /// without the person refreshing it.
+    @MainActor @Test func aPausedAnswerShownFinishedByAReadForAnotherAnswerDropsItsRefresh() async throws {
+        let first = try Self.rows([("p", "Hel", "answering"), ("q", "Hi", "answering")])
+        let second = try Self.rows([("p", "Hello", "completed"), ("q", "Hi", "answering")])
+        let calls = Counter()
+        let service = LioService(updates: { _ in
+            calls.add()
+            let isFirst = calls.value == 1
+            return AsyncStream {
+                if isFirst { $0.yield(.snapshot(first)); $0.yield(.paused([Data("p".utf8)])) } else { $0.yield(.snapshot(second)) }
+                $0.finish()
+            }
+        }) { _ in AsyncStream { $0.finish() } }
+        let model = LioConversation(service: service)
+        await model.refreshTimeline()
+        #expect(model.pausedIDs == [Data("p".utf8)])
+        await model.refreshTimeline()
+        #expect(calls.value == 2, "q is still followed, so the timeline is read")
+        #expect(model.pausedIDs.isEmpty, "p is finished: no refresh offered any more")
+    }
+
+    /// The send's own observation pausing: the question stays as it was (not "no answer yet"), the send is over and the
+    /// message offers a refresh.
+    @MainActor @Test func aSendWhoseAnswerPausesKeepsItsStateAndOffersARefresh() async throws {
+        let service = LioService(updates: nil) { question in
+            AsyncStream { $0.yield(.paused([question.id])); $0.finish() }
+        }
+        let model = LioConversation(service: service)
+        #expect(model.send("Where is the metro?", language: .english))
+        let question = try #require(model.pending)
+        await model.receive(question)
+        #expect(model.pending == nil)
+        #expect(model.pausedIDs == [question.id])
+        #expect(model.turns.last?.status == .thinking)
+    }
+
+    /// Defensive: a pause naming only other answers does not leave the question waiting forever without a refresh.
+    @MainActor @Test func aPauseThatDoesNotNameTheQuestionEndsItsWaitAsBefore() async throws {
+        let service = LioService(updates: nil) { _ in
+            AsyncStream { $0.yield(.paused([Data("other".utf8)])); $0.finish() }
+        }
+        let model = LioConversation(service: service)
+        #expect(model.send("Where is the metro?", language: .english))
+        let question = try #require(model.pending)
+        await model.receive(question)
+        #expect(model.pausedIDs.isEmpty)
+        #expect(model.turns.last?.status == .failed(.waiting))
+    }
+
+    /// #2632 (third part): a message waited for that never shows on the timeline, with nothing active, was read every
+    /// recovery interval for as long as the chat stayed open. Now it is slowed, then paused, like a stalled answer.
+    private func missing(_ reads: Counter, times: TimeLog? = nil, tuning: Schedule.Tuning,
+                         clock: LioStallClock) -> AsyncStream<LioTimelineUpdate> {
+        var adaptive = LioAdaptivePolling(tuning: tuning)
+        adaptive.stallClock = clock
+        let service = LioService.timeline(send: { _ in .uncertain }, read: { _, _ in
+            reads.add()
+            times?.add()
+            return try LioAdaptivePollingTests.wirePage([("p", "Hello", "completed")])
+        }, pollInterval: .milliseconds(5), observationWindow: .milliseconds(20), recoveryInterval: .milliseconds(5),
+           adaptive: adaptive)
+        return service.updates!([Data("m1".utf8)])
+    }
+
+    private final class TimeLog: @unchecked Sendable {
+        private let lock = NSLock()
+        private var stamps: [ContinuousClock.Instant] = []
+        func add() { lock.withLock { stamps.append(.now) } }
+        var times: [ContinuousClock.Instant] { lock.withLock { stamps } }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func aMessageThatNeverShowsWithNothingActiveIsReadLessOftenAfterTheSlowAfterTime() async throws {
+        let reads = Counter(), log = TimeLog()
+        // Windows are wide on purpose: on a loaded CI host the recovery pace can be far slower than the tuning says.
+        let tuning = stallTuning(slowAfter: .milliseconds(400), interval: .milliseconds(500))
+        let consumer = Task { for await _ in missing(reads, times: log, tuning: tuning, clock: LioStallClock()) {} }
+        await Self.waitUntil { log.times.count >= 2 }
+        let first = log.times[0]
+        await Self.waitUntil { log.times.filter { first.duration(to: $0) > .milliseconds(600) }.count >= 3 }
+        consumer.cancel()
+        _ = await consumer.value
+        let times = log.times
+        let early = times.filter { first.duration(to: $0) < .milliseconds(300) }
+        let late = times.filter { first.duration(to: $0) > .milliseconds(600) }
+        #expect(early.count >= 3, "before, the recovery interval as before: \(early.count)")
+        for (earlier, later) in zip(late, late.dropFirst()) {
+            #expect(earlier.duration(to: later) >= .milliseconds(495), "slowed reads \(earlier.duration(to: later)) apart")
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func aMessageThatNeverShowsIsPausedAfterTheStopTimeAndStaysPausedAcrossObservations() async throws {
+        let clock = LioStallClock()
+        let reads = Counter()
+        let tuning = stallTuning(slowAfter: .milliseconds(100), interval: .milliseconds(5), stopAfter: .milliseconds(500))
+        var paused: [Set<Data>] = []
+        for await update in missing(reads, tuning: tuning, clock: clock) {
+            if case .paused(let ids) = update { paused.append(ids) }
+        }
+        #expect(paused == [[Data("m1".utf8)]], "the stream ended with the pause of the missing message")
+        let count = reads.value
+        #expect(count >= 3)
+        var again: [Set<Data>] = []
+        for await update in missing(reads, tuning: tuning, clock: clock) {
+            if case .paused(let ids) = update { again.append(ids) }
+        }
+        #expect(again == [[Data("m1".utf8)]])
+        #expect(reads.value == count + 1, "a new observation reads once and pauses: no new 15 minutes")
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func aMessageThatShowsSettledEndsTheObservationAsBeforeWithoutAPause() async throws {
+        let clock = LioStallClock()
+        var adaptive = LioAdaptivePolling(tuning: stallTuning(slowAfter: .milliseconds(1), interval: .milliseconds(1),
+                                                              stopAfter: .milliseconds(1)))
+        adaptive.stallClock = clock
+        let service = LioService.timeline(send: { _ in .uncertain }, read: { _, _ in
+            try LioAdaptivePollingTests.wirePage([("m1", "Hello", "completed")])
+        }, pollInterval: .milliseconds(5), observationWindow: .milliseconds(20), recoveryInterval: .milliseconds(5),
+           adaptive: adaptive)
+        var events: [String] = []
+        for await update in service.updates!([Data("m1".utf8)]) {
+            if case .paused = update { events.append("paused") } else { events.append("other") }
+        }
+        #expect(events == ["other"], "found and settled: one snapshot and the end, as before")
+    }
+
+    private final class Counter: @unchecked Sendable {
+        private let lock = NSLock()
+        private var count = 0
+        func add() { lock.withLock { count += 1 } }
+        var value: Int { lock.withLock { count } }
+    }
+
     // MARK: observer
 
     private static let fast = Schedule.Tuning(
@@ -210,6 +563,7 @@ struct LioAdaptivePollingTests {
             switch update {
             case .failed(let problem): events.append("failed:\(problem.diagnosis.category)")
             case .snapshot(let page): events.append("snapshot:\(page.turns.first?.answer ?? "")")
+            case .paused: events.append("paused")
             }
         }
         // Two failures are silent; the snapshot resets the count; three in a row are shown (the third one only).
@@ -225,6 +579,7 @@ struct LioAdaptivePollingTests {
             switch update {
             case .failed: events.append("failed")
             case .snapshot(let page): events.append("snapshot:\(page.turns.first?.answer ?? "")")
+            case .paused: events.append("paused")
             }
         }
         #expect(events == ["failed", "snapshot:Hello"])
