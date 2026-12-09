@@ -373,13 +373,14 @@ _SENTENCE_END = re.compile(r'(?<=[。！？!?\n])|(?<=\.)(?=\s)')
 # a negation, and a plan that says which saved preference shaped it are kept (Opus review of #2626).
 _MEMORY_PLACE_EN = r"(?:your\s+)?(?:saved\s+)?(?:preferences?|memory|memories|profile)\b"
 _JUST_SAVED_EN = re.compile(
-    r"\bI(?:'ve| have)\s+(?:just\s+|now\s+)?(?:saved|added|stored|recorded|noted)\b[^.!?\n]{0,40}?\b(?:to|in|into|among)\s+"
-    + _MEMORY_PLACE_EN +
-    r"|\b(?:is|are)\s+now\s+(?:saved\s+)?(?:on|in|among)\s+your\s+" + _MEMORY_PLACE_EN +
-    r"|\b(?:saved|added|stored)\s+(?:it|that|this|them)\s+(?:to|in|into|as)\s+(?:a\s+)?" + _MEMORY_PLACE_EN, re.I)
+    r"\bI(?:'ve| have)\s+(?:just\s+|now\s+)?(?:saved|added|stored|recorded|noted)\b[^.!?\n]{0,40}?"
+    r"\b(?:(?:to|in|into|among)\s+|as\s+(?:a\s+)?)" + _MEMORY_PLACE_EN +
+    r"|\b(?:is|are)\s+now\s+(?:saved\s+)?(?:on|in|among)\s+your\s+" + _MEMORY_PLACE_EN, re.I)
+# Both Chinese forms need a direction (到/进/入/在) right after the verb, so "给你加了一个公园，正合你的偏好" (a plan naming
+# a preference) and "我存到你的偏好里的只有……" / "我帮你记一下：偏好里……" (readbacks) are kept (Opus review of #2626).
 _JUST_SAVED_ZH = re.compile(
-    r'(?:帮你|为你|给你)(?:保存|存|记|添加|加)(?:下|入|进|到|在)?了?[^。！？\n]{0,10}?(?:偏好|记忆)'
-    r'|我(?:已经|已|刚刚?)?(?:把[^。！？\n]{1,20}?)?(?:保存|存|记|添加|加)(?:到|进|入|在)了?(?:你的)?[^。！？\n]{0,4}?(?:偏好|记忆)')
+    r'(?:帮你|为你|给你)(?:保存|存|记|添加|加)(?:到|进|入|在)了?(?:你的)?[^。！？\n]{0,4}?(?:偏好|记忆)'
+    r'|我(?:(?:已经|已|刚刚?)(?:把[^。！？\n]{1,20}?)?|把[^。！？\n]{1,20}?)(?:保存|存|记|添加|加)(?:到|进|入|在)了?(?:你的)?[^。！？\n]{0,4}?(?:偏好|记忆)')
 _NEGATED_EN = re.compile(r"\b(?:not|no|nothing|never|can't|cannot|won't)\b|n't\b", re.I)
 _NEGATED_ZH = re.compile(r'没|未|不会|不能|无法|并不')
 FOLLOW_THIS_TURN = ('这次对话我会照这个来。', "I'll go with that in this chat.")

@@ -131,7 +131,9 @@ class LioMemoryExtraction:
             return True
         try:
             return ConsentStore(self.database).current(scope)['state'] == 'granted'
-        except Exception:
+        except Exception as error:
+            # The same warning `ConsentStore.granted` writes, so an unreadable record still shows in the log.
+            logging.getLogger('cj_api.lio_memory_consent').warning('lio_memory_consent_unreadable error=%s', type(error).__name__)
             return None
 
     def consent_prompt(self, binding, question):

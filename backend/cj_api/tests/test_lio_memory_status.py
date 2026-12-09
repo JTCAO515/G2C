@@ -177,6 +177,14 @@ class JustSaved(Env):
             ('你现在在成都，按你喜欢辣的偏好，推荐这三家：', 'zh'),
             ('Lychees are now in season, which fits your preference for fruit.', 'en'),
             ('These are now on your list, matching your preferences.', 'en'),
+            # Second Opus pass: a plan "added for you … your preference" and past or readback sentences.
+            ('给你加了一个公园，正合你的偏好。', 'zh'),
+            ('为你加了一站，符合你的偏好。', 'zh'),
+            ('我为你存了一份行程，偏好也考虑了。', 'zh'),
+            ('第2天：帮你加了茶馆，照顾到你的偏好。\n第3天：故宫。', 'zh'),
+            ('我存到你的偏好里的只有自然这一条。', 'zh'),
+            ('我帮你记一下：偏好里目前只有自然。', 'zh'),
+            ('Earlier I saved it to your preferences when you tapped Remember.', 'en'),
         ):
             with self.subTest(text=text):self.assertEqual(display_answer(text, locale), text)
 

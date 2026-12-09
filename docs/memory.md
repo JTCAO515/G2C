@@ -34,7 +34,7 @@ UI 区分待确认、保存中、成功、失败与结果未知。保存失败�
 - 健康和宗教类条目不交给模型，所以算「没有保存」。这是 C3 之前的做法，改法见 #2631。
 - 局限：截断（#2614）丢掉的条目同样不会列出；全部放不下时，状态会是 empty。上限 4000 字节时很少发生。
 - 每次回答记一行 `LIO_MEMORY_STATUS run_id status items filtered`：status 为 saved、empty、not_granted 或 none；items 是给模型的条目数；filtered 是被同意规则或敏感过滤拿掉的条目数。只记计数，不记内容。
-- 兜底：显示回答时（`display_answer`），只认 Lio 本轮自己把偏好存进偏好或记忆的说法（I've added … to your preferences、… is now on your saved preferences、帮你保存到偏好、我把……加到你的偏好），整句换成「这次对话我会照这个来」，多句只换一次。以下都保留不动：读回（your … preference has been saved、素食偏好已经保存了）、空状态和未开启的说法、否定句、规划里说明哪条偏好影响了安排的句子、行程保存的句子。
+- 兜底：显示回答时（`display_answer`），只认 Lio 本轮自己把偏好存进偏好或记忆的说法（I've added … to your preferences、… is now on your saved preferences、帮你保存到偏好、我把……加到你的偏好），整句换成「这次对话我会照这个来」，多句只换一次。中文要求动词后紧跟方向词（到、进、入、在）。兜底只覆盖第一人称和「帮你、为你、给你」这类句式，「已将素食添加到你的偏好中」「Your … preference is now saved」等无主语或被动的说法不会被替换，主要靠 B 的提示词约束。以下都保留不动：读回（your … preference has been saved、素食偏好已经保存了）、空状态和未开启的说法、否定句、规划里说明哪条偏好影响了安排的句子、行程保存的句子。
 
 ## 管理、并发与删除
 
