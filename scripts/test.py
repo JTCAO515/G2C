@@ -81,6 +81,7 @@ def main():
     results.append(run('eval/lio_calendar_transitions',
                        [*pytest, 'eval/tests/test_lio_calendar_transitions.py']))
     results.append(run('eval/lio_voice', [*pytest, 'eval/tests/test_lio_voice.py']))
+    results.append(run('eval/callsites', [*pytest, 'eval/tests/test_callsites.py']))
     results.append(run('eval/lio_answer_quality', [*pytest, 'eval/tests/test_lio_answer_quality.py']))
     results.append(run('eval/lio_rich_eval', [*pytest, 'eval/tests/test_lio_rich_eval.py']))
     results.append(run('eval/lio_entry_judge', [*pytest, 'eval/tests/test_lio_entry_judge.py']))
