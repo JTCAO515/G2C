@@ -89,6 +89,11 @@ import Security
                     throw Failure.invalidRecord
                 }
                 return text
+            }, isPresent: {
+                let status = SecItemCopyMatching(plaintextItem as CFDictionary, nil)
+                if status == errSecItemNotFound { return false }
+                guard status == errSecSuccess else { throw Failure.keychain(status) }
+                return true
             }, remove: { try Self.delete(plaintextItem) }))
     }
 

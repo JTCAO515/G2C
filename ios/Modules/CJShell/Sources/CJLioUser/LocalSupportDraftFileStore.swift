@@ -11,8 +11,9 @@ enum LocalSupportDraftFailure: Error, Equatable {
 ///
 /// The plaintext Keychain item used before #2906 is kept per scope (guest or one account), like the new file.
 /// On this scope's first load or save it is migrated (总控 reminders 634): encrypted into this scope's file, then
-/// removed, so no draft is lost and a draft left by a removed App only returns to its own scope. If the scope
-/// already has a file, the file is newer and the plaintext item is only removed. Clearing removes all three.
+/// removed, so no draft is lost and a draft left by a removed App only returns to its own scope. The item always
+/// wins over an existing file: both exist only after a stop between writing and removing (same text) or after
+/// running an older build again (the item is newer). Clearing removes all three.
 /// Items of other scopes are untouched until that scope is used or cleared.
 @MainActor struct LocalSupportDraftFileStore {
     struct Keys {
@@ -24,6 +25,8 @@ enum LocalSupportDraftFailure: Error, Equatable {
     /// The plaintext Keychain item from before #2906.
     struct Legacy {
         let read: @MainActor () throws -> String?
+        /// Presence only, without reading the text (`requireAbsent`).
+        let isPresent: @MainActor () throws -> Bool
         let remove: @MainActor () throws -> Void
     }
 
@@ -32,7 +35,8 @@ enum LocalSupportDraftFailure: Error, Equatable {
         let text: String
     }
 
-    static let maximumFileBytes = 16_384
+    /// Room for a migrated pre-#2906 draft: 1000 characters were counted as grapheme clusters, without a byte cap.
+    static let maximumFileBytes = 262_144
 
     let directory: URL
     let scope: Data
@@ -56,11 +60,11 @@ enum LocalSupportDraftFailure: Error, Equatable {
         try write(text)
     }
 
-    /// Writes the encrypted file before removing the plaintext item: a stop in between leaves both, and the next
-    /// use keeps the file and only removes the item.
+    /// Writes the encrypted file before removing the plaintext item; a stop in between leaves both, and the next
+    /// use writes the same text again.
     private func migrate() throws {
         guard let plaintext = try legacy.read() else { return }
-        if try existingFileSize() == nil { try write(plaintext) }
+        try write(plaintext)
         try legacy.remove()
     }
 
@@ -104,7 +108,7 @@ enum LocalSupportDraftFailure: Error, Equatable {
     }
 
     func requireAbsent() throws {
-        guard try existingFileSize() == nil, try keys.read() == nil, try legacy.read() == nil else {
+        guard try existingFileSize() == nil, try keys.read() == nil, try !legacy.isPresent() else {
             throw LocalSupportDraftFailure.unavailable
         }
     }

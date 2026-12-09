@@ -62,7 +62,7 @@ import Testing
         #expect(try fixture.store().load() == "Typed after the update")
     }
 
-    @Test func aStopBetweenWritingAndRemovingKeepsTheFileAndOnlyRemovesThePlaintextItem() throws {
+    @Test func aStopBetweenWritingAndRemovingIsFinishedOnTheNextUse() throws {
         let fixture = Fixture()
         defer { fixture.removeDirectory() }
         fixture.legacy = "Written before the update"
@@ -71,10 +71,35 @@ import Testing
         #expect(FileManager.default.fileExists(atPath: fixture.file.path))
         #expect(fixture.legacy != nil)
         fixture.failsLegacyRemoval = false
-        try fixture.store().save("Newer text")
-        fixture.legacy = "Written before the update"   // left over again: the newer file wins
-        #expect(try fixture.store().load() == "Newer text")
+        #expect(try fixture.store().load() == "Written before the update")
         #expect(fixture.legacy == nil)
+    }
+
+    @Test func aDraftWrittenInAnOlderBuildAfterTheUpdateIsNotLost() throws {
+        let fixture = Fixture()
+        defer { fixture.removeDirectory() }
+        try fixture.store().save("Written in this build")
+        fixture.legacy = "Written later in an older build"
+        #expect(try fixture.store().load() == "Written later in an older build")
+        #expect(fixture.legacy == nil)
+    }
+
+    @Test func theLongestDraftAnOlderBuildCouldStoreStillMigrates() throws {
+        let fixture = Fixture()
+        defer { fixture.removeDirectory() }
+        let family = String(repeating: "👨‍👩‍👧‍👦", count: LocalSupportDraft.limit)
+        #expect(family.count == LocalSupportDraft.limit)
+        fixture.legacy = family
+        #expect(try fixture.store().load() == family)
+        #expect(fixture.legacy == nil)
+    }
+
+    @Test func requireAbsentChecksThePlaintextItemWithoutReadingIt() throws {
+        let fixture = Fixture()
+        defer { fixture.removeDirectory() }
+        fixture.legacy = "Written before the update"
+        fixture.failsLegacyRead = true
+        #expect(throws: LocalSupportDraftFailure.unavailable) { try fixture.store().requireAbsent() }
     }
 
     @Test func anUnreadablePlaintextItemIsNeitherMigratedNorRemoved() throws {
@@ -170,7 +195,7 @@ import Testing
             ), legacy: .init(read: {
                 guard !self.failsLegacyRead else { throw LocalSupportDraftFailure.invalidRecord }
                 return self.legacy
-            }, remove: {
+            }, isPresent: { self.legacy != nil }, remove: {
                 guard !self.failsLegacyRemoval else { throw LocalSupportDraftFailure.unavailable }
                 self.legacy = nil
             }))
