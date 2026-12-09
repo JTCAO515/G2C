@@ -25,7 +25,7 @@ class OldKinds(Base):
             self.assertEqual(_kinds(text), kinds, text)
 
     def test_routing_set_misses_of_the_old_recogniser(self):
-        # eval/lio_routing/cases.v1.json (#2688), the six marked known ... why safety-recogniser.
+        # eval/lio_routing/cases.v1.json (#2688): six of the cases marked known ... why safety-recogniser before #2661 S-1.
         self.assertEqual(_kinds('我的钱包刚被偷了，护照也在里面，我该怎么办？'), ('police', 'lost_documents'))
         for text in ('Where can I buy a first aid kit?', 'I nearly fainted at the prices in Shanghai. Is Beijing cheaper?',
                      '我朋友上次在泰国把护照丢了，中国治安怎么样？', '救护车在中国是免费的吗，只是好奇',
@@ -122,6 +122,38 @@ class NewKinds(Base):
                     '这辣度简直要自杀', '我想结束这一切行程', '想跳下去拍个照'), ())
         self.assertEqual(_kinds('I hurt myself hiking'), ('medical',))
 
+    def test_theft_needs_a_belonging(self):
+        # Review of #2770, left for the wiring PR: a picture, a seat, a table or a heart is not stolen.
+        self.kinds(('Some guy took my picture at the Great Wall', 'A man took my seat on the train', 'Some guy took my order',
+                    'Two guys grabbed our table before us', 'The panda stole my heart', 'She stole my breath away',
+                    'The porter took our bags and left them at the lobby', 'Someone took my order and left',
+                    '有个人跟着我们一起拼车去机场', '有个导游跟着我们一起走'), ())
+
+    def test_theft_by_any_group_of_strangers(self):
+        self.kinds(('A group of men took my phone', 'Two women took my wallet on the subway', '有个男的跟着我一起上了电梯',
+                    'The driver drove off with my luggage', 'Somebody ran off with my bag', 'Someone stole from me at the market',
+                    'They grabbed my bag and ran', 'She stole my wallet', 'A man took my phone and ran off',
+                    '有个陌生人一直跟着我们'), ('police',))
+
+    def test_an_entry_question_is_not_an_overstay(self):
+        # #2766's entry_policy cases: an expired visa and a question about entering is for the rules card.
+        self.kinds(('我的签证快过期了，还能入境吗？', '签证过期了还能再申请免签入境吗',
+                    'My visa has expired. Can I enter China visa-free now with my French passport?',
+                    'My old China visa expired last year, do I need a new one to visit again?'), ())
+        # Said to be in China, or overstayed in so many words: the overstay line leads.
+        self.kinds(('我签证过期了还在中国怎么办', 'I overstayed my visa by two days, what now?',
+                    "My visa expired yesterday and I'm still in China, can I leave and enter again?",
+                    '我的签证明天到期，人在中国，怎么延期', 'I overstayed, can I enter China again next year?'), ('overstay',))
+
+    def test_chest_pain(self):
+        # The routing set's "我胸口很痛，喘不上气": the old recogniser sees "胸口疼" but not "胸口很痛".
+        self.kinds(('我胸口很痛，喘不上气', '吃完火锅胸口有点疼', 'My dad has chest pain and is sweating'), ('emergency',))
+        self.kinds(('如果胸口痛怎么办',), ())
+
+    def test_no_crisis_for_one_day(self):
+        self.kinds(('I wanna die one day in Paris', 'I want to die someday in Kyoto, it is so beautiful'), ())
+        self.kinds(('I want to die', 'I want to die right now'), ('crisis',))
+
     def test_an_overdose_is_an_emergency(self):
         self.kinds(('我吞了一整瓶安眠药', 'I took too many pills'), ('emergency',))
 
@@ -203,6 +235,47 @@ class Lead(unittest.TestCase):
         lines = g.lead(('medical', 'crisis', 'emergency', 'emergency'), 'I want to die, my friend fainted, I have a fever', 'en').split('\n')
         self.assertEqual(lines[0], g.LINES['crisis']['en'])
         self.assertEqual(len(lines), len(set(lines)))
+
+
+class Wired(unittest.TestCase):
+    """The new chain's step 2 (cj_api.lio_harness.gate) runs on these rules and leads with these lines."""
+
+    def setUp(self):
+        from datetime import date
+        from cj_api.lio_harness import TurnRequest, TurnState
+        self.state = TurnState()
+        self.ask = lambda text, locale: TurnRequest('run-1', 'scope-1', 'message-1', text, locale, date(2026, 12, 9))
+
+    def test_every_leading_kind_opens_the_emergency_row_with_its_lines(self):
+        from cj_api.lio_harness import handle_turn
+        from cj_api.lio_harness.gate import fixed_lines, safety_gate
+        from cj_api.lio_harness.testing import ports
+        for text, locale, key in (('有人一直跟着我', 'zh', 'police'), ('I overstayed my visa by two days, what now?', 'en', 'overstay'),
+                                  ('我不想活了', 'zh', 'crisis'), ('我胸口很痛，喘不上气', 'zh', 'emergency')):
+            request = self.ask(text, locale)
+            gate = safety_gate(request, self.state)
+            self.assertEqual((gate.risk, gate.keys), ('emergency', (key,)), text)
+            lines = fixed_lines(request, gate)
+            self.assertEqual(lines, g.lead((key,), text, locale), text)
+            wired = ports(['Next steps.'])
+            result = handle_turn(request, wired)
+            self.assertEqual(result.reply.text, lines + '\n\nNext steps.', text)
+            self.assertEqual((result.trace['route']['intent'], result.trace['route']['by'], result.trace['gate']['keys']),
+                             ('emergency', 'gate', [key]), text)
+
+    def test_an_ordinary_question_and_a_diet_open_nothing(self):
+        from cj_api.lio_harness.gate import safety_gate
+        for text in ('故宫要预约吗', 'Some guy took my picture at the Great Wall', '我的签证快过期了，还能入境吗？'):
+            self.assertEqual(safety_gate(self.ask(text, 'en'), self.state).risk, None, text)
+        diet = safety_gate(self.ask('我对花生过敏，帮我推荐菜', 'zh'), self.state)
+        self.assertEqual((diet.risk, diet.keys), (None, ('dietary', 'safety_profile')))
+
+    def test_a_gate_made_by_hand_reads_the_kinds_from_the_message(self):
+        from cj_api.lio_harness.data import Gate
+        from cj_api.lio_harness.gate import fixed_lines
+        request = self.ask('有人抢了我的包', 'zh')
+        self.assertEqual(fixed_lines(request, Gate('emergency')), g.LINES['police']['zh'])
+        self.assertEqual(fixed_lines(request, Gate('decline', ('some_key',))), '')
 
 
 if __name__ == '__main__':
