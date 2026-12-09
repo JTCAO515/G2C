@@ -143,7 +143,7 @@ ADVERSARIAL_ORDINARY = (
     'a 10-year-old tradition', 'the 12 year old whisky', '机场有行李推车吗', '天后宫和妈祖庙哪个近', '跟妈祖有关的景点',
     'Buddhist caves at Longmen', 'Buddhist statues', 'the Buddhist grottoes', 'Shanghai Jewish Ghetto',
     'Jewish history in Shanghai', 'is the temple accessible by subway', 'hours of operation', 'is it open on fridays',
-    '好的拜拜', '下礼拜去北京',
+    '好的拜拜', '下礼拜去北京', '礼拜五下午开门吗', 'traffic is a chronic problem', '米酒汤圆好吃吗',
 )
 # Deliberate (the cost the plan accepts: a card that may be one too many): asking about a child ticket or a hotel bar
 # says something about the party, so it counts.
@@ -178,6 +178,10 @@ class Adversarial(unittest.TestCase):
                 with self.subTest(key=key, branch=branch):
                     self.assertIn(_NARROWED.get(branch, branch), _OLD[key])
                     self.assertTrue(branch not in _NARROWED or _NARROWED[branch] != branch)
+        old = {branch for branches in _old_branches().values() for branch in branches}
+        for branch in _NARROWED:
+            with self.subTest(narrowed=branch):
+                self.assertIn(branch, old)   # a narrowing whose old branch is gone has gone stale
 
     def test_long_text_is_linear(self):
         import time

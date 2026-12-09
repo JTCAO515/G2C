@@ -65,12 +65,12 @@ def _old_branches():
 # narrowly). Every other old branch is kept as it is; a test holds the two sets together.
 _NARROWED = {
     '无糖': r'(?<!有)(?<!要)无糖(?!可乐|饮料|茶|咖啡)',
-    '礼拜': r'(?<![上下这本每几])礼拜(?![一二三四五六天日])',
+    '礼拜': r'(?<![上下这本每几])礼拜(?![一二三四六天日]|五(?![次遍回]))',
     '拜拜(?!肉)': r'去拜拜|拜拜(?:神|佛|妈祖|菩萨)',
     r'\boperations?\b': r'(?<!hours of )\boperations?\b(?! (?:hours|time))',
     r'\bcane\b': r'(?<!sugar )\bcane\b(?! (?:juice|sugar))',
     r'\bblind\b(?! (?:tasting|date|box))': r'\bblind\b(?! (?:tasting|date|box|spots?))',
-    'chronic': r'\bchronic (?:pain|illness|condition|disease|fatigue)',
+    'chronic': r'\bchronic (?:\w+ )?(?:pain|illness|condition|disease|fatigue|\w+itis)\b',
     'accessib(?!le (?:price|pric|cost|fare))': r'\b(?:wheelchair|step-free|disabled|disability) access|'
                                                r'accessib(?:le|ility) (?:toilets?|bathrooms?|rooms?|entrance|for)|accessibility needs?',
     'medicine': r'medicine(?! (?:museum|street|market|hall))',
@@ -78,7 +78,7 @@ _NARROWED = {
     r'(?<!fast )(?<!slow )(?<!avid )(?<!keen )(?<!johnnie )\bwalker\b':
         r'(?<!fast )(?<!slow )(?<!avid )(?<!keen )(?<!johnnie )\bwalker\b(?! (?:tour|street))',
     'on fridays': r'(?:no meat|fish|fast(?:ing)?|pray(?:ing)?|mosque) on fridays',
-    'prayer': '', r'\bpray': '', 'church': '', 'mosque': '', 'synagogue': '',
+    'prayer': '', r'\bpray': r'\b(?:to|can|could|must|should) pray\b', 'church': '', 'mosque': '', 'synagogue': '',
 }
 _OLD = {key: [_NARROWED.get(branch, branch) for branch in branches] for key, branches in _old_branches().items()}
 
@@ -125,7 +125,7 @@ _ZH = {
                 r'(?:高处|高的地方|玻璃栈道|玻璃桥|高空(?:项目)?|爬高)[^，。,？?！!]{0,4}(?:不敢|不行|腿软|发抖|头晕|害怕)'),
     'alcohol': (r'(?:不|别|戒|忌)(?:喝|饮)?酒|滴酒不沾|不(?:太)?能喝酒|一点酒都不(?:喝|沾)|酒量不(?:好|行)|酒精过敏|'
                 r'(?:喜欢|爱|想|想去|要)喝(?:点)?(?:小)?(?:酒|啤酒|白酒|红酒|葡萄酒|鸡尾酒)|(?:尝尝|试试|品)(?:白酒|黄酒|米酒|啤酒)|'
-                r'酒吧|清吧|小酒馆|不碰酒|米酒|喝一杯(?!咖啡|奶茶|茶|水|果汁|饮料)|小酌|喝点(?:酒|啤酒)'),
+                r'酒吧|清吧|小酒馆|不碰酒|喝(?:点)?(?:当地的)?米酒|喝一杯(?!咖啡|奶茶|茶|水|果汁|饮料)|小酌|喝点(?:酒|啤酒)'),
 }
 
 _EN = {
