@@ -88,6 +88,17 @@ class OldKinds(Base):
         self.kinds(('Someone stole my bag. My passport is at the hotel though.', 'Someone stole my phone, but luckily my bag with my passport is still here',
                     '手机被偷了，还好包还在，里面有护照', '有人跟踪我，我的包里面有护照', '我被骗了，酒店房间保险箱里面有护照'), ('police',))
 
+    def test_a_what_if_is_narrow(self):
+        # Third review of #2842: a past word dates something else, and "not sure if" is no what-if.
+        for text in ("I don't know if you can help but someone stole my passport", "I'm not sure if a pickpocket took my passport",
+                     'Not sure if it matters but someone stole my bag with my passport',
+                     'I was here last year and this trip someone stole my passport', '我以前住过的酒店门口被人偷走了护照',
+                     '我不知道要不要报警有人偷了我的护照', '我去年买的包被偷了，里面有护照'):
+            self.assertIn('lost_documents', _kinds(text), text)
+        for text in ('如果包被偷了，里面有护照怎么办', 'If someone stole my bag with my passport, what should I do?', '包会被偷吗，里面有护照',
+                     '包忘在朋友车上了，里面有护照，他明天还我', 'Last time I lost my passport; this time the same itinerary?'):
+            self.assertNotIn('lost_documents', _kinds(text), text)
+
     def test_this_time_said_many_times_is_fast(self):
         # Review of #2842: one pass over the clauses, not one per "this time".
         for text in ('上次护照丢了，' + '这次' * 6000, 'Last time I lost my passport, ' + 'this time ' * 1200):
