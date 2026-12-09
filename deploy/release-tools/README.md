@@ -79,7 +79,7 @@ v2 与日历路由的判定口径（#2510，12-08 定）：App 正式组装和 D
   - 能不能存出行程，取决于 `CJ_LIO_FIXED_PARTIAL_SAVE_SUBJECTS_JSON`。S17 发布后的 0b 起，香港这个值是 `all`，对所有账号生效，所以 `trip_save` 要判：PASS 要求行程已存出，并且能从 `/v2/lio/trip` 读回同一个行程。
   - 名单退回成具体账号时，只有名单内的账号能 PASS（@88 在名单里）。
   - `sights` 只记录三个景点有几个出现在卡上，不判定。
-- **`lio`**：v2 上没写日期的规划。按设计走讨论回复，不保存行程。所以最后一行 `trip_saved=false`、`status=FAIL`、exit 3 都是预期结果，不算冒烟失败。只看 `followup_question` 行：`status=completed`，并且 actions 或 chips 不为空。App 切到日历路由（#2513）之后，再把 App 实际走的路由设为主判。
+- **`lio`**：v2 上没写日期的规划。按设计走讨论回复，不保存行程。所以最后一行 `trip_saved=false`、`status=FAIL`、exit 3 都是预期结果，不算冒烟失败。只看 `followup_question` 行：`status=completed`，并且 actions 或 chips 不为空。App 切到日历路由（#2513）之后，再把 App 实际走的路由设为主判。**#2633 上线前，`followup_question` 行的 followups 判据也不作数**（62 总控 12-09 定）：第二轮「故宫需要提前预约吗？」在规划会话里判为 consult，但 authority 仍是 plan，于是回到规划流程，走 `plan_preview` 讨论回复。这条路不写版式，所以是 `layout=single`、actions 0、chips 0，属于已知路由问题，不算冒烟失败。追问 chips 由 `ask` 项覆盖（新会话问普通问题，期望 split、payment-guide、2–3 个 chips）。S17 的 -76/-77 曾拿到 split，是因为那时 intake 被 `core:overlap` 拒收，落到了回答路径；#2518 之后不再这样。#2633 的开关打开并读回之后，恢复判 followups。
 - `s65-content-smoke.py` 没有规划模式，不受这一条影响。
 
 s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on` 并 unset `CJ_LIO_TRIP_AUTOSAVE`）的功能读回分两次跑，都不带参数、用同一个 `$R`：
