@@ -337,6 +337,10 @@ class NewKinds(Base):
                     '停留期限到了还没走', '停留期限已经过了怎么办'), ('overstay',))
         self.kinds(('the exhibition days are up tomorrow', '停留期限是多久', '免签停留期限是30天吗', '停留期限过了一半',
                     'I am staying past the bridge'), ())
+        # #2927 review: staying past the park's hours or the visa office is no overstay; past the own visa or stay is.
+        self.kinds(('Can I stay longer than the allowed time at the Panda base?', 'Is it ok to stay past the permitted hours in the park?',
+                    'Can I stay past the visa office closing time?', 'is it possible to stay beyond the permitted check-out time'), ())
+        self.kinds(('staying past the permitted 30 days', 'staying beyond my visa-free period'), ('overstay',))
         # A number too long to read is no crash.
         self.assertEqual(_kinds('我待了' + '1' * 4301 + '天，30天免签'), ())
 

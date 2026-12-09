@@ -241,7 +241,11 @@ _PREVENTION = _r(r'会不会|容易|小心|怕|担心会|以免|免得|防|避�
 # Staying on past the permitted stay, in so many words.
 _OVERSTAYED = _r(
     r'逾期(?:滞留|居留|停留)|超期(?:滞留|停留|居留)|非法滞留|(?:我|我们)(?:已经)?(?:逾期|超期)了',
-    r'\boverstay(?:ed|ing)?\b', r'\bstay(?:ed|ing)? (?:past|beyond|longer than) (?:my|the|our) (?:visa|permitted|allowed)\b')
+    r'\boverstay(?:ed|ing)?\b', r'\bstayed (?:past|beyond|longer than) (?:my|the|our) (?:visa|permitted|allowed)\b',
+    # Present tense only past the traveler's own visa or the permitted stay, not the park's hours or the visa office
+    # (#2927 review): "I am staying past my visa", "staying past the permitted 30 days".
+    r'\bstay(?:ing)? (?:past|beyond|longer than) (?:(?:my|our|the) visa(?:-free)?\b(?! office| centre| center| appointment| interview| agent)|'
+    r'(?:my|our|the) (?:permitted|allowed) (?:stay|period|\d+ days|days))')
 # A visa or stay that has run out (past) or is about to (soon). Either is an overstay question unless the message asks
 # about entering China (#2766's entry_policy row and its rules card): see recognise.
 # What to do next, after the stay "过了" (#2868 review: 要怎么办, 会不会被罚, 有什么后果, 还没回国, 怎么出境).
