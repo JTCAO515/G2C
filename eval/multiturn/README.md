@@ -138,7 +138,8 @@ uv run --locked python -B -m eval.multiturn pair <判过的结果 A> <判过的�
 - 开跑前比对指纹，确认评测密钥和现网的不是同一把（只比指纹，不输出密钥）：
 
   ```bash
-  security find-generic-password -s g2c-dashscope-eval -w | tr -d '\n' | shasum -a 256 | cut -c1-12
+  ( KEY=$(security find-generic-password -s g2c-dashscope-eval -w) && [ -n "$KEY" ] \
+    || { echo '读不到 g2c-dashscope-eval，不要开跑' >&2; exit 1; }; printf %s "$KEY" | shasum -a 256 | cut -c1-12 )
   ```
 
   得到的结果要和现网 `CJ_MODEL_API_KEY` 的指纹（向 C9 要）不同。
