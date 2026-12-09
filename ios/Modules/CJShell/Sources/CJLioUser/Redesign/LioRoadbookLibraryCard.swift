@@ -1,15 +1,24 @@
+import Foundation
 import SwiftUI
 
 /// #2696: what a roadbook library card shows with `RDTripHome` on.
 enum LioRoadbookLibraryCardCopy {
     /// The roadbook's own city, else a city of the metro guide named in its title ("北京五日", "Five days in
     /// Beijing"), so my trips get a city cover too. Nil when the title names none.
+    /// The city named first in the title wins ("广州三日：北京路" is Guangzhou); an English name counts only as a
+    /// whole word ("Changzhou" is not Hangzhou).
     static func city(of book: LioRoadbook) -> LioRoadbook.City? {
         if let city = book.city { return city }
-        let title = book.itinerary.title
-        let match = LioMetroCity.allCases.first { city in
-            title.contains(city.nameZH) || title.range(of: city.nameEN, options: .caseInsensitive) != nil
+        let title = book.itinerary.title.replacingOccurrences(of: "\u{2019}", with: "'")
+        let found = LioMetroCity.allCases.compactMap { city -> (offset: Int, length: Int, city: LioMetroCity)? in
+            let zh = title.range(of: city.nameZH)
+            let en = title.range(of: "\\b" + NSRegularExpression.escapedPattern(for: city.nameEN) + "\\b",
+                                 options: [.regularExpression, .caseInsensitive])
+            let ranges = [zh, en].compactMap { $0 }
+            guard let first = ranges.min(by: { $0.lowerBound < $1.lowerBound }) else { return nil }
+            return (title.distance(from: title.startIndex, to: first.lowerBound), title[first].count, city)
         }
+        let match = found.min { $0.offset != $1.offset ? $0.offset < $1.offset : $0.length > $1.length }?.city
         return match.map { .init(nameZH: $0.nameZH, nameEN: $0.nameEN) }
     }
 
@@ -65,6 +74,12 @@ struct LioRoadbookLibraryCard: View {
         .accessibilityElement(children: .combine)
     }
 
+    private var dates: some View {
+        Text(LioRoadbookLibraryCardCopy.dates(of: roadbook, language: language))
+            .lioTypeface(.meta)
+            .foregroundStyle(LioTheme.inkSecondary)
+    }
+
     private func details(city: LioRoadbook.City?) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
             Text(roadbook.source.title(language))
@@ -78,11 +93,11 @@ struct LioRoadbookLibraryCard: View {
             Text(LioRoadbookLibraryCardCopy.days(of: roadbook, language: language))
                 .lioTypeface(.meta)
                 .foregroundStyle(LioTheme.inkSecondary)
-            Text(LioRoadbookLibraryCardCopy.dates(of: roadbook, language: language))
-                .lioTypeface(.meta)
-                .foregroundStyle(LioTheme.inkSecondary)
-                .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
-                .minimumScaleFactor(0.85)
+            // The dates on one line where they fit; else they wrap, so nothing is cut at large text sizes.
+            ViewThatFits(in: .horizontal) {
+                dates.lineLimit(1).fixedSize()
+                dates
+            }
             if kept {
                 Label(language.text("On this phone", "已离线保存"), systemImage: "checkmark.circle.fill")
                     .lioTypeface(.meta)

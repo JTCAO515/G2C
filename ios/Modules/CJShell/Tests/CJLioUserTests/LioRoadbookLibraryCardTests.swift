@@ -14,6 +14,10 @@ struct LioRoadbookLibraryCardTests {
         #expect(LioRoadbookLibraryCardCopy.city(of: book("北京五日"))?.nameEN == "Beijing")
         #expect(LioRoadbookLibraryCardCopy.city(of: book("Five days in beijing"))?.nameZH == "北京")
         #expect(LioRoadbookLibraryCardCopy.city(of: book("周末出去走走")) == nil)
+        // An English name only as a whole word; the city named first wins.
+        #expect(LioRoadbookLibraryCardCopy.city(of: book("Three days in Changzhou"))?.nameZH != "杭州")
+        #expect(LioRoadbookLibraryCardCopy.city(of: book("Hangzhou, slowly"))?.nameZH == "杭州")
+        #expect(LioRoadbookLibraryCardCopy.city(of: book("广州三日：北京路"))?.nameZH == "广州")
         let own = LioRoadbook.City(nameZH: "上海", nameEN: "Shanghai")
         #expect(LioRoadbookLibraryCardCopy.city(of: book("北京五日", city: own)) == own)
     }
