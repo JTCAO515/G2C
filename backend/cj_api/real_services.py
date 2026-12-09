@@ -166,6 +166,9 @@ class ModelInput:
     national:bool=False
     confirmed_destination:bool=True
     retain_unsettled_answer:bool=False
+    # #2687: the thinking effort the caller names for this turn (provider.THINKING_EFFORTS). None, the default and
+    # what every old-chain call passes, leaves the prepared input and the call exactly as they were.
+    effort:str|None=None
 
 
 def _taxi_destination(data):
@@ -842,8 +845,12 @@ class RealTools:
                                indexed_sha(source_index)}
                               if indexed else {}),
                            **({'answer_format_profile':'lio-user.1'} if native_turn and argument.lio_answer else {}),
-                           **({'native_turn_profile':turn_profile,'external_tools_disabled':final_answer} if native_turn else {})))
+                           **({'native_turn_profile':turn_profile,'external_tools_disabled':final_answer} if native_turn else {}),
+                           **({'thinking_effort':argument.effort} if native_turn and argument.effort is not None else {})))
         inputs=json.loads(raw);metadata={}
+        # #2687: the supplier's token counts of this call (provider.USAGE_KEYS), filled when the receipt is. Kept apart
+        # from `metadata`, which is the receipt and goes into evidence artifacts as it is. The trace reads it (#2646).
+        counts={}
         rejection_memory=provider.memory if wrapped else None
         def bind(operation,guard):
             if exploration:argument.origin.check(operation.binding)
@@ -886,6 +893,8 @@ class RealTools:
                         **({'unsettled_answer_limit':operation.command.output_limit} if retain_unsettled else {}),
                         **({'discussion_reply':True} if discussion_handoff else {}),
                         lio_answer=inputs.get('answer_format_profile')=='lio-user.1',
+                        **({'effort':inputs['thinking_effort']} if 'thinking_effort' in inputs else {}),
+                        usage_out=counts,
                         **({'structured_profile':inputs['structured_profile']} if 'structured_profile' in inputs else {}),
                         **({'exploration_schema_sha256':inputs['response_format_sha256']} if exploration or tasks else {}),
                         **({'discussion_preview_days':inputs['discussion_preview_days'],
