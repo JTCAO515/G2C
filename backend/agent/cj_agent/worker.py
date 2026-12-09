@@ -833,6 +833,23 @@ class RunWorker:
                     raise
                 except Exception as error:
                     logging.getLogger('cj_usage.audit').info('LIO_MEMORY_USED_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
+            if state.text.strip() and self.memory_run is not None:
+                # P-3 (#2643): every id this answer really handed the model (after the guard; none: an empty list), so a
+                # later answer context withholds only replies that may repeat a stopped item. Off unless
+                # CJ_LIO_MEMORY_MASK=on; a failure never touches the answer (the context then keeps the old rule).
+                try:
+                    from cj_memory.given import given_effect
+                    if self.memory_given is None:
+                        record = given_effect(self.memory_run)
+                    else:
+                        from cj_message.lio_plan_memory import kept_item
+                        record = given_effect(self.memory_run, keep=kept_item, given=bool(self.memory_given))
+                    if record is not None:
+                        state = self._event(binding, state, 'effect_committed', record)
+                except _NEVER_SWALLOWED:
+                    raise
+                except Exception as error:
+                    logging.getLogger('cj_usage.audit').info('LIO_MEMORY_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
             if split_layout and state.text.strip() and self.lio_memory is not None and hasattr(self.lio_memory, 'consent_prompt'):
                 # #1999 (M-1): the one-time "may Lio remember your preferences?" marker; code only, no model, nothing stored
                 # about the preference. A failure here never touches the answer.
