@@ -11,7 +11,8 @@ class CalendarDates(unittest.TestCase):
                      '2026年12月1日出发','26.12.01开始','26年12月1日出发',
                      'From 26.12.01','Start 26/12/01','从2026/12/01出发',
                      '11月30号出发','从12月1日开始','下礼拜三出发','大后天开始','三天后开始',
-                     'Start Dec 1','From December 1, 2026','Start in three days'):
+                     'Start Dec 1','From December 1, 2026','Start in three days',
+                     'Start 14 December','From 14 December 2026'):
             with self.subTest(text=text):self.assertTrue(date_completion(text))
 
     def test_consultation_translation_uncertainty_and_clock_changes_are_not_date_conversion(self):
@@ -22,7 +23,8 @@ class CalendarDates(unittest.TestCase):
                      'Start tomorrow at 11:00','26.12.01开始可以吗？',
                      '请翻译“26年12月1日出发”','Start 26.12.01 if it is open.',
                      '12.1出发','12/1开始','元旦出发','月底出发','大概12月1日出发',
-                     '12月1日或者2日出发','Start around Dec 1','Start Dec 1 or Dec 2'):
+                     '12月1日或者2日出发','Start around Dec 1','Start Dec 1 or Dec 2',
+                     'Start around 14 December','Start in December 2026'):
             with self.subTest(text=text):self.assertFalse(date_completion(text))
 
 

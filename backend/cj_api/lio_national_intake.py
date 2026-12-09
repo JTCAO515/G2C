@@ -701,10 +701,16 @@ _MONTHS={name:number for number,names in enumerate((
     ('july','jul'),('august','aug'),('september','sept','sep'),('october','oct'),('november','nov'),('december','dec')),1)
     for name in names}
 _MONTH_WORDS='|'.join(sorted(_MONTHS,key=len,reverse=True))
+# After a number, lower-case "may" is the verb ("2 may come"); only May/MAY is the month there.
+_DM_MONTH_WORDS='|'.join(sorted(set(_MONTHS)-{'may'},key=len,reverse=True))+'|(?-i:May|MAY)'
 _MONTH_DAY=re.compile(r'(?<![0-9])(?P<month>[0-9]{1,2})月(?P<day>[0-9]{1,2})[日号]?|'
     r'(?<![0-9./-])(?P<slash_month>[0-9]{1,2})[./-](?P<slash_day>[0-9]{1,2})(?![0-9./-])|'
-    r'\b(?P<word>'+_MONTH_WORDS+r')\.?\s*(?P<en_day>[0-9]{1,2})(?:st|nd|rd|th)?'
-    r'(?:,?\s+(?P<en_year>[0-9]{4}|[0-9]{2})(?![0-9]))?',re.I)
+    r'\b(?P<word>'+_MONTH_WORDS+r')\.?\s*(?P<en_day>[0-9]{1,2})(?![0-9])(?:st|nd|rd|th)?'
+    r'(?:,?\s+(?P<en_year>[0-9]{4}|[0-9]{2})(?![0-9]))?|'
+    # #2625: day before month ("14 December 2026", "the 14th of December"), common outside the US. The day digits
+    # above end at a non-digit, so "December 2026" is no longer read as December 20 (+ an unclear "26").
+    r'(?<![0-9./-])\b(?P<dm_day>[0-9]{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?(?P<dm_word>'+_DM_MONTH_WORDS+r')\b\.?'
+    r'(?:,?\s+(?P<dm_year>[0-9]{4})(?![0-9]))?',re.I)
 _RELATIVE_DAY=re.compile(r'(?<!大)大后天|(?<![大后])后天|明天|今天|'
     r'\b(?:the )?day after tomorrow\b|\btomorrow\b|\btoday\b|'
     r'(?<![0-9])(?P<zh_days>[0-9]{1,3}|[一二两三四五六七八九十])天(?:之|以)?后|'
@@ -734,9 +740,10 @@ def _current_date_anchors(quote,question_day):
     def covered(match):return any(old.start()<=match.start()and match.end()<=old.end()for old,_ in anchors)
     for match in _MONTH_DAY.finditer(quote):
         if covered(match):continue
-        month=_MONTHS[match['word'].casefold()]if match['word']else int(match['month']or match['slash_month'])
-        day=int(match['day']or match['slash_day']or match['en_day'])
-        raw=match['en_year'];year=None if raw is None else int(raw)+(2000 if len(raw)==2 else 0)
+        word=match['word']or match['dm_word']
+        month=_MONTHS[word.casefold()]if word else int(match['month']or match['slash_month'])
+        day=int(match['day']or match['slash_day']or match['en_day']or match['dm_day'])
+        raw=match['en_year']or match['dm_year'];year=None if raw is None else int(raw)+(2000 if len(raw)==2 else 0)
         anchors.append((match,_upcoming_date(month,day,question_day,year)))
     for match in _RELATIVE_DAY.finditer(quote):
         if covered(match):continue

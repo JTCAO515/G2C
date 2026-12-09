@@ -101,4 +101,51 @@ class DateFormats(unittest.TestCase):
                                 quote='12月1日').start_date['value'],'2028-12-01')
 
 
+class DayBeforeMonth(unittest.TestCase):
+    """#2625: "14 December 2026" (day before month) was read as "December 20" plus a stray "14", so every later turn
+    of that conversation answered "which date does that expression mean?"."""
+
+    def test_day_before_month_dates_are_read(self):
+        for text,quote,expected in (
+            ('Plan Beijing for three days for two people. I arrive on Monday, 14 December 2026, around 4 pm.',
+             'Monday, 14 December 2026','2026-12-14'),
+            ('Plan Beijing for three days for two people. I arrive on Monday, 14 December 2026, around 4 pm.',
+             '14 December 2026','2026-12-14'),
+            ('Plan Beijing for three days for two people, starting the 14th of December.','14th of December','2026-12-14'),
+            ('Plan Beijing for three days for two people from 3 Jan 2027.','3 Jan 2027','2027-01-03'),
+            ('Plan Beijing for three days for two people from 2 May.','2 May','2027-05-02'),
+        ):
+            with self.subTest(text=text,quote=quote):
+                self.assertEqual(parsed(text,expected,quote=quote).start_date,dict(state='known',value=expected))
+
+    def test_the_month_day_order_still_works(self):
+        self.assertEqual(parsed('Plan Beijing for three days for two people from December 14, 2026.','2026-12-14',
+                                quote='December 14, 2026').start_date['value'],'2026-12-14')
+
+    def test_a_month_and_year_or_a_verb_is_not_a_day(self):
+        from cj_api.lio_national_intake import _MONTH_DAY
+        self.assertEqual([m[0] for m in _MONTH_DAY.finditer('in December 2026; we 2 may come; 3 MAY 2027')],['3 MAY 2027'])
+        with self.assertRaises(InvalidInput):
+            parsed('Plan Beijing for three days for two people in December 2026.','2026-12-20',quote='December 2026')
+
+    def test_modifiers_alternatives_and_clipped_years_stay_closed(self):
+        for text,quote,wrong in (
+            ('Plan Beijing for three days for two people, around 14 December.','14 December','2026-12-14'),
+            ('Plan Beijing for three days for two people, 14 December or 15 December.','14 December or 15 December','2026-12-14'),
+            ('Plan Beijing for three days for two people from 14 December 2028.','14 December','2026-12-14'),
+            ('Plan Beijing for three days for two people, not 14 December.','14 December','2026-12-14'),
+        ):
+            with self.subTest(text=text),self.assertRaises(InvalidInput):parsed(text,wrong,quote=quote)
+
+    def test_a_later_memory_request_keeps_the_earlier_date(self):
+        first='Plan Beijing for three days for two people. I arrive on Monday, 14 December 2026, around 4 pm.'
+        value=flow(first,city='Beijing',days=3,start='2026-12-14',party=2,questions=())
+        value.update(version='LIO-planning-intake.8',current_source_index=1)
+        for source in value['field_sources']:
+            if source['field']=='start_date':source['quote']='14 December 2026'
+        turns=(PlanningTurn(first,date(2026,12,9)),PlanningTurn('Please remember: I prefer slow-paced trips.',date(2026,12,9)))
+        result=parse_flow(json.dumps(value),turns,(dict(message_id='t05'),),'t08',None,schema=OptionalIntake)[0]
+        self.assertEqual(result.start_date,dict(state='known',value='2026-12-14'))
+
+
 if __name__=='__main__':unittest.main()
