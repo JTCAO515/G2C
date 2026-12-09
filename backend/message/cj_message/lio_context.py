@@ -366,27 +366,31 @@ _SAVE_BUTTON_ZH = re.compile(r'(?:点(?:击|一下|按)?|按(?:下)?|轻点)\s*[
 _SAVE_BUTTON_EN = re.compile(r'\b(?:tap|press|click|hit|select)\s+(?:the\s+)?[“"\'‘]?\s*(?:Remember|Save)\b[^.!?\n]{0,40}\b(?:save|saved|saving|trips?|itinerary)\b'
                              r'|\b(?:to save|save (?:it|this|the (?:trip|plan|itinerary)))\b[^.!?\n]{0,30}\b(?:tap|press|click)\s+(?:the\s+)?[“"\'‘]?\s*Remember\b', re.I)
 _SENTENCE_END = re.compile(r'(?<=[。！？!?\n])|(?<=\.)(?=\s)')
-# #2626 A (CJ_LIO_MEMORY_STATUS): an answer is written before any suggestion exists, so a sentence saying this turn's
-# preference was just saved (or added to the saved preferences) is never true. It is replaced once by a fixed sentence
-# (C1: no Remember button is named, the button speaks for itself). A readback ("only one preference is saved: nature",
-# "已保存的偏好有……") is not an action of this turn and is kept.
+# #2626 A (CJ_LIO_MEMORY_STATUS): an answer is written before any suggestion exists, so a sentence saying Lio just saved
+# this turn's preference into the traveler's preferences or memory is never true. Only that first-person (or "for you")
+# action with a preferences/memory destination is replaced, once, by a fixed sentence (C1: the Remember button speaks for
+# itself). A readback ("your vegetarian preference has been saved", "素食偏好已经保存了", "No preferences are saved yet"),
+# a negation, and a plan that says which saved preference shaped it are kept (Opus review of #2626).
+_MEMORY_PLACE_EN = r"(?:your\s+)?(?:saved\s+)?(?:preferences?|memory|memories|profile)\b"
 _JUST_SAVED_EN = re.compile(
-    r"\b(?:is|are)\s+now\s+(?:on|in|among|part of|saved|stored|added|recorded)\b"
-    r"|\bI(?:\s+have|['’]ve)\s+(?:now\s+)?(?:saved|added|stored|recorded)\b"
-    r"|\b(?:has|have)\s+(?:now\s+)?been\s+(?:saved|added|stored|recorded)\b"
-    r"|\b(?:saved|added|stored)\s+(?:it|that|this|them)\s+(?:to|in|as)\b", re.I)
-_JUST_SAVED_ZH = re.compile(r'(?:已经|已)(?:帮你|为你|给你)?(?:保存|存下|存入|存进|存到|记下|记录|添加|加入|加到)(?!的)'
-                            r'|现在(?:已经)?(?:在|存在|保存在|加入了?)')
-_MEMORY_NOUN_EN = re.compile(r"\b(?:preferences?|memory|memories|profile)\b", re.I)
-_MEMORY_NOUN_ZH = re.compile(r'偏好|记忆|喜好')
+    r"\bI(?:'ve| have)\s+(?:just\s+|now\s+)?(?:saved|added|stored|recorded|noted)\b[^.!?\n]{0,40}?\b(?:to|in|into|among)\s+"
+    + _MEMORY_PLACE_EN +
+    r"|\b(?:is|are)\s+now\s+(?:saved\s+)?(?:on|in|among)\s+your\s+" + _MEMORY_PLACE_EN +
+    r"|\b(?:saved|added|stored)\s+(?:it|that|this|them)\s+(?:to|in|into|as)\s+(?:a\s+)?" + _MEMORY_PLACE_EN, re.I)
+_JUST_SAVED_ZH = re.compile(
+    r'(?:帮你|为你|给你)(?:保存|存|记|添加|加)(?:下|入|进|到|在)?了?[^。！？\n]{0,10}?(?:偏好|记忆)'
+    r'|我(?:已经|已|刚刚?)?(?:把[^。！？\n]{1,20}?)?(?:保存|存|记|添加|加)(?:到|进|入|在)了?(?:你的)?[^。！？\n]{0,4}?(?:偏好|记忆)')
+_NEGATED_EN = re.compile(r"\b(?:not|no|nothing|never|can't|cannot|won't)\b|n't\b", re.I)
+_NEGATED_ZH = re.compile(r'没|未|不会|不能|无法|并不')
 FOLLOW_THIS_TURN = ('这次对话我会照这个来。', "I'll go with that in this chat.")
 
 
 def _replace_just_saved(text, chinese):
     parts = _SENTENCE_END.split(text)
     def claim(part):
-        return ((_JUST_SAVED_ZH.search(part) and _MEMORY_NOUN_ZH.search(part))
-                or (_JUST_SAVED_EN.search(part.replace('’', "'")) and _MEMORY_NOUN_EN.search(part)))
+        english = part.replace('’', "'")
+        return bool((_JUST_SAVED_ZH.search(part) and not _NEGATED_ZH.search(part))
+                    or (_JUST_SAVED_EN.search(english) and not _NEGATED_EN.search(english)))
     if not any(claim(part) for part in parts):
         return text   # nothing to replace: the bytes stay exactly as written
     kept, replaced = [], False

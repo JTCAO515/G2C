@@ -135,23 +135,69 @@ def _listed(messages):
     return found
 
 
+def _consent_state(worker, binding):
+    """True/False as `allowed`, but None when the consent record cannot be read (#2626 review: an unreadable record is
+    still no memory, but it is not "memory is not turned on")."""
+    try:
+        from cj_api.lio_memory_consent import consent_required
+        if not consent_required():
+            return True
+        lio_memory = getattr(worker, 'lio_memory', None)
+        if lio_memory is None:
+            return None
+        reader = getattr(lio_memory, 'plan_memory_state', None)
+        value = reader(binding.scope) if reader is not None else lio_memory.plan_memory_allowed(binding.scope)
+        return value if type(value) is bool else None
+    except Exception:
+        return None
+
+
 def answer_guarded(worker, binding, messages):
     """`guarded` for the worker's answer, plus its memory status: `(messages, given, status)`.
 
-    The messages and `given` are exactly what `guarded` returns. `status` is None while CJ_LIO_MEMORY_STATUS is off;
-    on, 'not_granted' (consent required and not granted), 'saved' (an item is left for the model) or 'empty'. Health
-    and religion items removed by the guard are not listed, so they count as not saved (#2626 C3, until JT decides)."""
-    if not guard_enabled():
-        result, given, permitted = messages, None, True
-    else:
-        permitted = allowed(worker, binding)
-        result, given = shape(messages, permitted)
-    if not status_enabled():
+    CJ_LIO_MEMORY_STATUS off: exactly `guarded`, and no status. On, the status needs CJ_LIO_MEMORY_GUARD=on (without the
+    guard health and religion items would be listed as saved, against #2626 C3): no guard, or a consent record that cannot
+    be read, gives no status (None, nothing is added to the prompt). Otherwise 'not_granted' (consent required and not
+    granted), 'saved' (an item is left for the model) or 'empty'. The messages are shaped by the same consent answer
+    (a read that fails is no memory, as in `allowed`), read once. Health and religion items removed by the guard are not
+    listed, so they count as not saved (#2626 C3, until #2631)."""
+    if not status_enabled() or not guard_enabled():
+        result, given = guarded(worker, binding, messages)
         return result, given, None
-    if not permitted:
-        return result, given, 'not_granted'
-    listed = _listed(result)
-    return result, given, None if listed is None else 'saved' if listed else 'empty'
+    state = _consent_state(worker, binding)
+    result, given = shape(messages, state is True)
+    if state is None:
+        status = None
+    elif state is False:
+        status = 'not_granted'
+    else:
+        listed = _listed(result)
+        status = None if listed is None else 'saved' if listed else 'empty'
+    _log_status(binding, status, messages, result)
+    return result, given, status
+
+
+def _count(messages):
+    total = 0
+    for message in messages:
+        if _is_memory(message) and type(message['content']) is str:
+            try:
+                items = json.loads(message['content'][len(MEMORY_PREFIX):])['items']
+                total += len(items) if type(items) is list else 0
+            except Exception:
+                pass
+    return total
+
+
+def _log_status(binding, status, before, after):
+    """#2626 (62 总控): counts only, never a text, id or slot, so a later readback can tell what the answer was given."""
+    import logging
+    try:
+        given = _count(after)
+        logging.getLogger('cj_usage.audit').info('LIO_MEMORY_STATUS run_id=%s status=%s items=%d filtered=%d',
+            binding.run_id, status or 'none', given, max(_count(before) - given, 0))
+    except Exception:
+        pass
 
 
 def guarded(worker, binding, messages):

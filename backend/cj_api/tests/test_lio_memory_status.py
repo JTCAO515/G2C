@@ -63,9 +63,40 @@ class Status(Env):
         self.assertEqual(self.status(['I like museums'], allowed=False)[2], 'not_granted')
         # A health or religion item is not given to the model, so it is not listed: "nothing saved" (#2626 C3, for now).
         self.assertEqual(self.status(['我对花生过敏'])[2], 'empty')
-        # Without the guard the raw list is read; without the consent switch every account is "on".
-        self.assertEqual(self.status(['I like museums'], guard=False)[2], 'saved')
+        # Without the consent switch every account is "on".
         self.assertEqual(self.status([], consent=False)[2], 'empty')
+
+    def test_no_guard_or_an_unreadable_consent_gives_no_status(self):
+        # Opus review: without the guard a health item would be listed as saved (against C3); an unreadable consent
+        # record is no memory, but not "memory is not turned on".
+        out, given, status = self.status(['我对花生过敏'], guard=False)
+        self.assertIsNone(status)
+        for unreadable in (None, 'yes'):
+            out, given, status = self.status(['I like museums'], allowed=unreadable)
+            self.assertIsNone(status)
+            self.assertEqual(out, [dict(role='user', content='q')])
+        def broken(scope):raise RuntimeError('db')
+        out, _, status = pm.answer_guarded(SimpleNamespace(lio_memory=SimpleNamespace(plan_memory_allowed=broken)),
+                                           BINDING, MemoryRun(['I like museums']).messages('q'))
+        self.assertIsNone(status)
+        self.assertEqual(out, [dict(role='user', content='q')])
+
+    def test_the_state_reader_is_preferred_and_read_once(self):
+        os.environ.update(CJ_LIO_MEMORY_STATUS='on', CJ_LIO_MEMORY_GUARD='on', CJ_LIO_MEMORY_CONSENT_REQUIRED='1')
+        calls = []
+        lio_memory = SimpleNamespace(plan_memory_state=lambda scope: calls.append(scope) or None,
+                                     plan_memory_allowed=lambda scope: 1 / 0)
+        self.assertIsNone(pm.answer_guarded(SimpleNamespace(lio_memory=lio_memory), BINDING,
+                                            MemoryRun(['I like museums']).messages('q'))[2])
+        self.assertEqual(calls, ['scope'])
+
+    def test_counts_only_are_logged(self):
+        with self.assertLogs('cj_usage.audit', 'INFO') as logs:
+            self.status(['我喜欢慢节奏的旅行', '我对花生过敏', 'I like museums'])
+        self.assertEqual(logs.output, ['INFO:cj_usage.audit:LIO_MEMORY_STATUS run_id=run status=saved items=2 filtered=1'])
+        with self.assertLogs('cj_usage.audit', 'INFO') as logs:
+            self.status(['I like museums'], allowed=False)
+        self.assertEqual(logs.output, ['INFO:cj_usage.audit:LIO_MEMORY_STATUS run_id=run status=not_granted items=0 filtered=1'])
 
     def test_the_memory_message_is_never_changed(self):
         messages = MemoryRun(['I like museums']).messages('q')
@@ -90,7 +121,7 @@ class Status(Env):
 
 class WorkerAnswer(Env):
     def run_worker(self, answer):
-        os.environ['CJ_LIO_MEMORY_STATUS'] = 'on'
+        os.environ.update(CJ_LIO_MEMORY_STATUS='on', CJ_LIO_MEMORY_GUARD='on')
         worker = SimpleNamespace(memory_run=MemoryRun(['I like museums']), lio_memory=granted(True),
                                  memory_given=None, lio_memory_status=None)
         messages = RunWorker._memory_messages(worker, BINDING, 'q', answer=answer)
@@ -119,7 +150,8 @@ class JustSaved(Env):
                          FOLLOW_THIS_TURN[1] + ' Here is the plan.')
         self.assertEqual(display_answer('好的，已经帮你保存到偏好里了。我们按慢节奏来安排。', 'zh'),
                          FOLLOW_THIS_TURN[0] + '我们按慢节奏来安排。')
-        self.assertEqual(display_answer('慢节奏现在已经在你的偏好里。', 'zh'), FOLLOW_THIS_TURN[0])
+        self.assertEqual(display_answer('我已经把慢节奏加到你的偏好里。', 'zh'), FOLLOW_THIS_TURN[0])
+        self.assertEqual(display_answer("I've saved it as a preference.", 'en'), FOLLOW_THIS_TURN[1])
 
     def test_on_readbacks_and_trip_saves_are_kept(self):
         os.environ['CJ_LIO_MEMORY_STATUS'] = 'on'
@@ -130,6 +162,21 @@ class JustSaved(Env):
             ('Nothing about pace is saved in your preferences.', 'en'),
             ('目前已保存的偏好只有自然。', 'zh'),
             ('行程已经保存到你的行程卡。', 'zh'),
+            # The answers B asks for (Opus review P1): readbacks, empty, not turned on, and negations.
+            ('No preferences have been saved yet.', 'en'),
+            ('Memory is not turned on, so nothing has been saved to your preferences.', 'en'),
+            ('Yes, your vegetarian preference has been saved.', 'en'),
+            ("I haven't saved it to your preferences.", 'en'),
+            ('是的，你的素食偏好已经保存了。', 'zh'),
+            ('素食偏好已保存。', 'zh'),
+            ('“喜欢自然”已经记录在你的偏好中。', 'zh'),
+            ('我没有帮你保存到偏好。', 'zh'),
+            # A plan saying which saved preference shaped it, and ordinary "now in/on" sentences (P2).
+            ("I've added two parks to day 1 since your preferences include nature.", 'en'),
+            ('根据你喜欢自然的偏好，我已经加入了两个公园。', 'zh'),
+            ('你现在在成都，按你喜欢辣的偏好，推荐这三家：', 'zh'),
+            ('Lychees are now in season, which fits your preference for fruit.', 'en'),
+            ('These are now on your list, matching your preferences.', 'en'),
         ):
             with self.subTest(text=text):self.assertEqual(display_answer(text, locale), text)
 
