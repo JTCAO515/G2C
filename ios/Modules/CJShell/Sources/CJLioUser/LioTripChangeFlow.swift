@@ -72,6 +72,8 @@ final class LioTripChangeFlow {
     @ObservationIgnored private let language: LioLanguage
     /// The write on its way, kept with its id until its outcome is known.
     @ObservationIgnored private var pending: Pending?
+    /// One `refresh()` at a time: the card calls it when it appears and every 5 s while the outcome is unknown.
+    @ObservationIgnored private var refreshing = false
 
     private struct Pending {
         enum Kind: Equatable { case accept, decline, undo }
@@ -212,9 +214,12 @@ final class LioTripChangeFlow {
     /// body, and the server answers with what it recorded (section 6); an undo is not (its body names the version it
     /// undoes, which the store no longer shows) and counts as not saved.
     func refresh() async {
-        guard status == .unknown, let pending else { return }
+        guard status == .unknown, !refreshing, let pending else { return }
+        refreshing = true
+        defer { refreshing = false }
         await journey.reconcile()
-        guard !journey.unresolved.contains(pending.id) else { return }
+        // Settled meanwhile (another tap, the card coming back): nothing more to do here.
+        guard status == .unknown, self.pending?.id == pending.id, !journey.unresolved.contains(pending.id) else { return }
         switch journey.takeSettled(pending.id) {
         case .result(let result)?:
             settle(result.state == .saved || result.state == .proposed ? .saved(result) : .notSaved(result))

@@ -63,7 +63,15 @@ struct LioTripChangeFlowTests {
             undos.append(actionID)
             return nextUndo
         }
-        func reconcile() async { reconciled += 1 }
+        /// Runs while `reconcile()` is on its way (for example: the card refreshes again meanwhile).
+        var duringReconcile: (@MainActor () async -> Void)?
+        func reconcile() async {
+            reconciled += 1
+            if let hook = duringReconcile {
+                duringReconcile = nil
+                await hook()
+            }
+        }
         var learned: [String: LioJourneyStore.Settled] = [:]
         func takeSettled(_ id: String) -> LioJourneyStore.Settled? { learned.removeValue(forKey: id) }
     }
@@ -233,6 +241,21 @@ struct LioTripChangeFlowTests {
         await flow.refresh()
         #expect(journey.accepts.count == 1)
         #expect(flow.decisions[2] == .accepted)
+        #expect(flow.status == .saved)
+    }
+
+    @Test func twoRefreshesAtOnceSendNothingTwiceAndDoNotStick() async throws {
+        let journey = Journey()
+        journey.nextConfirmation = { try Self.confirmation(ops: $0) }
+        journey.nextAccept = [.unknown(actionID: "id-1")]
+        let flow = try flow(journey)
+        flow.choose(2)
+        await flow.send()
+        journey.nextAccept = [.saved(try Self.result("saved", version: 4))]
+        journey.duringReconcile = { await flow.refresh() }
+        await flow.refresh()
+        #expect(journey.reconciled == 1, "the second refresh waits for the first")
+        #expect(journey.accepts.count == 2, "sent again once, with the same id")
         #expect(flow.status == .saved)
     }
 
