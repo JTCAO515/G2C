@@ -323,3 +323,144 @@ def test_a_429_names_the_daily_quota_apart_from_an_upstream_limit(tmp_path):
         ('quota', 200, None), ('quota', 429, 'quota_exceeded'), ('upstream', 429, 'rate_limited'),
         ('forged', 429, 'rate_limited'), ('marked-503', 503, 'unavailable')]
     assert access_log.error_class(429) == 'rate_limited'   # unmarked 429s keep their old class
+
+
+QUIET='/v4/lio/timeline/status'
+
+
+def quiet_application(sink,*,codes,clock,sample,period=600):
+    """#2632: the App's status poll; codes[0] is popped per request ('raise' raises, 'gate' is a deployment 503)."""
+    app=FastAPI()
+
+    @app.middleware('http')
+    async def deployment_gate(request,call_next):
+        if codes and codes[0]=='gate':
+            codes.pop(0);request.state.access_gate='draining'
+            return JSONResponse({'error':'deployment_unavailable'},status_code=503)
+        return await call_next(request)
+
+    @app.get(QUIET)
+    async def status():
+        code=codes.pop(0)
+        if code=='raise':raise RuntimeError('exception text')
+        return JSONResponse({'state':'answering'},status_code=code)
+
+    @app.post(QUIET)
+    async def posted():return JSONResponse({'ok':True})
+
+    @app.get('/v4/lio/timeline')
+    async def timeline():return JSONResponse({'ok':True})
+
+    app.add_middleware(AccessLog,sink=sink,clock=clock,quiet_sample=sample,quiet_summary_seconds=period)
+    return app
+
+
+def test_quiet_poll_keeps_one_in_n_in_full_and_counts_the_rest(tmp_path):
+    directory=private_dir(tmp_path);now=[1_800_000_000.0]
+    codes=[200]*13
+    client=TestClient(quiet_application(Sink(directory),codes=codes,clock=lambda:now[0],sample=5))
+    for _ in range(12):
+        assert client.get(QUIET+'?run_id=secret-run').status_code==200
+    finished=lines(directory);started=lines(directory,phase='started')
+    # exchanges 1, 6 and 11 are kept in full (arrival + completion); the other nine leave no line
+    assert len(finished)==3 and len(started)==3
+    assert [row['exchange_id'] for row in started]==[row['exchange_id'] for row in finished]
+    assert all(row['route']==QUIET and row['status']==200 for row in finished)
+    assert lines(directory,phase='quiet_summary')==[]          # the period has not passed yet
+    now[0]+=600
+    client.get(QUIET)                                           # exchange 13: left out, and the period is over
+    summaries=lines(directory,phase='quiet_summary')
+    assert len(summaries)==1
+    summary=summaries[0]
+    assert set(summary)=={'v','phase','ts','since','route','status','skipped'}
+    assert summary['route']==QUIET and summary['status'] is None and summary['skipped']==10
+    assert 'secret-run' not in ''.join(path.read_text() for path in directory.iterdir())
+    codes.append(200);now[0]+=1
+    client.get(QUIET)                                           # exchange 14: counted in the new period
+    assert len(lines(directory,phase='quiet_summary'))==1
+
+
+def test_quiet_poll_records_every_failure_even_when_not_sampled(tmp_path):
+    directory=private_dir(tmp_path)
+    codes=[200,503,404,'raise','gate',429,200]
+    client=TestClient(quiet_application(Sink(directory),codes=codes,clock=lambda:1_800_000_000.0,sample=1000),
+                      raise_server_exceptions=False)
+    for _ in range(7):
+        client.get(QUIET)
+    assert codes==[]
+    finished=lines(directory)
+    assert [(row['status'],row['error_class']) for row in finished]==[
+        (200,None),(503,'unavailable'),(404,'not_found'),(None,'exception'),(503,'deployment_draining'),
+        (429,'rate_limited')]
+    # only the sampled first exchange has an arrival line; the unsampled failures are completion-only (as v1)
+    assert len(lines(directory,phase='started'))==1
+
+
+def test_quiet_rule_is_limited_to_get_on_the_literal_path(tmp_path):
+    directory=private_dir(tmp_path)
+    client=TestClient(quiet_application(Sink(directory),codes=[200,200],clock=lambda:1_800_000_000.0,sample=1000))
+    client.get(QUIET);client.get(QUIET)
+    for _ in range(3):
+        client.post(QUIET);client.get('/v4/lio/timeline')
+    finished=lines(directory)
+    assert [(row['method'],row['route']) for row in finished]==[('GET',QUIET)]+[('POST',QUIET),('GET','/v4/lio/timeline')]*3
+    assert len(lines(directory,phase='started'))==7
+
+
+def test_query_shows_quiet_summaries_only_when_asked(tmp_path):
+    directory=private_dir(tmp_path);now=[datetime(2026,12,9,3,tzinfo=timezone.utc).timestamp()]
+    client=TestClient(quiet_application(Sink(directory,clock=lambda:now[0]),codes=[200]*4,clock=lambda:now[0],
+                                        sample=1000,period=60))
+    client.get(QUIET);client.get(QUIET);now[0]+=60;client.get(QUIET);client.get(QUIET)
+    since=datetime(2026,12,9,2,tzinfo=timezone.utc);until=datetime(2026,12,9,4,tzinfo=timezone.utc)
+    for phase,count in (('finished',1),('all',2),('quiet_summary',1)):
+        out=io.StringIO()
+        assert access_log.query(directory,since,until,phase=phase,out=out)==count
+        summary=json.loads(out.getvalue().splitlines()[-1])
+        assert summary['count']==count
+    rows=[json.loads(line) for line in out.getvalue().splitlines()[:-1]]
+    assert rows[0]['phase']=='quiet_summary' and rows[0]['skipped']==2 and summary['by_status']=={'None':1}
+
+
+def test_quiet_poll_records_a_200_that_did_not_complete(tmp_path):
+    """#2707 review P3-2: an unsampled poll that started a 200 and then broke is not an ordinary poll."""
+    directory=private_dir(tmp_path)
+
+    async def app(scope,receive,send):
+        await send({'type':'http.response.start','status':200,'headers':[]})
+        await send({'type':'http.response.body','body':b'{"state":','more_body':True})
+        raise RuntimeError('stream broke')
+
+    log=AccessLog(app,Sink(directory),clock=lambda:1_800_000_000.0,quiet_sample=1000)
+    scope={'type':'http','method':'GET','path':QUIET,'headers':[]}
+
+    async def receive():return {'type':'http.request','body':b'','more_body':False}
+
+    async def send(message):pass
+
+    for _ in range(2):
+        with pytest.raises(RuntimeError):
+            asyncio.run(log(scope,receive,send))
+    assert [(row['status'],row['outcome']) for row in lines(directory)]==[(200,'incomplete'),(200,'incomplete')]
+    assert len(lines(directory,phase='started'))==1       # only the sampled first exchange has an arrival line
+
+
+def test_quiet_poll_records_a_200_whose_body_never_finished(tmp_path):
+    """#2707 review round 2 P3-1: no exception, but the body never completed -> still a completion line."""
+    directory=private_dir(tmp_path)
+
+    async def app(scope,receive,send):
+        await send({'type':'http.response.start','status':200,'headers':[]})
+        await send({'type':'http.response.body','body':b'{"state":','more_body':True})
+
+    log=AccessLog(app,Sink(directory),clock=lambda:1_800_000_000.0,quiet_sample=1000)
+    scope={'type':'http','method':'GET','path':QUIET,'headers':[]}
+
+    async def receive():return {'type':'http.request','body':b'','more_body':False}
+
+    async def send(message):pass
+
+    for _ in range(2):
+        asyncio.run(log(scope,receive,send))
+    assert [(row['status'],row['outcome']) for row in lines(directory)]==[(200,'incomplete'),(200,'incomplete')]
+    assert len(lines(directory,phase='started'))==1
