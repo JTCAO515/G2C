@@ -15,9 +15,12 @@ Kinds computed here:
 * `closed_day`: `plan_check`'s own closed check gives `closed_on_date` for a dated sight on a day not yet past. Not a
   separate rule: a day `plan_check` cannot settle (`closed_holiday_unverified`: a named holiday break, or a date past
   the holiday library) gives nothing. The booking rules' `open_on_public_holidays` is not read: where it is true the
-  venue opens on public holidays, so the closure is cleared and there is nothing to say either; where it is false the
-  sources do not state the holiday rule (the Mao Mausoleum: "节假日另行通知"), so it cannot make the day a closure.
-  `fire_at` is 18:00 the day before, used only if the traveler asks for a reminder on the card (`set_reminder`).
+  venue opens on public holidays, so the closure is cleared and there is nothing to say either; false does not say the
+  venue closes on public holidays (the field has no "not stated": the Mao Mausoleum's source says "节假日另行通知",
+  the Tiananmen Rostrum's says nothing), so it cannot make the day a closure.
+  `fire_at` is 18:00 the day before, used only if the traveler asks for a reminder on the card (`set_reminder`); null
+  when that moment has passed or falls on or after the fact's review day. `weekday` is ISO (1 = Monday), unlike the
+  App's `Calendar.weekday` (1 = Sunday).
 
 Facts come through one callable, `facts(topic, item) -> Fact | None`, topic `booking` or `closed`. The caller resolves
 the rule or place record. A fact on or past its `review_due` day is not used: no reminder repeats a value that may
@@ -28,6 +31,7 @@ Beijing date.
 """
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta, timezone
+import re
 
 from .plan_check import FactValues, check_plan
 
@@ -112,8 +116,11 @@ class Plan:
     fire: datetime | None = None
 
 
+_HHMM = re.compile(r'[0-9]{2}:[0-9]{2}')
+
+
 def _clock(text):
-    if type(text) is not str or len(text) != 5 or text[2] != ':' or not (text[:2] + text[3:]).isdigit():
+    if type(text) is not str or _HHMM.fullmatch(text) is None:
         return None
     hour, minute = int(text[:2]), int(text[3:])
     return time(hour, minute) if hour < 24 and minute < 60 else None
@@ -228,18 +235,18 @@ def _closed(trip_id, document, facts, now, dates):
         return FactValues(fact.key, dict(fact.values))
 
     found = check_plan(document, today=today, facts=adapted)
-    by_id = {item['id']: item for item in document['items']}
     out = []
     for finding in found.findings:
         if finding.code != 'closed_on_date':
             continue
         item_id = finding.item_ids[0]
         visit = date.fromisoformat(finding.value('visit_date'))
-        if visit < today or item_id not in seen or by_id.get(item_id) is None:
+        if visit < today:
             continue
         fact = seen[item_id]
         fire = _at(visit - timedelta(days=1), time(CLOSED_EVENING_HOUR, 0))
-        fire = fire if fire > now else None
+        # A reminder must not fire on or after the fact's review day, as for booking releases.
+        fire = fire if now < fire < _midnight(fact.review_due) else None
         out.append(Trigger(
             'closed_day', trip_id, item_id, fact.key, visit, fire, _end_of(visit), ASK,
             tuple(sorted({'visit_day': visit.isoformat(), 'weekday': visit.isoweekday()}.items())),

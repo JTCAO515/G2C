@@ -158,6 +158,17 @@ def test_closed_day_asks_and_offers_a_reminder_the_evening_before():
     assert record['proposal'] == ['review_change', 'set_reminder', 'open_official', 'dismiss', 'mute_kind']
 
 
+def test_closed_day_reminder_never_fires_on_or_after_the_review_day():
+    # Review day 2026-12-13: the 18:00 reminder that day would repeat a closure that may have changed.
+    (found,) = triggers(trip(WEEK), facts_for(closed={'a': closed_fact(checked='2026-11-13')}),
+                        bj('2026-12-10T09:00:00'), ALL)
+    assert found.fire_at is None and 'set_reminder' not in found.proposal
+    # Review day 2026-12-14: the reminder the evening before is kept.
+    (kept,) = triggers(trip(WEEK), facts_for(closed={'a': closed_fact(checked='2026-11-14')}),
+                       bj('2026-12-10T09:00:00'), ALL)
+    assert kept.fire_at == bj('2026-12-13T18:00:00')
+
+
 def test_closed_day_after_the_evening_before_is_a_card_only():
     (found,) = triggers(trip(WEEK), facts_for(closed={'a': closed_fact()}), bj('2026-12-13T18:00:00'), ALL)
     assert found.fire_at is None and 'set_reminder' not in found.proposal
@@ -204,6 +215,18 @@ def test_now_in_another_zone_is_converted_to_beijing():
     facts = facts_for(booking={'f': booking_fact()})
     utc = datetime(2026, 12, 10, 1, 0, tzinfo=timezone.utc)
     assert triggers(trip(WEEK), facts, utc, ALL) == triggers(trip(WEEK), facts, bj('2026-12-10T09:00:00'), ALL)
+    # "Today" is the Beijing date: 16:30Z on 14 Dec is already 15 Dec in Beijing, so the Monday visit is past.
+    closed = facts_for(closed={'a': closed_fact()})
+    assert triggers(trip(WEEK), closed, datetime(2026, 12, 14, 16, 30, tzinfo=timezone.utc), ALL) == ()
+    (today,) = triggers(trip(WEEK), closed, datetime(2026, 12, 13, 16, 30, tzinfo=timezone.utc), ALL)
+    assert today.day == date(2026, 12, 14) and today.fire_at is None
+
+
+@pytest.mark.parametrize('clock', ['２０:００', '²0:00', '20:0', '24:00', '20-00'])
+def test_release_time_must_be_plain_ascii_hh_mm(clock):
+    found = triggers(trip(WEEK), facts_for(booking={'f': booking_fact(release_time=clock)}), bj('2026-12-10T09:00:00'),
+                     ALL)
+    assert found == ()
 
 
 def test_bad_inputs_are_refused():

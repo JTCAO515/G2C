@@ -107,10 +107,13 @@ struct LioAttractionReminderVectorTests {
             let plan = LioAttractionReminder.plan(for: Self.rule(item.rule), visit: visit, now: now)
             let (name, first, opens, fire) = Self.described(plan, visit: visit, window: item.rule.windowDays)
             #expect(name == item.expect.plan, "\(item.name)")
-            #expect(fire == item.expect.fire.flatMap(Self.instant), "\(item.name)")
-            // The App's plan carries the release instant only while it is ahead; the first day only for first_day.
+            let expectedFire = try item.expect.fire.map { try #require(Self.instant($0), "\(item.name)") }
+            #expect(fire == expectedFire, "\(item.name)")
+            // The App's plan carries the release instant only while it is ahead (exact, opens_soon); for already_open
+            // only the server records it (`opens_at`), so it is not compared here.
             if name == "exact" || name == "opens_soon" {
-                #expect(opens == item.expect.opens.flatMap(Self.instant), "\(item.name)")
+                let expectedOpens = try item.expect.opens.map { try #require(Self.instant($0), "\(item.name)") }
+                #expect(opens == expectedOpens, "\(item.name)")
             }
             if item.expect.firstDay != nil {
                 #expect(first == item.expect.firstDay, "\(item.name)")

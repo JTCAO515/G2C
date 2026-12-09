@@ -27,7 +27,8 @@
 
 - 时刻一律是北京时间（`+08:00`）。
 - `fire_at` 为 null：只出卡，不排本机通知。放票类在提醒时刻已过时如此：`opens_at` 晚于现在，就是「几分钟后放票」；否则就是「已开放预约」。没有放票时刻的规则，`opens_at` 为 null，`first_day` 当天 9:00 以后就算已开放。
-- `closed_day` 的 `fire_at` 是参观前一天 18:00，只有旅客在卡上点了 `set_reminder` 才排；已过则为 null，`proposal` 里也不再有 `set_reminder`。
+- `fire_at` 不为 null 只说明「可以排在这个时刻」，排不排看这一类的档位和旅客的选择（A-8）。`closed_day` 的 `fire_at` 是参观前一天 18:00，只有旅客在卡上点了 `set_reminder` 才排；这个时刻已过，或落在事实的复核到期日当天或之后，则为 null，`proposal` 里也不再有 `set_reminder`。
+- `closed_day` 的 `facts.weekday` 按 ISO 计：1 是周一，7 是周日。App 的 `Calendar.weekday` 和 `LioAttractionBookingRule.closedWeekdays` 是 1 = 周日，读的时候要换算。
 - `proposal` 里没有 `open_official`：这条事实没有官方页面地址。
 - `dedupe_key`：`<kind>:<subject.key>:<day>`，`subject.key` 是数据文件里的原始 id（预约规则 id 或地点库 id）。
 
@@ -37,5 +38,7 @@
 
 - iOS：`ios/Modules/CJShell/Tests/CJLioUserTests/LioAttractionReminderVectorTests.swift`
 - 服务端：`backend/feasibility/tests/test_reminders.py`
+
+App 的 `plan` 只在 exact、opens_soon 两种结果里带放票时刻，所以 already_open 的 `opens` 只有服务端比对。
 
 向量里的规则是为用例编的，不引用真实规则表，所以规则表复核改数时不会让向量失效。改规则逻辑时两边一起改，并补向量。
