@@ -34,6 +34,10 @@ the same authenticated user and a pending unexpired proposal. `trip-ops-user.1` 
 the authenticated App write request itself, like a manual save (ADR-0003), and only the
 App write route may use it. `journey-adopt.1` is a byte-identical copy of the same
 scope's current non-withdrawn Trip version, checked inside the transaction.
+`journey-undo.1` is a byte-identical copy of the same journey Trip's previous version,
+authorized by the authenticated App undo request and checked inside the transaction.
+For a proposal that commits no Trip version (wishes or NEEDS only) every `jc1.` check
+runs in the action's transaction before any write; on Trip commits `confirm` repeats it.
 
 `Repository` is internal and scope-bound, never exposed as caller-selected storage.
 `Boundary` consumes existing AUTH AdmissionChecker ALLOWED/TrustedPrincipal and a
