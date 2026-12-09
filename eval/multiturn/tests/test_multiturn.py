@@ -357,6 +357,15 @@ class ProfileTest(unittest.TestCase):
         with self.assertRaises(ValueError):  # #2687 合并前拒跑
             load_profile('new-chain')
 
+    def test_e5_effort_profiles_pin_one_thinking_level(self):
+        from eval.multiturn.local_chain import load_profile
+        hk = load_profile('hk-live')
+        for effort in ('low', 'high', 'max'):
+            profile = load_profile(f'e5-effort-{effort}')
+            self.assertEqual(profile['thinking_effort'], effort)
+            self.assertEqual(profile['env'], hk['env'])  # 只换思考档，开关与香港现役相同
+        self.assertNotIn('thinking_effort', hk)
+
     def test_live_mode_needs_an_approval_record(self):
         from eval.multiturn.local_chain import LocalChain
         with self.assertRaises(ValueError):

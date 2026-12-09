@@ -85,6 +85,13 @@ class LocalChain(Chain):
         env = {'CJ_ENV': 'local', 'CJ_M4_SYNTHETIC_ONLY': '1',
                **_profile_env(self.profile, self.subjects.values())}
         self.stack.enter_context(patch.dict(os.environ, env))
+        effort = self.profile.get('thinking_effort')
+        if effort is not None:
+            # E-5 #2650: every DeepSeek answer call of this run thinks at one fixed level, so levels can be compared
+            # turn by turn. Only in this evaluation process; production code and switches are unchanged.
+            if effort not in ('low', 'high', 'max'):
+                raise ValueError(f'thinking_effort 只能是 low、high 或 max：{effort}')
+            self.stack.enter_context(patch('cj_agent.lio_thinking.effort', lambda messages: effort))
         self._assemble()
         return self
 

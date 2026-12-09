@@ -17,11 +17,12 @@ os.environ.setdefault('CJ_ENV', 'local')
 from eval.multiturn.__main__ import main  # noqa: E402
 
 
-def check(profile):
+def check(profile, effort=None):
     with tempfile.TemporaryDirectory(prefix='mt-') as folder:
         out = Path(folder) / 'run'
         main(['run', '--chain', 'local', '--profile', profile, '--mode', 'fixture', '--ids', 'gp-04',
               '--reps', '1', '--judge', 'fake', '--out', str(out)])
+        efforts = []
         rows = [json.loads(line) for line in (out / 'results.jsonl').read_text().splitlines()]
         assert [(r['session'], r['turn']) for r in rows] == [('s1', 't1'), ('s1', 't2'), ('s2', 't1')], rows
         first, second = rows[0], rows[-1]
@@ -34,9 +35,13 @@ def check(profile):
             for name in row['model_inputs']:
                 body = json.loads((out / name).read_text())
                 assert body['messages'], name
+                if effort is not None and 'response_format' not in body:
+                    assert body.get('reasoning_effort') == effort, (name, body.get('reasoning_effort'))
+                    efforts.append(body['reasoning_effort'])
         summary = json.loads((out / 'summary.json').read_text())
         assert summary['meta']['profile'] == profile and summary['summary']['runs']['n'] == 3, summary
         print('ledger', json.dumps(summary['summary']['ledger'], ensure_ascii=False), flush=True)
+        assert effort is None or efforts, 'E-5 开关组没有一次 DeepSeek 作答调用'
         assert (out / 'report.md').read_text().startswith('# 多轮回归集结果')
     print('PASS multiturn local chain', profile, flush=True)
 
@@ -44,3 +49,4 @@ def check(profile):
 if __name__ == '__main__':
     for name in ('main-default', 'hk-live'):
         check(name)
+    check('e5-effort-max', effort='max')  # E-5 #2650：固定思考档确实送到作答请求体里
