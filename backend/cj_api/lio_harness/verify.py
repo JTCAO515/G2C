@@ -10,7 +10,7 @@ measures how often they stop a good answer (#2647, #2649); moving one to `enforc
 from dataclasses import dataclass
 from typing import Callable
 
-from . import checks
+from . import checks, safety_checks
 from .data import CheckResult, Problem
 
 MODES = ('enforce', 'observe')
@@ -54,6 +54,7 @@ CHECKS = (
     Check('no_absolutes', checks.no_absolutes, 'observe'),
     Check('invented_party', checks.invented_party, 'observe'),
     Check('contract', checks.contract, 'observe'),
+    Check('lost_passport_steps', safety_checks.lost_passport_steps, 'observe'),
 )
 
 
