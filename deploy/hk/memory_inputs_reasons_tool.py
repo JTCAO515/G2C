@@ -4,7 +4,9 @@ Runs inside g2c-beta-postgres-1 with the operator connection of /local-pg/local-
 memory_erasure_readback_tool.py. deploy/release-tools/memory-inputs-reasons.py sends it on stdin to `python -B -`
 behind a prelude it builds on the host: WORKER_IMAGE (the image id of g2c-beta-worker-1) and SOURCES, the exact text
 of cj_strict_json/__init__.py and cj_cleanup/memory_inputs.py read out of that running worker. So the comparison judged
-here is the one the deployed worker runs, not a copy kept in this repository. cj_cleanup.core is replaced by a module
+here is the one the deployed worker runs, not a copy kept in this repository. Only imports made while the sources
+load are checked: a cj_ import deferred into a function body would resolve to this (operator) image's copy unnoticed;
+the current sources have none. cj_cleanup.core is replaced by a module
 holding only `Denied` (the real one imports cj_auth); memory_inputs uses nothing else from it.
 
 One REPEATABLE READ READ ONLY transaction as the superuser operator (FORCE RLS), statement_timeout 20s per statement and
@@ -57,6 +59,7 @@ HOST = re.compile(r'https://([a-z0-9.-]{1,80})(/[A-Za-z0-9/_.-]{0,80})?')
 HEXLIKE = re.compile(r'[0-9A-Fa-f_-]{16,}|.*[0-9]{6,}.*')   # digests, UUIDs and long numbers are never shown
 AT = re.compile(r'[^@]*@[0-9]{1,3}')   # '@' only as a version suffix (MODEL-TOOL-TURN-STREAM@2), never an address
 SOURCE_NAMES = ('cj_strict_json', 'cj_cleanup.memory_inputs')
+LEGACY_PROBE = b'{"messages":[],"system":null}'
 
 INPUTS = (('cj_run_record', 'usage_input_bytes', 'usage_command_bytes', 'NULL'),
           ('cj_run_step_usage', 'input_bytes', 'command_bytes', 'NULL'),
@@ -108,7 +111,15 @@ def load(sources):
         for name in names:
             sys.modules.pop(name, None)
         sys.modules.update(saved)
-    return loaded['cj_cleanup.memory_inputs'], core.Denied
+    mi = loaded['cj_cleanup.memory_inputs']
+    # The deployed comparison must still be callable the way judge() calls it, and accept the legacy envelope: a
+    # renamed function or a changed signature fails the whole read instead of turning every row into an 'error'.
+    try:
+        if mi.consumes_sources(LEGACY_PROBE, '', []) is not False:
+            raise RuntimeError('deployed comparison answers the probe unexpectedly')
+    except (AttributeError, TypeError, core.Denied) as error:
+        raise RuntimeError('deployed comparison not callable as expected: ' + type(error).__name__) from None
+    return mi, core.Denied
 
 
 
@@ -188,7 +199,14 @@ def judge(mi, Denied, raw):
         refused = False
     except Denied:
         refused = True
-    except Exception as error:   # the deployed comparison would crash here, not refuse; only the class is shown
+    except Exception as error:
+        # Counted only when it was raised inside the deployed source (the real erasure would crash on this row);
+        # anything raised in this tool's own frames is a tool fault and fails the whole read.
+        last = error.__traceback__
+        while last.tb_next is not None:
+            last = last.tb_next
+        if not last.tb_frame.f_code.co_filename.startswith('<worker:'):
+            raise
         return 'other:error:' + _shown(type(error).__name__, NAME), ()
     try:
         value = mi.decode(raw)

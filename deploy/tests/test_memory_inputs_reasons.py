@@ -301,3 +301,25 @@ def test_main_prints_only_the_class_of_an_unexpected_error(monkeypatch, capsys):
         tool.main()
     err = capsys.readouterr().err
     assert 'AttributeError' in err and 'secret' not in err
+
+
+@pytest.mark.parametrize('change', [
+    ("def consumes_sources(raw,original_text,source_refs,*,traveler_texts=()):",
+     "def consumes_sources(raw,original_text,source_refs,*,traveler_texts):"),
+    ("def consumes_sources(", "def consumes_sources_v2("),
+])
+def test_load_fails_when_the_deployed_comparison_changed_shape(change):
+    sources = dict(SOURCES)
+    assert change[0] in sources['cj_cleanup.memory_inputs']
+    sources['cj_cleanup.memory_inputs'] = sources['cj_cleanup.memory_inputs'].replace(*change)
+    with pytest.raises(RuntimeError, match='not callable as expected'):
+        tool.load(sources)
+
+
+def test_an_error_raised_outside_the_deployed_source_fails_the_read(loaded):
+    mi, denied = loaded
+
+    def broken(*args):
+        raise TypeError('tool side')
+    with pytest.raises(TypeError, match='tool side'):
+        tool.judge(Shim(mi, broken), denied, json.dumps(lio()).encode())
