@@ -65,6 +65,8 @@ private extension LioArrivalStep {
 }
 
 private struct LioArrivalStepRow<Destination: View>: View {
+    /// R1 (#2781): the icon tile grows with the text up to 44pt, so the glyph stays inside it at the largest sizes.
+    @ScaledMetric(relativeTo: .body) var iconTile: CGFloat = 32
     let step: LioArrivalStep
     let language: LioLanguage
     let done: Bool
@@ -89,9 +91,11 @@ private struct LioArrivalStepRow<Destination: View>: View {
                 HStack(spacing: LioTheme.Spacing.sm) {
                     Image(systemName: step.symbol)
                         .font(.body.weight(.semibold))
+                        // The glyph and its tile stop growing at xxxLarge so the step titles keep the room.
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                         // R1 §5.3 (#2781): getting-around steps are porcelain, the rest vermilion.
                         .foregroundStyle(step.isGettingAround ? LioTheme.porcelain : LioTheme.vermilion)
-                        .frame(width: 32, height: 32)
+                        .frame(width: min(iconTile, 44), height: min(iconTile, 44))
                         .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {

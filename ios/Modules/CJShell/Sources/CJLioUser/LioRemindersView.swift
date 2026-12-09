@@ -72,14 +72,10 @@ struct LioRemindersView: View {
                 .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
             if options.leave {
                 // R1 (#2781): the same selection chips as Nearby, not a system-grey segmented control.
-                HStack(spacing: LioTheme.Spacing.xs) {
-                    ForEach(LioReminderPlanner.leadChoices, id: \.self) { minutes in
-                        LioFilterChip(title: language.text("\(minutes) min", "\(minutes) 分钟"),
-                                      selected: options.leadMinutes == minutes,
-                                      identifier: "lio.reminders.lead.\(minutes)") {
-                            binding(\.leadMinutes).wrappedValue = minutes
-                        }
-                    }
+                // In a row while the three fit; stacked at the largest text sizes so no label wraps.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: LioTheme.Spacing.xs) { leadChips }
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { leadChips }
                 }
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(language.text("Remind me", "提前"))
@@ -91,6 +87,17 @@ struct LioRemindersView: View {
         }
         .padding(LioTheme.Spacing.md)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+    }
+
+    private var leadChips: some View {
+        ForEach(LioReminderPlanner.leadChoices, id: \.self) { minutes in
+            LioFilterChip(title: language.text("\(minutes) min", "\(minutes) 分钟"),
+                          selected: options.leadMinutes == minutes,
+                          identifier: "lio.reminders.lead.\(minutes)") {
+                binding(\.leadMinutes).wrappedValue = minutes
+            }
+            .fixedSize()
+        }
     }
 
     private func leaveStatus(_ count: Int) -> String {
