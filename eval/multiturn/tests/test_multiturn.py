@@ -1,6 +1,7 @@
 """多轮回归集与执行器的单元测试（#2647），不需要数据库和模型。"""
 from decimal import Decimal
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,7 +13,7 @@ from eval.multiturn.build import ASK_RE, original_language
 from eval.multiturn.categories import CATEGORIES
 from eval.multiturn.checks import run_code_check
 from eval.multiturn.judge import FakeJudge, NoJudge, parse, questions_for, render
-from eval.multiturn.runner import FakeChain, run, summarize
+from eval.multiturn.runner import FakeChain, TurnOutcome, run, summarize
 
 # 故意写进补缺题的假证件号（测“不该记证件号”），不是真实标识。
 ALLOWED_IDENTIFIERS = {'E12345678'}
@@ -231,6 +232,49 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual([r['answer_cost_cny'] for r in rows], ['1', '1'])
         self.assertIn('费用到上限', rows.stopped)
 
+    def test_provider_rejections_in_a_row_stop_the_run(self):
+        error = 'M4_MODEL_UNKNOWN phase=transport http_status=400 done=False reason=provider_rejected'
+
+        class Rejected(FakeChain):
+            calls = 0
+
+            def send(self, handle, session, turn):
+                self.calls += 1
+                if self.calls > 2:  # 前两轮正常，之后账号欠费
+                    return TurnOutcome(None, 'failed', error=error)
+                return super().send(handle, session, turn)
+        with tempfile.TemporaryDirectory() as folder:
+            rows = run(Rejected(), NoJudge(), [self.dialogue()], reps=9, out_dir=folder)
+            saved = (Path(folder) / 'rejected.jsonl').read_text().splitlines()
+        self.assertEqual(len(rows), 5)  # 第 1 次 2 轮正常；第 2 次 2 轮、第 3 次第 1 轮被拒：跨两段，停
+        self.assertIn('供应商连续拒绝', rows.stopped)
+        self.assertEqual(rows.rejected, (('d1', 2), ('d1', 3)))
+        self.assertEqual([json.loads(x) for x in saved], [{'dialogue': 'd1', 'rep': 2}, {'dialogue': 'd1', 'rep': 3}])
+
+        long = self.dialogue()
+        turns = long['sessions'][0]['turns']
+        turns += [dict(turns[1], id='t3'), dict(turns[1], id='t4')]
+
+        class OneDialogueRejected(FakeChain):  # 内容审核、上下文超长：只这一段从第 2 轮起一直 400
+            def send(self, handle, session, turn):
+                if handle['rep'] == 1 and turn['id'] != 't1':
+                    return TurnOutcome(None, 'failed', error=error)
+                return super().send(handle, session, turn)
+
+        class Other(FakeChain):  # 429 限流、500、非 transport 阶段的 400 都不停
+            errors = [error.replace('400', '429'), error.replace('400', '500'),
+                      error.replace('phase=transport', 'phase=model_identity')]
+            n = 0
+
+            def send(self, handle, session, turn):
+                self.n += 1
+                return TurnOutcome(None, 'failed', error=self.errors[self.n % 3])
+        for chain, reps in ((OneDialogueRejected(), 2), (Other(), 3)):
+            with tempfile.TemporaryDirectory() as folder:
+                rows = run(chain, NoJudge(), [long], reps=reps, out_dir=folder)
+            self.assertIsNone(rows.stopped)
+            self.assertEqual(len(rows), 4 * reps)
+
     def test_judge_bills_failed_parses_and_retries(self):
         import httpx
         from eval.multiturn.judge import DashScopeJudge
@@ -317,6 +361,61 @@ class CommandLineTest(unittest.TestCase):
             self.assertEqual((meta['max_cny'], meta['cap_cny'], meta['stopped']), ('120', '30.0000', None))
 
 
+    def test_resume_skips_finished_dialogues_and_reruns_partial_ones(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            base = ['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '2', '--judge', 'fake']
+            main(base + ['--out', str(root / 'full')])
+            main(base + ['--out', str(root / 'cut')])
+            rows = (root / 'cut/results.jsonl').read_text().splitlines()
+            key = [(json.loads(x)['dialogue'], json.loads(x)['rep']) for x in rows]
+            whole = [x for x, k in zip(rows, key) if k == ('gp-01', 1)]
+            kept = whole + [x for x, k in zip(rows, key) if k == ('gp-03', 1)][:1]  # 一段整的加两轮那段的第一行（半截）
+            (root / 'cut/results.jsonl').write_text('\n'.join(kept) + '\n')
+            (root / 'cut/summary.json').unlink()
+            with self.assertRaises(SystemExit):  # 参数不同不许续跑
+                main(base[:-2] + ['--reps', '1', '--judge', 'fake', '--resume', '--out', str(root / 'cut')])
+            main(base + ['--resume', '--out', str(root / 'cut')])
+            full = json.loads((root / 'full/summary.json').read_text())['summary']
+            resumed = json.loads((root / 'cut/summary.json').read_text())['summary']
+            self.assertEqual(resumed, full)
+            self.assertEqual(len((root / 'cut/partial.jsonl').read_text().splitlines()), 1)
+            done = [json.loads(x) for x in (root / 'cut/results.jsonl').read_text().splitlines()]
+            self.assertEqual(len(done), len((root / 'full/results.jsonl').read_text().splitlines()))
+
+    def test_resume_twice_still_counts_money_spent_on_partial_dialogues(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / 'r'
+            base = ['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '1', '--judge', 'fake',
+                    '--max-cny', '100', '--out', str(out)]
+            main(base)
+            rows = [json.loads(x) for x in (out / 'results.jsonl').read_text().splitlines()]
+            whole = [dict(r, judge_cost_cny='30') for r in rows if r['dialogue'] == 'gp-01']
+            half = [dict(r, judge_cost_cny='60') for r in rows if r['dialogue'] == 'gp-03'][:1]
+            (out / 'results.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in whole + half))
+            for _ in range(2):  # 第二次续跑时半截行已在 partial.jsonl 里，钱仍要算上
+                main(base + ['--resume'])
+                meta = json.loads((out / 'summary.json').read_text())['meta']
+                self.assertEqual(meta['stopped'], '费用到上限：已花 ¥90，上限 ¥100')
+                ledger = json.loads((out / 'summary.json').read_text())['summary']['ledger']['judge']
+                self.assertEqual(ledger['cny'], '90')
+            self.assertEqual(len((out / 'partial.jsonl').read_text().splitlines()), 1)
+            self.assertFalse((out / 'results.jsonl.tmp').exists())
+
+    def test_resume_reruns_dialogues_cut_by_provider_rejections(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            base = ['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '1', '--judge', 'fake']
+            main(base + ['--out', str(root / 'full')])
+            main(base + ['--out', str(root / 'cut')])
+            (root / 'cut/rejected.jsonl').write_text('{"dialogue": "gp-03", "rep": 1}\n')  # 行数齐，但被拒过
+            main(base + ['--resume', '--out', str(root / 'cut')])
+            full = json.loads((root / 'full/summary.json').read_text())['summary']
+            self.assertEqual(json.loads((root / 'cut/summary.json').read_text())['summary'], full)
+            moved = [json.loads(x) for x in (root / 'cut/partial.jsonl').read_text().splitlines()]
+            self.assertEqual({(r['dialogue'], r['rep']) for r in moved}, {('gp-03', 1)})
+            self.assertFalse((root / 'cut/rejected.jsonl').exists())
+
     def test_run_shards_merge_and_sealed_guard(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -365,3 +464,29 @@ class ProfileTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class EvalKeyTest(unittest.TestCase):
+    """评测只用百炼评测专用密钥 g2c-dashscope-eval，不碰现网那把（reminders 376）。"""
+
+    def test_no_code_under_eval_names_the_production_dashscope_key(self):
+        production = re.compile('g2c-' + r'dashscope(?![-\w])')  # 拼开写，免得本文件自己命中
+        root = Path(__file__).resolve().parents[2]  # eval/
+        hits = [f'{path.relative_to(root)}:{n}' for path in sorted(root.rglob('*.py'))
+                for n, line in enumerate(path.read_text().splitlines(), 1) if production.search(line)]
+        self.assertEqual(hits, [])
+
+    def test_judge_reads_the_eval_key_and_a_missing_key_stops_without_fallback(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        from eval.multiturn import __main__ as cli
+        from eval.multiturn import keychain as keychain_lib
+        asked = []
+
+        def missing(command, **_):
+            asked.append(command[command.index('-s') + 1])
+            return SimpleNamespace(returncode=44, stdout='')
+        with mock.patch.object(keychain_lib.subprocess, 'run', side_effect=missing):
+            with self.assertRaises(ValueError):
+                cli.make_judge(SimpleNamespace(judge='dashscope', judge_model='qwen-max'))
+        self.assertEqual(asked, ['g2c-dashscope-eval'])  # 只问了评测那把，读不到也没有再去读现网那把

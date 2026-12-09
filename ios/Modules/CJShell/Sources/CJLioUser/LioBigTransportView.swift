@@ -104,7 +104,8 @@ private struct LioBigTransportTabBar: View {
                         .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.horizontal, LioTheme.Spacing.xs)
-                        .frame(maxWidth: .infinity, minHeight: 36)
+                        // R1 (#2782): each segment is a 44pt target, as on the other tool pages.
+                        .frame(maxWidth: .infinity, minHeight: 44)
                         .background {
                             if selected {
                                 RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
@@ -435,11 +436,13 @@ struct LioTransportLookupView: View {
                 Label(language.text("Open 12306 train lookup", "打开 12306 查车次"), systemImage: "arrow.up.right.square")
                     .frame(minHeight: 44)
             }
+            .lioExternalLink()
             .accessibilityIdentifier("lio.bigtransport.trainlink")
             Link(destination: LioTrainLookup.englishURL) {
                 Label(language.text("12306 in English", "12306 英文入口"), systemImage: "globe")
                     .frame(minHeight: 44)
             }
+            .lioExternalLink()
             .accessibilityIdentifier("lio.bigtransport.trainlinken")
         }
         .padding(LioTheme.Spacing.md)
@@ -583,6 +586,7 @@ struct LioTransportHubsView: View {
                     Label(language.text("Official page", "官方页面"), systemImage: "arrow.up.right.square")
                         .frame(minHeight: 44)
                 }
+                .lioExternalLink()
             }
             if let checked = hub.checkedOn {
                 Text(language.text("Checked \(checked)", "核对于 \(checked)"))

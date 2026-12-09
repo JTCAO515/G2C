@@ -45,6 +45,11 @@ public struct LioHome<MenuContent: View>: View {
     @State private var tripListRevision = 0
     /// #2297: the server's trips the trip home shows beside the phone's saved plans (`G2CTripHomeServerTripsEnabled`).
     @State private var serverTripPlans = LioServerTripPlans()
+    /// #2644 P4-g2: the account's journey (`G2CJourneyEnabled`); `journeyClient` is nil while the build has it off or
+    /// the host has no signed client. When present the journey replaces the server's trip listing as the trip home's
+    /// source. The client is the host's current one (a resumed session brings a new one); the source follows it.
+    private let journeyClient: LioJourneyClient?
+    @State private var journeySource = LioJourneySource()
     /// #1999: whether this build asks before showing memory suggestions (`G2CMemoryConsentEnabled`); off means as before.
     private let memoryConsentOn = LioMemoryConsentFeature.enabledInBuild
     private let savedMemory: AnyView?
@@ -197,6 +202,7 @@ public struct LioHome<MenuContent: View>: View {
                 roadbookDirectory: URL? = nil,
                 roadbookRelay: LioRoadbookRelayClient? = nil,
                 menuRelay: LioMenuRelayClient? = nil,
+                journeyClient: LioJourneyClient? = nil,
                 tripHomeStore: LioTripHomeStore? = nil,
                 messageDirectory: URL? = nil,
                 toolsDraftStorage: LocalSupportDraftStorage? = nil,
@@ -234,6 +240,7 @@ public struct LioHome<MenuContent: View>: View {
         self.menuService = LioMenuService.fromBuild(relay: menuRelay.map(LioMenuService.relay))
         self.tripHomeStore = tripHomeStore
         self.messageDirectory = messageDirectory
+        self.journeyClient = journeyClient
         _locationConsent = State(initialValue: LioLocationConsentFeature.enabledInBuild ? LioLocationConsent(
             store: messageDirectory.map {
                 LioLocationConsentStore(directory: LioLocationConsentStore.storageDirectory(inMessageDirectory: $0),
@@ -618,10 +625,17 @@ public struct LioHome<MenuContent: View>: View {
                            askLio: { sentence in askFromTrips(sentence) })
                 .id(tripHomeStore?.id)
                 .task(id: serverTripsRead) {
-                    guard LioTripHomeServerTripsFeature.enabledInBuild, serverTripsRead.shown else { return }
+                    // With the journey on, the server's listing is not read: the journey replaces it.
+                    guard journeyClient == nil, LioTripHomeServerTripsFeature.enabledInBuild, serverTripsRead.shown else { return }
                     await serverTripPlans.refresh(library: tripLibrary, localIDs: Set(serverTripsRead.local),
                                                   recent: serverTripsRead.chatTrips, revision: serverTripsRead.revision,
                                                   owner: serverTripsRead.session)
+                }
+                .task(id: journeyRead) {
+                    // #2644: the journey is read (and earlier writes settled) when the Trips tab shows or the session
+                    // changes; the phone's own list or the chat's trips changing reads nothing.
+                    guard let journeyClient, journeyRead.shown else { return }
+                    await journeySource.refresh(client: journeyClient, session: journeyRead.session)
                 }
         } else {
             LioTripsView(itineraries: conversation.itineraries, language: language, library: tripLibrary,
@@ -638,6 +652,7 @@ public struct LioHome<MenuContent: View>: View {
 
     /// #2297: what the trip home lists. With the build's switch off this is the phone's saved plans, as before.
     private var tripHomePlans: [LioPlanSummary] {
+        if journeyClient != nil { return LioJourneyPlans.merged(journey: journeySource.snapshot, local: savedPlans.plans) }
         guard LioTripHomeServerTripsFeature.enabledInBuild else { return savedPlans.plans }
         return LioServerTripPlans.merged(local: savedPlans.plans, server: serverTripPlans.plans,
                                          recent: conversation.itineraries.map(\.id))
@@ -647,6 +662,10 @@ public struct LioHome<MenuContent: View>: View {
     /// leaves the tools reading the phone's plans alone. The server's trips and the chat's are read here, in the body,
     /// so the tools follow them as they change.
     private var travelProfilePlans: LioTravelProfileSource.PlanAdjustment? {
+        if journeyClient != nil {
+            let journey = journeySource.snapshot
+            return { local in LioJourneyPlans.merged(journey: journey, local: local) }
+        }
         guard LioTripHomeServerTripsFeature.enabledInBuild else { return nil }
         let server = serverTripPlans.plans, recent = conversation.itineraries.map(\.id)
         return { local in LioServerTripPlans.merged(local: local, server: server, recent: recent) }
@@ -661,6 +680,13 @@ public struct LioHome<MenuContent: View>: View {
         let local: [String]
         let chatTrips: [String]
     }
+
+    private struct JourneyRead: Equatable {
+        let shown: Bool
+        let session: UUID?
+    }
+
+    private var journeyRead: JourneyRead { JourneyRead(shown: tab == .trips, session: session?.revision) }
 
     private var serverTripsRead: ServerTripsRead {
         ServerTripsRead(shown: tab == .trips, session: session?.revision, revision: tripListRevision,
@@ -1673,6 +1699,7 @@ public struct LioHome<MenuContent: View>: View {
                 tripReceiptBlock(receipt, turnID: turn.id)
             }
             messageStatus(turn)
+            if conversation.pausedIDs.contains(turn.id) { pausedReadsRow }
             if answerShown(turn) {
                 LioAnswerFooter(language: language, showsDisclosure: showsAIDisclosure, feedback: feedbackControl(turn))
                     .onAppear {
@@ -2000,6 +2027,29 @@ public struct LioHome<MenuContent: View>: View {
             }
             .accessibilityIdentifier("lio.read.problems")
         }
+    }
+
+    /// #2632: automatic reads of this answer stopped after a long time without any progress (or a message that never showed);
+    /// reading again is the person's call.
+    private var pausedReadsRow: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            Text(language.text("No progress for a while. Auto-refresh paused.", "很久没有新进展，已暂停自动刷新。"))
+                .font(.footnote)
+                .foregroundStyle(LioTheme.inkSecondary)
+            Button {
+                conversation.resumePausedReads()
+                refreshRequest += 1
+            } label: {
+                Text(language.text("Tap to refresh", "点此刷新"))
+                    .foregroundStyle(LioTheme.ink)
+                    .frame(minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.bordered)
+            .disabled(scenePhase != .active || conversation.pending != nil)
+            .accessibilityIdentifier("lio.paused.refresh")
+        }
+        .accessibilityIdentifier("lio.paused")
     }
 
     @ViewBuilder

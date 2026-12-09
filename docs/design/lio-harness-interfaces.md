@@ -32,8 +32,8 @@ handle_turn(request: TurnRequest, ports: Ports, *, disabled_checks=frozenset()) 
 | 4 装配 | `facts.collect_cards(...)`、`context.assemble(request, state, route, tools, cards)` | → `Context` |
 | 5 循环 | `loop.run_loop(context, route, ports, request, state, effort=, calls=, ran=)` | → `Draft` |
 | 6 校验 | `verify.verify(draft, request, state, route, cards, checks=, disabled=)` | → `tuple[CheckResult]` |
-| 失败处理 | `failure.decide(attempt, problems)` | → `Retry(feedback, effort)` 或 `GiveConservative()` |
-| 7 编排 | `compose.compose(text, lead=, draft_sources=, cards=, conservative=)` | → `Reply` |
+| 失败处理 | `failure.decide(attempt, problems, effort=)`；用完重试后 `failure.conservative(...)` | → `Retry(feedback, effort)` 或 `GiveConservative()`；→ `Conservative(text, tier, cards, sources)` |
+| 7 编排 | `compose.compose(text, lead=, draft_sources=, cards=, conservative=, show=)` | → `Reply` |
 | 8 写回与追踪 | `ports.state.commit(request, result)`、`ports.trace.record(trace)` | — |
 
 `TurnResult.kind` 只有两种：`reply`（新链路答了）和 `declined`（退回旧链路，`reason` 是 `legacy_intent` 或 `no_program`）。
@@ -49,15 +49,16 @@ TurnRequest(run_id, account, message_id, text, locale, today, entry=None)
     # entry：从工具页或卡片动作进入对话时，由入口直接指定意图键
 
 TurnState(traveler=TravelerFile(), trip=None, earlier='', history=(), city=None,
-          updates=(), writes=(), legacy_planning_open=False)
+          updates=(), writes=(), legacy_planning_open=False, stretch=None)
+Stretch(start_message_id, started_at, turns, forced=False, masked=0, withheld=False, prefix_break=None)  # 只有元数据
 TravelerFile(entries: tuple[FileEntry])
 FileEntry(key, text, origin='stated', safety=False)     # origin: stated | inferred | system
 TripFile(saved: tuple[str], preview: tuple[str], version=None)   # 已保存和未保存的预览分开
 HistoryTurn(role, text)                                  # role: traveler | lio
 City(name, adcode)
-WriteStatus(kind, label, state)   # state: submitted_unknown | done | failed | stopping
+WriteStatus(kind, label, state, reason='')   # state: submitted_unknown | done | failed | stopping | proposed；reason 是旅客听得懂的失败原因
 
-Gate(risk=None, keys=())                                 # risk: None | emergency
+Gate(risk=None, keys=())                                 # risk: None | emergency | decline
 FactCard(key, kind, text, sources)
 Source(key, title, url=None, observed_at=None)
 
@@ -67,16 +68,21 @@ Usage(prompt_tokens, completion_tokens, cache_hit_tokens=None, cache_miss_tokens
 ToolCall(id, name, arguments)                            # arguments 是模型给的原始 JSON 文本
 ToolResult(content, ok=True, sources=())
 
-Problem(code, message, severity='retry', effort=None)    # message 是写给要重试的模型看的具体错误
-CheckResult(key, problems)
-Draft(text, sources, steps, finish, tool_names, transcript)
-Reply(text, sources=(), cards=(), conservative=False)
+Problem(code, message, severity='retry', effort=None, quote=None)
+    # message 是写给要重试的模型看的具体错误；effort 是档位或 'down'（比失败那次低一档）；quote 是被拦的原句
+Draft(text, sources, steps, finish, tool_names, transcript, evidence=(), show=())
+    # evidence：本轮各次尝试里成功查询的返回，是检查的证据；show：回答要给第三方看的 ShowCard
+CheckResult(key, problems, mode='enforce')
+WriteAction(kind, label, target, payload, key)          # data.write_action(request, kind, label, target, payload) 生成；key 是幂等键
+    # key = sha256(账号, 消息号, 类型, target)，不含 payload：同一条消息重发、模型这次写出的内容不同，也是同一个键
+Reply(text, sources=(), cards=(), conservative=False)    # cards 是 ShowCard
+ShowCard(kind, zh, gloss, original='')                  # 可出示的卡：zh 给中国人看，gloss 用旅客的语言说明用途，original 是旅客这句话原文
 TurnResult(kind, reply=None, reason=None, trace={})
 ```
 
 `TurnState` 有一条硬约定，M-3、P-5、R、P4 都要守：`traveler`、`trip`、`earlier` 是这一段聊天开始时的快照，同一段内每一轮读出来都相同；这一段里新记下的、行程新改的放 `updates`，写操作的结果放 `writes`。这样前四段才不变，缓存才吃得到（第 5 节）。“一段”的定义归 P-5（#2645，起点是中间空档不超过 6 小时）。
 
-`WriteStatus.label` 用旅客听得懂的话写对象（“上海第一天”），不放内部编号。四种状态对应 #2654 的四句话：已提交但结果未知、已完成、失败、已停止使用但还在清理。
+`WriteStatus.label` 用旅客听得懂的话写对象（“上海第一天”），不放内部编号。四种状态对应 #2654 的四句话：已提交但结果未知、已完成、失败、已停止使用但还在清理；另有 `proposed`（提议已生成、等旅客点确认，不能说已改）。和 P4 的映射：saved→done，not_saved→failed（带 reason），unknown→submitted_unknown，proposed→proposed。
 
 ## 4. 四个端口（`lio_harness/ports.py`）
 
@@ -95,11 +101,16 @@ class ToolPort:
 class TracePort:
     def record(self, trace: dict) -> None
 
-Ports(state, model, tools, trace=None, programs={}, classify=None, memory_intent=None)
+class WritePort:                            # #2690
+    def submit(self, action: WriteAction) -> WriteStatus
+    def query(self, action: WriteAction) -> WriteStatus
+    # 同一个键已是 done、submitted_unknown 时不重写；上次是 failed 可以用同一个键重写（旅客说“再试一次”）
+
+Ports(state, model, tools, trace=None, programs={}, classify=None, memory_intent=None, writes=None)
 ```
 
 - `ModelPort.complete` 抛出的计量、授权、预算类异常，新链路不吞，原样抛给宿主，RUN 的终态仍由 worker 决定。
-- `ToolPort.call`：模型能照着改的失败，返回 `ToolResult(ok=False, content=错误说明)`，不抛异常。
+- `ToolPort.call`：模型能照着改的失败，返回 `ToolResult(ok=False, content=错误说明)`，或抛 `ports.ToolFailed(错误说明)`，循环把它转成 `ok=False`，这一轮继续；其他异常（计量、授权）原样抛给宿主。
 - `programs`：程序类意图的处理函数，`{意图键: (request, state) -> Reply | None}`。没有处理函数或返回 `None`，这一轮退回旧链路。
 - `classify`：规则都没认出来时的那一次轻量模型调用，`(request, state) -> 意图键`。不给就走通用路径。它只能在 `model` 通道的行里选：不能打开高风险固定通道，不能造出表里没有的意图，也不能把消息退回旧链路或交给程序（退回只由规则决定，所以退回之前不会花模型调用）。
 - `memory_intent`：记忆线的识别函数，`(request, state) -> 'memory_command' | 'memory_query' | None`。约定：只有整句话就是记忆指令、没有别的请求时才返回键；它排在护栏、入境政策和行程之后，抢不走这三类。不给就没有任何消息算记忆指令。新链路自己不为“记住、忘掉、删掉”写关键词（两轮审查都在这里找到误判）。
@@ -109,7 +120,7 @@ Ports(state, model, tools, trace=None, programs={}, classify=None, memory_intent
 
 ## 5. 意图表与七段式上下文
 
-### 5.1 意图表（`lio_harness/intents.py`，版本 `intents.0`）
+### 5.1 意图表（`lio_harness/intents.py`，版本 `intents.1`）
 
 ```python
 Intent(key, channel, patterns=(), unless=(), needs=(), pack=None, aux_packs=(),
@@ -118,7 +129,7 @@ Intent(key, channel, patterns=(), unless=(), needs=(), pack=None, aux_packs=(),
 
 | 字段 | 含义 |
 |---|---|
-| `channel` | `model` 走工具循环；`program` 由程序回答；`fixed` 先出审过的固定话术，模型只补充；`legacy` 退回旧链路 |
+| `channel` | `model` 走工具循环；`program` 由程序回答；`fixed` 先出审过的固定话术，模型只补充；`fixed_only` 只出审过的固定话术，不调模型；`legacy` 退回旧链路 |
 | `patterns` / `unless` | 怎么识别；`unless` 管“关键词相同但需求不同” |
 | `needs` | 回答前必须知道什么（现在有 `nationality`、`city`），缺的由 `router.SLOTS` 判断，一次只问一个 |
 | `pack` / `aux_packs` | 一个主指令包，最多两个辅助包 |
@@ -129,9 +140,9 @@ Intent(key, channel, patterns=(), unless=(), needs=(), pack=None, aux_packs=(),
 
 表在导入时自检（`intents.validate`）：指令包、工具、契约不存在，或步数越界，就直接报错。
 
-首批十一行：`emergency`（fixed，只由护栏触发，入口指定和轻量调用都打不开）、`memory_command`（program：记、改、删、“先别记”）、`memory_query`（program：“你记得我什么”）；这两行在表里没有关键词，哪句话算记忆指令由记忆线的识别函数 `Ports.memory_intent` 决定、`about_lio`（program，沿用旧链路审过的固定回答）、`entry_policy`（model，带 `entry-policy` 包）、`trip_plan`（legacy）、`city_transport`、`payment`、`food`、`weather`、`general`（兜底，不带包，全部工具，不判“超出范围”）。这是第 0 版：意图清单要按 #2649 的错误分析定稿，每一行的识别规则要在路由评测集上测过（#2688）。
+首批十二行：`emergency`（fixed，只由护栏触发，入口指定和轻量调用都打不开）、`decline`（fixed_only：护栏判定要婉拒的请求，回答就是审过的那一句，同样只由护栏触发，#2661）、`memory_command`（program：记、改、删、“先别记”）、`memory_query`（program：“你记得我什么”）；这两行在表里没有关键词，哪句话算记忆指令由记忆线的识别函数 `Ports.memory_intent` 决定、`about_lio`（program，沿用旧链路审过的固定回答）、`entry_policy`（model，带 `entry-policy` 包）、`trip_plan`（legacy）、`city_transport`、`payment`、`food`、`weather`、`general`（兜底，不带包，全部工具，不判“超出范围”）。意图清单还要按 #2649 的错误分析定稿。每一行的识别规则在路由评测集上测（#2688）：`eval/lio_routing/cases.v1.json` 有 209 条带标签的问法，每行既有自己的问法，也有“关键词相同但需求不同”的反例；`python -m eval.lio_routing.report` 报各行命中率。规则判错的每一条都在文件里标了 `known` 和原因，测试 `test_lio_harness_routing.py` 保证这份清单和实际一致。现在规则路由 209 条里对 163 条；判错的 46 条里，9 条归安全识别（#2661），14 条是行程行故意放宽、退回旧链路，3 条是只看字面看不出来的行程修改（要结合旅客有没有行程来判，#2688 第二部分），其余 20 条是规则分不出来的（一句话问两件事、同词不同需求），留给轻量模型调用。这套规则是照着评测集调的，集外问法的命中率明显更低（独立审查另写的 60 条里只对了 27 条），所以这些数字只说明规则在这批题上的表现；关键词规则的上限就在这里，再往上要靠状态和轻量模型调用。
 
-路由顺序（`router.route_intent`）：护栏命中 → 入口指定（不能指定 `fixed`）→ 旧规划对话还开着 → 固定身份问答 → 入境政策（沿用 `lio_entry_rules.entry_question`）→ 表内规则命中 `legacy` 行（行程）就退回 → 记忆线的识别函数 → 表内其余规则按行序 → 轻量模型调用（只能在 `model` 通道的行里选）→ `general`。新链路里只有这一处判定，没有第二套 intake；包里除 `intents.py` 外没有别的正则（有测试）。
+路由顺序（`router.route_intent`）：护栏命中（先 `emergency`，再 `decline`）→ 入口指定（不能指定 `fixed`、`fixed_only`）→ 旧规划对话还开着 → 固定身份问答 → 入境政策（沿用 `lio_entry_rules.entry_question`）→ 表内规则命中 `legacy` 行（行程）就退回 → 记忆线的识别函数 → 表内其余规则（只命中一行就走那一行，命中多行走 `general`）→ 轻量模型调用（只能在 `model` 通道的行里选）→ `general`。同时命中多个 `model` 行的话算一句问了几件事，走 `general`（它有全部工具）；命中 `legacy` 行的优先退回。入境政策只由 `entry_question` 认，表里不再加关键词收窄它：带“签证过期、签证办好了”字样的话多数仍是入境问题，高风险的行宁可多带事实卡。新链路里只有这一处判定，没有第二套 intake；包里除 `intents.py` 外没有别的正则（有测试）。
 
 ### 5.2 七段的来源与位置（`lio_harness/context.py`）
 
@@ -173,29 +184,63 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 | 最近一段原样、更早的按天整理 | `TurnState.history` 只放这一段；整理结果放 `TurnState.earlier`，在这一段开始时算好并存下，段内不重算 |
 | 段快照 | `traveler`、`trip`、`earlier` 取这一段开始时的值；之后的变化进 `updates` |
 | 任务声明 | 改 `context.task_text(request, state, route)` |
-| 写操作状态行 | 填 `TurnState.writes`；措辞在 `context._WRITE_LINES`，四种状态已有测试 |
+| 写操作状态行 | 填 `TurnState.writes`；措辞在 `context._WRITE_LINES`，每种状态都有测试 |
 | intake 的输入也改成交替记录 | 新链路唯一的判定是 `ports.classify(request, state)`，它拿到的 `state.history` 就是交替记录 |
 | 旧规划对话是否还开着 | 填 `TurnState.legacy_planning_open`，为真时这一轮退回旧链路 |
+
+**已实现（#2654、#2645）：** 真实端口是 `cj_api/lio_state.py` 的 `HarnessState`（读库，不在新链路包里）；分段、按天整理是 `lio_harness/history.py` 的纯函数；任务声明在 `context.task_text`。要点：
+
+- **一条时间线**：账号所有 active 的 trip 对话按接收时间合成一条，service 对话不读，消息 id 去重。接收时间暂由 `cj_run_record.expires_at − RUN_RETENTION` 推出（测试钉住常量），正式列见 #2742。
+- **分段**：相邻两条旅客消息间隔超过 6 小时切段；一段超过 40 轮或 24000 字符时强制切段。尺寸计数从读取窗口里的第一个空档开始，切点不随读取范围移动。比当前消息晚到的消息不算进来。
+- **按天整理（⑤a）**：纯程序拼接，不用模型。只取段开始那天往前 14 天，每天最多 5 条，每条引文 80 字，总长 2000 字。引文先合并空白成一行、方括号换全角、写成 JSON 字符串，旅客的话拼不出 App 资料的段落或标题。已保存的行程、偏好不写进整理（③④ 有权威版本）。
+- **段快照**：`traveler`、`trip` 取段开始时刻 T 的值（R 的条目按 `changed_at`、P4 的 `read_snapshot(as_of=T)`），之后的变化进 `updates`（P4 的 `changes_since(T)`）。删除、停用、遮盖立即生效，可以打破前缀；`TurnState.stretch.prefix_break` 记下（同一进程内比较 ③④⑤a 的摘要，重启后为 `None`）。
+- **遮盖**：R 线的 `masker(database, scope, turns)` 返回遮盖后的轮次；它返回 `None`（开关关、读失败、判定中 epoch 变了）或还没接上时，账号只要停用、撤回、擦除过记忆，`history` 和 `earlier` 都不送（`stretch.withheld`）。
+- **S 线**：`safety_extract` 只读按天整理同一窗口里的原话；`id_mask` 用在 history 和 earlier 上，当前这句话由接线 #2687 构造 `TurnRequest.text` 时过同一函数。
+- **任务声明**不抄旅客原话，也不抄 Lio 的回答，只用位置和计数（防冒充，#2661 §2.5）。
+- `TurnState.stretch`（`Stretch`）只有元数据，不进七段、不进 `prefix_key`；`turn.py` 把 `as_trace()` 写进 `trace['stretch']`。`stretch.started_at` 是 P4 `edit_trip` 的 `handles_as_of`。
+- 其他线的读取器（`traveler_reader`、`trip_snapshot`、`trip_changes`、`write_reader`、`safety_extract`、`id_mask`）都是 `HarnessState` 的构造参数，缺省为空，由 #2687 组装时传入。
 
 ### M-4（#2655）：失败处理
 
 | 要做的事 | 挂在哪 |
 |---|---|
-| 带原因重试、重试上限 | `failure.decide(attempt, problems, max_retries=)`；`MAX_RETRIES` 现在是 1 |
-| 保守回答、可出示的询问卡 | 替换 `failure.conservative_text` 和 `turn.handle_turn` 里 `GiveConservative` 那一支；询问卡放进 `Reply.cards` |
-| 工具出错给能照着改的说明 | 工具自身的错误在 `ToolPort.call` 返回 `ToolResult(ok=False)`；链路层的拦截在 `loop.gated`（没确认城市、意图不允许、同一查询已查过、超过每轮 8 次或每步 4 次） |
-| 空回答检测并降一档 | `verify._not_empty` 报 `Problem('empty_answer', effort='low')`，`decide` 把档位带给下一次 `run_loop` |
+| 带原因重试、重试上限 | `failure.decide(attempt, problems, max_retries=, effort=)`；`MAX_RETRIES` 是 1；`severity='block'` 的问题不重试 |
+| 保守回答、可出示的询问卡 | `failure.conservative(...)`，三级，见下；询问卡是 `ShowCard`，放进 `Reply.cards` |
+| 工具出错给能照着改的说明 | 工具自身的错误在 `ToolPort.call` 返回 `ToolResult(ok=False)` 或抛 `ToolFailed`；链路层的拦截在 `loop.gated`（工具名不存在、意图不允许、没确认城市、同一查询已查过、超过每轮 8 次或每步 4 次）和 `loop.malformed`（参数不是一个 JSON 对象）；同一查询失败过再查，回 `FAILED_BEFORE`，不再说“用前面的结果” |
+| 空回答、截断检测并降一档 | `verify._not_empty` 报 `empty_answer`、`truncated`（`finish='length'` 且有半截正文）、`step_limit`；前两种 `effort='down'`，`decide` 按失败那次的档位降一级（`max→high→low`）。`low` 是最低档，`intents.0` 每行都是 `low`，所以现在重试仍在 `low`；重试时放宽输出额度在真实端口（#2687）做。`content_filter`（服务商审核拦截）报 `block`，不重试 |
 
-骨架已有的行为：工具失败不让整轮作废；同一查询不查第二遍，每轮最多 8 次工具（沿用旧链路的额度）；空回答重试一次并降到 low；两次都不行给保守回答，RUN 不失败；最后一步还要查工具时，告诉模型用已有结果回答。
+保守回答（`TurnResult.trace['outcome']` 仍是 `conservative`，另记 `trace['conservative_tier']`）：
+
+| 级 | 什么时候 | 旅客看到什么 |
+|---|---|---|
+| `trimmed` | 剩下的问题全是可删的（`unsourced_fact`、`absolute_claim`），且每条的 `quote` 在草稿里是一整句 | 每句只删一处，再按本轮全部来源查一遍，通过且剩下的有字可读，就用它，加一句“有些细节我没能核实，先略去了”；事实卡和查询的来源照带 |
+| `ask_card` | 意图在 `failure.ASK_NEARBY`（交通、付款、吃饭、通用）且已确认城市，且不是服务商审核拦下的（`content_filter`） | 一句说明不确定，加一张 `ShowCard`：按意图写好的中文固定句子＋旅客这句话原文（`failure.masked` 遮掉五位以上数字的词、邮箱、七位以上数字的电话样式）；不调模型，不放旅客资料。卡上只有开头是中文，具体问题仍是旅客的原话；中文旅客也拿到同一张卡。逐句翻成中文要调模型，留给 U 线 #2662 定 |
+| `official` | 意图在 `failure.ASK_OFFICIAL`（入境政策）且本轮事实卡带官方渠道 | 一句说明不确定，列出事实卡来源里的渠道名和链接；代码里不写电话和网址 |
+| `plain` | 其余（没确认城市、天气、没有事实卡） | 骨架原来那句话 |
+| `fixed` | 固定通道（紧急） | 审过的固定话术本身，不加别的 |
 
 ### M-5（#2656）：输出校验与写操作
 
 | 要做的事 | 挂在哪 |
 |---|---|
-| 每项检查独立、有日志、可单独关掉 | `verify.Check(key, run)`，加进 `verify.CHECKS`；`run(draft, request, state, route, cards)` 返回若干 `Problem`。结果按检查逐项写进追踪的 `attempts[].checks`；`handle_turn(..., disabled_checks=)` 按键关掉做对照 |
-| 事实来源、诚实、内部标识、绝对说法、对外内容 | 各写一个 `Check`。检查只报告，不改文本；要拦下不重试的用 `severity='block'` |
-| 输出契约的必含要素 | 按 `route.intent.contract` 查 `intents.CONTRACTS` |
-| 写操作可回查、不重复提交 | 新开 `WritePort`（#2690）：`submit(action) -> WriteStatus`、`query(原动作) -> WriteStatus`；结果经 `TurnState.writes` 告诉模型，内部编号不进上下文 |
+| 每项检查独立、有日志、可单独关掉 | `verify.Check(key, run, mode='enforce')`，加进 `verify.CHECKS`；`run(draft, request, state, route, cards)` 返回若干 `Problem`。结果按检查逐项写进追踪的 `attempts[].checks`（`key`、`passed`、`codes`；观察模式的加 `mode`，有被拦原句的加 `quotes`）；`handle_turn(..., disabled_checks=)` 按键关掉做对照 |
+| 执行和观察 | `mode='enforce'` 的问题触发重试和保守回答；`mode='observe'` 的照跑、照记追踪，不做任何处理。启发式的几项先观察，误拦率在回归集上量过再改成执行（改一个词，单独 PR） |
+| 事实来源、诚实、内部标识、绝对说法、对外内容 | 都在 `checks.py`（包里除 `intents.py` 外唯一能有正则的文件；路由不导入它，有测试）。检查只报告，不改文本；要拦下不重试的用 `severity='block'` |
+| 输出契约的必含要素 | `checks.contract`：按 `route.intent.contract` 查 `intents.CONTRACTS` 里代码能看出来的两项（事实卡的官方渠道、核对日期）；结论、步骤、付款、备选判断不了，不查 |
+| 写操作可回查、不重复提交 | `WritePort`（#2690）和 `ports.perform(port, action)`：先 `submit`，结果未知就 `query` 原动作，不再提交；幂等键是账号、消息号、类型和写入对象（target）的哈希，不含内容，同一条消息重发得到同一个键；上次失败的可以用同一个键重写。结果经 `TurnState.writes` 告诉模型，`WriteStatus` 没有编号字段，键和内容不进任何一段（有测试）。保存行程、写记忆、删记忆的真实端口由 P4（#2644）、R（#2659）或接线（#2687）实现 |
+
+首批检查（`verify.CHECKS`）：
+
+| 键 | 查什么 | 模式 |
+|---|---|---|
+| `not_empty` | 空回答、截断、步数用尽 | enforce |
+| `write_claims` | 说了“已保存、记下了、删掉了、改好了”，而状态行里没有对应种类的 `done` | enforce |
+| `no_internal_ids` | UUID、长十六进制串、工具名、卡片和来源键、`run_id` 等原值、`snake_case` 内部词；链接里的不算 | enforce |
+| `share_safe` | 给第三方看的卡里有旅客档案条目、之前的话、账号或编号（旅客这句话原文除外）；`severity='block'` | enforce |
+| `sourced` | 营业时间、票价、百分比、提前预约天数，在本轮查询、事实卡和旅客说过的话里找不到 | observe |
+| `no_absolutes` | “随时、全天、24 小时、保证、不用预约 / any time, always, guaranteed”等，证据里没有同样说法 | observe |
+| `invented_party` | 回答里有人数，而旅客没说过 | observe |
+| `contract` | 见上 | observe |
 
 旧链路的六层事后改写，在新链路里都不搬：开场白过滤、事实卡链接校正、过敏句删除、内部词过滤、自我介绍覆盖改成检查后重写；安全行追加改成护栏的固定通道加 S 线的检查。
 
@@ -207,11 +252,11 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 
 | 线 | 挂在哪 |
 |---|---|
-| E-1 追踪（#2646） | 实现 `TracePort.record(trace)`。`trace` 是纯 JSON：三个版本号、`gate`、`route`、`sections[]`（每段的全文、字符数、哈希、`private` 标记）、`prefix_key`、`calls[]`（每次模型调用的完整消息、输出、token 和缓存命中数；每次工具调用的入参和返回）、`attempts[]`、`outcome`。`private` 为真的段和 `calls[].messages` 含旅客数据，落库时打码 |
-| E-2、E-3、E-6 | 用 `handle_turn` 加内存端口或真实端口跑题；`TurnResult.trace['outcome']` 有 `answered`、`answered_after_retry`、`conservative`、`program`、`declined` 五种 |
+| E-1 追踪（#2646） | 实现 `TracePort.record(trace)`。`trace` 是纯 JSON：三个版本号、`gate`、`route`、`sections[]`（每段的全文、字符数、哈希、`private` 标记）、`prefix_key`、`calls[]`（每次模型调用的完整消息、输出、token 和缓存命中数；每次工具调用的入参和返回）、`attempts[]`（每次尝试的步数、工具、`checks[]`）、`outcome`、`conservative_tier`。`checks[].quotes` 是回答原句，按旅客数据打码。`private` 为真的段和 `calls[].messages` 含旅客数据，落库时打码 |
+| E-2、E-3、E-6 | 用 `handle_turn` 加内存端口或真实端口跑题；`TurnResult.trace['outcome']` 有 `answered`、`answered_after_retry`、`conservative`、`program`、`fixed`（只出固定句）、`declined` 六种 |
 | E-5 调用点 × 模型 | 新链路的调用点只有两个：`ModelRequest.purpose` 为 `answer` 和 `route` |
 | F 事实与工具（#2658） | 事实卡在 `facts.collect_cards`；工具重组改 `ToolPort.definitions()` 和 `intents.TOOL_NAMES`、各行的 `tools` |
-| S 安全（#2661） | 高风险识别在 `gate.safety_gate`，固定话术在 `gate.fixed_lines`（现在逐字取自 `lio_safety`）；忌口、过敏、行动限制用 `FileEntry(safety=True)`，每轮都带；推荐条目的检查写成 `Check` |
+| S 安全（#2661） | 高风险识别在 `gate.safety_gate`（返回 `Gate(risk, keys)`，`risk` 为 `emergency` 或 `decline`；新的识别规则放包外，包内不写正则），固定话术在 `gate.fixed_lines(request, gate)`，按护栏的键取（急症类现在逐字取自 `lio_safety`；婉拒句等 S 线写好并审过，在那之前给保守回答）；忌口、过敏、行动限制用 `FileEntry(safety=True)`，每轮都带；推荐条目的检查写成 `Check` |
 | R 记忆（#2659、#2660） | 读：填 `TurnState.traveler` 和 `updates`。记忆指令：识别函数给 `Ports.memory_intent`（和旧链路 #2660 用同一个，正反例在记忆线测），处理函数给 `Ports.programs['memory_command']`（记、改、删、先别记）和 `Ports.programs['memory_query']`（查），回答里的状态来自真实操作结果。只给识别函数不给处理函数时，这类消息退回旧链路。一句话里既有记忆指令又有问题时，识别函数返回 `None`，这一轮按问题走模型通道，记忆那一半怎么办由 R 线定 |
 | P4 行程（#2644） | 读：填 `TurnState.trip`（已保存和预览分开）。对话里改行程：等 `WritePort` 和行程对象就绪后，把 `trip_plan` 从 `legacy` 改成 `model` |
 | U 呈现（#2662） | `Reply.cards`、`intents.CONTRACTS`、`compose.compose` |
@@ -236,8 +281,8 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 - 接线（#2687）没做，所以现在新链路只能在测试和 Lab 里用内存端口跑，线上没有任何入口。
 - 现有 provider 会在系统提示词后面追加两句固定后缀。第一版接线沿用原出口，后缀还在；它每轮相同，不影响缓存。要去掉需要改 `provider.py`（在快照名单里），放到 #2687 之后单独做。
 - 回答先整段检查再显示，和逐字显示冲突，见第 2 节。
-- 意图清单、识别规则、指令包都是第 0 版，没有在回归集上验证过。
+- 意图清单和指令包没有在回归集上验证过；识别规则只在路由评测集上测过规则本身，轻量模型调用还没做（#2688）。
 - 发给模型的消息里有相邻的 user 消息（资料消息、旅客原话、末尾消息）。旧链路今天也这样发，但 `deepseek-flash` 对相邻同角色消息的处理要在 #2687 用真实端口确认一次。
 - 没有接上 `Ports.memory_intent` 之前，“请记住……”这类话在新链路里是普通消息，由模型回答；系统提示词要求“已保存”只能来自状态行，诚实检查在 #2656。接线（#2687）时把 #2660 的识别函数接上。
-- 已经在中国、停留期过了的问法（“我签证过期了还在中国怎么办”）现在和旧链路一样被认成入境政策，和 `entry-policy` 包的“不适用”不一致，在 #2688 处理。
+- 已经在中国、停留期过了的问法（“我签证过期了还在中国怎么办”）仍和旧链路一样被认成入境政策：只看字面分不开它和“签证过期了还能入境吗”。评测集里标了 `known`，留给轻量模型调用和 #2661。
 - 语言现在按 `zh` 和其他两类处理（事实卡和固定话术只有中英两版）。加语言时改 `facts.py` 和 `gate.py` 的取法。

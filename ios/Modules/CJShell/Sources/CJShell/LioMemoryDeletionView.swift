@@ -26,6 +26,9 @@ struct LioMemoryDeletionView: View {
         return Data(original.actionID.utf8)
     }
 
+    /// A deletion being prepared or sent, as opposed to a read of one already sent.
+    private var sending: Bool { model.state == .preparing || model.state == .submitting }
+
     private var stoppedDeletion: Data? {
         guard model.knownStopped, !model.state.isBusy else { return nil }
         return activeDeletion
@@ -56,15 +59,17 @@ struct LioMemoryDeletionView: View {
             .navigationTitle(language.text("Delete memory", "删除记忆"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                // #2642: always closable. A deletion already sent finishes in its own task and is reconciled from
-                // the device journal next time; a progress read is only a read. Disabling Done while busy left the
-                // page stuck whenever that state did not settle.
+                // #2642: reads never hold the page; a stuck read used to. #2761: only the deletion being sent does,
+                // so the page is still open when it stops and clears this device's records for it. The model
+                // settles an abandoned send, and the send is bounded by the transport timeout.
                 ToolbarItem(placement: .confirmationAction) {
                     Button(language.text("Done", "完成")) { dismiss() }
+                        .disabled(sending)
                         .accessibilityIdentifier("lio.memory.deletion.done")
                 }
             }
         }
+        .interactiveDismissDisabled(sending)
         .task { await loadDeletions() }
         .task(id: activeDeletion) {
             if let activeDeletion { await observeDeletion(activeDeletion) }
