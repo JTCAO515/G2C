@@ -59,12 +59,15 @@ struct LioHotelsView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .foregroundStyle(LioTheme.ink)
-        .background(LioTheme.paper)
+        .lioPageCanvas()
+        .lioNavigationBarBackground()
         .tint(LioTheme.vermilion)
         .navigationTitle(language.text("Hotels", "酒店"))
         .navigationBarTitleDisplayMode(.inline)
         .environment(\.calendar, LioHotelSearch.calendar)
         .environment(\.timeZone, LioHotelSearch.calendar.timeZone)
+        // R1 (#2779): dates follow the app language, not the device region.
+        .environment(\.locale, Locale(identifier: language == .chinese ? "zh_CN" : "en_US"))
         .onDisappear { searchForm.retire() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { searchForm.retire() }
@@ -95,7 +98,7 @@ struct LioHotelsView: View {
             .accessibilityValue(String(draft.guests))
             .accessibilityIdentifier("lio.hotels.guests")
             affiliateButton(language.text("Find hotels on Trip.com", "在 Trip.com 查看酒店"),
-                            id: "lio.hotels.find") { find(in: .city(draft.city)) }
+                            id: "lio.hotels.find", primary: true) { find(in: .city(draft.city)) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
@@ -113,18 +116,27 @@ struct LioHotelsView: View {
         )
     }
 
-    private func affiliateButton(_ title: String, id: String, action: @escaping () -> Void) -> some View {
+    /// R1 (#2779): the city search is the page's one vermilion action; the area and review links are secondary.
+    private func affiliateButton(_ title: String, id: String, primary: Bool = false,
+                                 action: @escaping () -> Void) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Button(action: action) {
-                Text(title)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(minHeight: 44)
+            Group {
+                if primary {
+                    Button(action: action) { label(title) }.buttonStyle(LioPrimaryButtonStyle())
+                } else {
+                    Button(action: action) { label(title) }.buttonStyle(LioSecondaryButtonStyle())
+                }
             }
-            .buttonStyle(.bordered)
             .accessibilityIdentifier(id)
             .disabled(pending != nil)
             disclosureText(id: id)
         }
+    }
+
+    private func label(_ title: String) -> some View {
+        Text(title)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private func disclosureText(id: String) -> some View {

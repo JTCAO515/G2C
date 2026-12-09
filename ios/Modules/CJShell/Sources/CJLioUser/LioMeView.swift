@@ -82,7 +82,7 @@ struct LioMeView<Menu: View>: View {
                         } label: {
                             row(language.text("Location", "位置"), symbol: "location",
                                 detail: locationConsent.withdrawalIssue != nil ? language.text("Review location settings", "请检查位置设置")
-                                    : locationConsent.allowed ? language.text("On for Taxi and Nearby", "打车和附近可使用")
+                                    : locationConsent.allowed ? LioLocationConsentCopy.meRowOn(language)
                                                                 : language.text("Off", "已关闭"))
                         }
                         .accessibilityIdentifier("lio.me.location")
