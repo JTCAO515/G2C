@@ -9,7 +9,11 @@
 - ``live``：结构化调用走通义（M4），作答走 DeepSeek（与香港 ``CJ_MODEL_PROVIDER=deepseek`` 相同）。
   要求显式 ``--live-approval``（总控 / JT 批准的记录），否则拒跑。
 
-每一次发给模型的请求体原样落盘（``model-inputs/<message_id>.<n>.json``），就是“当时送给模型的完整内容”。
+每一次发给模型的请求体原样落盘（``model-inputs/<message_id>.<n>.json``），就是“当时送给模型的完整内容”；
+同时从中抽出工具返回、事实卡等资料（``evidence.py``）写进每行的 ``evidence``，给评委看（#2648）。
+
+产品代码必须来自本次检出：共用的虚拟环境可能用 .pth 把 ``backend/`` 指向别的工作树（#2807 L2 第一次运行
+就因此跑了旧代码），所以组装后和每轮开始前都核对已加载的产品模块，路径不在本检出下就拒跑。
 
 与香港的差别（报告里照写）：香港的附近、酒店、交通、地铁、菜单、翻译中继不在本地；
 记忆策略按代码里 7 个偏好槽位、max_bytes 4000 近似香港（香港的策略在 env 里，没进仓库）。
@@ -26,6 +30,7 @@ import time
 import uuid
 from unittest.mock import patch
 
+from eval.multiturn.evidence import extract as extract_evidence
 from eval.multiturn.runner import Chain, TurnOutcome
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -58,17 +63,29 @@ def _profile_env(profile, subjects):
     return env
 
 
+def check_amap_key(key, allow_live_amap):
+    """现网那把高德 key 没有批准记录就拒跑。只关模型工具不够：规划里的城市解析不经模型工具、直接调高德，
+    换成无效 key 只会让那些轮次变成 unknown，被误读成 Lio 退步（#2877 审查）。"""
+    from eval.multiturn.keychain import LIVE_AMAP_FINGERPRINTS, fingerprint
+    if fingerprint(key) in LIVE_AMAP_FINGERPRINTS and not allow_live_amap:
+        raise SystemExit('本机高德 key 是香港现网那把（reminders 560）：评测要用它，须传 --allow-live-amap <批准记录>；'
+                         '否则等评测专用的高德 key')
+    return key
+
+
 class LocalChain(Chain):
     name = 'local'
     capabilities = frozenset()  # 资料注入、第二账号、记忆页操作：本地组装暂不支持，见 README
 
-    def __init__(self, profile, *, mode='fixture', live_approval=None, fixture_reply=None):
+    def __init__(self, profile, *, mode='fixture', live_approval=None, fixture_reply=None, allow_live_amap=None):
         if mode not in ('fixture', 'live'):
             raise ValueError('mode 只能是 fixture 或 live')
         if mode == 'live' and not live_approval:
             raise ValueError('真模型运行需要 --live-approval（总控 / JT 的批准记录）')
         self.profile = load_profile(profile)
         self.mode, self.live_approval = mode, live_approval
+        # 现网高德 key 只在显式批准时才用（写批准记录，如 'reminders 5xx'），否则 live 拒跑。
+        self.allow_live_amap = allow_live_amap
         self.fixture_reply = fixture_reply or (lambda text, locale: f'[fixture] {text}')
         self.stack = None
 
@@ -160,7 +177,7 @@ class LocalChain(Chain):
 
             transport = Recording()
             m4_key, deepseek_key = keychain(EVAL_DASHSCOPE), keychain('g2c-deepseek')
-            amap_key = keychain('g2c-amap-web-key')
+            amap_key = check_amap_key(keychain('g2c-amap-web-key'), self.allow_live_amap)
         answer = None
         if os.environ.get('CJ_MODEL_PROVIDER') == 'deepseek':
             answer = MeteredDashScopeProvider(DashScopeConfig(DEEPSEEK_BASE, DEEPSEEK_MODEL, deepseek_key,
@@ -190,6 +207,7 @@ class LocalChain(Chain):
             memory_configuration_for_scope=lambda owner: memory if owner in scopes else None,
             account_admission=True, hk_demo_scopes=scopes, lio_confirmation=signer)
         self.tokens = {s: dev_auth.token(auth, s, 7 * 86400) for s in subjects}
+        assert_own_checkout()
 
     # ---- 模型请求：记下完整请求体 ----
     def _save_input(self, body):
@@ -199,6 +217,7 @@ class LocalChain(Chain):
         name = f'model-inputs/{mid}.{index}.json'
         (self.out_dir / name).write_text(json.dumps(body, ensure_ascii=False))
         self.current.setdefault('inputs', []).append(name)
+        self.current.setdefault('bodies', []).append(body)
 
     def _fixture_exchange(self, request):
         import httpx
@@ -229,6 +248,7 @@ class LocalChain(Chain):
         return {'Authorization': 'Bearer ' + self.tokens[handle['subject']], 'Content-Type': 'application/octet-stream'}
 
     def send(self, handle, session, turn):
+        assert_own_checkout()  # 产品代码有懒加载的模块，每轮都核对一次
         handle['n'] += 1
         mid = f"mt-{handle['dialogue']}-r{handle['rep']}-{session['id']}-{turn['id']}-{uuid.uuid4().hex[:6]}"
         key = session.get('resume') or session['id']
@@ -254,7 +274,8 @@ class LocalChain(Chain):
         rows = [m for m in shown.json().get('messages', []) if m.get('message_id') == mid]
         if not rows:
             return TurnOutcome(None, 'unknown', model_inputs=list(self.current.get('inputs', [])), elapsed_s=elapsed,
-                               error=f'timeline 里没有本轮：{[o.status for o in outcomes]}')
+                               error=f'timeline 里没有本轮：{[o.status for o in outcomes]}',
+                               evidence=extract_evidence(self.current.get('bodies', [])))
         row = rows[0]
         cards = [{'target': tag['target'], 'label': tag.get('label') or tag.get('text') or ''}
                  for tag in ((row.get('memory') or {}).get('tags') or [])]
@@ -264,7 +285,7 @@ class LocalChain(Chain):
         error = '' if answer else ' | '.join(warnings)[:1000]
         return TurnOutcome(answer=answer, status=row.get('status', 'unknown'), cards=cards, error=error,
                            model_inputs=list(self.current.get('inputs', [])), elapsed_s=elapsed,
-                           cost_cny=self.spent() - before)
+                           cost_cny=self.spent() - before, evidence=extract_evidence(self.current.get('bodies', [])))
 
     def apply(self, handle, op, outcome):
         if op['op'] in ('accept_memory_candidate', 'memory_card'):
@@ -304,6 +325,35 @@ class LocalChain(Chain):
         if getattr(self, 'budget', None) is None:
             return Decimal('0')
         return sum((Decimal(item['cny']) for item in self.ledger().values()), Decimal('0'))
+
+
+PRODUCT_DIRS = ('backend', 'scripts')
+
+
+def foreign_product_modules(modules=None, root=ROOT):
+    """已加载的产品模块里，文件不在本检出 backend/、scripts/ 下、却来自别的 G2C 检出的那些（名字和路径）。
+
+    判据：模块文件路径里含 ``/backend/`` 或 ``/scripts/``，且不在 ``root`` 之下；第三方包（site-packages）不算。
+    """
+    root = Path(root).resolve()
+    mine = [root / d for d in PRODUCT_DIRS]
+    found = []
+    for name, module in list((sys.modules if modules is None else modules).items()):
+        path = getattr(module, '__file__', None)
+        if not path or 'site-packages' in path or 'dist-packages' in path:
+            continue
+        resolved = Path(path).resolve()
+        if not any(f'/{d}/' in str(resolved) for d in PRODUCT_DIRS):
+            continue
+        if not any(resolved.is_relative_to(d) for d in mine):
+            found.append((name, str(resolved)))
+    return found
+
+
+def assert_own_checkout(modules=None, root=ROOT):
+    found = foreign_product_modules(modules, root)
+    if found:
+        raise RuntimeError(f'产品代码不是来自本检出 {root}（检查 PYTHONPATH 与虚拟环境的 .pth）：{found[:5]}')
 
 
 @contextmanager

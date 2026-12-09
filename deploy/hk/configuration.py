@@ -105,6 +105,10 @@ LIO_SWITCHES=frozenset({
     # adds the memory status to the answer prompt; the API, which shows answers, replaces "just saved" sentences, so
     # write it to both. Registered only: absent stays off.
     'CJ_LIO_MEMORY_STATUS',
+    # P-3 #2643: stopping one Memory item withholds only the earlier replies that may carry it, masks its origin message
+    # and leaves erased originals out of the answer context (cj_memory.given, cj_api.lio_memory_mask; worker reads it;
+    # only 'off'/'on', anything else is off and one audit line). Registered only: absent stays off. worker.env only.
+    'CJ_LIO_MEMORY_MASK',
     # #2633: a factual question inside an ongoing plan goes to the answer path (lio_planning_consult; worker only; only
     # '0' or '1', anything else fails the turn). Registered only: absent stays off.
     'CJ_LIO_PLANNING_CONSULT_ANSWER',

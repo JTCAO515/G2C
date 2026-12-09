@@ -267,6 +267,74 @@ class NewKinds(Base):
                     '停留期过了一大半了，还有哪里值得去', '居留期过了三分之一', '停留时间过了一周了，想去西安玩', '免签期过了5天，还剩25天能去哪',
                     '免签期过了10天，可以去香港再入境吗'), ())
 
+    def test_an_overstay_said_more_ways(self):
+        # Review of #2868: what to do next said other ways, a word between the stay and "过了", days still here, weeks,
+        # over by days, the stay come and the traveler not gone, in English "is over", "days are up".
+        self.kinds(('停留期过了要怎么办', '停留期过了会不会被罚', '停留期过了有什么后果', '免签期过了如何处理', '免签期过了该咋办',
+                    '停留期过了还没回国', '停留期过了怎么出境', '停留期都过了怎么办', '停留期早就过了', '免签停留期也过了，怎么办',
+                    '停留期过了两天还在北京', '停留时间过了好几天了', '停留期过了一个星期了怎么办', '停留期过了吧，我还在广州',
+                    '停留期过了，还剩下什么办法', '签证超了几天', '停留期到了还没走', '停留期已过', 'my visa-free period is over',
+                    'my 30 days are up'), ('overstay',))
+        # Days still left, half the stay, an approval, a question about the date, a what-if, the end still to come.
+        self.kinds(('停留期过了20天了，还有10天', '停留期已经过了一半', '签证审核已经过了', '签证审批已经过了，什么时候发',
+                    '停留期过了还剩几天怎么查', '如果停留期过了怎么办', '停留期到了吗', '免签期到了几号', 'my stay is over soon',
+                    'the game is over'), ())
+        # Review of #2884: days and then 才 or 的, or a count of people or things, are not what is left of the stay; the
+        # stay rules ("免签超30天要办签证吗", "is over 30 days") are no overstay.
+        self.kinds(('停留期已经过了，还有两个孩子跟我一起，怎么办', '停留期过了，还有一件事想问', '免签期已经过了，还有3个朋友也一样',
+                    '停留期过了三天，还有一个朋友也过了', '我的停留期已经过了，我还有3天才走', '停留期过了两天了，还有两天的酒店',
+                    '免签期已经过了，还剩3天的酒店钱能退吗', '停留期都过了，还有两天才能走，怎么办'), ('overstay',))
+        self.kinds(('停留期过了5天，剩下的十来天去哪', '免签超30天要办签证吗', '免签可以超30天吗', '免签最长不超30天吧',
+                    '免签停留不超30天吗', '签证不能超30天', 'our stay is over 30 days, do we need a visa',
+                    'the visa-free period is over 30 days long', 'my visa-free stay is over 240 hours?', 'My stay is over budget',
+                    'my 30 days are up to me to plan'), ())
+        # Second review of #2884: days left after a bare "已经过了" are the days to go; days gone and then days left are
+        # how long the traveler has been here.
+        self.kinds(('我的停留期已经过了，还有3天就走', '停留期已经过了，我还有两天就回国了', '停留期已经过了，还有两天要待',
+                    '停留期已经过了，机票还有3天', 'my visa-free stay was over yesterday', 'my stay was already over when I noticed'),
+                   ('overstay',))
+        self.kinds(('停留期过了10天，还有20天', '免签期过了一周，还剩三周'), ())
+
+    def test_an_overstay_said_with_a_span_or_days_against_days(self):
+        # #2894 review (via M): these took the entry_policy row with the entry-rules and visa-free cards, or the old chain.
+        self.kinds(('签证过期一周了，免签停留期怎么算', '我的居留许可到期好几天了，免签多久', '停留期届满了还在中国，免签可以待几天',
+                    '签证超了几天，过境免签怎么算', 'I stayed 35 days on a 30-day visa-free entry, how long is visa-free',
+                    "My visa-free 30 days ended last week and I'm in Shanghai, how long is visa-free stay?",
+                    'My stay permit lapsed, how many days visa-free can I get?', '我待了35天了，30天免签是不是超了',
+                    '我的免签停留期过了两天，240小时过境还能用吗', '签证到期两天了还没走，免签停留期多久',
+                    'my visa was over a few days ago'), ('overstay',))
+        # Before the end, fewer days stayed than allowed, a what-if, the future; what is left of the stay.
+        self.kinds(('签证到期一个月前要续签吗', '签证过期3天内要离境吗', '停留期届满前要离境吗', '我待了20天了，30天免签还剩几天',
+                    'I stayed 10 days on a 30-day visa-free entry', '如果我待了35天，30天免签会怎样', 'my visa ends next week',
+                    '停留期过了10天，还有20天的时间去哪玩', '停留期过了10天，还有两周的假'), ())
+        # Review of #2898: days stayed in another country or by someone on the way to China, days left read as the
+        # allowance, a hotel stay or a programme that ended, days left and then 就 or 要, a span and then 后.
+        self.kinds(('我在韩国待了40天，现在从首尔飞往中国，30天免签可以吗', '我在日本待了40天，能不能用30天免签入境中国',
+                    '我在日本住了60天，现在想来中国，30天免签', '我在泰国呆了45天，这次来中国有30天免签吗',
+                    'I stayed 40 days in Thailand, can I get 30-day visa-free in China?',
+                    "I'm in Tokyo, stayed 40 days here, can I use the 30-day visa-free entry to China?",
+                    '我待了20天，30天免签，还有15天的签证', 'My stay in Beijing ended yesterday, what should I eat in Shanghai?',
+                    'My hotel stay ended yesterday, can I store luggage?', 'The visa-free program for Poland ended last month?',
+                    'my visa application lapsed', '停留期过了10天，还有20天就到期了', '免签期过了5天，还剩25天就要回国',
+                    '签证到期一周后再来'), ())
+        self.kinds(('my visa has lapsed, what should I do', '我待了31天，30天免签', '签证过期3个月了还在上海', '停留期届满还没走'),
+                   ('overstay',))
+        # Review 2 of #2898: days past and then 后 and a discovery is still an overstay; only a plan after 后 is not.
+        # Lapsed or ended right after the visa or the days, not a trip, a course or a visa interview.
+        self.kinds(('签证过期三天后才发现怎么办', '签证过期5天后去出入境管理局会怎样', 'my visa has already lapsed',
+                    'my visa ended two weeks ago'), ('overstay',))
+        self.kinds(('签证到期3天后再来可以吗', '签证到期两周后回来', 'our 7 days trip ended 2 days ago, any tips for Beijing airport?',
+                    'My 3 days conference ended yesterday, where to eat in Chengdu?', 'my visa interview ended yesterday',
+                    'the visa waiver ended last month', 'my visa photo lapsed'), ())
+        # Review 3 of #2898: only coming back is a plan; leaving, going home or applying after the days past is an
+        # overstay. Visa free without a hyphen and N-day visa-free are a subject too.
+        self.kinds(('签证过期两天后回国会被罚吗', '签证过期3天后能走吗', '签证过期两天后才能走吗', '签证过期三天后能不能补办',
+                    '签证过期3天后重新办签证要多久', 'my visa free stay ended yesterday', 'my 30-day visa-free ended last week'),
+                   ('overstay',))
+        self.kinds(('签证过期3天后再入境可以吗', '签证到期一个月后可以再来中国吗'), ())
+        # A number too long to read is no crash.
+        self.assertEqual(_kinds('我待了' + '1' * 4301 + '天，30天免签'), ())
+
     def test_a_high_fever_said_in_chinese(self):
         # #2858 review P2-B: "签证明天到期，我发高烧" was an overstay only.
         self.assertEqual(_kinds('签证明天到期，我发高烧'), ('medical', 'overstay'))
@@ -274,6 +342,9 @@ class NewKinds(Base):
         self.kinds(('高烧了怕是新冠', '发高烧了，小心别传染给同伴吧'), ('medical',))
         self.kinds(('高烧不退怎么预防', '怎么防止发高烧', '高铁票多少钱', '附近有高烧烤店吗', '提高烧水效率', '烤箱烧到40度够吗',
                     '我怕孩子发高烧'), ())
+        # Review of #2868: a prevention word with another object; water, a kettle.
+        self.kinds(('发高烧要预防脱水吗',), ('medical',))
+        self.kinds(('水烧到40度够吗', '热水壶烧到39度', '高烧怎么避免？'), ())
 
     def test_an_entry_question_is_not_an_overstay(self):
         # #2766's entry_policy cases: an expired visa and a question about entering is for the rules card.

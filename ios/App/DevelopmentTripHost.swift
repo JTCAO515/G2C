@@ -921,8 +921,6 @@ private var developmentHostEnvironment: [String: String] {
     let lioTripHistory: LioTripHistoryClient
     let lioMemoryActions: LioMemoryActionsClient
     let lioMemoryConsent: LioMemoryConsentClient
-    /// #1994: the Undo of an automatic save (does nothing unless `G2CAutosaveUndoEnabled`).
-    let lioTripUndo: LioTripUndoClient
     /// #1723 PR-2: reads a chat plan's places before saving (does nothing unless `G2CChatTripPlacesEnabled`).
     let lioChatTripPlaces: LioChatTripPlaces
     let lioTranslationHistory: LioTranslationHistory
@@ -1024,7 +1022,6 @@ private var developmentHostEnvironment: [String: String] {
         lioTripHistory = LioTripHistoryClient(timeline: lioClient, recovery: recovery, scope: scope, lease: lease)
         lioMemoryActions = LioMemoryActionsClient(timeline: lioClient, recovery: recovery, scope: scope, lease: lease)
         lioMemoryConsent = LioMemoryConsentClient(timeline: lioClient)
-        lioTripUndo = LioTripUndoClient(timeline: lioClient)
         lioChatTripPlaces = .signed(lioClient)
         #endif
         let betaRead = configuration.endpoint.host == "api-beta.go2china.space"
@@ -1314,6 +1311,12 @@ private var developmentHostEnvironment: [String: String] {
         defer { accounts.signOut() }
         let scope = try supportScopeForSignOut()
         var medicalCardFailed = false
+        if case .account(_, let account) = scope {
+            // A-8 (#2852, #1790): this account's reminders on this phone, waiting and shown. Read asynchronously
+            // and in the background; a failure leaves them for the next sign-in's sync, which clears what is off.
+            let reminders = account.uuidString
+            Task { try? await LioAttractionReminderPurge.signOut(account: reminders, in: LioSystemReminderNotifications()) }
+        }
         if case .account(let environment, let account) = scope {
             do { try medicalCardVault.clear(.init(environment: environment, account: account)) }
             catch { medicalCardFailed = true }
@@ -2073,6 +2076,10 @@ private func developmentCleanupHash(_ value: Data) -> String {
                 let reminders = LioAttractionReminderScope(account: scope.account.uuidString)
                 try LioAttractionReminderPurge.erase(reminderSnapshot, of: reminders, in: LioSystemReminderNotifications())
                 reminderSnapshot = reminderSnapshot?.withoutSightReminders(of: reminders)
+                // A-8 (#2852): and the sight booking reminders set before #1922, which carry no account segment.
+                // Notifications on this phone only.
+                try LioAttractionReminderPurge.eraseLegacy(reminderSnapshot, in: LioSystemReminderNotifications())
+                reminderSnapshot = reminderSnapshot?.withoutLegacySightReminders()
             }
         #endif
         default: try stores.eraseFiles(for: target)
@@ -2119,7 +2126,13 @@ private func developmentCleanupHash(_ value: Data) -> String {
                     reminderSnapshot = snapshot.withoutSightReminders(of: reminders)
                     throw LioAttractionReminderPurge.Failure.stillPresent
                 }
+                if let snapshot = reminderSnapshot, !snapshot.legacySightReminders.isEmpty {
+                    try LioAttractionReminderPurge.eraseLegacy(snapshot, in: LioSystemReminderNotifications())
+                    reminderSnapshot = snapshot.withoutLegacySightReminders()
+                    throw LioAttractionReminderPurge.Failure.stillPresent
+                }
                 try LioAttractionReminderPurge.requireAbsent(reminderSnapshot, of: reminders)
+                try LioAttractionReminderPurge.requireLegacyAbsent(reminderSnapshot)
             }
         #endif
         default: try layout.requireEmpty(for: target)
@@ -2287,7 +2300,19 @@ private func developmentCleanupHash(_ value: Data) -> String {
         let reminders = LioAttractionReminderScope(account: manifest.scope.account.uuidString)
         let snapshot = await LioAttractionReminderPurge.read(LioSystemReminderNotifications())
         try check()
-        do { try LioAttractionReminderPurge.requireAbsent(snapshot, of: reminders) } catch { throw CleanupFailure.unavailable }
+        do {
+            try LioAttractionReminderPurge.requireAbsent(snapshot, of: reminders)
+            try LioAttractionReminderPurge.requireLegacyAbsent(snapshot)
+        } catch {
+            // A-8 (#2852): the native cleanup does not run again once confirmed, so whatever is still listed here
+            // (a reminder that went off between the read and the removal, or old sight reminders left by a build
+            // from before A-8 that ran the cleanup) is removed now, and the next pass reads again before the
+            // receipt. The same scope as the cleanup step: this account's prefix and the ones without a segment.
+            let notifications = LioSystemReminderNotifications()
+            try? LioAttractionReminderPurge.erase(snapshot, of: reminders, in: notifications)
+            try? LioAttractionReminderPurge.eraseLegacy(snapshot, in: notifications)
+            throw CleanupFailure.unavailable
+        }
         #endif
     }
 
