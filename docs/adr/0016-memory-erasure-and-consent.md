@@ -50,8 +50,14 @@ ADR-0015 留给本 ADR 的系统删除有五种：
 
 **入口**：新增接口 `POST /v1/memory/maintenance`，需要令牌，没有请求体。
 
-- App 每次启动、每次从后台回到前台，在后台调用一次（这是 App 的改动，归 R-1c）。
-- 服务端在本账号范围内，算出到期该做的事（第 3 到第 5 节），按顺序执行。每次最多执行 `CJ_MEMORY_MAINTENANCE_BATCH` 项，起点 5 项，剩下的留给下一次。
+- App 每次启动、每次从后台回到前台，在后台调用一次。App 不等它返回，也不显示结果（App 端的改动归 R-1c）。
+- 服务端校验令牌、算出到期要做的事（第 3 到第 5 节）之后，先返回 `202`，再在同一个进程里接着执行。
+  - 每执行一项之前，都重新检查一次令牌和账号是否仍有效。
+  - 单次调用的上限：最多 `CJ_MEMORY_MAINTENANCE_BATCH` 项（起点 1 项），并且总耗时不超过 `CJ_MEMORY_MAINTENANCE_SECONDS`（起点 3 秒）。到了上限就停，剩下的留给下一次调用。
+- 这个账号有 queued 或 running 的 RUN 时，本次不执行。载荷屏障（`hold_payloads`）拿不到（`ready` 不是 True）时，结束本批。
+  - 原因：屏障会锁住这个账号所有会话的 worker 键（`memory_barrier.py:58-66`），而 App 回到前台时，正是旅客要发消息的时候，不能让新 RUN 被挡住。
+  - 每次删除光 business/message 这一步就要扫一遍全部 run，香港读回约 0.5 秒。所以起点是每次一项。
+- **找出没做完的系统单**：读本账号围栏里 `operation_id` 以 `memory-system-erasure-v1:` 开头的 action 行（运行角色可读），再按每个 operation 用 `store.query` 查进度，没完成的接着推进。删除记录里 `completed_at` 为空的行只用于给旅客展示，不用来找单：metadata 那一步还没做完的单，`completed_at` 已经有值了。
 
 **动作字节**：由服务端生成 `MEMORY-SYSTEM-ERASURE@1`，字段是 `version`、`action_id`、`item_id`、`expected_version`、`derived_range`、`reason`、`trigger_ref`。
 
@@ -77,7 +83,8 @@ ADR-0015 留给本 ADR 的系统删除有五种：
 - 读 `cj_journey` 判断出行有没有结束，用单独的事务，不持锁。
 - 之后每个条目各用一个事务 `freeze`。
 - 如果 `freeze` 因为这一条已经在擦除中而报 Conflict（`UNIQUE(scope,item_id)`），就当作跳过，不算失败。
-- 反过来，旅客要删的那一条如果系统正在删，删除接口返回 409。App 把它显示成「正在删除」，不报错。
+- 反过来，旅客要删的那一条如果系统正在删，删除接口返回 409，错误码用新的 `ERASURE_IN_PROGRESS`，不再复用 `ERASURE_CONFLICT`：后者也用来表示「版本已经变了」（`erasure_api.py:44`）。App 把它显示成「正在删除」，不报错。新增错误码属于契约改动，跟实现的 PR 一起做。
+- 两台设备同时调用维护入口：两边算出的 `action_id` 一样，memory scope 锁让 `freeze` 一个一个执行，后到的那次会走已有围栏的分支；`intent` 也有 `ON CONFLICT`。所以结果和只调一次相同。
 
 **这样做的代价**：旅客如果一直不再打开 App，到期的删除就一直不执行。
 
@@ -122,7 +129,7 @@ ADR-0015 留给本 ADR 的系统删除有五种：
 当天结束的条件：`expires_at` 已经过了，并且这一段聊天也已经结束（判定归 R-1d）。
 
 - 一般偏好的 `day` 条目：`active` 改成 `expired`，`candidate` 删除，其余不动。
-- 出行信息的 `day` 条目：不论什么状态都删除，`reason=day_ended`。
+- 出行信息的 `day` 条目：不论什么状态都删除，`reason=day_ended`。其中 `withdrawn` 的条目已经在擦除中，`freeze` 会报 Conflict，按第 1 节的规则跳过。
 
 ### 4. 撤回同意
 
@@ -156,16 +163,36 @@ ADR-0015 留给本 ADR 的系统删除有五种：
 
 后果：可能参考过这条出行信息的未接受提议还会留着。它们里面没有出行信息原文，只有据此挑出的地点，并且会随这趟出行结束、或者被新提议取代而不再显示。
 
-实现要做两件事：
+实现要改的地方：
 
-- `ErasureServiceV2` 和 `_advance_targets` 支持没有这个目标的 plan（`store.create` 对 memory 用途本来就按 plan 的键取目标）；
-- 测试要证明系统删除不会碰 `cj_trip_scoped_result` 和提议表。
+- **新的命令类和服务方法**：
+  - `ErasureCommand.parse` 只认 `MEMORY-ERASURE@1`（`erasure_command.py:21-23`）。系统字节要用新的 `SystemErasureCommand` 解析，走新方法 `ErasureService.system_delete(context, command)`，不经过 `delete()`。
+  - 系统动作字节的 `derived_range` 固定为 `none`。
+- **plan 只含 7 个目标**：
+  - 建 plan 的推导式（`erasure_service.py:103`）改为按传入的目标表来建，系统删除传 `ORDER` 去掉 trip-authoritative 后的 7 个。
+  - `store.create` 对 memory 用途按 plan 的键取目标，本身不用改。
+- **两处循环**：
+  - `_advance_targets` 里两处 `next(...)`（`erasure_service.py:125,134`）只在 plan 里有这个目标时才执行，没有就跳过，不能让它抛 `StopIteration`。
+  - `ErasureServiceV2._clean` 第二阶段的 `ORDER[len(BACKEND_TARGETS):]`（`erasure_driver_v2.py:37`）改为只遍历 plan 里有的目标。
+- **关联里的 `derived_range`**：
+  - `freeze` 写进关联的 `derived_range`（`erasure_store.py:58`）**保留**为 `owned_trip_derived_scope`。关联编码不升级，`association_codec.py:87-88` 和 `hold_payloads` 的校验都不用改。
+  - 对系统删除来说，这个字段只表示「原本旅客删除的范围」，不代表这一次真的清了行程派生数据。这一次清了哪些目标，以 plan 和动作字节里的 `derived_range=none` 为准。
+  - 这是有意接受的名实不符。代码里要写注释，测试要钉住：系统删除的关联里虽然写着 `owned_trip_derived_scope`，trip-authoritative 却没有执行。
+- **测试**：证明系统删除不会碰 `cj_trip_scoped_result` 和提议表。
 
 旅客自己发起的删除不变，仍然清这个目标。
 
 ### 7. 精确的来源：确认卡写入的条目带 history origin（修订 ADR-0015 决定 6）
 
-确认卡写出行信息时，在同一个事务里，按条目的 span 写一行 `cj_memory_history_origin`。`origin_refs` 只列 span 所在的那几条消息。
+确认卡写出行信息时，在同一个事务里，按条目的 span 写一行 `cj_memory_history_origin`。`origin_refs` 只列 span 所在的那几条消息，每条都用 `source_graph.py:99-106` 要求的五字段消息坐标。
+
+现有表结构要先改（在 0071 里做）：
+
+- `cj_memory_history_origin` 的 `job_id`、`attempt_id` 现在是 NOT NULL（`0037:22-23`），改成可以为空。
+- 新加一列 `origin_kind`，取值 `job` 或 `card`，并加 CHECK：`origin_kind='card'` 当且仅当这两列同时为空。
+- `source_graph.capture` 收集 `origin_producers` 时跳过 `card` 行（`source_graph.py:93,114`）。`association.prepare` 也就不会去找一个并不存在的任务。
+- 这张表的 RLS 写入要求账号有一行 `cj_memory_history_fence`，并且 `NOT erased`（`0037:39-43`）。所以写入前先 `INSERT … ON CONFLICT DO NOTHING` 补上这一行。
+  - 如果这一行是 `erased=true`（这个账号的记忆历史被清过），出行信息不能写入，确认卡提示旅客先重新开启记忆。这一条留给 R-1c 实现。
 
 这样，`prepare` 删除这一条时，围栏只覆盖这几条消息，不会把账号的整段历史都围进去。
 
@@ -181,7 +208,7 @@ ADR-0015 留给本 ADR 的系统删除有五种：
 **重新启用**（修订 ADR-0015 决定 3）：
 
 - 删除旧的存档行，照样会把它 origin 里的那几条消息围起来。ADR-0015 写的「不围栏」改为**接受围栏**：那几条消息此后整条不再送给模型。
-- 新条目先复制旧行的 span 和 origin，再删旧行。
+- 新条目先复制旧行的 span 和 `card` 类 origin，再删旧行。复制时按上面同样的规则。
 
 ### 8. 删除记录（修订 ADR-0015 决定 4.3）
 
@@ -195,17 +222,23 @@ ADR-0015 留给本 ADR 的系统删除有五种：
 - 钩子的要求：
   - 0071 以后冻结的单，正好更新 1 行。
   - 0071 以前就冻结的单（包括香港那 5 单）没有这一行，允许更新 0 行，不补写。这样做的结果是：这 5 单不会留下删除记录。
+  - 怎么判断一单是 0071 以前的：0071 执行时把当时已有的 `cj_memory_erasure_manifest.operation_id` 抄进一张名单表 `cj_memory_erasure_pre0071`。这张表只存 id，只读，随账号注销一起删。只有名单里的单允许更新 0 行，其他单更新 0 行就报错。
 
 ### 9. 「旧回复」这项上下文：出行信息写入以前，P-3 必须已经上线
 
 **依赖**：`CJ_LIO_MEMORY_TRIP_INFO` 只能在以下两条同时成立时打开：
 
 - P-3（#2726）已经合并，并且香港镜像读回能确认；
-- 香港 `CJ_LIO_MEMORY_MASK=on`。
+- 香港 `CJ_LIO_MEMORY_MASK=on`；
+- #2717 已合并。现在规划路径的 `execute` 会把同一批 refs 交给历史围栏（`local_lio_national.py:411`），被围栏的消息会让整轮被拒，而「当天结束」这类删除在出行中途天天发生。#2717 要先让规划 intake 去掉被围栏的消息。探索路径也要一起核对。
 
 注意，P-3 的 `mask_enabled()` 只认 `on` 和 `off`。
 
-有了 P-3 的给出记录以后，只有真正带了被删条目的回复会被扣下，旧回复不再因为账号有过一次删除就永久停掉。
+有了 P-3 的给出记录以后，旧回复是否扣下，按「这条回复给模型带了哪些条目」逐条判断，不再因为账号有过一次删除就全部永久停掉。
+
+**但 P-3 还有一条截断规则**：同一个会话里，只要有一条消息进了围栏，此后的回复一律扣下，不看给出记录（`read_mask`）。方案第七节要求全部聊天都在同一个会话里，而出行信息的来源消息就在这个会话里。所以第一次删出行信息以后，那条消息之后的旧回复会永久不再带入。
+
+这是打开出行信息要付的代价，列进「要总控定的」。要收窄这条截断规则，比如只扣下复述了被删内容的回复，属于 P-3 后续的红线决定，不在本 ADR 里。
 
 **老规则也要补。** 没有给出记录的回复仍走老规则，例如规划路径的回复、记录写入失败、超过上限。老规则有两处：
 
@@ -213,6 +246,8 @@ ADR-0015 留给本 ADR 的系统删除有五种：
 - P-3 里的 `ever_stopped`。
 
 这两处要把「本账号有 `expired` 或 `archived` 的出行信息」也算作「停过」。否则只有存档、从没有过围栏的账号，存档里的需要会经旧回复回到提示词。这一条跟 0071 的 PR 一起做。
+
+一般偏好的 `expired` 不算停过：过期的一般偏好（比如「今天想慢一点」）不是私密信息，旧回复里提到它没有隐私问题，旅客也没有要求它停止使用。
 
 **依赖检查**：API 和 worker 都在启动时检查。依赖不满足时，不拒绝启动，而是把 `CJ_LIO_MEMORY_TRIP_INFO` 当作关闭，并写一行 `LIO_MEMORY_SWITCH_DEPENDENCY_UNMET`。拒绝启动会让香港的整个 Lio 停掉。
 
@@ -254,12 +289,15 @@ ADR-0015 留给本 ADR 的系统删除有五种：
 - **范围**：
   - `batch` 命中 `sensitive()`、没有发布出条目、状态是终态的任务行。不碰 pending、inflight 和 UNKNOWN 的任务（README:107）。
   - 同一批任务对应的、记忆用途的计量模型输入。
-- **写法**：删任务行的同时，按 `erasure_fence` 的 `job`、`job_id`、`attempt_id` 写 job 围栏。否则以后删相关条目时，`prepare` 会报「original job absent without erasure proof」（`association.py:99-104`）。
+- **写法：分两步、用两种角色。**
+  1. **先写围栏。** 运行角色在账号的 memory scope 下，按 `erasure_fence` 的 `job`、`job_id`、`attempt_id` 三种写 job 围栏。运行角色本来就有围栏的 INSERT 权限（`0044:41`）；清理登录只能读围栏（`0044:64-66`），写不了。先写围栏是安全的：删除没做完时，`prepare` 仍然能用哈希对上（`association.py:112`），以后删除相关条目也不会报「original job absent without erasure proof」（`association.py:99-104`）。
+  2. **再删。** 清理登录在一个正式的 memory 用途清理单里，删掉任务行，并经 `cj_payload_write` 涂掉对应的计量输入。只有在清理单步骤里，清理登录才能删任务行（`0044:100-125`），也才能动计量载荷（0045）。现有清理单都是围绕单条记忆建的，删任务行用的清理单要怎么写 selection、plan 里放哪些目标，由工具的 PR 来定。
 - **流程**：
-  1. 先干跑，只输出计数；
-  2. 报总控，由总控转 JT 批准；
-  3. C9 用清理登录执行，留审计行；
-  4. 执行后读回计数。
+  1. 工具另开 PR，按红线审；
+  2. 先干跑，只输出计数；
+  3. 报总控，由总控转 JT 批准；
+  4. C9 执行，留审计行；
+  5. 执行后再读回计数核对。
 
 **旅客看到的说法**（R-1c 照这个写，不承诺具体时长）：
 
@@ -284,7 +322,9 @@ ADR-0015 留给本 ADR 的系统删除有五种：
 不另开迁移号，在 0071 里一起做：
 
 - 删除记录按第 8 节的列和触发器；
-- 运行角色对 `cj_memory_history_origin` 的 INSERT 权限，供确认卡写 origin（第 7 节）。
+- `cj_memory_history_origin`：`job_id`、`attempt_id` 改为可空，新加 `origin_kind` 列和 CHECK（第 7 节）。运行角色的 INSERT 权限 0037 里已经有了。
+- 名单表 `cj_memory_erasure_pre0071`，在迁移时抄写（第 8 节）。
+- 维护入口不需要改表。
 
 0071 的 down 检查不变。
 
@@ -320,3 +360,5 @@ ADR-0015 留给本 ADR 的系统删除有五种：
 4. **重新启用时接受围栏**（第 7 节，修订 ADR-0015 决定 3）：来源消息此后整条不再送给模型。
 5. **撤回基础记忆同意改成删除**：这是行为改变，开之前告知文案要先上线，并请总控确认。
 6. **已有私密抽取任务的清理工具**：执行前要 JT 批准。
+7. **出行信息打开后，旧回复会被截断**（第 9 节）：P-3 有一条截断规则，同一会话里只要一条消息进了围栏，之后的旧回复就全部扣下。所以第一次删出行信息以后，那条消息之后的旧回复会永久不再带入。请总控确认：是接受这个代价，还是先让 P-3 收窄截断规则，再开 `CJ_LIO_MEMORY_TRIP_INFO`。
+8. **新错误码 `ERASURE_IN_PROGRESS`**（第 1 节）：这是契约改动，和实现的 PR 一起走红线。
