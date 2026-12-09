@@ -768,7 +768,7 @@ class Failure(unittest.TestCase):
     def test_a_number_split_by_unusual_spaces_dashes_or_written_in_other_digits_is_still_hidden(self):
         """#2881: the card is read by a stranger. A number does not slip past by its separators or its digits."""
         from cj_api.lio_harness.failure import masked
-        from cj_api.lio_harness.fold import fold
+        from cj_api.text_numbers import fold_numbers
         separators = {'no-break space': '\u00a0', 'ideographic space': '\u3000', 'narrow no-break space': '\u202f',
                       'zero-width space': '\u200b', 'soft hyphen': '\u00ad', 'en dash': '\u2013',
                       'non-breaking hyphen': '\u2011', 'word joiner': '\u2060', 'minus sign': '\u2212',
@@ -814,8 +814,8 @@ class Failure(unittest.TestCase):
                      'Take line 10 at 9:30 in 2026, gate B12', '外滩\u3000南京东路\u3000人民广场', 'Gate A\u2013C, 3\u00a0min walk',
                      'ﬁve minutes', 'Ⅻ', '①号口出'):
             self.assertEqual(masked(text), text, text)
-        # fold keeps the way back: every folded character points at the character it came from.
-        folded, origin = fold('a\u200b١\u00a0ﬁ\u2011Ｚ')
+        # fold_numbers keeps the way back: every folded character points at the character it came from.
+        folded, origin = fold_numbers('a\u200b١\u00a0ﬁ\u2011Ｚ')
         self.assertEqual((folded, origin), ('a1 fi-Z', [0, 2, 3, 4, 4, 5, 6]))
 
     def test_a_refused_message_is_not_put_on_a_card(self):

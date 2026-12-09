@@ -17,7 +17,7 @@ The turn is never thrown away and the RUN never fails because of a draft.
 from dataclasses import dataclass
 
 from .data import ShowCard
-from .fold import fold
+from ..text_numbers import fold_numbers
 
 MAX_RETRIES = 1
 # One level down from the effort the failed attempt used. 'low' is the floor, and every row of intents.0 runs at 'low',
@@ -163,11 +163,11 @@ def _spans(text, member, hide):
 def masked(text):
     """The traveler's message as it may go on a card for a stranger: a word with five or more digits (passport, ID,
     booking numbers), an email address, and a phone-like run with seven or more digits (spaces, dashes, slashes or
-    brackets between them) become ***. The search runs on `fold(text)` (#2881): full-width letters and digits, any
+    brackets between them) become ***. The search runs on `fold_numbers(text)` (#2881): full-width letters and digits, any
     decimal digit, any space separator and any dash count as their plain forms, and zero-width and other format
     characters inside a number do not split it. Everything that is not hidden is shown exactly as written, and
     masked(masked(text)) == masked(text)."""
-    norm, origin = fold(text)
+    norm, origin = fold_numbers(text)
 
     def word(run):
         core = run.rstrip('.-_')  # a full stop after a number belongs to the sentence
