@@ -103,6 +103,7 @@ private nonisolated final class WarmRootHTTP: URLProtocol, @unchecked Sendable {
                                 } catch { offlineSeed = "failed" }
                             }
                             .accessibilityIdentifier("fixture.root.seed-offline")
+                            Button("Owner A") { signIn(root, owner: "a") }.accessibilityIdentifier("fixture.root.owner-a")
                             Text(offlineSeed).accessibilityIdentifier("fixture.root.seeded")
                         }
                         .font(.caption2)

@@ -320,7 +320,8 @@ import XCTest
         XCTAssertTrue(app.buttons["lio.show-card.checkIn"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["lio.show-card.clear-details"].exists, "read only: nothing to clear")
         app.buttons["lio.show-card.checkIn"].tap()
-        XCTAssertEqual(app.textFields[bookingField].firstMatch.value as? String, LioOfflineFixtureNames.booking)
+        XCTAssertTrue(app.buttons["lio.show-card.show"].waitForExistence(timeout: 10))
+        XCTAssertTrue(bookingShown(app), "the booking name A saved is on the check-in card")
         let cards = XCTAttachment(screenshot: app.screenshot())
         cards.name = "offline-view-show-cards"; cards.lifetime = .keepAlways; add(cards)
         app.terminate(); app.launch()
@@ -337,15 +338,15 @@ import XCTest
         app.buttons["fixture.root.other"].tap()
         XCTAssertTrue(answer("Independent owner B answer", app).waitForExistence(timeout: 20))
         coldStartOffline(app)
-        XCTAssertTrue(app.descendants(matching: .any)["lio.offline.today.none"].waitForExistence(timeout: 10),
-                      "B has no trip today")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "No saved trip has a day dated today"))
+                          .firstMatch.waitForExistence(timeout: 10), "B has no trip today")
         XCTAssertFalse(app.staticTexts[LioOfflineFixtureNames.stop].exists, "B does not see A's trip")
         XCTAssertFalse(app.textFields["lio.offline.hotel.phone"].exists, "B does not see A's hotel or its phone")
         app.buttons["lio.offline.show-cards"].tap()
         XCTAssertTrue(app.buttons["lio.show-card.checkIn"].waitForExistence(timeout: 10))
         app.buttons["lio.show-card.checkIn"].tap()
-        XCTAssertNotEqual(app.textFields[bookingField].firstMatch.value as? String, LioOfflineFixtureNames.booking,
-                          "B does not see A's booking name")
+        XCTAssertTrue(app.buttons["lio.show-card.show"].waitForExistence(timeout: 10))
+        XCTAssertFalse(bookingShown(app), "B does not see A's booking name")
         let other = XCTAttachment(screenshot: app.screenshot())
         other.name = "offline-view-other-account"; other.lifetime = .keepAlways; add(other)
         app.terminate(); app.launch()
@@ -356,14 +357,15 @@ import XCTest
         // 4. A signs back in: A's trip, hotel phone and show card details are all still there.
         app.buttons["fixture.root.allow"].tap()
         waitForMode("ready", app: app)
-        app.terminate(); app.launch() // With nothing saved, the fixture signs owner A in.
+        app.buttons["fixture.root.owner-a"].tap()
         XCTAssertTrue(answer("Existing owner A answer", app).waitForExistence(timeout: 20))
         coldStartOffline(app)
         expectOwnThings(app, shot: "offline-view-back-again")
         app.buttons["lio.offline.show-cards"].tap()
         XCTAssertTrue(app.buttons["lio.show-card.checkIn"].waitForExistence(timeout: 10))
         app.buttons["lio.show-card.checkIn"].tap()
-        XCTAssertEqual(app.textFields[bookingField].firstMatch.value as? String, LioOfflineFixtureNames.booking)
+        XCTAssertTrue(app.buttons["lio.show-card.show"].waitForExistence(timeout: 10))
+        XCTAssertTrue(bookingShown(app), "the booking name A saved is on the check-in card")
         app.terminate()
 
         // 5. The server refuses the sign-in: no offline view either.
@@ -387,7 +389,9 @@ import XCTest
     private enum LioOfflineFixtureNames {
         static let stop = "故宫博物院", booking = "SYNTHETIC OFFLINE", phone = "010 6512 8899"
     }
-    private let bookingField = "Name on the booking (as in your passport)"
+    private func bookingShown(_ app: XCUIApplication) -> Bool {
+        app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", LioOfflineFixtureNames.booking)).firstMatch.exists
+    }
 
     private func answer(_ text: String, _ app: XCUIApplication) -> XCUIElement {
         app.staticTexts.matching(identifier: "lio.answer").matching(NSPredicate(format: "label == %@", text)).firstMatch
