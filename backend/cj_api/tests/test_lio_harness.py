@@ -84,6 +84,7 @@ class IntentTable(unittest.TestCase):
         self.assertEqual([key for key in named if key not in catalogue], [])
         general, row = intents.GENERAL, intents.BY_KEY['overstay']
         for cards in ('entry.stay_overstay.stay-overstay', ['entry.stay_overstay.stay-overstay'], ('overstay',), ('',), (1,),
+                      ('Entry.stay',), ('a.b.c.d.e',), ('a.' + 'b' * 200,),
                       ('a.b.c',) * 2, tuple('a.b.c%d' % index for index in range(MAX_CARDS + 1))):
             with self.assertRaises(ValueError, msg=repr(cards)):
                 intents.validate((replace(row, cards=cards), general))
@@ -91,6 +92,9 @@ class IntentTable(unittest.TestCase):
             with self.assertRaises(ValueError):
                 intents.validate((intents.Intent('x', channel, cards=('a.b.c',)), general))
         intents.validate((replace(row, cards=()), general))
+        # Every key of the catalogue has a form a row may name (review of #2858: two-segment keys were refused).
+        for key in sorted(catalogue):
+            intents.validate((replace(row, cards=(key,)), general))
 
     def test_one_intake_and_one_keyword_table(self):
         """#2652: the new chain has no second recogniser table beside INTENTS and the reused reviewed ones: no other

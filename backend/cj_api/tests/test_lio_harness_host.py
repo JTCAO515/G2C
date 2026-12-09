@@ -551,7 +551,7 @@ class BackToTheOldChain(unittest.TestCase):
         what the RUN carries is its exit's registry; so that registry decides, not the account."""
         def bound(worker):  # real_services.runtime_registrations: every registration made anew over a copy
             return {name: (kind, 'a copy bound to this RUN') for name, (kind, _) in worker.tools.registrations.items()}
-        def wrapped(worker):  # the simulator and the smoke capture wrap some exits
+        def wrapped(worker):  # the simulator wraps the exits of its RUNs
             return {**worker.tools.registrations, 'model.tool_turn': ('model', 'wrapped')}
         for registry in (bound, wrapped, lambda worker: {}, lambda worker: None):
             worker = Worker([])
@@ -616,11 +616,13 @@ class CityTerm(unittest.TestCase):
             self.assertEqual(host.city_term(texts), expected, texts)
 
     def test_a_word_that_only_begins_like_a_street_or_a_gate_leaves_the_city(self):
-        """Review of #2814 (R-2): 街头, 路线, 门票, 菜市场 are not names the city is part of."""
-        for text, expected in (('成都街头小吃推荐', '成都'), ('北京路线怎么走', '北京'), ('西安门票多少钱', '西安'),
+        """Review of #2814 (R-2): 街头, 街边, 门票, 菜市场 are not names the city is part of."""
+        for text, expected in (('成都街头小吃推荐', '成都'), ('西安门票多少钱', '西安'),
                                ('上海菜市场在哪', '上海'), ('成都街边有什么吃的', '成都'), ('Shanghai street food?', '上海'),
                                ('Best Chengdu street snacks?', '成都'),
                                # Still inside another name, or not clear enough to say.
+                               # 路线 stays out: 上海南京路线 is a line of Nanjing Road, in Shanghai (review of #2858).
+                               ('北京路线怎么走', None), ('上海南京路线怎么走', '上海'),
                                ('成都街上人多吗', None), ('北京路在广州', '广州'), ('西安门在哪', None), ('杭州菜好吃吗', None),
                                ('去上海路上要多久', None), ('Which Shanghai street is best?', None)):
             self.assertEqual(host.city_term((text,)), expected, text)

@@ -55,8 +55,9 @@ CITY_TERMS = (('北京', ('beijing',)), ('上海', ('shanghai',)), ('成都', ('
 NOT_THE_CITY = ('路', '东路', '西路', '南路', '北路', '中路', '街', '大道', '大街', '河', '门', '啤酒', '烤鸭', '菜', '话')
 NOT_THE_CITY_WORDS = ('road', 'street', 'avenue', 'river', 'duck', 'beer', 'gate', 'cuisine', 'style', 'opera', 'dialect')
 # ...unless the next word only begins like one: 成都街头小吃 is street food in Chengdu, 西安门票 a ticket in Xi'an.
-# Only where the reading is not in doubt (重庆路上 can be "on Chongqing Road" and stays out).
-STILL_THE_CITY = ('路线', '街头', '街边', '门票', '菜市场')
+# Only where the reading is not in doubt: 重庆路上 can be "on Chongqing Road" and 上海南京路线 "line … of Nanjing Road",
+# so 路上 and 路线 stay out.
+STILL_THE_CITY = ('街头', '街边', '门票', '菜市场')
 STILL_THE_CITY_WORDS = ('street food', 'street snack')
 
 
@@ -381,7 +382,7 @@ class HarnessDispatch:
         # new prompt has none of them and every call would end unknown. The candidate is not on worker.tools: it is on
         # a copy made for that RUN, and what the RUN carries is its exit's registry (runtime_run_requests,
         # LocalBudgetRouter.for_run). So the new chain takes a RUN only when its exits are the worker's own, each one:
-        # a registry bound or wrapped for the RUN (a candidate, the simulator, a smoke capture), or an exit with no
+        # a registry bound or wrapped for the RUN (a candidate, the simulator), or an exit with no
         # registry, stays on the old chain.
         registry = getattr(getattr(worker, 'budget_exit', None), 'registrations', None)
         own = getattr(tools, 'registrations', None)

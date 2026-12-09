@@ -21,9 +21,6 @@ CONTRACTS = {
     'fixed_safety': ('action_first',),
 }
 _I = re.I
-# An F-1 card key: domain.topic.id (cj_fact.card_keys). That each named card exists is a test, not an import check: the
-# catalogue is data, and a worker must start without it.
-_CARD_KEY = re.compile(r'[a-z][a-z0-9_]*(?:\.[a-z0-9][a-z0-9_-]*){2}')
 
 
 @dataclass(frozen=True)
@@ -116,6 +113,9 @@ def validate(intents=INTENTS, packs=None):
     """The table is checked once at import: a row that names a missing pack, tool or contract never ships."""
     if packs is None:
         from .packs import PACKS as packs
+    # The key's form is the fact line's own rule (two to four segments). That each named card exists is a test, not an
+    # import check: the catalogue is data, and a worker must start without it.
+    from cj_fact.card_keys import KEY as card_key, MAX_KEY
     from .data import EFFORTS
     from .facts import MAX_CARDS
     keys = [intent.key for intent in intents]
@@ -129,7 +129,7 @@ def validate(intents=INTENTS, packs=None):
                 or intent.channel in ('program', 'legacy', 'fixed_only') and (intent.pack or intent.tools or intent.cards)
                 # A string here would be read letter by letter and no card found; more than a turn carries would be dropped.
                 or not isinstance(intent.cards, tuple) or len(intent.cards) > MAX_CARDS or len(set(intent.cards)) != len(intent.cards)
-                or any(not isinstance(key, str) or _CARD_KEY.fullmatch(key) is None for key in intent.cards)):
+                or any(not isinstance(key, str) or len(key) > MAX_KEY or card_key.fullmatch(key) is None for key in intent.cards)):
             raise ValueError('intent row: ' + intent.key)
 
 
