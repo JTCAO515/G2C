@@ -23,6 +23,7 @@ class TurnOutcome:
     elapsed_s: float = 0.0
     cost_cny: Decimal = Decimal('0')
     error: str = ''
+    flags: list = field(default_factory=list)          # 链路一侧的标记，如 amap_cap（高德日上限，不算 Lio 退步）
 
 
 class Chain:
@@ -144,8 +145,12 @@ def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
                        'answer': outcome.answer, 'status': outcome.status, 'error': outcome.error,
                        'cards': outcome.cards, 'ops': ops, 'state': state, 'elapsed_s': outcome.elapsed_s,
                        'answer_cost_cny': str(outcome.cost_cny), 'model_inputs': outcome.model_inputs,
-                       'triggers': turn['triggers'], 'judged': turn.get('judged', True), 'degraded': degraded}
-                if turn.get('judged', True):
+                       'triggers': turn['triggers'], 'judged': turn.get('judged', True), 'degraded': degraded,
+                       'flags': list(outcome.flags)}
+                if turn.get('judged', True) and 'amap_cap' in outcome.flags:
+                    # 高德到了评测日上限，这一轮的结果不代表 Lio：不判，不花评委的钱（reminders 590）
+                    row.update(verdict='not_applicable', missing=['amap_cap'])
+                elif turn.get('judged', True):
                     code_results = []
                     for check in turn['checks']:
                         if check['type'] == 'code':

@@ -90,6 +90,7 @@ def command_run(args):
                    on_row=lambda r: print(f"{r['dialogue']}/{r['session']}/{r['turn']} r{r['rep']} "
                                           f"{r.get('verdict', '-')}", flush=True))
         args.answer_ledger = chain.ledger() if hasattr(chain, 'ledger') else {}
+        args.amap_ledger = chain.amap_ledger() if hasattr(chain, 'amap_ledger') else None
     finally:
         if hasattr(chain, 'finish'):
             chain.finish()
@@ -104,6 +105,8 @@ def write_outputs(out, rows, args, started):
     # 分开记账：作答一侧按模型（DeepSeek、通义结构化调用），评委单列
     summary['ledger'] = {'answer': getattr(args, 'answer_ledger', None) or {},
                          'judge': judge_ledger(rows, f'{args.judge}:{args.judge_model}')}
+    if getattr(args, 'amap_ledger', None) is not None:
+        summary['ledger']['amap'] = args.amap_ledger  # 高德按接口分开记，便于和现网分开统计
     commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     meta = dict(chain=args.chain, profile=args.profile, mode=args.mode, judge=f'{args.judge}:{args.judge_model}',
                 reps=args.reps, splits=args.splits or list(case_lib.SPLITS), sources=args.sources, ids=args.ids,
@@ -120,11 +123,18 @@ def write_outputs(out, rows, args, started):
 
 def command_merge(args):
     """把几个分片的结果合成一份报告；分片必须是同一链路、开关组、评委、次数和题集。"""
-    metas, rows, ledger = [], [], {}
+    metas, rows, ledger, amap = [], [], {}, None
     for directory in args.shards:
         directory = Path(directory)
         shard = json.loads((directory / 'summary.json').read_text())
         metas.append(shard['meta'])
+        part = (shard['summary'].get('ledger') or {}).get('amap')
+        if part is not None:  # 高德账本：次数、被拒次数、按接口逐项相加
+            amap = amap or dict(calls=0, refused=0, by_path={}, daily_cap=part.get('daily_cap'))
+            amap['calls'] += part['calls']
+            amap['refused'] += part['refused']
+            for path, count in part['by_path'].items():
+                amap['by_path'][path] = amap['by_path'].get(path, 0) + count
         for key, item in (shard['summary'].get('ledger') or {}).get('answer', {}).items():
             total = ledger.setdefault(key, {'calls': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'cny': '0'})
             for field in ('calls', 'prompt_tokens', 'completion_tokens'):
@@ -160,7 +170,7 @@ def command_merge(args):
                             reps=first['reps'], splits=first['splits'], sources=first['sources'], ids=first['ids'],
                             live_approval=first['live_approval'], shard=None,
                             merged_from=[str(Path(d).resolve()) for d in args.shards],
-                            max_cny=first.get('max_cny'), cap_cny=None, answer_ledger=ledger,
+                            max_cny=first.get('max_cny'), cap_cny=None, answer_ledger=ledger, amap_ledger=amap,
                             stopped='；'.join(f"{Path(d).name}：{m['stopped']}" for d, m in zip(args.shards, metas)
                                              if m.get('stopped')) or None)
     write_outputs(out, rows, ns, min(m['started'] for m in metas))

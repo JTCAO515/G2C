@@ -38,6 +38,11 @@ def markdown(summary, meta, failures):
         j = ledger['judge']
         lines.append(f"- 评委记账 {j['model']}：{j['calls']} 次调用（出错 {j['errors']}），输入 {j['prompt_tokens']} / "
                      f"输出 {j['completion_tokens']} token，¥{j['cny']}")
+    if ledger.get('amap'):
+        a = ledger['amap']
+        paths = '，'.join(f'{path} {count}' for path, count in a['by_path'].items()) or '无'
+        lines.append(f"- 高德记账（现网 key，评测日上限 {a['daily_cap']}）：{a['calls']} 次，被日上限拒绝 {a['refused']} 次；"
+                     f"按接口：{paths}")
     lines.append('')
     runs, every = summary['runs'], summary['all_reps_pass']
     lines += ['## 总体', '',
