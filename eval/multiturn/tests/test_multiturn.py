@@ -364,10 +364,6 @@ class ProfileTest(unittest.TestCase):
             LocalChain('hk-live', mode='live')
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class EvalKeyTest(unittest.TestCase):
     """评测只用百炼评测专用密钥 g2c-dashscope-eval，不碰现网那把（reminders 376）。"""
 
@@ -392,3 +388,7 @@ class EvalKeyTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 cli.make_judge(SimpleNamespace(judge='dashscope', judge_model='qwen-max'))
         self.assertEqual(asked, ['g2c-dashscope-eval'])  # 只问了评测那把，读不到也没有再去读现网那把
+
+
+if __name__ == '__main__':
+    unittest.main()
