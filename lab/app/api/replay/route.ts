@@ -9,7 +9,8 @@ import { PRODUCTION_DEPTH, PRODUCTION_MODEL, TARGETED_MAX_TOKENS } from '@/lib/c
 import { json, newId, q } from '@/lib/db';
 import { callModel, chinaDates } from '@/lib/models';
 import { contestantSystem } from '@/lib/prompts';
-import { applyPromptEdits, parsePromptEdits, type PromptEdit } from '@/lib/prompt-edits';
+import { applyPromptEdits, parsePromptEdits } from '@/lib/prompt-edits';
+import { G2C_PROMPTS, isG2cPrompt } from '@/lib/g2c-prompts';
 import { TARGETED_MAX_RULE, targetedMaxClasses } from '@/lib/targeted-max';
 import snapshot from '@/data/repo-snapshot.json';
 
@@ -17,7 +18,9 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 800;
 
 type Item = { key: string; locale: 'zh' | 'en'; turns: string[]; inject: string[] };
-type Body = { experiment: string; item: Item; arm: 'on' | 'off'; rep: number; prompt_edits?: PromptEdit[] };
+// base: the Lab snapshot's flat prompt (default) or a whole G2C prompt from lib/g2c-prompts.ts, e.g. g2c-v2-800 for
+// the text CJ_LIO_PROMPT_V2 turns on; both arms use it.
+type Body = { experiment: string; item: Item; arm: 'on' | 'off'; rep: number; prompt_edits?: unknown; base?: string };
 
 function valid(body: Body): string | null {
   if (!/^[a-z0-9-]{3,40}$/.test(body?.experiment ?? '')) return 'experiment: 3–40 lowercase letters, digits or -';
@@ -28,6 +31,7 @@ function valid(body: Body): string | null {
   if (!Array.isArray(item.inject) || item.inject.length !== item.turns.length || item.inject.some((t) => typeof t !== 'string' || t.length > 8000)) return 'item.inject: one string per turn';
   if (body.arm !== 'on' && body.arm !== 'off') return 'arm';
   if (!Number.isInteger(body.rep) || body.rep < 1 || body.rep > 10) return 'rep';
+  if (body.base !== undefined && body.base !== 'flat' && !isG2cPrompt(body.base)) return 'base: flat or a G2C prompt id';
   return null;
 }
 
@@ -40,7 +44,8 @@ export async function POST(request: Request) {
   const edits = parsePromptEdits(body.prompt_edits);
   if ('error' in edits) return new Response(edits.error, { status: 400 });
   const prompts = snapshot.prompts as Record<string, string>;
-  const flat = item.locale === 'zh' ? prompts.zh_flat : prompts.en_flat;
+  const flat = body.base && body.base !== 'flat' ? G2C_PROMPTS[body.base][item.locale]
+    : item.locale === 'zh' ? prompts.zh_flat : prompts.en_flat;
   // Checked on both arms, so a typo fails before either arm spends a call; applied only to the "on" arm.
   const edited = applyPromptEdits(flat, edits);
   if (typeof edited !== 'string') return new Response(edited.error, { status: 400 });
@@ -70,11 +75,12 @@ export async function POST(request: Request) {
     error = String((e as Error).message ?? e).slice(0, 500);
   }
   await q(
-    `insert into replays (id, experiment, item_key, arm, rep, locale, turns, inject, prompt_edits, transcript, calls, error)
-     values ($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9::jsonb,$10::jsonb,$11::jsonb,$12)
+    `insert into replays (id, experiment, item_key, arm, rep, locale, turns, inject, base, prompt_edits, transcript, calls, error)
+     values ($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9,$10::jsonb,$11::jsonb,$12::jsonb,$13)
      on conflict (experiment, item_key, arm, rep) do update set transcript = excluded.transcript, calls = excluded.calls,
-       error = excluded.error, inject = excluded.inject, prompt_edits = excluded.prompt_edits, created_at = now()`,
-    [newId('rp'), experiment, item.key, arm, rep, item.locale, json(item.turns), json(item.inject),
+       error = excluded.error, inject = excluded.inject, base = excluded.base, prompt_edits = excluded.prompt_edits,
+       created_at = now()`,
+    [newId('rp'), experiment, item.key, arm, rep, item.locale, json(item.turns), json(item.inject), body.base ?? 'flat',
       json(arm === 'on' ? edits : []), json(transcript), json(calls), error]);
   return Response.json({ experiment, key: item.key, arm, rep, error, calls }, { headers: { 'cache-control': 'no-store' } });
 }
@@ -84,7 +90,7 @@ export async function GET(request: Request) {
   const experiment = new URL(request.url).searchParams.get('experiment');
   if (!experiment) return new Response('experiment is required', { status: 400 });
   const rows = await q(
-    `select item_key, arm, rep, locale, turns, prompt_edits, transcript, calls, error, created_at from replays
+    `select item_key, arm, rep, locale, turns, base, prompt_edits, transcript, calls, error, created_at from replays
      where experiment = $1 order by item_key, rep, arm`, [experiment]);
   return Response.json({ experiment, prompt_commit: snapshot.source_commit, rows }, { headers: { 'cache-control': 'no-store' } });
 }
