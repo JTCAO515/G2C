@@ -11,6 +11,8 @@ struct LioTodayMap: Equatable, Sendable {
     let today: LioTripMapInput
     /// Every day of the plan, for the full-screen map's "whole trip".
     let wholeTrip: LioTripMapInput
+    /// #2826: the plan's places for the full-screen map's sheet and place card, numbered as `wholeTrip` numbers them.
+    let places: [LioTripMapPlace]
     let placedCount: Int
 
     init?(list: LioTripChecklist, language: LioLanguage) {
@@ -23,7 +25,14 @@ struct LioTodayMap: Equatable, Sendable {
         isToday = day.isToday
         today = LioTripMapInput(days: [input])
         wholeTrip = whole
+        places = LioTripMapPlaces.from(itinerary: plan.itinerary)
         placedCount = placed
+    }
+
+    /// #2826: with the trip map sheet on too (#2695), the card opens the same full-screen map as the trip canvas, on
+    /// this day; with only the today map on it keeps its own map page (#2691).
+    static func opensSheet(_ flags: LioRedesignFlags = .current) -> Bool {
+        flags[.todayMap] && flags[.tripMapSheet]
     }
 
     func title(_ language: LioLanguage) -> String {
@@ -45,9 +54,12 @@ struct LioTodayMapCard: View {
     let language: LioLanguage
     let open: () -> Void
     @ScaledMetric(relativeTo: .body) private var mapHeight: CGFloat = 168
+    @State private var fullScreen = false
 
     var body: some View {
-        Button(action: open) {
+        Button {
+            if LioTodayMap.opensSheet() { fullScreen = true } else { open() }
+        } label: {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(map.title(language))
@@ -75,6 +87,10 @@ struct LioTodayMapCard: View {
         .accessibilityLabel(map.accessibilityLabel(language))
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("lio.trip-home.today-map")
+        .fullScreenCover(isPresented: $fullScreen) {
+            LioTripMapFullScreen(input: map.wholeTrip, places: map.places, language: language,
+                                 layer: LioMapKitTripLayer(), initialDay: map.dayNumber)
+        }
     }
 }
 
