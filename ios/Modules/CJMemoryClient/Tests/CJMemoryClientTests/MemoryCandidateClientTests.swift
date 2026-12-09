@@ -290,6 +290,26 @@ private struct CandidateWire: ClientTransport {
         #expect(model.historicalReceipt?.active == true && model.candidates.isEmpty && model.state == .ready)
         #expect(f.server.requests.map(\.0) == ["readMemoryCandidateProjectionV2", "applyMemoryCandidateActionV1", "readMemoryCandidateProjectionV2"])
     }
+    /// #2642: a cancelled read or review used to leave the model busy, disabling the buttons for good.
+    @Test func cancelledWorkDoesNotLeaveTheModelBusy() async throws {
+        let f = try CandidateClientFixture(); defer { f.dispose() }
+        f.client = try f.makeClient(readWire: .canonicalProjectionV2)
+        let model = MemoryCandidatePresentation(client: f.client)
+        model.replace(binding: f.binding, conversationID: f.selected)
+        let discovery = try #require(model.prepareDiscovery())
+        #expect(model.state.isBusy)
+        let cancelled = Task { @MainActor in await model.perform(discovery) }
+        cancelled.cancel(); await cancelled.value
+        #expect(!model.state.isBusy)
+        await model.perform(try #require(model.prepareDiscovery()))
+        #expect(model.state == .ready && model.candidates.count == 1)
+        let review = try #require(model.prepareReview(candidateID: "candidate-中文", review: .reject))
+        var running: Task<Void, Never>?
+        f.server.after = { running?.cancel() }
+        running = Task { @MainActor in await model.perform(review) }
+        await running?.value
+        #expect(!model.state.isBusy)
+    }
     @Test func projectionReceiptSurvivesUnavailableFreshReadWithoutInventingCurrentStatus() async throws {
         let f = try CandidateClientFixture(); defer { f.dispose() }
         f.client = try f.makeClient(readWire: .canonicalProjectionV2)

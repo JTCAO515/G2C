@@ -158,7 +158,7 @@ struct LioLocalSupportView: View {
         HStack(spacing: LioTheme.Spacing.sm) {
             Image(systemName: symbol)
                 .font(.title3)
-                .foregroundStyle(LioTheme.vermilion)
+                .foregroundStyle(LioTheme.porcelain)
                 .frame(width: 40, height: 40)
                 .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
                 .accessibilityHidden(true)
@@ -186,10 +186,12 @@ struct LioLocalSupportView: View {
                     dial(contact.phone)
                 } label: {
                     VStack(alignment: .leading, spacing: 4) {
+                        // R1 (#2679): the theme's vermilion, not the system red beside it, and the Chinese name in
+                        // the Hanzi role so the person shown reads it first (§3).
                         let icon = Image(systemName: "phone.fill")
-                            .foregroundStyle(LioTheme.danger)
+                            .foregroundStyle(LioTheme.vermilion)
                             .accessibilityHidden(true)
-                        let name = Text(contact.title.zh).font(.headline)
+                        let name = Text(contact.title.zh).lioTypeface(.hanziStop)
                         if compactEmergencyCards {
                             let heading = dynamicTypeSize.isAccessibilitySize
                                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
@@ -247,7 +249,8 @@ struct LioLocalSupportView: View {
                     Button {
                         dial(contact.phone)
                     } label: {
-                        Image(systemName: "phone")
+                        Image(systemName: "phone.fill")
+                            .foregroundStyle(LioTheme.porcelain)
                             .frame(minWidth: 46, minHeight: 46)
                             .contentShape(Rectangle())
                     }
@@ -285,7 +288,8 @@ struct LioLocalSupportView: View {
     }
 
     private func heading(_ text: String) -> some View {
-        Text(text).font(LioTheme.display(.title3).weight(.semibold)).accessibilityAddTraits(.isHeader)
+        // R1 (#2679): section headings in the `section` role, below the page title rather than competing with it.
+        Text(text).lioTypeface(.section).foregroundStyle(LioTheme.ink).accessibilityAddTraits(.isHeader)
     }
 
     private func dial(_ phone: LocalSupportPhone) {
@@ -416,7 +420,9 @@ private struct LocalSupportEmbassyPicker: View {
             .navigationTitle(language.text("Choose your nationality", "选择你的国籍"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
+                    // R1 (#2782): ink like the other sheets' Close; vermilion stays on the page's main action.
                     Button(language.text("Close", "关闭")) { dismiss() }
+                        .tint(LioTheme.ink)
                 }
             }
         }
