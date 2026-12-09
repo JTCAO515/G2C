@@ -66,10 +66,16 @@ def _is_entry(request, state):
 
 
 def _by_rule(text):
-    for intent in INTENTS:
-        if any(pattern.search(text) for pattern in intent.patterns) and not any(pattern.search(text) for pattern in intent.unless):
-            return intent
-    return None
+    """The row whose keywords this message has. A trip row wins over the others; a message that fits more than one
+    of the remaining rows asks for more than one thing and goes to the general row, which has every tool."""
+    rows = [intent for intent in INTENTS if any(pattern.search(text) for pattern in intent.patterns)
+            and not any(pattern.search(text) for pattern in intent.unless)]
+    legacy = next((intent for intent in rows if intent.channel == 'legacy'), None)
+    if legacy is not None:
+        return legacy
+    if len(rows) > 1:
+        return GENERAL
+    return rows[0] if rows else None
 
 
 _MEMORY_KEYS = ('memory_command', 'memory_query')
@@ -80,8 +86,10 @@ def route_intent(request, state, gate, *, classify=None, memory_intent=None):
         return Route(intent, _missing(intent, request, state), by)
     if gate.risk == 'emergency':
         return route(BY_KEY['emergency'], 'gate')
-    # An entry point may name any row but the fixed channel: only the gate opens that one.
-    if request.entry is not None and request.entry in BY_KEY and BY_KEY[request.entry].channel != 'fixed':
+    if gate.risk == 'decline':
+        return route(BY_KEY['decline'], 'gate')
+    # An entry point may name any row but the fixed channels: only the gate opens those.
+    if request.entry is not None and request.entry in BY_KEY and BY_KEY[request.entry].channel not in ('fixed', 'fixed_only'):
         return route(BY_KEY[request.entry], 'entry')
     if state.legacy_planning_open:
         return route(BY_KEY['trip_plan'], 'state')
