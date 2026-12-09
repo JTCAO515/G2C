@@ -56,12 +56,14 @@ OFFICIAL_LEAD = {
     'zh': '这个问题我现在给不出可靠的回答，请以官方渠道为准：',
     'en': 'I can’t give you a reliable answer to this right now. Please check the official channel:',
 }
-# The card's Chinese, one fixed line per kind of question; the traveler's own message follows it on the card.
+# The card's Chinese, one fixed line per kind of question: the only thing the other person sees (#2934). The traveler's
+# own message (`original`) is shown to the traveler only (UI-2, 12-09), so the line never points at it ("below", "the
+# question on my phone": the other person cannot see or read it) and promises nothing that is not on the card.
 CARD_ZH = {
-    'city_transport': '您好！我是外国游客，中文不太好。我想问怎么去一个地方、怎么坐车，问题写在下面。能请您帮我看一下吗？谢谢！',
-    'payment': '您好！我是外国游客，中文不太好。我想问付款的事，问题写在下面。能请您帮我看一下吗？谢谢！',
-    'food': '您好！我是外国游客，中文不太好。我想问吃饭、点菜的事，问题写在下面。能请您帮我看一下吗？谢谢！',
-    'general': '您好！我是外国游客，中文不太好。我有一个问题想请教，写在下面。能请您帮我看一下吗？谢谢！',
+    'city_transport': '您好！我是外国游客，中文不太好。我想问怎么去一个地方、怎么坐车。能请您用简单的中文、手势或者指一指，帮帮我吗？谢谢！',
+    'payment': '您好！我是外国游客，中文不太好。我想问付款的事。能请您用简单的中文、手势或者指一指，帮帮我吗？谢谢！',
+    'food': '您好！我是外国游客，中文不太好。我想问吃饭、点菜的事。能请您用简单的中文、手势或者指一指，帮帮我吗？谢谢！',
+    'general': '您好！我是外国游客，中文不太好，想请您帮个忙。能请您用简单的中文、手势或者指一指，帮帮我吗？谢谢！',
 }
 CARD_GLOSS = {
     'zh': '把这张卡给工作人员或身边的人看。',
