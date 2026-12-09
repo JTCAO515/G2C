@@ -12,8 +12,10 @@ Categories: health, religion, companion (who travels with the traveller), minor 
 of heights), alcohol (drinking or not drinking). Wiring (cards, switch) belongs to R-1b proper and R-2a.
 
 Health and religion start from every branch of the existing `sensitive()` pattern, so they never catch less than it
-does; the few old branches that card ordinary travel talk are narrowed on record in `_NARROWED`. Unlike `sensitive()`,
-an empty or missing text gives no categories (fail-open): whoever wires this in to block something must decide that.
+does; the few old branches that card ordinary travel talk are narrowed on record in `_NARROWED`. Like `sensitive(None)`,
+anything that is not text (None, bytes, a number) counts as every category: a privacy check fails closed, so a caller
+that forgets to guard a missing text still asks before remembering (总控 reminders 646). Text that is empty or only
+spaces says nothing, and gives no categories.
 """
 import bisect
 import re
@@ -199,8 +201,11 @@ def _hits(language, text):
 
 
 def private_categories(text, languages=('zh', 'en')):
-    """The private categories `text` speaks of, using the word list of each language in `languages`."""
-    if type(text) is not str or not text.strip():
+    """The private categories `text` speaks of, using the word list of each language in `languages`; every category
+    when `text` is not a str (fails closed, as `sensitive(None)` does)."""
+    if type(text) is not str:
+        return frozenset(CATEGORIES)
+    if not text.strip():
         return frozenset()
     found = set()
     for language in languages:

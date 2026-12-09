@@ -71,9 +71,18 @@ class Caught(unittest.TestCase):
             for text, _ in cases:
                 self.assertTrue(private_categories(text) <= set(CATEGORIES))
 
-    def test_not_text(self):
-        self.assertEqual(private_categories(None), frozenset())
-        self.assertEqual(private_categories('   '), frozenset())
+    def test_not_text_fails_closed(self):
+        # Like sensitive(None): a missing or non-text turn counts as every category, so a caller that forgets to guard
+        # it still asks before remembering (总控 reminders 646).
+        from cj_api.lio_memory_preferences import sensitive
+        for value in (None, b'\xe6\x88\x91\xe6\x9c\x89\xe7\xb3\x96\xe5\xb0\xbf\xe7\x97\x85', 0, 1.5, ['我有糖尿病'], object()):
+            self.assertEqual(private_categories(value), frozenset(CATEGORIES), repr(value))
+            self.assertEqual(private_categories(value, languages=('en',)), frozenset(CATEGORIES), repr(value))
+            self.assertTrue(sensitive(value), repr(value))
+
+    def test_blank_text_says_nothing(self):
+        for value in ('', '   ', '\n\t'):
+            self.assertEqual(private_categories(value), frozenset(), repr(value))
 
 
 class FalseCards(unittest.TestCase):
