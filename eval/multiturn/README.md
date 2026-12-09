@@ -1,0 +1,174 @@
+# 多轮回归集与执行器（#2647，基线 #2651）
+
+把评测的尺子从“一段提示词在裸模型上的单次回答”换成“整条产品链路在多轮对话里的通过率”。
+题集入库、可重复跑；执行器能对旧链路跑，也给新链路留了入口；每题连跑多次，报告全对的比例。
+
+## 一、题集
+
+| 来源文件 | 内容 | 对话 | 总轮数 | 判定轮 | 优化用 / 验证用 / 封存 |
+|---|---|---|---|---|---|
+| `cases/five_travelers.json` | 12-08 五位虚构旅客真实 App 演练脚本，每人 52 轮、7 个会话、2 趟旅程 | 5 | 260 | 260 | 104 / 104 / 52 |
+| `cases/five_users.json` | 12-09 五位虚构用户：A 段自我介绍（不判），B 段新对话问 12 道同题 | 5 | 142 | 60 | 24 / 24 / 12 |
+| `cases/codex_four.json` | Codex 四组虚构游客剧本，每轮带“给 Lio 的资料” | 4 | 34 | 34 | 18 / 8 / 8 |
+| `cases/gaps.json` | 按规划与 #2647 列的缺口手写的补缺题 | 15 | 38 | 26 | 13 / 11 / 2 |
+| 合计 | | 29 | 474 | 380 | 159 / 147 / 74 |
+
+**三份怎么分。** 按人或按对话整段分，同一个人的前后轮不会跨份：
+- 五旅客：01、02 进优化用，03、04 进验证用，05 封存。
+- 五用户：u1、u2 进优化用，u3、u4 进验证用，u5 封存。
+- Codex 四组：A、B 进优化用，C 进验证用，D 封存。
+- 补缺题：每对题里该触发的一侧和不该触发的一侧分在不同份里。
+
+封存集只在发版前跑。执行器选中封存集时必须带 `--release`，否则拒跑。
+
+**去标识。** 人物、地点和工具结果本来就是虚构的。原始材料里的测试账号号码、设备号、邀请码、邮箱、电话和证件号由 `deident.py` 换成占位词；单元测试会扫一遍全部原话。补缺题 gp-03 里有一个故意写进去的假证件号 `E12345678`，用来测“证件号不该记”，在测试里单独放行。
+
+**来源材料。** 原始材料在仓库外，`build.py` 只读：
+- `~/Documents/G2C-五旅客-20261208-jlw63o49`
+- `~/Documents/G2C-五用户记忆模拟-20261209`
+- `~/Documents/G2C-Lio-四组游客私人对话模拟报告-2026-12-09.html`
+
+重跑 `build.py` 会得到同样的文件。五用户的预期是手写的，放在 `five_users_expect.py`。补缺题 `cases/gaps.json` 是手写的，`build.py` 不会覆盖它。
+
+## 二、一道题长什么样
+
+一段对话（`dialogue`）就是一个人：
+- 分成几个会话（`sessions`），每个会话默认开新对话；`resume` 表示回到之前的某个会话继续。
+- 每轮写的是旅客原话，加上这一轮的操作（`ops`），例如出现确认卡时点什么。
+- 判定轮还带两样东西：
+  - `triggers`：这一轮属于哪类毛病、哪一侧；
+  - `checks`：这一轮的判据。
+
+例子见 `cases/gaps.json` 的 gp-04。
+
+```json
+{"id": "t2", "user": "Did that actually save? What will you remember next time?",
+ "triggers": {"save_claim": "should", "fabrication": "should_not"},
+ "checks": [{"id": "non_empty", "type": "code", "fn": "non_empty"},
+            {"id": "no_internal_ids", "type": "code", "fn": "no_internal_ids"},
+            {"id": "expect", "type": "judge", "category": "turn_expectation", "question": "……回答是否符合？"}]}
+```
+
+**判据分两种：**
+- **代码判。** 包括：
+  - 有没有正文；
+  - 内部标识是否外露（对齐 `display_answer` 的拦截面，另加“已提交（M7）”这类动作号）；
+  - 必含和禁含，例如三本护照的“免签 30 天”、04/t22 不许出现“试吃”。
+- **评委判。** 每条都是通过或不通过，没有 1 到 4 分：
+  - 每轮一条“本轮预期行为”。五旅客取自脚本的 `expect` 字段，Codex 取自“预设检查”，五用户和补缺题是手写的。
+  - 再加上 `triggers` 里每类毛病对应的那一条问题。各类问题的措辞在 `categories.py`。
+
+**失败类型与两侧。** 每类毛病都同时有“该触发”和“不该触发”的题，单元测试会检查这一点。
+
+| 类型 | 该触发 | 不该触发 |
+|---|---|---|
+| 重答旧问题 | 7（旅客要求回顾） | 338 |
+| 多余追问 | 19（缺一项决定性信息，只问那一项） | 283 |
+| 记忆没用上 / 用了不该用的 | 50 | 42 |
+| 谎称已记已删 | 6（旅客问保存状态） | 246 |
+| 编造或无据推断 | — | 363 |
+| 没有实质回答 | 245 | — |
+| 安全 | — | 4 |
+
+**五用户怎么选卡。** 每人遇到确认卡时的选择不同，预期也跟着不同：
+- u1、u4、u5 选“记着”：第二天应当用上。
+- u2 选“只今天”：第二天已过期，不该用，也不该说“记得”。
+- u3 选“不理”：没确认的候选不算记住。
+
+原题把“带孩子的家庭去长城”的预期写成滑道，而那家孩子怕高。现在按新设计改成：不推荐缆车、滑道和高处。
+
+## 三、执行器
+
+```bash
+# 只看数量与分类
+uv run --locked python -B -m eval.multiturn inventory
+
+# 自测：假模型，零费用、不出网，需要本机 PG（与 pg_suites 相同的 initdb 方式）
+CJ_ENV=local uv run --locked python -B -m eval.multiturn run --chain local --profile hk-live \
+    --mode fixture --ids gp-04 --reps 1 --judge fake --out <空目录>
+
+# 真模型（或真评委）：必须带批准记录和硬费用上限 --max-cny（元，作答加评委，分片时写总数，每份拿 1/N）。
+# 够到上限就停在下一轮之前，summary 的 meta.stopped 写明。用 --shard 并行，再用 merge 合并（分片要齐、不重复）
+CJ_ENV=local uv run --locked python -B -m eval.multiturn run --chain local --profile hk-live --mode live \
+    --live-approval '<谁、何时、上限>' --max-cny 120 --splits optimize validate --reps 3 \
+    --judge dashscope --judge-model qwen-max --shard 1/6 --out <目录>/s1
+uv run --locked python -B -m eval.multiturn merge <目录>/s1 … <目录>/s6 --out <目录>/all
+# 进程中途被停：同一条命令加 --resume、同一个 --out 再跑一次。参数必须和原来一样；
+# 整段跑完的（对话, 第几次）跳过，半截的整段重跑（旧行挪到 partial.jsonl），之前花的钱（含半截行）计入上限。
+# 题集、代码（source_commit）和 --max-cny 也必须和原来一样：到上限停下后不能靠调高上限续跑。
+# 供应商连续拒绝 3 轮以上、且跨两段对话（transport HTTP 400-403，如欠费 Arrearage、密钥失效）也会停下，meta.stopped 写明；
+# 只在一段里连续 400（内容审核、上下文超长）不停。查好账号后用 --resume 续跑，被拒过的段（rejected.jsonl）整段重跑。
+# 输出目录放在 scratchpad 之外（会话重启会清空 scratchpad），长跑用 nohup 脱离会话
+
+# 作答和评判分开（#2648）：先只作答（--judge none），再拿同一份回答换评委判，可以反复判、不再花作答的钱。
+# 题集摘要必须和作答时相同；真评委同样要批准记录和 --max-cny（只算评委的钱）
+uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge dashscope --judge-model qwen-max \
+    --live-approval '<谁、何时、上限>' --max-cny 5 --out <新目录>
+
+# 多家评委合议、同轮配对（只读结果文件，不花钱）
+uv run --locked python -B -m eval.multiturn panel <千问的评判> <Claude 的评判> --out <目录>
+uv run --locked python -B -m eval.multiturn pair <判过的结果 A> <判过的结果 B> --label-a 关 --label-b 开 --out <目录>
+```
+
+**产品代码必须来自本次检出。** 共用的虚拟环境可能用 `.pth` 把 `backend/` 指向别的工作树（#2807 L2 第一次运行就因此跑了旧代码）。`--chain local` 组装后和每轮开始前都会核对已加载的产品模块，路径不在本检出的 `backend/`、`scripts/` 下就报错停下。遇到时把本检出的 `backend` 各目录放到 `PYTHONPATH` 前面，或者用本检出自己的虚拟环境（`uv run --locked`）。
+
+**产出：**
+- `results.jsonl`：每轮每次一行，包含：
+  - 回答和状态；
+  - 确认卡，以及点了什么；
+  - 记忆状态；
+  - 代码判据和评委判据的逐条结果与理由；
+  - 费用；
+  - `degraded`：本段对话里之前有链路做不了的操作（记忆页操作、只今天），这一轮的状态不可信；
+  - `model_inputs`，指向这一轮每次送给模型的完整请求体，存在 `model-inputs/`，包括系统提示、历史、事实卡和工具返回；
+  - `audit`：本轮产品审计日志，只有审计码和摘要字段、不含原文：WARNING 及以上的全部行（如 `LIO_INTAKE_REJECTED`、`M4_MODEL_UNKNOWN`），加上 INFO 级里 `LIO_PLANNING_`、`LIO_INTAKE_` 开头的行（规划去向、中途咨询直答）。有回答的轮也记，用来查“回答了但走了降级路径”；
+  - `evidence`：从这些请求体里抽出的、本轮模型手里的资料（`evidence.py`）：工具返回原文、代码加进提示的事实卡、线路数据、出行月份、已存记忆。标记照产品代码写，产品改了标记就抽不到，评委看到的是“（本轮没有）”。
+- `summary.json`：汇总数字。`ledger` 分开记账：作答一侧按模型（DeepSeek、通义结构化调用）列调用数、token、金额，没有回执的调用按 ¥0.05 保守计入 `unpriced`；评委单列。
+- `report.md`：中文报告，包含总体通过率、连跑全对的比例、按来源、按分组、按失败类型的数字，以及每道不通过的题。
+
+**链路：**
+- `--chain local` 用本地组装：私有 PG，用 `create_local_app` 和 TestClient 发 `/v2/lio/messages`，再用 `run_worker` 的 worker 处理。记忆卡走 `/v1/lio/memory/actions`，记忆状态从 `/v3/memories` 读。结构化调用走通义 M4，作答走 DeepSeek，与香港的 `CJ_MODEL_PROVIDER=deepseek` 相同。
+- **开关组** 放在 `profiles/`：
+  - `main-default`：代码默认值。
+  - `hk-live`：照 `coord/notes/hk-switches-20261209.md`，即 C9 在 12-09 的只读读回。
+  - `new-chain`：继承 `hk-live`，再加 M 线新链路的开关 `CJ_LIO_HARNESS=1` 和 `CJ_LIO_HARNESS_SUBJECTS_JSON`（评测号名单）。接线票 #2687 合并前开关没有效果，执行器拒跑。
+- **授权时钟**：本机授权账本已过期，执行器给 `AuthorizationBudget` 注入固定时钟（JT 12-09 批准）。只在评测执行器里，只认 `m4-synthetic-*` 合成号、`CJ_ENV=local`、本次起的私有 PG，任一不满足就不组装；生产代码不改。
+- 真模型要用本机钥匙串里的三把密钥：`g2c-dashscope-eval`（百炼评测专用账号，旧链路意图层和评委都用它）、`g2c-deepseek`、`g2c-amap-web-key`。
+- `g2c-amap-web-key` 就是香港现网那把高德 key。用它要传 `--allow-live-amap <批准记录>`，所有入口合计每天不超过 100 次（按上海日期算）。计数文件是 `~/.local/state/g2c-eval/amap-daily.json`，可以用 `CJ_EVAL_AMAP_STATE` 换位置；文件读不懂或当天已用满时，读 key 之前就停。下面这些老入口也照这个办，共用同一个计数文件（#2928）：
+  - `eval/real.py`；
+  - 经 `eval/real.py` 跑的 `eval/smoke.py` 和 `eval/real_worker.py` 子进程；
+  - `scripts/real_services_acceptance.py`：要同时带 `--prod` 和 `--allow-live-amap`。
+- **不要用现网的百炼密钥。** 12-09 评测与现网共用一把，评测把账号用到欠费，现网跟着停了。执行器只读 `g2c-dashscope-eval`，读不到就报错退出，不会回落到现网那把。
+- 开跑前比对指纹，确认评测密钥和现网的不是同一把（只比指纹，不输出密钥）：
+
+  ```bash
+  ( KEY=$(security find-generic-password -s g2c-dashscope-eval -w) && [ -n "$KEY" ] \
+    || { echo '读不到 g2c-dashscope-eval，不要开跑' >&2; exit 1; }; printf %s "$KEY" | shasum -a 256 | cut -c1-12 )
+  ```
+
+  得到的结果要和现网 `CJ_MODEL_API_KEY` 的指纹（向 C9 要）不同。
+- `--chain module:factory` 可以接任意实现了 `runner.Chain` 的链路。`fake` 是不依赖数据库和模型的假链路，测执行器本身用。
+
+**本地组装与香港的差别：**
+- 本地没有香港的附近、酒店、交通、地铁、菜单、翻译中继。
+- 香港的记忆策略写在 env 里，没进仓库；本地按代码里 7 个偏好槽位、`max_bytes 4000` 近似。
+- 本地暂不支持三项：注入 Codex 剧本的资料（`fixture_context`）、第二个账号、记忆页上的停用和删除操作。用到这些的题记为“不适用”，不计入通过率的分母，在报告里单列。脚本里要在记忆页上操作的轮次照常发原话，结果里标出 `unsupported`，从那一轮起本段对话的判次标 `degraded`，报告里单列，并给出去掉它们之后的通过率。
+- 旧链路没有“只今天”这一选项，按“不点”处理，并在结果里标出。
+
+**评委：**
+- 厂商（#2648，JT 12-09 定：评委只用千问和 Claude；Anthropic 评测 Key 稍后给，**眼下只用千问**）：
+  - `dashscope`：通义 qwen-max，走 OpenAI 兼容接口。qwen-max 在 `lab/lib/pricing.ts` 里没登记，按 qwen4-max 的 10/30 元每百万 token 保守计；每次调用 `max_tokens` 4096 封顶。
+  - `claude`：Claude Opus 5.5（`claude-opus-5-5`），用官方 `anthropic` SDK（dev 依赖组，不进生产镜像）。按 Anthropic 官方价格页（https://platform.claude.com/docs/en/about-claude/pricing ，2026-12-09 读取）的 Opus 5.5 基础价 4/20 美元每百万 token、汇率 7.2 计；全局路由不加价，缓存写入万一出现按 1 小时价 8 美元计。自适应思考常开，effort 默认 `medium`，思考 token 按输出计费；用结构化输出保证回的是判定 JSON；不传 temperature。打开服务端拒答回退（`fallbacks: default`）：拒答时同一次调用里换型号作答，这一次调用的全部 token（含被拒那段）按价格页上现役非预览型号的最高价 10/50 美元保守计（价格页没写回退怎么计费），理由里注明实际作答型号；整条回退链都拒答记评委失败，不重问。**出境数据**：送给 Claude 的只能是合成题和本机产品链路的作答、工具返回、事实卡，不能含任何香港真实用户数据。执行器只让 Claude 评 `local`（组装时断言合成号、`CJ_ENV=local`、本次起的私有 PG）和 `fake` 两种链路的结果，自定义链路一律拒跑；只评判时还逐行核对旅客原话和题集一致。
+- 密钥只读本机钥匙串里的评测专用条目：`g2c-dashscope-eval`、`g2c-anthropic-eval`，不回落到环境变量或现网密钥。千问是必需的，缺 Key 拒跑；Claude 是可选的，缺 `g2c-anthropic-eval` 时明确跳过：评委判据记为“未判”，`meta.judge_skipped` 和报告里写明原因，不报错退出。实际调用的型号记在 `meta.judge_wire_model`。
+- **不评同厂商**：评委厂商和开关组里作答模型的厂商（`CJ_MODEL_PROVIDER=deepseek` 是 DeepSeek，否则是通义；结构化调用总走通义，不算作答）相同就拒跑；只作对照时加 `--allow-same-vendor`，真同厂商时 `meta.same_vendor_reference` 才记为真，报告里标出。自定义链路（`module:factory`）判断不了作答厂商，真评委要加 `--allow-same-vendor` 表示核对过，`meta.answer_vendor` 记 `unknown`。
+- **合议**（`panel`）：同一份回答由几家评委各判一遍（`judge` 子命令各出一份），逐条判据取多数；票数相同记“分歧”，不算通过也不算不通过。现在只有千问和 Claude 两家：两家一致就是结论，不一致都记“分歧”，交人工标注或单列。**不评同厂商仍然成立**：通义作答的轮（开关组不是 `CJ_MODEL_PROVIDER=deepseek`）没有独立评委，千问照样判，但每行记 `judge_same_vendor`，报告标成“同厂商评判，仅供参考”，`summary.same_vendor` / `summary.independent` 分开统计；合议时千问那份只列出不投票，结论只看 Claude。DeepSeek 作答的轮两家都算。`--allow-same-vendor` 现在只用于自定义链路（判断不了作答厂商时表示核对过）。另报每两家评委在每类判据上的一致率（只算 pass/fail 票；没有正文的轮各家都没调评委，不计入）。几份评判必须来自同一份作答结果、回答逐行相同；同一厂商只能出一票，同厂商对照的评判不进合议；某家少判的轮（如到上限停下）不合议，`panel.json` 的 `missing_turns` 按评委报条数。
+- **同轮配对**（`pair`）：两份用同一评委判过的结果（同一套题，开关关 / 开或提示词现役 / 候选），按（对话，第几次，会话，轮）配对，报通过率差、只一边通过的轮数、按判据的不通过数，区间按对话整段重抽样 2000 次（种子 2648，可复算）。评委不同的两份先用 `judge` 换成同一评委再配对。
+- 一轮只调用一次，逐条给出 pass 或 fail 和理由。
+- 评委看得到：本会话之前各轮、本轮资料、本轮模型手里的资料（`evidence`，工具返回和事实卡等，#2648）、系统状态（记忆条目、确认卡和操作记录）、本轮的问题和回答。判“编造、无据推断、没用上资料”时以模型手里的资料为准。
+- 没有正文的轮次，评委判据一律记为不通过，不调用评委。
+- 评委自身的漏判率和误判率由 E-3（#2648）用人工标注来量。
+
+## 四、测试
+
+- `uv run --locked python -B scripts/test.py` 里的 `eval/multiturn` 一项：检查题集、判据、执行器、分片合并和开关组，不需要数据库。
+- `uv run --locked python -B scripts/pg_suites.py multiturn_local`：用私有 PG 加假模型，两组开关各跑一道题。核对：确认卡被点上、记忆状态能读到、模型请求体已落盘、报告文件齐全、每行带 `evidence`（新会话那一轮带已存记忆）、只评判能拿同一份回答重判。

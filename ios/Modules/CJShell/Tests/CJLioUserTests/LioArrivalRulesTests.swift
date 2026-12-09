@@ -4,7 +4,7 @@ import Testing
 
 struct LioArrivalRulesTests {
     private static func day(_ text: String) -> LioArrivalDay { LioArrivalDay(text)! }
-    private static let today = day("2026-12-08")
+    private static let today = day("2026-12-09")
 
     private func trip(_ code: String, arrive: String = "2026-12-10", days: Int = 7, onward: Bool = false)
         -> LioArrivalTrip {
@@ -184,9 +184,11 @@ struct LioArrivalRulesTests {
 
     @Test func overdueRulesAreNotShownAsAnswers() throws {
         let rules = try LioArrivalRules.bundled()
-        #expect(rules.reviewDue == Self.day("2027-01-07"))
+        #expect(rules.reviewDue == Self.day("2027-01-08"))
+        // The review day itself counts as overdue (stop 6 approved, reminders 539).
         #expect(!rules.isOverdue(today: Self.day("2027-01-07")))
-        let late = Self.day("2027-01-08")
+        #expect(rules.isOverdue(today: Self.day("2027-01-08")))
+        let late = Self.day("2027-01-09")
         #expect(rules.isOverdue(today: late))
         #expect(rules.evaluate(trip("DE"), today: late).outcome == .checkOfficial(.overdueForReview))
     }
@@ -245,7 +247,11 @@ struct LioArrivalRulesTests {
         for province in ["Shanxi", "Heilongjiang", "Jiangxi", "Guangxi", "Sichuan", "Yunnan"] {
             #expect(transit.notCovered.en.contains(province), "\(province)")
         }
-        #expect(transit.sources.map(\.url.absoluteString) == ["https://www.nia.gov.cn/n741440/n741577/c1731205/content.html"])
+        #expect(transit.sources.map(\.url.absoluteString) == [
+            "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+            // The NIA page shows ports and areas as an image; the embassy page has them as text.
+            "https://ca.china-embassy.gov.cn/lsyw/lszj/mqzc00/gjmq00/202501/t20250110_11530399.htm",
+        ])
     }
 
     // MARK: - Arrival card: official channel only

@@ -166,6 +166,9 @@ class ModelInput:
     national:bool=False
     confirmed_destination:bool=True
     retain_unsettled_answer:bool=False
+    # #2687: the thinking effort the caller names for this turn (provider.THINKING_EFFORTS). None, the default and
+    # what every old-chain call passes, leaves the prepared input and the call exactly as they were.
+    effort:str|None=None
 
 
 def _taxi_destination(data):
@@ -842,8 +845,12 @@ class RealTools:
                                indexed_sha(source_index)}
                               if indexed else {}),
                            **({'answer_format_profile':'lio-user.1'} if native_turn and argument.lio_answer else {}),
-                           **({'native_turn_profile':turn_profile,'external_tools_disabled':final_answer} if native_turn else {})))
+                           **({'native_turn_profile':turn_profile,'external_tools_disabled':final_answer} if native_turn else {}),
+                           **({'thinking_effort':argument.effort} if native_turn and argument.effort is not None else {})))
         inputs=json.loads(raw);metadata={}
+        # #2687: the supplier's token counts of this call (provider.USAGE_KEYS), filled when the receipt is. Kept apart
+        # from `metadata`, which is the receipt and goes into evidence artifacts as it is. The trace reads it (#2646).
+        counts={}
         rejection_memory=provider.memory if wrapped else None
         def bind(operation,guard):
             if exploration:argument.origin.check(operation.binding)
@@ -886,6 +893,8 @@ class RealTools:
                         **({'unsettled_answer_limit':operation.command.output_limit} if retain_unsettled else {}),
                         **({'discussion_reply':True} if discussion_handoff else {}),
                         lio_answer=inputs.get('answer_format_profile')=='lio-user.1',
+                        **({'effort':inputs['thinking_effort']} if 'thinking_effort' in inputs else {}),
+                        usage_out=counts,
                         **({'structured_profile':inputs['structured_profile']} if 'structured_profile' in inputs else {}),
                         **({'exploration_schema_sha256':inputs['response_format_sha256']} if exploration or tasks else {}),
                         **({'discussion_preview_days':inputs['discussion_preview_days'],
@@ -1133,6 +1142,10 @@ class RealTools:
                 if not chinese:
                     # HK run -41 eval: an English Uber question was answered in Chinese.
                     system += ' Write the whole answer in English; Chinese appears only in the bold name brackets.'
+        if lio_locale is not None and lio_layout:
+            # #2626 (CJ_LIO_MEMORY_STATUS): what the memory data means, for the worker's answer only; off, None adds nothing.
+            from cj_message.lio_plan_memory import status_prompt
+            system+=status_prompt(getattr(worker,'lio_memory_status',None))
         if lio_locale is not None:
             # W2-8 (#1738): read the task call sent before intake; any failure keeps the old prompt.
             from .lio_tasks import guidance_text,take_pending
@@ -1229,6 +1242,10 @@ class RealTools:
                         'LIO_TOOL_CALL_WITHHELD run_id=%s code=answer_only_turn tool=%s',binding.run_id,turn.calls[0].name)
                 raise ProviderFailed('model requested a tool on an answer-only turn')
             if len(seen)+len(turn.calls)>tool_limit:
+                # Same silent failed RUN as the 10012 below (#2807 L2): counts only, no tool arguments.
+                logging.getLogger('cj_usage.audit').warning(
+                    'LIO_TOOL_LIMIT_REACHED run_id=%s used=%s requested=%s limit=%s',
+                    binding.run_id,len(seen),len(turn.calls),tool_limit)
                 raise ProviderFailed('M4 per-run tool limit reached')
             assistant=native_reply['assistant']
             messages.append(assistant)
@@ -1275,6 +1292,10 @@ class RealTools:
                     yield LioToolProgress(key, None)
                 data=json.loads(result)
                 if name=='place' and data.get('provider_code')=='10012':
+                    # The RUN still fails (operator action required), but no longer silently: only the supplier code
+                    # and the tool name, never the key, the request parameters or the traveler's words.
+                    logging.getLogger('cj_usage.audit').warning(
+                        'LIO_TOOL_PROVIDER_DENIED run_id=%s code=10012 tool=%s',binding.run_id,call.name)
                     raise ProviderFailed('place service permission denied; operator action required')
                 if name=='place' and lio_layout and lio_locale is not None:
                     # A map result that is not exactly one place also means "no single destination" for the answer.

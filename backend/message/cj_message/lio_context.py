@@ -338,6 +338,10 @@ _INTERNAL_ANSWER = re.compile(
     r'(?i:(?:run_id|message_id|conversation_id|scope_id|trip_id|job_id|attempt_id|operation_id|'
     r'candidate_id|source_id|input_sha256|tripproposal|message-send|commit_unknown)s?(?![A-Za-z0-9]))|'
     r'(?i:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})|'
+    # #2465: the same identifiers in camelCase, case-sensitive so that ordinary English ("runs", "trip ID") still shows.
+    # Also tripID / runIDs / RunId (the App's Swift spelling), still case-sensitive (#2727 review).
+    r'(?<![A-Za-z0-9])(?:[Rr]un|[Mm]essage|[Cc]onversation|[Ss]cope|[Tt]rip|[Jj]ob|[Aa]ttempt|[Oo]peration|[Cc]andidate|[Ss]ource)'
+    r'I[Dd]s?(?![A-Za-z0-9])|'
     r'规划候选|消息投递|原回执'
 )
 _COORDINATE_PAIR = re.compile(
@@ -345,14 +349,26 @@ _COORDINATE_PAIR = re.compile(
     r'([+-]?\d{1,3}\.\d+)(?!\w|\.\d)')
 _LABELLED_COORDINATES = re.compile(
     r'(?:\b(?:lat(?:itude)?|lon(?:gitude)?|lng)\b|纬度|经度|[东西]经|[南北]纬)["\']?\s*[:=：]?\s*'
-    r'[+-]?\d{1,3}(?:\.\d+)?\s*[°度]?(?:\s*[,，;；]\s*|\s+)["\']?'
+    # #2465: degrees, minutes and seconds ("北纬39°54′，东经116°24′", "lat 39°54'27\"").
+    r'[+-]?\d{1,3}(?:\.\d+)?\s*[°度]?(?:\s*\d{1,2}(?:\.\d+)?\s*[′\'’分](?:\s*\d{1,2}(?:\.\d+)?\s*(?:[″"”秒]|\'\'))?)?'
+    r'(?:\s*[NSEW](?![A-Za-z]))?(?:\s*[,，;；]\s*|\s+)["\']?'
     r'(?:\b(?:lat(?:itude)?|lon(?:gitude)?|lng)\b|纬度|经度|[东西]经|[南北]纬)["\']?\s*[:=：]?\s*'
     r'[+-]?\d{1,3}(?:\.\d+)?', re.I)
-_UNKNOWN_LABEL = re.compile(r'(?<![A-Za-z0-9_])UNKNOWN(?![A-Za-z0-9_])')
+# #2465: also in full-width letters (ＵＮＫＮＯＷＮ).
+_UNKNOWN_LABEL = re.compile(r'(?<![A-Za-z0-9_Ａ-Ｚａ-ｚ０-９＿])(?:UNKNOWN|ＵＮＫＮＯＷＮ)(?![A-Za-z0-9_Ａ-Ｚａ-ｚ０-９＿])')
 _SUPPLIER_HOST = r'(?:restapi\.amap\.com|dashscope(?:-intl)?\.aliyuncs\.com|api-beta\.go2china\.space)'
+# #2465: invisible characters a model may put between a host and its path or inside a word.
+# #2727 review: the whole class of format and joiner characters, bidi marks and variation selectors.
+_INVISIBLE = ('\u00ad\u034f\u061c\u180b-\u180f\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f'
+              '\ufe00-\ufe0f\ufeff')
 _TECHNICAL_ADDRESS = re.compile(
     r'(?:https?://)?' + _SUPPLIER_HOST +
-    r'(?::[0-9]{1,5})?(?:[/?#／][^\s，。；！、）】<>\"\'\)\]]*)?', re.I)
+    # #2465: a full-width port, and a path after invisible characters, a backslash or an encoded slash.
+    # A full-width colon is a port only when no Chinese follows ("restapi.amap.com：12月" keeps 12月).
+    r'(?::[0-9０-９]{1,5}|：[0-9０-９]{1,5}(?![0-9０-９\u4e00-\u9fff]))?(?:[' + _INVISIBLE + r']*(?:[/?#／\\＼]|%2[Ff])[^\s，。；！、）】<>\"\'\)\]]*)?', re.I)
+_INVISIBLE_CHARS = re.compile('[' + _INVISIBLE + ']')
+# Hyphen look-alikes (U+2010–U+2015, minus, small and full-width hyphen-minus) read as "-" for the checks only.
+_HYPHENS = re.compile('[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]')
 # #2461: a port followed by a decimal ("space:44339.9042,116.4074") may have swallowed the first digits of a coordinate.
 _PORT_BEFORE_DECIMAL = re.compile(_SUPPLIER_HOST + r':[0-9]+\.[0-9]', re.I)
 _MEMORY_CLAIM_EN = re.compile(
@@ -366,6 +382,47 @@ _SAVE_BUTTON_ZH = re.compile(r'(?:点(?:击|一下|按)?|按(?:下)?|轻点)\s*[
 _SAVE_BUTTON_EN = re.compile(r'\b(?:tap|press|click|hit|select)\s+(?:the\s+)?[“"\'‘]?\s*(?:Remember|Save)\b[^.!?\n]{0,40}\b(?:save|saved|saving|trips?|itinerary)\b'
                              r'|\b(?:to save|save (?:it|this|the (?:trip|plan|itinerary)))\b[^.!?\n]{0,30}\b(?:tap|press|click)\s+(?:the\s+)?[“"\'‘]?\s*Remember\b', re.I)
 _SENTENCE_END = re.compile(r'(?<=[。！？!?\n])|(?<=\.)(?=\s)')
+# #2626 A (CJ_LIO_MEMORY_STATUS): an answer is written before any suggestion exists, so a sentence saying Lio just saved
+# this turn's preference into the traveler's preferences or memory is never true. Only that first-person (or "for you")
+# action with a preferences/memory destination is replaced, once, by a fixed sentence (C1: the Remember button speaks for
+# itself). A readback ("your vegetarian preference has been saved", "素食偏好已经保存了", "No preferences are saved yet"),
+# a negation, and a plan that says which saved preference shaped it are kept (Opus review of #2626).
+_MEMORY_PLACE_EN = r"(?:your\s+)?(?:saved\s+)?(?:preferences?|memory|memories|profile)\b"
+_SAVE_ACTION_EN = (r"\bI(?:'ve| have)\s+(?:just\s+|now\s+)?(?:saved|added|stored|recorded|noted)\b"
+                   r"[^.,;:!?\n]{0,40}?")   # never across a comma: "I've added two parks, true to your preferences" is a plan
+_JUST_SAVED_EN = re.compile(
+    _SAVE_ACTION_EN + r"(?<!according )(?<!thanks )(?<!due )(?<!true )(?<!nod )\b(?:to|in|into|among)\s+" + _MEMORY_PLACE_EN +
+    r"|" + _SAVE_ACTION_EN + r"\bas\s+(?:a\s+|your\s+)?(?:saved\s+)?preference\b(?=\s*(?:[.,;:!?\n]|$))"
+    r"|\b(?:is|are)\s+now\s+(?:saved\s+)?(?:on|in|among)\s+your\s+" + _MEMORY_PLACE_EN, re.I)
+# Both Chinese forms need a direction (到/进/入/在) right after the verb, and nothing between it and 偏好/记忆 crosses a
+# comma, so "给你加了一个公园，正合你的偏好" and "我把故宫加在第一天，偏好里……" (plans) and readbacks are kept (Opus review).
+_JUST_SAVED_ZH = re.compile(
+    r'(?:帮你|为你|给你)(?:保存|存|记|添加|加)(?:到|进|入|在)了?(?:你的)?[^。！？，,；;：:\n]{0,4}?(?:偏好|记忆)'
+    r'|我(?:(?:已经|已|刚刚?)(?:把[^。！？，,；;：:\n]{1,20}?)?|把[^。！？，,；;：:\n]{1,20}?)(?:保存|存|记|添加|加)(?:到|进|入|在)了?'
+    r'(?:你的)?[^。！？，,；;：:\n]{0,4}?(?:偏好|记忆)')
+_NEGATED_EN = re.compile(r"\b(?:not|no|nothing|never|can't|cannot|won't)\b|n't\b", re.I)
+_NEGATED_ZH = re.compile(r'没|未|不会|不能|无法|并不')
+FOLLOW_THIS_TURN = ('这次对话我会照这个来。', "I'll go with that in this chat.")
+
+
+def _replace_just_saved(text, chinese):
+    parts = _SENTENCE_END.split(text)
+    def claim(part):
+        english = part.replace('’', "'")
+        return bool((_JUST_SAVED_ZH.search(part) and not _NEGATED_ZH.search(part))
+                    or (_JUST_SAVED_EN.search(english) and not _NEGATED_EN.search(english)))
+    if not any(claim(part) for part in parts):
+        return text   # nothing to replace: the bytes stay exactly as written
+    kept, replaced = [], False
+    for part in parts:
+        if not claim(part):
+            kept.append(part)
+        elif not replaced:
+            lead = part[:len(part) - len(part.lstrip())]
+            tail = part[len(part.rstrip()):]
+            kept.append(lead + FOLLOW_THIS_TURN[0 if chinese else 1] + tail)
+            replaced = True
+    return ''.join(kept).strip()
 
 
 def _drop_save_button_sentences(text):
@@ -390,10 +447,20 @@ def _hides_internal(text):
     # where full-width letters and digits read as ASCII ("ｒｕｎ＿ｉｄ"); a host that only the NFKC form shows
     # ("restapi．amap．com") is never rewritten, so it is held back; so is a port that may have swallowed the start of a
     # coordinate. (Full-width punctuation such as "，" also reads as ASCII there, so addresses are not compared whole.)
+    # #2465: also checked with invisible characters removed and hyphen look-alikes read as "-" (run\u200b_id, a UUID
+    # written with U+2011), and, for supplier hosts only, with "。" read as a dot (restapi。amap。com). The shown text
+    # itself is never changed by these forms.
     folded = unicodedata.normalize('NFKC', text)
+    plain = _plain(folded)
+    rest = _TECHNICAL_ADDRESS.sub(' ', text)   # what the rewrite leaves; a host only a checked form shows is held back
     return (any(_shows_internal(form) or _shows_internal(_TECHNICAL_ADDRESS.sub(' ', form))
-                or _PORT_BEFORE_DECIMAL.search(form) for form in (text, folded))
-            or _TECHNICAL_ADDRESS.search(unicodedata.normalize('NFKC', _TECHNICAL_ADDRESS.sub(' ', text))) is not None)
+                or _PORT_BEFORE_DECIMAL.search(form) for form in (text, folded, plain))
+            or _TECHNICAL_ADDRESS.search(unicodedata.normalize('NFKC', rest)) is not None
+            or _TECHNICAL_ADDRESS.search(_plain(unicodedata.normalize('NFKC', rest)).replace('。', '.')) is not None)
+
+
+def _plain(text):
+    return _HYPHENS.sub('-', _INVISIBLE_CHARS.sub('', text))
 
 
 def display_answer(text, locale):
@@ -406,6 +473,9 @@ def display_answer(text, locale):
     text = _MEMORY_CLAIM_ZH.sub('我了解了', text)
     text = _MEMORY_CLAIM_EN.sub('I understand', text)
     text = _drop_save_button_sentences(text)
+    from .lio_plan_memory import status_enabled
+    if status_enabled():
+        text = _replace_just_saved(text, chinese)
     text = text.replace('查询', '查看').replace('核实', '确认')
     return None if _hides_internal(text) else text
 

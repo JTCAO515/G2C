@@ -5,7 +5,6 @@
 `LIO-trip-undo.5` withdraws a Trip whose creating automatic save is undone (`undo.kind = withdraw_created`,
 ADR-0012 revision 1, #1994). The receipt query of .5 adds `version=LIO-trip-undo.5`; without `version` it is
 .4 exactly as before. Both answer `LIO-trip-undo-receipt.4` (the contract defines no other receipt shape).
-With CJ_LIO_TRIP_AUTOSAVE on, both routes answer only the accounts on the autosave list (#2051 P2-1).
 """
 from hashlib import sha256
 import json
@@ -90,15 +89,6 @@ def _needs(context, cid):
     return needs_scope_for(scope), lio_needs_id(scope, cid)
 
 
-def _admitted(context):
-    """#2051 P2-1: with CJ_LIO_TRIP_AUTOSAVE on, the undo routes answer only the accounts on its list."""
-    from .lio_trip_autosave import autosave_for, autosave_mode
-    if autosave_mode() == 'on':
-        principal = context.metadata.principal
-        if autosave_for(scope_for(principal.issuer, principal.subject)) is not True:
-            raise Denied('automatic save undo is not enabled for this account')
-
-
 def _check_original(context, action, cid, target):
     _require_selected_trip(context, action, cid)
     # Accepted revisions are immutable. Use the request's version even after
@@ -117,7 +107,6 @@ def register_lio_rich_undo_routes(app, boundary):
                                action_id=action.action_id, committed=committed))
 
         def receipt(context):
-            _admitted(context)
             if isinstance(action, Withdraw):
                 # After the withdrawal the Trip is no longer selected: the committed one is found by its own
                 # mark and source association; otherwise it must still be the selected version 1.
@@ -129,7 +118,6 @@ def register_lio_rich_undo_routes(app, boundary):
             return result(context.rich_undo_receipt(action) is not None)
 
         def apply(context):
-            _admitted(context)
             if isinstance(action, Withdraw):
                 # A replay returns the committed withdrawal (the Trip is no longer selected by then).
                 if context.withdraw_receipt(action, *_needs(context, cid)) is None:

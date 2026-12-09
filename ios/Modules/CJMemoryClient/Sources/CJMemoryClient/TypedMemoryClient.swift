@@ -92,6 +92,7 @@ import OpenAPIRuntime
         }
         try requireResolvedOriginals()
         try check(binding,token)
+        try removeResolvedOriginals();try check(binding,token)
         let record = TypedMemoryPending(command)
         guard record.originalUTF8.count <= endpoint.maximumRequestBytes else { throw MemoryFailure.invalidInput }
         try store.append(record) { try check(binding,token) };try check(binding,token)
@@ -115,6 +116,21 @@ import OpenAPIRuntime
         if let records = try store.managementRecords(create:false) {
             for pending in try records.pending() where !managementConfirmed.contains(managementKey(pending)) {
                 guard try records.rejection(for:pending,domain:"CJMemoryTypedManagementRejectionsV2") != nil else { throw MemoryFailure.pendingRequiresQuery }
+            }
+        }
+    }
+    /// #2762: every original was just checked resolved. If a journal is full, drop the resolved ones and their
+    /// rejections before the next write appends, so a full journal never blocks every later change. Only a
+    /// verified receipt or a durable rejection counts; an original still waiting for its query is never removed.
+    /// Save operation ids are fresh per save (`TypedMemoryContainerHost`), so a dropped one is not offered again.
+    private func removeResolvedOriginals() throws {
+        try store.storage.removeResolved(rejectionDomain:"CJMemoryTypedRejectionsV2") { record in
+            try confirmed.contains(Data(record.operationID.utf8)) || store.rejection(for:record) != nil
+        }
+        if let records = try store.managementRecords(create:false) {
+            try records.removeResolved(rejectionDomain:"CJMemoryTypedManagementRejectionsV2") { pending in
+                try managementConfirmed.contains(managementKey(pending))
+                    || records.rejection(for:pending,domain:"CJMemoryTypedManagementRejectionsV2") != nil
             }
         }
     }
@@ -264,6 +280,7 @@ extension TypedMemoryClient {
         try validatePriorOriginals();try check(binding,token)
         guard !usedManagementReads.contains(read.stamp) else { throw MemoryFailure.pendingRequiresQuery }
         try requireResolvedOriginals();try check(binding,token)
+        try removeResolvedOriginals();try check(binding,token)
         guard let records = try store.managementRecords(create:true) else { throw MemoryFailure.storageUnavailable }
         let original = try TypedMemoryManagementPending(operation:operation,read:read,text:text,travel:travelContext)
         try validateRead(read,binding:binding)
@@ -313,6 +330,33 @@ extension TypedMemoryClient {
             }
         case .default:throw MemoryFailure.exchangeUnknown
         }
+    }
+    /// #2642: an original whose receipt read answers explicit null was not applied when that read ran, so it
+    /// cannot keep every later change blocked. Called only when the traveller retries a change: a fresh read
+    /// decides; null records a local NOT_APPLIED rejection (the original then resolves like a 409), a receipt
+    /// settles as usual. The original is never resent. If a late copy of it still lands, the item version it
+    /// carries is checked by the service, so at most one of it and the retry applies.
+    public func retireUnobservedManagement(actionID: String,binding: MemoryBinding) async throws -> TypedMemoryManagementResult {
+        let token = try begin(binding);try store.validate(binding)
+        guard let records = try store.managementRecords(create:false),
+              let original = try records.pending().first(where:{ same($0.actionID,actionID) }) else { throw MemoryFailure.invalidInput }
+        let result = try await queryManagement(actionID:actionID,binding:binding)
+        guard case .notObserved = result else { return result }
+        try check(binding,token)
+        try records.recordRejection(original,status:409,code:MemoryFailure.notAppliedCode,domain:"CJMemoryTypedManagementRejectionsV2") { try check(binding,token) }
+        try check(binding,token)
+        return .rejected(409,MemoryFailure.notAppliedCode)
+    }
+    /// Same rule for a save original: a fresh null receipt read retires it as NOT_APPLIED.
+    public func retireUnobservedSave(operationID: String,binding: MemoryBinding) async throws -> MemorySaveResult {
+        let token = try begin(binding);try store.validate(binding)
+        guard let record = try store.records().first(where:{ same($0.operationID,operationID) }) else { throw MemoryFailure.invalidInput }
+        let result = try await query(operationID:operationID,binding:binding)
+        guard case .notObserved = result else { return result }
+        try check(binding,token)
+        try store.recordRejection(record,status:409,code:MemoryFailure.notAppliedCode) { try check(binding,token) }
+        try check(binding,token)
+        return .rejected(409,MemoryFailure.notAppliedCode)
     }
     private func settleManagement(_ receipt: Components.Schemas.MemoryManagementReceiptV2,original: TypedMemoryManagementPending,
                                   binding: MemoryBinding,token: UUID) throws -> TypedMemoryManagementResult {

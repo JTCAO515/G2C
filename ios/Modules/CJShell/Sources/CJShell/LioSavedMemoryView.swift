@@ -560,25 +560,55 @@ private struct LioSavedMemoryDetail: View {
         saving = true
         defer { saving = false }
         notice = nil
+        // #2642: an earlier change that never resolved used to block this one for good ("may still be pending"
+        // on every try). It is now read once more and, when the service never applied it, set aside; this
+        // change then goes ahead. Only when that cannot be decided does the page say so and keep the retry open.
+        for attempt in 0..<2 {
+            switch await attemptChange(operation, text: text) {
+            case .finished: return
+            case .blockedByEarlierChange:
+                if attempt == 0, await host.resolveOriginalsForRetry(surface: surface) {
+                    await load()
+                    if alreadyApplied(operation, text: text) { draft = nil; return }
+                    continue
+                }
+                await recoverAndReload()
+                return
+            }
+        }
+    }
+
+    private enum ChangeAttempt { case finished, blockedByEarlierChange }
+
+    /// The memory already reads as the traveller asked (an earlier copy of the same change was applied).
+    private func alreadyApplied(_ operation: TypedMemoryOperation, text: String?) -> Bool {
+        guard case .loaded(let entry) = host.detail, let item = entry?.item.value else { return false }
+        switch operation {
+        case .pause: return item.status == .disabled
+        case .resume: return item.status == .active
+        case .edit: return text == item.command.text
+        default: return false
+        }
+    }
+
+    private func attemptChange(_ operation: TypedMemoryOperation, text: String?) async -> ChangeAttempt {
         host.loadOriginals(surface: surface)
         guard case .loaded(let before) = host.managementOriginals else {
-            notice = language.text("Couldn’t save this change.", "暂时无法保存这次修改。")
-            return
+            notice = language.text("Couldn’t save this change. Try again.", "暂时无法保存这次修改，请再试一次。")
+            return .finished
         }
         do {
             let work = try host.prepareManagement(operation, text: text, surface: surface)
             await host.performManagement(work)
         } catch MemoryFailure.pendingRequiresQuery {
-            await recoverAndReload()
-            return
+            return .blockedByEarlierChange
         } catch {
-            notice = language.text("Couldn’t save this change.", "暂时无法保存这次修改。")
-            return
+            notice = language.text("Couldn’t save this change. Try again.", "暂时无法保存这次修改，请再试一次。")
+            return .finished
         }
 
         if case .needsOriginalQuery = host.managementState {
-            await recoverAndReload()
-            return
+            return .blockedByEarlierChange
         }
         if case .unknown = host.managementState {
             host.loadOriginals(surface: surface)
@@ -598,11 +628,26 @@ private struct LioSavedMemoryDetail: View {
             default: notice = language.text("Saved.", "已保存。")
             }
         case .rejected:
-            notice = language.text("Couldn’t save this change.", "暂时无法保存这次修改。")
+            // #2762: a refusal says this request did not apply, not that the change is missing: an earlier request
+            // may have applied with its answer lost, and this one then carried an old version (409). Read first.
+            await load()
+            if alreadyApplied(operation, text: text) {
+                switch operation {
+                case .pause, .resume: notice = nil
+                default: notice = language.text("Saved.", "已保存。")
+                }
+            } else {
+                notice = language.text("Couldn’t save this change. Try again.", "暂时无法保存这次修改，请再试一次。")
+            }
+            return .finished
+        case .notObserved:
+            // The service answered that it has not applied this change. Trying again reads it once more first.
+            notice = language.text("This change didn’t go through. Try again.", "这次修改没有生效，请再试一次。")
         default:
-            notice = language.text("Your change may still be pending.", "这次修改可能还没完成。")
+            notice = language.text("Your change may still be pending. Try again in a moment.", "这次修改可能还没完成，请稍后再试。")
         }
         await load()
+        return .finished
     }
 
     private func recoverAndReload() async {
@@ -630,7 +675,7 @@ private struct LioSavedMemoryDetail: View {
         }
         draft = nil
         await load()
-        notice = language.text("An earlier change may still be pending.", "上次修改可能还没完成。")
+        notice = language.text("An earlier change may still be pending. Try again in a moment.", "上次修改可能还没完成，请稍后再试。")
     }
 }
 #endif

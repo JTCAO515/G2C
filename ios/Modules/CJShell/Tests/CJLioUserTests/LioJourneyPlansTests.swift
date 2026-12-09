@@ -1,0 +1,352 @@
+import CJTripClient
+import Foundation
+import Testing
+@testable import CJLioUser
+
+/// #2644 P4-g2: the trip home's list while the journey is the source, and the switch that turns it on.
+struct LioJourneyPlansTests {
+    private static var root: URL {
+        var root = URL(fileURLWithPath: #filePath)
+        for _ in 0..<6 { root.deleteLastPathComponent() }
+        return root
+    }
+
+    private func richContent(_ name: String) throws -> [String: Any] {
+        let data = try Data(contentsOf: Self.root.appendingPathComponent("contracts/trip/structured-examples.4.json"))
+        let file = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let cases = try #require(file["cases"] as? [String: [String: Any]])
+        return try #require(cases[name]?["content"] as? [String: Any])
+    }
+
+    private func calendarContent(_ name: String = "dated detail") throws -> [String: Any] {
+        let data = try Data(contentsOf: Self.root.appendingPathComponent("contracts/trip/structured-read-examples.2.json"))
+        let file = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let examples = try #require(file["positive"] as? [[String: Any]])
+        let value = try #require(examples.first { $0["name"] as? String == name }?["value"] as? [String: Any])
+        return try #require((value["trip"] as? [String: Any])?["content"] as? [String: Any])
+    }
+
+    private func canonical(_ value: Any) throws -> Data {
+        try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys, .withoutEscapingSlashes])
+    }
+
+    private func snapshot(content: [String: Any]?, hash: String, journey: Bool = true,
+                          adoptedFrom: Any? = nil) throws -> JourneyV1.Snapshot {
+        var trip: Any = NSNull()
+        if let content {
+            trip = ["trip_id": "trip-j-1", "version": 4, "content_sha256": hash, "content": content, "origins": [String: String]()]
+        }
+        var row: [String: Any] = ["journey_id": "j-1", "state": "active", "origin": adoptedFrom == nil ? "auto" : "adopted",
+                                  "created_at": "2026-12-09T03:00:00Z", "last_active_at": "2026-12-09T03:00:00Z"]
+        if let adoptedFrom { row["adopted_from"] = adoptedFrom }
+        let journeyValue: Any = journey ? row : NSNull()
+        let root: [String: Any] = ["version": "journey.1", "journey": journeyValue, "trip": journey ? trip : NSNull(),
+                                   "facts": journey ? ["needs_version": 0, "fields": [String: Any]()] as Any : NSNull(),
+                                   "wishes": [Any](), "proposals": [Any]()]
+        return try JourneyV1.snapshot(canonical(root))
+    }
+
+    private func local(_ id: String) -> LioPlanSummary {
+        LioPlanSummary(tripID: id, tripVersion: 1, title: id, startDate: nil, undated: true,
+                       days: [.init(number: 1, date: nil, items: [.init(id: "\(id)-1", label: "故宫", startTime: nil, endTime: nil, fixed: nil)])])
+    }
+
+    @Test func aStructuredFourTripLeadsWithItsPlacesConfirmed() throws {
+        let content = try richContent("matched")
+        let hash = try RichStructuredTripDocument.decode(canonical(content)).contentSHA256
+        let value = try snapshot(content: content, hash: hash)
+        let plans = LioJourneyPlans.merged(journey: value, local: [local("saved-a"), local("trip-j-1")])
+        #expect(plans.map(\.tripID) == ["trip-j-1", "saved-a"])            // the journey first, never twice
+        #expect(plans[0].tripVersion == 4)
+        let places = plans[0].itinerary.days.flatMap(\.stops).map(\.place)
+        #expect(places.contains { $0.matched && $0.point != nil })          // #1723: not names only
+    }
+
+    @Test func aStructuredThreeTripShowsNamesAndTimes() throws {
+        let content = try calendarContent()
+        let hash = try CalendarStructuredTripDocument.decode(canonical(content)).contentSHA256
+        let plan = try #require(LioJourneyPlans.plan(of: snapshot(content: content, hash: hash)))
+        #expect(plan.tripID == "trip-j-1" && plan.tripVersion == 4 && plan.startDate == "2026-12-01")
+        #expect(plan.itinerary.days.flatMap(\.stops).allSatisfy { !$0.place.matched })
+    }
+
+    @Test func anOlderTripShowsToo() throws {
+        let content = try calendarContent("structured.1 content unchanged")
+        let hash = try StructuredTripDocument.decode(canonical(content)).contentSHA256
+        let plan = try #require(LioJourneyPlans.plan(of: snapshot(content: content, hash: hash)))
+        #expect(plan.tripID == "trip-j-1" && plan.tripVersion == 4 && plan.stopCount > 0)
+    }
+
+    @MainActor @Test func theSourceFollowsTheHostsCurrentSession() {
+        func client() -> LioJourneyClient {
+            LioJourneyClient(baseURL: URL(string: "https://api-beta.go2china.space")!, isCurrent: { true }, bearer: { "t" }) { _ in
+                throw URLError(.notConnectedToInternet)
+            }
+        }
+        let source = LioJourneySource()
+        let first = UUID(), resumed = UUID()
+        let a = source.store(client: client(), session: first).store
+        #expect(source.store(client: client(), session: first).store === a)      // same session: the same store
+        let b = source.store(client: client(), session: resumed).store        // a resumed session: its own store
+        #expect(b !== a && source.store === b)
+    }
+
+    // MARK: #2831 review: text the display rules refuse
+
+    private func rich(_ change: (inout [String: Any]) -> Void) throws -> JourneyV1.Snapshot {
+        var content = try richContent("matched")
+        change(&content)
+        return try snapshot(content: content, hash: RichStructuredTripDocument.decode(canonical(content)).contentSHA256)
+    }
+    private static let refused = "调用高德 /v3/place"
+
+    private func editItem(_ content: inout [String: Any], _ index: Int, _ change: (inout [String: Any]) -> Void) {
+        var items = content["items"] as! [[String: Any]]
+        change(&items[index])
+        content["items"] = items
+    }
+
+    @Test func aRefusedNoteNoLongerHidesAStructuredFourTrip() throws {
+        let value = try rich { content in self.editItem(&content, 0) { $0["note"] = Self.refused } }
+        let plan = try #require(LioJourneyPlans.plan(of: value))
+        let whole = try #require(LioJourneyPlans.plan(of: rich { _ in }))
+        #expect(plan.tripID == "trip-j-1" && plan.tripVersion == 4)
+        #expect(plan.days.map { $0.items.map(\.label) } == whole.days.map { $0.items.map(\.label) })   // every stop, by name
+        #expect(plan.itinerary.days.flatMap(\.stops).allSatisfy { $0.note == nil && !$0.place.matched })   // names and times only
+        #expect(!String(describing: plan).contains("高德"))
+    }
+
+    @Test func aRefusedNameFallsBackAndARefusedTitleIsReplaced() throws {
+        let value = try rich { content in
+            content["title"] = Self.refused
+            self.editItem(&content, 0) { item in
+                var place = item["place"] as! [String: Any]
+                place["name_zh"] = Self.refused
+                item["place"] = place
+            }
+        }
+        let plan = try #require(LioJourneyPlans.plan(of: value))
+        #expect(plan.title == LioTripDisplayText.fallbackTitle)                      // #2857 review P3-3: never blank
+        #expect(plan.days.flatMap(\.items).first?.label == "演示地点1 / demonstration stop 1")   // the stop's own text
+        #expect(!String(describing: plan).contains("高德"))
+    }
+
+    @Test func aStopWithNoNameThatMayBeShownIsNotListed() throws {
+        let whole = try #require(LioJourneyPlans.plan(of: rich { _ in }))
+        let value = try rich { content in
+            self.editItem(&content, 0) { item in
+                item["text"] = Self.refused
+                var place = item["place"] as! [String: Any]
+                place["name_zh"] = Self.refused
+                item["place"] = place
+            }
+        }
+        let plan = try #require(LioJourneyPlans.plan(of: value))
+        #expect(plan.stopCount == whole.stopCount - 1)
+        #expect(!String(describing: plan).contains("高德"))
+    }
+
+    @Test func structuredThreeGoesThroughTheSameRules() throws {
+        var content = try calendarContent()
+        content["title"] = Self.refused
+        let hash = try CalendarStructuredTripDocument.decode(canonical(content)).contentSHA256
+        let plan = try #require(LioJourneyPlans.plan(of: snapshot(content: content, hash: hash)))
+        #expect(plan.title == LioTripDisplayText.fallbackTitle && plan.stopCount > 0)
+    }
+
+    @Test func aStructuredThreeStopWhoseNameIsRefusedIsNotListed() throws {
+        var whole = try calendarContent()
+        var two = whole["items"] as! [[String: Any]]
+        var copy = two[0]
+        copy["id"] = "item-second"
+        copy["text"] = "颐和园"
+        two.append(copy)
+        whole["items"] = two
+        var content = whole
+        var items = content["items"] as! [[String: Any]]
+        items[0]["text"] = Self.refused
+        content["items"] = items
+        func plan(_ value: [String: Any]) throws -> LioPlanSummary {
+            let hash = try CalendarStructuredTripDocument.decode(canonical(value)).contentSHA256
+            return try #require(LioJourneyPlans.plan(of: snapshot(content: value, hash: hash)))
+        }
+        #expect(try plan(content).stopCount == plan(whole).stopCount - 1)
+        #expect(!String(describing: try plan(content)).contains("高德"))
+    }
+
+    /// #2297 with the journey off: the server's trips on the trip home and under "All trips" go through the same rules.
+    @Test func theServersTripsGoThroughTheSameRules() throws {
+        var content = try calendarContent()
+        content["title"] = Self.refused
+        var items = content["items"] as! [[String: Any]]
+        var copy = items[0]
+        copy["id"] = "item-second"
+        copy["text"] = "颐和园"
+        items.append(copy)
+        items[0]["text"] = Self.refused
+        content["items"] = items
+        let document = try CalendarStructuredTripDocument.decode(canonical(content))
+        let record = CalendarStructuredTripRecord(tripID: "trip-s-1", version: 2, content: .calendar(document))
+        let plan = try #require(LioPlanSummary(serverTrip: .calendar(record)))
+        #expect(plan.title == LioTripDisplayText.fallbackTitle)
+        #expect(!String(describing: plan).contains("高德"))
+        let opened = LioItinerary(record)                                       // the "All trips" page
+        #expect(opened.title == LioTripDisplayText.fallbackTitle && !String(describing: opened).contains("高德"))
+        #expect(LioTripDisplayText.title(Self.refused, .english) == "Your China trip")
+        #expect(LioTripDisplayText.title("北京三日", .english) == "北京三日")            // text that passes is as before
+    }
+
+    // MARK: #2831 review: an adopted Trip and the phone's copy of the old one
+
+    @Test func thePhonesCopyOfTheAdoptedTripIsNotListedBesideIt() throws {
+        let content = try richContent("matched")
+        let hash = try RichStructuredTripDocument.decode(canonical(content)).contentSHA256
+        let value = try snapshot(content: content, hash: hash, adoptedFrom: ["trip_id": "trip-old", "version": 2])
+        #expect(value.journey?.adoptedFrom?.tripID == "trip-old" && value.journey?.adoptedFrom?.version == 2)
+        let plans = LioJourneyPlans.merged(journey: value, local: [local("trip-old"), local("saved-a")])
+        #expect(plans.map(\.tripID) == ["trip-j-1", "saved-a"])
+    }
+
+    @Test func anUnreadableAdoptedFromIsIgnoredNotFatal() throws {
+        let content = try richContent("matched")
+        let hash = try RichStructuredTripDocument.decode(canonical(content)).contentSHA256
+        for odd: Any in [NSNull(), "trip-old", ["trip_id": "trip-old"], ["trip_id": 7, "version": 2]] {
+            let value = try snapshot(content: content, hash: hash, adoptedFrom: odd)
+            #expect(value.journey?.adoptedFrom == nil)
+            #expect(LioJourneyPlans.merged(journey: value, local: [local("trip-old")]).map(\.tripID) == ["trip-j-1", "trip-old"])
+        }
+    }
+
+    // MARK: #2831 review: the journey belongs to the account, not to one session
+
+    @MainActor final class Host {
+        var current = true
+        var reads = 0
+        var replies: [String] = []
+        var sent: [String] = []
+        /// Runs once, while the next request is on its way (for example: the session is replaced).
+        var meanwhile: (@MainActor () async -> Void)?
+        func client(_ owner: LioJourneyClient.Owner?) -> LioJourneyClient {
+            LioJourneyClient(baseURL: URL(string: "https://api-beta.go2china.space")!, owner: owner,
+                             isCurrent: { self.current }, bearer: { "t" }) { request in
+                self.sent.append("\(request.httpMethod ?? "") \(request.url!.path)" + (request.url!.query.map { "?" + $0 } ?? ""))
+                if let hook = self.meanwhile {
+                    self.meanwhile = nil
+                    await hook()
+                }
+                guard !self.replies.isEmpty else { throw URLError(.notConnectedToInternet) }
+                return (Data(self.replies.removeFirst().utf8),
+                        HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+            }
+        }
+    }
+    private static let journeyJSON = #"{"version":"journey.1","journey":{"journey_id":"j-1","state":"active","origin":"auto","created_at":"2026-12-09T03:00:00Z","last_active_at":"2026-12-09T03:00:00Z"},"trip":null,"facts":{"needs_version":0,"fields":{}},"wishes":[],"proposals":[]}"#
+
+    @MainActor @Test func aResumedSessionOfTheSameAccountKeepsTheJourneyOffline() async {
+        let account = LioJourneyClient.Owner(environment: UUID(), account: UUID())
+        let first = Host(), resumed = Host()
+        first.replies = [Self.journeyJSON]
+        let source = LioJourneySource()
+        await source.refresh(client: first.client(account), session: UUID())
+        #expect(source.snapshot?.journey?.journeyID == "j-1")
+        first.current = false
+        await source.refresh(client: resumed.client(account), session: UUID())   // offline: the read fails
+        #expect(resumed.sent == ["GET /v1/journey"])                               // through the new session's client
+        #expect(source.snapshot?.journey?.journeyID == "j-1")                     // the last read stays
+    }
+
+    @MainActor @Test func aWriteTheLostSessionSentIsSettledThroughTheNextOne() async throws {
+        let account = LioJourneyClient.Owner(environment: UUID(), account: UUID())
+        let first = Host(), resumed = Host()
+        first.replies = [Self.journeyJSON]
+        let source = LioJourneySource()
+        await source.refresh(client: first.client(account), session: UUID())
+        let store = try #require(source.store)
+        // The write goes out; its session ends before the answer (a resume from the background).
+        #expect(await store.apply([.wishAdd("颐和园")], actionID: "app-W1") == .unknown(actionID: "app-W1"))
+        #expect(store.unresolved == ["app-W1"])
+        first.current = false
+        resumed.replies = [Self.journeyJSON,
+                           #"{"action_id":"app-W1","state":"saved","reason":null,"trip":null,"needs_version":null,"diff":[],"summary":""}"#,
+                           Self.journeyJSON]
+        await source.refresh(client: resumed.client(account), session: UUID())
+        #expect(source.store === store && store.unresolved.isEmpty)
+        #expect(resumed.sent == ["GET /v1/journey", "GET /v1/journey/actions?id=app-W1", "GET /v1/journey"])
+    }
+
+    /// #2857 review P3-2: the session is replaced while a write is on its way. The same account's store keeps the
+    /// write (no new generation), so the next session reconciles it by its id.
+    @MainActor @Test func aWriteOnItsWayWhenTheSessionIsReplacedIsReconciled() async throws {
+        let account = LioJourneyClient.Owner(environment: UUID(), account: UUID())
+        let first = Host(), resumed = Host()
+        first.replies = [Self.journeyJSON]
+        let source = LioJourneySource()
+        await source.refresh(client: first.client(account), session: UUID())
+        let store = try #require(source.store)
+        resumed.replies = [Self.journeyJSON]
+        first.meanwhile = {
+            first.current = false                                                 // the old session ends …
+            await source.refresh(client: resumed.client(account), session: UUID())   // … the next one begins
+        }
+        #expect(await store.apply([.wishAdd("颐和园")], actionID: "app-W2") == .unknown(actionID: "app-W2"))
+        #expect(source.store === store && store.unresolved == ["app-W2"])
+        resumed.replies = [#"{"action_id":"app-W2","state":"saved","reason":null,"trip":null,"needs_version":null,"diff":[],"summary":""}"#,
+                           Self.journeyJSON]
+        await store.reconcile()
+        #expect(store.unresolved.isEmpty)
+        #expect(resumed.sent.suffix(2) == ["GET /v1/journey/actions?id=app-W2", "GET /v1/journey"])
+    }
+
+    /// #2857 review P3-5: the same session id under another account is not the same store.
+    @MainActor @Test func theSameSessionUnderAnotherAccountIsNotTheSameStore() {
+        let source = LioJourneySource()
+        let session = UUID()
+        let a = source.store(client: Host().client(.init(environment: UUID(), account: UUID())), session: session).store
+        let b = source.store(client: Host().client(.init(environment: UUID(), account: UUID())), session: session).store
+        #expect(a !== b)
+    }
+
+    @MainActor @Test func anotherAccountStartsFromNothing() async {
+        let host = Host()
+        host.replies = [Self.journeyJSON]
+        let source = LioJourneySource()
+        await source.refresh(client: host.client(.init(environment: UUID(), account: UUID())), session: UUID())
+        let before = source.store
+        await source.refresh(client: Host().client(.init(environment: UUID(), account: UUID())), session: UUID())
+        #expect(source.store !== before && source.snapshot == nil)
+    }
+
+    @Test func withoutAJourneyOrATripThePhonesPlansStayAsTheyWere() throws {
+        let saved = [local("saved-a"), local("saved-b")]
+        #expect(LioJourneyPlans.merged(journey: nil, local: saved) == saved)
+        #expect(LioJourneyPlans.merged(journey: try snapshot(content: nil, hash: ""), local: saved) == saved)
+        #expect(LioJourneyPlans.merged(journey: try snapshot(content: nil, hash: "", journey: false), local: saved) == saved)
+    }
+
+    // MARK: the switch
+
+    @Test func theSwitchIsOffUnlessTheBuildSaysYES() {
+        #expect(LioJourneyFeature.infoKey == "G2CJourneyEnabled")
+        #expect(LioJourneyFeature.enabled(infoValue: "YES"))
+        for value: Any? in [nil, "", "NO", "yes", "1", true, 1, "$(G2C_JOURNEY_ENABLED)"] {
+            #expect(!LioJourneyFeature.enabled(infoValue: value))
+        }
+    }
+
+    @Test func infoPlistReadsTheFlagFromABuildSettingThatNoConfigurationSets() throws {
+        let ios = Self.root.appendingPathComponent("ios")
+        let plist = try String(contentsOf: ios.appendingPathComponent("App/Info.plist"), encoding: .utf8)
+        let project = try String(contentsOf: ios.appendingPathComponent("CJProbeApp.xcodeproj/project.pbxproj"), encoding: .utf8)
+        #expect(plist.contains("<key>G2CJourneyEnabled</key><string>$(G2C_JOURNEY_ENABLED)</string>"))
+        #expect(!project.contains("G2C_JOURNEY_ENABLED"), "off unless the release script passes it")
+    }
+
+    @Test func flagIsListedInTheManifestAndOffForRelease() throws {
+        let manifestURL = Self.root.appendingPathComponent("tooling/release/app_flags.json")
+        let manifest = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: manifestURL)) as? [String: Any])
+        let flags = try #require(manifest["flags"] as? [[String: String]])
+        #expect(flags.contains(["setting": "G2C_JOURNEY_ENABLED", "plist": "G2CJourneyEnabled"]))
+        let release = try #require(manifest["release"] as? [String: Any])
+        #expect(!((release["on"] as? [String]) ?? []).contains("G2C_JOURNEY_ENABLED"))
+    }
+}

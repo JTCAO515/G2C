@@ -38,7 +38,7 @@ MESSAGE-draft.1 JSON) → worker answers → `GET /v1/run-events?message_id=...`
 Trip draft: send with `creation_intent: "consider_trip"`; the worker publishes proposal `p-<run_id>`
 (`GET /v1/trip-proposals?proposal_id=...`), accept or reject with `POST /v1/trip-actions`
 (canonical `[action_id, kind, proposal_id, candidate_hash, confirmation_ref]`), then
-`GET /v1/trip-details?trip_id=...`. Real model check: `scripts/provider_smoke.py` (4 requests).
+`GET /v1/trip-details?trip_id=...`. Real model check: `scripts/provider_smoke.py --prod` (4 requests; reads the production key, so `--prod` is required).
 `scripts/pg_suites.py e2e` runs the same flow automatically on a fresh private cluster.
 
 M1 local database isolation (#160): migration 11 creates `cj_m1_runtime` with no

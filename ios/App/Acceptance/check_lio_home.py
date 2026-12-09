@@ -196,7 +196,9 @@ def main():
                 "LioScenePrivacyFixture.swift", "LioExplorationQuestionsFixture.swift", "LioExplorationReplyFixture.swift", "LioRichItineraryFixture.swift", "LioExplorationReadFixture.swift", "LioThinkingFixture.swift", "LioExplorationHomeFixture.swift", "LioCalendarWireFixture.swift", "LioStreamingFixture.swift", "LioCurrencyFixture.swift", "LioPlaceToolsFixture.swift")
     beta_source = (ROOT / "ios/App/DemoBetaApp.swift").read_text()
     branch_start = beta_source.index("                LioSessionRecoveryView(language:")
-    branch_end = beta_source.index("            } else {", branch_start)
+    # The call ends at its last argument. DemoBetaApp's branch no longer closes with "} else {" (sign-in handoff), so
+    # slicing to that marker pulled in the rest of the body and the generated App did not compile.
+    branch_end = beta_source.index("signOut: signOut)", branch_start) + len("signOut: signOut)")
     recovery_branch = beta_source[branch_start:branch_end]
     # Keep the production recovery expression. The synthetic account host
     # provides sign-out without the production support-draft store.
