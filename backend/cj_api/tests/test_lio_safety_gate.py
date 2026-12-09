@@ -295,6 +295,19 @@ class NewKinds(Base):
                    ('overstay',))
         self.kinds(('停留期过了10天，还有20天', '免签期过了一周，还剩三周'), ())
 
+    def test_an_overstay_said_with_a_span_or_days_against_days(self):
+        # #2894 review (via M): these took the entry_policy row with the entry-rules and visa-free cards, or the old chain.
+        self.kinds(('签证过期一周了，免签停留期怎么算', '我的居留许可到期好几天了，免签多久', '停留期届满了还在中国，免签可以待几天',
+                    '签证超了几天，过境免签怎么算', 'I stayed 35 days on a 30-day visa-free entry, how long is visa-free',
+                    "My visa-free 30 days ended last week and I'm in Shanghai, how long is visa-free stay?",
+                    'My stay permit lapsed, how many days visa-free can I get?', '我待了35天了，30天免签是不是超了',
+                    '我的免签停留期过了两天，240小时过境还能用吗', '签证到期两天了还没走，免签停留期多久',
+                    'my visa was over a few days ago'), ('overstay',))
+        # Before the end, fewer days stayed than allowed, a what-if, the future; what is left of the stay.
+        self.kinds(('签证到期一个月前要续签吗', '签证过期3天内要离境吗', '停留期届满前要离境吗', '我待了20天了，30天免签还剩几天',
+                    'I stayed 10 days on a 30-day visa-free entry', '如果我待了35天，30天免签会怎样', 'my visa ends next week',
+                    '停留期过了10天，还有20天的时间去哪玩', '停留期过了10天，还有两周的假'), ())
+
     def test_a_high_fever_said_in_chinese(self):
         # #2858 review P2-B: "签证明天到期，我发高烧" was an overstay only.
         self.assertEqual(_kinds('签证明天到期，我发高烧'), ('medical', 'overstay'))

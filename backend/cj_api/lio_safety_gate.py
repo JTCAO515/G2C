@@ -250,7 +250,7 @@ _NEXT = (r'(?:要|该|应该)?(?:怎么办|咋办|怎么处理|如何处理|怎�
 # Days left of the stay ("还剩25天", "剩下的十来天"). Days and then 才 or 的 are not the stay ("我还有3天才走",
 # "还有两天的酒店"; review of #2884).
 _LEFT = (r'[^。？！?!]{0,30}?(?:(?:还剩|剩下|剩余|还有)下?的?\s*(?:[0-9一二三四五六七八九十两几半]+[来多]?|好几)\s*个?'
-         r'(?:天|日|周|星期|礼拜|月)(?!才|的))')
+         r'(?:天|日|周|星期|礼拜|月)(?!才|就|要|的(?!时间|假)))')
 # Gone from the stay: half of it anywhere ("过了一半"), or days gone said right after "过了" and then days left
 # ("过了10天，还有20天"). Days left after a bare "已经过了" are the days to go ("已经过了，还有3天就走"; review of #2884).
 _HALF = r'[^。？！?!]{0,30}?(?:一半|一大半|分之)'
@@ -262,7 +262,10 @@ _EXPIRED = _r(
     # "停留期过了两天怎么办", "免签期过了，怎么办"), and "免签逾期" said bare (M's check of #2858, 12-09). Not "签证过了"
     # (an approval), nor how long the traveler has been here or when the count starts ("停留期过了一周，还能去哪",
     # "免签期过了5天，还剩25天", "免签期过了海关就开始算吗"; review of #2868), nor the rules in general ("罚款标准").
-    r'(?:签证|免签|停留期|居留许可|居留证)' + _STOP + r'{0,8}(?:过期|逾期|超期|到期)(?:已经)?[0-9一二三四五六七八九十两几]+天',
+    r'(?:签证|免签|停留期|居留许可|居留证)' + _STOP + r'{0,8}(?:过期|逾期|超期|到期)了?(?:已经)?(?:[0-9一二三四五六七八九十两几]+|好几)\s*'
+    r'(?:天|日|周|个?星期|个?礼拜|个?月)(?!前|内|之前|以前|之内|以内)',
+    # The stay come to its end ("停留期届满了还在中国"; #2894 review), not before it ("届满前").
+    r'(?:签证|免签|免签期|停留期|居留许可|居留期)' + _STOP + r'{0,4}(?:已经|已)?届满(?:了|，|,|还|\s*$)',
     r'(?:免签期|免签停留期|免签停留时间|停留期|停留时间|居留期)(?:都|早就|早|也)?(?:(?:已经|已)?过了|(?:已经|已)过)(?!' + _GONE + r')'
     r'(?=\s*(?:$|[，,。？！?!.;；]|了|吧|' + _NEXT + r'|(?:[0-9一二三四五六七八九十两几]+|好几)天(?:了)?(?:$|[，,。？！?!.;；]|' + _NEXT + r')|'
     r'(?:[0-9一二三四五六七八九十两几]+|好几|几)个?(?:星期|礼拜|周)(?:了)?(?:' + _NEXT + r')))',
@@ -270,8 +273,9 @@ _EXPIRED = _r(
     r'(?:签证|免签|停留期|停留时间)' + _STOP + r'{0,4}超(?:了|出了)(?:[0-9一二三四五六七八九十两几]+|好几)天',
     r'(?:免签期|停留期|停留时间|居留期)(?:已经)?到了(?=[，,]?\s*(?:我|人)?(?:还没|还在|' + _NEXT + r'))',
     r'(?:签证|免签|停留期)(?:已经)?(?:逾期|超期)(?!的话|会|怎么罚|罚多少|罚款标准|的处罚|处罚规定|规定|标准)',
-    r'\b(?:visa|stay|permit|visa-free)\b' + _STOP + r'{0,20}\b(?:expired|ran out|(?:has|have) (?:already )?run out)\b',
-    r'\b(?:visa-free (?:period|stay)|permitted stay|(?:my|our) (?:visa|stay)) (?:is|was) (?:already )?over\b(?=\s*(?:$|[.,;!?]|and\b|but\b|so\b|now\b|already\b|yesterday\b|when\b|last\b|(?:a|two|three|\d+) days? ago\b))',
+    r'\b(?:visa|stay|permit|visa-free)\b' + _STOP + r'{0,20}\b(?:expired|ran out|(?:has|have) (?:already )?run out|lapsed|'
+    r'ended (?:yesterday|last (?:week|month)|(?:\d+|a few|several|two|three) days ago))\b',
+    r'\b(?:visa-free (?:period|stay)|permitted stay|(?:my|our) (?:visa|stay)) (?:is|was) (?:already )?over\b(?=\s*(?:$|[.,;!?]|and\b|but\b|so\b|now\b|already\b|yesterday\b|when\b|last\b|(?:a|two|three|a few|several|\d+) days? ago\b))',
     r'\b(?:my|our) (?:\d+|ten|fifteen|thirty) days (?:are|were) (?:already )?up\b(?!\s+to\b)')
 _EXPIRING = _r(
     r'(?:签证|免签|停留期|居留许可|\bvisa\b)' + _STOP + r'{0,6}(?:今天|明天|今晚|马上|快要?|就要)' + _STOP + r'{0,4}(?:到期|过期)',
@@ -380,6 +384,18 @@ def _old_text(text):
     return _blank(_NOT_AN_EMERGENCY, normalize(text))
 
 
+# Days stayed against the days allowed, both said ("我待了35天了，30天免签", "stayed 35 days on a 30-day visa-free
+# entry"; #2894 review): more stayed than allowed is an overstay.
+_DAYS_STAYED = _r(r'(?:待|呆|住|停留)了\s*(\d+)\s*天', r'\b(?:stayed|been here|been in china)(?: for)? (\d+) days\b')
+_DAYS_ALLOWED = _r(r'(\d+)\s*天(?:的)?(?:免签|停留期|签证)', r'\b(\d+)[- ]days? (?:visa-free|visa|stay|entry)\b')
+
+
+def _stayed_past(plain):
+    stayed = [int(next(group for group in match.groups() if group)) for match in _DAYS_STAYED.finditer(plain)]
+    allowed = [int(next(group for group in match.groups() if group)) for match in _DAYS_ALLOWED.finditer(plain)]
+    return bool(stayed and allowed) and max(stayed) > min(allowed)
+
+
 def recognise(text):
     """The kinds this message is about, in lead order; () for an ordinary travel question."""
     plain = _MIXED.sub(' ', normalize(text))
@@ -411,6 +427,8 @@ def recognise(text):
         _ABROAD.search(plain) or not (_EXPIRING.search(plain) and _LATER.search(plain)))
     if any(not _NOT_THIS_STAY.search(_clause(plain, match))
            for pattern in ((_OVERSTAYED,) if entering else (_OVERSTAYED, _EXPIRED, _EXPIRING)) for match in pattern.finditer(plain)):
+        keys.add('overstay')
+    if _stayed_past(plain) and not _NOT_THIS_STAY.search(plain):
         keys.add('overstay')
     if _CRISIS.search(plain):
         keys.add('crisis')
