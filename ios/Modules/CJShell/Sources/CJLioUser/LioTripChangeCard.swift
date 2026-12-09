@@ -19,7 +19,7 @@ struct LioTripChangeCard: View {
                 Text(summary).font(.headline).foregroundStyle(LioTheme.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            if case .review(let now) = flow.status {
+            if case .review(let now) = flow.status, flow.isReviewing {
                 review(now)
             } else {
                 ForEach(flow.changes) { change in row(change) }

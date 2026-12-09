@@ -53,7 +53,7 @@ final class LioTripChangeBoard {
     /// no longer suggestions (accepted ones are the trip now), so it marks nothing.
     var touchedStops: Set<String> {
         flows.reduce(into: Set<String>()) { result, flow in
-            if flow.isChoosing || { if case .review = flow.status { true } else { false } }() {
+            if flow.isChoosing || flow.isReviewing {
                 result.formUnion(flow.touchedStops)
             }
         }

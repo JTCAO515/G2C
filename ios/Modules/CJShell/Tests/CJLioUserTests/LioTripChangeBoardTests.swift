@@ -73,6 +73,25 @@ struct LioTripChangeBoardTests {
         let sends = journey.confirmations
         await flow.acceptAll()
         #expect(journey.confirmations == sends, "nothing is sent again")
+        #expect(flow.tone == .waiting, "not a failure of the traveler's: the suggestion is over")
+    }
+
+    @Test func aCardShownAgainWhoseProposalLeftCannotBeAccepted() async throws {
+        let journey = LioTripChangeFlowTests.Journey()
+        journey.nextConfirmation = { try LioTripChangeFlowTests.confirmation(ops: $0, moved: true) }
+        let board = LioTripChangeBoard(journey: journey, language: .chinese)
+        board.receive([try LioTripChangeFlowTests.proposal()])
+        let flow = board.flows[0]
+        await flow.acceptAll()
+        #expect(flow.isReviewing, "the trip moved: shown again first")
+        // Still unsent, so the card leaves with its proposal; one ended while shown again accepts nothing.
+        flow.end()
+        #expect(!flow.isReviewing)
+        #expect(board.touchedStops.isEmpty)
+        #expect(flow.line(title: "北京") == "这条建议已经结束。还想这样改的话，请再问一次 Lio。")
+        let accepts = journey.accepts.count
+        await flow.acceptReviewed()
+        #expect(journey.accepts.count == accepts, "nothing is sent")
     }
 
     @Test func aSentCardStaysAfterItsProposalLeavesAndMarksNothing() async throws {

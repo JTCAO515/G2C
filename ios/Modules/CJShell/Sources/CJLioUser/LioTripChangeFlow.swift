@@ -125,6 +125,12 @@ final class LioTripChangeFlow {
 
     func end() { ended = true }
 
+    /// Showing the changes again before they are accepted (`.review`), while the proposal is still pending.
+    var isReviewing: Bool {
+        guard !ended, case .review = status else { return false }
+        return true
+    }
+
     /// Still being chosen: nothing was sent, or what was sent was not saved and may be sent again (while the proposal
     /// is still pending).
     var isChoosing: Bool {
@@ -211,7 +217,7 @@ final class LioTripChangeFlow {
 
     /// The traveler looked at the changes again (`.review`) and still wants them.
     func acceptReviewed() async {
-        guard case .review = status, let pending, let confirmation = pending.confirmation else { return }
+        guard isReviewing, let pending, let confirmation = pending.confirmation else { return }
         status = .working
         settle(await journey.accept(proposalRef: proposalRef, opIDs: pending.ops.sorted(), confirmation: confirmation,
                                     actionID: pending.id))
@@ -341,14 +347,14 @@ final class LioTripChangeFlow {
     func line(title: String) -> String? {
         switch status {
         case nil, .working?: nil
+        case .failed? where ended, .review? where ended:
+            language.text("This suggestion has ended. Ask Lio again if you still want these changes.",
+                          "这条建议已经结束。还想这样改的话，请再问一次 Lio。")
         case .review?:
             language.text("Your trip changed since Lio suggested this. Look again before you accept.",
                           "Lio 提出修改之后，行程又变过了。请再看一遍再接受。")
         case .saved?: LioStatusCopy.line(.tripSave, .done, label: title, language)
         case .unknown?: LioStatusCopy.line(.tripSave, .submittedUnknown, label: title, language)
-        case .failed? where ended:
-            language.text("This suggestion has ended. Ask Lio again if you still want these changes.",
-                          "这条建议已经结束。还想这样改的话，请再问一次 Lio。")
         case .failed(let refusal)?:
             LioStatusCopy.line(.tripSave, .failed, label: title, reason: refusal.text(language), language)
         case .declined?: language.text("You turned these changes down. Your trip is as it was.", "这些修改你没有采用，行程没有变。")
@@ -365,6 +371,7 @@ final class LioTripChangeFlow {
     var tone: LioStatusTone? {
         switch status {
         case .saved?: .done
+        case .failed? where ended: .waiting
         case .failed?, .undoFailed?: .failed
         case .unknown?, .review?, .declined?, .undone?: .waiting
         case nil, .working?: nil
