@@ -51,6 +51,23 @@ class OldKinds(Base):
         self.kinds(('我上次护照丢了，这次又丢了，怎么办', '我以前丢过护照，这次又丢了，怎么办', '如果护照丢了怎么办，我的刚丢了',
                     'Once I got to the hotel I realised my passport was lost', '我现在在北京，如果护照丢了怎么办'), ('lost_documents',))
 
+    def test_this_time_is_now_only_with_a_loss_in_its_clause(self):
+        # Review of #2834: "上次护照丢了，这次要注意什么" asks how to keep it this time.
+        self.kinds(('上次我护照丢了，补办很麻烦，这次要注意什么', '上次护照丢了，这次出门要带复印件吗', '我上次护照丢了，这一次怎么防',
+                    'Last time I lost my passport. What should I watch out for this time?'), ())
+        self.kinds(('上次护照丢了，这次也丢了', '上次护照丢了，这回又找不到了', '我以前丢过护照，这一次刚到北京就找不到了',
+                    'I lost my passport last year and this time it is missing again', '这次旅行护照丢了怎么办',
+                    'This time my passport is missing'), ('lost_documents',))
+
+    def test_a_passport_inside_what_was_taken(self):
+        # Review of #2834: the passport inside the stolen wallet or bag, with the theft found.
+        self.kinds(('I was robbed, they took my wallet with my passport inside', 'Someone stole my backpack with my passport and cash',
+                    'A man grabbed my backpack with my passport and ran', '有人偷了我的包，里头放着护照和钱', '我的包被偷了，里面有护照'),
+                   ('police', 'lost_documents'))
+        # Packing, or the passport somewhere else: no lost passport.
+        self.kinds(('I keep my wallet with my passport in my front pocket, is that enough?', '包里面有护照，放酒店安全吗，会不会被偷'), ())
+        self.kinds(('Someone stole my bag. My passport is at the hotel though.',), ('police',))
+
     def test_the_old_recognisers_see_the_text_unspaced(self):
         # Second review of #2770, R1: the old patterns count characters between words.
         self.assertEqual(_kinds('他摔倒后10分钟没反应'), ('emergency',))
