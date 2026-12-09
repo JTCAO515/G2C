@@ -18,6 +18,19 @@ class Conflict(Exception): pass
 class Unavailable(Exception): pass
 class CommitUnknown(Exception): pass
 
+
+class StoredMemoryUnusable(Exception):
+    """#2622: a stored item row cannot be read back (its bytes do not parse, or its projection columns disagree with them).
+    A data fault, never a configuration or identity fault. The two concrete classes keep the type each case had before
+    (InvalidInput, Unavailable), so every existing handler sees exactly what it saw; only a runtime capture that opts in
+    (`cj_memory.runtime`, CJ_LIO_MEMORY_FENCE_ONLY) tells them apart."""
+
+
+class StoredItemUnreadable(StoredMemoryUnusable, InvalidInput): pass
+
+
+class StoredProjectionMismatch(StoredMemoryUnusable, Unavailable): pass
+
 @dataclass(frozen=True)
 class Command:
     operation_id: str

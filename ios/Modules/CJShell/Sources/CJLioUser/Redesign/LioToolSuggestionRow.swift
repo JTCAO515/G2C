@@ -58,7 +58,8 @@ struct LioToolSuggestionRow: View {
             }
             .padding(.horizontal, LioTheme.Spacing.xxs)
             .frame(width: size)
-            .frame(minHeight: size, maxHeight: equalTiles ? .infinity : nil)
+            // #2693: in a filled tile the icon stays at the top; at accessibility sizes the names differ in lines.
+            .frame(minHeight: size, maxHeight: equalTiles ? .infinity : nil, alignment: equalTiles ? .top : .center)
             .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
         }
         .buttonStyle(.plain)
