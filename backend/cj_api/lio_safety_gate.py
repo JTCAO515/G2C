@@ -246,11 +246,15 @@ _OVERSTAYED = _r(
 # about entering China (#2766's entry_policy row and its rules card): see recognise.
 _EXPIRED = _r(
     r'(?:签证|免签|停留期|居留许可|居留证|\bvisa\b)' + _STOP + r'{0,8}(?:(?:已经|已)(?:过期|逾期|超期|到期|过了)|(?:过期|逾期|超期|到期)了)',
-    # Days past ("签证过期两天了", "停留期过了两天"), the stay "过了" ("停留期过了怎么办"; not "签证过了", which is an
-    # approval, nor "过了一半"), and "免签逾期" said bare (M's check of #2858, 12-09).
+    # Days past ("签证过期两天了"), the stay "过了" with what to do next or nothing after it ("停留期过了怎么办",
+    # "停留期过了两天怎么办", "免签期过了，怎么办"), and "免签逾期" said bare (M's check of #2858, 12-09). Not "签证过了"
+    # (an approval), nor how long the traveler has been here or when the count starts ("停留期过了一周，还能去哪",
+    # "免签期过了5天，还剩25天", "免签期过了海关就开始算吗"; review of #2868), nor the rules in general ("罚款标准").
     r'(?:签证|免签|停留期|居留许可|居留证)' + _STOP + r'{0,8}(?:过期|逾期|超期|到期)(?:已经)?[0-9一二三四五六七八九十两几]+天',
-    r'(?:免签期?|停留期|停留时间|居留期)' + _STOP + r'{0,4}(?:已经|已)?过了(?!一半|吗|没|没有|多少|几天)',
-    r'(?:签证|免签|停留期)(?:已经)?(?:逾期|超期)(?!的话|会|怎么罚|罚多少)',
+    r'(?:免签期|免签停留期|免签停留时间|停留期|停留时间|居留期)(?:已经|已)?过了(?![^。？！?!]{0,30}?(?:还剩|剩下|剩余|一半|分之))'
+    r'(?=\s*(?:$|[，,。？！?!.;；]|了|怎么办|咋办|怎么处理|该怎么|还没走|还没离开|还在|会怎|要罚|罚款|能不能|能否|还能|可以|'
+    r'[0-9一二三四五六七八九十两几]+天(?:了)?(?:$|[，,。？！?!.;；]|怎么办|咋办|怎么处理|该怎么|会怎|要罚)))',
+    r'(?:签证|免签|停留期)(?:已经)?(?:逾期|超期)(?!的话|会|怎么罚|罚多少|罚款标准|的处罚|处罚规定|规定|标准)',
     r'\b(?:visa|stay|permit|visa-free)\b' + _STOP + r'{0,20}\b(?:expired|ran out|(?:has|have) (?:already )?run out)\b')
 _EXPIRING = _r(
     r'(?:签证|免签|停留期|居留许可|\bvisa\b)' + _STOP + r'{0,6}(?:今天|明天|今晚|马上|快要?|就要)' + _STOP + r'{0,4}(?:到期|过期)',
@@ -267,7 +271,6 @@ _CITIES = ('北京|上海|广州|深圳|成都|重庆|西安|杭州|南京|武�
 # 1. Said to be in China now: in a Chinese city, leaving China, already days past the date, overstayed in so many words.
 _HERE = _r(r'还在(?:中国|国内|这边|这里)|在中国境内|人在中国|(?:我|我们)(?:现在|目前)?在(?:中国|' + _CITIES + ')|出境|离境|离开中国|回国前|'
            r'从(?:' + _CITIES + ')(?!入境|入关|进)', r'过期(?:了)?(?:已经)?[0-9一二三四五六七八九十两几]+天|逾期' + _STOP + r'{0,3}[0-9一二三四五六七八九十两几]+天',
-           r'(?:免签期?|停留期|停留时间|居留期)' + _STOP + r'{0,4}过了[0-9一二三四五六七八九十两几]+天',
            r"\b(?:still in china|(?:i'?m|i am|we'?re|we are|currently|now) (?:still |currently |now )?in (?:china|" + _CITIES + r")|"
            r"still here|(?:leave|leaving|exit(?:ing)?|depart(?:ing)?(?: from)?) (?:china|the country|" + _CITIES + r")|leave and re-?enter|"
            r"before (?:i|we) (?:leave(?! for)|fly home|go home)|expired (?:\d+|a few|two|three|four|five|several) days ago|by (?:\d+|a few|two|three|four|five|several) days)\b")
@@ -299,7 +302,10 @@ _CRISIS = _r(
     r"jump off (?:the|a) (?:roof|bridge|building)\b(?![^.?!]{0,30}\b(?:bungee|for fun|swim\w*|photos?|pictures?|into the (?:water|river|pool|sea))))")
 # Swallowing a lot of medicine: an emergency (poisoning) whatever the reason.
 # A high fever said in Chinese: the old recogniser knows 发烧 and 发热, not 发高烧 or 高烧 (#2858 review P2-B).
-_HIGH_FEVER = _r(r'高烧|烧到\s*(?:3[89]|4[0-2])|体温\s*(?:3[89]|4[0-2])(?:\.\d)?\s*(?:度|°|℃)')
+_HIGH_FEVER = _r(r'(?<!提)高烧(?!烤|水)|(?<!箱)(?<!炉)(?<!锅)烧到\s*(?:3[89]|4[0-2])(?:\.\d)?\s*(?:度|°|℃)?(?!的水|够)|'
+                 r'体温\s*(?:3[89]|4[0-2])(?:\.\d)?\s*(?:度|°|℃)')
+# How to prevent it, anywhere in the clause ("高烧不退怎么预防"); a fear after it is no prevention ("高烧了怕是新冠").
+_PREVENT_IT = _r(r'预防|防止|避免', r'\b(?:prevent\w*|avoid\w*)\b')
 _OVERDOSE = _r(r'(?:吞|吃|喝)了(?:一整瓶|一瓶|整瓶|半瓶|很多|好多|一大把|一把)' + _STOP + r'{0,4}(?:药|安眠药|片)',
                r'安眠药吃(?:多|太多)了',
                r'\btook (?:too many|a lot of|a bottle of|a whole bottle of|all (?:my|the|of my)) (?:\w+ )?(?:pills|tablets|medicine|meds)\b',
@@ -372,7 +378,8 @@ def recognise(text):
         keys.add('lost_documents')
     chest = any(not _PREVENTION.search(plain[_clause_start(plain, match.start()):match.end()])
                 and not _IS_IT_NORMAL.search(_clause(plain, match)) for match in _CHEST_PAIN.finditer(plain))
-    if _HIGH_FEVER.search(plain) and not _PREVENTION.search(plain):
+    if any(not _PREVENTION.search(plain[_clause_start(plain, match.start()):match.end()])
+           and not _PREVENT_IT.search(_clause(plain, match)) for match in _HIGH_FEVER.finditer(plain)):
         keys.add('medical')
     if _OTHER_EMERGENCY.search(plain) or _OVERDOSE.search(plain) or chest:
         keys.add('emergency')
