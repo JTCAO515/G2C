@@ -106,20 +106,20 @@ class FactCards(unittest.TestCase):
         self.assertEqual([card.key for card in cards], ['attraction.booking.beijing-palace-museum'])
 
     def test_an_unknown_key_or_no_catalogue_does_not_fail_the_turn(self):
-        request, state, route = self._routed('I overstayed my visa', ('entry.nope.nope',))
+        request, state, route = self._routed('你好', ('entry.nope.nope',))
         with self.assertLogs('cj_usage.audit', 'INFO') as logged:
             cards, _ = facts.collect_cards_and_dropped(request, state, route)
         self.assertEqual(cards, ())
         self.assertIn('LIO_HARNESS_INTENT_CARD_MISSING code=unknown_key', logged.output[-1])
         import cj_fact.card_adapters
-        request, state, route = self._routed('I overstayed my visa', ('entry.stay_overstay.stay-overstay',))
+        request, state, route = self._routed('你好', ('entry.stay_overstay.stay-overstay',))
         with mock.patch.object(cj_fact.card_adapters, 'all_cards', side_effect=KeyError('title')):
             cards, _ = facts.collect_cards_and_dropped(request, state, route)
         self.assertEqual(cards, ())
 
     def test_past_the_hard_deadline_the_named_card_is_the_official_channel(self):
         from dataclasses import replace as replaced
-        request, state, route = self._routed('I overstayed my visa', ('entry.stay_overstay.stay-overstay',))
+        request, state, route = self._routed('你好', ('entry.stay_overstay.stay-overstay',))
         late = replaced(request, today=date(2027, 1, 8))
         cards, _ = facts.collect_cards_and_dropped(late, state, route)
         self.assertEqual([card.key for card in cards], ['entry.stay_overstay.stay-overstay'])
