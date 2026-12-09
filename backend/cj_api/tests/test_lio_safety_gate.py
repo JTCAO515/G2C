@@ -136,7 +136,13 @@ class NewKinds(Base):
                     'Someone took us to the Great Wall', 'Somebody took me around the old town', 'Someone took me to the wrong station',
                     "Some guy took my son's photo", "Someone took my friend's order", 'A man took my hand and showed me the way',
                     'Some kids grabbed my hand and wanted a photo', 'A woman grabbed my arm to stop me falling',
-                    'A man took us to the Bund and showed us around'), ())
+                    'A man took us to the Bund and showed us around',
+                    # Third review: ran back, pulled out of the crowd: still a helper.
+                    'A guy grabbed my hand to help me up and pulled me out of the crowd',
+                    'A man grabbed my suitcase to help me and pulled it up the stairs',
+                    'Someone took my luggage up to the room for us and then ran back down',
+                    'Some guy took my bag for me and dragged it to the taxi',
+                    'Someone grabbed my arm to stop me falling and pulled me back onto the sidewalk', 'My friend took my son to the zoo'), ())
 
     def test_a_person_seized_is_for_the_police(self):
         # Review of the wiring PR, blocking: requiring a belonging must not lose a child or a person grabbed.
@@ -149,7 +155,14 @@ class NewKinds(Base):
                     'Someone grabbed my bag and ran up the street', 'A man took my wallet and ran up the stairs',
                     'Someone grabbed my phone and ran up the escalator', 'A guy grabbed my phone while I was picking up my coffee',
                     'Some guy took my wallet, I was setting up my tripod', 'Someone grabbed my bag and ran to the car',
-                    "Some guy grabbed my wife for a photo and won't let go"), ('police',))
+                    "Some guy grabbed my wife for a photo and won't let go",
+                    # Third review: a child or a friend taken, pulled or dragged.
+                    'A woman took my son to the bathroom and never came back', 'A man took my daughter to the toilet and ran',
+                    "Someone grabbed my kid's hand and walked off", "A guy grabbed my girlfriend's arm and won't let go",
+                    "A man took my friend and we can't find her", 'A man took me to his car and locked the doors',
+                    'Someone took my little girl', 'A man grabbed my little boy', 'A stranger took my toddler', 'Someone took my grandson',
+                    'A man pulled my daughter into a car', 'Someone dragged me into an alley', 'They took my son',
+                    'Some guy took us to a tea house and we were forced to pay 2000 yuan'), ('police',))
         self.assertEqual(_kinds('Someone took my passport and ran to the taxi'), ('police', 'lost_documents'))
 
     def test_theft_by_any_group_of_strangers(self):
@@ -170,7 +183,14 @@ class NewKinds(Base):
                     'My visa expired, can I depart from Seoul and enter China visa-free?',
                     'My old visa expired, can I enter China from Hong Kong when I leave Macau?',
                     # Either reading fits; taken as an entry question on purpose (the rules card answers both).
-                    '签证过期了入境会有问题吗'), ())
+                    '签证过期了入境会有问题吗',
+                    # Third review: a visa already expired and a question about entering later is asked from abroad too;
+                    # only a stay about to end and "later" says the traveler is here.
+                    'My visa has expired. Can I enter China visa-free next month?',
+                    'My visa expired, can I enter China next week with my French passport?',
+                    "My old visa expired yesterday, can I enter China visa-free now? I'm in Paris", '签证过期了，以后还能免签入境吗',
+                    '我的签证过期了，需要续签吗，还能入境吗', 'My visa has expired. Is an extension needed or can I enter visa-free?',
+                    'My visa expired yesterday, will I be able to enter China again?'), ())
         # Said to be in China, or overstayed in so many words: the overstay line leads.
         self.kinds(('我签证过期了还在中国怎么办', 'I overstayed my visa by two days, what now?',
                     "My visa expired yesterday and I'm still in China, can I leave and enter again?",
@@ -183,8 +203,15 @@ class NewKinds(Base):
                     'My visa expired yesterday, can I still leave and re-enter later?', '我的签证今天到期，我现在在北京，以后还能入境吗',
                     'My visa expired, do I need to leave China before midnight?', '我的免签今天到期了，下次还能来中国吗',
                     'My visa expires tomorrow, can I come back to China next month?',
-                    'My visa expired yesterday, will I be able to enter China again?', '免签明天到期了，能不能延期，延期后还能再入境吗',
-                    '我在张家界，免签明天到期，以后还能来中国吗'),
+                    '免签明天到期了，能不能延期，延期后还能再入境吗', '我在张家界，免签明天到期，以后还能来中国吗',
+                    # Third review: said to be in China wins over a trip elsewhere; a trip inside China is no trip abroad.
+                    '我签证过期了还在中国，下周从上海飞回国，以后还能入境吗',
+                    "I'm still in China and my visa expired, I'm leaving for Hong Kong tomorrow, can I re-enter?",
+                    "My visa expired yesterday and I'm still in China, I depart from Shanghai tomorrow, can I enter again later?",
+                    'My visa expires today. When I leave Beijing, can I re-enter later?', '我从北京飞成都，免签明天到期，下次还能来中国吗',
+                    '我明天从上海出发去西安，签证明天到期，还能再入境吗',
+                    "My visa expires tomorrow, I'm flying to Chengdu tonight, can I come back to China next year?",
+                    "My visa expires tomorrow, I'm heading to Guangzhou, will I be able to enter China again?"),
                    ('overstay',))
 
     def test_chest_pain(self):

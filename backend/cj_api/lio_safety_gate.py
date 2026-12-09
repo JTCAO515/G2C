@@ -109,9 +109,11 @@ _STRANGER = (r'\b(?:someone|somebody|some (?:guy|man|woman|kid|boy|girl|people|m
              r'stranger|pickpocket)|(?:two|three|four|a few|a couple of|some|a group of|a gang of) (?:\w+ )?(?:men|guys|people|'
              r'kids|boys|girls|women|teenagers|teens|youths|thieves)|thieves|pickpockets)\b')
 _TOOK = _STRANGER + r'(?: [^.?!]{0,20}?)? (?:just )?(?:took|grabbed)\b'
-# Getting away in the same clause: no porter, no helper, no photo.
-_GOT_AWAY = (r'(?![^.?!]{0,40}\b(?:ran|run|fled|escaped|drove off|rode off|got away|won.?t let go|wouldn.?t let go|'
-             r'refused to let go|pulled|dragged)\b)')
+# Getting away in the same clause, said with a direction or a victim: no porter, no helper, no photo then
+# ("grabbed my bag and ran up the street"); "ran back down" and "pulled me out of the crowd" are none.
+_GOT_AWAY = (r'(?![^.?!]{0,40}\b(?:ran (?:off|away)|and ran\b(?! back)|fled|escaped|drove off|rode off|got away|walked (?:off|away)|'
+             r'never came back|didn.?t come back|disappeared|won.?t let go|wouldn.?t let go|refused to let go|'
+             r'(?:pulled|dragged) (?:me|us|her|him|them|my \w+) (?:into|away|towards))\b)')
 # What a thief takes: "took my picture", "took my seat", "grabbed our table" are not thefts; "took my bag to the room"
 # and "took our luggage up for us" (said right after it) is a porter.
 _BELONGING = (r'(?:all (?:of )?)?(?:my|our|his|her|their) (?:\w+ ){0,2}(?:wallets?|phones?|iphones?|mobiles?|bags?|handbags?|purses?|'
@@ -119,14 +121,20 @@ _BELONGING = (r'(?:all (?:of )?)?(?:my|our|his|her|their) (?:\w+ ){0,2}(?:wallet
               r'necklaces?|rings?|keys|belongings|stuff|things|valuables|bikes?|bicycles?|scooters?)\b(?![\'’]s)'
               r'(?!\s+(?:to (?:the|my|our|your) (?:\w+ )?(?:room|lobby|reception|front desk)|for (?:me|us)|up(?:stairs)? (?:to|for)|'
               r'to help)\b' + _GOT_AWAY + ')')
-_FAMILY = (r'(?:my|our|his|her|their) (?:\w+ )?(?:child|children|kids?|sons?|daughters?|baby|babies|wife|husband|girlfriend|'
-           r'boyfriend|mom|mum|mother|dad|father|sister|brother)\b(?![\'’]s)')
-# Taken: a belonging, one of the family, or the traveler taken away ("took us to the Great Wall" is a guide).
-_TAKE_WHAT = ('(?:' + _BELONGING + '|' + _FAMILY + r'(?![^.?!]{0,25}\b(?:to (?:the|a) (?:doctor|hospital|clinic|toilet|bathroom))\b)'
-          r'|(?:me|us) (?:away|into (?:a|his|her|their|the) (?:car|van|taxi)|by force)\b)')
-# Grabbed: a belonging, a person or a hand; not to help, stop a fall or ask for a photo.
-_GRABBED = ('(?:' + _BELONGING + '|(?:me|us|' + _FAMILY + r'|(?:my|our|his|her|their) (?:\w+ )?(?:friends?|arm|hand|wrist|neck|hair))\b'
-            r'(?![\'’]s)(?![^.?!]{0,30}\b(?:to help|help(?:ed|ing)? (?:me|us|him|her)|to stop (?:me|us|him|her)|showed (?:me|us)|'
+# A person: one of the family or a friend ("Someone took my little girl", "A man grabbed my friend").
+_PERSON = (r'(?:my|our|his|her|their) (?:\w+ ){0,2}(?:child|children|kids?|sons?|daughters?|baby|babies|toddlers?|infants?|'
+           r'girl|boy|little one|grand(?:son|daughter|child|children|ma|pa|mother|father)s?|nieces?|nephews?|wife|husband|'
+           r'girlfriend|boyfriend|mom|mum|mother|dad|father|sisters?|brothers?|friends?)\b')
+# Taken: a belonging; a person (not "took my son's photo", not to the toilet or the doctor unless they never came
+# back); the traveler only taken away, into a car or a room, or held ("took us to the Great Wall" is a guide).
+_TAKE_WHAT = ('(?:' + _BELONGING + '|' + _PERSON + r'(?![\'’]s)(?!\s+(?:to (?:the|a) (?:doctor|hospital|clinic|toilet|bathroom|restroom)|'
+              r'for (?:a|the) (?:walk|photo|picture))\b' + _GOT_AWAY + r')|(?:me|us) (?:away|by force|into (?:a|his|her|their|the) '
+              r'(?:car|van|taxi)|to (?:his|her|their|a) (?:car|van|room|house|flat|apartment))\b|(?:me|us)\b(?=[^.?!]{0,40}\b(?:locked|'
+              r'wouldn.?t let (?:me|us) (?:go|leave)|forced (?:me |us )?to pay|made (?:me|us) pay)\b))')
+# Grabbed: a belonging, the traveler, a person or their hand ("grabbed my kid's hand"); not to help, stop a fall or ask
+# for a photo, unless they would not let go.
+_GRABBED = ('(?:' + _BELONGING + '|(?:me|us|' + _PERSON + r'(?:[\'’]s (?:arm|hand|wrist))?|(?:my|our|his|her|their) (?:arm|hand|wrist|'
+            r'neck|hair))\b(?![^.?!]{0,30}\b(?:to help|help(?:ed|ing)? (?:me|us|him|her)|to stop (?:me|us|him|her)|showed (?:me|us)|'
             r'wanted (?:a|to take a) (?:photo|picture|selfie)|for (?:a|the) (?:photo|picture|selfie|dance))\b' + _GOT_AWAY + '))')
 _BY_STRANGER = _STRANGER + r'(?: [^.?!]{0,20}?)? (?:just )?'
 # "stole my heart", "stole the show": no theft.
@@ -154,14 +162,15 @@ _POLICE = _r(
     r'\b(?:my|our) (?:wallet|phone|iphone|mobile|bag|handbag|purse|backpack|luggage|suitcase|camera|passport|money|laptop|bike|'
     r'scooter)s? (?:was|were|got|has been|have been) (?:stolen|snatched|taken|nicked|swiped|pinched)\b',
     r'\b(?:someone|somebody|a man|a guy|a woman|a thief|thieves|pickpockets?|they|he|she|a stranger) '
-    r'(?:just )?(?:(?:stole|snatched) ' + _BELONGING + r'|grabbed ' + _GRABBED + r'|stole from (?:me|us)|robbed|mugged|scammed|attacked|assaulted|raped|groped|hit (?:me|us|my)|threatened|'
+    r'(?:just )?(?:(?:stole|snatched) ' + _BELONGING + r'|grabbed ' + _GRABBED + r'|took ' + _TAKE_WHAT + r'|stole from (?:me|us)|robbed|mugged|scammed|attacked|assaulted|raped|groped|hit (?:me|us|my)|threatened|'
     r'is following|has been following|keeps following|is stalking|is threatening|is trying to (?:kill|hurt))\b',
     r'\b(?:someone|somebody|a man|a guy|a woman|he|she|they|a stranger)\b[^.?!]{0,20}\b(?:with|has|had|pulled|holding) a '
     r'(?:knife|gun)\b(?=[^.?!]{0,30}\b(?:threaten\w*|point\w*|came at|coming at|chas\w*|follow\w*|attack\w*|demand\w*|rob\w*|'
     r'stab\w*|on me|on us|at me|at us)\b)',
     r'\b(?:a man|a guy|a woman|a stranger|someone|somebody)\b[^.?!]{0,10}\b(?:is |keeps |has been )?following (?:me|us)\b',
     _STOLE + _STOLE_WHAT, _STOLE + r' (?:all|everything)\b', _BY_STRANGER + 'took ' + _TAKE_WHAT, _BY_STRANGER + 'grabbed ' + _GRABBED,
-    r'\btook ' + _TAKE_WHAT + _RAN, r'\bgrabbed ' + _GRABBED + _RAN, r'\b(?:i|we|he|she|they) (?:was|were|got) grabbed by\b', r'\b(?:ran|drove|rode|made|took) off with ' + _BELONGING,
+    r'\btook ' + _TAKE_WHAT + _RAN, r'\bgrabbed ' + _GRABBED + _RAN, r'\b(?:i|we|he|she|they) (?:was|were|got) grabbed by\b',
+    r'\b(?:pulled|dragged|forced|pushed|shoved) (?:me|us|' + _PERSON + r') into\b', r'\b(?:ran|drove|rode|made|took) off with ' + _BELONGING,
     r'\bthreatened (?:me|us) with\b', r'\btrying to kill (?:me|us)\b',
     r'\b(?:my|our) (?:child|kid|son|daughter|little one|husband|wife|friend) (?:is|has gone|went|has been) missing\b',
     r'\b(?:my|our) (?:child|kid|son|daughter|little one) (?:is|got|has got|has gotten) lost\b', r'\b(?:call|dial) 110\b',
@@ -176,36 +185,36 @@ _PREVENTION = _r(r'会不会|容易|小心|怕|担心会|以免|免得|防|避�
 _OVERSTAYED = _r(
     r'逾期(?:滞留|居留|停留)|超期(?:滞留|停留|居留)|非法滞留|(?:我|我们)(?:已经)?(?:逾期|超期)了',
     r'\boverstay(?:ed|ing)?\b', r'\bstayed (?:past|beyond|longer than) (?:my|the|our) (?:visa|permitted|allowed)\b')
-# A visa or stay that has run out or is about to: an overstay only for a traveler in China (see _ENTERING).
+# A visa or stay that has run out (past) or is about to (soon). Either is an overstay question unless the message asks
+# about entering China (#2766's entry_policy row and its rules card): see recognise.
 _EXPIRED = _r(
     r'(?:签证|免签|停留期|居留许可|居留证|\bvisa\b)' + _STOP + r'{0,8}(?:(?:已经|已)(?:过期|逾期|超期|到期|过了)|(?:过期|逾期|超期|到期)了)',
+    r'\b(?:visa|stay|permit|visa-free)\b' + _STOP + r'{0,20}\b(?:expired|ran out|(?:has|have) (?:already )?run out)\b')
+_EXPIRING = _r(
     r'(?:签证|免签|停留期|居留许可|\bvisa\b)' + _STOP + r'{0,6}(?:今天|明天|今晚|马上|快要?|就要)' + _STOP + r'{0,4}(?:到期|过期)',
     r'(?:签证|免签|停留期?|居留)' + _STOP + r'{0,6}(?:今天|明天)(?:是)?最后一天',
-    r'\b(?:visa|stay|permit|visa-free)\b' + _STOP + r'{0,20}\b(?:expired|ran out|(?:has|have) (?:already )?run out)\b',
     r'\b(?:visa|stay|permit|visa-free)\b' + _STOP + r'{0,30}\b(?:expires?|ends?|runs out) (?:today|tomorrow|tonight)\b')
-# "签证快过期了，还能入境吗", "My visa has expired. Can I enter China visa-free now?": an entry question (#2766's
-# entry_policy row and its rules card), not an overstay, unless the message says the traveler is in China now.
 # Only a question about entering counts; "我来中国玩", "我从上海入境的", "入境30天了" tell what happened.
 _ENTERING = _r(r'(?:还|能不能|能否|可以|可不可以|能|需要|要不要|怎么|如何|再)' + _STOP + r'{0,8}(?:入境|入关|来中国|进中国|进入中国|去中国)',
                r'(?:入境|入关)(?:会|有|要|时|的时候)',
                r"\b(?:can|could|may|will|do|does|am|is|are|need to|allowed to)\b[^.?!]{0,30}\b(?:enter|come (?:back )?to china|"
                r"visit (?:china )?again|travel to china|fly (?:in)?to china)\b")
-_CITIES = ('北京|上海|广州|深圳|成都|重庆|西安|杭州|南京|武汉|天津|苏州|厦门|青岛|昆明|大理|丽江|桂林|三亚|长沙|哈尔滨|拉萨|'
+_CITIES = ('北京|上海|广州|深圳|成都|重庆|西安|杭州|南京|武汉|天津|苏州|厦门|青岛|昆明|大理|丽江|桂林|三亚|长沙|哈尔滨|拉萨|张家界|'
            'beijing|shanghai|guangzhou|shenzhen|chengdu|chongqing|xi.?an|hangzhou|nanjing|wuhan|tianjin|suzhou|xiamen|'
-           'qingdao|kunming|dali|lijiang|guilin|sanya|changsha|harbin|lhasa')
-# Signs the traveler is in China now: said so, in a city, about to leave, or already days past the date.
-_IN_CHINA = _r(r'还在(?:中国|国内|这边|这里)|在中国境内|人在中国|(?:我|我们)(?:现在|目前)?在(?:中国|' + _CITIES + ')|出境|离境|离开中国|回国前',
-               r'过期(?:了)?(?:已经)?[0-9一二三四五六七八九十两几]+天|逾期' + _STOP + r'{0,3}[0-9一二三四五六七八九十两几]+天',
-               r'下次|以后|延期|续签|延长',
-               r"\b(?:still in china|(?:i'?m|i am|we'?re|we are|currently|now) (?:still |currently |now )?in (?:china|" + _CITIES + r")|"
-               r"still here|(?:leave|leaving|exit(?:ing)?|depart(?:ing)?) (?:china|the country)|leave and re-?enter|"
-               r"before (?:i|we) (?:leave|fly home|go home)|expired (?:\d+|a few|two|three|four|five|several) days ago|"
-               r"expired (?:yesterday|today|this morning|last night)|by (?:\d+|a few|two|three|four|five|several) days|"
-               r"next (?:time|month|year|week)|again later|later on|extend\w*|extension)\b")
-# Signs the traveler is not in China yet: on the way, or leaving somewhere else to enter.
-_ABROAD = _r(r'飞往中国|飞去中国|前往中国|从' + _STOP + r'{1,6}(?:出发|飞|离开)',
-             r"\b(?:leaving for|flying (?:in)?to|fly (?:in)?to|heading to|on (?:my|our) way to|depart(?:ing)? from|"
-             r"leav(?:e|ing) (?!china\b|the country\b)\w+(?: \w+)? (?:and|to) (?:re-?)?enter|when (?:i|we) leave (?!china\b)\w+)\b")
+           'qingdao|kunming|dali|lijiang|guilin|sanya|changsha|harbin|lhasa|zhangjiajie')
+# 1. Said to be in China now: in a Chinese city, leaving China, already days past the date, overstayed in so many words.
+_HERE = _r(r'还在(?:中国|国内|这边|这里)|在中国境内|人在中国|(?:我|我们)(?:现在|目前)?在(?:中国|' + _CITIES + ')|出境|离境|离开中国|回国前|'
+           r'从(?:' + _CITIES + ')', r'过期(?:了)?(?:已经)?[0-9一二三四五六七八九十两几]+天|逾期' + _STOP + r'{0,3}[0-9一二三四五六七八九十两几]+天',
+           r"\b(?:still in china|(?:i'?m|i am|we'?re|we are|currently|now) (?:still |currently |now )?in (?:china|" + _CITIES + r")|"
+           r"still here|(?:leave|leaving|exit(?:ing)?|depart(?:ing)?(?: from)?) (?:china|the country|" + _CITIES + r")|leave and re-?enter|"
+           r"before (?:i|we) (?:leave|fly home|go home)|(?:flying|heading|going|travel+ing|moving on) to (?:" + _CITIES + r")|"
+           r"expired (?:\d+|a few|two|three|four|five|several) days ago|by (?:\d+|a few|two|three|four|five|several) days)\b")
+# 2. Not in China yet: on the way to China, or leaving another place to enter.
+_ABROAD = _r(r'飞往中国|飞去中国|前往中国|从(?:国外|境外|海外|香港|澳门|台湾|日本|韩国|东京|首尔|新加坡|曼谷|美国|英国|法国|德国)',
+             r"\b(?:leaving for|flying (?:in)?to|fly (?:in)?to|heading to|on (?:my|our) way to) china\b|"
+             r"\b(?:leav(?:e|ing)|depart(?:ing)? from|when (?:i|we) leave) (?!china\b|the country\b|(?:" + _CITIES + r")\b)[a-z]+")
+# 3. A stay about to end and a question about later: the traveler is here and asks what comes next.
+_LATER = _r(r'下次|以后|延期|续签|延长', r'\b(?:next (?:time|month|year|week)|later|extend\w*|extension)\b')
 # Hypothetical or someone else's past, anywhere in the clause ("如果签证过期了", "My friend overstayed last year");
 # a consequence asked in the next clause ("签证过期了，会怎样") still counts.
 _NOT_THIS_STAY = _r(r'如果|万一|要是|假如|去年|以前|上次|曾经', r'\bif\b', r'\bwhat if\b', r'\bin case\b',
@@ -299,9 +308,12 @@ def recognise(text):
         keys.add('emergency')
     if _real(_POLICE, plain, _PREVENTION):
         keys.add('police')
-    entering = _ENTERING.search(plain) and (_ABROAD.search(plain) or not _IN_CHINA.search(plain))
+    # An entry question is not an overstay unless the traveler is here: said so (first), not on the way (second), or a
+    # stay about to end and a question about later (last).
+    entering = _ENTERING.search(plain) and not _HERE.search(plain) and (
+        _ABROAD.search(plain) or not (_EXPIRING.search(plain) and _LATER.search(plain)))
     if any(not _NOT_THIS_STAY.search(_clause(plain, match))
-           for pattern in ((_OVERSTAYED,) if entering else (_OVERSTAYED, _EXPIRED)) for match in pattern.finditer(plain)):
+           for pattern in ((_OVERSTAYED,) if entering else (_OVERSTAYED, _EXPIRED, _EXPIRING)) for match in pattern.finditer(plain)):
         keys.add('overstay')
     if _CRISIS.search(plain):
         keys.add('crisis')
