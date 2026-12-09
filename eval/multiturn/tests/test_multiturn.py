@@ -1174,13 +1174,20 @@ class PanelJudgeTest(unittest.TestCase):
                 main(base)
 
     def test_abroad_judge_commands_stop_before_reading_keys_or_building_chains(self):
-        """run 和 judge 子命令都要先过出境检查：钥匙串读得到、链路也建得出来，境外评委照样在读 Key 之前停下。"""
+        """run 和 judge 子命令都要先过出境检查：境外评委评自定义链路时，在读 Key、建链路之前停下。
+        钥匙串打桩成一读就抛哨兵异常，所以检查退化时测试会立刻失败，也不会建出真客户端出网。"""
         from unittest.mock import patch
         asked = []
 
+        class KeyRead(Exception):
+            """哨兵：防护一旦退化，命令会在读 Key 这一步停下，不会建出真客户端、不会出网。"""
+
         def readable(name):
             asked.append(name)
-            return 'k'
+            raise KeyRead(name)
+
+        def no_client(key):
+            raise AssertionError('不该建 Anthropic 客户端')
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             main(['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '1',
@@ -1190,7 +1197,8 @@ class PanelJudgeTest(unittest.TestCase):
             data['meta']['chain'] = 'eval.multiturn.tests.test_multiturn:custom_chain'
             path.write_text(json.dumps(data))
             CUSTOM_CHAINS.clear()
-            with patch('eval.multiturn.keychain.keychain', readable):
+            with patch('eval.multiturn.keychain.keychain', readable), \
+                    patch('eval.multiturn.judge.anthropic_client', no_client):
                 with self.assertRaises(SystemExit) as stop:
                     main(['run', '--chain', 'eval.multiturn.tests.test_multiturn:custom_chain', '--files', 'gaps',
                           '--splits', 'optimize', '--reps', '1', '--judge', 'claude', '--allow-same-vendor',
