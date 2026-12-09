@@ -665,6 +665,7 @@ struct LioRoadbookView: View {
                     Label("\(item.title)  \(phone)", systemImage: "phone.fill").font(.subheadline.weight(.semibold))
                         .frame(minHeight: 44, alignment: .leading)
                 }
+                .lioExternalLink()
             } else {
                 Text(item.title).font(.subheadline.weight(.semibold))
             }

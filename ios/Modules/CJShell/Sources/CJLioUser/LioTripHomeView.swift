@@ -626,7 +626,7 @@ struct LioTripHome: View {
                         .frame(minHeight: 44, alignment: .leading)
                         .contentShape(Rectangle())
                 }
-                .foregroundStyle(LioTheme.vermilion)
+                .lioExternalLink()
                 .accessibilityIdentifier("lio.trip-home.source.\(key).\(index)")
             }
         }
@@ -717,7 +717,7 @@ struct LioTripHome: View {
                         .frame(minHeight: 44, alignment: .leading)
                         .contentShape(Rectangle())
                 }
-                .foregroundStyle(LioTheme.vermilion)
+                .lioExternalLink()
                 .accessibilityIdentifier("lio.trip-home.steps.button.\(item.id)")
             }
         }
