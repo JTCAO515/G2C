@@ -20,7 +20,7 @@ class Quote(unittest.TestCase):
     def test_exact_and_folded_quotes_are_found(self):
         cases = (
             ('我对花生过敏', TURNS[0]), ('我喜欢慢节奏的旅行', TURNS[1]), ('I prefer slow trips', TURNS[2]),
-            ('i PREFER slow trips', TURNS[2]), ('she is 78', TURNS[2]), ("we're vegetarian no meat", TURNS[3]),
+            ('i PREFER slow trips', TURNS[2]), ('she is 78', TURNS[2]), ("we're vegetarian -- no meat", TURNS[3]),
             ('We’re vegetarian', TURNS[3]), ('一个5岁，一个8岁', TURNS[4]), ('一个５岁，一个８岁', TURNS[4]),
             ('5、8岁', '孩子分别5、8岁'), ('3,500米', '海拔3,500米'), ('每天走1.5公里', '我每天走1.5公里就累'),
             ('café', 'un cafe\u0301 noir'), ('cafe\u0301', 'un café noir'), ('½kg', '每天½kg水果'),
@@ -84,16 +84,74 @@ class Quote(unittest.TestCase):
             ('no spicy food', 'No. Spicy food is fine'), ('vegetarian', 'non–vegetarian'),
             ('vegetarian', 'non\u00advegetarian'),
             ('स्वाद', 'खाना बेस्वाद है'), ('हारी', 'मैं मांसाहारी हूँ'), ('spicy', 'non‒spicy'),
-            ('Mr Smith', 'Mr. Smith'),
+            ('Mr Smith', 'Mr. Smith'),   # the cost of the full-stop rule: any dot between two words is a stop
             # stops (reminders 594): a quote never joins across a comma or other stop mark, in Chinese or English
             ('不辣', '不，辣的可以'), ('no spicy', 'No, spicy is fine'), ('不辣', '不、辣的也行'),
             ('我不太能走楼梯膝盖不好', TURNS[5]), ('一个５岁一个８岁', TURNS[4]), ('no meat please', "no meat, please"),
-            ('5,8岁', '孩子分别5、8岁'),   # the cost of the full-stop rule: a dot then a capital ends a sentence
+            ('5,8岁', '孩子分别5、8岁'),
         )
         for quote, turn in made_up:
             with self.subTest(quote=quote, turn=turn):
                 self.assertFalse(verified(quote, turn))
                 self.assertEqual(locate(quote, turn), ())
+
+    def test_ellipsis_dash_and_colon_are_stops(self):
+        # Reminders 654: an ellipsis, a dash or a colon is a stop like a comma (594); a quote that joins across one is
+        # rejected, and one that carries a stop at the same place is found.
+        rejected = (
+            ('不辣', '不……辣的可以'), ('不辣的可以', '不……辣的可以'), ('不辣', '不...辣的可以'), ('不辣', '不…辣'),
+            ('No spicy is fine', 'No — spicy is fine'), ('No spicy is fine', 'No—spicy is fine'),
+            ('No spicy', 'No – spicy is fine'), ('No spicy', 'No - spicy is fine'), ('no spicy', 'no -- spicy'),
+            ('不辣', '不——辣的可以'), ('不辣', '不—辣'), ('不辣', '不―辣'), ('不辣', '不⸺辣'),
+            ("we're vegetarian no meat", TURNS[3]),
+            ('不辣', '不：辣的可以'), ('不辣', '不:辣'), ('不辣', '不﹕辣'), ('no spicy', 'No: spicy is fine'),
+            ('35 people', 'we are 3 - 5 people'), ('3 5 people', 'we are 3 — 5 people'),   # a range keeps its gap; an em dash stops
+            # dashes written without space, several in a row, beside a tab, or between two Chinese characters (review)
+            ('No spicy is fine', 'No--spicy is fine'), ('no spicy', 'no---spicy'), ('no spicy', 'no‐‐spicy'),
+            ('不辣', '不--辣的可以'), ('vegetarian no meat', 'vegetarian--no meat'), ('No spicy', 'No\t-\tspicy'),
+            ('不辣', '不-辣'), ('不辣', '不－辣'), ('不辣', '不〜辣'), ('北京上海', '北京-上海'),
+            ('记住我喜欢慢节奏的旅行', TURNS[1]),
+        )
+        for quote, turn in rejected:
+            with self.subTest(quote=quote, turn=turn):
+                self.assertFalse(verified(quote, turn))
+        found = (
+            ('不……辣的可以', '不……辣的可以'), ('不，辣的可以', '不……辣的可以'), ('不...辣的可以', '不……辣的可以'),
+            ('No — spicy is fine', 'No — spicy is fine'), ('No, spicy is fine', 'No — spicy is fine'),
+            ('不——辣的可以', '不——辣的可以'), ('不：辣的可以', '不：辣的可以'), ('记住：我喜欢', TURNS[1]),
+            ('辣的可以', '不……辣的可以'),
+            ('non-vegetarian', 'I eat non-vegetarian food'), ('3-5天', '玩3-5天'),   # a hyphen alone joins, as before
+            # between two digits a dash with space is a range, not a stop (reminders 674)
+            ('3 - 5 people', 'we are 3 - 5 people'), ('3-5 people', 'we are 3 - 5 people'),
+            ('3 – 5 people', 'we are 3-5 people'), ('3-5人', '我们3 – 5人'), ('3 -- 5 people', 'we are 3 -- 5 people'),
+            ('No--spicy is fine', 'No--spicy is fine'), ('不--辣的可以', '不--辣的可以'), ('北京-上海', '北京-上海'),
+            ('COVID-19', 'I had COVID-19 last year'), ('Wi-Fi', 'Is there Wi-Fi?'), ('2019-2020', 'in 2019 – 2020'),
+        )
+        for quote, turn in found:
+            with self.subTest(quote=quote, turn=turn):
+                self.assertTrue(verified(quote, turn))
+
+    def test_a_colon_between_digits_is_part_of_the_number(self):
+        for quote, turn in (('10:30出发', '明天10:30出发'), ('10:30出发', '明天10：30出发'), ('10：30', '明天10:30出发'),
+                            ('比例1:2', '比例1:2'), ('3,500米', '海拔3,500米')):
+            with self.subTest(quote=quote, turn=turn):
+                self.assertTrue(verified(quote, turn))
+        for quote, turn in (('1030出发', '明天10:30出发'), ('10:30', '10：：30'), ('10:30', '10: 30'),
+                            ('3，500米', '海拔3,500米')):
+            with self.subTest(quote=quote, turn=turn):
+                self.assertFalse(verified(quote, turn))
+
+    def test_every_form_of_a_stop_is_a_stop(self):
+        # Full-width, small, vertical and compatibility forms, other scripts' marks and every line break (second review
+        # of #2909): `不辣` never joins across any of them.
+        marks = ('，', '、', '。', '．', '｡', '､', '；', '？', '！', '﹐', '﹑', '﹒', '﹔', '﹖', '﹗', '︐', '︑', '︒', '︔', '︕',
+                 '︖', '‼', '⁉', '⁇', '\u037e', '\u2024', '‥', '…', '︙', '：', '﹕', '︓', '—', '―', '﹘', '︱', '⸺', '⸻',
+                 '\n', '\r', '\r\n', '\x0b', '\x0c', '\x85', '\u2028', '\u2029', '،', '؛', '؟', '۔', '।', '॥',
+                 ' ， ', '\u200b，\u200b', ' - ', ' – ', '\u3000—\u3000', '--', '---', '-', '－', '‐‐', '〜', '\t-\t')
+        for mark in marks:
+            with self.subTest(mark=repr(mark)):
+                self.assertFalse(verified('不辣', '不' + mark + '辣'))
+                self.assertTrue(verified('不' + mark + '辣', '不' + mark + '辣'))
 
     def test_random_edits_of_real_quotes_are_rejected(self):
         # Every one-character substitution or insertion of a letter or digit in a real quote is caught (fixed seed).

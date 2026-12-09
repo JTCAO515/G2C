@@ -161,10 +161,12 @@ import Testing
         #expect(throws: (any Error).self) { try fixture.store(scope: "guest").load() }
     }
 
-    @Test func theLongestDraftTheEditorAllowsFitsTheFileLimit() throws {
+    @Test func theLargestDraftTheEditorAllowsFitsTheFileLimit() throws {
         let fixture = Fixture()
         defer { fixture.removeDirectory() }
-        let longest = String(repeating: "😀", count: LocalSupportDraft.limit)
+        // Control characters are escaped six-fold in JSON: the worst case for the editor's byte limit.
+        let longest = String(repeating: "\u{1}", count: 400) + String(repeating: "👨‍👩‍👧‍👦", count: 600)
+        #expect(longest.count == LocalSupportDraft.limit && longest.utf8.count <= LocalSupportDraft.byteLimit)
         try fixture.store().save(longest)
         #expect(try fixture.store().load() == longest)
     }
