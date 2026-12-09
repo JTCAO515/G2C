@@ -30,9 +30,12 @@ struct LioArrivalInviteEntry: View {
         NavigationLink {
             LioArrivalInviteComposer(language: language)
         } label: {
-            Label(LioArrivalInviteCopy.title(language), systemImage: "envelope")
-                .lioTypeface(.body)
-                .frame(minHeight: 44)
+            // #2683: the same icon well as the other Me rows.
+            HStack(spacing: 12) {
+                LioMeRowIcon("envelope")
+                Text(LioArrivalInviteCopy.title(language)).lioTypeface(.body)
+            }
+            .frame(minHeight: 52)
         }
         .accessibilityIdentifier("lio.me.invite")
     }
