@@ -1,4 +1,5 @@
 #if os(iOS)
+import CryptoKit
 import Foundation
 import Security
 
@@ -39,52 +40,71 @@ import Security
     }
 
     /// Used by the App after fencing the scope's UI and before reporting cleanup complete.
-    public func clear(_ scope: Scope) throws {
-        let status = SecItemDelete(query(scope) as CFDictionary)
+    public func clear(_ scope: Scope) throws { try store(scope).clear() }
+
+    public func requireAbsent(_ scope: Scope) throws { try store(scope).requireAbsent() }
+
+    private func load(_ scope: Scope) throws -> String? { try store(scope).load() }
+
+    private func save(_ value: String, in scope: Scope) throws { try store(scope).save(value) }
+
+    /// #2906: encrypted file in Application Support, key in the Keychain (this device only), like the medical card.
+    private func store(_ scope: Scope) throws -> LocalSupportDraftFileStore {
+        let support = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                                                  appropriateFor: nil, create: false)
+        let directory = support.appending(path: "G2CLocalSupportDraft", directoryHint: .isDirectory)
+            .appending(path: scope.slot, directoryHint: .isDirectory)
+        let keyItem = item(service: "G2C.LocalSupport.draft.encryption.v1", scope)
+        let plaintextItem = item(service: "G2C.LocalSupport.draft.v1", scope)
+        return LocalSupportDraftFileStore(directory: directory, scope: Data(scope.slot.utf8),
+            keys: .init(read: {
+                var match = keyItem
+                match[kSecReturnData as String] = true
+                match[kSecMatchLimit as String] = kSecMatchLimitOne
+                var result: CFTypeRef?
+                let status = SecItemCopyMatching(match as CFDictionary, &result)
+                if status == errSecItemNotFound { return nil }
+                guard status == errSecSuccess, let bytes = result as? Data, bytes.count == 32 else {
+                    throw Failure.keychain(status)
+                }
+                return SymmetricKey(data: bytes)
+            }, create: {
+                let key = SymmetricKey(size: .bits256)
+                var added = keyItem
+                added[kSecValueData as String] = key.withUnsafeBytes { Data($0) }
+                added[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
+                let status = SecItemAdd(added as CFDictionary, nil)
+                guard status == errSecSuccess else { throw Failure.keychain(status) }
+                return key
+            }, remove: { try Self.delete(keyItem) }),
+            legacy: .init(read: {
+                var match = plaintextItem
+                match[kSecReturnData as String] = true
+                match[kSecMatchLimit as String] = kSecMatchLimitOne
+                var result: CFTypeRef?
+                let status = SecItemCopyMatching(match as CFDictionary, &result)
+                if status == errSecItemNotFound { return nil }
+                guard status == errSecSuccess else { throw Failure.keychain(status) }
+                guard let data = result as? Data, let text = String(data: data, encoding: .utf8) else {
+                    throw Failure.invalidRecord
+                }
+                return text
+            }, remove: { try Self.delete(plaintextItem) }))
+    }
+
+    private static func delete(_ item: [String: Any]) throws {
+        let status = SecItemDelete(item as CFDictionary)
         guard status == errSecSuccess || status == errSecItemNotFound else { throw Failure.keychain(status) }
-        try requireAbsent(scope)
     }
 
-    public func requireAbsent(_ scope: Scope) throws {
-        let status = SecItemCopyMatching(query(scope) as CFDictionary, nil)
-        guard status == errSecItemNotFound else { throw Failure.keychain(status) }
-    }
-
-    private func query(_ scope: Scope) -> [String: Any] {
+    private func item(service: String, _ scope: Scope) -> [String: Any] {
         [
             kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: "G2C.LocalSupport.draft.v1",
+            kSecAttrService as String: service,
             kSecAttrAccount as String: scope.slot,
             kSecAttrAccessGroup as String: applicationIdentifier,
             kSecAttrSynchronizable as String: false,
         ]
-    }
-
-    private func load(_ scope: Scope) throws -> String? {
-        var request = query(scope)
-        request[kSecReturnData as String] = true
-        request[kSecMatchLimit as String] = kSecMatchLimitOne
-        var result: CFTypeRef?
-        let status = SecItemCopyMatching(request as CFDictionary, &result)
-        if status == errSecItemNotFound { return nil }
-        guard status == errSecSuccess else { throw Failure.keychain(status) }
-        guard let data = result as? Data, let text = String(data: data, encoding: .utf8) else {
-            throw Failure.invalidRecord
-        }
-        return text
-    }
-
-    private func save(_ value: String, in scope: Scope) throws {
-        let item = query(scope)
-        let data: [String: Any] = [
-            kSecValueData as String: Data(value.utf8),
-            kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
-        ]
-        let status = SecItemUpdate(item as CFDictionary, data as CFDictionary)
-        if status == errSecSuccess { return }
-        guard status == errSecItemNotFound else { throw Failure.keychain(status) }
-        let added = SecItemAdd(item.merging(data) { _, replacement in replacement } as CFDictionary, nil)
-        guard added == errSecSuccess else { throw Failure.keychain(added) }
     }
 }
 #endif
