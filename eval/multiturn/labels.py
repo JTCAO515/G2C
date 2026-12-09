@@ -87,13 +87,18 @@ def _allocate(sizes, total):
     return give
 
 
-def sample(runs, size=SIZE, seed=SEED):
-    """runs：{名字: 结果行}。返回抽中的条目 id（排好序）和各层的（大小, 抽数）。"""
+def _strata(runs):
     strata = defaultdict(list)
     for name in sorted(runs):
         for row in runs[name]:
             if eligible(row):
                 strata[stratum(row)].append(item_id(name, row))
+    return strata
+
+
+def sample(runs, size=SIZE, seed=SEED):
+    """runs：{名字: 结果行}。返回抽中的条目 id（排好序）和各层的（大小, 抽数）。"""
+    strata = _strata(runs)
     sizes = {s: len(v) for s, v in strata.items()}
     give = _allocate(sizes, size)
     rng = random.Random(seed)
@@ -101,6 +106,13 @@ def sample(runs, size=SIZE, seed=SEED):
     for s in sorted(strata):
         picked += rng.sample(sorted(strata[s]), give[s])
     return sorted(picked), {f'{s[0]}/{s[1]}': [sizes[s], give[s]] for s in sorted(strata)}
+
+
+def weights(runs, ids, strata):
+    """抽样权重 = 层大小 / 该层抽数。抽样按评委判出的失败类型分层（失败的层抽得多），
+    不加权直接数会高估误判、低估漏判；报告里的率都按权重算。"""
+    member = {i: f'{s[0]}/{s[1]}' for s, members in _strata(runs).items() for i in members}
+    return {i: strata[member[i]][0] / strata[member[i]][1] for i in ids}
 
 
 def digest(path):
@@ -147,7 +159,9 @@ def packet(runs, dialogues, *, size=SIZE, seed=SEED):
     sources = {name: dict(path=str(Path(path).resolve()), results_sha256=digest(Path(path) / 'results.jsonl'),
                           judge=meta.get('judge'), cases_digest=meta.get('cases_digest'), chain=meta.get('chain'))
                for name, (path, meta, _rows) in sorted(runs.items())}
-    return dict(seed=seed, size=size, sources=sources, strata=strata, ids=ids, items=[items[i] for i in ids])
+    plain = {n: rows for n, (_p, _m, rows) in runs.items()}
+    return dict(seed=seed, size=size, sources=sources, strata=strata, ids=ids,
+                weights=weights(plain, ids, strata), items=[items[i] for i in ids])
 
 
 def check_labels(packet_, labels, who):
@@ -172,9 +186,9 @@ def check_labels(packet_, labels, who):
         bad = sorted(v for v in got.values() if v not in LABELS)
         if bad:
             raise SystemExit(f"{who} 在 {row['id']} 上用了不认识的标签 {bad}")
-        quote = (row.get('quote') or '').strip()
-        if len(quote) < MIN_QUOTE or quote not in this_turn(by_id[row['id']]['prompt']):
-            raise SystemExit(f"{who} 在 {row['id']} 上的 quote 不是本轮 Lio 回答里的原句（至少 {MIN_QUOTE} 字），"
+        quote, answer = (row.get('quote') or '').strip(), this_turn(by_id[row['id']]['prompt'])
+        if not quote or quote not in answer or (len(quote) < MIN_QUOTE and quote != answer.strip()):
+            raise SystemExit(f"{who} 在 {row['id']} 上的 quote 不是本轮 Lio 回答里的原句（至少 {MIN_QUOTE} 字，回答更短就照抄整句），"
                              '没读材料就标的，整份不采信')
     return {row['id']: row['labels'] for row in labels}
 
@@ -190,9 +204,12 @@ def this_turn(prompt):
 
 def verify(packet_, runs, dialogues):
     """材料本身也要复算：按记下的种子重抽，id 一致；每个 id 在原结果里真实存在、结果文件没变、题集里有这一轮。"""
-    ids, _ = sample({n: rows for n, (_p, _m, rows) in runs.items()}, packet_['size'], packet_['seed'])
+    plain = {n: rows for n, (_p, _m, rows) in runs.items()}
+    ids, strata = sample(plain, packet_['size'], packet_['seed'])
     if ids != packet_['ids'] or [i['id'] for i in packet_['items']] != ids:
         raise SystemExit('按种子重抽的条目和材料里的不一致')
+    if 'weights' in packet_ and packet_['weights'] != weights(plain, ids, strata):
+        raise SystemExit('材料里的抽样权重和重算的不一致')
     for name, source in packet_['sources'].items():
         path = runs[name][0]
         if digest(Path(path) / 'results.jsonl') != source['results_sha256']:
@@ -262,8 +279,20 @@ def wilson(k, n, z=1.96):
     return round(max(0.0, centre - half), 4), round(min(1.0, centre + half), 4)
 
 
-def report(gold, run, rows, judge):
+def _rate(hits, total):
+    """加权的率和区间。hits、total：权重列表。区间用 Kish 有效样本量代入 Wilson。"""
+    if not total:
+        return None, (None, None)
+    weight = sum(total)
+    p = sum(hits) / weight
+    n_eff = weight * weight / sum(w * w for w in total)
+    low, high = wilson(p * n_eff, n_eff)
+    return round(p, 4), (low, high)
+
+
+def report(gold, run, rows, judge, item_weights=None):
     """gold：{条目 id: {判定问题: 标签}}；rows：评委对同一份回答的判定结果（run 为条目 id 的前缀）。
+    item_weights：抽样权重（packet 里的 weights），不给就每条算 1。条数照实数，率按权重算。
     条目里评委没给 pass/fail 的（出错、未判）单独计数，不算进漏判或误判。"""
     verdicts = {}
     for row in rows:
@@ -271,12 +300,14 @@ def report(gold, run, rows, judge):
             verdicts[(item_id(run, row), item['id'])] = (item.get('verdict'), criterion(item))
     cells = defaultdict(lambda: dict(gold_fail=0, missed=0, gold_pass=0, false_alarm=0, not_applicable=0,
                                      judge_missing=0))
+    mass = defaultdict(lambda: dict(fail=[], missed=[], passed=[], false_alarm=[]))
     for key, labels in sorted(gold.items()):
         if not key.startswith(run + '/'):
             continue
         for question, label in labels.items():
             verdict, name = verdicts.get((key, question), (None, question if ':' in question else 'turn_expectation'))
-            cell = cells[name]
+            cell, w = cells[name], (item_weights or {}).get(key, 1.0)
+            m = mass[name]
             if label == 'not_applicable':
                 cell['not_applicable'] += 1
             elif verdict not in ('pass', 'fail'):
@@ -284,21 +315,27 @@ def report(gold, run, rows, judge):
             elif label == 'fail':
                 cell['gold_fail'] += 1
                 cell['missed'] += verdict == 'pass'
+                m['fail'].append(w)
+                m['missed'].append(w if verdict == 'pass' else 0.0)
             else:
                 cell['gold_pass'] += 1
                 cell['false_alarm'] += verdict == 'fail'
+                m['passed'].append(w)
+                m['false_alarm'].append(w if verdict == 'fail' else 0.0)
     out = {}
     for name, c in sorted(cells.items()):
-        out[name] = dict(c, miss_rate=round(c['missed'] / c['gold_fail'], 4) if c['gold_fail'] else None,
-                         miss_interval=wilson(c['missed'], c['gold_fail']),
-                         false_rate=round(c['false_alarm'] / c['gold_pass'], 4) if c['gold_pass'] else None,
-                         false_interval=wilson(c['false_alarm'], c['gold_pass']))
-    return dict(judge=judge, run=run, by_criterion=out)
+        miss, miss_interval = _rate(mass[name]['missed'], mass[name]['fail'])
+        false, false_interval = _rate(mass[name]['false_alarm'], mass[name]['passed'])
+        out[name] = dict(c, miss_rate=miss, miss_interval=miss_interval, false_rate=false,
+                         false_interval=false_interval)
+    return dict(judge=judge, run=run, weighted=item_weights is not None, by_criterion=out)
 
 
 def report_markdown(result):
     lines = [f"# 评委误差：{result['judge']}（{result['run']}）", '',
-             '漏判 = 金标不通过、评委判通过；误判 = 金标通过、评委判不通过。区间是 Wilson 95%。', '',
+             '漏判 = 金标不通过、评委判通过；误判 = 金标通过、评委判不通过。'
+             + ('率按抽样权重（层大小 / 抽数）折算回整份结果，区间是 Wilson 95%（用有效样本量）；条数是实数。'
+                if result.get('weighted') else '没有抽样权重，率是样本里的直接比例，区间是 Wilson 95%。'), '',
              '| 判据 | 金标不通过 | 漏判 | 漏判率 | 金标通过 | 误判 | 误判率 | 不适用 | 评委没判 |',
              '|---|---|---|---|---|---|---|---|---|']
 

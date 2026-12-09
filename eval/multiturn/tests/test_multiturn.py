@@ -1536,6 +1536,15 @@ class LabelsTest(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 lab.check_labels(made, labels, 'A')
 
+    def test_a_short_answer_can_be_quoted_whole(self):
+        from eval.multiturn.labels import check_labels
+        made = {'items': [{'id': 'x/d/r1/s1/t1', 'prompt': '## 本轮\n旅客：去哪\nLio：想去哪个城市？\n## 判定问题\n- id=expect：…',
+                           'questions': [{'id': 'expect'}]}]}
+        row = {'id': 'x/d/r1/s1/t1', 'labels': {'expect': 'pass'}}
+        self.assertTrue(check_labels(made, [dict(row, quote='想去哪个城市？')], 'A'))
+        with self.assertRaises(SystemExit):  # 短于 8 字又不是整句
+            check_labels(made, [dict(row, quote='哪个城市')], 'A')
+
     def test_agreement_gold_and_items_for_jt(self):
         from eval.multiturn.labels import agree, apply_jt
         a = {f'x/d{i}': {'followup:should_not': 'pass', 'expect': 'pass'} for i in range(40)}
@@ -1572,6 +1581,19 @@ class LabelsTest(unittest.TestCase):
                          (1, 0, 1, 1))
         low, high = follow['miss_interval']
         self.assertTrue(0 < low < 0.5 < high < 1)
+        # 加权：d1（漏判）权重 3、d3（判对）权重 1 → 漏判率 3/4；条数照实数
+        weighted = report(gold, 'x', rows, 'q', {'x/d1/r1/s1/t1': 3.0, 'x/d2/r1/s1/t1': 1.0,
+                                                  'x/d3/r1/s1/t1': 1.0})['by_criterion']['followup:should_not']
+        self.assertEqual((weighted['missed'], weighted['gold_fail'], weighted['miss_rate']), (1, 2, 0.75))
+
+    def test_sampling_weights_undo_the_stratification(self):
+        from eval.multiturn.labels import sample, weights
+        rows = [self.row(f'd{i}', 't1', {'followup:should_not': 'fail'}) for i in range(90)]
+        rows += [self.row(f'p{i}', 't1', {'followup:should_not': 'pass'}) for i in range(10)]
+        ids, strata = sample({'x': rows}, size=20, seed=1)
+        w = weights({'x': rows}, ids, strata)
+        self.assertAlmostEqual(sum(w.values()), 100)  # 权重加起来还原整份结果的条数
+        self.assertEqual({round(v, 4) for v in w.values()}, {round(s[0] / s[1], 4) for s in strata.values()})
 
     def test_gate_needs_a_non_negative_paired_difference_and_a_calibrated_judge(self):
         from eval.multiturn.labels import gate
@@ -1603,8 +1625,11 @@ class LabelsTest(unittest.TestCase):
                   '--b', str(root / 'B.jsonl'), '--out', str(root / 'agree.json')])
             agreed = json.loads((root / 'agree.json').read_text())
             self.assertEqual(agreed['for_jt']['contested'], [first['id']])
+            with self.assertRaises(SystemExit):  # 不给材料（抽样权重）就不出率
+                main(['labels', 'report', '--agreement', str(root / 'agree.json'), '--run', f'a={path}',
+                      '--out', str(root / 'nocal')])
             main(['labels', 'report', '--agreement', str(root / 'agree.json'), '--run', f'a={path}',
-                  '--out', str(root / 'cal')])
+                  '--packet', str(root / 'packet.json'), '--out', str(root / 'cal')])
             calibration = json.loads((root / 'cal/calibration.json').read_text())
             self.assertEqual(calibration['judge'], 'fake:qwen-max')
             self.assertIn('| 判据 |', (root / 'cal/calibration.md').read_text())

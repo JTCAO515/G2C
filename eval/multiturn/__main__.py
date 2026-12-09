@@ -521,7 +521,10 @@ def command_labels(args):
         if len(args.run) != 1:
             raise SystemExit('report 只对照一份评委结果：--run 写一个')
         (name, (_path, meta, rows)), = _labelled_runs(args.run).items()
-        result = lab.report(gold, name, rows, meta.get('judge'))
+        made = json.loads(Path(args.packet).read_text()) if args.packet else None
+        if made is None or 'weights' not in made:
+            raise SystemExit('report 要 --packet（带抽样权重）：分层抽样下不加权的率有偏')
+        result = lab.report(gold, name, rows, meta.get('judge'), made['weights'])
         result['jt_reviewed'] = bool(args.jt)
         _write_new(Path(args.out) / 'calibration.json', json.dumps(result, ensure_ascii=False, indent=1))
         _write_new(Path(args.out) / 'calibration.md', lab.report_markdown(result))

@@ -175,8 +175,9 @@ uv run --locked python -B -m eval.multiturn labels packet --run hk=<判过的结
 uv run --locked python -B -m eval.multiturn labels verify --run hk=... --run main=... --packet packet.json --labels A.jsonl B.jsonl
 # 4. 两人比对：一致的判据作金标；不一致的条目，加上从一致条目里按种子再抽 30 轮，交 JT 定
 uv run --locked python -B -m eval.multiturn labels agree --packet packet.json --a A.jsonl --b B.jsonl --out agree.json
-# 5. 误差报告：金标（加 JT 的裁定）对照某一份评委结果，按判据报漏判率、误判率和 Wilson 95% 区间
-uv run --locked python -B -m eval.multiturn labels report --agreement agree.json --jt jt.jsonl --run hk=<评委结果> --out <目录>
+# 5. 误差报告：金标（加 JT 的裁定）对照某一份评委结果，按判据报漏判率、误判率和 95% 区间。
+#    抽样按评委的失败类型分层（失败的抽得多），率按抽样权重（层大小 / 抽数）折算，区间用有效样本量
+uv run --locked python -B -m eval.multiturn labels report --agreement agree.json --jt jt.jsonl --run hk=<评委结果> --packet packet.json --out <目录>
 # 6. “推荐进产品”门槛：配对差下界 ≥ 0，且配对涉及的每类判据评委都校准过、漏判率和误判率都在门槛内；不过退出码非零
 uv run --locked python -B -m eval.multiturn labels gate --pair <pair.json> --calibration <calibration.json>
 ```
