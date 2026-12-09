@@ -132,3 +132,9 @@ extension LioToolCatalog {
         return upcoming ?? plans.first
     }
 }
+
+extension LioToolCatalog {
+    /// #2675: with the groups on (RDToolsGroups), a card alone in its row takes the whole row; the flat grid of
+    /// nine (switch off) keeps its last card in one column, as on main.
+    static func cardSpansRow(cardsInRow: Int, grouped: Bool) -> Bool { grouped && cardsInRow == 1 }
+}

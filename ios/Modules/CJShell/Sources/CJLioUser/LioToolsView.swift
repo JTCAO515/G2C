@@ -117,11 +117,11 @@ struct LioToolsView: View {
                         ForEach(LioToolCatalog.grouped(LioToolCatalog.groupedCards(cards, visible: visible))) { section in
                             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                                 LioToolGroupHeading(group: section.group, language: language)
-                                grid(section.tools)
+                                grid(section.tools, grouped: true)
                             }
                         }
                     } else {
-                        grid(cards)
+                        grid(cards, grouped: false)
                     }
                 }
                 .padding(.horizontal, LioTheme.Spacing.md)
@@ -151,13 +151,13 @@ struct LioToolsView: View {
     }
 
     /// An eager grid preserves offscreen cards for the Dynamic Type audit (#1742).
-    private func grid(_ tools: [LioTool]) -> some View {
+    private func grid(_ tools: [LioTool], grouped: Bool) -> some View {
         Grid(horizontalSpacing: LioTheme.Spacing.sm, verticalSpacing: LioTheme.Spacing.sm) {
             ForEach(rows(tools), id: \.self) { row in
                 GridRow(alignment: .top) {
-                    // #2675: a card alone in its row takes the whole row, so a one-card group ("Help") or the last
-                    // card of an odd group no longer leaves half a row empty.
-                    if row.count == 1, let tool = row.first {
+                    // #2675: in the grouped layout a card alone in its row takes the whole row, so a one-card group
+                    // ("Help") or the last card of an odd group no longer leaves half a row empty.
+                    if LioToolCatalog.cardSpansRow(cardsInRow: row.count, grouped: grouped), let tool = row.first {
                         card(tool).gridCellColumns(columnCount)
                     } else {
                         ForEach(row, id: \.self) { tool in card(tool) }
