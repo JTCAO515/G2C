@@ -11,7 +11,11 @@ question about something else qualifies; anything that could touch the plan stay
 - the intake says `consult`, and the current turn is not itself the planning request;
 - the current turn is the source of no planning field (city, days, dates, party, fixed items ...);
 - no publication hold, no booking ambiguity;
-- the words do not ask for, continue or edit the plan (行程/计划/安排/第二天/改成/itinerary/day 2/swap ...).
+- the words do not ask for, continue or edit the plan (行程/计划/安排/第二天/改成/itinerary/day 2/swap ...);
+- #2807: the words are a plainly factual question (几点/多少钱/怎么去/需要预约吗/开门吗/is/does/how much/what time/
+  can I pay ...) and not a request (把…/挪/多玩/只玩/算了/can we/could you/let's/prefer/as well ...). The word list
+  above cannot hold every way of changing a plan; this turns the fence around: only what is clearly a question about a
+  fact is let through, everything else stays in the plan flow.
 """
 import os
 import re
@@ -32,6 +36,32 @@ _PLAN_WORDS = re.compile(
     r'less walking|fewer|more time|extra|slow(?:er)? down|too (?:much|many|busy|tiring|tired|rushed|long|far|packed))\b|\bday\s*[0-9]|\b(?:first|second|third|fourth|fifth|last)\s+day\b|'
     r'\b(?:swap|replace|change|move|add|remove|drop|skip|cancel|save|continue|keep going|more details?)\b',
     re.I)
+
+
+# #2807: what lets a turn through. A request form anywhere keeps it in the plan flow, even with a question word.
+_REQUEST = re.compile(
+    r'把|将.{0,10}(?:放|挪|换|改|安|排)|挪|放在|放到|安在|排在|多玩|多待|多呆|多住|少去|少玩|别去|不太想|不想|想去|想看|想玩|想要|'
+    r'我们想|我想|我要|我们要|算了|休息|晚点|早点|晚一点|早一点|只玩|只去|半天|一整天|能不能别|可不可以不|可以不去|能不去|帮我|给我|'
+    r'再来|再去|还有别的|别的景点|其他景点|推荐|建议|怎么玩|玩几天|待几天|呆几天|几天合适|先去|后去|最后|第一站|'
+    r"\blet'?s\b|\blet us\b|\b(?:can|could|would|shall|should) (?:we|you)\b|\bwe(?:'d| would| want| wanna)\b|"
+    r"\bi(?:'d| would) (?:like|prefer|rather)\b|\bi want\b|\bprefer|\bas well\b|\balso\b|\btoo\b|\bshorten|\blengthen|"
+    r'\bleave out\b|\bstay longer\b|\bstart (?:later|earlier)\b|\bfirst\b|\blast\b|\bnext\b|\brecommend|\bsuggest|\bplease\b|\bmake it\b|\bput\b|\bmore\b|\bless\b',
+    re.I)
+_FACT_QUESTION = re.compile(
+    r'几点|几号|多少钱|多少|多久|多长时间|多远|多大|怎么(?:去|走|坐|乘|买|付|办|用|订|约|预约|换|退|联系|叫|打车|过去|到|进)|'
+    r'如何(?:去|走|买|付|办|用|预约)|在哪|哪里|哪儿|哪个|哪家|哪些|什么|啥|为什么|是不是|有没有|需不需要|要不要(?:预约|买票|门票|排队|带|现金|护照)|'
+    r'需要.{0,12}吗|(?:预约|门票|排队|签证|现金|护照|身份证|开门|开放|关门|营业|闭馆|收费|免费|安全|冷|热|下雨|好吃|拥挤|人多|贵|便宜|'
+    r'远|近|允许|能进|能带|能用|可以用|可以带|可以刷|能刷|支持|接受|收|能拍照|可以拍照|有WiFi|有wifi|有信号).{0,6}吗|'
+    r"^\s*(?:is|are|was|were|does|do|did|will|has|have)\b|\b(?:how much|how many|how long|how far|how do i|how can i|"
+    r"how to|what time|when (?:does|do|is|are)|where (?:is|are|can i|do i)|what(?:'s| is| are)|which|why|is it|is there|"
+    r'are there|do i need|does it|should i|can i (?:pay|use|bring|take photos|buy|get|enter|book|change money|withdraw|'
+    r'charge|drink|find|take (?:a |the )?(?:plane|flight|train|bus|taxi|metro|subway)))\b',
+    re.I)
+
+
+def plain_fact_question(text):
+    """True when the words are clearly a question about a fact and not a request about the plan (#2807)."""
+    return (bool(_FACT_QUESTION.search(text)) and not _REQUEST.search(text) and not _PLAN_WORDS.search(text))
 
 
 def planning_consult_enabled():
@@ -57,6 +87,6 @@ def consult_in_planning(intake, text, *, current, planning, booking_unclear, hel
         return False
     if _current_sources(intake, current):
         return False
-    if _PLAN_WORDS.search(text):
+    if not plain_fact_question(text):
         return False
     return planning_consult_enabled()

@@ -112,6 +112,41 @@ class PlanningConsult(unittest.TestCase):
                 self.assertIsNotNone(result)
                 self.assertEqual(context(events)['status'], 'plan_preview')
 
+    def test_on_only_a_plainly_factual_question_leaves_the_plan_flow(self):
+        # #2807: the fence is turned around. Requests said as questions (the #2776 review's 21 leaks and question forms
+        # in both languages) stay in the plan flow; the review tables' factual questions still get an answer.
+        from cj_api.lio_planning_consult import plain_fact_question
+        stays = ('能不能把熊猫基地放在早上？', '宽窄巷子可以挪到最后一天吗', '我们想多玩一天', '少去几个景点吧', '能不能别去那么多博物馆',
+                 '我不太想爬山', '把晚饭安在锦里', '武侯祠就算了吧', '下午想休息一下', '早上起不来，晚点出发行吗', '可以只玩半天吗',
+                 '熊猫基地能放到第一天吗？', '可以把故宫换成颐和园吗？', '能不能多去一个景点？', '可以加一个夜市吗？', '第二天能晚点出发吗？',
+                 '能去乐山吗？', '可以不去宽窄巷子吗？', '能再加半天吗？', '晚上能去看川剧吗？', '要不要再加一天？',
+                 'Could we start later in the morning?', 'We want to visit the zoo too', 'Can you put the panda base first?',
+                 'Can we go to Leshan as well?', "Let's not do the hike", 'We would prefer a slower pace',
+                 'Could you shorten the second afternoon?', 'I would like to see the opera on the last night',
+                 'Can we leave out the temple?', 'Is it possible to stay longer at the market?', 'Can we add a night market?',
+                 'Is it OK to skip the temple?', 'Could the panda base be on day one?', 'Can we see Leshan?',
+                 'Should we drop the museum?', 'Can I swap the zoo for a hike?', 'Can we sleep in tomorrow?',
+                 'Can I visit the opera on the last night?', 'Is there time to add Leshan?')
+        answered = ('故宫需要提前预约吗？', '故宫周一开门吗？', '熊猫基地几点开门？', '成都有什么好吃的？', '故宫不要门票吗',
+                    '火锅店要排队吗', '熊猫基地离市区多远？', '能用支付宝吗？', 'How much is the Forbidden City ticket?',
+                    'Do I need cash or is Alipay fine?', 'What should I wear in December?', 'Is the metro safe at night?',
+                    'Can I pay by card at the zoo?', 'Where can I buy a SIM card?', 'What time does the panda base open?')
+        self.assertEqual([text for text in stays if plain_fact_question(text)], [])
+        self.assertEqual([text for text in answered if not plain_fact_question(text)], [])
+        # End to end, a request said as a question keeps the plan; a factual question is answered.
+        os.environ[SWITCH] = '1'
+        for current, locale, kept in (('可以只玩半天吗', 'zh', True), ('Can we go to Leshan as well?', 'en', True),
+                                      ('熊猫基地几点开门？', 'zh', False), ('What time does the panda base open?', 'en', False)):
+            first, city = ('去成都玩三天', '成都') if locale == 'zh' else ('Chengdu for three days', 'Chengdu')
+            with self.subTest(current=current):
+                stored = preview(first, city, locale)
+                _, events, _, result, _ = followup(first, stored, current, locale)
+                if kept:
+                    self.assertIsNotNone(result)
+                    self.assertEqual(context(events)['status'], 'plan_preview')
+                else:
+                    self.assertIsNone(result)
+
     def test_on_a_plane_is_no_plan(self):
         os.environ[SWITCH] = '1'
         first, city = 'Chengdu for three days', 'Chengdu'
