@@ -180,3 +180,11 @@ def test_a_pause_holds_without_any_planning_reader():
     assert status == 'completed' and extraction.paused == [True]
     status, state, tools, extraction, worker = run('我喜欢慢节奏', ON, earlier=('先别记', '恢复记忆'), planning=False)
     assert extraction.paused == [False]
+
+
+def test_guard_off_takes_nothing_and_applies_no_earlier_pause():
+    commands_only = {'CJ_LIO_MEMORY_COMMANDS': 'on'}
+    status, state, tools, extraction, worker = run('你记得我什么', commands_only)
+    assert status == 'completed' and tools.inputs is not None          # the ordinary path answered
+    status, state, tools, extraction, worker = run('我喜欢慢节奏', commands_only, earlier=('先别记',))
+    assert extraction.paused == [False]

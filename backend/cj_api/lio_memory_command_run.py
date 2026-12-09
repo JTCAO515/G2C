@@ -41,17 +41,18 @@ def _log(binding, kind, outcome):
 def respond(worker, binding, state, text, locale):
     """The completed state of a memory command answered by the program, or None (the message goes on as before)."""
     from cj_message.lio_plan_memory import guard_enabled
+    command = rules.classify(text, locale)
+    if not guard_enabled():
+        # GUARD off: nothing is taken, and no earlier pause is applied either (the two stay consistent).
+        if command is not None:
+            _log(binding, command.kind, 'guard_off')
+        return None
     earlier = _earlier(worker, binding, text)
     worker.lio_memory_earlier = (binding.run_id, earlier)
-    command = rules.classify(text, locale)
     if command is None:
         # An unreadable history may hide a pause: extract nothing (a missed suggestion costs a tap).
-        paused = earlier is None or rules.paused(earlier)
-        if paused:
+        if earlier is None or rules.paused(earlier):
             worker.lio_memory_paused = binding.run_id
-        return None
-    if not guard_enabled():
-        _log(binding, command.kind, 'guard_off')
         return None
     publish = None
     outcome = None

@@ -65,6 +65,11 @@ POSITIVE = {
 
 # Same words, not a command: left to the ordinary path.
 NEGATIVE = [
+    # #2800 review: a preference plus a request is a mixed message; the request must not be swallowed.
+    '记住我喜欢慢节奏，给我一个三天行程', '记住我喜欢慢节奏，出一个三天的行程', '记住我喜欢慢节奏，然后排一天行程',
+    '记住我喜欢慢节奏，介绍一下故宫', '记住我喜欢慢节奏，告诉我故宫的门票', '记住我喜欢慢节奏给我排个行程',
+    'Remember I like slow pace and give me an itinerary', 'Remember I like slow pace. Build me a 3-day trip',
+    'remember I like slow pace, show me day 2', 'remember I like slow pace; tell me about the Forbidden City',
     'Remember to tell me when it closes', '把第二天删掉', '把行程改成三天', '把预算改成500', '记住我喜欢慢节奏，帮我规划北京三天',
     'We eat halal. Where should we have dinner?', '你记得故宫几点关门吗', '记得提醒我带护照', '我喜欢慢节奏',
     'forget the museum, let us go to the park', 'change the hotel to a cheaper one', '我想看清真寺建筑', '不要辣',
@@ -174,3 +179,11 @@ def test_every_program_sentence_is_shown_exactly_as_written():
         with patch.dict(os.environ, {'CJ_LIO_MEMORY_STATUS': status}):
             for locale, text in texts:
                 assert display_answer(text, locale) == text, (status, locale, text)
+
+
+def test_one_clause_preferences_are_still_taken():
+    # The one-clause rule keeps preferences that only look like requests ("排队", "行程", "看看", "also").
+    for text in ('记住我喜欢行程松一点', '记住我喜欢排队少的地方', '记住我喜欢到处看看老街', '记住，我喜欢住豪华酒店。',
+                 'Remember I also like museums', 'remember that we like quiet places!', 'Remember I like old buildings.'):
+        command = classify(text)
+        assert command is not None and command.kind == 'remember', text

@@ -73,7 +73,13 @@ _REMEMBER_ZH = re.compile(_LIO_ZH + _PLEASE_ZH + r'(?:记住|记下|记一下|�
 _REMEMBER_EN = re.compile(_LIO_EN + _PLEASE_EN + r'(?:remember|note|keep in mind|save)(?: that)?[,:\s]+(?P<body>(?:I|we|my|our)\b.+)', re.I)
 # A body that asks for something is a mixed message: it is answered normally (3.2 covers a missed save there).
 _ASKS = re.compile(r'[?？]|吗|呢|怎么|哪(?:里|儿|些|个|家)|什么|推荐|规划|安排|帮我(?!记)|有没有|能不能|可以吗|'
-                   r'\b(?:where|what|which|how|when|recommend|suggest|plan|find|book|could you|can you|would you|any tips)\b', re.I)
+                   r'给我|排一|出一[个份]|介绍|说说|讲讲|告诉我|然后|再给|顺便|'
+                   r'\b(?:where|what|which|how|when|recommend|suggest|plan|find|book|could you|can you|would you|any tips|'
+                   r'give me|show me|tell me|build|make me|then)\b', re.I)
+# #2800 review: the body is one clause. "记住我喜欢慢节奏，给我一个三天行程" carries a request after the comma; anything with a
+# second clause goes the ordinary way (not taken when unsure; #2626 still covers a "saved" claim there).
+_CLAUSE_BREAK = re.compile(r'[，,;；。！!？?：:]|\.(?=\s)')
+_CLAUSE_END = re.compile(r'[。.！!\s]+$')
 _NOT_A_PREFERENCE = re.compile(r'(?:^|[，,\s])(?:我们?(?:明天|今天|后天|下周|下午|上午|晚上)|我们?(?:要|会|将|准备|打算)(?:去|到|在|坐|住)|'
                                r'\b(?:we|I)(?:\'re| are| am| will| \'ll|\'ll) (?:going|leaving|arriving|flying|staying|taking)\b|'
                                r'\b(?:I|we) (?:arrive|leave|land|fly)\b)', re.I)
@@ -139,8 +145,8 @@ def classify(text, locale='zh'):
             return Command(kind, lang)
     match = _REMEMBER_ZH.fullmatch(text) or _REMEMBER_EN.fullmatch(text)
     if match is not None:
-        body = match['body']
-        if not _ASKS.search(body) and not _NOT_A_PREFERENCE.search(body):
+        body = _CLAUSE_END.sub('', match['body'])
+        if not _CLAUSE_BREAK.search(body) and not _ASKS.search(body) and not _NOT_A_PREFERENCE.search(body):
             return Command('remember', lang)
     return None
 
