@@ -131,10 +131,24 @@ public struct MemoryErasurePresentationWork: Sendable {
         guard slot.id == work.slot, slot.request == work.request, let binding = slot.binding, let client else { return false }
         return client.isCurrent(binding: binding) && slot.id == work.slot && slot.request == work.request
     }
+    /// #2642: work that ends without publishing (its task was cancelled, or the binding stopped being current
+    /// part-way) must not leave its own reservation busy. Otherwise Done stays disabled and the page cannot be
+    /// closed. Only the slot and request this work reserved are settled; newer work is left alone.
+    private func settleAbandoned(_ work: MemoryErasurePresentationWork, _ captured: Slot) {
+        guard slot === captured, captured.id == work.slot, captured.request == work.request, captured.state.isBusy else { return }
+        captured.progressIsCurrent = false
+        switch work.kind {
+        case .originals: captured.state = .recoveryUnavailable
+        case .submit, .query: captured.state = .unknown
+        }
+        notify()
+    }
     public func perform(_ work: MemoryErasurePresentationWork) async {
-        guard current(work), let client, let binding = slot.binding else { return }
         let captured = slot
-        guard captured.started != work.request else { return }; captured.started = work.request
+        guard captured.id == work.slot, captured.request == work.request, captured.started != work.request else { return }
+        defer { settleAbandoned(work, captured) }
+        guard current(work), let client, let binding = captured.binding else { return }
+        captured.started = work.request
         do {
             switch work.kind {
             case .originals:
