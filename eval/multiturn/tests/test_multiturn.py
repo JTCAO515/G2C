@@ -1608,6 +1608,22 @@ class LabelsTest(unittest.TestCase):
         for bad in (dict(cell, gold_fail=9), dict(cell, miss_rate=0.3), dict(cell, false_rate=0.25)):
             self.assertFalse(gate(pair, dict(calibration, by_criterion={'followup:should_not': bad}))[0], bad)
 
+    def test_red_line_criteria_have_a_stricter_miss_threshold_and_small_samples_never_pass(self):
+        from eval.multiturn.labels import gate, standing
+        cell = dict(gold_fail=12, missed=2, gold_pass=12, false_alarm=2, miss_rate=0.15, false_rate=0.15)
+        self.assertEqual(standing('followup:should_not', cell)[0], '过线')      # 一般判据 15% ≤ 20%
+        for red in ('fabrication:should_not', 'save_claim:should', 'save_claim:should_not'):
+            self.assertEqual(standing(red, cell)[0], '未过', red)               # 红线 15% > 10%
+        self.assertEqual(standing('fabrication:should_not', dict(cell, miss_rate=0.1))[0], '过线')
+        self.assertEqual(standing('fabrication:should_not', dict(cell, false_rate=0.25))[0], '未过')
+        self.assertEqual(standing('followup:should_not', dict(cell, gold_pass=9))[0], '样本不足')
+        self.assertEqual(standing('followup:should_not', None)[0], '样本不足')
+        calibration = {'judge': 'q', 'by_criterion': {'fabrication:should_not': cell}}
+        ok, reasons = gate({'judge': 'q', 'interval': [0.0, 0.1], 'by_category': {'fabrication:should_not': {}}},
+                           calibration)
+        self.assertFalse(ok)
+        self.assertIn('未过', reasons[0])
+
     def test_labels_command_round_trip(self):
         from eval.multiturn.labels import check_labels
         with tempfile.TemporaryDirectory() as folder:
@@ -1632,6 +1648,8 @@ class LabelsTest(unittest.TestCase):
                   '--packet', str(root / 'packet.json'), '--out', str(root / 'cal')])
             calibration = json.loads((root / 'cal/calibration.json').read_text())
             self.assertEqual(calibration['judge'], 'fake:qwen-max')
+            self.assertTrue(all(c['standing'] == '样本不足' for c in calibration['by_criterion'].values()))
+            self.assertIn('样本不足', (root / 'cal/calibration.md').read_text())
             self.assertIn('| 判据 |', (root / 'cal/calibration.md').read_text())
             with self.assertRaises(FileExistsError):
                 main(['labels', 'agree', '--packet', str(root / 'packet.json'), '--a', str(root / 'A.jsonl'),

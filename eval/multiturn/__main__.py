@@ -509,7 +509,7 @@ def command_labels(args):
         made = json.loads(Path(args.packet).read_text())
         a = lab.check_labels(made, _read_rows(Path(args.a)), args.a)
         b = lab.check_labels(made, _read_rows(Path(args.b)), args.b)
-        result = lab.agree(a, b, seed=made['seed'])
+        result = lab.agree(a, b, extra=args.extra, seed=made['seed'])
         result.update(a=args.a, b=args.b, packet=str(Path(args.packet).resolve()))
         _write_new(args.out, json.dumps(result, ensure_ascii=False, indent=1))
         print(json.dumps({k: result[k] for k in ('criteria', 'agreed', 'kappa')} |
@@ -595,6 +595,7 @@ def main(argv=None):
     lb.add_argument('--seed', type=int, default=2648)
     lb.add_argument('--packet', help='packet 的输出文件')
     lb.add_argument('--labels', nargs='*', default=[], help='verify：要核对的标注文件')
+    lb.add_argument('--extra', type=int, default=15, help='agree：两人一致的里面再抽多少轮交 JT（reminders 773 定 15）')
     lb.add_argument('--a', help='agree：标注员 A 的文件')
     lb.add_argument('--b', help='agree：标注员 B 的文件')
     lb.add_argument('--agreement', help='report：agree 的输出')
