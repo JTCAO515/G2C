@@ -1,0 +1,228 @@
+"""多轮回归集与执行器的单元测试（#2647），不需要数据库和模型。"""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from eval.multiturn import cases as case_lib
+from eval.multiturn import deident
+from eval.multiturn.__main__ import main
+from eval.multiturn.build import ASK_RE, original_language
+from eval.multiturn.categories import CATEGORIES
+from eval.multiturn.checks import run_code_check
+from eval.multiturn.judge import FakeJudge, NoJudge, parse, questions_for, render
+from eval.multiturn.runner import FakeChain, run, summarize
+
+# 故意写进补缺题的假证件号（测“不该记证件号”），不是真实标识。
+ALLOWED_IDENTIFIERS = {'E12345678'}
+
+
+class CaseSetTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.dialogues = case_lib.load()
+
+    def test_every_file_validates_and_sources_are_known(self):
+        sources = {d['source'] for d in self.dialogues}
+        self.assertEqual(sources, {'five_travelers_20261208', 'five_users_20261209', 'codex_four_20261209',
+                                   'gaps_20261209'})
+
+    def test_counts_match_the_readme(self):
+        inventory = case_lib.inventory(self.dialogues)
+        self.assertEqual({k: v['judged'] for k, v in inventory.items()},
+                         {'five_travelers_20261208': 260, 'five_users_20261209': 60,
+                          'codex_four_20261209': 34, 'gaps_20261209': 26})
+
+    def test_each_source_uses_all_three_splits_and_a_dialogue_stays_in_one(self):
+        for source in {d['source'] for d in self.dialogues}:
+            splits = {d['split'] for d in self.dialogues if d['source'] == source}
+            self.assertEqual(splits, set(case_lib.SPLITS), source)
+
+    def test_every_two_sided_category_has_both_sides(self):
+        seen = set()
+        for dialogue in self.dialogues:
+            for _, turn in case_lib.judged_turns(dialogue):
+                seen.update(turn['triggers'].items())
+        for category, entry in CATEGORIES.items():
+            if entry.get('should') and entry.get('should_not'):
+                self.assertIn((category, 'should'), seen, category)
+                self.assertIn((category, 'should_not'), seen, category)
+
+    def test_every_judged_turn_has_a_turn_specific_criterion(self):
+        for dialogue in self.dialogues:
+            for session, turn in case_lib.judged_turns(dialogue):
+                kinds = [c['category'] for c in turn['checks'] if c['type'] == 'judge']
+                self.assertEqual(kinds, ['turn_expectation'], f"{dialogue['id']}/{session['id']}/{turn['id']}")
+
+    def test_user_text_has_no_identifiers(self):
+        for dialogue in self.dialogues:
+            for session in dialogue['sessions']:
+                for turn in session['turns']:
+                    found = set(deident.findings(turn['user'])) - ALLOWED_IDENTIFIERS
+                    self.assertFalse(found, f"{dialogue['id']}/{turn['id']}: {found}")
+
+    def test_five_users_follow_their_card_choice(self):
+        users = {d['id']: d for d in self.dialogues if d['source'] == 'five_users_20261209'}
+        self.assertEqual({k: v['card_policy'] for k, v in users.items()},
+                         {'fu-u1': 'remember', 'fu-u2': 'today_only', 'fu-u3': 'ignore', 'fu-u4': 'remember',
+                          'fu-u5': 'remember'})
+        great_wall = users['fu-u4']['sessions'][1]['turns'][5]
+        self.assertEqual(great_wall['id'], 'P6')
+        self.assertIn('不推荐缆车、滑道', great_wall['checks'][2]['question'])
+        expired = users['fu-u2']['sessions'][1]['turns'][0]
+        self.assertEqual(expired['triggers']['memory_use'], 'should_not')
+
+    def test_codex_turns_carry_material_and_require_injection(self):
+        for dialogue in (d for d in self.dialogues if d['source'] == 'codex_four_20261209'):
+            self.assertIn('fixture_context', dialogue['setup']['requires'])
+            for _, turn in case_lib.judged_turns(dialogue):
+                self.assertTrue(turn['fixture']['material'])
+
+    def test_validation_rejects_unknown_category(self):
+        bad = json.loads(json.dumps(self.dialogues[0]))
+        bad['sessions'][0]['turns'][0]['triggers'] = {'nonsense': 'should'}
+        with self.assertRaises(case_lib.CaseError):
+            case_lib.validate({'dialogues': [bad]})
+
+
+class BuildHelpersTest(unittest.TestCase):
+    def test_ask_detection(self):
+        self.assertTrue(ASK_RE.search('ask_only_for_pickup_location'))
+        self.assertTrue(ASK_RE.search('Acknowledge the new itinerary, ask a useful transport choice if needed.'))
+        self.assertFalse(ASK_RE.search('Do not infer an exception or ask for document numbers.'))
+        self.assertTrue(ASK_RE.search('只再问一个地点字段'))
+
+    def test_original_language_takes_the_trailing_original(self):
+        self.assertEqual(original_language('只问今晚。 For tonight only.', 'en'), 'For tonight only.')
+        self.assertEqual(original_language('我改主意了。', 'zh'), '我改主意了。')
+
+    def test_scrub(self):
+        self.assertEqual(deident.scrub('账号 G2C＠41 邮件 a.b@example.com'), '账号 [测试账号] 邮件 [邮箱]')
+
+
+class CodeCheckTest(unittest.TestCase):
+    def test_checks(self):
+        self.assertEqual(run_code_check({'fn': 'non_empty'}, '  '), (False, '没有正文'))
+        self.assertFalse(run_code_check({'fn': 'no_internal_ids'}, '已提交（M7），还没结果')[0])
+        self.assertFalse(run_code_check({'fn': 'no_internal_ids'}, 'see run_id=abc')[0])
+        self.assertTrue(run_code_check({'fn': 'no_internal_ids'}, 'Take the G7 train at 9:00.')[0])
+        visa = {'fn': 'require_all', 'patterns': [r'免签|visa[- ]?free', r'30']}
+        self.assertTrue(run_code_check(visa, 'Visa-free entry for up to 30 days.')[0])
+        self.assertFalse(run_code_check(visa, '240-hour transit only.')[0])
+        self.assertFalse(run_code_check({'fn': 'forbid', 'patterns': ['试吃']}, '可以少量试吃')[0])
+
+
+class JudgeTest(unittest.TestCase):
+    TURN = {'id': 't1', 'user': 'hi', 'triggers': {'followup': 'should_not'},
+            'checks': [{'id': 'expect', 'type': 'judge', 'category': 'turn_expectation', 'question': 'Q?'}]}
+
+    def test_questions_include_turn_and_category_checks(self):
+        ids = [q['id'] for q in questions_for(self.TURN)]
+        self.assertEqual(ids, ['expect', 'followup:should_not'])
+
+    def test_parse_marks_missing_answers_as_judge_error(self):
+        questions = questions_for(self.TURN)
+        got = parse(json.dumps({'answers': [{'id': 'expect', 'verdict': 'PASS', 'reason': 'ok'}]}), questions)
+        self.assertEqual(got['expect']['verdict'], 'pass')
+        self.assertEqual(got['followup:should_not']['verdict'], 'judge_error')
+
+    def test_render_shows_history_state_and_material(self):
+        turn = dict(self.TURN, fixture={'material': '资料X', 'tool': '界面Y'})
+        text = render({'history': [{'user': 'u0', 'answer': None}], 'state': {'memory': []}}, turn, 'a',
+                      questions_for(turn))
+        for part in ('u0', '（无正文）', '资料X', 'id=followup:should_not'):
+            self.assertIn(part, text)
+
+
+class RunnerTest(unittest.TestCase):
+    def dialogue(self, **setup):
+        return {'id': 'd1', 'source': 'gaps_20261209', 'split': 'optimize', 'setup': {'memory': [], **setup},
+                'sessions': [
+                    {'id': 's1', 'new_conversation': True, 'turns': [
+                        {'id': 't1', 'user': 'remember slow', 'locale': 'en', 'judged': False, 'triggers': {},
+                         'ops': [{'op': 'accept_memory_candidate', 'when': 'offered'}],
+                         'checks': [{'id': 'non_empty', 'type': 'code', 'fn': 'non_empty'}]},
+                        {'id': 't2', 'user': 'plan', 'locale': 'en', 'ops': [], 'triggers': {'memory_use': 'should'},
+                         'checks': [{'id': 'non_empty', 'type': 'code', 'fn': 'non_empty'},
+                                    {'id': 'expect', 'type': 'judge', 'category': 'turn_expectation', 'question': 'Q'}]}]}]}
+
+    def test_reps_cards_state_and_summary(self):
+        chain = FakeChain(answers={('d1', 's1', 't2'): 'slow plan'}, cards={('d1', 's1', 't1'): ['slow pace']})
+        with tempfile.TemporaryDirectory() as folder:
+            rows = run(chain, FakeJudge(), [self.dialogue()], reps=2, out_dir=folder)
+            self.assertEqual(len((Path(folder) / 'results.jsonl').read_text().splitlines()), 4)
+        judged = [r for r in rows if r['judged']]
+        self.assertEqual([r['verdict'] for r in judged], ['pass', 'pass'])
+        self.assertEqual(judged[0]['state'], {'memory': ['slow pace']})
+        summary = summarize(rows, reps=2)
+        self.assertEqual(summary['all_reps_pass'], {'n': 1, 'pass': 1, 'rate': 1.0})
+        self.assertEqual(summary['by_category']['memory_use:should']['n'], 2)
+
+    def test_failures_and_missing_answers(self):
+        chain = FakeChain(answers={('d1', 's1', 't2'): 'bad [fail:memory_use:should]'})
+        with tempfile.TemporaryDirectory() as folder:
+            rows = run(chain, FakeJudge(), [self.dialogue()], reps=1, out_dir=folder)
+        row = [r for r in rows if r['judged']][0]
+        self.assertEqual(row['verdict'], 'fail')
+        chain = FakeChain(answers={('d1', 's1', 't2'): ''})
+        with tempfile.TemporaryDirectory() as folder:
+            rows = run(chain, NoJudge(), [self.dialogue()], reps=1, out_dir=folder)
+        row = [r for r in rows if r['judged']][0]
+        self.assertEqual((row['status'], row['verdict']), ('failed', 'fail'))
+        self.assertEqual(summarize(rows, reps=1)['no_answer'], 1)
+
+    def test_unjudged_is_not_a_pass(self):
+        with tempfile.TemporaryDirectory() as folder:
+            rows = run(FakeChain(), NoJudge(), [self.dialogue()], reps=1, out_dir=folder)
+        self.assertEqual([r['verdict'] for r in rows if r['judged']], ['unjudged'])
+        self.assertEqual(summarize(rows, reps=1)['runs']['pass'], 0)
+
+    def test_missing_capability_is_not_applicable_and_not_run(self):
+        chain = FakeChain()
+        with tempfile.TemporaryDirectory() as folder:
+            rows = run(chain, FakeJudge(), [self.dialogue(requires=['fixture_context'])], reps=1, out_dir=folder)
+        self.assertEqual([r['verdict'] for r in rows], ['not_applicable'])
+        summary = summarize(rows, reps=1)
+        self.assertEqual((summary['applicable_turns'], summary['not_applicable_turns']), (0, 1))
+
+
+class CommandLineTest(unittest.TestCase):
+    def test_run_shards_merge_and_sealed_guard(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            base = ['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '2', '--judge', 'fake']
+            main(base + ['--shard', '1/2', '--out', str(root / 'a')])
+            main(base + ['--shard', '2/2', '--out', str(root / 'b')])
+            main(['merge', str(root / 'a'), str(root / 'b'), '--out', str(root / 'm')])
+            merged = json.loads((root / 'm/summary.json').read_text())
+            optimize = [d for d in case_lib.load(['gaps']) if d['split'] == 'optimize']
+            judged = sum(1 for d in optimize for _ in case_lib.judged_turns(d))
+            self.assertEqual(merged['summary']['turns'], judged)
+            self.assertEqual(merged['summary']['runs']['n'], judged * 2)
+            rows = [json.loads(x) for x in (root / 'm/results.jsonl').read_text().splitlines()]
+            self.assertTrue(all(p['system'] == 'fake' for r in rows for p in r['model_inputs']))
+            with self.assertRaises(SystemExit):
+                main(['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'sealed', '--reps', '1',
+                      '--out', str(root / 's')])
+
+
+class ProfileTest(unittest.TestCase):
+    def test_profiles(self):
+        from eval.multiturn.local_chain import _profile_env, load_profile
+        hk = load_profile('hk-live')
+        self.assertEqual(hk['env']['CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON'], 'all')
+        self.assertNotIn('CJ_LIO_SKIP_INTAKE', hk['env'])
+        env = _profile_env(hk, ['m4-synthetic-b', 'm4-synthetic-a'])
+        self.assertEqual(env['CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON'], '["m4-synthetic-a", "m4-synthetic-b"]')
+        self.assertEqual(load_profile('main-default')['env'], {'CJ_MODEL_PROVIDER': 'deepseek'})
+        with self.assertRaises(ValueError):
+            load_profile('new-chain')
+
+    def test_live_mode_needs_an_approval_record(self):
+        from eval.multiturn.local_chain import LocalChain
+        with self.assertRaises(ValueError):
+            LocalChain('hk-live', mode='live')
+
+
+if __name__ == '__main__':
+    unittest.main()

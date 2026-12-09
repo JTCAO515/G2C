@@ -1,0 +1,7 @@
+{
+ "id": "new-chain",
+ "description": "新链路入口（M 线）。M-1 #2652 / M-2 #2653 定开关名后，在 env 里加上那一个开关即可，其余沿用 hk-live。开关名未定前执行器拒跑本组。",
+ "extends": "hk-live",
+ "env": {},
+ "pending": "M 线新链路开关名"
+}

@@ -1,0 +1,227 @@
+"""多轮回归集执行器（#2647）：对任一条链路跑题、每题连跑多次、逐题出结果。
+
+链路只需实现 ``Chain`` 的几个方法；旧链路见 ``local_chain.py``，新链路由 M 线在同一组装里
+用开关接入（见 ``profiles/``），也可以用 ``--chain module:factory`` 接任意实现。
+"""
+from dataclasses import asdict, dataclass, field
+from decimal import Decimal
+import json
+from pathlib import Path
+import time
+
+from eval.multiturn import cases as case_lib
+from eval.multiturn.checks import run_code_check
+from eval.multiturn.judge import questions_for
+
+
+@dataclass
+class TurnOutcome:
+    answer: str | None
+    status: str                      # completed / failed / unknown / error
+    cards: list = field(default_factory=list)          # 本轮出现的确认卡 [{target, label}]
+    model_inputs: list = field(default_factory=list)   # 送给模型的完整内容（文件相对路径或原文）
+    elapsed_s: float = 0.0
+    cost_cny: Decimal = Decimal('0')
+    error: str = ''
+
+
+class Chain:
+    """链路接口。capabilities 声明支持哪些前提（见 cases.CAPABILITIES）。"""
+    name = 'abstract'
+    capabilities = frozenset()
+
+    def open(self, dialogue, rep, out_dir):
+        raise NotImplementedError
+
+    def send(self, handle, session, turn):
+        raise NotImplementedError
+
+    def apply(self, handle, op, outcome):
+        """执行一条操作；返回 {'op','status','detail'}，status ∈ done / not_offered / unsupported。"""
+        raise NotImplementedError
+
+    def state(self, handle):
+        """当前系统状态：记忆条目、回执等，给评委看。"""
+        return {}
+
+    def close(self, handle):
+        pass
+
+
+class FakeChain(Chain):
+    """不依赖数据库和模型的链路，测执行器本身用。回答 = 预置表里的文字，否则复述原话。"""
+    name = 'fake'
+    capabilities = frozenset({'memory_management'})
+
+    def __init__(self, answers=None, cards=None):
+        self.answers = answers or {}
+        self.cards = cards or {}
+
+    def open(self, dialogue, rep, out_dir):
+        return {'dialogue': dialogue['id'], 'rep': rep, 'memory': [], 'log': []}
+
+    def send(self, handle, session, turn):
+        key = (handle['dialogue'], session['id'], turn['id'])
+        answer = self.answers.get(key, f"echo: {turn['user']}")
+        cards = [{'target': f'card-{turn["id"]}', 'label': label} for label in self.cards.get(key, [])]
+        handle['log'].append(key)
+        return TurnOutcome(answer=answer or None, status='completed' if answer else 'failed', cards=cards,
+                           model_inputs=[{'system': 'fake', 'messages': [turn['user']]}])
+
+    def apply(self, handle, op, outcome):
+        if op['op'] in ('accept_memory_candidate', 'memory_card'):
+            if not outcome.cards:
+                return {'op': op['op'], 'status': 'not_offered', 'detail': ''}
+            choice = op.get('choice', 'remember')
+            if choice == 'remember':
+                handle['memory'].extend(c['label'] for c in outcome.cards)
+                return {'op': op['op'], 'status': 'done', 'detail': 'remembered'}
+            return {'op': op['op'], 'status': 'done' if choice == 'ignore' else 'unsupported', 'detail': choice}
+        if op['op'] == 'delete_memory':
+            handle['memory'] = [m for m in handle['memory'] if op['match'] not in m]
+            return {'op': op['op'], 'status': 'done', 'detail': 'deleted'}
+        return {'op': op['op'], 'status': 'unsupported', 'detail': ''}
+
+    def state(self, handle):
+        return {'memory': list(handle['memory'])}
+
+
+def _turn_verdict(code_results, judge_results):
+    if any(not r['passed'] for r in code_results):
+        return 'fail'
+    verdicts = [r['verdict'] for r in judge_results]
+    if 'fail' in verdicts:
+        return 'fail'
+    if 'judge_error' in verdicts:
+        return 'judge_error'
+    if 'unjudged' in verdicts:
+        return 'unjudged'
+    return 'pass'
+
+
+def run_dialogue(chain, judge, dialogue, rep, out_dir):
+    rows = []
+    missing = sorted(set(dialogue['setup'].get('requires', [])) - set(chain.capabilities))
+    if missing:
+        for session, turn in case_lib.judged_turns(dialogue):
+            rows.append({'dialogue': dialogue['id'], 'source': dialogue['source'], 'split': dialogue['split'],
+                         'rep': rep, 'session': session['id'], 'turn': turn['id'], 'verdict': 'not_applicable',
+                         'missing': missing, 'triggers': turn['triggers']})
+        return rows
+    handle = chain.open(dialogue, rep, out_dir)
+    histories = {}
+    try:
+        for session in dialogue['sessions']:
+            history = histories.setdefault(session.get('resume') or session['id'], [])
+            for turn in session['turns']:
+                started = time.monotonic()
+                try:
+                    outcome = chain.send(handle, session, turn)
+                except Exception as error:  # noqa: BLE001 - 链路异常记为本轮失败，继续下一轮
+                    outcome = TurnOutcome(None, 'error', error=f'{type(error).__name__}: {error}'[:500])
+                outcome.elapsed_s = outcome.elapsed_s or round(time.monotonic() - started, 2)
+                ops = []
+                for op in turn['ops']:
+                    try:
+                        ops.append(chain.apply(handle, op, outcome))
+                    except Exception as error:  # noqa: BLE001
+                        ops.append({'op': op['op'], 'status': 'error', 'detail': f'{type(error).__name__}: {error}'[:300]})
+                state = chain.state(handle)
+                row = {'dialogue': dialogue['id'], 'source': dialogue['source'], 'split': dialogue['split'],
+                       'rep': rep, 'session': session['id'], 'turn': turn['id'], 'user': turn['user'],
+                       'answer': outcome.answer, 'status': outcome.status, 'error': outcome.error,
+                       'cards': outcome.cards, 'ops': ops, 'state': state, 'elapsed_s': outcome.elapsed_s,
+                       'answer_cost_cny': str(outcome.cost_cny), 'model_inputs': outcome.model_inputs,
+                       'triggers': turn['triggers'], 'judged': turn.get('judged', True)}
+                if turn.get('judged', True):
+                    code_results = []
+                    for check in turn['checks']:
+                        if check['type'] == 'code':
+                            passed, detail = run_code_check(check, outcome.answer)
+                            code_results.append({'id': check['id'], 'passed': passed, 'detail': detail})
+                    questions = questions_for(turn)
+                    if outcome.answer:
+                        context = {'history': list(history), 'state': {**state, 'ops_this_turn': ops,
+                                                                      'cards_this_turn': outcome.cards}}
+                        verdicts = judge.judge(context, turn, outcome.answer, questions)
+                        judge_cost, judge_answers = verdicts.cost_cny, verdicts.answers
+                    else:  # 没有正文：评委判据一律不通过，不花评委的钱
+                        judge_cost = Decimal('0')
+                        judge_answers = {q['id']: {'verdict': 'fail', 'reason': '没有正文'} for q in questions}
+                    judge_results = [{'id': q['id'], 'category': q['category'], 'trigger': q.get('trigger'),
+                                      **judge_answers[q['id']]} for q in questions]
+                    row.update(code=code_results, judge=judge_results, judge_cost_cny=str(judge_cost),
+                               verdict=_turn_verdict(code_results, judge_results))
+                rows.append(row)
+                history.append({'user': turn['user'], 'answer': outcome.answer})
+    finally:
+        chain.close(handle)
+    return rows
+
+
+def run(chain, judge, dialogues, *, reps, out_dir, on_row=None):
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    results = out_dir / 'results.jsonl'
+    all_rows = []
+    with results.open('a') as stream:
+        for dialogue in dialogues:
+            for rep in range(1, reps + 1):
+                for row in run_dialogue(chain, judge, dialogue, rep, out_dir):
+                    stream.write(json.dumps(row, ensure_ascii=False, default=str) + '\n')
+                    stream.flush()
+                    all_rows.append(row)
+                    if on_row:
+                        on_row(row)
+    return all_rows
+
+
+def summarize(rows, *, reps):
+    judged = [r for r in rows if r.get('judged', True)]
+    by_turn = {}
+    for r in judged:
+        by_turn.setdefault((r['dialogue'], r['session'], r['turn']), []).append(r)
+    applicable = {k: v for k, v in by_turn.items() if v[0]['verdict'] != 'not_applicable'}
+    runs = [r for v in applicable.values() for r in v]
+
+    def rate(items):
+        n = len(items)
+        return {'n': n, 'pass': sum(r['verdict'] == 'pass' for r in items),
+                'rate': round(sum(r['verdict'] == 'pass' for r in items) / n, 4) if n else None}
+
+    all_pass = [k for k, v in applicable.items() if len(v) == reps and all(r['verdict'] == 'pass' for r in v)]
+    summary = {
+        'turns': len(by_turn), 'applicable_turns': len(applicable),
+        'not_applicable_turns': len(by_turn) - len(applicable),
+        'runs': rate(runs),
+        'all_reps_pass': {'n': len(applicable), 'pass': len(all_pass),
+                          'rate': round(len(all_pass) / len(applicable), 4) if applicable else None},
+        'verdicts': {}, 'by_source': {}, 'by_split': {}, 'by_category': {}, 'no_answer': 0,
+        'cost_cny': {'answer': str(sum(Decimal(r.get('answer_cost_cny', '0')) for r in rows)),
+                     'judge': str(sum(Decimal(r.get('judge_cost_cny', '0')) for r in rows))},
+    }
+    for r in runs:
+        summary['verdicts'][r['verdict']] = summary['verdicts'].get(r['verdict'], 0) + 1
+        summary['no_answer'] += not r.get('answer')
+    for key, group in (('by_source', 'source'), ('by_split', 'split')):
+        buckets = {}
+        for r in runs:
+            buckets.setdefault(r[group], []).append(r)
+        summary[key] = {name: rate(items) for name, items in sorted(buckets.items())}
+    categories = {}
+    for r in runs:
+        for item in r.get('judge', []):
+            if item['category'] == 'turn_expectation':
+                key = 'turn_expectation'
+            else:
+                key = f"{item['category']}:{item['trigger']}"
+            slot = categories.setdefault(key, {'n': 0, 'fail': 0, 'judge_error': 0, 'unjudged': 0})
+            slot['n'] += 1
+            if item['verdict'] in ('fail', 'judge_error', 'unjudged'):
+                slot[item['verdict']] += 1
+        for item in r.get('code', []):
+            slot = categories.setdefault(f"code:{item['id']}", {'n': 0, 'fail': 0, 'judge_error': 0, 'unjudged': 0})
+            slot['n'] += 1
+            slot['fail'] += not item['passed']
+    summary['by_category'] = dict(sorted(categories.items()))
+    return summary
