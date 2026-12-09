@@ -21,6 +21,7 @@ A transit rule is never used to judge a visit to China alone.
 """
 from dataclasses import dataclass
 from datetime import date
+import functools
 import os
 import re
 
@@ -94,8 +95,6 @@ _STATEMENTS = (
                 + r'\s+(?:(?:ordinary|regular)\s+)?passports?\b', re.I), True),
     (re.compile(r'\bneither\s+(?:an?\s+)?' + _NAME_EN + r'\s+passports?\s+nor\s+(?:an?\s+)?' + _NAME_EN
                 + r'\s+(?:ones?|passports?)\b', re.I), True),
-    (re.compile(r'\bneither (?:an? )?passport (?:from|issued by) (?:the )?' + _NAME_EN
-                + r' nor (?:one|(?:an? )?passport) (?:from|issued by) (?:the )?' + _NAME_EN, re.I), True),
     (re.compile(r'\bpassports?\s*,?\s*(?:but|and)\s+(?:(?:I|we)\s+)?(?:do\s+)?(?:hold|have|own)\s+an?\s+'
                 + _NAME_EN + r' one\b'), True),
     (re.compile(r'我(?:们)?是' + r'([\u4e00-\u9fff]{1,3}籍)'), True),
@@ -127,7 +126,7 @@ _CONTRAST = re.compile(r'\b(?:but|whereas|however)\b|\band\s+(?=(?:(?:I|we)\s+)?
 _NEGATIVE_DETERMINER = re.compile(r'\b(?:neither|nor)\s+(?:(?:an?|the)\s+)?$', re.I)
 # A topicalized passport takes a negative ownership predicate, optionally modified by time/aspect.
 # The boundary keeps “没有过期” and “I don't have a visa” from denying ownership.
-_ZH_POST_SUBJECT = r'(?:(?:我(?:们)?|本人|目前|现在|已经|早就|其实|确实|真的|根本|压根|一直|从来|可|就|也|还|都|并)\s*)*'
+_ZH_POST_SUBJECT = r'(?:(?:我(?:们)?|本人|这次|本次|这回|这一次|这趟|目前|现在|已经|早就|其实|确实|真的|根本|压根|一直|从来|可|就|也|还|都|并)\s*)*'
 _ZH_NOT_MINE = r'(?:(?:不(?:是|属于)|并非)(?:我(?:们)?|本人)(?:自己|本人)?(?:持有)?(?:的)?|不在我(?:们)?名下)'
 _DENIED_AFTER = re.compile(r"\s*(?:[，,]\s*)?(?:" + _ZH_POST_SUBJECT + r"(?:" + _ZH_NEGATIVE_OWNERSHIP
                            + r"|没(?:有)?|并无|" + _ZH_NOT_MINE + r")(?:过)?[了的呢啊呀啦嘛吧]*"
@@ -135,7 +134,8 @@ _DENIED_AFTER = re.compile(r"\s*(?:[，,]\s*)?(?:" + _ZH_POST_SUBJECT + r"(?:" +
                            r"(?:is not|isn['’]t|is no longer) (?:mine|ours|(?:my|our) passport|the one (?:I|we) (?:have|hold|own))\b|"
                            r"(?:does not|doesn['’]t) belong to (?:me|us)\b|"
                            r"(?:I|we) (?:do not|don['’]t|no longer|never) (?:have|hold|own)"
-                           r"(?: (?:one|it))?(?: (?:anymore|any longer))?(?=$|[,.!?;]|\s+(?:but|and)\b))", re.I)
+                           r"(?: (?:one|it))?(?: (?:anymore|any longer|any more|now|either|for this trip|this time|"
+                           r"at the moment))*(?=$|[,.!?;]|\s+(?:but|and)\b))", re.I)
 # Capitalised sentence words that run into a name: "Do Chilean citizens", "With Japanese passport".
 _LEAD_WORDS = frozenset(('Do', 'Does', 'Did', 'Are', 'Is', 'Am', 'Can', 'Could', 'Will', 'Would', 'Should', 'Shall', 'May',
                          'Might', 'Must', 'Have', 'Has', 'Had', 'For', 'With', 'On', 'Using', 'Use', 'As', 'If', 'When',
@@ -219,6 +219,32 @@ def _clause_negated(text, match, names):
             or _DENIED_AFTER.match(text, match.end()) is not None)
 
 
+# "passport from X", "passport issued by X" and, after a passport was mentioned, "one from X" / "nor from X".
+_FROM = (r'(?i:\b(?:passports?(?:\s+(?:is|was))?(?:\s+not)?|(?P<again>ones?|nor))\s+(?:from|issued\s+by)\s+(?:the\s+)?)')
+
+
+@functools.lru_cache(maxsize=4)
+def _issued(vocabulary):
+    """The issuer after "from" is a known country name, so words such as "anymore" or "for this trip" never join it.
+    A country outside the vocabulary counts only as capitalised words."""
+    known = '|'.join(re.escape(name) for name in sorted(vocabulary, key=len, reverse=True) if name != 'us')
+    return re.compile(_FROM + r'(?P<name>(?i:' + known + r')(?![A-Za-z])(?!\s+(?:Virgin|Samoa|Islands?|Overseas)\b)'
+                      r'|US|' + _NAME_EN[1:-1] + r')(?![A-Za-z])(?!\s+(?i:embassy|consulate|office|airport|counter|desk)\b)')
+
+
+def _issued_statements(text, names):
+    """(match, name, denied) for every issuer named after "from" or "issued by"."""
+    vocabulary = frozenset(name for name in (*names, *_UNLISTED) if name.isascii())
+    for match in _issued(vocabulary).finditer(text):
+        if match.group('again') and 'passport' not in text[:match.start()].casefold():
+            continue
+        before = _CONTRAST.split(text[:match.start('name')])[-1]
+        before = _CLAUSE_BREAK.split(before)[-1]
+        denied = (_NEGATED.search(before) is not None or re.search(r'\b(?:neither|nor)\b', before, re.I) is not None
+                  or _DENIED_AFTER.match(text, match.end()) is not None)
+        yield match, match.group('name'), denied
+
+
 def _someone_else(text, start, end):
     """The statement is about another person (a friend's or a spouse's passport)."""
     clause_end = min([position for position in (text.find(mark, end) for mark in '，,。.!！?？;；\n') if position >= 0]
@@ -288,6 +314,12 @@ def stated_nationality(texts, rules):
                     value = _classify(name.strip(), names, coordinated=len(issuers) > 1)
                     if value is not None and (other or value[0] == 'rules'):
                         statements.add(value)
+        for match, name, negative in _issued_statements(text, names):
+            if _someone_else(text, match.start(), match.end()):
+                continue
+            value = _classify(name.strip(), names)
+            if value is not None:
+                (denied if negative else affirmed).add(value)
         if affirmed:
             latest = next(iter(affirmed)) if len(affirmed) == 1 and affirmed.isdisjoint(denied) else None
         elif latest in denied:

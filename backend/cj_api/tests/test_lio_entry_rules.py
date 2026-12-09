@@ -373,6 +373,44 @@ class FollowUp(unittest.TestCase):
                 self.assertIsNone(entry_turn(reply, prior, 'zh', TODAY, RULES))
 
 
+class IssuerAfterFrom(unittest.TestCase):
+    """The issuer after "from" or "issued by" is a country name; the words after it are not part of it."""
+
+    TAILS = ('', ' anymore', ' any more', ' any longer', ' for this trip', ' now', ' either', ' for this trip now',
+             ' at the moment')
+    PAIRS = (('the US', 'Japan'), ('Japan', 'New Zealand'), ('New Zealand', 'Japan'), ('Japan', 'the United States'),
+             ('Japan', 'the United Arab Emirates'), ('Japan', 'South Korea'), ('Japan', 'Bosnia and Herzegovina'),
+             ('Kenya', 'Japan'))
+
+    def test_two_denied_issuers_clear_the_history_whatever_follows(self):
+        for first, second in self.PAIRS:
+            for tail in self.TAILS:
+                text = f'I have neither a passport from {first} nor one from {second}{tail}. Do I need a visa?'
+                with self.subTest(text=text):
+                    self.assertIsNone(stated_nationality(['I hold a Japanese passport.', text], RULES))
+
+    def test_one_denied_issuer_clears_the_history(self):
+        for text in ('I do not have a passport from Japan anymore.', 'I no longer have a passport issued by Japan.',
+                     'My passport is not from Japan.', 'I do not have a passport from Japan for this trip.',
+                     "My Japanese passport, I don't have it for this trip."):
+            with self.subTest(text=text):
+                self.assertIsNone(stated_nationality(['I hold a Japanese passport.', text], RULES))
+
+    def test_a_passport_from_another_country_replaces_the_history(self):
+        for text, code in (('I have a passport from Canada.', 'CA'),
+                           ('My passport was issued by New Zealand for this trip.', 'NZ'),
+                           ('I have a passport issued by the United States now.', 'US'),
+                           ('I have neither a visa nor a ticket yet, but a passport from Canada.', 'CA')):
+            with self.subTest(text=text):
+                self.assertEqual(stated_nationality(['I hold a Japanese passport.', text], RULES), ('rules', code))
+
+    def test_other_things_from_a_country_are_not_a_passport(self):
+        for text in ('Can you get my passport from us?', 'I collect my passport from the Canadian embassy.',
+                     'I have one from Canada in my bag.', 'My wife has a passport from Canada.'):
+            with self.subTest(text=text):
+                self.assertEqual(stated_nationality(['I hold a Japanese passport.', text], RULES), ('rules', 'JP'))
+
+
 class Dispatch(unittest.TestCase):
     def run_dispatch(self, text, *, switch, prior=(), failure=False, unavailable=False, locale='zh'):
         from cj_api.local_lio_exploration import ExplorationDispatch
@@ -455,6 +493,20 @@ class Dispatch(unittest.TestCase):
                 self.assertEqual((result, delegated), ('done', []))
                 self.assertIn('effect_committed', [kind for kind, _ in events[:-1]])
                 self.assertIn(issuer, events[-1][1])
+
+    def test_a_denial_followed_by_time_words_clears_the_earlier_passport(self):
+        # Third review of #2604: "… nor one from Japan anymore" kept the Japanese passport from the turn before.
+        for text, locale, history in (
+                ('I have neither a passport from the US nor one from Japan for this trip. Do I need a visa?', 'en',
+                 'I hold a Japanese passport.'),
+                ('I have neither a passport from the US nor one from Japan anymore. Do I need a visa?', 'en',
+                 'I hold a Japanese passport.'),
+                ('日本护照我这次没有了，需要签证吗？', 'zh', '我持日本护照。')):
+            with self.subTest(text=text):
+                result, events, delegated = self.run_dispatch(text, switch='1', prior=(history,), locale=locale)
+                self.assertEqual((result, delegated), ('done', []))
+                self.assertEqual([kind for kind, _ in events], ['text_delta'])
+                self.assertIn('Which country issued your passport?' if locale == 'en' else '你持哪国护照？', events[0][1])
 
     def test_unreadable_rules_fall_back_to_the_old_path(self):
         result, events, delegated = self.run_dispatch('我需要签证吗？', switch='1', failure=True)
