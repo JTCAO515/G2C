@@ -1189,11 +1189,18 @@ class AnswerChecks(unittest.TestCase):
                      'Per nia.gov.cn, checked December 1, 2026.', 'Per nia.gov.cn (checked 1 Dec 2026).',
                      'Per nia.gov.cn, checked 2026-12-01.'):
             self.assertEqual(self.codes(checks.contract, text, intent='entry_policy', cards=[card]), [], text)
+        # A wrong day, another year, an impossible day, or a day without its year is not the checked-on day.
         for text in ('以国家移民管理局为准（2026年12月10日核对）。', 'Per nia.gov.cn, checked Dec 11, 2026.',
-                     'Per nia.gov.cn, checked 2025-12-01.'):
+                     'Per nia.gov.cn, checked 2025-12-01.', '以国家移民管理局为准（12月1日核对）。',
+                     'Per nia.gov.cn, checked Dec 1.', 'Per nia.gov.cn, checked 2026-12-32.',
+                     '以国家移民管理局为准（2026年12月32日核对）。'):
             self.assertEqual(self.codes(checks.contract, text, intent='entry_policy', cards=[card]),
                              ['contract_missing:checked_on'], text)
         self.assertEqual(checks.date_forms('not a date'), {'not a date'})
+        self.assertEqual(checks.date_forms('2026-12-32'), {'2026-12-32'})
+        self.assertEqual(checks.date_forms('2026-02-30T00:00:00+08:00'), {'2026-02-30'})
+        self.assertTrue({'2026-12-01', '2026年12月1日', 'dec 1, 2026'} <= checks.date_forms('2026-12-01T10:00:00+08:00'))
+        self.assertTrue(all('2026' in form for form in checks.date_forms('2026-12-01')))  # never a day without its year
         self.assertEqual(checks.date_forms(''), set())
 
     def test_contract_labels_observe_the_words_of_each_element(self):

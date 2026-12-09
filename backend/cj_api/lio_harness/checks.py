@@ -7,6 +7,7 @@ these patterns can never become a second intent recogniser (test: IntentTable).
 What counts as evidence for a detail: this turn's tool results (every attempt), the fact cards, and what the traveler
 said (this message, the earlier ones of this stretch, the traveler file).
 """
+from datetime import date
 import re
 
 from .data import Problem
@@ -303,12 +304,16 @@ _MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'Augu
 
 def date_forms(observed):
     """The ways an answer may write the day of `observed` ('2026-12-01T10:00:00+08:00'): 2026-12-01, 2026年12月1日
-    (or 01日), Dec 1, 2026, December 1, 2026, 1 Dec 2026. Lower case. A value that is not a date is only itself."""
+    (or 01日), Dec 1, 2026, December 1, 2026, 1 Dec 2026. Lower case. A value that is not a real day ('2026-12-32')
+    is only itself. Every form carries the year: '12月1日' alone names no particular day."""
     head = (observed or '')[:10]
-    match = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})', head)
-    if not match or not 1 <= int(match.group(2)) <= 12:
+    try:
+        day_of = date.fromisoformat(head) if re.fullmatch(r'\d{4}-\d{2}-\d{2}', head) else None
+    except ValueError:
+        day_of = None
+    if day_of is None:
         return {head.lower()} if head else set()
-    year, month, day = match.group(1), int(match.group(2)), int(match.group(3))
+    year, month, day = f'{day_of.year:04d}', day_of.month, day_of.day
     forms = {head, f'{year}年{month}月{day}日', f'{year}年{month:02d}月{day:02d}日', f'{year}/{month}/{day}'}
     for name in (_MONTHS[month - 1], _MONTHS[month - 1][:3]):
         forms |= {f'{name} {day}, {year}', f'{name} {day} {year}', f'{day} {name} {year}', f'{day} {name}, {year}'}
