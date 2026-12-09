@@ -68,14 +68,16 @@ struct LioTaxiView: View {
             .padding(LioTheme.Spacing.md)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { rideActions }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .foregroundStyle(LioTheme.ink)
         .tint(LioTheme.vermilion)
         .navigationTitle(language.text("Taxi", "打车"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button { sheet = .guide } label: { Image(systemName: "questionmark.circle") }
+                Button { sheet = .guide } label: {
+                    Image(systemName: "questionmark.circle").foregroundStyle(LioTheme.ink)
+                }
                     .accessibilityLabel(language.text("Taxi guide", "打车指南"))
             }
         }
@@ -148,9 +150,12 @@ struct LioTaxiView: View {
                          placeholder: language.text("Choose a destination", "选择终点")) { sheet = .destination }
             }
             Button(action: swapPlaces) {
+                // R1 §2 (#2777): ink, not vermilion — swapping is not the page's primary action.
                 Image(systemName: "arrow.up.arrow.down")
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(LioTheme.vermilion)
+                    .foregroundStyle(LioTheme.ink)
+                    // The glyph stays inside its 44pt circle at the largest text sizes.
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     .frame(width: 44, height: 44)
                     .background(LioTheme.surfaceSunken, in: Circle())
             }
@@ -170,11 +175,15 @@ struct LioTaxiView: View {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
-                    Text(place?.name(in: language) ?? placeholder)
-                        .font(.headline)
-                        .foregroundStyle(place == nil ? LioTheme.inkSecondary : LioTheme.ink)
-                    if let secondary = place?.secondaryName(in: language) {
-                        Text(secondary).font(.subheadline).foregroundStyle(LioTheme.inkSecondary).lineLimit(1)
+                    if let place, place.secondaryName(in: language) != nil {
+                        // R1 §3 (#2777): the Chinese name on top in `hanziStop`, the English one under it in `meta`,
+                        // so the line a driver or a sign shows is the one read first.
+                        Text(place.nameZH).lioTypeface(.hanziStop, text: place.nameZH).foregroundStyle(LioTheme.ink)
+                        Text(place.nameEN).lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary).lineLimit(1)
+                    } else {
+                        Text(place?.name(in: language) ?? placeholder)
+                            .font(.headline)
+                            .foregroundStyle(place == nil ? LioTheme.inkSecondary : LioTheme.ink)
                     }
                     if let address = place?.address(in: language) {
                         Text(address).font(.subheadline).foregroundStyle(LioTheme.inkSecondary).lineLimit(1)
