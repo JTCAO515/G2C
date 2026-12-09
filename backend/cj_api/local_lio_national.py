@@ -320,15 +320,36 @@ class NationalLioPlanning:
         from .lio_practical_question import practical_standalone
         if practical_standalone(current.text):return messages,()
         texts,refs,_=self.context(binding,current,answer_only=True)
+        mask=None
+        from .lio_memory_mask import mask_enabled
+        if mask_enabled():
+            # P-3 (#2643, CJ_LIO_MEMORY_MASK): an erased original is left out with its reference, the origin of a stopped
+            # item becomes a placeholder, and only replies that may carry a stopped item are withheld. Unreadable: the
+            # context below is unchanged (and its replies keep the all-or-nothing rule).
+            from .lio_memory_mask import apply_to_originals,read_mask
+            mask=read_mask(self.database,binding,refs)
+            if mask is not None:
+                from cj_message.lio_context import answer_locale,selected_lio_original_for
+                try:
+                    original=selected_lio_original_for(self.database,binding)
+                    locale=answer_locale(current.text,None if original is None else original.locale)
+                except Exception:
+                    locale=answer_locale(current.text,None)
+                texts,refs=apply_to_originals(mask,texts,refs,locale)
         if dialogue_history_enabled(binding):
             # P0-A (five-traveler drill 12-08): every earlier original is followed by its reply or a fixed placeholder; the
             # originals and refs are those of the switch-off context. A read failure keeps the switch-off context below.
             from .lio_dialogue_history import answer_context
-            alternating=answer_context(self.database,binding,messages[:-1],texts,refs,current.text)
+            alternating=answer_context(self.database,binding,messages[:-1],texts,refs,current.text,mask=mask)
             if alternating is not None:return alternating,refs
         elif assistant_context_enabled():
             # W2-2 (#1728): replies to originals already referenced; refs are unchanged.
-            replies=read_replies(self.database,binding,[ref['message_id']for ref in refs[-ASSISTANT_TURNS:]])
+            ids=[ref['message_id']for ref in refs[-ASSISTANT_TURNS:]]
+            masked=None
+            if mask is not None:
+                from .lio_memory_mask import masked_replies
+                masked=masked_replies(self.database,binding,mask,ids)
+            replies=read_replies(self.database,binding,ids) if masked is None else masked[0]
             return interleave(messages[:-1],texts,refs,replies),refs
         return [*messages[:-1],*(dict(role='user',content=text) for text in texts)],refs
 
