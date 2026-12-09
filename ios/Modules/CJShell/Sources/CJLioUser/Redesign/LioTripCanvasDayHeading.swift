@@ -55,10 +55,15 @@ struct LioTripCanvasDayHeading: View {
                 if let relative = LioTripCanvasDayCopy.relative(date: date, now: now, timeZone: timeZone) {
                     Text(LioTripCanvasDayCopy.tag(relative, language))
                         .lioTypeface(.kicker)
-                        .foregroundStyle(relative == .today ? LioTheme.vermilion : LioTheme.inkSecondary)
+                        // Ink text: vermilion on its own wash is under 4.5:1 at this size in dark mode (#2704 review),
+                        // so "today" is marked by the wash and a vermilion outline instead.
+                        .foregroundStyle(relative == .today ? LioTheme.ink : LioTheme.inkSecondary)
                         .padding(.horizontal, LioTheme.Spacing.xs)
                         .padding(.vertical, 2)
                         .background(relative == .today ? LioTheme.wash(colorScheme) : LioTheme.surfaceSunken, in: Capsule())
+                        .overlay {
+                            if relative == .today { Capsule().stroke(LioTheme.vermilion, lineWidth: LioTheme.outlineWidth) }
+                        }
                         .accessibilityIdentifier("lio.trip-canvas.day-tag")
                 }
             }
