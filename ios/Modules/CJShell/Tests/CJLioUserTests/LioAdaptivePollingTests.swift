@@ -420,6 +420,84 @@ struct LioAdaptivePollingTests {
         #expect(model.turns.last?.status == .failed(.waiting))
     }
 
+    /// #2632 (third part): a message waited for that never shows on the timeline, with nothing active, was read every
+    /// recovery interval for as long as the chat stayed open. Now it is slowed, then paused, like a stalled answer.
+    private func missing(_ reads: Counter, times: TimeLog? = nil, tuning: Schedule.Tuning,
+                         clock: LioStallClock) -> AsyncStream<LioTimelineUpdate> {
+        var adaptive = LioAdaptivePolling(tuning: tuning)
+        adaptive.stallClock = clock
+        let service = LioService.timeline(send: { _ in .uncertain }, read: { _, _ in
+            reads.add()
+            times?.add()
+            return try LioAdaptivePollingTests.wirePage([("p", "Hello", "completed")])
+        }, pollInterval: .milliseconds(5), observationWindow: .milliseconds(20), recoveryInterval: .milliseconds(5),
+           adaptive: adaptive)
+        return service.updates!([Data("m1".utf8)])
+    }
+
+    private final class TimeLog: @unchecked Sendable {
+        private let lock = NSLock()
+        private var stamps: [ContinuousClock.Instant] = []
+        func add() { lock.withLock { stamps.append(.now) } }
+        var times: [ContinuousClock.Instant] { lock.withLock { stamps } }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func aMessageThatNeverShowsWithNothingActiveIsReadLessOftenAfterTheSlowAfterTime() async throws {
+        let reads = Counter(), log = TimeLog()
+        let tuning = stallTuning(slowAfter: .milliseconds(60), interval: .milliseconds(150))
+        let consumer = Task { for await _ in missing(reads, times: log, tuning: tuning, clock: LioStallClock()) {} }
+        await Self.waitUntil { log.times.count >= 2 }
+        let first = log.times[0]
+        await Self.waitUntil { log.times.filter { first.duration(to: $0) > .milliseconds(100) }.count >= 3 }
+        consumer.cancel()
+        _ = await consumer.value
+        let times = log.times
+        let early = times.filter { first.duration(to: $0) < .milliseconds(60) }
+        let late = times.filter { first.duration(to: $0) > .milliseconds(100) }
+        #expect(early.count >= 3, "before, the recovery interval as before: \(early.count)")
+        for (earlier, later) in zip(late, late.dropFirst()) {
+            #expect(earlier.duration(to: later) >= .milliseconds(145), "slowed reads \(earlier.duration(to: later)) apart")
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func aMessageThatNeverShowsIsPausedAfterTheStopTimeAndStaysPausedAcrossObservations() async throws {
+        let clock = LioStallClock()
+        let reads = Counter()
+        let tuning = stallTuning(slowAfter: .milliseconds(20), interval: .milliseconds(5), stopAfter: .milliseconds(80))
+        var paused: [Set<Data>] = []
+        for await update in missing(reads, tuning: tuning, clock: clock) {
+            if case .paused(let ids) = update { paused.append(ids) }
+        }
+        #expect(paused == [[Data("m1".utf8)]], "the stream ended with the pause of the missing message")
+        let count = reads.value
+        #expect(count >= 3)
+        var again: [Set<Data>] = []
+        for await update in missing(reads, tuning: tuning, clock: clock) {
+            if case .paused(let ids) = update { again.append(ids) }
+        }
+        #expect(again == [[Data("m1".utf8)]])
+        #expect(reads.value == count + 1, "a new observation reads once and pauses: no new 15 minutes")
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func aMessageThatShowsSettledEndsTheObservationAsBeforeWithoutAPause() async throws {
+        let clock = LioStallClock()
+        var adaptive = LioAdaptivePolling(tuning: stallTuning(slowAfter: .milliseconds(1), interval: .milliseconds(1),
+                                                              stopAfter: .milliseconds(1)))
+        adaptive.stallClock = clock
+        let service = LioService.timeline(send: { _ in .uncertain }, read: { _, _ in
+            try LioAdaptivePollingTests.wirePage([("m1", "Hello", "completed")])
+        }, pollInterval: .milliseconds(5), observationWindow: .milliseconds(20), recoveryInterval: .milliseconds(5),
+           adaptive: adaptive)
+        var events: [String] = []
+        for await update in service.updates!([Data("m1".utf8)]) {
+            if case .paused = update { events.append("paused") } else { events.append("other") }
+        }
+        #expect(events == ["other"], "found and settled: one snapshot and the end, as before")
+    }
+
     private final class Counter: @unchecked Sendable {
         private let lock = NSLock()
         private var count = 0
