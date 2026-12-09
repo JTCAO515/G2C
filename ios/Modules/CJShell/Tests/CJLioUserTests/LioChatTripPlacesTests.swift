@@ -83,11 +83,11 @@ import CJTripClient
         for continuation in waiting { continuation.resume() }
     }
 
+    /// Without a deadline from the test, one that nobody fires: only the cases about the deadline move it, so no
+    /// case here races the wall clock (a loaded CI runner once let a real 8-second sleep win, #2623).
     func places(enabled: Bool = true, timeout: Duration = .seconds(8), deadline: ManualDeadline? = nil) -> LioChatTripPlaces {
         let pause: @Sendable (Duration) async throws -> Void = { duration in await MainActor.run { self.pauses.append(duration) } }
-        guard let deadline else {
-            return LioChatTripPlaces(enabled: enabled, read: { try await self.read($0) }, timeout: timeout, pause: pause)
-        }
+        let deadline = deadline ?? ManualDeadline()
         return LioChatTripPlaces(enabled: enabled, read: { try await self.read($0) }, timeout: timeout, pause: pause,
                                  waitForDeadline: { try await deadline.wait($0) })
     }
