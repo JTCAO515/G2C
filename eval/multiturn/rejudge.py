@@ -50,6 +50,8 @@ def rejudge(rows, dialogues, judge, answers_dir, *, max_cny=None, on_row=None):
             out.append(dict(row))
             continue
         key, turn = _turns(dialogue)[(row['session'], row['turn'])]
+        if row.get('user') not in (None, turn['user']):  # 旅客原话必须是题集里的合成原话，不能换成别的文本再送评委
+            raise SystemExit(f"{row['dialogue']}/{row['session']}/{row['turn']} 的原话和题集不一致，拒绝评判")
         history = histories.setdefault((row['dialogue'], row['rep'], key), [])
         if row.get('verdict') == 'not_applicable':
             # 高德到日上限的一轮（#2897）：照常作答过但不判；后面各轮的历史要带上它

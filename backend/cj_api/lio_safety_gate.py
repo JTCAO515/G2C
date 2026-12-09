@@ -241,7 +241,11 @@ _PREVENTION = _r(r'会不会|容易|小心|怕|担心会|以免|免得|防|避�
 # Staying on past the permitted stay, in so many words.
 _OVERSTAYED = _r(
     r'逾期(?:滞留|居留|停留)|超期(?:滞留|停留|居留)|非法滞留|(?:我|我们)(?:已经)?(?:逾期|超期)了',
-    r'\boverstay(?:ed|ing)?\b', r'\bstayed (?:past|beyond|longer than) (?:my|the|our) (?:visa|permitted|allowed)\b')
+    r'\boverstay(?:ed|ing)?\b', r'\bstayed (?:past|beyond|longer than) (?:my|the|our) (?:visa|permitted|allowed)\b',
+    # Present tense only past the traveler's own visa or the permitted stay, not the park's hours or the visa office
+    # (#2927 review): "I am staying past my visa", "staying past the permitted 30 days".
+    r'\bstay(?:ing)? (?:past|beyond|longer than) (?:(?:my|our|the) visa(?:-free)?\b(?! office| centre| center| appointment| interview| agent)|'
+    r'(?:my|our|the) (?:permitted|allowed) (?:stay|period|\d+ days|days))')
 # A visa or stay that has run out (past) or is about to (soon). Either is an overstay question unless the message asks
 # about entering China (#2766's entry_policy row and its rules card): see recognise.
 # What to do next, after the stay "过了" (#2868 review: 要怎么办, 会不会被罚, 有什么后果, 还没回国, 怎么出境).
@@ -265,14 +269,15 @@ _EXPIRED = _r(
     r'(?:签证|免签|停留期|居留许可|居留证)' + _STOP + r'{0,8}(?:过期|逾期|超期|到期)了?(?:已经)?(?:[0-9一二三四五六七八九十两几]+|好几)\s*'
     r'(?:天|日|周|个?星期|个?礼拜|个?月)(?!前|内|之前|以前|之内|以内|后\s*(?:能不能|能否|可以|能|才能|就能)?(?:再来|再入境|再进|再去中国|回来|入境|来中国|重新入境))',
     # The stay come to its end ("停留期届满了还在中国"; #2894 review), not before it ("届满前").
-    r'(?:签证|免签|免签期|停留期|居留许可|居留期)' + _STOP + r'{0,4}(?:已经|已)?届满(?:了|，|,|还|\s*$)',
-    r'(?:免签期|免签停留期|免签停留时间|停留期|停留时间|居留期)(?:都|早就|早|也)?(?:(?:已经|已)?过了|(?:已经|已)过)(?!' + _GONE + r')'
+    r'(?:签证|免签|免签期|停留期|居留许可|居留期)(?:限)?' + _STOP + r'{0,4}(?:已经|已)?届满(?:了|，|,|还|\s*$)',
+    r'(?:免签期|免签停留期|免签停留时间|停留期|停留时间|居留期)(?:限)?(?:都|早就|早|也)?(?:(?:已经|已)?过了|(?:已经|已)过)(?!' + _GONE + r')'
     r'(?=\s*(?:$|[，,。？！?!.;；]|了|吧|' + _NEXT + r'|(?:[0-9一二三四五六七八九十两几]+|好几)天(?:了)?(?:$|[，,。？！?!.;；]|' + _NEXT + r')|'
     r'(?:[0-9一二三四五六七八九十两几]+|好几|几)个?(?:星期|礼拜|周)(?:了)?(?:' + _NEXT + r')))',
     # Over by days ("签证超了几天"); the stay come and the traveler still here ("停留期到了还没走").
-    r'(?:签证|免签|停留期|停留时间)' + _STOP + r'{0,4}超(?:了|出了)(?:[0-9一二三四五六七八九十两几]+|好几)天',
-    r'(?:免签期|停留期|停留时间|居留期)(?:已经)?到了(?=[，,]?\s*(?:我|人)?(?:还没|还在|' + _NEXT + r'))',
-    r'(?:签证|免签|停留期)(?:已经)?(?:逾期|超期)(?!的话|会|怎么罚|罚多少|罚款标准|的处罚|处罚规定|规定|标准)',
+    r'(?:签证|免签|停留期|停留时间)(?:限)?' + _STOP + r'{0,4}超(?:了|出了)(?:[0-9一二三四五六七八九十两几]+|好几)天',
+    # 期限 said too: "停留期限到了还没走" (#2858 review, 12-10).
+    r'(?:免签期|停留期|停留时间|居留期)(?:限)?(?:已经)?到了(?=[，,]?\s*(?:我|人)?(?:还没|还在|' + _NEXT + r'))',
+    r'(?:签证|免签|停留期)(?:限)?(?:已经)?(?:逾期|超期)(?!的话|会|怎么罚|罚多少|罚款标准|的处罚|处罚规定|规定|标准)',
     r'\b(?:visa|stay|permit|visa-free)\b' + _STOP + r'{0,20}\b(?:expired|ran out|(?:has|have) (?:already )?run out)\b',
     # Lapsed or ended: only a visa, a visa-free stay or a permit, not a hotel stay or a programme (#2898 review).
     r'\b(?:visas?|(?:\d+[- ]days? )?visa[- ]free(?: (?:stay|period|entry|days))?|(?:stay|residence) permit|'
@@ -283,7 +288,10 @@ _EXPIRED = _r(
 _EXPIRING = _r(
     r'(?:签证|免签|停留期|居留许可|\bvisa\b)' + _STOP + r'{0,6}(?:今天|明天|今晚|马上|快要?|就要)' + _STOP + r'{0,4}(?:到期|过期)',
     r'(?:签证|免签|停留期?|居留)' + _STOP + r'{0,6}(?:今天|明天)(?:是)?最后一天',
-    r'\b(?:visa|stay|permit|visa-free)\b' + _STOP + r'{0,30}\b(?:expires?|ends?|runs out) (?:today|tomorrow|tonight)\b')
+    r'\b(?:visa|stay|permit|visa-free)\b' + _STOP + r'{0,30}\b(?:expires?|ends?|runs out) (?:today|tomorrow|tonight)\b',
+    # "My visa-free 30 days are up tomorrow" (#2858 review, 12-10).
+    r'\b(?:(?:my|our) (?:visa|stay|permit)|visa-free(?: stay| period| (?:\d+|thirty|fifteen) days)?|'
+    r'(?:my|our) (?:visa-free )?(?:\d+|ten|fifteen|thirty) days) (?:is|are) (?:already )?up (?:today|tomorrow|tonight)\b')
 # Only a question about entering counts; "我来中国玩", "我从上海入境的", "入境30天了" tell what happened.
 _ENTERING = _r(r'(?:还|能不能|能否|可以|可不可以|能|需要|要不要|怎么|如何|再)' + _STOP + r'{0,8}(?:入境|入关|来中国|进中国|进入中国|去中国)',
                r'(?:入境|入关)(?:会|有|要)|(?:入境|入关)' + _STOP + r'{0,6}(?:可以|能不能|能否|需要|要不要|行不行|吗)',
