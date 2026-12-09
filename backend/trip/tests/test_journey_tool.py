@@ -2,11 +2,14 @@
 import json
 import re
 
+import jsonschema
 import pytest
 
 from cj_trip.journey import facts_lines
 from cj_trip.journey_ops import WriteResult
+from cj_trip.journey_ops import FACT_FIELDS, WISH_ARGS
 from cj_trip.journey_tool import EDIT_TRIP_TOOL, LIO_OPS, NAME, parse_arguments, tool_result
+from cj_trip.trip_ops import _ARGS, _CREATE_ITEM, CREATE_FIELDS
 
 CONTRACT_OPS = {'create_trip', 'move_item', 'remove_item', 'add_item', 'replace_item', 'set_time', 'reorder_day',
                 'add_day', 'remove_day', 'set_dates', 'rename_trip', 'wish_add', 'wish_remove', 'wish_to_day',
@@ -15,12 +18,47 @@ known = lambda value: dict(state='known', value=value)
 missing = dict(state='missing')
 
 
-def test_the_tool_offers_exactly_the_contract_ops():
-    assert set(LIO_OPS) == CONTRACT_OPS and list(LIO_OPS) == sorted(LIO_OPS)
+def test_the_tool_offers_the_contract_ops_but_the_fixed_items():
+    assert set(LIO_OPS) == CONTRACT_OPS - {'fixed_item_upsert', 'fixed_item_remove'} and list(LIO_OPS) == sorted(LIO_OPS)
     function = EDIT_TRIP_TOOL['function']
     assert function['name'] == NAME == 'edit_trip'
-    assert function['parameters']['properties']['ops']['items']['properties']['op']['enum'] == list(LIO_OPS)
     assert 'confirm' in function['description'] and json.loads(json.dumps(EDIT_TRIP_TOOL)) == EDIT_TRIP_TOOL
+
+
+def test_each_op_has_exactly_the_fields_the_engine_accepts():
+    branches = EDIT_TRIP_TOOL['function']['parameters']['properties']['ops']['items']['oneOf']
+    by_op = {}
+    for branch in branches:
+        assert branch['additionalProperties'] is False
+        by_op.setdefault(branch['properties']['op']['const'], []).append(branch)
+    assert set(by_op) == set(LIO_OPS)
+    tables = dict(_ARGS, **WISH_ARGS, create_trip=CREATE_FIELDS, set_fact=({'op', 'field', 'value'}, set()))
+    for op, forms in by_op.items():
+        need, extra = tables[op]
+        for form in forms:
+            assert set(form['required']) == need and set(form['properties']) == need | extra, op
+    assert sorted(f['properties']['field']['const'] for f in by_op['set_fact']) == sorted(FACT_FIELDS)
+    item = by_op['create_trip'][0]['properties']['items']['items']
+    assert set(item['required']) == _CREATE_ITEM[0] and set(item['properties']) == _CREATE_ITEM[0] | _CREATE_ITEM[1]
+
+
+def test_the_schema_takes_good_ops_and_refuses_bad_ones():
+    schema = EDIT_TRIP_TOOL['function']['parameters']
+    good = [dict(op='move_item', item='d1.2', to_day=2, after_item=None), dict(op='set_time', item='d2.1', start='09:30'),
+            dict(op='add_item', day=1, text='景山', place='B000A8UIN8', start='13:00', end=None),
+            dict(op='wish_to_day', wish='w1', day=2), dict(op='set_fact', field='party_size', value=known(2)),
+            dict(op='set_fact', field='arrival', value=dict(date=known('2027-03-01'), time=missing, timezone=missing,
+                                                            place=dict(state='uncertain', note='也许首都机场'))),
+            dict(op='create_trip', title='北京', days=[dict(theme='故宫', area='东城')],
+                 items=[dict(day=1, text='故宫', start='09:00')],
+                 lodging=dict(area='东城', recommendations=[dict(place='B0H1'), dict(place='B0H2', note=None)]))]
+    jsonschema.validate(dict(ops=good), schema)
+    for bad in (dict(op='move_item', item='item-9', to_day=2), dict(op='move_item', item='d1.2'),
+                dict(op='set_time', item='d1.1', start='9:30'), dict(op='add_item', day=1, text='x', extra=1),
+                dict(op='fixed_item_remove', item_id='h-1'), dict(op='set_fact', field='budget', value=known(1)),
+                dict(op='set_fact', field='party_size', value=known('2')), dict(op='wish_remove', wish='w-abc')):
+        with pytest.raises(jsonschema.ValidationError):
+            jsonschema.validate(dict(ops=[bad]), schema)
 
 
 def test_arguments_are_exactly_an_ops_list():

@@ -49,7 +49,7 @@ class Checks(unittest.TestCase):
     def test_real_cli_rejects_ledger_path_override_before_loading_key(self):
         import sys
         for directory in ('ledger-a','ledger-b'):
-            with self.subTest(directory=directory),patch.object(sys,'argv',['provider_m4.py','--root',directory,'--region','beijing','--case','zh-answer']),patch.object(subject.subprocess,'run',side_effect=AssertionError('must not load credential')):
+            with self.subTest(directory=directory),patch.object(sys,'argv',['provider_m4.py','--root',directory,'--region','beijing','--case','zh-answer','--prod']),patch.object(subject.subprocess,'run',side_effect=AssertionError('must not load credential')):
                 with self.assertRaises(SystemExit) as error:subject.main()
                 self.assertEqual(error.exception.code,2)
 

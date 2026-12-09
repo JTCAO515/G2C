@@ -175,10 +175,22 @@ public struct MemoryCandidatePresentationWork: Sendable {
         let work = MemoryCandidatePresentationWork(slot: captured.id, request: captured.request, kind: .query(original))
         notify(); return work
     }
+    /// #2642: work that ends without publishing (cancelled task, binding no longer current) settles its own busy
+    /// reservation, so the memory buttons under an answer are not left disabled for good.
+    private func settleAbandoned(_ work: MemoryCandidatePresentationWork, _ captured: Slot) {
+        guard slot === captured, captured.id == work.slot, captured.request == work.request, captured.state.isBusy else { return }
+        switch work.kind {
+        case .review, .query: captured.state = .unknown
+        case .originals: captured.state = .recoveryUnavailable
+        case .discover, .candidates, .projection: captured.state = .unavailable
+        }
+        notify()
+    }
     public func perform(_ work: MemoryCandidatePresentationWork) async {
-        guard current(work), let client else { return }
         let captured = slot
-        guard captured.started != work.request, let binding = captured.binding else { return }
+        guard captured.id == work.slot, captured.request == work.request, captured.started != work.request else { return }
+        defer { settleAbandoned(work, captured) }
+        guard current(work), let client, let binding = captured.binding else { return }
         captured.started = work.request
         do {
             switch work.kind {

@@ -243,7 +243,7 @@ def test_plan3status_is_status_after_plan3_with_the_same_one_foreign_argument():
     assert '`s60-lio-smoke.py $R plan3status lio-dialogue-<' in readme
 
 
-# s-step68 step 2 (api: CJ_LIO_ANSWER_RICH=on and CJ_LIO_TRIP_AUTOSAVE unset): richpre before the switch, richpost after it.
+# s-step68 step 2 (api: CJ_LIO_ANSWER_RICH=on, automatic save off; switch retired in #2657 batch 1): richpre before the switch, richpost after it.
 # pre keeps only the sha256 and length of @88's v2 timeline read without accepts; post reads it again and compares the bytes.
 # Both phases check the accepts answers (rich.1 200; rich.2, a comma list and a repeated parameter 400) and that the rich.1
 # page carries no trip_receipt key anywhere.
