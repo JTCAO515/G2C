@@ -28,6 +28,17 @@ struct LioShowCardContent: Equatable, Sendable {
     var noteEN: String?
     var presentation: Presentation = .general
 
+    /// The opening line and the main sentence on the visitor-facing side (R1 §7.12). A main sentence that already opens
+    /// with 您好， loses it and the opening line becomes the plain 您好：, so the card never greets twice, as the front-desk
+    /// cards did under 您好，我想办理： (#2676). The driver's opening line keeps its own wording.
+    var brightFace: (greeting: String, main: String) {
+        let hello = "您好，"
+        guard presentation != .driver, mainZH.hasPrefix(hello), mainZH.count > hello.count else {
+            return (presentation.greeting, mainZH)
+        }
+        return (Presentation.general.greeting, String(mainZH.dropFirst(hello.count)))
+    }
+
     static func driver(nameZH: String, nameEN: String?, addressZH: String?, requestZH: String?) -> Self {
         Self(leadZH: requestZH.flatMap(\.nonEmpty), mainZH: nameZH,
              detailsZH: [addressZH?.nonEmpty].compactMap { $0 },
