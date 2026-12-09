@@ -128,6 +128,11 @@ struct LioToolsView: View {
                 .padding(.vertical, 18)
             }
             .lioPageCanvas()
+            // #2675: the root page hides its navigation bar, so scrolled content ran under the status bar. A bar
+            // material behind the status bar only, like the navigation bars of the pages it opens.
+            .safeAreaInset(edge: .top, spacing: 0) {
+                Color.clear.frame(height: 0).background(.bar, ignoresSafeAreaEdges: .top)
+            }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 // Build 60 feedback (JT 2026-12-03): the list of tools has nothing specific to ask about, and a fixed
                 // "About travel tools:" in front of the traveller's question only made Lio's answer worse. The chat
@@ -150,9 +155,15 @@ struct LioToolsView: View {
         Grid(horizontalSpacing: LioTheme.Spacing.sm, verticalSpacing: LioTheme.Spacing.sm) {
             ForEach(rows(tools), id: \.self) { row in
                 GridRow(alignment: .top) {
-                    ForEach(row, id: \.self) { tool in card(tool) }
-                    if row.count < columnCount {
-                        Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
+                    // #2675: a card alone in its row takes the whole row, so a one-card group ("Help") or the last
+                    // card of an odd group no longer leaves half a row empty.
+                    if row.count == 1, let tool = row.first {
+                        card(tool).gridCellColumns(columnCount)
+                    } else {
+                        ForEach(row, id: \.self) { tool in card(tool) }
+                        if row.count < columnCount {
+                            Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
+                        }
                     }
                 }
             }
@@ -215,7 +226,8 @@ struct LioToolCard: View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             Image(systemName: tool.symbol)
                 .font(.title3.weight(.semibold))
-                .foregroundStyle(LioTheme.vermilion)
+                // #2675 (spec §5.3): "Getting around" tools are porcelain, like their group badge.
+                .foregroundStyle(LioToolCatalog.groupsByTool[tool] == .transit ? LioTheme.porcelain : LioTheme.vermilion)
                 .frame(width: iconTile, height: iconTile)
                 .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
                 .accessibilityHidden(true)
