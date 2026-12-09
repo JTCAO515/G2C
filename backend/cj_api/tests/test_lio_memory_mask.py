@@ -170,5 +170,135 @@ class Replies(unittest.TestCase):
         self.assertIsNone(m.masked_replies(db, BINDING, mask, ['m1']))
 
 
+
+def seen(*mids, replies=(), memory=False, complete=True):
+    """A lio_context_given record: these originals and replies were given as text."""
+    from cj_message.lio_context_given import CONTEXT_EFFECT, message_digest
+    return CONTEXT_EFFECT + json.dumps(dict(memory=memory, originals=sorted(message_digest(x) for x in mids),
+                                            replies=sorted(message_digest(x) for x in replies), complete=complete),
+                                       separators=(',', ':'), sort_keys=True)
+
+
+def numbered(n):
+    return ['m%d' % i for i in range(1, n + 1)]
+
+
+class ContextRecords(unittest.TestCase):
+    """P-3 follow-up (#2643): with a record of what each reply really saw, only what saw a stopped or erased original
+    (or a reply that did) is withheld; without one, the reply keeps the old rule on its own."""
+
+    def test_a_reply_written_after_the_stop_saw_the_placeholder_and_is_used_again(self):
+        # m2 is the origin of x. R3 was written before the stop and saw m2's words; R4 after it, seeing the placeholder.
+        db = Db(items={'x': 'disabled'}, origins={'x': ['m2']}, receipts=IDS,
+                records={'m1': [given(), seen()], 'm2': [given(), seen('m1')], 'm3': [given(), seen('m1', 'm2')],
+                         'm4': [given(), seen('m1', 'm3')]})
+        mask = m.read_mask(db, BINDING, REFS)
+        self.assertEqual((mask.masked, mask.withheld), ({'m2'}, {'m2', 'm3'}))
+        # The old rule (no context records) withholds every reply from m2 on, forever.
+        old = Db(items={'x': 'disabled'}, origins={'x': ['m2']}, receipts=IDS,
+                 records={mid: [given()] for mid in IDS})
+        self.assertEqual(m.read_mask(old, BINDING, REFS).withheld, {'m2', 'm3', 'm4'})
+
+    def test_a_reply_that_never_saw_the_erased_original_is_used(self):
+        ids = numbered(8)
+        refs = [ref(x) for x in ids]
+        db = Db(items={'keep': 'active'}, fenced={m.ref_digest(ref('m1'))}, receipts=ids,
+                records={'m2': [given('keep'), seen('m1')], 'm3': [given('keep'), seen('m2')],
+                         **{x: [given('keep'), seen(*ids[max(0, int(x[1:]) - 3):int(x[1:]) - 1])] for x in ids[3:]}})
+        mask = m.read_mask(db, SimpleNamespace(**dict(vars(BINDING), message_sequence=9)), refs)
+        # m1 dropped; m2 saw it; m3 saw nothing bad (only m2's original text, which is fine); m4.. saw m2/m3 originals.
+        self.assertEqual((mask.dropped, mask.withheld), ({'m1'}, {'m1', 'm2'}))
+
+    def test_a_reply_that_saw_a_withheld_reply_is_withheld(self):
+        db = Db(items={'x': 'withdrawn'}, origins={'x': ['m1']}, receipts=IDS,
+                records={'m1': [given(), seen()], 'm2': [given(), seen('m1')], 'm3': [given(), seen(replies=['m2'])],
+                         'm4': [given(), seen(replies=['m3'])]})
+        self.assertEqual(m.read_mask(db, BINDING, REFS).withheld, {'m1', 'm2', 'm3', 'm4'})
+        # The chain is followed outside the window too.
+        self.assertEqual(m.read_mask(db, BINDING, REFS[3:]).withheld, {'m4'})
+
+    def test_a_reply_that_repeated_a_stopped_item_taints_the_replies_that_saw_it(self):
+        # Stricter than before: R1 was given the stopped item, R2 (given nothing) saw R1's text.
+        db = Db(items={'x': 'disabled'}, receipts=IDS,
+                records={'m1': [given('x'), seen(memory=True)], 'm2': [given(), seen('m1', replies=['m1'])],
+                         'm3': [given(), seen('m2')]})
+        self.assertEqual(m.read_mask(db, BINDING, REFS[:3]).withheld, {'m1', 'm2'})
+
+    def test_no_memory_run_counts_as_given_none_but_a_missing_record_of_one_that_had_memory_does_not(self):
+        db = Db(items={'keep': 'active'}, actions=['pause'], receipts=IDS,
+                records={'m1': [seen()], 'm2': [seen(memory=True)], 'm3': [given('keep'), seen(memory=True)]})
+        self.assertEqual(m.read_mask(db, BINDING, REFS[:3]).withheld, {'m2'})
+
+    def test_the_reply_to_a_stopped_or_erased_original_itself_stays_withheld(self):
+        db = Db(items={'x': 'disabled'}, origins={'x': ['m3']}, receipts=IDS,
+                records={x: [given(), seen()] for x in IDS})
+        mask = m.read_mask(db, BINDING, REFS)
+        self.assertEqual((mask.masked, mask.withheld), ({'m3'}, {'m3'}))
+
+    def test_an_unreadable_or_partial_record_keeps_the_old_rule_for_that_reply_only(self):
+        from cj_message.lio_context_given import CONTEXT_EFFECT
+        db = Db(items={'x': 'disabled'}, origins={'x': ['m1']}, receipts=IDS,
+                records={'m1': [given(), seen()], 'm2': [given(), CONTEXT_EFFECT + 'x'], 'm3': [given(), seen(complete=False)],
+                         'm4': [given(), seen()]})
+        self.assertEqual(m.read_mask(db, BINDING, REFS).withheld, {'m1', 'm2', 'm3'})
+        # Two records of one RUN: one unreadable makes the RUN have none.
+        db.records['m4'] = [given(), seen(), CONTEXT_EFFECT + 'x']
+        self.assertEqual(m.read_mask(db, BINDING, REFS).withheld, {'m1', 'm2', 'm3', 'm4'})
+
+    def test_a_conversation_past_the_scan_limit_keeps_the_old_rule(self):
+        db = Db(items={'x': 'disabled'}, origins={'x': ['m2']}, receipts=IDS,
+                records={x: [given(), seen()] for x in IDS})
+        original = m.MAX_SCAN
+        try:
+            m.MAX_SCAN = 3
+            self.assertEqual(m.read_mask(db, BINDING, REFS).withheld, {'m2', 'm3', 'm4'})
+        finally:
+            m.MAX_SCAN = original
+        self.assertEqual(m.read_mask(db, BINDING, REFS).withheld, {'m2'})
+
+
+class NeverLooser(unittest.TestCase):
+    """Reminders 608: on the same conversation, every reply that saw a stopped or erased original before the stop (or saw
+    a reply that did) is withheld under the new rule, and the new rule withholds nothing the old one used."""
+
+    def simulate(self, rng, n, window, origin, stop_after, erase):
+        """Messages m1..mn; m<origin> holds a Memory origin (or is erased) and is stopped after message <stop_after>.
+        Each reply's record is what the answer context would have shown: the last `window` originals as text (the
+        stopped one as a placeholder once stopped), and up to three earlier replies not withheld at that time."""
+        ids = numbered(n)
+        records, truth = {}, set()
+        for s in range(1, n + 1):
+            stopped = s > stop_after
+            earlier = list(range(max(1, s - window), s))
+            originals = [i for i in earlier if not (stopped and i == origin)]
+            if erase and stopped:
+                originals = [i for i in originals if i != origin]
+            candidates = [i for i in earlier if not (stopped and ('m%d' % i in truth or i == origin))]
+            shown = rng.sample(candidates, min(len(candidates), rng.randint(0, 3)))
+            records['m%d' % s] = [given(), seen(*('m%d' % i for i in originals), replies=['m%d' % i for i in shown])]
+            if s == origin or origin in originals or any('m%d' % i in truth for i in shown):
+                truth.add('m%d' % s)
+        return ids, records, truth
+
+    def test_random_conversations(self):
+        import random
+        rng = random.Random(608)
+        for case in range(300):
+            n = rng.randint(3, 14)
+            window, origin = rng.randint(1, 8), rng.randint(1, n - 1)
+            stop_after, erase = rng.randint(origin, n), rng.random() < 0.5
+            ids, records, truth = self.simulate(rng, n, window, origin, stop_after, erase)
+            refs = [ref(x) for x in ids]
+            binding = SimpleNamespace(**dict(vars(BINDING), message_sequence=n + 1))
+            stop = dict(fenced={m.ref_digest(ref('m%d' % origin))}) if erase else dict(
+                items={'x': 'disabled'}, origins={'x': ['m%d' % origin]})
+            new = m.read_mask(Db(receipts=ids, records=records, **stop), binding, refs)
+            old = m.read_mask(Db(receipts=ids, records={x: [given()] for x in ids}, **stop), binding, refs)
+            label = (case, n, window, origin, stop_after, erase)
+            self.assertLessEqual(truth, set(new.withheld), label)          # everything that saw it stays withheld
+            self.assertLessEqual(set(new.withheld), set(old.withheld), label)   # never looser than the old rule
+            self.assertEqual(new.withheld, frozenset(truth), label)        # and exactly what saw it
+
+
 if __name__ == '__main__':
     unittest.main()

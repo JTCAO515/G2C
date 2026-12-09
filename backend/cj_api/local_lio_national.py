@@ -287,6 +287,10 @@ class NationalLioPlanning:
             originals.append((json.loads(command.raw)['text'],day))
             refs.append(dict(conversation_id=binding.conversation_id,generation=binding.generation,message_id=mid,sequence=sequence,input_sha256=digest))
         refs=tuple(reversed(refs))
+        # P-3 follow-up (#2643): every earlier original this read hands on counts as given as text to this RUN's models,
+        # unless the answer context reads it under `suspended` and notes only what it shows (lio_context_given).
+        from cj_message.lio_context_given import note
+        note(getattr(binding,'run_id',None),originals=[ref['message_id']for ref in refs])
         if answer_only:
             return (*[text for text,_ in reversed(originals)],current.text),refs,None
         turns=tuple(PlanningTurn(text,day or current.question_day) for text,day in reversed(originals))
@@ -319,7 +323,9 @@ class NationalLioPlanning:
         # CJ_LIO_PRACTICAL_STANDALONE=on; off, the context below is unchanged.
         from .lio_practical_question import practical_standalone
         if practical_standalone(current.text):return messages,()
-        texts,refs,_=self.context(binding,current,answer_only=True)
+        from cj_message.lio_context_given import note,suspended
+        with suspended(getattr(binding,'run_id',None)):
+            texts,refs,_=self.context(binding,current,answer_only=True)
         mask=None
         from .lio_memory_mask import mask_enabled
         if mask_enabled():
@@ -336,6 +342,9 @@ class NationalLioPlanning:
                 except Exception:
                     locale=answer_locale(current.text,None)
                 texts,refs=apply_to_originals(mask,texts,refs,locale)
+        # What follows hands these originals to the model: as text unless the mask made them the placeholder.
+        note(getattr(binding,'run_id',None),originals=[ref['message_id']for ref in refs
+                                       if mask is None or ref['message_id']not in mask.masked])
         if dialogue_history_enabled(binding):
             # P0-A (five-traveler drill 12-08): every earlier original is followed by its reply or a fixed placeholder; the
             # originals and refs are those of the switch-off context. A read failure keeps the switch-off context below.
@@ -350,6 +359,7 @@ class NationalLioPlanning:
                 from .lio_memory_mask import masked_replies
                 masked=masked_replies(self.database,binding,mask,ids)
             replies=read_replies(self.database,binding,ids) if masked is None else masked[0]
+            note(getattr(binding,'run_id',None),replies=[mid for mid in ids if (replies.get(mid)or '').strip()])
             return interleave(messages[:-1],texts,refs,replies),refs
         return [*messages[:-1],*(dict(role='user',content=text) for text in texts)],refs
 

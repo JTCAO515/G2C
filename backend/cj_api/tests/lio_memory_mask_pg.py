@@ -102,5 +102,30 @@ def check_mask(api, headers, database, auth, subject, scope, memory, root):
         assert kept in seen['0', 'on'] and kept in seen['1', 'on'], seen
         assert not any(pace in reply for reply in seen['0', 'on'] + seen['1', 'on']), seen
         assert NOT_SHOWN['en'] in seen['1', 'on'], seen
+        # P-3 follow-up: each answer with the switch on records which earlier originals and replies its models were
+        # given as text (sha256(message_id) only); off, nothing is recorded.
+        def context(mid):
+            with database.connect(scope) as db:
+                rows = db.execute("SELECT e.value FROM cj_message_receipt m JOIN cj_run_event e USING(scope,run_id) "
+                                  "WHERE m.scope=%s AND m.message_id=%s AND e.kind='effect_committed' "
+                                  "AND e.value LIKE 'lio_context_given:%%'", (scope, mid)).fetchall()
+            return [json.loads(value.split(':', 1)[1]) for value, in rows]
+        def digests(*mids):
+            return sorted(sha256(m.encode()).hexdigest() for m in mids)
+        assert context('mask-unrecorded') == [] and context('mask-after-0-off') == [], context('mask-after-0-off')
+        order = ['mask-unrecorded', 'mask-both', 'mask-museums-only', 'mask-after-0-off', 'mask-after-0-on',
+                 'mask-after-1-off', 'mask-after-1-on']
+        expected = {'mask-both': ['mask-unrecorded'], 'mask-museums-only': [],   # nothing was stopped yet; then both withheld
+                    'mask-after-0-on': ['mask-museums-only'],
+                    'mask-after-1-on': ['mask-museums-only', 'mask-after-0-on']}
+        for mid, replies in expected.items():
+            record, = context(mid)
+            assert record == dict(memory=True, complete=True, originals=digests(*order[:order.index(mid)]),
+                                  replies=digests(*replies)), (mid, record)
+        with database.connect(scope) as db:
+            values = [v for v, in db.execute("SELECT value FROM cj_run_event WHERE scope=%s AND value LIKE "
+                                              "'lio_context_given:%%'", (scope,)).fetchall()]
+        assert len(values) == 4 and not any('mask-' in v or question in v for v in values), values
     print('PASS P-3 mask: off records nothing and keeps the all-or-nothing rule; on records sha256(item_id) only, '
-          'withholds the replies given the paused item (and unrecorded ones) and keeps the reply given only the active item')
+          'withholds the replies given the paused item (and unrecorded ones) and keeps the reply given only the active item; '
+          'records sha256(message_id) of the originals and replies each answer was given as text')

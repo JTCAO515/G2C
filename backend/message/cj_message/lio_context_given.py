@@ -1,0 +1,178 @@
+"""Which earlier messages a RUN really handed a model, as original text (P-3 follow-up, #2643; CJ_LIO_MEMORY_MASK).
+
+P-3 withholds an earlier reply once a stopped item's origin or an erased original sits before it in the conversation
+(`cj_api.lio_memory_mask`, the "cutoff"), because the reply may repeat the traveler's words it saw. A reply written after
+the stop saw a placeholder, and one far past the origin never saw it at all, yet both stay withheld forever. This record
+lets the mask ask what each reply really saw instead.
+
+While a RUN works, every reader that hands earlier traveler originals or earlier replies to a model notes the message ids
+here, keyed by the RUN (`note`). The readers are listed in `READERS`; `test_lio_context_given` fails when a new module
+reads `raw_input` or reply text without being listed. A reader that shows a placeholder instead of the text does not
+note that message (`suspended` lets the answer context read originals itself and note only those it shows as text).
+
+At completion the worker writes the effect `lio_context_given:{"memory":..,"originals":[..],"replies":[..],
+"complete":true}`: `sha256(message_id)` only, never text. `memory` says whether the RUN had a Memory run at all, so a
+reply that had none counts as given no Memory. More than MAX_IDS ids, or a reader that failed to note, gives
+`complete=false`, read as no record (the old rule). The record is written only with CJ_LIO_MEMORY_MASK=on, like
+`lio_memory_given`, and is kept the same way (with the RUN, until the account is deleted).
+"""
+from collections import OrderedDict
+from contextlib import contextmanager
+from hashlib import sha256
+import json
+import re
+import threading
+
+CONTEXT_EFFECT = 'lio_context_given:'
+MAX_IDS = 400
+MAX_RUNS = 1024          # RUNs noting at once; the oldest are forgotten first (their record is then incomplete)
+_DIGEST = re.compile(r'[0-9a-f]{64}')
+
+# Modules that read earlier originals (`raw_input`) or earlier replies (`text_delta`) for a model, each noting here, and
+# modules that read them for something else (display, smoke, erasure, write checks), with why. The guard test keeps it.
+READERS = {
+    'backend/cj_api/local_lio_national.py': 'notes: _read_context (every answer, planning, safety and entry read)',
+    'backend/cj_api/local_lio_planning.py': 'notes: planning_texts',
+    'backend/cj_api/local_lio_exploration_profile.py': 'notes: capture (the exploration profile and its plan turns)',
+    'backend/cj_api/lio_plan_understanding.py': 'reads the originals ProfileContext.capture listed and noted',
+    'backend/cj_api/lio_dialogue_history.py': 'notes: replies shown as text in the alternating context',
+    'backend/cj_api/lio_assistant_context.py': 'reads replies; national notes those interleave shows',
+    'backend/cj_api/lio_memory_mask.py': 'reads replies for the dialogue history, which notes them',
+    'backend/message/cj_message/travel_reference.py': 'the M frame reader of one original; its callers note',
+}
+NOT_MODEL = {
+    'backend/agent/cj_agent/run_timing.py': 'timing of the current RUN',
+    'backend/run/cj_run/core.py': 'RUN state of the current RUN',
+    'backend/cj_api/app_smoke_capture.py': 'release smoke capture',
+    'backend/cj_api/app_smoke_originals.py': 'release smoke capture',
+    'backend/cj_api/runtime_originals.py': 'release evidence of originals',
+    'backend/cj_api/runtime_simulator_dut.py': 'simulator device under test',
+    'backend/cleanup/cj_cleanup/memory_payload_plan.py': 'erasure planning',
+    'backend/memory_withdrawal/cj_memory_withdrawal/erasure_evidence.py': 'erasure evidence',
+    'backend/message/cj_message/erasure_headers.py': 'erasure headers (digests only)',
+    'backend/message/cj_message/lio_context_given.py': 'this module (names only)',
+    'backend/message/cj_message/lio_timeline.py': "the App's own chat timeline",
+    'backend/message/cj_message/lio_wire.py': 'write check of the current original',
+    'backend/message/cj_message/postgres.py': 'App history pages; Memory extraction sources (they make items, not replies)',
+    'backend/message/cj_message/service_session.py': 'human service conversations, not Lio',
+    'backend/trip/cj_trip/manual_origin.py': 'manual trip edit provenance',
+}
+# What the guard looks for: reading stored originals or reply text.
+READ_PATTERN = r"raw_input|active_source_original|kind ?== ?'text_delta'|kind='text_delta'"
+
+_lock = threading.Lock()
+_runs = OrderedDict()
+_begun = OrderedDict()   # RUNs begun whose notes were forgotten: take still knows to report them incomplete
+
+
+def message_digest(message_id):
+    return sha256(message_id.encode('utf-8')).hexdigest()
+
+
+def _run(run_id):
+    """This RUN's notes, created on first use; the oldest are forgotten past MAX_RUNS (take then reports incomplete)."""
+    run = _runs.get(run_id)
+    if run is None:
+        run = _runs[run_id] = dict(originals=set(), replies=set(), suspended=0, failed=False, begun=False)
+        while len(_runs) > MAX_RUNS:
+            old, notes = _runs.popitem(last=False)
+            if notes['begun']:
+                _begun[old] = True
+                while len(_begun) > 16 * MAX_RUNS:
+                    _begun.popitem(last=False)
+    else:
+        _runs.move_to_end(run_id)
+    return run
+
+
+def begin(run_id):
+    """The worker starts the RUN (CJ_LIO_MEMORY_MASK on). Notes taken before are kept: a reader that ran earlier, or an
+    earlier attempt of the same RUN, only ever adds."""
+    with _lock:
+        _run(run_id)['begun'] = True
+
+
+def note(run_id, *, originals=(), replies=()):
+    """Message ids whose original text (originals) or reply text (replies) a model of this RUN was given. A reader
+    called outside a RUN (run_id None) notes nothing."""
+    if run_id is None:
+        return
+    with _lock:
+        run = _run(run_id)
+        if not run['suspended']:
+            run['originals'].update(originals)
+        run['replies'].update(replies)
+
+
+def fail(run_id):
+    """A reader could not tell what it gave: this RUN gets no complete record."""
+    with _lock:
+        _run(run_id)['failed'] = True
+
+
+@contextmanager
+def suspended(run_id):
+    """Originals noted inside are not kept; the caller notes the ones it shows as text."""
+    if run_id is None:
+        yield
+        return
+    with _lock:
+        _run(run_id)['suspended'] += 1
+    try:
+        yield
+    finally:
+        with _lock:
+            run = _runs.get(run_id)
+            if run is not None:
+                run['suspended'] -= 1
+
+
+def take(run_id, *, memory):
+    """The effect for this RUN, and forget it. None when the worker never began it (the mask was off); an incomplete
+    record when its notes were forgotten meanwhile."""
+    with _lock:
+        run = _runs.pop(run_id, None)
+        begun = _begun.pop(run_id, False) if run is None else run['begun']
+    if not begun:
+        return None
+    if run is None:
+        run = dict(originals=(), replies=(), failed=True)
+    originals = sorted(message_digest(m) for m in run['originals'])
+    replies = sorted(message_digest(m) for m in run['replies'])
+    complete = not run['failed'] and len(originals) + len(replies) <= MAX_IDS
+    value = dict(memory=bool(memory), originals=originals[:MAX_IDS], replies=replies[:MAX_IDS], complete=complete)
+    return CONTEXT_EFFECT + json.dumps(value, separators=(',', ':'), sort_keys=True)
+
+
+def forget(run_id):
+    """A RUN that ends without an answer record (planning, edit, failure)."""
+    with _lock:
+        _runs.pop(run_id, None)
+        _begun.pop(run_id, None)
+
+
+class ContextGiven:
+    __slots__ = ('memory', 'originals', 'replies')
+
+    def __init__(self, memory, originals, replies):
+        self.memory, self.originals, self.replies = memory, frozenset(originals), frozenset(replies)
+
+
+def parse_context(value):
+    """A complete record, or None for anything else (a partial record is no record)."""
+    try:
+        if not value.startswith(CONTEXT_EFFECT):
+            return None
+        record = json.loads(value.removeprefix(CONTEXT_EFFECT))
+        if set(record) != {'memory', 'originals', 'replies', 'complete'} or record['complete'] is not True:
+            return None
+        if type(record['memory']) is not bool:
+            return None
+        for key in ('originals', 'replies'):
+            digests = record[key]
+            if (type(digests) is not list or len(digests) > MAX_IDS
+                    or any(type(d) is not str or _DIGEST.fullmatch(d) is None for d in digests)):
+                return None
+        return ContextGiven(record['memory'], record['originals'], record['replies'])
+    except Exception:
+        return None

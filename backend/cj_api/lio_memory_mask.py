@@ -12,10 +12,15 @@ given which item. That rule stays as the fallback; with the switch on it is narr
   reply with no record (older answers, planning answers) falls back to the old rule: withheld once the account ever
   stopped any item.
 * An earlier traveler message that is the origin of a stopped item (`cj_memory_history_origin`) is replaced by a fixed
-  placeholder, and its reply is withheld. So is every later reply of the same conversation (review of #2726): a reply may
-  repeat the traveler's words it saw, whatever Memory it was given. The same holds from the first erased original on,
-  inside the answer window or before it. The whole message, not the clause: the clause's position is not stored yet
-  (R-1a #2665 adds it).
+  placeholder, and its reply is withheld. The whole message, not the clause: the clause's position is not stored yet
+  (R-1a #2665 adds it). A later reply may repeat the traveler's words it saw, whatever Memory it was given (review of
+  #2726). Which replies saw them is read from `lio_context_given` (`cj_message.lio_context_given`, the P-3 follow-up):
+  a reply is withheld when its RUN was given the text of a stopped origin or an erased original, or the text of a reply
+  withheld for any reason here (followed through the whole conversation, oldest first). A reply with no complete record
+  keeps the rule before records: withheld from the first stopped origin or erased original of the conversation on,
+  inside the answer window or before it; so does every reply of a conversation longer than MAX_SCAN messages.
+* A record that says its RUN had no Memory run at all counts as given no Memory item (it is not withheld under the
+  "ever stopped" rule above for want of a `lio_memory_given` record).
 * An earlier traveler message under the erasure fence (`cj_memory_erasure_fence` kind `message`, the erased item's
   original evidence) is left out of the context together with its reply and its source reference, so the publication
   fence (`References.require_current`) is never handed an erased original. It never relaxes that fence.
@@ -32,6 +37,7 @@ import logging
 from cj_strict_json import compact
 
 from cj_memory.given import GIVEN_EFFECT, item_digest, mask_enabled, parse_given
+from cj_message.lio_context_given import CONTEXT_EFFECT, ContextGiven, message_digest, parse_context
 
 PLACEHOLDER = {
     'zh': '（这条消息里有你已停用或删除的记忆内容，这里不再显示）',
@@ -56,6 +62,17 @@ class Mask:
 def _epoch(db, scope):
     row = db.execute('SELECT epoch FROM cj_memory_scope WHERE scope=%s', (scope,)).fetchone()
     return None if row is None else row[0]
+
+
+MAX_SCAN = 1000   # earlier messages of one conversation judged one by one; more: the old rule for the window only
+
+
+def _union(records, message_id, value):
+    """Every record of a RUN counts (their union); one unreadable record makes the whole RUN None."""
+    if message_id in records and (records[message_id] is None or value is None):
+        records[message_id] = None
+    else:
+        records[message_id] = (records.get(message_id) or []) + [value] if value is not None else None
 
 
 def read_mask(database, binding, refs):
@@ -86,52 +103,83 @@ def read_mask(database, binding, refs):
                         if type(sequence) is not int:
                             raise ValueError('origin sequence')
                         cutoff = sequence if cutoff is None else min(cutoff, sequence)
-            if fenced:
-                # Every earlier original of this conversation, inside the window or not, against the fence.
-                for message_id, sequence, input_sha256 in db.execute(
-                        'SELECT message_id,sequence,input_sha256 FROM cj_message_receipt WHERE scope=%s '
-                        'AND conversation_id=%s AND generation=%s AND sequence<%s',
-                        (scope, binding.conversation_id, binding.generation, binding.message_sequence)).fetchall():
-                    ref = dict(conversation_id=binding.conversation_id, generation=binding.generation,
-                               message_id=message_id, sequence=sequence, input_sha256=input_sha256)
-                    if ref_digest(ref) in fenced:
-                        cutoff = sequence if cutoff is None else min(cutoff, sequence)
+            # Every earlier original of this conversation, inside the window or not.
+            receipts = db.execute(
+                'SELECT message_id,sequence,input_sha256 FROM cj_message_receipt WHERE scope=%s '
+                'AND conversation_id=%s AND generation=%s AND sequence<%s',
+                (scope, binding.conversation_id, binding.generation, binding.message_sequence)).fetchall()
+            erased = set()
+            for message_id, sequence, input_sha256 in receipts if fenced else ():
+                ref = dict(conversation_id=binding.conversation_id, generation=binding.generation,
+                           message_id=message_id, sequence=sequence, input_sha256=input_sha256)
+                if ref_digest(ref) in fenced:
+                    erased.add(message_id)
+                    cutoff = sequence if cutoff is None else min(cutoff, sequence)
             ever_stopped = db.execute(
                 "SELECT EXISTS(SELECT 1 FROM cj_memory_item WHERE scope=%(scope)s AND status IN ('disabled','withdrawn')) "
                 "OR EXISTS(SELECT 1 FROM cj_memory_management_action WHERE scope=%(scope)s AND operation IN ('pause','withdraw')) "
                 "OR EXISTS(SELECT 1 FROM cj_memory_erasure_fence WHERE scope_digest=%(digest)s)",
                 dict(scope=scope, digest=digest)).fetchone()[0]
-            records = {}
+            # Within MAX_SCAN, the records of every earlier message (a reply may have shown one outside the window);
+            # beyond it, the window's own Memory records only and the old rule.
+            scan = len(receipts) <= MAX_SCAN
+            given, contexts = {}, {}
             for message_id, value in db.execute(
                     'SELECT m.message_id,e.value FROM cj_message_receipt m JOIN cj_run_event e USING(scope,run_id) '
-                    'WHERE m.scope=%s AND m.conversation_id=%s AND m.generation=%s AND m.sequence<%s AND m.message_id=ANY(%s) '
-                    "AND e.kind='effect_committed' AND e.value LIKE %s ORDER BY m.sequence,e.sequence",
-                    (scope, binding.conversation_id, binding.generation, binding.message_sequence, ids,
-                     GIVEN_EFFECT + '%')).fetchall():
-                # Every record of the RUN counts (their union); one unreadable record makes the whole RUN None.
-                given = parse_given(value)
-                if message_id in records and (records[message_id] is None or given is None):
-                    records[message_id] = None
-                else:
-                    records[message_id] = (records.get(message_id) or []) + given if given is not None else None
+                    'WHERE m.scope=%s AND m.conversation_id=%s AND m.generation=%s AND m.sequence<%s '
+                    + ('' if scan else 'AND m.message_id=ANY(%s) ') +
+                    "AND e.kind='effect_committed' AND (e.value LIKE %s OR e.value LIKE %s) ORDER BY m.sequence,e.sequence",
+                    (scope, binding.conversation_id, binding.generation, binding.message_sequence,
+                     *(() if scan else (ids,)), GIVEN_EFFECT + '%', CONTEXT_EFFECT + '%')).fetchall():
+                if value.startswith(GIVEN_EFFECT):
+                    record = parse_given(value)
+                    _union(given, message_id, None if record is None else tuple(record))
+                elif scan and value.startswith(CONTEXT_EFFECT):
+                    _union(contexts, message_id, parse_context(value))
     except (DatabaseError, ValueError, TypeError, KeyError) as error:
         _audit.info('LIO_MEMORY_MASK_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
         return None
     dropped = frozenset(ref['message_id'] for ref in refs if ref_digest(ref) in fenced)
     masked = frozenset(mid for mid in ids if mid in origins) - dropped
-    withheld = set(dropped | masked)
-    if cutoff is not None:
-        # A reply may repeat any earlier traveler message it saw, not only the Memory it was given: from the first
-        # origin of a stopped item or erased original of this conversation on, no reply is used.
-        withheld.update(ref['message_id'] for ref in refs if ref['sequence'] >= cutoff)
-    for mid in ids:
-        given = records.get(mid)
-        if given is None:
-            if ever_stopped:
-                withheld.add(mid)
-        elif any(digest not in active for digest in given):
-            withheld.add(mid)
-    return Mask(epoch, dropped, masked, frozenset(withheld))
+    stopped_originals = origins | erased | dropped
+    sequences = {ref['message_id']: ref['sequence'] for ref in refs}
+    sequences.update({message_id: sequence for message_id, sequence, _ in receipts})
+    order = sorted(sequences, key=sequences.get) if scan else ids
+    withheld_all, withheld_digests = set(), set()
+    bad_digests = {message_digest(mid) for mid in stopped_originals}
+    for mid in order:
+        if _withheld(mid, sequences[mid], cutoff, ever_stopped, active, given.get(mid, ()),
+                     contexts.get(mid, ()), stopped_originals, bad_digests, withheld_digests):
+            withheld_all.add(mid)
+            withheld_digests.add(message_digest(mid))
+    return Mask(epoch, dropped, masked, frozenset(withheld_all & set(ids)) | dropped | masked)
+
+
+def _withheld(mid, sequence, cutoff, ever_stopped, active, given_records, context_records, stopped_originals,
+              bad_digests, withheld_digests):
+    """Whether the reply to `mid` may repeat a stopped item or an erased or stopped original.
+
+    given_records / context_records: () no record, None an unreadable one, else the list of the RUN's parsed records."""
+    context = None if not context_records else ContextGiven(
+        any(c.memory for c in context_records), frozenset().union(*(c.originals for c in context_records)),
+        frozenset().union(*(c.replies for c in context_records)))
+    if given_records is None:
+        memory = None                      # an unreadable Memory record
+    elif given_records:
+        memory = [d for record in given_records for d in record]
+    else:
+        # No Memory record: none given only when the context record says the RUN had no Memory run at all.
+        memory = [] if context is not None and not context.memory else None
+    if memory is None and ever_stopped:
+        return True
+    if memory is not None and any(d not in active for d in memory):
+        return True
+    if context is None:
+        # No record of what this reply saw: from the first stopped origin or erased original of the conversation on,
+        # it may repeat it (the rule before records).
+        return cutoff is not None and sequence >= cutoff
+    return (mid in stopped_originals or bool(context.originals & bad_digests)
+            or bool(context.replies & withheld_digests))
 
 
 def still_current(database, binding, mask):

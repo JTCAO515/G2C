@@ -643,6 +643,13 @@ class RunWorker:
             state = self._event(binding, state, 'started')
         except Conflict:
             return Outcome(receipt.message_id, receipt.run_id, 'waiting')
+        from cj_memory.given import mask_enabled
+        if mask_enabled():
+            # P-3 follow-up (#2643): the readers of earlier originals and replies note, for this RUN, what they hand a
+            # model; the completed answer records it (lio_context_given) so a later context withholds only what saw a
+            # stopped or erased original. Off unless CJ_LIO_MEMORY_MASK=on.
+            from cj_message.lio_context_given import begin
+            begin(binding.run_id)
         stored = lio_original if lio_original is not None else self.messages.query(receipt.message_id)
         command = json.loads(stored.raw)
         text = command['text']
@@ -830,6 +837,19 @@ class RunWorker:
                     raise
                 except Exception as error:
                     logging.getLogger('cj_usage.audit').info('LIO_MEMORY_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
+            if state.text.strip():
+                # P-3 follow-up (#2643): which earlier originals and replies this answer's models were given as text, and
+                # whether it had a Memory run at all. Written with or without Memory; nothing unless noting began (mask
+                # on). A failure never touches the answer: that reply then keeps the old rule.
+                try:
+                    from cj_message.lio_context_given import take
+                    record = take(binding.run_id, memory=self.memory_run is not None)
+                    if record is not None:
+                        state = self._event(binding, state, 'effect_committed', record)
+                except _NEVER_SWALLOWED:
+                    raise
+                except Exception as error:
+                    logging.getLogger('cj_usage.audit').info('LIO_CONTEXT_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
             if split_layout and state.text.strip() and self.lio_memory is not None and hasattr(self.lio_memory, 'consent_prompt'):
                 # #1999 (M-1): the one-time "may Lio remember your preferences?" marker; code only, no model, nothing stored
                 # about the preference. A failure here never touches the answer.
