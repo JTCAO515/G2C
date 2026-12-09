@@ -23,7 +23,6 @@ from .lio_planning_grounding import PlanningTurn,standalone_question,NUMBER,_num
 from .local_lio_planning import InvalidDiscussionAnswer,PlanningDetails,register,discuss
 from .rejected_intake_capture import capture_rejected_intake
 from .lio_fixed_partial import followup_for,partial_save_enabled,strip_fixed_output
-from .lio_assistant_context import ASSISTANT_TURNS,assistant_context_enabled,interleave,read_replies
 from .lio_dialogue_history import dialogue_history_enabled
 
 CONTEXT='lio_planning_context.1:'
@@ -342,15 +341,6 @@ class NationalLioPlanning:
             from .lio_dialogue_history import answer_context
             alternating=answer_context(self.database,binding,messages[:-1],texts,refs,current.text,mask=mask)
             if alternating is not None:return alternating,refs
-        elif assistant_context_enabled():
-            # W2-2 (#1728): replies to originals already referenced; refs are unchanged.
-            ids=[ref['message_id']for ref in refs[-ASSISTANT_TURNS:]]
-            masked=None
-            if mask is not None:
-                from .lio_memory_mask import masked_replies
-                masked=masked_replies(self.database,binding,mask,ids)
-            replies=read_replies(self.database,binding,ids) if masked is None else masked[0]
-            return interleave(messages[:-1],texts,refs,replies),refs
         return [*messages[:-1],*(dict(role='user',content=text) for text in texts)],refs
 
     def execute(self,worker,binding,state,text,original):
