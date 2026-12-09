@@ -35,18 +35,28 @@ def safe_text(text, request, gate):
     """The old answer path's two reviewed safety rewrites, applied to every answer of the new chain until the checks
     of #2661 take their place. With a food allergy said in this conversation (or a safety entry in the traveler file),
     advice to taste or try a little is taken out and the fixed reminder put in its place (lio_safety.strip_tasting,
-    the fix of the 12-08 drill). Then every must-say line the answer lacks is appended (lio_safety.supplement), for
-    the kinds the gate found and no other: the old recogniser alone also fires where lio_safety_gate.recognise was
-    corrected for this chain ("fainted at the prices", "只是好奇", a passport lost some other time, "I want to hurt
-    myself"), and its line there would be the mistake that correction took out. A fixed-channel answer already starts
-    with the lead, so its lines are not said twice. Both are the reviewed functions and lines, word for word, and
-    neither waits for CJ_LIO_SAFETY_LINES."""
-    from cj_message.lio_safety import REQUIREMENTS, strip_tasting, supplement
+    the fix of the 12-08 drill). Then every must-say line the answer lacks is appended, for the kinds the gate found
+    and no other: the old recogniser alone also fires where lio_safety_gate.recognise was corrected for this chain
+    ("fainted at the prices", "只是好奇", a passport lost some other time, "I want to hurt myself"), and its line there
+    would be the mistake that correction took out. A fixed-channel answer already starts with the lead, so its lines
+    are not said twice.
+
+    This is lio_safety.supplement with the kinds narrowed before its lines are collected, not after: supplement skips
+    a line whose essential an earlier collected line already says (the emergency line says 110, so the report-to-the-
+    police line of a lost passport is skipped), and dropping the emergency line afterwards would leave neither. The
+    recognisers, the present-in-the-answer test and the lines are the reviewed ones, word for word, and nothing here
+    waits for CJ_LIO_SAFETY_LINES."""
+    from cj_message.lio_safety import REQUIREMENTS, _applies, _present, strip_tasting
     from ..lio_safety_constraints import normalize
     locale = 'zh' if request.locale == 'zh' else 'en'
     if 'safety_profile' in gate.keys:
         text = strip_tasting(text, locale)
-    found = {line[locale] for requirement in REQUIREMENTS if requirement.key in gate.keys for _, line in requirement.essentials}
     # The gate matched on the normalised text, so the lines are asked for with the same text.
-    missing = [line for line in supplement(normalize(request.text), text, locale).split('\n') if line in found]
+    question, missing = normalize(request.text), []
+    for requirement in REQUIREMENTS:
+        if requirement.key not in gate.keys or not _applies(requirement, question):
+            continue
+        for pattern, line in requirement.essentials:
+            if not _present(pattern, text) and not _present(pattern, '\n'.join(missing)) and line[locale] not in missing:
+                missing.append(line[locale])
     return text + ('\n\n' + '\n'.join(missing) if missing else '')

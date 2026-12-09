@@ -431,6 +431,29 @@ class Turn(unittest.TestCase):
         self.assertEqual(safe_text('Stay with them.', down, gate), 'Stay with them.' + supplement(down.text, 'Stay with them.', 'en'))
         self.assertTrue(supplement(down.text, 'Stay with them.', 'en'))
 
+    def test_a_kind_the_gate_found_keeps_every_line_when_another_kind_was_corrected_away(self):
+        """Review of #2814: the old emergency line says 110, so supplement skips the report-to-the-police line of a
+        lost passport behind it; with the emergency kind corrected away ("只是好奇") neither line was left."""
+        from cj_api.lio_harness.gate import fixed_lines
+        from cj_message.lio_safety import REQUIREMENTS, matched, supplement
+        lost = next(requirement for requirement in REQUIREMENTS if requirement.key == 'lost_documents')
+        for text, locale in (('救护车在中国要钱吗，只是好奇。另外我护照刚丢了怎么办', 'zh'),
+                             ('Just curious, is the ambulance free? Also I lost my passport today, what now?', 'en')):
+            with self.subTest(text=text):
+                request = ask(text, locale=locale)
+                self.assertEqual(set(matched(text)), {'emergency', 'lost_documents'})
+                result = handle_turn(request, ports(['MODEL']))
+                self.assertEqual(result.trace['gate']['keys'], ['lost_documents'])
+                reply = result.reply.text
+                report, embassy = (line[locale] for _, line in lost.essentials)
+                # Both reviewed lines of a lost passport are in the answer once, and the corrected emergency line is not.
+                self.assertEqual((reply.count(report), reply.count(embassy)), (1, 1))
+                self.assertTrue(reply.startswith(fixed_lines(request, safety_gate(request, TurnState()))))
+                self.assertTrue(reply.endswith('MODEL\n\n' + report))
+                emergency = supplement(text, '', locale).strip().split('\n')[0]
+                self.assertNotIn(emergency, (report, embassy))
+                self.assertNotIn(emergency, reply)
+
     def test_a_tool_outside_the_intent_is_withheld(self):
         wired = ports([call('place_search', '{"keyword":"bank"}'), 'Cash works in most shops.'], state=TurnState(city=City('上海', '310000')))
         handle_turn(ask('Can I pay with cash everywhere?'), wired)
