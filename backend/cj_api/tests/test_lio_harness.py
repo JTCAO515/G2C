@@ -785,6 +785,27 @@ class Failure(unittest.TestCase):
                 self.assertEqual(masked(text).replace(sep, plain[sep]), masked(text.replace(sep, plain[sep])), (name, text))
                 self.assertFalse(any(ch.isdigit() for ch in masked(text)), (name, text))
                 self.assertEqual(masked(masked(text)), masked(text), (name, text))
+        # Review of #2883: what shows nothing but is no format character, and whitespace that is no space separator.
+        for name, sep in {'variation selector-16': '\ufe0f', 'variation selector-1': '\ufe00', 'combining grapheme joiner': '\u034f',
+                          'combining acute': '\u0301', 'Hangul filler': '\u3164', 'half-width Hangul filler': '\uffa0',
+                          'Mongolian variation selector': '\u180b', 'tab': '\t', 'line feed': '\n', 'carriage return and line feed': '\r\n',
+                          'vertical tab': '\v', 'next line': '\u0085', 'line separator': '\u2028', 'paragraph separator': '\u2029'}.items():
+            for text in (f'Call me on 138{sep}0000{sep}0000 please', f'My passport E1234{sep}5678, how do I get to the Bund?',
+                         f'电话138{sep}0000{sep}0000，护照E1234{sep}5678丢了'):
+                self.assertFalse(any(ch.isdigit() for ch in masked(text)), (name, text))
+                self.assertEqual(masked(masked(text)), masked(text), (name, text))
+        self.assertEqual(masked('Call me on 138\t0000\t0000 please'), 'Call me on *** please')
+        self.assertEqual(masked('My passport E1234\ufe0f5678, how do I get to the Bund?'), 'My passport ***, how do I get to the Bund?')
+        keycaps = ''.join(f'{digit}\ufe0f\u20e3' for digit in '13800000000')
+        self.assertFalse(any(ch.isdigit() for ch in masked(f'Call me on {keycaps} please')))
+        accented = ''.join(f'{digit}\u0301' for digit in '13800000000')
+        self.assertFalse(any(ch.isdigit() for ch in masked(f'Call me on {accented} please')))
+        # Digits that are not decimal digits but stand for one: dingbat circled, negative circled, Ethiopic.
+        for text in ('Call me on ❶❸❽⓿⓿⓿⓿⓿⓿⓿⓿ please', 'Call me on ➀➂➇➁➁➁➁➃➃➃➃ please'):
+            self.assertEqual(masked(text), 'Call me on *** please', text)
+        self.assertEqual(masked('call ፩፫፰13800000000'), 'call ***')
+        # A line break between two short numbers on separate lines does not make one long one.
+        self.assertEqual(masked('Day 1: line 2\nDay 2: line 10'), 'Day 1: line 2\nDay 2: line 10')
         self.assertEqual(masked('Call me on 138\u00a00000\u00a00000 please'), 'Call me on *** please')
         self.assertEqual(masked('My passport E1234\u200b5678, how do I get to the Bund?'), 'My passport ***, how do I get to the Bund?')
         self.assertEqual(masked('电话138\u20130000\u20130000，护照E1234\u00ad5678丢了'), '电话***，护照***丢了')

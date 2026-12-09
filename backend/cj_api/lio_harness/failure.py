@@ -163,9 +163,9 @@ def _spans(text, member, hide):
 def masked(text):
     """The traveler's message as it may go on a card for a stranger: a word with five or more digits (passport, ID,
     booking numbers), an email address, and a phone-like run with seven or more digits (spaces, dashes, slashes or
-    brackets between them) become ***. The search runs on `fold_numbers(text)` (#2881): full-width letters and digits, any
-    decimal digit, any space separator and any dash count as their plain forms, and zero-width and other format
-    characters inside a number do not split it. Everything that is not hidden is shown exactly as written, and
+    brackets between them) become ***. The search runs on `fold_numbers(text)` (#2881): full-width letters, any digit,
+    any whitespace and any dash count as their plain forms, and what shows nothing (format characters, combining marks,
+    Hangul fillers) inside a number does not split it. Everything that is not hidden is shown exactly as written, and
     masked(masked(text)) == masked(text)."""
     norm, origin = fold_numbers(text)
 
