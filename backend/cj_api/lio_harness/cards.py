@@ -13,8 +13,8 @@ Rows (`KINDS`):
   only (UI-2, 12-09), with numbers, emails and phone numbers masked (`failure.masked`); a card whose `original` would
   change if masked again is dropped.
   `original` is checked for masking and nothing else (no character rule, no length): the conservative ask_card tier
-  tells the traveler to hand over the card below (`failure.ASK_LEAD`), so whatever the traveler sent must never fail
-  here. That tier is offered only on a host that draws cards (`Ports.shows_cards`). The App shows it as plain text.
+  is chosen to give the traveler this card, so whatever the traveler sent must never fail here. Its text
+  (`failure.ASK_LEAD`) does not point at the card, so it still reads right on an App that does not show cards. That tier is offered only on a host that draws cards (`Ports.shows_cards`). The App shows it as plain text.
 - `driver`: the destination a driver reads. The fields are the driver whitelist of the output contract (#2837).
 - `source` (#2838): where a fact comes from and when it was checked. https only.
 - `steps` (how_to_get_there, #2837): numbered steps, 2 to 6, each one line.

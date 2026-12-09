@@ -47,10 +47,13 @@ TRIMMED_NOTE = {
     'zh': '有些细节我没能核实，先略去了。',
     'en': 'I left out some details I could not confirm.',
 }
+# Reads the same with or without the ask card under it: an older App does not read the card (`rich.show`, only
+# LIO-answer-rich.2), and the reply text is written before it is known which App reads it. So it never points at the card;
+# it says what the traveler can do themselves, and the card (when shown) only makes that easier.
 ASK_LEAD = {
-    'zh': '这个问题我现在给不出可靠的回答。下面这张卡可以直接给工作人员或身边的人看，请他们帮你。',
-    'en': 'I can’t give you a reliable answer to this right now. Hand the card below to staff or someone nearby: it '
-          'asks them, in Chinese, to help with your question.',
+    'zh': '这个问题我现在给不出可靠的回答。建议直接问身边的工作人员或路人：说清楚要去的地方或要找的东西，用简单的词、手势或者指一指都可以。',
+    'en': 'I can’t give you a reliable answer to this right now. Your best bet is to ask someone nearby or the staff '
+          'there: name the place or the thing you need; a few simple words, gestures or pointing all work.',
 }
 OFFICIAL_LEAD = {
     'zh': '这个问题我现在给不出可靠的回答，请以官方渠道为准：',

@@ -117,6 +117,16 @@ class AskCardLineTest(unittest.TestCase):
             if example['card']['kind'] == 'ask':
                 self.assertNotIn('下面', example['card']['zh'], example['id'])
 
+    def test_the_reply_text_reads_the_same_with_or_without_the_card(self):
+        """M request (12-10): an older App does not read the ask card (`rich.show`, LIO-answer-rich.2 only), and the reply
+        text is written before it is known which App reads it. So the ask_card tier's text never points at the card: it
+        says what the traveler can do themselves."""
+        for language, text in failure.ASK_LEAD.items():
+            with self.subTest(language):
+                self.assertFalse([word for word in ('卡', '下面', '下方', '以下', 'card', 'below', 'above')
+                                  if word in text.lower()], text)
+        self.assertEqual(set(failure.ASK_LEAD), {'zh', 'en'})
+
 
 class SchemaFollowsCodeTest(unittest.TestCase):
     def test_every_card_the_code_lets_through_passes_the_schema(self):
