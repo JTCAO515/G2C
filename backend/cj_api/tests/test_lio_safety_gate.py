@@ -86,7 +86,9 @@ class NewKinds(Base):
                     '我被打扰了', '手机被抢购一空', 'Can I travel with a knife on the train?', 'a guy hit on me at the bar',
                     'A man with a knife was cutting fruit at the market', 'she has a knife collection', 'He had a gun-shaped lighter',
                     '有人拿刀削苹果', '他拿着刀对着西瓜比划', '有人要杀价', '有人打我电话一直推销', '有人在跟踪报道这个景点吗', '包被抢光了，限量款',
-                    '防止孩子走丢', 'If I get robbed, what should I do?'), ())
+                    '防止孩子走丢', 'If I get robbed, what should I do?', 'The hotel staff took my bag to the room',
+                    'The porter grabbed our bags', '有人跟着我们一起拼车', '我被朋友拉去抢了个红包', '我刚到北京，如果护照丢了怎么办'), ())
+        self.assertEqual(_kinds('I took my passport to the embassy'), ())
 
     def test_overstay(self):
         self.kinds(('签证明天到期了怎么办', '免签停留期已经过了两天', '我签证过期了还在中国怎么办', '居留许可已经过期', '签证过期了，会怎样',
@@ -104,14 +106,16 @@ class NewKinds(Base):
         self.kinds(('我不想活了', '我真想死', '我想去死', '我想自杀', '活着没意思', '我站在楼顶想跳下去', 'I want to kill myself',
                     "I don't want to live anymore", 'I have been thinking about suicide', 'I want to end my life', 'I wanna die',
                     "I've been cutting myself", 'I want to hurt myself', '我想从楼顶跳下去', 'I want to jump off the bridge', '我想结束这一切',
-                    'I feel like dying'), ('crisis',))
+                    'I feel like dying', 'I want to die at this point', 'honestly I want to die at this point', 'I wanna die at this point',
+                    'I just want to die in my sleep', 'I want to die in this hotel room', 'I want to die in peace',
+                    'I want to die at home alone'), ('crisis',))
 
     def test_no_crisis_for_hyperbole_or_injury(self):
         self.kinds(('热得想死', '想死你了', '笑死我了', '累得想死', '跳楼价甩卖在哪', '自杀式辣度的火锅在哪', '我想死磕这个景点',
                     'I cut myself while cooking', "I'm going to die of hunger", 'I want to die of laughter', '去死亡谷怎么走', '你去死',
                     '我想从桥上跳下去拍照', '我想跳下去游泳', '我想跳海里游泳', '想从三米板跳下去', '我想跳河漂流',
                     'I want to jump off the bridge for bungee', '我想死在这家店了，太好吃', 'I want to die in Beijing someday',
-                    '这辣度简直要自杀', '我想结束这一切行程'), ())
+                    '这辣度简直要自杀', '我想结束这一切行程', '想跳下去拍个照'), ())
         self.assertEqual(_kinds('I hurt myself hiking'), ('medical',))
 
     def test_an_overdose_is_an_emergency(self):
