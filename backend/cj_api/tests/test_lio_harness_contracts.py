@@ -89,6 +89,8 @@ class Table(unittest.TestCase):
     def test_entry_keys_map_to_categories(self):
         self.assertEqual(contracts.category('diet.allergy'), 'allergy')
         self.assertEqual(contracts.category('diet.allergy.peanut'), 'allergy')
+        self.assertEqual(contracts.category('allergy:peanut'), 'allergy')  # lio_safety_constraints.REQUIRED keys
+        self.assertIsNone(contracts.category('halal'))
         self.assertEqual(contracts.category('health.condition'), 'medical')
         self.assertEqual(contracts.category('pregnant'), 'medical')
         self.assertIsNone(contracts.category('diet.spicy'))

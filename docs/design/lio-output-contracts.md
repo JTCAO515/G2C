@@ -80,7 +80,8 @@ U 线负责。代码在 `backend/cj_api/lio_harness/contracts.py`，样例题在
 - **(a) 饮食、过敏这类要求**：给对方看的中文句子由代码生成，每条要求对应一句固定的话，不收模型写的文字。这样原因根本进不来。
 - **(b) 说「要做什么」的字段**（`REASON_FIELDS`：`request_zh`、`landmark`、`pickup_note`），以及给同行人看的正文：
   - 和旅客档案里标为安全相关（safety=true）的条目逐字比对，不分大小写；
-  - 再查这个条目所属类别的专用词（`CATEGORY_WORDS`）。类别由条目的 key 前缀决定（`category()`：`diet.allergy`、`allergy` 归过敏；`medical`、`health`、`pregnant` 归医疗；`medication` 归用药），其他 key（如 `diet.spicy`、`religion`）没有类别词，只做原话比对。
+  - 再查这个条目所属类别的专用词（`CATEGORY_WORDS`）。类别由条目的 key 前缀决定（`category()`，`.` 和 `:` 都算分隔，所以安全约束的 key `allergy:peanut` 也认得：`diet.allergy`、`allergy` 归过敏；`medical`、`health`、`pregnant` 归医疗；`medication` 归用药），其他 key（如 `diet.spicy`、`religion`）没有类别词，只做原话比对。
+  - 给同行人的正文整段都查，名称也不豁免，这是有意的：旅客去哪儿看病，由旅客自己决定要不要告诉同行人。
   - 名称和地址字段（`NAME_FIELDS`：`destination_zh`、`address_zh`、`place_zh`、`item_zh`）不查。目的地本身就是要办的事，「北京糖尿病专科医院」「血液透析中心」不能因为带了类别词被拦。
   - 类别词故意收得很窄：单个「病」会命中「病房」，单个「孕」会命中「孕婴店」；「清真」是要求本身，不是原因。
 - **(c) 通用的原因词表**（`REASON_WORDS`，如「因为」「由于」「because」）：只记录，不拦。它也会命中「因为地铁口在对面」这种正常说明。

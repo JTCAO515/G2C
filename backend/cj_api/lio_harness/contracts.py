@@ -115,7 +115,8 @@ CATEGORY_WORDS = {
                 'diabetes', 'heart condition', 'asthma', 'epilep', 'pregnan', 'chemo', 'dialysis'),
     'medication': ('药物', '服药', '胰岛素', 'insulin', 'medication'),
 }
-# A traveler file entry's category, from its key (`FileEntry.key`, e.g. 'diet.allergy'): the longest prefix wins.
+# A traveler file entry's category, from its key (`FileEntry.key`): 'diet.allergy', or a safety constraint key of
+# `lio_safety_constraints.REQUIRED` such as 'allergy:peanut'. '.' and ':' both separate parts; the longest prefix wins.
 # Keys of no category here ('diet.spicy', 'religion', 'mobility') get no category words; their own text still counts.
 CATEGORY_PREFIXES = {
     'diet.allergy': 'allergy', 'allergy': 'allergy',
@@ -125,8 +126,9 @@ CATEGORY_PREFIXES = {
 
 
 def category(entry_key):
-    """'diet.allergy.peanut' -> 'allergy'; None when no prefix matches."""
-    matches = [prefix for prefix in CATEGORY_PREFIXES if entry_key == prefix or entry_key.startswith(prefix + '.')]
+    """'diet.allergy.peanut' / 'allergy:peanut' -> 'allergy'; None when no prefix matches."""
+    matches = [prefix for prefix in CATEGORY_PREFIXES
+               if entry_key == prefix or entry_key.startswith(prefix + '.') or entry_key.startswith(prefix + ':')]
     return CATEGORY_PREFIXES[max(matches, key=len)] if matches else None
 
 
@@ -200,8 +202,7 @@ def validate(contracts=CONTRACTS):
                 raise ValueError('contract fallback: ' + name)
             if any(item not in FORBIDS for item in contract.forbid) or any(item != 'source' for item in contract.requires):
                 raise ValueError('contract forbid/requires: ' + name)
-            if audience in THIRD_PARTIES and (not contract.card_fields or not set(contract.card_fields) & set(REASON_FIELDS)
-                                              or 'private_reason' not in contract.forbid
+            if audience in THIRD_PARTIES and (not contract.card_fields or 'private_reason' not in contract.forbid
                                               or contract.must or 'ask_card' in contract.fallback):
                 raise ValueError('third-party cell: ' + name)
             if audience not in THIRD_PARTIES and contract.card_fields is not None:
