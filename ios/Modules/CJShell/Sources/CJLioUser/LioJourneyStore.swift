@@ -82,7 +82,10 @@ final class LioJourneyStore {
     /// 4.1: the traveler's own change, applied to the snapshot's current versions. Without a journey one is
     /// created first (4.0).
     func apply(_ ops: [JourneyV1.Op], actionID: String = JourneyV1.newActionID()) async -> Outcome {
+        let mine = generation
         if snapshot?.journey == nil { await ensure() }
+        // The account changed while the journey was being created: this change was the previous account's.
+        guard mine == generation else { return .failed(.accountChanged) }
         guard let snapshot, let journey = snapshot.journey else { return .failed(readFailure ?? .unavailable) }
         let body: Data
         do {
@@ -150,11 +153,12 @@ final class LioJourneyStore {
         let mine = generation
         var learned = false
         for id in unresolved {
-            switch await lookup(id) {
-            case .some: forget(id); learned = true
-            case nil: continue
-            }
+            let found = await lookup(id)
             guard mine == generation else { return }
+            if found != nil {
+                forget(id)
+                learned = true
+            }
         }
         if learned, mine == generation { await read() }
     }
@@ -182,7 +186,10 @@ final class LioJourneyStore {
 
     private func write(_ id: String, _ send: @escaping @MainActor () async throws -> JourneyV1.WriteResult) async -> Outcome {
         let mine = generation
+        // An id still being reconciled is never sent again: its first request may already be saved.
+        guard !unresolved.contains(id) else { return .unknown(actionID: id) }
         for attempt in 1...Self.busyAttempts {
+            guard mine == generation else { return .failed(.accountChanged) }
             sentAt[id] = now()
             let result: JourneyV1.WriteResult
             do {
@@ -225,6 +232,8 @@ final class LioJourneyStore {
 
     /// No outcome yet: ask once by the same id; otherwise keep it for `reconcile()`.
     private func pending(_ id: String, _ mine: Int) async -> Outcome {
+        // A write of the previous account is not this account's to reconcile.
+        guard mine == generation else { return .unknown(actionID: id) }
         if !unresolved.contains(id) { unresolved.append(id) }
         if case .result(let result)? = await lookup(id), mine == generation, result.state != .unknown {
             return await settle(id, result)

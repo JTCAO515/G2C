@@ -17,6 +17,8 @@ enum LioJourneyFailure: Error, Equatable {
     /// No answer (offline, timed out), 503 `unavailable`, or a reply this build cannot read. For a write the
     /// outcome is unknown: reconcile by the same id.
     case unavailable
+    /// The signed-in account changed before the request was sent: nothing was sent for the previous account.
+    case accountChanged
 }
 
 /// The JOURNEY@1 routes, with the session's bearer. Nothing here retries or decides: `LioJourneyStore` does.

@@ -16,8 +16,15 @@ import Testing
         var bodies: [String] { sent.map { String(decoding: $0.httpBody ?? Data(), as: UTF8.self) } }
         var routes: [String] { sent.map { "\($0.httpMethod ?? "") \($0.url!.path)" + ($0.url!.query.map { "?" + $0 } ?? "") } }
 
-        func exchange(_ request: URLRequest) throws -> (Data, URLResponse) {
+        /// Runs once, before the next reply (for example: the account changes while a request is on its way).
+        var meanwhile: (@MainActor () async -> Void)?
+
+        func exchange(_ request: URLRequest) async throws -> (Data, URLResponse) {
             sent.append(request)
+            if let hook = meanwhile {
+                meanwhile = nil
+                await hook()
+            }
             guard !script.isEmpty else { throw URLError(.notConnectedToInternet) }
             let reply = script.removeFirst()
             let (status, body): (Int, String)
@@ -39,12 +46,12 @@ import Testing
     }
 
     private func store(_ server: Server, token: String? = "synthetic-owner", clock: Clock? = nil)
-        -> (LioJourneyStore, [Duration]) {
-        let client = LioJourneyClient(baseURL: Self.origin, isCurrent: { true }, bearer: { token }) { try server.exchange($0) }
+        -> (LioJourneyStore, Box<[Duration]>) {
+        let client = LioJourneyClient(baseURL: Self.origin, isCurrent: { true }, bearer: { token }) { try await server.exchange($0) }
         let paused = Box<[Duration]>([])
         let now = clock ?? Clock()
         let store = LioJourneyStore(client: client, pause: { paused.value.append($0) }, now: { now.instant })
-        return (store, [])
+        return (store, paused)
     }
 
     @MainActor final class Box<T> { var value: T; init(_ value: T) { self.value = value } }
@@ -138,11 +145,12 @@ import Testing
         server.script = [.json(Self.journey()), .status(503, #"{"failure":"busy"}"#),
                          .json(Self.result("app-5", "not_saved", "busy")), .json(Self.result("app-5", "saved")),
                          .json(Self.journey())]
-        let (store, _) = store(server)
+        let (store, paused) = store(server)
         await store.refresh(owner: UUID())
         guard case .saved = await store.apply([.wishAdd("x")], actionID: "app-5") else { Issue.record("saved expected"); return }
         let posts = server.sent.filter { $0.httpMethod == "POST" }
         #expect(posts.count == 3 && Set(posts.map { $0.httpBody }).count == 1)
+        #expect(paused.value == [.seconds(5), .seconds(5)])   // Retry-After
     }
 
     @Test func versionReadsAgainAndLeavesTheRedoToTheCaller() async {
@@ -189,7 +197,7 @@ import Testing
         var active = true
         let client = LioJourneyClient(baseURL: Self.origin, isCurrent: { active }, bearer: { "t" }) { request in
             active = false
-            return try server.exchange(request)
+            return try await server.exchange(request)
         }
         await #expect(throws: CancellationError.self) { try await client.read() }
         let foreign = LioJourneyClient(baseURL: Self.origin, isCurrent: { true }, bearer: { "t" }) { request in
@@ -197,5 +205,61 @@ import Testing
                                                          statusCode: 200, httpVersion: nil, headerFields: nil)!)
         }
         await #expect(throws: LioJourneyFailure.unavailable) { try await foreign.read() }
+    }
+
+    // MARK: - #2829 review r1: the account changes while a request is on its way
+
+    @Test func aChangeStartedForOneAccountIsNeverSentForTheNext() async {
+        let server = Server()
+        server.script = [.json(Self.empty), .json(Self.journey()), .json(Self.journey())]
+        let (store, _) = store(server)
+        await store.refresh(owner: UUID())
+        server.meanwhile = { await store.refresh(owner: UUID()) }      // B signs in while A's ensure is answered
+        #expect(await store.apply([.wishAdd("x")], actionID: "app-A1") == .failed(.accountChanged))
+        #expect(!server.routes.contains("POST /v1/journey/ops"))
+    }
+
+    @Test func aWriteWithoutAnswerForTheOldAccountIsNotTheNewAccountsToReconcile() async {
+        let server = Server()
+        server.script = [.json(Self.journey()), .offline]
+        let (store, _) = store(server)
+        await store.refresh(owner: UUID())
+        server.meanwhile = {
+            server.script.insert(.json(Self.journey()), at: 0)
+            await store.refresh(owner: UUID())
+        }
+        #expect(await store.apply([.wishAdd("x")], actionID: "app-A2") == .unknown(actionID: "app-A2"))
+        #expect(store.unresolved.isEmpty)
+        #expect(!server.routes.contains { $0.contains("/v1/journey/actions") })
+    }
+
+    @Test func aSavedReplyForTheOldAccountLeavesTheNewSnapshotAlone() async {
+        let server = Server()
+        server.script = [.json(Self.journey()), .json(Self.result("app-A3", "saved"))]
+        let (store, _) = store(server)
+        await store.refresh(owner: UUID())
+        server.meanwhile = {
+            server.script.insert(.json(Self.journey(needs: 9)), at: 0)
+            await store.refresh(owner: UUID())
+        }
+        #expect(await store.apply([.wishAdd("x")], actionID: "app-A3") == .unknown(actionID: "app-A3"))
+        #expect(store.snapshot?.facts?.needsVersion == 9 && store.unresolved.isEmpty)
+        #expect(server.routes.filter { $0 == "GET /v1/journey" }.count == 2)   // nothing read again for A
+    }
+
+    @Test func aLookupThatFailsIsNeverTakenAsNotSaved() async {
+        let server = Server()
+        let clock = Clock()
+        server.script = [.json(Self.journey()), .offline, .offline]
+        let (store, _) = store(server, clock: clock)
+        await store.refresh(owner: UUID())
+        #expect(await store.apply([.wishAdd("x")], actionID: "app-8") == .unknown(actionID: "app-8"))
+        clock.instant += .seconds(600)
+        server.script = [.status(503, #"{"failure":"unavailable"}"#)]
+        await store.reconcile()
+        #expect(store.unresolved == ["app-8"])
+        // Nor is an unresolved id sent again by a caller.
+        #expect(await store.apply([.wishAdd("x")], actionID: "app-8") == .unknown(actionID: "app-8"))
+        #expect(server.routes.filter { $0 == "POST /v1/journey/ops" }.count == 1)
     }
 }

@@ -53,6 +53,15 @@ struct JourneyV1Tests {
         #expect(try JourneyV1.snapshot(snapshotJSON(wishes: wishes)).wishes.map(\.wishID) == ["w-1"])
     }
 
+    @Test func oneUnreadableProposalIsLeftOutAndAnOddOriginIsTheTravelers() throws {
+        var text = String(decoding: try snapshotJSON(), as: UTF8.self)
+        text = text.replacingOccurrences(of: #""proposals":["#, with: #""proposals":[{"proposal_ref":"p-0","ops":"none"},"#)
+        text = text.replacingOccurrences(of: #""c":"robot""#, with: #""c":7"#)
+        let value = try JourneyV1.snapshot(Data(text.utf8))
+        #expect(value.proposals.map(\.proposalRef) == ["p-1"])
+        #expect(try #require(value.trip).origin(of: "c") == .user)
+    }
+
     @Test func aTripWhoseBytesDoNotMatchItsHashFailsTheRead() throws {
         #expect(throws: Error.self) { try JourneyV1.snapshot(snapshotJSON(hash: String(repeating: "0", count: 64))) }
         let wrongVersion = String(decoding: try snapshotJSON(), as: UTF8.self).replacingOccurrences(of: "journey.1", with: "journey.2")
