@@ -576,5 +576,185 @@ class Checks(unittest.TestCase):
         self.assertEqual(verify.verify(Draft('text'), ask('q'), TurnState(), route, checks=(seen,), disabled={'seen'}), ())
 
 
+def flagging(code, phrase, *, severity='retry'):
+    """A check that reports every sentence holding `phrase`, with the sentence as its quote."""
+    def run(draft, request, state, route, cards):
+        sentences = [part.strip() + '.' for part in draft.text.split('.') if part.strip()]
+        return tuple(Problem(code, f'Leave out "{s}".', severity, quote=s) for s in sentences if phrase in s)
+    return verify.Check(code, run)
+
+
+class Failure(unittest.TestCase):
+    """#2655: retry with the reasons, then a conservative answer in tiers; a turn is never thrown away."""
+
+    def checks(self, *extra):
+        from unittest import mock
+        return mock.patch.object(verify, 'CHECKS', (*verify.CHECKS, *extra))
+
+    def test_decide_goes_one_level_down_and_stops_at_the_limit(self):
+        from cj_api.lio_harness import failure
+        down = [Problem('empty_answer', 'Write it.', effort='down')]
+        self.assertEqual(failure.decide(0, down, effort='max'), failure.Retry('Write it.', 'high'))
+        self.assertEqual(failure.decide(0, down, effort='high'), failure.Retry('Write it.', 'low'))
+        self.assertEqual(failure.decide(0, down, effort='low'), failure.Retry('Write it.', 'low'))
+        self.assertEqual(failure.decide(0, [Problem('x', 'Fix x.', effort='high')]), failure.Retry('Fix x.', 'high'))
+        self.assertEqual(failure.decide(0, [Problem('x', 'Fix x.'), Problem('y', 'Fix y.')]), failure.Retry('Fix x. Fix y.', None))
+        self.assertIsInstance(failure.decide(failure.MAX_RETRIES, down), failure.GiveConservative)
+        self.assertIsInstance(failure.decide(0, [Problem('x', 'No.', 'block')]), failure.GiveConservative)
+
+    def test_a_cut_off_answer_is_retried_shorter_one_level_down(self):
+        wired = ports([ModelTurn('Take metro line 2 to East Nanjing Road, then', finish='length'),
+                       'Take metro line 2 to East Nanjing Road and walk ten minutes east.'])
+        result = handle_turn(ask('How do I get to the Bund?'), wired)
+        self.assertEqual(result.reply.text, 'Take metro line 2 to East Nanjing Road and walk ten minutes east.')
+        self.assertEqual(result.trace['attempts'][0]['checks'], [dict(key='not_empty', passed=False, codes=['truncated'])])
+        self.assertIn('cut off', wired.model.requests[1].messages[-1]['content'])
+        self.assertEqual((wired.model.requests[1].effort, result.trace['outcome']), ('low', 'answered_after_retry'))
+
+    def test_a_moderation_stop_is_not_retried_and_keeps_the_fixed_lead(self):
+        """#2661: finish='content_filter' means the provider refused; a second try would be refused again."""
+        from cj_api.lio_harness import failure
+        stopped = ModelTurn('Here is how to', finish='content_filter')
+        wired = ports([stopped])
+        result = handle_turn(ask('故宫值得去吗'), wired)
+        self.assertEqual(len(wired.model.requests), 1)
+        self.assertEqual((result.reply.text, result.reply.conservative), (failure.CONSERVATIVE['zh'], True))
+        self.assertEqual([c['codes'] for c in result.trace['attempts'][0]['checks'] if not c['passed']], [['content_filter']])
+        from cj_api.lio_harness.gate import fixed_lines
+        emergency = handle_turn(ask('I lost my passport in a taxi'), ports([stopped]))
+        self.assertEqual((emergency.reply.text, emergency.trace['conservative_tier']),
+                         (fixed_lines(ask('I lost my passport in a taxi')), 'fixed'))
+
+    def test_a_blocking_problem_is_not_retried(self):
+        with self.checks(flagging('leak', 'secret', severity='block')):
+            wired = ports(['The secret is out.'])
+            result = handle_turn(ask('故宫值得去吗'), wired)
+        self.assertEqual(len(wired.model.requests), 1)
+        self.assertTrue(result.reply.conservative)
+        self.assertNotIn('secret', result.reply.text)
+        self.assertEqual((result.trace['outcome'], result.trace['conservative_tier']), ('conservative', 'plain'))
+
+    def test_unconfirmed_sentences_are_cut_and_the_answer_says_so(self):
+        city = TurnState(city=City('上海', '310000'))
+        found = Source('tool.0.0', 'Amap', None)
+        draft = 'The museum opens at nine. It is open 24 hours on Fridays. Entry is by passport.'
+        with self.checks(flagging('absolute_claim', '24 hours')):
+            wired = ports([call('place_search', '{"keyword":"museum"}'), draft, draft], state=city,
+                          table={'place_search': ToolResult('{"places":[]}', sources=(found,))})
+            result = handle_turn(ask('When does the Shanghai Museum open?'), wired)
+        self.assertEqual(result.reply.text, 'The museum opens at nine. Entry is by passport.\n\n'
+                                            'I left out some details I could not confirm.')
+        self.assertTrue(result.reply.conservative)
+        self.assertEqual((result.reply.sources, result.reply.cards), ((found,), ()))
+        self.assertEqual(result.trace['conservative_tier'], 'trimmed')
+
+    def test_nothing_left_after_cutting_goes_to_the_next_tier(self):
+        with self.checks(flagging('absolute_claim', 'always')):
+            result = handle_turn(ask('Is the metro always open?'), ports(['It is always open.', 'It is always open.']))
+        self.assertEqual(result.trace['conservative_tier'], 'plain')
+        # A problem that is not trimmable, or has no quote, is never cut.
+        from cj_api.lio_harness.failure import trim
+        self.assertIsNone(trim('A. B.', [Problem('internal_id', 'x', quote='A.')]))
+        self.assertIsNone(trim('A. B.', [Problem('absolute_claim', 'x')]))
+        self.assertIsNone(trim('A. B.', [Problem('absolute_claim', 'x', quote='C.')]))
+        self.assertEqual(trim('A. B.', [Problem('absolute_claim', 'x', quote='B.')]), 'A.')
+
+    def test_in_a_confirmed_city_the_traveler_gets_a_card_to_show(self):
+        from cj_api.lio_harness import failure
+        from cj_api.lio_harness.data import ShowCard
+        state = TurnState(city=City('上海', '310000'), history=(HistoryTurn('traveler', 'I am allergic to peanuts'),),
+                          traveler=TravelerFile((FileEntry('diet.allergy', 'peanuts', safety=True),
+                                                 FileEntry('name', 'Alex Smith'))))
+        result = handle_turn(ask('How do I get to the Bund by metro?'), ports(['', ''], state=state))
+        self.assertTrue(result.reply.conservative)
+        self.assertEqual(result.reply.text, failure.ASK_LEAD['en'])
+        self.assertEqual(result.reply.cards, (ShowCard('ask', failure.CARD_ZH['city_transport'], failure.CARD_GLOSS['en'],
+                                                       'How do I get to the Bund by metro?'),))
+        self.assertEqual(result.trace['conservative_tier'], 'ask_card')
+        # A card is read by a third party: nothing from the traveler file or earlier messages goes on it.
+        shown = ' '.join(vars(result.reply.cards[0]).values())
+        for private in ('peanut', 'Alex', 'allergic', 'scope-1', 'run-1', 'message-1'):
+            self.assertNotIn(private, shown)
+        # Each kind of question that people nearby can answer has its own Chinese line; Chinese travelers get a
+        # Chinese gloss.
+        self.assertEqual(set(failure.CARD_ZH), set(failure.ASK_NEARBY))
+        zh = handle_turn(ask('附近有素食餐厅吗'), ports(['', ''], state=TurnState(city=City('上海', '310000'))))
+        self.assertEqual((zh.reply.cards[0].zh, zh.reply.cards[0].gloss), (failure.CARD_ZH['food'], failure.CARD_GLOSS['zh']))
+
+    def test_without_a_city_or_for_the_weather_there_is_no_card(self):
+        from cj_api.lio_harness import failure
+        for text, state in (('How do I get to the Bund by metro?', TurnState()),
+                            ('Will it rain tomorrow?', TurnState(city=City('上海', '310000')))):
+            result = handle_turn(ask(text), ports(['', ''], state=state))
+            self.assertEqual((result.reply.text, result.reply.cards, result.trace['conservative_tier']),
+                             (failure.CONSERVATIVE['en'], (), 'plain'), text)
+
+    def test_an_entry_question_points_to_the_official_channels_of_its_card(self):
+        from cj_api.lio_harness import failure
+        result = handle_turn(ask('I am American. Do I need a visa for China?'), ports(['', '']))
+        self.assertEqual(result.trace['conservative_tier'], 'official')
+        self.assertTrue(result.reply.text.startswith(failure.OFFICIAL_LEAD['en']))
+        urls = [source.url for source in result.reply.sources if source.url]
+        self.assertTrue(urls and all(url in result.reply.text for url in urls))
+        self.assertTrue(all(url.startswith('https://www.nia.gov.cn/') for url in urls), urls)
+        self.assertEqual(result.reply.cards, ())
+
+    def test_an_emergency_keeps_only_the_reviewed_lines(self):
+        result = handle_turn(ask('I lost my passport in a taxi'), ports(['', '']))
+        self.assertTrue(result.reply.conservative and result.reply.text)
+        self.assertEqual((result.reply.cards, result.trace['conservative_tier']), ((), 'fixed'))
+
+
+class ToolErrors(unittest.TestCase):
+    """#2655: a tool error tells the model what to do and never voids the turn."""
+    CITY = TurnState(city=City('上海', '310000'))
+
+    def test_an_unknown_tool_is_named_with_the_ones_to_use(self):
+        wired = ports([call('metro_map'), 'Line 2 goes there.'], state=self.CITY)
+        result = handle_turn(ask('How do I get to the Bund by metro?'), wired)
+        self.assertEqual(result.reply.text, 'Line 2 goes there.')
+        told = wired.model.requests[1].messages[-1]['content']
+        self.assertEqual(told, loop.NO_SUCH_TOOL.format(name='metro_map', tools='place_search, place_detail, place_route, visitor_fact'))
+        self.assertEqual(wired.tools.calls, [])
+
+    def test_a_garbled_tool_round_is_sent_back_not_failed(self):
+        """The old chain marked the whole round unknown when the tool round did not parse (#2655, 14 failed turns)."""
+        cut = ModelTurn(tool_calls=(call('place_search', '{"keyword":"vegetarian'),), finish='length')
+        wired = ports([cut, call('place_search', '{"keyword":"vegetarian"}', id='call-2'), 'Two places nearby.'], state=self.CITY,
+                      table={'place_search': ToolResult('{"places":[]}')})
+        result = handle_turn(ask('Any vegetarian restaurant nearby?'), wired)
+        self.assertEqual((result.reply.text, result.trace['outcome']), ('Two places nearby.', 'answered'))
+        self.assertEqual(wired.model.requests[1].messages[-1]['content'], loop.BAD_ARGUMENTS)
+        self.assertEqual([c.id for c in wired.tools.calls], ['call-2'])
+        self.assertTrue(result.trace['calls'][1]['withheld'])
+        for arguments in ('[]', '"x"', 'null', ''):
+            self.assertEqual(loop.malformed(call('weather', arguments)), None if arguments == '' else loop.BAD_ARGUMENTS, arguments)
+
+    def test_a_tool_that_raises_tool_failed_does_not_end_the_turn(self):
+        from cj_api.lio_harness.ports import ToolFailed
+
+        def failing(message):
+            def run(call, request, state):
+                raise ToolFailed(message)
+            return run
+        for message, told in (('The weather service did not answer. Answer without it.', None), ('', loop.TOOL_FAILED)):
+            wired = ports([call('weather'), 'I could not check the forecast.'], state=self.CITY, table={'weather': failing(message)})
+            result = handle_turn(ask('Will it rain tomorrow?'), wired)
+            self.assertEqual(result.reply.text, 'I could not check the forecast.')
+            self.assertEqual(wired.model.requests[1].messages[-1]['content'], told or message)
+            self.assertFalse(result.trace['calls'][1]['ok'])
+
+    def test_anything_else_a_tool_raises_reaches_the_host(self):
+        class Budget(Exception):
+            pass
+
+        def refusing(call, request, state):
+            raise Budget
+        wired = ports([call('weather')], state=self.CITY, table={'weather': refusing})
+        with self.assertRaises(Budget):
+            handle_turn(ask('Will it rain tomorrow?'), wired)
+        self.assertEqual(wired.state.committed, [])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -10,7 +10,9 @@ from . import VERSION
 from .compose import compose
 from .context import assemble
 from .facts import collect_cards
-from .failure import GiveConservative, conservative_text, decide
+from dataclasses import replace
+
+from .failure import GiveConservative, conservative, decide
 from .gate import fixed_lines, safety_gate
 from .intents import TABLE_VERSION
 from .loop import run_loop
@@ -82,11 +84,24 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
             reply = compose(draft.text, lead=lead, draft_sources=sources, cards=cards)
             trace['outcome'] = 'answered' if attempt == 0 else 'answered_after_retry'
             break
-        action = decide(attempt, problems)
+        action = decide(attempt, problems, effort=effort or route.intent.effort)
         if isinstance(action, GiveConservative):
-            # A fixed lead already is the reviewed answer; without one the traveler gets the plain conservative text.
-            reply = compose('' if lead else conservative_text(request), lead=lead, cards=cards if lead else (), conservative=True)
             trace['outcome'] = 'conservative'
+            if lead:
+                # A fixed lead already is the reviewed answer; nothing is added to it.
+                reply = compose('', lead=lead, cards=cards, conservative=True)
+                trace['conservative_tier'] = 'fixed'
+                break
+
+            def recheck(text):
+                again = verify(replace(draft, text=text, finish='stop'), request, state, route, cards, disabled=disabled_checks)
+                return [problem for result in again for problem in result.problems]
+
+            fallback = conservative(request, state, route, replace(draft, sources=tuple(sources)), problems, cards, recheck=recheck)
+            # The official tier names the fact cards' channels, so their sources go with it; the others cite nothing.
+            reply = compose(fallback.text, draft_sources=fallback.sources, cards=cards if fallback.tier == 'official' else (),
+                            conservative=True, show=fallback.cards)
+            trace['conservative_tier'] = fallback.tier
             break
         context = context.with_feedback(draft, action.feedback)
         effort = action.effort or effort

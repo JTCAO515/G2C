@@ -1,6 +1,10 @@
 """Step 5: the bounded tool loop. The model calls tools and writes a draft; code decides how many steps there are,
 which tools this intent may use, and what a failed call tells the model (#2655: a tool error never voids the turn)."""
+import json
+
 from .data import Draft, ModelRequest, ToolResult
+from .intents import TOOL_NAMES
+from .ports import ToolFailed
 
 NOT_FOR_THIS = ('This tool is not used for this kind of question. Answer from the fact cards and results you have, '
                 'and say what you could not confirm.')
@@ -8,6 +12,11 @@ NEEDS_CITY = ('No destination city is confirmed yet, so this lookup cannot run. 
               'the traveler which city in one question; otherwise answer without this lookup.')
 ALREADY_LOOKED_UP = ('This exact lookup was already made earlier in this answer; nothing new was looked up. Answer from '
                      'the earlier result and say what it does not cover.')
+NO_SUCH_TOOL = ('There is no tool called "{name}". The tools for this question are: {tools}. Use one of them, or '
+                'answer from what you have.')
+BAD_ARGUMENTS = ('The arguments of this call were not one JSON object, so nothing was looked up. Send the call again '
+                 'with a single JSON object holding the fields the tool definition lists.')
+TOOL_FAILED = 'This lookup failed and returned nothing. Answer without it and say what you could not confirm.'
 TOO_MANY = ('Too many lookups for one answer; this one was not made. Answer from the results you have and say what '
             'they do not cover.')
 _CITY_TOOLS = ('place_search', 'place_detail', 'place_route', 'weather')
@@ -19,6 +28,8 @@ MAX_CALLS_PER_STEP = 4
 def gated(call, route, state, *, ran=(), in_step=0):
     """The error a withheld call returns, or None when the call may run. `ran` holds the (name, arguments) pairs that
     already ran in this turn and `in_step` how many calls this model step made before this one."""
+    if call.name not in TOOL_NAMES:
+        return NO_SUCH_TOOL.format(name=call.name, tools=', '.join(route.intent.tools) or 'none')
     if call.name not in route.intent.tools:
         return NOT_FOR_THIS
     if call.name in _CITY_TOOLS and state.city is None:
@@ -28,6 +39,15 @@ def gated(call, route, state, *, ran=(), in_step=0):
     if len(ran) >= MAX_CALLS_PER_TURN or in_step >= MAX_CALLS_PER_STEP:
         return TOO_MANY
     return None
+
+
+def malformed(call):
+    """BAD_ARGUMENTS when the model's arguments are not one JSON object (a cut-off or garbled tool round), else None.
+    The old chain marked the whole round unknown here (#2655)."""
+    try:
+        return None if isinstance(json.loads(call.arguments or '{}'), dict) else BAD_ARGUMENTS
+    except (TypeError, ValueError):
+        return BAD_ARGUMENTS
 
 
 def run_loop(context, route, ports, request, state, *, effort=None, calls=None, ran=None):
@@ -55,8 +75,13 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
         for index, call in enumerate(turn.tool_calls):
             withheld = gated(call, route, state, ran=ran, in_step=index)
             if withheld is None:
+                withheld = malformed(call)
+            if withheld is None:
                 ran.append((call.name, call.arguments))
-                result = ports.tools.call(call, request, state)
+                try:
+                    result = ports.tools.call(call, request, state)
+                except ToolFailed as failure:
+                    result = ToolResult(str(failure) or TOOL_FAILED, ok=False)
             else:
                 result = ToolResult(withheld, ok=False)
             if result.ok:

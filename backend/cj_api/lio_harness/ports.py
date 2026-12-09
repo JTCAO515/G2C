@@ -5,6 +5,12 @@ from dataclasses import dataclass, field
 from .data import ModelRequest, ModelTurn, Reply, ToolCall, ToolResult, TurnRequest, TurnResult, TurnState
 
 
+class ToolFailed(Exception):
+    """Raised by a ToolPort for a failure the host maps to a message the model can act on (#2655). The tool loop turns it
+    into ToolResult(ok=False) and the turn goes on. Anything else a tool raises (metering, authorisation) reaches the
+    host unchanged."""
+
+
 class StatePort(Protocol):
     def load(self, request: TurnRequest) -> TurnState:
         """Everything step 1 reads, for request.account only."""
@@ -23,7 +29,7 @@ class ToolPort(Protocol):
         """The fixed, ordered tool list sent with every call of a conversation."""
 
     def call(self, call: ToolCall, request: TurnRequest, state: TurnState) -> ToolResult:
-        """Run one tool. A failure the model can act on comes back as ToolResult(ok=False), not as an exception."""
+        """Run one tool. A failure the model can act on comes back as ToolResult(ok=False) or as ToolFailed."""
 
 
 class TracePort(Protocol):

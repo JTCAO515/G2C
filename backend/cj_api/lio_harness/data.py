@@ -168,7 +168,8 @@ class Problem:
     code: str
     message: str  # the specific error, written for the model that will retry
     severity: str = 'retry'  # 'retry' | 'block'
-    effort: str | None = None  # retry at this thinking effort (an empty answer goes down a level)
+    effort: str | None = None  # retry at this level, or 'down' for one level below the failed attempt (#2655)
+    quote: str | None = None  # the exact sentence of the draft the problem is about; a trimmable one can be cut out
 
 
 @dataclass(frozen=True)
@@ -192,10 +193,21 @@ class Draft:
 
 
 @dataclass(frozen=True)
+class ShowCard:
+    """A card the traveler shows to someone in China (#2655). `zh` is what the other person reads; `gloss` tells the
+    traveler, in their language, what the card is for; `original` is the traveler's own message, word for word. Nothing
+    else about the traveler goes on a card: it is read by a third party (#2656 share_safe). #2662 draws it."""
+    kind: str  # 'ask'
+    zh: str
+    gloss: str
+    original: str = ''
+
+
+@dataclass(frozen=True)
 class Reply:
     text: str
     sources: tuple = ()  # Source
-    cards: tuple = ()  # reserved for #2662
+    cards: tuple = ()  # ShowCard; #2662 draws them
     conservative: bool = False
 
 
