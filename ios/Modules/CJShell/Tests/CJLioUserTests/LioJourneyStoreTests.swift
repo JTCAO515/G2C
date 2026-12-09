@@ -262,4 +262,17 @@ import Testing
         #expect(await store.apply([.wishAdd("x")], actionID: "app-8") == .unknown(actionID: "app-8"))
         #expect(server.routes.filter { $0 == "POST /v1/journey/ops" }.count == 1)
     }
+
+    @Test func aBusyRetryIsNotSentOnceTheAccountChanged() async {
+        let server = Server()
+        server.script = [.json(Self.journey()), .status(503, #"{"failure":"busy"}"#), .json(Self.journey())]
+        let client = LioJourneyClient(baseURL: Self.origin, isCurrent: { true }, bearer: { "t" }) { try await server.exchange($0) }
+        let switched = Box<LioJourneyStore?>(nil)
+        let store = LioJourneyStore(client: client, pause: { _ in await switched.value?.refresh(owner: UUID()) })
+        switched.value = store
+        await store.refresh(owner: UUID())
+        #expect(await store.apply([.wishAdd("x")], actionID: "app-A4") == .failed(.accountChanged))
+        #expect(server.routes.filter { $0 == "POST /v1/journey/ops" }.count == 1)
+    }
 }
+
