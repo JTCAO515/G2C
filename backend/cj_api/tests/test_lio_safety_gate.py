@@ -267,6 +267,19 @@ class NewKinds(Base):
                     '停留期过了一大半了，还有哪里值得去', '居留期过了三分之一', '停留时间过了一周了，想去西安玩', '免签期过了5天，还剩25天能去哪',
                     '免签期过了10天，可以去香港再入境吗'), ())
 
+    def test_an_overstay_said_more_ways(self):
+        # Review of #2868: what to do next said other ways, a word between the stay and "过了", days still here, weeks,
+        # over by days, the stay come and the traveler not gone, in English "is over", "days are up".
+        self.kinds(('停留期过了要怎么办', '停留期过了会不会被罚', '停留期过了有什么后果', '免签期过了如何处理', '免签期过了该咋办',
+                    '停留期过了还没回国', '停留期过了怎么出境', '停留期都过了怎么办', '停留期早就过了', '免签停留期也过了，怎么办',
+                    '停留期过了两天还在北京', '停留时间过了好几天了', '停留期过了一个星期了怎么办', '停留期过了吧，我还在广州',
+                    '停留期过了，还剩下什么办法', '签证超了几天', '停留期到了还没走', '停留期已过', 'my visa-free period is over',
+                    'my 30 days are up'), ('overstay',))
+        # Days still left, half the stay, an approval, a question about the date, a what-if, the end still to come.
+        self.kinds(('停留期过了20天了，还有10天', '停留期已经过了一半', '签证审核已经过了', '签证审批已经过了，什么时候发',
+                    '停留期过了还剩几天怎么查', '如果停留期过了怎么办', '停留期到了吗', '免签期到了几号', 'my stay is over soon',
+                    'the game is over'), ())
+
     def test_a_high_fever_said_in_chinese(self):
         # #2858 review P2-B: "签证明天到期，我发高烧" was an overstay only.
         self.assertEqual(_kinds('签证明天到期，我发高烧'), ('medical', 'overstay'))
@@ -274,6 +287,9 @@ class NewKinds(Base):
         self.kinds(('高烧了怕是新冠', '发高烧了，小心别传染给同伴吧'), ('medical',))
         self.kinds(('高烧不退怎么预防', '怎么防止发高烧', '高铁票多少钱', '附近有高烧烤店吗', '提高烧水效率', '烤箱烧到40度够吗',
                     '我怕孩子发高烧'), ())
+        # Review of #2868: a prevention word with another object; water, a kettle.
+        self.kinds(('发高烧要预防脱水吗',), ('medical',))
+        self.kinds(('水烧到40度够吗', '热水壶烧到39度', '高烧怎么避免？'), ())
 
     def test_an_entry_question_is_not_an_overstay(self):
         # #2766's entry_policy cases: an expired visa and a question about entering is for the rules card.

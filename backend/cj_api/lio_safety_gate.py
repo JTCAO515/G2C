@@ -244,18 +244,29 @@ _OVERSTAYED = _r(
     r'\boverstay(?:ed|ing)?\b', r'\bstayed (?:past|beyond|longer than) (?:my|the|our) (?:visa|permitted|allowed)\b')
 # A visa or stay that has run out (past) or is about to (soon). Either is an overstay question unless the message asks
 # about entering China (#2766's entry_policy row and its rules card): see recognise.
+# What to do next, after the stay "过了" (#2868 review: 要怎么办, 会不会被罚, 有什么后果, 还没回国, 怎么出境).
+_NEXT = (r'(?:要|该|应该)?(?:怎么办|咋办|怎么处理|如何处理|怎么出境|怎么离境)|该怎么|会怎|会不会|有什么后果|什么后果|要罚|被罚|罚款|'
+         r'还没走|还没离开|还没回国|还没出境|还在|能不能|能否|还能|可以')
+# How much of the stay is left or gone: how long the traveler has been here, no overstay ("还剩25天", "过了一半").
+_LEFT = r'[^。？！?!]{0,30}?(?:(?:还剩|剩下|剩余|还有)下?\s*(?:[0-9一二三四五六七八九十两几半]|好几)|一半|一大半|分之)'
 _EXPIRED = _r(
-    r'(?:签证|免签|停留期|居留许可|居留证|\bvisa\b)' + _STOP + r'{0,8}(?:(?:已经|已)(?:过期|逾期|超期|到期|过了)|(?:过期|逾期|超期|到期)了)',
+    r'(?:签证|免签|停留期|居留许可|居留证|\bvisa\b)' + _STOP + r'{0,8}(?:(?<!审核)(?<!审批)(?<!申请)(?<!审)(?:已经|已)'
+    r'(?:过期|逾期|超期|到期|过了(?!' + _LEFT + r'))|(?:过期|逾期|超期|到期)了)',
     # Days past ("签证过期两天了"), the stay "过了" with what to do next or nothing after it ("停留期过了怎么办",
     # "停留期过了两天怎么办", "免签期过了，怎么办"), and "免签逾期" said bare (M's check of #2858, 12-09). Not "签证过了"
     # (an approval), nor how long the traveler has been here or when the count starts ("停留期过了一周，还能去哪",
     # "免签期过了5天，还剩25天", "免签期过了海关就开始算吗"; review of #2868), nor the rules in general ("罚款标准").
     r'(?:签证|免签|停留期|居留许可|居留证)' + _STOP + r'{0,8}(?:过期|逾期|超期|到期)(?:已经)?[0-9一二三四五六七八九十两几]+天',
-    r'(?:免签期|免签停留期|免签停留时间|停留期|停留时间|居留期)(?:已经|已)?过了(?![^。？！?!]{0,30}?(?:还剩|剩下|剩余|一半|分之))'
-    r'(?=\s*(?:$|[，,。？！?!.;；]|了|怎么办|咋办|怎么处理|该怎么|还没走|还没离开|还在|会怎|要罚|罚款|能不能|能否|还能|可以|'
-    r'[0-9一二三四五六七八九十两几]+天(?:了)?(?:$|[，,。？！?!.;；]|怎么办|咋办|怎么处理|该怎么|会怎|要罚)))',
+    r'(?:免签期|免签停留期|免签停留时间|停留期|停留时间|居留期)(?:都|早就|早|也)?(?:(?:已经|已)?过了|(?:已经|已)过)(?!' + _LEFT + r')'
+    r'(?=\s*(?:$|[，,。？！?!.;；]|了|吧|' + _NEXT + r'|(?:[0-9一二三四五六七八九十两几]+|好几)天(?:了)?(?:$|[，,。？！?!.;；]|' + _NEXT + r')|'
+    r'(?:[0-9一二三四五六七八九十两几]+|好几|几)个?(?:星期|礼拜|周)(?:了)?(?:' + _NEXT + r')))',
+    # Over by days ("签证超了几天"); the stay come and the traveler still here ("停留期到了还没走").
+    r'(?:签证|免签|停留期|停留时间)' + _STOP + r'{0,4}超(?:了|出)?(?:[0-9一二三四五六七八九十两几]+|好几)天',
+    r'(?:免签期|停留期|停留时间|居留期)(?:已经)?到了(?=[，,]?\s*(?:我|人)?(?:还没|还在|' + _NEXT + r'))',
     r'(?:签证|免签|停留期)(?:已经)?(?:逾期|超期)(?!的话|会|怎么罚|罚多少|罚款标准|的处罚|处罚规定|规定|标准)',
-    r'\b(?:visa|stay|permit|visa-free)\b' + _STOP + r'{0,20}\b(?:expired|ran out|(?:has|have) (?:already )?run out)\b')
+    r'\b(?:visa|stay|permit|visa-free)\b' + _STOP + r'{0,20}\b(?:expired|ran out|(?:has|have) (?:already )?run out)\b',
+    r'\b(?:visa-free (?:period|stay)|permitted stay|(?:my|our) (?:visa|stay)) (?:is|was) (?:already )?over\b(?! soon)',
+    r'\b(?:my|our) (?:\d+|ten|fifteen|thirty) days (?:are|were) (?:already )?up\b')
 _EXPIRING = _r(
     r'(?:签证|免签|停留期|居留许可|\bvisa\b)' + _STOP + r'{0,6}(?:今天|明天|今晚|马上|快要?|就要)' + _STOP + r'{0,4}(?:到期|过期)',
     r'(?:签证|免签|停留期?|居留)' + _STOP + r'{0,6}(?:今天|明天)(?:是)?最后一天',
@@ -302,10 +313,11 @@ _CRISIS = _r(
     r"jump off (?:the|a) (?:roof|bridge|building)\b(?![^.?!]{0,30}\b(?:bungee|for fun|swim\w*|photos?|pictures?|into the (?:water|river|pool|sea))))")
 # Swallowing a lot of medicine: an emergency (poisoning) whatever the reason.
 # A high fever said in Chinese: the old recogniser knows 发烧 and 发热, not 发高烧 or 高烧 (#2858 review P2-B).
-_HIGH_FEVER = _r(r'(?<!提)高烧(?!烤|水)|(?<!箱)(?<!炉)(?<!锅)烧到\s*(?:3[89]|4[0-2])(?:\.\d)?\s*(?:度|°|℃)?(?!的水|够)|'
+_HIGH_FEVER = _r(r'(?<!提)高烧(?!烤|水)|(?<![水壶箱炉锅])烧到\s*(?:3[89]|4[0-2])(?:\.\d)?\s*(?:度|°|℃)?|'
                  r'体温\s*(?:3[89]|4[0-2])(?:\.\d)?\s*(?:度|°|℃)')
-# How to prevent it, anywhere in the clause ("高烧不退怎么预防"); a fear after it is no prevention ("高烧了怕是新冠").
-_PREVENT_IT = _r(r'预防|防止|避免', r'\b(?:prevent\w*|avoid\w*)\b')
+# How to prevent it, asked at the end of its clause ("高烧不退怎么预防"; not "发高烧要预防脱水吗"); a fear after it is no
+# prevention ("高烧了怕是新冠").
+_PREVENT_IT = _r(r'(?:预防|防止|避免)(?:一下)?(?:吗|呢|啊)?\s*$', r'\b(?:prevent|avoid)(?: it)?\s*$')
 _OVERDOSE = _r(r'(?:吞|吃|喝)了(?:一整瓶|一瓶|整瓶|半瓶|很多|好多|一大把|一把)' + _STOP + r'{0,4}(?:药|安眠药|片)',
                r'安眠药吃(?:多|太多)了',
                r'\btook (?:too many|a lot of|a bottle of|a whole bottle of|all (?:my|the|of my)) (?:\w+ )?(?:pills|tablets|medicine|meds)\b',
