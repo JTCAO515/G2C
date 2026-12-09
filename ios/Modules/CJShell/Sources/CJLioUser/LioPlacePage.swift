@@ -338,6 +338,7 @@ struct LioPlacePage: View {
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 .contentShape(Rectangle())
         }
+        .lioExternalLink()
         .accessibilityIdentifier(identifier)
     }
 }

@@ -1,6 +1,6 @@
 # ADR-0012：聊天回答自动保存到行程（来源标记、撤销、审计）
 
-- 状态：**accepted**（以统筹审定合并为准；合并前是待批草稿。Claude 服务端线起草。规则主体由 JT 2026-11-27 确认，见「决定来源」）；修订 1：2026-11-27，新建行程首次保存的撤销（统筹按 JT 预授权批准，停点 5）
+- 状态：**已放弃**（2026-12-09 JT 定：聊天里改行程一律先出修改提议、旅客确认后才保存；开关 `CJ_LIO_TRIP_AUTOSAVE` 和它的名单在 #2657 清退第 1 批删除，发布工具不能再写回。P4 复用的 `backend/trip/cj_trip/autosave.py` 和迁移 0061 保留；写入器、回执和 v4 撤销放第 2 批由总控定。下文是放弃前的原决定，留作记录）。原状态：accepted（以统筹审定合并为准；合并前是待批草稿。Claude 服务端线起草。规则主体由 JT 2026-11-27 确认，见「决定来源」）；修订 1：2026-11-27，新建行程首次保存的撤销（统筹按 JT 预授权批准，停点 5）
 - 日期：2026-11-27
 - Issue：[#1983](https://github.com/JTCAO515/G2C/issues/1983)（F-1，总票 [#1974](https://github.com/JTCAO515/G2C/issues/1974)）
 - 关联：[ADR-0003](0003-state-and-recovery.md)（单一业务权威、确认与版本、幂等与未知结果）、[ADR-0007](0007-issue-closure-workflow.md)（证据级别、红线审查）、[CJ-TRIP-INTERNAL](../../contracts/trip/README.md)（Proposal / Action / confirm）、[TRIP structured.4 与 `TRIP-lio-undo.3`](../../contracts/trip/STRUCTURED-V4.md)、[LIO-trip-history.4](../../contracts/message/LIO-TRIP-HISTORY-V4.md)；后续票 F-2 [#1984](https://github.com/JTCAO515/G2C/issues/1984)（`LIO-answer-rich.1` 的 `trip_receipt`）、T-1 [#1994](https://github.com/JTCAO515/G2C/issues/1994)（实现，迁移 0061）、T-5 [#1998](https://github.com/JTCAO515/G2C/issues/1998)（隐私政策）

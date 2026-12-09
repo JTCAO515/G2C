@@ -11,6 +11,26 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'scripts'), str(ROOT / 'backend/agent/tests')]
 
 
+# The local evaluation's ledger clock: a fixed instant inside the M4 original period, so the run Meter's period checks
+# hold whatever today is (AuthorizationBudget.check_date compares it with budget.deadline).
+EVAL_LEDGER_CLOCK = (2026, 11, 12)
+
+
+def eval_budget(root):
+    """The AuthorizationBudget of a local evaluation chain (multiturn, simulated user).
+
+    Its clock is fixed (EVAL_LEDGER_CLOCK), but AMap credentials expire at budget.deadline against the real clock
+    (cj_place.https_transport). The default deadline, m4_original_period_end (2026-12-01), made every place and route
+    call stop unsent as credentials_expired after that day, which the run then ended as unknown (#2807). Local
+    evaluation runs under the Mac provider acceptance approval instead, and stops with it."""
+    from datetime import datetime, timezone
+    from cj_usage.authorization_budget import AuthorizationBudget
+    from cj_usage.authorization_deadlines import deadline
+    budget = AuthorizationBudget(root, clock=lambda: datetime(*EVAL_LEDGER_CLOCK, tzinfo=timezone.utc))
+    budget.deadline = deadline('mac_provider_acceptance')
+    return budget
+
+
 @contextmanager
 def private_database(name):
     import migrate

@@ -24,20 +24,58 @@ struct LioTripCanvasScreen: View {
     var memoryLabelEnabled = LioTripMemoryLabelFeature.enabledInBuild
     var canvasEnabled = LioTripCanvasFeature.enabledInBuild
     @State private var model: LioTripCanvasModel?
+    /// U-4 (#2839): the change cards of the journey's pending proposals; nil while the journey is off.
+    @State private var changes: LioTripChangeBoard?
+    /// #2644 P4-g4: set while the journey is on; the canvas of the journey's Trip (or of a journey with no Trip yet)
+    /// writes through it.
+    @Environment(\.lioJourneyStore) private var journey
+
+    /// #2644 P4-g4: the journey's canvas when the plan is the journey's Trip (or there is none), else the phone's.
+    private func makeModel() -> LioTripCanvasModel {
+        guard let journey else { return LioTripCanvasModel(plan: plan, store: store) }
+        let journeyTrip: String? = journey.snapshot?.trip?.tripID
+        let planTrip: String? = plan?.tripID
+        if planTrip == nil || planTrip == journeyTrip { return LioTripCanvasModel(journey: journey) }
+        return LioTripCanvasModel(plan: plan, store: store)
+    }
+
+    /// What the canvas follows in the journey: the Trip version, the wishes, and the writes still unresolved. Built in
+    /// steps with plain types: one expression was too slow for the type checker on CI.
+    private var journeyKey: [String] {
+        guard let journey else { return [] }
+        let snapshot = journey.snapshot
+        var key: [String] = [String(snapshot?.trip?.version ?? 0)]
+        for wish in snapshot?.wishes ?? [] { key.append(wish.wishID) }
+        key.append("|")
+        key.append(contentsOf: journey.unresolved)
+        return key
+    }
 
     var body: some View {
         Group {
             if let model {
                 LioTripCanvasView(language: language, model: model, openChat: openChat, map: map,
                                   memoryLabel: .make(for: plan, labelEnabled: memoryLabelEnabled, canvasEnabled: canvasEnabled),
-                                  templateCity: plan?.templateCityID)
+                                  templateCity: plan?.templateCityID,
+                                  changes: LioTripChangeBoard.shown(changes, onJourneyCanvas: model.isJourney))
             } else {
                 LioPageCanvas()
             }
         }
         .task {
-            if model == nil { model = LioTripCanvasModel(plan: plan, store: store) }
+            if model == nil { model = makeModel() }
+            if changes == nil, let board = LioTripChangeBoard.make(journey: journey, language: language) {
+                board.receive(journey?.snapshot?.proposals ?? [])
+                changes = board
+            }
         }
+        .onChange(of: language) { changes?.use(language) }
+        // U-4 (#2839): proposals arriving or leaving with the journey's reads.
+        .onChange(of: journey?.snapshot?.proposals.map(\.proposalRef) ?? []) {
+            changes?.receive(journey?.snapshot?.proposals ?? [])
+        }
+        // #2644 P4-g4: the journey read again (a Lio change accepted elsewhere) while the canvas is open.
+        .onChange(of: journeyKey) { model?.receiveJourney() }
         // #2332: a newer version of the plan arriving while the canvas is open (the trip home reads the server again).
         .onChange(of: plan?.tripVersion) { model?.receive(plan) }
     }
@@ -56,6 +94,8 @@ struct LioTripCanvasView: View {
     /// #2010: "Based on your preferences" for the whole plan; nil shows nothing.
     var memoryLabel: LioTripMemoryLabel?
     var templateCity: String?
+    /// U-4 (#2839): the journey's change cards; nil (the journey off, or a canvas of the phone's own) draws nothing.
+    var changes: LioTripChangeBoard?
     @Environment(\.lioTripCanvasDraft) private var prefillChat
     @Environment(\.lioPassportStamps) private var passportStore
     @Environment(\.scenePhase) private var scenePhase
@@ -85,6 +125,9 @@ struct LioTripCanvasView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
                 header
+                if let changes {
+                    LioTripChangeSection(board: changes, tripTitle: canvas.title, language: language)
+                }
                 if model.newerPlan != nil {
                     LioTripCanvasNewerVersion(language: language, takeNewer: { model.takeNewer() }, keepMine: { model.keepMine() })
                 }
@@ -224,12 +267,24 @@ struct LioTripCanvasView: View {
     private func dayCard(_ day: LioTripCanvas.Day) -> some View {
         let number = canvas.dayNumber(day.id) ?? 0
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text([language.text("Day \(number)", "第 \(number) 天"), day.date].compactMap { $0 }.joined(separator: " · "))
-                    .font(.headline).foregroundStyle(LioTheme.ink)
-                    .accessibilityAddTraits(.isHeader)
-                let sub = [day.theme, day.area].filter { !$0.isEmpty }.joined(separator: " · ")
-                if !sub.isEmpty { Text(sub).font(.footnote).foregroundStyle(LioTheme.inkSecondary) }
+            let sub = [day.theme, day.area].filter { !$0.isEmpty }.joined(separator: " · ")
+            if hasRedesignRows {
+                LioTripCanvasDayHeading(number: number, date: day.date, subtitle: sub, language: language)
+            } else {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text([language.text("Day \(number)", "第 \(number) 天"), day.date].compactMap { $0 }.joined(separator: " · "))
+                        .font(.headline).foregroundStyle(LioTheme.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    if !sub.isEmpty { Text(sub).font(.footnote).foregroundStyle(LioTheme.inkSecondary) }
+                }
+            }
+            // #2694: a day with no way between any of its stops says so once instead of between each pair.
+            let travelOpen = hasRedesignRows && day.points.count > 1
+                && zip(day.points, day.points.dropFirst()).allSatisfy { canvas.leg(from: $0.id, to: $1.id) == nil }
+            if travelOpen {
+                Label(LioTripCanvasDayCopy.allTravelOpen(language), systemImage: "arrow.triangle.swap")
+                    .lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary)
+                    .accessibilityIdentifier("lio.trip-canvas.travel-open")
             }
             if day.points.isEmpty {
                 Text(language.text("Nothing planned yet. Drag a place here.", "这一天还没有安排，把地点拖到这里。"))
@@ -238,7 +293,7 @@ struct LioTripCanvasView: View {
             }
             ForEach(Array(day.points.enumerated()), id: \.element.id) { index, point in
                 pointRow(point, position: .day(day, index))
-                if index + 1 < day.points.count { legRow(from: point, to: day.points[index + 1]) }
+                if index + 1 < day.points.count, !travelOpen { legRow(from: point, to: day.points[index + 1]) }
             }
         }
         .padding(LioTheme.Spacing.sm)
@@ -317,7 +372,8 @@ struct LioTripCanvasView: View {
             return LioTripCanvasStamp(point: point, in: canvas, dayID: day.id, templateCity: templateCity)
         }
         let hasArrived = stamp.map { passport.arrivals.contains($0) } ?? false
-        return HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
+        // #2694: the redesigned row centres against its menu button, so a one-line row leaves no gap under the name.
+        return HStack(alignment: hasRedesignRows ? .center : .top, spacing: LioTheme.Spacing.sm) {
             if hasRedesignRows {
                 LioTripCanvasPointPresentation(point: point, language: language,
                                                thumbnail: LioTripCanvasPointPresentation.image(for: point), stamped: hasArrived)
@@ -348,7 +404,17 @@ struct LioTripCanvasView: View {
         .padding(LioTheme.Spacing.xs)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(LioTheme.surfaceSunken.opacity(0.4), in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-        .outlined(targeted == point.id, radius: LioTheme.Radius.small)
+        .outlined(targeted == point.id || touched(point), radius: LioTheme.Radius.small)
+        .overlay(alignment: .topTrailing) {
+            if touched(point) {
+                Text(language.text("Suggested change", "建议修改"))
+                    .font(.caption2.weight(.semibold)).foregroundStyle(LioTheme.onVermilion)
+                    .padding(.horizontal, LioTheme.Spacing.xs).padding(.vertical, 2)
+                    .background(LioTheme.vermilion, in: Capsule())
+                    .offset(x: -LioTheme.Spacing.xs, y: -LioTheme.Spacing.xs)
+                    .accessibilityIdentifier("lio.trip-canvas.point.\(point.id).changed")
+            }
+        }
         .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
         .draggable(LioCanvasDragItem(pointID: point.id)) {
             Text(point.name(language))
@@ -364,6 +430,9 @@ struct LioTripCanvasView: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lio.trip-canvas.point.\(point.id)")
     }
+
+    /// U-4 (#2839): a stop a change card on this page touches (point ids are the Trip's item ids).
+    private func touched(_ point: LioTripCanvas.Point) -> Bool { changes?.touchedStops.contains(point.id) ?? false }
 
     private func legacyPointName(_ point: LioTripCanvas.Point) -> some View {
         Text(point.name(language))
