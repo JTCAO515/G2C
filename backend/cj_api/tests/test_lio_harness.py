@@ -493,6 +493,19 @@ class Turn(unittest.TestCase):
         self.assertEqual(loop.gated(call('place_search', 'new'), route, city, ran=ran), loop.TOO_MANY)
         self.assertIsNone(loop.gated(call('place_search', 'new'), route, city, ran=ran[:-1]))
 
+    def test_what_a_lookup_asks_is_read_from_any_arguments_without_an_error(self):
+        """gated runs before malformed: arguments that are cut off, empty or missing must not raise here."""
+        city = TurnState(city=City('上海', '310000'))
+        route = routed('Any noodle restaurant nearby?', city)
+        self.assertIn('place_search', route.intent.tools)
+        for arguments in ('{"keyword":"noodle', '', None, '[1]', 'null'):
+            asked = ToolCall('call-1', 'place_search', arguments)
+            self.assertEqual(loop.query_of(asked)[0], 'place_search')
+            self.assertIsNone(loop.gated(asked, route, city))
+            # Asked before in the same words, it is a repeat like any other.
+            self.assertEqual(loop.gated(asked, route, city, ran=[loop.query_of(asked)]), loop.ALREADY_LOOKED_UP)
+        self.assertEqual(loop.query_of(ToolCall('c', 'weather', '{"b":1,"a":2}')), loop.query_of(ToolCall('c', 'weather', '{"a":2,"b":1}')))
+
     def test_the_same_lookup_with_its_arguments_in_another_order_is_the_same_lookup(self):
         """Review of #2814: the repeat was told apart by the argument text, so reordered keys were looked up and metered twice."""
         city = TurnState(city=City('上海', '310000'))
@@ -920,10 +933,10 @@ class ToolErrors(unittest.TestCase):
 
     def test_a_garbled_tool_round_is_sent_back_not_failed(self):
         """The old chain marked the whole round unknown when the tool round did not parse (#2655, 14 failed turns)."""
-        cut = ModelTurn(tool_calls=(call('place_search', '{"keyword":"vegetarian'),), finish='length')
-        wired = ports([cut, call('place_search', '{"keyword":"vegetarian"}', id='call-2'), 'Two places nearby.'], state=self.CITY,
+        cut = ModelTurn(tool_calls=(call('place_search', '{"keyword":"noodle'),), finish='length')
+        wired = ports([cut, call('place_search', '{"keyword":"noodle"}', id='call-2'), 'Two places nearby.'], state=self.CITY,
                       table={'place_search': ToolResult('{"places":[]}')})
-        result = handle_turn(ask('Any vegetarian restaurant nearby?'), wired)
+        result = handle_turn(ask('Any noodle restaurant nearby?'), wired)
         self.assertEqual((result.reply.text, result.trace['outcome']), ('Two places nearby.', 'answered'))
         self.assertEqual(wired.model.requests[1].messages[-1]['content'], loop.BAD_ARGUMENTS)
         self.assertEqual([c.id for c in wired.tools.calls], ['call-2'])

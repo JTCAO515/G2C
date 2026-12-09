@@ -31,7 +31,7 @@ def query_of(call):
     """What a lookup asks, whatever order the model wrote its arguments in."""
     try:
         return call.name, json.dumps(json.loads(call.arguments), sort_keys=True, ensure_ascii=False)
-    except ValueError:
+    except (TypeError, ValueError):  # cut off, empty or missing: `malformed` answers those; here they are just themselves
         return call.name, call.arguments
 
 
