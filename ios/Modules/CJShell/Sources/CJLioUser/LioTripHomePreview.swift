@@ -65,6 +65,25 @@ extension LioTripHomePreview {
     }
 
     static func plan(_ language: LioLanguage) -> LioPlanSummary {
+        let chat = chatPlan(language)
+        // #2692: `--lio-trip-home-template-names` stores the plan as a popular route does (Chinese name, English
+        // name and kind of each place), so the English screenshots show a next stop that has a Chinese name.
+        guard ProcessInfo.processInfo.arguments.contains("--lio-trip-home-template-names") else { return chat }
+        let english = chatPlan(.english).itinerary.days.flatMap(\.stops).reduce(into: [String: String]()) { $0[$1.id] = $1.place.nameEN }
+        let chinese = chatPlan(.chinese).itinerary.days.flatMap(\.stops).reduce(into: [String: String]()) { $0[$1.id] = $1.place.nameZH }
+        let itinerary = chat.itinerary
+        return LioPlanSummary(tripID: chat.tripID, tripVersion: 1, source: .template, startDate: chat.startDate,
+                              itinerary: LioRichItinerary(title: itinerary.title, undated: itinerary.undated, days: itinerary.days.map { day in
+            LioRichItinerary.Day(number: day.number, date: day.date, theme: "", area: "", stops: day.stops.map { stop in
+                LioRichItinerary.Stop(id: stop.id, kind: .sight, text: "", time: stop.time,
+                                      place: .init(nameZH: chinese[stop.id] ?? "", nameEN: english[stop.id] ?? "", address: nil,
+                                                   matched: false, point: nil),
+                                      note: nil, tip: nil, fixed: nil)
+            }, legs: [])
+        }, lodgingArea: "", hotels: []))
+    }
+
+    private static func chatPlan(_ language: LioLanguage) -> LioPlanSummary {
         func item(_ id: String, _ zh: String, _ en: String, _ time: String) -> LioPlanSummary.Item {
             .init(id: id, label: language.text(en, zh), startTime: time, endTime: nil, fixed: nil)
         }

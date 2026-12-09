@@ -302,11 +302,13 @@ struct LioTripHome: View {
     @ViewBuilder private func nowCard(_ now: LioTripNow, _ list: LioTripChecklist, nowDate: Date) -> some View {
         let redesign = LioRedesignFlags.current[.tripHome]
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            if !(redesign && now.hasNextStop) {
-                Label(language.text("Now", "现在"), systemImage: "sparkle")
-                    .lioTripNowTypeface(.kicker, legacy: .caption.weight(.semibold))
-                    .foregroundStyle(LioTheme.vermilion)
+            if redesign && !now.hasNextStop {
+                // #2692: the same kicker as the next-stop state, without the old sparkle.
+                Text(language.text("Now", "现在")).lioTypeface(.kicker).foregroundStyle(LioTheme.inkSecondary)
                     .accessibilityAddTraits(.isHeader)
+            } else if !redesign {
+                Label(language.text("Now", "现在"), systemImage: "sparkle")
+                    .font(.caption.weight(.semibold)).foregroundStyle(LioTheme.vermilion).accessibilityAddTraits(.isHeader)
             }
             switch now {
             case .prepare(let done, let total, let next):
@@ -391,7 +393,7 @@ struct LioTripHome: View {
     private func nowText(_ title: String, _ detail: String?) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
             Text(title)
-                .lioTripNowTypeface(.displayEN, legacy: LioTheme.display(.title2).weight(.semibold))
+                .lioTripNowTypeface(LioTripHomeTypeRoles.nowTitle(title), legacy: LioTheme.display(.title2).weight(.semibold))
                 .foregroundStyle(LioTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
             if let detail {
@@ -752,7 +754,7 @@ struct LioTripHome: View {
                     .accessibilityAddTraits(.isHeader)
                 if let plan = list.plan {
                     Text(plan.title).font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.inkSecondary)
-                    ForEach(list.schedule) { day in scheduleDay(day, today: list.today) }
+                    ForEach(list.schedule) { day in scheduleDay(day, today: list.today, plan: plan) }
                     secondary(LioNaming.showAllDays(plan.days.count, language),
                               "lio.trip-home.schedule.all") { path.append(.schedule) }
                 } else {
@@ -769,7 +771,7 @@ struct LioTripHome: View {
         }
     }
 
-    private func scheduleDay(_ day: LioTripScheduleDay, today: LioTripDay) -> some View {
+    private func scheduleDay(_ day: LioTripScheduleDay, today: LioTripDay, plan: LioPlanSummary) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             HStack(spacing: LioTheme.Spacing.xs) {
                 Text([LioNaming.scheduleDay(day, today: today, language),
@@ -789,16 +791,22 @@ struct LioTripHome: View {
             if day.stops.isEmpty {
                 Text(language.text("Nothing planned yet.", "这一天还没有安排。")).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
             }
-            ForEach(Array(day.stops.prefix(4).enumerated()), id: \.offset) { _, stop in
-                HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.sm) {
-                    Text(stop.time ?? "—")
-                        .font(.footnote.monospacedDigit())
-                        .foregroundStyle(LioTheme.inkSecondary)
-                        .frame(minWidth: 44, alignment: .leading)
-                    Text(stop.name(language)).font(.body).foregroundStyle(LioTheme.ink)
-                        .fixedSize(horizontal: false, vertical: true)
+            if LioRedesignFlags.current[.tripHome],
+               let points = LioTripHomeTypeRoles.points(plan: plan, number: day.number, stops: day.stops) {
+                // #2692: the trip canvas's row (time, kind glyph, name, English meta).
+                LioTripHomeScheduleRows(points: points, limit: 4, language: language)
+            } else {
+                ForEach(Array(day.stops.prefix(4).enumerated()), id: \.offset) { _, stop in
+                    HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.sm) {
+                        Text(stop.time ?? "—")
+                            .font(.footnote.monospacedDigit())
+                            .foregroundStyle(LioTheme.inkSecondary)
+                            .frame(minWidth: 44, alignment: .leading)
+                        Text(stop.name(language)).font(.body).foregroundStyle(LioTheme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .accessibilityElement(children: .combine)
                 }
-                .accessibilityElement(children: .combine)
             }
             if day.stops.count > 4 {
                 Text(language.text("\(day.stops.count - 4) more", "还有 \(day.stops.count - 4) 个地点"))
