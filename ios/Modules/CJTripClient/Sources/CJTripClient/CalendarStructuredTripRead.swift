@@ -29,6 +29,12 @@ public struct CalendarStructuredTripRecord: Sendable {
     public let tripID: String
     public let version: Int
     public let content: CalendarStructuredTripContent
+    /// A record held elsewhere (#2644: the Trip of a JOURNEY@1 read, already decoded and hash-checked).
+    public init(tripID: String, version: Int, content: CalendarStructuredTripContent) {
+        self.tripID = tripID
+        self.version = version
+        self.content = content
+    }
 }
 public struct CalendarStructuredTripPage: Sendable {
     public let requestID: String

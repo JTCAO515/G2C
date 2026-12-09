@@ -1,5 +1,8 @@
 import CJTripClient
 import Foundation
+#if os(iOS)
+import CJMessageHTTP
+#endif
 
 /// Why a JOURNEY@1 request got no answer the App can act on (contracts/journey/V1.md 5.1).
 enum LioJourneyFailure: Error, Equatable {
@@ -22,8 +25,8 @@ enum LioJourneyFailure: Error, Equatable {
 }
 
 /// The JOURNEY@1 routes, with the session's bearer. Nothing here retries or decides: `LioJourneyStore` does.
-/// Not constructed by any page yet: P4-g2 adds the live transport behind `G2CJourneyEnabled` (default off).
-@MainActor struct LioJourneyClient {
+/// Built only while `G2CJourneyEnabled` is on (`internalBeta`); off, nothing reads or writes `/v1/journey`.
+@MainActor public struct LioJourneyClient {
     typealias Exchange = @MainActor (URLRequest) async throws -> (Data, URLResponse)
 
     static let maximumResponseBytes = JourneyV1.maximumResponseBytes
@@ -121,3 +124,41 @@ enum LioJourneyFailure: Error, Equatable {
         guard isCurrent() else { throw CancellationError() }
     }
 }
+
+/// #2644 P4-g2: `G2CJourneyEnabled` in the build's Info.plist; off unless it says YES. Off, the trip home, the tools'
+/// travel profile and every other page keep their current sources, exactly as before, and nothing reads
+/// `/v1/journey`.
+enum LioJourneyFeature {
+    static let infoKey = "G2CJourneyEnabled"
+    static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }
+    static var enabledInBuild: Bool { enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey)) }
+}
+
+#if os(iOS)
+extension LioJourneyClient {
+    /// nil unless the endpoint allows the beta and `G2CJourneyEnabled` is on.
+    public static func internalBeta(endpoint: MessageEndpoint, isCurrent: @escaping @MainActor () -> Bool,
+                                    bearer: @escaping @MainActor () -> String?) -> LioJourneyClient? {
+        guard endpoint.allowsDemoBetaActivation, LioJourneyFeature.enabledInBuild else { return nil }
+        return LioJourneyClient(baseURL: endpoint.url, isCurrent: isCurrent, bearer: bearer) { request in
+            let policy = URLSessionConfiguration.ephemeral
+            policy.timeoutIntervalForResource = 30
+            policy.urlCache = nil
+            policy.httpCookieStorage = nil
+            policy.urlCredentialStorage = nil
+            let delegate = LioRelayNoRedirect(bodyLength: request.httpBody?.count ?? 0, uploadFinished: nil)
+            let session = URLSession(configuration: policy, delegate: delegate, delegateQueue: nil)
+            defer { session.invalidateAndCancel() }
+            let (stream, response) = try await session.bytes(for: request)
+            let limit = min(endpoint.maximumResponseBytes, Self.maximumResponseBytes)
+            guard response.expectedContentLength <= limit else { throw LioJourneyFailure.unavailable }
+            var body = Data()
+            for try await byte in stream {
+                guard body.count < limit else { throw LioJourneyFailure.unavailable }
+                body.append(byte)
+            }
+            return (body, response)
+        }
+    }
+}
+#endif

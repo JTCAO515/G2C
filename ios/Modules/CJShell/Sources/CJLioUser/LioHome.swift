@@ -45,6 +45,9 @@ public struct LioHome<MenuContent: View>: View {
     @State private var tripListRevision = 0
     /// #2297: the server's trips the trip home shows beside the phone's saved plans (`G2CTripHomeServerTripsEnabled`).
     @State private var serverTripPlans = LioServerTripPlans()
+    /// #2644 P4-g2: the account's journey (`G2CJourneyEnabled`); nil while the build has it off or the host has no
+    /// signed client. When present it replaces the server's trip listing as the trip home's source.
+    @State private var journeyStore: LioJourneyStore?
     /// #1999: whether this build asks before showing memory suggestions (`G2CMemoryConsentEnabled`); off means as before.
     private let memoryConsentOn = LioMemoryConsentFeature.enabledInBuild
     private let savedMemory: AnyView?
@@ -197,6 +200,7 @@ public struct LioHome<MenuContent: View>: View {
                 roadbookDirectory: URL? = nil,
                 roadbookRelay: LioRoadbookRelayClient? = nil,
                 menuRelay: LioMenuRelayClient? = nil,
+                journeyClient: LioJourneyClient? = nil,
                 tripHomeStore: LioTripHomeStore? = nil,
                 messageDirectory: URL? = nil,
                 toolsDraftStorage: LocalSupportDraftStorage? = nil,
@@ -234,6 +238,7 @@ public struct LioHome<MenuContent: View>: View {
         self.menuService = LioMenuService.fromBuild(relay: menuRelay.map(LioMenuService.relay))
         self.tripHomeStore = tripHomeStore
         self.messageDirectory = messageDirectory
+        _journeyStore = State(initialValue: journeyClient.map { LioJourneyStore(client: $0) })
         _locationConsent = State(initialValue: LioLocationConsentFeature.enabledInBuild ? LioLocationConsent(
             store: messageDirectory.map {
                 LioLocationConsentStore(directory: LioLocationConsentStore.storageDirectory(inMessageDirectory: $0),
@@ -618,7 +623,14 @@ public struct LioHome<MenuContent: View>: View {
                            askLio: { sentence in askFromTrips(sentence) })
                 .id(tripHomeStore?.id)
                 .task(id: serverTripsRead) {
-                    guard LioTripHomeServerTripsFeature.enabledInBuild, serverTripsRead.shown else { return }
+                    guard serverTripsRead.shown else { return }
+                    if let journeyStore {
+                        // The journey replaces the server's listing: read it (and settle earlier writes) instead.
+                        await journeyStore.refresh(owner: serverTripsRead.session)
+                        await journeyStore.reconcile()
+                        return
+                    }
+                    guard LioTripHomeServerTripsFeature.enabledInBuild else { return }
                     await serverTripPlans.refresh(library: tripLibrary, localIDs: Set(serverTripsRead.local),
                                                   recent: serverTripsRead.chatTrips, revision: serverTripsRead.revision,
                                                   owner: serverTripsRead.session)
@@ -638,6 +650,7 @@ public struct LioHome<MenuContent: View>: View {
 
     /// #2297: what the trip home lists. With the build's switch off this is the phone's saved plans, as before.
     private var tripHomePlans: [LioPlanSummary] {
+        if let journeyStore { return LioJourneyPlans.merged(journey: journeyStore.snapshot, local: savedPlans.plans) }
         guard LioTripHomeServerTripsFeature.enabledInBuild else { return savedPlans.plans }
         return LioServerTripPlans.merged(local: savedPlans.plans, server: serverTripPlans.plans,
                                          recent: conversation.itineraries.map(\.id))
@@ -647,6 +660,10 @@ public struct LioHome<MenuContent: View>: View {
     /// leaves the tools reading the phone's plans alone. The server's trips and the chat's are read here, in the body,
     /// so the tools follow them as they change.
     private var travelProfilePlans: LioTravelProfileSource.PlanAdjustment? {
+        if let journeyStore {
+            let journey = journeyStore.snapshot
+            return { local in LioJourneyPlans.merged(journey: journey, local: local) }
+        }
         guard LioTripHomeServerTripsFeature.enabledInBuild else { return nil }
         let server = serverTripPlans.plans, recent = conversation.itineraries.map(\.id)
         return { local in LioServerTripPlans.merged(local: local, server: server, recent: recent) }
