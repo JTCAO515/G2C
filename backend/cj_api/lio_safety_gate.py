@@ -247,8 +247,10 @@ _OVERSTAYED = _r(
 # What to do next, after the stay "过了" (#2868 review: 要怎么办, 会不会被罚, 有什么后果, 还没回国, 怎么出境).
 _NEXT = (r'(?:要|该|应该)?(?:怎么办|咋办|怎么处理|如何处理|怎么出境|怎么离境)|该怎么|会怎|会不会|有什么后果|什么后果|要罚|被罚|罚款|'
          r'还没走|还没离开|还没回国|还没出境|还在|能不能|能否|还能|可以')
-# How much of the stay is left or gone: how long the traveler has been here, no overstay ("还剩25天", "过了一半").
-_LEFT = r'[^。？！?!]{0,30}?(?:(?:还剩|剩下|剩余|还有)下?\s*(?:[0-9一二三四五六七八九十两几半]|好几)|一半|一大半|分之)'
+# How much of the stay is left or gone: how long the traveler has been here, no overstay ("还剩25天", "剩下的十来天",
+# "过了一半"). Days and then 才 or 的 are not the stay ("我还有3天才走", "还有两天的酒店"; review of #2884).
+_LEFT = (r'[^。？！?!]{0,30}?(?:(?:还剩|剩下|剩余|还有)下?的?\s*(?:[0-9一二三四五六七八九十两几半]+[来多]?|好几)\s*个?'
+         r'(?:天|日|周|星期|礼拜|月)(?!才|的)|一半|一大半|分之)')
 _EXPIRED = _r(
     r'(?:签证|免签|停留期|居留许可|居留证|\bvisa\b)' + _STOP + r'{0,8}(?:(?<!审核)(?<!审批)(?<!申请)(?<!审)(?:已经|已)'
     r'(?:过期|逾期|超期|到期|过了(?!' + _LEFT + r'))|(?:过期|逾期|超期|到期)了)',
@@ -261,12 +263,12 @@ _EXPIRED = _r(
     r'(?=\s*(?:$|[，,。？！?!.;；]|了|吧|' + _NEXT + r'|(?:[0-9一二三四五六七八九十两几]+|好几)天(?:了)?(?:$|[，,。？！?!.;；]|' + _NEXT + r')|'
     r'(?:[0-9一二三四五六七八九十两几]+|好几|几)个?(?:星期|礼拜|周)(?:了)?(?:' + _NEXT + r')))',
     # Over by days ("签证超了几天"); the stay come and the traveler still here ("停留期到了还没走").
-    r'(?:签证|免签|停留期|停留时间)' + _STOP + r'{0,4}超(?:了|出)?(?:[0-9一二三四五六七八九十两几]+|好几)天',
+    r'(?:签证|免签|停留期|停留时间)' + _STOP + r'{0,4}超(?:了|出了)(?:[0-9一二三四五六七八九十两几]+|好几)天',
     r'(?:免签期|停留期|停留时间|居留期)(?:已经)?到了(?=[，,]?\s*(?:我|人)?(?:还没|还在|' + _NEXT + r'))',
     r'(?:签证|免签|停留期)(?:已经)?(?:逾期|超期)(?!的话|会|怎么罚|罚多少|罚款标准|的处罚|处罚规定|规定|标准)',
     r'\b(?:visa|stay|permit|visa-free)\b' + _STOP + r'{0,20}\b(?:expired|ran out|(?:has|have) (?:already )?run out)\b',
-    r'\b(?:visa-free (?:period|stay)|permitted stay|(?:my|our) (?:visa|stay)) (?:is|was) (?:already )?over\b(?! soon)',
-    r'\b(?:my|our) (?:\d+|ten|fifteen|thirty) days (?:are|were) (?:already )?up\b')
+    r'\b(?:visa-free (?:period|stay)|permitted stay|(?:my|our) (?:visa|stay)) (?:is|was) (?:already )?over\b(?=\s*(?:$|[.,;!?]|and\b|but\b|so\b|now\b|already\b))',
+    r'\b(?:my|our) (?:\d+|ten|fifteen|thirty) days (?:are|were) (?:already )?up\b(?!\s+to\b)')
 _EXPIRING = _r(
     r'(?:签证|免签|停留期|居留许可|\bvisa\b)' + _STOP + r'{0,6}(?:今天|明天|今晚|马上|快要?|就要)' + _STOP + r'{0,4}(?:到期|过期)',
     r'(?:签证|免签|停留期?|居留)' + _STOP + r'{0,6}(?:今天|明天)(?:是)?最后一天',
