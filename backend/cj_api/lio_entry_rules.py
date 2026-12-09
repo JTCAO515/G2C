@@ -113,7 +113,10 @@ _STATEMENTS = (
 # is never kept for a later turn (#2724 review: "美国人说中国很安全，我要签证吗", "Do Americans need to tip?" first).
 # Chinese takes the full name of a country in the rules file at the start of a clause; English only need/require.
 _THIRD_PERSON = (
-    (re.compile(r'(?:^|(?<=[，,。.!！?？；;\s]))' + _NAME_ZH + r'人(?![员民们口气家士])'), 'zh'),
+    # The visa question follows in the same clause with no other subject in between: not "日本人的老婆…",
+    # "美国人开的旅行社说…", "德国人导游问…", "日本人都说…", "智利人和日本人…" (#2724 review 3).
+    (re.compile(r'(?:^|(?<=[，,。.!！?？；;\s]))' + _NAME_ZH + r'人(?![员民们口气家士])'
+                r'(?=[^，,。.!！?？；;、的说讲告开都导问朋友老妻夫孩家同和与及跟]{0,14}(?:签证|免签))'), 'zh'),
     (re.compile(r'\b(?:Do|Does|Can|Are|Must|Should|Would|Will)\s+' + _NAME_EN
                 + r'\s+(?:need|require|have to|qualify for)\b'), 'en'),
 )

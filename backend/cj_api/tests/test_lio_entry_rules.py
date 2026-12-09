@@ -574,7 +574,11 @@ class FollowUp2581(unittest.TestCase):
                       ['Do Americans need to tip in China?', 'Do I need a visa?'],
                       ['Can Americans get a SIM card at the airport?', 'Do I need a visa?'],
                       ['Do Japanese travel a lot in China?', 'Do I need a visa?'],
-                      ['Do Americans need a visa?', 'Do I need a visa?']):
+                      ['Do Americans need a visa?', 'Do I need a visa?'],
+                      # Review 3: the visa question must follow X人 directly, with no other subject or a list.
+                      ['日本人的老婆是中国籍，需要签证吗'], ['美国人开的旅行社说要签证吗'], ['德国人导游问入境要签证吗'],
+                      ['日本人都说中国好玩，需要签证吗'], ['日本人说现在免签了，真的吗？还要签证吗'],
+                      ['美国人说中国很安全，要签证吗'], ['智利人和日本人要签证吗'], ['智利人、日本人要签证吗']):
             with self.subTest(texts=texts):
                 self.assertIsNone(stated_nationality(texts, RULES))
         self.assertEqual(stated_nationality(['日本人免签吗？我是印度人'], RULES), ('other', '印度'))
