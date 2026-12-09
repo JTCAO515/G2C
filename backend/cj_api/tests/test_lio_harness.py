@@ -1187,13 +1187,19 @@ class AnswerChecks(unittest.TestCase):
         for text in ('以国家移民管理局为准（2026年12月1日核对）。', '以国家移民管理局为准，2026 年 12 月 1 日核对。',
                      '国家移民管理局 2026年12月01日 公布。', 'Per the 国家移民管理局, checked Dec 1, 2026.',
                      'Per nia.gov.cn, checked December 1, 2026.', 'Per nia.gov.cn (checked 1 Dec 2026).',
-                     'Per nia.gov.cn, checked 2026-12-01.'):
+                     'Per nia.gov.cn, checked 2026-12-01.', 'Per nia.gov.cn, checked Dec. 1, 2026.',
+                     '国家移民管理局，2026/12/01 核对。', '国家移民管理局，2026.12.1 核对。', '国家移民管理局，2026年12月1号核对。'):
             self.assertEqual(self.codes(checks.contract, text, intent='entry_policy', cards=[card]), [], text)
         # A wrong day, another year, an impossible day, or a day without its year is not the checked-on day.
         for text in ('以国家移民管理局为准（2026年12月10日核对）。', 'Per nia.gov.cn, checked Dec 11, 2026.',
                      'Per nia.gov.cn, checked 2025-12-01.', '以国家移民管理局为准（12月1日核对）。',
                      'Per nia.gov.cn, checked Dec 1.', 'Per nia.gov.cn, checked 2026-12-32.',
-                     '以国家移民管理局为准（2026年12月32日核对）。'):
+                     '以国家移民管理局为准（2026年12月32日核对）。',
+                     # #2908 review P2: no digit may touch the day, before or after it.
+                     '以国家移民管理局为准（2026/12/10核对）。', '以国家移民管理局为准（2026/12/15核对）。',
+                     'Per nia.gov.cn, checked 11 Dec 2026.', 'Per nia.gov.cn, checked 21 December 2026.',
+                     'Per nia.gov.cn, checked 31 Dec, 2026.', 'Per nia.gov.cn, checked Dec 1, 20261.',
+                     'Per nia.gov.cn, checked 2026-12-010.', '国家移民管理局，2026.12.10 核对。'):
             self.assertEqual(self.codes(checks.contract, text, intent='entry_policy', cards=[card]),
                              ['contract_missing:checked_on'], text)
         self.assertEqual(checks.date_forms('not a date'), {'not a date'})
@@ -1202,6 +1208,7 @@ class AnswerChecks(unittest.TestCase):
         self.assertTrue({'2026-12-01', '2026年12月1日', 'dec 1, 2026'} <= checks.date_forms('2026-12-01T10:00:00+08:00'))
         self.assertTrue(all('2026' in form for form in checks.date_forms('2026-12-01')))  # never a day without its year
         self.assertEqual(checks.date_forms(''), set())
+        self.assertIn('sept 9, 2026', checks.date_forms('2026-09-09'))
 
     def test_contract_labels_observe_the_words_of_each_element(self):
         """#2656 follow-up 1: the text_label elements of the two-dimensional table, in a check of their own that only
