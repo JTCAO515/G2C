@@ -912,6 +912,8 @@ struct LioTripHome: View {
             #if os(iOS)
             if let map = LioTodayMap(list: checklist(at: now), language: language) {
                 LioTodayMapScreen(map: map, language: language)
+            } else {
+                ContentUnavailableView(language.text("No map for today", "今天没有地图"), systemImage: "map")
             }
             #endif
         case .roadbook:
