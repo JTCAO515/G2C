@@ -319,6 +319,13 @@ class NewKinds(Base):
                     '签证到期一周后再来'), ())
         self.kinds(('my visa has lapsed, what should I do', '我待了31天，30天免签', '签证过期3个月了还在上海', '停留期届满还没走'),
                    ('overstay',))
+        # Review 2 of #2898: days past and then 后 and a discovery is still an overstay; only a plan after 后 is not.
+        # Lapsed or ended right after the visa or the days, not a trip, a course or a visa interview.
+        self.kinds(('签证过期三天后才发现怎么办', '签证过期5天后去出入境管理局会怎样', 'my visa has already lapsed',
+                    'my visa ended two weeks ago'), ('overstay',))
+        self.kinds(('签证到期3天后再来可以吗', '签证到期两周后回来', 'our 7 days trip ended 2 days ago, any tips for Beijing airport?',
+                    'My 3 days conference ended yesterday, where to eat in Chengdu?', 'my visa interview ended yesterday',
+                    'the visa waiver ended last month', 'my visa photo lapsed'), ())
         # A number too long to read is no crash.
         self.assertEqual(_kinds('我待了' + '1' * 4301 + '天，30天免签'), ())
 
