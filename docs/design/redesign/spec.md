@@ -339,3 +339,4 @@ LioGlyphBadge(_ glyph: Character, size: .compact(20) | .regular(24) | .header(32
 | RDShareLion | `G2C_RD_SHARE_LION_ENABLED` | `G2CRDShareLionEnabled` | 分享物用全身醒狮：到访盖章卡、回顾末页欢呼（#2339），Lio 说卡片（#2340），海报签名（#2341）（61） |
 | RDLandingTrip | `G2C_RD_LANDING_TRIP_ENABLED` | `G2CRDLandingTripEnabled` | 有行程（含出发前）冷启动落行程页（#2711，100） |
 | RDTripMapSheet | `G2C_RD_TRIP_MAP_SHEET_ENABLED` | `G2CRDTripMapSheetEnabled` | 行程地图铺满全屏、底部抽屉列当天地点、点标记出地点卡（给司机看、导航）（#2695，100） |
+| RDTodayMap | `G2C_RD_TODAY_MAP_ENABLED` | `G2CRDTodayMapEnabled` | 行程首页「今天的地图」卡：现在卡下方，今天（出发前为第 1 天）有坐标的站点与路线，点开全屏地图（#2691，100） |

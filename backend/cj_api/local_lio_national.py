@@ -609,12 +609,17 @@ class NationalLioPlanning:
             if _lio_transit_request(messages):
                 context(worker,binding,state,dict(authority='none',status='consult'))
                 return None
-        if not planning and intake.intent=='consult' and not (intake.needs_tools and intake.city is not None):
+        # #2437 (CJ_LIO_CONSULT_CITY): a consult that names a city has it resolved first, also when the intake needs no
+        # tools, so the answer gets that city's visitor entries (八达岭护照). Unresolved or ambiguous: answered as before.
+        from .lio_consult_city import consult_city_enabled
+        consult_city=(not planning and intake.intent=='consult' and not intake.needs_tools and intake.city is not None
+                      and consult_city_enabled())
+        if not planning and intake.intent=='consult' and not (intake.needs_tools and intake.city is not None) and not consult_city:
             # JT 2026-11-25 B/D: consult questions use the detailed answer path,
             # never the intake side reply or a city question (answer first, then ask).
             context(worker,binding,state,previous if authority!='none'else dict(authority='none',status='consult'))
             return None
-        if not planning and not (intake.intent=='consult'and intake.needs_tools):
+        if not planning and not (intake.intent=='consult'and (intake.needs_tools or consult_city)):
             state=context(worker,binding,state,previous if authority!='none'else dict(authority='none',status='consult'))
             if dialogue_history_enabled(binding):
                 # P0-A: Memory only where the side reply extracted it (consult), never more.
@@ -625,7 +630,17 @@ class NationalLioPlanning:
             state=context(worker,binding,state,dict(authority=authority,status='needs_city'))
             return self._clarify(worker,binding,state,original.locale,intake.reply,question_fields,['city'])
         resolution=self._previous_city(intake,previous,text)
-        if resolution is None:resolution=worker.tools.resolve_city(worker,binding,intake.city)
+        if resolution is None and consult_city:
+            # A refusal before any request (AMap guard) is a definite failure: answer without the city.
+            # An unknown outcome (BudgetUnknown) stays as on every registered exit.
+            from cj_agent.provider import ProviderFailed
+            try:resolution=worker.tools.resolve_city(worker,binding,intake.city)
+            except ProviderFailed:resolution=dict(status='failed')
+        elif resolution is None:resolution=worker.tools.resolve_city(worker,binding,intake.city)
+        if consult_city and resolution['status']!='resolved':
+            logging.getLogger('cj_usage.audit').info('LIO_CONSULT_CITY_UNRESOLVED run_id=%s status=%s',binding.run_id,resolution['status'])
+            context(worker,binding,state,previous if authority!='none'else dict(authority='none',status='consult'))
+            return None
         state=worker._event(binding,state,'effect_committed',CITY+json.dumps(resolution,ensure_ascii=False,separators=(',',':')))
         from cj_message.lio_context import LioCitation
         state=worker._event(binding,state,'effect_committed',LioCitation('city-resolution',

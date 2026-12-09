@@ -109,7 +109,8 @@ struct LioShowCardSheet<Accessory: View>: View {
             ToolbarItem(placement: .topBarTrailing) {
                 // Navigation-bar text does not follow Dynamic Type; this label does.
                 Button { dismiss() } label: {
-                    RunReadableText(text: language.text("Close", "关闭"), color: LioTheme.vermilion).fixedSize()
+                    // R1 G2 (#2782): ink, not vermilion; closing is not the card's action.
+                    RunReadableText(text: language.text("Close", "关闭"), color: LioTheme.ink).fixedSize()
                         .frame(minHeight: 44)
                 }
                 .accessibilityLabel(language.text("Close", "关闭"))

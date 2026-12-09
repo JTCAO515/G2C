@@ -698,7 +698,8 @@ def group_lio_projection():
             or script('backend/cj_api/tests/hk_multiuser_pg.py')
             or script('backend/cj_api/tests/lio_ordinary_unsettled_pg.py')
             or script('backend/cj_api/tests/lio_harness_pg.py')
-            or script('backend/cj_api/tests/lio_readonly_daily_activity_pg.py'))
+            or script('backend/cj_api/tests/lio_readonly_daily_activity_pg.py')
+            or script('backend/cj_api/tests/lio_harness_state_pg.py'))
 
 
 GROUPS.update(lio_projection=group_lio_projection)
