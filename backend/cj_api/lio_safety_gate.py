@@ -329,7 +329,7 @@ def recognise(text):
 
 
 def _old_lines(key, given, locale):
-    """The old chain's reviewed lines for a kind: those `lio_safety.supplement` gives this message (a severe allergic
+    """The old chain's reviewed lines for a kind: those the old recognisers give this message (a severe allergic
     reaction gets the ambulance line, other emergencies the 120 and 110 line), else those of the kind's first
     requirement (a kind found only here, such as an overdose or a stolen wallet with the passport)."""
     requirements = [requirement for requirement in lio_safety.REQUIREMENTS if requirement.key == key]
@@ -345,7 +345,15 @@ def lead(keys, text, locale):
     if not LEAD_KEYS & keys:
         return ''
     locale = 'zh' if locale == 'zh' else 'en'
-    given = lio_safety.supplement(_old_text(text), '', locale).split('\n')
+    # lio_safety.supplement with the kinds narrowed before its lines are collected: supplement skips a line whose
+    # essential an earlier line already says, so a kind corrected away here (the 120 and 110 line of "救护车要钱吗，只是
+    # 好奇") would otherwise take the report-to-the-police line from a passport lost today (#2814 review P2-1).
+    old, given = _old_text(text), []
+    for requirement in lio_safety.REQUIREMENTS:
+        if requirement.key in keys and lio_safety._applies(requirement, old):
+            for pattern, line in requirement.essentials:
+                if not lio_safety._present(pattern, '\n'.join(given)) and line[locale] not in given:
+                    given.append(line[locale])
     out = []
     for key in ORDER:
         if key in keys:

@@ -14,6 +14,10 @@ of docs/design/lio-harness-interfaces.md §3:
   cannot decide or its switch is off. Then nothing earlier is sent when the account ever stopped or erased Memory
   (or that cannot be read): the old all-or-nothing rule only hid replies, and across conversations it would send an
   erased original. `withheld` marks it.
+* an original under the erasure fence (`cj_memory_erasure_fence` kind `message`, the digest of its original reference)
+  is never read into the history, whatever the mask says (#2717): erasure keeps `raw_input`, so its text is still in
+  the receipt, and a history that carried it would make the publication fence refuse the whole turn. Read with the
+  messages; a failing read raises like them.
 
 Message times: receipts have no time column yet (#2742). The worker creates a message's RUN when it takes the
 message, with `expires_at = now + RUN_RETENTION` fixed when run_worker builds the scope's host (once per loop), so the
@@ -38,6 +42,7 @@ from psycopg import Error as DatabaseError
 
 from cj_message.demo_dialogue import LIO_VERSION
 from cj_message.domain import Command, InvalidInput
+from cj_strict_json import compact
 
 from .lio_assistant_context import _REPLY_ALLOWED
 from .lio_harness.data import City, Stretch, TravelerFile, TurnState
@@ -65,6 +70,16 @@ _READ = (
     'CROSS JOIN here '
     "WHERE m.scope=%(scope)s AND c.active AND c.conversation_kind='trip' AND m.demo_dialogue_protocol=%(protocol)s "
     'AND r.expires_at<=here.expires_at AND r.expires_at>=here.expires_at-%(window)s')
+
+
+_FENCED = "SELECT reference_sha256 FROM cj_memory_erasure_fence WHERE scope_digest=%s AND kind='message'"
+
+
+def fence_digest(conversation_id, generation, sequence, message_id, input_sha256):
+    """The erasure fence digest of one original message (`cj_memory.erasure_fence.References.capture`; a test pins it)."""
+    ref = dict(conversation_id=conversation_id, generation=generation, sequence=sequence, message_id=message_id,
+               input_sha256=input_sha256)
+    return sha256(compact(ref, sort_keys=True, ensure_ascii=True, allow_nan=True)).hexdigest()
 
 
 def _original_text(raw, conversation_id, message_id, digest):
@@ -124,11 +139,12 @@ class HarnessState:
     # Step 1 ---------------------------------------------------------------------------------------------------
     def load(self, request):
         scope = request.account
-        rows = self._read(scope, request.message_id)
+        rows, fenced = self._read(scope, request.message_id)
         turns, contexts = [], {}
         for conversation, generation, sequence, mid, run, digest, raw, status, expires, reply, context in rows:
             text = _original_text(raw, conversation, mid, digest)
-            if text is None and mid != request.message_id:
+            erased = fence_digest(conversation, generation, sequence, mid, digest) in fenced
+            if (text is None or erased) and mid != request.message_id:
                 continue  # an erased or unreadable original is left out, never shown
             turns.append(Turn(conversation, generation, sequence, mid, run, digest, expires - RECEIVED_FROM_EXPIRY,
                               request.text if mid == request.message_id else text, status, reply))
@@ -191,8 +207,10 @@ class HarnessState:
     # ---------------------------------------------------------------------------------------------------------
     def _read(self, scope, message_id):
         with self.database.connect(scope) as db:
-            return db.execute(_READ, dict(scope=scope, message=message_id, context=PLANNING_CONTEXT + '%',
+            rows = db.execute(_READ, dict(scope=scope, message=message_id, context=PLANNING_CONTEXT + '%',
                                           protocol=LIO_VERSION, window=timedelta(days=READ_DAYS))).fetchall()
+            fenced = {row[0] for row in db.execute(_FENCED, (sha256(scope.encode()).hexdigest(),)).fetchall()}
+        return rows, fenced
 
     def _mask(self, scope, prior):
         """(turns to use, withheld). The R line's mask when it decides; otherwise all or nothing."""
