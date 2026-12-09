@@ -22,7 +22,7 @@ def wrapper():
 
 
 def statements():
-    found = [tool.CLEANUP_OPERATIONS, tool.CLEANUP_STEPS, tool.FENCE, tool.MANIFEST, tool.ITEMS]
+    found = [tool.CLEANUP_OPERATIONS, tool.CLEANUP_STEPS, tool.FENCE, tool.MANIFEST, tool.ITEMS, tool.ORPHANS]
     found += [tool.INPUT_ROWS.format(table=t, column=c, command=m, kind=k) for t, c, m, k in tool.INPUTS]
     found += [tool.MISSED_ROWS.format(table=t, column=c, command=m) for t, c, m, _ in tool.INPUTS]
     found += [tool.SOURCES]
@@ -157,6 +157,8 @@ class FakeDB:
             return Rows([(4, 1)])
         if text is tool.ITEMS:
             return Rows([('withdrawn', 4)])
+        if text is tool.ORPHANS:
+            return Rows([('account_gone', 1, 1, 0, 0, 0), ('with_cleanup', 3, 1, 3, 1, 1), ('odd', 1, 1, 0, 0, 0)])
         raise AssertionError(text)
 
 
@@ -168,7 +170,14 @@ def test_readback_runs_in_one_read_only_transaction_and_prints_counts_only():
     assert got['cleanup'] == dict(memory_operations=4, blocked=0, without_steps=0, subjects=1,
                                   steps={'business/message in_progress': 4, '<other> <other>': 1})
     assert got['erasure'] == dict(fence={'action': 4, 'item': 4}, fence_action=4, manifest=4, manifest_scopes=1,
-                                  action_equals_manifest=True, item_status={'withdrawn': 4})
+                                  action_equals_manifest=True, item_status={'withdrawn': 4},
+                                  action_orphans={
+                                      'account_gone': dict(rows=1, scopes=1, with_operation=0, with_manifest=0,
+                                                           unfinished=0),
+                                      'with_cleanup': dict(rows=3, scopes=1, with_operation=3, with_manifest=1,
+                                                           unfinished=1),
+                                      '<other>': dict(rows=1, scopes=1, with_operation=0, with_manifest=0,
+                                                      unfinished=0)})
     assert got['inputs'] == {
         'cj_run_record.usage_input_bytes': {'<no_usage>': 2, '<erased>': 1, 'messages,response_mode': 1},
         'cj_run_step_usage.input_bytes': {'messages': 250, '<oversize>': 1},

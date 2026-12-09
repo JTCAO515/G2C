@@ -26,6 +26,22 @@ def test_visa_free_card_never_adds_stay_periods_together_or_judges_who_qualifies
     assert 'www.nia.gov.cn' in {url.split('/')[2] for url in card['source_urls']}
 
 
+def test_overstay_card_never_says_visa_free_or_how_long_one_may_stay():
+    # F-8 #2740 (S-6): where to go and what to bring; never who is visa-free and never a stay length.
+    import re
+    doc = knowledge.load(CATALOGUE)
+    card, = (entry for entry in doc['entries'] if entry['topic'] == 'stay_overstay')
+    zh, en = card['text_zh'], card['text_en']
+    assert not re.search(r'可以免签|可免签|能免签入境|免签\s*[0-9一二三四五六七八九十百]+\s*天', zh)
+    assert not re.search(r'[0-9一二三四五六七八九十百]+\s*天|[0-9]+\s*日', zh)
+    assert not re.search(r'\b(?:can|may) (?:enter|stay|travel) visa-free\b|\b[0-9]+\s*(?:days?|hours?)\b', en, re.I)
+    assert not re.search(r'元|RMB|yuan', zh + en)  # no fine amounts on the card
+    for words in (('公安机关出入境管理', '12367', '护照', '照片', '申请表', '非法居留', '以当地出入境管理部门'),):
+        assert all(word in zh for word in words)
+    assert all(word in en for word in ('exit-entry administration', '12367', 'passport', 'photo', 'Not covered here'))
+    assert {url.split('/')[2] for url in card['source_urls']} == {'www.nia.gov.cn'}
+
+
 def test_tax_refund_card_uses_the_current_threshold():
     doc = knowledge.load(CATALOGUE)
     card, = (entry for entry in doc['entries'] if entry['topic'] == 'departure_tax_refund')

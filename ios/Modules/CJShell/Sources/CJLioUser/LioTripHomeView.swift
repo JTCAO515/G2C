@@ -57,7 +57,7 @@ struct LioTripHome: View {
     /// What to do once the sheet that asked a question has closed (#1979).
     @State private var after: After?
 
-    enum Page: Hashable { case task(String), schedule, arrival, hotel, roadbook, canvas, templateCanvas(String) }
+    enum Page: Hashable { case task(String), schedule, arrival, hotel, roadbook, canvas, templateCanvas(String), todayMap }
     private enum Sheet: String, Identifiable {
         case edit, taxi, driver, passport, arrival, stay
         var id: Self { self }
@@ -108,6 +108,12 @@ struct LioTripHome: View {
                             header(list)
                             if let now = list.now { nowCard(now, list, nowDate: nowDate) }
                         }
+                        #if os(iOS)
+                        // #2691: today's stops on a map, right under "Now".
+                        if LioRedesignFlags.current[.todayMap], let map = LioTodayMap(list: list, language: language) {
+                            LioTodayMapCard(map: map, language: language) { path.append(.todayMap) }
+                        }
+                        #endif
                         if LioRedesignFlags.current[.share] {
                             LioTodaysPageEntry(language: language, checklist: list, now: nowDate, timeZone: timeZone)
                         }
@@ -916,6 +922,14 @@ struct LioTripHome: View {
                 ContentUnavailableView(language.text("This is no longer on your list", "这件事已经不在清单上了"),
                                        systemImage: "calendar")
             }
+        case .todayMap:
+            #if os(iOS)
+            if let map = LioTodayMap(list: checklist(at: now), language: language) {
+                LioTodayMapScreen(map: map, language: language)
+            } else {
+                ContentUnavailableView(language.text("No map for today", "今天没有地图"), systemImage: "map")
+            }
+            #endif
         case .roadbook:
             LioRoadbookLibraryView(language: language, store: tools.roadbookStore,
                                    candidates: plans.map { LioRoadbook(savedPlan: $0) },
