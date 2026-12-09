@@ -50,12 +50,19 @@ struct LioTripHome: View {
     @State private var sheet: Sheet?
     @State private var showsMedicalCard = false
     @State private var confirmsEnd = false
+    /// #2871: the today map's full-screen sheet (#2826) is up; it covers the home without changing `path`.
+    @State private var todayMapFullScreen = false
     @State private var shownDone: Set<LioTripStage> = []
     @State private var showsPast = false
     /// The step rows whose words are open (#1979).
     @State private var expandedSteps: Set<String> = []
     /// What to do once the sheet that asked a question has closed (#1979).
     @State private var after: After?
+
+    /// Whether the today map card is on the home (#2871): the same test as where it is drawn.
+    private func todayMapShown(_ list: LioTripChecklist) -> Bool {
+        LioRedesignFlags.current[.todayMap] && LioTodayMap(list: list, language: language) != nil
+    }
 
     enum Page: Hashable { case task(String), schedule, arrival, hotel, roadbook, canvas, templateCanvas(String), todayMap }
     private enum Sheet: String, Identifiable {
@@ -98,7 +105,10 @@ struct LioTripHome: View {
                         if LioRedesignFlags.current[.tripHome] {
                             LioTripHeroPresentation(language: language, list: list, model: model,
                                                     phaseSymbol: phaseSymbol(list.phase), photoOnTop: !plansUnreadable,
-                                                    isHomeVisible: path.isEmpty && sheet == nil && !showsMedicalCard && !confirmsEnd) {
+                                                    isHomeVisible: LioTripHomeVisibility.isVisible(
+                                                        pushed: !path.isEmpty, sheet: sheet != nil, medicalCard: showsMedicalCard,
+                                                        confirmsEnd: confirmsEnd,
+                                                        todayMapFullScreen: todayMapFullScreen && todayMapShown(list))) {
                                 header(list)
                             } nowCard: {
                                 if let now = list.now { nowCard(now, list, nowDate: nowDate) }
@@ -111,7 +121,7 @@ struct LioTripHome: View {
                         #if os(iOS)
                         // #2691: today's stops on a map, right under "Now".
                         if LioRedesignFlags.current[.todayMap], let map = LioTodayMap(list: list, language: language) {
-                            LioTodayMapCard(map: map, language: language) { path.append(.todayMap) }
+                            LioTodayMapCard(map: map, language: language, fullScreen: $todayMapFullScreen) { path.append(.todayMap) }
                         }
                         #endif
                         if LioRedesignFlags.current[.share] {
@@ -134,6 +144,12 @@ struct LioTripHome: View {
                     }
                     .padding(LioTheme.Spacing.md)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    // #2871: the sheet hangs on the card. If the card leaves the home while the map is up (today has no
+                    // stops any more), SwiftUI takes the sheet down without writing back; clear it, or the home would
+                    // count as covered and the map would pop up again when the card comes back.
+                    .onChange(of: todayMapShown(list)) { _, shown in
+                        if !shown { todayMapFullScreen = false }
+                    }
                 }
                 .accessibilityIdentifier("lio.trip-home")
             }
@@ -632,7 +648,7 @@ struct LioTripHome: View {
                         .frame(minHeight: 44, alignment: .leading)
                         .contentShape(Rectangle())
                 }
-                .foregroundStyle(LioTheme.vermilion)
+                .lioExternalLink()
                 .accessibilityIdentifier("lio.trip-home.source.\(key).\(index)")
             }
         }
@@ -723,7 +739,7 @@ struct LioTripHome: View {
                         .frame(minHeight: 44, alignment: .leading)
                         .contentShape(Rectangle())
                 }
-                .foregroundStyle(LioTheme.vermilion)
+                .lioExternalLink()
                 .accessibilityIdentifier("lio.trip-home.steps.button.\(item.id)")
             }
         }
