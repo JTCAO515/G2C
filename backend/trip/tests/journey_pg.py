@@ -19,7 +19,7 @@ import migrate  # noqa: E402
 from cj_agent.draft import trip_scope_for  # noqa: E402
 from cj_api.local_app import ISSUER, LocalDatabase, local_confirmation, scope_for  # noqa: E402
 from cj_trip.domain import Action, Conflict, Denied, Proposal, packed  # noqa: E402
-from cj_trip.journey import (ADOPT_BASIS, JourneyConfirm, JourneyStore, handles, render_for_prompt,  # noqa: E402
+from cj_trip.journey import (ADOPT_BASIS, JourneyConfirm, JourneyStore, handles, prompt_lines,  # noqa: E402
                              trip_id_for)
 from cj_trip.postgres import Repository  # noqa: E402
 
@@ -148,8 +148,8 @@ def main(config, conninfo):
     trip_now = repo.detail(journey.trip_id)
     def propose(pid, lio_action):
         in_tx('INSERT INTO cj_trip_ops_proposal(scope,proposal_id,journey_id,trip_id,base_version,base_sha256,ops,'
-              'ops_sha256,diff,message_scope,run_id,lio_action_id,status,expires_at) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,'
-              "%s,%s,%s,'pending','2999-01-01')",
+              'ops_sha256,diff,message_scope,run_id,lio_action_id,status,expires_at,base_needs_version) VALUES(%s,%s,%s,'
+              "%s,%s,%s,%s,%s,%s,%s,%s,%s,'pending','2999-01-01',0)",
               (scope, pid, jid, journey.trip_id, trip_now.version, sha256(trip_now.content).hexdigest(), b'[]',
                sha256(b'[]').hexdigest(), b'[]', 'n-message', 'run-1', lio_action))
     p1, p2 = 'p-' + 'a' * 32, 'p-' + 'b' * 32
@@ -157,8 +157,8 @@ def main(config, conninfo):
     propose(p2, 'trip-ops-run-1-2')
     sqlstate('23505', lambda: propose('p-' + 'c' * 32, 'trip-ops-run-1-1'))
     sqlstate('42501', lambda: in_tx('INSERT INTO cj_trip_ops_proposal(scope,proposal_id,journey_id,trip_id,base_version,'
-                                    'base_sha256,ops,ops_sha256,diff,message_scope,run_id,lio_action_id,status) VALUES(%s,%s,'
-                                    "%s,NULL,0,NULL,'[]',%s,'[]','n','r','x','pending')",
+                                    'base_sha256,ops,ops_sha256,diff,message_scope,run_id,lio_action_id,status,base_needs_version) '
+                                    "VALUES(%s,%s,%s,NULL,0,NULL,'[]',%s,'[]','n','r','x','pending',0)",
                                     (scope, 'p-' + 'd' * 32, jid, sha256(b'[]').hexdigest())))  # not the journey's Trip
     with owner_db() as conn:
         assert conn.execute("SELECT expires_at-created_at=interval '30 minutes' FROM cj_trip_ops_proposal WHERE proposal_id=%s",
@@ -203,8 +203,9 @@ def main(config, conninfo):
     assert [w.text for w in snapshot.wishes] == ['颐和园'] and snapshot.wishes[0].place == dict(state='unconfirmed', name_zh='颐和园')
     names = handles(snapshot)
     assert set(names.values()) == {i['id'] for i in snapshot.document['items']} | {'w-' + '1' * 32}
-    text = render_for_prompt(snapshot)
-    assert text == render_for_prompt(store.read_snapshot()) and 'w1 颐和园' in text
+    lines = prompt_lines(snapshot)
+    assert lines == prompt_lines(store.read_snapshot()) and '- w1 颐和园' in lines[0]
+    text = '\n'.join(lines[0] + lines[1])
     assert not any(item_id in text for item_id in names.values()) and jid not in text
     print('PASS snapshot (origins cover every item, present wishes) and byte-stable prompt text without internal ids')
 
@@ -242,9 +243,23 @@ def main(config, conninfo):
     done = store.end(fresh.journey_id, 'user_ended', 'app-end-1')
     assert store.end(fresh.journey_id, 'user_ended', 'app-end-1') == done
     refused(Conflict, lambda: store.end(fresh.journey_id, 'user_ended', 'app-end-2'))
-    assert store.read_snapshot() is None and render_for_prompt(None).startswith('【本次行程】')
+    assert store.read_snapshot() is None and prompt_lines(None) == (('还没有进行中的出行。',), ())
     plain = store.ensure()
     assert plain.origin == 'auto' and plain.trip_id is None and store.read_snapshot().trip is None
+    # The old Trip is adopted once: a later journey does not copy it again; the old chain keeps its Trip.
+    plain_again = store.end(plain.journey_id, 'user_ended', 'app-end-3')
+    assert plain_again.state == 'ended'
+    once = store.ensure(adopt_trip_id='trip-old')
+    assert once.origin == 'auto' and once.trip_id is None and once.adopted_trip_id is None
+    sqlstate('23505', lambda: in_tx('INSERT INTO cj_journey(scope,journey_id,state,origin,adopted_trip_id,adopted_trip_version) '
+                                    "VALUES(%s,%s,'active','adopted','trip-old',1)", (scope, 'j-' + 'e' * 32)))
+    old_after = commit('trip-old', BASE, action_id='old-chain-write')      # old chain still writes its Trip
+    assert old_after.committed_version == old.committed_version + 1 and repo.detail('trip-old').version == old_after.committed_version
+    assert repo.detail(journey.trip_id).version == v2.version          # the copy is unaffected
+    listed = [t.trip_id for t in repo.list_trips(limit=100)]
+    assert 'trip-old' in listed and journey.trip_id not in listed      # the legacy list shows the old Trip only
+    print('PASS adoption happens once (unique key; asking again gives a plain journey, no second copy); after the '
+          'copy was edited the old chain still reads and writes the old Trip; the legacy list omits journey Trips')
     print('PASS end and start new (reason and action kept, database time); ended journeys read-only; '
           'end idempotent by action id; a plain journey has no Trip')
 

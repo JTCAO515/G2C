@@ -31,6 +31,7 @@ CREATE TABLE public.cj_journey (
  device_import_action_id text CHECK(device_import_action_id ~ '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$'),
  PRIMARY KEY(scope,journey_id),
  UNIQUE(scope,trip_id),
+ UNIQUE(scope,adopted_trip_id),   -- an old Trip is adopted (copied) at most once
  FOREIGN KEY(scope,trip_id) REFERENCES public.cj_trip_record(scope,trip_id),
  FOREIGN KEY(scope,adopted_trip_id) REFERENCES public.cj_trip_record(scope,trip_id),
  CHECK(trip_id IS NULL OR trip_id='trip-'||journey_id),
@@ -67,6 +68,8 @@ CREATE TABLE public.cj_trip_ops_proposal (
  trip_id text,
  base_version bigint NOT NULL CHECK(base_version>=0),
  base_sha256 text CHECK(base_sha256 ~ '^[0-9a-f]{64}$'),
+ -- NEEDS version the proposal was tried on (0 = no NEEDS yet); accepting fact ops on a newer one is stale.
+ base_needs_version bigint NOT NULL CHECK(base_needs_version>=0),
  ops bytea NOT NULL CHECK(octet_length(ops) BETWEEN 2 AND 262144),
  ops_sha256 text NOT NULL CHECK(ops_sha256 ~ '^[0-9a-f]{64}$'),
  diff bytea NOT NULL CHECK(octet_length(diff) BETWEEN 2 AND 262144),

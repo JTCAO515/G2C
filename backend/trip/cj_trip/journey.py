@@ -8,7 +8,9 @@ caller; this module never reads NEEDS.
 Adoption copies, never points: when a journey is created with ``adopt_trip_id``, the current bytes of that
 same-scope Trip (structured.3 or .4, not withdrawn) become version 1 of the journey's own Trip through the
 sole commit point, basis ``journey-adopt.1``. The old Trip and every conversation pointer to it are left
-untouched, so the old chat chain keeps working before and after a rollback.
+untouched: the new chain reads and writes only the copy, the old chain keeps reading and writing the old
+Trip, before and after a rollback. An old Trip is adopted at most once (database unique key); asking again
+starts a plain journey without a second copy.
 
 Everything runs inside :meth:`Repository.transaction` (the Trip scope row lock serialises every journey
 write of the account). Database triggers repeat the state rules (0068); this module never writes a time.
@@ -225,8 +227,11 @@ class JourneyStore:
                 self.touch_in(cur, journey.journey_id)
                 return self.journey_in(cur, journey.journey_id)
             if adopt_trip_id is not None:
-                origin = 'adopted'
-            return self.create_in(cur, origin=origin, adopt_trip_id=adopt_trip_id)
+                cur.execute('SELECT 1 FROM cj_journey WHERE scope=%s AND adopted_trip_id=%s',
+                            (self.scope, identifier(adopt_trip_id)))
+                if cur.fetchone() is None:
+                    return self.create_in(cur, origin='adopted', adopt_trip_id=adopt_trip_id)
+            return self.create_in(cur, origin=origin)
 
     def start_new(self, action_id, *, origin='user'):
         """End the active journey (reason new_journey) and start another, in one transaction."""
@@ -330,43 +335,67 @@ def _item_line(handle, item, origin):
     return f'- {handle} {when} {name}' + (f'（{"，".join(flags)}）' if flags else '')
 
 
-def render_for_prompt(snapshot, facts_lines=()):
-    """Fixed-format text of the journey for section 4 of the prompt; same snapshot, same bytes.
+def _where_text(where):
+    if where is None:
+        return None
+    return f"第 {where['day']} 天「{where['name']}」" + (f"（{where['time']}）" if where.get('time') else '（时间待定）')
 
-    ``facts_lines`` are the caller's already-rendered NEEDS lines (arrival, departure, party size, stays);
-    what is unknown must be written as unknown by the caller, never guessed here. Internal ids never appear.
+
+def _diff_line(entry):
+    """One code-written line per diff entry; the model explains why, never what changed."""
+    kind, before, after = entry.get('kind'), _where_text(entry.get('before')), _where_text(entry.get('after'))
+    if before and after:
+        return f'- {before} → {after}'
+    if after:
+        return f'- 新增 {after}'
+    if before:
+        return f'- 删除 {before}'
+    if kind in ('add_day', 'remove_day'):
+        return f"- {'加一天' if kind == 'add_day' else '删掉空的一天'}：第 {entry.get('day')} 天"
+    if kind in ('set_dates', 'rename_trip'):
+        return f"- {'日期' if kind == 'set_dates' else '标题'}：{entry.get('before')} → {entry.get('after')}"
+    return f'- {kind}'
+
+
+def prompt_lines(snapshot, facts_lines=()):
+    """Section 4 of the prompt as ``(saved, preview)`` line tuples, without titles (the caller adds them).
+
+    ``saved`` is the committed Trip, the caller's already-rendered NEEDS lines and the wishes; ``preview``
+    lists each pending proposal's code-written diff lines (not saved). Same snapshot, same bytes. Unknown is
+    written as unknown; internal ids never appear. ``facts_lines`` must already say unknown explicitly.
     """
-    lines = ['【本次行程】']
     if snapshot is None:
-        return '【本次行程】\n还没有进行中的出行。\n'
+        return ('还没有进行中的出行。',), ()
+    saved = []
     document = snapshot.document
     if document is None:
-        lines.append('行程：还没有。')
+        saved.append('行程：还没有。')
     else:
         calendar = document['calendar']
         dates = '日期未定' if calendar['state'] != 'dated' else f"从 {calendar['start_date']} 开始"
-        lines.append(f"行程：{document['title']}，共 {len(document['days'])} 天，{dates}，第 {snapshot.trip.version} 版。")
-        names = handles(snapshot)
-        by_id = {v: k for k, v in names.items()}
+        saved.append(f"行程：{document['title']}，共 {len(document['days'])} 天，{dates}，第 {snapshot.trip.version} 版。")
+        by_id = {v: k for k, v in handles(snapshot).items()}
         for day in document['days']:
             n = day['day_index']
             head = f'第 {n} 天' + (f"（{day['date']}）" if 'date' in day else '')
             if 'theme' in day:
                 head += f"：{day['theme']}"
-            lines.append(head)
+            saved.append(head)
             items = [i for i in document['items'] if i['schedule']['start']['day_index'] == n]
             if not items:
-                lines.append('- 这天还没有安排')
+                saved.append('- 这天还没有安排')
             for item in items:
-                lines.append(_item_line(by_id[item['id']], item, snapshot.origins.get(item['id'], 'user')))
-    lines.extend(facts_lines)
+                saved.append(_item_line(by_id[item['id']], item, snapshot.origins.get(item['id'], 'user')))
+    saved.extend(facts_lines)
     if snapshot.wishes:
-        lines.append('想去（还没排进哪天）：')
+        saved.append('想去（还没排进哪天）：')
         for k, wish in enumerate(snapshot.wishes, 1):
-            lines.append(f'- w{k} {wish.text}')
-    if snapshot.proposals:
-        lines.append(f'有 {len(snapshot.proposals)} 个修改建议在等旅客确认，确认前行程没有变。')
-    return '\n'.join(lines) + '\n'
+            saved.append(f'- w{k} {wish.text}')
+    preview = []
+    for k, proposal in enumerate(snapshot.proposals, 1):
+        preview.append(f'修改建议 {k}（基于第 {proposal.base_version} 版，等旅客确认）：')
+        preview.extend(_diff_line(entry) for entry in proposal.diff)
+    return tuple(saved), tuple(preview)
 
 
 def packed_snapshot_key(snapshot):

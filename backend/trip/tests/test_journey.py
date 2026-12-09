@@ -4,7 +4,7 @@ from pathlib import Path
 
 from cj_trip.domain import Action, Proposal, Trip, packed
 from cj_trip.journey import (ADOPT_BASIS, Journey, JourneyConfirm, PendingProposal, Snapshot, Wish, handles,
-                             packed_snapshot_key, render_for_prompt)
+                             packed_snapshot_key, prompt_lines)
 
 ROOT = Path(__file__).resolve().parents[3]
 DOC = json.loads((ROOT / 'contracts/trip/structured-examples.4.json').read_bytes())['cases']['matched']['content']
@@ -31,21 +31,30 @@ def test_handles_cover_items_and_wishes_per_day():
     assert names['w1'] == 'w-' + 'a' * 32
 
 
-def test_prompt_text_is_stable_and_has_no_internal_ids():
-    text = render_for_prompt(snapshot(), ('人数：未知',))
-    assert text == render_for_prompt(snapshot(), ('人数：未知',))
-    assert text.startswith('【本次行程】\n') and '第 3 版' in text and '人数：未知' in text and 'w1 颐和园' in text
+def test_prompt_lines_are_stable_and_have_no_internal_ids():
+    saved, preview = prompt_lines(snapshot(), ('人数：未知',))
+    assert (saved, preview) == prompt_lines(snapshot(), ('人数：未知',)) and preview == ()
+    text = '\n'.join(saved)
+    assert '第 3 版' in text and '人数：未知' in text and 'w1 颐和园' in text
     assert not any(i['id'] in text for i in DOC['items']) and 'j-' + '1' * 32 not in text
-    user = render_for_prompt(snapshot(origins={i['id']: 'user' for i in DOC['items']}))
+    assert not any('已保存' in line or '本次行程' in line for line in saved)   # titles are the caller's
+    user = '\n'.join(prompt_lines(snapshot(origins={i['id']: 'user' for i in DOC['items']}))[0])
     assert '旅客定的' in user and '旅客定的' not in text
 
 
-def test_prompt_text_without_trip_or_journey_and_with_pending_proposals():
-    empty = render_for_prompt(snapshot(trip=None, document=None, origins={}, wishes=()))
-    assert '行程：还没有。' in empty
-    assert '还没有进行中的出行' in render_for_prompt(None)
-    pending = render_for_prompt(snapshot(proposals=(PendingProposal('p-' + 'b' * 32, 3, [], [], 't'),)))
-    assert '确认前行程没有变' in pending
+def test_prompt_lines_without_trip_or_journey_and_with_pending_proposals():
+    saved, _ = prompt_lines(snapshot(trip=None, document=None, origins={}, wishes=()))
+    assert saved == ('行程：还没有。',)
+    assert prompt_lines(None) == (('还没有进行中的出行。',), ())
+    diff = [dict(op=0, kind='move_item', item='x', before=dict(day=1, time='09:00-13:00', name='慕田峪长城'),
+                 after=dict(day=3, time=None, name='慕田峪长城'), time_cleared=True),
+            dict(op=1, kind='add_day', day=4, before=None, after=None)]
+    saved2, preview = prompt_lines(snapshot(proposals=(PendingProposal('p-' + 'b' * 32, 3, [], diff, 't'),)))
+    assert saved2 == prompt_lines(snapshot())[0]
+    assert preview == ('修改建议 1（基于第 3 版，等旅客确认）：',
+                       '- 第 1 天「慕田峪长城」（09:00-13:00） → 第 3 天「慕田峪长城」（时间待定）',
+                       '- 加一天：第 4 天')
+    assert 'x' not in ''.join(preview)
     assert packed_snapshot_key(snapshot()) != packed_snapshot_key(snapshot(wishes=()))
 
 

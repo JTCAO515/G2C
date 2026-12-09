@@ -543,7 +543,7 @@
       "version": 68,
       "name": "journey",
       "file": "backend/migrations/0068_journey.sql",
-      "sha256": "f7a0c7a9427733a475a67e7267a475cb9684208cf2bcfbd3f32fe47520a78ecb",
+      "sha256": "2370e2f4b2990145893533b19dafa09c07b0022c07ca091bcccf86e3aab4e96f",
       "down": "backend/migrations/down/0068_journey.down.sql",
       "down_sha256": "09570eb5310c438ea359b23da1aa2f7ca3351d44c1f6775e0518940e7065b5cb"
     }
