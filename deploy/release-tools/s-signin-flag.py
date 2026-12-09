@@ -32,6 +32,9 @@ usage (from the operator Mac, through rel.sh):
       (signin_admin.load_admin: identity key and database URI present), and after the recreate the host socket
       /srv/g2c-beta/signin-admin-socket/admin.sock must be a socket 10001:10031 0660. Off: `unset worker
       CJ_SIGNIN_ADMIN_ENABLED <sha|unchecked>` (runbook step 8; `s-signin-hk.py close cj_signin_admin` needs it gone).
+      Before `set` writes anything, the host directory must be 10001:10031 2750 and compose.local-pg.yaml must mount it
+      for the worker (the offline pre-check cannot see either). After `unset` the report's admin_socket is informational
+      only: the worker is stopped by SIGKILL (no SIGTERM handler), so a stale admin.sock file may remain and read `ok`.
       CJ_SIGNIN_ADMIN_URI itself is never written or removed here (s-signin-hk.py open/close); it is counted and read
       back only as "loaded".
   s-signin-flag.py unset worker|api KEY <sha256-after-removal|unchecked> [--stopped]
@@ -92,6 +95,8 @@ TEST_ONLY=('CJ_FORMAL_SIGNIN_TEST_JWKS_JSON','CJ_FORMAL_SIGNIN_TEST_MAILER')
 ADMIN='CJ_SIGNIN_ADMIN_ENABLED'                          # user admin P2/P3 step 5 (reminders 214): only `1`, worker only
 ADMIN_URI='CJ_SIGNIN_ADMIN_URI'                          # s-signin-hk.py open/close only: counted, read back as "loaded"
 ADMIN_SOCKET_OWNER=(10001,10031,0o660)                   # deploy/hk/signin_admin.py: worker uid, workbench group, 0660
+ADMIN_DIR_OWNER=(10001,10031,0o2750)                     # runbook P2/P3 step 2, jt-workbench/install.sh:53 (Opus #2638 P2)
+ADMIN_MOUNT=b'/srv/g2c-beta/signin-admin-socket:/run/g2c-signin-admin'   # compose.local-pg.yaml worker volume (#2569)
 SHOWN=(METHODS,ADMISSION,MAILER,APPLE,GOOGLE,TEAM_ID,KEY_ID,ADMIN)   # values shown (after validation), never secret
 WRITABLE={'worker':SHOWN+(ALLOWLIST,),'api':(METHODS,)}  # what `set` may write per file
 REMOVABLE={'worker':WRITABLE['worker']+SECRETS,'api':(METHODS,)}
@@ -129,6 +134,20 @@ def valid(key,value):
 
 def methods_of(value):
     return frozenset(value.split(',')) if value else frozenset()
+
+
+def admin_host_refusal(directory,compose):
+    """Why the worker could not serve the admin socket after `set ... ADMIN=1` (None when it could). `directory` is the
+    os.lstat result of /srv/g2c-beta/signin-admin-socket (None when absent), `compose` the bytes of
+    deploy/hk/compose.local-pg.yaml. The offline pre-check runs without this mount, so without these checks a missing
+    directory or mount would only show as a worker restarting in a loop until the 240 s recreate bound (Opus #2638 P2)."""
+    if directory is None:return 'signin-admin-socket directory absent (runbook P2/P3 step 2 first)'
+    if not stat.S_ISDIR(directory.st_mode) or stat.S_ISLNK(directory.st_mode):return 'signin-admin-socket is not a real directory'
+    if (directory.st_uid,directory.st_gid,stat.S_IMODE(directory.st_mode))!=ADMIN_DIR_OWNER:
+        return 'signin-admin-socket must be 10001:10031 2750 (runbook P2/P3 step 2)'
+    lines=[l.strip() for l in compose.split(b'\n')]
+    if b'- '+ADMIN_MOUNT not in lines:return 'compose.local-pg.yaml has no signin-admin-socket mount for the worker (P2/P3 step 4)'
+    return None
 
 
 def parse(argv):
@@ -272,7 +291,7 @@ def precheck_result(stdout,returncode,candidate,role):
     # also shows the candidate's ADMIN line was read; the api never reads it.
     shape=(set(got)=={'ok','methods','worker_built','assumed','admin_built'} and type(m) is list and all(x in ORDER for x in m)
            and type(assumed) is bool and built in ((bool(m),) if role=='worker' else (None,))   # Opus R2 P3-c
-           and admin==((value_of(candidate,ADMIN)=='1') if role=='worker' else None))
+           and (type(admin) is bool and admin==(value_of(candidate,ADMIN)=='1') if role=='worker' else admin is None))
     if not shape or returncode!=0:return dict(ok=False,error='unexpected_answer',rc=returncode)
     # Compared as sets (Opus R2 P3-b): the loader reorders a hand-written METHODS; set refuses such a value anyway.
     if not assumed and set(m)!=set(written.split(',') if written else []):return dict(ok=False,error='candidate_not_read')
@@ -423,7 +442,8 @@ def host(argv):
         print(json.dumps(dict(present=present,rollback_ready=ready,leftover_candidate={r:leftover(r) for r in ('worker','api')}),sort_keys=True))
         if not ready:
             print('a formal sign-in, DirectMail or sign-in admin name is still in worker.env, api.env or common.env: close api METHODS, then worker '
-                  'METHODS, then unset the rest (this tool) before rolling back to an image that does not register them',file=sys.stderr)
+                  'METHODS, then unset the rest (this tool; for the admin: unset worker CJ_SIGNIN_ADMIN_ENABLED, then '
+                  's-signin-hk.py close cj_signin_admin) before rolling back to an image that does not register them',file=sys.stderr)
             return 1
         return 0
 
@@ -487,6 +507,11 @@ def host(argv):
     mount_stale=None if stopped else pre!=expected_seen(raw)   # reported only: the recreate resolves the mount again
     backup=sh(['systemctl','is-active','g2c-beta-backup.service'])[1]
     assert backup in ('inactive','failed'),'backup running'
+    if key==ADMIN and not removed:
+        try:directory=os.lstat(str(R/'signin-admin-socket'))
+        except FileNotFoundError:directory=None
+        why=admin_host_refusal(directory,(R/'deploy/hk/compose.local-pg.yaml').read_bytes())
+        if why:raise SystemExit(why+'; nothing written')
     signal.signal(signal.SIGHUP,signal.SIG_IGN);signal.signal(signal.SIGTERM,signal.SIG_IGN)
 
     def put(path,content):

@@ -492,6 +492,31 @@ def test_probe_program_reads_the_admin_pair(tmp_path, monkeypatch, capsys):
     assert seen == tool.expected_seen(Path(tmp_path / 'worker.env').read_bytes())
 
 
+def test_admin_host_directory_and_mount_are_checked_before_any_write():
+    # Opus #2638 P2: the offline pre-check cannot see the mount, so set refuses before writing when it would loop
+    import stat as st
+    from types import SimpleNamespace as NS
+    compose = (ROOT / 'deploy/hk/compose.local-pg.yaml').read_bytes()
+    ready = NS(st_mode=st.S_IFDIR | 0o2750, st_uid=10001, st_gid=10031)
+    assert tool.admin_host_refusal(ready, compose) is None
+    assert 'absent' in tool.admin_host_refusal(None, compose)
+    assert 'real directory' in tool.admin_host_refusal(NS(st_mode=st.S_IFLNK | 0o777, st_uid=0, st_gid=0), compose)
+    for bad in (NS(st_mode=st.S_IFDIR | 0o755, st_uid=0, st_gid=0),            # the bare mount point docker makes
+                NS(st_mode=st.S_IFDIR | 0o2750, st_uid=10001, st_gid=10001),
+                NS(st_mode=st.S_IFDIR | 0o750, st_uid=10001, st_gid=10031)):
+        assert '10001:10031 2750' in tool.admin_host_refusal(bad, compose)
+    without = b'\n'.join(l for l in compose.split(b'\n') if tool.ADMIN_MOUNT not in l)
+    assert without != compose and 'no signin-admin-socket mount' in tool.admin_host_refusal(ready, without)
+    assert 'no signin-admin-socket mount' in tool.admin_host_refusal(ready, b'# ' + tool.ADMIN_MOUNT + b'\n')
+
+
+def test_precheck_admin_answer_must_be_a_bool():
+    one = json.dumps(dict(ok=True, methods=[], worker_built=False, assumed=False, admin_built=1))
+    assert tool.precheck_result(one, 0, b'X=1\nCJ_SIGNIN_ADMIN_ENABLED=1\n', 'worker')['ok'] is False
+    zero = json.dumps(dict(ok=True, methods=[], worker_built=None, assumed=False, admin_built=0))
+    assert tool.precheck_result(zero, 0, b'Y=1\n', 'api')['ok'] is False
+
+
 def test_the_environment_is_clean_after_the_in_process_runs():
     # Runs after the in-process tests in this file (pytest keeps file order): no fixture name is left behind.
     assert not set(os.environ) & (set(tool.ALL) | set(configuration.SECRET_FILES['worker']['worker']))
