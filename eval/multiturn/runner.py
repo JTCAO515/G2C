@@ -47,6 +47,10 @@ class Chain:
     def close(self, handle):
         pass
 
+    def spent(self):
+        """链路自己的累计花费（元，权威数）。会花钱的链路必须实现；返回 None 表示不花钱。"""
+        return None
+
 
 class FakeChain(Chain):
     """不依赖数据库和模型的链路，测执行器本身用。回答 = 预置表里的文字，否则复述原话。"""
@@ -119,6 +123,7 @@ def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
                 if stop is not None and stop(rows):
                     return rows
                 started = time.monotonic()
+                before = chain.spent()
                 try:
                     outcome = chain.send(handle, session, turn)
                 except Exception as error:  # noqa: BLE001 - 链路异常记为本轮失败，继续下一轮
@@ -130,6 +135,8 @@ def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
                         ops.append(chain.apply(handle, op, outcome))
                     except Exception as error:  # noqa: BLE001
                         ops.append({'op': op['op'], 'status': 'error', 'detail': f'{type(error).__name__}: {error}'[:300]})
+                if before is not None:  # 按链路累计数记本轮花费：出错、timeline 缺行时钱也照样计入
+                    outcome.cost_cny = chain.spent() - before
                 degraded = degraded or any(o.get('status') == 'unsupported' for o in ops)
                 state = chain.state(handle)
                 row = {'dialogue': dialogue['id'], 'source': dialogue['source'], 'split': dialogue['split'],
@@ -151,13 +158,14 @@ def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
                         verdicts = judge.judge(context, turn, outcome.answer, questions)
                         judge_cost, judge_answers = verdicts.cost_cny, verdicts.answers
                         judge_tokens, judge_error = dict(verdicts.tokens or {}), verdicts.error
+                        judge_calls = verdicts.calls
                     else:  # 没有正文：评委判据一律不通过，不花评委的钱
-                        judge_cost, judge_tokens, judge_error = Decimal('0'), {}, ''
+                        judge_cost, judge_tokens, judge_error, judge_calls = Decimal('0'), {}, '', 0
                         judge_answers = {q['id']: {'verdict': 'fail', 'reason': '没有正文'} for q in questions}
                     judge_results = [{'id': q['id'], 'category': q['category'], 'trigger': q.get('trigger'),
                                       **judge_answers[q['id']]} for q in questions]
                     row.update(code=code_results, judge=judge_results, judge_cost_cny=str(judge_cost),
-                               judge_tokens=judge_tokens, judge_error=judge_error,
+                               judge_tokens=judge_tokens, judge_error=judge_error, judge_calls=judge_calls,
                                verdict=_turn_verdict(code_results, judge_results))
                 rows.append(row)
                 history.append({'user': turn['user'], 'answer': outcome.answer})
@@ -187,6 +195,9 @@ def run(chain, judge, dialogues, *, reps, out_dir, on_row=None, max_cny=None):
             return False
         seen = all_rows + pending
         spent = sum((row_cost(r) for r in seen), Decimal('0'))
+        total = chain.spent()
+        if total is not None:  # 作答一侧以链路累计数为准（含不在任何一行里的花费）
+            spent = total + sum((Decimal(r.get('judge_cost_cny', '0')) for r in seen), Decimal('0'))
         dearest = max((row_cost(r) for r in seen), default=Decimal('0'))
         if spent + dearest >= max_cny:
             all_rows.stopped = f'费用到上限：已花 ¥{spent}，上限 ¥{max_cny}'
@@ -212,7 +223,7 @@ def run(chain, judge, dialogues, *, reps, out_dir, on_row=None, max_cny=None):
 def judge_ledger(rows, model):
     """评委单独记账：调用数、token、金额（按 judge.DASHSCOPE_PRICES）。"""
     used = [r for r in rows if r.get('judge_tokens')]
-    return {'model': model, 'calls': len(used),
+    return {'model': model, 'calls': sum(int(r.get('judge_calls', 0)) for r in rows),
             'errors': sum(bool(r.get('judge_error')) for r in rows),
             'prompt_tokens': sum(int(r['judge_tokens'].get('prompt_tokens', 0)) for r in used),
             'completion_tokens': sum(int(r['judge_tokens'].get('completion_tokens', 0)) for r in used),

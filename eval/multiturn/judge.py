@@ -57,6 +57,7 @@ class Verdicts:
     raw: str = ''
     error: str = ''
     tokens: dict = field(default_factory=dict)
+    calls: int = 0  # 实际发出的 HTTP 调用次数（含失败重试）
 
 
 class NoJudge:
@@ -84,8 +85,9 @@ class DashScopeJudge:
     name = 'dashscope'
     URL = 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions'
 
-    def __init__(self, model, key, *, client=None, timeout=120):
+    def __init__(self, model, key, *, client=None, timeout=120, backoff=2):
         import httpx
+        self.backoff = backoff
         if model not in DASHSCOPE_PRICES:
             raise ValueError(f'评委模型 {model} 没有登记单价')
         self.model, self._key = model, key
@@ -98,23 +100,29 @@ class DashScopeJudge:
         prompt = render(context, turn, answer, questions)
         body = {'model': self.model, 'temperature': 0, 'response_format': {'type': 'json_object'},
                 'messages': [{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': prompt}]}
-        last = ''
+        last, cost, calls = '', Decimal('0'), 0
+        tokens = {'prompt_tokens': 0, 'completion_tokens': 0}
+        price_in, price_out = DASHSCOPE_PRICES[self.model]
         for attempt in range(3):
             try:
+                calls += 1
                 response = self.client.post(self.URL, json=body, headers={'Authorization': 'Bearer ' + self._key})
                 response.raise_for_status()
                 data = response.json()
-                raw = data['choices'][0]['message']['content']
+                # 先记账再解析：回复格式不对也已经花了钱，失败重试的费用同样计入
                 usage = data.get('usage') or {}
-                price_in, price_out = DASHSCOPE_PRICES[self.model]
-                cost = (Decimal(usage.get('prompt_tokens', 0)) * price_in
-                        + Decimal(usage.get('completion_tokens', 0)) * price_out) / Decimal(1_000_000)
+                prompt, completion = int(usage.get('prompt_tokens', 0)), int(usage.get('completion_tokens', 0))
+                tokens['prompt_tokens'] += prompt
+                tokens['completion_tokens'] += completion
+                cost += (Decimal(prompt) * price_in + Decimal(completion) * price_out) / Decimal(1_000_000)
+                raw = data['choices'][0]['message']['content']
                 answers = parse(raw, questions)
-                return Verdicts(answers, cost, raw, tokens=usage)
+                return Verdicts(answers, cost, raw, tokens=tokens, calls=calls)
             except Exception as error:  # noqa: BLE001 - 记下后重试，三次都失败就记为评委失败
                 last = f'{type(error).__name__}: {error}'[:300]
-                time.sleep(2 * (attempt + 1))
-        return Verdicts({q['id']: {'verdict': 'judge_error', 'reason': last} for q in questions}, error=last)
+                time.sleep(self.backoff * (attempt + 1))
+        return Verdicts({q['id']: {'verdict': 'judge_error', 'reason': last} for q in questions}, cost,
+                        error=last, tokens=tokens, calls=calls)
 
 
 def parse(raw, questions):

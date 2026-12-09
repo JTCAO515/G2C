@@ -148,7 +148,7 @@ class LocalChain(Chain):
             transport = httpx.MockTransport(self._fixture_exchange)
             m4_key, deepseek_key, amap_key = 'fixture-key-not-live', 'fixture-key-not-live', 'fixture-amap-key-not-live'
         else:
-            from eval.multiturn.secrets import keychain
+            from eval.multiturn.keychain import keychain
             real = httpx.HTTPTransport()
             transport = httpx.MockTransport(lambda request: self._record(request, real.handle_request(request)))
             m4_key, deepseek_key = keychain('g2c-dashscope'), keychain('g2c-deepseek')
@@ -236,7 +236,7 @@ class LocalChain(Chain):
             value['conversation_id'] = cid
         self.current.clear()
         self.current.update(message_id=mid, text=turn['user'], locale=value['locale'])
-        before = self._spent()
+        before = self.spent()
         started = time.monotonic()
         sent = self.api.post('/v2/lio/messages', content=json.dumps(value).encode(), headers=self._headers(handle))
         if sent.status_code != 200:
@@ -256,7 +256,7 @@ class LocalChain(Chain):
         handle['last_cards'] = cards
         return TurnOutcome(answer=row.get('answer') or None, status=row.get('status', 'unknown'), cards=cards,
                            model_inputs=list(self.current.get('inputs', [])), elapsed_s=elapsed,
-                           cost_cny=self._spent() - before)
+                           cost_cny=self.spent() - before)
 
     def apply(self, handle, op, outcome):
         if op['op'] in ('accept_memory_candidate', 'memory_card'):
@@ -292,7 +292,9 @@ class LocalChain(Chain):
         """作答一侧按模型分开记账：调用数、token、金额（eval/fees.py 的公开价）。"""
         return model_ledger(self.budget.inspect())
 
-    def _spent(self):
+    def spent(self):
+        if getattr(self, 'budget', None) is None:
+            return Decimal('0')
         return sum((Decimal(item['cny']) for item in self.ledger().values()), Decimal('0'))
 
 
@@ -304,8 +306,9 @@ def assert_synthetic_only(subjects, connection, temporary):
     if os.environ.get('CJ_ENV') != 'local' or os.environ.get('CJ_M4_SYNTHETIC_ONLY') != '1':
         raise RuntimeError('评测执行器只在 CJ_ENV=local、CJ_M4_SYNTHETIC_ONLY=1 下组装')
     # 私有库：eval.runtime.private_database 起的临时 PG，连接走它自己目录下的 Unix socket
-    host = str(json.loads(Path(connection).read_text()).get('host', ''))
-    if not Path(temporary).name.startswith('g2c-eval-') or not host.startswith(str(temporary)):
+    host = Path(str(json.loads(Path(connection).read_text()).get('host', '')))
+    temporary = Path(temporary)
+    if not temporary.name.startswith('g2c-eval-') or not host.resolve().is_relative_to(temporary.resolve()):
         raise RuntimeError('评测执行器只连本次起的私有库')
 
 

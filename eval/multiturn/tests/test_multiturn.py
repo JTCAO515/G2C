@@ -213,6 +213,35 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual((summary['degraded']['n'], summary['clean']['n']), (1, 0))
 
 
+    def test_chain_spend_counts_even_when_the_turn_fails(self):
+        class SpendsThenFails(FakeChain):
+            total = Decimal('0')
+
+            def spent(self):
+                return self.total
+
+            def send(self, handle, session, turn):
+                self.total += Decimal('1')
+                raise RuntimeError('worker 抛异常')
+        with tempfile.TemporaryDirectory() as folder:
+            rows = run(SpendsThenFails(), NoJudge(), [self.dialogue()], reps=9, out_dir=folder, max_cny=Decimal('3'))
+        self.assertEqual([r['answer_cost_cny'] for r in rows], ['1', '1'])
+        self.assertIn('费用到上限', rows.stopped)
+
+    def test_judge_bills_failed_parses_and_retries(self):
+        import httpx
+        from eval.multiturn.judge import DashScopeJudge
+        reply = {'choices': [{'message': {'content': '{"results": []}'}}],
+                 'usage': {'prompt_tokens': 1_000_000, 'completion_tokens': 0}}
+        client = httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(200, json=reply)))
+        judge = DashScopeJudge('qwen-max', 'k', client=client, backoff=0)
+        turn = self.dialogue()['sessions'][0]['turns'][1]
+        verdicts = judge.judge({'history': [], 'state': {}}, turn, 'a', questions_for(turn))
+        self.assertEqual((verdicts.calls, verdicts.cost_cny), (3, Decimal('7.2')))
+        self.assertTrue(verdicts.error)
+        self.assertEqual({v['verdict'] for v in verdicts.answers.values()}, {'judge_error'})
+
+
 class LedgerTest(unittest.TestCase):
     def test_answer_ledger_by_model_and_unpriced_is_conservative(self):
         from eval.multiturn.local_chain import UNKNOWN_CALL_CNY, model_ledger
@@ -261,6 +290,10 @@ class CommandLineTest(unittest.TestCase):
             main(['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '1',
                   '--judge', 'fake', '--max-cny', '120', '--shard', '1/4', '--out', str(root / 'a')])
             meta = json.loads((root / 'a/summary.json').read_text())['meta']
+            for bad in ('Infinity', '0', '-1', 'abc'):
+                with self.assertRaises(SystemExit):
+                    main(['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--max-cny', bad,
+                          '--out', str(root / f'cap-{bad}')])
             self.assertEqual((meta['max_cny'], meta['cap_cny'], meta['stopped']), ('120', '30.0000', None))
 
 

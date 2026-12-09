@@ -47,7 +47,7 @@ def make_judge(args):
         return judge_lib.NoJudge()
     if args.judge == 'fake':
         return judge_lib.FakeJudge()
-    from eval.multiturn.secrets import keychain
+    from eval.multiturn.keychain import keychain
     return judge_lib.DashScopeJudge(args.judge_model, keychain('g2c-dashscope'))
 
 
@@ -69,7 +69,12 @@ def command_run(args):
         raise SystemExit('真模型或真评委都要 --max-cny（作答加评委的硬上限，分片时是总数）')
     cap = None
     if args.max_cny is not None:
-        cap = Decimal(args.max_cny)
+        try:
+            cap = Decimal(args.max_cny)
+        except ArithmeticError:
+            raise SystemExit('--max-cny 要写成正数（元）') from None
+        if not cap.is_finite() or cap <= 0:
+            raise SystemExit('--max-cny 要写成有限的正数（元）')
         if args.shard:  # 几份并行时每份只拿总上限的 1/N，合起来不超总数
             cap = (cap / int(args.shard.split('/')[1])).quantize(Decimal('0.0001'))
     args.cap_cny = None if cap is None else str(cap)
