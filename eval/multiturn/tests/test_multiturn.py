@@ -317,6 +317,28 @@ class CommandLineTest(unittest.TestCase):
             self.assertEqual((meta['max_cny'], meta['cap_cny'], meta['stopped']), ('120', '30.0000', None))
 
 
+    def test_resume_skips_finished_dialogues_and_reruns_partial_ones(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            base = ['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '2', '--judge', 'fake']
+            main(base + ['--out', str(root / 'full')])
+            main(base + ['--out', str(root / 'cut')])
+            rows = (root / 'cut/results.jsonl').read_text().splitlines()
+            key = [(json.loads(x)['dialogue'], json.loads(x)['rep']) for x in rows]
+            whole = [x for x, k in zip(rows, key) if k == ('gp-01', 1)]
+            kept = whole + [x for x, k in zip(rows, key) if k == ('gp-03', 1)][:1]  # 一段整的加两轮那段的第一行（半截）
+            (root / 'cut/results.jsonl').write_text('\n'.join(kept) + '\n')
+            (root / 'cut/summary.json').unlink()
+            with self.assertRaises(SystemExit):  # 参数不同不许续跑
+                main(base[:-2] + ['--reps', '1', '--judge', 'fake', '--resume', '--out', str(root / 'cut')])
+            main(base + ['--resume', '--out', str(root / 'cut')])
+            full = json.loads((root / 'full/summary.json').read_text())['summary']
+            resumed = json.loads((root / 'cut/summary.json').read_text())['summary']
+            self.assertEqual(resumed, full)
+            self.assertEqual(len((root / 'cut/partial.jsonl').read_text().splitlines()), 1)
+            done = [json.loads(x) for x in (root / 'cut/results.jsonl').read_text().splitlines()]
+            self.assertEqual(len(done), len((root / 'full/results.jsonl').read_text().splitlines()))
+
     def test_run_shards_merge_and_sealed_guard(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

@@ -24,7 +24,7 @@ from eval.multiturn import judge as judge_lib
 from eval.multiturn.report import first_failures, markdown
 from decimal import Decimal
 
-from eval.multiturn.runner import FakeChain, judge_ledger, run, summarize
+from eval.multiturn.runner import FakeChain, judge_ledger, row_cost, run, summarize
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -79,23 +79,87 @@ def command_run(args):
             cap = (cap / int(args.shard.split('/')[1])).quantize(Decimal('0.0001'))
     args.cap_cny = None if cap is None else str(cap)
     out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=False)
+    prior_rows, started = [], datetime.now(timezone.utc).isoformat(timespec='seconds')
+    if args.resume and (out / 'run.json').exists():
+        # 续跑：同一目录、同一组参数；已写进 results.jsonl 的 (对话, 第几次) 不再跑，之前花的钱计入上限
+        before = json.loads((out / 'run.json').read_text())
+        if before['args'] != _run_args(args):
+            raise SystemExit(f'续跑参数和原来不同：{before["args"]}')
+        started = before['started']
+        if (out / 'results.jsonl').exists():
+            prior_rows = [json.loads(x) for x in (out / 'results.jsonl').read_text().splitlines() if x.strip()]
+    else:
+        out.mkdir(parents=True, exist_ok=False)
+        (out / 'run.json').write_text(json.dumps({'args': _run_args(args), 'started': started}, ensure_ascii=False))
+    # 之前已花的钱：评委按每行记的数，作答按 ledger-parts（含半截对话和没有落行的调用）
+    prior_cny = sum((Decimal(r.get('judge_cost_cny', '0')) for r in prior_rows), Decimal('0'))
+    prior_cny += _ledger_total(_saved_ledger(out))
+    prior_rows, partial = _complete_only(prior_rows, dialogues)
+    if partial:  # 半截的对话整段重跑：旧行挪到 partial.jsonl 留档，钱已计入 prior_cny
+        with (out / 'partial.jsonl').open('a') as stream:
+            stream.writelines(json.dumps(r, ensure_ascii=False) + '\n' for r in partial)
+    if args.resume:
+        (out / 'results.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in prior_rows))
+    done = frozenset((r['dialogue'], r['rep']) for r in prior_rows)
+    part = out / 'ledger-parts' / f"{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')}.json"
+    part.parent.mkdir(exist_ok=True)
     chain, judge = make_chain(args), make_judge(args)
-    started = datetime.now(timezone.utc).isoformat(timespec='seconds')
     if hasattr(chain, 'prepare'):
         chain.prepare(dialogues, args.reps, out)
+
+    def on_row(r):
+        print(f"{r['dialogue']}/{r['session']}/{r['turn']} r{r['rep']} {r.get('verdict', '-')}", flush=True)
+        if hasattr(chain, 'ledger'):  # 每行都落一次作答记账，进程中途被停也不丢
+            part.write_text(json.dumps(chain.ledger(), ensure_ascii=False))
+
     try:
-        rows = run(chain, judge, dialogues, reps=args.reps, out_dir=out, max_cny=cap,
-                   on_row=lambda r: print(f"{r['dialogue']}/{r['session']}/{r['turn']} r{r['rep']} "
-                                          f"{r.get('verdict', '-')}", flush=True))
-        args.answer_ledger = chain.ledger() if hasattr(chain, 'ledger') else {}
+        rows = run(chain, judge, dialogues, reps=args.reps, out_dir=out, max_cny=cap, on_row=on_row,
+                   skip=done, prior_cny=prior_cny)
+        if hasattr(chain, 'ledger'):
+            part.write_text(json.dumps(chain.ledger(), ensure_ascii=False))
     finally:
         if hasattr(chain, 'finish'):
             chain.finish()
     args.stopped = rows.stopped
-    write_outputs(out, rows, args, started)
+    args.answer_ledger = _saved_ledger(out)
+    write_outputs(out, prior_rows + list(rows), args, started)
     if rows.stopped:
         print(rows.stopped, flush=True)
+
+
+def _run_args(args):
+    return {k: getattr(args, k, None) for k in ('chain', 'profile', 'mode', 'files', 'splits', 'sources', 'ids', 'reps',
+                                                 'judge', 'judge_model', 'release', 'shard', 'max_cny')}
+
+
+def _complete_only(rows, dialogues):
+    """只留整段跑完的 (对话, 第几次)：行数等于该段的轮数（不适用的段等于判定轮数）。"""
+    turns = {d['id']: sum(len(s['turns']) for s in d['sessions']) for d in dialogues}
+    judged = {d['id']: len(list(case_lib.judged_turns(d))) for d in dialogues}
+    groups = {}
+    for r in rows:
+        groups.setdefault((r['dialogue'], r['rep']), []).append(r)
+    keep, partial = [], []
+    for (dialogue, _rep), group in groups.items():
+        need = judged[dialogue] if group[0].get('verdict') == 'not_applicable' else turns.get(dialogue)
+        (keep if len(group) == need else partial).extend(group)
+    return keep, partial
+
+
+def _saved_ledger(out):
+    """把 ledger-parts/ 下每次运行的作答记账按模型相加。"""
+    total = {}
+    for path in sorted((Path(out) / 'ledger-parts').glob('*.json')):
+        for key, item in json.loads(path.read_text()).items():
+            into = total.setdefault(key, {'calls': 0, 'prompt_tokens': 0, 'completion_tokens': 0, 'cny': '0'})
+            for field in ('calls', 'prompt_tokens', 'completion_tokens'):
+                into[field] += item[field]
+            into['cny'] = str(Decimal(into['cny']) + Decimal(item['cny']))
+    return total
+
+
+def _ledger_total(ledger):
+    return sum((Decimal(item['cny']) for item in ledger.values()), Decimal('0'))
 
 
 def write_outputs(out, rows, args, started):
@@ -187,6 +251,7 @@ def main(argv=None):
     r.add_argument('--judge-model', default='qwen-max')
     r.add_argument('--release', action='store_true', help='发版前：允许跑封存集')
     r.add_argument('--shard', help='i/N：只跑第 i 份（按对话轮转分），几份并行后用 merge 合并')
+    r.add_argument('--resume', action='store_true', help='续跑：同一 --out 目录，只跑还没写进 results.jsonl 的对话')
     r.add_argument('--max-cny', help='硬费用上限（元，作答加评委）；真模型必填，分片时写总数')
     r.add_argument('--out', required=True)
     r.set_defaults(func=command_run)
