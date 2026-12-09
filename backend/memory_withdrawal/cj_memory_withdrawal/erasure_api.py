@@ -1,4 +1,5 @@
 """Candidate explicit signed item delete API; final bytes remain in identity callback."""
+import logging
 from fastapi import Request
 from fastapi.responses import Response
 from starlette.concurrency import run_in_threadpool
@@ -11,6 +12,17 @@ from cj_memory_jobs.codec import Unavailable as HistoryUnavailable
 from cj_memory_jobs.service import OperationWithheld
 from cj_cleanup.core import Denied,Conflict as CleanupConflict
 from cj_cleanup.postgres import Unavailable as CleanupUnavailable
+
+
+def _audit(write,code,error):
+    """#2718: which dependency failed, by class name and stage only (no IDs, text or messages). The cause chain
+    names the original error a withheld operation was raised from (OperationWithheld keeps it as __cause__ or
+    __context__)."""
+    cause=error.__cause__ or error.__context__
+    logging.getLogger('cj_usage.audit').warning(
+        'MEMORY_ERASURE_FAILURE route=%s code=%s error_class=%s cause_class=%s stage=%s commit_possible=%s',
+        'delete' if write else 'progress',code,type(error).__name__,type(cause).__name__ if cause is not None else '-',
+        getattr(error,'stage','-'),getattr(error,'commit_possible','-'))
 
 
 def register(app,service):
@@ -35,8 +47,11 @@ def register(app,service):
             unknown=error.status is AdmissionStatus.UNKNOWN
             return _error(request,503 if unknown else 403,'ACCESS_UNKNOWN' if unknown else 'ACCESS_DENIED','access',
                           'unknown' if unknown else 'failed','retry_safe_read')
-        except OperationWithheld:return _error(request,503,'ERASURE_OUTCOME_UNKNOWN','dependency','unknown','reconcile_original')
-        except (Unavailable,HistoryUnavailable,IdentityChanged,Denied,CleanupUnavailable,DatabaseError):
+        except OperationWithheld as error:
+            _audit(write,'ERASURE_OUTCOME_UNKNOWN',error)
+            return _error(request,503,'ERASURE_OUTCOME_UNKNOWN','dependency','unknown','reconcile_original')
+        except (Unavailable,HistoryUnavailable,IdentityChanged,Denied,CleanupUnavailable,DatabaseError) as error:
+            _audit(write,'ERASURE_UNAVAILABLE',error)
             return _error(request,503,'ERASURE_UNAVAILABLE','dependency','unknown','reconcile_original' if write else 'retry_safe_read')
     @app.post('/v1/memory-erasures')
     async def delete(request:Request):return await invoke(request,True)

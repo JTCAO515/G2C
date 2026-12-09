@@ -6,6 +6,22 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 
 
+SUFFIXES=('.py','.sql','.json','.md','.toml','.lock','.yaml','.conf','.Dockerfile')
+# Runtime data the image reads whose suffix is not in SUFFIXES, allowed by exact path only (#2632 follow-up:
+# without it formal_signin.common_passwords() raised FileNotFoundError in the image, and a worker with the
+# password method would refuse to start). deploy/hk host files (*.service, *.timer, *.sh, Caddyfile, *.example)
+# are installed on the host by host-files.py from a source checkout, never from the image, and stay out.
+RUNTIME_DATA=frozenset({'backend/auth/cj_auth/common_passwords.txt'})
+
+
+def exported(path):
+    """Whether a committed blob at this repository path belongs in the build context."""
+    path=Path(path)
+    if any(part.startswith('.') or part in ('evidence','private-pg','tests','release-tools') for part in path.parts):
+        return False
+    return path.suffix in SUFFIXES or path.name=='Dockerfile' or path.as_posix() in RUNTIME_DATA
+
+
 def source_context(root, destination,revision='HEAD'):
     entries=subprocess.check_output(['git','ls-tree','-rz',revision,'--',
         'pyproject.toml','uv.lock','backend','scripts','deploy',
@@ -19,10 +35,7 @@ def source_context(root, destination,revision='HEAD'):
         metadata,raw_path=entry.split(b'\t',1)
         mode,kind,oid=metadata.split()
         path=Path(raw_path.decode())
-        if (mode not in (b'100644',b'100755') or kind!=b'blob'
-                or any(part.startswith('.') or part in ('evidence','private-pg','tests','release-tools') for part in path.parts)
-                or path.suffix not in ('.py','.sql','.json','.md','.toml','.lock','.yaml','.conf','.Dockerfile')
-                    and path.name!='Dockerfile'):
+        if mode not in (b'100644',b'100755') or kind!=b'blob' or not exported(path):
             continue
         target=destination/path
         if target.parent not in exported_directories:
