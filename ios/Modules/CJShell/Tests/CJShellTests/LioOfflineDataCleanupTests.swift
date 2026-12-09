@@ -47,9 +47,15 @@ import Testing
         let selected = try account("selected", at: root)
         try LioOfflineFixture.seed(messageDirectory: selected)
         let captured = try DeviceCleanupDirectory(existingPrivateDirectory: selected)
+        // Every step but the hotel's: only the hotel (with its phone) is left, and the read-back must not pass.
         try LioSavedPlansCleanup.erase(in: captured)
-        // The hotel step did not run: the read-back must not report the account clean.
+        try LioShowCardDetailsCleanup.erase(in: captured)
+        try LioRoadbookCleanup.erase(in: captured)
+        let left = try FileManager.default.contentsOfDirectory(atPath: selected.path)
+        #expect(left == [LioReturnHotelStore.directoryName])
         #expect(throws: CleanupFailure.unavailable) { try captured.requireEmpty() }
+        try LioReturnHotelCleanup.erase(in: captured)
+        try captured.requireEmpty()
     }
 
     private func temporaryRoot() throws -> URL {

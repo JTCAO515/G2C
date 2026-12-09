@@ -371,6 +371,8 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         guard !Task.isCancelled, current(id, generation, operation),
               formalAttemptID == nil || formalAttemptID == formalSignInID else { return }
         if settleDemoDenial(result) { return }
+        // #2854: any answer from the server ends "could not connect", before any step below can return early.
+        if result != .networkUnknown { unreachable = nil }
         switch result {
         case .accepted(let account):
             do {
@@ -409,7 +411,6 @@ public enum DevelopmentAccountState: Equatable, Sendable {
             unreachable = resuming != nil ? candidate : nil
             state = .networkUnknown
         }
-        if result != .networkUnknown { unreachable = nil }
         if request == id {
             task = nil
             let localActivationFailed: Bool

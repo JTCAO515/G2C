@@ -123,6 +123,7 @@ import CJSession
 
         store.value = try SessionMaterial(trustedSDKBytes: Data("saved-a".utf8)); store.blocked = false
         host.restore(); await wait { checks.replies.count == 2 }
+        #expect(host.state == .checking && unreachable(host) == nil, "a new restore starts from nothing")
         checks.replies[1].resume(returning: .networkUnknown)
         await wait { host.state == .networkUnknown }
         try host.clearForAccountCleanup()
