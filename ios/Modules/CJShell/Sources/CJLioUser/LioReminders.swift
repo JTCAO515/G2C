@@ -105,7 +105,7 @@ enum LioReminderPlanner {
         let plannedLastDay: LioTripDay
         /// The day the rules were last checked against the official notice.
         let checkedOn: LioArrivalDay
-        /// The rules are not trusted after this day: no reminder is set past it.
+        /// The rules are not trusted from this day on: no reminder is set on or after it.
         let reviewDue: LioArrivalDay
 
         /// Day 1 on the arrival day; nil before it.
@@ -142,7 +142,9 @@ enum LioReminderPlanner {
     static func stayRequests(_ stay: Stay, now: Date, language: LioLanguage,
                              scope: LioAttractionReminderScope) -> [LioAttractionReminder.Request] {
         let calendar = LioAttractionBookingRule.calendar
-        guard let lastDate = LioAttractionBookingRule.day(stay.lastAllowedDay.description) else { return [] }
+        // A transit stay is shown as a card only: the rules carry no transit areas yet (A-5 #2849, plan #2859).
+        guard !stay.isTransit,
+              let lastDate = LioAttractionBookingRule.day(stay.lastAllowedDay.description) else { return [] }
         let last = LioAttractionReminder.visitText(lastDate, language)
         let source = language.text("Rule checked on \(stay.checkedOn); confirm with the official source before you act on it.",
                                    "规则核对于 \(stay.checkedOn)，请以官方渠道为准。")
@@ -150,7 +152,7 @@ enum LioReminderPlanner {
         for left in stayWarningDays {
             let day = stay.lastAllowedDay.adding(days: -left)
             guard day >= stay.arrival, day <= stay.plannedLastDay,
-                  let reviewDay = LioTripDay(stay.reviewDue.description), day <= reviewDay,
+                  let reviewDay = LioTripDay(stay.reviewDue.description), day < reviewDay,
                   let midnight = LioAttractionBookingRule.day(day.description),
                   let fire = calendar.date(bySettingHour: morningHour, minute: 0, second: 0, of: midnight),
                   fire > now else { continue }
