@@ -172,6 +172,27 @@ class Cases(unittest.TestCase):
             if case['side'] == 'flag':
                 self.assertTrue(acted or observed, case['id'])
 
+    def test_the_chain_checks_agree_with_the_cases_for_the_traveler(self):
+        """checks.contract and checks.contract_labels (#2656) give, on every traveler case, the contract codes the case
+        file lists: the reference reading above is what the chain runs."""
+        from cj_api.lio_harness import TurnRequest, TurnState, checks
+        from cj_api.lio_harness.data import Draft, FactCard, Source
+        from cj_api.lio_harness.router import Route
+        rows = {intent.key: intent for intent in intents.INTENTS}
+        request = TurnRequest('run-1', 'scope-1', 'message-1', 'q', 'zh', date(2026, 12, 9))
+        traveler = [case for case in self.cases if case['audience'] == 'traveler']
+        self.assertGreaterEqual(len(traveler), 10)
+        for case in traveler:
+            sources = tuple(Source(s['key'], s.get('title') or '', s.get('url'), s.get('observed_at'))
+                            for s in case.get('sources', []))
+            cards = (FactCard('case', 'case', '', sources),) if sources else ()
+            draft = Draft(case.get('text', ''))
+            route = Route(rows[case['intent']])
+            found = [problem.code for check in (checks.contract, checks.contract_labels)
+                     for problem in check(draft, request, TurnState(), route, cards)]
+            wanted = [code for code in case.get('observe', []) if code.startswith('contract_missing:')]
+            self.assertEqual(sorted(found), sorted(wanted), case['id'])
+
 
 if __name__ == '__main__':
     unittest.main()
