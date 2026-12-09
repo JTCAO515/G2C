@@ -51,6 +51,13 @@ DOMAIN = 'journey-confirmation-v1'
 WISH_OPS = frozenset({'wish_add', 'wish_remove', 'wish_to_day'})
 FACT_OPS = frozenset({'set_fact', 'fixed_item_upsert', 'fixed_item_remove'})
 FACT_FIELDS = frozenset({'arrival', 'departure', 'party_size', 'pace'})
+# (required, optional) fields of the wish ops, as trip_ops._ARGS for the Trip ops; the edit_trip schema is built
+# from both tables.
+WISH_ARGS = {
+    'wish_add': ({'op', 'text'}, {'place', 'note'}),
+    'wish_remove': ({'op', 'wish'}, set()),
+    'wish_to_day': ({'op', 'wish', 'day'}, {'after_item', 'start', 'end'}),
+}
 NEEDS_RECORD_LIMIT = 131072   # cj_needs.postgres.apply_on_cursor's cumulative record bound
 CREATE = 'create_trip'
 LIFETIME_SECONDS = 300
@@ -710,7 +717,8 @@ class JourneyOps:
                 plan.diff.extend(created.diff)
                 continue
             if kind == 'wish_add':
-                if not {'op', 'text'} <= set(op) <= {'op', 'text', 'place', 'note'}:
+                need, extra = WISH_ARGS[kind]
+                if not need <= set(op) <= need | extra:
                     raise Refused('invalid', index, 'exact wish_add fields required')
                 text = _optional_text(op['text'], 200, index, 'text')
                 if text is None:
@@ -728,8 +736,8 @@ class JourneyOps:
                                          after=dict(wish=wish_id, text=text, day=None)))
                 continue
             if kind in ('wish_remove', 'wish_to_day'):
-                allowed = {'op', 'wish'} if kind == 'wish_remove' else {'op', 'wish', 'day', 'after_item', 'start', 'end'}
-                if not {'op', 'wish'} | ({'day'} if kind == 'wish_to_day' else set()) <= set(op) <= allowed:
+                need, extra = WISH_ARGS[kind]
+                if not need <= set(op) <= need | extra:
                     raise Refused('invalid', index, f'exact {kind} fields required')
                 wish = present.pop(op['wish'], None) if type(op['wish']) is str else None
                 if wish is None:
