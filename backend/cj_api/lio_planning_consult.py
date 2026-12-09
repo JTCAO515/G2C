@@ -59,7 +59,7 @@ _FACT_QUESTION = re.compile(
     r'如何(?:去|走|买|付|办|用|预约)|在哪|哪里|哪儿|哪个|哪家|哪些|什么|啥|为什么|是不是|有没有|需不需要|要不要(?:预约|买票|门票|排队|带|现金|护照)|'
     r'需要.{0,12}吗|(?:预约|门票|排队|签证|现金|护照|身份证|开门|开放|关门|营业|闭馆|收费|免费|安全|冷|热|下雨|好吃|拥挤|人多|贵|便宜|'
     r'远|近|允许|能进|能带|能用|可以用|可以带|可以刷|能刷|支持|接受|收|能拍照|可以拍照|有WiFi|有wifi|有信号|能绑|可以绑|能喝|可以喝|'
-    r'能吃|可以吃|叫车|办.{0,6}卡|适合.{0,12}).{0,10}吗|(冷|热|贵|远|近|难|累|挤|安全|方便|好吃|好玩)不\1|'
+    r'能吃|可以吃|叫车|办.{0,6}卡|适合.{0,12}).{0,10}吗|(冷|热|贵|远|近|难|累|挤|辣|安全|方便|好吃|好玩)不\1|[吗呢][？?！!。.\s]*$|[？?]\s*$|'
     r'有.{0,8}(?:地方|厕所|洗手间|餐厅|吃的|商店|寄存|储物柜|充电).{0,4}吗|'
     r"^\W*(?:(?:hey|hi|hello|so|and|ok|okay|sorry)\W+)?(?:is|are|was|were|does|do|did|will|has|have)(?![a-z])|"
     r"(?<![a-z])(?:how much|how many|how long|how far|how do i|how can i|how to|what time|when (?:does|do|is|are)|"
@@ -68,11 +68,28 @@ _FACT_QUESTION = re.compile(
     r'take (?:a |the )?(?:plane|flight|train|bus|taxi|metro|subway)))(?![a-z])',
     re.I)
 
+# #2830 review P2-C: a question form alone is not enough ("Is the museum a must?", "是不是去一个就够了"). The words must
+# also name a fact a traveler looks up: hours, price, booking, payment, documents, getting there, safety, weather,
+# what is allowed, food, facilities. Anything else stays in the plan flow.
+_FACT_TOPIC = re.compile(
+    r'几点|多少钱|票价|门票|收费|免费|开门|开放|关门|闭馆|营业|预约|排队|安全|天气|冷|热|下雨|下雪|穿什么|穿啥|好吃|吃什么|辣|'
+    r'怎么(?:去|走|坐|乘|买|付|用|订|预约|打车|过去|到|进|换|退|联系|叫)|如何(?:去|走|买|付|用|预约)|多远|在哪|哪里(?:买|有|可以|能)|'
+    r'支付|付款|付钱|现金|刷卡|支付宝|微信|银联|外国卡|外卡|信用卡|美元|护照|签证|身份证|证件|能带|可以带|能用|可以用|能喝|可以喝|能吃|可以吃|'
+    r'拍照|wifi|WiFi|信号|电话卡|上网|厕所|洗手间|寄存|行李|地铁|公交|打车|出租|叫车|高铁|火车|大巴|机场|退税|换钱|汇率|小费|插座|充电|'
+    r'允许|适合|喂|人多|拥挤|贵|便宜|门口|入口|出口|停运|末班|首班|吃饭|餐厅|交通卡|银行卡|取钱|取现|ATM|atm|'
+    r"(?<![a-z])(?:open\w*|clos\w*|hours|ticket\w*|price\w*|cost\w*|fee\w*|free|how much|what time|book\w*|reserv\w*|queue\w*|"
+    r'safe\w*|weather|wear|cold|hot|rain\w*|snow\w*|pay\w*|cash|card\w*|alipay|wechat|didi|passport\w*|visa\w*|id|bring|allowed|'
+    r'photo\w*|wifi|sim|internet|toilet\w*|restroom\w*|bathroom\w*|luggage|metro|subway|bus|buses|taxi\w*|train\w*|'
+    r'airport|flight\w*|planes?|atm|get to|tip|tips|exchange|currency|dollars?|refund\w*|plug\w*|charg\w*|eat|food|spicy|drink\w*|'
+    r'crowded|busy|expensive|cheap|entrance|exit|last (?:train|bus|metro|subway))(?![a-z])',
+    re.I)
+
 
 def plain_fact_question(text):
     """True when the words are clearly a question about a fact and not a request about the plan (#2807)."""
     straight = text.replace('\u2019', "'").replace('\u2018', "'")
-    return (bool(_FACT_QUESTION.search(straight)) and not _REQUEST.search(straight) and not _PLAN_WORDS.search(text))
+    return (bool(_FACT_QUESTION.search(straight)) and bool(_FACT_TOPIC.search(straight)) and not _REQUEST.search(straight)
+            and not _PLAN_WORDS.search(text))
 
 
 def planning_consult_enabled():
