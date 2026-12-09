@@ -93,4 +93,16 @@ struct LioTodayMapTests {
         #expect(!LioTodayMap.opensSheet(LioRedesignFlags(info: [sheet: "YES"])))
         #expect(!LioTodayMap.opensSheet(LioRedesignFlags(info: [:])))
     }
+
+    /// #2871: the today map's full-screen sheet hides the home like a pushed page does, so the arrival-day welcome waits.
+    @Test func theTodayMapSheetHidesTheHome() {
+        #expect(LioTripHomeVisibility.isVisible(pushed: false, sheet: false, medicalCard: false, confirmsEnd: false,
+                                                todayMapFullScreen: false))
+        #expect(!LioTripHomeVisibility.isVisible(pushed: false, sheet: false, medicalCard: false, confirmsEnd: false,
+                                                 todayMapFullScreen: true))
+        for covered in [(true, false, false, false), (false, true, false, false), (false, false, true, false), (false, false, false, true)] {
+            #expect(!LioTripHomeVisibility.isVisible(pushed: covered.0, sheet: covered.1, medicalCard: covered.2,
+                                                     confirmsEnd: covered.3, todayMapFullScreen: false))
+        }
+    }
 }

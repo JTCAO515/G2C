@@ -168,6 +168,7 @@ struct LioTimelineProbeTests {
             switch update {
             case .failed(let problem): events.append("failed:\(problem.diagnosis.category)")
             case .snapshot(let page): events.append("snapshot:\(page.turns.first?.answer ?? "")")
+            case .paused: events.append("paused")
             }
         }
         return events

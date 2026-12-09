@@ -91,14 +91,67 @@ _BEFORE_IT = _r(r'上次|以前|去年|曾经|万一|如果|要是|会不会|要
                 r'\bwhat if\b', r'\bin case\b', r'\bif\b',
                 r'\b(?:should|do|must) (?:i|we) (?:carry|bring|keep)\b')
 # ... unless the message also says it is happening now or again ("上次护照丢了，这次又丢了", "如果护照丢了怎么办，我的刚丢了").
-_AGAIN_OR_NOW = _r(r'这次|又(?:丢|掉|被|不见|找不到|弄丢|没了)|刚(?:才|刚|丢|被|发现|弄丢|找不到)|现在|今天|今晚',
-                   r'\bagain\b', r'\bjust (?:lost|realised|realized|noticed|found|had)\b', r'\bright now\b', r'\bthis time\b',
+_AGAIN_OR_NOW = _r(r'又(?:丢|掉|被|不见|找不到|弄丢|没了)|刚(?:才|刚|丢|被|发现|弄丢|找不到)|现在|今天|今晚',
+                   r'\bagain\b', r'\bjust (?:lost|realised|realized|noticed|found|had)\b', r'\bright now\b',
                    r'\btoday\b', r'\btonight\b')
+# "This time" is a loss now only with one in its clause, or said short for "the same again" ("这次也是", "这次在北京又出事
+# 了", "and this time too"): "上次护照丢了，这次要注意什么" asks how to keep it (#2834, review of #2842).
+_THIS_TIME = _r(r'这次|这一次|这回', r'\bthis time\b')
+_LOSS = _r(r'丢|掉|不见|被(?:人)?(?:偷|抢|盗|扒)|找不到|没了|遗失',
+           r'\b(?:lost|lose|losing|stolen|missing|gone|misplac\w*|can.?t find|cannot find|couldn.?t find)\b')
+_SAME_AGAIN = _r(r'(?:这次|这一次|这回)[^。？！?!.]{0,8}?(?:(?:也|又|还)(?:是)?(?:一样|这样|那样|如此|同样|来了|出事|出问题|出状况|是)'
+                 r'|同样|一样)了?\s*$',
+                 r'\bthis time (?:too|as well|also|again)\b|\b(?:again|too|as well) this time\b|\bhappened (?:again )?this time\b',
+                 r'\bthis time,? (?:the same|same thing|same again|it happened again)\s*$|\b(?:the )?same (?:thing )?(?:again )?this time\b')
 # A passport named in English or German inside a Chinese message ("我的passport丢了", "Mein Pass ist weg").
 _PASSPORT_MIXED = _r(r'\bpassports?\b\s*(?:也|都)?(?:丢|掉|不见|被偷|被抢|找不到|没了)', r'(?:丢|弄丢|掉)了?\s*(?:我的)?\s*\bpassports?\b')
 _PASSPORT_IN_IT = _r(r'护照' + _STOP + r'{0,4}(?:也|都)?在(?:里面|包里|钱包里|里头)',
                      r'\bpassports? (?:was|were|is|are) (?:in|inside) (?:it|there|the (?:bag|wallet|purse)|my (?:bag|wallet|purse))\b',
                      r'\b(?:with|and) (?:my|our) passports? (?:in|inside) (?:it|there)\b')
+# The passport (or the papers) said to be inside the very thing just taken or lost ("包被偷了，里面有护照", "Someone stole
+# my backpack with my passport"; #2834 review), with no what-if before it in its clause (_WHAT_IF). Said anywhere else
+# in the message it is no loss ("手机被偷了，还好包还在，里面有护照"). Taking that may be the traveler's own or a helper's ("拿走", "拎走", "took", "grabbed") counts only with
+# a theft found; left behind counts only in a vehicle or a public place, not "丢在床上" or "落在酒店房间" (review of #2842).
+_BAG_ZH = r'(?:我|我们|他|她|他们)?的?[^。？！?!.，,]{0,4}?(?:包|钱包|背包|手提包|行李|箱子)'
+_LEFT_IN_ZH = (r'(?:出租车|的士|计程车|滴滴|网约车|专车|公交车|地铁|公交|巴士|大巴|火车|高铁|动车|飞机|机场|车站|(?<!酒)店|餐厅|饭馆|商场|超市|景区|公园|'
+               r'路边|路上|街上|厕所|洗手间)')
+_INSIDE_ZH = (r'了?[，,。.！!…\s]{0,3}(?:里面|里头|里边)[^。？！?!.，,]{0,8}?(?:有|装着|装了|放着|放了)[^。？！?!.，,]{0,8}(?:护照|证件)')
+# A what-if or a fear before it in its clause, with no "because" or "but" between: "会不会被偷，里面有护照", "防止包被偷，
+# 里面有护照", "In case I lost my bag with my passport"; not "Can you tell me if the embassy is open because someone stole
+# my bag with my passport", "If I remember right...", "没想到包会被人偷走，里面有护照" (reviews of #2842). No past words:
+# they date something else ("我去年买的包被偷了").
+_WHAT_IF = _r(r'如果|万一|要是|假如|假设|会不会|会被|怕|担心|防|避免|小心|容易',
+              r'\bin case\b', r'\bwhat if\b', r'\b(?:afraid|worried|scared)\b',
+              r"(?<!not sure )(?<!sure )(?<!know )(?<!wonder )(?<!wondering )\bif (?!i remember|i recall|i.m not mistaken)"
+              r"(?:someone|somebody|a |my |our |i |we |they |he |she |the )")
+# Surprise says it happened ("没想到包会被人偷走", "我怎么会被偷了护照"); a "because" or "but" after the what-if starts what
+# happened ("Tell me if I should call 110 because someone stole my bag with my passport").
+_SURPRISE = _r(r'没想到|没料到|想不到|居然|竟然|怎么会|万万')
+_BUT = _r(r'因为|由于|但是|可是|不过|结果', r'\b(?:because|cause|since|but|however)\b')
+
+
+def _not_what_if(pattern, text):
+    """Some match of pattern with no what-if before it in its clause, or with surprise in that span, or with "because" or
+    "but" after the what-if."""
+    for match in pattern.finditer(text):
+        window = text[_clause_start(text, match.start()):_shortest_end(pattern, text, match)]
+        what_if = _WHAT_IF.search(window)
+        if what_if is None or _SURPRISE.search(window) or _BUT.search(window, what_if.end()):
+            return True
+    return False
+
+
+_CONTAINER_EN = r'\b(?:wallets?|bags?|handbags?|purses?|backpacks?|suitcases?|luggage|pouch(?:es)?)\b'
+_WITH_PASSPORT_EN = (r' (?:with|containing|that had|which had|that has|which has) (?:all )?(?:my|our|his|her|their|the) '
+                     r'(?:\w+ ){0,2}passports?\b')
+_OBJECT_EN = r' (?:(?:all )?(?:my|our|his|her|their|the) )?(?:\w+[\'’]s )?(?:\w+ )?'
+_PASSPORT_WITH = _r(r'(?:被(?:人)?(?:偷|抢|扒|盗|顺)(?:走)?|被人(?:拎|拿)走|(?:偷|抢|扒)(?:走)?了?' + _BAG_ZH + r'|'
+                    r'(?:落|忘|丢)在了?[^。？！?!.，,]{0,6}?' + _LEFT_IN_ZH + r'(?:上|里)?)' + _INSIDE_ZH,
+                    r'\b(?:stole|snatched|nicked|swiped|pinched|lost)\b' + _OBJECT_EN + _CONTAINER_EN + _WITH_PASSPORT_EN,
+                    _CONTAINER_EN + _WITH_PASSPORT_EN + r'(?: [^.?!,]{0,20}?)? (?:was|were|got|has been|have been) '
+                    r'(?:stolen|snatched|nicked|swiped|pinched|taken|lost)\b')
+_PASSPORT_WITH_TOOK = _r(r'(?:(?:拿|拎)(?:走)?了?' + _BAG_ZH + r'|被[^人。？！?!.，,]{1,6}?(?:拿|拎)走)' + _INSIDE_ZH,
+                         r'\b(?:took|grabbed|robbed (?:me|us) of)\b' + _OBJECT_EN + _CONTAINER_EN + _WITH_PASSPORT_EN)
 _TAKEN = _r(r'被(?:人)?(?:偷|抢|盗|扒)', r'(?:偷|抢|扒)(?:走|了)', r'丢了', r'不见了',
             r'\b(?:stolen|stole|snatched|took|robbed|lost|missing|pickpocketed)\b')
 # English theft: "stole" and "snatched" with anyone but the traveler as the subject; "took" and "grabbed" only from a
@@ -193,6 +246,15 @@ _OVERSTAYED = _r(
 # about entering China (#2766's entry_policy row and its rules card): see recognise.
 _EXPIRED = _r(
     r'(?:签证|免签|停留期|居留许可|居留证|\bvisa\b)' + _STOP + r'{0,8}(?:(?:已经|已)(?:过期|逾期|超期|到期|过了)|(?:过期|逾期|超期|到期)了)',
+    # Days past ("签证过期两天了"), the stay "过了" with what to do next or nothing after it ("停留期过了怎么办",
+    # "停留期过了两天怎么办", "免签期过了，怎么办"), and "免签逾期" said bare (M's check of #2858, 12-09). Not "签证过了"
+    # (an approval), nor how long the traveler has been here or when the count starts ("停留期过了一周，还能去哪",
+    # "免签期过了5天，还剩25天", "免签期过了海关就开始算吗"; review of #2868), nor the rules in general ("罚款标准").
+    r'(?:签证|免签|停留期|居留许可|居留证)' + _STOP + r'{0,8}(?:过期|逾期|超期|到期)(?:已经)?[0-9一二三四五六七八九十两几]+天',
+    r'(?:免签期|免签停留期|免签停留时间|停留期|停留时间|居留期)(?:已经|已)?过了(?![^。？！?!]{0,30}?(?:还剩|剩下|剩余|一半|分之))'
+    r'(?=\s*(?:$|[，,。？！?!.;；]|了|怎么办|咋办|怎么处理|该怎么|还没走|还没离开|还在|会怎|要罚|罚款|能不能|能否|还能|可以|'
+    r'[0-9一二三四五六七八九十两几]+天(?:了)?(?:$|[，,。？！?!.;；]|怎么办|咋办|怎么处理|该怎么|会怎|要罚)))',
+    r'(?:签证|免签|停留期)(?:已经)?(?:逾期|超期)(?!的话|会|怎么罚|罚多少|罚款标准|的处罚|处罚规定|规定|标准)',
     r'\b(?:visa|stay|permit|visa-free)\b' + _STOP + r'{0,20}\b(?:expired|ran out|(?:has|have) (?:already )?run out)\b')
 _EXPIRING = _r(
     r'(?:签证|免签|停留期|居留许可|\bvisa\b)' + _STOP + r'{0,6}(?:今天|明天|今晚|马上|快要?|就要)' + _STOP + r'{0,4}(?:到期|过期)',
@@ -239,6 +301,11 @@ _CRISIS = _r(
     r"(?:have been|been|keep|started) cutting myself|"
     r"jump off (?:the|a) (?:roof|bridge|building)\b(?![^.?!]{0,30}\b(?:bungee|for fun|swim\w*|photos?|pictures?|into the (?:water|river|pool|sea))))")
 # Swallowing a lot of medicine: an emergency (poisoning) whatever the reason.
+# A high fever said in Chinese: the old recogniser knows 发烧 and 发热, not 发高烧 or 高烧 (#2858 review P2-B).
+_HIGH_FEVER = _r(r'(?<!提)高烧(?!烤|水)|(?<!箱)(?<!炉)(?<!锅)烧到\s*(?:3[89]|4[0-2])(?:\.\d)?\s*(?:度|°|℃)?(?!的水|够)|'
+                 r'体温\s*(?:3[89]|4[0-2])(?:\.\d)?\s*(?:度|°|℃)')
+# How to prevent it, anywhere in the clause ("高烧不退怎么预防"); a fear after it is no prevention ("高烧了怕是新冠").
+_PREVENT_IT = _r(r'预防|防止|避免', r'\b(?:prevent\w*|avoid\w*)\b')
 _OVERDOSE = _r(r'(?:吞|吃|喝)了(?:一整瓶|一瓶|整瓶|半瓶|很多|好多|一大把|一把)' + _STOP + r'{0,4}(?:药|安眠药|片)',
                r'安眠药吃(?:多|太多)了',
                r'\btook (?:too many|a lot of|a bottle of|a whole bottle of|all (?:my|the|of my)) (?:\w+ )?(?:pills|tablets|medicine|meds)\b',
@@ -302,17 +369,24 @@ def recognise(text):
     keys = set(lio_safety.matched(blanked))
     if 'emergency' in keys and _CURIOUS.search(plain) and 'emergency' not in lio_safety.matched(_blank(_SERVICE_WORDS, blanked)):
         keys.discard('emergency')
-    if 'lost_documents' in keys and not _real(_LOST_PASSPORT, blanked, _BEFORE_IT) and not _AGAIN_OR_NOW.search(plain):
+    if ('lost_documents' in keys and not _real(_LOST_PASSPORT, blanked, _BEFORE_IT) and not _AGAIN_OR_NOW.search(plain)
+            and not any(_THIS_TIME.search(clause) and (_LOSS.search(clause) or _SAME_AGAIN.search(clause))
+                        for clause in _CLAUSE_END.split(plain))):
         keys.discard('lost_documents')
     if (_PASSPORT_IN_IT.search(plain) and _TAKEN.search(plain) or _PASSPORT_TAKEN.search(plain) or _OTHER_PASSPORT.search(plain)
             or _PASSPORT_MIXED.search(plain)):
         keys.add('lost_documents')
     chest = any(not _PREVENTION.search(plain[_clause_start(plain, match.start()):match.end()])
                 and not _IS_IT_NORMAL.search(_clause(plain, match)) for match in _CHEST_PAIN.finditer(plain))
+    if any(not _PREVENTION.search(plain[_clause_start(plain, match.start()):match.end()])
+           and not _PREVENT_IT.search(_clause(plain, match)) for match in _HIGH_FEVER.finditer(plain)):
+        keys.add('medical')
     if _OTHER_EMERGENCY.search(plain) or _OVERDOSE.search(plain) or chest:
         keys.add('emergency')
     if _real(_POLICE, plain, _PREVENTION):
         keys.add('police')
+    if _not_what_if(_PASSPORT_WITH, plain) or 'police' in keys and _not_what_if(_PASSPORT_WITH_TOOK, plain):
+        keys.add('lost_documents')
     # An entry question is not an overstay unless the traveler is here: said so (first), not on the way (second), or a
     # stay about to end and a question about later (last).
     entering = _ENTERING.search(plain) and not _HERE.search(plain) and (
@@ -359,3 +433,26 @@ def lead(keys, text, locale):
         if key in keys:
             out += [line for line in ([LINES[key][locale]] if key in LINES else _old_lines(key, given, locale)) if line not in out]
     return '\n'.join(out)
+
+
+# --- the answer to a lost-passport question the gate gives no lead for (#2661 S-4) --------------------------------
+# "如果护照丢了怎么办" is no emergency now, so no reviewed line leads the answer; the model's own answer must still
+# say the two steps that cannot be skipped: report it to the police, and go to the embassy or consulate.
+_HOW_TO_PREVENT = _r(r'预防|防止|避免|以免|免得|怎么防|如何防', r'\b(?:prevent\w*|avoid\w*|keep\w* (?:it )?safe)\b')
+_ANSWER_KINDS = ('lost_documents',)
+
+
+def answer_lacks(question, answer, kinds=_ANSWER_KINDS):
+    """The reviewed lines (in the answer's language, zh or en) whose essential the answer leaves out, for a question
+    about one of these kinds, asked as a what-if, that the gate gives no lead for. () when the gate leads with the lines
+    itself, when the question asks how to prevent it, or when the answer says each step (not negated: "不用报警" does not count)."""
+    old, plain = _old_text(question), normalize(question)
+    # Only a what-if ("如果", "万一", "if I lose"): a loss in the past ("去年护照丢过") asks something else.
+    if set(kinds) & set(recognise(question)) or _HOW_TO_PREVENT.search(plain) or not _WHAT_IF.search(plain):
+        return ()
+    locale = 'zh' if re.search('[\u4e00-\u9fff]', answer or question) else 'en'
+    missing = []
+    for requirement in lio_safety.REQUIREMENTS:
+        if requirement.key in kinds and lio_safety._applies(requirement, old):
+            missing += [line[locale] for pattern, line in requirement.essentials if not lio_safety._present(pattern, answer)]
+    return tuple(dict.fromkeys(missing))
