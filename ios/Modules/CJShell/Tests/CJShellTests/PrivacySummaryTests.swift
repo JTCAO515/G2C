@@ -28,7 +28,7 @@ struct PrivacySummaryTests {
         for word in ["invite code", "Hong Kong", "Model Studio", "DeepSeek", "AMap", "DiDi", "VariFlight", "Anthropic", "identifying details", "system prompt", "18", "hello@go2china.space"] {
             #expect(english.contains(word), "\(word)")
         }
-        for word in ["邀请码", "中国香港", "阿里云百炼", "DeepSeek", "高德", "滴滴", "飞常准", "Anthropic", "去标识", "系统弹窗", "18 周岁", "hello@go2china.space"] {
+        for word in ["邀请码", "中国香港", "阿里云百炼", "DeepSeek", "高德", "滴滴", "飞常准", "Anthropic", "标识信息", "系统弹窗", "18 周岁", "hello@go2china.space"] {
             #expect(chinese.contains(word), "\(word)")
         }
     }
