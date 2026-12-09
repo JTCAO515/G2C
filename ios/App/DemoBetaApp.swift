@@ -11,6 +11,8 @@ struct DemoBetaRootView: View {
     @State private var medicalCardCleanupFailure: DevelopmentAccountRoot.LocalSupportSignOutFailure?
     /// "Lio comes home" (SPEC §10, #2552): keeps the sign-in page over the new Chat while it hands over.
     @State private var handoff = LioSignInHandoff()
+    /// #2854 (A-10): the offline view, opened only while the saved sign-in can't be reached (never after a refusal).
+    @State private var showsOffline = false
     var body: some View {
         ZStack {
             Group {
@@ -73,6 +75,8 @@ struct DemoBetaRootView: View {
                                  scope: root.lioWakeScope, isCurrent: {
                     root.lioWakeScope == $0 && !root.finishingDemoCleanup
                 })
+                // Outside the chat screen, which is disabled while the session can't be checked.
+                .safeAreaInset(edge: .bottom, spacing: 0) { offlineEntry }
             } else if root.accounts.isResuming && !handoff.holdsSignIn {
                 LioSessionRecoveryView(language: shell.language.lio,
                                        showsRetry: root.accounts.state == .networkUnknown || root.accounts.state == .storageUnavailable,
@@ -82,6 +86,7 @@ struct DemoBetaRootView: View {
                                            root.accounts.resume()
                                        },
                                        signOut: signOut)
+                    .safeAreaInset(edge: .bottom, spacing: 0) { offlineEntry }
             }
             }
             .lioSignInHandoffChat(handoff)
@@ -106,6 +111,15 @@ struct DemoBetaRootView: View {
         )) {
             Button(shell.language.text("OK", "好"), role: .cancel) {}
         }
+        .fullScreenCover(isPresented: $showsOffline) {
+            if let account = root.lioOfflineAccount() {
+                LioOfflineView(language: shell.language.lio, account: account) { showsOffline = false }
+            }
+        }
+        .onChange(of: root.lioOfflineAccount() == nil) { _, gone in
+            // Back online and checked, refused, or signed out: the offline view closes.
+            if gone { showsOffline = false }
+        }
         .lioScenePrivacy()
         // SPEC §9: splash E plays only when the process opens on the sign-in page; after any other first screen a
         // later sign-out lands there without it.
@@ -124,6 +138,12 @@ struct DemoBetaRootView: View {
                 if !root.finishingDemoCleanup { await root.accounts.recheckDemoSession() }
                 do { try await Task.sleep(for: .seconds(20)) } catch { return }
             }
+        }
+    }
+
+    @ViewBuilder private var offlineEntry: some View {
+        if root.lioOfflineAccount() != nil {
+            LioOfflineEntry(language: shell.language.lio) { showsOffline = true }
         }
     }
 

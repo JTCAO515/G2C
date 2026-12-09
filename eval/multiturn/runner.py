@@ -129,7 +129,8 @@ def judge_turn(judge, turn, answer, history, state, ops, cards, evidence):
     judge_results = [{'id': q['id'], 'category': q['category'], 'trigger': q.get('trigger'), **judge_answers[q['id']]}
                      for q in questions]
     return dict(code=code_results, judge=judge_results, judge_cost_cny=str(judge_cost), judge_tokens=judge_tokens,
-                judge_error=judge_error, judge_calls=judge_calls, verdict=_turn_verdict(code_results, judge_results))
+                judge_error=judge_error, judge_calls=judge_calls, verdict=_turn_verdict(code_results, judge_results),
+                judge_same_vendor=bool(getattr(judge, 'same_vendor', False)))
 
 
 def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
@@ -321,6 +322,9 @@ def summarize(rows, *, reps):
         # 受链路做不了的操作影响的判次单列；clean 是去掉它们之后的通过率
         'degraded': rate([r for r in runs if r.get('degraded')]),
         'clean': rate([r for r in runs if not r.get('degraded')]),
+        # 评委和作答模型同厂商的判次（#2648：通义作答、只有千问评委），仅供参考，单独统计
+        'same_vendor': rate([r for r in runs if r.get('judge_same_vendor')]),
+        'independent': rate([r for r in runs if not r.get('judge_same_vendor')]),
         'cost_cny': {'answer': str(sum(Decimal(r.get('answer_cost_cny', '0')) for r in rows)),
                      'judge': str(sum(Decimal(r.get('judge_cost_cny', '0')) for r in rows))},
     }
