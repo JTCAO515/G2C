@@ -1,0 +1,224 @@
+{
+  "asset": "Lio 头像状态视频 · 2026-12-08",
+  "source": "JT-provided Lio clips generated with Dreamina, 2026-12-08",
+  "format": {
+    "container": "mp4",
+    "codec": "h264",
+    "width": 720,
+    "height": 720,
+    "fps": 30,
+    "frames": 60,
+    "duration_ms": 2000,
+    "audio": false,
+    "pixel_format": "yuv420p",
+    "identical_first_last_frames": true
+  },
+  "source_crop_px": {
+    "x": 280,
+    "y": 0,
+    "width": 720,
+    "height": 720
+  },
+  "seam_frames": 4,
+  "clips": [
+    {
+      "file": "lio-speaking.mp4",
+      "still": "lio-speaking-still.png",
+      "state": "speaking",
+      "label_zh": "说话",
+      "source": "视频+1.mp4",
+      "source_sha256": "159c6b6fe16e71f6485cd463ba8ec086dd2e34a28d1b3d1f486c944f771e9604",
+      "source_trim_frames_at_24fps": {
+        "start": 4,
+        "end_exclusive": 95
+      },
+      "video": {
+        "bytes": 889018,
+        "sha256": "e8763aeeedcf87c934a4b439327f8e90519803dd7e1f07ae4643d1ed35667908",
+        "width": 720,
+        "height": 720
+      },
+      "poster": {
+        "bytes": 385202,
+        "sha256": "bea89b0b78eb3a793c7fb74070ed48641d273976d73f3ac04daf121c200cd5ec",
+        "width": 720,
+        "height": 720
+      }
+    },
+    {
+      "file": "lio-greeting.mp4",
+      "still": "lio-greeting-still.png",
+      "state": "greeting",
+      "label_zh": "打招呼",
+      "source": "视频 2.mp4",
+      "source_sha256": "88f315043633e98092fafaf20aca18388e57f64e24ac3bb20b2075790cb52b25",
+      "source_trim_frames_at_24fps": {
+        "start": 4,
+        "end_exclusive": 66
+      },
+      "video": {
+        "bytes": 847960,
+        "sha256": "19a26bd7dadf0b7eb1e1bb440fa9bdb39893362251add062fa132a8650db24f9",
+        "width": 720,
+        "height": 720
+      },
+      "poster": {
+        "bytes": 364601,
+        "sha256": "159edcad8caa57bb48d5a92e0b83d74bef16c544f5ea6f9f2ac280b91f1efac2",
+        "width": 720,
+        "height": 720
+      }
+    },
+    {
+      "file": "lio-listening.mp4",
+      "still": "lio-listening-still.png",
+      "state": "listening",
+      "label_zh": "聆听",
+      "source": "视频 3.mp4",
+      "source_sha256": "355cb352b2b7bd0f4e8b9ea29910bd7406c5a632cc266381426c6b56529ef813",
+      "source_trim_frames_at_24fps": {
+        "start": 6,
+        "end_exclusive": 90
+      },
+      "video": {
+        "bytes": 833273,
+        "sha256": "e0a406a4c88bfa5044a6da44a14f868799eb2f2aa14c07ecd8690b803888cab1",
+        "width": 720,
+        "height": 720
+      },
+      "poster": {
+        "bytes": 385553,
+        "sha256": "d0e663189e46fba8033daa043d9b25cee5a012ec6441b2ba7fd52810076e5d4d",
+        "width": 720,
+        "height": 720
+      }
+    },
+    {
+      "file": "lio-searching.mp4",
+      "still": "lio-searching-still.png",
+      "state": "searching",
+      "label_zh": "查攻略",
+      "source": "视频 4.mp4",
+      "source_sha256": "d1c33b3726fdc768e39e6fcc5ad6119abf1c9f1a64942a0e3748e205fb326ea7",
+      "source_trim_frames_at_24fps": {
+        "start": 5,
+        "end_exclusive": 95
+      },
+      "video": {
+        "bytes": 813869,
+        "sha256": "4d985ed8e8a374084eec3a18f23b3ebca471101cba4244b6bbe7375ea2881bf6",
+        "width": 720,
+        "height": 720
+      },
+      "poster": {
+        "bytes": 363619,
+        "sha256": "00782d9a98c04a58ea27050d675b5745009c83b4373ce44083840e70fa78457c",
+        "width": 720,
+        "height": 720
+      }
+    },
+    {
+      "file": "lio-idle.mp4",
+      "still": "lio-idle-still.png",
+      "state": "idle",
+      "label_zh": "待机",
+      "source": "视频+5.mp4",
+      "source_sha256": "a0c34d35e5136a9b263db14fc0b4bfe15d46a0e79d65888eb6e6d992264f4f13",
+      "source_trim_frames_at_24fps": {
+        "start": 11,
+        "end_exclusive": 85
+      },
+      "video": {
+        "bytes": 788082,
+        "sha256": "1a9541dc2127aff54afddc06a9d22a5734d0104386f9c5158efdca4950e3f55d",
+        "width": 720,
+        "height": 720
+      },
+      "poster": {
+        "bytes": 379462,
+        "sha256": "ea70c6c7876327c4326a8d8223d01ed6bb088a0fc92496e41203d76e29403cd3",
+        "width": 720,
+        "height": 720
+      }
+    },
+    {
+      "file": "lio-acknowledging.mp4",
+      "still": "lio-acknowledging-still.png",
+      "state": "acknowledging",
+      "label_zh": "致意",
+      "source": "视频 6.mp4",
+      "source_sha256": "72fffe282bde896c05fe83787e09ccaf118b468e3f60058cc096c5433d1b63e2",
+      "source_trim_frames_at_24fps": {
+        "start": 13,
+        "end_exclusive": 79
+      },
+      "video": {
+        "bytes": 974660,
+        "sha256": "a0eea174ea9579bb37411de88be131d2ef1dbe7e67beba596385e85531d0353c",
+        "width": 720,
+        "height": 720
+      },
+      "poster": {
+        "bytes": 382250,
+        "sha256": "7128c2077aacf1fe58b2addf1084ba9733f9fa7e4c86b2c8ce6803f665a0dfdb",
+        "width": 720,
+        "height": 720
+      }
+    },
+    {
+      "file": "lio-thinking.mp4",
+      "still": "lio-thinking-still.png",
+      "state": "thinking",
+      "label_zh": "思考",
+      "source": "视频 7.mp4",
+      "source_sha256": "d35176a1512f715ad999d5f9020c43553941c8099cb928fe8a3e6994587f3219",
+      "source_trim_frames_at_24fps": {
+        "start": 5,
+        "end_exclusive": 94
+      },
+      "video": {
+        "bytes": 837103,
+        "sha256": "88c80bc8671204f060861e592478b44d7aa6001ca0b7ec153a9bfd9ac9f430ff",
+        "width": 720,
+        "height": 720
+      },
+      "poster": {
+        "bytes": 375493,
+        "sha256": "81e0ef63166f41713c1e49db02c4950eef51a8662821181df49025d95cfb7fe3",
+        "width": 720,
+        "height": 720
+      }
+    },
+    {
+      "file": "lio-searching-page-turn.mp4",
+      "still": "lio-searching-page-turn-still.png",
+      "state": "searching-page-turn",
+      "label_zh": "查攻略（翻页版）",
+      "source": "视频 8.mp4",
+      "source_sha256": "6a9cf9099ac07c3ad2693accf239399eae736d9db5c26c97435555c14e78ae19",
+      "source_trim_frames_at_24fps": {
+        "start": 4,
+        "end_exclusive": 96
+      },
+      "video": {
+        "bytes": 902016,
+        "sha256": "d4bb1f37524770cadf6c4073fdbf5da4484531dc8ac6989a3b31f1ac5b07d7c3",
+        "width": 720,
+        "height": 720
+      },
+      "poster": {
+        "bytes": 357648,
+        "sha256": "b08a9dbdd538812e5812e2181eee9cb4b6a4898855863998cda8abb5a5a28236",
+        "width": 720,
+        "height": 720
+      }
+    }
+  ],
+  "preview": {
+    "file": "lio-video-preview.png",
+    "bytes": 350968,
+    "sha256": "8ba1687e04b57d770951d393313ee6171bd9db583c2b4590c8b491377047af3b",
+    "width": 848,
+    "height": 456
+  }
+}
