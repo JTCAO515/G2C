@@ -88,6 +88,9 @@ private actor JourneyMemoryBackend: ClientTransport {
     private var refuseFirstAction = ProcessInfo.processInfo.arguments.contains("--lio-memory-unobserved-acceptance")
     /// #2761: the deletion request takes a while to answer, so the page is seen while it is being sent.
     private let slowErasure = ProcessInfo.processInfo.arguments.contains("--lio-memory-slow-erasure-acceptance")
+    /// #2762: the first lifecycle change is already in place on the service (an earlier request applied, its
+    /// answer lost) while this request is refused 409 "failed" for its old version.
+    private var conflictFirstAction = ProcessInfo.processInfo.arguments.contains("--lio-memory-conflict-acceptance")
 
     init(language: LioLanguage) {
         self.language = language
@@ -156,6 +159,15 @@ private actor JourneyMemoryBackend: ClientTransport {
                 throw MemoryFailure.invalidInput
             }
             version += 1
+            if conflictFirstAction {
+                conflictFirstAction = false
+                var refused = HTTPResponse(status: .conflict)
+                refused.headerFields[.contentType] = "application/json"
+                refused.headerFields[HTTPField.Name("X-Request-ID")!] = trace
+                let error: [String: Any] = ["request_id": trace, "error": ["code": "MEMORY_CONFLICT", "category": "conflict",
+                    "message_en": "Conflict", "message_zh": "冲突", "outcome": "failed", "recovery": "reconcile_original"]]
+                return (refused, HTTPBody(try JSONSerialization.data(withJSONObject: error)))
+            }
             managementReceipts[action] = ["action_id": action, "item_id": selectedID, "version": version, "status": status, "input_sha256": CJMemoryClient.digest(raw)]
             throw URLError(.networkConnectionLost)
         case "getTypedMemoryManagementReceipt":
