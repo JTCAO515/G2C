@@ -75,3 +75,7 @@ class Ports:
     memory_intent: Callable | None = None
     # Writes for the traveler (#2690). None until the trip object (#2644) and memory (#2659) lines wire theirs.
     writes: WritePort | None = None
+    # The host can show a ShowCard (`Reply.show`) to the traveler (#2814 review P2-1). False: the conservative answer
+    # never offers the ask card, so no reply says "the card below" with no card under it. The wiring sets it once the
+    # App draws the card (U-1 #2836, #2662).
+    shows_cards: bool = False

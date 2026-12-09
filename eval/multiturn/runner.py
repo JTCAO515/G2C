@@ -6,6 +6,7 @@
 from dataclasses import asdict, dataclass, field
 from decimal import Decimal
 import json
+import re
 from pathlib import Path
 import time
 
@@ -180,8 +181,33 @@ def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
 
 
 class Rows(list):
-    """run() 的结果；stopped 非空表示因费用上限提前停下。"""
+    """run() 的结果；stopped 非空表示提前停下（费用到上限，或供应商连续拒绝）。
+
+    rejected：供应商连续拒绝停下时，被拒行所在的 (对话 id, 第几次)；续跑时这些段整段重跑。
+    """
     stopped = None
+    rejected = ()
+
+
+# 链路审计码里的供应商拒绝：transport 阶段 HTTP 400-403（2026-12-09 百炼欠费时是 400 Arrearage）。
+# 429 限流不算：执行器不等待，短暂限流不该让长跑停下。
+REJECTED = re.compile(r'phase=transport http_status=40[0-3]\b')
+REJECT_STREAK = 3
+REJECTED_FILE = 'rejected.jsonl'
+
+
+def rejected_streak(rows):
+    """末尾连续被拒的行；够 REJECT_STREAK 行且跨两段以上（新的一段一开始就被拒）才算账号问题。
+
+    只在一段里连续被拒（内容审核、上下文超长也回 400）不算：那是这段对话自己的问题，停下也续不过去。
+    """
+    tail = []
+    for row in reversed(rows):
+        if not REJECTED.search(row.get('error') or ''):
+            break
+        tail.append(row)
+    groups = {(r['dialogue'], r['rep']) for r in tail}
+    return groups if len(tail) >= REJECT_STREAK and len(groups) >= 2 else set()
 
 
 def row_cost(row):
@@ -201,9 +227,18 @@ def run(chain, judge, dialogues, *, reps, out_dir, on_row=None, max_cny=None, sk
     all_rows = Rows()
 
     def over(pending):
+        seen = all_rows + pending
+        groups = rejected_streak(seen)
+        if groups:
+            # 供应商连续拒绝（欠费、密钥失效）：再跑只会全部失败，还会按没有回执保守计价顶满上限
+            all_rows.stopped = (f'供应商连续拒绝 {REJECT_STREAK} 轮以上、跨 {len(groups)} 段对话'
+                                f'（HTTP 400-403，可能欠费或密钥失效）：先查账号，再用 --resume 续跑')
+            all_rows.rejected = tuple(sorted(groups))
+            with (out_dir / REJECTED_FILE).open('a') as stream:  # 续跑时这些段整段重跑
+                stream.writelines(json.dumps({'dialogue': d, 'rep': r}) + '\n' for d, r in all_rows.rejected)
+            return True
         if max_cny is None:
             return False
-        seen = all_rows + pending
         spent = sum((row_cost(r) for r in seen), Decimal('0'))
         total = chain.spent()
         if total is not None:  # 作答一侧以链路累计数为准（含不在任何一行里的花费）
