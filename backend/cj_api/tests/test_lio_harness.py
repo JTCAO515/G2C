@@ -913,7 +913,11 @@ class AnswerChecks(unittest.TestCase):
                   'Not a problem — I have saved your trip.', 'Nothing to worry about, I have noted it.',
                   # 我 with 了 after the verb, the 把 form, adding to the trip.
                   '我帮你记下来了。', '我把它删了。', '我已经把上海第一天保存到你的行程里了。', '已加入你的行程。',
-                  "I've added Shanghai day one to your trip.")
+                  "I've added Shanghai day one to your trip.", '我帮你加到行程里了。', '我们已经帮你保存了。',
+                  # A question after the claim, in another clause, does not take it back (third review).
+                  '我已经帮你保存好了，还有别的需要吗？', '已经帮你记下了，下次推荐餐厅会避开花生，可以吗？',
+                  '我已经把这条记忆删掉了，你看看对不对吧。', '已帮你保存，要不要再看看第二天呢？',
+                  "I've saved your trip — want me to add day two?")
         for text in claims:
             self.assertEqual(self.codes(checks.write_claims, text), ['unbacked_write'], text)
         # Backed by a done status line of the right kind.
@@ -945,7 +949,8 @@ class AnswerChecks(unittest.TestCase):
                      "I haven't saved anything yet.", '我还没帮你保存，点确认后才会保存。',
                      # Offers and questions: what a proposed write sounds like.
                      '要我帮你保存这个行程吗？', '需要我帮你记下来吗？', '我帮你保存到行程里，好吗？', 'Shall I save it to your trip?',
-                     '我帮你保存到行程里，点确认就好。', '如果我已经保存了，你会在行程页看到。'):
+                     '我帮你保存到行程里，点确认就好。', '如果我已经保存了，你会在行程页看到。',
+                     'I saved the best for last: the Bund at night.'):
             self.assertEqual(self.codes(checks.write_claims, text), [], text)
         # The rejected sentence is named for the model.
         problem, = self.run_check(checks.write_claims, 'Done. I have saved your trip.')

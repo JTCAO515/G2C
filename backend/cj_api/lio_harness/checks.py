@@ -136,16 +136,19 @@ def _zh(verbs):
     """A Chinese claim with one of `verbs`: done words before it (我已、我刚、已经 at a clause start), or 我 and a 了
     after it (我帮你记下来了). 我 alone is an offer (我帮你保存？) and never a claim."""
     verb = f'(?:{verbs})(?!的)'
-    return (rf'(?:我(?:已经?|刚刚?)|{_CLAUSE}已经?){_ZH_HELP}{verb}|'
-            rf'我{_ZH_HELP}{verb}(?:(?<=了)|[来好下掉过]{{0,2}}了|到[^，,。！？!?；;吗]{{0,12}}?了)')
+    return (rf'(?:我们?(?:已经?|刚刚?)|{_CLAUSE}已经?){_ZH_HELP}{verb}|'
+            rf'我们?{_ZH_HELP}{verb}(?:(?<=了)|[来好下掉过]{{0,2}}了|(?:(?<=[到进])|到)[^，,。！？!?；;吗]{{0,12}}?了)')
 
 
 _EN_BY_ME = r"\bI(?:'ve| have| just|'ve just| have just)?\s+"
 _EN_YOURS = r'\b(?:your|the)\s+(?:trip|plan|itinerary|day|days|memory|memories|note|notes|preference|preferences)\b[^.!?]{0,40}?\b(?:has|have) been\s+'
+# Plain "I saved" only with what was saved after it: "I saved the best for last" is an idiom.
+_EN_SAVED = (r"\bI(?:'ve| have|'ve just| have just)\s+(?:saved|stored)\b|"
+             r'\bI(?: just)?\s+(?:saved|stored)\s+(?:it|them|that|this|your|the (?:trip|plan|itinerary|day|note|notes))\b')
 _EN_INTO = r'\bto your (?:trip|plan|itinerary|notes|memory|memories|preferences)\b'
 _WRITE_CLAIMS = (
     # (pattern, the kinds of write whose done status line backs it)
-    (re.compile(_zh('保存|存好|存下|收藏|加入|添加|加到|加进') + '|' + _EN_BY_ME + r'(?:saved|stored)\b|'
+    (re.compile(_zh('保存|存好|存下|收藏|加入|添加|加到|加进') + '|' + _EN_SAVED + '|'
                 + _EN_BY_ME + r'(?:added|put)\b[^.!?]{0,60}?' + _EN_INTO + '|' + _EN_YOURS + r'(?:saved|stored)\b', _I),
      ('trip_save', 'memory_write')),
     (re.compile(_zh('记下|记住|记好|备注') + '|' + _EN_BY_ME + r"(?:noted|remembered|made a note)\b|\bI(?:'ll| will) remember\b|"
@@ -172,14 +175,14 @@ def write_claims(draft, request, state, route, cards):
     done = {write.kind for write in state.writes if write.state == 'done'}
     problems = []
     for sentence in sentences(draft.text):
-        if _ASKING.search(sentence):
-            continue
         for pattern, kinds in _WRITE_CLAIMS:
             match = pattern.search(sentence)
             if not match or done.intersection(kinds):
                 continue
-            clause = _CLAUSE_BREAK.split(sentence[:match.start()])[-1]
-            if _NOT_A_CLAIM.search(clause):
+            # Only the clause of the claim: "已保存好了，还有别的需要吗？" claims, "我已经保存好了吗？" asks.
+            before = _CLAUSE_BREAK.split(sentence[:match.start()])[-1]
+            after = _CLAUSE_BREAK.split(sentence[match.end():])[0]
+            if _NOT_A_CLAIM.search(before) or _ASKING.search(after):
                 continue
             problems.append(Problem('unbacked_write', f'"{sentence}" says you saved, noted, changed or deleted '
                                                       'something, but no status line says that write is done. Say '
