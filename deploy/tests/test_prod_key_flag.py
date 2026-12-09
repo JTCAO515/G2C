@@ -26,6 +26,17 @@ def test_provider_smoke_needs_prod_even_with_an_environment_key():
     assert '--prod' in str(stopped.value.code)
 
 
+def test_provider_smoke_needs_prod_before_the_keychain_fallback():
+    import provider_smoke
+    env = {k: v for k, v in os.environ.items() if k != 'CJ_MODEL_API_KEY'}
+    with patch.dict(os.environ, env, clear=True), patch.object(provider_smoke.sys, 'platform', 'darwin'), \
+            patch.object(provider_smoke.subprocess, 'run', side_effect=no_credential), \
+            patch.object(provider_smoke, 'DashScopeProvider', side_effect=no_credential), \
+            pytest.raises(SystemExit) as stopped:
+        provider_smoke.main([])
+    assert '--prod' in str(stopped.value.code)
+
+
 def test_real_services_acceptance_needs_prod_except_inspect():
     with patch.dict(os.environ, {'CJ_ENV': 'local'}):
         import real_services_acceptance as subject
@@ -49,8 +60,8 @@ def test_provider_m4_needs_prod_before_reading_the_keychain():
     assert stopped.value.code == 2
 
 
-def test_every_production_key_reader_in_scripts_is_guarded():
-    # 没装 agentscope 时上一项会跳过；这里至少守住源码里的 --prod 检查
-    for name in ('provider_smoke.py', 'provider_m4.py', 'real_services_acceptance.py'):
-        text = (ROOT / 'scripts' / name).read_text()
-        assert "'--prod'" in text and 'g2c-dashscope' in text, name
+def test_provider_m4_checks_prod_before_it_reads_the_keychain():
+    # CI 没装 agentscope，上一项会跳过；这里按源码顺序守住：--prod 检查在读钥匙串之前
+    text = (ROOT / 'scripts' / 'provider_m4.py').read_text()
+    main = text[text.index('def main('):]
+    assert main.index('if not args.prod') < main.index("'find-generic-password'")
