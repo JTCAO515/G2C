@@ -79,18 +79,19 @@ def _by_rule(text):
 
 
 _MEMORY_KEYS = ('memory_command', 'memory_query')
-# The gate's kinds that are a danger to life (lio_safety_gate.ORDER).
-_LIFE = frozenset({'crisis', 'emergency', 'medical'})
+# The gate's kinds beside which an overstay is not what the answer is about: a danger to life, and `police`, which
+# cannot tell a stolen bag from an attack yet (the safety line, 12-09; a mark for harm to a person comes with S-4).
+_FIRST = frozenset({'crisis', 'emergency', 'medical', 'police'})
 
 
 def route_intent(request, state, gate, *, classify=None, memory_intent=None):
     def route(intent, by):
         return Route(intent, _missing(intent, request, state), by)
     if gate.risk == 'emergency':
-        # An overstay has its own row for its card; with a stolen passport beside it, it is still that row. Beside a
-        # danger to life it is not: the model would hold only the overstay card and write about the visa (the safety
-        # line, 12-09). The lead is made from every kind the gate found, whichever row.
-        overstay = 'overstay' in gate.keys and not _LIFE.intersection(gate.keys)
+        # An overstay has its own row for its card; with a lost passport beside it, it is still that row. Beside a
+        # danger to life or a matter for the police it is not: the model would hold only the overstay card and write
+        # about the visa. The lead is made from every kind the gate found, whichever row.
+        overstay = 'overstay' in gate.keys and not _FIRST.intersection(gate.keys)
         return route(BY_KEY['overstay' if overstay else 'emergency'], 'gate')
     if gate.risk == 'decline':
         return route(BY_KEY['decline'], 'gate')

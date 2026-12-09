@@ -728,24 +728,26 @@ class Turn(unittest.TestCase):
         self.assertEqual((entering.trace['route']['intent'], entering.trace['route']['by']), ('entry_policy', 'rule'))
         self.assertEqual(entering.trace['cards'], ['entry-rules'])
 
-    def test_an_overstay_beside_another_kind_keeps_every_kinds_lines(self):
+    def test_an_overstay_beside_a_lost_passport_is_still_the_overstay_row(self):
         from cj_api.lio_safety_gate import LINES, lead
-        text = '护照被偷了，签证明天到期'
-        result = handle_turn(ask(text), ports(['先去报案。']))
-        self.assertEqual(result.trace['gate']['keys'], ['police', 'lost_documents', 'overstay'])
+        text = 'I lost my passport in a taxi and my visa expires tomorrow'
+        result = handle_turn(ask(text), ports(['Report it first.']))
+        self.assertEqual(result.trace['gate']['keys'], ['lost_documents', 'overstay'])
         self.assertEqual((result.trace['route']['intent'], result.trace['cards']), ('overstay', ['entry.stay_overstay.stay-overstay']))
-        opening = lead(('police', 'lost_documents', 'overstay'), text, 'zh')
-        self.assertEqual(result.reply.text, opening + '\n\n先去报案。')
-        for key in ('police', 'overstay'):
-            self.assertIn(LINES[key]['zh'], opening)
-        self.assertIn('使馆', opening)
+        opening = lead(('lost_documents', 'overstay'), text, 'en')
+        self.assertEqual(result.reply.text, opening + '\n\nReport it first.')
+        self.assertIn(LINES['overstay']['en'], opening)
+        self.assertIn('embassy', opening)
 
-    def test_an_overstay_beside_a_danger_to_life_is_the_emergency_row(self):
+    def test_an_overstay_beside_a_danger_to_life_or_a_police_matter_is_the_emergency_row(self):
         """The safety line, 12-09: with only the overstay card in hand the model would write about the visa. The lead
         still says every kind's lines; the card is left out."""
         from cj_api.lio_safety_gate import LINES, lead
         for text, kinds in (('签证明天到期，我朋友晕倒了', ('emergency', 'overstay')), ('签证过期了，我不想活了', ('crisis', 'overstay')),
-                            ('I overstayed my visa and I have a high fever, where is a hospital?', ('medical', 'overstay'))):
+                            ('I overstayed my visa and I have a high fever, where is a hospital?', ('medical', 'overstay')),
+                            # `police` cannot tell a stolen bag from an attack yet, so every police matter is first.
+                            ('有人拿刀威胁我，我签证明天到期', ('police', 'overstay')),
+                            ('护照被偷了，签证明天到期', ('police', 'lost_documents', 'overstay'))):
             with self.subTest(text=text):
                 request = ask(text)
                 wired = ports(['MODEL'])
@@ -753,7 +755,11 @@ class Turn(unittest.TestCase):
                 self.assertEqual(tuple(result.trace['gate']['keys']), kinds)
                 self.assertEqual((result.trace['route']['intent'], result.trace['route']['by'], result.trace['cards']), ('emergency', 'gate', []))
                 opening = lead(kinds, text, request.locale)
-                self.assertIn(LINES['overstay'][request.locale], opening)
+                for kind in kinds:
+                    if kind in LINES:
+                        self.assertIn(LINES[kind][request.locale], opening)
+                if 'lost_documents' in kinds:
+                    self.assertIn('使馆', opening)
                 self.assertEqual(result.reply.text, opening + '\n\nMODEL')
                 self.assertNotIn('stay_overstay', wired.model.requests[0].messages[-1]['content'])
 
