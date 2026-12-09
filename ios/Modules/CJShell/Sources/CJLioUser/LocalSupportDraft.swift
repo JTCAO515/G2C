@@ -15,7 +15,7 @@ import Observation
 
 @MainActor @Observable
 final class LocalSupportDraft {
-    enum Problem { case tooLong, cannotLoad, cannotSave, cannotClear }
+    enum Problem { case tooLong, tooLarge, cannotLoad, cannotSave, cannotClear }
 
     static let limit = 1000
     /// #2906: characters are grapheme clusters of any length; this keeps a saved draft well inside the file limit.
@@ -48,8 +48,14 @@ final class LocalSupportDraft {
 
     func edit(_ value: String) {
         guard canEdit else { return }
-        guard value.count <= Self.limit, value.utf8.count <= Self.byteLimit else {
+        guard value.count <= Self.limit else {
             problem = .tooLong
+            return
+        }
+        // An edit that does not grow the bytes is always allowed, so a longer draft migrated from before #2906 can
+        // be shortened step by step instead of only cleared.
+        guard value.utf8.count <= max(Self.byteLimit, text.utf8.count) else {
+            problem = .tooLarge
             return
         }
         text = value
