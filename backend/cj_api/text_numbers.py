@@ -1,7 +1,7 @@
 """How a number may be written, folded to plain ASCII (#2881, R-1b #2666). Pure function, no other imports.
 
-Shared by the card masking of `lio_harness.failure` and the identifier check of `lio_memory_quote`, so both see the
-same digits: change it only in a PR that runs both test suites.
+Meant to be shared by the card masking of `lio_harness.failure` (#2881) and the identifier check of `lio_memory_quote`,
+so both see the same digits: change it only in a PR that runs both test suites.
 """
 import unicodedata
 

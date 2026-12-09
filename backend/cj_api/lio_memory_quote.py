@@ -23,7 +23,14 @@ import unicodedata
 from .text_numbers import fold_numbers
 
 _SENTENCE_END = frozenset('。！？!?；;\n')
-_JOINERS = frozenset("-'‐‑’ʼ")   # one of these alone between two Latin letters joins a word: non-vegetarian, we're
+_JOINERS = frozenset("-'‐‑–’ʼ")   # one of these alone between two letters joins a word: non-vegetarian, we're
+# Marks put into the folded text. They are control characters, which `_ignored` drops from any quote, so a quote can
+# never spell one out: a gap between two words or numbers, a joiner inside a word, the end of a sentence.
+_GAP, _JOINED, _STOP = '\x00', '\x01', '\x02'
+_MARKS = frozenset((_GAP, _JOINED, _STOP))
+# Scripts written without spaces between words: a match may start or end next to any of their characters.
+_UNSPACED = ('CJK', 'HIRAGANA', 'KATAKANA', 'HANGUL', 'THAI', 'LAO', 'KHMER', 'MYANMAR', 'TIBETAN', 'IDEOGRAPHIC',
+             'HALFWIDTH KATAKANA', 'HALFWIDTH HANGUL', 'BOPOMOFO', 'YI ')
 
 
 def _clusters(text):
@@ -42,7 +49,10 @@ def _ignored(char):
 
 
 def _word(char):
-    return char.isascii() and char.isalnum()
+    """A letter or digit of a script that puts spaces between words (Latin, Cyrillic, Greek, Arabic, ...)."""
+    if not char or not char.isalnum():
+        return False
+    return char.isascii() or not unicodedata.name(char, '').startswith(_UNSPACED)
 
 
 # A folded piece: (character, start, end, whole) where start/end are offsets in the original text and `whole` is True
@@ -52,7 +62,8 @@ def _fold(text):
     for start, end in _clusters(text):
         cluster = text[start:end]
         if all(_ignored(char) for char in cluster):
-            gap, gap_chars = True, gap_chars + cluster
+            if not all(unicodedata.category(char) == 'Cf' for char in cluster):   # a soft hyphen splits nothing
+                gap, gap_chars = True, gap_chars + cluster
             continue
         digit = unicodedata.digit(cluster[0], None) if len(cluster) == 1 else None
         folded = str(digit) if digit is not None else unicodedata.normalize('NFKC', unicodedata.normalize(
@@ -61,11 +72,12 @@ def _fold(text):
         if not folded:
             continue
         if gap and pieces:
-            if any(char in _SENTENCE_END for char in gap_chars):
-                pieces.append(('|', start, start, False))
+            full_stop = re.search(r'\.\s', gap_chars) and folded[0].isalpha()   # "No. Spicy food is fine"
+            if full_stop or any(char in _SENTENCE_END for char in gap_chars):
+                pieces.append((_STOP, start, start, False))
             elif _word(pieces[-1][0]) and _word(folded[0]):
                 joined = len(gap_chars) == 1 and gap_chars in _JOINERS and not folded[0].isdigit()
-                pieces.append(('-' if joined else ' ', start, start, False))
+                pieces.append((_JOINED if joined else _GAP, start, start, False))
         gap, gap_chars = False, ''
         for index, char in enumerate(folded):
             pieces.append((char, start, end, index == 0 or index == len(folded) - 1))
@@ -88,9 +100,9 @@ def locate(quote, original):
     if type(quote) is not str or type(original) is not str:
         return ()
     needle = _fold(quote)
-    while needle and needle[0][0] in ' -|':
+    while needle and needle[0][0] in _MARKS:
         needle.pop(0)
-    while needle and needle[-1][0] in ' -|':
+    while needle and needle[-1][0] in _MARKS:
         needle.pop()
     if not needle:
         return ()
@@ -104,8 +116,8 @@ def locate(quote, original):
         before = folded[at - 1] if at else ''
         after = folded[end] if end < len(folded) else ''
         if (first[3] in (True, 'first') and last[3] in (True, 'last')
-                and not (_word(target[0]) and (_word(before) or before == '-'))
-                and not (_word(target[-1]) and (_word(after) or after == '-'))):
+                and not (_word(target[0]) and (_word(before) or before == _JOINED))
+                and not (_word(target[-1]) and (_word(after) or after == _JOINED))):
             spans.setdefault((first[1], last[2]))
         at = folded.find(target, at + 1)
     return tuple(spans)
@@ -121,12 +133,14 @@ _GROUP = re.compile(r'[0-9]+(?:[Xx](?![A-Za-z]))?')
 _JOIN = re.compile(r' {0,2}[().\-]? {0,2}[()]? {0,2}')   # what may stand between two groups of one number
 _PASSPORT = re.compile(r'(?<![0-9A-Za-z])[A-Za-z]{1,2}[ \-]?[0-9]{7,8}(?![0-9A-Za-z])')
 _KEYWORDS = (
-    ('passport', re.compile(r'passport|护照|reisepass|passeport|pasaporte', re.I)),
-    ('id_card', re.compile(r'身份证|证件|\bID\b|identity (?:card|number)|national id', re.I)),
-    ('phone', re.compile(r'电话|手机|号码|phone|mobile|\btel\b|cell|whats ?app|wechat|微信|line id', re.I)),
-    ('bank_card', re.compile(r'卡号|银行卡|信用卡|card number|credit card|debit card|bank card|account (?:number|no)|账号',
-                             re.I)),
+    ('passport', re.compile(r'护照|\b(?:passport|reisepass|passeport|pasaporte)\b', re.I)),
+    ('id_card', re.compile(r'身份证|证件|\b(?:ID|identity (?:card|number)|national id)\b', re.I)),
+    ('phone', re.compile(r'电话|手机|号码|微信|\b(?:phone|mobile|tel|cell|whats ?app|wechat|line id)\b', re.I)),
+    ('bank_card', re.compile(r'卡号|银行卡|信用卡|账号|\b(?:card number|credit card|debit card|bank card|'
+                             r'account (?:number|no\.?))(?![A-Za-z])', re.I)),
 )
+_DATE = re.compile(r'(?<![0-9])[0-9]{4}[-./][0-9]{1,2}[-./][0-9]{1,2}(?![0-9])')   # 2027-05-01 is not an identifier
+_HK_ID = re.compile(r'(?<![0-9A-Za-z])[A-Za-z]{1,2}[0-9]{6} ?\([0-9Aa]\)')
 _CODE = re.compile(r'(?<![0-9A-Za-z])(?=[0-9A-Za-z]*[0-9](?:[0-9A-Za-z]*[0-9]){4})[0-9A-Za-z]{6,20}(?![0-9A-Za-z])')
 _LONG_DIGITS = re.compile(r'[0-9](?:[ \-.]?[0-9]){5,}')
 _SENTENCES = re.compile(r'[^。！？!?；;\n]+')
@@ -156,8 +170,8 @@ def _luhn(digits):
     return total % 10 == 0
 
 
-def _kind_of_groups(groups, plus):
-    """Kind of one candidate number made of digit groups, as written."""
+def _kind_of_groups(groups, plus, marked=False):
+    """Kind of one candidate number made of digit groups, as written; `marked`: brackets, or only `-`/`.` between."""
     digits = ''.join(groups)
     shape = tuple(map(len, groups))
     if shape in _ID_SHAPES and _id_card(digits):
@@ -167,15 +181,23 @@ def _kind_of_groups(groups, plus):
         if not groups:
             return None
         digits, shape = ''.join(groups), tuple(map(len, groups))
+    if not digits.isdigit():   # an X anywhere else: `3x 1500` is three nights at 1500, not a number
+        return None
+    if digits.startswith('00') and 8 <= len(digits) - 2 <= 15 and digits[2] != '0':
+        digits, plus = digits[2:], True   # 0086 138 0013 8000: the international prefix written as 00
+        shape = (len(digits),)
     if _CN_MOBILE.fullmatch(digits) and shape in _CN_MOBILE_SHAPES:
         return 'phone'
     if plus and 8 <= len(digits) <= 15:
         return 'phone'
-    if shape in _NANP_SHAPES and (len(digits) == 10 or digits[0] == '1') and digits[-10] in '23456789':
-        if shape != (10,):   # ten plain digits are an order number as often as a phone; keywords decide those
-            return 'phone'
-    if digits[0] == '0' and 10 <= len(digits) <= 11 and digits[1] != '0' and len(groups) <= 3:
-        return 'phone'   # a national number with its trunk 0: UK 07700 900123, FR 06 12 34 56 78 written whole
+    # 415-555-0100, (415) 555-0100. Spaces alone are left out (`预算 300 500 1000`), and so are ten plain digits: both
+    # are lists or order numbers as often as phones, and a word like "phone" next to them still catches them.
+    if (shape in _NANP_SHAPES and shape != (10,) and (len(digits) == 10 or digits[0] == '1')
+            and digits[-10] in '23456789' and (plus or marked)):
+        return 'phone'
+    # A national number with its trunk 0: UK 07700 900123, FR 06 12 34 56 78 (in pairs), or written whole.
+    if digits[0] == '0' and 10 <= len(digits) <= 11 and digits[1] != '0' and (len(groups) <= 3 or set(shape) == {2}):
+        return 'phone'
     # Card numbers start with 2 to 6 and are written whole, in fours (the last group may be shorter), or Amex/Diners.
     if (13 <= len(digits) <= 19 and digits[0] in '23456' and _luhn(digits)
             and (len(groups) == 1 or all(n == 4 for n in shape[:-1]) or shape in _CARD_SHAPES)):
@@ -184,28 +206,39 @@ def _kind_of_groups(groups, plus):
 
 
 def _numbers(text):
-    """Each written number as `(groups, plus)`: digit groups joined by at most a short separator."""
-    chain, plus, last_end = [], False, None
+    """Each written number as `(groups, plus, marked)`: digit groups joined by at most a short separator."""
+    chain, plus, joins, last_end = [], False, [], None
     for match in _GROUP.finditer(text):
-        if chain and _JOIN.fullmatch(text[last_end:match.start()]):
+        join = text[last_end:match.start()] if chain else None
+        if chain and _JOIN.fullmatch(join):
             chain.append(match[0])
+            joins.append(join)
         else:
             if chain:
-                yield chain, plus
-            chain = [match[0]]
-            plus = text[:match.start()].rstrip(' (').endswith('+')
+                yield chain, plus, _marked(joins)
+            chain, joins = [match[0]], []
+            before = text[:match.start()]
+            plus = before.rstrip(' (').endswith('+')
+            if before.rstrip(' ').endswith('('):
+                joins.append('(')
         last_end = match.end()
     if chain:
-        yield chain, plus
+        yield chain, plus, _marked(joins)
 
 
-def _kinds_of_number(groups, plus):
+def _marked(joins):
+    """Brackets anywhere, or every separator a `-` or a `.`: written like a phone, not a list."""
+    return any('(' in join or ')' in join for join in joins) or (
+        bool(joins) and all(join.strip() in ('-', '.') for join in joins))
+
+
+def _kinds_of_number(groups, plus, marked):
     """Kinds found in the whole number or in any one of its groups (`2026-12-09 13800138000` still finds the phone).
 
     Stretches of several groups inside a longer run are not tried: lists of years, prices or room numbers would match a
     card or a phone too often. A grouped number glued to other numbers is left to the keyword rule.
     """
-    kinds = {_kind_of_groups(groups, plus)}
+    kinds = {_kind_of_groups(groups, plus, marked)}
     if len(groups) > 1:
         kinds |= {_kind_of_groups([group], plus and index == 0) for index, group in enumerate(groups)}
     return kinds - {None}
@@ -217,11 +250,14 @@ def identifier_kinds(text):
         return frozenset()
     text, _ = fold_numbers(text)
     kinds = set()
-    for groups, plus in _numbers(text):
-        kinds |= _kinds_of_number(groups, plus)
+    for groups, plus, marked in _numbers(text):
+        kinds |= _kinds_of_number(groups, plus, marked)
     if _PASSPORT.search(text):
         kinds.add('passport')
+    if _HK_ID.search(text):
+        kinds.add('id_card')
     for sentence in _SENTENCES.findall(text):
+        sentence = _DATE.sub(' ', sentence)
         if _CODE.search(sentence) or _LONG_DIGITS.search(sentence):
             kinds |= {kind for kind, words in _KEYWORDS if words.search(sentence)}
     return frozenset(kinds)

@@ -24,7 +24,9 @@ class Quote(unittest.TestCase):
             ('We’re vegetarian', TURNS[3]), ('一个5岁，一个8岁', TURNS[4]), ('一个５岁一个８岁', TURNS[4]),
             ('5、8岁', '孩子分别5、8岁'), ('5,8岁', '孩子分别5、8岁'), ('每天走1.5公里', '我每天走1.5公里就累'),
             ('café', 'un cafe\u0301 noir'), ('cafe\u0301', 'un café noir'), ('½kg', '每天½kg水果'),
-            ('预算500元', '预算 500 元'),
+            ('预算500元', '预算 500 元'), ('я ем неострое', 'Я ем неострое!'), ('острое', 'я ем острое'),
+            ('나는 땅콩', '나는 땅콩 알레르기가 있어요'), ('땅콩', '나는 땅콩알레르기'),   # Hangul: no word boundary inside
+            ('ピーナッツ', '私はピーナッツアレルギーです'),
             ('膝盖不好', TURNS[5]), ('我不太能走楼梯膝盖不好', TURNS[5]), ('  喜欢慢节奏 ', TURNS[1]),
         )
         for quote, turn in cases:
@@ -76,6 +78,12 @@ class Quote(unittest.TestCase):
             ('预算50', '预算500元'), ('2kg', '½kg'), ('vegetarian food', 'I eat non-vegetarian food'),
             ('we re vegetarian', "We're vegetarian"), ('78', 'she is 7、8'), ('1234', 'flight CA1234'),
             ('花生不过敏', '我吃花生？不！过敏'), ('s', 'ß'), ('f', 'ﬁ'),
+            # the same in scripts other than Latin, and the marks themselves cannot be spelled out (second review)
+            ('острое', 'я ем неострое'), ('вкусно', 'очень невкусно'), ('caf', 'café'), ('über', 'gegenüber'),
+            ('花生|不|过敏', '我吃花生？不！过敏'), ('花生\x02不\x02过敏', '我吃花生？不！过敏'),
+            ('no spicy food', 'No. Spicy food is fine'), ('vegetarian', 'non–vegetarian'),
+            ('vegetarian', 'non\u00advegetarian'),
+            ('Mr Smith', 'Mr. Smith'),   # the cost of the full-stop rule: a dot then a capital ends a sentence
         )
         for quote, turn in made_up:
             with self.subTest(quote=quote, turn=turn):
@@ -142,6 +150,7 @@ class Identifier(unittest.TestCase):
             ('借记卡卡号 6222 0212 3456 7890 123', {'bank_card'}),
             # deliberately wide
             ('确认号 HB12345678', {'passport'}),
+            ('FR 06 12 34 56 78', {'phone'}), ('0086 138 0013 8000', {'phone'}), ('HKID K123456(7)', {'id_card'}),
         )
         for text, kinds in cases:
             with self.subTest(text=text):
@@ -157,6 +166,9 @@ class Identifier(unittest.TestCase):
             '我们订了 1302 1303 405 三间房', '1990 1995 2000 2005 2010 2015 2020', '19900101 302',
             '1000 2000 3000 4000 5000', '订单 202612091234567',
             'my phone battery died at 3pm', 'card games for kids',
+            '3x 1500 1500 1500', '房费 2x 1999 2999 3999', '4x 1200 1200 1200', '4111X 1111 1111 1111', '411111111111X1',
+            '预算 300 500 1000', '房间 302 305 1208', 'an excellent 1234567 day', 'my account not 123456 yet',
+            'my passport expires 2027-05-01', '明天 2026-12-09 给酒店打电话',
             '4111111111111112',                             # fails Luhn
             '12345678901',                                  # 11 digits, not a mainland mobile
             '温度18度，湿度60%', '我想去798艺术区', 'IP 192.168.1.1', '海拔3,500米',
@@ -166,6 +178,33 @@ class Identifier(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(identifier_kinds(text), frozenset())
                 self.assertFalse(has_identifier(text))
+
+
+class NeverRaises(unittest.TestCase):
+    def test_random_text_never_raises(self):
+        rng = random.Random(2666)
+        alphabet = '0123456789 xX-.()+/,，。:：passportphone电话卡号身份证ABCDEFabc٠١٢３４\u200b\u00a0–'
+        for _ in range(3000):
+            text = ''.join(rng.choice(alphabet) for _ in range(rng.randrange(1, 60)))
+            identifier_kinds(text)
+            locate(text[:rng.randrange(1, 10)], text)
+
+    def test_punctuation_put_between_two_letters_or_digits_is_caught(self):
+        rng = random.Random(26662)
+        checked = 0
+        for turn in TURNS[2:4] + ('孩子分别5岁和18岁，预算每天1500元', 'I am allergic to peanuts and shellfish'):
+            for _ in range(60):
+                start = rng.randrange(len(turn) - 3)
+                quote = turn[start:start + rng.randrange(4, 14)]
+                inner = [i for i in range(1, len(quote)) if quote[i - 1].isascii() and quote[i - 1].isalnum()
+                         and quote[i].isascii() and quote[i].isalnum()]
+                if not inner:
+                    continue
+                at = rng.choice(inner)
+                with self.subTest(turn=turn, quote=quote, at=at):
+                    self.assertFalse(verified(quote[:at] + rng.choice('、,.·-/ ') + quote[at:], turn))
+                checked += 1
+        self.assertGreater(checked, 100)
 
 
 class FoldNumbers(unittest.TestCase):
