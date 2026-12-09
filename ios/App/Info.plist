@@ -82,6 +82,7 @@
 <key>G2CSplashEEnabled</key><string>$(G2C_SPLASH_E_ENABLED)</string>
 <key>G2CSignInHandoffEnabled</key><string>$(G2C_SIGN_IN_HANDOFF_ENABLED)</string>
 <key>G2CJourneyEnabled</key><string>$(G2C_JOURNEY_ENABLED)</string>
+<key>G2COfflineModeEnabled</key><string>$(G2C_OFFLINE_MODE_ENABLED)</string>
 <key>LSApplicationQueriesSchemes</key><array><string>OneTravel</string></array>
 <key>ITSAppUsesNonExemptEncryption</key><false/>
 <key>UISupportedInterfaceOrientations</key><array>

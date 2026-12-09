@@ -13,7 +13,7 @@ Lab ①（#2435）：Lab 实测跨境、入境类问题的低分题缺的是事�
 | `departure_tax_refund` | `travel.departure-tax-refund` 离境退税（起退 200 元、同店同日、90 天） | 离境退税最低买多少；tax refund when leaving |
 | `rail_luggage` | `travel.rail-luggage` 高铁行李 | 高铁行李能带多重；suitcases on the train |
 | `visa_free_stay_period` | `travel.visa-free-stay-periods` 免签停留期各自计算（官方没有写可以相加） | 免签能待多久；30 天和 240 小时能不能叠加 |
-| `stay_overstay` | `travel.stay-overstay` 停留期快到期或已逾期怎么办（F-8 #2740，风险 high） | 签证快到期怎么办；我逾期了 |
+| `stay_overstay` | `travel.stay-overstay` 停留期或居留期快到期、已逾期怎么办（F-8 #2740，风险 high；#2931 起含居留证件） | 签证快到期怎么办；我逾期了；居留许可过期了 |
 
 只问「要不要签证」「我能不能免签」不会命中免签卡：这张卡只讲停留期怎么算，不判断谁有资格。
 

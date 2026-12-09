@@ -30,6 +30,10 @@ def markdown(summary, meta, failures):
               + (f"；硬上限 ¥{meta['max_cny']}" if meta.get('max_cny') else '')]
     if meta.get('stopped'):
         lines.append(f"- **提前停下**：{meta['stopped']}（未跑的轮次不在结果里）")
+    if meta.get('inputs_missing_turns'):
+        lines.append(f"- **资料未知**：{meta['inputs_missing_turns']} 轮找不到模型请求文件，评委没看到这些轮的资料")
+    if meta.get('same_vendor_reference'):
+        lines.append('- **同厂商对照**：评委和作答模型同厂商，只作对照，不作正式结论')
     ledger = summary.get('ledger') or {}
     for model, item in sorted((ledger.get('answer') or {}).items()):
         lines.append(f"- 作答记账 {model}：{item['calls']} 次调用，输入 {item['prompt_tokens']} / 输出 "
