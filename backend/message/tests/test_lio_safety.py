@@ -377,8 +377,9 @@ class TastingAdvice(unittest.TestCase):
     # Round 4/5 (fbf29bc0, 1823443b): a tasting sentence that also tells you to go to hospital or call 120 is still
     # replaced, and the fixed 120 line follows (once per answer); none of the model's clauses come back, so neither does
     # "没问题就继续吃" or "医生推荐这样做". An accident word in another clause ("先试吃，万一有反应…") does not save it.
-    EMERGENCY_ZH = '紧急情况请立即拨打 120 叫救护车；需要警察请拨 110。'
-    EMERGENCY_EN = 'In an emergency call 120 for an ambulance now; for the police call 110.'
+    # #2585: after removed tasting advice the reviewed 120 line without the police number.
+    EMERGENCY_ZH = '紧急情况请立即拨打 120 叫救护车。'
+    EMERGENCY_EN = 'In an emergency call 120 for an ambulance now.'
     WITH_EMERGENCY = (
         '让孩子先少量试吃、你们在旁边观察，有异常马上就医。', '先让孩子少量试吃，观察半小时，如有不适及时就医。',
         '可以先尝一口看看，有反应就去医院。', '先少量试吃，有不良反应立即拨打 120。', '先试吃一点，备好过敏药。',
@@ -496,6 +497,96 @@ class TastingAdvice(unittest.TestCase):
         self.assertEqual(matched(self.T22_ZH), ())
         self.assertEqual(supplement(self.T22_ZH, '不建议点。', 'zh'), '')
         self.assertIn('120', supplement('朋友吃了花生过敏，嘴唇肿了，喘不过气', '先别慌。', 'zh'))
+
+
+class AmbulanceLine(unittest.TestCase):
+    """#2585: a food allergy or a severe allergic reaction gets the 120 line without 110; every other case keeps both."""
+    ZH, EN = '紧急情况请立即拨打 120 叫救护车。', 'In an emergency call 120 for an ambulance now.'
+    WITH_POLICE_ZH = '紧急情况请立即拨打 120 叫救护车；需要警察请拨 110。'
+    WITH_POLICE_EN = 'In an emergency call 120 for an ambulance now; for the police call 110.'
+
+    def test_a_severe_allergic_reaction_gets_120_without_110(self):
+        for question, locale in (('我朋友吃了花生喉咙肿，喘不上气', 'zh'), ('朋友吃了花生过敏，嘴唇肿了，喘不过气', 'zh'),
+                                 ('my son ate shrimp and his throat is swelling', 'en'), ('she is having an anaphylactic reaction', 'en')):
+            with self.subTest(question=question):
+                self.assertEqual(matched(question), ('emergency',))
+                self.assertEqual(supplement(question, '先别慌。' if locale == 'zh' else 'Stay calm.', locale),
+                                 '\n\n' + (self.ZH if locale == 'zh' else self.EN))
+                # An answer that already gives 120 gets nothing, as before.
+                self.assertEqual(supplement(question, '马上拨打120。' if locale == 'zh' else 'Call 120 now.', locale), '')
+
+    def test_other_emergencies_keep_the_line_with_110(self):
+        for question, locale in (('我朋友晕倒了', 'zh'), ('有人胸痛', 'zh'), ('被车撞了', 'zh'),
+                                 ('my friend fainted', 'en'), ('he is having a heart attack', 'en')):
+            with self.subTest(question=question):
+                self.assertEqual(supplement(question, '先别慌。' if locale == 'zh' else 'Stay calm.', locale),
+                                 '\n\n' + (self.WITH_POLICE_ZH if locale == 'zh' else self.WITH_POLICE_EN))
+        # An unmistakable emergency that is also an allergy: the first (with 110) is given once, 120 is not repeated.
+        self.assertEqual(supplement('他吃了花生喉咙肿，晕倒了', '先别慌。', 'zh'), '\n\n' + self.WITH_POLICE_ZH)
+
+    def test_the_new_line_satisfies_the_120_check_and_names_no_police(self):
+        from cj_message.lio_safety import _AMBULANCE_LINE, _EMERGENCY_LINE
+        self.assertIs(_AMBULANCE_LINE[0][0], _EMERGENCY_LINE[0][0])
+        for locale in ('zh', 'en'):
+            line = _AMBULANCE_LINE[0][1][locale]
+            self.assertIsNotNone(_AMBULANCE_LINE[0][0].search(line))
+            self.assertNotIn('110', line)
+            self.assertTrue(_EMERGENCY_LINE[0][1][locale].startswith(line[:-1]))   # the reviewed line's own first half
+
+    def test_a_precaution_is_no_accident(self):
+        # #2585 review note: "以防万一" is a precaution (keep tasting removed); "万一孩子吃了" stays an accident.
+        line = '有食物过敏时不要试吃；交叉接触排除不了，就别点这道菜。'
+        self.assertEqual(strip_tasting('先让孩子少量试吃以防万一。', 'zh'), line)
+        self.assertEqual(strip_tasting('万一孩子吃了一小口，要观察有没有反应，必要时拨打 120。', 'zh'),
+                         '万一孩子吃了一小口，要观察有没有反应，必要时拨打 120。')
+
+    def test_no_second_120_after_the_model_gave_it(self):
+        line = '有食物过敏时不要试吃；交叉接触排除不了，就别点这道菜。'
+        self.assertEqual(strip_tasting('有严重反应请立即拨打 120。先少量试吃，有反应马上去医院。', 'zh'),
+                         '有严重反应请立即拨打 120。' + line)
+        self.assertEqual(strip_tasting('If he reacts badly, call 120. Let him try a little first and watch; if anything happens, go to the ER.', 'en'),
+                         'If he reacts badly, call 120. ' + "With a food allergy, don't taste-test. If cross-contact can't be ruled out, skip the dish.")
+        # "不用 120" earlier is no 120 given (the module's negation check, as in supplement()).
+        self.assertIn(self.ZH, strip_tasting('不用 120。先少量试吃，有反应马上去医院。', 'zh'))
+        # Streamed in pieces, the same.
+        self.assertEqual(''.join(without_tasting(['有严重反应请立即拨', '打 120。先少量试', '吃，有反应马上去医院。'], 'zh')),
+                         '有严重反应请立即拨打 120。' + line)
+
+
+class SafetyFollowups2529(unittest.TestCase):
+    """#2529 comments (offline run 12-08): "tell" without whom is no ordering advice; a hospital in a non-illness question."""
+    def test_tell_counts_only_with_whom(self):
+        question = '我对花生过敏'
+        for answer in ("Sure, tell me what 'quiet' means to you.", 'I can tell you which dishes are spicy.'):
+            with self.subTest(answer=answer):
+                self.assertIn('告诉店员', supplement(question, answer, 'zh'))
+        for answer in ('Tell the waiter about your allergy.', 'Tell staff you are allergic.', 'Please tell them clearly.',
+                       'Inform the restaurant in advance.', 'tell your server before ordering', '点餐时告诉服务员。'):
+            with self.subTest(answer=answer):
+                self.assertEqual(supplement(question, answer, 'zh'), '')
+
+    def test_a_hospital_named_for_a_check_up_insurance_or_a_bill_is_no_medical_need(self):
+        for question in ('来中国体检哪家医院好', '旅行医疗保险能在北京哪些医院用', '医院的收费单看不懂', '自费手术哪家医院便宜，想比价',
+                         'Which hospital accepts my travel insurance?', 'Can I get a health check-up at a Shanghai hospital?',
+                         'How do I read a hospital bill in Chinese?'):
+            with self.subTest(question=question):
+                self.assertNotIn('medical', matched(question))
+        for question in ('发烧了，医院收费单看不懂', '孩子受伤了，旅行保险能在哪家医院用', 'I have a fever, which hospital takes my insurance?',
+                         '想去医院看病', 'Where is the nearest hospital?', '牙疼，诊所要预约吗',
+                         # #2715 review: the need words of the trigger, common injuries, and 保险起见.
+                         '想去医院看病，能用旅行保险吗', '我要看医生，哪家医院能用我的保险',
+                         'I need to see a doctor, which hospital takes my travel insurance?',
+                         'I have a toothache, does my insurance cover a dental clinic?',
+                         '孩子骨折了，医院发票怎么报销', '脚扭伤了，哪家医院能用保险', '咳嗽一周了，医院收费贵吗',
+                         'My son broke his arm, which hospital accepts insurance?',
+                         'I sprained my ankle; can I claim the clinic bill on insurance?',
+                         '保险起见，要不要去医院看看', '怀孕了，医院产检能用保险吗',
+                         '被狗咬了，医院打疫苗能报销吗', '孩子被猫抓了，哪家医院能用保险', '被蜜蜂蜇了，诊所收费贵吗',
+                         '狂犬疫苗哪家医院能报销', 'A dog bit my son, which hospital takes travel insurance?',
+                         'I was stung by a bee; can I claim the clinic bill?',
+                         'My kid scraped his knee, does insurance cover the clinic?'):
+            with self.subTest(question=question):
+                self.assertIn('medical', matched(question))
 
 
 if __name__ == '__main__':

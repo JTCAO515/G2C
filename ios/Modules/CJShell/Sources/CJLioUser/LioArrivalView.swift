@@ -37,7 +37,8 @@ struct LioArrivalView: View {
             .padding(.horizontal, LioTheme.Spacing.md)
             .padding(.vertical, 18)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
+        .lioNavigationBarBackground()
         .navigationTitle(LioNaming.arrivalDay.text(language))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -58,7 +59,14 @@ struct LioArrivalView: View {
     }
 }
 
+private extension LioArrivalStep {
+    /// Leaving the airport and the taxi to the hotel belong to "getting around" (行).
+    var isGettingAround: Bool { self == .transfer || self == .taxi }
+}
+
 private struct LioArrivalStepRow<Destination: View>: View {
+    /// R1 (#2781): the icon tile grows with the text up to 44pt, so the glyph stays inside it at the largest sizes.
+    @ScaledMetric(relativeTo: .body) var iconTile: CGFloat = 32
     let step: LioArrivalStep
     let language: LioLanguage
     let done: Bool
@@ -83,8 +91,11 @@ private struct LioArrivalStepRow<Destination: View>: View {
                 HStack(spacing: LioTheme.Spacing.sm) {
                     Image(systemName: step.symbol)
                         .font(.body.weight(.semibold))
-                        .foregroundStyle(LioTheme.vermilion)
-                        .frame(width: 32, height: 32)
+                        // The glyph and its tile stop growing at xxxLarge so the step titles keep the room.
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                        // R1 §5.3 (#2781): getting-around steps are porcelain, the rest vermilion.
+                        .foregroundStyle(step.isGettingAround ? LioTheme.porcelain : LioTheme.vermilion)
+                        .frame(width: min(iconTile, 44), height: min(iconTile, 44))
                         .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
@@ -160,7 +171,8 @@ struct LioArrivalEntryView: View {
             }
             .padding(18)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
+        .lioNavigationBarBackground()
         .navigationTitle(LioArrivalStep.entry.title(language))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -212,7 +224,7 @@ struct LioArrivalEntryView: View {
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 .contentShape(Rectangle())
             }
-            .foregroundStyle(LioTheme.vermilion)
+            .lioExternalLink()
             .accessibilityIdentifier("lio.arrival.card.official")
             if let notice = rules?.arrivalCard {
                 LioArrivalSources(language: language, sources: notice.sources, checkedAt: notice.checkedAt)
@@ -338,7 +350,7 @@ private struct LioArrivalSources: View {
                     .multilineTextAlignment(.leading)
                     .contentShape(Rectangle())
                 }
-                .foregroundStyle(LioTheme.vermilion)
+                .lioExternalLink()
             }
         }
         .accessibilityIdentifier("lio.arrival.sources")
@@ -368,7 +380,8 @@ private struct LioArrivalInternetView: View {
             }
             .padding(18)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
+        .lioNavigationBarBackground()
         .navigationTitle(LioArrivalStep.internet.title(language))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -399,7 +412,8 @@ private struct LioArrivalTransferView: View {
             }
             .padding(18)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
+        .lioNavigationBarBackground()
         .navigationTitle(LioArrivalStep.transfer.title(language))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -449,7 +463,7 @@ private struct LioArrivalTaxiView: View {
                     Label(language.text("Show the driver", "给司机看"), systemImage: "text.viewfinder")
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(LioPrimaryButtonStyle())
                 .disabled(hotel == nil)
                 .accessibilityIdentifier("lio.arrival.driver")
 
@@ -461,13 +475,14 @@ private struct LioArrivalTaxiView: View {
                         Label(language.text("Find it and open DiDi", "搜地点，用滴滴打车"), systemImage: "car.fill")
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(LioSecondaryButtonStyle())
                     .accessibilityIdentifier("lio.arrival.taxi")
                 }
             }
             .padding(18)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
+        .lioNavigationBarBackground()
         .navigationTitle(LioArrivalStep.taxi.title(language))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showingDriverCard) {

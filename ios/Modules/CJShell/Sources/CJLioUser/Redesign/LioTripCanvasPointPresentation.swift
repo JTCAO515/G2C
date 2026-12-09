@@ -27,12 +27,6 @@ struct LioTripCanvasPointPresentation: View {
             if let glyph {
                 LioGlyphBadge(glyph, size: .regular, tint: glyph == "行" ? .porcelain : .vermilion)
             }
-            if let thumbnail {
-                thumbnail.resizable().scaledToFill()
-                    .frame(width: thumbnailSize, height: thumbnailSize)
-                    .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-                    .accessibilityHidden(true)
-            }
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
                 if typeSize.isAccessibilitySize { clock }
                 HStack(alignment: .center, spacing: LioTheme.Spacing.xs) {
@@ -48,6 +42,14 @@ struct LioTripCanvasPointPresentation: View {
                 }
                 let kind = point.kind.title(language)
                 if !kind.isEmpty { Text(kind).lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary) }
+            }
+            // #2694: the picture sits at the trailing edge, so names line up whether a row has one or not.
+            if let thumbnail {
+                Spacer(minLength: 0)
+                thumbnail.resizable().scaledToFill()
+                    .frame(width: thumbnailSize, height: thumbnailSize)
+                    .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                    .accessibilityHidden(true)
             }
         }
     }
