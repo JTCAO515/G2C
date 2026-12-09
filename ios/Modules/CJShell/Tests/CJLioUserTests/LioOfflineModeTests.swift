@@ -172,4 +172,25 @@ import Testing
         defaults.set("JP", forKey: LioNationalityStore.key(account: "a"))
         #expect(LioNationalityStore.readOnly(account: "a", defaults: defaults).value == "JP")
     }
+
+    @Test func todayIsTheDayInBeijingWhateverThePhonesZone() throws {
+        // 2026-12-10 16:30 UTC is 00:30 on 11 December in Beijing, still the 10th in London or New York.
+        let moment = try #require(ISO8601DateFormatter().date(from: "2026-12-10T16:30:00Z"))
+        let place = LioRichItinerary.Place(nameZH: "天坛", nameEN: "Temple of Heaven", address: nil, matched: true, point: nil)
+        let book = LioRoadbook(savedPlan: LioPlanSummary(tripID: "tz", tripVersion: 1, source: .chat, startDate: "2026-12-10",
+            itinerary: LioRichItinerary(title: "北京", undated: false, days: [
+                .init(number: 1, date: "2026-12-10", theme: "", area: "", stops: [], legs: []),
+                .init(number: 2, date: "2026-12-11", theme: "", area: "", stops: [
+                    .init(id: "s", kind: .unspecified, text: "", time: nil, place: place, note: nil, tip: nil)], legs: []),
+            ], lodgingArea: "", hotels: [])))
+        let today = try #require(LioOfflineToday.find(in: [book], today: moment, language: .english))
+        #expect(today.day.number == 2)
+    }
+
+    @Test func translationOnThePhoneNeverAsksTheConnectionWithTheSwitchOff() {
+        var asked = false
+        let used = LioLocalTranslation.usesPhone(offlineMode: false, isOffline: { asked = true; return true }())
+        #expect(!used)
+        #expect(!asked)
+    }
 }

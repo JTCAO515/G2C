@@ -9,7 +9,7 @@ settled by the error analysis (#2649). A row stays only while a question in the 
 from dataclasses import dataclass
 import re
 
-TABLE_VERSION = 'intents.1'
+TABLE_VERSION = 'intents.2'
 CHANNELS = ('model', 'program', 'fixed', 'fixed_only', 'legacy')
 # The tools the model can call today (real_services.NATIONAL_TOOLS); #2658 regroups them.
 TOOL_NAMES = ('place_search', 'place_detail', 'place_route', 'weather', 'fact', 'visitor_fact')
@@ -39,6 +39,8 @@ class Intent:
     effort: str = 'low'
     contract: str = 'plain'
     risk: str = 'low'
+    # F-1 fact cards (cj_fact.card keys) this row always carries in section ⑥, whatever the words (facts.py, #2740)
+    cards: tuple = ()
 
 
 def _p(*patterns):
@@ -48,6 +50,13 @@ def _p(*patterns):
 INTENTS = (
     # Recognised by the safety gate, never by its own keywords (#2661 writes the fixed lines and the violations).
     Intent('emergency', 'fixed', tools=('visitor_fact',), step_limit=2, contract='fixed_safety', risk='high'),
+    # A stay that has run out or is about to, with the traveler in China: the gate's `overstay` kind, never keywords
+    # here. The reviewed lines first (go to the exit-entry office, 12367), then the model with the reviewed card of
+    # what to do (#2740). Nothing of the entry rules: no entry-policy pack, no entry-rules card, no question about
+    # the passport — that card is about entering visa-free, and next to an overstay it reads as "you may stay"
+    # (agreed with the safety line, 12-09).
+    Intent('overstay', 'fixed', tools=('visitor_fact',), step_limit=2, contract='fixed_safety', risk='high',
+           cards=('entry.stay_overstay.stay-overstay',)),
     # A request the gate turns down (#2661): the answer is the reviewed sentence and nothing else; no model call.
     Intent('decline', 'fixed_only', contract='fixed_safety', risk='high'),
     # Remember, change, forget, "don't note this" / "what do you remember about me": code does it and reports the real
@@ -104,7 +113,11 @@ def validate(intents=INTENTS, packs=None):
     """The table is checked once at import: a row that names a missing pack, tool or contract never ships."""
     if packs is None:
         from .packs import PACKS as packs
+    # The key's form is the fact line's own rule (two to four segments). That each named card exists is a test, not an
+    # import check: the catalogue is data, and a worker must start without it.
+    from cj_fact.card_keys import KEY as card_key, MAX_KEY
     from .data import EFFORTS
+    from .facts import MAX_CARDS
     keys = [intent.key for intent in intents]
     if len(set(keys)) != len(keys) or keys[-1] != 'general':
         raise ValueError('intent keys')
@@ -113,7 +126,10 @@ def validate(intents=INTENTS, packs=None):
                 or not 1 <= intent.step_limit <= 8 or len(intent.aux_packs) > 2
                 or any(key not in packs for key in (*((intent.pack,) if intent.pack else ()), *intent.aux_packs))
                 or any(tool not in TOOL_NAMES for tool in intent.tools)
-                or intent.channel in ('program', 'legacy', 'fixed_only') and (intent.pack or intent.tools)):
+                or intent.channel in ('program', 'legacy', 'fixed_only') and (intent.pack or intent.tools or intent.cards)
+                # A string here would be read letter by letter and no card found; more than a turn carries would be dropped.
+                or not isinstance(intent.cards, tuple) or len(intent.cards) > MAX_CARDS or len(set(intent.cards)) != len(intent.cards)
+                or any(not isinstance(key, str) or len(key) > MAX_KEY or card_key.fullmatch(key) is None for key in intent.cards)):
             raise ValueError('intent row: ' + intent.key)
 
 

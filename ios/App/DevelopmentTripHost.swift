@@ -1275,8 +1275,12 @@ private var developmentHostEnvironment: [String: String] {
     /// Read only: it does not activate the session, create a folder or contact a server. Nil when the switch is off or
     /// the account has no folder on this phone.
     func lioOfflineAccount() -> LioOfflineAccount? {
-        guard LioOfflineModeFeature.enabledInBuild, let material = accounts.unreachableSignIn,
-              let configuration = try? sessionInputs(material)?.configuration,
+        guard LioOfflineModeFeature.enabledInBuild,
+              let (configuration, expiry) = accounts.unreachableSignIn({ material in
+                  try self.sessionInputs(material).map { inputs in
+                      (inputs.configuration, try material.withBytes { try DemoInviteSession.decode($0, now: Date()).grant.expiry })
+                  }
+              }),
               let support = try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
                                                          appropriateFor: nil, create: false) else { return nil }
         let directory = support.appendingPathComponent("G2CDevelopmentMessages", isDirectory: true)
@@ -1288,9 +1292,11 @@ private var developmentHostEnvironment: [String: String] {
             return nil
         }
         let environment = configuration.environmentID, account = configuration.accountID
-        return LioOfflineAccount(messageDirectory: directory, accountID: account.uuidString, isCurrent: { [weak self] in
-            guard let self, let current = self.accounts.unreachableSignIn,
-                  let now = try? self.sessionInputs(current)?.configuration else { return false }
+        return LioOfflineAccount(messageDirectory: directory, accountID: account.uuidString, availableUntil: expiry,
+                                 isCurrent: { [weak self] in
+            guard let self, let now = self.accounts.unreachableSignIn({ try self.sessionInputs($0)?.configuration }) else {
+                return false
+            }
             return now.environmentID == environment && now.accountID == account
         })
     }

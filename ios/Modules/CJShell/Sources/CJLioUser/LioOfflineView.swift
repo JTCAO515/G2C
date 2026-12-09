@@ -8,10 +8,14 @@ public struct LioOfflineAccount {
     public let accountID: String
     /// Still the account the App could not reach; false once the person signs out or another account starts.
     public let isCurrent: @MainActor () -> Bool
+    /// When the saved sign-in expires: the offline view closes then, even with nothing else changing.
+    public let availableUntil: Date?
 
-    public init(messageDirectory: URL, accountID: String, isCurrent: @escaping @MainActor () -> Bool) {
+    public init(messageDirectory: URL, accountID: String, availableUntil: Date? = nil,
+                isCurrent: @escaping @MainActor () -> Bool) {
         self.messageDirectory = messageDirectory
         self.accountID = accountID
+        self.availableUntil = availableUntil
         self.isCurrent = isCurrent
     }
 
@@ -51,9 +55,10 @@ public struct LioOfflineAccount {
 /// show cards, written into one account's folder the way the App itself saves them.
 public enum LioOfflineFixture {
     public static let stopName = "故宫博物院"
+    public static let bookingName = "SYNTHETIC OFFLINE"
 
     @MainActor public static func seed(messageDirectory: URL, today: Date = .now) throws {
-        let parts = Calendar.current.dateComponents([.year, .month, .day], from: today)
+        let parts = LioOfflineToday.beijing.dateComponents([.year, .month, .day], from: today)
         let date = String(format: "%04d-%02d-%02d", parts.year ?? 2026, parts.month ?? 1, parts.day ?? 1)
         let place = LioRichItinerary.Place(nameZH: stopName, nameEN: "The Palace Museum", address: "北京市东城区景山前街4号",
                                            matched: true, point: nil)
@@ -70,6 +75,9 @@ public enum LioOfflineFixture {
         try LioReturnHotelStore(directory: LioReturnHotelStore.storageDirectory(inMessageDirectory: messageDirectory),
                                 isCurrent: { true })
             .save(LioStayHotel(place: hotel, roomNumber: "1208", phone: "010 6512 8899", source: .manual))
+        var details = LioShowCardDetails(); details.bookingName = bookingName
+        try LioShowCardDetailsStore(directory: LioShowCardDetailsStore.storageDirectory(inMessageDirectory: messageDirectory),
+                                    isCurrent: { true }).save(details)
     }
 }
 #endif
@@ -80,7 +88,14 @@ struct LioOfflineToday: Equatable {
     let title: String
     let day: LioRichItinerary.Day
 
-    static func find(in books: [LioRoadbook], today: Date = .now, calendar: Calendar = .current,
+    /// Trips are dated in China, so "today" is the day in Beijing, as on the trip home, whatever the phone's zone.
+    static var beijing: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Shanghai")!
+        return calendar
+    }
+
+    static func find(in books: [LioRoadbook], today: Date = .now, calendar: Calendar = beijing,
                      language: LioLanguage) -> LioOfflineToday? {
         let parts = calendar.dateComponents([.year, .month, .day], from: today)
         guard let year = parts.year, let month = parts.month, let day = parts.day else { return nil }
@@ -160,6 +175,14 @@ public struct LioOfflineView: View {
         }
         .tint(LioTheme.vermilion)
         .environment(\.lioNationality, nationality)
+        .task(id: account.availableUntil) {
+            // The saved sign-in expiring is not an event the App hears of: close the view at that moment.
+            guard let until = account.availableUntil else { return }
+            let wait = until.timeIntervalSinceNow
+            if wait > 0 { try? await Task.sleep(for: .seconds(wait)) }
+            guard !Task.isCancelled else { return }
+            close()
+        }
         .task {
             guard !loaded else { return }
             loaded = true
@@ -291,7 +314,7 @@ public struct LioOfflineView: View {
                 link(language.text("Translate on this phone", "本机翻译"), symbol: "character.bubble",
                      id: "lio.offline.translate") {
                     LioTextTranslationView(language: language, history: nil, enabled: true, isCurrent: account.isCurrent,
-                                           relay: nil)
+                                           relay: nil, onPhoneOnly: true)
                 }
             }
         }
