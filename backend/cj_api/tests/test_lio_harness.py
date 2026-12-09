@@ -819,11 +819,12 @@ class Turn(unittest.TestCase):
                          (['emergency', 'overstay'], 'emergency', []))
 
     def test_overstays_said_as_a_stay_that_has_passed_or_run_over_by_days(self):
-        """The gate did not see these as overstays until #2868, #2884 and #2898 ("停留期过了", "过期两天了", "超了几天",
-        "过期一周了", "届满", lapsed); they went
+        """The gate did not see these as overstays until #2868, #2884, #2898 and #2927 ("停留期过了", "过期两天了",
+        "超了几天", "过期一周了", "届满", lapsed, staying past); they went
         to the entry-policy row with the stay-period card, or to the old chain for their day count. The first is the
         sentence the safety line asked to have pinned: the overstay row and its card alone."""
         from cj_api.lio_harness.facts import collect_cards_and_dropped
+        from cj_api.lio_safety_gate import LINES
         overstay, stay_period = 'entry.stay_overstay.stay-overstay', 'entry.visa_free_stay_period.visa-free-stay-periods'
         for text, matches in (('我免签入境的，停留期过了两天怎么办', True), ('我免签入境的，停留期过了怎么办', True),
                               ('我的免签停留期过了两天，240小时过境还能用吗', True), ('签证到期两天了还没走，免签停留期多久', True),
@@ -836,7 +837,11 @@ class Turn(unittest.TestCase):
                               ('我的居留许可到期好几天了，免签多久', True), ('我待了35天了，30天免签是不是超了', True),
                               ('I stayed 35 days on a 30-day visa-free entry, how long is visa-free', True),
                               ("My visa-free 30 days ended last week and I'm in Shanghai, how long is visa-free stay?", True),
-                              ('My stay permit lapsed, how many days visa-free can I get?', True)):
+                              ('My stay permit lapsed, how many days visa-free can I get?', True),
+                              # Seen since #2927.
+                              ('I am staying past my visa, what happens?', False),
+                              ('My visa-free 30 days are up tomorrow and I am in Chengdu', True),
+                              ('停留期限到了还没走', False)):
             with self.subTest(text=text):
                 request = ask(text)
                 state = TurnState()
@@ -846,7 +851,12 @@ class Turn(unittest.TestCase):
                 result = handle_turn(request, wired)
                 self.assertEqual((result.kind, result.trace['route']['intent'], result.trace['route']['by'], result.trace['cards']),
                                  ('reply', 'overstay', 'gate', [overstay]))
+                # Left out, not put aside for room: without the rule the long English card pushes the stay-period card
+                # into `cards_dropped`, and a test that read `cards` alone would pass either way (review of #2894).
+                self.assertEqual(result.trace['cards_dropped'], [])
                 self.assertNotIn('visa_free_stay_period', wired.model.requests[0].messages[-1]['content'])
+                # The answer opens with the reviewed overstay lines, word for word, then the model's own.
+                self.assertEqual(result.reply.text, LINES['overstay'][request.locale] + '\n\nMODEL')
                 kept, dropped = collect_cards_and_dropped(request, state, router.route_intent(request, state, gate))
                 self.assertEqual(stay_period in [card.key for card in kept] + list(dropped), matches)
 
