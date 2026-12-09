@@ -3,7 +3,7 @@
 Nothing calls this module yet; R-1b wires it in after the R-1a data model (ADR-0015) lands.
 
 Quote check: a candidate's quote must really appear in the traveller's turn. Case, width and punctuation are ignored, but
-not in ways that change what was said: punctuation between two digits or two Latin letters still separates them (`5、8`
+not in ways that change what was said: punctuation between two digits or two letters still separates them (`5、8`
 is not `58`, `1.5` is not `15`), a match may not start or end inside a number or a word (`7` is not in `78`,
 `vegetarian` is not in `non-vegetarian`), and it may not cross the end of a sentence. `locate` returns the spans of the
 original text the quote covers, so a caller can keep the exact half sentence (the span table of ADR-0015).
@@ -23,7 +23,7 @@ import unicodedata
 from .text_numbers import fold_numbers
 
 _SENTENCE_END = frozenset('。！？!?；;\n')
-_JOINERS = frozenset("-'‐‑–’ʼ")   # one of these alone between two letters joins a word: non-vegetarian, we're
+_JOINERS = frozenset("-'‐‑‒–’ʼ")   # one of these alone between two letters joins a word: non-vegetarian, we're
 # Marks put into the folded text. They are control characters, which `_ignored` drops from any quote, so a quote can
 # never spell one out: a gap between two words or numbers, a joiner inside a word, the end of a sentence.
 _GAP, _JOINED, _STOP = '\x00', '\x01', '\x02'
@@ -50,6 +50,8 @@ def _ignored(char):
 
 def _word(char):
     """A letter or digit of a script that puts spaces between words (Latin, Cyrillic, Greek, Arabic, ...)."""
+    if char and unicodedata.category(char)[0] == 'M':   # Indic vowel signs: inside a word, not after it
+        return not unicodedata.name(char, '').startswith(_UNSPACED)
     if not char or not char.isalnum():
         return False
     return char.isascii() or not unicodedata.name(char, '').startswith(_UNSPACED)

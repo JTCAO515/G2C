@@ -26,7 +26,7 @@ class Quote(unittest.TestCase):
             ('café', 'un cafe\u0301 noir'), ('cafe\u0301', 'un café noir'), ('½kg', '每天½kg水果'),
             ('预算500元', '预算 500 元'), ('я ем неострое', 'Я ем неострое!'), ('острое', 'я ем острое'),
             ('나는 땅콩', '나는 땅콩 알레르기가 있어요'), ('땅콩', '나는 땅콩알레르기'),   # Hangul: no word boundary inside
-            ('ピーナッツ', '私はピーナッツアレルギーです'),
+            ('ピーナッツ', '私はピーナッツアレルギーです'), ('स्वाद', 'स्वाद अच्छा है'),
             ('膝盖不好', TURNS[5]), ('我不太能走楼梯膝盖不好', TURNS[5]), ('  喜欢慢节奏 ', TURNS[1]),
         )
         for quote, turn in cases:
@@ -83,6 +83,7 @@ class Quote(unittest.TestCase):
             ('花生|不|过敏', '我吃花生？不！过敏'), ('花生\x02不\x02过敏', '我吃花生？不！过敏'),
             ('no spicy food', 'No. Spicy food is fine'), ('vegetarian', 'non–vegetarian'),
             ('vegetarian', 'non\u00advegetarian'),
+            ('स्वाद', 'खाना बेस्वाद है'), ('हारी', 'मैं मांसाहारी हूँ'), ('spicy', 'non‒spicy'),
             ('Mr Smith', 'Mr. Smith'),   # the cost of the full-stop rule: a dot then a capital ends a sentence
         )
         for quote, turn in made_up:
@@ -150,7 +151,7 @@ class Identifier(unittest.TestCase):
             ('借记卡卡号 6222 0212 3456 7890 123', {'bank_card'}),
             # deliberately wide
             ('确认号 HB12345678', {'passport'}),
-            ('FR 06 12 34 56 78', {'phone'}), ('0086 138 0013 8000', {'phone'}), ('HKID K123456(7)', {'id_card'}),
+            ('FR 06 12 34 56 78', {'phone'}), ('138\t0013\t8000', {'phone'}), ('0086 138 0013 8000', {'phone'}), ('HKID K123456(7)', {'id_card'}),
         )
         for text, kinds in cases:
             with self.subTest(text=text):
