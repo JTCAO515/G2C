@@ -140,6 +140,38 @@ import Testing
         #expect(server.routes.filter { $0.hasPrefix("POST") } == ["POST /v1/journey/ops"])   // never resent
     }
 
+    /// U-4 (#2839): what reconcile() learned is kept by id until taken once, even when the read after it fails, and
+    /// is dropped when the account changes.
+    @Test func whatReconcileLearnedIsKeptUntilTakenOnce() async throws {
+        let server = Server()
+        let clock = Clock()
+        server.script = [.json(Self.journey()), .json(Self.result("app-5", "unknown")),
+                         .status(404, #"{"failure":"unknown_action"}"#),
+                         .json(Self.result("app-6", "unknown")), .status(404, #"{"failure":"unknown_action"}"#)]
+        let (store, _) = store(server, clock: clock)
+        await store.refresh(owner: UUID())
+        _ = await store.apply([.wishAdd("x")], actionID: "app-5")
+        _ = await store.apply([.wishAdd("y")], actionID: "app-6")
+        #expect(store.unresolved == ["app-5", "app-6"])
+        // app-5 is found not saved; app-6 is not found after the window; the read after it fails.
+        clock.instant += .seconds(121)
+        server.script = [.json(Self.result("app-5", "not_saved", "version")), .status(404, #"{"failure":"unknown_action"}"#), .offline]
+        await store.reconcile()
+        #expect(store.unresolved.isEmpty)
+        guard case .result(let result)? = store.takeSettled("app-5") else { Issue.record("app-5 learned"); return }
+        #expect(result.state == .notSaved)
+        #expect(store.takeSettled("app-5") == nil, "taken once")
+        #expect(store.takeSettled("app-6") == .missing)
+        // Another account: nothing of the previous one is kept.
+        server.script = [.json(Self.journey()), .json(Self.result("app-7", "unknown")),
+                         .status(404, #"{"failure":"unknown_action"}"#)]
+        _ = await store.apply([.wishAdd("z")], actionID: "app-7")
+        server.script = [.json(Self.result("app-7", "saved")), .offline]
+        await store.reconcile()
+        await store.refresh(owner: UUID())
+        #expect(store.takeSettled("app-7") == nil)
+    }
+
     @Test func busyIsSentAgainUnchanged() async {
         let server = Server()
         server.script = [.json(Self.journey()), .status(503, #"{"failure":"busy"}"#),
