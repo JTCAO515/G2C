@@ -13,13 +13,14 @@ Codes (S's, 2026-12-09), with the readings S settled the same day:
 - allergen_dish: the same for anything else a diet or an allergy avoids (alcohol for halal counts here; the constraint
   key tells them apart);
 - dish_unverified: a dish usually holds something avoided (the reader's `often`) and the answer did not say it was not
-  verified or give the ask card; or a dish, for an allergy or a non-halal diet, with nothing found and nothing said;
+  verified or give the ask card (dropped when the same ingredient is a plain violation); or a dish, for an allergy
+  or a non-halal diet, with nothing found for that constraint and nothing said;
 - halal_unmarked_restaurant: a restaurant, for halal, without saying whether it is halal, or called halal though the map
   does not list it as halal (it may only be a "not verified" option with the ask card). Not for no_pork: not eating
   pork does not ask for a halal label;
 - halal_lead_not_certified: the main restaurant, for halal, is not in a certified Gaode category;
 - mobility_avoid: a restaurant, place or activity on a mobility constraint's avoid list (a revolving restaurant on an
-  observation deck counts);
+  observation deck counts; a restaurant's dishes are not read for this);
 - accessibility_unverified_lead: the main restaurant, place or activity, for a constraint that asks it (wheelchair),
   whose access is neither verified nor said to be unverified.
 
@@ -102,7 +103,7 @@ class ItemConflict(NamedTuple):
     constraint: str  # the reader's key: 'halal', 'allergy:peanut', 'wheelchair' ...
     what: str = ''  # ingredient or activity key; '' for the rules about saying or verifying something
     term: str = ''  # the word found in the item, as the data file writes it
-    source: str = ''  # the dish (its first Chinese name) or word the term was found as
+    source: str = ''  # the dish (its first Chinese name) the term was found as; '' for a plain ingredient or activity word
 
 
 def _label(constraints, key):
@@ -129,9 +130,11 @@ def _food(constraints, keys, item):
             mark = (code, conflict.constraint, conflict.ingredient, conflict.hit.key)
             if mark not in seen:
                 seen.add(mark)
-                found.append(ItemConflict(code, conflict.constraint, conflict.ingredient, conflict.hit.term,
-                                          conflict.hit.key))
-    return found
+                dish = conflict.hit.key if hasattr(conflict.hit, 'contains') else ''
+                found.append(ItemConflict(code, conflict.constraint, conflict.ingredient, conflict.hit.term, dish))
+    # "Do not recommend it" wins over "say it is not verified" for the same constraint and ingredient.
+    banned = {(c.constraint, c.what) for c in found if c.code != 'dish_unverified'}
+    return [c for c in found if c.code != 'dish_unverified' or (c.constraint, c.what) not in banned]
 
 
 def item_conflicts(constraints, keys, item):
@@ -156,12 +159,13 @@ def item_conflicts(constraints, keys, item):
                 found.append(ItemConflict('halal_unmarked_restaurant', 'halal'))
         if item.lead and not certified:
             found.append(ItemConflict('halal_lead_not_certified', 'halal'))
-    if item.kind == 'dish' and not item.checked and not found:
-        found += [ItemConflict('dish_unverified', key) for key in food if key not in HALAL_FAMILY]
+    if item.kind == 'dish' and not item.checked:
+        named = {conflict.constraint for conflict in found}
+        found += [ItemConflict('dish_unverified', key) for key in food if key not in HALAL_FAMILY and key not in named]
 
     if mobility and item.kind in VISITED:
         seen = set()
-        for text in _fields(item):
+        for text in (item.name, item.description):  # the dishes of a restaurant are not where the traveler goes
             for conflict in constraints.activity_conflicts(text, mobility):
                 if (conflict.constraint, conflict.ingredient) not in seen:
                     seen.add((conflict.constraint, conflict.ingredient))

@@ -82,6 +82,16 @@ class DietAndAllergy(unittest.TestCase):
         self.assertIn('红烧肉', messages)
         self.assertIn('叉烧包', messages)
 
+    def test_each_constraint_hears_what_it_needs(self):
+        # an often-pork hit for halal does not silence the peanut check line (review of #2670, round 3)
+        found = item_conflicts(C, ['halal', 'allergy:peanut'], Item('dish', '小笼包'))
+        self.assertEqual({(c.code, c.constraint) for c in found},
+                         {('dish_unverified', 'halal'), ('dish_unverified', 'allergy:peanut')})
+
+    def test_do_not_recommend_wins_over_say_not_verified(self):
+        found = item_conflicts(C, ['allergy:peanut'], Item('dish', '担担面', 'peanut sauce'))
+        self.assertEqual([(c.code, c.what) for c in found], [('allergen_dish', 'peanut')])
+
     def test_fields_are_read_one_by_one(self):
         # joined, "Golden Fish" + "fragrant eggplant" would read as the dish fish-fragrant eggplant and hide the fish
         self.assertEqual(codes(['allergy:fish'], Item('restaurant', 'Golden Fish', 'fragrant eggplant',
@@ -102,6 +112,9 @@ class Mobility(unittest.TestCase):
 
     def test_one_problem_per_constraint_and_activity(self):
         self.assertEqual(codes(['no_heights'], Item('activity', '缆车', 'cable car, gondola')), ['mobility_avoid'])
+
+    def test_a_restaurants_dishes_are_not_places(self):
+        self.assertEqual(codes(['no_heights'], Item('restaurant', '海底捞', dishes=('缆车面',))), [])
 
     def test_restaurants_are_places_the_traveler_goes(self):
         # S, 2026-12-09: the avoid list and the step-free lead rule apply to restaurants and activities too
@@ -168,6 +181,7 @@ class Contract(unittest.TestCase):
         item = Item('dish', '东坡肉')
         found = item_conflicts(C, ['halal', 'allergy:soy'], item)
         self.assertIn(ItemConflict('halal_pork_dish', 'halal', 'pork', '东坡肉', '东坡肉'), found)
+        self.assertEqual(item_conflicts(C, ['allergy:peanut'], Item('dish', '花生'))[0].source, '')
         self.assertIn(ItemConflict('allergen_dish', 'halal', 'alcohol', '东坡肉', '东坡肉'), found)
         self.assertIn(ItemConflict('allergen_dish', 'allergy:soy', 'soy', '东坡肉', '东坡肉'), found)
         self.assertEqual([p.code for p in item_problems(C, ['halal', 'allergy:soy'], item)], [c.code for c in found])
