@@ -318,7 +318,8 @@ class ContentFiltered(_M4Rejection):
 THINKING_EFFORTS=('low','high','max')
 # Token counts handed back to a native-turn caller in native_reply['usage'], named as the trace table names them
 # (#2646): cached_tokens are cache hits within the input, reasoning_tokens thinking within the output; either is None
-# when the supplier did not report it. The usage journal and the receipt are not changed by this.
+# when the supplier did not report it. A call of any kind gets the same four in the dict it passes as usage_out. The
+# usage journal and the receipt are not changed by this.
 USAGE_KEYS=('input_tokens','output_tokens','cached_tokens','reasoning_tokens')
 
 
@@ -710,7 +711,7 @@ class MeteredDashScopeProvider:
                native_turn_profile=None,final_answer=False,release_after_send=False,lio_answer=False,structured_profile=None,intake_source_index=None,wire_observer=None,
                draft_profile=None,draft_schema_sha256=None,exploration_schema_sha256=None,
                unsettled_answer_limit=None,guarded_connect=False,discussion_reply=False,
-               discussion_preview_days=None,discussion_preview_sha256=None,effort=None,_trial=None,_effort=None,_timeout=None):
+               discussion_preview_days=None,discussion_preview_sha256=None,effort=None,usage_out=None,_trial=None,_effort=None,_timeout=None):
         from cj_usage.authorization_budget import canonical
         # #2687: a caller may name the thinking effort of a DeepSeek answer turn. Absent, nothing changes; the low
         # retry's own _effort still wins. DashScope calls do not think and ignore it.
@@ -1160,7 +1161,11 @@ class MeteredDashScopeProvider:
                 phase='receipt_commit'
                 self.authorization.finish(attempt,metadata);receipt.update(metadata);committed=True
                 if native_reply is not None and native_tools and (not incremental or calls):native_reply['assistant']=assistant
-                if native_reply is not None and caller_usage is not None:native_reply['usage']=caller_usage
+                # The same counts for a caller of any call kind (structured calls have no native_reply): written at the
+                # moment the receipt is, before the last chunk is yielded, so a reader at the end of the stream has them.
+                if caller_usage is not None:
+                    if native_reply is not None:native_reply['usage']=dict(caller_usage)
+                    if usage_out is not None:usage_out.update(caller_usage)
                 if incremental:
                     if calls:yield encoded
                     elif not stream_text:yield ''.join(texts)

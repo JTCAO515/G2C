@@ -54,6 +54,9 @@ class Effort(unittest.TestCase):
             list(prepared.bind_operation(operation, lambda: True)())
             self.assertEqual(seen[0].get('effort'), expected)
             self.assertEqual('effort' in seen[0], expected is not None)
+            # Every model call passes its own empty dict for the supplier's token counts; it is not the receipt.
+            self.assertEqual(seen[0]['usage_out'], {})
+            self.assertIsNot(seen[0]['usage_out'], seen[0]['receipt'])
 
 
 if __name__ == '__main__':

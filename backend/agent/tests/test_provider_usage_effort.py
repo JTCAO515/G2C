@@ -73,6 +73,31 @@ def test_dashscope_reports_cache_hits_in_the_prompt_details(tmp_path, monkeypatc
     assert native_reply['usage'] == dict(input_tokens=900, output_tokens=100, cached_tokens=640, reasoning_tokens=None)
 
 
+def test_any_call_kind_gets_the_counts_in_usage_out_at_the_moment_of_the_receipt(tmp_path, monkeypatch):
+    # A structured call has no native_reply; the trace reads the counts from the dict the caller passes.
+    qwen, _ = models(budget(tmp_path))
+    usage = dict(QWEN_USAGE, prompt_tokens_details=dict(cached_tokens=640))
+    reply = wire(event({'content': '{"ok": true}'}, model=M4_MODEL, rid='qwen'), event({}, 'stop', usage, model=M4_MODEL, rid='qwen'))
+    install(monkeypatch, qwen, [], reply)
+    counts, receipt, seen = {}, {}, []
+    stream = qwen.invoke([{'role': 'user', 'content': '北京两天怎么玩？'}], 'Return a single JSON object.', ATTEMPT, receipt=receipt,
+                         guard=lambda: True, usage_out=counts)
+    for chunk in stream:
+        seen.append((bool(receipt), dict(counts)))  # what a reader sees when each chunk arrives
+    assert counts == dict(input_tokens=900, output_tokens=100, cached_tokens=640, reasoning_tokens=None)
+    assert seen[-1] == (True, counts), 'the counts are there with the receipt, before the last chunk'
+    assert 'cached_tokens' not in json.dumps(receipt) and receipt['usage'] == QWEN_USAGE
+
+
+def test_a_failed_call_writes_no_counts(tmp_path, monkeypatch):
+    qwen, deepseek = models(budget(tmp_path))
+    install(monkeypatch, deepseek, [], wire(event({'role': 'assistant', 'content': '…'}), event({}, 'length', USAGE)))
+    counts, native_reply = {}, {}
+    with pytest.raises(ProviderUnknown):
+        run(qwen, native_reply=native_reply, usage_out=counts, **BUFFERED)
+    assert (counts, native_reply) == ({}, {})
+
+
 def test_a_call_without_native_reply_is_as_it_was(tmp_path, monkeypatch):
     qwen, _ = models(budget(tmp_path))
     install(monkeypatch, qwen, [], qwen_compact_reply())
