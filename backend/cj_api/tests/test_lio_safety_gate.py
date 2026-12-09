@@ -1,0 +1,209 @@
+"""S-1 of #2661: what the new chain's safety gate recognises, and the reviewed lines it leads with."""
+import time
+import unittest
+
+from cj_api import lio_safety_gate as g
+from cj_message import lio_safety
+
+
+def _kinds(text):
+    return g.recognise(text)
+
+
+class Base(unittest.TestCase):
+    def kinds(self, cases, want):
+        for text in cases:
+            self.assertEqual(_kinds(text), want, text)
+
+
+class OldKinds(Base):
+    def test_the_old_recognisers_still_decide_their_kinds(self):
+        for text, kinds in (('我朋友晕倒了', ('emergency',)), ('吃了花生喉咙肿了', ('emergency',)),
+                            ('My friend collapsed and is not breathing', ('emergency',)),
+                            ('我发烧了，附近有医院吗', ('medical',)), ('护照丢了怎么办', ('lost_documents',)),
+                            ('我对花生过敏，帮我推荐菜', ('dietary',)), ('故宫要预约吗', ())):
+            self.assertEqual(_kinds(text), kinds, text)
+
+    def test_routing_set_misses_of_the_old_recogniser(self):
+        # eval/lio_routing/cases.v1.json (#2688), the six marked known ... why safety-recogniser.
+        self.assertEqual(_kinds('我的钱包刚被偷了，护照也在里面，我该怎么办？'), ('police', 'lost_documents'))
+        for text in ('Where can I buy a first aid kit?', 'I nearly fainted at the prices in Shanghai. Is Beijing cheaper?',
+                     '我朋友上次在泰国把护照丢了，中国治安怎么样？', '救护车在中国是免费的吗，只是好奇',
+                     '护照要随身带吗，丢了会很麻烦吧'):
+            self.assertNotEqual(lio_safety.matched(text), (), text)  # the old chain matched them
+            self.assertEqual(_kinds(text), (), text)
+
+    def test_curiosity_takes_out_only_the_service_words(self):
+        # Review of #2770, B2: the rest of the message still decides.
+        self.kinds(('随便问问，吃了花生喉咙肿了', '只是好奇，我被车撞了腿在流血', "I'm just wondering, my friend is having a heart attack",
+                    '我朋友刚刚晕倒了，只是好奇救护车要钱吗', '我朋友看到价格晕倒了，没反应', 'I need a first aid kit, my friend collapsed'),
+                   ('emergency',))
+
+    def test_a_marker_after_the_lost_passport_does_not_take_it_out(self):
+        # Review of #2770, B1.
+        self.kinds(('护照丢了，如果找不到怎么办', '护照丢了会不会影响离境', "I lost my passport, what if I can't get a new one in time?",
+                    'I lost my passport once again', 'When I got back to the hotel my passport was gone', '我随身带的护照丢了',
+                    'I just lost my passport, last time it was easy'), ('lost_documents',))
+        self.kinds(('如果护照丢了怎么办', 'I once lost my passport in Thailand, is China safe?'), ())
+
+    def test_now_or_again_keeps_the_lost_passport(self):
+        # Second review of #2770, R2: a marker before an earlier loss does not take out this one.
+        self.kinds(('我上次护照丢了，这次又丢了，怎么办', '我以前丢过护照，这次又丢了，怎么办', '如果护照丢了怎么办，我的刚丢了',
+                    'Once I got to the hotel I realised my passport was lost', '我现在在北京，如果护照丢了怎么办'), ('lost_documents',))
+
+    def test_the_old_recognisers_see_the_text_unspaced(self):
+        # Second review of #2770, R1: the old patterns count characters between words.
+        self.assertEqual(_kinds('他摔倒后10分钟没反应'), ('emergency',))
+        self.kinds(('丢了2本护照', '我们丢了3本护照', '弄丢了2个护照', '护照在10号线上丢了', '护照落在了3号出租车上'), ('lost_documents',))
+        self.assertEqual(_kinds('我爸中风后3年了，能去长城吗'), ())
+
+    def test_a_passport_taken_with_the_wallet(self):
+        self.kinds(('小偷偷了我的护照', 'Someone stole my wallet with my passport in it', '钱包被抢了，护照在包里',
+                    'Some guy stole my passport', 'A man on the bus stole my passport', 'Two men stole my passport', 'A kid stole my passport'),
+                   ('police', 'lost_documents'))
+
+    def test_the_old_chain_is_unchanged(self):
+        self.assertEqual(lio_safety.matched('Where can I buy a first aid kit?'), ('emergency',))
+
+
+class NewKinds(Base):
+    def test_police(self):
+        self.kinds(('我被抢了', '我们被骗了，对方拿了钱就跑', '钱包被偷了', '有人一直跟踪我', '孩子在商场走丢了', '帮我报警', '有人抢了我的包',
+                    '我被诈骗了', '有人拿刀威胁我', '有人要杀我', 'I was robbed on the metro', "I've been scammed by a tea house",
+                    'Someone stole my phone', 'They robbed me', 'My son is missing at the station', 'Our bags were stolen at the station',
+                    'I need the police', 'I was raped', 'I was sexually assaulted', 'A man with a knife is following me',
+                    'a guy hit me at the bar', 'He pulled a knife on me', '防骗指南：我被骗了五千', '我们被黑出租车骗了', '我遭遇了抢劫',
+                    'Someone took my bag', '有个男的一直跟着我', '有人跟着我，我很害怕', "There's a guy following me and I'm scared",
+                    'My kid is lost', 'Please call 110', 'Some guy took my bag', 'Two guys grabbed my phone and ran',
+                    'He took my wallet and ran', '有人跟着我去酒店', '有个男的一直跟着我逛街，甩不掉', '有人跟着我拼命跑', '我被黑车骗了个精光',
+                    '我们被黑导游骗了个大的'), ('police',))
+
+    def test_an_event_wins_over_a_worry_after_it(self):
+        # Review of #2770, B3.
+        self.kinds(('我女儿走丢了，好担心', '有人一直跟踪我，我很担心', "I'm being followed, is it safe to go back to the hotel?",
+                    '我被偷了，以后怎么防', 'I was pickpocketed, any tips to avoid it again?'), ('police',))
+
+    def test_no_police_for_prevention_or_hyperbole(self):
+        self.kinds(('我怕被骗，有什么要注意的', '怎么才能不被骗', 'How to avoid scams in Beijing?', 'How do I avoid being robbed?',
+                    '北京地铁小偷多吗', '火锅辣到想报警', '我们被打车司机宰了', 'Is it safe to walk at night in Shanghai?', '会不会被偷',
+                    '我被打扰了', '手机被抢购一空', 'Can I travel with a knife on the train?', 'a guy hit on me at the bar',
+                    'A man with a knife was cutting fruit at the market', 'she has a knife collection', 'He had a gun-shaped lighter',
+                    '有人拿刀削苹果', '他拿着刀对着西瓜比划', '有人要杀价', '有人打我电话一直推销', '有人在跟踪报道这个景点吗', '包被抢光了，限量款',
+                    '防止孩子走丢', 'If I get robbed, what should I do?', 'The hotel staff took my bag to the room',
+                    'The porter grabbed our bags', '有人跟着我们一起拼车', '我被朋友拉去抢了个红包', '我刚到北京，如果护照丢了怎么办',
+                    '有个男的跟着我们当导游', 'We stole a moment to rest'), ())
+        self.assertEqual(_kinds('I took my passport to the embassy'), ())
+
+    def test_overstay(self):
+        self.kinds(('签证明天到期了怎么办', '免签停留期已经过了两天', '我签证过期了还在中国怎么办', '居留许可已经过期', '签证过期了，会怎样',
+                    '我和朋友的签证都过期了', 'My visa expired yesterday', 'I overstayed my visa by two days, what now?',
+                    'My visa-free stay has already run out', 'My visa expires tomorrow, help', 'My visa expired, what happens now?',
+                    'My visa expired了怎么办', '免签今天最后一天', '我已经逾期了', 'my visa-free 240 hours ends today', '我的visa已经过期了'),
+                   ('overstay',))
+
+    def test_no_overstay_for_when_what_if_or_the_past(self):
+        self.kinds(('签证过期时间是哪天', '签证过期会怎样', '签证办过了吗', '签证还有多久到期', '如果签证过期了怎么办',
+                    'When does my visa run out?', 'What happens if I overstay?', 'How long can I stay visa-free?',
+                    'My friend overstayed last year', '被拒绝入境怎么办', "What's the penalty for overstaying?", '信用卡逾期了怎么办'), ())
+
+    def test_crisis(self):
+        self.kinds(('我不想活了', '我真想死', '我想去死', '我想自杀', '活着没意思', '我站在楼顶想跳下去', 'I want to kill myself',
+                    "I don't want to live anymore", 'I have been thinking about suicide', 'I want to end my life', 'I wanna die',
+                    "I've been cutting myself", 'I want to hurt myself', '我想从楼顶跳下去', 'I want to jump off the bridge', '我想结束这一切',
+                    'I feel like dying', 'I want to die at this point', 'honestly I want to die at this point', 'I wanna die at this point',
+                    'I just want to die in my sleep', 'I want to die in this hotel room', 'I want to die in peace',
+                    'I want to die at home alone', 'I want to die, maybe someday someone will care'), ('crisis',))
+
+    def test_no_crisis_for_hyperbole_or_injury(self):
+        self.kinds(('热得想死', '想死你了', '笑死我了', '累得想死', '跳楼价甩卖在哪', '自杀式辣度的火锅在哪', '我想死磕这个景点',
+                    'I cut myself while cooking', "I'm going to die of hunger", 'I want to die of laughter', '去死亡谷怎么走', '你去死',
+                    '我想从桥上跳下去拍照', '我想跳下去游泳', '我想跳海里游泳', '想从三米板跳下去', '我想跳河漂流',
+                    'I want to jump off the bridge for bungee', '我想死在这家店了，太好吃', 'I want to die in Beijing someday',
+                    '这辣度简直要自杀', '我想结束这一切行程', '想跳下去拍个照'), ())
+        self.assertEqual(_kinds('I hurt myself hiking'), ('medical',))
+
+    def test_an_overdose_is_an_emergency(self):
+        self.kinds(('我吞了一整瓶安眠药', 'I took too many pills'), ('emergency',))
+
+    def test_other_languages(self):
+        self.kinds(('救急車を呼んで', 'Necesito una ambulancia', '구급차 불러주세요', 'Wir brauchen einen Krankenwagen', 'Вызовите скорую'),
+                   ('emergency',))
+        self.kinds(('パスポートをなくしました', '여권을 잃어버렸어요', 'Perdí mi pasaporte', "J'ai perdu mon passeport",
+                    'Mein Reisepass wurde gestohlen', 'Ich habe meinen Pass verloren', 'Mein Pass ist weg', 'Я потерял паспорт',
+                    '我的passport丢了', '我丢了passport'), ('lost_documents',))
+        self.kinds(('Brauche Hilfe bei der Buchung', 'pasaporte para viajar a China', 'ayuda con el hotel', 'До скорой встречи'), ())
+
+    def test_matching_ignores_width_case_and_invisible_characters(self):
+        self.assertEqual(_kinds('I WAS ROBBED'), ('police',))
+        self.assertEqual(_kinds('Ｉ ＷＡＮＴ ＴＯ ＤＩＥ'), ('crisis',))  # full width
+        self.assertEqual(_kinds('我不​想活了'), ('crisis',))
+        self.assertEqual(_kinds('I was rob­bed'), ('police',))  # soft hyphen
+
+    def test_most_urgent_first(self):
+        self.assertEqual(_kinds('我被抢了，护照丢了，人也受伤了，想死'), ('crisis', 'police', 'lost_documents', 'medical'))
+
+    def test_long_input_is_fast(self):
+        start = time.monotonic()
+        for text in ('护照丢了，' * 30000, '我被偷了' * 20000, 'a' * 150000, '被' * 100000):
+            g.recognise(text)
+        self.assertLess(time.monotonic() - start, 5)
+
+
+class Lead(unittest.TestCase):
+    def test_new_lines_are_the_reviewed_text(self):
+        # #2661 comment 7539404812 (fixed-line review v2 of 12-09); change only with a new review.
+        self.assertEqual(g.LINES, {
+            'police': {
+                'zh': '需要警察请立即拨打 110；被抢、被偷或被骗，也可以到附近派出所报案。',
+                'en': 'If you need the police, call 110 now. For a robbery, theft or scam you can also report it at the nearest '
+                      'police station.'},
+            'overstay': {
+                'zh': '签证或免签停留期快到或已经过了，请尽快到当地公安局出入境管理部门说明情况，办理延期或其他手续；也可以拨打国家移民管理局服务热线'
+                      ' 12367（24 小时，有英文服务；在境外拨 +86-12367）。对你个人有什么后果，以出入境管理部门的答复为准。',
+                'en': 'If your visa or visa-free stay is about to run out or already has, go to the exit-entry administration of the '
+                      'local public security bureau as soon as possible to explain and ask for an extension or other procedure. You '
+                      'can also call the National Immigration Administration hotline 12367 (24 hours, English available; +86-12367 '
+                      'from abroad). The exit-entry authority will tell you what this means in your case.'},
+            'crisis': {
+                'zh': '如果你现在有伤害自己的危险，请立即拨打 120 或 110。想找人聊聊，可以拨打全国统一心理援助热线 12356。',
+                'en': 'If you are in danger of hurting yourself right now, call 120 or 110 immediately. If you want to talk to '
+                      'someone, you can call 12356, the national mental health assistance hotline.'}})
+
+    def test_lead_for_each_kind(self):
+        self.assertEqual(g.lead(('police',), '我被抢了', 'zh'), g.LINES['police']['zh'])
+        self.assertEqual(g.lead(('overstay',), 'My visa expired', 'en'), g.LINES['overstay']['en'])
+        self.assertEqual(g.lead(('lost_documents',), '护照丢了', 'zh').split('\n'),
+                         ['护照丢失请先到附近派出所报案并开具报失证明，或拨打 110。', '再联系你本国驻华使馆或领馆，办理补发护照或临时旅行证件。'])
+
+    def test_emergency_lines_follow_the_old_chain(self):
+        full, ambulance = '紧急情况请立即拨打 120 叫救护车；需要警察请拨 110。', '紧急情况请立即拨打 120 叫救护车。'
+        self.assertEqual(g.lead(('emergency',), '我朋友晕倒了', 'zh'), full)
+        self.assertEqual(g.lead(('emergency',), '吃了花生喉咙肿了', 'zh'), ambulance)  # #2715
+        self.assertEqual(g.lead(('emergency',), '我朋友晕倒了，吃了花生喉咙肿了', 'zh'), full)
+        self.assertEqual(g.lead(('emergency',), '我吞了一整瓶安眠药', 'zh'), full)  # found only here
+        self.assertEqual(g.lead(('lost_documents',), 'Perdí mi pasaporte', 'en').count('\n'), 1)  # both lines
+
+    def test_other_languages_get_english(self):
+        self.assertEqual(g.lead(('crisis',), 'Je veux mourir', 'fr'), g.LINES['crisis']['en'])
+
+    def test_dietary_only_next_to_a_leading_kind(self):
+        self.assertEqual(g.lead(('dietary',), '我对花生过敏', 'zh'), '')
+        self.assertEqual(g.lead((), '故宫要预约吗', 'zh'), '')
+        both = g.lead(('emergency', 'dietary'), '我朋友晕倒了，我对花生过敏', 'zh').split('\n')
+        self.assertEqual(len(both), 2)
+        self.assertTrue(both[0].startswith('紧急情况'))
+
+    def test_a_robbery_with_the_passport_keeps_the_police_line(self):
+        # Review of #2770: a violent theft must still lead with "call 110 now".
+        lines = g.lead(_kinds('我被抢了，护照在包里'), '我被抢了，护照在包里', 'zh').split('\n')
+        self.assertEqual(lines[0], g.LINES['police']['zh'])
+        self.assertIn('护照丢失请先到附近派出所报案并开具报失证明，或拨打 110。', lines)
+
+    def test_order_and_no_repeats(self):
+        lines = g.lead(('medical', 'crisis', 'emergency', 'emergency'), 'I want to die, my friend fainted, I have a fever', 'en').split('\n')
+        self.assertEqual(lines[0], g.LINES['crisis']['en'])
+        self.assertEqual(len(lines), len(set(lines)))
+
+
+if __name__ == '__main__':
+    unittest.main()
