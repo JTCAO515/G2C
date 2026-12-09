@@ -1,6 +1,7 @@
 """评委：一轮一个调用，逐条回答通过 / 不通过（#2647）。
 
 评委看得到：本会话此前各轮（旅客原话与 Lio 回答）、本轮给 Lio 的资料（若有）、
+本轮 Lio 手里的资料（工具返回原文、事实卡、线路数据、已存记忆，从实际发给模型的请求里抽出，#2648），
 执行器记录的系统状态（记忆条目、保存 / 删除回执、确认卡和点了什么）、本轮旅客原话与回答。
 评委不看隐藏的人物设定，判据里需要的背景已写进问题。
 
@@ -15,6 +16,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 
 from eval.multiturn.categories import judge_question
+from eval.multiturn.evidence import render as render_evidence
 
 SYSTEM = (
     '你是旅行助手 Lio 的评测评委。逐条回答下面的判定问题，每条只能是 pass 或 fail，并给一句中文理由。'
@@ -46,6 +48,9 @@ def render(context, turn, answer, questions):
         lines.append(f"Lio：{item['answer'] or '（无正文）'}")
     if turn.get('fixture'):
         lines += ['## 本轮给 Lio 的资料', turn['fixture']['material'], f"界面：{turn['fixture']['tool']}"]
+    held = render_evidence(context.get('evidence'))
+    if held:
+        lines.append(held)
     lines += ['## 系统状态（执行器记录）', json.dumps(context['state'], ensure_ascii=False)]
     lines += ['## 本轮', f"旅客：{turn['user']}", f"Lio：{answer or '（无正文）'}", '## 判定问题']
     for q in questions:

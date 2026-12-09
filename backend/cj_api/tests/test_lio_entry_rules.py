@@ -231,7 +231,7 @@ class FullTables(unittest.TestCase):
         countries = {row['code']: row for row in RULES['countries']}
         visa_free = {code for code, row in countries.items() if any('visa-free' in key for key in row['policies'])}
         transit = {code for code, row in countries.items() if 'transit-240h' in row['policies']}
-        self.assertEqual((len(countries), len(visa_free), len(transit)), (65, 49, 57))
+        self.assertEqual((len(countries), len(visa_free), len(transit)), (65, 50, 57))
         self.assertEqual(visa_free - transit, {'AD', 'BH', 'KW', 'LI', 'OM', 'PE', 'SA', 'UY'})
         # Only an official unilateral notice (and the long-standing US row) says "otherwise get a visa".
         self.assertEqual({code for code, row in countries.items() if row['otherwise'] == 'visa_required'},
@@ -266,6 +266,23 @@ class FullTables(unittest.TestCase):
                     next(row for row in RULES['policies'] if row['kind'] == 'transit')['summary'][locale]))
                 self.assertIn('30', visa_free['summary'][locale])
                 self.assertTrue({row['url'] for row in visa_free['sources']} <= {url for _, _, url in reply.citations})
+
+    def test_brunei_visa_free_has_no_end_date(self):
+        # NIA FAQ, 2026-12-01: 50 countries incl. Brunei; no end date for Brunei, the other 49 to 2028-12-31.
+        brunei = next(row for row in RULES['policies'] if row['id'] == 'brunei-visa-free')
+        self.assertEqual((brunei['kind'], brunei['max_stay_days'], brunei['valid_until']), ('visa_free', 30, None))
+        country = next(row for row in RULES['countries'] if row['code'] == 'BN')
+        self.assertEqual((country['policies'], country['otherwise']), (['brunei-visa-free', 'transit-240h'], 'visa_required'))
+        for question, locale, name in (
+                ('我持文莱普通护照，来中国旅游 12 天，要签证吗？', 'zh', '文莱'),
+                ('I have a Brunei passport. Do I need a visa to visit China?', 'en', 'Brunei')):
+            with self.subTest(question=question):
+                reply = entry_reply(question, [], locale, TODAY, RULES)
+                self.assertIn(name, reply.text)
+                self.assertIn(brunei['summary'][locale], reply.text)
+                # No end date is the current official wording, not a promise.
+                self.assertIn('以官方为准' if locale == 'zh' else 'check the official sources', reply.text)
+                self.assertIn(brunei['sources'][0]['url'], {url for _, _, url in reply.citations})
 
     def test_an_unlisted_passport_gets_no_transit_inference(self):
         transit = next(row for row in RULES['policies'] if row['kind'] == 'transit')
