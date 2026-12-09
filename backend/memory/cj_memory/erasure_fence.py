@@ -103,7 +103,7 @@ class HistoryRuntimeRun(RuntimeRun):
     erasure_protocol=VERSION
     def __init__(self,original,references):
         super().__init__(original.owner,original.binding,original.principal,original.snapshot,original.payload,context=original.context,
-                         epoch_only=original.epoch_only)
+                         epoch_only=original.epoch_only,unavailable=getattr(original,"memory_unavailable",False))
         self.references=references
 
     def _check_additional(self,tx):

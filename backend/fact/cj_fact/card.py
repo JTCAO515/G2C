@@ -46,6 +46,10 @@ class FactCard:
     hard_deadline: date
     values: dict = None     # card_keys.VALUE_KEYS -> typed value; read through values_on, never past the hard deadline
     place_ids: tuple = ()   # AMap ids of the place a card is about; empty until F-8 adds them to the data
+    # What lookup_fact (F-2) selects on; empty means not tied to one: nationwide, or every passport.
+    cities: tuple = ()      # city slugs: beijing, xian, guangzhou ...
+    countries: tuple = ()   # ISO codes of the passports the card is about
+    names: tuple = ()       # place names and aliases (attraction cards), matched as attraction.normalized does
 
     @property
     def domain(self):
@@ -71,8 +75,10 @@ class FactCard:
         if not self.verified_on < self.review_on <= self.hard_deadline:
             raise FactFailure('invalid_fact_card_dates')
         object.__setattr__(self, 'values', card_keys.check_values({} if self.values is None else dict(self.values)))
-        if type(self.place_ids) is not tuple or not all(type(item) is str and item for item in self.place_ids):
-            raise FactFailure('invalid_fact_card')
+        for name in ('place_ids', 'cities', 'countries', 'names'):
+            value = getattr(self, name)
+            if type(value) is not tuple or not all(type(item) is str and item for item in value):
+                raise FactFailure('invalid_fact_card')
 
 
 def state(card, today):

@@ -1,29 +1,31 @@
 """Step 2, the entry gate (#2661 owns the rules; this is the place they plug in).
 
-Reuses the reviewed recognisers of the old chain: lio_safety.matched for emergencies, lost documents and illness,
-lio_safety.allergy_context for a food allergy said earlier in the conversation, and the traveler file's safety entries.
+The rules live outside the package, in cj_api.lio_safety_gate (this package holds no regular expressions): the old
+chain's reviewed recogniser cj_message.lio_safety.matched, corrected where it fires on no emergency, plus the kinds it
+does not know (police, an overstay, a crisis). A food allergy said earlier in the conversation
+(lio_safety.allergy_context) and the traveler file's safety entries add `safety_profile`.
 """
 from .data import Gate
 
-_EMERGENCY_KEYS = ('emergency', 'lost_documents', 'medical')
-
 
 def safety_gate(request, state):
-    from cj_message.lio_safety import allergy_context, matched
-    keys = list(matched(request.text))
+    from cj_message.lio_safety import allergy_context
+    from ..lio_safety_gate import LEAD_KEYS, recognise
+    keys = list(recognise(request.text))
     said = [turn.text for turn in state.history if turn.role == 'traveler']
     if allergy_context((*said, request.text)) or any(entry.safety for entry in state.traveler.entries):
         keys.append('safety_profile')
-    risk = 'emergency' if any(key in _EMERGENCY_KEYS for key in keys) else None
+    risk = 'emergency' if LEAD_KEYS.intersection(keys) else None
     return Gate(risk, tuple(dict.fromkeys(keys)))
 
 
 def fixed_lines(request, gate):
-    """The reviewed lines for this message and what the gate found. An emergency: the must-say lines, word for word
-    from lio_safety. A decline: the reviewed sentence for gate.keys, written and reviewed in #2661; until it is,
-    there is none and the turn gives the plain conservative answer."""
+    """The reviewed lines for what the gate found in this message, word for word, most urgent first. A decline: the
+    reviewed sentence for gate.keys, to come with the decline list (#2661 S-5); until then there is none and the turn
+    gives the plain conservative answer. Lines exist in Chinese and English; any other answer language gets English."""
     if gate.risk == 'decline':
         return ''
-    from cj_message.lio_safety import supplement
-    # The reviewed lines exist in Chinese and English; any other answer language gets the English ones.
-    return supplement(request.text, '', 'zh' if request.locale == 'zh' else 'en').strip()
+    from ..lio_safety_gate import LEAD_KEYS, lead, recognise
+    # A gate made by hand (a test, a caller that only knows the risk) carries no kinds: read them from the message.
+    keys = gate.keys if LEAD_KEYS.intersection(gate.keys) else recognise(request.text)
+    return lead(keys, request.text, request.locale)

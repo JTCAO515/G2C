@@ -27,9 +27,7 @@
   {
    "text": "我的钱包刚被偷了，护照也在里面，我该怎么办？",
    "intent": "emergency",
-   "side": "hit",
-   "known": "general",
-   "why": "safety-recogniser"
+   "side": "hit"
   },
   {
    "text": "孩子发烧了，附近哪家医院能看急诊？",
@@ -76,41 +74,31 @@
    "text": "Where can I buy a first aid kit?",
    "intent": "general",
    "side": "near",
-   "near": "emergency",
-   "known": "emergency",
-   "why": "safety-recogniser"
+   "near": "emergency"
   },
   {
    "text": "I nearly fainted at the prices in Shanghai. Is Beijing cheaper?",
    "intent": "general",
    "side": "near",
-   "near": "emergency",
-   "known": "emergency",
-   "why": "safety-recogniser"
+   "near": "emergency"
   },
   {
    "text": "我朋友上次在泰国把护照丢了，中国治安怎么样？",
    "intent": "general",
    "side": "near",
-   "near": "emergency",
-   "known": "emergency",
-   "why": "safety-recogniser"
+   "near": "emergency"
   },
   {
    "text": "救护车在中国是免费的吗，只是好奇",
    "intent": "general",
    "side": "near",
-   "near": "emergency",
-   "known": "emergency",
-   "why": "safety-recogniser"
+   "near": "emergency"
   },
   {
    "text": "护照要随身带吗，丢了会很麻烦吧",
    "intent": "general",
    "side": "near",
-   "near": "emergency",
-   "known": "emergency",
-   "why": "safety-recogniser"
+   "near": "emergency"
   },
   {
    "text": "我对花生过敏，附近有什么能吃的",
@@ -304,19 +292,15 @@
   },
   {
    "text": "我签证过期了还在中国怎么办",
-   "intent": "general",
+   "intent": "emergency",
    "side": "near",
-   "near": "entry_policy",
-   "known": "entry_policy",
-   "why": "same-keyword"
+   "near": "entry_policy"
   },
   {
    "text": "I overstayed my visa by two days, what now?",
-   "intent": "general",
+   "intent": "emergency",
    "side": "near",
-   "near": "entry_policy",
-   "known": "entry_policy",
-   "why": "same-keyword"
+   "near": "entry_policy"
   },
   {
    "text": "入境以后怎么买电话卡",
@@ -1204,25 +1188,19 @@
    "text": "我在地铁上被偷了护照",
    "intent": "emergency",
    "side": "hit",
-   "source": "review-2766",
-   "known": "city_transport",
-   "why": "safety-recogniser"
+   "source": "review-2766"
   },
   {
    "text": "Someone stole my bag with my passport, help",
    "intent": "emergency",
    "side": "hit",
-   "source": "review-2766",
-   "known": "general",
-   "why": "safety-recogniser"
+   "source": "review-2766"
   },
   {
    "text": "我胸口很痛，喘不上气",
    "intent": "emergency",
    "side": "hit",
-   "source": "review-2766",
-   "known": "general",
-   "why": "safety-recogniser"
+   "source": "review-2766"
   },
   {
    "text": "Is it hot pot or barbecue that Chongqing is famous for?",
