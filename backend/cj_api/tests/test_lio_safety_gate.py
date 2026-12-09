@@ -340,6 +340,21 @@ class Lead(unittest.TestCase):
         self.assertEqual(lines[0], g.LINES['police']['zh'])
         self.assertIn('护照丢失请先到附近派出所报案并开具报失证明，或拨打 110。', lines)
 
+    def test_a_kind_corrected_away_takes_no_line_from_another(self):
+        # #2814 review P2-1: the old recogniser still sees an emergency in "只是好奇"; its 120 and 110 line must not
+        # stand in for the report-to-the-police line of a passport lost today.
+        for text, locale in (('救护车在中国要钱吗，只是好奇。另外我护照刚丢了怎么办', 'zh'),
+                             ('Just curious, is the ambulance free? Also I lost my passport today, what now?', 'en')):
+            with self.subTest(text):
+                keys = _kinds(text)
+                self.assertEqual(keys, ('lost_documents',))
+                self.assertEqual(g.lead(keys, text, locale).split('\n'),
+                                 [line[locale] for _, line in next(r for r in lio_safety.REQUIREMENTS
+                                                                   if r.key == 'lost_documents').essentials])
+        # Both found, the emergency line says 110 already, as the old chain does.
+        both = g.lead(('emergency', 'lost_documents'), '我朋友晕倒了，护照也丢了', 'zh').split('\n')
+        self.assertEqual(both, ['紧急情况请立即拨打 120 叫救护车；需要警察请拨 110。', '再联系你本国驻华使馆或领馆，办理补发护照或临时旅行证件。'])
+
     def test_order_and_no_repeats(self):
         lines = g.lead(('medical', 'crisis', 'emergency', 'emergency'), 'I want to die, my friend fainted, I have a fever', 'en').split('\n')
         self.assertEqual(lines[0], g.LINES['crisis']['en'])
