@@ -94,7 +94,7 @@ struct LioMeView<Menu: View>: View {
                         LioSubscriptionView(language: language)
                     } label: {
                         HStack(spacing: 12) {
-                            icon("sparkles", tint: LioTheme.onVermilion, background: LioTheme.vermilion)
+                            LioMeRowIcon("sparkles")
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(language.text("Go2China plans", "Go2China 会员")).font(.headline)
                                 Text(language.text("Coming soon · free during the beta", "即将推出 · 内测期间免费"))
@@ -130,6 +130,8 @@ struct LioMeView<Menu: View>: View {
             }
             .lioPage()
             .navigationTitle(language.text("Me", "我的"))
+            // #2683: with the passport its own heading is the page's big title, so "Me" sits in the bar (no two titles).
+            .navigationBarTitleDisplayMode(LioRedesignFlags.current[.passport] ? .inline : .automatic)
             .lioNavigationBarBackground(alwaysVisible: false)
         }
         .tint(LioTheme.vermilion)
@@ -204,22 +206,13 @@ struct LioMeView<Menu: View>: View {
 
     private func row(_ title: String, symbol: String, detail: String) -> some View {
         HStack(spacing: 12) {
-            icon(symbol, tint: LioTheme.vermilion, background: LioTheme.surfaceSunken)
+            LioMeRowIcon(symbol)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.body)
                 Text(detail).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
             }
         }
         .frame(minHeight: 52)
-    }
-
-    private func icon(_ symbol: String, tint: Color, background: Color) -> some View {
-        Image(systemName: symbol)
-            .font(.body.weight(.semibold))
-            .foregroundStyle(tint)
-            .frame(width: 36, height: 36)
-            .background(background, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-            .accessibilityHidden(true)
     }
 }
 
