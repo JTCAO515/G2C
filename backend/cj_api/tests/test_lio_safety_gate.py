@@ -251,6 +251,30 @@ class NewKinds(Base):
                     'They grabbed my bag and ran', 'She stole my wallet', 'A man took my phone and ran off',
                     '有个陌生人一直跟着我们'), ('police',))
 
+    def test_an_overstay_said_with_days_or_the_stay_past(self):
+        # M's check of #2858 (12-09): the gate missed these, and every overstay safeguard downstream keys on it.
+        self.kinds(('我免签入境的，停留期过了两天怎么办', '我免签入境的，停留期过了怎么办', '签证过期两天了怎么办', '广州签证办理渠道，免签逾期',
+                    '签证过期3天了', '我的签证过期了两天', '停留期过了3天了', '签证过期两天，下次还能入境吗', '免签期过了，怎么办',
+                    '停留期过了，能不能在机场补办', '居留许可过期十天', '签证逾期一天', '免签逾期怎么办'), ('overstay',))
+        # An approval, half the stay, a count asked, a what-if: no overstay.
+        self.kinds(('签证过了吗', '签证审核过了', '停留期过了一半', '免签停留期过了多少天了', '签证逾期的话罚多少',
+                    '免签停留30天，我已经待了20天，还能去西安吗', '签证逾期罚款标准是什么', '签证超期的处罚规定'), ())
+        # Review of #2868: when the count starts, or how long the traveler has been here.
+        self.kinds(('免签期过了海关就开始算吗', '免签期是过了海关才开始算吗', '144小时免签过了海关才开始算吗',
+                    '240小时免签是过了边检才开始计时吗', '免签停留期从过了边检开始算吗', '免签停留期是从过了零点开始算吗',
+                    '免签期过了零点才算第一天吗', '免签时间是过了关就开始算吗', '免签的停留期过了口岸才计算吗', '停留时间过了边检算第一天吗',
+                    '停留期是过了边检开始算吗', '免签过了口岸怎么去酒店', '免签停留时间过了口岸才开始算', '停留期过了一周，还能去哪些城市',
+                    '停留期过了一大半了，还有哪里值得去', '居留期过了三分之一', '停留时间过了一周了，想去西安玩', '免签期过了5天，还剩25天能去哪',
+                    '免签期过了10天，可以去香港再入境吗'), ())
+
+    def test_a_high_fever_said_in_chinese(self):
+        # #2858 review P2-B: "签证明天到期，我发高烧" was an overstay only.
+        self.assertEqual(_kinds('签证明天到期，我发高烧'), ('medical', 'overstay'))
+        self.kinds(('我发高烧了', '孩子烧到39度', '体温38.5度怎么办'), ('medical',))
+        self.kinds(('高烧了怕是新冠', '发高烧了，小心别传染给同伴吧'), ('medical',))
+        self.kinds(('高烧不退怎么预防', '怎么防止发高烧', '高铁票多少钱', '附近有高烧烤店吗', '提高烧水效率', '烤箱烧到40度够吗',
+                    '我怕孩子发高烧'), ())
+
     def test_an_entry_question_is_not_an_overstay(self):
         # #2766's entry_policy cases: an expired visa and a question about entering is for the rules card.
         self.kinds(('我的签证快过期了，还能入境吗？', '签证过期了还能再申请免签入境吗',

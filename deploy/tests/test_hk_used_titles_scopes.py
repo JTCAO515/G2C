@@ -15,7 +15,7 @@ def mounted_scopes(tmp_path, monkeypatch, *, demo, typed_profiles):
     from cj_memory.epoch_projection import CurrentScopeEpochReader
     from cj_memory import typed_api
     from cj_api import local_lio_memory
-    from cj_trip import local_needs_app, local_manual_app, local_structured_read
+    from cj_trip import local_needs_app, local_manual_app, local_structured_read, local_reminder_read
     from deploy.hk import demo_login
     profile = dict(subjects=['self'], extents=['long_term'], context_ids=[], slots={
         'travel.pace': dict(kind='preference', collection_allowed=True, semantic_resolved=True)})
@@ -35,7 +35,8 @@ def mounted_scopes(tmp_path, monkeypatch, *, demo, typed_profiles):
     monkeypatch.setattr(configuration, 'register_assembly_erasure', lambda *args: None)
     for module, name in ((typed_api, 'register_typed_routes'), (local_needs_app, 'register_local_needs_routes'),
                          (local_manual_app, 'register_local_manual_routes'),
-                         (local_structured_read, 'register_local_structured_read_routes'), (demo_login, 'register_demo_login')):
+                         (local_structured_read, 'register_local_structured_read_routes'), (demo_login, 'register_demo_login'),
+                         (local_reminder_read, 'register_local_reminder_routes')):
         monkeypatch.setattr(module, name, lambda *args, **kwargs: None)
     monkeypatch.setattr(CurrentScopeEpochReader, 'for_api', lambda db, policy: None)
     built = []

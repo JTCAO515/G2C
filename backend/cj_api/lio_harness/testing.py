@@ -96,7 +96,10 @@ class ListTrace:
         self.records.append(trace)
 
 
-def ports(script, *, state=None, tools=None, table=None, programs=None, classify=None, memory_intent=None, writes=None):
+def ports(script, *, state=None, tools=None, table=None, programs=None, classify=None, memory_intent=None, writes=None,
+          shows_cards=True):
+    # shows_cards: True here, False on Ports itself. This test host draws ShowCards so the ask card tier stays covered;
+    # it says nothing about a real host, which shows cards only once it sets Ports.shows_cards (#2814 review P2-1).
     return Ports(state=FixedState(state), model=ScriptedModel(script), tools=tools or TableTools(table=table),
                  trace=ListTrace(), programs=programs or {}, classify=classify, memory_intent=memory_intent,
-                 writes=writes)
+                 writes=writes, shows_cards=shows_cards)
