@@ -329,7 +329,7 @@ def foreign_product_modules(modules=None, root=ROOT):
     found = []
     for name, module in list((sys.modules if modules is None else modules).items()):
         path = getattr(module, '__file__', None)
-        if not path or 'site-packages' in path:
+        if not path or 'site-packages' in path or 'dist-packages' in path:
             continue
         resolved = Path(path).resolve()
         if not any(f'/{d}/' in str(resolved) for d in PRODUCT_DIRS):

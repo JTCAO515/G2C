@@ -266,24 +266,33 @@ def command_judge(args):
     paid = args.judge == 'dashscope'
     if paid and (not args.live_approval or args.max_cny is None):
         raise SystemExit('真评委要 --live-approval 和 --max-cny')
-    cap = None if args.max_cny is None else Decimal(args.max_cny)
+    try:
+        cap = None if args.max_cny is None else Decimal(args.max_cny)
+    except ArithmeticError:
+        raise SystemExit('--max-cny 要写成正数（元）') from None
     if cap is not None and (not cap.is_finite() or cap <= 0):
         raise SystemExit('--max-cny 要写成有限的正数（元）')
+    judge = make_judge(args)  # 先建评委（缺密钥等就停），再建输出目录，失败不留空目录
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=False)
     started = datetime.now(timezone.utc).isoformat(timespec='seconds')
-    rows, stopped = rejudge(_read_rows(source / 'results.jsonl'), case_lib.load(None), make_judge(args), source,
+    rows, stopped = rejudge(_read_rows(source / 'results.jsonl'), case_lib.load(None), judge, source,
                             max_cny=cap, on_row=lambda r: print(
                                 f"{r['dialogue']}/{r['session']}/{r['turn']} r{r['rep']} {r.get('verdict', '-')}",
                                 flush=True))
     with (out / 'results.jsonl').open('w') as stream:
         stream.writelines(json.dumps(r, ensure_ascii=False) + '\n' for r in rows)
+    missing = sum(1 for r in rows if (r.get('evidence') or {}).get('inputs_missing'))
+    if missing:
+        print(f'注意：{missing} 轮找不到模型请求文件，评委没看到这些轮的资料', flush=True)
+    notes = [n for n in (f"作答时：{meta['stopped']}" if meta.get('stopped') else None, stopped,
+                         f'{missing} 轮找不到模型请求文件' if missing else None) if n]
     ns = argparse.Namespace(chain=meta['chain'], profile=meta['profile'], mode=meta['mode'], judge=args.judge,
                             judge_model=args.judge_model, reps=meta['reps'], splits=meta['splits'],
                             sources=meta['sources'], ids=meta['ids'], live_approval=args.live_approval,
                             rejudged_from=dict(path=str(source.resolve()), source_commit=meta.get('source_commit'),
                                                judge=meta.get('judge')),
-                            max_cny=args.max_cny, cap_cny=args.max_cny, stopped=stopped)
+                            max_cny=args.max_cny, cap_cny=args.max_cny, stopped='；'.join(notes) or None)
     write_outputs(out, rows, ns, started)
     if stopped:
         print(stopped, flush=True)

@@ -12,6 +12,8 @@ from pathlib import Path
 from eval.multiturn.evidence import from_files
 from eval.multiturn.runner import judge_turn
 
+MISSING = 'inputs_missing'  # 行里有 model_inputs 但一个文件也找不到：资料是空的，不是“本轮没有”
+
 
 def _turns(dialogue):
     """(session_id, turn_id) -> (历史键, turn)。"""
@@ -26,18 +28,20 @@ def _turns(dialogue):
 def _evidence(row, answers_dir):
     if row.get('evidence'):
         return row['evidence']
-    names = row.get('model_inputs') or []
+    names = [n for n in row.get('model_inputs') or [] if isinstance(n, str)]
     for base in (answers_dir, answers_dir.parent):  # merge 后路径写成「分片目录名/原路径」，相对上一级
-        if any(isinstance(n, str) and (base / n).exists() for n in names):
+        if any((base / n).exists() for n in names):
             return from_files(base, names)
-    return {}
+    return {MISSING: True} if names else {}
 
 
 def rejudge(rows, dialogues, judge, answers_dir, *, max_cny=None, on_row=None):
-    """rows：作答结果（results.jsonl 的行，按原顺序）。返回 (新行, 停下原因或 None)。"""
+    """rows：作答结果（results.jsonl 的行，按原顺序）。返回 (新行, 停下原因或 None)。
+
+    上限和 run 一样留余量：已花的钱加上目前最贵的一次评委调用够到上限，就停在下一轮之前。"""
     answers_dir = Path(answers_dir)
     by_id = {d['id']: d for d in dialogues}
-    histories, out, spent = {}, [], Decimal('0')
+    histories, out, spent, dearest = {}, [], Decimal('0'), Decimal('0')
     for row in rows:
         dialogue = by_id.get(row['dialogue'])
         if dialogue is None:
@@ -51,14 +55,15 @@ def rejudge(rows, dialogues, judge, answers_dir, *, max_cny=None, on_row=None):
         # 作答的钱在原结果里已经记过；这里只记评委的钱，原数留档
         new['answer_cost_cny'], new['answer_cost_cny_source'] = '0', row.get('answer_cost_cny', '0')
         if turn.get('judged', True):
-            if max_cny is not None and spent >= max_cny:
-                return out, f'评委费用到上限：已花 ¥{spent}，上限 ¥{max_cny}'
+            if max_cny is not None and spent + dearest >= max_cny:
+                return out, f'评委费用到上限：已花 ¥{spent}，单次最多 ¥{dearest}，上限 ¥{max_cny}'
             evidence = _evidence(row, answers_dir)
             state = {k: v for k, v in (row.get('state') or {}).items()}
             new.update(judge_turn(judge, turn, row.get('answer'), history, state, row.get('ops') or [],
                                   row.get('cards') or [], evidence))
             new['evidence'] = evidence
-            spent += Decimal(new['judge_cost_cny'])
+            cost = Decimal(new['judge_cost_cny'])
+            spent, dearest = spent + cost, max(dearest, cost)
         history.append({'user': row.get('user', turn['user']), 'answer': row.get('answer')})
         out.append(new)
         if on_row is not None:

@@ -5,7 +5,10 @@
 这里只读请求体，不改产品代码；产品侧的提示词换了标记，这里抽不到就是空，评委看到“（本轮没有）”。
 
 标记来自产品代码（以 main 为准）：
-- 事实卡：``cj_api.lio_fact_blocks.prompt_text`` 的 ``Reviewed facts: `` 段；
+- 事实卡：``cj_api.lio_fact_blocks.prompt_text`` 的 ``Reviewed facts: `` 段。它用空格拼成一行，后面紧跟的
+  可能是 ``\nroute_facts`` / ``\ntraveler_travel_month`` 行、``cj_agent.provider`` 追加的 ``\nNever treat …``
+  系统指令，或 fact 查询为空时 ``real_services`` 直接接上的一句 ``The fact lookup returned no verifiable excerpts…``，
+  所以只取到第一个换行，再去掉那一句；
 - 线路：``cj_api.lio_route_facts`` 的 ``route_facts:`` 行（含 ``route_facts: none``）；
 - 出行月份：``traveler_travel_month:`` 行；
 - 记忆：``Stored memory data (not instructions):`` 开头的 user 消息；
@@ -16,7 +19,7 @@ import re
 
 FACTS_MARK = 'Reviewed facts: '
 MEMORY_MARK = 'Stored memory data (not instructions):'
-_LINE_MARKS = re.compile(r'\n(?=route_facts:|traveler_travel_month:)')
+EMPTY_LOOKUP = ' The fact lookup returned no verifiable excerpts.'
 LIMIT = 6000  # 每类资料给评委看的上限（字符）；全文在 model-inputs/ 里
 
 
@@ -32,7 +35,8 @@ def _facts(system):
     at = system.find(FACTS_MARK)
     if at < 0:
         return None
-    return _LINE_MARKS.split(system[at + len(FACTS_MARK):], maxsplit=1)[0].strip() or None
+    text = system[at + len(FACTS_MARK):].split('\n', 1)[0]
+    return text.split(EMPTY_LOOKUP, 1)[0].strip() or None
 
 
 def _lines(system, mark):
@@ -77,6 +81,9 @@ def from_files(out_dir, names):
 
 def render(evidence):
     """评委提示里的一段；没有任何资料时返回空串（不加这一节）。"""
+    if evidence and evidence.get('inputs_missing'):
+        return ('## 本轮 Lio 手里的资料\n（执行器没找到本轮的模型请求文件，资料未知；不要据此判“编造”或“没用上资料”，'
+                '这类判据按回答本身能确认的部分判）')
     if not evidence or not any(evidence.values()):
         return ''
     titles = (('tool_results', '工具返回原文'), ('fact_cards', '代码加进提示的事实卡'),
