@@ -221,5 +221,73 @@ class Refused(unittest.TestCase):
             sc.parse(RAW.replace('"version": "safety-constraints.1",', '"version": "safety-constraints.1", "version": "x",'))
 
 
+
+class ItemCheckReview(unittest.TestCase):
+    """What the review of R's item check (#2670) and of #2750 found in the data."""
+
+    def pork(self, text, key='halal'):
+        return {(c.level) for c in C.food_conflicts(text, (key,)) if c.ingredient == 'pork'}
+
+    def test_unqualified_meat_in_a_chinese_dish_is_pork(self):
+        for dish in ('水煮肉片', '粉蒸肉', '卤肉饭', '肉丝炒面', '东北乱炖', '蚂蚁上树', '蟹粉小笼', 'twice-cooked meat', '青椒肉丝',
+                     '肉末茄子', '肉包子'):
+            self.assertTrue(self.pork('推荐 ' + dish), dish)
+        self.assertEqual(self.pork('螺蛳粉'), {'often'})
+        self.assertEqual(self.pork('Try the spring rolls'), {'often'})
+        # The longest word wins: beef, lamb, chicken, fish, crab and shrimp meat stay what they are; cinnamon, flesh
+        # of a fruit and succulents are no meat.
+        for text in ('牛肉面', '羊肉串', '鸡肉饭', '鱼肉', '蟹肉棒', '虾仁炒饭', '肉桂卷', '果肉饱满', '多肉植物', '清真牛肉拉面', '手抓羊肉'):
+            self.assertEqual(self.pork(text), set(), text)
+        self.assertIn('shellfish', {c.ingredient for c in C.food_conflicts('螺蛳粉', ('allergy:shellfish',))})
+
+    def test_vegetarian_dishes_named_after_meat(self):
+        for text in ('素鸡', '素鸭', '素火腿', '素肉', '鸡鸣寺素斋馆', '牛油果沙拉', '鸭梨', '鸡毛菜', '鸡枞菌'):
+            self.assertEqual(C.food_conflicts(text, ('vegetarian',)), (), text)
+        # Mock meat is soy, and 鱼香茄子 is often made with minced pork.
+        self.assertIn('soy', {c.ingredient for c in C.food_conflicts('素鸡', ('allergy:soy',))})
+        self.assertEqual(self.pork('鱼香茄子', 'vegetarian'), {'often'})
+
+    def test_no_stairs_is_not_stairs(self):
+        for text in ('全程无台阶，有无障碍电梯', 'step-free entrance, no stairs', '没有台阶，可以坐轮椅'):
+            self.assertEqual(C.activity_conflicts(text, ('wheelchair',)), (), text)
+        for text in ('有很多台阶', '需要爬楼梯'):
+            self.assertTrue(C.activity_conflicts(text, ('wheelchair',)), text)
+
+    def test_words_the_review_of_2750_listed(self):
+        self.assertEqual(conflicts('来一杯拿铁', 'allergy:dairy'), {('allergy:dairy', 'dairy', 'named', 'dairy')})
+        self.assertTrue(C.food_conflicts('a latte', ('allergy:dairy',)))
+        self.assertTrue(C.food_conflicts('冰激凌', ('allergy:dairy',)))
+        self.assertTrue(C.food_conflicts('巴旦木', ('allergy:tree_nut',)))
+        self.assertTrue(C.food_conflicts('roast geese', ('vegetarian',)))
+        self.assertTrue(C.activity_conflicts('we climbed the peak', ('no_stairs',)))
+        self.assertEqual(C.activity_conflicts("for safety's sake, prices climb in summer", ('no_stairs',)), ())
+
+    def test_review_of_2900(self):
+        # Beef, lamb, chicken and fish balls, slices and mince stay theirs: no pork word starts inside 牛肉 or 羊肉.
+        for text in ('牛肉丸', '鸡肉丸', '鱼肉丸', '羊肉丸子', '牛肉丝', '鸡肉丝', '牛肉片', '羊肉片', '羊肉馅', '牛肉馅', '牛肉末',
+                     '鸡肉末', '牛肉丝炒面', '鸡肉丝炒面', '牛肉末茄子', '素肉丝', '鸡胸肉', '牛腩肉', '肉眼牛排', '肉眼可见'):
+            self.assertEqual(self.pork(text), set(), text)
+        # A fish that smells good is still a fish; much meat is still meat.
+        for text in ('清蒸鱼香气扑鼻', '红烧鱼香辣入味', '鲈鱼香煎'):
+            self.assertTrue(C.food_conflicts(text, ('allergy:fish',)), text)
+        for text in ('很多肉', '汁多肉嫩', '更多肉类'):
+            self.assertTrue(self.pork(text), text)
+        self.assertTrue(C.activity_conflicts('you cannot avoid stairs here', ('wheelchair',)))
+        # A shop named after a place is not the activity; a restaurant at the top of a ropeway still is.
+        for text in ('楼梯口小面', '阶梯茶室', 'The Climbing Vine', '摩天轮下的烧烤', '索道下站旁的餐厅', '索道入口旁的面馆'):
+            self.assertEqual(C.activity_conflicts(text, ('wheelchair', 'no_heights', 'no_stairs')), (), text)
+        self.assertTrue(C.activity_conflicts('山顶索道餐厅', ('no_heights',)))
+        # A ropeway station restaurant may be at the top station (R, 12-09).
+        self.assertTrue(C.activity_conflicts('索道站餐厅', ('no_heights',)))
+        self.assertTrue(C.activity_conflicts('索道上站餐厅', ('no_heights',)))
+        # Round 2 of the #2900 review: the shop-name words do not swallow a real ride, and no meat word hides pork.
+        for text in ('天津之眼摩天轮下午人少', '坐摩天轮下来再去吃饭', '索道入口排队两小时', '到云谷索道入口排队上山'):
+            self.assertTrue(C.activity_conflicts(text, ('no_heights',)), text)
+        self.assertTrue(C.activity_conflicts('餐厅在二楼，从楼梯口上去', ('wheelchair',)))
+        for text in ('小炒肉麻辣鲜香', '酱肉麻花', '肉身饼', '骨肉相连', '带骨肉'):
+            self.assertTrue(self.pork(text), text)
+
+
+
 if __name__ == '__main__':
     unittest.main()
