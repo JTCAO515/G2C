@@ -125,5 +125,56 @@ def main(config):
     print('PASS without table 0070 it refuses chat_review_table_missing and creates nothing')
 
 
+def email_accounts(config):
+    """#2816: an email-sign-in account found by its identity digest; Apple/Google identities are never looked up."""
+    import hmac
+    connect = lambda: psycopg.connect(**config, autocommit=True)
+    key = bytes(range(32))
+    mac = lambda *parts: hmac.new(key, b'\x00'.join(p.encode('utf-8') for p in parts), hashlib.sha256).hexdigest()
+    E, G = scope_for(ISSUER, 'm4-synthetic-demo-eeeeeeeeeeee'), scope_for(ISSUER, 'm4-synthetic-demo-gggggggggggg')
+    with connect() as conn:
+        with conn.transaction():
+            for scope in (E, G):
+                conn.execute('INSERT INTO cj_message_scope(scope) VALUES(%s) ON CONFLICT DO NOTHING', (scope,))
+                conn.execute('INSERT INTO cj_signin_pool(scope) VALUES(%s)', (scope,))
+                conn.execute("UPDATE cj_signin_pool SET state='bound' WHERE scope=%s", (scope,))
+            conn.execute("INSERT INTO cj_signin_identity(provider,identity_digest,scope) VALUES('email',%s,%s)",
+                         (mac('email', 'e@example.com'), E))
+            # A Google account whose identity digest happens to be looked up: provider is not 'email', never found.
+            conn.execute("INSERT INTO cj_signin_identity(provider,identity_digest,scope) VALUES('google',%s,%s)",
+                         (mac('email', 'g@example.com'), G))
+            for scope in (E, G):
+                conn.execute('INSERT INTO cj_lio_chat_review_consent(scope,seq,state,consent_text_version,request_id) '
+                             "VALUES(%s,1,'granted',%s,'r-'||md5(%s))", (scope, V, scope))
+        before = rows(conn)
+
+    found = mac('email', 'e@example.com')
+    dry = tool.run(connect, found, False, True)
+    assert dry['outcome'] == 'would_withdraw' and dry['account_known'] is True and dry['applied'] is False, dry
+    assert dry['scope_digest'] == digest(E)[:12] and found not in json.dumps(dry) and found[:12] not in json.dumps(dry)
+    done = tool.run(connect, found, True, True)
+    assert done['outcome'] == 'withdrawn' and done['readback_ok'] is True and done['rows_after'] == 2, done
+    with connect() as conn:
+        after = rows(conn)
+        assert len(after) == len(before) + 1
+        assert [r[:4] for r in after if r[0] == E][-1] == (E, 2, 'withdrawn', V)
+        with conn.cursor() as cur:
+            exported = set(consent.consented_scopes(cur, V))
+        assert E not in exported and G in exported
+    print('PASS --email-identity: an email account is found by its identity digest, withdrawn, read back; output '
+          'carries the scope digest prefix only')
+
+    google = tool.run(connect, mac('email', 'g@example.com'), True, True)
+    assert google['outcome'] == 'no_record' and google['account_known'] is False and google['scope_digest'] is None
+    unknown = tool.run(connect, mac('email', 'nobody@example.com'), True, True)
+    assert unknown['outcome'] == 'no_record' and unknown['account_known'] is False and unknown['applied'] is False
+    with connect() as conn:
+        assert len(rows(conn)) == len(before) + 1
+    print('PASS --email-identity never finds an Apple/Google identity; an unknown address is account_known=false; '
+          'nothing more written')
+
+
 if __name__ == '__main__':
-    main(json.loads(Path(os.environ['CJ_E2E_CONNINFO']).read_bytes()))
+    conninfo = json.loads(Path(os.environ['CJ_E2E_CONNINFO']).read_bytes())
+    main(conninfo)
+    email_accounts(conninfo)
