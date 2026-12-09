@@ -157,6 +157,7 @@ struct LioSignInAWelcome: View {
                                             onSubmit: submitPassword)
                     helperRow
                     LioSignInAPrimary(title: LioSignInACopy.signIn(language), busy: busy,
+                                      busyTitle: LioSignInABusy.title(language),
                                       identifier: "lio.signin.a.submit", action: submitPassword)
                 }
                 .lioSignInEntrance(.fields)

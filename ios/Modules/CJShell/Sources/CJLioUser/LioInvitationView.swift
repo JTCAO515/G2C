@@ -55,6 +55,7 @@ public struct LioInvitationView<Settings: View>: View {
     @State private var passwordFlow: LioSignInARoute?
     /// Design A: the email typed on the welcome page, carried into register / reset after consent.
     @State private var pendingEmail = ""
+    @Environment(\.lioSignInHandoff) private var handoff
 
     public init(language: LioLanguage, isBusy: Bool, notice: String?,
                 onInvite: @escaping (String) -> Void, onRestore: @escaping () -> Void,
@@ -122,6 +123,22 @@ public struct LioInvitationView<Settings: View>: View {
         }
         .tint(LioTheme.vermilion)
         .onChange(of: code) { _, _ in invalidFormat = false }
+        // SPEC §10: signed in on a pushed page; back to the welcome page (fields as they were) for the hand-off.
+        .onChange(of: handoff?.returning == true) { _, back in
+            guard back else { return }
+            showingInvite = false
+            showingEmail = false
+            formalCode = nil
+            passwordFlow = nil
+        }
+        // A request that ends without signing in disarms the hand-off (#2567 review): an invitation or account
+        // check that came back with a notice, or going back to the welcome page from a pushed page.
+        .onChange(of: isBusy) { was, now in
+            if was, !now, notice != nil { handoff?.disarm() }
+        }
+        .onChange(of: onWelcomePage) { _, back in
+            if back { handoff?.disarm() }
+        }
         .sheet(item: $consent, onDismiss: { pendingPassword = nil }) { action in
             NavigationStack {
                 consentPage(action)
@@ -148,6 +165,8 @@ public struct LioInvitationView<Settings: View>: View {
                                   onRequest: request,
                                   onEdit: { formalFailure = nil },
                                   settings: AnyView(settings))
+                    // SPEC §10: no taps anywhere on the page while signing in.
+                    .allowsHitTesting(formal == nil || !(isBusy || formalBusy))
             }
         } else {
             LioSignInWelcome(language: language, notice: showingInvite ? nil : welcomeNotice,
@@ -299,13 +318,18 @@ public struct LioInvitationView<Settings: View>: View {
         }
     }
 
+    /// No page pushed over the welcome page.
+    private var onWelcomePage: Bool { !showingInvite && !showingEmail && formalCode == nil && passwordFlow == nil }
+
     private func agree(to action: Consent) {
         guard consent == action, !isBusy, !formalBusy else { return }
         consent = nil
+        // "Lio comes home" (SPEC §10): only a sign-in started on this page hands over to Chat.
+        handoff?.arm()
         switch action {
         case .invite:
             let invitation = code
-            guard LioInvitationInput.accepts(invitation) else { invalidFormat = true; return }
+            guard LioInvitationInput.accepts(invitation) else { invalidFormat = true; handoff?.disarm(); return }
             code = ""
             onInvite(invitation)
         case .continueAccount:
@@ -318,7 +342,7 @@ public struct LioInvitationView<Settings: View>: View {
         case .reset:
             passwordFlow = LioSignInARoute(flow: .reset, email: pendingEmail)
         case .password:
-            guard let password = formal?.password, let pending = pendingPassword else { return }
+            guard let password = formal?.password, let pending = pendingPassword else { handoff?.disarm(); return }
             pendingPassword = nil
             formalBusy = true
             Task {
@@ -326,20 +350,22 @@ public struct LioInvitationView<Settings: View>: View {
                 formalBusy = false
                 switch outcome {
                 case .code(let request): formalCode = request
-                case .failed(let reason): formalFailure = reason
-                case .signedIn, .cancelled: break
+                case .failed(let reason): formalFailure = reason; handoff?.disarm()
+                case .cancelled: handoff?.disarm()
+                case .signedIn: break
                 }
             }
         case .apple, .google:
-            guard let formal, let channel = action.channel else { return }
+            guard let formal, let channel = action.channel else { handoff?.disarm(); return }
             formalBusy = true
             Task {
                 let outcome = await formal.provider(channel)
                 formalBusy = false
                 switch outcome {
                 case .code(let request): formalCode = request  // 409: the email already holds an account
-                case .failed(let reason): formalFailure = reason
-                case .signedIn, .cancelled: break
+                case .failed(let reason): formalFailure = reason; handoff?.disarm()
+                case .cancelled: handoff?.disarm()
+                case .signedIn: break
                 }
             }
         }

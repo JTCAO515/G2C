@@ -9,8 +9,11 @@ struct DemoBetaRootView: View {
     @Environment(\.scenePhase) private var phase
     @State private var draftClearFailed = false
     @State private var medicalCardCleanupFailure: DevelopmentAccountRoot.LocalSupportSignOutFailure?
+    /// "Lio comes home" (SPEC §10, #2552): keeps the sign-in page over the new Chat while it hands over.
+    @State private var handoff = LioSignInHandoff()
     var body: some View {
-        Group {
+        ZStack {
+            Group {
             if root.finishingDemoCleanup {
                 NavigationStack { LioAccountDeletion(shell: shell, root: root) }
             } else if let trip = root.lioRetainedTrip {
@@ -70,7 +73,7 @@ struct DemoBetaRootView: View {
                                  scope: root.lioWakeScope, isCurrent: {
                     root.lioWakeScope == $0 && !root.finishingDemoCleanup
                 })
-            } else if root.accounts.isResuming {
+            } else if root.accounts.isResuming && !handoff.holdsSignIn {
                 LioSessionRecoveryView(language: shell.language.lio,
                                        showsRetry: root.accounts.state == .networkUnknown || root.accounts.state == .storageUnavailable,
                                        problem: root.lioSessionProblem,
@@ -79,12 +82,19 @@ struct DemoBetaRootView: View {
                                            root.accounts.resume()
                                        },
                                        signOut: signOut)
-            } else {
+            }
+            }
+            .lioSignInHandoffChat(handoff)
+            // The same page as before, kept in place (not rebuilt) while it hands over to Chat underneath.
+            if !root.finishingDemoCleanup
+                && ((root.lioRetainedTrip == nil && !root.accounts.isResuming) || handoff.holdsSignIn) {
                 DemoInviteView(shell: shell, accounts: root.accounts)
+                    .lioSignInHandoffPage(handoff)
             }
         }
+        .lioSignInHandoff(handoff, signedIn: root.lioRetainedTrip != nil, ceremony: wakeCeremonyShows)
         .lioEmergencySupportFallback(language: shell.language.lio,
-                                     enabled: root.lioRetainedTrip == nil || root.finishingDemoCleanup,
+                                     enabled: root.lioRetainedTrip == nil || handoff.holdsSignIn || root.finishingDemoCleanup,
                                      draftStorage: root.localSupportDraftStorage())
         .alert(shell.language.text("Couldn’t clear the help draft.", "暂时无法清空求助草稿。"),
                isPresented: $draftClearFailed) {
@@ -130,6 +140,12 @@ struct DemoBetaRootView: View {
             shell.language.text("Couldn’t clear the medical card.",
                                 "暂时无法清空医疗卡。")
         }
+    }
+
+    /// The first-sign-in wake ceremony shows instead of Chat (the hand-off then cross-fades).
+    private var wakeCeremonyShows: Bool {
+        guard LioRedesignFlags.current[.wake], let scope = root.lioWakeScope else { return false }
+        return LioWakeReceipt().shouldPresent(for: scope, enabled: true)
     }
 
     /// The `else` branch of `body`: the sign-in page.

@@ -342,6 +342,8 @@ struct LioSplashHost<Content: View>: View {
     @Environment(\.lioSplashStageDirector) private var staged
     @State private var avatar: CGRect?
     @Environment(\.scenePhase) private var phase
+    /// SPEC §10: with the hand-off on, the photo wall is drawn here so the hand-off's circle can be cut out of it.
+    @Environment(\.lioSignInHandoff) private var handoff
 
     init(language: LioLanguage, enabled: Bool = LioSplashFeature.enabledInBuild, @ViewBuilder content: () -> Content) {
         self.language = language
@@ -352,8 +354,9 @@ struct LioSplashHost<Content: View>: View {
     private var director: LioSplashDirector { staged ?? own }
 
     var body: some View {
-        // No splash (switch off, already played, another first screen): the page as it is, nothing wrapped around it.
-        if director.mode == .none {
+        // No splash (switch off, already played, another first screen) and no hand-off: the page as it is, nothing
+        // wrapped around it. The hand-off needs the hosted backdrop, which its circle is cut out of (SPEC §10).
+        if LioSplashHosting.passesThrough(splash: director.mode, handingOff: handoff != nil) {
             content.overlay(alignment: .topLeading) { probe }
         } else {
             splash
@@ -393,13 +396,16 @@ struct LioSplashHost<Content: View>: View {
                         LioSplashLaunchView(time: director.mode == .full ? t : 0)
                     }
                     ZStack {
-                        if director.hostsBackdrop {
+                        if LioSplashHosting.hostsBackdrop(splash: director.mode, handingOff: handoff != nil) {
                             LioSplashBackdrop(progress: director.mode == .full ? p : 1)
                                 .opacity(director.mode == .full ? LioSplashBridge.wall(t) : 1)
+                                .lioHandoffHole()
                         }
+                        if handoff != nil { LioHandoffClearNavigationHook() }
                         content
                             .environment(\.signInEntranceProgress, p)
-                            .environment(\.signInBackdropHosted, director.hostsBackdrop)
+                            .environment(\.signInBackdropHosted,
+                                         LioSplashHosting.hostsBackdrop(splash: director.mode, handingOff: handoff != nil))
                             .environment(\.lioSplashHead, director.mode == .full ? head : nil)
                             .environment(\.lioSplashFocusFirstField, director.focusFirstField)
                             .accessibilityHidden(director.state != .done)
@@ -765,6 +771,8 @@ private struct LioSignInEntranceModifier: ViewModifier {
         content
             .opacity(group.progress(progress))
             .offset(y: CGFloat(group.offset(progress)))
+            // "Lio comes home" (SPEC §10): the same groups leave in reverse order.
+            .modifier(LioHandoffExit(group: group.exit))
     }
 }
 
@@ -781,6 +789,8 @@ private struct LioSignInEntranceAvatarModifier: ViewModifier {
             .opacity(progress >= 1 ? 1 : LioSplashFades.avatar(progress))
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
             .preference(key: LioSplashAvatarFrameKey.self, value: frame)
+            // SPEC §10: the pulse, then the flight to Chat's top avatar.
+            .modifier(LioHandoffAvatar())
     }
 }
 
@@ -793,6 +803,8 @@ private struct LioSignInEntranceLanguageModifier: ViewModifier {
             .opacity(shown ? 1 : 0)
             .allowsHitTesting(shown)
             .animation(.easeIn(duration: LioSplashTimeline.languageFade), value: shown)
+            // SPEC §10 does not list it: leaves with the first group, like the SOS fallback.
+            .modifier(LioHandoffExit(group: .legal))
     }
 }
 #endif
