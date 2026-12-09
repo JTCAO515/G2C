@@ -9,8 +9,10 @@ import hashlib
 from . import VERSION
 from .compose import compose
 from .context import assemble
-from .facts import collect_cards
-from .failure import GiveConservative, conservative_text, decide
+from .facts import collect_cards_and_dropped
+from dataclasses import replace
+
+from .failure import GiveConservative, conservative, conservative_text, decide
 from .gate import fixed_lines, safety_gate
 from .intents import TABLE_VERSION
 from .loop import run_loop
@@ -18,7 +20,7 @@ from .packs import PACKS
 from .prompt import PROMPT_VERSION
 from .router import route_intent
 from .data import Reply, TurnResult
-from .verify import verify
+from .verify import enforced, trace_entry, verify
 
 
 def _about_lio(request, state):
@@ -69,30 +71,47 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         outcome = 'fixed' if lines else 'conservative'
         return _finish(ports, request, TurnResult('reply', reply, trace=dict(trace, outcome=outcome)))
     lead = fixed_lines(request, gate) if channel == 'fixed' else ''
-    cards = collect_cards(request, state, route)
+    cards, cards_dropped = collect_cards_and_dropped(request, state, route)
     context = assemble(request, state, route, ports.tools.definitions(), cards)
     trace.update(
         sections=[dict(number=s.number, name=s.name, chars=len(s.text), private=s.private,
                        sha256=hashlib.sha256(s.text.encode('utf-8', 'surrogatepass')).hexdigest(),
                        text=s.text) for s in context.sections],
-        prefix_key=context.prefix_key(), cards=[card.key for card in cards], calls=[], attempts=[])
-    attempt, effort, ran, sources = 0, None, [], []
+        prefix_key=context.prefix_key(), cards=[card.key for card in cards], cards_dropped=list(cards_dropped), calls=[], attempts=[])
+    attempt, effort, ran, failed, found, sources = 0, None, [], [], [], []
     while True:
-        draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran)
+        draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran,
+                         failed=failed, found=found)
         sources += draft.sources
         results = verify(draft, request, state, route, cards, disabled=disabled_checks)
-        problems = [problem for result in results for problem in result.problems]
+        problems = enforced(results)
         trace['attempts'].append(dict(steps=draft.steps, finish=draft.finish, tools=list(draft.tool_names),
-                                      checks=[dict(key=r.key, passed=r.passed, codes=[p.code for p in r.problems]) for r in results]))
+                                      checks=[trace_entry(result) for result in results]))
         if not problems:
             reply = compose(draft.text, lead=lead, draft_sources=sources, cards=cards)
             trace['outcome'] = 'answered' if attempt == 0 else 'answered_after_retry'
             break
-        action = decide(attempt, problems)
+        action = decide(attempt, problems, effort=effort or route.intent.effort)
         if isinstance(action, GiveConservative):
-            # A fixed lead already is the reviewed answer; without one the traveler gets the plain conservative text.
-            reply = compose('' if lead else conservative_text(request), lead=lead, cards=cards if lead else (), conservative=True)
             trace['outcome'] = 'conservative'
+            if lead:
+                # A fixed lead already is the reviewed answer; nothing is added to it.
+                reply = compose('', lead=lead, cards=cards, conservative=True)
+                trace['conservative_tier'] = 'fixed'
+                break
+
+            def recheck(text):
+                # Checked against every source of the turn, as the answer will cite them.
+                return enforced(verify(replace(draft, text=text, finish='stop', sources=tuple(sources)), request, state,
+                                       route, cards, disabled=disabled_checks))
+
+            fallback = conservative(request, state, route, replace(draft, sources=tuple(sources)), problems, cards, recheck=recheck)
+            # A trimmed answer keeps what it is based on (a policy answer cites its rules card); the official tier names
+            # the cards' channels. The card and plain tiers state nothing, so they cite nothing.
+            cited = cards if fallback.tier in ('trimmed', 'official') else ()
+            reply = compose(fallback.text, draft_sources=fallback.sources, cards=cited,
+                            conservative=True, show=fallback.cards)
+            trace['conservative_tier'] = fallback.tier
             break
         context = context.with_feedback(draft, action.feedback)
         effort = action.effort or effort
