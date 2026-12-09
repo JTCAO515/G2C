@@ -23,7 +23,8 @@ ROOT = Path(__file__).resolve().parents[2]
 CATALOGUE = ROOT / 'knowledge/travel/national.v1.json'
 SERVER_COPY = ROOT / 'backend/fact/cj_fact/travel_national.v1.json'
 VERSION = 'g2c-travel-knowledge.1'
-TOPICS = frozenset({'cross_border_rail_immigration', 'departure_tax_refund', 'rail_luggage', 'visa_free_stay_period'})
+TOPICS = frozenset({'cross_border_rail_immigration', 'departure_tax_refund', 'rail_luggage', 'stay_overstay',
+                    'visa_free_stay_period'})
 # S1 hosts only, each approved for these cards; see knowledge/travel/README.md.
 HOSTS = frozenset({'www.gov.cn', 'www.nia.gov.cn', 'kyfw.12306.cn', 'fgk.chinatax.gov.cn', 'www.highspeed.mtr.com.hk',
                    'se.china-embassy.gov.cn'})
