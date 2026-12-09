@@ -144,8 +144,9 @@ struct LioTimelineProbeTests {
 
     private func polling(_ backend: Backend, tuning: LioPollSchedule.Tuning = fast,
                          availability: LioProbeAvailability = LioProbeAvailability(), foreground: Flag? = nil,
-                         withProbe: Bool = true) -> LioAdaptivePolling {
+                         withProbe: Bool = true, budget: LioProbeBudget = LioProbeBudget()) -> LioAdaptivePolling {
         var adaptive = LioAdaptivePolling(tuning: tuning)
+        adaptive.probeBudget = budget
         if withProbe { adaptive.probe = { id in try await backend.probe(id) } }
         adaptive.probeAvailability = availability
         if let foreground { adaptive.isForeground = { foreground.current } }
@@ -319,6 +320,59 @@ struct LioTimelineProbeTests {
         for (earlier, later) in zip(reads, reads.dropFirst()) {
             #expect(earlier.duration(to: later) >= .milliseconds(29), "reads \(earlier.duration(to: later)) apart")
         }
+    }
+
+    /// #2635: a row the server never moves stops being probed at the limit; the ordinary full reads carry on.
+    @Test(.timeLimit(.minutes(1)))
+    func aRowStuckWithoutTextIsProbedOnlyUntilTheLimitThenFullReadsCarryOn() async throws {
+        var tuning = Self.fast
+        // Wide enough that a loaded CI runner still probes before it (the probe interval here is 2 ms).
+        tuning.probeLimit = .milliseconds(300)
+        // The probe never changes and the safety net is 30 s away, so before the limit only the first read happens.
+        let backend = Backend(pages: [.success(("", "sending"))], probes: [reading(0)])
+        let consumer = Task { await events(updates(backend, adaptive: polling(backend, tuning: tuning))) }
+        // Wait for reads that only the ordinary schedule makes, rather than for a fixed time (a loaded CI runner).
+        await Self.waitUntil { await backend.reads >= 4 }
+        let probes = await backend.probeCount, reads = await backend.reads
+        await Self.waitUntil { await backend.reads >= reads + 3 }
+        consumer.cancel()
+        _ = await consumer.value
+        #expect(reads >= 4, "full reads went on after the limit: \(reads)")
+        #expect(probes >= 1, "the probe ran before the limit: \(probes)")
+        #expect(await backend.probeCount == probes, "no probe after the limit")
+        #expect(await backend.reads >= reads + 3)
+    }
+
+    /// #2632: a new observation of the same stuck message (the App back in front, the chat screen taking over after the
+    /// send gave up) does not probe for another limit: the time counts per message. Another message is probed as before.
+    @Test(.timeLimit(.minutes(1)))
+    func aNewObservationOfTheSameStuckMessageDoesNotProbeAgainAfterTheLimit() async throws {
+        var tuning = Self.fast
+        tuning.probeLimit = .milliseconds(300)
+        let budget = LioProbeBudget()
+        let backend = Backend(pages: [.success(("", "sending"))], probes: [reading(0)])
+        let first = Task { await events(updates(backend, adaptive: polling(backend, tuning: tuning, budget: budget))) }
+        await Self.waitUntil { await backend.reads >= 4 }
+        first.cancel()
+        _ = await first.value
+        let probes = await backend.probeCount
+        #expect(probes >= 1, "the first observation probed: \(probes)")
+
+        let reads = await backend.reads
+        let second = Task { await events(updates(backend, adaptive: polling(backend, tuning: tuning, budget: budget))) }
+        await Self.waitUntil { await backend.reads >= reads + 3 }
+        second.cancel()
+        _ = await second.value
+        #expect(await backend.probeCount == probes, "the second observation of m1 sent no probe, only full reads")
+
+        // A different message has its own budget: it is probed again.
+        let other = Task {
+            await events(updates(backend, adaptive: polling(backend, tuning: tuning, budget: budget), waiting: [Data("m2".utf8)]))
+        }
+        await Self.waitUntil { await backend.probeCount > probes }
+        other.cancel()
+        _ = await other.value
+        #expect(await backend.probeCount > probes)
     }
 
     @Test(.timeLimit(.minutes(1)))

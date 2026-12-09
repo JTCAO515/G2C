@@ -41,6 +41,7 @@ struct DemoBetaRootView: View {
                    roadbookDirectory: trip.messages.lioRoadbookDirectory,
                    roadbookRelay: trip.lioRoadbookRelay,
                    menuRelay: trip.lioMenuRelay,
+                   journeyClient: trip.lioJourney,
                    tripHomeStore: trip.messages.lioTripHomeStore,
                    messageDirectory: trip.messages.lioMessageDirectory,
                    toolsDraftStorage: root.localSupportDraftStorage(),

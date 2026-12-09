@@ -422,6 +422,9 @@ private actor LioTimelineSession {
         }
     }
 
+    /// Failed timeline reads in a row after which an answer last seen in progress is no longer followed (#2444).
+    static let activeReadFailureLimit = 3
+
     nonisolated func observe(waiting: [Data], interval: Duration, window: Duration,
                              recoveryInterval: Duration? = nil,
                              adaptive: LioAdaptivePolling? = nil) -> AsyncStream<LioTimelineUpdate> {
@@ -437,13 +440,17 @@ private actor LioTimelineSession {
                 // probe decides when a full read happens. nil otherwise, and then nothing below changes.
                 var probing: LioProbeSchedule?
                 if let adaptive, adaptive.probe != nil, !adaptive.probeAvailability.isUnavailable {
-                    probing = LioProbeSchedule(adaptive.tuning, watching: waitingIDs)
+                    probing = LioProbeSchedule(adaptive.tuning, watching: waitingIDs,
+                                               alreadyUsed: adaptive.probeBudget.used(by: waitingIDs, at: start))
                 }
                 var lastFullRead: ContinuousClock.Instant?
                 var boundary: String?
                 var earlier: [(before: String, page: LioTimelinePage)] = []
                 var nextRefresh = 0
                 var knownActive = false
+                /// #2444: failed reads in a row. One failure says nothing about whether the answer is still being
+                /// written, so the last known activity carries over until `activeReadFailureLimit` reads fail.
+                var failedReads = 0
                 /// In the background nothing is requested; false when the observation was cancelled meanwhile.
                 func foreground() async -> Bool {
                     guard let adaptive else { return true }
@@ -523,6 +530,7 @@ private actor LioTimelineSession {
                             }
                         }
                         let timeline = earlier.isEmpty ? latest : LioTimelinePage(latest: latest, earlier: earlier.map(\.page))
+                        failedReads = 0
                         continuation.yield(.snapshot(timeline))
                         knownActive = latest.turns.contains(where: \.isActive)
                             || earlier.contains { $0.page.turns.contains { $0.isActive && waitingIDs.contains($0.id) } }
@@ -559,7 +567,8 @@ private actor LioTimelineSession {
                         } else {
                             continuation.yield(.failed(problem))
                         }
-                        knownActive = false
+                        failedReads += 1
+                        if failedReads >= LioTimelineSession.activeReadFailureLimit { knownActive = false }
                         lastFullRead = clock.now
                         if probeGated { probing?.fullReadFailed() }
                     }

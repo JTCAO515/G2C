@@ -1,6 +1,7 @@
 """多轮回归集与执行器的单元测试（#2647），不需要数据库和模型。"""
 from decimal import Decimal
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -406,3 +407,29 @@ class ProfileTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class EvalKeyTest(unittest.TestCase):
+    """评测只用百炼评测专用密钥 g2c-dashscope-eval，不碰现网那把（reminders 376）。"""
+
+    def test_no_code_under_eval_names_the_production_dashscope_key(self):
+        production = re.compile('g2c-' + r'dashscope(?![-\w])')  # 拼开写，免得本文件自己命中
+        root = Path(__file__).resolve().parents[2]  # eval/
+        hits = [f'{path.relative_to(root)}:{n}' for path in sorted(root.rglob('*.py'))
+                for n, line in enumerate(path.read_text().splitlines(), 1) if production.search(line)]
+        self.assertEqual(hits, [])
+
+    def test_judge_reads_the_eval_key_and_a_missing_key_stops_without_fallback(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        from eval.multiturn import __main__ as cli
+        from eval.multiturn import keychain as keychain_lib
+        asked = []
+
+        def missing(command, **_):
+            asked.append(command[command.index('-s') + 1])
+            return SimpleNamespace(returncode=44, stdout='')
+        with mock.patch.object(keychain_lib.subprocess, 'run', side_effect=missing):
+            with self.assertRaises(ValueError):
+                cli.make_judge(SimpleNamespace(judge='dashscope', judge_model='qwen-max'))
+        self.assertEqual(asked, ['g2c-dashscope-eval'])  # 只问了评测那把，读不到也没有再去读现网那把

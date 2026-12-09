@@ -133,9 +133,11 @@ struct LioRichItineraryView: View {
         Text(language.text("Viewing the map sends its area to Apple.", "查看地图时，Apple 会收到地图显示区域。"))
             .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
         Link(destination: URL(string: "https://www.apple.com/legal/internet-services/maps/")!) {
-            RunReadableText(text: language.text("Apple Maps legal information", "Apple 地图法律信息"), style: .caption)
+            RunReadableText(text: language.text("Apple Maps legal information", "Apple 地图法律信息"), style: .caption,
+                            color: LioTheme.porcelain)
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
         }
+        .lioExternalLink()
     }
 
     private var lodging: some View {

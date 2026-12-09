@@ -465,6 +465,38 @@ private struct ErasureWire: ClientTransport {
         #expect(second.server.requests.count == 1)
         #expect(lateModel.progress == nil && lateModel.original == nil && lateModel.state == .unconfigured)
     }
+    /// #2642: a progress read whose task is cancelled (the page closes, the scene goes inactive) used to return
+    /// without settling, leaving the model `.reconciling` for good: Done stayed grey and the sheet could not close.
+    @Test func cancelledProgressReadDoesNotLeaveTheModelBusy() async throws {
+        let f = try ErasureClientFixture(); defer { f.dispose() }
+        let model = try await model(f)
+        await model.perform(try #require(model.prepareSubmission(acknowledged: true)))
+        let before = try #require(model.prepareQuery())
+        #expect(model.state.isBusy)
+        let cancelledBeforeStart = Task { @MainActor in await model.perform(before) }
+        cancelledBeforeStart.cancel(); await cancelledBeforeStart.value
+        #expect(!model.state.isBusy && model.state == .unknown && model.knownStopped)
+        let during = try #require(model.prepareQuery())
+        var running: Task<Void, Never>?
+        f.server.after = { running?.cancel() }
+        running = Task { @MainActor in await model.perform(during) }
+        await running?.value
+        #expect(!model.state.isBusy && model.state == .unknown && !model.progressIsCurrent)
+        // The next read still works and settles normally.
+        await model.perform(try #require(model.prepareQuery()))
+        #expect(model.state == .known && model.progressIsCurrent)
+    }
+    @Test func cancelledInventoryLoadDoesNotLeaveTheModelBusy() async throws {
+        let f = try ErasureClientFixture(); defer { f.dispose() }
+        let model = try await model(f)
+        await model.perform(try #require(model.prepareSubmission(acknowledged: true)))
+        let work = try #require(model.prepareOriginals())
+        let task = Task { @MainActor in await model.perform(work) }
+        task.cancel(); await task.value
+        #expect(!model.state.isBusy)
+        await model.perform(try #require(model.prepareOriginals()))
+        #expect(model.originals.count == 1 && !model.state.isBusy)
+    }
     @Test func synchronousObservationReplacementOwnsTheWholeNewSlot() async throws {
         let f = try ErasureClientFixture(); defer { f.dispose() }
         let model = try await model(f)

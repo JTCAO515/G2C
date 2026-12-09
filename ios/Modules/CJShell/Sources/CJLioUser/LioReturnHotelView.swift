@@ -44,22 +44,38 @@ struct LioReturnHotelView: View {
                 NavigationLink {
                     LioShowCardsView(language: language, hotel: hotel, detailsStore: detailsStore)
                 } label: {
-                    Label(language.text("Show cards: front desk, pharmacy, restaurant…", "出示卡：前台、药店、餐厅……"),
-                          systemImage: "person.text.rectangle")
-                        .frame(maxWidth: .infinity, minHeight: 50, alignment: .leading)
-                        .padding(.horizontal, LioTheme.Spacing.md)
-                        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                    // #2682 R1: a navigation row like the other tools — the icon centred on the text, the text wrapping
+                    // in full, and a chevron.
+                    HStack(spacing: LioTheme.Spacing.sm) {
+                        Image(systemName: "person.text.rectangle")
+                            .foregroundStyle(LioTheme.porcelain)
+                            .accessibilityHidden(true)
+                        Text(language.text("Show cards: front desk, pharmacy, restaurant and more",
+                                           "出示卡：前台、药店、餐厅等"))
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(LioTheme.inkSecondary)
+                            .accessibilityHidden(true)
+                    }
+                    .padding(.horizontal, LioTheme.Spacing.md)
+                    .padding(.vertical, LioTheme.Spacing.sm)
+                    .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+                    .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                    .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("lio.return-hotel.show-cards")
             }
             .padding(LioTheme.Spacing.md)
         }
-        .background(LioTheme.paper)
+        // G1 (#2682): the Tools canvas. The tab bar stays, like on every other tool page; the tab reserves the band
+        // above it, so nothing here sits under the bar.
+        .lioPageCanvas()
         .foregroundStyle(LioTheme.ink)
         .navigationTitle(language.text("Back to Hotel", "回酒店"))
         .navigationBarTitleDisplayMode(.inline)
-        .lioHidesTabBar()
         .task {
             guard hotel == nil, let store else { return }
             do {
@@ -100,10 +116,13 @@ struct LioReturnHotelView: View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(language.text("Your hotel", "我住的酒店")).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
-                Text(hotel.place.name(in: language)).font(LioTheme.display(.title2).weight(.bold))
+                // R1 G4 (#2782, spec §3): the Chinese name on top, as the driver and the hotel's sign show it; the
+                // English one under it on English screens.
+                Text(hotel.place.nameZH).lioTypeface(.hanziTitle, text: hotel.place.nameZH)
+                    .accessibilityLabel(LioSpeech.chinese(hotel.place.nameZH))
                     .accessibilityIdentifier("lio.return-hotel.name")
-                if let secondary = hotel.place.secondaryName(in: language) {
-                    Text(secondary).font(.headline)
+                if language == .english, hotel.place.nameEN != hotel.place.nameZH {
+                    Text(hotel.place.nameEN).font(.headline)
                 }
                 if let address = hotel.place.address(in: language) {
                     Text(address).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
@@ -140,8 +159,10 @@ struct LioReturnHotelView: View {
             .buttonStyle(LioSecondaryButtonStyle())
             .accessibilityIdentifier("lio.return-hotel.driver")
             Button { sheet = .choose } label: {
+                // Ink: taking a taxi back is this card's one vermilion action (§2, #2682).
                 Text(language.text("Change hotel", "更换酒店"))
-                    .foregroundStyle(LioTheme.vermilion)
+                    .foregroundStyle(LioTheme.ink)
+                    .underline()
                     .frame(minHeight: 44)
                     .contentShape(Rectangle())
             }
