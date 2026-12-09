@@ -224,7 +224,7 @@ struct LioArrivalEntryView: View {
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 .contentShape(Rectangle())
             }
-            .foregroundStyle(LioTheme.vermilion)
+            .lioExternalLink()
             .accessibilityIdentifier("lio.arrival.card.official")
             if let notice = rules?.arrivalCard {
                 LioArrivalSources(language: language, sources: notice.sources, checkedAt: notice.checkedAt)
@@ -350,7 +350,7 @@ private struct LioArrivalSources: View {
                     .multilineTextAlignment(.leading)
                     .contentShape(Rectangle())
                 }
-                .foregroundStyle(LioTheme.vermilion)
+                .lioExternalLink()
             }
         }
         .accessibilityIdentifier("lio.arrival.sources")
