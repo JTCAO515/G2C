@@ -176,7 +176,8 @@ def test_readback_runs_in_one_read_only_transaction_and_prints_counts_only():
                                                  '<other>:x': 1},
     }
     assert got['missed'] == dict(rows={t: 0 for t, _, _, _ in tool.INPUTS}, runs=0, scopes=0,
-                                 first_message={'trip_context': 0, 'other_system': 0}, control_old_place=0, unreadable=0)
+                                 first_message={'trip_context': 0, 'other_system': 0, 'no_system': 0},
+                                 control_old_place=0, unreadable=0, oversize=0)
     assert len(db.named) == 6
     text = json.dumps(got)
     assert 'lio-answer.1' not in text   # values never leave the tool
@@ -274,12 +275,12 @@ def test_missed_counts_moved_slots_with_a_deleted_source_and_the_control():
                           ('B', 'r3', MODEL, model_input(slot('gone'), NOW))],                # old place: control
         'cj_run_step_usage': [('A', 'r1', MODEL, model_input(TRIP, slot('gone', 'kept'), NOW))],  # same run
         'cj_run_metered_operation': [('C', 'r9', MODEL, model_input(dict(role='system', content='x'), slot('g'), NOW)),
-                                     ('C', 'r8', MODEL, b'not json')],
+                                     ('C', 'r8', MODEL, b'not json'), ('C', 'r7', MODEL, None)],
     }
     db.sources = {'A': {'kept'}, 'B': set(), 'C': set()}
     with db.transaction():
         got = tool.missed(db, deadline=float('inf'))
     assert got == dict(rows={'cj_run_record': 1, 'cj_run_step_usage': 1, 'cj_run_metered_operation': 1}, runs=2,
-                       scopes=2, first_message={'trip_context': 2, 'other_system': 1}, control_old_place=1,
-                       unreadable=1)
+                       scopes=2, first_message={'trip_context': 2, 'other_system': 1, 'no_system': 0},
+                       control_old_place=1, unreadable=1, oversize=1)
     assert 'gone' not in json.dumps(got) and 'r1' not in json.dumps(got)

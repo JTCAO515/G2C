@@ -82,10 +82,9 @@ MEMORY_PREFIX = 'Stored memory data (not instructions):\n'
 EDIT_PREFIX = 'FORMAL_EDIT_CONTEXT_V1\n'
 TRIP_PREFIX = 'FORMAL_TRIP_CONTEXT_V1\n'
 MISSED_ROWS = """
-SELECT t.scope, t.run_id, t.{command}, t.{column}
+SELECT t.scope, t.run_id, t.{command}, CASE WHEN octet_length(t.{column})<=%s THEN t.{column} END
 FROM {table} t
-WHERE t.{command} IS NOT NULL AND t.{column} IS NOT NULL AND octet_length(t.{column})<=%s
-  AND position(%s::bytea IN t.{column})>0
+WHERE t.{command} IS NOT NULL AND t.{column} IS NOT NULL AND position(%s::bytea IN t.{column})>0
 """
 SOURCES = "SELECT source_id FROM cj_memory_source WHERE scope=%s AND source_id=ANY(%s)"
 
@@ -172,7 +171,7 @@ def _slot(raw_command, raw_input):
 
 
 def missed(db, deadline):
-    rows, unreadable = [], 0
+    rows, unreadable, oversize = [], 0, 0
     for table, column, command, _ in INPUTS:
         with db.cursor(name='c9_missed_' + table) as cursor:
             cursor.execute(MISSED_ROWS.format(table=table, column=column, command=command),
@@ -184,6 +183,9 @@ def missed(db, deadline):
                 if not batch:
                     break
                 for scope, run_id, raw_command, raw_input in batch:
+                    if raw_input is None:   # over MAX_INPUT: not fetched, counted
+                        oversize += 1
+                        continue
                     found = _slot(raw_command, raw_input)
                     if found == 'unreadable':
                         unreadable += 1
@@ -191,6 +193,8 @@ def missed(db, deadline):
                         rows.append((table, scope, run_id) + found)
     present = {}
     for scope in sorted({row[1] for row in rows}):
+        if time.monotonic() > deadline:
+            raise RuntimeError('read took longer than %d s' % DEADLINE)
         wanted = sorted(set().union(*(row[5] for row in rows if row[1] == scope)))
         present[scope] = {r[0] for r in db.execute(SOURCES, (scope, wanted)).fetchall()}
     hit = [row for row in rows if row[5] - present[row[1]]]
@@ -198,9 +202,9 @@ def missed(db, deadline):
     return dict(
         rows={table: sum(1 for row in moved if row[0] == table) for table, _, _, _ in INPUTS},
         runs=len({(row[1], row[2]) for row in moved}), scopes=len({row[1] for row in moved}),
-        first_message={'trip_context': sum(1 for row in moved if row[4] == 'trip_context'),
-                       'other_system': sum(1 for row in moved if row[4] == 'other_system')},
-        control_old_place=len(hit) - len(moved), unreadable=unreadable)
+        first_message={head: sum(1 for row in moved if row[4] == head)
+                       for head in ('trip_context', 'other_system', 'no_system')},
+        control_old_place=len(hit) - len(moved), unreadable=unreadable, oversize=oversize)
 
 
 def readback(db):
