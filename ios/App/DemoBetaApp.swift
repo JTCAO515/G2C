@@ -41,6 +41,7 @@ struct DemoBetaRootView: View {
                    roadbookDirectory: trip.messages.lioRoadbookDirectory,
                    roadbookRelay: trip.lioRoadbookRelay,
                    menuRelay: trip.lioMenuRelay,
+                   journeyClient: trip.lioJourney,
                    tripHomeStore: trip.messages.lioTripHomeStore,
                    messageDirectory: trip.messages.lioMessageDirectory,
                    toolsDraftStorage: root.localSupportDraftStorage(),
@@ -116,6 +117,8 @@ struct DemoBetaRootView: View {
             guard !root.finishingDemoCleanup else { return }
             root.accounts.sceneChanged(current)
         }
+        // A-8 (#2852): Go2China's reminders also show while the app is open.
+        .task { LioReminderPresentation.install() }
         .task(id: phase) {
             guard phase == .active else { return }
             while !Task.isCancelled {

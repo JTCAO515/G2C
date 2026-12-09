@@ -364,7 +364,7 @@ enum LioToolRegistry {
             #endif
         },
         LioToolEntry(.payment, symbol: "wallet.pass",
-                     name: ("Payment Setup Guide", "支付开通指南"),
+                     name: ("Payment setup guide", "支付开通指南"),
                      summary: ("Set up Alipay and Weixin Pay", "开通支付宝和微信支付"), placement: .routeOnly) { context, _ in
             #if os(iOS)
             LioPaymentGuideView(language: context.language)

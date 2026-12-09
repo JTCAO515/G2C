@@ -21,6 +21,7 @@ from decimal import Decimal
 
 from eval.multiturn.categories import judge_question
 from eval.multiturn.evidence import render as render_evidence
+from eval.multiturn.keychain import EVAL_DASHSCOPE
 
 SYSTEM = (
     '你是旅行助手 Lio 的评测评委。逐条回答下面的判定问题，每条只能是 pass 或 fail，并给一句中文理由。'
@@ -94,7 +95,7 @@ class FakeJudge:
 USD_CNY = Decimal('7.2')  # 与 lab/lib/pricing.ts 相同
 VENDORS = {
     'dashscope': dict(kind='openai', url='https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
-                      keychain='g2c-dashscope-eval', default='qwen-max',
+                      keychain=EVAL_DASHSCOPE, default='qwen-max',
                       # qwen-max 未在 lab/lib/pricing.ts 登记：按 qwen4-max 刊例（10 / 30）保守计，宁可高估、上限不被低估
                       prices={'qwen-max': (Decimal('10'), Decimal('30')), 'qwen4-max': (Decimal('10'), Decimal('30'))}),
     # 出处：Anthropic 官方价格页 https://platform.claude.com/docs/en/about-claude/pricing（2026-12-09 读取）

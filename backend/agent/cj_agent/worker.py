@@ -194,6 +194,7 @@ class RunWorker:
         self.history_adapter=history_adapter
         self.memory_run = None
         self.memory_given = None
+        self.lio_memory_status = None
         self.message_context=message_context
         self._publication_check=None
         self.edit_publisher=edit_publisher
@@ -463,10 +464,14 @@ class RunWorker:
             logging.getLogger('cj_usage.audit').info('LIO_SAFETY_CONTEXT_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
             return (text,)
 
-    def _memory_messages(self, binding, text):
+    def _memory_messages(self, binding, text, *, answer=False):
         """`memory_run.messages(text)`, through the consent and health/religion guard when CJ_LIO_MEMORY_GUARD=on
-        (#2084). Off: the same messages, and `memory_given` stays None."""
-        from cj_message.lio_plan_memory import guarded
+        (#2084). Off: the same messages, and `memory_given` stays None. For the answer (`answer=True`) the same
+        messages, and `lio_memory_status` for its prompt (#2626, CJ_LIO_MEMORY_STATUS; off it stays None)."""
+        from cj_message.lio_plan_memory import answer_guarded, guarded
+        if answer:
+            messages, self.memory_given, self.lio_memory_status = answer_guarded(self, binding, self.memory_run.messages(text))
+            return messages
         messages, self.memory_given = guarded(self, binding, self.memory_run.messages(text))
         return messages
 
@@ -655,6 +660,7 @@ class RunWorker:
             self.memory_run = (self.history_adapter.capture(binding) if self.memory_history
                                else self.memory.capture(binding))
             self.memory_given = None
+            self.lio_memory_status = None
             wrapper=_EditMemoryProvider if self.edit_publisher is not None else _MemoryProvider
             self.provider = wrapper(self.provider, self.memory_run)
         if self.needs_lease is not None and command['creation_intent'] == 'consider_trip':
@@ -686,7 +692,7 @@ class RunWorker:
                 state=self.runs.snapshot(binding)
             phase='answer_context'
             inputs = ([{'role': 'user', 'content': text}] if self.memory_run is None
-                      else self._memory_messages(binding, text))
+                      else self._memory_messages(binding, text, answer=True))
             if self.message_context is not None:
                 inputs=self.message_context.answer_messages(binding,inputs)
             message_refs=()
@@ -807,6 +813,23 @@ class RunWorker:
                     raise
                 except Exception as error:
                     logging.getLogger('cj_usage.audit').info('LIO_MEMORY_USED_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
+            if state.text.strip() and self.memory_run is not None:
+                # P-3 (#2643): every id this answer really handed the model (after the guard; none: an empty list), so a
+                # later answer context withholds only replies that may repeat a stopped item. Off unless
+                # CJ_LIO_MEMORY_MASK=on; a failure never touches the answer (the context then keeps the old rule).
+                try:
+                    from cj_memory.given import given_effect
+                    if self.memory_given is None:
+                        record = given_effect(self.memory_run)
+                    else:
+                        from cj_message.lio_plan_memory import kept_item
+                        record = given_effect(self.memory_run, keep=kept_item, given=bool(self.memory_given))
+                    if record is not None:
+                        state = self._event(binding, state, 'effect_committed', record)
+                except _NEVER_SWALLOWED:
+                    raise
+                except Exception as error:
+                    logging.getLogger('cj_usage.audit').info('LIO_MEMORY_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
             if split_layout and state.text.strip() and self.lio_memory is not None and hasattr(self.lio_memory, 'consent_prompt'):
                 # #1999 (M-1): the one-time "may Lio remember your preferences?" marker; code only, no model, nothing stored
                 # about the preference. A failure here never touches the answer.
