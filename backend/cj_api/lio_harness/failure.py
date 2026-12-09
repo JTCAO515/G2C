@@ -17,6 +17,7 @@ The turn is never thrown away and the RUN never fails because of a draft.
 from dataclasses import dataclass
 
 from .data import ShowCard
+from ..text_numbers import fold_numbers
 
 MAX_RETRIES = 1
 # One level down from the effort the failed attempt used. 'low' is the floor, and every row of intents.0 runs at 'low',
@@ -143,8 +144,6 @@ def trim(text, problems):
 
 
 _PHONE_CHARS = frozenset('0123456789 -+()/')
-# Full-width digits and letters (Ｅ１２３…) read as their ASCII forms before anything is looked for.
-_HALF = {code: code - 0xFEE0 for code in range(0xFF01, 0xFF5F)}
 _TOKEN_CHARS = frozenset('@._-')
 
 
@@ -164,9 +163,11 @@ def _spans(text, member, hide):
 def masked(text):
     """The traveler's message as it may go on a card for a stranger: a word with five or more digits (passport, ID,
     booking numbers), an email address, and a phone-like run with seven or more digits (spaces, dashes, slashes or
-    brackets between them) become ***. Full-width letters and digits count as their ASCII forms; everything that is not
-    hidden is shown exactly as written."""
-    norm = text.translate(_HALF)  # one character for one, so positions match
+    brackets between them) become ***. The search runs on `fold_numbers(text)` (#2881): full-width letters, any digit,
+    any whitespace and any dash count as their plain forms, and what shows nothing (format characters, combining marks,
+    Hangul fillers) inside a number does not split it. Everything that is not hidden is shown exactly as written, and
+    masked(masked(text)) == masked(text)."""
+    norm, origin = fold_numbers(text)
 
     def word(run):
         core = run.rstrip('.-_')  # a full stop after a number belongs to the sentence
@@ -179,6 +180,8 @@ def masked(text):
     for a, b in _spans(norm, lambda ch: ch in _PHONE_CHARS, phone):
         run = norm[a:b]
         hidden.append((a + len(run) - len(run.lstrip()), b - (len(run) - len(run.rstrip()))))
+    # Back to the original: a folded run [a, b) covers text[origin[a]:origin[b - 1] + 1], with anything dropped inside.
+    hidden = [(origin[a], origin[b - 1] + 1) for a, b in hidden if b > a]
     out, at = [], 0
     for a, b in sorted(hidden):
         if a < at:  # inside a span already hidden

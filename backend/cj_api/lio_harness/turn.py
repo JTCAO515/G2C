@@ -111,7 +111,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
             # the cards' channels. The card and plain tiers state nothing, so they cite nothing.
             cited = cards if fallback.tier in ('trimmed', 'official') else ()
             reply = compose(fallback.text, draft_sources=fallback.sources, cards=cited,
-                            conservative=True, show=fallback.cards)
+                            conservative=True, show=fallback.cards, trace=trace)
             trace['conservative_tier'] = fallback.tier
             break
         context = context.with_feedback(draft, action.feedback)
