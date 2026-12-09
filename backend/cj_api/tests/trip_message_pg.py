@@ -5,7 +5,7 @@ Trip content is a synthetic stored structured.1 fixture, not a real travel servi
 import base64
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
-from threading import Event
+from threading import Event, Thread
 import hashlib
 import json
 import os
@@ -274,10 +274,9 @@ def exercise(auth,conninfo):
                 except psycopg.errors.InsufficientPrivilege:pass
                 else:raise AssertionError('immutable references granted runtime mutation')
         # #2789 lock order. Journey writes take the NEEDS writer fence, then the Trip scope FOR UPDATE (ADR-0014).
-        # A formal send.3 locks the Trip scope FOR SHARE and must never wait on the NEEDS fence after that: it
-        # binds no NEEDS (creation_intent none). With the fence held elsewhere it completes, and the holder then
-        # gets the Trip FOR UPDATE. Adding NEEDS work to this transaction must take the fence before the Trip.
-        from threading import Thread
+        # Hold the NEEDS fence elsewhere and send a formal send.3: it either completes without the fence (today:
+        # it binds no NEEDS) or waits on it before touching the Trip. Either way the holder must still get the
+        # Trip scope FOR UPDATE; a send that held the Trip row while waiting on NEEDS would deadlock here.
         from cj_message.needs_binding import needs_scope_for
         ns=needs_scope_for(scope)
         with psycopg.connect(**config) as admin:
@@ -294,15 +293,21 @@ def exercise(auth,conninfo):
             holder.execute('SELECT pg_advisory_xact_lock(public.cj_needs_fence_key(%s))',(ns,))
             racer=Thread(target=lambda:sent.update(response=client.post('/v3/messages',content=ordered,
                 headers={**headers['alice'],'Content-Type':'application/octet-stream'})))
-            racer.start();racer.join(20)
-            assert not racer.is_alive(),'send.3 waited on the NEEDS fence'
-            assert harness.expect(sent['response'],200)['receipt']['message_id']=='lock-order'
+            racer.start()
+            with psycopg.connect(**config,autocommit=True) as watcher:
+                for _ in range(200):   # until the send is done or parked on the NEEDS fence
+                    parked=watcher.execute("SELECT count(*) FROM pg_locks WHERE locktype='advisory' AND NOT granted "
+                                           "AND pid<>%s",(holder.info.backend_pid,)).fetchone()[0]
+                    if parked or not racer.is_alive():break
+                    time.sleep(0.02)
             holder.execute("SET LOCAL lock_timeout='3s'")
             holder.execute('SELECT scope FROM cj_trip_scope WHERE scope=%s FOR UPDATE',(trip_scope_for(scope),))
         finally:
             holder.rollback();holder.close()
-        print('PASS #2789: with the NEEDS writer fence held (journey order), a formal send.3 completes without it '
-              'and the holder then gets the Trip scope FOR UPDATE')
+        racer.join(30)
+        assert not racer.is_alive() and harness.expect(sent['response'],200)['receipt']['message_id']=='lock-order'
+        print('PASS #2789: with the NEEDS writer fence held (journey order), a formal send.3 never holds the Trip '
+              'scope while waiting on NEEDS; the holder gets the Trip scope FOR UPDATE and the send then completes')
         with psycopg.connect(**config) as admin:
             assert admin.execute('SELECT count(*) FROM cj_message_receipt WHERE message_id IN (%s,%s,%s,%s)',('foreign','stale','item','day')).fetchone()[0]==0
             try:
