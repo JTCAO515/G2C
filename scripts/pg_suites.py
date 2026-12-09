@@ -1002,6 +1002,14 @@ def group_roadbook_cache():
 GROUPS.update(roadbook_cache=group_roadbook_cache)
 
 
+def group_multiturn_local():
+    """#2647: multi-turn regression executor against the local product chain, fixture model only."""
+    return script('eval/multiturn/tests/local_chain_pg.py')
+
+
+GROUPS.update(multiturn_local=group_multiturn_local)
+
+
 # CI minutes per group: median of ci runs 45380910374, 45390074551 and 45418513962 on
 # 2026-11-24 (ubuntu-latest, eatmydata; the last one with two lanes per runner). Groups under 0.2
 # minutes are left to DEFAULT_MINUTES. Used only to balance --shard; every group still runs on
@@ -1037,6 +1045,8 @@ MINUTES = {
     'lio_pipeline_replan': 4.0,
     # #2540: local run 0.49 min (scrypt at 128 MiB per hash dominates). Refresh from CI.
     'signin_password': 0.5,
+    # #2647: local run 2 cases x 2 switch groups about 0.6 min. Refresh from CI.
+    'multiturn_local': 0.6,
     # #1883 user admin P1: estimate (no scrypt, a few statements). Refresh from CI.
     'signin_admin': 0.3,
     # #1883 user admin P3: estimate (a few second-long sleeps for the clock-raised floors). Refresh from CI.
