@@ -9,7 +9,7 @@ import hashlib
 from . import VERSION
 from .compose import compose
 from .context import assemble
-from .facts import collect_cards
+from .facts import collect_cards_and_dropped
 from .failure import GiveConservative, conservative_text, decide
 from .gate import fixed_lines, safety_gate
 from .intents import TABLE_VERSION
@@ -52,7 +52,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     state = ports.state.load(request)
     gate = safety_gate(request, state)
     route = route_intent(request, state, gate, classify=ports.classify, memory_intent=ports.memory_intent)
-    trace = _trace(request, gate, route)
+    trace = dict(_trace(request, gate, route), stretch=None if state.stretch is None else state.stretch.as_trace())
     channel = route.intent.channel
     if channel == 'legacy':
         return _finish(ports, request, TurnResult('declined', reason='legacy_intent', trace=dict(trace, outcome='declined')))
@@ -62,14 +62,20 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         if reply is None:
             return _finish(ports, request, TurnResult('declined', reason='no_program', trace=dict(trace, outcome='declined')))
         return _finish(ports, request, TurnResult('reply', reply, trace=dict(trace, outcome='program')))
-    lead = fixed_lines(request) if channel == 'fixed' else ''
-    cards = collect_cards(request, state, route)
+    if channel == 'fixed_only':
+        # No model call. Without a reviewed sentence the traveler still gets an answer, the conservative one.
+        lines = fixed_lines(request, gate)
+        reply = Reply(lines, conservative=False) if lines else Reply(conservative_text(request), conservative=True)
+        outcome = 'fixed' if lines else 'conservative'
+        return _finish(ports, request, TurnResult('reply', reply, trace=dict(trace, outcome=outcome)))
+    lead = fixed_lines(request, gate) if channel == 'fixed' else ''
+    cards, cards_dropped = collect_cards_and_dropped(request, state, route)
     context = assemble(request, state, route, ports.tools.definitions(), cards)
     trace.update(
         sections=[dict(number=s.number, name=s.name, chars=len(s.text), private=s.private,
                        sha256=hashlib.sha256(s.text.encode('utf-8', 'surrogatepass')).hexdigest(),
                        text=s.text) for s in context.sections],
-        prefix_key=context.prefix_key(), cards=[card.key for card in cards], calls=[], attempts=[])
+        prefix_key=context.prefix_key(), cards=[card.key for card in cards], cards_dropped=list(cards_dropped), calls=[], attempts=[])
     attempt, effort, ran, sources = 0, None, [], []
     while True:
         draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran)

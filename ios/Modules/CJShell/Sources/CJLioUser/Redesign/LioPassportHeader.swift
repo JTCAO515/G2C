@@ -156,7 +156,8 @@ struct LioPassportHeader: View {
                                     // One word ("Nanluoguxiang") shrinks on one line; several words wrap at spaces.
                                     // The scale factor sits inside lioTypeface, whose own factor would win otherwise.
                                     .minimumScaleFactor(0.7)
-                                    .lineLimit(stop.nameEN.contains(" ") ? 2 : 1)
+                                    // R1 (#2782): at accessibility sizes no limit, so a long word wraps rather than ends in "…".
+                                    .lineLimit(dynamicType.isAccessibilitySize ? nil : (stop.nameEN.contains(" ") ? 2 : 1))
                                     .lioTypeface(.meta)
                                     .foregroundStyle(LioTheme.inkSecondary)
                                     .multilineTextAlignment(.center)

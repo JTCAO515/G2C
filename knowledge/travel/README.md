@@ -1,6 +1,6 @@
 # 全国出行事实卡
 
-Lab ①（#2435）：Lab 实测跨境、入境类问题的低分题缺的是事实，这里放 4 张全国通用的卡。内容由内容线（C7）按 COLLECTION-STANDARD 核对，对话线接进 Lio 的回答提示词。
+Lab ①（#2435）：Lab 实测跨境、入境类问题的低分题缺的是事实，这里放全国通用的卡。内容由内容线（C7）按 COLLECTION-STANDARD 核对，对话线接进 Lio 的回答提示词。
 
 - `national.v1.json`（`g2c-travel-knowledge.1`）：结构和 `knowledge/business/` 相同，每条有 `id`、`topic`、中英文标题和正文、官方来源 `source_urls`、核对日 `checked_on`、复核期限 `expires_on`。全国通用，没有 `city`，`id` 以 `travel.` 开头。
 - `validate.py`：严格校验，规则和商务目录一样：未知或重复的键、主题、中英文缺失、复核期限 1–90 天，来源必须是下表 hostname 上的具体 https 页面。CI 由 `backend/tests/test_travel_knowledge.py` 运行。校验不读系统时钟。
@@ -13,8 +13,11 @@ Lab ①（#2435）：Lab 实测跨境、入境类问题的低分题缺的是事�
 | `departure_tax_refund` | `travel.departure-tax-refund` 离境退税（起退 200 元、同店同日、90 天） | 离境退税最低买多少；tax refund when leaving |
 | `rail_luggage` | `travel.rail-luggage` 高铁行李 | 高铁行李能带多重；suitcases on the train |
 | `visa_free_stay_period` | `travel.visa-free-stay-periods` 免签停留期各自计算（官方没有写可以相加） | 免签能待多久；30 天和 240 小时能不能叠加 |
+| `stay_overstay` | `travel.stay-overstay` 停留期快到期或已逾期怎么办（F-8 #2740，风险 high） | 签证快到期怎么办；我逾期了 |
 
 只问「要不要签证」「我能不能免签」不会命中免签卡：这张卡只讲停留期怎么算，不判断谁有资格。
+
+逾期卡只供新链路使用：overstay 行由安全护栏触发，M 线接入后带上这张卡。旧链路的 `lio_fact_blocks` 没有为它加问句规则，所以旧链路的回答不变。卡里不写免签资格、不写可停留天数、不写罚款金额。
 
 ## 口径
 

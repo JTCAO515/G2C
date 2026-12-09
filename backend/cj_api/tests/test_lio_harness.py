@@ -260,7 +260,7 @@ class SevenSections(unittest.TestCase):
         for earlier, later in (('Today in China: 2026-12-09. Confirmed destination: 上海 (310000).', 'Noted during this chat:'),
                                ('- prefers window seats', 'Status lines:'),
                                ('- trip_save (Shanghai day 1): submitted, result not known yet', 'Task note'),
-                               ('Task note', 'Answer now: the traveler\'s last message above — "Will it rain tomorrow?"')):
+                               ('Task note', "Answer now: the traveler's message just before this note")):
             self.assertLess(tail.index(earlier), tail.index(later))
         self.assertTrue(tail.endswith('Missing: nothing required'))
         self.assertEqual(context.history_messages, 4)
@@ -339,7 +339,7 @@ class Turn(unittest.TestCase):
         self.assertEqual([tool['function']['name'] for tool in request.tools], list(intents.TOOL_NAMES))
         trace = wired.trace.records[0]
         self.assertEqual((trace['chain'], trace['prompt'], trace['intents'], trace['outcome']),
-                         ('harness.0', 'lio-system.1', 'intents.0', 'answered'))
+                         ('harness.0', 'lio-system.1', intents.TABLE_VERSION, 'answered'))
         self.assertEqual(trace['route']['intent'], 'general')
         json.dumps(trace)  # the whole record is plain JSON
 
@@ -424,8 +424,37 @@ class Turn(unittest.TestCase):
         from cj_message.lio_safety import supplement
         text = 'I lost my passport in a taxi'
         other = TurnRequest('run-1', 'scope-1', 'message-1', text, 'ko', DAY)
-        self.assertEqual(fixed_lines(other), supplement(text, '', 'en').strip())
-        self.assertTrue(fixed_lines(other))
+        self.assertEqual(fixed_lines(other, Gate('emergency')), supplement(text, '', 'en').strip())
+        self.assertTrue(fixed_lines(other, Gate('emergency')))
+
+    def test_a_declined_request_gets_the_reviewed_sentence_and_no_model_call(self):
+        """#2661: the gate turns a request down; the answer is the reviewed sentence, word for word."""
+        from unittest import mock
+        declined = Gate('decline', ('some_key',))
+        with mock.patch('cj_api.lio_harness.turn.safety_gate', return_value=declined), \
+                mock.patch('cj_api.lio_harness.turn.fixed_lines', return_value='I can’t help with that.') as lines:
+            wired = ports([])
+            result = handle_turn(ask('anything at all'), wired)
+        self.assertEqual((result.reply.text, result.reply.conservative, wired.model.requests), ('I can’t help with that.', False, []))
+        self.assertEqual(lines.call_args.args[1], declined)
+        self.assertEqual((result.trace['route']['intent'], result.trace['route']['channel'], result.trace['route']['by'],
+                          result.trace['outcome']), ('decline', 'fixed_only', 'gate', 'fixed'))
+        self.assertEqual(len(wired.state.committed), 1)
+        # Until #2661 writes the sentence there is none: the traveler gets the conservative answer, still without a model call.
+        with mock.patch('cj_api.lio_harness.turn.safety_gate', return_value=declined):
+            wired = ports([])
+            result = handle_turn(ask('anything at all'), wired)
+        self.assertEqual((result.reply.conservative, wired.model.requests, result.trace['outcome']), (True, [], 'conservative'))
+        self.assertTrue(result.reply.text)
+
+    def test_only_the_gate_declines(self):
+        # An emergency comes first; neither an entry point, the light call nor the memory recogniser can open the row.
+        self.assertEqual(router.route_intent(ask('q'), TurnState(), Gate('decline')).intent.key, 'decline')
+        self.assertEqual(router.route_intent(ask('q', entry='payment'), TurnState(), Gate('decline')).intent.key, 'decline')
+        self.assertEqual(router.route_intent(ask('q', entry='decline'), TurnState(), Gate()).intent.key, 'general')
+        self.assertEqual(routed('故宫值得去吗', classify=lambda request, state: 'decline').intent.key, 'general')
+        self.assertEqual(routed('故宫值得去吗', memory_intent=lambda request, state: 'decline').intent.key, 'general')
+        self.assertEqual(safety_gate(ask('故宫值得去吗'), TurnState()).risk, None)
 
     def test_an_empty_answer_is_retried_once_one_level_down(self):
         empty = ModelTurn('', finish='length', usage=Usage(900, 1536, cache_hit_tokens=700, cache_miss_tokens=200))
@@ -538,9 +567,14 @@ class Turn(unittest.TestCase):
             with mock.patch.dict(os.environ, old):
                 wired = ports(['需要，提前在官方渠道预约。'])
                 result = handle_turn(ask(question), wired)
-            self.assertIn('[' + blocks[0].key + '] ', wired.model.requests[0].messages[-1]['content'])
-            self.assertEqual([source.url for source in result.reply.sources][:len(blocks[0].sources)],
-                             [url for _, _, url in blocks[0].sources])
+            # F-2 (#2734): the matched block is given as its F-1 card, with that card's sources in the card's order.
+            from cj_fact.card import render
+            from cj_fact.card_adapters import all_cards
+            card = next(card for card in all_cards() if card.source_id == f'{blocks[0].kind}:{blocks[0].key}')
+            citations = render(card, 'zh', DAY).citations
+            self.assertIn('[' + card.key + '] ', wired.model.requests[0].messages[-1]['content'])
+            self.assertEqual([source.url for source in result.reply.sources][:len(citations)],
+                             [url for _, _, url in citations])
 
     def test_the_trace_marks_private_sections_and_keeps_the_full_input(self):
         wired = ports(['ok'], state=stretch())

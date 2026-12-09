@@ -45,6 +45,39 @@ struct LioConsulate: Decodable, Identifiable {
 }
 
 enum LioConsulateDirectory {
+    /// R1 (#2780): the bundled list is in Chinese pinyin order; in English it reads by country, taken from the English
+    /// name shown on top ("Consulate General of the Arab Republic of Egypt in Shanghai" sorts under Egypt,
+    /// "Royal Thai Consulate General" under Thai), then by the full name. The entries themselves are unchanged.
+    static func ordered(_ entries: [LioConsulate], in language: LioLanguage) -> [LioConsulate] {
+        guard language == .english else { return entries }
+        let english = Locale(identifier: "en_US")
+        func ascending(_ a: String, _ b: String) -> ComparisonResult {
+            a.compare(b, options: [.caseInsensitive, .diacriticInsensitive], locale: english)
+        }
+        return entries
+            .map { (entry: $0, key: countrySortKey(english: $0.name(in: .english))) }
+            .sorted {
+                let byCountry = ascending($0.key, $1.key)
+                return byCountry == .orderedSame
+                    ? ascending($0.entry.name(in: .english), $1.entry.name(in: .english)) == .orderedAscending
+                    : byCountry == .orderedAscending
+            }
+            .map(\.entry)
+    }
+
+    static func countrySortKey(english name: String) -> String {
+        if let royal = name.range(of: #"^Royal (\S+) Consulate"#, options: .regularExpression) {
+            return String(name[royal].split(separator: " ")[1])
+        }
+        var key = name
+        if let of = key.range(of: " of ") { key = String(key[of.upperBound...]) }
+        if let city = key.range(of: " in ", options: .backwards) { key = String(key[..<city.lowerBound]) }
+        let form = #"^(the )?([\w'’-]+ )*?(Republic|Kingdom|Grand Duchy|Duchy|State|Union) of (the )?"#
+        while let prefix = key.range(of: form, options: .regularExpression) { key.removeSubrange(prefix) }
+        if key.hasPrefix("the ") { key.removeFirst(4) }
+        return key
+    }
+
     static func bundled() throws -> [LioConsulate] {
         guard let url = Bundle.module.url(forResource: "LioConsulateDirectory.v1", withExtension: "json") else {
             throw CocoaError(.fileNoSuchFile)

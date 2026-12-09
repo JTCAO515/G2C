@@ -80,7 +80,7 @@ struct LioNearbyView: View {
             }
             .padding(18)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .foregroundStyle(LioTheme.ink)
         .tint(LioTheme.vermilion)
         .navigationTitle(group == .essentials ? language.text("Nearby Essentials", "附近便利")
@@ -129,40 +129,31 @@ struct LioNearbyView: View {
                     ForEach(essential == nil ? LioNearbyPlace.Category.leisure : LioNearbyPlace.Category.essentials,
                             id: \.self) { category in
                         let on = essential.map { $0 == category } ?? categories.contains(category)
-                        Button {
+                        LioFilterChip(title: category.title(language), selected: on,
+                                      identifier: "lio.nearby.category." + category.rawValue) {
                             if essential != nil { essential = category }
                             else if on { categories.remove(category) } else { categories.insert(category) }
-                        } label: {
-                            Text(category.title(language))
-                                .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(on ? LioTheme.onVermilion : LioTheme.ink)
-                                .padding(.horizontal, 14)
-                                .frame(minHeight: 36)
-                                .background(on ? LioTheme.vermilion : LioTheme.surface, in: Capsule())
-                                .overlay { if !on { Capsule().stroke(LioTheme.hairline) } }
                         }
-                        .buttonStyle(.plain)
-                        .frame(minHeight: 44)
-                        .accessibilityAddTraits(on ? .isSelected : [])
-                        .accessibilityIdentifier("lio.nearby.category." + category.rawValue)
                     }
                 }
+                .padding(.horizontal, LioTheme.outlineWidth)
             }
-            HStack(spacing: 12) {
-                Picker(language.text("Distance", "范围"), selection: $radius) {
+            // R1 (#2777): distance and order as the same chips instead of system-grey segmented controls, which are
+            // not in the palette.
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
                     ForEach(LioNearbyQuery.radii, id: \.self) { value in
-                        Text(value < 1000 ? "\(value) m" : "\(value / 1000) km").tag(value)
+                        LioFilterChip(title: value < 1000 ? "\(value) m" : "\(value / 1000) km", selected: radius == value,
+                                      identifier: "lio.nearby.radius.\(value)") { radius = value }
                     }
+                    Divider().frame(height: 24).accessibilityHidden(true)
+                    LioFilterChip(title: language.text("Best", "推荐"), selected: !nearest,
+                                  identifier: "lio.nearby.sort.best") { nearest = false }
+                    LioFilterChip(title: language.text("Closest", "最近"), selected: nearest,
+                                  identifier: "lio.nearby.sort.closest") { nearest = true }
                 }
-                .pickerStyle(.segmented)
-                .accessibilityIdentifier("lio.nearby.radius")
-                Picker(language.text("Order", "排序"), selection: $nearest) {
-                    Text(language.text("Best", "推荐")).tag(false)
-                    Text(language.text("Closest", "最近")).tag(true)
-                }
-                .pickerStyle(.segmented)
-                .frame(maxWidth: 150)
-                .accessibilityIdentifier("lio.nearby.sort")
+                // The selected chip's outline sits on the scroll view's edge; keep it from being clipped.
+                .padding(.horizontal, LioTheme.outlineWidth)
             }
         }
     }
@@ -413,7 +404,7 @@ struct LioNearbyPlaceView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(18)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .foregroundStyle(LioTheme.ink)
         .navigationTitle(place.name)
         .navigationBarTitleDisplayMode(.inline)
