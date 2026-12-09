@@ -5,9 +5,11 @@ Nothing calls this module yet; R-1b wires it in after the R-1a data model (ADR-0
 Quote check: a candidate's quote must really appear in the traveller's turn. Case, width and punctuation are ignored, but
 not in ways that change what was said: punctuation between two digits or two letters still separates them (`5、8`
 is not `58`, `1.5` is not `15`), a match may not start or end inside a number or a word (`7` is not in `78`,
-`vegetarian` is not in `non-vegetarian`), and it may not join across a comma, full stop, semicolon,
-question or exclamation mark (the quote must carry the mark as written). `locate` returns the spans of the
-original text the quote covers, so a caller can keep the exact half sentence (the span table of ADR-0015).
+`vegetarian` is not in `non-vegetarian`), and it may not join across a stop: a comma, enumeration comma, full stop,
+semicolon, question or exclamation mark, ellipsis, dash or colon, in any width or script, or a line break (reminders 594,
+654). Where the original has a stop, the quote must have one at the same place (any stop stands for any other). A dot,
+comma or colon between two digits is part of the number (1.5, 3,500, 10:30), not a stop. `locate` returns the spans of
+the original text the quote covers, so a caller can keep the exact half sentence (the span table of ADR-0015).
 
 Identifier check: text that looks like an identity card, passport, phone or bank card number is never stored. The rules
 are wide on purpose: a booking code that looks like a passport number, or any code of six characters or more with at least
@@ -23,9 +25,34 @@ import unicodedata
 
 from .text_numbers import fold_numbers
 
-# Hard stops (reminders 594): a quote never joins across a comma, enumeration comma, full stop, semicolon, question or
-# exclamation mark, in Chinese or English; it must carry the mark as written. Space, quotes and brackets stay ignored.
-_STOPS = frozenset('，,、。.；;？?！!\n．｡､﹐﹑﹒﹔﹖﹗︐︑︒︔︕︖')
+# Hard stops (reminders 594, 654): a quote never joins across a comma, enumeration comma, full stop, semicolon, question
+# or exclamation mark, ellipsis (…, ...), dash (—, ——) or colon, nor across a line break. A mark counts when it or its
+# NFKC form holds one of these, so full-width, small, vertical and compatibility forms count too (，．‼ ⁉ … ﹕ ︙ ;).
+# Space, quotes and brackets stay ignored.
+_STOPS = frozenset(',、。.;?!:\n\r\x0b\x0c\x85\u2028\u2029'
+                   '،؛؟۔'          # Arabic comma, semicolon, question mark, full stop
+                   '।॥'            # Devanagari danda and double danda
+                   '\u2014\u2015\u2e3a\u2e3b')   # em dash, horizontal bar, two- and three-em dash
+# Dashes and other Pd marks stop only with space beside them ("No - spicy", "No – spicy"); alone between two letters
+# they join a word (non-vegetarian), and between two digits they are a range (3-5) as before.
+
+
+def _stop(gap_chars):
+    """Whether the ignored characters between two folded pieces hold a stop."""
+    for char in gap_chars:
+        if char in _STOPS or any(part in _STOPS for part in unicodedata.normalize('NFKC', char)):
+            return True
+    return (any(unicodedata.category(char) == 'Pd' for char in gap_chars)
+            and any(unicodedata.category(char)[0] == 'Z' for char in gap_chars))
+
+
+def _number_mark(gap_chars):
+    """A single dot or comma (as written, half-width) or a single colon of any width: part of a number between digits."""
+    if gap_chars in ('.', ','):
+        return True
+    return len(gap_chars) == 1 and unicodedata.normalize('NFKC', gap_chars) == ':'
+
+
 _JOINERS = frozenset("-'‐‑‒–’ʼ")   # one of these alone between two letters joins a word: non-vegetarian, we're
 # Marks put into the folded text. They are control characters, which `_ignored` drops from any quote, so a quote can
 # never spell one out: a gap between two words or numbers, a joiner inside a word, the end of a sentence.
@@ -77,9 +104,9 @@ def _fold(text):
         if not folded:
             continue
         if gap and pieces:
-            # A dot or comma between two digits is part of the number (1.5, 3,500): a gap, not a stop.
-            in_number = gap_chars in ('.', ',') and pieces[-1][0].isdigit() and folded[0].isdigit()
-            if not in_number and any(char in _STOPS for char in gap_chars):
+            # A dot, comma or colon between two digits is part of the number (1.5, 3,500, 10:30): a gap, not a stop.
+            in_number = _number_mark(gap_chars) and pieces[-1][0].isdigit() and folded[0].isdigit()
+            if not in_number and _stop(gap_chars):
                 pieces.append((_STOP, start, start, False))
             elif _word(pieces[-1][0]) and _word(folded[0]):
                 joined = len(gap_chars) == 1 and gap_chars in _JOINERS and not folded[0].isdigit()
@@ -149,7 +176,9 @@ _DATE = re.compile(r'(?<![0-9])[0-9]{4}[-./][0-9]{1,2}[-./][0-9]{1,2}(?![0-9])')
 _HK_ID = re.compile(r'(?<![0-9A-Za-z])[A-Za-z]{1,2}[0-9]{6} ?\([0-9Aa]\)')
 _CODE = re.compile(r'(?<![0-9A-Za-z])(?=[0-9A-Za-z]*[0-9](?:[0-9A-Za-z]*[0-9]){4})[0-9A-Za-z]{6,20}(?![0-9A-Za-z])')
 _LONG_DIGITS = re.compile(r'[0-9](?:[ \-.]?[0-9]){5,}')
-_SENTENCES = re.compile(r'[^。！？!?；;\n]+')
+# fold_numbers has already turned line breaks into spaces: a line break does not end a sentence here, so a keyword on
+# one line still reaches a number on the next (wider on purpose).
+_SENTENCES = re.compile(r'[^。！？!?；;]+')
 _ID_WEIGHTS = (7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2)
 _ID_CHECK = '10X98765432'
 _CN_MOBILE = re.compile(r'(?:86)?1[3-9][0-9]{9}')
