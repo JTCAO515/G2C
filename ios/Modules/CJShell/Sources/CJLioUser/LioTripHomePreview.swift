@@ -161,7 +161,7 @@ extension LioTripHomePreview {
 
     @MainActor static func previewHome(language: LioLanguage, openChat: @escaping () -> Void) -> some View {
         let scene = scene
-        return LioTripHome(language: language, store: nil, plans: scene == .none ? [] : [plan(language)],
+        return LioTripHome(language: language, store: nil, plans: scene == .none ? [] : [LioTodayMap.previewRequested ? LioTodayMap.previewPlan(plan(language)) : plan(language)],
                            tools: tools(scene, language), showAllTrips: {}, openChat: openChat,
                            fixedNow: now(scene), timeZone: beijing,
                            model: LioTripHomeModel(store: nil, initial: snapshot(scene)), keepsSettingsInMemory: true,
