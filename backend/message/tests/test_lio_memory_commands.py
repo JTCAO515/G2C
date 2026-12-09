@@ -18,15 +18,15 @@ POSITIVE = {
                'which memories have you saved', 'what have you remembered about me?'],
     },
     'remember': {
-        'zh': ['记住我喜欢慢节奏', '请记住：我不吃辣', '帮我记住我们预算是每天500', '记一下我喜欢住民宿', '记住，我们喜欢自然风景',
-               'Lio，记住我喜欢艺术', '请帮我记住我喜欢博物馆', '记下我更喜欢安静的酒店', '记住我旅行时喜欢慢慢逛',
-               '记住我平时喜欢早起', '请记住我们一家喜欢美食', '记着我喜欢城市漫步', '记住这个：我喜欢历史', '麻烦记住我不喜欢太累的行程',
-               '记住我们更爱自然风景'],
+        'zh': ['记住我喜欢慢节奏', '请记住：我不吃辣', '记住我喜欢经济型酒店', '记一下我喜欢美食', '记住，我喜欢自然风景',
+               'Lio，记住我喜欢艺术', '请帮我记住我喜欢博物馆', '记下我更喜欢安静的酒店', '记住我旅行时喜欢慢节奏的行程',
+               '记住我通常喜欢精品酒店', '请记住我喜欢轻松的旅行', '记着我喜欢城市漫步', '记住这个：我喜欢历史', '记住我喜欢川菜',
+               '记住我喜欢住豪华酒店'],
         'en': ['Please remember: I prefer slow-paced trips.', 'remember that I like museums', 'Note that I prefer quiet hotels',
-               'keep in mind I like local food', 'save that my budget is 300 a day', 'Remember I love architecture.',
-               'please remember that we prefer nature', 'remember: my pace is slow', 'Lio, remember I enjoy art.',
-               'remember that our budget is tight', 'Please note that I like food markets.', 'remember I prefer scenic walks',
-               'keep in mind that we like history', 'remember that I usually travel slowly', 'please remember my budget is 200 USD a day'],
+               'keep in mind I like local food', 'remember that I prefer luxury hotels', 'Remember I like architecture.',
+               'Please remember I usually prefer budget hotels', 'remember I like Sichuan food', 'Lio, remember I enjoy art.',
+               'Remember I prefer a relaxed pace', 'Please note that I like food markets.', 'remember I prefer scenic walks',
+               'keep in mind I enjoy nature', 'remember I prefer budget-friendly trips', 'Remember I usually budget 300 yuan per day'],
     },
     'change': {
         'zh': ['把我记忆里的预算改成500', '把预算偏好改成500', '修改我的偏好', '更新一下我的节奏偏好', '我的偏好要改成快节奏',
@@ -65,6 +65,18 @@ POSITIVE = {
 
 # Same words, not a command: left to the ordinary path.
 NEGATIVE = [
+    # #2800 second review: only a body the store could hold is taken (whitelist); everything else goes the ordinary way.
+    '记住我们是素食者 晚饭去哪', '记住我们是素食者　晚饭去哪', '记住我们是素食者晚饭去哪', '记住我们是素食者 晚饭吃啥',
+    '记住我喜欢慢节奏、排个明天的行程', '记住我喜欢慢节奏、明天去长城', '记住我喜欢慢节奏并且改一下明天', '记住我喜欢慢节奏 做个三天行程',
+    '记住我喜欢慢节奏 出个三天行程', '记住我喜欢慢节奏 订个酒店', '记住我喜欢慢节奏 换个酒店', '记住我喜欢慢节奏 把明天改轻松点',
+    '记住我喜欢慢节奏——排个行程', '记住我喜欢慢节奏~排个行程', '记住我喜欢慢节奏…排个行程', '记住我喜欢慢节奏 (顺手排个行程)',
+    'Remember I prefer trains so pick a hotel near the station', 'Remember I prefer trains and arrange tomorrow',
+    'remember we are vegetarian and pick a restaurant for dinner', "remember we're vegetarian - dinner ideas",
+    "remember we're vegetarian.Dinner ideas please", 'Remember I like slow pace and get me tickets',
+    'Remember I like slow pace and put together a 3-day trip', '记住我对花生过敏，晚饭吃什么', '记住我对花生过敏 晚饭去哪',
+    'Remember I am allergic to peanuts and find dinner', 'Remember my flight is CA123', '记住我护照号E12345678',
+    # Wordings the store could not hold (no supported slot form): the ordinary way, where 3.2's note says it was not saved.
+    '帮我记住我们预算是每天500', '记一下我喜欢住民宿', '记住我平时喜欢早起', 'remember: my pace is slow', 'remember that our budget is tight',
     # #2800 review: a preference plus a request is a mixed message; the request must not be swallowed.
     '记住我喜欢慢节奏，给我一个三天行程', '记住我喜欢慢节奏，出一个三天的行程', '记住我喜欢慢节奏，然后排一天行程',
     '记住我喜欢慢节奏，介绍一下故宫', '记住我喜欢慢节奏，告诉我故宫的门票', '记住我喜欢慢节奏给我排个行程',
@@ -181,9 +193,13 @@ def test_every_program_sentence_is_shown_exactly_as_written():
                 assert display_answer(text, locale) == text, (status, locale, text)
 
 
-def test_one_clause_preferences_are_still_taken():
-    # The one-clause rule keeps preferences that only look like requests ("排队", "行程", "看看", "also").
-    for text in ('记住我喜欢行程松一点', '记住我喜欢排队少的地方', '记住我喜欢到处看看老街', '记住，我喜欢住豪华酒店。',
-                 'Remember I also like museums', 'remember that we like quiet places!', 'Remember I like old buildings.'):
+def test_only_what_the_store_could_hold_is_taken():
+    # Whitelist (#2800 second review): the whole body is a supported statement of a slot, or one plain allergy statement.
+    for text in ('记住我喜欢慢节奏。我喜欢博物馆。', '记住我喜欢博物馆和美术馆', '记住我们对海鲜过敏', 'Remember I am allergic to tree nuts',
+                 'remember we are allergic to shellfish.', 'Remember I prefer mild food', 'remember that I prefer quiet hotels!'):
         command = classify(text)
         assert command is not None and command.kind == 'remember', text
+    # Real preferences in a wording no slot supports: not taken (the ordinary way, where 3.2 says it was not saved).
+    for text in ('记住我喜欢行程松一点', '记住我喜欢排队少的地方', 'Remember I also like museums', 'remember that we like quiet places!',
+                 'Remember I am allergic to peanuts and shellfish'):
+        assert classify(text) is None, text

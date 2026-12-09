@@ -71,19 +71,13 @@ _LIST = (
 
 _REMEMBER_ZH = re.compile(_LIO_ZH + _PLEASE_ZH + r'(?:记住|记下|记一下|记着)(?:这个|这点|这一点)?[，,、：:\s]*(?P<body>(?:我|我们).+)', re.I)
 _REMEMBER_EN = re.compile(_LIO_EN + _PLEASE_EN + r'(?:remember|note|keep in mind|save)(?: that)?[,:\s]+(?P<body>(?:I|we|my|our)\b.+)', re.I)
-# A body that asks for something is a mixed message: it is answered normally (3.2 covers a missed save there).
-_ASKS = re.compile(r'[?？]|吗|呢|怎么|哪(?:里|儿|些|个|家)|什么|推荐|规划|安排|帮我(?!记)|有没有|能不能|可以吗|'
-                   r'给我|排一|出一[个份]|介绍|说说|讲讲|告诉我|然后|再给|顺便|'
-                   r'\b(?:where|what|which|how|when|recommend|suggest|plan|find|book|could you|can you|would you|any tips|'
-                   r'give me|show me|tell me|build|make me|then)\b', re.I)
-# #2800 review: the body is one clause. "记住我喜欢慢节奏，给我一个三天行程" carries a request after the comma; anything with a
-# second clause goes the ordinary way (not taken when unsure; #2626 still covers a "saved" claim there).
-_CLAUSE_BREAK = re.compile(r'[，,;；。！!？?：:]|\.(?=\s)')
+# #2800 review (two rounds): a blacklist of request words never closes ("记住我们是素食者晚饭去哪"), so a remember command is
+# taken only when its body is, whole, what the store could hold: every sentence a supported statement of a preference
+# slot (`lio_memory_preferences.stated_slots`), or one plain allergy statement (answered "not stored"). Anything else -
+# a second clause, a request, an unsupported wording - goes the ordinary way (3.2's note and #2626 still apply there).
 _CLAUSE_END = re.compile(r'[。.！!\s]+$')
-_NOT_A_PREFERENCE = re.compile(r'(?:^|[，,\s])(?:我们?(?:明天|今天|后天|下周|下午|上午|晚上)|我们?(?:要|会|将|准备|打算)(?:去|到|在|坐|住)|'
-                               r'\b(?:we|I)(?:\'re| are| am| will| \'ll|\'ll) (?:going|leaving|arriving|flying|staying|taking)\b|'
-                               r'\b(?:I|we) (?:arrive|leave|land|fly)\b)', re.I)
-
+_ALLERGY_ALONE = re.compile(r'(?:我|我们)对[^，,。.！!？?\s、；;：:]{1,12}过敏|'
+                            r"(?:I am|I'm|we are|we're) allergic to (?!(?:\w+ )?(?:and|or|so|but|then|plus)\b)[A-Za-z]+(?: [A-Za-z]+)?", re.I)
 _CHANGE = (
     re.compile(_LIO_ZH + _PLEASE_ZH + r'把(?:我的?)?(?:' + _MEMORY_ZH + r'(?:里|中)?的?)' + r'.{0,12}?(?:改成|改为|换成|更新为|设为).+' + _END_ZH, re.I),
     re.compile(_LIO_ZH + _PLEASE_ZH + r'把(?:我的?)?.{1,10}?(?:偏好|记忆)(?:改成|改为|换成|更新为|设为).+' + _END_ZH, re.I),
@@ -132,6 +126,13 @@ def _locale(text, fallback):
     return 'zh' if _HAN.search(text) else 'en' if re.search(r'[A-Za-z]', text) else fallback
 
 
+def _whole_statement(body):
+    from cj_api.lio_memory_preferences import sensitive, stated_slots
+    if sensitive(body):
+        return _ALLERGY_ALONE.fullmatch(body) is not None
+    return bool(stated_slots(body))
+
+
 def classify(text, locale='zh'):
     """The memory command this whole message is, or None (then it goes the ordinary way)."""
     if type(text) is not str:
@@ -146,7 +147,7 @@ def classify(text, locale='zh'):
     match = _REMEMBER_ZH.fullmatch(text) or _REMEMBER_EN.fullmatch(text)
     if match is not None:
         body = _CLAUSE_END.sub('', match['body'])
-        if not _CLAUSE_BREAK.search(body) and not _ASKS.search(body) and not _NOT_A_PREFERENCE.search(body):
+        if _whole_statement(body):
             return Command('remember', lang)
     return None
 
