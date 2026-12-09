@@ -221,9 +221,6 @@ class Refused(unittest.TestCase):
             sc.parse(RAW.replace('"version": "safety-constraints.1",', '"version": "safety-constraints.1", "version": "x",'))
 
 
-if __name__ == '__main__':
-    unittest.main()
-
 
 class ItemCheckReview(unittest.TestCase):
     """What the review of R's item check (#2670) and of #2750 found in the data."""
@@ -277,12 +274,18 @@ class ItemCheckReview(unittest.TestCase):
             self.assertTrue(self.pork(text), text)
         self.assertTrue(C.activity_conflicts('you cannot avoid stairs here', ('wheelchair',)))
         # A shop named after a place is not the activity; a restaurant at the top of a ropeway still is.
-        for text in ('楼梯口小面', '阶梯茶室', 'The Climbing Vine', '摩天轮下的烧烤', '索道下站餐厅', '索道入口旁的面馆'):
+        for text in ('楼梯口小面', '阶梯茶室', 'The Climbing Vine', '摩天轮下的烧烤', '索道下站旁的餐厅', '索道入口旁的面馆'):
             self.assertEqual(C.activity_conflicts(text, ('wheelchair', 'no_heights', 'no_stairs')), (), text)
         self.assertTrue(C.activity_conflicts('山顶索道餐厅', ('no_heights',)))
         # A ropeway station restaurant may be at the top station (R, 12-09).
         self.assertTrue(C.activity_conflicts('索道站餐厅', ('no_heights',)))
         self.assertTrue(C.activity_conflicts('索道上站餐厅', ('no_heights',)))
+        # Round 2 of the #2900 review: the shop-name words do not swallow a real ride, and no meat word hides pork.
+        for text in ('天津之眼摩天轮下午人少', '坐摩天轮下来再去吃饭', '索道入口排队两小时', '到云谷索道入口排队上山'):
+            self.assertTrue(C.activity_conflicts(text, ('no_heights',)), text)
+        self.assertTrue(C.activity_conflicts('餐厅在二楼，从楼梯口上去', ('wheelchair',)))
+        for text in ('小炒肉麻辣鲜香', '酱肉麻花', '肉身饼', '骨肉相连', '带骨肉'):
+            self.assertTrue(self.pork(text), text)
 
 
 
