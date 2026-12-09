@@ -85,7 +85,9 @@ def route_intent(request, state, gate, *, classify=None, memory_intent=None):
     def route(intent, by):
         return Route(intent, _missing(intent, request, state), by)
     if gate.risk == 'emergency':
-        return route(BY_KEY['emergency'], 'gate')
+        # An overstay has its own row for its card; with another kind beside it (a stolen passport and a visa that
+        # ends tomorrow) it is still that row: the lead is made from every kind the gate found, whichever row.
+        return route(BY_KEY['overstay' if 'overstay' in gate.keys else 'emergency'], 'gate')
     if gate.risk == 'decline':
         return route(BY_KEY['decline'], 'gate')
     # An entry point may name any row but the fixed channels: only the gate opens those.

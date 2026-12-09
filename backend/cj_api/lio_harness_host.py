@@ -54,6 +54,10 @@ CITY_TERMS = (('北京', ('beijing',)), ('上海', ('shanghai',)), ('成都', ('
 # A city name that is part of another name is not where the traveler is: 南京路 is a street in Shanghai, 北京烤鸭 a dish.
 NOT_THE_CITY = ('路', '东路', '西路', '南路', '北路', '中路', '街', '大道', '大街', '河', '门', '啤酒', '烤鸭', '菜', '话')
 NOT_THE_CITY_WORDS = ('road', 'street', 'avenue', 'river', 'duck', 'beer', 'gate', 'cuisine', 'style', 'opera', 'dialect')
+# ...unless the next word only begins like one: 成都街头小吃 is street food in Chengdu, 西安门票 a ticket in Xi'an.
+# Only where the reading is not in doubt (重庆路上 can be "on Chongqing Road" and stays out).
+STILL_THE_CITY = ('路线', '街头', '街边', '门票', '菜市场')
+STILL_THE_CITY_WORDS = ('street food', 'street snack')
 
 
 def _last(text, term, followers, *, word=False):
@@ -64,15 +68,26 @@ def _last(text, term, followers, *, word=False):
         if position < 0:
             return -1
         rest = text[position + len(term):]
-        if not (rest.lstrip().startswith(followers) if word else rest.startswith(followers)):
+        rest = rest.lstrip() if word else rest
+        if not rest.startswith(followers) or rest.startswith(STILL_THE_CITY_WORDS if word else STILL_THE_CITY):
             return position
+
+
+def _words(text):
+    folded = text.casefold().replace('’', "'")
+    return ' ' + ''.join(c if c.isalnum() or c == "'" else ' ' for c in folded) + ' '
+
+
+def writes_a_city_name(text):
+    """A city name of the table is written in this text at all, as a city or inside another name (南京路)."""
+    words = _words(text)
+    return any(name in text or any(' ' + alias + ' ' in words for alias in aliases) for name, aliases in CITY_TERMS)
 
 
 def city_term(texts):
     """The city name written last, in the newest of these texts that names one (texts: newest first); else None."""
     for text in texts:
-        folded = text.casefold().replace('’', "'")
-        words = ' ' + ''.join(c if c.isalnum() or c == "'" else ' ' for c in folded) + ' '
+        words = _words(text)
         found = [(max(_last(text, name, NOT_THE_CITY),
                       *(_last(words, ' ' + alias + ' ', NOT_THE_CITY_WORDS, word=True) for alias in aliases)), name)
                  for name, aliases in CITY_TERMS]
@@ -362,9 +377,16 @@ class HarnessDispatch:
         tools = worker.tools
         if tools is None or binding.scope not in {scope_for(ISSUER, subject) for subject in tools.services.national_subjects}:
             return None
-        # An account bound to runtime candidate text has its answer prompt rewritten from the old prompt's own anchors;
-        # the new prompt has none of them and every call would end unknown.
-        if getattr(tools, 'runtime_fragments', None) is not None:
+        # A RUN bound to runtime candidate text has its answer prompt rewritten from the old prompt's own anchors; the
+        # new prompt has none of them and every call would end unknown. The candidate is not on worker.tools: it is on
+        # a copy made for that RUN, and what the RUN carries is its exit's registry (runtime_run_requests,
+        # LocalBudgetRouter.for_run). So the new chain takes a RUN only when its exits are the worker's own, each one:
+        # a registry bound or wrapped for the RUN (a candidate, the simulator, a smoke capture), or an exit with no
+        # registry, stays on the old chain.
+        registry = getattr(getattr(worker, 'budget_exit', None), 'registrations', None)
+        own = getattr(tools, 'registrations', None)
+        if (registry is None or own is None or dict(registry) != dict(own)
+                or getattr(tools, 'runtime_fragments', None) is not None):
             return None
         if binding.scope in tools.buffered_streaming_scopes:
             return M4_NATIVE_TURN_BUFFERED
@@ -428,8 +450,15 @@ class HarnessDispatch:
         from cj_agent.provider import ProviderFailed, ProviderUnknown
         from .lio_city import CityReference
         from .local_lio_national import context_city
-        said = [turn.text for turn in reversed(state.history) if turn.role == 'traveler']
-        term = city_term((request.text, *said)) or context_city(previous)
+        term = city_term((request.text,))
+        if term is None:
+            # This message writes a city name only inside another name (南京路, Beijing duck): which city it is about is
+            # not known, and an older message's city is not it (review of #2814: 成都… after "我上周在北京" became
+            # Beijing). No city is the safe side: a city tool is withheld and the model asks.
+            if writes_a_city_name(request.text):
+                return None
+            said = [turn.text for turn in reversed(state.history) if turn.role == 'traveler']
+            term = city_term(said) or context_city(previous)
         if term is None:
             return None
         run.begun += 1
