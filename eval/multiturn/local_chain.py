@@ -256,14 +256,14 @@ class LocalChain(Chain):
             return TurnOutcome(None, 'error', error=f'send {sent.status_code}: {sent.text[:300]}')
         cid = sent.json()['conversation_id']
         handle['conversations'][key] = cid
-        with _audit_warnings() as warnings:
+        with _audit_warnings() as (audit, warnings):
             outcomes = self.process()
         elapsed = round(time.monotonic() - started, 2)
         shown = self.api.get('/v2/lio/timeline', params=dict(conversation_id=cid), headers=self._headers(handle))
         rows = [m for m in shown.json().get('messages', []) if m.get('message_id') == mid]
         if not rows:
             return TurnOutcome(None, 'unknown', model_inputs=list(self.current.get('inputs', [])), elapsed_s=elapsed,
-                               error=f'timeline 里没有本轮：{[o.status for o in outcomes]}',
+                               error=f'timeline 里没有本轮：{[o.status for o in outcomes]}', audit=audit,
                                evidence=extract_evidence(self.current.get('bodies', [])))
         row = rows[0]
         cards = [{'target': tag['target'], 'label': tag.get('label') or tag.get('text') or ''}
@@ -274,7 +274,8 @@ class LocalChain(Chain):
         error = '' if answer else ' | '.join(warnings)[:1000]
         return TurnOutcome(answer=answer, status=row.get('status', 'unknown'), cards=cards, error=error,
                            model_inputs=list(self.current.get('inputs', [])), elapsed_s=elapsed,
-                           cost_cny=self.spent() - before, evidence=extract_evidence(self.current.get('bodies', [])))
+                           cost_cny=self.spent() - before, evidence=extract_evidence(self.current.get('bodies', [])),
+                           audit=audit)
 
     def apply(self, handle, op, outcome):
         if op['op'] in ('accept_memory_candidate', 'memory_card'):
@@ -345,25 +346,39 @@ def assert_own_checkout(modules=None, root=ROOT):
         raise RuntimeError(f'产品代码不是来自本检出 {root}（检查 PYTHONPATH 与虚拟环境的 .pth）：{found[:5]}')
 
 
+AUDIT_INFO_PREFIXES = ('LIO_PLANNING_', 'LIO_INTAKE_')
+
+
 @contextmanager
 def _audit_warnings():
-    """收集本轮 cj_provider / cj_usage 审计日志里 WARNING 及以上的行（M4_MODEL_UNKNOWN、LIO_RUN_UNKNOWN 等）。"""
+    """收集本轮 cj_provider / cj_usage 审计日志：WARNING 及以上的全部行（M4_MODEL_UNKNOWN、LIO_RUN_UNKNOWN、
+    LIO_INTAKE_REJECTED 等），再加 INFO 级里 ``LIO_PLANNING_`` / ``LIO_INTAKE_`` 开头的行（规划去向、中途咨询直答）。
+    只有审计码和摘要字段，不含原文。返回 (全部收集的行, 其中 WARNING 及以上的行)。"""
     import logging
-    found = []
+    found, warnings = [], []
 
     class Collect(logging.Handler):
         def emit(self, record):
-            found.append(record.getMessage()[:300])
+            message = record.getMessage()
+            if record.levelno >= logging.WARNING:
+                warnings.append(message[:300])
+                found.append(message[:300])
+            elif message.startswith(AUDIT_INFO_PREFIXES):
+                found.append(message[:300])
 
-    handler = Collect(level=logging.WARNING)
+    handler = Collect(level=logging.INFO)
     loggers = [logging.getLogger(name) for name in ('cj_provider.audit', 'cj_usage.audit')]
+    levels = [logger.level for logger in loggers]
     for logger in loggers:
         logger.addHandler(handler)
+        if logger.getEffectiveLevel() > logging.INFO:
+            logger.setLevel(logging.INFO)  # 只在本轮内放开到 INFO，结束后恢复
     try:
-        yield found
+        yield found, warnings
     finally:
-        for logger in loggers:
+        for logger, level in zip(loggers, levels):
             logger.removeHandler(handler)
+            logger.setLevel(level)
 
 
 def assert_synthetic_only(subjects, connection, temporary):

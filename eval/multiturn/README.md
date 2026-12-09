@@ -121,6 +121,7 @@ uv run --locked python -B -m eval.multiturn pair <判过的结果 A> <判过的�
   - 费用；
   - `degraded`：本段对话里之前有链路做不了的操作（记忆页操作、只今天），这一轮的状态不可信；
   - `model_inputs`，指向这一轮每次送给模型的完整请求体，存在 `model-inputs/`，包括系统提示、历史、事实卡和工具返回；
+  - `audit`：本轮产品审计日志，只有审计码和摘要字段、不含原文：WARNING 及以上的全部行（如 `LIO_INTAKE_REJECTED`、`M4_MODEL_UNKNOWN`），加上 INFO 级里 `LIO_PLANNING_`、`LIO_INTAKE_` 开头的行（规划去向、中途咨询直答）。有回答的轮也记，用来查“回答了但走了降级路径”；
   - `evidence`：从这些请求体里抽出的、本轮模型手里的资料（`evidence.py`）：工具返回原文、代码加进提示的事实卡、线路数据、出行月份、已存记忆。标记照产品代码写，产品改了标记就抽不到，评委看到的是“（本轮没有）”。
 - `summary.json`：汇总数字。`ledger` 分开记账：作答一侧按模型（DeepSeek、通义结构化调用）列调用数、token、金额，没有回执的调用按 ¥0.05 保守计入 `unpriced`；评委单列。
 - `report.md`：中文报告，包含总体通过率、连跑全对的比例、按来源、按分组、按失败类型的数字，以及每道不通过的题。

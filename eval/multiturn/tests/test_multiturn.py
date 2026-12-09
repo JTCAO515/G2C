@@ -896,6 +896,22 @@ class PanelJudgeTest(unittest.TestCase):
         _, table, _ = panel({'x': x, 'y': y})
         self.assertEqual([(t['agree'], t['n']) for t in table], [(1, 1)])
 
+    def test_audit_keeps_warnings_and_planning_intake_lines_every_turn(self):
+        import logging
+        from eval.multiturn.local_chain import _audit_warnings
+        usage = logging.getLogger('cj_usage.audit')
+        before = usage.level
+        with _audit_warnings() as (audit, warnings):
+            usage.info('LIO_PLANNING_DISPOSITION intent=consult')
+            usage.info('LIO_RUN_STARTED run_id=1')  # 别的 INFO 不收
+            usage.warning('LIO_INTAKE_REJECTED run_id=1 code=unknown_paths')
+            logging.getLogger('cj_provider.audit').warning('M4_MODEL_UNKNOWN')
+        usage.warning('LIO_INTAKE_REJECTED after')  # 出了范围不再收
+        self.assertEqual(audit, ['LIO_PLANNING_DISPOSITION intent=consult', 'LIO_INTAKE_REJECTED run_id=1 code=unknown_paths',
+                                 'M4_MODEL_UNKNOWN'])
+        self.assertEqual(warnings, ['LIO_INTAKE_REJECTED run_id=1 code=unknown_paths', 'M4_MODEL_UNKNOWN'])
+        self.assertEqual(usage.level, before)
+
 
 if __name__ == '__main__':
     unittest.main()

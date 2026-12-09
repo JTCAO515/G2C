@@ -25,6 +25,7 @@ class TurnOutcome:
     cost_cny: Decimal = Decimal('0')
     error: str = ''
     evidence: dict = field(default_factory=dict)       # 本轮模型手里的资料（evidence.extract），给评委看
+    audit: list = field(default_factory=list)          # 本轮产品审计日志（告警，以及规划 / intake 去向），见 local_chain
 
 
 class Chain:
@@ -171,7 +172,7 @@ def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
                        'answer': outcome.answer, 'status': outcome.status, 'error': outcome.error,
                        'cards': outcome.cards, 'ops': ops, 'state': state, 'elapsed_s': outcome.elapsed_s,
                        'answer_cost_cny': str(outcome.cost_cny), 'model_inputs': outcome.model_inputs,
-                       'evidence': outcome.evidence,
+                       'evidence': outcome.evidence, 'audit': outcome.audit,
                        'triggers': turn['triggers'], 'judged': turn.get('judged', True), 'degraded': degraded}
                 if turn.get('judged', True):
                     row.update(judge_turn(judge, turn, outcome.answer, history, state, ops, outcome.cards,
