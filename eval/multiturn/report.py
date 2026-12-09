@@ -38,6 +38,10 @@ def markdown(summary, meta, failures):
         j = ledger['judge']
         lines.append(f"- 评委记账 {j['model']}：{j['calls']} 次调用（出错 {j['errors']}），输入 {j['prompt_tokens']} / "
                      f"输出 {j['completion_tokens']} token，¥{j['cny']}")
+    capped = summary.get('amap_cap') or {}
+    if capped.get('runs'):
+        lines.append(f"- **高德到了评测日上限**：{capped['runs']} 次判次（{capped['turns']} 个轮次）没判，不算进通过率；"
+                     "有这种判次的轮次也不算进「每次都通过」")
     if ledger.get('amap'):
         a = ledger['amap']
         paths = '，'.join(f'{path} {count}' for path, count in a['by_path'].items()) or '无'

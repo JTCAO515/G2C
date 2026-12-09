@@ -386,9 +386,19 @@ class ProfileTest(unittest.TestCase):
             clock[0] += timedelta(minutes=2)                                    # 00:01 the next day in Shanghai
             self.assertTrue(second.take())
             self.assertEqual(json.loads(state.read_text()), {'2026-12-10': 1})
-            state.write_text('not json')
-            with self.assertRaises(SystemExit):
-                second.take()
+            # #2897 review: an unreadable count stops the run, never starts again from 0
+            for broken in ('not json', '', '[]', '{"2026-12-10": "100"}', '{"2026-12-10": -1}', '{"2026-12-10": true}'):
+                with self.subTest(broken=broken):
+                    state.write_text(broken)
+                    with self.assertRaises(SystemExit):
+                        second.take()
+                    self.assertEqual(state.read_text(), broken)            # left as it was for a person to check
+            # a failed write keeps the old count
+            state.write_text(json.dumps({'2026-12-10': 2}))
+            with patch('eval.multiturn.amap_quota.os.fsync', side_effect=OSError('disk full')):
+                with self.assertRaises(OSError):
+                    second.take()
+            self.assertEqual(json.loads(state.read_text()), {'2026-12-10': 2})
 
     def test_amap_connections_are_counted_by_path_and_refused_over_the_cap(self):
         import asyncio
@@ -451,16 +461,52 @@ class ProfileTest(unittest.TestCase):
         self.assertEqual(summarize(rows, reps=1)['applicable_turns'], 0)
         self.assertEqual(TurnOutcome(None, 'completed').flags, [])
 
+    def test_amap_cap_counts_per_repetition(self):
+        # #2897 review: with 2 repetitions only the capped one is left out, and the turn is not in "every time"
+        from eval.multiturn.runner import TurnOutcome
+
+        def chain(capped_rep):
+            class Capped(FakeChain):
+                def open(self, dialogue, rep, out_dir):
+                    self.rep = rep
+                    return super().open(dialogue, rep, out_dir)
+
+                def send(self, handle, session, turn):
+                    outcome = super().send(handle, session, turn)
+                    if self.rep == capped_rep:
+                        outcome.flags = ['amap_cap']
+                    return outcome
+            return Capped()
+
+        for capped_rep in (1, 2):
+            with self.subTest(capped_rep=capped_rep), tempfile.TemporaryDirectory() as folder:
+                rows = run(chain(capped_rep), FakeJudge(), [RunnerTest.dialogue(self)], reps=2, out_dir=folder)
+                summary = summarize(rows, reps=2)
+                judged = [r for r in rows if r['judged']]
+                kept = [r for r in judged if 'amap_cap' not in r['flags']]
+                self.assertEqual(summary['runs']['n'], len(kept))                   # the capped run is not a failure
+                self.assertEqual(summary['runs']['pass'], sum(r['verdict'] == 'pass' for r in kept))
+                self.assertEqual(summary['applicable_turns'], len({(r['session'], r['turn']) for r in kept}))
+                self.assertEqual(summary['all_reps_pass']['n'], 0)                  # one repetition is missing
+                self.assertEqual(summary['amap_cap'], {'runs': len(judged) - len(kept),
+                                                       'turns': len({(r['session'], r['turn']) for r in judged})})
+        with tempfile.TemporaryDirectory() as folder:                              # no cap: as before
+            rows = run(FakeChain(), FakeJudge(), [RunnerTest.dialogue(self)], reps=2, out_dir=folder)
+        self.assertEqual(summarize(rows, reps=2)['amap_cap'], {'runs': 0, 'turns': 0})
+        self.assertEqual(TurnOutcome(None, 'completed').flags, [])
+
     def test_amap_ledger_in_the_report(self):
         from eval.multiturn.report import markdown
         with tempfile.TemporaryDirectory() as folder:
             rows = run(FakeChain(), FakeJudge(), [RunnerTest.dialogue(self)], reps=1, out_dir=folder)
         summary = summarize(rows, reps=1)
+        summary['amap_cap'] = {'runs': 2, 'turns': 1}
         summary['ledger'] = dict(answer={}, judge=None,
                                  amap=dict(calls=3, refused=1, by_path={'/v3/config/district': 3}, daily_cap=100))
         meta = dict(chain='fake', profile='p', mode='fixture', judge='fake:x', reps=1, splits=['optimize'],
                     cases_digest='0' * 16, source_commit='0' * 12, started='s', finished='f')
         text = markdown(summary, meta, [])
+        self.assertIn('高德到了评测日上限**：2 次判次（1 个轮次）没判', text)
         self.assertIn('高德记账（现网 key，评测日上限 100）：3 次，被日上限拒绝 1 次；按接口：/v3/config/district 3', text)
 
     def test_live_mode_needs_an_approval_record(self):

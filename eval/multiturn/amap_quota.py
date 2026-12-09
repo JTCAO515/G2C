@@ -34,26 +34,36 @@ class AmapQuota:
         self.calls, self.refused, self.paths = 0, 0, {}
 
     def take(self):
+        """占当天一次额度。计数文件读不懂（空、不是对象、次数不是非负整数）就停下，不从 0 重计；写入先写临时文件
+        再原子替换，磁盘写满等失败时旧计数还在（#2897 审查）。锁在单独的锁文件上，替换数据文件不影响互斥。"""
         self.path.parent.mkdir(parents=True, exist_ok=True)
         day = self.now().astimezone(SHANGHAI).date().isoformat()
-        with open(self.path, 'a+', encoding='utf-8') as handle:
-            fcntl.flock(handle, fcntl.LOCK_EX)
-            handle.seek(0)
-            text = handle.read()
-            try:
-                state = json.loads(text) if text.strip() else {}
-            except ValueError:
-                raise SystemExit(f'高德日计数文件读不懂：{self.path}；核对后删掉再跑') from None
-            used = state.get(day, 0) if isinstance(state.get(day, 0), int) else 0
+        with open(self.path.with_name(self.path.name + '.lock'), 'a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            used = self._read(day)
             if used >= self.cap:
                 self.refused += 1
                 return False
-            state = {day: used + 1}  # 只留当天
-            handle.seek(0)
-            handle.truncate()
-            handle.write(json.dumps(state))
+            temporary = self.path.with_name(self.path.name + '.tmp')
+            with open(temporary, 'w', encoding='utf-8') as handle:
+                handle.write(json.dumps({day: used + 1}))  # 只留当天
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.replace(temporary, self.path)
         self.calls += 1
         return True
+
+    def _read(self, day):
+        if not self.path.exists():
+            return 0
+        try:
+            state = json.loads(self.path.read_text(encoding='utf-8'))
+        except ValueError:
+            state = None
+        if (not isinstance(state, dict) or not all(isinstance(k, str) for k in state)
+                or not all(type(v) is int and v >= 0 for v in state.values())):
+            raise SystemExit(f'高德日计数文件读不懂：{self.path}；核对后删掉再跑')
+        return state.get(day, 0)
 
     def record(self, path):
         self.paths[path] = self.paths.get(path, 0) + 1

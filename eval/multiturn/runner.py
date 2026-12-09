@@ -240,7 +240,15 @@ def summarize(rows, *, reps):
     by_turn = {}
     for r in judged:
         by_turn.setdefault((r['dialogue'], r['session'], r['turn']), []).append(r)
-    applicable = {k: v for k, v in by_turn.items() if v[0]['verdict'] != 'not_applicable'}
+    # amap_cap（高德评测日上限）按每一次重复单独标：只去掉被拒的那一次，其余几次照常算；有被拒的轮次不算进
+    # 「每次都通过」，因为缺了一次（#2897 审查）。链路做不了的前提（missing 能力）整轮都不适用，看第一次就够。
+    def capped(r):
+        return 'amap_cap' in r.get('flags', ())
+    capped_turns = {k for k, v in by_turn.items() if any(capped(r) for r in v)}
+    applicable = {k: [r for r in v if not capped(r)] for k, v in by_turn.items()
+                  if capped(v[0]) or v[0]['verdict'] != 'not_applicable'}
+    applicable = {k: v for k, v in applicable.items() if v}
+    every = {k: v for k, v in applicable.items() if k not in capped_turns}
     runs = [r for v in applicable.values() for r in v]
 
     def rate(items):
@@ -248,13 +256,14 @@ def summarize(rows, *, reps):
         return {'n': n, 'pass': sum(r['verdict'] == 'pass' for r in items),
                 'rate': round(sum(r['verdict'] == 'pass' for r in items) / n, 4) if n else None}
 
-    all_pass = [k for k, v in applicable.items() if len(v) == reps and all(r['verdict'] == 'pass' for r in v)]
+    all_pass = [k for k, v in every.items() if len(v) == reps and all(r['verdict'] == 'pass' for r in v)]
     summary = {
         'turns': len(by_turn), 'applicable_turns': len(applicable),
         'not_applicable_turns': len(by_turn) - len(applicable),
         'runs': rate(runs),
-        'all_reps_pass': {'n': len(applicable), 'pass': len(all_pass),
-                          'rate': round(len(all_pass) / len(applicable), 4) if applicable else None},
+        'all_reps_pass': {'n': len(every), 'pass': len(all_pass),
+                          'rate': round(len(all_pass) / len(every), 4) if every else None},
+        'amap_cap': {'runs': sum(capped(r) for r in judged), 'turns': len(capped_turns)},
         'verdicts': {}, 'by_source': {}, 'by_split': {}, 'by_category': {}, 'no_answer': 0,
         # 受链路做不了的操作影响的判次单列；clean 是去掉它们之后的通过率
         'degraded': rate([r for r in runs if r.get('degraded')]),
