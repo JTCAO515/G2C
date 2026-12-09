@@ -8,7 +8,7 @@ test('both experiment queries require a finished round and shared judge scores',
   try {
     await db.exec(`
       create table questions (id text primary key, scenario text, locale text, turns jsonb);
-      create table rounds (id text primary key, question_id text, status text, created_at timestamptz default now());
+      create table rounds (id text primary key, question_id text, status text, data_mode text default 'real', created_at timestamptz default now());
       create table prompts (id text primary key, parent_id text);
       create table contestants (id text primary key, grp text, trial text, baseline text,
         enabled boolean, prompt_id text, harness_item text, model text);
@@ -40,11 +40,11 @@ test('both experiment queries require a finished round and shared judge scores',
       insert into answer_scores values ('valid-live', 'B', '{"accuracy":4}', 100);
     `);
 
-    const harness = await db.query(HARNESS_PAIRS, ['h', 'live']);
+    const harness = await db.query(HARNESS_PAIRS, ['h', 'live', 'real']);
     assert.deepEqual(harness.rows, [{
       n: 1, distinct_questions: 1, wins: 0, losses: 1, accuracy_delta: 1, format_delta: null, delta: -25, jury_delta: 40, composite: 30, base: 55, latency_delta: 400, sample_rounds: ['valid'],
     }]);
-    const trials = await db.query(FORMAT_DEPTH_PAIRS);
+    const trials = await db.query(FORMAT_DEPTH_PAIRS, ['real']);
     assert.deepEqual(trials.rows, [{
       trial: 't', round_id: 'valid', question_id: 'q1', scenario: 'practical', locale: 'zh', multi_turn: true, tc: 85, bc: 55,
       tr: 1, br: 1, tl: 1400, bl: 1000, to_: 50, bo: 50, tdims: { accuracy: 3 }, bdims: { accuracy: 2 },
@@ -58,7 +58,7 @@ test('controlled comparisons use the same complete two-judge rounds for all arms
   const db = new PGlite();
   try {
     await db.exec(`
-      create table rounds (id text primary key, question_id text, status text, created_at timestamptz default now());
+      create table rounds (id text primary key, question_id text, status text, data_mode text default 'real', created_at timestamptz default now());
       create table prompts (id text primary key, parent_id text);
       create table contestants (id text primary key, trial text, prompt_id text, harness_item text, model text);
       create table harness_items (id text primary key, report_id text, contestant_id text);
@@ -85,7 +85,7 @@ test('controlled comparisons use the same complete two-judge rounds for all arms
     `);
     for (const arm of ['a', 'b']) {
       const result = await db.query<{ n: number; by_question: Record<string, { n: number; attempts: number; triggered: number; injected: number; judge_splits: number }> }>(
-        HARNESS_COMPARISON_PAIRS, [arm, 'live', ['Qwen', 'Opus']]);
+        HARNESS_COMPARISON_PAIRS, [arm, 'live', ['Qwen', 'Opus'], 'real']);
       const { n, by_question } = result.rows[0];
       assert.equal(n, 2);
       assert.equal(by_question.direct.n, 1);

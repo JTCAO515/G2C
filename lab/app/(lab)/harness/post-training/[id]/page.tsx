@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { MATRIX_SOURCES } from '@/lib/matrix';
 import { postTrainingEvidence, readPostTraining } from '@/lib/post-training';
 import { MatrixRefresh } from '../../../../matrix-refresh';
 import { fmt } from '../../../../ui';
@@ -13,7 +14,7 @@ export default async function PostTrainingReport({ params }: { params: Promise<{
   const { id } = await params;
   const job = await readPostTraining(id);
   if (!job) notFound();
-  const { matrix, transfer, decision } = await postTrainingEvidence(job);
+  const { matrix, mode, transfer, decision } = await postTrainingEvidence(job);
   return (
     <>
       {(job.stage === 'prepared' || job.stage === 'distilling' || ['queued', 'running'].includes(matrix?.state ?? '')) && <MatrixRefresh />}
@@ -22,7 +23,7 @@ export default async function PostTrainingReport({ params }: { params: Promise<{
       <div className="card">
         <div className="actions">
           <span className="tag">{STAGES[job.stage]}</span>
-          <span className={`tag ${job.fake ? 'warn' : 'accent'}`}>{job.fake ? '假模型' : '真模型'}</span>
+          <span className={`tag ${mode === 'real' ? 'accent' : 'warn'}`}>{MATRIX_SOURCES[mode]}</span>
           <Link href={`/harness/compare/${job.sourceId}`}>源实验</Link>
           <a href={`/api/harness/post-training/${id}`}>Markdown 报告</a>
           <a href={`/api/harness/post-training/${id}?format=json`}>JSON 报告</a>

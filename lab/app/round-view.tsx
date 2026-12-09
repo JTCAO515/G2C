@@ -1,3 +1,4 @@
+import { ROUND_SOURCES, type RoundSource } from '@/lib/config';
 import Link from 'next/link';
 import { q, one } from '@/lib/db';
 import { VERDICTS, DIMENSIONS } from '@/lib/prompts';
@@ -35,7 +36,7 @@ type ScoreRow = { answer_id: string; judge_model: string; dims: Record<string, n
 export async function RoundView({ roundId, reveal, reviewMode, basePath }: { roundId: string; reveal: boolean; reviewMode?: boolean; basePath: string }) {
   // Every query keys on the round id, so they all run at once; the question comes along through the round.
   const [round, question, answers, scores, judgeErrors, reviews] = await Promise.all([
-    one<{ id: string; question_id: string; created_at: string; disagreement: number | null; review_reason: string | null; reviewed: boolean; status: string; error: string | null }>(
+    one<{ id: string; question_id: string; data_mode: RoundSource; created_at: string; disagreement: number | null; review_reason: string | null; reviewed: boolean; status: string; error: string | null }>(
       `select * from rounds where id = $1`, [roundId]),
     one<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; why: string | null; reference_answer: string | null }>(
       `select qn.* from questions qn join rounds r on r.question_id = qn.id where r.id = $1`, [roundId]),
@@ -57,6 +58,7 @@ export async function RoundView({ roundId, reveal, reviewMode, basePath }: { rou
           {question && <Scenario id={question.scenario} />}
           {question && <span className="tag">{question.locale === 'zh' ? '中文' : '英文'}</span>}
           {question && <span className="tag accent">{SOURCE[question.source] ?? question.source}{question.source === 'generated' ? ` · ${question.author}` : ''}</span>}
+          <span className="tag">{ROUND_SOURCES[round.data_mode]}</span>
           {round.review_reason && <span className="tag warn">{round.review_reason}</span>}
           {round.reviewed && <span className="tag good">已抽查</span>}
           <span className="muted small" style={{ marginLeft: 'auto' }}>{when(round.created_at)} · 裁判分歧 {fmt(round.disagreement)} 分</span>
