@@ -42,6 +42,17 @@ def test_overstay_card_never_says_visa_free_or_how_long_one_may_stay():
     assert {url.split('/')[2] for url in card['source_urls']} == {'www.nia.gov.cn'}
 
 
+def test_overstay_card_covers_residence_permits():
+    # #2931: "my residence permit has expired" is routed to this card, so it says what to do instead of opting out.
+    doc = knowledge.load(CATALOGUE)
+    card, = (entry for entry in doc['entries'] if entry['topic'] == 'stay_overstay')
+    zh, en = card['text_zh'], card['text_en']
+    assert '不在本卡范围' not in zh and 'residence permits are not covered' not in en
+    assert '居留证件有效期届满三十日前向居留地县级以上公安机关出入境管理机构申请延期' in zh
+    assert 'thirty days before it expires' in en
+    assert '超过签证、停留居留证件规定的停留期限停留' in zh and 'stay or residence permit' in en  # illegal residence
+
+
 def test_tax_refund_card_uses_the_current_threshold():
     doc = knowledge.load(CATALOGUE)
     card, = (entry for entry in doc['entries'] if entry['topic'] == 'departure_tax_refund')
