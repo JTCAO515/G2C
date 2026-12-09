@@ -2907,6 +2907,8 @@ import CryptoKit
             toggle.tap()
             expectation(for: NSPredicate(format: "label == %@", en ? "Review and agree" : "查看并同意"), evaluatedWith: toggle)
             waitForExpectations(timeout: 6)
+            XCTAssertTrue(app.staticTexts["lio.privacy.chat-review-detail"].label.hasPrefix(en ? "Withdrawn:" : "已撤回"),
+                          "after agreeing, off reads as a withdrawal (stops from the next sample), not as never agreed")
             XCTAssertFalse(title.exists, "withdrawing under Privacy does not ask again")
         }
     }
