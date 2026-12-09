@@ -41,7 +41,7 @@ struct LioTripCanvasMapView<Layer: LioTripMapLayer>: View {
             }
             #if os(iOS)
             if sheetMap, !LioTripMapScene(input, language: language).legend.isEmpty {
-                Button { fullScreen = FullScreen(selection: selected) } label: {
+                Button { fullScreen = FullScreen(selection: nil) } label: {
                     Label(language.text("Open the full map", "全屏看地图"), systemImage: "arrow.up.left.and.arrow.down.right")
                 }
                 .buttonStyle(LioSecondaryButtonStyle())

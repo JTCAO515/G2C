@@ -17,6 +17,7 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
     @State private var expanded = false
     @State private var started = false
     @State private var driver: LioTripMapPlace?
+    @State private var cardHeight: CGFloat = 440
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -86,8 +87,15 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
             Capsule().fill(LioTheme.hairline).frame(width: 36, height: 5)
                 .frame(maxWidth: .infinity).accessibilityHidden(true)
             if let place = places.first(where: { $0.id == selected }) {
-                LioTripMapPlaceCard(place: place, language: language, showDriver: { driver = place },
-                                    close: { change { selected = nil } })
+                let card = LioTripMapPlaceCard(place: place, language: language, showDriver: { driver = place },
+                                               close: { change { selected = nil } })
+                // As tall as the card, up to 440 pt: on a small screen at large text sizes it scrolls rather than
+                // pushing the map away.
+                ScrollView {
+                    card.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { cardHeight = $0 }
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(height: min(cardHeight, 440))
             } else {
                 placeList(list, day: day)
             }
@@ -125,7 +133,7 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
             .accessibilityValue(expanded ? language.text("Expanded", "已展开") : language.text("Collapsed", "已收起"))
             .accessibilityIdentifier("lio.tripmap.sheet.toggle")
             if expanded {
-                // As tall as the rows up to a third of the screen; past that the rows scroll.
+                // As tall as the rows, up to 320 pt; past that the rows scroll.
                 ViewThatFits(in: .vertical) {
                     rows(list, showsDay: day == nil)
                     ScrollView { rows(list, showsDay: day == nil) }
@@ -239,14 +247,15 @@ struct LioTripMapPlaceCard: View {
         .accessibilityIdentifier("lio.tripmap.place.navigate")
     }
 
-    /// Opens Maps at the place's position (GCJ-02, which Apple Maps uses in China), or searches its Chinese name
-    /// and address when it has no position.
+    /// Opens directions in Maps to the place's position (GCJ-02, which Apple Maps uses in China), or to its Chinese
+    /// name and address when it has no position.
     private func navigate() {
         if let coordinate = place.coordinate {
             let item = MKMapItem(placemark: MKPlacemark(coordinate: CLLocationCoordinate2D(
                 latitude: coordinate.latitude, longitude: coordinate.longitude)))
             item.name = place.nameZH
-            mapsFailed = !item.openInMaps()
+            // Directions there, in the traveller's default mode.
+            mapsFailed = !item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeDefault])
             return
         }
         guard let url = LioTripMapPlaces.mapsSearchURL(place) else { mapsFailed = true; return }

@@ -46,6 +46,11 @@ import Testing
         let url = try #require(LioTripMapPlaces.mapsSearchURL(place))
         #expect(url.host == "maps.apple.com")
         #expect(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first?.value == "南锣鼓巷 东城区南锣鼓巷")
+        #expect(url.absoluteString.contains("daddr="))
+        let plus = LioTripMapPlace(id: "y", nameZH: "A+B", nameEN: "", address: nil, latitude: nil, longitude: nil,
+                                   day: 1, number: 1, time: nil)
+        let plusURL = try #require(LioTripMapPlaces.mapsSearchURL(plus))
+        #expect(plusURL.absoluteString.contains("A%2BB") && !plusURL.absoluteString.contains("A+B"))
     }
 
     @Test func savedPlanPlacesKeepOnlyCheckedAddressesAndPositions() {

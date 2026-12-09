@@ -63,7 +63,7 @@ private struct LioTripMapPreviewPage: View {
     }
 
     /// #2695: with `RDTripMapSheet` on, the full map opens over the page at once, on day 2 (the sample's today).
-    @State private var full = LioRedesignFlags.current[.tripMapSheet]
+    @State private var full = LioRedesignFlags.current[.tripMapSheet] && LioTripMapPreview.variant == .full
 
     var body: some View {
         scrolling

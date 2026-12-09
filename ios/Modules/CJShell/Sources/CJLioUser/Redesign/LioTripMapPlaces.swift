@@ -63,19 +63,21 @@ enum LioTripMapPlaces {
         return places.filter { $0.day == day }
     }
 
-    /// What VoiceOver reads for a row: "第 1 站，故宫博物院，The Palace Museum，09:00".
+    /// What VoiceOver reads for a row: "第 1 天第 2 站，故宫博物院，The Palace Museum，09:45".
     static func spoken(_ place: LioTripMapPlace, language: LioLanguage) -> String {
         let stop = language.text("Day \(place.day), stop \(place.number)", "第 \(place.day) 天第 \(place.number) 站")
         return ([stop, place.nameZH, place.secondName, place.time].compactMap { $0 }).joined(separator: language.text(", ", "，"))
     }
 
-    /// An Apple Maps search for a place with no position: its Chinese name and address.
+    /// Directions in Apple Maps to a place with no position, found by its Chinese name and address. A "+" in them
+    /// is encoded, which `URLComponents` leaves as is and Maps would read as a space.
     static func mapsSearchURL(_ place: LioTripMapPlace) -> URL? {
         var url = URLComponents()
         url.scheme = "https"
         url.host = "maps.apple.com"
         url.path = "/"
-        url.queryItems = [URLQueryItem(name: "q", value: [place.nameZH, place.address].compactMap { $0 }.joined(separator: " "))]
+        url.queryItems = [URLQueryItem(name: "daddr", value: [place.nameZH, place.address].compactMap { $0 }.joined(separator: " "))]
+        url.percentEncodedQuery = url.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
         return url.url
     }
 
