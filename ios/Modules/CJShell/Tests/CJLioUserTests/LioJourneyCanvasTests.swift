@@ -266,16 +266,20 @@ import Testing
 
     // MARK: What the canvas does not show is kept (structured.4)
 
-    /// The structured.4 "matched" example: item-1 and item-2 are map matches, the rest unconfirmed; item-3 gets a note.
+    /// The structured.4 "matched" example: item-1 and item-2 are map matches, the rest unconfirmed; item-1 has a tip;
+    /// item-3 gets a note and item-4 a tip.
     private static func richJourneyJSON(wishes: String = "[]") -> String {
         var root = URL(fileURLWithPath: #filePath)
         for _ in 0..<6 { root.deleteLastPathComponent() }
         let file = try! JSONSerialization.jsonObject(with: Data(contentsOf: root.appendingPathComponent(
             "contracts/trip/structured-examples.4.json"))) as! [String: Any]
         var content = ((file["cases"] as! [String: Any])["matched"] as! [String: Any])["content"] as! [String: Any]
-        content["items"] = (content["items"] as! [[String: Any]]).map { item -> [String: Any] in
+        let rows = content["items"] as! [[String: Any]]
+        let tip = rows.first { $0["id"] as? String == "item-1" }!["tip"]!
+        content["items"] = rows.map { item -> [String: Any] in
             var item = item
             if item["id"] as? String == "item-3" { item["note"] = "记得带伞" }
+            if item["id"] as? String == "item-4" { item["tip"] = tip }
             return item
         }
         let bytes = try! JSONSerialization.data(withJSONObject: content, options: [.sortedKeys, .withoutEscapingSlashes])
@@ -299,8 +303,8 @@ import Testing
     @Test func aStopMovedToWantToGoKeepsItsPlaceAndNote() async throws {
         let server = Server()
         let (model, _) = await model(server, journey: Self.richJourneyJSON())
-        try #require(model.canvas.point("item-3") != nil && model.canvas.point("item-1") != nil)
-        for id in ["item-3", "item-1"] {                                        // unconfirmed with a note; a map match
+        try #require(model.canvas.point("item-3") != nil && model.canvas.point("item-2") != nil)
+        for id in ["item-3", "item-2"] {                                        // unconfirmed with a note; a map match
             server.sent = []
             server.replies = [Self.saved("x"), Self.richJourneyJSON()]
             model.moveToWishlist(id)
@@ -316,10 +320,10 @@ import Testing
         let server = Server()
         let (model, _) = await model(server, journey: Self.richJourneyJSON())
         server.replies = [Self.notSaved("x", "place"), Self.richJourneyJSON()]
-        model.moveToWishlist("item-1")
+        model.moveToWishlist("item-2")
         await model.writing?.value
         #expect(model.journeyWrite == .refused(.place))
-        #expect(model.canvas.point("item-1") != nil && model.canvas.wishlist.isEmpty)
+        #expect(model.canvas.point("item-2") != nil && model.canvas.wishlist.isEmpty)
     }
 
     @Test func aRenameKeepsKindAndNoteAndAMapMatchIsNotRenamed() async {
@@ -337,9 +341,21 @@ import Testing
         #expect(model.journeyWrite == .refused(nil) && model.canvas == before && written(server).isEmpty)
     }
 
-    @Test func aRenamedWishKeepsItsPlaceAndNote() async {
+    @Test func anItemWithATipIsNotRewritten() async {
+        let server = Server()
+        let (model, _) = await model(server, journey: Self.richJourneyJSON())
+        let before = model.canvas
+        model.edit("item-4", name: "别的馆子")                                  // unconfirmed, but it has a tip
+        #expect(model.journeyWrite == .refused(nil) && model.canvas == before)
+        model.moveToWishlist("item-4")
+        #expect(model.journeyWrite == .refused(nil) && model.canvas == before)
+        #expect(written(server).isEmpty)
+    }
+
+    @Test func aRenamedWishKeepsItsNoteAndTakesItsNewName() async {
         let place = #"{"address":null,"amap_id":null,"coordinate":null,"coordinate_role":null,"name_en":"Nanluoguxiang","name_en_source":null,"name_zh":"南锣鼓巷","source":null,"state":"unconfirmed"}"#
-        let wishes = #"[{"wish_id":"w-1","text":"南锣鼓巷","place":\#(place),"note":"晚上去","origin":"user","added_at":"2026-12-09T03:00:00Z"}]"#
+        let matched = try! JSONSerialization.data(withJSONObject: Self.richPlace("item-2"), options: [.sortedKeys, .withoutEscapingSlashes])
+        let wishes = #"[{"wish_id":"w-1","text":"南锣鼓巷","place":\#(place),"note":"晚上去","origin":"user","added_at":"2026-12-09T03:00:00Z"},{"wish_id":"w-2","text":"演示地点2","place":\#(String(decoding: matched, as: UTF8.self)),"note":null,"origin":"user","added_at":"2026-12-09T03:00:00Z"}]"#
         let server = Server()
         let (model, _) = await model(server, journey: Self.richJourneyJSON(wishes: wishes))
         server.replies = [Self.saved("x"), Self.richJourneyJSON(wishes: wishes)]
@@ -347,7 +363,12 @@ import Testing
         await model.writing?.value
         let ops = written(server)
         #expect(ops.map { $0["op"] as? String } == ["wish_remove", "wish_add"])
-        #expect((ops.last?["place"] as? [String: Any])?["name_zh"] as? String == "南锣鼓巷" && ops.last?["note"] as? String == "晚上去")
+        // The old place would bring the old name back when the wish is put in a day: the server makes one of the new name.
+        #expect(ops.last?["text"] as? String == "南锣鼓巷夜市" && ops.last?["place"] == nil && ops.last?["note"] as? String == "晚上去")
+        server.sent = []
+        let before = model.canvas
+        model.edit("w-2", name: "别的地方")                                    // a map match is not renamed
+        #expect(model.journeyWrite == .refused(nil) && model.canvas == before && written(server).isEmpty)
     }
 
     @Test func numbersThatAreNotIntegersGoBackAsTheyCame() throws {

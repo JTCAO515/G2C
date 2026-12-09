@@ -32,6 +32,8 @@ enum LioJourneyCanvasOps {
             /// The place claims a map match or a source (`matched`, `source`, `name_en_source`): a new name on it would
             /// not be that place any more.
             var placeIsChecked = false
+            /// The item has a tip, which no operation can carry: an operation that rewrites the item would drop it.
+            var hasTip = false
         }
 
         static let unknown = Context(hasDays: true, ends: [:])
@@ -77,6 +79,7 @@ enum LioJourneyCanvasOps {
                     extras.place = place
                     extras.placeIsChecked = claims(place)
                 }
+                if let tip = row["tip"], tip != .null { extras.hasTip = true }
                 result[id] = extras
             }
             return result
@@ -107,19 +110,19 @@ enum LioJourneyCanvasOps {
             return [.removeItem(id)]
         case (.stop?, .wish(let point)?):
             // The wish keeps the stop's place and note; a place the server will not take refuses the whole write, so
-            // the stop is never removed without its wish.
+            // the stop is never removed without its wish. A wish has no tip: a stop with one stays.
             let text = point.nameZH.isEmpty ? point.nameEN : point.nameZH
             guard context.rich else { return [.removeItem(id), .wishAdd(text)] }
-            guard let extras = context.stops[id] else { return nil }
+            guard let extras = context.stops[id], !extras.hasTip else { return nil }
             return [.removeItem(id), .wishAdd(text, place: extras.place, note: extras.note)]
         case (.wish?, .stop(let day, let after, _)?):
             return [.wishToDay(id, day: day, after: after)]
         case (.wish(let old)?, .wish(let new)?):
             guard new.nameZH != old.nameZH || new.nameEN != old.nameEN else { return nil }   // reordered only
-            // A wish's text is its label: the new one keeps the place and note.
-            guard let extras = context.wishes[id] else { return nil }
-            return [.wishRemove(id), .wishAdd(new.nameZH.isEmpty ? new.nameEN : new.nameZH, place: extras.place,
-                                              note: extras.note)]
+            // As for a stop: an unchecked place is the name, so the new wish gets a place of the new name (none sent)
+            // and keeps the note; a checked place is not renamed.
+            guard let extras = context.wishes[id], !extras.placeIsChecked else { return nil }
+            return [.wishRemove(id), .wishAdd(new.nameZH.isEmpty ? new.nameEN : new.nameZH, note: extras.note)]
         case (.stop(let oldDay, let oldAfter, let old)?, .stop(let day, let after, let new)?):
             var ops: [JourneyV1.Op] = []
             if day != oldDay || after != oldAfter { ops.append(.moveItem(id, toDay: day, after: after)) }
@@ -132,11 +135,11 @@ enum LioJourneyCanvasOps {
             }
             // Last: a new name is a new item (replace_item), which keeps the time and day it was given above, and the
             // kind and note. Its place is the name: a checked place (a map match) is not renamed, it would lose the
-            // match; the traveler removes it and adds the new one.
+            // match; the traveler removes it and adds the new one. Nor is an item with a tip, which the new one would lose.
             if new.nameZH != old.nameZH || new.nameEN != old.nameEN {
                 let text = new.nameZH != old.nameZH ? new.nameZH : new.nameEN
                 if context.rich {
-                    guard let extras = context.stops[id], !extras.placeIsChecked else { return nil }
+                    guard let extras = context.stops[id], !extras.placeIsChecked, !extras.hasTip else { return nil }
                     ops.append(.replaceItem(id, text: text, kind: extras.kind, note: extras.note))
                 } else {
                     ops.append(.replaceItem(id, text: text))
