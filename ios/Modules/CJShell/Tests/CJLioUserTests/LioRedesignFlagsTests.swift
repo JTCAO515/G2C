@@ -5,7 +5,7 @@ import Testing
 struct LioRedesignFlagsTests {
     @Test func everyFlagDefaultsOffAndAcceptsOnlyUppercaseYES() {
         let flags = LioRedesignFlags.Flag.allCases
-        #expect(flags.count == 20)
+        #expect(flags.count == 21)
         for flag in flags {
             #expect(!LioRedesignFlags(info: [:])[flag])
             for off: Any in ["", "NO", "yes", " YES", "YES ", true, 1] {
@@ -38,7 +38,7 @@ struct LioRedesignFlagsTests {
 
         let manifest = try JSONDecoder().decode(Manifest.self, from: data)
         let redesign = manifest.flags.filter { $0.setting.hasPrefix("G2C_RD_") }
-        #expect(redesign.count == 20)
+        #expect(redesign.count == 21)
         #expect(Set(redesign.map(\.plist)) == Set(LioRedesignFlags.Flag.allCases.map(\.rawValue)))
         // Which flags a TestFlight build turns on is JT's call per build: JT 2026-12-02 turned every R1 flag on
         // for internal build 60 (#2136). The flags still default off everywhere else
