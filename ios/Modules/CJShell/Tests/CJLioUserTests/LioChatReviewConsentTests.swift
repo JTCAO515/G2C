@@ -1,4 +1,5 @@
 import CJMessageHTTP
+import CryptoKit
 import Foundation
 import Testing
 @testable import CJLioUser
@@ -130,7 +131,7 @@ struct LioChatReviewConsentTests {
         #expect(refused.choice == .withdrawn && !refused.needsAsking)
     }
 
-    @Test func aChoiceOnThisDeviceSkipsTheServerCheckAndSurvivesARelaunch() async throws {
+    @Test func anUnsentChoiceOnThisDeviceSkipsTheServerAndSurvivesARelaunch() async throws {
         let root = try temporaryRoot()
         defer { try? FileManager.default.removeItem(at: root) }
         let first = consent(root, hasServer: false)
@@ -138,9 +139,25 @@ struct LioChatReviewConsentTests {
         #expect(first.set(false))
         #expect(first.choice == .withdrawn && !first.needsAsking)
         let again = consent(root)
-        let server = Server()
+        let server = Server(read: { self.receipt(.granted) })
         await LioChatReviewConsentSync.check(consent: again, client: server.client())
-        #expect(server.reads == 0 && again.choice == .withdrawn && !again.needsAsking)
+        #expect(server.reads == 0 && again.choice == .withdrawn && !again.needsAsking, "the unsent withdrawal wins")
+    }
+
+    @Test func aChoiceMadeOnAnotherDeviceIsShownHereOnTheNextLaunch() async throws {
+        let root = try temporaryRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let here = consent(root)
+        await LioChatReviewConsentSync.check(consent: here, client: Server(read: { self.receipt(.withdrawn) }).client())
+        #expect(here.choice == .withdrawn && here.unsynced == nil)
+        // Another device agreed; the server now says granted. The next launch here shows that.
+        let next = consent(root)
+        await LioChatReviewConsentSync.check(consent: next, client: Server(read: { self.receipt(.granted) }).client())
+        #expect(next.choice == .granted && next.grantedCurrentText && next.unsynced == nil && !next.needsAsking)
+        // A launch where the server cannot be read keeps what is known and asks nothing.
+        let offline = consent(root)
+        await LioChatReviewConsentSync.check(consent: offline, client: Server().client())
+        #expect(offline.choice == .granted && !offline.needsAsking && offline.serverChecked)
     }
 
     // MARK: changing it
@@ -214,6 +231,18 @@ struct LioChatReviewConsentTests {
         #expect(await LioChatReviewConsentSync.run(consent: value, client: nil) == .upToDate)
         #expect(value.set(true))
         #expect(await LioChatReviewConsentSync.run(consent: value, client: nil) == .unavailable)
+    }
+
+    /// The wording and its version move together: any change to what the notice says must come with a new
+    /// `textVersion` (contract LIO-CHAT-REVIEW-CONSENT-V1.md), and then this pin is updated with both.
+    @Test func theWordingIsPinnedToItsVersion() {
+        let shown = [LioLanguage.english, .chinese].flatMap { l in
+            [LioChatReviewConsentCopy.title(l)] + LioChatReviewConsentCopy.lines(l)
+                + [LioChatReviewConsentCopy.agree(l), LioChatReviewConsentCopy.decline(l)]
+        }.joined(separator: "\n")
+        let digest = SHA256.hash(data: Data(shown.utf8)).map { String(format: "%02x", $0) }.joined()
+        #expect(LioChatReviewConsentCopy.textVersion == "chat-review-2026-12")
+        #expect(digest == "8eed016e8a769cf32125b2cae75f71a67593596d40f8b74a636ae18c6ffc0d4e", "the consent text changed: give it a new textVersion and update this pin")
     }
 
     @Test func theTextVersionIsTheContractsShape() {

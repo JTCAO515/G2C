@@ -12,7 +12,7 @@ Privacy policy 1.3 says a de-identified sample of Lio chats is read by staff and
 
 ## When the consent text version changes
 
-The App's consent text restates privacy policy sections 3, 5 and 6 (policy 1.3, #2775). Whenever any of what it restates changes there (the recipient and its contact, the purpose, the method, the kinds of information, how to exercise rights with the recipient, the effect of sensitive information left in the text, the 30-day retention), the App's `consent_text_version` must change in the same release, so that earlier grants stop counting and everyone is asked again. Policy changes that the consent text does not restate do not change the version.
+The App's consent text (`LioChatReviewConsentCopy`) restates parts of privacy policy 1.3. Whenever the policy changes anything the consent text restates, wherever in the policy it is (today: the recipient and its contact and own processing, the purpose, the method and the path through mainland China, the kinds of information, how to exercise rights with the recipient, the effect of sensitive information left in the text, the 30-day retention, reading only chats after consent, and withdrawal), the App's wording and `consent_text_version` must change in the same release, so earlier grants stop counting and everyone is asked again. Policy changes that the consent text does not restate do not change the version. A test pins the wording to the version, so changing one without the other fails.
 
 ## Routes
 

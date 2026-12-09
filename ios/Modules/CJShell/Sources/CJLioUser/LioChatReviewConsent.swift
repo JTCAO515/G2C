@@ -153,12 +153,13 @@ final class LioChatReviewConsent {
                           textVersion: record.textVersion, synced: true))
     }
 
-    /// The server's answer to "has this account chosen?", read once per launch when nothing is known here (a new device
-    /// or a reinstall); nil when there was nothing to ask because a choice is already here. A choice the server already
-    /// has is kept here as answered, so one account is not asked twice. A choice made on this device meanwhile wins.
+    /// The server's record, read once per launch. It is the record the export reads, so what this device shows follows
+    /// it (a choice made on another device included), except a change made here that the server has not answered yet:
+    /// that one is written next and wins. nil: nothing could be read; what is known here stands.
     func finishServerCheck(_ receipt: LioChatReviewConsentWire.Receipt?, at date: Date = .now) {
         serverChecked = true
-        guard record == nil, let receipt, receipt.recorded, let textVersion = receipt.textVersion else { return }
+        guard let receipt, receipt.recorded, let textVersion = receipt.textVersion, record?.synced != false else { return }
+        if record?.state == receipt.state, record?.textVersion == textVersion { return }
         _ = replace(.init(version: 1, state: receipt.state, changedAt: date, requestID: "server",
                           textVersion: textVersion, synced: true))
     }
@@ -208,15 +209,21 @@ enum LioChatReviewConsentSync {
         return .upToDate
     }
 
-    /// Before asking on a device that knows nothing: has the account already chosen? Any failure asks nothing now; the
-    /// check runs again on the next launch.
+    /// Once per launch, before anything is asked: what the server holds. A change made here and not yet answered is
+    /// written instead (`run`). If the server cannot be read, a device that knows nothing asks nothing this time, and a
+    /// device with a choice keeps showing it; the next launch reads again.
     static func check(consent: LioChatReviewConsent, client: LioChatReviewConsentClient?,
                       isCurrent: @MainActor () -> Bool = { true }) async {
         guard !consent.serverChecked else { return }
-        guard consent.choice == .undecided else { consent.finishServerCheck(nil); return }
+        guard consent.unsynced == nil else { consent.finishServerCheck(nil); return }
         guard let client else { return }
-        guard case .accepted(let receipt)? = try? await client.current(), isCurrent(), !Task.isCancelled else { return }
-        consent.finishServerCheck(receipt)
+        let outcome = try? await client.current()
+        guard isCurrent(), !Task.isCancelled else { return }
+        if case .accepted(let receipt)? = outcome {
+            consent.finishServerCheck(receipt)
+        } else if consent.choice != .undecided {
+            consent.finishServerCheck(nil)
+        }
     }
 }
 
@@ -235,12 +242,12 @@ enum LioChatReviewConsentCopy {
     /// contact), our purpose and method, Anthropic's own processing, the kinds of information, how to exercise rights
     /// with Anthropic, the main effect on the traveller, retention, and what changes on withdrawal.
     static func lines(_ l: LioLanguage) -> [String] {
-        [l.text("What: from time to time we take a small sample of your Lio chats after you agree (what you sent and Lio’s replies, not your saved memories). A program de-identifies it on our servers in Hong Kong first.",
-                "做什么：你同意之后，我们会不定期从你的 Lio 对话里抽取一小部分（你发的文字和 Lio 的回答，不含你保存的记忆），先在我们位于中国香港的服务器上由程序去标识。"),
-         l.text("Why and how: our staff read it on their work computers, and analyse it with the AI model Claude from Anthropic, PBC in the United States, to find where Lio got things wrong. We do not use it to train AI models.",
-                "目的和方式：由我们的工作人员在工作电脑上阅读，并用美国 Anthropic, PBC 的 AI 模型 Claude 分析，找出 Lio 答错或没帮上的地方。我们不用它训练 AI 模型。"),
-         l.text("Anthropic also processes it for its own purposes under its privacy policy (providing and maintaining its service, safety and misuse review, legal compliance) and keeps it for a period it sets. Contact: privacy@anthropic.com, www.anthropic.com/legal/privacy, where you can also exercise your rights with Anthropic.",
-                "Anthropic 也会按其隐私政策为自己的目的处理（提供和维护服务、安全与防滥用审查、遵守法律等），保存期限由它确定。联系方式：privacy@anthropic.com；隐私政策：www.anthropic.com/legal/privacy，你也可以通过这些方式向 Anthropic 行使权利。"),
+        [l.text("What: only if you agree, and only from chats after you agree, we take a small sample of your Lio chats from time to time (what you sent and Lio’s replies, not your saved memories). A program de-identifies it on our servers in Hong Kong first.",
+                "做什么：只有你同意后，我们才会读取你的对话，而且只从你同意之后的对话中不定期抽取一小部分（你发的文字和 Lio 的回答，不含你保存的记忆），先在我们位于中国香港的服务器上由程序去标识。"),
+         l.text("Why and how: it goes to our staff’s work computers in mainland China, where they read it or analyse it with the AI model Claude, provided from mainland China to Anthropic, PBC in the United States, to find where Lio got things wrong. We do not use it to train AI models.",
+                "目的和方式：去标识后传到我们工作人员在中国大陆的工作电脑上，由他们阅读，或者用 AI 模型 Claude 分析（从中国大陆提供给位于美国的 Anthropic, PBC），找出 Lio 答错或没帮上的地方。我们不用它训练 AI 模型。"),
+         l.text("Anthropic handles it under its own terms and privacy policy, not on our instructions (to provide and maintain its service, for safety and misuse review, to comply with law), and keeps it for a period it sets; we have turned off the setting that lets Anthropic use it to improve its models. Contact: privacy@anthropic.com; privacy policy: www.anthropic.com/legal/privacy, also where you exercise your rights with Anthropic.",
+                "Anthropic 按其自己的条款和隐私政策处理这些内容，不是受我们委托（为提供和维护服务、安全与防滥用审查、遵守法律等），保存期限由它确定；我们已关闭「用这些内容改进 Anthropic 模型」的选项。联系方式：privacy@anthropic.com；隐私政策：www.anthropic.com/legal/privacy，你也可以通过这些方式向 Anthropic 行使权利。"),
          l.text("Main effect on you: de-identification only catches common formats. Names, addresses, where you went, or health information put in other words can stay in the text. They are not needed to improve the service, but once sent, Anthropic may keep them under its terms.",
                 "对你的主要影响：去标识只能处理常见格式，人名、地址、行踪、换了说法的健康信息等可能留在文字里。这些信息不是改进服务所必需的，但一旦发出，可能由 Anthropic 按其条款保存。"),
          l.text("Our copy is deleted once read, and kept no longer than 30 days.",
@@ -254,14 +261,14 @@ enum LioChatReviewConsentCopy {
     // Me → Privacy
     static func settingTitle(_ l: LioLanguage) -> String { l.text("Reading chats to improve Lio", "为改进服务阅读对话") }
     static func settingOnDetail(_ l: LioLanguage) -> String {
-        l.text("On: from the time you agreed, a de-identified sample of your chats may be read by our staff and analysed by Anthropic in the United States.",
-               "已同意：从你同意时起，你的对话可能被抽取、去标识后由工作人员阅读，并发给位于美国的 Anthropic 分析。")
+        l.text("On: only chats after you agreed may be sampled, de-identified, read by our staff and analysed with Anthropic in the United States.",
+               "已同意：只有你同意之后的对话可能被抽取、去标识后由工作人员阅读，并用位于美国的 Anthropic 分析。")
     }
     static func settingOffDetail(_ l: LioLanguage) -> String {
         l.text("Off: we do not read your chats. Samples already taken are deleted within 30 days; withdrawing does not affect processing before it.",
                "未同意：我们不读取你的对话。已经抽取的副本最长 30 天内删除；撤回不影响撤回前已经进行的处理。")
     }
-    static func turnOn(_ l: LioLanguage) -> String { l.text("Agree", "同意") }
+    static func turnOn(_ l: LioLanguage) -> String { l.text("Review and agree", "查看并同意") }
     static func turnOff(_ l: LioLanguage) -> String { l.text("Withdraw consent", "撤回同意") }
     static func syncing(_ l: LioLanguage) -> String {
         l.text("Saving your choice with your account…", "正在把你的选择保存到账号……")
@@ -323,6 +330,9 @@ struct LioChatReviewSection: View {
     let language: LioLanguage
     let consent: LioChatReviewConsent
     @State private var couldNotSave = false
+    /// Agreeing here shows the same full notice as the one-time question: consent is never recorded from a button
+    /// that showed less. Withdrawing is one tap.
+    @State private var showsNotice = false
     @Environment(\.lioConsentSessionIsCurrent) private var sessionIsCurrent
 
     var body: some View {
@@ -340,7 +350,11 @@ struct LioChatReviewSection: View {
                         .accessibilityIdentifier("lio.privacy.chat-review-syncing")
                 }
                 Button {
-                    if !consent.set(!on, isCurrent: sessionIsCurrent) { couldNotSave = true }
+                    if on {
+                        if !consent.set(false, isCurrent: sessionIsCurrent) { couldNotSave = true }
+                    } else {
+                        showsNotice = true
+                    }
                 } label: {
                     Text(on ? LioChatReviewConsentCopy.turnOff(language) : LioChatReviewConsentCopy.turnOn(language))
                         .font(.body.weight(.semibold)).foregroundStyle(LioTheme.vermilion)
@@ -355,6 +369,12 @@ struct LioChatReviewSection: View {
         .lioRow()
         .alert(LioChatReviewConsentCopy.failed(language), isPresented: $couldNotSave) {
             Button(language.text("OK", "好")) {}
+        }
+        .sheet(isPresented: $showsNotice) {
+            LioChatReviewConsentSheet(language: language) { granted in
+                showsNotice = false
+                if !consent.set(granted, isCurrent: sessionIsCurrent) { couldNotSave = true }
+            }
         }
     }
 }

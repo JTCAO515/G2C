@@ -2840,7 +2840,8 @@ import CryptoKit
 
     /// #2790: with `G2CChatReviewConsentEnabled` (Debug: `--lio-chat-review-consent-preview`) the separate consent to
     /// having chats read is asked once, two equal answers; "Don't agree" closes it and leaves the chat as it was; Me →
-    /// Privacy (here without the first-launch page) reads the choice back and changes it both ways. Without the flag
+    /// Privacy (here without the first-launch page) reads the choice back; agreeing there shows the same full notice
+    /// first, withdrawing is one tap. Without the flag
     /// nothing is asked and Me has no Privacy row.
     func testChatReviewConsentIsAskedOnceAndChangedUnderPrivacy() throws {
         continueAfterFailure = false
@@ -2886,14 +2887,25 @@ import CryptoKit
             privacy.tap()
             let toggle = app.buttons["lio.privacy.chat-review-toggle"]
             XCTAssertTrue(toggle.waitForExistence(timeout: 6))
-            XCTAssertEqual(toggle.label, en ? "Agree" : "同意")
+            XCTAssertEqual(toggle.label, en ? "Review and agree" : "查看并同意")
             XCTAssertTrue(app.staticTexts["lio.privacy.chat-review-detail"].label.hasPrefix(en ? "Off:" : "未同意"))
+            // Agreeing here shows the same full notice first; "Don't agree" there leaves it off.
             toggle.tap()
+            XCTAssertTrue(title.waitForExistence(timeout: 6), "the full notice, not a one-tap grant")
+            for _ in 0..<6 where !decline.isHittable { app.swipeUp() }
+            decline.tap()
+            XCTAssertFalse(title.waitForExistence(timeout: 3))
+            XCTAssertEqual(toggle.label, en ? "Review and agree" : "查看并同意")
+            toggle.tap()
+            XCTAssertTrue(title.waitForExistence(timeout: 6))
+            for _ in 0..<6 where !agree.isHittable { app.swipeUp() }
+            agree.tap()
             expectation(for: NSPredicate(format: "label == %@", en ? "Withdraw consent" : "撤回同意"), evaluatedWith: toggle)
             waitForExpectations(timeout: 6)
             XCTAssertTrue(app.staticTexts["lio.privacy.chat-review-detail"].label.hasPrefix(en ? "On:" : "已同意"))
+            // Withdrawing is one tap.
             toggle.tap()
-            expectation(for: NSPredicate(format: "label == %@", en ? "Agree" : "同意"), evaluatedWith: toggle)
+            expectation(for: NSPredicate(format: "label == %@", en ? "Review and agree" : "查看并同意"), evaluatedWith: toggle)
             waitForExpectations(timeout: 6)
             XCTAssertFalse(title.exists, "withdrawing under Privacy does not ask again")
         }
