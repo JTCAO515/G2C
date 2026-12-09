@@ -1,7 +1,8 @@
 """DB-API adapter. Factory supplies fresh non-autocommit connections; no DSN defaults."""
 from contextlib import contextmanager
 import hashlib
-from .domain import Command, Receipt, Item, Conflict, Unavailable, CommitUnknown, current_context
+from .domain import (Command, Receipt, Item, Conflict, Unavailable, CommitUnknown, InvalidInput, StoredItemUnreadable,
+                     StoredProjectionMismatch, current_context)
 
 class Repository:
     def __init__(self, connect, scope, *, transaction_binder=None, typed_context=False):
@@ -49,14 +50,21 @@ class Transaction:
         raise Unavailable('explicit typed storage/context required')
 
     def _item(self, row):
-        if not self.typed_context:
-            return Item(Command.parse(bytes(row[0])),*row[1:])
-        from .typed import parse_stored
-        command = parse_stored(bytes(row[0]))
+        # #2622: a stored row that does not parse, or whose projection disagrees, raises the StoredMemoryUnusable
+        # subclass of the same type as before (InvalidInput, Unavailable), with the same message.
+        try:
+            if not self.typed_context:
+                return Item(Command.parse(bytes(row[0])),*row[1:])
+            from .typed import parse_stored
+            command = parse_stored(bytes(row[0]))
+        except StoredItemUnreadable:
+            raise
+        except InvalidInput as error:
+            raise StoredItemUnreadable(*error.args) from error
         expected = (command.context_kind,command.item_id,command.subject,command.slot,
                     command.extent,command.context_id or '',command.source_id,command.source_version)
         if row[4:] != expected:
-            raise Unavailable('stored memory projection mismatch')
+            raise StoredProjectionMismatch('stored memory projection mismatch')
         return Item(command,*row[1:4])
 
     def _columns(self, prefix=''):
