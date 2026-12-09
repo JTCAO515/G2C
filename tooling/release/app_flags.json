@@ -151,7 +151,8 @@
     { "setting": "G2C_APPLE_REVOCATION_ENABLED", "plist": "G2CAppleRevocationEnabled" },
     { "setting": "G2C_SPLASH_E_ENABLED", "plist": "G2CSplashEEnabled" },
     { "setting": "G2C_SIGN_IN_HANDOFF_ENABLED", "plist": "G2CSignInHandoffEnabled" },
-    { "setting": "G2C_JOURNEY_ENABLED", "plist": "G2CJourneyEnabled" }
+    { "setting": "G2C_JOURNEY_ENABLED", "plist": "G2CJourneyEnabled" },
+    { "setting": "G2C_OFFLINE_MODE_ENABLED", "plist": "G2COfflineModeEnabled" }
   ],
   "release": {
     "about": "The TestFlight build tooling/release/build_app.py makes. The coordinating thread updates build, previous and on before each release; turning a flag on for a build is JT's decision.",
@@ -187,7 +188,6 @@
       "G2C_RD_LAUNCH_ENABLED",
       "G2C_RD_WAKE_ENABLED",
       "G2C_RD_EYES_ENABLED",
-      "G2C_RD_SEAL_ENABLED",
       "G2C_RD_UNROLL_ENABLED",
       "G2C_RD_CHAT_HOME_ENABLED",
       "G2C_RD_QUESTION_CARDS_ENABLED",

@@ -45,22 +45,40 @@ final class LioTripChangeFlow {
         case notTaken
     }
 
+    /// Why a write was not saved, kept as the server or the store said it and put in words only when shown, so the
+    /// words follow the page's language.
+    enum Refusal: Equatable {
+        case reason(JourneyV1.Reason?)
+        case failure(LioJourneyFailure)
+
+        /// In the traveler's words; empty when there is nothing to tell them (U-5 §3: codes are never shown).
+        func text(_ language: LioLanguage) -> String {
+            switch self {
+            case .reason(let reason): LioTripChangeFlow.reason(reason, language)
+            case .failure(let failure): LioTripChangeFlow.reason(failure, language)
+            }
+        }
+    }
+
     enum Status: Equatable {
         case working
         /// The trip moved: these are the chosen changes as they would be now. Look again, then accept them or go back.
         case review([LioTripChange])
         case saved
         case unknown
-        /// Not saved; `reason` is in the traveler's words (empty: none to give).
-        case failed(reason: String)
+        /// Not saved, and why (said in the card's current language: `Refusal.text`).
+        case failed(Refusal)
         /// The traveler turned the whole proposal down.
         case declined
         case undone
         /// The undo was not saved: the accepted version stays.
-        case undoFailed(reason: String)
+        case undoFailed(Refusal)
     }
 
     let proposalRef: String
+    /// The proposal's summary as the server wrote it, when the display rules permit it (else empty: the card shows
+    /// none).
+    let summary: String
     private(set) var changes: [LioTripChange]
     private(set) var decisions: [Int: Decision]
     private(set) var status: Status?
@@ -69,7 +87,8 @@ final class LioTripChangeFlow {
 
     @ObservationIgnored private let journey: any LioTripChangeJourney
     @ObservationIgnored private let makeID: @MainActor () -> String
-    @ObservationIgnored private let language: LioLanguage
+    /// The language of the status line; the page sets it again when its own changes.
+    var language: LioLanguage
     /// The write on its way, kept with its id until its outcome is known.
     @ObservationIgnored private var pending: Pending?
     /// One `refresh()` at a time: the card calls it when it appears and every 5 s while the outcome is unknown.
@@ -91,6 +110,7 @@ final class LioTripChangeFlow {
          makeID: @escaping @MainActor () -> String = { JourneyV1.newActionID() }) {
         let changes = LioTripChange.changes(of: proposal)
         self.proposalRef = proposal.proposalRef
+        self.summary = LioTripDisplayText.permits(proposal.summary) ? proposal.summary : ""
         self.changes = changes
         self.decisions = Dictionary(changes.map { ($0.op, Decision.open) }, uniquingKeysWith: { first, _ in first })
         self.journey = journey
@@ -100,11 +120,24 @@ final class LioTripChangeFlow {
 
     var isBusy: Bool { status == .working }
 
-    /// Still being chosen: nothing was sent, or what was sent was not saved and may be sent again.
+    /// The proposal is no longer pending (expired, or decided elsewhere): nothing more can be sent from the card.
+    private(set) var ended = false
+
+    func end() { ended = true }
+
+    /// Showing the changes again before they are accepted (`.review`), while the proposal is still pending.
+    var isReviewing: Bool {
+        guard !ended, case .review = status else { return false }
+        return true
+    }
+
+    /// Still being chosen: nothing was sent, or what was sent was not saved and may be sent again (while the proposal
+    /// is still pending).
     var isChoosing: Bool {
+        guard !ended else { return false }
         switch status {
-        case nil, .failed?: !decisions.values.contains { $0 == .accepted || $0 == .notTaken }
-        default: false
+        case nil, .failed?: return !decisions.values.contains { $0 == .accepted || $0 == .notTaken }
+        default: return false
         }
     }
 
@@ -184,7 +217,7 @@ final class LioTripChangeFlow {
 
     /// The traveler looked at the changes again (`.review`) and still wants them.
     func acceptReviewed() async {
-        guard case .review = status, let pending, let confirmation = pending.confirmation else { return }
+        guard isReviewing, let pending, let confirmation = pending.confirmation else { return }
         status = .working
         settle(await journey.accept(proposalRef: proposalRef, opIDs: pending.ops.sorted(), confirmation: confirmation,
                                     actionID: pending.id))
@@ -255,9 +288,9 @@ final class LioTripChangeFlow {
         status = .working
         switch await journey.confirmation(proposalRef: proposalRef, opIDs: ops.sorted()) {
         case .failure(let failure):
-            status = .failed(reason: Self.reason(failure, language))
+            status = .failed(.failure(failure))
         case .success(.refused(let result)):
-            status = .failed(reason: Self.reason(result.reason, language))
+            status = .failed(.reason(result.reason))
         case .success(.issued(let confirmation)):
             let now = LioTripChange.changes(proposalRef: proposalRef, diff: confirmation.diff)
             let id = makeID()
@@ -297,14 +330,14 @@ final class LioTripChangeFlow {
             self.pending = nil
         case .notSaved(let result):
             self.pending = nil
-            let reason = Self.reason(result.reason, language)
-            status = pending.kind == .undo ? .undoFailed(reason: reason) : .failed(reason: reason)
+            let reason = Refusal.reason(result.reason)
+            status = pending.kind == .undo ? .undoFailed(reason) : .failed(reason)
         case .unknown:
             status = .unknown
         case .failed(let failure):
             self.pending = nil
-            let reason = Self.reason(failure, language)
-            status = pending.kind == .undo ? .undoFailed(reason: reason) : .failed(reason: reason)
+            let reason = Refusal.failure(failure)
+            status = pending.kind == .undo ? .undoFailed(reason) : .failed(reason)
         }
     }
 
@@ -314,23 +347,31 @@ final class LioTripChangeFlow {
     func line(title: String) -> String? {
         switch status {
         case nil, .working?: nil
+        case .failed? where ended, .review? where ended:
+            language.text("This suggestion has ended. Ask Lio again if you still want these changes.",
+                          "这条建议已经结束。还想这样改的话，请再问一次 Lio。")
         case .review?:
             language.text("Your trip changed since Lio suggested this. Look again before you accept.",
                           "Lio 提出修改之后，行程又变过了。请再看一遍再接受。")
         case .saved?: LioStatusCopy.line(.tripSave, .done, label: title, language)
         case .unknown?: LioStatusCopy.line(.tripSave, .submittedUnknown, label: title, language)
-        case .failed(let reason)?: LioStatusCopy.line(.tripSave, .failed, label: title, reason: reason, language)
+        case .failed(let refusal)?:
+            LioStatusCopy.line(.tripSave, .failed, label: title, reason: refusal.text(language), language)
         case .declined?: language.text("You turned these changes down. Your trip is as it was.", "这些修改你没有采用，行程没有变。")
         case .undone?: language.text("Undone. Your trip is back to how it was before.", "已撤销，行程回到修改之前的样子。")
-        case .undoFailed(let reason)?:
-            reason.isEmpty ? language.text("Could not undo the changes.", "没能撤销这次修改。")
-                           : language.text("Could not undo the changes: \(reason)", "没能撤销这次修改：\(reason)")
+        case .undoFailed(let refusal)?: undoLine(refusal.text(language))
         }
+    }
+
+    private func undoLine(_ reason: String) -> String {
+        reason.isEmpty ? language.text("Could not undo the changes.", "没能撤销这次修改。")
+                       : language.text("Could not undo the changes: \(reason)", "没能撤销这次修改：\(reason)")
     }
 
     var tone: LioStatusTone? {
         switch status {
         case .saved?: .done
+        case .failed? where ended: .waiting
         case .failed?, .undoFailed?: .failed
         case .unknown?, .review?, .declined?, .undone?: .waiting
         case nil, .working?: nil
@@ -338,7 +379,7 @@ final class LioTripChangeFlow {
     }
 
     /// A refusal in the traveler's words (U-5 §3: reason codes are never shown as they are).
-    static func reason(_ reason: JourneyV1.Reason?, _ language: LioLanguage) -> String {
+    nonisolated static func reason(_ reason: JourneyV1.Reason?, _ language: LioLanguage) -> String {
         switch reason {
         case .stale?, .version?, .journey?, .confirmation?:
             language.text("the trip changed meanwhile; look at it again", "行程刚刚变过，请再看一遍")
@@ -355,7 +396,7 @@ final class LioTripChangeFlow {
         }
     }
 
-    static func reason(_ failure: LioJourneyFailure, _ language: LioLanguage) -> String {
+    nonisolated static func reason(_ failure: LioJourneyFailure, _ language: LioLanguage) -> String {
         switch failure {
         case .signInRequired, .denied: language.text("sign in again", "请重新登录")
         case .busy: reason(.busy, language)

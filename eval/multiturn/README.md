@@ -104,6 +104,10 @@ uv run --locked python -B -m eval.multiturn merge <目录>/s1 … <目录>/s6 --
 # 题集摘要必须和作答时相同；真评委同样要批准记录和 --max-cny（只算评委的钱）
 uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge dashscope --judge-model qwen-max \
     --live-approval '<谁、何时、上限>' --max-cny 5 --out <新目录>
+
+# 多家评委合议、同轮配对（只读结果文件，不花钱）
+uv run --locked python -B -m eval.multiturn panel <千问的评判> <Claude 的评判> --out <目录>
+uv run --locked python -B -m eval.multiturn pair <判过的结果 A> <判过的结果 B> --label-a 关 --label-b 开 --out <目录>
 ```
 
 **产品代码必须来自本次检出。** 共用的虚拟环境可能用 `.pth` 把 `backend/` 指向别的工作树（#2807 L2 第一次运行就因此跑了旧代码）。`--chain local` 组装后和每轮开始前都会核对已加载的产品模块，路径不在本检出的 `backend/`、`scripts/` 下就报错停下。遇到时把本检出的 `backend` 各目录放到 `PYTHONPATH` 前面，或者用本检出自己的虚拟环境（`uv run --locked`）。
@@ -117,6 +121,7 @@ uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge d
   - 费用；
   - `degraded`：本段对话里之前有链路做不了的操作（记忆页操作、只今天），这一轮的状态不可信；
   - `model_inputs`，指向这一轮每次送给模型的完整请求体，存在 `model-inputs/`，包括系统提示、历史、事实卡和工具返回；
+  - `audit`：本轮产品审计日志，只有审计码和摘要字段、不含原文：WARNING 及以上的全部行（如 `LIO_INTAKE_REJECTED`、`M4_MODEL_UNKNOWN`），加上 INFO 级里 `LIO_PLANNING_`、`LIO_INTAKE_` 开头的行（规划去向、中途咨询直答）。有回答的轮也记，用来查“回答了但走了降级路径”；
   - `evidence`：从这些请求体里抽出的、本轮模型手里的资料（`evidence.py`）：工具返回原文、代码加进提示的事实卡、线路数据、出行月份、已存记忆。标记照产品代码写，产品改了标记就抽不到，评委看到的是“（本轮没有）”。
 - `summary.json`：汇总数字。`ledger` 分开记账：作答一侧按模型（DeepSeek、通义结构化调用）列调用数、token、金额，没有回执的调用按 ¥0.05 保守计入 `unpriced`；评委单列。
 - `report.md`：中文报告，包含总体通过率、连跑全对的比例、按来源、按分组、按失败类型的数字，以及每道不通过的题。
@@ -129,11 +134,16 @@ uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge d
   - `new-chain`：继承 `hk-live`，再加 M 线新链路的开关 `CJ_LIO_HARNESS=1` 和 `CJ_LIO_HARNESS_SUBJECTS_JSON`（评测号名单）。接线票 #2687 合并前开关没有效果，执行器拒跑。
 - **授权时钟**：本机授权账本已过期，执行器给 `AuthorizationBudget` 注入固定时钟（JT 12-09 批准）。只在评测执行器里，只认 `m4-synthetic-*` 合成号、`CJ_ENV=local`、本次起的私有 PG，任一不满足就不组装；生产代码不改。
 - 真模型要用本机钥匙串里的三把密钥：`g2c-dashscope-eval`（百炼评测专用账号，旧链路意图层和评委都用它）、`g2c-deepseek`、`g2c-amap-web-key`。
+- `g2c-amap-web-key` 就是香港现网那把高德 key。用它要传 `--allow-live-amap <批准记录>`，所有入口合计每天不超过 100 次（按上海日期算）。计数文件是 `~/.local/state/g2c-eval/amap-daily.json`，可以用 `CJ_EVAL_AMAP_STATE` 换位置；文件读不懂或当天已用满时，读 key 之前就停。下面这些老入口也照这个办，共用同一个计数文件（#2928）：
+  - `eval/real.py`；
+  - 经 `eval/real.py` 跑的 `eval/smoke.py` 和 `eval/real_worker.py` 子进程；
+  - `scripts/real_services_acceptance.py`：要同时带 `--prod` 和 `--allow-live-amap`。
 - **不要用现网的百炼密钥。** 12-09 评测与现网共用一把，评测把账号用到欠费，现网跟着停了。执行器只读 `g2c-dashscope-eval`，读不到就报错退出，不会回落到现网那把。
 - 开跑前比对指纹，确认评测密钥和现网的不是同一把（只比指纹，不输出密钥）：
 
   ```bash
-  security find-generic-password -s g2c-dashscope-eval -w | tr -d '\n' | shasum -a 256 | cut -c1-12
+  ( KEY=$(security find-generic-password -s g2c-dashscope-eval -w) && [ -n "$KEY" ] \
+    || { echo '读不到 g2c-dashscope-eval，不要开跑' >&2; exit 1; }; printf %s "$KEY" | shasum -a 256 | cut -c1-12 )
   ```
 
   得到的结果要和现网 `CJ_MODEL_API_KEY` 的指纹（向 C9 要）不同。
@@ -146,7 +156,13 @@ uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge d
 - 旧链路没有“只今天”这一选项，按“不点”处理，并在结果里标出。
 
 **评委：**
-- 用通义 qwen-max，和作答的 DeepSeek 不是同一家厂商。
+- 厂商（#2648，JT 12-09 定：评委只用千问和 Claude；Anthropic 评测 Key 稍后给，**眼下只用千问**）：
+  - `dashscope`：通义 qwen-max，走 OpenAI 兼容接口。qwen-max 在 `lab/lib/pricing.ts` 里没登记，按 qwen4-max 的 10/30 元每百万 token 保守计；每次调用 `max_tokens` 4096 封顶。
+  - `claude`：Claude Opus 5.5（`claude-opus-5-5`），用官方 `anthropic` SDK（dev 依赖组，不进生产镜像）。按 Anthropic 官方价格页（https://platform.claude.com/docs/en/about-claude/pricing ，2026-12-09 读取）的 Opus 5.5 基础价 4/20 美元每百万 token、汇率 7.2 计；全局路由不加价，缓存写入万一出现按 1 小时价 8 美元计。自适应思考常开，effort 默认 `medium`，思考 token 按输出计费；用结构化输出保证回的是判定 JSON；不传 temperature。打开服务端拒答回退（`fallbacks: default`）：拒答时同一次调用里换型号作答，这一次调用的全部 token（含被拒那段）按价格页上现役非预览型号的最高价 10/50 美元保守计（价格页没写回退怎么计费），理由里注明实际作答型号；整条回退链都拒答记评委失败，不重问。**出境数据**：送给 Claude 的只能是合成题和本机产品链路的作答、工具返回、事实卡，不能含任何香港真实用户数据。执行器只让 Claude 评 `local`（组装时断言合成号、`CJ_ENV=local`、本次起的私有 PG）和 `fake` 两种链路的结果，自定义链路一律拒跑；只评判时还逐行核对旅客原话和题集一致。
+- 密钥只读本机钥匙串里的评测专用条目：`g2c-dashscope-eval`、`g2c-anthropic-eval`，不回落到环境变量或现网密钥。千问是必需的，缺 Key 拒跑；Claude 是可选的，缺 `g2c-anthropic-eval` 时明确跳过：评委判据记为“未判”，`meta.judge_skipped` 和报告里写明原因，不报错退出。实际调用的型号记在 `meta.judge_wire_model`。
+- **不评同厂商**：评委厂商和开关组里作答模型的厂商（`CJ_MODEL_PROVIDER=deepseek` 是 DeepSeek，否则是通义；结构化调用总走通义，不算作答）相同就拒跑；只作对照时加 `--allow-same-vendor`，真同厂商时 `meta.same_vendor_reference` 才记为真，报告里标出。自定义链路（`module:factory`）判断不了作答厂商，真评委要加 `--allow-same-vendor` 表示核对过，`meta.answer_vendor` 记 `unknown`。
+- **合议**（`panel`）：同一份回答由几家评委各判一遍（`judge` 子命令各出一份），逐条判据取多数；票数相同记“分歧”，不算通过也不算不通过。现在只有千问和 Claude 两家：两家一致就是结论，不一致都记“分歧”，交人工标注或单列。**不评同厂商仍然成立**：通义作答的轮（开关组不是 `CJ_MODEL_PROVIDER=deepseek`）没有独立评委，千问照样判，但每行记 `judge_same_vendor`，报告标成“同厂商评判，仅供参考”，`summary.same_vendor` / `summary.independent` 分开统计；合议时千问那份只列出不投票，结论只看 Claude。DeepSeek 作答的轮两家都算。`--allow-same-vendor` 现在只用于自定义链路（判断不了作答厂商时表示核对过）。另报每两家评委在每类判据上的一致率（只算 pass/fail 票；没有正文的轮各家都没调评委，不计入）。几份评判必须来自同一份作答结果、回答逐行相同；同一厂商只能出一票，同厂商对照的评判不进合议；某家少判的轮（如到上限停下）不合议，`panel.json` 的 `missing_turns` 按评委报条数。
+- **同轮配对**（`pair`）：两份用同一评委判过的结果（同一套题，开关关 / 开或提示词现役 / 候选），按（对话，第几次，会话，轮）配对，报通过率差、只一边通过的轮数、按判据的不通过数，区间按对话整段重抽样 2000 次（种子 2648，可复算）。评委不同的两份先用 `judge` 换成同一评委再配对。
 - 一轮只调用一次，逐条给出 pass 或 fail 和理由。
 - 评委看得到：本会话之前各轮、本轮资料、本轮模型手里的资料（`evidence`，工具返回和事实卡等，#2648）、系统状态（记忆条目、确认卡和操作记录）、本轮的问题和回答。判“编造、无据推断、没用上资料”时以模型手里的资料为准。
 - 没有正文的轮次，评委判据一律记为不通过，不调用评委。

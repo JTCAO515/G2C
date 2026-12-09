@@ -609,7 +609,7 @@ public struct LioHome<MenuContent: View>: View {
                     guard let journeyClient, journeyRead.shown else { return }
                     await journeySource.refresh(client: journeyClient, session: journeyRead.session)
                 }
-                .environment(\.lioJourneyStore, journeyClient == nil ? nil : journeySource.store)
+                .environment(\.lioJourneyStore, journeySource.environmentStore(client: journeyClient))
         } else {
             LioTripsView(itineraries: conversation.itineraries, language: language, library: tripLibrary,
                          tripPlan: tripPlan, currentPlan: tripPlan?.current(for: tripCard),
