@@ -920,6 +920,15 @@ def group_trip_autosave():
 GROUPS.update(trip_autosave=group_trip_autosave)
 
 
+def group_trip_journey():
+    # #2644 (ADR-0014): journey tables (0068), adoption by copy and the journey store on restricted PG.
+    return _fresh_runtime_check('trip_journey',55896,'cj2644_journey',
+        f'/tmp/cj2644-journey-{os.getpid()}','backend/trip/tests/journey_pg.py')
+
+
+GROUPS.update(trip_journey=group_trip_journey)
+
+
 def group_service_ops():
     # #1771: operations console (App session + staff roster, cj_ops_console role, staff audit) on restricted PG.
     return _fresh_runtime_check('service_ops',55887,'cj1771_ops',
