@@ -341,6 +341,24 @@ class CommandLineTest(unittest.TestCase):
             done = [json.loads(x) for x in (root / 'cut/results.jsonl').read_text().splitlines()]
             self.assertEqual(len(done), len((root / 'full/results.jsonl').read_text().splitlines()))
 
+    def test_resume_counts_a_dialogue_whose_first_turn_hit_the_amap_cap_by_all_its_turns(self):
+        # #2897 review: an amap_cap row is not_applicable too, but its dialogue ran every turn
+        from eval.multiturn.__main__ import _complete_only
+        dialogue = {'id': 'd', 'sessions': [{'id': 's', 'turns': [
+            {'id': 't1', 'checks': [{'type': 'code', 'id': 'c'}]}, {'id': 't2', 'judged': False, 'checks': []},
+            {'id': 't3', 'checks': [{'type': 'code', 'id': 'c'}]}]}]}
+        judged = len(list(case_lib.judged_turns(dialogue)))
+        self.assertEqual(judged, 2)
+        capped = {'dialogue': 'd', 'rep': 1, 'verdict': 'not_applicable', 'missing': ['amap_cap'], 'flags': ['amap_cap']}
+        unjudged = {'dialogue': 'd', 'rep': 1, 'judged': False, 'flags': []}
+        passed = {'dialogue': 'd', 'rep': 1, 'verdict': 'pass', 'flags': []}
+        whole = [capped, unjudged, passed]
+        self.assertEqual(_complete_only(whole, [dialogue]), (whole, []))          # finished: kept, not rerun
+        half = [capped, unjudged]                                                  # stopped before t3
+        self.assertEqual(_complete_only(half, [dialogue]), ([], half))            # partial: rerun
+        missing = [{'dialogue': 'd', 'rep': 1, 'verdict': 'not_applicable', 'missing': ['memory_page']}] * judged
+        self.assertEqual(_complete_only(missing, [dialogue]), (missing, []))      # missing capability: as before
+
     def test_resume_twice_still_counts_money_spent_on_partial_dialogues(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder) / 'r'

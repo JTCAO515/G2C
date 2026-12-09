@@ -155,7 +155,11 @@ def _complete_only(rows, dialogues):
         groups.setdefault((r['dialogue'], r['rep']), []).append(r)
     keep, partial = [], []
     for (dialogue, _rep), group in groups.items():
-        need = judged[dialogue] if group[0].get('verdict') == 'not_applicable' else turns.get(dialogue)
+        # 缺能力的段只写判定轮，且每行都不适用；高德到日上限的行也是 not_applicable，但那一段照常跑完每一轮，
+        # 要按全部轮数算（#2897 审查）
+        first = group[0]
+        unsupported = first.get('verdict') == 'not_applicable' and 'amap_cap' not in first.get('flags', ())
+        need = judged[dialogue] if unsupported else turns.get(dialogue)
         (keep if len(group) == need else partial).extend(group)
     return keep, partial
 
