@@ -34,8 +34,11 @@ Quiet polling (#2632): the App polls ``GET /v4/lio/timeline/status`` every
 is not written and a completed 200 is not written either. Anything else on
 that path (non-200, no response, exception, deployment gate) still gets its
 completion line (without an arrival line, like historical v1 records). Each
-process writes one ``quiet_summary`` line per ``QUIET_SUMMARY_SECONDS`` with
-the number of exchanges it left out (``--phase quiet_summary`` shows them).
+process writes a ``quiet_summary`` line with the number of exchanges it left
+out at most once per ``QUIET_SUMMARY_SECONDS``, triggered by the next left-out
+exchange after the period; nothing is written at exit, so the last period of a
+process (up to 10 minutes) is not counted. The summary lines are an estimate,
+not an exact total (``--phase quiet_summary`` shows them).
 """
 import argparse
 import json
@@ -372,7 +375,9 @@ def query(directory, since, until, *, min_status=None, route=None, phase='finish
                 # v1 is the historical completion-only format. The default
                 # keeps its count/status semantics; --phase all shows arrivals.
                 kind = record.get('phase', 'finished')
-                if (kind != phase if phase != 'all' else kind == 'quiet_summary'):
+                if phase == 'all' and kind == 'quiet_summary':
+                    continue
+                if phase != 'all' and kind != phase:
                     continue
                 # A missing status (no response sent) is always a failure worth showing.
                 if min_status is not None and record['status'] is not None and record['status'] < min_status:

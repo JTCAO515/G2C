@@ -420,3 +420,26 @@ def test_query_shows_quiet_summaries_only_when_asked(tmp_path):
         assert summary['count']==count
     rows=[json.loads(line) for line in out.getvalue().splitlines()[:-1]]
     assert rows[0]['phase']=='quiet_summary' and rows[0]['skipped']==2 and summary['by_status']=={'None':1}
+
+
+def test_quiet_poll_records_a_200_that_did_not_complete(tmp_path):
+    """#2707 review P3-2: an unsampled poll that started a 200 and then broke is not an ordinary poll."""
+    directory=private_dir(tmp_path)
+
+    async def app(scope,receive,send):
+        await send({'type':'http.response.start','status':200,'headers':[]})
+        await send({'type':'http.response.body','body':b'{"state":','more_body':True})
+        raise RuntimeError('stream broke')
+
+    log=AccessLog(app,Sink(directory),clock=lambda:1_800_000_000.0,quiet_sample=1000)
+    scope={'type':'http','method':'GET','path':QUIET,'headers':[]}
+
+    async def receive():return {'type':'http.request','body':b'','more_body':False}
+
+    async def send(message):pass
+
+    for _ in range(2):
+        with pytest.raises(RuntimeError):
+            asyncio.run(log(scope,receive,send))
+    assert [(row['status'],row['outcome']) for row in lines(directory)]==[(200,'incomplete'),(200,'incomplete')]
+    assert len(lines(directory,phase='started'))==1       # only the sampled first exchange has an arrival line
