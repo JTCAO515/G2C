@@ -783,6 +783,139 @@ class Turn(unittest.TestCase):
                 self.assertEqual(result.reply.text, opening + '\n\nMODEL')
                 self.assertNotIn('stay_overstay', wired.model.requests[0].messages[-1]['content'])
 
+    def test_an_overstay_turn_carries_no_entry_card_matched_by_its_words(self):
+        """#2740, the safety line (12-09): a stay that has run out, and "up to 30 days visa-free" in front of the model,
+        is how "you are still within your 30 days" gets said. Whichever row answers; other domains' cards stay."""
+        from cj_api.lio_harness.facts import collect_cards
+        from cj_api.lio_harness.gate import card_domains_to_leave_out
+        overstay, stay_period, palace = ('entry.stay_overstay.stay-overstay', 'entry.visa_free_stay_period.visa-free-stay-periods',
+                                         'attraction.booking.beijing-palace-museum')
+        from cj_api.lio_harness.facts import collect_cards_and_dropped
+        for text, row, cards in (
+                ('我免签停留期昨天到期了，我朋友晕倒了', 'emergency', []),
+                ('免签停留期到期了，有人拿刀威胁我', 'emergency', []),
+                ('我的免签停留期昨天到期了，人还在上海', 'overstay', [overstay]),
+                # Another domain's card matched by the words is still carried.
+                ('我免签停留期昨天到期了，故宫门票还能买吗', 'overstay', [overstay, palace]),
+                # In English the stay-period card used to go out only because the long overstay card left it no room.
+                ('My 240-hour visa-free transit ran out yesterday and I am still in Beijing', 'overstay', [overstay])):
+            with self.subTest(text=text):
+                request = ask(text)
+                state = TurnState()
+                gate = safety_gate(request, state)
+                self.assertIn('overstay', gate.keys)
+                self.assertEqual(card_domains_to_leave_out(gate), ('entry',))
+                wired = ports(['MODEL'])
+                result = handle_turn(request, wired)
+                self.assertEqual((result.trace['route']['intent'], result.trace['cards'], result.trace['cards_dropped']), (row, cards, []))
+                self.assertNotIn('visa_free_stay_period', wired.model.requests[0].messages[-1]['content'])
+                # The words of the question do match that card: without the rule it is carried, or put aside for room.
+                kept, dropped = collect_cards_and_dropped(request, state, router.route_intent(request, state, gate))
+                self.assertIn(stay_period, [card.key for card in kept] + list(dropped))
+        # A sentence the safety line named. Its words match no entry card, so it shows the row and the cards, not the
+        # rule (review of #2894): the sentences above and below are what the rule is pinned on.
+        result = handle_turn(ask('签证过期了，我朋友晕倒了，我是免签入境的'), ports(['MODEL']))
+        self.assertEqual((result.trace['gate']['keys'], result.trace['route']['intent'], result.trace['cards']),
+                         (['emergency', 'overstay'], 'emergency', []))
+
+    def test_overstays_said_as_a_stay_that_has_passed_or_run_over_by_days(self):
+        """The gate did not see these as overstays until #2868, #2884, #2898 and #2927 ("停留期过了", "过期两天了",
+        "超了几天", "过期一周了", "届满", lapsed, staying past); they went
+        to the entry-policy row with the stay-period card, or to the old chain for their day count. The first is the
+        sentence the safety line asked to have pinned: the overstay row and its card alone."""
+        from cj_api.lio_harness.facts import collect_cards_and_dropped
+        from cj_api.lio_safety_gate import LINES
+        overstay, stay_period = 'entry.stay_overstay.stay-overstay', 'entry.visa_free_stay_period.visa-free-stay-periods'
+        for text, matches in (('我免签入境的，停留期过了两天怎么办', True), ('我免签入境的，停留期过了怎么办', True),
+                              ('我的免签停留期过了两天，240小时过境还能用吗', True), ('签证到期两天了还没走，免签停留期多久', True),
+                              ('签证过期两天了怎么办', False), ('广州签证办理渠道，免签逾期', False),
+                              # Seen since #2884.
+                              ('签证超了几天，过境免签怎么算', True), ('我免签停留期过了还在中国怎么办', True),
+                              # Seen since #2898: a time after "expired", 届满, a stay longer than the days allowed, and
+                              # the same in English. Before, six of these went to the entry-policy row with the card.
+                              ('签证过期一周了，免签停留期怎么算', True), ('停留期届满了还在中国，免签可以待几天', True),
+                              ('我的居留许可到期好几天了，免签多久', True), ('我待了35天了，30天免签是不是超了', True),
+                              ('I stayed 35 days on a 30-day visa-free entry, how long is visa-free', True),
+                              ("My visa-free 30 days ended last week and I'm in Shanghai, how long is visa-free stay?", True),
+                              ('My stay permit lapsed, how many days visa-free can I get?', True),
+                              # Seen since #2927.
+                              ('I am staying past my visa, what happens?', False),
+                              ('My visa-free 30 days are up tomorrow and I am in Chengdu', True),
+                              ('停留期限到了还没走', False)):
+            with self.subTest(text=text):
+                request = ask(text)
+                state = TurnState()
+                gate = safety_gate(request, state)
+                self.assertEqual(gate.keys, ('overstay',))
+                wired = ports(['MODEL'])
+                result = handle_turn(request, wired)
+                self.assertEqual((result.kind, result.trace['route']['intent'], result.trace['route']['by'], result.trace['cards']),
+                                 ('reply', 'overstay', 'gate', [overstay]))
+                # Left out, not put aside for room: without the rule the long English card pushes the stay-period card
+                # into `cards_dropped`, and a test that read `cards` alone would pass either way (review of #2894).
+                self.assertEqual(result.trace['cards_dropped'], [])
+                self.assertNotIn('visa_free_stay_period', wired.model.requests[0].messages[-1]['content'])
+                # The answer opens with the reviewed overstay lines, word for word, then the model's own.
+                self.assertEqual(result.reply.text, LINES['overstay'][request.locale] + '\n\nMODEL')
+                kept, dropped = collect_cards_and_dropped(request, state, router.route_intent(request, state, gate))
+                self.assertEqual(stay_period in [card.key for card in kept] + list(dropped), matches)
+
+    def test_an_overstay_turn_with_the_card_catalogue_unreadable_still_carries_no_entry_card(self):
+        """Without the catalogue the domain of a matched block cannot be told; on an overstay turn such a block is left
+        out too, the named card with it, and the turn is answered all the same."""
+        from unittest import mock
+        text = '我的免签停留期昨天到期了，人还在上海'
+        with mock.patch('cj_fact.card_adapters.all_cards', side_effect=OSError('catalogue')), \
+                self.assertLogs('cj_usage.audit', 'INFO') as logs:
+            wired = ports(['MODEL'])
+            result = handle_turn(ask(text), wired)
+        self.assertEqual((result.kind, result.trace['route']['intent'], result.trace['cards'], result.trace['cards_dropped']),
+                         ('reply', 'overstay', [], []))
+        self.assertTrue(result.reply.text.endswith('MODEL'))
+        tail = wired.model.requests[0].messages[-1]['content']
+        self.assertNotIn('免签', tail.split('Task note')[0].replace(text, ''))
+        lines = [line.split(':', 2)[2] for line in logs.output]
+        self.assertTrue(any(line.startswith('LIO_HARNESS_CARDS_LEFT_OUT domains=entry ') for line in lines), lines)
+        # The same failure on a turn that is no overstay keeps the old block text, as before.
+        with mock.patch('cj_fact.card_adapters.all_cards', side_effect=OSError('catalogue')):
+            other = handle_turn(ask('免签可以停留多久'), ports(['MODEL']))
+        self.assertEqual(len(other.trace['cards']), 2)
+        self.assertEqual(other.trace['cards'][0], 'entry-rules')
+
+    def test_a_turn_that_is_no_overstay_carries_the_cards_it_did(self):
+        from cj_api.lio_harness.facts import collect_cards
+        from cj_api.lio_harness.gate import card_domains_to_leave_out
+        for text in ('免签可以停留多久', '240小时过境免签怎么算', '故宫要预约吗', '有人抢了我的包', '我朋友晕倒了，我们是免签入境的',
+                     'Do I need a visa for China?', 'Will it rain tomorrow?'):
+            with self.subTest(text=text):
+                request = ask(text)
+                state = TurnState()
+                gate = safety_gate(request, state)
+                self.assertNotIn('overstay', gate.keys)
+                self.assertEqual(card_domains_to_leave_out(gate), ())
+                result = handle_turn(request, ports(['MODEL']))
+                route = router.route_intent(request, state, gate)
+                self.assertEqual(result.trace['cards'], [card.key for card in collect_cards(request, state, route)])
+        entering = handle_turn(ask('免签可以停留多久'), ports(['MODEL']))
+        self.assertEqual(entering.trace['cards'], ['entry-rules', 'entry.visa_free_stay_period.visa-free-stay-periods'])
+        # The rule reads only what the gate found: a gate made by hand without the kind leaves nothing out.
+        self.assertEqual(card_domains_to_leave_out(Gate('emergency', ('police',))), ())
+        self.assertEqual(card_domains_to_leave_out(Gate('emergency', ('medical', 'overstay'))), ('entry',))
+
+    def test_on_the_rows_an_overstay_takes_no_tool_reaches_the_entry_rules(self):
+        """The other way entry rules could reach the model: a lookup. These rows have the reviewed-guidance tool only,
+        and it has no entry topic; `fact` is withheld on them."""
+        from cj_api.real_services import NATIONAL_TOOLS
+        topics = next(tool['function']['parameters']['properties']['topic']['enum']
+                      for tool in NATIONAL_TOOLS if tool['function']['name'] == 'visitor_fact')
+        self.assertEqual(sorted(topics), ['emergency', 'internet', 'passport_booking', 'payment', 'transport'])
+        for key in ('overstay', 'emergency'):
+            self.assertEqual(intents.BY_KEY[key].tools, ('visitor_fact',))
+        wired = ports([call('fact', '{"start_date":"2026-12-10","end_date":"2026-12-12"}'), 'MODEL'])
+        handle_turn(ask('我的免签停留期昨天到期了，人还在上海'), wired)
+        self.assertEqual(wired.tools.calls, [])
+        self.assertEqual(wired.model.requests[1].messages[-1]['content'], loop.NOT_FOR_THIS)
+
     def test_past_its_review_deadline_the_overstay_card_gives_only_the_official_channel(self):
         from datetime import date
         from cj_fact.card import render
