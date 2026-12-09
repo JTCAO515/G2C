@@ -21,13 +21,13 @@ class Quote(unittest.TestCase):
         cases = (
             ('我对花生过敏', TURNS[0]), ('我喜欢慢节奏的旅行', TURNS[1]), ('I prefer slow trips', TURNS[2]),
             ('i PREFER slow trips', TURNS[2]), ('she is 78', TURNS[2]), ("we're vegetarian no meat", TURNS[3]),
-            ('We’re vegetarian', TURNS[3]), ('一个5岁，一个8岁', TURNS[4]), ('一个５岁一个８岁', TURNS[4]),
-            ('5、8岁', '孩子分别5、8岁'), ('5,8岁', '孩子分别5、8岁'), ('每天走1.5公里', '我每天走1.5公里就累'),
+            ('We’re vegetarian', TURNS[3]), ('一个5岁，一个8岁', TURNS[4]), ('一个５岁，一个８岁', TURNS[4]),
+            ('5、8岁', '孩子分别5、8岁'), ('3,500米', '海拔3,500米'), ('每天走1.5公里', '我每天走1.5公里就累'),
             ('café', 'un cafe\u0301 noir'), ('cafe\u0301', 'un café noir'), ('½kg', '每天½kg水果'),
             ('预算500元', '预算 500 元'), ('я ем неострое', 'Я ем неострое!'), ('острое', 'я ем острое'),
             ('나는 땅콩', '나는 땅콩 알레르기가 있어요'), ('땅콩', '나는 땅콩알레르기'),   # Hangul: no word boundary inside
             ('ピーナッツ', '私はピーナッツアレルギーです'), ('स्वाद', 'स्वाद अच्छा है'),
-            ('膝盖不好', TURNS[5]), ('我不太能走楼梯膝盖不好', TURNS[5]), ('  喜欢慢节奏 ', TURNS[1]),
+            ('膝盖不好', TURNS[5]), ('我不太能走楼梯，膝盖不好', TURNS[5]), ('No, spicy is fine', 'No, spicy is fine!'), ('  喜欢慢节奏 ', TURNS[1]),
         )
         for quote, turn in cases:
             with self.subTest(quote=quote):
@@ -37,7 +37,7 @@ class Quote(unittest.TestCase):
         turn = TURNS[2]
         (start, end), = locate('PREFER slow', turn)
         self.assertEqual(turn[start:end], 'prefer slow')
-        (start, end), = locate('不太能走楼梯膝盖', TURNS[5])
+        (start, end), = locate('不太能走楼梯， 膝盖', TURNS[5])
         self.assertEqual(TURNS[5][start:end], '不太能走楼梯，膝盖')
         self.assertEqual(len(locate('一个', TURNS[4])), 2)   # ambiguous quotes report every place
         self.assertEqual(locate('s', 'ß'), ())                   # half of an expansion is not a quote
@@ -84,7 +84,11 @@ class Quote(unittest.TestCase):
             ('no spicy food', 'No. Spicy food is fine'), ('vegetarian', 'non–vegetarian'),
             ('vegetarian', 'non\u00advegetarian'),
             ('स्वाद', 'खाना बेस्वाद है'), ('हारी', 'मैं मांसाहारी हूँ'), ('spicy', 'non‒spicy'),
-            ('Mr Smith', 'Mr. Smith'),   # the cost of the full-stop rule: a dot then a capital ends a sentence
+            ('Mr Smith', 'Mr. Smith'),
+            # stops (reminders 594): a quote never joins across a comma or other stop mark, in Chinese or English
+            ('不辣', '不，辣的可以'), ('no spicy', 'No, spicy is fine'), ('不辣', '不、辣的也行'),
+            ('我不太能走楼梯膝盖不好', TURNS[5]), ('一个５岁一个８岁', TURNS[4]), ('no meat please', "no meat, please"),
+            ('5,8岁', '孩子分别5、8岁'),   # the cost of the full-stop rule: a dot then a capital ends a sentence
         )
         for quote, turn in made_up:
             with self.subTest(quote=quote, turn=turn):

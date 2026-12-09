@@ -5,7 +5,8 @@ Nothing calls this module yet; R-1b wires it in after the R-1a data model (ADR-0
 Quote check: a candidate's quote must really appear in the traveller's turn. Case, width and punctuation are ignored, but
 not in ways that change what was said: punctuation between two digits or two letters still separates them (`5、8`
 is not `58`, `1.5` is not `15`), a match may not start or end inside a number or a word (`7` is not in `78`,
-`vegetarian` is not in `non-vegetarian`), and it may not cross the end of a sentence. `locate` returns the spans of the
+`vegetarian` is not in `non-vegetarian`), and it may not join across a comma, full stop, semicolon,
+question or exclamation mark (the quote must carry the mark as written). `locate` returns the spans of the
 original text the quote covers, so a caller can keep the exact half sentence (the span table of ADR-0015).
 
 Identifier check: text that looks like an identity card, passport, phone or bank card number is never stored. The rules
@@ -22,7 +23,9 @@ import unicodedata
 
 from .text_numbers import fold_numbers
 
-_SENTENCE_END = frozenset('。！？!?；;\n')
+# Hard stops (reminders 594): a quote never joins across a comma, enumeration comma, full stop, semicolon, question or
+# exclamation mark, in Chinese or English; it must carry the mark as written. Space, quotes and brackets stay ignored.
+_STOPS = frozenset('，,、。.；;？?！!\n．｡､﹐﹑﹒﹔﹖﹗︐︑︒︔︕︖')
 _JOINERS = frozenset("-'‐‑‒–’ʼ")   # one of these alone between two letters joins a word: non-vegetarian, we're
 # Marks put into the folded text. They are control characters, which `_ignored` drops from any quote, so a quote can
 # never spell one out: a gap between two words or numbers, a joiner inside a word, the end of a sentence.
@@ -74,8 +77,9 @@ def _fold(text):
         if not folded:
             continue
         if gap and pieces:
-            full_stop = re.search(r'\.\s', gap_chars) and folded[0].isalpha()   # "No. Spicy food is fine"
-            if full_stop or any(char in _SENTENCE_END for char in gap_chars):
+            # A dot or comma between two digits is part of the number (1.5, 3,500): a gap, not a stop.
+            in_number = gap_chars in ('.', ',') and pieces[-1][0].isdigit() and folded[0].isdigit()
+            if not in_number and any(char in _STOPS for char in gap_chars):
                 pieces.append((_STOP, start, start, False))
             elif _word(pieces[-1][0]) and _word(folded[0]):
                 joined = len(gap_chars) == 1 and gap_chars in _JOINERS and not folded[0].isdigit()
