@@ -1,4 +1,5 @@
 import { roundMode } from '@/lib/models';
+import { ROUND_SOURCES, type RoundSource } from '@/lib/config';
 // Per-call timing for one harness report's arms (e.g. the targeted-max A/C groups), so G2C can count, under its own
 // limits, how often a max turn was cut by the token cap, ran past a per-call time limit, or came back empty.
 // Timings, flags and question ids only; no answer text leaves the Lab.
@@ -24,8 +25,10 @@ export async function GET(request: Request) {
   // Rounds from before run provenance (P1-07, 12-09) are 'unknown'; ?mode=unknown reads them on purpose (e.g. C3,
   // hr-86e452b6) and the response says which evidence it is. Default: this deployment's own mode.
   const asked = url.searchParams.get('mode');
-  if (asked && !['real', 'fake', 'unknown'].includes(asked)) return new Response('mode: real, fake or unknown', { status: 400 });
-  const mode = asked ?? roundMode();
+  if (asked && !Object.hasOwn(ROUND_SOURCES, asked)) {
+    return new Response("mode: real, fake or unknown (default: this deployment's mode)", { status: 400 });
+  }
+  const mode: RoundSource = (asked as RoundSource | null) || roundMode();
   const rows = await q<Row>(
     `select i.id as item_id, i.title, a.contestant_id, a.id as answer_id, r.question_id, qn.locale,
        jsonb_array_length(qn.turns) as turns, a.turn_calls, a.error, a.created_at,
