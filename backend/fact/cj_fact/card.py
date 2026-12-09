@@ -44,6 +44,8 @@ class FactCard:
     verified_by: str | None
     review_on: date
     hard_deadline: date
+    values: dict = None     # card_keys.VALUE_KEYS -> typed value; read through values_on, never past the hard deadline
+    place_ids: tuple = ()   # AMap ids of the place a card is about; empty until F-8 adds them to the data
 
     @property
     def domain(self):
@@ -68,6 +70,9 @@ class FactCard:
             raise FactFailure('invalid_fact_card')
         if not self.verified_on < self.review_on <= self.hard_deadline:
             raise FactFailure('invalid_fact_card_dates')
+        object.__setattr__(self, 'values', card_keys.check_values({} if self.values is None else dict(self.values)))
+        if type(self.place_ids) is not tuple or not all(type(item) is str and item for item in self.place_ids):
+            raise FactFailure('invalid_fact_card')
 
 
 def state(card, today):
@@ -76,6 +81,11 @@ def state(card, today):
     if today >= card.hard_deadline:
         return EXPIRED
     return REVIEW_DUE if today >= card.review_on else CURRENT
+
+
+def values_on(card, today):
+    """The card's machine-readable values on `today`; none once it is past its hard deadline (then all unknown)."""
+    return {} if state(card, today) == EXPIRED else dict(card.values)
 
 
 @dataclass(frozen=True)

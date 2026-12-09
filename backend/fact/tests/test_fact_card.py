@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from cj_fact import arrival, attraction, business, card_keys, travel, visitor
-from cj_fact.card import CURRENT, EXPIRED, REVIEW_DUE, render, state
+from cj_fact.card import CURRENT, EXPIRED, REVIEW_DUE, render, state, values_on
 from cj_fact.card_adapters import all_cards, from_arrival
 from cj_fact.policy import FactFailure
 
@@ -146,3 +146,23 @@ def test_verified_by_is_not_shown_and_missing_today_is_an_error():
         state(card, '2026-12-09')
     with pytest.raises(FactFailure):
         render(card, 'fr', date(2026, 12, 9))
+
+
+def test_machine_readable_values_for_trip_checks():
+    palace = BY_KEY['attraction.booking.beijing-palace-museum']
+    assert palace.values == {'requirement': 'required', 'passport_accepted': True, 'window_days': 7,
+                             'release_time': '20:00', 'closed_weekdays': (1,)}
+    assert values_on(palace, palace.review_on) == palace.values
+    assert values_on(palace, palace.hard_deadline) == {}
+    mausoleum = BY_KEY['attraction.booking.beijing-mao-mausoleum']
+    assert 'release_time' not in mausoleum.values and mausoleum.values['passport_accepted'] is False
+    assert BY_KEY['attraction.booking.beijing-badaling'].values['closed_weekdays'] == ()
+    for rule in attraction.load_rules()['rules']:
+        card = BY_KEY['attraction.booking.' + rule['id'].replace('.', '-')]
+        for name in ('window_days', 'release_time', 'closed_weekdays'):
+            assert (name in card.values) == (rule[name] is not None)
+    for card in CARDS:
+        assert card_keys.check_values(card.values) == card.values and card.place_ids == ()
+    for bad in ({'window_days': '7'}, {'release_time': '25:00'}, {'closed_weekdays': (0,)}, {'hours': '9'}):
+        with pytest.raises(FactFailure):
+            card_keys.check_values(bad)

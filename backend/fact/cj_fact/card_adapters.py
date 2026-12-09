@@ -127,6 +127,7 @@ _REQUIREMENT = {
 _WEEKDAYS = {'monday': ('周一', 'Monday'), 'tuesday': ('周二', 'Tuesday'), 'wednesday': ('周三', 'Wednesday'),
              'thursday': ('周四', 'Thursday'), 'friday': ('周五', 'Friday'), 'saturday': ('周六', 'Saturday'),
              'sunday': ('周日', 'Sunday')}
+_ISO_WEEKDAY = {name: index for index, name in enumerate(_WEEKDAYS, start=1)}
 
 
 def from_attractions(doc=None):
@@ -137,6 +138,12 @@ def from_attractions(doc=None):
         if rule['requirement'] not in _REQUIREMENT:
             raise FactFailure('invalid_fact_card')
         zh, en, unknown_zh, unknown_en = [], [], [], []
+        values = {'requirement': rule['requirement'], 'passport_accepted': rule['passport'] == 'accepted'}
+        for name in ('window_days', 'release_time'):
+            if rule[name] is not None:
+                values[name] = rule[name]
+        if rule['closed_weekdays'] is not None:
+            values['closed_weekdays'] = tuple(_ISO_WEEKDAY[day] for day in rule['closed_weekdays'])
         if rule['window_days'] is None:
             unknown_zh.append('提前几天开放预约'); unknown_en.append('how many days ahead booking opens')
         else:
@@ -165,7 +172,7 @@ def from_attractions(doc=None):
             _pair(rule['notes']['zh'], rule['notes']['en']),
             _pair([f'{rule["city"]["zh"]}·{rule["name"]["zh"]}'], [f'{rule["name"]["en"]}, {rule["city"]["en"]}']),
             _pair(unknown_zh, unknown_en), _urls(rule['sources']), (CardSource(channel['url'], dict(channel['name'])),),
-            None, _day(rule['checked_on']), None, review_on, _hard(key, review_on)))
+            None, _day(rule['checked_on']), None, review_on, _hard(key, review_on), values))
     return cards
 
 

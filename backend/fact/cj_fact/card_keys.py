@@ -49,6 +49,32 @@ TOPIC_DOMAIN = {
     'business_payment': 'payment',
 }
 
+# Machine-readable values a card may carry (F-5 trip feasibility reads these, not the rendered text). Closed set,
+# each with one type. A value the data leaves null is left out of `values` and listed in the card's `unknown`.
+VALUE_KEYS = {
+    'requirement': str,         # attraction booking: required / booking_or_on_site / not_required
+    'window_days': int,         # booking opens this many days ahead
+    'release_time': str,        # 'HH:MM', Beijing time
+    'closed_weekdays': tuple,   # ISO weekdays, 1 = Monday ... 7 = Sunday; () = no regular closing day
+    'passport_accepted': bool,  # a passport is accepted for booking
+    # Reserved for F-8 data (no source yet): opening hours and last services.
+    'opens': str, 'closes': str, 'last_entry': str, 'last_service': str,
+}
+
+
+def check_values(values):
+    if type(values) is not dict or not values.keys() <= VALUE_KEYS.keys():
+        raise FactFailure('invalid_fact_card_values')
+    for name, value in values.items():
+        kind = VALUE_KEYS[name]
+        if type(value) is not kind:
+            raise FactFailure('invalid_fact_card_values')
+        if name in ('release_time', 'opens', 'closes', 'last_entry', 'last_service') and re.fullmatch(r'(?:[01][0-9]|2[0-3]):[0-5][0-9]', value) is None:
+            raise FactFailure('invalid_fact_card_values')
+        if name == 'closed_weekdays' and not all(type(day) is int and 1 <= day <= 7 for day in value):
+            raise FactFailure('invalid_fact_card_values')
+    return values
+
 
 def check(key):
     """The key itself if it follows the naming rule; FactFailure otherwise."""
