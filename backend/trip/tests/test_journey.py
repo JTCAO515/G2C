@@ -76,3 +76,21 @@ def test_confirm_adapter_accepts_only_a_registered_copy_and_delegates_the_rest()
     assert confirm('t-scope', accept, Proposal('p', 't', 0, 'needs-manual.2', 10 ** 10, content)) is True
     assert calls == ['needs-manual.2']
     assert JourneyConfirm()('t-scope', accept, Proposal('p', 't', 0, 'needs-manual.2', 10 ** 10, content)) is False
+
+
+def test_confirm_adapter_forwards_the_final_recheck_for_other_bases():
+    seen = []
+
+    class Signer:
+        def __call__(self, scope, action, proposal):
+            return True
+
+        def check_before_commit(self, scope, action, proposal, now):
+            seen.append(proposal.basis_version)
+
+    confirm = JourneyConfirm(Signer())
+    accept = Action('a', 'accept', 'p', '0' * 64, 'r')
+    confirm.check_before_commit('t-scope', accept, Proposal('p', 't', 0, 'needs-manual.2', 10 ** 10, packed(DOC)), 1)
+    confirm.check_before_commit('t-scope', accept, Proposal('p', 't', 0, ADOPT_BASIS, 10 ** 10, packed(DOC)), 1)
+    JourneyConfirm().check_before_commit('t-scope', accept, Proposal('p', 't', 0, 'needs-manual.2', 10 ** 10, packed(DOC)), 1)
+    assert seen == ['needs-manual.2']
