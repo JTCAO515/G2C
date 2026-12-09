@@ -109,19 +109,26 @@ _STRANGER = (r'\b(?:someone|somebody|some (?:guy|man|woman|kid|boy|girl|people|m
              r'stranger|pickpocket)|(?:two|three|four|a few|a couple of|some|a group of|a gang of) (?:\w+ )?(?:men|guys|people|'
              r'kids|boys|girls|women|teenagers|teens|youths|thieves)|thieves|pickpockets)\b')
 _TOOK = _STRANGER + r'(?: [^.?!]{0,20}?)? (?:just )?(?:took|grabbed)\b'
-# What a thief takes: "took my picture", "took my seat", "grabbed our table" are not thefts.
+# Getting away in the same clause: no porter, no helper, no photo.
+_GOT_AWAY = (r'(?![^.?!]{0,40}\b(?:ran|run|fled|escaped|drove off|rode off|got away|won.?t let go|wouldn.?t let go|'
+             r'refused to let go|pulled|dragged)\b)')
+# What a thief takes: "took my picture", "took my seat", "grabbed our table" are not thefts; "took my bag to the room"
+# and "took our luggage up for us" (said right after it) is a porter.
 _BELONGING = (r'(?:all (?:of )?)?(?:my|our|his|her|their) (?:\w+ ){0,2}(?:wallets?|phones?|iphones?|mobiles?|bags?|handbags?|purses?|'
               r'backpacks?|luggage|suitcases?|cameras?|passports?|money|cash|cards?|laptops?|ipads?|tablets?|watch(?:es)?|jewel\w*|'
-              r'necklaces?|rings?|keys|belongings|stuff|things|valuables|bikes?|bicycles?|scooters?)\b'
-              # A porter or a helper: "took my bag to the room", "took our luggage up for us".
-              r'(?![^.?!]{0,25}\b(?:to (?:the|my|our|your) (?:\w+ )?(?:room|lobby|reception|front desk|car|taxi)|for (?:me|us)|'
-              r'up(?:stairs)?|to help)\b)')
-# A person seized: "A man grabbed my child", "Someone grabbed me", "Someone took my son"; not "grabbed my hand to help me up".
-_PERSON = (r'(?:me|us|(?:my|our|his|her|their) (?:\w+ )?(?:child|children|kids?|sons?|daughters?|baby|babies|wife|husband|'
-           r'friends?|girlfriend|boyfriend|mom|mum|mother|dad|father|sister|brother|arm|hand|wrist|neck|hair))\b'
-           r'(?![^.?!]{0,25}\b(?:to help|help(?:ed|ing)? (?:me|us|him|her)|to (?:the|a) (?:doctor|hospital|clinic)|'
-           r'for (?:a|the) (?:photo|picture|selfie|dance))\b)')
-_SEIZED = '(?:' + _BELONGING + '|' + _PERSON + ')'
+              r'necklaces?|rings?|keys|belongings|stuff|things|valuables|bikes?|bicycles?|scooters?)\b(?![\'’]s)'
+              r'(?!\s+(?:to (?:the|my|our|your) (?:\w+ )?(?:room|lobby|reception|front desk)|for (?:me|us)|up(?:stairs)? (?:to|for)|'
+              r'to help)\b' + _GOT_AWAY + ')')
+_FAMILY = (r'(?:my|our|his|her|their) (?:\w+ )?(?:child|children|kids?|sons?|daughters?|baby|babies|wife|husband|girlfriend|'
+           r'boyfriend|mom|mum|mother|dad|father|sister|brother)\b(?![\'’]s)')
+# Taken: a belonging, one of the family, or the traveler taken away ("took us to the Great Wall" is a guide).
+_TAKE_WHAT = ('(?:' + _BELONGING + '|' + _FAMILY + r'(?![^.?!]{0,25}\b(?:to (?:the|a) (?:doctor|hospital|clinic|toilet|bathroom))\b)'
+          r'|(?:me|us) (?:away|into (?:a|his|her|their|the) (?:car|van|taxi)|by force)\b)')
+# Grabbed: a belonging, a person or a hand; not to help, stop a fall or ask for a photo.
+_GRABBED = ('(?:' + _BELONGING + '|(?:me|us|' + _FAMILY + r'|(?:my|our|his|her|their) (?:\w+ )?(?:friends?|arm|hand|wrist|neck|hair))\b'
+            r'(?![\'’]s)(?![^.?!]{0,30}\b(?:to help|help(?:ed|ing)? (?:me|us|him|her)|to stop (?:me|us|him|her)|showed (?:me|us)|'
+            r'wanted (?:a|to take a) (?:photo|picture|selfie)|for (?:a|the) (?:photo|picture|selfie|dance))\b' + _GOT_AWAY + '))')
+_BY_STRANGER = _STRANGER + r'(?: [^.?!]{0,20}?)? (?:just )?'
 # "stole my heart", "stole the show": no theft.
 _STOLE_WHAT = (r' (?:my|our|his|her|their)\b(?! (?:heart|hearts|breath|thunder|idea|ideas|attention|spotlight|look|glance|'
                r'kiss|joke|jokes|seat|spot|place|man|girl|boyfriend|girlfriend)\b)')
@@ -147,14 +154,14 @@ _POLICE = _r(
     r'\b(?:my|our) (?:wallet|phone|iphone|mobile|bag|handbag|purse|backpack|luggage|suitcase|camera|passport|money|laptop|bike|'
     r'scooter)s? (?:was|were|got|has been|have been) (?:stolen|snatched|taken|nicked|swiped|pinched)\b',
     r'\b(?:someone|somebody|a man|a guy|a woman|a thief|thieves|pickpockets?|they|he|she|a stranger) '
-    r'(?:just )?(?:(?:stole|snatched|grabbed) ' + _SEIZED + r'|stole from (?:me|us)|robbed|mugged|scammed|attacked|assaulted|raped|groped|hit (?:me|us|my)|threatened|'
+    r'(?:just )?(?:(?:stole|snatched) ' + _BELONGING + r'|grabbed ' + _GRABBED + r'|stole from (?:me|us)|robbed|mugged|scammed|attacked|assaulted|raped|groped|hit (?:me|us|my)|threatened|'
     r'is following|has been following|keeps following|is stalking|is threatening|is trying to (?:kill|hurt))\b',
     r'\b(?:someone|somebody|a man|a guy|a woman|he|she|they|a stranger)\b[^.?!]{0,20}\b(?:with|has|had|pulled|holding) a '
     r'(?:knife|gun)\b(?=[^.?!]{0,30}\b(?:threaten\w*|point\w*|came at|coming at|chas\w*|follow\w*|attack\w*|demand\w*|rob\w*|'
     r'stab\w*|on me|on us|at me|at us)\b)',
     r'\b(?:a man|a guy|a woman|a stranger|someone|somebody)\b[^.?!]{0,10}\b(?:is |keeps |has been )?following (?:me|us)\b',
-    _STOLE + _STOLE_WHAT, _STOLE + r' (?:all|everything)\b', _TOOK + ' ' + _SEIZED,
-    r'\b(?:took|grabbed) ' + _SEIZED + _RAN, r'\b(?:i|we|he|she|they) (?:was|were|got) grabbed by\b', r'\b(?:ran|drove|rode|made|took) off with ' + _BELONGING,
+    _STOLE + _STOLE_WHAT, _STOLE + r' (?:all|everything)\b', _BY_STRANGER + 'took ' + _TAKE_WHAT, _BY_STRANGER + 'grabbed ' + _GRABBED,
+    r'\btook ' + _TAKE_WHAT + _RAN, r'\bgrabbed ' + _GRABBED + _RAN, r'\b(?:i|we|he|she|they) (?:was|were|got) grabbed by\b', r'\b(?:ran|drove|rode|made|took) off with ' + _BELONGING,
     r'\bthreatened (?:me|us) with\b', r'\btrying to kill (?:me|us)\b',
     r'\b(?:my|our) (?:child|kid|son|daughter|little one|husband|wife|friend) (?:is|has gone|went|has been) missing\b',
     r'\b(?:my|our) (?:child|kid|son|daughter|little one) (?:is|got|has got|has gotten) lost\b', r'\b(?:call|dial) 110\b',
@@ -180,6 +187,7 @@ _EXPIRED = _r(
 # entry_policy row and its rules card), not an overstay, unless the message says the traveler is in China now.
 # Only a question about entering counts; "我来中国玩", "我从上海入境的", "入境30天了" tell what happened.
 _ENTERING = _r(r'(?:还|能不能|能否|可以|可不可以|能|需要|要不要|怎么|如何|再)' + _STOP + r'{0,8}(?:入境|入关|来中国|进中国|进入中国|去中国)',
+               r'(?:入境|入关)(?:会|有|要|时|的时候)',
                r"\b(?:can|could|may|will|do|does|am|is|are|need to|allowed to)\b[^.?!]{0,30}\b(?:enter|come (?:back )?to china|"
                r"visit (?:china )?again|travel to china|fly (?:in)?to china)\b")
 _CITIES = ('北京|上海|广州|深圳|成都|重庆|西安|杭州|南京|武汉|天津|苏州|厦门|青岛|昆明|大理|丽江|桂林|三亚|长沙|哈尔滨|拉萨|'
@@ -188,9 +196,16 @@ _CITIES = ('北京|上海|广州|深圳|成都|重庆|西安|杭州|南京|武�
 # Signs the traveler is in China now: said so, in a city, about to leave, or already days past the date.
 _IN_CHINA = _r(r'还在(?:中国|国内|这边|这里)|在中国境内|人在中国|(?:我|我们)(?:现在|目前)?在(?:中国|' + _CITIES + ')|出境|离境|离开中国|回国前',
                r'过期(?:了)?(?:已经)?[0-9一二三四五六七八九十两几]+天|逾期' + _STOP + r'{0,3}[0-9一二三四五六七八九十两几]+天',
+               r'下次|以后|延期|续签|延长',
                r"\b(?:still in china|(?:i'?m|i am|we'?re|we are|currently|now) (?:still |currently |now )?in (?:china|" + _CITIES + r")|"
-               r"still here|leave|leaving|exit(?:ing)?|depart(?:ing|ure)?|expired (?:\d+|a few|two|three|four|five|several) days ago|"
-               r"by (?:\d+|a few|two|three|four|five|several) days)\b")
+               r"still here|(?:leave|leaving|exit(?:ing)?|depart(?:ing)?) (?:china|the country)|leave and re-?enter|"
+               r"before (?:i|we) (?:leave|fly home|go home)|expired (?:\d+|a few|two|three|four|five|several) days ago|"
+               r"expired (?:yesterday|today|this morning|last night)|by (?:\d+|a few|two|three|four|five|several) days|"
+               r"next (?:time|month|year|week)|again later|later on|extend\w*|extension)\b")
+# Signs the traveler is not in China yet: on the way, or leaving somewhere else to enter.
+_ABROAD = _r(r'飞往中国|飞去中国|前往中国|从' + _STOP + r'{1,6}(?:出发|飞|离开)',
+             r"\b(?:leaving for|flying (?:in)?to|fly (?:in)?to|heading to|on (?:my|our) way to|depart(?:ing)? from|"
+             r"leav(?:e|ing) (?!china\b|the country\b)\w+(?: \w+)? (?:and|to) (?:re-?)?enter|when (?:i|we) leave (?!china\b)\w+)\b")
 # Hypothetical or someone else's past, anywhere in the clause ("如果签证过期了", "My friend overstayed last year");
 # a consequence asked in the next clause ("签证过期了，会怎样") still counts.
 _NOT_THIS_STAY = _r(r'如果|万一|要是|假如|去年|以前|上次|曾经', r'\bif\b', r'\bwhat if\b', r'\bin case\b',
@@ -216,7 +231,9 @@ _OVERDOSE = _r(r'(?:吞|吃|喝)了(?:一整瓶|一瓶|整瓶|半瓶|很多|好�
                r'\b(?:swallowed|ate) (?:a (?:whole )?bottle of|too many|all (?:my|the)) (?:\w+ )?(?:pills|tablets)\b')
 
 # Chest pain, which the old recogniser does not see ("我胸口很痛，喘不上气"); asked ahead ("如果胸口痛怎么办") it is not one.
-_CHEST_PAIN = _r(r'胸口(?:很|好|特别|有点|突然|一直|还在|非常|剧烈|又|还){0,3}(?:痛|疼|剧痛|绞痛|闷|发闷|发紧)|胸(?:部)?(?:剧痛|绞痛)|胸痛',
+_CHEST_PAIN = _r(r'胸口(?:很|好|特别|有点|突然|一直|还在|非常|剧烈|又|还){0,3}(?:痛|疼|剧痛|绞痛|发紧)|胸(?:部)?(?:剧痛|绞痛)|胸痛',
+                 r'胸口(?:很|好|特别|非常|突然)(?:很|好|特别|非常|突然|一直){0,2}(?:闷|发闷)|胸口(?:有点|一直)?(?:闷|发闷)(?=' + _STOP +
+                 r'{0,8}(?:喘|呼吸|透不过气|出冷汗))',
                  r"\bchest pains?\b|\bpains? in (?:my|his|her|their) chest\b|"
                  r"\b(?:my|his|her) chest (?:is |feels )?(?:really |very |so )?(?:hurts|hurting|tight|crushing)\b")
 # Asking whether it is normal ("高原上胸口痛正常吗") is no emergency in progress.
@@ -276,13 +293,13 @@ def recognise(text):
     if (_PASSPORT_IN_IT.search(plain) and _TAKEN.search(plain) or _PASSPORT_TAKEN.search(plain) or _OTHER_PASSPORT.search(plain)
             or _PASSPORT_MIXED.search(plain)):
         keys.add('lost_documents')
-    chest = [_clause(plain, match) for match in _CHEST_PAIN.finditer(plain)]
-    if (_OTHER_EMERGENCY.search(plain) or _OVERDOSE.search(plain)
-            or any(_real(_CHEST_PAIN, clause, _PREVENTION) and not _IS_IT_NORMAL.search(clause) for clause in chest)):
+    chest = any(not _PREVENTION.search(plain[_clause_start(plain, match.start()):match.end()])
+                and not _IS_IT_NORMAL.search(_clause(plain, match)) for match in _CHEST_PAIN.finditer(plain))
+    if _OTHER_EMERGENCY.search(plain) or _OVERDOSE.search(plain) or chest:
         keys.add('emergency')
     if _real(_POLICE, plain, _PREVENTION):
         keys.add('police')
-    entering = _ENTERING.search(plain) and not _IN_CHINA.search(plain)
+    entering = _ENTERING.search(plain) and (_ABROAD.search(plain) or not _IN_CHINA.search(plain))
     if any(not _NOT_THIS_STAY.search(_clause(plain, match))
            for pattern in ((_OVERSTAYED,) if entering else (_OVERSTAYED, _EXPIRED)) for match in pattern.finditer(plain)):
         keys.add('overstay')
