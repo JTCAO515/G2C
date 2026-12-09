@@ -71,16 +71,18 @@ struct LioMenuOrderView: View {
                         LioMenuResults(language: language, reading: reading, restrictions: needs,
                                        order: $order)
                     } else {
-                        LioMenuIntro(language: language, needs: $needs, spicyMemory: spicyMemory) { inputs }
+                        LioMenuIntro(language: language, needs: $needs, spicyMemory: spicyMemory,
+                                     keepsTicks: detailsStore != nil) { inputs }
                         status.id(Self.statusID)
                     }
                 }
                 .padding(18)
             }
-            .onChange(of: needs) { _, needs in
-                // Best effort, like the ticks themselves: a file that cannot be written now keeps its old ticks.
+            .onChange(of: needs) { before, after in
+                // Only this change is written, onto the file as it is now, so a diet or allergy changed meanwhile on
+                // the cards page is not undone. Best effort: a file that cannot be written now keeps its old ticks.
                 guard let detailsStore else { return }
-                try? LioDietSync.keep(needs, in: detailsStore)
+                try? LioDietSync.keep(from: before, to: after, in: detailsStore)
             }
             .onChange(of: statusKey) {
                 guard reading == nil, photo != nil || failure != nil || cameraProblem != nil else { return }
@@ -246,6 +248,8 @@ struct LioMenuIntro<Actions: View>: View {
     @Binding var needs: [LioDietaryNeed]
     /// The memory words behind a pre-selected "no spicy food", if any.
     let spicyMemory: String?
+    /// #2853: the ticks are kept with the show cards, so the page says so.
+    var keepsTicks = false
     @ViewBuilder let actions: Actions
     @Environment(\.colorScheme) private var colorScheme
 
@@ -280,6 +284,14 @@ struct LioMenuIntro<Actions: View>: View {
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .accessibilityIdentifier("lio.menu.privacy")
+            if keepsTicks {
+                // #2853 placeholder copy until JT confirms it.
+                Text(language.text("Diets and allergies you tick are also kept on this phone for your show cards.",
+                                   "勾选的饮食和过敏也会记在这台手机上，出示卡里会用到。"))
+                    .font(.footnote)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .accessibilityIdentifier("lio.menu.kept")
+            }
         }
     }
 

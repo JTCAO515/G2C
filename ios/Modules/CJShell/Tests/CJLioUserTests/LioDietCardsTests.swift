@@ -77,43 +77,140 @@ import Testing
         #expect(profile.menuNeeds == [.halal, .vegetarian, .peanut, .dairy])
     }
 
-    @Test func theCardsKeepWhatTheMenuTicksAndNothingElseChanges() {
+    private func everything() -> LioShowCardDetails {
         var details = LioShowCardDetails()
         details.bookingName = "SMITH JOHN"
+        details.medicineName = "Ibuprofen"
         details.drugAllergies = [.penicillin]
-        details.diet = ["vegetarian"]
         details.foodAllergies = [.egg]
+        details.conditions = [.forChild]
+        details.childAge = "6"
         details.spice = .mild
-        let after = LioDietSync.details(details, menuNeeds: [.noSpicy, .halal, .noPork, .gluten, .sesame])
+        details.currency = .eur
+        details.wallet = .alipay
+        details.diet = ["vegetarian"]
+        return details
+    }
+
+    @Test func theCardsKeepWhatTheMenuChangedAndNothingElse() {
+        let before: [LioDietaryNeed] = [.vegetarian, .egg]
+        let after = LioDietSync.details(everything(), from: before,
+                                        to: [.noSpicy, .halal, .noPork, .gluten, .sesame])
         #expect(after.dietNeeds == [.halal])
         #expect(after.foodAllergies == [.wheat, .sesame])
-        #expect(after.bookingName == "SMITH JOHN" && after.drugAllergies == [.penicillin] && after.spice == .mild)
+        var expected = everything()
+        expected.diet = after.diet
+        expected.foodAllergies = after.foodAllergies
+        #expect(after == expected, "every other kept field is unchanged")
+    }
+
+    /// Review of #2942: with both pages open, each writes only its own change onto the file as it is now.
+    @Test func bothPagesOpenAtOnceLoseNothing() throws {
+        let (store, url) = try store()
+        defer { try? FileManager.default.removeItem(at: url) }
+        // Both pages open on egg.
+        var start = LioShowCardDetails()
+        start.foodAllergies = [.egg]
+        try store.save(start)
+        let menuOpened = LioDietSync.menuNeeds(try store.load())
+        var cardsPage = try store.load()
+        let cardsBaseline = cardsPage
+        // The cards page turns halal on.
+        cardsPage.diet = ["halal"]
+        try store.save(cardsPage.merged(onto: try store.load(), since: cardsBaseline))
+        // The menu page, still showing what it opened with, ticks peanut.
+        try LioDietSync.keep(from: menuOpened, to: menuOpened + [.peanut], in: store)
+        #expect(try store.load().dietNeeds == [.halal] && store.load().foodAllergies == [.peanut, .egg])
+        // The cards page, still on its own copy, unticks egg.
+        var cardsLater = cardsPage
+        cardsLater.foodAllergies = []
+        let saved = cardsLater.merged(onto: try store.load(), since: cardsPage)
+        try store.save(saved)
+        #expect(saved.dietNeeds == [.halal] && saved.foodAllergies == [.peanut])
+        #expect(try store.load() == saved)
+    }
+
+    @Test func theCardsPageKeepsWhatItChangedAndTakesTheRestFromTheFile() {
+        let baseline = everything()
+        var mine = baseline
+        mine.bookingName = "LEE ANNA"
+        mine.diet = nil
+        var saved = baseline
+        saved.foodAllergies = [.peanut, .egg]
+        saved.spice = .none
+        let merged = mine.merged(onto: saved, since: baseline)
+        var expected = saved
+        expected.bookingName = "LEE ANNA"
+        expected.diet = nil
+        #expect(merged == expected)
+        #expect(baseline.merged(onto: saved, since: baseline) == saved, "an unchanged page changes nothing")
     }
 
     @Test func keepingWritesOnlyWhatChangedAndClearsWhenNothingIsLeft() throws {
         let (store, url) = try store()
         defer { try? FileManager.default.removeItem(at: url) }
         let file = url.appendingPathComponent(LioShowCardDetailsStore.fileName)
-        // Ticks the cards do not keep write no file.
-        try LioDietSync.keep([.noSpicy, .noCoriander], in: store)
+        // Ticks the cards do not keep write no file, nor does opening the page (no change).
+        try LioDietSync.keep(from: [], to: [.noSpicy, .noCoriander], in: store)
         #expect(!FileManager.default.fileExists(atPath: file.path))
-        try LioDietSync.keep([.halal, .peanut], in: store)
+        try LioDietSync.keep(from: [.noSpicy], to: [.noSpicy, .halal, .peanut], in: store)
+        let written = try FileManager.default.attributesOfItem(atPath: file.path)[.modificationDate] as? Date
+        try LioDietSync.keep(from: [.halal, .peanut], to: [.halal, .peanut], in: store)
+        #expect(try FileManager.default.attributesOfItem(atPath: file.path)[.modificationDate] as? Date == written)
         #expect(try store.load().dietNeeds == [.halal] && store.load().foodAllergies == [.peanut])
         var input = LioShowCardInput()
         try store.load().apply(to: &input)
         #expect(LioShowCardKind.halal.content(input).mainZH == LioDietaryNeed.halal.staffSentenceZH)
         #expect(input.diet.contains(.halal), "the halal card's switch shows it kept")
-        try LioDietSync.keep([], in: store)
+        try LioDietSync.keep(from: [.halal, .peanut], to: [], in: store)
         #expect(!FileManager.default.fileExists(atPath: file.path))
     }
 
     @Test func anotherAccountsFileIsLeftAlone() throws {
         let (mine, url) = try store()
         defer { try? FileManager.default.removeItem(at: url) }
-        try LioDietSync.keep([.halal], in: mine)
+        try LioDietSync.keep(from: [], to: [.halal], in: mine)
         let stale = LioShowCardDetailsStore(directory: url, isCurrent: { false })
-        #expect(throws: CancellationError.self) { try LioDietSync.keep([], in: stale) }
+        #expect(throws: CancellationError.self) { try LioDietSync.keep(from: [.halal], to: [], in: stale) }
         #expect(try mine.load().dietNeeds == [.halal])
+    }
+
+    /// Policy 1.5 §7 (E1): like every show-card detail, a kept diet stays in the signed-out account's folder on this
+    /// phone; while signed out and for another account it cannot be read; signing back in brings it back. Removing
+    /// the account deletes it (`LioShowCardDetailsCleanup`).
+    @Test func signingOutKeepsTheDietInItsOwnAccountOnly() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("diet-accounts-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let folderA = LioShowCardDetailsStore.storageDirectory(inMessageDirectory: root.appendingPathComponent("a"))
+        let folderB = LioShowCardDetailsStore.storageDirectory(inMessageDirectory: root.appendingPathComponent("b"))
+        var signedIn = "a"
+        try LioDietSync.keep(from: [], to: [.halal],
+                             in: LioShowCardDetailsStore(directory: folderA, isCurrent: { signedIn == "a" }))
+        signedIn = ""
+        let stale = LioShowCardDetailsStore(directory: folderA, isCurrent: { signedIn == "a" })
+        #expect(throws: CancellationError.self) { try stale.load() }
+        #expect(FileManager.default.fileExists(atPath: folderA.appendingPathComponent(LioShowCardDetailsStore.fileName).path),
+                "signing out keeps the file")
+        signedIn = "b"
+        let other = LioShowCardDetailsStore(directory: folderB, isCurrent: { signedIn == "b" })
+        #expect(try other.load().dietNeeds.isEmpty && LioDietSync.menuNeeds(other.load()).isEmpty)
+        signedIn = "a"
+        #expect(try stale.load().dietNeeds == [.halal])
+    }
+
+    /// The menu page writes where the cards read: the signed-in account's show-card details.
+    @Test func theMenuPageWritesToTheAccountsShowCardDetails() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("diet-wiring-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let plans = LioSavedPlans(directory: root.appendingPathComponent("plans"), isCurrent: { true })
+        let home = LioTripHomeStore(directory: root.appendingPathComponent("home"), isCurrent: { true })
+        let source = LioTravelProfileSource.device(messageDirectory: root, savedPlans: plans, tripHome: home,
+                                                   isCurrent: { true })
+        let store = try #require(source.showCardDetails())
+        #expect(store.directory == LioShowCardDetailsStore.storageDirectory(inMessageDirectory: root))
+        try LioDietSync.keep(from: [], to: [.vegetarian], in: store)
+        #expect(source.read(LioTripDay("2026-12-10")!).menuNeeds == [.vegetarian])
+        #expect(LioTravelProfileSource(read: { _ in LioTravelProfile() }).showCardDetails()?.directory == nil)
     }
 
     // MARK: - It does not leave the phone (659)
@@ -143,10 +240,13 @@ import Testing
         "Modules/CJShell/Sources/CJShell/LioShowCardDetailsCleanup.swift",
     ]
 
-    private static let touches = ["LioDietaryNeed", "LioShowCardDetailsStore", "LioDietSync", "keptDiets", "dietNeeds",
-                                  "menuNeeds", "showCardDetails(", "input.diet"]
+    /// Regular expressions. `LioShowCardDetailsCleanup` only deletes the folder (account removal), so it does not count.
+    private static let touches = [#"\bLioDietaryNeed\b"#, #"\bLioShowCardDetails(Store)?\b"#, #"\bLioDietSync\b"#,
+                                  #"\bkeptDiets\b"#, #"\bdietNeeds\b"#, #"\bmenuNeeds\b"#, #"\bshowCardDetails\("#,
+                                  #"\binput\.diet\b"#, #"\.dietary\b"#]
     private static let forbidden = ["URLSession", "URLRequest", "LioRelay", "LioConversation", "LioChatSession",
-                                    "LioSignedChatSessions", "print(", "Logger(", "os_log", "NSLog", "import OSLog"]
+                                    "LioSignedChatSessions", "print(", "Logger(", "os_log", "NSLog", "import OSLog",
+                                    "LioDiagnosticLog", "LioTimingLog"]
 
     /// `ios/`, from this file.
     private static let ios = URL(fileURLWithPath: #filePath)
@@ -163,7 +263,9 @@ import Testing
                 guard path.hasSuffix(".swift"), !path.contains("/Tests/"), !path.contains("/.build/"),
                       !path.hasPrefix("App/Acceptance/") else { continue }
                 let source = try String(contentsOf: url, encoding: .utf8)
-                if Self.touches.contains(where: source.contains) { found.insert(path) }
+                if Self.touches.contains(where: { source.range(of: $0, options: .regularExpression) != nil }) {
+                    found.insert(path)
+                }
             }
         }
         #expect(found.subtracting(Self.allowed).isEmpty, "unreviewed files read diets: \(found.subtracting(Self.allowed).sorted())")

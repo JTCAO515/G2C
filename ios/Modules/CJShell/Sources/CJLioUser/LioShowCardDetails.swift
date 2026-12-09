@@ -39,6 +39,35 @@ struct LioShowCardDetails: Codable, Equatable, Sendable {
         self.diet = diet.isEmpty ? nil : diet
     }
 
+    /// What the cards page saves (#2853): the fields it changed since `baseline` (what it last read or saved) win;
+    /// everything else comes from `saved`, the file as it is now, so allergies or diets the menu page ticked
+    /// meanwhile are not undone. Lists merge item by item.
+    func merged(onto saved: Self, since baseline: Self) -> Self {
+        var result = saved
+        if bookingName != baseline.bookingName { result.bookingName = bookingName }
+        if medicineName != baseline.medicineName { result.medicineName = medicineName }
+        if childAge != baseline.childAge { result.childAge = childAge }
+        if spice != baseline.spice { result.spice = spice }
+        if currency != baseline.currency { result.currency = currency }
+        if wallet != baseline.wallet { result.wallet = wallet }
+        result.drugAllergies = Self.merge(saved.drugAllergies, baseline.drugAllergies, drugAllergies)
+        result.foodAllergies = Self.merge(saved.foodAllergies, baseline.foodAllergies, foodAllergies)
+        result.conditions = Self.merge(saved.conditions, baseline.conditions, conditions)
+        let diet = Self.merge(saved.diet ?? [], baseline.diet ?? [], self.diet ?? [])
+        result.diet = diet.isEmpty ? nil : diet
+        // Back through the input, for the same order and cleaning as every other save.
+        var input = LioShowCardInput()
+        result.apply(to: &input)
+        return Self(input)
+    }
+
+    private static func merge<Item: Hashable>(_ saved: [Item], _ baseline: [Item], _ mine: [Item]) -> [Item] {
+        let added = Set(mine).subtracting(baseline)
+        let removed = Set(baseline).subtracting(mine)
+        let kept = saved.filter { !removed.contains($0) }
+        return kept + mine.filter { added.contains($0) && !kept.contains($0) }
+    }
+
     /// The kept diets, known values only.
     var dietNeeds: Set<LioDietaryNeed> {
         Set((diet ?? []).compactMap(LioDietaryNeed.init(rawValue:)).filter(Self.keptDiets.contains))

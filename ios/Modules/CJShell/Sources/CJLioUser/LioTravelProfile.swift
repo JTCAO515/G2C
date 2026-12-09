@@ -129,20 +129,29 @@ enum LioDietSync {
         return LioShowCardDetails.keptDiets.filter(diets.contains) + details.foodAllergies.map(\.dietaryNeed)
     }
 
-    /// The details after the menu page's ticks: kept diets and allergies follow the menu, the rest is untouched.
-    static func details(_ details: LioShowCardDetails, menuNeeds: [LioDietaryNeed]) -> LioShowCardDetails {
+    /// The details after the menu page changed its ticks from `before` to `after`. Only what was ticked or unticked
+    /// there changes: a diet or allergy changed meanwhile on the cards page stays, and so does everything else.
+    static func details(_ details: LioShowCardDetails, from before: [LioDietaryNeed],
+                        to after: [LioDietaryNeed]) -> LioShowCardDetails {
+        let added = Set(after).subtracting(before)
+        let removed = Set(before).subtracting(after)
         var input = LioShowCardInput()
         details.apply(to: &input)
-        input.diet = Set(menuNeeds).intersection(LioShowCardDetails.keptDiets)
-        input.foodAllergies = Set(LioFoodAllergen.allCases.filter { menuNeeds.contains($0.dietaryNeed) })
+        input.diet = input.diet.union(added.intersection(LioShowCardDetails.keptDiets)).subtracting(removed)
+        for allergen in LioFoodAllergen.allCases {
+            if added.contains(allergen.dietaryNeed) { input.foodAllergies.insert(allergen) }
+            if removed.contains(allergen.dietaryNeed) { input.foodAllergies.remove(allergen) }
+        }
         return LioShowCardDetails(input)
     }
 
-    /// Writes the menu page's ticks back to the show-card details. A file that cannot be read now (account changed,
-    /// phone locked) throws and is left alone; nothing changes when the kept part already matches.
-    @MainActor static func keep(_ needs: [LioDietaryNeed], in store: LioShowCardDetailsStore) throws {
+    /// Writes one change of the menu page's ticks back to the show-card details, as the file is now. A file that
+    /// cannot be read now (account changed, phone locked) throws and is left alone; nothing is written when the
+    /// change touches nothing the cards keep.
+    @MainActor static func keep(from before: [LioDietaryNeed], to after: [LioDietaryNeed],
+                                in store: LioShowCardDetailsStore) throws {
         let saved = try store.load()
-        let details = details(saved, menuNeeds: needs)
+        let details = details(saved, from: before, to: after)
         guard details != saved else { return }
         if details == LioShowCardDetails() { try store.clear() } else { try store.save(details) }
     }
