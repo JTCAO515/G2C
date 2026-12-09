@@ -238,6 +238,45 @@ class _Loaded:
         self.inner.commit(request, result)
 
 
+def slim_trace(trace):
+    """The turn trace as the trace store gets it (#2646). Every registered call already has its own row there with its
+    exact input and output, so a call here keeps only what ties it to that row (the operation key, within this RUN)
+    and what the row does not have: the step, the effort, the token counts, and for a tool what was asked and what
+    the model was told (a withheld call has no row at all)."""
+    calls, model_index, tool_index = [], -1, 0
+    for call in trace.get('calls', ()):
+        if call['kind'] == 'model':
+            model_index, tool_index = model_index + 1, 0
+            calls.append(dict(kind='model', key='model.tool_turn.' + str(model_index), step=call['step'], effort=call['effort'],
+                              allow_tools=call['allow_tools'], finish=call['finish'], text_chars=len(call['text']),
+                              tool_calls=call['tool_calls'], prompt_tokens=call['prompt_tokens'],
+                              completion_tokens=call['completion_tokens'], cache_hit_tokens=call['cache_hit_tokens'],
+                              cache_miss_tokens=call['cache_miss_tokens']))
+        else:
+            key = None
+            if not call['withheld']:
+                key, tool_index = 'tool.' + str(model_index) + '.' + str(tool_index), tool_index + 1
+            calls.append(dict(kind='tool', key=key, step=call['step'], name=call['name'], arguments=call['arguments'],
+                              ok=call['ok'], withheld=call['withheld'], content=call['content']))
+    return {**trace, 'calls': calls} if 'calls' in trace else dict(trace)
+
+
+class TraceStore:
+    """TracePort over cj_trace.record (#2646): one `harness.turn` note per turn, masked and stored there. Before the
+    trace package is on main, and for an account it does not trace, nothing happens."""
+
+    def __init__(self, binding):
+        self.binding = binding
+
+    def record(self, trace):
+        try:
+            import cj_trace
+        except ImportError:
+            return
+        cj_trace.record(self.binding, 'note', 'harness.turn', input=slim_trace(trace), output=trace.get('outcome'), status='ok',
+                        meta={key: trace.get(key) for key in ('chain', 'prompt', 'intents')})
+
+
 class HarnessDispatch:
     def __init__(self, legacy, database, *, enabled=harness_enabled, mask=None, memory_intent=None, programs=None, trace=None):
         self._old, self.database = legacy, database
@@ -306,7 +345,8 @@ class HarnessDispatch:
         if city is not None:
             state = replace(state, city=City(city.name, city.adcode))
         ports = Ports(state=_Loaded(state, inner), model=WorkerModel(run, profile),
-                      tools=WorkerTools(run, city, original.locale == 'zh'), trace=self._trace,
+                      tools=WorkerTools(run, city, original.locale == 'zh'),
+                      trace=self._trace if self._trace is not None else TraceStore(binding),
                       programs=self._programs, memory_intent=self._memory_intent)
         result = handle_turn(request, ports)
         if not result.handled:

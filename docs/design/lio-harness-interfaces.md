@@ -251,6 +251,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 - 退回旧链路的三种情况都留一条审计行 `LIO_HARNESS_TURN run_id=… outcome=declined:…|error:… intent=…`；新链路答了的轮次 `outcome` 是 `answered`、`answered_after_retry`、`conservative`、`program`、`fixed`。审计行不带任何文本。
 - `WorkerModel`（`ModelPort`）：经注册出口 `model.tool_turn` 调模型，键是 `model.tool_turn.N`；每次调用前照旧走 `worker._model_history`（记忆围栏）；assistant 消息原样回传。
 - `WorkerTools`（`ToolPort`）：定义就是 `worker.tools.national_tools`；执行经 `canonical_tool` 和 `tool.place`、`tool.weather`、`tool.fact`、`tool.visitor_fact` 出口，结果按旧链路的办法整形（`_lio_tool_result`），进度和来源事件与旧链路同形。参数不合规、工具自身失败（`ProviderUnknown`、`ProviderFailed`）都变成给模型的说明，这一轮继续；预算和授权类异常原样抛出。
+- 整轮追踪：默认的 `TracePort` 是 `TraceStore`，每轮调一次 `cj_trace.record(binding, 'note', 'harness.turn', ...)`（#2646）。存进去的是瘦身后的记录（`slim_trace`）：每次模型和工具调用只留操作键（`model.tool_turn.N`、`tool.N.M`，和追踪表里该次注册调用的那一行对应）、步数、思考档、token 数，工具另留入参和返回；完整的消息不再存第二遍。追踪包没合并、账号不在追踪名单里时什么也不做。
 - 回答写完后照旧链路普通回答的收尾：`completed` 之前发这句话的记忆抽取（`worker.lio_memory.extract`），之后发布；固定身份回答不抽取。
 - 模型出口抛出的异常不吞。只有“还没有开始任何计量调用、也没有写任何事件”时出的错才退回旧链路。
 - `ConversationState`：最小的 `StatePort`，读本对话的旅客原话和 Lio 的回答（和旧链路同一个读法，停用过记忆时用占位句）。段快照、按天整理、旅客档案、行程由 #2654 的 `cj_api/lio_state.py` 接替。
@@ -267,6 +268,6 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 
 还没做、留在 #2687 后续的：
 
-- 追踪存储（#2646 的 `TracePort`）、记忆识别函数（#2660）、真实的 `StatePort`（#2654）：各线合并后在这里接上。没接识别函数之前不把任何账号加进名单。
+- 记忆识别函数（#2660）、真实的 `StatePort`（#2654）：各线合并后在这里接上。没接识别函数之前不把任何账号加进名单。
 - 本地用真实模型跑通一轮。
 

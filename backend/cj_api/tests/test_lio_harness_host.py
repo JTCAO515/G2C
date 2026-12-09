@@ -367,6 +367,51 @@ class FromTheProvider(unittest.TestCase):
             run('What should I wear to a temple?', Worker([ProviderUnknown('model')]))
 
 
+class Trace(unittest.TestCase):
+    def traced(self, text, worker, **options):
+        import sys
+        notes = []
+        store = SimpleNamespace(record=lambda binding, kind, name, **fields: notes.append((binding, kind, name, fields)))
+        with mock.patch.dict(sys.modules, {'cj_trace': store}):
+            run(text, worker, **options)
+        return notes
+
+    def test_one_note_per_turn_goes_to_the_trace_store(self):
+        script = [[call('weather', dict(start_date='2026-12-10', end_date='2026-12-10')),
+                   call('fact', dict(start_date='2026-12-10', end_date='2026-12-10'), id='call_2')], 'Light rain tomorrow.']
+        worker = Worker(script, city=SHANGHAI, tools_table={'tool.weather': WEATHER})
+        (binding, kind, name, fields), = self.traced('Will it rain in Shanghai tomorrow?', worker)
+        self.assertEqual((binding.run_id, kind, name, fields['output'], fields['status']), ('run-1', 'note', 'harness.turn', 'answered', 'ok'))
+        self.assertEqual(fields['meta'], dict(chain='harness.0', prompt='lio-system.1', intents='intents.1'))
+        trace = fields['input']
+        json.dumps(trace)
+        # A call carries the operation key of its own row in the store, not the messages again; a withheld call has no row.
+        self.assertEqual([(c['kind'], c['key']) for c in trace['calls']],
+                         [('model', 'model.tool_turn.0'), ('tool', 'tool.0.0'), ('tool', None), ('model', 'model.tool_turn.1')])
+        self.assertEqual([key for key, _, _ in worker.operations], ['model.tool_turn.0', 'tool.0.0', 'model.tool_turn.1'])
+        self.assertTrue(all('messages' not in c and 'text' not in c for c in trace['calls']))
+        self.assertEqual((trace['calls'][2]['withheld'], trace['calls'][3]['text_chars']), (True, len('Light rain tomorrow.')))
+        self.assertEqual([s['number'] for s in trace['sections']], ['1', '2', '3', '4', '5a', '5', '6', '7'])
+
+    def test_turns_that_go_back_or_are_answered_by_code_are_noted_too_once_routed(self):
+        # A program reply is a turn of the new chain; a turn that goes back before routing leaves only the audit line.
+        self.assertEqual([n[3]['output'] for n in self.traced('Who are you?', Worker([]))], ['program'])
+        self.assertEqual(self.traced('Plan 3 days in Shanghai for me', Worker([])), [])
+
+    def test_without_the_trace_package_nothing_happens(self):
+        import sys
+        worker = Worker(['ok'])
+        with mock.patch.dict(sys.modules, {'cj_trace': None}):   # import cj_trace raises ImportError
+            run('What should I wear to a temple?', worker)
+        self.assertEqual(worker.events, [('text_delta', 'ok'), ('completed', '')])
+
+    def test_an_injected_trace_port_replaces_the_store(self):
+        records = []
+        self.assertEqual(self.traced('What should I wear to a temple?', Worker(['ok']), trace=SimpleNamespace(record=records.append)), [])
+        self.assertEqual(len(records), 1)
+        self.assertIn('messages', records[0]['calls'][0])
+
+
 class BackToTheOldChain(unittest.TestCase):
     def assert_old_chain(self, outcome, worker):
         self.assertEqual(outcome.result, 'answered by the old chain')
