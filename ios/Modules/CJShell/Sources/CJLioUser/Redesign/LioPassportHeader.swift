@@ -70,13 +70,18 @@ struct LioPassportHeader: View {
                     .lioTypeface(language == .chinese ? .hanziTitle : .displayEN)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("lio.me.passport")
-                if source?.current == true, let savedTripCount {
-                    Text(language.text(
-                        savedTripCount == 1 ? "Traveller · 1 trip with Lio" : "Traveller · \(savedTripCount) trips with Lio",
-                        "旅行者 · 与 Lio 的 \(savedTripCount) 趟旅程"))
-                        .lioTypeface(.meta)
-                        .foregroundStyle(LioTheme.inkSecondary)
+                // §7.14 meta line (#2683): always there; the trip count only once this account's trips are read.
+                Group {
+                    if source?.current == true, let savedTripCount {
+                        Text(language.text(
+                            savedTripCount == 1 ? "Traveller · 1 trip with Lio" : "Traveller · \(savedTripCount) trips with Lio",
+                            "旅行者 · 与 Lio 的 \(savedTripCount) 趟旅程"))
+                    } else {
+                        Text(language.text("Traveller", "旅行者"))
+                    }
                 }
+                .lioTypeface(.meta)
+                .foregroundStyle(LioTheme.inkSecondary)
             }
         }
         .foregroundStyle(LioTheme.ink)
@@ -138,11 +143,25 @@ struct LioPassportHeader: View {
                             LioSeal(collected ? "到此" : "待", style: collected ? .outline : .pending,
                                     size: .small, accessibilityLabel: status)
                                 .accessibilityHidden(true)
-                            Text(stop.name(language))
-                                .lioTypeface(.meta)
+                            // G4 (#2683): the Chinese name on top; in English the English one under it, shrunk to fit
+                            // rather than broken inside a word.
+                            Text(stop.nameZH)
+                                .lioTypeface(.secondary)
+                                .fontWeight(.semibold)
                                 .foregroundStyle(LioTheme.ink)
                                 .multilineTextAlignment(.center)
                                 .fixedSize(horizontal: false, vertical: true)
+                            if language == .english {
+                                Text(stop.nameEN)
+                                    // One word ("Nanluoguxiang") shrinks on one line; several words wrap at spaces.
+                                    // The scale factor sits inside lioTypeface, whose own factor would win otherwise.
+                                    .minimumScaleFactor(0.7)
+                                    // R1 (#2782): at accessibility sizes no limit, so a long word wraps rather than ends in "…".
+                                    .lineLimit(dynamicType.isAccessibilitySize ? nil : (stop.nameEN.contains(" ") ? 2 : 1))
+                                    .lioTypeface(.meta)
+                                    .foregroundStyle(LioTheme.inkSecondary)
+                                    .multilineTextAlignment(.center)
+                            }
                         }
                         .frame(maxWidth: .infinity)
                         .accessibilityElement(children: .ignore)

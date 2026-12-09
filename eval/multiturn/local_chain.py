@@ -63,17 +63,29 @@ def _profile_env(profile, subjects):
     return env
 
 
+def check_amap_key(key, allow_live_amap):
+    """现网那把高德 key 没有批准记录就拒跑。只关模型工具不够：规划里的城市解析不经模型工具、直接调高德，
+    换成无效 key 只会让那些轮次变成 unknown，被误读成 Lio 退步（#2877 审查）。"""
+    from eval.multiturn.keychain import LIVE_AMAP_FINGERPRINTS, fingerprint
+    if fingerprint(key) in LIVE_AMAP_FINGERPRINTS and not allow_live_amap:
+        raise SystemExit('本机高德 key 是香港现网那把（reminders 560）：评测要用它，须传 --allow-live-amap <批准记录>；'
+                         '否则等评测专用的高德 key')
+    return key
+
+
 class LocalChain(Chain):
     name = 'local'
     capabilities = frozenset()  # 资料注入、第二账号、记忆页操作：本地组装暂不支持，见 README
 
-    def __init__(self, profile, *, mode='fixture', live_approval=None, fixture_reply=None):
+    def __init__(self, profile, *, mode='fixture', live_approval=None, fixture_reply=None, allow_live_amap=None):
         if mode not in ('fixture', 'live'):
             raise ValueError('mode 只能是 fixture 或 live')
         if mode == 'live' and not live_approval:
             raise ValueError('真模型运行需要 --live-approval（总控 / JT 的批准记录）')
         self.profile = load_profile(profile)
         self.mode, self.live_approval = mode, live_approval
+        # 现网高德 key 只在显式批准时才用（写批准记录，如 'reminders 5xx'），否则 live 拒跑。
+        self.allow_live_amap = allow_live_amap
         self.fixture_reply = fixture_reply or (lambda text, locale: f'[fixture] {text}')
         self.stack = None
 
@@ -101,7 +113,7 @@ class LocalChain(Chain):
     def _assemble(self):
         import httpx
         from fastapi.testclient import TestClient
-        from eval.runtime import private_database
+        from eval.runtime import eval_budget, private_database
         import dev_auth
         import local_run_context
         import run_worker
@@ -116,7 +128,6 @@ class LocalChain(Chain):
         from cj_memory.typed_api import register_typed_routes
         from cj_memory.typed_runtime import TypedRuntimeConfiguration
         from cj_message.travel import ABI
-        from cj_usage.authorization_budget import AuthorizationBudget
 
         connection = self.stack.enter_context(private_database('multiturn'))
         temporary = connection.parent
@@ -145,7 +156,7 @@ class LocalChain(Chain):
         # 授权账本：临时目录加固定时钟（与现有本地检查相同）。JT 12-09 批准 live 也这样跑，条件是：
         # 只在评测执行器里、只给 m4-synthetic-* 合成号、只连本次起的私有库；生产代码不改、不加开关。
         assert_synthetic_only(subjects, connection, temporary)
-        budget = AuthorizationBudget(temporary / 'journal', clock=lambda: datetime(2026, 11, 12, tzinfo=timezone.utc))
+        budget = eval_budget(temporary / 'journal')  # #2807: AMap credentials valid against the real clock
         self.calls = []
         current = {}
         self.current = current
@@ -153,7 +164,7 @@ class LocalChain(Chain):
             transport = httpx.MockTransport(self._fixture_exchange)
             m4_key, deepseek_key, amap_key = 'fixture-key-not-live', 'fixture-key-not-live', 'fixture-amap-key-not-live'
         else:
-            from eval.multiturn.keychain import keychain
+            from eval.multiturn.keychain import EVAL_DASHSCOPE, keychain
             chain = self
 
             class Recording(httpx.HTTPTransport):
@@ -165,8 +176,8 @@ class LocalChain(Chain):
                     return super().handle_request(request)
 
             transport = Recording()
-            m4_key, deepseek_key = keychain('g2c-dashscope'), keychain('g2c-deepseek')
-            amap_key = keychain('g2c-amap-web-key')
+            m4_key, deepseek_key = keychain(EVAL_DASHSCOPE), keychain('g2c-deepseek')
+            amap_key = check_amap_key(keychain('g2c-amap-web-key'), self.allow_live_amap)
         answer = None
         if os.environ.get('CJ_MODEL_PROVIDER') == 'deepseek':
             answer = MeteredDashScopeProvider(DashScopeConfig(DEEPSEEK_BASE, DEEPSEEK_MODEL, deepseek_key,

@@ -34,6 +34,11 @@ import dev_auth
 FIXTURES = json.loads((ROOT/'contracts/trip/structured-examples.3.json').read_bytes())
 
 
+def create_local_rich_read_app_for(options):
+    from cj_trip.local_rich_read import create_local_rich_read_app
+    return create_local_rich_read_app(**{key: value for key, value in options.items() if key != 'clock'})
+
+
 class CalendarReadChecks(unittest.TestCase):
     headers = Harness.headers
     setup_source = needs_fixture.NeedsActionChecks.setup_source
@@ -47,7 +52,7 @@ class CalendarReadChecks(unittest.TestCase):
         Harness.setUpClass.__func__(cls)
         cls.host = RegisteredHost(cls.auth/'calendar', Path(CONNINFO),
             {s: (12, 2, 30000) for s in ('calendar', 'calendar-foreign', 'calendar-revoke',
-                                       'calendar-rich', 'calendar-rich-revoke')})
+                                       'calendar-rich', 'calendar-rich-revoke', 'calendar-reminder')})
         cls.env = dict(CJ_LOCAL_NEEDS_PROFILE='manual-v1', CJ_LOCAL_TRAVEL_CONTEXT='message-travel.1')
         cls.signer = ConfirmationSigner(b'synthetic-calendar-pg-signer-123456789')
         for subject in cls.host.subjects:
@@ -193,6 +198,57 @@ class CalendarReadChecks(unittest.TestCase):
                 self.assertEqual(result.status_code,503,result.text)
                 self.assertNotIn('trips',result.json())
                 self.assertNotIn(trip_id,result.text)
+        finally:invited.write_bytes(original)
+
+    def test_trip_reminder_read_is_the_owners_and_withheld_after_revocation(self):
+        """#2846: GET /v1/trip-reminders over the real boundary: off is the plain 404, the owner gets the triggers of
+        a saved structured.4 trip, another account reads none, and a revocation after encoding withholds it all."""
+        from cj_trip import local_reminder_read as api
+        from cj_feasibility.reminders import BEIJING
+        subject='calendar-reminder'
+        rich=json.loads((ROOT/'contracts/trip/structured-examples.4.json').read_bytes())['cases']['dated']['content']
+        rich=deepcopy(rich);rich['calendar']['start_date']='2026-12-14'
+        for n,day in enumerate(rich['days']):day['date']=f'2026-12-{14+n}'
+        rich['items'][0]['place']['name_zh']='故宫博物院'
+        clock=lambda:datetime(2026,12,10,9,tzinfo=BEIJING)
+        options=dict(conninfo_path=CONNINFO,auth_dir=self.host.auth,run_context=self.host.profiles[subject][1],clock=clock)
+        with TestClient(api.create_local_reminder_app(**options)) as client,patch.dict('os.environ',{api.SWITCH:'1'}):
+            # The first read provisions the owner's Trip scope (as every trip read does) and finds no trip.
+            none=client.get(api.PATH,params={'trip_id':'trip-absent','kinds':'closed_day'},headers=self.host.headers[subject])
+            self.assertEqual(none.status_code,200,none.text)
+            self.assertEqual((none.json()['trip_version'],none.json()['triggers']),(None,[]))
+        trip_id=self.saved_read_fixture(subject,packed(rich))
+        query={'trip_id':trip_id,'kinds':'closed_day,booking_release'}
+        with TestClient(api.create_local_reminder_app(**options)) as client:
+            with patch.dict('os.environ',{api.SWITCH:'0'}):
+                off=client.get(api.PATH,params=query,headers=self.host.headers[subject])
+            self.assertEqual((off.status_code,off.json()['error']['code']),(404,'NOT_FOUND'))
+            with patch.dict('os.environ',{api.SWITCH:'1'}):
+                own=client.get(api.PATH,params=query,headers=self.host.headers[subject])
+                self.assertEqual(own.status_code,200,own.text)
+                body=own.json()
+                self.assertEqual((body['version'],body['trip_id'],body['trip_version']),('TRIP-REMINDERS.1',trip_id,1))
+                self.assertEqual([(t['kind'],t['subject']['item_id'],t['day']) for t in body['triggers']],
+                                 [('closed_day','item-1','2026-12-14'),('booking_release','item-1','2026-12-14')])
+                foreign=client.get(api.PATH,params=query,headers=self.host.headers['calendar-foreign'])
+                self.assertEqual(foreign.status_code,200,foreign.text)
+                self.assertEqual((foreign.json()['trip_version'],foreign.json()['triggers']),(None,[]))
+                self.assertNotIn('palace',foreign.text)
+        # The repository row is unchanged by reading it.
+        with TestClient(create_local_rich_read_app_for(options)) as reader:
+            stored=reader.get('/v7/trip-structured',params={'trip_id':trip_id},headers=self.host.headers[subject]).json()
+            self.assertEqual((stored['trip']['version'],packed(stored['trip']['content'])),(1,packed(rich)))
+        invited=self.host.auth/'invited.json';original=invited.read_bytes();encode=api.compact
+        def revoke(value):
+            raw=encode(value)
+            invited.write_text(json.dumps([s for s in json.loads(original) if s!=subject]))
+            return raw
+        try:
+            with TestClient(api.create_local_reminder_app(**options)) as client,patch.object(api,'compact',revoke),\
+                    patch.dict('os.environ',{api.SWITCH:'1'}):
+                result=client.get(api.PATH,params=query,headers=self.host.headers[subject])
+                self.assertEqual(result.status_code,503,result.text)
+                self.assertNotIn('triggers',result.json());self.assertNotIn('palace',result.text)
         finally:invited.write_bytes(original)
 
     def test_actual_signed_read_retains_three_days_legacy_and_owner_partition(self):

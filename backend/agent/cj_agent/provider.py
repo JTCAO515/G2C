@@ -307,6 +307,46 @@ class _M4Rejection(ProviderUnknown):
         self.reason=reason
 
 
+def _filtered(error):
+    """Mark a ProviderUnknown as the supplier withholding the output for its content (#2687, #2661): finish_reason
+    `content_filter`, or DashScope's `data_inspection_failed` stream error. The exception is the one that was always
+    raised there — same class, message and reason — so every existing caller, the usage journal and the
+    LIO_RUN_UNKNOWN line (class, site, reason) are exactly what they were; only content_filtered() tells them apart.
+    An HTTP rejection is not read and is not marked."""
+    error.content_filtered=True
+    return error
+
+
+def content_filtered(error):
+    return getattr(error,'content_filtered',None) is True
+
+
+# Thinking efforts a caller may name for a DeepSeek answer turn (#2687). None: lio_thinking decides, as before.
+THINKING_EFFORTS=('low','high','max')
+# Token counts handed back to a native-turn caller in native_reply['usage'], named as the trace table names them
+# (#2646): cached_tokens are cache hits within the input, reasoning_tokens thinking within the output; either is None
+# when the supplier did not report it. A call of any kind gets the same four in the dict it passes as usage_out. The
+# usage journal and the receipt are not changed by this.
+USAGE_KEYS=('input_tokens','output_tokens','cached_tokens','reasoning_tokens')
+
+
+def _reported_count(value):
+    return value if type(value) is int and 0<=value<=1000000 else None
+
+
+def _caller_usage(supplied):
+    """The four counts of USAGE_KEYS from one validated supplier usage object. A part that is larger than its whole is
+    not a count the supplier can mean, and is None."""
+    prompt_details,completion_details=supplied.get('prompt_tokens_details'),supplied.get('completion_tokens_details')
+    cached=_reported_count(supplied.get('prompt_cache_hit_tokens'))   # DeepSeek
+    if cached is None and type(prompt_details) is dict:cached=_reported_count(prompt_details.get('cached_tokens'))
+    reasoning=_reported_count(completion_details.get('reasoning_tokens')) if type(completion_details) is dict else None
+    if cached is not None and cached>supplied['prompt_tokens']:cached=None
+    if reasoning is not None and reasoning>supplied['completion_tokens']:reasoning=None
+    return dict(input_tokens=supplied['prompt_tokens'],output_tokens=supplied['completion_tokens'],
+                cached_tokens=cached,reasoning_tokens=reasoning)
+
+
 # Keywords DeepSeek documents as unsupported in function parameters. STREAM@2 tools are not strict on
 # DashScope either; the registered tool hosts check every argument after the turn.
 _DEEPSEEK_DROPPED=frozenset({'minLength','maxLength','minItems','maxItems','oneOf'})
@@ -337,11 +377,12 @@ def _deepseek_body(body,supplier,effort=None):
         raise ProviderFailed('DeepSeek serves only free-text STREAM@2 turns')
     body=dict(body)
     del body['enable_thinking']
-    # effort is given only for the low retry of a failed max turn; its traveler question was classified already.
+    # effort is given for the low retry of a failed turn (its traveler question was classified already) and when the
+    # caller names one (#2687); otherwise lio_thinking decides. Any effort above low gets the larger thinking allowance.
     thinking=(supplier.thinking(body['messages']) if effort is None
               else dict(thinking=dict(type='enabled'),reasoning_effort=effort))
     body.update(thinking)
-    body['max_tokens']+=(DEEPSEEK_REASONING_TOKENS_MAX if thinking['reasoning_effort']=='max' else supplier.reasoning_tokens)
+    body['max_tokens']+=(supplier.reasoning_tokens if thinking['reasoning_effort']=='low' else DEEPSEEK_REASONING_TOKENS_MAX)
     body.pop('parallel_tool_calls',None)
     messages=[dict(message) for message in body['messages']]
     for message in messages:
@@ -625,7 +666,9 @@ class MeteredDashScopeProvider:
         if self.answer is not None and options.get('native_turn_profile')==M4_NATIVE_TURN_BUFFERED:
             # Only while CJ_LIO_TARGETED_MAX is exactly on (lio_thinking.targeted_max_enabled) may a failed max turn be
             # retried at low; off, or any other value, the call is the one call it always was.
-            if os.environ.get('CJ_LIO_TARGETED_MAX')=='1':
+            # A caller that names the effort (#2687) gets the same low retry: a named max or high turn that runs out is
+            # asked once more at low instead of ending unknown.
+            if os.environ.get('CJ_LIO_TARGETED_MAX')=='1' or options.get('effort') is not None:
                 return self.answer._with_low_retry(messages,system,attempt,**options)
             return self.answer._invoke(messages,system,attempt,**options)
         return self._invoke(messages,system,attempt,**options)
@@ -653,7 +696,7 @@ class MeteredDashScopeProvider:
             return
         except ProviderUnknown as error:
             reason=trial.get('empty')
-            if (isinstance(error,(CompleteUnsettledAnswer,CompleteUnsettledTurn)) or trial.get('effort')!='max'
+            if (isinstance(error,(CompleteUnsettledAnswer,CompleteUnsettledTurn)) or trial.get('effort') in (None,'low')
                     or reason is None):
                 raise
             spent=time.monotonic()-started
@@ -681,8 +724,11 @@ class MeteredDashScopeProvider:
                native_turn_profile=None,final_answer=False,release_after_send=False,lio_answer=False,structured_profile=None,intake_source_index=None,wire_observer=None,
                draft_profile=None,draft_schema_sha256=None,exploration_schema_sha256=None,
                unsettled_answer_limit=None,guarded_connect=False,discussion_reply=False,
-               discussion_preview_days=None,discussion_preview_sha256=None,_trial=None,_effort=None,_timeout=None):
+               discussion_preview_days=None,discussion_preview_sha256=None,effort=None,usage_out=None,_trial=None,_effort=None,_timeout=None):
         from cj_usage.authorization_budget import canonical
+        # #2687: a caller may name the thinking effort of a DeepSeek answer turn. Absent, nothing changes; the low
+        # retry's own _effort still wins. DashScope calls do not think and ignore it.
+        if effort is not None and effort not in THINKING_EFFORTS:raise ProviderFailed('explicit thinking effort required')
         native_tools=tools or []
         buffered=native_turn_profile==M4_NATIVE_TURN_BUFFERED
         incremental=native_turn_profile in (M4_NATIVE_TURN_STREAM,M4_NATIVE_TURN_BUFFERED)
@@ -821,7 +867,7 @@ class MeteredDashScopeProvider:
             if native_turn_profile!=M4_NATIVE_TURN_BUFFERED or wire_observer is not None:
                 # Structured calls and captured-wire hosts are pinned to DashScope.
                 raise ProviderFailed('DeepSeek serves only free-text STREAM@2 turns')
-            body=_deepseek_body(body,self.supplier,effort=_effort)
+            body=_deepseek_body(body,self.supplier,effort=_effort if _effort is not None else effort)
             if _trial is not None:_trial['effort']=body['reasoning_effort']
         # Only a targeted (not low) thinking turn gets the longer deadline, on both wire and stream clocks.
         call_config=(self.config if self.supplier.strict_schema or body.get('reasoning_effort')=='low'
@@ -838,6 +884,7 @@ class MeteredDashScopeProvider:
             wire_observer(raw)
         self.calls+=1
         finished=False;done=False;response_ids=set();usage=None;calls={};texts=[];pending='';first_output=None
+        caller_usage=None
         observation=dict(http_status=None)
         phase='transport';committed=False;failure_reason='none';observed_finish='unseen';choice_rejection='none'
         envelope_shape=None;identity_rejection=None;identity_fields=None;identity_missing=False
@@ -896,6 +943,10 @@ class MeteredDashScopeProvider:
                             identity_fields={k:value[k] for k in ('model','id','error') if k in value}
                             raise ProviderUnknown('M4 model response identity changed')
                     if 'error' in value:
+                        supplier_error=value['error']
+                        if type(supplier_error) is dict and supplier_error.get('code')=='data_inspection_failed':
+                            # The same exception as any other stream error, marked for a caller that asks.
+                            raise _filtered(ProviderUnknown('M4 supplier reported a stream error'))
                         raise ProviderUnknown('M4 supplier reported a stream error')
                     phase='usage'
                     supplied=value.get('usage')
@@ -913,6 +964,7 @@ class MeteredDashScopeProvider:
                             count=details.get('reasoning_tokens') if type(details) is dict else None
                             reasoning_tokens=count if type(count) is int and 0<=count<=1000000 else None
                         usage=tokens
+                        caller_usage=_caller_usage(supplied)
                     phase='choice'
                     choices=value.get('choices',[])
                     if type(choices) is not list or len(choices)>1:
@@ -924,6 +976,8 @@ class MeteredDashScopeProvider:
                         if (_trial is not None and choices and type(choices[0]) is dict
                                 and choices[0].get('finish_reason')=='length'):
                             _trial['empty']='length'
+                        if choices and type(choices[0]) is dict and choices[0].get('finish_reason')=='content_filter':
+                            raise _filtered(ProviderUnknown('M4 usage before terminal choice'))
                         raise ProviderUnknown('M4 usage before terminal choice')
                     if finished and choices:
                         choices_after_stop=True
@@ -937,7 +991,9 @@ class MeteredDashScopeProvider:
                                 else 'other' if type(finish) is str else 'invalid_type')
                             if finish not in ('stop','tool_calls'):
                                 if _trial is not None and finish=='length':_trial['empty']='length'
-                                choice_rejection='incomplete_finish';raise _M4Rejection('choice_rejected','M4 model output incomplete')
+                                choice_rejection='incomplete_finish'
+                                if finish=='content_filter':raise _filtered(_M4Rejection('choice_rejected','M4 model output incomplete'))
+                                raise _M4Rejection('choice_rejected','M4 model output incomplete')
                             # A forced named function can end with stop. Its
                             # complete call, identity, envelope, usage and DONE
                             # are checked below before settling or dispatching.
@@ -1119,6 +1175,11 @@ class MeteredDashScopeProvider:
                 phase='receipt_commit'
                 self.authorization.finish(attempt,metadata);receipt.update(metadata);committed=True
                 if native_reply is not None and native_tools and (not incremental or calls):native_reply['assistant']=assistant
+                # The same counts for a caller of any call kind (structured calls have no native_reply): written at the
+                # moment the receipt is, before the last chunk is yielded, so a reader at the end of the stream has them.
+                if caller_usage is not None:
+                    if native_reply is not None:native_reply['usage']=dict(caller_usage)
+                    if usage_out is not None:usage_out.update(caller_usage)
                 if incremental:
                     if calls:yield encoded
                     elif not stream_text:yield ''.join(texts)

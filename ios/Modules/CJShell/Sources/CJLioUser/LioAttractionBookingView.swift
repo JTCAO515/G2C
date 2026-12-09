@@ -31,7 +31,7 @@ struct LioAttractionBookingView: View {
     var body: some View {
         ScrollView { content }
             .foregroundStyle(LioTheme.ink)
-            .background(LioTheme.paper)
+            .lioPageCanvas() // G1 (#2681): the Tools canvas, like the hub it opens from.
             .tint(LioTheme.vermilion)
             .navigationTitle(language.text("Sight Bookings", "景点预约"))
             .navigationBarTitleDisplayMode(.inline)
@@ -44,7 +44,8 @@ struct LioAttractionBookingView: View {
                     .foregroundStyle(LioTheme.inkSecondary)
                 ForEach(cities, id: \.0) { city, rules in
                     VStack(alignment: .leading, spacing: 10) {
-                        Text(city).font(.headline).accessibilityAddTraits(.isHeader)
+                        // G5 (#2681): the shared section heading.
+                        Text(city).lioTypeface(.section).accessibilityAddTraits(.isHeader)
                         ForEach(rules) { rule in
                             NavigationLink {
                                 LioAttractionBookingDetail(rule: rule, language: language, reminders: reminders, today: today,
@@ -69,7 +70,13 @@ struct LioAttractionBookingView: View {
     private func row(_ rule: LioAttractionBookingRule) -> some View {
         HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading, spacing: 6) {
-                Text(rule.name(language)).font(.body.weight(.semibold))
+                // G4 (#2681): the Chinese name on top, as on the gate and the booking page; English under it.
+                Text(rule.nameZH).lioTypeface(.hanziStop, text: rule.nameZH)
+                    // R1 (#2782): VoiceOver reads the Chinese name in a Chinese voice on English screens too.
+                    .accessibilityLabel(LioSpeech.chinese(rule.nameZH))
+                if language == .english {
+                    Text(rule.nameEN).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                }
                 LioAttractionBookingBadge(rule: rule, language: language, today: today)
             }
             Spacer(minLength: 0)
@@ -99,7 +106,8 @@ struct LioAttractionBookingBadge: View {
     var body: some View {
         Label(rule.summary(language, on: today), systemImage: symbol)
             .font(.subheadline)
-            .foregroundStyle(rule.requirement == .required ? LioTheme.vermilion : LioTheme.inkSecondary)
+            // G2 (#2681): ink for "booking required", secondary otherwise; vermilion stays for the page's one action.
+            .foregroundStyle(rule.requirement == .required ? LioTheme.ink : LioTheme.inkSecondary)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("lio.booking.badge.\(rule.id)")
     }
@@ -148,7 +156,7 @@ struct LioAttractionBookingDetail: View {
     var body: some View {
         ScrollView { content }
             .foregroundStyle(LioTheme.ink)
-            .background(LioTheme.paper)
+            .lioPageCanvas() // G1 (#2681): the Tools canvas, like the hub it opens from.
             .tint(LioTheme.vermilion)
             .navigationTitle(rule.name(language))
             .navigationBarTitleDisplayMode(.inline)
@@ -160,8 +168,10 @@ struct LioAttractionBookingDetail: View {
     var content: some View {
             VStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(rule.name(language)).font(LioTheme.display(.title2)).accessibilityAddTraits(.isHeader)
-                    if language == .english { Text(rule.nameZH).foregroundStyle(LioTheme.inkSecondary) }
+                    // G4 (#2681): the Chinese name on top, the English one under it.
+                    Text(rule.nameZH).lioTypeface(.hanziTitle, text: rule.nameZH).accessibilityAddTraits(.isHeader)
+                        .accessibilityLabel(LioSpeech.chinese(rule.nameZH))
+                    if language == .english { Text(rule.nameEN).foregroundStyle(LioTheme.inkSecondary) }
                     LioAttractionBookingBadge(rule: rule, language: language, today: today)
                 }
                 if !stale { facts }
@@ -232,7 +242,7 @@ struct LioAttractionBookingDetail: View {
 
     @ViewBuilder private var reminder: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(language.text("Release reminder", "放票提醒")).font(.headline).accessibilityAddTraits(.isHeader)
+            Text(language.text("Release reminder", "放票提醒")).lioTypeface(.section).accessibilityAddTraits(.isHeader)
             DatePicker(language.text("Visit day", "参观日"), selection: $visit,
                        in: LioAttractionBookingRule.calendar.startOfDay(for: today)..., displayedComponents: .date)
                 .environment(\.calendar, LioAttractionBookingRule.calendar)
@@ -327,17 +337,18 @@ struct LioAttractionBookingDetail: View {
             Link(destination: rule.officialChannel.url) {
                 Label(language.text("Book on \(rule.officialChannel.nameEN)", "去\(rule.officialChannel.nameZH)预约"),
                       systemImage: "arrow.up.right.square")
-                    .foregroundStyle(LioTheme.vermilion)
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             }
+            // #2810 (spec §2): porcelain links; the reminder button stays this page's one vermilion action.
+            .lioExternalLink()
             .accessibilityIdentifier("lio.booking.official")
             ForEach(partners, id: \.url) { link in
                 Link(destination: link.url) {
                     Label(language.text("Tickets on \(link.partner.name(language))", "在 \(link.partner.name(language)) 看门票"),
                           systemImage: "ticket")
-                        .foregroundStyle(LioTheme.vermilion)
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 }
+                .lioExternalLink()
                 .accessibilityIdentifier("lio.booking.partner")
             }
             Text(LioAttractionPartner.paymentNote(language, for: rule))
@@ -359,6 +370,7 @@ struct LioAttractionBookingDetail: View {
                     Text(source.absoluteString).lineLimit(1).truncationMode(.middle)
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 }
+                .lioExternalLink()
             }
         }
         .font(.footnote)
@@ -430,4 +442,12 @@ struct LioAttractionBookingStopSample: View {
     }
 }
 #endif
+/// R1 (#2782): a Chinese name spoken by a Chinese voice, whatever the screen language.
+enum LioSpeech {
+    static func chinese(_ text: String) -> Text {
+        var spoken = AttributedString(text)
+        spoken.languageIdentifier = "zh-Hans"
+        return Text(spoken)
+    }
+}
 #endif

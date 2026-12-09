@@ -1,10 +1,12 @@
 """多轮回归集与执行器的单元测试（#2647），不需要数据库和模型。"""
 from decimal import Decimal
 import json
-import sys
 import os
+import re
+import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from eval.multiturn import cases as case_lib
@@ -457,6 +459,20 @@ class ProfileTest(unittest.TestCase):
         with self.assertRaises(ValueError):  # #2687 合并前拒跑
             load_profile('new-chain')
 
+    def test_the_live_amap_key_needs_its_own_approval(self):
+        # reminders 560: the local g2c-amap-web-key is the Hong Kong worker's key; without an approval the run stops.
+        from eval.multiturn import keychain
+        from eval.multiturn.local_chain import check_amap_key
+        live, other = 'synthetic-live-amap-key', 'synthetic-eval-amap-key'
+        with patch.object(keychain, 'LIVE_AMAP_FINGERPRINTS', frozenset({keychain.fingerprint(live)})):
+            for approval in (None, ''):
+                with self.assertRaises(SystemExit) as stop:
+                    check_amap_key(live, approval)
+                self.assertNotIn(live, str(stop.exception))
+            self.assertEqual(check_amap_key(live, 'reminders 999'), live)
+            self.assertEqual(check_amap_key(other, None), other)
+        self.assertEqual(keychain.LIVE_AMAP_FINGERPRINTS, {'5086f9598d68'})
+
     def test_live_mode_needs_an_approval_record(self):
         from eval.multiturn.local_chain import LocalChain
         with self.assertRaises(ValueError):
@@ -748,10 +764,18 @@ class PanelJudgeTest(unittest.TestCase):
         got = ClaudeJudge('claude-opus-5-5', 'k', client=client).judge({'history': [], 'state': {}}, turn, 'a', questions)
         self.assertEqual((got.calls, {v['verdict'] for v in got.answers.values()}), (1, {'judge_error'}))
         self.assertIn('拒答', got.error)
-        # 网络错误三次：评委失败，不记钱
-        client = self.Anthropic([RuntimeError('x')] * 3)
+        # 网络错误三次：评委失败，不记钱。用 api_errors() 给的类型造错误：装了 SDK（CI 的 uv run 装 dev 组）时是
+        # anthropic.APIError，没装时是 Exception；只有接口错误才算这次调用失败
+        from eval.multiturn.judge import api_errors
+        network = type('NetworkError', (api_errors(),), {'__init__': lambda self, *a: Exception.__init__(self, 'x')})
+        client = self.Anthropic([network()] * 3)
         got = ClaudeJudge('claude-opus-5-5', 'k', client=client).judge({'history': [], 'state': {}}, turn, 'a', questions)
         self.assertEqual((got.calls, got.cost_cny), (3, Decimal('0')))
+        # 编程错误（不是接口错误）照常抛出，不当成评委失败吞掉
+        if api_errors() is not Exception:
+            with self.assertRaises(RuntimeError):
+                ClaudeJudge('claude-opus-5-5', 'k', client=self.Anthropic([RuntimeError('bug')])).judge(
+                    {'history': [], 'state': {}}, turn, 'a', questions)
         with self.assertRaises(ValueError):
             ClaudeJudge('claude-unknown', 'k', client=client)
 
@@ -1152,3 +1176,29 @@ class PanelJudgeTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class EvalKeyTest(unittest.TestCase):
+    """评测只用百炼评测专用密钥 g2c-dashscope-eval，不碰现网那把（reminders 376）。"""
+
+    def test_no_code_under_eval_names_the_production_dashscope_key(self):
+        production = re.compile('g2c-' + r'dashscope(?![-\w])')  # 拼开写，免得本文件自己命中
+        root = Path(__file__).resolve().parents[2]  # eval/
+        hits = [f'{path.relative_to(root)}:{n}' for path in sorted(root.rglob('*.py'))
+                for n, line in enumerate(path.read_text().splitlines(), 1) if production.search(line)]
+        self.assertEqual(hits, [])
+
+    def test_judge_reads_the_eval_key_and_a_missing_key_stops_without_fallback(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        from eval.multiturn import __main__ as cli
+        from eval.multiturn import keychain as keychain_lib
+        asked = []
+
+        def missing(command, **_):
+            asked.append(command[command.index('-s') + 1])
+            return SimpleNamespace(returncode=44, stdout='')
+        with mock.patch.object(keychain_lib.subprocess, 'run', side_effect=missing):
+            with self.assertRaises(SystemExit):  # #2648 起缺评测密钥直接停（不打印密钥名以外的内容）
+                cli.make_judge(SimpleNamespace(judge='dashscope', judge_model='qwen-max'))
+        self.assertEqual(asked, ['g2c-dashscope-eval'])  # 只问了评测那把，读不到也没有再去读现网那把

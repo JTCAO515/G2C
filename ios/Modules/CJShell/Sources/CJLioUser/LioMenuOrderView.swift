@@ -70,7 +70,7 @@ struct LioMenuOrderView: View {
             }
         }
         .foregroundStyle(LioTheme.ink)
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .tint(LioTheme.vermilion)
         .navigationTitle(language.text("Menu Helper", "点餐"))
         .navigationBarTitleDisplayMode(.inline)
@@ -92,10 +92,8 @@ struct LioMenuOrderView: View {
                     showsCard = true
                 } label: {
                     Text(language.text("Show staff my order (\(order.count))", "给服务员看（\(order.count) 份）"))
-                        .font(.headline)
-                        .frame(maxWidth: .infinity, minHeight: 50)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(LioPrimaryButtonStyle())
                 .padding(.horizontal, 18)
                 .padding(.bottom, LioTheme.Spacing.xs)
                 .background(LioTheme.paper)
@@ -190,15 +188,14 @@ struct LioMenuOrderView: View {
                 Task { await openCamera() }
             } label: {
                 Label(language.text("Photograph menu", "拍菜单"), systemImage: "camera")
-                    .frame(maxWidth: .infinity, minHeight: 44)
             }
-            .buttonStyle(.borderedProminent)
+            // R1 (#2778): the one vermilion action on the page; choosing a photo is the secondary one.
+            .buttonStyle(LioPrimaryButtonStyle())
             .accessibilityIdentifier("lio.menu.camera")
             PhotosPicker(selection: $pickerItem, matching: .images) {
                 Label(language.text("Choose photo", "从相册选"), systemImage: "photo.on.rectangle")
-                    .frame(maxWidth: .infinity, minHeight: 44)
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(LioSecondaryButtonStyle())
             .accessibilityIdentifier("lio.menu.photo")
         }
         .disabled(photo != nil)
@@ -232,6 +229,7 @@ struct LioMenuIntro<Actions: View>: View {
     /// The memory words behind a pre-selected "no spicy food", if any.
     let spicyMemory: String?
     @ViewBuilder let actions: Actions
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
@@ -242,6 +240,8 @@ struct LioMenuIntro<Actions: View>: View {
                                    "Lio 会解释每道菜，标出可能不适合你的菜，再生成一张给服务员看的中文点单卡。"))
                     .foregroundStyle(LioTheme.inkSecondary)
             }
+            // R1 (#2778): the photo actions sit above the dietary choices so they are on the first screen.
+            actions
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                 Text(language.text("What do you avoid?", "你有哪些忌口？"))
                     .font(.headline)
@@ -257,7 +257,6 @@ struct LioMenuIntro<Actions: View>: View {
             }
             .padding(LioTheme.Spacing.md)
             .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-            actions
             Text(language.text("The menu photo is sent only to our authorised model service to read it, and is not kept. What you tick here stays on this phone.",
                                "菜单照片只发给已授权的模型服务识别，不保存；你勾选的忌口只在本机比对，不上传。"))
                 .font(.footnote)
@@ -283,11 +282,18 @@ struct LioMenuIntro<Actions: View>: View {
         } label: {
             Label(need.text(language), systemImage: on ? "checkmark.circle.fill" : "circle")
                 .font(.subheadline)
-                .foregroundStyle(on ? LioTheme.onVermilion : LioTheme.ink)
+                .foregroundStyle(LioTheme.ink)
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 .padding(.horizontal, LioTheme.Spacing.sm)
-                .background(on ? LioTheme.vermilion : LioTheme.surfaceSunken,
+                // R1 §2 (#2778): a ticked need is the `wash` selection with a vermilion outline, not a solid fill.
+                .background(on ? LioTheme.wash(colorScheme) : LioTheme.surfaceSunken,
                             in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                .overlay {
+                    if on {
+                        RoundedRectangle(cornerRadius: LioTheme.Radius.small)
+                            .stroke(LioTheme.vermilion, lineWidth: LioTheme.outlineWidth)
+                    }
+                }
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])
