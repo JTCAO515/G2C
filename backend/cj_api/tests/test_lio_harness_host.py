@@ -461,7 +461,7 @@ class Trace(unittest.TestCase):
         worker = Worker(script, city=SHANGHAI, tools_table={'tool.weather': WEATHER})
         (binding, kind, name, fields), = self.traced('Will it rain in Shanghai tomorrow?', worker)
         self.assertEqual((binding.run_id, kind, name, fields['output'], fields['status']), ('run-1', 'note', 'harness.turn', 'answered', 'ok'))
-        self.assertEqual(fields['meta'], dict(chain='harness.0', prompt='lio-system.1', intents='intents.1'))
+        self.assertEqual(fields['meta'], dict(chain='harness.0', prompt='lio-system.1', intents='intents.2'))
         trace = fields['input']
         json.dumps(trace)
         # A call carries the operation key of its own row in the store, not the messages again; a withheld call has no row.

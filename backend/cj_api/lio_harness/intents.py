@@ -9,7 +9,7 @@ settled by the error analysis (#2649). A row stays only while a question in the 
 from dataclasses import dataclass
 import re
 
-TABLE_VERSION = 'intents.1'
+TABLE_VERSION = 'intents.2'
 CHANNELS = ('model', 'program', 'fixed', 'fixed_only', 'legacy')
 # The tools the model can call today (real_services.NATIONAL_TOOLS); #2658 regroups them.
 TOOL_NAMES = ('place_search', 'place_detail', 'place_route', 'weather', 'fact', 'visitor_fact')

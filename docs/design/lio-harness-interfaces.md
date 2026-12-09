@@ -110,7 +110,7 @@ Ports(state, model, tools, trace=None, programs={}, classify=None, memory_intent
 
 ## 5. 意图表与七段式上下文
 
-### 5.1 意图表（`lio_harness/intents.py`，版本 `intents.1`）
+### 5.1 意图表（`lio_harness/intents.py`，版本 `intents.2`）
 
 ```python
 Intent(key, channel, patterns=(), unless=(), needs=(), pack=None, aux_packs=(),

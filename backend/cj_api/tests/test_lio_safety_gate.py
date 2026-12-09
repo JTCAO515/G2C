@@ -369,8 +369,21 @@ class Wired(unittest.TestCase):
             wired = ports(['Next steps.'])
             result = handle_turn(request, wired)
             self.assertEqual(result.reply.text, lines + '\n\nNext steps.', text)
+            # An overstay has its own row since #2687 (agreed 12-09): the same fixed channel, opened by the gate alone,
+            # with the reviewed card of what to do and nothing of the entry rules.
+            row = 'overstay' if key == 'overstay' else 'emergency'
             self.assertEqual((result.trace['route']['intent'], result.trace['route']['by'], result.trace['gate']['keys']),
-                             ('emergency', 'gate', [key]), text)
+                             (row, 'gate', [key]), text)
+            self.assertEqual(result.trace['route']['channel'], 'fixed', text)
+            if key == 'overstay':
+                self.assertEqual(lines, g.LINES['overstay']['en'])
+                self.assertIn('exit-entry administration', lines)
+                self.assertIn('12367', lines)
+                tail = wired.model.requests[0].messages[-1]['content']
+                self.assertEqual(result.trace['route']['packs'], {})
+                self.assertNotIn('entry-policy', tail)
+                self.assertNotIn('[entry-rules]', tail)
+                self.assertNotIn('entry-rules', result.trace['cards'])
 
     def test_an_ordinary_question_and_a_diet_open_nothing(self):
         from cj_api.lio_harness.gate import safety_gate
