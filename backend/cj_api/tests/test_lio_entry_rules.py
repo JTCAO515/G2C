@@ -534,5 +534,66 @@ class Dispatch(unittest.TestCase):
         self.assertEqual((result, events, len(delegated)), ('delegated', [], 1))
 
 
+class FollowUp2581(unittest.TestCase):
+    """#2581: phrasings that went to the model although the rules table could answer them."""
+
+    def test_a_stay_length_with_the_nationality_in_the_same_message(self):
+        for text, code in (('我来自智利，旅游12天要签证吗', 'CL'), ('智利人旅游12天要签证吗', 'CL'), ('日本人去中国玩12天需要签证吗', 'JP'),
+                           ('I am from Japan, visiting for 12 days. Do I need a visa?', 'JP'),
+                           ('Do Chileans need a visa for 12 days?', 'CL')):
+            with self.subTest(text=text):
+                self.assertEqual(entry_question(text), 'visa')
+                self.assertEqual(stated_nationality([text], RULES), ('rules', code))
+                reply = entry_turn(text, [], 'en' if text.isascii() else 'zh', TODAY, RULES)
+                self.assertIsNotNone(reply)
+                self.assertNotIn('哪国护照', reply.text)
+                self.assertNotIn('Which country issued', reply.text)
+        # A plan request still goes to planning; a stay without any nationality is unchanged (B waits for the dispatch).
+        for text in ('我是智利人，帮我规划北京12天', '去北京玩3天需要签证吗', '我打算在中国玩12天，要签证吗',
+                     'I want to stay 12 days. Do I need a visa?', '拿到签证了，北京待5天，有什么好吃的'):
+            with self.subTest(text=text):
+                self.assertIsNone(entry_question(text))
+
+    def test_a_word_before_the_nationality_and_third_person_forms(self):
+        for text, code in (('Under Japanese passport do I need a visa?', 'JP'), ('Tourist Japanese citizens: visa?', 'JP'),
+                           ('智利人要签证吗', 'CL'), ('Do Chileans need a visa?', 'CL'), ('Do Japanese need a visa?', 'JP'),
+                           ('Do Americans need a visa for China?', 'US')):
+            with self.subTest(text=text):
+                self.assertEqual(stated_nationality([text], RULES), ('rules', code))
+        # Only a country in the rules file, only at the start of a clause; people and other words are not countries.
+        for text in ('中国人要签证吗', '外国人要签证吗', '我们一家人要签证吗', '工作人员说要签证', 'Do Chinese need a visa?',
+                     'Do tourists need a visa?'):
+            with self.subTest(text=text):
+                self.assertIsNone(stated_nationality([text], RULES))
+
+    def test_a_bare_reply_after_the_passport_question(self):
+        from cj_api.lio_entry_rules import nationality_reply
+        for text, expected in (('肯尼亚', ('other', '肯尼亚')), ('Kenya', ('other', 'Kenya')), ('from India', ('other', 'India')),
+                               ("I'm from Kenya", ('other', 'Kenya')), ('缅甸', ('other', '缅甸')), ('from Japan', ('rules', 'JP')),
+                               ('我来自智利', ('rules', 'CL'))):
+            with self.subTest(text=text):
+                self.assertEqual(nationality_reply(text, RULES), expected)
+        reply = entry_turn('Kenya', ['Do I need a visa?'], 'en', TODAY, RULES)
+        self.assertIsNotNone(reply)
+        self.assertIn('12367', reply.text)
+        for text in ('北京', 'tomorrow', 'from the airport', '好的'):
+            with self.subTest(text=text):
+                self.assertIsNone(nationality_reply(text, RULES))
+
+    def test_where_a_passport_is_collected_is_not_who_issued_it(self):
+        # #2604 review residues: an agency, school or embassy keeps the earlier passport; a corrected issuer replaces it.
+        for history, text in (('I hold a Japanese passport', 'I will collect my passport from the Korean travel agency'),
+                              ('I hold a Japanese passport', 'I get my passport back from the German receptionist'),
+                              ('我持日本护照', '我要去韩国大使馆取护照')):
+            with self.subTest(text=text):
+                self.assertEqual(stated_nationality([history, text], RULES), ('rules', 'JP'))
+        for text, expected in (('Actually my passport is from Papua New Guinea', 'Papua New Guinea'),
+                               ('Actually I have a passport from Kosovo', 'Kosovo'),
+                               ('My passport is from the Democratic Republic of the Congo', 'Democratic Republic of the Congo'),
+                               ('Actually my passport is from Burma', 'Burma')):
+            with self.subTest(text=text):
+                self.assertEqual(stated_nationality(['I hold a Japanese passport', text], RULES), ('other', expected))
+
+
 if __name__ == '__main__':
     unittest.main()
