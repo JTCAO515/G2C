@@ -126,6 +126,35 @@ class FactCards(unittest.TestCase):
         self.assertIn('12367', cards[0].text)
         self.assertNotIn('illegal residence', cards[0].text)
 
+    def test_without_domains_leaves_out_keyword_cards_of_those_domains(self):
+        overstay = 'entry.stay_overstay.stay-overstay'
+        visa_free = 'entry.visa_free_stay_period.visa-free-stay-periods'
+        text = '我免签入境的，240小时过境，停留期过了两天怎么办，北京故宫需要提前预约吗'
+        request, state, route = self._routed(text, (overstay,))
+        default, _ = facts.collect_cards_and_dropped(request, state, route)
+        self.assertEqual(default, facts.collect_cards_and_dropped(request, state, route, without_domains=())[0])
+        self.assertIn(visa_free, [card.key for card in default])
+        with self.assertLogs('cj_usage.audit', 'INFO') as logged:
+            cards, dropped = facts.collect_cards_and_dropped(request, state, route, without_domains=('entry',))
+        keys = [card.key for card in cards]
+        self.assertNotIn(visa_free, keys)
+        self.assertEqual(keys[0], overstay)  # named by the row: an entry card, still carried
+        self.assertIn('attraction.booking.beijing-palace-museum', keys)  # another domain matched by the same words
+        self.assertEqual(dropped, ())  # left out, not dropped at the limit
+        self.assertIn('LIO_HARNESS_CARDS_LEFT_OUT domains=entry count=1 unknown=0', logged.output[-1])
+        self.assertEqual(facts.collect_cards(request, state, route, without_domains=('entry',)), cards)
+
+    def test_without_domains_leaves_out_blocks_it_cannot_place(self):
+        import cj_fact.card_adapters
+        request, state, route = self._routed('我免签入境的，停留期过了两天怎么办，北京故宫需要提前预约吗', ())
+        with mock.patch.object(cj_fact.card_adapters, 'all_cards', side_effect=KeyError('title')):
+            fallback, _ = facts.collect_cards_and_dropped(request, state, route)
+            self.assertTrue(fallback)  # the old block text, as before
+            with self.assertLogs('cj_usage.audit', 'INFO') as logged:
+                cards, _ = facts.collect_cards_and_dropped(request, state, route, without_domains=('entry',))
+        self.assertEqual(cards, ())
+        self.assertIn('unknown=%d' % len(fallback), logged.output[-1])
+
     def test_collect_cards_keeps_its_signature(self):
         from cj_api.lio_harness import router
         from cj_api.lio_harness.gate import safety_gate

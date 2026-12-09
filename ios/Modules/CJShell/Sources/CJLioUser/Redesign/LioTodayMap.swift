@@ -11,6 +11,8 @@ struct LioTodayMap: Equatable, Sendable {
     let today: LioTripMapInput
     /// Every day of the plan, for the full-screen map's "whole trip".
     let wholeTrip: LioTripMapInput
+    /// #2826: the plan's places for the full-screen map's sheet and place card, numbered as `wholeTrip` numbers them.
+    let places: [LioTripMapPlace]
     let placedCount: Int
 
     init?(list: LioTripChecklist, language: LioLanguage) {
@@ -23,7 +25,14 @@ struct LioTodayMap: Equatable, Sendable {
         isToday = day.isToday
         today = LioTripMapInput(days: [input])
         wholeTrip = whole
+        places = LioTripMapPlaces.from(itinerary: plan.itinerary)
         placedCount = placed
+    }
+
+    /// #2826: with the trip map sheet on too (#2695), the card opens the same full-screen map as the trip canvas, on
+    /// this day; with only the today map on it keeps its own map page (#2691).
+    static func opensSheet(_ flags: LioRedesignFlags = .current) -> Bool {
+        flags[.todayMap] && flags[.tripMapSheet]
     }
 
     func title(_ language: LioLanguage) -> String {
@@ -37,17 +46,30 @@ struct LioTodayMap: Equatable, Sendable {
     }
 }
 
+/// Whether the trip home itself is what the traveler sees: nothing pushed, no sheet, no full-screen cover over it.
+/// The arrival-day welcome plays only then (`LioTripHeroHeader`). #2871: the today map's full-screen sheet (#2826)
+/// covers the home without pushing a page, so it counts too.
+enum LioTripHomeVisibility {
+    static func isVisible(pushed: Bool, sheet: Bool, medicalCard: Bool, confirmsEnd: Bool, todayMapFullScreen: Bool) -> Bool {
+        !pushed && !sheet && !medicalCard && !confirmsEnd && !todayMapFullScreen
+    }
+}
+
 #if os(iOS)
 /// The card under "Now": a small, still map of the day with its numbered stops and the lines between them. The map
 /// itself is hidden from VoiceOver and takes no touches; the whole card is one button that opens the full map.
 struct LioTodayMapCard: View {
     let map: LioTodayMap
     let language: LioLanguage
+    /// #2871: owned by the trip home, so it knows the map covers it (`isHomeVisible`).
+    @Binding var fullScreen: Bool
     let open: () -> Void
     @ScaledMetric(relativeTo: .body) private var mapHeight: CGFloat = 168
 
     var body: some View {
-        Button(action: open) {
+        Button {
+            if LioTodayMap.opensSheet() { fullScreen = true } else { open() }
+        } label: {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(map.title(language))
@@ -75,6 +97,10 @@ struct LioTodayMapCard: View {
         .accessibilityLabel(map.accessibilityLabel(language))
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("lio.trip-home.today-map")
+        .fullScreenCover(isPresented: $fullScreen) {
+            LioTripMapFullScreen(input: map.wholeTrip, places: map.places, language: language,
+                                 layer: LioMapKitTripLayer(), initialDay: map.dayNumber)
+        }
     }
 }
 
