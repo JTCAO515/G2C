@@ -786,7 +786,7 @@ class Turn(unittest.TestCase):
         """#2740, the safety line (12-09): a stay that has run out, and "up to 30 days visa-free" in front of the model,
         is how "you are still within your 30 days" gets said. Whichever row answers; other domains' cards stay."""
         from cj_api.lio_harness.facts import collect_cards
-        from cj_api.lio_harness.gate import card_domains_left_out
+        from cj_api.lio_harness.gate import card_domains_to_leave_out
         overstay, stay_period, palace = ('entry.stay_overstay.stay-overstay', 'entry.visa_free_stay_period.visa-free-stay-periods',
                                          'attraction.booking.beijing-palace-museum')
         from cj_api.lio_harness.facts import collect_cards_and_dropped
@@ -803,7 +803,7 @@ class Turn(unittest.TestCase):
                 state = TurnState()
                 gate = safety_gate(request, state)
                 self.assertIn('overstay', gate.keys)
-                self.assertEqual(card_domains_left_out(gate), ('entry',))
+                self.assertEqual(card_domains_to_leave_out(gate), ('entry',))
                 wired = ports(['MODEL'])
                 result = handle_turn(request, wired)
                 self.assertEqual((result.trace['route']['intent'], result.trace['cards'], result.trace['cards_dropped']), (row, cards, []))
@@ -816,9 +816,31 @@ class Turn(unittest.TestCase):
         self.assertEqual((result.trace['gate']['keys'], result.trace['route']['intent'], result.trace['cards']),
                          (['emergency', 'overstay'], 'emergency', []))
 
+    def test_an_overstay_turn_with_the_card_catalogue_unreadable_still_carries_no_entry_card(self):
+        """Without the catalogue the domain of a matched block cannot be told; on an overstay turn such a block is left
+        out too, the named card with it, and the turn is answered all the same."""
+        from unittest import mock
+        text = '我的免签停留期昨天到期了，人还在上海'
+        with mock.patch('cj_fact.card_adapters.all_cards', side_effect=OSError('catalogue')), \
+                self.assertLogs('cj_usage.audit', 'INFO') as logs:
+            wired = ports(['MODEL'])
+            result = handle_turn(ask(text), wired)
+        self.assertEqual((result.kind, result.trace['route']['intent'], result.trace['cards'], result.trace['cards_dropped']),
+                         ('reply', 'overstay', [], []))
+        self.assertTrue(result.reply.text.endswith('MODEL'))
+        tail = wired.model.requests[0].messages[-1]['content']
+        self.assertNotIn('免签', tail.split('Task note')[0].replace(text, ''))
+        lines = [line.split(':', 2)[2] for line in logs.output]
+        self.assertTrue(any(line.startswith('LIO_HARNESS_CARDS_LEFT_OUT domains=entry ') for line in lines), lines)
+        # The same failure on a turn that is no overstay keeps the old block text, as before.
+        with mock.patch('cj_fact.card_adapters.all_cards', side_effect=OSError('catalogue')):
+            other = handle_turn(ask('免签可以停留多久'), ports(['MODEL']))
+        self.assertEqual(len(other.trace['cards']), 2)
+        self.assertEqual(other.trace['cards'][0], 'entry-rules')
+
     def test_a_turn_that_is_no_overstay_carries_the_cards_it_did(self):
         from cj_api.lio_harness.facts import collect_cards
-        from cj_api.lio_harness.gate import card_domains_left_out
+        from cj_api.lio_harness.gate import card_domains_to_leave_out
         for text in ('免签可以停留多久', '240小时过境免签怎么算', '故宫要预约吗', '有人抢了我的包', '我朋友晕倒了，我们是免签入境的',
                      'Do I need a visa for China?', 'Will it rain tomorrow?'):
             with self.subTest(text=text):
@@ -826,15 +848,15 @@ class Turn(unittest.TestCase):
                 state = TurnState()
                 gate = safety_gate(request, state)
                 self.assertNotIn('overstay', gate.keys)
-                self.assertEqual(card_domains_left_out(gate), ())
+                self.assertEqual(card_domains_to_leave_out(gate), ())
                 result = handle_turn(request, ports(['MODEL']))
                 route = router.route_intent(request, state, gate)
                 self.assertEqual(result.trace['cards'], [card.key for card in collect_cards(request, state, route)])
         entering = handle_turn(ask('免签可以停留多久'), ports(['MODEL']))
         self.assertEqual(entering.trace['cards'], ['entry-rules', 'entry.visa_free_stay_period.visa-free-stay-periods'])
         # The rule reads only what the gate found: a gate made by hand without the kind leaves nothing out.
-        self.assertEqual(card_domains_left_out(Gate('emergency', ('police',))), ())
-        self.assertEqual(card_domains_left_out(Gate('emergency', ('medical', 'overstay'))), ('entry',))
+        self.assertEqual(card_domains_to_leave_out(Gate('emergency', ('police',))), ())
+        self.assertEqual(card_domains_to_leave_out(Gate('emergency', ('medical', 'overstay'))), ('entry',))
 
     def test_on_the_rows_an_overstay_takes_no_tool_reaches_the_entry_rules(self):
         """The other way entry rules could reach the model: a lookup. These rows have the reviewed-guidance tool only,

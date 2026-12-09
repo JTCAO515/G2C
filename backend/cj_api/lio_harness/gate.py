@@ -31,14 +31,17 @@ def fixed_lines(request, gate):
     return lead(keys, request.text, request.locale)
 
 
-def card_domains_left_out(gate):
-    """The fact-card domains whose keyword-matched cards this turn does not carry (facts.py `without_domains`, #2740).
+def card_domains_to_leave_out(gate):
+    """The fact-card domains whose keyword-matched cards this turn does not carry (facts.py `without_domains`). A rule of
+    the safety line (#2661, #2740; decided 12-09), kept here because this module is where its rules plug in.
 
     An overstay, whichever row answers it: no visa-free, transit or entry-policy card matched by the words of the
     question. A traveler whose stay has run out and a card that says "up to 30 days visa-free" in front of the model
     is how "you are still within your 30 days" gets said (the safety line, 12-09). Whether a message is about an
     overstay is the gate's own finding (`overstay` in gate.keys, lio_safety_gate.recognise); nothing is recognised here.
-    The card a row names (the overstay card, itself of the entry domain) is not a keyword match and stays."""
+    The card a row names (the overstay card, itself of the entry domain) is not a keyword match and stays. Only the
+    entry domain: the cards of the other domains that mention a visa say nothing of how long one may stay, and the
+    lost-passport card is wanted when a passport is lost as well."""
     return ('entry',) if 'overstay' in gate.keys else ()
 
 
