@@ -42,8 +42,9 @@ class WritePort(Protocol):
     """Writes made for the traveler (#2690). The host keeps one write per `action.key`."""
 
     def submit(self, action: WriteAction) -> WriteStatus:
-        """Make the write once. A key already seen is not written again: its current status comes back. A timeout or a
-        lost answer comes back as `submitted_unknown`, never as an exception."""
+        """Make the write once. A key already seen is not written again and its current status comes back, unless that
+        status is `failed` (nothing was changed): then the write is tried again. A timeout or a lost answer comes back
+        as `submitted_unknown`, never as an exception."""
 
     def query(self, action: WriteAction) -> WriteStatus:
         """The status of the write made for this action, without writing anything."""

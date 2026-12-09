@@ -69,11 +69,11 @@ ToolResult(content, ok=True, sources=())
 
 Problem(code, message, severity='retry', effort=None, quote=None)
     # message 是写给要重试的模型看的具体错误；effort 是档位或 'down'（比失败那次低一档）；quote 是被拦的原句
-CheckResult(key, problems)
 Draft(text, sources, steps, finish, tool_names, transcript, evidence=(), show=())
     # evidence：本轮各次尝试里成功查询的返回，是检查的证据；show：回答要给第三方看的 ShowCard
 CheckResult(key, problems, mode='enforce')
-WriteAction(kind, label, payload, key)                  # data.write_action(request, kind, label, payload) 生成；key 是幂等键
+WriteAction(kind, label, target, payload, key)          # data.write_action(request, kind, label, target, payload) 生成；key 是幂等键
+    # key = sha256(账号, 消息号, 类型, target)，不含 payload：同一条消息重发、模型这次写出的内容不同，也是同一个键
 Reply(text, sources=(), cards=(), conservative=False)    # cards 是 ShowCard
 ShowCard(kind, zh, gloss, original='')                  # 可出示的卡：zh 给中国人看，gloss 用旅客的语言说明用途，original 是旅客这句话原文
 TurnResult(kind, reply=None, reason=None, trace={})
@@ -103,6 +103,7 @@ class TracePort:
 class WritePort:                            # #2690
     def submit(self, action: WriteAction) -> WriteStatus
     def query(self, action: WriteAction) -> WriteStatus
+    # 同一个键已是 done、submitted_unknown 时不重写；上次是 failed 可以用同一个键重写（旅客说“再试一次”）
 
 Ports(state, model, tools, trace=None, programs={}, classify=None, memory_intent=None, writes=None)
 ```
@@ -213,7 +214,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 | 执行和观察 | `mode='enforce'` 的问题触发重试和保守回答；`mode='observe'` 的照跑、照记追踪，不做任何处理。启发式的几项先观察，误拦率在回归集上量过再改成执行（改一个词，单独 PR） |
 | 事实来源、诚实、内部标识、绝对说法、对外内容 | 都在 `checks.py`（包里除 `intents.py` 外唯一能有正则的文件；路由不导入它，有测试）。检查只报告，不改文本；要拦下不重试的用 `severity='block'` |
 | 输出契约的必含要素 | `checks.contract`：按 `route.intent.contract` 查 `intents.CONTRACTS` 里代码能看出来的两项（事实卡的官方渠道、核对日期）；结论、步骤、付款、备选判断不了，不查 |
-| 写操作可回查、不重复提交 | `WritePort`（#2690）和 `ports.perform(port, action)`：先 `submit`，结果未知就 `query` 原动作，不再提交；幂等键是账号、消息号、类型和规范化内容的哈希，同一条消息重发得到同一个键。结果经 `TurnState.writes` 告诉模型，`WriteStatus` 没有编号字段，键和内容不进任何一段（有测试）。保存行程、写记忆、删记忆的真实端口由 P4（#2644）、R（#2659）或接线（#2687）实现 |
+| 写操作可回查、不重复提交 | `WritePort`（#2690）和 `ports.perform(port, action)`：先 `submit`，结果未知就 `query` 原动作，不再提交；幂等键是账号、消息号、类型和写入对象（target）的哈希，不含内容，同一条消息重发得到同一个键；上次失败的可以用同一个键重写。结果经 `TurnState.writes` 告诉模型，`WriteStatus` 没有编号字段，键和内容不进任何一段（有测试）。保存行程、写记忆、删记忆的真实端口由 P4（#2644）、R（#2659）或接线（#2687）实现 |
 
 首批检查（`verify.CHECKS`）：
 

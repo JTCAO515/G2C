@@ -906,7 +906,8 @@ class AnswerChecks(unittest.TestCase):
     def test_write_claims(self):
         from cj_api.lio_harness import checks
         claims = ('I have saved your trip.', "I've noted that you are vegetarian.", '已经帮你记下了。', '我已删除这条记忆。',
-                  'Your plan has been updated.', 'I will remember that.')
+                  'Your plan has been updated.', 'I will remember that.', '好的，已保存。', '已帮你保存到行程里。',
+                  '我刚刚帮你改好了第二天的安排。', 'Your trip has been saved.', 'I just deleted that note.')
         for text in claims:
             self.assertEqual(self.codes(checks.write_claims, text), ['unbacked_write'], text)
         # Backed by a done status line of the right kind.
@@ -924,9 +925,22 @@ class AnswerChecks(unittest.TestCase):
         # Proposed is not done: a change waiting for the traveler's tap may not be called saved.
         proposed = TurnState(writes=(WriteStatus('trip_save', '上海第一天', 'proposed'),))
         self.assertEqual(self.codes(checks.write_claims, 'I have saved your trip.', state=proposed), ['unbacked_write'])
-        # Advice about saving is not a claim.
-        for text in ('You can save the plan in the Trip tab.', 'Remember to bring your passport.', '请记住带护照。', '可以把行程保存下来。'):
+        # Advice, conditions, someone else's change, the traveler's own saved things, and saying nothing happened are not
+        # claims (review of #2656: each of these once stopped a right answer).
+        for text in ('You can save the plan in the Trip tab.', 'Remember to bring your passport.', '请记住带护照。', '可以把行程保存下来。',
+                     '请先确认支付宝已更新到最新版本，再绑定外国卡。', 'Make sure the Alipay app has been updated to the latest version.',
+                     '过境免签政策已经更新为240小时。', 'The 144-hour transit policy has been changed to 240 hours.',
+                     'The old rule has been removed.', '这条线路已改成从虹桥出发。', '你已保存的上海第一天行程是：外滩、豫园。',
+                     '如果你已经保存了这个行程，可以在行程页看到。', '如果你不小心把银行卡删掉了，需要重新绑定。',
+                     '清除了缓存之后重新登录试试。', '把离线地图下载保存了之后，没网也能看。', '截图存好了再出发。',
+                     '车票已经可以在12306收藏了。', '记住了这几点就行：带护照，带现金。',
+                     'Once it has been saved, you will see it in the Trip tab.', "I've added the metro times below.",
+                     'Nothing has been saved yet — tap Confirm and I will save it.', 'Nothing has been changed yet.',
+                     "I haven't saved anything yet.", '我还没帮你保存，点确认后才会保存。'):
             self.assertEqual(self.codes(checks.write_claims, text), [], text)
+        # The rejected sentence is named for the model.
+        problem, = self.run_check(checks.write_claims, 'Done. I have saved your trip.')
+        self.assertIn('"I have saved your trip."', problem.message)
 
     def test_invented_party(self):
         from cj_api.lio_harness import checks
@@ -944,8 +958,14 @@ class AnswerChecks(unittest.TestCase):
                      'This is run run-7f3a9c2e.', 'The trip_id is set.'):
             self.assertEqual(self.codes(checks.internal_ids, text, request=request), ['internal_id'], text)
         for text in ('See https://www.nia.gov.cn/n741440/n741577/c1829757/content.html for the rules.', 'Take Line 2.',
-                     'The weather is fine.', 'Call 12367 for help.', 'The 2026 rules apply.'):
+                     'The weather is fine.', 'Call 12367 for help.', 'The 2026 rules apply.', 'Flight MU-5101 departs at 9:00.',
+                     'Bus route BRT-1234 stops here.', 'Follow the WeChat account bj_metro.', 'Write to visit_beijing@example.com.',
+                     'See www.visit_beijing.cn.', 'Tag it #visit_china.', 'Train G1234 or CA981.', 'Call 400-820-8820.'):
             self.assertEqual(self.codes(checks.internal_ids, text, request=request), [], text)
+        # The account and message ids are only found as whole words: a postcode that holds the digits is fine.
+        numbered = TurnRequest('run-1', '100006', 'message-1', 'q', 'en', DAY)
+        self.assertEqual(self.codes(checks.internal_ids, 'The postcode is 1000061.', request=numbered), [])
+        self.assertEqual(self.codes(checks.internal_ids, 'Your account is 100006.', request=numbered), ['internal_id'])
 
     def test_share_safe(self):
         from cj_api.lio_harness import checks
@@ -1013,43 +1033,58 @@ class Writes(unittest.TestCase):
 
     def test_the_key_is_the_same_for_a_resent_message_and_new_for_a_new_request(self):
         from cj_api.lio_harness.data import write_action
-        first = write_action(ask('save it'), 'trip_save', '上海第一天', {'day': 1, 'city': '上海'})
-        self.assertEqual(write_action(ask('save it'), 'trip_save', '上海第一天', {'city': '上海', 'day': 1}), first)
+        first = write_action(ask('save it'), 'trip_save', '上海第一天', 'trip:2026-12-10', {'day': 1, 'city': '上海'})
+        # A resend of the same message: same key, even when the model words the payload differently this time.
+        again = write_action(ask('save it'), 'trip_save', '上海第一天', 'trip:2026-12-10', {'city': '上海', 'day': 1, 'note': 'x'})
+        self.assertEqual(again.key, first.key)
         other = TurnRequest('run-2', 'scope-1', 'message-2', 'save it', 'en', DAY)
-        self.assertNotEqual(write_action(other, 'trip_save', '上海第一天', {'day': 1, 'city': '上海'}).key, first.key)
-        self.assertNotEqual(write_action(ask('save it'), 'memory_write', '上海第一天', {'day': 1, 'city': '上海'}).key, first.key)
-        with self.assertRaises(ValueError):
-            write_action(ask('save it'), 'send_email', 'x', {})
+        self.assertNotEqual(write_action(other, 'trip_save', '上海第一天', 'trip:2026-12-10', {}).key, first.key)
+        self.assertNotEqual(write_action(ask('save it'), 'memory_write', '上海第一天', 'trip:2026-12-10', {}).key, first.key)
+        self.assertNotEqual(write_action(ask('save it'), 'trip_save', '上海第二天', 'trip:2026-12-11', {}).key, first.key)
+        for kind, target in (('send_email', 'x'), ('trip_save', '')):
+            with self.assertRaises(ValueError):
+                write_action(ask('save it'), kind, 'x', target, {})
+        # Text that cannot be encoded as it stands does not break the key.
+        write_action(ask('save it'), 'memory_write', 'x\udc80', 'memory:x\udc80', {'text': 'x\udc80'})
 
     def test_a_resent_action_writes_once_and_a_lost_answer_is_queried(self):
         from cj_api.lio_harness.data import write_action
         from cj_api.lio_harness.ports import perform
         from cj_api.lio_harness.testing import MemoryWrites
-        action = write_action(ask('save it'), 'trip_save', '上海第一天', {'day': 1})
+        action = write_action(ask('save it'), 'trip_save', '上海第一天', 'trip:2026-12-10', {'day': 1})
         port = MemoryWrites(lose={action.key})
         self.assertEqual(perform(port, action), WriteStatus('trip_save', '上海第一天', 'done'))
-        self.assertEqual((port.submitted, list(port.rows)), ([action.key], [action.key]))  # queried, not sent again
-        # The same message again (a weak network resend): still one row.
+        self.assertEqual((port.submitted, port.writes), ([action.key], 1))  # queried, not sent again
+        # The same message again (a weak network resend): still one write.
         self.assertEqual(perform(port, action).state, 'done')
-        self.assertEqual(len(port.rows), 1)
-        failing = write_action(ask('forget it'), 'memory_delete', '素食偏好', {'entry': 'diet'})
-        self.assertEqual(perform(MemoryWrites(fail={failing.key}), failing).state, 'failed')
-        self.assertEqual(MemoryWrites().query(failing).state, 'failed')  # never written: nothing changed
+        self.assertEqual((len(port.rows), port.writes), (1, 1))
+
+    def test_a_failed_write_can_be_tried_again(self):
+        """A failure changed nothing, so the same action may be written once the host recovers."""
+        from cj_api.lio_harness.data import write_action
+        from cj_api.lio_harness.ports import perform
+        from cj_api.lio_harness.testing import MemoryWrites
+        action = write_action(ask('forget it'), 'memory_delete', '素食偏好', 'memory:diet', {})
+        port = MemoryWrites(fail={action.key})
+        self.assertEqual(perform(port, action).state, 'failed')
+        self.assertEqual(MemoryWrites().query(action).state, 'failed')  # never written: nothing changed
+        port.fail.clear()
+        self.assertEqual((perform(port, action).state, port.writes), ('done', 1))
+        self.assertEqual((perform(port, action).state, port.writes), ('done', 1))
 
     def test_no_internal_number_reaches_any_section(self):
         from dataclasses import fields
         from cj_api.lio_harness.data import write_action
         from cj_api.lio_harness.router import Route
-        action = write_action(ask('save it'), 'trip_save', '上海第一天', {'trip': 'trip_8f3a2c', 'day': 1})
+        action = write_action(ask('save it'), 'trip_save', '上海第一天', 'trip:8f3a2c', {'trip': 'trip_8f3a2c', 'day': 1})
         # No field of a status can hold the key: what the model sees is the kind, the label, the state and a reason.
         self.assertEqual([f.name for f in fields(WriteStatus)], ['kind', 'label', 'state', 'reason'])
         state = TurnState(writes=(WriteStatus(action.kind, action.label, 'done'),), updates=('Saved: 上海第一天',))
         built = context_module.assemble(ask('save it'), state, Route(intents.GENERAL), TableTools().definitions())
         everything = '\n'.join([*(section.text for section in built.sections), json.dumps(built.messages, ensure_ascii=False)])
         self.assertIn('上海第一天', everything)
-        for secret in (action.key, action.key[:12], 'trip_8f3a2c', action.payload):
+        for secret in (action.key, action.key[:12], 'trip_8f3a2c', '8f3a2c', action.target, action.payload):
             self.assertNotIn(secret, everything)
-
 
 if __name__ == '__main__':
     unittest.main()

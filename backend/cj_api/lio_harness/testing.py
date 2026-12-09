@@ -59,22 +59,26 @@ class TableTools:
 
 
 class MemoryWrites:
-    """A WritePort in memory. `rows` holds one entry per key really written. `lose` holds keys whose first answer is
-    lost (the write happens, the caller hears `submitted_unknown`); `fail` holds keys whose write fails."""
+    """A WritePort in memory. `rows` holds one entry per key. `lose` holds keys whose first answer is lost (the write
+    happens, the caller hears `submitted_unknown`); `fail` holds keys whose writes fail until the key is taken out.
+    `writes` counts the writes really made."""
 
     def __init__(self, *, lose=(), fail=()):
         self.rows = {}
         self.lose, self.fail = set(lose), set(fail)
         self.submitted = []
+        self.writes = 0
 
     def _status(self, action, state):
         return WriteStatus(action.kind, action.label, state)
 
     def submit(self, action):
         self.submitted.append(action.key)
-        if action.key in self.rows:
+        if self.rows.get(action.key, 'failed') != 'failed':
             return self._status(action, self.rows[action.key])
+        # A new key, or one whose earlier write failed and changed nothing: write now.
         self.rows[action.key] = 'failed' if action.key in self.fail else 'done'
+        self.writes += self.rows[action.key] == 'done'
         if action.key in self.lose:
             self.lose.discard(action.key)
             return self._status(action, 'submitted_unknown')

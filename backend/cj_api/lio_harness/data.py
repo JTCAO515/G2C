@@ -86,11 +86,14 @@ class WriteAction:
     """One write the program makes for the traveler (#2690): save a trip, write or delete a memory. The model only
     proposes; code builds the action with `write_action` and hands it to the WritePort.
 
-    `key` is the idempotency key: the same message sent again (same account and message_id, as a client does on a weak
-    network) with the same request builds the same key, and the port keeps one write per key. `payload` is JSON text
-    with sorted keys. Neither `key` nor `payload` ever reaches the model: what it sees is the WriteStatus line."""
+    `key` is the idempotency key: account, message id, kind and `target`, the stable thing written (a trip day, a memory
+    entry key) chosen by code. The same message sent again (same account and message_id, as a client does on a weak
+    network) makes the same key even if the model words the payload differently the second time; the port keeps one
+    write per key, and the first payload stands. `payload` is JSON text with sorted keys. Neither `key`, `target` nor
+    `payload` ever reaches the model: what it sees is the WriteStatus line."""
     kind: str  # 'trip_save' | 'memory_write' | 'memory_delete'
     label: str  # the WriteStatus label: the object in the traveler's words
+    target: str  # what is written, as code names it: 'trip:2026-12-10', 'memory:diet.allergy'
     payload: str
     key: str
 
@@ -245,11 +248,15 @@ class TurnResult:
         return self.kind == 'reply'
 
 
-def write_action(request, kind, label, payload):
-    """The WriteAction for `payload` (a JSON-able dict) asked for by this message. The key hashes the account, the
-    message id, the kind and the payload, so a resent message makes the same key and a different request a new one."""
+def write_action(request, kind, label, target, payload):
+    """The WriteAction for writing `payload` (a JSON-able dict) to `target`, asked for by this message. The key hashes
+    the account, the message id, the kind and the target, never the payload: a resent message makes the same key even
+    when the payload comes out different, and a different message or target makes a new one."""
     if kind not in WRITE_KINDS:
         raise ValueError('write kind')
+    if not target:
+        raise ValueError('write target')
     text = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
-    key = hashlib.sha256(json.dumps([request.account, request.message_id, kind, text], ensure_ascii=False).encode()).hexdigest()
-    return WriteAction(kind, label, text, key)
+    key = hashlib.sha256(json.dumps([request.account, request.message_id, kind, target], ensure_ascii=False)
+                         .encode('utf-8', 'surrogatepass')).hexdigest()
+    return WriteAction(kind, label, target, text, key)

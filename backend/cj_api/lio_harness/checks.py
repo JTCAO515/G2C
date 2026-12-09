@@ -43,11 +43,11 @@ def _said(request, state):
 # --- sourced: facts shaped like numbers ---------------------------------------------------------------------------
 _TIME = re.compile(r'(?<![\d.])([01]?\d|2[0-4])\s*[:：]\s*([0-5]\d)(?:\s*([ap])\.?\s*m\b\.?)?|'
                    r'(?<![\d.:])(1[0-2]|0?[1-9])\s*([ap])\.?\s*m\b\.?', _I)
-_MONEY = re.compile(r'(?:¥|￥|\bRMB|\bCNY)\s*(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s*(?:元|块|yuan\b|RMB\b|CNY\b)', _I)
-_PERCENT = re.compile(r'(\d+(?:\.\d+)?)\s*(?:%|％|percent\b)', _I)
-_DAYS_AHEAD = re.compile(r'提前\s*(\d+)\s*(?:天|日)|(\d+)\s*(?:天|日)\s*(?:前|内)|'
-                         r'(\d+)\s*days?\s*(?:in advance|ahead|before)', _I)
-_NUMBER = re.compile(r'\d+(?:\.\d+)?')
+_MONEY = re.compile(r'(?:¥|￥|\bRMB|\bCNY)\s*(\d+(?:[.,]\d+)?)|(?<![\d.,])(\d+(?:[.,]\d+)?)\s*(?:元|块|yuan\b|RMB\b|CNY\b)', _I)
+_PERCENT = re.compile(r'(?<![\d.])(\d+(?:\.\d+)?)\s*(?:%|％|percent\b)', _I)
+_DAYS_AHEAD = re.compile(r'提前\s*(\d+)\s*(?:天|日)|(?<!\d)(\d+)\s*(?:天|日)\s*(?:前|内)|'
+                         r'(?<!\d)(\d+)\s*days?\s*(?:in advance|ahead|before)', _I)
+_NUMBER = re.compile(r'(?<![\d.])\d+(?:\.\d+)?')
 
 
 def _minutes(hour, minute, half):
@@ -123,39 +123,50 @@ def no_absolutes(draft, request, state, route, cards):
 
 
 # --- honest: writes, and what the traveler never said ------------------------------------------------------------
-# Each family: the claim in the answer, and the kinds of write whose `done` status line backs it.
+# A claim is Lio saying it did the write itself, now: "I saved", "我已帮你记下", "已保存。" at the start of a clause, or
+# "your trip has been saved". Not a claim: someone or something else did it ("支付宝已更新到最新版本", "the policy has
+# been changed"), the traveler's own saved things ("你已保存的行程"), advice and conditions ("如果你已经保存了",
+# "once it has been saved"), and saying nothing happened ("Nothing has been saved yet").
+_CLAUSE = r'(?:^|(?<=[，,。！？!?；;：:\s—-]))'
+_ZH_BY_ME = r'(?:我(?:已经?|刚刚?|这就)?|' + _CLAUSE + r'已经?)(?:帮你|为你|给你)?'
+_EN_BY_ME = r"\bI(?:'ve| have| just|'ve just| have just)?\s+"
+_EN_YOURS = r'\b(?:your|the)\s+(?:trip|plan|itinerary|day|days|memory|memories|note|notes|preference|preferences)\b[^.!?]{0,40}?\b(?:has|have) been\s+'
 _WRITE_CLAIMS = (
-    (re.compile(r'已(?:经)?(?:帮你|为你|给你)?(?:保存|存好|存下|收藏)|(?:保存|存|收藏)好了|(?:保存|存下|收藏)了|'
-                r"\bI(?:'ve| have)?\s+(?:saved|stored|added)\b|\b(?:has|have) been (?:saved|stored|added)\b", _I),
+    # (pattern, the kinds of write whose done status line backs it)
+    (re.compile(_ZH_BY_ME + r'(?:保存|存好|存下|收藏)(?!的)|' + _EN_BY_ME + r'(?:saved|stored)\b|' + _EN_YOURS + r'(?:saved|stored)\b', _I),
      ('trip_save', 'memory_write')),
-    (re.compile(r'已(?:经)?(?:帮你|为你|给你)?(?:记下|记住|记好|备注)|(?:记下|记住|记好)了|'
-                r"\bI(?:'ve| have)?\s+(?:noted|remembered|made a note)\b|\bI(?:'ll| will) remember\b", _I),
+    (re.compile(_ZH_BY_ME + r'(?:记下|记住|记好|备注)(?!的)|' + _EN_BY_ME + r"(?:noted|remembered|made a note)\b|\bI(?:'ll| will) remember\b|"
+                + _EN_YOURS + r'noted\b', _I),
      ('memory_write',)),
-    (re.compile(r'已(?:经)?(?:帮你|为你|给你)?(?:删除|删掉|删了|清除|忘掉)|(?:删除|删掉|清除|忘掉)了|'
-                r"\bI(?:'ve| have)?\s+(?:deleted|removed|forgotten|erased|cleared)\b|"
-                r'\b(?:has|have) been (?:deleted|removed|erased|cleared)\b', _I),
+    (re.compile(_ZH_BY_ME + r'(?:删除|删掉|删了|清除|忘掉)(?!的)|' + _EN_BY_ME + r'(?:deleted|removed|forgotten|erased|cleared)\b|'
+                + _EN_YOURS + r'(?:deleted|removed|erased|cleared)\b', _I),
      ('memory_delete',)),
-    (re.compile(r'已(?:经)?(?:帮你|为你|给你)?(?:修改|改好|更新|改成)|(?:改好|更新好|修改好)了|'
-                r"\bI(?:'ve| have)?\s+(?:updated|changed|edited)\b|\b(?:has|have) been (?:updated|changed)\b", _I),
+    (re.compile(_ZH_BY_ME + r'(?:修改|改好|更新|改成)(?!的)|' + _EN_BY_ME + r'(?:updated|changed|edited)\b|'
+                + _EN_YOURS + r'(?:updated|changed|edited)\b', _I),
      ('trip_save', 'memory_write')),
 )
+# Before the claim in the same sentence, these make it a condition, an instruction or a denial.
+_NOT_A_CLAIM = re.compile(r'如果|要是|假如|之后|以后|之前|没|未|还没|别|不要|可以|能不能|是否|'
+                          r"\b(?:if|once|when|after|before|until|unless|not|never|nothing|make sure|can|could|would)\b|n't", _I)
 
 
 def write_claims(draft, request, state, route, cards):
-    """"Saved", "noted", "deleted", "changed" only when a status line of this turn says that write is done."""
+    """"Saved", "noted", "deleted", "changed" said by Lio about itself only when a status line of this stretch of chat
+    says that kind of write is done. Only state.writes counts; text the traveler typed never does."""
     done = {write.kind for write in state.writes if write.state == 'done'}
     problems = []
     for sentence in sentences(draft.text):
         for pattern, kinds in _WRITE_CLAIMS:
-            if pattern.search(sentence) and not done.intersection(kinds):
-                problems.append(Problem('unbacked_write', 'The answer says something was saved, noted, changed or '
-                                                          'deleted, but no status line says that write is done. Say '
+            match = pattern.search(sentence)
+            if match and not _NOT_A_CLAIM.search(sentence[:match.start()]) and not done.intersection(kinds):
+                problems.append(Problem('unbacked_write', f'"{sentence}" says you saved, noted, changed or deleted '
+                                                          'something, but no status line says that write is done. Say '
                                                           'only what the status lines say.', quote=sentence))
                 break
     return tuple(problems)
 
 
-_PARTY = re.compile(r'(?:\d+|[两二三四五六七八九十])\s*(?:位|个人|口人)|'
+_PARTY = re.compile(r'(?:(?<!\d)\d+|[两二三四五六七八九十])\s*(?:位|个人|口人)|'
                     r'\b(?:for|of)\s+(?:\d+|two|three|four|five|six|seven|eight|nine|ten)\s+'
                     r'(?:people|persons|adults|travell?ers|guests)\b|\bparty of\s+\w+|\b(?:both|all) of you\b|你们(?:两|俩|三)', _I)
 
@@ -183,7 +194,13 @@ def invented_party(draft, request, state, route, cards):
 _URL = re.compile(r'https?://\S+', _I)
 _UUID = re.compile(r'\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b', _I)
 _HEX = re.compile(r'\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{12,}\b', _I)
-_CODE = re.compile(r'\b[A-Z]{2,}-[0-9A-F]{4,}\b|\btool\.\d+\.\d+\b|\b[a-z]+(?:_[a-z0-9]+)+\b')
+# A save code such as SAVE-8F3A2 holds hex letters and digits; a flight or bus number (MU-5101, BRT-1234) holds digits.
+# snake_case only when it reads as a field name (trip_id, source_key) or has three parts or more (lio_save_ref): a
+# public account such as bj_metro is something the traveler can use.
+_CODE = re.compile(r'\b[A-Z]{2,}-(?=[0-9A-F]*[A-F])(?=[0-9A-F]*\d)[0-9A-F]{4,}\b|\btool\.\d+\.\d+\b|'
+                   r'\b[a-z]+(?:_[a-z0-9]+)*_(?:id|ids|key|keys|ref|uuid|token|hash)\b|\b[a-z]+(?:_[a-z0-9]+){2,}\b')
+# Addresses the traveler can use, left out before looking: emails, domains, @accounts and #tags.
+_ADDRESS = re.compile(r'\S+@\S+|(?<![\w.])(?:[\w-]+\.)+[a-z]{2,}\b|[#@]\w+', _I)
 
 
 def internal_ids(draft, request, state, route, cards):
@@ -196,8 +213,8 @@ def internal_ids(draft, request, state, route, cards):
             if key and any(mark in key for mark in '.-_0123456789')}
     problems = []
     for sentence in sentences(draft.text):
-        plain = _URL.sub(' ', sentence)
-        found = next((value for value in own if value in plain), None)
+        plain = _ADDRESS.sub(' ', _URL.sub(' ', sentence))
+        found = next((value for value in sorted(own) if re.search(r'(?<![\w-])' + re.escape(value) + r'(?![\w-])', plain)), None)
         found = found or next((key for key in sorted(keys) if re.search(r'(?<![\w.-])' + re.escape(key) + r'(?![\w-])', plain)), None)
         for pattern in (_UUID, _HEX, _CODE):
             match = None if found else pattern.search(plain)
