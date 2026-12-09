@@ -41,6 +41,7 @@
 | 16 | 点餐解释（直连） | — `lio_menu.py` | `qwen3.8-flash` 加 `qwen-vl-ocr` | json_object | `CJ_MENU_INTERNAL_SUBJECTS_JSON` | 插件，不重选 |
 | 17 | 翻译（直连） | — `translation.py` | `qwen-mt-flash`、`qwen3-asr-flash`、`qwen-vl-ocr`、`qwen3-tts-flash` | 文本或音频 | `CJ_TRANSLATION_INTERNAL_SUBJECTS_JSON` | 插件，不重选 |
 | 18 | 入境事实裁判（直连，评测） | — `eval/lio_entry_judge.py` | `qwen3.8-flash` | json | 只在评测 | 评测用 |
+| 19 | 调用点对比运行器（直连，评测） | — `eval/callsites/core.py` | 按候选配置 | 同被评的调用点 | 只在显式 `--real --max-cost-cny` 时发出 | 评测用（本票） |
 
 另外三种情况：
 - 只接假模型、不上线的出口：`model.needs_preview`（`local_needs_preview.py`）。
@@ -58,7 +59,20 @@
 
 ## 4. 对比结果
 
-（待填。）每个要定的调用点用同一套题，在每个候选配置上跑 3 次，报告以下指标：
+运行器在 `eval/callsites/`，每个调用点一个适配器，提示词、输入格式和输出校验都从生产代码导入。已有的适配器：
+- `memory_extract`（`memory.lio_extract.1`）：提示词用 `model_v2.SYSTEM`，策略与生产相同（只收 self、4 条、500 字节），输出用生产的 `model_v2.parse_output` 校验，按摘出的槽位集合判对错。题目在 `memory_extract_cases.v1.json`，共 28 题，是初稿，真跑前请 R 线核对标注。
+- `route`：等 M 骨架 #2698 合并后加。
+
+```bash
+# 不联网：打印计划调用数和最坏费用，用假模型把流程跑一遍
+python -m eval.callsites memory_extract --candidates dashscope:off deepseek:off deepseek:low
+# 真跑：必须给费用上限（≤ ¥100），到上限前停；密钥只从 CJ_MODEL_API_KEY / CJ_DEEPSEEK_API_KEY 读
+python -m eval.callsites memory_extract --candidates dashscope:off deepseek:low --real --max-cost-cny 5 --out <仓库外路径>
+```
+
+候选写成 `供应商:思考档[:输出方式]`：供应商是 dashscope 或 deepseek；思考档是 off、low、high 或 max；输出方式是 json_object（默认）或 text。
+
+（结果待填。）每个要定的调用点用同一套题，在每个候选配置上跑 3 次，报告以下指标：
 - 正确率（3 次全对的比例）
 - 格式失败率
 - 空回答率
@@ -97,4 +111,5 @@ direct backend/cj_api/lio_menu.py
 direct backend/cj_api/translation.py
 direct backend/agent/cj_agent/provider.py
 direct eval/lio_entry_judge.py
+direct eval/callsites/core.py
 ```
