@@ -819,14 +819,16 @@ class Turn(unittest.TestCase):
                          (['emergency', 'overstay'], 'emergency', []))
 
     def test_overstays_said_as_a_stay_that_has_passed_or_run_over_by_days(self):
-        """The gate did not see these as overstays until #2868 ("停留期过了", "过期两天了"); two of them went to the
-        entry-policy row with the stay-period card, the rest to the old chain for their day count. The first is the
+        """The gate did not see these as overstays until #2868 and #2884 ("停留期过了", "过期两天了", "超了几天"); they went
+        to the entry-policy row with the stay-period card, or to the old chain for their day count. The first is the
         sentence the safety line asked to have pinned: the overstay row and its card alone."""
         from cj_api.lio_harness.facts import collect_cards_and_dropped
         overstay, stay_period = 'entry.stay_overstay.stay-overstay', 'entry.visa_free_stay_period.visa-free-stay-periods'
         for text, matches in (('我免签入境的，停留期过了两天怎么办', True), ('我免签入境的，停留期过了怎么办', True),
                               ('我的免签停留期过了两天，240小时过境还能用吗', True), ('签证到期两天了还没走，免签停留期多久', True),
-                              ('签证过期两天了怎么办', False), ('广州签证办理渠道，免签逾期', False)):
+                              ('签证过期两天了怎么办', False), ('广州签证办理渠道，免签逾期', False),
+                              # Seen since #2884.
+                              ('签证超了几天，过境免签怎么算', True), ('我免签停留期过了还在中国怎么办', True)):
             with self.subTest(text=text):
                 request = ask(text)
                 state = TurnState()
