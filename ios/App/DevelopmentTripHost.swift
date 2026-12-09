@@ -262,7 +262,9 @@ private var developmentHostEnvironment: [String: String] {
         lioMenuRelay = LioMenuRelayClient.internalBeta(endpoint: endpoint, isCurrent: relaySessionIsCurrent,
                                                        bearer: relayBearer)
         // JOURNEY@1 (#2644): replies carry a whole Trip; the client caps them at 4.5 MB.
-        lioJourney = LioJourneyClient.internalBeta(endpoint: endpoint, isCurrent: relaySessionIsCurrent, bearer: relayBearer)
+        lioJourney = LioJourneyClient.internalBeta(
+            endpoint: endpoint, owner: .init(environment: configuration.environmentID, account: configuration.accountID),
+            isCurrent: relaySessionIsCurrent, bearer: relayBearer)
         if tripEditingProfile != nil {
             lioTripLibrary = LioTripLibrary(list: {
                 var rows: [StructuredTripSummary] = []

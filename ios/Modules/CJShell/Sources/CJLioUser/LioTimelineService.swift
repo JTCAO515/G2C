@@ -440,7 +440,8 @@ private actor LioTimelineSession {
                 // probe decides when a full read happens. nil otherwise, and then nothing below changes.
                 var probing: LioProbeSchedule?
                 if let adaptive, adaptive.probe != nil, !adaptive.probeAvailability.isUnavailable {
-                    probing = LioProbeSchedule(adaptive.tuning, watching: waitingIDs)
+                    probing = LioProbeSchedule(adaptive.tuning, watching: waitingIDs,
+                                               alreadyUsed: adaptive.probeBudget.used(by: waitingIDs, at: start))
                 }
                 var lastFullRead: ContinuousClock.Instant?
                 var boundary: String?
