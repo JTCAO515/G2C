@@ -7,7 +7,7 @@ from cj_run.core import Denied
 from .core import Blocked, Receipt, checked_clock_value
 from .postgres import CommitUnknown, RepositoryUnavailable
 from .codec import CorruptLedger
-from .audit import audit_prepared, AuditUnavailable
+from .audit import LOGGER, audit_prepared, AuditUnavailable
 
 
 class BudgetUnknown(Exception):
@@ -172,11 +172,27 @@ class MeteredExitCore:
         meter=self._original_meter(binding,account)
         try:
             with meter.repo.transaction() as ledger:
-                started=ledger.runs[binding.run_id].started
+                run=ledger.runs.get(binding.run_id)
                 previous=ledger.last_clock
         except (CommitUnknown,RepositoryUnavailable,CorruptLedger,DatabaseError,Blocked):
             raise BudgetUnknown('original publication budget outcome unavailable') from None
-        return self._deadline(started,previous)
+        if run is None:
+            # #2660: no metered call was ever reserved for this RUN (a program-answered turn), so nothing was spent and
+            # there is no start to measure max_seconds from; only the period still bounds the publication. Logged (no
+            # user content) so a ledger that failed to record a real start cannot hide here unnoticed.
+            LOGGER.info('BUDGET_PUBLICATION_WITHOUT_RUN_START run_id=%s unit=%s',binding.run_id,self.config.unit)
+            return self._period_only(previous)
+        return self._deadline(run.started,previous)
+
+    def _period_only(self,previous):
+        """SQL-free check for a RUN with no ledger start: the clock must still be inside the period."""
+        def check():
+            nonlocal previous
+            previous=self._now(previous)
+            # As before a reserve: only a proven period end is exhaustion; a clock before the start proves nothing.
+            if previous>=self.config.period_end:raise BudgetExceeded('draft')
+            if previous<self.config.period_start:raise BudgetUnknown('budget clock before period start')
+        return check
 
     def _deadline(self,started,previous):
         """SQL-free total run time check from an already read start and clock."""
