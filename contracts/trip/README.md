@@ -20,6 +20,18 @@ owner, model text and a nonempty reference do not authorize. Default None denies
 No real UI evidence issuer exists in this slice; test callbacks are synthetic only.
 Adapters must not do network IO while the scope transaction lock is held.
 
+Revision (ADR-0014, JOURNEY@1): for basis `trip-ops-confirmed.1` the reviewed object
+is an exact set of operations and their per-operation diff, not exact content. The
+server issues a `jc1.` reference whose MAC binds scope, proposal id, the sorted chosen
+op ids, the SHA-256 of the per-operation diff shown to the user, the base version and
+an expiry no later than the proposal's. At accept the operations are re-applied on the
+current version; `confirm` MUST recompute that diff and require its hash to equal the
+bound one (else the action is refused as stale), besides the MAC, expiry, the same
+authenticated user and a pending unexpired proposal. `trip-ops-user.1` is authorized by
+the authenticated App write request itself, like a manual save (ADR-0003), and only the
+App write route may use it. `journey-adopt.1` is a byte-identical copy of the same
+scope's current non-withdrawn Trip version, checked inside the transaction.
+
 `Repository` is internal and scope-bound, never exposed as caller-selected storage.
 `Boundary` consumes existing AUTH AdmissionChecker ALLOWED/TrustedPrincipal and a
 host-owned resolver; resolver configuration is absent by default and denies.
