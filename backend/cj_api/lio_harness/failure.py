@@ -31,7 +31,7 @@ ASK_NEARBY = frozenset({'city_transport', 'payment', 'food', 'general'})
 ASK_OFFICIAL = frozenset({'entry_policy'})
 
 CONSERVATIVE = {
-    'zh': '这个问题我现在给不出可靠的回答。可以换个说法再问一次，或者告诉我你最想先解决哪一步。',
+    'zh': '这个问题我现在给不出可靠的回答。可以换个说法再问一次，或者说说你最想先解决哪一步。',
     'en': 'I can’t give you a reliable answer to this right now. Try asking it another way, or tell me which step '
           'you want to sort out first.',
 }
@@ -41,8 +41,8 @@ TRIMMED_NOTE = {
 }
 ASK_LEAD = {
     'zh': '这个问题我现在给不出可靠的回答。下面这张卡可以直接给工作人员或身边的人看，请他们帮你。',
-    'en': 'I can’t give you a reliable answer to this right now. You can show the card below to staff or someone '
-          'nearby: it asks them in Chinese to help with your question.',
+    'en': 'I can’t give you a reliable answer to this right now. The card below asks, in Chinese, for help with your '
+          'question: staff or someone nearby can read it.',
 }
 OFFICIAL_LEAD = {
     'zh': '这个问题我现在给不出可靠的回答，请以官方渠道为准：',
@@ -195,16 +195,17 @@ def ask_card(request, route):
     return ShowCard('ask', CARD_ZH[route.intent.key], CARD_GLOSS[_language(request)], masked(request.text.strip()))
 
 
-def conservative(request, state, route, draft, problems, fact_cards, *, recheck):
+def conservative(request, state, route, draft, problems, fact_cards, *, recheck, shows_cards=False):
     """The conservative answer for a turn whose retries ran out. `recheck(text)` runs the enforced checks on a trimmed
-    text and returns its problems."""
+    text and returns its problems. `shows_cards` is the host's `Ports.shows_cards`: without it the ask card tier is
+    skipped."""
     language = _language(request)
     trimmed = trim(draft.text, problems)
     if trimmed and not recheck(trimmed):
         return Conservative(trimmed + '\n\n' + TRIMMED_NOTE[language], 'trimmed', sources=draft.sources)
     # A message the provider's moderation refused is not put on a card for someone else to read.
     refused = any(problem.code == 'content_filter' for problem in problems)
-    if route.intent.key in ASK_NEARBY and state.city is not None and not refused:
+    if shows_cards and route.intent.key in ASK_NEARBY and state.city is not None and not refused:
         from .checks import share_leaks
         card = ask_card(request, route)
         # The card is read by someone else: a card that would carry private details is not offered (#2656 share_safe).
