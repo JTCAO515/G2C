@@ -678,6 +678,13 @@ class Failure(unittest.TestCase):
         # A phrase inside a sentence is not a sentence: nothing is cut, the next tier answers.
         self.assertIsNone(cut('Open 24 hours daily. Not 24 hours on Mon.', '24 hours'))
         self.assertIsNone(cut('It is open.', 'It is open'))
+        # The end of a sentence is not a sentence (second review of #2655).
+        self.assertIsNone(cut('The museum is not open on Mondays.', 'open on Mondays.'))
+        self.assertIsNone(cut('Not 24 hours on Mon.', '24 hours on Mon.'))
+        self.assertIsNone(cut('Go early, it never closes.', 'it never closes.'))
+        self.assertIsNone(cut('It takes 3.5 hours. Go early.', 'It takes 3.'))
+        self.assertEqual(trim('A. It is always open. B.', [Problem('absolute_claim', 'x', quote='It is always open.'),
+                                                           Problem('unsourced_fact', 'y', quote='It is always open.')]), 'A. B.')
         self.assertEqual(cut('Go early. It is busy. It is busy.', 'It is busy.'), 'Go early. It is busy.')
         self.assertEqual(cut('先去外滩。随时都能进。', '随时都能进。'), '先去外滩。')
         self.assertEqual(cut('Line 2.\nIt never closes.\nWalk east.', 'It never closes.'), 'Line 2.\nWalk east.')
@@ -693,6 +700,8 @@ class Failure(unittest.TestCase):
                 ('my phone is 138-0000-0000.', 'my phone is ***.'),
                 ('mail alex.smith@example.com about it', 'mail *** about it'),
                 ('身份证11010519491231002X怎么办', '身份证***怎么办'),
+                ('护照Ｅ１２３４５６７８丢了，怎么办？', '护照***丢了，怎么办？'),
+                ('call 138/0000/0000', 'call ***'),
                 ('Take line 10 at 9:30 in 2026, gate B12', 'Take line 10 at 9:30 in 2026, gate B12')):
             self.assertEqual(masked(text), shown, text)
         state = TurnState(city=City('上海', '310000'))
