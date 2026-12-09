@@ -907,7 +907,13 @@ class AnswerChecks(unittest.TestCase):
         from cj_api.lio_harness import checks
         claims = ('I have saved your trip.', "I've noted that you are vegetarian.", '已经帮你记下了。', '我已删除这条记忆。',
                   'Your plan has been updated.', 'I will remember that.', '好的，已保存。', '已帮你保存到行程里。',
-                  '我刚刚帮你改好了第二天的安排。', 'Your trip has been saved.', 'I just deleted that note.')
+                  '我刚刚帮你改好了第二天的安排。', 'Your trip has been saved.', 'I just deleted that note.',
+                  # An opener before the claim does not make it a denial (second review of #2656).
+                  '没问题，我已经帮你记下了。', '可以，我已经帮你保存好了。', '好的，没问题，已经帮你删掉了。',
+                  'Not a problem — I have saved your trip.', 'Nothing to worry about, I have noted it.',
+                  # 我 with 了 after the verb, the 把 form, adding to the trip.
+                  '我帮你记下来了。', '我把它删了。', '我已经把上海第一天保存到你的行程里了。', '已加入你的行程。',
+                  "I've added Shanghai day one to your trip.")
         for text in claims:
             self.assertEqual(self.codes(checks.write_claims, text), ['unbacked_write'], text)
         # Backed by a done status line of the right kind.
@@ -936,7 +942,10 @@ class AnswerChecks(unittest.TestCase):
                      '车票已经可以在12306收藏了。', '记住了这几点就行：带护照，带现金。',
                      'Once it has been saved, you will see it in the Trip tab.', "I've added the metro times below.",
                      'Nothing has been saved yet — tap Confirm and I will save it.', 'Nothing has been changed yet.',
-                     "I haven't saved anything yet.", '我还没帮你保存，点确认后才会保存。'):
+                     "I haven't saved anything yet.", '我还没帮你保存，点确认后才会保存。',
+                     # Offers and questions: what a proposed write sounds like.
+                     '要我帮你保存这个行程吗？', '需要我帮你记下来吗？', '我帮你保存到行程里，好吗？', 'Shall I save it to your trip?',
+                     '我帮你保存到行程里，点确认就好。', '如果我已经保存了，你会在行程页看到。'):
             self.assertEqual(self.codes(checks.write_claims, text), [], text)
         # The rejected sentence is named for the model.
         problem, = self.run_check(checks.write_claims, 'Done. I have saved your trip.')
@@ -962,6 +971,15 @@ class AnswerChecks(unittest.TestCase):
                      'Bus route BRT-1234 stops here.', 'Follow the WeChat account bj_metro.', 'Write to visit_beijing@example.com.',
                      'See www.visit_beijing.cn.', 'Tag it #visit_china.', 'Train G1234 or CA981.', 'Call 400-820-8820.'):
             self.assertEqual(self.codes(checks.internal_ids, text, request=request), [], text)
+        # A card key holds dots like a domain, but it is the app's own key and the model sees it (second review).
+        from cj_api.lio_harness.data import FactCard
+        keyed = (FactCard('beijing.badaling', 'booking', 'Book 7 days ahead.'),
+                 FactCard('chengdu.panda-base', 'hours', 'Opens 07:30.'),
+                 FactCard('business.guangzhou.visa-channel', 'entry', 'Port visa.'))
+        for text in ('See [beijing.badaling] for booking.', 'Per attraction:beijing.badaling:0, book 7 days ahead.',
+                     'chengdu.panda-base opens at 7:30.', 'business.guangzhou.visa-channel covers this.'):
+            self.assertEqual(self.codes(checks.internal_ids, text, cards=keyed), ['internal_id'], text)
+        self.assertEqual(self.codes(checks.internal_ids, 'See www.visit_beijing.cn.', cards=keyed), [])
         # The account and message ids are only found as whole words: a postcode that holds the digits is fine.
         numbered = TurnRequest('run-1', '100006', 'message-1', 'q', 'en', DAY)
         self.assertEqual(self.codes(checks.internal_ids, 'The postcode is 1000061.', request=numbered), [])

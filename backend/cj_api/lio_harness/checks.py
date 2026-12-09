@@ -123,31 +123,47 @@ def no_absolutes(draft, request, state, route, cards):
 
 
 # --- honest: writes, and what the traveler never said ------------------------------------------------------------
-# A claim is Lio saying it did the write itself, now: "I saved", "我已帮你记下", "已保存。" at the start of a clause, or
-# "your trip has been saved". Not a claim: someone or something else did it ("支付宝已更新到最新版本", "the policy has
-# been changed"), the traveler's own saved things ("你已保存的行程"), advice and conditions ("如果你已经保存了",
+# A claim is Lio saying it did the write itself: "I saved", "我已帮你记下", "我帮你记下来了", "已保存。" at the start of a
+# clause, "I've added it to your trip", or "your trip has been saved". Not a claim: someone or something else did it
+# ("支付宝已更新到最新版本", "the policy has been changed"), the traveler's own saved things ("你已保存的行程"), an
+# offer or a question ("要我帮你保存吗？", "我帮你保存到行程里，好吗？"), advice and conditions ("如果我已经保存了",
 # "once it has been saved"), and saying nothing happened ("Nothing has been saved yet").
 _CLAUSE = r'(?:^|(?<=[，,。！？!?；;：:\s—-]))'
-_ZH_BY_ME = r'(?:我(?:已经?|刚刚?|这就)?|' + _CLAUSE + r'已经?)(?:帮你|为你|给你)?'
+_ZH_HELP = r'(?:帮你|为你|给你)?(?:把[^，,。！？!?；;]{0,20}?)?'
+
+
+def _zh(verbs):
+    """A Chinese claim with one of `verbs`: done words before it (我已、我刚、已经 at a clause start), or 我 and a 了
+    after it (我帮你记下来了). 我 alone is an offer (我帮你保存？) and never a claim."""
+    verb = f'(?:{verbs})(?!的)'
+    return (rf'(?:我(?:已经?|刚刚?)|{_CLAUSE}已经?){_ZH_HELP}{verb}|'
+            rf'我{_ZH_HELP}{verb}(?:(?<=了)|[来好下掉过]{{0,2}}了|到[^，,。！？!?；;吗]{{0,12}}?了)')
+
+
 _EN_BY_ME = r"\bI(?:'ve| have| just|'ve just| have just)?\s+"
 _EN_YOURS = r'\b(?:your|the)\s+(?:trip|plan|itinerary|day|days|memory|memories|note|notes|preference|preferences)\b[^.!?]{0,40}?\b(?:has|have) been\s+'
+_EN_INTO = r'\bto your (?:trip|plan|itinerary|notes|memory|memories|preferences)\b'
 _WRITE_CLAIMS = (
     # (pattern, the kinds of write whose done status line backs it)
-    (re.compile(_ZH_BY_ME + r'(?:保存|存好|存下|收藏)(?!的)|' + _EN_BY_ME + r'(?:saved|stored)\b|' + _EN_YOURS + r'(?:saved|stored)\b', _I),
+    (re.compile(_zh('保存|存好|存下|收藏|加入|添加|加到|加进') + '|' + _EN_BY_ME + r'(?:saved|stored)\b|'
+                + _EN_BY_ME + r'(?:added|put)\b[^.!?]{0,60}?' + _EN_INTO + '|' + _EN_YOURS + r'(?:saved|stored)\b', _I),
      ('trip_save', 'memory_write')),
-    (re.compile(_ZH_BY_ME + r'(?:记下|记住|记好|备注)(?!的)|' + _EN_BY_ME + r"(?:noted|remembered|made a note)\b|\bI(?:'ll| will) remember\b|"
+    (re.compile(_zh('记下|记住|记好|备注') + '|' + _EN_BY_ME + r"(?:noted|remembered|made a note)\b|\bI(?:'ll| will) remember\b|"
                 + _EN_YOURS + r'noted\b', _I),
      ('memory_write',)),
-    (re.compile(_ZH_BY_ME + r'(?:删除|删掉|删了|清除|忘掉)(?!的)|' + _EN_BY_ME + r'(?:deleted|removed|forgotten|erased|cleared)\b|'
+    (re.compile(_zh('删除|删掉|删了|清除|忘掉') + '|' + _EN_BY_ME + r'(?:deleted|removed|forgotten|erased|cleared)\b|'
                 + _EN_YOURS + r'(?:deleted|removed|erased|cleared)\b', _I),
      ('memory_delete',)),
-    (re.compile(_ZH_BY_ME + r'(?:修改|改好|更新|改成)(?!的)|' + _EN_BY_ME + r'(?:updated|changed|edited)\b|'
+    (re.compile(_zh('修改|改好|更新|改成') + '|' + _EN_BY_ME + r'(?:updated|changed|edited)\b|'
                 + _EN_YOURS + r'(?:updated|changed|edited)\b', _I),
      ('trip_save', 'memory_write')),
 )
-# Before the claim in the same sentence, these make it a condition, an instruction or a denial.
-_NOT_A_CLAIM = re.compile(r'如果|要是|假如|之后|以后|之前|没|未|还没|别|不要|可以|能不能|是否|'
+# In the clause of the claim, before it, these make it a condition, an instruction or a denial. Only that clause: an
+# opener such as "没问题，" or "Not a problem —" is not about the claim after it.
+_CLAUSE_BREAK = re.compile(r'[，,；;：:—]')
+_NOT_A_CLAIM = re.compile(r'如果|要是|假如|之后|以后|之前|别|不要|能不能|是否|(?:没有?|未|还没有?|不)\s*$|'
                           r"\b(?:if|once|when|after|before|until|unless|not|never|nothing|make sure|can|could|would)\b|n't", _I)
+_ASKING = re.compile(r'(?:[?？]|[吗呢吧][\s。.!！]*)$')
 
 
 def write_claims(draft, request, state, route, cards):
@@ -156,13 +172,19 @@ def write_claims(draft, request, state, route, cards):
     done = {write.kind for write in state.writes if write.state == 'done'}
     problems = []
     for sentence in sentences(draft.text):
+        if _ASKING.search(sentence):
+            continue
         for pattern, kinds in _WRITE_CLAIMS:
             match = pattern.search(sentence)
-            if match and not _NOT_A_CLAIM.search(sentence[:match.start()]) and not done.intersection(kinds):
-                problems.append(Problem('unbacked_write', f'"{sentence}" says you saved, noted, changed or deleted '
-                                                          'something, but no status line says that write is done. Say '
-                                                          'only what the status lines say.', quote=sentence))
-                break
+            if not match or done.intersection(kinds):
+                continue
+            clause = _CLAUSE_BREAK.split(sentence[:match.start()])[-1]
+            if _NOT_A_CLAIM.search(clause):
+                continue
+            problems.append(Problem('unbacked_write', f'"{sentence}" says you saved, noted, changed or deleted '
+                                                      'something, but no status line says that write is done. Say '
+                                                      'only what the status lines say.', quote=sentence))
+            break
     return tuple(problems)
 
 
@@ -200,7 +222,7 @@ _HEX = re.compile(r'\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{12,}\b', _I)
 _CODE = re.compile(r'\b[A-Z]{2,}-(?=[0-9A-F]*[A-F])(?=[0-9A-F]*\d)[0-9A-F]{4,}\b|\btool\.\d+\.\d+\b|'
                    r'\b[a-z]+(?:_[a-z0-9]+)*_(?:id|ids|key|keys|ref|uuid|token|hash)\b|\b[a-z]+(?:_[a-z0-9]+){2,}\b')
 # Addresses the traveler can use, left out before looking: emails, domains, @accounts and #tags.
-_ADDRESS = re.compile(r'\S+@\S+|(?<![\w.])(?:[\w-]+\.)+[a-z]{2,}\b|[#@]\w+', _I)
+_ADDRESS = re.compile(r'(?<!\S)[^\s@]+@\S+|(?<![\w.])(?:[\w-]+\.){1,6}[a-z]{2,}\b|[#@]\w+', _I)
 
 
 def internal_ids(draft, request, state, route, cards):
@@ -213,9 +235,12 @@ def internal_ids(draft, request, state, route, cards):
             if key and any(mark in key for mark in '.-_0123456789')}
     problems = []
     for sentence in sentences(draft.text):
-        plain = _ADDRESS.sub(' ', _URL.sub(' ', sentence))
-        found = next((value for value in sorted(own) if re.search(r'(?<![\w-])' + re.escape(value) + r'(?![\w-])', plain)), None)
-        found = found or next((key for key in sorted(keys) if re.search(r'(?<![\w.-])' + re.escape(key) + r'(?![\w-])', plain)), None)
+        # Own ids and card keys in the text without links (a card key such as beijing.badaling reads like a domain);
+        # the general patterns also without emails, domains and tags, which the traveler can use.
+        linkless = _URL.sub(' ', sentence)
+        plain = _ADDRESS.sub(' ', linkless)
+        found = next((value for value in sorted(own) if re.search(r'(?<![\w-])' + re.escape(value) + r'(?![\w-])', linkless)), None)
+        found = found or next((key for key in sorted(keys) if re.search(r'(?<![\w.-])' + re.escape(key) + r'(?![\w-])', linkless)), None)
         for pattern in (_UUID, _HEX, _CODE):
             match = None if found else pattern.search(plain)
             found = found or (match.group(0) if match else None)
