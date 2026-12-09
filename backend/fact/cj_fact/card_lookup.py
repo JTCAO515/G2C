@@ -35,7 +35,7 @@ _EXTRA_CITIES = {'guangzhou': ('guangzhou', '广州', '广州市', '440100'), 'x
 class Result:
     ok: bool
     content: str      # JSON text the model reads
-    sources: tuple    # (key, title, url, checked_on) for Reply.sources
+    sources: tuple    # (key, title with the check date, url) for Reply.sources; observed_at stays None (M, #2734)
 
 
 def _topic_of(card):
@@ -116,8 +116,14 @@ def _payload(card, locale, today):
                       'text': rendered.text}
 
 
-def _sources(card, rendered):
-    return tuple((key, title, url, card.verified_on.isoformat()) for key, title, url in rendered.citations)
+def checked_title(title, checked, locale):
+    """A source title carrying the check day, the way the old chain's fact sources say it."""
+    return f'{title}（{checked}核对）' if locale == 'zh' else f'{title} (checked {checked})'
+
+
+def _sources(card, rendered, locale):
+    checked = card.verified_on.isoformat()
+    return tuple((key, checked_title(title, checked, locale), url) for key, title, url in rendered.citations)
 
 
 def _error(message, **extra):
@@ -133,7 +139,7 @@ def _not_covered(value, locale):
             f'The list I have does not cover this passport ({value}), so I will not draw a conclusion. Please confirm '
             f'with the Chinese embassy or consulate in that country, or call the National Immigration Administration '
             f'hotline 12367. Official sources: {names}.')
-    sources = tuple((f'entry.not_covered:official-{index}', row['publisher'][locale], row['url'], None)
+    sources = tuple((f'entry.not_covered:official-{index}', row['publisher'][locale], row['url'])
                     for index, row in enumerate(rules['official_fallback']))
     return Result(True, json.dumps({'status': 'not_covered', 'text': text}, ensure_ascii=False), sources)
 
@@ -188,6 +194,18 @@ def lookup(arguments, *, today, locale):
     for card in chosen[:MAX_CARDS]:
         rendered, payload = _payload(card, locale, today)
         cards.append(payload)
-        sources += _sources(card, rendered)
+        sources += _sources(card, rendered, locale)
     return Result(True, json.dumps({'status': 'found', 'cards': cards, 'more': max(0, len(chosen) - MAX_CARDS)},
                                    ensure_ascii=False), sources)
+
+
+def call(arguments, today, locale='en'):
+    """The tool entry point for the new chain's ToolPort: (ok, payload). Never raises; payload is plain JSON data."""
+    try:
+        result = lookup(arguments, today=today, locale=locale if locale in ('zh', 'en') else 'en')
+    except (FactFailure, OSError, ValueError):
+        return False, {'error': 'The reviewed facts are not available right now. Answer without them and say what '
+                                'you could not confirm.'}
+    payload = json.loads(result.content)
+    payload['sources'] = [{'key': key, 'title': title, 'url': url} for key, title, url in result.sources]
+    return result.ok, payload

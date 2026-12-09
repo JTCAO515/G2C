@@ -44,7 +44,7 @@ def test_entry_rules_one_policy_type_at_a_time():
     result, body = call(topic='entry.visa_free', passport='Chile')
     assert [card['key'] for card in body['cards']] == ['entry.visa_free.unilateral']
     assert '30 天' in body['cards'][0]['text'] and '核实于 2026-12-08' in body['cards'][0]['text']
-    assert all(url.startswith('https://') and checked == '2026-12-08' for _, _, url, checked in result.sources)
+    assert all(url.startswith('https://') and title.endswith('（2026-12-08核对）') for _, title, url in result.sources)
     _, body = call(topic='entry.transit', passport='智利')
     assert [card['key'] for card in body['cards']] == ['entry.transit.240h']
     _, body = call(topic='entry.visa_free', passport='AL')
@@ -109,3 +109,18 @@ def test_a_bad_call_from_code_is_an_error():
         lookup({'topic': 'payment'}, today='2026-12-09', locale='zh')
     with pytest.raises(FactFailure):
         lookup({'topic': 'payment'}, today=TODAY, locale='fr')
+
+
+def test_call_never_raises_and_returns_plain_data():
+    ok, payload = card_lookup.call({'topic': 'payment', 'city': 'Beijing'}, TODAY)
+    assert ok and payload['status'] == 'found' and json.loads(json.dumps(payload)) == payload
+    assert payload['sources'] and all(source['title'].endswith('(checked 2026-12-07)') for source in payload['sources'])
+    for bad in ('payment', None, {'topic': 'nope'}, {'topic': 'payment', 'city': ['x']}):
+        ok, payload = card_lookup.call(bad, TODAY, 'zh')
+        assert not ok and 'error' in payload
+    ok, payload = card_lookup.call({'topic': 'payment'}, '2026-12-09')
+    assert not ok and 'not available' in payload['error']
+    from unittest import mock
+    with mock.patch('cj_fact.card_lookup._catalogue', side_effect=OSError('disk')):
+        ok, payload = card_lookup.call({'topic': 'payment'}, TODAY)
+    assert not ok and 'not available' in payload['error']
