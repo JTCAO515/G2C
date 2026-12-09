@@ -6,10 +6,14 @@ the switch (switch.py).
 """
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
+import hashlib
+import json
 
 ROLES = ('traveler', 'lio')
 # What a write (save a trip, write or delete a memory) can report to the model (#2654, #2656).
-WRITE_STATES = ('submitted_unknown', 'done', 'failed', 'stopping')
+# proposed: a change was drawn up and waits for the traveler to confirm it; nothing is changed yet (P4 #2644).
+WRITE_STATES = ('submitted_unknown', 'done', 'failed', 'stopping', 'proposed')
+WRITE_KINDS = ('trip_save', 'memory_write', 'memory_delete')
 ORIGINS = ('stated', 'inferred', 'system')
 EFFORTS = ('low', 'high', 'max')
 
@@ -70,10 +74,28 @@ class WriteStatus:
     kind: str  # 'trip_save' | 'memory_write' | 'memory_delete' | ...
     label: str  # what it is about in the traveler's words; never an internal identifier
     state: str
+    reason: str = ''  # why it failed, in the traveler's words (P4's not_saved reasons); never an internal code
 
     def __post_init__(self):
         if self.state not in WRITE_STATES:
             raise ValueError('write state')
+
+
+@dataclass(frozen=True)
+class WriteAction:
+    """One write the program makes for the traveler (#2690): save a trip, write or delete a memory. The model only
+    proposes; code builds the action with `write_action` and hands it to the WritePort.
+
+    `key` is the idempotency key: account, message id, kind and `target`, the stable thing written (a trip day, a memory
+    entry key) chosen by code. The same message sent again (same account and message_id, as a client does on a weak
+    network) makes the same key even if the model words the payload differently the second time; the port keeps one
+    write per key, and the first payload stands. `payload` is JSON text with sorted keys. Neither `key`, `target` nor
+    `payload` ever reaches the model: what it sees is the WriteStatus line."""
+    kind: str  # 'trip_save' | 'memory_write' | 'memory_delete'
+    label: str  # the WriteStatus label: the object in the traveler's words
+    target: str  # what is written, as code names it: 'trip:2026-12-10', 'memory:diet.allergy'
+    payload: str
+    key: str
 
 
 @dataclass(frozen=True)
@@ -191,13 +213,15 @@ class Problem:
     code: str
     message: str  # the specific error, written for the model that will retry
     severity: str = 'retry'  # 'retry' | 'block'
-    effort: str | None = None  # retry at this thinking effort (an empty answer goes down a level)
+    effort: str | None = None  # retry at this level, or 'down' for one level below the failed attempt (#2655)
+    quote: str | None = None  # the exact sentence of the draft the problem is about; a trimmable one can be cut out
 
 
 @dataclass(frozen=True)
 class CheckResult:
     key: str
     problems: tuple = ()  # Problem
+    mode: str = 'enforce'  # 'enforce' | 'observe' (verify.MODES)
 
     @property
     def passed(self):
@@ -212,13 +236,26 @@ class Draft:
     finish: str = 'stop'
     tool_names: tuple = ()  # the tools that really ran, in order
     transcript: tuple = ()  # the tool rounds of this attempt (assistant and tool messages), kept for a retry
+    evidence: tuple = ()  # what every successful lookup of this turn returned (all attempts): the checks' evidence
+    show: tuple = ()  # ShowCard the answer offers to a third party (#2662); checked by share_safe
+
+
+@dataclass(frozen=True)
+class ShowCard:
+    """A card the traveler shows to someone in China (#2655). `zh` is what the other person reads; `gloss` tells the
+    traveler, in their language, what the card is for; `original` is the traveler's own message, word for word. Nothing
+    else about the traveler goes on a card: it is read by a third party (#2656 share_safe). #2662 draws it."""
+    kind: str  # 'ask'
+    zh: str
+    gloss: str
+    original: str = ''
 
 
 @dataclass(frozen=True)
 class Reply:
     text: str
     sources: tuple = ()  # Source
-    cards: tuple = ()  # reserved for #2662
+    cards: tuple = ()  # ShowCard; #2662 draws them
     conservative: bool = False
 
 
@@ -232,3 +269,17 @@ class TurnResult:
     @property
     def handled(self):
         return self.kind == 'reply'
+
+
+def write_action(request, kind, label, target, payload):
+    """The WriteAction for writing `payload` (a JSON-able dict) to `target`, asked for by this message. The key hashes
+    the account, the message id, the kind and the target, never the payload: a resent message makes the same key even
+    when the payload comes out different, and a different message or target makes a new one."""
+    if kind not in WRITE_KINDS:
+        raise ValueError('write kind')
+    if not target:
+        raise ValueError('write target')
+    text = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+    key = hashlib.sha256(json.dumps([request.account, request.message_id, kind, target], ensure_ascii=False)
+                         .encode('utf-8', 'surrogatepass')).hexdigest()
+    return WriteAction(kind, label, target, text, key)

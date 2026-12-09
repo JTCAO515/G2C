@@ -476,3 +476,26 @@ def lead(keys, text, locale):
         if key in keys:
             out += [line for line in ([LINES[key][locale]] if key in LINES else _old_lines(key, given, locale)) if line not in out]
     return '\n'.join(out)
+
+
+# --- the answer to a lost-passport question the gate gives no lead for (#2661 S-4) --------------------------------
+# "如果护照丢了怎么办" is no emergency now, so no reviewed line leads the answer; the model's own answer must still
+# say the two steps that cannot be skipped: report it to the police, and go to the embassy or consulate.
+_HOW_TO_PREVENT = _r(r'预防|防止|避免|以免|免得|怎么防|如何防', r'\b(?:prevent\w*|avoid\w*|keep\w* (?:it )?safe)\b')
+_ANSWER_KINDS = ('lost_documents',)
+
+
+def answer_lacks(question, answer, kinds=_ANSWER_KINDS):
+    """The reviewed lines (in the answer's language, zh or en) whose essential the answer leaves out, for a question
+    about one of these kinds, asked as a what-if, that the gate gives no lead for. () when the gate leads with the lines
+    itself, when the question asks how to prevent it, or when the answer says each step (not negated: "不用报警" does not count)."""
+    old, plain = _old_text(question), normalize(question)
+    # Only a what-if ("如果", "万一", "if I lose"): a loss in the past ("去年护照丢过") asks something else.
+    if set(kinds) & set(recognise(question)) or _HOW_TO_PREVENT.search(plain) or not _WHAT_IF.search(plain):
+        return ()
+    locale = 'zh' if re.search('[\u4e00-\u9fff]', answer or question) else 'en'
+    missing = []
+    for requirement in lio_safety.REQUIREMENTS:
+        if requirement.key in kinds and lio_safety._applies(requirement, old):
+            missing += [line[locale] for pattern, line in requirement.essentials if not lio_safety._present(pattern, answer)]
+    return tuple(dict.fromkeys(missing))

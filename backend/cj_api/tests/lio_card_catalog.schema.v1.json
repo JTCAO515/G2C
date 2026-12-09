@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "g2c:lio-card-catalog.cards.1",
+  "title": "Lio card catalogue cards.1 (#2836): the cards a new-chain reply may carry",
+  "description": "Shape only. cards.py also checks what a schema cannot: no control, zero-width, bidi or separator characters in one-line fields (emoji joiners and selectors pass), ask.original unchanged by failure.masked (it has no other rule), a real calendar date in 2000-2099, a URL port of 1-65535. Every card cards.py lets through also passes this schema (a test).",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "zh",
+        "gloss"
+      ],
+      "properties": {
+        "kind": {
+          "const": "ask"
+        },
+        "zh": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[^\\s](.*[^\\s])?$|^[^\\s]$"
+        },
+        "gloss": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[^\\s](.*[^\\s])?$|^[^\\s]$"
+        },
+        "original": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "destination_zh"
+      ],
+      "properties": {
+        "kind": {
+          "const": "driver"
+        },
+        "destination_zh": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[^\\s](.*[^\\s])?$|^[^\\s]$"
+        },
+        "address_zh": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[^\\s](.*[^\\s])?$|^[^\\s]$"
+        },
+        "landmark": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[^\\s](.*[^\\s])?$|^[^\\s]$"
+        },
+        "pickup_note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[^\\s](.*[^\\s])?$|^[^\\s]$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "title",
+        "url",
+        "observed_at"
+      ],
+      "properties": {
+        "kind": {
+          "const": "source"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[^\\s](.*[^\\s])?$|^[^\\s]$"
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^https://([a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,}(:[0-9]{1,5})?(/\\S*)?$"
+        },
+        "observed_at": {
+          "type": "string",
+          "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$",
+          "maxLength": 10
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "steps"
+      ],
+      "properties": {
+        "kind": {
+          "const": "steps"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[^\\s](.*[^\\s])?$|^[^\\s]$"
+          }
+        },
+        "destination_zh": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[^\\s](.*[^\\s])?$|^[^\\s]$"
+        }
+      }
+    }
+  ]
+}

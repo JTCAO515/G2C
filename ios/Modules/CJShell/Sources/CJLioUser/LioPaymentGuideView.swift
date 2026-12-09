@@ -58,11 +58,11 @@ private struct LioPaymentFailuresView: View {
                             Link(destination: source.url) {
                                 Label(language.text("Source: ", "来源：") + source.name, systemImage: "arrow.up.right")
                                     .font(.footnote)
-                                    .foregroundStyle(LioTheme.inkSecondary)
                                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                     .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
+                            .lioExternalLink()
                             .accessibilityIdentifier("lio.payment.failure-source." + item.id)
                         }
                     }

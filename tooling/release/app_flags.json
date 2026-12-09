@@ -158,7 +158,8 @@
     { "setting": "G2C_SIGN_IN_A_ENABLED", "plist": "G2CSignInAEnabled" },
     { "setting": "G2C_APPLE_REVOCATION_ENABLED", "plist": "G2CAppleRevocationEnabled" },
     { "setting": "G2C_SPLASH_E_ENABLED", "plist": "G2CSplashEEnabled" },
-    { "setting": "G2C_SIGN_IN_HANDOFF_ENABLED", "plist": "G2CSignInHandoffEnabled" }
+    { "setting": "G2C_SIGN_IN_HANDOFF_ENABLED", "plist": "G2CSignInHandoffEnabled" },
+    { "setting": "G2C_JOURNEY_ENABLED", "plist": "G2CJourneyEnabled" }
   ],
   "release": {
     "about": "The TestFlight build tooling/release/build_app.py makes. The coordinating thread updates build, previous and on before each release; turning a flag on for a build is JT's decision.",
