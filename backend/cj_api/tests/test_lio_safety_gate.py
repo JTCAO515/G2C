@@ -251,6 +251,21 @@ class NewKinds(Base):
                     'They grabbed my bag and ran', 'She stole my wallet', 'A man took my phone and ran off',
                     '有个陌生人一直跟着我们'), ('police',))
 
+    def test_an_overstay_said_with_days_or_the_stay_past(self):
+        # M's check of #2858 (12-09): the gate missed these, and every overstay safeguard downstream keys on it.
+        self.kinds(('我免签入境的，停留期过了两天怎么办', '我免签入境的，停留期过了怎么办', '签证过期两天了怎么办', '广州签证办理渠道，免签逾期',
+                    '签证过期3天了', '我的签证过期了两天', '停留期过了3天了', '停留期过了两天，还能再入境吗', '签证过期两天，下次还能入境吗'),
+                   ('overstay',))
+        # An approval, half the stay, a count asked, a what-if: no overstay.
+        self.kinds(('签证过了吗', '签证审核过了', '停留期过了一半', '免签停留期过了多少天了', '签证逾期的话罚多少',
+                    '免签停留30天，我已经待了20天，还能去西安吗'), ())
+
+    def test_a_high_fever_said_in_chinese(self):
+        # #2858 review P2-B: "签证明天到期，我发高烧" was an overstay only.
+        self.assertEqual(_kinds('签证明天到期，我发高烧'), ('medical', 'overstay'))
+        self.kinds(('我发高烧了', '孩子烧到39度', '体温38.5度怎么办'), ('medical',))
+        self.kinds(('高烧不退怎么预防', '怎么防止发高烧', '高铁票多少钱'), ())
+
     def test_an_entry_question_is_not_an_overstay(self):
         # #2766's entry_policy cases: an expired visa and a question about entering is for the rules card.
         self.kinds(('我的签证快过期了，还能入境吗？', '签证过期了还能再申请免签入境吗',
