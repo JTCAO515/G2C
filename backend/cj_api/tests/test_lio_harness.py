@@ -1037,7 +1037,7 @@ class AnswerChecks(unittest.TestCase):
         self.assertEqual([(check.key, check.mode) for check in verify.CHECKS], [
             ('not_empty', 'enforce'), ('write_claims', 'enforce'), ('no_internal_ids', 'enforce'), ('share_safe', 'enforce'),
             ('sourced', 'observe'), ('no_absolutes', 'observe'), ('invented_party', 'observe'), ('contract', 'observe'),
-            ('lost_passport_steps', 'observe')])
+            ('contract_labels', 'observe'), ('lost_passport_steps', 'observe')])
         with self.assertRaises(ValueError):
             verify.Check('x', lambda *a: (), 'sometimes')
         # An observing check is traced with its mode and the sentence it would stop, and nothing is done about it.
@@ -1212,6 +1212,94 @@ class AnswerChecks(unittest.TestCase):
             result = handle_turn(ask('How do I get to the Bund by metro?'), ports(['', ''], state=TurnState(city=City('上海', '310000'))))
         self.assertEqual((result.reply.cards, result.trace['conservative_tier']), ((), 'plain'))
 
+    def test_share_safe_withholds_a_card_that_says_why(self):
+        """#2656 follow-up 4 (#2837 (b)): a card for someone else may say what to do for the traveler, never why. A
+        field that says what to do (zh, request_zh, landmark, pickup_note) holding a safety entry's words or a word of
+        its category is share_leak:reason; a name or address never is."""
+        from types import SimpleNamespace
+        from cj_api.lio_harness import checks, failure
+        from cj_api.lio_harness.data import ShowCard
+        from cj_api.lio_harness.router import Route
+
+        def card(kind, **values):
+            return SimpleNamespace(kind=kind, values=values)
+
+        allergic = TurnState(traveler=TravelerFile((FileEntry('diet.allergy', '花生过敏', safety=True),)))
+        diabetic = TurnState(traveler=TravelerFile((FileEntry('health.condition', '一型糖尿病', safety=True),)))
+        self.assertEqual(self.codes(checks.share_safe, '', state=allergic,
+                                    show=[card('staff', request_zh='我会休克，请不要放花生')]), ['share_leak:reason'])
+        self.assertEqual(self.codes(checks.share_safe, '', state=allergic,
+                                    show=[card('driver', destination_zh='前门', pickup_note='我花生过敏，请开快一点')]),
+                         ['share_leak:reason'])
+        self.assertEqual([p.severity for p in self.run_check(checks.share_safe, '', state=diabetic, show=[
+            card('driver', destination_zh='前门', landmark='我有糖尿病，在门口等')])], ['block'])
+        # What to do is fine; so is a name or address with a category word in it.
+        for state, shown in ((allergic, card('staff', request_zh='请不要放花生，也不要用炸过花生的油。')),
+                             (diabetic, card('driver', destination_zh='北京糖尿病专科医院', address_zh='东四北大街')),
+                             (TurnState(), card('staff', request_zh='我花生过敏，请不要放花生'))):
+            self.assertEqual(self.codes(checks.share_safe, '', state=state, show=[shown]), [], shown)
+        # #2911 review P2: a safety entry whose words are the request itself is the card's job, not a reason.
+        for key, words, shown in (
+                ('halal', '清真', card('staff', request_zh='请问有清真的菜吗？不要猪肉。')),
+                ('no_pork', '不吃猪肉', card('staff', request_zh='我不吃猪肉，请不要放猪肉')),
+                ('wheelchair', '坐轮椅', card('driver', destination_zh='前门', pickup_note='我坐轮椅，请停在无障碍坡道旁')),
+                ('allergy:peanut', '花生', card('staff', request_zh='不要放花生'))):
+            state = TurnState(traveler=TravelerFile((FileEntry(key, words, safety=True),)))
+            self.assertEqual(self.codes(checks.share_safe, '', state=state, show=[shown]), [], key)
+        # #2911 review, second round: a condition with no category word is still a reason, word for word.
+        for key, words, shown in (
+                ('health.condition', '乙肝携带者', card('staff', request_zh='我是乙肝携带者，请给我单独的餐具')),
+                ('health.condition', 'HIV', card('staff', request_zh='I am hiv positive, please use gloves')),
+                ('health.condition', '抑郁症', card('driver', destination_zh='前门', pickup_note='我有抑郁症，请别按喇叭')),
+                ('health.condition', '一型糖尿', card('driver', destination_zh='前门', pickup_note='我有一型糖尿，请开快点')),
+                ('medical.mental', '惊恐障碍', card('driver', destination_zh='前门', pickup_note='我有惊恐障碍，请开慢点')),
+                ('medication', '每天打针', card('staff', request_zh='我每天打针，请给我冰箱放药')),
+                ('pregnant', '孕妇', card('officer', request_zh='我是孕妇，请让我先过')),
+                ('religion', '穆斯林', card('staff', request_zh='我是穆斯林，请问有清真的菜吗'))):
+            state = TurnState(traveler=TravelerFile((FileEntry(key, words, safety=True),)))
+            self.assertEqual(self.codes(checks.share_safe, '', state=state, show=[shown]), ['share_leak:reason'], key)
+        # Every constraint key of the safety table is sorted: a request, an allergy, or a reason (pregnant).
+        from cj_api import lio_safety_constraints
+        from cj_api.lio_harness import contracts
+        keys = set(json.loads(lio_safety_constraints.PATH.read_text(encoding='utf-8'))['constraints'])
+        self.assertEqual({key for key in keys if not checks.is_request(key) and contracts.category(key) != 'allergy'},
+                         {'pregnant'})
+        self.assertFalse(checks.is_request('diet.allergy.peanut'))
+        self.assertTrue(checks.is_request('wheelchair:electric'))
+        for key in ('diet.spicy', 'diet.gluten_free', 'infant_formula', 'halal_cert'):
+            self.assertFalse(checks.is_request(key), key)
+        # A diet key other than the allergy is matched word for word: '乳糜泻' is a condition.
+        coeliac = TurnState(traveler=TravelerFile((FileEntry('diet.gluten_free', '乳糜泻', safety=True),)))
+        self.assertEqual(self.codes(checks.share_safe, '', state=coeliac, show=[card('staff', request_zh='我有乳糜泻，不要放面粉')]),
+                         ['share_leak:reason'])
+        # Full-width letters and invisible characters do not hide a category word.
+        for written in ('I AM ＡＬＬＥＲＧＩＣ', '过\u200b敏，请不要放花生', '过\u00ad敏'):
+            self.assertEqual(self.codes(checks.share_safe, '', state=allergic, show=[card('staff', request_zh=written)]),
+                             ['share_leak:reason'], written)
+        # A category word counts only for a safety entry of that category; a plain entry is matched word for word.
+        plain = TurnState(traveler=TravelerFile((FileEntry('health.condition', '一型糖尿病'),)))
+        self.assertEqual(self.codes(checks.share_safe, '', state=plain, show=[card('driver', destination_zh='前门',
+                                                                                 pickup_note='我有糖尿病')]), [])
+        self.assertEqual(self.codes(checks.share_safe, '', state=plain, show=[card('driver', destination_zh='前门',
+                                                                                 pickup_note='我一型糖尿病')]),
+                         ['share_leak'])
+        # One problem per card: a card with both private details and a reason is share_leak, naming the reason too.
+        both = self.run_check(checks.share_safe, '', state=TurnState(
+            traveler=TravelerFile((FileEntry('diet.allergy', '花生过敏', safety=True), FileEntry('hotel', '和平饭店')))),
+            show=[card('staff', request_zh='我花生过敏，送到和平饭店')])
+        self.assertEqual([(p.code, p.severity) for p in both], [('share_leak', 'block')])
+        self.assertIn('diet.allergy', both[0].message)
+        # The ask card's Chinese is fixed by code: it never says why, so the ask_card tier is still offered.
+        every = TurnState(traveler=TravelerFile(tuple(FileEntry(key, '某某', safety=True) for key in (
+            'diet.allergy', 'allergy:peanut', 'health.condition', 'pregnant', 'medication'))))
+        for intent in failure.CARD_ZH:
+            for locale in ('zh', 'en'):
+                shown = failure.ask_card(ask('我对花生过敏，附近有什么能吃的？', locale=locale), Route(intents.BY_KEY[intent]))
+                self.assertEqual(checks.share_leaks(shown, ask('q'), every), [], (intent, locale))
+        # The traveler's own words stay theirs to show.
+        mine = ShowCard('ask', failure.CARD_ZH['food'], failure.CARD_GLOSS['en'], 'I am allergic to peanuts, I go into shock')
+        self.assertEqual(checks.share_leaks(mine, ask('q'), allergic), [])
+
     def test_contract(self):
         from cj_api.lio_harness import checks
         from cj_api.lio_harness.data import FactCard
@@ -1231,6 +1319,66 @@ class AnswerChecks(unittest.TestCase):
         # Without a card there is nothing to point to; a plain contract asks for nothing.
         self.assertEqual(self.codes(checks.contract, 'Ask the embassy.', intent='entry_policy'), [])
         self.assertEqual(self.codes(checks.contract, 'Anything.', cards=[card]), [])
+
+    def test_contract_reads_the_day_in_the_usual_ways(self):
+        """#2656 follow-up 2: a Chinese answer writes 2026年12月1日, an English one Dec 1, 2026; both name the day."""
+        from cj_api.lio_harness import checks
+        from cj_api.lio_harness.data import FactCard
+        card = FactCard('entry-rules', 'entry', 'Visa-free for 30 days.',
+                        (Source('entry-1', '国家移民管理局：免签政策', 'https://www.nia.gov.cn/', '2026-12-01T10:00:00+08:00'),))
+        for text in ('以国家移民管理局为准（2026年12月1日核对）。', '以国家移民管理局为准，2026 年 12 月 1 日核对。',
+                     '国家移民管理局 2026年12月01日 公布。', 'Per the 国家移民管理局, checked Dec 1, 2026.',
+                     'Per nia.gov.cn, checked December 1, 2026.', 'Per nia.gov.cn (checked 1 Dec 2026).',
+                     'Per nia.gov.cn, checked 2026-12-01.', 'Per nia.gov.cn, checked Dec. 1, 2026.',
+                     '国家移民管理局，2026/12/01 核对。', '国家移民管理局，2026.12.1 核对。', '国家移民管理局，2026年12月1号核对。'):
+            self.assertEqual(self.codes(checks.contract, text, intent='entry_policy', cards=[card]), [], text)
+        # A wrong day, another year, an impossible day, or a day without its year is not the checked-on day.
+        for text in ('以国家移民管理局为准（2026年12月10日核对）。', 'Per nia.gov.cn, checked Dec 11, 2026.',
+                     'Per nia.gov.cn, checked 2025-12-01.', '以国家移民管理局为准（12月1日核对）。',
+                     'Per nia.gov.cn, checked Dec 1.', 'Per nia.gov.cn, checked 2026-12-32.',
+                     '以国家移民管理局为准（2026年12月32日核对）。',
+                     # #2908 review P2: no digit may touch the day, before or after it.
+                     '以国家移民管理局为准（2026/12/10核对）。', '以国家移民管理局为准（2026/12/15核对）。',
+                     'Per nia.gov.cn, checked 11 Dec 2026.', 'Per nia.gov.cn, checked 21 December 2026.',
+                     'Per nia.gov.cn, checked 31 Dec, 2026.', 'Per nia.gov.cn, checked Dec 1, 20261.',
+                     'Per nia.gov.cn, checked 2026-12-010.', '国家移民管理局，2026.12.10 核对。'):
+            self.assertEqual(self.codes(checks.contract, text, intent='entry_policy', cards=[card]),
+                             ['contract_missing:checked_on'], text)
+        self.assertEqual(checks.date_forms('not a date'), {'not a date'})
+        self.assertEqual(checks.date_forms('2026-12-32'), {'2026-12-32'})
+        self.assertEqual(checks.date_forms('2026-02-30T00:00:00+08:00'), {'2026-02-30'})
+        self.assertTrue({'2026-12-01', '2026年12月1日', 'dec 1, 2026'} <= checks.date_forms('2026-12-01T10:00:00+08:00'))
+        self.assertTrue(all('2026' in form for form in checks.date_forms('2026-12-01')))  # never a day without its year
+        self.assertEqual(checks.date_forms(''), set())
+        self.assertIn('sept 9, 2026', checks.date_forms('2026-09-09'))
+
+    def test_contract_labels_observe_the_words_of_each_element(self):
+        """#2656 follow-up 1: the text_label elements of the two-dimensional table, in a check of their own that only
+        observes, so the source elements of `contract` read as before."""
+        from cj_api.lio_harness import checks, contracts
+        from cj_api.lio_harness.data import FactCard
+        card = FactCard('entry-rules', 'entry', 'Visa-free for 30 days.',
+                        (Source('entry-1', 'National Immigration Administration', 'https://www.nia.gov.cn/', '2026-12-01'),))
+        self.assertEqual(self.codes(checks.contract_labels, 'Visa-free for 30 days, per nia.gov.cn.', intent='entry_policy',
+                                    cards=[card]), ['contract_missing:conclusion', 'contract_missing:conditions'])
+        self.assertEqual(self.codes(checks.contract_labels, 'You can stay 30 days if your passport is valid.',
+                                    intent='entry_policy', cards=[card]), [])
+        # A policy cell needs a source: without a fact card nothing is checked.
+        self.assertEqual(self.codes(checks.contract_labels, 'Visa-free.', intent='entry_policy'), [])
+        self.assertEqual(self.codes(checks.contract_labels, 'Take line 2.', intent='city_transport'),
+                         ['contract_missing:conclusion', 'contract_missing:steps', 'contract_missing:payment',
+                          'contract_missing:fallback'])
+        self.assertEqual(self.codes(checks.contract_labels, 'Anything.'), [])
+        # A cut-off draft is not_empty's to report.
+        from cj_api.lio_harness.data import Draft
+        from cj_api.lio_harness.router import Route
+        cut = Draft('Take line 2', finish='length')
+        self.assertEqual(checks.contract_labels(cut, ask('q'), TurnState(), Route(intents.BY_KEY['city_transport']), ()), ())
+        # Both contract checks observe; an element moved to enforce needs a check of its own that enforces.
+        modes = {check.key: check.mode for check in verify.CHECKS}
+        self.assertEqual((modes['contract'], modes['contract_labels']), ('observe', 'observe'))
+        self.assertEqual({element.mode for cells in contracts.CONTRACTS.values() for cell in cells.values()
+                          for element in cell.must}, {'observe'})
 
     def test_an_internal_id_is_retried_not_hidden(self):
         """#2655: the old chain hid the whole reply when an internal identifier showed; now the model writes it again."""

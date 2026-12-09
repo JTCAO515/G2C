@@ -54,6 +54,7 @@ CHECKS = (
     Check('no_absolutes', checks.no_absolutes, 'observe'),
     Check('invented_party', checks.invented_party, 'observe'),
     Check('contract', checks.contract, 'observe'),
+    Check('contract_labels', checks.contract_labels, 'observe'),
     Check('lost_passport_steps', safety_checks.lost_passport_steps, 'observe'),
 )
 

@@ -185,6 +185,15 @@ def test_an_alert_that_cannot_be_written_changes_nothing_of_the_call(tmp_path, c
 def test_the_configured_key_is_never_logged_as_a_code(tmp_path, caplog, capsys):
     """Whatever form the installed key has, a supplier echoing it where the code belongs gets `<other>`."""
     assert provider_error_code(json.dumps(dict(error=dict(code=KEY))).encode()) in (KEY, '<other>')
+    # ...nor its body without the prefix, nor a long piece of it, nor either in another letter case or inside more.
+    body = KEY.split('-', 1)[1]
+    long_key = 'dsk-' + 'Abc0123456789defXYZ' * 2
+    for key, code in ((KEY, body), (KEY, body.upper()), (KEY, 'Bad.' + KEY), (KEY, 'x' + body + 'y'),
+                      (long_key, long_key[4:24]), (long_key, long_key.upper()), (long_key, 'E.' + long_key[10:30].lower())):
+        assert provider._carries_key(code, key), (key, code)
+    for key, code in ((KEY, 'Arrearage'), (KEY, 'InvalidApiKey'), (long_key, 'Throttling.RateQuota'), ('', 'Arrearage'),
+                      (None, 'Arrearage'), ('k', 'invalid_api_key'), ('sk-ab', 'ab_not_found')):
+        assert not provider._carries_key(code, key), (key, code)
     for _ in range(3):
         error, lines, _ = rejected(tmp_path / str(_), 401, json.dumps(dict(error=dict(code=KEY, message=MESSAGE))).encode(), caplog)
     assert lines[-1].endswith('http_status=401 provider_code=<other>')
@@ -192,12 +201,15 @@ def test_the_configured_key_is_never_logged_as_a_code(tmp_path, caplog, capsys):
 
 
 class Reader:
-    def __init__(self, *chunks, hang=False):
-        self.chunks, self.hang = list(chunks), hang
+    def __init__(self, *chunks, hang=False, stall=0.0):
+        self.chunks, self.hang, self.stall = list(chunks), hang, stall
 
     async def read(self, size):
         if self.chunks:
             return self.chunks.pop(0)
+        if self.stall:
+            import time
+            time.sleep(self.stall)  # the event loop itself is held, as under load: no timer fires meanwhile
         if self.hang:
             await asyncio.sleep(3600)
         return b''
@@ -218,12 +230,12 @@ class Writer:
         self.aborted = True
 
 
-def wire(monkeypatch, *chunks, hang=False, timeout_seconds=30.0):
+def wire(monkeypatch, *chunks, hang=False, timeout_seconds=30.0, stall=0.0):
     """Drive the real socket path against a canned HTTP response."""
     writer = Writer()
 
     async def connect(host, port, **options):
-        return Reader(*chunks, hang=hang), writer
+        return Reader(*chunks, hang=hang, stall=stall), writer
     monkeypatch.setattr(asyncio, 'open_connection', connect)
     observation = {}
 
@@ -282,7 +294,21 @@ def test_reading_the_body_stops_at_the_calls_own_deadline_and_the_rejection_stan
     elapsed = time.monotonic() - started
     assert error.reason == 'wire_status'
     assert observation['provider_code'] == '-'
-    assert elapsed < 0.5, elapsed
+    # Cut by the call's deadline (0.5 s), not by the body window: well under the window, with room for a slow machine.
+    assert elapsed < 1.0 < provider.PROVIDER_ERROR_BODY_SECONDS, elapsed
+
+
+def test_a_read_carried_past_the_deadline_is_still_the_rejection_it_was(monkeypatch):
+    """Review of #2925: with the event loop held while the body is read, the call's deadline passes before the body
+    window can end the read, and the timeout took the place of the status rejection (wire_timeout for wire_status)."""
+    for stall in (0.15, 0.7):
+        error, observation = wire(monkeypatch, http(400, json.dumps(ARREARS).encode())[:80], hang=True,
+                                  timeout_seconds=0.5, stall=stall)
+        assert (error.reason, error.args) == ('wire_status', ('M4 model response rejected; billing unknown',)), stall
+        assert observation['http_status'] == 400 and observation.get('provider_code', '-') == '-'
+    # A deadline that passes before any status is seen is the timeout it always was.
+    writer_only = wire(monkeypatch, b'HTTP/1.1 4', hang=True, timeout_seconds=0.2)
+    assert writer_only[0].reason == 'wire_timeout'
 
 
 def test_an_accepted_response_is_read_as_before(monkeypatch):

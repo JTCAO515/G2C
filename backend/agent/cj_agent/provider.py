@@ -503,6 +503,17 @@ _provider_code_streak={}  # supplier name -> [code, calls in a row]
 _provider_code_lock=threading.Lock()
 
 
+def _carries_key(code,key):
+    """The code holds the installed key, the part of it after its prefix, or sixteen characters in a row of it,
+    whatever the letter case: then it is no code. A key under eight characters is no key and matches nothing (a
+    one-letter fixture key is in every word)."""
+    if type(key) is not str or len(key)<8:return False
+    code,key=code.casefold(),key.casefold()
+    body=key.split('-',1)[1] if '-' in key else key
+    if key in code or len(body)>=8 and body in code:return True
+    return any(key[start:start+16] in code for start in range(0,max(0,len(key)-15)))
+
+
 def provider_error_code(body):
     """The supplier's error code in a rejected response body: `error.code` (DashScope compatible mode, DeepSeek) or a
     top-level `code` (DashScope native). '-' when there is none or the body is not a JSON object; '<other>' when
@@ -566,6 +577,7 @@ async def _m4_wire(config,raw,guard,observation=None,*,send_under_fence=None):
     loop=asyncio.get_running_loop();deadline=loop.time()+config.timeout_seconds
     writer=None
     read_wait=0.0
+    rejected=False  # #2799: the status has said no; what is raised from here on is that, whatever reading its body does
     supplier=m4_supplier(config)
     if supplier is None:raise ProviderFailed('fixed M4 supplier required')
     try:
@@ -602,6 +614,7 @@ async def _m4_wire(config,raw,guard,observation=None,*,send_under_fence=None):
                 elif isinstance(event,h11.Response):
                     if observation is not None:observation['http_status']=event.status_code
                     if not headers and event.status_code!=200 and observation is not None:
+                        rejected=True
                         observation['provider_code']=await _rejected_response_code(connection,reader,deadline)
                     if headers or event.status_code!=200:raise _M4Rejection('wire_status','M4 model response rejected; billing unknown')
                     fields={}
@@ -624,6 +637,9 @@ async def _m4_wire(config,raw,guard,observation=None,*,send_under_fence=None):
                     return
                 else:raise _M4Rejection('wire_incomplete','M4 response incomplete')
     except TimeoutError:
+        # The call's deadline passed while the body of a rejected response was being read (a stalled event loop can
+        # carry the read past it): the outcome is the rejection the status already was, not a timeout.
+        if rejected:raise _M4Rejection('wire_status','M4 model response rejected; billing unknown') from None
         raise _M4Rejection('wire_timeout','M4 total transport outcome unknown') from None
     except ssl.SSLError:
         raise _M4Rejection('wire_tls','M4 total transport outcome unknown') from None
@@ -1284,7 +1300,7 @@ class MeteredDashScopeProvider:
             raise ProviderUnknown('M4 original model outcome unknown') from None
         finally:
             # #2799: the configured key is never a code, whatever its form.
-            if type(observation.get('provider_code')) is str and self.config.api_key and self.config.api_key in observation['provider_code']:
+            if type(observation.get('provider_code')) is str and _carries_key(observation['provider_code'],self.config.api_key):
                 observation['provider_code']='<other>'
             if 'sent_at' in observation:
                 sent=observation['sent_at']
