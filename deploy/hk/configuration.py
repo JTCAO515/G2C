@@ -103,7 +103,10 @@ LIO_SWITCHES=frozenset({
     'CJ_LIO_ENTRY_RULES',
     # #2633: a factual question inside an ongoing plan goes to the answer path (lio_planning_consult; worker only; only
     # '0' or '1', anything else fails the turn). Registered only: absent stays off.
-    'CJ_LIO_PLANNING_CONSULT_ANSWER'})
+    'CJ_LIO_PLANNING_CONSULT_ANSWER',
+    # #2437: a consult that names a city has it resolved before the answer (lio_consult_city; worker only; only '0' or
+    # '1', anything else fails the turn). Registered only: absent stays off.
+    'CJ_LIO_CONSULT_CITY'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.
