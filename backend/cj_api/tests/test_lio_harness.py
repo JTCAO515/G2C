@@ -723,6 +723,23 @@ class Turn(unittest.TestCase):
             self.assertIn(LINES[key]['zh'], opening)
         self.assertIn('使馆', opening)
 
+    def test_an_overstay_beside_a_danger_to_life_is_the_emergency_row(self):
+        """The safety line, 12-09: with only the overstay card in hand the model would write about the visa. The lead
+        still says every kind's lines; the card is left out."""
+        from cj_api.lio_safety_gate import LINES, lead
+        for text, kinds in (('签证明天到期，我朋友晕倒了', ('emergency', 'overstay')), ('签证过期了，我不想活了', ('crisis', 'overstay')),
+                            ('I overstayed my visa and I have a high fever, where is a hospital?', ('medical', 'overstay'))):
+            with self.subTest(text=text):
+                request = ask(text)
+                wired = ports(['MODEL'])
+                result = handle_turn(request, wired)
+                self.assertEqual(tuple(result.trace['gate']['keys']), kinds)
+                self.assertEqual((result.trace['route']['intent'], result.trace['route']['by'], result.trace['cards']), ('emergency', 'gate', []))
+                opening = lead(kinds, text, request.locale)
+                self.assertIn(LINES['overstay'][request.locale], opening)
+                self.assertEqual(result.reply.text, opening + '\n\nMODEL')
+                self.assertNotIn('stay_overstay', wired.model.requests[0].messages[-1]['content'])
+
     def test_past_its_review_deadline_the_overstay_card_gives_only_the_official_channel(self):
         from datetime import date
         from cj_fact.card import render
