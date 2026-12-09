@@ -242,6 +242,8 @@ public enum JourneyV1 {
         case null
         case bool(Bool)
         case int(Int)
+        /// A JSON number that is not an integer (a coordinate), kept as the exact token it was read as.
+        case number(String)
         case string(String)
         case array([Value])
         case object([String: Value])
@@ -258,8 +260,7 @@ public enum JourneyV1 {
             case .boolean(let flag): self = .bool(flag)
             case .string(let text): self = .string(text)
             case .number(let token):
-                guard let number = Int(token), String(number) == token else { throw TripFailure.invalidResponse }
-                self = .int(number)
+                if let number = Int(token), String(number) == token { self = .int(number) } else { self = .number(token) }
             case .array(let values): self = .array(try values.map(Value.init))
             case .object(let values): self = .object(try values.mapValues(Value.init))
             }
@@ -273,6 +274,7 @@ public enum JourneyV1 {
             case .null: return "null"
             case .bool(let flag): return flag ? "true" : "false"
             case .int(let number): return String(number)
+            case .number(let token): return token
             case .string(let value): return quote(value)
             case .array(let values): return "[" + values.map(\.text).joined(separator: ",") + "]"
             case .object(let values):
