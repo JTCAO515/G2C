@@ -64,6 +64,26 @@ enum LioTravelNumberReminders {
                                   sources: [train12306], proposal: ["open_official", "dismiss", "mute_kind"])
     }
 
+    /// The train record for the profile's arrival number, when it reads as a train and the trip has an arrival day;
+    /// nil for a flight, no number or no day. The arrival day is the day the train runs.
+    static func trainCheck(profile: LioTravelProfile, now: Date) -> LioReminderTrigger? {
+        guard case .train(let number)? = LioTravelNumber(profile.arrivalNumber), let day = profile.arrival else { return nil }
+        return trainCheck(number: number, day: day, now: now)
+    }
+
+    /// The train check's notification (A-1 §5): at the record's `fire_at`, the App's own words, Beijing time only.
+    static func trainRequest(_ trigger: LioReminderTrigger, scope: LioAttractionReminderScope, now: Date,
+                             language: LioLanguage) -> LioAttractionReminder.Request? {
+        guard trigger.reminderKind == .trainCheck, let fire = trigger.fireAt, fire > now,
+              let id = LioServerReminderPlanner.identifier(trigger, scope: scope) else { return nil }
+        let day = LioAttractionBookingRule.day(trigger.day).map { LioAttractionReminder.visitText($0, language) } ?? trigger.day
+        return .init(id: id, fire: fire,
+                     title: language.text("Your train \(trigger.key) is tomorrow", "明天的车次 \(trigger.key)"),
+                     body: language.text(
+                        "As of your trip when you last opened the app: you travel on \(trigger.key) on \(day). Check it on 12306 before you go; times and platforms come from there.",
+                        "按你上次打开 App 时的行程，你\(day)坐 \(trigger.key)。出发前请到 12306 核对车次，时间和检票口以 12306 为准。"))
+    }
+
     // MARK: flight_change
 
     /// Whether a flight check may be sent now, so that the checks fall in the 24 hours before take-off:
