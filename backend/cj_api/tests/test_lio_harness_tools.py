@@ -286,5 +286,52 @@ class WhenItCannot(unittest.TestCase):
             one('place_search', tools.EXAMPLES['place_search'], table={'tool.place': dict(PLACE, provider_code='10012')})
 
 
+class HostWiring(unittest.TestCase):
+    """lio_harness_host.WorkerTools is parse, then lio_harness_tools (F-3 host wiring)."""
+
+    def port(self, worker, city=CITY):
+        return host.WorkerTools(context(worker, city=city).run, city, False)
+
+    def test_definitions_are_the_packages_tools(self):
+        self.assertIs(self.port(Worker()).definitions(), tools.TOOLS)
+
+    def test_call_gives_the_parse_refusal_and_sends_nothing(self):
+        worker = Worker(tools_table=TABLE)
+        raw = ToolCall('c1', 'weather', json.dumps(dict(when='tomorrow')))
+        expected = tools.parse(raw)
+        self.assertIsInstance(expected, ToolResult)
+        result = self.port(worker).call(raw, None, None)
+        self.assertEqual(result, expected)
+        self.assertFalse(result.ok)
+        self.assertEqual(worker.operations, [])
+
+    def test_call_runs_a_parsed_call_through_the_host_tools(self):
+        worker = Worker(tools_table=TABLE)
+        raw = ToolCall('c1', 'weather', json.dumps(tools.EXAMPLES['weather']))
+        result = self.port(worker).call(raw, None, None)
+        self.assertTrue(result.ok)
+        self.assertEqual(json.loads(result.content)['results'][0]['name'], 'weather')
+        self.assertEqual(worker.operations[0][0], 'tool.0.0')
+
+    def test_query_is_the_host_tools_query_when_it_has_one(self):
+        raw = ToolCall('c1', 'weather', json.dumps(tools.EXAMPLES['weather']))
+        worker = Worker(tools_table=TABLE)
+        ctx = context(worker)
+        self.assertEqual(self.port(worker).query(raw), host_tools.query('weather', tools.EXAMPLES['weather'], ctx))
+
+    def test_query_falls_back_to_the_loops_when_the_host_tools_give_none(self):
+        from cj_api.lio_harness.loop import query_of
+        worker = Worker(tools_table=TABLE)
+        # No confirmed city: lio_harness_tools.query has nothing to send, so the call is just itself.
+        raw = ToolCall('c1', 'weather', json.dumps(tools.EXAMPLES['weather']))
+        self.assertIsNone(host_tools.query('weather', tools.EXAMPLES['weather'], context(worker, city=None)))
+        self.assertEqual(self.port(worker, city=None).query(raw), query_of(raw))
+        # Arguments parse refuses, and a name the tools do not have: also just themselves.
+        for bad in (ToolCall('c2', 'weather', '{"when": "x"}'), ToolCall('c3', 'nope', '{"a": 1}'),
+                    ToolCall('c4', 'weather', '{"start')):
+            with self.subTest(arguments=bad.arguments):
+                self.assertEqual(self.port(worker).query(bad), query_of(bad))
+
+
 if __name__ == '__main__':
     unittest.main()
