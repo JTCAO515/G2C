@@ -638,6 +638,9 @@ def planning_texts(database, binding, current):
             break
     if not turns:
         return None
+    # P-3 follow-up (#2643): these originals go to the planning model as text (lio_context_given).
+    from cj_message.lio_context_given import note
+    note(getattr(binding,'run_id',None), originals=[reference['message_id'] for reference in references])
     return (*reversed(turns), current), tuple(reversed(references)), tuple(reversed(markers))
 
 

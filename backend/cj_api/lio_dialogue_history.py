@@ -138,6 +138,10 @@ def answer_context(database, binding, history, texts, refs, question, *, mask=No
         _audit.info('LIO_ANSWER_CONTEXT_SKIPPED run_id=%s reason=replies_unavailable', binding.run_id)
         return None
     messages = alternate(history, texts, refs, replies, answered, locale)
+    if replies is not None:
+        # P-3 follow-up (#2643): the replies `alternate` shows as text (a placeholder is not noted).
+        from cj_message.lio_context_given import note
+        note(getattr(binding,'run_id',None), replies=[ref['message_id'] for ref in refs if ref['message_id'] in replies])
     _audit.info('LIO_ANSWER_CONTEXT run_id=%s roles=%s chars=%d', binding.run_id, roles(messages, len(messages) - 1),
                 sum(len(m['content']) for m in messages if type(m.get('content')) is str))
     return messages

@@ -25,6 +25,18 @@ time read here is `expires_at - RECEIVED_FROM_EXPIRY`: when the worker took the 
 worker has not taken yet has no RUN and is not read; the current one always has its RUN. Turns taken in one loop share
 a time and keep conversation/sequence order. A test pins the constant to local_app.RUN_RETENTION.
 
+P-3 follow-up (#2643): `load` notes (cj_message.lio_context_given) the earlier originals and replies it hands the models
+(a placeholder still counts) and marks the RUN derived when it hands a stored planning context, a Trip, Trip changes or
+write results. Conditions for #2687 when it wires the chain into the worker:
+* `load` runs between the worker's `begin(run_id)` and `take(run_id, ...)`, inside `running(run_id)`, in the worker's
+  own execution context (not another thread or process), so its notes and the noting cursor reach this RUN's record;
+* the record's `memory` is true whenever `traveler_reader` hands Memory entries (the worker sets it from its Memory run
+  today);
+* when `trip_snapshot` can return the Trip id, note `trip=(trip_id, version)` with it (R-1a's clearing watermark);
+* a RUN handed turns of another conversation is recorded incomplete (`fail`), so it keeps the rule before records:
+  read_mask weighs erased originals and withheld replies within one conversation. Narrowing it for the one timeline
+  needs read_mask to weigh the whole account first.
+
 The hooks of other lines default to nothing until they land; #2687 passes the real ones when it wires the chain:
 `traveler_reader` (R-1), `trip_snapshot` / `trip_changes` (P4-d2, with `as_of` / `since` = stretch start),
 `write_reader` (P4 write records, R write results), `safety_extract` (S-2) and `id_mask` (S-5).
@@ -42,6 +54,7 @@ from psycopg import Error as DatabaseError
 
 from cj_message.demo_dialogue import LIO_VERSION
 from cj_message.domain import Command, InvalidInput
+from cj_message.lio_context_given import fail, note, note_derived
 from cj_strict_json import compact
 
 from .lio_assistant_context import _REPLY_ALLOWED
@@ -171,9 +184,14 @@ class HarnessState:
         traveler = self._traveler(scope, started, updates)
         traveler = self._safety(laid, started, traveler, updates)
         trip = None if self.trip_snapshot is None else self.trip_snapshot(scope, started)
-        if self.trip_changes is not None:
-            updates += self.trip_changes(scope, started, request.locale)
+        changes = () if self.trip_changes is None else tuple(self.trip_changes(scope, started, request.locale))
+        updates += changes
         writes = () if self.write_reader is None else tuple(self.write_reader(scope, tuple(t.run_id for t in bounds.stretch)))
+        if trip is not None or changes or writes:
+            # Derived data handed to the models, whatever connection the hook used (review by R): the Trip, its
+            # changes and write results keep the rule before records. TripFile has no Trip id yet; #2687 notes
+            # trip=(trip_id, version) when its hook returns one, for R-1a's clearing watermark.
+            note_derived(request.run_id)
         earlier = day_digest(laid.earlier, started)
         same_chat = [turn for turn in prior if turn.conversation_id == current.conversation_id]
         latest = max(same_chat, key=lambda turn: turn.sequence, default=None)
@@ -187,6 +205,17 @@ class HarnessState:
         self._remember(self._pending, (scope, request.message_id), (start_id, key))
         stretch = Stretch(start_id, started, len(laid.stretch), forced=laid.forced, masked=count, withheld=withheld,
                           prefix_break=None if previous is None else previous != key)
+        # P-3 follow-up (#2643): the earlier originals and replies this RUN hands its models (the stretch as history,
+        # the turns before it in the by-day summary), and the stored planning context (derived data) when one was read.
+        shown = [turn for turn in (*laid.stretch, *laid.earlier) if turn.message_id != request.message_id]
+        note(request.run_id, originals=[turn.message_id for turn in shown],
+             replies=[turn.message_id for turn in shown if turn.reply is not None])
+        if any(turn.conversation_id != current.conversation_id for turn in shown):
+            # read_mask weighs a record against its own conversation only: a RUN handed another conversation's turns
+            # keeps the rule before records until it weighs the whole account (red-line review P2).
+            fail(request.run_id)
+        if contexts:
+            note_derived(request.run_id)
         _audit.info('LIO_HARNESS_STATE run_id=%s turns=%d stretch_turns=%d earlier_turns=%d forced=%s masked=%d '
                     'withheld=%s', request.run_id, len(prior), len(laid.stretch), len(laid.earlier), laid.forced, count,
                     withheld)
