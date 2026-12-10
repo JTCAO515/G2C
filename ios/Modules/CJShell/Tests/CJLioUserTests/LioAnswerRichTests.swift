@@ -474,10 +474,10 @@ struct LioAnswerRichTests {
         let zh = LioPlacePresentation(place, language: .chinese)
         #expect(zh.title == "故宫博物院" && zh.subtitle == "The Palace Museum")
         #expect(zh.oneLiner == "明清两代的皇宫。")
-        #expect(zh.bubbleHint == "需要预约 · 周一闭馆")
+        #expect(zh.bubbleHint == "需要提前预订 · 周一闭馆")
         let en = LioPlacePresentation(place, language: .english)
         #expect(en.title == "The Palace Museum" && en.subtitle == "故宫博物院" && en.oneLiner == "The imperial palace.")
-        #expect(en.bubbleHint == "Booking required · Closed Mondays")
+        #expect(en.bubbleHint == "Book ahead · Closed Mondays")
         let bare = try #require(Self.library.place(id: "pl_bj_jingshan"))
         #expect(LioPlacePresentation(bare, language: .chinese).bubbleHint == nil, "no hint when the library has none")
     }
