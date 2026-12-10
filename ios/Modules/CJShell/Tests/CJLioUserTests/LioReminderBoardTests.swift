@@ -223,3 +223,48 @@ struct LioReminderBoardTests {
         #expect(words.title.contains("闭馆"))
     }
 }
+
+#if canImport(UserNotifications)
+import UserNotifications
+
+/// Reminders 796: a tapped notification's completion ran off the main thread and UIKit aborted a cold start.
+struct LioReminderTapCompletionTests {
+    private final class Calls: @unchecked Sendable {
+        private let lock = NSLock()
+        private var threads: [Bool] = []
+        func record() { lock.withLock { threads.append(Thread.isMainThread) } }
+        var all: [Bool] { lock.withLock { threads } }
+    }
+
+    @Test(arguments: [true, false])
+    func theCompletionRunsOnceOnTheMainThread(fromMain: Bool) async {
+        let calls = Calls()
+        let route = await MainActor.run { LioReminderRoute() }
+        let id = LioAttractionReminderScope(account: "a").prefix + "closed-beijing.palace-museum.2026-12-15"
+        await withCheckedContinuation { (finished: CheckedContinuation<Void, Never>) in
+            let call = {
+                LioReminderPresentation.opened(id, action: UNNotificationDefaultActionIdentifier, route: { route }) {
+                    calls.record()
+                    finished.resume()
+                }
+            }
+            if fromMain { DispatchQueue.main.async(execute: call) } else { DispatchQueue.global(qos: .userInitiated).async(execute: call) }
+        }
+        #expect(calls.all == [true], "once, on the main thread")
+        #expect(await MainActor.run { route.pending } == id)
+    }
+
+    @Test func anotherAppsTapStillCompletesAndOpensNothing() async {
+        let calls = Calls()
+        let route = await MainActor.run { LioReminderRoute() }
+        await withCheckedContinuation { (finished: CheckedContinuation<Void, Never>) in
+            DispatchQueue.global().async {
+                LioReminderPresentation.opened("com.other.reminder", action: UNNotificationDefaultActionIdentifier,
+                                               route: { route }) { calls.record(); finished.resume() }
+            }
+        }
+        #expect(calls.all == [true])
+        #expect(await MainActor.run { route.pending } == nil)
+    }
+}
+#endif

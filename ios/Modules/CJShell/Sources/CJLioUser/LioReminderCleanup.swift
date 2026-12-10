@@ -84,15 +84,22 @@ public final class LioReminderPresentation: NSObject, UNUserNotificationCenterDe
     /// thread, and UIKit aborted the app on a tap made while it was not running (cold start, #2852).
     public func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                        withCompletionHandler completionHandler: @escaping () -> Void) {
-        let identifier = response.notification.request.identifier
-        let opens = response.actionIdentifier == UNNotificationDefaultActionIdentifier
-            && identifier.hasPrefix(LioAttractionReminderItem.prefix)
-        nonisolated(unsafe) let done = completionHandler
+        Self.opened(response.notification.request.identifier, action: response.actionIdentifier,
+                    completion: completionHandler)
+    }
+
+    /// The tap handled: our reminder's identifier goes to `route`, then `completion` runs once, on the main thread,
+    /// whichever thread the call came on.
+    static func opened(_ identifier: String, action: String, route: (@MainActor () -> LioReminderRoute)? = nil,
+                       completion: @escaping () -> Void) {
+        let opens = action == UNNotificationDefaultActionIdentifier && identifier.hasPrefix(LioAttractionReminderItem.prefix)
+        nonisolated(unsafe) let done = completion
+        nonisolated(unsafe) let route = route
         let finish = { @MainActor in
-            if opens { LioReminderRoute.shared.open(identifier) }
+            if opens { (route?() ?? LioReminderRoute.shared).open(identifier) }
             done()
         }
-        if Thread.isMainThread { MainActor.assumeIsolated { finish() } } else { Task { @MainActor in finish() } }
+        if Thread.isMainThread { MainActor.assumeIsolated { finish() } } else { DispatchQueue.main.async { finish() } }
     }
 }
 #endif
