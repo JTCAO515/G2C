@@ -166,7 +166,31 @@ uv run --locked python -B -m eval.multiturn pair <判过的结果 A> <判过的�
 - 一轮只调用一次，逐条给出 pass 或 fail 和理由。
 - 评委看得到：本会话之前各轮、本轮资料、本轮模型手里的资料（`evidence`，工具返回和事实卡等，#2648）、系统状态（记忆条目、确认卡和操作记录）、本轮的问题和回答。判“编造、无据推断、没用上资料”时以模型手里的资料为准。
 - 没有正文的轮次，评委判据一律记为不通过，不调用评委。
-- 评委自身的漏判率和误判率由 E-3（#2648）用人工标注来量。
+- 评委自身的漏判率和误判率由 E-3（#2648）用人工标注来量，见下一节。
+- `chain` 字段和逐行原话核对是防误用（拿错结果目录、链路配错），不防恶意：手改 `summary.json` 或结果文件可以绕过。出境的最终把关是只在本机用合成号跑。
+
+**人工标注与评委误差**（`labels`，#2648 E-3 L1，只读结果文件，不花钱）：
+
+```bash
+# 1. 出盲标材料：按（语言, 评委判出的首个失败类型）分层抽 150 轮，种子 2648。材料和评委看到的完全一样，不带评委结论
+uv run --locked python -B -m eval.multiturn labels packet --run hk=<判过的结果> --run main=<判过的结果> --out packet.json
+# 2. 两个标注员各自独立标（标签 pass / fail / not_applicable；每条附一句本轮回答原句 quote），交回 JSONL
+# 3. 核对：按种子重抽一遍、结果文件没变、每个 id 在原结果和题集里都存在；标注覆盖每个判定问题、quote 是原句
+uv run --locked python -B -m eval.multiturn labels verify --run hk=... --run main=... --packet packet.json --labels A.jsonl B.jsonl
+# 4. 两人比对：一致的判据作金标；不一致的条目，加上从一致条目里按种子再抽 15 轮，交 JT 定
+uv run --locked python -B -m eval.multiturn labels agree --packet packet.json --a A.jsonl --b B.jsonl --out agree.json
+# 5. 误差报告：金标（加 JT 的裁定）对照某一份评委结果，按判据报漏判率、误判率和 95% 区间。
+#    抽样按评委的失败类型分层（失败的抽得多），率按抽样权重（层大小 / 抽数）折算，区间用有效样本量
+uv run --locked python -B -m eval.multiturn labels report --agreement agree.json --jt jt.jsonl --run hk=<评委结果> --packet packet.json --out <目录>
+# 6. “推荐进产品”门槛：配对差下界 ≥ 0，且配对涉及的每类判据评委都校准过、漏判率和误判率都在门槛内；不过退出码非零
+uv run --locked python -B -m eval.multiturn labels gate --pair <pair.json> --calibration <calibration.json>
+```
+
+- 抽样单位是“某份结果里的某一轮的某一次”（条目 id = `结果名/对话/r次/会话/轮`）。评委出错、没有正文、不适用的轮不抽。
+- 标注员是 Claude 代理（境外），所以 `packet` 和评委一样只认 `local`、`fake` 链路，并逐行核对原话。
+- 门槛（总控 reminders 773，见 `labels.THRESHOLDS`）：一般判据漏判率、误判率各不超过 20%；红线判据（编造、谎称已记已删）漏判率不超过 10%、误判率不超过 20%；每侧（金标不通过、通过）至少 10 条金标，不足的类别报告写“样本不足”，不算过线，不能拿来推荐进产品。
+- 交 JT 抽查的轮数是 15（`--extra`，reminders 773）。
+- Lab 的“推荐进产品”按钮（`lab/app/actions.ts`）暂时还不检查这个门槛，接上要另开 PR，需要库表改动。
 
 ## 四、测试
 

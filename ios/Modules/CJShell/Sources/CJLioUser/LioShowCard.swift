@@ -194,6 +194,8 @@ struct LioShowCardsView: View {
     @State private var loaded = false
     /// Saving starts only after a successful read, so a file that could not be read is never overwritten.
     @State private var canSave = false
+    /// #2853: the details as last read or saved here; a save keeps only what changed since, onto the file as it is.
+    @State private var baseline = LioShowCardDetails()
     @State private var confirmsClear = false
     @State private var notice: String?
     @Environment(\.lioTaxiEntry) private var taxiEntry
@@ -243,7 +245,7 @@ struct LioShowCardsView: View {
                         VStack(spacing: 0) {
                             ForEach(Array(scene.cards.enumerated()), id: \.element) { index, kind in
                                 NavigationLink {
-                                    LioShowCardEditor(language: language, kind: kind, input: $input)
+                                    LioShowCardEditor(language: language, kind: kind, input: $input, keepsDetails: canSave)
                                 } label: {
                                     row(kind)
                                 }
@@ -347,7 +349,9 @@ struct LioShowCardsView: View {
             loaded = true
             guard let detailsStore else { return }
             do {
-                try detailsStore.load().apply(to: &input)
+                let saved = try detailsStore.load()
+                saved.apply(to: &input)
+                baseline = saved
                 canSave = !readOnly
             } catch is CancellationError {
                 return
@@ -359,8 +363,17 @@ struct LioShowCardsView: View {
         .onChange(of: LioShowCardDetails(input)) { _, details in
             guard canSave, let detailsStore else { return }
             do {
+                // #2853: the menu page writes here too; only what changed on this page replaces the file's values.
+                let saved = try detailsStore.load()
+                let merged = details.merged(onto: saved, since: baseline)
                 // Nothing left to remember means no file, the same as after "Clear".
-                if details == LioShowCardDetails() { try detailsStore.clear() } else { try detailsStore.save(details) }
+                if merged == LioShowCardDetails() {
+                    if saved != merged { try detailsStore.clear() }
+                } else if merged != saved {
+                    try detailsStore.save(merged)
+                }
+                baseline = merged
+                if merged != details { merged.apply(to: &input) }
             } catch is CancellationError {
                 return
             } catch {
@@ -389,6 +402,7 @@ struct LioShowCardsView: View {
 
     private func clearDetails() {
         LioShowCardDetails().apply(to: &input)
+        baseline = LioShowCardDetails()
         guard let detailsStore else { return }
         do {
             try detailsStore.clear()
@@ -426,6 +440,9 @@ struct LioShowCardEditor: View {
     let language: LioLanguage
     let kind: LioShowCardKind
     @Binding var input: LioShowCardInput
+    /// #2853: whether details are kept on this page; the halal and vegetarian switch only appears when they are
+    /// (not in #2854's read-only offline view, nor when the saved details could not be read).
+    var keepsDetails = true
     @Environment(\.lioMedicalCard) private var medicalCard
     @State private var showing = false
     @State private var showsMedicalCard = false
@@ -522,6 +539,10 @@ struct LioShowCardEditor: View {
             multiSelect(language.text("Allergic to", "过敏的食物"), LioFoodAllergen.allCases, $input.foodAllergies) {
                 language == .chinese ? $0.chinese : $0.english
             }
+        case .rememberDiet:
+            if let need = kind.dietaryNeed, keepsDetails {
+                LioShowCardDietSwitch(language: language, need: need, input: $input)
+            }
         case .wallet:
             picker(language.text("I'm paying with", "我用的是"), LioPaymentWallet.allCases, optional: $input.wallet) {
                 $0.title(language)
@@ -614,6 +635,28 @@ struct LioShowCardEditor: View {
             }
         }
         .frame(minHeight: 44)
+    }
+}
+
+/// #2853: on the halal and vegetarian cards, keeps the diet with the show-card details so the menu ticks it too.
+/// Wording JT approved 2026-12-10.
+struct LioShowCardDietSwitch: View {
+    let language: LioLanguage
+    let need: LioDietaryNeed
+    @Binding var input: LioShowCardInput
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Toggle(language.text("Remember: tick it when I order from a menu", "记住，点餐时自动勾选"),
+                   isOn: Binding(get: { input.diet.contains(need) },
+                                 set: { if $0 { input.diet.insert(need) } else { input.diet.remove(need) } }))
+                .tint(LioTheme.vermilion)
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("lio.show-card.remember-diet")
+            Text(language.text("Kept on this phone only. Never uploaded.", "只存在这台手机上，不会上传。"))
+                .font(.footnote)
+                .foregroundStyle(LioTheme.inkSecondary)
+        }
     }
 }
 #endif
