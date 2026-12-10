@@ -16,6 +16,21 @@ CODE = Path(__file__).resolve().parent
 # Private state (gates, evidence, logs, tokens) stays outside the repository; see README.md.
 STATE = Path(os.environ.get('G2C_RELEASE_STATE', '~/.local/share/g2c/b-server-smoke-20261118')).expanduser().resolve()
 PREFIX=b'G2C_RELEASE_GITHUB_GET '
+# Upper bound on GitHub GETs per run. Build 54: 45 exact reviews exceeded 128; run -49 (57 reviews) exceeded 256;
+# S22 run -87 (64d6a23a..a9451bcd: 218 first-parent merges, 56 related reviews) exceeded 512 after 13.5 minutes.
+GITHUB_READ_CAP=1024
+
+
+def github_read_floor(previous,source,related):
+    """The fewest GETs application_release.py can make for this forward gate (each page counted once).
+
+    CI status 1; the gate's own review 2 (pull, first comment page); each related review 3 (pull, comment page,
+    compare); the range compare one page per 100 commits; each first-parent merge 1 pull, plus 1 comment page for
+    every merge not already approved by the gate or a related review."""
+    def count(*flags):
+        return int(subprocess.check_output(['git','rev-list',*flags,'--count',previous+'..'+source],text=True))
+    first,every=count('--first-parent'),count()
+    return 1+2+3*related+max(1,-(-every//100))+first+max(0,first-1-related)
 HOST='''import base64, hashlib, io, json, runpy, sys
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -122,6 +137,11 @@ def main():
         hashes=[hashlib.sha256((ops['PREVIOUS']/script).read_bytes()).hexdigest(),'-']
     else:
         assert local_gate['source']==source
+        floor=github_read_floor(local_gate['previous_source'],source,len(local_gate.get('related_reviews',[])))
+        print(f'GitHub reads needed: at least {floor} (cap {GITHUB_READ_CAP})',file=sys.stderr,flush=True)
+        if floor>=GITHUB_READ_CAP:
+            # Refuse before anything is written for this run, so the run number stays usable.
+            raise SystemExit(f'release range needs at least {floor} GitHub reads, over the cap {GITHUB_READ_CAP}')
         driver=remote_dir+'/application_release_host.py'
         hashes=[hashlib.sha256(subprocess.check_output(['git','show',source+':deploy/hk/'+name])).hexdigest()
                 for name in ('application_release_host.py','application_release.py')]
@@ -138,7 +158,7 @@ def main():
             for line in remote.stdout:
                 if line.startswith(PREFIX):
                     path=endpoint(json.loads(line[len(PREFIX):]))
-                    assert len(requests)<512  # Build 54: 45 exact reviews exceeded 128; run -49 (57 reviews) exceeded 256
+                    assert len(requests)<GITHUB_READ_CAP
                     transport='authenticated'
                     try:
                         data=github_read(path)
