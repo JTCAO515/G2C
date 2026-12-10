@@ -8,15 +8,23 @@ does not know (police, an overstay, a crisis). A food allergy said earlier in th
 from .data import Gate
 
 
-def safety_gate(request, state):
+def safety_gate(request, state, profile=None):
+    """`profile` is the turn's safety_profile.Profile (M-3, CJ_LIO_HARNESS_SAFETY_PROFILE=1; None while it is off). With
+    one, `safety_profile` is a key when the profile holds any constraint, the gate kinds it carries from the previous
+    message (an overstay) are keys too, and strip_unsafe follows its allergy constraints alone. Without, as before."""
     from cj_message.lio_safety import allergy_context
     from ..lio_safety_gate import LEAD_KEYS, recognise
     keys = list(recognise(request.text))
-    said = [turn.text for turn in state.history if turn.role == 'traveler']
-    if allergy_context((*said, request.text)) or any(entry.safety for entry in state.traveler.entries):
-        keys.append('safety_profile')
+    if profile is not None:
+        keys.extend(profile.carried)
+        if profile.keys:
+            keys.append('safety_profile')
+    else:
+        said = [turn.text for turn in state.history if turn.role == 'traveler']
+        if allergy_context((*said, request.text)) or any(entry.safety for entry in state.traveler.entries):
+            keys.append('safety_profile')
     risk = 'emergency' if LEAD_KEYS.intersection(keys) else None
-    return Gate(risk, tuple(dict.fromkeys(keys)))
+    return Gate(risk, tuple(dict.fromkeys(keys)), profile)
 
 
 def fixed_lines(request, gate):
@@ -69,6 +77,9 @@ def strip_unsafe(text, request, gate):
     (M4M5, #2687 c13): a trimmed tier built from the draft never keeps only the sentence this would take out."""
     from cj_message.lio_safety import strip_tasting
     if 'safety_profile' not in gate.keys:
+        return text
+    # With the profile (M-3) only a food allergy asks for it: halal or a mobility limit is no reason to take a sentence out.
+    if gate.profile is not None and not any(key.startswith('allergy:') for key in gate.profile.keys):
         return text
     return strip_tasting(text, 'zh' if request.locale == 'zh' else 'en')
 

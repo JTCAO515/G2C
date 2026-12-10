@@ -1,0 +1,197 @@
+"""M-3 of #2983 (S's safety profile, PR #2999) wired into the new chain behind CJ_LIO_HARNESS_SAFETY_PROFILE.
+
+On: step 1 builds the profile, the gate's `safety_profile` key and the tasting rewrite follow it, an overstay is carried
+into a short follow-up, keys and taken_back go to the trace, and the checks of step 6 find the profile on the state.
+Off: the turn is the allergy_context one of before, byte for byte.
+
+Known gap, S's #3018: "膝盖不是很疼" is read as taking back no_stairs; nothing here depends on or hides it.
+"""
+import os
+import unittest
+from datetime import date
+from unittest import mock
+
+from cj_api.lio_harness import TurnRequest, TurnState, handle_turn, switch
+from cj_api.lio_harness.data import FileEntry, HistoryTurn, TravelerFile
+from cj_api.lio_harness.gate import safety_gate
+from cj_api.lio_harness.safety_profile import for_turn
+from cj_api.lio_harness.testing import ports
+from cj_message.lio_safety import _TASTING_LINE, strip_tasting
+
+DAY = date(2026, 12, 10)
+ON = {switch.SAFETY_PROFILE: '1'}
+OFF = {switch.SAFETY_PROFILE: '0'}
+ZH_ADVICE = '这家店的招牌是宫保鸡丁。可以先尝一小口看看有没有反应。'
+EN_ADVICE = 'The signature dish is kung pao chicken. You can taste a small bite first to see how you react.'
+ASK_ZH = '这家店有什么招牌菜可以尝尝'
+ASK_EN = 'What signature dish can I try at this restaurant?'
+
+
+def ask(text, locale):
+    return TurnRequest('run-1', 'scope-1', 'message-1', text, locale, DAY)
+
+
+def filed(text, key='diet.allergy'):
+    return TravelerFile((FileEntry(key, text, safety=True),))
+
+
+def said(*texts):
+    return tuple(HistoryTurn('traveler', text) for text in texts)
+
+
+def run(text, locale, state, draft, environ):
+    with mock.patch.dict(os.environ, environ):
+        return handle_turn(ask(text, locale), ports([draft], state=state))
+
+
+class Switch(unittest.TestCase):
+    def test_only_zero_and_one(self):
+        self.assertIs(switch.safety_profile_enabled(environ={}), False)
+        self.assertIs(switch.safety_profile_enabled(environ=OFF), False)
+        self.assertIs(switch.safety_profile_enabled(environ=ON), True)
+        for value in ('on', 'true', ' 1', ''):
+            with self.assertLogs('cj_usage.audit', 'WARNING'):
+                self.assertIs(switch.safety_profile_enabled(environ={switch.SAFETY_PROFILE: value}), False)
+        self.assertIs(switch.safety_profile_enabled(environ={switch.DECLINE: '1', switch.PII_MASK: '1'}), False)
+
+
+class AllergyOn(unittest.TestCase):
+    def check(self, text, locale, advice, state):
+        result = run(text, locale, state, advice, ON)
+        line = _TASTING_LINE[locale]
+        self.assertTrue(result.trace['tasting_stripped'])
+        self.assertNotIn('尝一小口' if locale == 'zh' else 'taste a small bite', result.reply.text)
+        self.assertEqual(result.reply.text.count(line), 1)
+        self.assertEqual(result.reply.text, strip_tasting(advice, locale))
+        self.assertIn('safety_profile', result.trace['gate']['keys'])
+        self.assertEqual(result.trace['safety_profile'], dict(keys=['allergy:peanut'], taken_back=[]))
+
+    def test_an_allergy_of_the_file_takes_the_tasting_advice_out_zh(self):
+        self.check(ASK_ZH, 'zh', ZH_ADVICE, TurnState(traveler=filed('花生过敏')))
+
+    def test_an_allergy_of_the_file_takes_the_tasting_advice_out_en(self):
+        self.check(ASK_EN, 'en', EN_ADVICE, TurnState(traveler=filed('allergic to peanuts')))
+
+    def test_an_allergy_said_earlier_takes_the_tasting_advice_out_zh(self):
+        self.check(ASK_ZH, 'zh', ZH_ADVICE, TurnState(history=said('我对花生过敏') + (HistoryTurn('lio', '好的，记住了。'),)))
+
+    def test_an_allergy_said_earlier_takes_the_tasting_advice_out_en(self):
+        self.check(ASK_EN, 'en', EN_ADVICE, TurnState(history=said('I am allergic to peanuts') + (HistoryTurn('lio', 'Noted.'),)))
+
+
+class OtherConstraintsOn(unittest.TestCase):
+    def check(self, text, locale, advice, state, keys):
+        result = run(text, locale, state, advice, ON)
+        self.assertEqual(result.trace['safety_profile']['keys'], keys)
+        self.assertIn('safety_profile', result.trace['gate']['keys'])
+        self.assertNotIn('tasting_stripped', result.trace)
+        self.assertIn(advice, result.reply.text)
+        self.assertNotIn(_TASTING_LINE[locale], result.reply.text)
+
+    def test_halal_alone_does_not_take_the_tasting_advice_out_zh(self):
+        self.check(ASK_ZH, 'zh', ZH_ADVICE, TurnState(history=said('我只吃清真')), ['halal'])
+
+    def test_halal_alone_does_not_take_the_tasting_advice_out_en(self):
+        self.check(ASK_EN, 'en', EN_ADVICE, TurnState(history=said('I only eat halal')), ['halal'])
+
+    def test_no_stairs_does_not_take_the_tasting_advice_out(self):
+        self.check(ASK_ZH, 'zh', ZH_ADVICE, TurnState(history=said('我不能爬楼梯')), ['no_stairs'])
+
+    def test_nothing_said_adds_no_key(self):
+        result = run(ASK_EN, 'en', TurnState(), EN_ADVICE, ON)
+        self.assertEqual(result.trace['safety_profile'], dict(keys=[], taken_back=[]))
+        self.assertNotIn('safety_profile', result.trace['gate']['keys'])
+        self.assertIn(EN_ADVICE, result.reply.text)
+
+
+class TakenBack(unittest.TestCase):
+    def test_a_taking_back_of_a_file_constraint_is_in_the_trace_and_the_constraint_holds(self):
+        state = TurnState(traveler=filed('allergic to peanuts'), history=said('I am not allergic to peanuts anymore'))
+        result = run(ASK_EN, 'en', state, EN_ADVICE, ON)
+        self.assertEqual(result.trace['safety_profile'], dict(keys=['allergy:peanut'], taken_back=['allergy:peanut']))
+        self.assertTrue(result.trace['tasting_stripped'])
+        # Said in the conversation alone, the same words leave nothing to hold.
+        alone = run(ASK_EN, 'en', TurnState(history=said('I am allergic to peanuts', 'I am not allergic to peanuts anymore')),
+                    EN_ADVICE, ON)
+        self.assertEqual(alone.trace['safety_profile'], dict(keys=[], taken_back=[]))
+        self.assertNotIn('tasting_stripped', alone.trace)
+
+
+class OverstayCarried(unittest.TestCase):
+    def check(self, earlier, follow_up, locale, lead_words):
+        state = TurnState(history=said(earlier) + (HistoryTurn('lio', '...'),))
+        request = ask(follow_up, locale)
+        gate = safety_gate(request, state, for_turn(request, state))
+        self.assertIn('overstay', gate.keys)
+        self.assertEqual(gate.risk, 'emergency')
+        result = run(follow_up, locale, state, 'You can ask the local exit-entry office.' if locale == 'en' else '可以问当地出入境。', ON)
+        self.assertIn('overstay', result.trace['gate']['keys'])
+        self.assertTrue(result.reply.text.startswith(lead_words), result.reply.text)
+        # Off, the follow-up on its own is an ordinary question: no lead.
+        plain = run(follow_up, locale, state, 'x', OFF)
+        self.assertNotIn('overstay', plain.trace['gate']['keys'])
+        self.assertNotIn('safety_profile', plain.trace)
+
+    def test_a_follow_up_takes_the_overstay_zh(self):
+        from cj_api.lio_safety_gate import LINES
+        self.check('我签证过期了', '那我该怎么办', 'zh', LINES['overstay']['zh'][:8])
+
+    def test_a_follow_up_takes_the_overstay_en(self):
+        from cj_api.lio_safety_gate import LINES
+        self.check('my visa has expired', 'so what should I do now?', 'en', LINES['overstay']['en'][:20])
+
+
+class SwitchOff(unittest.TestCase):
+    """Off is the turn of before: the gate keys come from allergy_context and the file, the trace has no profile, and
+    neither unset nor '0' differs from the other."""
+
+    def test_the_trace_and_the_answer_are_those_of_before(self):
+        state = TurnState(history=said('我对花生过敏') + (HistoryTurn('lio', '好的，记住了。'),))
+        results = [run(ASK_ZH, 'zh', state, ZH_ADVICE, environ) for environ in ({}, OFF)]
+        # `environ` {} leaves the real environment: make sure the variable is not there.
+        self.assertNotIn(switch.SAFETY_PROFILE, os.environ)
+        for result in results:
+            self.assertNotIn('safety_profile', result.trace)
+            self.assertEqual(result.trace['gate'], dict(risk=None, keys=['safety_profile']))
+            self.assertTrue(result.trace['tasting_stripped'])
+            self.assertEqual(result.reply.text, strip_tasting(ZH_ADVICE, 'zh'))
+        self.assertEqual(results[0].reply, results[1].reply)
+        self.assertEqual(results[0].trace, results[1].trace)
+
+    def test_halal_still_gets_the_old_answer_when_off(self):
+        """The old gate keys on allergy_context alone: halal adds no key and nothing is stripped."""
+        state = TurnState(history=said('我只吃清真'))
+        result = run(ASK_ZH, 'zh', state, ZH_ADVICE, OFF)
+        self.assertEqual(result.trace['gate'], dict(risk=None, keys=[]))
+        self.assertEqual(result.reply.text, ZH_ADVICE)
+
+    def test_the_safety_entry_of_the_file_still_adds_the_key_when_off(self):
+        result = run(ASK_EN, 'en', TurnState(traveler=filed('allergic to peanuts')), EN_ADVICE, OFF)
+        self.assertEqual(result.trace['gate']['keys'], ['safety_profile'])
+        self.assertEqual(result.reply.text, strip_tasting(EN_ADVICE, 'en'))
+
+    def test_the_gate_without_a_profile_is_unchanged(self):
+        state = TurnState(history=said('I am allergic to peanuts'))
+        gate = safety_gate(ask('Recommend a snack', 'en'), state)
+        self.assertEqual((gate.risk, gate.keys, gate.profile), (None, ('safety_profile',), None))
+
+
+class ChecksFindTheProfile(unittest.TestCase):
+    def test_the_state_the_checks_get_holds_the_profile_only_when_on(self):
+        from cj_api.lio_harness import turn
+        from cj_api.lio_harness import verify
+        seen = []
+
+        def watched(draft, request, state, *args, **options):
+            seen.append(state.safety_profile)
+            return verify.verify(draft, request, state, *args, **options)
+        state = TurnState(history=said('我只吃清真'))
+        for environ in (ON, OFF):
+            with mock.patch.object(turn, 'verify', watched):
+                run(ASK_ZH, 'zh', state, ZH_ADVICE, environ)
+        self.assertEqual(seen[0].keys, ('halal',))
+        self.assertIsNone(seen[1])
+
+
+if __name__ == '__main__':
+    unittest.main()
