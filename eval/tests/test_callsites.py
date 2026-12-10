@@ -295,7 +295,7 @@ def test_tool_choice_scores_the_first_step():
     assert (good.format_ok, good.correct, good.extra) == (True, True, dict(permitted=True, args_ok=True))
     bad_args = adapter.score_reply(weather, Reply(tool_calls=(('weather', '{"date": "tomorrow"}'),)))
     assert (bad_args.format_ok, bad_args.correct, bad_args.extra['args_ok']) == (False, True, False)
-    wrong = adapter.score_reply(weather, Reply(tool_calls=(('place_search', '{}'),)))
+    wrong = adapter.score_reply(weather, Reply(tool_calls=(('fact', '{}'),)))
     assert not wrong.correct and wrong.extra['permitted'] is False and 'want' in wrong.detail
     assert adapter.score_reply(weather, Reply(text='It may rain.')).correct is False
     assert adapter.score_reply(chat, Reply(text='Tipping is not expected.')).correct is True
