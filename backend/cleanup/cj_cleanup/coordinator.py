@@ -15,7 +15,12 @@ class Coordinator:
         return self.query(operation_id)
 
     def query(self,operation_id):
-        # Never report complete against a stale or drifted registry.
+        # #3031: every target confirmed is final. Its targets/plan are immutable
+        # and no step can leave confirmed, so a later registry change cannot
+        # widen or resume it: read only, no audit, no write.
+        progress=self.store.query(operation_id)
+        if progress['status']=='complete':return progress
+        # Never report an unfinished operation against a stale or drifted registry.
         self.store.audit(operation_id,self.current_registry())
         return self.store.query(operation_id)
 

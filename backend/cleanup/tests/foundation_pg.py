@@ -82,18 +82,31 @@ def main():
     print('PASS forced RLS owner negatives, runtime DELETE/TRUNCATE/SET ROLE rejected, foreign and absent progress indistinguishable')
 
     # Registry bytes changing in either direction latch blocked; no actual hook call.
+    # #3031: a complete operation stays complete and is not written; the latch
+    # assertions move to an operation that is still in progress.
+    def row(operation):
+        with psycopg.connect(**config) as conn:
+            return conn.execute('SELECT blocked,xmin::text FROM cj_cleanup_operation WHERE subject_digest=%s AND operation_id=%s',(subject,operation)).fetchone()
+    complete_row=row('op1')
+    assert complete_row[0] is False
     changed=json.loads(raw);changed['stores'][0]['objects'].append(dict(id='new',cleanup_hook='UNIMPLEMENTED'))
     current[0]=freeze(encode(changed),inventory)
-    assert host.query('op1')['status']=='blocked'
+    assert host.query('op1')['status']=='complete' and row('op1')==complete_row
     current[0]=freeze(raw,inventory)
-    assert host.query('op1')['status']=='blocked'
+    assert host.query('op1')['status']=='complete' and row('op1')==complete_row
+    assert host.create('drift-in-progress',digest(b'confirm-drift'),'account',plan)['status']=='in_progress'
+    request=host.request('drift-in-progress',target,'alice',Selection('account'))
+    current[0]=freeze(encode(changed),inventory)
+    assert host.query('drift-in-progress')['status']=='blocked'
+    current[0]=freeze(raw,inventory)
+    assert host.query('drift-in-progress')['status']=='blocked'
     bad=freeze(encode(changed),('business/feedback','business/new'))
     store.create('gap',digest(b'gap'),bad,'account',(target,),plan)
     assert store.query('gap')['status']=='blocked'
     try:host.advance(request)
     except Denied:pass
     else:raise AssertionError('blocked operation dispatched')
-    print('PASS real PG registry added/missing-hook and changed-byte gaps latch blocked without widening/omitting original targets')
+    print('PASS real PG registry added/missing-hook and changed-byte gaps latch an unfinished operation blocked without widening/omitting original targets; a complete operation stays complete with its row unwritten')
 
     # Restart after durable intent never claims completion. Original actual result recovers.
     host.create('interrupted',digest(b'confirm2'),'account',plan)
