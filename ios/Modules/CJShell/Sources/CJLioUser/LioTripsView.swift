@@ -59,7 +59,8 @@ struct LioItineraryCard<Actions: View>: View {
                             .foregroundStyle(LioTheme.jade)
                             .symbolEffect(.bounce, options: .nonRepeating, value: savedAppeared)
                             .accessibilityHidden(true)
-                        RunReadableText(text: language.text("Saved to Trips · View", "已保存到行程 · 查看"))
+                        // U-5 (#2840): the status table's title.
+                        RunReadableText(text: LioStatusCopy.title(.saved, language) + language.text(" · View", " · 查看"))
                             .frame(minHeight: 44, alignment: .leading)
                     }
                 }
