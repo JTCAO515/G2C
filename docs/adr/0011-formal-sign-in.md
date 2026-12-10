@@ -3,6 +3,7 @@
 - 状态：**accepted**（以统筹审定合并为准；合并前是待批草稿。Claude 起草。路线和第 13 节九项由 58/59 统筹线程 2026-11-26 按 JT 预授权决定，见「决定来源」）
 - 日期：2026-11-26
 - 增补：2026-12-08 [ADR-0013](0013-password-sign-in.md) 加入邮箱 + 密码：第 4 条多一种方式；第 2 条的跨 scope 例外加第二处（迁移 0065，签名角色可改 `demo_session_floor`）；第 7 条注销多删密码表；第 8、9 条随之扩充。第 1、3、5、6 条不变。
+- 增补：2026-12-10 [ADR-0017](0017-open-beta-admission-1231.md)（proposed）内测到 2026-12-31，期间准入 `open`：第 6 条「外测用 `allowlist`」在内测期内改为 `open`，开放前须补全局限速；第 2 条池上限与第 6 条法律意见两处待 JT 答复；第 10 条口径更正、改前缀仍另开票。
 - Issue：[#1883](https://github.com/JTCAO515/G2C/issues/1883)（总票 [#1715](https://github.com/JTCAO515/G2C/issues/1715)）
 - 关联：[ADR-0002](0002-runtime-candidates.md)（客户端/认证候选「Supabase Auth 官方 Swift SDK」，本 ADR 不采用）、[ADR-0004](0004-delivery-flow-and-repo-hygiene.md)「JT 决定」第 3 条（主登录邮箱 OTP，本 ADR 扩为三种方式）、[ADR-0007](0007-issue-closure-workflow.md) 第 2 条（迁移预授权边界，见本 ADR 第 2 条的例外申请）与第 3 条（红线审查）、[W4-10 #1754](https://github.com/JTCAO515/G2C/issues/1754)（缩为大陆网络可达性抽测）
 
