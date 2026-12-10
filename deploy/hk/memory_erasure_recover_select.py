@@ -163,9 +163,9 @@ def main():
                 raise RuntimeError('local PostgreSQL database required')
             value = select(db)
     except (psycopg.Error, OSError, ValueError, RuntimeError, KeyError) as error:
-        # Only the class for database errors: their text can quote a value. Nothing goes to stdout: the B segment
-        # then finds no SELECTION and refuses.
-        detail = type(error).__name__ if isinstance(error, psycopg.Error) else str(error)
+        # Only the class, except this file's own fixed RuntimeError texts: a database, key or file error's text can
+        # quote a value. Nothing goes to stdout: the B segment then finds no SELECTION and refuses.
+        detail = str(error) if type(error) is RuntimeError else type(error).__name__
         print(json.dumps(dict(result='MEMORY_ERASURE_RECOVER_SELECT_FAILED', detail=detail)), file=sys.stderr)
         raise SystemExit(2)
     print('SELECTION = ' + repr(json.dumps(value, separators=(',', ':'), sort_keys=True)))

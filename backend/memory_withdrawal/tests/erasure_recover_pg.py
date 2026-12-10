@@ -262,14 +262,16 @@ class ReadOnlyRuntime(Runtime):
                                       options='-c default_transaction_read_only=on'))
 
 
+IMAGE = 'sha256:' + 'e' * 64   # the running api image id (API_IMAGE) in these runs
+
+
 def recover(w, arguments, *, current=None, runtime_type=Runtime):
     runtime = runtime_type(w.database, configuration(w, w.s22_path), scope_for)
-    return tool.run(runtime, current or runtime.registry(), select(w), arguments,
-                    image='sha256:' + 'e' * 64)
+    return tool.run(runtime, current or runtime.registry(), select(w), arguments, image=IMAGE)
 
 
-def execute(whitelist, **kw):
-    return dict(mode='execute', whitelist=list(whitelist))
+def execute(whitelist, image=IMAGE):
+    return dict(mode='execute', whitelist=list(whitelist), image=image)
 
 
 def refused(w, arguments, reason, **kw):
@@ -477,6 +479,10 @@ def exercise(root, path):
     refused(w, execute(whitelist[:4] + whitelist[:1]), 'whitelist_duplicate')
     refused(w, dict(mode='execute', whitelist=None), 'whitelist_required')
     print('PASS whitelist one short, one extra, one replaced, a duplicate, none: refused, every key table unchanged')
+    refused(w, execute(whitelist, image=None), 'image_required')
+    refused(w, execute(whitelist, image='sha256:' + 'd' * 64), 'image_mismatch')
+    refused(w, dict(mode='dry-run', whitelist=whitelist, image='sha256:' + 'd' * 64), 'image_mismatch')
+    print('PASS execute without --image, or with another image id (also a dry run): refused, every key table unchanged')
 
     document = tool._document(w.s22_path.read_bytes())
     leaves = tool._leaves(document)
@@ -559,17 +565,69 @@ def exercise(root, path):
     states, results = steps(w, subject, operation_id)
     assert states['business/cleanup-metadata'] == 'in_progress' and 'business/cleanup-metadata' not in results
 
+    # (i), then blocker 1 of review #3042 for authority: the next operation's authority hook commits (manifest and
+    # item deleted, result row written) and its receipt is lost.
+    second, third = (d[:16] for d in sorted(whitelist)[1:3])
+    calls.executed.clear()
+    calls.faults[('receipt', second, 'business/memory-authoritative')] = RuntimeError('injected')
+    with calls.watching():
+        code, value = recover(w, execute(whitelist))
+    assert (code, value['result'], value['label']) == (1, tool.RESULT_FAILED, second), value
+    assert [d['label'] for d in value['done']] == [first]
+    assert value['done'][0]['actions']['business/cleanup-metadata'] == 'reexecute'
+    print('PASS (i) authority confirmed, metadata pending and then in_progress without result: reruns finished it')
+    assert (second, 'business/memory-authoritative') in calls.executed
+    states, results = steps(w, by_label[second][0], by_label[second][1])
+    assert states['business/memory-authoritative'] == 'in_progress' and 'business/memory-authoritative' in results
+    assert 'business/cleanup-metadata' not in states
+    after_authority = scope_state(w, scopes[second])
+    assert after_authority['manifests'] == 0 and after_authority['items'] == states_before[second]['items'] - 1
+
+    # Rerun: the authority step reconciles (its hook is not run again, nothing more deleted); then the metadata hook
+    # of the third operation commits (plan and request bytes erased, result written) and its receipt is lost.
+    calls.executed.clear()
+    calls.faults[('receipt', third, 'business/cleanup-metadata')] = RuntimeError('injected')
+    with calls.watching():
+        code, value = recover(w, execute(whitelist))
+    assert (code, value['result'], value['label']) == (1, tool.RESULT_FAILED, third), value
+    done = {d['label']: d for d in value['done']}
+    assert done[second]['actions']['business/memory-authoritative'] == 'reconcile'
+    assert done[second]['actions']['business/cleanup-metadata'] == 'advance'
+    assert (second, 'business/memory-authoritative') not in calls.executed
+    assert scope_state(w, scopes[second]) == after_authority
+    assert steps(w, by_label[second][0], by_label[second][1]) == ({t: 'confirmed' for t in ORDER}, set(ORDER))
+    print('PASS (#3042) authority hook committed, receipt lost: rerun reconciled it, hook not run again, '
+          'nothing more deleted, operation complete')
+    assert (third, 'business/cleanup-metadata') in calls.executed
+    states, results = steps(w, by_label[third][0], by_label[third][1])
+    assert states['business/cleanup-metadata'] == 'in_progress' and results == set(ORDER), (states, results)
+    assert next(bytes(r[2]) if r[2] is not None else None for r in operations(w) if r[1] == by_label[third][1]) is None
+    after_metadata = scope_state(w, scopes[third])
+
+    # The dry run sees it as recoverable (read only), then the run finishes it with the image's Store.recover.
+    snapshot = digest(w.config)
+    code, dry = recover(w, dict(mode='dry-run', whitelist=whitelist, image=IMAGE), runtime_type=ReadOnlyRuntime)
+    assert digest(w.config) == snapshot
+    assert code == 0 and dry['conclusion'] == 'READY' and dry['image_checked'] is True, dry
+    entry = next(e for e in dry['operations'] if e['label'] == third)
+    assert entry['metadata_recover'] is True and entry['refusals'] == [] and entry['read_plan'] == 'not_needed'
     calls.executed.clear()
     with calls.watching():
         code, value = recover(w, execute(whitelist))
     assert (code, value['result']) == (0, tool.RESULT_DONE), value
     done = {d['label']: d for d in value['operations']}
-    assert done[first]['actions']['business/cleanup-metadata'] == 'reexecute'
+    assert done[first]['status'] == done[second]['status'] == 'complete'
+    assert done[first]['actions'] == done[second]['actions'] == {}
+    assert done[third]['actions'] == {'business/cleanup-metadata': 'recover'}
+    assert not any(label == third for label, _ in calls.executed)
+    assert scope_state(w, scopes[third]) == after_metadata
+    assert steps(w, by_label[third][0], by_label[third][1]) == ({t: 'confirmed' for t in ORDER}, set(ORDER))
+    print('PASS (#3042) metadata hook committed, receipt lost: dry run READY (metadata_recover), Store.recover wrote '
+          'confirmed, hook not run again, nothing more deleted')
     for label in done:
-        if label != first:
+        if label not in (first, second, third):
             assert done[label]['actions']['business/message'] == 'reexecute'
             assert all(done[label]['actions'][t] == 'advance' for t in ORDER[1:]), done[label]
-    print('PASS (i) authority confirmed, metadata pending and then in_progress without result: reruns finished it')
 
     # (a) everything finished as the traveller confirmed; nothing else changed.
     rows_after = operations(w)

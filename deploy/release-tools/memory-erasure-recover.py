@@ -1,8 +1,10 @@
 """Finish the 5 stuck Hong Kong memory erasures (R lane #3029, coord/notes/r-recovery-5-erasures-plan.md).
 
-usage: G2C_RELEASE_WORKTREE=<release checkout> rel.sh memory-erasure-recover.py [--dry-run <hex64> ... | --execute <hex64> ...]
+usage: G2C_RELEASE_WORKTREE=<release checkout> rel.sh memory-erasure-recover.py [--image sha256:<hex64>] [--dry-run <hex64> ... | --execute <hex64> ...]
 
-No argument: dry run of every candidate. --dry-run with the whitelist: dry run judged against it (the counts outside
+--image (first, required with --execute): the api image id the dry run printed (api_image). The B segment refuses
+(image_mismatch) before any database access when the running g2c-beta-api-1 is another image.
+No other argument: dry run of every candidate. --dry-run with the whitelist: dry run judged against it (the counts outside
 the whitelist are what C9 steps 0 and 7 compare). --execute with the whitelist (5 values, each sha256(operation_id)
 as the dry run prints them): finish exactly those, or refuse and change nothing. Hong Kong user data is deleted:
 only after JT's approval, per the C9 order.
@@ -15,7 +17,8 @@ identifiers A hands to B exist only in that pipe: nothing is written on the host
 counts, states, names) is printed. Only fixed words and validated hex values are on the remote command line.
 
 Prints B's JSON line. Exit 0 when it is MEMORY_ERASURE_RECOVER_DRYRUN or _DONE, 3 when the payload barrier was busy
-(nothing written for that operation; run again later), 2 on a usage error, 1 otherwise.
+(nothing written for that operation; run again later), 2 on a usage error, 1 otherwise. The remote stderr is never
+echoed (a traceback can quote what the pipe carried): only A's fixed failure line, when present and well formed.
 """
 import json
 from pathlib import Path
@@ -32,6 +35,8 @@ REMOTE = ['bash', '-s']
 SELECT_MARK = 'C9_MEMORY_ERASURE_RECOVER_SELECT_END'
 TOOL_MARK = 'C9_MEMORY_ERASURE_RECOVER_TOOL_END'
 HEX64 = re.compile(r'[0-9a-f]{64}')
+IMAGE = re.compile(r'sha256:[0-9a-f]{64}')
+SELECT_FAILED = re.compile(r'\{"result": "MEMORY_ERASURE_RECOVER_SELECT_FAILED", "detail": "[A-Za-z][A-Za-z ._-]{0,80}"\}')
 SCRIPT = """set -euo pipefail
 image=$(docker inspect -f '{{{{.Image}}}}' g2c-beta-api-1)
 {{
@@ -49,11 +54,20 @@ image=$(docker inspect -f '{{{{.Image}}}}' g2c-beta-api-1)
 
 def arguments(argv):
     """The ARGUMENTS prelude line, or None on a usage error."""
+    image = None
+    if argv[:1] == ['--image']:
+        if len(argv) < 2 or not IMAGE.fullmatch(argv[1]):
+            return None
+        image, argv = argv[1], argv[2:]
+    shown = 'None' if image is None else '"%s"' % image
     if not argv:
-        return 'ARGUMENTS = {"mode": "dry-run", "whitelist": None}'
+        return 'ARGUMENTS = {"mode": "dry-run", "whitelist": None, "image": %s}' % shown
     if argv[0] not in ('--dry-run', '--execute') or len(argv) < 2 or not all(HEX64.fullmatch(v) for v in argv[1:]):
         return None
-    return 'ARGUMENTS = {"mode": "%s", "whitelist": [%s]}' % (argv[0][2:], ', '.join('"%s"' % v for v in argv[1:]))
+    if argv[0] == '--execute' and image is None:
+        return None
+    return 'ARGUMENTS = {"mode": "%s", "whitelist": [%s], "image": %s}' % (
+        argv[0][2:], ', '.join('"%s"' % v for v in argv[1:]), shown)
 
 
 def script(prelude):
@@ -84,9 +98,9 @@ def main(argv):
         return 0
     if done.returncode == 3 and result == 'MEMORY_ERASURE_RECOVER_BARRIER_BUSY':
         return 3
-    # The segments' refusal lines name only a condition or an error class; anything else is cut short.
-    print('FAILED exit %d: %s' % (done.returncode, done.stderr.decode('utf-8', 'replace').strip()[-400:]),
-          file=sys.stderr)
+    # Never the remote stderr itself: only A's fixed failure line (a condition or an error class) passes.
+    shown = [line for line in done.stderr.decode('utf-8', 'replace').splitlines() if SELECT_FAILED.fullmatch(line)]
+    print('FAILED exit %d%s' % (done.returncode, ''.join('\n' + line for line in shown[-1:])), file=sys.stderr)
     return 1
 
 

@@ -201,6 +201,9 @@ def test_image_that_is_not_an_image_id_is_not_echoed(monkeypatch):
     assert value['api_image'] is None
 
 
+IMG = 'sha256:' + 'c' * 64
+
+
 @pytest.mark.parametrize('arguments, data, reason', [
     (None, selection(), 'arguments_unreadable'),
     (dict(mode='delete'), selection(), 'arguments_unreadable'),
@@ -208,11 +211,17 @@ def test_image_that_is_not_an_image_id_is_not_echoed(monkeypatch):
     (dict(mode='dry-run', whitelist=None), None, 'selection_unreadable'),
     (dict(mode='dry-run', whitelist=None), '{"result":"OTHER"}', 'selection_unreadable'),
     (dict(mode='dry-run', whitelist=None), selection(subject_digest='SECRET'), 'selection_unreadable'),
-    (dict(mode='execute', whitelist=W[:5]), selection(), 'candidates_outside_whitelist'),
+    (dict(mode='execute', whitelist=W[:5], image=IMG), selection(), 'candidates_outside_whitelist'),
+    (dict(mode='execute', whitelist=W[:5]), selection(), 'image_required'),
+    (dict(mode='execute', whitelist=W[:5], image=None), selection(), 'image_required'),
+    (dict(mode='execute', whitelist=W[:5], image='sha256:' + 'd' * 64), selection(), 'image_mismatch'),
+    (dict(mode='dry-run', whitelist=None, image='sha256:' + 'd' * 64), selection(), 'image_mismatch'),
+    (dict(mode='execute', whitelist=W[:5], image='sha256:' + 'C' * 64), selection(), 'arguments_unreadable'),
+    (dict(mode='execute', whitelist=W[:5], image='c' * 64), selection(), 'arguments_unreadable'),
 ])
 def test_run_refuses_before_any_read(arguments, data, reason, monkeypatch):
     monkeypatch.setattr(tool, 'inspect', lambda *a, **k: pytest.fail('read before refusal'))
-    code, value = tool.run(None, None, data, arguments)
+    code, value = tool.run(None, None, data, arguments, image=IMG)
     assert (code, value) == (1, dict(result=tool.RESULT_REFUSED, reason=reason))
 
 
@@ -231,7 +240,7 @@ def test_execute_refuses_a_whole_run_when_one_operation_is_ineligible(monkeypatc
         return op
     monkeypatch.setattr(tool, 'inspect', inspect)
     monkeypatch.setattr(tool, 'execute_operation', lambda *a: pytest.fail('executed'))
-    code, value = tool.run(None, None, json.dumps(data), dict(mode='execute', whitelist=whitelist))
+    code, value = tool.run(None, None, json.dumps(data), dict(mode='execute', whitelist=whitelist, image=IMG), image=IMG)
     assert (code, value) == (1, dict(result=tool.RESULT_REFUSED, reason='ineligible:operation_blocked'))
 
 
@@ -249,7 +258,7 @@ def test_first_run_requires_the_12_09_state(monkeypatch):
         return op
     monkeypatch.setattr(tool, 'inspect', inspect)
     monkeypatch.setattr(tool, 'execute_operation', lambda *a: pytest.fail('executed'))
-    code, value = tool.run(None, None, json.dumps(data), dict(mode='execute', whitelist=whitelist))
+    code, value = tool.run(None, None, json.dumps(data), dict(mode='execute', whitelist=whitelist, image=IMG), image=IMG)
     assert (code, value) == (1, dict(result=tool.RESULT_REFUSED, reason='ineligible:first_run_state_unexpected'))
 
 
@@ -269,28 +278,117 @@ def test_busy_and_stop_exit_codes(monkeypatch):
     def busy(runtime, op):
         raise tool.Busy()
     monkeypatch.setattr(tool, 'execute_operation', busy)
-    code, value = tool.run(None, None, json.dumps(data), dict(mode='execute', whitelist=whitelist))
+    code, value = tool.run(None, None, json.dumps(data), dict(mode='execute', whitelist=whitelist, image=IMG), image=IMG)
     assert code == 3 and value['result'] == tool.RESULT_BUSY and value['done'] == []
 
     def stop(runtime, op):
         raise tool.Stop('step_unknown_after')
     monkeypatch.setattr(tool, 'execute_operation', stop)
-    code, value = tool.run(None, None, json.dumps(data), dict(mode='execute', whitelist=whitelist))
+    code, value = tool.run(None, None, json.dumps(data), dict(mode='execute', whitelist=whitelist, image=IMG), image=IMG)
     assert code == 1 and value['result'] == tool.RESULT_FAILED and value['reason'] == 'step_unknown_after'
 
     def crash(runtime, op):
         raise ValueError('SECRET text')
     monkeypatch.setattr(tool, 'execute_operation', crash)
-    code, value = tool.run(None, None, json.dumps(data), dict(mode='execute', whitelist=whitelist))
+    code, value = tool.run(None, None, json.dumps(data), dict(mode='execute', whitelist=whitelist, image=IMG), image=IMG)
     assert code == 1 and value['error'] == 'ValueError' and 'SECRET' not in json.dumps(value)
 
 
 def test_safe_text_keeps_fixed_literals_only():
-    from cj_cleanup.core import Denied
-    assert tool._safe(Denied('original current instruction differs')) == \
-        'Denied: original current instruction differs'
+    from cj_cleanup.core import Conflict, Denied
+    assert tool._safe(Denied('cleanup hook unavailable')) == 'Denied: cleanup hook unavailable'
+    assert tool._safe(Conflict('original cleanup invocation required')) == \
+        'Conflict: original cleanup invocation required'
     assert tool._safe(Denied('scope local:https://x:abc-123')) == 'Denied'
+    assert tool._safe(KeyError('secretaccountname')) == 'KeyError'          # review #3042 nit 1
+    assert tool._safe(ValueError('secret operation id')) == 'ValueError'
+    assert tool._safe(Denied('cleanup hook unavailable', 'x')) == 'Denied'
     assert tool._safe(ValueError('a' * 200)) == 'ValueError'
+
+
+def test_safe_messages_are_literals_of_the_pinned_s22_sources():
+    sources = ''.join(git_show(S22, path).decode('utf-8') for path in tool.S22_SOURCES if path.endswith('.py'))
+    for message in tool.SAFE_MESSAGES:
+        assert ("'" + message + "'") in sources, message
+        assert re.fullmatch(r"[A-Za-z][A-Za-z ./-]*", message), message
+
+
+@pytest.mark.parametrize('arguments, actual, reason', [
+    (dict(mode='execute', whitelist=W[:5], image=IMG), IMG, None),
+    (dict(mode='dry-run', whitelist=None, image=IMG), IMG, None),
+    (dict(mode='dry-run', whitelist=None), None, None),
+    (dict(mode='dry-run', whitelist=None, image=None), 'garbage', None),
+    (dict(mode='execute', whitelist=W[:5]), IMG, 'image_required'),
+    (dict(mode='execute', whitelist=W[:5], image=IMG), 'sha256:' + 'd' * 64, 'image_mismatch'),
+    (dict(mode='execute', whitelist=W[:5], image=IMG), None, 'image_mismatch'),
+    (dict(mode='execute', whitelist=W[:5], image=IMG), IMG.upper(), 'image_mismatch'),
+    (dict(mode='dry-run', whitelist=None, image=IMG), 'sha256:' + 'd' * 64, 'image_mismatch'),
+    (dict(mode='execute', whitelist=W[:5], image=7), IMG, 'arguments_unreadable'),
+])
+def test_check_image(arguments, actual, reason):
+    if reason is None:
+        tool.check_image(arguments, actual)
+    else:
+        with pytest.raises(tool.Refused) as caught:
+            tool.check_image(arguments, actual)
+        assert caught.value.reason == reason
+
+
+def test_main_refuses_a_different_image_before_reading_anything(capsys, monkeypatch):
+    monkeypatch.setattr(tool, 'verify_sources', lambda root: pytest.fail('read files before the image check'))
+    monkeypatch.setitem(tool.main.__globals__, 'ARGUMENTS', dict(mode='execute', whitelist=W[:5], image=IMG))
+    monkeypatch.setitem(tool.main.__globals__, 'API_IMAGE', 'sha256:' + 'd' * 64)
+    with pytest.raises(SystemExit) as caught:
+        tool.main()
+    assert caught.value.code == 1
+    assert json.loads(capsys.readouterr().out) == dict(result=tool.RESULT_REFUSED, reason='image_mismatch')
+
+
+def test_pinned_sources_cover_the_runtime_and_the_deletion_path():
+    for path in ('deploy/hk/configuration.py', 'backend/cj_api/supabase_test_database.py',
+                 'backend/cleanup/cj_cleanup/memory_payloads.py', 'backend/cleanup/cj_cleanup/store.py',
+                 'backend/memory_withdrawal/cj_memory_withdrawal/item_cleanup.py',
+                 'backend/cleanup/cj_cleanup/metadata_hook.py', 'backend/agent/cj_agent/draft.py'):
+        assert path in tool.S22_SOURCES, path
+
+
+@pytest.mark.parametrize('states, results, plan, request_bytes, reason', [
+    ('done', {'business/cleanup-metadata'}, None, [None] * 8, None),
+    ('done', {'business/cleanup-metadata', 'business/message'}, None, [None] * 8, None),
+    ('done', set(), None, [None] * 8, 'metadata_recover_state_unexpected'),
+    ('authority', {'business/cleanup-metadata', 'business/memory-authoritative'}, None, [None] * 8,
+     'metadata_recover_others_not_confirmed'),
+    ('missing', {'business/cleanup-metadata'}, None, [None] * 7, 'metadata_recover_others_not_confirmed'),
+    ('done', {'business/cleanup-metadata'}, b'{}', [None] * 8, 'metadata_recover_metadata_not_erased'),
+    ('done', {'business/cleanup-metadata'}, None, [None] * 7 + [b'x'], 'metadata_recover_metadata_not_erased'),
+])
+def test_metadata_recover_preconditions(states, results, plan, request_bytes, reason):
+    from cj_memory_withdrawal.erasure_service import ORDER
+    value = {t: 'confirmed' for t in ORDER}
+    value['business/cleanup-metadata'] = 'in_progress'
+    if states == 'authority':
+        value['business/memory-authoritative'] = 'in_progress'
+    if states == 'missing':
+        del value['business/usage']
+    flags = {t: t in results for t in value}
+    if reason is None:
+        tool.metadata_recoverable(value, flags, plan, request_bytes)
+    else:
+        with pytest.raises(tool.Refused) as caught:
+            tool.metadata_recoverable(value, flags, plan, request_bytes)
+        assert caught.value.reason == reason
+
+
+def test_metadata_recover_requires_a_result_for_every_in_progress_step():
+    from cj_memory_withdrawal.erasure_service import ORDER
+    value = {t: 'confirmed' for t in ORDER}
+    value['business/cleanup-metadata'] = 'in_progress'
+    flags = {t: False for t in ORDER}
+    flags['business/cleanup-metadata'] = True
+    tool.metadata_recoverable(value, flags, None, [None] * 8)
+    value['business/usage'] = 'in_progress'
+    with pytest.raises(tool.Refused):
+        tool.metadata_recoverable(value, flags, None, [None] * 8)
 
 
 def test_main_prints_only_the_class(capsys):
@@ -353,18 +451,27 @@ def wrapper():
 
 
 @pytest.mark.parametrize('argv', [['x'], ['--execute'], ['--execute', 'g' * 64], ['--dry-run', 'A' * 64],
-                                  ['--remove', W[0]]])
+                                  ['--remove', W[0]], ['--execute'] + W[:5],
+                                  ['--image', 'sha256:' + 'c' * 63, '--dry-run'] + W[:5]])
 def test_wrapper_usage_errors(argv):
     assert wrapper().main(argv) == 2
 
 
 def test_wrapper_arguments_line():
     module = wrapper()
-    assert module.arguments([]) == 'ARGUMENTS = {"mode": "dry-run", "whitelist": None}'
-    line = module.arguments(['--execute'] + W[:5])
+    assert module.arguments([]) == 'ARGUMENTS = {"mode": "dry-run", "whitelist": None, "image": None}'
+    line = module.arguments(['--image', IMG, '--execute'] + W[:5])
     namespace = {}
     exec(line, namespace)
-    assert namespace['ARGUMENTS'] == dict(mode='execute', whitelist=W[:5])
+    assert namespace['ARGUMENTS'] == dict(mode='execute', whitelist=W[:5], image=IMG)
+    exec(module.arguments(['--image', IMG]), namespace)
+    assert namespace['ARGUMENTS'] == dict(mode='dry-run', whitelist=None, image=IMG)
+    exec(module.arguments(['--dry-run'] + W[:5]), namespace)
+    assert namespace['ARGUMENTS'] == dict(mode='dry-run', whitelist=W[:5], image=None)
+    assert module.arguments(['--execute'] + W[:5]) is None                     # --execute needs --image
+    assert module.arguments(['--image', 'c' * 64, '--execute'] + W[:5]) is None
+    assert module.arguments(['--image']) is None
+    assert module.arguments(['--execute'] + W[:5] + ['--image', IMG]) is None
 
 
 def _run(monkeypatch, module, code, out):
@@ -408,4 +515,26 @@ def test_wrapper_script_is_fixed_and_carries_both_segments(monkeypatch):
 def test_wrapper_exit_codes(code, out, expected, monkeypatch):
     module = wrapper()
     _run(monkeypatch, module, code, out)
-    assert module.main(['--execute'] + W[:5]) == expected
+    assert module.main(['--image', IMG, '--execute'] + W[:5]) == expected
+
+
+def test_wrapper_never_echoes_remote_stderr(monkeypatch, capsys):
+    module = wrapper()
+    seen = {}
+
+    def run(command, input, **kw):
+        class Done:
+            returncode, stdout = 1, b''
+            stderr = (b'Traceback (most recent call last):\n  File "<stdin>", line 3\n'
+                      b"    SELECTION = '{\"operations\":[{\"operation_id\":\"SECRET-OP\",\n"
+                      b'SyntaxError: unterminated string literal\n'
+                      b'{"result": "MEMORY_ERASURE_RECOVER_SELECT_FAILED", "detail": "OperationalError"}\n'
+                      b'{"result": "MEMORY_ERASURE_RECOVER_SELECT_FAILED", "detail": "SECRET-OP:1"}\n')
+        seen['ok'] = True
+        return Done()
+    monkeypatch.setattr(module.subprocess, 'run', run)
+    assert module.main(['--image', IMG, '--execute'] + W[:5]) == 1
+    err = capsys.readouterr().err
+    assert 'SECRET' not in err and 'Traceback' not in err
+    assert err.strip().splitlines() == ['FAILED exit 1',
+                                        '{"result": "MEMORY_ERASURE_RECOVER_SELECT_FAILED", "detail": "OperationalError"}']
