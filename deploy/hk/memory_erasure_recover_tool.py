@@ -1,0 +1,900 @@
+"""Finish the 5 Hong Kong memory erasures stuck at business/message (R lane #3029; plan
+coord/notes/r-recovery-5-erasures-plan.md, approved by the coordinator 1024). B segment.
+
+Runs inside the live g2c-beta-api-1 container on the S22 image: deploy/release-tools/memory-erasure-recover.py sends
+it on stdin to `python -B -` behind a prelude of three assignments built on the host:
+
+  API_IMAGE  the image id of g2c-beta-api-1 (printed back, never trusted)
+  ARGUMENTS  {"mode": "dry-run" | "execute", "whitelist": null | [sha256(operation_id) hex, ...],
+              "image": null | "sha256:<64 hex>"}
+  SELECTION  the JSON line of the A segment (deploy/hk/memory_erasure_recover_select.py, the operator's READ ONLY
+             read in g2c-beta-postgres-1): global counts plus, for every purpose 'memory' operation, its subject digest
+             and operation id. These identifiers only travel the pipe; nothing here prints them.
+
+Nothing but the image's own code writes: the hooks, Store.intent and Store.receipt of the image, through the
+cleanup login cj_local_cleanup (SupabaseCleanupRuntime asserts it is no superuser, bypasses no RLS and owns no table;
+Store asserts current_user) inside the deployment barrier every cleanup transaction takes. This file has no SQL that
+writes and no operator connection. registry_bytes and blocked are never written.
+
+Each operation is driven with a Coordinator whose current registry is that operation's OWN stored registry (pinned),
+so Store.audit compares equal bytes and writes nothing, and Coordinator.request rebuilds the original requests byte
+for byte. Before anything runs, the stored registry is compared with the image's (REGISTRY_DIFFERENCES below: the
+reviewed per-target, per-key difference; nothing more and nothing less is accepted).
+
+Per target the step state decides (plan 2.5):
+  confirmed                      nothing
+  pending (no row)               Coordinator.advance: intent -> hook -> receipt, the normal path
+  in_progress with a result row  Coordinator.reconcile: reads the original result back, receipt confirmed
+  in_progress, no result row     THE ONE PROTOCOL EXCEPTION (reviewed; JT approval): the hook and its result row are
+                                 one transaction, so no result row proves the deletion never committed. The step's own
+                                 stored request bytes are parsed, asserted byte-equal to Coordinator.request(...), and
+                                 that target's hook executes them once (under the payload barrier for the three B
+                                 targets), then Store.receipt. The step state, intent and request bytes are not changed
+                                 by the tool; a step 'unknown' or 'failed' stops everything.
+  business/cleanup-metadata in_progress WITH its result row (the hook committed, the receipt was lost; the plan and
+                                 every request_bytes are erased, so Coordinator.reconcile can no longer be rebuilt):
+                                 the image's Store.recover writes the result row's outcome, after asserting the 7 other
+                                 steps confirmed and every in_progress step has its result row (review #3042).
+An authority step in_progress with its result row counts as done for eligibility: its manifest and item are gone.
+The three B targets run inside memory_barrier.hold_payloads exactly as erasure_driver_v2 does; when the barrier is not
+ready (a worker holds the account) nothing is written for that operation and the exit code is 3.
+
+Image: ARGUMENTS["image"] (the wrapper's --image, required with --execute) must equal API_IMAGE, the image id of the
+running container, before any file or database access; else REFUSED image_mismatch. The pinned S22 sources are
+checked next (S22_SOURCES).
+
+Dry run (no --execute) is read only: one REPEATABLE READ READ ONLY snapshot per operation as cj_local_cleanup. Row
+locks are not allowed there, so require_plan/require_intent are mirrored by unlocked reads of the same predicates
+(check_plan/check_intent); memory_payload_plan.read_plan (unlocked) runs as is. Printed: labels (the first 16 hex of
+sha256(operation_id)) and in 'whitelist' the full sha256(operation_id), registry sha prefixes, target/table/state
+names, counts and fixed refusal reasons or exception class names (plus SAFE_MESSAGES literals). Never printed: account, scope, subject, item,
+source, run, message or operation identifiers, content or JSON values.
+
+Exit codes: 0 done, 1 refused or failed, 3 payload barrier not ready.
+"""
+from hashlib import sha256
+import json
+import re
+import sys
+
+RESULT_DRYRUN = 'MEMORY_ERASURE_RECOVER_DRYRUN'
+RESULT_DONE = 'MEMORY_ERASURE_RECOVER_DONE'
+RESULT_REFUSED = 'MEMORY_ERASURE_RECOVER_REFUSED'
+RESULT_FAILED = 'MEMORY_ERASURE_RECOVER_FAILED'
+RESULT_BUSY = 'MEMORY_ERASURE_RECOVER_BARRIER_BUSY'
+
+# backend/storage-registry.json, full sha256 of the file bytes (git show <commit>:backend/storage-registry.json).
+S21_REGISTRY_SHA256 = '899ad4a22258fd2132e3713dc797915eb5bba9dc866358fa9728e7e76e2854cc'   # 64d6a23a
+S22_REGISTRY_SHA256 = '4e3f868625a24084f9eb707bdf6ced494499fd79135718a26c0a3b39f00f0363'   # a9451bcd0
+# THE REVIEWED EXPECTED DIFFERENCE (coordinator 1024, requirement 2). Stored registry sha256 -> {target: keys that
+# differ from the image's registry}. Exactly these (target, key) pairs must differ and nothing else in the whole
+# document; a stored registry equal to the image's (no difference) is accepted and flagged. S21 -> S22: #2643 P-3
+# (cbba49b67, 3b82cba02, f78c57359) added two sensitive_fields lines and the retention_details memory_given and
+# context_given to checkpoints/run; hook, protocol, objects and contract are unchanged.
+REGISTRY_DIFFERENCES = {
+    S21_REGISTRY_SHA256: {'checkpoints/run': frozenset({'sensitive_fields', 'retention_details'})},
+}
+WHITELIST_SIZE = 5
+HEX64 = re.compile(r'[0-9a-f]{64}')
+IMAGE = re.compile(r'sha256:[0-9a-f]{64}')
+# The only exception messages ever printed: fixed literals of the S22 cleanup code (a test finds each one, quoted, in
+# the pinned a9451bcd0 sources). Any other message, a KeyError's key say, prints as the class name alone.
+SAFE_MESSAGES = frozenset({
+    'cleanup hook unavailable', 'cleanup request binding mismatch', 'cleanup protocol mismatch',
+    'confirmed cleanup selection mismatch', 'original cleanup invocation required', 'original cleanup intent unavailable',
+    'cleanup plan unavailable', 'cleanup state unavailable', 'terminal cleanup result conflict',
+    'original result binding mismatch', 'original result conflict', 'dedicated cleanup role required',
+    'fresh cleanup connection required', 'cleanup connection unavailable', 'query original cleanup operation',
+    'original memory payload binding unavailable', 'original physical payload barrier unavailable',
+    'original payload proof conflict', 'prior copied source erasure unproven', 'prior original input erasure unproven',
+    'copied source payload erasure unconfirmed', 'original input payload erasure unconfirmed',
+    'earlier shared job lacks original B erasure proof', 'erased shared job payload reappeared',
+    'original job copy erasure unconfirmed', 'unknown original model envelope', 'unknown original Memory context',
+    'original model input unavailable', 'original immutable association corrupt', 'original immutable evidence corrupt',
+    'original erasure history capture is incomplete', 'original history fence inventory is incomplete',
+    'earlier original erasure domains unconfirmed', 'cleanup metadata awaits original results',
+    'selected authoritative bytes retained', 'selected management action retained', 'selected origin retained',
+    'original item cleanup domain unavailable', 'canonical item cleanup lock unavailable',
+    'original complete history capture unavailable', 'original stopped item unavailable',
+})
+STATES = ('in_progress', 'unknown', 'failed', 'confirmed')
+# S22 (a9451bcd0) sha256 of the image files this tool runs. A different image refuses before any database access.
+S22_SOURCES = {
+    'backend/storage-registry.json': S22_REGISTRY_SHA256,
+    'backend/cleanup/cj_cleanup/core.py': '17b1b043aa80ad99299092e5f0f91a208ef8ad7c98dce019d0f814d56595a834',
+    'backend/cleanup/cj_cleanup/hooks.py': '0fc4a4c1d55f274b07772664dd0c92aa0d7ea2f4262b525cf556aa64ca4ac4dd',
+    'backend/cleanup/cj_cleanup/hooks_v1_1.py': '7b563e0ce0832d8b3ddda7486685ae19a54c5c8e2da1dde1e6167a9195ea8fd0',
+    'backend/cleanup/cj_cleanup/registry.py': '5b67a422d521db140d793e6b592e1509739d773e03c36f926e96118e38747fc0',
+    'backend/cleanup/cj_cleanup/store.py': '46191bc2070e2c43a94b14e663181a2fdd61d41d42366a7df991583a6da80004',
+    'backend/cleanup/cj_cleanup/coordinator.py': 'cef58b8623e8b1003d9d09c6fd9f0022544104b76018ab96b168ba6ee9d8886b',
+    'backend/cleanup/cj_cleanup/postgres.py': '0d8d12087c0b316a1d3bbf06cd7955530a9e1863d96fe208a2bf11cca6770452',
+    'backend/cleanup/cj_cleanup/memory_payloads.py': '3f93fbcb2e1adfca4f80aa6d1bedbed1835f3f4217cecd1524098d6d17039768',
+    'backend/cleanup/cj_cleanup/memory_barrier.py': '3cf0528c5da393c4f8f309aa29e29505d1acf6cca807c790aea42f26a275ea86',
+    'backend/cleanup/cj_cleanup/memory_payload_plan.py':
+        'ca310ccd18bd10716a00b594f474510869fbec0816ad6be05cf75dcf650ac84c',
+    'backend/cleanup/cj_cleanup/memory_inputs.py': 'a07e66578f523804088bd8aa36f9bd07e53c17cbb9614600d65234eed1c8ea47',
+    'backend/cleanup/cj_cleanup/metadata_hook.py': '29b4eb32532b77916b16c74ddf9bd3a812ab0bd1ed3acb1770acae80aaed2ab3',
+    'backend/cleanup/cj_cleanup/control_records.py': 'b9151fe08fd93a32c0b839979da40c918cfd8d5abecd299933c12d50d367d290',
+    'backend/memory_withdrawal/cj_memory_withdrawal/erasure_service.py':
+        'b3fc5484144662d1a9647c116dbd53b6ac8ceff0f10035330b130dfd6575130b',
+    'backend/memory_withdrawal/cj_memory_withdrawal/item_cleanup.py':
+        '59f2424840f22938c17ff8e1334749ca2a6a8b8e7a863a69b2b79e7a6fa28a89',
+    'backend/memory_withdrawal/cj_memory_withdrawal/association_reader.py':
+        '7bfdd41b24d22023f5beb361acad116351079b72e66fa8b9ce8e68c594f44df7',
+    'backend/memory_withdrawal/cj_memory_withdrawal/association_codec.py':
+        '98d887837ba7bfdf5e99515aa6faec9cff52d9002d07fe554cb8f302e66e452d',
+    'backend/memory_withdrawal/cj_memory_withdrawal/erasure_evidence.py':
+        '3f3f31ae73b96eccdabae3d1a7f18b9ae8a4f0c4d1bc2cd6d85dce230a515f58',
+    'backend/memory_withdrawal/cj_memory_withdrawal/account_cleanup.py':
+        '8150cd73c36926a3a147e6cef9169872ac2e7fec23188c677da2e7a0792dcc2f',
+    'backend/memory/cj_memory/erasure_fence.py': 'c2fe294fbd229f89ae08569f710773225971387ba9f80d931027c653ffac807c',
+    'backend/cj_api/local_cleanup.py': '1255e8315b1b14bdc6e14dd2b3c624a9aa9d573e67ebbde0aa07612cb37aa9ef',
+    'backend/cj_api/supabase_cleanup.py': 'bf7828a3babbd0856d4dbf50fbaebd4b3d4f38cbe940d71ecf1ae01e0bc2cb7b',
+    'backend/cj_api/local_app.py': '462a19b577b1e53bb375785a276f9dfa39c1de6bb9ce41eb4ee2fa68dc469f64',
+    'deploy/hk/checkpoint.py': '836519acdbb0405e2d66a0d8019f39a2edd40da016b0661f33d71aeef22f804b',
+    # red-line review #3042: main() builds the runtime from these two
+    'deploy/hk/configuration.py': '6a6cbaf2603e2003c5774596b39f33af8ba79027ead5c4a4641321db413fab61',
+    'backend/cj_api/supabase_test_database.py': 'b47c4aa1f2a337dd31ba2c951149a53d17094673e10bf92e300f0647433675fb',
+    # what this file and the hooks above import on the deletion and eligibility path
+    'backend/strict_json/cj_strict_json/__init__.py': '8ca1c48a5558136e392326e8ccdb7314260c27035b3119af5791eb152751ed06',
+    'backend/cj_api/local_account_admission_v2.py': '475134bacb2a893523e24c151af2da741003ef2fb326e98affab206ae6106c3d',
+    'backend/auth/cj_auth/interfaces.py': '39711c9511c942274162fc4d32986a554147f8f32067ffd1e49e5aa94c9a0b9c',
+    'backend/agent/cj_agent/draft.py': '9e1602d9b3a87deb1973db003d763500e2210da15ed3ffcee0a1a1fffcd6b3ca',
+    'backend/memory/cj_memory/runtime.py': '46e1485820b85d3f5ee6997b9166b02c9394cbbd591abb546f2a0264e6c2c89b',
+    'backend/memory_jobs/cj_memory_jobs/postgres.py': '785426eb6f555d3188e47cb94f959ac5c9281d2e392686bf8cf878aeba39c12a',
+    'backend/memory_jobs/cj_memory_jobs/consent.py': '14d9adc96849635a4459dea3f517ab3409c2a648e4892514a352acec37954a07',
+    'backend/memory_jobs/cj_memory_jobs/ending.py': '94313dfa137c2290b42695f609f3ff393055333b6b6e88a800797f9203ef7a53',
+    'backend/memory_jobs/cj_memory_jobs/decision_command.py':
+        '96c7e3782948dae87ce08eea2e46da318a010dd1e7afc888e237692f3a51fc16',
+    'backend/run/cj_run/payload_evidence.py': '999fa5fdaadc2178e98d8e7a56b7adab17f21876f7d7b0daa7ab135af558fd72',
+    'backend/run/cj_run/background_store.py': 'a5d3166baecd4a03315243beed7d0db8efa0a4c119f57e361eab89a177bbce33',
+    'backend/run/cj_run/background.py': 'a4458825dec66e6143af6a05cee07fae0350a75cfa8fe96f2456f6fdb77c6ffb',
+    'backend/run/cj_run/background_v3.py': '9661aeca8f7cc2e6374f024fd8c9d8552180aac6c58c50622c5ddd71ea51f3d1',
+    'backend/run/cj_run/account_stop.py': 'da61ad34091715c9926f66ce0b284e379d0c193682b3918eb447ae55f66f9871',
+    'backend/run/cj_run/usage_binding.py': '1b6adf41420d5c81ab4867bbe407391e965d3901f64c36b52648266b01b0ff32',
+    'backend/message/cj_message/domain.py': '2410f4f6e1bdb45efd1998eccbf152d33045e8a7ec8abc930ccd05592fc52dc6',
+}
+
+
+class Refused(Exception):
+    """A precondition does not hold: nothing was written by this run."""
+    def __init__(self, reason):
+        super().__init__(reason)
+        self.reason = reason
+
+
+class Stop(Exception):
+    """Execution stopped at one operation and target; earlier steps stay as the protocol left them."""
+    def __init__(self, reason):
+        super().__init__(reason)
+        self.reason = reason
+
+
+class Busy(Exception):
+    """The payload barrier was not ready for this operation: nothing was written for it."""
+
+
+def label(operation_id):
+    return digest_of(operation_id)[:16]
+
+
+def digest_of(operation_id):
+    return sha256(operation_id.encode('utf-8')).hexdigest()
+
+
+def _safe(error):
+    text = str(error) if isinstance(error, Exception) and len(error.args) == 1 and type(error.args[0]) is str else None
+    return type(error).__name__ + (': ' + text if text in SAFE_MESSAGES else '')
+
+
+# ----------------------------------------------------------------------------------------------- registry comparison
+def _document(raw):
+    from cj_strict_json import reject_duplicates
+    return json.loads(raw.decode('utf-8'), object_pairs_hook=reject_duplicates(ValueError, 'duplicate registry key'))
+
+
+def _leaves(document):
+    """{target: leaf node} with the walk of cj_cleanup.registry._freeze (the control catalog store is not walked:
+    the stripped whole-document comparison covers it)."""
+    from cj_cleanup.control_records import STORE
+    found = {}
+
+    def walk(node, parent=''):
+        target = parent + node['id']
+        nested = [child for child in node.get('objects', []) if type(child) is dict]
+        if nested:
+            for child in nested:
+                walk(child, target + '/')
+        else:
+            found[target] = node
+    for store in document['stores']:
+        if store.get('id') != STORE:
+            walk(store)
+    return found
+
+
+def _strip(document, pairs):
+    """A deep copy without the (target, key) pairs: what must then be equal byte for byte as JSON."""
+    copy = json.loads(json.dumps(document))
+    leaves = _leaves(copy)
+    for target, keys in pairs.items():
+        node = leaves.get(target)
+        if node is not None:
+            for key in keys:
+                node.pop(key, None)
+    return copy
+
+
+def registry_difference(stored, current):
+    """Compare one operation's stored (pinned) FrozenRegistry with the image's. Refused unless the difference is
+    exactly the reviewed one for that stored sha256, or none at all."""
+    stored_sha, current_sha = sha256(stored.raw).hexdigest(), sha256(current.raw).hexdigest()
+    info = dict(registry_sha16=stored_sha[:16], equals_s21=stored_sha == S21_REGISTRY_SHA256,
+                equals_current=stored_sha == current_sha, current_sha16=current_sha[:16])
+    if stored.gaps or current.gaps:
+        raise Refused('registry_gaps')
+    if (stored.inventory, stored.versions, stored.retained_controls) != (
+            current.inventory, current.versions, current.retained_controls):
+        raise Refused('registry_inventory_or_versions_differ')
+    old = {e.registry_id: e for e in stored.entries}
+    new = {e.registry_id: e for e in current.entries}
+    if set(old) != set(new):
+        raise Refused('registry_targets_differ')
+    for target in old:
+        if (old[target].protocol, old[target].hook_available) != (new[target].protocol, new[target].hook_available):
+            raise Refused('registry_protocol_or_hook_differs')
+    old_doc, new_doc = _document(stored.raw), _document(current.raw)
+    old_leaves, new_leaves = _leaves(old_doc), _leaves(new_doc)
+    missing = object()
+    changed = {}
+    for target in sorted(set(old_leaves) | set(new_leaves)):
+        a, b = old_leaves.get(target, {}), new_leaves.get(target, {})
+        keys = {key for key in set(a) | set(b) if a.get(key, missing) != b.get(key, missing)}
+        if keys:
+            changed[target] = frozenset(keys)
+    if stored_sha == current_sha:
+        allowed = {}
+    elif stored_sha in REGISTRY_DIFFERENCES:
+        allowed = REGISTRY_DIFFERENCES[stored_sha]
+    else:
+        raise Refused('registry_unreviewed')
+    if changed != allowed:
+        raise Refused('registry_difference_not_reviewed')
+    if _strip(old_doc, allowed) != _strip(new_doc, allowed):
+        raise Refused('registry_difference_outside_leaves')
+    versions_changed = {t for t in old if old[t].version != new[t].version}
+    if versions_changed != set(allowed):
+        raise Refused('registry_entry_digest_mismatch')
+    info.update(allowed_difference=bool(allowed),
+                difference={t: sorted(k) for t, k in sorted(allowed.items())})
+    return info
+
+
+# ------------------------------------------------------------------------------------------- unlocked predicates
+def check_plan(cursor, request):
+    """store.require_plan's predicate without FOR SHARE (a READ ONLY snapshot cannot lock rows). Raises Refused."""
+    from cj_cleanup.store import _load_operation
+    purpose, manifest, blocked, plan, targets = _load_operation(cursor, request.subject_digest, request.operation_id)
+    entry = next((e for e in manifest.entries if e.registry_id == request.target), None)
+    if (blocked or manifest.gaps or plan is None or request.target not in targets
+            or entry is None or not entry.hook_available
+            or (purpose, manifest.digest, entry.version, entry.protocol) != (
+                request.selection.kind, request.registry_digest, request.entry_digest, request.protocol)
+            or plan.get(request.target) != {'domain_scope': request.domain_scope,
+                                             'selection': request.selection.to_dict()}):
+        raise Refused('original_plan_unavailable')
+
+
+def check_intent(cursor, request):
+    """store.require_intent's predicate without FOR SHARE. Raises Refused."""
+    check_plan(cursor, request)
+    cursor.execute('SELECT invocation_id,request_digest,request_bytes,state FROM cj_cleanup_step '
+                   'WHERE subject_digest=%s AND operation_id=%s AND target=%s',
+                   (request.subject_digest, request.operation_id, request.target))
+    row = cursor.fetchone()
+    if (row is None or row[0] != request.invocation_id or row[1] != request.digest
+            or row[2] is None or bytes(row[2]) != request.original_utf8 or row[3] != 'in_progress'):
+        raise Refused('original_intent_unavailable')
+
+
+# ------------------------------------------------------------------------------------------------ one operation
+class Operation:
+    """What one snapshot read of one operation found. Identifiers stay in memory; report() prints none."""
+
+    def __init__(self, row):
+        self.subject = row['subject_digest']
+        self.operation_id = row['operation_id']
+        self.digest = digest_of(self.operation_id)
+        self.label = self.digest[:16]
+        self.selected = row
+        self.refusals = []
+        self.info = {}
+        self.counts = {}
+        self.read_plan = None
+        self.states = {}
+        self.results = {}
+        self.association_raw = None
+        self.pinned = None
+
+    def refuse(self, reason):
+        if reason not in self.refusals:
+            self.refusals.append(reason)
+
+
+def _owner(scope):
+    from cj_api.local_app import ISSUER
+    prefix = 'local:' + ISSUER + ':'
+    if type(scope) is not str or not scope.startswith(prefix) or not scope.removeprefix(prefix):
+        raise Refused('owner_scope_unavailable')
+    return scope.removeprefix(prefix)
+
+
+def principal_for(scope, subject_digest):
+    """The account's principal as Runtime.original rebuilds it: local issuer and audience, checked against the
+    operation's subject digest (a different issuer/audience cannot match: refused, never guessed)."""
+    from cj_api.local_app import ISSUER, AUDIENCE
+    from cj_api.local_account_admission_v2 import subject_digest as digest_for
+    from cj_auth.interfaces import TrustedPrincipal
+    principal = TrustedPrincipal(ISSUER, _owner(scope), AUDIENCE, 0, 0, 0)
+    if digest_for(principal) != subject_digest:
+        raise Refused('principal_subject_mismatch')
+    return principal
+
+
+def expected_plan(scope, subject_digest, selection):
+    from cj_agent.draft import trip_scope_for
+    from cj_memory_withdrawal.erasure_service import ORDER
+    return {target: dict(domain_scope=trip_scope_for(scope) if target == 'business/trip-authoritative' else
+                         subject_digest if target == 'business/cleanup-metadata' else scope,
+                         selection=selection.to_dict()) for target in ORDER}
+
+
+def requests_for(store, pinned, operation_id, plan, selection):
+    """The original requests, rebuilt by Coordinator.request against the operation's own registry."""
+    from cj_cleanup.coordinator import Coordinator
+    from cj_memory_withdrawal.erasure_service import ORDER
+    coordinator = Coordinator(store, lambda: pinned, {})
+    return {t: coordinator.request(operation_id, t, plan[t]['domain_scope'], selection) for t in ORDER}
+
+
+def metadata_recoverable(states, results, plan, request_bytes):
+    """Preconditions for Store.recover (review #3042): business/cleanup-metadata is the one step left, in_progress
+    with its result row; the 7 others confirmed; every in_progress step has a result row (Store.recover would write
+    'unknown' for one without); the plan and every request erased by the metadata hook. Raises Refused."""
+    from cj_memory_withdrawal.erasure_service import ORDER
+    metadata = 'business/cleanup-metadata'
+    if states.get(metadata) != 'in_progress' or not results.get(metadata):
+        raise Refused('metadata_recover_state_unexpected')
+    if set(states) != set(ORDER) or any(states[t] != 'confirmed' for t in ORDER if t != metadata):
+        raise Refused('metadata_recover_others_not_confirmed')
+    if any(state == 'in_progress' and not results.get(t) for t, state in states.items()):
+        raise Refused('metadata_recover_result_missing')
+    if plan is not None or any(raw is not None for raw in request_bytes):
+        raise Refused('metadata_recover_metadata_not_erased')
+
+
+def inspect(runtime, current, row, *, dry_run):
+    """One READ ONLY snapshot of one operation (cleanup login). Fills Operation; refusals are collected, not raised."""
+    from cj_cleanup.hooks_v1_1 import Selection
+    from cj_cleanup.store import _load_operation
+    from cj_memory_withdrawal.erasure_service import ORDER
+    from cj_memory_withdrawal.association_codec import parse_original
+    from cj_memory.erasure_fence import require_coverage
+    from cj_memory.runtime import RuntimeDenied
+    from cj_memory_jobs.postgres import encode
+    op = Operation(row)
+    store = runtime.store(op.subject)
+    try:
+        with store.snapshot(op.operation_id) as cur:
+            if cur.execute("SELECT current_setting('transaction_read_only')").fetchone() != ('on',):
+                raise Refused('read_only_snapshot_required')
+            purpose, pinned, blocked, plan, targets = _load_operation(cur, op.subject, op.operation_id)
+            op.pinned = pinned
+            op.info['blocked'] = blocked
+            if purpose != 'memory':
+                raise Refused('purpose_not_memory')
+            if blocked:
+                raise Refused('operation_blocked')
+            op.info.update(registry_difference(pinned, current))
+            cur.execute('SELECT s.target,s.invocation_id,s.request_digest,s.request_bytes,s.state,'
+                        'EXISTS(SELECT 1 FROM cj_cleanup_domain_result r WHERE (r.subject_digest,r.operation_id,'
+                        'r.invocation_id)=(s.subject_digest,s.operation_id,s.invocation_id)) '
+                        'FROM cj_cleanup_step s WHERE s.subject_digest=%s AND s.operation_id=%s',
+                        (op.subject, op.operation_id))
+            steps = {r[0]: r[1:] for r in cur.fetchall()}
+            op.states = {t: steps[t][3] for t in steps}
+            op.results = {t: bool(steps[t][4]) for t in steps}
+            if set(targets) != set(ORDER) or len(targets) != len(ORDER):
+                raise Refused('targets_differ')
+            if set(steps) - set(ORDER):
+                raise Refused('unexpected_step')
+            if any(state not in STATES for state in op.states.values()):
+                raise Refused('step_state_unavailable')
+            for state in ('unknown', 'failed'):
+                if state in op.states.values():
+                    raise Refused('step_' + state)
+            pattern = [op.states.get(t, 'pending') for t in ORDER]
+            confirmed = 0
+            while confirmed < len(ORDER) and pattern[confirmed] == 'confirmed':
+                confirmed += 1
+            rest = pattern[confirmed:]
+            if rest and not (rest[0] in ('in_progress', 'pending') and all(s == 'pending' for s in rest[1:])):
+                raise Refused('step_order_unexpected')
+            op.info['complete'] = confirmed == len(ORDER)
+            op.info['steps'] = {t: op.states.get(t, 'pending') for t in ORDER}
+            op.info['message_results'] = int(op.results.get('business/message', False))
+            if op.info['complete']:
+                return op
+            if op.states.get('business/cleanup-metadata') == 'in_progress' and op.results['business/cleanup-metadata']:
+                # The metadata hook committed (plan and every request erased with its result row) and the receipt was
+                # lost: only the image's Store.recover can still write the actual result (review #3042, blocker 1).
+                metadata_recoverable(op.states, op.results, plan, [steps[t][2] for t in steps])
+                op.info['metadata_recover'] = True
+                op.read_plan = 'not_needed'
+                return op
+            if plan is None:
+                raise Refused('plan_unavailable')
+            selection_value = plan.get('business/message', {}).get('selection')
+            try:
+                selection = Selection.from_dict(selection_value)
+            except Exception:
+                raise Refused('selection_unavailable') from None
+            scope = plan['business/message'].get('domain_scope')
+            principal_for(scope, op.subject)
+            if selection.kind != 'memory' or plan != expected_plan(scope, op.subject, selection):
+                raise Refused('plan_differs')
+            requests = requests_for(store, pinned, op.operation_id, plan, selection)
+            for target in ORDER:
+                state = op.states.get(target, 'pending')
+                if target in steps:
+                    invocation, request_digest, request_bytes = steps[target][:3]
+                    request = requests[target]
+                    if (invocation, request_digest) != (request.invocation_id, request.digest):
+                        raise Refused('step_request_differs')
+                    if request_bytes is None or bytes(request_bytes) != request.original_utf8:
+                        raise Refused('step_request_bytes_differ')
+                if state == 'in_progress':
+                    check_intent(cur, requests[target])
+                elif state == 'pending':
+                    check_plan(cur, requests[target])
+            # Confirmed, or in_progress with its result row: either way the authority hook's deletion committed and the
+            # manifest and item are gone (receipt lost: drive() reconciles it). Review #3042, blocker 1.
+            authority_done = (op.states.get('business/memory-authoritative') == 'confirmed'
+                              or op.results.get('business/memory-authoritative', False))
+            if authority_done:
+                op.read_plan = 'not_needed'   # the three B targets are confirmed before authority (step order)
+            cur.execute("SELECT set_config('cj.cleanup_scope',%s,true),set_config('cj.cleanup_purpose','memory',true)",
+                        (scope,))
+            cur.execute('SELECT association,association_sha256,evidence,evidence_sha256 FROM cj_memory_erasure_manifest '
+                        'WHERE scope=%s AND operation_id=%s', (scope, op.operation_id))
+            manifest = cur.fetchone()
+            cur.execute('SELECT status,version FROM cj_memory_item WHERE scope=%s AND item_id=%s',
+                        (scope, selection.item_id))
+            item = cur.fetchone()
+            cur.execute('SELECT 1 FROM cj_memory_scope WHERE scope=%s', (scope,))
+            op.info['memory_scope'] = cur.fetchone() is not None
+            op.info['manifest'] = manifest is not None
+            op.info['item'] = 'absent' if item is None else item[0] if item[0] in (
+                'active', 'candidate', 'disabled', 'withdrawn') else '<other>'
+            op.info['item_version_matches'] = item is not None and item[1] == selection.item_version
+            if authority_done:
+                if manifest is not None or item is not None:
+                    raise Refused('authority_confirmed_but_rows_remain')
+            else:
+                if not op.info['memory_scope']:
+                    raise Refused('memory_scope_absent')
+                if manifest is None:
+                    raise Refused('manifest_absent')
+                raw = bytes(manifest[0])
+                if sha256(raw).hexdigest() != manifest[1]:
+                    raise Refused('manifest_corrupt')
+                parse_original(raw, requests['business/message'], scope)
+                association = json.loads(raw)
+                if encode(association) != raw:
+                    raise Refused('manifest_not_canonical')
+                op.association_raw = raw
+                if item is None or item[0] != 'withdrawn' or item[1] != selection.item_version:
+                    raise Refused('item_not_withdrawn_at_selected_version')
+            try:
+                require_coverage(cur, scope, op.operation_id, selection.item_version, selection.scope_epoch,
+                                 op.association_raw)
+            except RuntimeDenied:
+                raise Refused('coverage_unavailable') from None
+            if dry_run and not authority_done:
+                _dry_counts(cur, op, scope, requests, association, manifest)
+            op.scope, op.plan, op.selection, op.requests = scope, plan, selection, requests
+    except Refused as refusal:
+        op.refuse(refusal.reason)
+    except Exception as error:   # a Denied/Unavailable of the image code: class (and a fixed literal) only
+        op.refuse('inspect_' + type(error).__name__)
+        op.info['inspect_error'] = _safe(error)
+    return op
+
+
+def _dry_counts(cur, op, scope, requests, association, manifest):
+    """What the three B hooks would touch: memory_payload_plan.read_plan of the image (unlocked), counted only."""
+    from cj_cleanup.core import digest
+    from cj_cleanup.memory_payload_plan import read_plan
+    from cj_memory_withdrawal.erasure_evidence import parse_original as parse_evidence
+    if all(op.states.get(t) == 'confirmed' for t in ('business/message', 'checkpoints/run', 'business/usage')):
+        op.read_plan = 'not_needed'
+        return
+    request = requests['business/message']
+    cur.execute("SELECT set_config('cj.cleanup_target',%s,true),set_config('cj.cleanup_invocation',%s,true)",
+                (request.target, request.invocation_id))
+    try:
+        plan = read_plan(cur, scope, association)
+    except Exception as error:
+        op.read_plan = _safe(error)
+        op.refuse('read_plan_' + type(error).__name__)
+        return
+    op.read_plan = 'ok'
+    references = {}
+    for reference in plan.references:
+        key = reference.table + (':erase' if reference.payload is not None else ':verify_erased')
+        references[key] = references.get(key, 0) + 1
+    pairs = {(m.message_id, m.run_id) for m in plan.messages.values() if m.run_id in plan.related}
+    cur.execute('SELECT message_id,run_id FROM cj_message_delivery WHERE scope=%s', (scope,))
+    deliveries = sum(1 for row in cur.fetchall() if (row[0], row[1]) in pairs)
+    inputs = {}
+    for entry in plan.inputs:
+        key = entry.table + (':verify_erased' if entry.erased else ':erase')
+        inputs[key] = inputs.get(key, 0) + 1
+    evidence = parse_evidence(bytes(manifest[2]), association, digest(op.association_raw))
+    jobs = {}
+    for job in evidence['jobs']:
+        record = plan.background.get((job['job_id'], job['attempt_id']))
+        kind = ('erased' if job['state'] == 'erased' else 'empty' if record is None
+                else 'header_erased' if record.request is None else 'erase')
+        jobs[kind] = jobs.get(kind, 0) + 1
+    op.counts.update({
+        'business/message': dict(runs_stopped=len(plan.related), references=references, deliveries=deliveries),
+        'checkpoints/run': dict(runs_stopped=len(plan.related), inputs=inputs, jobs=jobs),
+        'business/usage': dict(writes=0),
+    })
+
+
+# ------------------------------------------------------------------------------------------------- whitelist rules
+def check_image(arguments, actual):
+    """Review #3042 blocker 2: the image the dry run was judged on must be the one running. --execute requires it;
+    a dry run checks it when given. Before any database access. Raises Refused."""
+    expected = arguments.get('image') if type(arguments) is dict else None
+    if expected is None:
+        if type(arguments) is dict and arguments.get('mode') == 'execute':
+            raise Refused('image_required')
+        return
+    if type(expected) is not str or not IMAGE.fullmatch(expected):
+        raise Refused('arguments_unreadable')
+    if type(actual) is not str or not IMAGE.fullmatch(actual) or actual != expected:
+        raise Refused('image_mismatch')
+
+
+def whitelist_relation(whitelist, candidates, complete):
+    """Plan 2.2. whitelist: the given sha256(operation_id) values; candidates: digests the A filter selected;
+    complete: digests of memory operations whose 8 steps are all confirmed. Raises Refused."""
+    if type(whitelist) is not list or any(type(v) is not str or not HEX64.fullmatch(v) for v in whitelist):
+        raise Refused('whitelist_malformed')
+    if len(set(whitelist)) != len(whitelist):
+        raise Refused('whitelist_duplicate')
+    if len(whitelist) != WHITELIST_SIZE:
+        raise Refused('whitelist_size')
+    chosen, found = set(whitelist), set(candidates)
+    if not found <= chosen:
+        raise Refused('candidates_outside_whitelist')
+    if any(value not in found and value not in complete for value in chosen):
+        raise Refused('whitelisted_operation_not_candidate_nor_complete')
+
+
+# ---------------------------------------------------------------------------------------------------- execution
+def _hooks(runtime, op):
+    from cj_cleanup.memory_payloads import hooks as payload_hooks
+    from cj_memory_withdrawal.association_reader import AssociationReader
+    from cj_memory_withdrawal.erasure_service import BACKEND_TARGETS
+    from cj_memory_withdrawal.item_cleanup import erasure_hooks
+    binding = runtime.bind(principal_for(op.scope, op.subject))   # the API's own MetadataHook and store
+    if binding.owner_scope != op.scope or binding.store.subject_digest != op.subject:
+        raise Stop('binding_differs')
+    store = binding.store
+    hooks = erasure_hooks(store, op.scope)
+    backend = payload_hooks(store, op.scope, AssociationReader(store, op.scope))
+    if set(backend) != set(BACKEND_TARGETS):
+        raise Stop('backend_hooks_incomplete')
+    hooks.update(backend)
+    hooks['business/cleanup-metadata'] = binding.hooks['business/cleanup-metadata']
+    return store, hooks
+
+
+def _step_row(store, op, target):
+    with store.snapshot(op.operation_id) as cur:
+        cur.execute('SELECT s.invocation_id,s.request_digest,s.request_bytes,s.state,'
+                    'EXISTS(SELECT 1 FROM cj_cleanup_domain_result r WHERE (r.subject_digest,r.operation_id,'
+                    'r.invocation_id)=(s.subject_digest,s.operation_id,s.invocation_id)) '
+                    'FROM cj_cleanup_step s WHERE s.subject_digest=%s AND s.operation_id=%s AND s.target=%s',
+                    (op.subject, op.operation_id, target))
+        return cur.fetchone()
+
+
+def _steps(store, op):
+    """{target: (state, has result row)} and the request_bytes column, one read-only snapshot."""
+    with store.snapshot(op.operation_id) as cur:
+        cur.execute('SELECT s.target,s.state,s.request_bytes,'
+                    'EXISTS(SELECT 1 FROM cj_cleanup_domain_result r WHERE (r.subject_digest,r.operation_id,'
+                    'r.invocation_id)=(s.subject_digest,s.operation_id,s.invocation_id)) '
+                    'FROM cj_cleanup_step s WHERE s.subject_digest=%s AND s.operation_id=%s',
+                    (op.subject, op.operation_id))
+        rows = cur.fetchall()
+        cur.execute('SELECT plan_bytes FROM cj_cleanup_operation WHERE subject_digest=%s AND operation_id=%s',
+                    (op.subject, op.operation_id))
+        plan = cur.fetchone()
+    if plan is None:
+        raise Stop('operation_absent')
+    return ({r[0]: r[1] for r in rows}, {r[0]: bool(r[3]) for r in rows}, plan[0], [r[2] for r in rows])
+
+
+def recover_metadata(runtime, op):
+    """Review #3042 blocker 1: the metadata hook committed, its receipt was lost. The image's Store.recover writes
+    the actual result row's outcome (no hook call, no deletion); preconditions re-read first."""
+    store = runtime.store(op.subject)
+    states, results, plan, request_bytes = _steps(store, op)
+    try:
+        metadata_recoverable(states, results, plan, request_bytes)
+    except Refused as refusal:
+        raise Stop(refusal.reason) from None
+    progress = store.query(op.operation_id)
+    if progress['status'] != 'in_progress':
+        raise Stop('status_' + progress['status'])
+    store.recover(op.operation_id)
+    progress = store.query(op.operation_id)
+    if progress['status'] != 'complete' or any(s['state'] != 'confirmed' for s in progress['steps']):
+        raise Stop('not_complete_after')
+    return {'business/cleanup-metadata': 'recover'}
+
+
+def _state(store, op, target):
+    progress = store.query(op.operation_id)   # read only: no audit, no dispatch
+    if progress['status'] in ('blocked', 'unknown', 'failed'):
+        raise Stop('status_' + progress['status'])
+    return next(s['state'] for s in progress['steps'] if s['target'] == target)
+
+
+def drive(store, hooks, coordinator, op, target, actions):
+    """Plan 2.5's table for one target. The protocol exception is the last branch."""
+    from cj_cleanup.store import CODECS
+    state = _state(store, op, target)
+    request = op.requests[target]
+    if state == 'confirmed':
+        actions[target] = 'confirmed'
+        return
+    if state == 'pending':
+        coordinator.advance(request)
+        actions[target] = 'advance'
+    elif state == 'in_progress':
+        row = _step_row(store, op, target)
+        if row is None or row[3] != 'in_progress' or (row[0], row[1]) != (request.invocation_id, request.digest):
+            raise Stop('step_changed')
+        if row[4]:
+            coordinator.reconcile(request)        # the normal reconcile: original result -> confirmed receipt
+            actions[target] = 'reconcile'
+        else:
+            # PROTOCOL EXCEPTION (plan 2.5, coordinator 1024 requirement 1): no domain result row = the hook's
+            # deletion transaction never committed. Execute the step's OWN stored request once, then the receipt.
+            if row[2] is None:
+                raise Stop('request_bytes_absent')
+            original = CODECS[request.protocol].HookRequest.from_bytes(bytes(row[2]))
+            if original.original_utf8 != request.original_utf8 or original.digest != row[1]:
+                raise Stop('request_bytes_differ')
+            result = hooks[target].execute(original)
+            store.receipt(original, result)
+            actions[target] = 'reexecute'
+    else:
+        raise Stop('step_' + state)
+    after = _state(store, op, target)
+    if after != 'confirmed':
+        raise Stop('step_' + after + '_after')
+
+
+def execute_operation(runtime, op):
+    """One whitelisted operation to complete, or Stop/Busy. Returns the per-target actions."""
+    from cj_cleanup.coordinator import Coordinator
+    if op.info.get('metadata_recover'):
+        return recover_metadata(runtime, op)
+    from cj_cleanup.memory_barrier import hold_payloads
+    from cj_memory_withdrawal.erasure_service import BACKEND_TARGETS, ORDER
+    from cj_memory_jobs.postgres import encode
+    store, hooks = _hooks(runtime, op)
+    pinned = op.pinned
+    coordinator = Coordinator(store, lambda: pinned, hooks)
+    for target in ORDER:
+        if coordinator.request(op.operation_id, target, op.plan[target]['domain_scope'],
+                               op.selection).original_utf8 != op.requests[target].original_utf8:
+            raise Stop('request_rebuild_differs')
+    actions = {}
+    open_backend = [t for t in BACKEND_TARGETS if _state(store, op, t) != 'confirmed']
+    if open_backend:
+        if op.association_raw is None:
+            raise Stop('association_absent')
+        prototype = op.requests[open_backend[0]]
+        with hold_payloads(store, op.scope, encode(json.loads(op.association_raw)), prototype) as ready:
+            if ready is not True:
+                raise Busy()
+            for target in BACKEND_TARGETS:
+                drive(store, hooks, coordinator, op, target, actions)
+    for target in ORDER[len(BACKEND_TARGETS):]:
+        drive(store, hooks, coordinator, op, target, actions)
+    progress = store.query(op.operation_id)
+    if progress['status'] != 'complete' or any(s['state'] != 'confirmed' for s in progress['steps']):
+        raise Stop('not_complete_after')
+    return actions
+
+
+# ------------------------------------------------------------------------------------------------------- report
+def _selection(value):
+    try:
+        data = json.loads(value)
+    except (TypeError, ValueError):
+        raise Refused('selection_unreadable') from None
+    if type(data) is not dict or data.get('result') != 'MEMORY_ERASURE_RECOVER_SELECT':
+        raise Refused('selection_unreadable')
+    rows = data.get('operations')
+    if type(rows) is not list:
+        raise Refused('selection_unreadable')
+    for row in rows:
+        if (type(row) is not dict or type(row.get('subject_digest')) is not str
+                or not HEX64.fullmatch(row['subject_digest']) or type(row.get('operation_id')) is not str
+                or type(row.get('candidate')) is not bool or type(row.get('complete')) is not bool):
+            raise Refused('selection_unreadable')
+    return data
+
+
+def _global(data, chosen):
+    """Counts for C9's steps 0 and 7: totals, and what lies outside the chosen operations."""
+    rows = [r for r in data['operations'] if digest_of(r['operation_id']) in chosen]
+    inside = dict(blocked=sum(1 for r in rows if r.get('blocked')),
+                  in_progress=sum(1 for r in rows for s in r.get('states', {}).values() if s == 'in_progress'),
+                  unknown=sum(1 for r in rows for s in r.get('states', {}).values() if s == 'unknown'))
+    g = data['global']
+    steps = g['steps']
+    total = dict(blocked=sum(v['blocked'] for v in g['operations'].values()),
+                 in_progress=sum(n for k, n in steps.items() if k.endswith(' in_progress')),
+                 unknown=sum(n for k, n in steps.items() if k.endswith(' unknown')))
+    return dict(operations=g['operations'], steps=steps, blocked=total['blocked'],
+                blocked_chosen=inside['blocked'], blocked_outside=total['blocked'] - inside['blocked'],
+                in_progress_outside=total['in_progress'] - inside['in_progress'],
+                unknown_outside=total['unknown'] - inside['unknown'], chosen=len(rows))
+
+
+def _operation_report(op, row, whitelist):
+    value = dict(label=op.label, whitelist=op.digest, candidate=row['candidate'],
+                 whitelisted=None if whitelist is None else op.digest in whitelist, refusals=list(op.refusals))
+    value.update(op.info)
+    if op.read_plan is not None:
+        value['read_plan'] = op.read_plan
+    counts = dict(op.counts)
+    counts.update(row.get('counts') or {})
+    if counts:
+        value['counts'] = counts
+    if row.get('events'):
+        value['events'] = row['events']
+    return value
+
+
+def run(runtime, current, selection, arguments, *, image=None):
+    """(exit code, one JSON-able dict). runtime: a cj_api local cleanup Runtime (HK: SupabaseCleanupRuntime);
+    current: the image's FrozenRegistry (runtime.registry())."""
+    try:
+        if type(arguments) is not dict or arguments.get('mode') not in ('dry-run', 'execute'):
+            raise Refused('arguments_unreadable')
+        mode, whitelist = arguments['mode'], arguments.get('whitelist')
+        if mode == 'execute' and whitelist is None:
+            raise Refused('whitelist_required')
+        check_image(arguments, image)
+        data = _selection(selection)
+        rows = {digest_of(r['operation_id']): r for r in data['operations']}
+        if len(rows) != len(data['operations']):
+            raise Refused('selection_unreadable')
+        candidates = sorted(d for d, r in rows.items() if r['candidate'])
+        complete = {d for d, r in rows.items() if r['complete'] and not r['candidate']}
+        relation = None
+        if whitelist is not None:
+            try:
+                whitelist_relation(whitelist, candidates, complete)
+                relation = 'ok'
+            except Refused as refusal:
+                if mode == 'execute':
+                    raise
+                relation = refusal.reason
+        chosen = set(whitelist) if whitelist is not None else set(candidates)
+        names = sorted(set(candidates) | (chosen & set(rows)))
+        ops = [inspect(runtime, current, rows[d], dry_run=mode == 'dry-run') for d in names]
+        for op in ops:
+            if op.digest in chosen and rows[op.digest].get('states', {}) != {
+                    t: s for t, s in op.states.items()}:
+                op.refuse('selection_changed')
+        first_run = not any(s == 'confirmed' for op in ops if op.digest in chosen for s in op.states.values())
+        if first_run:
+            for op in ops:
+                if op.digest in chosen and (op.states != {'business/message': 'in_progress'}
+                                            or op.info.get('message_results') != 0):
+                    op.refuse('first_run_state_unexpected')
+            if whitelist is not None and set(candidates) != chosen and relation == 'ok':
+                relation = 'first_run_candidates_differ'
+                if mode == 'execute':
+                    raise Refused(relation)
+        groups = {}
+        for op in ops:
+            if op.digest in chosen and 'registry_sha16' in op.info:
+                groups[op.info['registry_sha16']] = groups.get(op.info['registry_sha16'], 0) + 1
+        report = dict(api_image=image if type(image) is str and IMAGE.fullmatch(image) else None,
+                      image_checked=arguments.get('image') is not None, mode=mode, first_run=first_run, candidates=len(candidates),
+                      whitelist_relation=relation, registry_groups=groups, global_counts=_global(data, chosen),
+                      operations=[_operation_report(op, rows[op.digest], whitelist) for op in ops])
+        if mode == 'dry-run':
+            ready = (relation in (None, 'ok') and all(not op.refusals for op in ops if op.digest in chosen)
+                     and all(op.read_plan in ('ok', 'not_needed') or op.info.get('complete')
+                             for op in ops if op.digest in chosen))
+            report.update(result=RESULT_DRYRUN, conclusion='READY' if ready else 'NOT_READY')
+            return 0, report
+        refused = sorted({r for op in ops if op.digest in chosen for r in op.refusals})
+        if refused:
+            raise Refused('ineligible:' + ','.join(refused))
+        done = []
+        for op in sorted((o for o in ops if o.digest in chosen), key=lambda o: o.digest):
+            if op.info.get('complete'):
+                done.append(dict(label=op.label, status='complete', actions={}))
+                continue
+            try:
+                actions = execute_operation(runtime, op)
+            except Busy:
+                return 3, dict(result=RESULT_BUSY, label=op.label, done=done)
+            except Stop as stop:
+                return 1, dict(result=RESULT_FAILED, label=op.label, reason=stop.reason, done=done)
+            except Exception as error:
+                return 1, dict(result=RESULT_FAILED, label=op.label, error=type(error).__name__, done=done)
+            done.append(dict(label=op.label, status='complete', actions=actions))
+        return 0, dict(result=RESULT_DONE, api_image=report['api_image'], operations=done)
+    except Refused as refusal:
+        return 1, dict(result=RESULT_REFUSED, reason=refusal.reason)
+
+
+# --------------------------------------------------------------------------------------------------- HK entry
+def verify_sources(root):
+    from pathlib import Path
+    for path, expected in S22_SOURCES.items():
+        if sha256((Path(root) / path).read_bytes()).hexdigest() != expected:
+            raise Refused('image_sources_not_s22')
+
+
+def main():
+    from tempfile import TemporaryDirectory
+    g = globals()
+    try:
+        try:
+            check_image(g.get('ARGUMENTS'), g.get('API_IMAGE'))   # before any file or database access
+            verify_sources('/app')
+            from deploy.hk.configuration import Runtime, assembly_cleanup, load_secret_environment, \
+                local_database_target
+            from cj_api.supabase_cleanup import SupabaseCleanupRuntime
+            from cj_api.local_app import scope_for
+            load_secret_environment('api')
+            if not local_database_target():
+                raise Refused('local_database_required')
+            with TemporaryDirectory(prefix='g2c-erasure-recover-') as root:
+                runtime = Runtime.load(root)
+                try:
+                    database = runtime.database()
+                    cleanup = SupabaseCleanupRuntime(database, assembly_cleanup(database), scope_for)
+                    code, value = run(cleanup, cleanup.registry(), g.get('SELECTION'), g.get('ARGUMENTS'),
+                                      image=g.get('API_IMAGE'))
+                finally:
+                    runtime.close()
+        except Refused as refusal:
+            code, value = 1, dict(result=RESULT_REFUSED, reason=refusal.reason)
+    except Exception as error:   # class only: a database error's text can quote a value
+        code, value = 1, dict(result=RESULT_FAILED, error=type(error).__name__)
+    print(json.dumps(value, separators=(',', ':'), sort_keys=True))
+    sys.stdout.flush()
+    raise SystemExit(code)
+
+
+if __name__ == '__main__':
+    main()
