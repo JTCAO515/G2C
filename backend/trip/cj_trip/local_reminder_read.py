@@ -13,6 +13,12 @@ Facts: the booking rules (`cj_fact.attraction`, 15 rules with a 30-day review pe
 read.
 The place library's closed weekdays are not used yet: its records carry no review period, and a reminder never
 repeats a fact that cannot go stale.
+
+Weather alerts (A-4 #2848): only with `CJ_LIO_TRIP_WEATHER_ALERTS=1` (api.env, read on every request; anything else is
+off), when `kinds` has `weather_alert` and the weather relay is configured
+(`register_weather_alerts`, from deploy/hk/travel_runtime.py). The trip's places are read under the owner's boundary,
+the alerts are asked for outside it (`cj_trip.reminder_weather`, never inside a database transaction), then the trip is
+read again for the answer; a version that changed in between gives no weather alert. Not configured: no weather alert.
 """
 from datetime import datetime
 from functools import lru_cache
@@ -37,6 +43,7 @@ from .domain import Denied, identifier
 VERSION = 'TRIP-REMINDERS.1'
 PATH = '/v1/trip-reminders'
 SWITCH = 'CJ_LIO_TRIP_REMINDERS'
+WEATHER_SWITCH = 'CJ_LIO_TRIP_WEATHER_ALERTS'
 CONTENT_VERSIONS = ('structured.3', 'structured.4')
 _ISO = {'monday': 1, 'tuesday': 2, 'wednesday': 3, 'thursday': 4, 'friday': 5, 'saturday': 6, 'sunday': 7}
 
@@ -44,6 +51,11 @@ _ISO = {'monday': 1, 'tuesday': 2, 'wednesday': 3, 'thursday': 4, 'friday': 5, '
 def enabled(environ=None):
     """Only the exact value '1' turns the route on; anything else is off (fail closed)."""
     return (os.environ if environ is None else environ).get(SWITCH) == '1'
+
+
+def weather_enabled(environ=None):
+    """Only the exact value '1' lets the read weigh weather alerts; anything else is off (fail closed)."""
+    return (os.environ if environ is None else environ).get(WEATHER_SWITCH) == '1'
 
 
 def parse_kinds(text):
@@ -104,6 +116,11 @@ def _bundled_facts():
     return rule_facts()
 
 
+def register_weather_alerts(app, source):
+    """`source.lookup(points) -> {point: tuple[reminders.Alert] | None}` (cj_trip.reminder_weather.WeatherAlerts)."""
+    app.state.reminder_weather_alerts = source
+
+
 def create_local_reminder_app(*, conninfo_path, auth_dir, run_context, max_response_bytes=1_000_000, clock=None,
                               facts=None):
     app = create_app()
@@ -147,14 +164,32 @@ def _routes(app, boundary, *, max_response_bytes, clock=None, facts=None):
         except ValueError:
             return _error(request, 400, 'INVALID_INPUT', 'input', 'failed', 'do_not_retry')
 
+        weather = (getattr(request.app.state, 'reminder_weather_alerts', None)
+                   if 'weather_alert' in kinds and weather_enabled() else None)
+        moment = now()
+
         def operation():
+            alerts = version = None
+            if weather is not None:
+                def places(context):
+                    trip = context.detail(query['trip_id'])
+                    content = None if trip is None else json.loads(trip.content)
+                    if content is None or content.get('content_version') not in CONTENT_VERSIONS:
+                        return None, ()
+                    return trip.version, reminders.weather_points(content, moment)
+                version, points = boundary.with_operation(token, places)
+                if points:
+                    found_alerts = weather.lookup(points)
+                    alerts = found_alerts.get
+
             def encode(context):
                 trip = context.detail(query['trip_id'])
                 content = None if trip is None else json.loads(trip.content)
                 found = []
                 if content is not None and content.get('content_version') in CONTENT_VERSIONS:
+                    same = alerts is not None and trip.version == version
                     found = reminders.triggers({'trip_id': trip.trip_id, 'content': content}, facts or _bundled_facts(),
-                                               now(), kinds)
+                                               moment, kinds, alerts=alerts if same else None)
                 raw = compact(dict(version=VERSION, request_id=request.state.request_id, trip_id=query['trip_id'],
                                    trip_version=None if trip is None else trip.version,
                                    triggers=[t.record() for t in found]))

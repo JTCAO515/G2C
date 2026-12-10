@@ -1,8 +1,8 @@
 """CJ_LIO_DIALOGUE_HISTORY (off by default): the ordinary answer sees the real back-and-forth (P0-A, five-traveler drill 12-08).
 
-Without it the read-only answer context is the traveler's earlier originals and the current text, all as user messages (or, with
-CJ_LIO_ASSISTANT_CONTEXT=1, the last three replies cut to 400 characters). The model read eight unanswered user messages as one
-eight-part question and answered the old ones again. With the switch on and the account named in
+Without it the read-only answer context is the traveler's earlier originals and the current text, all as user messages (the
+older CJ_LIO_ASSISTANT_CONTEXT, the last three replies cut to 400 characters, was retired in #2657). The model read eight
+unanswered user messages as one eight-part question and answered the old ones again. With the switch on and the account named in
 CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON, every earlier original is followed by one assistant message:
 
 * the visible text of its completed RUN, cut to REPLY_CHARACTERS with a marked cut;

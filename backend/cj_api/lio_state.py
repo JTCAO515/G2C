@@ -130,6 +130,16 @@ def _city(context):
     return None
 
 
+def _city_source(context, message_id):
+    """The message a stored planning context's city was resolved from: as the old chain reads it
+    (`resolved_city_source_message_id`, else the city fact's first source, else the context's own message)."""
+    source = context.get('resolved_city_source_message_id')
+    if source is None:
+        refs = ((context.get('facts') or {}).get('city') or {}).get('sources') or ()
+        source = refs[0].get('message_id') if refs and isinstance(refs[0], dict) else None
+    return message_id if source is None else source
+
+
 def _noted(entry):
     """One update line in ⑥ (App material): the entry may carry the traveler's words, so it stays on its line."""
     return f"Noted: {' '.join(entry.key.split())}: {' '.join(entry.text.split())}"
@@ -170,6 +180,8 @@ class HarnessState:
         prior = [turn for turn in turns if turn.message_id != current.message_id]
         masked, withheld = self._mask(scope, prior)
         before = set(prior)
+        # #2951: the turns handed on as they were written (not erased, not a mask placeholder), before id_mask.
+        intact = {turn.message_id for turn in masked if turn in before}
         count = len(prior) - len(masked) + sum(1 for turn in masked if turn not in before)
         if self.id_mask is not None:
             masked = [replace(turn, text=self.id_mask(turn.text),
@@ -196,8 +208,16 @@ class HarnessState:
         same_chat = [turn for turn in prior if turn.conversation_id == current.conversation_id]
         latest = max(same_chat, key=lambda turn: turn.sequence, default=None)
         planning = None if latest is None else contexts.get(latest.message_id)
+        # #2951: the confirmed city only when the message it was resolved from is handed on as written; a city read
+        # from an erased original, or one the mask made a placeholder, is not handed on through the stored context.
+        shown_ids = {turn.message_id for turn in (*laid.stretch, *laid.earlier)} & intact
         city = next((_city(contexts[t.message_id]) for t in sorted(same_chat, key=lambda t: t.sequence, reverse=True)
                      if contexts.get(t.message_id) is not None), None)
+        if city is not None:
+            source = next(t for t in sorted(same_chat, key=lambda t: t.sequence, reverse=True)
+                          if contexts.get(t.message_id) is not None)
+            if _city_source(contexts[source.message_id], source.message_id) not in shown_ids:
+                city = None
         key = sha256(json.dumps([[(e.key, e.text, e.origin, e.safety) for e in traveler.entries],
                                  None if trip is None else [trip.saved, trip.preview, trip.version], earlier],
                                 ensure_ascii=False).encode()).hexdigest()
