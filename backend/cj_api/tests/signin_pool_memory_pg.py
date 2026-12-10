@@ -188,7 +188,7 @@ def exercise(root, conninfo):
                 assert rows(POOL) == [('lodging.style', 'active'), ('travel.interests', 'candidate')]
                 assert jobs(POOL) == stored_jobs
             print('PASS on, pool account with memory commands on: list, remember and forget get "this account does not '
-                  'keep memories", no model call, nothing written', flush=True)
+                  'use Memory", no model call, nothing written', flush=True)
 
             # --- 3. on: the invitation account is unchanged ---------------------------------------------------------
             shown, _, _ = say(api, INVITE, 'invite-two', TWO)

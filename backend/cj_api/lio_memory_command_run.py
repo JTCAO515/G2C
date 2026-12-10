@@ -7,7 +7,7 @@ Only called with the switch on and a Lio answer (`locale` set) that has memory e
   planning and no intake sees it. Any other message returns None and goes on as before; if the traveler paused memory
   earlier in this conversation, no suggestion is extracted for it (`lio_memory_paused`).
   A formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on (#3019) gets one sentence for every command,
-  "this account doesn't keep memories" (#3059): it cannot turn Memory on, so the other sentences would not be true.
+  "this account doesn't use Memory" (#3059): it cannot turn Memory on, so the other sentences would not be true.
 * `program_line` runs after an ordinary answer's extraction, before it completes: at most one line, either "this
   wasn't saved" (3.2) or the one-time diet/mobility hint (3.3).
 

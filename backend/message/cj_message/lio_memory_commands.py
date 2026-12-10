@@ -188,8 +188,9 @@ REPLIES = {
                        'en': "OK, I'll suggest preferences to remember again in this conversation; nothing is saved until you tap Remember."},
     # #3059: every command from a formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on (#3019). Such an
     # account cannot turn Memory on, and nothing it says is used later: the sentences above would not be true for it.
-    ('pool', None): {'zh': '这个账号不保存记忆，所以我没有为你保存任何偏好。这次对话里我会照你说的来。',
-                     'en': "This account doesn't keep memories, so I haven't saved anything about you. In this conversation I'll go by what you say."},
+    # No claim about what is stored: items kept from before the switch stay readable on the Memory page (#3019).
+    ('pool', None): {'zh': '这个账号不使用记忆，你说的偏好也不会保存。这次对话里我会照你说的来。',
+                     'en': "This account doesn't use Memory, and nothing you say here is saved. In this conversation I'll go by what you say."},
 }
 
 
