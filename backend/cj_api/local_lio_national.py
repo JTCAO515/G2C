@@ -254,6 +254,7 @@ class NationalLioPlanning:
                             and not (answer_only and row[-1]in ('failed','unknown'))):
                         break
                     continuous.append(row)
+            window={row[0]for row in continuous}
             anchors=set()if previous is None else {ref['message_id']for fact in previous.get('facts',{}).values()for ref in fact['sources']}
             for key in ('date_boundary_message_id','resolved_city_source_message_id','authority_barrier_message_id'):
                 if previous is not None and previous.get(key)is not None:anchors.add(previous[key])
@@ -272,7 +273,7 @@ class NationalLioPlanning:
                     raise Unavailable('original nationwide fact source unavailable')
                 continuous=sorted([*continuous,*saved],key=lambda row:row[1],reverse=True)
         if not answer_only and continuous:
-            continuous,previous=self._without_erased(binding,continuous,previous)
+            continuous,previous=self._without_erased(binding,continuous,previous,window=window)
         originals=[];refs=[]
         for mid,sequence,raw,digest,day,status in continuous:
             if sourced:
@@ -317,7 +318,7 @@ class NationalLioPlanning:
                 previous=dict(previous,authority='none',status='discussion',authority_barrier_message_id=barrier)
         return (*turns,current),refs,previous
 
-    def _without_erased(self,binding,rows,previous):
+    def _without_erased(self,binding,rows,previous,*,window=None):
         """#2717 (with P-3's switch CJ_LIO_MEMORY_MASK, off by default): the planning context leaves out an earlier
         original under the erasure fence, as P-3 does for the answer context (the same `lio_memory_mask.read_mask`, so
         every path leaves out the same messages). Kept, the publication fence refuses the whole turn (context_invalid)
@@ -326,7 +327,13 @@ class NationalLioPlanning:
         A planning context that leaned on a left-out message falls back to the conservative one a failed answer gets
         (no facts, no planning grant, the known date boundary and publication barrier kept). When the left-out message
         is that barrier or date boundary, or itself holds publication, nothing is left out: the turn ends as before
-        rather than lose a hold. Unreadable: unchanged."""
+        rather than lose a hold. Unreadable: unchanged.
+
+        #2951: a planning grant (authority other than 'none') leans on the request messages recorded with it
+        (`authority_source_message_ids`); one of them left out falls back too. A grant recorded before the field existed
+        (its root unknown) is weighed as before. The fallback keeps the read-only data restriction (less of
+        the read-only originals, never fewer restrictions) and drops the originals that only the old context's anchors
+        had pulled in from outside the recent `window`."""
         from cj_memory.given import mask_enabled
         if not mask_enabled():return rows,previous
         from .lio_memory_mask import read_mask
@@ -352,12 +359,19 @@ class NationalLioPlanning:
             used.add(previous.get('resolved_city_source_message_id'))
             for key in ('nonplanning_message_ids','read_only_data_message_ids','uncompleted_request_message_ids'):
                 used.update(previous.get(key,()))
-            reset=bool(used&dropped)
+            granted=previous.get('authority','none')!='none'
+            roots=previous.get('authority_source_message_ids')
+            reset=bool(used&dropped)or granted and roots is not None and bool(set(roots)&dropped)
             if reset:
+                readonly=[mid for mid in previous.get('read_only_data_message_ids',())if mid not in dropped]
                 previous=dict(authority='none',status='consult',facts={},
                     **{key:previous[key]for key in ('authority_barrier_message_id','date_boundary_message_id')
                        if previous.get(key)is not None},
-                    nonplanning_message_ids=[mid for mid in previous.get('nonplanning_message_ids',())if mid not in dropped])
+                    nonplanning_message_ids=[mid for mid in previous.get('nonplanning_message_ids',())if mid not in dropped],
+                    **({'read_only_data_message_ids':readonly}if readonly else {}))
+                if window is not None:
+                    keep=window|{previous.get(key)for key in ('authority_barrier_message_id','date_boundary_message_id')}
+                    kept=[row for row in kept if row[0]in keep]
         else:reset=False
         audit.info('LIO_PLANNING_ERASED_DROPPED run_id=%s dropped=%d context_reset=%s',binding.run_id,len(rows)-len(kept),reset)
         return kept,previous
@@ -564,10 +578,13 @@ class NationalLioPlanning:
         if resolved_mid is None and previous is not None and previous.get('city',{}).get('status')=='resolved':
             sources=previous.get('facts',{}).get('city',{}).get('sources',[])
             if sources:resolved_mid=sources[0]['message_id']
+        grant_roots=self._grant_roots(previous,None if intake.planning_request_index is None
+                                      else source_ids[intake.planning_request_index])
         def context(worker,binding,state,value):
             nonlocal barrier_mid
             if 'city'not in value and previous is not None and previous.get('city')is not None:
                 value=dict(value,city=previous['city'])
+            value=self._with_grant(value,grant_roots)
             if value['status']in AUTHORITY_BARRIERS:
                 barrier_mid=binding.message_id
             return self._context(worker,binding,state,dict(value,facts=facts,nonplanning_message_ids=list(dict.fromkeys(excluded)),
@@ -990,6 +1007,26 @@ class NationalLioPlanning:
         if old.get('status')!='resolved'or len(old.get('candidates',[]))!=1:return False
         city=old['candidates'][0]
         return _normalize(intake.city['query'])in forms(city['name'],city['level'])
+
+    @staticmethod
+    def _grant_roots(previous,request_mid):
+        """#2951: the request messages a planning grant leans on, so erasing one revokes it (`_without_erased`): the
+        ones the previous grant leaned on, and this turn's request. A grant carried from a context recorded before the
+        field existed has an unknown root: this turn's request alone when there is one (erasing it revokes, as only
+        more is revoked), else None and the field stays absent."""
+        carried=()
+        if previous is not None and previous.get('authority','none')!='none':
+            carried=previous.get('authority_source_message_ids')
+            if carried is None:return None if request_mid is None else [request_mid]
+        return list(dict.fromkeys([*carried,*([request_mid]if request_mid is not None else [])]))
+
+    @staticmethod
+    def _with_grant(value,roots):
+        """The context to store: a grant records its roots; no grant, or an unknown root, records none."""
+        value={key:item for key,item in value.items()if key!='authority_source_message_ids'}
+        if value.get('authority','none')!='none'and roots is not None:
+            value=dict(value,authority_source_message_ids=list(roots))
+        return value
 
     @staticmethod
     def _authority(intake,previous,*,current_index=None,turns=(),source_ids=()):
