@@ -307,14 +307,15 @@ def memory_masker(database, scope, turns):
     """HarnessState's `masker` over the R line's rules (cj_api.lio_memory_mask, #2643): the earlier turns as the models
     may see them, or None when the switch is off or the mask cannot be decided (HarnessState then sends all or nothing).
 
-    read_mask decides within one conversation, so the turns are weighed conversation by conversation, each against
-    every earlier message of its own conversation (this RUN's conversation with its own binding; another one up to
-    the newest of these turns, which is all of it that is earlier than this RUN: what comes after a turn never changes
-    whether that turn's reply is withheld). A turn it drops (an erased original) is left out; an original that
+    The turns are handed to read_mask conversation by conversation (this RUN's conversation with its own binding;
+    another one up to the newest of these turns), and read_mask weighs each against the whole account (#3016): every
+    conversation's erased originals, stopped origins and records, so a reply that saw another conversation's turn is
+    withheld when that turn's original or reply is. A turn it drops (an erased original) is left out; an original that
     is the origin of a stopped item becomes the placeholder and loses its reply; a reply that may repeat a stopped
-    item or original is withheld (the turn then reads as unanswered). What a reply of another conversation saw is not
-    weighed here: a RUN that was handed another conversation's turns is recorded incomplete by HarnessState.load, and
-    read_mask withholds such a reply once the account ever stopped or erased anything.
+    item or original is withheld (the turn then reads as unanswered). A RUN handed another conversation's turns is
+    recorded complete by HarnessState.load, like any other, except when the account is past read_mask's MAX_SCAN:
+    then read_mask weighs each conversation on its own, as before #3016 (`Mask.within_conversation`), the turns are
+    returned as `WithinConversation` and HarnessState.load records such a RUN incomplete (B1 of #3023).
 
     All the masks must be of one Memory epoch, and that epoch must still be current after the last one was read (the
     reply texts were read before): a stop committed in between gives None."""
@@ -361,6 +362,9 @@ def memory_masker(database, scope, turns):
         kept.append(turn)
     for key, mask in masks.items():   # counts only, one line per conversation
         log(binding, mask, sum(1 for turn in kept if (turn.conversation_id, turn.generation) == key and turn.reply is not None))
+    if any(mask.within_conversation for mask in masks.values()):
+        from .lio_state import WithinConversation
+        return WithinConversation(kept)
     return tuple(kept)
 
 

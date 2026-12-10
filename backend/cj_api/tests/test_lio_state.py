@@ -307,13 +307,15 @@ class ContextGiven(unittest.TestCase):
         self.assertEqual((withheld.originals, withheld.replies), (frozenset(), frozenset()))
         self.assertTrue(self.taken(lio_state.HarnessState(FakeDatabase(rows))).derived)
 
-    def test_another_conversation_handed_to_the_models_makes_the_record_incomplete(self):
+    def test_another_conversation_handed_to_the_models_gets_a_complete_record(self):
         from cj_message.lio_context_given import begin, forget, take
         rows = chat(Row('m1', T0, 'Here'), Row('b2', T0, 'There', conversation='c2', sequence=1))
         forget('run-m9')
         begin('run-m9')
         lio_state.HarnessState(FakeDatabase(rows)).load(ask('m9'))
-        self.assertIn('"complete":false', take('run-m9', memory=False))
+        # #3016 停点 6 总控 1004 批准: complete (was false): read_mask weighs the whole account, so load no
+        # longer calls `fail`.
+        self.assertIn('"complete":true', take('run-m9', memory=False))
         alone = self.taken(lio_state.HarnessState(FakeDatabase(chat(Row('m1', T0, 'Here')))))
         self.assertEqual(alone.originals, {sha256(b'm1').hexdigest()})
 
