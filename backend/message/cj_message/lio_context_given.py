@@ -65,6 +65,8 @@ NOT_MODEL = {
     'backend/cj_api/lio_profile_cards.py': 'profile cards shown in the App',
     'backend/cj_api/local_lio_calendar_source.py': 'calendar compiler: quote checks against the current and cited originals',
     'backend/cj_api/local_lio_rich_source.py': 'plan trigger capture of the current original; no model inside',
+    'backend/cj_api/local_lio_memory.py': ('R-0 earlier_originals: the pause and the one-time hint are decided by code, '
+                                           'never handed to a model'),
     'backend/cj_api/local_memory_history.py': 'the current original for Memory history',
     'backend/draft/cj_draft/calendar_source.py': 'calendar compiler: ordinal source checks',
     'backend/memory/cj_memory/epoch_projection.py': 'Memory epoch projection',

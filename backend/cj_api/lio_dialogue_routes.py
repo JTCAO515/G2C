@@ -256,7 +256,10 @@ def _prompt_open(memory_cards, context):
         if not memo:   # one read for the whole page
             from .lio_memory_consent import consent_required
             from .lio_memory_prompt import never_chosen
-            memo.append(consent_required() and never_chosen(getattr(memory_cards, 'consent', None), context.scope))
+            from .signin_pool_memory import memory_off
+            # #3019: never to a formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on (it could not grant).
+            memo.append(consent_required() and not memory_off(context.scope)
+                        and never_chosen(getattr(memory_cards, 'consent', None), context.scope))
         return memo[0]
     return check
 

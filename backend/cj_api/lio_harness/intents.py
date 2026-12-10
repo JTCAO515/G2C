@@ -11,8 +11,8 @@ import re
 
 TABLE_VERSION = 'intents.2'
 CHANNELS = ('model', 'program', 'fixed', 'fixed_only', 'legacy')
-# The tools the model can call today (real_services.NATIONAL_TOOLS); #2658 regroups them.
-TOOL_NAMES = ('place_search', 'place_detail', 'place_route', 'weather', 'fact', 'visitor_fact')
+# The tools the model can call (lio_harness.tools, #2735).
+from .tools import NAMES as TOOL_NAMES  # noqa: E402
 # The output contracts live in contracts.py (#2837, contracts.1: key × reader); this is its one-dimensional view of
 # the traveler cell, kept under the old name so a row's `contract` is checked against the one table.
 from .contracts import ELEMENTS as CONTRACTS  # noqa: E402
@@ -70,7 +70,8 @@ INTENTS = (
     # Planning and changing a trip stay on the old chain until #2644 gives the new one a trip object. Kept broad on
     # purpose: a message sent back by mistake is answered as it is today, one kept by mistake changes no trip.
     Intent('trip_plan', 'legacy', patterns=_p(
-        r'规划|行程|攻略|计划|安排|日程|保存|存到|存入|换成|替换|撤销|排一下|排个',
+        r'规划|行程|攻略|计划|安排|日程|保存|存到|存入|换成|替换|撤销|排一下',
+        r'排个(?:路线|顺序|游玩顺序|玩法)',  # not bare 排个: 故宫要排个队吗 is not a plan (#2688 P2-b, #3038 review)
         r'[0-9一二三四五六七八九十两]+\s*(?:天|日)(?:游|的|行)?|第\s*[0-9一二三四五六七八九十两]+\s*天',
         r'\b(?:itinerary|plan(?:ning)?|schedule|save (?:it|this|that|the)|\d+[- ]days?|undo|(?:my|our|the) trip)\b',
         r'\bday (?:one|two|three|four|five|six|seven|\d+)\b|\b(?:one|two|three|four|five|six|seven|\d+)(?: \w+)? days? in\b',

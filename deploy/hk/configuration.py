@@ -66,6 +66,11 @@ ECB_INTERNAL_SUBJECTS='CJ_ECB_INTERNAL_SUBJECTS_JSON'
 # #2565 (coordinator 12-08): common.env, both roles. The formal sign-in pool subjects (s-signin-pool-roster.py writes
 # them with the demo roster) that plug-in rosters may name besides G2C@01-99; read by deploy/hk/plugin_roster.py only.
 SIGNIN_POOL_SUBJECTS='CJ_SIGNIN_POOL_SUBJECTS_JSON'
+# #3019 (coordinator 990/992): common.env, both roles. `on` keeps the accounts of that pool roster out of Memory (not
+# read, not extracted, not written; cj_api.signin_pool_memory); `off` or absent changes nothing and reads no roster.
+# Runtime.load refuses any other value and, with `on`, an absent or malformed roster (signin_pool_memory below).
+# Registered only: absent stays off.
+SIGNIN_POOL_MEMORY_OFF='CJ_SIGNIN_POOL_MEMORY_OFF'
 # #2565 (JT 12-08): overrides of the shared M4 allowances (cj_usage.authorization_budget.M4_LIMIT_BOUNDS); absent
 # keeps the code's values. Checked by Runtime.load and read again by every budget check.
 M4_LIMITS=M4_LIMITS_ENV
@@ -115,6 +120,10 @@ LIO_SWITCHES=frozenset({
     # #2633: a factual question inside an ongoing plan goes to the answer path (lio_planning_consult; worker only; only
     # '0' or '1', anything else fails the turn). Registered only: absent stays off.
     'CJ_LIO_PLANNING_CONSULT_ANSWER',
+    # R-0 #2660: memory commands answered by the program, "not saved" line and the one-time diet/mobility hint
+    # (lio_memory_commands; worker only; only 'off' or 'on', anything else fails the answer; needs CJ_LIO_MEMORY_GUARD=on,
+    # without it nothing is taken). Registered only: absent stays off.
+    'CJ_LIO_MEMORY_COMMANDS',
     # #2437: a consult that names a city has it resolved before the answer (lio_consult_city; worker only; only '0' or
     # '1', anything else fails the turn). Registered only: absent stays off.
     'CJ_LIO_CONSULT_CITY',
@@ -206,7 +215,9 @@ COMMON_ENV_NAMES=frozenset({
     'CJ_WORKER_CONCURRENCY_LARGE','CJ_WORKER_DELIVERY_NOTIFY','CJ_WORKER_IDLE_BACKOFF_SECONDS',
     'CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
     # #2565: the formal pool roster and the shared M4 allowance overrides (see SIGNIN_POOL_SUBJECTS, M4_LIMITS).
-    SIGNIN_POOL_SUBJECTS,M4_LIMITS})
+    SIGNIN_POOL_SUBJECTS,M4_LIMITS,
+    # #3019: pool accounts without Memory (see SIGNIN_POOL_MEMORY_OFF).
+    SIGNIN_POOL_MEMORY_OFF})
 
 
 def load_secret_environment(role,*,root=Path('/run/secrets')):
@@ -337,6 +348,26 @@ def demo_later_periods(context, now):
     return tuple(chain[index+2:])
 
 
+def signin_pool_memory():
+    """#3019: whether CJ_SIGNIN_POOL_MEMORY_OFF is on, checked at start-up (api and worker) or ValueError.
+
+    Only `off`/`on` (absent = off). With `on` the pool roster must be present and pass both the plug-in roster check
+    (plugin_roster.pool_subjects) and the parser the switch reads at run time, so a broken roster stops the offline loader
+    check before C9 writes it instead of silently costing invitation accounts their Memory. `[]` is no pool account.
+    With `off` the roster is not read here, as before."""
+    from cj_api.signin_pool_memory import roster_subjects,switch_on
+    try:on=switch_on()
+    except ValueError:raise ValueError('explicit_signin_pool_memory_off_required') from None
+    if not on:return False
+    raw=os.environ.get(SIGNIN_POOL_SUBJECTS)
+    from .plugin_roster import pool_subjects
+    try:
+        if raw is None:raise ValueError('absent')
+        pool_subjects(raw);roster_subjects(raw)
+    except ValueError:raise ValueError('signin_pool_memory_roster_required') from None
+    return True
+
+
 def beta_subjects():
     subjects=json.loads(os.environ['CJ_BETA_SUBJECTS_JSON'],object_pairs_hook=reject_duplicates(ValueError,'duplicate_beta_subject_field'))
     if (type(subjects) is not list or not subjects
@@ -381,6 +412,7 @@ class Runtime:
         authorization();root=Path(root)
         try:m4_limit_overrides()
         except BudgetUnknown:raise ValueError('explicit_m4_limits_required') from None
+        signin_pool_memory()
         root.mkdir(mode=0o700,parents=True,exist_ok=True)
         subjects,demo_subjects=beta_subjects()
         assembly_subjects=frozenset()

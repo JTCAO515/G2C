@@ -30,14 +30,15 @@ from contextlib import closing
 from contextvars import ContextVar
 from dataclasses import replace
 from datetime import datetime
-import hashlib
 import json
 import logging
 import threading
 from zoneinfo import ZoneInfo
 
-from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled
-from .lio_harness.data import City, ModelTurn, Source, ToolCall, ToolResult, Usage
+from . import lio_harness_tools
+from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled, tools
+from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
+from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
 from .lio_harness.switch import effort_enabled
 from .lio_harness.cards import effect as show_effect
 from .lio_harness.gate import safety_gate
@@ -46,14 +47,6 @@ from .lio_harness.turn import BUILT_IN_PROGRAMS
 
 _audit = logging.getLogger('cj_usage.audit')
 CHINA = ZoneInfo('Asia/Shanghai')
-BAD_ARGUMENTS = ('The arguments of this lookup were not valid, so it was not made. Use exactly the fields in the tool '
-                 'definition, or answer without this lookup and say what you could not confirm.')
-TOO_MANY_LOOKUPS = ('Too many lookups for one answer; this one was not made. Answer from the results you have and say what '
-                    'they do not cover.')
-LOOKUP_FAILED = ('This lookup failed just now and returned nothing. Answer from what you have and say what you could not '
-                 'confirm; do not make the same lookup again.')
-ACTIVITY = {'place': 'checking_places', 'weather': 'checking_weather', 'fact': 'checking_travel_information',
-            'visitor_fact': 'checking_travel_information'}
 # Stopgap (#2735 gives the tools a city of their own): the cities the place data covers, by the names a traveler
 # writes. The name is only what is looked up; the confirmed city is what tool.lio_city.1 resolves it to.
 CITY_TERMS = (('北京', ('beijing',)), ('上海', ('shanghai',)), ('成都', ('chengdu',)), ('杭州', ('hangzhou',)),
@@ -180,105 +173,37 @@ class WorkerModel:
 
 
 class WorkerTools:
-    """ToolPort over the registered tool operations, with the old chain's projection of each result."""
+    """ToolPort over the registered tool operations: the tools and their checks are lio_harness.tools, the run is
+    lio_harness_tools."""
 
     def __init__(self, run, city, chinese):
         self.run, self.city, self.chinese = run, city, chinese
 
     def definitions(self):
-        return tuple(self.run.worker.tools.national_tools)
+        return tools.TOOLS
+
+    def _context(self, request=None, state=None):
+        return ToolContext(self.run, city=self.city, chinese=self.chinese, request=request, state=state)
 
     def query(self, call):
-        """What the call asks once normalised as `call` runs it (canonical_tool): two calls that differ only in how the
-        model wrote the same lookup are one lookup, metered once (#2814 review R-4). A call it cannot normalise is just
-        itself (`call` answers it with BAD_ARGUMENTS)."""
-        from cj_agent.provider import ProviderUnknown
+        """What the call asks once normalised as `lio_harness_tools.call` runs it (#2814 review R-4): two calls that
+        differ only in how the model wrote the same lookup are one lookup, metered once. A call that cannot be
+        normalised is just itself (`call` answers it)."""
         from .lio_harness.loop import query_of
-        from .real_services import canonical_tool
         try:
-            name, arguments = canonical_tool(call.name, call.arguments, city=self.city)
-            return name, json.dumps(arguments, sort_keys=True, ensure_ascii=False, default=str)
-        except (ProviderUnknown, ValueError, KeyError, TypeError, StopIteration):
+            parsed = tools.parse(call)
+        except KeyError:   # a name the tools do not have: the loop answers it
             return query_of(call)
+        if isinstance(parsed, ToolResult):
+            return query_of(call)
+        normalised = lio_harness_tools.query(call.name, parsed, self._context())
+        return query_of(call) if normalised is None else normalised
 
     def call(self, call, request, state):
-        from cj_agent.provider import ProviderFailed, ProviderUnknown
-        from cj_message.lio_context import LioToolProgress
-        from cj_usage.authorization_budget import canonical
-        from .real_services import canonical_tool
-        run = self.run
-        try:
-            name, arguments = canonical_tool(call.name, call.arguments, city=self.city)
-        except (ProviderUnknown, ValueError, KeyError, TypeError, StopIteration):
-            return ToolResult(BAD_ARGUMENTS, ok=False)
-        # The old chain's allowance for one RUN, the city lookup included (real_services.MAX_TOOLS_PER_RUN).
-        from .lio_harness.loop import MAX_CALLS_PER_TURN
-        if run.lookups >= MAX_CALLS_PER_TURN:
-            return ToolResult(TOO_MANY_LOOKUPS, ok=False)
-        run.lookups += 1
-        key = 'tool.' + str(run.model_calls - 1) + '.' + str(run.step_tools)
-        run.step_tools += 1
-        run.begun += 1
-        reference = 'op-' + hashlib.sha256((run.binding.run_id + '\0' + key).encode()).hexdigest()
-        argument = (arguments, reference, self.city) if self.city is not None else (arguments, reference)
-        pieces = []
-        try:
-            with closing(run.worker._registered_stream(run.binding, key, 'tool.' + name, argument,
-                                                       progress=LioToolProgress(key, ACTIVITY[name]))) as stream:
-                for part in stream:
-                    if isinstance(part, LioToolProgress):
-                        run.event('effect_committed', part.effect())
-                    else:
-                        pieces.append(part)
-        except (ProviderUnknown, ProviderFailed) as error:
-            run.event('effect_committed', LioToolProgress(key, None).effect())
-            _audit.info('LIO_HARNESS_TOOL_FAILED run_id=%s tool=%s error=%s', run.binding.run_id, name, type(error).__name__)
-            return ToolResult(LOOKUP_FAILED, ok=False)
-        run.event('effect_committed', LioToolProgress(key, None).effect())
-        data = json.loads(''.join(pieces))
-        if name == 'place' and data.get('provider_code') == '10012':
-            # As the old chain (#2878): the RUN fails, but not silently; the supplier code and the tool name only, never
-            # the key, the request or the traveler's words.
-            _audit.warning('LIO_TOOL_PROVIDER_DENIED run_id=%s code=10012 tool=%s', run.binding.run_id, call.name)
-            raise ProviderFailed('place service permission denied; operator action required')
-        result, sources = self._project(key, name, data, arguments)
-        content = canonical(dict(results=[dict(index=0, name=call.name, tool=name, result=result)])).decode()
-        return ToolResult(content, sources=sources)
-
-    def _project(self, key, name, data, arguments):
-        """What the model reads and the sources the traveler sees, as RealTools.answer shapes them."""
-        from urllib.parse import urlencode
-        from .real_services import _lio_tool_result
-        chinese = self.chinese
-        if name == 'visitor_fact':
-            sources = tuple(Source(key + ':' + entry['id'], ('旅行信息（' + entry['checked_on'] + '核对）' if chinese else
-                                                           'Travel guidance (checked ' + entry['checked_on'] + ')'),
-                                   entry['source_urls'][0]) for entry in data['entries'])
-            return dict(data_origin=data['data_origin'], status=data['status'], entries=[
-                dict(text=entry['text_zh' if chinese else 'text_en'], source_urls=entry['source_urls'],
-                     checked_on=entry['checked_on'], expires_on=entry['expires_on']) for entry in data['entries']]), sources
-        public = None
-        if name == 'place':
-            origin = data.get('source')
-            if origin is not None and origin['endpoint']:
-                received = origin['received_at']
-                title, url = ('高德地图', 'Amap'), None
-                if data['routes']:
-                    route = data['query']
-                    url = 'https://uri.amap.com/navigation?' + urlencode({
-                        'from': route['origin']['coordinate']['raw'], 'to': route['destination']['coordinate']['raw'],
-                        'mode': {'walking': 'walk', 'driving': 'car'}[route['mode']], 'callnative': 0})
-                    title = ('高德地图路线', 'Amap directions')
-                elif len(data['places']) == 1 and (point := data['places'][0]['coordinate']['value']) is not None:
-                    url = 'https://uri.amap.com/marker?' + urlencode({'position': point['raw']})
-                public = dict(title=title[0] if chinese else title[1], url=url,
-                              observed_at=received['iso8601'] if received is not None else None)
-        elif data['source_url']:
-            title = {'weather': ('高德天气', 'Amap Weather'), 'fact': ('国家移民管理局', 'National Immigration Administration')}[name]
-            public = dict(title=title[0] if chinese else title[1], url=data['source_url'] if name == 'fact' else None,
-                          observed_at=data['retrieved_at'])
-        sources = () if public is None else (Source(key, public['title'], public['url'], public['observed_at']),)
-        return _lio_tool_result(name, data, public, chinese, arguments), sources
+        parsed = tools.parse(call)
+        if isinstance(parsed, ToolResult):
+            return parsed
+        return lio_harness_tools.call(call.name, parsed, self._context(request, state))
 
 
 # The turn being loaded, for `memory_masker` (HarnessState calls it with the database, the scope and the turns only):
@@ -386,8 +311,11 @@ def slim_trace(trace):
     exact input and output, so a call here keeps only what ties it to that row (the operation key, within this RUN)
     and what the row does not have: the step, the effort, the token counts, and for a tool what was asked and what
     the model was told (a withheld call has no row at all)."""
-    # A call the tool port answered without dispatching (arguments refused, allowance used up) has no row either.
-    undispatched = (BAD_ARGUMENTS, TOO_MANY_LOOKUPS)
+    # A call the tool port answered without dispatching (arguments refused, no city, allowance used up) has no row either.
+    def undispatched(call):
+        content, name = call['content'], call['name']
+        return call['ok'] is False and (content in (TOO_MANY_LOOKUPS, tools.needs_city(name))
+                                        or content.startswith(name + ' was not run: '))
     calls, model_index, tool_index = [], -1, 0
     for call in trace.get('calls', ()):
         if call['kind'] == 'model':
@@ -399,7 +327,7 @@ def slim_trace(trace):
                               cache_miss_tokens=call['cache_miss_tokens']))
         else:
             key = None
-            if not call['withheld'] and not (call['ok'] is False and call['content'] in undispatched):
+            if not call['withheld'] and not undispatched(call):
                 key, tool_index = 'tool.' + str(model_index) + '.' + str(tool_index), tool_index + 1
             calls.append(dict(kind='tool', key=key, step=call['step'], name=call['name'], arguments=call['arguments'],
                               ok=call['ok'], withheld=call['withheld'], content=call['content']))

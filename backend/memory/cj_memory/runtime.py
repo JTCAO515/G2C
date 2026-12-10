@@ -57,6 +57,14 @@ def fence_only_enabled():
         logging.getLogger('cj_usage.audit').warning('LIO_MEMORY_FENCE_ONLY_INVALID value_length=%d mode=off', len(value))
         return False
     return value == 'on'
+
+
+def _pool_memory_off(scope):
+    """#3019 (CJ_SIGNIN_POOL_MEMORY_OFF): True for a formal sign-in pool account while the switch is on; off reads nothing."""
+    from cj_api.signin_pool_memory import memory_off
+    return memory_off(scope)
+
+
 _SLOT = re.compile(r'[a-z][a-z0-9_.-]{0,63}')
 _OLDEST = datetime.min.replace(tzinfo=timezone.utc)
 
@@ -178,6 +186,16 @@ class RuntimeMemory:
                 payload = encode([items[n] for n in kept])
             return payload
 
+        if _pool_memory_off(binding.scope):
+            # #3019: a formal sign-in pool account (CJ_SIGNIN_POOL_MEMORY_OFF on) gets no Memory at all: the fence-only
+            # RUN below, before any stored item is read. Off: this reads nothing and the capture is as before.
+            try:
+                return self._fence_only(binding, context, principal, guard, None)
+            except (RuntimeDenied, RuntimeUnknown):
+                raise
+            except Exception as error:
+                # Any other refusal of the guard is withheld, as `with_operation` withholds it on the ordinary capture.
+                raise RuntimeUnknown('memory capture withheld') from error
         try:
             def operation(ctx):
                 if self.typed_context:
@@ -212,9 +230,15 @@ class RuntimeMemory:
         here, under the same reference lease and a fresh check of the same principal; every hold() compares that epoch
         (a save, edit, pause, withdrawal or erasure during the RUN bumps it, so publication fails) and re-checks the
         principal, and a history run still checks its original references and the erasure actions on every effect.
-        Only data faults reach here (StoredMemoryUnusable); configuration, identity, owner and lease denials do not."""
+        Only data faults reach here (StoredMemoryUnusable); configuration, identity, owner and lease denials do not.
+
+        #3019: `error` None is a formal sign-in pool account (`cj_api.signin_pool_memory.memory_off`): the same RUN with no
+        item read at all, reached before any read, so `principal` is still None and becomes the one this guard admits
+        (on the data-fault path the guard returns that same principal or refuses)."""
         try:
-            guard('runtime_fence_only')
+            admitted = guard('runtime_fence_only')
+            if principal is None:
+                principal = admitted
             with self.service.repository.transaction() as tx:
                 epoch = tx.lock_scope()
             payload = compact({'version': self.payload_version, 'items': []}, allow_nan=True)
@@ -224,9 +248,12 @@ class RuntimeMemory:
             raise RuntimeDenied('memory capture unavailable') from denied
         except (CommitUnknown, DatabaseError) as unknown:
             raise RuntimeUnknown('memory capture outcome unavailable') from unknown
-        # The class name only: never the stored bytes, a message, an id or a slot.
-        logging.getLogger('cj_usage.audit').warning('LIO_MEMORY_DEGRADED run_id=%s reason=unusable error=%s',
-                                                    binding.run_id, type(error).__name__)
+        if error is None:
+            logging.getLogger('cj_usage.audit').info('LIO_MEMORY_POOL_OFF run_id=%s', binding.run_id)
+        else:
+            # The class name only: never the stored bytes, a message, an id or a slot.
+            logging.getLogger('cj_usage.audit').warning('LIO_MEMORY_DEGRADED run_id=%s reason=unusable error=%s',
+                                                        binding.run_id, type(error).__name__)
         return RuntimeRun(self, binding, principal, Context((), epoch), payload, context=context, epoch_only=True)
 
 
