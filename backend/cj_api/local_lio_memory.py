@@ -115,6 +115,11 @@ class LioMemoryExtraction:
         self.credential = credential
 
     def _consented(self, scope):
+        # #3019: a formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on takes the not-consented path
+        # everywhere (no suggestion prepared or published, no Memory in a plan); off, this reads nothing.
+        from .signin_pool_memory import memory_off
+        if memory_off(scope):
+            return False
         from .lio_memory_consent import ConsentStore, consent_required
         return not consent_required() or ConsentStore(self.database).granted(scope)
 
@@ -125,7 +130,10 @@ class LioMemoryExtraction:
 
     def plan_memory_state(self, scope):
         """`plan_memory_allowed`, but None when the consent record cannot be read (#2626: the answer is then not told
-        that memory is off; it still gets no memory)."""
+        that memory is off; it still gets no memory). A formal sign-in pool account (#3019) is False."""
+        from .signin_pool_memory import memory_off
+        if memory_off(scope):
+            return False
         from .lio_memory_consent import ConsentStore, consent_required
         if not consent_required():
             return True
@@ -137,7 +145,11 @@ class LioMemoryExtraction:
             return None
 
     def consent_prompt(self, binding, question):
-        """The marker effect for a first-time consent prompt (#1999), or None; see `lio_memory_prompt`."""
+        """The marker effect for a first-time consent prompt (#1999), or None; see `lio_memory_prompt`. Never for a formal
+        sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on (#3019): it could not grant."""
+        from .signin_pool_memory import memory_off
+        if memory_off(binding.scope):
+            return None
         from .lio_memory_consent import ConsentStore
         from .lio_memory_prompt import effect
         return effect(question, ConsentStore(self.database), binding.scope)
