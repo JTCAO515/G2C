@@ -13,7 +13,7 @@ from .facts import collect_cards_and_dropped
 from dataclasses import replace
 
 from .failure import GiveConservative, conservative, conservative_text, decide
-from .gate import card_domains_to_leave_out, fixed_lines, safe_text, safety_gate
+from .gate import card_domains_to_leave_out, fixed_lines, keep_reminder, safety_gate, strip_unsafe, supplement_lines
 from .intents import TABLE_VERSION
 from .loop import run_loop
 from .packs import PACKS
@@ -82,6 +82,11 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     while True:
         draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran,
                          failed=failed, found=found)
+        # Tasting advice is out before anything weighs the draft (the checks, the retry feedback, the conservative tiers).
+        stripped = strip_unsafe(draft.text, request, gate)
+        if stripped != draft.text:
+            trace['tasting_stripped'] = True
+            draft = replace(draft, text=stripped)
         sources += draft.sources
         results = verify(draft, request, state, route, cards, disabled=disabled_checks)
         problems = enforced(results)
@@ -117,5 +122,8 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         context = context.with_feedback(draft, action.feedback)
         effort = action.effort or effort
         attempt += 1
-    reply = replace(reply, text=safe_text(reply.text, request, gate))
+    text = supplement_lines(reply.text, request, gate)
+    if trace.get('tasting_stripped'):
+        text = keep_reminder(text, request)
+    reply = replace(reply, text=text)
     return _finish(ports, request, TurnResult('reply', reply, trace=trace))
