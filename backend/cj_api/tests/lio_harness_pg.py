@@ -46,13 +46,15 @@ LISTED = {SWITCH: '1', SUBJECTS: LISTED_SUBJECT}
 class Lines(logging.Handler):
     def __init__(self):
         super().__init__(logging.INFO)
-        self.lines = []
+        self.lines, self.masks = [], []
 
     def emit(self, record):
         message = record.getMessage()
         # The state's own line (LIO_HARNESS_STATE) comes with every turn the new chain reads; checked where it matters.
         if message.startswith('LIO_HARNESS_') and not message.startswith('LIO_HARNESS_STATE '):
             self.lines.append(message)
+        elif message.startswith(('LIO_MEMORY_MASK', 'LIO_HARNESS_STATE ')):
+            self.masks.append(message)   # the R mask's own lines and the state's, read by the masked cases
 
 
 TAGS = ('off', 'not-listed', 'run-bound', 'answered', 'lookup', 'program', 'cut-off', 'masked', 'cross')
@@ -216,6 +218,7 @@ def check_harness(api, _headers, database, auth, _subject, _scope, memory, root)
             **({'conversation_id': cid} if tag == 'masked' else {'new_conversation': True}))))
         assert posted.status_code == 200, posted.text
         audit.lines.clear()
+        audit.masks.clear()
         outcome, = process()
         assert outcome.status == 'completed' and pending == [] and len(packets) == before + 1, (outcome.status, pending)
         contents = [m['content'] for m in packets[-1]['messages'][1:]]
@@ -224,6 +227,12 @@ def check_harness(api, _headers, database, auth, _subject, _scope, memory, root)
         again = worker._binding(worker.messages.query(second).receipt)
         assert (again.conversation_id == cid) is (tag == 'masked')
         assert audit.lines == [f'LIO_HARNESS_TURN run_id={again.run_id} outcome=answered intent=general'], audit.lines
+        # The real read_mask decided over the real tables (one line per conversation weighed; none if it could not and
+        # the all-or-nothing rule were used), and nothing was withheld: the turn went over as it was.
+        assert [line for line in audit.masks if line.startswith('LIO_MEMORY_MASK')] == [
+            f'LIO_MEMORY_MASK run_id={again.run_id} dropped=0 masked=0 withheld=0 replies=1'], audit.masks
+        assert any(line.startswith(f'LIO_HARNESS_STATE run_id={again.run_id} turns=1 ') and line.endswith(' masked=0 withheld=False')
+                   for line in audit.masks), audit.masks
         records = given_records(database, scope, again.run_id)
         assert [value.split(':', 1)[0] + ':' for value in records] == [CONTEXT_EFFECT], records
         raw = json.loads(records[0].removeprefix(CONTEXT_EFFECT))
