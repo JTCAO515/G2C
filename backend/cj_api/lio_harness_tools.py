@@ -101,6 +101,22 @@ def call(name, arguments, ctx):
     return ToolResult(canonical(body).decode(), sources=sources)
 
 
+def query(name, arguments, ctx):
+    """What `call(name, arguments, ctx)` would send, normalised: (registration, canonical arguments as sorted JSON), the
+    same value lio_harness_host.WorkerTools.query gives for the model's raw call (#2814 review R-4). Two calls that
+    differ only in how the model wrote the same lookup give the same value, so the loop meters them once. None when
+    `call` would send nothing: no confirmed city for a city tool, or arguments the codec refuses."""
+    from cj_agent.provider import ProviderUnknown
+    from .real_services import canonical_tool
+    if name in tools.CITY_TOOLS and ctx.city is None:
+        return None
+    try:
+        registration, sent = canonical_tool(name, json.dumps(arguments), city=ctx.city)
+    except (ProviderUnknown, ValueError, KeyError, TypeError, StopIteration):
+        return None
+    return registration, json.dumps(sent, sort_keys=True, ensure_ascii=False, default=str)
+
+
 def _project(key, name, data, arguments, chinese):
     """What the model reads and the sources the traveler sees, as RealTools.answer shapes them."""
     from urllib.parse import urlencode
