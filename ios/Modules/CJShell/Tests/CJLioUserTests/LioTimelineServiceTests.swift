@@ -270,6 +270,32 @@ struct LioTimelineServiceTests {
         #expect(model.turns.first?.status == .finished)
     }
 
+    /// #2444: past the observation window the server still shows the answer being written. One failed read used to
+    /// end the wait and show "no answer yet"; the last known activity now carries over a short run of failures.
+    @Test func oneFailedReadAfterTheWindowKeepsFollowingAnActiveAnswer() async throws {
+        let fixture = TimelineFixture(answeringReads: 30, failingAttempt: 20)
+        let service = LioService.timeline(
+            send: { try await fixture.submit($0) }, read: { try await fixture.read($0, before: $1) },
+            pollInterval: .milliseconds(1), observationWindow: .milliseconds(3))
+        let model = LioConversation(service: service)
+        model.send("Metro?", language: .english)
+        await model.receive(try #require(model.pending))
+        #expect(model.turns.last?.status == .finished)
+        #expect(model.turns.last?.answer == "Take the metro.")
+    }
+
+    @Test func repeatedFailedReadsAfterTheWindowStillEndTheWait() async throws {
+        let fixture = TimelineFixture(answeringReads: 1_000, failingFrom: 20)
+        let service = LioService.timeline(
+            send: { try await fixture.submit($0) }, read: { try await fixture.read($0, before: $1) },
+            pollInterval: .milliseconds(1), observationWindow: .milliseconds(3))
+        let model = LioConversation(service: service)
+        model.send("Metro?", language: .english)
+        let question = try #require(model.pending)
+        await model.receive(question)
+        #expect(model.turns.last?.status == .failed(.waiting))
+    }
+
     @Test func reconnectAfterTheSendWindowRecoversTheAnswerWithoutAnotherWrite() async throws {
         let fixture = TimelineFixture(loseResponse: true)
         await fixture.disconnect()
@@ -463,6 +489,13 @@ private actor TimelineFixture {
     let firstAnswerNeedsOlderReads: Int
     /// The first this many sends are turned away as busy (58.2), each advising a wait of 1 ms.
     let busyFirst: Int
+    /// The newest answer stays "answering" until this many reads have seen it.
+    let answeringReads: Int
+    /// This read attempt (1-based) fails once with a dropped connection (#2444).
+    let failingAttempt: Int?
+    /// Every read attempt from this one (1-based) on fails (#2444).
+    let failingFrom: Int?
+    private var attempts = 0
     private(set) var olderRequests: [String] = []
     private(set) var sent: [LioTimelineWire.Send] = []
     private(set) var v2Reads: [String?] = []
@@ -473,8 +506,12 @@ private actor TimelineFixture {
     private var firstReceiptVisible = false
 
     init(loseResponse: Bool = false, firstNotSent: Bool = false, firstRejected: Bool = false, serviceLimit: Bool = false,
-         firstAnswerNeedsOlderReads: Int = 0, busyFirst: Int = 0) {
+         firstAnswerNeedsOlderReads: Int = 0, busyFirst: Int = 0, answeringReads: Int = 1, failingAttempt: Int? = nil,
+         failingFrom: Int? = nil) {
+        self.failingFrom = failingFrom
         self.busyFirst = busyFirst
+        self.answeringReads = answeringReads
+        self.failingAttempt = failingAttempt
         self.loseResponse = loseResponse
         self.firstNotSent = firstNotSent
         self.firstRejected = firstRejected
@@ -511,6 +548,8 @@ private actor TimelineFixture {
     }
 
     func read(_ expected: String?, before: String?, version: LioTimelineWire.Version = .v1) throws -> LioTimelineWire.Page {
+        attempts += 1
+        if attempts == failingAttempt || failingFrom.map({ attempts >= $0 }) == true { throw URLError(.networkConnectionLost) }
         if let readsUntilConnection, readsUntilConnection > 0 {
             self.readsUntilConnection = readsUntilConnection - 1
             throw URLError(.notConnectedToInternet)
@@ -529,7 +568,7 @@ private actor TimelineFixture {
                 continue
             }
             let held = send.messageID == accepted.first?.messageID && olderRequests.count < firstAnswerNeedsOlderReads
-            let done = !held && (readCount > 1 || send.messageID != accepted.last?.messageID)
+            let done = !held && (readCount > answeringReads || send.messageID != accepted.last?.messageID)
             rows.append([
                 "message_id": send.messageID,
                 "text": text,

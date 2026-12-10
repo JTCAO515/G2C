@@ -26,15 +26,19 @@ struct LioTripMapView<Layer: LioTripMapLayer>: View {
     let selectedPointID: String?
     let layer: Layer
     let mapHeight: CGFloat
+    /// #2695: false when the caller shows its own day chips (`LioTripMapDayPicker`) above the map.
+    var showsLegend = true
     let onSelect: @MainActor (String) -> Void
 
     init(input: LioTripMapInput, language: LioLanguage, selectedPointID: String? = nil, layer: Layer,
-         mapHeight: CGFloat = Self.defaultMapHeight, onSelect: @escaping @MainActor (String) -> Void) {
+         mapHeight: CGFloat = Self.defaultMapHeight, showsLegend: Bool = true,
+         onSelect: @escaping @MainActor (String) -> Void) {
         scene = LioTripMapScene(input, language: language)
         self.language = language
         self.selectedPointID = selectedPointID
         self.layer = layer
         self.mapHeight = mapHeight
+        self.showsLegend = showsLegend
         self.onSelect = onSelect
     }
 
@@ -48,7 +52,7 @@ struct LioTripMapView<Layer: LioTripMapLayer>: View {
             if scene.isEmpty {
                 emptyState
             } else {
-                legend
+                if showsLegend { legend }
                 mapContent
                     .frame(height: mapHeight)
                     .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))

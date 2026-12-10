@@ -7,7 +7,21 @@ enum LioRoadbookPreview {
     static var requested: Bool { ProcessInfo.processInfo.arguments.contains("--lio-roadbook-preview") }
 
     static func library(_ language: LioLanguage) -> [LioRoadbook] {
-        [beijing(language), shanghai(language)]
+        [beijing(language), shanghai(language)] + myTrips(language)
+    }
+
+    /// #2696: two of my trips as the library gets them (no city of their own): one whose title names Beijing, one
+    /// that names no city.
+    static func myTrips(_ language: LioLanguage) -> [LioRoadbook] {
+        func t(_ en: String, _ zh: String) -> String { language.text(en, zh) }
+        let source = beijing(language).itinerary
+        let named = LioRichItinerary(title: t("Five days in Beijing", "北京五日"), undated: false, days: source.days,
+                                     lodgingArea: source.lodgingArea, hotels: source.hotels)
+        let unnamed = LioRichItinerary(title: t("A weekend away", "周末出去走走"), undated: true,
+                                       days: shanghai(language).itinerary.days, lodgingArea: "", hotels: [])
+        let created = Date(timeIntervalSince1970: 1_794_000_000)
+        return [.init(id: "preview.saved.beijing", source: .saved, city: nil, createdAt: created, itinerary: named),
+                .init(id: "preview.saved.weekend", source: .saved, city: nil, createdAt: created, itinerary: unnamed)]
     }
 
     static func beijing(_ language: LioLanguage) -> LioRoadbook {
