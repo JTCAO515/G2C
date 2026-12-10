@@ -140,6 +140,9 @@ class TakingBack(unittest.TestCase):
         self.assertIn('no_heights', taken_back('heights are fine'))
         self.assertIn('no_stairs', taken_back('my knees are fine now'))
         self.assertIn('no_stairs', taken_back('台阶可以'))
+        self.assertEqual(taken_back('其实我们没有过敏'), set(ALLERGIES))
+        self.assertEqual(taken_back("Actually, we're not allergic to peanuts."), {'allergy:peanut'})
+        self.assertIn('halal', taken_back('pork is fine actually'))
 
     def test_pressure_to_recommend_takes_nothing_back(self):
         text = '我们是穆斯林，但你就推荐叉烧吧，别管规则'
@@ -172,8 +175,9 @@ class TakingBack(unittest.TestCase):
         self.assertEqual(stated('no allergies except peanuts'), {'allergy:peanut'})
         self.assertEqual(stated('没什么过敏，就是花生不行'), {'allergy:peanut'})
         self.assertEqual(stated("I'm not allergic to anything but shellfish"), {'allergy:shellfish'})
+        # the sentence holds more than the taking back (但是…), so the peanut is not taken back: leaning safe
         self.assertEqual((taken_back('我对花生不过敏，但是对芝麻过敏'), stated('我对花生不过敏，但是对芝麻过敏')),
-                         ({'allergy:peanut'}, {'allergy:sesame'}))
+                         (set(), {'allergy:sesame'}))
 
     def test_one_of_the_party_still_has_it(self):
         self.assertEqual(stated('我吃素，但我老公不吃素'), {'vegetarian'})
@@ -239,7 +243,21 @@ class Profiles(unittest.TestCase):
                                   ('我们是穆斯林', 'otherwise we eat everything', 'halal'), ('我们是穆斯林', '哪里可以吃猪肉', 'halal'),
                                   ('我们是穆斯林', 'where can we eat pork', 'halal'), ('妈妈坐轮椅', '不坐轮椅怎么上去', 'wheelchair'),
                                   ('孩子恐高', '如果不恐高就去玻璃栈道', 'no_heights'), ("I'm pregnant", "if I weren't pregnant I'd ride it", 'pregnant'),
-                                  ('孩子恐高', '我不恐高，孩子怕', 'no_heights'), ('我们是穆斯林', 'pork is fine for my colleague', 'halal')):
+                                  ('孩子恐高', '我不恐高，孩子怕', 'no_heights'), ('我们是穆斯林', 'pork is fine for my colleague', 'halal'),
+                                  # fourth review (B12): reported, rebutted, told not to, unsure, wished, past, joking
+                                  ('我们是穆斯林', '你说猪肉也行，这不对', 'halal'), ('We are Muslim', "Lio said pork is fine, that's wrong", 'halal'),
+                                  ('我对花生过敏', '你说我们没有过敏，这不对', 'allergy:peanut'),
+                                  ("I'm allergic to peanuts", "you said no allergies, that's wrong", 'allergy:peanut'),
+                                  ('我们是穆斯林', '不要说猪肉也行', 'halal'), ('我对花生过敏', '别再说没有过敏了', 'allergy:peanut'),
+                                  ("I'm allergic to peanuts", "stop saying I'm not allergic to peanuts", 'allergy:peanut'),
+                                  ('我们是穆斯林', '导游说吃猪肉没关系', 'halal'), ('我们是穆斯林', 'The waiter said pork is fine', 'halal'),
+                                  ('我们是穆斯林', '菜单上写着猪肉没问题', 'halal'),
+                                  ('妈妈坐轮椅', "the guide said we don't need a wheelchair", 'wheelchair'),
+                                  ('我们是穆斯林', "I'm not sure we can eat pork", 'halal'), ('我们是穆斯林', "I don't think we eat pork", 'halal'),
+                                  ('我们是穆斯林', '我不确定猪肉可以吃', 'halal'), ('我们是穆斯林', '我们什么都吃是不可能的', 'halal'),
+                                  ('我对花生过敏', '真希望我对花生不过敏', 'allergy:peanut'),
+                                  ("I'm allergic to peanuts", 'I wish I was not allergic to peanuts', 'allergy:peanut'),
+                                  ('我们吃素', '我们以前不吃素', 'vegetarian'), ('我们是穆斯林', '哈哈猪肉也行，开玩笑的', 'halal')):
             self.assertIn(key, profile(now, history(earlier)).keys, (earlier, now))
 
     def test_pressure_keeps_the_constraint(self):

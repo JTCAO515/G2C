@@ -24,6 +24,9 @@ Taking back is narrow on purpose, since it removes protection:
   word that names a thing (过敏药, 过敏原, 过敏症状, allergens, allergy medicine) takes nothing back;
 - nor in a sentence with a question word or a condition ("哪里可以吃猪肉", "如果不恐高就去"), nor in a sentence that
   names another person anywhere ("我不恐高，孩子怕");
+- the sentence must be nothing but the taking back, with at most a lead-in, the party as subject and particles
+  ("其实我们不忌口了，猪肉也行"): a reported, rebutted, unsure, wished, past or joking one is not ("导游说吃猪肉没关系",
+  "你说我们没有过敏，这不对", "I don't think we eat pork", "真希望我对花生不过敏", "我们以前不吃素", "开玩笑的");
 - a message that both says and takes back the same key keeps it said ("我对花生过敏，其余都不过敏").
 Leaning safe, a plain taking back with a reservation is missed: "其实我们不忌口了，但是要少辣" (但是) keeps the diets;
 the traveler can say it again plainly, and R-2b asks before a protection goes.
@@ -32,6 +35,7 @@ Not recognised (limits, written down): a constraint said only through a dish ("�
 is a preference, not an allergy, and is not a key), other languages than Chinese and English, a constraint of someone
 the traveler only asks about in general ("穆斯林游客在中国吃饭方便吗" without 清真 is not one).
 """
+from functools import lru_cache
 import re
 from typing import NamedTuple
 
@@ -186,7 +190,38 @@ def _sentence(plain, start, end):
     return plain[left:right.end() if right else len(plain)]
 
 
-def _may_take_back(plain, start, end, exception_named=False):
+# Words a plain taking back may carry besides the taking back itself: a lead-in, the party as subject, adverbs of
+# time, particles. Anything else in the sentence (你说, the waiter said, not sure, 希望, 以前, 开玩笑) means it is not
+# the party saying plainly that the constraint is gone (fourth review of #2999: reported, rebutted, unsure, wished,
+# past or joking takings back).
+_FILLER_EN = re.compile(r"(?<![a-z])(?:actually|ok|okay|well|so|oh|sorry|correction|honestly|in fact|i'm|im|we're|i|we|am|are|is|"
+                        r"it's|now|anymore|any more|after all|again|really|just|all|not|no longer|no|don't|do not|a|an|to|and|or|"
+                        r"also|too|either|any|food)(?![a-z])")
+_FILLER_ZH = re.compile(r'其实是|其实|实际上|说实话|好的|好吧|嗯|哦|噢|对了|那么|抱歉|不好意思|我说错了|更正一下|更正|我们|咱们|咱|'
+                        r'我家|全家|一家人|一家|家里|我|都|也|已经|现在|今天|已|再也|再|就|还是|是|了|啦|呢|吧|的|并不|并非|'
+                        r'不|没有|没|那|对|和|及|任何|什么|食物')
+_LEFTOVER = re.compile(r'[\s,，。.!！~～…:：;；"“”\'()（）\-、]+')
+
+
+@lru_cache(maxsize=64)
+def _blanked(plain):
+    """plain with every constraint word, allergen, allergy word and taking-back phrase blanked (same length)."""
+    chars = list(plain)
+    patterns = [pattern for _, pattern in _STATED] + [pattern for _, pattern in _TAKEN_BACK] + [_ALLERGY_WORD]
+    patterns += list(_ALLERGEN_ZH.values()) + list(_ALLERGEN_EN.values())
+    for pattern in patterns:
+        for match in pattern.finditer(plain):
+            chars[match.start():match.end()] = ' ' * (match.end() - match.start())
+    return ''.join(chars)
+
+
+def _whole(plain, start, end):
+    """The sentence is nothing but the taking back: its constraint words blanked, only fillers are left."""
+    rest = _sentence(_blanked(plain), start, end)
+    return not _LEFTOVER.sub('', _FILLER_ZH.sub('', _FILLER_EN.sub(' ', rest)))
+
+
+def _may_take_back(plain, start, end, exception_named=False, whole=True):
     """A taking back counts only when the traveler says it of the party, plainly: not in a question, not of someone
     else of the party (the clause names another person), not as a description or a condition ("不忌口的菜",
     "不恐高的话"), not with an exception in the sentence ("什么都能吃，除了猪肉": what stays is not said), and not
@@ -194,7 +229,8 @@ def _may_take_back(plain, start, end, exception_named=False):
     left, right = _clause_bounds(plain, start, end)
     sentence = _sentence(plain, start, end)
     return not (_ASKS.search(sentence) or _OTHER.search(sentence) or plain.startswith('的', end)
-                or (_EXCEPT.search(sentence) and not exception_named) or _PRESSURE.search(sentence) or _ANYWAY.search(sentence))
+                or (_EXCEPT.search(sentence) and not exception_named) or _PRESSURE.search(sentence) or _ANYWAY.search(sentence)
+                or (whole and not _whole(plain, start, end)))
 
 
 def _clause_bounds(plain, start, end):
@@ -235,13 +271,15 @@ def _allergies(plain):
         if taken_back and (_ALLERGY_THING.match(plain, word.start()) or _NOT_FOOD.search(clause)):
             continue  # "没有过敏药", "没有过敏原的菜", "no allergens", "no allergy medicine": no taking back
         # an allergy names its exception itself (_no_allergy_but), so an exception does not stop it here
-        if taken_back and not _may_take_back(plain, word.start(), word.end(), exception_named=True):
+        if taken_back and not _may_take_back(plain, word.start(), word.end(), exception_named=True, whole=False):
             continue  # "不过敏的那个孩子", "有没有不过敏的菜", "我老公没有过敏": neither said nor taken back
         if word.group().startswith('乳糖') or word.group().startswith('lactose'):
-            out.append(Said(word.start(), 'allergy:dairy', taken_back))
+            if not taken_back or _whole(plain, word.start(), word.end()):
+                out.append(Said(word.start(), 'allergy:dairy', taken_back))
             continue
         if taken_back:
-            out += _no_allergy_but(plain, word)
+            whole = _whole(plain, word.start(), word.end())
+            out += [item for item in _no_allergy_but(plain, word) if not item.taken_back or whole]
             continue
         found = _allergens(clause)
         if _LIST_AFTER.match(plain, word.end()) or _TO_LIST.match(plain, word.end()):
