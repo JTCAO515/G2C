@@ -285,6 +285,14 @@ class WhenItCannot(unittest.TestCase):
         with self.assertRaises(ProviderFailed):
             one('place_search', tools.EXAMPLES['place_search'], table={'tool.place': dict(PLACE, provider_code='10012')})
 
+    def test_a_place_service_without_permission_leaves_its_audit_line(self):
+        """#2878: before the RUN fails on Gaode's 10012 the audit log names the code and the tool, as the old host did."""
+        for name in ('place_search', 'place_detail', 'place_route'):
+            with self.subTest(name=name), self.assertLogs('cj_usage.audit', 'WARNING') as logs, \
+                    self.assertRaises(ProviderFailed):
+                one(name, tools.EXAMPLES[name], table={'tool.place': dict(PLACE, provider_code='10012')})
+            self.assertEqual(logs.output, [f'WARNING:cj_usage.audit:LIO_TOOL_PROVIDER_DENIED run_id=run-1 code=10012 tool={name}'])
+
 
 if __name__ == '__main__':
     unittest.main()
