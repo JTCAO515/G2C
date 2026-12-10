@@ -11,6 +11,8 @@ runs the real `_read_context` call site on a fake database.
 import json
 import os
 import unittest
+from datetime import date
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from cj_api.local_lio_national import NationalLioPlanning
@@ -231,6 +233,37 @@ class ReadContext(unittest.TestCase):
         turns, refs, after, _ = self.read(previous, {'m3'})
         self.assertEqual(after['authority'], 'save')
         self.assertEqual([r['message_id'] for r in refs], ['m0', 'm2'])
+
+    def test_the_sourced_call_site_recomputes_uncompleted_and_holds_on_what_is_kept(self):
+        """sourced: the failed request m2 (an uncompleted root) is erased; after the reset neither it nor the anchor row m0
+        is read, the uncompleted list no longer names it, and the hold in m3 still sets the barrier."""
+        from cj_api.local_lio_national import CONTEXT
+        from cj_api.lio_planning_grounding import PlanningTurn
+        planning = object.__new__(NationalLioPlanning)
+        hold, failed, anchor = real_row('m3', 3, '先别发布，等我确认'), real_row('m2', 2, '帮我做行程并保存'), real_row('m0', 0, '成都')
+        failed = (*failed[:4], date(2026, 12, 1), 'failed')
+        previous = dict(authority='save', status='needs_details', facts=dict(city=fact('m0')),
+                        authority_source_message_ids=['m2'])
+        planning.database = FakeDatabase([hold, failed], ('m3', CONTEXT + json.dumps(previous)), [anchor])
+        stored = {mid: body for mid, _, body, *_ in (hold, failed, anchor)}
+        digests = {mid: digest for mid, _, _, digest, *_ in (hold, failed, anchor)}
+        read = []
+
+        class Sources:
+            def active_source_original(self, binding, mid):
+                read.append(mid)
+                return SimpleNamespace(stored=SimpleNamespace(raw=stored[mid]),
+                                       reference=SimpleNamespace(input_sha256=digests[mid]))
+        planning.message_context = Sources()
+        mask = Mask(1, frozenset({'m2'}), frozenset(), frozenset({'m2'}))
+        with patch.dict(os.environ, {'CJ_LIO_MEMORY_MASK': 'on'}), \
+                patch('cj_api.lio_memory_mask.read_mask', return_value=mask):
+            turns, refs, after = planning._read_context(BINDING, PlanningTurn('现在呢', None), sourced=True)
+        self.assertEqual(read, ['m3'])
+        self.assertEqual([r['message_id'] for r in refs], ['m3'])
+        self.assertNotIn('uncompleted_request_message_ids', after)
+        self.assertEqual((after['authority'], after['status'], after['authority_barrier_message_id']),
+                         ('none', 'discussion', 'm3'))
 
     def test_the_answer_only_read_does_not_weigh_the_fence(self):
         from cj_api.lio_planning_grounding import PlanningTurn
