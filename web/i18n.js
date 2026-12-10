@@ -4,6 +4,7 @@ window.G2C = {
  "T": {
   "en": {
    "nav": {
+    "chat": "Sign in to Ask Lio",
     "how": "How it works",
     "places": "Places",
     "privacy": "Privacy"
@@ -235,6 +236,7 @@ window.G2C = {
   },
   "zh": {
    "nav": {
+    "chat": "登录问 Lio",
     "how": "运作方式",
     "places": "目的地",
     "privacy": "隐私"
@@ -466,6 +468,7 @@ window.G2C = {
   },
   "ru": {
    "nav": {
+    "chat": "Войти в чат с Lio",
     "how": "Как это работает",
     "places": "Места",
     "privacy": "Конфиденциальность"
@@ -697,6 +700,7 @@ window.G2C = {
   },
   "es": {
    "nav": {
+    "chat": "Iniciar sesión en Ask Lio",
     "how": "Cómo funciona",
     "places": "Destinos",
     "privacy": "Privacidad"
@@ -928,6 +932,7 @@ window.G2C = {
   },
   "fr": {
    "nav": {
+    "chat": "Se connecter à Ask Lio",
     "how": "Fonctionnement",
     "places": "Destinations",
     "privacy": "Confidentialité"
@@ -1159,6 +1164,7 @@ window.G2C = {
   },
   "ar": {
    "nav": {
+    "chat": "تسجيل الدخول إلى Lio",
     "how": "كيف يعمل",
     "places": "الوجهات",
     "privacy": "الخصوصية"
