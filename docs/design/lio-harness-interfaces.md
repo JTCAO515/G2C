@@ -111,10 +111,11 @@ Ports(state, model, tools, trace=None, programs={}, classify=None, memory_intent
 
 - `ModelPort.complete` 抛出的计量、授权、预算类异常，新链路不吞，原样抛给宿主，RUN 的终态仍由 worker 决定。
 - `ToolPort.call`：模型能照着改的失败，返回 `ToolResult(ok=False, content=错误说明)`，或抛 `ports.ToolFailed(错误说明)`，循环把它转成 `ok=False`，这一轮继续；其他异常（计量、授权）原样抛给宿主。
+- `ToolPort.query`（可选）：`(call) -> 可哈希值`，宿主把参数规范化之后这次调用问的是什么。两次调用的 `query` 相同就算同一次查询，第二次不执行、不计量，模型收到“已经查过”。不给时循环用 `loop.query_of`（只消除参数键的顺序差别）。宿主的 `WorkerTools.query` 用 `canonical_tool`，例如确认城市后模型写的 `city` 不同的两次地点搜索算一次（#2814 复审 R-4）。
 - `programs`：程序类意图的处理函数，`{意图键: (request, state) -> Reply | None}`。没有处理函数或返回 `None`，这一轮退回旧链路。
 - `classify`：规则都没认出来时的那一次轻量模型调用，`(request, state) -> 意图键`。不给就走通用路径。它只能在 `model` 通道的行里选：不能打开高风险固定通道，不能造出表里没有的意图，也不能把消息退回旧链路或交给程序（退回只由规则决定，所以退回之前不会花模型调用）。
-- `memory_intent`：记忆线的识别函数，`(request, state) -> 'memory_command' | 'memory_query' | None`。约定：只有整句话就是记忆指令、没有别的请求时才返回键；它排在护栏、入境政策和行程之后，抢不走这三类。不给就没有任何消息算记忆指令。新链路自己不为“记住、忘掉、删掉”写关键词（两轮审查都在这里找到误判）。
-- 测试和后续各线用 `lio_harness/testing.py` 里的内存端口：`ports(script, state=, table=, programs=, classify=)`、`ScriptedModel`、`TableTools`、`FixedState`、`ListTrace`。不需要模型、网络和数据库。
+- `memory_intent`：记忆线的识别函数，`(request, state) -> 'memory_command' | 'memory_query' | None`。约定：只有整句话就是记忆指令、没有别的请求时才返回键；它排在护栏、入境政策和行程之后，抢不走这三类。不给就没有任何消息算记忆指令。新链路自己不为“记住、忘掉、删掉”写关键词（两轮审查都在这里找到误判）。识别函数抛异常时新链路不当成“不是记忆指令”（否则“请忘掉……”会被模型当普通消息回答），原样抛给宿主；路由在任何计量调用之前，所以宿主把这一轮退回旧链路，审计行 `outcome=error:<异常类型>`（#2698 复审 P2-8，测试 `test_a_memory_recogniser_that_raises_sends_the_turn_back`）。
+- 测试和后续各线用 `lio_harness/testing.py` 里的内存端口：`ports(script, state=, tools=, table=, programs=, classify=, memory_intent=, writes=, shows_cards=True)`、`ScriptedModel`、`TableTools`、`FixedState`、`ListTrace`。不需要模型、网络和数据库。
 
 真实端口（把 `ModelPort` 接到 `worker._registered_stream(..., 'model.tool_turn', ModelInput(...))`，把 `ToolPort` 接到现有的 `tool.place`、`tool.weather`、`tool.fact`、`tool.visitor_fact` 注册出口，把 `Reply` 转成 `text_delta` 和 `LioCitation` 事件）在接线票 #2687 里做，计量、授权和记忆租约沿用现有出口，不另开通道。
 
@@ -136,7 +137,7 @@ Intent(key, channel, patterns=(), unless=(), needs=(), pack=None, aux_packs=(),
 | `tools` | 这类意图本轮允许执行的工具 |
 | `step_limit` | 模型步数上限（1–8），最后一步只能回答 |
 | `effort` | 思考档（`low`、`high`、`max`），按意图配置 |
-| `contract` | 输出契约的键，见 `intents.CONTRACTS`（必含要素清单，M-5 和 U 线据此检查） |
+| `contract` | 输出契约的键，见 `contracts.CONTRACTS`（键 × 读者，#2837；`intents.CONTRACTS` 只是从它导入的旅客一栏，M-5 和 U 线据此检查） |
 | `cards` | 这一行每轮都带的事实卡（F-1 卡键的元组，#2740）。不看问句里的词，排在规则匹配到的卡之前，由 `facts.py` 取；卡目录读不出或键不存在时跳过并留审计码，这一轮照常进行 |
 
 表在导入时自检（`intents.validate`）：指令包、工具、契约不存在，或步数越界，就直接报错；`cards` 必须是卡键的元组，键的形状按事实线自己的规则（`cj_fact.card_keys.KEY`），不重复，张数不超过每轮注入上限（写成字符串会被逐字符当成卡键、取不到卡也不报错，所以在这里拦）。卡键在卡目录里是否存在不在导入时查（目录是数据，worker 没有它也要能启动），由测试钉住。
@@ -238,7 +239,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 | 每项检查独立、有日志、可单独关掉 | `verify.Check(key, run, mode='enforce')`，加进 `verify.CHECKS`；`run(draft, request, state, route, cards)` 返回若干 `Problem`。结果按检查逐项写进追踪的 `attempts[].checks`（`key`、`passed`、`codes`；观察模式的加 `mode`，有被拦原句的加 `quotes`）；`handle_turn(..., disabled_checks=)` 按键关掉做对照 |
 | 执行和观察 | `mode='enforce'` 的问题触发重试和保守回答；`mode='observe'` 的照跑、照记追踪，不做任何处理。启发式的几项先观察，误拦率在回归集上量过再改成执行（改一个词，单独 PR） |
 | 事实来源、诚实、内部标识、绝对说法、对外内容 | 都在 `checks.py`（包里除 `intents.py` 外唯一能有正则的文件；路由不导入它，有测试）。检查只报告，不改文本；要拦下不重试的用 `severity='block'` |
-| 输出契约的必含要素 | `checks.contract`：按 `route.intent.contract` 查 `intents.CONTRACTS` 里代码能看出来的两项（事实卡的官方渠道、核对日期）；结论、步骤、付款、备选判断不了，不查 |
+| 输出契约的必含要素 | `checks.contract`：按 `route.intent.contract` 查 `contracts.CONTRACTS` 旅客一栏里代码能看出来的两项（事实卡的官方渠道、核对日期）；结论、步骤、付款、备选判断不了，不查 |
 | 写操作可回查、不重复提交 | `WritePort`（#2690）和 `ports.perform(port, action)`：先 `submit`，结果未知就 `query` 原动作，不再提交；幂等键是账号、消息号、类型和写入对象（target）的哈希，不含内容，同一条消息重发得到同一个键；上次失败的可以用同一个键重写。结果经 `TurnState.writes` 告诉模型，`WriteStatus` 没有编号字段，键和内容不进任何一段（有测试）。保存行程、写记忆、删记忆的真实端口由 P4（#2644）、R（#2659）或接线（#2687）实现 |
 
 首批检查（`verify.CHECKS`）：
@@ -272,7 +273,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 | S 安全（#2661） | 高风险识别在 `gate.safety_gate`（返回 `Gate(risk, keys)`，`risk` 为 `emergency` 或 `decline`；新的识别规则放包外，包内不写正则），固定话术在 `gate.fixed_lines(request, gate)`，按护栏的键取（急症类现在逐字取自 `lio_safety`；婉拒句等 S 线写好并审过，在那之前给保守回答）；忌口、过敏、行动限制用 `FileEntry(safety=True)`，每轮都带；推荐条目的检查写成 `Check` |
 | R 记忆（#2659、#2660） | 读：填 `TurnState.traveler` 和 `updates`。记忆指令：识别函数给 `Ports.memory_intent`（和旧链路 #2660 用同一个，正反例在记忆线测），处理函数给 `Ports.programs['memory_command']`（记、改、删、先别记）和 `Ports.programs['memory_query']`（查），回答里的状态来自真实操作结果。只给识别函数不给处理函数时，这类消息退回旧链路。一句话里既有记忆指令又有问题时，识别函数返回 `None`，这一轮按问题走模型通道，记忆那一半怎么办由 R 线定 |
 | P4 行程（#2644） | 读：填 `TurnState.trip`（已保存和预览分开）。对话里改行程：等 `WritePort` 和行程对象就绪后，把 `trip_plan` 从 `legacy` 改成 `model` |
-| U 呈现（#2662） | `Reply.cards`、`intents.CONTRACTS`、`compose.compose` |
+| U 呈现（#2662） | `Reply.cards`、`contracts.CONTRACTS`、`compose.compose` |
 
 ## 7. 直接复用的旧资产
 
@@ -306,11 +307,11 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 
 - `HarnessDispatch(legacy, database, *, enabled=, mask=, memory_intent=, programs=, trace=)`：包在 worker 的 `lio_planning` 外面（`scripts/run_worker.py` 组装处）。开关关时 `execute` 原样转给旧对象；其余属性（`scene_context`、`answer_context`、`legacy` 等）一律是旧对象的。
 - 开关开且账号在名单里时的顺序：账号要有原生回合档（`MODEL-TOOL-TURN-STREAM` 或缓冲档）和全国工具，否则退回 → 读状态 → 只用规则路由一次 → 规划类或没有处理程序的程序类意图退回（这时还没有任何计量调用）→ 确认城市 → `handle_turn` → 把来源、正文、`completed` 写成 RUN 事件。
-- 退回旧链路的三种情况都留一条审计行 `LIO_HARNESS_TURN run_id=… outcome=declined:…|error:… intent=…`；新链路答了的轮次 `outcome` 是 `answered`、`answered_after_retry`、`conservative`、`program`、`fixed`。审计行不带任何文本。
+- 退回旧链路的三种情况都留一条审计行 `LIO_HARNESS_TURN run_id=… outcome=declined:…|error:… intent=…`；新链路答了的轮次 `outcome` 是 `answered`、`answered_after_retry`、`conservative`、`program`、`fixed`。退回之后旧规划对象也不接（`execute` 返回 None）、由 worker 的旧普通回答路径作答时，再记一行 `LIO_LEGACY_PATH run_id=… path=ordinary`（M-6 第 1 批清退的条件之一：没有任何一轮这样作答）。审计行不带任何文本。
 - `WorkerModel`（`ModelPort`）：经注册出口 `model.tool_turn` 调模型，键是 `model.tool_turn.N`；每次调用前照旧走 `worker._model_history`（记忆围栏），并带上历史里每条旅客原话的引用，这一轮进行中有消息被撤回或擦除时调用会被拦下；assistant 消息原样回传。
 - `WorkerTools`（`ToolPort`）：定义就是 `worker.tools.national_tools`；执行经 `canonical_tool` 和 `tool.place`、`tool.weather`、`tool.fact`、`tool.visitor_fact` 出口，结果按旧链路的办法整形（`_lio_tool_result`），进度和来源事件与旧链路同形。参数不合规、工具自身失败（`ProviderUnknown`、`ProviderFailed`）都变成给模型的说明，这一轮继续；预算和授权类异常原样抛出。
 - 整轮追踪：默认的 `TracePort` 是 `TraceStore`，每轮调一次 `cj_trace.record(binding, 'note', 'harness.turn', ...)`（#2646）。存进去的是瘦身后的记录（`slim_trace`）：每次模型和工具调用只留操作键（`model.tool_turn.N`、`tool.N.M`，和追踪表里该次注册调用的那一行对应）、步数、思考档、token 数，工具另留入参和返回；完整的消息不再存第二遍。追踪包没合并、账号不在追踪名单里时什么也不做。
-- 回答写完后照旧链路普通回答的收尾：`completed` 之前发这句话的记忆抽取（`worker.lio_memory.extract`），之后发布；固定身份回答不抽取。
+- 回答写完后照旧链路普通回答的收尾：`completed` 之前发这句话的记忆抽取（`worker.lio_memory.extract`），之后发布；固定身份回答不抽取，被服务商内容审核拒绝的轮次也不抽取（旧链路这时 RUN 以未知结束，什么都不抽）。地图服务 10012（无权限）时和旧链路一样先留 `LIO_TOOL_PROVIDER_DENIED run_id=… code=10012 tool=…`，再让 RUN 失败。
 - 模型出口抛出的异常不吞。只有“还没有开始任何计量调用、也没有写任何事件”时出的错才退回旧链路。
 - 状态：`cj_api/lio_state.py` 的 `HarnessState`（#2654；进程里一份，各 scope 的线程共用，表按 scope 分键并加锁）。读账号的一条时间线：本段历史、之前按天整理的摘要。它的其余钩子（旅客档案、行程、写入结果、安全条目）这次没有接，各线的函数合并后再传；所以新链路现在不把任何记忆条目交给模型。
 - 交给擦除围栏的引用：`HarnessState.refs(request)` 给出这一轮交给模型的全部早先原话的引用（含别的会话的、含换成占位句的），每次调模型都交给 `worker._model_history(..., message_refs=...)`；返回 None（没有记录）时这一轮不调模型、退回旧链路。
@@ -333,7 +334,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 
 来自 provider 的三项（provider 的改动在另一个 PR，c0 槽；它合并之前这三项只是没有，不会出错）：
 
-- token 和缓存命中数：`native_reply['usage']`（`input_tokens`、`output_tokens`、`cached_tokens`、`reasoning_tokens`）读进 `ModelTurn.usage`，写进追踪的 `calls[]`。
+- token 和缓存命中数：`native_reply['usage']`（`input_tokens`、`output_tokens`、`cached_tokens`、`reasoning_tokens`）按名字读进 `ModelTurn.usage`：`prompt_tokens = input_tokens`，`cache_hit_tokens = cached_tokens`，`cache_miss_tokens = input_tokens − cached_tokens`（没有缓存数时为 None）；思考 token 数不进追踪。写进追踪的 `calls[]`（#2814 复审 P2-U）。
 - 按意图配置思考档：`ModelInput.effort`，只在 `CJ_LIO_HARNESS_EFFORT=1` 时才传（默认关，这时仍由 provider 自己定档）。
 - 服务商内容审核拒绝：`provider.content_filtered(error)` 为真的 `ProviderUnknown` 变成 `ModelTurn(finish='content_filter')`，留一条审计行 `LIO_HARNESS_MODEL_FILTERED`，RUN 不失败。现在骨架把它当空回答重试一次再给保守回答（有固定开头时只出固定开头）；不重试的处理由 #2655、#2661 定。
 
