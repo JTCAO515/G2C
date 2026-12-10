@@ -88,7 +88,7 @@ struct LioTripRemindersReply: Equatable, Sendable {
 }
 
 /// `GET /v1/trip-reminders` with the session's bearer. Nothing here retries or schedules: the caller decides.
-@MainActor struct LioTripReminderClient {
+@MainActor public struct LioTripReminderClient {
     typealias Exchange = @MainActor (URLRequest) async throws -> (Data, URLResponse)
 
     enum Outcome: Equatable, Sendable {
@@ -148,30 +148,39 @@ struct LioTripRemindersReply: Equatable, Sendable {
     }
 }
 
+extension LioTripReminderClient {
+    /// The client a host gets: none while `G2CRemindersEnabled` is off or the endpoint is not the beta's (the route is
+    /// registered for demo accounts only). Without one the home mounts no refresh, so nothing asks the route.
+    static func gated(enabled: Bool, allowsBeta: Bool, make: () -> LioTripReminderClient) -> LioTripReminderClient? {
+        enabled && allowsBeta ? make() : nil
+    }
+}
+
 #if os(iOS)
 extension LioTripReminderClient {
-    /// nil unless the endpoint allows the beta: the route is registered for demo accounts only.
-    static func internalBeta(endpoint: MessageEndpoint, isCurrent: @escaping @MainActor () -> Bool,
-                             bearer: @escaping @MainActor () -> String?) -> LioTripReminderClient? {
-        guard endpoint.allowsDemoBetaActivation else { return nil }
-        return LioTripReminderClient(baseURL: endpoint.url, isCurrent: isCurrent, bearer: bearer) { request in
-            let policy = URLSessionConfiguration.ephemeral
-            policy.timeoutIntervalForResource = 30
-            policy.urlCache = nil
-            policy.httpCookieStorage = nil
-            policy.urlCredentialStorage = nil
-            let delegate = LioRelayNoRedirect(bodyLength: 0, uploadFinished: nil)
-            let session = URLSession(configuration: policy, delegate: delegate, delegateQueue: nil)
-            defer { session.invalidateAndCancel() }
-            let (stream, response) = try await session.bytes(for: request)
-            let limit = min(endpoint.maximumResponseBytes, Self.maximumResponseBytes)
-            guard response.expectedContentLength <= limit else { throw URLError(.dataLengthExceedsMaximum) }
-            var body = Data()
-            for try await byte in stream {
-                guard body.count < limit else { throw URLError(.dataLengthExceedsMaximum) }
-                body.append(byte)
+    public static func internalBeta(endpoint: MessageEndpoint, enabled: Bool = LioReminderFeature.enabledInBuild,
+                                    isCurrent: @escaping @MainActor () -> Bool,
+                                    bearer: @escaping @MainActor () -> String?) -> LioTripReminderClient? {
+        gated(enabled: enabled, allowsBeta: endpoint.allowsDemoBetaActivation) {
+            LioTripReminderClient(baseURL: endpoint.url, isCurrent: isCurrent, bearer: bearer) { request in
+                let policy = URLSessionConfiguration.ephemeral
+                policy.timeoutIntervalForResource = 30
+                policy.urlCache = nil
+                policy.httpCookieStorage = nil
+                policy.urlCredentialStorage = nil
+                let delegate = LioRelayNoRedirect(bodyLength: 0, uploadFinished: nil)
+                let session = URLSession(configuration: policy, delegate: delegate, delegateQueue: nil)
+                defer { session.invalidateAndCancel() }
+                let (stream, response) = try await session.bytes(for: request)
+                let limit = min(endpoint.maximumResponseBytes, Self.maximumResponseBytes)
+                guard response.expectedContentLength <= limit else { throw URLError(.dataLengthExceedsMaximum) }
+                var body = Data()
+                for try await byte in stream {
+                    guard body.count < limit else { throw URLError(.dataLengthExceedsMaximum) }
+                    body.append(byte)
+                }
+                return (body, response)
             }
-            return (body, response)
         }
     }
 }

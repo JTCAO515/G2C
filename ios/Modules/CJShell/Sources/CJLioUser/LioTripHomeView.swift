@@ -43,6 +43,11 @@ struct LioTripHome: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(LioRouter.self) private var router: LioRouter?
     @Environment(\.openURL) private var openURL
+    /// A-8 (#2852): the server's reminder records; nil while the build's reminders are off.
+    @Environment(\.lioReminderBoard) private var reminderBoard
+    @Environment(\.lioReminderScope) private var reminderScope
+    /// The reminder card a notification opened (its `dedupe_key`).
+    @State private var openedReminder: String?
     @State private var path: [Page] = []
     @State private var refresh = 0
     @State private var hotel: LioStayHotel?
@@ -99,6 +104,7 @@ struct LioTripHome: View {
             TimelineView(.everyMinute) { context in
                 let nowDate = fixedNow ?? context.date
                 let list = checklist(at: nowDate)
+                ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
                         if plansUnreadable { newerPlansNotice }
@@ -118,6 +124,8 @@ struct LioTripHome: View {
                             header(list)
                             if let now = list.now { nowCard(now, list, nowDate: nowDate) }
                         }
+                        // A-8 (#2852): the reminder proposal cards, under "Now".
+                        LioReminderCards(language: language, highlighted: openedReminder)
                         #if os(iOS)
                         // #2691: today's stops on a map, right under "Now".
                         if LioRedesignFlags.current[.todayMap], let map = LioTodayMap(list: list, language: language) {
@@ -152,6 +160,11 @@ struct LioTripHome: View {
                     }
                 }
                 .accessibilityIdentifier("lio.trip-home")
+                .task(id: ReminderOpening(pending: LioReminderRoute.shared.pending, settled: reminderBoard?.settled ?? true,
+                                          records: reminderBoard?.records.count ?? 0)) {
+                    openReminder(proxy)
+                }
+                }
             }
             .lioPage()
             .navigationTitle(language.text("Trips", "行程"))
@@ -164,6 +177,7 @@ struct LioTripHome: View {
         }
         .tint(LioTheme.vermilion)
         .task(id: refresh) { await readTools() }
+        .onAppear { reminderBoard?.wake() }
         .onChange(of: path) { _, pages in if pages.isEmpty { refresh += 1 } }
         .onChange(of: scenePhase) { _, phase in if phase == .active { refresh += 1 } }
         .sheet(item: $sheet, onDismiss: { refresh += 1; continueAfterSheet() }) { sheet in sheetContent(sheet) }
@@ -192,6 +206,31 @@ struct LioTripHome: View {
               systemImage: "arrow.down.app")
             .font(.subheadline).foregroundStyle(LioTheme.ink)
             .accessibilityIdentifier("lio.trip-home.plans-newer-version")
+    }
+
+    // MARK: - Reminders (A-8 #2852)
+
+    private struct ReminderOpening: Equatable {
+        let pending: String?
+        let settled: Bool
+        let records: Int
+    }
+
+    /// A notification opened: its card is drawn out and scrolled to, once the records are read. A notification of
+    /// another account, or one whose card is gone (or that has none, like "time to leave"), just opens the home.
+    private func openReminder(_ proxy: ScrollViewProxy) {
+        let route = LioReminderRoute.shared
+        guard let id = route.pending else { return }
+        guard let scope = reminderScope, scope.owns(id) else { _ = route.take(); return }
+        if let board = reminderBoard, let card = board.card(for: id, scope: scope) {
+            _ = route.take()
+            path = []
+            openedReminder = card.dedupeKey
+            withAnimation { proxy.scrollTo(card.dedupeKey, anchor: .top) }
+        } else if reminderBoard?.settled ?? true {
+            _ = route.take()
+            path = []
+        }
     }
 
     // MARK: - State
