@@ -126,7 +126,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
      from contestants c join answers a on a.contestant_id = c.id and a.round_id = any($1::text[])
      group by c.id order by composite desc nulls last`, [ids],
   );
-  md.push(`# 证据包\n\n数据来源：${dataMode}。窗口：最近 ${roundCount} 轮（每轮一道题；现役必答，提示词变体和命中条件的 harness 实验同题作答）。评委：Claude Opus 5.5、千问 4 Max、GPT-6.2 Astra（12-10 起加入），每位都评每份回答。分数 0–100；“现役”指 ${BASE}（${PRODUCTION_MODEL}，${thinkingMode(PRODUCTION_MODEL, true, PRODUCTION_DEPTH)}，现役提示词）。`);
+  md.push(`# 证据包\n\n数据来源：${dataMode}。窗口：最近 ${roundCount} 轮（每轮一道题；现役必答，提示词变体和命中条件的 harness 实验同题作答）。评委：Claude Sonnet 5.5、千问 4 Max、GPT-6.2 Sol（12-10 起；之前是 Claude Opus 5.5 和千问），每位都评每份回答。分数 0–100；“现役”指 ${BASE}（${PRODUCTION_MODEL}，${thinkingMode(PRODUCTION_MODEL, true, PRODUCTION_DEPTH)}，现役提示词）。`);
   md.push('## 1. 选手总表（窗口内）\n\n| 选手 | 模型 | 类型 | 轮数 | 出错 | 综合 | 评审 | 代码检查通过率 | 平均延迟 s | 平均输出 token |\n|---|---|---|---|---|---|---|---|---|---|\n' +
     board.map((c) => `| ${c.label} (${c.id}) | ${c.model}${c.thinking ? ' 思考' : ''} | ${c.harness_item ? 'harness 实验' : c.id === BASE ? '现役' : c.grp === 'prod' ? '提示词变体' : `历史 ${c.grp}`} | ${c.n} | ${c.errors} | ${r1(n0(c.composite))} | ${r1(n0(c.jury))} | ${c.rules === null ? '—' : `${Math.round(Number(c.rules) * 100)}%`} | ${c.latency === null ? '—' : r1(Number(c.latency) / 1000)} | ${c.out_tok === null ? '—' : Math.round(Number(c.out_tok))} |`).join('\n'));
 
