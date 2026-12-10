@@ -100,6 +100,8 @@ enum LioServerReminderPlanner {
         switch trigger.reminderKind {
         case .bookingRelease?: scope.prefix + "\(trigger.key).\(trigger.day)"
         case .closedDay?: scope.prefix + LioReminderPlanner.closedKind + "\(trigger.key).\(trigger.day)"
+        // A-6: the phone's own record; its notification comes from the planner, never from the server's records.
+        case .trainCheck?: scope.prefix + LioReminderPlanner.trainKind + "\(trigger.key).\(trigger.day)"
         default: nil
         }
     }

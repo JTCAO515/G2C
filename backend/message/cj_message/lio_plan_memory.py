@@ -78,9 +78,18 @@ def guard_enabled():
     return value == 'on'
 
 
+def _pool_memory_off(binding):
+    """#3019: True for a formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on (off: nothing is read)."""
+    from cj_api.signin_pool_memory import memory_off
+    return memory_off(getattr(binding, 'scope', None))
+
+
 def allowed(worker, binding):
-    """True unless the consent switch is on and this account is not `granted`; a read that fails is no."""
+    """True unless the consent switch is on and this account is not `granted`; a read that fails is no. A formal sign-in
+    pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on (#3019) is no, whatever the consent switch."""
     try:
+        if _pool_memory_off(binding):
+            return False
         from cj_api.lio_memory_consent import consent_required
         if not consent_required():
             return True
@@ -141,8 +150,11 @@ def _listed(messages):
 
 def _consent_state(worker, binding):
     """True/False as `allowed`, but None when the consent record cannot be read (#2626 review: an unreadable record is
-    still no memory, but it is not "memory is not turned on")."""
+    still no memory, but it is not "memory is not turned on"). A formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF
+    is on (#3019) is False: its status is 'not_granted'."""
     try:
+        if _pool_memory_off(binding):
+            return False
         from cj_api.lio_memory_consent import consent_required
         if not consent_required():
             return True

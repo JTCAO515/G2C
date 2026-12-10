@@ -13,7 +13,7 @@ from unittest import mock
 from cj_agent.provider import M4_NATIVE_TURN_BUFFERED, M4_NATIVE_TURN_STREAM, ProviderUnknown
 from cj_api import lio_harness_host as host
 from cj_api import lio_state
-from cj_api.lio_harness import prompt
+from cj_api.lio_harness import prompt, tools
 from cj_api.local_app import ISSUER, scope_for
 from cj_api.real_services import NATIONAL_TOOLS, ModelInput
 from cj_usage.metered_exit import BudgetUnknown
@@ -406,7 +406,7 @@ class Tools(unittest.TestCase):
     def test_a_failed_lookup_tells_the_model_and_the_turn_goes_on(self):
         worker = self.weather_turn(tools_table={'tool.weather': ProviderUnknown('weather')})
         outcome, lines = logged(self, lambda: run('Will it rain in Shanghai tomorrow?', worker))
-        self.assertEqual(worker.operations[2][2].messages[-1]['content'], host.LOOKUP_FAILED)
+        self.assertEqual(worker.operations[2][2].messages[-1]['content'], tools.upstream_failed('weather'))
         self.assertEqual(worker.events[-2:], [('text_delta', 'Light rain tomorrow.'), ('completed', '')])
         self.assertEqual(lines[0], 'LIO_HARNESS_TOOL_FAILED run_id=run-1 tool=weather error=ProviderUnknown')
         # The progress line is closed even though the lookup failed, and no source is shown.
@@ -417,7 +417,7 @@ class Tools(unittest.TestCase):
         worker = Worker([[call('weather', dict(when='tomorrow'))], 'I could not check.'], city=SHANGHAI)
         run('Will it rain in Shanghai tomorrow?', worker)
         self.assertEqual([registration for _, registration, _ in worker.operations], ['model.tool_turn', 'model.tool_turn'])
-        self.assertEqual(worker.operations[1][2].messages[-1]['content'], host.BAD_ARGUMENTS)
+        self.assertEqual(worker.operations[1][2].messages[-1]['content'], tools.bad_arguments('weather', 'the fields start_date, end_date are missing'))
 
     def test_the_city_lookup_counts_towards_the_runs_allowance(self):
         from cj_api.lio_harness import loop
@@ -883,7 +883,7 @@ class UnderTheMemoryMask(unittest.TestCase):
         # Taken once: the worker's own take after this RUN finds nothing to write.
         self.assertIsNone(self.given.take('run-1', memory=True))
 
-    def test_another_conversations_turns_make_the_record_incomplete(self):
+    def test_another_conversations_turns_get_a_complete_record(self):
         self.masks({'c1': self.mask(), 'c2': self.mask()})
         self.given.begin('run-1')
         rows = [Row('o-0', T0, 'in Chengdu', conversation='c2', sequence=1),
@@ -891,8 +891,34 @@ class UnderTheMemoryMask(unittest.TestCase):
         worker = Worker(['ok'])
         run('and now?', worker, database=FakeDatabase(rows))
         record = dict(worker.events)['effect_committed']
-        self.assertIsNone(self.given.parse_context(record))          # complete=false reads as no record
+        # #3016 停点 6 总控 1004 批准: a complete record (was complete=false): read_mask weighs the whole account.
+        self.assertIsNotNone(self.given.parse_context(record))
+        self.assertIn('"complete":true', record)
+
+    def test_another_conversations_turns_past_the_scan_limit_make_the_record_incomplete(self):
+        # B1 of #3023: past MAX_SCAN read_mask weighs each conversation on its own (within_conversation), which cannot
+        # see another conversation's erased originals or withheld replies: such a RUN gets no complete record.
+        from dataclasses import replace as changed
+        self.masks({'c1': changed(self.mask(), within_conversation=True),
+                    'c2': changed(self.mask(), within_conversation=True)})
+        self.given.begin('run-1')
+        rows = [Row('o-0', T0, 'in Chengdu', conversation='c2', sequence=1),
+                Row('m-current', T0 + timedelta(minutes=1), 'and now?', reply=None, status='running', sequence=1)]
+        worker = Worker(['ok'])
+        run('and now?', worker, database=FakeDatabase(rows))
+        record = dict(worker.events)['effect_committed']
+        self.assertIsNone(self.given.parse_context(record))
         self.assertIn('"complete":false', record)
+        # The same conversation only, under the same mask: complete.
+        self.given.forget('run-1')
+        self.given.begin('run-1')
+        rows = [Row('m-0', T0, 'in Chengdu', sequence=1),
+                Row('m-current', T0 + timedelta(minutes=1), 'and now?', reply=None, status='running', sequence=2)]
+        worker = Worker(['ok'])
+        run('and now?', worker, database=FakeDatabase(rows))
+        record = dict(worker.events)['effect_committed']
+        self.assertIsNotNone(self.given.parse_context(record))
+        self.assertIn('"complete":true', record)
 
     def test_without_the_switch_nothing_is_recorded(self):
         self.switch.stop()

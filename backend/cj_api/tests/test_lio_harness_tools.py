@@ -4,7 +4,9 @@ The list is today's six tools, byte for byte; what the model reads when a call c
 do next and shows a call that would pass. The host side runs on the stub worker of test_lio_harness_host, with the real
 codecs (canonical_tool, _lio_tool_result) underneath.
 """
+import dataclasses
 import json
+from pathlib import Path
 import unittest
 
 from cj_agent.provider import ProviderFailed, ProviderUnknown
@@ -139,42 +141,100 @@ class Runs(unittest.TestCase):
         self.assertIn('外卡可绑定支付宝。', result.content)
 
 
-class SameAsTheOldPort(unittest.TestCase):
-    """Every call parse accepts runs exactly as lio_harness_host.WorkerTools.call ran it: the same operations with the
-    same arguments, the same events, and the same result apart from the added next_step."""
+PINNED = Path(__file__).with_name('lio_harness_tools_results.v1.json')
 
-    def both(self, name, arguments, table, city):
-        old_worker, new_worker = Worker(tools_table=table), Worker(tools_table=table)
-        old_ctx, new_ctx = context(old_worker, city=city), context(new_worker, city=city)
-        old_events, new_events = [], []
-        old_ctx.run.event = lambda *event: old_events.append(event)
-        new_ctx.run.event = lambda *event: new_events.append(event)
-        call = ToolCall('c1', name, json.dumps(arguments))
-        old = host.WorkerTools(old_ctx.run, city, False).call(call, None, None)
-        parsed = tools.parse(call)
-        self.assertNotIsInstance(parsed, ToolResult)
-        new = host_tools.call(name, parsed, new_ctx)
-        self.assertEqual(new_worker.operations, old_worker.operations)
-        self.assertEqual(new_events, old_events)
-        self.assertEqual(new.sources, old.sources)
-        body = json.loads(new.content)
-        body.pop('next_step', None)
-        self.assertEqual(body, json.loads(old.content))
 
-    def test_each_tool_with_and_without_a_confirmed_city(self):
+def pinned_cases():
+    """The calls of lio_harness_tools_results.v1.json: every tool working, with and without a city where it needs
+    none, and each way it can come back empty or fail."""
+    examples = tools.EXAMPLES
+    cases = []
+    for name in tools.NAMES:
+        cases.append((f'{name}.ok', name, examples[name], TABLE, CITY))
+        if name not in tools.CITY_TOOLS:
+            cases.append((f'{name}.ok.no_city', name, examples[name], TABLE, None))
+    cases += [
+        ('place_search.no_results', 'place_search', examples['place_search'], dict(TABLE, **{'tool.place': NO_PLACE}), CITY),
+        ('place_search.rate_limited', 'place_search', examples['place_search'],
+         dict(TABLE, **{'tool.place': dict(NO_PLACE, outcome='rate_limited')}), CITY),
+        ('weather.empty', 'weather', examples['weather'], dict(TABLE, **{'tool.weather': dict(WEATHER, forecasts=[])}), CITY),
+        ('weather.provider_failed', 'weather', examples['weather'], dict(TABLE, **{'tool.weather': ProviderFailed('x')}), CITY),
+        ('place_route.codec_refuses', 'place_route', dict(examples['place_route'], origin_coordinate='121.49'), TABLE, CITY),
+        ('weather.no_city', 'weather', examples['weather'], TABLE, None),
+    ]
+    return cases
+
+
+def recorded_sources(result):
+    """Every field of each source: the key ties a citation to its trace line, observed_at is when it was read."""
+    return [dataclasses.asdict(source) for source in result.sources]
+
+
+def recorded_operations(worker):
+    """Each registered operation run: its key, registration, the lookup sent, the operation reference and the city
+    (a lookup without a confirmed city passes none)."""
+    return [dict(key=key, registration=registration, sent=json.loads(passed[0]), reference=passed[1],
+                 city=[None if city is None else city.adcode for city in passed[2:]])
+            for key, registration, passed in worker.operations]
+
+
+class Pinned(unittest.TestCase):
+    """call() against a recorded copy of what it returned when #3027 was reviewed: the whole result, every field of its
+    sources, the progress events and each operation run with the lookup it sent (#3039 review P2). The old-port
+    comparison is gone now that the host runs on call() (M wiring); this record stays."""
+
+    def test_each_call_returns_what_was_recorded(self):
+        recorded = {item['id']: item for item in json.loads(PINNED.read_text(encoding='utf-8'))['results']}
+        cases = pinned_cases()
+        self.assertEqual([case[0] for case in cases], list(recorded))
+        for case_id, name, arguments, table, city in cases:
+            with self.subTest(case=case_id):
+                worker = Worker(tools_table=table)
+                ctx = context(worker, city=city)
+                events = []
+                ctx.run.event = lambda *event: events.append(list(event))
+                with self.assertNoLogs('cj_usage.audit', 'WARNING'):
+                    result = host_tools.call(name, tools.parse(ToolCall('c1', name, json.dumps(arguments))), ctx)
+                want = recorded[case_id]
+                self.assertEqual(result.ok, want['ok'])
+                self.assertEqual(result.content, want['content'])
+                self.assertEqual(recorded_sources(result), want['sources'])
+                self.assertEqual(events, want['events'])
+                self.assertEqual(recorded_operations(worker), want['operations'])
+
+
+class Query(unittest.TestCase):
+    """query(): what call() sends, normalised."""
+
+    def test_query_is_what_call_sends_and_what_the_host_computes(self):
         for name in tools.NAMES:
             for city in (CITY, None):
                 if city is None and name in tools.CITY_TOOLS:
-                    continue  # the loop refuses these before the tool port (loop.gated, NEEDS_CITY)
+                    continue
                 with self.subTest(name=name, city=city):
-                    self.both(name, tools.EXAMPLES[name], TABLE, city)
+                    raw = ToolCall('c1', name, json.dumps(tools.EXAMPLES[name]))
+                    worker = Worker(tools_table=TABLE)
+                    ctx = context(worker, city=city)
+                    got = host_tools.query(name, tools.parse(raw), ctx)
+                    host_tools.call(name, tools.parse(raw), ctx)
+                    sent = worker.operations[0][2][0]
+                    self.assertEqual(got, (worker.operations[0][1].split('.', 1)[1],
+                                           json.dumps(sent, sort_keys=True, ensure_ascii=False, default=str)))
 
-    def test_empty_and_failed_results(self):
-        for registration, data in (('tool.place', NO_PLACE), ('tool.place', dict(NO_PLACE, outcome='rate_limited')),
-                                   ('tool.weather', dict(WEATHER, forecasts=[]))):
-            name = 'place_search' if registration == 'tool.place' else 'weather'
-            with self.subTest(registration=registration, outcome=data.get('outcome')):
-                self.both(name, tools.EXAMPLES[name], dict(TABLE, **{registration: data}), CITY)
+    def test_the_same_lookup_written_differently_is_one_query(self):
+        ctx = context(Worker(tools_table=TABLE))
+        a = dict(start_date='2026-12-10', end_date='2026-12-11')
+        b = dict(end_date='2026-12-11', start_date='2026-12-10')
+        self.assertEqual(host_tools.query('weather', a, ctx), host_tools.query('weather', b, ctx))
+        self.assertEqual(host_tools.query('visitor_fact', dict(topic='payment'), ctx),
+                         host_tools.query('visitor_fact', tools.parse(ToolCall('c', 'visitor_fact', '{"city": null, "topic": "payment"}')), ctx))
+        self.assertNotEqual(host_tools.query('weather', a, ctx),
+                            host_tools.query('weather', dict(a, end_date='2026-12-12'), ctx))
+
+    def test_nothing_sent_is_no_query(self):
+        self.assertIsNone(host_tools.query('weather', tools.EXAMPLES['weather'], context(Worker(), city=None)))
+        self.assertIsNone(host_tools.query('place_route', dict(tools.EXAMPLES['place_route'], origin_coordinate='121.49'),
+                                           context(Worker())))
 
 
 class WhenItCannot(unittest.TestCase):
@@ -249,6 +309,61 @@ class WhenItCannot(unittest.TestCase):
             one('weather', tools.EXAMPLES['weather'], table={'tool.weather': BudgetUnknown('budget')})
         with self.assertRaises(ProviderFailed):
             one('place_search', tools.EXAMPLES['place_search'], table={'tool.place': dict(PLACE, provider_code='10012')})
+
+    def test_a_place_service_without_permission_leaves_its_audit_line(self):
+        """#2878: before the RUN fails on Gaode's 10012 the audit log names the code and the tool, as the old host did."""
+        for name in ('place_search', 'place_detail', 'place_route'):
+            with self.subTest(name=name), self.assertLogs('cj_usage.audit', 'WARNING') as logs, \
+                    self.assertRaises(ProviderFailed):
+                one(name, tools.EXAMPLES[name], table={'tool.place': dict(PLACE, provider_code='10012')})
+            self.assertEqual(logs.output, [f'WARNING:cj_usage.audit:LIO_TOOL_PROVIDER_DENIED run_id=run-1 code=10012 tool={name}'])
+
+
+class HostWiring(unittest.TestCase):
+    """lio_harness_host.WorkerTools is parse, then lio_harness_tools (F-3 host wiring)."""
+
+    def port(self, worker, city=CITY):
+        return host.WorkerTools(context(worker, city=city).run, city, False)
+
+    def test_definitions_are_the_packages_tools(self):
+        self.assertIs(self.port(Worker()).definitions(), tools.TOOLS)
+
+    def test_call_gives_the_parse_refusal_and_sends_nothing(self):
+        worker = Worker(tools_table=TABLE)
+        raw = ToolCall('c1', 'weather', json.dumps(dict(when='tomorrow')))
+        expected = tools.parse(raw)
+        self.assertIsInstance(expected, ToolResult)
+        result = self.port(worker).call(raw, None, None)
+        self.assertEqual(result, expected)
+        self.assertFalse(result.ok)
+        self.assertEqual(worker.operations, [])
+
+    def test_call_runs_a_parsed_call_through_the_host_tools(self):
+        worker = Worker(tools_table=TABLE)
+        raw = ToolCall('c1', 'weather', json.dumps(tools.EXAMPLES['weather']))
+        result = self.port(worker).call(raw, None, None)
+        self.assertTrue(result.ok)
+        self.assertEqual(json.loads(result.content)['results'][0]['name'], 'weather')
+        self.assertEqual(worker.operations[0][0], 'tool.0.0')
+
+    def test_query_is_the_host_tools_query_when_it_has_one(self):
+        raw = ToolCall('c1', 'weather', json.dumps(tools.EXAMPLES['weather']))
+        worker = Worker(tools_table=TABLE)
+        ctx = context(worker)
+        self.assertEqual(self.port(worker).query(raw), host_tools.query('weather', tools.EXAMPLES['weather'], ctx))
+
+    def test_query_falls_back_to_the_loops_when_the_host_tools_give_none(self):
+        from cj_api.lio_harness.loop import query_of
+        worker = Worker(tools_table=TABLE)
+        # No confirmed city: lio_harness_tools.query has nothing to send, so the call is just itself.
+        raw = ToolCall('c1', 'weather', json.dumps(tools.EXAMPLES['weather']))
+        self.assertIsNone(host_tools.query('weather', tools.EXAMPLES['weather'], context(worker, city=None)))
+        self.assertEqual(self.port(worker, city=None).query(raw), query_of(raw))
+        # Arguments parse refuses, and a name the tools do not have: also just themselves.
+        for bad in (ToolCall('c2', 'weather', '{"when": "x"}'), ToolCall('c3', 'nope', '{"a": 1}'),
+                    ToolCall('c4', 'weather', '{"start')):
+            with self.subTest(arguments=bad.arguments):
+                self.assertEqual(self.port(worker).query(bad), query_of(bad))
 
 
 if __name__ == '__main__':
