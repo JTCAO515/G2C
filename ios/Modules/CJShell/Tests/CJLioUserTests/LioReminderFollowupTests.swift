@@ -164,4 +164,30 @@ struct LioReminderWeatherTests {
         await board.mute(card, scope: scope, language: .chinese, now: now)
         #expect(board.cards(scope: scope, now: now).isEmpty)
     }
+
+    /// "Got it" on a yellow warning does not hide it once it turns red; a record without a headline is no card.
+    @Test func gotItIsPerLevelAndAWarningWithoutAHeadlineIsNoCard() throws {
+        let yellow = try warning()
+        var red = LioServerReminderTests.record(kind: "weather_alert", key: "1003@39.9,116.3", day: "2026-12-11",
+                                                fire: nil, proposal: ["review_change", "dismiss", "mute_kind"])
+        red["facts"] = ["event": "rainstorm", "color": "red", "headline": "红色预警"]
+        let redTrigger = try #require(LioReminderTrigger(record: red))
+        #expect(yellow.dedupeKey == redTrigger.dedupeKey && yellow.dismissKey != redTrigger.dismissKey)
+        let defaults = UserDefaults(suiteName: "g2c.reminder-weather.\(UUID().uuidString)")!
+        let choices = LioReminderCardChoices(defaults: defaults, scope: scope)
+        choices.dismiss(yellow.dismissKey)
+        choices.dropPast(before: "2026-12-11")
+        #expect(choices.dismissed.contains(yellow.dismissKey), "today's stays")
+        choices.dropPast(before: "2026-12-12")
+        #expect(choices.dismissed.isEmpty, "yesterday's goes")
+        var empty = red
+        empty["facts"] = ["event": "rainstorm", "color": "red"]
+        #expect(try #require(LioReminderTrigger(record: empty)).weather == nil)
+    }
+
+    @Test func theBadgeWritesTheLevel() throws {
+        let warning = try #require(try warning().weather)
+        #expect(warning.badge(.chinese) == "黄色预警")
+        #expect(warning.badge(.english) == "Yellow warning")
+    }
 }

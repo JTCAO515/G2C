@@ -146,7 +146,7 @@ final class LioReminderBoard {
             // weather and carries its own words.
             guard let kind = trigger.reminderKind, Self.cardKinds.contains(kind), settings.level(kind) != .off,
                   kind == .weatherAlert ? trigger.weather != nil : trigger.rule != nil else { return false }
-            return trigger.expiresAt > now && !dismissed.contains(trigger.dedupeKey)
+            return trigger.expiresAt > now && !dismissed.contains(trigger.dismissKey)
         }
     }
 
@@ -189,7 +189,7 @@ final class LioReminderBoard {
 
     /// "Got it": the card goes; nothing else changes.
     func dismiss(_ trigger: LioReminderTrigger, scope: LioAttractionReminderScope) {
-        LioReminderCardChoices(defaults: defaults, scope: scope).dismiss(trigger.dedupeKey)
+        LioReminderCardChoices(defaults: defaults, scope: scope).dismiss(trigger.dismissKey)
         revision += 1
     }
 
@@ -296,6 +296,12 @@ struct LioWeatherWarning: Equatable, Sendable {
         return language.text(name.0, name.1)
     }
 
+    /// The level written on the card: "黄色预警" / "Yellow warning".
+    func badge(_ language: LioLanguage) -> String {
+        let level = levelName(language)
+        return language == .chinese ? level + "预警" : level
+    }
+
     func detail(_ language: LioLanguage) -> String {
         let source = issuer == "QWeather" ? language.text("Via QWeather.", "经和风天气。")
             : language.text("Issued by \(issuer), via QWeather.", "\(issuer)发布，经和风天气。")
@@ -321,6 +327,10 @@ struct LioWeatherWarning: Equatable, Sendable {
 }
 
 extension LioReminderTrigger {
+    /// What "Got it" remembers. A weather warning's `dedupe_key` has no level, so the level is added: a warning put
+    /// away as yellow shows again when it turns red. (The day stays the third part, which the clean-up reads.)
+    var dismissKey: String { weather.map { dedupeKey + "|" + $0.color } ?? dedupeKey }
+
     /// The warning a `weather_alert` record carries; nil for another kind or one without its kind and headline.
     var weather: LioWeatherWarning? {
         guard reminderKind == .weatherAlert, case .text(let event)? = facts["event"],
@@ -423,9 +433,12 @@ struct LioReminderCards: View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             if let warning = trigger.weather {
                 // The level is written, the colour only repeats it.
-                Label(warning.levelName(language), systemImage: "exclamationmark.triangle.fill")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(warning.tint)
+                Label {
+                    Text(warning.badge(language)).foregroundStyle(LioTheme.ink)
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(warning.tint)
+                }
+                .font(.caption.weight(.semibold))
                     .accessibilityIdentifier("lio.reminder-card.level")
             }
             Text(words.title).font(.headline).foregroundStyle(LioTheme.ink)
