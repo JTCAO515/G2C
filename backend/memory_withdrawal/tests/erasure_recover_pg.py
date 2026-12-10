@@ -212,7 +212,8 @@ def build(root, path):
             copies = sum(audit.execute(f'SELECT count(*) FROM {t} WHERE scope=%s AND {c} IS NOT NULL',
                                        (scope_for(ISSUER, who),)).fetchone()[0] for t, c in INPUTS)
             assert copies > 0, who
-    s22 = (ROOT / 'backend/storage-registry.json').read_bytes()
+    # Frozen copy of the S22 registry: later schema changes edit backend/storage-registry.json, the recovery tool stays on S22.
+    s22 = (Path(__file__).parent / 'fixtures/s22-storage-registry.json').read_bytes()
     assert sha256(s22).hexdigest() == tool.S22_REGISTRY_SHA256, 'main changed the registry: review #3029 again'
     w.s21_path, w.s22_path = root / 's21-registry.json', root / 's22-registry.json'
     w.s21_path.write_bytes(s21_registry(s22))
