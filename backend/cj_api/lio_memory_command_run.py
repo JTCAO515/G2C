@@ -9,6 +9,12 @@ Only called with the switch on and a Lio answer (`locale` set) that has memory e
 * `program_line` runs after an ordinary answer's extraction, before it completes: at most one line, either "this
   wasn't saved" (3.2) or the one-time diet/mobility hint (3.3).
 
+P-3 (#2643, CJ_LIO_MEMORY_MASK): a command answer completes here, so the worker's own records are never reached.
+`respond` writes them itself before `completed`: which items the reply showed (`lio_memory_given`, only a list
+answer that listed items) and what its text was built from (`lio_context_given`: no earlier original and no reply; the
+earlier originals read for the pause are read by code only). A later answer context then withholds a list reply once
+an item it listed is stopped, and no other command reply for that alone.
+
 Needs CJ_LIO_MEMORY_GUARD=on (as #2626 does): without the guard a health or religion item would be listed as saved, so
 with the guard off nothing is taken here and every message goes the ordinary way.
 """
@@ -70,9 +76,43 @@ def respond(worker, binding, state, text, locale):
     state = worker._event(binding, state, 'text_delta', sentence)
     if marker:
         state = _consent_marker(worker, binding, state, text)
+    state = _records(worker, binding, state, listed=command.kind == 'list' and outcome == 'saved')
     state = worker._event(binding, state, 'completed')
     if publish is not None:
         publish()
+    return state
+
+
+def _records(worker, binding, state, *, listed):
+    """The P-3 records of a command answer (nothing unless CJ_LIO_MEMORY_MASK is on): `lio_memory_given` with the items
+    a list answer showed (the guard's items, as `_saved` lists them), and `lio_context_given` saying whether the reply
+    showed any item. A failure never touches the answer: that reply then keeps the rule before records."""
+    from cj_agent.worker import _NEVER_SWALLOWED
+    from cj_memory.given import given_effect, mask_enabled
+    if not mask_enabled():
+        return state
+    run = getattr(worker, 'memory_run', None)
+    if listed:
+        try:
+            from cj_message.lio_plan_memory import kept_item
+            record = given_effect(run, keep=kept_item)
+            if record is not None:
+                state = worker._event(binding, state, 'effect_committed', record)
+        except _NEVER_SWALLOWED:
+            raise
+        except Exception as error:
+            _AUDIT.info('LIO_MEMORY_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
+    try:
+        from cj_message.lio_context_given import take
+        # `memory`: whether this reply showed Memory items. Only a list answer did; without its given record (above
+        # failed or unreadable) the reply keeps the rule before records.
+        record = take(binding.run_id, memory=listed)
+        if record is not None:
+            state = worker._event(binding, state, 'effect_committed', record)
+    except _NEVER_SWALLOWED:
+        raise
+    except Exception as error:
+        _AUDIT.info('LIO_CONTEXT_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
     return state
 
 

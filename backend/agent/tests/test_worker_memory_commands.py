@@ -15,7 +15,7 @@ from test_worker_memory_guard import Memory, Recording, Run
 from test_worker_safety_lines import Messages, Planning
 
 SWITCHES = ('CJ_LIO_MEMORY_COMMANDS', 'CJ_LIO_MEMORY_GUARD', 'CJ_LIO_MEMORY_CONSENT_REQUIRED', 'CJ_LIO_MEMORY_STATUS',
-            'CJ_LIO_MEMORY_USED', 'CJ_LIO_SAFETY_LINES')
+            'CJ_LIO_MEMORY_USED', 'CJ_LIO_SAFETY_LINES', 'CJ_LIO_MEMORY_MASK')
 ON = {'CJ_LIO_MEMORY_COMMANDS': 'on', 'CJ_LIO_MEMORY_GUARD': 'on'}
 
 
@@ -188,3 +188,39 @@ def test_guard_off_takes_nothing_and_applies_no_earlier_pause():
     assert status == 'completed' and tools.inputs is not None          # the ordinary path answered
     status, state, tools, extraction, worker = run('我喜欢慢节奏', commands_only, earlier=('先别记',))
     assert extraction.paused == [False]
+
+
+def test_under_the_memory_mask_a_command_answer_records_what_it_showed():
+    """P-3 (#2643): a command answer completes in the program, so it writes the records the worker writes for an
+    answer. A list answer records the items it listed (the guard's: not the health item) and that it showed Memory; any
+    other command answer records that it showed no Memory and no earlier original or reply. Mask off: no record."""
+    from cj_memory.given import item_digest, parse_given
+    from cj_message.lio_context_given import parse_context
+    masked = dict(ON, CJ_LIO_MEMORY_MASK='on')
+
+    def records(state):
+        given = [parse_given(e) for e in state.effects if e.startswith('lio_memory_given:')]
+        context = [parse_context(e) for e in state.effects if e.startswith('lio_context_given:')]
+        return given, context
+
+    status, state, tools, _, _ = run('你记得我什么', masked)
+    assert status == 'completed' and tools.inputs is None
+    given, context = records(state)
+    assert given == [[item_digest('mem-0'), item_digest('mem-2')]]
+    assert len(context) == 1 and context[0].memory is True
+    assert not context[0].originals and not context[0].replies and context[0].derived is False
+
+    for question in ('记住我喜欢慢节奏', '先别记', '把我记忆里的预算改成500'):
+        status, state, tools, _, _ = run(question, masked, earlier=('我们下周去成都',))
+        assert status == 'completed' and tools.inputs is None, question
+        given, context = records(state)
+        assert given == [] and len(context) == 1, question
+        assert context[0].memory is False and not context[0].originals and not context[0].replies, question
+
+    # Nothing listed (no item left after the guard): no Memory shown.
+    _, state, _, _, _ = run('What do you remember about me?', masked, run=Run(('我对花生过敏',)), locale='en')
+    given, context = records(state)
+    assert given == [] and context[0].memory is False
+
+    _, state, _, _, _ = run('你记得我什么', ON)
+    assert records(state) == ([], [])
