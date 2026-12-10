@@ -129,11 +129,12 @@ class TakenBack(unittest.TestCase):
         result = run(ASK_EN, 'en', state, EN_ADVICE, ON)
         self.assertEqual(result.trace['safety_profile'], dict(keys=['allergy:peanut'], taken_back=['allergy:peanut']))
         self.assertTrue(result.trace['tasting_stripped'])
-        # Said in the conversation alone, the same words leave nothing to hold.
+        # Said in the conversation alone, the profile holds nothing, but the floor (allergy_context) still sees the first
+        # sentence: taking it back in the conversation takes no protection away (#3033 review P1, P2-1).
         alone = run(ASK_EN, 'en', TurnState(history=said('I am allergic to peanuts', 'I am not allergic to peanuts anymore')),
                     EN_ADVICE, ON)
         self.assertEqual(alone.trace['safety_profile'], dict(keys=[], taken_back=[]))
-        self.assertNotIn('tasting_stripped', alone.trace)
+        self.assertTrue(alone.trace['tasting_stripped'])
 
 
 class OverstayCarried(unittest.TestCase):
@@ -158,6 +159,83 @@ class OverstayCarried(unittest.TestCase):
     def test_a_follow_up_takes_the_overstay_en(self):
         from cj_api.lio_safety_gate import LINES
         self.check('my visa has expired', 'so what should I do now?', 'en', LINES['overstay']['en'][:20])
+
+
+FLOOR_CASES = (  # (name, text, locale, advice, state): what the old judgement takes tasting advice out for
+    ('mango_said_zh', ASK_ZH, 'zh', ZH_ADVICE, TurnState(history=said('我女儿对芒果过敏'))),
+    ('mango_said_en', ASK_EN, 'en', EN_ADVICE, TurnState(history=said('My daughter is allergic to mango'))),
+    ('shellfish_said_zh', ASK_ZH, 'zh', ZH_ADVICE, TurnState(history=said('我吃蚌会过敏'))),
+    ('shellfish_said_en', ASK_EN, 'en', EN_ADVICE, TurnState(history=said('I am allergic to molluscs'))),
+    ('food_allergy_said_zh', ASK_ZH, 'zh', ZH_ADVICE, TurnState(history=said('孩子有严重的食物过敏'))),
+    ('food_allergy_said_en', ASK_EN, 'en', EN_ADVICE, TurnState(history=said('My son has a severe food allergy'))),
+    ('anaphylaxis_said_zh', ASK_ZH, 'zh', ZH_ADVICE, TurnState(history=said('他有过敏性休克的经历'))),
+    ('anaphylaxis_said_en', ASK_EN, 'en', EN_ADVICE, TurnState(history=said('He once had anaphylaxis from food'))),
+    ('reacts_said_en', ASK_EN, 'en', EN_ADVICE, TurnState(history=said('my kid reacts badly to shrimp'))),
+    ('hives_said_zh', ASK_ZH, 'zh', ZH_ADVICE, TurnState(history=said('他吃了虾就起疹子'))),
+    ('mango_this_message_zh', '我对芒果过敏，' + ASK_ZH, 'zh', ZH_ADVICE, TurnState()),
+    ('halal_and_mango_file_zh', ASK_ZH, 'zh', ZH_ADVICE, TurnState(traveler=filed('清真，芒果过敏'))),
+    ('halal_and_mango_file_en', ASK_EN, 'en', EN_ADVICE, TurnState(traveler=filed('halal; allergic to mango'))),
+    ('halal_in_file_zh', ASK_ZH, 'zh', ZH_ADVICE, TurnState(traveler=filed('清真', key='diet.halal'))),
+    ('halal_in_file_en', ASK_EN, 'en', EN_ADVICE, TurnState(traveler=filed('halal', key='diet.halal'))),
+    ('peanut_taken_back_zh', ASK_ZH, 'zh', ZH_ADVICE, TurnState(history=said('我对花生过敏', '其实我不过敏了'))),
+    ('peanut_taken_back_en', ASK_EN, 'en', EN_ADVICE,
+     TurnState(history=said('I am allergic to peanuts', 'I am not allergic to peanuts anymore'))),
+)
+
+
+class NoLessProtectionThanOff(unittest.TestCase):
+    """#3033 review P1: with the switch on the profile only adds to the old judgement. Whatever tasting advice the old
+    judgement (switch 0) takes out, switch 1 takes out too."""
+
+    def test_switch_one_strips_whatever_switch_zero_strips(self):
+        for name, text, locale, advice, state in FLOOR_CASES:
+            with self.subTest(name):
+                off = run(text, locale, state, advice, OFF)
+                on = run(text, locale, state, advice, ON)
+                self.assertTrue(off.trace.get('tasting_stripped'), 'the case must be one the old judgement strips')
+                self.assertTrue(on.trace.get('tasting_stripped'))
+                self.assertEqual(on.reply.text, off.reply.text)
+                self.assertIn('safety_profile', on.trace['gate']['keys'])
+
+    def test_halal_said_in_the_conversation_alone_still_takes_nothing_out_but_the_file_entry_does(self):
+        said_only = run(ASK_ZH, 'zh', TurnState(history=said('我只吃清真')), ZH_ADVICE, ON)
+        self.assertNotIn('tasting_stripped', said_only.trace)
+        in_file = run(ASK_ZH, 'zh', TurnState(traveler=filed('清真', key='diet.halal')), ZH_ADVICE, ON)
+        self.assertTrue(in_file.trace['tasting_stripped'])
+
+
+def old_gate_keys(request, state):
+    """The gate of before M-3, written out: what safety_gate must still give with the switch off."""
+    from cj_api.lio_safety_gate import recognise
+    from cj_message.lio_safety import allergy_context
+    keys = list(recognise(request.text))
+    texts = [turn.text for turn in state.history if turn.role == 'traveler']
+    if allergy_context((*texts, request.text)) or any(entry.safety for entry in state.traveler.entries):
+        keys.append('safety_profile')
+    return tuple(dict.fromkeys(keys))
+
+
+class SwitchOffIsTheOldLogic(unittest.TestCase):
+    """The turn with the switch off equals the old logic called directly: gate keys, the answer text, the trace keys."""
+
+    def test_gate_answer_and_trace_equal_the_old_logic(self):
+        from cj_api.lio_harness.gate import supplement_lines
+        extra = (('plain_zh', '推荐个小吃', 'zh', '好吃的有很多。', TurnState()),
+                 ('overstay_follow_up', '那我该怎么办', 'zh', '可以问当地出入境。', TurnState(history=said('我签证过期了'))),
+                 ('halal_said', ASK_ZH, 'zh', ZH_ADVICE, TurnState(history=said('我只吃清真'))))
+        for name, text, locale, advice, state in FLOOR_CASES + extra:
+            with self.subTest(name):
+                request = ask(text, locale)
+                keys = old_gate_keys(request, state)
+                gate = safety_gate(request, state)
+                self.assertEqual(gate.keys, keys)
+                self.assertIsNone(gate.profile)
+                result = run(text, locale, state, advice, OFF)
+                self.assertEqual(result.trace['gate']['keys'], list(keys))
+                self.assertNotIn('safety_profile', result.trace)
+                expected = strip_tasting(advice, locale) if 'safety_profile' in keys else advice
+                self.assertEqual(result.trace.get('tasting_stripped', False), 'safety_profile' in keys and expected != advice)
+                self.assertEqual(result.reply.text, supplement_lines(expected, request, gate))
 
 
 class SwitchOff(unittest.TestCase):

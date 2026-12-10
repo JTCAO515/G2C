@@ -157,6 +157,7 @@ class FactCard:
 class Gate:
     risk: str | None = None  # None | 'emergency' | 'decline' (a request Lio turns down with a reviewed sentence)
     keys: tuple = ()  # the safety requirements that matched
+    allergy: bool = False  # with a profile: strip_unsafe takes tasting advice out (safety_gate computes it); unused without
     profile: object = None  # the turn's safety_profile.Profile while CJ_LIO_HARNESS_SAFETY_PROFILE is 1 (M-3), else None
 
 

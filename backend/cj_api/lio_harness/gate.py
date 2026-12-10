@@ -3,29 +3,44 @@
 The rules live outside the package, in cj_api.lio_safety_gate (this package holds no regular expressions): the old
 chain's reviewed recogniser cj_message.lio_safety.matched, corrected where it fires on no emergency, plus the kinds it
 does not know (police, an overstay, a crisis). A food allergy said earlier in the conversation
-(lio_safety.allergy_context) and the traveler file's safety entries add `safety_profile`.
+(lio_safety.allergy_context) and the traveler file's safety entries add `safety_profile` and, in strip_unsafe, take
+tasting advice out (`old_allergy`, the floor). With CJ_LIO_HARNESS_SAFETY_PROFILE=1 the conversation's safety profile
+(safety_profile.py) can only add to that: a constraint it reads, or a safety entry it cannot read, adds the key as well;
+an allergy constraint or an unread entry adds the rewrite. #3033 review P1.
 """
 from .data import Gate
 
 
-def safety_gate(request, state, profile=None):
-    """`profile` is the turn's safety_profile.Profile (M-3, CJ_LIO_HARNESS_SAFETY_PROFILE=1; None while it is off). With
-    one, `safety_profile` is a key when the profile holds any constraint or an unread safety entry, the gate kinds it carries from the previous
-    message (an overstay) are keys too, and strip_unsafe follows its allergy constraints alone. Without, as before."""
+def old_allergy(request, state):
+    """The judgement of before the profile, word for word: a food allergy said in this conversation (the reviewed
+    lio_safety.allergy_context) or any safety entry in the traveler file. Switch off it is the whole rule; on it is the
+    floor the profile is added to, since the profile's words (lio_safety_said) know fewer allergies than this does."""
     from cj_message.lio_safety import allergy_context
+    said = [turn.text for turn in state.history if turn.role == 'traveler']
+    return bool(allergy_context((*said, request.text)) or any(entry.safety for entry in state.traveler.entries))
+
+
+def safety_gate(request, state, profile=None):
+    """`profile` is the turn's safety_profile.Profile (M-3, CJ_LIO_HARNESS_SAFETY_PROFILE=1; None while it is off).
+    Without one the rule is old_allergy alone, as before. With one, old_allergy stays the floor and the profile only
+    adds: `safety_profile` is a key when old_allergy holds, or the profile holds a constraint, or a safety entry it
+    cannot read (that may well be an allergy: M's decision); the gate kinds it carries from the previous message (an
+    overstay) are keys too; and `Gate.allergy`, which strip_unsafe follows, is true when old_allergy holds, or the
+    profile holds an allergy:* constraint, or an unread entry. So halal said in the conversation alone takes no
+    sentence out, halal in the traveler file does (old_allergy sees the entry)."""
     from ..lio_safety_gate import LEAD_KEYS, recognise
     keys = list(recognise(request.text))
+    floor = old_allergy(request, state)
+    allergy = floor
     if profile is not None:
         keys.extend(profile.carried)
-        # A safety entry no constraint can be read from may well be an allergy: it counts (M's decision, #2983).
-        if profile.keys or profile.unread_entries:
+        allergy = floor or bool(profile.unread_entries) or any(key.startswith('allergy:') for key in profile.keys)
+        if floor or profile.keys or profile.unread_entries:
             keys.append('safety_profile')
-    else:
-        said = [turn.text for turn in state.history if turn.role == 'traveler']
-        if allergy_context((*said, request.text)) or any(entry.safety for entry in state.traveler.entries):
-            keys.append('safety_profile')
+    elif floor:
+        keys.append('safety_profile')
     risk = 'emergency' if LEAD_KEYS.intersection(keys) else None
-    return Gate(risk, tuple(dict.fromkeys(keys)), profile)
+    return Gate(risk, tuple(dict.fromkeys(keys)), profile=profile, allergy=allergy)
 
 
 def fixed_lines(request, gate):
@@ -56,7 +71,8 @@ def card_domains_to_leave_out(gate):
 
 def safe_text(text, request, gate):
     """The old answer path's two reviewed safety rewrites, applied to every answer of the new chain until the
-    verification of #2661 takes their place. With a food allergy said in this conversation (or a safety entry in the traveler file),
+    verification of #2661 takes their place. With a food allergy said in this conversation (or a safety entry in the traveler file; with the safety profile on,
+    also what the profile adds, see safety_gate),
     advice to taste or try a little is taken out and the fixed reminder put in its place (lio_safety.strip_tasting,
     the fix of the 12-08 drill). Then every must-say line the answer lacks is appended, for the kinds the gate found
     and no other: the old recogniser alone also fires where lio_safety_gate.recognise was corrected for this chain
@@ -79,9 +95,9 @@ def strip_unsafe(text, request, gate):
     from cj_message.lio_safety import strip_tasting
     if 'safety_profile' not in gate.keys:
         return text
-    # With the profile (M-3) only a food allergy asks for it: halal or a mobility limit is no reason to take a sentence out.
-    # An unread safety entry of the file is treated as a possible allergy (M's decision, #2983).
-    if gate.profile is not None and not (gate.profile.unread_entries or any(key.startswith('allergy:') for key in gate.profile.keys)):
+    # With the profile (M-3): old_allergy, an allergy constraint or an unread entry (Gate.allergy); halal or a mobility
+    # limit of the conversation alone is no reason to take a sentence out.
+    if gate.profile is not None and not gate.allergy:
         return text
     return strip_tasting(text, 'zh' if request.locale == 'zh' else 'en')
 
