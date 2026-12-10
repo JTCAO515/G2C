@@ -6,8 +6,9 @@ provider sends on the streaming tool turn (SYSTEM + PROVIDER_SUFFIX, checked aga
 tool list of cj_api.lio_harness.tools and tool_choice auto. A case the chain answers without the model (a fixed answer,
 a program, the old chain) is dropped, as the memory adapter drops what a local rule answers.
 
-`correct`: the first step calls only tools the case accepts, and at least one; for a case that expects no tool, it
-calls none. `format_ok`: every call names a tool of the list with arguments tools.parse accepts (a refusal there is
+`correct`: the first step calls only tools the case accepts, and at least one, and every tool the case lists in
+`require` (a recommended place must come from place_search, not from the weather alone); for a case that expects no
+tool, it calls none. `format_ok`: every call names a tool of the list with arguments tools.parse accepts (a refusal there is
 what the model would read as BAD_ARGUMENTS), or, with no call, there is an answer. Extra measures: `permitted`, every
 call is one the turn's intent allows (the loop refuses the others as NOT_FOR_THIS); `args_ok`, the arguments pass.
 
@@ -69,9 +70,11 @@ class ToolChoice:
         kept = []
         for case in data['cases']:
             unknown = set(case['expect']) - set(tools.NAMES) - {NONE}
+            unknown |= set(case.get('require', ())) - set(case['expect'])
             if (unknown or not case['expect'] or NONE in case['expect'] and len(case['expect']) > 1
                     or case['city'] not in (None, *CITIES) or case['locale'] not in ('en', 'zh')):
-                raise ValueError(f"{case['id']}: expect known tools or only none, a known city or null, locale en/zh")
+                raise ValueError(f"{case['id']}: expect known tools or only none, require within expect, a known city or "
+                                 "null, locale en/zh")
             first = first_request(case)
             if first is not None:
                 self._first[case['id']] = first
@@ -95,7 +98,9 @@ class ToolChoice:
         if case['expect'] == [NONE]:
             correct = not called
         else:
-            correct = bool(called) and set(called) <= set(case['expect'])
-        detail = '' if correct else f"called {called or [NONE]} want {case['expect']}"
+            correct = (bool(called) and set(called) <= set(case['expect'])
+                       and set(case.get('require', ())) <= set(called))
+        want = case['expect'] + [f"require {name}" for name in case.get('require', ())]
+        detail = '' if correct else f"called {called or [NONE]} want {want}"
         return Score(format_ok, correct, detail, extra=dict(permitted=all(name in permitted for name in called),
                                                            args_ok=args_ok))

@@ -302,6 +302,23 @@ def test_tool_choice_scores_the_first_step():
     assert adapter.score_reply(chat, Reply(tool_calls=(('visitor_fact', '{"topic": "payment"}'),))).correct is False
     unknown = adapter.score_reply(weather, Reply(tool_calls=(('lookup_fact', '{}'),)))
     assert unknown.format_ok is False and unknown.correct is False
+    # m-04 requires place_search: the weather alone leaves the museum to the model's memory (E2 12-10).
+    museum = cases['m-04']
+    search = ('place_search', '{"keyword": "museum", "near": "People\'s Square"}')
+    forecast = ('weather', '{"start_date": "2026-12-11", "end_date": "2026-12-11"}')
+    assert adapter.score_reply(museum, Reply(tool_calls=(forecast,))).correct is False
+    assert 'require place_search' in adapter.score_reply(museum, Reply(tool_calls=(forecast,))).detail
+    assert adapter.score_reply(museum, Reply(tool_calls=(forecast, search))).correct is True
+    assert adapter.score_reply(museum, Reply(tool_calls=(search,))).correct is True
+
+
+def test_tool_choice_require_must_be_within_expect(tmp_path):
+    from eval.callsites.tool_choice import ToolChoice
+    bad = dict(id='x', text='hi', locale='en', city='shanghai', expect=['weather'], require=['place_search'])
+    path = tmp_path / 'cases.json'
+    path.write_text(json.dumps(dict(cases=[bad])))
+    with pytest.raises(ValueError, match='require within expect'):
+        ToolChoice().cases(path)
 
 
 def test_cli_offline_runs_the_tool_choice_call_point(capsys, monkeypatch):

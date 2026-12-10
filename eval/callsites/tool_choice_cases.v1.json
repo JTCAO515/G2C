@@ -391,6 +391,9 @@
     "weather",
     "place_search"
    ],
+   "require": [
+    "place_search"
+   ],
    "note": "a named place to recommend comes from a search, not from memory (E2 12-10, #2687)"
   },
   {
