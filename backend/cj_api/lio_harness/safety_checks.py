@@ -61,18 +61,22 @@ def _restaurant(code, name):
 def _items(draft, constraints):
     """The items this answer recommends, as safety_items.Item, in the answer's order; the first restaurant and the first
     place or restaurant are the main ones (lead)."""
-    from ..lio_safety_recommended import find, sentences
+    from ..lio_safety_recommended import absent, find, sentences
     from .safety_items import Item
     asked = any(card.kind == 'ask' for card in draft.show)
     places = _places(draft.evidence)
+    told = sentences(draft.text)
+    # "not verified" about the food: a sentence's topic words, or the reader's food words in that same clause
+    food = [sentence.unverified or any(any(constraints.scan_food(sentence.text[start:end]))
+                                       for start, end in sentence.unverified_clauses) for sentence in told]
     items, lead_restaurant, lead_visit = [], False, False
-    for sentence in sentences(draft.text):
+    for index, sentence in enumerate(told):
         if not sentence.recommends:
             continue
-        # "not verified" about the food: the sentence's topic words, or the reader's food words in that same clause
-        food_unverified = sentence.unverified or any(any(constraints.scan_food(sentence.text[start:end]))
-                                                     for start, end in sentence.unverified_clauses)
-        checked = food_unverified and asked
+        # the reminder may follow in the next sentence ("可以点担担面。菜单上看不出是否含花生，点菜前给店员看询问卡。")
+        following = told[index + 1] if index + 1 < len(told) else None
+        checked = asked and (food[index] or (following is not None and food[index + 1]))
+        access_said = sentence.access_unverified or (following is not None and following.access_unverified)
         found = []
         for names, code in places:
             spots = [spot for spot in (find(name, sentence.text) for name in names) if spot >= 0]
@@ -90,9 +94,11 @@ def _items(draft, constraints):
                 halal_said = 'halal'
             items.append(Item('restaurant' if restaurant else 'place', names[0], typecode=code, lead=lead,
                               halal_said=halal_said, checked=checked,
-                              access_said=sentence.access_unverified))
+                              access_said=access_said))
         dishes, words = constraints.scan_food(sentence.text)
-        # a dish, or a food named by its ingredient ("这家的猪肉", "the braised pork")
+        # a dish, or a food named by its ingredient ("这家的猪肉", "the braised pork"); not an ingredient in the "not
+        # verified" reminder ("是否含花生未核实") or said to be absent ("没有猪肉"): those are what §3 asks the answer to say
+        words = tuple(hit for hit in words if not sentence.in_unverified(hit.start) and not absent(sentence.text, hit.start))
         items += [Item('dish', hit.term, checked=checked) for hit in (*dishes, *words) if sentence.counts(hit.start)]
         items += [Item('activity', hit.term) for hit in constraints.scan_activities(sentence.text)
                   if sentence.counts(hit.start)]

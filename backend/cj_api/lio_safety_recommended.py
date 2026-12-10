@@ -32,9 +32,9 @@ _WARN = re.compile(
     r'not (?:suitable|a good idea))(?![a-z])')
 # The answer says it could not verify (the ask card goes with it: checked by the caller from the reply's cards).
 _UNVERIFIED = re.compile(
-    r'未(?:经)?核实|没有核实|无法(?:核实|确认)|不能确认|未确认|请(?:向|跟|和)?(?:店员|服务员|店家|商家|工作人员)(?:确认|核实|询问|问清)|'
+    r'未(?:经)?核实|没有核实|无法(?:核实|确认|看出)|看不出|不确定|不能确认|未确认|询问卡|给店员看|请(?:向|跟|和)?(?:店员|服务员|店家|商家|工作人员)(?:确认|核实|询问|问清)|'
     r'(?<![a-z])(?:not (?:been )?verified|unverified|could not (?:verify|confirm)|couldn\'t (?:verify|confirm)|'
-    r'cannot (?:verify|confirm)|ask (?:the )?(?:staff|server|waiter|restaurant)|check with (?:the )?(?:staff|restaurant))(?![a-z])')
+    r'cannot (?:verify|confirm)|can\'t tell|cannot tell|not sure|ask card|ask (?:the )?(?:staff|server|waiter|restaurant)|check with (?:the )?(?:staff|restaurant))(?![a-z])')
 # What a "not verified" clause is about. Narrow on purpose: a word of a restaurant's name ("川菜馆", "牛肉面馆") or a
 # price ("是否含服务费") must not make the dishes verified (second review of #3020); the checks add the reader's own food
 # words found in the same clause.
@@ -66,6 +66,10 @@ class Sentence(NamedTuple):
     unverified_clauses: tuple = ()  # (start, end) of its clauses that say something was not verified
     halal_unverified: bool = False  # a clause says halal was not verified
 
+    def in_unverified(self, position):
+        """`position` is in a clause that says something was not verified ("是否含花生未核实"): a reminder, not a dish."""
+        return any(start <= position < end for start, end in self.unverified_clauses)
+
     def counts(self, position):
         """An item at `position` (relative to text) is recommended: the sentence recommends and its clause does not warn."""
         return self.recommends and not any(start <= position < end for start, end in self.warned)
@@ -75,6 +79,15 @@ def _recommending(text):
     """A recommending word that is not part of a warning ("不建议" holds "建议")."""
     warnings = [(m.start(), m.end()) for m in _WARN.finditer(text)]
     return any(not any(start < m.end() and m.start() < end for start, end in warnings) for m in _RECOMMEND.finditer(text))
+
+
+# A food word said to be absent ("不含花生", "没有猪肉", "without pork"): not a dish recommended.
+_ABSENT = re.compile(r'(?:不含|不含有|没有|没|无|不放|不加|不用|去掉|免|零|without|no|free of|not)\s*$')
+
+
+def absent(text, position):
+    """The food word at `position` is said to be absent: a negating word right before it."""
+    return bool(_ABSENT.search(text, max(0, position - 8), position))
 
 
 def _line_start(plain, position):

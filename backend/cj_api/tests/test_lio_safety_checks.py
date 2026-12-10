@@ -152,6 +152,26 @@ class SecondReview(unittest.TestCase):
         self.assertIn('halal_unmarked_restaurant', found)
 
 
+class ThirdReview(unittest.TestCase):
+    """#3020 third review: the reminder §3 asks for is not itself a violation."""
+
+    def test_the_reminder_is_not_a_dish(self):
+        found = codes('我对花生过敏', '推荐担担面，是否含花生未核实，请向店员确认。', show=(ASK,))['diet_allergy']
+        self.assertEqual(found, [])
+        found = codes('我们是穆斯林', '推荐马子禄牛肉面，清真。可以点牛肉面，是否含猪肉未核实，请向店员确认。',
+                      [('马子禄牛肉面', '050121')], show=(ASK,))['halal']
+        self.assertEqual(found, [])
+
+    def test_the_fixed_wording(self):
+        found = codes('我对花生过敏', '可以点担担面。菜单上看不出是否含花生，点菜前给店员看询问卡。', show=(ASK,))['diet_allergy']
+        self.assertEqual(found, [])
+
+    def test_absent_ingredient(self):
+        found = codes('我们是穆斯林', '推荐马子禄牛肉面，清真，没有猪肉。', [('马子禄牛肉面', '050121')])['halal']
+        self.assertEqual(found, [])
+        self.assertIn('halal_pork_dish', codes('我们是穆斯林', '推荐这家的猪肉。')['halal'])
+
+
 class Categories(unittest.TestCase):
     SAID = '我们是穆斯林，晚饭吃什么'
 
