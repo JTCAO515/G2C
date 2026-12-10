@@ -29,6 +29,15 @@ struct LioTravelProfile: Equatable, Sendable {
     var onwardToThirdCountry = false
     /// #1790: the current plan's places that have a day and a start time, for "time to leave" reminders.
     var stops: [Stop] = []
+    /// A-8 (#2852): the current plan, for the server's reminder records of its trip.
+    var currentTrip: Trip?
+
+    struct Trip: Equatable, Sendable {
+        let id: String
+        let version: Int64
+        /// A trip the server keeps (`source == .chat`, the journey's too); a template's id is the phone's own.
+        let fromServer: Bool
+    }
 
     struct Stop: Equatable, Sendable {
         let day: LioTripDay
@@ -66,6 +75,7 @@ struct LioTravelProfile: Equatable, Sendable {
         result.dietary = showCard.map(LioDietSync.menuNeeds) ?? []
         result.onwardToThirdCountry = profile?.onwardToThirdCountry ?? false
         result.stops = stops(of: plan, arrival: result.arrival)
+        result.currentTrip = plan.map { Trip(id: $0.tripID, version: $0.tripVersion, fromServer: $0.source == .chat) }
         return result
     }
 

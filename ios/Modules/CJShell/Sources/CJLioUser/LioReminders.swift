@@ -2,7 +2,7 @@ import Foundation
 
 /// #1790 (59C-2): the reminder engine's build switch. `G2CRemindersEnabled` is "NO" in every shipped plist until
 /// the owner turns it on; with it off the Reminders tool has no card and nothing is scheduled.
-enum LioReminderFeature {
+public enum LioReminderFeature {
     static let infoKey = "G2CRemindersEnabled"
 }
 
