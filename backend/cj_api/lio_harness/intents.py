@@ -71,6 +71,7 @@ INTENTS = (
     # purpose: a message sent back by mistake is answered as it is today, one kept by mistake changes no trip.
     Intent('trip_plan', 'legacy', patterns=_p(
         r'规划|行程|攻略|计划|安排|日程|保存|存到|存入|换成|替换|撤销|排一下',
+        r'排个(?:路线|顺序|游玩顺序|玩法)',  # not bare 排个: 故宫要排个队吗 is not a plan (#2688 P2-b, #3038 review)
         r'[0-9一二三四五六七八九十两]+\s*(?:天|日)(?:游|的|行)?|第\s*[0-9一二三四五六七八九十两]+\s*天',
         r'\b(?:itinerary|plan(?:ning)?|schedule|save (?:it|this|that|the)|\d+[- ]days?|undo|(?:my|our|the) trip)\b',
         r'\bday (?:one|two|three|four|five|six|seven|\d+)\b|\b(?:one|two|three|four|five|six|seven|\d+)(?: \w+)? days? in\b',

@@ -1247,6 +1247,18 @@
    "near": "trip_plan",
    "known": "trip_plan",
    "why": "trip-broad"
+  },
+  {
+   "text": "帮我排个路线，先去故宫再去天坛",
+   "intent": "trip_plan",
+   "side": "hit",
+   "source": "review-3038"
+  },
+  {
+   "text": "帮我排个游玩顺序",
+   "intent": "trip_plan",
+   "side": "hit",
+   "source": "review-3038"
   }
  ]
 }
