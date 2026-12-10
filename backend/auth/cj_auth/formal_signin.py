@@ -191,10 +191,17 @@ class ProviderProfile:
     provider: str
     audience: str
     keys: object  # callable kid -> public key or None (JWKS source chosen by the deployment)
+    web_audience: str | None = None  # an explicitly registered second client of this provider
 
     def __post_init__(self):
         if self.provider not in PROVIDERS or type(self.audience) is not str or not self.audience or not callable(self.keys):
             raise ValueError('explicit provider profile required')
+        if self.web_audience is not None:
+            pattern = (r'[a-z][a-z0-9-]*(?:\.[a-z0-9-]+){2,5}' if self.provider == 'apple'
+                       else r'[0-9]{6,20}-[a-z0-9]{20,40}\.apps\.googleusercontent\.com')
+            if (type(self.web_audience) is not str or self.web_audience == self.audience or len(self.web_audience) > 100
+                    or re.fullmatch(pattern, self.web_audience) is None):
+                raise ValueError('one distinct registered web client required')
 
     def verify(self, token, nonce):
         if type(token) is not str or not 0 < len(token) <= 8192:
@@ -209,7 +216,8 @@ class ProviderProfile:
         if key is None:
             raise Denied('unknown key')
         try:
-            claims = jwt.decode(token, key, algorithms=['RS256'], audience=self.audience,
+            audiences = (self.audience, self.web_audience) if self.web_audience is not None else self.audience
+            claims = jwt.decode(token, key, algorithms=['RS256'], audience=audiences,
                                 leeway=LEEWAY_SECONDS,
                                 options={'require': ['iss', 'aud', 'exp', 'iat', 'sub', 'nonce'], 'verify_iss': False})
         except jwt.PyJWTError as exc:
@@ -218,10 +226,10 @@ class ProviderProfile:
         if (self.provider == 'apple' and issuer != APPLE_ISSUER
                 or self.provider == 'google' and issuer not in GOOGLE_ISSUERS):
             raise Denied('issuer')
-        if self.provider == 'google' and 'azp' in claims and claims['azp'] != self.audience:
-            raise Denied('azp')
         if type(claims['aud']) is not str:
             raise Denied('audience')
+        if self.provider == 'google' and 'azp' in claims and claims['azp'] != claims['aud']:
+            raise Denied('azp')
         if type(claims['nonce']) is not str or not hmac.compare_digest(claims['nonce'], nonce_hash(nonce)):
             raise Denied('nonce')
         sub = claims['sub']
