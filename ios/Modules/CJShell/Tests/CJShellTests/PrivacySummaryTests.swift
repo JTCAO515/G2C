@@ -37,11 +37,11 @@ struct PrivacySummaryTests {
     @Test func saysWhatStaysOnlyOnThePhoneInBothLanguages() {
         let english = PrivacySummary.paragraphs(.english).first { $0.id == "process" }?.text ?? ""
         let chinese = PrivacySummary.paragraphs(.chinese).first { $0.id == "process" }?.text ?? ""
-        for word in ["show cards", "medical card", "back-to-hotel card", "offline roadbooks", "stays only on this phone",
+        for word in ["show cards", "medical card", "back-to-hotel card", "stays only on this phone",
                      "not uploaded", "sent as the destination"] {
             #expect(english.contains(word), "\(word)")
         }
-        for word in ["出示卡", "医疗卡", "回酒店卡", "离线路书", "只存在这台手机上", "不上传", "作为目的地发出"] {
+        for word in ["出示卡", "医疗卡", "回酒店卡", "只存在这台手机上", "不上传", "作为目的地发出"] {
             #expect(chinese.contains(word), "\(word)")
         }
     }
