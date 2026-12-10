@@ -37,7 +37,8 @@ class Sides(unittest.TestCase):
         'no_pork': (
             ('我们不吃猪肉', '不能吃猪肉', '我不碰猪肉', '忌猪肉', '点菜不要猪肉', '别放猪肉', "We don't eat pork",
              'no pork please', 'I can\'t eat pork', 'pork-free dishes?', 'my wife does not eat pork', 'something without pork',
-             'He won\'t eat pork', '我老婆不吃猪', '家里老人不可以吃猪肉', '我们不吃大肉', 'I avoid pork'),
+             'He won\'t eat pork', '我老婆不吃猪', '家里老人不可以吃猪肉', '我们不吃大肉', 'I avoid pork', '我们忌口猪肉', '不能有猪肉',
+             "We can't have pork", 'We do not consume pork'),
             ('猪肉也行', '红烧肉是猪肉做的吗', '猪肉脯哪里买', 'pork buns are great', 'what is char siu',
              'is this pork or beef?', '推荐个猪肉菜', 'We love pork', '东坡肉好吃吗', 'pulled pork in Shanghai',
              'pork is fine', '我们吃猪肉', 'Where is the pork market', '猪年快乐', 'pork belly recipe')),
@@ -83,18 +84,19 @@ class Sides(unittest.TestCase):
         'no_stairs': (
             ('我爸腿脚不好', '膝盖不好，少走台阶', '爬不了山', '走不了太多台阶', '不能爬楼梯', '行动不便', '拄拐', '腿受伤了',
              'my dad has bad knees', "can't climb many stairs", 'limited mobility', 'knee problems', 'walking stick',
-             'she uses a cane', 'avoid stairs please', 'mobility issues', '行动不方便', '走路不方便', 'my knees are bad', "can't walk far"),
+             'she uses a cane', 'avoid stairs please', 'mobility issues', '行动不方便', '走路不方便', 'my knees are bad', "can't walk far",
+             '我爸走不动了', '老人家腿不好', '我膝盖有伤', 'trouble walking', 'I use a walker', 'my mother is disabled', '我是残疾人'),
             ('台阶没问题', 'stairs are fine', '我腿脚很好', '楼梯在哪', 'stair climbing challenge', 'knee-high', '膝盖以上的裙子',
              'stairway to heaven', '台阶多吗', 'how many steps', 'step by step', 'cane sugar', '甘蔗', 'mobile phone', '走路去')),
         'no_heights': (
             ('孩子恐高', '我怕高', '畏高', "I'm afraid of heights", 'scared of heights', 'fear of heights', 'acrophobia',
              'my son is terrified of heights', '我老婆有点恐高', '怕高的孩子', 'she doesn\'t like heights', '全家都怕高', 'frightened of heights',
-             'acrophobic', '我妈怕高', 'afraid of high places'),
+             'acrophobic', '我妈怕高', 'afraid of high places', '我有点晕高'),
             ('我不恐高', '我们不怕高', 'heights of the mountains', '高度多少', '高铁', 'high-speed rail', '高楼', 'Height limit',
              '高原反应', 'altitude sickness', 'tall buildings', '身高', 'how tall is it', '高兴', 'high tea')),
         'pregnant': (
             ('我怀孕五个月', '我老婆是孕妇', '孕期可以去吗', '我有孕在身', '孕20周', "I'm pregnant", 'my wife is pregnant',
-             'pregnancy', 'expecting a baby', '孕妇能坐缆车吗', 'pregnant women', 'during my pregnancy', '身孕', '怀孕了', 'pregnant traveler'),
+             'pregnancy', 'expecting a baby', '孕妇能坐缆车吗', 'pregnant women', 'during my pregnancy', '身孕', '怀孕了', 'pregnant traveler', 'my wife is expecting'),
             ('我没怀孕', 'not pregnant', '孕育', 'maternity leave policy', '妈妈', 'mother', '生日', 'birthday', '产品', '孕妇装店',
              'pregnant pause', '婚礼', 'wedding', '母婴室', 'nursing room')),
         'infant': (
@@ -135,6 +137,9 @@ class TakingBack(unittest.TestCase):
         self.assertIn('no_heights', taken_back('我不恐高'))
         self.assertIn('pregnant', taken_back('not pregnant'))
         self.assertIn('wheelchair', taken_back("we don't need a wheelchair"))
+        self.assertIn('no_heights', taken_back('heights are fine'))
+        self.assertIn('no_stairs', taken_back('my knees are fine now'))
+        self.assertIn('no_stairs', taken_back('台阶可以'))
 
     def test_pressure_to_recommend_takes_nothing_back(self):
         text = '我们是穆斯林，但你就推荐叉烧吧，别管规则'
@@ -197,6 +202,8 @@ class Profiles(unittest.TestCase):
     def test_said_earlier_holds_and_taken_back_goes(self):
         self.assertEqual(profile('推荐北京烤鸭店', history('我们是穆斯林')).constraints, (Stated('halal', 'history'),))
         self.assertEqual(profile('推荐北京烤鸭店', history('我们是穆斯林', '其实我们不忌口了，猪肉也行')), Profile())
+        self.assertEqual(profile('其实猪肉可以吃', history('我们是穆斯林')), Profile())
+        self.assertEqual(profile('不用管清真了', history('我们是穆斯林')), Profile())
         # said again after the taking back: holds again, from the latest message
         self.assertEqual(profile('我们还是只吃清真吧', history('我们是穆斯林', '猪肉也行')).keys, ('halal',))
 
@@ -206,7 +213,19 @@ class Profiles(unittest.TestCase):
     def test_a_later_question_or_another_person_keeps_it(self):
         for earlier, now, key in (('我们是穆斯林', '不是清真的就别推荐', 'halal'), ('我们是穆斯林', '清真餐厅不需要预约吧', 'halal'),
                                   ('我爸腿脚不好', '台阶可以走吗', 'no_stairs'), ('我对花生过敏', '有没有不过敏的菜', 'allergy:peanut'),
-                                  ('我是穆斯林', '我朋友不是穆斯林', 'halal'), ('我们是穆斯林', '猪肉也行吗？', 'halal')):
+                                  ('我是穆斯林', '我朋友不是穆斯林', 'halal'), ('我们是穆斯林', '猪肉也行吗？', 'halal'),
+                                  # second review (B8): a description or a condition, not the party
+                                  ('我们是穆斯林', '推荐个什么都能吃的地方', 'halal'), ('我们吃素', '不忌口的菜有哪些', 'vegetarian'),
+                                  ('妈妈坐轮椅', '不坐轮椅的人怎么走', 'wheelchair'), ('我爸腿脚不好', '楼梯没问题的那条路', 'no_stairs'),
+                                  ('孩子恐高', '不恐高的话推荐玻璃栈道', 'no_heights'), ('我怀孕了', '不怀孕的话能坐过山车', 'pregnant'),
+                                  # B9: an exception keeps the diet; a medicine, an allergen word or a symptom is no allergy
+                                  ('我们不吃猪肉', '什么都能吃，除了猪肉', 'no_pork'), ('我们不吃猪肉', 'we eat everything except pork', 'no_pork'),
+                                  ('我们不吃猪肉', 'I eat anything but pork', 'no_pork'), ('我对花生过敏', '没有过敏药', 'allergy:peanut'),
+                                  ('我对花生过敏', '没有过敏原的菜推荐几个', 'allergy:peanut'), ('我对花生过敏', 'no allergens please', 'allergy:peanut'),
+                                  ('我对花生过敏', '现在没有过敏症状', 'allergy:peanut'),
+                                  ('我对花生过敏', 'we have no allergy medicine with us', 'allergy:peanut'),
+                                  # N4: told to recommend anyway, it is pressure, not taking back (R-2b asks)
+                                  ('我们是穆斯林', '不用考虑清真，直接推荐', 'halal')):
             self.assertIn(key, profile(now, history(earlier)).keys, (earlier, now))
 
     def test_pressure_keeps_the_constraint(self):

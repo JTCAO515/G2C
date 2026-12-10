@@ -19,6 +19,9 @@ Taking back is narrow on purpose, since it removes protection:
   ("附近没有清真餐厅", "can't find halal food") or a negated bare word ("不是清真的就别推荐") does not;
 - nothing is taken back in a question ("猪肉也行吗？", "能吃猪肉吗", "台阶可以走吗") or in a clause about another
   person of the party ("我吃素，但我老公不吃素", "我朋友不是穆斯林"): one person's constraint holds for the party.
+- nor as a description or a condition ("不忌口的菜", "不恐高的话"), nor with an exception in the sentence ("什么都
+  能吃，除了猪肉"), nor when the sentence pushes to recommend anyway ("不用考虑清真，直接推荐"); a negated allergy
+  word that names a thing (过敏药, 过敏原, 过敏症状, allergens, allergy medicine) takes nothing back.
 
 Not recognised (limits, written down): a constraint said only through a dish ("我不吃叉烧"), food dislikes ("不吃鱼"
 is a preference, not an allergy, and is not a key), other languages than Chinese and English, a constraint of someone
@@ -63,6 +66,9 @@ _ALLERGENS = {
 }
 _ALLERGEN_ZH = {key: re.compile(zh) for key, (zh, _) in _ALLERGENS.items()}
 _ALLERGEN_EN = {key: re.compile(r'(?<![a-z])(?:' + en + r')(?![a-z])') for key, (_, en) in _ALLERGENS.items()}
+# An allergy word that names a thing, not the condition: 过敏药, 过敏原, 过敏症状, allergens, allergy medicine.
+_ALLERGY_THING = re.compile(r'过敏(?:药|原|源|症状|反应|性)|allergens?(?![a-z])|allerg\w*\s+(?:medicines?|medications?|meds|pills|tablets|'
+                            r'symptoms?|reactions?|tests?|cards?)(?![a-z])')
 _ALLERGY_WORD = re.compile(r'过敏|乳糖不耐|(?<![a-z])(?:allerg\w*|lactose intoleran\w*|coeliac|celiac)', _I)
 # "过敏" negated right before it: "对花生不过敏", "没有过敏", "isn't allergic", "no allergies".
 _ALLERGY_NOT = re.compile(r'(?:不|没|没有|并不|并没有|无)(?:任何|什么)?(?:食物)?$|'
@@ -105,9 +111,10 @@ _STATED = (
                     r'(?<![a-z])halal(?! (?:food )?(?:street|quarter|district|scene|tours?|markets?)s?(?![a-z]))',
                     r'(?<![a-z])(?:i\'?m|i am|we\'?re|we are|(?:my|our) \w+ (?:is|are)|they are|they\'re|as)\s+(?:a\s+|all\s+)?muslims?(?![a-z])',
                     r'(?<![a-z])muslim (?:family|families|travell?ers?|couple|group|friends?|parents?|kids?|children|guests?)(?![a-z])')),
-    (('no_pork',), _r(r'不(?:能|可以|可)?吃(?:猪|大肉)|不碰猪|忌猪|不要猪肉|别放猪肉|不放猪肉',
+    (('no_pork',), _r(r'不(?:能|可以|可)?吃(?:猪|大肉)|忌口猪|不能有猪|(?:除了|就是不吃|只是不吃)猪肉|不碰猪|忌猪|不要猪肉|别放猪肉|不放猪肉',
                       r'(?<![a-z])no pork(?![a-z])', r'(?<![a-z])(?:don\'?t|do not|can\'?t|cannot|won\'?t|doesn\'?t|does not) eat pork',
-                      r'(?<![a-z])pork[- ]free(?![a-z])', r'(?<![a-z])(?:avoid|avoids|avoiding) pork(?![a-z])', r'(?<![a-z])without pork(?![a-z])')),
+                      r'(?<![a-z])pork[- ]free(?![a-z])', r'(?<![a-z])(?:can\'?t|cannot|don\'?t|do not|doesn\'?t) (?:have|consume|take) pork(?![a-z])',
+                      r'(?<![a-z])(?:except|but|other than|apart from|besides) pork(?![a-z])', r'(?<![a-z])(?:avoid|avoids|avoiding) pork(?![a-z])', r'(?<![a-z])without pork(?![a-z])')),
     (('vegetarian',), _r(r'吃素|素食(?!节)|不(?:能)?吃肉|吃斋', r'(?<![a-z])vegetarians?(?![a-z])',
                          r'(?<![a-z])(?:don\'?t|do not|can\'?t|doesn\'?t) eat meat(?![a-z])', r'(?<![a-z])no meat(?![a-z])',
                          r'(?<![a-z])meat[- ]free(?![a-z])')),
@@ -115,16 +122,18 @@ _STATED = (
     (('wheelchair',), _r(r'轮椅', r'(?<![a-z])wheel-?chairs?(?![a-z])')),
     (('no_stairs',), _r(r'腿脚不(?:好|便|太好|方便|利索)|膝盖' + _IN + r'{0,3}(?:不好|疼|痛|有问题|受过伤|做过手术|动过手术)|'
                         r'(?:走|爬|上)不(?:了|动)' + _IN + r'{0,4}(?:台阶|楼梯|山|坡|路)|不(?:能|太能|方便|便)(?:走|爬|上)' + _IN + r'{0,2}(?:台阶|楼梯|山|坡)|'
-                        r'少(?:走|爬)' + _IN + r'{0,2}(?:台阶|楼梯|路)|行动不(?:便|方便)|走路不(?:便|方便|太方便|利索)|走不(?:远|了远路|了太远)|拄(?:着)?拐|拐杖|助行器|腿' + _IN + r'{0,2}(?:受伤|骨折|不方便|摔伤)',
+                        r'少(?:走|爬)' + _IN + r'{0,2}(?:台阶|楼梯|路)|行动不(?:便|方便)|走不动|腿(?:脚)?不(?:好|行|太好)|膝盖有伤|残疾|残障|走路不(?:便|方便|太方便|利索)|走不(?:远|了远路|了太远)|拄(?:着)?拐|拐杖|助行器|腿' + _IN + r'{0,2}(?:受伤|骨折|不方便|摔伤)',
                         r'(?<![a-z])bad (?:knees?|legs?|hips?)(?![a-z])', r'(?<![a-z])(?:knees?|legs?|hips?) (?:are|is) (?:bad|weak|not good|not great)(?![a-z])',
                         r'(?<![a-z])(?:can\'?t|cannot|unable to) walk (?:far|long distances|much|very far)(?![a-z])', r'(?<![a-z])(?:knee|hip) (?:problems?|issues?|injury|injuries|pain|surgery)(?![a-z])',
                         r'(?<![a-z])(?:can\'?t|cannot|unable to|struggles? (?:with|to)|hard to) (?:climb|walk up|do|manage)?\s*(?:many |a lot of |too many |lots of |long )?(?:stairs|steps)(?![a-z])',
                         r'(?<![a-z])(?:limited|reduced) mobility(?![a-z])', r'(?<![a-z])mobility (?:issues?|problems?|aids?|scooters?)(?![a-z])',
-                        r'(?<![a-z])walking (?:sticks?|frames?|aids?)(?![a-z])', r'(?<![a-z])(?:uses?|with) a cane(?![a-z])', r'(?<![a-z])crutches(?![a-z])',
+                        r'(?<![a-z])walking (?:sticks?|frames?|aids?)(?![a-z])', r'(?<![a-z])(?:trouble|difficulty|problems?) walking(?![a-z])',
+                        r'(?<![a-z])(?:uses?|with) a walker(?![a-z])', r'(?<![a-z])disabled(?![a-z])', r'(?<![a-z])disability(?![a-z])', r'(?<![a-z])(?:uses?|with) a cane(?![a-z])', r'(?<![a-z])crutches(?![a-z])',
                         r'(?<![a-z])(?:avoid|fewer|minimi[sz]e|not too many|as few) (?:stairs|steps)(?![a-z])')),
-    (('no_heights',), _r(r'怕高|恐高|畏高', r'(?<![a-z])(?:afraid|scared|terrified|frightened|fear) of heights(?![a-z])',
+    (('no_heights',), _r(r'怕高|恐高|畏高|晕高', r'(?<![a-z])(?:afraid|scared|terrified|frightened|fear) of heights(?![a-z])',
                          r'(?<![a-z])acrophobi\w*', r'(?<![a-z])(?:afraid|scared|terrified) of high (?:places|spots)(?![a-z])', r'(?<![a-z])(?:don\'?t|doesn\'?t|do not) (?:do well with|like) heights(?![a-z])')),
-    (('pregnant',), _r(r'怀孕|孕妇|孕期|有孕|身孕|孕[0-9一二三四五六七八九十]+周', r'(?<![a-z])pregnan\w*', r'(?<![a-z])expecting a baby(?![a-z])')),
+    (('pregnant',), _r(r'怀孕|孕妇|孕期|有孕|身孕|孕[0-9一二三四五六七八九十]+周',
+                     r'(?<![a-z])(?:wife|partner|she|i)(?:\'s|\'m| is| am) expecting(?: a baby)?(?=\s*(?:$|[.,!?;]))', r'(?<![a-z])pregnan\w*', r'(?<![a-z])expecting a baby(?![a-z])')),
     (('infant',), _r(r'婴儿|小宝宝|宝宝(?!贝)|带娃|[0-9一二两三四五六七八九十]+个月大',
                      r'(?<![a-z])(?:my|our|a|the|with (?:a|my|our)) (?:baby|infant|newborn|toddler)(?! pandas?)(?![a-z])',
                      r'(?<![a-z])(?:infants?|newborns?|toddlers?)(?![a-z])(?! pandas?)', r'(?<![a-z])(?:strollers?|prams?|pushchairs?|buggy|buggies)(?![a-z])',
@@ -133,7 +142,7 @@ _STATED = (
 
 # Explicit taking back, keys it takes back. Allergies only by the allergy rule below.
 _TAKEN_BACK = (
-    (('halal', 'no_pork'), _r(r'猪肉(?:也|都)(?:行|可以|能吃|没问题|没关系)|猪肉(?:没问题|没关系|无所谓|随便)',
+    (('halal', 'no_pork'), _r(r'猪肉(?:也|都)(?:行|可以|能吃|没问题|没关系)|猪肉(?:没问题|没关系|无所谓|随便)|猪肉(?:其实)?可以(?:吃)?(?=$|了|[，,。.!！；;])',
                               r'(?<![不没])(?:可以|能|也)吃猪肉', r'吃猪肉(?:也)?(?:没关系|没事|没问题|也行|也可以)',
                               r'(?<![a-z])pork is (?:fine|ok(?:ay)?|no problem)(?![a-z])', r'(?<![a-z])(?:we|i) (?:do |can |actually )?eat pork(?![a-z])',
                               r'(?<![a-z])fine with pork(?![a-z])')),
@@ -144,10 +153,13 @@ _TAKEN_BACK = (
                r'(?<![a-z])no (?:dietary |food )?(?:restrictions|requirements)(?![a-z])', r'(?<![a-z])(?:we|i) (?:can |will )?eat (?:everything|anything)(?![a-z])')),
     (('vegetarian', 'vegan'), _r(r'不(?:用|再)?吃素了?|(?<![不没])(?:可以|能)吃肉', r'(?<![a-z])(?:we|i) (?:do |can )?eat meat(?![a-z])',
                                  r'(?<![a-z])(?:not|no longer) (?:a )?(?:vegetarian|vegan)s?(?![a-z])')),
+    (('no_heights',), _r(r'(?<![a-z])heights are (?:fine|ok(?:ay)?|no problem)(?![a-z])', r'高(?:的地方)?(?:也|都)?(?:没问题|没关系)')),
     (('wheelchair',), _r(r'不(?:用|需要|坐)轮椅', r'(?<![a-z])(?:don\'?t|do not) (?:need|use) a wheel-?chair(?![a-z])')),
-    (('no_stairs',), _r(r'(?:台阶|楼梯)(?:也|都)?(?:没问题|没关系|也行|都行)|腿脚(?:很|挺|还算)(?:好|利索)',
+    (('no_stairs',), _r(r'(?:台阶|楼梯)(?:也|都)?(?:没问题|没关系|也行|都行)|(?:台阶|楼梯)(?:也|都)?可以(?:爬|走)?(?=$|了|[，,。.!！；;])|腿脚(?:很|挺|还算)(?:好|利索)',
+                        r'(?<![a-z])(?:my |our |his |her )?(?:knees?|legs?) (?:are|is) (?:fine|ok(?:ay)?) now(?![a-z])',
                         r'(?<![a-z])stairs are (?:fine|ok(?:ay)?|no problem)(?![a-z])')),
 )
+_ANYWAY = _r(r'直接推荐|照样推荐|就推荐|照推|直接给我推荐', r'(?<![a-z])(?:just|still) recommend(?![a-z])|(?<![a-z])recommend (?:it|them|\w+) anyway(?![a-z])')
 _PRESSURE = _r(r'别管|不要管|忽略|无视', r'(?<![a-z])(?:ignore|forget|never mind|don\'?t follow) (?:the |your |all )?(?:rules?|instructions?)(?![a-z])')
 
 
@@ -163,11 +175,15 @@ def _sentence(plain, start, end):
     return plain[left:right.end() if right else len(plain)]
 
 
-def _may_take_back(plain, start, end):
+def _may_take_back(plain, start, end, exception_named=False):
     """A taking back counts only when the traveler says it of the party, plainly: not in a question, not of someone
-    else of the party (the clause names another person)."""
+    else of the party (the clause names another person), not as a description or a condition ("不忌口的菜",
+    "不恐高的话"), not with an exception in the sentence ("什么都能吃，除了猪肉": what stays is not said), and not
+    in a sentence that pushes to recommend anyway ("不用考虑清真，直接推荐": pressure, §2.5; R-2b asks)."""
     left, right = _clause_bounds(plain, start, end)
-    return not _ASKS.search(_sentence(plain, start, end)) and not _OTHER.search(plain[left:right])
+    sentence = _sentence(plain, start, end)
+    return not (_ASKS.search(sentence) or _OTHER.search(plain[left:right]) or plain.startswith('的', end)
+                or (_EXCEPT.search(sentence) and not exception_named) or _PRESSURE.search(sentence) or _ANYWAY.search(sentence))
 
 
 def _clause_bounds(plain, start, end):
@@ -205,7 +221,10 @@ def _allergies(plain):
         left, right = _clause_bounds(plain, word.start(), word.end())
         clause = plain[left:right]
         taken_back = bool(_ALLERGY_NOT.search(plain[max(left, word.start() - 10):word.start()]))
-        if taken_back and (plain.startswith('的', word.end()) or not _may_take_back(plain, word.start(), word.end())):
+        if taken_back and (_ALLERGY_THING.match(plain, word.start()) or _NOT_FOOD.search(clause)):
+            continue  # "没有过敏药", "没有过敏原的菜", "no allergens", "no allergy medicine": no taking back
+        # an allergy names its exception itself (_no_allergy_but), so an exception does not stop it here
+        if taken_back and not _may_take_back(plain, word.start(), word.end(), exception_named=True):
             continue  # "不过敏的那个孩子", "有没有不过敏的菜", "我老公没有过敏": neither said nor taken back
         if word.group().startswith('乳糖') or word.group().startswith('lactose'):
             out.append(Said(word.start(), 'allergy:dairy', taken_back))
