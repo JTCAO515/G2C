@@ -21,6 +21,16 @@ Kinds computed here:
   `fire_at` is 18:00 the day before, used only if the traveler asks for a reminder on the card (`set_reminder`); null
   when that moment has passed or falls on or after the fact's review day. `weekday` is ISO (1 = Monday), unlike the
   App's `Calendar.weekday` (1 = Sunday).
+* `last_service` (A-3 #2847): `plan_check`'s own last-service check, on a dated trip day not yet past. Two records:
+  - `after_last_service` (a fact card gives the last service and the leg leaves later than it less the buffer
+    `plan_check.RULES.last_service_buffer_minutes`): key the card's key, `fire_at` 16:00 that day if the traveler asks
+    for it on the card (null once past, or on or after the card's review day, as for closed days), level `ask`.
+  - `last_service_unverified` (no usable card, the leg leaves at or after `RULES.late_departure`): a card only, variant
+    `unverified`, key `<from item>><to item>` (the leg; there is no data file), no source, no time of the last service.
+    Today no card exists (#2982), so every late transit leg gives this one and nothing more.
+  A leg leaves when its first item ends, also past midnight (before `RULES.next_day_before`); `expires_at` is that
+  moment. Facts: day, line (the card's `line`, else null), last_departure (null when unverified), planned_departure,
+  buffer_minutes.
 
 * `weather_alert` (A-4 #2848): an official weather alert in force on a trip day from today to two days ahead, at a
   place of that day's items. Only colour yellow or above (yellow, amber, orange, red, purple, black: blue and the
@@ -34,7 +44,8 @@ Kinds computed here:
   `weather_points` lists (the caller queries them before calling `triggers`); None is "no data" and gives nothing.
   A card only (`fire_at` null, level `ask`): weather is not scheduled as a notification (section 4 of the plan).
 
-Facts come through one callable, `facts(topic, item) -> Fact | None`, topic `booking` or `closed`. The caller resolves
+Facts come through one callable, `facts(topic, item) -> Fact | None`, topic `booking`, `closed` or `last_service`
+(the subject of `last_service` is the leg). The caller resolves
 the rule or place record. A fact on or past its `review_due` day is not used: no reminder repeats a value that may
 have changed (the App withholds a booking rule the same way). No fact, no reminder.
 
@@ -45,23 +56,25 @@ from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta, timezone
 import re
 
-from .plan_check import FactValues, check_plan
+from .plan_check import RULES, FactValues, check_plan, leaving
 
 VERSION = 'REMINDER-TRIGGER.1'
 BEIJING = timezone(timedelta(hours=8))
 # Every kind of the plan's table, in the order notifications are kept when over the limit (section 5), then the rest.
 KINDS = ('visa_stay', 'closed_day', 'last_service', 'booking_release', 'train_check', 'leave', 'weather_alert',
          'flight_change')
-COMPUTED = ('booking_release', 'closed_day', 'weather_alert')
+COMPUTED = ('booking_release', 'closed_day', 'last_service', 'weather_alert')
 LEAD_MINUTES = 10  # LioAttractionReminder.leadMinutes
 MORNING_HOUR = 9  # LioAttractionReminder.morningHour
 CLOSED_EVENING_HOUR = 18
+LAST_SERVICE_HOUR = 16  # plan section 2: a conflict with the last service may be a notification at 16:00 that day
 NOTIFY, ASK, PROPOSE = 'notify', 'ask', 'propose'
 ACTIONS = ('open_official', 'set_reminder', 'review_change', 'dismiss', 'mute_kind')
 ALLOWED = {
     'booking_release': ('open_official', 'set_reminder', 'dismiss', 'mute_kind'),
     'closed_day': ('review_change', 'set_reminder', 'open_official', 'dismiss', 'mute_kind'),
     'weather_alert': ('review_change', 'open_official', 'dismiss', 'mute_kind'),
+    'last_service': ('review_change', 'set_reminder', 'dismiss', 'mute_kind'),
 }
 WEATHER_DAYS = 3  # today and the next two days
 MAX_POINTS = 6  # places queried for one trip read, in day then content order
@@ -385,7 +398,54 @@ def _weather(trip_id, document, alerts, now):
     return out
 
 
-_RUN = {'booking_release': _booking, 'closed_day': _closed}
+def _last_service(trip_id, document, facts, now, dates):
+    today = now.date()
+    seen = {}
+
+    def adapted(topic, subject):
+        if topic != 'last_service':
+            return None
+        fact = facts('last_service', subject)
+        if not _usable(fact, today):
+            return None
+        seen[(subject['from_item_id'], subject['to_item_id'])] = fact
+        return FactValues(fact.key, dict(fact.values))
+
+    found = check_plan(document, today=today, facts=adapted)
+    items = {item['id']: item for item in document['items']}
+    buffer = RULES.last_service_buffer_minutes
+    out = []
+    for finding in found.findings:
+        if finding.code not in ('after_last_service', 'last_service_unverified'):
+            continue
+        visit = dates.get(finding.day_index)
+        if visit is None or visit < today:
+            continue
+        a, b = finding.item_ids
+        departs = _midnight(visit) + timedelta(seconds=leaving(items[a]))
+        if departs <= now:
+            continue
+        if finding.code == 'last_service_unverified':
+            out.append(Trigger(
+                'last_service', trip_id, a, f'{a}>{b}', visit, None, departs, ASK,
+                tuple(sorted({'day': visit.isoformat(), 'line': None, 'last_departure': None,
+                              'planned_departure': finding.value('leaves'), 'buffer_minutes': buffer}.items())),
+                (), _proposal('last_service', can_remind=False, official=False), 'unverified'))
+            continue
+        fact = seen[(a, b)]
+        fire = _at(visit, time(LAST_SERVICE_HOUR, 0))
+        fire = fire if now < fire < min(departs, _midnight(fact.review_due)) else None
+        line = fact.values.get('line')
+        out.append(Trigger(
+            'last_service', trip_id, a, fact.key, visit, fire, departs, ASK,
+            tuple(sorted({'day': visit.isoformat(), 'line': line if type(line) is str else None,
+                          'last_departure': finding.value('last_service'),
+                          'planned_departure': finding.value('leaves'), 'buffer_minutes': buffer}.items())),
+            tuple(fact.sources), _proposal('last_service', can_remind=fire is not None, official=False)))
+    return out
+
+
+_RUN = {'booking_release': _booking, 'closed_day': _closed, 'last_service': _last_service}
 
 
 def triggers(trip, facts, now, enabled_kinds, *, alerts=None):
