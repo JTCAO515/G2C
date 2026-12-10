@@ -112,7 +112,8 @@ enum LioCatalogCard: Equatable, Sendable {
     /// What the full-screen card says, for the kinds shown to someone else. The traveler's own words stay off it.
     var faceContent: LioShowCardContent? {
         switch self {
-        case let .ask(zh, gloss, _): LioShowCardContent(mainZH: zh, english: [gloss])
+        // The gloss and the traveler's words are for the traveler, under the card; the other person reads `zh`.
+        case let .ask(zh, _, _): LioShowCardContent(mainZH: zh)
         case let .driver(destination, address, landmark, pickup):
             LioShowCardContent(mainZH: destination, detailsZH: [address, landmark, pickup].compactMap { $0 },
                                presentation: .driver)

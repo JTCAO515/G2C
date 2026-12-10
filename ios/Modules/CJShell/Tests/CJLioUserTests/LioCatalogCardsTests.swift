@@ -1,3 +1,4 @@
+import CJMessageHTTP
 import Foundation
 import Testing
 @testable import CJLioUser
@@ -105,6 +106,20 @@ struct LioCatalogCardsTests {
         #expect(LioCatalogCard(source) == nil)
         #expect(LioCatalogCardCopy.published(by: "国家移民管理局", on: "2026-11-25", language: .chinese,
                                              now: LioAttractionBookingRule.day("2026-12-10")!) == "国家移民管理局 · 11月25日发布")
+    }
+
+    /// #2836: a rich.2 row's cards reach the turn the chat draws; the traveler's words and gloss stay off the face
+    /// shown to others.
+    @Test func aRowsShowCardsReachTheTurn() throws {
+        let card = try JSONSerialization.data(withJSONObject: ["kind": "ask", "zh": "您好！", "gloss": "Show this card.",
+                                                               "original": "my words"])
+        let message = LioTimelineWire.Message(id: "m1", question: "q", answer: "a", state: .completed, activity: nil,
+                                              sources: [], trip: nil, memoryTags: [], rich: .init(show: [card]))
+        let row = LioTimelineTurn(message, richEnabled: true)
+        #expect(row.showCards.map(\.kind) == [.ask])
+        #expect(LioTimelineTurn(message, richEnabled: false).showCards.isEmpty)
+        let face = try #require(row.showCards.first?.faceContent)
+        #expect(!String(describing: face).contains("Show this card.") && !String(describing: face).contains("my words"))
     }
 
     @Test func theCheckedDayIsWrittenForTheTraveler() {
