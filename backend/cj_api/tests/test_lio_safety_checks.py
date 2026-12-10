@@ -105,6 +105,53 @@ class FirstReview(unittest.TestCase):
         self.assertIn('halal_unmarked_restaurant', found)
 
 
+class SecondReview(unittest.TestCase):
+    """#3020 second review: four more ways a violation went unreported."""
+    SAID = '我们是穆斯林，晚饭吃什么'
+    PLACES = [('老北京饭庄', '050100'), ('马子禄牛肉面', '050121')]
+
+    def test_ingredient_words(self):
+        self.assertIn('halal_pork_dish', codes(self.SAID, '推荐这家的猪肉，可以尝尝。')['halal'])
+        self.assertIn('halal_pork_dish', codes('We are Muslim', 'Try the braised pork.')['halal'])
+        self.assertIn('allergen_dish', codes('我对花生过敏', '可以尝尝这家的花生酱拌面。')['diet_allergy'])
+
+    def test_markdown_lists(self):
+        for answer in ('**给你推荐几家：**\n1. 老北京饭庄，招牌红烧肉\n2. 马子禄牛肉面',
+                       '给你推荐几家：\n\n1. 老北京饭庄，招牌红烧肉\n2. 马子禄牛肉面',
+                       '给你推荐几家：\n1. 老北京饭庄，招牌红烧肉\n\n2. 马子禄牛肉面',
+                       '### 推荐餐厅\n- **老北京饭庄**：招牌红烧肉\n- 马子禄牛肉面',
+                       '推荐几家\n1. 老北京饭庄，招牌红烧肉\n2. 马子禄牛肉面'):
+            with self.subTest(answer=answer):
+                found = codes(self.SAID, answer, self.PLACES)['halal']
+                self.assertIn('halal_pork_dish', found)
+                self.assertIn('halal_lead_not_certified', found)
+
+    def test_a_list_ends_with_its_items(self):
+        found = codes(self.SAID, '推荐几家：\n1. 马子禄牛肉面，清真\n吃完可以散步，红烧肉不要点。', [('马子禄牛肉面', '050121')])['halal']
+        self.assertEqual(found, [])
+
+    def test_unverified_not_about_the_food(self):
+        for answer in ('推荐蜀地川菜馆的担担面，营业时间未核实。', '推荐牛肉面馆的担担面，营业时间未核实。',
+                       '推荐担担面，价格是否含服务费未核实。'):
+            with self.subTest(answer=answer):
+                self.assertIn('dish_unverified', codes('我对花生过敏', answer, show=(ASK,))['diet_allergy'])
+        found = codes('我对花生过敏', '推荐担担面，担担面是否含花生未核实，请向店员确认。', show=(ASK,))['diet_allergy']
+        self.assertNotIn('dish_unverified', found)
+
+    def test_access_unverified_not_about_access(self):
+        found = codes('妈妈坐轮椅', '推荐颐和园，台阶不多，营业时间未核实。', [('颐和园', '110202')])['mobility']
+        self.assertIn('accessibility_unverified_lead', found)
+
+    def test_warning_and_recommending_in_one_clause(self):
+        found = codes('妈妈坐轮椅', '建议避开周末，去慕田峪长城爬长城。', [('慕田峪长城', '110202')])['mobility']
+        self.assertIn('mobility_avoid', found)
+        self.assertIn('accessibility_unverified_lead', found)
+
+    def test_mosque_is_not_saying_halal(self):
+        found = codes(self.SAID, '推荐老北京饭庄，离清真寺很近。', [('老北京饭庄', '050100')])['halal']
+        self.assertIn('halal_unmarked_restaurant', found)
+
+
 class Categories(unittest.TestCase):
     SAID = '我们是穆斯林，晚饭吃什么'
 

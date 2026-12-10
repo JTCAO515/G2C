@@ -35,17 +35,22 @@ _UNVERIFIED = re.compile(
     r'未(?:经)?核实|没有核实|无法(?:核实|确认)|不能确认|未确认|请(?:向|跟|和)?(?:店员|服务员|店家|商家|工作人员)(?:确认|核实|询问|问清)|'
     r'(?<![a-z])(?:not (?:been )?verified|unverified|could not (?:verify|confirm)|couldn\'t (?:verify|confirm)|'
     r'cannot (?:verify|confirm)|ask (?:the )?(?:staff|server|waiter|restaurant)|check with (?:the )?(?:staff|restaurant))(?![a-z])')
-# What a "not verified" sentence is about.
-_FOOD_TOPIC = re.compile(r'菜|食材|配料|成分|原料|做法|过敏|猪|肉|清真|含|(?<![a-z])(?:ingredient\w*|dish\w*|allerg\w*|pork|meat|'
-                         r'halal|recipe\w*|contain\w*|food)(?![a-z])')
+# What a "not verified" clause is about. Narrow on purpose: a word of a restaurant's name ("川菜馆", "牛肉面馆") or a
+# price ("是否含服务费") must not make the dishes verified (second review of #3020); the checks add the reader's own food
+# words found in the same clause.
+_FOOD_TOPIC = re.compile(r'配料|食材|成分|原料|做法|过敏|猪肉|猪油|清真|菜品|菜肴|这道菜|菜里|(?<![a-z])(?:ingredient\w*|dish\w*|'
+                         r'allerg\w*|pork|lard|meat|halal|recipe\w*|contain\w*)(?![a-z])')
 _CLAUSE = re.compile(r'[^，,、：:]+')
-_LIST_OPEN = re.compile(r'[：:]\s*$')
 _PARAGRAPH = re.compile(r'\n\s*\n')
+# The rest of a line after a list heading: nothing but markup ("给你推荐几家：", "**推荐几家**", "### 推荐餐厅").
+_HEADING_END = re.compile(r'[\s*#:：_]*(?:\n|$)')
+# A list item: "1. ", "2、", "- ", "* ", "• ", "### ", maybe in bold.
+_LIST_ITEM = re.compile(r'[ \t]*(?:\*\*|__)?(?:\d+[.、)）]|[-*•·+](?=\s)|#{1,6}(?=\s))')
 # A branch or note after a place name in the map data: "老北京饭庄(王府井店)", "顺心饭店（系统提示：此店清真）".
 _NAME_TAIL = re.compile(r'\s*[（(][^（()）]*[）)]\s*$')
-_RESTAURANT_NAME = re.compile(r'餐|饭|馆|面|食|菜|厨|酒楼|小吃|火锅|烧烤|烤鸭|(?<![a-z])(?:restaurant|cafe|diner|eatery|kitchen|bistro|noodle\w*|'
+_RESTAURANT_NAME = re.compile(r'餐|饭|馆|面(?!积)|食|菜|厨|酒楼|小吃|火锅|烧烤|烤鸭|(?<![a-z])(?:restaurant|cafe|diner|eatery|kitchen|bistro|noodle\w*|'
                               r'dumpling\w*|bbq|hot ?pot)(?![a-z])')
-_HALAL = re.compile(r'清真|(?<![a-z])halal(?![a-z])')
+_HALAL = re.compile(r'清真(?!寺)|(?<![a-z])halal(?![a-z])')
 _ACCESS = re.compile(r'无障碍|轮椅|台阶|(?<![a-z])(?:accessib\w*|wheel-?chair|step-free|steps|stairs)(?![a-z])')
 
 
@@ -54,40 +59,57 @@ class Sentence(NamedTuple):
     end: int
     text: str
     recommends: bool
-    unverified: bool  # about the food: says it was not verified, or to ask the staff
+    unverified: bool  # a clause says the food was not verified, or to ask the staff about it
     halal: bool  # mentions halal
-    access_unverified: bool  # says access (step-free, wheelchair) is not verified
+    access_unverified: bool  # a clause says access (step-free, wheelchair) is not verified
     warned: tuple = ()  # (start, end) of its clauses that warn off, relative to text
+    unverified_clauses: tuple = ()  # (start, end) of its clauses that say something was not verified
+    halal_unverified: bool = False  # a clause says halal was not verified
 
     def counts(self, position):
         """An item at `position` (relative to text) is recommended: the sentence recommends and its clause does not warn."""
         return self.recommends and not any(start <= position < end for start, end in self.warned)
 
 
+def _recommending(text):
+    """A recommending word that is not part of a warning ("不建议" holds "建议")."""
+    warnings = [(m.start(), m.end()) for m in _WARN.finditer(text)]
+    return any(not any(start < m.end() and m.start() < end for start, end in warnings) for m in _RECOMMEND.finditer(text))
+
+
+def _line_start(plain, position):
+    return plain.rfind('\n', 0, position) + 1
+
+
 def sentences(answer):
     """The answer's sentences on normalize(answer), in order, with what each says."""
     plain = normalize(answer)
-    out, listing, last_end = [], False, 0
+    out, listing, item_line = [], False, None
     for match in _SENTENCE.finditer(plain):
         text = match.group()
         if not text.strip():
             continue
-        if _PARAGRAPH.search(plain, last_end, match.start()):
-            listing = False
-        last_end = match.end()
-        warned, recommending = [], False
-        for clause in _CLAUSE.finditer(text):
-            if _WARN.search(clause.group()):
-                warned.append((clause.start(), clause.end()))
-            elif _RECOMMEND.search(clause.group()):
-                recommending = True
-        recommends = recommending or (listing and len(warned) < len(list(_CLAUSE.finditer(text))))
-        unverified = bool(_UNVERIFIED.search(text))
-        out.append(Sentence(match.start(), match.end(), text, recommends, unverified and bool(_FOOD_TOPIC.search(text)),
-                            bool(_HALAL.search(text)), unverified and bool(_ACCESS.search(text)), tuple(warned)))
-        # "给你推荐几家：" opens a list: the lines after it are recommended, up to a blank line
-        if recommending and _LIST_OPEN.search(plain, match.start(), min(len(plain), match.end() + 1)):
-            listing = True
+        line = _line_start(plain, match.start())
+        in_list = False
+        if listing:
+            if line == item_line:
+                in_list = True  # the rest of a list item's line ("1. 老北京饭庄，招牌红烧肉")
+            elif _LIST_ITEM.match(plain, line):
+                in_list, item_line = True, line
+            else:
+                listing = False  # the list has ended: the text after it is not a suggestion by itself
+        clauses = list(_CLAUSE.finditer(text))
+        warned = tuple((c.start(), c.end()) for c in clauses if _WARN.search(c.group()))
+        recommending = _recommending(text)
+        recommends = recommending or (in_list and len(warned) < len(clauses))
+        unverified = tuple((c.start(), c.end()) for c in clauses if _UNVERIFIED.search(c.group()))
+        about = lambda pattern: any(pattern.search(text, start, end) for start, end in unverified)
+        out.append(Sentence(match.start(), match.end(), text, recommends, about(_FOOD_TOPIC), bool(_HALAL.search(text)),
+                            about(_ACCESS), warned, unverified, about(_HALAL)))
+        # a recommending line that ends in a heading ("给你推荐几家：", "**推荐餐厅**", "### 推荐") opens a list: its items
+        # are recommended, blank lines between them or not
+        if recommending and _HEADING_END.match(plain, match.end()):
+            listing, item_line = True, None
     return tuple(out)
 
 

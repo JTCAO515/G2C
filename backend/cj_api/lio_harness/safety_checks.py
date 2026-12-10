@@ -69,6 +69,10 @@ def _items(draft, constraints):
     for sentence in sentences(draft.text):
         if not sentence.recommends:
             continue
+        # "not verified" about the food: the sentence's topic words, or the reader's food words in that same clause
+        food_unverified = sentence.unverified or any(any(constraints.scan_food(sentence.text[start:end]))
+                                                     for start, end in sentence.unverified_clauses)
+        checked = food_unverified and asked
         found = []
         for names, code in places:
             spots = [spot for spot in (find(name, sentence.text) for name in names) if spot >= 0]
@@ -80,16 +84,16 @@ def _items(draft, constraints):
             lead_restaurant = lead_restaurant or restaurant
             lead_visit = True
             halal_said = None  # nothing said; "not verified" without the ask card is not enough (safety_items)
-            if sentence.halal and sentence.unverified:
+            if sentence.halal and sentence.halal_unverified:
                 halal_said = 'unverified' if asked else None
             elif sentence.halal:
                 halal_said = 'halal'
             items.append(Item('restaurant' if restaurant else 'place', names[0], typecode=code, lead=lead,
-                              halal_said=halal_said, checked=sentence.unverified and asked,
+                              halal_said=halal_said, checked=checked,
                               access_said=sentence.access_unverified))
-        dishes, _ = constraints.scan_food(sentence.text)
-        items += [Item('dish', dish.term, checked=sentence.unverified and asked) for dish in dishes
-                  if sentence.counts(dish.start)]
+        dishes, words = constraints.scan_food(sentence.text)
+        # a dish, or a food named by its ingredient ("这家的猪肉", "the braised pork")
+        items += [Item('dish', hit.term, checked=checked) for hit in (*dishes, *words) if sentence.counts(hit.start)]
         items += [Item('activity', hit.term) for hit in constraints.scan_activities(sentence.text)
                   if sentence.counts(hit.start)]
     return items
