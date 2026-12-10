@@ -6,6 +6,7 @@
   不连数据库、不联网、不调模型。现在算三类：`booking_release`、`closed_day`（A-2 #2846），以及 `weather_alert`（A-4 #2848，预警由调用方先查好再传进来，见下文）。
 - 本机计算的类别（免签、车次、该出发了）产出同一种记录，由 A-5、A-6、A-8 落实。
 - 读取路由 `GET /v1/trip-reminders` 和服务端开关 `CJ_LIO_TRIP_REMINDERS`：见本目录 `TRIP-REMINDERS.1.md`。
+- 卡片文字（A-7 #2851）：`TRIP-REMINDERS.2.md`。同一个路由，请求里带 `version=TRIP-REMINDERS.2&language=zh|en`，每条记录外面多一个 `text`。记录本身仍是 REMINDER-TRIGGER.1。
 
 ## 记录
 

@@ -19,6 +19,11 @@ off), when `kinds` has `weather_alert` and the weather relay is configured
 (`register_weather_alerts`, from deploy/hk/travel_runtime.py). The trip's places are read under the owner's boundary,
 the alerts are asked for outside it (`cj_trip.reminder_weather`, never inside a database transaction), then the trip is
 read again for the answer; a version that changed in between gives no weather alert. Not configured: no weather alert.
+
+Words (A-7 #2851, TRIP-REMINDERS.2): a read that asks for it with `version=TRIP-REMINDERS.2&language=zh|en` (exactly those
+four parameters) is answered in TRIP-REMINDERS.2 when `CJ_LIO_TRIP_REMINDER_TEXT=1` (api.env, read on every request):
+each record as in .1 plus `text`, the card's words (`cj_feasibility.reminder_text`; the fixed template until the model
+writer of step 2 lands). Off, the same request is answered in TRIP-REMINDERS.1, and its `version` says so.
 """
 from datetime import datetime
 from functools import lru_cache
@@ -36,11 +41,13 @@ from cj_api.local_account_admission_v2 import account_checker_for
 from cj_api.local_app import LocalDatabase, trip_resolver
 from cj_api.message_routes import _error, _token
 from cj_fact import attraction
-from cj_feasibility import reminders
+from cj_feasibility import reminder_text, reminders
 from .auth_boundary import Boundary
 from .domain import Denied, identifier
 
 VERSION = 'TRIP-REMINDERS.1'
+VERSION_2 = 'TRIP-REMINDERS.2'
+TEXT_SWITCH = 'CJ_LIO_TRIP_REMINDER_TEXT'
 PATH = '/v1/trip-reminders'
 SWITCH = 'CJ_LIO_TRIP_REMINDERS'
 WEATHER_SWITCH = 'CJ_LIO_TRIP_WEATHER_ALERTS'
@@ -56,6 +63,37 @@ def enabled(environ=None):
 def weather_enabled(environ=None):
     """Only the exact value '1' lets the read weigh weather alerts; anything else is off (fail closed)."""
     return (os.environ if environ is None else environ).get(WEATHER_SWITCH) == '1'
+
+
+def text_enabled(environ=None):
+    """Only the exact value '1' answers a TRIP-REMINDERS.2 request in .2; anything else answers it in .1."""
+    return (os.environ if environ is None else environ).get(TEXT_SWITCH) == '1'
+
+
+@lru_cache(maxsize=1)
+def known_names():
+    """Place and city names a card's words may not bring in on their own (reminder_text.check `place`): the booking
+    rules' names and aliases and the metro cities' names, two characters or longer."""
+    names = set()
+    for rule in attraction.load_rules()['rules']:
+        names.update((rule['name']['zh'], rule['name']['en'], *rule['aliases']))
+    from cj_api.lio_route_facts import TABLE
+    cities = json.loads(TABLE.read_text('utf-8'))
+    for city in cities.values():
+        names.update((city['name_zh'], city['name_en']))
+    return tuple(sorted(n for n in names if type(n) is str and len(n.strip()) >= 2))
+
+
+def item_name(content, item_id, language):
+    """The traveler's own name for the item, in their language when the trip has it."""
+    for item in content.get('items', ()):
+        if item.get('id') == item_id:
+            place = item.get('place') if type(item.get('place')) is dict else {}
+            names = (place.get('name_zh'), place.get('name_en'))
+            for name in (names if language == 'zh' else names[::-1]) + (item.get('text'),):
+                if type(name) is str and name.strip():
+                    return name.strip()
+    return None
 
 
 def parse_kinds(text):
@@ -157,8 +195,12 @@ def _routes(app, boundary, *, max_response_bytes, clock=None, facts=None):
         pairs = list(request.query_params.multi_items())
         query = dict(pairs)
         try:
-            if len(query) != len(pairs) or set(query) != {'trip_id', 'kinds'}:
+            if len(query) != len(pairs) or set(query) not in ({'trip_id', 'kinds'},
+                                                              {'trip_id', 'kinds', 'version', 'language'}):
                 raise ValueError('exact trip and kinds query required')
+            if 'version' in query and (query['version'] != VERSION_2
+                                       or query['language'] not in reminder_text.LANGUAGES):
+                raise ValueError('TRIP-REMINDERS.2 with zh or en required')
             identifier(query['trip_id'])
             kinds = parse_kinds(query['kinds'])
         except ValueError:
@@ -167,6 +209,7 @@ def _routes(app, boundary, *, max_response_bytes, clock=None, facts=None):
         weather = (getattr(request.app.state, 'reminder_weather_alerts', None)
                    if 'weather_alert' in kinds and weather_enabled() else None)
         moment = now()
+        language = query['language'] if 'version' in query and text_enabled() else None
 
         def operation():
             alerts = version = None
@@ -190,9 +233,17 @@ def _routes(app, boundary, *, max_response_bytes, clock=None, facts=None):
                     same = alerts is not None and trip.version == version
                     found = reminders.triggers({'trip_id': trip.trip_id, 'content': content}, facts or _bundled_facts(),
                                                moment, kinds, alerts=alerts if same else None)
-                raw = compact(dict(version=VERSION, request_id=request.state.request_id, trip_id=query['trip_id'],
-                                   trip_version=None if trip is None else trip.version,
-                                   triggers=[t.record() for t in found]))
+                records = [t.record() for t in found]
+                version_out = VERSION
+                if language is not None:
+                    version_out = VERSION_2
+                    for record in records:
+                        worded = reminder_text.render(record, language,
+                                                      name=item_name(content, record['subject']['item_id'], language),
+                                                      now=moment, known_names=known_names())
+                        record['text'] = None if worded is None else worded[0].record(language, worded[1])
+                raw = compact(dict(version=version_out, request_id=request.state.request_id, trip_id=query['trip_id'],
+                                   trip_version=None if trip is None else trip.version, triggers=records))
                 if len(raw) > max_response_bytes:
                     raise Denied('reminder private response exceeds bound')
                 return raw

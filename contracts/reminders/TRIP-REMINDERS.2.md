@@ -1,0 +1,93 @@
+# TRIP-REMINDERS.2
+
+在 `TRIP-REMINDERS.1` 的基础上，给每条触发记录加上卡片要显示的文字（A-7 #2851，总控 reminders 957 批准开 .2）。
+
+- 只新增：路由、鉴权、错误、`kinds` 的规则、服务端开关 `CJ_LIO_TRIP_REMINDERS`、事实来源，都和 `TRIP-REMINDERS.1.md` 一样，本文不重复。
+- `TRIP-REMINDERS.1` 一字不改，照常可用。
+- 记录本身仍是 `REMINDER-TRIGGER.1`，字段和含义都不变。.2 只在每条记录外面多加一个 `text` 字段。
+
+实现：`backend/trip/cj_trip/local_reminder_read.py`；文字由 `backend/feasibility/cj_feasibility/reminder_text.py` 生成和校验。
+
+## 请求
+
+```
+GET /v1/trip-reminders?trip_id=<trip_id>&kinds=<kind>,<kind>&version=TRIP-REMINDERS.2&language=<zh|en>
+Authorization: Bearer <token>
+```
+
+- 查询参数恰好四个，各出现一次：`trip_id`、`kinds`、`version`、`language`。
+- `version` 必须正好是 `TRIP-REMINDERS.2`，`language` 必须是 `zh` 或 `en`。
+- 只带 `trip_id` 和 `kinds` 两个参数时，就是 `TRIP-REMINDERS.1` 的请求，应答也是 .1。
+- 除此之外的组合都返回 400 `INVALID_INPUT`，不会去读行程。例如：只带 `version` 或只带 `language`、版本写错、语言不是 zh 或 en、参数重复。
+
+## 应答
+
+```json
+{
+  "version": "TRIP-REMINDERS.2",
+  "request_id": "…",
+  "trip_id": "trip-1",
+  "trip_version": 3,
+  "triggers": [
+    {
+      "version": "REMINDER-TRIGGER.1",
+      "kind": "closed_day",
+      "…": "REMINDER-TRIGGER.1 的其余字段，原样",
+      "text": {
+        "language": "zh",
+        "title": "故宫博物院 12月14日闭馆",
+        "body": "按你上次打开 App 时的行程，你12月14日（周一）要去故宫博物院，那天闭馆。请以官方为准，能换一天就换一天。",
+        "actions": [{"action": "review_change", "label": "问 Lio 怎么调整"}, {"action": "dismiss", "label": "知道了"}],
+        "by": "template"
+      }
+    }
+  ]
+}
+```
+
+- **先看顶层 `version`**。服务端开关 `CJ_LIO_TRIP_REMINDER_TEXT` 关着时，.2 请求按 .1 应答：`version` 是 `TRIP-REMINDERS.1`，记录里没有 `text`。所以 App 必须两个版本都认。
+- **`triggers`**：每一条都是一条完整的 `REMINDER-TRIGGER.1` 记录，外加 `text`。去掉 `text` 以后，和同一时刻的 .1 应答逐条相同。
+- **`text`**：这条记录在卡片上的文字。
+  - 只有服务端算的类别才有：`booking_release`、`closed_day`、`last_service`、`weather_alert`。其他类别是 `null`，但这些类别服务端本来也不返回记录。
+  - `language`：和请求里的一样。
+  - `title`：一行。中文不超过 30 个字，英文不超过 80 个字符。
+  - `body`：中文不超过 140 个字，英文不超过 320 个字符，可以有换行。天气卡在换行前引用预警原文。
+  - `actions`：按钮文字，`action` 只会是这条记录 `proposal` 里有的动作，每个动作最多出现一次。可能比 `proposal` 少；少了的按钮，App 用自己的固定文字。
+  - `by`：`template` 是服务端的固定模板，`model` 是模型写的、并已通过校验。第一步一律是 `template`。
+- 时刻一律是北京时间，模板里写明「北京时间」。旅客所在地的当地时间由 App 自己换算后加在后面，服务端不知道旅客在哪个时区。
+- 文字里的地点名，是旅客自己行程里这一项的名字（`zh` 优先用中文名，`en` 优先用英文名，都没有就用条目文字）。天气卡不写地点名。
+
+## 文字的规矩（`reminder_text.check`）
+
+模型只能把已经触发的事实写成人话，不能决定发不发，也不能加事实。模型写的文字有下面任何一种情况，就退回固定模板（`by` 为 `template`）：
+
+- **数字**：出现了这条记录的 facts、地点名、来源标题里都没有的数字。日期和时刻可以写成常见的短形式，例如 `12-14` 可以写成 12 和 14。
+- **地点**：出现了已知的地点名或城市名（服务端的预约规则名称和别名，以及地铁城市名），而记录里没有。「北京时间」不算地点。
+- **代办**：说了已经替旅客做了什么，比如「已为你预约」「已改」「已通知」「I've booked」「has been cancelled」。
+- **按钮**：按钮对应的动作不在 `proposal` 里，同一动作出现两次，或文字为空、太长（中文 12 个字、英文 32 个字符）。
+- **链接**：出现网址。官方页面有专门的按钮。
+- **语言**：中文的标题或正文里没有中文；英文文字里出现中文，记录本身带的地点名和预警原文除外。
+- **形状、长度**：标题或正文为空，标题超过一行，或者超过上面的长度。
+
+本机通知的文字一律用 App 自己的固定模板，不经过模型，也不用这里的 `text`（方案第四节）。`text` 只用于今日页和对话里的卡片。
+
+## 服务端开关
+
+- `CJ_LIO_TRIP_REMINDER_TEXT`，在 api 读取，每次请求都重新读，是热开关。
+- 只有值恰好是 `1` 才开。关着时，.2 请求按 .1 应答（见上）。
+- 已登记进 `LIO_SWITCHES`，没有写入任何环境文件。默认关，等 App 能读 .2 以后再开（#2852）。
+- 路由本身仍由 `CJ_LIO_TRIP_REMINDERS` 控制，那个开关关着时，.1 和 .2 请求都是 404。
+
+## 第二步（还没做）
+
+新链路（M-7 #2687）和输出校验框架（M-5 #2656）合并后：
+- 在新链路加一个调用点，只给模型这条记录（kind、facts、sources、proposal）、地点名和语言，不带聊天历史和记忆；
+- 模型写的文字过了 `check` 才用，否则仍是模板；
+- 调用点登记进 E-5（#2650）的调用点 × 模型表；
+- 同题对比和回归题用 `eval/callsites/reminder_text_cases.v1.json`（每类服务端提醒 5 条记录，中英各一份）。
+
+应答格式不变，只是 `by` 会出现 `model`。
+
+## 版本
+
+只新增版本，不改已冻结的版本。

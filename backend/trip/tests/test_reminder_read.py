@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 
 from cj_api.app import create_app
 from cj_fact import attraction
-from cj_feasibility import reminders
+from cj_feasibility import reminder_text, reminders
 from cj_trip import local_reminder_read as route
 from cj_trip.domain import Denied
 
@@ -118,6 +118,67 @@ class RouteChecks(unittest.TestCase):
         elsewhere = self.get(client, 'trip_id=trip-1&kinds=visa_stay,train_check,leave,flight_change')
         self.assertEqual(elsewhere.status_code, 200)
         self.assertEqual(elsewhere.json()['triggers'], [])
+
+    @patch.dict(os.environ, {route.SWITCH: '1', route.TEXT_SWITCH: '1'})
+    def test_reminders_2_adds_each_records_words_in_the_asked_language(self):
+        """A-7 #2851: TRIP-REMINDERS.2 is .1 with `text` on each record; the template until the model writer lands."""
+        client = self.client()
+        plain = self.get(client).json()
+        for language, closed_title in (('zh', '故宫博物院 12月14日闭馆'), ('en', 'The Palace Museum is closed on Dec 14')):
+            body = self.get(client, f'trip_id=trip-1&kinds=booking_release,closed_day&version=TRIP-REMINDERS.2'
+                                    f'&language={language}').json()
+            self.assertEqual((body['version'], body['trip_id'], body['trip_version']), (route.VERSION_2, 'trip-1', 3))
+            self.assertEqual([{k: v for k, v in t.items() if k != 'text'} for t in body['triggers']], plain['triggers'])
+            closed, release = body['triggers']
+            self.assertEqual((closed['text']['language'], closed['text']['by'], closed['text']['title']),
+                             (language, 'template', closed_title))
+            self.assertEqual([a['action'] for a in release['text']['actions']], release['proposal'])
+            for trigger in body['triggers']:
+                fixed = reminder_text.template(trigger, language, name=route.item_name(rich(), 'item-1', language),
+                                               now=NOW)
+                self.assertEqual(trigger['text'], fixed.record(language, 'template'))
+
+    @patch.dict(os.environ, {route.SWITCH: '1'})
+    def test_reminders_2_is_answered_in_1_while_its_switch_is_off(self):
+        client = self.client()
+        plain = self.get(client).json()
+        for value in (None, '0', 'true', ' 1', ''):
+            env = {key: v for key, v in os.environ.items() if key != route.TEXT_SWITCH}
+            if value is not None:
+                env[route.TEXT_SWITCH] = value
+            with patch.dict(os.environ, env, clear=True):
+                body = self.get(client, 'trip_id=trip-1&kinds=booking_release,closed_day&version=TRIP-REMINDERS.2'
+                                        '&language=zh').json()
+            self.assertEqual((body['version'], body['triggers']), (route.VERSION, plain['triggers']), value)
+
+    @patch.dict(os.environ, {route.SWITCH: '1', route.TEXT_SWITCH: '1'})
+    def test_reminders_2_needs_exactly_its_version_and_a_language(self):
+        client = self.client()
+        for query in ('trip_id=trip-1&kinds=closed_day&version=TRIP-REMINDERS.2',
+                      'trip_id=trip-1&kinds=closed_day&language=zh',
+                      'trip_id=trip-1&kinds=closed_day&version=TRIP-REMINDERS.3&language=zh',
+                      'trip_id=trip-1&kinds=closed_day&version=TRIP-REMINDERS.1&language=zh',
+                      'trip_id=trip-1&kinds=closed_day&version=TRIP-REMINDERS.2&language=fr',
+                      'trip_id=trip-1&kinds=closed_day&version=TRIP-REMINDERS.2&language=zh&language=en'):
+            self.assertEqual(self.get(client, query).status_code, 400, query)
+        self.assertEqual(self.boundary.calls, [])
+
+    def test_every_template_passes_the_check_with_the_servers_own_names(self):
+        known = route.known_names()
+        self.assertIn('故宫', known)
+        self.assertIn('上海', known)
+        cases = json.loads((ROOT / 'eval/callsites/reminder_text_cases.v1.json').read_bytes())['cases']
+        for c in cases:
+            fixed = reminder_text.template(c['record'], c['language'], name=c['name'],
+                                           now=datetime.fromisoformat(c['now']))
+            self.assertEqual(reminder_text.check(fixed, c['record'], c['language'], name=c['name'],
+                                                 known_names=known), [], c['id'])
+
+    def test_the_item_name_is_the_travelers_own_in_their_language(self):
+        content = rich()
+        self.assertEqual((route.item_name(content, 'item-1', 'zh'), route.item_name(content, 'item-1', 'en')),
+                         ('故宫博物院', 'The Palace Museum'))
+        self.assertIsNone(route.item_name(content, 'no-such-item', 'zh'))
 
     @patch.dict(os.environ, {route.SWITCH: '1'})
     def test_not_the_owner_or_no_trip_reads_as_none(self):
