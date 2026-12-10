@@ -83,6 +83,7 @@ const copy = {
     tripNotSaved: 'Trip was not saved',
     confirmSelection: 'Send selections',
     resend: 'Resend the original question',
+    confirmedOriginal: 'G2C received your question. You can continue or look through earlier messages.',
     reenter: 'Enter the original question exactly to resend it.',
     mismatch: 'This text differs from the original question. Check the wording before retrying.',
     starters: [
@@ -168,6 +169,7 @@ const copy = {
     tripNotSaved: '行程未保存',
     confirmSelection: '发送所选回答',
     resend: '重新发送原问题',
+    confirmedOriginal: 'G2C 已收到这个问题。你可以继续提问，或查看更早的消息。',
     reenter: '如需再次发送，请在输入框中填入原问题，文字必须完全一致。',
     mismatch: '输入的文字与原问题不同，请核对后再试。',
     starters: ['从上海坐高铁去杭州，应该怎么安排？', '帮我安排上海三天，尽量少走路。'],
@@ -224,6 +226,7 @@ let pending = null,
   statusKey = '',
   readError = null,
   uncertain = false,
+  replayCandidate = null,
   lastTripMessage = null;
 let requestSerial = 0;
 const publicOps = new Set([
@@ -322,6 +325,7 @@ function resetAccount() {
   historyBusy = false;
   pageBusy = false;
   uncertain = false;
+  replayCandidate = null;
   readError = null;
   statusKey = '';
   lastTripMessage = null;
@@ -546,6 +550,7 @@ function stopPending() {
   if (pending) sessionStorage.removeItem(pendingKey());
   pending = null;
   uncertain = false;
+  replayCandidate = null;
 }
 function startSession(value) {
   if (!value?.authenticated || typeof value.session_id !== 'string' || !value.session_id)
@@ -795,7 +800,7 @@ function paintChat(force = false) {
       : statusKey
         ? t(statusKey)
         : '';
-  $('replay').hidden = !uncertain || !pending || sending || historyBusy;
+  $('replay').hidden = !pending || replayCandidate !== pending || sending || historyBusy;
   $('replay').textContent = t('resend');
   $('reconnect').hidden = !(readError || uncertain);
   $('reconnect').disabled = sending || historyBusy;
@@ -815,6 +820,8 @@ async function refresh() {
   const n = generation,
     seq = ++requestSerial;
   historyBusy = true;
+  // A previous empty lookup cannot authorize replay after a failed fresh read.
+  replayCandidate = null;
   readError = null;
   if (!loaded) statusKey = 'refreshing';
   paintChat();
@@ -847,12 +854,19 @@ async function refresh() {
       if (result.version !== 'LIO-message-lookup.4' || !('receipt' in result)) throw new ApiError(502, {});
       if (
         result.receipt?.message_id === original.id &&
-        result.receipt.version === 'LIO-message-receipt.4'
+        result.receipt.version === 'LIO-message-receipt.4' &&
+        typeof result.receipt.conversation_id === 'string' &&
+        /^lio-dialogue-[a-f0-9]{32}$/.test(result.receipt.conversation_id) &&
+        (!original.cid || result.receipt.conversation_id === original.cid) &&
+        (!conversation || result.receipt.conversation_id === conversation)
       ) {
-        uncertain = false;
-        statusKey = 'waiting';
+        // The matching receipt resolves acceptance even when the latest page
+        // no longer contains this message. Its answer may still be in progress.
+        stopPending();
+        statusKey = 'confirmedOriginal';
       } else if (result.receipt === null) {
         uncertain = true;
+        replayCandidate = original;
         statusKey = '';
       } else throw new ApiError(502, {});
     } else {
@@ -979,7 +993,7 @@ async function digestOf(raw) {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 $('replay').addEventListener('click', async () => {
-  if (!uncertain || !pending || sending || historyBusy) return;
+  if (!pending || replayCandidate !== pending || sending || historyBusy) return;
   const original = pending,
     n = generation;
   const raw = original.raw ?? sendBytes(original.id, $('message').value, original.locale, original.cid);
@@ -990,7 +1004,8 @@ $('replay').addEventListener('click', async () => {
       if (current(n)) statusKey = 'mismatch';
       return;
     }
-    if (!current(n) || pending !== original) return;
+    if (!current(n) || pending !== original || replayCandidate !== original) return;
+    replayCandidate = null;
     uncertain = false;
     statusKey = 'sending';
     paintChat();
