@@ -177,6 +177,41 @@ def exercise(root,conninfo):
             assert db.execute('SELECT count(*) FROM cj_memory_item').fetchone()[0]==2
         assert journal.inspect()==[]
         print('PASS actual Memory disable stops profile prefill; invalid quote is dropped/never accepted; disable race yields context_invalid/zero profile; zero Trip/proposal/model/implicit long-term Memory',flush=True)
+        # #2903 (CJ_LIO_MEMORY_MASK): an earlier original that is the origin of a stopped item. The paused
+        # 'profile-memory' (saved by hand, so it has none) is given one with the operator connection: the first message
+        # of a new conversation, which also sources the stored profile's city. Off, the profile step is handed that
+        # original and keeps the city; on, it is left out with its reference and the stored profile is dropped whole.
+        origin='I want to visit Chengdu, origin-7731 slow mornings'
+        updates[:]=[packet('city','Chengdu','Chengdu')]
+        cid,_=send('profile-stopped-origin',origin,'en')
+        assert profiles[-1]['city'].value=='Chengdu'
+        with database.connect(scope) as db:
+            ref=dict(zip(('conversation_id','generation','sequence','message_id','input_sha256'),db.execute(
+                'SELECT conversation_id,generation,sequence,message_id,input_sha256 FROM cj_message_receipt '
+                'WHERE scope=%s AND message_id=%s',(scope,'profile-stopped-origin')).fetchone()))
+        with psycopg.connect(**conninfo,autocommit=True) as admin:
+            status,source=admin.execute('SELECT status,source_id FROM cj_memory_item WHERE scope=%s AND item_id=%s',
+                                        (scope,'profile-memory')).fetchone()
+            assert status=='disabled',status
+            admin.execute('INSERT INTO cj_memory_history_origin(scope,source_id,item_id,job_id,attempt_id,origin_refs) '
+                          'VALUES(%s,%s,%s,%s,%s,%s::jsonb)',(scope,source,'profile-memory','profile-stopped-job',
+                                                               'profile-stopped-attempt',json.dumps([ref])))
+        captured=[];capture=ProfileContext.capture
+        def record(self,binding):
+            value=capture(self,binding);captured.append([o.text for o in value[0]]);return value
+        seen={}
+        for mask in ('off','on'):
+            updates[:]=[];captured.clear()
+            with patch.dict(os.environ,{'CJ_LIO_MEMORY_MASK':mask}),patch.object(ProfileContext,'capture',record):
+                send('profile-stopped-'+mask,'Tell me more','en',cid)
+            seen[mask]=captured[:],dict(profiles[-1])
+        # Off: the stopped item's origin reaches the profile step and the city it sourced is kept.
+        assert any(origin in texts for texts in seen['off'][0]) and seen['off'][1]['city'].value=='Chengdu',seen['off']
+        # On: no capture of the turn holds it, and the stored profile it sourced is dropped (its facts are asked again).
+        assert seen['on'][0] and not any(origin in texts for texts in seen['on'][0]) and 'city' not in seen['on'][1],seen['on']
+        assert any('Tell me more' in texts for texts in seen['on'][0]),seen['on']
+        print('PASS #2903 profile: off the origin of a paused item reaches the profile step and keeps the city it sourced; '
+              'on it is left out with its reference and the stored profile sourced from it is dropped',flush=True)
 
 def main():
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey

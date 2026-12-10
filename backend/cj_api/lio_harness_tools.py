@@ -1,0 +1,136 @@
+"""The host side of the new chain's tools (F-3, #2735): one parsed call of `lio_harness.tools` run on the worker's
+registered operation, its result shaped for the model and the traveler's sources.
+
+Moved from `lio_harness_host.WorkerTools.call` (#2687) without changing what runs: every lookup goes through
+`worker._registered_stream` on the same registration (`tool.place`, `tool.weather`, `tool.fact`, `tool.visitor_fact`),
+with the same keys, the same allowance per RUN and the same projection. What changes is what the model reads when a call
+cannot run or finds nothing: it says what to do next and shows a correct call (`lio_harness.tools`).
+
+Metering, authorisation and budget errors are not caught here; they reach the host and the RUN ends as on the old chain.
+"""
+from contextlib import closing
+from dataclasses import dataclass
+import hashlib
+import json
+import logging
+
+from .lio_harness import tools
+from .lio_harness.data import Source, ToolResult
+
+_audit = logging.getLogger('cj_usage.audit')
+TOO_MANY_LOOKUPS = ('Too many lookups for one answer; this one was not made. Answer from the results you have and say what '
+                    'they do not cover.')
+ACTIVITY = {'place': 'checking_places', 'weather': 'checking_weather', 'fact': 'checking_travel_information',
+            'visitor_fact': 'checking_travel_information'}
+
+
+@dataclass(frozen=True)
+class ToolContext:
+    """What one call needs from the host. `run`: the host's RUN record (worker, binding, the counters and `event`);
+    `city`: the server-confirmed city or None; `chinese`: the answer's language; `request` and `state`: this turn's."""
+    run: object
+    city: object = None
+    chinese: bool = False
+    request: object = None
+    state: object = None
+
+
+# What the place lookup says when the provider, not the search, is why nothing came back (cj_place.models.Outcome).
+# The lookup returns these as data, not as an error; the model is told not to send the same call again.
+_PLACE_FAILED = frozenset(('rate_limited', 'provider_error', 'unknown', 'invalid_response', 'unavailable'))
+
+
+def _next_step(tool, name, data):
+    """What to tell the model after a lookup that returned no usable result, or None when there is a result or the
+    result already says why there is none (binding_mismatch, stale, unsupported)."""
+    if name == 'place':
+        if data['outcome'] == 'no_results':
+            return tools.no_results(tool)
+        return tools.upstream_failed(tool) if data['outcome'] in _PLACE_FAILED else None
+    if not data[{'weather': 'forecasts', 'fact': 'excerpts', 'visitor_fact': 'entries'}[name]]:
+        return tools.no_results(tool)
+    return None
+
+
+def call(name, arguments, ctx):
+    """Run the call `name(arguments)`; `arguments` is what `tools.parse` returned for it."""
+    from cj_agent.provider import ProviderFailed, ProviderUnknown
+    from cj_message.lio_context import LioToolProgress
+    from cj_usage.authorization_budget import canonical
+    from .real_services import canonical_tool
+    if name in tools.CITY_TOOLS and ctx.city is None:
+        return ToolResult(tools.needs_city(name), ok=False)
+    run = ctx.run
+    try:
+        registration, arguments_text = canonical_tool(name, json.dumps(arguments), city=ctx.city)
+    except (ProviderUnknown, ValueError, KeyError, TypeError, StopIteration):
+        return ToolResult(tools.bad_arguments(name, 'its arguments could not be used for this lookup'), ok=False)
+    # The old chain's allowance for one RUN, the city lookup included (real_services.MAX_TOOLS_PER_RUN).
+    from .lio_harness.loop import MAX_CALLS_PER_TURN
+    if run.lookups >= MAX_CALLS_PER_TURN:
+        return ToolResult(TOO_MANY_LOOKUPS, ok=False)
+    run.lookups += 1
+    key = 'tool.' + str(run.model_calls - 1) + '.' + str(run.step_tools)
+    run.step_tools += 1
+    run.begun += 1
+    reference = 'op-' + hashlib.sha256((run.binding.run_id + '\0' + key).encode()).hexdigest()
+    argument = (arguments_text, reference, ctx.city) if ctx.city is not None else (arguments_text, reference)
+    pieces = []
+    try:
+        with closing(run.worker._registered_stream(run.binding, key, 'tool.' + registration, argument,
+                                                   progress=LioToolProgress(key, ACTIVITY[registration]))) as stream:
+            for part in stream:
+                if isinstance(part, LioToolProgress):
+                    run.event('effect_committed', part.effect())
+                else:
+                    pieces.append(part)
+    except (ProviderUnknown, ProviderFailed) as error:
+        run.event('effect_committed', LioToolProgress(key, None).effect())
+        _audit.info('LIO_HARNESS_TOOL_FAILED run_id=%s tool=%s error=%s', run.binding.run_id, registration,
+                    type(error).__name__)
+        return ToolResult(tools.upstream_failed(name), ok=False)
+    run.event('effect_committed', LioToolProgress(key, None).effect())
+    data = json.loads(''.join(pieces))
+    if registration == 'place' and data.get('provider_code') == '10012':
+        raise ProviderFailed('place service permission denied; operator action required')
+    result, sources = _project(key, registration, data, arguments_text, ctx.chinese)
+    body = dict(results=[dict(index=0, name=name, tool=registration, result=result)])
+    next_step = _next_step(name, registration, data)
+    if next_step is not None:
+        body['next_step'] = next_step
+    return ToolResult(canonical(body).decode(), sources=sources)
+
+
+def _project(key, name, data, arguments, chinese):
+    """What the model reads and the sources the traveler sees, as RealTools.answer shapes them."""
+    from urllib.parse import urlencode
+    from .real_services import _lio_tool_result
+    if name == 'visitor_fact':
+        sources = tuple(Source(key + ':' + entry['id'], ('旅行信息（' + entry['checked_on'] + '核对）' if chinese else
+                                                       'Travel guidance (checked ' + entry['checked_on'] + ')'),
+                               entry['source_urls'][0]) for entry in data['entries'])
+        return dict(data_origin=data['data_origin'], status=data['status'], entries=[
+            dict(text=entry['text_zh' if chinese else 'text_en'], source_urls=entry['source_urls'],
+                 checked_on=entry['checked_on'], expires_on=entry['expires_on']) for entry in data['entries']]), sources
+    public = None
+    if name == 'place':
+        origin = data.get('source')
+        if origin is not None and origin['endpoint']:
+            received = origin['received_at']
+            title, url = ('高德地图', 'Amap'), None
+            if data['routes']:
+                route = data['query']
+                url = 'https://uri.amap.com/navigation?' + urlencode({
+                    'from': route['origin']['coordinate']['raw'], 'to': route['destination']['coordinate']['raw'],
+                    'mode': {'walking': 'walk', 'driving': 'car'}[route['mode']], 'callnative': 0})
+                title = ('高德地图路线', 'Amap directions')
+            elif len(data['places']) == 1 and (point := data['places'][0]['coordinate']['value']) is not None:
+                url = 'https://uri.amap.com/marker?' + urlencode({'position': point['raw']})
+            public = dict(title=title[0] if chinese else title[1], url=url,
+                          observed_at=received['iso8601'] if received is not None else None)
+    elif data['source_url']:
+        title = {'weather': ('高德天气', 'Amap Weather'), 'fact': ('国家移民管理局', 'National Immigration Administration')}[name]
+        public = dict(title=title[0] if chinese else title[1], url=data['source_url'] if name == 'fact' else None,
+                      observed_at=data['retrieved_at'])
+    sources = () if public is None else (Source(key, public['title'], public['url'], public['observed_at']),)
+    return _lio_tool_result(name, data, public, chinese, arguments), sources

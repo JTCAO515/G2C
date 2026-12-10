@@ -35,19 +35,21 @@ def query_of(call):
         return call.name, call.arguments
 
 
-def gated(call, route, state, *, ran=(), in_step=0, failed=()):
+def gated(call, route, state, *, ran=(), in_step=0, failed=(), query=query_of):
     """The error a withheld call returns, or None when the call may run. `ran` holds what the lookups that already ran
     in this turn asked (`query_of`: the name and the arguments in one order), `failed` those of them that failed, and
-    `in_step` how many calls this model step made before this one."""
+    `in_step` how many calls this model step made before this one. `query` is the tool port's own normalisation when it
+    has one (#2814 review R-4: arguments that differ but ask the same were each metered)."""
     if call.name not in TOOL_NAMES:
         return NO_SUCH_TOOL.format(name=call.name, tools=', '.join(route.intent.tools) or 'none')
     if call.name not in route.intent.tools:
         return NOT_FOR_THIS
     if call.name in _CITY_TOOLS and state.city is None:
         return NEEDS_CITY
-    if query_of(call) in failed:
+    asked = query(call)
+    if asked in failed:
         return FAILED_BEFORE
-    if query_of(call) in ran:
+    if asked in ran:
         return ALREADY_LOOKED_UP
     if len(ran) >= MAX_CALLS_PER_TURN or in_step >= MAX_CALLS_PER_STEP:
         return TOO_MANY
@@ -73,6 +75,7 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
     ran = [] if ran is None else ran
     failed = [] if failed is None else failed  # the lookups of `ran` that failed, kept across a retry the same way
     found = [] if found is None else found
+    query = getattr(ports.tools, 'query', None) or query_of
     for step in range(route.intent.step_limit):
         last = step == route.intent.step_limit - 1
         asked = ModelRequest(context.system, context.tools, tuple(messages), effort=effort, allow_tools=not last, step=step)
@@ -89,11 +92,11 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
                          tuple(messages[len(context.messages):]), tuple(found))
         messages.append(turn.assistant_message())
         for index, call in enumerate(turn.tool_calls):
-            withheld = gated(call, route, state, ran=ran, in_step=index, failed=failed)
+            withheld = gated(call, route, state, ran=ran, in_step=index, failed=failed, query=query)
             if withheld is None:
                 withheld = malformed(call)
             if withheld is None:
-                ran.append(query_of(call))
+                ran.append(query(call))
                 try:
                     result = ports.tools.call(call, request, state)
                 except ToolFailed as failure:
@@ -101,7 +104,7 @@ def run_loop(context, route, ports, request, state, *, effort=None, calls=None, 
             else:
                 result = ToolResult(withheld, ok=False)
             if withheld is None and not result.ok:
-                failed.append(query_of(call))
+                failed.append(query(call))
             if result.ok:
                 names.append(call.name)
                 sources += result.sources

@@ -276,6 +276,20 @@ def keys_env(**extra):
                 CJ_FORMAL_SIGNIN_CODE_KEY_B64=base64.b64encode(b'c'*32).decode(),**extra)
 
 
+def test_load_worker_reads_the_daily_caps_or_keeps_the_defaults():
+    """ADR-0017: absent keeps 20 accounts and 300 mails; anything but a plain bounded decimal refuses to start."""
+    base=keys_env(CJ_FORMAL_SIGNIN_METHODS='email',CJ_FORMAL_SIGNIN_TEST_MAILER='log')
+    signin=formal_signin.load_worker(base,connect=lambda:None)
+    assert (signin.c.daily_accounts,signin.c.daily_mails)==(20,300)
+    signin=formal_signin.load_worker(dict(base,CJ_FORMAL_SIGNIN_DAILY_ACCOUNTS='35',CJ_FORMAL_SIGNIN_DAILY_MAILS='500'),
+                                     connect=lambda:None)
+    assert (signin.c.daily_accounts,signin.c.daily_mails)==(35,500)
+    for name in formal_signin.DAILY_ENV.values():
+        for bad in ('','0','-3','+3','07',' 7','7 ','1e2','100000','1000000'):
+            with pytest.raises(ValueError):
+                formal_signin.load_worker(dict(base,**{name:bad}),connect=lambda:None)
+
+
 def test_load_worker_refuses_test_providers_and_log_mailer_on_hk():
     connect=lambda:None
     with pytest.raises(ValueError):

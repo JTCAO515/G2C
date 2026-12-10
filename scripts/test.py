@@ -84,6 +84,7 @@ def main():
     results.append(run('eval/callsites', [*pytest, 'eval/tests/test_callsites.py']))
     results.append(run('eval/lio_answer_quality', [*pytest, 'eval/tests/test_lio_answer_quality.py']))
     results.append(run('eval/lio_rich_eval', [*pytest, 'eval/tests/test_lio_rich_eval.py']))
+    results.append(run('eval/lio_fact_evidence_report', [*pytest, 'eval/tests/test_lio_fact_evidence_report.py']))
     results.append(run('eval/eval_budget', [*pytest, 'eval/tests/test_eval_budget.py']))
     results.append(run('eval/live_amap_entries', [*pytest, 'eval/tests/test_live_amap_entries.py']))
     results.append(run('eval/lio_entry_judge', [*pytest, 'eval/tests/test_lio_entry_judge.py']))
