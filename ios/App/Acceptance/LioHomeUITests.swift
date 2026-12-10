@@ -2011,6 +2011,67 @@ import CryptoKit
         }
     }
 
+    /// #2761: while the deletion is being sent the page stays open (Done disabled, no swipe-down), so the stop it
+    /// reports also clears this device's records; afterwards Done works again.
+    func testMemoryDeletionHoldsThePageOnlyWhileSending() throws {
+        continueAfterFailure = false
+        let chinese = true
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        app.launchArguments = ["--lio-preview", "--lio-journey-acceptance", "--lio-memory-grid-acceptance",
+                               "--lio-memory-titled-acceptance", "--lio-memory-slow-erasure-acceptance",
+                               "-cj.ui.language.v1", "zh-Hans"]
+        app.launch()
+        openLioMemory(app, chinese: chinese)
+        let card = app.buttons["lio.memory.card.quiet-hotel"]
+        XCTAssertTrue(card.waitForExistence(timeout: 8))
+        for _ in 0..<3 where !card.isHittable { app.swipeUp() }
+        card.tap()
+        let delete = app.buttons["lio.memory.delete"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 8), app.debugDescription)
+        for _ in 0..<3 where !delete.isHittable { app.swipeUp() }
+        delete.tap()
+        let confirm = app.buttons["lio.memory.delete.confirm"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 8), app.debugDescription)
+        let done = app.buttons["lio.memory.deletion.done"]
+        XCTAssertTrue(done.isEnabled)
+        for _ in 0..<3 where !confirm.isHittable { app.swipeUp() }
+        confirm.tap()
+        XCTAssertFalse(done.isEnabled, app.debugDescription)
+        app.swipeDown(velocity: .fast)
+        XCTAssertTrue(done.exists)
+        XCTAssertTrue(app.staticTexts["Lio 已停止使用这条记忆。"].waitForExistence(timeout: 40), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["本机已清理这条记忆的保存和编辑记录。"].waitForExistence(timeout: 12),
+                      app.debugDescription)
+        XCTAssertTrue(done.isEnabled)
+        done.tap()
+        XCTAssertFalse(done.waitForExistence(timeout: 2))
+        XCTAssertFalse(app.buttons["lio.memory.card.quiet-hotel"].exists)
+        app.terminate()
+    }
+
+    /// #2762: a 409 for a change that is already in place reads the memory first and reports no failure.
+    func testMemoryPauseRefusedForAnOldVersionButAlreadyAppliedShowsNoFailure() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        app.launchArguments = ["--lio-preview", "--lio-journey-acceptance", "--lio-memory-grid-acceptance",
+                               "--lio-memory-titled-acceptance", "--lio-memory-conflict-acceptance",
+                               "-cj.ui.language.v1", "zh-Hans"]
+        app.launch()
+        openLioMemory(app, chinese: true)
+        let card = app.buttons["lio.memory.card.quiet-hotel"]
+        XCTAssertTrue(card.waitForExistence(timeout: 8))
+        for _ in 0..<3 where !card.isHittable { app.swipeUp() }
+        card.tap()
+        let pause = app.buttons["lio.memory.pause"]
+        XCTAssertTrue(pause.waitForExistence(timeout: 8))
+        for _ in 0..<3 where !pause.isHittable { app.swipeUp() }
+        pause.tap()
+        XCTAssertTrue(app.buttons["lio.memory.resume"].waitForExistence(timeout: 12), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["Lio 暂时不用这条记忆。"].exists)
+        XCTAssertFalse(app.staticTexts["暂时无法保存这次修改，请再试一次。"].exists, app.debugDescription)
+        app.terminate()
+    }
+
     func testInvalidMemoryTitleDoesNotBecomeASuccessfulBodyFallback() throws {
         continueAfterFailure = false
         for language in ["en", "zh-Hans"] {

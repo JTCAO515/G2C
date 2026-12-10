@@ -564,6 +564,15 @@ GROUPS.update(memory_item_erasure=group_memory_item_erasure,memory_shared_erasur
               memory_erasure_api=group_memory_erasure_api)
 
 
+def group_memory_fence_only():
+    # #2622: unreadable stored Memory gives a fence-only RUN on real typed storage and the runtime role.
+    return _fresh_runtime_check('memory_fence_only',55819,'cj_memory_fence_only',
+        f'/tmp/cj-memory-fence-only-{os.getpid()}','backend/memory_withdrawal/tests/fence_only_run_pg.py')
+
+
+GROUPS.update(memory_fence_only=group_memory_fence_only)
+
+
 def group_memory_trip_erasure():
     return _fresh_runtime_check('memory_trip_erasure',55824,'cj_memory_trip_erasure',
         f'/tmp/cj-memory-trip-erasure-{os.getpid()}','backend/memory_withdrawal/tests/trip_item_erasure_pg.py')
@@ -688,7 +697,11 @@ def group_lio_projection():
     return (script('backend/cj_api/tests/lio_projection_pg.py')
             or script('backend/cj_api/tests/hk_multiuser_pg.py')
             or script('backend/cj_api/tests/lio_ordinary_unsettled_pg.py')
-            or script('backend/cj_api/tests/lio_readonly_daily_activity_pg.py'))
+            or script('backend/cj_api/tests/lio_harness_pg.py')
+            or script('backend/cj_api/tests/lio_readonly_daily_activity_pg.py')
+            or script('backend/cj_api/tests/lio_harness_state_pg.py')
+            # #3019: pool accounts keep no Memory (CJ_SIGNIN_POOL_MEMORY_OFF), real worker and API.
+            or script('backend/cj_api/tests/signin_pool_memory_pg.py'))
 
 
 GROUPS.update(lio_projection=group_lio_projection)
@@ -985,12 +998,31 @@ GROUPS.update(signin_admin_actions=group_signin_admin_actions)
 
 
 def group_memory_sensitive_count():
-    # #2067: HK read-only count of health/religion memory items (counts only, READ ONLY, refuses an RLS-hidden role).
+    # #2067: HK read-only count of health/religion memory items (counts only, READ ONLY, refuses an RLS-hidden role);
+    # #3019: the same script then runs signin_pool_memory_count_pg.py (s-signin-hk.py pool-memory's counts).
     return _fresh_runtime_check('memory_sensitive_count',55891,'cj2067_count',
         f'/tmp/cj2067-count-{os.getpid()}','backend/cj_api/tests/memory_sensitive_count_pg.py')
 
 
 GROUPS.update(memory_sensitive_count=group_memory_sensitive_count)
+
+
+def group_memory_r1a_readback():
+    # #2665: R-1a read-only readback before 0071 (counts only, READ ONLY, refuses an RLS-hidden role).
+    return _fresh_runtime_check('memory_r1a_readback',55896,'cj2665_readback',
+        f'/tmp/cj2665-readback-{os.getpid()}','backend/cj_api/tests/memory_r1a_readback_pg.py')
+
+
+GROUPS.update(memory_r1a_readback=group_memory_r1a_readback)
+
+
+def group_memory_erasure_recover():
+    # #3029: the one-off recovery of the 5 stuck HK memory erasures (A select + B tool) with fault injection.
+    return _fresh_runtime_check('memory_erasure_recover',55897,'cj3029_recover',
+        f'/tmp/cj3029-recover-{os.getpid()}','backend/memory_withdrawal/tests/erasure_recover_pg.py')
+
+
+GROUPS.update(memory_erasure_recover=group_memory_erasure_recover)
 
 
 def group_roadbook_cache():
@@ -1008,6 +1040,20 @@ def group_multiturn_local():
 
 
 GROUPS.update(multiturn_local=group_multiturn_local)
+
+
+def group_cleanup_complete_stable():
+    """#3031: a complete cleanup operation is final under registry drift; unfinished ones still latch."""
+    status = _fresh_runtime_check('cleanup_complete_stable', 55525, 'cj3031_stable',
+        f'/tmp/cj3031-stable-{os.getpid()}', 'backend/cleanup/tests/complete_stable_pg.py')
+    status |= _fresh_runtime_check('cleanup_complete_account', 55527, 'cj3031_account',
+        f'/tmp/cj3031-account-{os.getpid()}', 'backend/cj_api/tests/account_complete_drift_pg.py')
+    status |= _fresh_runtime_check('cleanup_complete_memory', 55529, 'cj3031_memory',
+        f'/tmp/cj3031-memory-{os.getpid()}', 'backend/memory_withdrawal/tests/erasure_complete_drift_pg.py')
+    return status
+
+
+GROUPS.update(cleanup_complete_stable=group_cleanup_complete_stable)
 
 
 # CI minutes per group: median of ci runs 45380910374, 45390074551 and 45418513962 on
@@ -1051,6 +1097,8 @@ MINUTES = {
     'signin_admin': 0.3,
     # #1883 user admin P3: estimate (a few second-long sleeps for the clock-raised floors). Refresh from CI.
     'signin_admin_actions': 0.3,
+    # #3029: local run 0.21 min (five accounts, one producer run, five answer runs). Refresh from CI.
+    'memory_erasure_recover': 0.4,
 }
 DEFAULT_MINUTES = 0.1
 

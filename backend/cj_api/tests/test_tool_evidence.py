@@ -188,7 +188,7 @@ class ToolEvidenceTest(unittest.TestCase):
         original=self.operation(raw,message=message)
         command=Command(original.command.attempt_id,original.command.operation_id,original.binding.run_id,
                         'model',sha256(raw).hexdigest(),1,12000)
-        return RegisteredOperation(original.binding,'model.lio_intake.0','model.lio_intake.1',original.ledger_scope,
+        return RegisteredOperation(original.binding,'model.lio_intake.0','model.lio_intake.9',original.ledger_scope,
                                    original.period,UsageBinding.from_command(command,raw))
 
     def test_intake_is_a_separate_model_contract_with_original_bytes_and_receipt(self):
@@ -199,7 +199,7 @@ class ToolEvidenceTest(unittest.TestCase):
         path,=self.directory.iterdir();record=json.loads(path.read_bytes())
         self.assertEqual(record['version'],'G2C-lio-intake-evidence.1')
         self.assertEqual(record['capture_kind'],'model')
-        self.assertEqual(record['registration_id'],'model.lio_intake.1')
+        self.assertEqual(record['registration_id'],'model.lio_intake.9')
         self.assertEqual(record['result_utf8'].encode(),raw)
         self.assertEqual(record['response_sha256'],sha256(raw).hexdigest())
         self.assertEqual(record['input_sha256'],operation.command.input_digest)
@@ -229,7 +229,7 @@ class ToolEvidenceTest(unittest.TestCase):
         subjects=frozenset({SUBJECT})
         services=RealServices(provider,KEY,subjects,demo_subjects=subjects,national_subjects=subjects)
         tools=RealTools(services,tool_evidence=self.load_intake())
-        prepared=tools._lio_intake_input(([dict(role='user',content='Synthetic original')],'JSON intake',provider))
+        prepared=tools._lio_intake_optional_input(([dict(role='user',content='Synthetic original')],'JSON intake',provider,0))
         operation=self.intake_operation(prepared.original_bytes)
         raw=''.join(prepared.bind_operation(operation,lambda:True)())
         self.assertEqual(len(sent),1)
@@ -248,7 +248,7 @@ class ToolEvidenceTest(unittest.TestCase):
         provider=MeteredDashScopeProvider(DashScopeConfig(M4_BASE,M4_MODEL,KEY),budget,transport=httpx.MockTransport(response))
         subjects=frozenset({SUBJECT})
         tools=RealTools(RealServices(provider,KEY,subjects,demo_subjects=subjects,national_subjects=subjects),tool_evidence=self.load_intake())
-        prepared=tools._lio_intake_input(([dict(role='user',content='Synthetic original')],'JSON intake',provider))
+        prepared=tools._lio_intake_optional_input(([dict(role='user',content='Synthetic original')],'JSON intake',provider,0))
         operation=self.intake_operation(prepared.original_bytes)
         def valid():return not any(row['state']=='RECEIVED' for row in budget.inspect())
         with self.assertRaises(BudgetUnknown):''.join(prepared.bind_operation(operation,valid)())
@@ -264,7 +264,7 @@ class ToolEvidenceTest(unittest.TestCase):
         provider=MeteredDashScopeProvider(DashScopeConfig(M4_BASE,M4_MODEL,KEY),budget,
             transport=httpx.MockTransport(lambda request:httpx.Response(200,stream=httpx.ByteStream(sse(done=False).encode()))))
         subjects=frozenset({SUBJECT});tools=RealTools(RealServices(provider,KEY,subjects,demo_subjects=subjects,national_subjects=subjects),tool_evidence=self.load_intake())
-        prepared=tools._lio_intake_input(([dict(role='user',content='Synthetic original')],'JSON intake',provider))
+        prepared=tools._lio_intake_optional_input(([dict(role='user',content='Synthetic original')],'JSON intake',provider,0))
         with self.assertRaises(ProviderUnknown):''.join(prepared.bind_operation(self.intake_operation(prepared.original_bytes),lambda:True)())
         self.assertEqual(list(self.directory.iterdir()),[])
 
@@ -298,7 +298,7 @@ class ToolEvidenceTest(unittest.TestCase):
     def test_runtime_model_artifacts_cover_original_answer_draft_reflection_and_memory(self):
         evidence=self.load_runtime()
         for index,(registration,kind) in enumerate((('model.answer','model'),('model.draft','model'),
-                ('model.lio_intake.8','model'),('model.runtime_reflection.1','model'),('memory.lio_extract.1','memory'))):
+                ('model.lio_intake.9','model'),('model.runtime_reflection.1','model'),('memory.lio_extract.1','memory'))):
             raw=b'original serialized model input';original=self.intake_operation(raw)
             command=Command('original-attempt-'+str(index),'original-operation-'+str(index),original.binding.run_id,
                             kind,sha256(raw).hexdigest(),1,12000)
@@ -308,7 +308,7 @@ class ToolEvidenceTest(unittest.TestCase):
         records=[json.loads(path.read_bytes()) for path in self.directory.iterdir()]
         self.assertEqual(len(records),5)
         self.assertEqual({record['registration_id'] for record in records},
-            {'model.answer','model.draft','model.lio_intake.8','model.runtime_reflection.1','memory.lio_extract.1'})
+            {'model.answer','model.draft','model.lio_intake.9','model.runtime_reflection.1','memory.lio_extract.1'})
         for record in records:
             self.assertEqual(record['version'],'G2C-model-evidence.1')
             self.assertEqual(record['input_sha256'],sha256(record['input_utf8'].encode()).hexdigest())

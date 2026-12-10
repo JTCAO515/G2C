@@ -1,8 +1,9 @@
 #if os(iOS)
 import SwiftUI
 
-/// #1790 (59C-2): the Reminders tool. Two switches, "Time to leave" and "Visa-free stay countdown", and what each has
-/// set. Everything is computed on the phone and scheduled as local notifications; the page only reads the trip.
+/// #1790 (59C-2): the Reminders tool. A-8 (#2852): every kind of reminder with three levels (off, in the app, in the
+/// app plus a notification), and what the time-to-leave and visa-free stay reminders have set. Everything is computed
+/// on the phone and scheduled as local notifications; the page only reads the trip.
 /// Shown only when `G2CRemindersEnabled` is YES (see `LioReminderFeature`).
 struct LioRemindersView: View {
     let language: LioLanguage
@@ -12,7 +13,7 @@ struct LioRemindersView: View {
     var center: any LioAttractionReminderCenter = LioSystemReminderCenter()
     var defaults: UserDefaults = .standard
 
-    @State private var options = LioReminderOptions()
+    @State private var settings = LioReminderSettings()
     @State private var loaded = false
     @State private var result: LioReminderSync.Outcome?
     @State private var failed = false
@@ -30,24 +31,24 @@ struct LioRemindersView: View {
 
     private func currentProfile() -> LioTravelProfile { profile().withNationality(nationality) }
 
-    private var store: LioReminderOptionsStore { .init(defaults: defaults, scope: scope) }
+    private var store: LioReminderSettingsStore { .init(defaults: defaults, scope: scope) }
     private var sync: LioReminderSync { .init(center: center, scope: scope) }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
-                leaveCard
-                stayCard
+                ForEach(LioReminderKind.pageOrder, id: \.key) { kind in kindCard(kind) }
                 notice
             }
             .padding(.horizontal, LioTheme.Spacing.md)
             .padding(.vertical, 18)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
+        .lioNavigationBarBackground()
         .navigationTitle(LioTool.reminders.name(language))
         .navigationBarTitleDisplayMode(.inline)
         .task {
-            options = store.load()
+            settings = store.load()
             loaded = true
             schedule()
             await pending?.value
@@ -57,33 +58,70 @@ struct LioRemindersView: View {
         }
     }
 
-    // MARK: - Time to leave
+    // MARK: - One kind
 
-    private var leaveCard: some View {
-        let stops = LioReminderPlanner.leaveRequests(stops: currentProfile().stops, now: .now, leadMinutes: options.leadMinutes,
-                                                     language: language, scope: scope)
-        return VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            Toggle(language.text("Time to leave", "该出发了"), isOn: binding(\.leave))
-                .font(.headline)
-                .accessibilityIdentifier("lio.reminders.leave")
-            Text(language.text("A reminder before each place in your plan that has a start time.",
-                               "计划里每个有开始时间的地方，提前提醒你出门。"))
+    private func kindCard(_ kind: LioReminderKind) -> some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+            Text(kind.name(language)).font(.headline).foregroundStyle(LioTheme.ink)
+            Text(kind.summary(language))
                 .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
-            if options.leave {
-                Picker(language.text("Remind me", "提前"), selection: binding(\.leadMinutes)) {
-                    ForEach(LioReminderPlanner.leadChoices, id: \.self) { minutes in
-                        Text(language.text("\(minutes) min", "\(minutes) 分钟")).tag(minutes)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .accessibilityIdentifier("lio.reminders.lead")
-                Text(leaveStatus(stops.count))
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.ink)
-                    .accessibilityIdentifier("lio.reminders.leave.status")
+                .fixedSize(horizontal: false, vertical: true)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: LioTheme.Spacing.xs) { levelChips(kind) }
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { levelChips(kind) }
             }
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(kind.name(language))
+            .accessibilityIdentifier("lio.reminders.\(kind.key)")
+            if kind == .leave { leaveDetail }
+            if kind == .visaStay { stayDetail }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(LioTheme.Spacing.md)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+    }
+
+    private func levelChips(_ kind: LioReminderKind) -> some View {
+        ForEach(kind.levels, id: \.self) { level in
+            LioFilterChip(title: level.name(language), selected: settings.level(kind) == level,
+                          identifier: "lio.reminders.\(kind.key).\(level.identifier)") {
+                settings.set(kind, level)
+                schedule()
+            }
+            .fixedSize()
+        }
+    }
+
+    // MARK: - Time to leave
+
+    @ViewBuilder private var leaveDetail: some View {
+        if settings.notifies(.leave) {
+            let stops = LioReminderPlanner.leaveRequests(stops: currentProfile().stops, now: .now,
+                                                         leadMinutes: settings.leadMinutes, language: language, scope: scope)
+            // R1 (#2781): the same selection chips as Nearby, not a system-grey segmented control.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: LioTheme.Spacing.xs) { leadChips }
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { leadChips }
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(language.text("Remind me", "提前"))
+            .accessibilityIdentifier("lio.reminders.lead")
+            Text(leaveStatus(stops.count))
+                .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.ink)
+                .accessibilityIdentifier("lio.reminders.leave.status")
+        }
+    }
+
+    private var leadChips: some View {
+        ForEach(LioReminderPlanner.leadChoices, id: \.self) { minutes in
+            LioFilterChip(title: language.text("\(minutes) min", "\(minutes) 分钟"),
+                          selected: settings.leadMinutes == minutes,
+                          identifier: "lio.reminders.lead.\(minutes)") {
+                settings.leadMinutes = minutes
+                schedule()
+            }
+            .fixedSize()
+        }
     }
 
     private func leaveStatus(_ count: Int) -> String {
@@ -99,51 +137,60 @@ struct LioRemindersView: View {
 
     // MARK: - Visa-free stay countdown
 
-    private var stayCard: some View {
-        let current = currentProfile()
-        let today = LioArrivalDay(date: .now)
-        let stay = LioReminderPlanner.stay(profile: current, rules: rules, today: today)
-        return VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            Toggle(language.text("Visa-free stay countdown", "免签停留倒计时"), isOn: binding(\.stay))
-                .font(.headline)
-                .accessibilityIdentifier("lio.reminders.stay")
-            Text(language.text("Counts the days of your stay against the rule for your passport and warns you before the last allowed day.",
-                               "按你护照适用的规则数停留天数，在最后允许的那天之前提醒你。"))
-                .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
-            Text(stayStatus(stay, today: LioTripDay(today.description) ?? LioTripDay(date: .now)))
-                .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.ink)
+    @ViewBuilder private var stayDetail: some View {
+        if settings.level(.visaStay) != .off {
+            let current = currentProfile()
+            let today = LioArrivalDay(date: .now)
+            let stay = LioReminderPlanner.stay(profile: current, rules: rules, today: today)
+            stayStatusText(stayStatus(stay, today: LioTripDay(today.description) ?? LioTripDay(date: .now)))
+                .font(.subheadline)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("lio.reminders.stay.status")
+            if let stay, stay.isTransit, settings.notifies(.visaStay) {
+                // A-1 §2: a transit stay is shown in the app only, whatever the level.
+                Text(language.text("A transit stay is shown in the app only; no notification is set for it.",
+                                   "过境停留只在 App 里显示，不设通知。"))
+                    .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.reminders.stay.transit")
+            }
         }
-        .padding(LioTheme.Spacing.md)
-        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
     }
 
-    private func stayStatus(_ stay: LioReminderPlanner.Stay?, today: LioTripDay) -> String {
-        if options.stay, case .notAllowed = result { return notAllowedText }
+    /// R1 (#2781): only the day count is bold ink; the rule, the check date and the source note are secondary.
+    /// The words are unchanged: `lead` and `detail` join back into the same sentence as before.
+    private func stayStatusText(_ status: (lead: String, detail: String)) -> Text {
+        let lead = Text(status.lead).fontWeight(.semibold).foregroundStyle(LioTheme.ink)
+        guard !status.detail.isEmpty else { return lead }
+        let detail = Text(status.detail).foregroundStyle(LioTheme.inkSecondary)
+        return status.lead.isEmpty ? detail : lead + detail
+    }
+
+    private func stayStatus(_ stay: LioReminderPlanner.Stay?, today: LioTripDay) -> (lead: String, detail: String) {
+        if settings.notifies(.visaStay), case .notAllowed = result { return (notAllowedText, "") }
         guard let stay else {
-            return language.text("No visa-free answer for this trip yet. Add your passport, arrival day and days in China in Arrival Mode, or check the official sources.",
-                                 "这趟行程暂时没有免签结论。请在落地模式里补上护照、入境日期和停留天数，或查看官方渠道。")
+            return ("", language.text("No visa-free answer for this trip yet. Add your passport, arrival day and days in China in Arrival Mode, or check the official sources.",
+                                 "这趟行程暂时没有免签结论。请在落地模式里补上护照、入境日期和停留天数，或查看官方渠道。"))
         }
         let last = LioAttractionBookingRule.day(stay.lastAllowedDay.description)
             .map { LioAttractionReminder.visitText($0, language) } ?? stay.lastAllowedDay.description
         let rule = language.text("Up to \(stay.maxDays) days from arrival, so the last day is \(last). Rule checked on \(stay.checkedOn); confirm with the official source.",
                                  "自入境当天起最多 \(stay.maxDays) 天，最后一天是 \(last)。规则核对于 \(stay.checkedOn)，请以官方渠道为准。")
-        guard let number = stay.dayNumber(today: today) else { return rule }
+        guard let number = stay.dayNumber(today: today) else { return ("", rule) }
         let left = stay.daysLeft(today: today)
         if left < 0 {
-            return language.text("Day \(number). This is past the day the rule counts to. Check the official sources now.",
-                                 "第 \(number) 天，已超过规则算到的那一天，请立即查看官方渠道。")
+            return (language.text("Day \(number). This is past the day the rule counts to. Check the official sources now.",
+                                  "第 \(number) 天，已超过规则算到的那一天，请立即查看官方渠道。"), "")
         }
-        return language.text("Day \(number); \(left) \(left == 1 ? "day" : "days") to the last allowed day. \(rule)",
-                             "今天是第 \(number) 天，离最后允许的那天还有 \(left) 天。\(rule)")
+        return (language.text("Day \(number); \(left) \(left == 1 ? "day" : "days") to the last allowed day. ",
+                              "今天是第 \(number) 天，离最后允许的那天还有 \(left) 天。"), rule)
     }
 
     // MARK: - Shared
 
     private var notice: some View {
-        Text(language.text("Reminders are set on this phone only; nothing is sent anywhere. They follow your plan as it was when you last opened this page. If you do not get them, allow notifications for Go2China in iOS Settings.",
-                           "提醒只设在这部手机上，不会发送到任何地方。它们按你上次打开本页时的计划设置。收不到时，请在 iOS 设置里允许 Go2China 的通知。"))
+        Text(language.text("“In the app” shows a card in Go2China only; “App and notification” also sets a notification on this phone. Reminders are set on this phone only; nothing is sent anywhere. They follow your plan as it was when you last opened this page. If you do not get them, allow notifications for Go2China in iOS Settings.",
+                           "「只在 App 里」只在 Go2China 里出卡片；「App 里加通知」还会在这部手机上设通知。提醒只设在这部手机上，不会发送到任何地方。它们按你上次打开本页时的计划设置。收不到时，请在 iOS 设置里允许 Go2China 的通知。"))
             .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("lio.reminders.notice")
@@ -158,13 +205,6 @@ struct LioRemindersView: View {
         language.text("Could not set the reminders. Try again.", "提醒没设成功，请再试一次。")
     }
 
-    private func binding<Value>(_ path: WritableKeyPath<LioReminderOptions, Value>) -> Binding<Value> {
-        Binding(get: { options[keyPath: path] }, set: { value in
-            options[keyPath: path] = value
-            schedule()
-        })
-    }
-
     private func schedule() {
         let previous = pending
         pending = Task {
@@ -175,9 +215,15 @@ struct LioRemindersView: View {
 
     private func apply() async {
         guard loaded else { return }
-        store.save(options)
+        store.save(settings)
         do {
-            result = try await sync.apply(options: options, profile: currentProfile(), rules: rules, now: .now, language: language)
+            let sync = sync, settings = settings, profile = currentProfile(), rules = rules, language = language
+            // One sync at a time with the trip home's cards (#2949 review 5).
+            result = try await LioReminderSyncLine.run { () async -> Result<LioReminderSync.Outcome, any Error> in
+                do { return .success(try await sync.apply(settings: settings, profile: profile, rules: rules, now: .now,
+                                                          language: language)) }
+                catch { return .failure(error) }
+            }.get()
             failed = false
         } catch {
             failed = true
@@ -201,8 +247,10 @@ extension LioRemindersView {
             .init(day: today.adding(days: 2), time: "08:00", nameZH: "八达岭长城", nameEN: "Badaling Great Wall"),
         ]
         let defaults = UserDefaults(suiteName: "g2c.reminders.sample") ?? .standard
-        LioReminderOptionsStore(defaults: defaults, scope: LioAttractionReminderScope(account: nil))
-            .save(.init(leave: true, stay: true))
+        var settings = LioReminderSettings()
+        settings.set(.leave, .inAppAndNotify)
+        settings.set(.visaStay, .inAppAndNotify)
+        LioReminderSettingsStore(defaults: defaults, scope: LioAttractionReminderScope(account: nil)).save(settings)
         return LioRemindersView(language: language, profile: { profile }, center: SampleCenter(), defaults: defaults)
     }
 

@@ -53,6 +53,8 @@ enum LioEvent: Sendable {
     case snapshot(LioTimelinePage)
     case readFailed(LioRequestProblem)
     case sendFailed(LioRequestProblem)
+    /// #2632: automatic reads of these unchanged answers stopped; the message offers a manual refresh.
+    case paused(Set<Data>)
     case activity(LioActivity)
     /// 58.2: the send is waiting for the server (true), or is on its way again (false).
     case queued(Bool)
@@ -109,12 +111,12 @@ struct LioTurn: Identifiable {
     var memoryPrompt = false
     /// #1993: tool cards under the answer (empty unless the build asked for them).
     var cards: [LioTimelineWire.Card] = []
+    /// The catalogue cards under the answer (#2836).
+    var showCards: [LioCatalogCard] = []
     /// #2001: the line "based on what you asked me to remember" under the answer.
     var memoryNote: LioMemoryUsedNote?
     /// #2010: the saved memories this plan was based on (empty unless the build asked for rich answers).
     var memoryUsed: LioTimelineWire.MemoryUsed?
-    /// #1994: what the automatic save of this answer did.
-    var tripReceipt: LioTimelineWire.TripReceipt?
     var fromTimeline = false
     var readFailure: LioRequestProblem?
     var id: Data { question.id }
@@ -133,6 +135,9 @@ final class LioConversation {
     private var service: LioService
     private(set) var sessionSuspended = false
     private(set) var turns: [LioTurn] = []
+    /// #2632: answers whose automatic reads stopped because they did not change for a long time; each offers a manual
+    /// refresh. Cleared for an answer once a read shows it is no longer in progress.
+    private(set) var pausedIDs: Set<Data> = []
     private(set) var conversationID: String?
     var itineraries: [LioItinerary] {
         var seen: Set<String> = []
@@ -260,6 +265,12 @@ final class LioConversation {
                 turns[index].readFailure = failure
                 turns[index].status = .failed(.waiting)
                 continue
+            case .paused(let ids):
+                // Defensive: a pause that does not name this question is not this question's pause; the stream ends
+                // after it, so the wait ends as a stream that ran out does (`.failed(.waiting)` without a result).
+                guard ids.contains(question.id) else { continue }
+                pausedIDs.formUnion(ids)
+                return
             case .activity(let activity):
                 if turns[index].answer.isEmpty { turns[index].status = .working(activity) }
             case .queued(let waiting):
@@ -309,12 +320,17 @@ final class LioConversation {
             default: nil
             }
         }
+        // #2632: answers whose automatic reads stopped are read again only when the person asks.
+        if !waiting.isEmpty, hasLoadedTimeline, Set(waiting).isSubset(of: pausedIDs) { return }
         for await update in updates(waiting) {
             guard !Task.isCancelled, generation == sendGeneration, pending == nil else { return }
             switch update {
             case .failed(let problem):
                 timelineFailure = problem
                 timelineUnavailable = true
+            case .paused(let ids):
+                pausedIDs.formUnion(ids)
+                return
             case .snapshot(let timeline):
                 display(timeline)
                 if !waiting.isEmpty && !timeline.turns.contains(where: \.isActive)
@@ -386,14 +402,28 @@ final class LioConversation {
             nextBefore = page.nextBefore
         }
         turns = previous + page.turns.map { makeTurn($0, question: existing[$0.id]) } + local
+        if !pausedIDs.isEmpty {
+            let settled = Set(page.turns.filter { !$0.isActive }.map(\.id))
+            pausedIDs.subtract(settled)
+        }
+    }
+
+    /// #2632: the person asked to refresh answers whose automatic reads had stopped: the count starts again (the caller
+    /// then starts a new read).
+    func resumePausedReads(clock: LioStallClock = .shared) {
+        guard !pausedIDs.isEmpty else { return }
+        clock.restart(pausedIDs)
+        pausedIDs.removeAll()
     }
 
     private func makeTurn(_ row: LioTimelineTurn, question: LioQuestion? = nil) -> LioTurn {
         let question = question ?? LioQuestion(messageID: row.messageID, text: row.text, language: .english)
-        return LioTurn(question: question, status: row.status, answer: row.answer,
+        var turn = LioTurn(question: question, status: row.status, answer: row.answer,
                        sources: row.sources, itinerary: row.itinerary, memoryTags: row.memoryTags,
                        exploration: row.exploration, layout: row.layout, followups: row.followups, chips: row.chips,
                        places: row.places, memoryPrompt: row.memoryPrompt, cards: row.cards,
-                       memoryNote: row.memoryNote, memoryUsed: row.memoryUsed, tripReceipt: row.tripReceipt, fromTimeline: true)
+                       memoryNote: row.memoryNote, memoryUsed: row.memoryUsed, fromTimeline: true)
+        turn.showCards = row.showCards
+        return turn
     }
 }

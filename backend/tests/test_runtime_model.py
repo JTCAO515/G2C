@@ -59,7 +59,7 @@ def test_unknown_or_old_json_profile_does_not_gain_the_rich_cap(logical):
 
 
 @pytest.mark.parametrize('logical',[dict(native_turn_profile=M4_NATIVE_TURN_BUFFERED),
-                                  dict(structured_profile='LIO-planning-intake.8')])
+                                  dict(structured_profile='LIO-planning-intake.9')])
 def test_original_native_and_structured_full_output_rules_are_unchanged(logical):
     configured=provider(1536)
     assert observer(configured,logical,wire(1536))('fixture-token','fixture-mid','fixture-op')==configured_model(configured,M4_NATIVE_TURN_BUFFERED)

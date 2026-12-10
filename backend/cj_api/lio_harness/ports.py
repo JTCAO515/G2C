@@ -2,7 +2,14 @@
 from typing import Callable, Mapping, Protocol
 from dataclasses import dataclass, field
 
-from .data import ModelRequest, ModelTurn, Reply, ToolCall, ToolResult, TurnRequest, TurnResult, TurnState
+from .data import (ModelRequest, ModelTurn, Reply, ToolCall, ToolResult, TurnRequest, TurnResult, TurnState, WriteAction,
+                   WriteStatus)
+
+
+class ToolFailed(Exception):
+    """Raised by a ToolPort for a failure the host maps to a message the model can act on (#2655). The tool loop turns it
+    into ToolResult(ok=False) and the turn goes on. Anything else a tool raises (metering, authorisation) reaches the
+    host unchanged."""
 
 
 class StatePort(Protocol):
@@ -23,12 +30,34 @@ class ToolPort(Protocol):
         """The fixed, ordered tool list sent with every call of a conversation."""
 
     def call(self, call: ToolCall, request: TurnRequest, state: TurnState) -> ToolResult:
-        """Run one tool. A failure the model can act on comes back as ToolResult(ok=False), not as an exception."""
+        """Run one tool. A failure the model can act on comes back as ToolResult(ok=False) or as ToolFailed."""
+
+    # Optional: `query(call) -> hashable`, what the call asks once the host has normalised it. Two calls with the same
+    # query are one lookup (the loop's no-repeat rule). Without it the loop uses `loop.query_of` (argument order only).
 
 
 class TracePort(Protocol):
     def record(self, trace: dict) -> None:
         """One JSON-serialisable record per turn (#2646)."""
+
+
+class WritePort(Protocol):
+    """Writes made for the traveler (#2690). The host keeps one write per `action.key`."""
+
+    def submit(self, action: WriteAction) -> WriteStatus:
+        """Make the write once. A key already seen is not written again and its current status comes back, unless that
+        status is `failed` (nothing was changed): then the write is tried again. A timeout or a lost answer comes back
+        as `submitted_unknown`, never as an exception."""
+
+    def query(self, action: WriteAction) -> WriteStatus:
+        """The status of the write made for this action, without writing anything."""
+
+
+def perform(port, action):
+    """Submit once; when the result is not known, ask about the same action instead of submitting again. The status
+    that comes back is what the traveler may be told (as a status line), and only that."""
+    status = port.submit(action)
+    return port.query(action) if status.state == 'submitted_unknown' else status
 
 
 Program = Callable[[TurnRequest, TurnState], 'Reply | None']
@@ -47,3 +76,9 @@ class Ports:
     # The memory line's recogniser (#2660): (request, state) -> 'memory_command' | 'memory_query' | None. It answers
     # with a key only when the whole message is a memory instruction and nothing else. None: no message is one.
     memory_intent: Callable | None = None
+    # Writes for the traveler (#2690). None until the trip object (#2644) and memory (#2659) lines wire theirs.
+    writes: WritePort | None = None
+    # The host can show a ShowCard (`Reply.show`) to the traveler (#2814 review P2-1). False: the conservative answer
+    # never offers the ask card, so no reply says "the card below" with no card under it. The wiring sets it once the
+    # App draws the card (U-1 #2836, #2662).
+    shows_cards: bool = False

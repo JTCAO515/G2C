@@ -31,6 +31,7 @@ public final class LioTimelineHTTP {
     private var busyTurnedAway: Set<Data> = []
     private var defaultCalendarConversationID: String?
     private var richDeclaration = LioAnswerRichDeclaration()
+    private var showDeclaration = LioAnswerRichDeclaration()
 
     /// Request kinds named only for on-device problem notes.
     public enum RequestKind: Sendable, Equatable, CaseIterable {
@@ -337,7 +338,8 @@ public final class LioTimelineHTTP {
     public func timeline(conversationID: String? = nil, before: String? = nil,
                          version: LioTimelineWire.Version = .v1,
                          declaresAnswerLayout: Bool = false,
-                         declaresAnswerRich: Bool = false) async throws -> LioTimelineWire.Page {
+                         declaresAnswerRich: Bool = false,
+                         declaresAnswerShow: Bool = false) async throws -> LioTimelineWire.Page {
         observe(.timeline)
         let token = try await bearer()
         let observed: @MainActor @Sendable (HTTPResponse) -> Void = { [self] response in
@@ -346,9 +348,18 @@ public final class LioTimelineHTTP {
         // Rich includes followups.1, so a build that asks for rich at least declares that.
         let layout = declaresAnswerLayout || declaresAnswerRich
         var rich = declaresAnswerRich && version == .v2 && richDeclaration.allows(at: Date())
+        // rich.2 is rich.1 plus cards (#2836): a server that does not know it gets the same page asked with rich.1.
+        let show = rich && declaresAnswerShow && showDeclaration.allows(at: Date())
         var (response, body) = try await transport.readLio(conversationID: conversationID, before: before, bearer: token,
-            version: version, declaresAnswerLayout: layout, declaresAnswerRich: rich, observedResponse: observed)
+            version: version, declaresAnswerLayout: layout, declaresAnswerRich: rich, declaresAnswerShow: show,
+            observedResponse: observed)
         observe(.timeline, response)
+        if show, response.status.code == 400 {
+            showDeclaration.refused(at: Date())
+            (response, body) = try await transport.readLio(conversationID: conversationID, before: before, bearer: token,
+                version: version, declaresAnswerLayout: layout, declaresAnswerRich: true, observedResponse: observed)
+            observe(.timeline, response)
+        }
         if rich, response.status.code == 400 {
             richDeclaration.refused(at: Date())
             rich = false

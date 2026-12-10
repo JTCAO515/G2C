@@ -66,6 +66,11 @@ ECB_INTERNAL_SUBJECTS='CJ_ECB_INTERNAL_SUBJECTS_JSON'
 # #2565 (coordinator 12-08): common.env, both roles. The formal sign-in pool subjects (s-signin-pool-roster.py writes
 # them with the demo roster) that plug-in rosters may name besides G2C@01-99; read by deploy/hk/plugin_roster.py only.
 SIGNIN_POOL_SUBJECTS='CJ_SIGNIN_POOL_SUBJECTS_JSON'
+# #3019 (coordinator 990/992): common.env, both roles. `on` keeps the accounts of that pool roster out of Memory (not
+# read, not extracted, not written; cj_api.signin_pool_memory); `off` or absent changes nothing and reads no roster.
+# Runtime.load refuses any other value and, with `on`, an absent or malformed roster (signin_pool_memory below).
+# Registered only: absent stays off.
+SIGNIN_POOL_MEMORY_OFF='CJ_SIGNIN_POOL_MEMORY_OFF'
 # #2565 (JT 12-08): overrides of the shared M4 allowances (cj_usage.authorization_budget.M4_LIMIT_BOUNDS); absent
 # keeps the code's values. Checked by Runtime.load and read again by every budget check.
 M4_LIMITS=M4_LIMITS_ENV
@@ -81,7 +86,7 @@ MODEL_SUPPLIER_KEYS=frozenset({'CJ_MODEL_PROVIDER','CJ_DEEPSEEK_API_KEY'})
 LIO_SWITCHES=frozenset({
     'CJ_LIO_PLAN_DEGRADED_SAVE','CJ_LIO_ANSWER_LAYOUT','CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON','CJ_LIO_TASKS',
     'CJ_LIO_ANSWER_RICH','CJ_LIO_ENTITIES','CJ_LIO_CARDS','CJ_LIO_MEMORY_CONSENT_REQUIRED','CJ_LIO_MEMORY_USED',
-    'CJ_LIO_PLAN_MEMORY','CJ_LIO_TRIP_AUTOSAVE','CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON','CJ_LIO_MEMORY_GUARD',
+    'CJ_LIO_PLAN_MEMORY','CJ_LIO_MEMORY_GUARD',
     'CJ_LIO_OPENING_FILTER','CJ_LIO_PRACTICAL_STANDALONE',
     # #2436: the Lab answer prompt v-71470e56 (worker; opened with DeepSeek, JT 12-07).
     'CJ_LIO_PROMPT_V2',
@@ -101,19 +106,54 @@ LIO_SWITCHES=frozenset({
     # #1731 / P0-3: visa and arrival-card questions answered from the arrival rules table (worker; only '0' or '1',
     # anything else fails the answer). Registered only: absent stays off.
     'CJ_LIO_ENTRY_RULES',
+    # #2650: no optional closing question on flat answers (lio_prompt; worker reads it; only '0' or '1', anything else
+    # is off with an audit code). Registered only: absent stays off.
+    'CJ_LIO_NO_TRAILING_QUESTION',
     # #2626: one way of saying what is saved (lio_plan_memory; only 'off' or 'on', anything else fails). The worker
     # adds the memory status to the answer prompt; the API, which shows answers, replaces "just saved" sentences, so
     # write it to both. Registered only: absent stays off.
     'CJ_LIO_MEMORY_STATUS',
+    # P-3 #2643: stopping one Memory item withholds only the earlier replies that may carry it, masks its origin message
+    # and leaves erased originals out of the answer context (cj_memory.given, cj_api.lio_memory_mask; worker reads it;
+    # only 'off'/'on', anything else is off and one audit line). Registered only: absent stays off. worker.env only.
+    'CJ_LIO_MEMORY_MASK',
     # #2633: a factual question inside an ongoing plan goes to the answer path (lio_planning_consult; worker only; only
     # '0' or '1', anything else fails the turn). Registered only: absent stays off.
-    'CJ_LIO_PLANNING_CONSULT_ANSWER'})
+    'CJ_LIO_PLANNING_CONSULT_ANSWER',
+    # R-0 #2660: memory commands answered by the program, "not saved" line and the one-time diet/mobility hint
+    # (lio_memory_commands; worker only; only 'off' or 'on', anything else fails the answer; needs CJ_LIO_MEMORY_GUARD=on,
+    # without it nothing is taken). Registered only: absent stays off.
+    'CJ_LIO_MEMORY_COMMANDS',
+    # #2437: a consult that names a city has it resolved before the answer (lio_consult_city; worker only; only '0' or
+    # '1', anything else fails the turn). Registered only: absent stays off.
+    'CJ_LIO_CONSULT_CITY',
+    # #2622: stored Memory that cannot be read gives that RUN no Memory with every fence kept, instead of failing every
+    # new answer of the account (cj_memory.runtime; worker reads it; only 'off'/'on', anything else is off and one audit
+    # line). Registered only: absent stays off. Hong Kong writes it to worker.env only.
+    'CJ_LIO_MEMORY_FENCE_ONLY',
+    # #2846 (A-2): GET /v1/trip-reminders, the reminder triggers of a saved trip (cj_trip.local_reminder_read; api
+    # only; read on every request; only '1' turns it on, anything else answers 404). Registered only: absent stays off.
+    'CJ_LIO_TRIP_REMINDERS',
+    # #2848 (A-4): the trip reminder read also weighs official weather alerts (cj_trip.local_reminder_read,
+    # cj_trip.reminder_weather; api only; read on every request; only '1' turns it on). Off until the App is confirmed
+    # to show, mute and word weather_alert cards (#2852, coordinator reminders 860). Registered only: absent stays off.
+    'CJ_LIO_TRIP_WEATHER_ALERTS',
+    # #2687 (build 100): the new Lio chain behind the old one (cj_api.lio_harness.switch; worker reads it). The main
+    # switch only '0'/'1' with a subject list (or exactly `all`); the two safety switches of #2661 and the
+    # thinking-effort switch only '0'/'1'. Registered only: absent stays off. C9 counted these five names in the three
+    # Hong Kong env files on 2026-12-09 05:46:40Z (key names only): 0 lines each in common.env, api.env and worker.env,
+    # and no key there begins with CJ_LIO_HARNESS.
+    'CJ_LIO_HARNESS','CJ_LIO_HARNESS_SUBJECTS_JSON','CJ_LIO_HARNESS_DECLINE','CJ_LIO_HARNESS_PII_MASK',
+    'CJ_LIO_HARNESS_EFFORT'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.
 FORMAL_SIGNIN_API=frozenset({'CJ_FORMAL_SIGNIN_METHODS'})
 FORMAL_SIGNIN_WORKER=frozenset({'CJ_FORMAL_SIGNIN_METHODS','CJ_FORMAL_SIGNIN_ADMISSION','CJ_FORMAL_SIGNIN_ALLOWLIST_JSON',
     'CJ_FORMAL_SIGNIN_APPLE_AUDIENCE','CJ_FORMAL_SIGNIN_GOOGLE_AUDIENCE','CJ_SIGNIN_WORKER_URI',
+    'CJ_FORMAL_SIGNIN_APPLE_WEB_AUDIENCE','CJ_FORMAL_SIGNIN_GOOGLE_WEB_AUDIENCE',
+    # ADR-0017: site-wide daily caps (new accounts, code mails); absent keeps the code's 20 and 300.
+    'CJ_FORMAL_SIGNIN_DAILY_ACCOUNTS','CJ_FORMAL_SIGNIN_DAILY_MAILS',
     'CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64','CJ_FORMAL_SIGNIN_CODE_KEY_B64',
     # Real email codes (Aliyun DirectMail): the switch and the three credentials JT writes himself; worker only.
     'CJ_FORMAL_SIGNIN_MAILER','CJ_DIRECTMAIL_ACCESS_KEY_ID','CJ_DIRECTMAIL_ACCESS_KEY_SECRET','CJ_DIRECTMAIL_ACCOUNT_NAME',
@@ -175,7 +215,9 @@ COMMON_ENV_NAMES=frozenset({
     'CJ_WORKER_CONCURRENCY_LARGE','CJ_WORKER_DELIVERY_NOTIFY','CJ_WORKER_IDLE_BACKOFF_SECONDS',
     'CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
     # #2565: the formal pool roster and the shared M4 allowance overrides (see SIGNIN_POOL_SUBJECTS, M4_LIMITS).
-    SIGNIN_POOL_SUBJECTS,M4_LIMITS})
+    SIGNIN_POOL_SUBJECTS,M4_LIMITS,
+    # #3019: pool accounts without Memory (see SIGNIN_POOL_MEMORY_OFF).
+    SIGNIN_POOL_MEMORY_OFF})
 
 
 def load_secret_environment(role,*,root=Path('/run/secrets')):
@@ -306,6 +348,26 @@ def demo_later_periods(context, now):
     return tuple(chain[index+2:])
 
 
+def signin_pool_memory():
+    """#3019: whether CJ_SIGNIN_POOL_MEMORY_OFF is on, checked at start-up (api and worker) or ValueError.
+
+    Only `off`/`on` (absent = off). With `on` the pool roster must be present and pass both the plug-in roster check
+    (plugin_roster.pool_subjects) and the parser the switch reads at run time, so a broken roster stops the offline loader
+    check before C9 writes it instead of silently costing invitation accounts their Memory. `[]` is no pool account.
+    With `off` the roster is not read here, as before."""
+    from cj_api.signin_pool_memory import roster_subjects,switch_on
+    try:on=switch_on()
+    except ValueError:raise ValueError('explicit_signin_pool_memory_off_required') from None
+    if not on:return False
+    raw=os.environ.get(SIGNIN_POOL_SUBJECTS)
+    from .plugin_roster import pool_subjects
+    try:
+        if raw is None:raise ValueError('absent')
+        pool_subjects(raw);roster_subjects(raw)
+    except ValueError:raise ValueError('signin_pool_memory_roster_required') from None
+    return True
+
+
 def beta_subjects():
     subjects=json.loads(os.environ['CJ_BETA_SUBJECTS_JSON'],object_pairs_hook=reject_duplicates(ValueError,'duplicate_beta_subject_field'))
     if (type(subjects) is not list or not subjects
@@ -350,6 +412,7 @@ class Runtime:
         authorization();root=Path(root)
         try:m4_limit_overrides()
         except BudgetUnknown:raise ValueError('explicit_m4_limits_required') from None
+        signin_pool_memory()
         root.mkdir(mode=0o700,parents=True,exist_ok=True)
         subjects,demo_subjects=beta_subjects()
         assembly_subjects=frozenset()
@@ -514,11 +577,9 @@ class Runtime:
                 candidates=lio_candidates(database,boundary,self.demo_subjects,self.typed_memory,scopes=title_scopes)
                 return LioMemoryCards(candidates.collection,candidates.current,read_present=candidates.messages_with_candidates)
 
+        # #2657 batch 1: automatic save is abandoned, so the v4 undo routes for its receipts are never registered
+        # (what CJ_LIO_TRIP_AUTOSAVE off gave).
         lio_undo_sources=None
-        if self.demo_subjects:
-            # #1994: the v4 undo routes for autosave receipts, only while CJ_LIO_TRIP_AUTOSAVE is on.
-            from cj_api.lio_trip_autosave import undo_sources
-            lio_undo_sources=undo_sources(database,self.typed_memory)
         app=create_local_app(conninfo_path=None,auth_dir=self.auth,database=database,run_context=self.context,
             confirmation_signer=signer,history_configuration=history,
             account_admission=True,needs_profile=needs_profile,message_subjects=message_subjects,
@@ -548,6 +609,10 @@ class Runtime:
                 selected_subjects=planning)
             register_assembly_erasure(app,database,self.auth,cleanup,planning)
         if self.demo_subjects:
+            # #2846: the trip reminder read, for the same subjects as the rich trip read; 404 unless
+            # CJ_LIO_TRIP_REMINDERS=1 at request time.
+            from cj_trip.local_reminder_read import register_local_reminder_routes
+            register_local_reminder_routes(app,database=database,auth_dir=self.auth,selected_subjects=self.demo_subjects)
             from .demo_login import register_demo_login
             register_demo_login(app)
 

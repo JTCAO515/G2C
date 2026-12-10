@@ -11,6 +11,8 @@ struct LioConsentView: View {
     @State private var declined = false
     @State private var couldNotSave = false
     @Environment(\.openURL) private var openURL
+    /// R1 (#2782): the icon tile grows with the text instead of staying 36pt.
+    @ScaledMetric(relativeTo: .body) private var iconTile: CGFloat = 36
     @Environment(\.lioConsentSessionIsCurrent) private var sessionIsCurrent
 
     private static let policy = URL(string: "https://go2china.space/privacy")!
@@ -50,7 +52,7 @@ struct LioConsentView: View {
                         Image(systemName: Self.symbol(at: index))
                             .font(.body.weight(.semibold))
                             .foregroundStyle(LioTheme.ink)
-                            .frame(width: 36, height: 36)
+                            .frame(width: iconTile, height: iconTile)
                             .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
