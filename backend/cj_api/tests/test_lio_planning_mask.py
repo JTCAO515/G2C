@@ -10,7 +10,9 @@ stopped items, whole, with their references.
    dropped whole; an unreadable mask is RuntimeDenied.
 
 Switch off, each path gives exactly what it gave before (fixed expected values below) and never reads the mask.
-`read_mask` is replaced by a stub; the PG proof with a real paused item is lio_memory_mask_pg.py.
+`read_mask` is replaced by a stub. The PG proofs with a real paused item and a real `cj_memory_history_origin` row are
+the 'stopped' scenario of lio_failed_history_pg.py (planning path) and the #2903 case of lio_exploration_profile_pg.py
+(profile path).
 """
 import json
 import os
