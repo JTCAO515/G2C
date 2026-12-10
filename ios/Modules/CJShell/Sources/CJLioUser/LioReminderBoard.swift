@@ -191,6 +191,24 @@ final class LioReminderBoard {
         revision += 1
     }
 
+    /// The reminders the traveler set themselves that "Not this kind again" would cancel (#2954): a closed day's
+    /// chosen with "Remind me", and a ticket release's set on the card or the booking page.
+    func handSet(_ trigger: LioReminderTrigger, scope: LioAttractionReminderScope) async -> Int {
+        let pending = await center.pendingIDs()
+        let ledger = LioServerReminderLedger(defaults: defaults, scope: scope).load()
+        switch trigger.reminderKind {
+        case .closedDay?:
+            return pending.filter { ledger[$0] != nil && LioServerReminderPlanner.kind(of: $0, scope: scope) == .closedDay }.count
+        case .bookingRelease?:
+            return pending.compactMap(LioAttractionReminderItem.init(id:)).filter {
+                !LioReminderPlanner.owns($0.id, scope: scope) && $0.account == scope.segment && $0.rule != nil
+                    && ledger[$0.id] == nil
+            }.count
+        default:
+            return 0
+        }
+    }
+
     /// "Not this kind again": the kind's level goes to off; its cards and notifications go with the next sync.
     func mute(_ trigger: LioReminderTrigger, scope: LioAttractionReminderScope, language: LioLanguage,
               now: Date = .now, profile: LioTravelProfile = .init()) async {
@@ -298,6 +316,8 @@ struct LioReminderCards: View {
     @Environment(\.lioToolServices) private var services
     @Environment(\.openURL) private var openURL
     @LioNationalityBinding private var nationality: String
+    /// The card whose "Not this kind again" waits for a yes, with how many reminders of the traveler's go with it.
+    @State private var muting: (trigger: LioReminderTrigger, count: Int)?
     @State private var outcome: [String: LioReminderBoard.ReminderOutcome] = [:]
 
     var body: some View {
@@ -308,6 +328,15 @@ struct LioReminderCards: View {
                     ForEach(cards, id: \.dedupeKey) { trigger in card(trigger, board: board, scope: scope) }
                 }
                 .accessibilityIdentifier("lio.reminder-cards")
+                .alert(LioReminderCardWords.muteTitle(language),
+                       isPresented: Binding(get: { muting != nil }, set: { if !$0 { muting = nil } }), presenting: muting) { asked in
+                    Button(language.text("Turn off", "不再提醒"), role: .destructive) {
+                        Task { await board.mute(asked.trigger, scope: scope, language: language, profile: profile()) }
+                    }
+                    Button(language.text("Keep them", "保留"), role: .cancel) {}
+                } message: { asked in
+                    Text(LioReminderCardWords.muteMessage(asked.count, language: language))
+                }
             }
         }
     }
@@ -367,7 +396,11 @@ struct LioReminderCards: View {
         }
         if trigger.proposal.contains("mute_kind") {
             Button(language.text("Not this kind again", "这类不再提醒")) {
-                Task { await board.mute(trigger, scope: scope, language: language, profile: profile()) }
+                Task {
+                    let count = await board.handSet(trigger, scope: scope)
+                    if count > 0 { muting = (trigger, count) }
+                    else { await board.mute(trigger, scope: scope, language: language, profile: profile()) }
+                }
             }
             .buttonStyle(.borderless).foregroundStyle(LioTheme.inkSecondary)
             .accessibilityIdentifier("lio.reminder-card.mute")
@@ -416,6 +449,16 @@ struct LioReminderCardWords: Equatable {
                                        "开放预约当天提醒你；官方未公布具体放票时间。")
             }
         }
+    }
+
+    /// Placeholder words until the helper line settles them (#2954).
+    static func muteTitle(_ language: LioLanguage) -> String {
+        language.text("Stop this kind of reminder?", "不再提醒这一类？")
+    }
+
+    static func muteMessage(_ count: Int, language: LioLanguage) -> String {
+        language.text(count == 1 ? "This also cancels 1 reminder you set." : "This also cancels \(count) reminders you set.",
+                      "会一起取消你设的 \(count) 条提醒。")
     }
 
     /// "12月12日 20:00（北京时间）" and, elsewhere, "· 你那里 13:00".
