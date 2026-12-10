@@ -27,7 +27,7 @@
 | 2 | 高德 Web 服务 | 服务端 API | `restapi.amap.com` | Lio 管线、行政区、天气、路书、**附近**、酒店、地铁周边、城际火车 | **GPS**（附近：坐标转换/周边/逆地理）、原文（Lio 检索词、酒店地标）、POI、城市、日期（火车） | `backend/cj_api/nearby_tools.py:206-270`；`backend/place/cj_place/gaode*.py`；`lio_hotel_search.py:287-330`；`lio_transport_rail.py:34-50` |
 | 3 | 滴滴 | 服务端 MCP | `mcp.didichuxing.com` | 打车搜索/预估/叫车链接 | **GPS**（起点、搜索偏置）、原文（搜索词）、POI | `backend/cj_api/didi_mcp.py:45-55`；`taxi_tools.py:252-415` |
 | 3a | 滴滴 | 链接跳转（App 打开） | `v.didi.cn` → 滴滴 App；`apps.apple.com` | 叫车 | **GPS**（链接参数中的起点坐标）、POI | `taxi_tools.py:30-34, 230-249`；`LioTaxiEntry.swift:20-27` |
-| 4 | 和风天气 QWeather | 服务端 API（需配置；App 未调用） | `<项目>.qweatherapi.com` | `/v1/tools/weather` | 城市或两位小数坐标（约 1 km） | `backend/cj_api/qweather_tools.py:31-45, 146-156` |
+| 4 | 和风天气 QWeather | 服务端 API（需配置；App 未调用） | `<项目>.qweatherapi.com` | `/v1/tools/weather`；行程提醒 `/v1/trip-reminders` 的 `weather_alert`（A-4 #2848，只查预警） | 城市或两位小数坐标（约 1 km）；行程提醒只发行程地点的一位小数坐标（约 11 km），不带账户和行程 | `backend/cj_api/qweather_tools.py:31-45, 146-156`；`backend/trip/cj_trip/reminder_weather.py` |
 | 5 | 飞常准 VariFlight | 服务端 MCP | `c-gw.variflight.com` | 城际交通航班、`/v1/tools/flights` | 航班号/机场码、日期 | `backend/cj_api/variflight_tools.py:21, 31-57, 235-260` |
 | 6 | 欧洲央行 ECB | 服务端 HTTPS GET | `www.ecb.europa.eu` | 汇率 | 无 | `backend/cj_api/currency_tools.py:20-45` |
 | 7 | 国家移民管理局 | 服务端 HTTPS GET | `en.nia.gov.cn` | Lio 公告事实 | 无 | `backend/fact/cj_fact/live_source.py:26-28` |
