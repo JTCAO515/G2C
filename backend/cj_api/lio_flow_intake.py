@@ -531,13 +531,21 @@ def _drop_empty_field_sources(value):
     return dropped
 
 
-def _drop_blank_city(value):
+def _drop_blank_city(value,saved):
     """A mid-planning question gets `city` filled with blank text now and then (#2901, #2807 L2: city:string_too_short),
-    which refused the whole intake and skipped the planning branch and its mid-planning answer. A city with no query or no
-    quote names nothing: it is no city (the saved one carries over, a plan with none still asks). Returns True if dropped."""
+    which refused the whole intake and skipped the planning branch and its mid-planning answer. Only for a question (consult
+    or discuss, no planning request) whose city names no other place is it read as no city: a blank city on a request to
+    plan, or one naming a city other than the saved one, is still refused (#3006 review: it published the old city).
+    Returns True if dropped."""
     city=value.get('city')if type(value)is dict else None
-    if type(city)is not dict:return False
-    if all(type(city.get(key))is str and city[key].strip()for key in('query','quote')):return False
+    if type(city)is not dict or value.get('intent')not in('consult','discuss')or value.get('planning_request_index')is not None:
+        return False
+    query,quote=city.get('query'),city.get('quote')
+    def blank(v):return v is None or(type(v)is str and not v.strip())
+    if not(blank(query)or blank(quote)):return False
+    if not blank(query):
+        stored=((saved or{}).get('city')or{}).get('value')or{}
+        if type(query)is not str or query!=stored.get('query'):return False
     value['city']=None
     return True
 
@@ -644,7 +652,7 @@ def parse_flow(raw,turns,refs,message_id,previous,*,schema=FlowIntake,memory_off
         import logging
         logging.getLogger('cj_usage.audit').info('LIO_INTAKE_EMPTY_SOURCE_DROPPED message_id=%s count=%s duration_restored=%s',
             message_id,emptied,restored)
-    if _drop_blank_city(value):
+    if _drop_blank_city(value,None if previous is None else previous.get('facts')):
         import logging
         logging.getLogger('cj_usage.audit').info('LIO_INTAKE_BLANK_CITY_DROPPED message_id=%s',message_id)
     rebound=rebind_sources(value,turns,memory_offset=memory_offset)
