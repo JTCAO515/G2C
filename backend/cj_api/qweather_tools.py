@@ -106,6 +106,16 @@ def _alert(row):
         out['expires_at'] = _when(row['expireTime'])
     if row.get('messageType'):
         out['message_type'] = _text(row['messageType']['code'])
+    # A-4 (#2848): what the trip reminder needs to weigh an alert (colour, kind, start); absent upstream, absent here.
+    if type(row.get('color')) is dict and row['color'].get('code'):
+        out['color'] = _text(row['color']['code'], 20)
+    if type(row.get('eventType')) is dict and row['eventType'].get('code'):
+        out['event_code'] = _text(row['eventType']['code'], 20)
+        if row['eventType'].get('name'):
+            out['event_name'] = _text(row['eventType']['name'])
+    start = row.get('onsetTime') or row.get('effectiveTime')
+    if start:
+        out['starts_at'] = _when(start)
     return out
 
 

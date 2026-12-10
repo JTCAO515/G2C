@@ -122,6 +122,11 @@ def register_runtime_travel(app, auth, database, *, config_path=CONFIG, state=ST
             calls = _state(state / 'weather.sqlite')
             service = GuardedTravel(QWeather(host, weather_key), state / 'weather.payment-hold')
             register_weather(app, service=service, checker=admitted(), internal=roster, calls=calls)
+            # A-4 (#2848): the trip reminder read asks the same client, behind the same payment hold, counted in
+            # the same weather.sqlite against its own cap for the month (cj_trip.reminder_weather).
+            from cj_trip.local_reminder_read import register_weather_alerts
+            from cj_trip.reminder_weather import WeatherAlerts
+            register_weather_alerts(app, WeatherAlerts(service, calls))
         except (OSError, ValueError):
             LOGGER.warning('travel_provider_unavailable provider=%s', 'weather')
             register_weather(app)
