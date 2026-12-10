@@ -179,6 +179,9 @@ class HarnessState:
         prior = [turn for turn in turns if turn.message_id != current.message_id]
         masked, withheld = self._mask(scope, prior)
         before = set(prior)
+        # The turns whose text the mask replaced (a placeholder), before id_mask: their original was not handed over.
+        written = {turn.message_id: turn.text for turn in prior}
+        placeholders = {turn.message_id for turn in masked if turn.text != written.get(turn.message_id)}
         count = len(prior) - len(masked) + sum(1 for turn in masked if turn not in before)
         if self.id_mask is not None:
             masked = [replace(turn, text=self.id_mask(turn.text),
@@ -218,13 +221,9 @@ class HarnessState:
         # P-3 follow-up (#2643): the earlier originals and replies this RUN hands its models (the stretch as history,
         # the turns before it in the by-day summary), and the stored planning context (derived data) when one was read.
         shown = [turn for turn in (*laid.stretch, *laid.earlier) if turn.message_id != request.message_id]
-        # #2687: the host hands these to the Memory fence with every model call of the turn (`refs`). The same turns
-        # as the note above, a placeholder turn included: the fence and the record never disagree. With `withheld`
-        # nothing was handed over and this is ().
-        self._remember(self._shown, (scope, request.message_id), tuple(
-            dict(conversation_id=turn.conversation_id, generation=turn.generation, sequence=turn.sequence,
-                 message_id=turn.message_id, input_sha256=turn.input_sha256) for turn in shown))
-        note(request.run_id, originals=[turn.message_id for turn in shown],
+        # A placeholder turn's original was not handed over, so it is not noted (R's review of #2966: noting it would
+        # withhold every later reply that only saw the placeholder); its reply is None already.
+        note(request.run_id, originals=[turn.message_id for turn in shown if turn.message_id not in placeholders],
              replies=[turn.message_id for turn in shown if turn.reply is not None])
         if any(turn.conversation_id != current.conversation_id for turn in shown):
             # read_mask weighs a record against its own conversation only: a RUN handed another conversation's turns
@@ -232,6 +231,12 @@ class HarnessState:
             fail(request.run_id)
         if contexts:
             note_derived(request.run_id)
+        # #2687: the host hands these to the Memory fence with every model call of the turn (`refs`): the same turns as
+        # the note above, a placeholder turn included (the fence is the stricter side). With `withheld` nothing was
+        # handed over and this is (). Kept last, so a load that raised before here leaves no record (None).
+        self._remember(self._shown, (scope, request.message_id), tuple(
+            dict(conversation_id=turn.conversation_id, generation=turn.generation, sequence=turn.sequence,
+                 message_id=turn.message_id, input_sha256=turn.input_sha256) for turn in shown))
         _audit.info('LIO_HARNESS_STATE run_id=%s turns=%d stretch_turns=%d earlier_turns=%d forced=%s masked=%d '
                     'withheld=%s', request.run_id, len(prior), len(laid.stretch), len(laid.earlier), laid.forced, count,
                     withheld)

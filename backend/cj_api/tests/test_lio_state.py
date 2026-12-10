@@ -174,6 +174,25 @@ class Refs(unittest.TestCase):
         self.assertIn('(placeholder)', [t.text for t in state.history])
         self.assertEqual(sorted(port.refs(ask('m9')), key=lambda r: r['message_id']), [ref_of(other), ref_of(stopped), ref_of(kept)])
 
+    def test_a_placeholder_turn_is_a_reference_but_not_a_noted_original(self):
+        """R's review of #2966 (P2): the fence gets the placeholder turn's reference (stricter); the record does not
+        count its original as handed over, so a later reply that only saw the placeholder is not withheld for it."""
+        from cj_message import lio_context_given
+        stopped = Row('m3', T0, 'We eat halal', reply='Noted.')
+        kept = Row('m4', T0 + timedelta(minutes=1), 'Is it far?', reply='No.')
+
+        def masker(database, scope, turns):
+            return tuple(replace(t, text='(placeholder)', reply=None) if t.message_id == 'm3' else t for t in turns)
+        lio_context_given.forget('run-m9')
+        self.addCleanup(lio_context_given.forget, 'run-m9')
+        lio_context_given.begin('run-m9')
+        port = lio_state.HarnessState(FakeDatabase(chat(stopped, kept)), masker=masker)
+        port.load(ask('m9'))
+        self.assertEqual([r['message_id'] for r in port.refs(ask('m9'))], ['m3', 'm4'])
+        record = lio_context_given.parse_context(lio_context_given.take('run-m9', memory=False))
+        digest = lio_context_given.message_digest
+        self.assertEqual((record.originals, record.replies), (frozenset({digest('m4')}), frozenset({digest('m4')})))
+
     def test_nothing_handed_over_is_an_empty_tuple(self):
         rows = chat(Row('m1', T0 - timedelta(days=1), 'We eat halal'), Row('m2', T0, 'Is it far?'))
         withheld = lio_state.HarnessState(FakeDatabase(rows, clear=False))
