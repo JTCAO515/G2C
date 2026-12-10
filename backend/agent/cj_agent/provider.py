@@ -844,7 +844,7 @@ class MeteredDashScopeProvider:
             raise ProviderFailed('explicit source-bound exploration schema required')
         if exploration_schema_sha256 is not None and not exploration:
             raise ProviderFailed('unexpected exploration schema')
-        if structured_profile not in (None,'LIO-planning-intake.1','LIO-planning-intake.2','LIO-planning-intake.3','LIO-planning-intake.4','LIO-planning-intake.5','LIO-planning-intake.6','LIO-planning-intake.7','LIO-planning-intake.8','LIO-planning-intake.9',*exploration_profiles) or structured_profile is not None and (native_tools or system is None):
+        if structured_profile not in (None,'LIO-planning-intake.9',*exploration_profiles) or structured_profile is not None and (native_tools or system is None):
             raise ProviderFailed('explicit nationwide structured profile required')
         preview_format=None
         if discussion_preview_days is not None or discussion_preview_sha256 is not None:
@@ -939,27 +939,6 @@ class MeteredDashScopeProvider:
             elif structured_profile=='LIO-planning-intake.9':
                 from .lio_intake_optional_schema import response_format
                 body['response_format']=response_format(intake_source_index)
-            elif structured_profile=='LIO-planning-intake.8':
-                from .lio_intake_flow_schema import response_format
-                body['response_format']=response_format(intake_source_index)
-            elif structured_profile=='LIO-planning-intake.7':
-                from .lio_intake_facts_schema import response_format
-                body['response_format']=response_format(intake_source_index)
-            elif structured_profile=='LIO-planning-intake.6':
-                from .lio_intake_flat_schema import response_format
-                body['response_format']=response_format(intake_source_index)
-            elif structured_profile=='LIO-planning-intake.5':
-                from .lio_intake_start_schema import response_format
-                body['response_format']=response_format(intake_source_index)
-            elif structured_profile=='LIO-planning-intake.4':
-                from .lio_intake_modes_schema import response_format
-                body['response_format']=response_format(intake_source_index)
-            elif structured_profile=='LIO-planning-intake.3':
-                from .lio_intake_current_schema import response_format
-                body['response_format']=response_format(intake_source_index)
-            elif structured_profile=='LIO-planning-intake.2':
-                from .lio_intake_schema import RESPONSE_FORMAT
-                body['response_format']=RESPONSE_FORMAT
             else:body['response_format']={'type':'json_object'}
         if not self.supplier.strict_schema:
             if native_turn_profile!=M4_NATIVE_TURN_BUFFERED or wire_observer is not None:
