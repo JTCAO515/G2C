@@ -154,7 +154,9 @@ def check_account_mask(headers, database, auth, scope, manager, root):
     fence digests and message digests) with stops of its own. Each account's mask is read through the restricted role
     and again through a role that bypasses row security: equal, so only the statements' own scope conditions keep the
     accounts apart. The rows are written by the cluster's owner with triggers off (synthetic: the reply texts are
-    never read here). Timings are printed; one message past MAX_SCAN gives None."""
+    never read here). Timings are printed. One message past MAX_SCAN: each conversation is weighed on its own, as
+    before #3016 (B1 of #3023): the erased original still dropped, the origin still masked, and a record naming
+    another conversation not trusted."""
     from contextlib import contextmanager
     from datetime import datetime, timedelta, timezone
     import statistics
@@ -237,8 +239,8 @@ def check_account_mask(headers, database, auth, scope, manager, root):
         with psycopg.connect(**config) as connection:
             return connection.execute('SELECT count(*) FROM cj_message_receipt WHERE scope=%s', (owner,)).fetchone()[0]
 
-    def binding(owner, run='run-acct-now'):
-        return SimpleNamespace(scope=owner, run_id=run, conversation_id='acct-c00', generation='g1',
+    def binding(owner, run='run-acct-now', conversation='acct-c00'):
+        return SimpleNamespace(scope=owner, run_id=run, conversation_id=conversation, generation='g1',
                                message_sequence=10 ** 6)
 
     # Account A: MAX_SCAN messages besides the current one, the earlier real turns of this check included.
@@ -328,13 +330,38 @@ def check_account_mask(headers, database, auth, scope, manager, root):
     median, worst = timed(window)
     print(f'PERF #3016 read_mask messages={lio_memory_mask.MAX_SCAN} conversations=40+ events={events} '
           f'refs={len(window)} median_ms={median:.1f} max_ms={worst:.1f}', flush=True)
-    # One past MAX_SCAN: None, and the caller keeps the old rule.
+    # One past MAX_SCAN (B1 of #3023): each conversation weighed on its own, as the callers hand them (one call per
+    # conversation), as before #3016. The erased original is still dropped and the origin masked. A record naming
+    # another conversation is not trusted (no Memory record: the account stopped something, so withheld): acct-saw-erased
+    # (it saw c02's erased original; weighed within c04 nothing else would tell), acct-saw-origin, acct-spread and
+    # acct-clean (stricter than the account, as before #3016, when such a RUN was recorded incomplete). The two old-chain
+    # replies without a complete context record keep their own conversation's cutoff (none there): used, as before.
     add_bulk(1)
     write(scope, timeline[-1:])
-    assert lio_memory_mask.read_mask(database, binding(scope), window) is None
-    started = time.perf_counter()
-    lio_memory_mask.read_mask(database, binding(scope), window)
-    print(f'PASS #3016 past MAX_SCAN read_mask gives None ({(time.perf_counter() - started) * 1000:.1f} ms)', flush=True)
+    within_expected = dict(dropped={'acct-erased'}, masked={'acct-origin'},
+                           withheld={'acct-origin', 'acct-erased', 'acct-saw-origin', 'acct-saw-erased', 'acct-spread',
+                                     'acct-clean'})
+
+    def within(db):
+        result, laps = dict(dropped=set(), masked=set(), withheld=set()), []
+        for mid in specials:
+            started = time.perf_counter()
+            mask = lio_memory_mask.read_mask(db, binding(scope, conversation=placed[mid]['conversation_id']),
+                                             [placed[mid]])
+            laps.append((time.perf_counter() - started) * 1000)
+            assert mask is not None and mask.within_conversation is True, mid
+            for name in result:
+                result[name] |= set(getattr(mask, name))
+        return result, statistics.median(laps)
+
+    for db in (database, Unfenced()):
+        result, median = within(db)
+        assert result == within_expected, result
+    # And the account itself, read as the old chain's caller reads it (its own conversation): marked as well.
+    assert lio_memory_mask.read_mask(database, binding(scope), window).within_conversation is True
+    print(f'PASS #3016 past MAX_SCAN read_mask weighs each conversation as before #3016: erased original dropped, origin '
+          f'masked, a record naming another conversation not trusted (median {median:.1f} ms per conversation)',
+          flush=True)
     # Scaling, for the choice of MAX_SCAN: three times as many messages.
     first = len(timeline)
     add_bulk(2 * lio_memory_mask.MAX_SCAN)

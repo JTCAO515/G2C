@@ -307,7 +307,7 @@ class ContextGiven(unittest.TestCase):
         self.assertEqual((withheld.originals, withheld.replies), (frozenset(), frozenset()))
         self.assertTrue(self.taken(lio_state.HarnessState(FakeDatabase(rows))).derived)
 
-    def test_another_conversation_handed_to_the_models_makes_the_record_incomplete(self):
+    def test_another_conversation_handed_to_the_models_gets_a_complete_record(self):
         from cj_message.lio_context_given import begin, forget, take
         rows = chat(Row('m1', T0, 'Here'), Row('b2', T0, 'There', conversation='c2', sequence=1))
         forget('run-m9')

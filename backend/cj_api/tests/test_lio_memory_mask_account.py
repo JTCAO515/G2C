@@ -3,8 +3,9 @@
 The new chain's one timeline hands a RUN the turns of other conversations, and its record then names them. Here: an
 erased original or stopped origin of another conversation withholds the replies that saw it, the spread crosses
 conversations and does not depend on the order of the rows, a reply without a complete record keeps both cutoffs of
-the rule before records, an account past MAX_SCAN gives None, another account never counts, and with the switch off
-nothing changes. The SQL itself (real tables, the restricted role and a role that bypasses row security, timings) runs in
+the rule before records, an account past MAX_SCAN is weighed within one conversation as before #3016 (B1 of #3023:
+erased originals still dropped, a record naming another conversation not trusted, the new chain's RUN that saw another
+conversation recorded incomplete), another account never counts, and with the switch off nothing changes. The SQL itself (real tables, the restricted role and a role that bypasses row security, timings) runs in
 lio_memory_mask_pg.py."""
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
@@ -104,7 +105,20 @@ class AccountDb:
             runs = {x.mid: x.run for x in self.messages if x.scope == scope}
             return [(mid, value) for (s, mid), values in self.records.items() if s == scope and runs.get(mid, run) != run
                     for value in values]
+        # Past MAX_SCAN (B1 of #3023): the statements before #3016, of one conversation.
+        if sql.startswith('SELECT message_id,sequence,input_sha256 FROM cj_message_receipt WHERE scope=%s '
+                          'AND conversation_id=%s AND generation=%s AND sequence<%s'):
+            return [(x.mid, x.sequence, x.sha) for x in self.conversation(*params)]
+        if sql.startswith('SELECT m.message_id,e.value FROM cj_message_receipt m JOIN cj_run_event e USING(scope,run_id) '
+                          'WHERE m.scope=%s AND m.conversation_id=%s AND m.generation=%s AND m.sequence<%s '):
+            window = None if len(params) == 6 else set(params[4])
+            return [(x.mid, value) for x in sorted(self.conversation(*params[:4]), key=lambda x: x.sequence)
+                    if window is None or x.mid in window for value in self.records.get((x.scope, x.mid), ())]
         raise AssertionError(sql)
+
+    def conversation(self, scope, conversation, generation, before):
+        return [x for x in self.messages if (x.scope, x.conversation, x.generation) == (scope, conversation, generation)
+                and x.sequence < before]
 
 
 def binding(scope=A, conversation='c1', run=NOW):
@@ -190,6 +204,20 @@ class AcrossConversations(unittest.TestCase):
             self.assertIn(stop.mid, withheld, case)
 
 
+class UnreadableOrigin(unittest.TestCase):
+    def test_an_origin_reference_without_its_conversation_or_generation_gives_none(self):
+        # Review of #3023, nit 2: checked while it is read, so it is unreadable (None), never a KeyError.
+        a1 = Message('a1', 'c1', 1, at(0))
+        for missing in ('conversation_id', 'generation'):
+            db = AccountDb([a1], items={(A, 'x'): 'disabled'}, origins=[(A, 'x', [a1])])
+            ref = a1.ref()
+            del ref[missing]
+            db.origins = [(A, 'x', [SimpleNamespace(ref=lambda ref=ref: ref)])]
+            with self.assertLogs('cj_usage.audit', logging.INFO) as logs:
+                self.assertIsNone(m.read_mask(db, binding(), refs(a1)))
+            self.assertEqual(logs.output, ['INFO:cj_usage.audit:LIO_MEMORY_MASK_UNAVAILABLE run_id=run-now error=ValueError'])
+
+
 class WithoutACompleteRecord(unittest.TestCase):
     """A RUN #2966 recorded incomplete (it saw other conversations) and an old record (no context record) both keep
     the rule before records: from the first stop of its own conversation on (by sequence) and from the time the worker
@@ -228,40 +256,91 @@ class WithoutACompleteRecord(unittest.TestCase):
 
 
 class ScanLimit(unittest.TestCase):
+    """B1 of #3023 (总控 1014): past MAX_SCAN the account is not read again; each conversation is weighed on its own as
+    before #3016. Erased originals are still dropped (never handed to the publication fence), stopped origins masked."""
+
     def setUp(self):
         self.original = m.MAX_SCAN
         self.addCleanup(setattr, m, 'MAX_SCAN', self.original)
         self.messages = [Message('a%d' % i, 'c1', i, at(i)) for i in range(1, 4)] + \
                         [Message('b%d' % i, 'c2', i, at(i)) for i in range(1, 4)]
 
-    def test_the_limit_counts_the_whole_account_and_past_it_gives_none(self):
+    def test_the_limit_counts_the_whole_account_and_past_it_weighs_one_conversation(self):
         current = Message('a4', 'c1', 4, at(9), run=NOW)
-        db = AccountDb([*self.messages, current], records={(A, x.mid): [seen()] for x in self.messages})
+        db = AccountDb([*self.messages, current], fenced=[self.messages[0]], items={(A, 'x'): 'disabled'},
+                       origins=[(A, 'x', [self.messages[1]])], records={(A, x.mid): [seen()] for x in self.messages})
         m.MAX_SCAN = 6     # every conversation is under it, the account is at it; the current message does not count
-        self.assertEqual(m.read_mask(db, binding(), refs(*self.messages[:3])).withheld, frozenset())
+        account = m.read_mask(db, binding(), refs(*self.messages[:3]))
+        self.assertEqual((account.dropped, account.masked, account.withheld, account.within_conversation),
+                         ({'a1'}, {'a2'}, {'a1', 'a2'}, False))
         m.MAX_SCAN = 5
         db.statements.clear()
         with self.assertLogs('cj_usage.audit', logging.INFO) as logs:
-            self.assertIsNone(m.read_mask(db, binding(), refs(*self.messages[:3])))
-        self.assertEqual(logs.output, ['INFO:cj_usage.audit:LIO_MEMORY_MASK_UNAVAILABLE run_id=run-now error=scan_limit'])
-        # One row past the limit is read, and nothing else after it.
-        self.assertEqual([(sql, params) for sql, params in db.statements if sql == m._RECEIPTS],
+            mask = m.read_mask(db, binding(), refs(*self.messages[:3]))
+        self.assertEqual(logs.output, ['INFO:cj_usage.audit:LIO_MEMORY_MASK_WITHIN_CONVERSATION run_id=run-now reason=scan_limit'])
+        # The same here: the erased original dropped, the origin masked, the reply after the cutoff kept (its record
+        # names c1's own messages only), and the mask marked.
+        self.assertEqual((mask.dropped, mask.masked, mask.withheld, mask.within_conversation),
+                         ({'a1'}, {'a2'}, {'a1', 'a2'}, True))
+        # One row past the limit is read once; after it only c1's own messages, never the account again.
+        self.assertEqual([(sql, params) for sql, params in db.statements if sql in (m._RECEIPTS, m._RECORDS)],
                          [(m._RECEIPTS, (A, NOW, 6))])
-        self.assertEqual(db.statements[-1][0], m._RECEIPTS)
+        for sql, params in db.statements:
+            if 'cj_message_receipt' in sql and sql != m._RECEIPTS:
+                self.assertEqual(params[:3], (A, 'c1', 'g'), sql)
 
-    def test_past_the_limit_the_new_chain_sends_nothing_earlier_and_the_old_rule_holds(self):
-        from cj_api import lio_harness_host as host
-        from cj_api.lio_harness.history import Turn
+    def test_past_the_limit_the_result_is_the_one_before_3016(self):
+        # Before #3016 a conversation of more than MAX_SCAN messages kept the old rule for the window only; under it,
+        # every earlier record of the conversation counts. Both, now when the account is past MAX_SCAN.
+        current = Message('a4', 'c1', 4, at(9), run=NOW)
+        db = AccountDb([*self.messages, current], items={(A, 'x'): 'disabled'}, origins=[(A, 'x', [self.messages[1]])],
+                       records={(A, 'a1'): [given(), seen()], (A, 'a2'): [given(), seen('a1')],
+                                (A, 'a3'): [given(), seen('a1', replies=['a2'])]})
+        m.MAX_SCAN = 4     # c1 (3 earlier messages) is under it: its records count; a3 saw a2's withheld reply
+        self.assertEqual(m.read_mask(db, binding(), refs(*self.messages[:3])).withheld, {'a2', 'a3'})
+        m.MAX_SCAN = 2     # c1 too is past it: the window's Memory records and c1's cutoff (a2) only
+        self.assertEqual(m.read_mask(db, binding(), refs(*self.messages[:3])).withheld, {'a2', 'a3'})
+        db.records[A, 'a3'] = [given(), seen('a1')]
+        m.MAX_SCAN = 4
+        self.assertEqual(m.read_mask(db, binding(), refs(*self.messages[:3])).withheld, {'a2'})
+
+    def test_past_the_limit_a_record_naming_another_conversation_is_not_trusted(self):
+        # c2's b1 is erased; a1 (c1) saw b1's words, a2 saw a1's original only, a3 saw b2's reply. Weighed within c1
+        # nothing tells whether b1 was erased or b2's reply withheld, so a1's and a3's records are read as incomplete
+        # (as #2966 wrote them before #3016): the account stopped something, so the rule before records holds them.
+        current = Message('a4', 'c1', 4, at(9), run=NOW)
+        db = AccountDb([*self.messages, current], fenced=[self.messages[3]],
+                       records={(A, 'a1'): [seen('b1')], (A, 'a2'): [seen('a1')], (A, 'a3'): [seen(replies=['b2'])],
+                                (A, 'b2'): [seen()]})
+        m.MAX_SCAN = 6
+        self.assertEqual(m.read_mask(db, binding(), refs(*self.messages[:3])).withheld, {'a1'})   # the account: exact
         m.MAX_SCAN = 5
-        db = AccountDb(self.messages, items={(A, 'x'): 'disabled'})
+        mask = m.read_mask(db, binding(), refs(*self.messages[:3]))
+        self.assertEqual((mask.withheld, mask.within_conversation), ({'a1', 'a3'}, True))
+        # c2's own turns, for the same RUN: the erased original is dropped all the same (b3 has no record at all).
+        mask = m.read_mask(db, binding(conversation='c2'), refs(*self.messages[3:]))
+        self.assertEqual((mask.dropped, mask.withheld), ({'b1'}, {'b1', 'b3'}))
+
+    def test_past_the_limit_the_new_chain_masks_each_conversation_and_records_the_run_incomplete(self):
+        from cj_api import lio_harness_host as host
+        from cj_api import lio_state
+        from cj_api.lio_harness.history import Turn
+        db = AccountDb(self.messages, fenced=[self.messages[3]], items={(A, 'x'): 'disabled'})
         turns = tuple(Turn(x.conversation, x.generation, x.sequence, x.mid, x.run, x.sha, x.taken, 'text', 'completed',
-                           'reply') for x in self.messages)
+                           'reply') for x in self.messages if x.mid != 'b1')
         with mock.patch.dict(os.environ, {'CJ_LIO_MEMORY_MASK': 'on'}):
             token = host._LOADING.set((binding(), 'en'))
             try:
-                self.assertIsNone(host.memory_masker(db, A, turns))
+                m.MAX_SCAN = 6
+                account = host.memory_masker(db, A, turns)
+                m.MAX_SCAN = 5
+                within = host.memory_masker(db, A, turns)
             finally:
                 host._LOADING.reset(token)
+        self.assertNotIsInstance(account, lio_state.WithinConversation)
+        self.assertIsInstance(within, lio_state.WithinConversation)
+        # No record and the account stopped something: every reply withheld, every original still handed over.
+        self.assertEqual([(t.message_id, t.reply) for t in within], [(t.message_id, None) for t in turns])
 
 
 class AnotherAccount(unittest.TestCase):
@@ -353,6 +432,25 @@ class OneTimeline(unittest.TestCase):
         self.assertIsNotNone(record)
         both = {message_digest('m1'), message_digest('b2')}
         self.assertEqual((record.originals, record.replies, record.derived), (both, both, False))
+
+    def test_past_the_scan_limit_a_run_handed_another_conversation_is_recorded_incomplete(self):
+        # B1 of #3023: a masker that weighed each conversation on its own (WithinConversation) cannot vouch for what
+        # the RUN saw of another conversation; within its own conversation only, the record stays complete.
+        from cj_api import lio_state
+        from cj_message.lio_context_given import begin, forget, parse_context, take
+        from test_lio_state import FakeDatabase, Row, ask, chat
+        within = lambda db, scope, turns: lio_state.WithinConversation(turns)
+        cases = ((chat(Row('m1', at(0), 'Here'), Row('b2', at(1), 'There', conversation='c2', sequence=1)), within, False),
+                 (chat(Row('m1', at(0), 'Here')), within, True),
+                 (chat(Row('m1', at(0), 'Here'), Row('b2', at(1), 'There', conversation='c2', sequence=1)),
+                  lambda db, scope, turns: tuple(turns), True))
+        for rows, masker, complete in cases:
+            forget('run-m9')
+            begin('run-m9')
+            lio_state.HarnessState(FakeDatabase(rows, clear=False), masker=masker).load(ask('m9'))
+            value = take('run-m9', memory=False)
+            self.assertIn('"complete":%s' % ('true' if complete else 'false'), value)
+            self.assertIs(parse_context(value) is not None, complete)
 
 
 if __name__ == '__main__':

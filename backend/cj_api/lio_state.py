@@ -13,7 +13,8 @@ of docs/design/lio-harness-interfaces.md §3:
 * the Memory mask (#2643) is the R line's: `masker(database, scope, turns)` returns the masked turns, or None when it
   cannot decide or its switch is off. Then nothing earlier is sent when the account ever stopped or erased Memory
   (or that cannot be read): the old all-or-nothing rule only hid replies, and across conversations it would send an
-  erased original. `withheld` marks it.
+  erased original. `withheld` marks it. Turns it returns as `WithinConversation` were weighed within each turn's own
+  conversation only (the account is past read_mask's MAX_SCAN, B1 of #3023): see the last condition below.
 * an original under the erasure fence (`cj_memory_erasure_fence` kind `message`, the digest of its original reference)
   is never read into the history, whatever the mask says (#2717): erasure keeps `raw_input`, so its text is still in
   the receipt, and a history that carried it would make the publication fence refuse the whole turn. Read with the
@@ -38,7 +39,10 @@ write results. Conditions for #2687 when it wires the chain into the worker:
 * a RUN handed turns of another conversation gets a complete record like any other (#3016): read_mask weighs the whole
   account (every conversation's erased originals, stopped origins, records and withheld replies), so a reply that saw
   another conversation's turn is withheld exactly when that turn's original or reply is. Only when the masker cannot
-  decide (None) is nothing earlier sent (`withheld`, above), and then nothing is noted.
+  decide (None) is nothing earlier sent (`withheld`, above), and then nothing is noted. Past read_mask's MAX_SCAN the
+  masker weighs each conversation on its own (`WithinConversation`), as before #3016, and cannot see another
+  conversation's erased originals or withheld replies: a RUN handed another conversation's turns under it is recorded
+  incomplete (`fail`), as every such RUN was before #3016, so it keeps the rule before records (B1 of #3023, 总控 1014).
 
 The hooks of other lines default to nothing until they land; #2687 passes the real ones when it wires the chain:
 `traveler_reader` (R-1), `trip_snapshot` / `trip_changes` (P4-d2, with `as_of` / `since` = stretch start),
@@ -58,7 +62,7 @@ from psycopg import Error as DatabaseError
 
 from cj_message.demo_dialogue import LIO_VERSION
 from cj_message.domain import Command, InvalidInput
-from cj_message.lio_context_given import note, note_derived
+from cj_message.lio_context_given import fail, note, note_derived
 from cj_strict_json import compact
 
 from .lio_assistant_context import _REPLY_ALLOWED
@@ -149,6 +153,11 @@ def _noted(entry):
     return f"Noted: {' '.join(entry.key.split())}: {' '.join(entry.text.split())}"
 
 
+class WithinConversation(tuple):
+    """A masker's turns, each weighed within its own conversation only (lio_memory_mask past MAX_SCAN, B1 of #3023):
+    a RUN handed another conversation's turns under it gets no complete record (`fail`)."""
+
+
 class HarnessState:
     def __init__(self, database, *, masker=None, traveler_reader=None, trip_snapshot=None, trip_changes=None,
                  write_reader=None, safety_extract=None, id_mask=None):
@@ -188,7 +197,7 @@ class HarnessState:
             _audit.info('LIO_HARNESS_STATE run_id=%s outcome=no_current_message', request.run_id)
             return TurnState()
         prior = [turn for turn in turns if turn.message_id != current.message_id]
-        masked, withheld = self._mask(scope, prior)
+        masked, withheld, within_conversation = self._mask(scope, prior)
         before = set(prior)
         # #2951: the turns handed on as they were written (not erased, not a mask placeholder), before id_mask.
         intact = {turn.message_id for turn in masked if turn in before}
@@ -247,6 +256,11 @@ class HarnessState:
         # withhold every later reply that only saw the placeholder); its reply is None already.
         note(request.run_id, originals=[turn.message_id for turn in shown if turn.message_id not in placeholders],
              replies=[turn.message_id for turn in shown if turn.reply is not None])
+        if within_conversation and any((turn.conversation_id, turn.generation)
+                                       != (current.conversation_id, current.generation) for turn in shown):
+            # B1 of #3023: masked within each conversation only (the account is past MAX_SCAN), so what this RUN saw
+            # of another conversation was not weighed against the whole account: no complete record.
+            fail(request.run_id)
         if contexts:
             note_derived(request.run_id)
         # #2687: the host hands these to the Memory fence with every model call of the turn (`refs`): the same turns as
@@ -291,20 +305,21 @@ class HarnessState:
         return rows, fenced
 
     def _mask(self, scope, prior):
-        """(turns to use, withheld). The R line's mask when it decides; otherwise all or nothing."""
+        """(turns to use, withheld, within one conversation). The R line's mask when it decides; otherwise all or
+        nothing."""
         if self.masker is not None and prior:
             masked = self.masker(self.database, scope, tuple(prior))
             if masked is not None:
-                return list(masked), False
+                return list(masked), False, isinstance(masked, WithinConversation)
         if not prior:
-            return [], False
+            return [], False, False
         try:
             with self.database.connect(scope) as db:
                 clear = db.execute('SELECT ' + _REPLY_ALLOWED,
                                    dict(scope=scope, digest=sha256(scope.encode()).hexdigest())).fetchone()[0]
         except DatabaseError:
             clear = False
-        return (list(prior), False) if clear else ([], True)
+        return (list(prior), False, False) if clear else ([], True, False)
 
     def _traveler(self, scope, started, updates):
         if self.traveler_reader is None:

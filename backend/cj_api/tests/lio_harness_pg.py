@@ -242,10 +242,41 @@ def check_harness(api, _headers, database, auth, _subject, _scope, memory, root)
         # turn): read_mask now weighs the whole account and HarnessState.load no longer calls `fail` across them.
         assert raw['complete'] is True, records
         assert parse_context(records[0]) is not None, records
+        if tag != 'cross':
+            continue
+        # B1 of #3023 (总控 1014): the same account past read_mask's MAX_SCAN (lowered to 1 here: two earlier messages).
+        # A third conversation: read_mask weighs each of the two earlier conversations on its own, as before #3016,
+        # and cannot see the other's erased originals or withheld replies, so this RUN, handed both conversations'
+        # turns, is recorded incomplete (HarnessState.load calls `fail`).
+        from cj_api import lio_memory_mask
+        before = len(packets)
+        pending[:] = [ANSWER]
+        third = mid + '-past-limit'
+        posted = api.post('/v2/lio/messages', headers=headers, content=encode(dict(
+            version='LIO-message.2', message_id=third, text='And the third day?', locale='en', new_conversation=True)))
+        assert posted.status_code == 200, posted.text
+        audit.lines.clear()
+        audit.masks.clear()
+        with patch.object(lio_memory_mask, 'MAX_SCAN', 1):
+            outcome, = process()
+        assert outcome.status == 'completed' and pending == [] and len(packets) == before + 1, (outcome.status, pending)
+        contents = [m['content'] for m in packets[-1]['messages'][1:]]
+        assert QUESTION in contents and 'And the second day?' in contents and 'And the third day?' in contents, contents
+        late = worker._binding(worker.messages.query(third).receipt)
+        assert len({late.conversation_id, again.conversation_id, cid}) == 3
+        masks = [line for line in audit.masks if line.startswith('LIO_MEMORY_MASK')]
+        assert masks.count(f'LIO_MEMORY_MASK_WITHIN_CONVERSATION run_id={late.run_id} reason=scan_limit') == 2, masks
+        assert not any('UNAVAILABLE' in line or 'STALE' in line for line in masks), masks
+        records = given_records(database, scope, late.run_id)
+        assert [value.split(':', 1)[0] + ':' for value in records] == [CONTEXT_EFFECT], records
+        raw = json.loads(records[0].removeprefix(CONTEXT_EFFECT))
+        assert raw['complete'] is False and parse_context(records[0]) is None, records
+        assert raw['originals'] == sorted([message_digest(mid), message_digest(second)]), records
     logging.getLogger('cj_usage.audit').removeHandler(audit)
     print('PASS new Lio chain through the real worker: answered, tool round, program reply, cut-off output unknown; off, unlisted and a RUN on a bound registry stay on the old chain; '
           'with the Memory mask on it answers, hands the earlier turn over under the mask and records what it handed (no Memory record); '
-          'an earlier conversation\'s turn is in the next conversation\'s input, recorded complete (#3016)',
+          'an earlier conversation\'s turn is in the next conversation\'s input, recorded complete (#3016), and recorded '
+          'incomplete once the account is past MAX_SCAN and each conversation is weighed on its own (#3023 B1)',
           flush=True)
 
 

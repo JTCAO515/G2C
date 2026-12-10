@@ -49,6 +49,9 @@ class Db:
         if sql.startswith('SELECT m.message_id,m.conversation_id,m.generation,m.sequence,m.input_sha256,r.expires_at'):
             # The account's messages (#3016): here one conversation, taken by the worker in sequence order.
             return [(mid, 'c', 'g', int(mid[1:]), '0' * 64, int(mid[1:])) for mid in self.receipts]
+        if sql.startswith('SELECT message_id,sequence,input_sha256 FROM cj_message_receipt'):
+            # Past MAX_SCAN (B1 of #3023): the conversation's own messages, as before #3016.
+            return [(mid, int(mid[1:]), '0' * 64) for mid in self.receipts]
         if 'origin_refs' in sql:
             return [(json.dumps([ref(mid) for mid in mids]),) for item, mids in self.origins.items()
                     if self.items.get(item) in ('disabled', 'withdrawn')]
@@ -255,9 +258,12 @@ class ContextRecords(unittest.TestCase):
         original = m.MAX_SCAN
         try:
             m.MAX_SCAN = 3
-            # #3016 停点 6 总控 1004 批准: past MAX_SCAN (counted over the account) read_mask gives None and
-            # the caller keeps the old rule (was: a Mask with the old rule for the window only).
-            self.assertIsNone(m.read_mask(db, BINDING, REFS))
+            # #3016 停点 6 总控 1004、1014 批准: past MAX_SCAN (now counted over the account) the result is the one
+            # before #3016, weighed within this conversation: the very value asserted before (the old rule for the
+            # window only), and the Mask says it was weighed so (B1 of #3023).
+            self.assertEqual(m.read_mask(db, BINDING, REFS).withheld, {'m2', 'm3', 'm4'})
+            mask = m.read_mask(db, BINDING, REFS)
+            self.assertEqual((mask.dropped, mask.masked, mask.within_conversation), (frozenset(), {'m2'}, True))
         finally:
             m.MAX_SCAN = original
         self.assertEqual(m.read_mask(db, BINDING, REFS).withheld, {'m2'})
