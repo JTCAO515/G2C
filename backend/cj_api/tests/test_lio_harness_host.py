@@ -432,6 +432,25 @@ class Tools(unittest.TestCase):
         self.assertEqual(len(dispatched), 7)
         self.assertEqual(worker.operations[-1][2].messages[-1]['content'], host.TOO_MANY_LOOKUPS)
 
+    def test_two_calls_that_ask_the_same_once_normalised_are_one_lookup(self):
+        """#2814 review R-4: the place search runs with the confirmed city whatever city the model wrote, so these two
+        are the same lookup; the second is told so and nothing more is metered."""
+        from cj_api.lio_harness import loop
+        place = dict(query={}, outcome='found', places=[], routes=[], source=None)
+        script = [[call('place_search', dict(keyword='bund', city='310000', page=1, page_size=5), id='c1'),
+                   call('place_search', dict(page_size=5, page=1, city='110000', keyword='bund'), id='c2')],
+                  'Here is what I found.']
+        worker = Worker(script, city=SHANGHAI, tools_table={'tool.place': place})
+        run('How do I get to the Bund in Shanghai by metro?', worker)
+        dispatched = [key for key, registration, _ in worker.operations if registration.startswith('tool.')]
+        self.assertEqual(len(dispatched), 1)
+        self.assertEqual(worker.operations[-1][2].messages[-1]['content'], loop.ALREADY_LOOKED_UP)
+        # A call the host cannot normalise is just itself.
+        from cj_api.lio_harness.data import ToolCall
+        tools = host.WorkerTools(host._Run(worker, None, None), None, False)
+        broken = ToolCall('c3', 'place_search', '{"keyword": "bund"')
+        self.assertEqual(tools.query(broken), loop.query_of(broken))
+
     def test_the_tool_list_is_the_one_the_registered_exit_sends(self):
         worker = Worker(['ok'])
         tools = host.WorkerTools(host._Run(worker, None, None), None, False)
@@ -457,6 +476,24 @@ class FromTheProvider(unittest.TestCase):
         records.clear()
         run('What should I wear to a temple?', Worker(['ok']), trace=SimpleNamespace(record=records.append))
         self.assertEqual((records[0]['calls'][0]['prompt_tokens'], records[0]['calls'][0]['cache_hit_tokens']), (0, None))
+
+    def test_the_four_counts_are_the_providers_and_the_misses_are_what_the_cache_did_not_cover(self):
+        """#2814 review P2-U: input 100, cached 64, reasoning 7 was traced as 7 cache misses; it is 36."""
+        for usage, expected in ((dict(input_tokens=100, output_tokens=20, cached_tokens=64, reasoning_tokens=7), (100, 20, 64, 36)),
+                                (dict(input_tokens=100, output_tokens=20, reasoning_tokens=7), (100, 20, None, None)),
+                                (dict(input_tokens=100, output_tokens=20, cached_tokens=0), (100, 20, 0, 100))):
+            records = []
+            worker = Worker(['ok'])
+            stream = worker._registered_stream
+
+            def with_usage(binding, key, registration, argument, usage=usage, stream=stream, **options):
+                yield from stream(binding, key, registration, argument, **options)
+                argument.native_reply['usage'] = usage
+            worker._registered_stream = with_usage
+            run('What should I wear to a temple?', worker, trace=SimpleNamespace(record=records.append))
+            call = records[0]['calls'][0]
+            self.assertEqual(tuple(call[k] for k in ('prompt_tokens', 'completion_tokens', 'cache_hit_tokens', 'cache_miss_tokens')),
+                             expected, usage)
 
     def test_the_intents_effort_is_sent_only_with_the_switch_and_a_provider_that_takes_it(self):
         from dataclasses import dataclass, fields, make_dataclass
@@ -512,6 +549,20 @@ class FromTheProvider(unittest.TestCase):
         if not hasattr(provider, 'content_filtered'):
             with self.assertRaises(ProviderUnknown):
                 run('What should I wear to a temple?', Worker([withheld()]))
+
+
+    def test_a_turn_the_supplier_withheld_sends_no_memory_extraction(self):
+        """#2814 review (ninth round): the old chain's RUN ends unknown on a content filter and extracts nothing."""
+        error = ProviderUnknown('M4 model output incomplete')
+        error.content_filtered = True
+        sent = []
+        with mock.patch('cj_agent.provider.content_filtered', lambda e: getattr(e, 'content_filtered', None) is True,
+                        create=True):
+            worker = Worker([error])
+            worker.lio_memory = SimpleNamespace(extract=lambda worker, binding: sent.append(binding.run_id))
+            run('What should I wear to a temple?', worker)
+        self.assertEqual([kind for kind, _ in worker.events], ['text_delta', 'completed'])
+        self.assertEqual(sent, [])
 
 
 class Trace(unittest.TestCase):
@@ -603,6 +654,31 @@ class BackToTheOldChain(unittest.TestCase):
                                                   memory_intent=lambda request, state: 'memory_command'))
         self.assert_old_chain(outcome, worker)
         self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=declined:no_program intent=memory_command'])
+
+    def test_a_turn_the_old_planning_does_not_take_says_the_ordinary_path_answers(self):
+        """M-6 retirement batch 1 (#2657) waits for no turn answered by the old ordinary path: that path is told apart."""
+        class NotPlanning(Legacy):
+            def execute(self, *arguments):
+                super().execute(*arguments)
+                return None   # "this is not planning": the worker answers on its old ordinary path
+        worker = Worker([])
+        outcome, lines = logged(self, lambda: run('Plan 3 days in Shanghai for me', worker, NotPlanning()))
+        self.assertIsNone(outcome.result)
+        self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=declined:legacy_intent intent=trip_plan',
+                                 'LIO_LEGACY_PATH run_id=run-1 path=ordinary'])
+        # The switch off: the old chain as it was, no line of this chain.
+        with self.assertNoLogs('cj_usage.audit', 'INFO'):
+            run('Plan 3 days in Shanghai for me', Worker([]), NotPlanning(), enabled=False)
+
+    def test_a_memory_recogniser_that_raises_sends_the_turn_back(self):
+        """#2698 review P2-8, decided: the recogniser's error is not "no memory instruction" (a "please forget…" would be
+        answered by the model as an ordinary message); routing runs before any metered call, so the old chain answers."""
+        def broken(request, state):
+            raise RuntimeError('recogniser down')
+        worker = Worker([])
+        outcome, lines = logged(self, lambda: run('Please forget where I am staying.', worker, memory_intent=broken))
+        self.assert_old_chain(outcome, worker)
+        self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=error:RuntimeError intent=-'])
 
     def test_an_account_without_a_native_turn_or_the_nationwide_tools_goes_back(self):
         for options in (dict(buffered=False), dict(national=False), dict(fragments=b'runtime candidate text')):
@@ -854,6 +930,18 @@ class NotSwallowed(unittest.TestCase):
         legacy = Legacy()
         with self.assertRaises(BudgetUnknown):
             run('Will it rain in Shanghai tomorrow?', worker, legacy)
+        self.assertEqual(legacy.executed, [])
+
+    def test_a_place_service_without_permission_fails_the_run_with_its_audit_line(self):
+        """#2878: the old chain leaves LIO_TOOL_PROVIDER_DENIED before the RUN fails on Gaode's 10012; so does this one."""
+        from cj_agent.provider import ProviderFailed
+        place = dict(provider_code='10012')
+        worker = Worker([[call('place_search', dict(keyword='bund', city='310000', page=1, page_size=5))]], city=SHANGHAI,
+                        tools_table={'tool.place': place})
+        legacy = Legacy()
+        with self.assertLogs('cj_usage.audit', 'WARNING') as logs, self.assertRaises(ProviderFailed):
+            run('How do I get to the Bund in Shanghai by metro?', worker, legacy)
+        self.assertIn('LIO_TOOL_PROVIDER_DENIED run_id=run-1 code=10012 tool=place_search', logs.output[-1])
         self.assertEqual(legacy.executed, [])
 
     def test_an_error_before_the_context_is_read_but_of_the_never_swallowed_kind_is_raised(self):
