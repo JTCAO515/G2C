@@ -82,5 +82,61 @@ class Tables(unittest.TestCase):
         self.assertNotEqual(first, rich_check.undo_action_id('lio-plan-run-5c20'))
 
 
+EXAMPLES_2 = json.loads((CONTRACTS / 'lio-answer-rich-examples.2.json').read_text(encoding='utf-8'))
+RICH_2 = 'LIO-answer-rich.2'
+
+
+class RichTwo(unittest.TestCase):
+    """LIO-answer-rich.2 (#2836): rich.1 plus `show`, the new chain's catalogue cards."""
+
+    def test_every_valid_example_passes_and_every_invalid_one_fails(self):
+        valid, invalid = rich_check.run_examples(rich_check.EXAMPLES_2_PATH, RICH_2)
+        self.assertEqual((valid, invalid), (len(EXAMPLES_2['valid']), len(EXAMPLES_2['invalid'])))
+        doc = (CONTRACTS / 'LIO-ANSWER-RICH-V2.md').read_text(encoding='utf-8')
+        self.assertIn(f'examples ({valid} valid, {invalid} invalid)', doc)
+
+    def test_every_rule_has_a_negative_example(self):
+        names = ' | '.join(row['name'] for row in EXAMPLES_2['invalid'])
+        for rule in ('version 1 on a rich.2 poll', 'version only', 'no cards', 'five cards', 'kind twice', 'cards.2',
+                     'without version', 'as a list', 'extra key', 'unknown catalogue kind', 'without publisher',
+                     'without published_on', 'null', 'over 16384 bytes', 'http source', 'rich.1 rule still holds'):
+            self.assertIn(rule, names)
+
+    def test_a_rich_1_poll_never_takes_show(self):
+        show = next(row['rich']['show'] for row in EXAMPLES_2['valid'] if 'show' in row['rich'])
+        with self.assertRaises(Exception):
+            rich_check.check({'version': 'LIO-answer-rich.1', 'show': show}, 'a')
+        with self.assertRaises(Exception):
+            rich_check.check({'version': RICH_2, 'show': show}, 'a')  # accepts defaults to rich.1
+
+    def test_the_cards_are_what_the_server_writes_and_reads(self):
+        """Every card in a valid example passes the catalogue's own checks, and the effect the host writes reads back as
+        the same `show`."""
+        from dataclasses import dataclass
+        from cj_api.lio_harness import cards
+
+        @dataclass(frozen=True)
+        class Card:
+            kind: str
+            values: dict
+        shown = [row['rich']['show'] for row in EXAMPLES_2['valid'] if 'show' in row['rich']]
+        self.assertGreaterEqual(len(shown), 5)
+        self.assertEqual({card['kind'] for show in shown for card in show['cards']}, set(cards.KINDS))
+        for show in shown:
+            with self.subTest(show=show):
+                self.assertEqual(show['version'], cards.VERSION)
+                rows = [Card(card['kind'], {key: item for key, item in card.items() if key != 'kind'}) for card in show['cards']]
+                for row in rows:
+                    self.assertEqual(cards.check(row.kind, row.values), ())
+                self.assertEqual(cards.wire(cards.effect(rows)), show)
+
+    def test_the_catalogue_schema_is_referenced_not_copied(self):
+        from cj_api.lio_harness import cards
+        schema = json.loads((CONTRACTS / 'lio-answer-rich-schema.2.json').read_text(encoding='utf-8'))
+        catalogue = json.loads((ROOT / 'backend/cj_api/tests/lio_card_catalog.schema.v1.json').read_text(encoding='utf-8'))
+        self.assertEqual(schema['$defs']['show']['properties']['cards']['items'], {'$ref': catalogue['$id']})
+        self.assertEqual(schema['$defs']['show']['properties']['cards']['maxItems'], cards.MAX_CARDS)
+
+
 if __name__ == '__main__':
     unittest.main()
