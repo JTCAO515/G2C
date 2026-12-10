@@ -394,7 +394,7 @@ def has_key(value,name):
     return False
 
 def rich(phase):
-    # s-step68 step 2 (api: CJ_LIO_ANSWER_RICH=on and CJ_LIO_TRIP_AUTOSAVE unset). richpre runs before the switch,
+    # s-step68 step 2 (api: CJ_LIO_ANSWER_RICH=on, automatic save off; its switch is retired, #2657 batch 1). richpre runs before the switch,
     # richpost after it. The plain read (no accepts, no conversation_id: the seat's default conversation) is kept only as
     # sha256 and length; post must read the same bytes. Both phases check the accepts answers and that the rich.1 page
     # has no trip_receipt key at any depth (a key, not the words: an answer may mention them). Nothing else is printed.

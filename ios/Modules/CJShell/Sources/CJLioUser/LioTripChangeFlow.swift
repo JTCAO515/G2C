@@ -120,11 +120,24 @@ final class LioTripChangeFlow {
 
     var isBusy: Bool { status == .working }
 
-    /// Still being chosen: nothing was sent, or what was sent was not saved and may be sent again.
+    /// The proposal is no longer pending (expired, or decided elsewhere): nothing more can be sent from the card.
+    private(set) var ended = false
+
+    func end() { ended = true }
+
+    /// Showing the changes again before they are accepted (`.review`), while the proposal is still pending.
+    var isReviewing: Bool {
+        guard !ended, case .review = status else { return false }
+        return true
+    }
+
+    /// Still being chosen: nothing was sent, or what was sent was not saved and may be sent again (while the proposal
+    /// is still pending).
     var isChoosing: Bool {
+        guard !ended else { return false }
         switch status {
-        case nil, .failed?: !decisions.values.contains { $0 == .accepted || $0 == .notTaken }
-        default: false
+        case nil, .failed?: return !decisions.values.contains { $0 == .accepted || $0 == .notTaken }
+        default: return false
         }
     }
 
@@ -204,7 +217,7 @@ final class LioTripChangeFlow {
 
     /// The traveler looked at the changes again (`.review`) and still wants them.
     func acceptReviewed() async {
-        guard case .review = status, let pending, let confirmation = pending.confirmation else { return }
+        guard isReviewing, let pending, let confirmation = pending.confirmation else { return }
         status = .working
         settle(await journey.accept(proposalRef: proposalRef, opIDs: pending.ops.sorted(), confirmation: confirmation,
                                     actionID: pending.id))
@@ -334,6 +347,9 @@ final class LioTripChangeFlow {
     func line(title: String) -> String? {
         switch status {
         case nil, .working?: nil
+        case .failed? where ended, .review? where ended:
+            language.text("This suggestion has ended. Ask Lio again if you still want these changes.",
+                          "这条建议已经结束。还想这样改的话，请再问一次 Lio。")
         case .review?:
             language.text("Your trip changed since Lio suggested this. Look again before you accept.",
                           "Lio 提出修改之后，行程又变过了。请再看一遍再接受。")
@@ -355,6 +371,7 @@ final class LioTripChangeFlow {
     var tone: LioStatusTone? {
         switch status {
         case .saved?: .done
+        case .failed? where ended: .waiting
         case .failed?, .undoFailed?: .failed
         case .unknown?, .review?, .declined?, .undone?: .waiting
         case nil, .working?: nil

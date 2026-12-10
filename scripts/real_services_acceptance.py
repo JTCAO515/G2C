@@ -31,6 +31,8 @@ from cj_api.local_app import LocalDatabase,app_from_environment,scope_for,ISSUER
 from cj_api.local_run_context import load_run_context
 from cj_usage.authorization_budget import AuthorizationBudget,canonical
 import dev_auth,local_run_context,migrate,pg_suites,run_worker
+sys.path.append(str(ROOT))
+from eval.multiturn.amap_quota import allow_live_amap,live_amap_key,require_live_amap
 
 STATE=Path.home()/'.local/share/g2c/m4-real-services'
 ROUTE_KEYWORDS=('北海公园','恭王府')
@@ -260,7 +262,8 @@ def run_batch(*,resume_setup=False,verification=False,basic_verification=False,d
         if root.exists():raise ValueError('original_private_acceptance_cluster_exists')
         model=MeteredDashScopeProvider(DashScopeConfig(M4_BASE,M4_MODEL,keychain('g2c-dashscope')),budget)
         subject='m4-synthetic-real-services-coordinate1' if coordinate_diagnostic else 'm4-synthetic-real-services-geometry1' if geometry_diagnostic else 'm4-synthetic-real-services-route1' if route_diagnostic else 'm4-synthetic-real-services-diagnostic1' if diagnostic_verification else 'm4-synthetic-real-services-base1' if basic_verification else 'm4-synthetic-real-services-verify1' if verification else 'm4-synthetic-real-services'
-        services=RealServices(model,keychain('g2c-amap-web-key'),frozenset({subject}));tools=RealTools(services)
+        # 高德是现网那把：没有 --allow-live-amap 就停，有就和本机评测共用每天 100 次的计数（#2928）
+        services=RealServices(model,live_amap_key(keychain),frozenset({subject}));tools=RealTools(services)
         output=io.StringIO()
         try:
             with patch.dict(os.environ,pg_suites.clean_env(),clear=True),redirect_stdout(output):
@@ -338,8 +341,12 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('command',choices=('run','inspect','resume-setup','verify-native','verify-base-search','verify-diagnostics','verify-route','capture-route-geometry','capture-route-coordinate'))
     parser.add_argument('--prod',action='store_true',help='明确要用现网百炼密钥；除 inspect 外的命令都读钥匙串 g2c-dashscope')
+    parser.add_argument('--allow-live-amap',help='允许用现网高德 key 的批准记录（#2928）；除 inspect 外的命令都调高德')
     args=parser.parse_args()
     if args.command!='inspect' and not args.prod:parser.error('读现网百炼密钥要显式加 --prod（本机评测用 g2c-dashscope-eval，见 eval/multiturn/README.md）')
+    if args.command!='inspect' and not args.allow_live_amap:parser.error('调高德要显式加 --allow-live-amap <批准记录>（#2928，和本机评测共用每天 100 次）')
+    allow_live_amap(args.allow_live_amap)
+    if args.command!='inspect':require_live_amap()  # 写 INTENT、读百炼 key 之前就查高德额度，满了不占掉批次（#2941 审查）
     if args.command=='inspect':
         path=STATE/'acceptance.json'
         result=dict(batch=None if not path.exists() else json.loads(path.read_text()),attempts=AuthorizationBudget(STATE).inspect())

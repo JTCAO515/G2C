@@ -81,7 +81,7 @@ MODEL_SUPPLIER_KEYS=frozenset({'CJ_MODEL_PROVIDER','CJ_DEEPSEEK_API_KEY'})
 LIO_SWITCHES=frozenset({
     'CJ_LIO_PLAN_DEGRADED_SAVE','CJ_LIO_ANSWER_LAYOUT','CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON','CJ_LIO_TASKS',
     'CJ_LIO_ANSWER_RICH','CJ_LIO_ENTITIES','CJ_LIO_CARDS','CJ_LIO_MEMORY_CONSENT_REQUIRED','CJ_LIO_MEMORY_USED',
-    'CJ_LIO_PLAN_MEMORY','CJ_LIO_TRIP_AUTOSAVE','CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON','CJ_LIO_MEMORY_GUARD',
+    'CJ_LIO_PLAN_MEMORY','CJ_LIO_MEMORY_GUARD',
     'CJ_LIO_OPENING_FILTER','CJ_LIO_PRACTICAL_STANDALONE',
     # #2436: the Lab answer prompt v-71470e56 (worker; opened with DeepSeek, JT 12-07).
     'CJ_LIO_PROMPT_V2',
@@ -535,11 +535,9 @@ class Runtime:
                 candidates=lio_candidates(database,boundary,self.demo_subjects,self.typed_memory,scopes=title_scopes)
                 return LioMemoryCards(candidates.collection,candidates.current,read_present=candidates.messages_with_candidates)
 
+        # #2657 batch 1: automatic save is abandoned, so the v4 undo routes for its receipts are never registered
+        # (what CJ_LIO_TRIP_AUTOSAVE off gave).
         lio_undo_sources=None
-        if self.demo_subjects:
-            # #1994: the v4 undo routes for autosave receipts, only while CJ_LIO_TRIP_AUTOSAVE is on.
-            from cj_api.lio_trip_autosave import undo_sources
-            lio_undo_sources=undo_sources(database,self.typed_memory)
         app=create_local_app(conninfo_path=None,auth_dir=self.auth,database=database,run_context=self.context,
             confirmation_signer=signer,history_configuration=history,
             account_admission=True,needs_profile=needs_profile,message_subjects=message_subjects,
