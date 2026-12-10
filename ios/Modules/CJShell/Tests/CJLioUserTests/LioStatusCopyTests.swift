@@ -7,6 +7,22 @@ import Testing
 struct LioStatusCopyTests {
     /// The chat's trip card keeps its 已存 / SAVED seal; VoiceOver reads the table's "Trip saved" for it (§4). The card is
     /// iOS-only and generic, so the source is checked.
+    /// The trip plan page and the saved-trip card say the table's "Trip saved" (§4), the plan page with its detail
+    /// line; the old "Saved to Trips" is gone from both. iOS-only views, so the sources are checked.
+    @Test func theTripPagesSayTheSavedTitle() throws {
+        let sources = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/CJLioUser")
+        let plan = try String(contentsOf: sources.appendingPathComponent("LioItineraryTimelineView.swift"), encoding: .utf8)
+        let trips = try String(contentsOf: sources.appendingPathComponent("LioTripsView.swift"), encoding: .utf8)
+        #expect(plan.contains("Label(LioStatusCopy.title(.saved, language), systemImage: \"bookmark.fill\")"))
+        #expect(plan.contains("Text(LioStatusCopy.detail(.saved, language))"))
+        #expect(trips.contains("RunReadableText(text: LioStatusCopy.title(.saved, language) + language.text(\" · View\", \" · 查看\"))"))
+        for source in [plan, trips] {
+            #expect(!source.contains("Saved to Trips") && !source.contains("已保存到行程"))
+        }
+    }
+
     @Test func theChatTripCardSealReadsTheSavedTitle() throws {
         let sources = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
