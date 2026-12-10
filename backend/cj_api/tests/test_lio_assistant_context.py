@@ -1,4 +1,4 @@
-"""W2-2 (#1728): recent Lio replies join the answer context behind a switch; refs stay the same."""
+"""The shared reply reader and its Memory rule (W2-2, #1728; the CJ_LIO_ASSISTANT_CONTEXT switch was retired in #2657)."""
 import os
 import unittest
 from datetime import date
@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from cj_api import lio_assistant_context as context
-from cj_api.lio_assistant_context import interleave, shorten, assistant_context_enabled, read_replies
+from cj_api.lio_assistant_context import shorten, visible_replies
 
 
 def ref(mid):
@@ -14,39 +14,12 @@ def ref(mid):
 
 
 class AssistantContext(unittest.TestCase):
-    def test_switch_is_off_by_default_and_accepts_only_zero_or_one(self):
-        with patch.dict(os.environ, {}, clear=False):
-            os.environ.pop('CJ_LIO_ASSISTANT_CONTEXT', None)
-            self.assertFalse(assistant_context_enabled())
-        with patch.dict(os.environ, {'CJ_LIO_ASSISTANT_CONTEXT': '1'}):
-            self.assertTrue(assistant_context_enabled())
-        with patch.dict(os.environ, {'CJ_LIO_ASSISTANT_CONTEXT': 'true'}), self.assertRaises(ValueError):
-            assistant_context_enabled()
-
-    def test_replies_follow_their_own_traveler_turn_and_only_the_last_few(self):
-        texts = ('成都三天怎么玩', '第二天呢', '有什么吃的', '换成两天', '第二个推荐在哪')
-        refs = tuple(ref(f'm{index}') for index in range(1, 5))
-        replies = {'m1': '第一天看熊猫……', 'm2': '第二天去青城山', 'm3': '推荐钟水饺、龙抄手', 'm4': '   '}
-        history = [dict(role='system', content='MEMORY')]
-        messages = interleave(history, texts, refs, replies, turns=3)
-        self.assertEqual(messages, [
-            dict(role='system', content='MEMORY'),
-            dict(role='user', content='成都三天怎么玩'),
-            dict(role='user', content='第二天呢'), dict(role='assistant', content='第二天去青城山'),
-            dict(role='user', content='有什么吃的'), dict(role='assistant', content='推荐钟水饺、龙抄手'),
-            dict(role='user', content='换成两天'),
-            dict(role='user', content='第二个推荐在哪')])
-
     def test_long_replies_are_cut_with_an_ellipsis(self):
         self.assertEqual(shorten('短'), '短')
         long = '字' * 1000
         cut = shorten(long)
         self.assertEqual(len(cut), context.REPLY_CHARACTERS)
         self.assertTrue(cut.endswith('…'))
-
-    def test_misaligned_references_are_refused(self):
-        with self.assertRaises(ValueError):
-            interleave([], ('a', 'b'), (), {})
 
     def database(self, *, withdrawn=False, erased=False, paused=False, fail=False, calls=None):
         calls = [] if calls is None else calls
@@ -73,7 +46,7 @@ class AssistantContext(unittest.TestCase):
     def test_reader_returns_completed_text_per_message_in_this_conversation(self):
         calls = []
         binding = SimpleNamespace(scope='s', conversation_id='c', generation='g', message_sequence=5)
-        self.assertEqual(read_replies(self.database(calls=calls), binding, ['m1', 'm2']), {'m1': '你好，成都', 'm2': 'OK'})
+        self.assertEqual(visible_replies(self.database(calls=calls), binding, ['m1', 'm2']), {'m1': '你好，成都', 'm2': 'OK'})
         memory_sql, memory_params = calls[1]
         self.assertIn("status IN ('disabled','withdrawn')", memory_sql)
         self.assertIn('cj_memory_erasure_fence WHERE scope_digest=%(digest)s', memory_sql)
@@ -85,7 +58,7 @@ class AssistantContext(unittest.TestCase):
                        'm.message_id=ANY(%(ids)s)'):
             self.assertIn(clause, sql)
         self.assertEqual(params, dict(memory_params, conversation='c', generation='g', sequence=5, ids=['m1', 'm2']))
-        self.assertEqual(read_replies(self.database(), binding, []), {})
+        self.assertEqual(visible_replies(self.database(), binding, []), {})
 
     def test_no_reply_once_any_memory_was_paused_withdrawn_or_erased_or_unreadable(self):
         # Review of #1827: a reply may repeat a Memory item that was later stopped or erased.
@@ -93,7 +66,7 @@ class AssistantContext(unittest.TestCase):
         for state in (dict(withdrawn=True), dict(erased=True), dict(paused=True), dict(fail=True)):
             with self.subTest(**state):
                 calls = []
-                self.assertEqual(read_replies(self.database(calls=calls, **state), binding, ['m1']), {})
+                self.assertIsNone(visible_replies(self.database(calls=calls, **state), binding, ['m1']))
                 self.assertFalse(any('text_delta' in call[0] for call in calls if isinstance(call, tuple)))
 
 
@@ -105,23 +78,19 @@ class NationalAnswerContext(unittest.TestCase):
         planner.context = lambda binding, current, answer_only=False: ((*texts, current.text), refs, None)
         return planner
 
-    def test_switch_off_keeps_user_turns_only_and_on_adds_replies_with_the_same_refs(self):
-        import cj_api.local_lio_national as national
+    def test_without_dialogue_history_the_context_keeps_user_turns_only(self):
         refs = (ref('m1'),)
         planner = self.planner(('成都三天怎么玩',), refs)
         binding = SimpleNamespace(scope='s', conversation_id='c', generation='g', message_sequence=2)
         messages = [dict(role='system', content='MEMORY'), dict(role='user', content='第二天呢')]
-        with patch.dict(os.environ, {'CJ_LIO_ASSISTANT_CONTEXT': '0'}):
-            off, off_refs = planner.readonly_answer_context(binding, messages)
-        self.assertEqual(off, [messages[0], dict(role='user', content='成都三天怎么玩'), messages[1]])
-        with patch.dict(os.environ, {'CJ_LIO_ASSISTANT_CONTEXT': '1'}), \
-                patch.object(national, 'read_replies', return_value={'m1': '第一天看熊猫'}) as reader:
-            on, on_refs = planner.readonly_answer_context(binding, messages)
-        reader.assert_called_once_with(planner.database, binding, ['m1'])
-        self.assertEqual(on, [messages[0], dict(role='user', content='成都三天怎么玩'),
-                              dict(role='assistant', content='第一天看熊猫'), messages[1]])
-        self.assertEqual(on_refs, off_refs)
-
+        # The retired CJ_LIO_ASSISTANT_CONTEXT is no longer read: 1 adds no reply and never fails the answer.
+        for env in ({}, {'CJ_LIO_ASSISTANT_CONTEXT': '1'}, {'CJ_LIO_ASSISTANT_CONTEXT': 'true'}):
+            with self.subTest(env=env), patch.dict(os.environ, env):
+                if not env:
+                    os.environ.pop('CJ_LIO_ASSISTANT_CONTEXT', None)
+                off, off_refs = planner.readonly_answer_context(binding, messages)
+            self.assertEqual(off, [messages[0], dict(role='user', content='成都三天怎么玩'), messages[1]])
+            self.assertEqual(off_refs, refs)
 
 if __name__ == '__main__':
     unittest.main()
