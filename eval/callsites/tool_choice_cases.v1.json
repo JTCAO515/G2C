@@ -386,9 +386,10 @@
    "locale": "en",
    "city": "shanghai",
    "expect": [
-    "weather"
+    "weather",
+    "place_search"
    ],
-   "note": "routed to weather, which allows weather only; the umbrella half is answered from the forecast"
+   "note": "routed to weather, which may look places up since #3007: the forecast, a shop search, or both (E2 12-11 saw both models search)"
   },
   {
    "id": "m-02",
