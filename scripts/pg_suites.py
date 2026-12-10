@@ -1042,6 +1042,20 @@ def group_multiturn_local():
 GROUPS.update(multiturn_local=group_multiturn_local)
 
 
+def group_cleanup_complete_stable():
+    """#3031: a complete cleanup operation is final under registry drift; unfinished ones still latch."""
+    status = _fresh_runtime_check('cleanup_complete_stable', 55525, 'cj3031_stable',
+        f'/tmp/cj3031-stable-{os.getpid()}', 'backend/cleanup/tests/complete_stable_pg.py')
+    status |= _fresh_runtime_check('cleanup_complete_account', 55527, 'cj3031_account',
+        f'/tmp/cj3031-account-{os.getpid()}', 'backend/cj_api/tests/account_complete_drift_pg.py')
+    status |= _fresh_runtime_check('cleanup_complete_memory', 55529, 'cj3031_memory',
+        f'/tmp/cj3031-memory-{os.getpid()}', 'backend/memory_withdrawal/tests/erasure_complete_drift_pg.py')
+    return status
+
+
+GROUPS.update(cleanup_complete_stable=group_cleanup_complete_stable)
+
+
 # CI minutes per group: median of ci runs 45380910374, 45390074551 and 45418513962 on
 # 2026-11-24 (ubuntu-latest, eatmydata; the last one with two lanes per runner). Groups under 0.2
 # minutes are left to DEFAULT_MINUTES. Used only to balance --shard; every group still runs on

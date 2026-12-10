@@ -120,6 +120,10 @@ LIO_SWITCHES=frozenset({
     # #2633: a factual question inside an ongoing plan goes to the answer path (lio_planning_consult; worker only; only
     # '0' or '1', anything else fails the turn). Registered only: absent stays off.
     'CJ_LIO_PLANNING_CONSULT_ANSWER',
+    # R-0 #2660: memory commands answered by the program, "not saved" line and the one-time diet/mobility hint
+    # (lio_memory_commands; worker only; only 'off' or 'on', anything else fails the answer; needs CJ_LIO_MEMORY_GUARD=on,
+    # without it nothing is taken). Registered only: absent stays off.
+    'CJ_LIO_MEMORY_COMMANDS',
     # #2437: a consult that names a city has it resolved before the answer (lio_consult_city; worker only; only '0' or
     # '1', anything else fails the turn). Registered only: absent stays off.
     'CJ_LIO_CONSULT_CITY',
