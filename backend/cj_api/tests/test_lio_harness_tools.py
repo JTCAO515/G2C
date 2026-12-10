@@ -177,6 +177,41 @@ class SameAsTheOldPort(unittest.TestCase):
                 self.both(name, tools.EXAMPLES[name], dict(TABLE, **{registration: data}), CITY)
 
 
+class Query(unittest.TestCase):
+    """query(): what call() sends, normalised; the same value the host's WorkerTools.query gives for the raw call."""
+
+    def test_query_is_what_call_sends_and_what_the_host_computes(self):
+        for name in tools.NAMES:
+            for city in (CITY, None):
+                if city is None and name in tools.CITY_TOOLS:
+                    continue
+                with self.subTest(name=name, city=city):
+                    raw = ToolCall('c1', name, json.dumps(tools.EXAMPLES[name]))
+                    worker = Worker(tools_table=TABLE)
+                    ctx = context(worker, city=city)
+                    got = host_tools.query(name, tools.parse(raw), ctx)
+                    self.assertEqual(got, host.WorkerTools(ctx.run, city, False).query(raw))
+                    host_tools.call(name, tools.parse(raw), ctx)
+                    sent = worker.operations[0][2][0]
+                    self.assertEqual(got, (worker.operations[0][1].split('.', 1)[1],
+                                           json.dumps(sent, sort_keys=True, ensure_ascii=False, default=str)))
+
+    def test_the_same_lookup_written_differently_is_one_query(self):
+        ctx = context(Worker(tools_table=TABLE))
+        a = dict(start_date='2026-12-10', end_date='2026-12-11')
+        b = dict(end_date='2026-12-11', start_date='2026-12-10')
+        self.assertEqual(host_tools.query('weather', a, ctx), host_tools.query('weather', b, ctx))
+        self.assertEqual(host_tools.query('visitor_fact', dict(topic='payment'), ctx),
+                         host_tools.query('visitor_fact', tools.parse(ToolCall('c', 'visitor_fact', '{"city": null, "topic": "payment"}')), ctx))
+        self.assertNotEqual(host_tools.query('weather', a, ctx),
+                            host_tools.query('weather', dict(a, end_date='2026-12-12'), ctx))
+
+    def test_nothing_sent_is_no_query(self):
+        self.assertIsNone(host_tools.query('weather', tools.EXAMPLES['weather'], context(Worker(), city=None)))
+        self.assertIsNone(host_tools.query('place_route', dict(tools.EXAMPLES['place_route'], origin_coordinate='121.49'),
+                                           context(Worker())))
+
+
 class WhenItCannot(unittest.TestCase):
     """The four cases #2735 names: no confirmed city, wrong arguments, the provider failing, nothing found."""
 
