@@ -134,7 +134,7 @@ final class LioReminderBoard {
     // MARK: - Cards
 
     /// The kinds this build words on a card: the ones the server computes today.
-    static let cardKinds: Set<LioReminderKind> = [.bookingRelease, .closedDay]
+    static let cardKinds: Set<LioReminderKind> = [.bookingRelease, .closedDay, .weatherAlert]
 
     /// The cards to show: kinds not turned off, records not put away and not expired, sights the phone knows.
     func cards(scope: LioAttractionReminderScope, now: Date = .now) -> [LioReminderTrigger] {
@@ -142,8 +142,10 @@ final class LioReminderBoard {
         let settings = LioReminderSettingsStore(defaults: defaults, scope: scope).load()
         let dismissed = LioReminderCardChoices(defaults: defaults, scope: scope).dismissed
         return records.filter { trigger in
+            // A booking or closed-day card is about a sight this phone knows; a weather warning is about a place's
+            // weather and carries its own words.
             guard let kind = trigger.reminderKind, Self.cardKinds.contains(kind), settings.level(kind) != .off,
-                  trigger.rule != nil else { return false }
+                  kind == .weatherAlert ? trigger.weather != nil : trigger.rule != nil else { return false }
             return trigger.expiresAt > now && !dismissed.contains(trigger.dedupeKey)
         }
     }
@@ -265,6 +267,70 @@ enum LioReminderProfile {
     }
 }
 
+/// An official weather warning on a card (A-4 #2848, #2852): the kind and colour the server read, the warning's
+/// own Chinese headline and who issued it. Words are placeholders until JT settles them.
+struct LioWeatherWarning: Equatable, Sendable {
+    let event: String
+    let color: String
+    let headline: String
+    let issuer: String
+
+    func eventName(_ language: LioLanguage) -> String {
+        let names: [String: (String, String)] = [
+            "typhoon": ("typhoon", "台风"), "rainstorm": ("rainstorm", "暴雨"), "snowstorm": ("snowstorm", "暴雪"),
+            "cold_wave": ("cold wave", "寒潮"), "gale": ("gale", "大风"), "sandstorm": ("sandstorm", "沙尘暴"),
+            "high_temperature": ("high heat", "高温"), "lightning": ("lightning", "雷电"), "hail": ("hail", "冰雹"),
+            "fog": ("fog", "大雾"), "sand_dust": ("blowing sand", "沙尘"),
+        ]
+        let name = names[event] ?? ("weather", "天气")
+        return language.text(name.0, name.1)
+    }
+
+    /// The warning's level in words.
+    func levelName(_ language: LioLanguage) -> String {
+        let names: [String: (String, String)] = [
+            "yellow": ("Yellow warning", "黄色"), "amber": ("Amber warning", "琥珀色"), "orange": ("Orange warning", "橙色"),
+            "red": ("Red warning", "红色"), "purple": ("Purple warning", "紫色"), "black": ("Black warning", "黑色"),
+        ]
+        let name = names[color] ?? ("Weather warning", "")
+        return language.text(name.0, name.1)
+    }
+
+    func detail(_ language: LioLanguage) -> String {
+        let source = issuer == "QWeather" ? language.text("Via QWeather.", "经和风天气。")
+            : language.text("Issued by \(issuer), via QWeather.", "\(issuer)发布，经和风天气。")
+        return language.text("Official wording (Chinese): \(headline)\n\(source) Check the latest official warning.",
+                             "\(headline)\n\(source)请以气象部门的最新发布为准。")
+    }
+
+    /// What "Ask Lio" puts in the message box.
+    func draft(day: String, language: LioLanguage) -> String {
+        let date = LioAttractionBookingRule.day(day).map { LioAttractionReminder.visitText($0, language) } ?? day
+        return language.text("There is a weather warning for \(date): \(headline). How should I change my plan that day?",
+                             "\(date)有气象预警：\(headline)。我这天的行程要怎么调整？")
+    }
+
+    #if os(iOS)
+    var tint: Color {
+        switch color {
+        case "red", "purple", "black": LioTheme.vermilion
+        default: LioTheme.gold
+        }
+    }
+    #endif
+}
+
+extension LioReminderTrigger {
+    /// The warning a `weather_alert` record carries; nil for another kind or one without its kind and headline.
+    var weather: LioWeatherWarning? {
+        guard reminderKind == .weatherAlert, case .text(let event)? = facts["event"],
+              case .text(let headline)? = facts["headline"], !headline.isEmpty else { return nil }
+        var color = ""
+        if case .text(let value)? = facts["color"] { color = value }
+        return LioWeatherWarning(event: event, color: color, headline: headline, issuer: sources.first?.title ?? "QWeather")
+    }
+}
+
 extension LioTravelProfile {
     /// The current plan's trip on the server, when it has one (`source == .chat`; a template's id is the phone's own).
     var serverTrip: (id: String, version: Int64)? {
@@ -322,6 +388,7 @@ struct LioReminderCards: View {
     @Environment(\.lioReminderScope) private var scope
     @Environment(\.lioToolServices) private var services
     @Environment(\.openURL) private var openURL
+    @Environment(\.lioAskLioDraft) private var askDraft
     @LioNationalityBinding private var nationality: String
     /// The card whose "Not this kind again" waits for a yes, with how many reminders of the traveler's go with it.
     @State private var muting: (trigger: LioReminderTrigger, count: Int)?
@@ -354,6 +421,13 @@ struct LioReminderCards: View {
     private func card(_ trigger: LioReminderTrigger, board: LioReminderBoard, scope: LioAttractionReminderScope) -> some View {
         let words = LioReminderCardWords(trigger: trigger, language: language)
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            if let warning = trigger.weather {
+                // The level is written, the colour only repeats it.
+                Label(warning.levelName(language), systemImage: "exclamationmark.triangle.fill")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(warning.tint)
+                    .accessibilityIdentifier("lio.reminder-card.level")
+            }
             Text(words.title).font(.headline).foregroundStyle(LioTheme.ink)
             Text(words.detail).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -395,6 +469,14 @@ struct LioReminderCards: View {
             }
             .buttonStyle(.borderedProminent).tint(LioTheme.vermilion)
             .accessibilityIdentifier("lio.reminder-card.remind")
+        }
+        if let warning = trigger.weather, trigger.proposal.contains("review_change"), let askDraft {
+            // Only fills the message box; the traveler reads it and sends it, or not.
+            Button(language.text("Ask Lio how to adjust", "问 Lio 怎么调整")) {
+                askDraft(warning.draft(day: trigger.day, language: language))
+            }
+            .buttonStyle(.borderedProminent).tint(LioTheme.vermilion)
+            .accessibilityIdentifier("lio.reminder-card.ask")
         }
         if trigger.proposal.contains("dismiss") {
             Button(language.text("Got it", "知道了")) { board.dismiss(trigger, scope: scope) }
@@ -439,6 +521,11 @@ struct LioReminderCardWords: Equatable {
         let name = rule.map { $0.name(language) } ?? trigger.key
         let visit = LioAttractionBookingRule.day(trigger.day).map { LioAttractionReminder.visitText($0, language) } ?? trigger.day
         switch trigger.reminderKind {
+        case .weatherAlert?:
+            let warning = trigger.weather
+            title = language.text("\(warning?.levelName(language) ?? "Weather warning"): \(warning?.eventName(language) ?? "weather") on \(visit)",
+                                  "\(visit) \(warning?.levelName(language) ?? "")\(warning?.eventName(language) ?? "天气")预警")
+            detail = warning.map { $0.detail(language) } ?? ""
         case .closedDay?:
             title = language.text("\(name) is closed on \(visit)", "\(name) \(visit)闭馆")
             detail = language.text("Your trip has it on that day. Check the official rules and pick another day if you can.",
