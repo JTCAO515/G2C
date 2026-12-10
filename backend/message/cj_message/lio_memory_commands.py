@@ -162,9 +162,10 @@ def classify(text, locale='zh'):
 _MEMORY_PAGE = {'zh': '可以在「记忆」页查看和修改。', 'en': 'You can see and change them on the Memory page.'}
 REPLIES = {
     # #3063: no claim about what is stored. Items saved before consent was withdrawn stay readable and deletable on the
-    # Memory page; only their use stops.
-    ('list', 'not_granted'): {'zh': '记忆功能现在没有开启，所以我不会用到记忆里的内容。如果以前保存过偏好，可以在「记忆」页查看或删除；也可以在那里开启记忆。',
-                              'en': "Memory isn't on right now, so I'm not using anything in it. If you saved preferences before, you can see or delete them on the Memory page, and turn Memory on there."},
+    # Memory page; only their use stops. No place to turn Memory on is named: the Memory page has no such switch, and
+    # the Privacy page shows one only in builds with G2C_MEMORY_CONSENT_ENABLED.
+    ('list', 'not_granted'): {'zh': '记忆功能现在没有开启，所以我不会用到记忆里的内容。如果以前保存过偏好，可以在「记忆」页查看或删除。',
+                              'en': "Memory isn't on right now, so I'm not using anything in it. If you saved preferences before, you can see or delete them on the Memory page."},
     ('list', 'empty'): {'zh': '目前没有保存的偏好。' + _MEMORY_PAGE['zh'],
                         'en': "No preferences are saved yet. " + _MEMORY_PAGE['en']},
     ('list', 'unreadable'): {'zh': '我现在读不到你保存的偏好，请稍后再问，或者到「记忆」页查看。',

@@ -137,6 +137,9 @@ class Sentences(unittest.TestCase):
         self.assertIn('「记忆」页查看或删除', texts['zh'])
         self.assertIn("I'm not using anything in it", texts['en'])
         self.assertIn('see or delete them on the Memory page', texts['en'])
+        # The Memory page has no switch to turn Memory on (it is on the Privacy page, and only in some builds).
+        self.assertNotRegex(texts['zh'], r'「记忆」页开启|在那里开启')
+        self.assertNotRegex(texts['en'], r'(?i)turn (?:it|Memory) on')
 
     def test_a_saved_list_names_the_items_and_where_to_change_them(self):
         self.assertEqual(reply('list', 'zh', 'saved', ('慢节奏', '博物馆')),
