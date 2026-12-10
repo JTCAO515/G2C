@@ -8,6 +8,8 @@ jt-workbench/database.py; standalone (psycopg and the standard library only), be
   {"action":"open","role":R,"password":P}        R gets LOGIN and a SCRAM verifier computed here (never the text),
                                                  then one real login as R; if that fails R is closed again
   {"action":"close","role":R}                    R back to NOLOGIN PASSWORD NULL; its sessions are ended
+  {"action":"pool_memory","subjects":[S...],"single":S|null}
+                                                 read-only (#3019): Memory rows of the formal pool accounts, counts only
 
 `open` and `close` are driven by deploy/release-tools/s-signin-hk.py, which makes the password, writes the
 connection line into worker.env and never prints it. No credential, email, digest or row content is ever printed.
@@ -105,6 +107,81 @@ def readback(db):
     return out
 
 
+# #3019 (coordinator 993): Memory rows of the formal sign-in pool accounts, for C9's read-back before and after
+# CJ_SIGNIN_POOL_MEMORY_OFF. Counts only: never a text, an item id, a subject or a scope. The subjects come from
+# common.env's CJ_SIGNIN_POOL_SUBJECTS_JSON (s-signin-hk.py pool-memory reads it on the host).
+POOL_SUBJECT = re.compile(r'm4-synthetic-demo-[a-z0-9]{12}')   # == deploy/hk/plugin_roster.py POOL_SUBJECT
+MAX_POOL_SUBJECTS = 256
+# The application's account scope (cj_api.local_app ISSUER and scope_for): this tool runs standalone in the PG container
+# and cannot import it, so it is copied; deploy/tests/test_signin_pool_memory_count.py keeps the two equal.
+ISSUER = 'https://local.g2c.invalid'
+
+
+def scope_for(subject):
+    return 'local:' + ISSUER + ':' + subject
+
+
+ITEM_STATUSES = ('active', 'candidate', 'disabled', 'withdrawn')            # cj_memory_item.status (memory schema)
+JOB_STATES = ('pending', 'inflight', 'unknown', 'completed', 'cancelled', 'failed')   # cj_memory_history_job (0034)
+DECISIONS = ('confirm', 'reject')                                           # cj_memory_history_candidate_action (0037)
+# Every statement the count runs; all SELECT (a test checks), inside one READ ONLY transaction.
+POOL_MEMORY_SQL = dict(
+    sees_every_scope='SELECT rolsuper OR rolbypassrls FROM pg_roles WHERE rolname = current_user',
+    items='SELECT status, count(*) FROM public.cj_memory_item WHERE scope = ANY(%s) GROUP BY status',
+    jobs='SELECT state, count(*) FROM public.cj_memory_history_job WHERE scope = ANY(%s) GROUP BY state',
+    decisions=('SELECT operation, count(*) FROM public.cj_memory_history_candidate_action WHERE scope = ANY(%s) '
+               'GROUP BY operation'),
+    with_items='SELECT count(DISTINCT scope) FROM public.cj_memory_item WHERE scope = ANY(%s)',
+    with_any=('SELECT count(*) FROM (SELECT scope FROM public.cj_memory_item WHERE scope = ANY(%s) '
+              'UNION SELECT scope FROM public.cj_memory_history_job WHERE scope = ANY(%s) '
+              'UNION SELECT scope FROM public.cj_memory_history_candidate_action WHERE scope = ANY(%s)) AS s'))
+
+
+def _by(rows, names):
+    """{name: count} over the fixed names; any other value (none exists today) is counted as `other`, never shown."""
+    out = dict.fromkeys(names, 0)
+    for name, count in rows:
+        key = name if name in names else 'other'
+        out[key] = out.get(key, 0) + count
+    return out
+
+
+def _pool_group(db, scopes):
+    sql_ = POOL_MEMORY_SQL
+    return dict(accounts=len(scopes),
+                accounts_with_items=db.execute(sql_['with_items'], (scopes,)).fetchone()[0],
+                accounts_with_any_memory_row=db.execute(sql_['with_any'], (scopes, scopes, scopes)).fetchone()[0],
+                items=_by(db.execute(sql_['items'], (scopes,)).fetchall(), ITEM_STATUSES),
+                extraction_jobs=_by(db.execute(sql_['jobs'], (scopes,)).fetchall(), JOB_STATES),
+                decisions=_by(db.execute(sql_['decisions'], (scopes,)).fetchall(), DECISIONS))
+
+
+def _check_pool(subjects, single):
+    if (type(subjects) is not list or len(subjects) > MAX_POOL_SUBJECTS
+            or any(type(s) is not str or POOL_SUBJECT.fullmatch(s) is None for s in subjects)
+            or len(set(subjects)) != len(subjects)):
+        raise ValueError('pool roster of distinct pool subjects required')
+    if single is not None and (type(single) is not str or single not in subjects):
+        raise ValueError('single subject not in the pool roster')
+
+
+def pool_memory(db, subjects, single):
+    """Counts of the pool accounts' Memory rows. `single` (a subject on the roster, or None) is counted on its own and
+    left out of `others`; its name is never returned. Items are counted by status (a Lio suggestion is an item with
+    status `candidate`), extraction jobs by state, suggestion decisions by operation."""
+    _check_pool(subjects, single)
+    groups = {'pool': subjects} if single is None else {'single': [single],
+                                                        'others': [s for s in subjects if s != single]}
+    with db.transaction():
+        db.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+        db.execute("SET LOCAL statement_timeout = '30s'")
+        # FORCE RLS hides every row from a role that is neither superuser nor BYPASSRLS: refuse instead of counting 0.
+        if db.execute(POOL_MEMORY_SQL['sees_every_scope']).fetchone() != (True,):
+            raise RuntimeError('role does not see every scope')
+        counted = {name: _pool_group(db, [scope_for(s) for s in members]) for name, members in groups.items()}
+    return dict(version='G2C-signin-pool-memory-count.1', roster_accounts=len(subjects), groups=counted)
+
+
 def _gated(db, role):
     if role not in ROLES:
         raise ValueError('login-gated role required')
@@ -173,15 +250,20 @@ def close_login(db, role):
 
 
 def run(request, connect=operator):
-    if type(request) is not dict or request.get('action') not in ('readback', 'open', 'close'):
+    if type(request) is not dict or request.get('action') not in ('readback', 'open', 'close', 'pool_memory'):
         raise ValueError('explicit action required')
-    expected = {'readback': {'action'}, 'open': {'action', 'role', 'password'}, 'close': {'action', 'role'}}
+    expected = {'readback': {'action'}, 'open': {'action', 'role', 'password'}, 'close': {'action', 'role'},
+                'pool_memory': {'action', 'subjects', 'single'}}
     if set(request) != expected[request['action']]:
         raise ValueError('exact request required')
+    if request['action'] == 'pool_memory':
+        _check_pool(request['subjects'], request['single'])   # before any connection
     with connect() as db:
         _require_operator(db)
         if request['action'] == 'readback':
             return readback(db)
+        if request['action'] == 'pool_memory':
+            return pool_memory(db, request['subjects'], request['single'])
         if request['action'] == 'open':
             return open_login(db, request['role'], request['password'])
         return close_login(db, request['role'])
@@ -189,7 +271,8 @@ def run(request, connect=operator):
 
 if __name__ == '__main__':
     try:
-        print(json.dumps(run(json.loads(sys.stdin.read(4096))), sort_keys=True, separators=(',', ':')))
+        # 65536: a pool_memory request carries up to 256 subjects (#3019); every other request is far smaller.
+        print(json.dumps(run(json.loads(sys.stdin.read(65536))), sort_keys=True, separators=(',', ':')))
     except (psycopg.Error, OSError, ValueError, RuntimeError, KeyError) as error:
         # The message names the failed condition; psycopg errors are reduced to their class (no statement text).
         detail = type(error).__name__ if isinstance(error, psycopg.Error) else str(error)
