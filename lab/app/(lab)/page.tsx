@@ -79,7 +79,7 @@ export default async function Overview() {
       <section className="workbench-hero" aria-labelledby="workbench-title">
         <div>
           <h1 id="workbench-title">Lio Lab</h1>
-          <p>DeepSeek Flash 答题库里的题，Claude Opus 5.5 和千问 4 Max 打分并各写一份优化答案；你改好后存成标准答案。Harness 实验研究每类问题该注入什么。</p>
+          <p>DeepSeek Flash 答题库里的题，Claude Opus 5.5、千问 4 Max 和 GPT-6.2 Astra 打分并各写一份优化答案；你改好后存成标准答案。Harness 实验研究每类问题该注入什么。</p>
           <div className="actions">
             <Link href="/questions" className="button workbench-primary">题库与答题</Link>
             <Link href="/harness#inject" className="button">做注入实验</Link>

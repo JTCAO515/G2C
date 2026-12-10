@@ -54,7 +54,7 @@ export default async function SettingsPage() {
       </div>
 
       <h2>模型目录与运行名单</h2>
-      <p className="small muted">只有三个模型会被调用：DeepSeek Flash 答题；Claude Opus 5.5 和千问 4 Max 评审、出题、改提示词和写 Harness 报告。其他厂商的历史数据保留，但不再调用。</p>
+      <p className="small muted">只有四个模型会被调用：DeepSeek Flash 答题；Claude Opus 5.5 和千问 4 Max 评审、出题、改提示词和写 Harness 报告；GPT-6.2 Astra 只当评委。其他厂商的历史数据保留，但不再调用。</p>
       {keys.providers.map((provider) => (
         <section className="card model-provider" key={provider.id}>
           <h3>{provider.name}</h3>

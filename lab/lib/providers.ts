@@ -133,7 +133,7 @@ function key(p: Provider): string | undefined {
   return process.env[p.keyEnv] || (p.id === 'google' ? process.env.GEMINI_API_KEY : undefined);
 }
 
-export const ACTIVE_PROVIDERS: readonly ProviderId[] = ['deepseek', 'anthropic', 'dashscope'];
+export const ACTIVE_PROVIDERS: readonly ProviderId[] = ['deepseek', 'anthropic', 'dashscope', 'openai'];
 
 export function modelAllowed(model: string): boolean {
   const { provider, id } = splitModel(model);

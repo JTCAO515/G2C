@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, GEMINI_ARGON, GEMINI_CARBON, JUDGE_MODELS, QWEN_MAX, REPORT_REVIEWERS, modelRole, permitted } from '../lib/model-policy.ts';
+import { ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, COMPARISON_JURY, GEMINI_ARGON, GEMINI_CARBON, GPT_ASTRA, JUDGE_MODELS, QWEN_MAX, REPORT_REVIEWERS, modelRole, permitted } from '../lib/model-policy.ts';
 import { arkEndpoints, googleThinkingLevel, languageModel, modelAllowed, providerReady, thinkingFields, thinkingMode } from '../lib/providers.ts';
 
 test('ARK_ENDPOINTS maps model names to endpoints', () => {
@@ -32,7 +32,8 @@ test('retired providers cannot construct clients or enter the runtime roster', (
 });
 
 test('models that left the line-up on 2026-12-07 cannot be called; Claude goes through its own SDK', () => {
-  for (const model of ['hunyuan/hy4-flash', 'moonshot/kimi-k2.6', 'dashscope/qwen3.8-flash', GEMINI_CARBON, 'openai/gpt-6.2-astra']) {
+  // GPT-6.2 Astra left on 12-07 and came back as a judge on 12-10 (JT); Sol stays out.
+  for (const model of ['hunyuan/hy4-flash', 'moonshot/kimi-k2.6', 'dashscope/qwen3.8-flash', GEMINI_CARBON, 'openai/gpt-6.2-sol']) {
     assert.equal(modelAllowed(model), false, model);
   }
   assert.equal(modelAllowed(CLAUDE_OPUS), true);
@@ -70,13 +71,21 @@ test('the thinking mode label says what the provider really does', () => {
   assert.equal(thinkingMode('zhipu/glm-5.3', false, null), '默认思考（关不掉）');
 });
 
-test('Claude Opus 5.5 and Qwen 4 Max hold every evaluator role; Gemini no longer judges', () => {
+test('Claude Opus 5.5 and Qwen 4 Max hold every evaluator role, GPT-6.2 Astra only judges; Gemini no longer judges', () => {
   for (const purpose of ['generate', 'reflect', 'analyze', 'synthesize']) {
     assert.equal(modelRole(purpose), 'author');
     assert.ok(permitted(CLAUDE_OPUS, modelRole(purpose)));
     assert.ok(permitted(QWEN_MAX, modelRole(purpose)));
     assert.equal(permitted(GEMINI_CARBON, modelRole(purpose)), false);
+    assert.equal(permitted(GPT_ASTRA, modelRole(purpose)), false);
   }
+  assert.ok(permitted(GPT_ASTRA, 'judge'));
+  assert.equal(permitted(GPT_ASTRA, 'report_review'), false);
+  assert.equal(permitted(GPT_ASTRA, 'answer'), false);
+  assert.ok(modelAllowed(GPT_ASTRA));
+  // Controlled comparisons keep the two judges every earlier comparison round had.
+  assert.deepEqual([...COMPARISON_JURY], [CLAUDE_OPUS, QWEN_MAX]);
+  assert.ok(COMPARISON_JURY.every((model) => JUDGE_MODELS.includes(model)));
   assert.equal(modelRole('distill'), 'answer');
   assert.equal(permitted(GEMINI_ARGON, 'judge'), false);
   assert.ok(permitted(CLAUDE_OPUS, 'judge') && permitted(QWEN_MAX, 'judge'));

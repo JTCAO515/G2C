@@ -44,9 +44,9 @@ export const DEFAULT_SETTINGS = {
   // Set when the lab paused itself because a provider ran out of money; cleared when JT resumes.
   pauseReason: null as PauseReason | null,
   evaluatorPolicy: EVALUATOR_POLICY,
-  // Both judges score every answer: Claude Opus 5.5 and Qwen 4 Max. Each also writes an improved answer.
+  // Every judge scores every answer: Claude Opus 5.5, Qwen 4 Max and GPT-6.2 Astra. Each also writes an improved answer.
   judges: [...JUDGE_MODELS],
-  judgesPerRound: 2,
+  judgesPerRound: JUDGE_MODELS.length,
   // Kept at zero: reference models and format/depth trials no longer play (fields stay for old saved settings).
   refPerRound: 0,
   trialPerRound: 0,
