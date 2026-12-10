@@ -1451,7 +1451,8 @@ class AnswerChecks(unittest.TestCase):
         self.assertEqual([(check.key, check.mode) for check in verify.CHECKS], [
             ('not_empty', 'enforce'), ('write_claims', 'enforce'), ('no_internal_ids', 'enforce'), ('share_safe', 'enforce'),
             ('sourced', 'observe'), ('no_absolutes', 'observe'), ('invented_party', 'observe'), ('contract', 'observe'),
-            ('contract_labels', 'observe'), ('lost_passport_steps', 'observe')])
+            ('contract_labels', 'observe'), ('lost_passport_steps', 'observe'),
+            ('halal', 'observe'), ('diet_allergy', 'observe'), ('mobility', 'observe')])
         with self.assertRaises(ValueError):
             verify.Check('x', lambda *a: (), 'sometimes')
         # An observing check is traced with its mode and the sentence it would stop, and nothing is done about it.

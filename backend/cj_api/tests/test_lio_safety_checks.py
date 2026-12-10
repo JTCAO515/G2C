@@ -114,6 +114,45 @@ class NoConstraint(unittest.TestCase):
         self.assertIn('halal_pork_dish', found)
 
 
+class Registered(unittest.TestCase):
+    """Observe (stop 6, coordinator 998): a check that breaks is traced and the answer goes out as it is."""
+
+    def test_a_breaking_check_is_traced_and_changes_nothing(self):
+        from unittest import mock
+        from cj_api.lio_harness import verify
+        request = TurnRequest('run', 'account', 'message', '我们是穆斯林', 'zh', date(2026, 12, 10))
+        with mock.patch('cj_api.lio_harness.safety_checks._items', side_effect=RuntimeError('boom')):
+            ours = tuple(check for check in verify.CHECKS if check.key in ('halal', 'diet_allergy', 'mobility'))
+            results = verify.verify(Draft('推荐红烧肉。'), request, TurnState(), None, checks=ours)
+        by_key = {result.key: result for result in results}
+        self.assertEqual([p.code for p in by_key['halal'].problems], ['check_error'])
+        self.assertEqual(by_key['halal'].mode, 'observe')
+        self.assertEqual(verify.enforced(results), [])
+
+    def test_a_breaking_check_in_a_whole_turn(self):
+        from unittest import mock
+        from cj_api.lio_harness.testing import ports
+        from cj_api.lio_harness.turn import handle_turn
+        wired = ports(['推荐红烧肉。'])
+        request = TurnRequest('run', 'account', 'message', '我们是穆斯林，晚饭吃什么', 'zh', date(2026, 12, 10))
+        with mock.patch('cj_api.lio_harness.safety_checks._items', side_effect=RuntimeError('boom')):
+            result = handle_turn(request, wired)
+        self.assertEqual((result.trace['outcome'], len(wired.model.requests)), ('answered', 1))
+        fired = {c['key']: c for c in result.trace['attempts'][0]['checks'] if not c['passed']}
+        self.assertEqual(fired['halal'], dict(key='halal', passed=False, codes=['check_error'], mode='observe'))
+        self.assertEqual(result.reply.text, '推荐红烧肉。')
+
+    def test_registered_findings_are_observed_only(self):
+        from cj_api.lio_harness.testing import ports
+        from cj_api.lio_harness.turn import handle_turn
+        wired = ports(['推荐红烧肉。'])
+        request = TurnRequest('run', 'account', 'message', '我们是穆斯林，晚饭吃什么', 'zh', date(2026, 12, 10))
+        result = handle_turn(request, wired)
+        self.assertEqual((result.trace['outcome'], len(wired.model.requests)), ('answered', 1))
+        fired = {c['key']: c for c in result.trace['attempts'][0]['checks'] if not c['passed']}
+        self.assertIn('halal_pork_dish', fired['halal']['codes'])
+
+
 class Sentences(unittest.TestCase):
     def test_recommending(self):
         told = sentences('推荐A店。不建议去B店。Try the noodles. Avoid the stairs.')

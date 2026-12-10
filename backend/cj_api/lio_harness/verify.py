@@ -56,6 +56,10 @@ CHECKS = (
     Check('contract', checks.contract, 'observe'),
     Check('contract_labels', checks.contract_labels, 'observe'),
     Check('lost_passport_steps', safety_checks.lost_passport_steps, 'observe'),
+    # S-4b (#2984): recommended items against the traveler's constraints; observe until #2986 (stop 6: coordinator 998)
+    Check('halal', safety_checks.halal, 'observe'),
+    Check('diet_allergy', safety_checks.diet_allergy, 'observe'),
+    Check('mobility', safety_checks.mobility, 'observe'),
 )
 
 

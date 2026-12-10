@@ -87,21 +87,29 @@ def _items(draft, constraints):
 
 def _check(keys_of):
     def run(draft, request, state, route, cards):
-        from ..lio_safety_constraints import load
-        from .safety_items import item_problems
-        from .safety_profile import for_turn
-        constraints = load()
-        keys = keys_of(constraints, for_turn(request, state).keys)
-        if not keys:
-            return ()  # no constraint of this check: nothing to read
-        problems, seen = [], set()
-        for item in _items(draft, constraints):
-            for problem in item_problems(constraints, keys, item):
-                if (problem.code, problem.message) not in seen:
-                    seen.add((problem.code, problem.message))
-                    problems.append(problem)
-        return tuple(problems)
+        try:
+            return _run(keys_of, draft, request, state)
+        except Exception as error:  # noqa: BLE001 - an observing check never stops the answer (coordinator 998)
+            # Traced as this check's own code, so the trace shows it broke; observe does nothing about it.
+            return (Problem('check_error', 'The safety check could not run: ' + type(error).__name__ + '.'),)
     return run
+
+
+def _run(keys_of, draft, request, state):
+    from ..lio_safety_constraints import load
+    from .safety_items import item_problems
+    from .safety_profile import for_turn
+    constraints = load()
+    keys = keys_of(constraints, for_turn(request, state).keys)
+    if not keys:
+        return ()  # no constraint of this check: nothing to read
+    problems, seen = [], set()
+    for item in _items(draft, constraints):
+        for problem in item_problems(constraints, keys, item):
+            if (problem.code, problem.message) not in seen:
+                seen.add((problem.code, problem.message))
+                problems.append(problem)
+    return tuple(problems)
 
 
 halal = _check(lambda constraints, keys: tuple(key for key in keys if key in HALAL_FAMILY))
