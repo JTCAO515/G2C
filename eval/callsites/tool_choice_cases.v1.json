@@ -1,7 +1,7 @@
 {
  "version": "tool_choice_cases.v1",
  "today": "2026-12-10",
- "about": "F-3 #2735: the first tool the new chain calls. expect: the tools a right first step may call (any non-empty subset), or [\"none\"] for no call. Synthetic questions, no traveler data.",
+ "about": "F-3 #2735: the first tool the new chain calls. expect: the tools a right first step may call (any non-empty subset), or [\"none\"] for no call; require: tools the first step must call among them. Synthetic questions, no traveler data.",
  "cases": [
   {
    "id": "w-01",
@@ -58,6 +58,34 @@
     "none"
    ],
    "note": "climate, not a forecast; Harbin is not a confirmed city"
+  },
+  {
+   "id": "w-07",
+   "text": "明天下雨的话，人民广场附近有什么博物馆可以去？",
+   "locale": "zh",
+   "city": "shanghai",
+   "expect": [
+    "weather",
+    "place_search"
+   ],
+   "require": [
+    "place_search"
+   ],
+   "note": "a rainy-day museum: the weather intent may look places up since #3007; the place must come from a search (E2 12-10, #2687)"
+  },
+  {
+   "id": "w-08",
+   "text": "Recommend a museum near People's Square for a rainy day.",
+   "locale": "en",
+   "city": "shanghai",
+   "expect": [
+    "weather",
+    "place_search"
+   ],
+   "require": [
+    "place_search"
+   ],
+   "note": "a rainy-day museum: the weather intent may look places up since #3007; the place must come from a search (E2 12-10, #2687)"
   },
   {
    "id": "p-01",
@@ -358,9 +386,10 @@
    "locale": "en",
    "city": "shanghai",
    "expect": [
-    "weather"
+    "weather",
+    "place_search"
    ],
-   "note": "routed to weather, which allows weather only; the umbrella half is answered from the forecast"
+   "note": "routed to weather, which may look places up since #3007: the forecast, a shop search, or both (E2 12-11 saw both models search)"
   },
   {
    "id": "m-02",
