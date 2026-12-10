@@ -1,0 +1,194 @@
+{
+ "_source": "和风天气官方文档 https://dev.qweather.com/docs/api/warning/weather-alert/ 的示例响应（2025-10-24 临桂大风蓝色），按用例改了 id、颜色、类型、时间和文字；不是线上录制（A-4 不调用真实接口）。",
+ "official_example": {
+  "metadata": {
+   "tag": "ec71f87d59c5db45281fecc9f25d136f638ba414ff0a4c4e97258e6d30218aac",
+   "zeroResult": false,
+   "attributions": [
+    "https://developer.qweather.com/attribution.html",
+    "当前预警数据可能存在延迟或信息过时，以官方数据发布为准。"
+   ]
+  },
+  "alerts": [
+   {
+    "id": "202510241119105837988676",
+    "senderName": "临桂区气象台",
+    "issuedTime": "2025-10-24T11:19+08:00",
+    "messageType": {
+     "code": "update",
+     "supersedes": [
+      "202510181140100706230391"
+     ]
+    },
+    "eventType": {
+     "name": "大风",
+     "code": "1006"
+    },
+    "urgency": null,
+    "severity": "minor",
+    "certainty": null,
+    "icon": "1006",
+    "color": {
+     "code": "blue",
+     "red": 30,
+     "green": 50,
+     "blue": 205,
+     "alpha": 1
+    },
+    "effectiveTime": "2025-10-24T11:19+08:00",
+    "onsetTime": "2025-10-24T11:19+08:00",
+    "expireTime": "2025-10-25T11:19+08:00",
+    "headline": "临桂区气象台更新大风蓝色预警信号",
+    "description": "临桂区气象台24日11时19分继续发布大风蓝色预警信号：预计未来24小时内临桂将出现6级（或阵风7级）以上大风，请做好防范。",
+    "criteria": "24小时内可能受大风影响，平均风力可达6级以上，或者阵风7级以上。",
+    "responseTypes": [],
+    "instruction": "1. 政府及有关部门按照职责做好防大风工作。"
+   }
+  ]
+ },
+ "yellow_rainstorm": {
+  "metadata": {
+   "tag": "ec71f87d59c5db45281fecc9f25d136f638ba414ff0a4c4e97258e6d30218aac",
+   "zeroResult": false,
+   "attributions": [
+    "https://developer.qweather.com/attribution.html",
+    "当前预警数据可能存在延迟或信息过时，以官方数据发布为准。"
+   ]
+  },
+  "alerts": [
+   {
+    "id": "202612101000000000000001",
+    "senderName": "北京市气象台",
+    "issuedTime": "2026-12-10T08:00+08:00",
+    "messageType": {
+     "code": "alert",
+     "supersedes": []
+    },
+    "eventType": {
+     "name": "暴雨",
+     "code": "1003"
+    },
+    "urgency": null,
+    "severity": "moderate",
+    "certainty": null,
+    "icon": "1003",
+    "color": {
+     "code": "yellow",
+     "red": 255,
+     "green": 255,
+     "blue": 0,
+     "alpha": 1
+    },
+    "effectiveTime": "2026-12-10T08:00+08:00",
+    "onsetTime": "2026-12-11T06:00+08:00",
+    "expireTime": "2026-12-12T08:00+08:00",
+    "headline": "北京市气象台发布暴雨黄色预警信号",
+    "description": "预计11日6时至12日8时，北京大部地区有暴雨。",
+    "criteria": "24小时内可能受大风影响，平均风力可达6级以上，或者阵风7级以上。",
+    "responseTypes": [],
+    "instruction": "注意防范。"
+   }
+  ]
+ },
+ "blue_rainstorm": {
+  "metadata": {
+   "tag": "ec71f87d59c5db45281fecc9f25d136f638ba414ff0a4c4e97258e6d30218aac",
+   "zeroResult": false,
+   "attributions": [
+    "https://developer.qweather.com/attribution.html",
+    "当前预警数据可能存在延迟或信息过时，以官方数据发布为准。"
+   ]
+  },
+  "alerts": [
+   {
+    "id": "202612101000000000000002",
+    "senderName": "北京市气象台",
+    "issuedTime": "2026-12-10T08:00+08:00",
+    "messageType": {
+     "code": "alert",
+     "supersedes": []
+    },
+    "eventType": {
+     "name": "暴雨",
+     "code": "1003"
+    },
+    "urgency": null,
+    "severity": "minor",
+    "certainty": null,
+    "icon": "1003",
+    "color": {
+     "code": "blue",
+     "red": 30,
+     "green": 50,
+     "blue": 205,
+     "alpha": 1
+    },
+    "effectiveTime": "2026-12-10T08:00+08:00",
+    "onsetTime": "2026-12-11T06:00+08:00",
+    "expireTime": "2026-12-12T08:00+08:00",
+    "headline": "北京市气象台发布暴雨蓝色预警信号",
+    "description": "预计有较强降雨。",
+    "criteria": "24小时内可能受大风影响，平均风力可达6级以上，或者阵风7级以上。",
+    "responseTypes": [],
+    "instruction": "注意防范。"
+   }
+  ]
+ },
+ "cancelled": {
+  "metadata": {
+   "tag": "ec71f87d59c5db45281fecc9f25d136f638ba414ff0a4c4e97258e6d30218aac",
+   "zeroResult": false,
+   "attributions": [
+    "https://developer.qweather.com/attribution.html",
+    "当前预警数据可能存在延迟或信息过时，以官方数据发布为准。"
+   ]
+  },
+  "alerts": [
+   {
+    "id": "202612101000000000000003",
+    "senderName": "北京市气象台",
+    "issuedTime": "2026-12-10T08:30+08:00",
+    "messageType": {
+     "code": "cancel",
+     "supersedes": [
+      "202612101000000000000001"
+     ]
+    },
+    "eventType": {
+     "name": "暴雨",
+     "code": "1003"
+    },
+    "urgency": null,
+    "severity": "minor",
+    "certainty": null,
+    "icon": "1006",
+    "color": {
+     "code": "yellow",
+     "red": 255,
+     "green": 255,
+     "blue": 0,
+     "alpha": 1
+    },
+    "effectiveTime": "2026-12-10T08:30+08:00",
+    "onsetTime": null,
+    "expireTime": "2026-12-10T09:30+08:00",
+    "headline": "北京市气象台解除暴雨黄色预警信号",
+    "description": "解除。",
+    "criteria": "24小时内可能受大风影响，平均风力可达6级以上，或者阵风7级以上。",
+    "responseTypes": [],
+    "instruction": ""
+   }
+  ]
+ },
+ "none": {
+  "metadata": {
+   "tag": "ec71f87d59c5db45281fecc9f25d136f638ba414ff0a4c4e97258e6d30218aac",
+   "zeroResult": true,
+   "attributions": [
+    "https://developer.qweather.com/attribution.html",
+    "当前预警数据可能存在延迟或信息过时，以官方数据发布为准。"
+   ]
+  },
+  "alerts": []
+ }
+}

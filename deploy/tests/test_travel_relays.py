@@ -77,6 +77,28 @@ def test_weather_signed_internal_city_cache_and_daily_limit(tmp_path):
     assert len(seen) == 1
 
 
+def test_weather_relay_counts_against_the_month_cap_and_sends_nothing_over_it(tmp_path):
+    """A-4 (#2848): the relay's QWeather calls and the trip reminder's share one cap for the month (MonthlyCap)."""
+    from cj_api.qweather_tools import MonthlyCap
+    seen = []
+
+    def reply(http):
+        seen.append(http.url.path)
+        return httpx.Response(200, json=OBSERVATION)
+
+    calls = PluginCalls(tmp_path / 'calls.sqlite', clock=lambda: datetime(2026, 11, 24, tzinfo=SHANGHAI))
+    service = MonthlyCap(QWeather('example.yun.qweatherapi.com', KEY, client=fixture_transport(reply)), calls, limit=1)
+    app = FastAPI()
+    register_weather(app, service=service, checker=Checker(), internal=frozenset({'inside'}), calls=calls)
+    with TestClient(app) as client:
+        assert client.post(WEATHER, json=WEATHER_BODY, headers=HEADERS).status_code == 200
+        assert service.month_usage() == ('2026-11', 1)
+        over = client.post(WEATHER, json=dict(WEATHER_BODY, city='chengdu'), headers=HEADERS)
+        assert (over.status_code, over.json()) == (429, {'error': 'quota_exceeded'})
+    assert seen == ['/weather/v1/current/39.90/116.41']   # nothing sent over the cap
+    assert service.month_usage() == ('2026-11', 1)
+
+
 @pytest.mark.parametrize(('kind', 'route', 'data'), [
     ('hourly', 'weather/v1/hourly', dict(hours=[dict(OBSERVATION, forecastTime='2026-11-24T11:00+08:00')])),
     ('daily', 'weather/v1/daily', dict(days=[dict(forecastStartTime='2026-11-24T07:00+08:00',

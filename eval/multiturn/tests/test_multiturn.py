@@ -874,7 +874,7 @@ class PanelJudgeTest(unittest.TestCase):
         turn = JudgeTest.TURN
         reply = '```json\n' + json.dumps({'answers': [{'id': 'expect', 'verdict': 'pass', 'reason': 'ok'},
                                                          {'id': 'followup:should_not', 'verdict': 'fail', 'reason': 'x'}]}) + '\n```'
-        self.assertEqual(set(VENDORS), {'dashscope', 'claude'})  # JT 12-09：评委只用千问和 Claude
+        self.assertEqual(set(VENDORS), {'dashscope', 'claude', 'openai'})  # JT 12-10（reminders 840）加 ChatGPT
         for vendor, spec in VENDORS.items():
             self.assertTrue(spec['keychain'].endswith('-eval'), spec)
             if spec['kind'] != 'openai':
@@ -1726,6 +1726,101 @@ class GapTest(unittest.TestCase):
         base_in = judge_lib.VENDORS['claude']['prices']['claude-opus-5-5'][0]
         self.assertEqual(judge_lib.CLAUDE_CACHE_WRITE, 8 * judge_lib.USD_CNY)
         self.assertGreater(judge_lib.CLAUDE_CACHE_WRITE, base_in)
+
+
+class OpenAIJudgeTest(unittest.TestCase):
+    """#2648：ChatGPT 评委（全部不出网）。"""
+
+    class Client:
+        def __init__(self, message, usage=None, model='gpt-6.2-sol-2026-11-01'):
+            self.message, self.model, self.sent = message, model, []
+            self.usage = usage or {'prompt_tokens': 1000, 'completion_tokens': 200}
+
+        def post(self, url, json, headers):
+            self.sent.append((url, json, headers))
+            body = {'model': self.model, 'choices': [{'message': self.message}], 'usage': self.usage}
+            return type('R', (), {'raise_for_status': lambda self: None, 'json': lambda self: body})()
+
+    def reply(self):
+        return {'content': json.dumps({'answers': [{'id': q['id'], 'quote': '无', 'verdict': 'pass', 'reason': 'ok'}
+                                                   for q in questions_for(JudgeTest.TURN)]})}
+
+    def judge(self, client, model='gpt-6.2-sol'):
+        from eval.multiturn.judge import ChatJudge
+        return ChatJudge('openai', model, 'secret-key', client=client, backoff=0)
+
+    def test_request_pricing_and_served_model(self):
+        from eval.multiturn.judge import USD_CNY, VENDORS
+        spec = VENDORS['openai']
+        self.assertEqual((spec['keychain'], spec['abroad'], spec['optional']), ('g2c-openai-eval', True, True))
+        client = self.Client(self.reply())
+        got = self.judge(client).judge({'history': [], 'state': {}}, JudgeTest.TURN, 'a', questions_for(JudgeTest.TURN))
+        url, body, headers = client.sent[0]
+        self.assertEqual(url, 'https://api.openai.com/v1/chat/completions')
+        self.assertEqual(headers['Authorization'], 'Bearer secret-key')
+        self.assertEqual((body['model'], body['store'], body['reasoning_effort'], body['max_completion_tokens']),
+                         ('gpt-6.2-sol', False, 'medium', 16000))
+        self.assertEqual(body['service_tier'], 'default')
+        self.assertNotIn('temperature', body)
+        self.assertNotIn('max_tokens', body)
+        self.assertTrue(body['response_format']['json_schema']['strict'])
+        self.assertEqual(got.cost_cny, (1000 * Decimal('2.5') + 200 * 10) * USD_CNY / Decimal(1_000_000))
+        self.assertEqual(got.served, 'gpt-6.2-sol-2026-11-01')
+
+    def test_refusal_stops_without_asking_again(self):
+        client = self.Client({'content': None, 'refusal': 'no'})
+        got = self.judge(client).judge({'history': [], 'state': {}}, JudgeTest.TURN, 'a', questions_for(JudgeTest.TURN))
+        self.assertEqual(len(client.sent), 1)
+        self.assertIn('拒答', got.error)
+        self.assertGreater(got.cost_cny, 0)
+        self.assertEqual({v['verdict'] for v in got.answers.values()}, {'judge_error'})
+
+    def test_key_is_only_read_from_its_own_entry_and_missing_means_skipped(self):
+        from argparse import Namespace
+        from eval.multiturn.__main__ import check_outbound, make_judge
+        asked = []
+
+        def missing(name):
+            asked.append(name)
+            raise ValueError('missing')
+
+        args = Namespace(judge='openai', judge_model='gpt-6.2-sol')
+        with patch.dict(os.environ, {'OPENAI_API_KEY': 'from-env'}), patch('eval.multiturn.keychain.keychain', missing):
+            make_judge(args)
+        self.assertEqual(asked, ['g2c-openai-eval'])
+        self.assertIn('g2c-openai-eval', args.judge_skipped)
+        with self.assertRaises(SystemExit):
+            check_outbound('openai', 'mymod:factory')
+
+    def test_wrong_fingerprint_stops_instead_of_skipping(self):
+        from argparse import Namespace
+        from eval.multiturn import keychain as kc
+        from eval.multiturn import judge as judge_lib
+        from eval.multiturn.__main__ import make_judge
+        self.assertEqual(judge_lib.EVAL_FINGERPRINTS, {'g2c-anthropic-eval': 'dc32c5aac479',
+                                                       'g2c-openai-eval': '5a8563080fb7'})
+        done = type('P', (), {'returncode': 0, 'stdout': 'not-the-eval-key\n'})()
+        with patch('eval.multiturn.keychain.subprocess.run', lambda *a, **k: done):
+            for judge, model in (('openai', 'gpt-6.2-sol'), ('claude', 'claude-opus-5-5')):
+                with self.assertRaises(SystemExit):
+                    make_judge(Namespace(judge=judge, judge_model=model))
+            with patch.dict(judge_lib.EVAL_FINGERPRINTS, {'g2c-openai-eval': kc.fingerprint('not-the-eval-key')}):
+                self.assertEqual(kc.keychain('g2c-openai-eval'), 'not-the-eval-key')
+
+    def test_served_model_reaches_row_and_does_not_survive_a_rejudge_by_another_judge(self):
+        from eval.multiturn.rejudge import rejudge
+        from eval.multiturn.runner import judge_turn
+        turn = JudgeTest.TURN
+        row = judge_turn(self.judge(self.Client(self.reply())), turn, 'a', [], {}, [], [], {})
+        self.assertEqual(row['judge_served_model'], 'gpt-6.2-sol-2026-11-01')
+        self.assertNotIn('judge_served_model', judge_turn(FakeJudge(), turn, 'a', [], {}, [], [], {}))
+        dialogue = case_lib.load(None)[0]
+        key, first = next((k, t) for k, t in __import__('eval.multiturn.rejudge', fromlist=['_turns'])
+                          ._turns(dialogue).items() if t[1].get('judged', True))
+        old = dict(dialogue=dialogue['id'], rep=1, session=key[0], turn=key[1], user=first[1]['user'], answer='x',
+                   judge_served_model='gpt-6.2-sol-2026-11-01')
+        out, _ = rejudge([old], [dialogue], FakeJudge(), Path(tempfile.gettempdir()))
+        self.assertNotIn('judge_served_model', out[0])
 
 
 if __name__ == '__main__':
