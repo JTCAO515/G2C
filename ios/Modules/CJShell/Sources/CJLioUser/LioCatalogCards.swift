@@ -59,8 +59,7 @@ enum LioCatalogCard: Equatable, Sendable {
                   let landmark = optional("landmark"), let pickup = optional("pickup_note") else { return nil }
             self = .driver(destinationZH: destination, addressZH: address, landmark: landmark, pickupNote: pickup)
         case .source:
-            guard let title = text("title"), let link = text("url"), let url = URL(string: link),
-                  url.scheme == "https", url.host?.contains(".") == true, url.user == nil, url.password == nil,
+            guard let title = text("title"), let link = text("url"), let url = Self.https(link),
                   let observed = text("observed_at"), Self.day(observed) != nil else { return nil }
             self = .source(title: title, url: url, observedAt: observed)
         case .steps:
@@ -68,6 +67,40 @@ enum LioCatalogCard: Equatable, Sendable {
             let steps = raw.compactMap { ($0 as? String).flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 } }
             guard steps.count == raw.count, let destination = optional("destination_zh") else { return nil }
             self = .steps(steps, destinationZH: destination)
+        }
+    }
+
+    /// The server's rule for a source link (`cards._https`): https to a named host, no user or password, ASCII with no
+    /// spaces; labels of letters, digits and inner dashes, the last letters only (no bare IP); an optional port
+    /// 1–65535; then nothing or a path.
+    static func https(_ link: String) -> URL? {
+        guard link.allSatisfy({ $0.isASCII && !$0.isWhitespace }), link.hasPrefix("https://") else { return nil }
+        let after = link.dropFirst("https://".count)
+        let netloc = after.prefix { !"/?#".contains($0) }
+        let rest = after.dropFirst(netloc.count)
+        guard rest.isEmpty || rest.hasPrefix("/"), !netloc.contains("@") else { return nil }
+        let pieces = netloc.split(separator: ":", maxSplits: 1, omittingEmptySubsequences: false)
+        if pieces.count == 2 {
+            let port = pieces[1]
+            guard (1...5).contains(port.count), port.allSatisfy(\.isNumber), let number = Int(port),
+                  (1...65535).contains(number) else { return nil }
+        }
+        let labels = pieces[0].lowercased().split(separator: ".", omittingEmptySubsequences: false)
+        guard labels.count >= 2,
+              labels.allSatisfy({ !$0.isEmpty && $0.first != "-" && $0.last != "-"
+                  && $0.allSatisfy { $0.isLetter || $0.isNumber || $0 == "-" } }),
+              let top = labels.last, top.count >= 2, top.allSatisfy(\.isLetter) else { return nil }
+        return URL(string: link)
+    }
+
+    /// What the full-screen card says, for the kinds shown to someone else. The traveler's own words stay off it.
+    var faceContent: LioShowCardContent? {
+        switch self {
+        case let .ask(zh, gloss, _): LioShowCardContent(mainZH: zh, english: [gloss])
+        case let .driver(destination, address, landmark, pickup):
+            LioShowCardContent(mainZH: destination, detailsZH: [address, landmark, pickup].compactMap { $0 },
+                               presentation: .driver)
+        case .source, .steps: nil
         }
     }
 
@@ -130,7 +163,6 @@ struct LioCatalogCards: View {
 struct LioCatalogCardView: View {
     let card: LioCatalogCard
     let language: LioLanguage
-    @Environment(\.openURL) private var openURL
     @State private var showsFull = false
 
     var body: some View {
@@ -141,22 +173,11 @@ struct LioCatalogCardView: View {
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("lio.catalog-card.\(card.kind.rawValue)")
             .fullScreenCover(isPresented: $showsFull) {
-                if let face = faceContent {
+                if let face = card.faceContent {
                     LioShowCardSheet(language: language, content: face, title: faceTitle,
                                      identifierPrefix: "lio.catalog-card.\(card.kind.rawValue).sheet")
                 }
             }
-    }
-
-    /// What the full-screen card says, for the kinds shown to someone else.
-    private var faceContent: LioShowCardContent? {
-        switch card {
-        case let .ask(zh, gloss, _): LioShowCardContent(mainZH: zh, english: [gloss])
-        case let .driver(destination, address, landmark, pickup):
-            LioShowCardContent(mainZH: destination, detailsZH: [address, landmark, pickup].compactMap { $0 },
-                               presentation: .driver)
-        case .source, .steps: nil
-        }
     }
 
     private var faceTitle: String {
@@ -208,7 +229,7 @@ struct LioCatalogCardView: View {
             }
             .environment(\.locale, Locale(identifier: "zh-Hans"))
         case let .source(title, url, observedAt):
-            Button { openURL(url) } label: {
+            Link(destination: url) {
                 HStack(alignment: .center, spacing: LioTheme.Spacing.sm) {
                     Image(systemName: "checkmark.seal").font(.title3).foregroundStyle(LioTheme.porcelain)
                         .accessibilityHidden(true)

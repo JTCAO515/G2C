@@ -43,7 +43,6 @@ struct LioCatalogCardsTests {
                           "card:blank:steps"]
         let checked = try Self.examples().invalid.filter { example in
             structural.contains { example.code?.hasPrefix($0) == true }
-                && !["source-query-without-path", "source-dash-label", "source-empty-port"].contains(example.id)
         }
         #expect(checked.count >= 12)
         for example in checked {
@@ -69,6 +68,25 @@ struct LioCatalogCardsTests {
             == .ask(zh: "您好", gloss: "g", original: nil))
         #expect(LioCatalogCard(["kind": "ask", "zh": "您好", "gloss": "g", "original": 5]) == nil)
         #expect(LioCatalogCard(["kind": "driver", "destination_zh": "外滩", "landmark": ["x"]]) == nil)
+    }
+
+    @Test func aSourceLinkFollowsTheServersRule() {
+        for link in ["https://www.nia.gov.cn", "https://www.gov.cn/a?x=1", "https://WWW.Gov.CN:443/"] {
+            #expect(LioCatalogCard.https(link) != nil, "\(link)")
+        }
+        for link in ["https://1.2.3.4/", "https://a./", "https://www.gov.cn?x=1", "https://www.gov.cn:/",
+                     "https://www.gov.cn:70000/", "https://u@www.gov.cn/", "https://аpple.com/", "http://www.gov.cn/"] {
+            #expect(LioCatalogCard.https(link) == nil, "\(link)")
+        }
+    }
+
+    /// The full-screen card is shown to someone else: the traveler's own words stay off it, and a request that
+    /// already says 您好 is not greeted twice.
+    @Test func theFaceShownToOthersHasNoOwnWordsAndGreetsOnce() throws {
+        let card = LioCatalogCard.ask(zh: "您好！我想请您帮个忙。", gloss: "Show this card.", original: "my secret words")
+        let face = try #require(card.faceContent)
+        #expect(!String(describing: face).contains("my secret words"))
+        #expect(face.brightFace.greeting == nil)
     }
 
     @Test func theCheckedDayIsWrittenForTheTraveler() {
