@@ -11,8 +11,8 @@ import re
 
 TABLE_VERSION = 'intents.2'
 CHANNELS = ('model', 'program', 'fixed', 'fixed_only', 'legacy')
-# The tools the model can call today (real_services.NATIONAL_TOOLS); #2658 regroups them.
-TOOL_NAMES = ('place_search', 'place_detail', 'place_route', 'weather', 'fact', 'visitor_fact')
+# The tools the model can call (lio_harness.tools, #2735).
+from .tools import NAMES as TOOL_NAMES  # noqa: E402
 # The output contracts live in contracts.py (#2837, contracts.1: key × reader); this is its one-dimensional view of
 # the traveler cell, kept under the old name so a row's `contract` is checked against the one table.
 from .contracts import ELEMENTS as CONTRACTS  # noqa: E402
@@ -70,7 +70,8 @@ INTENTS = (
     # Planning and changing a trip stay on the old chain until #2644 gives the new one a trip object. Kept broad on
     # purpose: a message sent back by mistake is answered as it is today, one kept by mistake changes no trip.
     Intent('trip_plan', 'legacy', patterns=_p(
-        r'规划|行程|攻略|计划|安排|日程|保存|存到|存入|换成|替换|撤销|排一下|排个',
+        r'规划|行程|攻略|计划|安排|日程|保存|存到|存入|换成|替换|撤销|排一下',
+        r'排个(?:路线|顺序|游玩顺序|玩法)',  # not bare 排个: 故宫要排个队吗 is not a plan (#2688 P2-b, #3038 review)
         r'[0-9一二三四五六七八九十两]+\s*(?:天|日)(?:游|的|行)?|第\s*[0-9一二三四五六七八九十两]+\s*天',
         r'\b(?:itinerary|plan(?:ning)?|schedule|save (?:it|this|that|the)|\d+[- ]days?|undo|(?:my|our|the) trip)\b',
         r'\bday (?:one|two|three|four|five|six|seven|\d+)\b|\b(?:one|two|three|four|five|six|seven|\d+)(?: \w+)? days? in\b',
@@ -96,7 +97,9 @@ INTENTS = (
         r'天气|下雨|气温|冷不冷|热不热',
         r'\b(?:weather|rain(?:ing|y)?|temperature|forecast)\b',
         r'\b(?:is|will) it (?:going to )?(?:be )?(?:hot(?! pot)|cold|warm|humid|windy|snow\w*)\b'),
-           tools=('weather',), step_limit=2),
+           # "If it rains, which museum near People's Square?" routes here: places are looked up, not recalled (E2's
+           # real-model run of 12-10, #2687; M4M5's routing check).
+           tools=('weather', 'place_search', 'place_detail'), step_limit=2),
     # Everything else, and any message that fits more than one of the rows above: no pack, every tool, never
     # "out of scope".
     Intent('general', 'model', tools=TOOL_NAMES, step_limit=4),

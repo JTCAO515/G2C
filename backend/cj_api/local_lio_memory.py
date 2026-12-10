@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 import logging
-from types import MappingProxyType
+from types import MappingProxyType, SimpleNamespace
 
 from psycopg import Error as DatabaseError
 
@@ -115,6 +115,11 @@ class LioMemoryExtraction:
         self.credential = credential
 
     def _consented(self, scope):
+        # #3019: a formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on takes the not-consented path
+        # everywhere (no suggestion prepared or published, no Memory in a plan); off, this reads nothing.
+        from .signin_pool_memory import memory_off
+        if memory_off(scope):
+            return False
         from .lio_memory_consent import ConsentStore, consent_required
         return not consent_required() or ConsentStore(self.database).granted(scope)
 
@@ -125,7 +130,10 @@ class LioMemoryExtraction:
 
     def plan_memory_state(self, scope):
         """`plan_memory_allowed`, but None when the consent record cannot be read (#2626: the answer is then not told
-        that memory is off; it still gets no memory)."""
+        that memory is off; it still gets no memory). A formal sign-in pool account (#3019) is False."""
+        from .signin_pool_memory import memory_off
+        if memory_off(scope):
+            return False
         from .lio_memory_consent import ConsentStore, consent_required
         if not consent_required():
             return True
@@ -137,23 +145,63 @@ class LioMemoryExtraction:
             return None
 
     def consent_prompt(self, binding, question):
-        """The marker effect for a first-time consent prompt (#1999), or None; see `lio_memory_prompt`."""
+        """The marker effect for a first-time consent prompt (#1999), or None; see `lio_memory_prompt`. Never for a formal
+        sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on (#3019): it could not grant."""
+        from .signin_pool_memory import memory_off
+        if memory_off(binding.scope):
+            return None
         from .lio_memory_consent import ConsentStore
         from .lio_memory_prompt import effect
         return effect(question, ConsentStore(self.database), binding.scope)
 
+    def earlier_originals(self, binding):
+        """R-0 (#2660): the traveler's own earlier texts in this conversation, oldest first, with no turn window (a pause
+        lasts the whole conversation; every Lio wire version is stored under LIO_VERSION). Erased messages are left
+        out; a stored original that does not match its receipt raises, and the caller then treats it as paused."""
+        from cj_message.demo_dialogue import LIO_VERSION
+        from cj_message.domain import Command
+        with self.database.connect(binding.scope) as db:
+            rows = db.execute('SELECT message_id,raw_input,input_sha256 FROM cj_message_receipt '
+                              'WHERE scope=%s AND conversation_id=%s AND generation=%s AND sequence<%s '
+                              'AND demo_dialogue_protocol=%s ORDER BY sequence',
+                              (binding.scope, binding.conversation_id, binding.generation, binding.message_sequence,
+                               LIO_VERSION)).fetchall()
+        texts = []
+        for mid, raw, digest in rows:
+            if raw is None:
+                continue
+            command = Command.parse_original(bytes(raw))
+            if (command.conversation_id != binding.conversation_id or command.message_id != mid
+                    or sha256(command.raw).hexdigest() != digest):
+                raise MessageUnavailable('earlier original differs')
+            texts.append(json.loads(command.raw)['text'])
+        return tuple(texts)
+
     def extract(self, worker, binding):
+        return self.extract_outcome(worker, binding)[0]
+
+    def extract_outcome(self, worker, binding):
+        """`(publish, outcome)`: `extract`'s publish step (or None), and what this turn's extraction came to, known
+        before the answer completes (R-0 #2660 says it instead of guessing): 'paused', 'not_granted', 'gated', 'held' (nothing
+        prepared, or the model step failed), 'none' (no entry), 'rejected' (entries, none of which can become a
+        suggestion) or 'candidate' (at least one entry passes the same rules the publication applies; publishing can
+        still fail after the answer). `extract` is this with the outcome dropped: the same reads, calls and writes."""
+        # R-0 (#2660): the traveler said "don't remember this" earlier in this conversation (only ever set with
+        # CJ_LIO_MEMORY_COMMANDS on, by `lio_memory_command_run`): nothing is read, prepared or called.
+        if getattr(worker, 'lio_memory_paused', None) == binding.run_id:
+            logging.getLogger('cj_usage.audit').info('LIO_MEMORY_EXTRACT_PAUSED run_id=%s', binding.run_id)
+            return None, 'paused'
         # #1970: no consent record, or a withdrawal, means nothing is prepared, no model is called and
         # no suggestion is written. Off (the default) this reads nothing.
         if not self._consented(binding.scope):
             _record_hold('consent', Unavailable('memory consent not granted'))
-            return None
+            return None, 'not_granted'
         # CJ_LIO_MEMORY_EXTRACT_GATE (`lio_memory_gate`): for a listed account, a turn with no preference cue is held
         # the same way, before anything is prepared, any model is called or anything is written. Off (the default)
         # this reads nothing; the text never reaches the log.
         if _extract_gated(worker, binding):
             logging.getLogger('cj_usage.audit').info('LIO_MEMORY_EXTRACT_GATED run_id=%s', binding.run_id)
-            return None
+            return None, 'gated'
         token = self.credential()
         coordinates = dict(message_id=binding.message_id, run_id=binding.run_id)
         options = dict(**coordinates, max_payload_bytes=32768)
@@ -161,11 +209,11 @@ class LioMemoryExtraction:
             original = json.loads(self.candidates.prepare(token, **options))
         except (Conflict, Unavailable, OperationWithheld, MemoryCommitUnknown, MessageCommitUnknown, DatabaseError) as error:
             _record_hold('prepare', error)
-            return None
+            return None, 'held'
         prepared = original['prepared_input_utf8']
         if prepared is None:
             # A consumed or uncertain original never yields model bytes again.
-            return None
+            return None, 'held'
         prepared = prepared.encode('utf-8')
         digest = sha256(prepared).hexdigest()
         job, attempt = original['job_id'], original['attempt_id']
@@ -196,12 +244,12 @@ class LioMemoryExtraction:
         except (BudgetExceeded, ProviderFailed) as error:
             _record_hold('model', error)
             hold('failed')
-            return None
+            return None, 'held'
         except (ProviderUnknown, BudgetUnknown, Unavailable, Conflict, OperationWithheld,
                 MemoryCommitUnknown, MessageCommitUnknown, DatabaseError) as error:
             _record_hold('model', error)
             hold('unknown')
-            return None
+            return None, 'held'
 
         def publish():
             # A withdrawal while the suggestion was being prepared: publish nothing.
@@ -236,10 +284,31 @@ class LioMemoryExtraction:
                 if receipt == b'null':
                     hold('unknown')
 
-        return publish
+        return publish, _outcome(payload, output)
 
     def _owned(self, token, operation):
         return self.candidates.collection.boundary.with_history_context(token, operation)
+
+
+def _outcome(payload, output):
+    """'none', 'rejected' or 'candidate' for the model output: an entry counts only when the publication would accept
+    it (subject self, a pilot preference slot, `supported_preference` against the original turn). Never raises."""
+    try:
+        (_, content), = payload.messages
+        data = json.loads(content)
+        source, = data['messages']
+        entries = json.loads(output)['entries']
+        if type(entries) is not list or not entries:
+            return 'none'
+        for entry in entries:
+            evidence = tuple(SimpleNamespace(quote=e['quote']) for e in entry['evidence'])
+            command = SimpleNamespace(slot=entry['slot'], kind=entry['kind'], text=entry['text'], evidence=evidence)
+            if (entry['subject'] == 'self' and command.slot in data['slots'] and command.slot in PREFERENCE_SLOTS
+                    and supported_preference(command, source['text'])):
+                return 'candidate'
+        return 'rejected'
+    except Exception:
+        return 'rejected'
 
 
 def _extract_gated(worker, binding):

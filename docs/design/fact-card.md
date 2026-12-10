@@ -26,7 +26,7 @@
 | `official` | 不下结论时留给旅客的官方入口 | 入境：`official_fallback`；景点：`official_channel`；文本类：第一条来源 | 不可缺 |
 | `hotline` | 热线 | `entry` 域为 12367，其余为空 | 为空就不写 |
 | `verified_on` | 最近核实日期 | 旧 `checked_at` 或 `checked_on` | 不可缺 |
-| `verified_by` | 核实人 | 现有数据里都没有；F-8 起写进数据 | 为空时不对旅客显示，只供追踪和报表使用 |
+| `verified_by` | 核实人 | `cj_fact/card_reviews.v1.json`（F-8 #2740）：按卡片主题键记“哪条内容线、哪份复核记录”，写成 `内容 A · knowledge/business/reviews/2026-12-07.md`。只有表里的 `verified_on` 和卡片当前的核实日期相同才填 | 为空时不对旅客显示，只供追踪和报表使用 |
 | `review_on` | 下次复核日期 | 见「过期两级」 | 不可缺 |
 | `hard_deadline` | 硬期限 | 见「过期两级」 | 不可缺 |
 | `values` | 机器可读的值，供 F-5 行程可行性检查使用。键名是闭集 `card_keys.VALUE_KEYS`，每个键类型固定：`requirement`、`window_days`、`release_time`（HH:MM）、`closed_weekdays`（1=周一…7=周日，空元组表示没有固定闭馆日）、`passport_accepted`；`opens`、`closes`、`last_entry`、`last_service`（HH:MM）、`min_lead_days`、`visit_minutes`（int）、`walking_load`（low/medium/high）、`stairs`、`outdoor`（bool）预留给 F-8 | 适配器从景点数据取 | 数据里为 null 的值不放进 values，同时列入 `unknown`。景点 `passport` 为 `not_stated` 时也一样：`passport_accepted` 只会是 True 或者不存在，从不写成 False。读值一律用 `card.values_on(card, today)`，过了硬期限返回空，所有值按未知处理 |
@@ -79,5 +79,9 @@
 ## 以后的迁移（不在 F-1）
 
 - F-2：`lookup_fact` 按主题键取卡，在 `lio_harness/facts.py` 里接入。
-- F-8：改数据内容时补上 `verified_by`、来源机构和发布日期，以及明确的 `review_on`、`hard_deadline`。各旧模块的 `KEYS` 白名单那时再放行，并逐个确认旧输出不变。数据里写了这些字段，适配器就优先采用。
+- F-8：核实人不写进各数据文件，单独记在 `cj_fact/card_reviews.v1.json`，这样不碰各旧模块的 `KEYS` 白名单、c0 里的 `visitor.py` 和 App 的副本。填法：
+  - 复核一张卡，先在 `knowledge/<类>/reviews/<复核日>.md` 写逐条依据：标题写明复核线（如“（内容 A）”），正文用反引号写出数据 id。
+  - 再在表里加一行或更新一行：`key`（卡片主题键）、`verified_on`（复核日，与数据里的核对日相同）、`by`（内容线名，不写人名或邮箱）、`record`（上面那份记录）。
+  - 测试核对：记录存在、文件名就是复核日、标题写的是这条线、正文写了这个 id。复核后数据日期变了而表没跟着改，这张卡就回到“没有核实人”，不会挂着旧的复核记录。
+- F-8 改数据内容时补上来源机构和发布日期，以及明确的 `review_on`、`hard_deadline`。各旧模块的 `KEYS` 白名单那时再放行，并逐个确认旧输出不变。数据里写了这些字段，适配器就优先采用。
 - `scripts/fact_expiry.py` 以后改为读 `all_cards()`，报告 `review_on` 和 `hard_deadline` 两条线。
