@@ -551,6 +551,20 @@ class FromTheProvider(unittest.TestCase):
                 run('What should I wear to a temple?', Worker([withheld()]))
 
 
+    def test_a_turn_the_supplier_withheld_sends_no_memory_extraction(self):
+        """#2814 review (ninth round): the old chain's RUN ends unknown on a content filter and extracts nothing."""
+        error = ProviderUnknown('M4 model output incomplete')
+        error.content_filtered = True
+        sent = []
+        with mock.patch('cj_agent.provider.content_filtered', lambda e: getattr(e, 'content_filtered', None) is True,
+                        create=True):
+            worker = Worker([error])
+            worker.lio_memory = SimpleNamespace(extract=lambda worker, binding: sent.append(binding.run_id))
+            run('What should I wear to a temple?', worker)
+        self.assertEqual([kind for kind, _ in worker.events], ['text_delta', 'completed'])
+        self.assertEqual(sent, [])
+
+
 class Trace(unittest.TestCase):
     def traced(self, text, worker, **options):
         import sys

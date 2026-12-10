@@ -537,9 +537,13 @@ class HarnessDispatch:
         run.event('text_delta', result.reply.text if result.reply.text.strip() else conservative_text(request))
         self._record_given(run)
         # As the old answer path ends: the memory extraction of this traveler message is sent before the RUN completes
-        # and published after. A fixed program reply (who are you) carries none, as in the old chain.
+        # and published after. A fixed program reply (who are you) carries none, as in the old chain. Nor does a turn
+        # whose answer the supplier withheld for its content: the old chain's RUN ends unknown there and extracts
+        # nothing, and a message refused for its content is not one to learn from (#2814 review, ninth round).
+        filtered = any(call.get('kind') == 'model' and call.get('finish') == 'content_filter'
+                       for call in result.trace.get('calls', ()))
         memory = getattr(worker, 'lio_memory', None)
-        publish = (memory.extract(worker, binding) if memory is not None and channel != 'program'
+        publish = (memory.extract(worker, binding) if memory is not None and channel != 'program' and not filtered
                    and getattr(worker, 'lio_no_memory_extract', None) != binding.run_id else None)
         run.event('completed')
         if publish is not None:
