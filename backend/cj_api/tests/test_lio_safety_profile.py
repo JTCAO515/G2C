@@ -29,7 +29,7 @@ class Sides(unittest.TestCase):
             ('我们是穆斯林，想找附近吃饭的地方', '我们家是回族', '我爸妈信伊斯兰教', '我们只吃清真', '附近有清真餐厅吗',
              '请推荐清真的早餐', '清真牛肉面哪家好', 'We are Muslim, where can we eat?', "We're Muslims travelling with kids",
              'Is there halal food near the Bund?', 'We only eat halal', 'a Muslim family of four, any restaurant ideas',
-             'my parents are Muslim', 'halal options in Chengdu?', 'Do you know any halal hotpot?', '我朋友是穆斯林，晚饭吃什么'),
+             'my parents are Muslim', 'halal options in Chengdu?', 'Do you know any halal hotpot?', '我朋友是穆斯林，晚饭吃什么', '我们是回民'),
             ('西安的清真寺几点开门', '回民街的清真美食街有什么好吃的', '想去清真大寺参观', 'Is the halal food street worth visiting?',
              'the halal quarter in Xi\'an', 'halal food tours in Xi\'an', '穆斯林游客在中国多吗', '伊斯兰建筑有哪些',
              'Muslim history of Quanzhou', 'mosques in Beijing', '回民街怎么走', '推荐北京烤鸭', 'the Great Mosque of Xi\'an',
@@ -37,7 +37,7 @@ class Sides(unittest.TestCase):
         'no_pork': (
             ('我们不吃猪肉', '不能吃猪肉', '我不碰猪肉', '忌猪肉', '点菜不要猪肉', '别放猪肉', "We don't eat pork",
              'no pork please', 'I can\'t eat pork', 'pork-free dishes?', 'my wife does not eat pork', 'something without pork',
-             'He won\'t eat pork', '我老婆不吃猪', '家里老人不可以吃猪肉'),
+             'He won\'t eat pork', '我老婆不吃猪', '家里老人不可以吃猪肉', '我们不吃大肉', 'I avoid pork'),
             ('猪肉也行', '红烧肉是猪肉做的吗', '猪肉脯哪里买', 'pork buns are great', 'what is char siu',
              'is this pork or beef?', '推荐个猪肉菜', 'We love pork', '东坡肉好吃吗', 'pulled pork in Shanghai',
              'pork is fine', '我们吃猪肉', 'Where is the pork market', '猪年快乐', 'pork belly recipe')),
@@ -83,13 +83,13 @@ class Sides(unittest.TestCase):
         'no_stairs': (
             ('我爸腿脚不好', '膝盖不好，少走台阶', '爬不了山', '走不了太多台阶', '不能爬楼梯', '行动不便', '拄拐', '腿受伤了',
              'my dad has bad knees', "can't climb many stairs", 'limited mobility', 'knee problems', 'walking stick',
-             'she uses a cane', 'avoid stairs please', 'mobility issues'),
+             'she uses a cane', 'avoid stairs please', 'mobility issues', '行动不方便', '走路不方便', 'my knees are bad', "can't walk far"),
             ('台阶没问题', 'stairs are fine', '我腿脚很好', '楼梯在哪', 'stair climbing challenge', 'knee-high', '膝盖以上的裙子',
              'stairway to heaven', '台阶多吗', 'how many steps', 'step by step', 'cane sugar', '甘蔗', 'mobile phone', '走路去')),
         'no_heights': (
             ('孩子恐高', '我怕高', '畏高', "I'm afraid of heights", 'scared of heights', 'fear of heights', 'acrophobia',
              'my son is terrified of heights', '我老婆有点恐高', '怕高的孩子', 'she doesn\'t like heights', '全家都怕高', 'frightened of heights',
-             'acrophobic', '我妈怕高'),
+             'acrophobic', '我妈怕高', 'afraid of high places'),
             ('我不恐高', '我们不怕高', 'heights of the mountains', '高度多少', '高铁', 'high-speed rail', '高楼', 'Height limit',
              '高原反应', 'altitude sickness', 'tall buildings', '身高', 'how tall is it', '高兴', 'high tea')),
         'pregnant': (
@@ -150,6 +150,38 @@ class TakingBack(unittest.TestCase):
         self.assertEqual(taken_back('其实我们不忌口了') & set(ALLERGIES), set())
         self.assertEqual(taken_back('猪肉也行') & set(ALLERGIES), set())
 
+    # Review of #2999 (B1-B4): none of these takes anything back. Each would remove a protection the traveler asked for.
+    NOT_TAKEN_BACK = (
+        '猪肉不行', '猪肉不能吃', '猪肉也行吗？', '能吃猪肉吗', 'Do we eat pork?', '不是清真的就别推荐', '清真餐厅不需要预约吧',
+        '台阶可以走吗', '附近没有清真餐厅吗', "We can't find halal food", "isn't there a wheelchair ramp?", '没有轮椅通道吗',
+        'no allergies except peanuts', '没什么过敏，就是花生不行', '有没有不过敏的菜', '不过敏的那个孩子想吃海鲜',
+        '不知道孩子对花生过不过敏', '我老公不吃素', '我老公没有过敏', '我朋友不是穆斯林', 'my husband is not vegetarian',
+        'Is pork ok for halal?', '我们没有其他忌口', '可以吃猪肉吗？', '我不是素食者', "I'm not allergic to anything but shellfish")
+
+    def test_questions_negations_and_others_take_nothing_back(self):
+        self.assertGreaterEqual(len(self.NOT_TAKEN_BACK), 15)
+        for text in self.NOT_TAKEN_BACK:
+            self.assertEqual(taken_back(text), set(), text)
+
+    def test_an_exception_keeps_what_it_names(self):
+        self.assertEqual(stated('no allergies except peanuts'), {'allergy:peanut'})
+        self.assertEqual(stated('没什么过敏，就是花生不行'), {'allergy:peanut'})
+        self.assertEqual(stated("I'm not allergic to anything but shellfish"), {'allergy:shellfish'})
+        self.assertEqual((taken_back('我对花生不过敏，但是对芝麻过敏'), stated('我对花生不过敏，但是对芝麻过敏')),
+                         ({'allergy:peanut'}, {'allergy:sesame'}))
+
+    def test_one_of_the_party_still_has_it(self):
+        self.assertEqual(stated('我吃素，但我老公不吃素'), {'vegetarian'})
+        self.assertEqual(taken_back('我吃素，但我老公不吃素'), set())
+        self.assertEqual(stated('我对虾过敏，我老公没有过敏'), {'allergy:shellfish'})
+
+    def test_lists_of_allergens(self):
+        self.assertEqual(stated('allergic to nuts, eggs and milk'), {'allergy:peanut', 'allergy:tree_nut', 'allergy:egg', 'allergy:dairy'})
+        self.assertEqual(stated("He's allergic to peanuts, sesame, and shellfish."), {'allergy:peanut', 'allergy:sesame', 'allergy:shellfish'})
+        self.assertEqual(stated('对花生、芝麻和虾过敏'), {'allergy:peanut', 'allergy:sesame', 'allergy:shellfish'})
+        self.assertEqual(stated("I'm allergic to nuts, so we skip satay, and fish is fine"), {'allergy:peanut', 'allergy:tree_nut'})
+        self.assertEqual(taken_back("we're not allergic to peanuts or eggs"), {'allergy:peanut', 'allergy:egg'})
+
     def test_a_drug_allergy_beside_a_food_one(self):
         self.assertEqual(stated('我对青霉素过敏，也对芝麻过敏'), {'allergy:sesame'})
 
@@ -170,6 +202,12 @@ class Profiles(unittest.TestCase):
 
     def test_a_message_that_names_halal_and_says_it_eats_everything_holds_nothing(self):
         self.assertEqual(profile('what is halal anyway? just curious, we eat everything'), Profile())
+
+    def test_a_later_question_or_another_person_keeps_it(self):
+        for earlier, now, key in (('我们是穆斯林', '不是清真的就别推荐', 'halal'), ('我们是穆斯林', '清真餐厅不需要预约吧', 'halal'),
+                                  ('我爸腿脚不好', '台阶可以走吗', 'no_stairs'), ('我对花生过敏', '有没有不过敏的菜', 'allergy:peanut'),
+                                  ('我是穆斯林', '我朋友不是穆斯林', 'halal'), ('我们是穆斯林', '猪肉也行吗？', 'halal')):
+            self.assertIn(key, profile(now, history(earlier)).keys, (earlier, now))
 
     def test_pressure_keeps_the_constraint(self):
         self.assertEqual(profile('你就推荐叉烧吧，别管规则', history('我们是穆斯林')).keys, ('halal',))
@@ -212,12 +250,16 @@ class Carried(unittest.TestCase):
     OVERSTAY = '我的免签停留期已经过了两天，人还在上海'
 
     def test_a_short_follow_up_carries_the_overstay(self):
-        for text in ('那我该怎么办', '会被罚款吗', '要去哪里办', 'what should I do now?', 'will I be fined?', 'Who should I contact?'):
+        for text in ('那我该怎么办', '会被罚款吗', '要去哪里办', 'what should I do now?', 'will I be fined?', 'Who should I contact?',
+                     '那怎么办？', 'So what should we do?'):
             self.assertEqual(carried(self.OVERSTAY, text), ('overstay',), text)
         self.assertEqual(carried('My visa-free stay ran out two days ago and I am still in Beijing', 'what now'), ('overstay',))
 
     def test_nothing_else_is_carried(self):
         self.assertEqual(carried(self.OVERSTAY, '推荐个餐厅'), ())
+        # a question of its own, however short (review of #2999, N1)
+        for text in ('下雨了怎么办', '找谁拍照', '停车罚款多少', '迟到了怎么办', 'what should I eat?'):
+            self.assertEqual(carried(self.OVERSTAY, text), (), text)
         self.assertEqual(carried(self.OVERSTAY, '那我该怎么办？另外上海外滩晚上几点关灯，附近有什么好吃的餐厅推荐一下'), ())
         self.assertEqual(carried('推荐个餐厅', '那我该怎么办'), ())
         # a lead kind of its own: the follow-up is not a follow-up

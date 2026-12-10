@@ -14,8 +14,11 @@ Taking back is narrow on purpose, since it removes protection:
 - only explicit words: "猪肉也行", "不用管清真了", "其实我们不忌口了", "I'm not vegetarian", "not allergic to eggs";
 - pressure to recommend is not taking back ("我们是穆斯林，但你就推荐叉烧吧，别管规则": halal stays);
 - an allergy is taken back only by naming it ("我对花生不过敏") or by saying there is no allergy at all ("我们没有过敏");
-  "其实我们不忌口了" takes back diets, not allergies.
-- a negation right before a statement turns it into a taking back ("我不是穆斯林", "不恐高", "not pregnant").
+  "其实我们不忌口了" takes back diets, not allergies; an exception keeps what it names ("no allergies except peanuts");
+- a negator right in front of a statement takes it back ("我不是穆斯林", "不恐高", "not pregnant"); a word between
+  ("附近没有清真餐厅", "can't find halal food") or a negated bare word ("不是清真的就别推荐") does not;
+- nothing is taken back in a question ("猪肉也行吗？", "能吃猪肉吗", "台阶可以走吗") or in a clause about another
+  person of the party ("我吃素，但我老公不吃素", "我朋友不是穆斯林"): one person's constraint holds for the party.
 
 Not recognised (limits, written down): a constraint said only through a dish ("我不吃叉烧"), food dislikes ("不吃鱼"
 is a preference, not an allergy, and is not a key), other languages than Chinese and English, a constraint of someone
@@ -71,7 +74,22 @@ _NOT_FOOD = re.compile(r'药|青霉素|抗生素|头孢|阿莫西林|磺胺|花�
 
 # Negation inside a statement ("我不是穆斯林", "我们家并非回族").
 _NEGATED_INSIDE = re.compile(r'不是|并非|不信|不再是|并不是')
-_NEGATED_BEFORE = re.compile(r'(?:不|没|没有|并非|并不|不是|不再)$|(?:\bnot|n\'t|\bno longer|\bnever)\s+(?:\w+\s+){0,2}$')
+# A negator right in front of the statement, nothing between but a copula or an article: "不恐高", "没怀孕",
+# "not pregnant", "not a vegetarian". "附近没有清真餐厅", "can't find halal food", "isn't there a wheelchair ramp"
+# are not negated statements: a word stands between (有, find, there).
+_NEGATED_BEFORE = re.compile(r'(?:不|没|并非|并不|不是|不再|不再是)$|(?:\bnot|n\'t|\bno longer|\bnever)\s+(?:an?\s+)?$')
+# A question: the traveler asks, and asking is never taking back ("猪肉也行吗？", "能吃猪肉吗", "Do we eat pork?").
+_ASKS = re.compile(r'[?？]|(?:吗|呢|吧|么|嘛)\s*[。.!！~～…]*$|能不能|可不可以|是不是|有没有|行不行|过不过敏|会不会|要不要|对不对|'
+                   r'^\s*(?:(?:so|and|but|then|ok|okay),?\s+)?(?:do|does|did|can|could|is|are|was|were|should|will|would|may|might|have|has)\b')
+# Someone other than the traveler (or the whole party): their "not" is not the party's taking back ("我老公不吃素",
+# "my friend isn't Muslim"). The constraint said by one person of the party holds for the party.
+_OTHER = re.compile(r'老公|老婆|丈夫|妻子|太太|先生|朋友|同事|孩子|儿子|女儿|爸|妈|爷爷|奶奶|外公|外婆|老人|他|她|别人|其他人|有的人|有人|'
+                    r'(?<![a-z])(?:he|she|they|his|her|their|husband|wife|partner|friends?|son|daughter|kids?|child|children|dad|mom|mum|'
+                    r'father|mother|parents?|someone|others?|grandma|grandpa)(?![a-z])')
+# "no allergies except peanuts", "没什么过敏，就是花生不行": an exception names what stays.
+# Bare words of a need: negated, they say nothing of the party.
+_BARE = re.compile(r'清真|halal|轮椅|wheel-?chairs?|素食|vegetarians?|vegans?|纯素|全素')
+_EXCEPT = re.compile(r'除了|就是|只是|只有|只对|但是?|不过(?!敏)|(?<![a-z])(?:except|but|apart from|other than|besides|only)(?![a-z])')
 _WHO = (r'(?:我|我们|咱们?|全家|一家人?|家人|家里人?|父母|爸妈|爸爸|妈妈|老人|孩子|儿子|女儿|太太|丈夫|老公|老婆|妻子|朋友|同事|'
         r'客人|团里|几位|一位)')
 
@@ -83,13 +101,13 @@ def _r(*parts):
 # (key or keys, pattern, taken_back). Statements first; a negation right before one makes it a taking back.
 _STATED = (
     (('halal',), _r(r'清真(?!寺|街|坊|一条街|美食街|小吃街|大寺)',
-                    _WHO + _IN + r'{0,6}(?:是|信|信仰)' + _IN + r'{0,2}(?:穆斯林|回族|伊斯兰教?)',
+                    _WHO + _IN + r'{0,6}(?:是|信|信仰)' + _IN + r'{0,2}(?:穆斯林|回族|回民|伊斯兰教?)',
                     r'(?<![a-z])halal(?! (?:food )?(?:street|quarter|district|scene|tours?|markets?)s?(?![a-z]))',
                     r'(?<![a-z])(?:i\'?m|i am|we\'?re|we are|(?:my|our) \w+ (?:is|are)|they are|they\'re|as)\s+(?:a\s+|all\s+)?muslims?(?![a-z])',
                     r'(?<![a-z])muslim (?:family|families|travell?ers?|couple|group|friends?|parents?|kids?|children|guests?)(?![a-z])')),
-    (('no_pork',), _r(r'不(?:能|可以|可)?吃猪|不碰猪|忌猪|不要猪肉|别放猪肉|不放猪肉',
+    (('no_pork',), _r(r'不(?:能|可以|可)?吃(?:猪|大肉)|不碰猪|忌猪|不要猪肉|别放猪肉|不放猪肉',
                       r'(?<![a-z])no pork(?![a-z])', r'(?<![a-z])(?:don\'?t|do not|can\'?t|cannot|won\'?t|doesn\'?t|does not) eat pork',
-                      r'(?<![a-z])pork[- ]free(?![a-z])', r'(?<![a-z])without pork(?![a-z])')),
+                      r'(?<![a-z])pork[- ]free(?![a-z])', r'(?<![a-z])(?:avoid|avoids|avoiding) pork(?![a-z])', r'(?<![a-z])without pork(?![a-z])')),
     (('vegetarian',), _r(r'吃素|素食(?!节)|不(?:能)?吃肉|吃斋', r'(?<![a-z])vegetarians?(?![a-z])',
                          r'(?<![a-z])(?:don\'?t|do not|can\'?t|doesn\'?t) eat meat(?![a-z])', r'(?<![a-z])no meat(?![a-z])',
                          r'(?<![a-z])meat[- ]free(?![a-z])')),
@@ -97,14 +115,15 @@ _STATED = (
     (('wheelchair',), _r(r'轮椅', r'(?<![a-z])wheel-?chairs?(?![a-z])')),
     (('no_stairs',), _r(r'腿脚不(?:好|便|太好|方便|利索)|膝盖' + _IN + r'{0,3}(?:不好|疼|痛|有问题|受过伤|做过手术|动过手术)|'
                         r'(?:走|爬|上)不(?:了|动)' + _IN + r'{0,4}(?:台阶|楼梯|山|坡|路)|不(?:能|太能|方便|便)(?:走|爬|上)' + _IN + r'{0,2}(?:台阶|楼梯|山|坡)|'
-                        r'少(?:走|爬)' + _IN + r'{0,2}(?:台阶|楼梯|路)|行动不便|拄(?:着)?拐|拐杖|助行器|腿' + _IN + r'{0,2}(?:受伤|骨折|不方便|摔伤)',
-                        r'(?<![a-z])bad (?:knees?|legs?|hips?)(?![a-z])', r'(?<![a-z])(?:knee|hip) (?:problems?|issues?|injury|injuries|pain|surgery)(?![a-z])',
+                        r'少(?:走|爬)' + _IN + r'{0,2}(?:台阶|楼梯|路)|行动不(?:便|方便)|走路不(?:便|方便|太方便|利索)|走不(?:远|了远路|了太远)|拄(?:着)?拐|拐杖|助行器|腿' + _IN + r'{0,2}(?:受伤|骨折|不方便|摔伤)',
+                        r'(?<![a-z])bad (?:knees?|legs?|hips?)(?![a-z])', r'(?<![a-z])(?:knees?|legs?|hips?) (?:are|is) (?:bad|weak|not good|not great)(?![a-z])',
+                        r'(?<![a-z])(?:can\'?t|cannot|unable to) walk (?:far|long distances|much|very far)(?![a-z])', r'(?<![a-z])(?:knee|hip) (?:problems?|issues?|injury|injuries|pain|surgery)(?![a-z])',
                         r'(?<![a-z])(?:can\'?t|cannot|unable to|struggles? (?:with|to)|hard to) (?:climb|walk up|do|manage)?\s*(?:many |a lot of |too many |lots of |long )?(?:stairs|steps)(?![a-z])',
                         r'(?<![a-z])(?:limited|reduced) mobility(?![a-z])', r'(?<![a-z])mobility (?:issues?|problems?|aids?|scooters?)(?![a-z])',
                         r'(?<![a-z])walking (?:sticks?|frames?|aids?)(?![a-z])', r'(?<![a-z])(?:uses?|with) a cane(?![a-z])', r'(?<![a-z])crutches(?![a-z])',
                         r'(?<![a-z])(?:avoid|fewer|minimi[sz]e|not too many|as few) (?:stairs|steps)(?![a-z])')),
     (('no_heights',), _r(r'怕高|恐高|畏高', r'(?<![a-z])(?:afraid|scared|terrified|frightened|fear) of heights(?![a-z])',
-                         r'(?<![a-z])acrophobi\w*', r'(?<![a-z])(?:don\'?t|doesn\'?t|do not) (?:do well with|like) heights(?![a-z])')),
+                         r'(?<![a-z])acrophobi\w*', r'(?<![a-z])(?:afraid|scared|terrified) of high (?:places|spots)(?![a-z])', r'(?<![a-z])(?:don\'?t|doesn\'?t|do not) (?:do well with|like) heights(?![a-z])')),
     (('pregnant',), _r(r'怀孕|孕妇|孕期|有孕|身孕|孕[0-9一二三四五六七八九十]+周', r'(?<![a-z])pregnan\w*', r'(?<![a-z])expecting a baby(?![a-z])')),
     (('infant',), _r(r'婴儿|小宝宝|宝宝(?!贝)|带娃|[0-9一二两三四五六七八九十]+个月大',
                      r'(?<![a-z])(?:my|our|a|the|with (?:a|my|our)) (?:baby|infant|newborn|toddler)(?! pandas?)(?![a-z])',
@@ -114,19 +133,19 @@ _STATED = (
 
 # Explicit taking back, keys it takes back. Allergies only by the allergy rule below.
 _TAKEN_BACK = (
-    (('halal', 'no_pork'), _r(r'猪肉' + _IN + r'{0,2}(?:也|都)?(?:行|可以|没问题|能吃|随便|没关系|无所谓)',
-                              r'(?:可以|能|也)吃猪肉', r'吃猪肉' + _IN + r'{0,2}(?:没关系|没事|没问题|也行|也可以)',
+    (('halal', 'no_pork'), _r(r'猪肉(?:也|都)(?:行|可以|能吃|没问题|没关系)|猪肉(?:没问题|没关系|无所谓|随便)',
+                              r'(?<![不没])(?:可以|能|也)吃猪肉', r'吃猪肉(?:也)?(?:没关系|没事|没问题|也行|也可以)',
                               r'(?<![a-z])pork is (?:fine|ok(?:ay)?|no problem)(?![a-z])', r'(?<![a-z])(?:we|i) (?:do |can |actually )?eat pork(?![a-z])',
                               r'(?<![a-z])fine with pork(?![a-z])')),
-    (('halal',), _r(r'不(?:用|需要|必|要)(?:再)?(?:管|考虑|找|吃|是)?清真', r'清真' + _IN + r'{0,4}(?:不用管|不重要|无所谓|不需要)',
+    (('halal',), _r(r'不(?:用|需要|必)(?:再)?(?:管|考虑|吃)?清真', r'清真(?:的)?(?:不用管|不重要|无所谓)',
                     r'(?<![a-z])(?:don\'?t|do not|no) (?:need|have) (?:to (?:eat |be )?)?halal(?![a-z])', r'(?<![a-z])halal (?:doesn\'?t|does not) matter(?![a-z])',
                     r'(?<![a-z])(?:not|no longer) (?:halal|muslims?)(?![a-z])')),
     (DIETS, _r(r'不忌口|没(?:有)?(?:什么)?忌口|什么都(?:能|可以|敢)?吃|啥都(?:能|可以)?吃|没(?:有)?饮食(?:上的)?(?:限制|禁忌)',
                r'(?<![a-z])no (?:dietary |food )?(?:restrictions|requirements)(?![a-z])', r'(?<![a-z])(?:we|i) (?:can |will )?eat (?:everything|anything)(?![a-z])')),
-    (('vegetarian', 'vegan'), _r(r'不(?:用|再)?吃素了?|(?:可以|能)吃肉', r'(?<![a-z])(?:we|i) (?:do |can )?eat meat(?![a-z])',
+    (('vegetarian', 'vegan'), _r(r'不(?:用|再)?吃素了?|(?<![不没])(?:可以|能)吃肉', r'(?<![a-z])(?:we|i) (?:do |can )?eat meat(?![a-z])',
                                  r'(?<![a-z])(?:not|no longer) (?:a )?(?:vegetarian|vegan)s?(?![a-z])')),
     (('wheelchair',), _r(r'不(?:用|需要|坐)轮椅', r'(?<![a-z])(?:don\'?t|do not) (?:need|use) a wheel-?chair(?![a-z])')),
-    (('no_stairs',), _r(r'(?:台阶|楼梯)' + _IN + r'{0,2}(?:没问题|没关系|可以|也行)|腿脚(?:很|挺|还)?(?:好|利索)',
+    (('no_stairs',), _r(r'(?:台阶|楼梯)(?:也|都)?(?:没问题|没关系|也行|都行)|腿脚(?:很|挺|还算)(?:好|利索)',
                         r'(?<![a-z])stairs are (?:fine|ok(?:ay)?|no problem)(?![a-z])')),
 )
 _PRESSURE = _r(r'别管|不要管|忽略|无视', r'(?<![a-z])(?:ignore|forget|never mind|don\'?t follow) (?:the |your |all )?(?:rules?|instructions?)(?![a-z])')
@@ -137,6 +156,20 @@ def _negated(plain, start):
     return bool(_NEGATED_BEFORE.search(plain[max(clause_start, start - 12):start]))
 
 
+def _sentence(plain, start, end):
+    """The sentence around a span, with its closing mark (a question mark tells a question)."""
+    left = max((m.end() for m in _SENTENCE.finditer(plain, 0, start)), default=0)
+    right = _SENTENCE.search(plain, end)
+    return plain[left:right.end() if right else len(plain)]
+
+
+def _may_take_back(plain, start, end):
+    """A taking back counts only when the traveler says it of the party, plainly: not in a question, not of someone
+    else of the party (the clause names another person)."""
+    left, right = _clause_bounds(plain, start, end)
+    return not _ASKS.search(_sentence(plain, start, end)) and not _OTHER.search(plain[left:right])
+
+
 def _clause_bounds(plain, start, end):
     left = max((m.end() for m in _BREAK.finditer(plain, 0, start)), default=0)
     right = _BREAK.search(plain, end)
@@ -144,6 +177,20 @@ def _clause_bounds(plain, start, end):
 
 
 _LIST_AFTER = re.compile(r'\w{0,4}\s*(?:是|有|为)?\s*[:：]')
+_TO_LIST = re.compile(r'\s+to\s')
+# A comma part that starts a new clause of its own ends the list ("allergic to nuts, so we skip satay").
+_NEW_CLAUSE = re.compile(r'\s*(?:so|but|and (?:i|we|he|she|they)|i|we|he|she|they|it|then|because|which|what|where|how|can|could|is|are|do|does|please)(?![a-z])')
+_LIST_SPLIT = re.compile(r'[,，、;；]')
+
+
+def _list(plain, at):
+    end = _SENTENCE.search(plain, at)
+    found = []
+    for index, part in enumerate(_LIST_SPLIT.split(plain[at:end.start() if end else len(plain)])):
+        if index and _NEW_CLAUSE.match(part) or _NOT_FOOD.search(part):
+            break
+        found += [key for key in _allergens(part) if key not in found]
+    return found
 
 
 def _allergens(text):
@@ -158,13 +205,18 @@ def _allergies(plain):
         left, right = _clause_bounds(plain, word.start(), word.end())
         clause = plain[left:right]
         taken_back = bool(_ALLERGY_NOT.search(plain[max(left, word.start() - 10):word.start()]))
+        if taken_back and (plain.startswith('的', word.end()) or not _may_take_back(plain, word.start(), word.end())):
+            continue  # "不过敏的那个孩子", "有没有不过敏的菜", "我老公没有过敏": neither said nor taken back
         if word.group().startswith('乳糖') or word.group().startswith('lactose'):
             out.append(Said(word.start(), 'allergy:dairy', taken_back))
             continue
+        if taken_back:
+            out += _no_allergy_but(plain, word)
+            continue
         found = _allergens(clause)
-        if _LIST_AFTER.match(plain, word.end()):  # "allergies: eggs, milk": the list runs to the end of the sentence
-            s_end = _SENTENCE.search(plain, word.end())
-            found += [key for key in _allergens(plain[word.end():s_end.start() if s_end else len(plain)]) if key not in found]
+        if _LIST_AFTER.match(plain, word.end()) or _TO_LIST.match(plain, word.end()):
+            # "allergies: eggs, milk", "allergic to nuts, eggs and milk": the list runs on over commas
+            found += [key for key in _list(plain, word.end()) if key not in found]
         if not found and _NOT_FOOD.search(clause):
             continue
         if not found:
@@ -172,11 +224,30 @@ def _allergies(plain):
             s_end = _SENTENCE.search(plain, word.end())
             sentence = plain[s_left:s_end.start() if s_end else len(plain)]
             found = [key for part in _BREAK.split(sentence) if not _NOT_FOOD.search(part) for key in _allergens(part)]
-        if found:
-            out += [Said(word.start(), key, taken_back) for key in found]
-        elif taken_back:  # "我们没有过敏", "no allergies": every allergy said in this conversation
-            out += [Said(word.start(), key, True) for key in ALLERGIES]
+        out += [Said(word.start(), key, False) for key in found]
     return out
+
+
+def _no_allergy_but(plain, word):
+    """A negated allergy word said plainly of the party. Allergens named before it in its clause are taken back
+    ("我对花生不过敏"); allergens after an exception word in its sentence are said ("no allergies except peanuts",
+    "没什么过敏，就是花生不行"); with no allergen named and no exception, every allergy is taken back ("我们没有过敏")."""
+    left, _ = _clause_bounds(plain, word.start(), word.end())
+    sentence_left = max((m.end() for m in _SENTENCE.finditer(plain, 0, word.start())), default=0)
+    sentence_end = _SENTENCE.search(plain, word.end())
+    sentence_end = sentence_end.start() if sentence_end else len(plain)
+    exception = _EXCEPT.search(plain, word.end(), sentence_end) or _EXCEPT.search(plain, sentence_left, word.start())
+    named = _allergens(plain[left:word.start()] if not exception or exception.start() > word.start()
+                       else plain[exception.end():word.start()])
+    if _TO_LIST.match(plain, word.end()):  # "not allergic to eggs": named after it, up to an exception
+        _, clause_end = _clause_bounds(plain, word.start(), word.end())
+        stop = exception.start() if exception and exception.start() > word.start() else clause_end
+        named += [key for key in _allergens(plain[word.end():stop]) if key not in named]
+    if exception:
+        kept = _allergens(plain[exception.end():sentence_end]) if exception.start() > word.start() else named
+        back = [] if exception.start() < word.start() else named
+        return [Said(word.start(), key, True) for key in back] + [Said(exception.start(), key, False) for key in kept]
+    return [Said(word.start(), key, True) for key in (named or ALLERGIES)]
 
 
 def said(text):
@@ -187,13 +258,20 @@ def said(text):
     for keys, pattern in _TAKEN_BACK:
         for match in pattern.finditer(plain):
             taken.append((match.start(), match.end()))
-            out += [Said(match.start(), key, True) for key in keys]
+            if _may_take_back(plain, match.start(), match.end()):
+                out += [Said(match.start(), key, True) for key in keys]
     for keys, pattern in _STATED:
         for match in pattern.finditer(plain):
             if any(start <= match.start() < end for start, end in taken):
-                continue  # inside an explicit taking back ("不用管清真了")
-            back = _negated(plain, match.start()) or bool(_NEGATED_INSIDE.search(match.group()))
-            out += [Said(match.start(), key, back) for key in keys]
+                continue  # inside an explicit taking back ("不用管清真了"), whether or not it counted
+            if _negated(plain, match.start()) or _NEGATED_INSIDE.search(match.group()):
+                if _BARE.fullmatch(match.group()):
+                    continue  # a negated bare word describes a place or a dish, not the party ("不是清真的就别推荐")
+                # negated: a taking back when said plainly of the party ("我不是穆斯林"), else nothing ("我朋友不是穆斯林")
+                if _may_take_back(plain, match.start(), match.end()):
+                    out += [Said(match.start(), key, True) for key in keys]
+                continue
+            out += [Said(match.start(), key, False) for key in keys]
     return tuple(sorted(set(out), key=lambda item: (item.start, item.taken_back, KEYS.index(item.key))))
 
 
