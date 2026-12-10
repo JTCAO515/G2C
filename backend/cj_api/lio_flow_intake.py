@@ -531,6 +531,17 @@ def _drop_empty_field_sources(value):
     return dropped
 
 
+def _drop_blank_city(value):
+    """A mid-planning question gets `city` filled with blank text now and then (#2901, #2807 L2: city:string_too_short),
+    which refused the whole intake and skipped the planning branch and its mid-planning answer. A city with no query or no
+    quote names nothing: it is no city (the saved one carries over, a plan with none still asks). Returns True if dropped."""
+    city=value.get('city')if type(value)is dict else None
+    if type(city)is not dict:return False
+    if all(type(city.get(key))is str and city[key].strip()for key in('query','quote')):return False
+    value['city']=None
+    return True
+
+
 # A trip length is restored only from a message with exactly ONE day-count-like span, and only when that span is plainly the
 # length of the trip being planned (red-line review of #2112: a list of exclusions cannot be closed, so this is a whitelist).
 # Anything else (a second count, a range, a half day, a negation, a visa or jet-lag or "next 3 days", an ordinal 「第3天」)
@@ -633,6 +644,9 @@ def parse_flow(raw,turns,refs,message_id,previous,*,schema=FlowIntake,memory_off
         import logging
         logging.getLogger('cj_usage.audit').info('LIO_INTAKE_EMPTY_SOURCE_DROPPED message_id=%s count=%s duration_restored=%s',
             message_id,emptied,restored)
+    if _drop_blank_city(value):
+        import logging
+        logging.getLogger('cj_usage.audit').info('LIO_INTAKE_BLANK_CITY_DROPPED message_id=%s',message_id)
     rebound=rebind_sources(value,turns,memory_offset=memory_offset)
     if rebound:
         import logging

@@ -79,6 +79,22 @@ class CrossLanguageSources(unittest.TestCase):
         self.assertEqual(intake.city['source_index'],0)
         self.assertEqual(questions,[])
 
+    def test_a_blank_city_is_no_city_and_the_saved_one_carries_over(self):
+        # #2901: a mid-planning question came back with city filled in blank; the whole intake was refused.
+        from test_lio_planning_flow import flow
+        initial=flow(CASE['turns'][0],city='Chengdu',index=0,intent='plan',questions=())
+        initial.update(version='LIO-planning-intake.8',needs_tools=False)
+        initial['field_sources']=[dict(field='duration_days',source_index=0,quote='three days')]
+        _,_,facts=parse_flow(json.dumps(initial),TURNS[:1],(),'fixture-city-original',None,schema=OptionalIntake)
+        previous=dict(facts=facts,authority='plan',status='needs_details')
+        for blank in (dict(query='',quote=''),dict(query='Chengdu',quote=' '),dict(query=None,quote=None)):
+            following=literal_control();following['city'].update(blank)
+            with self.subTest(blank=blank),self.assertLogs('cj_usage.audit','INFO') as logs:
+                intake,_,_=parse(following,previous=previous)
+            self.assertEqual(intake.city['query'],'Chengdu')
+            self.assertEqual(intake.city['source_index'],0)
+            self.assertTrue(any('LIO_INTAKE_BLANK_CITY_DROPPED'in line for line in logs.output))
+
     def test_wrong_source_index_translation_and_fabricated_reservation_are_not_repaired(self):
         for city in (dict(query='成都',quote='成都',source_index=0),
                      dict(query='Chengdu',quote='Chengdu',source_index=1)):
