@@ -166,8 +166,11 @@ class WorkerModel:
             _audit.info('LIO_HARNESS_MODEL_FILTERED run_id=%s step=%d', run.binding.run_id, request.step)
             return ModelTurn(finish='content_filter')
         counts = native_reply.get('usage') or {}
-        usage = Usage(counts.get('input_tokens') or 0, counts.get('output_tokens') or 0,
-                      counts.get('cached_tokens'), counts.get('reasoning_tokens'))
+        # By name (#2814 review P2-U: by position the reasoning count landed in cache_miss_tokens). The misses are the
+        # input the cache did not cover; unknown when the provider gave no cache count. Reasoning tokens are not kept.
+        prompt, cached = counts.get('input_tokens') or 0, counts.get('cached_tokens')
+        usage = Usage(prompt_tokens=prompt, completion_tokens=counts.get('output_tokens') or 0, cache_hit_tokens=cached,
+                      cache_miss_tokens=None if cached is None else max(prompt - cached, 0))
         if not called:
             return ModelTurn(''.join(text), usage=usage)
         assistant = native_reply['assistant']

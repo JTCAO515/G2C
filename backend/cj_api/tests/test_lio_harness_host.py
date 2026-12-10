@@ -458,6 +458,24 @@ class FromTheProvider(unittest.TestCase):
         run('What should I wear to a temple?', Worker(['ok']), trace=SimpleNamespace(record=records.append))
         self.assertEqual((records[0]['calls'][0]['prompt_tokens'], records[0]['calls'][0]['cache_hit_tokens']), (0, None))
 
+    def test_the_four_counts_are_the_providers_and_the_misses_are_what_the_cache_did_not_cover(self):
+        """#2814 review P2-U: input 100, cached 64, reasoning 7 was traced as 7 cache misses; it is 36."""
+        for usage, expected in ((dict(input_tokens=100, output_tokens=20, cached_tokens=64, reasoning_tokens=7), (100, 20, 64, 36)),
+                                (dict(input_tokens=100, output_tokens=20, reasoning_tokens=7), (100, 20, None, None)),
+                                (dict(input_tokens=100, output_tokens=20, cached_tokens=0), (100, 20, 0, 100))):
+            records = []
+            worker = Worker(['ok'])
+            stream = worker._registered_stream
+
+            def with_usage(binding, key, registration, argument, usage=usage, stream=stream, **options):
+                yield from stream(binding, key, registration, argument, **options)
+                argument.native_reply['usage'] = usage
+            worker._registered_stream = with_usage
+            run('What should I wear to a temple?', worker, trace=SimpleNamespace(record=records.append))
+            call = records[0]['calls'][0]
+            self.assertEqual(tuple(call[k] for k in ('prompt_tokens', 'completion_tokens', 'cache_hit_tokens', 'cache_miss_tokens')),
+                             expected, usage)
+
     def test_the_intents_effort_is_sent_only_with_the_switch_and_a_provider_that_takes_it(self):
         from dataclasses import dataclass, fields, make_dataclass
         import os
