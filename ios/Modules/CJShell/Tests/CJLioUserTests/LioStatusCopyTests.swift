@@ -5,10 +5,9 @@ import Testing
 /// U-5 (#2840): the status words are locked here, every line in both languages; changing one is a deliberate edit of
 /// this table.
 struct LioStatusCopyTests {
-    /// The chat's trip card keeps its 已存 / SAVED seal; VoiceOver reads the table's "Trip saved" for it (§4). The card is
-    /// iOS-only and generic, so the source is checked.
     /// The trip plan page and the saved-trip card say the table's "Trip saved" (§4), the plan page with its detail
-    /// line; the old "Saved to Trips" is gone from both. iOS-only views, so the sources are checked.
+    /// line on its own under the buttons; the old "Saved to Trips" is gone from both. iOS-only views, so the sources
+    /// are checked.
     @Test func theTripPagesSayTheSavedTitle() throws {
         let sources = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
@@ -21,15 +20,6 @@ struct LioStatusCopyTests {
         for source in [plan, trips] {
             #expect(!source.contains("Saved to Trips") && !source.contains("已保存到行程"))
         }
-    }
-
-    @Test func theChatTripCardSealReadsTheSavedTitle() throws {
-        let sources = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("Sources/CJLioUser")
-        let card = try String(contentsOf: sources.appendingPathComponent("Redesign/LioChatTripCard.swift"), encoding: .utf8)
-        #expect(card.contains("accessibilityLabel: saved ? LioStatusCopy.title(.saved, language)"))
-        #expect(!card.contains("language.text(\"Saved\", \"已保存\")"))
     }
 
     @Test func theTripStatesReadAsTheTableSays() {

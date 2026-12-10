@@ -68,7 +68,8 @@ enum LioPlaceCopy: String, CaseIterable, Sendable {
         case .mapsUnavailable: ("Maps couldn’t open this place.", "地图无法打开这个地点。")
         case .ok: ("OK", "好")
         case .passportRequired: ("Passport required", "需要护照")
-        // U-5 (#2840): the status table's "book ahead" (stop point 6, approved 2026-12-10, reminders 830).
+        // U-5 (#2840): the status table's final "book ahead" wording, not a placeholder (#2885; the changed test
+        // strings were approved 2026-12-10, reminders 830).
         case .bookingRequired: (LioStatusCopy.title(.bookAhead, .english), LioStatusCopy.title(.bookAhead, .chinese))
         case .bookingRecommended: ("Booking recommended", "建议预约")
         case .bookingNone: ("No booking needed", "无需预约")

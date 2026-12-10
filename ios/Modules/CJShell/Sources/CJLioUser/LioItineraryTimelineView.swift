@@ -66,17 +66,11 @@ struct LioItineraryTimelineView: View {
             Text(summaryLine(stops: stops)).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
             buttonRow {
                 if actions.saved {
-                    // U-5 (#2840): the status table's words; the line under it says saving books nothing.
-                    VStack(alignment: .leading, spacing: 2) {
-                        Label(LioStatusCopy.title(.saved, language), systemImage: "bookmark.fill")
-                            .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.jade)
-                        Text(LioStatusCopy.detail(.saved, language))
-                            .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .frame(minHeight: 44)
-                    .accessibilityElement(children: .combine)
-                    .accessibilityIdentifier("lio.plan.saved")
+                    // U-5 (#2840): the status table's title; its detail line sits under the buttons.
+                    Label(LioStatusCopy.title(.saved, language), systemImage: "bookmark.fill")
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.jade)
+                        .frame(minHeight: 44)
+                        .accessibilityIdentifier("lio.plan.saved")
                     if let openTrips = actions.openTrips {
                         Button { openTrips() } label: {
                             Label(language.text("View in Trips", "到行程里看"), systemImage: "suitcase")
@@ -98,6 +92,13 @@ struct LioItineraryTimelineView: View {
                 }
                 .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                 .accessibilityIdentifier("lio.plan.share")
+            }
+            if actions.saved {
+                // U-5 (#2840): saving a plan books nothing; its own line, so the buttons above keep their room.
+                Text(LioStatusCopy.detail(.saved, language))
+                    .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.plan.saved-detail")
             }
             if actions.saveFailed, !actions.saved {
                 Label(language.text("This trip could not be saved on this phone. Try again.", "这份行程没能存到手机上，请再试一次。"),
