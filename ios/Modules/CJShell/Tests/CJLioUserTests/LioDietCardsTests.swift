@@ -25,6 +25,13 @@ import Testing
             #expect(kind.fields == [.rememberDiet])
         }
         #expect(LioShowCardKind.allCases.filter { $0.dietaryNeed != nil } == [.halal, .vegetarian])
+        // The wording JT approved (2026-12-10), on the card and on the menu's order card alike.
+        #expect(LioShowCardKind.halal.content(LioShowCardInput()).mainZH == "我只吃清真食品，请不要放猪肉和酒，也请不要用猪油。")
+        #expect(LioShowCardKind.halal.content(LioShowCardInput()).english
+                == ["I only eat halal food: no pork, lard or alcohol, please. Thank you!"])
+        #expect(LioShowCardKind.vegetarian.content(LioShowCardInput()).mainZH == "我吃素，请不要放肉、鱼和海鲜，也不要用肉汤和猪油。")
+        #expect(LioShowCardKind.vegetarian.content(LioShowCardInput()).english
+                == ["I'm vegetarian: no meat, fish, seafood, meat broth or lard, please. Thank you!"])
     }
 
     @Test func nothingIsLiftedUntilTheConsentLayerLands() {

@@ -285,7 +285,7 @@ struct LioMenuIntro<Actions: View>: View {
                 .foregroundStyle(LioTheme.inkSecondary)
                 .accessibilityIdentifier("lio.menu.privacy")
             if keepsTicks {
-                // #2853 placeholder copy until JT confirms it.
+                // #2853: wording JT approved 2026-12-10.
                 Text(language.text("Diets and allergies you tick are also kept on this phone for your show cards.",
                                    "勾选的饮食和过敏也会记在这台手机上，出示卡里会用到。"))
                     .font(.footnote)

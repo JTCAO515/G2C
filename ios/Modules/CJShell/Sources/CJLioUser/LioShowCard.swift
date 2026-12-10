@@ -541,18 +541,7 @@ struct LioShowCardEditor: View {
             }
         case .rememberDiet:
             if let need = kind.dietaryNeed, keepsDetails {
-                // #2853 placeholder copy until JT confirms it.
-                VStack(alignment: .leading, spacing: 4) {
-                    Toggle(language.text("Remember: tick it when I order from a menu", "记住，点餐时自动勾选"),
-                           isOn: Binding(get: { input.diet.contains(need) },
-                                         set: { if $0 { input.diet.insert(need) } else { input.diet.remove(need) } }))
-                        .tint(LioTheme.vermilion)
-                        .frame(minHeight: 44)
-                        .accessibilityIdentifier("lio.show-card.remember-diet")
-                    Text(language.text("Kept on this phone only. Never uploaded.", "只存在这台手机上，不会上传。"))
-                        .font(.footnote)
-                        .foregroundStyle(LioTheme.inkSecondary)
-                }
+                LioShowCardDietSwitch(language: language, need: need, input: $input)
             }
         case .wallet:
             picker(language.text("I'm paying with", "我用的是"), LioPaymentWallet.allCases, optional: $input.wallet) {
@@ -646,6 +635,28 @@ struct LioShowCardEditor: View {
             }
         }
         .frame(minHeight: 44)
+    }
+}
+
+/// #2853: on the halal and vegetarian cards, keeps the diet with the show-card details so the menu ticks it too.
+/// Wording JT approved 2026-12-10.
+struct LioShowCardDietSwitch: View {
+    let language: LioLanguage
+    let need: LioDietaryNeed
+    @Binding var input: LioShowCardInput
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Toggle(language.text("Remember: tick it when I order from a menu", "记住，点餐时自动勾选"),
+                   isOn: Binding(get: { input.diet.contains(need) },
+                                 set: { if $0 { input.diet.insert(need) } else { input.diet.remove(need) } }))
+                .tint(LioTheme.vermilion)
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("lio.show-card.remember-diet")
+            Text(language.text("Kept on this phone only. Never uploaded.", "只存在这台手机上，不会上传。"))
+                .font(.footnote)
+                .foregroundStyle(LioTheme.inkSecondary)
+        }
     }
 }
 #endif
