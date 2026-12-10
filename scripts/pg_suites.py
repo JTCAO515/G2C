@@ -699,7 +699,9 @@ def group_lio_projection():
             or script('backend/cj_api/tests/lio_ordinary_unsettled_pg.py')
             or script('backend/cj_api/tests/lio_harness_pg.py')
             or script('backend/cj_api/tests/lio_readonly_daily_activity_pg.py')
-            or script('backend/cj_api/tests/lio_harness_state_pg.py'))
+            or script('backend/cj_api/tests/lio_harness_state_pg.py')
+            # #3019: pool accounts keep no Memory (CJ_SIGNIN_POOL_MEMORY_OFF), real worker and API.
+            or script('backend/cj_api/tests/signin_pool_memory_pg.py'))
 
 
 GROUPS.update(lio_projection=group_lio_projection)
@@ -996,7 +998,8 @@ GROUPS.update(signin_admin_actions=group_signin_admin_actions)
 
 
 def group_memory_sensitive_count():
-    # #2067: HK read-only count of health/religion memory items (counts only, READ ONLY, refuses an RLS-hidden role).
+    # #2067: HK read-only count of health/religion memory items (counts only, READ ONLY, refuses an RLS-hidden role);
+    # #3019: the same script then runs signin_pool_memory_count_pg.py (s-signin-hk.py pool-memory's counts).
     return _fresh_runtime_check('memory_sensitive_count',55891,'cj2067_count',
         f'/tmp/cj2067-count-{os.getpid()}','backend/cj_api/tests/memory_sensitive_count_pg.py')
 
