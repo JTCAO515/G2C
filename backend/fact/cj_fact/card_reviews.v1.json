@@ -4,15 +4,15 @@
  "reviews": [
   {
    "key": "attraction.booking.beijing-badaling",
-   "verified_on": "2026-12-07",
-   "by": "内容 A",
-   "record": "knowledge/attractions/reviews/2026-12-07.md"
+   "verified_on": "2026-12-10",
+   "by": "FX",
+   "record": "knowledge/attractions/reviews/2026-12-10.md"
   },
   {
    "key": "attraction.booking.beijing-palace-museum",
-   "verified_on": "2026-12-07",
-   "by": "内容 A",
-   "record": "knowledge/attractions/reviews/2026-12-07.md"
+   "verified_on": "2026-12-10",
+   "by": "FX",
+   "record": "knowledge/attractions/reviews/2026-12-10.md"
   },
   {
    "key": "booking.passport_booking.beijing-badaling-passport",

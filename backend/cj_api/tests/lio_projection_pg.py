@@ -170,6 +170,10 @@ def exercise(root,conninfo,*,preference=None,locale='en',stored_text=None,extra_
             assert any(item['text']==stored_text and item['slot']=='lodging.style'
                 and (item['source_id'],item['source_version'],item['version'])==saved_source
                 for packet in packets for item in packet['items']),packets
+            if extra_preference is None:
+                # R-0 #2660: memory commands on the same signed store, after this preference was remembered.
+                from lio_memory_commands_pg import check_commands
+                check_commands(api,headers,worker,model,model_inputs,database,scope,locale)
             if extra_preference is not None:
                 assert all(item['slot']!='travel.interests'for packet in packets for item in packet['items']),packets
                 old_interest,=(t for t in tags if t['text']==extra_preference)
