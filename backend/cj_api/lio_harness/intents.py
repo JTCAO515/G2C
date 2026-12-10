@@ -11,8 +11,8 @@ import re
 
 TABLE_VERSION = 'intents.2'
 CHANNELS = ('model', 'program', 'fixed', 'fixed_only', 'legacy')
-# The tools the model can call today (real_services.NATIONAL_TOOLS); #2658 regroups them.
-TOOL_NAMES = ('place_search', 'place_detail', 'place_route', 'weather', 'fact', 'visitor_fact')
+# The tools the model can call (lio_harness.tools, #2735).
+from .tools import NAMES as TOOL_NAMES  # noqa: E402
 # The output contracts live in contracts.py (#2837, contracts.1: key × reader); this is its one-dimensional view of
 # the traveler cell, kept under the old name so a row's `contract` is checked against the one table.
 from .contracts import ELEMENTS as CONTRACTS  # noqa: E402
