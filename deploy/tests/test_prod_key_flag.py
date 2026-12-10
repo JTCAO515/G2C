@@ -65,3 +65,35 @@ def test_provider_m4_checks_prod_before_it_reads_the_keychain():
     text = (ROOT / 'scripts' / 'provider_m4.py').read_text()
     main = text[text.index('def main('):]
     assert main.index('if not args.prod') < main.index("'find-generic-password'")
+
+
+def test_real_services_acceptance_needs_the_amap_approval_too():
+    # #2928：除 inspect 外的命令都调高德（香港现网那把 key），只加 --prod 不够，还要 --allow-live-amap
+    with patch.dict(os.environ, {'CJ_ENV': 'local'}):
+        import real_services_acceptance as subject
+    for command in ('run', 'verify-native', 'verify-route'):
+        with patch.object(sys, 'argv', ['real_services_acceptance.py', command, '--prod']), \
+                patch.object(subject, 'keychain', side_effect=no_credential), \
+                patch.object(subject, 'run_batch', side_effect=no_credential), \
+                pytest.raises(SystemExit) as stopped:
+            subject.main()
+        assert stopped.value.code == 2
+    text = (ROOT / 'scripts' / 'real_services_acceptance.py').read_text()
+    assert "live_amap_key(keychain)" in text and "keychain('g2c-amap-web-key')" not in text
+
+
+def test_real_services_acceptance_checks_the_amap_count_before_any_batch_state(tmp_path):
+    # #2941 审查：额度已满时，要在写 INTENT、读现网百炼 key 之前停，否则这个批次被永久占掉
+    import json
+    from datetime import datetime, timedelta, timezone
+    with patch.dict(os.environ, {'CJ_ENV': 'local'}):
+        import real_services_acceptance as subject
+    state = tmp_path / 'amap-daily.json'
+    state.write_text(json.dumps({datetime.now(timezone(timedelta(hours=8))).date().isoformat(): 100}))
+    with patch.dict(os.environ, {'CJ_EVAL_AMAP_STATE': str(state)}), \
+            patch.object(sys, 'argv', ['real_services_acceptance.py', 'verify-route', '--prod', '--allow-live-amap', 'r']), \
+            patch.object(subject, 'keychain', side_effect=no_credential), \
+            patch.object(subject, 'run_batch', side_effect=no_credential), \
+            pytest.raises(SystemExit, match='用满'):
+        subject.main()
+    os.environ.pop('CJ_EVAL_ALLOW_LIVE_AMAP', None)

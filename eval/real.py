@@ -34,6 +34,7 @@ from progress import write as write_progress
 from failure import capture as capture_failure, parse_audit
 from hk import active as hk_active, source_candidate, require_output
 import hk
+from multiturn.amap_quota import allow_live_amap, live_amap_key
 from cj_agent.provider import DashScopeConfig, MeteredDashScopeProvider, M4_BASE, M4_MODEL
 from cj_agent.worker import Outcome
 from cj_api.local_app import LocalDatabase, create_local_app, ISSUER, scope_for
@@ -75,7 +76,8 @@ def create_real_services(subjects):
     if (STATE/'transfer.json').exists():
         raise ValueError('sealed_Mac_producer_is_read_only')
     # 评测专用百炼密钥；现网那把不许本机评测用，读不到就报错（reminders 376）
-    model_key=keychain('g2c-dashscope-eval');amap_key=keychain('g2c-amap-web-key')
+    # 高德是现网那把：没有 --allow-live-amap 就停，有就和 eval.multiturn 共用每天 100 次的计数（#2928）
+    amap_key=live_amap_key(keychain);model_key=keychain('g2c-dashscope-eval')
     model=MeteredDashScopeProvider(DashScopeConfig(M4_BASE,M4_MODEL,model_key,
         max_output_tokens=1024),AuthorizationBudget(STATE))
     return RealServices(model,amap_key,subjects)
@@ -323,7 +325,9 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--batch-id', default='round2-full')
     parser.add_argument('--smoke', type=Path)
+    parser.add_argument('--allow-live-amap', help='允许用现网高德 key 的批准记录（#2928）；不给就在读 key 前停')
     args = parser.parse_args()
+    allow_live_amap(args.allow_live_amap)
     if args.output.exists():
         print('READ_ONLY: existing batch; no dispatch or retry')
         return 0
