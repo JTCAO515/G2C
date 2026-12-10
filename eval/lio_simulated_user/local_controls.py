@@ -59,7 +59,7 @@ class ScriptedActor:
 def exercise(output, dataset, dataset_sha, only):
     import httpx
     from fastapi.testclient import TestClient
-    from eval.runtime import private_database
+    from eval.runtime import eval_budget, private_database
     import dev_auth, local_run_context, run_worker
     from cj_api.local_app import LocalDatabase, ISSUER, scope_for, create_local_app, load_confirmation_signer
     from cj_api.local_run_context import load_run_context
@@ -71,7 +71,6 @@ def exercise(output, dataset, dataset_sha, only):
     from cj_memory.typed_runtime import TypedRuntimeConfiguration
     from cj_message.auth_boundary import Boundary
     from cj_message.travel import ABI
-    from cj_usage.authorization_budget import AuthorizationBudget
     from cj_strict_json import compact
     from runtime_adapter.contract import decode, encode
     from test_lio_planning_flow import flow
@@ -116,7 +115,7 @@ def exercise(output, dataset, dataset_sha, only):
             messages=selections, expires_at=expiry, source_commit=source, kinds=['model', 'tool'])))
         manifest.chmod(0o600)
         evidence = ToolEvidence.load(manifest, subjects)
-        budget = AuthorizationBudget(temporary / 'fixture-financial', clock=lambda: datetime(2026, 11, 12, tzinfo=timezone.utc))
+        budget = eval_budget(temporary / 'fixture-financial')  # #2807: AMap credentials valid against the real clock
         language = ['en']
         calls = []
         questions = dict(en='What are your travel interests?', zh='你有哪些旅行兴趣？')

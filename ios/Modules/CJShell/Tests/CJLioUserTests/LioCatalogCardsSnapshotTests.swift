@@ -1,0 +1,51 @@
+#if os(iOS) && DEBUG
+import SwiftUI
+import Testing
+import UIKit
+@testable import CJLioUser
+
+/// #2836: renders each catalogue card in Chinese and English, light and dark, and at the largest text size. Always
+/// renders; writes PNGs only when `LIO_CARD_SHOTS_DIR` is set (pass `TEST_RUNNER_LIO_CARD_SHOTS_DIR` to xcodebuild).
+@MainActor struct LioCatalogCardsSnapshotTests {
+    private func shot(_ name: String, _ view: some View, dark: Bool, size: DynamicTypeSize) throws {
+        let renderer = ImageRenderer(content: view.padding(LioTheme.Spacing.md).frame(width: 393)
+            .background(LioTheme.paper)
+            .environment(\.colorScheme, dark ? .dark : .light)
+            .environment(\.dynamicTypeSize, size))
+        renderer.scale = 2
+        let image = try #require(renderer.uiImage)
+        #expect(image.size.height > 80)
+        guard let folder = ProcessInfo.processInfo.environment["LIO_CARD_SHOTS_DIR"] else { return }
+        try #require(image.pngData()).write(to: URL(fileURLWithPath: folder).appendingPathComponent(name + ".png"))
+    }
+
+    private func cards(_ language: LioLanguage) -> [LioCatalogCard] {
+        let chinese = language == .chinese
+        return [
+            .ask(zh: "您好！我是外国游客，中文不太好。我想问怎么去一个地方、怎么坐车。能请您用简单的中文、手势或者指一指，帮帮我吗？谢谢！",
+                 gloss: chinese ? "把这张卡给工作人员或身边的人看。" : "Show this card to staff or someone nearby.",
+                 original: chinese ? "从这里怎么去外滩？" : "How do I get to the Bund from here?"),
+            .driver(destinationZH: "北京糖尿病专科医院", addressZH: "北京市东城区东四北大街", landmark: "地铁5号线张自忠路站旁",
+                    pickupNote: "在酒店正门等"),
+            .source(title: chinese ? "国家移民管理局：过境免签政策" : "National Immigration Administration: visa-free transit",
+                    url: URL(string: "https://www.nia.gov.cn/")!, observedAt: "2026-12-01",
+                    publisher: chinese ? "国家移民管理局" : "National Immigration Administration", publishedOn: "2026-11-25"),
+            .steps(["坐地铁2号线到南京东路站", "从7号口出站", "沿南京东路往东走10分钟"], destinationZH: "外滩"),
+        ]
+    }
+
+    @Test func rendersEveryKind() throws {
+        for language in [LioLanguage.chinese, .english] {
+            for card in cards(language) {
+                let name = "\(card.kind.rawValue)-\(language == .chinese ? "zh" : "en")"
+                for dark in [false, true] {
+                    try shot("\(name)-\(dark ? "dark" : "light")", LioCatalogCardView(card: card, language: language),
+                             dark: dark, size: .large)
+                }
+                try shot("\(name)-largest", LioCatalogCardView(card: card, language: language), dark: false,
+                         size: .accessibility5)
+            }
+        }
+    }
+}
+#endif

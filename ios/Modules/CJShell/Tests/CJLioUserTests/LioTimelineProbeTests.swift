@@ -144,8 +144,9 @@ struct LioTimelineProbeTests {
 
     private func polling(_ backend: Backend, tuning: LioPollSchedule.Tuning = fast,
                          availability: LioProbeAvailability = LioProbeAvailability(), foreground: Flag? = nil,
-                         withProbe: Bool = true) -> LioAdaptivePolling {
+                         withProbe: Bool = true, budget: LioProbeBudget = LioProbeBudget()) -> LioAdaptivePolling {
         var adaptive = LioAdaptivePolling(tuning: tuning)
+        adaptive.probeBudget = budget
         if withProbe { adaptive.probe = { id in try await backend.probe(id) } }
         adaptive.probeAvailability = availability
         if let foreground { adaptive.isForeground = { foreground.current } }
@@ -167,6 +168,7 @@ struct LioTimelineProbeTests {
             switch update {
             case .failed(let problem): events.append("failed:\(problem.diagnosis.category)")
             case .snapshot(let page): events.append("snapshot:\(page.turns.first?.answer ?? "")")
+            case .paused: events.append("paused")
             }
         }
         return events
@@ -342,10 +344,43 @@ struct LioTimelineProbeTests {
         #expect(await backend.reads >= reads + 3)
     }
 
+    /// #2632: a new observation of the same stuck message (the App back in front, the chat screen taking over after the
+    /// send gave up) does not probe for another limit: the time counts per message. Another message is probed as before.
+    @Test(.timeLimit(.minutes(1)))
+    func aNewObservationOfTheSameStuckMessageDoesNotProbeAgainAfterTheLimit() async throws {
+        var tuning = Self.fast
+        tuning.probeLimit = .milliseconds(300)
+        let budget = LioProbeBudget()
+        let backend = Backend(pages: [.success(("", "sending"))], probes: [reading(0)])
+        let first = Task { await events(updates(backend, adaptive: polling(backend, tuning: tuning, budget: budget))) }
+        await Self.waitUntil { await backend.reads >= 4 }
+        first.cancel()
+        _ = await first.value
+        let probes = await backend.probeCount
+        #expect(probes >= 1, "the first observation probed: \(probes)")
+
+        let reads = await backend.reads
+        let second = Task { await events(updates(backend, adaptive: polling(backend, tuning: tuning, budget: budget))) }
+        await Self.waitUntil { await backend.reads >= reads + 3 }
+        second.cancel()
+        _ = await second.value
+        #expect(await backend.probeCount == probes, "the second observation of m1 sent no probe, only full reads")
+
+        // A different message has its own budget: it is probed again.
+        let other = Task {
+            await events(updates(backend, adaptive: polling(backend, tuning: tuning, budget: budget), waiting: [Data("m2".utf8)]))
+        }
+        await Self.waitUntil { await backend.probeCount > probes }
+        other.cancel()
+        _ = await other.value
+        #expect(await backend.probeCount > probes)
+    }
+
     @Test(.timeLimit(.minutes(1)))
     func theSlowSafetyNetStillReadsWhenTheProbeSeesNothingNew() async throws {
         var tuning = Self.fast
-        tuning.probeFallbackFullRead = .milliseconds(20)
+        // Long beside the probe interval (2 ms), so probes outnumber full reads on a slow machine too.
+        tuning.probeFallbackFullRead = .milliseconds(200)
         let backend = Backend(pages: [.success(("", "sending"))], probes: [reading(0)])
         let consumer = Task { await events(updates(backend, adaptive: polling(backend, tuning: tuning))) }
         // As above: wait for the reads instead of a fixed time, and bound them by the time that really passed.
@@ -355,7 +390,7 @@ struct LioTimelineProbeTests {
         consumer.cancel()
         _ = await consumer.value
         let reads = await backend.reads, probes = await backend.probeCount
-        #expect(reads >= 3 && reads <= 2 + elapsed / 20, "a read about every 20 ms, none for the probes: \(reads) in \(elapsed) ms")
+        #expect(reads >= 3 && reads <= 2 + elapsed / 200, "a read about every 200 ms, none for the probes: \(reads) in \(elapsed) ms")
         #expect(probes > reads, "the probe ran far more often: \(probes)")
     }
 

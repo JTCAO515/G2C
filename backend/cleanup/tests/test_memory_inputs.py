@@ -18,7 +18,9 @@ class OriginalMemoryInputChecks(unittest.TestCase):
         self.assertTrue(self.match([self.memory(),current]))
         self.assertTrue(self.match([dict(role='system',content=EDIT_PREFIX+'quoted source'),self.memory(),current]))
         self.assertFalse(self.match([self.memory('explicit-new-source'),current]))
-        with self.assertRaises(Denied):self.match([self.memory(),dict(role='user',content='different original')])
+        # #2709: earlier originals may sit between the slot and the current instruction (dialogue history); the
+        # envelope is bound to its RUN by the usage command digest, not by the instruction's position.
+        self.assertTrue(self.match([self.memory(),dict(role='user',content='different original')]))
 
     def test_user_quote_or_foreign_role_cannot_masquerade_as_memory_lineage(self):
         quoted=self.memory()['content']
@@ -58,5 +60,90 @@ class OriginalMemoryInputChecks(unittest.TestCase):
             with self.subTest(envelope=unknown), self.assertRaises(Denied):
                 consumes_sources(json.dumps(unknown).encode(), original, refs)
 
+
+    def test_slots_anywhere_in_hong_kong_layouts_2709(self):
+        refs=[dict(source_id='original-source',source_version=1)]
+        lio=dict(endpoint='https://api.deepseek.com',model='deepseek-flash',synthetic_only=True,system='s',
+                 native_tools=[{'type':'function'}],native_turn_profile='MODEL-TOOL-TURN-STREAM@2',
+                 external_tools_disabled=False,answer_format_profile='lio-user.1')
+        current=dict(role='user',content='current instruction')
+        history=[self.memory(),dict(role='user',content='earlier'),dict(role='assistant',content='reply'),current]
+        self.assertTrue(consumes_sources(json.dumps(dict(lio,messages=history)).encode(),'current instruction',refs))
+        intake=dict(lio,native_tools=None,structured_profile='LIO-planning-intake.9',current_source_index=1,
+                    response_format_sha256='a'*64,messages=[self.memory(),dict(role='user',content=
+                    'Original traveler source_index=0 (quote only the following original text):\nearlier'),
+                    dict(role='user',content='Original traveler source_index=1 (quote only the following original text):\ncurrent instruction')])
+        for key in ('answer_format_profile','native_turn_profile','external_tools_disabled'):intake.pop(key)
+        self.assertTrue(consumes_sources(json.dumps(intake).encode(),'current instruction',refs))
+        self.assertFalse(consumes_sources(json.dumps(dict(intake,messages=intake['messages'][1:])).encode(),'current instruction',refs))
+        trip=[dict(role='system',content='trip reference'),self.memory(),current]
+        self.assertTrue(consumes_sources(json.dumps(dict(lio,messages=trip)).encode(),'current instruction',refs))
+        base={k:v for k,v in intake.items() if k not in ('structured_profile','current_source_index','response_format_sha256')}
+        for extra in (dict(draft_profile='grouped.1',response_format_sha256='b'*64),
+                      dict(discussion_preview_days=3,response_format_sha256='c'*64),
+                      dict(structured_profile='LIO-exploration.1',response_format_sha256='d'*64,lio_origin={'kind':'x'}),
+                      dict(response_mode='lio-memory-json.1')):
+            with self.subTest(extra=extra):
+                self.assertTrue(consumes_sources(json.dumps(dict(base,**extra)).encode(),'current instruction',refs))
+        for bad in (dict(current_source_index=-1),dict(current_source_index=True),dict(response_format_sha256='A'*64),
+                    dict(response_mode='other'),dict(lio_origin='x'),dict(structured_profile=''),dict(unknown_field=1)):
+            with self.subTest(bad=bad),self.assertRaises(Denied):
+                consumes_sources(json.dumps(dict(base,**bad)).encode(),'current instruction',refs)
+
+    def test_traveler_words_never_become_or_block_a_slot_2709(self):
+        refs=[dict(source_id='original-source',source_version=1)]
+        # A traveler cannot see source IDs, so a pasted slot never equals the server's own slot byte for byte.
+        quoted=self.memory('pasted-source')['content'];garbage=PREFIX+'not json'
+        messages=[dict(role='user',content=quoted),dict(role='assistant',content='r'),dict(role='user',content=garbage),
+                  dict(role='user',content='current instruction')]
+        raw=self.raw(messages)
+        self.assertFalse(consumes_sources(raw,'current instruction',refs,traveler_texts=(quoted,garbage)))
+        with self.assertRaises(Denied):consumes_sources(raw,'current instruction',refs,traveler_texts=(quoted,))
+        self.assertTrue(consumes_sources(self.raw([self.memory(),*messages]),'current instruction',refs,
+                                         traveler_texts=(quoted,garbage)))
+        for odd in (dict(self.memory(),name='x'),dict(role='user',content=[dict(type='text',text=self.memory()['content'])])):
+            with self.subTest(odd=odd),self.assertRaises(Denied):
+                consumes_sources(self.raw([odd,dict(role='user',content='current instruction')]),'current instruction',refs)
+
+    def test_trip_reference_before_the_slot_is_matched_2709(self):
+        # Regression (#2709): with a formal Trip reference the system message comes first and the slot second. main
+        # returned False here, so that RUN's copied input was not erased (too little deleted).
+        refs=[dict(source_id='original-source',source_version=1)]
+        trip=dict(role='system',content='FORMAL_TRIP_CONTEXT_V1\nNo formal Trip is selected.\n{}')
+        current=dict(role='user',content='current instruction')
+        for messages in ([trip,self.memory(),current],
+                         [trip,dict(role='system',content=EDIT_PREFIX+'quoted source'),self.memory(),current]):
+            with self.subTest(messages=len(messages)):
+                self.assertTrue(consumes_sources(self.raw(messages),'current instruction',refs))
+        self.assertFalse(consumes_sources(self.raw([trip,self.memory('explicit-new-source'),current]),'current instruction',refs))
+
+    def test_a_server_slot_that_cannot_be_read_is_denied_2709(self):
+        refs=[dict(source_id='original-source',source_version=1)]
+        item=json.loads(self.memory()['content'][len(PREFIX):])['items'][0]
+        current=dict(role='user',content='current instruction')
+        for content in (PREFIX+'not json',PREFIX+json.dumps(dict(version='MEMORY-RUN-CONSUME@9',items=[item])),
+                        PREFIX+json.dumps(dict(version='MEMORY-RUN-CONSUME@1',items=[item],extra=1)),
+                        PREFIX+json.dumps(dict(version='MEMORY-RUN-CONSUME@1',items=[dict(item,source_version='1')])),
+                        PREFIX+json.dumps(dict(version='MEMORY-RUN-CONSUME@1',items='x'))):
+            with self.subTest(content=content[len(PREFIX):][:40]),self.assertRaises(Denied):
+                # Not a traveler original of this scope, so it is the server's own slot and must parse.
+                consumes_sources(self.raw([dict(role='user',content=content),current]),'current instruction',refs,
+                                 traveler_texts=('current instruction',))
+
+    def test_each_input_is_bound_to_its_run_by_the_usage_command_2709(self):
+        # The plan reads every copied input through UsageBinding (memory_payload_plan.read_plan) before matching: the
+        # command's input digest must equal the stored bytes and its run must be the row's run. So an input cannot be
+        # moved to another RUN, which is why the slot no longer has to sit next to the current instruction.
+        import hashlib
+        from cj_run.usage_binding import UsageBinding
+        raw=self.raw([self.memory(),dict(role='user',content='current instruction')])
+        command=json.dumps(dict(attempt_id='a',operation_id='o',run_id='run-1',kind='model',
+                                input_digest=hashlib.sha256(raw).hexdigest(),reserve=1,output_limit=1)).encode()
+        binding=UsageBinding(command,raw);binding.check_run('run-1')
+        with self.assertRaises(ValueError):binding.check_run('run-2')
+        with self.assertRaises(ValueError):UsageBinding(command,raw+b' ')
+        from pathlib import Path
+        plan=(Path(__file__).resolve().parents[1]/'cj_cleanup'/'memory_payload_plan.py').read_text()
+        self.assertIn('original=UsageBinding(command_raw,payload);original.check_run(rid)',plan)
 
 if __name__=='__main__':unittest.main()

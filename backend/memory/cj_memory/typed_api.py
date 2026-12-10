@@ -1,6 +1,7 @@
 """Local typed MEMORY API; canonical AUTH/operation and B-owned current leases."""
 from cj_strict_json import compact
 import json
+import logging
 from datetime import datetime,timezone
 from pathlib import Path
 from fastapi import Request
@@ -25,6 +26,43 @@ from .domain import Service,InvalidInput,Conflict
 from .postgres import Repository
 from .typed import parse_manual
 from .typed_local import TypedConfiguration
+
+
+def failure_fields(write,error):
+    """(status, code, category, outcome, recovery) for an error of one typed MEMORY request.
+
+    #2718: a management or stop-use action that certainly did not apply (NotApplied, see
+    cj_memory_management.typed_guarded) is a failed outcome, never an unknown one: its receipt stays absent and the
+    traveler may act again. Its cause keeps the access/conflict/input mapping; a changed travel context is a conflict;
+    anything else is an unavailable dependency. Every other failed write remains an unknown outcome to reconcile."""
+    from cj_memory_management.typed_guarded import NotApplied
+    applied=not isinstance(error,NotApplied)
+    if not applied:error=error.cause
+    if isinstance(error,MemoryAccessBlocked):
+        decision=error.decision
+        if decision is not None and decision.status is AdmissionStatus.UNKNOWN:
+            return 503,'ACCESS_UNKNOWN','access','unknown' if applied else 'failed','retry_safe_read'
+        status=401 if decision is not None and decision.reason is AdmissionReason.IDENTITY_INVALID else 403
+        return status,'ACCESS_DENIED','access','failed','do_not_retry'
+    if isinstance(error,Conflict):return 409,'MEMORY_CONFLICT','conflict','failed','do_not_retry'
+    if isinstance(error,InvalidInput) and write:return 400,'INVALID_INPUT','input','failed','do_not_retry'
+    if not applied:
+        from cj_message.auth_boundary import IdentityChanged
+        from cj_run.core import Denied as ContextDenied
+        if isinstance(error,IdentityChanged):return 403,'ACCESS_DENIED','access','failed','do_not_retry'
+        if isinstance(error,ContextDenied):return 409,'MEMORY_CONFLICT','conflict','failed','do_not_retry'
+        return 503,'MEMORY_UNAVAILABLE','dependency','failed','retry_safe_read'
+    return (503,'MEMORY_OUTCOME_UNKNOWN' if write else 'MEMORY_UNAVAILABLE','dependency','unknown',
+            'reconcile_original' if write else 'retry_safe_read')
+
+
+def audit_failure(kind,error,status,code,outcome):
+    """#2718: one line per dependency failure, class names and stage only (no IDs, text or messages)."""
+    cause=getattr(error,'cause',None)
+    logging.getLogger('cj_usage.audit').warning(
+        'MEMORY_API_FAILURE kind=%s status=%s code=%s outcome=%s error_class=%s cause_class=%s stage=%s',
+        kind,status,code,outcome,type(error).__name__,type(cause).__name__ if cause is not None else '-',
+        getattr(cause if cause is not None else error,'stage','-'))
 
 
 class _RequestBoundary(MemoryBoundary):
@@ -143,17 +181,10 @@ def _register_typed_routes(app,*,database,auth_dir,configuration,max_body_bytes,
         if len(raw)>max_response_bytes:raise ValueError('private output exceeds explicit limit')
         return raw
 
-    def failure(request,write,error):
-        if isinstance(error,MemoryAccessBlocked):
-            decision=error.decision
-            if decision is not None and decision.status is AdmissionStatus.UNKNOWN:
-                return _error(request,503,'ACCESS_UNKNOWN','access','unknown','retry_safe_read')
-            status=401 if decision is not None and decision.reason is AdmissionReason.IDENTITY_INVALID else 403
-            return _error(request,status,'ACCESS_DENIED','access','failed','do_not_retry')
-        if isinstance(error,Conflict):return _error(request,409,'MEMORY_CONFLICT','conflict','failed','do_not_retry')
-        if isinstance(error,InvalidInput) and write:return _error(request,400,'INVALID_INPUT','input','failed','do_not_retry')
-        return _error(request,503,'MEMORY_OUTCOME_UNKNOWN' if write else 'MEMORY_UNAVAILABLE','dependency','unknown',
-                      'reconcile_original' if write else 'retry_safe_read')
+    def failure(request,write,error,kind):
+        status,code,category,outcome,recovery=failure_fields(write,error)
+        if status>=500:audit_failure(kind,error,status,code,outcome)
+        return _error(request,status,code,category,outcome,recovery)
 
     async def invoke(request,kind,argument,*,with_titles=False):
         token=_token(request)
@@ -162,6 +193,11 @@ def _register_typed_routes(app,*,database,auth_dir,configuration,max_body_bytes,
             first=boundary.checker.check(token)
             if first.status is not AdmissionStatus.ALLOWED:raise MemoryAccessBlocked(first)
             principal=first.principal;scope=scope_for(principal.issuer,principal.subject)
+            if kind=='save':
+                # #3019: no manual save for a formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on, refused
+                # before anything is read or written (403 ACCESS_DENIED, do_not_retry). Off: nothing is read here.
+                from cj_api.signin_pool_memory import memory_off
+                if memory_off(scope):raise MemoryAccessBlocked()
             def admit():
                 current=boundary.checker.check(token)
                 if current.status is not AdmissionStatus.ALLOWED or current.principal!=principal:
@@ -180,14 +216,14 @@ def _register_typed_routes(app,*,database,auth_dir,configuration,max_body_bytes,
                 expected='MEMORY-STOP-USE@2' if kind=='withdraw' else 'MEMORY-management.2'
                 if version!=expected:raise InvalidInput('typed operation endpoint/version mismatch')
                 return execute(service.repository,service.manual_policy,guard,authority,argument,
-                               lambda value:project(request,kind,value))
+                               lambda value:project(request,kind,value),report_not_applied=True)
             if with_titles:
                 return _RequestBoundary(boundary,authority,
                     title_projection=lambda value,titles:project(request,kind,value,titles=titles)
                     ).invoke(token,kind,argument,lambda raw:raw)
             return _RequestBoundary(boundary,authority).invoke(token,kind,argument,lambda value:project(request,kind,value))
         try:return Response(content=await run_in_threadpool(operation),media_type='application/json')
-        except Exception as error:return failure(request,kind in ('save','manage','withdraw'),error)
+        except Exception as error:return failure(request,kind in ('save','manage','withdraw'),error,kind)
 
     async def write(request,kind):
         try:

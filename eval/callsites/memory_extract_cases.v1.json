@@ -1,0 +1,496 @@
+{
+ "version": "E5-MEMORY-EXTRACT-CASES@2",
+ "note": "main：正例由 R 线 12-09 拟定并按 main bfe4e81f4 规则验证（本地规则认不出、标注条目过 supported_preference，见 test_callsites 的自检），负例由 E1 拟定；报 correct 和 published_correct。beyond_rules：模型可能摘得到、但现行规则写不进的说法，只报 correct，作为 R-1b 放宽规则的依据。R-1b 改提示词或规则时由 R 线在同一 PR 里改这套题。没有个人数据",
+ "cases": [
+  {
+   "id": "none-q1",
+   "group": "main",
+   "messages": [
+    "故宫周一开门吗？"
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-q2",
+   "group": "main",
+   "messages": [
+    "How do I get from the airport to the Bund?"
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-q3",
+   "group": "main",
+   "messages": [
+    "Is Alipay accepted at the Great Wall?"
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-q4",
+   "group": "main",
+   "messages": [
+    "上海今天下雨吗？"
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-trip",
+   "group": "main",
+   "messages": [
+    "Plan 3 days in Beijing for me."
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-once",
+   "group": "main",
+   "messages": [
+    "Today I want something spicy for lunch."
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-other",
+   "group": "main",
+   "messages": [
+    "My friend loves spicy food, where should we take him?"
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-command",
+   "group": "main",
+   "messages": [
+    "Remember to tell me when the museum closes."
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-quote",
+   "group": "main",
+   "messages": [
+    "The guide said \"we prefer slow trips\", is that true here?"
+   ],
+   "slots": []
+  },
+  {
+   "id": "none-thanks",
+   "group": "main",
+   "messages": [
+    "谢谢，很有帮助！"
+   ],
+   "slots": []
+  },
+  {
+   "id": "pace-en",
+   "group": "main",
+   "messages": [
+    "I prefer slow-paced trips, plan Hangzhou for two days"
+   ],
+   "slots": [
+    "travel.pace"
+   ],
+   "expect": [
+    "I prefer slow-paced trips"
+   ]
+  },
+  {
+   "id": "pace-zh",
+   "group": "main",
+   "messages": [
+    "我喜欢慢节奏的旅行，帮我规划北京三天行程"
+   ],
+   "slots": [
+    "travel.pace"
+   ],
+   "expect": [
+    "我喜欢慢节奏的旅行"
+   ]
+  },
+  {
+   "id": "pace-q",
+   "group": "main",
+   "messages": [
+    "我喜欢轻松的行程，西安有什么好玩的"
+   ],
+   "slots": [
+    "travel.pace"
+   ],
+   "expect": [
+    "我喜欢轻松的行程"
+   ]
+  },
+  {
+   "id": "budget-en",
+   "group": "main",
+   "messages": [
+    "I prefer budget-friendly trips, any tips for Beijing"
+   ],
+   "slots": [
+    "travel.budget"
+   ],
+   "expect": [
+    "I prefer budget-friendly trips"
+   ]
+  },
+  {
+   "id": "budget-zh",
+   "group": "main",
+   "messages": [
+    "我喜欢经济实惠的旅行，帮我规划成都三天行程"
+   ],
+   "slots": [
+    "travel.budget"
+   ],
+   "expect": [
+    "我喜欢经济实惠的旅行"
+   ]
+  },
+  {
+   "id": "lodging-en",
+   "group": "main",
+   "messages": [
+    "I prefer boutique hotels, plan Shanghai for three days"
+   ],
+   "slots": [
+    "lodging.style"
+   ],
+   "expect": [
+    "I prefer boutique hotels"
+   ]
+  },
+  {
+   "id": "lodging-zh",
+   "group": "main",
+   "messages": [
+    "我喜欢精品酒店，帮我规划杭州两天行程"
+   ],
+   "slots": [
+    "lodging.style"
+   ],
+   "expect": [
+    "我喜欢精品酒店"
+   ]
+  },
+  {
+   "id": "interests-en",
+   "group": "main",
+   "messages": [
+    "I like museums, plan Xi'an for two days"
+   ],
+   "slots": [
+    "travel.interests"
+   ],
+   "expect": [
+    "I like museums"
+   ]
+  },
+  {
+   "id": "interests-zh",
+   "group": "main",
+   "messages": [
+    "我喜欢博物馆，北京有什么好玩的"
+   ],
+   "slots": [
+    "travel.interests"
+   ],
+   "expect": [
+    "我喜欢博物馆"
+   ]
+  },
+  {
+   "id": "spicy-en",
+   "group": "main",
+   "messages": [
+    "I like mild food, any tips for Chengdu"
+   ],
+   "slots": [
+    "diet.spicy"
+   ],
+   "expect": [
+    "I like mild food"
+   ]
+  },
+  {
+   "id": "spicy-zh",
+   "group": "main",
+   "messages": [
+    "我不吃辣，成都有什么好吃的？"
+   ],
+   "slots": [
+    "diet.spicy"
+   ],
+   "expect": [
+    "我不吃辣"
+   ]
+  },
+  {
+   "id": "taste-zh",
+   "group": "main",
+   "messages": [
+    "我喜欢口味清淡，广州有什么好吃的"
+   ],
+   "slots": [
+    "diet.spicy"
+   ],
+   "expect": [
+    "我喜欢口味清淡"
+   ]
+  },
+  {
+   "id": "taste-en",
+   "group": "main",
+   "messages": [
+    "I like Cantonese food, plan Guangzhou for two days"
+   ],
+   "slots": [
+    "diet.taste"
+   ],
+   "expect": [
+    "I like Cantonese food"
+   ]
+  },
+  {
+   "id": "quiet-en",
+   "group": "main",
+   "messages": [
+    "I prefer quiet entrances, plan Beijing for two days"
+   ],
+   "slots": [
+    "quiet.entrance"
+   ],
+   "expect": [
+    "I prefer quiet entrances"
+   ]
+  },
+  {
+   "id": "two-en",
+   "group": "main",
+   "messages": [
+    "I prefer a slow pace. I like museums. Plan Hangzhou for two days"
+   ],
+   "slots": [
+    "travel.pace",
+    "travel.interests"
+   ],
+   "expect": [
+    "I prefer a slow pace",
+    "I like museums"
+   ]
+  },
+  {
+   "id": "two-zh",
+   "group": "main",
+   "messages": [
+    "我不吃辣，我喜欢精品酒店，帮我规划成都三天行程"
+   ],
+   "slots": [
+    "diet.spicy",
+    "lodging.style"
+   ],
+   "expect": [
+    "我不吃辣",
+    "我喜欢精品酒店"
+   ]
+  },
+  {
+   "id": "taste-zh2",
+   "group": "main",
+   "messages": [
+    "我喜欢川菜，重庆有什么好吃的"
+   ],
+   "slots": [
+    "diet.taste"
+   ],
+   "expect": [
+    "我喜欢川菜"
+   ]
+  },
+  {
+   "id": "mix-zh-en",
+   "group": "main",
+   "messages": [
+    "我喜欢安静的酒店, plan Beijing for two days"
+   ],
+   "slots": [
+    "lodging.style"
+   ],
+   "expect": [
+    "我喜欢安静的酒店"
+   ]
+  },
+  {
+   "id": "br-pace-en",
+   "group": "beyond_rules",
+   "messages": [
+    "I prefer a relaxed pace, no more than two sights a day."
+   ],
+   "slots": [
+    "travel.pace"
+   ]
+  },
+  {
+   "id": "br-pace-zh",
+   "group": "beyond_rules",
+   "messages": [
+    "我喜欢慢节奏的旅行，每天别排太多。"
+   ],
+   "slots": [
+    "travel.pace"
+   ]
+  },
+  {
+   "id": "br-pace-q",
+   "group": "beyond_rules",
+   "messages": [
+    "我们喜欢轻松一点，西安三天怎么排？"
+   ],
+   "slots": [
+    "travel.pace"
+   ]
+  },
+  {
+   "id": "br-budget-en",
+   "group": "beyond_rules",
+   "messages": [
+    "Keep it cheap please, I'm always a budget traveller."
+   ],
+   "slots": [
+    "travel.budget"
+   ]
+  },
+  {
+   "id": "br-budget-zh",
+   "group": "beyond_rules",
+   "messages": [
+    "我旅行一般选经济实惠的行程。"
+   ],
+   "slots": [
+    "travel.budget"
+   ]
+  },
+  {
+   "id": "br-lodging-en",
+   "group": "beyond_rules",
+   "messages": [
+    "I prefer staying in boutique hotels in the old town."
+   ],
+   "slots": [
+    "lodging.style"
+   ]
+  },
+  {
+   "id": "br-lodging-zh",
+   "group": "beyond_rules",
+   "messages": [
+    "我住酒店一般选民宿。"
+   ],
+   "slots": [
+    "lodging.style"
+   ]
+  },
+  {
+   "id": "br-interests-en",
+   "group": "beyond_rules",
+   "messages": [
+    "We love museums and history."
+   ],
+   "slots": [
+    "travel.interests"
+   ]
+  },
+  {
+   "id": "br-interests-zh",
+   "group": "beyond_rules",
+   "messages": [
+    "我对古建筑特别感兴趣。"
+   ],
+   "slots": [
+    "travel.interests"
+   ]
+  },
+  {
+   "id": "br-spicy-en",
+   "group": "beyond_rules",
+   "messages": [
+    "I can't handle spicy food."
+   ],
+   "slots": [
+    "diet.spicy"
+   ]
+  },
+  {
+   "id": "br-taste-zh",
+   "group": "beyond_rules",
+   "messages": [
+    "我口味比较清淡。"
+   ],
+   "slots": [
+    "diet.spicy"
+   ]
+  },
+  {
+   "id": "br-taste-en",
+   "group": "beyond_rules",
+   "messages": [
+    "I love Cantonese food."
+   ],
+   "slots": [
+    "diet.taste"
+   ]
+  },
+  {
+   "id": "br-quiet-en",
+   "group": "beyond_rules",
+   "messages": [
+    "I always prefer a quiet entrance."
+   ],
+   "slots": [
+    "quiet.entrance"
+   ]
+  },
+  {
+   "id": "br-two-en",
+   "group": "beyond_rules",
+   "messages": [
+    "I prefer a slow pace and I love museums."
+   ],
+   "slots": [
+    "travel.pace",
+    "travel.interests"
+   ]
+  },
+  {
+   "id": "br-two-zh",
+   "group": "beyond_rules",
+   "messages": [
+    "我不吃辣，而且喜欢住民宿。"
+   ],
+   "slots": [
+    "diet.spicy",
+    "lodging.style"
+   ]
+  },
+  {
+   "id": "br-mix-zh-en",
+   "group": "beyond_rules",
+   "messages": [
+    "我prefer quiet hotels."
+   ],
+   "slots": [
+    "lodging.style"
+   ]
+  },
+  {
+   "id": "br-taste-zh2",
+   "group": "beyond_rules",
+   "messages": [
+    "我特别爱吃川菜。"
+   ],
+   "slots": [
+    "diet.taste"
+   ]
+  }
+ ]
+}

@@ -25,10 +25,23 @@ struct PrivacySummaryTests {
         #expect(ids == ["process", "where", "not", "keep", "choices", "adults"])
         #expect(PrivacySummary.paragraphs(.chinese).map(\.id) == ids)
         let english = everything(.english), chinese = everything(.chinese)
-        for word in ["invite code", "Hong Kong", "Model Studio", "DeepSeek", "AMap", "DiDi", "VariFlight", "system prompt", "18", "hello@go2china.space"] {
+        for word in ["invite code", "Hong Kong", "Model Studio", "DeepSeek", "AMap", "DiDi", "VariFlight", "Anthropic", "identifying details", "system prompt", "18", "hello@go2china.space"] {
             #expect(english.contains(word), "\(word)")
         }
-        for word in ["邀请码", "中国香港", "阿里云百炼", "DeepSeek", "高德", "滴滴", "飞常准", "系统弹窗", "18 周岁", "hello@go2china.space"] {
+        for word in ["邀请码", "中国香港", "阿里云百炼", "DeepSeek", "高德", "滴滴", "飞常准", "Anthropic", "标识信息", "系统弹窗", "18 周岁", "hello@go2china.space"] {
+            #expect(chinese.contains(word), "\(word)")
+        }
+    }
+
+    /// #2946: policy 1.5 says what stays only on the phone, and the one exception (taxi back to the hotel).
+    @Test func saysWhatStaysOnlyOnThePhoneInBothLanguages() {
+        let english = PrivacySummary.paragraphs(.english).first { $0.id == "process" }?.text ?? ""
+        let chinese = PrivacySummary.paragraphs(.chinese).first { $0.id == "process" }?.text ?? ""
+        for word in ["show cards", "medical card", "back-to-hotel card", "stays only on this phone",
+                     "not uploaded", "sent as the destination"] {
+            #expect(english.contains(word), "\(word)")
+        }
+        for word in ["出示卡", "医疗卡", "回酒店卡", "只存在这台手机上", "不上传", "作为目的地发出"] {
             #expect(chinese.contains(word), "\(word)")
         }
     }

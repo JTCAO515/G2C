@@ -1,17 +1,16 @@
-"""#1994 T-1 part 2: the CJ_LIO_TRIP_AUTOSAVE switch, the lio_trip_receipt: effect and its writer."""
+"""#1994 T-1 part 2: the lio_trip_receipt: effect and its writer.
+
+The CJ_LIO_TRIP_AUTOSAVE switch and its account list are retired (#2657 batch 1); so are their tests (`Switch`, six
+cases) and the timeline reader wiring they gated (`Wiring`, one case). The writer, the receipt and the undo stay."""
 import json
-import os
 from pathlib import Path
 import sys
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
 
 from cj_agent.draft import DraftRejected
 from cj_agent.trip_autosave import publish, reason
-from cj_api.lio_trip_autosave import autosave_for, autosave_mode, autosave_subjects, undo_sources
 from cj_api.lio_trip_receipt import read, undo_action_id
-from cj_api.local_app import ISSUER, scope_for
 from cj_message.lio_trip_receipt import EFFECT, MAX_EFFECT_BYTES, effect, last, parse
 from cj_trip.autosave import AutosaveConflict
 from cj_trip.domain import Conflict, Denied, Receipt
@@ -19,81 +18,6 @@ from cj_trip.structured import SourceRejected
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'contracts/message'))
 import check_lio_answer_rich as rich_check  # noqa: E402
-
-ON = 'm4-synthetic-demo-aaaaaaaaaaaa'
-OTHER = 'm4-synthetic-demo-bbbbbbbbbbbb'
-NAMES = ('CJ_LIO_TRIP_AUTOSAVE', 'CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON', 'CJ_LIO_ANSWER_LAYOUT', 'CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON')
-LISTED = dict(CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON=json.dumps([ON]))
-LAYOUT_ONLY = dict(CJ_LIO_ANSWER_LAYOUT='one-screen', CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON=json.dumps([ON]))
-
-
-def environment(**values):
-    base = {k: v for k, v in os.environ.items() if k not in NAMES}
-    return patch.dict(os.environ, dict(base, **values), clear=True)
-
-
-class Switch(unittest.TestCase):
-    def test_defaults_off_and_names_only_listed_accounts(self):
-        with environment():
-            self.assertEqual((autosave_mode(), autosave_subjects()), ('off', frozenset()))
-            self.assertIsNone(autosave_for(scope_for(ISSUER, ON)))
-            self.assertIsNone(undo_sources(object(), None))   # off: the host registers no v4 undo route
-        with environment(**LISTED):
-            self.assertIsNone(autosave_for(scope_for(ISSUER, ON)))   # the list alone does nothing
-        with environment(CJ_LIO_TRIP_AUTOSAVE='on', **LISTED):
-            self.assertIs(autosave_for(scope_for(ISSUER, ON)), True)
-            self.assertIsNone(autosave_for(scope_for(ISSUER, OTHER)))
-        # #2127: the list is the autosave list alone; the layout switch and the layout list have nothing to do with it.
-        with environment(CJ_LIO_TRIP_AUTOSAVE='on', CJ_LIO_ANSWER_LAYOUT='flat', **LISTED):
-            self.assertIs(autosave_for(scope_for(ISSUER, ON)), True)
-
-    def test_an_account_on_the_layout_list_only_gets_no_autosave(self):
-        # The case of 58.1 batch 1: a real person goes on the one-screen layout list, autosave stays closed for them.
-        with environment(CJ_LIO_TRIP_AUTOSAVE='on', **LAYOUT_ONLY):
-            self.assertEqual(autosave_subjects(), frozenset())
-            self.assertIsNone(autosave_for(scope_for(ISSUER, ON)))
-        with environment(CJ_LIO_TRIP_AUTOSAVE='on', CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON=json.dumps([OTHER]), **LAYOUT_ONLY):
-            self.assertIsNone(autosave_for(scope_for(ISSUER, ON)))           # on the layout list, not on the autosave list
-            self.assertIs(autosave_for(scope_for(ISSUER, OTHER)), True)      # the other way round
-
-    def test_not_set_or_empty_closes_autosave_for_everybody_without_noise(self):
-        for raw in (None, '', '   ', '[]'):
-            with self.subTest(raw=raw), environment(CJ_LIO_TRIP_AUTOSAVE='on', **({} if raw is None else dict(CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON=raw))):
-                self.assertEqual(autosave_subjects(), frozenset())
-                self.assertIsNone(autosave_for(scope_for(ISSUER, ON)))
-
-    def test_the_undo_routes_answer_only_the_accounts_on_the_autosave_list(self):
-        from cj_api.lio_rich_undo_routes import _admitted
-        from cj_trip.domain import Denied
-
-        def context(subject):
-            return SimpleNamespace(metadata=SimpleNamespace(principal=SimpleNamespace(issuer=ISSUER, subject=subject)))
-        with environment(CJ_LIO_TRIP_AUTOSAVE='on', CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON=json.dumps([ON]), **LAYOUT_ONLY):
-            _admitted(context(ON))                                           # on the autosave list: admitted
-            with self.assertRaises(Denied):
-                _admitted(context(OTHER))
-        with environment(CJ_LIO_TRIP_AUTOSAVE='on', **LAYOUT_ONLY):          # layout list only: no undo route for the scope
-            with self.assertRaises(Denied):
-                _admitted(context(ON))
-
-    def test_any_other_switch_value_is_off_with_an_audit_line(self):
-        for value in ('ON', '1', 'true', ' on', 'on ', ''):
-            with self.subTest(value=value), environment(CJ_LIO_TRIP_AUTOSAVE=value, **LISTED), \
-                    self.assertLogs('cj_usage.audit', 'WARNING') as logs:
-                self.assertEqual(autosave_mode(), 'off')
-                self.assertIsNone(autosave_for(scope_for(ISSUER, ON)))
-                self.assertIn('LIO_TRIP_AUTOSAVE_INVALID', logs.output[0])
-
-    def test_an_unusable_account_list_is_off_not_an_error(self):
-        for subjects in ('not json', '{}', '"x"', '["x"]', '[1]', '[null]', json.dumps([ON, ON]), json.dumps([ON, 'x']),
-                         '[' * 100000, '[' * 100000 + ']' * 100000, '[' * 500 + ']' * 500, '[["%s"]]' % ON):
-            with self.subTest(subjects=subjects), \
-                    environment(CJ_LIO_TRIP_AUTOSAVE='on', CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON=subjects), \
-                    self.assertLogs('cj_usage.audit', 'WARNING') as logs:
-                self.assertIsNone(autosave_for(scope_for(ISSUER, ON)))
-                self.assertEqual(autosave_subjects(), frozenset())
-                self.assertIn('LIO_TRIP_AUTOSAVE_SUBJECTS_INVALID', logs.output[0])
-
 
 class Effect(unittest.TestCase):
     def test_bytes_parse_and_last_valid_wins(self):
@@ -287,24 +211,6 @@ class LegacyContentVersions(unittest.TestCase):
         for pair in (('structured.2', 'structured.2'), ('structured.3', 'structured.3'), ('structured.4', 'structured.3'),
                      ('structured.3', 'structured.4'), ('structured.4', 'structured.4')):
             self.assertIn(pair, _RESTORABLE)
-
-
-class Wiring(unittest.TestCase):
-    """#1994 part 3: the timeline gets the receipt reader only while the switch is on (#2055 signature)."""
-
-    def test_reader_only_with_the_switch_and_undo_route_per_account(self):
-        from cj_api.local_app import _trip_receipt_reader
-        with environment(**LISTED):
-            self.assertIsNone(_trip_receipt_reader(object(), True))
-        calls = []
-        with environment(CJ_LIO_TRIP_AUTOSAVE='on', **LISTED), \
-                patch('cj_api.lio_trip_receipt.read', side_effect=lambda *a, **k: calls.append((a[1:], k)) or 'r'):
-            reader = _trip_receipt_reader('db', True)
-            self.assertEqual(reader(scope_for(ISSUER, ON), 'run-1', ('e',)), 'r')
-            reader(scope_for(ISSUER, OTHER), 'run-2', ())
-            _trip_receipt_reader('db', False)(scope_for(ISSUER, ON), 'run-3', ())
-        self.assertEqual([k['undo_route'] for _, k in calls], [True, False, False])
-        self.assertEqual(calls[0][0], (scope_for(ISSUER, ON), 'run-1', ('e',)))
 
 
 if __name__ == '__main__':

@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import CJLioUser
 
@@ -31,5 +32,31 @@ struct LioConsulateDirectoryTests {
         #expect(guangzhou.districtEn == nil)
         #expect(guangzhou.additionalDistrictSource?.host == "www.bmeia.gv.at")
         #expect(shanghai.additionalDistrictSource == nil)
+    }
+
+    @Test(arguments: [
+        ("Consulate General of the Arab Republic of Egypt in Shanghai", "Egypt"),
+        ("Consulate General of the Republic of the Union of Myanmar in Kunming", "Myanmar"),
+        ("Consulate General of the Democratic People's Republic of Korea in Shenyang", "Korea"),
+        ("Consulate General of the State of Israel in Shanghai", "Israel"),
+        ("Consulate General of the Kingdom of the Netherlands in Guangzhou", "Netherlands"),
+        ("Consulate General of the Czech Republic in Shanghai", "Czech Republic"),
+        ("Consulate General of Japan in Shanghai", "Japan"),
+        ("Royal Thai Consulate-General in Xiamen", "Thai"),
+    ])
+    func englishSortKeyIsTheCountry(name: String, key: String) {
+        #expect(LioConsulateDirectory.countrySortKey(english: name) == key)
+    }
+
+    @Test func englishListReadsByCountryAndChineseKeepsTheBundledOrder() throws {
+        let consulates = try LioConsulateDirectory.bundled()
+        let english = LioConsulateDirectory.ordered(consulates, in: .english)
+        let keys = english.map { LioConsulateDirectory.countrySortKey(english: $0.name(in: .english)) }
+        #expect(zip(keys, keys.dropFirst()).allSatisfy {
+            $0.compare($1, options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US"))
+                != .orderedDescending
+        })
+        #expect(Set(english.map(\.id)) == Set(consulates.map(\.id)))
+        #expect(LioConsulateDirectory.ordered(consulates, in: .chinese).map(\.id) == consulates.map(\.id))
     }
 }

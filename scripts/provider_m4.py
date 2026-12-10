@@ -269,6 +269,7 @@ def main():
     parser.add_argument('--case', choices=('zh-answer','en-answer','zh-tool','en-tool','structured-invalid','tool-failure','timeout','cancel','kill-before-send','kill-after-send'))
     parser.add_argument('--inspect', action='store_true')
     parser.add_argument('--sample', choices=('original', 'parser-fixed'), default='original')
+    parser.add_argument('--prod', action='store_true', help='明确要用现网百炼密钥（两个区域的钥匙串条目都按现网处理）')
     args = parser.parse_args()
     # One stable ledger per authorization, independent of checkout/cwd/output
     # directories. The real CLI has no path override or reset operation.
@@ -287,6 +288,8 @@ def main():
     if any(row['attempt_id']==args.region+':'+case+':0' for row in journal.inspect()):
         print(json.dumps(dict(status='READ_ONLY', attempts=journal.inspect())))
         return
+    if not args.prod:  # 只读的 --inspect 和已有结果不需要；要读密钥真调用时才要求
+        parser.error('读现网百炼密钥要显式加 --prod（本机评测用 g2c-dashscope-eval，见 eval/multiturn/README.md）')
     found = subprocess.run(['security','find-generic-password','-s',TARGETS[args.region][2],'-w'],capture_output=True,text=True)
     if found.returncode != 0 or not found.stdout.strip():
         print(json.dumps(dict(status='UNRUN',reason='KEYCHAIN_UNAVAILABLE',region=args.region)))

@@ -1,6 +1,56 @@
 # Issue 总体规划
 
-依据 [ADR-0007](../adr/0007-issue-closure-workflow.md)。本文件只记录**结构**：里程碑、队列、子票和依赖。**进度**以 GitHub Issue 为准，不在这里勾选。最近一次修订：2026-10-28（Claude 排期，JT 授权插入 #176、#182、#185）。
+依据 [ADR-0007](../adr/0007-issue-closure-workflow.md)。本文件只记录**结构**：里程碑、队列、子票和依赖。**进度**以 GitHub Issue 为准，不在这里勾选。最近一次修订：2026-12-09（构建 100 总控，#2641：新增「构建 100 与构建 200」一节）。
+
+## 构建 100 与构建 200（2026-12-09 起，优先于下方各节）
+
+依据：总票 [#2639](https://github.com/JTCAO515/G2C/issues/2639)；方案文档 [docs/plan/build100/](build100/README.md)（重做规划、记忆专项方案第三版、两份模拟对照）。2026-12-09 里程碑重排：62（#10）、Harness 体验优化（#8）、61（#14）三个里程碑关闭，剩下的票按下表迁入新里程碑；重排前快照与逐票迁移记录留在构建 100 总控的工作区，回滚按记录逐票改回。
+
+**本节以下各节（M1–M5 队列、58/59 并行线、现行线程与开发流程等）都是历史记录，不再维护；61、62 的内容同样为历史。** 线的划分、审查、合并、香港写操作等规则以构建 100 总控的分线说明为准（`coord/notes/build100-lanes.md`，本地工作区，不入仓库），要点见下文“规则”。
+
+### 里程碑
+
+| 里程碑 | 目标 | 总票 / 说明 |
+|---|---|---|
+| #16 构建 100 · Harness 重做与下一版 | 三个目标：① Lio Harness 重做——测评换尺子、主链路事实与工具、记忆安全与呈现；② 按 61 的 R1 前端重做风格（[#2136](https://github.com/JTCAO515/G2C/issues/2136)「印·眼·字」）继续优化前端；③ 正常修复。以下一版 TestFlight 收尾 | [#2639](https://github.com/JTCAO515/G2C/issues/2639)；出包 [#2640](https://github.com/JTCAO515/G2C/issues/2640) |
+| #17 构建 200 · 线下陪同与任务发布 | 承接 62：真人陪同服务、订单与收款、运营台、官网接单入口 | 总票沿用 [#1715](https://github.com/JTCAO515/G2C/issues/1715)；子票见下文 |
+| #15 工程与运维（不绑版本） | CI、香港发布、告警与备份、主机配置、事实内容到期复核；不决定任何版本能否出包 | 按票推进 |
+
+### 构建 100 的阶段与票
+
+顺序原则（重做规划第九节）：每一步都要能被上一步建好的尺子验收——先换尺子，再搭骨架，然后才是事实、记忆和界面。前提满足就开，不按日期排。
+
+| 阶段 | 做什么 | 票 |
+|---|---|---|
+| 〇 方案入库 | 三份方案进 `docs/plan/build100/`，本文件和交接文件改成构建 100 口径 | P-1 [#2641](https://github.com/JTCAO515/G2C/issues/2641) |
+| 一 换尺子 | 每轮完整输入输出可回看；多轮回归集入库；Lab 评整条产品链路；错误分析；调用点 × 模型表；旧链路基线 | E-1 [#2646](https://github.com/JTCAO515/G2C/issues/2646)、E-2 [#2647](https://github.com/JTCAO515/G2C/issues/2647)、E-3 [#2648](https://github.com/JTCAO515/G2C/issues/2648)、E-4 [#2649](https://github.com/JTCAO515/G2C/issues/2649)、E-5 [#2650](https://github.com/JTCAO515/G2C/issues/2650)、E-6 [#2651](https://github.com/JTCAO515/G2C/issues/2651) |
+| 二 主链路骨架 | 意图表取代分支链；原则式系统提示词与七段式上下文；真实交替历史与当前问题声明；长会话历史压缩；失败处理；输出校验与写操作四种结果状态；新链路接线 | M-1 [#2652](https://github.com/JTCAO515/G2C/issues/2652)（M-1b [#2688](https://github.com/JTCAO515/G2C/issues/2688)）、M-2 [#2653](https://github.com/JTCAO515/G2C/issues/2653)（M-2b [#2689](https://github.com/JTCAO515/G2C/issues/2689)）、M-3 [#2654](https://github.com/JTCAO515/G2C/issues/2654)、P-5 [#2645](https://github.com/JTCAO515/G2C/issues/2645)、M-4 [#2655](https://github.com/JTCAO515/G2C/issues/2655)、M-5 [#2656](https://github.com/JTCAO515/G2C/issues/2656)（M-5b [#2690](https://github.com/JTCAO515/G2C/issues/2690)）、M-7 接线 [#2687](https://github.com/JTCAO515/G2C/issues/2687) |
+| 三 事实、工具与安全 | 事实库统一字段与复核；工具重组；高风险话题规则优先 | F [#2658](https://github.com/JTCAO515/G2C/issues/2658)（阶段票，先拆子票）、S [#2661](https://github.com/JTCAO515/G2C/issues/2661)（阶段票） |
+| 四 记忆 | 按记忆专项方案第三版：记忆止血、停用后的历史按条目遮盖、记忆页硬故障 | R [#2659](https://github.com/JTCAO515/G2C/issues/2659)（阶段票）：R-0 [#2660](https://github.com/JTCAO515/G2C/issues/2660)、P-3 [#2643](https://github.com/JTCAO515/G2C/issues/2643)、[#2614](https://github.com/JTCAO515/G2C/issues/2614)、[#2622](https://github.com/JTCAO515/G2C/issues/2622)；P-2 [#2642](https://github.com/JTCAO515/G2C/issues/2642) |
+| 五 呈现与行程 | 聊天与行程打通（同一个行程对象，聊天里改行程真改）；卡片目录、输出契约、来源卡、行程的差异式修改 | P-4 [#2644](https://github.com/JTCAO515/G2C/issues/2644)（P4-a [#2700](https://github.com/JTCAO515/G2C/issues/2700)、P4-b [#2701](https://github.com/JTCAO515/G2C/issues/2701)，并 [#1723](https://github.com/JTCAO515/G2C/issues/1723)、[#2426](https://github.com/JTCAO515/G2C/issues/2426)、[#2428](https://github.com/JTCAO515/G2C/issues/2428)、[#2211](https://github.com/JTCAO515/G2C/issues/2211)）；U [#2662](https://github.com/JTCAO515/G2C/issues/2662)（阶段票） |
+| 六 主动与在途 | 规则触发的提醒、出示卡联动、离线 | A [#2663](https://github.com/JTCAO515/G2C/issues/2663)（阶段票） |
+| 七 切换与清退 | 新旧链路并行、同题对比后切换，旧开关与旧版本清退 | M-6 [#2657](https://github.com/JTCAO515/G2C/issues/2657) |
+| 收尾 | 出包、真机核对与 TestFlight 上传 | B [#2640](https://github.com/JTCAO515/G2C/issues/2640) |
+
+并行的另两个目标：
+
+| 目标 | 票 |
+|---|---|
+| 前端优化（按 R1 风格） | UI-1 首页、行程、地图：UI1-1 [#2691](https://github.com/JTCAO515/G2C/issues/2691) 至 UI1-7 [#2697](https://github.com/JTCAO515/G2C/issues/2697)；UI-2 其余页面（工具、入境、设置、账号与登录、引导）：UI2-1 [#2675](https://github.com/JTCAO515/G2C/issues/2675) 至 UI2-12 [#2686](https://github.com/JTCAO515/G2C/issues/2686)。记忆页和 Lio 对话页不在 UI 线，分属 P-2 和 U 阶段 |
+| 正常修复 | 后端：[#2596](https://github.com/JTCAO515/G2C/issues/2596)、[#2585](https://github.com/JTCAO515/G2C/issues/2585)、[#2581](https://github.com/JTCAO515/G2C/issues/2581)、[#2529](https://github.com/JTCAO515/G2C/issues/2529)、[#2465](https://github.com/JTCAO515/G2C/issues/2465)、[#2453](https://github.com/JTCAO515/G2C/issues/2453)、[#2437](https://github.com/JTCAO515/G2C/issues/2437)；App：[#2443](https://github.com/JTCAO515/G2C/issues/2443)、[#2444](https://github.com/JTCAO515/G2C/issues/2444)、[#2353](https://github.com/JTCAO515/G2C/issues/2353)、[#1999](https://github.com/JTCAO515/G2C/issues/1999) |
+
+法务与外部确认（等 JT）：L [#2664](https://github.com/JTCAO515/G2C/issues/2664)。
+
+### 构建 200 的票
+
+总票 [#1715](https://github.com/JTCAO515/G2C/issues/1715)。承接 58/59 留下的服务线和收款线：W9-5 [#1772](https://github.com/JTCAO515/G2C/issues/1772)、W9-6 [#1773](https://github.com/JTCAO515/G2C/issues/1773)、W9-7 [#1774](https://github.com/JTCAO515/G2C/issues/1774)、W10-1 [#1775](https://github.com/JTCAO515/G2C/issues/1775)、W10-2 [#1776](https://github.com/JTCAO515/G2C/issues/1776)、W10-3 [#1777](https://github.com/JTCAO515/G2C/issues/1777)；59A-1～59A-5 [#1778](https://github.com/JTCAO515/G2C/issues/1778)～[#1782](https://github.com/JTCAO515/G2C/issues/1782)；59C-5 [#1793](https://github.com/JTCAO515/G2C/issues/1793)；服务请求与运营台 [#1881](https://github.com/JTCAO515/G2C/issues/1881)、[#1915](https://github.com/JTCAO515/G2C/issues/1915)、[#1917](https://github.com/JTCAO515/G2C/issues/1917)、[#1920](https://github.com/JTCAO515/G2C/issues/1920)；工作台与公网部署 [#1702](https://github.com/JTCAO515/G2C/issues/1702)、[#1712](https://github.com/JTCAO515/G2C/issues/1712)、[#1713](https://github.com/JTCAO515/G2C/issues/1713)、[#1886](https://github.com/JTCAO515/G2C/issues/1886)、[#1887](https://github.com/JTCAO515/G2C/issues/1887)、[#2582](https://github.com/JTCAO515/G2C/issues/2582)。构建 100 期间不开发，阶段与拆分到时再定。
+
+### 规则（要点）
+
+- 每个 PR 挂所属里程碑（CI 与发布类挂 #15），由独立审查代理审，结论评论第一行 `Review: APPROVE <40 位 head>`，head 变了要增量复审；合并只由总控用 `merge_pr.py` 做。
+- 新功能放开关后、默认关；改既有测试断言或开关默认值先报总控。
+- 香港的任何写操作只由香港发布线做；需要 JT 本人做、选、授权的事，写成选项和逐步教程交总控转达。
+- 热点文件同一时间只有一个开着的 PR：`docs/plan/**`、`contracts/**`、`backend/migrations/**` 的新编号、`backend/runtime_adapter/c0.source.json`；迁移号、ADR 号由总控按申请顺序分配。
 
 ## 规划原则
 

@@ -45,7 +45,8 @@ struct LioRoadbookCover: View {
 
     private var cityTitle: some View {
         Text(city.nameZH)
-            .lioTypeface(.hanziTitle)
+            // #2696: in the serif face like the trip home's header (the role picks it from the text).
+            .lioTypeface(.hanziTitle, text: LioRedesignFlags.current[.tripHome] ? city.nameZH : nil)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityHidden(language == .english)
     }

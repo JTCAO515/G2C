@@ -27,7 +27,7 @@
 | 2 | 高德 Web 服务 | 服务端 API | `restapi.amap.com` | Lio 管线、行政区、天气、路书、**附近**、酒店、地铁周边、城际火车 | **GPS**（附近：坐标转换/周边/逆地理）、原文（Lio 检索词、酒店地标）、POI、城市、日期（火车） | `backend/cj_api/nearby_tools.py:206-270`；`backend/place/cj_place/gaode*.py`；`lio_hotel_search.py:287-330`；`lio_transport_rail.py:34-50` |
 | 3 | 滴滴 | 服务端 MCP | `mcp.didichuxing.com` | 打车搜索/预估/叫车链接 | **GPS**（起点、搜索偏置）、原文（搜索词）、POI | `backend/cj_api/didi_mcp.py:45-55`；`taxi_tools.py:252-415` |
 | 3a | 滴滴 | 链接跳转（App 打开） | `v.didi.cn` → 滴滴 App；`apps.apple.com` | 叫车 | **GPS**（链接参数中的起点坐标）、POI | `taxi_tools.py:30-34, 230-249`；`LioTaxiEntry.swift:20-27` |
-| 4 | 和风天气 QWeather | 服务端 API（需配置；App 未调用） | `<项目>.qweatherapi.com` | `/v1/tools/weather` | 城市或两位小数坐标（约 1 km） | `backend/cj_api/qweather_tools.py:31-45, 146-156` |
+| 4 | 和风天气 QWeather | 服务端 API（需配置；App 未调用） | `<项目>.qweatherapi.com` | `/v1/tools/weather`；行程提醒 `/v1/trip-reminders` 的 `weather_alert`（A-4 #2848，只查预警） | 城市或两位小数坐标（约 1 km）；行程提醒只发行程地点的一位小数坐标（约 11 km），不带账户和行程 | `backend/cj_api/qweather_tools.py:31-45, 146-156`；`backend/trip/cj_trip/reminder_weather.py` |
 | 5 | 飞常准 VariFlight | 服务端 MCP | `c-gw.variflight.com` | 城际交通航班、`/v1/tools/flights` | 航班号/机场码、日期 | `backend/cj_api/variflight_tools.py:21, 31-57, 235-260` |
 | 6 | 欧洲央行 ECB | 服务端 HTTPS GET | `www.ecb.europa.eu` | 汇率 | 无 | `backend/cj_api/currency_tools.py:20-45` |
 | 7 | 国家移民管理局 | 服务端 HTTPS GET | `en.nia.gov.cn` | Lio 公告事实 | 无 | `backend/fact/cj_fact/live_source.py:26-28` |
@@ -47,9 +47,10 @@
 | 21 | Jotform Inc. | 服务端 API（由 Vercel 函数调用） | `api.jotform.com`（美国；Vercel 未设 `JOTFORM_API_BASE`，JT 2026-11-26 核对） | 官网「抢先体验」申请 | **称呼、邮箱**、得知渠道、所在国家、计划出行时间、目的地（含自填）、需求、备注 | `web/api/early-access.js:7-9, 19, 53-65, 135-160` |
 | 22 | Spacemail（Spaceship 旗下邮箱服务） | 邮箱 `hello@go2china.space`（MX `mx1/mx2.spacemail.com`，SPF `include:spf.spacemail.com`） | `spacemail.com` | 用户来信；人工回复抢先体验与（开放后）官网服务请求 | **邮箱地址**与邮件内容；官网服务请求开放后可能含时间、地点、电话 | DNS 记录（2026-11-26 查询）；JT 2026-11-26 定回复用该邮箱 |
 | — | Airalo | 无 | — | eSIM 预览（无链接） | 无 | `LioESIMPreviewView.swift:64-70` |
-| — | 阿里云邮件推送（DirectMail，新加坡） | 服务端 API（香港 worker） | `dm.ap-southeast-1.aliyuncs.com`（新加坡，ap-southeast-1）；发信域名 `mail.go2china.space` 已建、未验证 | 59 正式登录的邮箱验证码、关联验证码（[#1883](https://github.com/JTCAO515/G2C/issues/1883)） | **邮箱地址**、验证码（固定模板纯文本，不开点击跟踪） | **未上线（#1883，59）**：代码 `backend/auth/cj_auth/directmail.py`、`deploy/hk/formal_signin.py`（`load_worker`）；只有 worker.env 写 `CJ_FORMAL_SIGNIN_MAILER=directmail` 且开了邮箱登录才发信，默认关；按跨境传输处理（邮件推送没有香港地域）；地域由 JT 本人 2026-11-26 确认（此前转述的「杭州」作废）。上线前同 PR 补代码依据，并在隐私政策接收方表与跨境一节加入（与 Apple、Google 登录一起） |
+| — | 阿里云邮件推送（DirectMail，新加坡） | 服务端 API（香港 worker） | `dm.ap-southeast-1.aliyuncs.com`（新加坡，ap-southeast-1）；发信域名 `mail.go2china.space` 2026-12-09 验证通过（DKIM/SPF/DMARC/MX），发信地址 `noreply@mail.go2china.space`（JT 专线在阿里云控制台只读核实，coord reminders 197；发信地址由 worker.env `CJ_DIRECTMAIL_ACCOUNT_NAME` 配置，不在代码里）；账号为阿里云中国站，服务方「阿里云计算有限公司」（照中国站公开条款，签署件待 JT 复核，#2664） | 59 正式登录的邮箱验证码、关联验证码（[#1883](https://github.com/JTCAO515/G2C/issues/1883)） | **邮箱地址**、验证码、邮件语言（固定模板纯文本，不开点击跟踪）；阿里云保留发送记录：控制台「发送详情」单次最多查 30 天、「发送数据」汇总可查 90 天，明细保留期限与能否提前删除未写明（JT 专线 2026-12-09 只读） | **未上线（#1883，59）**：代码 `backend/auth/cj_auth/directmail.py`、`deploy/hk/formal_signin.py`（`load_worker`）；只有 worker.env 写 `CJ_FORMAL_SIGNIN_MAILER=directmail` 且开了邮箱登录才发信，默认关；按跨境传输处理（邮件推送没有香港地域）；地域由 JT 本人 2026-11-26 确认（此前转述的「杭州」作废）。隐私政策 1.2 已加入第 5 节接收方表和第 6 节跨境一条（开放后适用）；香港 worker.env 已录 DirectMail 凭据（12-09 正式登录 1d/1e），邮箱登录未对外开放；单独同意与否等律师意见（#2664） |
 | — | Apple（通过 Apple 登录：公钥、令牌撤销） | 服务端 API（香港 worker） | `appleid.apple.com`：`/auth/keys`（公钥）；`/auth/token`、`/auth/revoke`（注销时撤销） | 公钥：Apple 登录验证 ID 令牌时按需拉取，并在签名锁外定时预热；撤销：注销账号时（CLEANUP-API@1.1，#2408） | 公钥：无；撤销：App 交来的一次性授权码、本 App 的 client secret（ES256，5 分钟），换到的令牌立即撤销 | **未上线（正式登录开关默认关；撤销另需 worker.env 四个 `CJ_FORMAL_SIGNIN_*` 撤销变量齐全，默认没有）**：`backend/auth/cj_auth/provider_keys.py`、`backend/auth/cj_auth/apple_revocation.py`、`deploy/hk/formal_signin.py`（`load_revocation`、`provider_warmup`）；撤销失败的令牌 AES-GCM 加密后暂存 `cj_signin_revocation`，最多 7 天（迁移 0063）。隐私政策第 12 节已写（#2587），开放前挪进正文 |
 | — | Google（Google 登录公钥） | 服务端 API（香港 worker） | `www.googleapis.com/oauth2/v3/certs` | Google 登录验证 ID 令牌时按需拉取，并在签名锁外定时预热 | 无（只下载公开密钥） | **未上线（正式登录开关默认关）**：`backend/auth/cj_auth/provider_keys.py`。隐私政策第 12 节已写（#2587） |
+| — | Anthropic, PBC（错误分析，#2649；附录第 25 节） | 人工流程：香港只读导出、去标识，传到工作人员电脑，由 Claude 会话阅读；不是服务端 API | `api.anthropic.com`（美国） | 不定期错误分析抽样（隐私政策 1.3 第 3 节） | 去标识后的原文（对话）和 Lio 回答；不带账号、邮箱、手机号 | 导出脚本待写（#2649）；打码规则 `backend/trace/cj_trace/redact.py`（#2722） |
 
 ## 2. 定位字段去向
 
@@ -58,6 +59,7 @@
 - App 读设备定位的代码只有一处：`ios/Modules/CJShell/Sources/CJLioUser/LioTaxiPickupLocation.swift`（`requestWhenInUseAuthorization` + 一次性 `requestLocation`，WGS-84 原始精度，`:15-46`）。**打车**和**附近**两个功能复用它。
 - **打车**：「当前位置」起点 → 香港 `/v1/tools/taxi/*` → 服务端转 GCJ-02、保留 6 位小数（约 0.1 米） → **滴滴 MCP**，只用于该次请求；滴滴返回的 `v.didi.cn` 叫车链接也带这组坐标，App 交给滴滴 App 打开。搜索偏置 `near` 降到 3 位小数（约 100 米）。服务端不落盘、不写日志、不进缓存键（`backend/cj_api/taxi_tools.py`，#1875 合并 c5da5dab 起）。
 - **附近**：设备坐标 → 香港 `/v1/tools/nearby/*` → 降到 3 位小数（约 100 米）→ **高德 Web**（坐标转换、周边搜索、逆地理，三类请求都用降精度坐标，转换结果也再降一次）；服务端进程内缓存 60 秒 / 32 条，缓存键用降精度后的坐标（`backend/cj_api/nearby_tools.py` 的 `_coarse`，#1875 合并 c5da5dab 起）。
+- **「我在哪」**（本地协助与紧急求助入口，#1260）：复用上面同一次定位读取和 App 内同意，走 `/v1/tools/nearby/reverse`，与「附近」相同，降到约 100 米后发高德逆地理，结果不缓存。受 `G2C_LOCAL_ADDRESS_ENABLED` 控制，默认关；开关打开的构建里，App 内同意弹层和「我的 → 位置」会写明「我在哪」（#2353）。
 - **没有**发现设备坐标进入百炼或任何模型、长期记忆、Trip.com、Klook、12306、飞常准、和风、ECB。
 - 用户自己在对话、翻译、搜索框里输入的地址和地名，会作为原文发给百炼（对话、翻译）、滴滴（打车搜索词）、高德（酒店地标、Lio 检索词）。
 - 两条 GPS 流都只对内部名单 G2C@01–99 开放（M4 授权条目 10、12）。
@@ -499,3 +501,27 @@
 2. 内容：用户来信与人工回复；官网服务请求开放后，回复里会有时间、地点、电话（PIPIA 增补第 13 节）。
 3. 区域：服务商位于美国，邮件可能存储在中国境外；具体存储区域【待 JT 在 Spacemail 后台确认】。
 4. 保存：形成服务的，服务完成后 12 个月删除；未形成服务的询问，最后一次往来后 6 个月删除（统筹 2026-11-26 决定）。
+
+### 25. Anthropic（错误分析，#2649）
+
+1. 接入：不是服务端调用。运维线在香港主机上只读导出一批对话，在香港完成去标识，再把导出文件传到工作人员的电脑，由电脑上的 Claude 会话阅读；Claude 经 `api.anthropic.com` 处理这些文字。所以数据路径是：香港 → 工作人员电脑（中国大陆）→ Anthropic（美国）。JT 2026-12-09 确认电脑在中国大陆（答复「1A」），所以最后一段是从中国大陆向美国提供，隐私政策 1.3 第 6 节已照实写。
+2. 发出内容：只取旅客发的文字和 Lio 的回答，不取回答输入里的 `Stored memory data` 段，也就是已记住的记忆。在香港主机上用 `cj_trace.redact` 去标识，只处理常见格式：
+   - 邮箱；8 位以上、不带括号的电话号码；证件号；Luhn 校验通过的银行卡号；`sk-` 和 Bearer 密钥。这些换成占位词。
+   - 词表认得出的健康句子，以及「我/我们是…」这类自述宗教的句子，整句替换。
+   - JSON 里的坐标保留 2 位小数；文本里只认「数,数」写法的坐标。
+   - JSON 里 `home_address`、`street_address`、`residential_address` 三个住址键的值换成占位词。
+   - 账号和对话 id 由导出脚本换成批次内编号，对照表导出后立即删除，不随导出文件离开香港。
+
+   认不出的内容会原样出境：人名、自由文本里的住址和酒店名、短号或带括号的电话、换了说法的健康和宗教信息、Lio 回答里的「你是…」。隐私政策 1.3 第 3 节已照实写明。
+3. 抽样与排除：方案 C（JT 2026-12-09）。排除停用的对话、清过历史的旧代、已擦除的输入、做过记忆暂停、撤回或擦除的账号，以及没有在 App 内单独同意、已撤回同意、或同意的不是当前同意文案版本的账号。只从同意了当前同意文案版本的账号里抽样（总控 reminders 346：按同意文案版本，不按政策版本。政策第 3、5、6 节里弹窗照写的内容一改，同意文案版本必须一起升，否则旧的同意继续有效；与弹窗无关的修订不升）；弹窗对所有账号都弹；内部账号一样，JT 本人的账号也要先点一次同意（总控 reminders 343）。
+4. 区域与出境：美国。依据见隐私政策 1.3 第 6 节：开读前在 App 内弹一次单独同意（JT 答复「3A」），同意时告知（与隐私政策第 6 节同一份清单，弹窗文案照写）：Anthropic 的名称、所在国家、联系方式（privacy@anthropic.com）；我们的目的和方式；Anthropic 自己的处理目的和方式（按其隐私政策摘要，开读当天再核一次）；信息种类；向 Anthropic 行使权利的方式；可能含程序认不出的敏感信息、非必需及对个人的影响。不同意的账号不读；只读同意之后的对话。所用 Claude 账号是个人账号（Pro/Max，JT 答复「2C」），所以 Anthropic 按其个人用户条款自行处理，不是受托人；隐私政策第 5 节已照此写，不写「代我们」。账号里的「用于改进模型」已关闭（JT 2026-12-09 原话「已关」，协助线转达）；以后如果重新打开，就停止开读。只用这一个账号阅读：开读当天在 Claude Code 里用 `/status` 确认登录的是这个账号（不是别的账号或 API key），并到网页端隐私设置确认开关仍是关的；换账号或增加阅读人员，要先确认那个账号也关了，并重新核对条款。阅读会话里不要对回复点赞或点踩：按 Anthropic 隐私政策，反馈会连同整段对话保存，并且即使关闭了训练选项，仍可能用于改进模型。
+5. 保存：导出文件放在仓库外、**不会同步到云端的目录**（不放 `~/Documents`、`~/Desktop` 等开着 iCloud 同步的位置，否则多了政策里没写的接收方 Apple，也多一份不受 30 天约束的副本），权限 0600；Time Machine 等备份排除这个目录。读完、出表后删除，最长 30 天。删除范围包括这台电脑上 Claude Code 的会话记录（`~/.claude/projects` 下对应会话的文件）、工具输出缓存和 scratchpad。仓库里只放失败类型统计和改写成虚构内容的回归题。Anthropic 一侧的保存期限由 Anthropic 确定。
+6. 状态：**未开始**。开读要以下条件都满足：
+   - 隐私政策 1.3 经 JT 批准并上线（已满足：1.3 的内容已在官网，2026-12-10 读回 1.5 时核对）；
+   - 已按第 11 节提示外部测试者；
+   - App 内的单独同意弹窗已上线（A1 做 App 端，复用现有单独同意机制），只读同意了当前同意文案版本的账号；
+   - #2722 已合并；
+   - JT 已关闭第 4 条的「用于改进模型」（已满足：2026-12-09「已关」）；Anthropic 个人用户条款允许这种用途（已核对，附条件：2026-12-09 按消费者条款 2025-10-08 版，没有禁止商业用途，输入权利由单独同意满足；但条款第 3 节第 1 项禁止违法使用，和出境机制的结论相连，见 PIPIA #2784 第 10 节；律师 B-8 再确认，条款变了就重新核对；开读当天确认账号没有被并入别人的企业账户）；
+   - PIPIA 增补完成（第 0 节第 3 条；#2784，总控定为不跳过）（已满足：#2786 于 2026-12-09 合并，JT 原话「批准，接受」，含第 11 节第 6 项）；
+   - 存放就绪（PIPIA 第 11 节第 4 项、第 13 节第 7 项）：JT 本机的加密磁盘映像已建好，密码不在钥匙串里，所在目录已排除出 Time Machine；处理记录仓库 `JTCAO515/g2c-compliance` 按“只追加”执行，由本机 pre-push 钩子和每批开始前的祖先核对代替分支保护（总控 reminders 425）；
+   - 正式登录账号（`cj_signin_pool` 里有记录的）先不读，#2816 的修复（PR #2841）合并、总控通知后按 PIPIA 第 13 节第 8 项放开（总控 reminders 421/423）。

@@ -24,6 +24,7 @@ enum ShellContact: CaseIterable {
 }
 
 #if os(iOS)
+import CJLioUser
 import SwiftUI
 
 struct LaunchInformationSection: View {
@@ -77,9 +78,14 @@ public struct PrivacyNoticeView: View {
     let language: ShellLanguage
     /// The engineering shell links on to its Support page; Lio's Me tab has no such route (#1880).
     let showsSupportLink: Bool
-    public init(language: ShellLanguage, showsSupportLink: Bool = true) {
+    /// #2684: Lio's warm page and section style. Layout only: every sentence is `PrivacySummary` as approved.
+    /// By default it follows `showsSupportLink`: Lio's Me opens this page without the Support link and gets the Lio
+    /// style; the engineering shell, which links on to Support, keeps the system look.
+    let lioStyled: Bool
+    public init(language: ShellLanguage, showsSupportLink: Bool = true, lioStyled: Bool? = nil) {
         self.language = language
         self.showsSupportLink = showsSupportLink
+        self.lioStyled = lioStyled ?? !showsSupportLink
     }
     public var body: some View {
         List {
@@ -87,10 +93,11 @@ public struct PrivacyNoticeView: View {
                 Text(PrivacySummary.operatorLine(language))
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("privacy.summary.operator")
-                Text(PrivacySummary.intro(language))
+                Text(introText)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("privacy.summary.intro")
             }
+            .modifier(LioPrivacyRow(on: lioStyled))
             if localAMapConfigured {
                 Section(language.text("AMap in this build", "此构建中的高德地图")) {
                     Text(language.text("AMap (北京高德图强科技有限公司) independently processes the viewed map region and device/network information for map display and security. Optional analytics are disabled. Your location is not requested. Loading requires separate explicit consent; the text itinerary remains available without a map.", "高德（北京高德图强科技有限公司）独立处理查看区域及设备、网络信息，用于地图展示与安全保障。可选统计分析已关闭，不申请你的位置。加载地图需要另行明确同意；不加载也可完整阅读文字行程。"))
@@ -102,11 +109,18 @@ public struct PrivacyNoticeView: View {
             // #1880: a short summary of the Go2China Privacy Policy 1.0 (approved by the coordinator under JT's
             // pre-authorisation, 2026-11-26). The full page generated from the policy text comes with #1747.
             ForEach(PrivacySummary.paragraphs(language), id: \.id) { paragraph in
-                Section(paragraph.title) {
+                Section {
                     Text(paragraph.text)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("privacy.summary." + paragraph.id)
+                } header: {
+                    if lioStyled {
+                        Text(paragraph.title).font(.headline).foregroundStyle(LioTheme.ink).textCase(nil)
+                    } else {
+                        Text(paragraph.title)
+                    }
                 }
+                .modifier(LioPrivacyRow(on: lioStyled))
             }
             Section {
                 ContactRow(contact: .support, language: language)
@@ -114,9 +128,21 @@ public struct PrivacyNoticeView: View {
                     NavigationLink(language.text("Support", "支持"), value: MemoryRoute.support)
                 }
             }
+            .modifier(LioPrivacyRow(on: lioStyled))
         }
         .textSelection(.enabled)
+        .modifier(LioPrivacyPage(on: lioStyled))
         .navigationTitle(PrivacySummary.title(language))
+    }
+
+    /// The intro sentence as written, with the policy address in it made tappable (#2684).
+    private var introText: AttributedString {
+        let intro = PrivacySummary.intro(language)
+        var text = AttributedString(intro)
+        if let range = text.range(of: PrivacySummary.policyURL), let url = URL(string: PrivacySummary.policyURL) {
+            text[range].link = url
+        }
+        return text
     }
     private var localAMapConfigured: Bool {
         #if DEBUG && G2C_AMAP_LOCAL && canImport(MAMapKit) && !targetEnvironment(simulator)
@@ -124,6 +150,27 @@ public struct PrivacyNoticeView: View {
         #else
         false
         #endif
+    }
+}
+/// Lio rows on `surface` (#2684); the engineering shell keeps the system rows.
+private struct LioPrivacyRow: ViewModifier {
+    let on: Bool
+    func body(content: Content) -> some View {
+        if on { content.lioRow() } else { content }
+    }
+}
+
+/// Lio's page canvas, ink text and porcelain links (#2684); the engineering shell keeps the system look.
+private struct LioPrivacyPage: ViewModifier {
+    let on: Bool
+    func body(content: Content) -> some View {
+        if on {
+            // R1 (#2782): an inline title like the Lio tool pages, not the system large title.
+            content.lioPage().foregroundStyle(LioTheme.ink).tint(LioTheme.porcelain)
+                .navigationBarTitleDisplayMode(.inline)
+        } else {
+            content
+        }
     }
 }
 #endif

@@ -51,13 +51,13 @@ private actor TypedMemoryWire: ClientTransport {
 }
 
 @MainActor extension Fixture {
-    func typedStore() throws -> TypedMemoryPendingStore {
-        try TypedMemoryPendingStore(directory:root,maximumBytes:100_000,maximumRecords:100,
+    func typedStore(maximumRecords: Int = 100) throws -> TypedMemoryPendingStore {
+        try TypedMemoryPendingStore(directory:root,maximumBytes:100_000,maximumRecords:maximumRecords,
             namespace:.init(environment:binding.environment,account:binding.account,purpose:.localMemoryPendingV1),keyID:keyID,key:{ self.secret })
     }
-    func typedClient(_ wire: any ClientTransport,credentials: MemoryCredentialCallback? = nil) throws -> TypedMemoryClient {
+    func typedClient(_ wire: any ClientTransport,credentials: MemoryCredentialCallback? = nil,maximumRecords: Int = 100) throws -> TypedMemoryClient {
         try TypedMemoryClient(endpoint:endpoint,credentials:credentials ?? { _ in "synthetic-only" },
-            currentBinding:{ self.current },pendingStore:typedStore(),interceptedTransport:wire)
+            currentBinding:{ self.current },pendingStore:typedStore(maximumRecords:maximumRecords),interceptedTransport:wire)
     }
 }
 
@@ -93,6 +93,19 @@ private actor TypedMemoryWire: ClientTransport {
         guard case .saved = try await client.save(command("fresh"),binding:f.binding) else { Issue.record("known original blocked a fresh save");return }
         #expect(await wire.posts.count == 2)
         #expect(try client.pending(binding:f.binding).first?.originalUTF8 == first.originalUTF8)
+    }
+    /// #2762: a full save journal drops its resolved originals instead of refusing every later save.
+    @Test func fullSaveJournalDropsResolvedOriginalsAndKeepsSaving() async throws {
+        let f = try Fixture();defer { f.cleanup() }
+        let wire = TypedMemoryWire(.failed),client = try f.typedClient(wire,maximumRecords:2)
+        await #expect(throws:MemoryFailure.rejected(403,"MEMORY_SOURCE_DENIED")) { try await client.save(command("s0"),binding:f.binding) }
+        for index in 1...4 {
+            guard case .saved = try await client.save(command("s\(index)"),binding:f.binding) else { Issue.record("save \(index) refused");return }
+        }
+        #expect(await wire.posts.count == 5)
+        #expect(try client.pending(binding:f.binding).count <= 2)
+        #expect(try store(f).storage.adjacentRecords(domain:"CJMemoryTypedRejectionsV2",create:false)
+            .map { (records: MemoryEncryptedRecords<MemoryRejectedOperation<TypedMemoryPending>>) in try records.pending().count } == 0)
     }
     @Test func presentationRetirementDuringCredentialsCannotDispatch() async throws {
         let f = try Fixture();defer { f.cleanup() }

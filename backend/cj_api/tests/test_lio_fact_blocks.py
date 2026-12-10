@@ -11,7 +11,11 @@ from cj_fact.attraction import load_rules
 from cj_fact.business import load_catalogue
 from cj_fact.policy import FactFailure
 
-TODAY = date(2026, 12, 7)
+# The day the catalogue was last checked (#2896, 停点 6 总控 1042): a re-check does not edit these tests, and the
+# test below checks the date on its own so a wrong one still fails.
+CHECKED_ON = next(rule['checked_on'] for rule in load_rules()['rules'] if rule['id'] == 'beijing.palace-museum')
+RULES_DAY = date.fromisoformat(CHECKED_ON)
+TODAY = date(2026, 12, 7)  # the day for the other catalogues, whose cards expire on their own dates
 ON = Switches(scene_packs={'travel': True, 'business': True}, cities={'business': {'guangzhou': True}},
               human_service=False, payments=False, medical=False)
 OFF = Switches(scene_packs={'travel': True, 'business': False}, cities={'business': {'guangzhou': False}},
@@ -23,22 +27,29 @@ class Attraction(unittest.TestCase):
         for question, locale in (('故宫要不要预约？', 'zh'), ('Do I need to book the Forbidden City?', 'en'),
                                  ('紫禁城怎么买票', 'zh')):
             with self.subTest(question=question):
-                found, = blocks.attraction_blocks(question, locale, today=TODAY)
+                found, = blocks.attraction_blocks(question, locale, today=RULES_DAY)
                 self.assertEqual(found.key, 'beijing.palace-museum')
                 self.assertIn('https://ticket.dpm.org.cn/', found.text)
                 # said as G2C's own check, not a date on the official page (replay fc-2454-1207)
-                self.assertIn('G2C checked this source on 2026-12-07.', found.text)
+                self.assertIn(f'G2C checked this source on {CHECKED_ON}.', found.text)
                 self.assertNotIn('Checked on', found.text)
                 self.assertEqual(found.sources[0][2], 'https://ticket.dpm.org.cn/')  # the official channel comes first
 
     def test_landmark_mentions_and_unknown_places_get_nothing(self):
         for question in ('故宫旁边有什么咖啡馆', 'Cafes near the Forbidden City', '成都有什么好吃的', '你好'):
             with self.subTest(question=question):
-                self.assertEqual(blocks.attraction_blocks(question, 'zh', today=TODAY), [])
+                self.assertEqual(blocks.attraction_blocks(question, 'zh', today=RULES_DAY), [])
+
+    def test_the_checked_date_is_a_real_past_date(self):
+        from datetime import datetime, timedelta, timezone
+        today = datetime.now(timezone(timedelta(hours=8))).date()
+        for rule in load_rules()['rules']:
+            with self.subTest(rule=rule['id']):
+                self.assertLessEqual(date.fromisoformat(rule['checked_on']), today)
 
     def test_a_rule_past_its_review_date_is_left_out(self):
         doc = load_rules()
-        late = date.fromisoformat('2026-12-07').fromordinal(date(2026, 12, 7).toordinal() + doc['review_days'] + 1)
+        late = date.fromordinal(RULES_DAY.toordinal() + doc['review_days'] + 1)
         self.assertEqual(blocks.attraction_blocks('故宫要不要预约？', 'zh', today=late), [])
 
     def test_every_reviewed_rule_renders_without_a_crash_or_a_null(self):
@@ -47,7 +58,7 @@ class Attraction(unittest.TestCase):
         for rule in doc['rules']:
             for locale in ('zh', 'en'):
                 with self.subTest(rule=rule['id'], locale=locale):
-                    found = blocks.attraction_blocks(rule['name'][locale] + ' booking?', locale, today=TODAY, doc=doc)
+                    found = blocks.attraction_blocks(rule['name'][locale] + ' booking?', locale, today=RULES_DAY, doc=doc)
                     self.assertIn(rule['id'], [block.key for block in found])
                     text = next(block.text for block in found if block.key == rule['id'])
                     self.assertNotIn('None', text)
@@ -56,23 +67,23 @@ class Attraction(unittest.TestCase):
                         block.sources for block in found if block.key == rule['id'])))
 
     def test_unknown_closing_days_are_not_written_and_no_closing_day_is(self):
-        panda, = blocks.attraction_blocks('成都大熊猫基地要预约吗', 'zh', today=TODAY)
+        panda, = blocks.attraction_blocks('成都大熊猫基地要预约吗', 'zh', today=RULES_DAY)
         self.assertNotIn('closed on', panda.text)
-        badaling, = blocks.attraction_blocks('八达岭怎么买票', 'zh', today=TODAY)
+        badaling, = blocks.attraction_blocks('八达岭怎么买票', 'zh', today=RULES_DAY)
         self.assertIn('no fixed closing day', badaling.text)
-        palace, = blocks.attraction_blocks('故宫要不要预约？', 'zh', today=TODAY)
+        palace, = blocks.attraction_blocks('故宫要不要预约？', 'zh', today=RULES_DAY)
         self.assertIn('closed on=monday', palace.text)
 
     def test_another_places_name_is_not_this_place(self):
         # Review of #1929 (P2): 沈阳故宫 / 台北故宫 are not the Palace Museum; the East hall is not the People's Square hall.
         for question in ('沈阳故宫要预约吗', '台北故宫怎么去'):
-            self.assertEqual(blocks.attraction_blocks(question, 'zh', today=TODAY), [])
-        east, = blocks.attraction_blocks('上海博物馆东馆要预约吗', 'zh', today=TODAY)
+            self.assertEqual(blocks.attraction_blocks(question, 'zh', today=RULES_DAY), [])
+        east, = blocks.attraction_blocks('上海博物馆东馆要预约吗', 'zh', today=RULES_DAY)
         self.assertEqual(east.key, 'shanghai.museum-east')
-        main, = blocks.attraction_blocks('上海博物馆要预约吗', 'zh', today=TODAY)
+        main, = blocks.attraction_blocks('上海博物馆要预约吗', 'zh', today=RULES_DAY)
         self.assertEqual(main.key, 'shanghai.museum-peoples-square')
         for question in ('我想去故宫', '去故宫看看要预约吗'):
-            self.assertEqual([block.key for block in blocks.attraction_blocks(question, 'zh', today=TODAY)],
+            self.assertEqual([block.key for block in blocks.attraction_blocks(question, 'zh', today=RULES_DAY)],
                              ['beijing.palace-museum'])
 
     def test_the_city_or_a_booking_verb_before_the_name_still_names_it(self):
@@ -80,35 +91,54 @@ class Attraction(unittest.TestCase):
         for question in ('北京故宫要预约吗', '预约故宫', '我想预约故宫门票', '参观故宫要带护照吗', '游览故宫需要多久',
                          '北京的故宫几点开门', '买故宫门票', '从香港去北京故宫要提前预约吗'):
             with self.subTest(question=question):
-                self.assertEqual([block.key for block in blocks.attraction_blocks(question, 'zh', today=TODAY)],
+                self.assertEqual([block.key for block in blocks.attraction_blocks(question, 'zh', today=RULES_DAY)],
                                  ['beijing.palace-museum'])
-        panda, = blocks.attraction_blocks('预约成都熊猫基地', 'zh', today=TODAY)
+        panda, = blocks.attraction_blocks('预约成都熊猫基地', 'zh', today=RULES_DAY)
         self.assertEqual(panda.key, 'chengdu.panda-base')
         for question in ('沈阳故宫要预约吗', '台北故宫怎么去', '台北的故宫要预约吗', '去沈阳的故宫', '香港故宫要预约吗'):
             with self.subTest(question=question):
-                self.assertEqual(blocks.attraction_blocks(question, 'zh', today=TODAY), [])
+                self.assertEqual(blocks.attraction_blocks(question, 'zh', today=RULES_DAY), [])
 
     def test_another_city_named_next_to_an_english_name_is_not_this_place(self):
         # #2435 (b): the English names carry no city, so the National Palace Museum in Taipei matched Beijing's.
         for question in ('National Palace Museum in Taipei', 'Palace Museum Taipei tickets', 'Hong Kong Palace Museum booking',
                          'Do I need to book the Shenyang Palace Museum?', "Taiwan's National Palace Museum opening hours"):
             with self.subTest(question=question):
-                self.assertEqual(blocks.attraction_blocks(question, 'en', today=TODAY), [])
+                self.assertEqual(blocks.attraction_blocks(question, 'en', today=RULES_DAY), [])
         for question in ('Do I need to book the Palace Museum in Beijing?',
                          'Flying from Hong Kong to Beijing, do I need to book the Forbidden City?',
                          "I'm in Hong Kong this week and Beijing next week: how do I book the Forbidden City?",
                          'Beijing Palace Museum tickets'):
             with self.subTest(question=question):
-                self.assertEqual([block.key for block in blocks.attraction_blocks(question, 'en', today=TODAY)],
+                self.assertEqual([block.key for block in blocks.attraction_blocks(question, 'en', today=RULES_DAY)],
                                  ['beijing.palace-museum'])
         # Far from the name, another city is just the traveler's route.
         found = blocks.attraction_blocks('We land in Hong Kong first and take the train north. Is booking the Badaling '
-                                         'Great Wall needed?', 'en', today=TODAY)
+                                         'Great Wall needed?', 'en', today=RULES_DAY)
         self.assertEqual([block.key for block in found], ['beijing.badaling'])
+
+    def test_where_the_traveler_comes_from_does_not_hide_the_place(self):
+        # #2453: a place name only takes the Palace Museum away when it is that rule's namesake and sits right on the name.
+        for question, key in (('香港人去故宫要带什么', 'beijing.palace-museum'), ('我在香港想去故宫', 'beijing.palace-museum'),
+                              ('台湾朋友问故宫要预约吗', 'beijing.palace-museum'),
+                              ('台湾人去兵马俑需要什么证件', 'xian.qin-mausoleum-museum'),
+                              ('澳门朋友想去成都熊猫基地', 'chengdu.panda-base'),
+                              ('I am from Hong Kong, do I need to book the Palace Museum?', 'beijing.palace-museum'),
+                              ('Coming from Taipei, how do I book the Forbidden City?', 'beijing.palace-museum')):
+            with self.subTest(question=question):
+                locale = 'en' if question.isascii() else 'zh'
+                self.assertEqual([block.key for block in blocks.attraction_blocks(question, locale, today=RULES_DAY)], [key])
+        # In a list, the other place belongs to its own item only.
+        self.assertEqual([block.key for block in blocks.attraction_blocks('中国国家博物馆和台北故宫', 'zh', today=RULES_DAY)],
+                         ['beijing.national-museum'])
+        for question in ('故宫（台北）要预约吗', 'Palace Museum, Taipei: opening hours', 'the Palace Museum of Taiwan'):
+            with self.subTest(question=question):
+                locale = 'en' if question.isascii() else 'zh'
+                self.assertEqual(blocks.attraction_blocks(question, locale, today=RULES_DAY), [])
 
     def test_at_most_three_blocks(self):
         question = '故宫、国家博物馆、毛主席纪念堂、天安门城楼、恭王府要预约吗？'
-        self.assertEqual(len(blocks.attraction_blocks(question, 'zh', today=TODAY)), blocks.MAX_BLOCKS)
+        self.assertEqual(len(blocks.attraction_blocks(question, 'zh', today=RULES_DAY)), blocks.MAX_BLOCKS)
 
 
 class Business(unittest.TestCase):
@@ -223,9 +253,18 @@ class Travel(unittest.TestCase):
                                  ('Re-entry permit for my residence card, and is Japan visa-free?', 'en'),
                                  ('我回来再问你免签的事', 'zh'), ('玩完回来，免签城市推荐哪些？', 'zh'), ('回来的时候免签通道在哪', 'zh'),
                                  ('我想第三地免签政策哪里查', 'zh'), ('免签入境后打车软件要重置吗', 'zh'),
-                                 ('third country passport holders visa-free list?', 'en')):
+                                 ('third country passport holders visa-free list?', 'en'),
+                                 # #2529 items 5 and 6: where a traveler comes from, and the border lane.
+                                 ('I am from a third country, which transit hub is best?', 'en'),
+                                 ('We are a third-country family; which transit airport has the best lounge?', 'en'),
+                                 ('香港出境回来的免签通道在哪', 'zh'), ('从澳门回来，免签窗口在几楼', 'zh')):
             with self.subTest(question=question):
                 self.assertEqual(self.keys(question, locale), [])
+        for question, locale in (('From Hong Kong, is Macau a third region for visa-free transit?', 'en'),
+                                 ('Is Hong Kong considered a third country for 144-hour transit?', 'en'),
+                                 ('香港出境回来还能免签吗', 'zh')):
+            with self.subTest(question=question):
+                self.assertEqual(self.keys(question, locale), ['travel.visa-free-stay-periods'])
 
     def test_a_card_past_its_review_date_is_left_out(self):
         self.assertEqual(self.keys('免签能待多久？', today=date(2027, 1, 7)), [])
