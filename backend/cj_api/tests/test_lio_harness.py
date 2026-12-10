@@ -442,6 +442,25 @@ class Turn(unittest.TestCase):
         from cj_message.lio_context import IDENTITY_EN
         self.assertEqual(handle_turn(ask('Who are you?'), ports([])).reply.text, IDENTITY_EN)
 
+    def test_tasting_advice_is_out_before_the_checks_weigh_the_draft(self):
+        """M4M5 (#2687 c13): the checks and the conservative tiers see the draft without the tasting advice, so a trimmed
+        tier never keeps only the sentence that would be taken out; the must-say lines still come last."""
+        from unittest import mock
+        from cj_api.lio_harness import turn
+        from cj_message.lio_safety import strip_tasting
+        advice = 'Ask the staff. You can taste a small bite first to see how you react.'
+        said = TurnState(history=(HistoryTurn('traveler', 'I am allergic to peanuts'), HistoryTurn('lio', 'Noted.')))
+        seen = []
+
+        def watched(draft, *args, **options):
+            seen.append(draft.text)
+            return verify.verify(draft, *args, **options)
+        with mock.patch.object(turn, 'verify', watched):
+            result = handle_turn(ask('What street food should I try?'), ports([advice], state=said))
+        self.assertEqual(seen, [strip_tasting(advice, 'en')])
+        self.assertNotIn('taste a small bite', result.reply.text)
+        self.assertTrue(result.reply.text.startswith(strip_tasting(advice, 'en')))
+
     def test_safe_text_adds_lines_only_for_the_kinds_the_gate_found(self):
         """#2820 corrected the recogniser for this chain; the old one still fires on these messages, and its line at
         the end of the answer would be the mistake that correction took out."""

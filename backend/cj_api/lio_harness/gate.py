@@ -60,11 +60,25 @@ def safe_text(text, request, gate):
     police line of a lost passport is skipped), and dropping the emergency line afterwards would leave neither. The
     recognisers, the present-in-the-answer test and the lines are the reviewed ones, word for word, and nothing here
     waits for CJ_LIO_SAFETY_LINES."""
-    from cj_message.lio_safety import REQUIREMENTS, _applies, _present, strip_tasting
+    return supplement_lines(strip_unsafe(text, request, gate), request, gate)
+
+
+def strip_unsafe(text, request, gate):
+    """safe_text's first rewrite alone: with a food allergy in the conversation, tasting advice taken out and the fixed
+    reminder put in its place. The turn applies it to every draft before verification and the conservative tiers see it
+    (M4M5, #2687 c13): a trimmed tier built from the draft never keeps only the sentence this would take out."""
+    from cj_message.lio_safety import strip_tasting
+    if 'safety_profile' not in gate.keys:
+        return text
+    return strip_tasting(text, 'zh' if request.locale == 'zh' else 'en')
+
+
+def supplement_lines(text, request, gate):
+    """safe_text's second rewrite alone: every must-say line the answer lacks, for the kinds the gate found. Last, after
+    the tier is chosen, so verification never counts these lines as the model's."""
+    from cj_message.lio_safety import REQUIREMENTS, _applies, _present
     from ..lio_safety_constraints import normalize
     locale = 'zh' if request.locale == 'zh' else 'en'
-    if 'safety_profile' in gate.keys:
-        text = strip_tasting(text, locale)
     # The gate matched on the normalised text, so the lines are asked for with the same text.
     question, missing = normalize(request.text), []
     for requirement in REQUIREMENTS:
