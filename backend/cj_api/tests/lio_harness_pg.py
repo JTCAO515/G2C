@@ -7,6 +7,9 @@ that is not listed — or any account while the switch is off, or a RUN whose ex
 candidate text) — is answered by the old chain. With the Memory mask on (CJ_LIO_MEMORY_MASK), the new chain reads the
 earlier turn under the R line's mask over the real tables, and its RUN records what its models were handed
 (lio_context_given) and never which Memory items (lio_memory_given).
+
+The state is the account's one timeline (cj_api.lio_state), so every case runs on an account of its own that has no
+history; the `cross` case then shows exactly an earlier conversation's turn in the next conversation's input.
 """
 from datetime import datetime, timezone
 import json
@@ -16,10 +19,11 @@ from unittest.mock import patch
 
 import lio_projection_pg as projection
 import lio_dispatch_concurrency_pg
+import dev_auth
 from cj_agent.provider import _M4_REQUEST_SENT, DashScopeConfig, M4_BASE, M4_MODEL, MeteredDashScopeProvider
 from cj_api.lio_harness import prompt
 from cj_api.lio_harness.switch import SUBJECTS, SWITCH
-from cj_api.local_app import load_confirmation_signer
+from cj_api.local_app import ISSUER, load_confirmation_signer, scope_for
 from cj_api.local_worker_context import checker_for
 from cj_api.real_services import NATIONAL_TOOLS, RealServices, RealTools
 from cj_memory.given import GIVEN_EFFECT, SWITCH as MASK
@@ -35,6 +39,8 @@ ANSWER = 'Start in one city and leave time for its neighbourhoods and museums.'
 AFTER_LOOKUP = 'Set up a payment app before you land; cards work in fewer places.'
 ALL_TOOLS = [tool['function']['name'] for tool in NATIONAL_TOOLS]
 CUT_OFF = object()
+LISTED_SUBJECT = object()   # replaced by the case's own subject
+LISTED = {SWITCH: '1', SUBJECTS: LISTED_SUBJECT}
 
 
 class Lines(logging.Handler):
@@ -49,32 +55,41 @@ class Lines(logging.Handler):
             self.lines.append(message)
 
 
+TAGS = ('off', 'not-listed', 'run-bound', 'answered', 'lookup', 'program', 'cut-off', 'masked', 'cross')
+SUBJECT = 'm4-synthetic-harness-'   # + tag: one account per case
+
+
 @patch('asyncio.open_connection', new=lio_dispatch_concurrency_pg.reject_unmocked_connection)
-def check_harness(api, headers, database, auth, subject, scope, memory, root):
-    subjects = frozenset({subject})
+def check_harness(api, _headers, database, auth, _subject, _scope, memory, root):
     signer = load_confirmation_signer(auth)
     audit = Lines()
     logging.getLogger('cj_usage.audit').addHandler(audit)
     logging.getLogger('cj_usage.audit').setLevel(logging.INFO)
-    listed = {SWITCH: '1', SUBJECTS: json.dumps([subject])}
     cases = (
         # tag, environment, text, canned model turns, expected chain
         ('off', {}, QUESTION, [ANSWER], 'old'),
-        ('not-listed', {SWITCH: '1', SUBJECTS: json.dumps(['m4-synthetic-someone-else'])}, QUESTION, [ANSWER], 'old'),
+        ('not-listed', {SWITCH: '1', SUBJECTS: json.dumps([SUBJECT + 'answered'])}, QUESTION, [ANSWER], 'old'),
         # A listed account, but this RUN runs on a registry bound to it (runtime candidate text is on a copy of the
         # tools made for the RUN, never on worker.tools): the old chain answers, with one audit line (#2814 review R-1).
-        ('run-bound', listed, QUESTION, [ANSWER], 'old'),
-        ('answered', listed, QUESTION, [ANSWER], 'new'),
-        ('lookup', listed, 'How do I pay for things in China?',
+        ('run-bound', LISTED, QUESTION, [ANSWER], 'old'),
+        ('answered', LISTED, QUESTION, [ANSWER], 'new'),
+        ('lookup', LISTED, 'How do I pay for things in China?',
          [[dict(index=0, id='local-visitor', type='function', function=dict(name='visitor_fact', arguments='{"topic":"payment"}'))],
           AFTER_LOOKUP], 'new'),
-        ('program', listed, 'Who are you?', [], 'new'),
+        ('program', LISTED, 'Who are you?', [], 'new'),
         # The supplier's output is cut off: the RUN ends unknown as the worker decides, and the old chain is not asked.
-        ('cut-off', listed, QUESTION, [CUT_OFF], 'new'),
+        ('cut-off', LISTED, QUESTION, [CUT_OFF], 'new'),
         # The Memory mask on: answered by the new chain all the same (it no longer goes back), then a second message.
-        ('masked', {**listed, MASK: 'on'}, QUESTION, [ANSWER], 'new'),
+        ('masked', {**LISTED, MASK: 'on'}, QUESTION, [ANSWER], 'new'),
+        # A first conversation, then a new one: the first conversation's turn is in the second one's input.
+        ('cross', {**LISTED, MASK: 'on'}, QUESTION, [ANSWER], 'new'),
     )
+    assert tuple(case[0] for case in cases) == TAGS
     for tag, environment, text, turns, chain in cases:
+        subject = SUBJECT + tag
+        subjects, scope = frozenset({subject}), scope_for(ISSUER, subject)
+        headers = {'Authorization': 'Bearer ' + dev_auth.token(auth, subject, 300), 'Content-Type': 'application/octet-stream'}
+        environment = {name: (json.dumps([subject]) if value is LISTED_SUBJECT else value) for name, value in environment.items()}
         budget = AuthorizationBudget(root / tag, clock=lambda: datetime(2026, 11, 18, tzinfo=timezone.utc))
         model = MeteredDashScopeProvider(
             DashScopeConfig(M4_BASE, M4_MODEL, 'local-harness-fixture-only', max_output_tokens=1536), budget)
@@ -153,10 +168,11 @@ def check_harness(api, headers, database, auth, subject, scope, memory, root):
         # The new chain's requests: the one system prompt first, the same full tool list on every call.
         assert all(system.startswith(prompt.SYSTEM_PROMPT) for system in systems), tag
         assert offered == [ALL_TOOLS] * len(packets), (tag, offered)
+        # The account has no history of its own: the system prompt, the message as written, this turn's block.
         roles = [m['role'] for m in packets[0]['messages']]
         assert roles == ['system', 'user', 'user'] and packets[0]['messages'][1]['content'] == text
         assert packets[0]['messages'][2]['content'].startswith('[This turn — ')
-        if tag in ('answered', 'masked'):
+        if tag in ('answered', 'masked', 'cross'):
             assert message['answer'] == ANSWER and len(packets) == 1
             assert [(row['kind'], row['state']) for row in rows] == [('model', 'RECEIVED')]
             assert audit.lines == [f'LIO_HARNESS_TURN run_id={binding.run_id} outcome=answered intent=general']
@@ -179,7 +195,7 @@ def check_harness(api, headers, database, auth, subject, scope, memory, root):
         with database.connect(scope) as db:
             kinds = [row[0] for row in db.execute(
                 'SELECT kind FROM cj_run_event WHERE scope=%s AND run_id=%s ORDER BY sequence', (scope, binding.run_id)).fetchall()]
-        if tag != 'masked':
+        if tag not in ('masked', 'cross'):
             assert kinds[0] == 'started' and kinds[-2:] == ['text_delta', 'completed'], (tag, kinds)
             continue
         # With the mask on: the record of what the models were handed sits between the answer and the completion,
@@ -190,29 +206,37 @@ def check_harness(api, headers, database, auth, subject, scope, memory, root):
         record = parse_context(first[0])
         assert record is not None and (record.memory, record.originals, record.replies, record.derived) == (
             False, frozenset(), frozenset(), False), first
-        # A second message of the same conversation: the first question and its answer are handed over under the
-        # mask (nothing stopped: kept as they are), sent to the Memory fence and recorded.
-        packets.clear()
+        # A second message: in the same conversation (masked) or a new one (cross). The first question and its answer
+        # are handed over under the mask (nothing stopped: kept as they are), and recorded.
+        before = len(packets)
         pending[:] = [AFTER_LOOKUP]
         second = mid + '-again'
         posted = api.post('/v2/lio/messages', headers=headers, content=encode(dict(
-            version='LIO-message.2', message_id=second, text='And the second day?', locale='en', conversation_id=cid)))
+            version='LIO-message.2', message_id=second, text='And the second day?', locale='en',
+            **({'conversation_id': cid} if tag == 'masked' else {'new_conversation': True}))))
         assert posted.status_code == 200, posted.text
         audit.lines.clear()
         outcome, = process()
-        assert outcome.status == 'completed' and pending == [] and len(packets) == 1, (outcome.status, pending)
-        contents = [m['content'] for m in packets[0]['messages'][1:]]
-        assert contents[:3] == [QUESTION, ANSWER, 'And the second day?'], contents
+        assert outcome.status == 'completed' and pending == [] and len(packets) == before + 1, (outcome.status, pending)
+        contents = [m['content'] for m in packets[-1]['messages'][1:]]
+        assert contents[:3] == [QUESTION, ANSWER, 'And the second day?'] and len(contents) == 4, contents
+        assert contents[3].startswith('[This turn — ')
         again = worker._binding(worker.messages.query(second).receipt)
+        assert (again.conversation_id == cid) is (tag == 'masked')
         assert audit.lines == [f'LIO_HARNESS_TURN run_id={again.run_id} outcome=answered intent=general'], audit.lines
         records = given_records(database, scope, again.run_id)
         assert [value.split(':', 1)[0] + ':' for value in records] == [CONTEXT_EFFECT], records
-        record = parse_context(records[0])
-        assert record is not None and (record.memory, record.derived) == (False, False), records
-        assert record.originals == record.replies == frozenset({message_digest(mid)}), records
+        raw = json.loads(records[0].removeprefix(CONTEXT_EFFECT))
+        assert (raw['memory'], raw['derived']) == (False, False), records
+        assert raw['originals'] == raw['replies'] == [message_digest(mid)], records
+        # Same conversation: a complete record. Another conversation's turn: incomplete (read_mask weighs one
+        # conversation; that reply keeps the rule before records).
+        assert raw['complete'] is (tag == 'masked'), records
+        assert (parse_context(records[0]) is None) is (tag == 'cross'), records
     logging.getLogger('cj_usage.audit').removeHandler(audit)
     print('PASS new Lio chain through the real worker: answered, tool round, program reply, cut-off output unknown; off, unlisted and a RUN on a bound registry stay on the old chain; '
-          'with the Memory mask on it answers, hands the earlier turn over under the mask and records what it handed (no Memory record)',
+          'with the Memory mask on it answers, hands the earlier turn over under the mask and records what it handed (no Memory record); '
+          'an earlier conversation\'s turn is in the next conversation\'s input, recorded incomplete',
           flush=True)
 
 
@@ -229,7 +253,7 @@ def main():
     harness = projection.harness
     with patch.object(lio_dispatch_concurrency_pg, 'check_dispatch', check_harness), \
          patch.object(harness, 'exercise', lambda auth, config: projection.exercise(
-             auth.parent / 'lio-harness', config, dispatch_check=True)):
+             auth.parent / 'lio-harness', config, dispatch_check=True, extra_subjects=[SUBJECT + tag for tag in TAGS])):
         harness.main()
 
 
