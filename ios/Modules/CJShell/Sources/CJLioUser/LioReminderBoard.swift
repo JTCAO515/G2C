@@ -105,7 +105,9 @@ final class LioReminderBoard {
         let settings = LioReminderSettingsStore(defaults: defaults, scope: scope).load()
         let input: LioServerReminderInput
         let outcome = await client.read(tripID: trip.id, kinds: settings.enabledKinds)
-        guard segment == scope.segment else { return }
+        // Signed out (or another account) while reading: nothing is synced, so the last account's notifications,
+        // which signing out took away, are not set again (#2949 review).
+        guard segment == scope.segment, client.isCurrentSession, outcome != .signInRequired else { return }
         switch outcome {
         case .read(let reply):
             records = reply.triggers

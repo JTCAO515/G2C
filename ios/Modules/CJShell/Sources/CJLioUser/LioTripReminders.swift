@@ -111,6 +111,9 @@ struct LioTripRemindersReply: Equatable, Sendable {
     private let bearer: @MainActor () -> String?
     private let exchange: Exchange
 
+    /// Whether the session this client was made for is still the signed-in one.
+    @MainActor var isCurrentSession: Bool { isCurrent() }
+
     init(baseURL: URL, isCurrent: @escaping @MainActor () -> Bool, bearer: @escaping @MainActor () -> String?,
          exchange: @escaping Exchange) {
         self.baseURL = baseURL

@@ -176,8 +176,12 @@ struct LioTripHome: View {
             .navigationDestination(for: Page.self) { page in destination(page) }
         }
         .tint(LioTheme.vermilion)
-        .task(id: refresh) { await readTools() }
-        .onAppear { reminderBoard?.wake() }
+        .task(id: refresh) {
+            // Back from a page or a sheet, or in the foreground: the trip may have changed; the board's gate asks
+            // the server only when it did or the half hour is up (#2949 review).
+            reminderBoard?.wake()
+            await readTools()
+        }
         .onChange(of: path) { _, pages in if pages.isEmpty { refresh += 1 } }
         .onChange(of: scenePhase) { _, phase in if phase == .active { refresh += 1 } }
         .sheet(item: $sheet, onDismiss: { refresh += 1; continueAfterSheet() }) { sheet in sheetContent(sheet) }

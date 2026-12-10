@@ -158,6 +158,23 @@ struct LioReminderBoardTests {
         #expect(board.settled && board.records.count == 1)
     }
 
+    /// Signed out while a read ran: nothing from it is shown or synced, so the last account's notifications, which
+    /// signing out took away, are not set again.
+    @Test func aReadThatEndsAfterSigningOutChangesNothing() async {
+        var signedIn = true
+        let center = SharedFakeNotificationCenter()
+        let board = LioReminderBoard(defaults: defaults(), center: center)
+        let client = LioTripReminderClient(baseURL: URL(string: "https://api-beta.go2china.space")!,
+                                           isCurrent: { signedIn }, bearer: { "t" }) { request in
+            signedIn = false
+            return (self.reply([self.booking]),
+                    HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+        }
+        await board.refresh(client: client, scope: scope, profile: profile(), language: .chinese, now: now, rules: nil)
+        #expect(board.records.isEmpty && !board.settled)
+        #expect(center.pending.isEmpty)
+    }
+
     // MARK: - Cards
 
     @Test func theCardsLeaveOutWhatIsPutAwayTurnedOffOrOver() async {
