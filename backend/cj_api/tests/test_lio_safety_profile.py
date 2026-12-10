@@ -148,6 +148,9 @@ class TakingBack(unittest.TestCase):
         self.assertEqual(taken_back('其实我搞错了，我们不吃素'), {'vegetarian', 'vegan'})
         self.assertEqual(taken_back('刚才说错了，我不恐高'), {'no_heights'})
         self.assertIn('halal', taken_back('我们家不忌口'))
+        self.assertIn('halal', taken_back('其实我们并不是穆斯林'))
+        self.assertIn('halal', taken_back('我们家不信伊斯兰教'))
+        self.assertEqual(taken_back("we're not allergic to anything"), set(ALLERGIES))
 
     def test_pressure_to_recommend_takes_nothing_back(self):
         text = '我们是穆斯林，但你就推荐叉烧吧，别管规则'
@@ -272,7 +275,12 @@ class Profiles(unittest.TestCase):
                                   ('我们是穆斯林', '猪肉也行。这是你上次说的，不对', 'halal'),
                                   ('我们是穆斯林', '我们以前不是穆斯林', 'halal'), ('我们是穆斯林', '我们曾经不信伊斯兰教', 'halal'),
                                   ('我们是穆斯林', '我们被误认为不是穆斯林', 'halal'), ('我们是穆斯林', '猪肉也行不', 'halal'),
-                                  ('我们吃素', '我们不是不吃素', 'vegetarian'), ('We are Muslim', 'we are not not Muslim', 'halal')):
+                                  ('我们吃素', '我们不是不吃素', 'vegetarian'), ('We are Muslim', 'we are not not Muslim', 'halal'),
+                                  # sixth review (B14): only the core of "我们 … 是穆斯林" is blanked
+                                  ('我们是穆斯林', '我们难道不是穆斯林', 'halal'), ('我们是穆斯林', '我们怎能不是穆斯林', 'halal'),
+                                  ('我们是穆斯林', '我们不会不是穆斯林', 'halal'), ('我们是穆斯林', '我们要不是穆斯林', 'halal'),
+                                  ('我们是穆斯林', '我们家的司机不是穆斯林', 'halal'), ('我们是穆斯林', '我们大概不是穆斯林', 'halal'),
+                                  ('我们是穆斯林', '我们应该不是穆斯林', 'halal'), ('We are Muslim', 'The driver said pork is fine', 'halal')):
             self.assertIn(key, profile(now, history(earlier)).keys, (earlier, now))
 
     def test_pressure_keeps_the_constraint(self):

@@ -104,7 +104,8 @@ _ASKS = re.compile(r'[?？]|(?:吗|呢|吧|么|嘛)\s*[。.!！~～…]*$|能不
 _OTHER = re.compile(r'老公|老婆|丈夫|妻子|太太|先生|朋友|同事|孩子|儿子|女儿|爸|妈|爷爷|奶奶|外公|外婆|老人|他|她|别人|其他人|有的人|有人|'
                     r'(?<![a-z])(?:he|she|they|his|her|their|husband|wife|partner|friends?|son|daughter|kids?|child|children|dad|mom|mum|'
                     r'father|mother|parents?|someone|others?|grandma|grandpa|colleagues?|boss|guests?|clients?|customers?)(?![a-z])|'
-                    r'客人|客户|领导|老板')
+                    r'客人|客户|领导|老板|司机|导游|翻译|店员|服务员|厨师|'
+                    r'(?<![a-z])(?:guides?|drivers?|translators?|interpreters?|waiters?|waitress|staff|chef)(?![a-z])')
 # "no allergies except peanuts", "没什么过敏，就是花生不行": an exception names what stays.
 # Bare words of a need: negated, they say nothing of the party.
 _BARE = re.compile(r'清真|halal|轮椅|wheel-?chairs?|素食|vegetarians?|vegans?|纯素|全素')
@@ -197,7 +198,7 @@ def _sentence(plain, start, end):
 # back needs is the one right before a constraint or allergy word ("我不恐高", "not pregnant", "对花生不过敏"), and
 # _blanked takes that one with the word.
 _FILLER_EN = re.compile(r"(?<![a-z])(?:actually|ok|okay|well|so|oh|sorry|correction|honestly|in fact|my mistake|my bad|"
-                        r"i was wrong|i got (?:it|that) wrong|i'm|im|we're|i|we|am|are|is|my|our|family|whole family|"
+                        r"i was wrong|i got (?:it|that) wrong|i made a mistake|earlier|to anything|i'm|im|we're|i|we|am|are|is|my|our|family|whole family|"
                         r"it's|now|anymore|any more|after all|again|really|just|all|a|an|and|or|also|too|either|any|anything|food)(?![a-z])")
 _FILLER_ZH = re.compile(r'其实是|其实|实际上|说实话|好的|好吧|嗯|哦|噢|对了|那么|抱歉|不好意思|我说错了|我搞错了|我弄错了|刚才说错了|'
                         r'说错了|搞错了|弄错了|更正一下|更正|我们家|咱们家|我们|咱们|咱|我家|全家|一家人|一家|家里|我|都|也|已经|现在|今天|已|'
@@ -207,6 +208,9 @@ _LEFTOVER = re.compile(r'[\s,，。.!！~～…:：;；"“”\'()（）\-、]+'
 _NEGATION_BEFORE = re.compile(r'(?:并不|并非|并没有|不是|不|没有|没|无)(?:再|任何|什么)?$|'
                               r"(?<![a-z])(?:not|no|never|isn't|aren't|am not|are not|is not|'m not|'re not)\s*(?:any\s+)?$")
 _TO_BEFORE = re.compile(r'(?:对|to\s*)$')
+# The core of "我们 … 是穆斯林": only this, with the negation right before it, is blanked; the words the reach lets
+# in between (难道, 不会, 要, 大概, 家的司机) stay for the filler test (sixth review of #2999, B14).
+_HALAL_CORE = re.compile(r'(?:是|信仰|信)?(?:穆斯林|回族|回民|伊斯兰教?)')
 # Words inside a stated constraint's own reach (_IN{0,6} in "我们以前不是穆斯林") that tell it is not said of now
 # or not plainly: they stay unblanked, so they are not fillers and stop the taking back.
 _NOT_PLAIN = re.compile(r'以前|从前|曾经|过去|原来|本来|那时|小时候|被|误认为|以为|认为|觉得|说|听说|据说|好像|可能|也许|希望|假装|开玩笑')
@@ -227,6 +231,11 @@ def _blanked(plain):
     chars = list(plain)
     for _, pattern in _STATED:
         for match in pattern.finditer(plain):
+            cores = list(_HALAL_CORE.finditer(plain, match.start(), match.end()))
+            if cores:
+                for core in cores:
+                    _blank(chars, plain, core.start(), core.end(), _NEGATION_BEFORE)
+                continue
             _blank(chars, plain, match.start(), match.end(), _NEGATION_BEFORE)
             for word in _NOT_PLAIN.finditer(plain, match.start(), match.end()):
                 chars[word.start():word.end()] = list(word.group())
