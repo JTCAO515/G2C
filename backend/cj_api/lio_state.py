@@ -148,10 +148,12 @@ class HarnessState:
         self.id_mask = id_mask  # (text) -> str
         self._pending = OrderedDict()  # (scope, message_id) -> (stretch start, snapshot key), until commit
         self._committed = OrderedDict()  # (scope, stretch start) -> snapshot key of the last committed turn
+        self._shown = OrderedDict()  # (scope, message_id) -> the references of the earlier originals load handed over
 
     # Step 1 ---------------------------------------------------------------------------------------------------
     def load(self, request):
         scope = request.account
+        self._shown.pop((scope, request.message_id), None)
         rows, fenced = self._read(scope, request.message_id)
         turns, contexts = [], {}
         for conversation, generation, sequence, mid, run, digest, raw, status, expires, reply, context in rows:
@@ -208,6 +210,10 @@ class HarnessState:
         # P-3 follow-up (#2643): the earlier originals and replies this RUN hands its models (the stretch as history,
         # the turns before it in the by-day summary), and the stored planning context (derived data) when one was read.
         shown = [turn for turn in (*laid.stretch, *laid.earlier) if turn.message_id != request.message_id]
+        # #2687: the host hands these to the Memory fence with every model call of the turn (`refs`).
+        self._remember(self._shown, (scope, request.message_id), tuple(
+            dict(conversation_id=turn.conversation_id, generation=turn.generation, sequence=turn.sequence,
+                 message_id=turn.message_id, input_sha256=turn.input_sha256) for turn in shown))
         note(request.run_id, originals=[turn.message_id for turn in shown],
              replies=[turn.message_id for turn in shown if turn.reply is not None])
         if any(turn.conversation_id != current.conversation_id for turn in shown):
@@ -223,6 +229,12 @@ class HarnessState:
                          city=city, updates=tuple(updates), writes=writes,
                          legacy_planning_open=planning is not None and planning.get('status') in PLANNING_WAITS,
                          stretch=stretch)
+
+    def refs(self, request):
+        """The original references (`cj_memory.erasure_fence.References`) of every earlier traveler message the last
+        `load` of this request handed over, in this stretch or in the by-day summary, of whatever conversation; ()
+        when it handed none. A placeholder turn is included: its original is still what the turn stands for."""
+        return self._shown.get((request.account, request.message_id), ())
 
     # Step 8 ---------------------------------------------------------------------------------------------------
     def commit(self, request, result):
