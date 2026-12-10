@@ -104,6 +104,25 @@ class OtherConstraintsOn(unittest.TestCase):
         self.assertIn(EN_ADVICE, result.reply.text)
 
 
+class UnreadEntryOn(unittest.TestCase):
+    """M's decision: a safety entry of the file that no constraint is read from may be an allergy, so it counts."""
+
+    def check(self, text, locale, advice, entry):
+        state = TurnState(traveler=filed(entry, key='health.note'))
+        result = run(text, locale, state, advice, ON)
+        self.assertEqual(result.trace['safety_profile'], dict(keys=[], taken_back=[]))
+        self.assertIn('safety_profile', result.trace['gate']['keys'])
+        self.assertTrue(result.trace['tasting_stripped'])
+        self.assertEqual(result.reply.text, strip_tasting(advice, locale))
+        self.assertEqual(result.reply.text.count(_TASTING_LINE[locale]), 1)
+
+    def test_an_unread_safety_entry_takes_the_tasting_advice_out_zh(self):
+        self.check(ASK_ZH, 'zh', ZH_ADVICE, 'xyzzy plugh')
+
+    def test_an_unread_safety_entry_takes_the_tasting_advice_out_en(self):
+        self.check(ASK_EN, 'en', EN_ADVICE, 'xyzzy plugh')
+
+
 class TakenBack(unittest.TestCase):
     def test_a_taking_back_of_a_file_constraint_is_in_the_trace_and_the_constraint_holds(self):
         state = TurnState(traveler=filed('allergic to peanuts'), history=said('I am not allergic to peanuts anymore'))

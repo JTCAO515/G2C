@@ -10,14 +10,15 @@ from .data import Gate
 
 def safety_gate(request, state, profile=None):
     """`profile` is the turn's safety_profile.Profile (M-3, CJ_LIO_HARNESS_SAFETY_PROFILE=1; None while it is off). With
-    one, `safety_profile` is a key when the profile holds any constraint, the gate kinds it carries from the previous
+    one, `safety_profile` is a key when the profile holds any constraint or an unread safety entry, the gate kinds it carries from the previous
     message (an overstay) are keys too, and strip_unsafe follows its allergy constraints alone. Without, as before."""
     from cj_message.lio_safety import allergy_context
     from ..lio_safety_gate import LEAD_KEYS, recognise
     keys = list(recognise(request.text))
     if profile is not None:
         keys.extend(profile.carried)
-        if profile.keys:
+        # A safety entry no constraint can be read from may well be an allergy: it counts (M's decision, #2983).
+        if profile.keys or profile.unread_entries:
             keys.append('safety_profile')
     else:
         said = [turn.text for turn in state.history if turn.role == 'traveler']
@@ -79,7 +80,8 @@ def strip_unsafe(text, request, gate):
     if 'safety_profile' not in gate.keys:
         return text
     # With the profile (M-3) only a food allergy asks for it: halal or a mobility limit is no reason to take a sentence out.
-    if gate.profile is not None and not any(key.startswith('allergy:') for key in gate.profile.keys):
+    # An unread safety entry of the file is treated as a possible allergy (M's decision, #2983).
+    if gate.profile is not None and not (gate.profile.unread_entries or any(key.startswith('allergy:') for key in gate.profile.keys)):
         return text
     return strip_tasting(text, 'zh' if request.locale == 'zh' else 'en')
 
