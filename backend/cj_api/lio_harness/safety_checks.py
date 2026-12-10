@@ -51,23 +51,31 @@ def _places(evidence):
     return out
 
 
+def _restaurant(code, name):
+    from ..lio_safety_recommended import looks_like_restaurant
+    if code is None:
+        return looks_like_restaurant(name)  # no category: the name decides, so the halal rules are not skipped
+    return any(part.startswith(FOOD_PLACE) for part in code.split('|'))
+
+
 def _items(draft, constraints):
     """The items this answer recommends, as safety_items.Item, in the answer's order; the first restaurant and the first
     place or restaurant are the main ones (lead)."""
-    from ..lio_safety_recommended import names_in, sentences
+    from ..lio_safety_recommended import find, sentences
     from .safety_items import Item
-    told = sentences(draft.text)
     asked = any(card.kind == 'ask' for card in draft.show)
-    whole_unverified = any(sentence.unverified for sentence in told)
     places = _places(draft.evidence)
     items, lead_restaurant, lead_visit = [], False, False
-    for sentence in told:
+    for sentence in sentences(draft.text):
         if not sentence.recommends:
             continue
+        found = []
         for names, code in places:
-            if not any(names_in(name, sentence.text) for name in names):
-                continue
-            restaurant = code is not None and code.startswith(FOOD_PLACE)
+            spots = [spot for spot in (find(name, sentence.text) for name in names) if spot >= 0]
+            if spots and sentence.counts(min(spots)):
+                found.append((min(spots), names, code))
+        for _, names, code in sorted(found, key=lambda entry: entry[0]):  # the answer's order, not the lookup's
+            restaurant = _restaurant(code, names[0])
             lead = not (lead_restaurant if restaurant else lead_visit)
             lead_restaurant = lead_restaurant or restaurant
             lead_visit = True
@@ -77,11 +85,13 @@ def _items(draft, constraints):
             elif sentence.halal:
                 halal_said = 'halal'
             items.append(Item('restaurant' if restaurant else 'place', names[0], typecode=code, lead=lead,
-                              halal_said=halal_said, checked=whole_unverified and asked,
+                              halal_said=halal_said, checked=sentence.unverified and asked,
                               access_said=sentence.access_unverified))
         dishes, _ = constraints.scan_food(sentence.text)
-        items += [Item('dish', dish.term, checked=whole_unverified and asked) for dish in dishes]
-        items += [Item('activity', hit.term) for hit in constraints.scan_activities(sentence.text)]
+        items += [Item('dish', dish.term, checked=sentence.unverified and asked) for dish in dishes
+                  if sentence.counts(dish.start)]
+        items += [Item('activity', hit.term) for hit in constraints.scan_activities(sentence.text)
+                  if sentence.counts(hit.start)]
     return items
 
 
@@ -90,7 +100,10 @@ def _check(keys_of):
         try:
             return _run(keys_of, draft, request, state)
         except Exception as error:  # noqa: BLE001 - an observing check never stops the answer (coordinator 998)
-            # Traced as this check's own code, so the trace shows it broke; observe does nothing about it.
+            # Traced as this check's own code, and logged (type only: no traveler text), so a check that breaks on
+            # every turn is seen without reading traces. S-4d: check_error never counts as passed under enforce.
+            import logging
+            logging.getLogger(__name__).warning('LIO_SAFETY_CHECK_ERROR error=%s', type(error).__name__)
             return (Problem('check_error', 'The safety check could not run: ' + type(error).__name__ + '.'),)
     return run
 

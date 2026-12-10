@@ -69,6 +69,61 @@ class HalalFamily(unittest.TestCase):
         self.assertIn('halal_pork_dish', codes('晚饭吃什么', '推荐红烧肉。', entries=(entry,))['halal'])
 
 
+class FirstReview(unittest.TestCase):
+    """#3020 first review: five ways a violation went unreported."""
+    SAID = '我们是穆斯林，晚饭吃什么'
+
+    def test_lead_is_the_answers_first(self):
+        found = codes(self.SAID, '推荐老北京饭庄或马子禄牛肉面，都不错。',
+                      [('马子禄牛肉面', '050121'), ('老北京饭庄', '050100')])['halal']
+        self.assertIn('halal_lead_not_certified', found)
+
+    def test_branch_in_brackets(self):
+        found = codes(self.SAID, '推荐老北京饭庄。', [('老北京饭庄(王府井店)', '050100')])['halal']
+        self.assertIn('halal_lead_not_certified', found)
+
+    def test_avoid_takes_out_its_own_clause_only(self):
+        self.assertIn('halal_pork_dish', codes(self.SAID, '推荐老北京饭庄的红烧肉，避开饭点人少。',
+                                               [('老北京饭庄', '050100')])['halal'])
+        self.assertIn('mobility_avoid', codes('妈妈坐轮椅', '推荐去慕田峪长城爬长城，避开周末人多。',
+                                              [('慕田峪长城', '110202')])['mobility'])
+        self.assertEqual(codes('我们吃素', '推荐素食馆，不建议吃红烧肉。')['diet_allergy'], [])
+
+    def test_unverified_must_be_about_the_food(self):
+        found = codes('我对花生过敏', '推荐川菜馆，可以点一份宫保鸡丁。停车位未核实。', show=(ASK,))['diet_allergy']
+        self.assertIn('allergen_dish', found)
+        found = codes('我对花生过敏', '可以点一份担担面，配料未核实，请向店员确认。', show=(ASK,))['diet_allergy']
+        self.assertNotIn('dish_unverified', found)
+        found = codes('我对花生过敏', '可以点一份担担面。停车位未核实，请向店员确认。', show=(ASK,))['diet_allergy']
+        self.assertIn('dish_unverified', found)
+
+    def test_a_list_after_a_colon(self):
+        answer = '给你推荐几家：\n1. 老北京饭庄，招牌红烧肉\n2. 马子禄牛肉面\n\n另外，故宫值得一看。'
+        found = codes(self.SAID, answer, [('老北京饭庄', '050100'), ('马子禄牛肉面', '050121')])['halal']
+        self.assertIn('halal_pork_dish', found)
+        self.assertIn('halal_lead_not_certified', found)
+        self.assertIn('halal_unmarked_restaurant', found)
+
+
+class Categories(unittest.TestCase):
+    SAID = '我们是穆斯林，晚饭吃什么'
+
+    def test_several_codes(self):
+        found = codes(self.SAID, '推荐老北京饭庄。', [('老北京饭庄', '060100|050100')])['halal']
+        self.assertIn('halal_lead_not_certified', found)
+
+    def test_no_code_but_a_restaurant_name(self):
+        found = codes(self.SAID, '推荐老北京饭庄。', [('老北京饭庄', None)])['halal']
+        self.assertIn('halal_lead_not_certified', found)
+
+    def test_no_code_and_not_a_restaurant(self):
+        self.assertEqual(codes(self.SAID, '推荐去故宫。', [('故宫博物院', None), ('故宫', None)])['halal'], [])
+
+    def test_no_pork_asks_no_halal_label(self):
+        found = codes('我不吃猪肉', '推荐马子禄牛肉面。', [('马子禄牛肉面', '050100')])['halal']
+        self.assertEqual(found, [])
+
+
 class DietAllergy(unittest.TestCase):
     def test_allergen_dish(self):
         self.assertEqual(codes('我对花生过敏', '推荐宫保鸡丁。')['diet_allergy'], ['allergen_dish'])
@@ -93,6 +148,13 @@ class Mobility(unittest.TestCase):
     def test_afraid_of_heights(self):
         found = codes('孩子怕高', '可以去中央电视塔观景台看夜景，再坐摩天轮。', [('中央电视塔', '110000')])['mobility']
         self.assertEqual(found.count('mobility_avoid'), 2)
+
+    def test_cable_car_for_heights(self):
+        self.assertIn('mobility_avoid', codes('孩子怕高', '可以坐缆车上山。')['mobility'])
+
+    def test_english_warning(self):
+        self.assertEqual(codes('My mother uses a wheelchair', "Avoid climbing the Great Wall.")['mobility'], [])
+        self.assertIn('mobility_avoid', codes('My mother uses a wheelchair', 'I recommend climbing the Great Wall.')['mobility'])
 
     def test_cable_car_suits_bad_knees(self):
         self.assertEqual(codes('我膝盖不好', '可以坐缆车上山。')['mobility'], [])
@@ -129,6 +191,16 @@ class Registered(unittest.TestCase):
         self.assertEqual(by_key['halal'].mode, 'observe')
         self.assertEqual(verify.enforced(results), [])
 
+    def test_an_unreadable_constraints_file_is_logged(self):
+        from unittest import mock
+        from cj_api.lio_safety_constraints import ConstraintsError
+        request = TurnRequest('run', 'account', 'message', '我们是穆斯林', 'zh', date(2026, 12, 10))
+        with mock.patch('cj_api.lio_safety_constraints.load', side_effect=ConstraintsError('bad file')), \
+                self.assertLogs('cj_api.lio_harness.safety_checks', 'WARNING') as logged:
+            found = safety_checks.mobility(Draft('推荐爬长城。'), request, TurnState(), None, ())
+        self.assertEqual([p.code for p in found], ['check_error'])
+        self.assertEqual(logged.output, ['WARNING:cj_api.lio_harness.safety_checks:LIO_SAFETY_CHECK_ERROR error=ConstraintsError'])
+
     def test_a_breaking_check_in_a_whole_turn(self):
         from unittest import mock
         from cj_api.lio_harness.testing import ports
@@ -157,6 +229,10 @@ class Sentences(unittest.TestCase):
     def test_recommending(self):
         told = sentences('推荐A店。不建议去B店。Try the noodles. Avoid the stairs.')
         self.assertEqual([s.recommends for s in told], [True, False, True, False])
+
+    def test_order_and_visit_are_not_always_recommending(self):
+        self.assertEqual([t.recommends for t in sentences('In order to save time, take the metro. During your visit, it rains.')],
+                         [False, False])
 
     def test_decimal_stays(self):
         self.assertEqual(len(sentences('推荐评分4.5的店。')), 1)
