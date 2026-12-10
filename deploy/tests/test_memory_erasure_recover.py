@@ -1,0 +1,411 @@
+"""#3029: the memory-erasure recovery tool without a database (the PG suite memory_erasure_recover runs it for real).
+
+Registry difference table against git's own S21/S22 text, whitelist rules, output without identifiers, the pinned S22
+sources, the A segment's statements and the release-tool wrapper.
+"""
+import ast
+from hashlib import sha256
+import importlib.util
+import json
+from pathlib import Path
+import re
+import subprocess
+
+import pytest
+
+from cj_cleanup.registry import freeze_controls
+from cj_cleanup.core import encode
+from deploy.hk import memory_erasure_recover_select as select_tool
+from deploy.hk import memory_erasure_recover_tool as tool
+
+ROOT = Path(__file__).resolve().parents[2]
+WRAPPER = ROOT / 'deploy' / 'release-tools' / 'memory-erasure-recover.py'
+S21, S22 = '64d6a23a0', 'a9451bcd0'
+VERSIONS = ('CLEANUP@1.0', 'CLEANUP@1.1')
+
+
+def git_show(commit, path):
+    return subprocess.run(['git', 'show', commit + ':' + path], cwd=ROOT, check=True, stdout=subprocess.PIPE).stdout
+
+
+@pytest.fixture(scope='module')
+def texts():
+    return git_show(S21, 'backend/storage-registry.json'), git_show(S22, 'backend/storage-registry.json')
+
+
+@pytest.fixture(scope='module')
+def inventory(texts):
+    return tuple(sorted(tool._leaves(tool._document(texts[1]))))
+
+
+def frozen(raw, inventory):
+    return freeze_controls(raw, inventory, versions=VERSIONS)
+
+
+def edited(raw, change):
+    document = tool._document(raw)
+    change(document, tool._leaves(document))
+    return encode(document)
+
+
+# --------------------------------------------------------------------------------------------- registry and sources
+def test_registry_constants_are_git_full_sha256(texts):
+    assert sha256(texts[0]).hexdigest() == tool.S21_REGISTRY_SHA256
+    assert tool.S21_REGISTRY_SHA256.startswith('899ad4a22258fd21')
+    assert sha256(texts[1]).hexdigest() == tool.S22_REGISTRY_SHA256
+    assert tool.S22_REGISTRY_SHA256.startswith('4e3f868625a24084')
+    assert set(tool.REGISTRY_DIFFERENCES) == {tool.S21_REGISTRY_SHA256}
+    assert tool.REGISTRY_DIFFERENCES[tool.S21_REGISTRY_SHA256] == {
+        'checkpoints/run': frozenset({'sensitive_fields', 'retention_details'})}
+
+
+def test_pinned_sources_are_s22():
+    for path, expected in tool.S22_SOURCES.items():
+        assert sha256(git_show(S22, path)).hexdigest() == expected, path
+
+
+def test_s21_to_s22_is_exactly_the_reviewed_difference(texts, inventory):
+    info = tool.registry_difference(frozen(texts[0], inventory), frozen(texts[1], inventory))
+    assert info == dict(registry_sha16='899ad4a22258fd21', equals_s21=True, equals_current=False,
+                        current_sha16='4e3f868625a24084', allowed_difference=True,
+                        difference={'checkpoints/run': ['retention_details', 'sensitive_fields']})
+
+
+def test_no_difference_is_accepted_and_flagged(texts, inventory):
+    info = tool.registry_difference(frozen(texts[1], inventory), frozen(texts[1], inventory))
+    assert info['equals_current'] is True and info['allowed_difference'] is False and info['difference'] == {}
+
+
+def _refused(stored, current, reason, inventory):
+    with pytest.raises(tool.Refused) as caught:
+        tool.registry_difference(frozen(stored, inventory), frozen(current, inventory))
+    assert caught.value.reason == reason
+
+
+def test_one_difference_more_on_another_target(texts, inventory):
+    current = edited(texts[1], lambda d, leaves: leaves['business/usage'].__setitem__('retention', 'changed'))
+    _refused(texts[0], current, 'registry_difference_not_reviewed', inventory)
+
+
+def test_one_difference_more_on_checkpoints_run(texts, inventory):
+    for key in ('cleanup_hook', 'memory_cleanup_contract', 'restore_fence', 'retention'):
+        current = edited(texts[1], lambda d, leaves: leaves['checkpoints/run'].__setitem__(key, 'changed'))
+        _refused(texts[0], current, 'registry_difference_not_reviewed', inventory)
+
+
+def test_one_difference_less(texts, inventory):
+    s22 = tool._leaves(tool._document(texts[1]))['checkpoints/run']
+    for key in ('sensitive_fields', 'retention_details'):
+        current = edited(texts[0], lambda d, leaves: leaves['checkpoints/run'].__setitem__(key, s22[key]))
+        _refused(texts[0], current, 'registry_difference_not_reviewed', inventory)
+
+
+def test_reviewed_keys_on_another_target(texts, inventory):
+    s22 = tool._leaves(tool._document(texts[1]))['checkpoints/run']
+
+    def move(document, leaves):
+        for key in ('sensitive_fields', 'retention_details'):
+            leaves['business/message'][key] = s22[key]
+    _refused(texts[0], edited(texts[0], move), 'registry_difference_not_reviewed', inventory)
+
+
+def test_protocol_change_is_refused(texts, inventory):
+    current = edited(texts[1], lambda d, leaves: leaves['checkpoints/run'].__setitem__('cleanup_protocol', 'CLEANUP@1.0'))
+    _refused(texts[0], current, 'registry_protocol_or_hook_differs', inventory)
+
+
+def test_change_outside_the_leaves_is_refused(texts, inventory):
+    _refused(texts[0], edited(texts[1], lambda d, leaves: d.__setitem__('version', d['version'] + '-x')),
+             'registry_difference_outside_leaves', inventory)
+
+    def store_key(document, leaves):
+        next(s for s in document['stores'] if s['id'] == 'checkpoints')['retention'] = 'changed'
+    _refused(texts[0], edited(texts[1], store_key), 'registry_difference_outside_leaves', inventory)
+
+
+def test_unreviewed_stored_text_is_refused(texts, inventory):
+    _refused(texts[0] + b'\n', texts[1], 'registry_unreviewed', inventory)
+
+
+def test_inventory_or_target_set_change_is_refused(texts, inventory):
+    with pytest.raises(tool.Refused) as caught:
+        tool.registry_difference(frozen(texts[0], inventory), frozen(texts[1], inventory[:-1] + ('zz-extra',)))
+    assert caught.value.reason in ('registry_gaps', 'registry_inventory_or_versions_differ')
+
+
+# ---------------------------------------------------------------------------------------------------- whitelist
+W = [sha256(str(i).encode()).hexdigest() for i in range(8)]
+
+
+@pytest.mark.parametrize('whitelist, candidates, complete, reason', [
+    (W[:5], W[:5], set(), None),
+    (W[:5], W[:3], set(W[3:5]), None),                                  # a rerun: two already finished
+    (W[:4], W[:4], set(), 'whitelist_size'),
+    (W[:6], W[:5], set(), 'whitelist_size'),
+    (W[:4] + W[:1], W[:5], set(), 'whitelist_duplicate'),
+    (W[:4] + [W[6]], W[:5], set(), 'candidates_outside_whitelist'),     # one replaced
+    (W[:5], W[:4], set(), 'whitelisted_operation_not_candidate_nor_complete'),
+    (W[:5], W[:6], set(), 'candidates_outside_whitelist'),              # another stuck erasure appeared
+    (W[:4] + ['F' * 64], W[:4], set(), 'whitelist_malformed'),
+    (W[:4] + ['ab'], W[:4], set(), 'whitelist_malformed'),
+])
+def test_whitelist_relation(whitelist, candidates, complete, reason):
+    if reason is None:
+        tool.whitelist_relation(whitelist, candidates, complete)
+    else:
+        with pytest.raises(tool.Refused) as caught:
+            tool.whitelist_relation(whitelist, candidates, complete)
+        assert caught.value.reason == reason
+
+
+# ------------------------------------------------------------------------------------------------- report / run
+SUBJECT = 'a' * 64
+SECRET_OP = 'op-SECRET-MARKER-0001'
+
+
+def selection(**changes):
+    row = dict(subject_digest=SUBJECT, operation_id=SECRET_OP, blocked=False,
+               states={'business/message': 'in_progress'}, results={'business/message': False}, candidate=True,
+               complete=False, counts={'memory-derived': {'cj_memory_history_origin': 2}},
+               events={'lio_memory_given': 1, 'lio_context_given': 0})
+    row.update(changes)
+    return json.dumps({'result': 'MEMORY_ERASURE_RECOVER_SELECT',
+                       'global': dict(operations={'memory': dict(total=1, blocked=0), 'account': dict(total=2, blocked=0)},
+                                      steps={'memory in_progress': 1, 'account confirmed': 30}),
+                       'operations': [row]})
+
+
+def test_report_prints_no_identifier(monkeypatch):
+    def inspect(runtime, current, row, *, dry_run):
+        op = tool.Operation(row)
+        op.states = {'business/message': 'in_progress'}
+        op.info.update(registry_sha16='899ad4a22258fd21', equals_s21=True, equals_current=False, complete=False,
+                       steps={'business/message': 'in_progress'}, message_results=0, item='withdrawn')
+        op.scope, op.read_plan = 'local:https://x:SECRET-SCOPE-MARKER', 'ok'
+        op.counts['checkpoints/run'] = dict(inputs={'cj_run_metered_operation:erase': 3})
+        return op
+    monkeypatch.setattr(tool, 'inspect', inspect)
+    code, value = tool.run(None, None, selection(), dict(mode='dry-run', whitelist=None), image='sha256:' + 'b' * 64)
+    text = json.dumps(value)
+    assert code == 0 and value['result'] == tool.RESULT_DRYRUN and value['conclusion'] == 'READY', value
+    assert SECRET_OP not in text and SUBJECT not in text and 'SECRET' not in text
+    entry = value['operations'][0]
+    assert entry['label'] == tool.label(SECRET_OP) and entry['whitelist'] == tool.digest_of(SECRET_OP)
+    assert entry['counts']['memory-derived'] == {'cj_memory_history_origin': 2}
+    assert value['global_counts']['in_progress_outside'] == 0 and value['global_counts']['chosen'] == 1
+
+
+def test_image_that_is_not_an_image_id_is_not_echoed(monkeypatch):
+    monkeypatch.setattr(tool, 'inspect', lambda *a, **k: tool.Operation(json.loads(selection())['operations'][0]))
+    code, value = tool.run(None, None, selection(), dict(mode='dry-run', whitelist=None), image='SECRET image')
+    assert value['api_image'] is None
+
+
+@pytest.mark.parametrize('arguments, data, reason', [
+    (None, selection(), 'arguments_unreadable'),
+    (dict(mode='delete'), selection(), 'arguments_unreadable'),
+    (dict(mode='execute', whitelist=None), selection(), 'whitelist_required'),
+    (dict(mode='dry-run', whitelist=None), None, 'selection_unreadable'),
+    (dict(mode='dry-run', whitelist=None), '{"result":"OTHER"}', 'selection_unreadable'),
+    (dict(mode='dry-run', whitelist=None), selection(subject_digest='SECRET'), 'selection_unreadable'),
+    (dict(mode='execute', whitelist=W[:5]), selection(), 'candidates_outside_whitelist'),
+])
+def test_run_refuses_before_any_read(arguments, data, reason, monkeypatch):
+    monkeypatch.setattr(tool, 'inspect', lambda *a, **k: pytest.fail('read before refusal'))
+    code, value = tool.run(None, None, data, arguments)
+    assert (code, value) == (1, dict(result=tool.RESULT_REFUSED, reason=reason))
+
+
+def test_execute_refuses_a_whole_run_when_one_operation_is_ineligible(monkeypatch):
+    rows = [dict(json.loads(selection(operation_id='op-%d' % i))['operations'][0]) for i in range(5)]
+    data = json.loads(selection())
+    data['operations'] = rows
+    whitelist = sorted(tool.digest_of(r['operation_id']) for r in rows)
+
+    def inspect(runtime, current, row, *, dry_run):
+        op = tool.Operation(row)
+        op.states = dict(row['states'])
+        op.info.update(message_results=0)
+        if row['operation_id'] == 'op-3':
+            op.refuse('operation_blocked')
+        return op
+    monkeypatch.setattr(tool, 'inspect', inspect)
+    monkeypatch.setattr(tool, 'execute_operation', lambda *a: pytest.fail('executed'))
+    code, value = tool.run(None, None, json.dumps(data), dict(mode='execute', whitelist=whitelist))
+    assert (code, value) == (1, dict(result=tool.RESULT_REFUSED, reason='ineligible:operation_blocked'))
+
+
+def test_first_run_requires_the_12_09_state(monkeypatch):
+    rows = [dict(json.loads(selection(operation_id='op-%d' % i))['operations'][0]) for i in range(5)]
+    rows[2]['states'] = {}
+    data = json.loads(selection())
+    data['operations'] = rows
+    whitelist = sorted(tool.digest_of(r['operation_id']) for r in rows)
+
+    def inspect(runtime, current, row, *, dry_run):
+        op = tool.Operation(row)
+        op.states = dict(row['states'])
+        op.info.update(message_results=0)
+        return op
+    monkeypatch.setattr(tool, 'inspect', inspect)
+    monkeypatch.setattr(tool, 'execute_operation', lambda *a: pytest.fail('executed'))
+    code, value = tool.run(None, None, json.dumps(data), dict(mode='execute', whitelist=whitelist))
+    assert (code, value) == (1, dict(result=tool.RESULT_REFUSED, reason='ineligible:first_run_state_unexpected'))
+
+
+def test_busy_and_stop_exit_codes(monkeypatch):
+    rows = [dict(json.loads(selection(operation_id='op-%d' % i))['operations'][0]) for i in range(5)]
+    data = json.loads(selection())
+    data['operations'] = rows
+    whitelist = sorted(tool.digest_of(r['operation_id']) for r in rows)
+
+    def inspect(runtime, current, row, *, dry_run):
+        op = tool.Operation(row)
+        op.states = dict(row['states'])
+        op.info.update(message_results=0)
+        return op
+    monkeypatch.setattr(tool, 'inspect', inspect)
+
+    def busy(runtime, op):
+        raise tool.Busy()
+    monkeypatch.setattr(tool, 'execute_operation', busy)
+    code, value = tool.run(None, None, json.dumps(data), dict(mode='execute', whitelist=whitelist))
+    assert code == 3 and value['result'] == tool.RESULT_BUSY and value['done'] == []
+
+    def stop(runtime, op):
+        raise tool.Stop('step_unknown_after')
+    monkeypatch.setattr(tool, 'execute_operation', stop)
+    code, value = tool.run(None, None, json.dumps(data), dict(mode='execute', whitelist=whitelist))
+    assert code == 1 and value['result'] == tool.RESULT_FAILED and value['reason'] == 'step_unknown_after'
+
+    def crash(runtime, op):
+        raise ValueError('SECRET text')
+    monkeypatch.setattr(tool, 'execute_operation', crash)
+    code, value = tool.run(None, None, json.dumps(data), dict(mode='execute', whitelist=whitelist))
+    assert code == 1 and value['error'] == 'ValueError' and 'SECRET' not in json.dumps(value)
+
+
+def test_safe_text_keeps_fixed_literals_only():
+    from cj_cleanup.core import Denied
+    assert tool._safe(Denied('original current instruction differs')) == \
+        'Denied: original current instruction differs'
+    assert tool._safe(Denied('scope local:https://x:abc-123')) == 'Denied'
+    assert tool._safe(ValueError('a' * 200)) == 'ValueError'
+
+
+def test_main_prints_only_the_class(capsys):
+    with pytest.raises(SystemExit) as caught:
+        tool.main()   # no /app here: the pinned-source check cannot read the image files
+    assert caught.value.code == 1
+    out = json.loads(capsys.readouterr().out)
+    assert out['result'] == tool.RESULT_FAILED and set(out) == {'result', 'error'}
+
+
+def _code(path):
+    tree = ast.parse(Path(path).read_text())
+    if isinstance(tree.body[0], ast.Expr):
+        tree.body = tree.body[1:]
+    return ast.unparse(tree)
+
+
+def test_tool_has_no_writing_sql():
+    words = re.findall(r'\b(INSERT|UPDATE|DELETE|ALTER|TRUNCATE|DROP|CREATE|GRANT|COPY|LOCK)\b', _code(tool.__file__))
+    assert words == []
+
+
+def test_select_statements_are_plain_selects():
+    for name in dir(select_tool):
+        value = getattr(select_tool, name)
+        if isinstance(value, str) and re.match(r'\s*(SELECT|WITH)\b', value):
+            words = set(re.findall(r'[A-Za-z_]+', value.upper()))
+            assert not words & {'INSERT', 'UPDATE', 'DELETE', 'TRUNCATE', 'ALTER', 'DROP', 'CREATE', 'GRANT', 'COPY',
+                                'CALL', 'DO', 'LOCK', 'VACUUM', 'NOTIFY'}, name
+    assert 'SET' not in _code(select_tool.__file__).replace("'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY'",
+                                                           '').replace("\"SET LOCAL statement_timeout='20s'\"", '')
+
+
+def test_select_tables_follow_the_item_hooks():
+    from cj_memory_withdrawal.erasure_service import ORDER
+    assert select_tool.ORDER == ORDER
+    source = (ROOT / 'backend/memory_withdrawal/cj_memory_withdrawal/item_cleanup.py').read_text()
+    found = re.search(r"for table in \(([^)]*)\):", source).group(1)
+    assert tuple(ast.literal_eval('(' + found + ')')) == select_tool.TRIP_CHILDREN
+
+
+def test_hk_inventory_is_the_registry_leaf_set(texts, monkeypatch):
+    import base64
+    from deploy.hk import configuration
+    monkeypatch.setenv('CJ_BETA_CLEANUP_B64', base64.b64encode(b'k' * 32).decode())
+    monkeypatch.setenv('CJ_SUPABASE_CLEANUP_URI', 'postgresql://unused')
+    monkeypatch.setattr(configuration, 'local_database_target', lambda: True)
+    assembled = configuration.assembly_cleanup(object())
+    assert set(assembled.configuration.inventory) == set(tool._leaves(tool._document(texts[1])))
+    assert set(tool._leaves(tool._document(texts[0]))) == set(tool._leaves(tool._document(texts[1])))
+    assert assembled.configuration.control_records is True
+
+
+# --------------------------------------------------------------------------------------------------- wrapper
+def wrapper():
+    spec = importlib.util.spec_from_file_location('memory_erasure_recover', WRAPPER)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.mark.parametrize('argv', [['x'], ['--execute'], ['--execute', 'g' * 64], ['--dry-run', 'A' * 64],
+                                  ['--remove', W[0]]])
+def test_wrapper_usage_errors(argv):
+    assert wrapper().main(argv) == 2
+
+
+def test_wrapper_arguments_line():
+    module = wrapper()
+    assert module.arguments([]) == 'ARGUMENTS = {"mode": "dry-run", "whitelist": None}'
+    line = module.arguments(['--execute'] + W[:5])
+    namespace = {}
+    exec(line, namespace)
+    assert namespace['ARGUMENTS'] == dict(mode='execute', whitelist=W[:5])
+
+
+def _run(monkeypatch, module, code, out):
+    seen = {}
+
+    def run(command, input, **kw):
+        seen['command'], seen['input'] = command, input.decode()
+
+        class Done:
+            returncode, stdout, stderr = code, out, b''
+        return Done()
+    monkeypatch.setattr(module.subprocess, 'run', run)
+    return seen
+
+
+def test_wrapper_script_is_fixed_and_carries_both_segments(monkeypatch):
+    module = wrapper()
+    seen = _run(monkeypatch, module, 0, b'{"result":"MEMORY_ERASURE_RECOVER_DRYRUN"}\n')
+    assert module.main(['--dry-run'] + W[:5]) == 0
+    assert seen['command'][-2:] == ['bash', '-s']
+    script = seen['input']
+    assert script.startswith('set -euo pipefail\n')
+    assert "docker inspect -f '{{.Image}}' g2c-beta-api-1" in script
+    assert Path(select_tool.__file__).read_text().rstrip('\n') in script
+    assert Path(tool.__file__).read_text().rstrip('\n') in script
+    assert 'timeout 120 docker exec -i g2c-beta-postgres-1 python -B - <<' in script
+    assert script.rstrip().endswith('} | timeout 900 docker exec -i g2c-beta-api-1 python -B -')
+    assert "printf '%s\\n' 'ARGUMENTS = {\"mode\": \"dry-run\", \"whitelist\": [" in script
+    for mark in (module.SELECT_MARK, module.TOOL_MARK):
+        assert script.count(mark) == 2
+
+
+@pytest.mark.parametrize('code, out, expected', [
+    (0, b'{"result":"MEMORY_ERASURE_RECOVER_DONE"}\n', 0),
+    (3, b'{"result":"MEMORY_ERASURE_RECOVER_BARRIER_BUSY"}\n', 3),
+    (1, b'{"result":"MEMORY_ERASURE_RECOVER_REFUSED","reason":"whitelist_size"}\n', 1),
+    (0, b'{"result":"OTHER"}\n', 1),
+    (1, b'{"result":"MEMORY_ERASURE_RECOVER_DONE"}\n', 1),
+    (0, b'not json\n', 1),
+])
+def test_wrapper_exit_codes(code, out, expected, monkeypatch):
+    module = wrapper()
+    _run(monkeypatch, module, code, out)
+    assert module.main(['--execute'] + W[:5]) == expected
