@@ -263,9 +263,10 @@ private var developmentHostEnvironment: [String: String] {
         // MENU.1 replies are capped at 256 KB by the client; the menu photo is the request body.
         lioMenuRelay = LioMenuRelayClient.internalBeta(endpoint: endpoint, isCurrent: relaySessionIsCurrent,
                                                        bearer: relayBearer)
-        // JOURNEY@1 (#2644): replies carry a whole Trip; the client caps them at 4.5 MB.
+        // TRIP-REMINDERS.1 (A-8 #2852): none while `G2CRemindersEnabled` is off.
         lioTripReminders = LioTripReminderClient.internalBeta(endpoint: endpoint, isCurrent: relaySessionIsCurrent,
                                                               bearer: relayBearer)
+        // JOURNEY@1 (#2644): replies carry a whole Trip; the client caps them at 4.5 MB.
         lioJourney = LioJourneyClient.internalBeta(
             endpoint: endpoint, owner: .init(environment: configuration.environmentID, account: configuration.accountID),
             isCurrent: relaySessionIsCurrent, bearer: relayBearer)

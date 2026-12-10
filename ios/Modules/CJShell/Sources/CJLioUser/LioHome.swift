@@ -375,14 +375,16 @@ public struct LioHome<MenuContent: View>: View {
                       menu: menu)
         }
         .environment(\.lioAskLioDraft, askDraftHandler)
+        // A-8 (#2852): the server's reminder records, read at launch, in the foreground and when the trip changes.
+        // Inside the services transform below, so it reads the same current trip as the trip home (server trips and
+        // the journey included).
+        .background { if let reminderClient { LioReminderRefresher(board: reminderBoard, client: reminderClient, language: language) } }
         // #2305: the tools pick the current trip from the same list as the trip home (server trips included).
         .transformEnvironment(\.lioToolServices) { services in
             guard let profilePlans, let source = services.get(LioTravelProfileSource.self) else { return }
             services = services.with(source.adjustingPlans(profilePlans))
         }
-        // A-8 (#2852): the server's reminder records, read at launch, in the foreground and when the trip changes;
-        // a reminder notification opened brings the trip home forward (the home shows its card).
-        .background { if let reminderClient { LioReminderRefresher(board: reminderBoard, client: reminderClient, language: language) } }
+        // A-8 (#2852): a reminder notification opened brings the trip home forward (the home shows its card).
         .onChange(of: LioReminderRoute.shared.pending, initial: true) { _, opened in
             guard opened != nil else { return }
             tab = .trips
