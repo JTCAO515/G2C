@@ -16,8 +16,14 @@ Rows (`KINDS`):
   is chosen to give the traveler this card, so whatever the traveler sent must never fail here. Its text
   (`failure.ASK_LEAD`) does not point at the card, so it still reads right on an App that does not show cards. That tier is offered only on a host that draws cards (`Ports.shows_cards`). The App shows it as plain text.
 - `driver`: the destination a driver reads. The fields are the driver whitelist of the output contract (#2837).
-- `source` (#2838): where a fact comes from and when it was checked. https only.
+- `source` (#2838): where a fact comes from, who published it and when, and when it was checked. https only.
+  `publisher` and `published_on` were added before cards.1 ever went out (stop 6, coordinator 969): no producer,
+  server or App release had read or written cards.1 then; a later change of fields takes a new version.
 - `steps` (how_to_get_there, #2837): numbered steps, 2 to 6, each one line.
+
+On the wire (LIO-answer-rich.2, contracts/message/LIO-ANSWER-RICH-V2.md): the host writes `effect(cards)` as one
+`lio_show:` effect of the run, and the timeline reads it back with `wire(value)`, which checks every card again by the
+catalogue of that read.
 
 Not here, because they do not travel in `Reply.cards`: the tool cards of LIO-answer-rich.1 (taxi, metro, transport,
 currency; checked by cj_message.lio_cards at write and at every read), place entities (same contract), the trip
@@ -25,11 +31,14 @@ card and the trip change card (#2839; the App builds them from the trip it alrea
 """
 from dataclasses import dataclass, fields as _dataclass_fields
 from datetime import date
+import json
 import unicodedata
 from urllib.parse import urlsplit
 
 VERSION = 'cards.1'
 MAX_CARDS = 4  # per reply: one per kind, so the order never decides which card goes
+PREFIX = 'lio_show:'  # the run effect that carries a reply's cards (LIO-answer-rich.2)
+MAX_EFFECT_BYTES = 8192  # every rich effect is at most this (LIO-ANSWER-RICH-V1.md, order of writing)
 
 
 @dataclass(frozen=True)
@@ -52,7 +61,8 @@ KINDS = {kind.key: kind for kind in (
          'failure.ask_card'),
     Kind('driver', (Field('destination_zh', True, 40), Field('address_zh', False, 80), Field('landmark', False, 40),
                     Field('pickup_note', False, 60)), ''),
-    Kind('source', (Field('title', True, 80), Field('url', True, 500, 'https'), Field('observed_at', True, 10, 'date')),
+    Kind('source', (Field('title', True, 80), Field('url', True, 500, 'https'), Field('observed_at', True, 10, 'date'),
+                    Field('publisher', True, 60), Field('published_on', True, 10, 'date')),
          ''),
     Kind('steps', (Field('steps', True, 80, 'lines'), Field('destination_zh', False, 40)), ''),
 )}
@@ -220,6 +230,65 @@ def keep(cards):
         seen.add(kind)
         kept.append(card)
     return tuple(kept), dropped
+
+
+def _plain(card):
+    """One card as the wire carries it: `kind` first, then its fields in table order; an absent optional field (None,
+    or ask's empty `original`) is left out."""
+    values = values_of(card)
+    out = {'kind': card.kind}
+    for field in KINDS[card.kind].fields:
+        value = values.get(field.name)
+        if value is None or (value == '' and field.rule == 'masked'):
+            continue
+        out[field.name] = list(value) if field.rule == 'lines' else value
+    return out
+
+
+def _dump(value):
+    return json.dumps(value, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+
+
+def effect(cards):
+    """The `lio_show:` effect value for cards that `keep` already let through, or None when there is no card.
+    Compact, sorted keys, non-ASCII as is (like `lio_cards:`). Every field is bounded except `ask.original` (the
+    traveler's own message); when the effect would pass MAX_EFFECT_BYTES, `original` is left out, which is optional
+    and the only unbounded field, so the effect always fits."""
+    kept, _ = keep(cards)
+    if not kept:
+        return None
+    rows = [_plain(card) for card in kept]
+    value = PREFIX + _dump({'cards': rows, 'version': VERSION})
+    if len(value.encode('utf-8')) > MAX_EFFECT_BYTES:
+        rows = [{key: item for key, item in row.items() if key != 'original'} for row in rows]
+        value = PREFIX + _dump({'cards': rows, 'version': VERSION})
+    return value
+
+
+@dataclass(frozen=True)
+class _Stored:
+    kind: object
+    values: dict
+
+
+def wire(value):
+    """`rich.show` for one stored `lio_show:` effect value: {'version', 'cards'} or None. Every card is checked again
+    by the catalogue of this read, in order: a card that fails, a second card of a kind and any card past MAX_CARDS
+    are dropped alone. None when the value cannot be read, is not this catalogue's version, or leaves no card."""
+    if not isinstance(value, str) or not value.startswith(PREFIX):
+        return None
+    try:
+        stored = json.loads(value[len(PREFIX):])
+    except ValueError:
+        return None
+    if not isinstance(stored, dict) or stored.get('version') != VERSION or not isinstance(stored.get('cards'), list):
+        return None
+    rows = [_Stored(row.get('kind'), {key: item for key, item in row.items() if key != 'kind'})
+            for row in stored['cards'] if isinstance(row, dict)]
+    kept, _ = keep(rows)
+    if not kept:
+        return None
+    return {'version': VERSION, 'cards': [_plain(card) for card in kept]}
 
 
 def validate():
