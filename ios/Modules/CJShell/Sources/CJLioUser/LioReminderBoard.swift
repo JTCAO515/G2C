@@ -268,7 +268,7 @@ enum LioReminderProfile {
 }
 
 /// An official weather warning on a card (A-4 #2848, #2852): the kind and colour the server read, the warning's
-/// own Chinese headline and who issued it. Words are placeholders until JT settles them.
+/// own Chinese headline and who issued it. Words as JT settled them (reminders 874).
 struct LioWeatherWarning: Equatable, Sendable {
     let event: String
     let color: String
@@ -286,27 +286,35 @@ struct LioWeatherWarning: Equatable, Sendable {
         return language.text(name.0, name.1)
     }
 
-    /// The warning's level in words.
-    func levelName(_ language: LioLanguage) -> String {
+    /// The warning's level colour in words; empty for a colour this build does not know.
+    private func colorName(_ language: LioLanguage) -> String {
         let names: [String: (String, String)] = [
-            "yellow": ("Yellow warning", "黄色"), "amber": ("Amber warning", "琥珀色"), "orange": ("Orange warning", "橙色"),
-            "red": ("Red warning", "红色"), "purple": ("Purple warning", "紫色"), "black": ("Black warning", "黑色"),
+            "yellow": ("Yellow", "黄色"), "amber": ("Amber", "琥珀色"), "orange": ("Orange", "橙色"),
+            "red": ("Red", "红色"), "purple": ("Purple", "紫色"), "black": ("Black", "黑色"),
         ]
-        let name = names[color] ?? ("Weather warning", "")
+        let name = names[color] ?? ("", "")
         return language.text(name.0, name.1)
     }
 
     /// The level written on the card: "黄色预警" / "Yellow warning".
     func badge(_ language: LioLanguage) -> String {
-        let level = levelName(language)
-        return language == .chinese ? level + "预警" : level
+        let color = colorName(language)
+        if color.isEmpty { return language.text("Weather warning", "气象预警") }
+        return language.text("\(color) warning", "\(color)预警")
+    }
+
+    /// "黄色暴雨预警 · 12月11日" / "Yellow rainstorm warning · 11 Dec".
+    func title(date: String, language: LioLanguage) -> String {
+        let color = colorName(language), event = eventName(language)
+        let english = color.isEmpty ? event.prefix(1).uppercased() + event.dropFirst() : "\(color) \(event)"
+        return language.text("\(english) warning · \(date)", "\(color)\(event)预警 · \(date)")
     }
 
     func detail(_ language: LioLanguage) -> String {
-        let source = issuer == "QWeather" ? language.text("Via QWeather.", "经和风天气。")
-            : language.text("Issued by \(issuer), via QWeather.", "\(issuer)发布，经和风天气。")
-        return language.text("Official wording (Chinese): \(headline)\n\(source) Check the latest official warning.",
-                             "\(headline)\n\(source)请以气象部门的最新发布为准。")
+        let check = language.text("Check the latest warning before you go.", "出发前请再看一眼最新预警。")
+        let source = issuer == "QWeather" ? language.text("Via QWeather.", "经和风天气发布。")
+            : language.text("Issued by \(issuer), via QWeather.", "\(issuer)发布（经和风天气）。")
+        return language.text("Official wording (Chinese): \(headline)\n\(source) \(check)", "\(headline)\n\(source)\(check)")
     }
 
     /// What "Ask Lio" puts in the message box.
@@ -414,10 +422,10 @@ struct LioReminderCards: View {
                 .accessibilityIdentifier("lio.reminder-cards")
                 .alert(LioReminderCardWords.muteTitle(language),
                        isPresented: Binding(get: { muting != nil }, set: { if !$0 { muting = nil } }), presenting: muting) { asked in
-                    Button(language.text("Turn off", "不再提醒"), role: .destructive) {
+                    Button(language.text("Turn off and cancel", "关掉并取消"), role: .destructive) {
                         Task { await board.mute(asked.trigger, scope: scope, language: language, profile: profile()) }
                     }
-                    Button(language.text("Keep them", "保留"), role: .cancel) {}
+                    Button(language.text("Keep for now", "先保留"), role: .cancel) {}
                 } message: { asked in
                     Text(LioReminderCardWords.muteMessage(asked.count, language: language))
                 }
@@ -535,10 +543,8 @@ struct LioReminderCardWords: Equatable {
         let visit = LioAttractionBookingRule.day(trigger.day).map { LioAttractionReminder.visitText($0, language) } ?? trigger.day
         switch trigger.reminderKind {
         case .weatherAlert?:
-            let warning = trigger.weather
-            title = language.text("\(warning?.levelName(language) ?? "Weather warning"): \(warning?.eventName(language) ?? "weather") on \(visit)",
-                                  "\(visit) \(warning?.levelName(language) ?? "")\(warning?.eventName(language) ?? "天气")预警")
-            detail = warning.map { $0.detail(language) } ?? ""
+            title = trigger.weather?.title(date: visit, language: language) ?? ""
+            detail = trigger.weather?.detail(language) ?? ""
         case .closedDay?:
             title = language.text("\(name) is closed on \(visit)", "\(name) \(visit)闭馆")
             detail = language.text("Your trip has it on that day. Check the official rules and pick another day if you can.",
@@ -558,14 +564,15 @@ struct LioReminderCardWords: Equatable {
         }
     }
 
-    /// Placeholder words until the helper line settles them (#2954).
     static func muteTitle(_ language: LioLanguage) -> String {
-        language.text("Stop this kind of reminder?", "不再提醒这一类？")
+        language.text("Turn off this kind of reminder?", "不再提醒这一类？")
     }
 
     static func muteMessage(_ count: Int, language: LioLanguage) -> String {
-        language.text(count == 1 ? "This also cancels 1 reminder you set." : "This also cancels \(count) reminders you set.",
-                      "会一起取消你设的 \(count) 条提醒。")
+        let english = count == 1 ? "1 reminder" : "\(count) reminders"
+        return language.text(
+            "This also cancels \(english) you set. You can turn this kind back on in Reminders; cancelled reminders need to be set again.",
+            "会一起取消你设的 \(count) 条提醒。之后可以在「提醒」设置里重新打开，已取消的需要重新设置。")
     }
 
     /// "12月12日 20:00（北京时间）" and, elsewhere, "· 你那里 13:00".

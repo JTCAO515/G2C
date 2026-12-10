@@ -40,9 +40,9 @@ struct LioReminderFollowupTests {
     }
 
     @Test func theConfirmationNamesHowMany() {
-        #expect(LioReminderCardWords.muteMessage(1, language: .english) == "This also cancels 1 reminder you set.")
-        #expect(LioReminderCardWords.muteMessage(2, language: .english) == "This also cancels 2 reminders you set.")
-        #expect(LioReminderCardWords.muteMessage(2, language: .chinese) == "会一起取消你设的 2 条提醒。")
+        #expect(LioReminderCardWords.muteMessage(1, language: .english) == "This also cancels 1 reminder you set. You can turn this kind back on in Reminders; cancelled reminders need to be set again.")
+        #expect(LioReminderCardWords.muteMessage(2, language: .english) == "This also cancels 2 reminders you set. You can turn this kind back on in Reminders; cancelled reminders need to be set again.")
+        #expect(LioReminderCardWords.muteMessage(2, language: .chinese) == "会一起取消你设的 2 条提醒。之后可以在「提醒」设置里重新打开，已取消的需要重新设置。")
     }
 
     /// A centre whose removal of one identifier is slow: a sync stopped between reading the ledger and saving it.
@@ -132,10 +132,10 @@ struct LioReminderWeatherTests {
     @Test func theWarningIsWordedWithItsLevelAndSource() throws {
         let trigger = try warning()
         let words = LioReminderCardWords(trigger: trigger, language: .chinese, now: now)
-        #expect(words.title == "12月11日 黄色暴雨预警")
-        #expect(words.detail.contains("北京市气象台发布暴雨黄色预警信号") && words.detail.contains("北京市气象台发布，经和风天气"))
+        #expect(words.title == "黄色暴雨预警 · 12月11日")
+        #expect(words.detail.contains("北京市气象台发布暴雨黄色预警信号") && words.detail.contains("北京市气象台发布（经和风天气）。出发前请再看一眼最新预警。"))
         let english = LioReminderCardWords(trigger: trigger, language: .english, now: now)
-        #expect(english.title == "Yellow warning: rainstorm on 11 Dec")
+        #expect(english.title == "Yellow rainstorm warning · 11 Dec")
         #expect(english.detail.contains("via QWeather"))
         let draft = try #require(trigger.weather).draft(day: trigger.day, language: .chinese)
         #expect(draft.contains("12月11日") && draft.contains("暴雨黄色预警信号"))
