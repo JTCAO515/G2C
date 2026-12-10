@@ -296,6 +296,10 @@ public enum LioTimelineWire {
 
     public static let answerFollowupsVersion = "LIO-answer-followups.1"
     public static let answerRichVersion = "LIO-answer-rich.1"
+    /// `LIO-answer-rich.2` (#2836): rich.1 plus `show`, the new chain's catalogue cards (`cards.1`).
+    public static let answerShowVersion = "LIO-answer-rich.2"
+    public static let showCatalogVersion = "cards.1"
+    public static let maximumShowCards = 4
 
     /// The parts of `LIO-answer-rich.1` this App reads. Each part is decoded and checked on its own and a part that
     /// fails is left out; a broken `rich` never fails the page.
@@ -314,9 +318,13 @@ public enum LioTimelineWire {
         /// `trip_receipt` (#1994): what the automatic save of this answer did. Unlike the other parts it can ride on a
         /// failed row too (a save that committed before the answer failed still has its undo).
         public let tripReceipt: TripReceipt?
+        /// `show.cards` of a rich.2 row (#2836), each card's JSON object as sent, in order. The App's card catalogue
+        /// reads each one and leaves out what it cannot draw.
+        public let show: [Data]
 
         public init(entities: [Entity] = [], cards: [Card] = [], memoryPrompt: Bool = false, memoryUsed: MemoryUsed? = nil,
-                    tripReceipt: TripReceipt? = nil) {
+                    tripReceipt: TripReceipt? = nil, show: [Data] = []) {
+            self.show = show
             self.entities = entities
             self.cards = cards
             self.memoryPrompt = memoryPrompt
@@ -522,7 +530,7 @@ public enum LioTimelineWire {
     /// dropped whole; another version of `rich` is ignored; nothing left means no `rich`. `answerShown` is false on a row
     /// without an answer to point into: only the receipt is read there.
     private static func validRich(_ wire: Snapshot.Row.RichWire?, answerShown: Bool) -> Rich? {
-        guard let wire, wire.version == answerRichVersion else { return nil }
+        guard let wire, wire.version == answerRichVersion || wire.version == answerShowVersion else { return nil }
         let receipt = validTripReceipt(wire.tripReceipt)
         guard answerShown else { return receipt.map { Rich(tripReceipt: $0) } }
         var entities: [Entity] = []
@@ -541,8 +549,14 @@ public enum LioTimelineWire {
         }
         let prompt = wire.memory?.prompt == "consent"
         let used = validMemoryUsed(wire.memory)
-        return entities.isEmpty && cards.isEmpty && !prompt && used == nil && receipt == nil ? nil
-            : Rich(entities: entities, cards: cards, memoryPrompt: prompt, memoryUsed: used, tripReceipt: receipt)
+        // `show` is read only under the version that has it, and only in the catalogue version this App draws.
+        var show: [Data] = []
+        if wire.version == answerShowVersion, let sent = wire.show, sent.version == showCatalogVersion,
+           sent.cards.count <= maximumShowCards {
+            show = sent.cards.compactMap { $0.value?.objectData }
+        }
+        return entities.isEmpty && cards.isEmpty && !prompt && used == nil && receipt == nil && show.isEmpty ? nil
+            : Rich(entities: entities, cards: cards, memoryPrompt: prompt, memoryUsed: used, tripReceipt: receipt, show: show)
     }
 
     /// `used` and `used_total` come together. More than three items, a total outside 1...99 or below the number listed,
@@ -821,8 +835,18 @@ public enum LioTimelineWire {
                     cards = (try? c.decodeIfPresent([LossyCard].self, forKey: .cards)) ?? nil
                     memory = (try? c.decodeIfPresent(MemoryWire.self, forKey: .memory)) ?? nil
                     tripReceipt = (try? c.decodeIfPresent(TripReceiptWire.self, forKey: .tripReceipt)) ?? nil
+                    show = (try? c.decodeIfPresent(ShowWire.self, forKey: .show)) ?? nil
                 }
-                enum CodingKeys: String, CodingKey { case version, entities, cards, memory, tripReceipt = "trip_receipt" }
+                enum CodingKeys: String, CodingKey { case version, entities, cards, memory, tripReceipt = "trip_receipt", show }
+                let show: ShowWire?
+                struct ShowWire: Decodable {
+                    let version: String
+                    let cards: [LossyJSON]
+                }
+                struct LossyJSON: Decodable {
+                    let value: LioJSONValue?
+                    init(from decoder: Decoder) throws { value = try? LioJSONValue(from: decoder) }
+                }
             }
             struct CardWire: Decodable {
                 let type: String
@@ -914,4 +938,36 @@ struct LioAnswerRichDeclaration: Equatable, Sendable {
     func allows(at now: Date) -> Bool { pausedUntil.map { now >= $0 } ?? true }
 
     mutating func refused(at now: Date) { pausedUntil = now.addingTimeInterval(Self.pause) }
+}
+
+/// Any JSON value, kept so a card can be handed on as it was sent.
+private indirect enum LioJSONValue: Decodable {
+    case null, bool(Bool), number(Double), string(String), array([LioJSONValue]), object([String: LioJSONValue])
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.singleValueContainer()
+        if c.decodeNil() { self = .null }
+        else if let value = try? c.decode(Bool.self) { self = .bool(value) }
+        else if let value = try? c.decode(Double.self) { self = .number(value) }
+        else if let value = try? c.decode(String.self) { self = .string(value) }
+        else if let value = try? c.decode([LioJSONValue].self) { self = .array(value) }
+        else { self = .object(try c.decode([String: LioJSONValue].self)) }
+    }
+
+    private var foundation: Any {
+        switch self {
+        case .null: NSNull()
+        case .bool(let value): value
+        case .number(let value): value
+        case .string(let value): value
+        case .array(let values): values.map(\.foundation)
+        case .object(let values): values.mapValues(\.foundation)
+        }
+    }
+
+    /// The JSON of an object; nil for any other value.
+    var objectData: Data? {
+        guard case .object = self else { return nil }
+        return try? JSONSerialization.data(withJSONObject: foundation, options: .sortedKeys)
+    }
 }
