@@ -28,6 +28,7 @@ writer of step 2 lands). Off, the same request is answered in TRIP-REMINDERS.1, 
 from datetime import datetime
 from functools import lru_cache
 import json
+import logging
 import os
 from pathlib import Path
 
@@ -46,6 +47,7 @@ from .auth_boundary import Boundary
 from .domain import Denied, identifier
 
 VERSION = 'TRIP-REMINDERS.1'
+LOGGER = logging.getLogger(__name__)
 VERSION_2 = 'TRIP-REMINDERS.2'
 TEXT_SWITCH = 'CJ_LIO_TRIP_REMINDER_TEXT'
 PATH = '/v1/trip-reminders'
@@ -82,6 +84,18 @@ def known_names():
     for city in cities.values():
         names.update((city['name_zh'], city['name_en']))
     return tuple(sorted(n for n in names if type(n) is str and len(n.strip()) >= 2))
+
+
+def words(record, content, language, now):
+    """The `text` of one record in a TRIP-REMINDERS.2 reply. A record the words cannot be made for keeps its place with
+    `text` null: the reminders themselves still go out, as in .1. Only the kind is logged, never the trip."""
+    try:
+        worded = reminder_text.render(record, language, name=item_name(content, record['subject']['item_id'], language),
+                                      now=now, known_names=known_names())
+    except Exception:
+        LOGGER.warning('trip_reminder_text_failed kind=%s', record.get('kind'))
+        return None
+    return None if worded is None else worded[0].record(language, worded[1])
 
 
 def item_name(content, item_id, language):
@@ -238,10 +252,7 @@ def _routes(app, boundary, *, max_response_bytes, clock=None, facts=None):
                 if language is not None:
                     version_out = VERSION_2
                     for record in records:
-                        worded = reminder_text.render(record, language,
-                                                      name=item_name(content, record['subject']['item_id'], language),
-                                                      now=moment, known_names=known_names())
-                        record['text'] = None if worded is None else worded[0].record(language, worded[1])
+                        record['text'] = words(record, content, language, moment)
                 raw = compact(dict(version=version_out, request_id=request.state.request_id, trip_id=query['trip_id'],
                                    trip_version=None if trip is None else trip.version, triggers=records))
                 if len(raw) > max_response_bytes:

@@ -30,6 +30,11 @@
       "title": "故宫博物院官方购票",
       "url": "https://ticket.dpm.org.cn/",
       "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.dpm.org.cn",
+      "url": "https://www.dpm.org.cn/Visit.html",
+      "checked_at": "2026-12-07"
      }
     ],
     "dedupe_key": "booking_release:beijing.palace-museum:2026-12-19",
@@ -69,6 +74,11 @@
       "title": "故宫博物院官方购票",
       "url": "https://ticket.dpm.org.cn/",
       "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.dpm.org.cn",
+      "url": "https://www.dpm.org.cn/Visit.html",
+      "checked_at": "2026-12-07"
      }
     ],
     "dedupe_key": "booking_release:beijing.palace-museum:2026-12-19",
@@ -105,8 +115,8 @@
     },
     "sources": [
      {
-      "title": "故宫博物院官方购票",
-      "url": "https://ticket.dpm.org.cn/",
+      "title": "www.chnmuseum.cn",
+      "url": "https://www.chnmuseum.cn/gbgg/202507/t20250725_272247.shtml",
       "checked_at": "2026-12-07"
      }
     ],
@@ -144,8 +154,8 @@
     },
     "sources": [
      {
-      "title": "故宫博物院官方购票",
-      "url": "https://ticket.dpm.org.cn/",
+      "title": "www.chnmuseum.cn",
+      "url": "https://www.chnmuseum.cn/gbgg/202507/t20250725_272247.shtml",
       "checked_at": "2026-12-07"
      }
     ],
@@ -161,7 +171,7 @@
   {
    "id": "booking-3-zh",
    "language": "zh",
-   "name": "秦始皇帝陵博物院",
+   "name": "恭王府博物馆",
    "now": "2026-12-10T09:00:00+08:00",
    "record": {
     "version": "REMINDER-TRIGGER.1",
@@ -169,26 +179,31 @@
     "subject": {
      "trip_id": "trip-1",
      "item_id": "item-3",
-     "key": "xian.terracotta"
+     "key": "beijing.prince-gong-mansion"
     },
     "day": "2026-12-22",
-    "fire_at": "2026-12-12T09:00:00+08:00",
+    "fire_at": "2026-12-12T19:50:00+08:00",
     "expires_at": "2026-12-22T23:59:59+08:00",
     "level": "notify",
     "facts": {
      "visit_day": "2026-12-22",
      "window_days": 10,
      "first_day": "2026-12-12",
-     "opens_at": null
+     "opens_at": "2026-12-12T20:00:00+08:00"
     },
     "sources": [
      {
-      "title": "故宫博物院官方购票",
-      "url": "https://ticket.dpm.org.cn/",
+      "title": "恭王府博物馆官网",
+      "url": "https://www.pgm.org.cn/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.pgm.org.cn",
+      "url": "https://www.pgm.org.cn/pgm/pwfw/202307/3cbdbeee2c9d4c6584c6a8afbab7b21a.shtml",
       "checked_at": "2026-12-07"
      }
     ],
-    "dedupe_key": "booking_release:xian.terracotta:2026-12-22",
+    "dedupe_key": "booking_release:beijing.prince-gong-mansion:2026-12-22",
     "proposal": [
      "open_official",
      "set_reminder",
@@ -200,7 +215,7 @@
   {
    "id": "booking-3-en",
    "language": "en",
-   "name": "Emperor Qinshihuang's Mausoleum Site Museum",
+   "name": "Prince Gong's Mansion",
    "now": "2026-12-10T09:00:00+08:00",
    "record": {
     "version": "REMINDER-TRIGGER.1",
@@ -208,26 +223,31 @@
     "subject": {
      "trip_id": "trip-1",
      "item_id": "item-3",
-     "key": "xian.terracotta"
+     "key": "beijing.prince-gong-mansion"
     },
     "day": "2026-12-22",
-    "fire_at": "2026-12-12T09:00:00+08:00",
+    "fire_at": "2026-12-12T19:50:00+08:00",
     "expires_at": "2026-12-22T23:59:59+08:00",
     "level": "notify",
     "facts": {
      "visit_day": "2026-12-22",
      "window_days": 10,
      "first_day": "2026-12-12",
-     "opens_at": null
+     "opens_at": "2026-12-12T20:00:00+08:00"
     },
     "sources": [
      {
-      "title": "故宫博物院官方购票",
-      "url": "https://ticket.dpm.org.cn/",
+      "title": "恭王府博物馆官网",
+      "url": "https://www.pgm.org.cn/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.pgm.org.cn",
+      "url": "https://www.pgm.org.cn/pgm/pwfw/202307/3cbdbeee2c9d4c6584c6a8afbab7b21a.shtml",
       "checked_at": "2026-12-07"
      }
     ],
-    "dedupe_key": "booking_release:xian.terracotta:2026-12-22",
+    "dedupe_key": "booking_release:beijing.prince-gong-mansion:2026-12-22",
     "proposal": [
      "open_official",
      "set_reminder",
@@ -255,14 +275,19 @@
     "level": "notify",
     "facts": {
      "visit_day": "2026-12-15",
-     "window_days": 7,
-     "first_day": "2026-12-08",
-     "opens_at": "2026-12-08T12:30:00+08:00"
+     "window_days": 6,
+     "first_day": "2026-12-09",
+     "opens_at": null
     },
     "sources": [
      {
-      "title": "故宫博物院官方购票",
-      "url": "https://ticket.dpm.org.cn/",
+      "title": "人民网毛主席纪念堂专题",
+      "url": "https://cpc.people.com.cn/GB/143527/143528/index.html",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "cpc.people.com.cn",
+      "url": "http://cpc.people.com.cn/n1/2023/1118/c143528-40121116.html",
       "checked_at": "2026-12-07"
      }
     ],
@@ -293,14 +318,19 @@
     "level": "notify",
     "facts": {
      "visit_day": "2026-12-15",
-     "window_days": 7,
-     "first_day": "2026-12-08",
-     "opens_at": "2026-12-08T12:30:00+08:00"
+     "window_days": 6,
+     "first_day": "2026-12-09",
+     "opens_at": null
     },
     "sources": [
      {
-      "title": "故宫博物院官方购票",
-      "url": "https://ticket.dpm.org.cn/",
+      "title": "人民网毛主席纪念堂专题",
+      "url": "https://cpc.people.com.cn/GB/143527/143528/index.html",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "cpc.people.com.cn",
+      "url": "http://cpc.people.com.cn/n1/2023/1118/c143528-40121116.html",
       "checked_at": "2026-12-07"
      }
     ],
@@ -325,24 +355,29 @@
      "item_id": "item-5",
      "key": "chengdu.panda-base"
     },
-    "day": "2026-12-11",
+    "day": "2026-12-20",
     "fire_at": null,
-    "expires_at": "2026-12-11T23:59:59+08:00",
+    "expires_at": "2026-12-20T23:59:59+08:00",
     "level": "notify",
     "facts": {
-     "visit_day": "2026-12-11",
-     "window_days": 7,
-     "first_day": "2026-12-04",
-     "opens_at": "2026-12-04T20:00:00+08:00"
+     "visit_day": "2026-12-20",
+     "window_days": 14,
+     "first_day": "2026-12-06",
+     "opens_at": null
     },
     "sources": [
      {
-      "title": "故宫博物院官方购票",
-      "url": "https://ticket.dpm.org.cn/",
+      "title": "www.panda.org.cn",
+      "url": "https://www.panda.org.cn/cn/service/ticket/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.panda.org.cn",
+      "url": "https://www.panda.org.cn/cn/service/notice/",
       "checked_at": "2026-12-07"
      }
     ],
-    "dedupe_key": "booking_release:chengdu.panda-base:2026-12-11",
+    "dedupe_key": "booking_release:chengdu.panda-base:2026-12-20",
     "proposal": [
      "open_official",
      "dismiss",
@@ -363,24 +398,29 @@
      "item_id": "item-5",
      "key": "chengdu.panda-base"
     },
-    "day": "2026-12-11",
+    "day": "2026-12-20",
     "fire_at": null,
-    "expires_at": "2026-12-11T23:59:59+08:00",
+    "expires_at": "2026-12-20T23:59:59+08:00",
     "level": "notify",
     "facts": {
-     "visit_day": "2026-12-11",
-     "window_days": 7,
-     "first_day": "2026-12-04",
-     "opens_at": "2026-12-04T20:00:00+08:00"
+     "visit_day": "2026-12-20",
+     "window_days": 14,
+     "first_day": "2026-12-06",
+     "opens_at": null
     },
     "sources": [
      {
-      "title": "故宫博物院官方购票",
-      "url": "https://ticket.dpm.org.cn/",
+      "title": "www.panda.org.cn",
+      "url": "https://www.panda.org.cn/cn/service/ticket/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.panda.org.cn",
+      "url": "https://www.panda.org.cn/cn/service/notice/",
       "checked_at": "2026-12-07"
      }
     ],
-    "dedupe_key": "booking_release:chengdu.panda-base:2026-12-11",
+    "dedupe_key": "booking_release:chengdu.panda-base:2026-12-20",
     "proposal": [
      "open_official",
      "dismiss",
@@ -391,7 +431,7 @@
   {
    "id": "closed-1-zh",
    "language": "zh",
-   "name": "中国科学技术馆",
+   "name": "故宫博物院",
    "now": "2026-12-10T09:00:00+08:00",
    "record": {
     "version": "REMINDER-TRIGGER.1",
@@ -399,7 +439,7 @@
     "subject": {
      "trip_id": "trip-1",
      "item_id": "item-1",
-     "key": "pl_bj_cstm"
+     "key": "beijing.palace-museum"
     },
     "day": "2026-12-14",
     "fire_at": "2026-12-13T18:00:00+08:00",
@@ -414,9 +454,14 @@
       "title": "故宫博物院官方购票",
       "url": "https://ticket.dpm.org.cn/",
       "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.dpm.org.cn",
+      "url": "https://www.dpm.org.cn/Visit.html",
+      "checked_at": "2026-12-07"
      }
     ],
-    "dedupe_key": "closed_day:pl_bj_cstm:2026-12-14",
+    "dedupe_key": "closed_day:beijing.palace-museum:2026-12-14",
     "proposal": [
      "review_change",
      "set_reminder",
@@ -429,7 +474,7 @@
   {
    "id": "closed-1-en",
    "language": "en",
-   "name": "China Science and Technology Museum",
+   "name": "The Palace Museum",
    "now": "2026-12-10T09:00:00+08:00",
    "record": {
     "version": "REMINDER-TRIGGER.1",
@@ -437,7 +482,7 @@
     "subject": {
      "trip_id": "trip-1",
      "item_id": "item-1",
-     "key": "pl_bj_cstm"
+     "key": "beijing.palace-museum"
     },
     "day": "2026-12-14",
     "fire_at": "2026-12-13T18:00:00+08:00",
@@ -452,9 +497,14 @@
       "title": "故宫博物院官方购票",
       "url": "https://ticket.dpm.org.cn/",
       "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.dpm.org.cn",
+      "url": "https://www.dpm.org.cn/Visit.html",
+      "checked_at": "2026-12-07"
      }
     ],
-    "dedupe_key": "closed_day:pl_bj_cstm:2026-12-14",
+    "dedupe_key": "closed_day:beijing.palace-museum:2026-12-14",
     "proposal": [
      "review_change",
      "set_reminder",
@@ -467,7 +517,7 @@
   {
    "id": "closed-2-zh",
    "language": "zh",
-   "name": "故宫博物院",
+   "name": "中国国家博物馆",
    "now": "2026-12-10T09:00:00+08:00",
    "record": {
     "version": "REMINDER-TRIGGER.1",
@@ -475,7 +525,7 @@
     "subject": {
      "trip_id": "trip-1",
      "item_id": "item-2",
-     "key": "beijing.palace-museum"
+     "key": "beijing.national-museum"
     },
     "day": "2026-12-21",
     "fire_at": "2026-12-20T18:00:00+08:00",
@@ -487,12 +537,12 @@
     },
     "sources": [
      {
-      "title": "故宫博物院官方购票",
-      "url": "https://ticket.dpm.org.cn/",
+      "title": "www.chnmuseum.cn",
+      "url": "https://www.chnmuseum.cn/gbgg/202507/t20250725_272247.shtml",
       "checked_at": "2026-12-07"
      }
     ],
-    "dedupe_key": "closed_day:beijing.palace-museum:2026-12-21",
+    "dedupe_key": "closed_day:beijing.national-museum:2026-12-21",
     "proposal": [
      "review_change",
      "set_reminder",
@@ -505,7 +555,7 @@
   {
    "id": "closed-2-en",
    "language": "en",
-   "name": "The Palace Museum",
+   "name": "National Museum of China",
    "now": "2026-12-10T09:00:00+08:00",
    "record": {
     "version": "REMINDER-TRIGGER.1",
@@ -513,7 +563,7 @@
     "subject": {
      "trip_id": "trip-1",
      "item_id": "item-2",
-     "key": "beijing.palace-museum"
+     "key": "beijing.national-museum"
     },
     "day": "2026-12-21",
     "fire_at": "2026-12-20T18:00:00+08:00",
@@ -525,12 +575,12 @@
     },
     "sources": [
      {
-      "title": "故宫博物院官方购票",
-      "url": "https://ticket.dpm.org.cn/",
+      "title": "www.chnmuseum.cn",
+      "url": "https://www.chnmuseum.cn/gbgg/202507/t20250725_272247.shtml",
       "checked_at": "2026-12-07"
      }
     ],
-    "dedupe_key": "closed_day:beijing.palace-museum:2026-12-21",
+    "dedupe_key": "closed_day:beijing.national-museum:2026-12-21",
     "proposal": [
      "review_change",
      "set_reminder",
@@ -543,7 +593,7 @@
   {
    "id": "closed-3-zh",
    "language": "zh",
-   "name": "中国国家博物馆",
+   "name": "陕西历史博物馆",
    "now": "2026-12-10T09:00:00+08:00",
    "record": {
     "version": "REMINDER-TRIGGER.1",
@@ -551,7 +601,7 @@
     "subject": {
      "trip_id": "trip-1",
      "item_id": "item-3",
-     "key": "beijing.national-museum"
+     "key": "xian.shaanxi-history-museum"
     },
     "day": "2026-12-28",
     "fire_at": "2026-12-27T18:00:00+08:00",
@@ -563,12 +613,17 @@
     },
     "sources": [
      {
-      "title": "故宫博物院官方购票",
-      "url": "https://ticket.dpm.org.cn/",
+      "title": "www.sxhm.com",
+      "url": "https://www.sxhm.com/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "陕西历史博物馆官网",
+      "url": "https://www.sxhm.com/guide.html",
       "checked_at": "2026-12-07"
      }
     ],
-    "dedupe_key": "closed_day:beijing.national-museum:2026-12-28",
+    "dedupe_key": "closed_day:xian.shaanxi-history-museum:2026-12-28",
     "proposal": [
      "review_change",
      "set_reminder",
@@ -581,7 +636,7 @@
   {
    "id": "closed-3-en",
    "language": "en",
-   "name": "National Museum of China",
+   "name": "Shaanxi History Museum",
    "now": "2026-12-10T09:00:00+08:00",
    "record": {
     "version": "REMINDER-TRIGGER.1",
@@ -589,7 +644,7 @@
     "subject": {
      "trip_id": "trip-1",
      "item_id": "item-3",
-     "key": "beijing.national-museum"
+     "key": "xian.shaanxi-history-museum"
     },
     "day": "2026-12-28",
     "fire_at": "2026-12-27T18:00:00+08:00",
@@ -601,12 +656,17 @@
     },
     "sources": [
      {
-      "title": "故宫博物院官方购票",
-      "url": "https://ticket.dpm.org.cn/",
+      "title": "www.sxhm.com",
+      "url": "https://www.sxhm.com/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "陕西历史博物馆官网",
+      "url": "https://www.sxhm.com/guide.html",
       "checked_at": "2026-12-07"
      }
     ],
-    "dedupe_key": "closed_day:beijing.national-museum:2026-12-28",
+    "dedupe_key": "closed_day:xian.shaanxi-history-museum:2026-12-28",
     "proposal": [
      "review_change",
      "set_reminder",
@@ -619,7 +679,7 @@
   {
    "id": "closed-4-zh",
    "language": "zh",
-   "name": "陕西历史博物馆",
+   "name": "成都博物馆",
    "now": "2026-12-10T09:00:00+08:00",
    "record": {
     "version": "REMINDER-TRIGGER.1",
@@ -627,24 +687,34 @@
     "subject": {
      "trip_id": "trip-1",
      "item_id": "item-4",
-     "key": "xian.shaanxi-history"
+     "key": "chengdu.museum"
     },
-    "day": "2026-12-15",
-    "fire_at": "2026-12-14T18:00:00+08:00",
-    "expires_at": "2026-12-15T23:59:59+08:00",
+    "day": "2026-12-14",
+    "fire_at": "2026-12-13T18:00:00+08:00",
+    "expires_at": "2026-12-14T23:59:59+08:00",
     "level": "ask",
     "facts": {
-     "visit_day": "2026-12-15",
-     "weekday": 2
+     "visit_day": "2026-12-14",
+     "weekday": 1
     },
     "sources": [
      {
-      "title": "故宫博物院官方购票",
-      "url": "https://ticket.dpm.org.cn/",
+      "title": "成都博物馆参观指南",
+      "url": "https://www.cdmuseum.com/zhinan/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.cdmuseum.com",
+      "url": "https://www.cdmuseum.com/xinwen/202407/3690.html",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.cdmuseum.com",
+      "url": "https://www.cdmuseum.com/xinwen/202602/4250.html",
       "checked_at": "2026-12-07"
      }
     ],
-    "dedupe_key": "closed_day:xian.shaanxi-history:2026-12-15",
+    "dedupe_key": "closed_day:chengdu.museum:2026-12-14",
     "proposal": [
      "review_change",
      "set_reminder",
@@ -657,7 +727,7 @@
   {
    "id": "closed-4-en",
    "language": "en",
-   "name": "Shaanxi History Museum",
+   "name": "Chengdu Museum",
    "now": "2026-12-10T09:00:00+08:00",
    "record": {
     "version": "REMINDER-TRIGGER.1",
@@ -665,24 +735,34 @@
     "subject": {
      "trip_id": "trip-1",
      "item_id": "item-4",
-     "key": "xian.shaanxi-history"
+     "key": "chengdu.museum"
     },
-    "day": "2026-12-15",
-    "fire_at": "2026-12-14T18:00:00+08:00",
-    "expires_at": "2026-12-15T23:59:59+08:00",
+    "day": "2026-12-14",
+    "fire_at": "2026-12-13T18:00:00+08:00",
+    "expires_at": "2026-12-14T23:59:59+08:00",
     "level": "ask",
     "facts": {
-     "visit_day": "2026-12-15",
-     "weekday": 2
+     "visit_day": "2026-12-14",
+     "weekday": 1
     },
     "sources": [
      {
-      "title": "故宫博物院官方购票",
-      "url": "https://ticket.dpm.org.cn/",
+      "title": "成都博物馆参观指南",
+      "url": "https://www.cdmuseum.com/zhinan/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.cdmuseum.com",
+      "url": "https://www.cdmuseum.com/xinwen/202407/3690.html",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.cdmuseum.com",
+      "url": "https://www.cdmuseum.com/xinwen/202602/4250.html",
       "checked_at": "2026-12-07"
      }
     ],
-    "dedupe_key": "closed_day:xian.shaanxi-history:2026-12-15",
+    "dedupe_key": "closed_day:chengdu.museum:2026-12-14",
     "proposal": [
      "review_change",
      "set_reminder",
@@ -695,7 +775,7 @@
   {
    "id": "closed-5-zh",
    "language": "zh",
-   "name": "上海博物馆",
+   "name": "上海博物馆东馆",
    "now": "2026-12-10T09:00:00+08:00",
    "record": {
     "version": "REMINDER-TRIGGER.1",
@@ -703,24 +783,29 @@
     "subject": {
      "trip_id": "trip-1",
      "item_id": "item-5",
-     "key": "shanghai.museum"
+     "key": "shanghai.museum-east"
     },
-    "day": "2026-12-14",
+    "day": "2026-12-15",
     "fire_at": null,
-    "expires_at": "2026-12-14T23:59:59+08:00",
+    "expires_at": "2026-12-15T23:59:59+08:00",
     "level": "ask",
     "facts": {
-     "visit_day": "2026-12-14",
-     "weekday": 1
+     "visit_day": "2026-12-15",
+     "weekday": 2
     },
     "sources": [
      {
-      "title": "故宫博物院官方购票",
-      "url": "https://ticket.dpm.org.cn/",
+      "title": "上海博物馆预约公告",
+      "url": "https://reservation.shanghaimuseum.net/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.shanghaimuseum.net",
+      "url": "https://www.shanghaimuseum.net/",
       "checked_at": "2026-12-07"
      }
     ],
-    "dedupe_key": "closed_day:shanghai.museum:2026-12-14",
+    "dedupe_key": "closed_day:shanghai.museum-east:2026-12-15",
     "proposal": [
      "review_change",
      "open_official",
@@ -732,7 +817,7 @@
   {
    "id": "closed-5-en",
    "language": "en",
-   "name": "Shanghai Museum",
+   "name": "Shanghai Museum East",
    "now": "2026-12-10T09:00:00+08:00",
    "record": {
     "version": "REMINDER-TRIGGER.1",
@@ -740,24 +825,29 @@
     "subject": {
      "trip_id": "trip-1",
      "item_id": "item-5",
-     "key": "shanghai.museum"
+     "key": "shanghai.museum-east"
     },
-    "day": "2026-12-14",
+    "day": "2026-12-15",
     "fire_at": null,
-    "expires_at": "2026-12-14T23:59:59+08:00",
+    "expires_at": "2026-12-15T23:59:59+08:00",
     "level": "ask",
     "facts": {
-     "visit_day": "2026-12-14",
-     "weekday": 1
+     "visit_day": "2026-12-15",
+     "weekday": 2
     },
     "sources": [
      {
-      "title": "故宫博物院官方购票",
-      "url": "https://ticket.dpm.org.cn/",
+      "title": "上海博物馆预约公告",
+      "url": "https://reservation.shanghaimuseum.net/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.shanghaimuseum.net",
+      "url": "https://www.shanghaimuseum.net/",
       "checked_at": "2026-12-07"
      }
     ],
-    "dedupe_key": "closed_day:shanghai.museum:2026-12-14",
+    "dedupe_key": "closed_day:shanghai.museum-east:2026-12-15",
     "proposal": [
      "review_change",
      "open_official",

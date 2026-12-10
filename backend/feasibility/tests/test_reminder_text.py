@@ -37,7 +37,7 @@ def test_five_records_a_kind_in_both_languages():
     for c in cases():
         found.setdefault((c['record']['kind'], c['language']), set()).add(c['id'])
     assert set(found) == {(kind, lang) for kind in rt.WORDED for lang in rt.LANGUAGES}
-    assert all(len(ids) >= 5 for ids in found.values())
+    assert all(len(ids) == 5 for ids in found.values())
 
 
 @pytest.mark.parametrize('c', cases(), ids=lambda c: c['id'])
@@ -53,18 +53,19 @@ def test_booking_release_template_says_when_in_beijing_time():
     assert (zh.title, zh.body) == ('故宫博物院 · 12月19日的门票',
                                    '按你上次打开 App 时的行程，12月19日的门票北京时间 12月12日 20:00 开放预约。请到官方渠道预约，以官方为准。')
     en = template(case('booking-1-en')['record'], 'en', name='The Palace Museum')
-    assert en.body.startswith('As of your trip when you last opened the app: tickets for your visit on Dec 19 open on '
-                              'Dec 12 20:00 Beijing time.')
+    assert en.body.startswith('As of your trip when you last opened the app: tickets for your visit on 19 Dec open on '
+                              '12 Dec 20:00 Beijing time.')
     assert en.actions == (('open_official', 'Official page'), ('set_reminder', 'Remind me'), ('dismiss', 'Got it'),
                           ('mute_kind', 'Not this kind again'))
 
 
 def test_booking_card_after_the_moment_says_open_or_opening_soon():
-    record = dict(case('booking-4-zh')['record'])   # fire_at null, opens 12-08 12:30
-    assert template(record, 'zh', name='毛主席纪念堂', now=datetime.fromisoformat('2026-12-10T09:00+08:00')).body == \
+    record = dict(case('booking-2-zh')['record'], fire_at=None)   # opens 12-10 17:00
+    assert template(record, 'zh', name='中国国家博物馆', now=datetime.fromisoformat('2026-12-10T17:30+08:00')).body == \
         '现在已开放预约，请到官方渠道预约。'
-    soon = template(record, 'zh', name='毛主席纪念堂', now=datetime.fromisoformat('2026-12-08T12:25+08:00'))
-    assert soon.body == '北京时间 12:30 开放预约，请到官方渠道预约。'
+    soon = template(record, 'zh', name='中国国家博物馆', now=datetime.fromisoformat('2026-12-10T16:55+08:00'))
+    assert soon.body == '北京时间 17:00 开放预约，请到官方渠道预约。'
+    assert template(case('booking-4-zh')['record'], 'zh', name='毛主席纪念堂').body == '现在已开放预约，请到官方渠道预约。'
 
 
 def test_last_service_unverified_template_names_no_last_service_time():
@@ -78,14 +79,14 @@ def test_last_service_unverified_template_names_no_last_service_time():
 def test_last_service_conflict_template_names_the_line_and_the_spare_minutes():
     c = case('last-conflict-1-en')
     assert template(c['record'], 'en', name='Houhai').body == (
-        'As of your trip when you last opened the app: you leave Houhai at 22:50 on Dec 14, and the last 1号线 service '
-        'is at 23:00, without 20 minutes to spare. Leave earlier or take a taxi.')
+        'As of your trip when you last opened the app: you leave Houhai at 22:50 Beijing time on 14 Dec, and the last '
+        'service is at 23:00, without 20 minutes to spare. Leave earlier or take a taxi.')
 
 
 def test_weather_template_quotes_the_official_wording_and_its_sender():
     c = case('weather-1-en')
     fixed = template(c['record'], 'en')
-    assert fixed.title == 'Yellow rainstorm warning · Dec 11'
+    assert fixed.title == 'Yellow rainstorm warning · 11 Dec'
     assert fixed.body.startswith('Official wording (Chinese): 北京市气象台2026年12月10日08时发布暴雨黄色预警信号\n'
                                  'Issued by 北京市气象台, via QWeather.')
     assert template(case('weather-3-zh')['record'], 'zh').body.endswith('经和风天气发布。出发前请再看一眼最新预警。')
@@ -100,7 +101,7 @@ def test_kinds_computed_on_the_phone_have_no_server_words():
 
 # --- check: what a written text may not do -------------------------------------------------------------------------
 @pytest.mark.parametrize('case_id,body,reason', [
-    ('closed-1-zh', '你12月14日要去中国科学技术馆，那天闭馆，开馆时间是 9:30。', 'number'),        # a fact not in the record
+    ('closed-1-zh', '你12月14日要去故宫博物院，那天闭馆，开馆时间是 9:30。', 'number'),        # a fact not in the record
     ('closed-1-en', 'It is closed on Dec 14; tickets cost 60 yuan.', 'number'),
     ('booking-1-zh', '12月19日的门票20:00开放预约，也可以顺路去长城。', 'place'),                  # a place not in the record
     ('booking-1-en', 'Tickets open at 20:00. The Great Wall is nearby.', 'place'),
@@ -168,7 +169,7 @@ def test_shape_is_checked():
 # --- render -------------------------------------------------------------------------------------------------------
 def test_render_keeps_a_passing_text_and_falls_back_to_the_template():
     c = case('closed-1-zh')
-    good = written(c, body='12月14日中国科学技术馆闭馆，换一天去吧。')
+    good = written(c, body='12月14日故宫博物院闭馆，换一天去吧。')
     assert render(c['record'], 'zh', name=c['name'], known_names=KNOWN, written=good) == (good, rt.MODEL)
     bad = written(c, body='已为你改到12月15日。')
     fixed = template(c['record'], 'zh', name=c['name'])
@@ -177,3 +178,87 @@ def test_render_keeps_a_passing_text_and_falls_back_to_the_template():
     assert fixed.record('zh', rt.TEMPLATE) == {
         'language': 'zh', 'title': fixed.title, 'body': fixed.body, 'by': 'template',
         'actions': [{'action': a, 'label': label} for a, label in fixed.actions]}
+
+
+# --- review of PR #3003 (9fc5c46a3): what a model is likely to write ------------------------------------------------
+@pytest.mark.parametrize('case_id,body', [
+    ('last-unverified-1-zh', '末班２３:００，来得及。'),                       # full-width digits
+    ('last-unverified-1-zh', '末班车晚上十一点，记得早点走。'),                 # Chinese numerals
+    ('last-unverified-1-zh', '路上大概二十分钟。'),
+    ('last-unverified-1-zh', '末班大概 22:20，留出时间。'),                     # buffer 20 and 22 from the facts
+    ('last-unverified-1-zh', '末班大概 22:30，别耽搁。'),                       # the departure time said as the last one
+    ('last-unverified-1-en', 'The last train is at eleven.'),
+    ('last-unverified-1-en', 'The last train leaves around 22:30.'),
+    ('booking-1-zh', '北京时间 12月12日 19:00 开放预约。'),                      # 19 is in the visit day, not a time
+    ('booking-1-zh', '每天8点放票。'),                                         # 8 only from +08:00
+    ('booking-1-zh', '提前一天晚上8点放票。'),
+    ('weather-3-zh', '阵风8级，出门小心。'),
+    ('closed-1-zh', '12月14日（周二）闭馆。'),                                  # another weekday than the record's
+    ('closed-1-en', 'Closed on Tuesday 14 Dec.'),
+    ('closed-1-en', 'Opens again at noon.'),
+])
+def test_numbers_the_record_does_not_hold_however_written(case_id, body):
+    c = case(case_id)
+    assert 'number' in check(written(c, body=body), c['record'], c['language'], **args(c))
+
+
+@pytest.mark.parametrize('case_id,body', [
+    ('booking-1-zh', '已为您预约好12月19日的门票。'),
+    ('booking-1-zh', '帮您订好了12月19日的门票。'),
+    ('closed-1-zh', '已经给你挪到周二了。'),
+    ('booking-1-zh', '已设置提醒，前一天晚上提醒你。'),
+    ('closed-1-zh', '我来帮你换一天。'),
+    ('closed-1-en', 'I’ve booked another day for you.'),
+    ('closed-1-en', 'Your visit is now rescheduled.'),
+    ('booking-1-en', 'Your tickets are booked.'),
+    ('booking-1-en', 'Booking confirmed for 19 Dec.'),
+    ('booking-1-en', "We'll set a reminder for you."),
+    ('booking-1-en', "You're all set."),
+])
+def test_saying_it_was_done_for_them_however_written(case_id, body):
+    c = case(case_id)
+    assert 'done_for_you' in check(written(c, body=body), c['record'], c['language'], **args(c))
+
+
+@pytest.mark.parametrize('case_id,body', [
+    ('booking-1-zh', '12月19日的门票12月12日 20:00 开放预约，已开放后请尽快预约。'),
+    ('closed-1-zh', '你12月14日（周一）要去故宫博物院，那天闭馆，能换一天就换一天。'),
+    ('closed-1-zh', '12月14日星期一闭馆。'),
+    ('closed-1-en', 'Closed on Mon, 14 Dec. Pick another day if you can.'),
+    ('booking-1-en', 'Tickets for 19 Dec open on 12 Dec at 20:00 Beijing time.'),
+    ('last-unverified-1-zh', '你12月14日 22:30 从后海酒吧街出发，末班时间没核实，出发前确认或者打车。'),
+])
+def test_ordinary_rewrites_pass(case_id, body):
+    c = case(case_id)
+    assert check(written(c, body=body), c['record'], c['language'], **args(c)) == []
+
+
+@pytest.mark.parametrize('actions', [
+    (('mute_kind', '知道了'),),                     # mutes while saying "got it"
+    (('mute_kind', '别再提醒'),),                   # mute, set and open keep the App's own words
+    (('set_reminder', '提醒一下'),),
+    (('dismiss', '这类不再提醒'),),                 # another action's App words
+    (('dismiss', 'OK'),),                          # a Chinese card's button in Chinese
+])
+def test_a_button_says_what_it_does(actions):
+    c = case('closed-1-zh')
+    assert 'action' in check(written(c, actions=actions), c['record'], 'zh', **args(c))
+
+
+def test_a_full_width_link_is_a_link():
+    c = case('closed-1-zh')
+    assert 'link' in check(written(c, body='详情见 cstm．org．cn 。'), c['record'], 'zh', **args(c))
+
+
+@pytest.mark.parametrize('name,shown', [
+    ('故宫博物院\n门票要提前订', '故宫博物院'),
+    ('上午先去故宫博物院然后去景山公园看全景最后去北海', None),
+    ('', None), (None, None),
+])
+def test_a_long_or_multi_line_item_name_stays_off_the_card(name, shown):
+    assert rt.card_name(name, 'zh') == shown
+    c = case('closed-1-zh')
+    fixed = template(c['record'], 'zh', name=name)
+    assert '\n' not in fixed.title and len(fixed.title) <= rt.LIMITS['zh'][0]
+    assert fixed.title.startswith(shown or '这个景点')
+    assert check(fixed, c['record'], 'zh', name=name, known_names=KNOWN) == []
