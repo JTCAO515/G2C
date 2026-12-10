@@ -92,6 +92,9 @@ def call(name, arguments, ctx):
     run.event('effect_committed', LioToolProgress(key, None).effect())
     data = json.loads(''.join(pieces))
     if registration == 'place' and data.get('provider_code') == '10012':
+        # As the old chain (#2878): the RUN fails, but not silently; the supplier code and the tool name only, never
+        # the key, the request or the traveler's words.
+        _audit.warning('LIO_TOOL_PROVIDER_DENIED run_id=%s code=10012 tool=%s', run.binding.run_id, name)
         raise ProviderFailed('place service permission denied; operator action required')
     result, sources = _project(key, registration, data, arguments_text, ctx.chinese)
     body = dict(results=[dict(index=0, name=name, tool=registration, result=result)])
@@ -99,6 +102,22 @@ def call(name, arguments, ctx):
     if next_step is not None:
         body['next_step'] = next_step
     return ToolResult(canonical(body).decode(), sources=sources)
+
+
+def query(name, arguments, ctx):
+    """What `call(name, arguments, ctx)` would send, normalised: (registration, canonical arguments as sorted JSON), the
+    same value lio_harness_host.WorkerTools.query gives for the model's raw call (#2814 review R-4). Two calls that
+    differ only in how the model wrote the same lookup give the same value, so the loop meters them once. None when
+    `call` would send nothing: no confirmed city for a city tool, or arguments the codec refuses."""
+    from cj_agent.provider import ProviderUnknown
+    from .real_services import canonical_tool
+    if name in tools.CITY_TOOLS and ctx.city is None:
+        return None
+    try:
+        registration, sent = canonical_tool(name, json.dumps(arguments), city=ctx.city)
+    except (ProviderUnknown, ValueError, KeyError, TypeError, StopIteration):
+        return None
+    return registration, json.dumps(sent, sort_keys=True, ensure_ascii=False, default=str)
 
 
 def _project(key, name, data, arguments, chinese):

@@ -265,8 +265,13 @@ def _mask_once(text):
     return ''.join(out)
 
 
+def _whole(text):
+    """A lone surrogate (MESSAGE takes one) becomes U+FFFD: the card must be writable as UTF-8 (review of #3005)."""
+    return ''.join('\ufffd' if 0xD800 <= ord(ch) <= 0xDFFF else ch for ch in text)
+
+
 def ask_card(request, route):
-    return ShowCard('ask', CARD_ZH[route.intent.key], CARD_GLOSS[_language(request)], masked(request.text.strip()))
+    return ShowCard('ask', CARD_ZH[route.intent.key], CARD_GLOSS[_language(request)], masked(_whole(request.text).strip()))
 
 
 def fallback(route):
