@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, COMPARISON_JURY, GEMINI_ARGON, GEMINI_CARBON, GPT_ASTRA, JUDGE_MODELS, QWEN_MAX, REPORT_REVIEWERS, modelRole, permitted } from '../lib/model-policy.ts';
+import { ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, COMPARISON_JURY, GEMINI_ARGON, GEMINI_CARBON, GPT_ASTRA, JUDGE_MODELS, comparisonJudges, QWEN_MAX, REPORT_REVIEWERS, modelRole, permitted } from '../lib/model-policy.ts';
 import { arkEndpoints, googleThinkingLevel, languageModel, modelAllowed, providerReady, thinkingFields, thinkingMode } from '../lib/providers.ts';
 
 test('ARK_ENDPOINTS maps model names to endpoints', () => {
@@ -86,6 +86,10 @@ test('Claude Opus 5.5 and Qwen 4 Max hold every evaluator role, GPT-6.2 Astra on
   // Controlled comparisons keep the two judges every earlier comparison round had.
   assert.deepEqual([...COMPARISON_JURY], [CLAUDE_OPUS, QWEN_MAX]);
   assert.ok(COMPARISON_JURY.every((model) => JUDGE_MODELS.includes(model)));
+  // GPT scores comparison rounds when it can; without it the round still runs; without Claude or Qwen it is no comparison.
+  assert.deepEqual(comparisonJudges([GPT_ASTRA, QWEN_MAX, CLAUDE_OPUS]), [CLAUDE_OPUS, QWEN_MAX, GPT_ASTRA]);
+  assert.deepEqual(comparisonJudges([QWEN_MAX, CLAUDE_OPUS]), [CLAUDE_OPUS, QWEN_MAX]);
+  assert.equal(comparisonJudges([CLAUDE_OPUS, GPT_ASTRA]), null);
   assert.equal(modelRole('distill'), 'answer');
   assert.equal(permitted(GEMINI_ARGON, 'judge'), false);
   assert.ok(permitted(CLAUDE_OPUS, 'judge') && permitted(QWEN_MAX, 'judge'));

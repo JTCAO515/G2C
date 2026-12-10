@@ -1,6 +1,6 @@
 // The loop. One tick, within its time budget and the daily round limit: write new questions when the pool runs low,
 // play rounds (the live Lio, its prompt variants and the harness experiments that target the question answer it;
-// code checks run; both judges score blind and each writes an improved answer), and every few rounds let a reflector
+// code checks run; every judge scores blind and each writes an improved answer), and every few rounds let a reflector
 // propose a better whole prompt, which then competes too.
 import type { ModelMessage } from 'ai';
 import { CONVERSATION_RUBRIC, formatStats, promptForbids, runConversationChecks, ruleRate, type QuestionChecks } from './checks';
@@ -15,7 +15,7 @@ import { benchmarkConclusion, matrixEvidence, readMatrix, saveMatrix, type Matri
 import { QUESTION_EVIDENCE } from './question-evidence';
 import { answerQuality } from './model-scorecard';
 import { COMPARISON_MAX_ATTEMPTS, COMPARISON_REPEATS } from './paired-evidence';
-import { AUTHOR_MODELS, COMPARISON_JURY, JUDGE_MODELS } from './model-policy';
+import { AUTHOR_MODELS, comparisonJudges } from './model-policy';
 import { finishWork, publishWork } from './runtime-status';
 import { available, callModel, callsToday, chinaDates, fakeMode, roundMode, parseJsonObject, pausedModels, vendorOf } from './models';
 import { contestantSystem, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser, scoreDims } from './prompts';
@@ -358,8 +358,8 @@ export async function runRound(question: Question, settings: Settings): Promise<
   const playable = (model: string) => available(model) && underLimit(model) && !paused.has(model);
   const eligibleJudges = settings.judges.filter((m) => available(m, 'judge') && underLimit(m) && !paused.has(m));
   // Controlled rounds are isolated: one baseline, the chosen variants, the comparison jury and every other judge free.
-  const comparison = question.comparison_report && COMPARISON_JURY.every((model) => eligibleJudges.includes(model))
-    ? question.comparison_report : null;
+  const comparisonJury = question.comparison_report ? comparisonJudges(eligibleJudges) : null;
+  const comparison = comparisonJury ? question.comparison_report : null;
   const contestants = (await q<Contestant>(
     `select c.* from contestants c left join harness_items i on i.id = c.harness_item
      where c.enabled and c.grp = 'prod'
@@ -370,8 +370,7 @@ export async function runRound(question: Question, settings: Settings): Promise<
   if (!contestants.length || (comparison && !contestants.some((c) => c.id === LIVE_ID))) {
     throw new Error('没有能上场的现役选手（检查 DeepSeek 密钥、余额和每日上限）');
   }
-  const judges = comparison ? JUDGE_MODELS.filter((model) => eligibleJudges.includes(model))
-    : pickJudges({ ...settings, judges: eligibleJudges });
+  const judges = comparisonJury ?? pickJudges({ ...settings, judges: eligibleJudges });
   if (!judges.length) throw new Error('没有能用的评委（检查 Claude、千问和 GPT 的密钥、余额和每日上限）');
   return playEvaluationRound(question, settings, contestants, judges, newId('r'));
 }

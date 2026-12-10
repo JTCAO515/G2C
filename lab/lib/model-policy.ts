@@ -18,6 +18,10 @@ export const JUDGE_MODELS: readonly string[] = [CLAUDE_OPUS, QWEN_MAX, GPT_ASTRA
 // Controlled harness comparisons need these two judges on both answers of a pair (a third may also score). Kept at
 // the two judges every earlier comparison round had, so experiments already running keep their paired rounds.
 export const COMPARISON_JURY: readonly string[] = [CLAUDE_OPUS, QWEN_MAX];
+/** The judges of a controlled comparison round, or null when the comparison jury is not all available. */
+export function comparisonJudges(eligible: readonly string[]): string[] | null {
+  return COMPARISON_JURY.every((model) => eligible.includes(model)) ? JUDGE_MODELS.filter((model) => eligible.includes(model)) : null;
+}
 export const AUTHOR_MODELS: readonly string[] = [CLAUDE_OPUS, QWEN_MAX];
 export const REPORT_REVIEWERS: readonly string[] = [CLAUDE_OPUS, QWEN_MAX];
 // A new value resets the judge and author lists saved in the settings to the ones above.

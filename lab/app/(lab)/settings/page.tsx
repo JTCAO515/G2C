@@ -96,7 +96,7 @@ export default async function SettingsPage() {
 
       <h2>运行参数</h2>
       <form action={updateSettings} className="card grid" style={{ gap: 10 }}>
-        <p className="small muted">评委固定为 {settings.judges.join('、')}，两位都评每一份回答；出题、改提示词和写报告也由这两位轮流担任。</p>
+        <p className="small muted">评委固定为 {settings.judges.join('、')}，每位都评每一份回答；出题、改提示词和写报告只由 Claude 和千问轮流担任（GPT 只当评委）。</p>
         <div className="row">
           <label className="field">每天最多跑几轮（每轮一道题）<input type="number" name="dailyRounds" defaultValue={settings.dailyRounds} /></label>
           <label className="field">评委模型每天最多调用（每家）<input type="number" name="dailyCallLimit" defaultValue={settings.dailyCallLimit} /></label>

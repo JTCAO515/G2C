@@ -82,7 +82,7 @@ export function comparisonFinding(row: QuestionPair | undefined, change?: Change
   if (isInjectChange(change) && row.triggered === 0 && !change?.base) return '先补齐这类问法的触发条件，再比较注入文案。';
   if (row.red_lines > row.base_red_lines) return '出现更多红线失败，先修正原答中的违规内容。';
   if (row.accuracy_delta !== null && row.accuracy_delta < 0) return '准确性下降，先核对原答中的事实和限定条件。';
-  if (row.judge_splits * 2 >= row.n) return '两位裁判经常意见相反，先核对双方引用的原句。';
+  if (row.judge_splits * 2 >= row.n) return '裁判经常意见相反，先核对各方引用的原句。';
   if (row.delta !== null && row.delta >= 3) return '质量有改善信号，保留为候选，用新题复验。';
   if (row.delta !== null && row.delta <= -3) return '质量下降，按原答和评语收窄或撤回改动。';
   return '质量差小于 3 分，先看具体答复和裁判分歧。';
