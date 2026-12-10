@@ -210,6 +210,34 @@ class Answered(unittest.TestCase):
         run('What should I wear to a temple?', first)
         self.assertEqual(first.histories[0][2], {})
 
+    def test_the_reply_cards_are_one_lio_show_effect_after_the_sources_and_before_the_text(self):
+        """#2836 LIO-answer-rich.2: the host shows cards (Ports.shows_cards) and writes them once, as `cards.effect`
+        makes them, after the sources and before the text; a reply whose cards all fail the catalogue writes none."""
+        from cj_api.lio_harness import cards
+        from cj_api.lio_harness.data import Reply, ShowCard, Source, TurnResult
+        seen = []
+        ask = ShowCard('ask', '您好！能请您帮帮我吗？', 'Show this card to someone nearby.', 'Where is exit A?')
+        source = Source('k', 'Shanghai Metro', 'https://www.shmetro.com/', '2026-12-01')
+
+        def answered(shown):
+            def handle(request, ports):
+                seen.append(ports.shows_cards)
+                return TurnResult('reply', Reply('Ask at the gate.', (source,), shown), trace={'outcome': 'answered'})
+            return handle
+        worker = Worker([])
+        with mock.patch.object(host, 'handle_turn', answered((ask, ShowCard('ask', '', 'g')))):
+            run('Where is exit A?', worker)
+        kinds = [kind for kind, _ in worker.events]
+        self.assertEqual(kinds, ['effect_committed', 'effect_committed', 'text_delta', 'completed'])
+        self.assertTrue(worker.events[0][1].startswith('lio_source:'))
+        self.assertEqual(worker.events[1][1], cards.effect((ask,)))
+        self.assertEqual(cards.wire(worker.events[1][1])['cards'], [dict(kind='ask', zh=ask.zh, gloss=ask.gloss, original=ask.original)])
+        none = Worker([])
+        with mock.patch.object(host, 'handle_turn', answered((ShowCard('ask', '', 'g'),))):
+            run('Where is exit A?', none)
+        self.assertFalse(any(value.startswith('lio_show:') for _, value in none.events))
+        self.assertEqual(seen, [True, True])
+
     def test_fact_card_sources_are_written_before_the_text(self):
         worker = Worker(['Book ahead on the official site.'])
         run('Is the Forbidden City worth it?', worker)
