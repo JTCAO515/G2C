@@ -134,6 +134,9 @@ private var developmentHostEnvironment: [String: String] {
     let lioTransportRelay: LioTransportRelayClient?
     let lioRoadbookRelay: LioRoadbookRelayClient?
     let lioMenuRelay: LioMenuRelayClient?
+    let lioJourney: LioJourneyClient?
+    /// A-8 (#2852): TRIP-REMINDERS.1. nil while `G2CRemindersEnabled` is off, so nothing asks the route.
+    let lioTripReminders: LioTripReminderClient?
     #endif
     let messages: DevelopmentMessageHost
     #if DEBUG
@@ -260,6 +263,13 @@ private var developmentHostEnvironment: [String: String] {
         // MENU.1 replies are capped at 256 KB by the client; the menu photo is the request body.
         lioMenuRelay = LioMenuRelayClient.internalBeta(endpoint: endpoint, isCurrent: relaySessionIsCurrent,
                                                        bearer: relayBearer)
+        // TRIP-REMINDERS.1 (A-8 #2852): none while `G2CRemindersEnabled` is off.
+        lioTripReminders = LioTripReminderClient.internalBeta(endpoint: endpoint, isCurrent: relaySessionIsCurrent,
+                                                              bearer: relayBearer)
+        // JOURNEY@1 (#2644): replies carry a whole Trip; the client caps them at 4.5 MB.
+        lioJourney = LioJourneyClient.internalBeta(
+            endpoint: endpoint, owner: .init(environment: configuration.environmentID, account: configuration.accountID),
+            isCurrent: relaySessionIsCurrent, bearer: relayBearer)
         if tripEditingProfile != nil {
             lioTripLibrary = LioTripLibrary(list: {
                 var rows: [StructuredTripSummary] = []
@@ -916,8 +926,6 @@ private var developmentHostEnvironment: [String: String] {
     let lioTripHistory: LioTripHistoryClient
     let lioMemoryActions: LioMemoryActionsClient
     let lioMemoryConsent: LioMemoryConsentClient
-    /// #1994: the Undo of an automatic save (does nothing unless `G2CAutosaveUndoEnabled`).
-    let lioTripUndo: LioTripUndoClient
     /// #1723 PR-2: reads a chat plan's places before saving (does nothing unless `G2CChatTripPlacesEnabled`).
     let lioChatTripPlaces: LioChatTripPlaces
     let lioTranslationHistory: LioTranslationHistory
@@ -1019,7 +1027,6 @@ private var developmentHostEnvironment: [String: String] {
         lioTripHistory = LioTripHistoryClient(timeline: lioClient, recovery: recovery, scope: scope, lease: lease)
         lioMemoryActions = LioMemoryActionsClient(timeline: lioClient, recovery: recovery, scope: scope, lease: lease)
         lioMemoryConsent = LioMemoryConsentClient(timeline: lioClient)
-        lioTripUndo = LioTripUndoClient(timeline: lioClient)
         lioChatTripPlaces = .signed(lioClient)
         #endif
         let betaRead = configuration.endpoint.host == "api-beta.go2china.space"
@@ -1268,6 +1275,38 @@ private var developmentHostEnvironment: [String: String] {
         }
     }
 
+    #if G2C_DEMO_BETA
+    /// #2854 (A-10): the offline view's folder for the sign-in the App could not reach (never one the server refused).
+    /// Read only: it does not activate the session, create a folder or contact a server. Nil when the switch is off or
+    /// the account has no folder on this phone.
+    func lioOfflineAccount() -> LioOfflineAccount? {
+        guard LioOfflineModeFeature.enabledInBuild,
+              let (configuration, expiry) = accounts.unreachableSignIn({ material in
+                  try self.sessionInputs(material).map { inputs in
+                      (inputs.configuration, try material.withBytes { try DemoInviteSession.decode($0, now: Date()).grant.expiry })
+                  }
+              }),
+              let support = try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                                                         appropriateFor: nil, create: false) else { return nil }
+        let directory = support.appendingPathComponent("G2CDevelopmentMessages", isDirectory: true)
+            .appendingPathComponent(configuration.environmentID.uuidString, isDirectory: true)
+            .appendingPathComponent(configuration.accountID.uuidString, isDirectory: true)
+            .resolvingSymlinksInPath()
+        var isDirectory: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: directory.path, isDirectory: &isDirectory), isDirectory.boolValue else {
+            return nil
+        }
+        let environment = configuration.environmentID, account = configuration.accountID
+        return LioOfflineAccount(messageDirectory: directory, accountID: account.uuidString, availableUntil: expiry,
+                                 isCurrent: { [weak self] in
+            guard let self, let now = self.accounts.unreachableSignIn({ try self.sessionInputs($0)?.configuration }) else {
+                return false
+            }
+            return now.environmentID == environment && now.accountID == account
+        })
+    }
+    #endif
+
     func localMedicalCardStorage() -> LocalMedicalCardStorage? {
         let scope = localSupportDraftScope
         guard case .account(let environment, let account) = scope, let trip,
@@ -1309,6 +1348,12 @@ private var developmentHostEnvironment: [String: String] {
         defer { accounts.signOut() }
         let scope = try supportScopeForSignOut()
         var medicalCardFailed = false
+        if case .account(_, let account) = scope {
+            // A-8 (#2852, #1790): this account's reminders on this phone, waiting and shown. Read asynchronously
+            // and in the background; a failure leaves them for the next sign-in's sync, which clears what is off.
+            let reminders = account.uuidString
+            Task { try? await LioAttractionReminderPurge.signOut(account: reminders, in: LioSystemReminderNotifications()) }
+        }
         if case .account(let environment, let account) = scope {
             do { try medicalCardVault.clear(.init(environment: environment, account: account)) }
             catch { medicalCardFailed = true }
@@ -2068,6 +2113,11 @@ private func developmentCleanupHash(_ value: Data) -> String {
                 let reminders = LioAttractionReminderScope(account: scope.account.uuidString)
                 try LioAttractionReminderPurge.erase(reminderSnapshot, of: reminders, in: LioSystemReminderNotifications())
                 reminderSnapshot = reminderSnapshot?.withoutSightReminders(of: reminders)
+                LioAttractionReminderPurge.forgetServerRecords(account: scope.account.uuidString)
+                // A-8 (#2852): and the sight booking reminders set before #1922, which carry no account segment.
+                // Notifications on this phone only.
+                try LioAttractionReminderPurge.eraseLegacy(reminderSnapshot, in: LioSystemReminderNotifications())
+                reminderSnapshot = reminderSnapshot?.withoutLegacySightReminders()
             }
         #endif
         default: try stores.eraseFiles(for: target)
@@ -2114,7 +2164,13 @@ private func developmentCleanupHash(_ value: Data) -> String {
                     reminderSnapshot = snapshot.withoutSightReminders(of: reminders)
                     throw LioAttractionReminderPurge.Failure.stillPresent
                 }
+                if let snapshot = reminderSnapshot, !snapshot.legacySightReminders.isEmpty {
+                    try LioAttractionReminderPurge.eraseLegacy(snapshot, in: LioSystemReminderNotifications())
+                    reminderSnapshot = snapshot.withoutLegacySightReminders()
+                    throw LioAttractionReminderPurge.Failure.stillPresent
+                }
                 try LioAttractionReminderPurge.requireAbsent(reminderSnapshot, of: reminders)
+                try LioAttractionReminderPurge.requireLegacyAbsent(reminderSnapshot)
             }
         #endif
         default: try layout.requireEmpty(for: target)
@@ -2282,7 +2338,19 @@ private func developmentCleanupHash(_ value: Data) -> String {
         let reminders = LioAttractionReminderScope(account: manifest.scope.account.uuidString)
         let snapshot = await LioAttractionReminderPurge.read(LioSystemReminderNotifications())
         try check()
-        do { try LioAttractionReminderPurge.requireAbsent(snapshot, of: reminders) } catch { throw CleanupFailure.unavailable }
+        do {
+            try LioAttractionReminderPurge.requireAbsent(snapshot, of: reminders)
+            try LioAttractionReminderPurge.requireLegacyAbsent(snapshot)
+        } catch {
+            // A-8 (#2852): the native cleanup does not run again once confirmed, so whatever is still listed here
+            // (a reminder that went off between the read and the removal, or old sight reminders left by a build
+            // from before A-8 that ran the cleanup) is removed now, and the next pass reads again before the
+            // receipt. The same scope as the cleanup step: this account's prefix and the ones without a segment.
+            let notifications = LioSystemReminderNotifications()
+            try? LioAttractionReminderPurge.erase(snapshot, of: reminders, in: notifications)
+            try? LioAttractionReminderPurge.eraseLegacy(snapshot, in: notifications)
+            throw CleanupFailure.unavailable
+        }
         #endif
     }
 

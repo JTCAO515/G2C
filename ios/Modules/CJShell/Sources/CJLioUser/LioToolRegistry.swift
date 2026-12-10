@@ -357,14 +357,12 @@ enum LioToolRegistry {
             if !context.aiProcessingAllowed {
                 LioAIOffNotice(language: context.language)
             } else if let menuService = context.menuService {
-                // Server memory is not read by Tools; the show-card allergies saved on this device are ticked (#1739).
-                LioMenuOrderView(language: context.language, service: menuService, memoryNotes: nil,
-                                 needs: context.travelProfile().profile.menuNeeds)
+                LioMenuOrderView.inTools(context, service: menuService)
             }
             #endif
         },
         LioToolEntry(.payment, symbol: "wallet.pass",
-                     name: ("Payment Setup Guide", "支付开通指南"),
+                     name: ("Payment setup guide", "支付开通指南"),
                      summary: ("Set up Alipay and Weixin Pay", "开通支付宝和微信支付"), placement: .routeOnly) { context, _ in
             #if os(iOS)
             LioPaymentGuideView(language: context.language)

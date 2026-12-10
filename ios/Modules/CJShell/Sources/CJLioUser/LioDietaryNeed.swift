@@ -54,12 +54,13 @@ enum LioDietaryNeed: String, Sendable, CaseIterable, Hashable {
         }
     }
 
-    /// The Chinese sentence to show staff.
+    /// The Chinese sentence to show staff. The halal and vegetarian show cards say the same (#2853, wording JT
+    /// approved 2026-12-10), so a change here changes both.
     var staffSentenceZH: String {
         switch self {
         case .noSpicy: "请不要放辣椒。"
-        case .halal: "我只吃清真食品，请不要放猪肉和酒。"
-        case .vegetarian: "我吃素，请不要放肉，也不要用肉汤。"
+        case .halal: "我只吃清真食品，请不要放猪肉和酒，也请不要用猪油。"
+        case .vegetarian: "我吃素，请不要放肉、鱼和海鲜，也不要用肉汤和猪油。"
         case .noPork: "我不吃猪肉。"
         case .noBeef: "我不吃牛肉。"
         case .noAlcohol: "请不要放酒。"
@@ -72,8 +73,8 @@ enum LioDietaryNeed: String, Sendable, CaseIterable, Hashable {
     var staffSentenceEN: String {
         switch self {
         case .noSpicy: "No chilli, please."
-        case .halal: "I only eat halal food: no pork or alcohol, please."
-        case .vegetarian: "I'm vegetarian: no meat or meat broth, please."
+        case .halal: "I only eat halal food: no pork, lard or alcohol, please."
+        case .vegetarian: "I'm vegetarian: no meat, fish, seafood, meat broth or lard, please."
         case .noPork: "I don't eat pork."
         case .noBeef: "I don't eat beef."
         case .noAlcohol: "No alcohol in the food, please."

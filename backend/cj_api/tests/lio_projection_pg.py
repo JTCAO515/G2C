@@ -23,10 +23,13 @@ import local_history_pg as harness
 import dev_auth,local_run_context,run_worker
 
 
-def exercise(root,conninfo,*,preference=None,locale='en',stored_text=None,extra_preference=None,dispatch_check=False):
+def exercise(root,conninfo,*,preference=None,locale='en',stored_text=None,extra_preference=None,dispatch_check=False,
+             extra_subjects=()):
     root.mkdir(mode=0o700)
     subject='m4-synthetic-projection-owner' if dispatch_check else 'projection-owner'
-    subjects=frozenset({subject,'projection-foreign'})
+    # extra_subjects: more invited accounts, provisioned like the owner, for a dispatch check that needs an account
+    # with no history of its own (lio_harness_pg); none by default.
+    subjects=frozenset({subject,'projection-foreign',*extra_subjects})
     auth=root/'auth';dev_auth.init(auth,subjects)
     path=root/'connection.json';path.write_text(json.dumps(json.loads(conninfo.read_bytes())))
     meter=root/'meter.json';now=int(time.time())
@@ -167,6 +170,10 @@ def exercise(root,conninfo,*,preference=None,locale='en',stored_text=None,extra_
             assert any(item['text']==stored_text and item['slot']=='lodging.style'
                 and (item['source_id'],item['source_version'],item['version'])==saved_source
                 for packet in packets for item in packet['items']),packets
+            if extra_preference is None:
+                # R-0 #2660: memory commands on the same signed store, after this preference was remembered.
+                from lio_memory_commands_pg import check_commands
+                check_commands(api,headers,worker,model,model_inputs,database,scope,locale)
             if extra_preference is not None:
                 assert all(item['slot']!='travel.interests'for packet in packets for item in packet['items']),packets
                 old_interest,=(t for t in tags if t['text']==extra_preference)
@@ -204,6 +211,12 @@ if __name__=='__main__':
     harness.main()
     from lio_history_visibility_pg import check_history
     with patch('lio_dispatch_concurrency_pg.check_dispatch', check_history):
+        harness.main()
+    from lio_memory_mask_pg import check_mask
+    # P-3 (#2643) needs a second remembered slot; extra_preference only adds it when no preference flow runs.
+    harness.exercise=lambda auth,conninfo:exercise(auth.parent/'lio-projection',conninfo,dispatch_check=True,
+                                                   extra_preference='second slot only')
+    with patch('lio_dispatch_concurrency_pg.check_dispatch', check_mask):
         harness.main()
     for locale,preference,stored_text in (
             ('en','I prefer luxury hotels.','I prefer luxury hotels.'),

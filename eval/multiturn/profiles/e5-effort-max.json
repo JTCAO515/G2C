@@ -1,0 +1,7 @@
+{
+ "id": "e5-effort-max",
+ "extends": "hk-live",
+ "description": "E-5 #2650：香港现役开关组，但每次 DeepSeek 作答都用 max 思考档（只在评测进程内替换 cj_agent.lio_thinking.effort），用于按意图比较思考档。",
+ "thinking_effort": "max",
+ "env": {}
+}

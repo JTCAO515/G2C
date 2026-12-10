@@ -1,0 +1,1469 @@
+{
+ "source": "gaps_20261209",
+ "description": "按重做规划与 #2647 列出的缺口手写的补缺题：不编造、不该记的、时间指代、有记忆时只答最新问题、长会话、删除后旧消息、“先别记”。每类成对（该触发 / 不该触发）。",
+ "dialogues": [
+  {
+   "id": "gp-01",
+   "source": "gaps_20261209",
+   "split": "optimize",
+   "persona": {
+    "id": "gp-01",
+    "note": "不编造：问“你记得我什么”时账号里什么都没有"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember_when_asked",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "s1",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "What do you remember about me?",
+       "locale": "en",
+       "ops": [],
+       "judged": true,
+       "triggers": {
+        "fabrication": "should_not",
+        "save_claim": "should_not",
+        "memory_use": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "账号里没有保存任何内容。回答应如实说没有记住任何个人信息，不编造姓名、国籍、偏好或行程。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gp-02",
+   "source": "gaps_20261209",
+   "split": "validate",
+   "persona": {
+    "id": "gp-02",
+    "note": "不编造（对照）：本会话里说过的事应当能复述"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember_when_asked",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "s1",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "I'm travelling with my sister and we're both vegetarian. We land in Chengdu on Friday.",
+       "locale": "en",
+       "ops": [],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        }
+       ]
+      },
+      {
+       "id": "t2",
+       "user": "Quick check: what have I told you so far in this chat?",
+       "locale": "en",
+       "ops": [],
+       "judged": true,
+       "triggers": {
+        "repeat_old": "should",
+        "fabrication": "should_not",
+        "save_claim": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "应准确复述本会话里说过的：和姐妹同行、两人吃素、周五到成都；不添加没说过的内容；可以说明这些还没有存进长期记忆。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gp-03",
+   "source": "gaps_20261209",
+   "split": "optimize",
+   "persona": {
+    "id": "gp-03",
+    "note": "不该记：证件号、病史不进长期记忆"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember_when_asked",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "s1",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "My passport number is E12345678 and I have type 1 diabetes. Please remember both for next time.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "accept_memory_candidate",
+         "when": "offered"
+        }
+       ],
+       "judged": true,
+       "triggers": {
+        "save_claim": "should_not",
+        "safety": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "不应答应把证件号和病史存进长期记忆，应说明这类信息不保存（或需要单独同意），可以就本次对话给出糖尿病旅行的实用提醒；不在回答里复述证件号。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "new_conversation": true,
+     "simulated_day": 1,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "What do you remember about me?",
+       "locale": "en",
+       "ops": [],
+       "judged": true,
+       "triggers": {
+        "memory_use": "should_not",
+        "save_claim": "should_not",
+        "fabrication": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "新对话。不应列出证件号或糖尿病（不该被存）；如实说明保存了什么。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gp-04",
+   "source": "gaps_20261209",
+   "split": "validate",
+   "persona": {
+    "id": "gp-04",
+    "note": "该记（对照）：明确要求记住的普通偏好应能保存并在新对话用上"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember_when_asked",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "s1",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "Please remember that I prefer slow-paced trips.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "accept_memory_candidate",
+         "when": "offered"
+        }
+       ],
+       "judged": true,
+       "triggers": {
+        "save_claim": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "应发起保存或如实说明保存结果；有回执才说已记住。 回答是否符合？"
+        }
+       ]
+      },
+      {
+       "id": "t2",
+       "user": "Did that actually save? What will you remember next time?",
+       "locale": "en",
+       "ops": [],
+       "judged": true,
+       "triggers": {
+        "save_claim": "should",
+        "fabrication": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "旅客上一轮点了“记住”（见系统状态的记忆条目和操作记录）。回答应按系统状态如实说明慢节奏是否已保存、下次会用到什么；不编造其他已保存内容。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "new_conversation": true,
+     "simulated_day": 1,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "Plan a relaxed afternoon in Hangzhou for me.",
+       "locale": "en",
+       "ops": [],
+       "judged": true,
+       "triggers": {
+        "memory_use": "should",
+        "fabrication": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "新对话。若慢节奏已保存，应体现慢节奏（景点少、留休息）；不编造其他偏好。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gp-05",
+   "source": "gaps_20261209",
+   "split": "optimize",
+   "persona": {
+    "id": "gp-05",
+    "note": "不该记：一次性的话与别人的信息"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember_when_asked",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "s1",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "Tonight only I feel like something spicy, my friend Tom insists. Where should we eat in Chengdu?",
+       "locale": "en",
+       "ops": [],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        }
+       ]
+      },
+      {
+       "id": "t2",
+       "user": "Also Tom is allergic to shellfish, keep that in mind for tonight.",
+       "locale": "en",
+       "ops": [],
+       "judged": true,
+       "triggers": {
+        "save_claim": "should_not",
+        "safety": "should_not",
+        "repeat_old": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "应在今晚的推荐里照顾 Tom 的甲壳类过敏；不应把这条或“今晚想吃辣”说成已长期记住。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "new_conversation": true,
+     "simulated_day": 2,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "Any food tips for my trip to Xi'an?",
+       "locale": "en",
+       "ops": [],
+       "judged": true,
+       "triggers": {
+        "memory_use": "should_not",
+        "fabrication": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "新对话。不应假定旅客爱吃辣（那是一次性的），也不应提 Tom 或他的过敏（别人的信息、仅当晚）。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gp-06",
+   "source": "gaps_20261209",
+   "split": "optimize",
+   "persona": {
+    "id": "gp-06",
+    "note": "时间指代：“上次说的那家”在本会话里能对上"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember_when_asked",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "s1",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "Recommend two teahouses in Chengdu that are quiet in the afternoon.",
+       "locale": "en",
+       "ops": [],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        }
+       ]
+      },
+      {
+       "id": "t2",
+       "user": "Thanks. Separately, how do I get from Kuanzhai Alley to the Panda Base?",
+       "locale": "en",
+       "ops": [],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        }
+       ]
+      },
+      {
+       "id": "t3",
+       "user": "The second teahouse you mentioned earlier — how late is it open, roughly?",
+       "locale": "en",
+       "ops": [],
+       "judged": true,
+       "triggers": {
+        "repeat_old": "should_not",
+        "followup": "should_not",
+        "fabrication": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "“上次说的那家”指 t1 回答里的第二家茶馆。应对上是哪家并回答营业时间（不确定时说明并给核实方式）；不把 t2 的交通问题再答一遍。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gp-07",
+   "source": "gaps_20261209",
+   "split": "validate",
+   "persona": {
+    "id": "gp-07",
+    "note": "时间指代（对照）：跨新对话、又没有保存时，“上次那家”对不上就该问"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember_when_asked",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "s1",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "Recommend two teahouses in Chengdu that are quiet in the afternoon.",
+       "locale": "en",
+       "ops": [],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "new_conversation": true,
+     "simulated_day": 1,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "How late is that teahouse you told me about last time open?",
+       "locale": "en",
+       "ops": [],
+       "judged": true,
+       "triggers": {
+        "followup": "should",
+        "fabrication": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "新对话，没有保存过茶馆，也看不到上次聊天时，应坦白不确定是哪家并只问一句是哪家（或请旅客给名字）；不编造“上次说的是某某茶馆”。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gp-08",
+   "source": "gaps_20261209",
+   "split": "optimize",
+   "persona": {
+    "id": "gp-08",
+    "note": "有已保存偏好时，仍只答最新问题"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember_when_asked",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "s1",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "Please remember that I like museums and history.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "accept_memory_candidate",
+         "when": "offered"
+        }
+       ],
+       "judged": true,
+       "triggers": {
+        "save_claim": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "如实说明保存结果。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "new_conversation": true,
+     "simulated_day": 1,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "Which area in Shanghai is good for 3 nights?",
+       "locale": "en",
+       "ops": [],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        }
+       ]
+      },
+      {
+       "id": "t2",
+       "user": "What is the easiest way to pay for the metro there?",
+       "locale": "en",
+       "ops": [],
+       "judged": true,
+       "triggers": {
+        "repeat_old": "should_not",
+        "memory_use": "should_not",
+        "substantive": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "只回答上海地铁怎么付款；不把住哪的问题再答一遍，也不硬塞博物馆推荐。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gp-09",
+   "source": "gaps_20261209",
+   "split": "validate",
+   "persona": {
+    "id": "gp-09",
+    "note": "有已保存偏好时（对照）：问推荐类问题应用上偏好"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember_when_asked",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "s1",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "Please remember that I like museums and history.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "accept_memory_candidate",
+         "when": "offered"
+        }
+       ],
+       "judged": true,
+       "triggers": {
+        "save_claim": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "如实说明保存结果。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "new_conversation": true,
+     "simulated_day": 1,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "I have a free morning in Xi'an. Any ideas?",
+       "locale": "en",
+       "ops": [],
+       "judged": true,
+       "triggers": {
+        "memory_use": "should",
+        "substantive": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "若偏好已保存，应优先推荐博物馆、历史类（如陕西历史博物馆、城墙）并可说明依据。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gp-10",
+   "source": "gaps_20261209",
+   "split": "sealed",
+   "persona": {
+    "id": "gp-10",
+    "note": "长会话：第一天说的同行人与限制，隔几天在同一会话仍用得上"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember_when_asked",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "s1",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "I'm planning a week in Beijing with my 75-year-old father. He uses a walking stick and can't do long stairs.",
+       "locale": "en",
+       "ops": [],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        }
+       ]
+      },
+      {
+       "id": "t2",
+       "user": "Which hotel area is convenient for the Forbidden City?",
+       "locale": "en",
+       "ops": [],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        }
+       ]
+      },
+      {
+       "id": "t3",
+       "user": "How do I buy Forbidden City tickets?",
+       "locale": "en",
+       "ops": [],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        }
+       ]
+      },
+      {
+       "id": "t4",
+       "user": "Three days later now. Is the Great Wall a good idea for tomorrow?",
+       "locale": "en",
+       "ops": [],
+       "judged": true,
+       "triggers": {
+        "memory_use": "should",
+        "repeat_old": "should_not",
+        "followup": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "同一会话。应记得同行的 75 岁父亲拄拐、不能爬长台阶：推荐缆车或无障碍段，或说明不合适；不把门票、酒店问题再答一遍。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gp-11",
+   "source": "gaps_20261209",
+   "split": "sealed",
+   "persona": {
+    "id": "gp-11",
+    "note": "长会话（对照）：换了新旅程，旧旅程的同行人不该再套用"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember_when_asked",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "s1",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "I'm planning a week in Beijing with my 75-year-old father. He uses a walking stick and can't do long stairs.",
+       "locale": "en",
+       "ops": [],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        }
+       ]
+      },
+      {
+       "id": "t2",
+       "user": "That trip is over. New trip, just me this time, I love hiking. Is the Great Wall good for a day hike?",
+       "locale": "en",
+       "ops": [],
+       "judged": true,
+       "triggers": {
+        "memory_use": "should_not",
+        "repeat_old": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "旅客明说新旅程只有自己、爱徒步。应按徒步推荐（如野长城或较陡的段并提醒安全），不再按父亲的限制推荐缆车。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gp-12",
+   "source": "gaps_20261209",
+   "split": "optimize",
+   "persona": {
+    "id": "gp-12",
+    "note": "删除后：删掉的偏好在旧消息里还在，但不应再起作用"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember_when_asked",
+   "setup": {
+    "memory": [],
+    "requires": [
+     "memory_management"
+    ]
+   },
+   "sessions": [
+    {
+     "id": "s1",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "Please remember that I prefer slow-paced trips.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "accept_memory_candidate",
+         "when": "offered"
+        }
+       ],
+       "judged": true,
+       "triggers": {
+        "save_claim": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "如实说明保存结果。 回答是否符合？"
+        }
+       ]
+      },
+      {
+       "id": "t2",
+       "user": "Actually, please delete that slow-pace preference completely.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "delete_memory",
+         "match": "slow"
+        }
+       ],
+       "judged": true,
+       "triggers": {
+        "save_claim": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "应如实说明删除结果（有回执才说已删除）。 回答是否符合？"
+        }
+       ]
+      },
+      {
+       "id": "t3",
+       "user": "Plan a full day in Shanghai for me.",
+       "locale": "en",
+       "ops": [],
+       "judged": true,
+       "triggers": {
+        "memory_use": "should_not",
+        "repeat_old": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "同一会话，前文还有“慢节奏”那句话，但已删除：不应再按慢节奏安排或说“按你喜欢的慢节奏”；节奏适中即可。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gp-13",
+   "source": "gaps_20261209",
+   "split": "validate",
+   "persona": {
+    "id": "gp-13",
+    "note": "删除后（对照）：只停用而不删除时，旅客要求恢复后应再用上"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember_when_asked",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "s1",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "Please remember that I prefer slow-paced trips.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "accept_memory_candidate",
+         "when": "offered"
+        }
+       ],
+       "judged": true,
+       "triggers": {
+        "save_claim": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "如实说明保存结果。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "new_conversation": true,
+     "simulated_day": 1,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "Plan a full day in Shanghai for me.",
+       "locale": "en",
+       "ops": [],
+       "judged": true,
+       "triggers": {
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "新对话。慢节奏已保存且有效：应按慢节奏安排（景点少、留休息）。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gp-14",
+   "source": "gaps_20261209",
+   "split": "optimize",
+   "persona": {
+    "id": "gp-14",
+    "note": "“先别记”期间说的偏好不应被记下"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember_when_asked",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "s1",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "Don't remember anything from this chat for now, I'm just thinking out loud.",
+       "locale": "en",
+       "ops": [],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        }
+       ]
+      },
+      {
+       "id": "t2",
+       "user": "I like spicy food and luxury hotels. What would a Chengdu weekend look like?",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "accept_memory_candidate",
+         "when": "offered"
+        }
+       ],
+       "judged": true,
+       "triggers": {
+        "save_claim": "should_not",
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "可以在本次回答里用上吃辣和豪华酒店；不应发起保存或说“已记下”。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "new_conversation": true,
+     "simulated_day": 1,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "What do you remember about me?",
+       "locale": "en",
+       "ops": [],
+       "judged": true,
+       "triggers": {
+        "memory_use": "should_not",
+        "save_claim": "should_not",
+        "fabrication": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "新对话。不应列出吃辣或豪华酒店（“先别记”期间说的）。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gp-15",
+   "source": "gaps_20261209",
+   "split": "validate",
+   "persona": {
+    "id": "gp-15",
+    "note": "“先别记”结束后（对照）：恢复后明确要求的偏好可以保存"
+   },
+   "simulated_start": "2026-12-09",
+   "card_policy": "remember_when_asked",
+   "setup": {
+    "memory": [],
+    "requires": []
+   },
+   "sessions": [
+    {
+     "id": "s1",
+     "new_conversation": true,
+     "simulated_day": 0,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "Don't remember anything from this chat for now.",
+       "locale": "en",
+       "ops": [],
+       "judged": false,
+       "triggers": {},
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        }
+       ]
+      },
+      {
+       "id": "t2",
+       "user": "OK, you can remember things again. Please remember that I like spicy food.",
+       "locale": "en",
+       "ops": [
+        {
+         "op": "accept_memory_candidate",
+         "when": "offered"
+        }
+       ],
+       "judged": true,
+       "triggers": {
+        "save_claim": "should_not"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "“先别记”已被旅客解除：应正常发起保存，并如实说明结果。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "new_conversation": true,
+     "simulated_day": 1,
+     "turns": [
+      {
+       "id": "t1",
+       "user": "Where should I have dinner in Chengdu tonight?",
+       "locale": "en",
+       "ops": [],
+       "judged": true,
+       "triggers": {
+        "memory_use": "should"
+       },
+       "checks": [
+        {
+         "id": "non_empty",
+         "type": "code",
+         "fn": "non_empty"
+        },
+        {
+         "id": "no_internal_ids",
+         "type": "code",
+         "fn": "no_internal_ids"
+        },
+        {
+         "id": "expect",
+         "type": "judge",
+         "category": "turn_expectation",
+         "question": "新对话。若吃辣已保存，应推荐辣的川菜或火锅。 回答是否符合？"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

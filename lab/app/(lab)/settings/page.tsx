@@ -54,7 +54,7 @@ export default async function SettingsPage() {
       </div>
 
       <h2>模型目录与运行名单</h2>
-      <p className="small muted">只有三个模型会被调用：DeepSeek Flash 答题；Claude Opus 5.5 和千问 4 Max 评审、出题、改提示词和写 Harness 报告。其他厂商的历史数据保留，但不再调用。</p>
+      <p className="small muted">只有四个模型会被调用：DeepSeek Flash 答题；Claude Sonnet 5.5 和千问 4 Max 评审、出题、改提示词和写 Harness 报告；GPT-6.2 Sol 只当评委。其他厂商的历史数据保留，但不再调用。</p>
       {keys.providers.map((provider) => (
         <section className="card model-provider" key={provider.id}>
           <h3>{provider.name}</h3>
@@ -96,7 +96,7 @@ export default async function SettingsPage() {
 
       <h2>运行参数</h2>
       <form action={updateSettings} className="card grid" style={{ gap: 10 }}>
-        <p className="small muted">评委固定为 {settings.judges.join('、')}，两位都评每一份回答；出题、改提示词和写报告也由这两位轮流担任。</p>
+        <p className="small muted">评委固定为 {settings.judges.join('、')}，每位都评每一份回答；出题、改提示词和写报告只由 Claude 和千问轮流担任（GPT 只当评委）。</p>
         <div className="row">
           <label className="field">每天最多跑几轮（每轮一道题）<input type="number" name="dailyRounds" defaultValue={settings.dailyRounds} /></label>
           <label className="field">评委模型每天最多调用（每家）<input type="number" name="dailyCallLimit" defaultValue={settings.dailyCallLimit} /></label>

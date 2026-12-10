@@ -1,0 +1,501 @@
+{
+ "version": "cards.1",
+ "about": "Examples for the card catalogue (#2836). 'valid' cards pass cards.check and the schema. Each 'invalid' card fails cards.check with 'code' as its first problem; 'code_only' marks the ones the schema cannot see (characters, masking, calendar validity), which the schema accepts.",
+ "valid": [
+  {
+   "id": "ask-full",
+   "card": {
+    "kind": "ask",
+    "zh": "您好！我是外国游客，中文不太好。我想问怎么去一个地方、怎么坐车。能请您用简单的中文、手势或者指一指，帮帮我吗？谢谢！",
+    "gloss": "Show this card to staff or someone nearby.",
+    "original": "How do I get to the Bund from here?"
+   }
+  },
+  {
+   "id": "ask-no-original",
+   "card": {
+    "kind": "ask",
+    "zh": "您好！我有一个问题想请教，能请您帮帮我吗？",
+    "gloss": "把这张卡给工作人员或身边的人看。"
+   }
+  },
+  {
+   "id": "ask-multiline-original",
+   "card": {
+    "kind": "ask",
+    "zh": "您好！",
+    "gloss": "Show this card.",
+    "original": "Two questions:\n1) where is exit A\n2) is there a lift"
+   }
+  },
+  {
+   "id": "driver-full",
+   "card": {
+    "kind": "driver",
+    "destination_zh": "北京糖尿病专科医院",
+    "address_zh": "北京市东城区东四北大街",
+    "landmark": "地铁5号线张自忠路站旁",
+    "pickup_note": "在酒店正门等"
+   }
+  },
+  {
+   "id": "driver-destination-only",
+   "card": {
+    "kind": "driver",
+    "destination_zh": "上海虹桥站"
+   }
+  },
+  {
+   "id": "source-full",
+   "card": {
+    "kind": "source",
+    "title": "国家移民管理局：过境免签政策",
+    "url": "https://www.nia.gov.cn/n741440/n741567/index.html",
+    "observed_at": "2026-12-01",
+    "publisher": "国家移民管理局",
+    "published_on": "2026-11-25"
+   }
+  },
+  {
+   "id": "source-english-publisher",
+   "card": {
+    "kind": "source",
+    "title": "240-hour visa-free transit",
+    "url": "https://en.nia.gov.cn/n147418/n147463/index.html",
+    "observed_at": "2026-12-01",
+    "publisher": "National Immigration Administration",
+    "published_on": "2024-12-17"
+   }
+  },
+  {
+   "id": "steps-three",
+   "card": {
+    "kind": "steps",
+    "steps": [
+     "坐地铁2号线到南京东路站",
+     "从7号口出站",
+     "沿南京东路往东走10分钟"
+    ],
+    "destination_zh": "外滩"
+   }
+  },
+  {
+   "id": "steps-emoji-joiner",
+   "card": {
+    "kind": "steps",
+    "steps": [
+     "在 👨‍👩‍👧 亲子区门口集合",
+     "坐电梯到 3 楼"
+    ]
+   }
+  },
+  {
+   "id": "ask-original-anything",
+   "card": {
+    "kind": "ask",
+    "zh": "您好",
+    "gloss": "g",
+    "original": " 两个问题：\r\n１）出口在哪　２）有电梯吗 🏴󠁧󠁢󠁥󠁮󠁧󠁿​ "
+   }
+  },
+  {
+   "id": "steps-england-flag",
+   "card": {
+    "kind": "steps",
+    "steps": [
+     "在 🏴󠁧󠁢󠁥󠁮󠁧󠁿 酒吧门口集合",
+     "往东走 5 分钟"
+    ]
+   }
+  }
+ ],
+ "invalid": [
+  {
+   "id": "unknown-kind",
+   "card": {
+    "kind": "business",
+    "name": "x"
+   },
+   "code": "card:unknown_kind"
+  },
+  {
+   "id": "ask-missing-zh",
+   "card": {
+    "kind": "ask",
+    "gloss": "Show this card."
+   },
+   "code": "card:missing:zh"
+  },
+  {
+   "id": "ask-zh-too-long",
+   "card": {
+    "kind": "ask",
+    "zh": "好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好",
+    "gloss": "g"
+   },
+   "code": "card:too_long:zh"
+  },
+  {
+   "id": "ask-zh-edge-space",
+   "card": {
+    "kind": "ask",
+    "zh": " 您好",
+    "gloss": "g"
+   },
+   "code": "card:blank:zh"
+  },
+  {
+   "id": "ask-zh-line-break",
+   "card": {
+    "kind": "ask",
+    "zh": "您好\n谢谢",
+    "gloss": "g"
+   },
+   "code": "card:character:zh"
+  },
+  {
+   "id": "ask-original-unmasked-phone",
+   "card": {
+    "kind": "ask",
+    "zh": "您好",
+    "gloss": "g",
+    "original": "call me 138 1234 5678"
+   },
+   "code": "card:unmasked:original",
+   "code_only": true
+  },
+  {
+   "id": "ask-original-passport",
+   "card": {
+    "kind": "ask",
+    "zh": "您好",
+    "gloss": "g",
+    "original": "passport E12345678"
+   },
+   "code": "card:unmasked:original",
+   "code_only": true
+  },
+  {
+   "id": "ask-extra-field",
+   "card": {
+    "kind": "ask",
+    "zh": "您好",
+    "gloss": "g",
+    "reason": "allergy"
+   },
+   "code": "card:unknown_field:reason"
+  },
+  {
+   "id": "driver-missing-destination",
+   "card": {
+    "kind": "driver",
+    "address_zh": "北京市东城区"
+   },
+   "code": "card:missing:destination_zh"
+  },
+  {
+   "id": "driver-name-field",
+   "card": {
+    "kind": "driver",
+    "destination_zh": "外滩",
+    "passenger": "Tom"
+   },
+   "code": "card:unknown_field:passenger"
+  },
+  {
+   "id": "source-http",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "http://www.nia.gov.cn/",
+    "observed_at": "2026-12-01",
+    "publisher": "国家移民管理局",
+    "published_on": "2026-11-25"
+   },
+   "code": "card:url:url"
+  },
+  {
+   "id": "source-javascript",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "javascript:alert(1)",
+    "observed_at": "2026-12-01",
+    "publisher": "国家移民管理局",
+    "published_on": "2026-11-25"
+   },
+   "code": "card:url:url"
+  },
+  {
+   "id": "source-no-date",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "https://www.nia.gov.cn/",
+    "publisher": "国家移民管理局",
+    "published_on": "2026-11-25"
+   },
+   "code": "card:missing:observed_at"
+  },
+  {
+   "id": "source-impossible-date",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "https://www.nia.gov.cn/",
+    "observed_at": "2026-02-30",
+    "publisher": "国家移民管理局",
+    "published_on": "2026-11-25"
+   },
+   "code": "card:date:observed_at",
+   "code_only": true
+  },
+  {
+   "id": "steps-one",
+   "card": {
+    "kind": "steps",
+    "steps": [
+     "坐地铁"
+    ]
+   },
+   "code": "card:count:steps"
+  },
+  {
+   "id": "steps-seven",
+   "card": {
+    "kind": "steps",
+    "steps": [
+     "第1步",
+     "第2步",
+     "第3步",
+     "第4步",
+     "第5步",
+     "第6步",
+     "第7步"
+    ]
+   },
+   "code": "card:count:steps"
+  },
+  {
+   "id": "steps-not-list",
+   "card": {
+    "kind": "steps",
+    "steps": "坐地铁，然后走路"
+   },
+   "code": "card:type:steps"
+  },
+  {
+   "id": "steps-blank-step",
+   "card": {
+    "kind": "steps",
+    "steps": [
+     "坐地铁",
+     ""
+    ]
+   },
+   "code": "card:blank:steps"
+  },
+  {
+   "id": "ask-zh-zero-width",
+   "card": {
+    "kind": "ask",
+    "zh": "您​好",
+    "gloss": "g"
+   },
+   "code": "card:character:zh",
+   "code_only": true
+  },
+  {
+   "id": "ask-zh-bidi-override",
+   "card": {
+    "kind": "ask",
+    "zh": "您好‮谢谢",
+    "gloss": "g"
+   },
+   "code": "card:character:zh",
+   "code_only": true
+  },
+  {
+   "id": "driver-empty-optional",
+   "card": {
+    "kind": "driver",
+    "destination_zh": "外滩",
+    "address_zh": ""
+   },
+   "code": "card:blank:address_zh"
+  },
+  {
+   "id": "source-query-without-path",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "https://www.gov.cn?x=1",
+    "observed_at": "2026-12-01",
+    "publisher": "国家移民管理局",
+    "published_on": "2026-11-25"
+   },
+   "code": "card:url:url"
+  },
+  {
+   "id": "source-dash-label",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "https://-bad-.com/",
+    "observed_at": "2026-12-01",
+    "publisher": "国家移民管理局",
+    "published_on": "2026-11-25"
+   },
+   "code": "card:url:url"
+  },
+  {
+   "id": "source-date-out-of-range",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "https://www.gov.cn/",
+    "observed_at": "0001-01-01",
+    "publisher": "国家移民管理局",
+    "published_on": "2026-11-25"
+   },
+   "code": "card:date:observed_at"
+  },
+  {
+   "id": "driver-only-invisible",
+   "card": {
+    "kind": "driver",
+    "destination_zh": "‍️"
+   },
+   "code": "card:character:destination_zh",
+   "code_only": true
+  },
+  {
+   "id": "driver-hidden-tags",
+   "card": {
+    "kind": "driver",
+    "destination_zh": "外滩󠁡󠁢"
+   },
+   "code": "card:character:destination_zh",
+   "code_only": true
+  },
+  {
+   "id": "driver-noncharacter",
+   "card": {
+    "kind": "driver",
+    "destination_zh": "外滩￾"
+   },
+   "code": "card:character:destination_zh",
+   "code_only": true
+  },
+  {
+   "id": "source-empty-port",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "https://www.gov.cn:/",
+    "observed_at": "2026-12-01",
+    "publisher": "国家移民管理局",
+    "published_on": "2026-11-25"
+   },
+   "code": "card:url:url"
+  },
+  {
+   "id": "driver-only-filler",
+   "card": {
+    "kind": "driver",
+    "destination_zh": "ㅤ⠀"
+   },
+   "code": "card:character:destination_zh",
+   "code_only": true
+  },
+  {
+   "id": "driver-only-marks",
+   "card": {
+    "kind": "driver",
+    "destination_zh": "́︀"
+   },
+   "code": "card:character:destination_zh",
+   "code_only": true
+  },
+  {
+   "id": "driver-text-in-flag-tags",
+   "card": {
+    "kind": "driver",
+    "destination_zh": "外滩🏴󠁰󠁡󠁹󠁮󠁯󠁷󠁿"
+   },
+   "code": "card:character:destination_zh",
+   "code_only": true
+  },
+  {
+   "id": "source-no-publisher",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "https://www.nia.gov.cn/",
+    "observed_at": "2026-12-01",
+    "published_on": "2026-11-25"
+   },
+   "code": "card:missing:publisher"
+  },
+  {
+   "id": "source-no-published-on",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "https://www.nia.gov.cn/",
+    "observed_at": "2026-12-01",
+    "publisher": "国家移民管理局"
+   },
+   "code": "card:missing:published_on"
+  },
+  {
+   "id": "source-blank-publisher",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "https://www.nia.gov.cn/",
+    "observed_at": "2026-12-01",
+    "publisher": " ",
+    "published_on": "2026-11-25"
+   },
+   "code": "card:blank:publisher"
+  },
+  {
+   "id": "source-long-publisher",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "https://www.nia.gov.cn/",
+    "observed_at": "2026-12-01",
+    "publisher": "局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局局",
+    "published_on": "2026-11-25"
+   },
+   "code": "card:too_long:publisher"
+  },
+  {
+   "id": "source-published-on-impossible",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "https://www.nia.gov.cn/",
+    "observed_at": "2026-12-01",
+    "publisher": "国家移民管理局",
+    "published_on": "2026-02-30"
+   },
+   "code": "card:date:published_on",
+   "code_only": true
+  },
+  {
+   "id": "source-published-on-slashes",
+   "card": {
+    "kind": "source",
+    "title": "t",
+    "url": "https://www.nia.gov.cn/",
+    "observed_at": "2026-12-01",
+    "publisher": "国家移民管理局",
+    "published_on": "2026/11/25"
+   },
+   "code": "card:date:published_on"
+  }
+ ]
+}

@@ -70,6 +70,8 @@ class ProfileContext:
                 'AND sequence<=%s AND (sequence>%s OR message_id=ANY(%s)) ORDER BY sequence',
                 (binding.scope,binding.conversation_id,binding.generation,binding.message_sequence,
                  binding.message_sequence-8,list(mids))).fetchall()
+        from cj_memory.given import mask_enabled
+        if mask_enabled():stored,mids,rows=self._masked(binding,stored,mids,rows)
         originals=[];refs=[]
         for mid,sequence,original,digest,run_id in rows:
             if original is None or sha256(bytes(original)).hexdigest() != digest:
@@ -84,7 +86,38 @@ class ProfileContext:
                              message_id=mid,sequence=sequence,input_sha256=digest))
         if not originals or originals[-1].message_id != binding.message_id or not mids <= {o.message_id for o in originals}:
             raise RuntimeDenied('protected original profile source unavailable')
+        # P-3 follow-up (#2643): the profile step hands these earlier originals to its model as text, and a stored
+        # profile's fact values (derived data: a reply that saw them keeps the old rule).
+        from cj_message.lio_context_given import note,note_derived
+        note(getattr(binding,'run_id',None),originals=[o.message_id for o in originals if o.message_id!=binding.message_id])
+        if stored is not None and stored.factors:note_derived(getattr(binding,'run_id',None))
         return tuple(originals),tuple(refs),stored
+
+    def _masked(self,binding,stored,mids,rows):
+        """#2903 (CJ_LIO_MEMORY_MASK): `(stored, mids, rows)` without the earlier originals P-3 leaves out of a model's
+        input (the same `lio_memory_mask.read_mask`): erased ones (under the erasure fence, or with no stored text) and
+        the origins of stopped items, left out whole with their references (a placeholder would fail the quote checks).
+        A stored profile with any fact sourced from one is dropped whole (its facts are asked again; Restore checks
+        the whole profile), and with it the originals only its facts had pulled in from outside the recent window.
+        Unreadable: RuntimeDenied, as any other unavailable profile source."""
+        earlier=[row for row in rows if row[0]!=binding.message_id]
+        left={row[0]for row in earlier if row[2]is None}
+        refs=[dict(conversation_id=binding.conversation_id,generation=binding.generation,message_id=mid,sequence=sequence,
+                   input_sha256=digest)for mid,sequence,original,digest,_ in earlier if original is not None]
+        if refs:
+            from .lio_memory_mask import read_mask
+            mask=read_mask(self.database,binding,refs)
+            if mask is None:raise RuntimeDenied('profile memory mask unavailable')
+            left|=mask.dropped|mask.masked
+        if not left:return stored,mids,rows
+        reset=bool(mids&left)
+        if reset:stored,mids=None,set()
+        kept=[row for row in rows if row[0]not in left
+              and (not reset or row[0]==binding.message_id or row[1]>binding.message_sequence-8)]
+        # Counts only.
+        logging.getLogger('cj_usage.audit').info('LIO_PROFILE_MASKED_DROPPED run_id=%s dropped=%d stored_reset=%s',
+                                                 getattr(binding,'run_id',None),len(rows)-len(kept),reset)
+        return stored,mids,kept
 
     @staticmethod
     def memory_source(worker,binding):

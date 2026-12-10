@@ -66,7 +66,8 @@ struct LioItineraryTimelineView: View {
             Text(summaryLine(stops: stops)).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
             buttonRow {
                 if actions.saved {
-                    Label(language.text("Saved to Trips", "已保存到行程"), systemImage: "bookmark.fill")
+                    // U-5 (#2840): the status table's title; its detail line sits under the buttons.
+                    Label(LioStatusCopy.title(.saved, language), systemImage: "bookmark.fill")
                         .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.jade)
                         .frame(minHeight: 44)
                         .accessibilityIdentifier("lio.plan.saved")
@@ -91,6 +92,13 @@ struct LioItineraryTimelineView: View {
                 }
                 .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                 .accessibilityIdentifier("lio.plan.share")
+            }
+            if actions.saved {
+                // U-5 (#2840): saving a plan books nothing; its own line, so the buttons above keep their room.
+                Text(LioStatusCopy.detail(.saved, language))
+                    .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.plan.saved-detail")
             }
             if actions.saveFailed, !actions.saved {
                 Label(language.text("This trip could not be saved on this phone. Try again.", "这份行程没能存到手机上，请再试一次。"),
