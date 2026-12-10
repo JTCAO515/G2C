@@ -16,18 +16,34 @@ given which item. That rule stays as the fallback; with the switch on it is narr
   (R-1a #2665 adds it). A later reply may repeat the traveler's words it saw, whatever Memory it was given (review of
   #2726). Which replies saw them is read from `lio_context_given` (`cj_message.lio_context_given`, the P-3 follow-up):
   a reply is withheld when its RUN was given the text of a stopped origin or an erased original, or the text of a reply
-  withheld for any reason here (followed through the whole conversation, oldest first). A reply with no complete record
-  keeps the rule before records: withheld from the first stopped origin or erased original of the conversation on,
-  inside the answer window or before it; so does every reply of a conversation longer than MAX_SCAN messages.
+  withheld for any reason here (followed to the fixed point, so the order of the rows does not matter). A reply with no
+  complete record keeps the rule before records, inside the answer window or before it: withheld from the first stopped
+  origin or erased original of its own conversation on (by sequence), and from the time the worker took the first one
+  of any other conversation on (a RUN of the new chain was handed other conversations; an old record cannot tell which
+  kind it is, so both apply, which is only stricter for the old chain).
+* The whole account is weighed (#3016): the new chain's one timeline hands a RUN the turns of other conversations, and
+  its record then names them. Every message of the account but the current RUN's own is judged (its receipt, its
+  records, the fence), not only the earlier ones: a message taken after the current one cannot appear in an earlier
+  reply's record (a RUN notes only what existed when it ran), and every rule here only withholds more when a message is
+  added, so reading it changes nothing earlier and never relaxes anything.
+* An account of more than MAX_SCAN messages (one read of MAX_SCAN + 1 rows tells) is weighed as before #3016, within
+  the references' own conversation only (`Mask.within_conversation`), never the whole account again: erased originals
+  are still dropped and stopped origins still masked, exactly as before (review of #3023, B1; 总控 1014). That rule
+  cannot see another conversation's erased originals or withheld replies, so a context record naming a message
+  outside the conversation is not trusted there (its reply keeps the rule before records, as the incomplete record
+  #2966 wrote for such a RUN before #3016), and HarnessState.load records a RUN that was handed another
+  conversation's turns under such a mask incomplete (`fail`).
 * A record that says its RUN had no Memory run at all counts as given no Memory item (it is not withheld under the
   "ever stopped" rule above for want of a `lio_memory_given` record).
 * An earlier traveler message under the erasure fence (`cj_memory_erasure_fence` kind `message`, the erased item's
   original evidence) is left out of the context together with its reply and its source reference, so the publication
   fence (`References.require_current`) is never handed an erased original. It never relaxes that fence.
 
-Everything is read in the account's own scope. The decision is taken against the scope epoch read first and checked
-again after the reply text has been read; a stop committed in between (every pause, withdrawal and erasure bumps the
-epoch) gives None, and the caller then uses the old all-or-nothing rule. A read that fails also gives None.
+Everything is read in the account's own scope: every statement names it (the fence by its scope digest), so another
+account's messages, records, items and fence never count, whatever the row-level policy. The decision is taken
+against the scope epoch read first and checked again after the reply text has been read; a stop committed in between
+(every pause, withdrawal and erasure bumps the epoch) gives None, and the caller then uses the old all-or-nothing rule.
+A read that fails also gives None.
 """
 from dataclasses import dataclass
 from hashlib import sha256
@@ -57,6 +73,9 @@ class Mask:
     dropped: frozenset       # message ids left out with their reply and reference (erasure fence)
     masked: frozenset        # message ids whose text is the placeholder and whose reply is withheld
     withheld: frozenset      # message ids whose reply is withheld (includes dropped and masked)
+    # Weighed within the references' own conversation only (the account is past MAX_SCAN): the rule before #3016. A
+    # RUN handed another conversation's turns under it must not get a complete record (HarnessState.load calls `fail`).
+    within_conversation: bool = False
 
 
 def _epoch(db, scope):
@@ -64,7 +83,18 @@ def _epoch(db, scope):
     return None if row is None else row[0]
 
 
-MAX_SCAN = 1000   # earlier messages of one conversation judged one by one; more: the old rule for the window only
+MAX_SCAN = 1000   # messages of one account judged one by one; more: within one conversation (the rule before #3016)
+
+# Every original of the account but the current RUN's own (every conversation and generation, earlier or later than
+# the current one), with the time the worker took it (its RUN's expiry; none when not taken yet). One row past
+# MAX_SCAN is enough to know the account is weighed within one conversation instead.
+_RECEIPTS = ('SELECT m.message_id,m.conversation_id,m.generation,m.sequence,m.input_sha256,r.expires_at '
+             'FROM cj_message_receipt m LEFT JOIN cj_run_record r ON r.scope=m.scope AND r.run_id=m.run_id '
+             'WHERE m.scope=%s AND m.run_id<>%s LIMIT %s')
+# The records of those messages' RUNs (`lio_memory_given`, `lio_context_given`).
+_RECORDS = ('SELECT m.message_id,e.value FROM cj_message_receipt m JOIN cj_run_event e USING(scope,run_id) '
+            "WHERE m.scope=%s AND m.run_id<>%s AND e.kind='effect_committed' AND (e.value LIKE %s OR e.value LIKE %s) "
+            'ORDER BY m.message_id,e.sequence')
 
 
 def _union(records, message_id, value):
@@ -76,69 +106,221 @@ def _union(records, message_id, value):
 
 
 def read_mask(database, binding, refs):
-    """The Mask for these original references (aligned with the answer context), or None when it cannot be decided."""
+    """The Mask for these original references (aligned with the answer context), or None when it cannot be decided.
+
+    Weighed over the whole account (#3016): `binding` gives the scope and the current RUN (its own message is left
+    out); the references may be of any conversation. Past MAX_SCAN, weighed within the binding's conversation only,
+    as before #3016 (`Mask.within_conversation`; the references are then that conversation's)."""
     from psycopg import Error as DatabaseError
     ids = [ref['message_id'] for ref in refs]
     scope = binding.scope
     digest = sha256(scope.encode()).hexdigest()
+    within = None
     try:
         with database.connect(scope) as db:
             epoch = _epoch(db, scope)
-            fenced = {row[0] for row in db.execute(
-                "SELECT reference_sha256 FROM cj_memory_erasure_fence WHERE scope_digest=%s AND kind='message'",
-                (digest,)).fetchall()}
-            active = {item_digest(row[0]) for row in db.execute(
-                "SELECT item_id FROM cj_memory_item WHERE scope=%s AND status='active'", (scope,)).fetchall()}
-            origins, cutoff = set(), None
-            for (values,) in db.execute(
-                    "SELECT o.origin_refs FROM cj_memory_history_origin o JOIN cj_memory_item i USING(scope,item_id) "
-                    "WHERE o.scope=%s AND i.status IN ('disabled','withdrawn')", (scope,)).fetchall():
-                values = json.loads(values) if type(values) is str else values
-                for ref in values:
-                    if type(ref) is not dict or type(ref.get('message_id')) is not str:
-                        continue
-                    origins.add(ref['message_id'])
-                    if (ref.get('conversation_id'), ref.get('generation')) == (binding.conversation_id, binding.generation):
-                        sequence = ref.get('sequence')
-                        if type(sequence) is not int:
+            receipts = db.execute(_RECEIPTS, (scope, binding.run_id, MAX_SCAN + 1)).fetchall()
+            if len(receipts) > MAX_SCAN:
+                # Past the limit (B1 of #3023): the reads of the rule before #3016, of this conversation only; the
+                # account is not read again.
+                _audit.info('LIO_MEMORY_MASK_WITHIN_CONVERSATION run_id=%s reason=scan_limit', binding.run_id)
+                within = _read_within_conversation(db, binding, ids, digest)
+            else:
+                fenced = {row[0] for row in db.execute(
+                    "SELECT reference_sha256 FROM cj_memory_erasure_fence WHERE scope_digest=%s AND kind='message'",
+                    (digest,)).fetchall()}
+                active = {item_digest(row[0]) for row in db.execute(
+                    "SELECT item_id FROM cj_memory_item WHERE scope=%s AND status='active'", (scope,)).fetchall()}
+                origin_refs = []
+                for (values,) in db.execute(
+                        "SELECT o.origin_refs FROM cj_memory_history_origin o JOIN cj_memory_item i USING(scope,item_id) "
+                        "WHERE o.scope=%s AND i.status IN ('disabled','withdrawn')", (scope,)).fetchall():
+                    values = json.loads(values) if type(values) is str else values
+                    for ref in values:
+                        if type(ref) is not dict or type(ref.get('message_id')) is not str:
+                            continue
+                        # Checked here, inside the read: a reference missing one is unreadable (None), never a
+                        # KeyError further on (review of #3023, nit 2).
+                        if type(ref.get('sequence')) is not int:
                             raise ValueError('origin sequence')
-                        cutoff = sequence if cutoff is None else min(cutoff, sequence)
-            # Every earlier original of this conversation, inside the window or not.
-            receipts = db.execute(
-                'SELECT message_id,sequence,input_sha256 FROM cj_message_receipt WHERE scope=%s '
-                'AND conversation_id=%s AND generation=%s AND sequence<%s',
-                (scope, binding.conversation_id, binding.generation, binding.message_sequence)).fetchall()
-            erased = set()
-            for message_id, sequence, input_sha256 in receipts if fenced else ():
-                ref = dict(conversation_id=binding.conversation_id, generation=binding.generation,
-                           message_id=message_id, sequence=sequence, input_sha256=input_sha256)
-                if ref_digest(ref) in fenced:
-                    erased.add(message_id)
-                    cutoff = sequence if cutoff is None else min(cutoff, sequence)
-            ever_stopped = db.execute(
-                "SELECT EXISTS(SELECT 1 FROM cj_memory_item WHERE scope=%(scope)s AND status IN ('disabled','withdrawn')) "
-                "OR EXISTS(SELECT 1 FROM cj_memory_management_action WHERE scope=%(scope)s AND operation IN ('pause','withdraw')) "
-                "OR EXISTS(SELECT 1 FROM cj_memory_erasure_fence WHERE scope_digest=%(digest)s)",
-                dict(scope=scope, digest=digest)).fetchone()[0]
-            # Within MAX_SCAN, the records of every earlier message (a reply may have shown one outside the window);
-            # beyond it, the window's own Memory records only and the old rule.
-            scan = len(receipts) <= MAX_SCAN
-            given, contexts = {}, {}
-            for message_id, value in db.execute(
-                    'SELECT m.message_id,e.value FROM cj_message_receipt m JOIN cj_run_event e USING(scope,run_id) '
-                    'WHERE m.scope=%s AND m.conversation_id=%s AND m.generation=%s AND m.sequence<%s '
-                    + ('' if scan else 'AND m.message_id=ANY(%s) ') +
-                    "AND e.kind='effect_committed' AND (e.value LIKE %s OR e.value LIKE %s) ORDER BY m.sequence,e.sequence",
-                    (scope, binding.conversation_id, binding.generation, binding.message_sequence,
-                     *(() if scan else (ids,)), GIVEN_EFFECT + '%', CONTEXT_EFFECT + '%')).fetchall():
-                if value.startswith(GIVEN_EFFECT):
-                    record = parse_given(value)
-                    _union(given, message_id, None if record is None else tuple(record))
-                elif scan and value.startswith(CONTEXT_EFFECT):
-                    _union(contexts, message_id, parse_context(value))
+                        if type(ref.get('conversation_id')) is not str or type(ref.get('generation')) is not str:
+                            raise ValueError('origin conversation')
+                        origin_refs.append(ref)
+                ever_stopped = db.execute(
+                    "SELECT EXISTS(SELECT 1 FROM cj_memory_item WHERE scope=%(scope)s AND status IN ('disabled','withdrawn')) "
+                    "OR EXISTS(SELECT 1 FROM cj_memory_management_action WHERE scope=%(scope)s AND operation IN ('pause','withdraw')) "
+                    "OR EXISTS(SELECT 1 FROM cj_memory_erasure_fence WHERE scope_digest=%(digest)s)",
+                    dict(scope=scope, digest=digest)).fetchone()[0]
+                given, contexts = {}, {}
+                for message_id, value in db.execute(
+                        _RECORDS, (scope, binding.run_id, GIVEN_EFFECT + '%', CONTEXT_EFFECT + '%')).fetchall():
+                    if value.startswith(GIVEN_EFFECT):
+                        record = parse_given(value)
+                        _union(given, message_id, None if record is None else tuple(record))
+                    elif value.startswith(CONTEXT_EFFECT):
+                        _union(contexts, message_id, parse_context(value))
     except (DatabaseError, ValueError, TypeError, KeyError) as error:
         _audit.info('LIO_MEMORY_MASK_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
         return None
+    if within is not None:
+        return _within_conversation(epoch, refs, ids, *within)
+    # Each message judged: its conversation (and generation), its sequence there, and when the worker took it.
+    messages, erased = {}, set()
+    for message_id, conversation_id, generation, sequence, input_sha256, taken in receipts:
+        messages[message_id] = ((conversation_id, generation), sequence, taken)
+        if fenced and ref_digest(dict(conversation_id=conversation_id, generation=generation, message_id=message_id,
+                                      sequence=sequence, input_sha256=input_sha256)) in fenced:
+            erased.add(message_id)
+    for ref in refs:
+        messages.setdefault(ref['message_id'], ((ref['conversation_id'], ref['generation']), ref['sequence'], None))
+    dropped = frozenset(ref['message_id'] for ref in refs if ref_digest(ref) in fenced)
+    origins = {ref['message_id'] for ref in origin_refs}
+    masked = frozenset(mid for mid in ids if mid in origins) - dropped
+    stopped_originals = origins | erased | dropped
+    # The cutoffs of the rule before records: per conversation, the first sequence of a stopped origin or erased
+    # original; across the account, when the worker took the first one of each conversation (None: not known).
+    stops = [((ref['conversation_id'], ref['generation']), ref['sequence'], ref['message_id']) for ref in origin_refs]
+    stops += [(messages[mid][0], messages[mid][1], mid) for mid in erased | dropped if mid in messages]
+    cutoffs, taken_first = {}, {}
+    for key, sequence, mid in stops:
+        cutoffs[key] = sequence if key not in cutoffs else min(cutoffs[key], sequence)
+        taken = messages[mid][2] if mid in messages else None
+        if key not in taken_first:
+            taken_first[key] = taken
+        elif taken_first[key] is not None:
+            taken_first[key] = None if taken is None else min(taken_first[key], taken)
+    bad_digests = {message_digest(mid) for mid in stopped_originals}
+    withheld_all, seen_by = set(), {}
+    for mid, (key, sequence, taken) in messages.items():
+        context = _merged(contexts.get(mid, ()))
+        late = (key in cutoffs and sequence >= cutoffs[key]) or any(
+            other != key and (first is None or taken is None or first <= taken) for other, first in taken_first.items())
+        if _withheld(mid, late, ever_stopped, active, given.get(mid, ()), context, stopped_originals, bad_digests):
+            withheld_all.add(mid)
+        if context is not None:
+            for reply in context.replies:
+                seen_by.setdefault(reply, []).append(mid)
+    # The spread: a reply that saw a withheld reply is withheld, to the fixed point (whatever the order of the rows).
+    queue = list(withheld_all)
+    while queue:
+        for mid in seen_by.get(message_digest(queue.pop()), ()):
+            if mid not in withheld_all:
+                withheld_all.add(mid)
+                queue.append(mid)
+    return Mask(epoch, dropped, masked, frozenset(withheld_all & set(ids)) | dropped | masked,
+                within_conversation=False)
+
+
+def _merged(context_records):
+    """The union of a RUN's complete `lio_context_given` records; None for none or an unreadable one."""
+    if not context_records:
+        return None
+    return ContextGiven(
+        any(c.memory for c in context_records), frozenset().union(*(c.originals for c in context_records)),
+        frozenset().union(*(c.replies for c in context_records)), any(c.derived for c in context_records))
+
+
+def _withheld(mid, late, ever_stopped, active, given_records, context, stopped_originals, bad_digests):
+    """Whether the reply to `mid` may repeat a stopped item or an erased or stopped original, before the spread (a reply
+    with a context record is also withheld when it saw a withheld reply: `read_mask` follows that to the fixed point).
+
+    late: past a cutoff of the rule before records. given_records: () no record, None an unreadable one, else the list
+    of the RUN's parsed records. context: the RUN's merged context record, None when it has none."""
+    if context is not None and context.derived:
+        # It saw a Trip, draft, NEEDS or stored profile (reminders 618): until R-1a's clearing watermark (#2665) can
+        # tell whether that version was cleared since, the rule before records; a withheld reply it saw still counts.
+        return _withheld(mid, late, ever_stopped, active, given_records, None, stopped_originals, bad_digests)
+    if given_records is None:
+        memory = None                      # an unreadable Memory record
+    elif given_records:
+        memory = [d for record in given_records for d in record]
+    else:
+        # No Memory record: none given only when the context record says the RUN had no Memory run at all.
+        memory = [] if context is not None and not context.memory else None
+    if memory is None and ever_stopped:
+        return True
+    if memory is not None and any(d not in active for d in memory):
+        return True
+    if context is None:
+        # No record of what this reply saw: from the first stopped origin or erased original on, of its own
+        # conversation or of any other, it may repeat it (the rule before records).
+        return late
+    return mid in stopped_originals or bool(context.originals & bad_digests)
+
+
+def _read_within_conversation(db, binding, ids, digest):
+    """For an account past MAX_SCAN (B1 of #3023, 总控 1014): the reads of read_mask before #3016, of the binding's
+    conversation only (main before #3023, unchanged but for one point, only ever stricter).
+
+    That point: a context record naming a message that is not an earlier message of this conversation (the receipts
+    read here) is not trusted, like an incomplete record. Weighed within one conversation, another conversation's
+    erased original or withheld reply is not seen, so such a record could let a reply that may repeat one through.
+    Before #3016 no complete record named another conversation (HarnessState.load called `fail` for such a RUN), so on
+    those rows the result is the rule as it was; a record #3016 wrote complete for such a RUN reads as it would have
+    been written then (incomplete)."""
+    scope = binding.scope
+    fenced = {row[0] for row in db.execute(
+        "SELECT reference_sha256 FROM cj_memory_erasure_fence WHERE scope_digest=%s AND kind='message'",
+        (digest,)).fetchall()}
+    active = {item_digest(row[0]) for row in db.execute(
+        "SELECT item_id FROM cj_memory_item WHERE scope=%s AND status='active'", (scope,)).fetchall()}
+    origins, cutoff = set(), None
+    for (values,) in db.execute(
+            "SELECT o.origin_refs FROM cj_memory_history_origin o JOIN cj_memory_item i USING(scope,item_id) "
+            "WHERE o.scope=%s AND i.status IN ('disabled','withdrawn')", (scope,)).fetchall():
+        values = json.loads(values) if type(values) is str else values
+        for ref in values:
+            if type(ref) is not dict or type(ref.get('message_id')) is not str:
+                continue
+            origins.add(ref['message_id'])
+            if (ref.get('conversation_id'), ref.get('generation')) == (binding.conversation_id, binding.generation):
+                sequence = ref.get('sequence')
+                if type(sequence) is not int:
+                    raise ValueError('origin sequence')
+                cutoff = sequence if cutoff is None else min(cutoff, sequence)
+    # Every earlier original of this conversation, inside the window or not.
+    receipts = db.execute(
+        'SELECT message_id,sequence,input_sha256 FROM cj_message_receipt WHERE scope=%s '
+        'AND conversation_id=%s AND generation=%s AND sequence<%s',
+        (scope, binding.conversation_id, binding.generation, binding.message_sequence)).fetchall()
+    erased = set()
+    for message_id, sequence, input_sha256 in receipts if fenced else ():
+        ref = dict(conversation_id=binding.conversation_id, generation=binding.generation,
+                   message_id=message_id, sequence=sequence, input_sha256=input_sha256)
+        if ref_digest(ref) in fenced:
+            erased.add(message_id)
+            cutoff = sequence if cutoff is None else min(cutoff, sequence)
+    ever_stopped = db.execute(
+        "SELECT EXISTS(SELECT 1 FROM cj_memory_item WHERE scope=%(scope)s AND status IN ('disabled','withdrawn')) "
+        "OR EXISTS(SELECT 1 FROM cj_memory_management_action WHERE scope=%(scope)s AND operation IN ('pause','withdraw')) "
+        "OR EXISTS(SELECT 1 FROM cj_memory_erasure_fence WHERE scope_digest=%(digest)s)",
+        dict(scope=scope, digest=digest)).fetchone()[0]
+    # Within MAX_SCAN, the records of every earlier message (a reply may have shown one outside the window);
+    # beyond it, the window's own Memory records only and the old rule.
+    scan = len(receipts) <= MAX_SCAN
+    own = {message_digest(message_id) for message_id, _, _ in receipts}
+    given, contexts = {}, {}
+    for message_id, value in db.execute(
+            'SELECT m.message_id,e.value FROM cj_message_receipt m JOIN cj_run_event e USING(scope,run_id) '
+            'WHERE m.scope=%s AND m.conversation_id=%s AND m.generation=%s AND m.sequence<%s '
+            + ('' if scan else 'AND m.message_id=ANY(%s) ') +
+            "AND e.kind='effect_committed' AND (e.value LIKE %s OR e.value LIKE %s) ORDER BY m.sequence,e.sequence",
+            (scope, binding.conversation_id, binding.generation, binding.message_sequence,
+             *(() if scan else (ids,)), GIVEN_EFFECT + '%', CONTEXT_EFFECT + '%')).fetchall():
+        if value.startswith(GIVEN_EFFECT):
+            record = parse_given(value)
+            _union(given, message_id, None if record is None else tuple(record))
+        elif scan and value.startswith(CONTEXT_EFFECT):
+            context = parse_context(value)
+            if context is not None and not (context.originals | context.replies) <= own:
+                context = None   # it names another conversation's message: not trusted here (see above)
+            _union(contexts, message_id, context)
+    return fenced, active, origins, cutoff, receipts, erased, ever_stopped, scan, given, contexts
+
+
+def _within_conversation(epoch, refs, ids, fenced, active, origins, cutoff, receipts, erased, ever_stopped, scan,
+                         given, contexts):
+    """The decision of read_mask before #3016 (main before #3023, unchanged), marked `within_conversation`."""
     dropped = frozenset(ref['message_id'] for ref in refs if ref_digest(ref) in fenced)
     masked = frozenset(mid for mid in ids if mid in origins) - dropped
     stopped_originals = origins | erased | dropped
@@ -148,26 +330,25 @@ def read_mask(database, binding, refs):
     withheld_all, withheld_digests = set(), set()
     bad_digests = {message_digest(mid) for mid in stopped_originals}
     for mid in order:
-        if _withheld(mid, sequences[mid], cutoff, ever_stopped, active, given.get(mid, ()),
-                     contexts.get(mid, ()), stopped_originals, bad_digests, withheld_digests):
+        if _withheld_in_conversation(mid, sequences[mid], cutoff, ever_stopped, active, given.get(mid, ()),
+                                     contexts.get(mid, ()), stopped_originals, bad_digests, withheld_digests):
             withheld_all.add(mid)
             withheld_digests.add(message_digest(mid))
-    return Mask(epoch, dropped, masked, frozenset(withheld_all & set(ids)) | dropped | masked)
+    return Mask(epoch, dropped, masked, frozenset(withheld_all & set(ids)) | dropped | masked,
+                within_conversation=True)
 
 
-def _withheld(mid, sequence, cutoff, ever_stopped, active, given_records, context_records, stopped_originals,
-              bad_digests, withheld_digests):
-    """Whether the reply to `mid` may repeat a stopped item or an erased or stopped original.
+def _withheld_in_conversation(mid, sequence, cutoff, ever_stopped, active, given_records, context_records,
+                              stopped_originals, bad_digests, withheld_digests):
+    """`_withheld` before #3016 (main before #3023, unchanged): one conversation, in sequence order.
 
     given_records / context_records: () no record, None an unreadable one, else the list of the RUN's parsed records."""
-    context = None if not context_records else ContextGiven(
-        any(c.memory for c in context_records), frozenset().union(*(c.originals for c in context_records)),
-        frozenset().union(*(c.replies for c in context_records)), any(c.derived for c in context_records))
+    context = _merged(context_records)
     if context is not None and context.derived:
         # It saw a Trip, draft, NEEDS or stored profile (reminders 618): until R-1a's clearing watermark (#2665) can
         # tell whether that version was cleared since, the rule before records; a withheld reply it saw still counts.
-        return (_withheld(mid, sequence, cutoff, ever_stopped, active, given_records, (), stopped_originals,
-                          bad_digests, withheld_digests)
+        return (_withheld_in_conversation(mid, sequence, cutoff, ever_stopped, active, given_records, (),
+                                          stopped_originals, bad_digests, withheld_digests)
                 or bool(context.replies & withheld_digests))
     if given_records is None:
         memory = None                      # an unreadable Memory record

@@ -97,7 +97,9 @@ INTENTS = (
         r'天气|下雨|气温|冷不冷|热不热',
         r'\b(?:weather|rain(?:ing|y)?|temperature|forecast)\b',
         r'\b(?:is|will) it (?:going to )?(?:be )?(?:hot(?! pot)|cold|warm|humid|windy|snow\w*)\b'),
-           tools=('weather',), step_limit=2),
+           # "If it rains, which museum near People's Square?" routes here: places are looked up, not recalled (E2's
+           # real-model run of 12-10, #2687; M4M5's routing check).
+           tools=('weather', 'place_search', 'place_detail'), step_limit=2),
     # Everything else, and any message that fits more than one of the rows above: no pack, every tool, never
     # "out of scope".
     Intent('general', 'model', tools=TOOL_NAMES, step_limit=4),
