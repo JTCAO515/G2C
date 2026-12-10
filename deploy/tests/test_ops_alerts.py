@@ -11,6 +11,7 @@ from deploy.hk import ops_alerts
 
 ROOT=Path(__file__).resolve().parents[2]
 HOUR=3600
+REAL_SIGNIN_COUNTS=ops_alerts.worker_signin_counts  # the autouse fixture stubs it out
 
 
 def config(**changes):
@@ -30,6 +31,7 @@ def isolated_host(tmp_path,monkeypatch):
     """No docker, systemd or /srv access from tests that do not inject their own."""
     monkeypatch.setattr(ops_alerts,'docker_inspect',lambda name:HEALTHY_API if 'api' in name else HEALTHY_WORKER)
     monkeypatch.setattr(ops_alerts,'backup_unit_active',lambda:False)
+    monkeypatch.setattr(ops_alerts,'worker_signin_counts',lambda:{})
     monkeypatch.setattr(ops_alerts,'CHECK_LOG',str(tmp_path/'check-log.jsonl'))
 
 
@@ -325,3 +327,38 @@ def test_check_log_write_failure_never_fails_the_check(tmp_path,monkeypatch):
     def denied(*a,**k):raise PermissionError()
     monkeypatch.setattr(ops_alerts.os,'open',denied)
     ops_alerts._append_check_log(str(tmp_path/'x'),{})
+
+
+def test_signin_caps_alert_with_a_word_and_a_count_only(tmp_path):
+    """ADR-0017: the pool and the two daily caps alert from the worker's last hour of log, then recover."""
+    beat=tmp_path/'beat.json';ops_alerts.backup_succeeded(now=1000,path=str(beat))
+    seen={'ACCOUNT_POOL_DAILY_CAP':3,'ACCOUNT_SIGNIN_MAIL_DAILY_CAP':0,'ACCOUNT_POOL_EXHAUSTED':1}
+    found=ops_alerts.conditions(config(),1000,heartbeat_path=str(beat),usage=usage(10),signin_counts=lambda:seen)
+    assert found=={'signin:ACCOUNT_POOL_DAILY_CAP':'Formal sign-in: daily new-account cap reached (3 requests refused in the last hour)',
+                   'signin:ACCOUNT_POOL_EXHAUSTED':'Formal sign-in: account pool exhausted (1 requests refused in the last hour)'}
+    for unreadable in (None,{},{'ACCOUNT_POOL_DAILY_CAP':True},{'ACCOUNT_POOL_DAILY_CAP':'3'}):
+        assert ops_alerts.conditions(config(),1000,heartbeat_path=str(beat),usage=usage(10),
+                                     signin_counts=lambda:unreadable)=={}
+    inbox=Inbox();state=str(tmp_path/'state.json')
+    ops_alerts.check(config(),now=1000,state_path=state,deliver=inbox,heartbeat_path=str(beat),usage=usage(10),
+                     signin_counts=lambda:{'ACCOUNT_SIGNIN_MAIL_DAILY_CAP':2})
+    ops_alerts.check(config(),now=1120,state_path=state,deliver=inbox,heartbeat_path=str(beat),usage=usage(10),
+                     signin_counts=lambda:{})
+    assert inbox.messages==['G2C api-beta ALERT: Formal sign-in: daily code-mail cap reached (2 requests refused in the last hour)',
+                            'G2C api-beta RECOVERED: signin:ACCOUNT_SIGNIN_MAIL_DAILY_CAP']
+
+
+def test_worker_signin_counts_reads_only_the_last_hour_and_maps_failures_to_none(monkeypatch):
+    calls=[]
+    def run(argv,**kw):
+        calls.append(argv)
+        return subprocess.CompletedProcess(argv,0,'x ACCOUNT_POOL_DAILY_CAP\ny ACCOUNT_POOL_DAILY_CAP\nACCOUNT_POOL_EXHAUSTED\n')
+    monkeypatch.setattr(ops_alerts.subprocess,'run',run)
+    assert REAL_SIGNIN_COUNTS()=={'ACCOUNT_POOL_EXHAUSTED':1,'ACCOUNT_POOL_DAILY_CAP':2,
+                                               'ACCOUNT_SIGNIN_MAIL_DAILY_CAP':0}
+    assert calls==[['docker','logs','--since','1h','g2c-beta-worker-1']]
+    monkeypatch.setattr(ops_alerts.subprocess,'run',lambda argv,**kw:subprocess.CompletedProcess(argv,1,''))
+    assert REAL_SIGNIN_COUNTS() is None
+    def boom(argv,**kw):raise subprocess.TimeoutExpired(argv,10)
+    monkeypatch.setattr(ops_alerts.subprocess,'run',boom)
+    assert REAL_SIGNIN_COUNTS() is None

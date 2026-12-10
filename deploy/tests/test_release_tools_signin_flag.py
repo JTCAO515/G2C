@@ -532,3 +532,17 @@ def test_precheck_admin_answer_must_be_a_bool():
 def test_the_environment_is_clean_after_the_in_process_runs():
     # Runs after the in-process tests in this file (pytest keeps file order): no fixture name is left behind.
     assert not set(os.environ) & (set(tool.ALL) | set(configuration.SECRET_FILES['worker']['worker']))
+
+
+def test_daily_caps_are_worker_only_bounded_decimals():
+    """ADR-0017: the two site-wide caps, registered for the worker and written only as plain bounded decimals."""
+    for key, field, top in ((tool.DAILY_ACCOUNTS, 'daily_accounts', 1000), (tool.DAILY_MAILS, 'daily_mails', 10000)):
+        assert key == formal_signin.DAILY_ENV[field] and key in tool.SHOWN
+        assert key in configuration.FORMAL_SIGNIN_WORKER and key not in configuration.FORMAL_SIGNIN_API
+        assert tool.parse(['set', 'worker', key + '=20'])['value'] == '20'
+        assert key in tool.ALL and key in tool.REMOVABLE['worker']
+        with pytest.raises(ValueError):
+            tool.parse(['set', 'api', key + '=20'])
+        assert tool.valid(key, '1') and tool.valid(key, str(top))
+        for bad in ('', '0', '-1', '+5', '05', ' 5', '5 ', '1e3', str(top + 1), '20,30'):
+            assert not tool.valid(key, bad), bad

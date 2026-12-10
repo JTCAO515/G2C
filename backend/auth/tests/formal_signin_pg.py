@@ -271,6 +271,34 @@ def main(config):
                             (results[0],)).fetchone() == (1,)
     print('PASS concurrent first sign-in of one identity: exactly one account bound, no second pool account')
 
+    # 8b. ADR-0017 site-wide daily caps, counted by cj_signin_worker over the last 24 hours: at the account cap a new
+    # identity gets 503 and no pool row moves; at the mail cap no code row is written and nothing is sent.
+    with owner() as conn:
+        opened = conn.execute("SELECT count(*) FROM cj_signin_pool WHERE bound_at > now()-interval '1 day'").fetchone()[0]
+        mailed = conn.execute("SELECT count(*) FROM cj_signin_challenge WHERE kind IN ('email_code','link_code') "
+                              "AND created_at > now()-interval '1 day'").fetchone()[0]
+        unbound = conn.execute("SELECT count(*) FROM cj_signin_pool WHERE state='unbound'").fetchone()[0]
+    assert opened >= 1 and mailed >= 1 and unbound >= 1, (opened, mailed, unbound)
+
+    def capped(**caps):
+        conf = Configuration(('apple', 'google', 'email'), 'open', frozenset(allowed), b'i' * 32, b'c' * 32, profiles,
+                             **caps)
+        return FormalSignin(conf, worker, mail, log=log.append)
+    assert denied(apple, capped(daily_accounts=opened), 'daily-cap', kind=Unavailable)
+    assert log[-1] == 'ACCOUNT_POOL_DAILY_CAP'
+    with owner() as conn:
+        assert conn.execute("SELECT count(*) FROM cj_signin_pool WHERE state='unbound'").fetchone()[0] == unbound
+    before = len(mail.sent)
+    answer = capped(daily_mails=mailed).email_challenge('daily-cap@example.invalid', 'en')
+    assert sorted(answer) == ['challenge_id', 'expires_at'] and log[-1] == 'ACCOUNT_SIGNIN_MAIL_DAILY_CAP'
+    with owner() as conn:
+        assert conn.execute("SELECT count(*) FROM cj_signin_challenge WHERE challenge_id=%s",
+                            (answer['challenge_id'],)).fetchone() == (0,)
+    time.sleep(0.2)
+    assert len(mail.sent) == before
+    print('PASS daily caps: new accounts 503 with ACCOUNT_POOL_DAILY_CAP and no pool row taken; code mails answered '
+          'alike with nothing written or sent and ACCOUNT_SIGNIN_MAIL_DAILY_CAP')
+
     # 9. Pool exhaustion: 503 and an alert line, never a bound account.
     with owner() as conn:
         left = conn.execute("SELECT count(*) FROM cj_signin_pool WHERE state='unbound'").fetchone()[0]
