@@ -32,6 +32,9 @@ class ToolPort(Protocol):
     def call(self, call: ToolCall, request: TurnRequest, state: TurnState) -> ToolResult:
         """Run one tool. A failure the model can act on comes back as ToolResult(ok=False) or as ToolFailed."""
 
+    # Optional: `query(call) -> hashable`, what the call asks once the host has normalised it. Two calls with the same
+    # query are one lookup (the loop's no-repeat rule). Without it the loop uses `loop.query_of` (argument order only).
+
 
 class TracePort(Protocol):
     def record(self, trace: dict) -> None:

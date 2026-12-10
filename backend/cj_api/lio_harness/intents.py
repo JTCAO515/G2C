@@ -13,13 +13,9 @@ TABLE_VERSION = 'intents.2'
 CHANNELS = ('model', 'program', 'fixed', 'fixed_only', 'legacy')
 # The tools the model can call today (real_services.NATIONAL_TOOLS); #2658 regroups them.
 TOOL_NAMES = ('place_search', 'place_detail', 'place_route', 'weather', 'fact', 'visitor_fact')
-CONTRACTS = {
-    # key: the elements an answer of this kind must carry; checked by code in #2656.
-    'plain': (),
-    'policy': ('conclusion', 'conditions', 'source', 'checked_on', 'official_channel'),
-    'how_to_get_there': ('conclusion', 'steps', 'payment', 'fallback'),
-    'fixed_safety': ('action_first',),
-}
+# The output contracts live in contracts.py (#2837, contracts.1: key × reader); this is its one-dimensional view of
+# the traveler cell, kept under the old name so a row's `contract` is checked against the one table.
+from .contracts import ELEMENTS as CONTRACTS  # noqa: E402
 _I = re.I
 
 
