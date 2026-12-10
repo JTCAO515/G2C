@@ -26,6 +26,26 @@ struct LioPrivacyManifestTests {
         for entry in entries { #expect(entry["NSPrivacyCollectedDataTypeTracking"] as? Bool == false) }
     }
 
+    /// 总控 1072: the manifest carries the same data types and purposes as the App Store labels
+    /// (coord note appstore-privacy-labels-1210), all linked, none used for tracking.
+    @Test func declaresTheSameTypesAndPurposesAsTheStoreLabels() throws {
+        var declared: [String: [String]] = [:]
+        for entry in try collected() {
+            let type = try #require(entry["NSPrivacyCollectedDataType"] as? String)
+            #expect(declared[type] == nil, "\(type) declared once")
+            let purposes = try #require(entry["NSPrivacyCollectedDataTypePurposes"] as? [String])
+            declared[type] = purposes.map { $0.replacingOccurrences(of: "NSPrivacyCollectedDataTypePurpose", with: "") }
+            #expect(entry["NSPrivacyCollectedDataTypeLinked"] as? Bool == true, "\(type)")
+            #expect(entry["NSPrivacyCollectedDataTypeTracking"] as? Bool == false, "\(type)")
+        }
+        let app = ["AppFunctionality"]
+        let expected = ["PreciseLocation": app, "UserID": app, "DeviceID": app, "EmailAddress": app,
+                        "PhotosorVideos": app, "AudioData": app, "SearchHistory": app, "OtherUsageData": app,
+                        "OtherDiagnosticData": app,
+                        "OtherUserContent": ["AppFunctionality", "ProductPersonalization"]]
+        #expect(declared == Dictionary(uniqueKeysWithValues: expected.map { ("NSPrivacyCollectedDataType" + $0.key, $0.value) }))
+    }
+
     @Test func customerSupportIsDeclaredExactlyWhenTheBuildCanSendAnswerFeedback() throws {
         let url = Self.root.appendingPathComponent("tooling/release/app_flags.json")
         let flags = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
