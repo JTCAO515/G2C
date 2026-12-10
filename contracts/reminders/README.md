@@ -3,7 +3,7 @@
 主动提醒的触发记录（#2663「A 主动提醒与在途」）。方案见 A-1 文档 `docs/plan/build100/proactive-reminders.md`（#2859）第三节。
 
 - 服务端计算：`backend/feasibility/cj_feasibility/reminders.py`，纯函数 `triggers(trip, facts, now, enabled_kinds)`。
-  不连数据库、不联网、不调模型。现在算两类：`booking_release`、`closed_day`（A-2 #2846）。
+  不连数据库、不联网、不调模型。现在算三类：`booking_release`、`closed_day`（A-2 #2846），以及 `weather_alert`（A-4 #2848，预警由调用方先查好再传进来，见下文）。
 - 本机计算的类别（免签、车次、该出发了）产出同一种记录，由 A-5、A-6、A-8 落实。
 - 读取路由 `GET /v1/trip-reminders` 和服务端开关 `CJ_LIO_TRIP_REMINDERS`：见本目录 `TRIP-REMINDERS.1.md`。
 
@@ -31,6 +31,40 @@
 - `closed_day` 的 `facts.weekday` 按 ISO 计：1 是周一，7 是周日。App 的 `Calendar.weekday` 和 `LioAttractionBookingRule.closedWeekdays` 是 1 = 周日，读的时候要换算。
 - `proposal` 里没有 `open_official`：这条事实没有官方页面地址。
 - `dedupe_key`：`<kind>:<subject.key>:<day>`，`subject.key` 是数据文件里的原始 id（预约规则 id 或地点库 id）。
+
+## weather_alert（A-4 #2848，2026-12-10 新增）
+
+只新增这一类的说明，记录格式 REMINDER-TRIGGER.1 一个字段都不变。服务端由开关 `CJ_LIO_TRIP_WEATHER_ALERTS` 控制，默认关（见 `TRIP-REMINDERS.1.md` 末尾的「实现状态」）。
+
+```json
+{
+  "version": "REMINDER-TRIGGER.1",
+  "kind": "weather_alert",
+  "subject": {"trip_id": "trip-1", "item_id": "item-1", "key": "1003@39.9,116.3"},
+  "day": "2026-12-11",
+  "fire_at": null,
+  "expires_at": "2026-12-11T23:59:59+08:00",
+  "level": "ask",
+  "facts": {"visit_day": "2026-12-11", "event": "rainstorm", "event_code": "1003", "event_name": "暴雨",
+            "color": "yellow", "headline": "北京市气象台发布暴雨黄色预警信号", "alert_id": "202612101000000000000001",
+            "issued_at": "2026-12-10T08:00:00+08:00", "expires_at": "2026-12-12T08:00:00+08:00"},
+  "sources": [{"title": "北京市气象台", "url": "https://www.qweather.com/", "checked_at": "2026-12-10"}],
+  "dedupe_key": "weather_alert:1003@39.9,116.3:2026-12-11",
+  "proposal": ["review_change", "dismiss", "mute_kind"]
+}
+```
+
+- **什么时候有**：今天起 3 天内的行程日，当天条目的地点（按坐标，保留一位小数，约 11 公里）有和风天气给出的官方预警，并且同时满足：
+  - 颜色是黄色及以上：`yellow`、`amber`、`orange`、`red`、`purple`、`black`。`blue`、`white`、`gray`、`green` 和没有颜色的都不算。这就是 A-1 留给 A-4 定的「黄色及以上」怎么对应；
+  - 类型是方案里的十类之一，按和风的中国事件代码：台风 1001、暴雨 1003、暴雪 1004、寒潮 1005、大风 1006、沙尘暴 1007、高温 1009、雷电 1014、冰雹 1015、大雾 1017、沙尘 1051。其他类型（例如森林火险）不出；
+  - 不是取消消息（`messageType` 为 `cancel`），有失效时间，并且在这一天里生效（从开始时刻到失效时刻和这一天有交集），也还没过期。
+- **什么时候没有**：普通下雨、降温（没有官方预警，或者只有蓝色预警）；地点没有坐标；查询失败、没有数据，或者服务端本月的预警查询次数到了上限。没数据就不提醒、不猜。
+- `fire_at` 一律为 null：天气只出卡，不排本机通知（方案第四节）。`level` 是 `ask`。
+- `expires_at`：预警失效时刻和这一天结束时刻里较早的那个。`facts.expires_at` 是预警本身的失效时刻。
+- `subject.key`：`<事件代码>@<一位小数坐标>`。同一地点、同一天、同一类预警只出一张卡；有更新消息时，用最新发布的那条。
+- `facts.headline`、`facts.event_name` 是预警原文（中文）。卡片文字由 A-7 按旅客的语言来写；`facts.event` 是固定的英文类型名，本机模板可以直接用。
+- `sources`：标题是发布机构（没有就写 QWeather），地址是和风的署名页，`checked_at` 是发布日期。
+- `proposal`：`review_change`（把户外项换成室内项的提议）、`dismiss`、`mute_kind`。和风不提供预警原文的官方链接，所以没有 `open_official`。
 
 ## 共享测试向量
 

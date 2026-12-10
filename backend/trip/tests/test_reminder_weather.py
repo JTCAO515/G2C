@@ -231,7 +231,7 @@ class VersionedBoundary(FakeBoundary):
         return result
 
 
-@patch.dict(os.environ, {'CJ_ENV': 'local', route.SWITCH: '1'})
+@patch.dict(os.environ, {'CJ_ENV': 'local', route.SWITCH: '1', route.WEATHER_SWITCH: '1'})
 class Route(unittest.TestCase):
     def client(self, source, *, boundary=FakeBoundary):
         app = create_app()
@@ -263,6 +263,16 @@ class Route(unittest.TestCase):
         source = FakeSource({POINT: alerts('yellow_rainstorm')})
         body = self.get(self.client(source, boundary=VersionedBoundary)).json()
         self.assertEqual(body['triggers'], [])
+
+    def test_the_weather_switch_off_reads_once_and_asks_nothing(self):
+        for value in (None, '0', 'true', ' 1', ''):
+            env = {key: v for key, v in os.environ.items() if key != route.WEATHER_SWITCH}
+            if value is not None:
+                env[route.WEATHER_SWITCH] = value
+            source = FakeSource({POINT: alerts('yellow_rainstorm')})
+            with patch.dict(os.environ, env, clear=True):
+                body = self.get(self.client(source)).json()
+            self.assertEqual((body['triggers'], source.asked, self.boundary.calls), ([], [], ['token-a']), value)
 
     def test_no_data_is_an_answer_without_the_card(self):
         body = self.get(self.client(FakeSource({}))).json()

@@ -14,7 +14,8 @@ read.
 The place library's closed weekdays are not used yet: its records carry no review period, and a reminder never
 repeats a fact that cannot go stale.
 
-Weather alerts (A-4 #2848): only when `kinds` has `weather_alert` and the weather relay is configured
+Weather alerts (A-4 #2848): only with `CJ_LIO_TRIP_WEATHER_ALERTS=1` (api.env, read on every request; anything else is
+off), when `kinds` has `weather_alert` and the weather relay is configured
 (`register_weather_alerts`, from deploy/hk/travel_runtime.py). The trip's places are read under the owner's boundary,
 the alerts are asked for outside it (`cj_trip.reminder_weather`, never inside a database transaction), then the trip is
 read again for the answer; a version that changed in between gives no weather alert. Not configured: no weather alert.
@@ -42,6 +43,7 @@ from .domain import Denied, identifier
 VERSION = 'TRIP-REMINDERS.1'
 PATH = '/v1/trip-reminders'
 SWITCH = 'CJ_LIO_TRIP_REMINDERS'
+WEATHER_SWITCH = 'CJ_LIO_TRIP_WEATHER_ALERTS'
 CONTENT_VERSIONS = ('structured.3', 'structured.4')
 _ISO = {'monday': 1, 'tuesday': 2, 'wednesday': 3, 'thursday': 4, 'friday': 5, 'saturday': 6, 'sunday': 7}
 
@@ -49,6 +51,11 @@ _ISO = {'monday': 1, 'tuesday': 2, 'wednesday': 3, 'thursday': 4, 'friday': 5, '
 def enabled(environ=None):
     """Only the exact value '1' turns the route on; anything else is off (fail closed)."""
     return (os.environ if environ is None else environ).get(SWITCH) == '1'
+
+
+def weather_enabled(environ=None):
+    """Only the exact value '1' lets the read weigh weather alerts; anything else is off (fail closed)."""
+    return (os.environ if environ is None else environ).get(WEATHER_SWITCH) == '1'
 
 
 def parse_kinds(text):
@@ -157,7 +164,8 @@ def _routes(app, boundary, *, max_response_bytes, clock=None, facts=None):
         except ValueError:
             return _error(request, 400, 'INVALID_INPUT', 'input', 'failed', 'do_not_retry')
 
-        weather = getattr(request.app.state, 'reminder_weather_alerts', None) if 'weather_alert' in kinds else None
+        weather = (getattr(request.app.state, 'reminder_weather_alerts', None)
+                   if 'weather_alert' in kinds and weather_enabled() else None)
         moment = now()
 
         def operation():
