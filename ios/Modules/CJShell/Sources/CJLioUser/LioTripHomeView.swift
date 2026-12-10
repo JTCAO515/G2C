@@ -670,6 +670,14 @@ struct LioTripHome: View {
                     .foregroundStyle(LioTheme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
+            // U-5 (#2840): a place that takes bookings ahead says so in the status table's words.
+            if let status = task.tripStatus {
+                Label(LioStatusCopy.detail(status, language), systemImage: LioStatusCopy.symbol(status))
+                    .font(.footnote)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.trip-home.status.\(task.key)")
+            }
             if case .booking(let id, _, _, let reminderSet) = task.kind {
                 if reminderSet {
                     Label(LioTripHomeCopy.reminderSet(language), systemImage: "bell.fill")

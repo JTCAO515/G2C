@@ -79,11 +79,13 @@
 - **已接**（U-5 第二个 PR）：
   - 行程时间线：`title(.saved)` 加 `detail(.saved)`
   - 行程列表：`title(.saved)` · 查看
-  - 对话行程卡：印章的无障碍标签改用 `title(.saved)`
   - 地点页：`LioPlaceCopy.bookingRequired` 改用 `title(.bookAhead)`
   - 行程修改卡：保存结果和第 3 节的对应关系加了测试锁定
 - **地点页的范围**：「需要预约」这个键同时用在地点状态行、门票列表和对话里的地点气泡提示，所以这几处都一起变成「需要提前预订」。P4 #2644 之前没有 NEEDS，凡是需要预约的地方都显示 `bookAhead`，不出现「票待确认」。
-- **待接**：首页「今天」里需要预约的项目（`LioTripHomeView`、`LioTripChecklist`）等 #2949 合并后再接。`ticketPending` 等 P4 #2644 补上订票状态字段后再接。
+  - 首页的预约任务：任务行下面显示 `detail(.bookAhead)` 和对应图标；勾选完成后不再显示（U-5 第三个 PR）
+- **待接**：
+  - 对话行程卡印章的无障碍标签仍是「已保存」。验收测试 `LioHomeUITests` 按这几个字找印章，改成 `title(.saved)` 要同时改那条断言，另行请示后再做。
+  - `ticketPending` 等 P4 #2644 补上订票状态字段后再接。
 
 ## 5. 验收进度（#2840）
 
