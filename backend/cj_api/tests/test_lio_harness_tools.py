@@ -4,6 +4,7 @@ The list is today's six tools, byte for byte; what the model reads when a call c
 do next and shows a call that would pass. The host side runs on the stub worker of test_lio_harness_host, with the real
 codecs (canonical_tool, _lio_tool_result) underneath.
 """
+import dataclasses
 import json
 from pathlib import Path
 import unittest
@@ -164,9 +165,23 @@ def pinned_cases():
     return cases
 
 
+def recorded_sources(result):
+    """Every field of each source: the key ties a citation to its trace line, observed_at is when it was read."""
+    return [dataclasses.asdict(source) for source in result.sources]
+
+
+def recorded_operations(worker):
+    """Each registered operation run: its key, registration, the lookup sent, the operation reference and the city
+    (a lookup without a confirmed city passes none)."""
+    return [dict(key=key, registration=registration, sent=json.loads(passed[0]), reference=passed[1],
+                 city=[None if city is None else city.adcode for city in passed[2:]])
+            for key, registration, passed in worker.operations]
+
+
 class Pinned(unittest.TestCase):
-    """call() against a recorded copy of what it returned when #3027 was reviewed: the whole result, its sources, the
-    progress events and the operations run. The old-port comparison is gone now that the host runs on call() (M wiring); this record stays."""
+    """call() against a recorded copy of what it returned when #3027 was reviewed: the whole result, every field of its
+    sources, the progress events and each operation run with the lookup it sent (#3039 review P2). The old-port
+    comparison is gone now that the host runs on call() (M wiring); this record stays."""
 
     def test_each_call_returns_what_was_recorded(self):
         recorded = {item['id']: item for item in json.loads(PINNED.read_text(encoding='utf-8'))['results']}
@@ -183,9 +198,9 @@ class Pinned(unittest.TestCase):
                 want = recorded[case_id]
                 self.assertEqual(result.ok, want['ok'])
                 self.assertEqual(result.content, want['content'])
-                self.assertEqual([[source.title, source.url] for source in result.sources], want['sources'])
+                self.assertEqual(recorded_sources(result), want['sources'])
                 self.assertEqual(events, want['events'])
-                self.assertEqual([operation[1] for operation in worker.operations], want['operations'])
+                self.assertEqual(recorded_operations(worker), want['operations'])
 
 
 class Query(unittest.TestCase):
