@@ -127,6 +127,17 @@ class Sentences(unittest.TestCase):
                     self.assertNotRegex(text, r"\bI(?:'ve| have)? (?:saved|stored|remembered)\b|\b(?:it|this) (?:is|was|has been) saved\b")
                     self.assertNotIn('今天之内', text)
 
+    def test_memory_off_makes_no_claim_about_what_is_stored(self):
+        # #3063: with consent withdrawn the items saved before are kept; the reply says they are not used and where to
+        # see or delete them, never that nothing is saved.
+        texts = REPLIES[('list', 'not_granted')]
+        self.assertNotRegex(texts['zh'], r'没有(?:为你)?保存(?:任何|过)|什么都没(?:有)?(?:保存|存)')
+        self.assertNotRegex(texts['en'], r"(?i)haven't saved|have not saved|nothing (?:is |has been )?saved|no preferences (?:are )?saved")
+        self.assertIn('不会用到', texts['zh'])
+        self.assertIn('「记忆」页查看或删除', texts['zh'])
+        self.assertIn("I'm not using anything in it", texts['en'])
+        self.assertIn('see or delete them on the Memory page', texts['en'])
+
     def test_a_saved_list_names_the_items_and_where_to_change_them(self):
         self.assertEqual(reply('list', 'zh', 'saved', ('慢节奏', '博物馆')),
                          '我目前保存了这些偏好：\n- 慢节奏\n- 博物馆\n可以在「记忆」页查看和修改。')
