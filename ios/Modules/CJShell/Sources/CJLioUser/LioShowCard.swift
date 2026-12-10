@@ -198,6 +198,9 @@ struct LioShowCardsView: View {
     @State private var baseline = LioShowCardDetails()
     @State private var confirmsClear = false
     @State private var notice: String?
+    /// The first read failed, so `notice` says changes are not kept; a later successful read clears it.
+    @State private var readFailed = false
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.lioTaxiEntry) private var taxiEntry
 
     init(language: LioLanguage, hotel: LioStayHotel?, detailsStore: LioShowCardDetailsStore? = nil,
@@ -356,30 +359,18 @@ struct LioShowCardsView: View {
             } catch is CancellationError {
                 return
             } catch {
+                readFailed = true
                 notice = language.text("Your saved details could not be read, so changes here are not kept.",
                                        "读不到之前保存的信息，这次填写的内容不会保存。")
             }
         }
-        .onChange(of: LioShowCardDetails(input)) { _, details in
-            guard canSave, let detailsStore else { return }
-            do {
-                // #2853: the menu page writes here too; only what changed on this page replaces the file's values.
-                let saved = try detailsStore.load()
-                let merged = details.merged(onto: saved, since: baseline)
-                // Nothing left to remember means no file, the same as after "Clear".
-                if merged == LioShowCardDetails() {
-                    if saved != merged { try detailsStore.clear() }
-                } else if merged != saved {
-                    try detailsStore.save(merged)
-                }
-                baseline = merged
-                if merged != details { merged.apply(to: &input) }
-            } catch is CancellationError {
-                return
-            } catch {
-                notice = language.text("Your details could not be kept on this phone.", "你填的信息没能保存在这台手机上。")
-            }
+        // #2853: the menu page may have ticked diets or allergies meanwhile; read the file again when the page comes
+        // back (from a card, or from another tab) and when the app returns to the foreground.
+        .onAppear { reread() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { reread() }
         }
+        .onChange(of: LioShowCardDetails(input)) { _, details in persist(details) }
         .confirmationDialog(language.text("Clear what you've entered?", "清除你填过的信息？"),
                             isPresented: $confirmsClear, titleVisibility: .visible) {
             Button(language.text("Clear", "清除"), role: .destructive) { clearDetails() }
@@ -387,6 +378,45 @@ struct LioShowCardsView: View {
             Text(language.text("Your name, allergies, usual medicine and similar details are removed from this phone. Your hotel stays.",
                                "姓名、过敏、常用药等信息会从这台手机上删除，酒店不受影响。"))
         }
+    }
+
+    /// Keeps what changed on this page, onto the file as it is now (#2853: the menu page writes here too).
+    private func persist(_ details: LioShowCardDetails) {
+        guard canSave, let detailsStore else { return }
+        do {
+            // Only what changed on this page replaces the file's values.
+            let saved = try detailsStore.load()
+            let merged = details.merged(onto: saved, since: baseline)
+            // Nothing left to remember means no file, the same as after "Clear".
+            if merged == LioShowCardDetails() {
+                if saved != merged { try detailsStore.clear() }
+            } else if merged != saved {
+                try detailsStore.save(merged)
+            }
+            baseline = merged
+            if merged != details { merged.apply(to: &input) }
+        } catch is CancellationError {
+            return
+        } catch {
+            notice = language.text("Your details could not be kept on this phone.", "你填的信息没能保存在这台手机上。")
+        }
+    }
+
+    /// #2853: shows what the menu page kept meanwhile. Anything changed here and not yet in the file stays; a first
+    /// read that failed and now succeeds starts saving, so the "not kept" notice goes. The read-only offline view
+    /// (#2854) shows what it read when it opened and does not read again.
+    private func reread() {
+        guard loaded, !readOnly, let detailsStore else { return }
+        guard let saved = try? detailsStore.load() else { return }
+        let current = LioShowCardDetails(input)
+        let next = current.merged(onto: saved, since: baseline)
+        baseline = saved
+        if !canSave {
+            canSave = true
+            if readFailed { readFailed = false; notice = nil }
+        }
+        if next != current { next.apply(to: &input) }
+        if next != saved { persist(next) }
     }
 
     private func section<Rows: View>(_ title: String, symbol: String, @ViewBuilder rows: () -> Rows) -> some View {
