@@ -144,28 +144,46 @@ def _log_context_invalid(binding, error):
     carry an input value, so its cause_site is `-`. phase: the `phase` of _execute when it raised (`-` before the
     first one, e.g. Memory capture); line: the deepest worker.py line. A logging failure never changes the outcome."""
     try:
-        from .run_unknown import _CLASS, site_of
-        cause = error.__cause__ if error.__cause__ is not None else (None if error.__suppress_context__ else error.__context__)
-        def name(value):
-            return '-' if value is None else type(value).__name__ if _CLASS.fullmatch(type(value).__name__) else 'other'
-        def site(value):
-            if value is None or not type(value).__module__.startswith('cj_'):
-                return '-'
-            return site_of(value.args[0] if len(value.args) == 1 and type(value.args[0]) is str else '')
-        phase, line, tb = '-', '-', error.__traceback__
-        while tb is not None:
-            frame = tb.tb_frame
-            if frame.f_code.co_filename == __file__:
-                line = tb.tb_lineno
-                if frame.f_code.co_name == '_execute':
-                    value = frame.f_locals.get('phase')
-                    phase = value if type(value) is str and value.replace('_', '').isalnum() and len(value) <= 40 else '-'
-            tb = tb.tb_next
         logging.getLogger('cj_usage.audit').warning(
             'LIO_CONTEXT_INVALID run_id=%s error=%s site=%s cause=%s cause_site=%s phase=%s line=%s', binding.run_id,
-            name(error), site(error), name(cause), site(cause), phase, line)
+            *_stop_fields(error))
     except Exception:
         pass
+
+
+def _log_run_stopped(binding, status, error):
+    """#2807: every RUN that ends failed or unknown on a path that wrote no other line says why, in the same fields as
+    LIO_CONTEXT_INVALID (class names, code-literal hashes, phase, line; never message text). Not behind a switch: a
+    turn that ends with no answer and no reason cannot be told apart from a slow one. A logging failure never changes
+    the outcome."""
+    try:
+        logging.getLogger('cj_usage.audit').warning(
+            'LIO_RUN_STOPPED run_id=%s status=%s error=%s site=%s cause=%s cause_site=%s phase=%s line=%s',
+            binding.run_id, status, *_stop_fields(error))
+    except Exception:
+        pass
+
+
+def _stop_fields(error):
+    """error, site, cause, cause_site, phase and line for LIO_CONTEXT_INVALID and LIO_RUN_STOPPED."""
+    from .run_unknown import _CLASS, site_of
+    cause = error.__cause__ if error.__cause__ is not None else (None if error.__suppress_context__ else error.__context__)
+    def name(value):
+        return '-' if value is None else type(value).__name__ if _CLASS.fullmatch(type(value).__name__) else 'other'
+    def site(value):
+        if value is None or not type(value).__module__.startswith('cj_'):
+            return '-'
+        return site_of(value.args[0] if len(value.args) == 1 and type(value.args[0]) is str else '')
+    phase, line, tb = '-', '-', error.__traceback__
+    while tb is not None:
+        frame = tb.tb_frame
+        if frame.f_code.co_filename == __file__:
+            line = tb.tb_lineno
+            if frame.f_code.co_name == '_execute':
+                value = frame.f_locals.get('phase')
+                phase = value if type(value) is str and value.replace('_', '').isalnum() and len(value) <= 40 else '-'
+        tb = tb.tb_next
+    return name(error), site(error), name(cause), site(cause), phase, line
 
 
 @dataclass(frozen=True)
@@ -194,6 +212,7 @@ class RunWorker:
         self.history_adapter=history_adapter
         self.memory_run = None
         self.memory_given = None
+        self.lio_memory_status = None
         self.message_context=message_context
         self._publication_check=None
         self.edit_publisher=edit_publisher
@@ -374,9 +393,9 @@ class RunWorker:
         if self.memory_history and registration in ('model.lio_exploration.1','model.lio_tasks.1'):
             import json
             self._model_history(binding,json.loads(argument.messages),argument.system,message_refs=message_refs)
-        if self.memory_history and registration in ('model.answer','model.draft','model.lio_intake.1','model.lio_intake.2','model.lio_intake.3','model.lio_intake.4','model.lio_intake.5','model.lio_intake.6','model.lio_intake.7','model.lio_intake.8','model.lio_intake.9'):
+        if self.memory_history and registration in ('model.answer','model.draft','model.lio_intake.9'):
             from cj_message.lio_context import DiscussionPreviewInput
-            if registration in ('model.lio_intake.3','model.lio_intake.4','model.lio_intake.5','model.lio_intake.6','model.lio_intake.7','model.lio_intake.8','model.lio_intake.9'):messages,system,_,_=argument
+            if registration=='model.lio_intake.9':messages,system,_,_=argument
             elif type(argument) is DiscussionPreviewInput:messages,system=argument.messages,argument.system
             else:messages,system,_=argument
             self._model_history(binding,messages,system,message_refs=message_refs)
@@ -463,10 +482,14 @@ class RunWorker:
             logging.getLogger('cj_usage.audit').info('LIO_SAFETY_CONTEXT_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
             return (text,)
 
-    def _memory_messages(self, binding, text):
+    def _memory_messages(self, binding, text, *, answer=False):
         """`memory_run.messages(text)`, through the consent and health/religion guard when CJ_LIO_MEMORY_GUARD=on
-        (#2084). Off: the same messages, and `memory_given` stays None."""
-        from cj_message.lio_plan_memory import guarded
+        (#2084). Off: the same messages, and `memory_given` stays None. For the answer (`answer=True`) the same
+        messages, and `lio_memory_status` for its prompt (#2626, CJ_LIO_MEMORY_STATUS; off it stays None)."""
+        from cj_message.lio_plan_memory import answer_guarded, guarded
+        if answer:
+            messages, self.memory_given, self.lio_memory_status = answer_guarded(self, binding, self.memory_run.messages(text))
+            return messages
         messages, self.memory_given = guarded(self, binding, self.memory_run.messages(text))
         return messages
 
@@ -563,36 +586,46 @@ class RunWorker:
                               runs=Service(OwnedRepository(), runs.valid))
             owned.run_timing = RunTiming(binding)
             status = 'exception'
+            from cj_message.lio_context_given import forget, running
             try:
-                if self.edit_publisher is not None:
-                    with self.message_context.worker_repository(owned.runs.repository):
-                        outcome = owned._owned(receipt,binding)
-                else:
-                    outcome = owned._owned(receipt, binding)
+                # P-3 follow-up (#2643): reads of Trip/draft/NEEDS rows in this context count for this RUN.
+                with running(binding.run_id):
+                    if self.edit_publisher is not None:
+                        with self.message_context.worker_repository(owned.runs.repository):
+                            outcome = owned._owned(receipt,binding)
+                    else:
+                        outcome = owned._owned(receipt, binding)
                 status = outcome.status
                 return outcome
             finally:
                 owned.run_timing.log(status)
+                # P-3 follow-up (#2643): this attempt's notes end with it. A completed answer already took them. Every
+                # 'waiting' outcome comes before the 'started' event, so before any model call; once started, a RUN
+                # ends terminal (an interrupted one as unknown) and is never resumed, so no later answer joins the
+                # output of a model call whose notes are forgotten here.
+                forget(binding.run_id)
 
     def _owned(self, receipt, binding):
         try:
             return self._execute(receipt, binding)
         except _Stopped as stopped:
             return self._finish(receipt, stopped.state)
-        except BudgetUnknown:
+        except BudgetUnknown as error:
             current = self.runs.snapshot(binding)
             if current.status != 'running':
                 # No execution retry/terminal rewrite for queued or terminal RUN.
                 # Terminal RUN is durable; expose failed stop reconciliation rather
                 # than retrying the accounting mutation inside this invocation.
                 raise
+            _log_run_stopped(binding, 'unknown', error)
             current = self._event(binding, current, 'unknown')
             return self._finish(receipt, current)
-        except (LeaseUnavailable, _PublicationUncertain, RuntimeUnknown,PlaceSourceUnavailable):
+        except (LeaseUnavailable, _PublicationUncertain, RuntimeUnknown,PlaceSourceUnavailable) as error:
             current = self.runs.snapshot(binding)
             if self.message_context is not None and current.status=='queued':
                 raise
             if current.status not in TERMINAL:
+                _log_run_stopped(binding, 'unknown', error)
                 current = self._event(binding, current, 'unknown')
             return self._finish(receipt, current)
         except (Denied, NeedsDenied, RuntimeDenied) as error:
@@ -638,6 +671,13 @@ class RunWorker:
             state = self._event(binding, state, 'started')
         except Conflict:
             return Outcome(receipt.message_id, receipt.run_id, 'waiting')
+        from cj_memory.given import mask_enabled
+        if mask_enabled():
+            # P-3 follow-up (#2643): the readers of earlier originals and replies note, for this RUN, what they hand a
+            # model; the completed answer records it (lio_context_given) so a later context withholds only what saw a
+            # stopped or erased original. Off unless CJ_LIO_MEMORY_MASK=on.
+            from cj_message.lio_context_given import begin
+            begin(binding.run_id)
         stored = lio_original if lio_original is not None else self.messages.query(receipt.message_id)
         command = json.loads(stored.raw)
         text = command['text']
@@ -655,6 +695,7 @@ class RunWorker:
             self.memory_run = (self.history_adapter.capture(binding) if self.memory_history
                                else self.memory.capture(binding))
             self.memory_given = None
+            self.lio_memory_status = None
             wrapper=_EditMemoryProvider if self.edit_publisher is not None else _MemoryProvider
             self.provider = wrapper(self.provider, self.memory_run)
         if self.needs_lease is not None and command['creation_intent'] == 'consider_trip':
@@ -686,7 +727,7 @@ class RunWorker:
                 state=self.runs.snapshot(binding)
             phase='answer_context'
             inputs = ([{'role': 'user', 'content': text}] if self.memory_run is None
-                      else self._memory_messages(binding, text))
+                      else self._memory_messages(binding, text, answer=True))
             if self.message_context is not None:
                 inputs=self.message_context.answer_messages(binding,inputs)
             message_refs=()
@@ -807,6 +848,36 @@ class RunWorker:
                     raise
                 except Exception as error:
                     logging.getLogger('cj_usage.audit').info('LIO_MEMORY_USED_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
+            if state.text.strip() and self.memory_run is not None:
+                # P-3 (#2643): every id this answer really handed the model (after the guard; none: an empty list), so a
+                # later answer context withholds only replies that may repeat a stopped item. Off unless
+                # CJ_LIO_MEMORY_MASK=on; a failure never touches the answer (the context then keeps the old rule).
+                try:
+                    from cj_memory.given import given_effect
+                    if self.memory_given is None:
+                        record = given_effect(self.memory_run)
+                    else:
+                        from cj_message.lio_plan_memory import kept_item
+                        record = given_effect(self.memory_run, keep=kept_item, given=bool(self.memory_given))
+                    if record is not None:
+                        state = self._event(binding, state, 'effect_committed', record)
+                except _NEVER_SWALLOWED:
+                    raise
+                except Exception as error:
+                    logging.getLogger('cj_usage.audit').info('LIO_MEMORY_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
+            if state.text.strip():
+                # P-3 follow-up (#2643): which earlier originals and replies this answer's models were given as text, and
+                # whether it had a Memory run at all. Written with or without Memory; nothing unless noting began (mask
+                # on). A failure never touches the answer: that reply then keeps the old rule.
+                try:
+                    from cj_message.lio_context_given import take
+                    record = take(binding.run_id, memory=self.memory_run is not None)
+                    if record is not None:
+                        state = self._event(binding, state, 'effect_committed', record)
+                except _NEVER_SWALLOWED:
+                    raise
+                except Exception as error:
+                    logging.getLogger('cj_usage.audit').info('LIO_CONTEXT_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
             if split_layout and state.text.strip() and self.lio_memory is not None and hasattr(self.lio_memory, 'consent_prompt'):
                 # #1999 (M-1): the one-time "may Lio remember your preferences?" marker; code only, no model, nothing stored
                 # about the preference. A failure here never touches the answer.
@@ -830,9 +901,11 @@ class RunWorker:
             if publish_memory is not None:
                 phase='memory_publish'
                 publish_memory()
-        except BudgetExceeded:
+        except BudgetExceeded as error:
+            _log_run_stopped(binding, 'failed', error)
             state = self._budget_rejection(binding,'answer')
-        except ProviderFailed:
+        except ProviderFailed as error:
+            _log_run_stopped(binding, 'failed', error)
             state = self._event(binding, self.runs.snapshot(binding), 'failed')
         except CompleteUnsettledAnswer as answer:
             from cj_message.lio_context import UNSETTLED_VISIBLE_ANSWER
@@ -864,10 +937,13 @@ class RunWorker:
                                                   'model.runtime_reflection.1',payload):
                 state=self._event(binding,state,'text_delta',chunk)
             state=self._event(binding,state,'completed')
-        except BudgetExceeded:
+        except BudgetExceeded as error:
+            _log_run_stopped(binding,'failed',error)
             state=self._budget_rejection(binding,'answer')
-        except ProviderFailed:
+        except ProviderFailed as error:
+            _log_run_stopped(binding,'failed',error)
             state=self._event(binding,self.runs.snapshot(binding),'failed')
-        except ProviderUnknown:
+        except ProviderUnknown as error:
+            _log_run_stopped(binding,'unknown',error)
             state=self._event(binding,self.runs.snapshot(binding),'unknown')
         return self._finish(receipt,state)

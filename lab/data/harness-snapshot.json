@@ -1,6 +1,6 @@
 {
  "source_commit": "c5b8c21e61f4f0c2789bd739ce52250f078a50a2",
- "map_commit": "81853a5321757b544dc5da6b676abc541098f2e8",
+ "map_commit": "bdf90887e515af328328fd1a5d06dfbfe280d524",
  "prompt_file": "backend/message/cj_message/lio_prompt.py",
  "prompt_blocks": [
   {
@@ -218,8 +218,9 @@
   {
    "id": "answer_context",
    "name": "回答上下文",
-   "what": "What the answer model sees besides the prompt: recent assistant replies, saved-trip scene, profile cards, fact blocks, entry rules.",
+   "what": "What the answer model sees besides the prompt: earlier Lio replies (dialogue history), saved-trip scene, profile cards, fact blocks, entry rules.",
    "files": [
+    "backend/cj_api/lio_dialogue_history.py",
     "backend/cj_api/lio_assistant_context.py",
     "backend/cj_api/lio_scene.py",
     "backend/cj_api/lio_profile_cards.py",

@@ -1,6 +1,6 @@
 {
   "data_version": 1,
-  "checked_at": "2026-12-08",
+  "checked_at": "2026-12-09",
   "review_every_days": 30,
   "official_fallback": [
     {
@@ -80,12 +80,35 @@
       ]
     },
     {
+      "id": "brunei-visa-free",
+      "kind": "visa_free",
+      "max_stay_days": 30,
+      "valid_from": null,
+      "valid_until": null,
+      "checked_at": "2026-12-09",
+      "summary": {
+        "zh": "持普通护照来华经商、旅游观光、探亲访友、交流访问、过境，停留不超过 30 天，可免办签证入境。",
+        "en": "Ordinary passport holders may enter visa-free for business, tourism, visiting family or friends, exchanges or transit, staying up to 30 days."
+      },
+      "not_covered": {
+        "zh": "官方目前未对文莱设施行期限，这不代表以后不会调整，出发前以官方为准。不符合免签条件的，仍需在入境前办妥来华签证。",
+        "en": "The official sources currently set no end date for Brunei; that does not mean it cannot change, so check the official sources before you travel. If you do not meet these conditions, get a Chinese visa before you travel."
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1829939/content.html",
+          "publisher": { "zh": "国家移民管理局：单方面免签政策常见问题解答（50 国，对文莱未设施行期限）", "en": "National Immigration Administration: FAQs on the unilateral visa-free policy (50 countries; no end date set for Brunei)" },
+          "published": "2026-12-01"
+        }
+      ]
+    },
+    {
       "id": "transit-240h",
       "kind": "transit",
       "max_stay_days": 10,
       "valid_from": null,
       "valid_until": null,
-      "checked_at": "2026-12-08",
+      "checked_at": "2026-12-09",
       "summary": {
         "zh": "持本人普通护照和确定日期及行程的联程客票，经中国前往第三国或地区，可从 24 个省份 65 个开放口岸中的任一口岸免签入境，在规定区域停留活动不超过 10 天；可在这些省份的允许停留区域内跨省活动。",
         "en": "With your own ordinary passport and an onward ticket with a confirmed date and itinerary to a third country or region, you may enter visa-free at any of 65 open ports in 24 provinces and stay up to 10 days within the permitted areas, travelling across provinces inside them."
@@ -99,6 +122,11 @@
           "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
           "publisher": { "zh": "国家移民管理局：过境免签政策（57 国）", "en": "National Immigration Administration: Visa-free transit policy (57 countries)" },
           "published": "2026-08-20"
+        },
+        {
+          "url": "https://ca.china-embassy.gov.cn/lsyw/lszj/mqzc00/gjmq00/202501/t20250110_11530399.htm",
+          "publisher": { "zh": "中国驻加拿大使馆：240 小时过境免签（适用口岸和停留区域的文字版）", "en": "Chinese Embassy in Canada: 240-hour visa-free transit (ports and permitted areas as text)" },
+          "published": "2026-11-01"
         }
       ]
     }
@@ -114,7 +142,7 @@
     { "code": "BE", "name": { "zh": "比利时", "en": "Belgium" }, "policies": ["unilateral-visa-free-2026", "transit-240h"], "otherwise": "visa_required", "checked_at": "2026-12-08" },
     { "code": "BA", "name": { "zh": "波黑", "en": "Bosnia and Herzegovina" }, "policies": ["transit-240h"], "otherwise": "check_official", "checked_at": "2026-12-08" },
     { "code": "BR", "name": { "zh": "巴西", "en": "Brazil" }, "policies": ["unilateral-visa-free-2026", "transit-240h"], "otherwise": "visa_required", "checked_at": "2026-12-08" },
-    { "code": "BN", "name": { "zh": "文莱", "en": "Brunei" }, "policies": ["transit-240h"], "otherwise": "check_official", "checked_at": "2026-12-08" },
+    { "code": "BN", "name": { "zh": "文莱", "en": "Brunei" }, "policies": ["brunei-visa-free", "transit-240h"], "otherwise": "visa_required", "checked_at": "2026-12-09" },
     { "code": "BG", "name": { "zh": "保加利亚", "en": "Bulgaria" }, "policies": ["unilateral-visa-free-2026", "transit-240h"], "otherwise": "visa_required", "checked_at": "2026-12-08" },
     { "code": "CA", "name": { "zh": "加拿大", "en": "Canada" }, "policies": ["uk-canada-visa-free-2026", "transit-240h"], "otherwise": "visa_required", "checked_at": "2026-12-08" },
     { "code": "CL", "name": { "zh": "智利", "en": "Chile" }, "policies": ["unilateral-visa-free-2026", "transit-240h"], "otherwise": "visa_required", "checked_at": "2026-12-08" },

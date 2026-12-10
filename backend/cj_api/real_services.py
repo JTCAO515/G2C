@@ -166,6 +166,9 @@ class ModelInput:
     national:bool=False
     confirmed_destination:bool=True
     retain_unsettled_answer:bool=False
+    # #2687: the thinking effort the caller names for this turn (provider.THINKING_EFFORTS). None, the default and
+    # what every old-chain call passes, leaves the prepared input and the call exactly as they were.
+    effort:str|None=None
 
 
 def _taxi_destination(data):
@@ -464,14 +467,6 @@ class RealTools:
             from .local_lio_provider_sources import ROUTE_REGISTRATION
             pipeline[ROUTE_REGISTRATION]=route_registration(self.services)
         return MappingProxyType({'model.answer':Registration('model',self._answer_input),'model.draft':model,'model.tool_turn':model,
-            'model.lio_intake.1':Registration('model',self._lio_intake_input),
-            'model.lio_intake.2':Registration('model',self._lio_intake_schema_input),
-            'model.lio_intake.3':Registration('model',self._lio_intake_current_input),
-            'model.lio_intake.4':Registration('model',self._lio_intake_modes_input),
-            'model.lio_intake.5':Registration('model',self._lio_intake_start_input),
-            'model.lio_intake.6':Registration('model',self._lio_intake_flat_input),
-            'model.lio_intake.7':Registration('model',self._lio_intake_facts_input),
-            'model.lio_intake.8':Registration('model',self._lio_intake_flow_input),
             'model.lio_intake.9':Registration('model',self._lio_intake_optional_input),
             'model.lio_exploration.1':Registration('model',self._lio_exploration_input),
             'model.lio_tasks.1':Registration('model',self._lio_tasks_input),
@@ -699,32 +694,8 @@ class RealTools:
             return invoke
         return InvocationInput(original,None,bind,_receipt(metadata),tool_output_limit=PLACE_CHECK_OUTPUT_LIMIT)
 
-    def _lio_intake_input(self,argument):
-        return self._model_input(argument,national_intake=True)
-
     def _answer_input(self,argument):
         return self._model_input(argument,answer_preparation=True)
-
-    def _lio_intake_schema_input(self,argument):
-        return self._model_input(argument,national_intake=True,intake_profile='LIO-planning-intake.2')
-
-    def _lio_intake_current_input(self,argument):
-        return self._model_input(argument,national_intake=True,intake_profile='LIO-planning-intake.3')
-
-    def _lio_intake_modes_input(self,argument):
-        return self._model_input(argument,national_intake=True,intake_profile='LIO-planning-intake.4')
-
-    def _lio_intake_start_input(self,argument):
-        return self._model_input(argument,national_intake=True,intake_profile='LIO-planning-intake.5')
-
-    def _lio_intake_flat_input(self,argument):
-        return self._model_input(argument,national_intake=True,intake_profile='LIO-planning-intake.6')
-
-    def _lio_intake_facts_input(self,argument):
-        return self._model_input(argument,national_intake=True,intake_profile='LIO-planning-intake.7')
-
-    def _lio_intake_flow_input(self,argument):
-        return self._model_input(argument,national_intake=True,intake_profile='LIO-planning-intake.8')
 
     def _lio_intake_optional_input(self,argument):
         return self._model_input(argument,national_intake=True,intake_profile='LIO-planning-intake.9')
@@ -748,7 +719,7 @@ class RealTools:
             raise BudgetUnknown('explicit task understanding packet required')
         return self._model_input(argument,national_intake=True,intake_profile=TASKS)
 
-    def _model_input(self,argument,*,release_after_send=False,national_intake=False,intake_profile='LIO-planning-intake.1',answer_preparation=False):
+    def _model_input(self,argument,*,release_after_send=False,national_intake=False,intake_profile=None,answer_preparation=False):
         from cj_draft.grouped_plan import GroupedDraftInput,response_format_sha256 as grouped_schema_sha256
         from cj_message.lio_context import DiscussionPreviewInput,discussion_preview_format_sha256
         from cj_message.lio_exploration_schema import ExplorationInput,response_format_sha256 as exploration_sha
@@ -760,7 +731,7 @@ class RealTools:
         grouped=type(argument) is GroupedDraftInput
         discussion_preview=type(argument) is DiscussionPreviewInput
         native_turn = type(argument) is ModelInput
-        indexed=intake_profile in ('LIO-planning-intake.3','LIO-planning-intake.4','LIO-planning-intake.5','LIO-planning-intake.6','LIO-planning-intake.7','LIO-planning-intake.8','LIO-planning-intake.9')
+        indexed=intake_profile=='LIO-planning-intake.9'
         if exploration or tasks:
             if not national_intake or release_after_send or answer_preparation:
                 raise BudgetUnknown('explicit exploration registration required')
@@ -790,16 +761,8 @@ class RealTools:
         wrapped=type(provider) in (_MemoryProvider,_EditMemoryProvider)
         if (provider.original if wrapped else provider) is not self.services.model:
             raise BudgetUnknown('M4 model registration mismatch')
-        from cj_agent.lio_intake_schema import SCHEMA_SHA256
-        from cj_agent.lio_intake_current_schema import response_format_sha256
-        from cj_agent.lio_intake_modes_schema import response_format_sha256 as modes_sha256
-        from cj_agent.lio_intake_start_schema import response_format_sha256 as start_sha256
-        from cj_agent.lio_intake_flat_schema import response_format_sha256 as flat_sha256
-        from cj_agent.lio_intake_facts_schema import response_format_sha256 as facts_sha256
-        from cj_agent.lio_intake_flow_schema import response_format_sha256 as flow_sha256
-        from cj_agent.lio_intake_optional_schema import response_format_sha256 as optional_sha256
-        indexed_sha=(optional_sha256 if intake_profile=='LIO-planning-intake.9' else flow_sha256 if intake_profile=='LIO-planning-intake.8' else facts_sha256 if intake_profile=='LIO-planning-intake.7' else flat_sha256 if intake_profile=='LIO-planning-intake.6' else start_sha256 if intake_profile=='LIO-planning-intake.5' else
-                     modes_sha256 if intake_profile=='LIO-planning-intake.4' else response_format_sha256)
+        # #2657: only the ninth intake generation is registered; the first eight were retired.
+        from cj_agent.lio_intake_optional_schema import response_format_sha256 as indexed_sha
         selected_tools=(self.national_tools if argument.national else self.native_tools) if native_turn else None
         if native_turn and argument.national and not argument.confirmed_destination:
             eligible=[tool for tool in selected_tools if tool['function']['name']in('fact','visitor_fact')]
@@ -837,13 +800,16 @@ class RealTools:
                            **({'structured_profile':intake_profile} if national_intake else {}),
                            **({'response_format_sha256':exploration_sha(intake_profile),'lio_origin':argument.origin.descriptor()} if exploration else {}),
                            **({'response_format_sha256':exploration_sha(intake_profile)} if tasks else {}),
-                           **({'response_format_sha256':SCHEMA_SHA256} if national_intake and intake_profile=='LIO-planning-intake.2' else {}),
                            **({'current_source_index':source_index,'response_format_sha256':
                                indexed_sha(source_index)}
                               if indexed else {}),
                            **({'answer_format_profile':'lio-user.1'} if native_turn and argument.lio_answer else {}),
-                           **({'native_turn_profile':turn_profile,'external_tools_disabled':final_answer} if native_turn else {})))
+                           **({'native_turn_profile':turn_profile,'external_tools_disabled':final_answer} if native_turn else {}),
+                           **({'thinking_effort':argument.effort} if native_turn and argument.effort is not None else {})))
         inputs=json.loads(raw);metadata={}
+        # #2687: the supplier's token counts of this call (provider.USAGE_KEYS), filled when the receipt is. Kept apart
+        # from `metadata`, which is the receipt and goes into evidence artifacts as it is. The trace reads it (#2646).
+        counts={}
         rejection_memory=provider.memory if wrapped else None
         def bind(operation,guard):
             if exploration:argument.origin.check(operation.binding)
@@ -886,6 +852,8 @@ class RealTools:
                         **({'unsettled_answer_limit':operation.command.output_limit} if retain_unsettled else {}),
                         **({'discussion_reply':True} if discussion_handoff else {}),
                         lio_answer=inputs.get('answer_format_profile')=='lio-user.1',
+                        **({'effort':inputs['thinking_effort']} if 'thinking_effort' in inputs else {}),
+                        usage_out=counts,
                         **({'structured_profile':inputs['structured_profile']} if 'structured_profile' in inputs else {}),
                         **({'exploration_schema_sha256':inputs['response_format_sha256']} if exploration or tasks else {}),
                         **({'discussion_preview_days':inputs['discussion_preview_days'],
@@ -1133,6 +1101,10 @@ class RealTools:
                 if not chinese:
                     # HK run -41 eval: an English Uber question was answered in Chinese.
                     system += ' Write the whole answer in English; Chinese appears only in the bold name brackets.'
+        if lio_locale is not None and lio_layout:
+            # #2626 (CJ_LIO_MEMORY_STATUS): what the memory data means, for the worker's answer only; off, None adds nothing.
+            from cj_message.lio_plan_memory import status_prompt
+            system+=status_prompt(getattr(worker,'lio_memory_status',None))
         if lio_locale is not None:
             # W2-8 (#1738): read the task call sent before intake; any failure keeps the old prompt.
             from .lio_tasks import guidance_text,take_pending
@@ -1229,6 +1201,10 @@ class RealTools:
                         'LIO_TOOL_CALL_WITHHELD run_id=%s code=answer_only_turn tool=%s',binding.run_id,turn.calls[0].name)
                 raise ProviderFailed('model requested a tool on an answer-only turn')
             if len(seen)+len(turn.calls)>tool_limit:
+                # Same silent failed RUN as the 10012 below (#2807 L2): counts only, no tool arguments.
+                logging.getLogger('cj_usage.audit').warning(
+                    'LIO_TOOL_LIMIT_REACHED run_id=%s used=%s requested=%s limit=%s',
+                    binding.run_id,len(seen),len(turn.calls),tool_limit)
                 raise ProviderFailed('M4 per-run tool limit reached')
             assistant=native_reply['assistant']
             messages.append(assistant)
@@ -1275,6 +1251,10 @@ class RealTools:
                     yield LioToolProgress(key, None)
                 data=json.loads(result)
                 if name=='place' and data.get('provider_code')=='10012':
+                    # The RUN still fails (operator action required), but no longer silently: only the supplier code
+                    # and the tool name, never the key, the request parameters or the traveler's words.
+                    logging.getLogger('cj_usage.audit').warning(
+                        'LIO_TOOL_PROVIDER_DENIED run_id=%s code=10012 tool=%s',binding.run_id,call.name)
                     raise ProviderFailed('place service permission denied; operator action required')
                 if name=='place' and lio_layout and lio_locale is not None:
                     # A map result that is not exactly one place also means "no single destination" for the answer.

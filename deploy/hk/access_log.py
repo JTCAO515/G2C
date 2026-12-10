@@ -26,6 +26,19 @@ Query (read-only, from the app image with the directory mounted read-only)::
 
 Add ``--phase all`` to include arrival lines. Historical v1 completion-only
 records remain readable; the default counts only completions.
+
+Quiet polling (#2632): the App polls ``GET /v4/lio/timeline/status`` every
+400 ms while it waits for the first text, which filled the 16 MiB daily cap on
+12-08 (about two thirds of the bytes). For that one literal path only, 1 in
+``QUIET_SAMPLE`` exchanges is logged in full; for the others the arrival line
+is not written and a completed 200 is not written either. Anything else on
+that path (non-200, no response, exception, deployment gate) still gets its
+completion line (without an arrival line, like historical v1 records). Each
+process writes a ``quiet_summary`` line with the number of exchanges it left
+out at most once per ``QUIET_SUMMARY_SECONDS``, triggered by the next left-out
+exchange after the period; nothing is written at exit, so the last period of a
+process (up to 10 minutes) is not counted. The summary lines are an estimate,
+not an exact total (``--phase quiet_summary`` shows them).
 """
 import argparse
 import json
@@ -44,6 +57,10 @@ DIRECTORY = Path('/access-log')
 RETENTION_DAYS = 14
 DAILY_CAP_BYTES = 16 * 1024 * 1024
 HEALTH_PATHS = frozenset({'/health/live', '/health/ready'})
+# #2632: fixed literal paths (no path parameters; the query string is not part of scope['path']).
+QUIET_PATHS = frozenset({'/v4/lio/timeline/status'})
+QUIET_SAMPLE = 50
+QUIET_SUMMARY_SECONDS = 600
 METHODS = frozenset({'GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'})
 BUILD_HEADER = b'x-g2c-app-build'
 _FILE = re.compile(r'access-([0-9]{4}-[0-9]{2}-[0-9]{2})\.jsonl')
@@ -199,11 +216,42 @@ class Sink:
 class AccessLog:
     """Pure ASGI wrapper: observes status/timing, never the bodies, and never alters the exchange."""
 
-    def __init__(self, app, sink, clock=time.time, timer=time.perf_counter):
+    def __init__(self, app, sink, clock=time.time, timer=time.perf_counter, *, quiet_sample=QUIET_SAMPLE,
+                 quiet_summary_seconds=QUIET_SUMMARY_SECONDS):
         self.app = app
         self.sink = sink
         self.clock = clock
         self.timer = timer
+        self.quiet_sample = quiet_sample
+        self.quiet_summary_seconds = quiet_summary_seconds
+        self._quiet_lock = threading.Lock()
+        self._quiet_seen = 0
+        self._quiet_skipped = {}
+        self._quiet_since = None
+
+    def _quiet_unsampled(self, scope):
+        """True for a quiet-path GET that is not the 1-in-quiet_sample exchange kept in full."""
+        if scope.get('path') not in QUIET_PATHS or scope.get('method') != 'GET':
+            return False
+        with self._quiet_lock:
+            sampled = self._quiet_seen % self.quiet_sample == 0
+            self._quiet_seen += 1
+        return not sampled
+
+    def _quiet_skip(self, path):
+        """Count one left-out exchange; write the per-process summary once the period has passed."""
+        now = self.clock()
+        with self._quiet_lock:
+            if self._quiet_since is None:
+                self._quiet_since = now
+            self._quiet_skipped[path] = self._quiet_skipped.get(path, 0) + 1
+            if now - self._quiet_since < self.quiet_summary_seconds:
+                return
+            counts, since = self._quiet_skipped, self._quiet_since
+            self._quiet_skipped, self._quiet_since = {}, None
+        for route in sorted(counts):
+            self.sink.write({'v': VERSION, 'phase': 'quiet_summary', 'ts': _stamp(now), 'since': _stamp(since),
+                             'route': route, 'status': None, 'skipped': counts[route]})
 
     async def __call__(self, scope, receive, send):
         if scope['type'] != 'http':
@@ -212,10 +260,15 @@ class AccessLog:
         started = self.timer()
         exchange_id = str(uuid4())
         seen = {'status': None, 'first': None, 'request_id': None, 'done': False}
+        try:
+            quiet = self._quiet_unsampled(scope)
+        except Exception:
+            quiet = False
+            alert('access_log_record_failed')
 
         # Routing and the response trace ID do not exist yet. Never substitute
         # a raw path or a client-controlled ID for either of them.
-        if scope.get('path') not in HEALTH_PATHS:
+        if scope.get('path') not in HEALTH_PATHS and not quiet:
             try:
                 self.sink.write({
                     'v': VERSION, 'phase': 'started', 'exchange_id': exchange_id,
@@ -247,17 +300,20 @@ class AccessLog:
             raise
         finally:
             try:
-                self._record(scope, at, started, seen, failed, exchange_id)
+                self._record(scope, at, started, seen, failed, exchange_id, quiet)
             except Exception:
                 alert('access_log_record_failed')
 
-    def _record(self, scope, at, started, seen, failed, exchange_id):
+    def _record(self, scope, at, started, seen, failed, exchange_id, quiet=False):
         path = scope.get('path')
         if path in HEALTH_PATHS and seen['status'] == 200 and seen['done']:
             return  # container healthcheck every 15 s; only non-200 health is useful
         state = scope.get('state') if isinstance(scope.get('state'), dict) else {}
         gate = state.get('access_gate')
         limit = state.get('access_limit')
+        if quiet and not failed and gate is None and seen['status'] == 200 and seen['done']:
+            self._quiet_skip(path)  # #2632: an ordinary poll; only counted
+            return
         if gate is not None and (not isinstance(gate, str) or not _GATE.fullmatch(gate)):
             gate = 'unclassified'
         ended = self.timer()
@@ -318,7 +374,10 @@ def query(directory, since, until, *, min_status=None, route=None, phase='finish
                     continue
                 # v1 is the historical completion-only format. The default
                 # keeps its count/status semantics; --phase all shows arrivals.
-                if phase != 'all' and record.get('phase', 'finished') != phase:
+                kind = record.get('phase', 'finished')
+                if phase == 'all' and kind == 'quiet_summary':
+                    continue
+                if phase != 'all' and kind != phase:
                     continue
                 # A missing status (no response sent) is always a failure worth showing.
                 if min_status is not None and record['status'] is not None and record['status'] < min_status:
@@ -330,7 +389,7 @@ def query(directory, since, until, *, min_status=None, route=None, phase='finish
     statuses = {}
     for _, line in rows:
         out.write(line + '\n')
-        status = json.loads(line)['status']
+        status = json.loads(line).get('status')
         statuses[str(status)] = statuses.get(str(status), 0) + 1
     out.write(json.dumps({'summary': True, 'since': since.isoformat(), 'until': until.isoformat(),
                           'count': len(rows), 'by_status': statuses}, sort_keys=True) + '\n')
@@ -346,7 +405,7 @@ def main(argv=None):
     q.add_argument('--until', type=_instant, required=True)
     q.add_argument('--min-status', type=int)
     q.add_argument('--route')
-    q.add_argument('--phase', choices=('started', 'finished', 'all'), default='finished')
+    q.add_argument('--phase', choices=('started', 'finished', 'all', 'quiet_summary'), default='finished')
     args = parser.parse_args(argv)
     query(args.directory, args.since, args.until, min_status=args.min_status, route=args.route, phase=args.phase)
     return 0

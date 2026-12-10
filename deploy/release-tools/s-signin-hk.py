@@ -169,6 +169,8 @@ def sockets():
     return out
 # Counted in the worker's log since it started; lines are never printed (runbook steps 2-5).
 KEYWORDS=('ACCOUNT_SIGNIN_MAIL_FAILED','ACCOUNT_SIGNIN_MAIL_BUSY','ACCOUNT_SIGNIN_LINK_NO_MAILER','Traceback','explicit formal sign-in',
+          # ADR-0017: the pool and the two site-wide daily caps
+          'ACCOUNT_POOL_EXHAUSTED','ACCOUNT_POOL_DAILY_CAP','ACCOUNT_SIGNIN_MAIL_DAILY_CAP',
           # #2408: Apple revocation outcomes (fixed words only, never a code or a token); 'RETRY done=' counts retry rounds
           # that had due rows, not revoked rows
           'APPLE_REVOCATION_BUSY','APPLE_REVOCATION_DONE','APPLE_REVOCATION_EXCHANGE_FAILED','APPLE_REVOCATION_STAGED',
@@ -374,6 +376,8 @@ def program(mode):
 # configuration.py FORMAL_SIGNIN_WORKER plus L3's admin connection (deploy/tests/test_signin_hk_tools.py).
 NAMES = frozenset({'CJ_FORMAL_SIGNIN_METHODS', 'CJ_FORMAL_SIGNIN_ADMISSION', 'CJ_FORMAL_SIGNIN_ALLOWLIST_JSON',
                    'CJ_FORMAL_SIGNIN_APPLE_AUDIENCE', 'CJ_FORMAL_SIGNIN_GOOGLE_AUDIENCE', 'CJ_SIGNIN_WORKER_URI',
+                   'CJ_FORMAL_SIGNIN_APPLE_WEB_AUDIENCE', 'CJ_FORMAL_SIGNIN_GOOGLE_WEB_AUDIENCE',
+                   'CJ_FORMAL_SIGNIN_DAILY_ACCOUNTS', 'CJ_FORMAL_SIGNIN_DAILY_MAILS',
                    'CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64', 'CJ_FORMAL_SIGNIN_CODE_KEY_B64', 'CJ_FORMAL_SIGNIN_MAILER',
                    'CJ_DIRECTMAIL_ACCESS_KEY_ID', 'CJ_DIRECTMAIL_ACCESS_KEY_SECRET', 'CJ_DIRECTMAIL_ACCOUNT_NAME',
                    'CJ_FORMAL_SIGNIN_APPLE_TEAM_ID', 'CJ_FORMAL_SIGNIN_APPLE_KEY_ID',

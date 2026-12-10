@@ -564,6 +564,15 @@ GROUPS.update(memory_item_erasure=group_memory_item_erasure,memory_shared_erasur
               memory_erasure_api=group_memory_erasure_api)
 
 
+def group_memory_fence_only():
+    # #2622: unreadable stored Memory gives a fence-only RUN on real typed storage and the runtime role.
+    return _fresh_runtime_check('memory_fence_only',55819,'cj_memory_fence_only',
+        f'/tmp/cj-memory-fence-only-{os.getpid()}','backend/memory_withdrawal/tests/fence_only_run_pg.py')
+
+
+GROUPS.update(memory_fence_only=group_memory_fence_only)
+
+
 def group_memory_trip_erasure():
     return _fresh_runtime_check('memory_trip_erasure',55824,'cj_memory_trip_erasure',
         f'/tmp/cj-memory-trip-erasure-{os.getpid()}','backend/memory_withdrawal/tests/trip_item_erasure_pg.py')
@@ -688,7 +697,9 @@ def group_lio_projection():
     return (script('backend/cj_api/tests/lio_projection_pg.py')
             or script('backend/cj_api/tests/hk_multiuser_pg.py')
             or script('backend/cj_api/tests/lio_ordinary_unsettled_pg.py')
-            or script('backend/cj_api/tests/lio_readonly_daily_activity_pg.py'))
+            or script('backend/cj_api/tests/lio_harness_pg.py')
+            or script('backend/cj_api/tests/lio_readonly_daily_activity_pg.py')
+            or script('backend/cj_api/tests/lio_harness_state_pg.py'))
 
 
 GROUPS.update(lio_projection=group_lio_projection)
@@ -993,6 +1004,15 @@ def group_memory_sensitive_count():
 GROUPS.update(memory_sensitive_count=group_memory_sensitive_count)
 
 
+def group_memory_r1a_readback():
+    # #2665: R-1a read-only readback before 0071 (counts only, READ ONLY, refuses an RLS-hidden role).
+    return _fresh_runtime_check('memory_r1a_readback',55896,'cj2665_readback',
+        f'/tmp/cj2665-readback-{os.getpid()}','backend/cj_api/tests/memory_r1a_readback_pg.py')
+
+
+GROUPS.update(memory_r1a_readback=group_memory_r1a_readback)
+
+
 def group_roadbook_cache():
     # #1607: 0064 public place cache: runtime/cleanup boundary, PgRoadbookCache via LocalDatabase, retention, down.
     return _fresh_runtime_check('roadbook_cache',55892,'cj1607_roadbook',
@@ -1000,6 +1020,14 @@ def group_roadbook_cache():
 
 
 GROUPS.update(roadbook_cache=group_roadbook_cache)
+
+
+def group_multiturn_local():
+    """#2647: multi-turn regression executor against the local product chain, fixture model only."""
+    return script('eval/multiturn/tests/local_chain_pg.py')
+
+
+GROUPS.update(multiturn_local=group_multiturn_local)
 
 
 # CI minutes per group: median of ci runs 45380910374, 45390074551 and 45418513962 on
@@ -1037,6 +1065,8 @@ MINUTES = {
     'lio_pipeline_replan': 4.0,
     # #2540: local run 0.49 min (scrypt at 128 MiB per hash dominates). Refresh from CI.
     'signin_password': 0.5,
+    # #2647: local run 2 cases x 2 switch groups about 0.6 min. Refresh from CI.
+    'multiturn_local': 0.6,
     # #1883 user admin P1: estimate (no scrypt, a few statements). Refresh from CI.
     'signin_admin': 0.3,
     # #1883 user admin P3: estimate (a few second-long sleeps for the clock-raised floors). Refresh from CI.

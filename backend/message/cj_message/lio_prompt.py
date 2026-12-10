@@ -305,6 +305,25 @@ def prompt_v2_enabled():
     logging.getLogger('cj_usage.audit').warning('LIO_SWITCH_INVALID name=CJ_LIO_PROMPT_V2')
     return False
 
+# #2650 (E-5): the closing rule CJ_LIO_NO_TRAILING_QUESTION puts in place of the flat "end with a question" rule.
+NO_TRAILING = ('Once the question is answered, stop: add no optional question, offer or menu of choices. Ask one '
+               'question only when essential information is missing and you cannot answer without it.')
+_V2_CLOSING = next(i for i, paragraph in enumerate(V2_PARAGRAPHS)
+                   if paragraph and paragraph.startswith('End with at most one specific question'))
+
+
+def no_trailing_question_enabled():
+    """CJ_LIO_NO_TRAILING_QUESTION (#2650): no optional closing question on flat answers; off unless exactly 1.
+
+    Any other value is off and leaves an audit code, as CJ_LIO_PROMPT_V2.
+    """
+    value = os.environ.get('CJ_LIO_NO_TRAILING_QUESTION', '0')
+    if value in ('0', '1'):
+        return value == '1'
+    logging.getLogger('cj_usage.audit').warning('LIO_SWITCH_INVALID name=CJ_LIO_NO_TRAILING_QUESTION')
+    return False
+
+
 def render(locale, *, layout='flat', detailed=False, sources=False, traveler_question=False, tools=False,
            transit=False, dates=None, destination=None, legacy_weather=False, no_destination=False, scene='', dialogue=False):
     """The whole answer system prompt, every rule once, in a fixed order.
@@ -319,6 +338,7 @@ def render(locale, *, layout='flat', detailed=False, sources=False, traveler_que
         raise ValueError('unknown answer layout')
     if locale not in LANGUAGE:
         raise ValueError('unknown answer locale')
+    stop = layout == 'flat' and no_trailing_question_enabled()
     if layout == 'flat' and detailed and prompt_v2_enabled():
         # #2436: the whole Lab version in place of every fixed section; one-screen and brief answers keep the template.
         host = {'tools': TOOLS if tools else None, 'transit': TRANSIT if transit else None,
@@ -326,6 +346,8 @@ def render(locale, *, layout='flat', detailed=False, sources=False, traveler_que
                 'traveler_question': TRAVELER_UNKNOWN if traveler_question else None}
         parts = []
         for index, paragraph in enumerate(V2_PARAGRAPHS):
+            if stop and index == _V2_CLOSING:
+                paragraph = NO_TRAILING
             parts.append(V2_LANGUAGE[locale] if paragraph is None else paragraph)
             if index == 0 and dialogue:
                 parts += [DIALOGUE, ALLERGY]
@@ -343,7 +365,7 @@ def render(locale, *, layout='flat', detailed=False, sources=False, traveler_que
             parts.append(TRANSIT)
         parts += [SAVING, LANGUAGE[locale], NAMES, OPENING, FORMAT[layout]]
         parts.append(LENGTH[layout] if detailed or layout == 'one-screen' else BRIEF)
-        parts += [EMERGENCY, CLOSING[layout], INTERNAL]
+        parts += [EMERGENCY, NO_TRAILING if stop else CLOSING[layout], INTERNAL]
         if sources:
             parts.append(SOURCES)
         parts.append(TRAVELER)

@@ -142,6 +142,74 @@ struct LioProbeScheduleTests {
         #expect(probe.next(at: at(60)) == .finished, "nothing more is asked")
     }
 
+    /// #2632: the 60 s count for the messages, not for each observation: time an earlier observation already spent
+    /// probing them shortens this one's limit, and a spent budget means no probe at all.
+    @Test func probingTimeAlreadySpentOnTheMessagesShortensTheLimit() {
+        var tuning = LioPollSchedule.Tuning.standard
+        tuning.probeInterval = .milliseconds(400)
+        var run = Run(Schedule(tuning, watching: [Data("m1".utf8)], alreadyUsed: .seconds(50)))
+        run.play(until: 300) { _ in reading(0) }
+        #expect(run.time < 10.5, "probing ended 10 s in (50 s were already spent): \(run.time)")
+        #expect(run.probes.count > 15 && run.probes.allSatisfy { $0 < 10 }, "probes: \(run.probes.count)")
+        #expect(run.schedule.next(at: at(10)) == .finished)
+
+        let spent = Schedule(tuning, watching: [Data("m1".utf8)], alreadyUsed: .seconds(60))
+        #expect(spent.next(at: .zero) == .finished, "nothing is probed once the budget is spent")
+        let over = Schedule(tuning, watching: [Data("m1".utf8)], alreadyUsed: .seconds(3600))
+        #expect(over.next(at: .zero) == .finished)
+
+        // Nothing spent (the first observation): exactly the #2635 behaviour.
+        var fresh = Schedule(tuning, watching: [Data("m1".utf8)], alreadyUsed: .zero)
+        fresh.probed(reading(0), at: at(0.1))
+        fresh.fullReadDone(at: at(0.3))
+        #expect(fresh.next(at: at(59.9)) != .finished)
+        #expect(fresh.next(at: at(60)) == .finished)
+        // A wait never runs past the shortened limit.
+        var short = Schedule(tuning, watching: [Data("m1".utf8)], alreadyUsed: .milliseconds(59_800))
+        short.probed(reading(0), at: at(0.0))
+        short.fullReadDone(at: at(0.05))
+        short.probed(reading(0), at: at(0.1))
+        #expect(short.next(at: at(0.1)) == .wait(at(0.1)), "waits until the limit (0.2 s), not the next probe at 0.5 s")
+    }
+
+    /// #2632: the shared record of when each awaited message was first probed.
+    @Test func theProbeBudgetCountsFromTheFirstProbeOfTheEarliestMessage() {
+        let budget = LioProbeBudget()
+        let t0 = ContinuousClock.now
+        let a = Data("a".utf8), b = Data("b".utf8)
+        #expect(budget.used(by: [], at: t0) == .zero, "an observation that waits for nothing has no budget")
+        #expect(budget.used(by: [a], at: t0) == .zero, "first observation of a message")
+        #expect(budget.used(by: [a], at: t0.advanced(by: .seconds(20))) == .seconds(20))
+        #expect(budget.used(by: [b], at: t0.advanced(by: .seconds(30))) == .zero, "another message has its own")
+        #expect(budget.used(by: [a, b], at: t0.advanced(by: .seconds(40))) == .seconds(40), "the earliest counts")
+        // Old entries are dropped when a new message comes, long after any limit.
+        let later = t0.advanced(by: LioProbeBudget.retention + .seconds(20))
+        #expect(budget.used(by: [Data("c".utf8)], at: later) == .zero)
+        #expect(budget.used(by: [a], at: later) == .zero, "a's entry was older than the retention and was dropped")
+        #expect(budget.used(by: [b], at: later) == LioProbeBudget.retention - .seconds(10), "b's was not")
+    }
+
+    /// #2635: a row the server never moves (`sending`, or `answering` without text) is probed for 60 s at most.
+    @Test func aRowTheServerNeverMovesIsProbedForAtMostSixtySeconds() {
+        #expect(LioPollSchedule.Tuning.standard.probeLimit == .seconds(60))
+        var run = Run(schedule())
+        run.play(until: 300) { _ in reading(0) }
+        #expect(run.time < 60.5, "probing ended at the limit, not at the end of the run: \(run.time)")
+        #expect(run.probes.count > 100, "the probe ran at its own pace until then: \(run.probes.count)")
+        #expect(run.probes.allSatisfy { $0 < 60 } && run.reads.allSatisfy { $0.start < 60 })
+        #expect(run.probes.last.map { $0 > 59 } == true, "and right up to it")
+        // The safety net (2 s after the end of the last read) went on meanwhile.
+        #expect(zip(run.reads, run.reads.dropFirst()).allSatisfy { $1.start - $0.end < 2.5 } && run.reads.count > 20,
+                "reads: \(run.reads.map(\.start))")
+        #expect(run.schedule.next(at: at(60)) == .finished)
+        #expect(run.schedule.next(at: at(600)) == .finished)
+        // A wait never runs past the limit.
+        var quiet = schedule()
+        quiet.probed(reading(0), at: at(59.7))
+        quiet.fullReadDone(at: at(59.8))
+        #expect(quiet.next(at: at(59.8)) == .wait(.milliseconds(200)))
+    }
+
     @Test func theFirstReadThatShowsTheAnswerStreamingEndsProbingForGood() {
         var probe = schedule()
         probe.probed(reading(0), at: at(0.1))

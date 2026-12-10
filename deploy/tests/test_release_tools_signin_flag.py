@@ -13,7 +13,7 @@ import sys
 
 import pytest
 
-from deploy.hk import configuration, formal_signin
+from deploy.hk import configuration, formal_signin, signin_admin
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / 'deploy/release-tools/s-signin-flag.py'
@@ -32,8 +32,11 @@ def test_host_part_is_python_36_syntax():
 
 
 def test_names_agree_with_the_registration():
-    registered = set(configuration.FORMAL_SIGNIN_WORKER)
+    registered = set(configuration.FORMAL_SIGNIN_WORKER) | set(configuration.SIGNIN_ADMIN_WORKER)
     assert set(tool.ALL) - set(tool.TEST_ONLY) == registered >= APPLE_REVOCATION
+    assert (tool.ADMIN, tool.ADMIN_URI) == (signin_admin.ENABLED_ENV, signin_admin.DATABASE_ENV)
+    assert {tool.ADMIN, tool.ADMIN_URI} == set(configuration.SIGNIN_ADMIN_WORKER)
+    assert tool.REGISTRATION['worker'] == ('FORMAL_SIGNIN_WORKER', 'SIGNIN_ADMIN_WORKER')
     assert {tool.TEAM_ID, tool.KEY_ID} <= set(tool.WRITABLE['worker']) and {tool.TEAM_ID, tool.KEY_ID} <= set(tool.SHOWN)
     assert APPLE_REVOCATION - {tool.TEAM_ID, tool.KEY_ID} <= set(tool.SECRETS) - set(tool.WRITABLE['worker'])
     assert set(tool.WRITABLE['api']) == set(configuration.FORMAL_SIGNIN_API)
@@ -53,8 +56,9 @@ def test_shipped_programs_compile_and_use_existing_names():
     compile(tool.CHECK, 'check', 'exec')
     for name in ('METHODS_ENV', 'MAILER_ENV', 'CODE_METHODS', 'enabled_methods', 'load_worker'):
         assert hasattr(formal_signin, name)
-    for name in ('Runtime', 'load_secret_environment', 'FORMAL_SIGNIN_WORKER', 'FORMAL_SIGNIN_API'):
+    for name in ('Runtime', 'load_secret_environment', 'FORMAL_SIGNIN_WORKER', 'FORMAL_SIGNIN_API', 'SIGNIN_ADMIN_WORKER'):
         assert hasattr(configuration, name)
+    assert hasattr(signin_admin, 'load_admin') and signin_admin.SOCKET.name == 'admin.sock'
 
 
 @pytest.mark.parametrize('value', ['email', 'email,password', 'apple,email,password', 'apple,google,email,password', 'google'])
@@ -83,6 +87,18 @@ def test_other_values():
         assert not any(tool.valid(key, v) for v in ('a1b2c3d4e5', 'A1B2C3D4E', 'A1B2C3D4E5F', 'A1B2C3D4E-', ''))
     for key in APPLE_REVOCATION - {tool.TEAM_ID, tool.KEY_ID}:
         assert not tool.valid(key, 'QUJD') and key not in tool.SHOWN
+
+
+def test_web_audiences_are_single_explicit_worker_only_values():
+    for key, provider, value in ((tool.APPLE_WEB, 'apple', 'space.go2china.web'), (tool.GOOGLE_WEB, 'google', GOOGLE)):
+        assert key == formal_signin.WEB_AUDIENCE_ENV[provider]
+        assert key in configuration.FORMAL_SIGNIN_WORKER and key not in configuration.FORMAL_SIGNIN_API
+        assert tool.parse(['set','worker',key+'='+value])['value'] == value
+        assert key in tool.ALL and key in tool.REMOVABLE['worker']
+        with pytest.raises(ValueError):
+            tool.parse(['set','api',key+'='+value])
+        for bad in ('', '*', ' '+value, value+','+value):
+            assert not tool.valid(key,bad)
 
 
 def test_parse():
@@ -197,23 +213,23 @@ def test_expectation_comes_from_the_file_not_the_running_container():
 
 def test_precheck_answer_must_show_the_candidate_was_read():
     candidate = b'X=1\nCJ_FORMAL_SIGNIN_METHODS=email,password\n'
-    ok = json.dumps(dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=False))
+    ok = json.dumps(dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=False, admin_built=False))
     assert tool.precheck_result('noise\n' + ok, 0, candidate, 'worker')['ok'] is True
     assert tool.precheck_result(ok, 0, b'X=1\nCJ_FORMAL_SIGNIN_METHODS=email\n', 'worker') == dict(ok=False, error='candidate_not_read')
     assert tool.precheck_result(ok, 1, candidate, 'worker')['ok'] is False
-    assert tool.precheck_result(json.dumps(dict(ok=True, methods='email', worker_built=True, assumed=False)), 0, candidate, 'worker')['ok'] is False
+    assert tool.precheck_result(json.dumps(dict(ok=True, methods='email', worker_built=True, assumed=False, admin_built=False)), 0, candidate, 'worker')['ok'] is False
     assert tool.precheck_result(json.dumps(dict(ok=True, methods=[], worker_built=False, assumed=False, extra=1)), 0, b'', 'worker')['ok'] is False
-    assumed = json.dumps(dict(ok=True, methods=['email'], worker_built=True, assumed=True))
+    assumed = json.dumps(dict(ok=True, methods=['email'], worker_built=True, assumed=True, admin_built=False))
     assert tool.precheck_result(assumed, 0, b'X=1\n', 'worker')['ok'] is True
     leaked = json.dumps(dict(ok=False, error='ValueError', message='bad key Zm9vYmFy+/='))
     assert tool.precheck_result(leaked, 1, candidate, 'worker') == dict(ok=False, error='ValueError', message='masked')
     assert tool.precheck_result('', 125, candidate, 'worker') == dict(ok=False, error='no_answer', rc=125)
-    api = json.dumps(dict(ok=True, methods=['email'], worker_built=None, assumed=False))
+    api = json.dumps(dict(ok=True, methods=['email'], worker_built=None, assumed=False, admin_built=None))
     assert tool.precheck_result(api, 0, b'CJ_FORMAL_SIGNIN_METHODS=email\n', 'api')['ok'] is True
     assert tool.precheck_result(api, 0, b'CJ_FORMAL_SIGNIN_METHODS=email\n', 'worker')['ok'] is False
-    unbuilt = json.dumps(dict(ok=True, methods=['email'], worker_built=False, assumed=False))
+    unbuilt = json.dumps(dict(ok=True, methods=['email'], worker_built=False, assumed=False, admin_built=False))
     assert tool.precheck_result(unbuilt, 0, b'CJ_FORMAL_SIGNIN_METHODS=email\n', 'worker')['ok'] is False
-    reordered = json.dumps(dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=False))
+    reordered = json.dumps(dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=False, admin_built=False))
     assert tool.precheck_result(reordered, 0, b'CJ_FORMAL_SIGNIN_METHODS=password,email\n', 'worker')['ok'] is True
     loader = json.dumps(dict(ok=False, error='ValueError', message='explicit_secret_environment_fields_required'))
     assert tool.precheck_result(loader, 1, candidate, 'worker')['message'] == 'explicit_secret_environment_fields_required'
@@ -307,24 +323,24 @@ def in_container(program, argv, tmp_path, monkeypatch, capsys, extra):
 
 def test_precheck_program_builds_the_worker_with_assumed_methods(tmp_path, monkeypatch, capsys):
     got = in_container(tool.CHECK, ['worker', 'email'], tmp_path, monkeypatch, capsys, FIXTURE_SECRETS)
-    assert got == dict(ok=True, methods=['email'], worker_built=True, assumed=True)
+    assert got == dict(ok=True, methods=['email'], worker_built=True, assumed=True, admin_built=False)
 
 
 def test_precheck_assumption_replaces_methods_already_in_the_file(tmp_path, monkeypatch, capsys):
     # runbook step 4b: METHODS is already on in the file, --assume must still be applied (C9 12-08)
     extra = dict(FIXTURE_SECRETS, CJ_FORMAL_SIGNIN_METHODS='email', CJ_FORMAL_SIGNIN_MAILER='directmail')
     got = in_container(tool.CHECK, ['worker', 'email,password'], tmp_path, monkeypatch, capsys, extra)
-    assert got == dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=True)
+    assert got == dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=True, admin_built=False)
     # apple is really read: without its audience the assumed worker refuses with that fixed message
     got = in_container(tool.CHECK, ['worker', 'apple,email'], tmp_path, monkeypatch, capsys, extra)
     assert got == dict(ok=False, error='ValueError', message='explicit provider audience required')
     # step 4b's own case: METHODS=email,password in the file, the audience written, apple assumed on top
     ready = dict(extra, CJ_FORMAL_SIGNIN_METHODS='email,password', CJ_FORMAL_SIGNIN_APPLE_AUDIENCE='space.go2china.app')
     got = in_container(tool.CHECK, ['worker', 'apple,email,password'], tmp_path, monkeypatch, capsys, ready)
-    assert got == dict(ok=True, methods=['apple', 'email', 'password'], worker_built=True, assumed=True)
+    assert got == dict(ok=True, methods=['apple', 'email', 'password'], worker_built=True, assumed=True, admin_built=False)
     # without --assume the file's own value is what is checked
     got = in_container(tool.CHECK, ['worker', ''], tmp_path, monkeypatch, capsys, extra)
-    assert got == dict(ok=True, methods=['email'], worker_built=True, assumed=False)
+    assert got == dict(ok=True, methods=['email'], worker_built=True, assumed=False, admin_built=False)
 
 
 def apple_revocation_keys(curve=None):
@@ -351,7 +367,7 @@ def test_check_assume_apple_reads_the_four_revocation_keys(tmp_path, monkeypatch
         for names in itertools.combinations(formal_signin.REVOCATION_ENV, count):
             assert run(dict(ready, **{n: keys[n] for n in names})) == dict(
                 ok=False, error='ValueError', message='explicit Apple revocation configuration required'), names
-    assert run(dict(ready, **keys)) == dict(ok=True, methods=['apple', 'email', 'password'], worker_built=True, assumed=True)
+    assert run(dict(ready, **keys)) == dict(ok=True, methods=['apple', 'email', 'password'], worker_built=True, assumed=True, admin_built=False)
     # all four present but wrong: a sealing key of another size or equal to an HMAC key, a key on another curve
     for bad in (dict(keys, **{formal_signin.REVOCATION_KEY_ENV: 'MTIz'}),
                 dict(keys, **{formal_signin.REVOCATION_KEY_ENV: FIXTURE_SECRETS['CJ_FORMAL_SIGNIN_CODE_KEY_B64']})):
@@ -359,14 +375,14 @@ def test_check_assume_apple_reads_the_four_revocation_keys(tmp_path, monkeypatch
     other = apple_revocation_keys(ec.SECP384R1())
     assert run(dict(ready, **other)) == dict(ok=False, error='ValueError', message='explicit Apple private key required')
     # none of the four: revocation off, the check passes (why step 4b item 4 reads the counts with `show` first)
-    assert run(ready) == dict(ok=True, methods=['apple', 'email', 'password'], worker_built=True, assumed=True)
+    assert run(ready) == dict(ok=True, methods=['apple', 'email', 'password'], worker_built=True, assumed=True, admin_built=False)
 
 
 def test_precheck_reads_the_candidate_unless_assumed():
     content = b'CJ_FORMAL_SIGNIN_METHODS=email\n'
-    answer = json.dumps(dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=True))
+    answer = json.dumps(dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=True, admin_built=False))
     assert tool.precheck_result(answer, 0, content, 'worker')['ok'] is True
-    answer = json.dumps(dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=False))
+    answer = json.dumps(dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=False, admin_built=False))
     assert tool.precheck_result(answer, 0, content, 'worker') == dict(ok=False, error='candidate_not_read')
 
 
@@ -384,7 +400,7 @@ def test_precheck_program_reports_a_fixed_message_only(tmp_path, monkeypatch, ca
 
 def test_precheck_program_with_methods_empty_and_no_assumption_builds_nothing(tmp_path, monkeypatch, capsys):
     got = in_container(tool.CHECK, ['worker', ''], tmp_path, monkeypatch, capsys, {})
-    assert got == dict(ok=True, methods=[], worker_built=False, assumed=False)
+    assert got == dict(ok=True, methods=[], worker_built=False, assumed=False, admin_built=False)
 
 
 def test_probe_program_prints_secrets_only_as_loaded(tmp_path, monkeypatch, capsys):
@@ -396,10 +412,140 @@ def test_probe_program_prints_secrets_only_as_loaded(tmp_path, monkeypatch, caps
     seen = tool.masked_seen(got['seen'])
     assert seen[tool.METHODS] == 'email' and seen[tool.MAILER] == 'directmail' and seen[tool.ALLOWLIST] == 'n=2'
     assert all(seen[k] == ('loaded' if k in FIXTURE_SECRETS else None) for k in tool.SECRETS) and seen[tool.ADMISSION] is None
-    assert set(got['known']) == set(configuration.FORMAL_SIGNIN_WORKER)
+    assert set(got['known']) == set(configuration.FORMAL_SIGNIN_WORKER) | set(configuration.SIGNIN_ADMIN_WORKER)
+    assert seen[tool.ADMIN] is None and seen[tool.ADMIN_URI] is None
     assert seen == tool.expected_seen(Path(tmp_path / 'worker.env').read_bytes())
+
+
+ADMIN_URI_FIXTURE = 'postgresql://cj_signin_admin:FixtureOnlyAdminPassword0123456789abcdefghij@/postgres?host=%2Frun&port=5432&sslmode=disable'
+
+
+def test_admin_switch_values_and_parse():
+    # reminders 214: only `1`; worker.env only; the URI is never written or removed by this tool
+    assert tool.valid(tool.ADMIN, '1') and not any(tool.valid(tool.ADMIN, v) for v in ('', '0', 'on', 'true', '1 ', ' 1'))
+    assert tool.parse(['set', 'worker', tool.ADMIN + '=1']) == dict(mode='set', role='worker', key=tool.ADMIN, value='1', source=None)
+    assert tool.parse(['unset', 'worker', tool.ADMIN, 'unchecked'])['key'] == tool.ADMIN
+    for bad in (['set', 'worker', tool.ADMIN + '=0'], ['set', 'api', tool.ADMIN + '=1'], ['unset', 'api', tool.ADMIN, 'unchecked'],
+                ['set', 'worker', tool.ADMIN_URI + '=x'], ['unset', 'worker', tool.ADMIN_URI, 'unchecked']):
+        with pytest.raises(ValueError):
+            tool.parse(bad)
+
+
+def test_admin_switch_needs_the_admin_uri_line():
+    w, a, c = files()
+    on = lambda w: tool.refusal('worker', tool.ADMIN, tool.edit(w, tool.ADMIN, '1'), w, a, c)
+    assert 'needs exactly one CJ_SIGNIN_ADMIN_URI' in on(w)
+    with_uri = w + b'CJ_SIGNIN_ADMIN_URI=x\n'
+    assert on(with_uri) is None
+    assert 'more than once' in on(with_uri + b'CJ_SIGNIN_ADMIN_URI=y\n')
+    # off is never held back by the URI, and other keys are not affected by the admin pair
+    lit = tool.edit(with_uri, tool.ADMIN, '1')
+    assert tool.refusal('worker', tool.ADMIN, tool.edit(lit, tool.ADMIN, None), lit, a, c) is None
+    assert tool.refusal('worker', tool.ADMIN, tool.edit(w + b'CJ_SIGNIN_ADMIN_ENABLED=1\n', tool.ADMIN, None),
+                        w + b'CJ_SIGNIN_ADMIN_ENABLED=1\n', a, c) is None
+    assert tool.refusal('worker', tool.ADMISSION, tool.edit(w, tool.ADMISSION, 'allowlist'), w, a, c) is None
+    # worker only, never common.env
+    assert 'worker only' in tool.refusal('worker', tool.ADMIN, tool.edit(with_uri, tool.ADMIN, '1'), with_uri,
+                                         a + b'CJ_SIGNIN_ADMIN_ENABLED=1\n', c)
+    assert 'common.env' in tool.refusal('worker', tool.ADMIN, tool.edit(with_uri, tool.ADMIN, '1'), with_uri, a,
+                                        c + b'CJ_SIGNIN_ADMIN_URI=x\n')
+
+
+def test_admin_read_backs_are_masked():
+    raw = b'X=1\nCJ_SIGNIN_ADMIN_URI=' + ADMIN_URI_FIXTURE.encode() + b'\nCJ_SIGNIN_ADMIN_ENABLED=1\n'
+    want = tool.expected_seen(raw)
+    assert want[tool.ADMIN] == '1' and want[tool.ADMIN_URI] == 'loaded' and 'FixtureOnly' not in json.dumps(want)
+    seen = {k: None for k in tool.ALL}
+    seen.update({tool.ADMIN: 'yes', tool.ADMIN_URI: ADMIN_URI_FIXTURE})
+    got = tool.masked_seen(seen)
+    assert got[tool.ADMIN] == 'unexpected' and got[tool.ADMIN_URI] == 'unexpected'
+
+
+def test_precheck_answer_must_show_the_admin_line_was_read():
+    on = b'X=1\nCJ_SIGNIN_ADMIN_ENABLED=1\n'
+    built = json.dumps(dict(ok=True, methods=[], worker_built=False, assumed=False, admin_built=True))
+    unbuilt = json.dumps(dict(ok=True, methods=[], worker_built=False, assumed=False, admin_built=False))
+    assert tool.precheck_result(built, 0, on, 'worker') == dict(ok=True, methods=[], worker_built=False, assumed=False, admin_built=True)
+    assert tool.precheck_result(unbuilt, 0, on, 'worker')['ok'] is False
+    assert tool.precheck_result(built, 0, b'X=1\n', 'worker')['ok'] is False
+    assert tool.precheck_result(unbuilt, 0, b'X=1\n', 'worker')['ok'] is True
+    old_shape = json.dumps(dict(ok=True, methods=[], worker_built=False, assumed=False))
+    assert tool.precheck_result(old_shape, 0, b'X=1\n', 'worker')['ok'] is False
+    api = json.dumps(dict(ok=True, methods=[], worker_built=None, assumed=False, admin_built=None))
+    assert tool.precheck_result(api, 0, b'Y=1\n', 'api')['ok'] is True
+    assert tool.precheck_result(api.replace('null}', 'false}'), 0, b'Y=1\n', 'api')['ok'] is False
+
+
+def test_precheck_program_builds_the_admin(tmp_path, monkeypatch, capsys):
+    keys = {k: FIXTURE_SECRETS[k] for k in ('CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64', 'CJ_FORMAL_SIGNIN_CODE_KEY_B64')}
+    got = in_container(tool.CHECK, ['worker', ''], tmp_path, monkeypatch, capsys,
+                       dict(keys, CJ_SIGNIN_ADMIN_URI=ADMIN_URI_FIXTURE, CJ_SIGNIN_ADMIN_ENABLED='1'))
+    assert got == dict(ok=True, methods=[], worker_built=False, assumed=False, admin_built=True)
+    assert 'FixtureOnlyAdmin' not in json.dumps(got)
+    # the switch without the URI: the fixed loader message, which passes the mask
+    got = in_container(tool.CHECK, ['worker', ''], tmp_path, monkeypatch, capsys, dict(keys, CJ_SIGNIN_ADMIN_ENABLED='1'))
+    assert got == dict(ok=False, error='ValueError', message='explicit signin admin database required')
+    assert tool.safe_message(got['message']) == got['message']
+    got = in_container(tool.CHECK, ['worker', ''], tmp_path, monkeypatch, capsys,
+                       dict(keys, CJ_SIGNIN_ADMIN_URI=ADMIN_URI_FIXTURE, CJ_SIGNIN_ADMIN_ENABLED='on'))
+    assert got == dict(ok=False, error='ValueError', message='explicit signin admin switch required')
+    # off: the admin module is not even imported, so the check keeps working on any image
+    got = in_container(tool.CHECK, ['worker', ''], tmp_path, monkeypatch, capsys, dict(keys, CJ_SIGNIN_ADMIN_URI=ADMIN_URI_FIXTURE))
+    assert got == dict(ok=True, methods=[], worker_built=False, assumed=False, admin_built=False)
+
+
+def test_probe_program_reads_the_admin_pair(tmp_path, monkeypatch, capsys):
+    extra = dict(CJ_SIGNIN_ADMIN_URI=ADMIN_URI_FIXTURE, CJ_SIGNIN_ADMIN_ENABLED='1')
+    got = in_container(tool.probe_program('worker'), [], tmp_path, monkeypatch, capsys, extra)
+    assert 'FixtureOnlyAdmin' not in json.dumps(got)
+    seen = tool.masked_seen(got['seen'])
+    assert seen[tool.ADMIN] == '1' and seen[tool.ADMIN_URI] == 'loaded'
+    assert {tool.ADMIN, tool.ADMIN_URI} <= set(got['known'])
+    assert seen == tool.expected_seen(Path(tmp_path / 'worker.env').read_bytes())
+
+
+def test_admin_host_directory_and_mount_are_checked_before_any_write():
+    # Opus #2638 P2: the offline pre-check cannot see the mount, so set refuses before writing when it would loop
+    import stat as st
+    from types import SimpleNamespace as NS
+    compose = (ROOT / 'deploy/hk/compose.local-pg.yaml').read_bytes()
+    ready = NS(st_mode=st.S_IFDIR | 0o2750, st_uid=10001, st_gid=10031)
+    assert tool.admin_host_refusal(ready, compose) is None
+    assert 'absent' in tool.admin_host_refusal(None, compose)
+    assert 'real directory' in tool.admin_host_refusal(NS(st_mode=st.S_IFLNK | 0o777, st_uid=0, st_gid=0), compose)
+    for bad in (NS(st_mode=st.S_IFDIR | 0o755, st_uid=0, st_gid=0),            # the bare mount point docker makes
+                NS(st_mode=st.S_IFDIR | 0o2750, st_uid=10001, st_gid=10001),
+                NS(st_mode=st.S_IFDIR | 0o750, st_uid=10001, st_gid=10031)):
+        assert '10001:10031 2750' in tool.admin_host_refusal(bad, compose)
+    without = b'\n'.join(l for l in compose.split(b'\n') if tool.ADMIN_MOUNT not in l)
+    assert without != compose and 'no signin-admin-socket mount' in tool.admin_host_refusal(ready, without)
+    assert 'no signin-admin-socket mount' in tool.admin_host_refusal(ready, b'# ' + tool.ADMIN_MOUNT + b'\n')
+
+
+def test_precheck_admin_answer_must_be_a_bool():
+    one = json.dumps(dict(ok=True, methods=[], worker_built=False, assumed=False, admin_built=1))
+    assert tool.precheck_result(one, 0, b'X=1\nCJ_SIGNIN_ADMIN_ENABLED=1\n', 'worker')['ok'] is False
+    zero = json.dumps(dict(ok=True, methods=[], worker_built=None, assumed=False, admin_built=0))
+    assert tool.precheck_result(zero, 0, b'Y=1\n', 'api')['ok'] is False
 
 
 def test_the_environment_is_clean_after_the_in_process_runs():
     # Runs after the in-process tests in this file (pytest keeps file order): no fixture name is left behind.
     assert not set(os.environ) & (set(tool.ALL) | set(configuration.SECRET_FILES['worker']['worker']))
+
+
+def test_daily_caps_are_worker_only_bounded_decimals():
+    """ADR-0017: the two site-wide caps, registered for the worker and written only as plain bounded decimals."""
+    from cj_auth.formal_signin import DAILY_ACCOUNTS_MAX, DAILY_MAILS_MAX
+    assert tool.DAILY_MAX == {tool.DAILY_ACCOUNTS: DAILY_ACCOUNTS_MAX, tool.DAILY_MAILS: DAILY_MAILS_MAX}
+    for key, field, top in ((tool.DAILY_ACCOUNTS, 'daily_accounts', DAILY_ACCOUNTS_MAX),
+                            (tool.DAILY_MAILS, 'daily_mails', DAILY_MAILS_MAX)):
+        assert key == formal_signin.DAILY_ENV[field] and key in tool.SHOWN
+        assert key in configuration.FORMAL_SIGNIN_WORKER and key not in configuration.FORMAL_SIGNIN_API
+        assert tool.parse(['set', 'worker', key + '=20'])['value'] == '20'
+        assert key in tool.ALL and key in tool.REMOVABLE['worker']
+        with pytest.raises(ValueError):
+            tool.parse(['set', 'api', key + '=20'])
+        assert tool.valid(key, '1') and tool.valid(key, str(top))
+        for bad in ('', '0', '-1', '+5', '05', ' 5', '5 ', '1e3', str(top + 1), '20,30'):
+            assert not tool.valid(key, bad), bad

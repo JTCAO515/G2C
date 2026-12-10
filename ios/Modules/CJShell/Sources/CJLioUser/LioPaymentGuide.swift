@@ -25,6 +25,14 @@ enum LioPaymentGuideProvider: String, CaseIterable, Identifiable {
         }
     }
 
+    /// The pictogram on the guide's first page (#2677), so the two apps are told apart at a glance.
+    var symbol: String {
+        switch self {
+        case .alipay: "wallet.pass.fill"
+        case .weixin: "message.fill"
+        }
+    }
+
     var officialInstructions: URL {
         switch self {
         case .alipay:
@@ -41,7 +49,7 @@ enum LioPaymentGuideProvider: String, CaseIterable, Identifiable {
                   detail: language.text("Install the official app and follow its sign-in or registration prompts. Choose the country code for your mobile number.",
                                         "安装官方 App，按页面提示登录或注册。填写手机号时选择正确的国家或地区区号。")),
             .init(id: "find-card", icon: "wallet.pass",
-                  title: language.text("Find Bank Cards", "找到银行卡入口"),
+                  title: language.text("Find bank cards", "找到银行卡入口"),
                   detail: cardPath(in: language)),
             .init(id: "add-card", icon: "creditcard",
                   title: language.text("Add your international card", "绑定境外银行卡"),

@@ -123,6 +123,15 @@ struct LioTripTask: Identifiable, Equatable, Sendable {
     let tick: Tick
 
     var id: String { key }
+
+    /// U-5 (#2840): where the trip stands for this task, in the status table's words; nil for tasks it does not cover.
+    /// A booking task is a place that takes bookings ahead. Lio cannot tell it is booked: `ticketPending` comes only
+    /// from the journey's NEEDS (`fixed_items[].booking_status`), which waits for P4 #2644, so until then every open
+    /// booking task is `bookAhead`. A done booking task says nothing more.
+    var tripStatus: LioTripStatus? {
+        guard case .booking = kind, !isDone else { return nil }
+        return .bookAhead
+    }
     var isDone: Bool { done != .open }
 
     /// Whether the row has its one "Go" button: every task has it except business items with nothing to open (#1765):
