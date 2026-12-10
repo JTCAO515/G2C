@@ -195,7 +195,8 @@ def check(rich, answer=None, accepts='LIO-answer-rich.1'):
         raise ValueError('rich is longer than 16384 bytes')
     if 'show' in rich:
         _show(rich['show'])
-    # `show` follows the catalogue's character rules (an ask card's `original` may hold line breaks), not these.
+    # `show` follows the catalogue's character rules, not these: one-line fields keep the joiner and selectors emoji
+    # are built of (catalogue example steps-emoji-joiner), and an ask card's `original` keeps the traveler's line breaks.
     for path, value in _walk_strings({key: item for key, item in rich.items() if key != 'show'}):
         if _CONTROL.search(value) or value != value.strip():
             raise ValueError(f'{path}: control, separator, zero-width or bidi character, or edge blank')

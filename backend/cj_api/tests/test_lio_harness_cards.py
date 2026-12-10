@@ -294,6 +294,29 @@ class WireTest(unittest.TestCase):
             with self.subTest(value=value):
                 self.assertIsNone(cards.wire(value))
 
+    def test_a_lone_surrogate_never_breaks_the_effect_or_the_page(self):
+        """Review of #3005 (P1): MESSAGE takes a lone surrogate. The ask card replaces it, the catalogue refuses one
+        that reaches a card anyway, and a stored effect that carries one (as a JSON escape) loses that card only."""
+        class Request:
+            locale = 'en'
+            text = 'where is exit \ud800 A? \udfff'
+
+        from cj_api.lio_harness import intents
+
+        class Route:
+            intent = next(intent for intent in intents.INTENTS if intent.key in failure.CARD_ZH)
+        card = failure.ask_card(Request, Route)
+        self.assertEqual(card.original, 'where is exit � A? �')
+        self.assertEqual(cards.check('ask', cards.values_of(card)), ())
+        self.assertIn('�', cards.wire(cards.effect((card,)))['cards'][0]['original'])
+        self.assertEqual(cards.check('ask', dict(zh='您好', gloss='g', original='a\ud800')), ('card:character:original',))
+        self.assertIsNone(cards.effect((ShowCard('ask', '您好', 'g', 'a\ud800'),)))  # dropped by keep, no exception
+        stored = 'lio_show:{"cards":[{"kind":"ask","zh":"您好","gloss":"g","original":"a\\ud800"},' \
+                 '{"kind":"driver","destination_zh":"外滩"}],"version":"cards.1"}'
+        shown = cards.wire(stored)
+        self.assertEqual(shown['cards'], [{'kind': 'driver', 'destination_zh': '外滩'}])
+        json.dumps(shown, ensure_ascii=False).encode('utf-8')  # the page can be written
+
     def test_more_than_the_limit_is_cut_at_read(self):
         driver = {'kind': 'driver', 'destination_zh': '外滩'}
         stored = {'version': 'cards.1', 'cards': [_example('ask-full'), _example('steps-three'), _example('source-full'),

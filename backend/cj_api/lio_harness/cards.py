@@ -12,8 +12,10 @@ Rows (`KINDS`):
   (#2934), `gloss` tells the traveler what the card is for, `original` is the traveler's message, shown to the traveler
   only (UI-2, 12-09), with numbers, emails and phone numbers masked (`failure.masked`); a card whose `original` would
   change if masked again is dropped.
-  `original` is checked for masking and nothing else (no character rule, no length): the conservative ask_card tier
-  is chosen to give the traveler this card, so whatever the traveler sent must never fail here. Its text
+  `original` is checked for masking and for lone surrogates, and nothing else (no other character rule, no length):
+  the conservative ask_card tier is chosen to give the traveler this card, so whatever the traveler sent must never
+  fail here. `failure.ask_card` turns a lone surrogate into U+FFFD first; one that still reaches a card (a stored
+  effect, another producer) cannot be written as UTF-8, so it fails as `character`. Its text
   (`failure.ASK_LEAD`) does not point at the card, so it still reads right on an App that does not show cards. That tier is offered only on a host that draws cards (`Ports.shows_cards`). The App shows it as plain text.
 - `driver`: the destination a driver reads. The fields are the driver whitelist of the output contract (#2837).
 - `source` (#2838): where a fact comes from, who published it and when, and when it was checked. https only.
@@ -125,6 +127,8 @@ def _field_problem(value, field):
     if field.rule == 'masked':
         if not isinstance(value, str):
             return 'type'
+        if any(0xD800 <= ord(ch) <= 0xDFFF for ch in value):
+            return 'character'
         from .failure import masked  # at call time: failure makes the card, this only checks it
         return 'unmasked' if masked(value) != value else None
     if field.rule == 'lines':

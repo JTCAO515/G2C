@@ -129,7 +129,8 @@
 - **写入**：宿主在回答的来源之后、文字之前，写一条 `effect_committed`，值是 `cards.effect(reply.cards)`，即 `lio_show:{"cards":[…],"version":"cards.1"}`。没有卡片就不写。
   - 键排序、紧凑分隔、非 ASCII 原样写；可选字段没有值就省掉，不写 `null`。
   - 每个效果最多 8192 字节。唯一没有长度上限的字段是询问卡的 `original`（旅客原话），超出时省掉它，所以效果总能写下。
-  - `original` 里的控制字符（包括 NUL）会被 JSON 转义成 `\u0000` 这样的 ASCII，存进 RUN 时不会出问题。
+  - `original` 里的控制字符（包括 NUL）会被 JSON 转义成 `\u0000` 这样的 ASCII。接线 PR 要核对：RUN 效果如果存在 PG 的 jsonb 里，jsonb 不收 `\u0000`，要先处理。
+  - 孤立代理字符没法按 UTF-8 写出：`failure.ask_card` 先把它换成 U+FFFD；仍带着它的卡，在写入和读出时都按 `character` 丢掉。
 - **读出**：时间线取最后一条 `lio_show:`，用 `cards.wire(value)` 按本次读出时的目录逐张再查一遍：不合格的单张丢掉，同种第二张和超过上限的丢掉。整段读不出、版本不是 `cards.1`，或者一张都不剩，就不带卡片。
 - **给 App**：只有声明 `accepts=LIO-answer-rich.2` 的轮询，`completed` 且正文非空的行上才有 `rich.show`。不声明或声明旧值的，拿到的行和今天逐字节相同。
 - **兼容**：旧服务端对 rich.2 回 400，App 退回 rich.1 重读同一页。
