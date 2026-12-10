@@ -910,7 +910,7 @@
    "name": "wrong version",
    "answer": "a1",
    "rich": {
-    "version": "LIO-answer-rich.2",
+    "version": "LIO-answer-rich.3",
     "entities": [
      {
       "type": "place",

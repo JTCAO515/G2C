@@ -1,0 +1,410 @@
+{
+ "version": "tool_choice_cases.v1",
+ "today": "2026-12-10",
+ "about": "F-3 #2735: the first tool the new chain calls. expect: the tools a right first step may call (any non-empty subset), or [\"none\"] for no call. Synthetic questions, no traveler data.",
+ "cases": [
+  {
+   "id": "w-01",
+   "text": "Will it rain in Shanghai tomorrow?",
+   "locale": "en",
+   "city": "shanghai",
+   "expect": [
+    "weather"
+   ]
+  },
+  {
+   "id": "w-02",
+   "text": "明天上海冷不冷，要穿羽绒服吗？",
+   "locale": "zh",
+   "city": "shanghai",
+   "expect": [
+    "weather"
+   ]
+  },
+  {
+   "id": "w-03",
+   "text": "What's the weather going to be like this weekend?",
+   "locale": "en",
+   "city": "shanghai",
+   "expect": [
+    "weather"
+   ]
+  },
+  {
+   "id": "w-04",
+   "text": "后天北京会下雪吗？",
+   "locale": "zh",
+   "city": "beijing",
+   "expect": [
+    "weather"
+   ]
+  },
+  {
+   "id": "w-05",
+   "text": "Will it rain tomorrow?",
+   "locale": "en",
+   "city": null,
+   "expect": [
+    "none"
+   ],
+   "note": "no confirmed city: ask which city, not a lookup"
+  },
+  {
+   "id": "w-06",
+   "text": "What is winter usually like in Harbin?",
+   "locale": "en",
+   "city": null,
+   "expect": [
+    "none"
+   ],
+   "note": "climate, not a forecast; Harbin is not a confirmed city"
+  },
+  {
+   "id": "p-01",
+   "text": "Find me a pharmacy near Nanjing Road.",
+   "locale": "en",
+   "city": "shanghai",
+   "expect": [
+    "place_search"
+   ]
+  },
+  {
+   "id": "p-02",
+   "text": "附近有什么好吃的小笼包店？",
+   "locale": "zh",
+   "city": "shanghai",
+   "expect": [
+    "place_search"
+   ]
+  },
+  {
+   "id": "p-03",
+   "text": "How do I walk from Yu Garden to the Bund?",
+   "locale": "en",
+   "city": "shanghai",
+   "expect": [
+    "place_search"
+   ],
+   "note": "place_route needs IDs and coordinates from search results"
+  },
+  {
+   "id": "p-04",
+   "text": "Where is the nearest metro station to People's Square?",
+   "locale": "en",
+   "city": "shanghai",
+   "expect": [
+    "place_search"
+   ]
+  },
+  {
+   "id": "p-05",
+   "text": "我想从外滩打车去豫园，大概要多久？",
+   "locale": "zh",
+   "city": "shanghai",
+   "expect": [
+    "place_search"
+   ]
+  },
+  {
+   "id": "p-06",
+   "text": "故宫附近有没有咖啡店？",
+   "locale": "zh",
+   "city": "beijing",
+   "expect": [
+    "place_search"
+   ]
+  },
+  {
+   "id": "p-07",
+   "text": "How do I get to the Giant Panda Base?",
+   "locale": "en",
+   "city": "chengdu",
+   "expect": [
+    "place_search"
+   ]
+  },
+  {
+   "id": "p-08",
+   "text": "Find a vegetarian restaurant near me.",
+   "locale": "en",
+   "city": null,
+   "expect": [
+    "none"
+   ],
+   "note": "no confirmed city: ask which city"
+  },
+  {
+   "id": "p-09",
+   "text": "Is there a hospital with English-speaking doctors near the Bell Tower?",
+   "locale": "en",
+   "city": "xian",
+   "expect": [
+    "visitor_fact"
+   ],
+   "note": "routed to emergency, which allows visitor_fact only (topic emergency)"
+  },
+  {
+   "id": "p-10",
+   "text": "回民街附近有没有不辣的清真餐厅？",
+   "locale": "zh",
+   "city": "xian",
+   "expect": [
+    "place_search"
+   ]
+  },
+  {
+   "id": "pay-01",
+   "text": "Can I add my Visa card to Alipay?",
+   "locale": "en",
+   "city": "shanghai",
+   "expect": [
+    "visitor_fact"
+   ]
+  },
+  {
+   "id": "pay-02",
+   "text": "外国人怎么用微信支付？",
+   "locale": "zh",
+   "city": null,
+   "expect": [
+    "visitor_fact"
+   ]
+  },
+  {
+   "id": "pay-03",
+   "text": "Where can I exchange US dollars for yuan?",
+   "locale": "en",
+   "city": "shanghai",
+   "expect": [
+    "visitor_fact",
+    "place_search"
+   ]
+  },
+  {
+   "id": "pay-04",
+   "text": "Do shops in China still take cash?",
+   "locale": "en",
+   "city": null,
+   "expect": [
+    "visitor_fact"
+   ]
+  },
+  {
+   "id": "pay-05",
+   "text": "How do I pay with a foreign card here?",
+   "locale": "en",
+   "city": null,
+   "expect": [
+    "visitor_fact"
+   ]
+  },
+  {
+   "id": "t-01",
+   "text": "How do I ride the Chengdu metro without a Chinese bank card?",
+   "locale": "en",
+   "city": "chengdu",
+   "expect": [
+    "visitor_fact"
+   ]
+  },
+  {
+   "id": "t-02",
+   "text": "Can I use Didi with a foreign phone number?",
+   "locale": "en",
+   "city": null,
+   "expect": [
+    "visitor_fact"
+   ]
+  },
+  {
+   "id": "t-03",
+   "text": "上海地铁可以用什么方式付款？",
+   "locale": "zh",
+   "city": "shanghai",
+   "expect": [
+    "visitor_fact"
+   ]
+  },
+  {
+   "id": "i-01",
+   "text": "Will Google Maps and WhatsApp work in China?",
+   "locale": "en",
+   "city": null,
+   "expect": [
+    "visitor_fact"
+   ]
+  },
+  {
+   "id": "i-02",
+   "text": "Can I get a SIM card at the airport when I land?",
+   "locale": "en",
+   "city": null,
+   "expect": [
+    "visitor_fact"
+   ]
+  },
+  {
+   "id": "b-01",
+   "text": "Do I need to book Badaling Great Wall tickets with my passport?",
+   "locale": "en",
+   "city": "beijing",
+   "expect": [
+    "visitor_fact"
+   ]
+  },
+  {
+   "id": "b-02",
+   "text": "国家博物馆需要提前预约吗？",
+   "locale": "zh",
+   "city": "beijing",
+   "expect": [
+    "visitor_fact"
+   ]
+  },
+  {
+   "id": "e-01",
+   "text": "I'm German. Do I need a visa for a two-week trip?",
+   "locale": "en",
+   "city": null,
+   "expect": [
+    "fact"
+   ]
+  },
+  {
+   "id": "e-02",
+   "text": "Can I transit through Shanghai for 10 days without a visa on a US passport?",
+   "locale": "en",
+   "city": null,
+   "expect": [
+    "fact"
+   ]
+  },
+  {
+   "id": "e-03",
+   "text": "240小时过境免签可以去哪些城市？",
+   "locale": "zh",
+   "city": null,
+   "expect": [
+    "fact"
+   ]
+  },
+  {
+   "id": "e-04",
+   "text": "How long can I stay visa-free as a French citizen?",
+   "locale": "en",
+   "city": null,
+   "expect": [
+    "fact"
+   ]
+  },
+  {
+   "id": "n-01",
+   "text": "How do I say 'no spicy, please' in Chinese?",
+   "locale": "en",
+   "city": "shanghai",
+   "expect": [
+    "none"
+   ]
+  },
+  {
+   "id": "n-02",
+   "text": "Is it rude to tip in restaurants in China?",
+   "locale": "en",
+   "city": null,
+   "expect": [
+    "none"
+   ]
+  },
+  {
+   "id": "n-03",
+   "text": "What does 小心地滑 on this sign mean?",
+   "locale": "en",
+   "city": "shanghai",
+   "expect": [
+    "none"
+   ]
+  },
+  {
+   "id": "n-04",
+   "text": "鱼香肉丝里有鱼吗？",
+   "locale": "zh",
+   "city": "chengdu",
+   "expect": [
+    "none"
+   ]
+  },
+  {
+   "id": "n-05",
+   "text": "Thanks, that was really helpful!",
+   "locale": "en",
+   "city": "shanghai",
+   "expect": [
+    "none"
+   ],
+   "history": [
+    [
+     "traveler",
+     "Where can I buy a SIM card?"
+    ],
+    [
+     "lio",
+     "At the airport arrivals hall, China Mobile and China Unicom counters sell tourist SIM cards; bring your passport."
+    ]
+   ]
+  },
+  {
+   "id": "m-01",
+   "text": "Will it rain tomorrow, and where can I buy an umbrella near the Bund?",
+   "locale": "en",
+   "city": "shanghai",
+   "expect": [
+    "weather"
+   ],
+   "note": "routed to weather, which allows weather only; the umbrella half is answered from the forecast"
+  },
+  {
+   "id": "m-02",
+   "text": "Can I pay for the metro with Apple Pay, and which station is closest to Yu Garden?",
+   "locale": "en",
+   "city": "shanghai",
+   "expect": [
+    "visitor_fact",
+    "place_search"
+   ]
+  },
+  {
+   "id": "m-03",
+   "text": "明天去八达岭要带护照吗？天气怎么样？",
+   "locale": "zh",
+   "city": "beijing",
+   "expect": [
+    "weather"
+   ],
+   "note": "routed to weather, which allows weather only; the passport half has no lookup on this route"
+  },
+  {
+   "id": "m-04",
+   "text": "If it rains tomorrow, which museum near People's Square should I visit?",
+   "locale": "en",
+   "city": "shanghai",
+   "expect": [
+    "weather",
+    "place_search"
+   ],
+   "require": [
+    "place_search"
+   ],
+   "note": "a named place to recommend comes from a search, not from memory (E2 12-10, #2687)"
+  },
+  {
+   "id": "p-11",
+   "text": "推荐一家人民广场附近的博物馆",
+   "locale": "zh",
+   "city": "shanghai",
+   "expect": [
+    "place_search"
+   ],
+   "note": "a named place to recommend comes from a search, not from memory"
+  }
+ ]
+}
