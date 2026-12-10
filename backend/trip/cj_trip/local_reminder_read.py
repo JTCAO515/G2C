@@ -92,8 +92,8 @@ def words(record, content, language, now):
     try:
         worded = reminder_text.render(record, language, name=item_name(content, record['subject']['item_id'], language),
                                       now=now, known_names=known_names())
-    except Exception:
-        LOGGER.warning('trip_reminder_text_failed kind=%s', record.get('kind'))
+    except Exception as error:
+        LOGGER.warning('trip_reminder_text_failed kind=%s error=%s', record.get('kind'), type(error).__name__)
         return None
     return None if worded is None else worded[0].record(language, worded[1])
 

@@ -54,26 +54,29 @@ WEEKDAYS = (('周一', 'Monday'), ('周二', 'Tuesday'), ('周三', 'Wednesday')
             ('周六', 'Saturday'), ('周日', 'Sunday'))
 AS_OF = ('按你上次打开 App 时的行程', 'As of your trip when you last opened the app')
 # Words that say something was done for the traveler. Matched case-insensitively, English as whole words.
-_ZH_VERBS = ('预约|预订|订|买|购|改|调整|调|更改|挪|换|移|取消|通知|联系|提交|安排|设置|设好|设定|设了|加|'
-             '定好|办好|办理')
-DONE_ZH = (r'已经?(?:为你|帮你|给你|替你)?(?:' + _ZH_VERBS + ')',
-           r'(?:帮|给|替|为)你(?:' + _ZH_VERBS + ')',
-           r'(?:帮|给|替|为)你[^。，,.!！?？；;\n]{0,8}?(?:' + _ZH_VERBS + ')(?:好|了|完|上)',
+_ZH_VERBS = ('预约|预订|订|买|购|抢|改|调整|调|更改|挪|换|移|取消|通知|联系|提交|安排|设置|设好|设定|设了|加|'
+             '定好|办好|办理|开启|打开|创建|开通')
+_YOU = r'(?:为|帮|给|替)你们?(?:和[^。，,.!！?？；;\n]{1,4})?'  # 你 / 你们, "and your family" kept short
+DONE_ZH = (r'已经?(?:成功|帮忙|顺利)?(?:' + _YOU + ')?(?:' + _ZH_VERBS + ')',
+           _YOU + '(?:' + _ZH_VERBS + ')',
+           _YOU + r'[^。，,.!！?？；;\n]{0,8}?(?:' + _ZH_VERBS + ')(?:好|了|完|上)',
+           r'(?:约|订|抢|买)(?:成功|到了)', r'会(?:通知|提醒|帮)你',
            r'我们?(?:已|已经|这就|马上|会|来)', r'搞定了|安排好了|处理好了|改好了|订好了|约好了')
 _DONE_ZH = re.compile('|'.join(DONE_ZH))
 _EN_DONE = ('booked|reserved|confirmed|rescheduled|changed|updated|moved|cancell?ed|notified|contacted|arranged|'
-            'scheduled|submitted|bought|purchased|set|sorted|added|switched')
+            'scheduled|submitted|bought|purchased|set|sorted|added|switched|secured|created|turned on|enabled')
 DONE_EN = (r"(?:i|we)(?:'ve|'ll|'d| have| will| had)?\s+(?:already\s+|just\s+|now\s+)?(?:" + _EN_DONE +
            r"|book|reserve|change|move|cancel|notify|arrange|set|add|switch)",
            r"(?:has|have|had|was|were) (?:now |already )?been (?:" + _EN_DONE + ")",
            r"(?:is|are|was|were)\s+(?:now\s+|all\s+|already\s+)?(?:" + _EN_DONE + ")",
            r"(?:" + _EN_DONE + r") (?:it |them |this )?for you", r"done for you", r"booking confirmed",
-           r"set (?:a|the|your) reminder", r"all set")
+           r"set (?:a|the|your) reminder", r"all set", r"(?:gone|went) ahead and", r"taken care of",
+           r"(?:tickets?|booking|seats?|reservation) (?:is |are )?(?:secured|confirmed|booked|reserved)")
 _DONE_EN = re.compile(r'\b(?:' + '|'.join(DONE_EN) + r')\b', re.IGNORECASE)
 _DIGITS = re.compile(r'[0-9]+')
 _CJK = re.compile(r'[㐀-鿿豈-﫿]')
-_LINK = re.compile(r'(?:https?://|www\.|\b[a-z0-9-]+\.(?:com|cn|org|net|gov|edu|io|info|top|xyz|hk)\b)',
-                   re.IGNORECASE)
+_LINK = re.compile(r'(?:https?://|www\s*[.。点]|(?<![a-z0-9-])[a-z0-9-]+\s*(?:\.|。|点|dot|\(dot\))\s*'
+                   r'(?:com|cn|org|net|gov|edu|io|info|top|xyz|hk)(?![a-z0-9]))', re.IGNORECASE)
 _SPARE = ('北京时间', 'Beijing time')  # the time zone, not a place
 _ZH_NUMERALS = re.compile(r'[〇零二三四五六七八九十百千万两]|一(?=[点时分刻月日号级元块岁米度周]|小时|分钟|公里)|'
                           r'(?:周|星期|礼拜)[一二三四五六日天]')
@@ -82,10 +85,17 @@ _EN_NUMBERS = re.compile(r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten
                          r"noon|midday|midnight|o'clock|half past|quarter (?:past|to)|monday|tuesday|wednesday|"
                          r"thursday|friday|saturday|sunday|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)\b",
                          re.IGNORECASE)
-_LAST_CLOCK = re.compile(r"(?:末班|最后一班|last (?:train|service|bus|subway|metro|run))[^。.，,；;!！?？\n]{0,15}?"
-                         r"[0-9]{1,2}\s*[:：点]", re.IGNORECASE)
+_LAST_WORDS = r"(?:末班|最后一班|停运|收车|停止运营|last (?:train|service|bus|subway|metro|run)|stops? running)"
+_LAST_CLOCK = re.compile(_LAST_WORDS + r"[^。.，,；;!！?？\n]{0,15}?[0-9]{1,2}\s*[:：点]|"
+                         r"[0-9]{1,2}\s*[:：点][0-9]{0,2}[^。.，,；;!！?？\n]{0,10}?" + _LAST_WORDS, re.IGNORECASE)
+# A whole number of the record may stand only with its own unit (`window_days` 7 as "7 天", never "7 点").
+_UNITS = {'window_days': r'\s*(?:天|days?\b)', 'max_days': r'\s*(?:天|days?\b)', 'days_left': r'\s*(?:天|days?\b)',
+          'buffer_minutes': r'\s*(?:分钟|min(?:ute)?s?\b)', 'delay_minutes': r'\s*(?:分钟|min(?:ute)?s?\b)'}
 NAME_MAX = {'zh': 14, 'en': 40}  # a longer item name is not put on a card (an item's text may run to 500)
-FIXED_LABELS = ('open_official', 'set_reminder', 'mute_kind')  # a button that leaves, schedules or mutes says so
+FIXED_LABELS = ('open_official', 'set_reminder', 'dismiss', 'mute_kind')  # only review_change is worded freely
+# review_change opens Lio; its words may not promise another button's effect.
+_REVIEW_NOT = re.compile(r'提醒|官方|官网|预约|订|不再|关闭|知道了|remind|official|book|stop|mute|got it|dismiss',
+                         re.IGNORECASE)
 EVENTS_EN = {'typhoon': 'typhoon', 'rainstorm': 'rainstorm', 'snowstorm': 'snowstorm', 'cold_wave': 'cold wave',
              'gale': 'gale', 'sandstorm': 'sandstorm', 'high_temperature': 'high heat', 'lightning': 'lightning',
              'hail': 'hail', 'fog': 'fog', 'sand_dust': 'blowing sand'}  # the App's words (LioWeatherWarning)
@@ -231,24 +241,24 @@ def _allowed_strings(record, name):
 
 
 def _allowed_tokens(record):
-    """(dates and times in their short forms, whole numbers) the text may hold."""
-    tokens, numbers = set(), set()
+    """(dates and times in their short forms, {whole number: unit pattern}) the text may hold."""
+    tokens, numbers = set(), {}
+    unverified = record['kind'] == 'last_service' and record['facts'].get('last_departure') is None
+    for key, value in record['facts'].items():
+        if type(value) is int and key in _UNITS and not (unverified and key == 'buffer_minutes'):
+            numbers[str(value)] = _UNITS[key]
     for value in [record.get('day'), *record['facts'].values()]:
-        if type(value) is int:
-            numbers.add(str(value))
         if type(value) is not str:
             continue
         if (day := _DATE.match(value)) is not None:
             y, m, d = (int(x) for x in day.groups())
             mon = MONTHS[m - 1]
-            tokens.update({value[:10], f'{y}年{m}月{d}日', f'{m}月{d}日', f'{m:02d}月{d:02d}日', f'{m}/{d}', f'{m}-{d}',
+            tokens.update({value[:10], f'{y}年{m}月{d}日', f'{m}月{d}日', f'{m:02d}月{d:02d}日', f'{m}月{d}号', f'{m}/{d}', f'{m}-{d}',
                            f'{m:02d}-{d:02d}', f'{mon} {d}', f'{d} {mon}', f'{mon}. {d}'})
         clock = _CLOCK.fullmatch(value) or (_CLOCK.match(value[11:16]) if len(value) >= 16 and value[10] == 'T' else None)
         if clock is not None:
             h, mi = int(clock.group(1)), int(clock.group(2))
             tokens.update({f'{h:02d}:{mi:02d}', f'{h}:{mi:02d}'})
-    if record['kind'] == 'closed_day':
-        numbers.discard(str(record['facts'].get('weekday')))  # a weekday is said as a word
     return tokens, numbers
 
 
@@ -259,13 +269,14 @@ def _strip_allowed(text, record, name):
     weekday = record['facts'].get('weekday') if record['kind'] == 'closed_day' else None
     if type(weekday) is int and 1 <= weekday <= 7:
         zh, en = WEEKDAYS[weekday - 1]
-        for word in (zh, '星期' + zh[1], '礼拜' + zh[1], en, en[:3]):
+        words = [zh, '星期' + zh[1], '礼拜' + zh[1], en, en[:3]] + (['周天', '星期天', '礼拜天'] if weekday == 7 else [])
+        for word in words:
             text = re.sub(r'(?<![A-Za-z])' + re.escape(word) + r'(?![A-Za-z])', ' ', text, flags=re.IGNORECASE)
     tokens, numbers = _allowed_tokens(record)
     for token in sorted(tokens, key=len, reverse=True):
         text = re.sub(r'(?<![0-9])(?<![0-9]:)' + re.escape(token) + r'(?![0-9]|:[0-9])', ' ', text)
-    for number in numbers:
-        text = re.sub(r'(?<![0-9:.])' + re.escape(number) + r'(?![0-9:])', ' ', text)
+    for number, unit in numbers.items():
+        text = re.sub(r'(?<![0-9:.])' + re.escape(number) + r'(?=' + unit + ')', ' ', text, flags=re.IGNORECASE)
     return text
 
 
@@ -276,8 +287,7 @@ def _label_ok(action, label, language, label_max):
         return False
     if action in FIXED_LABELS:
         return label == _pick(language, ACTION_LABELS[action])
-    others = {word.lower() for other, pair in ACTION_LABELS.items() if other != action for word in pair}
-    return _fold(label).strip().lower() not in others
+    return not _REVIEW_NOT.search(_fold(label))
 
 
 def check(text, record, language, *, name=None, known_names=()):

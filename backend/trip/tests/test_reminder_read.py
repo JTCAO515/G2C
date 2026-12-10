@@ -183,7 +183,7 @@ class RouteChecks(unittest.TestCase):
         with patch.object(route.reminder_text, 'render', side_effect=KeyError('facts')), \
                 self.assertLogs(route.LOGGER, 'WARNING') as logged:
             self.assertIsNone(route.words(weather, rich(), 'en', NOW))
-        self.assertEqual(logged.output, ['WARNING:cj_trip.local_reminder_read:trip_reminder_text_failed kind=weather_alert'])
+        self.assertEqual(logged.output, ['WARNING:cj_trip.local_reminder_read:trip_reminder_text_failed kind=weather_alert error=KeyError'])
 
     @patch.dict(os.environ, {route.SWITCH: '1', route.TEXT_SWITCH: '1'})
     def test_a_record_without_words_still_goes_out_in_2(self):

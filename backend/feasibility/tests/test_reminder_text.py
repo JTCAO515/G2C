@@ -155,7 +155,7 @@ def test_a_short_rewrite_with_the_same_facts_passes():
     c = case('last-unverified-1-en')
     text = written(c, title='Last train on Dec 14 not checked',
                    body='You leave Houhai Bar Street at 22:30. We could not confirm the last train; check it or take '
-                        'a taxi.', actions=(('review_change', 'Other ways back'), ('dismiss', 'OK')))
+                        'a taxi.', actions=(('review_change', 'Other ways back'), ('dismiss', 'Got it')))
     assert check(text, c['record'], 'en', **args(c)) == []
 
 
@@ -262,3 +262,71 @@ def test_a_long_or_multi_line_item_name_stays_off_the_card(name, shown):
     assert '\n' not in fixed.title and len(fixed.title) <= rt.LIMITS['zh'][0]
     assert fixed.title.startswith(shown or '这个景点')
     assert check(fixed, c['record'], 'zh', name=name, known_names=KNOWN) == []
+
+
+# --- incremental review of PR #3003 (515121ae6) ---------------------------------------------------------------------
+@pytest.mark.parametrize('case_id,body', [
+    ('booking-3-zh', '北京时间10点开放预约。'),                        # window_days 10 as a clock
+    ('booking-1-zh', '7点开放预约。'),
+    ('booking-5-zh', '14号开放预约。'),                                # window_days 14 as a day of the month
+    ('last-conflict-1-zh', '1号线末班20点。'),
+    ('last-unverified-1-zh', '末班离你出发大概只有 20 分钟。'),         # the buffer said as a gap to the last train
+    ('last-unverified-1-en', 'The last train leaves about 20 minutes after that.'),
+    ('last-unverified-1-zh', '地铁 22:30 后就停运了，记得早点走。'),
+])
+def test_a_number_of_the_record_only_with_its_own_unit(case_id, body):
+    c = case(case_id)
+    assert 'number' in check(written(c, body=body), c['record'], c['language'], **args(c))
+
+
+@pytest.mark.parametrize('case_id,body', [
+    ('booking-3-zh', '恭王府博物馆提前 10 天开放预约。'),
+    ('last-conflict-1-zh', '你22:50出发，离末班不到 20 分钟，早点走或者打车。'),
+    ('last-conflict-1-en', 'Under 20 min before the last service. Leave earlier or take a taxi.'),
+    ('closed-1-zh', '12月14号闭馆，换一天吧。'),
+])
+def test_a_number_with_its_unit_passes(case_id, body):
+    c = case(case_id)
+    assert check(written(c, body=body), c['record'], c['language'], **args(c)) == []
+
+
+@pytest.mark.parametrize('case_id,body', [
+    ('booking-1-zh', '已为你们预约12月19日的门票。'),
+    ('booking-1-zh', '已为您和家人预约。'),
+    ('booking-1-zh', '门票已成功预约。'),
+    ('booking-1-zh', '已帮忙预约。'),
+    ('booking-1-zh', '已为你开启提醒，到时会通知你。'),
+    ('booking-1-zh', '门票已经抢到了。'),
+    ('booking-1-en', "I've gone ahead and booked it."),
+    ('booking-1-en', 'I went ahead and reserved two seats.'),
+    ('booking-1-en', "I've taken care of your tickets."),
+    ('booking-1-en', "I've created a reminder."),
+    ('booking-1-en', 'Tickets secured.'),
+])
+def test_more_ways_of_saying_it_was_done(case_id, body):
+    c = case(case_id)
+    assert 'done_for_you' in check(written(c, body=body), c['record'], c['language'], **args(c))
+
+
+def test_the_template_saying_booking_is_open_is_not_done_for_you():
+    c = case('booking-4-zh')
+    assert check(template(c['record'], 'zh', name=c['name']), c['record'], 'zh', **args(c)) == []
+
+
+@pytest.mark.parametrize('case_id,actions', [
+    ('closed-1-zh', (('dismiss', '不再提醒'),)),
+    ('closed-1-zh', (('dismiss', '好的'),)),                       # dismiss keeps the App's words too
+    ('closed-1-zh', (('review_change', '打开官网'),)),
+    ('closed-1-zh', (('review_change', '去预约'),)),
+    ('closed-1-en', (('review_change', 'Stop these'),)),
+])
+def test_only_review_change_is_worded_freely(case_id, actions):
+    c = case(case_id)
+    assert 'action' in check(written(c, actions=actions), c['record'], c['language'], **args(c))
+
+
+@pytest.mark.parametrize('body', ['详情见 dpm。org。cn', '详情见 dpm点org点cn', 'see dpm dot org dot cn'])
+def test_links_with_other_dots(body):
+    c = case('closed-1-zh')
+    assert 'link' in check(written(c, body=body), c['record'], 'zh', **args(c))
+
