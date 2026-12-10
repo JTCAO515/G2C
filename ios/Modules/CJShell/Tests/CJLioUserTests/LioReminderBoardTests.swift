@@ -127,6 +127,37 @@ struct LioReminderBoardTests {
         #expect(board.records.isEmpty, "404: the server has reminders off")
     }
 
+    // MARK: - Review of #2949
+
+    /// B1: the sync's profile carries the account's passport country, as the Reminders page's does; without it the
+    /// planner sees no visa-free stay and the sync takes the traveler's countdown away.
+    @Test func theSyncProfileCarriesTheAccountsPassportCountry() {
+        let stored = LioTravelProfile()
+        let services = LioToolServices().with(LioTravelProfileSource { _ in stored })
+        #expect(LioReminderProfile.read(services, nationality: "DE").nationality == "DE")
+        #expect(LioReminderProfile.read(LioToolServices(), nationality: "FR").nationality == "FR")
+    }
+
+    /// B2: a read asked for while one runs is not dropped; it runs when the first ends, in the board's own task.
+    @Test func aReadAskedForWhileOneRunsIsReadAfterIt() async throws {
+        let exchanges = Exchanges()
+        exchanges.body = reply([booking])
+        let board = LioReminderBoard(defaults: defaults(), center: SharedFakeNotificationCenter())
+        let slow = LioTripReminderClient(baseURL: URL(string: "https://api-beta.go2china.space")!, isCurrent: { true },
+                                         bearer: { "t" }) { request in
+            exchanges.requests.append(request)
+            try await Task.sleep(for: .milliseconds(100))
+            return (exchanges.body, HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+        }
+        board.request(.init(client: slow, scope: scope, profile: profile(), language: .chinese))
+        for _ in 0..<200 where exchanges.requests.isEmpty { try await Task.sleep(for: .milliseconds(5)) }
+        #expect(exchanges.requests.count == 1 && !board.settled, "the first read is running")
+        board.request(.init(client: slow, scope: scope, profile: profile(version: 4), language: .chinese))
+        for _ in 0..<200 where exchanges.requests.count < 2 { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(exchanges.requests.count == 2, "the trip changed while the first read ran: it is read again")
+        #expect(board.settled && board.records.count == 1)
+    }
+
     // MARK: - Cards
 
     @Test func theCardsLeaveOutWhatIsPutAwayTurnedOffOrOver() async {

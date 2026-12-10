@@ -386,7 +386,7 @@ public struct LioHome<MenuContent: View>: View {
         }
         // A-8 (#2852): a reminder notification opened brings the trip home forward (the home shows its card).
         .onChange(of: LioReminderRoute.shared.pending, initial: true) { _, opened in
-            guard opened != nil else { return }
+            guard opened != nil, reminderClient != nil else { return }
             tab = .trips
             showsAllTrips = false
         }

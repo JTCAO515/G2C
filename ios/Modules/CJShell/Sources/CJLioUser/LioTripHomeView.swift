@@ -221,13 +221,20 @@ struct LioTripHome: View {
     private func openReminder(_ proxy: ScrollViewProxy) {
         let route = LioReminderRoute.shared
         guard let id = route.pending else { return }
+        // Reminders off in this build: the tap only opened the app; the page is left as it was.
+        guard let reminderBoard else { _ = route.take(); return }
         guard let scope = reminderScope, scope.owns(id) else { _ = route.take(); return }
-        if let board = reminderBoard, let card = board.card(for: id, scope: scope) {
+        if let card = reminderBoard.card(for: id, scope: scope) {
             _ = route.take()
             path = []
             openedReminder = card.dedupeKey
             withAnimation { proxy.scrollTo(card.dedupeKey, anchor: .top) }
-        } else if reminderBoard?.settled ?? true {
+            let key = card.dedupeKey
+            Task {
+                try? await Task.sleep(for: .seconds(4))
+                if openedReminder == key { withAnimation { openedReminder = nil } }
+            }
+        } else if reminderBoard.settled {
             _ = route.take()
             path = []
         }

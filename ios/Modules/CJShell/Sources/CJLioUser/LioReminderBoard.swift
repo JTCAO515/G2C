@@ -46,7 +46,10 @@ final class LioReminderBoard {
     /// Moves when a card action changes what the cards show.
     private(set) var revision = 0
     @ObservationIgnored private var gate = LioReminderRefreshGate()
-    @ObservationIgnored private var reading = false
+    /// The read running now, owned by the board so a view task ending does not cancel it (#2949 review B2).
+    @ObservationIgnored private var running: Task<Void, Never>?
+    /// The newest request that came while a read was running; read once that one ends.
+    @ObservationIgnored private var waiting: Request?
     @ObservationIgnored private var segment: String?
     @ObservationIgnored let defaults: UserDefaults
     @ObservationIgnored let center: any LioAttractionReminderCenter
@@ -63,6 +66,27 @@ final class LioReminderBoard {
 
     func wake() { wakeups += 1 }
 
+    struct Request {
+        let client: LioTripReminderClient
+        let scope: LioAttractionReminderScope
+        let profile: LioTravelProfile
+        let language: LioLanguage
+    }
+
+    /// Asks for a read. One read runs at a time, in a task the board owns; a request that comes while one runs is
+    /// kept (the newest wins) and read when it ends, so none is dropped.
+    func request(_ request: Request) {
+        waiting = request
+        guard running == nil else { return }
+        running = Task { [weak self] in
+            while let self, let next = self.waiting {
+                self.waiting = nil
+                await self.refresh(client: next.client, scope: next.scope, profile: next.profile, language: next.language)
+            }
+            self?.running = nil
+        }
+    }
+
     private func use(_ scope: LioAttractionReminderScope) {
         guard segment != scope.segment else { return }
         segment = scope.segment
@@ -76,11 +100,8 @@ final class LioReminderBoard {
     func refresh(client: LioTripReminderClient, scope: LioAttractionReminderScope, profile: LioTravelProfile,
                  language: LioLanguage, now: Date = .now, rules: LioArrivalRules? = try? LioArrivalRules.bundled()) async {
         use(scope)
-        guard !reading else { return }
         guard let trip = profile.serverTrip else { records = []; settled = true; return }
         guard gate.due(now: now, trip: trip.id, version: trip.version) else { return }
-        reading = true
-        defer { reading = false }
         let settings = LioReminderSettingsStore(defaults: defaults, scope: scope).load()
         let input: LioServerReminderInput
         let outcome = await client.read(tripID: trip.id, kinds: settings.enabledKinds)
@@ -102,8 +123,10 @@ final class LioReminderBoard {
             input = .keep
         }
         settled = true
-        _ = try? await LioReminderSync(center: center, scope: scope, defaults: defaults)
-            .apply(settings: settings, profile: profile, rules: rules, now: now, language: language, server: input)
+        let sync = LioReminderSync(center: center, scope: scope, defaults: defaults)
+        _ = await LioReminderSyncLine.run {
+            try? await sync.apply(settings: settings, profile: profile, rules: rules, now: now, language: language, server: input)
+        }
     }
 
     // MARK: - Cards
@@ -123,7 +146,8 @@ final class LioReminderBoard {
         }
     }
 
-    enum ReminderOutcome: Equatable { case set, notAllowed, failed }
+    /// `notSet`: the sync ran but the notification is not waiting (its time has passed, or the phone's slots are full).
+    enum ReminderOutcome: Equatable { case set, notAllowed, notSet, failed }
 
     /// "Remind me": a closed day is remembered and set through the sync; a ticket release is set as the traveler's
     /// own booking reminder, the same one the booking page sets.
@@ -134,12 +158,15 @@ final class LioReminderBoard {
         case .closedDay?:
             LioReminderCardChoices(defaults: defaults, scope: scope).chooseReminder(trigger.dedupeKey)
             let settings = LioReminderSettingsStore(defaults: defaults, scope: scope).load()
-            do {
-                let result = try await LioReminderSync(center: center, scope: scope, defaults: defaults)
-                    .apply(settings: settings, profile: profile, rules: try? LioArrivalRules.bundled(), now: now,
-                           language: language, server: .records(records))
-                return result == .notAllowed ? .notAllowed : .set
-            } catch { return .failed }
+            let sync = LioReminderSync(center: center, scope: scope, defaults: defaults)
+            let records = records
+            let result = await LioReminderSyncLine.run {
+                try? await sync.apply(settings: settings, profile: profile, rules: try? LioArrivalRules.bundled(), now: now,
+                                      language: language, server: .records(records))
+            }
+            guard let result else { return .failed }
+            if result == .notAllowed { return .notAllowed }
+            return await isSet(trigger, scope: scope) ? .set : .notSet
         case .bookingRelease?:
             guard let rule = trigger.rule, let visit = LioAttractionBookingRule.day(trigger.day) else { return .failed }
             let scheduler = LioAttractionReminderScheduler(center: center, scope: scope, defaults: defaults)
@@ -171,14 +198,43 @@ final class LioReminderBoard {
         settings.set(kind, .off)
         store.save(settings)
         revision += 1
-        _ = try? await LioReminderSync(center: center, scope: scope, defaults: defaults)
-            .apply(settings: settings, profile: profile, rules: try? LioArrivalRules.bundled(), now: now,
-                   language: language, server: .records(records))
+        let sync = LioReminderSync(center: center, scope: scope, defaults: defaults)
+        let records = records
+        _ = await LioReminderSyncLine.run {
+            try? await sync.apply(settings: settings, profile: profile, rules: try? LioArrivalRules.bundled(), now: now,
+                                  language: language, server: .records(records))
+        }
     }
 
     /// The card a notification belongs to, by its identifier.
     func card(for identifier: String, scope: LioAttractionReminderScope, now: Date = .now) -> LioReminderTrigger? {
         cards(scope: scope, now: now).first { LioServerReminderPlanner.identifier($0, scope: scope) == identifier }
+    }
+}
+
+/// Every reminder sync on this phone, one after another (#2949 review 5): the settings page and the board both
+/// read the pending notifications, change them and write the ledger; run together, the later ledger write would lose
+/// the earlier one's notifications.
+@MainActor enum LioReminderSyncLine {
+    private static var last: Task<Void, Never>?
+
+    static func run<T: Sendable>(_ work: @escaping @MainActor () async -> T) async -> T {
+        let previous = last
+        let task = Task { @MainActor in
+            await previous?.value
+            return await work()
+        }
+        last = Task { _ = await task.value }
+        return await task.value
+    }
+}
+
+/// The travel profile a reminder sync uses: the trip home's, with the account's passport country, the same as the
+/// Reminders page (`LioRemindersView.currentProfile`).
+enum LioReminderProfile {
+    @MainActor static func read(_ services: LioToolServices, nationality: String) -> LioTravelProfile {
+        (services.get(LioTravelProfileSource.self)?.read(LioTripDay(date: .now)) ?? LioTravelProfile())
+            .withNationality(nationality)
     }
 }
 
@@ -195,8 +251,9 @@ extension EnvironmentValues {
     @Entry var lioReminderBoard: LioReminderBoard?
 }
 
-/// A-8 (#2852): reads the server's records at launch, back in the foreground, when the trip home asks and when the
-/// current trip changes. Draws nothing. Mounted by the home only with a client (`G2CRemindersEnabled` on).
+/// A-8 (#2852): reads the server's records at launch, back in the foreground and when the trip home asks (it shows,
+/// or its current trip changed). Draws nothing. Mounted by the home only with a client (`G2CRemindersEnabled` on).
+/// The profile is read only when a read is asked for, not on every redraw (it loads the account's files).
 struct LioReminderRefresher: View {
     let board: LioReminderBoard
     let client: LioTripReminderClient
@@ -204,31 +261,28 @@ struct LioReminderRefresher: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.lioReminderScope) private var scope
     @Environment(\.lioToolServices) private var services
+    /// The account's passport country, as the Reminders page uses it: without it a sync would take the visa-free
+    /// countdown away (#2949 review B1).
+    @LioNationalityBinding private var nationality: String
 
     private struct Key: Equatable {
         let active: Bool
-        let tripID: String?
-        let version: Int64?
         let wakeups: Int
         let segment: String?
     }
 
-    private func profile() -> LioTravelProfile {
-        services.get(LioTravelProfileSource.self)?.read(LioTripDay(date: .now)) ?? LioTravelProfile()
-    }
-
     var body: some View {
-        let trip = profile().serverTrip
         Color.clear
             .frame(width: 0, height: 0)
             .accessibilityHidden(true)
-            .task(id: Key(active: scenePhase == .active, tripID: trip?.id, version: trip?.version,
-                          wakeups: board.wakeups, segment: scope?.segment)) {
+            .task(id: Key(active: scenePhase == .active, wakeups: board.wakeups, segment: scope?.segment)) {
                 guard scenePhase == .active, let scope else { return }
-                await board.refresh(client: client, scope: scope, profile: profile(), language: language)
+                board.request(.init(client: client, scope: scope,
+                                    profile: LioReminderProfile.read(services, nationality: nationality), language: language))
             }
     }
 }
+
 
 /// A-8 (#2852): the reminder proposal cards on the trip home (A-1 §1): only the actions the record offers, never
 /// more — open the official page, remind me, got it, not this kind again. Times are Beijing time, with the phone's
@@ -241,6 +295,7 @@ struct LioReminderCards: View {
     @Environment(\.lioReminderScope) private var scope
     @Environment(\.lioToolServices) private var services
     @Environment(\.openURL) private var openURL
+    @LioNationalityBinding private var nationality: String
     @State private var outcome: [String: LioReminderBoard.ReminderOutcome] = [:]
 
     var body: some View {
@@ -255,9 +310,7 @@ struct LioReminderCards: View {
         }
     }
 
-    private func profile() -> LioTravelProfile {
-        services.get(LioTravelProfileSource.self)?.read(LioTripDay(date: .now)) ?? LioTravelProfile()
-    }
+    private func profile() -> LioTravelProfile { LioReminderProfile.read(services, nationality: nationality) }
 
     @ViewBuilder
     private func card(_ trigger: LioReminderTrigger, board: LioReminderBoard, scope: LioAttractionReminderScope) -> some View {
@@ -324,6 +377,8 @@ struct LioReminderCards: View {
         case .set?: language.text("Reminder set on this phone.", "已在这台手机上设好提醒。")
         case .notAllowed?: language.text("Notifications are off for Go2China. Turn them on in iOS Settings.",
                                          "Go2China 的通知没有打开，请在 iOS 设置里打开。")
+        case .notSet?: language.text("The reminder could not be set: its time has passed or the phone has too many.",
+                                     "提醒没能排上：时间已过，或手机上的提醒太多了。")
         case .failed?: language.text("Could not set the reminder. Try again.", "提醒没设成功，请再试一次。")
         case nil: nil
         }
@@ -367,12 +422,17 @@ struct LioReminderCardWords: Equatable {
         let parts = beijing.dateComponents([.month, .day, .hour, .minute], from: date)
         let clock = String(format: "%02d:%02d", parts.hour ?? 0, parts.minute ?? 0)
         let day = LioAttractionReminder.visitText(date, language)
-        var text = language.text("on \(day) at \(clock) Beijing time", "北京时间\(day) \(clock) ")
+        var text = language.text("on \(day) at \(clock) Beijing time", "北京时间\(day) \(clock)")
         if local.secondsFromGMT(for: date) != beijing.timeZone.secondsFromGMT(for: date) {
             var phone = Calendar(identifier: .gregorian)
             phone.timeZone = local
-            let mine = phone.dateComponents([.hour, .minute], from: date)
-            let localClock = String(format: "%02d:%02d", mine.hour ?? 0, mine.minute ?? 0)
+            let mine = phone.dateComponents([.month, .day, .hour, .minute], from: date)
+            var localClock = String(format: "%02d:%02d", mine.hour ?? 0, mine.minute ?? 0)
+            if mine.month != parts.month || mine.day != parts.day {
+                // Another date where the phone is: written out, so 01:00 is not read as the Beijing day's.
+                localClock = language.text("\(mine.month ?? 0)/\(mine.day ?? 0) \(localClock)",
+                                           "\(mine.month ?? 0)月\(mine.day ?? 0)日 \(localClock)")
+            }
             text += language.text(" (\(localClock) where you are)", "（你那里 \(localClock)）")
         }
         return text
