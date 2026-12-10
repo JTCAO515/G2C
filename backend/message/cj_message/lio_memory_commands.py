@@ -16,6 +16,9 @@ Kinds:
   forget    forget / stop / delete a memory   → R-0 cannot stop or delete it in chat; says where, and that it is still used
   pause     "don't remember this"             → no suggestion is extracted for the rest of this conversation
   resume    "you can remember again"          → ends a pause
+
+A formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on (#3019) gets the one ('pool', None) sentence for
+every kind (#3059).
 """
 from dataclasses import dataclass
 import os
@@ -183,6 +186,10 @@ REPLIES = {
                       'en': "OK, I won't suggest remembering anything for the rest of this conversation. Say \"resume memory\" to turn it back on."},
     ('resume', None): {'zh': '好的，这次对话里我会照常提议记住你的偏好，点「记住」才会保存。',
                        'en': "OK, I'll suggest preferences to remember again in this conversation; nothing is saved until you tap Remember."},
+    # #3059: every command from a formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on (#3019). Such an
+    # account cannot turn Memory on, and nothing it says is used later: the sentences above would not be true for it.
+    ('pool', None): {'zh': '这个账号不保存记忆，所以我没有为你保存任何偏好。这次对话里我会照你说的来。',
+                     'en': "This account doesn't keep memories, so I haven't saved anything about you. In this conversation I'll go by what you say."},
 }
 
 

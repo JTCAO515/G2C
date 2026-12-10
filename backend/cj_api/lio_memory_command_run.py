@@ -6,6 +6,8 @@ Only called with the switch on and a Lio answer (`locale` set) that has memory e
   really happened (the guarded saved items, the consent state, this turn's extraction outcome); no answer model, no
   planning and no intake sees it. Any other message returns None and goes on as before; if the traveler paused memory
   earlier in this conversation, no suggestion is extracted for it (`lio_memory_paused`).
+  A formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on (#3019) gets one sentence for every command,
+  "this account doesn't keep memories" (#3059): it cannot turn Memory on, so the other sentences would not be true.
 * `program_line` runs after an ordinary answer's extraction, before it completes: at most one line, either "this
   wasn't saved" (3.2) or the one-time diet/mobility hint (3.3).
 
@@ -63,7 +65,11 @@ def respond(worker, binding, state, text, locale):
     publish = None
     outcome = None
     marker = False
-    if command.kind == 'list':
+    if _pool_off(binding):
+        # #3059: a pool account (#3019) gets one sentence for every command; nothing is read, prepared or prompted.
+        outcome = 'pool_off'
+        sentence = rules.reply('pool', command.locale)
+    elif command.kind == 'list':
         outcome, titles = _saved(worker, binding)
         sentence = rules.reply('list', command.locale, outcome, titles)
     elif command.kind == 'remember':
@@ -114,6 +120,13 @@ def _records(worker, binding, state, *, listed):
     except Exception as error:
         _AUDIT.info('LIO_CONTEXT_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
     return state
+
+
+def _pool_off(binding):
+    """#3059: True for a formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on (#3019); off, nothing is read.
+    The same check as `lio_plan_memory._consent_state` makes, so the two never disagree."""
+    from cj_message.lio_plan_memory import _pool_memory_off
+    return _pool_memory_off(binding)
 
 
 def _consent_state(worker, binding):
