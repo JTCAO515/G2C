@@ -42,3 +42,10 @@
 App 的 `plan` 只在 exact、opens_soon 两种结果里带放票时刻，所以 already_open 的 `opens` 只有服务端比对。
 
 向量里的规则是为用例编的，不引用真实规则表，所以规则表复核改数时不会让向量失效。改规则逻辑时两边一起改，并补向量。
+
+免签停留倒计时（A-5 #2849）的规则也是本机（`LioArrivalRules.evaluate`、`LioReminderPlanner.stayTriggers`，排通知走 `stay` → `stayRequests`）和服务端（`cj_feasibility.visa_stay`）各一份，两边跑同一组向量：
+
+- `visa-stay-vectors.v1.json`：主向量，已冻结，不再改。
+- `visa-stay-boundary-vectors.v1.json`：后补的边界（政策生效日、最后有效日当天入境；没有截止日的免签政策照常倒计时），每个边界都有正例和紧挨着的那一天的负例。规则是 v1 的规则加一条测试政策 `p-free-20-open` 和一个测试国家 `XA`（v1 里的 `ZZ` 表示不在规则里的国家，这里不复用），只在向量里，不进线上规则文件。
+- iOS：`ios/Modules/CJShell/Tests/CJLioUserTests/LioVisaStayVectorTests.swift`（两份都跑；另核对本机实际排的通知时刻等于记录的 `fire_at`）
+- 服务端：`backend/feasibility/tests/test_visa_stay.py`
