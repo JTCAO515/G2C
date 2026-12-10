@@ -11,7 +11,9 @@ review_on is the day the old chain stops serving the entry, so before it both ch
 hard_deadline is review_on plus the risk level's grace days (card_keys.GRACE_DAYS); an entry policy is also capped
 at the day after its valid_until.
 """
+from dataclasses import replace
 from datetime import date, timedelta
+import json
 from pathlib import Path
 import sys
 
@@ -279,10 +281,37 @@ def from_visitor(directory=None):
     return cards
 
 
-def all_cards(*, visitor_dir=None):
-    """Every card from the five shapes; keys are unique across them."""
+REVIEWS = Path(__file__).with_name('card_reviews.v1.json')
+_REVIEW_KEYS = frozenset({'key', 'verified_on', 'by', 'record'})
+
+
+def reviews(path=REVIEWS):
+    """card key -> (verified_on, verified_by) from card_reviews.v1.json (F-8, #2740): who re-checked the card and the
+    review record that holds the per-entry basis. `by` names a content line, never a person."""
+    try:
+        doc = json.loads(Path(path).read_text(encoding='utf-8'))
+    except (OSError, ValueError) as error:
+        raise FactFailure('invalid_fact_card_reviews') from error
+    if type(doc) is not dict or doc.get('version') != 'g2c-fact-card-reviews.1' or type(doc.get('reviews')) is not list:
+        raise FactFailure('invalid_fact_card_reviews')
+    out = {}
+    for row in doc['reviews']:
+        if (type(row) is not dict or row.keys() != _REVIEW_KEYS or row['key'] in out
+                or not all(type(row[name]) is str and row[name].strip() for name in _REVIEW_KEYS)
+                or not row['record'].startswith('knowledge/') or not row['record'].endswith('/' + row['verified_on'] + '.md')
+                or '@' in row['by'] or len(row['by']) > 40):
+            raise FactFailure('invalid_fact_card_reviews')
+        out[row['key']] = (_day(row['verified_on']), row['by'] + ' · ' + row['record'])
+    return out
+
+
+def all_cards(*, visitor_dir=None, review_path=REVIEWS):
+    """Every card from the five shapes; keys are unique across them. A card gets its reviewer from card_reviews.v1.json
+    only while the recorded check is the card's latest one (the same verified_on)."""
     cards = from_arrival() + from_attractions() + from_travel() + from_business() + from_visitor(visitor_dir)
     keys = [card.key for card in cards]
     if len(set(keys)) != len(keys):
         raise FactFailure('duplicate_fact_card_key')
-    return cards
+    recorded = reviews(review_path)
+    return [replace(card, verified_by=recorded[card.key][1])
+            if card.key in recorded and recorded[card.key][0] == card.verified_on else card for card in cards]
