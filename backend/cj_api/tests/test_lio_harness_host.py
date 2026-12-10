@@ -358,6 +358,25 @@ class Tools(unittest.TestCase):
         run('Will it rain tomorrow?', worker, Legacy(previous=dict(status='discussion', facts=dict(city=dict(value=dict(query='成都'))))))
         self.assertEqual(worker.city_queries, [])
 
+    def test_a_stored_city_whose_source_message_was_erased_is_not_handed_to_the_tools(self):
+        """R's P1 on #2966 (fixed in cj_api.lio_state by #2964): the city a stored planning context resolved from a
+        message the traveler has since erased is not looked up, so no tool is given it."""
+        previous = dict(status='discussion', resolved_city_source_message_id='m-0',
+                        city=dict(status='resolved', candidates=[dict(name='成都市', adcode='510100')]))
+        question = 'Will it rain tomorrow?'
+        # The source still there: the stored city is looked up.
+        worker = self.weather_turn(tools_table={'tool.weather': WEATHER})
+        run(question, worker, Legacy(texts=['see you there', 'thanks'], previous=previous))
+        self.assertEqual(worker.city_queries[0]['query'], '成都市')
+        # The source erased: the context is still stored with the newest message, but its city is not used.
+        legacy = Legacy(texts=['see you there', 'thanks'], previous=previous)
+        worker = Worker(['Which city are you in?'])
+        run(question, worker, legacy, database=stored(legacy, question, fenced={'m-0'}))
+        self.assertEqual(worker.city_queries, [])
+        self.assertEqual(worker.events, [('text_delta', 'Which city are you in?'), ('completed', '')])
+        self.assertIn('No destination city is confirmed.', worker.operations[0][2].messages[-1]['content'])
+        self.assertNotIn('成都', json.dumps(worker.operations[0][2].messages, ensure_ascii=False))
+
     def test_a_city_inside_another_name_in_this_message_does_not_fall_back_to_an_older_city(self):
         """Review of #2814 (R-2): after "我上周在北京", a question about 成都… was confirmed as Beijing."""
         # Street food in Chengdu is Chengdu now, whatever was said before.
@@ -752,6 +771,22 @@ class UnderTheMemoryMask(unittest.TestCase):
         refs = worker.histories[0][2]['message_refs']
         self.assertEqual([ref['message_id'] for ref in refs], ['m-1', 'm-2', 'm-3'])
         self.assertEqual(outcome.port.refs(SimpleNamespace(account=SCOPE, message_id='m-current')), refs)
+
+    def test_a_stored_city_whose_source_the_mask_hid_is_not_handed_to_the_tools(self):
+        """R's P1 on #2966 with the switch on: a source message the mask dropped or made a placeholder gives no city;
+        one it handed on as written still does (here only the newer message's reply was withheld)."""
+        previous = dict(status='discussion', resolved_city_source_message_id='m-0',
+                        city=dict(status='resolved', candidates=[dict(name='成都市', adcode='510100')]))
+        for hidden in (dict(dropped={'m-0'}), dict(masked={'m-0'})):
+            self.masks({'c1': self.mask(**hidden)})
+            worker = Worker(['Which city are you in?'])
+            run('Will it rain tomorrow?', worker, Legacy(texts=['see you there', 'thanks'], previous=previous))
+            self.assertEqual(worker.city_queries, [], hidden)
+            self.assertNotIn('成都', json.dumps(worker.operations[0][2].messages, ensure_ascii=False), hidden)
+        self.masks({'c1': self.mask(withheld={'m-1'})})
+        worker = Worker(['Which city are you in?'])
+        run('Will it rain tomorrow?', worker, Legacy(texts=['see you there', 'thanks'], previous=previous))
+        self.assertEqual(worker.city_queries[0]['query'], '成都市')
 
     def test_the_answer_records_what_its_models_were_handed_and_never_which_memory(self):
         """R's condition (#2915 review): a RUN of this chain never carries lio_memory_given; it would let a reply that
