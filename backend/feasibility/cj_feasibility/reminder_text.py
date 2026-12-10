@@ -12,17 +12,19 @@ exists. Two writers, one check:
 
 * `number`: a number the record does not hold. The text is NFKC-folded first, so full-width digits count. Dates and
   times must appear whole, as a short form of a value of the record (`12月14日`, `14 Dec`, `20:00`); a bare number only
-  as a whole fact value (`20` minutes, `7` days); digits inside the item name, the sources' titles and the official
-  wording are left alone. Chinese numerals with a unit (`九点`, `二十分钟`), English number words (`eleven`, `noon`), a
-  weekday other than the record's, and, for an unverified last service, any clock time next to "last service" are
-  refused too;
+  as a whole fact value in the template's own phrasing (`提前 7 天` / `7 days ahead` for `window_days`, `不到 20 分钟` /
+  `under 20 min` for `buffer_minutes`); digits inside the item name, the sources' titles and the official wording are
+  left alone. Chinese numerals with a unit (`九点`, `二十分钟`), English number words (`eleven`, `noon`), a weekday
+  other than the record's, and, for an unverified last service, any clock time next to "last service", "停运" and the
+  like are refused too;
 * `place`: a known place or city name (`known_names`, given by the caller) that the record does not hold;
-* `done_for_you`: words saying something was booked, changed, cancelled, set or notified for the traveler (您 read
-  as 你, curly apostrophes as straight): nothing is ever done for them (plan principle 2);
-* `action`: a button for an action the record does not propose, the same action twice, an empty or long label, a
-  Chinese label without Chinese, another action's App label, or any label but the App's own for `open_official`,
-  `set_reminder` and `mute_kind` (what a button does must be what it says);
-* `link`: a web address, full-width dots included (the card has its own official-page button);
+* `done_for_you`: words saying something was booked, changed, cancelled, set or notified for the traveler, or that
+  it will be (您 read as 你, curly apostrophes as straight): nothing is ever done for them (plan principle 2). Some words
+  are refused wherever they stand (`提醒你`, `搞定`, `到手`, `booked`, `remind you`), so a correct sentence using them
+  falls back to the template;
+* `action`: a button for an action the record does not propose, the same action twice, or any label but the App's
+  own (what a button does must be what it says);
+* `link`: a web address, full-width dots, `。`, `点` and `dot` included (the card has its own official-page button);
 * `language`: a Chinese title or body without Chinese, or English text with Chinese outside the place name and the official
   wording it quotes;
 * `length` / `shape`: an empty or over-long title or body, a title over one line.
@@ -55,22 +57,32 @@ WEEKDAYS = (('周一', 'Monday'), ('周二', 'Tuesday'), ('周三', 'Wednesday')
 AS_OF = ('按你上次打开 App 时的行程', 'As of your trip when you last opened the app')
 # Words that say something was done for the traveler. Matched case-insensitively, English as whole words.
 _ZH_VERBS = ('预约|预订|订|买|购|抢|改|调整|调|更改|挪|换|移|取消|通知|联系|提交|安排|设置|设好|设定|设了|加|'
-             '定好|办好|办理|开启|打开|创建|开通')
-_YOU = r'(?:为|帮|给|替)你们?(?:和[^。，,.!！?？；;\n]{1,4})?'  # 你 / 你们, "and your family" kept short
+             '定好|办好|办理|下单|拿下|搞定')
+# For someone: 你 / 你们 / 大家 / 你全家, with "and your family and friends" kept short.
+_YOU = r'(?:为|帮|给|替)(?:你们?|大家)?(?:全家|家人|一家)?(?:和[^。，,.!！?？；;\n]{1,8})?'
+_YOU_VERBS = _ZH_VERBS + '|开启|打开|创建|开通|把'
 DONE_ZH = (r'已经?(?:成功|帮忙|顺利)?(?:' + _YOU + ')?(?:' + _ZH_VERBS + ')',
-           _YOU + '(?:' + _ZH_VERBS + ')',
-           _YOU + r'[^。，,.!！?？；;\n]{0,8}?(?:' + _ZH_VERBS + ')(?:好|了|完|上)',
-           r'(?:约|订|抢|买)(?:成功|到了)', r'会(?:通知|提醒|帮)你',
-           r'我们?(?:已|已经|这就|马上|会|来)', r'搞定了|安排好了|处理好了|改好了|订好了|约好了')
+           _YOU + '(?:' + _YOU_VERBS + ')',
+           _YOU + r'[^。，,.!！?？；;\n]{0,8}?(?:' + _YOU_VERBS + ')(?:好|了|完|上|下)',
+           r'(?:约|订|抢|买|下单|购票|订票|预约|预订)(?:已经?)?(?:成功|到了|完成)',
+           r'(?:门票|票|预约|预订|提醒|通知)[^。，,.!！?？；;\n]{0,2}?(?:已经?)?(?:完成|到手|生效|设置好|设好|开好|拿到)',
+           r'(?:开启|打开|创建|开通|设置|设好|设定|定)了?(?:提醒|通知|闹钟)',
+           r'提醒你|通知你|告诉你|搞定|到手|拿下|下单',  # anywhere: a promise or a done deal
+           r'我们?(?:已|已经|这就|马上|会|来|到时|届时)', r'安排好了|处理好了|改好了|订好了|约好了')
 _DONE_ZH = re.compile('|'.join(DONE_ZH))
 _EN_DONE = ('booked|reserved|confirmed|rescheduled|changed|updated|moved|cancell?ed|notified|contacted|arranged|'
-            'scheduled|submitted|bought|purchased|set|sorted|added|switched|secured|created|turned on|enabled')
-DONE_EN = (r"(?:i|we)(?:'ve|'ll|'d| have| will| had)?\s+(?:already\s+|just\s+|now\s+)?(?:" + _EN_DONE +
-           r"|book|reserve|change|move|cancel|notify|arrange|set|add|switch)",
+            'scheduled|submitted|bought|purchased|set|sorted|added|switched|secured|created|turned on|enabled|got')
+DONE_EN = (r"(?:i|we|ive|weve|lio)(?:'ve|'ll|'d| have| has| will| had)?\s+(?:already\s+|just\s+|now\s+)?(?:" +
+           _EN_DONE + r"|book|reserve|change|move|cancel|notify|arrange|set|add|switch|remind|let)",
+           # anywhere: a done deal or a promise
+           r"booked|reserved|secured|purchased|bought|remind you|let you know|notify you|got your tickets?",
+           r"you'?re (?:all )?(?:booked|reserved|set|confirmed|in)",
+           r"(?:reminders?|alarms?|alerts?|notifications?) (?:is |are |has been |have been )?(?:created|set|added|"
+           r"scheduled|on|enabled)",
            r"(?:has|have|had|was|were) (?:now |already )?been (?:" + _EN_DONE + ")",
            r"(?:is|are|was|were)\s+(?:now\s+|all\s+|already\s+)?(?:" + _EN_DONE + ")",
            r"(?:" + _EN_DONE + r") (?:it |them |this )?for you", r"done for you", r"booking confirmed",
-           r"set (?:a|the|your) reminder", r"all set", r"(?:gone|went) ahead and", r"taken care of",
+           r"all set", r"(?:gone|went) ahead and", r"taken care of",
            r"(?:tickets?|booking|seats?|reservation) (?:is |are )?(?:secured|confirmed|booked|reserved)")
 _DONE_EN = re.compile(r'\b(?:' + '|'.join(DONE_EN) + r')\b', re.IGNORECASE)
 _DIGITS = re.compile(r'[0-9]+')
@@ -87,15 +99,18 @@ _EN_NUMBERS = re.compile(r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten
                          re.IGNORECASE)
 _LAST_WORDS = r"(?:末班|最后一班|停运|收车|停止运营|last (?:train|service|bus|subway|metro|run)|stops? running)"
 _LAST_CLOCK = re.compile(_LAST_WORDS + r"[^。.，,；;!！?？\n]{0,15}?[0-9]{1,2}\s*[:：点]|"
-                         r"[0-9]{1,2}\s*[:：点][0-9]{0,2}[^。.，,；;!！?？\n]{0,10}?" + _LAST_WORDS, re.IGNORECASE)
-# A whole number of the record may stand only with its own unit (`window_days` 7 as "7 天", never "7 点").
-_UNITS = {'window_days': r'\s*(?:天|days?\b)', 'max_days': r'\s*(?:天|days?\b)', 'days_left': r'\s*(?:天|days?\b)',
-          'buffer_minutes': r'\s*(?:分钟|min(?:ute)?s?\b)', 'delay_minutes': r'\s*(?:分钟|min(?:ute)?s?\b)'}
+                         r"[0-9]{1,2}\s*[:：点][0-9]{0,2}\s*(?:后|以后|之后|过后|左右|前后)?\s*(?:就|便|即)?\s*"
+                         r"(?:会\s*)?" + _LAST_WORDS, re.IGNORECASE)
+# A whole number of the record may stand only in the template's own phrasing: (before, after) around it. "提前 7 天"
+# passes; "7 点", "7 天后" and "还有 20 分钟末班" do not.
+_NUMBER_CONTEXT = {
+    'window_days': ((r'提前\s*', r'\s*天(?!后|以后|之后|内)'),
+                    (r'(?:^|(?<=[\s(]))', r'\s*days?\s+(?:ahead|in advance)\b')),
+    'buffer_minutes': ((r'(?:不到|少于|不足|留不出)\s*', r'\s*分钟'),
+                       (r'(?:under|less than|fewer than|without)\s+', r'\s*min(?:ute)?s?\b')),
+}
 NAME_MAX = {'zh': 14, 'en': 40}  # a longer item name is not put on a card (an item's text may run to 500)
-FIXED_LABELS = ('open_official', 'set_reminder', 'dismiss', 'mute_kind')  # only review_change is worded freely
-# review_change opens Lio; its words may not promise another button's effect.
-_REVIEW_NOT = re.compile(r'提醒|官方|官网|预约|订|不再|关闭|知道了|remind|official|book|stop|mute|got it|dismiss',
-                         re.IGNORECASE)
+FIXED_LABELS = tuple(ACTION_LABELS)  # every button keeps the App's own words
 EVENTS_EN = {'typhoon': 'typhoon', 'rainstorm': 'rainstorm', 'snowstorm': 'snowstorm', 'cold_wave': 'cold wave',
              'gale': 'gale', 'sandstorm': 'sandstorm', 'high_temperature': 'high heat', 'lightning': 'lightning',
              'hail': 'hail', 'fog': 'fog', 'sand_dust': 'blowing sand'}  # the App's words (LioWeatherWarning)
@@ -241,12 +256,12 @@ def _allowed_strings(record, name):
 
 
 def _allowed_tokens(record):
-    """(dates and times in their short forms, {whole number: unit pattern}) the text may hold."""
+    """(dates and times in their short forms, {whole number: ((before, after), ...)}) the text may hold."""
     tokens, numbers = set(), {}
     unverified = record['kind'] == 'last_service' and record['facts'].get('last_departure') is None
     for key, value in record['facts'].items():
-        if type(value) is int and key in _UNITS and not (unverified and key == 'buffer_minutes'):
-            numbers[str(value)] = _UNITS[key]
+        if type(value) is int and key in _NUMBER_CONTEXT and not (unverified and key == 'buffer_minutes'):
+            numbers[str(value)] = _NUMBER_CONTEXT[key]
     for value in [record.get('day'), *record['facts'].values()]:
         if type(value) is not str:
             continue
@@ -275,8 +290,10 @@ def _strip_allowed(text, record, name):
     tokens, numbers = _allowed_tokens(record)
     for token in sorted(tokens, key=len, reverse=True):
         text = re.sub(r'(?<![0-9])(?<![0-9]:)' + re.escape(token) + r'(?![0-9]|:[0-9])', ' ', text)
-    for number, unit in numbers.items():
-        text = re.sub(r'(?<![0-9:.])' + re.escape(number) + r'(?=' + unit + ')', ' ', text, flags=re.IGNORECASE)
+    for number, phrasings in numbers.items():
+        for before, after in phrasings:
+            text = re.sub('(' + before + r')(?<![0-9])' + re.escape(number) + r'(?![0-9])(?=' + after + ')', r'\1 ',
+                          text, flags=re.IGNORECASE | re.MULTILINE)
     return text
 
 
@@ -285,9 +302,7 @@ def _label_ok(action, label, language, label_max):
         return False
     if language == 'zh' and not _CJK.search(label):
         return False
-    if action in FIXED_LABELS:
-        return label == _pick(language, ACTION_LABELS[action])
-    return not _REVIEW_NOT.search(_fold(label))
+    return action in FIXED_LABELS and label == _pick(language, ACTION_LABELS[action])
 
 
 def check(text, record, language, *, name=None, known_names=()):

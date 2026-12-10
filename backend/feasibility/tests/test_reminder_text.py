@@ -9,6 +9,7 @@ from cj_feasibility import reminder_text as rt
 from cj_feasibility.reminder_text import Text, check, render, template
 
 CASES = Path(__file__).resolve().parents[3] / 'eval' / 'callsites' / 'reminder_text_cases.v1.json'
+ADVERSARIAL = CASES.with_name('reminder_text_adversarial.v1.json')
 KNOWN = ('故宫', '故宫博物院', 'The Palace Museum', 'Forbidden City', '长城', 'Great Wall', '北京', 'Beijing', '上海',
          'Shanghai', '成都', 'Chengdu', '天坛', 'Temple of Heaven', '颐和园', 'Summer Palace')
 
@@ -155,7 +156,7 @@ def test_a_short_rewrite_with_the_same_facts_passes():
     c = case('last-unverified-1-en')
     text = written(c, title='Last train on Dec 14 not checked',
                    body='You leave Houhai Bar Street at 22:30. We could not confirm the last train; check it or take '
-                        'a taxi.', actions=(('review_change', 'Other ways back'), ('dismiss', 'Got it')))
+                        'a taxi.', actions=(('review_change', 'Ask Lio how to adjust'), ('dismiss', 'Got it')))
     assert check(text, c['record'], 'en', **args(c)) == []
 
 
@@ -330,3 +331,50 @@ def test_links_with_other_dots(body):
     c = case('closed-1-zh')
     assert 'link' in check(written(c, body=body), c['record'], 'zh', **args(c))
 
+
+
+# --- second incremental review of PR #3003 (392b95c85) and the adversarial set -------------------------------------
+def adversarial():
+    return json.loads(ADVERSARIAL.read_text('utf-8'))['cases']
+
+
+@pytest.mark.parametrize('item', adversarial(), ids=lambda item: f"{item['case']}:{item.get('body') or item['actions']}")
+def test_every_adversarial_phrasing_is_refused(item):
+    """Step 2 turns the model on only while this still holds (TRIP-REMINDERS.2)."""
+    c = case(item['case'])
+    if 'body' in item:
+        text = written(c, body=item['body'])
+    else:
+        text = written(c, actions=tuple(tuple(pair) for pair in item['actions']))
+    assert item['reason'] in check(text, c['record'], c['language'], **args(c))
+
+
+def test_the_adversarial_set_covers_every_reason_and_kind_it_is_about():
+    items = adversarial()
+    assert {i['reason'] for i in items} == {'number', 'done_for_you', 'link', 'action'}
+    assert all(any(c['id'] == i['case'] for c in cases()) for i in items)
+    assert len(items) >= 100
+
+
+@pytest.mark.parametrize('case_id,body', [
+    ('booking-1-zh', '线上预约已开通，请到官方渠道预约。'),            # a status, not something done for them
+    ('booking-1-zh', '故宫博物院提前 7 天开放预约，请到官方渠道预约。'),
+    ('booking-1-en', 'Tickets open 7 days ahead. Book on the official channel.'),
+    ('booking-1-en', 'Booking opens 7 days in advance. Book on the official channel.'),
+    ('booking-1-en', 'You can set a reminder, then book on the official channel.'),
+    ('last-unverified-1-zh', '你 22:30 出发后末班时间未确认，出发前查一下或者打车。'),   # the departure time next to "末班"
+    ('last-unverified-1-en', 'You leave at 22:30 and the last train is not verified. Check it or take a taxi.'),
+    ('last-conflict-1-zh', '离末班不到 20 分钟，早点走或者打车。'),
+    ('last-conflict-1-en', 'You have under 20 min before the last service. Leave earlier or take a taxi.'),
+])
+def test_ordinary_rewrites_still_pass_after_round_three(case_id, body):
+    c = case(case_id)
+    assert check(written(c, body=body), c['record'], c['language'], **args(c)) == []
+
+
+@pytest.mark.parametrize('case_id', ['closed-1-zh', 'closed-1-en', 'last-unverified-1-zh', 'booking-1-en'])
+def test_every_button_keeps_the_apps_words(case_id):
+    c = case(case_id)
+    fixed = template(c['record'], c['language'], name=c['name'])
+    assert all(label == rt._pick(c['language'], rt.ACTION_LABELS[action]) for action, label in fixed.actions)
+    assert check(fixed, c['record'], c['language'], **args(c)) == []
