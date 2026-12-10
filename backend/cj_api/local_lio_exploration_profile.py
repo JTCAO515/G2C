@@ -84,6 +84,11 @@ class ProfileContext:
                              message_id=mid,sequence=sequence,input_sha256=digest))
         if not originals or originals[-1].message_id != binding.message_id or not mids <= {o.message_id for o in originals}:
             raise RuntimeDenied('protected original profile source unavailable')
+        # P-3 follow-up (#2643): the profile step hands these earlier originals to its model as text, and a stored
+        # profile's fact values (derived data: a reply that saw them keeps the old rule).
+        from cj_message.lio_context_given import note,note_derived
+        note(getattr(binding,'run_id',None),originals=[o.message_id for o in originals if o.message_id!=binding.message_id])
+        if stored is not None and stored.factors:note_derived(getattr(binding,'run_id',None))
         return tuple(originals),tuple(refs),stored
 
     @staticmethod

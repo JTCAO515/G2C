@@ -225,7 +225,9 @@ class LocalDatabase:
         pass
 
     def _open_runtime_connection(self):
-        return psycopg.connect(**self.conninfo,autocommit=True)
+        # P-3 follow-up (#2643): the noting cursor marks a worker RUN that read Trip/draft/NEEDS rows (lio_context_given).
+        from cj_message.lio_context_given import instrument
+        return instrument(psycopg.connect(**self.conninfo,autocommit=True))
 
     def _open_dedicated_runtime_connection(self):
         return self._open_runtime_connection()
