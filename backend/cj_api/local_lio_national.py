@@ -184,6 +184,16 @@ def intake_prompt(locale,turns,*,discussion_only=False,scene=None):
     return system if scene is None else system+'\n'+scene
 
 
+class MaskedAnchor(Exception):
+    """#2903 (CJ_LIO_MEMORY_MASK): the origin of a stopped Memory item is the planning context's publication barrier or
+    date boundary, or itself holds publication. Leaving it out would lose that hold, keeping it would hand its text to
+    a model, and no fence refuses it (it is not erased): this turn does not plan. `execute` returns None (the read-only
+    answer, which masks it); the fallback tool path keeps no history. `reason` is 'held' or 'anchor' only."""
+    def __init__(self,reason):
+        super().__init__(reason)
+        self.reason=reason
+
+
 class NationalLioPlanning:
     def __init__(self,database,plan_and_save,*,calendar=None,message_context=None):
         self.database,self.plan_and_save=database,plan_and_save
@@ -333,27 +343,41 @@ class NationalLioPlanning:
         (`authority_source_message_ids`); one of them left out falls back too. A grant recorded before the field existed
         (its root unknown) is weighed as before. The fallback keeps the read-only data restriction (less of
         the read-only originals, never fewer restrictions) and drops the originals that only the old context's anchors
-        had pulled in from outside the recent `window`."""
+        had pulled in from outside the recent `window`.
+
+        #2903: the origin of a stopped (paused or withdrawn) item (`Mask.masked`) is left out the same way, with the same
+        fallback. No fence refuses it, so when it is the barrier or date boundary, or itself holds publication, the turn
+        does not plan at all (`MaskedAnchor`). An erased barrier kept as above still has the stopped origins left out."""
         from cj_memory.given import mask_enabled
         if not mask_enabled():return rows,previous
         from .lio_memory_mask import read_mask
         refs=[dict(conversation_id=binding.conversation_id,generation=binding.generation,message_id=mid,sequence=sequence,
                    input_sha256=digest)for mid,sequence,_,digest,_,_ in rows]
         mask=read_mask(self.database,binding,refs)
-        if mask is None or not mask.dropped:return rows,previous
+        if mask is None or not (mask.dropped or mask.masked):return rows,previous
         audit=logging.getLogger('cj_usage.audit')
         dropped=mask.dropped
-        held=False
+        masked=mask.masked-dropped
+        held=held_masked=False
         for mid,_,raw,_,_,_ in rows:
-            if mid in dropped:
-                try:held=held or publication_held(json.loads(Command.parse_original(bytes(raw)).raw)['text'])
-                except Exception:held=True
+            if mid in dropped or mid in masked:
+                try:holds=publication_held(json.loads(Command.parse_original(bytes(raw)).raw)['text'])
+                except Exception:holds=True
+                if mid in dropped:held=held or holds
+                else:held_masked=held_masked or holds
         anchors={previous.get(key)for key in ('authority_barrier_message_id','date_boundary_message_id')}if previous else set()
+        if held_masked or anchors&masked:
+            reason='held'if held_masked else'anchor'
+            audit.info('LIO_PLANNING_MASKED_DECLINED run_id=%s reason=%s',binding.run_id,reason)
+            raise MaskedAnchor(reason)
+        left,pinned=dropped|masked,frozenset()
         if held or anchors&dropped:
             audit.info('LIO_PLANNING_ERASED_KEPT run_id=%s dropped=%d reason=%s',binding.run_id,len(dropped),
                        'held'if held else'anchor')
-            return rows,previous
-        kept=[row for row in rows if row[0]not in dropped]
+            if not masked:return rows,previous
+            # The erased originals stay where they are (the fence still refuses the turn); only stopped origins go.
+            left,pinned=masked,dropped
+        kept=[row for row in rows if row[0]not in left]
         if previous is not None:
             used={ref.get('message_id')for fact in previous.get('facts',{}).values()for ref in fact.get('sources',())}
             used.add(previous.get('resolved_city_source_message_id'))
@@ -361,19 +385,24 @@ class NationalLioPlanning:
                 used.update(previous.get(key,()))
             granted=previous.get('authority','none')!='none'
             roots=previous.get('authority_source_message_ids')
-            reset=bool(used&dropped)or granted and roots is not None and bool(set(roots)&dropped)
+            reset=bool(used&left)or granted and roots is not None and bool(set(roots)&left)
             if reset:
-                readonly=[mid for mid in previous.get('read_only_data_message_ids',())if mid not in dropped]
+                readonly=[mid for mid in previous.get('read_only_data_message_ids',())if mid not in left]
                 previous=dict(authority='none',status='consult',facts={},
                     **{key:previous[key]for key in ('authority_barrier_message_id','date_boundary_message_id')
                        if previous.get(key)is not None},
-                    nonplanning_message_ids=[mid for mid in previous.get('nonplanning_message_ids',())if mid not in dropped],
+                    nonplanning_message_ids=[mid for mid in previous.get('nonplanning_message_ids',())if mid not in left],
                     **({'read_only_data_message_ids':readonly}if readonly else {}))
                 if window is not None:
-                    keep=window|{previous.get(key)for key in ('authority_barrier_message_id','date_boundary_message_id')}
+                    keep=window|pinned|{previous.get(key)for key in ('authority_barrier_message_id','date_boundary_message_id')}
                     kept=[row for row in kept if row[0]in keep]
         else:reset=False
-        audit.info('LIO_PLANNING_ERASED_DROPPED run_id=%s dropped=%d context_reset=%s',binding.run_id,len(rows)-len(kept),reset)
+        if masked:
+            # Counts only: how many originals were left out of those read, and of them how many stopped origins.
+            audit.info('LIO_PLANNING_MASKED_DROPPED run_id=%s dropped=%d masked=%d context_reset=%s',binding.run_id,
+                       len(rows)-len(kept),len(masked),reset)
+        else:
+            audit.info('LIO_PLANNING_ERASED_DROPPED run_id=%s dropped=%d context_reset=%s',binding.run_id,len(rows)-len(kept),reset)
         return kept,previous
 
     def answer_context(self,binding,messages):
@@ -381,7 +410,8 @@ class NationalLioPlanning:
         # fallback tool path receives that same context and its source refs.
         current=PlanningTurn(messages[-1]['content'],datetime.now(ZoneInfo('Asia/Shanghai')).date())
         if standalone_question(current.text):return messages,()
-        turns,refs,_=self.context(binding,current)
+        try:turns,refs,_=self.context(binding,current)
+        except MaskedAnchor:return messages,()   # #2903: a stopped origin held the context; no history (counts logged)
         return [*messages[:-1],*(dict(role='user',content=t.text) for t in turns)],refs
 
     def readonly_answer_context(self,binding,messages):
@@ -428,7 +458,10 @@ class NationalLioPlanning:
         capital=ENGLISH_CAPITAL_QUESTION.fullmatch(text)
         if capital is not None and not CAPITAL_PLANNING_TAIL.search(capital['country']):return None
         today=original.question_day or datetime.now(ZoneInfo('Asia/Shanghai')).date()
-        turns,refs,previous=self.context(binding,PlanningTurn(text,today))
+        try:turns,refs,previous=self.context(binding,PlanningTurn(text,today))
+        except MaskedAnchor:
+            # #2903: a stopped origin held the planning context; the read-only answer masks it (LIO_PLANNING_MASKED_DECLINED).
+            return None
         worker.lio_context_city=context_city(previous)
         if not refs and previous is None and _READONLY_DETAILS.fullmatch(text):
             # Planning has no eligible history here. The ordinary model can
