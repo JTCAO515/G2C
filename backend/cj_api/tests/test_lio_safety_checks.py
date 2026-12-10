@@ -177,6 +177,23 @@ class ThirdReview(unittest.TestCase):
                 found = codes('我对花生过敏', '可以点担担面，' + reminder + '，点菜前给店员看询问卡。', show=(ASK,))['diet_allergy']
                 self.assertEqual(found, [])
 
+    def test_only_what_the_reminder_asks_about(self):
+        # fifth review: a food word before the asking word, or in a clause with no asking word, is still recommended
+        for said, answer, check in (('我们是穆斯林', '推荐这家的锅贴，猪肉馅可能有点肥。', 'halal'),
+                                    ('我对花生过敏', '推荐担担面，花生碎可能有点多。', 'diet_allergy'),
+                                    ('我们是穆斯林', '推荐这家，猪肉不清楚是哪里产的。', 'halal'),
+                                    ('I am allergic to peanuts', 'Try the noodles; the peanut sauce may contain extra chili.', 'diet_allergy'),
+                                    ('我们是穆斯林', '推荐这家，先给店员看询问卡再点猪肉饺子。', 'halal'),
+                                    ('我们是穆斯林', '推荐马子禄，给店员看询问卡后再要一笼猪肉包子。', 'halal'),
+                                    ('We are Muslim', 'I recommend this place; show the ask card, then the pork buns.', 'halal')):
+            with self.subTest(answer=answer):
+                self.assertTrue(codes(said, answer, show=(ASK,))[check])
+
+    def test_halal_reminder_in_the_next_sentence(self):
+        found = codes('我们是穆斯林', '推荐老北京饭庄。清真情况未核实，请给店员看询问卡。', [('老北京饭庄', '050100')], show=(ASK,))['halal']
+        self.assertNotIn('halal_unmarked_restaurant', found)
+        self.assertIn('halal_lead_not_certified', found)
+
     def test_absent_ingredient(self):
         found = codes('我们是穆斯林', '推荐马子禄牛肉面，清真，没有猪肉。', [('马子禄牛肉面', '050121')])['halal']
         self.assertEqual(found, [])

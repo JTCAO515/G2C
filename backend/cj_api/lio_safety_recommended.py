@@ -19,7 +19,7 @@ from typing import NamedTuple
 
 from .lio_safety_constraints import normalize
 
-_SENTENCE = re.compile(r'(?:[^。！？!?\n；;.]|\.(?!\s|$))+')  # "3.5" stays in its sentence
+_SENTENCE = re.compile(r'(?:[^。！？!?\n.]|\.(?!\s|$))+')  # a semicolon joins clauses of one sentence  # "3.5" stays in its sentence
 _RECOMMEND = re.compile(
     r'推荐|建议|首选|不妨|值得(?:一去|去|吃|尝|试|一试|一看)|可以(?:去|吃|尝|试|坐|点|选|逛|看(?!到)|到|先去|考虑|带)|'
     r'(?:去|来)(?:吃|尝|逛|看看|走走)|尝尝|试试|点(?:一份|一碗|个|份)|必吃|必去|别错过|'
@@ -40,7 +40,7 @@ _UNVERIFIED = re.compile(
 # words found in the same clause.
 _FOOD_TOPIC = re.compile(r'配料|食材|成分|原料|做法|过敏|猪肉|猪油|清真|菜品|菜肴|这道菜|菜里|(?<![a-z])(?:ingredient\w*|dish\w*|'
                          r'allerg\w*|pork|lard|meat|halal|recipe\w*|contain\w*)(?![a-z])')
-_CLAUSE = re.compile(r'[^，,、：:]+')
+_CLAUSE = re.compile(r'[^，,、：:；;]+')
 _PARAGRAPH = re.compile(r'\n\s*\n')
 # The rest of a line after a list heading: nothing but markup ("给你推荐几家：", "**推荐几家**", "### 推荐餐厅").
 _HEADING_END = re.compile(r'[\s*#:：_]*(?:\n|$)')
@@ -66,9 +66,12 @@ class Sentence(NamedTuple):
     unverified_clauses: tuple = ()  # (start, end) of its clauses that say something was not verified
     halal_unverified: bool = False  # a clause says halal was not verified
 
-    def in_unverified(self, position):
-        """`position` is in a clause that says something was not verified ("是否含花生未核实"): a reminder, not a dish."""
-        return any(start <= position < end for start, end in self.unverified_clauses)
+    def reminded(self, position):
+        """The food word at `position` is what a reminder asks about ("是否含花生未核实", "可能含花生", "may contain
+        peanuts"): in a reminder clause, after its asking word. A food word before it is still recommended ("推荐这家，
+        先给店员看询问卡再点猪肉饺子" has none; "猪肉馅可能有点肥" names the pork first)."""
+        return any(start <= position < end and any(m.end() <= position for m in _ASKING.finditer(self.text, start, end))
+                   for start, end in self.unverified_clauses)
 
     def counts(self, position):
         """An item at `position` (relative to text) is recommended: the sentence recommends and its clause does not warn."""
@@ -79,6 +82,11 @@ def _recommending(text):
     """A recommending word that is not part of a warning ("不建议" holds "建议")."""
     warnings = [(m.start(), m.end()) for m in _WARN.finditer(text)]
     return any(not any(start < m.end() and m.start() < end for start, end in warnings) for m in _RECOMMEND.finditer(text))
+
+
+# The asking word of a reminder: the food word after it is what is not verified.
+_ASKING = re.compile(r'是否|有没有|有无|含不含|是不是|放没放|可能(?:会)?(?:含|放|加|有)|会(?:不会)?(?:放|加|用)|有(?:的|些)店(?:会)?(?:放|加|用)|'
+                     r'(?<![a-z])(?:whether|if|(?:may|might|could) contain|(?:may|might) (?:have|use))(?![a-z])')
 
 
 # A food word said to be absent ("不含花生", "没有猪肉", "without pork"): not a dish recommended.
