@@ -83,8 +83,8 @@ struct LioTravelNumberReminderTests {
         #expect(record.facts["status"] == .text("取消"))
         #expect(record.facts["scheduled_departure"] == .text("2026-12-13 23:50:00"))
         #expect(record.facts["new_departure"] == nil)
-        #expect(record.fireAt == at("2026-12-13", 20))
-        #expect(record.proposal == ["set_reminder", "dismiss", "mute_kind"])
+        #expect(record.fireAt == nil)
+        #expect(record.proposal == ["dismiss", "mute_kind"])
         #expect(record.sources.first?.title == "飞常准")
         #expect(LioReminderTrigger(record: record.jsonObject()) == record)
     }
@@ -131,19 +131,25 @@ struct LioTravelNumberReminderTests {
 
     // MARK: when to check
 
-    @Test func checksStayInTheWindowTwoHoursApartAndSixAtMost() {
+    @Test func beforeAnyReplyOnlyTwoChecksFromNoonTheDayBefore() {
         var watch = LioFlightWatch(number: "CA982", day: "2026-12-14")
-        #expect(!LioTravelNumberReminders.flightCheckDue(watch, arrival: arrival, now: at("2026-12-12", 23, 59)))
-        #expect(LioTravelNumberReminders.flightCheckDue(watch, arrival: arrival, now: at("2026-12-13", 0)))
+        #expect(!LioTravelNumberReminders.flightCheckDue(watch, arrival: arrival, now: at("2026-12-13", 11, 59)))
+        #expect(LioTravelNumberReminders.flightCheckDue(watch, arrival: arrival, now: at("2026-12-13", 12)))
         #expect(!LioTravelNumberReminders.flightCheckDue(watch, arrival: arrival, now: at("2026-12-15", 0)))
 
-        watch.record(nil, at: at("2026-12-13", 8), departureInChina: false)
-        #expect(!LioTravelNumberReminders.flightCheckDue(watch, arrival: arrival, now: at("2026-12-13", 9, 59)))
-        #expect(LioTravelNumberReminders.flightCheckDue(watch, arrival: arrival, now: at("2026-12-13", 10)))
+        watch.record(nil, at: at("2026-12-13", 12), departureInChina: false)
+        #expect(!LioTravelNumberReminders.flightCheckDue(watch, arrival: arrival, now: at("2026-12-13", 13, 59)))
+        #expect(LioTravelNumberReminders.flightCheckDue(watch, arrival: arrival, now: at("2026-12-13", 14)))
+        watch.record(nil, at: at("2026-12-13", 14), departureInChina: false)
+        #expect(!LioTravelNumberReminders.flightCheckDue(watch, arrival: arrival, now: at("2026-12-13", 16)))
+    }
 
-        for hour in [10, 12, 14, 16, 18] { watch.record(nil, at: at("2026-12-13", hour), departureInChina: false) }
+    @Test func checksStayTwoHoursApartAndSixAtMost() throws {
+        var watch = LioFlightWatch(number: "CA982", day: "2026-12-14")
+        let reply = try row(["planned_departure": "2026-12-14 09:30:00", "planned_arrival": "2026-12-14 11:40:00"])
+        for hour in [10, 12, 14, 16, 18, 20] { watch.record(reply, at: at("2026-12-13", hour), departureInChina: true) }
         #expect(watch.checks.count == 6)
-        #expect(!LioTravelNumberReminders.flightCheckDue(watch, arrival: arrival, now: at("2026-12-13", 22)))
+        #expect(!LioTravelNumberReminders.flightCheckDue(watch, arrival: arrival, now: at("2026-12-13", 23)))
     }
 
     @Test func aChineseDepartureNarrowsTheWindowToTheDayBeforeTakeOff() throws {
@@ -156,17 +162,60 @@ struct LioTravelNumberReminderTests {
         #expect(LioTravelNumberReminders.flightCheckDue(watch, arrival: arrival, now: at("2026-12-13", 9, 30)))
         #expect(!LioTravelNumberReminders.flightCheckDue(watch, arrival: arrival, now: at("2026-12-14", 9, 30)))
 
+        // A later reply moves take-off; the baseline stays the first one seen.
         watch.record(try row(["planned_departure": "2026-12-14 11:00:00"]), at: at("2026-12-13", 12),
                      departureInChina: true)
         #expect(watch.baseline == "2026-12-14 09:30:00")
+        #expect(watch.departsAt == at("2026-12-14", 11))
     }
 
-    @Test func aForeignDepartureKeepsTheArrivalWindow() throws {
+    @Test func aForeignDepartureUsesTheLandingInChina() throws {
         var watch = LioFlightWatch(number: "CA982", day: "2026-12-14")
-        watch.record(try row(["planned_departure": "2026-12-13 13:00:00"]), at: at("2026-12-13", 0),
-                     departureInChina: false)
-        #expect(watch.baseline == "2026-12-13 13:00:00" && watch.departsAt == nil)
-        #expect(LioTravelNumberReminders.flightCheckDue(watch, arrival: arrival, now: at("2026-12-14", 20)))
+        watch.record(try row(["planned_departure": "2026-12-13 23:00:00", "planned_arrival": "2026-12-14 16:00:00"]),
+                     at: at("2026-12-13", 12), departureInChina: false)
+        #expect(watch.baseline == "2026-12-13 23:00:00" && watch.departsAt == nil)
+        #expect(watch.arrivesAt == at("2026-12-14", 16))
+        #expect(LioTravelNumberReminders.flightCheckDue(watch, arrival: arrival, now: at("2026-12-14", 15)))
+        #expect(!LioTravelNumberReminders.flightCheckDue(watch, arrival: arrival, now: at("2026-12-14", 16)))
+        // 36 hours before landing at the earliest.
+        var early = LioFlightWatch(number: "CA982", day: "2026-12-14")
+        early.arrivesAt = at("2026-12-14", 16)
+        #expect(!LioTravelNumberReminders.flightCheckDue(early, arrival: arrival, now: at("2026-12-13", 3, 59)))
+        #expect(LioTravelNumberReminders.flightCheckDue(early, arrival: arrival, now: at("2026-12-13", 4)))
+    }
+
+    @Test func cancelledComesBeforeMovedAndMovedBeforeDelayed() throws {
+        let both = try row(["status": "取消", "planned_departure": "2026-12-14 11:00:00"])
+        #expect(LioTravelNumberReminders.flightChange(both, baseline: "2026-12-14 09:30:00", arrival: arrival,
+                                                      now: at("2026-12-13", 12))?.variant == "cancelled")
+        let movedAndDelayed = try row(["status": "延误", "planned_departure": "2026-12-14 11:00:00"])
+        let moved = try #require(LioTravelNumberReminders.flightChange(movedAndDelayed, baseline: "2026-12-14 09:30:00",
+                                                                       arrival: arrival, now: at("2026-12-13", 12)))
+        #expect(moved.variant == "moved-202612141100")
+        #expect(LioReminderTrigger(record: moved.jsonObject()) == moved)
+        #expect(LioReminderCardWords(trigger: moved, language: .chinese).detail.contains("起飞时间有变"))
+    }
+
+    @MainActor @Test func anotherFlightOrAnotherWatchSaysNothing() async {
+        var other = LioFlightWatch(number: "MU5102", day: "2026-12-14")
+        var calls = 0
+        let none = await LioTravelNumberReminders.checkFlight(number: "CA982", arrival: arrival, watch: &other,
+                                                              enabled: true, departureInChina: true,
+                                                              now: at("2026-12-13", 12)) { _ in
+            calls += 1
+            throw LioTransportRelayFailure.lookupUnavailable
+        }
+        #expect(none == nil && calls == 0 && other.checks.isEmpty)
+        var watch = LioFlightWatch(number: "CA982", day: "2026-12-14")
+        let body = try! JSONSerialization.data(withJSONObject: [
+            "version": "FLIGHTS.1", "source": "VariFlight", "date": "2026-12-14", "more": false,
+            "items": [["flight_number": "CA981", "status": "取消"]]])
+        let wrong = await LioTravelNumberReminders.checkFlight(number: "CA982", arrival: arrival, watch: &watch,
+                                                               enabled: true, departureInChina: true,
+                                                               now: at("2026-12-13", 12)) { query in
+            try #require(LioTransportRelayClient.decodeFlights(body, for: query))
+        }
+        #expect(wrong == nil && watch.checks.count == 1)
     }
 
     // MARK: #2850 acceptance: five flight cases from recorded FLIGHTS.1 replies, and a train card without status
@@ -269,6 +318,7 @@ struct LioTravelNumberReminderTests {
                                                                         now: at("2026-12-13", 12)))
         #expect(LioReminderCardWords(trigger: record, language: .chinese).detail.contains(zh))
         #expect(LioReminderCardWords(trigger: record, language: .english).detail.contains(en))
+        #expect(!LioReminderCardWords(trigger: record, language: .chinese).detail.contains(where: \.isNumber))
     }
 }
 

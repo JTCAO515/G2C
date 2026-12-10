@@ -66,23 +66,38 @@ enum LioTravelNumberReminders {
 
     // MARK: flight_change
 
-    /// Whether a flight check may be sent now. Until a reply told us the take-off time, the window is the day before
-    /// arrival and the arrival day (Beijing): the flight lands on the arrival day, so it takes off in that span.
+    /// Whether a flight check may be sent now, so that the checks fall in the 24 hours before take-off:
+    ///
+    /// * take-off known (a reply's planned departure from an airport in China): from 24 hours before it until it;
+    /// * else landing known (the planned arrival, at the Chinese airport the number is for): from 36 hours before it
+    ///   until it, since the departure airport's clock is unknown and a long flight takes up to 12 hours;
+    /// * else (no reply yet): one first check, from 12:00 Beijing the day before arrival to the arrival day's end, to
+    ///   learn the times; a second only if the first failed, so the allowance is not spent before the times are known.
     static func flightCheckDue(_ watch: LioFlightWatch, arrival: LioTripDay, now: Date) -> Bool {
         guard watch.checks.count < LioFlightWatch.maximumChecks else { return false }
         if let last = watch.checks.max(), now.timeIntervalSince(last) < LioFlightWatch.minimumGap { return false }
         if let departs = watch.departsAt {
             return now < departs && departs.timeIntervalSince(now) <= 24 * 3600
         }
-        guard let start = LioAttractionBookingRule.day(arrival.description),
-              let from = calendar.date(byAdding: .day, value: -1, to: start),
+        if let lands = watch.arrivesAt {
+            return now < lands && lands.timeIntervalSince(now) <= 36 * 3600
+        }
+        guard watch.checks.count < LioFlightWatch.checksBeforeTimesKnown,
+              let start = LioAttractionBookingRule.day(arrival.description),
+              let before = calendar.date(byAdding: .day, value: -1, to: start),
+              let from = calendar.date(bySettingHour: 12, minute: 0, second: 0, of: before),
               let end = calendar.date(bySettingHour: 23, minute: 59, second: 59, of: start) else { return false }
         return now >= from && now <= end
     }
 
-    /// The record for one FLIGHTS.1 row of the watched flight, or nil when nothing changed enough to say so.
-    /// `baseline` is the planned departure as first seen (the supplier's own text); times are compared in the
-    /// supplier's own clock, which is the departure airport's, so no time zone is assumed.
+    /// The record for one FLIGHTS.1 row of the watched flight, or nil when nothing changed enough to say so. A card
+    /// only (`fire_at` null): flight changes are not notified (A-1 §2, `LioReminderKind.canNotify`).
+    ///
+    /// In order: cancelled; a planned departure moved 30 minutes or more from `baseline` (the planned departure as
+    /// first seen, the supplier's own text; `delay_minutes` is negative when it moved earlier); a status that says
+    /// delayed. Times are compared as the supplier wrote them, in the departure airport's own clock (FLIGHTS.1 does not
+    /// convert), so no time zone is assumed; a bare `HH:mm` never makes a "moved" card, though a cancelled or delayed
+    /// status still does. `open_official` waits for an airline and airport page table (#3010).
     static func flightChange(_ row: LioFlightStatus, baseline: String?, arrival: LioTripDay, tripID: String? = nil,
                              now: Date) -> LioReminderTrigger? {
         guard let start = LioAttractionBookingRule.day(arrival.description),
@@ -106,11 +121,11 @@ enum LioTravelNumberReminders {
             return nil
         }
         return LioReminderTrigger(kind: flightKind, tripID: tripID, itemID: nil, key: row.flightNumber,
-                                  day: arrival.description, variant: variant, fireAt: now, expiresAt: end,
+                                  day: arrival.description, variant: variant, fireAt: nil, expiresAt: end,
                                   level: "notify", facts: facts,
                                   sources: [.init(title: "飞常准", url: "https://www.variflight.com/",
                                                   checkedAt: LioTripDay(date: now, timeZone: calendar.timeZone).description)],
-                                  proposal: ["set_reminder", "dismiss", "mute_kind"])
+                                  proposal: ["dismiss", "mute_kind"])
     }
 
     /// One flight check, as the phone would run it: nothing while the kind is off or the check is not due; otherwise
@@ -130,7 +145,7 @@ enum LioTravelNumberReminders {
             row = nil
         }
         let baseline = watch.baseline
-        watch.record(row, at: now, departureInChina: departureInChina)
+        watch.record(row, at: now, departureInChina: departureInChina)  // after reading the baseline
         guard let row else { return nil }
         return flightChange(row, baseline: baseline ?? row.plannedDeparture, arrival: arrival, tripID: tripID, now: now)
     }
@@ -173,6 +188,8 @@ enum LioTravelNumberReminders {
 struct LioFlightWatch: Codable, Equatable, Sendable {
     static let maximumChecks = 6
     static let minimumGap: TimeInterval = 2 * 3600
+    /// Checks allowed before any reply told us the flight's times.
+    static let checksBeforeTimesKnown = 2
 
     let number: String
     /// `yyyy-MM-dd`, the arrival day.
@@ -180,18 +197,24 @@ struct LioFlightWatch: Codable, Equatable, Sendable {
     var checks: [Date] = []
     /// The planned departure as first seen, the supplier's own text: changes are measured from it.
     var baseline: String?
-    /// Take-off as an instant, once known (see `record`).
+    /// Take-off and landing as instants, from the newest reply that gave them (see `record`).
     var departsAt: Date?
+    var arrivesAt: Date?
 
     /// Notes one check at `now`; `row` is nil when the check failed or found no flight. The first planned departure
-    /// becomes the baseline. The supplier's times are the departure airport's own clock, so take-off becomes an instant
-    /// only when that airport is in China (Beijing time, `departureInChina`); otherwise the arrival-day window stays.
+    /// becomes the baseline. The supplier writes each time in its own airport's clock: landing is at the Chinese
+    /// airport this number is for (Beijing time), take-off only when `departureInChina`; both follow the newest reply.
     mutating func record(_ row: LioFlightStatus?, at now: Date, departureInChina: Bool) {
         checks.append(now)
-        guard let row, let planned = row.plannedDeparture else { return }
-        if baseline == nil { baseline = planned }
-        if departsAt == nil, departureInChina, let local = LioTravelNumberReminders.supplierTime(planned) {
-            departsAt = local.addingTimeInterval(-8 * 3600)
+        guard let row else { return }
+        if let planned = row.plannedDeparture {
+            if baseline == nil { baseline = planned }
+            if departureInChina, let local = LioTravelNumberReminders.supplierTime(planned) {
+                departsAt = local.addingTimeInterval(-8 * 3600)
+            }
+        }
+        if let landing = row.plannedArrival.flatMap(LioTravelNumberReminders.supplierTime) {
+            arrivesAt = landing.addingTimeInterval(-8 * 3600)
         }
     }
 }
