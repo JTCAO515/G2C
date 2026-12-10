@@ -111,10 +111,11 @@ Ports(state, model, tools, trace=None, programs={}, classify=None, memory_intent
 
 - `ModelPort.complete` 抛出的计量、授权、预算类异常，新链路不吞，原样抛给宿主，RUN 的终态仍由 worker 决定。
 - `ToolPort.call`：模型能照着改的失败，返回 `ToolResult(ok=False, content=错误说明)`，或抛 `ports.ToolFailed(错误说明)`，循环把它转成 `ok=False`，这一轮继续；其他异常（计量、授权）原样抛给宿主。
+- `ToolPort.query`（可选）：`(call) -> 可哈希值`，宿主把参数规范化之后这次调用问的是什么。两次调用的 `query` 相同就算同一次查询，第二次不执行、不计量，模型收到“已经查过”。不给时循环用 `loop.query_of`（只消除参数键的顺序差别）。宿主的 `WorkerTools.query` 用 `canonical_tool`，例如确认城市后模型写的 `city` 不同的两次地点搜索算一次（#2814 复审 R-4）。
 - `programs`：程序类意图的处理函数，`{意图键: (request, state) -> Reply | None}`。没有处理函数或返回 `None`，这一轮退回旧链路。
 - `classify`：规则都没认出来时的那一次轻量模型调用，`(request, state) -> 意图键`。不给就走通用路径。它只能在 `model` 通道的行里选：不能打开高风险固定通道，不能造出表里没有的意图，也不能把消息退回旧链路或交给程序（退回只由规则决定，所以退回之前不会花模型调用）。
-- `memory_intent`：记忆线的识别函数，`(request, state) -> 'memory_command' | 'memory_query' | None`。约定：只有整句话就是记忆指令、没有别的请求时才返回键；它排在护栏、入境政策和行程之后，抢不走这三类。不给就没有任何消息算记忆指令。新链路自己不为“记住、忘掉、删掉”写关键词（两轮审查都在这里找到误判）。
-- 测试和后续各线用 `lio_harness/testing.py` 里的内存端口：`ports(script, state=, table=, programs=, classify=)`、`ScriptedModel`、`TableTools`、`FixedState`、`ListTrace`。不需要模型、网络和数据库。
+- `memory_intent`：记忆线的识别函数，`(request, state) -> 'memory_command' | 'memory_query' | None`。约定：只有整句话就是记忆指令、没有别的请求时才返回键；它排在护栏、入境政策和行程之后，抢不走这三类。不给就没有任何消息算记忆指令。新链路自己不为“记住、忘掉、删掉”写关键词（两轮审查都在这里找到误判）。识别函数抛异常时新链路不当成“不是记忆指令”（否则“请忘掉……”会被模型当普通消息回答），原样抛给宿主；路由在任何计量调用之前，所以宿主把这一轮退回旧链路，审计行 `outcome=error:<异常类型>`（#2698 复审 P2-8，测试 `test_a_memory_recogniser_that_raises_sends_the_turn_back`）。
+- 测试和后续各线用 `lio_harness/testing.py` 里的内存端口：`ports(script, state=, tools=, table=, programs=, classify=, memory_intent=, writes=, shows_cards=True)`、`ScriptedModel`、`TableTools`、`FixedState`、`ListTrace`。不需要模型、网络和数据库。
 
 真实端口（把 `ModelPort` 接到 `worker._registered_stream(..., 'model.tool_turn', ModelInput(...))`，把 `ToolPort` 接到现有的 `tool.place`、`tool.weather`、`tool.fact`、`tool.visitor_fact` 注册出口，把 `Reply` 转成 `text_delta` 和 `LioCitation` 事件）在接线票 #2687 里做，计量、授权和记忆租约沿用现有出口，不另开通道。
 

@@ -641,6 +641,16 @@ class BackToTheOldChain(unittest.TestCase):
         self.assert_old_chain(outcome, worker)
         self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=declined:no_program intent=memory_command'])
 
+    def test_a_memory_recogniser_that_raises_sends_the_turn_back(self):
+        """#2698 review P2-8, decided: the recogniser's error is not "no memory instruction" (a "please forget…" would be
+        answered by the model as an ordinary message); routing runs before any metered call, so the old chain answers."""
+        def broken(request, state):
+            raise RuntimeError('recogniser down')
+        worker = Worker([])
+        outcome, lines = logged(self, lambda: run('Please forget where I am staying.', worker, memory_intent=broken))
+        self.assert_old_chain(outcome, worker)
+        self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=error:RuntimeError intent=-'])
+
     def test_an_account_without_a_native_turn_or_the_nationwide_tools_goes_back(self):
         for options in (dict(buffered=False), dict(national=False), dict(fragments=b'runtime candidate text')):
             fragments = options.pop('fragments', None)
