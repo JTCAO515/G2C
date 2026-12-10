@@ -1,0 +1,30 @@
+name: NIA notice watch
+
+# F-8 (#2740): once a day, read the National Immigration Administration's notice and policy-explanation lists and
+# name the items not yet in knowledge/watch/nia-seen.v1.json (scripts/nia_watch.py). Read only, no secret; a list
+# that cannot be read is a notice, never a failed run.
+
+on:
+  schedule:
+    # 09:20 Beijing; GitHub may delay or drop scheduled runs under load.
+    - cron: '20 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nia-watch
+  cancel-in-progress: true
+
+jobs:
+  watch:
+    if: github.repository == 'JTCAO515/G2C' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read the NIA lists and name new items
+        run: python3 -B scripts/nia_watch.py
