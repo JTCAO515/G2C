@@ -111,6 +111,11 @@ EVAL_FINGERPRINTS = {
     'g2c-anthropic-eval': 'dc32c5aac479',
     'g2c-openai-eval': 'be3a45ac7a75',
 }
+# 作答用的两把（E-5 #2650，总控 reminders 927）：百炼评测专用账号与 DeepSeek。对不上同样停，免得拿现网那把跑评测。
+ANSWER_FINGERPRINTS = {
+    'g2c-dashscope-eval': '63ef4d4bbf00',
+    'g2c-deepseek': 'e21a67320f53',
+}
 
 VENDORS = {
     'dashscope': dict(kind='openai', url='https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',

@@ -486,6 +486,15 @@ class ProfileTest(unittest.TestCase):
             self.assertEqual(profile['env'], hk['env'])  # 只换思考档，开关与香港现役相同
         self.assertNotIn('thinking_effort', hk)
 
+    def test_answer_keys_with_another_fingerprint_stop_the_run(self):
+        import types
+        from eval.multiturn import keychain
+        done = types.SimpleNamespace(returncode=0, stdout='not-the-eval-key\n')
+        with patch('eval.multiturn.keychain.subprocess.run', lambda *a, **k: done):
+            for name in ('g2c-dashscope-eval', 'g2c-deepseek'):
+                with self.assertRaises(SystemExit):
+                    keychain.keychain(name)
+
     def test_the_live_amap_key_needs_its_own_approval(self):
         # reminders 560: the local g2c-amap-web-key is the Hong Kong worker's key; without an approval the run stops.
         from eval.multiturn import keychain
