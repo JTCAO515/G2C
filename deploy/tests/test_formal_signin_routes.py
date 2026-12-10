@@ -645,6 +645,14 @@ def test_apple_revocation_loads_only_with_apple_and_all_four_names():
     service=formal_signin.load_worker(dict(apple,**REVOCATION),connect=connect).apple_revocation
     assert isinstance(service,Revocation) and service.client.client_id=='space.go2china.app' and service.connect is connect
     assert service.client.team_id=='A1B2C3D4E5' and service.client.key_id=='K1L2M3N4P5'
+    web_apple=dict(apple, CJ_FORMAL_SIGNIN_APPLE_WEB_AUDIENCE='space.go2china.web', **REVOCATION)
+    web_client=formal_signin.load_worker(web_apple,connect=connect)
+    assert web_client.c.profiles['apple'].web_audience=='space.go2china.web'
+    assert web_client.apple_revocation.client.client_id=='space.go2china.app'
+    for bad in ('', '*', 'space.go2china.app', 'space.go2china.web,space.go2china.other', ' space.go2china.web'):
+        with pytest.raises(ValueError):
+            formal_signin.load_worker(dict(web_apple,CJ_FORMAL_SIGNIN_APPLE_WEB_AUDIENCE=bad),connect=connect)
+
     email=dict(keys_env(CJ_FORMAL_SIGNIN_METHODS='email',CJ_FORMAL_SIGNIN_TEST_MAILER='log'),**REVOCATION)
     assert formal_signin.load_worker(email,connect=connect).apple_revocation is None  # not read without `apple`
     refused=[{k:v for k,v in REVOCATION.items() if k!=name} for name in REVOCATION]
