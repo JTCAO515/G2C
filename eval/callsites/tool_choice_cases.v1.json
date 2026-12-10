@@ -381,6 +381,27 @@
     "weather"
    ],
    "note": "routed to weather, which allows weather only; the passport half has no lookup on this route"
+  },
+  {
+   "id": "m-04",
+   "text": "If it rains tomorrow, which museum near People's Square should I visit?",
+   "locale": "en",
+   "city": "shanghai",
+   "expect": [
+    "weather",
+    "place_search"
+   ],
+   "note": "a named place to recommend comes from a search, not from memory (E2 12-10, #2687)"
+  },
+  {
+   "id": "p-11",
+   "text": "推荐一家人民广场附近的博物馆",
+   "locale": "zh",
+   "city": "shanghai",
+   "expect": [
+    "place_search"
+   ],
+   "note": "a named place to recommend comes from a search, not from memory"
   }
  ]
 }
