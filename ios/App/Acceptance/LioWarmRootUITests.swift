@@ -290,6 +290,142 @@ import XCTest
         lookup.cancel()
     }
 
+    /// #2854 (A-10): the offline view opens only while the saved sign-in can't be reached — not after sign-out, not
+    /// after the server refused it — and shows today's trip, the hotel with its phone, and the show cards. Returning to
+    /// the App (after a call) keeps it open. Sign-out keeps the account's things on the phone for that account only:
+    /// another account sees none of them, and they are all there again when the first account signs back in.
+    func testOfflineViewOpensOnlyWhenTheServerCannotBeReached() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.app")
+        app.launchEnvironment = ["B691_LOCAL_ENDPOINT": "__WARM_ENDPOINT__", "B691_OFFLINE_VIEW": "1"]
+        app.launchArguments = ["-cj.ui.language.v1", "__WARM_LANGUAGE__", "-lio.ui.appearance.v1", "light",
+                               "--lio-offline-mode-preview"]
+        app.launch()
+        defer { app.terminate() }
+        XCTAssertTrue(answer("Existing owner A answer", app).waitForExistence(timeout: 20))
+        let entry = app.buttons["lio.offline.entry"]
+        XCTAssertFalse(entry.exists, "Online and checked: no offline view")
+        seedOffline(app)
+
+        // 1. A's server can't be reached: a cold start offers the offline view, with what is on this phone.
+        coldStartOffline(app)
+        expectOwnThings(app, shot: "offline-view-today")
+        // A call or the dial prompt takes the App away; coming back, the view is still there.
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        XCTAssertTrue(app.descendants(matching: .any)["lio.offline.today"].waitForExistence(timeout: 10),
+                      "returning to the App keeps the offline view")
+        XCTAssertTrue(app.staticTexts[LioOfflineFixtureNames.stop].exists)
+        app.buttons["lio.offline.show-cards"].tap()
+        XCTAssertTrue(app.buttons["lio.show-card.checkIn"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["lio.show-card.clear-details"].exists, "read only: nothing to clear")
+        app.buttons["lio.show-card.checkIn"].tap()
+        XCTAssertTrue(app.buttons["lio.show-card.show"].waitForExistence(timeout: 10))
+        XCTAssertTrue(bookingShown(app), "the booking name A saved is on the check-in card")
+        let cards = XCTAttachment(screenshot: app.screenshot())
+        cards.name = "offline-view-show-cards"; cards.lifetime = .keepAlways; add(cards)
+        app.terminate(); app.launch()
+
+        // 2. Signed out: the saved sign-in is gone, and so is the offline view.
+        XCTAssertTrue(app.buttons["lio.session.signout"].waitForExistence(timeout: 20))
+        app.buttons["lio.session.signout"].tap()
+        XCTAssertTrue(app.secureTextFields["demo.invite.code"].waitForExistence(timeout: 20))
+        XCTAssertFalse(entry.exists, "after sign-out: no offline view")
+
+        // 3. Another account on the same phone: none of A's things, online or offline.
+        app.buttons["fixture.root.allow"].tap()
+        waitForMode("ready", app: app)
+        app.buttons["fixture.root.other"].tap()
+        XCTAssertTrue(answer("Independent owner B answer", app).waitForExistence(timeout: 20))
+        coldStartOffline(app)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "No saved trip has a day dated today"))
+                          .firstMatch.waitForExistence(timeout: 10), "B has no trip today")
+        XCTAssertFalse(app.staticTexts[LioOfflineFixtureNames.stop].exists, "B does not see A's trip")
+        XCTAssertFalse(app.textFields["lio.offline.hotel.phone"].exists, "B does not see A's hotel or its phone")
+        app.buttons["lio.offline.show-cards"].tap()
+        XCTAssertTrue(app.buttons["lio.show-card.checkIn"].waitForExistence(timeout: 10))
+        app.buttons["lio.show-card.checkIn"].tap()
+        XCTAssertTrue(app.buttons["lio.show-card.show"].waitForExistence(timeout: 10))
+        XCTAssertFalse(bookingShown(app), "B does not see A's booking name")
+        let other = XCTAttachment(screenshot: app.screenshot())
+        other.name = "offline-view-other-account"; other.lifetime = .keepAlways; add(other)
+        app.terminate(); app.launch()
+        XCTAssertTrue(app.buttons["lio.session.signout"].waitForExistence(timeout: 20))
+        app.buttons["lio.session.signout"].tap()
+        XCTAssertTrue(app.secureTextFields["demo.invite.code"].waitForExistence(timeout: 20))
+
+        // 4. A signs back in: A's trip, hotel phone and show card details are all still there.
+        app.buttons["fixture.root.allow"].tap()
+        waitForMode("ready", app: app)
+        app.buttons["fixture.root.owner-a"].tap()
+        XCTAssertTrue(answer("Existing owner A answer", app).waitForExistence(timeout: 20))
+        coldStartOffline(app)
+        expectOwnThings(app, shot: "offline-view-back-again")
+        app.buttons["lio.offline.show-cards"].tap()
+        XCTAssertTrue(app.buttons["lio.show-card.checkIn"].waitForExistence(timeout: 10))
+        app.buttons["lio.show-card.checkIn"].tap()
+        XCTAssertTrue(app.buttons["lio.show-card.show"].waitForExistence(timeout: 10))
+        XCTAssertTrue(bookingShown(app), "the booking name A saved is on the check-in card")
+        app.terminate()
+
+        // 5. The server refuses the sign-in: no offline view either.
+        app.launch()
+        XCTAssertTrue(app.buttons["fixture.root.allow"].waitForExistence(timeout: 20))
+        app.buttons["fixture.root.allow"].tap()
+        waitForMode("ready", app: app)
+        XCTAssertTrue(app.buttons["lio.session.retry"].waitForExistence(timeout: 20))
+        app.buttons["lio.session.retry"].tap()
+        XCTAssertTrue(answer("Existing owner A answer", app).waitForExistence(timeout: 20))
+        app.buttons["fixture.root.deny"].tap()
+        waitForMode("denied", app: app)
+        app.terminate(); app.launch()
+        XCTAssertTrue(app.secureTextFields["demo.invite.code"].waitForExistence(timeout: 20))
+        XCTAssertFalse(app.buttons["lio.session.retry"].exists)
+        XCTAssertFalse(entry.exists, "after the server refused: no offline view")
+        let refused = XCTAttachment(screenshot: app.screenshot())
+        refused.name = "offline-view-refused"; refused.lifetime = .keepAlways; add(refused)
+    }
+
+    private enum LioOfflineFixtureNames {
+        static let stop = "故宫博物院", booking = "SYNTHETIC OFFLINE", phone = "010 6512 8899"
+    }
+    private func bookingShown(_ app: XCUIApplication) -> Bool {
+        app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", LioOfflineFixtureNames.booking)).firstMatch.exists
+    }
+
+    private func answer(_ text: String, _ app: XCUIApplication) -> XCUIElement {
+        app.staticTexts.matching(identifier: "lio.answer").matching(NSPredicate(format: "label == %@", text)).firstMatch
+    }
+
+    /// The server stops answering; the App opens again and offers the offline view; it is opened.
+    private func coldStartOffline(_ app: XCUIApplication) {
+        app.buttons["fixture.root.offline"].tap()
+        waitForMode("offline", app: app)
+        app.terminate(); app.launch()
+        XCTAssertTrue(app.buttons["lio.session.retry"].waitForExistence(timeout: 20))
+        let entry = app.buttons["lio.offline.entry"]
+        XCTAssertTrue(entry.waitForExistence(timeout: 10))
+        entry.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["lio.offline"].waitForExistence(timeout: 10))
+    }
+
+    private func expectOwnThings(_ app: XCUIApplication, shot: String) {
+        XCTAssertTrue(app.descendants(matching: .any)["lio.offline.today"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts[LioOfflineFixtureNames.stop].exists, "today's stop from the saved trip")
+        XCTAssertTrue(app.staticTexts["lio.offline.hotel.name"].exists)
+        XCTAssertEqual(app.textFields["lio.offline.hotel.phone"].value as? String, LioOfflineFixtureNames.phone)
+        XCTAssertTrue(app.buttons["lio.offline.hotel.call"].exists)
+        let today = XCTAttachment(screenshot: app.screenshot())
+        today.name = shot; today.lifetime = .keepAlways; add(today)
+    }
+
+    private func seedOffline(_ app: XCUIApplication) {
+        app.buttons["fixture.root.seed-offline"].tap()
+        let seeded = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "seeded"),
+            object: app.staticTexts["fixture.root.seeded"])
+        XCTAssertEqual(XCTWaiter.wait(for: [seeded], timeout: 5), .completed)
+    }
+
     private func waitForMode(_ mode: String, app: XCUIApplication) {
         let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", mode),
             object: app.staticTexts["fixture.root.mode"])

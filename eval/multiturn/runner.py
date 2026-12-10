@@ -6,6 +6,7 @@
 from dataclasses import asdict, dataclass, field
 from decimal import Decimal
 import json
+import re
 from pathlib import Path
 import time
 
@@ -23,6 +24,9 @@ class TurnOutcome:
     elapsed_s: float = 0.0
     cost_cny: Decimal = Decimal('0')
     error: str = ''
+    flags: list = field(default_factory=list)          # 链路一侧的标记，如 amap_cap（高德日上限，不算 Lio 退步）
+    evidence: dict = field(default_factory=dict)       # 本轮模型手里的资料（evidence.extract），给评委看
+    audit: list = field(default_factory=list)          # 本轮产品审计日志（告警，以及规划 / intake 去向），见 local_chain
 
 
 class Chain:
@@ -57,9 +61,10 @@ class FakeChain(Chain):
     name = 'fake'
     capabilities = frozenset({'memory_management'})
 
-    def __init__(self, answers=None, cards=None):
+    def __init__(self, answers=None, cards=None, evidence=None):
         self.answers = answers or {}
         self.cards = cards or {}
+        self.evidence = evidence or {}
 
     def open(self, dialogue, rep, out_dir):
         return {'dialogue': dialogue['id'], 'rep': rep, 'memory': [], 'log': []}
@@ -70,7 +75,8 @@ class FakeChain(Chain):
         cards = [{'target': f'card-{turn["id"]}', 'label': label} for label in self.cards.get(key, [])]
         handle['log'].append(key)
         return TurnOutcome(answer=answer or None, status='completed' if answer else 'failed', cards=cards,
-                           model_inputs=[{'system': 'fake', 'messages': [turn['user']]}])
+                           model_inputs=[{'system': 'fake', 'messages': [turn['user']]}],
+                           evidence=self.evidence.get(key, {}))
 
     def apply(self, handle, op, outcome):
         if op['op'] in ('accept_memory_candidate', 'memory_card'):
@@ -101,6 +107,30 @@ def _turn_verdict(code_results, judge_results):
     if 'unjudged' in verdicts:
         return 'unjudged'
     return 'pass'
+
+
+def judge_turn(judge, turn, answer, history, state, ops, cards, evidence):
+    """一轮的代码判据加评委判据；作答一侧（run_dialogue）和只评判（judge 子命令）共用。"""
+    code_results = []
+    for check in turn['checks']:
+        if check['type'] == 'code':
+            passed, detail = run_code_check(check, answer)
+            code_results.append({'id': check['id'], 'passed': passed, 'detail': detail})
+    questions = questions_for(turn)
+    if answer:
+        context = {'history': list(history), 'state': {**state, 'ops_this_turn': ops, 'cards_this_turn': cards},
+                   'evidence': evidence or {}}
+        verdicts = judge.judge(context, turn, answer, questions)
+        judge_cost, judge_answers = verdicts.cost_cny, verdicts.answers
+        judge_tokens, judge_error, judge_calls = dict(verdicts.tokens or {}), verdicts.error, verdicts.calls
+    else:  # 没有正文：评委判据一律不通过，不花评委的钱
+        judge_cost, judge_tokens, judge_error, judge_calls = Decimal('0'), {}, '', 0
+        judge_answers = {q['id']: {'verdict': 'fail', 'reason': '没有正文'} for q in questions}
+    judge_results = [{'id': q['id'], 'category': q['category'], 'trigger': q.get('trigger'), **judge_answers[q['id']]}
+                     for q in questions]
+    return dict(code=code_results, judge=judge_results, judge_cost_cny=str(judge_cost), judge_tokens=judge_tokens,
+                judge_error=judge_error, judge_calls=judge_calls, verdict=_turn_verdict(code_results, judge_results),
+                judge_same_vendor=bool(getattr(judge, 'same_vendor', False)))
 
 
 def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
@@ -144,29 +174,15 @@ def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
                        'answer': outcome.answer, 'status': outcome.status, 'error': outcome.error,
                        'cards': outcome.cards, 'ops': ops, 'state': state, 'elapsed_s': outcome.elapsed_s,
                        'answer_cost_cny': str(outcome.cost_cny), 'model_inputs': outcome.model_inputs,
-                       'triggers': turn['triggers'], 'judged': turn.get('judged', True), 'degraded': degraded}
-                if turn.get('judged', True):
-                    code_results = []
-                    for check in turn['checks']:
-                        if check['type'] == 'code':
-                            passed, detail = run_code_check(check, outcome.answer)
-                            code_results.append({'id': check['id'], 'passed': passed, 'detail': detail})
-                    questions = questions_for(turn)
-                    if outcome.answer:
-                        context = {'history': list(history), 'state': {**state, 'ops_this_turn': ops,
-                                                                      'cards_this_turn': outcome.cards}}
-                        verdicts = judge.judge(context, turn, outcome.answer, questions)
-                        judge_cost, judge_answers = verdicts.cost_cny, verdicts.answers
-                        judge_tokens, judge_error = dict(verdicts.tokens or {}), verdicts.error
-                        judge_calls = verdicts.calls
-                    else:  # 没有正文：评委判据一律不通过，不花评委的钱
-                        judge_cost, judge_tokens, judge_error, judge_calls = Decimal('0'), {}, '', 0
-                        judge_answers = {q['id']: {'verdict': 'fail', 'reason': '没有正文'} for q in questions}
-                    judge_results = [{'id': q['id'], 'category': q['category'], 'trigger': q.get('trigger'),
-                                      **judge_answers[q['id']]} for q in questions]
-                    row.update(code=code_results, judge=judge_results, judge_cost_cny=str(judge_cost),
-                               judge_tokens=judge_tokens, judge_error=judge_error, judge_calls=judge_calls,
-                               verdict=_turn_verdict(code_results, judge_results))
+                       'evidence': outcome.evidence, 'audit': outcome.audit,
+                       'triggers': turn['triggers'], 'judged': turn.get('judged', True), 'degraded': degraded,
+                       'flags': list(outcome.flags)}
+                if turn.get('judged', True) and 'amap_cap' in outcome.flags:
+                    # 高德到了评测日上限，这一轮的结果不代表 Lio：不判，不花评委的钱（reminders 590）
+                    row.update(verdict='not_applicable', missing=['amap_cap'])
+                elif turn.get('judged', True):
+                    row.update(judge_turn(judge, turn, outcome.answer, history, state, ops, outcome.cards,
+                                          outcome.evidence))
                 rows.append(row)
                 history.append({'user': turn['user'], 'answer': outcome.answer})
     finally:
@@ -175,30 +191,71 @@ def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):
 
 
 class Rows(list):
-    """run() 的结果；stopped 非空表示因费用上限提前停下。"""
+    """run() 的结果；stopped 非空表示提前停下（费用到上限，或供应商连续拒绝）。
+
+    rejected：供应商连续拒绝停下时，被拒行所在的 (对话 id, 第几次)；续跑时这些段整段重跑。
+    """
     stopped = None
+    rejected = ()
+
+
+# 链路审计码里的供应商拒绝：transport 阶段 HTTP 400-403（2026-12-09 百炼欠费时是 400 Arrearage）。
+# 429 限流不算：执行器不等待，短暂限流不该让长跑停下。
+REJECTED = re.compile(r'phase=transport http_status=40[0-3]\b')
+REJECT_STREAK = 3
+REJECTED_FILE = 'rejected.jsonl'
+
+
+def rejected_streak(rows):
+    """末尾连续被拒的行；够 REJECT_STREAK 行且跨两段以上（新的一段一开始就被拒）才算账号问题。
+
+    只在一段里连续被拒（内容审核、上下文超长也回 400）不算：那是这段对话自己的问题，停下也续不过去。
+    """
+    tail = []
+    for row in reversed(rows):
+        if not REJECTED.search(row.get('error') or ''):
+            break
+        tail.append(row)
+    groups = {(r['dialogue'], r['rep']) for r in tail}
+    return groups if len(tail) >= REJECT_STREAK and len(groups) >= 2 else set()
 
 
 def row_cost(row):
     return Decimal(row.get('answer_cost_cny', '0')) + Decimal(row.get('judge_cost_cny', '0'))
 
 
-def run(chain, judge, dialogues, *, reps, out_dir, on_row=None, max_cny=None):
-    """max_cny：硬费用上限（作答加评委）。已花的钱加上目前最贵一轮的花费够到上限，就不再开始下一轮。"""
+def run(chain, judge, dialogues, *, reps, out_dir, on_row=None, max_cny=None, skip=frozenset(),
+        prior_cny=Decimal('0'), prior_dearest=Decimal('0')):
+    """max_cny：硬费用上限（作答加评委）。已花的钱加上目前最贵一轮的花费够到上限，就不再开始下一轮。
+
+    续跑：skip 是已经跑完的 (对话 id, 第几次)，不再跑；prior_cny 是之前几次运行已花的钱，计入上限；
+    prior_dearest 是之前最贵一轮的花费，续跑后的第一轮也按它留余量。
+    """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     results = out_dir / 'results.jsonl'
     all_rows = Rows()
 
     def over(pending):
+        seen = all_rows + pending
+        groups = rejected_streak(seen)
+        if groups:
+            # 供应商连续拒绝（欠费、密钥失效）：再跑只会全部失败，还会按没有回执保守计价顶满上限
+            all_rows.stopped = (f'供应商连续拒绝 {REJECT_STREAK} 轮以上、跨 {len(groups)} 段对话'
+                                f'（HTTP 400-403，可能欠费或密钥失效）：先查账号，再用 --resume 续跑')
+            all_rows.rejected = tuple(sorted(groups))
+            with (out_dir / REJECTED_FILE).open('a') as stream:  # 续跑时这些段整段重跑
+                stream.writelines(json.dumps({'dialogue': d, 'rep': r}) + '\n' for d, r in all_rows.rejected)
+            return True
         if max_cny is None:
             return False
-        seen = all_rows + pending
         spent = sum((row_cost(r) for r in seen), Decimal('0'))
         total = chain.spent()
         if total is not None:  # 作答一侧以链路累计数为准（含不在任何一行里的花费）
             spent = total + sum((Decimal(r.get('judge_cost_cny', '0')) for r in seen), Decimal('0'))
-        dearest = max((row_cost(r) for r in seen), default=Decimal('0'))
+        spent += prior_cny
+        dearest = max((row_cost(r) for r in seen), default=prior_dearest)
+        dearest = max(dearest, prior_dearest)
         if spent + dearest >= max_cny:
             all_rows.stopped = f'费用到上限：已花 ¥{spent}，上限 ¥{max_cny}'
             return True
@@ -207,6 +264,8 @@ def run(chain, judge, dialogues, *, reps, out_dir, on_row=None, max_cny=None):
     with results.open('a') as stream:
         for dialogue in dialogues:
             for rep in range(1, reps + 1):
+                if (dialogue['id'], rep) in skip:
+                    continue
                 if over([]):
                     return all_rows
                 for row in run_dialogue(chain, judge, dialogue, rep, out_dir, stop=over):
@@ -235,7 +294,15 @@ def summarize(rows, *, reps):
     by_turn = {}
     for r in judged:
         by_turn.setdefault((r['dialogue'], r['session'], r['turn']), []).append(r)
-    applicable = {k: v for k, v in by_turn.items() if v[0]['verdict'] != 'not_applicable'}
+    # amap_cap（高德评测日上限）按每一次重复单独标：只去掉被拒的那一次，其余几次照常算；有被拒的轮次不算进
+    # 「每次都通过」，因为缺了一次（#2897 审查）。链路做不了的前提（missing 能力）整轮都不适用，看第一次就够。
+    def capped(r):
+        return 'amap_cap' in r.get('flags', ())
+    capped_turns = {k for k, v in by_turn.items() if any(capped(r) for r in v)}
+    applicable = {k: [r for r in v if not capped(r)] for k, v in by_turn.items()
+                  if capped(v[0]) or v[0]['verdict'] != 'not_applicable'}
+    applicable = {k: v for k, v in applicable.items() if v}
+    every = {k: v for k, v in applicable.items() if k not in capped_turns}
     runs = [r for v in applicable.values() for r in v]
 
     def rate(items):
@@ -243,17 +310,21 @@ def summarize(rows, *, reps):
         return {'n': n, 'pass': sum(r['verdict'] == 'pass' for r in items),
                 'rate': round(sum(r['verdict'] == 'pass' for r in items) / n, 4) if n else None}
 
-    all_pass = [k for k, v in applicable.items() if len(v) == reps and all(r['verdict'] == 'pass' for r in v)]
+    all_pass = [k for k, v in every.items() if len(v) == reps and all(r['verdict'] == 'pass' for r in v)]
     summary = {
         'turns': len(by_turn), 'applicable_turns': len(applicable),
         'not_applicable_turns': len(by_turn) - len(applicable),
         'runs': rate(runs),
-        'all_reps_pass': {'n': len(applicable), 'pass': len(all_pass),
-                          'rate': round(len(all_pass) / len(applicable), 4) if applicable else None},
+        'all_reps_pass': {'n': len(every), 'pass': len(all_pass),
+                          'rate': round(len(all_pass) / len(every), 4) if every else None},
+        'amap_cap': {'runs': sum(capped(r) for r in judged), 'turns': len(capped_turns)},
         'verdicts': {}, 'by_source': {}, 'by_split': {}, 'by_category': {}, 'no_answer': 0,
         # 受链路做不了的操作影响的判次单列；clean 是去掉它们之后的通过率
         'degraded': rate([r for r in runs if r.get('degraded')]),
         'clean': rate([r for r in runs if not r.get('degraded')]),
+        # 评委和作答模型同厂商的判次（#2648：通义作答、只有千问评委），仅供参考，单独统计
+        'same_vendor': rate([r for r in runs if r.get('judge_same_vendor')]),
+        'independent': rate([r for r in runs if not r.get('judge_same_vendor')]),
         'cost_cny': {'answer': str(sum(Decimal(r.get('answer_cost_cny', '0')) for r in rows)),
                      'judge': str(sum(Decimal(r.get('judge_cost_cny', '0')) for r in rows))},
     }

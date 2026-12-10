@@ -43,7 +43,7 @@ def main():
     parser.add_argument('--denial-status', type=int, choices=(401, 403), default=401)
     parser.add_argument('--deny-after-cold', action='store_true')
     parser.add_argument('--initial-cold-fault', action='store_true')
-    parser.add_argument('--scenario', choices=('session', 'timeline-timeout', 'lock-screen', 'cold-denial-notes'), default='session')
+    parser.add_argument('--scenario', choices=('session', 'timeline-timeout', 'lock-screen', 'cold-denial-notes', 'offline-view'), default='session')
     parser.add_argument('--lock-fault', choices=('read', 'denied', 'timeline-timeout'), default='read')
     parser.add_argument('--simulator-control', type=Path, help='AXe executable for the explicit native lock-screen case only')
     args = parser.parse_args()
@@ -302,6 +302,7 @@ def main():
                        'session': 'testActualRootRetainsOnlyTheSameOwnerAndRetiresItsOriginalClients',
                        'timeline-timeout': 'testColdTimelineTimeoutKeepsTheSessionAndDraftAndNamesTheReadStage',
                        'cold-denial-notes': 'testColdAuthoritativeDenialKeepsItsOwnSafeProblemRecord',
+                       'offline-view': 'testOfflineViewOpensOnlyWhenTheServerCannotBeReached',
                        'lock-screen': {
                            'read': 'testNativeLockScreenReturnsToTheSameChatAndDraftAfterAReadFailure',
                            'denied': 'testNativeLockScreenWithAuthoritativeDenialReturnsToSignIn',
