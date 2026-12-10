@@ -1798,7 +1798,7 @@ class OpenAIJudgeTest(unittest.TestCase):
         from eval.multiturn import judge as judge_lib
         from eval.multiturn.__main__ import make_judge
         self.assertEqual(judge_lib.EVAL_FINGERPRINTS, {'g2c-anthropic-eval': 'dc32c5aac479',
-                                                       'g2c-openai-eval': '5a8563080fb7'})
+                                                       'g2c-openai-eval': 'be3a45ac7a75'})
         done = type('P', (), {'returncode': 0, 'stdout': 'not-the-eval-key\n'})()
         with patch('eval.multiturn.keychain.subprocess.run', lambda *a, **k: done):
             for judge, model in (('openai', 'gpt-6.2-sol'), ('claude', 'claude-opus-5-5')):
