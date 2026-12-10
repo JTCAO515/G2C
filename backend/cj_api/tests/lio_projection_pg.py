@@ -23,10 +23,13 @@ import local_history_pg as harness
 import dev_auth,local_run_context,run_worker
 
 
-def exercise(root,conninfo,*,preference=None,locale='en',stored_text=None,extra_preference=None,dispatch_check=False):
+def exercise(root,conninfo,*,preference=None,locale='en',stored_text=None,extra_preference=None,dispatch_check=False,
+             extra_subjects=()):
     root.mkdir(mode=0o700)
     subject='m4-synthetic-projection-owner' if dispatch_check else 'projection-owner'
-    subjects=frozenset({subject,'projection-foreign'})
+    # extra_subjects: more invited accounts, provisioned like the owner, for a dispatch check that needs an account
+    # with no history of its own (lio_harness_pg); none by default.
+    subjects=frozenset({subject,'projection-foreign',*extra_subjects})
     auth=root/'auth';dev_auth.init(auth,subjects)
     path=root/'connection.json';path.write_text(json.dumps(json.loads(conninfo.read_bytes())))
     meter=root/'meter.json';now=int(time.time())

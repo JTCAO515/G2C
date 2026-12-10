@@ -109,7 +109,7 @@ USD_CNY = Decimal('7.2')  # 与 lab/lib/pricing.ts 相同
 # 说明条目里放的不是那把评测 Key。换 Key 时同步改这里。只存 sha256 前 12 位。
 EVAL_FINGERPRINTS = {
     'g2c-anthropic-eval': 'dc32c5aac479',
-    'g2c-openai-eval': '5a8563080fb7',
+    'g2c-openai-eval': 'be3a45ac7a75',
 }
 
 VENDORS = {
