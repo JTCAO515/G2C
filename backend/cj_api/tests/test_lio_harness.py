@@ -521,6 +521,19 @@ class Turn(unittest.TestCase):
         self.assertEqual(wired.tools.calls, [])
         self.assertEqual(wired.model.requests[1].messages[-1]['content'], loop.NOT_FOR_THIS)
 
+    def test_a_rainy_day_place_question_may_look_places_up(self):
+        """E2's real-model run (12-10, #2687): "if it rains, which museum near People's Square" routes to weather, and
+        the museum came from the model's memory because place_search was withheld there."""
+        for text in ('明天下雨的话，人民广场附近有什么博物馆可以去？', "Recommend a museum near People's Square for a rainy day."):
+            with self.subTest(text):
+                # Both lookups in one round: the row keeps its two steps (the second one answers).
+                wired = ports([(call('weather'), call('place_search', '{"keyword":"博物馆"}', id='call-2')), 'MODEL'],
+                              state=TurnState(city=City('上海', '310000')))
+                result = handle_turn(ask(text), wired)
+                self.assertEqual(wired.trace.records[0]['route']['intent'], 'weather')
+                self.assertEqual([tool_call.name for tool_call in wired.tools.calls], ['weather', 'place_search'])
+                self.assertEqual(result.reply.text, 'MODEL')
+
     def test_a_failed_tool_does_not_void_the_turn(self):
         wired = ports([call('weather'), 'I could not check the forecast just now.'], state=TurnState(city=City('上海', '310000')))
         result = handle_turn(ask('Will it rain tomorrow?'), wired)
