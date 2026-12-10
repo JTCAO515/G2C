@@ -1760,6 +1760,7 @@ class OpenAIJudgeTest(unittest.TestCase):
         self.assertEqual(headers['Authorization'], 'Bearer secret-key')
         self.assertEqual((body['model'], body['store'], body['reasoning_effort'], body['max_completion_tokens']),
                          ('gpt-6.2-sol', False, 'medium', 16000))
+        self.assertEqual(body['service_tier'], 'default')
         self.assertNotIn('temperature', body)
         self.assertNotIn('max_tokens', body)
         self.assertTrue(body['response_format']['json_schema']['strict'])

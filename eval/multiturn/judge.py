@@ -178,6 +178,7 @@ class ChatJudge:
                 'messages': [{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': prompt}]}
         if self.reasoning:  # 推理型号不收 temperature / max_tokens；store=False 不让对方留存请求
             body.update(max_completion_tokens=REASONING_MAX_TOKENS, reasoning_effort='medium', store=False,
+                        service_tier='default',  # 固定标准档：项目若默认走快速档单价翻倍，记账和上限会算低
                         response_format={'type': 'json_schema', 'json_schema': {
                             'name': 'verdicts', 'strict': True, 'schema': ANSWER_SCHEMA}})
         else:
