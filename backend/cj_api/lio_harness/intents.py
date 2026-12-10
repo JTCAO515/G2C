@@ -70,7 +70,7 @@ INTENTS = (
     # Planning and changing a trip stay on the old chain until #2644 gives the new one a trip object. Kept broad on
     # purpose: a message sent back by mistake is answered as it is today, one kept by mistake changes no trip.
     Intent('trip_plan', 'legacy', patterns=_p(
-        r'规划|行程|攻略|计划|安排|日程|保存|存到|存入|换成|替换|撤销|排一下|排个',
+        r'规划|行程|攻略|计划|安排|日程|保存|存到|存入|换成|替换|撤销|排一下',
         r'[0-9一二三四五六七八九十两]+\s*(?:天|日)(?:游|的|行)?|第\s*[0-9一二三四五六七八九十两]+\s*天',
         r'\b(?:itinerary|plan(?:ning)?|schedule|save (?:it|this|that|the)|\d+[- ]days?|undo|(?:my|our|the) trip)\b',
         r'\bday (?:one|two|three|four|five|six|seven|\d+)\b|\b(?:one|two|three|four|five|six|seven|\d+)(?: \w+)? days? in\b',

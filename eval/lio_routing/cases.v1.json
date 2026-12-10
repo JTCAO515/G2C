@@ -1162,9 +1162,7 @@
    "intent": "general",
    "side": "near",
    "source": "review-2766",
-   "near": "trip_plan",
-   "known": "trip_plan",
-   "why": "trip-broad"
+   "near": "trip_plan"
   },
   {
    "text": "人民币换成美元汇率多少",
@@ -1222,6 +1220,33 @@
    "side": "near",
    "source": "review-2766",
    "near": "food"
+  },
+  {
+   "text": "Is my trip insurance valid in China if I go to a hospital?",
+   "intent": "general",
+   "side": "near",
+   "source": "review-2766",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "How long is the trip from Beijing to Shanghai by train?",
+   "intent": "general",
+   "side": "near",
+   "source": "review-2766",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
+  },
+  {
+   "text": "I need to replace my phone charger, where can I buy one for under 50 yuan?",
+   "intent": "general",
+   "side": "near",
+   "source": "review-2766",
+   "near": "trip_plan",
+   "known": "trip_plan",
+   "why": "trip-broad"
   }
  ]
 }
