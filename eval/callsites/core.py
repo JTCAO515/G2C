@@ -73,6 +73,7 @@ class Reply:
     model: str | None = None
     fingerprint: str | None = None
     error: str | None = None
+    tool_calls: tuple = ()      # (name, arguments) of each native tool call, in the supplier's index order
 
 
 @dataclass(frozen=True)
@@ -84,7 +85,10 @@ class Score:
 
 
 def body(candidate, request):
-    """The chat/completions body: system + messages, the candidate's thinking switch and output mode."""
+    """The chat/completions body: system + messages, the candidate's thinking switch and output mode. A request with
+    `tools` is a native tool turn as cj_agent.provider sends it on the streaming answer path: tool_choice auto, plain
+    text otherwise (no response_format), parallel calls allowed except on DeepSeek (provider._deepseek_body drops
+    the field)."""
     messages = [dict(role='system', content=request['system']), *request['messages']]
     value = dict(model=candidate.model, messages=messages, stream=True, stream_options=dict(include_usage=True),
                  max_tokens=request['max_tokens'] + REASONING_TOKENS[candidate.thinking])
@@ -94,7 +98,11 @@ def body(candidate, request):
         value['thinking'] = dict(type='disabled')
     else:
         value.update(thinking=dict(type='enabled'), reasoning_effort=candidate.thinking)
-    if candidate.output == 'json_object':
+    if 'tools' in request:
+        value.update(tools=list(request['tools']), tool_choice='auto')
+        if candidate.supplier != 'deepseek':
+            value['parallel_tool_calls'] = True
+    elif candidate.output == 'json_object':
         value['response_format'] = dict(type='json_object')
     if 'temperature' in request:
         value['temperature'] = request['temperature']
@@ -114,7 +122,8 @@ def cost_cny(candidate, reply, worst):
 def worst_cost_cny(candidate, payload):
     """Upper bound before sending: every input byte a token, the whole max_tokens spent."""
     price_in, price_out = candidate.price()
-    return (len(json.dumps(payload['messages'], ensure_ascii=False).encode()) * price_in
+    sent = dict(messages=payload['messages'], tools=payload.get('tools', []))
+    return (len(json.dumps(sent, ensure_ascii=False).encode()) * price_in
             + payload['max_tokens'] * price_out) / 1e7
 
 
@@ -202,6 +211,7 @@ class HttpClient:
         request = urllib.request.Request(base + '/chat/completions', data=json.dumps(payload).encode(), method='POST',
                                          headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
         started, first, parts, usage, finish, model, fingerprint = time.monotonic(), None, [], {}, None, None, None
+        calls = {}
         try:
             with self.opener.open(request, timeout=TIMEOUT_SECONDS) as response:
                 for raw in response:
@@ -219,17 +229,24 @@ class HttpClient:
                         if text and first is None:
                             first = int((time.monotonic() - started) * 1000)
                         parts.append(text)
+                        for call in (choice.get('delta') or {}).get('tool_calls') or []:
+                            if first is None:
+                                first = int((time.monotonic() - started) * 1000)
+                            slot = calls.setdefault(call.get('index', 0), ['', ''])
+                            function = call.get('function') or {}
+                            slot[0] += function.get('name') or ''
+                            slot[1] += function.get('arguments') or ''
                         finish = choice.get('finish_reason') or finish
         except Exception as error:      # a failed call is a row, not a crash
             return Reply(text=''.join(parts), total_ms=int((time.monotonic() - started) * 1000),
-                         error=type(error).__name__)
+                         error=type(error).__name__, tool_calls=tuple(tuple(calls[i]) for i in sorted(calls)))
         details = usage.get('prompt_tokens_details') or {}
         return Reply(text=''.join(parts), input_tokens=usage.get('prompt_tokens', 0),
                      output_tokens=usage.get('completion_tokens', 0),
                      cached_tokens=details.get('cached_tokens', usage.get('prompt_cache_hit_tokens', 0)) or 0,
                      reasoning_tokens=(usage.get('completion_tokens_details') or {}).get('reasoning_tokens', 0) or 0,
                      first_ms=first, total_ms=int((time.monotonic() - started) * 1000), finish=finish, model=model,
-                     fingerprint=fingerprint)
+                     fingerprint=fingerprint, tool_calls=tuple(tuple(calls[i]) for i in sorted(calls)))
 
 
 @dataclass
@@ -263,13 +280,16 @@ class Run:
                         cost = cost_cny(candidate, reply, worst)
                         if self.ledger is not None:
                             self.ledger.charge(candidate.supplier, self.adapter.name, cost)
-                        empty = reply.error is None and (not reply.text.strip() or reply.finish == 'length')
+                        empty = reply.error is None and (not reply.text.strip() and not reply.tool_calls
+                                                         or reply.finish == 'length')
                         # A failed or empty reply still counts against every measure this case is scored on.
                         failed = getattr(self.adapter, 'failed_extra', lambda case: {})(case)
                         if reply.error is not None:
                             score = Score(False, False, f'error: {reply.error}', extra=failed)
                         elif empty:
                             score = Score(False, False, 'empty', extra=failed)
+                        elif hasattr(self.adapter, 'score_reply'):      # adapters that read tool calls too
+                            score = self.adapter.score_reply(case, reply)
                         else:
                             score = self.adapter.score(case, reply.text)
                         row = dict(callsite=self.adapter.name, case=case['id'], repeat=repeat, candidate=candidate.name,
