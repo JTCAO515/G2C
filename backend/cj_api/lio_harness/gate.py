@@ -29,3 +29,48 @@ def fixed_lines(request, gate):
     # A gate made by hand (a test, a caller that only knows the risk) carries no kinds: read them from the message.
     keys = gate.keys if LEAD_KEYS.intersection(gate.keys) else recognise(request.text)
     return lead(keys, request.text, request.locale)
+
+
+def card_domains_to_leave_out(gate):
+    """The fact-card domains whose keyword-matched cards this turn does not carry (facts.py `without_domains`). A rule of
+    the safety line (#2661, #2740; decided 12-09), kept here because this module is where its rules plug in.
+
+    An overstay, whichever row answers it: no visa-free, transit or entry-policy card matched by the words of the
+    question. A traveler whose stay has run out and a card that says "up to 30 days visa-free" in front of the model
+    is how "you are still within your 30 days" gets said (the safety line, 12-09). Whether a message is about an
+    overstay is the gate's own finding (`overstay` in gate.keys, lio_safety_gate.recognise); nothing is recognised here.
+    The card a row names (the overstay card, itself of the entry domain) is not a keyword match and stays. Only the
+    entry domain: the cards of the other domains that mention a visa say nothing of how long one may stay, and the
+    lost-passport card is wanted when a passport is lost as well."""
+    return ('entry',) if 'overstay' in gate.keys else ()
+
+
+def safe_text(text, request, gate):
+    """The old answer path's two reviewed safety rewrites, applied to every answer of the new chain until the
+    verification of #2661 takes their place. With a food allergy said in this conversation (or a safety entry in the traveler file),
+    advice to taste or try a little is taken out and the fixed reminder put in its place (lio_safety.strip_tasting,
+    the fix of the 12-08 drill). Then every must-say line the answer lacks is appended, for the kinds the gate found
+    and no other: the old recogniser alone also fires where lio_safety_gate.recognise was corrected for this chain
+    ("fainted at the prices", "只是好奇", a passport lost some other time, "I want to hurt myself"), and its line there
+    would be the mistake that correction took out. A fixed-channel answer already starts with the lead, so its lines
+    are not said twice.
+
+    This is lio_safety.supplement with the kinds narrowed before its lines are collected, not after: supplement skips
+    a line whose essential an earlier collected line already says (the emergency line says 110, so the report-to-the-
+    police line of a lost passport is skipped), and dropping the emergency line afterwards would leave neither. The
+    recognisers, the present-in-the-answer test and the lines are the reviewed ones, word for word, and nothing here
+    waits for CJ_LIO_SAFETY_LINES."""
+    from cj_message.lio_safety import REQUIREMENTS, _applies, _present, strip_tasting
+    from ..lio_safety_constraints import normalize
+    locale = 'zh' if request.locale == 'zh' else 'en'
+    if 'safety_profile' in gate.keys:
+        text = strip_tasting(text, locale)
+    # The gate matched on the normalised text, so the lines are asked for with the same text.
+    question, missing = normalize(request.text), []
+    for requirement in REQUIREMENTS:
+        if requirement.key not in gate.keys or not _applies(requirement, question):
+            continue
+        for pattern, line in requirement.essentials:
+            if not _present(pattern, text) and not _present(pattern, '\n'.join(missing)) and line[locale] not in missing:
+                missing.append(line[locale])
+    return text + ('\n\n' + '\n'.join(missing) if missing else '')

@@ -100,6 +100,34 @@ class CatalogueTest(unittest.TestCase):
                 self.assertEqual(cards.check('ask', dict(zh=zh, gloss=gloss)), (), key)
 
 
+class AskCardLineTest(unittest.TestCase):
+    def test_the_line_points_at_nothing_the_other_person_cannot_see(self):
+        """#2934: the other person sees `zh` only; `original` (the traveler's own words) is the traveler's side (UI-2,
+        12-09). So no fixed line says the question is below or on the phone, and each fits the catalogue."""
+        from cj_api.lio_harness.contracts import CATEGORY_WORDS
+        limit = next(field for field in cards.KINDS['ask'].fields if field.name == 'zh').max_chars
+        words = {word for group in CATEGORY_WORDS.values() for word in group}
+        for key, zh in failure.CARD_ZH.items():
+            with self.subTest(key):
+                self.assertFalse([word for word in ('下面', '下方', '以下', '写在', '手机上', '屏幕') if word in zh])
+                self.assertLessEqual(len(zh), limit)
+                self.assertFalse([word for word in words if word.lower() in zh.lower()])
+                self.assertEqual(cards.check('ask', dict(zh=zh, gloss=failure.CARD_GLOSS['en'])), ())
+        for example in EXAMPLES['valid']:
+            if example['card']['kind'] == 'ask':
+                self.assertNotIn('下面', example['card']['zh'], example['id'])
+
+    def test_the_reply_text_reads_the_same_with_or_without_the_card(self):
+        """M request (12-10): an older App does not read the ask card (`rich.show`, LIO-answer-rich.2 only), and the reply
+        text is written before it is known which App reads it. So the ask_card tier's text never points at the card: it
+        says what the traveler can do themselves."""
+        for language, text in failure.ASK_LEAD.items():
+            with self.subTest(language):
+                self.assertFalse([word for word in ('卡', '下面', '下方', '以下', 'card', 'below', 'above')
+                                  if word in text.lower()], text)
+        self.assertEqual(set(failure.ASK_LEAD), {'zh', 'en'})
+
+
 class SchemaFollowsCodeTest(unittest.TestCase):
     def test_every_card_the_code_lets_through_passes_the_schema(self):
         # The App will read with this schema: a card the server sends must never fail it.

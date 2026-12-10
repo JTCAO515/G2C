@@ -98,7 +98,16 @@ class FactCards(unittest.TestCase):
         self.assertEqual([card.key for card in cards], [overstay, 'attraction.booking.beijing-palace-museum'])
         self.assertEqual(dropped, ())
         self.assertIn('公安机关出入境管理', cards[0].text)
-        self.assertTrue(cards[0].sources and all(source.observed_at is None and source.title.endswith('（2026-12-09核对）')
+        # The checked date comes from the catalogue, so a re-check does not edit this test (#2931, 停点 6 reminders 720);
+        # it is checked on its own below so a wrong or stale date still fails.
+        from datetime import date, datetime, timedelta, timezone
+        from cj_fact.travel import load_catalogue
+        entry, = (e for e in load_catalogue()['entries'] if e['id'] == 'travel.stay-overstay')
+        checked = date.fromisoformat(entry['checked_on'])
+        self.assertLessEqual(checked, datetime.now(timezone(timedelta(hours=8))).date())
+        self.assertEqual(date.fromisoformat(entry['expires_on']) - checked, timedelta(days=30))
+        self.assertTrue(cards[0].sources and all(source.observed_at is None
+                                                 and source.title.endswith(f"（{entry['checked_on']}核对）")
                                                  for source in cards[0].sources))
         # Named by the row and matched by the words: once.
         request, state, route = self._routed('北京故宫需要提前预约吗', ('attraction.booking.beijing-palace-museum',))

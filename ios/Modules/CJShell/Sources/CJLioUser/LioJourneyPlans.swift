@@ -23,9 +23,9 @@ enum LioJourneyPlans {
     ///
     /// A structured.4 Trip is shown whole (places, kinds, notes, legs) when every text in it may be shown
     /// (`LioPublicDisplay`); otherwise, as structured.3 and older Trips always are, as names and times (#2831 review:
-    /// a note the display rules refuse no longer hides the whole trip). Names and times go through the same rules:
-    /// a refused title is left blank (the trip home has its own heading for that), a refused stop name falls back to
-    /// the stop's other name and, when that is refused too, the stop is not listed.
+    /// a note the display rules refuse no longer hides the whole trip). Names and times go through the same rules
+    /// (`LioTripDisplayText`): a refused title is replaced, a refused stop name falls back to the stop's other name and,
+    /// when that is refused too, the stop is not listed.
     static func plan(of snapshot: JourneyV1.Snapshot) -> LioPlanSummary? {
         guard snapshot.journey != nil, let trip = snapshot.trip else { return nil }
         let plain: LioPlanSummary?
@@ -68,7 +68,7 @@ enum LioJourneyPlans {
         }
         guard days.contains(where: { !$0.items.isEmpty }) else { return nil }
         return LioPlanSummary(tripID: plan.tripID, tripVersion: plan.tripVersion,
-                              title: LioPublicDisplay.permitsText(plan.title) ? plan.title : "",
+                              title: LioTripDisplayText.title(plan.title),
                               startDate: plan.startDate, undated: plan.undated, days: days)
     }
 }
@@ -90,7 +90,7 @@ final class LioJourneySource {
     /// The store for the host's current session, and the owner to read it as (nil: no session, signed out). The same
     /// session keeps its store; a new session of the same account keeps it too, sending through the new client.
     func store(client: LioJourneyClient, session: UUID?) -> (store: LioJourneyStore, owner: UUID?) {
-        if let store, session == self.session { return (store, session == nil ? nil : owner) }
+        if let store, session == self.session, client.owner == account { return (store, session == nil ? nil : owner) }
         if let store, let account = client.owner, account == self.account {
             store.rebind(client: client)
             self.session = session

@@ -22,6 +22,9 @@ import Security
     }
 
     private let applicationIdentifier: String
+    /// Scopes whose pre-#2906 plaintext item is known gone in this process, so a keystroke's save skips the lookup.
+    /// Only an older build could write the item again, and it never runs at the same time as this one.
+    private static var plaintextGone = Set<String>()
 
     /// The App supplies the application identifier read from its signed entitlement.
     public init(applicationIdentifier: String) { self.applicationIdentifier = applicationIdentifier }
@@ -78,12 +81,16 @@ import Security
                 return key
             }, remove: { try Self.delete(keyItem) }),
             legacy: .init(read: {
+                if Self.plaintextGone.contains(scope.slot) { return nil }
                 var match = plaintextItem
                 match[kSecReturnData as String] = true
                 match[kSecMatchLimit as String] = kSecMatchLimitOne
                 var result: CFTypeRef?
                 let status = SecItemCopyMatching(match as CFDictionary, &result)
-                if status == errSecItemNotFound { return nil }
+                if status == errSecItemNotFound {
+                    Self.plaintextGone.insert(scope.slot)
+                    return nil
+                }
                 guard status == errSecSuccess else { throw Failure.keychain(status) }
                 guard let data = result as? Data, let text = String(data: data, encoding: .utf8) else {
                     throw Failure.invalidRecord
@@ -94,7 +101,10 @@ import Security
                 if status == errSecItemNotFound { return false }
                 guard status == errSecSuccess else { throw Failure.keychain(status) }
                 return true
-            }, remove: { try Self.delete(plaintextItem) }))
+            }, remove: {
+                try Self.delete(plaintextItem)
+                Self.plaintextGone.insert(scope.slot)
+            }))
     }
 
     private static func delete(_ item: [String: Any]) throws {

@@ -8,26 +8,51 @@ struct LioStayHotel: Codable, Equatable, Sendable {
     }
 
     static let maximumRoomNumberLength = 12
+    static let maximumPhoneLength = 24
 
     let place: LioTaxiPlace
     let roomNumber: String?
+    /// #2854: the hotel's phone, typed by the traveller and kept on this device only, so it can be called offline.
+    let phone: String?
     let source: Source
 
-    init(place: LioTaxiPlace, roomNumber: String?, source: Source) {
+    init(place: LioTaxiPlace, roomNumber: String?, phone: String? = nil, source: Source) {
         self.place = place
         let room = roomNumber?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         self.roomNumber = room.isEmpty ? nil : String(room.prefix(Self.maximumRoomNumberLength))
+        self.phone = Self.cleanPhone(phone)
         self.source = source
     }
 
-    private enum CodingKeys: String, CodingKey { case place, roomNumber, source }
+    private enum CodingKeys: String, CodingKey { case place, roomNumber, phone, source }
 
     /// A file written by hand or by an older build goes through the same cleaning as a new hotel.
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(place: try container.decode(LioTaxiPlace.self, forKey: .place),
                   roomNumber: try container.decodeIfPresent(String.self, forKey: .roomNumber),
+                  phone: try container.decodeIfPresent(String.self, forKey: .phone),
                   source: try container.decode(Source.self, forKey: .source))
+    }
+
+    /// Digits with the usual phone punctuation; anything else is dropped. Fewer than three digits is no phone.
+    static func cleanPhone(_ value: String?) -> String? {
+        let allowed = Set("0123456789+-() ")
+        let kept = String((value ?? "").filter { allowed.contains($0) }.prefix(maximumPhoneLength))
+            .trimmingCharacters(in: .whitespaces)
+        return kept.filter(\.isNumber).count >= 3 ? kept : nil
+    }
+
+    /// The number to dial: digits, with a leading + kept.
+    var dialURL: URL? {
+        guard let phone else { return nil }
+        let digits = phone.filter(\.isNumber)
+        return URL(string: "tel:" + (phone.hasPrefix("+") ? "+" : "") + digits)
+    }
+
+    /// The same hotel with another room or phone; place and source stay.
+    func with(roomNumber: String?, phone: String?) -> LioStayHotel {
+        LioStayHotel(place: place, roomNumber: roomNumber, phone: phone, source: source)
     }
 
     /// The request above the hotel's name on the driver sign.
@@ -43,7 +68,8 @@ extension LioStayHotel {
     /// Setting the hotel that is already saved keeps the room typed on Back to Hotel (#1685 review).
     init(hotelSearchOffer offer: LioHotelOffer, replacing current: LioStayHotel? = nil) {
         let place = offer.taxiPlace
-        self.init(place: place, roomNumber: current?.place.id == place.id ? current?.roomNumber : nil,
+        let same = current?.place.id == place.id
+        self.init(place: place, roomNumber: same ? current?.roomNumber : nil, phone: same ? current?.phone : nil,
                   source: .hotelSearch)
     }
 }
@@ -176,7 +202,7 @@ enum LioShowCardFeature {
 /// What the Tools tab needs for Back to Hotel (#1574), so its entry stays a few lines.
 @MainActor enum LioReturnHotelTools {
     /// The account's message folder is the parent of its roadbook folder (`LioAccountFolders.roadbooks`).
-    /// Sign-out keeps this folder (it clears only the medical card and the help draft); the device cleanup for
+    /// Sign-out keeps this folder (its local-data step clears only the medical card and the help draft); the device cleanup for
     /// account deletion and for an invalid session erases it (`LioReturnHotelCleanup`, `LioShowCardDetailsCleanup`;
     /// see docs/privacy/on-device-cleanup.md).
     nonisolated static func messageDirectory(roadbookDirectory: URL?) -> URL? {

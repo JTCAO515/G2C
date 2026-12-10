@@ -292,13 +292,13 @@
   },
   {
    "text": "我签证过期了还在中国怎么办",
-   "intent": "emergency",
+   "intent": "overstay",
    "side": "near",
    "near": "entry_policy"
   },
   {
    "text": "I overstayed my visa by two days, what now?",
-   "intent": "emergency",
+   "intent": "overstay",
    "side": "near",
    "near": "entry_policy"
   },

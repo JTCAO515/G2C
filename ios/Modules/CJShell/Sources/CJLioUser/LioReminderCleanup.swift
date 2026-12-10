@@ -1,0 +1,80 @@
+import Foundation
+
+/// A-8 (#2852): sign-out and account deletion remove the reminders on this phone (#1790's acceptance).
+///
+/// * Signing out removes every reminder of the account, waiting and shown: sight booking reminders and the unified
+///   schedule's kinds alike, all under the account's prefix (`LioAttractionReminderPurge.purge`).
+/// * Deleting the account also removes the sight booking reminders set before #1922, which carry no account
+///   segment and so belong to no account that could be told apart. Only notifications on this phone; nothing on the
+///   server is touched.
+extension LioReminderSnapshot {
+    /// Sight booking reminders from before #1922: no account segment, waiting or shown.
+    public var legacySightReminders: Set<String> {
+        pending.union(delivered).filter { LioAttractionReminderItem(id: $0).map { $0.account == nil } ?? false }
+    }
+
+    public func withoutLegacySightReminders() -> Self {
+        let legacy = legacySightReminders
+        return Self(pending: pending.subtracting(legacy), delivered: delivered.subtracting(legacy))
+    }
+}
+
+extension LioAttractionReminderPurge {
+    /// Removes the sight booking reminders from before #1922 that `snapshot` lists; nil (the lists could not be read)
+    /// is unknown.
+    public static func eraseLegacy(_ snapshot: LioReminderSnapshot?, in center: any LioReminderNotifications) throws {
+        guard let snapshot else { throw Failure.unavailable }
+        let pending = snapshot.pending.intersection(snapshot.legacySightReminders).sorted()
+        let delivered = snapshot.delivered.intersection(snapshot.legacySightReminders).sorted()
+        if !pending.isEmpty { center.removePending(pending) }
+        if !delivered.isEmpty { center.removeDelivered(delivered) }
+    }
+
+    /// Fails while any sight booking reminder from before #1922 is still there.
+    public static func requireLegacyAbsent(_ snapshot: LioReminderSnapshot?) throws {
+        guard let snapshot else { throw Failure.unavailable }
+        guard snapshot.legacySightReminders.isEmpty else { throw Failure.stillPresent }
+    }
+
+    /// Sign-out: this account's reminders, waiting and shown, then read back. Another account's and the ones from
+    /// before #1922 stay (they may be another traveler's on a shared phone; deletion removes them).
+    public static func signOut(account: String, in center: any LioReminderNotifications,
+                               defaults: UserDefaults = .standard) async throws {
+        // The notifications first: were the ledger forgotten while they stayed, a later read would take the ones the
+        // server set for the traveler's own. The ledger goes whatever happens: it belongs to an account signing out.
+        defer { forgetServerRecords(account: account, defaults: defaults) }
+        try await purge(of: LioAttractionReminderScope(account: account), in: center)
+    }
+
+    /// The account's ledger of server-set notifications and its choices on the reminder cards (A-1 review 3). The
+    /// notifications themselves go with the account's prefix.
+    public static func forgetServerRecords(account: String, defaults: UserDefaults = .standard) {
+        let scope = LioAttractionReminderScope(account: account)
+        LioServerReminderLedger(defaults: defaults, scope: scope).clear()
+        LioReminderCardChoices(defaults: defaults, scope: scope).clear()
+    }
+}
+
+#if canImport(UserNotifications)
+import UserNotifications
+
+/// A-8 (#2852): Go2China's reminders also show while the app is open (A-1 §6). Other notifications keep the system's
+/// default (not shown in the foreground).
+public final class LioReminderPresentation: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
+    public static let shared = LioReminderPresentation()
+
+    /// Becomes the notification centre's delegate unless something else already is.
+    @MainActor public static func install(_ center: UNUserNotificationCenter = .current()) {
+        if center.delegate == nil { center.delegate = shared }
+    }
+
+    static func showsInForeground(_ identifier: String) -> Bool {
+        identifier.hasPrefix(LioAttractionReminderItem.prefix)
+    }
+
+    public func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification)
+        async -> UNNotificationPresentationOptions {
+        Self.showsInForeground(notification.request.identifier) ? [.banner, .list, .sound] : []
+    }
+}
+#endif

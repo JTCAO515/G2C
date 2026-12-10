@@ -6,7 +6,7 @@
    "id": "ask-full",
    "card": {
     "kind": "ask",
-    "zh": "您好！我是外国游客，中文不太好。我想问怎么去一个地方、怎么坐车，问题写在下面。能请您帮我看一下吗？谢谢！",
+    "zh": "您好！我是外国游客，中文不太好。我想问怎么去一个地方、怎么坐车。能请您用简单的中文、手势或者指一指，帮帮我吗？谢谢！",
     "gloss": "Show this card to staff or someone nearby.",
     "original": "How do I get to the Bund from here?"
    }
@@ -15,7 +15,7 @@
    "id": "ask-no-original",
    "card": {
     "kind": "ask",
-    "zh": "您好！我有一个问题想请教，写在下面。",
+    "zh": "您好！我有一个问题想请教，能请您帮帮我吗？",
     "gloss": "把这张卡给工作人员或身边的人看。"
    }
   },

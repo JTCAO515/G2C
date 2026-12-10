@@ -8,11 +8,13 @@ tests/lio_card_catalog.schema.v1.json, tests/lio_card_examples.v1.json (a test k
 This module only checks. It imports nothing of the package at load, so any step may use it.
 
 Rows (`KINDS`):
-- `ask` (#2655, made by failure.ask_card): asks a stranger to help with the question below. `zh` is what the other
-  person reads, `gloss` tells the traveler what the card is for, `original` is the traveler's message with numbers,
-  emails and phone numbers masked (`failure.masked`); a card whose `original` would change if masked again is dropped.
+- `ask` (#2655, made by failure.ask_card): asks a stranger for help. `zh` is the only thing the other person sees
+  (#2934), `gloss` tells the traveler what the card is for, `original` is the traveler's message, shown to the traveler
+  only (UI-2, 12-09), with numbers, emails and phone numbers masked (`failure.masked`); a card whose `original` would
+  change if masked again is dropped.
   `original` is checked for masking and nothing else (no character rule, no length): the conservative ask_card tier
-  says "show the card below", so whatever the traveler sent must never fail here. The App shows it as plain text.
+  is chosen to give the traveler this card, so whatever the traveler sent must never fail here. Its text
+  (`failure.ASK_LEAD`) does not point at the card, so it still reads right on an App that does not show cards. That tier is offered only on a host that draws cards (`Ports.shows_cards`). The App shows it as plain text.
 - `driver`: the destination a driver reads. The fields are the driver whitelist of the output contract (#2837).
 - `source` (#2838): where a fact comes from and when it was checked. https only.
 - `steps` (how_to_get_there, #2837): numbered steps, 2 to 6, each one line.

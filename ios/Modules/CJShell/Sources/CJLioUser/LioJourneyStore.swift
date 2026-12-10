@@ -35,6 +35,10 @@ final class LioJourneyStore {
     private(set) var readFailure: LioJourneyFailure?
     /// Writes whose outcome is not known yet, oldest first.
     private(set) var unresolved: [String] = []
+    /// Outcomes `reconcile()` learned and nobody took yet (`takeSettled`), by action id. The canvas does not take
+    /// them (its own writes end with the read after reconciling); only writes whose outcome was not known come in,
+    /// so there is no cap.
+    @ObservationIgnored private var settled: [String: Settled] = [:]
 
     @ObservationIgnored private var client: LioJourneyClient
     @ObservationIgnored private let pause: @MainActor (Duration) async throws -> Void
@@ -68,6 +72,7 @@ final class LioJourneyStore {
             snapshot = nil
             readFailure = nil
             unresolved = []
+            settled = [:]
             sentAt = [:]
         }
         guard owner != nil else { return false }
@@ -162,7 +167,9 @@ final class LioJourneyStore {
         for id in unresolved {
             let found = await lookup(id)
             guard mine == generation else { return }
-            if found != nil {
+            if let found {
+                // Kept before the read: a read that fails does not lose what was learned.
+                settled[id] = found
                 forget(id)
                 learned = true
             }
@@ -172,7 +179,15 @@ final class LioJourneyStore {
 
     // MARK: - Internals
 
-    private enum Found { case result(JourneyV1.WriteResult), missing }
+    /// What `reconcile()` learned about a write: its result (saved or not), or `missing` (not found after
+    /// `inFlightWindow`: taken as not saved).
+    enum Settled: Equatable { case result(JourneyV1.WriteResult), missing }
+
+    /// U-4 (#2839): the outcome of a write `reconcile()` settled, by action id, once; nil when there is none (not
+    /// settled yet, already taken, or settled through the write's own first lookup, whose `Outcome` the caller had).
+    func takeSettled(_ id: String) -> Settled? {
+        settled.removeValue(forKey: id)
+    }
 
     @discardableResult
     private func read() async -> Bool {
@@ -249,7 +264,7 @@ final class LioJourneyStore {
     }
 
     /// nil: not known yet. `.missing`: not found and no longer possibly on its way (taken as not saved).
-    private func lookup(_ id: String) async -> Found? {
+    private func lookup(_ id: String) async -> Settled? {
         do {
             let result = try await client.action(id)
             return result.state == .unknown ? nil : .result(result)

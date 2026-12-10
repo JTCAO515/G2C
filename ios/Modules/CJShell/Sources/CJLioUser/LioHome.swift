@@ -39,9 +39,7 @@ public struct LioHome<MenuContent: View>: View {
     private let memoryActions: LioMemoryActionsClient?
     /// #1999: carries the traveller's memory choice to the server. Nil where the host has no signed Lio client.
     private let memoryConsent: LioMemoryConsentClient?
-    /// #1994: the Undo of an automatic save; nil where the host has no signed Lio client or the build has it off.
-    @State private var autosaveUndo: LioAutosaveUndo?
-    /// #1994: bumped after an undo so the trip list is read again (a withdrawn first save no longer appears in it).
+    /// Bumped to have the trip list read again.
     @State private var tripListRevision = 0
     /// #2297: the server's trips the trip home shows beside the phone's saved plans (`G2CTripHomeServerTripsEnabled`).
     @State private var serverTripPlans = LioServerTripPlans()
@@ -102,9 +100,6 @@ public struct LioHome<MenuContent: View>: View {
     private let answerLayoutOn = LioAnswerLayoutFeature.enabledInBuild
     /// #1991: places the server named in an answer are tappable words (`G2CAnswerRichEnabled`).
     private let answerRichOn = LioAnswerRichFeature.enabledInBuild
-    /// #1994: what the automatic save did under an answer, and the one-time notice at the account's first
-    /// (`G2CAutosaveNoticeEnabled`; nil unless `G2CAnswerRichEnabled` is on too).
-    @State private var autosaveNotice: LioAutosaveNotice?
     @State private var feedbackDetails: FeedbackDetails?
     /// #1748: the account's in-app location choice, when the build asks for it (`G2CLocationConsentEnabled`).
     @State private var locationConsent: LioLocationConsent?
@@ -187,7 +182,6 @@ public struct LioHome<MenuContent: View>: View {
                 tripHistory: LioTripHistoryClient? = nil,
                 memoryActions: LioMemoryActionsClient? = nil,
                 memoryConsent: LioMemoryConsentClient? = nil,
-                tripUndo: LioTripUndoClient? = nil,
                 savedMemory: AnyView? = nil,
                 recordedMap: (@MainActor (StructuredTripDocument) -> AnyView)? = nil,
                 session: LioSessionAvailability? = nil,
@@ -248,9 +242,6 @@ public struct LioHome<MenuContent: View>: View {
             }, isCurrent: toolsSessionIsCurrent) : nil)
         _consent = State(initialValue: LioConsentFeature.enabledInBuild ? LioConsent(
             store: messageDirectory.map { LioConsentStore(directory: LioConsentStore.storageDirectory(inMessageDirectory: $0)) }) : nil)
-        _autosaveNotice = State(initialValue: LioAutosaveNoticeFeature.activeInBuild
-            ? LioAutosaveNotice(store: LioAutosaveNoticeStore(tripHome: tripHomeStore)) : nil)
-        _autosaveUndo = State(initialValue: LioAutosaveUndoFeature.activeInBuild ? tripUndo.map { LioAutosaveUndo(client: $0) } : nil)
         let savedPlansModel = LioSavedPlansModel(store: plans)
         _savedPlans = State(initialValue: savedPlansModel)
         let initialTab = LioLandingTab.initial(trip: LioLandingTab.trip(store: tripHomeStore, plans: savedPlansModel.plans))
@@ -282,25 +273,6 @@ public struct LioHome<MenuContent: View>: View {
     private var tripPlan: LioTripPlan? {
         if chatID == chatLibrary?.currentID { return defaultTripPlan }
         return selectedChat?.trips?.plan
-    }
-
-    /// #1994: the one answer that carries the notice, in case more than one receipt is marked as the first.
-    private var autosaveNoticeTurnID: Data? {
-        conversation.turns.first { $0.tripReceipt?.isFirstSave == true }?.id
-    }
-
-    /// #1994: the Undo button of a receipt. The server decides; once it has answered for good the timeline and the trip are
-    /// read again through the readers the App already has, so the line and the plan show what the server says.
-    private func startAutosaveUndo(_ receipt: LioTimelineWire.TripReceipt) {
-        guard let autosaveUndo, autosaveUndo.offers(receipt, at: .now) else { return }
-        let id = conversation.conversationID
-        Task {
-            await autosaveUndo.undo(receipt, conversationID: id) {
-                await conversation.refreshTimeline()
-                await tripPlan?.reload(for: latestTripCard)
-                tripListRevision += 1
-            }
-        }
     }
 
     private var latestTripCard: LioTripCard? {
@@ -637,6 +609,7 @@ public struct LioHome<MenuContent: View>: View {
                     guard let journeyClient, journeyRead.shown else { return }
                     await journeySource.refresh(client: journeyClient, session: journeyRead.session)
                 }
+                .environment(\.lioJourneyStore, journeySource.environmentStore(client: journeyClient))
         } else {
             LioTripsView(itineraries: conversation.itineraries, language: language, library: tripLibrary,
                          tripPlan: tripPlan, currentPlan: tripPlan?.current(for: tripCard),
@@ -1692,12 +1665,6 @@ public struct LioHome<MenuContent: View>: View {
                                        ask: { chip in _ = sendQuestion(chip.label, chipTicket: chip.ticket) })
                 }
             }
-            // #1994: receipt under the answer or inside the redesigned saved itinerary card.
-            if let receipt = turn.tripReceipt, !redesignTripFlags[.seal] || receipt.tripID == nil
-                || receipt.tripID != turn.itinerary?.id
-                || (entering.contains(LioEntranceKey(turn: turn.id, part: .card)) && !cardBodyReady(turn)) {
-                tripReceiptBlock(receipt, turnID: turn.id)
-            }
             messageStatus(turn)
             if conversation.pausedIDs.contains(turn.id) { pausedReadsRow }
             if answerShown(turn) {
@@ -1777,9 +1744,6 @@ public struct LioHome<MenuContent: View>: View {
                         }
                         LioChatTripCard(title: itinerary.title, days: itinerary.days.count,
                                         dates: itinerary.days.compactMap(\.date), language: language,
-                                        receipt: turn.tripReceipt.flatMap {
-                                            $0.tripID == itinerary.id ? tripReceiptBlock($0, turnID: turn.id) : nil
-                                        },
                                         animateSeal: fresh && celebrate) {
                             existingCard
                         }
@@ -1787,13 +1751,6 @@ public struct LioHome<MenuContent: View>: View {
                 }
             }
         }
-    }
-
-    private func tripReceiptBlock(_ receipt: LioTimelineWire.TripReceipt, turnID: Data) -> LioTripReceiptBlock {
-        LioTripReceiptBlock(receipt: receipt, language: language,
-                            showsNotice: turnID == autosaveNoticeTurnID && autosaveNotice?.shows(for: receipt) == true,
-                            gotIt: { autosaveNotice?.acknowledge() },
-                            undo: autosaveUndo, startUndo: startAutosaveUndo)
     }
 
     @ViewBuilder

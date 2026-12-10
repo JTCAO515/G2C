@@ -87,6 +87,10 @@ public enum JourneyV1 {
         /// `user` (touches a point the traveler placed), `tombstone` (adds back a deleted place), or a mark this
         /// build does not know (kept, shown as nothing).
         public let marks: [String]
+        /// `replace_item`: the item the new one replaces (the server sends it beside `item`).
+        public var replaced: String? = nil
+        /// `add_day` / `remove_day`: the day added or removed.
+        public var day: Int? = nil
     }
 
     public struct ProposalOp: Sendable, Equatable {
@@ -238,6 +242,8 @@ public enum JourneyV1 {
         case null
         case bool(Bool)
         case int(Int)
+        /// A JSON number that is not an integer (a coordinate), kept as the exact token it was read as.
+        case number(String)
         case string(String)
         case array([Value])
         case object([String: Value])
@@ -254,8 +260,7 @@ public enum JourneyV1 {
             case .boolean(let flag): self = .bool(flag)
             case .string(let text): self = .string(text)
             case .number(let token):
-                guard let number = Int(token), String(number) == token else { throw TripFailure.invalidResponse }
-                self = .int(number)
+                if let number = Int(token), String(number) == token { self = .int(number) } else { self = .number(token) }
             case .array(let values): self = .array(try values.map(Value.init))
             case .object(let values): self = .object(try values.mapValues(Value.init))
             }
@@ -269,6 +274,7 @@ public enum JourneyV1 {
             case .null: return "null"
             case .bool(let flag): return flag ? "true" : "false"
             case .int(let number): return String(number)
+            case .number(let token): return token
             case .string(let value): return quote(value)
             case .array(let values): return "[" + values.map(\.text).joined(separator: ",") + "]"
             case .object(let values):
@@ -507,9 +513,12 @@ public enum JourneyV1 {
         let marks = try row["marks"].map { try $0.elements().compactMap { try? $0.text() } } ?? []
         var cleared = false
         if let value = row["time_cleared"], case .boolean(let flag) = value { cleared = flag }
+        // `replaced` and `day` are read leniently: an odd value is left out, never fails the page.
+        let day: Int? = row["day"].flatMap { try? count($0) }
         return DiffEntry(op: try count(row.required("op")), kind: try row.required("kind").text(),
                          item: try optionalText(row, "item"), beforeJSON: json(row["before"]),
-                         afterJSON: json(row["after"]), timeCleared: cleared, marks: marks)
+                         afterJSON: json(row["after"]), timeCleared: cleared, marks: marks,
+                         replaced: (try? optionalText(row, "replaced")) ?? nil, day: day)
     }
 
     private static func readProposal(_ raw: StrictJSONValue) throws -> Proposal {
