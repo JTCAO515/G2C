@@ -136,6 +136,38 @@ class Rules(unittest.TestCase):
         blue_unnamed = reminders.Alert(**{**blue.__dict__, 'supersedes': ()})
         self.assertEqual(weather(rich('2026-12-11'), {POINT: (yellow, blue_unnamed)}.get), ())
 
+    def test_another_senders_word_on_the_kind_leaves_the_alert_standing(self):
+        """Re-review P1: provincial, city and district alerts come back together for one point."""
+        yellow, = alerts('yellow_rainstorm')
+        cancel, = alerts('cancelled')
+        later = yellow.issued_at + timedelta(hours=1)
+        city = dict(sender='另一家气象台', issued_at=later)
+        own = reminders.Alert(**{**cancel.__dict__, **city, 'supersedes': ('city-old',)})   # cancels its own
+        city_old = reminders.Alert(**{**yellow.__dict__, 'id': 'city-old', 'sender': '另一家气象台'})
+        blue = reminders.Alert(**{**yellow.__dict__, **city, 'id': 'city-blue', 'color': 'blue'})
+        unnamed = reminders.Alert(**{**cancel.__dict__, **city, 'supersedes': ()})
+        for others in ((own, city_old), (blue,), (unnamed,)):
+            found = weather(rich('2026-12-11'), {POINT: (yellow, *others)}.get)
+            self.assertEqual([dict(t.facts)['alert_id'] for t in found], [yellow.id], others)
+
+    def test_one_card_a_kind_the_most_severe_colour_whatever_the_order(self):
+        yellow, = alerts('yellow_rainstorm')
+        orange = reminders.Alert(**{**yellow.__dict__, 'id': 'orange', 'sender': '另一家气象台', 'color': 'orange'})
+        blue_same_time = reminders.Alert(**{**yellow.__dict__, 'id': 'z-blue', 'color': 'blue', 'message_type': 'update'})
+        for found in ((yellow, orange), (orange, yellow)):
+            cards = weather(rich('2026-12-11'), {POINT: found}.get)
+            self.assertEqual([dict(t.facts)['alert_id'] for t in cards], ['orange'])
+        for found in ((yellow, blue_same_time), (blue_same_time, yellow)):   # same issue time: the id orders them
+            self.assertEqual(weather(rich('2026-12-11'), {POINT: found}.get), ())
+
+    def test_a_later_alert_without_an_expiry_that_starts_after_the_day_leaves_it(self):
+        yellow, = alerts('yellow_rainstorm')
+        open_ended = reminders.Alert(**{**yellow.__dict__, 'id': 'open', 'color': 'blue', 'expires_at': None,
+                                        'issued_at': yellow.issued_at + timedelta(hours=1),
+                                        'starts_at': datetime.fromisoformat('2026-12-13T00:00+08:00')})
+        found = weather(rich('2026-12-11'), {POINT: (yellow, open_ended)}.get)
+        self.assertEqual([dict(t.facts)['alert_id'] for t in found], [yellow.id])
+
     def test_another_kind_or_an_older_alert_on_another_day_stands(self):
         yellow, = alerts('yellow_rainstorm')   # 12-11 06:00 to 12-12 08:00
         gale = reminders.Alert(**{**yellow.__dict__, 'id': 'gale', 'event_code': '1006', 'event_name': '大风',

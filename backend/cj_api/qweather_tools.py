@@ -186,7 +186,8 @@ class MonthlyCap:
     and the trip reminder's together. QWeather bills after use and does not stop when the free 50,000 a month are
     used, so the count (`PluginCalls.reserve_month`, kept in the relay's weather.sqlite) is committed right before each
     call is sent (`qweather:dispatch`), after the account's own count; at the cap nothing is sent (429 quota_exceeded)
-    and one audit line says so for the month. Every call logs the month's count; `month_usage(OPERATION)` reads it."""
+    and one audit line says so for the month. Every call logs the month's count; `month_usage()` reads it. A call refused
+    at the cap has already counted against the account's day (as any refused dispatch does); nothing is sent."""
     OPERATION = 'qweather:month'
     LIMIT = 40_000
 
