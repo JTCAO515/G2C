@@ -10,6 +10,13 @@ usage: s-signin-hk.py readback                 read-only, no lock. Step 0 and ev
                                                pg_hba (file rules), sign-in row counts, sign-in names in the three
                                                env files (counts only), role-login markers, worker memory (cgroup
                                                v1), retention timer, the image's common-password list (source kind)
+       s-signin-hk.py pool-memory [--single SUBJECT]
+                                               read-only, no lock (#3019): Memory rows of the formal pool accounts
+                                               (common.env CJ_SIGNIN_POOL_SUBJECTS_JSON), counts only: items by status
+                                               (a Lio suggestion is an item with status candidate), extraction jobs by
+                                               state, suggestion decisions by operation, accounts with any row. With
+                                               --single, one pool subject (refused unless on the roster; JT's own
+                                               account, say) is counted apart from the others; it is never printed
        s-signin-hk.py egress                   read-only: DNS, TCP and TLS from the running worker to the three
                                                sign-in hosts on 443
        s-signin-hk.py keycheck                 read-only: a throw-away container of compose.env's image loads
@@ -48,6 +55,7 @@ ROLES = {'cj_signin_worker': 'CJ_SIGNIN_WORKER_URI', 'cj_signin_admin': 'CJ_SIGN
 # The worker.env switch under which the worker connects as the role: `close` refuses while it is there (v4 P2-5).
 GATES = {'cj_signin_worker': 'CJ_FORMAL_SIGNIN_METHODS', 'cj_signin_admin': 'CJ_SIGNIN_ADMIN_ENABLED'}
 MODES = {'readback': 0, 'egress': 0, 'keycheck': 0, 'hba-add': 1, 'hba-remove': 1, 'open': 1, 'close': 1}
+POOL_SUBJECT = re.compile(r'm4-synthetic-demo-[a-z0-9]{12}')   # deploy/hk/plugin_roster.py POOL_SUBJECT
 
 # Runs on the Hong Kong host (python3; kept to 3.6). TOOL_SOURCE is put in front by program().
 HOST = r'''
@@ -68,7 +76,8 @@ NAMES=%(names)r
 EGRESS=('appleid.apple.com','www.googleapis.com','dm.ap-southeast-1.aliyuncs.com')
 OWNER=(10001,10001);LIMIT=65536
 mode=sys.argv[1];role=sys.argv[2] if len(sys.argv)>2 else None
-assert (mode in('readback','egress','keycheck') and role is None) or (mode in('hba-add','hba-remove','open','close') and role in ROLES),'bad argument'
+POOL_RE=re.compile(r'm4-synthetic-demo-[a-z0-9]{12}')
+assert (mode in('readback','egress','keycheck') and role is None) or (mode in('hba-add','hba-remove','open','close') and role in ROLES) or (mode=='pool-memory' and (role is None or POOL_RE.fullmatch(role))),'bad argument'
 digest=lambda b:hashlib.sha256(b).hexdigest()
 def sh(argv,data=None,timeout=120):
     r=subprocess.run(argv,cwd=str(R),input=data,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout)
@@ -190,6 +199,22 @@ if mode=='readback':
                 # temporary files of an `open` that was killed (they may hold the connection line): names only
                 leftover=sorted(p.name for g in ('.worker.env.signin*','.common.env.roster*','.api.env.roster*','.worker.env.roster*') for p in R.glob(g)))
     print(json.dumps(report,sort_keys=True));sys.exit(0)
+def pool_roster(raw):
+    """(present, subjects) of common.env's CJ_SIGNIN_POOL_SUBJECTS_JSON; a malformed roster is refused, never shown."""
+    found=[l.split(b'=',1)[1] for l in raw.split(b'\n') if b'=' in l and l.split(b'=',1)[0].strip()==b'CJ_SIGNIN_POOL_SUBJECTS_JSON']
+    assert len(found)<=1,'CJ_SIGNIN_POOL_SUBJECTS_JSON appears more than once in common.env'
+    if not found:return False,[]
+    try:pool=json.loads(found[0].decode('utf8'))
+    except (ValueError,UnicodeError):raise AssertionError('the pool roster in common.env is not JSON') from None
+    assert (isinstance(pool,list) and len(pool)<=256 and len(set(pool))==len(pool)
+            and all(isinstance(s,str) and POOL_RE.fullmatch(s) for s in pool)),'the pool roster in common.env is malformed'
+    return True,pool
+if mode=='pool-memory':
+    # #3019: counts only; the single subject (role) is checked against the roster here and in the tool, never printed.
+    present,pool=pool_roster(COMMON.read_bytes())
+    assert role is None or role in pool,'--single: that subject is not in the pool roster'
+    print(json.dumps(dict(roster_present=present,**db({'action':'pool_memory','subjects':pool,'single':role})),sort_keys=True))
+    sys.exit(0)
 if mode=='egress':
     ok,got=egress();print(json.dumps(dict(ok=ok,hosts=got),sort_keys=True))
     sys.exit(0 if ok else 'egress check failed')
@@ -386,6 +411,17 @@ NAMES = frozenset({'CJ_FORMAL_SIGNIN_METHODS', 'CJ_FORMAL_SIGNIN_ADMISSION', 'CJ
 
 
 def main(argv):
+    if argv[:1] == ['pool-memory']:
+        # #3019: `pool-memory` or `pool-memory --single SUBJECT`; the remote command line gets the subject alone.
+        if argv[1:] == []:
+            remote = ['pool-memory']
+        elif len(argv) == 3 and argv[1] == '--single' and POOL_SUBJECT.fullmatch(argv[2]):
+            remote = ['pool-memory', argv[2]]
+        else:
+            print(__doc__.split('usage:', 1)[1].split('ROLE is', 1)[0], file=sys.stderr)
+            return 2
+        return subprocess.run(SSH + ['timeout', '900', 'python3', '-E', '-', *remote], input=program(remote[0]).encode(),
+                              timeout=960).returncode
     if not argv or argv[0] not in MODES or len(argv) != 1 + MODES[argv[0]] \
             or (MODES[argv[0]] and argv[1] not in ROLES):
         print(__doc__.split('usage:', 1)[1].split('ROLE is', 1)[0], file=sys.stderr)

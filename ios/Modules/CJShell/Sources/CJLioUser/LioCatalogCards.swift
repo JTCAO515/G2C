@@ -9,13 +9,25 @@ enum LioCatalogCard: Equatable, Sendable {
     case ask(zh: String, gloss: String, original: String?)
     /// Show the driver.
     case driver(destinationZH: String, addressZH: String?, landmark: String?, pickupNote: String?)
-    /// An official source, opened on a tap; `observedAt` is the day it was checked (`YYYY-MM-DD`).
-    case source(title: String, url: URL, observedAt: String)
+    /// An official source, opened on a tap: who published it and when, and the day it was checked (`YYYY-MM-DD`).
+    case source(title: String, url: URL, observedAt: String, publisher: String, publishedOn: String)
     /// Numbered steps, 2–6, under the destination when there is one.
     case steps([String], destinationZH: String?)
 
     /// The catalogue's kinds, in the wire's own words.
-    enum Kind: String, CaseIterable, Sendable { case ask, driver, source, steps }
+    enum Kind: String, CaseIterable, Sendable {
+        case ask, driver, source, steps
+
+        /// The fields the catalogue has for this kind, `kind` included.
+        var fields: Set<String> {
+            switch self {
+            case .ask: ["kind", "zh", "gloss", "original"]
+            case .driver: ["kind", "destination_zh", "address_zh", "landmark", "pickup_note"]
+            case .source: ["kind", "title", "url", "observed_at", "publisher", "published_on"]
+            case .steps: ["kind", "steps", "destination_zh"]
+            }
+        }
+    }
 
     var kind: Kind {
         switch self {
@@ -49,7 +61,9 @@ enum LioCatalogCard: Equatable, Sendable {
             guard value is String else { return nil }
             return .some(text(key))
         }
-        guard let raw = object["kind"] as? String, let kind = Kind(rawValue: raw) else { return nil }
+        // A field the catalogue does not have for this kind drops the card (contracts/message/LIO-ANSWER-RICH-V2.md).
+        guard let raw = object["kind"] as? String, let kind = Kind(rawValue: raw),
+              Set(object.keys).subtracting(kind.fields).isEmpty else { return nil }
         switch kind {
         case .ask:
             guard let zh = text("zh"), let gloss = text("gloss"), let original = optional("original") else { return nil }
@@ -60,8 +74,10 @@ enum LioCatalogCard: Equatable, Sendable {
             self = .driver(destinationZH: destination, addressZH: address, landmark: landmark, pickupNote: pickup)
         case .source:
             guard let title = text("title"), let link = text("url"), let url = Self.https(link),
-                  let observed = text("observed_at"), Self.day(observed) != nil else { return nil }
-            self = .source(title: title, url: url, observedAt: observed)
+                  let observed = text("observed_at"), Self.day(observed) != nil,
+                  let publisher = text("publisher"), publisher.unicodeScalars.count <= 60,
+                  let published = text("published_on"), Self.day(published) != nil else { return nil }
+            self = .source(title: title, url: url, observedAt: observed, publisher: publisher, publishedOn: published)
         case .steps:
             guard let raw = object["steps"] as? [Any], (2...6).contains(raw.count) else { return nil }
             let steps = raw.compactMap { ($0 as? String).flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 } }
@@ -96,7 +112,8 @@ enum LioCatalogCard: Equatable, Sendable {
     /// What the full-screen card says, for the kinds shown to someone else. The traveler's own words stay off it.
     var faceContent: LioShowCardContent? {
         switch self {
-        case let .ask(zh, gloss, _): LioShowCardContent(mainZH: zh, english: [gloss])
+        // The gloss and the traveler's words are for the traveler, under the card; the other person reads `zh`.
+        case let .ask(zh, _, _): LioShowCardContent(mainZH: zh)
         case let .driver(destination, address, landmark, pickup):
             LioShowCardContent(mainZH: destination, detailsZH: [address, landmark, pickup].compactMap { $0 },
                                presentation: .driver)
@@ -130,15 +147,26 @@ enum LioCatalogCardCopy {
 
     /// "Checked on 1 Dec" / "核对于 12月1日"; the year only when it is not this one.
     static func checked(_ observedAt: String, language: LioLanguage, now: Date = .now) -> String {
-        guard let day = LioCatalogCard.day(observedAt), let year = day.year, let month = day.month, let date = day.day
-        else { return observedAt }
+        let day = dayText(observedAt, language: language, now: now)
+        return language.text("Checked on \(day)", "核对于 \(day)")
+    }
+
+    /// Who published it, and when.
+    static func published(by publisher: String, on date: String, language: LioLanguage, now: Date = .now) -> String {
+        let day = dayText(date, language: language, now: now)
+        return language.text("\(publisher) · published \(day)", "\(publisher) · \(day)发布")
+    }
+
+    private static func dayText(_ text: String, language: LioLanguage, now: Date) -> String {
+        guard let day = LioCatalogCard.day(text), let year = day.year, let month = day.month, let date = day.day
+        else { return text }
         let months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "Asia/Shanghai") ?? .current
         let thisYear = calendar.component(.year, from: now) == year
         let english = "\(date) \(months[month - 1])" + (thisYear ? "" : " \(year)")
         let chinese = (thisYear ? "" : "\(year)年") + "\(month)月\(date)日"
-        return language.text("Checked on \(english)", "核对于 \(chinese)")
+        return language.text(english, chinese)
     }
 }
 
@@ -228,7 +256,7 @@ struct LioCatalogCardView: View {
                 fullButton
             }
             .environment(\.locale, Locale(identifier: "zh-Hans"))
-        case let .source(title, url, observedAt):
+        case let .source(title, url, observedAt, publisher, publishedOn):
             Link(destination: url) {
                 HStack(alignment: .center, spacing: LioTheme.Spacing.sm) {
                     Image(systemName: "checkmark.seal").font(.title3).foregroundStyle(LioTheme.porcelain)
@@ -237,6 +265,8 @@ struct LioCatalogCardView: View {
                         Text(LioCatalogCardCopy.sourceKicker(language)).font(.caption.weight(.semibold))
                             .foregroundStyle(LioTheme.inkSecondary)
                         Text(title).font(.headline).foregroundStyle(LioTheme.porcelain)
+                        Text(LioCatalogCardCopy.published(by: publisher, on: publishedOn, language: language))
+                            .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                         Text(LioCatalogCardCopy.checked(observedAt, language: language)).font(.footnote)
                             .foregroundStyle(LioTheme.inkSecondary)
                     }

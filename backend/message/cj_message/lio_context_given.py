@@ -1,7 +1,8 @@
 """Which earlier messages a RUN really handed a model, as original text (P-3 follow-up, #2643; CJ_LIO_MEMORY_MASK).
 
-P-3 withholds an earlier reply once a stopped item's origin or an erased original sits before it in the conversation
-(`cj_api.lio_memory_mask`, the "cutoff"), because the reply may repeat the traveler's words it saw. A reply written after
+P-3 withholds an earlier reply once a stopped item's origin or an erased original sits before it in the conversation,
+or was taken before it in another conversation of the account (`cj_api.lio_memory_mask`, the "cutoffs"), because the
+reply may repeat the traveler's words it saw. A reply written after
 the stop saw a placeholder, and one far past the origin never saw it at all, yet both stay withheld forever. This record
 lets the mask ask what each reply really saw instead.
 
