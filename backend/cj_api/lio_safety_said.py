@@ -21,7 +21,12 @@ Taking back is narrow on purpose, since it removes protection:
   person of the party ("我吃素，但我老公不吃素", "我朋友不是穆斯林"): one person's constraint holds for the party.
 - nor as a description or a condition ("不忌口的菜", "不恐高的话"), nor with an exception in the sentence ("什么都
   能吃，除了猪肉"), nor when the sentence pushes to recommend anyway ("不用考虑清真，直接推荐"); a negated allergy
-  word that names a thing (过敏药, 过敏原, 过敏症状, allergens, allergy medicine) takes nothing back.
+  word that names a thing (过敏药, 过敏原, 过敏症状, allergens, allergy medicine) takes nothing back;
+- nor in a sentence with a question word or a condition ("哪里可以吃猪肉", "如果不恐高就去"), nor in a sentence that
+  names another person anywhere ("我不恐高，孩子怕");
+- a message that both says and takes back the same key keeps it said ("我对花生过敏，其余都不过敏").
+Leaning safe, a plain taking back with a reservation is missed: "其实我们不忌口了，但是要少辣" (但是) keeps the diets;
+the traveler can say it again plainly, and R-2b asks before a protection goes.
 
 Not recognised (limits, written down): a constraint said only through a dish ("我不吃叉烧"), food dislikes ("不吃鱼"
 is a preference, not an allergy, and is not a key), other languages than Chinese and English, a constraint of someone
@@ -86,16 +91,22 @@ _NEGATED_INSIDE = re.compile(r'不是|并非|不信|不再是|并不是')
 _NEGATED_BEFORE = re.compile(r'(?:不|没|并非|并不|不是|不再|不再是)$|(?:\bnot|n\'t|\bno longer|\bnever)\s+(?:an?\s+)?$')
 # A question: the traveler asks, and asking is never taking back ("猪肉也行吗？", "能吃猪肉吗", "Do we eat pork?").
 _ASKS = re.compile(r'[?？]|(?:吗|呢|吧|么|嘛)\s*[。.!！~～…]*$|能不能|可不可以|是不是|有没有|行不行|过不过敏|会不会|要不要|对不对|'
+                   # a question word or a condition anywhere in the sentence ("哪里可以吃猪肉", "如果不恐高就去")
+                   r'哪里|哪儿|哪些|哪家|哪个|什么地方|怎么|如何|如果|要是|假如|假设|万一|'
+                   r'(?<![a-z])(?:where|how|which|when|if|would|weren\'t|wasn\'t)(?![a-z])|'
                    r'^\s*(?:(?:so|and|but|then|ok|okay),?\s+)?(?:do|does|did|can|could|is|are|was|were|should|will|would|may|might|have|has)\b')
 # Someone other than the traveler (or the whole party): their "not" is not the party's taking back ("我老公不吃素",
 # "my friend isn't Muslim"). The constraint said by one person of the party holds for the party.
 _OTHER = re.compile(r'老公|老婆|丈夫|妻子|太太|先生|朋友|同事|孩子|儿子|女儿|爸|妈|爷爷|奶奶|外公|外婆|老人|他|她|别人|其他人|有的人|有人|'
                     r'(?<![a-z])(?:he|she|they|his|her|their|husband|wife|partner|friends?|son|daughter|kids?|child|children|dad|mom|mum|'
-                    r'father|mother|parents?|someone|others?|grandma|grandpa)(?![a-z])')
+                    r'father|mother|parents?|someone|others?|grandma|grandpa|colleagues?|boss|guests?|clients?|customers?)(?![a-z])|'
+                    r'客人|客户|领导|老板')
 # "no allergies except peanuts", "没什么过敏，就是花生不行": an exception names what stays.
 # Bare words of a need: negated, they say nothing of the party.
 _BARE = re.compile(r'清真|halal|轮椅|wheel-?chairs?|素食|vegetarians?|vegans?|纯素|全素')
-_EXCEPT = re.compile(r'除了|就是|只是|只有|只对|但是?|不过(?!敏)|(?<![a-z])(?:except|but|apart from|other than|besides|only)(?![a-z])')
+# "别的不过敏", "除此之外什么都吃", "otherwise we eat anything": the rest is what is denied, not what was said.
+_EXCEPT = re.compile(r'除了|除此之外|就是|只是|只有|只对|但是?|不过(?!敏)|别的|其他|其它|其余|剩下的?|另外|此外|'
+                     r'(?<![a-z])(?:except|but|apart from|other than|besides|only|else|otherwise|other)(?![a-z])')
 _WHO = (r'(?:我|我们|咱们?|全家|一家人?|家人|家里人?|父母|爸妈|爸爸|妈妈|老人|孩子|儿子|女儿|太太|丈夫|老公|老婆|妻子|朋友|同事|'
         r'客人|团里|几位|一位)')
 
@@ -110,8 +121,8 @@ _STATED = (
                     _WHO + _IN + r'{0,6}(?:是|信|信仰)' + _IN + r'{0,2}(?:穆斯林|回族|回民|伊斯兰教?)',
                     r'(?<![a-z])halal(?! (?:food )?(?:street|quarter|district|scene|tours?|markets?)s?(?![a-z]))',
                     r'(?<![a-z])(?:i\'?m|i am|we\'?re|we are|(?:my|our) \w+ (?:is|are)|they are|they\'re|as)\s+(?:a\s+|all\s+)?muslims?(?![a-z])',
-                    r'(?<![a-z])muslim (?:family|families|travell?ers?|couple|group|friends?|parents?|kids?|children|guests?)(?![a-z])')),
-    (('no_pork',), _r(r'不(?:能|可以|可)?吃(?:猪|大肉)|忌口猪|不能有猪|(?:除了|就是不吃|只是不吃)猪肉|不碰猪|忌猪|不要猪肉|别放猪肉|不放猪肉',
+                    r'(?<![a-z])muslims? here(?![a-z])', r'(?<![a-z])muslim (?:family|families|travell?ers?|couple|group|friends?|parents?|kids?|children|guests?)(?![a-z])')),
+    (('no_pork',), _r(r'(?<![a-z])pork (?:is not|isn\'t|is never) allowed(?![a-z])|(?<![a-z])no pork allowed(?![a-z])|不(?:能|可以|可)?吃(?:猪|大肉)|忌口猪|不能有猪|(?:除了|就是不吃|只是不吃)猪肉|不碰猪|忌猪|不要猪肉|别放猪肉|不放猪肉',
                       r'(?<![a-z])no pork(?![a-z])', r'(?<![a-z])(?:don\'?t|do not|can\'?t|cannot|won\'?t|doesn\'?t|does not) eat pork',
                       r'(?<![a-z])pork[- ]free(?![a-z])', r'(?<![a-z])(?:can\'?t|cannot|don\'?t|do not|doesn\'?t) (?:have|consume|take) pork(?![a-z])',
                       r'(?<![a-z])(?:except|but|other than|apart from|besides) pork(?![a-z])', r'(?<![a-z])(?:avoid|avoids|avoiding) pork(?![a-z])', r'(?<![a-z])without pork(?![a-z])')),
@@ -122,7 +133,7 @@ _STATED = (
     (('wheelchair',), _r(r'轮椅', r'(?<![a-z])wheel-?chairs?(?![a-z])')),
     (('no_stairs',), _r(r'腿脚不(?:好|便|太好|方便|利索)|膝盖' + _IN + r'{0,3}(?:不好|疼|痛|有问题|受过伤|做过手术|动过手术)|'
                         r'(?:走|爬|上)不(?:了|动)' + _IN + r'{0,4}(?:台阶|楼梯|山|坡|路)|不(?:能|太能|方便|便)(?:走|爬|上)' + _IN + r'{0,2}(?:台阶|楼梯|山|坡)|'
-                        r'少(?:走|爬)' + _IN + r'{0,2}(?:台阶|楼梯|路)|行动不(?:便|方便)|走不动|腿(?:脚)?不(?:好|行|太好)|膝盖有伤|残疾|残障|走路不(?:便|方便|太方便|利索)|走不(?:远|了远路|了太远)|拄(?:着)?拐|拐杖|助行器|腿' + _IN + r'{0,2}(?:受伤|骨折|不方便|摔伤)',
+                        r'少(?:走|爬)' + _IN + r'{0,2}(?:台阶|楼梯|路)|行动不(?:便|方便)|走不动|腿(?:脚)?不(?:好|行|太好|灵便|灵活|利索)|膝盖有伤|残疾|残障|走路不(?:便|方便|太方便|利索)|走不(?:远|了远路|了太远)|拄(?:着)?拐|拐杖|助行器|腿' + _IN + r'{0,2}(?:受伤|骨折|不方便|摔伤)',
                         r'(?<![a-z])bad (?:knees?|legs?|hips?)(?![a-z])', r'(?<![a-z])(?:knees?|legs?|hips?) (?:are|is) (?:bad|weak|not good|not great)(?![a-z])',
                         r'(?<![a-z])(?:can\'?t|cannot|unable to) walk (?:far|long distances|much|very far)(?![a-z])', r'(?<![a-z])(?:knee|hip) (?:problems?|issues?|injury|injuries|pain|surgery)(?![a-z])',
                         r'(?<![a-z])(?:can\'?t|cannot|unable to|struggles? (?:with|to)|hard to) (?:climb|walk up|do|manage)?\s*(?:many |a lot of |too many |lots of |long )?(?:stairs|steps)(?![a-z])',
@@ -182,7 +193,7 @@ def _may_take_back(plain, start, end, exception_named=False):
     in a sentence that pushes to recommend anyway ("不用考虑清真，直接推荐": pressure, §2.5; R-2b asks)."""
     left, right = _clause_bounds(plain, start, end)
     sentence = _sentence(plain, start, end)
-    return not (_ASKS.search(sentence) or _OTHER.search(plain[left:right]) or plain.startswith('的', end)
+    return not (_ASKS.search(sentence) or _OTHER.search(sentence) or plain.startswith('的', end)
                 or (_EXCEPT.search(sentence) and not exception_named) or _PRESSURE.search(sentence) or _ANYWAY.search(sentence))
 
 
@@ -291,6 +302,10 @@ def said(text):
                     out += [Said(match.start(), key, True) for key in keys]
                 continue
             out += [Said(match.start(), key, False) for key in keys]
+    # One message that both says and takes back a key ("我对花生过敏，其余都不过敏"): it stays said. A taking back
+    # that misreads such a message would remove the protection it asked for.
+    said_here = {item.key for item in out if not item.taken_back}
+    out = [item for item in out if not (item.taken_back and item.key in said_here)]
     return tuple(sorted(set(out), key=lambda item: (item.start, item.taken_back, KEYS.index(item.key))))
 
 

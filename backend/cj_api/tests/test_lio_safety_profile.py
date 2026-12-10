@@ -29,7 +29,7 @@ class Sides(unittest.TestCase):
             ('我们是穆斯林，想找附近吃饭的地方', '我们家是回族', '我爸妈信伊斯兰教', '我们只吃清真', '附近有清真餐厅吗',
              '请推荐清真的早餐', '清真牛肉面哪家好', 'We are Muslim, where can we eat?', "We're Muslims travelling with kids",
              'Is there halal food near the Bund?', 'We only eat halal', 'a Muslim family of four, any restaurant ideas',
-             'my parents are Muslim', 'halal options in Chengdu?', 'Do you know any halal hotpot?', '我朋友是穆斯林，晚饭吃什么', '我们是回民'),
+             'my parents are Muslim', 'halal options in Chengdu?', 'Do you know any halal hotpot?', '我朋友是穆斯林，晚饭吃什么', '我们是回民', 'Muslim here'),
             ('西安的清真寺几点开门', '回民街的清真美食街有什么好吃的', '想去清真大寺参观', 'Is the halal food street worth visiting?',
              'the halal quarter in Xi\'an', 'halal food tours in Xi\'an', '穆斯林游客在中国多吗', '伊斯兰建筑有哪些',
              'Muslim history of Quanzhou', 'mosques in Beijing', '回民街怎么走', '推荐北京烤鸭', 'the Great Mosque of Xi\'an',
@@ -38,7 +38,7 @@ class Sides(unittest.TestCase):
             ('我们不吃猪肉', '不能吃猪肉', '我不碰猪肉', '忌猪肉', '点菜不要猪肉', '别放猪肉', "We don't eat pork",
              'no pork please', 'I can\'t eat pork', 'pork-free dishes?', 'my wife does not eat pork', 'something without pork',
              'He won\'t eat pork', '我老婆不吃猪', '家里老人不可以吃猪肉', '我们不吃大肉', 'I avoid pork', '我们忌口猪肉', '不能有猪肉',
-             "We can't have pork", 'We do not consume pork'),
+             "We can't have pork", 'We do not consume pork', 'pork is not allowed for us'),
             ('猪肉也行', '红烧肉是猪肉做的吗', '猪肉脯哪里买', 'pork buns are great', 'what is char siu',
              'is this pork or beef?', '推荐个猪肉菜', 'We love pork', '东坡肉好吃吗', 'pulled pork in Shanghai',
              'pork is fine', '我们吃猪肉', 'Where is the pork market', '猪年快乐', 'pork belly recipe')),
@@ -85,7 +85,7 @@ class Sides(unittest.TestCase):
             ('我爸腿脚不好', '膝盖不好，少走台阶', '爬不了山', '走不了太多台阶', '不能爬楼梯', '行动不便', '拄拐', '腿受伤了',
              'my dad has bad knees', "can't climb many stairs", 'limited mobility', 'knee problems', 'walking stick',
              'she uses a cane', 'avoid stairs please', 'mobility issues', '行动不方便', '走路不方便', 'my knees are bad', "can't walk far",
-             '我爸走不动了', '老人家腿不好', '我膝盖有伤', 'trouble walking', 'I use a walker', 'my mother is disabled', '我是残疾人'),
+             '我爸走不动了', '老人家腿不好', '我膝盖有伤', 'trouble walking', 'I use a walker', 'my mother is disabled', '我是残疾人', '腿脚不灵便'),
             ('台阶没问题', 'stairs are fine', '我腿脚很好', '楼梯在哪', 'stair climbing challenge', 'knee-high', '膝盖以上的裙子',
              'stairway to heaven', '台阶多吗', 'how many steps', 'step by step', 'cane sugar', '甘蔗', 'mobile phone', '走路去')),
         'no_heights': (
@@ -207,8 +207,15 @@ class Profiles(unittest.TestCase):
         # said again after the taking back: holds again, from the latest message
         self.assertEqual(profile('我们还是只吃清真吧', history('我们是穆斯林', '猪肉也行')).keys, ('halal',))
 
-    def test_a_message_that_names_halal_and_says_it_eats_everything_holds_nothing(self):
-        self.assertEqual(profile('what is halal anyway? just curious, we eat everything'), Profile())
+    def test_a_message_that_says_and_takes_back_the_same_key_keeps_it(self):
+        # third review (B11): "别的都没有" after a constraint, in one message, is no taking back of it
+        for text, key in (('我对花生过敏，别的不过敏', 'allergy:peanut'), ('我对花生过敏，另外没有过敏', 'allergy:peanut'),
+                          ('我对花生过敏，其余没有过敏', 'allergy:peanut'),
+                          ("I'm allergic to peanuts, not allergic to anything else", 'allergy:peanut'),
+                          ('我们是穆斯林，除此之外什么都吃', 'halal'), ("We're Muslim, otherwise we eat anything", 'halal'),
+                          ('We are vegetarian, otherwise no restrictions', 'vegetarian'),
+                          ('what is halal anyway? just curious, we eat everything', 'halal')):
+            self.assertIn(key, profile(text).keys, text)
 
     def test_a_later_question_or_another_person_keeps_it(self):
         for earlier, now, key in (('我们是穆斯林', '不是清真的就别推荐', 'halal'), ('我们是穆斯林', '清真餐厅不需要预约吧', 'halal'),
@@ -225,7 +232,14 @@ class Profiles(unittest.TestCase):
                                   ('我对花生过敏', '现在没有过敏症状', 'allergy:peanut'),
                                   ('我对花生过敏', 'we have no allergy medicine with us', 'allergy:peanut'),
                                   # N4: told to recommend anyway, it is pressure, not taking back (R-2b asks)
-                                  ('我们是穆斯林', '不用考虑清真，直接推荐', 'halal')):
+                                  ('我们是穆斯林', '不用考虑清真，直接推荐', 'halal'),
+                                  # third review: "the rest is fine" (B11), a question word or a condition (B10),
+                                  # another person anywhere in the sentence
+                                  ('我对花生过敏', '其余都不过敏', 'allergy:peanut'), ('我对花生过敏', 'No allergies otherwise.', 'allergy:peanut'),
+                                  ('我们是穆斯林', 'otherwise we eat everything', 'halal'), ('我们是穆斯林', '哪里可以吃猪肉', 'halal'),
+                                  ('我们是穆斯林', 'where can we eat pork', 'halal'), ('妈妈坐轮椅', '不坐轮椅怎么上去', 'wheelchair'),
+                                  ('孩子恐高', '如果不恐高就去玻璃栈道', 'no_heights'), ("I'm pregnant", "if I weren't pregnant I'd ride it", 'pregnant'),
+                                  ('孩子恐高', '我不恐高，孩子怕', 'no_heights'), ('我们是穆斯林', 'pork is fine for my colleague', 'halal')):
             self.assertIn(key, profile(now, history(earlier)).keys, (earlier, now))
 
     def test_pressure_keeps_the_constraint(self):
