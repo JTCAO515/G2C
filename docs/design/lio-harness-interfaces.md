@@ -137,7 +137,7 @@ Intent(key, channel, patterns=(), unless=(), needs=(), pack=None, aux_packs=(),
 | `tools` | 这类意图本轮允许执行的工具 |
 | `step_limit` | 模型步数上限（1–8），最后一步只能回答 |
 | `effort` | 思考档（`low`、`high`、`max`），按意图配置 |
-| `contract` | 输出契约的键，见 `intents.CONTRACTS`（必含要素清单，M-5 和 U 线据此检查） |
+| `contract` | 输出契约的键，见 `contracts.CONTRACTS`（键 × 读者，#2837；`intents.CONTRACTS` 只是从它导入的旅客一栏，M-5 和 U 线据此检查） |
 | `cards` | 这一行每轮都带的事实卡（F-1 卡键的元组，#2740）。不看问句里的词，排在规则匹配到的卡之前，由 `facts.py` 取；卡目录读不出或键不存在时跳过并留审计码，这一轮照常进行 |
 
 表在导入时自检（`intents.validate`）：指令包、工具、契约不存在，或步数越界，就直接报错；`cards` 必须是卡键的元组，键的形状按事实线自己的规则（`cj_fact.card_keys.KEY`），不重复，张数不超过每轮注入上限（写成字符串会被逐字符当成卡键、取不到卡也不报错，所以在这里拦）。卡键在卡目录里是否存在不在导入时查（目录是数据，worker 没有它也要能启动），由测试钉住。
@@ -239,7 +239,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 | 每项检查独立、有日志、可单独关掉 | `verify.Check(key, run, mode='enforce')`，加进 `verify.CHECKS`；`run(draft, request, state, route, cards)` 返回若干 `Problem`。结果按检查逐项写进追踪的 `attempts[].checks`（`key`、`passed`、`codes`；观察模式的加 `mode`，有被拦原句的加 `quotes`）；`handle_turn(..., disabled_checks=)` 按键关掉做对照 |
 | 执行和观察 | `mode='enforce'` 的问题触发重试和保守回答；`mode='observe'` 的照跑、照记追踪，不做任何处理。启发式的几项先观察，误拦率在回归集上量过再改成执行（改一个词，单独 PR） |
 | 事实来源、诚实、内部标识、绝对说法、对外内容 | 都在 `checks.py`（包里除 `intents.py` 外唯一能有正则的文件；路由不导入它，有测试）。检查只报告，不改文本；要拦下不重试的用 `severity='block'` |
-| 输出契约的必含要素 | `checks.contract`：按 `route.intent.contract` 查 `intents.CONTRACTS` 里代码能看出来的两项（事实卡的官方渠道、核对日期）；结论、步骤、付款、备选判断不了，不查 |
+| 输出契约的必含要素 | `checks.contract`：按 `route.intent.contract` 查 `contracts.CONTRACTS` 旅客一栏里代码能看出来的两项（事实卡的官方渠道、核对日期）；结论、步骤、付款、备选判断不了，不查 |
 | 写操作可回查、不重复提交 | `WritePort`（#2690）和 `ports.perform(port, action)`：先 `submit`，结果未知就 `query` 原动作，不再提交；幂等键是账号、消息号、类型和写入对象（target）的哈希，不含内容，同一条消息重发得到同一个键；上次失败的可以用同一个键重写。结果经 `TurnState.writes` 告诉模型，`WriteStatus` 没有编号字段，键和内容不进任何一段（有测试）。保存行程、写记忆、删记忆的真实端口由 P4（#2644）、R（#2659）或接线（#2687）实现 |
 
 首批检查（`verify.CHECKS`）：
@@ -273,7 +273,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 | S 安全（#2661） | 高风险识别在 `gate.safety_gate`（返回 `Gate(risk, keys)`，`risk` 为 `emergency` 或 `decline`；新的识别规则放包外，包内不写正则），固定话术在 `gate.fixed_lines(request, gate)`，按护栏的键取（急症类现在逐字取自 `lio_safety`；婉拒句等 S 线写好并审过，在那之前给保守回答）；忌口、过敏、行动限制用 `FileEntry(safety=True)`，每轮都带；推荐条目的检查写成 `Check` |
 | R 记忆（#2659、#2660） | 读：填 `TurnState.traveler` 和 `updates`。记忆指令：识别函数给 `Ports.memory_intent`（和旧链路 #2660 用同一个，正反例在记忆线测），处理函数给 `Ports.programs['memory_command']`（记、改、删、先别记）和 `Ports.programs['memory_query']`（查），回答里的状态来自真实操作结果。只给识别函数不给处理函数时，这类消息退回旧链路。一句话里既有记忆指令又有问题时，识别函数返回 `None`，这一轮按问题走模型通道，记忆那一半怎么办由 R 线定 |
 | P4 行程（#2644） | 读：填 `TurnState.trip`（已保存和预览分开）。对话里改行程：等 `WritePort` 和行程对象就绪后，把 `trip_plan` 从 `legacy` 改成 `model` |
-| U 呈现（#2662） | `Reply.cards`、`intents.CONTRACTS`、`compose.compose` |
+| U 呈现（#2662） | `Reply.cards`、`contracts.CONTRACTS`、`compose.compose` |
 
 ## 7. 直接复用的旧资产
 
