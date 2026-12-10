@@ -556,13 +556,13 @@ struct LioReminderCardWords: Equatable {
             switch trigger.variant {
             case "cancelled"?:
                 detail = language.text("VariFlight shows this flight as cancelled. Check with your airline.",
-                                       "飞常准显示这个航班已取消，请向航空公司核实。")
+                                       "飞常准显示这个航班已取消，请向航空公司确认。")
             case "delayed"?:
                 detail = language.text("VariFlight shows this flight as delayed. Check with your airline.",
-                                       "飞常准显示这个航班延误，请向航空公司核实。")
+                                       "飞常准显示这个航班延误，请向航空公司确认。")
             default:
                 detail = language.text("VariFlight shows a new departure time. Check with your airline.",
-                                       "飞常准显示起飞时间有变，请向航空公司核实。")
+                                       "飞常准显示起飞时间有变，请向航空公司确认。")
             }
         case .closedDay?:
             title = language.text("\(name) is closed on \(visit)", "\(name) \(visit)闭馆")

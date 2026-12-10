@@ -318,7 +318,8 @@ struct LioTravelNumberReminderTests {
                                                                         now: at("2026-12-13", 12)))
         #expect(LioReminderCardWords(trigger: record, language: .chinese).detail.contains(zh))
         #expect(LioReminderCardWords(trigger: record, language: .english).detail.contains(en))
-        #expect(!LioReminderCardWords(trigger: record, language: .chinese).detail.contains(where: \.isNumber))
+        let digits = LioReminderCardWords(trigger: record, language: .chinese).detail.filter(\.isNumber)
+        #expect(digits.isEmpty)
     }
 }
 
