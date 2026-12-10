@@ -426,6 +426,38 @@ def test_readback_stops_at_its_deadline(monkeypatch):
         tool.readback(FakeDB(clean_items(), clean_jobs()))
 
 
+def test_readback_checks_its_deadline_before_pg_kind(monkeypatch):
+    clock = iter([0.0, 0.0] + [tool.DEADLINE + 1] * 1000)   # start, first batch fetched in time, then over
+    monkeypatch.setattr(tool.time, 'monotonic', lambda: next(clock))
+    db = FakeDB(clean_items(), clean_jobs())
+    with pytest.raises(RuntimeError, match='longer than'):
+        tool.readback(db)
+    assert tool.PG_KIND not in db.log
+
+
+class ShortKind(FakeDB):
+    def __init__(self, *args, answer, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.answer = answer
+
+    def execute(self, text, params=None):
+        rows = super().execute(text, params)
+        return Rows(self.answer(rows.fetchall())) if text is tool.PG_KIND else rows
+
+
+@pytest.mark.parametrize('answer', [lambda rows: rows[:-1], lambda rows: rows + rows[-1:],
+                                    lambda rows: rows[1:] + rows[:1], lambda rows: []])
+def test_readback_refuses_pg_kind_rows_that_do_not_match_its_inputs(answer):
+    with pytest.raises(RuntimeError, match='PG_KIND answered'):
+        tool.readback(ShortKind(clean_items(), clean_jobs(), answer=answer))
+
+
+def test_the_deadline_leaves_room_for_one_fetch_and_one_pg_kind_under_the_remote_timeout():
+    remote = wrapper().REMOTE
+    assert remote[0] == 'timeout'
+    assert tool.DEADLINE + 20 + 20 < int(remote[1])          # statement_timeout is 20 s
+
+
 # --- the release-tools wrapper -------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize('argv', [['anything'], ['--sql', 'SELECT 1'], [''], ['-h']])

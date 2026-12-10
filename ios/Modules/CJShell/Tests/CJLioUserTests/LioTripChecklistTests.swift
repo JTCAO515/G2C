@@ -19,6 +19,12 @@ struct LioTripChecklistTests {
 
     private static func day(_ text: String) -> LioTripDay { LioTripDay(text)! }
 
+    /// The first day the Palace Museum rule is past its review (#2896: follows the rule's own checked date).
+    private static var palaceRuleDue: LioTripDay {
+        let rule = LioAttractionBookingRule.all.first { $0.id == "beijing.palace-museum" }!
+        return day(rule.checkedOn).adding(days: LioAttractionBookingRule.reviewDays + 1)
+    }
+
     private static func plan(_ id: String = "plan-1", start: String? = "2026-12-08",
                              days: [[(String, String?)]]) -> LioPlanSummary {
         LioPlanSummary(tripID: id, tripVersion: 1, title: "Beijing", startDate: start, undated: start == nil,
@@ -255,12 +261,14 @@ struct LioTripChecklistTests {
         // On 10 Dec the 9 Dec visit is over: the task goes.
         list = LioTripChecklist(Self.everything(Self.at("2026-12-10 10:00")))
         #expect(!list.tasks.contains { $0.key == "booking.beijing.palace-museum.2026-12-09" })
-        // A rule past its 30-day review (checked 7 Dec) shows no numbers, only the official channel.
-        var later = Self.everything(Self.at("2027-01-07 10:00"))
-        later.profile = Self.profile(arrival: "2027-01-15")
-        later.plans = [Self.plan(start: "2027-01-15", days: [[("故宫博物院", "09:00")]])]
-        let stale = try #require(LioTripChecklist(later).tasks.first { $0.key == "booking.beijing.palace-museum.2027-01-15" })
-        #expect(stale.kind == .booking(ruleID: "beijing.palace-museum", visit: Self.day("2027-01-15"),
+        // A rule past its 30-day review shows no numbers, only the official channel.
+        let due = Self.palaceRuleDue
+        let visit = due.adding(days: 8)
+        var later = Self.everything(Self.at("\(due) 10:00"))
+        later.profile = Self.profile(arrival: visit.description)
+        later.plans = [Self.plan(start: visit.description, days: [[("故宫博物院", "09:00")]])]
+        let stale = try #require(LioTripChecklist(later).tasks.first { $0.key == "booking.beijing.palace-museum.\(visit)" })
+        #expect(stale.kind == .booking(ruleID: "beijing.palace-museum", visit: visit,
                                        timing: .checkOfficial, reminderSet: false))
     }
 
@@ -270,7 +278,7 @@ struct LioTripChecklistTests {
         input.plans = [Self.plan(start: nil, days: [[("故宫", "09:00")]])]
         let task = try #require(LioTripChecklist(input).tasks.first { $0.key == "booking.beijing.palace-museum.undated" })
         #expect(task.kind == .booking(ruleID: "beijing.palace-museum", visit: nil, timing: .noVisitDay, reminderSet: false))
-        input.now = Self.at("2027-01-07 10:00")
+        input.now = Self.at("\(Self.palaceRuleDue) 10:00")
         let stale = try #require(LioTripChecklist(input).tasks.first { $0.key == "booking.beijing.palace-museum.undated" })
         #expect(stale.kind == .booking(ruleID: "beijing.palace-museum", visit: nil, timing: .checkOfficial, reminderSet: false))
     }

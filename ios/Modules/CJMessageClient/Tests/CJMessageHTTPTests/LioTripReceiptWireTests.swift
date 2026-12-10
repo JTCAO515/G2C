@@ -293,7 +293,7 @@ struct LioTripReceiptWireTests {
     }
 
     @Test func aReceiptOnAnOtherVersionOfRichIsIgnored() throws {
-        let value = try message(rich: #"{"version":"LIO-answer-rich.2","trip_receipt":\#(saved())}"#)
+        let value = try message(rich: #"{"version":"LIO-answer-rich.3","trip_receipt":\#(saved())}"#)
         #expect(value.rich == nil)
     }
 

@@ -136,7 +136,7 @@ struct LioMemoryPromptWireTests {
         #"{"version":"LIO-answer-rich.1","memory":{}}"#,
         #"{"version":"LIO-answer-rich.1","memory":"consent"}"#,
         #"{"version":"LIO-answer-rich.1","memory":[]}"#,
-        #"{"version":"LIO-answer-rich.2","memory":{"prompt":"consent"}}"#,
+        #"{"version":"LIO-answer-rich.3","memory":{"prompt":"consent"}}"#,
         #"{"memory":{"prompt":"consent"}}"#,
     ]) func anythingButTheExactPromptReadsAsNoPromptAndNeverFailsThePage(value: String) throws {
         let message = try decoded(value)
