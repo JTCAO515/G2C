@@ -89,6 +89,18 @@ def test_other_values():
         assert not tool.valid(key, 'QUJD') and key not in tool.SHOWN
 
 
+def test_web_audiences_are_single_explicit_worker_only_values():
+    for key, provider, value in ((tool.APPLE_WEB, 'apple', 'space.go2china.web'), (tool.GOOGLE_WEB, 'google', GOOGLE)):
+        assert key == formal_signin.WEB_AUDIENCE_ENV[provider]
+        assert key in configuration.FORMAL_SIGNIN_WORKER and key not in configuration.FORMAL_SIGNIN_API
+        assert tool.parse(['set','worker',key+'='+value])['value'] == value
+        assert key in tool.ALL and key in tool.REMOVABLE['worker']
+        with pytest.raises(ValueError):
+            tool.parse(['set','api',key+'='+value])
+        for bad in ('', '*', ' '+value, value+','+value):
+            assert not tool.valid(key,bad)
+
+
 def test_parse():
     assert tool.parse(['set', 'worker', tool.METHODS + '=email'])['value'] == 'email'
     assert tool.parse(['set', 'api', tool.METHODS + '=email,password'])['role'] == 'api'

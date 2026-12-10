@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Ask Lio · Go2China</title>
+    <link rel="icon" href="/assets/g2c-logo.png" type="image/png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/chat/chat.css" />
+    <link rel="stylesheet" href="/chat/journey.css" />
+  </head>
+  <body class="lio-page">
+    <header class="mast">
+      <a href="/" class="wordmark"
+        ><img src="/assets/g2c-logo.png" width="36" height="36" alt="" /><span
+          >go2china<span class="space">.space</span></span
+        ></a
+      >
+      <div class="mast-tools">
+        <select id="language" aria-label="Language / 语言">
+          <option value="en" lang="en">English</option>
+          <option value="zh" lang="zh-CN">简体中文</option></select
+        ><button type="button" id="logout" class="quiet" hidden data-copy="logout">Sign out</button>
+      </div>
+    </header>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <main>
+      <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+        <div class="travel-intro">
+          <div>
+            <h1 id="welcome-title" data-copy="welcome">Ask Lio</h1>
+            <p data-copy="lede">Ask about China, plan your days and pick up your trip across devices.</p>
+          </div>
+          <figure>
+            <img src="/assets/sights/huangshan.webp" alt="" width="1024" height="683" />
+            <figcaption>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+                <circle cx="12" cy="10" r="2" /></svg
+              ><span data-copy="huangshan">Huangshan, Anhui</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="auth-pane">
+          <section class="auth-box" aria-labelledby="auth-title">
+            <h2 id="auth-title">Sign in to Ask Lio</h2>
+            <p id="auth-intro" class="muted"></p>
+            <p class="data-path" data-copy="processing">
+              Web sign-in requests, chat messages and replies pass through go2china.space’s Vercel function
+              in Hong Kong to and from the G2C Hong Kong API.
+            </p>
+            <div id="identity-providers"></div>
+            <form id="auth-form" hidden>
+              <label id="email-field" hidden
+                ><span data-copy="email">Email</span
+                ><input
+                  id="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="254"
+                  placeholder="you@example.com" /></label
+              ><label id="pass-field" hidden
+                ><span id="pass-label">Password</span
+                ><input
+                  id="password"
+                  type="password"
+                  autocomplete="current-password"
+                  maxlength="256" /></label
+              ><label id="code-field" hidden
+                ><span data-copy="emailCode">Email verification code</span
+                ><input
+                  id="code"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  pattern="[0-9]{6}"
+                  maxlength="6" /></label
+              ><button id="auth-submit" class="primary" type="submit">Continue</button>
+            </form>
+            <p id="auth-info" class="muted" role="status"></p>
+            <nav id="auth-links" class="auth-links" aria-label="Account options"></nav>
+          </section>
+        </div>
+      </section>
+      <section id="desk" class="desk" hidden aria-label="Ask Lio">
+        <div class="dialogue">
+          <header class="chat-bar">
+            <div class="lio-name">
+              <img src="/assets/g2c-logo.png" alt="" width="38" height="38" />
+              <div>
+                <h1 data-copy="welcome">Ask Lio</h1>
+                <span id="thread-name" class="small muted"></span>
+              </div>
+            </div>
+            <div class="thread-actions">
+              <button class="quiet" type="button" id="chats-open" data-copy="chatList">App chats</button>
+              <button
+                class="quiet"
+                type="button"
+                id="trip-toggle"
+                aria-expanded="false"
+                aria-controls="journey-pane"
+                data-copy="trip"
+              >
+                Your trip
+              </button>
+            </div>
+          </header>
+          <div class="scroll" id="scroll">
+            <button class="more quiet" type="button" id="older" hidden data-copy="older">
+              Earlier messages
+            </button>
+            <section class="empty" id="empty" hidden>
+              <h2 data-copy="question">Where are you heading?</h2>
+              <p data-copy="suggestIntro">Start with a question or tell Lio what you’re planning.</p>
+              <div id="starters"></div>
+            </section>
+            <div id="turns"></div>
+          </div>
+          <div class="writer">
+            <div id="chat-status" role="status"></div>
+            <button id="replay" type="button" class="text-btn" hidden></button
+            ><button id="reconnect" type="button" class="text-btn" hidden data-copy="reconnect">
+              Check again
+            </button>
+            <form id="compose">
+              <label for="message" class="sr" data-copy="questionLabel">Your message</label
+              ><textarea
+                id="message"
+                rows="2"
+                maxlength="12000"
+                required
+                placeholder="Ask about your trip…"
+              ></textarea
+              ><button type="submit" id="send" aria-label="Send" title="Send">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M12 20V4m-7 7 7-7 7 7" />
+                </svg>
+              </button>
+            </form>
+            <p id="compose-note" class="small muted" data-copy="demoNote">
+              For this preview, use fictional trip details.
+            </p>
+          </div>
+        </div>
+        <aside id="journey-pane" hidden>
+          <div class="trip-bar">
+            <h2 data-copy="trip">Your trip</h2>
+            <button class="quiet" id="trip-close" type="button" data-copy="close">Close</button>
+          </div>
+          <section id="journey-panel"></section>
+        </aside>
+      </section>
+      <noscript>Please enable JavaScript to use Ask Lio. / 请启用 JavaScript 后使用问 Lio。</noscript>
+    </main>
+    <dialog id="chat-picker" aria-labelledby="chat-picker-title">
+      <div class="picker-top">
+        <h2 id="chat-picker-title" data-copy="chatList">App chats</h2>
+        <button id="chats-close" type="button" class="quiet" data-copy="close">Close</button>
+      </div>
+      <div id="chat-choices"></div>
+      <p id="list-status" role="status"></p>
+      <button id="list-more" class="text-btn" type="button" hidden></button>
+    </dialog>
+    <footer id="welcome-footer">
+      <a href="/privacy" data-copy="privacy">Privacy</a
+      ><a href="/credits" data-copy="credits">Photo credits</a>
+    </footer>
+    <script type="module" src="/chat/chat.js"></script>
+  </body>
+</html>

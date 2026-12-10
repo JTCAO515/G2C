@@ -84,7 +84,7 @@ OUTBOUND_CHAINS = ('local', 'fake')
 
 
 def check_outbound(judge, chain):
-    """出境数据（#2648）：送给境外评委（Claude）的只能是合成题和本机产品链路的作答、工具返回、事实卡，
+    """出境数据（#2648）：送给境外评委（Claude、ChatGPT）的只能是合成题和本机产品链路的作答、工具返回、事实卡，
     不能含任何香港真实用户数据。只认两种链路：``local``（组装时已断言合成号、CJ_ENV=local、本次起的私有 PG，
     见 local_chain.assert_synthetic_only）和 ``fake``；自定义链路、读别处结果的一律拒跑。逐行原话另在 rejudge 里核对。"""
     if judge_lib.VENDORS.get(judge, {}).get('abroad') and chain not in OUTBOUND_CHAINS:
@@ -281,6 +281,7 @@ def write_outputs(out, rows, args, started):
                 rejudged_from=getattr(args, 'rejudged_from', None),
                 same_vendor_reference=bool(getattr(args, 'same_vendor_reference', False)),
                 answer_vendor=getattr(args, 'answer_vendor', None), judge_wire_model=getattr(args, 'judge_wire', None),
+                judge_served_models=sorted({r['judge_served_model'] for r in rows if r.get('judge_served_model')}),
                 inputs_missing_turns=getattr(args, 'inputs_missing_turns', None),
                 judge_skipped=getattr(args, 'judge_skipped', None),
                 max_cny=getattr(args, 'max_cny', None), cap_cny=getattr(args, 'cap_cny', None),
