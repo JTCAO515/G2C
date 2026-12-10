@@ -101,13 +101,15 @@ struct LioReminderFollowupTests {
         let stay = try #require(LioReminderPlanner.stay(profile: profile, rules: rules, today: LioArrivalDay(date: now)))
         let waiting = LioReminderPlanner.stayRequests(stay, now: now, language: .english, scope: scope).map(\.id)
         try #require(!waiting.isEmpty)
-        let center = SharedFakeNotificationCenter(pending: Set(waiting))
+        let old = scope.prefix + "stay-1.2000-01-01"
+        let center = SharedFakeNotificationCenter(pending: Set(waiting + [old]))
         let client = LioTripReminderClient(baseURL: URL(string: "https://api-beta.go2china.space")!, isCurrent: { true },
                                            bearer: { "t" }) { request in
             (Data(), HTTPURLResponse(url: request.url!, statusCode: 404, httpVersion: nil, headerFields: nil)!)
         }
         await LioReminderBoard(defaults: store, center: center)
             .refresh(client: client, scope: scope, profile: profile, language: .english, now: now, rules: rules)
+        #expect(!center.pending.contains(old), "the refresh did sync: a countdown for another date went")
         #expect(Set(waiting).isSubset(of: center.pending))
     }
 }

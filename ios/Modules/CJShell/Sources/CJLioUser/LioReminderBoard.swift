@@ -194,9 +194,16 @@ final class LioReminderBoard {
     /// The reminders the traveler set themselves that "Not this kind again" would cancel (#2954): a closed day's
     /// chosen with "Remind me", and a ticket release's set on the card or the booking page.
     func handSet(_ trigger: LioReminderTrigger, scope: LioAttractionReminderScope) async -> Int {
+        // In the sync's line: a sync between adding and saving its ledger would be counted as the traveler's.
+        let center = center, defaults = defaults, kind = trigger.reminderKind
+        return await LioReminderSyncLine.run { await Self.handSet(kind, center: center, defaults: defaults, scope: scope) }
+    }
+
+    private static func handSet(_ kind: LioReminderKind?, center: any LioAttractionReminderCenter, defaults: UserDefaults,
+                                scope: LioAttractionReminderScope) async -> Int {
         let pending = await center.pendingIDs()
         let ledger = LioServerReminderLedger(defaults: defaults, scope: scope).load()
-        switch trigger.reminderKind {
+        switch kind {
         case .closedDay?:
             return pending.filter { ledger[$0] != nil && LioServerReminderPlanner.kind(of: $0, scope: scope) == .closedDay }.count
         case .bookingRelease?:
