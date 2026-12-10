@@ -599,6 +599,12 @@ class LioPlanSave:
         return worker._event(binding, state, 'completed')
 
 
+def _declined(binding, reason):
+    """#2903: the clarification chain is not handed to the planning model; the reason is a code-owned category only."""
+    logging.getLogger('cj_usage.audit').info('LIO_PLANNING_CHAIN_DECLINED run_id=%s reason=%s',
+                                             getattr(binding, 'run_id', None), reason)
+
+
 def planning_texts(database, binding, current):
     if PLAN_REQUEST.match(current.text):
         return (current,), (), ()
@@ -613,12 +619,18 @@ def planning_texts(database, binding, current):
             'ORDER BY m.sequence DESC LIMIT %s',
             ('effect_committed', ASK_MORE, DISCUSSION, binding.scope, binding.conversation_id,
              binding.generation, LIO_VERSION, binding.message_sequence, MAX_CLARIFICATIONS)).fetchall()
+    from cj_memory.given import mask_enabled
+    masking = mask_enabled()
     turns = []
     references = []
     markers = []
     for message_id, sequence, raw, digest, question_day, status, marker in prior:
         if status != 'completed':
             break
+        if raw is None and masking:
+            # #2903 (CJ_LIO_MEMORY_MASK): an erased link breaks the chain; the current message stands alone.
+            _declined(binding, 'erased')
+            return None
         command = Command.parse_original(bytes(raw))
         if ((command.conversation_id, command.message_id) != (binding.conversation_id, message_id)
                 or sha256(command.raw).hexdigest() != digest):
@@ -638,6 +650,17 @@ def planning_texts(database, binding, current):
             break
     if not turns:
         return None
+    if masking:
+        # #2903: the chain starts at a plan request; with an erased original or a stopped item's origin left out it no
+        # longer adds up, so the current message stands alone. Unreadable: nobody can say, the same.
+        from .lio_memory_mask import read_mask
+        mask = read_mask(database, binding, references)
+        if mask is None:
+            _declined(binding, 'unreadable')
+            return None
+        if {reference['message_id'] for reference in references} & (mask.dropped | mask.masked):
+            _declined(binding, 'masked')
+            return None
     # P-3 follow-up (#2643): these originals go to the planning model as text (lio_context_given).
     from cj_message.lio_context_given import note
     note(getattr(binding,'run_id',None), originals=[reference['message_id'] for reference in references])
