@@ -79,8 +79,8 @@ def test_run_counts_accuracy_format_empty_and_cost():
     summary = summarize(run.rows)['d']
     assert summary['calls'] == 3 and summary['call_accuracy'] == round(1 / 3, 4) and summary['stable_accuracy'] == 0
     assert summary['empty'] == round(1 / 3, 4) and summary['format_failure'] == round(1 / 3, 4)
-    # reported thinking is charged on top of the output tokens
-    assert summary['cost_cny'] == round((2900 * 20 + (110 + 5000 + 5100) * 80) / 1e7, 4)
+    # thinking beyond the reported output is charged on top of it
+    assert summary['cost_cny'] == round((2900 * 20 + (110 + 5000 + 100) * 80) / 1e7, 4)
     assert 'stable_published_correct' in summary
 
 
@@ -200,3 +200,23 @@ def test_beyond_rules_cases_report_correct_only():
     adapter = MemoryExtract()
     case = next(c for c in adapter.cases() if c['group'] == 'beyond_rules')
     assert adapter.score(case, valid_output(case, case['slots'])).extra == {}
+
+
+def test_failed_replies_count_against_published_correct_on_main_cases_only():
+    adapter = MemoryExtract()
+    main_case = next(c for c in adapter.cases() if c['id'] == 'spicy-zh')
+    other = next(c for c in adapter.cases() if c['group'] == 'beyond_rules')
+    assert adapter.score(main_case, 'not json').extra == {'published_correct': False}
+    assert adapter.failed_extra(other) == {} and adapter.score(other, 'not json').extra == {}
+    client = FakeClient(lambda candidate, payload: Reply(error='timeout'))
+    run = Run(adapter, [main_case], [parse_candidate('deepseek:low')], client, repeats=1)
+    run.go()
+    assert summarize(run.rows)['deepseek:low']['stable_published_correct'] == 0
+
+
+def test_real_runs_refuse_keys_that_are_not_the_evaluation_keys():
+    from eval.callsites.__main__ import check_keys
+    for text, variable in (('deepseek', 'CJ_DEEPSEEK_API_KEY'), ('dashscope', 'CJ_MODEL_API_KEY')):
+        for environ in ({}, {variable: 'not-the-eval-key'}):
+            with pytest.raises(SystemExit):
+                check_keys([parse_candidate(text)], environ)

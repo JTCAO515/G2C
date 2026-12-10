@@ -74,11 +74,14 @@ class MemoryExtract:
         return dict(system=model_v2.SYSTEM + PROVIDER_SUFFIX, messages=[dict(role='user', content=raw)],
                     max_tokens=MAX_TOKENS)
 
+    def failed_extra(self, case):
+        return dict(published_correct=False) if case.get('group', 'main') == 'main' else {}
+
     def score(self, case, text):
         try:
             parsed = model_v2.parse_output(text.encode('utf-8'), messages(case), policy(), SCOPE)
         except (InvalidExtraction, CollectionUnavailable) as error:
-            return Score(False, False, f'rejected: {error}')
+            return Score(False, False, f'rejected: {error}', extra=self.failed_extra(case))
         got = {item.entry.slot for item in parsed}
         want = set(case['slots'])
         # Production writes nothing when any entry fails the second gate (LioCandidates original_allows).

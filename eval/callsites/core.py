@@ -103,12 +103,11 @@ def body(candidate, request):
 
 def cost_cny(candidate, reply, worst):
     """What the call cost. A failed call, or one without usage, may still have been billed: it is charged at the
-    worst case computed before sending. Reported thinking tokens are added to the output tokens."""
+    worst case computed before sending. Thinking tokens beyond the reported output are added to it."""
     if reply.error is not None or (reply.input_tokens == 0 and reply.output_tokens == 0):
         return worst
     price_in, price_out = candidate.price()
-    # Whether the supplier counts thinking inside completion_tokens is not documented: charge both, an upper bound.
-    output = reply.output_tokens + reply.reasoning_tokens
+    output = reply.output_tokens + max(0, reply.reasoning_tokens - reply.output_tokens)
     return (reply.input_tokens * price_in + output * price_out) / 1e7
 
 
@@ -265,10 +264,12 @@ class Run:
                         if self.ledger is not None:
                             self.ledger.charge(candidate.supplier, self.adapter.name, cost)
                         empty = reply.error is None and (not reply.text.strip() or reply.finish == 'length')
+                        # A failed or empty reply still counts against every measure this case is scored on.
+                        failed = getattr(self.adapter, 'failed_extra', lambda case: {})(case)
                         if reply.error is not None:
-                            score = Score(False, False, f'error: {reply.error}')
+                            score = Score(False, False, f'error: {reply.error}', extra=failed)
                         elif empty:
-                            score = Score(False, False, 'empty')
+                            score = Score(False, False, 'empty', extra=failed)
                         else:
                             score = self.adapter.score(case, reply.text)
                         row = dict(callsite=self.adapter.name, case=case['id'], repeat=repeat, candidate=candidate.name,
