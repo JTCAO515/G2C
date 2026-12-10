@@ -4,7 +4,9 @@ exits with their usage journal, the RUN events and the signed timeline. Only the
 What this shows that the stub-worker tests cannot: the operation keys and the calls the new chain makes are accepted
 by the real metered exit, a RUN it answers completes like any other and its journal rows are settled, and an account
 that is not listed — or any account while the switch is off, or a RUN whose exits were bound for it (runtime
-candidate text) — is answered by the old chain.
+candidate text) — is answered by the old chain. With the Memory mask on (CJ_LIO_MEMORY_MASK), the new chain reads the
+earlier turn under the R line's mask over the real tables, and its RUN records what its models were handed
+(lio_context_given) and never which Memory items (lio_memory_given).
 """
 from datetime import datetime, timezone
 import json
@@ -20,7 +22,9 @@ from cj_api.lio_harness.switch import SUBJECTS, SWITCH
 from cj_api.local_app import load_confirmation_signer
 from cj_api.local_worker_context import checker_for
 from cj_api.real_services import NATIONAL_TOOLS, RealServices, RealTools
+from cj_memory.given import GIVEN_EFFECT, SWITCH as MASK
 from cj_message.lio_context import IDENTITY_EN
+from cj_message.lio_context_given import CONTEXT_EFFECT, message_digest, parse_context
 from cj_usage.authorization_budget import AuthorizationBudget
 from runtime_adapter.contract import encode
 from runtime_adapter.profiles import C0
@@ -40,7 +44,8 @@ class Lines(logging.Handler):
 
     def emit(self, record):
         message = record.getMessage()
-        if message.startswith('LIO_HARNESS_'):
+        # The state's own line (LIO_HARNESS_STATE) comes with every turn the new chain reads; checked where it matters.
+        if message.startswith('LIO_HARNESS_') and not message.startswith('LIO_HARNESS_STATE '):
             self.lines.append(message)
 
 
@@ -66,6 +71,8 @@ def check_harness(api, headers, database, auth, subject, scope, memory, root):
         ('program', listed, 'Who are you?', [], 'new'),
         # The supplier's output is cut off: the RUN ends unknown as the worker decides, and the old chain is not asked.
         ('cut-off', listed, QUESTION, [CUT_OFF], 'new'),
+        # The Memory mask on: answered by the new chain all the same (it no longer goes back), then a second message.
+        ('masked', {**listed, MASK: 'on'}, QUESTION, [ANSWER], 'new'),
     )
     for tag, environment, text, turns, chain in cases:
         budget = AuthorizationBudget(root / tag, clock=lambda: datetime(2026, 11, 18, tzinfo=timezone.utc))
@@ -100,12 +107,15 @@ def check_harness(api, headers, database, auth, subject, scope, memory, root):
                                     prompt_tokens_details=dict(cached_tokens=64)))
             yield ('data: ' + json.dumps(value, ensure_ascii=False) + '\n\ndata: [DONE]\n\n').encode('utf-8')
 
+        def process():
+            with patch.dict(os.environ, environment), patch('cj_agent.provider._m4_wire', wire):
+                for name in (SWITCH, SUBJECTS, MASK):
+                    if name not in environment:
+                        os.environ.pop(name, None)
+                return worker.process()
+
         audit.lines.clear()
-        with patch.dict(os.environ, environment), patch('cj_agent.provider._m4_wire', wire):
-            for name in (SWITCH, SUBJECTS):
-                if name not in environment:
-                    os.environ.pop(name, None)
-            outcome, = worker.process()
+        outcome, = process()
         assert pending == [], (tag, 'canned turns left', len(pending))
         if tag == 'cut-off':
             # One model call, by the new chain; its journal row stays an unknown attempt; nothing was answered twice.
@@ -146,7 +156,7 @@ def check_harness(api, headers, database, auth, subject, scope, memory, root):
         roles = [m['role'] for m in packets[0]['messages']]
         assert roles == ['system', 'user', 'user'] and packets[0]['messages'][1]['content'] == text
         assert packets[0]['messages'][2]['content'].startswith('[This turn — ')
-        if tag == 'answered':
+        if tag in ('answered', 'masked'):
             assert message['answer'] == ANSWER and len(packets) == 1
             assert [(row['kind'], row['state']) for row in rows] == [('model', 'RECEIVED')]
             assert audit.lines == [f'LIO_HARNESS_TURN run_id={binding.run_id} outcome=answered intent=general']
@@ -169,10 +179,50 @@ def check_harness(api, headers, database, auth, subject, scope, memory, root):
         with database.connect(scope) as db:
             kinds = [row[0] for row in db.execute(
                 'SELECT kind FROM cj_run_event WHERE scope=%s AND run_id=%s ORDER BY sequence', (scope, binding.run_id)).fetchall()]
-        assert kinds[0] == 'started' and kinds[-2:] == ['text_delta', 'completed'], (tag, kinds)
+        if tag != 'masked':
+            assert kinds[0] == 'started' and kinds[-2:] == ['text_delta', 'completed'], (tag, kinds)
+            continue
+        # With the mask on: the record of what the models were handed sits between the answer and the completion,
+        # and no record of Memory items (R's condition: it would let this RUN past the rule before records).
+        first = given_records(database, scope, binding.run_id)
+        assert kinds[0] == 'started' and kinds[-3:] == ['text_delta', 'effect_committed', 'completed'], kinds
+        assert [value.split(':', 1)[0] + ':' for value in first] == [CONTEXT_EFFECT], first
+        record = parse_context(first[0])
+        assert record is not None and (record.memory, record.originals, record.replies, record.derived) == (
+            False, frozenset(), frozenset(), False), first
+        # A second message of the same conversation: the first question and its answer are handed over under the
+        # mask (nothing stopped: kept as they are), sent to the Memory fence and recorded.
+        packets.clear()
+        pending[:] = [AFTER_LOOKUP]
+        second = mid + '-again'
+        posted = api.post('/v2/lio/messages', headers=headers, content=encode(dict(
+            version='LIO-message.2', message_id=second, text='And the second day?', locale='en', conversation_id=cid)))
+        assert posted.status_code == 200, posted.text
+        audit.lines.clear()
+        outcome, = process()
+        assert outcome.status == 'completed' and pending == [] and len(packets) == 1, (outcome.status, pending)
+        contents = [m['content'] for m in packets[0]['messages'][1:]]
+        assert contents[:3] == [QUESTION, ANSWER, 'And the second day?'], contents
+        again = worker._binding(worker.messages.query(second).receipt)
+        assert audit.lines == [f'LIO_HARNESS_TURN run_id={again.run_id} outcome=answered intent=general'], audit.lines
+        records = given_records(database, scope, again.run_id)
+        assert [value.split(':', 1)[0] + ':' for value in records] == [CONTEXT_EFFECT], records
+        record = parse_context(records[0])
+        assert record is not None and (record.memory, record.derived) == (False, False), records
+        assert record.originals == record.replies == frozenset({message_digest(mid)}), records
     logging.getLogger('cj_usage.audit').removeHandler(audit)
-    print('PASS new Lio chain through the real worker: answered, tool round, program reply, cut-off output unknown; off, unlisted and a RUN on a bound registry stay on the old chain',
+    print('PASS new Lio chain through the real worker: answered, tool round, program reply, cut-off output unknown; off, unlisted and a RUN on a bound registry stay on the old chain; '
+          'with the Memory mask on it answers, hands the earlier turn over under the mask and records what it handed (no Memory record)',
           flush=True)
+
+
+def given_records(database, scope, run_id):
+    """The RUN's lio_context_given and lio_memory_given effects, in order."""
+    with database.connect(scope) as db:
+        return [row[0] for row in db.execute(
+            "SELECT value FROM cj_run_event WHERE scope=%s AND run_id=%s AND kind='effect_committed' "
+            "AND (value LIKE %s OR value LIKE %s) ORDER BY sequence",
+            (scope, run_id, CONTEXT_EFFECT + '%', GIVEN_EFFECT + '%')).fetchall()]
 
 
 def main():

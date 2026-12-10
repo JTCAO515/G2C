@@ -7,6 +7,7 @@ from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 import json
 import unittest
+from unittest import mock
 
 from psycopg import Error as DatabaseError
 
@@ -146,6 +147,79 @@ class Load(unittest.TestCase):
     def test_no_current_message_gives_an_empty_state(self):
         state = lio_state.HarnessState(FakeDatabase([Row('m1', T0, 'x')])).load(ask('m9'))
         self.assertEqual((state.history, state.stretch), ((), None))
+
+
+
+def ref_of(row):
+    conversation, generation, sequence, mid, _, digest = row.value[:6]
+    return dict(conversation_id=conversation, generation=generation, sequence=sequence, message_id=mid, input_sha256=digest)
+
+
+class Refs(unittest.TestCase):
+    """#2687: `refs` gives the host the original references of exactly the earlier turns `load` handed over (the same
+    turns lio_context_given notes), for the Memory fence of every model call; None when there is no such record."""
+
+    def test_the_turns_handed_over_of_any_conversation_a_placeholder_included(self):
+        other = Row('m2', T0, 'In Chengdu now', conversation='c2', sequence=1)
+        stopped = Row('m3', T0 + timedelta(minutes=1), 'We eat halal')
+        kept = Row('m4', T0 + timedelta(minutes=2), 'Is it far?')
+        rows = chat(Row('m0', T0 - timedelta(days=2), 'erased'), Row('m1', T0 - timedelta(days=2), 'dropped by the mask'),
+                    other, stopped, kept)
+
+        def masker(database, scope, turns):
+            return tuple(replace(t, text='(placeholder)', reply=None) if t.message_id == 'm3' else t
+                         for t in turns if t.message_id != 'm1')
+        port = lio_state.HarnessState(FakeDatabase(rows, fenced={'m0'}), masker=masker)
+        state = port.load(ask('m9'))
+        self.assertIn('(placeholder)', [t.text for t in state.history])
+        self.assertEqual(sorted(port.refs(ask('m9')), key=lambda r: r['message_id']), [ref_of(other), ref_of(stopped), ref_of(kept)])
+
+    def test_nothing_handed_over_is_an_empty_tuple(self):
+        rows = chat(Row('m1', T0 - timedelta(days=1), 'We eat halal'), Row('m2', T0, 'Is it far?'))
+        withheld = lio_state.HarnessState(FakeDatabase(rows, clear=False))
+        self.assertTrue(withheld.load(ask('m9')).stretch.withheld)
+        self.assertEqual(withheld.refs(ask('m9')), ())
+        alone = lio_state.HarnessState(FakeDatabase(chat()))
+        alone.load(ask('m9'))
+        self.assertEqual(alone.refs(ask('m9')), ())
+
+    def test_no_record_is_none_and_never_the_last_attempts(self):
+        port = lio_state.HarnessState(FakeDatabase(chat(Row('m1', T0, 'x'))))
+        self.assertIsNone(port.refs(ask('m9')))                       # never loaded
+        port.load(ask('m9'))
+        self.assertEqual(len(port.refs(ask('m9'))), 1)
+        # The same message again, and this time load finds no current message: the earlier record is gone.
+        port.database = FakeDatabase([Row('m1', T0, 'x')])
+        port.load(ask('m9'))
+        self.assertIsNone(port.refs(ask('m9')))
+        # A load that raises leaves no record either.
+        port.load(ask('m9'))
+        port.database = FakeDatabase(chat(Row('m1', T0, 'x')), fenced=DatabaseError('down'))
+        with self.assertRaises(DatabaseError):
+            port.load(ask('m9'))
+        self.assertIsNone(port.refs(ask('m9')))
+
+    def test_threads_of_other_scopes_may_share_one_state(self):
+        import threading
+        port = lio_state.HarnessState(FakeDatabase(chat(Row('m1', T0, 'x'))))
+        errors = []
+
+        def turns(index):
+            try:
+                for n in range(300):
+                    request = TurnRequest('run-%d-%d' % (index, n), 'scope-%d' % index, 'm9', 'q', 'en', date(2026, 12, 9))
+                    port.load(request)
+                    port.refs(request)
+                    port.commit(request, None)
+            except Exception as error:   # noqa: BLE001 - the test reports any
+                errors.append(error)
+        threads = [threading.Thread(target=turns, args=(i,)) for i in range(8)]
+        with mock.patch.object(lio_state, '_KEYS_KEPT', 16):
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join()
+        self.assertEqual(errors, [])
 
 
 class Mask(unittest.TestCase):

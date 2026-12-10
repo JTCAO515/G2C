@@ -25,6 +25,7 @@ What the wiring does not do, and where it goes:
 - the other hooks of HarnessState (the traveler file, the trip, write results, the safety items) are not passed yet:
   each comes with its own line's function. No Memory item reaches the model through this chain until then.
 """
+from collections import OrderedDict
 from contextlib import closing
 from contextvars import ContextVar
 from dataclasses import replace
@@ -32,6 +33,7 @@ from datetime import datetime
 import hashlib
 import json
 import logging
+import threading
 from zoneinfo import ZoneInfo
 
 from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled
@@ -260,8 +262,25 @@ class WorkerTools:
 
 
 # The turn being loaded, for `memory_masker` (HarnessState calls it with the database, the scope and the turns only):
-# (run id for the audit lines, the locale of the placeholder). A context variable, so two RUNs never see each other's.
-_LOADING = ContextVar('lio_harness_loading', default=('-', 'en'))
+# (the RUN's binding, the locale of the placeholder). A context variable set around `load` and reset after it, so two
+# RUNs never see each other's; unset, the masker decides nothing.
+_LOADING = ContextVar('lio_harness_loading', default=None)
+_STATES, _STATES_LOCK = OrderedDict(), threading.Lock()   # (id(database), id(mask)) -> (database, mask, HarnessState)
+_STATES_KEPT = 8  # the worker has one database; more only in tests
+
+
+def shared_state(database, mask):
+    """The process's one HarnessState for this database and id mask. The worker builds its host again for every scope
+    on every loop, and the state must outlive that: it remembers each stretch's snapshot key between turns
+    (prefix_break). Its tables are keyed by scope and locked, so the scopes' threads may share it."""
+    from .lio_state import HarnessState
+    with _STATES_LOCK:
+        held = _STATES.get((id(database), id(mask)))
+        if held is None or held[0] is not database or held[1] is not mask:
+            held = _STATES[id(database), id(mask)] = (database, mask, HarnessState(database, masker=memory_masker, id_mask=mask))
+            while len(_STATES) > _STATES_KEPT:
+                _STATES.popitem(last=False)
+        return held[2]
 
 
 def memory_masker(database, scope, turns):
@@ -269,7 +288,9 @@ def memory_masker(database, scope, turns):
     may see them, or None when the switch is off or the mask cannot be decided (HarnessState then sends all or nothing).
 
     read_mask decides within one conversation, so the turns are weighed conversation by conversation, each against
-    every earlier message of its own conversation. A turn it drops (an erased original) is left out; an original that
+    every earlier message of its own conversation (this RUN's conversation with its own binding; another one up to
+    the newest of these turns, which is all of it that is earlier than this RUN: what comes after a turn never changes
+    whether that turn's reply is withheld). A turn it drops (an erased original) is left out; an original that
     is the origin of a stopped item becomes the placeholder and loses its reply; a reply that may repeat a stopped
     item or original is withheld (the turn then reads as unanswered). What a reply of another conversation saw is not
     weighed here: a RUN that was handed another conversation's turns is recorded incomplete by HarnessState.load, and
@@ -282,15 +303,20 @@ def memory_masker(database, scope, turns):
     if not mask_enabled():
         return None
     from .lio_memory_mask import PLACEHOLDER, log, read_mask, still_current
-    run_id, locale = _LOADING.get()
+    loading = _LOADING.get()
+    if loading is None:
+        return None   # not called from this module's load: no binding and no placeholder language, so nothing is decided
+    current, locale = loading
+    run_id = current.run_id
     groups = {}
     for turn in turns:
         groups.setdefault((turn.conversation_id, turn.generation), []).append(turn)
     masks, binding = {}, None
     for (conversation, generation), group in groups.items():
-        # Every message of that conversation up to the newest of these turns: all of them are earlier than this RUN.
+        here = (conversation, generation) == (current.conversation_id, current.generation)
         binding = SimpleNamespace(scope=scope, run_id=run_id, conversation_id=conversation, generation=generation,
-                                  message_sequence=max(turn.sequence for turn in group) + 1)
+                                  message_sequence=current.message_sequence if here
+                                  else max(turn.sequence for turn in group) + 1)
         mask = read_mask(database, binding, [dict(conversation_id=turn.conversation_id, generation=turn.generation,
                                                   sequence=turn.sequence, message_id=turn.message_id,
                                                   input_sha256=turn.input_sha256) for turn in group])
@@ -382,12 +408,9 @@ class HarnessDispatch:
         self._old, self.database = legacy, database
         self._enabled, self._mask = enabled, mask
         self._memory_intent, self._programs, self._trace = memory_intent, dict(programs or {}), trace
-        # One for this host: it remembers each stretch's snapshot key between turns (prefix_break). `mask` (#2661 S-5)
-        # is applied to the earlier turns there and to the current message here, so each is the same bytes every time.
-        if state is None:
-            from .lio_state import HarnessState
-            state = HarnessState(database, masker=memory_masker, id_mask=mask)
-        self._state = state
+        # `mask` (#2661 S-5) is applied to the earlier turns there and to the current message here, so each is the same
+        # bytes every time it is sent.
+        self._state = shared_state(database, mask) if state is None else state
 
     def __getattr__(self, name):
         # Everything but `execute` is the old object's: scene_context, answer_context, safety_originals, legacy, ...
@@ -459,13 +482,17 @@ class HarnessDispatch:
         # runs in its call, inside running(run_id)). A turn that then goes back to the old chain keeps those notes:
         # the old chain adds its own and the worker records both, which can only withhold more later, never less.
         inner = self._state
-        loading = _LOADING.set((binding.run_id, original.locale))
+        loading = _LOADING.set((binding, original.locale))
         try:
             state = inner.load(request)
         finally:
             _LOADING.reset(loading)
         # As the old answer path does: the erasure fence gets the reference of every earlier original handed over.
-        run.refs = tuple(inner.refs(request))
+        # No record of them (the load found no current message) is not "none": no model is called on this chain.
+        refs = inner.refs(request)
+        if refs is None:
+            raise LookupError('the state has no record of what it handed over')
+        run.refs = tuple(refs)
         programs = {**BUILT_IN_PROGRAMS, **self._programs}
         # Routed once here, by rules only, so a turn that goes back to the old chain has begun no metered call.
         route = route_intent(request, state, safety_gate(request, state), memory_intent=self._memory_intent)
@@ -511,6 +538,9 @@ class HarnessDispatch:
         `memory=False`: this chain hands the model no Memory item (the traveler file is not passed yet; when it is,
         this must say so). A failure never touches the answer: that reply then keeps the rule before records."""
         from cj_agent.worker import _NEVER_SWALLOWED
+        from cj_memory.given import mask_enabled
+        if not mask_enabled():
+            return
         try:
             from cj_message.lio_context_given import take
             record = take(run.binding.run_id, memory=False)

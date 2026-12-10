@@ -30,6 +30,8 @@ P-3 follow-up (#2643): `load` notes (cj_message.lio_context_given) the earlier o
 write results. Conditions for #2687 when it wires the chain into the worker:
 * `load` runs between the worker's `begin(run_id)` and `take(run_id, ...)`, inside `running(run_id)`, in the worker's
   own execution context (not another thread or process), so its notes and the noting cursor reach this RUN's record;
+* every model call of the turn hands `refs(request)` to the worker's Memory fence
+  (`_model_history(..., message_refs=...)`), and a turn whose `refs(request)` is None calls no model;
 * the record's `memory` is true whenever `traveler_reader` hands Memory entries (the worker sets it from its Memory run
   today);
 * when `trip_snapshot` can return the Trip id, note `trip=(trip_id, version)` with it (R-1a's clearing watermark);
@@ -49,6 +51,7 @@ from datetime import timedelta
 from hashlib import sha256
 import json
 import logging
+import threading
 
 from psycopg import Error as DatabaseError
 
@@ -149,11 +152,15 @@ class HarnessState:
         self._pending = OrderedDict()  # (scope, message_id) -> (stretch start, snapshot key), until commit
         self._committed = OrderedDict()  # (scope, stretch start) -> snapshot key of the last committed turn
         self._shown = OrderedDict()  # (scope, message_id) -> the references of the earlier originals load handed over
+        # The three tables above may be reached from several worker threads (one per scope, in parallel).
+        self._lock = threading.Lock()
 
     # Step 1 ---------------------------------------------------------------------------------------------------
     def load(self, request):
         scope = request.account
-        self._shown.pop((scope, request.message_id), None)
+        with self._lock:
+            # A retried message never reads the references of its last attempt (the early return below sets none).
+            self._shown.pop((scope, request.message_id), None)
         rows, fenced = self._read(scope, request.message_id)
         turns, contexts = [], {}
         for conversation, generation, sequence, mid, run, digest, raw, status, expires, reply, context in rows:
@@ -203,14 +210,17 @@ class HarnessState:
         key = sha256(json.dumps([[(e.key, e.text, e.origin, e.safety) for e in traveler.entries],
                                  None if trip is None else [trip.saved, trip.preview, trip.version], earlier],
                                 ensure_ascii=False).encode()).hexdigest()
-        previous = self._committed.get((scope, start_id))
+        with self._lock:
+            previous = self._committed.get((scope, start_id))
         self._remember(self._pending, (scope, request.message_id), (start_id, key))
         stretch = Stretch(start_id, started, len(laid.stretch), forced=laid.forced, masked=count, withheld=withheld,
                           prefix_break=None if previous is None else previous != key)
         # P-3 follow-up (#2643): the earlier originals and replies this RUN hands its models (the stretch as history,
         # the turns before it in the by-day summary), and the stored planning context (derived data) when one was read.
         shown = [turn for turn in (*laid.stretch, *laid.earlier) if turn.message_id != request.message_id]
-        # #2687: the host hands these to the Memory fence with every model call of the turn (`refs`).
+        # #2687: the host hands these to the Memory fence with every model call of the turn (`refs`). The same turns
+        # as the note above, a placeholder turn included: the fence and the record never disagree. With `withheld`
+        # nothing was handed over and this is ().
         self._remember(self._shown, (scope, request.message_id), tuple(
             dict(conversation_id=turn.conversation_id, generation=turn.generation, sequence=turn.sequence,
                  message_id=turn.message_id, input_sha256=turn.input_sha256) for turn in shown))
@@ -232,15 +242,19 @@ class HarnessState:
 
     def refs(self, request):
         """The original references (`cj_memory.erasure_fence.References`) of every earlier traveler message the last
-        `load` of this request handed over, in this stretch or in the by-day summary, of whatever conversation; ()
-        when it handed none. A placeholder turn is included: its original is still what the turn stands for."""
-        return self._shown.get((request.account, request.message_id), ())
+        `load` of this request handed over, in this stretch or in the by-day summary, of whatever conversation. () when
+        it handed none. None when there is no such record (`load` was not called, raised, or found no current
+        message): the host must then call no model, never read it as "nothing to check". A placeholder turn is
+        included: its original is still what the turn stands for."""
+        with self._lock:
+            return self._shown.get((request.account, request.message_id))
 
     # Step 8 ---------------------------------------------------------------------------------------------------
     def commit(self, request, result):
         """Remembers this stretch's snapshot key so the next turn can tell whether ①–⑤a changed (in this process
         only: after a restart prefix_break is unknown). Writes nothing to the database."""
-        pending = self._pending.pop((request.account, request.message_id), None)
+        with self._lock:
+            pending = self._pending.pop((request.account, request.message_id), None)
         if pending is not None:
             start_id, key = pending
             self._remember(self._committed, (request.account, start_id), key)
@@ -293,9 +307,9 @@ class HarnessState:
         updates += [_noted(entry) for entry in now if entry not in then]
         return TravelerFile((*traveler.entries, *kept))
 
-    @staticmethod
-    def _remember(table, key, value):
-        table[key] = value
-        table.move_to_end(key)
-        while len(table) > _KEYS_KEPT:
-            table.popitem(last=False)
+    def _remember(self, table, key, value):
+        with self._lock:
+            table[key] = value
+            table.move_to_end(key)
+            while len(table) > _KEYS_KEPT:
+                table.popitem(last=False)
