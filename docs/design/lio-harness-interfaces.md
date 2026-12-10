@@ -327,7 +327,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 - 账号范围：没有原生回合档、没有全国工具的账号，新链路不接，退回旧链路。
 - 记忆遮盖（#2643，`CJ_LIO_MEMORY_MASK`）打开时，新链路一轮都不接，全部退回旧链路（审计 `declined:memory_mask`）。旧链路的普通回答在这个开关下会把已擦除的原话从历史里去掉、把已停用条目的出处换成占位、扣下可能复述它的回答，并记下每次回答给了模型哪些条目；接线读历史的地方还没有做这些（换用 `cj_api.lio_state` 的状态读取时补上），所以先不接。
 - 运行范围：这个 RUN 的计量出口必须就是 worker 自己的那一套（`worker.budget_exit.registrations` 与 `worker.tools.registrations` 逐项相同），否则退回旧链路。绑定了运行时候选文本的 RUN、模拟器包过一层的 RUN 都属于这种（冒烟采集原样返回 worker 自己的注册表，不属于，这类 RUN 可以进新链路）：候选文本不在 `worker.tools` 上，而在为那个 RUN 复制出来的工具对象上，RUN 带着的是它自己的注册表（#2814 复审 R-1：原来看 `worker.tools.runtime_fragments`，生产上永远是空的）。同一个账号的普通 RUN 不受影响。
-- 运维：发布工具 `s-worker-flag.sh` 还不认识这五个开关名，香港要写值之前先补（#2657）。
+- 运维：发布工具 `s-worker-flag.sh` 只能写 `CJ_LIO_HARNESS`（只写 `1`）和 `CJ_LIO_HARNESS_SUBJECTS_JSON`（只收试用账号，不收 `all`；先名单、后开关）。另外三个开关名（`_EFFORT`、`_DECLINE`、`_PII_MASK`）它还不能写，要用之前先补（#2657）。
 
 来自 provider 的三项（provider 的改动在另一个 PR，c0 槽；它合并之前这三项只是没有，不会出错）：
 
