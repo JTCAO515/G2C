@@ -102,12 +102,14 @@
 #   for whom Hong Kong turns it on is the coordinator's): the new Lio chain answers a listed account's turn before the
 #   old one (lio_harness.switch, read by the worker only). As the dialogue-history pair above: worker.env only, one
 #   recreate each; never common.env (#2466) or api.env (`set` refuses while either holds the name); the switch takes
-#   only `1`; the list first, then the switch (`set CJ_LIO_HARNESS=1` needs the list line); unsetting either is never
+#   only `1`; the list first, then the switch (`set CJ_LIO_HARNESS=1` needs the list line, exactly as this script
+#   writes it: a hand-written `all` or any other value there is refused); unsetting either is never
 #   restricted (either line alone is off); to change the list, unset it and set the new one; read-backs show the list
 #   only as `n=<count>`. Two differences:
 #   - the list takes one to 256 distinct trial subjects (m4-synthetic-demo-<12>), each in common.env's
-#     CJ_BETA_SUBJECTS_JSON: the new chain only takes accounts with the national tools and the buffered turn, which in
-#     Hong Kong are the trial accounts, so any other subject would fall back to the old chain on every turn;
+#     CJ_BETA_SUBJECTS_JSON: the new chain only takes accounts with the national tools and the buffered turn. In Hong
+#     Kong the national tools go to the trial accounts only (the buffered turn to them and the assembly pair), so any
+#     other subject would fall back to the old chain on every turn;
 #   - `all` cannot be written here (the reader takes it; this script does not until the coordinator says so). A
 #     hand-written `all` is still shown as `all`.
 #   The image must register both (first by #2814); every older image does not, so rollback-check counts both in
@@ -346,6 +348,13 @@ if mode=='set' and key==DIALOG:
 if mode=='set' and key==HARNESS:
     # #2657: as DIALOG. The switch without its list is off for everybody, so the list goes first.
     assert count(raw,HLIST)==1,HLIST+' must be in worker.env first; nothing written'
+    # #2953 review P3-1: and it must be a list this script wrote. A hand-written `all` (the reader takes it) would
+    # turn the chain on for every trial account, which is the coordinator's to decide, not this run's. The value is
+    # compared, never printed.
+    held=[l.split(b'=',1)[1] for l in raw.split(b'\n') if l.split(b'=',1)[0]==HLIST.encode()][0].decode('utf-8','replace')
+    try:ours=json.loads(held);ours=type(ours) is list and all(type(s) is str for s in ours) and roster_value(','.join(ours),TRIAL,False)==held
+    except (ValueError,RecursionError,AssertionError):ours=False
+    assert ours,HLIST+' in worker.env is not a list of trial subjects as this script writes it (`all` or a hand-made value): unset it and set the list again; nothing written'
 if mode=='set' and key==PROVIDER:
     # s-step67 ②/③: the key JT wrote, exactly once, and neither name anywhere the loader would refuse (names only).
     assert count(raw,SECRET)==1,'CJ_DEEPSEEK_API_KEY must be in worker.env exactly once'

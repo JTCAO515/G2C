@@ -46,12 +46,32 @@ def test_names_are_the_readers_and_registered_for_the_worker_only():
     assert tuple(c['RETIRED']) == RETIRED and not set(RETIRED) & (set(c['KEYS']) | set(c['SHOWN']) | set(c['ON']))
 
 
-def test_the_trial_form_is_the_loaders():
-    """TRIAL is the form deploy.hk.configuration.beta_subjects() requires of every trial (demo) subject, so an invited
-    subject of that form is a trial account."""
+def test_an_invited_subject_of_the_trial_form_is_a_trial_account():
+    """What the list check relies on (#2953 review P3-2): the loader starts only when the trial (demo) list is exactly
+    the invited subjects that begin with the trial prefix, and each of them has the TRIAL form. So a subject the script
+    accepts (TRIAL form, invited) is in the trial list of any worker that is running."""
     c = host()
-    import inspect
-    assert "re.fullmatch(r'" + c['TRIAL'] + "',s)" in inspect.getsource(configuration.beta_subjects)
+    import re
+
+    def loaded(invited, demo):
+        environ = {'CJ_BETA_SUBJECTS_JSON': json.dumps(invited), configuration.DEMO_SUBJECTS: json.dumps(demo),
+                   'CJ_BETA_DB_TARGET': 'hk-local'}
+        with patch.dict(os.environ, environ, clear=True):
+            return configuration.beta_subjects()
+
+    subjects, demo = loaded([A, B, COHORT], [A, B])
+    assert demo == frozenset((A, B)) and all(re.fullmatch(c['TRIAL'], s) for s in demo)
+    assert re.fullmatch(c['TRIAL'], COHORT) is None and COHORT not in demo
+    # an invited subject of the trial form that the trial list leaves out: the worker does not start
+    with pytest.raises(ValueError):
+        loaded([A, B, COHORT], [A])
+    # a trial-list subject that is not invited, or not of the TRIAL form: the worker does not start either
+    with pytest.raises(ValueError):
+        loaded([A, COHORT], [A, B])
+    for odd in (A + 'a', A[:-1], A.upper(), 'm4-synthetic-demo-' + 'a' * 11 + '-'):
+        assert re.fullmatch(c['TRIAL'], odd) is None
+        with pytest.raises(ValueError):
+            loaded([odd, COHORT], [odd])
 
 
 def test_list_value_is_the_readers_format_and_never_all():
@@ -155,6 +175,45 @@ def test_the_two_new_keys_can_be_written_the_list_first(tmp_path):
     assert fake.read('worker.env') == before
     code, report, err = fake.run('rollback-check', constants=c)
     assert code == 0 and report['rollback_ready'] is True
+
+
+@pytest.mark.parametrize('held', ['all', '[]', 'not json', '{"a":1}', '["%s"]' % COHORT, '["%s","%s"]' % (A, COHORT),
+                                  '["%s", "%s"]' % (A, B), '["%s","%s"]' % (A, A), '[1]', '[["%s"]]' % A, ' ["%s"]' % A])
+def test_the_switch_is_refused_over_a_list_this_script_did_not_write(tmp_path, held):
+    """#2953 review P3-1: a hand-written `all` (or any value but the script's own compact list of trial subjects) in
+    worker.env must not be turned on by `set CJ_LIO_HARNESS=1`."""
+    c = host()
+    fake = fake_host(tmp_path)
+    fake.write('worker.env', fake.read('worker.env') + (LIST + '=' + held + '\n').encode('utf-8', 'surrogateescape'))
+    before = fake.read('worker.env')
+    code, report, err = fake.run('set', SWITCH + '=1', constants=c)
+    assert code != 0 and 'is not a list of trial subjects as this script writes it' in err and 'nothing written' in err
+    assert fake.read('worker.env') == before and fake.recreates() == 0
+    assert A not in err and COHORT not in err   # the value is compared, never printed
+    # it can always be taken off, and the script's own list then turns on as usual
+    code, report, err = fake.run('unset', LIST, 'unchecked', constants=c)
+    assert code == 0 and report['ok'] is True, err
+    code, report, err = fake.run('set', LIST + '=' + A + ',' + B, constants=c)
+    assert code == 0 and report['ok'] is True, err
+    code, report, err = fake.run('set', SWITCH + '=1', constants=c)
+    assert code == 0 and report['ok'] is True and report['seen'][SWITCH] == '1', err
+
+
+def test_the_switch_is_refused_over_a_list_line_that_is_not_text(tmp_path):
+    c = host()
+    fake = fake_host(tmp_path)
+    fake.write('worker.env', fake.read('worker.env') + LIST.encode() + b'=["m4-synthetic-demo-\xff"]\n')
+    before = fake.read('worker.env')
+    code, report, err = fake.run('set', SWITCH + '=1', constants=c)
+    assert code != 0 and 'is not a list of trial subjects as this script writes it' in err
+    assert fake.read('worker.env') == before and fake.recreates() == 0
+
+
+def test_a_hand_written_all_is_shown_as_it_is_read(tmp_path):
+    c = host()
+    fake = fake_host(tmp_path, worker=LIST + '=all\n')
+    code, report, err = fake.run('show', constants=c)
+    assert code == 0 and report['seen'][LIST] == 'all' and report['present'][LIST] == 1
 
 
 def test_unset_with_the_sha_of_the_set_gives_back_the_same_file(tmp_path):
