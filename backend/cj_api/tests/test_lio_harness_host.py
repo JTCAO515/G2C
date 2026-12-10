@@ -815,8 +815,9 @@ class UnderTheMemoryMask(unittest.TestCase):
         worker = Worker(['ok'])
         run('and now?', worker, database=FakeDatabase(rows))
         record = dict(worker.events)['effect_committed']
-        self.assertIsNone(self.given.parse_context(record))          # complete=false reads as no record
-        self.assertIn('"complete":false', record)
+        # #3016 停点 6 总控 1004 批准: a complete record (was complete=false): read_mask weighs the whole account.
+        self.assertIsNotNone(self.given.parse_context(record))
+        self.assertIn('"complete":true', record)
 
     def test_without_the_switch_nothing_is_recorded(self):
         self.switch.stop()

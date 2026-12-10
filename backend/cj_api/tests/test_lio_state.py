@@ -313,7 +313,9 @@ class ContextGiven(unittest.TestCase):
         forget('run-m9')
         begin('run-m9')
         lio_state.HarnessState(FakeDatabase(rows)).load(ask('m9'))
-        self.assertIn('"complete":false', take('run-m9', memory=False))
+        # #3016 停点 6 总控 1004 批准: complete (was false): read_mask weighs the whole account, so load no
+        # longer calls `fail`.
+        self.assertIn('"complete":true', take('run-m9', memory=False))
         alone = self.taken(lio_state.HarnessState(FakeDatabase(chat(Row('m1', T0, 'Here')))))
         self.assertEqual(alone.originals, {sha256(b'm1').hexdigest()})
 

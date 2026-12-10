@@ -238,14 +238,14 @@ def check_harness(api, _headers, database, auth, _subject, _scope, memory, root)
         raw = json.loads(records[0].removeprefix(CONTEXT_EFFECT))
         assert (raw['memory'], raw['derived']) == (False, False), records
         assert raw['originals'] == raw['replies'] == [message_digest(mid)], records
-        # Same conversation: a complete record. Another conversation's turn: incomplete (read_mask weighs one
-        # conversation; that reply keeps the rule before records).
-        assert raw['complete'] is (tag == 'masked'), records
-        assert (parse_context(records[0]) is None) is (tag == 'cross'), records
+        # #3016 停点 6 总控 1004 批准: a complete record in both cases (was: incomplete for another conversation's
+        # turn): read_mask now weighs the whole account and HarnessState.load no longer calls `fail` across them.
+        assert raw['complete'] is True, records
+        assert parse_context(records[0]) is not None, records
     logging.getLogger('cj_usage.audit').removeHandler(audit)
     print('PASS new Lio chain through the real worker: answered, tool round, program reply, cut-off output unknown; off, unlisted and a RUN on a bound registry stay on the old chain; '
           'with the Memory mask on it answers, hands the earlier turn over under the mask and records what it handed (no Memory record); '
-          'an earlier conversation\'s turn is in the next conversation\'s input, recorded incomplete',
+          'an earlier conversation\'s turn is in the next conversation\'s input, recorded complete (#3016)',
           flush=True)
 
 

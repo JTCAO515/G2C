@@ -46,8 +46,9 @@ class Db:
             return [(d,) for d in self.fenced]
         if "status='active'" in sql:
             return [(i,) for i, s in self.items.items() if s == 'active']
-        if sql.startswith('SELECT message_id,sequence,input_sha256 FROM cj_message_receipt'):
-            return [(mid, int(mid[1:]), '0' * 64) for mid in self.receipts]
+        if sql.startswith('SELECT m.message_id,m.conversation_id,m.generation,m.sequence,m.input_sha256,r.expires_at'):
+            # The account's messages (#3016): here one conversation, taken by the worker in sequence order.
+            return [(mid, 'c', 'g', int(mid[1:]), '0' * 64, int(mid[1:])) for mid in self.receipts]
         if 'origin_refs' in sql:
             return [(json.dumps([ref(mid) for mid in mids]),) for item, mids in self.origins.items()
                     if self.items.get(item) in ('disabled', 'withdrawn')]
@@ -136,11 +137,12 @@ class Decision(unittest.TestCase):
                     records={mid: [given('keep')] for mid in IDS})
         mask = m.read_mask(erased, BINDING, window)
         self.assertEqual((mask.dropped, mask.withheld), (frozenset(), {'m3', 'm4'}))
-        # Origins in another conversation or generation do not reach this one.
+        # #3016 停点 6 总控 1004 批准: an origin outside the binding's conversation now reaches these replies
+        # without a context record (was: frozenset()): read_mask weighs the whole account (both cutoffs).
         other = Db(items={'keep': 'active', 'x': 'withdrawn'}, origins={'x': ['m1']},
                    records={mid: [given('keep')] for mid in IDS})
         self.assertEqual(m.read_mask(other, SimpleNamespace(**dict(vars(BINDING), generation='g2')), window).withheld,
-                         frozenset())
+                         {'m3', 'm4'})
 
     def test_a_failed_read_gives_none(self):
         from psycopg import OperationalError
@@ -253,7 +255,9 @@ class ContextRecords(unittest.TestCase):
         original = m.MAX_SCAN
         try:
             m.MAX_SCAN = 3
-            self.assertEqual(m.read_mask(db, BINDING, REFS).withheld, {'m2', 'm3', 'm4'})
+            # #3016 停点 6 总控 1004 批准: past MAX_SCAN (counted over the account) read_mask gives None and
+            # the caller keeps the old rule (was: a Mask with the old rule for the window only).
+            self.assertIsNone(m.read_mask(db, BINDING, REFS))
         finally:
             m.MAX_SCAN = original
         self.assertEqual(m.read_mask(db, BINDING, REFS).withheld, {'m2'})
