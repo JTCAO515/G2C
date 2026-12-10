@@ -173,6 +173,8 @@ struct LioAttractionReminderScheduler: Sendable {
     let center: any LioAttractionReminderCenter
     /// The signed-in account every identifier this scheduler builds, reads or removes belongs to (#1922).
     let scope: LioAttractionReminderScope
+    /// Where the ledger of server-set notifications is kept (A-8 #2852).
+    nonisolated(unsafe) var defaults: UserDefaults = .standard
 
     /// The reminder for a sight and visit day, with this account's identifier.
     func request(for rule: LioAttractionBookingRule, visit: Date, now: Date, language: LioLanguage) -> LioAttractionReminder.Request? {
@@ -185,6 +187,9 @@ struct LioAttractionReminderScheduler: Sendable {
     func schedule(_ request: LioAttractionReminder.Request) async throws -> Outcome {
         guard await center.requestAuthorization() else { return .notAllowed }
         try await center.add(request)
+        // A-8 (#2852, A-1 review 1): set by hand now, so it is the traveler's; a refresh of the server's records no
+        // longer removes it.
+        LioServerReminderLedger(defaults: defaults, scope: scope).forget(request.id)
         if let legacy = LioAttractionReminderItem(id: request.id)?.legacyID { await center.remove(legacy) }
         return .scheduled
     }

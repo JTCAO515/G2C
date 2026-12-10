@@ -63,19 +63,32 @@ def _profile_env(profile, subjects):
     return env
 
 
+def check_amap_key(key, allow_live_amap):
+    """现网那把高德 key 没有批准记录就拒跑。只关模型工具不够：规划里的城市解析不经模型工具、直接调高德，
+    换成无效 key 只会让那些轮次变成 unknown，被误读成 Lio 退步（#2877 审查）。"""
+    from eval.multiturn.keychain import LIVE_AMAP_FINGERPRINTS, fingerprint
+    if fingerprint(key) in LIVE_AMAP_FINGERPRINTS and not allow_live_amap:
+        raise SystemExit('本机高德 key 是香港现网那把（reminders 560）：评测要用它，须传 --allow-live-amap <批准记录>；'
+                         '否则等评测专用的高德 key')
+    return key
+
+
 class LocalChain(Chain):
     name = 'local'
     capabilities = frozenset()  # 资料注入、第二账号、记忆页操作：本地组装暂不支持，见 README
 
-    def __init__(self, profile, *, mode='fixture', live_approval=None, fixture_reply=None):
+    def __init__(self, profile, *, mode='fixture', live_approval=None, fixture_reply=None, allow_live_amap=None):
         if mode not in ('fixture', 'live'):
             raise ValueError('mode 只能是 fixture 或 live')
         if mode == 'live' and not live_approval:
             raise ValueError('真模型运行需要 --live-approval（总控 / JT 的批准记录）')
         self.profile = load_profile(profile)
         self.mode, self.live_approval = mode, live_approval
+        # 现网高德 key 只在显式批准时才用（写批准记录，如 'reminders 5xx'），否则 live 拒跑。
+        self.allow_live_amap = allow_live_amap
         self.fixture_reply = fixture_reply or (lambda text, locale: f'[fixture] {text}')
         self.stack = None
+        self.amap = None  # live 模式下的高德计数（amap_quota.AmapQuota），fixture 模式不调高德
 
     # ---- 整次运行一次：起库、建号、组装 ----
     def prepare(self, dialogues, reps, out_dir):
@@ -165,7 +178,9 @@ class LocalChain(Chain):
 
             transport = Recording()
             m4_key, deepseek_key = keychain(EVAL_DASHSCOPE), keychain('g2c-deepseek')
-            amap_key = keychain('g2c-amap-web-key')
+            amap_key = check_amap_key(keychain('g2c-amap-web-key'), self.allow_live_amap)
+            from eval.multiturn.amap_quota import AmapQuota, metered
+            self.amap = self.stack.enter_context(metered(AmapQuota()))
         answer = None
         if os.environ.get('CJ_MODEL_PROVIDER') == 'deepseek':
             answer = MeteredDashScopeProvider(DashScopeConfig(DEEPSEEK_BASE, DEEPSEEK_MODEL, deepseek_key,
@@ -249,20 +264,21 @@ class LocalChain(Chain):
         self.current.clear()
         self.current.update(message_id=mid, text=turn['user'], locale=value['locale'])
         before = self.spent()
+        refused = self.amap.refused if self.amap is not None else 0
         started = time.monotonic()
         sent = self.api.post('/v2/lio/messages', content=json.dumps(value).encode(), headers=self._headers(handle))
         if sent.status_code != 200:
             return TurnOutcome(None, 'error', error=f'send {sent.status_code}: {sent.text[:300]}')
         cid = sent.json()['conversation_id']
         handle['conversations'][key] = cid
-        with _audit_warnings() as warnings:
+        with _audit_warnings() as (audit, warnings):
             outcomes = self.process()
         elapsed = round(time.monotonic() - started, 2)
         shown = self.api.get('/v2/lio/timeline', params=dict(conversation_id=cid), headers=self._headers(handle))
         rows = [m for m in shown.json().get('messages', []) if m.get('message_id') == mid]
         if not rows:
             return TurnOutcome(None, 'unknown', model_inputs=list(self.current.get('inputs', [])), elapsed_s=elapsed,
-                               error=f'timeline 里没有本轮：{[o.status for o in outcomes]}',
+                               error=f'timeline 里没有本轮：{[o.status for o in outcomes]}', audit=audit,
                                evidence=extract_evidence(self.current.get('bodies', [])))
         row = rows[0]
         cards = [{'target': tag['target'], 'label': tag.get('label') or tag.get('text') or ''}
@@ -271,9 +287,12 @@ class LocalChain(Chain):
         answer = row.get('answer') or None
         # 没有正文时把 worker 的审计告警记进 error，便于分开“链路失败”和“模型答错”（只有审计码，不含原文）
         error = '' if answer else ' | '.join(warnings)[:1000]
+        # 本轮有高德连接因日上限被拒：结果按 amap_cap 记，不算 Lio 退步（reminders 590）
+        flags = ['amap_cap'] if self.amap is not None and self.amap.refused > refused else []
         return TurnOutcome(answer=answer, status=row.get('status', 'unknown'), cards=cards, error=error,
                            model_inputs=list(self.current.get('inputs', [])), elapsed_s=elapsed,
-                           cost_cny=self.spent() - before, evidence=extract_evidence(self.current.get('bodies', [])))
+                           cost_cny=self.spent() - before, flags=flags,
+                           evidence=extract_evidence(self.current.get('bodies', [])), audit=audit)
 
     def apply(self, handle, op, outcome):
         if op['op'] in ('accept_memory_candidate', 'memory_card'):
@@ -308,6 +327,10 @@ class LocalChain(Chain):
     def ledger(self):
         """作答一侧按模型分开记账：调用数、token、金额（eval/fees.py 的公开价）。"""
         return model_ledger(self.budget.inspect())
+
+    def amap_ledger(self):
+        """本次运行的高德调用：次数、被日上限拒绝的次数、按接口的请求数。fixture 模式为 None。"""
+        return None if self.amap is None else self.amap.ledger()
 
     def spent(self):
         if getattr(self, 'budget', None) is None:
@@ -344,25 +367,39 @@ def assert_own_checkout(modules=None, root=ROOT):
         raise RuntimeError(f'产品代码不是来自本检出 {root}（检查 PYTHONPATH 与虚拟环境的 .pth）：{found[:5]}')
 
 
+AUDIT_INFO_PREFIXES = ('LIO_PLANNING_', 'LIO_INTAKE_')
+
+
 @contextmanager
 def _audit_warnings():
-    """收集本轮 cj_provider / cj_usage 审计日志里 WARNING 及以上的行（M4_MODEL_UNKNOWN、LIO_RUN_UNKNOWN 等）。"""
+    """收集本轮 cj_provider / cj_usage 审计日志：WARNING 及以上的全部行（M4_MODEL_UNKNOWN、LIO_RUN_UNKNOWN、
+    LIO_INTAKE_REJECTED 等），再加 INFO 级里 ``LIO_PLANNING_`` / ``LIO_INTAKE_`` 开头的行（规划去向、中途咨询直答）。
+    只有审计码和摘要字段，不含原文。返回 (全部收集的行, 其中 WARNING 及以上的行)。"""
     import logging
-    found = []
+    found, warnings = [], []
 
     class Collect(logging.Handler):
         def emit(self, record):
-            found.append(record.getMessage()[:300])
+            message = record.getMessage()
+            if record.levelno >= logging.WARNING:
+                warnings.append(message[:300])
+                found.append(message[:300])
+            elif message.startswith(AUDIT_INFO_PREFIXES):
+                found.append(message[:300])
 
-    handler = Collect(level=logging.WARNING)
+    handler = Collect(level=logging.INFO)
     loggers = [logging.getLogger(name) for name in ('cj_provider.audit', 'cj_usage.audit')]
+    levels = [logger.level for logger in loggers]
     for logger in loggers:
         logger.addHandler(handler)
+        if logger.getEffectiveLevel() > logging.INFO:
+            logger.setLevel(logging.INFO)  # 只在本轮内放开到 INFO，结束后恢复
     try:
-        yield found
+        yield found, warnings
     finally:
-        for logger in loggers:
+        for logger, level in zip(loggers, levels):
             logger.removeHandler(handler)
+            logger.setLevel(level)
 
 
 def assert_synthetic_only(subjects, connection, temporary):

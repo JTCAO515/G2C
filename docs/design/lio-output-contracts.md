@@ -65,13 +65,16 @@ U 线负责。代码在 `backend/cj_api/lio_harness/contracts.py`，样例题在
 
 ## 6. 保守回答的顺序（fallback）
 
-- 契约里的 fallback 是一串有顺序的级别，取值只能用 `failure.TIERS` 里的四个，顺序也要和那里一致：trimmed → ask_card → official → plain。
+- 契约里的 fallback 是一串级别，取值只能用 `contracts.TIERS` 里的四个，顺序也要和那里一致：trimmed → ask_card → official → plain。契约决定用哪几级，不决定顺序。
+- `failure.conservative` 按旅客格的 fallback 逐级试，第一级条件满足的就用（#2656 后续 3）。每个旅客格都以 plain 收尾，`failure.py` 加载时检查。
 - 要素缺失时，先带着 `contract_missing:<要素>` 的反馈让模型重写；重试用完，才按这个顺序往下走。
-- ask_card 还有三个前提，契约管不到：
+- ask_card 还有几个前提，契约管不到：
+  - 宿主能画卡（`Ports.shows_cards`）；
+  - 意图有卡片固定句（`failure.ASK_NEARBY`：交通、付款、吃饭、通用）。weather 的契约允许 ask_card，但没有固定句，所以仍给 plain；
   - 有已经确认的城市；
   - 不是被内容审核拦下的；
   - 卡片通过 `share_leaks` 检查。
-- 契约表可以接替 `failure.ASK_NEARBY` 和 `ASK_OFFICIAL` 这两个意图集合，由 M4M5 来接。现有行为里有一处差别：weather 用的是 `plain`，契约里允许 ask_card，但 `ASK_NEARBY` 里没有 weather。接过去时要在两边里选一个。
+- official 只在 `policy` 契约里有，原来的 `failure.ASK_OFFICIAL` 已删；它还要求本轮事实卡来源带链接。
 
 ## 7. 私人原因（给第三方看的内容）
 
@@ -100,6 +103,5 @@ U 线负责。代码在 `backend/cj_api/lio_harness/contracts.py`，样例题在
 ## 9. 还没做、待定
 
 - `intents.py` 换成从本文件导入（`from .contracts import CONTRACTS`）由 M 线来改。在那之前，`checks.contract` 读的仍是一维表。换导入后表变成两维，M 和 M4M5 要连同使用 `CONTRACTS` 的地方一起改。
-- `failure.py` 现在没有 `TIERS` 常量（分级只写在 `Conservative.tier` 的注释里）。M4M5 把 fallback 接过去时加上这个常量，测试里的对齐检查才会真正执行。
 - (a) 里「每条要求对应一句固定的话」的那张要求表，还没有落地。它和出示卡、饮食卡一起，在卡片目录 #2836 里定。
 - 新的契约键，以及每行意图用哪个键，仍然由 M 线在 `intents.py` 里决定。

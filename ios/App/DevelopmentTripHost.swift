@@ -921,8 +921,6 @@ private var developmentHostEnvironment: [String: String] {
     let lioTripHistory: LioTripHistoryClient
     let lioMemoryActions: LioMemoryActionsClient
     let lioMemoryConsent: LioMemoryConsentClient
-    /// #1994: the Undo of an automatic save (does nothing unless `G2CAutosaveUndoEnabled`).
-    let lioTripUndo: LioTripUndoClient
     /// #1723 PR-2: reads a chat plan's places before saving (does nothing unless `G2CChatTripPlacesEnabled`).
     let lioChatTripPlaces: LioChatTripPlaces
     let lioTranslationHistory: LioTranslationHistory
@@ -1024,7 +1022,6 @@ private var developmentHostEnvironment: [String: String] {
         lioTripHistory = LioTripHistoryClient(timeline: lioClient, recovery: recovery, scope: scope, lease: lease)
         lioMemoryActions = LioMemoryActionsClient(timeline: lioClient, recovery: recovery, scope: scope, lease: lease)
         lioMemoryConsent = LioMemoryConsentClient(timeline: lioClient)
-        lioTripUndo = LioTripUndoClient(timeline: lioClient)
         lioChatTripPlaces = .signed(lioClient)
         #endif
         let betaRead = configuration.endpoint.host == "api-beta.go2china.space"
@@ -1272,6 +1269,38 @@ private var developmentHostEnvironment: [String: String] {
             return trip === lioRetainedTrip
         }
     }
+
+    #if G2C_DEMO_BETA
+    /// #2854 (A-10): the offline view's folder for the sign-in the App could not reach (never one the server refused).
+    /// Read only: it does not activate the session, create a folder or contact a server. Nil when the switch is off or
+    /// the account has no folder on this phone.
+    func lioOfflineAccount() -> LioOfflineAccount? {
+        guard LioOfflineModeFeature.enabledInBuild,
+              let (configuration, expiry) = accounts.unreachableSignIn({ material in
+                  try self.sessionInputs(material).map { inputs in
+                      (inputs.configuration, try material.withBytes { try DemoInviteSession.decode($0, now: Date()).grant.expiry })
+                  }
+              }),
+              let support = try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                                                         appropriateFor: nil, create: false) else { return nil }
+        let directory = support.appendingPathComponent("G2CDevelopmentMessages", isDirectory: true)
+            .appendingPathComponent(configuration.environmentID.uuidString, isDirectory: true)
+            .appendingPathComponent(configuration.accountID.uuidString, isDirectory: true)
+            .resolvingSymlinksInPath()
+        var isDirectory: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: directory.path, isDirectory: &isDirectory), isDirectory.boolValue else {
+            return nil
+        }
+        let environment = configuration.environmentID, account = configuration.accountID
+        return LioOfflineAccount(messageDirectory: directory, accountID: account.uuidString, availableUntil: expiry,
+                                 isCurrent: { [weak self] in
+            guard let self, let now = self.accounts.unreachableSignIn({ try self.sessionInputs($0)?.configuration }) else {
+                return false
+            }
+            return now.environmentID == environment && now.accountID == account
+        })
+    }
+    #endif
 
     func localMedicalCardStorage() -> LocalMedicalCardStorage? {
         let scope = localSupportDraftScope
@@ -2079,6 +2108,7 @@ private func developmentCleanupHash(_ value: Data) -> String {
                 let reminders = LioAttractionReminderScope(account: scope.account.uuidString)
                 try LioAttractionReminderPurge.erase(reminderSnapshot, of: reminders, in: LioSystemReminderNotifications())
                 reminderSnapshot = reminderSnapshot?.withoutSightReminders(of: reminders)
+                LioAttractionReminderPurge.forgetServerRecords(account: scope.account.uuidString)
                 // A-8 (#2852): and the sight booking reminders set before #1922, which carry no account segment.
                 // Notifications on this phone only.
                 try LioAttractionReminderPurge.eraseLegacy(reminderSnapshot, in: LioSystemReminderNotifications())
