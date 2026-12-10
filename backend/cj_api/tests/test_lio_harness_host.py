@@ -655,6 +655,21 @@ class BackToTheOldChain(unittest.TestCase):
         self.assert_old_chain(outcome, worker)
         self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=declined:no_program intent=memory_command'])
 
+    def test_a_turn_the_old_planning_does_not_take_says_the_ordinary_path_answers(self):
+        """M-6 retirement batch 1 (#2657) waits for no turn answered by the old ordinary path: that path is told apart."""
+        class NotPlanning(Legacy):
+            def execute(self, *arguments):
+                super().execute(*arguments)
+                return None   # "this is not planning": the worker answers on its old ordinary path
+        worker = Worker([])
+        outcome, lines = logged(self, lambda: run('Plan 3 days in Shanghai for me', worker, NotPlanning()))
+        self.assertIsNone(outcome.result)
+        self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=declined:legacy_intent intent=trip_plan',
+                                 'LIO_LEGACY_PATH run_id=run-1 path=ordinary'])
+        # The switch off: the old chain as it was, no line of this chain.
+        with self.assertNoLogs('cj_usage.audit', 'INFO'):
+            run('Plan 3 days in Shanghai for me', Worker([]), NotPlanning(), enabled=False)
+
     def test_a_memory_recogniser_that_raises_sends_the_turn_back(self):
         """#2698 review P2-8, decided: the recogniser's error is not "no memory instruction" (a "please forget…" would be
         answered by the model as an ordinary message); routing runs before any metered call, so the old chain answers."""

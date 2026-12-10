@@ -454,7 +454,13 @@ class HarnessDispatch:
             self._log(binding, 'error:' + type(error).__name__, None)
             result = None
         if result is None:
-            return self._old.execute(worker, binding, state, text, original)
+            answered = self._old.execute(worker, binding, state, text, original)
+            if answered is None:
+                # The old planning object did not take it either, so the worker's old ordinary answer path answers. Its own
+                # line (not LIO_HARNESS_TURN, whose one line per turn is already written): retirement batch 1 (#2657) waits
+                # until no turn is answered this way.
+                _audit.info('LIO_LEGACY_PATH run_id=%s path=ordinary', binding.run_id)
+            return answered
         return run.state
 
     def _log(self, binding, outcome, intent):
