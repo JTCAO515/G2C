@@ -13,7 +13,6 @@ itself is broken, as every item would then look new.
 Usage: python3 -B scripts/nia_watch.py [--seen PATH] [--json]
 """
 import argparse
-import gzip
 import html
 import json
 import os
@@ -21,6 +20,7 @@ from pathlib import Path
 import re
 import sys
 import urllib.request
+import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEN = ROOT / 'knowledge/watch/nia-seen.v1.json'
@@ -38,13 +38,15 @@ class SeenError(Exception):
 
 def parse(page):
     """[(column, item id, title, date)] in page order, from the HTML of one list page."""
-    return [(column, item, html.unescape(title).strip(), day) for column, item, title, day in _ITEM.findall(page)]
+    # Whitespace, line breaks included, folds to one space: a title printed after ::warning:: can never start a line
+    # of its own, which the runner would read as a workflow command.
+    return [(column, item, ' '.join(html.unescape(title).split()), day) for column, item, title, day in _ITEM.findall(page)]
 
 
 def decode(raw):
-    # The site sends gzip whether or not it was asked for.
+    # The site sends gzip whether or not it was asked for. At most MAX_BYTES come out, however small the input.
     if raw[:2] == b'\x1f\x8b':
-        raw = gzip.decompress(raw)
+        raw = zlib.decompressobj(31).decompress(raw, MAX_BYTES)
     return raw.decode('utf-8', 'replace')
 
 

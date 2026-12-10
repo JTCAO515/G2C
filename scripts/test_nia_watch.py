@@ -48,6 +48,17 @@ class Watch(unittest.TestCase):
         self.assertEqual(nia_watch.parse(PAGE), [('n741542', 'c1830815', '关于恢复签发“通行证”的公告', '2026-12-09'),
                                                  ('n741542', 'c1999999', '新公告', '2026-12-11')])
 
+    def test_a_title_can_never_start_a_line_of_its_own(self):
+        page = PAGE.replace('新公告', 'x&#10;::error::forged\n  y')
+        title = nia_watch.parse(page)[1][2]
+        self.assertEqual(title, 'x ::error::forged y')
+        code, out, _ = self.run_with({'n741542': page})
+        self.assertFalse(any(line.startswith('::error::') for line in out.splitlines()))
+
+    def test_decompression_is_bounded(self):
+        bomb = gzip.compress(b'a' * (nia_watch.MAX_BYTES * 4))
+        self.assertEqual(len(nia_watch.decode(bomb)), nia_watch.MAX_BYTES)
+
     def test_gzip_is_read_whether_asked_for_or_not(self):
         self.assertEqual(nia_watch.decode(gzip.compress(PAGE.encode())), PAGE)
         self.assertEqual(nia_watch.decode(PAGE.encode()), PAGE)
