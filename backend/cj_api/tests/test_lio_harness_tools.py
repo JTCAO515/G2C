@@ -140,44 +140,6 @@ class Runs(unittest.TestCase):
         self.assertIn('外卡可绑定支付宝。', result.content)
 
 
-class SameAsTheOldPort(unittest.TestCase):
-    """Every call parse accepts runs exactly as lio_harness_host.WorkerTools.call ran it: the same operations with the
-    same arguments, the same events, and the same result apart from the added next_step."""
-
-    def both(self, name, arguments, table, city):
-        old_worker, new_worker = Worker(tools_table=table), Worker(tools_table=table)
-        old_ctx, new_ctx = context(old_worker, city=city), context(new_worker, city=city)
-        old_events, new_events = [], []
-        old_ctx.run.event = lambda *event: old_events.append(event)
-        new_ctx.run.event = lambda *event: new_events.append(event)
-        call = ToolCall('c1', name, json.dumps(arguments))
-        old = host.WorkerTools(old_ctx.run, city, False).call(call, None, None)
-        parsed = tools.parse(call)
-        self.assertNotIsInstance(parsed, ToolResult)
-        new = host_tools.call(name, parsed, new_ctx)
-        self.assertEqual(new_worker.operations, old_worker.operations)
-        self.assertEqual(new_events, old_events)
-        self.assertEqual(new.sources, old.sources)
-        body = json.loads(new.content)
-        body.pop('next_step', None)
-        self.assertEqual(body, json.loads(old.content))
-
-    def test_each_tool_with_and_without_a_confirmed_city(self):
-        for name in tools.NAMES:
-            for city in (CITY, None):
-                if city is None and name in tools.CITY_TOOLS:
-                    continue  # the loop refuses these before the tool port (loop.gated, NEEDS_CITY)
-                with self.subTest(name=name, city=city):
-                    self.both(name, tools.EXAMPLES[name], TABLE, city)
-
-    def test_empty_and_failed_results(self):
-        for registration, data in (('tool.place', NO_PLACE), ('tool.place', dict(NO_PLACE, outcome='rate_limited')),
-                                   ('tool.weather', dict(WEATHER, forecasts=[]))):
-            name = 'place_search' if registration == 'tool.place' else 'weather'
-            with self.subTest(registration=registration, outcome=data.get('outcome')):
-                self.both(name, tools.EXAMPLES[name], dict(TABLE, **{registration: data}), CITY)
-
-
 PINNED = Path(__file__).with_name('lio_harness_tools_results.v1.json')
 
 
@@ -204,8 +166,7 @@ def pinned_cases():
 
 class Pinned(unittest.TestCase):
     """call() against a recorded copy of what it returned when #3027 was reviewed: the whole result, its sources, the
-    progress events and the operations run. SameAsTheOldPort checks the same calls against the old host port and goes
-    once the host runs on call() (M wiring); this record stays."""
+    progress events and the operations run. The old-port comparison is gone now that the host runs on call() (M wiring); this record stays."""
 
     def test_each_call_returns_what_was_recorded(self):
         recorded = {item['id']: item for item in json.loads(PINNED.read_text(encoding='utf-8'))['results']}
@@ -228,7 +189,7 @@ class Pinned(unittest.TestCase):
 
 
 class Query(unittest.TestCase):
-    """query(): what call() sends, normalised; the same value the host's WorkerTools.query gives for the raw call."""
+    """query(): what call() sends, normalised."""
 
     def test_query_is_what_call_sends_and_what_the_host_computes(self):
         for name in tools.NAMES:
@@ -240,7 +201,6 @@ class Query(unittest.TestCase):
                     worker = Worker(tools_table=TABLE)
                     ctx = context(worker, city=city)
                     got = host_tools.query(name, tools.parse(raw), ctx)
-                    self.assertEqual(got, host.WorkerTools(ctx.run, city, False).query(raw))
                     host_tools.call(name, tools.parse(raw), ctx)
                     sent = worker.operations[0][2][0]
                     self.assertEqual(got, (worker.operations[0][1].split('.', 1)[1],

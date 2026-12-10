@@ -13,7 +13,7 @@ from unittest import mock
 from cj_agent.provider import M4_NATIVE_TURN_BUFFERED, M4_NATIVE_TURN_STREAM, ProviderUnknown
 from cj_api import lio_harness_host as host
 from cj_api import lio_state
-from cj_api.lio_harness import prompt
+from cj_api.lio_harness import prompt, tools
 from cj_api.local_app import ISSUER, scope_for
 from cj_api.real_services import NATIONAL_TOOLS, ModelInput
 from cj_usage.metered_exit import BudgetUnknown
@@ -406,7 +406,7 @@ class Tools(unittest.TestCase):
     def test_a_failed_lookup_tells_the_model_and_the_turn_goes_on(self):
         worker = self.weather_turn(tools_table={'tool.weather': ProviderUnknown('weather')})
         outcome, lines = logged(self, lambda: run('Will it rain in Shanghai tomorrow?', worker))
-        self.assertEqual(worker.operations[2][2].messages[-1]['content'], host.LOOKUP_FAILED)
+        self.assertEqual(worker.operations[2][2].messages[-1]['content'], tools.upstream_failed('weather'))
         self.assertEqual(worker.events[-2:], [('text_delta', 'Light rain tomorrow.'), ('completed', '')])
         self.assertEqual(lines[0], 'LIO_HARNESS_TOOL_FAILED run_id=run-1 tool=weather error=ProviderUnknown')
         # The progress line is closed even though the lookup failed, and no source is shown.
@@ -417,7 +417,7 @@ class Tools(unittest.TestCase):
         worker = Worker([[call('weather', dict(when='tomorrow'))], 'I could not check.'], city=SHANGHAI)
         run('Will it rain in Shanghai tomorrow?', worker)
         self.assertEqual([registration for _, registration, _ in worker.operations], ['model.tool_turn', 'model.tool_turn'])
-        self.assertEqual(worker.operations[1][2].messages[-1]['content'], host.BAD_ARGUMENTS)
+        self.assertEqual(worker.operations[1][2].messages[-1]['content'], tools.bad_arguments('weather', 'the fields start_date, end_date are missing'))
 
     def test_the_city_lookup_counts_towards_the_runs_allowance(self):
         from cj_api.lio_harness import loop
