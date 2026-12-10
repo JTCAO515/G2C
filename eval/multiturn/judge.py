@@ -9,8 +9,10 @@
 - ``none``：不跑评委，评委判据记为“未判”，只出代码判据的结果；
 - ``fake``：测试用，按固定规则回答；
 - ``dashscope``：通义千问，走 OpenAI 兼容接口；
-- ``claude``：Anthropic Claude（#2648，JT 12-09 定：评委只用千问和 Claude），用官方 ``anthropic`` SDK。
-  评测对话都是合成号，Claude 是境外服务，只在评测进程里调用。
+- ``claude``：Anthropic Claude，用官方 ``anthropic`` SDK；
+- ``openai``：ChatGPT（JT 12-10 要求加，总控 reminders 840 定为评委，改掉 12-09“只用千问和 Claude”那条），
+  走 chat/completions。
+  评测对话都是合成号；Claude 和 ChatGPT 是境外服务，只在评测进程里调用。
 费用按回执 token 和公开刊例估算，密钥只读钥匙串里的评测专用条目。
 不评同厂商：评委厂商和作答模型的厂商相同就拒跑，除非明说只作对照（``--allow-same-vendor``，结果里记下）。
 """
@@ -71,6 +73,7 @@ class Verdicts:
     error: str = ''
     tokens: dict = field(default_factory=dict)
     calls: int = 0  # 实际发出的 HTTP 调用次数（含失败重试）
+    served: str = ''  # 回执里的实际型号
 
 
 class NoJudge:
@@ -114,6 +117,14 @@ VENDORS = {
     'claude': dict(kind='anthropic', keychain='g2c-anthropic-eval', default='claude-opus-5-5', abroad=True,
                    optional=True,
                    prices={'claude-opus-5-5': (4 * USD_CNY, 20 * USD_CNY)}),
+    # 出处：OpenAI 官方价格页和型号页（2026-12-10 读取）https://developers.openai.com/api/docs/pricing 、
+    # https://developers.openai.com/api/docs/models/gpt-6.2-sol 。默认用“日常工作首选”的 gpt-6.2-sol；旗舰 gpt-6.2-astra 可用
+    # --judge-model 指定。输入按 30 分钟缓存写入价（$2.5 / $10，高于基础输入 $2 / $8）保守计，缓存读取不打折；
+    # 推理 token 计入 completion_tokens，按输出价。超过 27.2 万输入 token 加价，评委提示词远小于此。
+    'openai': dict(kind='openai', url='https://api.openai.com/v1/chat/completions', keychain='g2c-openai-eval',
+                   default='gpt-6.2-sol', abroad=True, optional=True, reasoning=True,
+                   prices={'gpt-6.2-sol': (Decimal('2.5') * USD_CNY, 10 * USD_CNY),
+                           'gpt-6.2-astra': (10 * USD_CNY, 40 * USD_CNY)}),
 }
 # 缓存写入（5 分钟 $5、1 小时 $8）贵于基础输入；评委请求不设 cache_control，万一有写入按 1 小时价 $8 计
 CLAUDE_CACHE_WRITE = 8 * USD_CNY
@@ -122,6 +133,8 @@ CLAUDE_CACHE_WRITE = 8 * USD_CNY
 CLAUDE_FALLBACK_PRICE = (10 * USD_CNY, 50 * USD_CNY)
 DASHSCOPE_PRICES = VENDORS['dashscope']['prices']
 MAX_TOKENS = 4096
+# 推理型号（OpenAI）的输出上限含推理 token，要留得宽
+REASONING_MAX_TOKENS = 16000
 # 作答一侧用到的厂商：链路里结构化调用走通义，作答按 CJ_MODEL_PROVIDER 走 DeepSeek 或通义
 ANSWER_VENDORS = {'deepseek': 'deepseek', None: 'dashscope'}
 
@@ -142,7 +155,7 @@ def _strip_fence(raw):
 class ChatJudge:
     """OpenAI 兼容接口的评委。一轮一个调用；漏答整轮重问，最多三次；花的钱（含失败重试）全部记账。"""
 
-    def __init__(self, vendor, model, key, *, client=None, timeout=120, backoff=2):
+    def __init__(self, vendor, model, key, *, client=None, timeout=None, backoff=2):
         import httpx
         if VENDORS.get(vendor, {}).get('kind') != 'openai':
             raise ValueError(f'评委厂商 {vendor} 没有登记为 OpenAI 兼容接口')
@@ -152,7 +165,8 @@ class ChatJudge:
         self.vendor, self.model, self._key = vendor, model, key
         self.name, self.url, self.backoff = vendor, spec['url'], backoff
         self.wire_model = model
-        self.client = client or httpx.Client(timeout=timeout)
+        self.reasoning = bool(spec.get('reasoning'))
+        self.client = client or httpx.Client(timeout=timeout or (300 if self.reasoning else 120))
 
     def __repr__(self):  # 不打印密钥
         return f'ChatJudge({self.vendor}:{self.model})'
@@ -160,10 +174,15 @@ class ChatJudge:
     def judge(self, context, turn, answer, questions):
         prompt = render(context, turn, answer, questions)
         # max_tokens 给每次调用的费用封顶（判定 JSON 远小于此）；思考类型号的推理 token 也按输出计费
-        body = {'model': self.wire_model, 'temperature': 0, 'max_tokens': MAX_TOKENS,
-                'response_format': {'type': 'json_object'},
+        body = {'model': self.wire_model,
                 'messages': [{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': prompt}]}
-        last, cost, calls, best = '', Decimal('0'), 0, None
+        if self.reasoning:  # 推理型号不收 temperature / max_tokens；store=False 不让对方留存请求
+            body.update(max_completion_tokens=REASONING_MAX_TOKENS, reasoning_effort='medium', store=False,
+                        response_format={'type': 'json_schema', 'json_schema': {
+                            'name': 'verdicts', 'strict': True, 'schema': ANSWER_SCHEMA}})
+        else:
+            body.update(temperature=0, max_tokens=MAX_TOKENS, response_format={'type': 'json_object'})
+        last, cost, calls, best, served = '', Decimal('0'), 0, None, ''
         tokens = {'prompt_tokens': 0, 'completion_tokens': 0}
         price_in, price_out = VENDORS[self.vendor]['prices'][self.model]
         for attempt in range(3):
@@ -172,27 +191,32 @@ class ChatJudge:
                 response = self.client.post(self.url, json=body, headers={'Authorization': 'Bearer ' + self._key})
                 response.raise_for_status()
                 data = response.json()
+                served = str(data.get('model') or served)
                 # 先记账再解析：回复格式不对也已经花了钱，失败重试的费用同样计入
                 usage = data.get('usage') or {}
                 prompt, completion = int(usage.get('prompt_tokens', 0)), int(usage.get('completion_tokens', 0))
                 tokens['prompt_tokens'] += prompt
                 tokens['completion_tokens'] += completion
                 cost += (Decimal(prompt) * price_in + Decimal(completion) * price_out) / Decimal(1_000_000)
-                raw = data['choices'][0]['message']['content']
+                message = data['choices'][0]['message']
+                if message.get('refusal'):  # 拒答重问也一样，不再花钱
+                    last = f"评委拒答：{message['refusal']}"[:300]
+                    break
+                raw = message['content']
                 answers = parse(_strip_fence(raw), questions)
                 if any(a['verdict'] == 'judge_error' for a in answers.values()) and attempt < 2:
                     best, last = (answers, raw), f'评委漏答：{raw[:200]}'
                     continue  # 漏答或答非 pass/fail：整轮重问，最后一次的结果照收
-                return Verdicts(answers, cost, raw, tokens=tokens, calls=calls,
+                return Verdicts(answers, cost, raw, tokens=tokens, calls=calls, served=served,
                                 error='' if all(a['verdict'] != 'judge_error' for a in answers.values())
                                 else f'评委漏答：{raw[:200]}')
             except Exception as error:  # noqa: BLE001 - 记下后重试，三次都失败就记为评委失败
                 last = f'{type(error).__name__}: {error}'[:300]
                 time.sleep(self.backoff * (attempt + 1))
         if best is not None:
-            return Verdicts(best[0], cost, best[1], error=last, tokens=tokens, calls=calls)
+            return Verdicts(best[0], cost, best[1], error=last, tokens=tokens, calls=calls, served=served)
         return Verdicts({q['id']: {'verdict': 'judge_error', 'reason': last} for q in questions}, cost,
-                        error=last, tokens=tokens, calls=calls)
+                        error=last, tokens=tokens, calls=calls, served=served)
 
 
 class DashScopeJudge(ChatJudge):
@@ -257,7 +281,7 @@ class ClaudeJudge:
 
     def judge(self, context, turn, answer, questions):
         prompt = render(context, turn, answer, questions)
-        cost, calls, last, best = Decimal('0'), 0, '', None
+        cost, calls, last, best, model_served = Decimal('0'), 0, '', None, ''
         tokens = {'prompt_tokens': 0, 'completion_tokens': 0}
         for attempt in range(3):
             calls += 1
@@ -272,6 +296,7 @@ class ClaudeJudge:
                 last = f'{type(error).__name__}: {error}'[:300]
                 continue
             usage = response.usage
+            model_served = str(response.model or model_served)
             iterations = list(getattr(usage, 'iterations', None) or [])
             fallback = response.model != self.model or any(
                 getattr(item, 'type', '') == 'fallback_message' for item in iterations)
@@ -309,11 +334,11 @@ class ClaudeJudge:
                 best, last = (answers, raw), f'评委漏答：{raw[:200]}'
                 continue
             error = '' if all(a['verdict'] != 'judge_error' for a in answers.values()) else f'评委漏答：{raw[:200]}'
-            return Verdicts(answers, cost, raw, tokens=tokens, calls=calls, error=error)
+            return Verdicts(answers, cost, raw, tokens=tokens, calls=calls, error=error, served=model_served)
         if best is not None:
-            return Verdicts(best[0], cost, best[1], error=last, tokens=tokens, calls=calls)
+            return Verdicts(best[0], cost, best[1], error=last, tokens=tokens, calls=calls, served=model_served)
         return Verdicts({q['id']: {'verdict': 'judge_error', 'reason': last} for q in questions}, cost,
-                        error=last, tokens=tokens, calls=calls)
+                        error=last, tokens=tokens, calls=calls, served=model_served)
 
 
 def parse(raw, questions):
