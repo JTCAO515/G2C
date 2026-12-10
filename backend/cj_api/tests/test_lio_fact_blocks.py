@@ -42,7 +42,10 @@ class Attraction(unittest.TestCase):
 
     def test_the_checked_date_is_a_real_past_date(self):
         from datetime import datetime, timedelta, timezone
-        self.assertLessEqual(RULES_DAY, datetime.now(timezone(timedelta(hours=8))).date())
+        today = datetime.now(timezone(timedelta(hours=8))).date()
+        for rule in load_rules()['rules']:
+            with self.subTest(rule=rule['id']):
+                self.assertLessEqual(date.fromisoformat(rule['checked_on']), today)
 
     def test_a_rule_past_its_review_date_is_left_out(self):
         doc = load_rules()
