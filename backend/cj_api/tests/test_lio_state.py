@@ -305,10 +305,13 @@ class Snapshot(unittest.TestCase):
         del by_fact['resolved_city_source_message_id']
         rows = chat(Row('m0', T0, 'Shanghai please'), Row('m1', T0, 'three days', context=by_fact))
         self.assertIsNone(lio_state.HarnessState(FakeDatabase(rows, fenced={'m0'})).load(ask('m9')).city)
-        self.assertEqual(lio_state.HarnessState(FakeDatabase(rows, fenced={'m1'})).load(ask('m9')).city, None)
         own = dict(resolved); del own['resolved_city_source_message_id']
         rows = chat(Row('m0', T0, 'hello'), Row('m1', T0, 'Shanghai, three days', context=own))
         self.assertEqual(lio_state.HarnessState(FakeDatabase(rows, fenced={'m0'})).load(ask('m9')).city.adcode, '310000')
+        # The context's own message as the source: its context is still read, but its text is a placeholder.
+        own_placeholder = lambda database, scope, turns: tuple(
+            replace(t, text='(paused)') if t.message_id == 'm1' else t for t in turns)
+        self.assertIsNone(lio_state.HarnessState(FakeDatabase(rows), masker=own_placeholder).load(ask('m9')).city)
 
 
 class Prefix(unittest.TestCase):

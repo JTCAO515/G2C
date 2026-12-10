@@ -1023,11 +1023,12 @@ class NationalLioPlanning:
     def _grant_roots(previous,request_mid):
         """#2951: the request messages a planning grant leans on, so erasing one revokes it (`_without_erased`): the
         ones the previous grant leaned on, and this turn's request. A grant carried from a context recorded before the
-        field existed has an unknown root: None, and the field stays absent."""
+        field existed has an unknown root: this turn's request alone when there is one (erasing it revokes, as only
+        more is revoked), else None and the field stays absent."""
         carried=()
         if previous is not None and previous.get('authority','none')!='none':
             carried=previous.get('authority_source_message_ids')
-            if carried is None:return None
+            if carried is None:return None if request_mid is None else [request_mid]
         return list(dict.fromkeys([*carried,*([request_mid]if request_mid is not None else [])]))
 
     @staticmethod

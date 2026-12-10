@@ -158,7 +158,8 @@ class GrantRoots(unittest.TestCase):
         carried = dict(authority='plan', authority_source_message_ids=['m2'])
         self.assertEqual(NationalLioPlanning._grant_roots(carried, 'm4'), ['m2', 'm4'])
         self.assertEqual(NationalLioPlanning._grant_roots(carried, 'm2'), ['m2'])
-        self.assertIsNone(NationalLioPlanning._grant_roots(dict(authority='plan'), 'm4'))   # unknown root
+        self.assertIsNone(NationalLioPlanning._grant_roots(dict(authority='plan'), None))   # unknown root
+        self.assertEqual(NationalLioPlanning._grant_roots(dict(authority='plan'), 'm4'), ['m4'])   # at least this one
 
     def test_only_a_grant_with_a_known_root_records_it(self):
         with_grant = NationalLioPlanning._with_grant
