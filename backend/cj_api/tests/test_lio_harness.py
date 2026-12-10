@@ -1147,7 +1147,10 @@ class Failure(unittest.TestCase):
                 ('电话 138，0000，0000', '电话 ***'),
                 ('手机 138·0000·0000 能打通', '手机 *** 能打通'),
                 ('number: +86 138・0000・0000', 'number: ***'),
-                ('一三八零零零零零零零零是我的手机号', '***是我的手机号')):
+                ('一三八零零零零零零零零是我的手机号', '***是我的手机号'),
+                ('手机 0086 138,0000,0000', '手机 ***'),
+                # The address goes first, which brings the cue within reach of the number (#3002 review).
+                ('电话和邮箱：x@y.com，一三八零零零零零零零零', '电话和邮箱：***，***')):
             self.assertEqual(masked(text), shown, text)
             self.assertEqual(masked(masked(text)), masked(text), text)
         for text in ('一二三四五，上山打老虎', '门票 12,345 元', '预算 1,000,000', '1、2、3 号线都能到', '第一、二、三天',

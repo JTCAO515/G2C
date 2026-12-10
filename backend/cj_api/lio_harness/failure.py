@@ -181,7 +181,7 @@ def _spans(text, member, hide):
     return spans
 
 
-def _cued(norm, a, b):
+def _cued(norm, words, a, b):
     """A cue word within 12 characters of norm[a:b], or in the same clause (commas end a clause, but not those inside
     the run itself)."""
     left = a
@@ -190,8 +190,6 @@ def _cued(norm, a, b):
     right = b
     while right < len(norm) and norm[right] not in _CLAUSE:
         right += 1
-    low = norm.lower()
-    words = _spans(low, lambda ch: 'a' <= ch <= 'z', lambda run: run in _CUES_EN)  # whole words: not the tel of hotel
     for start, end in ((min(left, max(a - 12, 0)), a), (b, max(right, b + 12))):
         if any(cue in norm[start:end] for cue in _CUES_ZH) or any(s >= start and e <= end for s, e in words):
             return True
@@ -200,9 +198,11 @@ def _cued(norm, a, b):
 
 def _other_phones(norm):
     """Spans of mainland mobile numbers in Chinese numerals, or split by commas or middle dots, near a cue word."""
+    words = _spans(norm.lower(), lambda ch: 'a' <= ch <= 'z', lambda run: run in _CUES_EN)  # whole: not hotel's tel
+
     def hanzi(run):
         return len(run) == 11 and run[0] == '一' and run[1] in '三四五六七八九'
-    spans = [(a, b) for a, b in _spans(norm, lambda ch: ch in _HANZI, hanzi) if _cued(norm, a, b)]
+    spans = [(a, b) for a, b in _spans(norm, lambda ch: ch in _HANZI, hanzi) if _cued(norm, words, a, b)]
     for a, b in _spans(norm, lambda ch: ch in _SPLIT_CHARS, _SPLIT_MARKS.intersection):
         run = norm[a:b]
         digits = [i for i, ch in enumerate(run) if ch.isdigit()]
@@ -213,13 +213,23 @@ def _other_phones(norm):
         number = ''.join(ch for ch in norm[a:b] if ch.isdigit())
         if norm[a] == '+' and number.startswith('86'):
             number = number[2:]
+        elif number.startswith('0086'):
+            number = number[4:]
         if len(number) == 11 and number[0] == '1' and number[1] in '3456789' \
-                and _SPLIT_MARKS.intersection(norm[a:b]) and _cued(norm, a, b):
+                and _SPLIT_MARKS.intersection(norm[a:b]) and _cued(norm, words, a, b):
             spans.append((a, b))
     return spans
 
 
 def masked(text):
+    """`_mask_once` until nothing changes: hiding an address or a long number can bring a cue word within reach of a
+    number it was too far from (#3002 review)."""
+    while (hidden := _mask_once(text)) != text:
+        text = hidden
+    return text
+
+
+def _mask_once(text):
     """The traveler's message as it may go on a card for a stranger: a word with five or more digits (passport, ID,
     booking numbers), an email address, and a phone-like run with seven or more digits (spaces, dashes, slashes or
     brackets between them) become ***; so does a mainland mobile number in Chinese numerals, or split by commas or
