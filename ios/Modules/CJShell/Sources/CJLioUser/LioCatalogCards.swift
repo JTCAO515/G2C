@@ -1,0 +1,272 @@
+import Foundation
+
+/// A card from the card catalogue v1 (`cards.1`, #2836; `docs/design/lio-card-catalog.md`): the server picks and fills
+/// it in code and checks it before it leaves, so the app only draws it. Reading is still a trust boundary: a card the
+/// app cannot read whole (an unknown kind, a required field missing or the wrong type, a link that is not https) is
+/// left out on its own, and the answer's text and other cards stay (catalogue §1.4).
+enum LioCatalogCard: Equatable, Sendable {
+    /// Ask someone nearby: the Chinese request large for them, the traveler's own gloss and words small for the traveler.
+    case ask(zh: String, gloss: String, original: String?)
+    /// Show the driver.
+    case driver(destinationZH: String, addressZH: String?, landmark: String?, pickupNote: String?)
+    /// An official source, opened on a tap; `observedAt` is the day it was checked (`YYYY-MM-DD`).
+    case source(title: String, url: URL, observedAt: String)
+    /// Numbered steps, 2–6, under the destination when there is one.
+    case steps([String], destinationZH: String?)
+
+    /// The catalogue's kinds, in the wire's own words.
+    enum Kind: String, CaseIterable, Sendable { case ask, driver, source, steps }
+
+    var kind: Kind {
+        switch self {
+        case .ask: .ask
+        case .driver: .driver
+        case .source: .source
+        case .steps: .steps
+        }
+    }
+
+    /// The cards a list holds, in order: unreadable ones and a second card of one kind left out.
+    static func cards(_ list: [Any]) -> [LioCatalogCard] {
+        var seen = Set<Kind>()
+        return list.compactMap { item in
+            guard let object = item as? [String: Any], let card = LioCatalogCard(object), seen.insert(card.kind).inserted
+            else { return nil }
+            return card
+        }
+    }
+
+    /// One card read from its JSON object; nil when it cannot be drawn as the catalogue describes it.
+    init?(_ object: [String: Any]) {
+        func text(_ key: String) -> String? {
+            guard let value = object[key] as? String,
+                  !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+            return value
+        }
+        /// An optional field: absent is fine; present, it must be text.
+        func optional(_ key: String) -> String?? {
+            guard let value = object[key], !(value is NSNull) else { return .some(nil) }
+            guard value is String else { return nil }
+            return .some(text(key))
+        }
+        guard let raw = object["kind"] as? String, let kind = Kind(rawValue: raw) else { return nil }
+        switch kind {
+        case .ask:
+            guard let zh = text("zh"), let gloss = text("gloss"), let original = optional("original") else { return nil }
+            self = .ask(zh: zh, gloss: gloss, original: original)
+        case .driver:
+            guard let destination = text("destination_zh"), let address = optional("address_zh"),
+                  let landmark = optional("landmark"), let pickup = optional("pickup_note") else { return nil }
+            self = .driver(destinationZH: destination, addressZH: address, landmark: landmark, pickupNote: pickup)
+        case .source:
+            guard let title = text("title"), let link = text("url"), let url = URL(string: link),
+                  url.scheme == "https", url.host?.contains(".") == true, url.user == nil, url.password == nil,
+                  let observed = text("observed_at"), Self.day(observed) != nil else { return nil }
+            self = .source(title: title, url: url, observedAt: observed)
+        case .steps:
+            guard let raw = object["steps"] as? [Any], (2...6).contains(raw.count) else { return nil }
+            let steps = raw.compactMap { ($0 as? String).flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 } }
+            guard steps.count == raw.count, let destination = optional("destination_zh") else { return nil }
+            self = .steps(steps, destinationZH: destination)
+        }
+    }
+
+    /// `YYYY-MM-DD` as a real day in Beijing time.
+    static func day(_ text: String) -> DateComponents? {
+        let parts = text.split(separator: "-", omittingEmptySubsequences: false)
+        guard parts.count == 3, parts[0].count == 4, parts[1].count == 2, parts[2].count == 2,
+              let year = Int(parts[0]), (2000...2099).contains(year), let month = Int(parts[1]), let day = Int(parts[2])
+        else { return nil }
+        let components = DateComponents(year: year, month: month, day: day)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Shanghai") ?? .current
+        guard let date = calendar.date(from: components),
+              calendar.dateComponents([.year, .month, .day], from: date) == components else { return nil }
+        return components
+    }
+}
+
+/// The words the catalogue cards add around the server's text.
+enum LioCatalogCardCopy {
+    static func askTitle(_ language: LioLanguage) -> String { language.text("Ask someone nearby", "问问身边的人") }
+    static func showFull(_ language: LioLanguage) -> String { language.text("Show full screen", "全屏出示") }
+    static func yourWords(_ language: LioLanguage) -> String { language.text("What you asked", "你问的是") }
+    static func driverTitle(_ language: LioLanguage) -> String { language.text("Show the driver", "给司机看") }
+    static func stepsTitle(_ language: LioLanguage) -> String { language.text("How to get there", "怎么去") }
+    static func sourceKicker(_ language: LioLanguage) -> String { language.text("Official source", "官方来源") }
+
+    /// "Checked on 1 Dec" / "核对于 12月1日"; the year only when it is not this one.
+    static func checked(_ observedAt: String, language: LioLanguage, now: Date = .now) -> String {
+        guard let day = LioCatalogCard.day(observedAt), let year = day.year, let month = day.month, let date = day.day
+        else { return observedAt }
+        let months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Shanghai") ?? .current
+        let thisYear = calendar.component(.year, from: now) == year
+        let english = "\(date) \(months[month - 1])" + (thisYear ? "" : " \(year)")
+        let chinese = (thisYear ? "" : "\(year)年") + "\(month)月\(date)日"
+        return language.text("Checked on \(english)", "核对于 \(chinese)")
+    }
+}
+
+#if os(iOS)
+import SwiftUI
+
+/// The catalogue cards under an answer (#2836): one native view per kind, in the order they came. Identifiers are
+/// `lio.catalog-card.<kind>`.
+struct LioCatalogCards: View {
+    let cards: [LioCatalogCard]
+    let language: LioLanguage
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+            ForEach(Array(cards.enumerated()), id: \.offset) { _, card in
+                LioCatalogCardView(card: card, language: language)
+            }
+        }
+    }
+}
+
+struct LioCatalogCardView: View {
+    let card: LioCatalogCard
+    let language: LioLanguage
+    @Environment(\.openURL) private var openURL
+    @State private var showsFull = false
+
+    var body: some View {
+        content
+            .padding(LioTheme.Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("lio.catalog-card.\(card.kind.rawValue)")
+            .fullScreenCover(isPresented: $showsFull) {
+                if let face = faceContent {
+                    LioShowCardSheet(language: language, content: face, title: faceTitle,
+                                     identifierPrefix: "lio.catalog-card.\(card.kind.rawValue).sheet")
+                }
+            }
+    }
+
+    /// What the full-screen card says, for the kinds shown to someone else.
+    private var faceContent: LioShowCardContent? {
+        switch card {
+        case let .ask(zh, gloss, _): LioShowCardContent(mainZH: zh, english: [gloss])
+        case let .driver(destination, address, landmark, pickup):
+            LioShowCardContent(mainZH: destination, detailsZH: [address, landmark, pickup].compactMap { $0 },
+                               presentation: .driver)
+        case .source, .steps: nil
+        }
+    }
+
+    private var faceTitle: String {
+        card.kind == .driver ? LioCatalogCardCopy.driverTitle(language) : LioCatalogCardCopy.askTitle(language)
+    }
+
+    @ViewBuilder private var content: some View {
+        switch card {
+        case let .ask(zh, gloss, original):
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                kicker(LioCatalogCardCopy.askTitle(language), symbol: "person.2")
+                Text(zh).lioTypeface(.showCardAddr, text: zh).foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .environment(\.locale, Locale(identifier: "zh-Hans"))
+                    .accessibilityIdentifier("lio.catalog-card.ask.zh")
+                Text(gloss).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let original {
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                        Text(LioCatalogCardCopy.yourWords(language)).font(.caption.weight(.semibold))
+                        // Plain text, never Markdown: these are the traveler's own words.
+                        Text(verbatim: original).font(.footnote)
+                    }
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(LioTheme.Spacing.sm)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("lio.catalog-card.ask.original")
+                }
+                fullButton
+            }
+        case let .driver(destination, address, landmark, pickup):
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                kicker(LioCatalogCardCopy.driverTitle(language), symbol: "car")
+                Text(destination).lioTypeface(.showCardZH, text: destination).foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                if let address {
+                    Text(address).lioTypeface(.showCardAddr, text: address).foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                ForEach([landmark, pickup].compactMap { $0 }, id: \.self) { line in
+                    Text(line).font(.headline).foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                fullButton
+            }
+            .environment(\.locale, Locale(identifier: "zh-Hans"))
+        case let .source(title, url, observedAt):
+            Button { openURL(url) } label: {
+                HStack(alignment: .center, spacing: LioTheme.Spacing.sm) {
+                    Image(systemName: "checkmark.seal").font(.title3).foregroundStyle(LioTheme.porcelain)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                        Text(LioCatalogCardCopy.sourceKicker(language)).font(.caption.weight(.semibold))
+                            .foregroundStyle(LioTheme.inkSecondary)
+                        Text(title).font(.headline).foregroundStyle(LioTheme.porcelain)
+                        Text(LioCatalogCardCopy.checked(observedAt, language: language)).font(.footnote)
+                            .foregroundStyle(LioTheme.inkSecondary)
+                    }
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: LioTheme.Spacing.xs)
+                    Image(systemName: "arrow.up.right").font(.footnote.weight(.semibold))
+                        .foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)
+                }
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .lioExternalLink()
+            .accessibilityIdentifier("lio.catalog-card.source.open")
+        case let .steps(steps, destination):
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                kicker(LioCatalogCardCopy.stepsTitle(language), symbol: "figure.walk")
+                if let destination {
+                    Text(destination).font(LioTheme.display(.title3).weight(.bold)).foregroundStyle(LioTheme.ink)
+                        .accessibilityAddTraits(.isHeader)
+                }
+                ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
+                    HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.sm) {
+                        Text("\(index + 1)").font(.subheadline.weight(.bold).monospacedDigit())
+                            .foregroundStyle(LioTheme.vermilion)
+                            .frame(minWidth: 20, alignment: .trailing)
+                        Text(verbatim: step).font(.body).foregroundStyle(LioTheme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+        }
+    }
+
+    private func kicker(_ text: String, symbol: String) -> some View {
+        Label(text, systemImage: symbol)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(LioTheme.inkSecondary)
+    }
+
+    private var fullButton: some View {
+        Button { showsFull = true } label: {
+            Label(LioCatalogCardCopy.showFull(language), systemImage: "arrow.up.left.and.arrow.down.right")
+                .font(.subheadline.weight(.semibold))
+                .frame(minHeight: 44)
+        }
+        .buttonStyle(.bordered)
+        .tint(LioTheme.vermilion)
+        .accessibilityIdentifier("lio.catalog-card.\(card.kind.rawValue).full")
+    }
+}
+#endif
