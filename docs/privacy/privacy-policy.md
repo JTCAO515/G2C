@@ -10,6 +10,7 @@
 1.2（2026-12-09，构建 100 L 线，Refs #2664）：第 5 节接收方加 DirectMail，第 6 节加新加坡一条，第 12 节加「把手机上的行程信息同步到账号」（P4 #2644）。阿里云一方「阿里云计算有限公司」照中国站公开的《邮件推送服务条款》《阿里云产品服务协议》《阿里云用户协议》原文（2026-12-09 读，见 coord 笔记 research-r2-phase2-directmail-crossborder.md 第 10 节）；协议写以盖章文本为准，PR 审查时由 JT 下载签署件复核。英文法定名称未核实，英文版只写 Alibaba Cloud，不自译。DirectMail 的单独同意与否（E1/E2）、发信记录保存期限（E7）等律师和 JT 答复后再改，见 #2664。
 1.3（2026-12-09 起草，构建 100 E-4 #2649）：JT 定「改政策，选C」「不等律师」（coord reminders 326、327）。第 3 节加「为改进服务阅读对话」（目的、去标识办法、读完即删），第 5 节接收方加 Anthropic（美国），第 6 节加美国一条及依据说明，第 7 节加保存期限，第 8 节加撤回同意的办法。JT 12-09 答复「1A 2C 3A」（协助线转达）：阅读电脑在中国大陆，第 6 节照实写从大陆提供到美国；Claude 为个人账号并关闭用于训练，第 5 节写 Anthropic 按个人条款自行处理、不是受托；开读前在 App 内弹单独同意，第 3、6、8 节改为以单独同意为依据、可撤回。审查（#2775 Opus high）后按 P1/P2 改：去标识只写常见格式并照实写认不出的内容，对照表导出后即删，数据经工作人员电脑到 Anthropic，30 天含本机会话记录。第三轮复审（#2775）后补齐单独同意的告知项（第二十三、三十、三十九条）：Anthropic 联系方式 privacy@anthropic.com 与隐私政策网址（2026-12-09 按其隐私政策页核对，上线前再核一次）、向 Anthropic 行使权利的途径、可能含敏感信息的必要性和影响；只读同意之后的对话（PIPIA #2784 第 11 节第 2 项，JT 可改）；App 内撤回标为同意弹窗上线后适用。第 5 节「已关闭」用于改进模型：JT 2026-12-09 原话「已关」（协助线转达）。第 6 节写的 Anthropic 自己的处理目的，按其隐私政策页（2026-12-09）摘要，开读当天再核一次（PIPIA #2784 第 13 节第 4 项）。生效日期在 JT 批准文本后定；按第 11 节，开始阅读之前先提示外部测试者。中国律师意见（B-8）回来后按意见调整，尤其是第 6 节出境机制。
 1.4（2026-12-10，构建 100 E1）：JT 定行程不自动保存（coord reminders 579），批准见 reminders 588。第 12 节删去「对话中的行程建议自动保存」；第 3 节写明 Lio 的行程建议不会自动保存，要你确认后才保存；第 12 节「同步到账号」去掉对它的引用。
+1.5（2026-12-10，构建 100 E1，Refs #2946）：JT 定「A 到 D 全部同意」并授权协助线定细节（coord reminders 792–794）。第 3 节加「只存在你设备上的信息」（含饮食要求与健康、宗教信息只在设备上的说明），第 7 节加它的保存与清除；App 内隐私摘要「我们处理什么」同步补一句。
 公开页不出现占位（官网生成器 `scripts/build_privacy_page.cjs --strict`）。
 依赖（统筹 2026-11-26 按 JT 预授权决定，随 12-01 一起上线）：
 - 第 5、6 节 Vercel 香港区域：#1872（`web/vercel.json` 固定 `/api/*` 到 hkg1）须在公开前合并。
@@ -18,8 +19,8 @@
 锚点按生成器写法写在对应行的行尾（生成器只给英文版写 id，所以第 12 节中英两条都写）：recipients（第 5 节，避免生成器按节号默认给第 5 节 cross-border）、cross-border（第 6 节）、in-person-services、website-requests、trip-sync（第 12 节）。
 -->
 
-- 版本：1.4　生效日期：2026 年 12 月 10 日
-- Version: 1.4　Effective date: 10 December 2026
+- 版本：1.5　生效日期：2026 年 12 月 10 日
+- Version: 1.5　Effective date: 10 December 2026
 - 中英文如有不一致，以中文版为准。/ If the Chinese and English versions differ, the Chinese version prevails.
 
 ## 1. 我们是谁 / Who we are
@@ -55,6 +56,7 @@ This policy covers the Go2China iOS app and the website go2china.space.
 | 附近 | 设备位置（发给地图服务前降到约 100 米精度） | 查找附近的地点 |
 | 其他工具 | 城市、地点名、酒店地标、航班号、出行日期等你输入的查询条件 | 查询地点、路线、天气、汇率、航班、火车、酒店 |
 | 景点预约提醒 | 你选的景点和日期 | 在你的设备上按时提醒（本机通知，不发给我们的服务器） |
+| 只存在你设备上的信息 | 出示卡上的预订姓名、常用药、过敏和病况、儿童年龄、口味、饮食要求（如清真、素食）、常用币种和支付钱包；医疗卡（血型、过敏、用药、病史、紧急联系人、保险）；回酒店卡上的酒店名称、地址、房间号和你填的酒店电话；离线路书、已存计划和行程首页上你填的抵达日、城市、航班或车次；翻译记录、打车常用地点、旅行印章、国籍和入境清单进度；紧急求助页里写的草稿 | 在你的设备上显示和离线使用。这些信息不发给我们的服务器，也不发给 AI 模型；只有你用「打车」回酒店时，酒店名称和位置会和其他打车目的地一样发出（见上面「打车」一行）；点餐时按你的过敏和饮食要求提醒菜品，是在设备上比对的，只发送菜单照片。其中用药、过敏、病况和饮食要求（如清真）可能涉及你的健康或宗教信仰，只存在你的设备上，我们看不到。 |
 | 问题反馈 | App 内目前没有提交反馈的入口；受邀测试者在内部测试群里发截图、问题记录和发生时间 | 处理问题 |
 | 用量与诊断 | 用量计数、错误记录 | 额度控制、排查故障 |
 | 改进服务（需你单独同意） | 从 Lio 对话里抽取的一部分（你发的文字和 Lio 的回答），先去标识 | 由我们的工作人员阅读，或用 AI 分析，找出 Lio 答错或没帮上的地方，用来改进 Lio（见本节下文「为改进服务阅读对话」） |
@@ -72,6 +74,7 @@ This policy covers the Go2China iOS app and the website go2china.space.
 | Nearby | Your device location (reduced to about 100 m before it goes to the map service) | Finding places near you |
 | Other tools | City, place names, hotel landmarks, flight numbers, travel dates and other search terms you enter | Places, routes, weather, exchange rates, flights, trains, hotels |
 | Sight booking reminders | The sight and date you choose | Reminders on your device (local notifications, not sent to our servers) |
+| Information kept only on your device | Your booking name, regular medicines, allergies, conditions, child's age, taste, dietary needs (such as halal or vegetarian), usual currency and payment wallet on the show cards; your medical card (blood type, allergies, medicines, medical history, emergency contact, insurance); the hotel name, address, room number and the hotel phone you enter on the back-to-hotel card; offline roadbooks, saved plans, and the arrival date, cities and flight or train numbers you enter on the trip home; translation history, recent taxi places, travel stamps, nationality and arrival checklist progress; drafts you write on the emergency help page | Showing them on your device and using them offline. They are not sent to our servers or to AI models. The only exception: when you use Taxi to go back to your hotel, the hotel's name and location are sent like any other taxi destination (see "Taxi" above). When the menu helper flags dishes against your allergies and dietary needs, the matching happens on your device and only the menu photo is sent. Your medicines, allergies, conditions and dietary needs (such as halal) may reveal your health or religious beliefs; they stay only on your device and we cannot see them. |
 | Feedback | There is no way to submit feedback in the app yet; invited testers share screenshots, the issue record and the time in the internal testing group | Handling the issue |
 | Usage and diagnostics | Usage counts, error records | Quotas, troubleshooting |
 | Improving the service (only with your separate consent) | A sample of Lio chats (what you sent and Lio's replies), de-identified first | Read by our staff or analysed with AI to find where Lio got things wrong or did not help, so we can improve Lio (see "Reading chats to improve the service" below in this section) |
@@ -174,6 +177,7 @@ Your account, chats, trips and memories are stored on our servers in Hong Kong, 
 - 运行日志与诊断：政策目标 90 天。
 - 备份：按对象创建时间滚动保存 30 天；恢复时先重放删除记录，已删除的数据不会因恢复而重新出现。
 - 离线行程：最后一次成功同步起最多 14 天可读，到期停止读取。
+- 只存在你设备上的信息（见第 3 节）：保存在 App 里，按账号分开，受 iOS 文件保护；医疗卡和紧急求助草稿另外加密，密钥只存在这台设备上；除国籍和入境清单进度外，都不进 iCloud 或电脑备份。退出登录时，医疗卡和紧急求助草稿立即清除，其他保留在这台设备上，重新登录同一账号可以再看到。删除账号时全部从这台设备清除。你也可以随时在对应页面删除。
 - 为改进服务抽取的去标识对话副本（包括阅读时在工作电脑上留下的记录）：读完、归纳出错误类型后删除，最长 30 天；Anthropic 一侧的保存见第 5 节；留下的统计和测试题不含个人信息。
 - 抢先体验申请：收集后 12 个月删除。
 - 和我们的邮件往来：形成服务的，服务完成后 12 个月删除；没有形成服务的询问，最后一次往来后 6 个月删除。
@@ -183,6 +187,7 @@ Your account, chats, trips and memories are stored on our servers in Hong Kong, 
 - Operational logs and diagnostics: 90-day policy target.
 - Backups: rolling 30 days from object creation; restores replay deletions first, so deleted data does not come back.
 - Offline trips: readable for up to 14 days after the last successful sync, then reading stops.
+- Information kept only on your device (see section 3): stored inside the app, separately for each account, under iOS file protection. Your medical card and emergency help drafts are also encrypted with a key that stays on this device. Except nationality and arrival checklist progress, none of it goes into iCloud or computer backups. When you sign out, your medical card and emergency help drafts are deleted at once; the rest stays on this device and you see it again when you sign back in to the same account. When you close your account, all of it is deleted from this device. You can also delete it on the matching page at any time.
 - De-identified chat samples taken to improve the service (including records left on work computers while reading): deleted once read and the errors sorted into types, and never kept longer than 30 days; Anthropic's own retention is set out in section 5; the statistics and test questions that remain contain no personal information.
 - Early access applications: deleted 12 months after collection.
 - Emails with us: if they led to a service, deleted 12 months after the service is completed; other enquiries, 6 months after the last message.
