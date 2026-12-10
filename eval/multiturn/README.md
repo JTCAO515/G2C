@@ -156,17 +156,43 @@ uv run --locked python -B -m eval.multiturn pair <判过的结果 A> <判过的�
 - 旧链路没有“只今天”这一选项，按“不点”处理，并在结果里标出。
 
 **评委：**
-- 厂商（#2648，JT 12-09 定：评委只用千问和 Claude；Anthropic 评测 Key 稍后给，**眼下只用千问**）：
+- 厂商（#2648）：JT 12-09 定评委只用千问和 Claude；JT 12-10 要求再加 ChatGPT（总控 reminders 840 定为评委），三家交叉判。Claude、ChatGPT 的评测 Key 由 JT 放进钥匙串后才可用：
   - `dashscope`：通义 qwen-max，走 OpenAI 兼容接口。qwen-max 在 `lab/lib/pricing.ts` 里没登记，按 qwen4-max 的 10/30 元每百万 token 保守计；每次调用 `max_tokens` 4096 封顶。
   - `claude`：Claude Opus 5.5（`claude-opus-5-5`），用官方 `anthropic` SDK（dev 依赖组，不进生产镜像）。按 Anthropic 官方价格页（https://platform.claude.com/docs/en/about-claude/pricing ，2026-12-09 读取）的 Opus 5.5 基础价 4/20 美元每百万 token、汇率 7.2 计；全局路由不加价，缓存写入万一出现按 1 小时价 8 美元计。自适应思考常开，effort 默认 `medium`，思考 token 按输出计费；用结构化输出保证回的是判定 JSON；不传 temperature。打开服务端拒答回退（`fallbacks: default`）：拒答时同一次调用里换型号作答，这一次调用的全部 token（含被拒那段）按价格页上现役非预览型号的最高价 10/50 美元保守计（价格页没写回退怎么计费），理由里注明实际作答型号；整条回退链都拒答记评委失败，不重问。**出境数据**：送给 Claude 的只能是合成题和本机产品链路的作答、工具返回、事实卡，不能含任何香港真实用户数据。执行器只让 Claude 评 `local`（组装时断言合成号、`CJ_ENV=local`、本次起的私有 PG）和 `fake` 两种链路的结果，自定义链路一律拒跑；只评判时还逐行核对旅客原话和题集一致。
-- 密钥只读本机钥匙串里的评测专用条目：`g2c-dashscope-eval`、`g2c-anthropic-eval`，不回落到环境变量或现网密钥。千问是必需的，缺 Key 拒跑；Claude 是可选的，缺 `g2c-anthropic-eval` 时明确跳过：评委判据记为“未判”，`meta.judge_skipped` 和报告里写明原因，不报错退出。实际调用的型号记在 `meta.judge_wire_model`。
+  - `openai`：ChatGPT，默认 `gpt-6.2-sol`（官方称“日常工作首选”），旗舰 `gpt-6.2-astra` 可用 `--judge-model` 指定。走 `chat/completions`，结构化输出（strict）、`reasoning_effort=medium`、`store=false`、`service_tier=default`、不传 temperature。单价按官方价格页（2026-12-10 读取）：输入按 30 分钟缓存写入价 2.5 / 10 美元每百万 token 保守计，输出 10 / 40 美元（含推理 token），汇率 7.2。拒答记评委失败，不重问。**出境数据**：和 Claude 一样，只评 `local` 和 `fake` 链路的合成数据。回执里的实际型号逐行记在 `judge_served_model`，汇总在 `meta.judge_served_models`。
+- `g2c-anthropic-eval`、`g2c-openai-eval` 读出后核对登记的 sha256 前 12 位（`keychain.EVAL_FINGERPRINTS`），不一致就停，不按缺 Key 跳过。
+- 密钥只读本机钥匙串里的评测专用条目：`g2c-dashscope-eval`、`g2c-anthropic-eval`、`g2c-openai-eval`，不回落到环境变量或现网密钥。千问是必需的，缺 Key 拒跑；Claude 和 ChatGPT 是可选的，缺对应的 Key 时明确跳过：评委判据记为“未判”，`meta.judge_skipped` 和报告里写明原因，不报错退出。实际调用的型号记在 `meta.judge_wire_model`。
 - **不评同厂商**：评委厂商和开关组里作答模型的厂商（`CJ_MODEL_PROVIDER=deepseek` 是 DeepSeek，否则是通义；结构化调用总走通义，不算作答）相同就拒跑；只作对照时加 `--allow-same-vendor`，真同厂商时 `meta.same_vendor_reference` 才记为真，报告里标出。自定义链路（`module:factory`）判断不了作答厂商，真评委要加 `--allow-same-vendor` 表示核对过，`meta.answer_vendor` 记 `unknown`。
-- **合议**（`panel`）：同一份回答由几家评委各判一遍（`judge` 子命令各出一份），逐条判据取多数；票数相同记“分歧”，不算通过也不算不通过。现在只有千问和 Claude 两家：两家一致就是结论，不一致都记“分歧”，交人工标注或单列。**不评同厂商仍然成立**：通义作答的轮（开关组不是 `CJ_MODEL_PROVIDER=deepseek`）没有独立评委，千问照样判，但每行记 `judge_same_vendor`，报告标成“同厂商评判，仅供参考”，`summary.same_vendor` / `summary.independent` 分开统计；合议时千问那份只列出不投票，结论只看 Claude。DeepSeek 作答的轮两家都算。`--allow-same-vendor` 现在只用于自定义链路（判断不了作答厂商时表示核对过）。另报每两家评委在每类判据上的一致率（只算 pass/fail 票；没有正文的轮各家都没调评委，不计入）。几份评判必须来自同一份作答结果、回答逐行相同；同一厂商只能出一票，同厂商对照的评判不进合议；某家少判的轮（如到上限停下）不合议，`panel.json` 的 `missing_turns` 按评委报条数。
+- **合议**（`panel`）：同一份回答由几家评委各判一遍（`judge` 子命令各出一份），逐条判据取多数；票数相同记“分歧”，不算通过也不算不通过。现在有千问、Claude、ChatGPT 三家：能投票的评委里多数决定结论，票数相同记“分歧”，交人工标注或单列。**不评同厂商仍然成立**：通义作答的轮（开关组不是 `CJ_MODEL_PROVIDER=deepseek`）没有独立评委，千问照样判，但每行记 `judge_same_vendor`，报告标成“同厂商评判，仅供参考”，`summary.same_vendor` / `summary.independent` 分开统计；合议时千问那份只列出不投票，结论看 Claude 和 ChatGPT。DeepSeek 作答的轮三家都算。`--allow-same-vendor` 现在只用于自定义链路（判断不了作答厂商时表示核对过）。另报每两家评委在每类判据上的一致率（只算 pass/fail 票；没有正文的轮各家都没调评委，不计入）。几份评判必须来自同一份作答结果、回答逐行相同；同一厂商只能出一票，同厂商对照的评判不进合议；某家少判的轮（如到上限停下）不合议，`panel.json` 的 `missing_turns` 按评委报条数。
 - **同轮配对**（`pair`）：两份用同一评委判过的结果（同一套题，开关关 / 开或提示词现役 / 候选），按（对话，第几次，会话，轮）配对，报通过率差、只一边通过的轮数、按判据的不通过数，区间按对话整段重抽样 2000 次（种子 2648，可复算）。评委不同的两份先用 `judge` 换成同一评委再配对。
 - 一轮只调用一次，逐条给出 pass 或 fail 和理由。
 - 评委看得到：本会话之前各轮、本轮资料、本轮模型手里的资料（`evidence`，工具返回和事实卡等，#2648）、系统状态（记忆条目、确认卡和操作记录）、本轮的问题和回答。判“编造、无据推断、没用上资料”时以模型手里的资料为准。
 - 没有正文的轮次，评委判据一律记为不通过，不调用评委。
-- 评委自身的漏判率和误判率由 E-3（#2648）用人工标注来量。
+- 评委自身的漏判率和误判率由 E-3（#2648）用人工标注来量，见下一节。
+- `chain` 字段和逐行原话核对是防误用（拿错结果目录、链路配错），不防恶意：手改 `summary.json` 或结果文件可以绕过。出境的最终把关是只在本机用合成号跑。
+
+**人工标注与评委误差**（`labels`，#2648 E-3 L1，只读结果文件，不花钱）：
+
+```bash
+# 1. 出盲标材料：按（语言, 评委判出的首个失败类型）分层抽 150 轮，种子 2648。材料和评委看到的完全一样，不带评委结论
+uv run --locked python -B -m eval.multiturn labels packet --run hk=<判过的结果> --run main=<判过的结果> --out packet.json
+# 2. 两个标注员各自独立标（标签 pass / fail / not_applicable；每条附一句本轮回答原句 quote），交回 JSONL
+# 3. 核对：按种子重抽一遍、结果文件没变、每个 id 在原结果和题集里都存在；标注覆盖每个判定问题、quote 是原句
+uv run --locked python -B -m eval.multiturn labels verify --run hk=... --run main=... --packet packet.json --labels A.jsonl B.jsonl
+# 4. 两人比对：一致的判据作金标；不一致的条目，加上从一致条目里按种子再抽 15 轮，交 JT 定
+uv run --locked python -B -m eval.multiturn labels agree --packet packet.json --a A.jsonl --b B.jsonl --out agree.json
+# 5. 误差报告：金标（加 JT 的裁定）对照某一份评委结果，按判据报漏判率、误判率和 95% 区间。
+#    抽样按评委的失败类型分层（失败的抽得多），率按抽样权重（层大小 / 抽数）折算，区间用有效样本量
+uv run --locked python -B -m eval.multiturn labels report --agreement agree.json --jt jt.jsonl --run hk=<评委结果> --packet packet.json --out <目录>
+# 6. “推荐进产品”门槛：配对差下界 ≥ 0，且配对涉及的每类判据评委都校准过、漏判率和误判率都在门槛内；不过退出码非零
+uv run --locked python -B -m eval.multiturn labels gate --pair <pair.json> --calibration <calibration.json>
+```
+
+- 抽样单位是“某份结果里的某一轮的某一次”（条目 id = `结果名/对话/r次/会话/轮`）。评委出错、没有正文、不适用的轮不抽。
+- 标注员是 Claude 代理（境外），所以 `packet` 和评委一样只认 `local`、`fake` 链路，并逐行核对原话。
+- 门槛（总控 reminders 773，见 `labels.THRESHOLDS`）：一般判据漏判率、误判率各不超过 20%；红线判据（编造、谎称已记已删）漏判率不超过 10%、误判率不超过 20%；每侧（金标不通过、通过）至少 10 条金标，不足的类别报告写“样本不足”，不算过线，不能拿来推荐进产品。
+- 交 JT 抽查的轮数是 15（`--extra`，reminders 773）。
+- Lab 的“推荐进产品”按钮（`lab/app/actions.ts`）暂时还不检查这个门槛，接上要另开 PR，需要库表改动。
 
 ## 四、测试
 

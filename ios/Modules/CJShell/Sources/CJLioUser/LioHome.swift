@@ -48,6 +48,10 @@ public struct LioHome<MenuContent: View>: View {
     /// source. The client is the host's current one (a resumed session brings a new one); the source follows it.
     private let journeyClient: LioJourneyClient?
     @State private var journeySource = LioJourneySource()
+    /// A-8 (#2852): the server's reminder records (`/v1/trip-reminders`). nil while `G2CRemindersEnabled` is off: no
+    /// refresh is mounted and nothing is asked.
+    private let reminderClient: LioTripReminderClient?
+    @State private var reminderBoard = LioReminderBoard()
     /// #1999: whether this build asks before showing memory suggestions (`G2CMemoryConsentEnabled`); off means as before.
     private let memoryConsentOn = LioMemoryConsentFeature.enabledInBuild
     private let savedMemory: AnyView?
@@ -197,6 +201,7 @@ public struct LioHome<MenuContent: View>: View {
                 roadbookRelay: LioRoadbookRelayClient? = nil,
                 menuRelay: LioMenuRelayClient? = nil,
                 journeyClient: LioJourneyClient? = nil,
+                reminderClient: LioTripReminderClient? = nil,
                 tripHomeStore: LioTripHomeStore? = nil,
                 messageDirectory: URL? = nil,
                 toolsDraftStorage: LocalSupportDraftStorage? = nil,
@@ -235,6 +240,7 @@ public struct LioHome<MenuContent: View>: View {
         self.tripHomeStore = tripHomeStore
         self.messageDirectory = messageDirectory
         self.journeyClient = journeyClient
+        self.reminderClient = reminderClient
         _locationConsent = State(initialValue: LioLocationConsentFeature.enabledInBuild ? LioLocationConsent(
             store: messageDirectory.map {
                 LioLocationConsentStore(directory: LioLocationConsentStore.storageDirectory(inMessageDirectory: $0),
@@ -369,10 +375,20 @@ public struct LioHome<MenuContent: View>: View {
                       menu: menu)
         }
         .environment(\.lioAskLioDraft, askDraftHandler)
+        // A-8 (#2852): the server's reminder records, read at launch, in the foreground and when the trip changes.
+        // Inside the services transform below, so it reads the same current trip as the trip home (server trips and
+        // the journey included).
+        .background { if let reminderClient { LioReminderRefresher(board: reminderBoard, client: reminderClient, language: language) } }
         // #2305: the tools pick the current trip from the same list as the trip home (server trips included).
         .transformEnvironment(\.lioToolServices) { services in
             guard let profilePlans, let source = services.get(LioTravelProfileSource.self) else { return }
             services = services.with(source.adjustingPlans(profilePlans))
+        }
+        // A-8 (#2852): a reminder notification opened brings the trip home forward (the home shows its card).
+        .onChange(of: LioReminderRoute.shared.pending, initial: true) { _, opened in
+            guard opened != nil, reminderClient != nil else { return }
+            tab = .trips
+            showsAllTrips = false
         }
         .environment(\.lioTaxiEntry, taxiEntry)
         .environment(\.lioLocationConsent, locationConsent)
@@ -610,6 +626,7 @@ public struct LioHome<MenuContent: View>: View {
                     await journeySource.refresh(client: journeyClient, session: journeyRead.session)
                 }
                 .environment(\.lioJourneyStore, journeySource.environmentStore(client: journeyClient))
+                .environment(\.lioReminderBoard, LioReminderBoard.shown(reminderBoard, client: reminderClient))
         } else {
             LioTripsView(itineraries: conversation.itineraries, language: language, library: tripLibrary,
                          tripPlan: tripPlan, currentPlan: tripPlan?.current(for: tripCard),
@@ -1655,6 +1672,10 @@ public struct LioHome<MenuContent: View>: View {
                 if answerRichOn, turn.status == .finished, !turn.cards.isEmpty {
                     LioAnswerCards(cards: turn.cards, language: language, routable: chatRoutableTools,
                                    open: { openCard($0) })
+                }
+                // #2836: the new chain's catalogue cards.
+                if answerRichOn, turn.status == .finished, !turn.showCards.isEmpty {
+                    LioCatalogCards(cards: turn.showCards, language: language)
                 }
                 if turn.status == .finished, let note = turn.memoryNote {
                     LioMemoryNoteLine(note: note, language: language,

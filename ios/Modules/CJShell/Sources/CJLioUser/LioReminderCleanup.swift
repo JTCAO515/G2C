@@ -38,8 +38,20 @@ extension LioAttractionReminderPurge {
 
     /// Sign-out: this account's reminders, waiting and shown, then read back. Another account's and the ones from
     /// before #1922 stay (they may be another traveler's on a shared phone; deletion removes them).
-    public static func signOut(account: String, in center: any LioReminderNotifications) async throws {
+    public static func signOut(account: String, in center: any LioReminderNotifications,
+                               defaults: UserDefaults = .standard) async throws {
+        // The notifications first: were the ledger forgotten while they stayed, a later read would take the ones the
+        // server set for the traveler's own. The ledger goes whatever happens: it belongs to an account signing out.
+        defer { forgetServerRecords(account: account, defaults: defaults) }
         try await purge(of: LioAttractionReminderScope(account: account), in: center)
+    }
+
+    /// The account's ledger of server-set notifications and its choices on the reminder cards (A-1 review 3). The
+    /// notifications themselves go with the account's prefix.
+    public static func forgetServerRecords(account: String, defaults: UserDefaults = .standard) {
+        let scope = LioAttractionReminderScope(account: account)
+        LioServerReminderLedger(defaults: defaults, scope: scope).clear()
+        LioReminderCardChoices(defaults: defaults, scope: scope).clear()
     }
 }
 
@@ -63,6 +75,31 @@ public final class LioReminderPresentation: NSObject, UNUserNotificationCenterDe
     public func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification)
         async -> UNNotificationPresentationOptions {
         Self.showsInForeground(notification.request.identifier) ? [.banner, .list, .sound] : []
+    }
+
+    /// A reminder opened from the notification: the trip home shows its card (A-8). The app may be starting from this
+    /// tap; the identifier waits in `LioReminderRoute` until the home is there.
+    ///
+    /// The system's completion for this call must run on the main thread: the `async` form called it from a background
+    /// thread, and UIKit aborted the app on a tap made while it was not running (cold start, #2852).
+    public func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                       withCompletionHandler completionHandler: @escaping () -> Void) {
+        Self.opened(response.notification.request.identifier, action: response.actionIdentifier,
+                    completion: completionHandler)
+    }
+
+    /// The tap handled: our reminder's identifier goes to `route`, then `completion` runs once, on the main thread,
+    /// whichever thread the call came on.
+    static func opened(_ identifier: String, action: String, route: (@MainActor () -> LioReminderRoute)? = nil,
+                       completion: @escaping () -> Void) {
+        let opens = action == UNNotificationDefaultActionIdentifier && identifier.hasPrefix(LioAttractionReminderItem.prefix)
+        nonisolated(unsafe) let done = completion
+        nonisolated(unsafe) let route = route
+        let finish = { @MainActor in
+            if opens { (route?() ?? LioReminderRoute.shared).open(identifier) }
+            done()
+        }
+        if Thread.isMainThread { MainActor.assumeIsolated { finish() } } else { DispatchQueue.main.async { finish() } }
     }
 }
 #endif

@@ -55,7 +55,7 @@ export const PROVIDERS: Record<ProviderId, Provider> = {
     offMeans: '默认思考（high）',
   },
   anthropic: {
-    // Called with @anthropic-ai/sdk (lib/models.ts), not through the AI SDK adapters below. Claude Opus 5.5 always
+    // Called with @anthropic-ai/sdk (lib/models.ts), not through the AI SDK adapters below. Claude Sonnet 5.5 always
     // thinks; output_config.effort sets how much, so the depth names are its effort levels.
     id: 'anthropic', name: 'Anthropic（Claude）', keyEnv: 'ANTHROPIC_API_KEY', baseEnv: 'ANTHROPIC_BASE_URL',
     defaultBase: 'https://api.anthropic.com', console: 'https://platform.claude.com/',
@@ -133,7 +133,7 @@ function key(p: Provider): string | undefined {
   return process.env[p.keyEnv] || (p.id === 'google' ? process.env.GEMINI_API_KEY : undefined);
 }
 
-export const ACTIVE_PROVIDERS: readonly ProviderId[] = ['deepseek', 'anthropic', 'dashscope'];
+export const ACTIVE_PROVIDERS: readonly ProviderId[] = ['deepseek', 'anthropic', 'dashscope', 'openai'];
 
 export function modelAllowed(model: string): boolean {
   const { provider, id } = splitModel(model);

@@ -18,8 +18,9 @@ usage (from the operator Mac, through rel.sh):
       each 1). Nothing is written; the methods must be in the fixed order apple,google,email,password. The report
       says assumed=true when the value was applied; its `methods` are then the assumed ones, not the file's.
   s-signin-flag.py set worker KEY=VALUE
-      KEY: CJ_FORMAL_SIGNIN_METHODS | _ADMISSION | _MAILER | _APPLE_AUDIENCE | _GOOGLE_AUDIENCE | _APPLE_TEAM_ID |
-      _APPLE_KEY_ID (the last two from #2408: the running image must register them, as for every `set`)
+      KEY: CJ_FORMAL_SIGNIN_METHODS | _ADMISSION | _MAILER | _APPLE_AUDIENCE | _GOOGLE_AUDIENCE | _APPLE_WEB_AUDIENCE | _GOOGLE_WEB_AUDIENCE | _APPLE_TEAM_ID |
+      _APPLE_KEY_ID (the last two from #2408: the running image must register them, as for every `set`) |
+      _DAILY_ACCOUNTS (1-1000) | _DAILY_MAILS (1-10000) (ADR-0017; no line keeps the code's 20 and 300)
   s-signin-flag.py set worker CJ_FORMAL_SIGNIN_ALLOWLIST_JSON --from <file name in /srv/g2c-beta/probes>
       The compact JSON array `python -B -m deploy.hk.beta_users prepare-allowlist` printed (JT's run, redirected to
       /srv/g2c-beta/probes/allowlist-<UTC stamp>.json); its digests are never printed, only their number.
@@ -85,6 +86,11 @@ MAILER='CJ_FORMAL_SIGNIN_MAILER'
 ALLOWLIST='CJ_FORMAL_SIGNIN_ALLOWLIST_JSON'
 APPLE='CJ_FORMAL_SIGNIN_APPLE_AUDIENCE'
 GOOGLE='CJ_FORMAL_SIGNIN_GOOGLE_AUDIENCE'
+APPLE_WEB='CJ_FORMAL_SIGNIN_APPLE_WEB_AUDIENCE'
+GOOGLE_WEB='CJ_FORMAL_SIGNIN_GOOGLE_WEB_AUDIENCE'
+DAILY_ACCOUNTS='CJ_FORMAL_SIGNIN_DAILY_ACCOUNTS'          # ADR-0017 site-wide daily caps (formal_signin.DAILY_ENV)
+DAILY_MAILS='CJ_FORMAL_SIGNIN_DAILY_MAILS'
+DAILY_MAX={DAILY_ACCOUNTS:1000,DAILY_MAILS:10000}         # cj_auth.formal_signin DAILY_ACCOUNTS_MAX, DAILY_MAILS_MAX
 TEAM_ID='CJ_FORMAL_SIGNIN_APPLE_TEAM_ID'                 # #2408 (coordinator 12-08): C9 writes, JT gives the value
 KEY_ID='CJ_FORMAL_SIGNIN_APPLE_KEY_ID'
 SECRETS=('CJ_SIGNIN_WORKER_URI','CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64','CJ_FORMAL_SIGNIN_CODE_KEY_B64',
@@ -97,7 +103,7 @@ ADMIN_URI='CJ_SIGNIN_ADMIN_URI'                          # s-signin-hk.py open/c
 ADMIN_SOCKET_OWNER=(10001,10031,0o660)                   # deploy/hk/signin_admin.py: worker uid, workbench group, 0660
 ADMIN_DIR_OWNER=(10001,10031,0o2750)                     # runbook P2/P3 step 2, jt-workbench/install.sh:53 (Opus #2638 P2)
 ADMIN_MOUNT=b'/srv/g2c-beta/signin-admin-socket:/run/g2c-signin-admin'   # compose.local-pg.yaml worker volume (#2569)
-SHOWN=(METHODS,ADMISSION,MAILER,APPLE,GOOGLE,TEAM_ID,KEY_ID,ADMIN)   # values shown (after validation), never secret
+SHOWN=(METHODS,ADMISSION,MAILER,APPLE,GOOGLE,APPLE_WEB,GOOGLE_WEB,TEAM_ID,KEY_ID,ADMIN,DAILY_ACCOUNTS,DAILY_MAILS)   # values shown (after validation), never secret
 WRITABLE={'worker':SHOWN+(ALLOWLIST,),'api':(METHODS,)}  # what `set` may write per file
 REMOVABLE={'worker':WRITABLE['worker']+SECRETS,'api':(METHODS,)}
 ALL=SHOWN+(ALLOWLIST,)+SECRETS+(ADMIN_URI,)+TEST_ONLY    # every name this tool knows; rollback-check counts them all
@@ -120,9 +126,10 @@ def valid(key,value):
     if key==ADMISSION:return value in ('closed','allowlist','open')
     if key==MAILER:return value=='directmail'
     if key==ADMIN:return value=='1'                     # signin_admin.enabled(): '' or '1'; off means no line
-    if key==APPLE:return len(value)<=100 and re.fullmatch(r'[a-z][a-z0-9-]*(\.[a-z0-9-]+){2,5}',value) is not None
+    if key in (APPLE,APPLE_WEB):return len(value)<=100 and re.fullmatch(r'[a-z][a-z0-9-]*(\.[a-z0-9-]+){2,5}',value) is not None
+    if key in DAILY_MAX:return re.fullmatch(r'[1-9][0-9]{0,4}',value) is not None and int(value)<=DAILY_MAX[key]
     if key in (TEAM_ID,KEY_ID):return re.fullmatch(r'[A-Z0-9]{10}',value) is not None   # Apple's 10-character ids
-    if key==GOOGLE:return re.fullmatch(r'[0-9]{6,20}-[a-z0-9]{20,40}\.apps\.googleusercontent\.com',value) is not None
+    if key in (GOOGLE,GOOGLE_WEB):return re.fullmatch(r'[0-9]{6,20}-[a-z0-9]{20,40}\.apps\.googleusercontent\.com',value) is not None
     if key==ALLOWLIST:
         try:items=json.loads(value)
         except ValueError:return False

@@ -170,6 +170,23 @@ def exercise(auth,conninfo):
         owner=scope_for(ISSUER,s)
         captured=read_current(Repository(lambda:db(s).connect(owner),trip_scope_for(owner),structured=True),needs_scope_for(owner),'visit')
         if s=='program':
+            # P-3 follow-up (#2643, reminders 618): inside a RUN the worker executes, reading the current Trip and
+            # NEEDS through the worker's real connections marks the RUN derived and keeps the Trip version it saw.
+            from hashlib import sha256
+            from cj_message.lio_context_given import begin,parse_context,running,take
+            begin('replanning-derived-probe')
+            with running('replanning-derived-probe'):
+                seen=read_current(Repository(lambda:db(s).connect(owner),trip_scope_for(owner),structured=True),
+                                  needs_scope_for(owner),'visit')
+            record=parse_context(take('replanning-derived-probe',memory=False))
+            assert seen.trip==captured.trip and record.derived is True,record
+            assert record.trips=={(sha256(('trip:'+seen.trip.trip_id).encode()).hexdigest(),seen.trip.version)},record.trips
+            # The same read outside a RUN notes nothing.
+            begin('replanning-outside-probe')
+            read_current(Repository(lambda:db(s).connect(owner),trip_scope_for(owner),structured=True),needs_scope_for(owner),'visit')
+            assert parse_context(take('replanning-outside-probe',memory=False)).derived is False
+            print('PASS P-3 derived: the current Trip and NEEDS read through the worker connection mark the RUN derived with the Trip version')
+        if s=='program':
             model=CurrentTripPlanFakeProvider();outcome=run_worker.run_once(db(s),model,auth,draft_profile='needs-current-trip.1')[0]
             assert outcome.status=='completed' and outcome.proposal_id and model.calls==2
         else:

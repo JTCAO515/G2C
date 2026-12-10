@@ -3,7 +3,7 @@
 The stub records every registered operation and every RUN event; the real tool codecs (canonical_tool,
 _lio_tool_result) and the real harness run underneath.
 """
-from datetime import date
+from datetime import date, timedelta
 import json
 import os
 from types import MappingProxyType, SimpleNamespace
@@ -12,10 +12,13 @@ from unittest import mock
 
 from cj_agent.provider import M4_NATIVE_TURN_BUFFERED, M4_NATIVE_TURN_STREAM, ProviderUnknown
 from cj_api import lio_harness_host as host
-from cj_api.lio_harness import prompt
+from cj_api import lio_state
+from cj_api.lio_harness import prompt, tools
 from cj_api.local_app import ISSUER, scope_for
 from cj_api.real_services import NATIONAL_TOOLS, ModelInput
 from cj_usage.metered_exit import BudgetUnknown
+
+from test_lio_state import T0, FakeDatabase, Row
 
 SUBJECT = 'm4-synthetic-one'
 SCOPE = scope_for(ISSUER, SUBJECT)
@@ -89,10 +92,7 @@ class Legacy:
         self.executed = []
 
     def context(self, binding, current, *, answer_only=False):
-        if self.error is not None:
-            raise self.error
-        refs = [dict(message_id='m-%d' % index) for index in range(len(self.texts))]
-        return [*self.texts, current.text], refs, self.previous
+        raise AssertionError('the new chain reads its state from cj_api.lio_state, never from the old planning object')
 
     def execute(self, worker, binding, state, text, original):
         self.executed.append((worker, binding, state, text, original))
@@ -102,22 +102,54 @@ class Legacy:
         return 'scene'
 
 
-def run(text, worker, legacy=None, *, enabled=True, locale='en', replies=None, **options):
+class Broken:
+    """A database whose first read fails."""
+
+    def __init__(self, error):
+        self.error = error
+
+    def connect(self, scope):
+        raise self.error
+
+
+def stored(legacy, text, replies=None, *, clear=True, fenced=()):
+    """The account's messages as cj_api.lio_state reads them: `legacy.texts` are the earlier messages of this
+    conversation, a minute apart (one stretch), each answered ('reply <n>' unless `replies` says otherwise; a message id
+    it leaves out has a completed RUN with no text); `legacy.previous` is the planning context stored with the newest
+    of them (with one earlier message made for it when there is none)."""
+    if legacy.error is not None:
+        return Broken(legacy.error)
+    texts = list(legacy.texts) or (['earlier'] if legacy.previous is not None else [])
+    answers = replies if replies is not None else {'m-%d' % i: 'reply %d' % i for i in range(len(texts))}
+    rows = [Row('m-%d' % i, T0 + timedelta(minutes=i), earlier, reply=answers.get('m-%d' % i), sequence=i + 1,
+                context=legacy.previous if i == len(texts) - 1 else None) for i, earlier in enumerate(texts)]
+    rows.append(Row('m-current', T0 + timedelta(minutes=len(texts)), text, reply=None, status='running', sequence=len(texts) + 1))
+    return FakeDatabase(rows, clear=clear, fenced=fenced)
+
+
+def bound(sequence, run_id='run-1'):
+    return SimpleNamespace(scope=SCOPE, run_id=run_id, message_id='m-current', message_sequence=sequence,
+                           conversation_id='c1', generation='g1')
+
+
+def run(text, worker, legacy=None, *, enabled=True, locale='en', replies=None, database=None, **options):
     legacy = legacy or Legacy()
-    dispatch = host.HarnessDispatch(legacy, 'database', enabled=lambda scope: enabled and scope == SCOPE, **options)
-    binding = SimpleNamespace(scope=SCOPE, run_id='run-1', message_id='m-current', message_sequence=len(legacy.texts) + 1)
+    database = database if database is not None else stored(legacy, text, replies)
+    state_port = lio_state.HarnessState(database, masker=host.memory_masker, id_mask=options.get('mask'))
+    dispatch = host.HarnessDispatch(legacy, database, enabled=lambda scope: enabled and scope == SCOPE, state=state_port, **options)
+    binding = bound(len(getattr(database, 'rows', ())) or 1)
     original = SimpleNamespace(locale=locale, question_day=DAY)
     state = SimpleNamespace(sequence=1)
-    answers = (replies if replies is not None else {'m-%d' % i: 'reply %d' % i for i in range(len(legacy.texts))}, set())
-    with mock.patch('cj_api.lio_dialogue_history.read_answers', return_value=answers):
-        result = dispatch.execute(worker, binding, state, text, original)
-    return SimpleNamespace(result=result, legacy=legacy, state=state, dispatch=dispatch)
+    result = dispatch.execute(worker, binding, state, text, original)
+    return SimpleNamespace(result=result, legacy=legacy, state=state, dispatch=dispatch, database=database, port=state_port)
 
 
 def logged(test, body):
     with test.assertLogs('cj_usage.audit', 'INFO') as logs:
         value = body()
-    return value, [line.split(':', 2)[2] for line in logs.output]
+    # The state's own line (LIO_HARNESS_STATE, cj_api.lio_state) comes with every turn that reads it; the tests of this
+    # module's lines leave it out, and UnderTheMemoryMask reads it where it matters.
+    return value, [line for line in (entry.split(':', 2)[2] for entry in logs.output) if not line.startswith('LIO_HARNESS_STATE ')]
 
 
 class SwitchOff(unittest.TestCase):
@@ -169,7 +201,11 @@ class Answered(unittest.TestCase):
         self.assertIn('No destination city is confirmed.', argument.messages[3]['content'])
         # The Memory fence sees every model call's input, as in the old answer path.
         # ... with the references of the earlier originals it is sent, so a message erased meanwhile stops the call.
-        self.assertEqual(worker.histories, [(argument.messages, prompt.SYSTEM_PROMPT, dict(message_refs=(dict(message_id='m-0'),)))])
+        earlier, = outcome.database.rows[:1]
+        conversation, generation, sequence, message_id, _, digest = earlier.value[:6]
+        self.assertEqual(worker.histories, [(argument.messages, prompt.SYSTEM_PROMPT, dict(message_refs=(dict(
+            conversation_id=conversation, generation=generation, sequence=sequence, message_id=message_id,
+            input_sha256=digest),)))])
         first = Worker(['ok'])
         run('What should I wear to a temple?', first)
         self.assertEqual(first.histories[0][2], {})
@@ -213,15 +249,12 @@ class Answered(unittest.TestCase):
         run('Is the Forbidden City worth it?', worker)
         self.assertEqual(worker.operations[0][2].turn_profile, M4_NATIVE_TURN_STREAM)
 
-    def test_a_reply_that_may_not_be_shown_is_a_placeholder_turn(self):
+    def test_a_message_that_got_no_answer_is_a_placeholder_turn(self):
         worker = Worker(['ok'])
-        with mock.patch('cj_api.lio_dialogue_history.read_answers', return_value=(None, {'m-0'})):
-            dispatch = host.HarnessDispatch(Legacy(texts=['first', 'second']), 'database', enabled=lambda scope: True)
-            dispatch.execute(worker, SimpleNamespace(scope=SCOPE, run_id='r', message_id='m', message_sequence=3),
-                             SimpleNamespace(sequence=1), 'third', SimpleNamespace(locale='en', question_day=DAY))
+        run('third', worker, Legacy(texts=['first', 'second']), replies={'m-0': 'reply 0'})
         contents = [m['content'] for m in worker.operations[0][2].messages[:5]]
-        from cj_api.lio_dialogue_history import NO_ANSWER, NOT_SHOWN
-        self.assertEqual(contents, ['first', NOT_SHOWN['en'], 'second', NO_ANSWER['en'], 'third'])
+        from cj_api.lio_harness.history import NO_ANSWER
+        self.assertEqual(contents, ['first', 'reply 0', 'second', NO_ANSWER['en'], 'third'])
 
     def test_the_message_is_masked_before_anything_reads_it(self):
         worker = Worker(['ok'])
@@ -316,9 +349,33 @@ class Tools(unittest.TestCase):
         run('Will it rain tomorrow?', worker, Legacy(texts=['I am in Hangzhou now', 'thanks']))
         self.assertEqual(worker.city_queries[0]['query'], '杭州')
         worker = self.weather_turn(tools_table={'tool.weather': WEATHER})
-        previous = dict(status='discussion', facts=dict(city=dict(value=dict(query='成都'))))
+        # The city the conversation's stored planning context resolved (cj_api.lio_state reads it; a city word the
+        # planning step only noted, not resolved, is no longer used).
+        previous = dict(status='discussion', city=dict(status='resolved', candidates=[dict(name='成都市', adcode='510100')]))
         run('Will it rain tomorrow?', worker, Legacy(previous=previous))
-        self.assertEqual(worker.city_queries[0]['query'], '成都')
+        self.assertEqual(worker.city_queries[0]['query'], '成都市')
+        worker = Worker(['Which city are you in?'])
+        run('Will it rain tomorrow?', worker, Legacy(previous=dict(status='discussion', facts=dict(city=dict(value=dict(query='成都'))))))
+        self.assertEqual(worker.city_queries, [])
+
+    def test_a_stored_city_whose_source_message_was_erased_is_not_handed_to_the_tools(self):
+        """R's P1 on #2966 (fixed in cj_api.lio_state by #2964): the city a stored planning context resolved from a
+        message the traveler has since erased is not looked up, so no tool is given it."""
+        previous = dict(status='discussion', resolved_city_source_message_id='m-0',
+                        city=dict(status='resolved', candidates=[dict(name='成都市', adcode='510100')]))
+        question = 'Will it rain tomorrow?'
+        # The source still there: the stored city is looked up.
+        worker = self.weather_turn(tools_table={'tool.weather': WEATHER})
+        run(question, worker, Legacy(texts=['see you there', 'thanks'], previous=previous))
+        self.assertEqual(worker.city_queries[0]['query'], '成都市')
+        # The source erased: the context is still stored with the newest message, but its city is not used.
+        legacy = Legacy(texts=['see you there', 'thanks'], previous=previous)
+        worker = Worker(['Which city are you in?'])
+        run(question, worker, legacy, database=stored(legacy, question, fenced={'m-0'}))
+        self.assertEqual(worker.city_queries, [])
+        self.assertEqual(worker.events, [('text_delta', 'Which city are you in?'), ('completed', '')])
+        self.assertIn('No destination city is confirmed.', worker.operations[0][2].messages[-1]['content'])
+        self.assertNotIn('成都', json.dumps(worker.operations[0][2].messages, ensure_ascii=False))
 
     def test_a_city_inside_another_name_in_this_message_does_not_fall_back_to_an_older_city(self):
         """Review of #2814 (R-2): after "我上周在北京", a question about 成都… was confirmed as Beijing."""
@@ -328,7 +385,8 @@ class Tools(unittest.TestCase):
         self.assertEqual(worker.city_queries[0]['query'], '成都')
         # A street named after a city: which city is not known, and the older one is not looked up.
         for text, previous in (('南京路怎么走', None), ('Where can I get Beijing duck?', None),
-                               ('苏州河边散步怎么样', dict(status='discussion', facts=dict(city=dict(value=dict(query='成都')))))):
+                               ('苏州河边散步怎么样', dict(status='discussion', city=dict(status='resolved', candidates=[
+                                   dict(name='成都市', adcode='510100')])))):
             worker = Worker(['Which city are you in?'])
             run(text, worker, Legacy(texts=['我上周在北京'], previous=previous), locale='zh' if text.isascii() is False else 'en')
             self.assertEqual(worker.city_queries, [], text)
@@ -348,7 +406,7 @@ class Tools(unittest.TestCase):
     def test_a_failed_lookup_tells_the_model_and_the_turn_goes_on(self):
         worker = self.weather_turn(tools_table={'tool.weather': ProviderUnknown('weather')})
         outcome, lines = logged(self, lambda: run('Will it rain in Shanghai tomorrow?', worker))
-        self.assertEqual(worker.operations[2][2].messages[-1]['content'], host.LOOKUP_FAILED)
+        self.assertEqual(worker.operations[2][2].messages[-1]['content'], tools.upstream_failed('weather'))
         self.assertEqual(worker.events[-2:], [('text_delta', 'Light rain tomorrow.'), ('completed', '')])
         self.assertEqual(lines[0], 'LIO_HARNESS_TOOL_FAILED run_id=run-1 tool=weather error=ProviderUnknown')
         # The progress line is closed even though the lookup failed, and no source is shown.
@@ -359,7 +417,7 @@ class Tools(unittest.TestCase):
         worker = Worker([[call('weather', dict(when='tomorrow'))], 'I could not check.'], city=SHANGHAI)
         run('Will it rain in Shanghai tomorrow?', worker)
         self.assertEqual([registration for _, registration, _ in worker.operations], ['model.tool_turn', 'model.tool_turn'])
-        self.assertEqual(worker.operations[1][2].messages[-1]['content'], host.BAD_ARGUMENTS)
+        self.assertEqual(worker.operations[1][2].messages[-1]['content'], tools.bad_arguments('weather', 'the fields start_date, end_date are missing'))
 
     def test_the_city_lookup_counts_towards_the_runs_allowance(self):
         from cj_api.lio_harness import loop
@@ -373,6 +431,25 @@ class Tools(unittest.TestCase):
         # One allowance went to confirming the city: seven lookups run, the eighth is told why not.
         self.assertEqual(len(dispatched), 7)
         self.assertEqual(worker.operations[-1][2].messages[-1]['content'], host.TOO_MANY_LOOKUPS)
+
+    def test_two_calls_that_ask_the_same_once_normalised_are_one_lookup(self):
+        """#2814 review R-4: the place search runs with the confirmed city whatever city the model wrote, so these two
+        are the same lookup; the second is told so and nothing more is metered."""
+        from cj_api.lio_harness import loop
+        place = dict(query={}, outcome='found', places=[], routes=[], source=None)
+        script = [[call('place_search', dict(keyword='bund', city='310000', page=1, page_size=5), id='c1'),
+                   call('place_search', dict(page_size=5, page=1, city='110000', keyword='bund'), id='c2')],
+                  'Here is what I found.']
+        worker = Worker(script, city=SHANGHAI, tools_table={'tool.place': place})
+        run('How do I get to the Bund in Shanghai by metro?', worker)
+        dispatched = [key for key, registration, _ in worker.operations if registration.startswith('tool.')]
+        self.assertEqual(len(dispatched), 1)
+        self.assertEqual(worker.operations[-1][2].messages[-1]['content'], loop.ALREADY_LOOKED_UP)
+        # A call the host cannot normalise is just itself.
+        from cj_api.lio_harness.data import ToolCall
+        tools = host.WorkerTools(host._Run(worker, None, None), None, False)
+        broken = ToolCall('c3', 'place_search', '{"keyword": "bund"')
+        self.assertEqual(tools.query(broken), loop.query_of(broken))
 
     def test_the_tool_list_is_the_one_the_registered_exit_sends(self):
         worker = Worker(['ok'])
@@ -399,6 +476,24 @@ class FromTheProvider(unittest.TestCase):
         records.clear()
         run('What should I wear to a temple?', Worker(['ok']), trace=SimpleNamespace(record=records.append))
         self.assertEqual((records[0]['calls'][0]['prompt_tokens'], records[0]['calls'][0]['cache_hit_tokens']), (0, None))
+
+    def test_the_four_counts_are_the_providers_and_the_misses_are_what_the_cache_did_not_cover(self):
+        """#2814 review P2-U: input 100, cached 64, reasoning 7 was traced as 7 cache misses; it is 36."""
+        for usage, expected in ((dict(input_tokens=100, output_tokens=20, cached_tokens=64, reasoning_tokens=7), (100, 20, 64, 36)),
+                                (dict(input_tokens=100, output_tokens=20, reasoning_tokens=7), (100, 20, None, None)),
+                                (dict(input_tokens=100, output_tokens=20, cached_tokens=0), (100, 20, 0, 100))):
+            records = []
+            worker = Worker(['ok'])
+            stream = worker._registered_stream
+
+            def with_usage(binding, key, registration, argument, usage=usage, stream=stream, **options):
+                yield from stream(binding, key, registration, argument, **options)
+                argument.native_reply['usage'] = usage
+            worker._registered_stream = with_usage
+            run('What should I wear to a temple?', worker, trace=SimpleNamespace(record=records.append))
+            call = records[0]['calls'][0]
+            self.assertEqual(tuple(call[k] for k in ('prompt_tokens', 'completion_tokens', 'cache_hit_tokens', 'cache_miss_tokens')),
+                             expected, usage)
 
     def test_the_intents_effort_is_sent_only_with_the_switch_and_a_provider_that_takes_it(self):
         from dataclasses import dataclass, fields, make_dataclass
@@ -454,6 +549,20 @@ class FromTheProvider(unittest.TestCase):
         if not hasattr(provider, 'content_filtered'):
             with self.assertRaises(ProviderUnknown):
                 run('What should I wear to a temple?', Worker([withheld()]))
+
+
+    def test_a_turn_the_supplier_withheld_sends_no_memory_extraction(self):
+        """#2814 review (ninth round): the old chain's RUN ends unknown on a content filter and extracts nothing."""
+        error = ProviderUnknown('M4 model output incomplete')
+        error.content_filtered = True
+        sent = []
+        with mock.patch('cj_agent.provider.content_filtered', lambda e: getattr(e, 'content_filtered', None) is True,
+                        create=True):
+            worker = Worker([error])
+            worker.lio_memory = SimpleNamespace(extract=lambda worker, binding: sent.append(binding.run_id))
+            run('What should I wear to a temple?', worker)
+        self.assertEqual([kind for kind, _ in worker.events], ['text_delta', 'completed'])
+        self.assertEqual(sent, [])
 
 
 class Trace(unittest.TestCase):
@@ -546,6 +655,31 @@ class BackToTheOldChain(unittest.TestCase):
         self.assert_old_chain(outcome, worker)
         self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=declined:no_program intent=memory_command'])
 
+    def test_a_turn_the_old_planning_does_not_take_says_the_ordinary_path_answers(self):
+        """M-6 retirement batch 1 (#2657) waits for no turn answered by the old ordinary path: that path is told apart."""
+        class NotPlanning(Legacy):
+            def execute(self, *arguments):
+                super().execute(*arguments)
+                return None   # "this is not planning": the worker answers on its old ordinary path
+        worker = Worker([])
+        outcome, lines = logged(self, lambda: run('Plan 3 days in Shanghai for me', worker, NotPlanning()))
+        self.assertIsNone(outcome.result)
+        self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=declined:legacy_intent intent=trip_plan',
+                                 'LIO_LEGACY_PATH run_id=run-1 path=ordinary'])
+        # The switch off: the old chain as it was, no line of this chain.
+        with self.assertNoLogs('cj_usage.audit', 'INFO'):
+            run('Plan 3 days in Shanghai for me', Worker([]), NotPlanning(), enabled=False)
+
+    def test_a_memory_recogniser_that_raises_sends_the_turn_back(self):
+        """#2698 review P2-8, decided: the recogniser's error is not "no memory instruction" (a "please forget…" would be
+        answered by the model as an ordinary message); routing runs before any metered call, so the old chain answers."""
+        def broken(request, state):
+            raise RuntimeError('recogniser down')
+        worker = Worker([])
+        outcome, lines = logged(self, lambda: run('Please forget where I am staying.', worker, memory_intent=broken))
+        self.assert_old_chain(outcome, worker)
+        self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=error:RuntimeError intent=-'])
+
     def test_an_account_without_a_native_turn_or_the_nationwide_tools_goes_back(self):
         for options in (dict(buffered=False), dict(national=False), dict(fragments=b'runtime candidate text')):
             fragments = options.pop('fragments', None)
@@ -581,25 +715,230 @@ class BackToTheOldChain(unittest.TestCase):
         outcome, lines = logged(self, lambda: run('Is the Forbidden City worth it?', worker, Legacy()))
         self.assertEqual(lines[-1], 'LIO_HARNESS_TURN run_id=run-1 outcome=answered intent=general')
 
-    def test_while_the_memory_mask_is_on_every_turn_goes_back(self):
-        """#2726 (CJ_LIO_MEMORY_MASK): the old answer path masks erased and stopped Memory in the history and records
-        what each answer was given; the history read by this module does not, so it does not answer while that is on."""
-        for value, new_chain in (('on', False), ('off', True), ('', True), ('ON', True)):
+    def test_the_memory_mask_switch_no_longer_sends_a_turn_back(self):
+        """#2726 (CJ_LIO_MEMORY_MASK): the state is read under the mask now (UnderTheMemoryMask), so the switch decides
+        how the history is masked, not which chain answers."""
+        for value in ('on', 'off', '', 'ON'):
             worker = Worker(['Yes, go early.'])
-            legacy = Legacy(error=AssertionError('nothing is read while the mask is on')) if not new_chain else Legacy()
             with mock.patch.dict(os.environ, {'CJ_LIO_MEMORY_MASK': value}):
-                outcome, lines = logged(self, lambda: run('Is the Forbidden City worth it?', worker, legacy))
-            if new_chain:
-                self.assertEqual(lines[-1], 'LIO_HARNESS_TURN run_id=run-1 outcome=answered intent=general', value)
-            else:
-                self.assert_old_chain(outcome, worker)
-                self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=declined:memory_mask intent=-'])
+                outcome, lines = logged(self, lambda: run('Is the Forbidden City worth it?', worker))
+            self.assertEqual(lines[-1], 'LIO_HARNESS_TURN run_id=run-1 outcome=answered intent=general', value)
+            self.assertEqual(outcome.legacy.executed, [], value)
+
+    def test_a_state_with_no_record_of_what_it_handed_over_goes_back(self):
+        """cj_api.lio_state found no current message: `refs` is None, which is not "nothing to check", so no model is called."""
+        worker = Worker([])
+        database = FakeDatabase([Row('m-0', T0, 'earlier', sequence=1)])
+        outcome, lines = logged(self, lambda: run('Is the Forbidden City worth it?', worker, database=database))
+        self.assert_old_chain(outcome, worker)
+        self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=error:LookupError intent=-'])
+        self.assertIsNone(outcome.port.refs(SimpleNamespace(account=SCOPE, message_id='m-current')))
 
     def test_an_error_before_anything_began_goes_back(self):
         worker = Worker([])
         outcome, lines = logged(self, lambda: run('Is the Forbidden City worth it?', worker, Legacy(error=KeyError('rows'))))
         self.assert_old_chain(outcome, worker)
         self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=error:KeyError intent=-'])
+
+
+
+class UnderTheMemoryMask(unittest.TestCase):
+    """#2643/#2726 (CJ_LIO_MEMORY_MASK): the state is read under the R line's mask (memory_masker over read_mask), and
+    the answer records what its models were handed (lio_context_given), never which Memory items it was given."""
+
+    def setUp(self):
+        from cj_message import lio_context_given
+        self.given = lio_context_given
+        # load notes for its RUN whether or not anything began it (only `take` asks): other tests leave run-1's notes.
+        lio_context_given.forget('run-1')
+        self.addCleanup(lio_context_given.forget, 'run-1')
+        self.switch = mock.patch.dict(os.environ, {'CJ_LIO_MEMORY_MASK': 'on'})
+        self.switch.start()
+        self.addCleanup(self.switch.stop)
+
+    def masks(self, by_conversation, *, current=True):
+        """read_mask answers from `by_conversation` ({conversation: Mask or None}); every call is kept."""
+        from cj_api import lio_memory_mask
+        calls = []
+
+        def read_mask(database, binding, refs):
+            calls.append((binding, [ref['message_id'] for ref in refs]))
+            return by_conversation[binding.conversation_id]
+        patches = (mock.patch.object(lio_memory_mask, 'read_mask', read_mask),
+                   mock.patch.object(lio_memory_mask, 'still_current', lambda database, binding, mask: current))
+        for patch in patches:
+            patch.start()
+            self.addCleanup(patch.stop)
+        return calls
+
+    @staticmethod
+    def mask(epoch=1, dropped=(), masked=(), withheld=()):
+        from cj_api.lio_memory_mask import Mask
+        return Mask(epoch, frozenset(dropped), frozenset(masked), frozenset(withheld) | frozenset(dropped) | frozenset(masked))
+
+    @staticmethod
+    def turns(*rows):
+        from cj_api.lio_harness.history import Turn
+        out = []
+        for row in rows:
+            conversation, generation, sequence, mid, run_id, digest, _, status, expires, reply, _ = row.value
+            out.append(Turn(conversation, generation, sequence, mid, run_id, digest, expires - lio_state.RECEIVED_FROM_EXPIRY,
+                            'text of ' + mid, status, reply))
+        return tuple(out)
+
+    def test_nothing_is_decided_with_the_switch_off_or_outside_a_load(self):
+        turns = self.turns(Row('m-0', T0, 'x', sequence=1))
+        self.assertIsNone(host.memory_masker('database', SCOPE, turns))          # no load around it
+        self.switch.stop()
+        with mock.patch.dict(os.environ, {'CJ_LIO_MEMORY_MASK': 'off'}):
+            token = host._LOADING.set((bound(2), 'en'))
+            try:
+                self.assertIsNone(host.memory_masker('database', SCOPE, turns))
+            finally:
+                host._LOADING.reset(token)
+        self.switch.start()
+
+    def test_each_conversation_is_weighed_against_its_own_messages(self):
+        here = [Row('m-0', T0, 'a', sequence=1), Row('m-1', T0, 'b', sequence=2), Row('m-2', T0, 'c', sequence=3),
+                Row('m-3', T0, 'd', sequence=4)]
+        there = [Row('o-0', T0, 'e', conversation='c2', sequence=7), Row('o-1', T0, 'f', conversation='c2', sequence=9)]
+        calls = self.masks({'c1': self.mask(dropped={'m-0'}, masked={'m-1'}, withheld={'m-2'}), 'c2': self.mask(withheld={'o-1'})})
+        for locale, placeholder in (('zh', '（这条消息里有你已停用或删除的记忆内容，这里不再显示）'),
+                                    ('en', '(This message held memory you stopped or deleted; it is not shown here.)')):
+            calls.clear()
+            token = host._LOADING.set((bound(5), locale))
+            try:
+                kept = host.memory_masker('database', SCOPE, self.turns(*here, *there))
+            finally:
+                host._LOADING.reset(token)
+            # this RUN's conversation with its own binding; the other up to its newest turn
+            self.assertEqual([(b.conversation_id, b.generation, b.message_sequence, b.run_id, b.scope, ids) for b, ids in calls],
+                             [('c1', 'g1', 5, 'run-1', SCOPE, ['m-0', 'm-1', 'm-2', 'm-3']), ('c2', 'g1', 10, 'run-1', SCOPE, ['o-0', 'o-1'])])
+            self.assertEqual([(t.message_id, t.text, t.reply) for t in kept],
+                             [('m-1', placeholder, None), ('m-2', 'text of m-2', None), ('m-3', 'text of m-3', 'ok.'),
+                              ('o-0', 'text of o-0', 'ok.'), ('o-1', 'text of o-1', None)])
+
+    def test_any_undecided_mask_a_second_epoch_or_a_change_since_decides_nothing(self):
+        turns = self.turns(Row('m-0', T0, 'a', sequence=1), Row('o-0', T0, 'b', conversation='c2', sequence=1))
+        for masks, current in (({'c1': self.mask(), 'c2': None}, True), ({'c1': self.mask(epoch=1), 'c2': self.mask(epoch=2)}, True),
+                               ({'c1': self.mask(), 'c2': self.mask()}, False)):
+            self.masks(masks, current=current)
+            token = host._LOADING.set((bound(2), 'en'))
+            try:
+                self.assertIsNone(host.memory_masker('database', SCOPE, turns), (masks, current))
+            finally:
+                host._LOADING.reset(token)
+        self.masks({'c1': self.mask(), 'c2': self.mask()})
+        token = host._LOADING.set((bound(2), 'en'))
+        try:
+            self.assertEqual(host.memory_masker('database', SCOPE, ()), ())
+        finally:
+            host._LOADING.reset(token)
+
+    def test_the_models_see_the_masked_history_and_the_fence_gets_what_they_saw(self):
+        self.masks({'c1': self.mask(dropped={'m-0'}, masked={'m-1'}, withheld={'m-2'})})
+        worker = Worker(['ok'])
+        outcome = run('and now?', worker, Legacy(texts=['erased one', 'stopped one', 'saw it', 'fine']))
+        messages = [m['content'] for m in worker.operations[0][2].messages[:-2]]
+        from cj_api.lio_harness.history import NO_ANSWER
+        from cj_api.lio_memory_mask import PLACEHOLDER
+        self.assertEqual(messages, [PLACEHOLDER['en'], NO_ANSWER['en'], 'saw it', NO_ANSWER['en'], 'fine', 'reply 3'])
+        self.assertNotIn('erased one', json.dumps(worker.operations[0][2].messages))
+        refs = worker.histories[0][2]['message_refs']
+        self.assertEqual([ref['message_id'] for ref in refs], ['m-1', 'm-2', 'm-3'])
+        self.assertEqual(outcome.port.refs(SimpleNamespace(account=SCOPE, message_id='m-current')), refs)
+
+    def test_a_stored_city_whose_source_the_mask_hid_is_not_handed_to_the_tools(self):
+        """R's P1 on #2966 with the switch on: a source message the mask dropped or made a placeholder gives no city;
+        one it handed on as written still does (here only the newer message's reply was withheld)."""
+        previous = dict(status='discussion', resolved_city_source_message_id='m-0',
+                        city=dict(status='resolved', candidates=[dict(name='成都市', adcode='510100')]))
+        for hidden in (dict(dropped={'m-0'}), dict(masked={'m-0'})):
+            self.masks({'c1': self.mask(**hidden)})
+            worker = Worker(['Which city are you in?'])
+            run('Will it rain tomorrow?', worker, Legacy(texts=['see you there', 'thanks'], previous=previous))
+            self.assertEqual(worker.city_queries, [], hidden)
+            self.assertNotIn('成都', json.dumps(worker.operations[0][2].messages, ensure_ascii=False), hidden)
+        self.masks({'c1': self.mask(withheld={'m-1'})})
+        worker = Worker(['Which city are you in?'])
+        run('Will it rain tomorrow?', worker, Legacy(texts=['see you there', 'thanks'], previous=previous))
+        self.assertEqual(worker.city_queries[0]['query'], '成都市')
+
+    def test_the_answer_records_what_its_models_were_handed_and_never_which_memory(self):
+        """R's condition (#2915 review): a RUN of this chain never carries lio_memory_given; it would let a reply that
+        saw another conversation's turns past the rule before records."""
+        self.masks({'c1': self.mask(withheld={'m-1'})})
+        self.given.begin('run-1')
+        worker = Worker(['ok'])
+        run('and now?', worker, Legacy(texts=['one', 'two']))
+        kinds = [kind for kind, _ in worker.events]
+        self.assertEqual(kinds, ['text_delta', 'effect_committed', 'completed'])
+        record = worker.events[1][1]
+        self.assertTrue(record.startswith(self.given.CONTEXT_EFFECT))
+        self.assertFalse(any(value.startswith('lio_memory_given:') for _, value in worker.events))
+        parsed = self.given.parse_context(record)
+        digest = self.given.message_digest
+        self.assertEqual((parsed.memory, parsed.derived), (False, False))
+        self.assertEqual((parsed.originals, parsed.replies), (frozenset({digest('m-0'), digest('m-1')}), frozenset({digest('m-0')})))
+        # Taken once: the worker's own take after this RUN finds nothing to write.
+        self.assertIsNone(self.given.take('run-1', memory=True))
+
+    def test_another_conversations_turns_get_a_complete_record(self):
+        self.masks({'c1': self.mask(), 'c2': self.mask()})
+        self.given.begin('run-1')
+        rows = [Row('o-0', T0, 'in Chengdu', conversation='c2', sequence=1),
+                Row('m-current', T0 + timedelta(minutes=1), 'and now?', reply=None, status='running', sequence=1)]
+        worker = Worker(['ok'])
+        run('and now?', worker, database=FakeDatabase(rows))
+        record = dict(worker.events)['effect_committed']
+        # #3016 停点 6 总控 1004 批准: a complete record (was complete=false): read_mask weighs the whole account.
+        self.assertIsNotNone(self.given.parse_context(record))
+        self.assertIn('"complete":true', record)
+
+    def test_another_conversations_turns_past_the_scan_limit_make_the_record_incomplete(self):
+        # B1 of #3023: past MAX_SCAN read_mask weighs each conversation on its own (within_conversation), which cannot
+        # see another conversation's erased originals or withheld replies: such a RUN gets no complete record.
+        from dataclasses import replace as changed
+        self.masks({'c1': changed(self.mask(), within_conversation=True),
+                    'c2': changed(self.mask(), within_conversation=True)})
+        self.given.begin('run-1')
+        rows = [Row('o-0', T0, 'in Chengdu', conversation='c2', sequence=1),
+                Row('m-current', T0 + timedelta(minutes=1), 'and now?', reply=None, status='running', sequence=1)]
+        worker = Worker(['ok'])
+        run('and now?', worker, database=FakeDatabase(rows))
+        record = dict(worker.events)['effect_committed']
+        self.assertIsNone(self.given.parse_context(record))
+        self.assertIn('"complete":false', record)
+        # The same conversation only, under the same mask: complete.
+        self.given.forget('run-1')
+        self.given.begin('run-1')
+        rows = [Row('m-0', T0, 'in Chengdu', sequence=1),
+                Row('m-current', T0 + timedelta(minutes=1), 'and now?', reply=None, status='running', sequence=2)]
+        worker = Worker(['ok'])
+        run('and now?', worker, database=FakeDatabase(rows))
+        record = dict(worker.events)['effect_committed']
+        self.assertIsNotNone(self.given.parse_context(record))
+        self.assertIn('"complete":true', record)
+
+    def test_without_the_switch_nothing_is_recorded(self):
+        self.switch.stop()
+        self.given.begin('run-1')   # even if something began it
+        with mock.patch.dict(os.environ, {'CJ_LIO_MEMORY_MASK': 'off'}):
+            worker = Worker(['ok'])
+            run('and now?', worker, Legacy(texts=['one']))
+        self.switch.start()
+        self.assertEqual([kind for kind, _ in worker.events], ['text_delta', 'completed'])
+
+    def test_a_turn_that_goes_back_leaves_its_notes_to_the_worker(self):
+        """The old chain answers in the same RUN and the worker writes the record: this chain took nothing."""
+        self.masks({'c1': self.mask()})
+        self.given.begin('run-1')
+        worker = Worker([])
+        outcome = run('Plan 3 days in Shanghai for me', worker, Legacy(texts=['one']))
+        self.assertEqual(outcome.result, 'answered by the old chain')
+        self.assertEqual(worker.events, [])
+        parsed = self.given.parse_context(self.given.take('run-1', memory=False))
+        self.assertEqual(parsed.originals, frozenset({self.given.message_digest('m-0')}))
 
 
 class NotSwallowed(unittest.TestCase):
@@ -617,6 +956,18 @@ class NotSwallowed(unittest.TestCase):
         legacy = Legacy()
         with self.assertRaises(BudgetUnknown):
             run('Will it rain in Shanghai tomorrow?', worker, legacy)
+        self.assertEqual(legacy.executed, [])
+
+    def test_a_place_service_without_permission_fails_the_run_with_its_audit_line(self):
+        """#2878: the old chain leaves LIO_TOOL_PROVIDER_DENIED before the RUN fails on Gaode's 10012; so does this one."""
+        from cj_agent.provider import ProviderFailed
+        place = dict(provider_code='10012')
+        worker = Worker([[call('place_search', dict(keyword='bund', city='310000', page=1, page_size=5))]], city=SHANGHAI,
+                        tools_table={'tool.place': place})
+        legacy = Legacy()
+        with self.assertLogs('cj_usage.audit', 'WARNING') as logs, self.assertRaises(ProviderFailed):
+            run('How do I get to the Bund in Shanghai by metro?', worker, legacy)
+        self.assertIn('LIO_TOOL_PROVIDER_DENIED run_id=run-1 code=10012 tool=place_search', logs.output[-1])
         self.assertEqual(legacy.executed, [])
 
     def test_an_error_before_the_context_is_read_but_of_the_never_swallowed_kind_is_raised(self):

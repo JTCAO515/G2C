@@ -1,0 +1,60 @@
+{
+ "version": "g2c-fact-card-reviews.1",
+ "about": "Who re-checked a fact card against its official source, and where the per-entry basis is written (#2740, F-8). by: the content line that did the check, never a person's name. record: the review record in the repository, named by the day of the check, which names the entry. An entry counts only while verified_on equals the card's own verified_on: a later re-check that is not recorded here leaves the card without a reviewer.",
+ "reviews": [
+  {
+   "key": "attraction.booking.beijing-badaling",
+   "verified_on": "2026-12-10",
+   "by": "FX",
+   "record": "knowledge/attractions/reviews/2026-12-10.md"
+  },
+  {
+   "key": "attraction.booking.beijing-palace-museum",
+   "verified_on": "2026-12-10",
+   "by": "FX",
+   "record": "knowledge/attractions/reviews/2026-12-10.md"
+  },
+  {
+   "key": "booking.passport_booking.beijing-badaling-passport",
+   "verified_on": "2026-12-07",
+   "by": "内容 A",
+   "record": "knowledge/visitor/reviews/2026-12-07.md"
+  },
+  {
+   "key": "booking.passport_booking.chongqing-three-gorges-passport",
+   "verified_on": "2026-12-07",
+   "by": "内容 A",
+   "record": "knowledge/visitor/reviews/2026-12-07.md"
+  },
+  {
+   "key": "business.trade_fair_registration.guangzhou-canton-fair-buyer-preregistration",
+   "verified_on": "2026-12-07",
+   "by": "内容 A",
+   "record": "knowledge/business/reviews/2026-12-07.md"
+  },
+  {
+   "key": "entry.cross_border_rail_immigration.xwk-co-location",
+   "verified_on": "2026-12-07",
+   "by": "内容线 C7",
+   "record": "knowledge/travel/reviews/2026-12-07.md"
+  },
+  {
+   "key": "entry.visa_channel.guangzhou-visa-channel",
+   "verified_on": "2026-12-07",
+   "by": "内容 A",
+   "record": "knowledge/business/reviews/2026-12-07.md"
+  },
+  {
+   "key": "transport.chengdu-metro-qr",
+   "verified_on": "2026-12-07",
+   "by": "内容 A",
+   "record": "knowledge/visitor/reviews/2026-12-07.md"
+  },
+  {
+   "key": "travel.rail_luggage.rail-luggage",
+   "verified_on": "2026-12-07",
+   "by": "内容线 C7",
+   "record": "knowledge/travel/reviews/2026-12-07.md"
+  }
+ ]
+}

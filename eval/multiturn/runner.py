@@ -123,14 +123,17 @@ def judge_turn(judge, turn, answer, history, state, ops, cards, evidence):
         verdicts = judge.judge(context, turn, answer, questions)
         judge_cost, judge_answers = verdicts.cost_cny, verdicts.answers
         judge_tokens, judge_error, judge_calls = dict(verdicts.tokens or {}), verdicts.error, verdicts.calls
+        served = getattr(verdicts, 'served', '')
     else:  # 没有正文：评委判据一律不通过，不花评委的钱
         judge_cost, judge_tokens, judge_error, judge_calls = Decimal('0'), {}, '', 0
+        served = ''
         judge_answers = {q['id']: {'verdict': 'fail', 'reason': '没有正文'} for q in questions}
     judge_results = [{'id': q['id'], 'category': q['category'], 'trigger': q.get('trigger'), **judge_answers[q['id']]}
                      for q in questions]
     return dict(code=code_results, judge=judge_results, judge_cost_cny=str(judge_cost), judge_tokens=judge_tokens,
                 judge_error=judge_error, judge_calls=judge_calls, verdict=_turn_verdict(code_results, judge_results),
-                judge_same_vendor=bool(getattr(judge, 'same_vendor', False)))
+                judge_same_vendor=bool(getattr(judge, 'same_vendor', False)),
+                **({'judge_served_model': served} if served else {}))
 
 
 def run_dialogue(chain, judge, dialogue, rep, out_dir, stop=None):

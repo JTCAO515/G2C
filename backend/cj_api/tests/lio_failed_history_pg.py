@@ -101,6 +101,13 @@ def exercise(root,config,*,locale,scenario='publish'):
                 value['city'].update(source_index=0,quote=city)
                 value['field_sources']=[dict(field='duration_days',source_index=3,quote=days_quote),
                     dict(field='start_date',source_index=2,quote='2026-12-10'),dict(field='party_size',source_index=2,quote=party_quote)]
+            elif phase[0].startswith(('erased','stopped')):
+                # #2717, #2903: the current message only, at the index after the originals the context kept.
+                index=len([m for m in body['messages'][1:]if m['role']=='user'and m['content'].startswith('Original traveler')])-1
+                requests.append(('originals-'+phase[0],index))
+                value=flow(first_text,city=city,days=3,intent='plan',questions=(),index=index)
+                value.update(version='LIO-planning-intake.8',planning_request_index=index,needs_tools=False)
+                value['field_sources']=[dict(field='duration_days',source_index=index,quote=days_quote)]
             elif phase[0]=='first':
                 value=flow(first_text,city=city,days=3,intent='plan',questions=(),index=0)
                 value.update(version='LIO-planning-intake.8',planning_request_index=0,needs_tools=False)
@@ -112,7 +119,7 @@ def exercise(root,config,*,locale,scenario='publish'):
                 value['city'].update(source_index=0,quote=city)
                 value['field_sources']=[dict(field='duration_days',source_index=0,quote=days_quote),dict(field='start_date',source_index=1,quote='2026-12-01')]
         elif 'The traveler requested a complete 'in system:
-            if phase[0]in('after-translation','preview'):
+            if phase[0]in('after-translation','preview')or phase[0].startswith(('erased','stopped')):
                 value=dict(answer='Day 1: neighbourhoods. Day 2: museums. Day 3: local food. Which day should I expand?'if english else'第1天逛街区，第2天看博物馆，第3天试当地美食。想先细化哪一天？')
             else:
                 assert phase[0]=='first'
@@ -145,6 +152,11 @@ def exercise(root,config,*,locale,scenario='publish'):
     assert any(json.loads(v.split(':',1)[1])['authority']=='plan'for v, in old_effects)
     old_fees=budget.inspect();unknowns=[r for r in old_fees if r['state']!='RECEIVED'];assert len(unknowns)==1
     print('PASS baseline native UNKNOWN retains a committed plan effect and original unknown financial attempt',flush=True)
+    if scenario=='erased':
+        return erased(boundary,token,locale,first,first_text,worker,catalogue,database,owner,phase,requests)
+    if scenario=='stopped':
+        return stopped(boundary,token,locale,first,first_text,worker,catalogue,database,owner,phase,requests,
+                       conninfo,auth,memory)
     if scenario!='publish':
         def send(mid,text,stage):
             phase[0]=stage
@@ -217,8 +229,101 @@ def exercise(root,config,*,locale,scenario='publish'):
     print('PASS actual UNKNOWN translation original never supplies date/party/cache to the next explicit plan; original Trip/version/content unchanged and old UNKNOWN fee unchanged; 0 real',flush=True)
 
 
+def erased(boundary,token,locale,first,text,worker,catalogue,database,owner,phase,requests):
+    """#2717: the first original of the conversation goes under the erasure fence (the row a completed erasure writes:
+    kind message, the digest of its original reference, by the runtime role in the account's scope). The next planning
+    message of the same conversation: off, the publication fence refuses it (context_invalid); on (CJ_LIO_MEMORY_MASK),
+    the planning context leaves the original out and the turn completes."""
+    import os
+    from hashlib import sha256
+    from cj_memory.erasure_fence import References
+    with database.connect(owner)as db:
+        ref=dict(zip(('conversation_id','generation','sequence','message_id','input_sha256'),db.execute(
+            'SELECT conversation_id,generation,sequence,message_id,input_sha256 FROM cj_message_receipt '
+            'WHERE scope=%s AND message_id=%s',(owner,'old-unknown')).fetchone()))
+        digest,=References.capture([ref],[]).messages
+        db.execute("INSERT INTO cj_memory_erasure_fence(scope_digest,kind,reference_sha256,original_input_sha256) "
+                   "VALUES(%s,'message',%s,%s)",(sha256(owner.encode()).hexdigest(),digest,ref['input_sha256']))
+    history=HistoryMemory.before_model
+    seen={}
+    for mask in ('off','on'):
+        mid='erased-'+mask;phase[0]=mid;references=[]
+        def record(self,binding,original,messages,system,*,message_refs=()):
+            references.extend(r['message_id']for r in message_refs)
+            return history(self,binding,original,messages,system,message_refs=message_refs)
+        boundary.receive_lio(token,json.dumps(dict(version='LIO-message.2',message_id=mid,text=text,locale=locale,
+            conversation_id=first.conversation_id)).encode(),prepare_scope=database._provision_scope,version='LIO-message.2')
+        with patch.dict(os.environ,{'CJ_LIO_MEMORY_MASK':mask}),\
+                patch('cj_api.lio_city.catalog_response',side_effect=catalogue),\
+                patch.object(HistoryMemory,'before_model',record):
+            outcome,=worker().process()
+        with database.connect(owner)as db:
+            events=db.execute('SELECT e.kind,e.value FROM cj_message_receipt m JOIN cj_run_event e USING(scope,run_id) '
+                'WHERE m.scope=%s AND m.message_id=%s ORDER BY e.sequence',(owner,mid)).fetchall()
+        seen[mask]=outcome.status,references,[index for name,index in requests if name=='originals-'+mid]
+    # Off: the erased original is still in the window; the publication fence refuses the turn before any model call.
+    assert seen['off'][0]=='context_invalid' and 'old-unknown' in seen['off'][1] and seen['off'][2]==[],seen
+    # On: it is left out of the planning context (text and reference); the failed turn after it stays in.
+    assert seen['on'][0]=='completed' and 'old-unknown' not in seen['on'][1] and 'erased-off' in seen['on'][1],seen
+    assert seen['on'][2]==[1],seen   # two originals reached the intake: erased-off and the current one
+    with database.connect(owner)as db:
+        fenced=db.execute("SELECT count(*) FROM cj_memory_erasure_fence WHERE scope_digest=%s AND kind='message'",
+                          (sha256(owner.encode()).hexdigest(),)).fetchone()[0]
+    assert fenced==1,fenced    # the fence itself is untouched
+    print('PASS #2717 same-conversation erasure: off the fenced original makes the planning turn context_invalid; on '
+          'it is left out of the planning context and the turn completes; the fence is unchanged',flush=True)
+
+
+def stopped(boundary,token,locale,first,text,worker,catalogue,database,owner,phase,requests,conninfo,auth,memory):
+    """#2903: the first original of the conversation is the origin of a stopped item. The seeded item 'pace' is paused
+    through the Memory API, and the operator connection records the first original as its history origin (as a
+    published history candidate would). The next planning message of the same conversation: off, the planning context
+    hands that original (and its reference) to the models; on (CJ_LIO_MEMORY_MASK), it is left out with its reference
+    and no model call of the turn is handed it."""
+    import os
+    import psycopg
+    token_header={'Authorization':'Bearer '+dev_auth.token(auth,'m4-synthetic-demo-0123456789ab',300),
+                  'Content-Type':'application/octet-stream'}
+    with TestClient(create_local_typed_app(conninfo_path=conninfo,auth_dir=auth,configuration=memory.collection))as api:
+        paused=api.post('/v2/memory-management-actions',headers=token_header,content=json.dumps(dict(
+            version='MEMORY-management.2',action_id='stopped-pause-pace',item_id='pace',operation='pause',
+            expected_version=1,expected_source_version=1)).encode())
+        assert paused.status_code==200,paused.text
+    with database.connect(owner)as db:
+        ref=dict(zip(('conversation_id','generation','sequence','message_id','input_sha256'),db.execute(
+            'SELECT conversation_id,generation,sequence,message_id,input_sha256 FROM cj_message_receipt '
+            'WHERE scope=%s AND message_id=%s',(owner,'old-unknown')).fetchone()))
+    with psycopg.connect(**json.loads(conninfo.read_bytes()),autocommit=True)as admin:
+        status,source=admin.execute('SELECT status,source_id FROM cj_memory_item WHERE scope=%s AND item_id=%s',
+                                    (owner,'pace')).fetchone()
+        assert status=='disabled',status
+        admin.execute('INSERT INTO cj_memory_history_origin(scope,source_id,item_id,job_id,attempt_id,origin_refs) '
+                      'VALUES(%s,%s,%s,%s,%s,%s::jsonb)',(owner,source,'pace','stopped-job','stopped-attempt',json.dumps([ref])))
+    history=HistoryMemory.before_model
+    seen={}
+    for mask in ('off','on'):
+        mid='stopped-'+mask;phase[0]=mid;references=[]
+        def record(self,binding,original,messages,system,*,message_refs=()):
+            references.extend(r['message_id']for r in message_refs)
+            return history(self,binding,original,messages,system,message_refs=message_refs)
+        boundary.receive_lio(token,json.dumps(dict(version='LIO-message.2',message_id=mid,text=text,locale=locale,
+            conversation_id=first.conversation_id)).encode(),prepare_scope=database._provision_scope,version='LIO-message.2')
+        with patch.dict(os.environ,{'CJ_LIO_MEMORY_MASK':mask}),\
+                patch('cj_api.lio_city.catalog_response',side_effect=catalogue),\
+                patch.object(HistoryMemory,'before_model',record):
+            outcome,=worker().process()
+        seen[mask]=outcome.status,references,[index for name,index in requests if name=='originals-'+mid]
+    # Off: the stopped item's origin is in the planning context and every model call of the turn is handed it.
+    assert seen['off'][0]=='completed' and 'old-unknown' in seen['off'][1] and seen['off'][2]==[1],seen
+    # On: left out with its reference; the turn before it stays in (stopped-off and the current message reach the intake).
+    assert seen['on'][0]=='completed' and 'old-unknown' not in seen['on'][1] and 'stopped-off' in seen['on'][1],seen
+    assert seen['on'][2]==[1],seen
+    print('PASS #2903 stopped origin: off the origin of the paused item reaches the planning models; on it is left out '
+          'of the planning context with its reference and the turn completes',flush=True)
+
+
 def main():
-    for scenario in ('publish','preview-date','other-city'):
+    for scenario in ('publish','preview-date','other-city','erased','stopped'):
         for locale in ('zh','en'):
             def run(root,config):return exercise(root,config,locale=locale,scenario=scenario)
             with patch.object(harness,'exercise',run):harness.main()
