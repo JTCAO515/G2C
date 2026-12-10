@@ -124,9 +124,12 @@ class LioMemoryCards:
 
     def project(self, context, token, mid, run_id=None):
         from .lio_memory_consent import consent_required
-        if consent_required() and (self.consent is None or not self.consent.granted(context.scope)):
+        from .signin_pool_memory import memory_off
+        if memory_off(context.scope) or (
+                consent_required() and (self.consent is None or not self.consent.granted(context.scope))):
             # No consent, or consent withdrawn: no suggestion is shown, and none can be accepted or
-            # dismissed (`decide` only acts on what this returns).
+            # dismissed (`decide` only acts on what this returns). #3019: a formal sign-in pool account while
+            # CJ_SIGNIN_POOL_MEMORY_OFF is on is refused the same way (an accept is the same 409); off, nothing is read.
             return None
         stored = context.query_lio_message(mid)
         if stored is None or run_id is not None and run_id != stored.receipt.run_id:
