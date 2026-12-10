@@ -6,6 +6,7 @@ system fingerprint the supplier reported. Nothing is sent over the network unles
 a real client always carries a cost ceiling (Ledger) that stops the run before it can be crossed.
 """
 from dataclasses import dataclass, field
+import fcntl
 import json
 import math
 import os
@@ -138,6 +139,13 @@ class Ledger:
     book: dict = field(default_factory=dict)
 
     def __post_init__(self):
+        if self.path:
+            # One run at a time per ledger: a second run would overwrite the first one's charges.
+            self._lock = open(self.path + '.lock', 'w')
+            try:
+                fcntl.flock(self._lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise BudgetReached(f'another run holds {self.path}') from None
         if self.path and os.path.exists(self.path):
             with open(self.path, encoding='utf-8') as handle:
                 self.book = json.load(handle)['spent']
@@ -256,10 +264,12 @@ class Run:
                         if self.ledger is not None:
                             self.ledger.charge(candidate.supplier, self.adapter.name, cost)
                         empty = reply.error is None and (not reply.text.strip() or reply.finish == 'length')
+                        # A failed or empty reply still counts against every measure this case is scored on.
+                        failed = getattr(self.adapter, 'failed_extra', lambda case: {})(case)
                         if reply.error is not None:
-                            score = Score(False, False, f'error: {reply.error}')
+                            score = Score(False, False, f'error: {reply.error}', extra=failed)
                         elif empty:
-                            score = Score(False, False, 'empty')
+                            score = Score(False, False, 'empty', extra=failed)
                         else:
                             score = self.adapter.score(case, reply.text)
                         row = dict(callsite=self.adapter.name, case=case['id'], repeat=repeat, candidate=candidate.name,
@@ -319,6 +329,7 @@ def summarize(rows):
         for key in sorted({key for row in mine for key in row} - set(BASE_KEYS)):
             values = {}
             for row in mine:
-                values.setdefault(row['case'], []).append(bool(row.get(key)))
+                if key in row:                      # only the cases the adapter reports this measure for
+                    values.setdefault(row['case'], []).append(bool(row[key]))
             out[name]['stable_' + key] = round(sum(all(v) for v in values.values()) / len(values), 4)
     return out

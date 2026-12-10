@@ -2,7 +2,7 @@
 
 Without --real nothing leaves the machine: the plan (calls, worst-case cost) is printed and a fake model that
 always answers "nothing to extract" runs the whole pipeline. With --real a cost ceiling is required, keys come only
-from CJ_MODEL_API_KEY / CJ_DEEPSEEK_API_KEY and are never printed, and the run stops before the ceiling.
+from CJ_MODEL_API_KEY / CJ_DEEPSEEK_API_KEY, must match the registered evaluation-key fingerprints, are never printed, and the run stops before the ceiling.
 
   python -m eval.callsites memory_extract --candidates dashscope:off deepseek:off deepseek:low
   python -m eval.callsites memory_extract --candidates dashscope:off deepseek:low --real --max-cost-cny 5 \\
@@ -10,12 +10,28 @@ from CJ_MODEL_API_KEY / CJ_DEEPSEEK_API_KEY and are never printed, and the run s
 """
 import argparse
 import json
+import os
 import sys
 
 from pathlib import Path
 
-from .core import FakeClient, HttpClient, Ledger, Reply, Run, body, parse_candidate, summarize, worst_cost_cny
+from .core import (SUPPLIERS, FakeClient, HttpClient, Ledger, Reply, Run, body, parse_candidate, summarize,
+                   worst_cost_cny)
 from .memory_extract import MemoryExtract
+
+# --real 用的密钥必须是评测那两把（指纹登记在 eval.multiturn.judge）：现网密钥不许拿来跑评测。
+KEY_ITEMS = {'dashscope': 'g2c-dashscope-eval', 'deepseek': 'g2c-deepseek'}
+
+
+def check_keys(candidates, environ):
+    from eval.multiturn.judge import ANSWER_FINGERPRINTS
+    from eval.multiturn.keychain import fingerprint
+    for candidate in candidates:
+        variable = SUPPLIERS[candidate.supplier][3]
+        item = KEY_ITEMS[candidate.supplier]
+        if fingerprint(environ.get(variable, '')) != ANSWER_FINGERPRINTS[item]:
+            raise SystemExit(f'{variable} 不是评测密钥 {item}（指纹不一致或没设置），停止评测（不打印密钥）')
+
 
 ADAPTERS = {'memory_extract': MemoryExtract}
 ROOT = Path(__file__).resolve().parents[2]
@@ -46,6 +62,7 @@ def main(argv=None):
     print(f'{args.callsite}: {len(cases)} cases x {len(candidates)} candidates x {args.repeats} = '
           f'{len(cases) * len(candidates) * args.repeats} calls; worst case {worst:.2f} CNY', file=sys.stderr)
     if args.real:
+        check_keys(candidates, os.environ)
         client, ledger = HttpClient(), Ledger(args.max_cost_cny, path=args.ledger)
     else:
         client = FakeClient(lambda candidate, payload: Reply(text='{"version":"MEMORY-EXTRACT@2","entries":[]}',
@@ -54,7 +71,11 @@ def main(argv=None):
     out = open(args.out, 'w', encoding='utf-8') if args.out else None
     try:
         run = Run(adapter, cases, candidates, client, args.repeats, ledger)
-        stopped = run.go(on_row=(lambda row: out.write(json.dumps(row, ensure_ascii=False) + '\n')) if out else None)
+        def on_row(row):
+            # One line per call, flushed at once: a run that is stopped or crashes keeps every call it paid for.
+            out.write(json.dumps(row, ensure_ascii=False) + '\n')
+            out.flush()
+        stopped = run.go(on_row=on_row if out else None)
     finally:
         if out:
             out.close()

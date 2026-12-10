@@ -114,6 +114,9 @@ def test_ledger_stops_mid_run_and_keeps_a_running_total_by_supplier_and_call_poi
     Run(adapter, cases[:2], [candidate, Candidate('q', 'dashscope')], client, repeats=1, ledger=first).go()
     book = json.loads(path.read_text())['spent']
     assert set(book) == {'deepseek', 'dashscope'} and set(book['deepseek']) == {'memory.lio_extract.1'}
+    with pytest.raises(Exception, match='another run'):
+        Ledger(10, path=str(path))                  # the first run still holds the ledger
+    first._lock.close()
     second = Ledger(10, path=str(path), total_cap=first.total() + 0.001)
     assert 'approved' in Run(adapter, cases, [candidate], client, repeats=1, ledger=second).go()
     assert second.total() == pytest.approx(first.total())
@@ -149,6 +152,23 @@ def test_cases_are_single_turns_and_locally_answered_ones_are_dropped():
     assert all(len(case['messages']) == 1 for case in raw)
     assert {case['id'] for case in raw} - {case['id'] for case in kept} == {
         case['id'] for case in raw if MemoryExtract.local(case)}
+    assert MemoryExtract.local(dict(messages=['I usually budget 500 yuan per day when I travel.']))
+    assert not MemoryExtract.local(dict(messages=['我不吃辣，成都有什么好吃的？']))
+
+
+def test_published_needs_every_entry_to_pass_the_second_gate():
+    adapter = MemoryExtract()
+    case = next(c for c in adapter.cases() if c['id'] == 'spicy-zh')
+    rows = messages(case)
+    ref = model_v2.reference(SCOPE, rows[0])
+    def entry(slot, text):
+        return dict(subject='self', slot=slot, kind='preference', text=text, extent='long_term',
+                    occurred_at='date unknown', evidence=[dict(ref=ref, quote=text)])
+    good = json.dumps(dict(version='MEMORY-EXTRACT@2', entries=[entry('diet.spicy', '我不吃辣')]), ensure_ascii=False)
+    assert adapter.score(case, good).extra == {'published_correct': True}
+    extra = json.dumps(dict(version='MEMORY-EXTRACT@2', entries=[entry('diet.spicy', '我不吃辣'),
+                                                                 entry('travel.interests', '成都')]), ensure_ascii=False)
+    assert adapter.score(case, extra).extra == {'published_correct': False}     # production then writes nothing
 
 
 def test_http_client_does_not_follow_redirects_or_use_proxies():
@@ -157,3 +177,46 @@ def test_http_client_does_not_follow_redirects_or_use_proxies():
     # An empty ProxyHandler replaces the default one that reads *_proxy from the environment (and has no methods,
     # so build_opener leaves it out): no handler routes through a proxy.
     assert 'ProxyHandler' not in handlers
+
+
+def test_main_positives_reach_the_model_and_their_expected_entries_would_be_written():
+    """No model: if anyone changes the local rule, _FORMS or the mixed-turn rule, this names the case that stopped
+    measuring anything (R line, 12-09)."""
+    from cj_api.lio_memory_preferences import supported_preference
+    from cj_memory_jobs.extraction import Entry, Evidence
+    adapter = MemoryExtract()
+    raw = json.loads(adapter.cases.__defaults__[0].read_text(encoding='utf-8'))['cases']
+    main = [case for case in raw if case['group'] == 'main' and case['slots']]
+    assert len(main) == 18 and len([c for c in raw if c['group'] == 'beyond_rules']) == 17
+    for case in main:
+        assert not MemoryExtract.local(case), case['id']
+        assert len(case['expect']) == len(case['slots']), case['id']
+        for slot, text in zip(case['slots'], case['expect']):
+            entry = Entry('self', slot, 'preference', text, 'long_term', 'date unknown', (Evidence('m', text),))
+            assert supported_preference(entry, case['messages'][0]), (case['id'], slot)
+
+
+def test_beyond_rules_cases_report_correct_only():
+    adapter = MemoryExtract()
+    case = next(c for c in adapter.cases() if c['group'] == 'beyond_rules')
+    assert adapter.score(case, valid_output(case, case['slots'])).extra == {}
+
+
+def test_failed_replies_count_against_published_correct_on_main_cases_only():
+    adapter = MemoryExtract()
+    main_case = next(c for c in adapter.cases() if c['id'] == 'spicy-zh')
+    other = next(c for c in adapter.cases() if c['group'] == 'beyond_rules')
+    assert adapter.score(main_case, 'not json').extra == {'published_correct': False}
+    assert adapter.failed_extra(other) == {} and adapter.score(other, 'not json').extra == {}
+    client = FakeClient(lambda candidate, payload: Reply(error='timeout'))
+    run = Run(adapter, [main_case], [parse_candidate('deepseek:low')], client, repeats=1)
+    run.go()
+    assert summarize(run.rows)['deepseek:low']['stable_published_correct'] == 0
+
+
+def test_real_runs_refuse_keys_that_are_not_the_evaluation_keys():
+    from eval.callsites.__main__ import check_keys
+    for text, variable in (('deepseek', 'CJ_DEEPSEEK_API_KEY'), ('dashscope', 'CJ_MODEL_API_KEY')):
+        for environ in ({}, {variable: 'not-the-eval-key'}):
+            with pytest.raises(SystemExit):
+                check_keys([parse_candidate(text)], environ)
