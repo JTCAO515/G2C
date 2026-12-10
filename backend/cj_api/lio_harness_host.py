@@ -166,8 +166,11 @@ class WorkerModel:
             _audit.info('LIO_HARNESS_MODEL_FILTERED run_id=%s step=%d', run.binding.run_id, request.step)
             return ModelTurn(finish='content_filter')
         counts = native_reply.get('usage') or {}
-        usage = Usage(counts.get('input_tokens') or 0, counts.get('output_tokens') or 0,
-                      counts.get('cached_tokens'), counts.get('reasoning_tokens'))
+        # By name (#2814 review P2-U: by position the reasoning count landed in cache_miss_tokens). The misses are the
+        # input the cache did not cover; unknown when the provider gave no cache count. Reasoning tokens are not kept.
+        prompt, cached = counts.get('input_tokens') or 0, counts.get('cached_tokens')
+        usage = Usage(prompt_tokens=prompt, completion_tokens=counts.get('output_tokens') or 0, cache_hit_tokens=cached,
+                      cache_miss_tokens=None if cached is None else max(prompt - cached, 0))
         if not called:
             return ModelTurn(''.join(text), usage=usage)
         assistant = native_reply['assistant']
@@ -183,6 +186,19 @@ class WorkerTools:
 
     def definitions(self):
         return tuple(self.run.worker.tools.national_tools)
+
+    def query(self, call):
+        """What the call asks once normalised as `call` runs it (canonical_tool): two calls that differ only in how the
+        model wrote the same lookup are one lookup, metered once (#2814 review R-4). A call it cannot normalise is just
+        itself (`call` answers it with BAD_ARGUMENTS)."""
+        from cj_agent.provider import ProviderUnknown
+        from .lio_harness.loop import query_of
+        from .real_services import canonical_tool
+        try:
+            name, arguments = canonical_tool(call.name, call.arguments, city=self.city)
+            return name, json.dumps(arguments, sort_keys=True, ensure_ascii=False, default=str)
+        except (ProviderUnknown, ValueError, KeyError, TypeError, StopIteration):
+            return query_of(call)
 
     def call(self, call, request, state):
         from cj_agent.provider import ProviderFailed, ProviderUnknown
@@ -220,6 +236,9 @@ class WorkerTools:
         run.event('effect_committed', LioToolProgress(key, None).effect())
         data = json.loads(''.join(pieces))
         if name == 'place' and data.get('provider_code') == '10012':
+            # As the old chain (#2878): the RUN fails, but not silently; the supplier code and the tool name only, never
+            # the key, the request or the traveler's words.
+            _audit.warning('LIO_TOOL_PROVIDER_DENIED run_id=%s code=10012 tool=%s', run.binding.run_id, call.name)
             raise ProviderFailed('place service permission denied; operator action required')
         result, sources = self._project(key, name, data, arguments)
         content = canonical(dict(results=[dict(index=0, name=call.name, tool=name, result=result)])).decode()
@@ -435,7 +454,13 @@ class HarnessDispatch:
             self._log(binding, 'error:' + type(error).__name__, None)
             result = None
         if result is None:
-            return self._old.execute(worker, binding, state, text, original)
+            answered = self._old.execute(worker, binding, state, text, original)
+            if answered is None:
+                # The old planning object did not take it either, so the worker's old ordinary answer path answers. Its own
+                # line (not LIO_HARNESS_TURN, whose one line per turn is already written): retirement batch 1 (#2657) waits
+                # until no turn is answered this way.
+                _audit.info('LIO_LEGACY_PATH run_id=%s path=ordinary', binding.run_id)
+            return answered
         return run.state
 
     def _log(self, binding, outcome, intent):
@@ -521,9 +546,13 @@ class HarnessDispatch:
         run.event('text_delta', result.reply.text if result.reply.text.strip() else conservative_text(request))
         self._record_given(run)
         # As the old answer path ends: the memory extraction of this traveler message is sent before the RUN completes
-        # and published after. A fixed program reply (who are you) carries none, as in the old chain.
+        # and published after. A fixed program reply (who are you) carries none, as in the old chain. Nor does a turn
+        # whose answer the supplier withheld for its content: the old chain's RUN ends unknown there and extracts
+        # nothing, and a message refused for its content is not one to learn from (#2814 review, ninth round).
+        filtered = any(call.get('kind') == 'model' and call.get('finish') == 'content_filter'
+                       for call in result.trace.get('calls', ()))
         memory = getattr(worker, 'lio_memory', None)
-        publish = (memory.extract(worker, binding) if memory is not None and channel != 'program'
+        publish = (memory.extract(worker, binding) if memory is not None and channel != 'program' and not filtered
                    and getattr(worker, 'lio_no_memory_extract', None) != binding.run_id else None)
         run.event('completed')
         if publish is not None:
