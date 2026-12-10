@@ -179,16 +179,25 @@ class EntryJudge(unittest.TestCase):
             with self.assertRaises(Ungrounded):
                 model_judge('k')('US', 'x')
 
-    def test_cli_requires_the_key(self):
+    def test_cli_reads_only_the_eval_key_and_ignores_the_environment(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from eval.multiturn import keychain as keychain_lib
+        asked = []
+
+        def missing(command, **_):
+            asked.append(command[command.index('-s') + 1])
+            return SimpleNamespace(returncode=44, stdout='')
         with tempfile.TemporaryDirectory() as folder:
             path = os.path.join(folder, 'answers.json')
             with open(path, 'w') as handle:
                 json.dump({'visa-uk-en': 'x'}, handle)
-            env = dict(os.environ)
-            env.pop('CJ_MODEL_API_KEY', None)
-            from unittest.mock import patch
-            with patch.dict(os.environ, env, clear=True), self.assertRaises(SystemExit):
+            # 环境变量里放着一把密钥也不用：评测密钥读不到就退出，不回落
+            with patch.dict(os.environ, {'CJ_MODEL_API_KEY': 'production'}), \
+                    patch.object(keychain_lib.subprocess, 'run', side_effect=missing), \
+                    self.assertRaises(SystemExit):
                 main(['score', path])
+        self.assertEqual(asked, ['g2c-dashscope-eval'])
 
 
 if __name__ == '__main__':

@@ -1,0 +1,369 @@
+"use strict";
+
+const { afterEach, beforeEach, test } = require("node:test");
+const assert = require("node:assert/strict");
+const { createHash, randomBytes } = require("node:crypto");
+const handler = require("../web/api/chat");
+const originalFetch = global.fetch;
+const site = "https://go2china.space";
+const hk = "https://api-beta.go2china.space";
+let pending, calls;
+const prior = Object.fromEntries(
+  [
+    "G2C_WEB_CHAT_ENABLED",
+    "G2C_WEB_SESSION_KEY",
+    "G2C_WEB_GOOGLE_CLIENT_ID",
+    "G2C_WEB_APPLE_CLIENT_ID",
+  ].map((k) => [k, process.env[k]]),
+);
+beforeEach(() => {
+  process.env.G2C_WEB_CHAT_ENABLED = "1";
+  process.env.G2C_WEB_SESSION_KEY = randomBytes(32).toString("base64url");
+  process.env.G2C_WEB_GOOGLE_CLIENT_ID = "test.apps.googleusercontent.com";
+  delete process.env.G2C_WEB_APPLE_CLIENT_ID;
+  pending = [];
+  calls = [];
+  global.fetch = async (url, config) => {
+    calls.push({ url, ...config });
+    assert.ok(pending.length, "unexpected upstream request");
+    return pending.shift()();
+  };
+});
+afterEach(() => {
+  global.fetch = originalFetch;
+  for (const [k, v] of Object.entries(prior))
+    if (v === undefined) delete process.env[k];
+    else process.env[k] = v;
+  assert.equal(pending.length, 0, "unconsumed upstream response");
+});
+function reply(data, status = 200, headers = {}) {
+  pending.push(() => Response.json(data, { status, headers }));
+}
+function options(methods = ["google", "email", "password"]) {
+  reply({ version: "ACCOUNT-signin-options.1", methods });
+}
+function grant(subject = "m4-synthetic-demo-abcdefghijkl", version = "ACCOUNT-session.1") {
+  const exp = Math.floor(Date.now() / 1000) + 3600;
+  const access_token =
+    "test." + Buffer.from(JSON.stringify({ sub: subject, exp })).toString("base64url") + ".test";
+  return { version, subject, access_token, expires_at: new Date(exp * 1000).toISOString() };
+}
+async function request(
+  op,
+  { method = "GET", query = "", value, cookie = "", sid, headers = {}, host = "go2china.space" } = {},
+) {
+  const req = {
+    url: "/api/chat?op=" + op + query,
+    method,
+    headers: {
+      host,
+      origin: site,
+      cookie,
+      "content-type": "application/json",
+      ...(sid ? { "x-chat-session": sid } : {}),
+      ...headers,
+    },
+    body: value,
+  };
+  const res = {
+    headers: {},
+    setHeader(key, val) {
+      this.headers[key.toLowerCase()] = val;
+    },
+    end(raw) {
+      this.json = JSON.parse(raw);
+    },
+  };
+  await handler(req, res);
+  return res;
+}
+async function signIn(subject) {
+  const g = grant(subject);
+  options();
+  reply(g);
+  const res = await request("login", {
+    method: "POST",
+    value: { email: "investor@example.test", password: "test-input" },
+  });
+  assert.equal(res.statusCode, 200);
+  const c = res.headers["set-cookie"][0];
+  assert.match(c, /^__Host-g2c-chat=.*; Path=\/; Max-Age=\d+; HttpOnly; Secure; SameSite=Strict$/);
+  assert.doesNotMatch(c, /Domain=/i);
+  assert.ok(!c.includes(g.access_token));
+  assert.deepEqual(Object.keys(res.json).sort(), ["authenticated", "expires_at", "session_id"]);
+  return { cookie: c.split(";")[0], sid: res.json.session_id, g };
+}
+
+test("disabled feature, missing key and unknown operation never contact upstream", async () => {
+  delete process.env.G2C_WEB_CHAT_ENABLED;
+  assert.equal((await request("login", { method: "POST", value: {} })).statusCode, 404);
+  process.env.G2C_WEB_CHAT_ENABLED = "1";
+  assert.equal((await request("invite", { method: "POST", value: {} })).statusCode, 404);
+  delete process.env.G2C_WEB_SESSION_KEY;
+  assert.equal((await request("options")).statusCode, 503);
+  assert.equal(calls.length, 0);
+});
+test("strict origin on browser mutations and site-scoped reads", async () => {
+  for (const extra of [
+    { host: "other.test" },
+    { headers: { origin: "https://other.test" } },
+    { headers: { origin: "" } },
+    { headers: { "sec-fetch-site": "same-site" } },
+  ]) {
+    assert.equal((await request("login", { method: "POST", value: {}, ...extra })).statusCode, 403);
+  }
+  const cross = await request("status", { headers: { "sec-fetch-site": "cross-site" } });
+  assert.equal(cross.statusCode, 403);
+  assert.equal(cross.headers["cache-control"], "private, no-store");
+  assert.equal(calls.length, 0);
+});
+test("method discovery respects HK options and the selected web OAuth audiences", async () => {
+  options(["apple", "google", "email", "password"]);
+  const r = await request("options");
+  assert.deepEqual(r.json.methods, ["google", "email", "password"]);
+  assert.deepEqual(r.json.providers, { google: { client_id: "test.apps.googleusercontent.com" } });
+  assert.equal(calls[0].url, hk + "/v2/account-signin-options");
+  reply({ error: { code: "unavailable" } }, 404);
+  assert.equal(
+    (await request("login", { method: "POST", value: { email: "a@b.test", password: "private" } }))
+      .statusCode,
+    404,
+  );
+  assert.equal(calls.length, 2);
+});
+test("formal login has no token in browser JSON and renewals cannot switch accounts", async () => {
+  const s = await signIn();
+  assert.equal(calls[1].url, hk + "/v2/account-sessions");
+  assert.deepEqual(JSON.parse(calls[1].body), {
+    version: "ACCOUNT-signin.1",
+    method: "password",
+    email: "investor@example.test",
+    password: "test-input",
+  });
+  const a = await request("status", s);
+  assert.equal(a.json.session_id, s.sid);
+  const corrupt = await request("timeline", { ...s, cookie: s.cookie.slice(0, 50) + "xxx", sid: s.sid });
+  assert.equal(corrupt.statusCode, 401);
+  reply(grant("m4-synthetic-demo-aaaaaaaaaaaa"));
+  const r = await request("renew", { ...s, method: "POST", value: {} });
+  assert.equal(r.statusCode, 502);
+  assert.equal(r.headers["set-cookie"], undefined);
+  options();
+  reply(grant(undefined, "DEMO-invite-session.2"));
+  assert.equal(
+    (await request("login", { method: "POST", value: { email: "x@example.test", password: "private" } }))
+      .statusCode,
+    502,
+  );
+});
+test("OIDC nonce and state bind to the login browser; HK alone verifies provider tokens and verified email links", async () => {
+  const nonce = "T".repeat(43),
+    id = "c".repeat(24),
+    exp = new Date(Date.now() + 9 * 60 * 1000).toISOString();
+  options();
+  reply({ version: "ACCOUNT-signin-nonce.1", nonce, nonce_id: id, expires_at: exp });
+  const start = await request("nonce", { method: "POST", value: { method: "google" } });
+  assert.equal(start.statusCode, 200);
+  assert.equal(start.json.nonce_hash, createHash("sha256").update(nonce).digest("hex"));
+  const intent = start.headers["set-cookie"].split(";")[0];
+  const body = { method: "google", state: start.json.state, id_token: "test.payload.test" };
+  options();
+  assert.equal((await request("provider", { method: "POST", value: body })).statusCode, 403);
+  const linkId = "l".repeat(25);
+  options();
+  reply({ error: { code: "ACCOUNT_LINK_REQUIRED" }, challenge_id: linkId, expires_at: exp }, 409);
+  const link = await request("provider", { method: "POST", value: body, cookie: intent });
+  assert.equal(link.statusCode, 409);
+  assert.deepEqual(JSON.parse(calls.at(-1).body), {
+    version: "ACCOUNT-signin.1",
+    method: "google",
+    nonce,
+    nonce_id: id,
+    id_token: body.id_token,
+  });
+  const linkCookie = link.headers["set-cookie"].split(";")[0];
+  options();
+  assert.equal(
+    (await request("link", { method: "POST", value: { challenge_id: linkId, code: "000000" } })).statusCode,
+    403,
+  );
+  options();
+  reply(grant());
+  const done = await request("link", {
+    method: "POST",
+    cookie: linkCookie,
+    value: { challenge_id: linkId, code: "111111" },
+  });
+  assert.equal(done.json.authenticated, true);
+  assert.equal(JSON.parse(calls.at(-1).body).method, "link");
+});
+test("account draft operations keep the original code challenge and refusal semantics", async () => {
+  options();
+  reply(
+    {
+      version: "ACCOUNT-email-challenge.1",
+      challenge_id: "c".repeat(24),
+      expires_at: new Date(Date.now() + 10000).toISOString(),
+    },
+    202,
+  );
+  const c = await request("challenge", {
+    method: "POST",
+    value: { email: "abc@example.test", language: "zh" },
+  });
+  assert.equal(c.statusCode, 202);
+  assert.deepEqual(JSON.parse(calls.at(-1).body), {
+    version: "ACCOUNT-email-challenge.1",
+    email: "abc@example.test",
+    language: "zh",
+  });
+  options();
+  reply({ error: { code: "ACCOUNT_PASSWORD_REJECTED" }, password_rule: "common", input: "private" }, 400);
+  const s = await request("setup", {
+    method: "POST",
+    value: { challenge_id: "abc", code: "000000", password: "private" },
+  });
+  assert.ok(!JSON.stringify(s.json).includes("private"));
+  assert.equal(s.json.password_rule, "common");
+  assert.equal(s.statusCode, 400);
+});
+test("stale tabs, exact message bytes and lookup-by-original", async () => {
+  const a = await signIn(),
+    b = await signIn("m4-synthetic-demo-bbbbbbbbbbbb");
+  const bytes = Buffer.from(
+    '{ "version" : "LIO-message.4", "message_id":"web-id", "text":"北京", "locale":"zh" }',
+  );
+  const write = {
+    ...a,
+    method: "POST",
+    value: bytes,
+    headers: { "content-type": "application/octet-stream" },
+  };
+  assert.equal((await request("send", { ...write, cookie: b.cookie })).statusCode, 409);
+  assert.equal(calls.length, 4);
+  reply({ version: "LIO-message-receipt.4", message_id: "web-id", conversation_id: "lio-dialogue-0123" });
+  assert.equal((await request("send", write)).statusCode, 200);
+  const w = calls.at(-1);
+  assert.equal(w.url, hk + "/v4/lio/messages");
+  assert.deepEqual(w.body, bytes);
+  assert.equal(w.headers.Authorization, "Bearer " + a.g.access_token);
+  assert.equal(w.redirect, "error");
+  const digest = createHash("sha256").update(bytes).digest("hex");
+  reply({ version: "LIO-message-lookup.4", receipt: null });
+  assert.equal(
+    (await request("lookup", { ...a, query: "&message_id=web-id&input_sha256=" + digest })).json.receipt,
+    null,
+  );
+  assert.equal(calls.at(-1).url, hk + "/v4/lio/messages?message_id=web-id&input_sha256=" + digest);
+  reply({ version: "LIO-timeline.4", messages: [] });
+  assert.equal((await request("timeline", a)).statusCode, 200);
+  assert.equal(calls.at(-1).url, hk + "/v4/lio/timeline");
+  assert.equal(
+    (
+      await request("send", {
+        ...write,
+        value: Buffer.from(JSON.stringify({ ...JSON.parse(bytes), new_conversation: true })),
+      })
+    ).statusCode,
+    400,
+  );
+});
+test("Trip writes preserve signed confirmation and cannot widen allowed routes", async () => {
+  const s = await signIn();
+  const v = {
+    client_action_id: "app-local",
+    journey_id: "j-1",
+    proposal_ref: "p1",
+    op_ids: [1],
+    confirmation: "jc1.test",
+  };
+  reply({ failure: "feature_disabled" }, 404);
+  const r = await request("accept", { ...s, method: "POST", value: v });
+  assert.equal(r.statusCode, 404);
+  assert.equal(calls.at(-1).url, hk + "/v1/journey/proposals/accept");
+  assert.deepEqual(JSON.parse(calls.at(-1).body), v);
+  assert.equal(calls.at(-1).headers["Content-Type"], "application/octet-stream");
+  for (const q of ["&owner=other", "&op=send", "&url=https://untrusted.invalid"])
+    assert.equal((await request("journey", { ...s, query: q })).statusCode, 400);
+  assert.equal(
+    (await request("accept", { ...s, method: "POST", value: { ...v, owner: "else" } })).statusCode,
+    400,
+  );
+  const noConfirm = { ...v };
+  delete noConfirm.confirmation;
+  assert.equal((await request("accept", { ...s, method: "POST", value: noConfirm })).statusCode, 400);
+  assert.equal(calls.length, 3);
+});
+test("upstream failures preserve status, do not re-send and do not expose transport text", async () => {
+  const s = await signIn();
+  pending.push(() => {
+    throw new Error("private credential diagnostic");
+  });
+  assert.deepEqual((await request("timeline", s)).json, { error: "upstream_unavailable" });
+  reply({ failure: "busy" }, 503, { "Retry-After": "5" });
+  const r = await request("timeline", s);
+  assert.equal(r.statusCode, 503);
+  assert.equal(r.headers["retry-after"], "5");
+  const out = await request("logout", { ...s, method: "POST", value: {} });
+  assert.equal(out.json.authenticated, false);
+  assert.equal(out.headers["set-cookie"].length, 2);
+  assert.equal(calls.length, 4);
+});
+
+test("signed conversation directory uses the owner history cursor and exposes only Lio summaries", async () => {
+  const a = await signIn(),
+    id = "lio-dialogue-" + "a".repeat(32);
+  reply({
+    request_id: "private-routing-id",
+    conversations: [
+      { conversation_id: "other-chat", list_sequence: 3, generation: "hidden" },
+      { conversation_id: id, list_sequence: 4, generation: "hidden" },
+    ],
+    next_cursor: "owner-bound-token",
+  });
+  const list = await request("conversations", { ...a, query: "&cursor=older-page" });
+  assert.equal(list.statusCode, 200);
+  assert.equal(calls.at(-1).url, hk + "/v1/conversations?cursor=older-page&limit=20");
+  assert.equal(calls.at(-1).headers.Authorization, "Bearer " + a.g.access_token);
+  assert.deepEqual(list.json, {
+    conversations: [{ conversation_id: id, list_sequence: 4 }],
+    next_cursor: "owner-bound-token",
+  });
+  assert.equal((await request("conversations", { ...a, query: "&scope=other" })).statusCode, 400);
+  reply({ conversations: [{ conversation_id: id, list_sequence: 0 }], next_cursor: null });
+  assert.equal((await request("conversations", a)).statusCode, 502);
+});
+test("explicit Lio chat read and send retain its owner check and original request bytes", async () => {
+  const a = await signIn(),
+    cid = "lio-dialogue-" + "f".repeat(32),
+    raw = JSON.stringify({
+      version: "LIO-message.4",
+      message_id: "web-new",
+      text: "hello",
+      locale: "en",
+      conversation_id: cid,
+    });
+  reply({ failure: "unavailable" }, 400);
+  assert.equal((await request("timeline", { ...a, query: "&conversation_id=" + cid })).statusCode, 400);
+  assert.equal(calls.at(-1).url, hk + "/v4/lio/timeline?conversation_id=" + cid);
+  const write = {
+    ...a,
+    method: "POST",
+    value: raw,
+    headers: { "content-type": "application/octet-stream" },
+  };
+  reply({ version: "LIO-message-receipt.4", message_id: "web-new", conversation_id: cid });
+  assert.equal((await request("send", write)).statusCode, 200);
+  assert.equal(calls.at(-1).body.toString("utf8"), raw);
+  for (const wrong of ["sensitive-id", "lio-dialogue-" + "1".repeat(33), cid + "\n", null]) {
+    assert.equal(
+      (
+        await request("send", {
+          ...write,
+          value: JSON.stringify({ ...JSON.parse(raw), conversation_id: wrong }),
+        })
+      ).statusCode,
+      400,
+    );
+  }
+});

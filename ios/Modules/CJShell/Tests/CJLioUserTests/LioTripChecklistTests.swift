@@ -200,6 +200,22 @@ struct LioTripChecklistTests {
         #expect(booking == ["beijing.palace-museum", "beijing.national-museum"])
     }
 
+    /// U-5 (#2840): an open booking task is a place to book ahead, in the status table's words; no other task carries
+    /// a trip status, and nothing here says a ticket is pending or booked (that waits for the journey's NEEDS, P4 #2644).
+    @Test func anOpenBookingTaskIsBookAheadAndNothingElseHasAStatus() throws {
+        var input = Self.everything(Self.at("2026-11-26 10:00"))
+        let list = LioTripChecklist(input)
+        let bookings = list.tasks.filter { if case .booking = $0.kind { return true }; return false }
+        #expect(!bookings.isEmpty)
+        #expect(bookings.allSatisfy { $0.tripStatus == .bookAhead })
+        #expect(list.tasks.filter { $0.tripStatus != nil }.map(\.key) == bookings.map(\.key))
+        #expect(LioStatusCopy.detail(.bookAhead, .chinese) == "这里需要提前预订，Lio 不会替你订。")
+        // Ticked done, it says nothing more.
+        input.ticks.set(bookings[0].key, done: true, at: Self.at("2026-11-26 10:00"))
+        let ticked = try #require(LioTripChecklist(input).tasks.first { $0.key == bookings[0].key })
+        #expect(ticked.isDone && ticked.tripStatus == nil)
+    }
+
     @Test func releaseTimesComeFromTheRuleTable() throws {
         let list = LioTripChecklist(Self.everything(Self.at("2026-11-26 10:00")))
         let palace = try #require(list.tasks.first { $0.key == "booking.beijing.palace-museum.2026-12-09" })

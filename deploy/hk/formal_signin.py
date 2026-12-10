@@ -41,6 +41,7 @@ DATABASE_ENV='CJ_SIGNIN_WORKER_URI'
 IDENTITY_KEY_ENV='CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64'
 CODE_KEY_ENV='CJ_FORMAL_SIGNIN_CODE_KEY_B64'
 AUDIENCE_ENV={'apple':'CJ_FORMAL_SIGNIN_APPLE_AUDIENCE','google':'CJ_FORMAL_SIGNIN_GOOGLE_AUDIENCE'}
+WEB_AUDIENCE_ENV={'apple':'CJ_FORMAL_SIGNIN_APPLE_WEB_AUDIENCE','google':'CJ_FORMAL_SIGNIN_GOOGLE_WEB_AUDIENCE'}
 # Local development only: a JWKS document standing in for Apple/Google. Refused on hk-beta.
 TEST_JWKS_ENV='CJ_FORMAL_SIGNIN_TEST_JWKS_JSON'
 TEST_MAILER_ENV='CJ_FORMAL_SIGNIN_TEST_MAILER'
@@ -147,7 +148,7 @@ def load_worker(environ=os.environ,*,connect=None,mailer=None):
             from cj_auth.provider_keys import ProviderKeys
             if not audience:raise ValueError('explicit provider audience required')
             keys=ProviderKeys(provider,audience)  # the provider's published key set, warmed off the signer lock
-        profiles[provider]=core.ProviderProfile(provider,audience,keys)
+        profiles[provider]=core.ProviderProfile(provider,audience,keys,web_audience=environ.get(WEB_AUDIENCE_ENV[provider]))
     real_mail=environ.get(MAILER_ENV,'')
     if real_mail not in ('','directmail'):raise ValueError('explicit formal sign-in mailer required')
     # A configured mailer is built for every method set: Apple/Google need it for link codes (@1.1 Gate). Codes for

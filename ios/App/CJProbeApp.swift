@@ -6,6 +6,7 @@ import CJRunClient
 #endif
 #if DEBUG && G2C_LIO_APP && targetEnvironment(simulator)
 import CJTripClient
+import UserNotifications
 #endif
 
 /// The native product uses Lio. Development profiles keep their existing shell.
@@ -19,6 +20,12 @@ import CJTripClient
 @main
 struct CJProbeApp: App {
     private static let makeEntry: @Sendable () -> CJProbeRootEntry = CJProbeRootEntry.init
+
+    #if G2C_LIO_APP && os(iOS)
+    /// A-8 (#2852): the notification delegate is set before launch finishes, so a reminder tapped while the app is
+    /// not running still reaches it (set later, iOS drops that tap).
+    init() { LioReminderPresentation.install() }
+    #endif
 
     var body: some Scene { WindowGroup(content: Self.makeEntry) }
 }
@@ -97,7 +104,13 @@ struct CJProbeRoot: View {
                 #elseif DEBUG && (targetEnvironment(simulator) || (os(iOS) && G2C_M4_DEVICE_ACCEPTANCE))
                 #if targetEnvironment(simulator)
                 #if G2C_LIO_APP
-                if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery") {
+                if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-trip-change-canvas-preview") {
+                    // U-4 (#2839): the trip page with a change card and the stop it moves marked.
+                    LioTripChangePreview.canvas(language: shell.language.lio)
+                } else if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-trip-change-preview") {
+                    // U-4 (#2839): the change card on its own, with a made-up proposal.
+                    LioTripChangePreview(language: shell.language.lio)
+                } else if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery") {
                     if ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery-typeface") {
                         LioRedesignTypefaceGallery(language: shell.language.lio)
                     } else {
@@ -109,7 +122,8 @@ struct CJProbeRoot: View {
                             language: shell.language.lio,
                             enabled: ProcessInfo.processInfo.arguments.contains("--lio-support-sos")
                         )
-                } else if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-preview") {
+                } else if canPreviewLio,
+                          ProcessInfo.processInfo.arguments.contains("--lio-preview") || LioReminderTapProbe.on {
                     lioPreview
                 } else {
                     debugPreviewOrShell
@@ -171,12 +185,54 @@ struct CJProbeRoot: View {
                 LioTravelProfileSource.device(messageDirectory: $0.messageDirectory, savedPlans: $0.savedPlans,
                                               tripHome: $0.tripHome, isCurrent: { true })
             }))
+            .modifier(LioReminderTapProbe())
             if ProcessInfo.processInfo.arguments.contains("--lio-support-dial-preview"),
                let number = ProcessInfo.processInfo.environment["G2C_LOCAL_SUPPORT_TEST_PHONE"] {
                 LioSupportDialPreview(number: number, content: home)
             } else {
                 home
             }
+        }
+    }
+
+    /// `--lio-reminder-tap-probe` only (A-8 #2852): sets one Go2China reminder notification 15 seconds out and shows
+    /// which one the app was opened from, so a tap while the app is not running (a cold start) can be checked.
+    private struct LioReminderTapProbe: ViewModifier {
+        @State private var opened: String?
+        @State private var state = "probe on"
+        private static let key = "g2c.debug.reminder-tap-probe"
+        /// Kept across launches: a tap on the notification starts the app without launch arguments.
+        static var on: Bool {
+            let arguments = ProcessInfo.processInfo.arguments
+            if arguments.contains("--lio-reminder-tap-probe") { UserDefaults.standard.set(true, forKey: key) }
+            if arguments.contains("--lio-reminder-tap-probe-off") { UserDefaults.standard.removeObject(forKey: key) }
+            return UserDefaults.standard.bool(forKey: key)
+        }
+        private var on: Bool { Self.on }
+
+        func body(content: Content) -> some View {
+            content
+                .onChange(of: LioReminderRoute.shared.pending, initial: true) { _, id in if let id { opened = id } }
+                .overlay(alignment: .top) {
+                    if on {
+                        Text(opened.map { "Opened from reminder: \($0)" } ?? state).font(.caption2).padding(6)
+                            .background(.yellow).accessibilityIdentifier("probe.reminder-opened")
+                    }
+                }
+                .task {
+                    guard ProcessInfo.processInfo.arguments.contains("--lio-reminder-tap-probe") else { return }
+                    let center = UNUserNotificationCenter.current()
+                    guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else {
+                        state = "notifications not allowed"; return
+                    }
+                    let body = UNMutableNotificationContent()
+                    body.title = "故宫博物院 12月15日闭馆"
+                    body.body = "按你上次打开 App 时的行程。北京时间。"
+                    let id = LioAttractionReminderScope(account: nil).prefix + "closed-beijing.palace-museum.2026-12-15"
+                    try? await center.add(UNNotificationRequest(
+                        identifier: id, content: body, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 15, repeats: false)))
+                    state = "set: \(id)"
+                }
         }
     }
 

@@ -65,12 +65,11 @@ private struct LioChatTripSealFixture: View {
         .background(LioTheme.paper)
     }
 
-    private var savedReceipt: LioTripReceiptBlock {
+    private var savedReceipt: LioTimelineWire.TripReceipt {
         let city = LioTimelineWire.CardCity(id: "beijing", zh: "北京", en: "Beijing")
         let summary = LioTimelineWire.TripReceipt.Summary(days: [.init(day: 1, city: city, added: 2)])
-        let receipt = LioTimelineWire.TripReceipt(status: .saved, actionID: "fixture.save", tripID: "fixture.trip",
-                                                 committedVersion: 1, summary: summary)
-        return LioTripReceiptBlock(receipt: receipt, language: language, showsNotice: false, gotIt: {})
+        return LioTimelineWire.TripReceipt(status: .saved, actionID: "fixture.save", tripID: "fixture.trip",
+                                           committedVersion: 1, summary: summary)
     }
 }
 

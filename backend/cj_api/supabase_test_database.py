@@ -336,6 +336,9 @@ class SupabaseTestDatabase(LocalDatabase):
             raise CompositionUnavailable('beta runtime pool checkout unavailable') from None
         lease = _RuntimeLease(self._pool, connection)
         try:
+            # P-3 follow-up (#2643): the noting cursor marks a worker RUN that read Trip/draft/NEEDS rows.
+            from cj_message.lio_context_given import instrument
+            instrument(connection)
             connection.autocommit = True
             self._prepare_session(connection)
             _checkout_timing.record(connection.info.backend_pid,True,(monotonic()-started)*1000)
@@ -351,6 +354,8 @@ class SupabaseTestDatabase(LocalDatabase):
         connect=psycopg.connect if self._pool is None else _TimedConnection.connect
         conn=connect(**self.conninfo,autocommit=True,prepare_threshold=None)
         try:
+            from cj_message.lio_context_given import instrument
+            instrument(conn)
             # Reset only our owned session, with actual login/TLS checked before
             # and after. Persistent targets never resolve through pg_temp.
             self._prepare_session(conn)

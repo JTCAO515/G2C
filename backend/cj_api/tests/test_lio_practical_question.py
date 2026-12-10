@@ -198,7 +198,6 @@ class NationalAnswerContext(unittest.TestCase):
         binding = SimpleNamespace(scope='s', conversation_id='c', generation='g', message_sequence=3)
         messages = [dict(role='system', content='MEMORY'), dict(role='user', content=question)]
         with patch.dict(os.environ, env):
-            os.environ.pop('CJ_LIO_ASSISTANT_CONTEXT', None)
             context, refs = planner.readonly_answer_context(binding, messages)
         return messages, context, refs, planner.calls
 

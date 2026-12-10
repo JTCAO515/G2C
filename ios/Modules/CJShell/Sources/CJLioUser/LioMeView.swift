@@ -23,6 +23,7 @@ struct LioMeView<Menu: View>: View {
     @State private var showingMemory = false
     /// #2010: the memory item a trip canvas's label asked for; the memory page shows it when it is still saved.
     @State private var memoryItem: String?
+    @State private var copiedProblemNotes = false
     @Environment(LioRouter.self) private var router: LioRouter?
     @Environment(\.lioLocationConsent) private var locationConsent
     @Environment(\.lioConsent) private var consent
@@ -82,7 +83,7 @@ struct LioMeView<Menu: View>: View {
                         } label: {
                             row(language.text("Location", "位置"), symbol: "location",
                                 detail: locationConsent.withdrawalIssue != nil ? language.text("Review location settings", "请检查位置设置")
-                                    : locationConsent.allowed ? language.text("On for Taxi and Nearby", "打车和附近可使用")
+                                    : locationConsent.allowed ? LioLocationConsentCopy.meRowOn(language)
                                                                 : language.text("Off", "已关闭"))
                         }
                         .accessibilityIdentifier("lio.me.location")
@@ -121,6 +122,22 @@ struct LioMeView<Menu: View>: View {
                         Text(language.text("Share a screenshot, the copied issue record and the time in the internal testing group.",
                                            "在内部测试群发截图、问题记录和发生时间。"))
                             .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                        // R1 (#2782): the record the text mentions can be copied here; it only reads the notes
+                        // already kept on this device, nothing is sent.
+                        if !LioDiagnosticLog.shared.entries.isEmpty {
+                            Button {
+                                UIPasteboard.general.string = LioDiagnosticLog.shared.text(language)
+                                copiedProblemNotes = true
+                            } label: {
+                                Text(copiedProblemNotes ? language.text("Copied", "已复制")
+                                                        : language.text("Copy issue record", "复制问题记录"))
+                                    .foregroundStyle(LioTheme.ink)
+                                    .frame(minHeight: 44, alignment: .leading)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("lio.me.copy-problem-notes")
+                        }
                     }
                     .padding(.vertical, 4)
                 } header: {
@@ -129,6 +146,9 @@ struct LioMeView<Menu: View>: View {
                 .lioRow()
             }
             .lioPage()
+            // R1 (#2782): the passport starts just under the bar instead of below the list's first-section gap.
+            // Only with the passport: the older header keeps the list's own top margin.
+            .modifier(LioPassportTopMargin(on: LioRedesignFlags.current[.passport]))
             .navigationTitle(language.text("Me", "我的"))
             // #2683: with the passport its own heading is the page's big title, so "Me" sits in the bar (no two titles).
             .navigationBarTitleDisplayMode(LioRedesignFlags.current[.passport] ? .inline : .automatic)
@@ -342,6 +362,17 @@ struct LioSubscriptionView: View {
                 .accessibilityLabel(language.text("Not included", "不包含"))
         case .text(let en, let zh):
             Text(language.text(en, zh)).font(.caption).multilineTextAlignment(.center)
+        }
+    }
+}
+
+private struct LioPassportTopMargin: ViewModifier {
+    let on: Bool
+    func body(content: Content) -> some View {
+        if on {
+            content.contentMargins(.top, LioTheme.Spacing.xs, for: .scrollContent)
+        } else {
+            content
         }
     }
 }

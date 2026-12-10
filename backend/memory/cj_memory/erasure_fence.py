@@ -102,7 +102,8 @@ class HistoryRuntimeRun(RuntimeRun):
     """Same canonical Memory/MESSAGE lease plus original history erasure check."""
     erasure_protocol=VERSION
     def __init__(self,original,references):
-        super().__init__(original.owner,original.binding,original.principal,original.snapshot,original.payload,context=original.context)
+        super().__init__(original.owner,original.binding,original.principal,original.snapshot,original.payload,context=original.context,
+                         epoch_only=original.epoch_only,unavailable=getattr(original,"memory_unavailable",False))
         self.references=references
 
     def _check_additional(self,tx):

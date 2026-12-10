@@ -91,3 +91,13 @@ Onest（拉丁、西里尔）与 IBM Plex Sans Arabic 来自 Fontsource，均为
 ## Early Access 的中国大陆以外处理同意
 
 报名表在提交按钮上方写明「提交即表示你已阅读隐私政策，你的申请会由 Jotform（美国）处理」，并加一个必勾的勾选框「我同意传到中国大陆以外（中国香港和美国）处理」（统筹 2026-11-26 定）。不勾时页面拦下；服务端 `api/early-access.js` 要求 `consentAbroad === true`，否则返回 400 `consent_required`，不转发 Jotform。Jotform 表单里没有对应题目，所以这个同意只在服务端校验，不写进 Jotform。
+
+## Ask Lio 网页版
+
+`/login` 和 `/chat` 是同一网页应用的两个入口，使用中英文。首页报名继续由 `/api/early-access` 处理。`/api/chat` 只把列出的账号和 Lio 操作转交现有香港 G2C API。服务端用旅客自己的会话检查账号和额度、读消息和记忆、运行 Harness、确认行程变更。网页只在收到真实结果后更新状态。
+
+在 Vercel `go2china` 项目中单独配置生产环境。会话封装使用 `G2C_WEB_SESSION_KEY`（32 个随机字节，base64url 无填充，通过秘密管理入口写入）。`G2C_WEB_CHAT_ENABLED=1` 允许网页转发真实账号请求。未设置开关时，登录及聊天 API 关闭，页面显示当前不可用。停用开关并重新部署可关闭网页入口。轮换封装密钥会退出已有的网页会话。
+
+启用前按当前香港正式账号执行单核对 `/v2/account-signin-options` 与名单准入。Apple、Google 另需 `G2C_WEB_APPLE_CLIENT_ID`（与原 App 分组的 Services ID）和 `G2C_WEB_GOOGLE_CLIENT_ID`（同一 Google 项目的 Web client）。需在提供商控制台登记 `https://go2china.space`，Apple 的完整返回地址是 `https://go2china.space/chat/provider-login`；香港签名服务必须分别验证 App 和 Web 的获准 audience。邮箱注册/找回使用 App 的验证邮件和密码设置接口。ID token、原始 nonce 和聊天内容不进入链接。网页不接收测试邀请码。
+
+登录和业务请求经 Vercel 香港区函数转交，正式登录开通需涵盖该数据处理路径。使用已批准的正式账号验证网页登录、发送、从 App 续聊和更新行程；同一账号不同会话的消息、仅存于手机的内容与已授权跨对话记忆分别处理。App 的账户级 Journey 能力是否可用由香港后端决定。模型、提供商和正式邮箱的上线状态应以现场实测为准。
