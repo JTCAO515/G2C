@@ -1197,6 +1197,28 @@ class Failure(unittest.TestCase):
                              ports(['', ''], state=state))
         self.assertEqual(result.reply.cards[0].original, 'My passport *** and phone ***, how do I get to the Bund by taxi?')
 
+    def test_a_number_in_chinese_numerals_or_split_by_commas_is_hidden_only_near_a_phone_cue(self):
+        """#2889: both shapes are common in ordinary text, so they are hidden only with a cue word nearby."""
+        from cj_api.lio_harness.failure import masked
+        for text, shown in (
+                ('我的电话是一三八零零零零零零零零', '我的电话是***'),
+                ('手机号：一八六一二三四五六七八，到了打给我', '手机号：***，到了打给我'),
+                ('call me on 138,0000,0000', 'call me on ***'),
+                ('电话 138、0000、0000', '电话 ***'),
+                ('电话 138，0000，0000', '电话 ***'),
+                ('手机 138·0000·0000 能打通', '手机 *** 能打通'),
+                ('number: +86 138・0000・0000', 'number: ***'),
+                ('一三八零零零零零零零零是我的手机号', '***是我的手机号'),
+                ('手机 0086 138,0000,0000', '手机 ***'),
+                # The address goes first, which brings the cue within reach of the number (#3002 review).
+                ('电话和邮箱：x@y.com，一三八零零零零零零零零', '电话和邮箱：***，***')):
+            self.assertEqual(masked(text), shown, text)
+            self.assertEqual(masked(masked(text)), masked(text), text)
+        for text in ('一二三四五，上山打老虎', '门票 12,345 元', '预算 1,000,000', '1、2、3 号线都能到', '第一、二、三天',
+                     '电话打不通，试了一二三次', '二〇二六年十二月十日', '一百三十八', '号码是一二三', '一三八零零零零零零零零',
+                     '预算 138,0000,0000', 'the hotel costs 138,0000,0000', '电话号码给你了。\n接下来我们在另外一个场合聊一下预算大概是 13、800、000、000 个'):
+            self.assertEqual(masked(text), text, text)
+
     def test_a_number_split_by_unusual_spaces_dashes_or_written_in_other_digits_is_still_hidden(self):
         """#2881: the card is read by a stranger. A number does not slip past by its separators or its digits."""
         from cj_api.lio_harness.failure import masked
