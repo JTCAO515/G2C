@@ -540,6 +540,14 @@
       "down_sha256": "ab209580864191fa63d880855f2ff66c598db454a74310cc15f88d0756c7cabd"
     },
     {
+      "version": 68,
+      "name": "journey",
+      "file": "backend/migrations/0068_journey.sql",
+      "sha256": "47b4fd3ec0396e38afdba1bb54530d93ba470f2c6f5595133f81d8b5aa250841",
+      "down": "backend/migrations/down/0068_journey.down.sql",
+      "down_sha256": "09570eb5310c438ea359b23da1aa2f7ca3351d44c1f6775e0518940e7065b5cb"
+    },
+    {
       "version": 69,
       "name": "lio_turn_trace",
       "file": "backend/migrations/0069_lio_turn_trace.sql",
