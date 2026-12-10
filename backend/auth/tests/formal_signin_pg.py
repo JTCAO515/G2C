@@ -170,6 +170,13 @@ def main(config):
                 token('google','g-2','x'*43,aud=GOOGLE_WEB)):
         assert denied(dual.sign_in_token,'google',n_web['nonce_id'],n_web['nonce'],bad)
     assert denied(lambda: apple(dual,'apple-1',aud=GOOGLE_WEB))
+    # Review of #2974: an Apple audience array, each provider given the other's native client, Google's web client
+    # without azp (accepted, as on the native client).
+    assert denied(lambda: apple(dual, 'apple-1', aud=[APPLE_WEB]))
+    assert denied(lambda: apple(dual, 'apple-1', aud=[APPLE_AUD, APPLE_WEB]))
+    assert denied(lambda: apple(dual, 'apple-1', aud=GOOGLE_AUD))
+    assert denied(lambda: google(dual, 'g-2', aud=APPLE_AUD))
+    assert google(dual, 'g-2', aud=GOOGLE_WEB) == b
     good_web = sign(aud=GOOGLE_WEB, azp=GOOGLE_WEB)
     assert dual.sign_in_token('google',n_web['nonce_id'],n_web['nonce'],good_web) == b
     assert denied(dual.sign_in_token,'google',n_web['nonce_id'],n_web['nonce'],good_web)
