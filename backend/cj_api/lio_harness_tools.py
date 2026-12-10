@@ -92,6 +92,9 @@ def call(name, arguments, ctx):
     run.event('effect_committed', LioToolProgress(key, None).effect())
     data = json.loads(''.join(pieces))
     if registration == 'place' and data.get('provider_code') == '10012':
+        # As the old chain (#2878): the RUN fails, but not silently; the supplier code and the tool name only, never
+        # the key, the request or the traveler's words.
+        _audit.warning('LIO_TOOL_PROVIDER_DENIED run_id=%s code=10012 tool=%s', run.binding.run_id, name)
         raise ProviderFailed('place service permission denied; operator action required')
     result, sources = _project(key, registration, data, arguments_text, ctx.chinese)
     body = dict(results=[dict(index=0, name=name, tool=registration, result=result)])

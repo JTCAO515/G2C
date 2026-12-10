@@ -5,6 +5,7 @@ do next and shows a call that would pass. The host side runs on the stub worker 
 codecs (canonical_tool, _lio_tool_result) underneath.
 """
 import json
+from pathlib import Path
 import unittest
 
 from cj_agent.provider import ProviderFailed, ProviderUnknown
@@ -177,6 +178,55 @@ class SameAsTheOldPort(unittest.TestCase):
                 self.both(name, tools.EXAMPLES[name], dict(TABLE, **{registration: data}), CITY)
 
 
+PINNED = Path(__file__).with_name('lio_harness_tools_results.v1.json')
+
+
+def pinned_cases():
+    """The calls of lio_harness_tools_results.v1.json: every tool working, with and without a city where it needs
+    none, and each way it can come back empty or fail."""
+    examples = tools.EXAMPLES
+    cases = []
+    for name in tools.NAMES:
+        cases.append((f'{name}.ok', name, examples[name], TABLE, CITY))
+        if name not in tools.CITY_TOOLS:
+            cases.append((f'{name}.ok.no_city', name, examples[name], TABLE, None))
+    cases += [
+        ('place_search.no_results', 'place_search', examples['place_search'], dict(TABLE, **{'tool.place': NO_PLACE}), CITY),
+        ('place_search.rate_limited', 'place_search', examples['place_search'],
+         dict(TABLE, **{'tool.place': dict(NO_PLACE, outcome='rate_limited')}), CITY),
+        ('weather.empty', 'weather', examples['weather'], dict(TABLE, **{'tool.weather': dict(WEATHER, forecasts=[])}), CITY),
+        ('weather.provider_failed', 'weather', examples['weather'], dict(TABLE, **{'tool.weather': ProviderFailed('x')}), CITY),
+        ('place_route.codec_refuses', 'place_route', dict(examples['place_route'], origin_coordinate='121.49'), TABLE, CITY),
+        ('weather.no_city', 'weather', examples['weather'], TABLE, None),
+    ]
+    return cases
+
+
+class Pinned(unittest.TestCase):
+    """call() against a recorded copy of what it returned when #3027 was reviewed: the whole result, its sources, the
+    progress events and the operations run. SameAsTheOldPort checks the same calls against the old host port and goes
+    once the host runs on call() (M wiring); this record stays."""
+
+    def test_each_call_returns_what_was_recorded(self):
+        recorded = {item['id']: item for item in json.loads(PINNED.read_text(encoding='utf-8'))['results']}
+        cases = pinned_cases()
+        self.assertEqual([case[0] for case in cases], list(recorded))
+        for case_id, name, arguments, table, city in cases:
+            with self.subTest(case=case_id):
+                worker = Worker(tools_table=table)
+                ctx = context(worker, city=city)
+                events = []
+                ctx.run.event = lambda *event: events.append(list(event))
+                with self.assertNoLogs('cj_usage.audit', 'WARNING'):
+                    result = host_tools.call(name, tools.parse(ToolCall('c1', name, json.dumps(arguments))), ctx)
+                want = recorded[case_id]
+                self.assertEqual(result.ok, want['ok'])
+                self.assertEqual(result.content, want['content'])
+                self.assertEqual([[source.title, source.url] for source in result.sources], want['sources'])
+                self.assertEqual(events, want['events'])
+                self.assertEqual([operation[1] for operation in worker.operations], want['operations'])
+
+
 class Query(unittest.TestCase):
     """query(): what call() sends, normalised; the same value the host's WorkerTools.query gives for the raw call."""
 
@@ -284,6 +334,14 @@ class WhenItCannot(unittest.TestCase):
             one('weather', tools.EXAMPLES['weather'], table={'tool.weather': BudgetUnknown('budget')})
         with self.assertRaises(ProviderFailed):
             one('place_search', tools.EXAMPLES['place_search'], table={'tool.place': dict(PLACE, provider_code='10012')})
+
+    def test_a_place_service_without_permission_leaves_its_audit_line(self):
+        """#2878: before the RUN fails on Gaode's 10012 the audit log names the code and the tool, as the old host did."""
+        for name in ('place_search', 'place_detail', 'place_route'):
+            with self.subTest(name=name), self.assertLogs('cj_usage.audit', 'WARNING') as logs, \
+                    self.assertRaises(ProviderFailed):
+                one(name, tools.EXAMPLES[name], table={'tool.place': dict(PLACE, provider_code='10012')})
+            self.assertEqual(logs.output, [f'WARNING:cj_usage.audit:LIO_TOOL_PROVIDER_DENIED run_id=run-1 code=10012 tool={name}'])
 
 
 class HostWiring(unittest.TestCase):
