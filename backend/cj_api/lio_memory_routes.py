@@ -104,7 +104,12 @@ class LioMemoryCards:
         return reader(scope, list(item_ids))
 
     def used_allowed(self, scope):
-        """False while the consent switch is on and the account is not granted (never chosen, or withdrawn)."""
+        """False while the consent switch is on and the account is not granted (never chosen, or withdrawn), and for a
+        formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on (#3019: answers from before the switch show no
+        used titles either). Switch off: the pool roster is not read."""
+        from .signin_pool_memory import memory_off
+        if memory_off(scope):
+            return False
         from .lio_memory_consent import consent_required
         return not (consent_required() and (self.consent is None or not self.consent.granted(scope)))
 

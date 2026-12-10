@@ -393,6 +393,19 @@ class Suggestions(Case):
             self.assertIsNone(shown.project(context, 't', 'm'))     # no tags in the fake projection
             self.assertEqual(calls, ['message', 'read'])
 
+    def test_used_titles_of_earlier_answers_are_withheld_for_a_pool_account(self):
+        def titled(scope):
+            reads = []
+            collection = SimpleNamespace(titles=lambda s, ids: reads.append(ids) or {i: 'T' for i in ids})
+            return LioMemoryCards(collection, lambda *a: None, None).used_titles(scope, ['i1']), reads
+        self.use('on', ROSTER)
+        self.assertEqual(titled(POOL_SCOPE), ({}, []))                  # nothing is read for a pool account
+        self.assertEqual(titled(INVITE_SCOPE), ({'i1': 'T'}, [['i1']]))
+        self.use('off', ROSTER)
+        self.assertEqual(titled(POOL_SCOPE), ({'i1': 'T'}, [['i1']]))   # off: as before
+        self.use('off', '{')                                           # off: a broken roster is never read
+        self.assertEqual(titled(POOL_SCOPE), ({'i1': 'T'}, [['i1']]))
+
     def test_the_route_answers_409(self):
         from fastapi import FastAPI
         from fastapi.testclient import TestClient
