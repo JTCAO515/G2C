@@ -545,6 +545,25 @@ struct LioReminderCardWords: Equatable {
         case .weatherAlert?:
             title = trigger.weather?.title(date: visit, language: language) ?? ""
             detail = trigger.weather?.detail(language) ?? ""
+        case .trainCheck?:
+            // A-6 #2850: the number the traveller gave and a pointer to 12306; no status, since we have none.
+            title = language.text("Train \(trigger.key) on \(visit)", "\(visit) 的车次 \(trigger.key)")
+            detail = language.text("Check your train on 12306 before you travel: times and platforms come from there.",
+                                   "出发前请到 12306 核对车次，时间和检票口以 12306 为准。")
+        case .flightChange?:
+            // A-6 #2850: what the supplier said, nothing more (no estimated time: #3010).
+            title = language.text("Flight \(trigger.key) on \(visit)", "\(visit) 的航班 \(trigger.key)")
+            switch trigger.variant {
+            case "cancelled"?:
+                detail = language.text("VariFlight shows this flight as cancelled. Check with your airline.",
+                                       "飞常准显示这个航班已取消，请向航空公司核实。")
+            case "delayed"?:
+                detail = language.text("VariFlight shows this flight as delayed. Check with your airline.",
+                                       "飞常准显示这个航班延误，请向航空公司核实。")
+            default:
+                detail = language.text("VariFlight shows a new departure time. Check with your airline.",
+                                       "飞常准显示起飞时间有变，请向航空公司核实。")
+            }
         case .closedDay?:
             title = language.text("\(name) is closed on \(visit)", "\(name) \(visit)闭馆")
             detail = language.text("Your trip has it on that day. Check the official rules and pick another day if you can.",
