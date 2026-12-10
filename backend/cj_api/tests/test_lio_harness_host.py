@@ -917,6 +917,18 @@ class NotSwallowed(unittest.TestCase):
             run('Will it rain in Shanghai tomorrow?', worker, legacy)
         self.assertEqual(legacy.executed, [])
 
+    def test_a_place_service_without_permission_fails_the_run_with_its_audit_line(self):
+        """#2878: the old chain leaves LIO_TOOL_PROVIDER_DENIED before the RUN fails on Gaode's 10012; so does this one."""
+        from cj_agent.provider import ProviderFailed
+        place = dict(provider_code='10012')
+        worker = Worker([[call('place_search', dict(keyword='bund', city='310000', page=1, page_size=5))]], city=SHANGHAI,
+                        tools_table={'tool.place': place})
+        legacy = Legacy()
+        with self.assertLogs('cj_usage.audit', 'WARNING') as logs, self.assertRaises(ProviderFailed):
+            run('How do I get to the Bund in Shanghai by metro?', worker, legacy)
+        self.assertIn('LIO_TOOL_PROVIDER_DENIED run_id=run-1 code=10012 tool=place_search', logs.output[-1])
+        self.assertEqual(legacy.executed, [])
+
     def test_an_error_before_the_context_is_read_but_of_the_never_swallowed_kind_is_raised(self):
         worker = Worker([])
         with self.assertRaises(BudgetUnknown):
