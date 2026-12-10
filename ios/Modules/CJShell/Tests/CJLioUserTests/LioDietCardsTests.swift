@@ -137,6 +137,37 @@ import Testing
         #expect(try store.load() == saved)
     }
 
+    /// Review of #2942, fixed in #2853's follow-up: an open cards page shows what the menu page kept meanwhile when
+    /// it reads again (page shown again, app back in front), and keeps what was changed on it and not yet saved.
+    @Test func readingAgainShowsTheMenusTicksAndKeepsThePagesOwnChanges() throws {
+        let (store, url) = try store()
+        defer { try? FileManager.default.removeItem(at: url) }
+        var start = LioShowCardDetails()
+        start.foodAllergies = [.egg]
+        try store.save(start)
+        let opened = try store.load()
+        // The menu page ticks peanut and halal while the cards page is open.
+        try LioDietSync.keep(from: [.egg], to: [.egg, .peanut, .halal], in: store)
+        let saved = try store.load()
+        // Nothing changed on the page: reading again shows the file.
+        #expect(opened.merged(onto: saved, since: opened) == saved)
+        // A name typed on the page and not yet saved stays, beside the menu's ticks.
+        var typed = opened
+        typed.bookingName = "LEE ANNA"
+        let shown = typed.merged(onto: saved, since: opened)
+        #expect(shown.bookingName == "LEE ANNA" && shown.foodAllergies == [.peanut, .egg] && shown.dietNeeds == [.halal])
+    }
+
+    /// The cards page reads again when it is shown again and when the app comes back to the front; the read-only
+    /// offline view does not.
+    @Test func theCardsPageReadsAgainWhenShownOrBackInFront() throws {
+        let file = Self.ios.appendingPathComponent("Modules/CJShell/Sources/CJLioUser/LioShowCard.swift")
+        let source = try String(contentsOf: file, encoding: .utf8)
+        #expect(source.contains(".onAppear { reread() }"))
+        #expect(source.contains("if phase == .active { reread() }"))
+        #expect(source.contains("guard loaded, !readOnly, let detailsStore else { return }"))
+    }
+
     @Test func theCardsPageKeepsWhatItChangedAndTakesTheRestFromTheFile() {
         let baseline = everything()
         var mine = baseline
