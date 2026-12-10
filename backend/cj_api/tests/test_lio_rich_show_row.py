@@ -88,6 +88,15 @@ class Show(unittest.TestCase):
             value = _rich(ANSWER, 'e', 'c', show=show(ASK), version=RICH_2_VERSION)
         self.assertEqual(value, {'version': RICH_2_VERSION, 'show': {'version': 'cards.1', 'cards': [ASK]}})
 
+    def test_past_the_limit_show_goes_before_the_receipt(self):
+        """#3035 review P3-1: `show` is dropped when it alone keeps `rich` too big; the save receipt never is."""
+        receipt = {'version': 'x', 'trip_id': 'trip:a'}
+        with mock.patch.object(routes.lio_rich_receipt, 'wire', return_value=receipt), \
+                mock.patch.object(routes, 'MAX_RICH_BYTES', len(json.dumps({'version': RICH_2_VERSION, 'trip_receipt': receipt},
+                                                                          ensure_ascii=False, separators=(',', ':')).encode('utf-8'))):
+            value = _rich(ANSWER, None, None, 'stored', show=show(ASK), version=RICH_2_VERSION)
+        self.assertEqual(value, {'version': RICH_2_VERSION, 'trip_receipt': receipt})
+
     def test_the_largest_effect_the_host_writes_still_fits_in_rich(self):
         rows = [ShowCard('ask', '您' * 60, 'g' * 60, 'x' * 9000)]
         effect = cards.effect(rows)
@@ -96,6 +105,38 @@ class Show(unittest.TestCase):
         self.assertLessEqual(len(json.dumps(value, ensure_ascii=False, separators=(',', ':')).encode('utf-8')),
                              routes.MAX_RICH_BYTES)
         self.assertIn('show', value)
+
+
+class TimelineReads(unittest.TestCase):
+    """#3035 review P2-1: the page hands a rich.2 row everything a rich.1 row gets (the save receipt, the memory prompt
+    and the used titles), read once per row as for rich.1; only `show` and the version differ."""
+
+    def handed(self, declared):
+        from cj_message.lio_timeline import TimelineMessage, TimelinePage
+        item = TimelineMessage('m1', 'run-1', 1, '北京怎么玩', 'zh')
+        page = TimelinePage('conversation', 'generation', (item,), None)
+        done = state(ANSWER)
+        context = mock.Mock(scope='owner', lio_timeline=lambda *args, **kwargs: page,
+                            with_lio_timeline_projection=lambda operation: operation())
+        boundary = mock.Mock(with_history_context=lambda token, operation: operation(context))
+        repository = mock.Mock(lio_timeline=lambda bindings: [(done, False)])
+        seen = []
+        with mock.patch.object(routes, '_message', side_effect=lambda *args, **kwargs: seen.append(kwargs) or {}), \
+                mock.patch.object(routes, '_receipt', return_value='receipt'), \
+                mock.patch.object(routes, '_prompt_open', return_value='prompt'), \
+                mock.patch.object(routes, '_used_titles', return_value='titles'):
+            response = routes._timeline(boundary, lambda _: repository, None, None, 'token', 'conversation', None, True,
+                                        declared=declared)
+        self.assertEqual(response.status_code, 200)
+        return seen
+
+    def test_a_rich_two_row_gets_the_receipt_the_prompt_and_the_used_titles(self):
+        one, two = self.handed('rich'), self.handed('rich2')
+        self.assertEqual([(k['receipt'], k['prompt_open'], k['used_titles']) for k in one], [('receipt', 'prompt', 'titles')])
+        self.assertEqual([{**k, 'declared': None} for k in two], [{**k, 'declared': None} for k in one])
+        self.assertEqual([k['declared'] for k in two], ['rich2'])
+        plain = self.handed(True)
+        self.assertEqual([(k['receipt'], k['prompt_open'], k['used_titles']) for k in plain], [(None, None, None)])
 
 
 class Accepts(unittest.TestCase):
@@ -108,7 +149,7 @@ class Accepts(unittest.TestCase):
                       'accepts=' + RICH_2_VERSION + '&accepts=' + RICH_VERSION,
                       'accepts=' + RICH_2_VERSION + ',' + FOLLOWUPS_VERSION):
             self.assertEqual(http.get('/v2/lio/timeline?' + query, headers=headers).status_code, 400, query)
-        self.assertEqual(http.get('/v1/lio/timeline?accepts=' + RICH_2_VERSION, headers=headers).status_code in (400, 404), True)
+        self.assertIn(http.get('/v1/lio/timeline?accepts=' + RICH_2_VERSION, headers=headers).status_code, (400, 404))
 
 
 if __name__ == '__main__':
