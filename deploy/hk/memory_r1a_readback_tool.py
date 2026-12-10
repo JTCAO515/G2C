@@ -6,7 +6,8 @@ deploy/release-tools/memory-r1a-readback.py sends its source on stdin to `python
 statement is fixed here, nothing from argv reaches SQL.
 
 One REPEATABLE READ READ ONLY transaction as the superuser operator (the tables are FORCE RLS: anyone else would read
-zero rows), statement_timeout 20s per statement and a 90 s limit on the whole read checked between batches; it holds
+zero rows), statement_timeout 20s per statement and a 70 s limit on the whole read, checked before every statement after the
+first (70 + one 20 s FETCH + one 20 s PG_KIND stays under the wrapper's `timeout 120`); it holds
 AccessShareLock while it runs, so not during a deployment or migration. Prints one JSON line of fixed category names
 and counts. Never printed: scope, account, item_id, source_id, any original text, any JSON value, any digest. A
 subject is printed only when it is one of ADR-0015 decision 2's spellings; anything else is '<other>'.
@@ -34,7 +35,7 @@ import psycopg
 
 MAX_INPUT = 1024 * 1024   # larger original_input / batch values are counted as 'oversize' and never fetched
 BATCH = 20                # at most 20 MiB in hand (the PG container's limit is 768 MiB, shared with PG)
-DEADLINE = 90             # seconds for the whole read
+DEADLINE = 70             # seconds for the whole read; + 20 s FETCH + 20 s PG_KIND < the wrapper's timeout 120
 
 # Stored values printed as they are only when they are in these fixed sets.
 STATUSES = ('active', 'candidate', 'disabled', 'withdrawn')
@@ -271,9 +272,12 @@ def items(db, deadline):
                 else:
                     parse['schema'][str(found[0])] += 1
                     sensitive_items += sensitive(found[2])
-            # PG_KIND answers in input order (ORDER BY its ordinality).
-            for (_, valid, pg_kind), found, raw in zip(db.execute(PG_KIND, (held, ok)).fetchall(), parsed,
-                                                       (row[4] for row in batch)):
+            # PG_KIND answers in input order (ORDER BY its ordinality): exactly one row per input, numbered 1..n.
+            _check(deadline)
+            answers = db.execute(PG_KIND, (held, ok)).fetchall()
+            if [row[0] for row in answers] != list(range(1, len(batch) + 1)):
+                raise RuntimeError('PG_KIND answered %d rows for %d inputs' % (len(answers), len(batch)))
+            for (_, valid, pg_kind), found, raw in zip(answers, parsed, (row[4] for row in batch)):
                 if raw is None:
                     continue   # oversize: not fetched, counted above and a stop
                 if not valid:
@@ -295,6 +299,7 @@ def _utf8(raw):
 
 def jobs(db, deadline):
     found = dict(jobs=0, unreadable=0, oversize=0, by_version={}, sensitive=0)
+    _check(deadline)
     with db.cursor(name='c9_r1a_jobs') as rows:
         rows.execute(JOB_ROWS, (MAX_INPUT,))
         while True:
