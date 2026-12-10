@@ -187,6 +187,19 @@ class WorkerTools:
     def definitions(self):
         return tuple(self.run.worker.tools.national_tools)
 
+    def query(self, call):
+        """What the call asks once normalised as `call` runs it (canonical_tool): two calls that differ only in how the
+        model wrote the same lookup are one lookup, metered once (#2814 review R-4). A call it cannot normalise is just
+        itself (`call` answers it with BAD_ARGUMENTS)."""
+        from cj_agent.provider import ProviderUnknown
+        from .lio_harness.loop import query_of
+        from .real_services import canonical_tool
+        try:
+            name, arguments = canonical_tool(call.name, call.arguments, city=self.city)
+            return name, json.dumps(arguments, sort_keys=True, ensure_ascii=False, default=str)
+        except (ProviderUnknown, ValueError, KeyError, TypeError, StopIteration):
+            return query_of(call)
+
     def call(self, call, request, state):
         from cj_agent.provider import ProviderFailed, ProviderUnknown
         from cj_message.lio_context import LioToolProgress

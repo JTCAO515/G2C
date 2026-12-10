@@ -432,6 +432,25 @@ class Tools(unittest.TestCase):
         self.assertEqual(len(dispatched), 7)
         self.assertEqual(worker.operations[-1][2].messages[-1]['content'], host.TOO_MANY_LOOKUPS)
 
+    def test_two_calls_that_ask_the_same_once_normalised_are_one_lookup(self):
+        """#2814 review R-4: the place search runs with the confirmed city whatever city the model wrote, so these two
+        are the same lookup; the second is told so and nothing more is metered."""
+        from cj_api.lio_harness import loop
+        place = dict(query={}, outcome='found', places=[], routes=[], source=None)
+        script = [[call('place_search', dict(keyword='bund', city='310000', page=1, page_size=5), id='c1'),
+                   call('place_search', dict(page_size=5, page=1, city='110000', keyword='bund'), id='c2')],
+                  'Here is what I found.']
+        worker = Worker(script, city=SHANGHAI, tools_table={'tool.place': place})
+        run('How do I get to the Bund in Shanghai by metro?', worker)
+        dispatched = [key for key, registration, _ in worker.operations if registration.startswith('tool.')]
+        self.assertEqual(len(dispatched), 1)
+        self.assertEqual(worker.operations[-1][2].messages[-1]['content'], loop.ALREADY_LOOKED_UP)
+        # A call the host cannot normalise is just itself.
+        from cj_api.lio_harness.data import ToolCall
+        tools = host.WorkerTools(host._Run(worker, None, None), None, False)
+        broken = ToolCall('c3', 'place_search', '{"keyword": "bund"')
+        self.assertEqual(tools.query(broken), loop.query_of(broken))
+
     def test_the_tool_list_is_the_one_the_registered_exit_sends(self):
         worker = Worker(['ok'])
         tools = host.WorkerTools(host._Run(worker, None, None), None, False)
