@@ -1,6 +1,6 @@
 {
  "version": "visa-stay-boundary-vectors.1",
- "about": "Boundary vectors added after visa-stay-vectors.v1 (A-5 #2849 follow-up), in their own file so the frozen v1 stays unchanged. The rules are v1's rules with one more policy (p-free-20-open, no valid_from or valid_until) and one more test country (ZZ, a user-assigned code, so never a real one); both exist only in these vectors, never in the bundled rules. Same runner and same meaning as v1: the App (LioArrivalRules.evaluate, LioReminderPlanner.stayTriggers, and stay/stayRequests for the fire times) and the server (cj_feasibility.visa_stay) must give the expected outcome and exactly the expected records.",
+ "about": "Boundary vectors added after visa-stay-vectors.v1 (A-5 #2849 follow-up), in their own file so the frozen v1 stays unchanged. The rules are v1's rules with one more policy (p-free-20-open, no valid_from or valid_until) and one more test country (XA, a user-assigned code, so never a real one; v1 uses ZZ for a country not in the rules); both exist only in these vectors, never in the bundled rules. Same runner and same meaning as v1: the App (LioArrivalRules.evaluate, LioReminderPlanner.stayTriggers, and stay/stayRequests for the fire times) and the server (cj_feasibility.visa_stay) must give the expected outcome and exactly the expected records. Each boundary has its positive case and the negative case on the day next to it.",
  "rules": {
   "data_version": 1,
   "checked_at": "2026-12-08",
@@ -169,7 +169,7 @@
     "checked_at": "2026-12-08"
    },
    {
-    "code": "ZZ",
+    "code": "XA",
     "name": {
      "zh": "戊国",
      "en": "Country E"
@@ -235,7 +235,7 @@
   {
    "name": "a visa-free policy with no end date: counted and reminded like any other",
    "trip": {
-    "country": "ZZ",
+    "country": "XA",
     "arrival": "2026-12-10",
     "stay_days": 20,
     "onward": false,
@@ -319,6 +319,54 @@
       ]
      }
     ]
+   }
+  },
+  {
+   "name": "arrival the day before a policy starts: not counted (check official sources)",
+   "trip": {
+    "country": "DD",
+    "arrival": "2027-02-28",
+    "stay_days": 10,
+    "onward": false,
+    "trip_last_day": null
+   },
+   "now": "2027-02-01T09:00:00+08:00",
+   "expect": {
+    "outcome": "check_official:not_verified",
+    "policy": null,
+    "triggers": []
+   }
+  },
+  {
+   "name": "arrival the day after a policy ends: not counted (policy ended)",
+   "trip": {
+    "country": "AA",
+    "arrival": "2029-01-01",
+    "stay_days": 1,
+    "onward": false,
+    "trip_last_day": null
+   },
+   "now": "2026-12-10T08:00:00+08:00",
+   "expect": {
+    "outcome": "check_official:policy_ended",
+    "policy": null,
+    "triggers": []
+   }
+  },
+  {
+   "name": "arrival on the last valid day for two days: not counted (the policy may end during the trip)",
+   "trip": {
+    "country": "AA",
+    "arrival": "2028-12-31",
+    "stay_days": 2,
+    "onward": false,
+    "trip_last_day": null
+   },
+   "now": "2026-12-10T08:00:00+08:00",
+   "expect": {
+    "outcome": "check_official:policy_may_end_during_trip",
+    "policy": null,
+    "triggers": []
    }
   }
  ]

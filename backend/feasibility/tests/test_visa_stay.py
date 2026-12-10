@@ -59,13 +59,19 @@ def test_boundary_vectors_only_add_to_v1():
         {k: v for k, v in v1['rules'].items() if k not in ('policies', 'countries')}
     added = extra['rules']['policies'][len(v1['rules']['policies']):]
     assert [p['id'] for p in added] == ['p-free-20-open'] and added[0]['valid_until'] is None
-    assert [c['code'] for c in extra['rules']['countries'][len(v1['rules']['countries']):]] == ['ZZ']
+    assert [c['code'] for c in extra['rules']['countries'][len(v1['rules']['countries']):]] == ['XA']
     bundled = arrival.load_rules()
     assert 'p-free-20-open' not in {p['id'] for p in bundled['policies']}
-    assert 'ZZ' not in {c['code'] for c in bundled['countries']}
+    assert 'XA' not in {c['code'] for c in bundled['countries']}
     assert not {c['name'] for c in extra['cases']} & {c['name'] for c in v1['cases']}
+    # Each boundary has its positive case and the negative one on the next day (ADR-0007 §3: positive and negative).
+    by_day = {(c['trip']['country'], c['trip']['arrival'], c['trip']['stay_days']): c['expect']['outcome']
+              for c in extra['cases']}
+    assert by_day[('DD', '2027-03-01', 10)] == 'visa_free' and by_day[('DD', '2027-02-28', 10)] == 'check_official:not_verified'
+    assert by_day[('AA', '2028-12-31', 1)] == 'visa_free' and by_day[('AA', '2029-01-01', 1)] == 'check_official:policy_ended'
+    assert by_day[('AA', '2028-12-31', 2)] == 'check_official:policy_may_end_during_trip'
     # The countdown with no end date really schedules: both reminders, at 09:00.
-    open_ended = [c for c in extra['cases'] if c['trip']['country'] == 'ZZ']
+    open_ended = [c for c in extra['cases'] if c['trip']['country'] == 'XA']
     assert [t['fire_at'] for c in open_ended for t in c['expect']['triggers']] == \
         ['2026-12-26T09:00:00+08:00', '2026-12-28T09:00:00+08:00']
 
