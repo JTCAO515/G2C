@@ -53,7 +53,7 @@ READERS = {
     'backend/cj_api/local_lio_exploration_profile.py': 'notes: capture (the exploration profile and its plan turns)',
     'backend/cj_api/lio_plan_understanding.py': 'reads the originals ProfileContext.capture listed and noted',
     'backend/cj_api/lio_dialogue_history.py': 'notes: replies shown as text in the alternating context',
-    'backend/cj_api/lio_assistant_context.py': 'reads replies; national notes those interleave shows',
+    'backend/cj_api/lio_assistant_context.py': 'reads replies (visible_replies) for the dialogue history, which notes them',
     'backend/cj_api/lio_memory_mask.py': 'reads replies for the dialogue history, which notes them',
     'backend/message/cj_message/travel_reference.py': 'the M frame reader of one original; its callers note',
 }

@@ -5,6 +5,23 @@ import Testing
 /// U-5 (#2840): the status words are locked here, every line in both languages; changing one is a deliberate edit of
 /// this table.
 struct LioStatusCopyTests {
+    /// The trip plan page and the saved-trip card say the table's "Trip saved" (§4), the plan page with its detail
+    /// line on its own under the buttons; the old "Saved to Trips" is gone from both. iOS-only views, so the sources
+    /// are checked.
+    @Test func theTripPagesSayTheSavedTitle() throws {
+        let sources = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/CJLioUser")
+        let plan = try String(contentsOf: sources.appendingPathComponent("LioItineraryTimelineView.swift"), encoding: .utf8)
+        let trips = try String(contentsOf: sources.appendingPathComponent("LioTripsView.swift"), encoding: .utf8)
+        #expect(plan.contains("Label(LioStatusCopy.title(.saved, language), systemImage: \"bookmark.fill\")"))
+        #expect(plan.contains("Text(LioStatusCopy.detail(.saved, language))"))
+        #expect(trips.contains("RunReadableText(text: LioStatusCopy.title(.saved, language) + language.text(\" · View\", \" · 查看\"))"))
+        for source in [plan, trips] {
+            #expect(!source.contains("Saved to Trips") && !source.contains("已保存到行程"))
+        }
+    }
+
     @Test func theTripStatesReadAsTheTableSays() {
         let table: [(LioTripStatus, String, String, String, String)] = [
             (.saved, "Trip saved", "行程已保存",

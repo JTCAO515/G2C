@@ -35,7 +35,7 @@ struct LioShowCardContent: Equatable, Sendable {
     var brightFace: (greeting: String?, main: String) {
         let hello = "您好，"
         guard presentation != .driver else { return (presentation.greeting, mainZH) }
-        if leadZH?.hasPrefix("您好") == true { return (nil, mainZH) }
+        if leadZH?.hasPrefix("您好") == true || mainZH.hasPrefix("您好！") { return (nil, mainZH) }
         guard mainZH.hasPrefix(hello), mainZH.count > hello.count else { return (presentation.greeting, mainZH) }
         return (Presentation.general.greeting, String(mainZH.dropFirst(hello.count)))
     }

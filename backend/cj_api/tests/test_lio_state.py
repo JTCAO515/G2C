@@ -288,6 +288,31 @@ class Snapshot(unittest.TestCase):
         state = lio_state.HarnessState(FakeDatabase(broken)).load(ask('m9'))
         self.assertEqual((state.city, state.legacy_planning_open), (None, True))
 
+    def test_the_city_needs_its_source_handed_on_as_written(self):
+        """#2951: a stored context's city resolved from an erased original, or from one the mask made a placeholder, or
+        while everything earlier is withheld, is not handed on; resolved from a turn handed on as written, it is."""
+        resolved = dict(status='needs_details', resolved_city_source_message_id='m0',
+                        city=dict(status='resolved', candidates=[dict(name='上海市', adcode='310000')]))
+        rows = chat(Row('m0', T0, 'Shanghai please'), Row('m1', T0, 'three days', context=resolved))
+        self.assertEqual(lio_state.HarnessState(FakeDatabase(rows)).load(ask('m9')).city.adcode, '310000')
+        self.assertIsNone(lio_state.HarnessState(FakeDatabase(rows, fenced={'m0'})).load(ask('m9')).city)
+        placeholder = lambda database, scope, turns: tuple(
+            replace(t, text='(paused)') if t.message_id == 'm0' else t for t in turns)
+        self.assertIsNone(lio_state.HarnessState(FakeDatabase(rows), masker=placeholder).load(ask('m9')).city)
+        self.assertIsNone(lio_state.HarnessState(FakeDatabase(rows, clear=False)).load(ask('m9')).city)
+        # Without the field, the old chain's reading: the city fact's first source, else the context's own message.
+        by_fact = dict(resolved, facts=dict(city=dict(value='上海', sources=[dict(message_id='m0', quote='Shanghai')])))
+        del by_fact['resolved_city_source_message_id']
+        rows = chat(Row('m0', T0, 'Shanghai please'), Row('m1', T0, 'three days', context=by_fact))
+        self.assertIsNone(lio_state.HarnessState(FakeDatabase(rows, fenced={'m0'})).load(ask('m9')).city)
+        own = dict(resolved); del own['resolved_city_source_message_id']
+        rows = chat(Row('m0', T0, 'hello'), Row('m1', T0, 'Shanghai, three days', context=own))
+        self.assertEqual(lio_state.HarnessState(FakeDatabase(rows, fenced={'m0'})).load(ask('m9')).city.adcode, '310000')
+        # The context's own message as the source: its context is still read, but its text is a placeholder.
+        own_placeholder = lambda database, scope, turns: tuple(
+            replace(t, text='(paused)') if t.message_id == 'm1' else t for t in turns)
+        self.assertIsNone(lio_state.HarnessState(FakeDatabase(rows), masker=own_placeholder).load(ask('m9')).city)
+
 
 class Prefix(unittest.TestCase):
     def run_turns(self, port, rows, texts, first=0):

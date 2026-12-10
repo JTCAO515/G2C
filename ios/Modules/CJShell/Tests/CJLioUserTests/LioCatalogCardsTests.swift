@@ -1,0 +1,99 @@
+import Foundation
+import Testing
+@testable import CJLioUser
+
+/// #2836: the app reads the card catalogue's cards (cards.1) as the server's examples describe them; a card it cannot
+/// read whole is left out on its own, an unknown kind included.
+struct LioCatalogCardsTests {
+    private struct Example {
+        let id: String
+        let card: [String: Any]
+        let code: String?
+    }
+
+    /// The server's own examples (`backend/cj_api/tests/lio_card_examples.v1.json`), so both sides read one file.
+    private static func examples() throws -> (version: String, valid: [Example], invalid: [Example]) {
+        let repo = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let data = try Data(contentsOf: repo.appendingPathComponent("backend/cj_api/tests/lio_card_examples.v1.json"))
+        let root = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        func list(_ key: String) throws -> [Example] {
+            try #require(root[key] as? [[String: Any]]).map {
+                Example(id: try #require($0["id"] as? String), card: try #require($0["card"] as? [String: Any]),
+                        code: $0["code"] as? String)
+            }
+        }
+        return (try #require(root["version"] as? String), try list("valid"), try list("invalid"))
+    }
+
+    @Test func everyValidExampleIsDrawn() throws {
+        let examples = try Self.examples()
+        #expect(examples.version == "cards.1")
+        for example in examples.valid {
+            #expect(LioCatalogCard(example.card) != nil, "\(example.id)")
+        }
+        let kinds = Set(examples.valid.compactMap { LioCatalogCard($0.card)?.kind })
+        #expect(kinds == Set(LioCatalogCard.Kind.allCases), "every kind has an example the app draws")
+    }
+
+    /// The problems the app can see without the server's character and masking rules: those the server alone checks.
+    @Test func aCardTheAppCannotReadWholeIsLeftOut() throws {
+        let structural = ["card:unknown_kind", "card:missing:", "card:type:", "card:count:", "card:url:url", "card:date:",
+                          "card:blank:steps"]
+        let checked = try Self.examples().invalid.filter { example in
+            structural.contains { example.code?.hasPrefix($0) == true }
+        }
+        #expect(checked.count >= 12)
+        for example in checked {
+            #expect(LioCatalogCard(example.card) == nil, "\(example.id)")
+        }
+    }
+
+    @Test func anUnknownKindIsSkippedAndTheOthersStay() {
+        let list: [Any] = [
+            ["kind": "business", "name": "x"],
+            ["kind": "steps", "steps": ["坐地铁2号线", "从7号口出站"]],
+            "not an object",
+            ["kind": "steps", "steps": ["第二张", "同类"]],
+            ["kind": "source", "title": "国家移民管理局", "url": "https://www.nia.gov.cn/", "observed_at": "2026-12-01"],
+        ]
+        let cards = LioCatalogCard.cards(list)
+        #expect(cards.map(\.kind) == [.steps, .source], "one card a kind, in order; the unknown one skipped")
+        #expect(cards.first == .steps(["坐地铁2号线", "从7号口出站"], destinationZH: nil))
+    }
+
+    @Test func optionalFieldsMayBeAbsentOrNullButNotAnotherType() {
+        #expect(LioCatalogCard(["kind": "ask", "zh": "您好", "gloss": "g", "original": NSNull()])
+            == .ask(zh: "您好", gloss: "g", original: nil))
+        #expect(LioCatalogCard(["kind": "ask", "zh": "您好", "gloss": "g", "original": 5]) == nil)
+        #expect(LioCatalogCard(["kind": "driver", "destination_zh": "外滩", "landmark": ["x"]]) == nil)
+    }
+
+    @Test func aSourceLinkFollowsTheServersRule() {
+        for link in ["https://www.nia.gov.cn", "https://www.gov.cn/a?x=1", "https://WWW.Gov.CN:443/"] {
+            #expect(LioCatalogCard.https(link) != nil, "\(link)")
+        }
+        for link in ["https://1.2.3.4/", "https://a./", "https://www.gov.cn?x=1", "https://www.gov.cn:/",
+                     "https://www.gov.cn:70000/", "https://u@www.gov.cn/", "https://аpple.com/", "http://www.gov.cn/"] {
+            #expect(LioCatalogCard.https(link) == nil, "\(link)")
+        }
+    }
+
+    /// The full-screen card is shown to someone else: the traveler's own words stay off it, and a request that
+    /// already says 您好 is not greeted twice.
+    @Test func theFaceShownToOthersHasNoOwnWordsAndGreetsOnce() throws {
+        let card = LioCatalogCard.ask(zh: "您好！我想请您帮个忙。", gloss: "Show this card.", original: "my secret words")
+        let face = try #require(card.faceContent)
+        #expect(!String(describing: face).contains("my secret words"))
+        #expect(face.brightFace.greeting == nil)
+    }
+
+    @Test func theCheckedDayIsWrittenForTheTraveler() {
+        let now = LioAttractionBookingRule.day("2026-12-10")!
+        #expect(LioCatalogCardCopy.checked("2026-12-01", language: .chinese, now: now) == "核对于 12月1日")
+        #expect(LioCatalogCardCopy.checked("2026-12-01", language: .english, now: now) == "Checked on 1 Dec")
+        #expect(LioCatalogCardCopy.checked("2025-03-09", language: .english, now: now) == "Checked on 9 Mar 2025")
+        #expect(LioCatalogCardCopy.checked("2025-03-09", language: .chinese, now: now) == "核对于 2025年3月9日")
+    }
+}
