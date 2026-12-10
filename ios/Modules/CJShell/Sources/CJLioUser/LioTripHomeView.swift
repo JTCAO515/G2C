@@ -43,6 +43,11 @@ struct LioTripHome: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(LioRouter.self) private var router: LioRouter?
     @Environment(\.openURL) private var openURL
+    /// A-8 (#2852): the server's reminder records; nil while the build's reminders are off.
+    @Environment(\.lioReminderBoard) private var reminderBoard
+    @Environment(\.lioReminderScope) private var reminderScope
+    /// The reminder card a notification opened (its `dedupe_key`).
+    @State private var openedReminder: String?
     @State private var path: [Page] = []
     @State private var refresh = 0
     @State private var hotel: LioStayHotel?
@@ -50,12 +55,19 @@ struct LioTripHome: View {
     @State private var sheet: Sheet?
     @State private var showsMedicalCard = false
     @State private var confirmsEnd = false
+    /// #2871: the today map's full-screen sheet (#2826) is up; it covers the home without changing `path`.
+    @State private var todayMapFullScreen = false
     @State private var shownDone: Set<LioTripStage> = []
     @State private var showsPast = false
     /// The step rows whose words are open (#1979).
     @State private var expandedSteps: Set<String> = []
     /// What to do once the sheet that asked a question has closed (#1979).
     @State private var after: After?
+
+    /// Whether the today map card is on the home (#2871): the same test as where it is drawn.
+    private func todayMapShown(_ list: LioTripChecklist) -> Bool {
+        LioRedesignFlags.current[.todayMap] && LioTodayMap(list: list, language: language) != nil
+    }
 
     enum Page: Hashable { case task(String), schedule, arrival, hotel, roadbook, canvas, templateCanvas(String), todayMap }
     private enum Sheet: String, Identifiable {
@@ -92,13 +104,17 @@ struct LioTripHome: View {
             TimelineView(.everyMinute) { context in
                 let nowDate = fixedNow ?? context.date
                 let list = checklist(at: nowDate)
+                ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
                         if plansUnreadable { newerPlansNotice }
                         if LioRedesignFlags.current[.tripHome] {
                             LioTripHeroPresentation(language: language, list: list, model: model,
                                                     phaseSymbol: phaseSymbol(list.phase), photoOnTop: !plansUnreadable,
-                                                    isHomeVisible: path.isEmpty && sheet == nil && !showsMedicalCard && !confirmsEnd) {
+                                                    isHomeVisible: LioTripHomeVisibility.isVisible(
+                                                        pushed: !path.isEmpty, sheet: sheet != nil, medicalCard: showsMedicalCard,
+                                                        confirmsEnd: confirmsEnd,
+                                                        todayMapFullScreen: todayMapFullScreen && todayMapShown(list))) {
                                 header(list)
                             } nowCard: {
                                 if let now = list.now { nowCard(now, list, nowDate: nowDate) }
@@ -108,10 +124,12 @@ struct LioTripHome: View {
                             header(list)
                             if let now = list.now { nowCard(now, list, nowDate: nowDate) }
                         }
+                        // A-8 (#2852): the reminder proposal cards, under "Now".
+                        LioReminderCards(language: language, highlighted: openedReminder)
                         #if os(iOS)
                         // #2691: today's stops on a map, right under "Now".
                         if LioRedesignFlags.current[.todayMap], let map = LioTodayMap(list: list, language: language) {
-                            LioTodayMapCard(map: map, language: language) { path.append(.todayMap) }
+                            LioTodayMapCard(map: map, language: language, fullScreen: $todayMapFullScreen) { path.append(.todayMap) }
                         }
                         #endif
                         if LioRedesignFlags.current[.share] {
@@ -134,8 +152,19 @@ struct LioTripHome: View {
                     }
                     .padding(LioTheme.Spacing.md)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    // #2871: the sheet hangs on the card. If the card leaves the home while the map is up (today has no
+                    // stops any more), SwiftUI takes the sheet down without writing back; clear it, or the home would
+                    // count as covered and the map would pop up again when the card comes back.
+                    .onChange(of: todayMapShown(list)) { _, shown in
+                        if !shown { todayMapFullScreen = false }
+                    }
                 }
                 .accessibilityIdentifier("lio.trip-home")
+                .task(id: ReminderOpening(pending: LioReminderRoute.shared.pending, settled: reminderBoard?.settled ?? true,
+                                          records: reminderBoard?.records.count ?? 0)) {
+                    openReminder(proxy)
+                }
+                }
             }
             .lioPage()
             .navigationTitle(language.text("Trips", "行程"))
@@ -147,7 +176,12 @@ struct LioTripHome: View {
             .navigationDestination(for: Page.self) { page in destination(page) }
         }
         .tint(LioTheme.vermilion)
-        .task(id: refresh) { await readTools() }
+        .task(id: refresh) {
+            // Back from a page or a sheet, or in the foreground: the trip may have changed; the board's gate asks
+            // the server only when it did or the half hour is up (#2949 review).
+            reminderBoard?.wake()
+            await readTools()
+        }
         .onChange(of: path) { _, pages in if pages.isEmpty { refresh += 1 } }
         .onChange(of: scenePhase) { _, phase in if phase == .active { refresh += 1 } }
         .sheet(item: $sheet, onDismiss: { refresh += 1; continueAfterSheet() }) { sheet in sheetContent(sheet) }
@@ -176,6 +210,38 @@ struct LioTripHome: View {
               systemImage: "arrow.down.app")
             .font(.subheadline).foregroundStyle(LioTheme.ink)
             .accessibilityIdentifier("lio.trip-home.plans-newer-version")
+    }
+
+    // MARK: - Reminders (A-8 #2852)
+
+    private struct ReminderOpening: Equatable {
+        let pending: String?
+        let settled: Bool
+        let records: Int
+    }
+
+    /// A notification opened: its card is drawn out and scrolled to, once the records are read. A notification of
+    /// another account, or one whose card is gone (or that has none, like "time to leave"), just opens the home.
+    private func openReminder(_ proxy: ScrollViewProxy) {
+        let route = LioReminderRoute.shared
+        guard let id = route.pending else { return }
+        // Reminders off in this build: the tap only opened the app; the page is left as it was.
+        guard let reminderBoard else { _ = route.take(); return }
+        guard let scope = reminderScope, scope.owns(id) else { _ = route.take(); return }
+        if let card = reminderBoard.card(for: id, scope: scope) {
+            _ = route.take()
+            path = []
+            openedReminder = card.dedupeKey
+            withAnimation { proxy.scrollTo(card.dedupeKey, anchor: .top) }
+            let key = card.dedupeKey
+            Task {
+                try? await Task.sleep(for: .seconds(4))
+                if openedReminder == key { withAnimation { openedReminder = nil } }
+            }
+        } else if reminderBoard.settled {
+            _ = route.take()
+            path = []
+        }
     }
 
     // MARK: - State
@@ -603,6 +669,14 @@ struct LioTripHome: View {
                     .font(.footnote)
                     .foregroundStyle(LioTheme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
+            }
+            // U-5 (#2840): a place that takes bookings ahead says so in the status table's words.
+            if let status = task.tripStatus {
+                Label(LioStatusCopy.detail(status, language), systemImage: LioStatusCopy.symbol(status))
+                    .font(.footnote)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.trip-home.status.\(task.key)")
             }
             if case .booking(let id, _, _, let reminderSet) = task.kind {
                 if reminderSet {

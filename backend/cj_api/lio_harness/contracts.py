@@ -24,10 +24,14 @@ must be left out of that recheck, or stay `observe`.
 `requires`: what must be true before the cell is checked at all. `('source',)`: the turn has a fact card with a
 source; without one there is nothing to name, and the cell is skipped.
 
-`fallback`: the conservative tiers, in order, once retries run out (`failure.TIERS`, #2655). A missing element first
-goes back to the model with a `contract_missing:<element>` problem; only when retries are spent does the fallback run.
-The `ask_card` tier also needs a confirmed city, an answer not stopped by moderation, and a card that passes
-`share_leaks`; the contract does not override those.
+`fallback`: the conservative tiers once retries run out: `failure.conservative` tries the traveler cell's tiers one by
+one and the first whose conditions hold answers (#2655, #2656). `validate` keeps them in the order of `TIERS`, so a
+cell chooses which tiers, not their order. Every traveler cell ends with `plain`
+(checked when failure.py loads). A missing element first goes back to the model with a `contract_missing:<element>`
+problem; only when retries are spent does the fallback run. The `ask_card` tier also needs a host that shows cards
+(`Ports.shows_cards`), a confirmed city, a question kind with a card line (`failure.ASK_NEARBY`), an answer not stopped
+by moderation, and a card that passes `share_leaks`; `official` needs a fact card source with a url. The contract does
+not override those.
 
 Third parties (driver, staff, officer) and the traveler's private reasons:
 - A card for a third party carries only the structured fields in `card_fields`, never free model text. It says what
@@ -37,6 +41,9 @@ Third parties (driver, staff, officer) and the traveler's private reasons:
   what to do) and a companion's text are matched, case ignored, against the traveler file's `safety=True` entries word
   for word, and against the words of that entry's category (`CATEGORY_WORDS`, the category from the entry key by
   `category()`). Names and addresses (`NAME_FIELDS`) are not: "北京糖尿病专科医院" is where the traveler is going.
+  Word for word skips the entries whose words are the request itself: the constraint keys in `checks.REQUEST_KEYS`
+  ('清真', '坐轮椅') and allergy entries, whose words are often just the food ('花生'); an allergy is caught by its
+  category words ('过敏', '休克') instead (#2911).
   (c) The general reason words (`REASON_WORDS`) are `observe` only: they also hit "因为地铁口在对面", so they are
   counted, not acted on.
 - Problem code `share_leak:reason`; the card is withheld and the reply text, which only the traveler reads, stays.
@@ -53,8 +60,8 @@ AUDIENCES = ('traveler', 'driver', 'staff', 'officer', 'companion')
 THIRD_PARTIES = ('driver', 'staff', 'officer')
 MODES = ('observe', 'enforce')
 SOURCE_ATTRS = ('title', 'url', 'observed_at')
-# The conservative tiers of #2655 (`failure.Conservative.tier`), in their order. failure.py has no TIERS constant yet;
-# when the fallback moves there (M4M5), a test pins the two equal.
+# The conservative tiers of #2655 (`failure.Conservative.tier`), in their order. Defined here only: failure.py imports
+# it and checks at load that it answers with exactly these (`failure.HANDLED`).
 TIERS = ('trimmed', 'ask_card', 'official', 'plain')
 FORBIDS = ('private_reason',)
 

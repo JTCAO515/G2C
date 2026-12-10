@@ -116,7 +116,7 @@ struct LioJourneyPlansTests {
         #expect(!String(describing: plan).contains("高德"))
     }
 
-    @Test func aRefusedNameFallsBackAndARefusedTitleIsLeftBlank() throws {
+    @Test func aRefusedNameFallsBackAndARefusedTitleIsReplaced() throws {
         let value = try rich { content in
             content["title"] = Self.refused
             self.editItem(&content, 0) { item in
@@ -126,7 +126,7 @@ struct LioJourneyPlansTests {
             }
         }
         let plan = try #require(LioJourneyPlans.plan(of: value))
-        #expect(plan.title.isEmpty)
+        #expect(plan.title == LioTripDisplayText.fallbackTitle)                      // #2857 review P3-3: never blank
         #expect(plan.days.flatMap(\.items).first?.label == "演示地点1 / demonstration stop 1")   // the stop's own text
         #expect(!String(describing: plan).contains("高德"))
     }
@@ -151,7 +151,49 @@ struct LioJourneyPlansTests {
         content["title"] = Self.refused
         let hash = try CalendarStructuredTripDocument.decode(canonical(content)).contentSHA256
         let plan = try #require(LioJourneyPlans.plan(of: snapshot(content: content, hash: hash)))
-        #expect(plan.title.isEmpty && plan.stopCount > 0)
+        #expect(plan.title == LioTripDisplayText.fallbackTitle && plan.stopCount > 0)
+    }
+
+    @Test func aStructuredThreeStopWhoseNameIsRefusedIsNotListed() throws {
+        var whole = try calendarContent()
+        var two = whole["items"] as! [[String: Any]]
+        var copy = two[0]
+        copy["id"] = "item-second"
+        copy["text"] = "颐和园"
+        two.append(copy)
+        whole["items"] = two
+        var content = whole
+        var items = content["items"] as! [[String: Any]]
+        items[0]["text"] = Self.refused
+        content["items"] = items
+        func plan(_ value: [String: Any]) throws -> LioPlanSummary {
+            let hash = try CalendarStructuredTripDocument.decode(canonical(value)).contentSHA256
+            return try #require(LioJourneyPlans.plan(of: snapshot(content: value, hash: hash)))
+        }
+        #expect(try plan(content).stopCount == plan(whole).stopCount - 1)
+        #expect(!String(describing: try plan(content)).contains("高德"))
+    }
+
+    /// #2297 with the journey off: the server's trips on the trip home and under "All trips" go through the same rules.
+    @Test func theServersTripsGoThroughTheSameRules() throws {
+        var content = try calendarContent()
+        content["title"] = Self.refused
+        var items = content["items"] as! [[String: Any]]
+        var copy = items[0]
+        copy["id"] = "item-second"
+        copy["text"] = "颐和园"
+        items.append(copy)
+        items[0]["text"] = Self.refused
+        content["items"] = items
+        let document = try CalendarStructuredTripDocument.decode(canonical(content))
+        let record = CalendarStructuredTripRecord(tripID: "trip-s-1", version: 2, content: .calendar(document))
+        let plan = try #require(LioPlanSummary(serverTrip: .calendar(record)))
+        #expect(plan.title == LioTripDisplayText.fallbackTitle)
+        #expect(!String(describing: plan).contains("高德"))
+        let opened = LioItinerary(record)                                       // the "All trips" page
+        #expect(opened.title == LioTripDisplayText.fallbackTitle && !String(describing: opened).contains("高德"))
+        #expect(LioTripDisplayText.title(Self.refused, .english) == "Your China trip")
+        #expect(LioTripDisplayText.title("北京三日", .english) == "北京三日")            // text that passes is as before
     }
 
     // MARK: #2831 review: an adopted Trip and the phone's copy of the old one
@@ -182,10 +224,16 @@ struct LioJourneyPlansTests {
         var reads = 0
         var replies: [String] = []
         var sent: [String] = []
+        /// Runs once, while the next request is on its way (for example: the session is replaced).
+        var meanwhile: (@MainActor () async -> Void)?
         func client(_ owner: LioJourneyClient.Owner?) -> LioJourneyClient {
             LioJourneyClient(baseURL: URL(string: "https://api-beta.go2china.space")!, owner: owner,
                              isCurrent: { self.current }, bearer: { "t" }) { request in
                 self.sent.append("\(request.httpMethod ?? "") \(request.url!.path)" + (request.url!.query.map { "?" + $0 } ?? ""))
+                if let hook = self.meanwhile {
+                    self.meanwhile = nil
+                    await hook()
+                }
                 guard !self.replies.isEmpty else { throw URLError(.notConnectedToInternet) }
                 return (Data(self.replies.removeFirst().utf8),
                         HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
@@ -224,6 +272,38 @@ struct LioJourneyPlansTests {
         await source.refresh(client: resumed.client(account), session: UUID())
         #expect(source.store === store && store.unresolved.isEmpty)
         #expect(resumed.sent == ["GET /v1/journey", "GET /v1/journey/actions?id=app-W1", "GET /v1/journey"])
+    }
+
+    /// #2857 review P3-2: the session is replaced while a write is on its way. The same account's store keeps the
+    /// write (no new generation), so the next session reconciles it by its id.
+    @MainActor @Test func aWriteOnItsWayWhenTheSessionIsReplacedIsReconciled() async throws {
+        let account = LioJourneyClient.Owner(environment: UUID(), account: UUID())
+        let first = Host(), resumed = Host()
+        first.replies = [Self.journeyJSON]
+        let source = LioJourneySource()
+        await source.refresh(client: first.client(account), session: UUID())
+        let store = try #require(source.store)
+        resumed.replies = [Self.journeyJSON]
+        first.meanwhile = {
+            first.current = false                                                 // the old session ends …
+            await source.refresh(client: resumed.client(account), session: UUID())   // … the next one begins
+        }
+        #expect(await store.apply([.wishAdd("颐和园")], actionID: "app-W2") == .unknown(actionID: "app-W2"))
+        #expect(source.store === store && store.unresolved == ["app-W2"])
+        resumed.replies = [#"{"action_id":"app-W2","state":"saved","reason":null,"trip":null,"needs_version":null,"diff":[],"summary":""}"#,
+                           Self.journeyJSON]
+        await store.reconcile()
+        #expect(store.unresolved.isEmpty)
+        #expect(resumed.sent.suffix(2) == ["GET /v1/journey/actions?id=app-W2", "GET /v1/journey"])
+    }
+
+    /// #2857 review P3-5: the same session id under another account is not the same store.
+    @MainActor @Test func theSameSessionUnderAnotherAccountIsNotTheSameStore() {
+        let source = LioJourneySource()
+        let session = UUID()
+        let a = source.store(client: Host().client(.init(environment: UUID(), account: UUID())), session: session).store
+        let b = source.store(client: Host().client(.init(environment: UUID(), account: UUID())), session: session).store
+        #expect(a !== b)
     }
 
     @MainActor @Test func anotherAccountStartsFromNothing() async {

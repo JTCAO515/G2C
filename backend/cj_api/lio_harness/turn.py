@@ -13,7 +13,7 @@ from .facts import collect_cards_and_dropped
 from dataclasses import replace
 
 from .failure import GiveConservative, conservative, conservative_text, decide
-from .gate import fixed_lines, safety_gate
+from .gate import card_domains_to_leave_out, fixed_lines, safe_text, safety_gate
 from .intents import TABLE_VERSION
 from .loop import run_loop
 from .packs import PACKS
@@ -71,7 +71,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         outcome = 'fixed' if lines else 'conservative'
         return _finish(ports, request, TurnResult('reply', reply, trace=dict(trace, outcome=outcome)))
     lead = fixed_lines(request, gate) if channel == 'fixed' else ''
-    cards, cards_dropped = collect_cards_and_dropped(request, state, route)
+    cards, cards_dropped = collect_cards_and_dropped(request, state, route, without_domains=card_domains_to_leave_out(gate))
     context = assemble(request, state, route, ports.tools.definitions(), cards)
     trace.update(
         sections=[dict(number=s.number, name=s.name, chars=len(s.text), private=s.private,
@@ -105,15 +105,17 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
                 return enforced(verify(replace(draft, text=text, finish='stop', sources=tuple(sources)), request, state,
                                        route, cards, disabled=disabled_checks))
 
-            fallback = conservative(request, state, route, replace(draft, sources=tuple(sources)), problems, cards, recheck=recheck)
+            fallback = conservative(request, state, route, replace(draft, sources=tuple(sources)), problems, cards,
+                                    recheck=recheck, shows_cards=ports.shows_cards)
             # A trimmed answer keeps what it is based on (a policy answer cites its rules card); the official tier names
             # the cards' channels. The card and plain tiers state nothing, so they cite nothing.
             cited = cards if fallback.tier in ('trimmed', 'official') else ()
             reply = compose(fallback.text, draft_sources=fallback.sources, cards=cited,
-                            conservative=True, show=fallback.cards)
+                            conservative=True, show=fallback.cards, trace=trace)
             trace['conservative_tier'] = fallback.tier
             break
         context = context.with_feedback(draft, action.feedback)
         effort = action.effort or effort
         attempt += 1
+    reply = replace(reply, text=safe_text(reply.text, request, gate))
     return _finish(ports, request, TurnResult('reply', reply, trace=trace))
