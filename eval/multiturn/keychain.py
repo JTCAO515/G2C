@@ -29,4 +29,11 @@ def keychain(name):
                             capture_output=True, text=True, timeout=20)
     if result.returncode or not result.stdout.strip():
         raise ValueError(f'钥匙串里没有 {name}')
-    return result.stdout.strip()
+    key = result.stdout.strip()
+    # 指纹登记在 judge.py（直连调用清单只登记那个文件）；judge.py 顶层引用本文件，这里延后导入
+    from eval.multiturn.judge import EVAL_FINGERPRINTS
+    expected = EVAL_FINGERPRINTS.get(name)
+    if expected and fingerprint(key) != expected:
+        # 不是 ValueError：可选评委缺 Key 会跳过，指纹不对必须停
+        raise SystemExit(f'钥匙串条目 {name} 的指纹和登记的不一致，停止评测（不打印密钥）')
+    return key

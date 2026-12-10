@@ -53,7 +53,7 @@
 
 另外三种情况：
 - 只接假模型、不上线的出口：`model.needs_preview`（步骤 `model.needs_preview.0`，在 `local_needs_preview.py`）；`eval/smoke.py` 的 `model.tool_turn.0` 是冒烟夹具。
-- 登记了但没人调用：`model.lio_intake.1`、`model.lio_intake.2`、`model.lio_intake.3`、`model.lio_intake.4`、`model.lio_intake.5`、`model.lio_intake.6`、`model.lio_intake.7`、`model.lio_intake.8`。
+- 登记了但没人调用的 `model.lio_intake.1` 到 `model.lio_intake.8`，已在 #2657 清退第 0 批（PR-C）删除注册和分支；schema 模块仍被第 9 代使用，保留。
 - 新链路（M 骨架 #2698，**尚未合并**）计划只有两个用途：`ModelRequest.purpose` 为 `answer` 和 `route`。`route` 合并后在本表加一行。
 
 ## 3. 票里点名、但不调模型的环节
@@ -116,14 +116,6 @@ id model.tool_turn.0
 id model.answer
 id model.draft
 id model.lio_intake.0
-id model.lio_intake.1
-id model.lio_intake.2
-id model.lio_intake.3
-id model.lio_intake.4
-id model.lio_intake.5
-id model.lio_intake.6
-id model.lio_intake.7
-id model.lio_intake.8
 id model.lio_intake.9
 id model.lio_discussion.0
 id model.lio_exploration.1
