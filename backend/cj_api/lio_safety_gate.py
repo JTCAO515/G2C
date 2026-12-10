@@ -411,6 +411,25 @@ def _stayed_past(plain):
     return bool(stayed and allowed) and max(stayed) > max(allowed) and not _STAYED_ELSEWHERE.search(plain)
 
 
+# A follow-up that only makes sense with the message before it ("那我该怎么办"): short, and asking what to do now.
+_FOLLOW_UP = _r(r'怎么办|该怎么(?:做|弄|处理)|怎么处理|如何处理|会怎(?:么)?样|会不会被罚|会被罚|罚款|有什么后果|什么后果|要去哪|去哪(?:里)?办|找谁',
+                r'\bwhat (?:should|do|can|must) (?:i|we) do\b|\bwhat now\b|\bwhat happens\b|\bwhat are the (?:consequences|penalties)\b|'
+                r'\bwill (?:i|we) (?:be fined|get fined|be punished)\b|\bwhere (?:do|should) (?:i|we) go\b|\bwho (?:do|should) (?:i|we) (?:call|contact)\b')
+_FOLLOW_UP_LONGEST = 24  # characters of the normalised text; a longer message asks something of its own
+CARRIED = ('overstay',)  # kinds a follow-up carries from the traveler's previous message
+
+
+def carried(previous, text):
+    """The kinds of CARRIED that a short follow-up ("那我该怎么办", "what should I do now?") takes from the traveler's
+    previous message, when it is about none of the lead kinds itself (S-2 of #2661, #2983; the case of #2894: an
+    overstay said in one message, "what now" asked in the next). Only the previous traveler message counts, and
+    only these kinds: a lead carried into an unrelated question would be the reviewed line said for nothing."""
+    plain = normalize(text).strip()
+    if len(plain) > _FOLLOW_UP_LONGEST or not _FOLLOW_UP.search(plain) or LEAD_KEYS.intersection(recognise(text)):
+        return ()
+    return tuple(kind for kind in recognise(previous) if kind in CARRIED)
+
+
 def recognise(text):
     """The kinds this message is about, in lead order; () for an ordinary travel question."""
     plain = _MIXED.sub(' ', normalize(text))
