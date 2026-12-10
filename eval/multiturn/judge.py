@@ -105,6 +105,13 @@ class FakeJudge:
 # 评委厂商（#2648）。单价：元 / 百万 token（输入, 输出），公开刊例，不算缓存折扣（来源与核对日期同 lab/lib/pricing.ts）。
 # 密钥只读本机钥匙串里的评测专用条目，没有就拒跑，不回落到环境变量或现网密钥。
 USD_CNY = Decimal('7.2')  # 与 lab/lib/pricing.ts 相同
+# 境外评委的评测 Key（JT 2026-12-10 放入钥匙串，总控核对过指纹，reminders 845）。keychain() 读出来对不上就停：
+# 说明条目里放的不是那把评测 Key。换 Key 时同步改这里。只存 sha256 前 12 位。
+EVAL_FINGERPRINTS = {
+    'g2c-anthropic-eval': 'dc32c5aac479',
+    'g2c-openai-eval': '5a8563080fb7',
+}
+
 VENDORS = {
     'dashscope': dict(kind='openai', url='https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
                       keychain=EVAL_DASHSCOPE, default='qwen-max',

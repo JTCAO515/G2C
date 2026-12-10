@@ -1795,15 +1795,16 @@ class OpenAIJudgeTest(unittest.TestCase):
     def test_wrong_fingerprint_stops_instead_of_skipping(self):
         from argparse import Namespace
         from eval.multiturn import keychain as kc
+        from eval.multiturn import judge as judge_lib
         from eval.multiturn.__main__ import make_judge
-        self.assertEqual(kc.EVAL_FINGERPRINTS, {'g2c-anthropic-eval': 'dc32c5aac479',
-                                                'g2c-openai-eval': '5a8563080fb7'})
+        self.assertEqual(judge_lib.EVAL_FINGERPRINTS, {'g2c-anthropic-eval': 'dc32c5aac479',
+                                                       'g2c-openai-eval': '5a8563080fb7'})
         done = type('P', (), {'returncode': 0, 'stdout': 'not-the-eval-key\n'})()
         with patch('eval.multiturn.keychain.subprocess.run', lambda *a, **k: done):
             for judge, model in (('openai', 'gpt-6.2-sol'), ('claude', 'claude-opus-5-5')):
                 with self.assertRaises(SystemExit):
                     make_judge(Namespace(judge=judge, judge_model=model))
-            with patch.dict(kc.EVAL_FINGERPRINTS, {'g2c-openai-eval': kc.fingerprint('not-the-eval-key')}):
+            with patch.dict(judge_lib.EVAL_FINGERPRINTS, {'g2c-openai-eval': kc.fingerprint('not-the-eval-key')}):
                 self.assertEqual(kc.keychain('g2c-openai-eval'), 'not-the-eval-key')
 
     def test_served_model_reaches_row_and_does_not_survive_a_rejudge_by_another_judge(self):
