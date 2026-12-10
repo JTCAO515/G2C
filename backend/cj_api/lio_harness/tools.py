@@ -1,0 +1,176 @@
+"""The tools the new chain's model can call (F-3, #2735): one list in a fixed order, four groups, and for every call
+the model gets wrong a message that says what to send instead, with an example that itself passes the checks.
+
+Step a keeps the six tools of today, defined byte for byte as `real_services.NATIONAL_TOOLS` (a test holds the two
+equal), so the prompt and its cached prefix do not change. Later steps rename them to the high-level tools and add new
+ones here; the intent table (`intents.py`, M line) decides which intent may use which.
+
+Pure: no database, no network. The host side (`cj_api.lio_harness_tools.call`) runs a parsed call on the registered
+operation; this module only defines, groups and checks.
+"""
+from datetime import date
+import json
+
+from .data import ToolResult
+
+
+def _function(name, description, properties, required=None):
+    return dict(type='function', function=dict(name=name, description=description, parameters=dict(
+        type='object', properties=properties, required=list(properties) if required is None else required,
+        additionalProperties=False)))
+
+
+_DATES = dict(start_date=dict(type='string', format='date'), end_date=dict(type='string', format='date'))
+
+# The order is the order the model sees; it never changes within a conversation.
+TOOLS = (
+    _function('place_search', 'Search one POI keyword within the server-confirmed administrative destination.', dict(
+        keyword=dict(type='string', minLength=1, maxLength=256),
+        city=dict(type='string', description='Server-confirmed administrative code.'),
+        page=dict(type='integer', minimum=1, maximum=200), page_size=dict(type='integer', minimum=1, maximum=25))),
+    _function('place_detail', 'Read the detail for a provider POI ID returned by place_search.',
+              dict(provider_id=dict(type='string', minLength=1, maxLength=200))),
+    _function('place_route', 'Estimate a walking/driving route at query time. Copy exact POI IDs and raw GCJ-02 coordinates '
+              'from place results; select the explicit point role. No future guarantee.', dict(
+                  origin_provider_id=dict(type='string'),
+                  origin_coordinate=dict(type='string', description='Exact raw GCJ-02 longitude,latitude string from the chosen point.'),
+                  origin_coordinate_role=dict(type='string', enum=['poi_center', 'entrance', 'exit']),
+                  destination_provider_id=dict(type='string'), destination_coordinate=dict(type='string'),
+                  destination_coordinate_role=dict(type='string', enum=['poi_center', 'entrance', 'exit']),
+                  mode=dict(type='string', enum=['walking', 'driving']))),
+    _function('weather', 'Forecast for the server-confirmed administrative destination and ISO local dates. Returned '
+              'provider dates only; never guaranteed.', dict(_DATES)),
+    _function('fact', 'Quote official NIA page excerpts for China only; eligibility and calendar applicability UNKNOWN.',
+              dict(_DATES)),
+    _function('visitor_fact', "Read reviewed visitor guidance: payment, passport booking, transport, internet or emergency. "
+              "With a server-confirmed city it returns that city's entries; without one, only nationwide entries. This is "
+              "a local maintainer summary, not live policy or eligibility.", dict(
+                  topic=dict(type='string', enum=['payment', 'passport_booking', 'transport', 'internet', 'emergency']),
+                  city=dict(type='string', minLength=1, maxLength=128, description='The server-confirmed city; omit it when '
+                            'no city is confirmed. There is no default city.')), required=['topic']),
+)
+NAMES = tuple(tool['function']['name'] for tool in TOOLS)
+_SCHEMA = {tool['function']['name']: tool['function']['parameters'] for tool in TOOLS}
+
+# Four groups of what a traveler needs (#2735). Every tool is in exactly one; a group may be empty until its tools come.
+GROUPS = {
+    'policy_and_facts': ('fact', 'visitor_fact'),
+    'places_and_routes': ('place_search', 'place_detail', 'place_route'),
+    'intercity': (),
+    'right_now': ('weather',),
+}
+
+# The tools that need the server-confirmed city before they can run.
+CITY_TOOLS = ('place_search', 'place_detail', 'place_route', 'weather')
+
+# One correct call of each tool. Every message below that asks the model to send a call again shows the tool's example;
+# a test parses each example with `parse`, so an example can never be a call that would be refused.
+EXAMPLES = {
+    'place_search': dict(keyword='Yu Garden', city='310000', page=1, page_size=5),
+    'place_detail': dict(provider_id='B0FFFAB6J2'),
+    'place_route': dict(origin_provider_id='B0FFFAB6J2', origin_coordinate='121.492156,31.227252',
+                        origin_coordinate_role='entrance', destination_provider_id='B00155LJ6V',
+                        destination_coordinate='121.490317,31.240018', destination_coordinate_role='poi_center',
+                        mode='walking'),
+    'weather': dict(start_date='2026-12-10', end_date='2026-12-11'),
+    'fact': dict(start_date='2026-12-10', end_date='2026-12-10'),
+    'visitor_fact': dict(topic='payment'),
+}
+# What the example stands for, where a value in it is only a placeholder for one the model must take from elsewhere.
+_EXAMPLE_NOTES = {
+    'place_search': 'city is the confirmed city code from the context',
+    'place_detail': 'provider_id is copied from a place_search result',
+    'place_route': 'the IDs and coordinates are copied from place results',
+    'weather': 'dates are local dates, start not after end',
+    'fact': 'dates are local dates, start not after end',
+    'visitor_fact': 'topic is one of payment, passport_booking, transport, internet, emergency',
+}
+
+
+def example(name):
+    """`name({...})` with the tool's correct example, and what its placeholder values stand for."""
+    return '%s(%s) (%s)' % (name, json.dumps(EXAMPLES[name], ensure_ascii=False, separators=(', ', ': ')),
+                            _EXAMPLE_NOTES[name])
+
+
+def needs_city(name):
+    return ('No destination city is confirmed yet, so %s cannot run. If the answer depends on the city, ask the traveler '
+            'which city in one short question (for example "Which city are you in?"); otherwise answer without this '
+            'lookup.' % name)
+
+
+def bad_arguments(name, problem):
+    return ('%s was not run: %s. Send the call again with exactly the fields its definition lists, for example %s.'
+            % (name, problem, example(name)))
+
+
+def upstream_failed(name):
+    return ('%s failed on the provider side just now and returned nothing. Do not send the same call again. Answer from '
+            'what you have and say what you could not confirm.' % name)
+
+
+def no_results(name):
+    hint = {
+        'place_search': 'Try once more with a shorter or more common keyword (the place name alone, without district or '
+                        'street), or answer without it and say you could not find the place.',
+        'place_detail': 'Search the place again with place_search and use an ID from that result.',
+        'place_route': 'Check that both points came from place results; if they did, answer without a route.',
+        'weather': 'A forecast covers only the next few days; ask for dates within them, or say no forecast is out yet.',
+        'fact': 'Answer without the official excerpt and point the traveler to the National Immigration Administration '
+                '(nia.gov.cn, 12367).',
+        'visitor_fact': 'There is no reviewed guidance on this topic here; answer without it and say what to check where.',
+    }[name]
+    return 'Nothing matched this call of %s. %s' % (name, hint)
+
+
+def _problem(name, value):
+    """Why `value` (the parsed arguments) does not fit the tool's definition, or None when it does."""
+    schema = _SCHEMA[name]
+    if type(value) is not dict:
+        return 'the arguments were not one JSON object'
+    missing = [field for field in schema['required'] if field not in value]
+    if missing:
+        return 'the field%s %s %s missing' % ('s' if len(missing) > 1 else '', ', '.join(missing),
+                                             'are' if len(missing) > 1 else 'is')
+    extra = sorted(set(value) - set(schema['properties']))
+    if extra:
+        return '%s %s not part of this tool' % (', '.join(extra), 'are' if len(extra) > 1 else 'is')
+    for field, rule in schema['properties'].items():
+        if field not in value:
+            continue
+        item = value[field]
+        if rule['type'] == 'string':
+            if type(item) is not str:
+                return '%s must be a string' % field
+            if 'enum' in rule and item not in rule['enum']:
+                return '%s must be one of %s' % (field, ', '.join(rule['enum']))
+            if not rule.get('minLength', 0) <= len(item) <= rule.get('maxLength', len(item)):
+                return '%s must be %s to %s characters' % (field, rule.get('minLength', 0), rule.get('maxLength', len(item)))
+            if rule.get('format') == 'date':
+                try:
+                    date.fromisoformat(item)
+                except ValueError:
+                    return '%s must be a date written YYYY-MM-DD' % field
+        elif rule['type'] == 'integer':
+            if type(item) is not int:
+                return '%s must be a whole number' % field
+            if not rule.get('minimum', item) <= item <= rule.get('maximum', item):
+                return '%s must be from %s to %s' % (field, rule['minimum'], rule['maximum'])
+    if set(_DATES) <= set(value) and value['start_date'] > value['end_date']:
+        return 'start_date is after end_date'
+    return None
+
+
+def parse(call):
+    """The call's arguments as a dict when they fit the tool's definition; otherwise the ToolResult(ok=False) the model
+    reads instead, which names the problem and shows a correct call. A name not in NAMES is the loop's to answer."""
+    if call.name not in _SCHEMA:
+        raise KeyError(call.name)
+    try:
+        value = json.loads(call.arguments or '{}')
+    except (TypeError, ValueError):
+        value = None
+    problem = _problem(call.name, value)
+    if problem is not None:
+        return ToolResult(bad_arguments(call.name, problem), ok=False)
+    return value
