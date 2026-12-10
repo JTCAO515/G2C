@@ -995,6 +995,15 @@ def group_memory_sensitive_count():
 GROUPS.update(memory_sensitive_count=group_memory_sensitive_count)
 
 
+def group_memory_r1a_readback():
+    # #2665: R-1a read-only readback before 0071 (counts only, READ ONLY, refuses an RLS-hidden role).
+    return _fresh_runtime_check('memory_r1a_readback',55896,'cj2665_readback',
+        f'/tmp/cj2665-readback-{os.getpid()}','backend/cj_api/tests/memory_r1a_readback_pg.py')
+
+
+GROUPS.update(memory_r1a_readback=group_memory_r1a_readback)
+
+
 def group_roadbook_cache():
     # #1607: 0064 public place cache: runtime/cleanup boundary, PgRoadbookCache via LocalDatabase, retention, down.
     return _fresh_runtime_check('roadbook_cache',55892,'cj1607_roadbook',
