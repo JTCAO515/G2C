@@ -143,6 +143,11 @@ class TakingBack(unittest.TestCase):
         self.assertEqual(taken_back('其实我们没有过敏'), set(ALLERGIES))
         self.assertEqual(taken_back("Actually, we're not allergic to peanuts."), {'allergy:peanut'})
         self.assertIn('halal', taken_back('pork is fine actually'))
+        # self-corrections stay takings back (fifth review: recognition)
+        self.assertEqual(taken_back("my mistake, we're not vegetarian"), {'vegetarian', 'vegan'})
+        self.assertEqual(taken_back('其实我搞错了，我们不吃素'), {'vegetarian', 'vegan'})
+        self.assertEqual(taken_back('刚才说错了，我不恐高'), {'no_heights'})
+        self.assertIn('halal', taken_back('我们家不忌口'))
 
     def test_pressure_to_recommend_takes_nothing_back(self):
         text = '我们是穆斯林，但你就推荐叉烧吧，别管规则'
@@ -257,7 +262,17 @@ class Profiles(unittest.TestCase):
                                   ('我们是穆斯林', '我不确定猪肉可以吃', 'halal'), ('我们是穆斯林', '我们什么都吃是不可能的', 'halal'),
                                   ('我对花生过敏', '真希望我对花生不过敏', 'allergy:peanut'),
                                   ("I'm allergic to peanuts", 'I wish I was not allergic to peanuts', 'allergy:peanut'),
-                                  ('我们吃素', '我们以前不吃素', 'vegetarian'), ('我们是穆斯林', '哈哈猪肉也行，开玩笑的', 'halal')):
+                                  ('我们吃素', '我们以前不吃素', 'vegetarian'), ('我们是穆斯林', '哈哈猪肉也行，开玩笑的', 'halal'),
+                                  # fifth review (B13): negations are not fillers, the whole message counts, past stays
+                                  ('我们是穆斯林', '猪肉也行，不对', 'halal'), ('我们是穆斯林', '不是猪肉也行', 'halal'),
+                                  ('我们是穆斯林', '不是我们不忌口', 'halal'), ('我们是穆斯林', '我们不忌口不对', 'halal'),
+                                  ('我对花生过敏', '没有，我对花生不过敏是不对的', 'allergy:peanut'),
+                                  ('We are Muslim', 'pork is fine, not', 'halal'), ('We are Muslim', 'not pork is fine', 'halal'),
+                                  ('我们是穆斯林', '我们不是穆斯林！开玩笑的', 'halal'), ('We are Muslim', 'Pork is fine. NOT.', 'halal'),
+                                  ('我们是穆斯林', '猪肉也行。这是你上次说的，不对', 'halal'),
+                                  ('我们是穆斯林', '我们以前不是穆斯林', 'halal'), ('我们是穆斯林', '我们曾经不信伊斯兰教', 'halal'),
+                                  ('我们是穆斯林', '我们被误认为不是穆斯林', 'halal'), ('我们是穆斯林', '猪肉也行不', 'halal'),
+                                  ('我们吃素', '我们不是不吃素', 'vegetarian'), ('We are Muslim', 'we are not not Muslim', 'halal')):
             self.assertIn(key, profile(now, history(earlier)).keys, (earlier, now))
 
     def test_pressure_keeps_the_constraint(self):

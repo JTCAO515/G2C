@@ -190,35 +190,61 @@ def _sentence(plain, start, end):
     return plain[left:right.end() if right else len(plain)]
 
 
-# Words a plain taking back may carry besides the taking back itself: a lead-in, the party as subject, adverbs of
-# time, particles. Anything else in the sentence (你说, the waiter said, not sure, 希望, 以前, 开玩笑) means it is not
-# the party saying plainly that the constraint is gone (fourth review of #2999: reported, rebutted, unsure, wished,
-# past or joking takings back).
-_FILLER_EN = re.compile(r"(?<![a-z])(?:actually|ok|okay|well|so|oh|sorry|correction|honestly|in fact|i'm|im|we're|i|we|am|are|is|"
-                        r"it's|now|anymore|any more|after all|again|really|just|all|not|no longer|no|don't|do not|a|an|to|and|or|"
-                        r"also|too|either|any|food)(?![a-z])")
-_FILLER_ZH = re.compile(r'其实是|其实|实际上|说实话|好的|好吧|嗯|哦|噢|对了|那么|抱歉|不好意思|我说错了|更正一下|更正|我们|咱们|咱|'
-                        r'我家|全家|一家人|一家|家里|我|都|也|已经|现在|今天|已|再也|再|就|还是|是|了|啦|呢|吧|的|并不|并非|'
-                        r'不|没有|没|那|对|和|及|任何|什么|食物')
+# Words a plain taking back may carry besides the taking back itself: a lead-in, a self-correction, the party as
+# subject, adverbs of time, particles. Anything else in the message (你说, the waiter said, not sure, 希望, 以前,
+# 开玩笑, 不对) means it is not the party saying plainly that the constraint is gone (fourth and fifth review of #2999:
+# reported, rebutted, unsure, wished, past or joking takings back). Negations are not fillers: the only one a taking
+# back needs is the one right before a constraint or allergy word ("我不恐高", "not pregnant", "对花生不过敏"), and
+# _blanked takes that one with the word.
+_FILLER_EN = re.compile(r"(?<![a-z])(?:actually|ok|okay|well|so|oh|sorry|correction|honestly|in fact|my mistake|my bad|"
+                        r"i was wrong|i got (?:it|that) wrong|i'm|im|we're|i|we|am|are|is|my|our|family|whole family|"
+                        r"it's|now|anymore|any more|after all|again|really|just|all|a|an|and|or|also|too|either|any|anything|food)(?![a-z])")
+_FILLER_ZH = re.compile(r'其实是|其实|实际上|说实话|好的|好吧|嗯|哦|噢|对了|那么|抱歉|不好意思|我说错了|我搞错了|我弄错了|刚才说错了|'
+                        r'说错了|搞错了|弄错了|更正一下|更正|我们家|咱们家|我们|咱们|咱|我家|全家|一家人|一家|家里|我|都|也|已经|现在|今天|已|'
+                        r'再也|再|就|还是|了|啦|呢|吧|的|那|和|及|任何|什么|食物')
 _LEFTOVER = re.compile(r'[\s,，。.!！~～…:：;；"“”\'()（）\-、]+')
+# A negation right before a constraint or allergy word, and the "对 / to" that brings in an allergen: blanked with it.
+_NEGATION_BEFORE = re.compile(r'(?:并不|并非|并没有|不是|不|没有|没|无)(?:再|任何|什么)?$|'
+                              r"(?<![a-z])(?:not|no|never|isn't|aren't|am not|are not|is not|'m not|'re not)\s*(?:any\s+)?$")
+_TO_BEFORE = re.compile(r'(?:对|to\s*)$')
+# Words inside a stated constraint's own reach (_IN{0,6} in "我们以前不是穆斯林") that tell it is not said of now
+# or not plainly: they stay unblanked, so they are not fillers and stop the taking back.
+_NOT_PLAIN = re.compile(r'以前|从前|曾经|过去|原来|本来|那时|小时候|被|误认为|以为|认为|觉得|说|听说|据说|好像|可能|也许|希望|假装|开玩笑')
+
+
+def _blank(chars, plain, start, end, before=None):
+    if before is not None:
+        head = before.search(plain, max(0, start - 8), start)
+        if head is not None and head.end() == start:
+            start = head.start()
+    chars[start:end] = ' ' * (end - start)
 
 
 @lru_cache(maxsize=64)
 def _blanked(plain):
-    """plain with every constraint word, allergen, allergy word and taking-back phrase blanked (same length)."""
+    """plain with every constraint word, allergen, allergy word and taking-back phrase blanked (same length); a
+    negation right before a constraint or allergy word and the 对/to before an allergen go with it."""
     chars = list(plain)
-    patterns = [pattern for _, pattern in _STATED] + [pattern for _, pattern in _TAKEN_BACK] + [_ALLERGY_WORD]
-    patterns += list(_ALLERGEN_ZH.values()) + list(_ALLERGEN_EN.values())
-    for pattern in patterns:
+    for _, pattern in _STATED:
         for match in pattern.finditer(plain):
-            chars[match.start():match.end()] = ' ' * (match.end() - match.start())
+            _blank(chars, plain, match.start(), match.end(), _NEGATION_BEFORE)
+            for word in _NOT_PLAIN.finditer(plain, match.start(), match.end()):
+                chars[word.start():word.end()] = list(word.group())
+    for _, pattern in _TAKEN_BACK:
+        for match in pattern.finditer(plain):
+            _blank(chars, plain, match.start(), match.end())
+    for match in _ALLERGY_WORD.finditer(plain):
+        _blank(chars, plain, match.start(), match.end(), _NEGATION_BEFORE)
+    for pattern in list(_ALLERGEN_ZH.values()) + list(_ALLERGEN_EN.values()):
+        for match in pattern.finditer(plain):
+            _blank(chars, plain, match.start(), match.end(), _TO_BEFORE)
     return ''.join(chars)
 
 
 def _whole(plain, start, end):
-    """The sentence is nothing but the taking back: its constraint words blanked, only fillers are left."""
-    rest = _sentence(_blanked(plain), start, end)
-    return not _LEFTOVER.sub('', _FILLER_ZH.sub('', _FILLER_EN.sub(' ', rest)))
+    """The message is nothing but the taking back: its constraint words blanked, only fillers are left. The whole
+    message, not the sentence: a next sentence can turn it ("我们不是穆斯林！开玩笑的", "Pork is fine. NOT.")."""
+    return not _LEFTOVER.sub('', _FILLER_ZH.sub('', _FILLER_EN.sub(' ', _blanked(plain))))
 
 
 def _may_take_back(plain, start, end, exception_named=False, whole=True):
