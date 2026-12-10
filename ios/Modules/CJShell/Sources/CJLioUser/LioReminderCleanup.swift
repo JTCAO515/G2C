@@ -38,8 +38,20 @@ extension LioAttractionReminderPurge {
 
     /// Sign-out: this account's reminders, waiting and shown, then read back. Another account's and the ones from
     /// before #1922 stay (they may be another traveler's on a shared phone; deletion removes them).
-    public static func signOut(account: String, in center: any LioReminderNotifications) async throws {
+    public static func signOut(account: String, in center: any LioReminderNotifications,
+                               defaults: UserDefaults = .standard) async throws {
+        // The notifications first: were the ledger forgotten while they stayed, a later read would take the ones the
+        // server set for the traveler's own. The ledger goes whatever happens: it belongs to an account signing out.
+        defer { forgetServerRecords(account: account, defaults: defaults) }
         try await purge(of: LioAttractionReminderScope(account: account), in: center)
+    }
+
+    /// The account's ledger of server-set notifications and its choices on the reminder cards (A-1 review 3). The
+    /// notifications themselves go with the account's prefix.
+    public static func forgetServerRecords(account: String, defaults: UserDefaults = .standard) {
+        let scope = LioAttractionReminderScope(account: account)
+        LioServerReminderLedger(defaults: defaults, scope: scope).clear()
+        LioReminderCardChoices(defaults: defaults, scope: scope).clear()
     }
 }
 

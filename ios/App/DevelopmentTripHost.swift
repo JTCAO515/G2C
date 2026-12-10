@@ -2108,6 +2108,7 @@ private func developmentCleanupHash(_ value: Data) -> String {
                 let reminders = LioAttractionReminderScope(account: scope.account.uuidString)
                 try LioAttractionReminderPurge.erase(reminderSnapshot, of: reminders, in: LioSystemReminderNotifications())
                 reminderSnapshot = reminderSnapshot?.withoutSightReminders(of: reminders)
+                LioAttractionReminderPurge.forgetServerRecords(account: scope.account.uuidString)
                 // A-8 (#2852): and the sight booking reminders set before #1922, which carry no account segment.
                 // Notifications on this phone only.
                 try LioAttractionReminderPurge.eraseLegacy(reminderSnapshot, in: LioSystemReminderNotifications())
