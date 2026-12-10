@@ -986,6 +986,28 @@ class Boundaries(unittest.TestCase):
         self.assertEqual(len(self.sent),1)
         self.assertEqual(self.budget.inspect()[0]['state'],'RECEIVED')
 
+    def test_optional_intake_binds_only_its_own_national_scope(self):
+        # #2657 PR-C retired the first-generation test that carried this isolation check.
+        from cj_api.local_app import ISSUER,scope_for
+        from cj_api.local_lio_national import intake_prompt
+        own,admitted='m4-synthetic-intake-own','m4-synthetic-intake-not-national'
+        provider=self.provider(sse());subjects=frozenset({own,admitted})
+        tools=RealTools(RealServices(provider,KEY,subjects,demo_subjects=subjects,national_subjects=frozenset({own})))
+        turns=(SimpleNamespace(text='Plan a trip to Shanghai.',question_day=date(2026,11,12)),)
+        prepared=tools.registrations['model.lio_intake.9'].prepare_input((
+            [dict(role='user',content='Plan a trip to Shanghai.')],intake_prompt('en',turns),provider,0))
+        def operation(subject):
+            return SimpleNamespace(binding=SimpleNamespace(scope=scope_for(ISSUER,subject)),
+                                   command=SimpleNamespace(attempt_id='intake-'+subject))
+        with self.assertRaisesRegex(BudgetUnknown,'subject not admitted'):
+            prepared.bind_operation(operation('m4-synthetic-foreign'),lambda:True)
+        with self.assertRaisesRegex(BudgetUnknown,'national tools not enabled'):
+            prepared.bind_operation(operation(admitted),lambda:True)
+        self.assertEqual(self.sent,[])
+        self.assertEqual(self.budget.inspect(),[])
+        self.assertTrue(''.join(prepared.bind_operation(operation(own),lambda:True)()))
+        self.assertEqual(len(self.sent),1)
+
 
     def test_national_tools_bind_actual_city_and_leave_the_legacy_query_unchanged(self):
         from cj_api.lio_city import CityReference
