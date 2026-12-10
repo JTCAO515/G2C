@@ -9,7 +9,7 @@ import stat
 
 from cj_api.local_account_admission_v2 import account_checker_for
 from cj_api.plugin_tools import PluginCalls, PluginError
-from cj_api.qweather_tools import QWeather, register_weather
+from cj_api.qweather_tools import MonthlyCap, QWeather, register_weather
 from cj_api.travel_provider import SupplierPaymentRequired
 from cj_api.lio_transport import TransportService, register_transport
 from cj_api.variflight_tools import VariFlight, register_flights
@@ -120,18 +120,23 @@ def register_runtime_travel(app, auth, database, *, config_path=CONFIG, state=ST
     if host and weather_key:
         try:
             calls = _state(state / 'weather.sqlite')
-            service = GuardedTravel(QWeather(host, weather_key), state / 'weather.payment-hold')
-            register_weather(app, service=service, checker=admitted(), internal=roster, calls=calls)
-            # A-4 (#2848): the trip reminder read asks the same client, behind the same payment hold, counted in
-            # the same weather.sqlite against its own cap for the month (cj_trip.reminder_weather).
-            from cj_trip.local_reminder_read import register_weather_alerts
-            from cj_trip.reminder_weather import WeatherAlerts
-            register_weather_alerts(app, WeatherAlerts(service, calls))
+            # A-4 (#2848, M4 item 15): every QWeather call, the relay's and the trip reminder's, counts against one
+            # cap for the month in weather.sqlite (MonthlyCap), behind the one payment hold.
+            service = MonthlyCap(GuardedTravel(QWeather(host, weather_key), state / 'weather.payment-hold'), calls)
+            weather_checker = admitted()
         except (OSError, ValueError):
             LOGGER.warning('travel_provider_unavailable provider=%s', 'weather')
-            register_weather(app)
+            service = None
     else:
+        service = None
+    if service is None:
         register_weather(app)
+    else:
+        register_weather(app, service=service, checker=weather_checker, internal=roster, calls=calls)
+        # The trip reminder read asks the same service (cj_trip.reminder_weather); absent, it has no weather alerts.
+        from cj_trip.local_reminder_read import register_weather_alerts
+        from cj_trip.reminder_weather import WeatherAlerts
+        register_weather_alerts(app, WeatherAlerts(service))
 
     # Flights and the transport route's flight mode share one VariFlight client, one per-account counter
     # (`flights.sqlite`, the FLIGHTS.1 operation name: 50 a day together, M4 item 14) and one payment hold:

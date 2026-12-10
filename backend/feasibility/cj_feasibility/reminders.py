@@ -24,8 +24,11 @@ Kinds computed here:
 
 * `weather_alert` (A-4 #2848): an official weather alert in force on a trip day from today to two days ahead, at a
   place of that day's items. Only colour yellow or above (yellow, amber, orange, red, purple, black: blue and the
-  rest, or no colour, give nothing) and only the ten kinds of the plan (`ALERT_EVENTS`, QWeather's China event codes);
-  a cancelled alert, one without an expiry, or one that ends before the day gives nothing. Ordinary rain or cold
+  rest, or no colour, give nothing) and only the ten kinds of the plan (`ALERT_EVENTS`, QWeather's China event codes).
+  The newest word on a kind decides: an alert another one supersedes (an update or a cancellation names it) is dropped
+  first; then, of the alerts of one kind in force on the day, only the newest is weighed, so a yellow alert updated to
+  blue, or cancelled, gives nothing. A cancellation, an alert without an expiry, or one that ends before the day gives
+  nothing. Ordinary rain or cold
   gives nothing (#974). The alerts come through `alerts(point) -> tuple[Alert] | None` for the points
   `weather_points` lists (the caller queries them before calling `triggers`); None is "no data" and gives nothing.
   A card only (`fire_at` null, level `ask`): weather is not scheduled as a notification (section 4 of the plan).
@@ -101,6 +104,7 @@ class Alert:
     issued_at: datetime
     starts_at: datetime | None  # onset, else effective
     expires_at: datetime | None
+    supersedes: tuple = ()  # the ids of the alerts this update or cancellation replaces
 
 
 @dataclass(frozen=True)
@@ -342,12 +346,21 @@ def _weather(trip_id, document, alerts, now):
         found = alerts(point)
         if not found:
             continue
+        found = [alert for alert in found if type(alert) is Alert]
+        replaced = {old for alert in found for old in alert.supersedes}
+        newest = {}
         for alert in sorted(found, key=lambda a: a.issued_at, reverse=True):
-            if (type(alert) is not Alert or alert.message_type == 'cancel' or alert.color not in ALERT_COLORS
-                    or alert.event_code not in ALERT_EVENTS or alert.expires_at is None):
+            if alert.id in replaced or alert.event_code in newest:
                 continue
             start = alert.starts_at or alert.issued_at
-            if not (start <= _end_of(day) and alert.expires_at > _midnight(day) and alert.expires_at > now):
+            # A cancellation is the newest word on its kind whatever its own (one hour) validity says.
+            if (alert.message_type != 'cancel' and alert.expires_at is not None
+                    and not (start <= _end_of(day) and alert.expires_at > _midnight(day))):
+                continue
+            newest[alert.event_code] = alert
+        for alert in newest.values():
+            if (alert.message_type == 'cancel' or alert.color not in ALERT_COLORS
+                    or alert.event_code not in ALERT_EVENTS or alert.expires_at is None or alert.expires_at <= now):
                 continue
             out.append(Trigger(
                 'weather_alert', trip_id, item_id, f'{alert.event_code}@{point}', day, None,

@@ -1,6 +1,8 @@
 """Project-scoped QWeather observations, forecasts, and official alerts."""
 
 from datetime import datetime
+import logging
+from threading import Lock
 from math import isfinite
 import re
 from time import monotonic
@@ -22,6 +24,7 @@ CITY_POINTS = {'beijing': (39.90, 116.41), 'chengdu': (30.57, 104.07), 'shanghai
 PATHS = {'current': '/weather/v1/current', 'hourly': '/weather/v1/hourly',
          'daily': '/weather/v1/daily', 'alerts': '/weatheralert/v1/current'}
 ATTRIBUTION = 'https://www.qweather.com/'
+_audit = logging.getLogger('cj_usage.audit')
 
 
 class WeatherInput(WireModel):
@@ -106,6 +109,11 @@ def _alert(row):
         out['expires_at'] = _when(row['expireTime'])
     if row.get('messageType'):
         out['message_type'] = _text(row['messageType']['code'])
+        replaced = row['messageType'].get('supersedes')
+        if type(replaced) is list and replaced:
+            if len(replaced) > 50:
+                raise ValueError('too many superseded alerts')
+            out['supersedes'] = [_text(old, 80) for old in replaced]
     # A-4 (#2848): what the trip reminder needs to weigh an alert (colour, kind, start); absent upstream, absent here.
     if type(row.get('color')) is dict and row['color'].get('code'):
         out['color'] = _text(row['color']['code'], 20)
@@ -171,6 +179,46 @@ class QWeather:
             raise PluginError(504, 'supplier_timeout') from None
         except (httpx.HTTPError, AttributeError, KeyError, TypeError, ValueError, RecursionError):
             raise PluginError(502, 'supplier_unavailable') from None
+
+
+class MonthlyCap:
+    """A-4 (#2848, M4 item 15: ¥0): one cap on every QWeather call of the service in a Beijing month, the weather relay's
+    and the trip reminder's together. QWeather bills after use and does not stop when the free 50,000 a month are
+    used, so the count (`PluginCalls.reserve_month`, kept in the relay's weather.sqlite) is committed right before each
+    call is sent (`qweather:dispatch`), after the account's own count; at the cap nothing is sent (429 quota_exceeded)
+    and one audit line says so for the month. Every call logs the month's count; `month_usage(OPERATION)` reads it."""
+    OPERATION = 'qweather:month'
+    LIMIT = 40_000
+
+    def __init__(self, service, calls, *, limit=LIMIT):
+        if type(limit) is not int or limit < 1:
+            raise ValueError('positive monthly limit required')
+        self.service, self.calls, self.limit = service, calls, limit
+        self._capped = None
+        self._lock = Lock()
+
+    def query(self, request, reserve):
+        def counted(operation_path, operation_limit):
+            reserve(operation_path, operation_limit)
+            if operation_path == 'qweather:dispatch':
+                self._reserve_month()
+        return self.service.query(request, counted)
+
+    def month_usage(self):
+        return self.calls.month_usage(self.OPERATION)
+
+    def _reserve_month(self):
+        try:
+            month, used = self.calls.reserve_month(self.OPERATION, self.limit)
+        except PluginError as error:
+            if error.code == 'quota_exceeded':
+                month, used = self.calls.month_usage(self.OPERATION)
+                with self._lock:
+                    first, self._capped = self._capped != month, month
+                if first:
+                    _audit.warning('QWEATHER_MONTH_CAP month=%s used=%d limit=%d', month, used, self.limit)
+            raise
+        _audit.info('QWEATHER_MONTH month=%s used=%d limit=%d', month, used, self.limit)
 
 
 def register_weather(app, *, service=None, checker=None, internal=frozenset(), calls=None):

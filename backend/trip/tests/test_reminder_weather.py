@@ -9,6 +9,7 @@ from datetime import datetime, timedelta
 import json
 import os
 from pathlib import Path
+import sqlite3
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -17,7 +18,7 @@ from fastapi.testclient import TestClient
 
 from cj_api.app import create_app
 from cj_api.plugin_tools import PluginCalls, PluginError
-from cj_api.qweather_tools import _project
+from cj_api.qweather_tools import MonthlyCap, _project
 from cj_feasibility import reminders
 from cj_trip import local_reminder_read as route
 from cj_trip import reminder_weather
@@ -95,7 +96,7 @@ class Rules(unittest.TestCase):
         for color, kept in (('yellow', 1), ('orange', 1), ('red', 1), ('amber', 1), ('blue', 0), ('white', 0), (None, 0)):
             one = reminders.Alert(**{**yellow.__dict__, 'color': color})
             self.assertEqual(len(weather(rich('2026-12-11'), {POINT: (one,)}.get)), kept, color)
-        fire = reminders.Alert(**{**yellow.__dict__, 'event_code': '1021', 'event_name': '森林火险'})
+        fire = reminders.Alert(**{**yellow.__dict__, 'event_code': '1021', 'event_name': '不在十类之内'})
         self.assertEqual(weather(rich('2026-12-11'), {POINT: (fire,)}.get), ())
         self.assertEqual(sorted(reminders.ALERT_EVENTS.values()), sorted({
             'typhoon', 'rainstorm', 'snowstorm', 'cold_wave', 'gale', 'sandstorm', 'sand_dust', 'high_temperature',
@@ -116,6 +117,36 @@ class Rules(unittest.TestCase):
             item['place']['coordinate'].update(latitude=f'{30 + n}.04', longitude='104.06')
             content['items'].append(item)
         self.assertEqual(reminders.weather_points(content, NOW), tuple(f'{30 + n}.0,104.1' for n in range(6)))
+        yellow, = alerts('yellow_rainstorm')
+        everywhere = lambda point: (reminders.Alert(**{**yellow.__dict__, 'starts_at': NOW}),)
+        found = weather(content, everywhere)
+        self.assertEqual([t.item_id for t in found], [f'item-{n}' for n in range(6)])   # the seventh is not asked
+
+    def test_a_cancellation_or_a_downgrade_of_the_alert_withdraws_its_card(self):
+        """Review P1: the newest word on a kind decides, before colour and cancellation are weighed."""
+        yellow, = alerts('yellow_rainstorm')
+        cancel, = alerts('cancelled')   # supersedes yellow
+        self.assertEqual(cancel.supersedes, (yellow.id,))
+        self.assertEqual(weather(rich('2026-12-11'), {POINT: (yellow, cancel)}.get), ())
+        unnamed = reminders.Alert(**{**cancel.__dict__, 'supersedes': ()})   # a cancellation naming nothing
+        self.assertEqual(weather(rich('2026-12-11'), {POINT: (yellow, unnamed)}.get), ())
+        blue = reminders.Alert(**{**yellow.__dict__, 'id': 'downgraded', 'message_type': 'update', 'color': 'blue',
+                                  'supersedes': (yellow.id,), 'issued_at': yellow.issued_at + timedelta(hours=1)})
+        self.assertEqual(weather(rich('2026-12-11'), {POINT: (yellow, blue)}.get), ())
+        blue_unnamed = reminders.Alert(**{**blue.__dict__, 'supersedes': ()})
+        self.assertEqual(weather(rich('2026-12-11'), {POINT: (yellow, blue_unnamed)}.get), ())
+
+    def test_another_kind_or_an_older_alert_on_another_day_stands(self):
+        yellow, = alerts('yellow_rainstorm')   # 12-11 06:00 to 12-12 08:00
+        gale = reminders.Alert(**{**yellow.__dict__, 'id': 'gale', 'event_code': '1006', 'event_name': '大风',
+                                  'color': 'blue', 'issued_at': yellow.issued_at + timedelta(hours=1)})
+        self.assertEqual(len(weather(rich('2026-12-11'), {POINT: (yellow, gale)}.get)), 1)
+        later = reminders.Alert(**{**yellow.__dict__, 'id': 'later', 'color': 'blue',
+                                   'issued_at': yellow.issued_at + timedelta(hours=1),
+                                   'starts_at': datetime.fromisoformat('2026-12-13T00:00+08:00'),
+                                   'expires_at': datetime.fromisoformat('2026-12-13T12:00+08:00')})
+        found = weather(rich('2026-12-11'), {POINT: (yellow, later)}.get)   # a later blue on 12-13 leaves 12-11
+        self.assertEqual([dict(t.facts)['alert_id'] for t in found], [yellow.id])
 
     def test_an_update_and_the_alert_it_replaces_are_one_card(self):
         yellow, = alerts('yellow_rainstorm')
@@ -142,12 +173,13 @@ class Projection(unittest.TestCase):
 
 
 class FakeService:
+    """The QWeather client's order: the count first (`qweather:dispatch`), then the request is sent."""
     def __init__(self, case='yellow_rainstorm', error=None):
         self.case, self.error, self.requests = case, error, []
 
     def query(self, request, reserve):
-        self.requests.append((request.kind, request.language, request.coordinates()))
         reserve('qweather:dispatch', None)
+        self.requests.append((request.kind, request.language, request.coordinates()))
         if self.error is not None:
             raise self.error
         return _project('alerts', REPLIES[self.case])
@@ -163,9 +195,9 @@ class CostGuard(unittest.TestCase):
     def tearDown(self):
         self.directory.cleanup()
 
-    def test_the_cap_is_forty_thousand_a_month_for_the_whole_service(self):
-        self.assertEqual(reminder_weather.MONTHLY_LIMIT, 40_000)
-        self.assertEqual(reminder_weather.CACHE_SECONDS, 6 * 3600)
+    def test_the_cap_is_forty_thousand_a_month_and_the_cache_six_hours(self):
+        self.assertEqual(MonthlyCap.LIMIT, 40_000)
+        self.assertEqual((reminder_weather.CACHE_SECONDS, reminder_weather.FAILURE_SECONDS), (6 * 3600, 300))
 
     def test_counts_survive_a_new_counter_and_a_new_month_starts_at_zero(self):
         self.assertEqual(self.calls.month_usage('op'), ('2026-12', 0))
@@ -179,36 +211,51 @@ class CostGuard(unittest.TestCase):
         self.assertEqual(self.calls.reserve_month('op', 2), ('2027-01', 1))
         self.assertEqual(self.calls.month_usage('other'), ('2027-01', 0))
 
+    def test_the_month_table_is_made_in_an_existing_private_file_and_never_makes_one(self):
+        sqlite3.connect(self.path).close()   # the relay's weather.sqlite exists (deploy makes it, 0600)
+        existing = PluginCalls(self.path, clock=lambda: self.month, require_existing=True)
+        self.assertEqual(existing.reserve_month('op', 5), ('2026-12', 1))
+        missing = PluginCalls(self.path + '-absent', clock=lambda: self.month, require_existing=True)
+        with self.assertRaises(PluginError) as raised:
+            missing.reserve_month('op', 5)
+        self.assertEqual(raised.exception.status, 503)
+        self.assertFalse(os.path.exists(self.path + '-absent'))
+
     def test_a_point_is_asked_once_in_six_hours_for_everyone(self):
         clock = [0.0]
         service = FakeService()
-        source = WeatherAlerts(service, self.calls, clock=lambda: clock[0])
+        source = WeatherAlerts(MonthlyCap(service, self.calls), clock=lambda: clock[0])
         with self.assertLogs('cj_usage.audit', 'INFO') as logged:
             first = source.lookup((POINT,))[POINT]
             again = source.lookup((POINT,))[POINT]
         self.assertEqual(first, again)
         self.assertEqual(service.requests, [('alerts', 'zh', ('39.90', '116.30'))])
-        self.assertEqual(logged.output, ['INFO:cj_usage.audit:REMINDER_WEATHER_ALERTS month=2026-12 used=1 limit=40000'])
+        self.assertEqual(logged.output, ['INFO:cj_usage.audit:QWEATHER_MONTH month=2026-12 used=1 limit=40000'])
         clock[0] = 6 * 3600 + 1
         source.lookup((POINT,))
         self.assertEqual(len(service.requests), 2)
-        self.assertEqual(self.calls.month_usage(reminder_weather.OPERATION), ('2026-12', 2))
+        self.assertEqual(self.calls.month_usage(MonthlyCap.OPERATION), ('2026-12', 2))
 
-    def test_at_the_cap_no_alert_is_asked_and_one_line_says_so(self):
+    def test_at_the_cap_nothing_is_sent_and_one_line_says_so(self):
         service = FakeService()
-        source = WeatherAlerts(service, self.calls, limit=1)
+        source = WeatherAlerts(MonthlyCap(service, self.calls, limit=1))
         with self.assertLogs('cj_usage.audit', 'INFO') as logged:
             found = source.lookup(('30.6,104.1', '31.2,121.5', '39.9,116.4'))
         self.assertIsNotNone(found['30.6,104.1'])
         self.assertEqual((found['31.2,121.5'], found['39.9,116.4']), (None, None))
+        self.assertEqual(len(service.requests), 1)   # nothing sent over the cap
         self.assertEqual([line for line in logged.output if 'CAP' in line],
-                         ['WARNING:cj_usage.audit:REMINDER_WEATHER_ALERTS_CAP month=2026-12 used=1 limit=1'])
+                         ['WARNING:cj_usage.audit:QWEATHER_MONTH_CAP month=2026-12 used=1 limit=1'])
 
-    def test_a_failed_call_is_no_data_and_not_kept(self):
+    def test_a_failure_is_no_data_kept_five_minutes(self):
+        clock = [0.0]
         service = FakeService(error=PluginError(502, 'supplier_unavailable'))
-        source = WeatherAlerts(service, self.calls)
+        source = WeatherAlerts(MonthlyCap(service, self.calls), clock=lambda: clock[0])
         self.assertIsNone(source.lookup((POINT,))[POINT])
         service.error = None
+        self.assertIsNone(source.lookup((POINT,))[POINT])   # an outage does not spend the month
+        self.assertEqual(len(service.requests), 1)
+        clock[0] = 301
         self.assertEqual(len(source.lookup((POINT,))[POINT]), 1)
         self.assertEqual(len(service.requests), 2)
 
