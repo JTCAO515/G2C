@@ -40,9 +40,9 @@ struct LioReminderFollowupTests {
     }
 
     @Test func theConfirmationNamesHowMany() {
-        #expect(LioReminderCardWords.muteMessage(1, language: .english) == "This also cancels 1 reminder you set.")
-        #expect(LioReminderCardWords.muteMessage(2, language: .english) == "This also cancels 2 reminders you set.")
-        #expect(LioReminderCardWords.muteMessage(2, language: .chinese) == "会一起取消你设的 2 条提醒。")
+        #expect(LioReminderCardWords.muteMessage(1, language: .english) == "This also cancels 1 reminder you set. You can turn this kind back on in Reminders; cancelled reminders need to be set again.")
+        #expect(LioReminderCardWords.muteMessage(2, language: .english) == "This also cancels 2 reminders you set. You can turn this kind back on in Reminders; cancelled reminders need to be set again.")
+        #expect(LioReminderCardWords.muteMessage(2, language: .chinese) == "会一起取消你设的 2 条提醒。之后可以在「提醒」设置里重新打开，已取消的需要重新设置。")
     }
 
     /// A centre whose removal of one identifier is slow: a sync stopped between reading the ledger and saving it.
@@ -111,5 +111,83 @@ struct LioReminderFollowupTests {
             .refresh(client: client, scope: scope, profile: profile, language: .english, now: now, rules: rules)
         #expect(!center.pending.contains(old), "the refresh did sync: a countdown for another date went")
         #expect(Set(waiting).isSubset(of: center.pending))
+    }
+}
+
+/// #2852: a `weather_alert` record (A-4 #2848) is a card with the official words, its level written out, and no
+/// notification.
+@MainActor
+struct LioReminderWeatherTests {
+    private let scope = LioAttractionReminderScope(account: "6F1B0C52-4F2E-4C58-9E57-0C1B8E6A7D01")
+    private var now: Date { LioAttractionBookingRule.day("2026-12-10")! }
+
+    private func warning(headline: String = "北京市气象台发布暴雨黄色预警信号") throws -> LioReminderTrigger {
+        var record = LioServerReminderTests.record(kind: "weather_alert", key: "1003@39.9,116.3", day: "2026-12-11",
+                                                   fire: nil, proposal: ["review_change", "dismiss", "mute_kind"])
+        record["facts"] = ["event": "rainstorm", "color": "yellow", "headline": headline]
+        record["sources"] = [["title": "北京市气象台", "url": "https://www.qweather.com/", "checked_at": "2026-12-10"]]
+        return try #require(LioReminderTrigger(record: record))
+    }
+
+    @Test func theWarningIsWordedWithItsLevelAndSource() throws {
+        let trigger = try warning()
+        let words = LioReminderCardWords(trigger: trigger, language: .chinese, now: now)
+        #expect(words.title == "黄色暴雨预警 · 12月11日")
+        #expect(words.detail.contains("北京市气象台发布暴雨黄色预警信号") && words.detail.contains("北京市气象台发布（经和风天气）。出发前请再看一眼最新预警。"))
+        let english = LioReminderCardWords(trigger: trigger, language: .english, now: now)
+        #expect(english.title == "Yellow rainstorm warning · 11 Dec")
+        #expect(english.detail.contains("via QWeather"))
+        let draft = try #require(trigger.weather).draft(day: trigger.day, language: .chinese)
+        #expect(draft.contains("12月11日") && draft.contains("暴雨黄色预警信号"))
+    }
+
+    @Test func theWarningShowsAsACardSetsNoNotificationAndGoesWhenTheKindIsOff() async throws {
+        let defaults = UserDefaults(suiteName: "g2c.reminder-weather.\(UUID().uuidString)")!
+        let center = SharedFakeNotificationCenter()
+        let record = try warning()
+        let tripID = try #require(record.tripID)
+        let body = try JSONSerialization.data(withJSONObject: [
+            "version": "TRIP-REMINDERS.1", "request_id": "r", "trip_id": tripID, "trip_version": 1,
+            "triggers": [record.jsonObject()],
+        ])
+        let client = LioTripReminderClient(baseURL: URL(string: "https://api-beta.go2china.space")!, isCurrent: { true },
+                                           bearer: { "t" }) { request in
+            (body, HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+        }
+        var profile = LioTravelProfile()
+        profile.currentTrip = .init(id: tripID, version: 1, fromServer: true)
+        let board = LioReminderBoard(defaults: defaults, center: center)
+        await board.refresh(client: client, scope: scope, profile: profile, language: .chinese, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        #expect(card.reminderKind == .weatherAlert)
+        #expect(center.pending.isEmpty, "a warning is a card only")
+        await board.mute(card, scope: scope, language: .chinese, now: now)
+        #expect(board.cards(scope: scope, now: now).isEmpty)
+    }
+
+    /// "Got it" on a yellow warning does not hide it once it turns red; a record without a headline is no card.
+    @Test func gotItIsPerLevelAndAWarningWithoutAHeadlineIsNoCard() throws {
+        let yellow = try warning()
+        var red = LioServerReminderTests.record(kind: "weather_alert", key: "1003@39.9,116.3", day: "2026-12-11",
+                                                fire: nil, proposal: ["review_change", "dismiss", "mute_kind"])
+        red["facts"] = ["event": "rainstorm", "color": "red", "headline": "红色预警"]
+        let redTrigger = try #require(LioReminderTrigger(record: red))
+        #expect(yellow.dedupeKey == redTrigger.dedupeKey && yellow.dismissKey != redTrigger.dismissKey)
+        let defaults = UserDefaults(suiteName: "g2c.reminder-weather.\(UUID().uuidString)")!
+        let choices = LioReminderCardChoices(defaults: defaults, scope: scope)
+        choices.dismiss(yellow.dismissKey)
+        choices.dropPast(before: "2026-12-11")
+        #expect(choices.dismissed.contains(yellow.dismissKey), "today's stays")
+        choices.dropPast(before: "2026-12-12")
+        #expect(choices.dismissed.isEmpty, "yesterday's goes")
+        var empty = red
+        empty["facts"] = ["event": "rainstorm", "color": "red"]
+        #expect(try #require(LioReminderTrigger(record: empty)).weather == nil)
+    }
+
+    @Test func theBadgeWritesTheLevel() throws {
+        let warning = try #require(try warning().weather)
+        #expect(warning.badge(.chinese) == "黄色预警")
+        #expect(warning.badge(.english) == "Yellow warning")
     }
 }
