@@ -58,8 +58,8 @@ def check_mask(api, headers, database, auth, subject, scope, memory, root):
         return [m['content'] for m in messages if m['role'] == 'assistant']
 
     def history(dialogue, mask):
-        return {'CJ_LIO_ASSISTANT_CONTEXT': '1', 'CJ_LIO_DIALOGUE_HISTORY': dialogue,
-                'CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON': 'all', 'CJ_LIO_MEMORY_MASK': mask}
+        return {'CJ_LIO_DIALOGUE_HISTORY': dialogue, 'CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON': 'all',
+                'CJ_LIO_MEMORY_MASK': mask}
 
     with TestClient(create_local_typed_app(conninfo_path=root/'connection.json', auth_dir=auth,
                                           configuration=memory.collection)) as manager:
@@ -99,7 +99,9 @@ def check_mask(api, headers, database, auth, subject, scope, memory, root):
         assert kept not in seen['0', 'off'] and kept not in seen['1', 'off'], seen
         # P-3: the reply given only the still-active item is used; every reply that was given the paused item, and the
         # unrecorded one, is not.
-        assert kept in seen['0', 'on'] and kept in seen['1', 'on'], seen
+        assert kept in seen['1', 'on'], seen
+        # Without the dialogue history no reply is read at all (CJ_LIO_ASSISTANT_CONTEXT retired, #2657).
+        assert seen['0', 'off'] == seen['0', 'on'] == [], seen
         assert not any(pace in reply for reply in seen['0', 'on'] + seen['1', 'on']), seen
         assert NOT_SHOWN['en'] in seen['1', 'on'], seen
         # P-3 follow-up: each answer with the switch on records which earlier originals and replies its models were
@@ -116,7 +118,7 @@ def check_mask(api, headers, database, auth, subject, scope, memory, root):
         order = ['mask-unrecorded', 'mask-both', 'mask-museums-only', 'mask-after-0-off', 'mask-after-0-on',
                  'mask-after-1-off', 'mask-after-1-on']
         expected = {'mask-both': ['mask-unrecorded'], 'mask-museums-only': [],   # nothing was stopped yet; then both withheld
-                    'mask-after-0-on': ['mask-museums-only'],
+                    'mask-after-0-on': [],   # no reply is read without the dialogue history (#2657)
                     'mask-after-1-on': ['mask-museums-only', 'mask-after-0-on']}
         for mid, replies in expected.items():
             record, = context(mid)
