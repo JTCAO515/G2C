@@ -88,7 +88,7 @@ def _items(draft, constraints):
             lead_restaurant = lead_restaurant or restaurant
             lead_visit = True
             halal_said = None  # nothing said; "not verified" without the ask card is not enough (safety_items)
-            if sentence.halal and sentence.halal_unverified:
+            if sentence.halal and (sentence.halal_unverified or (following is not None and following.halal_unverified)):
                 halal_said = 'unverified' if asked else None
             elif sentence.halal:
                 halal_said = 'halal'

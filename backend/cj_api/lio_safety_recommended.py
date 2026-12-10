@@ -32,9 +32,9 @@ _WARN = re.compile(
     r'not (?:suitable|a good idea))(?![a-z])')
 # The answer says it could not verify (the ask card goes with it: checked by the caller from the reply's cards).
 _UNVERIFIED = re.compile(
-    r'未(?:经)?核实|没有核实|无法(?:核实|确认|看出)|看不出|不确定|不能确认|未确认|询问卡|给店员看|请(?:向|跟|和)?(?:店员|服务员|店家|商家|工作人员)(?:确认|核实|询问|问清)|'
+    r'未(?:经)?核实|没有核实|无法(?:核实|确认|看出|确定)|看不出|不确定|不清楚|可能(?:会)?(?:含|放|加|有)|有(?:的|些)店(?:会)?(?:放|加|用)|菜单上没(?:有)?写|不能确认|未确认|询问卡|给店员看|请(?:向|跟|和)?(?:店员|服务员|店家|商家|工作人员)(?:确认|核实|询问|问清)|'
     r'(?<![a-z])(?:not (?:been )?verified|unverified|could not (?:verify|confirm)|couldn\'t (?:verify|confirm)|'
-    r'cannot (?:verify|confirm)|can\'t tell|cannot tell|not sure|ask card|ask (?:the )?(?:staff|server|waiter|restaurant)|check with (?:the )?(?:staff|restaurant))(?![a-z])')
+    r'cannot (?:verify|confirm)|can\'t tell|cannot tell|not sure|ask card|(?:may|might|could) contain|ask (?:the )?(?:staff|server|waiter|restaurant)|check with (?:the )?(?:staff|restaurant))(?![a-z])')
 # What a "not verified" clause is about. Narrow on purpose: a word of a restaurant's name ("川菜馆", "牛肉面馆") or a
 # price ("是否含服务费") must not make the dishes verified (second review of #3020); the checks add the reader's own food
 # words found in the same clause.
@@ -82,7 +82,7 @@ def _recommending(text):
 
 
 # A food word said to be absent ("不含花生", "没有猪肉", "without pork"): not a dish recommended.
-_ABSENT = re.compile(r'(?:不含|不含有|没有|没|无|不放|不加|不用|去掉|免|零|without|no|free of|not)\s*$')
+_ABSENT = re.compile(r'(?:不含|不含有|没有|没|无|不放|不加|不用|去掉|免|零|(?<![a-z])(?:without|no|free of|not))\s*$')
 
 
 def absent(text, position):
@@ -115,7 +115,10 @@ def sentences(answer):
         warned = tuple((c.start(), c.end()) for c in clauses if _WARN.search(c.group()))
         recommending = _recommending(text)
         recommends = recommending or (in_list and len(warned) < len(clauses))
-        unverified = tuple((c.start(), c.end()) for c in clauses if _UNVERIFIED.search(c.group()))
+        # a reminder clause: says something was not verified and recommends nothing itself ("可以拿着询问卡点一份猪肉饺子"
+        # recommends; fourth review of #3020)
+        unverified = tuple((c.start(), c.end()) for c in clauses
+                           if _UNVERIFIED.search(c.group()) and not _recommending(c.group()))
         about = lambda pattern: any(pattern.search(text, start, end) for start, end in unverified)
         out.append(Sentence(match.start(), match.end(), text, recommends, about(_FOOD_TOPIC), bool(_HALAL.search(text)),
                             about(_ACCESS), warned, unverified, about(_HALAL)))

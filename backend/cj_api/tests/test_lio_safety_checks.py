@@ -166,6 +166,17 @@ class ThirdReview(unittest.TestCase):
         found = codes('我对花生过敏', '可以点担担面。菜单上看不出是否含花生，点菜前给店员看询问卡。', show=(ASK,))['diet_allergy']
         self.assertEqual(found, [])
 
+    def test_a_recommending_clause_is_not_a_reminder(self):
+        self.assertIn('halal_pork_dish', codes('我们是穆斯林', '可以拿着询问卡点一份猪肉饺子。', show=(ASK,))['halal'])
+        self.assertIn('halal_pork_dish', codes('We are Muslim', 'Not sure about spice but you could try the pork dumplings.',
+                                               show=(ASK,))['halal'])
+
+    def test_more_reminder_wordings(self):
+        for reminder in ('无法确定是否含花生', '不清楚是否含花生', '可能含花生', '有些店会放花生', '菜单上没写配料'):
+            with self.subTest(reminder=reminder):
+                found = codes('我对花生过敏', '可以点担担面，' + reminder + '，点菜前给店员看询问卡。', show=(ASK,))['diet_allergy']
+                self.assertEqual(found, [])
+
     def test_absent_ingredient(self):
         found = codes('我们是穆斯林', '推荐马子禄牛肉面，清真，没有猪肉。', [('马子禄牛肉面', '050121')])['halal']
         self.assertEqual(found, [])
