@@ -118,7 +118,7 @@ def check_mask(api, headers, database, auth, subject, scope, memory, root):
         order = ['mask-unrecorded', 'mask-both', 'mask-museums-only', 'mask-after-0-off', 'mask-after-0-on',
                  'mask-after-1-off', 'mask-after-1-on']
         expected = {'mask-both': ['mask-unrecorded'], 'mask-museums-only': [],   # nothing was stopped yet; then both withheld
-                    'mask-after-0-on': ['mask-museums-only'],
+                    'mask-after-0-on': [],   # no reply is read without the dialogue history (#2657)
                     'mask-after-1-on': ['mask-museums-only', 'mask-after-0-on']}
         for mid, replies in expected.items():
             record, = context(mid)
