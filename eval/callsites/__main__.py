@@ -7,6 +7,8 @@ from CJ_MODEL_API_KEY / CJ_DEEPSEEK_API_KEY, must match the registered evaluatio
   python -m eval.callsites memory_extract --candidates dashscope:off deepseek:off deepseek:low
   python -m eval.callsites memory_extract --candidates dashscope:off deepseek:low --real --max-cost-cny 5 \\
       --ledger /outside/e5-ledger.json --out /outside/memory.jsonl
+  python -m eval.callsites tool_choice --candidates dashscope:off:text --real --max-cost-cny 8 \\
+      --ledger /outside/e5-ledger.json --out /outside/tool-choice.jsonl
 """
 import argparse
 import json
@@ -18,6 +20,7 @@ from pathlib import Path
 from .core import (SUPPLIERS, FakeClient, HttpClient, Ledger, Reply, Run, body, parse_candidate, summarize,
                    worst_cost_cny)
 from .memory_extract import MemoryExtract
+from .tool_choice import ToolChoice
 
 # --real 用的密钥必须是评测那两把（指纹登记在 eval.multiturn.judge）：现网密钥不许拿来跑评测。
 KEY_ITEMS = {'dashscope': 'g2c-dashscope-eval', 'deepseek': 'g2c-deepseek'}
@@ -33,7 +36,7 @@ def check_keys(candidates, environ):
             raise SystemExit(f'{variable} 不是评测密钥 {item}（指纹不一致或没设置），停止评测（不打印密钥）')
 
 
-ADAPTERS = {'memory_extract': MemoryExtract}
+ADAPTERS = {'memory_extract': MemoryExtract, 'tool_choice': ToolChoice}
 ROOT = Path(__file__).resolve().parents[2]
 
 

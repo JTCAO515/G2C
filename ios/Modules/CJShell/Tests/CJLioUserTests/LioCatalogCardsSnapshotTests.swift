@@ -28,7 +28,8 @@ import UIKit
             .driver(destinationZH: "北京糖尿病专科医院", addressZH: "北京市东城区东四北大街", landmark: "地铁5号线张自忠路站旁",
                     pickupNote: "在酒店正门等"),
             .source(title: chinese ? "国家移民管理局：过境免签政策" : "National Immigration Administration: visa-free transit",
-                    url: URL(string: "https://www.nia.gov.cn/")!, observedAt: "2026-12-01"),
+                    url: URL(string: "https://www.nia.gov.cn/")!, observedAt: "2026-12-01",
+                    publisher: chinese ? "国家移民管理局" : "National Immigration Administration", publishedOn: "2026-11-25"),
             .steps(["坐地铁2号线到南京东路站", "从7号口出站", "沿南京东路往东走10分钟"], destinationZH: "外滩"),
         ]
     }

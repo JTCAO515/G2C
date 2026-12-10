@@ -998,6 +998,24 @@ def group_memory_sensitive_count():
 GROUPS.update(memory_sensitive_count=group_memory_sensitive_count)
 
 
+def group_memory_r1a_readback():
+    # #2665: R-1a read-only readback before 0071 (counts only, READ ONLY, refuses an RLS-hidden role).
+    return _fresh_runtime_check('memory_r1a_readback',55896,'cj2665_readback',
+        f'/tmp/cj2665-readback-{os.getpid()}','backend/cj_api/tests/memory_r1a_readback_pg.py')
+
+
+GROUPS.update(memory_r1a_readback=group_memory_r1a_readback)
+
+
+def group_memory_erasure_recover():
+    # #3029: the one-off recovery of the 5 stuck HK memory erasures (A select + B tool) with fault injection.
+    return _fresh_runtime_check('memory_erasure_recover',55897,'cj3029_recover',
+        f'/tmp/cj3029-recover-{os.getpid()}','backend/memory_withdrawal/tests/erasure_recover_pg.py')
+
+
+GROUPS.update(memory_erasure_recover=group_memory_erasure_recover)
+
+
 def group_roadbook_cache():
     # #1607: 0064 public place cache: runtime/cleanup boundary, PgRoadbookCache via LocalDatabase, retention, down.
     return _fresh_runtime_check('roadbook_cache',55892,'cj1607_roadbook',
@@ -1056,6 +1074,8 @@ MINUTES = {
     'signin_admin': 0.3,
     # #1883 user admin P3: estimate (a few second-long sleeps for the clock-raised floors). Refresh from CI.
     'signin_admin_actions': 0.3,
+    # #3029: local run 0.21 min (five accounts, one producer run, five answer runs). Refresh from CI.
+    'memory_erasure_recover': 0.4,
 }
 DEFAULT_MINUTES = 0.1
 
