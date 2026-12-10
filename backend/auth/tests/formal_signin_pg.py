@@ -273,6 +273,7 @@ def main(config):
 
     # 8b. ADR-0017 site-wide daily caps, counted by cj_signin_worker over the last 24 hours: at the account cap a new
     # identity gets 503 and no pool row moves; at the mail cap no code row is written and nothing is sent.
+    pool('800000000001')  # section 8 bound the first eight; section 9 binds this one before the pool runs out
     with owner() as conn:
         opened = conn.execute("SELECT count(*) FROM cj_signin_pool WHERE bound_at > now()-interval '1 day'").fetchone()[0]
         mailed = conn.execute("SELECT count(*) FROM cj_signin_challenge WHERE kind IN ('email_code','link_code') "

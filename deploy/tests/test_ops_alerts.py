@@ -336,9 +336,9 @@ def test_signin_caps_alert_with_a_word_and_a_count_only(tmp_path):
     found=ops_alerts.conditions(config(),1000,heartbeat_path=str(beat),usage=usage(10),signin_counts=lambda:seen)
     assert found=={'signin:ACCOUNT_POOL_DAILY_CAP':'Formal sign-in: daily new-account cap reached (3 requests refused in the last hour)',
                    'signin:ACCOUNT_POOL_EXHAUSTED':'Formal sign-in: account pool exhausted (1 requests refused in the last hour)'}
-    for unreadable in (None,{},{'ACCOUNT_POOL_DAILY_CAP':True},{'ACCOUNT_POOL_DAILY_CAP':'3'}):
+    for quiet in (None,{},{'ACCOUNT_POOL_DAILY_CAP':0}):
         assert ops_alerts.conditions(config(),1000,heartbeat_path=str(beat),usage=usage(10),
-                                     signin_counts=lambda:unreadable)=={}
+                                     signin_counts=lambda:quiet)=={}
     inbox=Inbox();state=str(tmp_path/'state.json')
     ops_alerts.check(config(),now=1000,state_path=state,deliver=inbox,heartbeat_path=str(beat),usage=usage(10),
                      signin_counts=lambda:{'ACCOUNT_SIGNIN_MAIL_DAILY_CAP':2})
@@ -346,6 +346,18 @@ def test_signin_caps_alert_with_a_word_and_a_count_only(tmp_path):
                      signin_counts=lambda:{})
     assert inbox.messages==['G2C api-beta ALERT: Formal sign-in: daily code-mail cap reached (2 requests refused in the last hour)',
                             'G2C api-beta RECOVERED: signin:ACCOUNT_SIGNIN_MAIL_DAILY_CAP']
+
+
+def test_unreadable_worker_log_keeps_an_active_signin_alert_instead_of_recovering(tmp_path):
+    beat=tmp_path/'beat.json';ops_alerts.backup_succeeded(now=1000,path=str(beat))
+    inbox=Inbox();state=str(tmp_path/'state.json')
+    run=lambda now,seen:ops_alerts.check(config(),now=now,state_path=state,deliver=inbox,heartbeat_path=str(beat),
+                                         usage=usage(10),signin_counts=lambda:seen)
+    assert run(1000,{'ACCOUNT_POOL_EXHAUSTED':4})==(1,0)
+    assert run(1120,None)==(1,0) and run(1240,None)==(1,0)
+    assert inbox.messages==['G2C api-beta ALERT: Formal sign-in: account pool exhausted (4 requests refused in the last hour)']
+    assert run(1360,{})==(0,0) and inbox.messages[-1]=='G2C api-beta RECOVERED: signin:ACCOUNT_POOL_EXHAUSTED'
+    assert run(1480,None)==(0,0) and len(inbox.messages)==2  # nothing active: an unreadable log raises nothing
 
 
 def test_worker_signin_counts_reads_only_the_last_hour_and_maps_failures_to_none(monkeypatch):

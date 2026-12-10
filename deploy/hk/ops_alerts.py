@@ -195,14 +195,9 @@ def worker_signin_counts(container=dict(CONTAINERS)['worker']):
 
 
 def signin_conditions(counts):
-    """One condition per sign-in word seen in the last hour; nothing when the log is unreadable (the container
-    conditions already cover a worker docker cannot read)."""
-    found = {}
-    for word, label in SIGNIN_WORDS:
-        number = counts.get(word) if isinstance(counts, dict) else None
-        if isinstance(number, int) and not isinstance(number, bool) and number > 0:
-            found['signin:' + word] = 'Formal sign-in: %s (%d requests refused in the last hour)' % (label, number)
-    return found
+    """One condition per sign-in word seen in the last hour (``counts`` from worker_signin_counts, not None)."""
+    return {'signin:' + word: 'Formal sign-in: %s (%d requests refused in the last hour)' % (label, counts[word])
+            for word, label in SIGNIN_WORDS if counts.get(word)}
 
 
 def backup_unit_active(unit=BACKUP_UNIT):
@@ -268,7 +263,12 @@ def conditions(config, now, heartbeat_path=HEARTBEAT, usage=shutil.disk_usage,
     """
     found = container_conditions({} if counts is None else counts, inspect or docker_inspect,
                                  backup_active or backup_unit_active, info)
-    found.update(signin_conditions((signin_counts or worker_signin_counts)()))
+    seen = (signin_counts or worker_signin_counts)()
+    if seen is None:  # unreadable: check() keeps the sign-in alerts already active instead of recovering them
+        if info is not None:
+            info['signin_unreadable'] = True
+    else:
+        found.update(signin_conditions(seen))
     beat = _read_json(heartbeat_path)
     stamp = beat.get('succeeded_at') if beat and beat.get('version') == 'g2c-beta-backup-heartbeat.1' else None
     if not isinstance(stamp, int) or isinstance(stamp, bool):
@@ -316,6 +316,10 @@ def check(config, now=None, state_path=STATE, deliver=send, log_path=None, **pro
     info = {}
     active = conditions(config, now, counts=counts, info=info, **probes)
     previous = saved.get('alerts') if isinstance(saved.get('alerts'), dict) else {}
+    if info.get('signin_unreadable'):
+        for key in previous:
+            if key.startswith('signin:'):
+                active.setdefault(key, 'Formal sign-in: %s (worker log unreadable, still active)' % key[len('signin:'):])
     state = {}
     failed = 0
     for key, message in sorted(active.items()):

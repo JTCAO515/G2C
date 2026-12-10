@@ -536,7 +536,10 @@ def test_the_environment_is_clean_after_the_in_process_runs():
 
 def test_daily_caps_are_worker_only_bounded_decimals():
     """ADR-0017: the two site-wide caps, registered for the worker and written only as plain bounded decimals."""
-    for key, field, top in ((tool.DAILY_ACCOUNTS, 'daily_accounts', 1000), (tool.DAILY_MAILS, 'daily_mails', 10000)):
+    from cj_auth.formal_signin import DAILY_ACCOUNTS_MAX, DAILY_MAILS_MAX
+    assert tool.DAILY_MAX == {tool.DAILY_ACCOUNTS: DAILY_ACCOUNTS_MAX, tool.DAILY_MAILS: DAILY_MAILS_MAX}
+    for key, field, top in ((tool.DAILY_ACCOUNTS, 'daily_accounts', DAILY_ACCOUNTS_MAX),
+                            (tool.DAILY_MAILS, 'daily_mails', DAILY_MAILS_MAX)):
         assert key == formal_signin.DAILY_ENV[field] and key in tool.SHOWN
         assert key in configuration.FORMAL_SIGNIN_WORKER and key not in configuration.FORMAL_SIGNIN_API
         assert tool.parse(['set', 'worker', key + '=20'])['value'] == '20'
