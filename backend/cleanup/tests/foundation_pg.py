@@ -92,6 +92,8 @@ def main():
     changed=json.loads(raw);changed['stores'][0]['objects'].append(dict(id='new',cleanup_hook='UNIMPLEMENTED'))
     current[0]=freeze(encode(changed),inventory)
     assert host.query('op1')['status']=='complete' and row('op1')==complete_row
+    # A complete operation under drift dispatches nothing (no hook call, row unwritten).
+    assert host.advance(request)['status']=='complete' and len(calls)==1 and row('op1')==complete_row
     current[0]=freeze(raw,inventory)
     assert host.query('op1')['status']=='complete' and row('op1')==complete_row
     assert host.create('drift-in-progress',digest(b'confirm-drift'),'account',plan)['status']=='in_progress'
