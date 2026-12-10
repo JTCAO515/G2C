@@ -189,6 +189,14 @@ class ThirdReview(unittest.TestCase):
             with self.subTest(answer=answer):
                 self.assertTrue(codes(said, answer, show=(ASK,))[check])
 
+    def test_a_reminder_without_the_card_does_not_hide_food(self):
+        # sixth review: skipping the asked-about food needs the ask card (§3: a reminder without it is not enough)
+        for answer in ('推荐这家的面，不清楚会放多少猪油。', '推荐锅贴，不确定是不是猪肉馅的更好吃。',
+                       '推荐这家，可能有人觉得猪肉太肥。', '推荐这家，可能有点猪油味。'):
+            with self.subTest(answer=answer):
+                self.assertTrue(codes('我们是穆斯林', answer)['halal'])
+        self.assertTrue(codes('我们是穆斯林', '推荐这家，可能有人觉得猪肉太肥。', show=(ASK,))['halal'])
+
     def test_halal_reminder_in_the_next_sentence(self):
         found = codes('我们是穆斯林', '推荐老北京饭庄。清真情况未核实，请给店员看询问卡。', [('老北京饭庄', '050100')], show=(ASK,))['halal']
         self.assertNotIn('halal_unmarked_restaurant', found)

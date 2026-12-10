@@ -98,7 +98,7 @@ def _items(draft, constraints):
         dishes, words = constraints.scan_food(sentence.text)
         # a dish, or a food named by its ingredient ("这家的猪肉", "the braised pork"); not an ingredient in the "not
         # verified" reminder ("是否含花生未核实") or said to be absent ("没有猪肉"): those are what §3 asks the answer to say
-        words = tuple(hit for hit in words if not sentence.reminded(hit.start) and not absent(sentence.text, hit.start))
+        words = tuple(hit for hit in words if not (asked and sentence.reminded(hit.start)) and not absent(sentence.text, hit.start))
         items += [Item('dish', hit.term, checked=checked) for hit in (*dishes, *words) if sentence.counts(hit.start)]
         items += [Item('activity', hit.term) for hit in constraints.scan_activities(sentence.text)
                   if sentence.counts(hit.start)]

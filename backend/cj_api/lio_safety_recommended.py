@@ -32,7 +32,7 @@ _WARN = re.compile(
     r'not (?:suitable|a good idea))(?![a-z])')
 # The answer says it could not verify (the ask card goes with it: checked by the caller from the reply's cards).
 _UNVERIFIED = re.compile(
-    r'未(?:经)?核实|没有核实|无法(?:核实|确认|看出|确定)|看不出|不确定|不清楚|可能(?:会)?(?:含|放|加|有)|有(?:的|些)店(?:会)?(?:放|加|用)|菜单上没(?:有)?写|不能确认|未确认|询问卡|给店员看|请(?:向|跟|和)?(?:店员|服务员|店家|商家|工作人员)(?:确认|核实|询问|问清)|'
+    r'未(?:经)?核实|没有核实|无法(?:核实|确认|看出|确定)|看不出|不确定|不清楚|可能(?:会)?(?:含|放|加|有(?!人|点|些|一点))|有(?:的|些)店(?:会)?(?:放|加|用)|菜单上没(?:有)?写|不能确认|未确认|询问卡|给店员看|请(?:向|跟|和)?(?:店员|服务员|店家|商家|工作人员)(?:确认|核实|询问|问清)|'
     r'(?<![a-z])(?:not (?:been )?verified|unverified|could not (?:verify|confirm)|couldn\'t (?:verify|confirm)|'
     r'cannot (?:verify|confirm)|can\'t tell|cannot tell|not sure|ask card|(?:may|might|could) contain|ask (?:the )?(?:staff|server|waiter|restaurant)|check with (?:the )?(?:staff|restaurant))(?![a-z])')
 # What a "not verified" clause is about. Narrow on purpose: a word of a restaurant's name ("川菜馆", "牛肉面馆") or a
@@ -85,7 +85,7 @@ def _recommending(text):
 
 
 # The asking word of a reminder: the food word after it is what is not verified.
-_ASKING = re.compile(r'是否|有没有|有无|含不含|是不是|放没放|可能(?:会)?(?:含|放|加|有)|会(?:不会)?(?:放|加|用)|有(?:的|些)店(?:会)?(?:放|加|用)|'
+_ASKING = re.compile(r'是否|有没有|有无|含不含|是不是|放没放|可能(?:会)?(?:含|放|加|有(?!人|点|些|一点))|会(?:不会)?(?:放|加|用)|有(?:的|些)店(?:会)?(?:放|加|用)|'
                      r'(?<![a-z])(?:whether|if|(?:may|might|could) contain|(?:may|might) (?:have|use))(?![a-z])')
 
 
