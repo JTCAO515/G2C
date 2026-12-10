@@ -35,10 +35,21 @@ class ToolContext:
     state: object = None
 
 
-def _empty(name, data):
+# What the place lookup says when the provider, not the search, is why nothing came back (cj_place.models.Outcome).
+# The lookup returns these as data, not as an error; the model is told not to send the same call again.
+_PLACE_FAILED = frozenset(('rate_limited', 'provider_error', 'unknown', 'invalid_response', 'unavailable'))
+
+
+def _next_step(tool, name, data):
+    """What to tell the model after a lookup that returned no usable result, or None when there is a result or the
+    result already says why there is none (binding_mismatch, stale, unsupported)."""
     if name == 'place':
-        return not data['places'] and not data['routes']
-    return not data[{'weather': 'forecasts', 'fact': 'excerpts', 'visitor_fact': 'entries'}[name]]
+        if data['outcome'] == 'no_results':
+            return tools.no_results(tool)
+        return tools.upstream_failed(tool) if data['outcome'] in _PLACE_FAILED else None
+    if not data[{'weather': 'forecasts', 'fact': 'excerpts', 'visitor_fact': 'entries'}[name]]:
+        return tools.no_results(tool)
+    return None
 
 
 def call(name, arguments, ctx):
@@ -84,8 +95,9 @@ def call(name, arguments, ctx):
         raise ProviderFailed('place service permission denied; operator action required')
     result, sources = _project(key, registration, data, arguments_text, ctx.chinese)
     body = dict(results=[dict(index=0, name=name, tool=registration, result=result)])
-    if _empty(registration, data):
-        body['next_step'] = tools.no_results(name)
+    next_step = _next_step(name, registration, data)
+    if next_step is not None:
+        body['next_step'] = next_step
     return ToolResult(canonical(body).decode(), sources=sources)
 
 

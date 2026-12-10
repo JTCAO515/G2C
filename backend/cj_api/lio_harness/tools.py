@@ -128,6 +128,8 @@ def _problem(name, value):
     schema = _SCHEMA[name]
     if type(value) is not dict:
         return 'the arguments were not one JSON object'
+    # An optional field sent as null is a field left out (models write "city": null when no city is known).
+    value = {field: item for field, item in value.items() if item is not None or field in schema['required']}
     missing = [field for field in schema['required'] if field not in value]
     if missing:
         return 'the field%s %s %s missing' % ('s' if len(missing) > 1 else '', ', '.join(missing),
@@ -148,6 +150,9 @@ def _problem(name, value):
                 return '%s must be %s to %s characters' % (field, rule.get('minLength', 0), rule.get('maxLength', len(item)))
             if rule.get('format') == 'date':
                 try:
+                    if len(item) != 10 or item[4] + item[7] != '--' or not (item[:4] + item[5:7] + item[8:]).isascii() \
+                            or not (item[:4] + item[5:7] + item[8:]).isdigit():
+                        raise ValueError(item)
                     date.fromisoformat(item)
                 except ValueError:
                     return '%s must be a date written YYYY-MM-DD' % field
@@ -156,7 +161,7 @@ def _problem(name, value):
                 return '%s must be a whole number' % field
             if not rule.get('minimum', item) <= item <= rule.get('maximum', item):
                 return '%s must be from %s to %s' % (field, rule['minimum'], rule['maximum'])
-    if set(_DATES) <= set(value) and value['start_date'] > value['end_date']:
+    if set(_DATES) <= set(value) and date.fromisoformat(value['start_date']) > date.fromisoformat(value['end_date']):
         return 'start_date is after end_date'
     return None
 
@@ -173,4 +178,5 @@ def parse(call):
     problem = _problem(call.name, value)
     if problem is not None:
         return ToolResult(bad_arguments(call.name, problem), ok=False)
-    return value
+    required = _SCHEMA[call.name]['required']
+    return {field: item for field, item in value.items() if item is not None or field in required}

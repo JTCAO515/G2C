@@ -20,10 +20,10 @@ from cj_usage.metered_exit import BudgetUnknown
 from test_lio_harness_host import SHANGHAI, WEATHER, Worker
 
 CITY = CityReference(**SHANGHAI)
-PLACE = dict(query={}, outcome='found', routes=[], places=[dict(
+PLACE = dict(query={}, outcome='ok', routes=[], places=[dict(
     provider_id='B0FFFAB6J2', name='豫园', coordinate=dict(value=dict(raw='121.492156,31.227252')))],
     source=dict(endpoint='https://restapi.amap.com/v5/place/text', received_at=dict(iso8601='2026-12-10T08:00:00+08:00')))
-NO_PLACE = dict(PLACE, places=[])
+NO_PLACE = dict(PLACE, places=[], outcome='no_results')
 FACT = dict(source_url='https://en.nia.gov.cn/n147418/n147463/index.html', retrieved_at='2026-12-10T08:00:00+08:00',
             excerpts=[dict(text='240-Hour Visa-Free Transit Policy')])
 VISITOR = dict(data_origin='local', status='found', entries=[dict(
@@ -86,6 +86,7 @@ class Parse(unittest.TestCase):
             ('place_search', dict(tools.EXAMPLES['place_search'], keyword=''), 'keyword must be 1 to 256 characters'),
             ('weather', dict(start_date='12/10', end_date='2026-12-11'), 'start_date must be a date written YYYY-MM-DD'),
             ('fact', dict(start_date='2026-12-11', end_date='2026-12-10'), 'start_date is after end_date'),
+            ('weather', dict(start_date='2026-W50-4', end_date='2026-12-11'), 'start_date must be a date written YYYY-MM-DD'),
             ('visitor_fact', dict(topic='visa'), 'topic must be one of payment, passport_booking'),
             ('visitor_fact', dict(topic=3), 'topic must be a string'),
         ]
@@ -97,6 +98,9 @@ class Parse(unittest.TestCase):
         self.assertEqual(tools.parse(ToolCall('c', 'visitor_fact', '{"topic": "emergency"}')), dict(topic='emergency'))
         self.assertEqual(tools.parse(ToolCall('c', 'visitor_fact', '{"topic": "emergency", "city": "上海"}')),
                          dict(topic='emergency', city='上海'))
+        # null for an optional field is the field left out; for a required one it is still wrong.
+        self.assertEqual(tools.parse(ToolCall('c', 'visitor_fact', '{"topic": "emergency", "city": null}')), dict(topic='emergency'))
+        self.assertIn('topic must be a string', tools.parse(ToolCall('c', 'visitor_fact', '{"topic": null}')).content)
 
     def test_a_name_outside_the_list_is_the_loops_to_answer(self):
         with self.assertRaises(KeyError):
@@ -133,6 +137,44 @@ class Runs(unittest.TestCase):
         result, _ = one('visitor_fact', tools.EXAMPLES['visitor_fact'], chinese=True)
         self.assertEqual([s.title for s in result.sources], ['旅行信息（2026-12-01核对）'])
         self.assertIn('外卡可绑定支付宝。', result.content)
+
+
+class SameAsTheOldPort(unittest.TestCase):
+    """Every call parse accepts runs exactly as lio_harness_host.WorkerTools.call ran it: the same operations with the
+    same arguments, the same events, and the same result apart from the added next_step."""
+
+    def both(self, name, arguments, table, city):
+        old_worker, new_worker = Worker(tools_table=table), Worker(tools_table=table)
+        old_ctx, new_ctx = context(old_worker, city=city), context(new_worker, city=city)
+        old_events, new_events = [], []
+        old_ctx.run.event = lambda *event: old_events.append(event)
+        new_ctx.run.event = lambda *event: new_events.append(event)
+        call = ToolCall('c1', name, json.dumps(arguments))
+        old = host.WorkerTools(old_ctx.run, city, False).call(call, None, None)
+        parsed = tools.parse(call)
+        self.assertNotIsInstance(parsed, ToolResult)
+        new = host_tools.call(name, parsed, new_ctx)
+        self.assertEqual(new_worker.operations, old_worker.operations)
+        self.assertEqual(new_events, old_events)
+        self.assertEqual(new.sources, old.sources)
+        body = json.loads(new.content)
+        body.pop('next_step', None)
+        self.assertEqual(body, json.loads(old.content))
+
+    def test_each_tool_with_and_without_a_confirmed_city(self):
+        for name in tools.NAMES:
+            for city in (CITY, None):
+                if city is None and name in tools.CITY_TOOLS:
+                    continue  # the loop refuses these before the tool port (loop.gated, NEEDS_CITY)
+                with self.subTest(name=name, city=city):
+                    self.both(name, tools.EXAMPLES[name], TABLE, city)
+
+    def test_empty_and_failed_results(self):
+        for registration, data in (('tool.place', NO_PLACE), ('tool.place', dict(NO_PLACE, outcome='rate_limited')),
+                                   ('tool.weather', dict(WEATHER, forecasts=[]))):
+            name = 'place_search' if registration == 'tool.place' else 'weather'
+            with self.subTest(registration=registration, outcome=data.get('outcome')):
+                self.both(name, tools.EXAMPLES[name], dict(TABLE, **{registration: data}), CITY)
 
 
 class WhenItCannot(unittest.TestCase):
@@ -172,6 +214,19 @@ class WhenItCannot(unittest.TestCase):
             with self.subTest(name=name):
                 result, _ = one(name, tools.EXAMPLES[name], table=dict(TABLE, **{registration: empty}))
                 self.assertEqual(json.loads(result.content)['next_step'], tools.no_results(name))
+
+    def test_a_place_lookup_the_provider_could_not_answer_says_not_to_repeat_it(self):
+        # The place lookup returns these as data with no places, not as an error: not "nothing matched, try again".
+        for outcome in ('rate_limited', 'provider_error', 'unknown', 'invalid_response', 'unavailable'):
+            with self.subTest(outcome=outcome):
+                result, _ = one('place_search', tools.EXAMPLES['place_search'],
+                                table=dict(TABLE, **{'tool.place': dict(NO_PLACE, outcome=outcome)}))
+                self.assertEqual(json.loads(result.content)['next_step'], tools.upstream_failed('place_search'))
+        for outcome in ('binding_mismatch', 'stale', 'unsupported'):
+            with self.subTest(outcome=outcome):
+                result, _ = one('place_search', tools.EXAMPLES['place_search'],
+                                table=dict(TABLE, **{'tool.place': dict(NO_PLACE, outcome=outcome)}))
+                self.assertNotIn('next_step', json.loads(result.content))
 
     def test_arguments_the_codec_refuses_still_show_a_correct_call(self):
         # Fits the definition but not the route codec: a coordinate that is not "longitude,latitude".
