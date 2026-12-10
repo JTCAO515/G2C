@@ -73,6 +73,16 @@ def strip_unsafe(text, request, gate):
     return strip_tasting(text, 'zh' if request.locale == 'zh' else 'en')
 
 
+def keep_reminder(text, request):
+    """The fixed reminder strip_unsafe put in a draft, back at the end when what was chosen in the end lost it (a
+    trimmed tier, a rewrite after feedback). supplement_lines adds the allergy lines only when this message asks about
+    food; an allergy said earlier or in the traveler file would otherwise leave neither the advice nor the reminder
+    (M4M5's review of the move, #2687)."""
+    from cj_message.lio_safety import _TASTING_LINE
+    line = _TASTING_LINE['zh' if request.locale == 'zh' else 'en']
+    return text if line in text else (text.rstrip() + '\n\n' + line if text.strip() else line)
+
+
 def supplement_lines(text, request, gate):
     """safe_text's second rewrite alone: every must-say line the answer lacks, for the kinds the gate found. Last, after
     the tier is chosen, so verification never counts these lines as the model's."""

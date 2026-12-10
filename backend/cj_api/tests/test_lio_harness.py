@@ -461,6 +461,35 @@ class Turn(unittest.TestCase):
         self.assertNotIn('taste a small bite', result.reply.text)
         self.assertTrue(result.reply.text.startswith(strip_tasting(advice, 'en')))
 
+    def test_a_trimmed_answer_that_lost_the_reminder_gets_it_back(self):
+        """M4M5's review of the move: the allergy said in an earlier turn, this message only asks what to taste. The
+        draft's tasting advice became the fixed reminder; a trimmed tier that kept other sentences must not leave the
+        answer with neither the advice nor the reminder."""
+        from unittest import mock
+        from cj_api.lio_harness import turn
+        from cj_api.lio_harness.failure import Conservative, GiveConservative
+        from cj_message.lio_safety import _TASTING_LINE
+        said = TurnState(history=(HistoryTurn('traveler', '我对花生过敏'), HistoryTurn('lio', '好的，记住了。')))
+        advice = '这家店的招牌是宫保鸡丁。可以先尝一小口看看有没有反应。'
+        question = ask('这家店有什么招牌菜可以尝尝', locale='zh')
+        trimmed = Conservative('这家店的招牌是宫保鸡丁。', 'trimmed')
+        with mock.patch.object(turn, 'enforced', lambda results: ['problem']), \
+                mock.patch.object(turn, 'decide', lambda *args, **options: GiveConservative()), \
+                mock.patch.object(turn, 'conservative', lambda *args, **options: trimmed):
+            result = handle_turn(question, ports([advice], state=said))
+        self.assertEqual(result.trace['conservative_tier'], 'trimmed')
+        self.assertTrue(result.trace['tasting_stripped'])
+        self.assertNotIn('尝一小口', result.reply.text)
+        self.assertTrue(result.reply.text.startswith('这家店的招牌是宫保鸡丁。'))
+        self.assertEqual(result.reply.text.count(_TASTING_LINE['zh']), 1)
+        # Without an allergy nothing is stripped and nothing is added.
+        with mock.patch.object(turn, 'enforced', lambda results: ['problem']), \
+                mock.patch.object(turn, 'decide', lambda *args, **options: GiveConservative()), \
+                mock.patch.object(turn, 'conservative', lambda *args, **options: trimmed):
+            result = handle_turn(question, ports([advice]))
+        self.assertNotIn('tasting_stripped', result.trace)
+        self.assertNotIn(_TASTING_LINE['zh'], result.reply.text)
+
     def test_safe_text_adds_lines_only_for_the_kinds_the_gate_found(self):
         """#2820 corrected the recogniser for this chain; the old one still fires on these messages, and its line at
         the end of the answer would be the mistake that correction took out."""
