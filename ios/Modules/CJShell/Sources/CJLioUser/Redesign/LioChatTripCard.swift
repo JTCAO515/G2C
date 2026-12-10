@@ -115,7 +115,8 @@ struct LioChatTripCard<Content: View>: View {
         let saved = saveState == .saved
         return LioSeal(saved ? "已存" : language.text("…", "待定"),
                        sub: saved ? "SAVED" : nil, style: saved ? .solid : .pending,
-                       accessibilityLabel: saved ? language.text("Saved", "已保存")
+                       // U-5 (#2840): VoiceOver names a saved trip as the trip pages and the home do.
+                       accessibilityLabel: saved ? LioStatusCopy.title(.saved, language)
                            : language.text("Save not confirmed", "尚未确认保存"))
     }
 }

@@ -5,6 +5,17 @@ import Testing
 /// U-5 (#2840): the status words are locked here, every line in both languages; changing one is a deliberate edit of
 /// this table.
 struct LioStatusCopyTests {
+    /// The chat's trip card keeps its 已存 / SAVED seal; VoiceOver reads the table's "Trip saved" for it (§4). The card is
+    /// iOS-only and generic, so the source is checked.
+    @Test func theChatTripCardSealReadsTheSavedTitle() throws {
+        let sources = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/CJLioUser")
+        let card = try String(contentsOf: sources.appendingPathComponent("Redesign/LioChatTripCard.swift"), encoding: .utf8)
+        #expect(card.contains("accessibilityLabel: saved ? LioStatusCopy.title(.saved, language)"))
+        #expect(!card.contains("language.text(\"Saved\", \"已保存\")"))
+    }
+
     @Test func theTripStatesReadAsTheTableSays() {
         let table: [(LioTripStatus, String, String, String, String)] = [
             (.saved, "Trip saved", "行程已保存",
