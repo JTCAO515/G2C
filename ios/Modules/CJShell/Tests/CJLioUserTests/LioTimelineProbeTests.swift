@@ -379,7 +379,7 @@ struct LioTimelineProbeTests {
     @Test(.timeLimit(.minutes(1)))
     func theSlowSafetyNetStillReadsWhenTheProbeSeesNothingNew() async throws {
         var tuning = Self.fast
-        // Long beside the probe's backoff (at most 40 ms), so probes outnumber full reads on a slow machine too.
+        // Long beside the probe interval (2 ms), so probes outnumber full reads on a slow machine too.
         tuning.probeFallbackFullRead = .milliseconds(200)
         let backend = Backend(pages: [.success(("", "sending"))], probes: [reading(0)])
         let consumer = Task { await events(updates(backend, adaptive: polling(backend, tuning: tuning))) }
