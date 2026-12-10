@@ -76,5 +76,30 @@ public final class LioReminderPresentation: NSObject, UNUserNotificationCenterDe
         async -> UNNotificationPresentationOptions {
         Self.showsInForeground(notification.request.identifier) ? [.banner, .list, .sound] : []
     }
+
+    /// A reminder opened from the notification: the trip home shows its card (A-8). The app may be starting from this
+    /// tap; the identifier waits in `LioReminderRoute` until the home is there.
+    ///
+    /// The system's completion for this call must run on the main thread: the `async` form called it from a background
+    /// thread, and UIKit aborted the app on a tap made while it was not running (cold start, #2852).
+    public func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                       withCompletionHandler completionHandler: @escaping () -> Void) {
+        Self.opened(response.notification.request.identifier, action: response.actionIdentifier,
+                    completion: completionHandler)
+    }
+
+    /// The tap handled: our reminder's identifier goes to `route`, then `completion` runs once, on the main thread,
+    /// whichever thread the call came on.
+    static func opened(_ identifier: String, action: String, route: (@MainActor () -> LioReminderRoute)? = nil,
+                       completion: @escaping () -> Void) {
+        let opens = action == UNNotificationDefaultActionIdentifier && identifier.hasPrefix(LioAttractionReminderItem.prefix)
+        nonisolated(unsafe) let done = completion
+        nonisolated(unsafe) let route = route
+        let finish = { @MainActor in
+            if opens { (route?() ?? LioReminderRoute.shared).open(identifier) }
+            done()
+        }
+        if Thread.isMainThread { MainActor.assumeIsolated { finish() } } else { DispatchQueue.main.async { finish() } }
+    }
 }
 #endif
