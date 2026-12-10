@@ -36,7 +36,7 @@ Go2China ("we") is a local assistant that helps foreigners get things done in Ch
 
 - App 目前通过 Apple TestFlight 提供，还没有在 App Store 上架。
 - 内测期到 2026 年 12 月 31 日（北京时间）。这期间，用 Apple、Google、邮箱验证码或邮箱密码注册的用户都可以使用，不需要邀请码；名额有限，名额用完时暂时无法注册。位置、记忆建议、问题反馈等功能是否可用，仍按本政策各节所说的开关和同意决定。
-- 内测期结束后停止新注册；已注册账号可以继续登录使用。是否删除账号及其数据，由我们另行决定，删除前会通知你（见第 7 节）。
+- 内测期结束后停止新注册；已注册账号可以继续登录使用，最晚到 2027 年 2 月 1 日 0 点（北京时间）。是否删除账号及其数据，由我们另行决定，删除前会通知你（见第 7 节）；账号停用后，你仍可以发邮件到 hello@go2china.space 要求删除。
 - 官网目前提供产品介绍和「抢先体验」申请表。
 - 你通过我们跳转到第三方平台（例如滴滴、Trip.com、Klook、12306、景点官网）后，由该平台按其隐私政策处理你的信息。
 
@@ -44,7 +44,7 @@ This policy covers the Go2China iOS app and the website go2china.space.
 
 - The app is currently offered through Apple TestFlight. It is not yet on the App Store.
 - The beta runs until 31 December 2026 (Beijing time). During the beta, anyone who registers with Apple, Google, an email code or an email and password can use it, without an invite code. Places are limited; when they run out, registration is temporarily unavailable. Whether features such as location, memory suggestions and in-app feedback are available still depends on the switches and consents described in this policy.
-- When the beta ends, no new accounts can be registered; accounts already registered can still be used to sign in. Whether accounts and their data will be deleted will be decided separately, and we will notify you before deleting anything (see section 7).
+- When the beta ends, no new accounts can be registered; accounts already registered can still be used to sign in, at the latest until 00:00 on 1 February 2027 (Beijing time). Whether accounts and their data will be deleted will be decided separately, and we will notify you before deleting anything (see section 7); after an account stops working you can still email hello@go2china.space to ask us to delete it.
 - The website currently offers product information and an early access application form.
 - When we send you to a third-party platform (for example DiDi, Trip.com, Klook, 12306 or an attraction's official site), that platform handles your information under its own privacy policy.
 
@@ -187,7 +187,7 @@ Your account, chats, trips and memories are stored on our servers in Hong Kong, 
 
 ## 7. 保存多久 / How long we keep it
 
-- 记忆、对话、行程：保存到你删除或注销账号；系统不会因为长期未使用而删除。
+- 记忆、对话、行程：保存到你删除或注销账号；除下面一条所说内测结束的情况外，系统不会因为长期未使用而删除。
 - 内测期（到 2026 年 12 月 31 日）结束后：我们可能删除全部账号及其数据，删除前会通知你。
 - 记忆候选：随账号保存，注销账号时删除。
 - 运行日志与诊断：政策目标 90 天。
@@ -198,7 +198,7 @@ Your account, chats, trips and memories are stored on our servers in Hong Kong, 
 - 抢先体验申请：收集后 12 个月删除。
 - 和我们的邮件往来：形成服务的，服务完成后 12 个月删除；没有形成服务的询问，最后一次往来后 6 个月删除。
 
-- Memories, chats and trips: kept until you delete them or close your account; we do not delete them for inactivity.
+- Memories, chats and trips: kept until you delete them or close your account; apart from the end-of-beta case below, we do not delete them for inactivity.
 - After the beta ends (31 December 2026), we may delete all accounts and their data; we will notify you before deleting anything.
 - Memory suggestions: stored with your account and deleted when you close your account.
 - Operational logs and diagnostics: 90-day policy target.
@@ -215,7 +215,7 @@ Your account, chats, trips and memories are stored on our servers in Hong Kong, 
 
 - 在 App 内：在「我的」里查看、修改和删除记忆，或注销账号。
 - 撤回 AI 处理（App 内同意界面开放后适用，见第 12 节）：在「我的」→「隐私」里关闭。关闭后，聊天、行程规划、翻译和点餐停用，不再向阿里云百炼和 DeepSeek 发送新的内容，其他功能照常（打车、酒店、地铁周边的地点名只显示中文，路书不生成地点说明）；已经发出的请求无法在传输途中召回，但我们会依法协助删除。
-- 撤回「为改进服务阅读对话」的同意（第 3 节）：在 App 设置里撤回（同意入口上线后适用），撤回后从下一次抽取起不再读取你的对话。不需要发邮件；如果不方便在 App 内操作，也可以发邮件到 hello@go2china.space 并说明你的账号（例如邀请码），我们核对账号后，同样从下一次抽取起不再读取。已经导出的副本里，对照关系导出后就删除了，所以无法再按账号找出你的对话，会按第 7 节到期删除。已经发给 Anthropic 的内容不带账号，我们无法替你按账号找出；你可以按 Anthropic 的隐私政策（网址见第 5 节），直接发邮件到其隐私邮箱（见第 5 节），向 Anthropic 行使查阅、删除等权利；由于这些内容不带你的账号、邮箱或手机号，Anthropic 也可能无法按你的身份找出。
+- 撤回「为改进服务阅读对话」的同意（第 3 节）：在 App 设置里撤回（同意入口上线后适用），撤回后从下一次抽取起不再读取你的对话。不需要发邮件；如果不方便在 App 内操作，也可以发邮件到 hello@go2china.space 并说明你的账号（例如邀请码或登录邮箱），我们核对账号后，同样从下一次抽取起不再读取。已经导出的副本里，对照关系导出后就删除了，所以无法再按账号找出你的对话，会按第 7 节到期删除。已经发给 Anthropic 的内容不带账号，我们无法替你按账号找出；你可以按 Anthropic 的隐私政策（网址见第 5 节），直接发邮件到其隐私邮箱（见第 5 节），向 Anthropic 行使查阅、删除等权利；由于这些内容不带你的账号、邮箱或手机号，Anthropic 也可能无法按你的身份找出。
 - 其他请求（包括删除抢先体验申请、邮件往来）：发邮件到 hello@go2china.space。我们会先核对你就是当时提交信息时使用的邮箱或账号，在 15 个工作日内答复，最迟 30 天内处理完。
 - 撤回同意不影响撤回前已进行的处理；已经发出的请求无法在传输途中召回，但我们会依法协助删除。
 
@@ -223,7 +223,7 @@ You can access, correct and delete your information, withdraw consent, close you
 
 - In the app: under Me, view, edit and delete memories, or close your account.
 - Withdrawing AI processing (applies once the in-app consent screens launch, see section 12): turn it off under Me → Privacy. Once it is off, chat, trip planning, translation and the menu helper stop and no new content is sent to Alibaba Cloud Model Studio or DeepSeek; everything else keeps working (place names in taxi, hotel and metro-nearby results show in Chinese only, and roadbooks have no generated place descriptions). Requests already sent cannot be recalled in transit, but we will help delete them as the law requires.
-- Withdrawing consent to "Reading chats to improve the service" (section 3): withdraw it in the app's settings (applies once the in-app consent screen launches); we stop reading your chats from the next sample on. You do not need to email us; if you cannot do it in the app, you can also email hello@go2china.space and tell us which account is yours (for example your invite code); once we have checked it, we likewise stop reading your chats from the next sample on. In samples already exported, the link to accounts was deleted at export, so your chats can no longer be picked out by account; those copies are deleted on schedule as set out in section 7. What was already sent to Anthropic carries no account, so we cannot pick it out by account for you; you can exercise your rights to access, deletion and so on directly with Anthropic by emailing privacy@anthropic.com, as described in Anthropic's privacy policy (https://www.anthropic.com/legal/privacy); because the content carries no account, email address or phone number of yours, Anthropic may also be unable to find it by your identity.
+- Withdrawing consent to "Reading chats to improve the service" (section 3): withdraw it in the app's settings (applies once the in-app consent screen launches); we stop reading your chats from the next sample on. You do not need to email us; if you cannot do it in the app, you can also email hello@go2china.space and tell us which account is yours (for example your invite code or sign-in email); once we have checked it, we likewise stop reading your chats from the next sample on. In samples already exported, the link to accounts was deleted at export, so your chats can no longer be picked out by account; those copies are deleted on schedule as set out in section 7. What was already sent to Anthropic carries no account, so we cannot pick it out by account for you; you can exercise your rights to access, deletion and so on directly with Anthropic by emailing privacy@anthropic.com, as described in Anthropic's privacy policy (https://www.anthropic.com/legal/privacy); because the content carries no account, email address or phone number of yours, Anthropic may also be unable to find it by your identity.
 - Other requests (including deleting an early access application or emails with us): email hello@go2china.space. We first check that you are using the same email address or account you used when you gave us the information, reply within 15 business days, and complete the request within 30 days at the latest.
 - Withdrawing consent does not affect processing before withdrawal. Requests already sent cannot be recalled in transit, but we will help delete them as the law requires.
 
