@@ -52,8 +52,8 @@ test('the live Lio is DeepSeek Flash at thinking low, the only model that answer
   const live = DEFAULT_CONTESTANTS.find((c) => c.id === LIVE_ID);
   assert.ok(live && isLive(live) && live.thinking);
   assert.deepEqual(DEFAULT_CONTESTANTS.map((c) => c.model), ['deepseek/deepseek-flash']);
-  assert.deepEqual([...DEFAULT_SETTINGS.judges].sort(), ['anthropic/claude-sonnet-5-5', 'dashscope/qwen4-max', 'openai/gpt-6.2-sol']);
-  assert.equal(DEFAULT_SETTINGS.judgesPerRound, 3);
+  assert.deepEqual([...DEFAULT_SETTINGS.judges].sort(), ['anthropic/claude-sonnet-5-5', 'openai/gpt-6.2-sol']);
+  assert.equal(DEFAULT_SETTINGS.judgesPerRound, 2);
   const all = [DEFAULT_SETTINGS.generators, DEFAULT_SETTINGS.reflectors, DEFAULT_SETTINGS.analysts, DEFAULT_SETTINGS.synthesizers].flat();
   assert.ok(all.every((m) => m === 'anthropic/claude-sonnet-5-5' || m === 'dashscope/qwen4-max'), all.join(','));
   assert.equal(DEFAULT_SETTINGS.dailyRounds, 100);

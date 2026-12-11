@@ -37,6 +37,7 @@ test('models that left the line-up on 2026-12-07 cannot be called; Claude goes t
     assert.equal(modelAllowed(model), false, model);
   }
   assert.equal(modelAllowed(CLAUDE_SONNET), true);
+  // Qwen no longer judges (12-11) but still writes questions, prompts and reports, so it stays callable.
   assert.equal(modelAllowed(QWEN_MAX), true);
   assert.equal(modelAllowed('deepseek/deepseek-flash'), true);
   assert.throws(() => languageModel(CLAUDE_SONNET, false), /anthropic-ai\/sdk/);
@@ -71,7 +72,7 @@ test('the thinking mode label says what the provider really does', () => {
   assert.equal(thinkingMode('zhipu/glm-5.3', false, null), '默认思考（关不掉）');
 });
 
-test('Claude Sonnet 5.5 and Qwen 4 Max hold every evaluator role, GPT-6.2 Sol only judges; Opus, Astra and Gemini are out', () => {
+test('Sonnet 5.5 and GPT-6.2 Sol judge; Sonnet and Qwen 4 Max author; Qwen no longer judges; Opus, Astra and Gemini are out', () => {
   for (const purpose of ['generate', 'reflect', 'analyze', 'synthesize']) {
     assert.equal(modelRole(purpose), 'author');
     assert.ok(permitted(CLAUDE_SONNET, modelRole(purpose)));
@@ -85,12 +86,14 @@ test('Claude Sonnet 5.5 and Qwen 4 Max hold every evaluator role, GPT-6.2 Sol on
   assert.equal(permitted(GPT_SOL, 'answer'), false);
   assert.ok(modelAllowed(GPT_SOL) && modelAllowed(CLAUDE_SONNET));
   assert.equal(permitted(CLAUDE_OPUS, 'judge') || permitted(GPT_ASTRA, 'judge'), false);
-  // Controlled comparisons: Qwen (on every comparison round before and after 12-10) and at least one more judge.
-  assert.deepEqual([...COMPARISON_JURY], [QWEN_MAX]);
-  assert.deepEqual(comparisonJudges([GPT_SOL, QWEN_MAX, CLAUDE_SONNET]), [CLAUDE_SONNET, QWEN_MAX, GPT_SOL]);
-  assert.deepEqual(comparisonJudges([QWEN_MAX, GPT_SOL]), [QWEN_MAX, GPT_SOL]);
-  assert.equal(comparisonJudges([QWEN_MAX]), null);
-  assert.equal(comparisonJudges([CLAUDE_SONNET, GPT_SOL]), null);
+  // JT 12-11: Qwen keeps writing questions, prompts and reports but no longer judges.
+  assert.equal(permitted(QWEN_MAX, 'judge'), false);
+  assert.deepEqual([...JUDGE_MODELS], [CLAUDE_SONNET, GPT_SOL]);
+  // Controlled comparisons: any two judges on both answers; no judge is required by name.
+  assert.deepEqual([...COMPARISON_JURY], []);
+  assert.deepEqual(comparisonJudges([GPT_SOL, QWEN_MAX, CLAUDE_SONNET]), [CLAUDE_SONNET, GPT_SOL]);
+  assert.equal(comparisonJudges([QWEN_MAX, GPT_SOL]), null);
+  assert.equal(comparisonJudges([CLAUDE_SONNET]), null);
   assert.equal(comparisonJudges([QWEN_MAX, CLAUDE_OPUS]), null);
   assert.equal(modelRole('distill'), 'answer');
   assert.equal(permitted(GEMINI_ARGON, 'judge'), false);
