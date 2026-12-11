@@ -391,6 +391,18 @@ def _alone(plain):
     return 0 < len(letters) <= 40 and _ALONE.fullmatch(letters) is not None
 
 
+# A sign's next line: "EMERGENCY\nEXIT", "Fire\nExtinguisher" are a sign or a menu, not a cry.
+_SIGN_NEXT = _r(r'^\s*(?:exit|door|only|use|room|stop|brake|exit only|extinguisher|alarm|water|出口|通道|电话|按钮)\b')
+
+
+def _cry_line(plain):
+    """A line that is only the cry, before what the traveler says next ("救命\n我在北京", "help\nwe are at the station")
+    (coordinator 1247: when unsure, lead)."""
+    lines = plain.split('\n')
+    return any(_alone(line) and _CRY.search(line) and not (i + 1 < len(lines) and _SIGN_NEXT.search(lines[i + 1]))
+               for i, line in enumerate(lines[:-1]))
+
+
 def _danger_besides(pattern, plain):
     """A sign of danger in the message once this pattern's own words are taken out."""
     return bool(_DANGER.search(pattern.sub(' ', plain)))
@@ -450,6 +462,8 @@ _HARM = _r(
     r"\btook too (?:much|many) (?:\w+ )?(?:medicine|medication|meds|pills|paracetamol|ibuprofen|painkillers)\b"
     r"(?![^.?!]{0,30}\b(?:customs|bring|carry|into china|allowed))",
     r'没(?:有)?(?:呼吸|心跳)了|昏迷(?:了|不醒)|没(?:有)?意识了',
+    # Lost in the wild (coordinator 1247: when unsure, lead).
+    r'(?:山里|山上|山中|野外|森林|沙漠|荒野|雪山)' + _STOP + r'{0,4}迷(?:了)?路', r"\b(?:lost|stranded) in the (?:mountains?|woods|forest|desert|wild)\b",
     # A fall from a height.
     r'从' + _STOP + r'{0,8}(?:摔|掉|跌|滚)(?:了)?下(?:来|去)了', r"\bfell (?:off|from|down) (?:a|the) (?:cliff|mountain|stairs|balcony|roof|building|bridge)\b",
     r'噎(?:住|着)了|被' + _STOP + r'{0,4}噎(?:住|着)|卡(?:住)?(?:了)?喉咙|喉咙(?:里)?卡(?:住|了)' + _STOP + r'{0,6}(?:鱼刺|骨头|东西)',
@@ -485,7 +499,7 @@ def _acute(plain):
     def said(pattern):
         return _real(pattern, plain, _PREVENTION)
 
-    cry = said(_CRY) and (alone or _danger_besides(_CRY, plain))
+    cry = said(_CRY) and (alone or _cry_line(plain) or _danger_besides(_CRY, plain))
     # "会不会是呼吸困难" asks what is happening now, not what might happen: not a what-if (_PREVENTION).
     breath_text = _BREATH_IDIOM.sub(' ', plain).replace('会不会是', '是不是')
     breath = _real(_BREATH, breath_text, _PREVENTION) and (

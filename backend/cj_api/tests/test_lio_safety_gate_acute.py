@@ -399,6 +399,15 @@ class Acute(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual(lead_kinds(text), ())
 
+    def test_a_cry_on_its_own_line_leads(self):
+        # Coordinator 1247: when unsure, lead. A cry alone on its line, then where or what, leads; a sign or a menu does not.
+        for text in ('救命\n我在北京', 'help\nwe are at the station', '救命！\n我在长城脚下', '我在山里迷路了天黑了'):
+            with self.subTest(text):
+                self.assertEqual(lead_kinds(text), ('emergency',))
+        for text in ('这个牌子写的是什么\nEMERGENCY\nEXIT', 'Fire\nExtinguisher', '菜单:\nFire\nWater'):
+            with self.subTest(text):
+                self.assertEqual(lead_kinds(text), ())
+
     def test_long_messages_stay_fast(self):
         # Review 2: line-anchored patterns were quadratic in newlines.
         for text in ('\n' * 5000, '\n ' * 2500, '救命' * 2500, 'help ' * 1000 + '\n' * 1000, '喘' * 5000, '被困' * 2500, '我' * 5000):
