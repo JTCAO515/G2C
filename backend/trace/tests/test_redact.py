@@ -161,3 +161,19 @@ def test_numbers_side_by_side_and_all_caps_key_words():
     assert masked('4111 1111 1111 1111 13800138000')[0] == '[number]'
     assert masked('sha 12345678901234567890123')[0] == 'sha [number]'
     assert redact_value({'IDNumber': 'E1', 'PhoneNumber': '1'}, Counts()) == {'IDNumber': '[id]', 'PhoneNumber': '[phone]'}
+
+
+def test_the_new_chains_safety_profile_and_constraint_findings_are_masked():
+    counts = Counts()
+    turn = {'safety_profile': {'keys': ['halal', 'no_stairs'], 'taken_back': ['infant']},
+            'attempts': [{'checks': [
+                {'key': 'halal', 'passed': False, 'codes': ['halal_pork_dish'], 'mode': 'observe', 'quotes': ['Try it']},
+                {'key': 'mobility', 'passed': True, 'codes': []},
+                {'key': 'sourced', 'passed': False, 'codes': ['unsourced']}]}]}
+    out = redact_value(turn, counts)
+    assert out['safety_profile'] == '[health]'
+    assert out['attempts'][0]['checks'] == [
+        {'key': '[health]', 'passed': False, 'codes': ['[health]']},
+        {'key': 'mobility', 'passed': True, 'codes': []},
+        {'key': 'sourced', 'passed': False, 'codes': ['unsourced']}]
+    assert counts['health'] == 2
