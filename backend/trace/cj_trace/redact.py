@@ -44,13 +44,16 @@ KEY_CLASSES = {
     'address': ('home_address', 'street_address', 'residential_address'),
     'health': ('health', 'allergy', 'allergies', 'allergens', 'medical', 'medication', 'medications',
                'medical_conditions', 'health_conditions', 'disability', 'mobility', 'pregnancy', 'diet_restrictions',
-               'dietary_restrictions', 'safety_critical'),
+               'dietary_restrictions', 'safety_critical', 'safety_profile'),
     'trip_private': ('companions', 'companion', 'travel_party', 'child_ages', 'travel_info', 'trip_info',
                      'trip_private', 'private_trip_info'),
 }
 _KEY_CLASS = {key: label for label, keys in KEY_CLASSES.items() for key in keys}
 _COORDINATE_KEYS = frozenset({'lat', 'lng', 'lon', 'latitude', 'longitude'})
 _POSITION_KEYS = frozenset({'location', 'coordinates', 'coordinate', 'center', 'position', 'lnglat', 'latlng'})
+# Checks of the new chain against the traveler's constraints (lio_harness.verify, #2984): an entry that found
+# something says which constraint holds (halal, an allergy, mobility), so the whole entry is masked.
+_CONSTRAINT_CHECKS = frozenset({'halal', 'diet_allergy', 'mobility'})
 
 HEALTH_TERMS = (
     '过敏', '哮喘', '糖尿病', '心脏病', '高血压', '低血糖', '癫痫', '怀孕', '孕期', '孕妇', '轮椅', '残疾', '残障',
@@ -212,6 +215,10 @@ def redact_value(value, counts=None):
     if isinstance(value, list):
         return [redact_value(item, counts) for item in value]
     if isinstance(value, dict):
+        check = value.get('key')
+        if isinstance(check, str) and check in _CONSTRAINT_CHECKS and value.get('codes'):
+            counts.add('health')
+            return dict(key='[health]', passed=False, codes=['[health]'])
         out = {}
         for key, item in value.items():
             if isinstance(key, str):
