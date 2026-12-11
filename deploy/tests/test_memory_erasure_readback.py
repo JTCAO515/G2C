@@ -209,6 +209,51 @@ def test_readback_stops_at_its_deadline(monkeypatch):
         tool.readback(FakeDB())
 
 
+class TimedDB(FakeDB):
+    """Logs 'S' for every database statement (FETCH included) and 'T' for every clock read."""
+
+    def __init__(self, events, **kw):
+        super().__init__(**kw)
+        self.events = events
+
+    def cursor(self, name):
+        cursor = super().cursor(name)
+        execute, fetchmany, events = cursor.execute, cursor.fetchmany, self.events
+        cursor.execute = lambda text, params: (events.append('S'), execute(text, params))[1]
+        cursor.fetchmany = lambda n: (events.append('S'), fetchmany(n))[1]
+        return cursor
+
+    def execute(self, text, params=None):
+        if text is tool.CLEANUP_OPERATIONS:
+            self.events.append('first')
+        self.events.append('S')
+        return super().execute(text, params)
+
+
+def test_every_statement_after_the_first_checks_is_preceded_by_a_deadline_check(monkeypatch):
+    # #2725 (R lane): the limit plus at most one statement, not a whole run of unchecked statements.
+    events = []
+    monkeypatch.setattr(tool.time, 'monotonic', lambda: events.append('T') or 0.0)
+    db = TimedDB(events)
+    db.missed = {'cj_run_record': [('A', 'r1', MODEL, model_input(TRIP, slot('gone'), NOW))]}
+    tool.readback(db)
+    assert events[0] == 'T'                                    # the deadline starts before the transaction
+    first = events.index('first')
+    assert events[:first].count('S') == 4                      # SET, SET, read-only and operator checks
+    assert events[first - 1] == 'T'                            # checked before CLEANUP_OPERATIONS
+    after = [e for e in events[first:] if e != 'first']
+    assert after.count('S') > 20 and 'SS' not in ''.join(after), ''.join(after)
+
+
+def test_deadline_plus_one_statement_and_connect_stay_under_the_wrapper_timeout():
+    remote = wrapper().REMOTE
+    assert remote[0] == 'timeout'
+    statement = re.search(r"statement_timeout='(\d+)s'", Path(tool.__file__).read_text())
+    assert statement, 'statement_timeout literal moved'
+    # deadline + the one statement after the last check + connect and the database check before the deadline starts
+    assert tool.DEADLINE + int(statement.group(1)) + 20 < int(remote[1])
+
+
 def test_wrapper_takes_no_arguments(capsys):
     assert wrapper().main(['anything']) == 2
 
