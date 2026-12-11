@@ -146,10 +146,12 @@ def _whole_statement(body):
 
 
 def about_safety(text):
-    """True when the new chain's gate finds a lead kind in this message (crisis, emergency, police, lost documents,
-    medical, overstay): the same recogniser, not a second list."""
+    """True when the new chain's gate opens its emergency route on this message (crisis, emergency, police, lost
+    documents, medical, overstay): the same recogniser, not a second list. The rules before #3079 alone, as the gate
+    routes (#3089 step 1, coordinator 1274): what only #3079's patterns find keeps its route, a memory command included,
+    with the reviewed lines first (#3080 review 7)."""
     from cj_api.lio_safety_gate import LEAD_KEYS, recognise
-    return bool(LEAD_KEYS.intersection(recognise(text)))
+    return bool(LEAD_KEYS.intersection(recognise(text, acute=False)))
 
 
 def classify(text, locale='zh', *, safety=True):

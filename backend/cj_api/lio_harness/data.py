@@ -159,6 +159,7 @@ class Gate:
     keys: tuple = ()  # the safety requirements that matched
     allergy: bool = False  # with a profile: strip_unsafe takes tasting advice out (safety_gate computes it); unused without
     profile: object = None  # the turn's safety_profile.Profile while CJ_LIO_HARNESS_SAFETY_PROFILE is 1 (M-3), else None
+    notice: tuple = ()  # #3089 step 1: leading kinds only #3079's patterns find; the route stays, the reviewed lines go first
 
 
 @dataclass(frozen=True)

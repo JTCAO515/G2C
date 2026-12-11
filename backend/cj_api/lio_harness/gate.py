@@ -28,8 +28,11 @@ def safety_gate(request, state, profile=None):
     overstay) are keys too; and `Gate.allergy`, which strip_unsafe follows, is true when old_allergy holds, or the
     profile holds an allergy:* constraint, or an unread entry. So halal said in the conversation alone takes no
     sentence out, halal in the traveler file does (old_allergy sees the entry)."""
-    from ..lio_safety_gate import LEAD_KEYS, recognise
-    keys = list(recognise(request.text))
+    from ..lio_safety_gate import LEAD_KEYS, notice
+    # #3089 step 1 (coordinator 1274): the route is opened by the rules before #3079 alone, so whatever they led on routes
+    # as before; what only #3079's patterns find is `notice`.
+    old, found = notice(request.text)
+    keys = list(old)
     floor = old_allergy(request, state)
     allergy = floor
     if profile is not None:
@@ -40,7 +43,7 @@ def safety_gate(request, state, profile=None):
     elif floor:
         keys.append('safety_profile')
     risk = 'emergency' if LEAD_KEYS.intersection(keys) else None
-    return Gate(risk, tuple(dict.fromkeys(keys)), profile=profile, allergy=allergy)
+    return Gate(risk, tuple(dict.fromkeys(keys)), profile=profile, allergy=allergy, notice=found)
 
 
 def fixed_lines(request, gate):
@@ -49,10 +52,20 @@ def fixed_lines(request, gate):
     gives the plain conservative answer. Lines exist in Chinese and English; any other answer language gets English."""
     if gate.risk == 'decline':
         return ''
-    from ..lio_safety_gate import LEAD_KEYS, lead, recognise
+    from ..lio_safety_gate import LEAD_KEYS, lead_kept, recognise
     # A gate made by hand (a test, a caller that only knows the risk) carries no kinds: read them from the message.
-    keys = gate.keys if LEAD_KEYS.intersection(gate.keys) else recognise(request.text)
-    return lead(keys, request.text, request.locale)
+    keys = (*gate.keys, *gate.notice) if LEAD_KEYS.intersection(gate.keys) else recognise(request.text)
+    # Coordinator 1279: main's lines first, word for word; a line only #3079's patterns add comes after them.
+    return lead_kept(keys, request.text, request.locale)
+
+
+def notice_lines(request, gate):
+    """#3089 step 1: the reviewed lines for what only #3079's patterns found, first in a reply on its own route; '' for
+    none (coordinator 1274)."""
+    if not gate.notice or gate.risk is not None:
+        return ''
+    from ..lio_safety_gate import lead
+    return lead(gate.notice, request.text, request.locale)
 
 
 def card_domains_to_leave_out(gate):

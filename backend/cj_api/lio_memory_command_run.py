@@ -191,6 +191,9 @@ def _remember(worker, binding, text):
     if sensitive(text):
         # M-2: health and faith never become a suggestion; nothing is prepared or called.
         return 'sensitive', None
+    if getattr(worker, 'lio_no_memory_extract', None) == binding.run_id:
+        # #3089 step 1: a message the reviewed lines lead (coordinator 1270) gives no suggestion either.
+        return 'not_saved', None
     lio_memory = worker.lio_memory
     reader = getattr(lio_memory, 'extract_outcome', None)
     if reader is None:
