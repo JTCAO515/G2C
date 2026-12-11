@@ -93,3 +93,6 @@ def main(config):
 
 if __name__ == '__main__':
     main(json.loads(Path(os.environ['CJ_E2E_CONNINFO']).read_bytes()))
+    # #3019: the pool Memory count (s-signin-hk.py pool-memory) on the same fresh cluster, with its own fixture.
+    from signin_pool_memory_count_pg import main as pool_memory_count
+    pool_memory_count(json.loads(Path(os.environ['CJ_E2E_CONNINFO']).read_bytes()))

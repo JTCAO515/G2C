@@ -44,11 +44,11 @@ enum LioReminderPlanner {
     /// A-8 (#2852): the prefixes the other kinds will use under the same account prefix (A-1 §5). Each joins
     /// `engineKinds` only in the change that adds it to the sync's requests: a sync removes what this engine owns and
     /// does not want, so owning one earlier would remove the notifications a card's "remind me" sets for it. Closed
-    /// days joined with the server's records (`LioServerReminderPlanner`).
+    /// days joined with the server's records (`LioServerReminderPlanner`), train checks with their own rule (A-6).
     static let closedKind = "closed-"
     static let lastKind = "last-"
     static let trainKind = "train-"
-    static let engineKinds = [leaveKind, stayKind, closedKind]
+    static let engineKinds = [leaveKind, stayKind, closedKind, trainKind]
 
     /// `HH:mm` from a plan time (which may carry seconds), or nil when it is not a clock time.
     static func clock(_ text: String) -> String? {
@@ -179,7 +179,8 @@ enum LioReminderPlanner {
     // MARK: - Everything
 
     /// A-8 (#2852): the notifications the levels ask for, by kind, before the budget. Only the kinds the phone plans
-    /// today (time to leave, visa-free stay) and only at the third level; the other kinds come with their own rules.
+    /// today (time to leave, visa-free stay, the train check of A-6) and only at the third level; the other kinds come
+    /// with their own rules.
     static func requests(settings: LioReminderSettings, profile: LioTravelProfile, rules: LioArrivalRules?, now: Date,
                          language: LioLanguage, scope: LioAttractionReminderScope)
         -> [(LioReminderKind, LioAttractionReminder.Request)] {
@@ -191,6 +192,10 @@ enum LioReminderPlanner {
         if settings.notifies(.visaStay), let stay = stay(profile: profile, rules: rules, today: LioArrivalDay(date: now)),
            settings.notifiesStay(transit: stay.isTransit) {
             all += stayRequests(stay, now: now, language: language, scope: scope).map { (.visaStay, $0) }
+        }
+        if settings.notifies(.trainCheck), let train = LioTravelNumberReminders.trainCheck(profile: profile, now: now),
+           let request = LioTravelNumberReminders.trainRequest(train, scope: scope, now: now, language: language) {
+            all.append((.trainCheck, request))
         }
         return all
     }

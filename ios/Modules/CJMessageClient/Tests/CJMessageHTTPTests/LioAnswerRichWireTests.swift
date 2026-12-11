@@ -65,7 +65,7 @@ struct LioAnswerRichWireTests {
     }
 
     @Test(arguments: [
-        #"{"version":"LIO-answer-rich.2","entities":[{"type":"place","start":2,"end":4,"place_id":"pl_bj_gugong"}]}"#,
+        #"{"version":"LIO-answer-rich.3","entities":[{"type":"place","start":2,"end":4,"place_id":"pl_bj_gugong"}]}"#,
         #"{"version":"lio-answer-rich.1","entities":[{"type":"place","start":2,"end":4,"place_id":"pl_bj_gugong"}]}"#,
         #"{"version":"LIO-answer-rich.1"}"#,
         #"{"version":"LIO-answer-rich.1","entities":[]}"#,

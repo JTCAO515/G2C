@@ -66,6 +66,11 @@ ECB_INTERNAL_SUBJECTS='CJ_ECB_INTERNAL_SUBJECTS_JSON'
 # #2565 (coordinator 12-08): common.env, both roles. The formal sign-in pool subjects (s-signin-pool-roster.py writes
 # them with the demo roster) that plug-in rosters may name besides G2C@01-99; read by deploy/hk/plugin_roster.py only.
 SIGNIN_POOL_SUBJECTS='CJ_SIGNIN_POOL_SUBJECTS_JSON'
+# #3019 (coordinator 990/992): common.env, both roles. `on` keeps the accounts of that pool roster out of Memory (not
+# read, not extracted, not written; cj_api.signin_pool_memory); `off` or absent changes nothing and reads no roster.
+# Runtime.load refuses any other value and, with `on`, an absent or malformed roster (signin_pool_memory below).
+# Registered only: absent stays off.
+SIGNIN_POOL_MEMORY_OFF='CJ_SIGNIN_POOL_MEMORY_OFF'
 # #2565 (JT 12-08): overrides of the shared M4 allowances (cj_usage.authorization_budget.M4_LIMIT_BOUNDS); absent
 # keeps the code's values. Checked by Runtime.load and read again by every budget check.
 M4_LIMITS=M4_LIMITS_ENV
@@ -115,6 +120,10 @@ LIO_SWITCHES=frozenset({
     # #2633: a factual question inside an ongoing plan goes to the answer path (lio_planning_consult; worker only; only
     # '0' or '1', anything else fails the turn). Registered only: absent stays off.
     'CJ_LIO_PLANNING_CONSULT_ANSWER',
+    # R-0 #2660: memory commands answered by the program, "not saved" line and the one-time diet/mobility hint
+    # (lio_memory_commands; worker only; only 'off' or 'on', anything else fails the answer; needs CJ_LIO_MEMORY_GUARD=on,
+    # without it nothing is taken). Registered only: absent stays off.
+    'CJ_LIO_MEMORY_COMMANDS',
     # #2437: a consult that names a city has it resolved before the answer (lio_consult_city; worker only; only '0' or
     # '1', anything else fails the turn). Registered only: absent stays off.
     'CJ_LIO_CONSULT_CITY',
@@ -129,6 +138,10 @@ LIO_SWITCHES=frozenset({
     # cj_trip.reminder_weather; api only; read on every request; only '1' turns it on). Off until the App is confirmed
     # to show, mute and word weather_alert cards (#2852, coordinator reminders 860). Registered only: absent stays off.
     'CJ_LIO_TRIP_WEATHER_ALERTS',
+    # #2847 (A-3): the trip reminder read also computes `last_service` (cj_trip.local_reminder_read; api only; read on
+    # every request; only '1' turns it on; no external call). Off until the App shows and mutes it (#2852, coordinator
+    # reminders 961). Registered only: absent stays off.
+    'CJ_LIO_TRIP_LAST_SERVICE',
     # #2851 (A-7): a trip reminder read that asks for TRIP-REMINDERS.2 gets each record's words (cj_trip.
     # local_reminder_read, cj_feasibility.reminder_text; api only; read on every request; only '1' turns it on; off,
     # the request is answered in TRIP-REMINDERS.1). Registered only: absent stays off.
@@ -139,7 +152,10 @@ LIO_SWITCHES=frozenset({
     # Hong Kong env files on 2026-12-09 05:46:40Z (key names only): 0 lines each in common.env, api.env and worker.env,
     # and no key there begins with CJ_LIO_HARNESS.
     'CJ_LIO_HARNESS','CJ_LIO_HARNESS_SUBJECTS_JSON','CJ_LIO_HARNESS_DECLINE','CJ_LIO_HARNESS_PII_MASK',
-    'CJ_LIO_HARNESS_EFFORT'})
+    'CJ_LIO_HARNESS_EFFORT',
+    # #2983 (M-3): the conversation's safety profile feeds the gate (cj_api.lio_harness.switch; worker reads it; only '0'/'1').
+    # Registered only: absent stays off.
+    'CJ_LIO_HARNESS_SAFETY_PROFILE'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.
@@ -147,6 +163,8 @@ FORMAL_SIGNIN_API=frozenset({'CJ_FORMAL_SIGNIN_METHODS'})
 FORMAL_SIGNIN_WORKER=frozenset({'CJ_FORMAL_SIGNIN_METHODS','CJ_FORMAL_SIGNIN_ADMISSION','CJ_FORMAL_SIGNIN_ALLOWLIST_JSON',
     'CJ_FORMAL_SIGNIN_APPLE_AUDIENCE','CJ_FORMAL_SIGNIN_GOOGLE_AUDIENCE','CJ_SIGNIN_WORKER_URI',
     'CJ_FORMAL_SIGNIN_APPLE_WEB_AUDIENCE','CJ_FORMAL_SIGNIN_GOOGLE_WEB_AUDIENCE',
+    # ADR-0017: site-wide daily caps (new accounts, code mails); absent keeps the code's 20 and 300.
+    'CJ_FORMAL_SIGNIN_DAILY_ACCOUNTS','CJ_FORMAL_SIGNIN_DAILY_MAILS',
     'CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64','CJ_FORMAL_SIGNIN_CODE_KEY_B64',
     # Real email codes (Aliyun DirectMail): the switch and the three credentials JT writes himself; worker only.
     'CJ_FORMAL_SIGNIN_MAILER','CJ_DIRECTMAIL_ACCESS_KEY_ID','CJ_DIRECTMAIL_ACCESS_KEY_SECRET','CJ_DIRECTMAIL_ACCOUNT_NAME',
@@ -208,7 +226,9 @@ COMMON_ENV_NAMES=frozenset({
     'CJ_WORKER_CONCURRENCY_LARGE','CJ_WORKER_DELIVERY_NOTIFY','CJ_WORKER_IDLE_BACKOFF_SECONDS',
     'CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
     # #2565: the formal pool roster and the shared M4 allowance overrides (see SIGNIN_POOL_SUBJECTS, M4_LIMITS).
-    SIGNIN_POOL_SUBJECTS,M4_LIMITS})
+    SIGNIN_POOL_SUBJECTS,M4_LIMITS,
+    # #3019: pool accounts without Memory (see SIGNIN_POOL_MEMORY_OFF).
+    SIGNIN_POOL_MEMORY_OFF})
 
 
 def load_secret_environment(role,*,root=Path('/run/secrets')):
@@ -339,6 +359,26 @@ def demo_later_periods(context, now):
     return tuple(chain[index+2:])
 
 
+def signin_pool_memory():
+    """#3019: whether CJ_SIGNIN_POOL_MEMORY_OFF is on, checked at start-up (api and worker) or ValueError.
+
+    Only `off`/`on` (absent = off). With `on` the pool roster must be present and pass both the plug-in roster check
+    (plugin_roster.pool_subjects) and the parser the switch reads at run time, so a broken roster stops the offline loader
+    check before C9 writes it instead of silently costing invitation accounts their Memory. `[]` is no pool account.
+    With `off` the roster is not read here, as before."""
+    from cj_api.signin_pool_memory import roster_subjects,switch_on
+    try:on=switch_on()
+    except ValueError:raise ValueError('explicit_signin_pool_memory_off_required') from None
+    if not on:return False
+    raw=os.environ.get(SIGNIN_POOL_SUBJECTS)
+    from .plugin_roster import pool_subjects
+    try:
+        if raw is None:raise ValueError('absent')
+        pool_subjects(raw);roster_subjects(raw)
+    except ValueError:raise ValueError('signin_pool_memory_roster_required') from None
+    return True
+
+
 def beta_subjects():
     subjects=json.loads(os.environ['CJ_BETA_SUBJECTS_JSON'],object_pairs_hook=reject_duplicates(ValueError,'duplicate_beta_subject_field'))
     if (type(subjects) is not list or not subjects
@@ -383,6 +423,7 @@ class Runtime:
         authorization();root=Path(root)
         try:m4_limit_overrides()
         except BudgetUnknown:raise ValueError('explicit_m4_limits_required') from None
+        signin_pool_memory()
         root.mkdir(mode=0o700,parents=True,exist_ok=True)
         subjects,demo_subjects=beta_subjects()
         assembly_subjects=frozenset()

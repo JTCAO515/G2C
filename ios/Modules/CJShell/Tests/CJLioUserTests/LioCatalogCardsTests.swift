@@ -1,3 +1,4 @@
+import CJMessageHTTP
 import Foundation
 import Testing
 @testable import CJLioUser
@@ -56,7 +57,8 @@ struct LioCatalogCardsTests {
             ["kind": "steps", "steps": ["坐地铁2号线", "从7号口出站"]],
             "not an object",
             ["kind": "steps", "steps": ["第二张", "同类"]],
-            ["kind": "source", "title": "国家移民管理局", "url": "https://www.nia.gov.cn/", "observed_at": "2026-12-01"],
+            ["kind": "source", "title": "国家移民管理局", "url": "https://www.nia.gov.cn/", "observed_at": "2026-12-01",
+             "publisher": "国家移民管理局", "published_on": "2026-11-25"],
         ]
         let cards = LioCatalogCard.cards(list)
         #expect(cards.map(\.kind) == [.steps, .source], "one card a kind, in order; the unknown one skipped")
@@ -87,6 +89,37 @@ struct LioCatalogCardsTests {
         let face = try #require(card.faceContent)
         #expect(!String(describing: face).contains("my secret words"))
         #expect(face.brightFace.greeting == nil)
+    }
+
+    /// A source card needs its publisher and publication day, and a card with a field the catalogue does not have
+    /// is dropped.
+    @Test func aSourceNeedsItsPublisherAndNoCardCarriesExtraFields() {
+        var source: [String: Any] = ["kind": "source", "title": "t", "url": "https://www.nia.gov.cn/",
+                                     "observed_at": "2026-12-01", "publisher": "国家移民管理局", "published_on": "2026-11-25"]
+        #expect(LioCatalogCard(source) != nil)
+        for (key, value) in [("publisher", String(repeating: "局", count: 61)), ("published_on", "2026-02-30")] {
+            var bad = source
+            bad[key] = value
+            #expect(LioCatalogCard(bad) == nil, "\(key)")
+        }
+        source["extra"] = "x"
+        #expect(LioCatalogCard(source) == nil)
+        #expect(LioCatalogCardCopy.published(by: "国家移民管理局", on: "2026-11-25", language: .chinese,
+                                             now: LioAttractionBookingRule.day("2026-12-10")!) == "国家移民管理局 · 11月25日发布")
+    }
+
+    /// #2836: a rich.2 row's cards reach the turn the chat draws; the traveler's words and gloss stay off the face
+    /// shown to others.
+    @Test func aRowsShowCardsReachTheTurn() throws {
+        let card = try JSONSerialization.data(withJSONObject: ["kind": "ask", "zh": "您好！", "gloss": "Show this card.",
+                                                               "original": "my words"])
+        let message = LioTimelineWire.Message(id: "m1", question: "q", answer: "a", state: .completed, activity: nil,
+                                              sources: [], trip: nil, memoryTags: [], rich: .init(show: [card]))
+        let row = LioTimelineTurn(message, richEnabled: true)
+        #expect(row.showCards.map(\.kind) == [.ask])
+        #expect(LioTimelineTurn(message, richEnabled: false).showCards.isEmpty)
+        let face = try #require(row.showCards.first?.faceContent)
+        #expect(!String(describing: face).contains("Show this card.") && !String(describing: face).contains("my words"))
     }
 
     @Test func theCheckedDayIsWrittenForTheTraveler() {

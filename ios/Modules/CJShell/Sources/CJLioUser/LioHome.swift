@@ -1673,6 +1673,10 @@ public struct LioHome<MenuContent: View>: View {
                     LioAnswerCards(cards: turn.cards, language: language, routable: chatRoutableTools,
                                    open: { openCard($0) })
                 }
+                // #2836: the new chain's catalogue cards.
+                if answerRichOn, turn.status == .finished, !turn.showCards.isEmpty {
+                    LioCatalogCards(cards: turn.showCards, language: language)
+                }
                 if turn.status == .finished, let note = turn.memoryNote {
                     LioMemoryNoteLine(note: note, language: language,
                                       open: savedMemory == nil ? nil : { showsMemoryNotePage = true })

@@ -20,6 +20,9 @@ off), when `kinds` has `weather_alert` and the weather relay is configured
 the alerts are asked for outside it (`cj_trip.reminder_weather`, never inside a database transaction), then the trip is
 read again for the answer; a version that changed in between gives no weather alert. Not configured: no weather alert.
 
+Last service (A-3 #2847): only with `CJ_LIO_TRIP_LAST_SERVICE=1` (api.env, read on every request; anything else is off).
+Off, `last_service` in `kinds` is answered as usual with no record of that kind. No external call.
+
 Words (A-7 #2851, TRIP-REMINDERS.2): a read that asks for it with `version=TRIP-REMINDERS.2&language=zh|en` (exactly those
 four parameters) is answered in TRIP-REMINDERS.2 when `CJ_LIO_TRIP_REMINDER_TEXT=1` (api.env, read on every request):
 each record as in .1 plus `text`, the card's words (`cj_feasibility.reminder_text`; the fixed template until the model
@@ -53,6 +56,7 @@ TEXT_SWITCH = 'CJ_LIO_TRIP_REMINDER_TEXT'
 PATH = '/v1/trip-reminders'
 SWITCH = 'CJ_LIO_TRIP_REMINDERS'
 WEATHER_SWITCH = 'CJ_LIO_TRIP_WEATHER_ALERTS'
+LAST_SERVICE_SWITCH = 'CJ_LIO_TRIP_LAST_SERVICE'
 CONTENT_VERSIONS = ('structured.3', 'structured.4')
 _ISO = {'monday': 1, 'tuesday': 2, 'wednesday': 3, 'thursday': 4, 'friday': 5, 'saturday': 6, 'sunday': 7}
 
@@ -65,6 +69,11 @@ def enabled(environ=None):
 def weather_enabled(environ=None):
     """Only the exact value '1' lets the read weigh weather alerts; anything else is off (fail closed)."""
     return (os.environ if environ is None else environ).get(WEATHER_SWITCH) == '1'
+
+
+def last_service_enabled(environ=None):
+    """Only the exact value '1' lets the read compute `last_service`; anything else is off (fail closed)."""
+    return (os.environ if environ is None else environ).get(LAST_SERVICE_SWITCH) == '1'
 
 
 def text_enabled(environ=None):
@@ -129,7 +138,8 @@ def _source(url, channel):
 def rule_facts(doc=None):
     """`facts(topic, item) -> reminders.Fact | None` from the booking rules: `booking` and `closed` values of the rule
     whose name or alias equals the item's place name (zh first, then en); None when no rule matches or, for `closed`,
-    the rule does not state its closed weekdays."""
+    the rule does not state its closed weekdays. No `last_service` card exists yet (A-3 #2847, data source #2982): that
+    topic is None, so a late transit leg is a `last_service` record saying "not verified", never a time."""
     doc = attraction.load_rules() if doc is None else doc
     index = {}
     for rule in doc['rules']:
@@ -219,6 +229,8 @@ def _routes(app, boundary, *, max_response_bytes, clock=None, facts=None):
             kinds = parse_kinds(query['kinds'])
         except ValueError:
             return _error(request, 400, 'INVALID_INPUT', 'input', 'failed', 'do_not_retry')
+        if not last_service_enabled():
+            kinds = tuple(kind for kind in kinds if kind != 'last_service')
 
         weather = (getattr(request.app.state, 'reminder_weather_alerts', None)
                    if 'weather_alert' in kinds and weather_enabled() else None)

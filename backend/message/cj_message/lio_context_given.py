@@ -1,7 +1,8 @@
 """Which earlier messages a RUN really handed a model, as original text (P-3 follow-up, #2643; CJ_LIO_MEMORY_MASK).
 
-P-3 withholds an earlier reply once a stopped item's origin or an erased original sits before it in the conversation
-(`cj_api.lio_memory_mask`, the "cutoff"), because the reply may repeat the traveler's words it saw. A reply written after
+P-3 withholds an earlier reply once a stopped item's origin or an erased original sits before it in the conversation,
+or was taken before it in another conversation of the account (`cj_api.lio_memory_mask`, the "cutoffs"), because the
+reply may repeat the traveler's words it saw. A reply written after
 the stop saw a placeholder, and one far past the origin never saw it at all, yet both stay withheld forever. This record
 lets the mask ask what each reply really saw instead.
 
@@ -64,6 +65,8 @@ NOT_MODEL = {
     'backend/cj_api/lio_profile_cards.py': 'profile cards shown in the App',
     'backend/cj_api/local_lio_calendar_source.py': 'calendar compiler: quote checks against the current and cited originals',
     'backend/cj_api/local_lio_rich_source.py': 'plan trigger capture of the current original; no model inside',
+    'backend/cj_api/local_lio_memory.py': ('R-0 earlier_originals: the pause and the one-time hint are decided by code, '
+                                           'never handed to a model'),
     'backend/cj_api/local_memory_history.py': 'the current original for Memory history',
     'backend/draft/cj_draft/calendar_source.py': 'calendar compiler: ordinal source checks',
     'backend/memory/cj_memory/epoch_projection.py': 'Memory epoch projection',

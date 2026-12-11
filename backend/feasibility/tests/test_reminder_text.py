@@ -378,3 +378,25 @@ def test_every_button_keeps_the_apps_words(case_id):
     fixed = template(c['record'], c['language'], name=c['name'])
     assert all(label == rt._pick(c['language'], rt.ACTION_LABELS[action]) for action, label in fixed.actions)
     assert check(fixed, c['record'], c['language'], **args(c)) == []
+
+
+# --- A-3's own records (#2847, merged into main before this PR) --------------------------------------------------------
+def test_the_last_service_records_a3_makes_are_worded_and_pass_the_check():
+    """The question set's last_service records were written from the A-3 contract; these are the ones its code
+    actually makes (unverified, a Chinese and an ASCII line name, a leg past midnight), so the two agree on the facts."""
+    from test_reminders import ALL, bj, last_card, late_trip
+    from cj_feasibility.reminders import triggers
+    now = bj('2026-12-14T09:00:00')
+    made = [triggers(late_trip('22:30'), lambda topic, item: None, now, ALL),
+            triggers(late_trip('22:50'), last_card(line='1号线'), now, ALL),
+            triggers(late_trip('22:50'), last_card(line='Line 1'), now, ALL),
+            triggers(late_trip('00:30', ends_next_day=True), last_card(), now, ALL)]
+    assert [len(found) for found in made] == [1, 1, 1, 1]
+    for (trigger,) in made:
+        record = trigger.record()
+        for language, name in (('zh', '后海'), ('en', 'Houhai')):
+            text, source = render(record, language, name=name, now=now, known_names=KNOWN)
+            assert source == rt.TEMPLATE
+            assert check(text, record, language, name=name, known_names=KNOWN) == []
+            assert (record['facts']['last_departure'] is None) == ('未核实' in text.title if language == 'zh'
+                                                                     else 'not verified' in text.title)

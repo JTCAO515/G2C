@@ -202,6 +202,30 @@ class RouteChecks(unittest.TestCase):
         self.assertIsNone(route.item_name(content, 'no-such-item', 'zh'))
 
     @patch.dict(os.environ, {route.SWITCH: '1'})
+    def test_last_service_only_with_its_own_switch_exactly_one(self):
+        """A-3 #2847 (coordinator 961): off, `last_service` is answered as usual with no record of that kind."""
+        seen = []
+
+        def engine(trip, facts, now, kinds, *, alerts=None):
+            seen.append(tuple(kinds))
+            return ()
+        client = self.client()
+        query = 'trip_id=trip-1&kinds=closed_day,last_service'
+        with patch.object(route.reminders, 'triggers', engine):
+            for value in (None, '0', 'true', ' 1', '', '1'):
+                env = {key: v for key, v in os.environ.items() if key != route.LAST_SERVICE_SWITCH}
+                if value is not None:
+                    env[route.LAST_SERVICE_SWITCH] = value
+                with patch.dict(os.environ, env, clear=True):
+                    result = self.get(client, query)
+                self.assertEqual((result.status_code, result.json()['triggers']), (200, []), value)
+        self.assertEqual(seen, [('closed_day',)] * 5 + [('closed_day', 'last_service')])
+        # Only last_service asked for and the switch off: still the usual answer, the engine given no kind.
+        with patch.dict(os.environ, {route.LAST_SERVICE_SWITCH: '0'}):
+            body = self.get(client, 'trip_id=trip-1&kinds=last_service').json()
+        self.assertEqual((body['trip_version'], body['triggers']), (3, []))
+
+    @patch.dict(os.environ, {route.SWITCH: '1'})
     def test_not_the_owner_or_no_trip_reads_as_none(self):
         client = self.client()
         foreign = self.get(client, headers={'Authorization': 'Bearer token-b'}).json()

@@ -31,6 +31,9 @@ struct LioTravelProfile: Equatable, Sendable {
     var stops: [Stop] = []
     /// A-8 (#2852): the current plan, for the server's reminder records of its trip.
     var currentTrip: Trip?
+    /// A-6 (#2850): the flight or train number the traveller gave in the trip home's arrival step. Kept on the phone;
+    /// only the train check reads it (`LioTravelNumberReminders.trainCheck(profile:now:)`).
+    var arrivalNumber: String?
 
     struct Trip: Equatable, Sendable {
         let id: String
@@ -76,6 +79,7 @@ struct LioTravelProfile: Equatable, Sendable {
         result.onwardToThirdCountry = profile?.onwardToThirdCountry ?? false
         result.stops = stops(of: plan, arrival: result.arrival)
         result.currentTrip = plan.map { Trip(id: $0.tripID, version: $0.tripVersion, fromServer: $0.source == .chat) }
+        result.arrivalNumber = profile?.arrivalNumber
         return result
     }
 

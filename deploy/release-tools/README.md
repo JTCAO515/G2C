@@ -134,6 +134,8 @@ s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on`，并去掉自动保存开�
 
 正式登录可为每个提供方额外登记一个 Web 客户端。保留原生 `*_AUDIENCE` 的单值。Apple 在 `CJ_FORMAL_SIGNIN_APPLE_WEB_AUDIENCE` 登记与原 App 关联的 Services ID，Google 在 `CJ_FORMAL_SIGNIN_GOOGLE_WEB_AUDIENCE` 登记 Web OAuth client ID。这两个键只进 `worker.env`；不用时整行删掉，不留空值（`KEY=` 会让 worker 拒绝启动）。它们分别与网站的 `G2C_WEB_APPLE_CLIENT_ID`、`G2C_WEB_GOOGLE_CLIENT_ID` 对应。Google 的 `aud` 必须是一个已登记的字符串，`azp` 存在时必须与本次令牌的 `aud` 相等。Apple 注销仍由 iOS 获取新的原生授权码并用原生主 audience 撤销；Web 客户端签发的授权码不适用于这条撤销路径。
 
+正式登录有两个全站每日上限（ADR-0017 第 4 节，按最近 24 小时计）：`CJ_FORMAL_SIGNIN_DAILY_ACCOUNTS` 是新开户数，默认 20，范围 1–1000；`CJ_FORMAL_SIGNIN_DAILY_MAILS` 是验证码和关联码的发信数，默认 300，范围 1–10000。这两个键只进 `worker.env`，不用时整行删掉，用代码默认值；值必须是不带符号、空格和前导零的十进制数，否则 worker 拒绝启动。到达上限时，新开户返回 503，与号池用完时相同；发信则不写验证码、不发信，回复与不发信时相同。worker 日志分别记 `ACCOUNT_POOL_DAILY_CAP`、`ACCOUNT_SIGNIN_MAIL_DAILY_CAP`，主机上的 `ops_alerts.py check` 会对这两个词和 `ACCOUNT_POOL_EXHAUSTED` 计数，出现就告警；`s-signin-hk.py` 的日志计数也包含这三个词。
+
 **开放前。** 已冻结的 ACCOUNT-SIGNIN@1 和 @1.1 原范围未包含 Web。先就 Web 客户端取得适用范围的补充批准：沿用同一账号签发、身份绑定、准入和额度规则，每个提供方只额外接受明确登记的 Web audience，并确认回调与数据处理范围。候选代码通过本地验证仅说明兼容性，不代表这项合同扩展已获批。按红线流程合入并发布包含新键的镜像，在 worker 注册表读回新键、通过离线预检及原生兼容测试后，才可在获准窗口配置和开放对应入口。
 
 **验收。** 分别验证受邀旅客 App→Web、Web→App 登录时，同一提供方返回相同 `sub`，两端获得相同 G2C 账号 subject/owner、可读取同一份业务数据，注销路径仍正常。如果两端 `sub` 或账号不同，停止该提供方的 Web 入口，核对注册的客户端及身份关联。一个账号每种提供方只允许绑定一个身份，已验证邮箱和换绑码也不能把同一提供方的另一个 `sub` 并入已有绑定。
@@ -175,7 +177,7 @@ s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on`，并去掉自动保存开�
 
 - 新 worktree 第一次 merge 会报 stash failed，重试即可。`c0.source.json` 冲突时取 theirs，再按 source_c0 重新生成。
 - 源提交首轮 CI 必须全绿，verify local 会检查。CI 排队时只能等。
-- 57 条以上审查时，中继的 GitHub 读请求会超过 256；上限已改为 512。
+- 57 条以上审查时，中继的 GitHub 读请求会超过 256，后来改成 512；S22 的 -87（64d6a23a..a9451bcd，218 个 first-parent 合并、56 条 related）又超过了 512，上限改为 1024（#3066）。中继在 apply 读 GitHub 之前，先用本地 git 和 gate 算出最少要读的次数，并检查范围内的提交总数：读取下限达到 1024，或提交总数超过 1000（香港 compare 最多读 10 页），就几秒内拒绝，不会读了十几分钟才失败。但 stage-permanent 和 write-gate 已经用掉这个 run 号，重试要换号。读一次约 1.6 秒，600 次要 16 分钟左右，write-gate 窗口一共 29 分钟：写完门禁就马上 apply。
 - 范围内任何一个 PR 缺精确 head 的 APPROVE，香港端 `verify_release_range` 就会拒绝。所以要在 apply 之前先在本机核对一遍范围。
 - 包含 #1769 或 #1770 的发布，切换前要先把香港 schema 升到 0056 和 0057。
 - C 会话令牌有效期 7 天；过期后发布需要重新走签发授权，由 JT 决定。

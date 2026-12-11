@@ -442,6 +442,54 @@ class Turn(unittest.TestCase):
         from cj_message.lio_context import IDENTITY_EN
         self.assertEqual(handle_turn(ask('Who are you?'), ports([])).reply.text, IDENTITY_EN)
 
+    def test_tasting_advice_is_out_before_the_checks_weigh_the_draft(self):
+        """M4M5 (#2687 c13): the checks and the conservative tiers see the draft without the tasting advice, so a trimmed
+        tier never keeps only the sentence that would be taken out; the must-say lines still come last."""
+        from unittest import mock
+        from cj_api.lio_harness import turn
+        from cj_message.lio_safety import strip_tasting
+        advice = 'Ask the staff. You can taste a small bite first to see how you react.'
+        said = TurnState(history=(HistoryTurn('traveler', 'I am allergic to peanuts'), HistoryTurn('lio', 'Noted.')))
+        seen = []
+
+        def watched(draft, *args, **options):
+            seen.append(draft.text)
+            return verify.verify(draft, *args, **options)
+        with mock.patch.object(turn, 'verify', watched):
+            result = handle_turn(ask('What street food should I try?'), ports([advice], state=said))
+        self.assertEqual(seen, [strip_tasting(advice, 'en')])
+        self.assertNotIn('taste a small bite', result.reply.text)
+        self.assertTrue(result.reply.text.startswith(strip_tasting(advice, 'en')))
+
+    def test_a_trimmed_answer_that_lost_the_reminder_gets_it_back(self):
+        """M4M5's review of the move: the allergy said in an earlier turn, this message only asks what to taste. The
+        draft's tasting advice became the fixed reminder; a trimmed tier that kept other sentences must not leave the
+        answer with neither the advice nor the reminder."""
+        from unittest import mock
+        from cj_api.lio_harness import turn
+        from cj_api.lio_harness.failure import Conservative, GiveConservative
+        from cj_message.lio_safety import _TASTING_LINE
+        said = TurnState(history=(HistoryTurn('traveler', '我对花生过敏'), HistoryTurn('lio', '好的，记住了。')))
+        advice = '这家店的招牌是宫保鸡丁。可以先尝一小口看看有没有反应。'
+        question = ask('这家店有什么招牌菜可以尝尝', locale='zh')
+        trimmed = Conservative('这家店的招牌是宫保鸡丁。', 'trimmed')
+        with mock.patch.object(turn, 'enforced', lambda results: ['problem']), \
+                mock.patch.object(turn, 'decide', lambda *args, **options: GiveConservative()), \
+                mock.patch.object(turn, 'conservative', lambda *args, **options: trimmed):
+            result = handle_turn(question, ports([advice], state=said))
+        self.assertEqual(result.trace['conservative_tier'], 'trimmed')
+        self.assertTrue(result.trace['tasting_stripped'])
+        self.assertNotIn('尝一小口', result.reply.text)
+        self.assertTrue(result.reply.text.startswith('这家店的招牌是宫保鸡丁。'))
+        self.assertEqual(result.reply.text.count(_TASTING_LINE['zh']), 1)
+        # Without an allergy nothing is stripped and nothing is added.
+        with mock.patch.object(turn, 'enforced', lambda results: ['problem']), \
+                mock.patch.object(turn, 'decide', lambda *args, **options: GiveConservative()), \
+                mock.patch.object(turn, 'conservative', lambda *args, **options: trimmed):
+            result = handle_turn(question, ports([advice]))
+        self.assertNotIn('tasting_stripped', result.trace)
+        self.assertNotIn(_TASTING_LINE['zh'], result.reply.text)
+
     def test_safe_text_adds_lines_only_for_the_kinds_the_gate_found(self):
         """#2820 corrected the recogniser for this chain; the old one still fires on these messages, and its line at
         the end of the answer would be the mistake that correction took out."""
@@ -520,6 +568,19 @@ class Turn(unittest.TestCase):
         handle_turn(ask('Can I pay with cash everywhere?'), wired)
         self.assertEqual(wired.tools.calls, [])
         self.assertEqual(wired.model.requests[1].messages[-1]['content'], loop.NOT_FOR_THIS)
+
+    def test_a_rainy_day_place_question_may_look_places_up(self):
+        """E2's real-model run (12-10, #2687): "if it rains, which museum near People's Square" routes to weather, and
+        the museum came from the model's memory because place_search was withheld there."""
+        for text in ('明天下雨的话，人民广场附近有什么博物馆可以去？', "Recommend a museum near People's Square for a rainy day."):
+            with self.subTest(text):
+                # Both lookups in one round: the row keeps its two steps (the second one answers).
+                wired = ports([(call('weather'), call('place_search', '{"keyword":"博物馆"}', id='call-2')), 'MODEL'],
+                              state=TurnState(city=City('上海', '310000')))
+                result = handle_turn(ask(text), wired)
+                self.assertEqual(wired.trace.records[0]['route']['intent'], 'weather')
+                self.assertEqual([tool_call.name for tool_call in wired.tools.calls], ['weather', 'place_search'])
+                self.assertEqual(result.reply.text, 'MODEL')
 
     def test_a_failed_tool_does_not_void_the_turn(self):
         wired = ports([call('weather'), 'I could not check the forecast just now.'], state=TurnState(city=City('上海', '310000')))
@@ -1136,6 +1197,28 @@ class Failure(unittest.TestCase):
                              ports(['', ''], state=state))
         self.assertEqual(result.reply.cards[0].original, 'My passport *** and phone ***, how do I get to the Bund by taxi?')
 
+    def test_a_number_in_chinese_numerals_or_split_by_commas_is_hidden_only_near_a_phone_cue(self):
+        """#2889: both shapes are common in ordinary text, so they are hidden only with a cue word nearby."""
+        from cj_api.lio_harness.failure import masked
+        for text, shown in (
+                ('我的电话是一三八零零零零零零零零', '我的电话是***'),
+                ('手机号：一八六一二三四五六七八，到了打给我', '手机号：***，到了打给我'),
+                ('call me on 138,0000,0000', 'call me on ***'),
+                ('电话 138、0000、0000', '电话 ***'),
+                ('电话 138，0000，0000', '电话 ***'),
+                ('手机 138·0000·0000 能打通', '手机 *** 能打通'),
+                ('number: +86 138・0000・0000', 'number: ***'),
+                ('一三八零零零零零零零零是我的手机号', '***是我的手机号'),
+                ('手机 0086 138,0000,0000', '手机 ***'),
+                # The address goes first, which brings the cue within reach of the number (#3002 review).
+                ('电话和邮箱：x@y.com，一三八零零零零零零零零', '电话和邮箱：***，***')):
+            self.assertEqual(masked(text), shown, text)
+            self.assertEqual(masked(masked(text)), masked(text), text)
+        for text in ('一二三四五，上山打老虎', '门票 12,345 元', '预算 1,000,000', '1、2、3 号线都能到', '第一、二、三天',
+                     '电话打不通，试了一二三次', '二〇二六年十二月十日', '一百三十八', '号码是一二三', '一三八零零零零零零零零',
+                     '预算 138,0000,0000', 'the hotel costs 138,0000,0000', '电话号码给你了。\n接下来我们在另外一个场合聊一下预算大概是 13、800、000、000 个'):
+            self.assertEqual(masked(text), text, text)
+
     def test_a_number_split_by_unusual_spaces_dashes_or_written_in_other_digits_is_still_hidden(self):
         """#2881: the card is read by a stranger. A number does not slip past by its separators or its digits."""
         from cj_api.lio_harness.failure import masked
@@ -1451,7 +1534,8 @@ class AnswerChecks(unittest.TestCase):
         self.assertEqual([(check.key, check.mode) for check in verify.CHECKS], [
             ('not_empty', 'enforce'), ('write_claims', 'enforce'), ('no_internal_ids', 'enforce'), ('share_safe', 'enforce'),
             ('sourced', 'observe'), ('no_absolutes', 'observe'), ('invented_party', 'observe'), ('contract', 'observe'),
-            ('contract_labels', 'observe'), ('lost_passport_steps', 'observe')])
+            ('contract_labels', 'observe'), ('lost_passport_steps', 'observe'),
+            ('halal', 'observe'), ('diet_allergy', 'observe'), ('mobility', 'observe')])
         with self.assertRaises(ValueError):
             verify.Check('x', lambda *a: (), 'sometimes')
         # An observing check is traced with its mode and the sentence it would stop, and nothing is done about it.

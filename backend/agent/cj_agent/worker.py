@@ -227,6 +227,9 @@ class RunWorker:
         self.lio_memory = lio_memory
         # P0-A: the run id whose read-only answer stands in for an intake side reply (no Memory extraction, as before).
         self.lio_no_memory_extract = None
+        # R-0 #2660: set per RUN (by run_id) only with CJ_LIO_MEMORY_COMMANDS on.
+        self.lio_memory_paused = None
+        self.lio_memory_earlier = None
         self._lio_active = False
         self.runtime_reflection = runtime_reflection
         self.run_timing = None  # W2-3 (#1729): set per executed RUN by _one; logging only
@@ -719,6 +722,18 @@ class RunWorker:
                 phase='lio_edit'
                 edited = self.lio_edit.execute(self, binding, state, stored, text, locale, result_deadline)
                 return self._finish(receipt, edited)
+            memory_commands=False
+            if locale is not None and self.lio_memory is not None:
+                from cj_message.lio_memory_commands import enabled as memory_commands_enabled
+                memory_commands=memory_commands_enabled()
+            if memory_commands:
+                # R-0 #2660 (CJ_LIO_MEMORY_COMMANDS, off by default): a memory command is answered by the program from
+                # what really happened; no planning, intake or answer model sees it. Off, nothing here runs.
+                phase='lio_memory_command'
+                from cj_api.lio_memory_command_run import respond as memory_command
+                commanded = memory_command(self, binding, state, text, locale)
+                if commanded is not None:
+                    return self._finish(receipt, commanded)
             if locale is not None and self.lio_planning is not None:
                 phase='lio_planning'
                 planning = self.lio_planning.execute(self, binding, state, text, original)
@@ -893,9 +908,20 @@ class RunWorker:
                 phase='draft'
                 state, proposal_id = self._draft(binding, state, text, stored)
             phase='memory_extract'
-            publish_memory = (self.lio_memory.extract(self, binding)
-                              if locale is not None and self.lio_memory is not None
-                              and getattr(self, 'lio_no_memory_extract', None) != binding.run_id else None)
+            extracting = (locale is not None and self.lio_memory is not None
+                          and getattr(self, 'lio_no_memory_extract', None) != binding.run_id)
+            if not memory_commands:
+                publish_memory = self.lio_memory.extract(self, binding) if extracting else None
+            else:
+                reader = getattr(self.lio_memory, 'extract_outcome', None)
+                publish_memory, extracted = ((None, None) if not extracting else reader(self, binding) if reader is not None
+                                             else (self.lio_memory.extract(self, binding), None))
+                if state.text.strip():
+                    # R-0 3.2 / 3.3: at most one program line ("not saved", or the one-time diet/mobility hint).
+                    from cj_api.lio_memory_command_run import program_line
+                    line = program_line(self, binding, text, locale, extracted)
+                    if line is not None:
+                        state = self._event(binding, state, 'text_delta', '\n\n' + line)
             phase='completion_event'
             state = self._event(binding, state, 'completed')
             if publish_memory is not None:
