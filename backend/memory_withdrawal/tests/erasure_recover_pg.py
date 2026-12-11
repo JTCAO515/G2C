@@ -225,16 +225,17 @@ def build(root, path):
     return w
 
 
-def configuration(w, registry_path):
-    # The Hong Kong assembly's shape: control records, account hooks, the full leaf inventory (no gaps).
-    return Configuration({'hk': b'recover-synthetic-cleanup-key-only'}, 'hk', 3600, w.inventory, registry_path,
-                         extra_hooks=account_hooks, control_records=True)
+def configuration(w, registry_path, inventory=None):
+    # The Hong Kong assembly's shape: control records, account hooks, the full leaf inventory (no gaps). `inventory`:
+    # another image's (erasure_recover_s20_pg.py makes the operations with S20's).
+    return Configuration({'hk': b'recover-synthetic-cleanup-key-only'}, 'hk', 3600, inventory or w.inventory,
+                         registry_path, extra_hooks=account_hooks, control_records=True)
 
 
-def erasure_app(w, registry_path):
+def erasure_app(w, registry_path, inventory=None):
     return create_erasure_app_v2(conninfo_path=w.path, auth_dir=w.auth, resolve_collection=w.resolve,
-                                 cleanup_configuration=configuration(w, registry_path), resolve_backend_hooks=payload_hooks,
-                                 hold_payloads=hold_payloads, run_context=w.run)
+                                 cleanup_configuration=configuration(w, registry_path, inventory),
+                                 resolve_backend_hooks=payload_hooks, hold_payloads=hold_payloads, run_context=w.run)
 
 
 def action(w, who, slot, name):
