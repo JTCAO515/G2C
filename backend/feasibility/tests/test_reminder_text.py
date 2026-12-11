@@ -27,7 +27,11 @@ def args(c):
 
 
 def written(c, title=None, body=None, actions=None):
+    """A text as the model would write it. For last_service the model writes only the rest of the body: the title
+    and the first sentence, which hold every date and time, stay the template's (TRIP-REMINDERS.2)."""
     fixed = template(c['record'], c['language'], name=c['name'], now=datetime.fromisoformat(c['now']))
+    if body is not None and c['record']['kind'] == 'last_service':
+        body = rt._last_service_parts(c['record'], c['language'], rt.card_name(c['name'], c['language']))[1] + body
     return Text(fixed.title if title is None else title, fixed.body if body is None else body,
                 fixed.actions if actions is None else actions)
 
@@ -154,10 +158,12 @@ def test_names_the_record_holds_pass():
 
 def test_a_short_rewrite_with_the_same_facts_passes():
     c = case('last-unverified-1-en')
-    text = written(c, title='Last train on Dec 14 not checked',
-                   body='You leave Houhai Bar Street at 22:30. We could not confirm the last train; check it or take '
-                        'a taxi.', actions=(('review_change', 'Ask Lio how to adjust'), ('dismiss', 'Got it')))
+    text = written(c, body=' We could not confirm the last train; check it or take a taxi.',
+                   actions=(('review_change', 'Ask Lio how to adjust'), ('dismiss', 'Got it')))
     assert check(text, c['record'], 'en', **args(c)) == []
+    # Its own title or first sentence is not the model's to write: dates and times come only from the template.
+    retitled = Text('Last train on Dec 14 not checked', text.body, text.actions)
+    assert 'number' in check(retitled, c['record'], 'en', **args(c))
 
 
 def test_shape_is_checked():
@@ -227,7 +233,7 @@ def test_saying_it_was_done_for_them_however_written(case_id, body):
     ('closed-1-zh', '12月14日星期一闭馆。'),
     ('closed-1-en', 'Closed on Mon, 14 Dec. Pick another day if you can.'),
     ('booking-1-en', 'Tickets for 19 Dec open on 12 Dec at 20:00 Beijing time.'),
-    ('last-unverified-1-zh', '你12月14日 22:30 从后海酒吧街出发，末班时间没核实，出发前确认或者打车。'),
+    ('last-unverified-1-zh', '末班时间没核实，出发前确认或者打车。'),
 ])
 def test_ordinary_rewrites_pass(case_id, body):
     c = case(case_id)
@@ -282,8 +288,8 @@ def test_a_number_of_the_record_only_with_its_own_unit(case_id, body):
 
 @pytest.mark.parametrize('case_id,body', [
     ('booking-3-zh', '恭王府博物馆提前 10 天开放预约。'),
-    ('last-conflict-1-zh', '你22:50出发，离末班不到 20 分钟，早点走或者打车。'),
-    ('last-conflict-1-en', 'Under 20 min before the last service. Leave earlier or take a taxi.'),
+    ('last-conflict-1-zh', '离末班不到 20 分钟，早点走或者打车。'),
+    ('last-conflict-1-en', ' Under 20 min before the last service. Leave earlier or take a taxi.'),
     ('closed-1-zh', '12月14号闭馆，换一天吧。'),
 ])
 def test_a_number_with_its_unit_passes(case_id, body):
@@ -362,10 +368,10 @@ def test_the_adversarial_set_covers_every_reason_and_kind_it_is_about():
     ('booking-1-en', 'Tickets open 7 days ahead. Book on the official channel.'),
     ('booking-1-en', 'Booking opens 7 days in advance. Book on the official channel.'),
     ('booking-1-en', 'You can set a reminder, then book on the official channel.'),
-    ('last-unverified-1-zh', '你 22:30 出发后末班时间未确认，出发前查一下或者打车。'),   # the departure time next to "末班"
-    ('last-unverified-1-en', 'You leave at 22:30 and the last train is not verified. Check it or take a taxi.'),
+    ('last-unverified-1-zh', '出发后末班时间未确认，出发前查一下或者打车。'),
+    ('last-unverified-1-en', ' The last train is not verified. Check it or take a taxi.'),
     ('last-conflict-1-zh', '离末班不到 20 分钟，早点走或者打车。'),
-    ('last-conflict-1-en', 'You have under 20 min before the last service. Leave earlier or take a taxi.'),
+    ('last-conflict-1-en', ' You have under 20 min before the last service. Leave earlier or take a taxi.'),
 ])
 def test_ordinary_rewrites_still_pass_after_round_three(case_id, body):
     c = case(case_id)
@@ -432,94 +438,66 @@ def test_a_leg_past_midnight_is_written_on_the_date_it_leaves():
     assert '12月14日北京时间 22:30' in same_day.body and '凌晨' not in same_day.body
 
 
-_ZH_UNVERIFIED = '末班时间我们没有核实，请出发前自己确认。'
-_EN_UNVERIFIED = ' We have not verified the last service.'
-# (record, language, title or None for the template's, body, passes). night_past: leaves 00:30 on 15 Dec, last
-# service 23:00 on 14 Dec; night_short: leaves 00:05 on 15 Dec, last service 00:15 on 15 Dec.
-MISDATED = [
-    ('night_past', 'zh', None, '你12月15日凌晨 00:30 从后海出发，末班 12月15日 23:00，那时已经没有车了。', False),
-    ('night_past', 'en', None, 'You leave Houhai at 00:30 on 15 Dec, and the last service is at 23:00 on 15 Dec.', False),
-    ('night_past', 'zh', '12月15日晚上出发时末班已过', '你12月15日凌晨 00:30 从后海出发，末班 23:00，那时已经没有车了。', False),
-    ('night_past', 'en', '15 Dec evening: you leave after the last service',
-     'You leave Houhai at 00:30 on 15 Dec, and the last service is at 23:00.', False),
-    ('night_past', 'en', 'Evening of 15 Dec: you leave after the last service',
-     'You leave Houhai at 00:30 on 15 Dec, and the last service is at 23:00.', False),
-    ('night_past', 'zh', None, '你12月15日凌晨 00:30 从后海出发，末班 12月14日 23:00，那时已经没有车了。', True),
-    ('night_past', 'en', None, 'You leave Houhai at 00:30 on 15 Dec, and the last service is at 23:00 on 14 Dec.', True),
-    ('night_unverified', 'zh', None, '你12月14日 00:30 从后海出发，坐公共交通。' + _ZH_UNVERIFIED, False),
-    ('night_unverified', 'zh', None, '你 00:30（12月14日）从后海出发，坐公共交通。' + _ZH_UNVERIFIED, False),
-    ('night_unverified', 'zh', None, '你12月14日，00:30 从后海出发，坐公共交通。' + _ZH_UNVERIFIED, False),
-    ('night_unverified', 'en', None, 'You leave Houhai at 00:30 on 14 Dec.' + _EN_UNVERIFIED, False),
-    ('night_unverified', 'en', None, 'You leave Houhai on Dec 14, 00:30.' + _EN_UNVERIFIED, False),
-    ('night_unverified', 'en', None, 'You leave Houhai at 00:30, 14 Dec.' + _EN_UNVERIFIED, False),
-    ('night_unverified', 'en', None, 'You leave Houhai on Dec 14, at 00:30.' + _EN_UNVERIFIED, False),
-    ('night_unverified', 'en', None, 'You leave Houhai on Dec. 14 at 00:30.' + _EN_UNVERIFIED, False),
-    ('night_unverified', 'en', None, 'On 15 Dec you leave Houhai at 00:30 on 14 Dec.' + _EN_UNVERIFIED, False),
-    ('night_unverified', 'en', None, 'You leave Houhai on Dec 15, at 00:30.' + _EN_UNVERIFIED, True),
-    # A date standing on its own in the body goes back to the template, even a right one: dates stand only with their
-    # time, as the template writes them.
-    ('night_unverified', 'zh', None, '12月14日晚上的行程，你12月15日凌晨 00:30 从后海出发，坐公共交通。' + _ZH_UNVERIFIED, False),
-    ('night_unverified', 'zh', None, '你12月15日 00:30 从后海出发，坐公共交通。' + _ZH_UNVERIFIED, True),
-    ('night_short', 'zh', None, '你12月15日凌晨 00:05 从后海出发，末班 12月14日 00:15，留不出 20 分钟的余量。', False),
-    ('night_short', 'en', None, 'You leave Houhai at 00:05 on 15 Dec, and the last service is at 00:15 on 14 Dec.', False),
-    ('night_short', 'en', None, 'You leave Houhai at 00:05 on 15 Dec, and the last service is at 00:15 on 15 Dec.', True),
-    ('unverified', 'zh', None, '你12月14日 22:30 从后海出发，坐公共交通。' + _ZH_UNVERIFIED, True),
-    ('unverified', 'en', None, 'You leave Houhai on 14 Dec, at 22:30.' + _EN_UNVERIFIED, True),
-    ('line_zh', 'zh', None, '你12月14日 22:50 从后海出发，1号线末班 12月14日 23:00，留不出 20 分钟的余量。', True),
-    # The template's own sentences with the wrong date: "Beijing time" takes no room.
-    ('night_unverified', 'en', None, 'You leave Houhai at 00:30 Beijing time on 14 Dec by public transport.' + _EN_UNVERIFIED,
-     False),
-    ('night_past', 'en', None, 'You leave Houhai at 00:30 Beijing time on 15 Dec, and the last service is at 23:00 '
-                               'Beijing time on 15 Dec.', False),
-    ('night_short', 'en', None, 'You leave Houhai at 00:05 Beijing time on 15 Dec, and the last service is at 00:15 '
-                                'Beijing time on 14 Dec.', False),
-    ('night_unverified', 'zh', None, '你12月14日北京时间 00:30 从后海出发，坐公共交通。' + _ZH_UNVERIFIED, False),
-    ('night_unverified', 'zh', None, '你12月14日北京时间00:30从后海出发，坐公共交通。' + _ZH_UNVERIFIED, False),
-    # The gap is counted from the date's near end, whatever its length.
-    ('night_unverified', 'en', None, '14 Dec: you leave at 00:30.' + _EN_UNVERIFIED, False),
-    ('night_unverified', 'en', None, 'Dec 14: you leave at 00:30.' + _EN_UNVERIFIED, False),
-    ('night_unverified', 'en', None, '2026-12-14: you leave at 00:30.' + _EN_UNVERIFIED, False),
-    # "a.m." and "..." do not end the sentence; the next date at night or in the evening is not the night it means.
-    ('night_unverified', 'en', None, 'You leave Houhai at 00:30 a.m. on 14 Dec.' + _EN_UNVERIFIED, False),
-    ('night_unverified', 'en', None, 'On 14 Dec... you leave at 00:30.' + _EN_UNVERIFIED, False),
-    ('night_unverified', 'zh', None, '你12月15日的晚上 00:30 从后海出发，坐公共交通。' + _ZH_UNVERIFIED, False),
-    ('night_unverified', 'zh', '12月15日当天晚上：末班车未核实', '你12月15日凌晨 00:30 从后海出发，坐公共交通。' + _ZH_UNVERIFIED,
-     False),
-    ('night_unverified', 'en', None, 'You leave Houhai on 15 Dec at night, at 00:30.' + _EN_UNVERIFIED, False),
-    ('night_unverified', 'en', None, 'You leave Houhai on 15 Dec in the evening, at 00:30.' + _EN_UNVERIFIED, False),
-    ('night_unverified', 'en', None, 'On the evening of 14 Dec you leave Houhai at 00:30 on 15 Dec.' + _EN_UNVERIFIED, False),
-    ('line_zh', 'zh', None, '12月14日晚上，你 22:50 从后海出发，1号线末班 23:00，留不出 20 分钟的余量。', False),
-    ('line_zh', 'zh', None, '你12月14日晚上 22:50 从后海出发，1号线末班 23:00，留不出 20 分钟的余量。', True),
-    # A date goes with the time next to it, not with one past another time.
-    ('night_past', 'zh', None, '你12月15日凌晨 00:30 从后海出发，末班 23:00，那时已经没有车了。', True),
-    ('night_past', 'zh', None, '你 00:30 从后海出发，末班 23:00（12月15日），那时已经没有车了。', False),
-    # English with the date first and the place in between (review of 81039d679): the date is not next to its time.
-    ('night_unverified', 'en', None, 'On 14 Dec, you leave Houhai at 00:30 by public transport.' + _EN_UNVERIFIED, False),
-    ('night_unverified', 'en', None, 'On 14 Dec you leave Houhai at 00:30 by public transport.' + _EN_UNVERIFIED, False),
-    ('night_unverified', 'en', None, '14 Dec: you leave Houhai at 00:30 by public transport.' + _EN_UNVERIFIED, False),
-    ('night_unverified', 'en', None, 'On 14 Dec, you will leave Houhai at 00:30.' + _EN_UNVERIFIED, False),
-    ('night_unverified', 'en', None, 'On 2026-12-14, you take public transport and leave Houhai at 00:30.' + _EN_UNVERIFIED,
-     False),
-    ('night_unverified', 'en', None, 'On 14 Dec, you take public transport from Houhai at 00:30.' + _EN_UNVERIFIED, False),
-    ('night_past', 'en', None, 'On 14 Dec, you leave Houhai at 00:30, after the last service at 23:00.', False),
-    ('night_past', 'en', None, 'On 15 Dec, the last service from Houhai is at 23:00, before you leave at 00:30.', False),
-    # Written as the template does, with the right dates: these pass.
-    ('night_past', 'en', None, 'You leave Houhai at 00:30 on 15 Dec. Last train: 23:00.', True),
-    ('night_past', 'zh', None, '末班 23:00，你12月15日凌晨 00:30 才出发。', True),
-    ('night_past', 'en', None, 'You leave Houhai on 15 Dec at 00:30; the last service is at 23:00 on 14 Dec.', True),
+# (record, language, title or None for the template's, the whole body or None, the model's rest of the body or None,
+# passes). The title and first sentence hold every date and time of a last_service card and are always the
+# template's (总控 1186): five review rounds of PR #3003 showed that checking dates a model writes leaks.
+_ZH_REST = '末班时间我们没有核实，请出发前自己确认。'
+_EN_REST = ' We have not verified the last service.'
+FILLED = [
+    # The model's rest of the body may hold no date or time of the record, however written.
+    ('night_unverified', 'zh', None, None, '你12月14日 00:30 出发。', False),
+    ('night_unverified', 'zh', None, None, '记得 00:30 之前到地铁站。', False),
+    ('night_unverified', 'zh', None, None, '12月15日凌晨的车请自己确认。', False),
+    ('night_unverified', 'en', None, None, ' On 14 Dec, you leave Houhai at 00:30.', False),
+    ('night_unverified', 'en', None, None, ' Be at the station by 00:30.', False),
+    ('night_past', 'zh', None, None, '末班 23:00 已经过了，改打车吧。', False),
+    ('night_past', 'en', None, None, ' The last service is at 23:00 on 15 Dec, so take a taxi.', False),
+    ('night_short', 'en', None, None, ' The last service is at 00:15 on 14 Dec.', False),
+    ('line_zh', 'zh', None, None, '12月14日晚上记得早点走。', False),
+    # The title and the first sentence are the template's word for word (the reviews' phrasings, all refused).
+    ('night_unverified', 'zh', '12月14日 00:30 出发：末班车未核实', None, _ZH_REST, False),
+    ('night_past', 'en', 'Leaving at 00:30 on 14 Dec: last service gone', None, ' Leave earlier or take a taxi.', False),
+    ('night_unverified', 'en', '15 Dec evening: last train not verified', None, _EN_REST, False),
+    ('night_unverified', 'en', None, 'You leave Houhai at 00:30 Beijing time on 14 Dec by public transport.' + _EN_REST,
+     None, False),
+    ('night_unverified', 'en', None, 'On 14 Dec, you leave Houhai at 00:30 by public transport.' + _EN_REST, None, False),
+    ('night_past', 'zh', None, '末班 23:00，12月14日你 00:30 从后海出发，那时已经没有车了。', None, False),
+    ('night_past', 'en', None, 'The last service is at 23:00, on 14 Dec you leave Houhai at 00:30.', None, False),
+    ('night_unverified', 'zh', None, '12月14日晚上的行程，你12月15日凌晨 00:30 从后海出发，坐公共交通。' + _ZH_REST, None,
+     False),   # right dates, but not the template's first sentence
+    # The model's own rest without a date or time passes.
+    ('night_unverified', 'zh', None, None, '末班时间没核实，出发前查一下，或者直接打车。', True),
+    ('night_unverified', 'en', None, None, ' The last train is not verified; check before you set off or take a taxi.',
+     True),
+    ('night_past', 'zh', None, None, '那时已经没有车，提早离开或者打车。', True),
+    ('night_short', 'en', None, None, ' Leave a little earlier, or take a taxi.', True),
+    ('line_zh', 'zh', None, None, '离末班不到 20 分钟，早点走或者打车。', True),
+    ('past', 'en', None, None, ' Leave earlier or take a taxi.', True),
 ]
 
 
-@pytest.mark.parametrize('key,language,title,body,passes', MISDATED)
-def test_a_written_text_puts_each_time_on_its_own_date(key, language, title, body, passes):
-    """Each time of a last_service record is read with the date closest to it: a departure after midnight and a last
-    service before 04:00 fall on the next date, the rest on the trip day. The next date is not an evening."""
+@pytest.mark.parametrize('key,language,title,body,rest,passes', FILLED)
+def test_dates_and_times_of_a_last_service_card_come_only_from_the_template(key, language, title, body, rest, passes):
     now, records = a3_records()
     record, name = records[key], '后海' if language == 'zh' else 'Houhai'
     fixed = template(record, language, name=name, now=now)
+    if body is None:
+        body = rt._last_service_parts(record, language, name)[1] + rest
     reasons = check(Text(title or fixed.title, body, fixed.actions), record, language, name=name, known_names=KNOWN)
     assert (reasons == []) == passes, reasons
-    assert passes or reasons == ['number']
+    assert passes or 'number' in reasons
+
+
+def test_a_last_service_template_is_its_parts():
+    now, records = a3_records()
+    for record in records.values():
+        for language, name in (('zh', '后海'), ('en', 'Houhai')):
+            title, fact, rest = rt._last_service_parts(record, language, name)
+            fixed = template(record, language, name=name, now=now)
+            assert (fixed.title, fixed.body) == (title, fact + rest)
+            tokens, _ = rt._allowed_tokens(record)
+            assert not any(t in rest for t in tokens)          # the rest holds no date or time
+            assert fact.endswith('。' if language == 'zh' else '.')
 
 
 def test_leaving_after_the_last_service_is_not_called_short_of_the_buffer():

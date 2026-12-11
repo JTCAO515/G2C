@@ -177,6 +177,47 @@ def card_name(name, language):
     return first if first and len(first) <= NAME_MAX[language] else None
 
 
+def _last_service_parts(record, language, name):
+    """(title, first sentence, the rest of the body) of a last_service card. The title and the first sentence hold
+    every date and time of the card, filled here from the record; a written text keeps them word for word and may
+    reword only the rest, which holds no date or time (`check`). `name` is already `card_name`d."""
+    facts, zh = record['facts'], language == 'zh'
+    as_of = _pick(language, AS_OF)
+    stop = name or _pick(language, ('上一项', 'your previous stop'))
+    visit = _day(facts['day'], language)
+    leaves = facts['planned_departure']
+    # A leg leaving after midnight leaves on the next date (`expires_at`), not on the trip day (`day`).
+    night = _leaves_next_day(record)
+    when = (f'{_day(record["expires_at"][:10], language)}凌晨北京时间 {leaves}' if night else
+            f'{visit}北京时间 {leaves}') if zh else \
+        f'at {leaves} Beijing time on {_day(record["expires_at"][:10] if night else facts["day"], language)}'
+    if facts.get('last_departure') is None:
+        if zh:
+            return (f'{visit}晚上：末班车未核实', f'{as_of}，你{when} 从{stop}出发，坐公共交通。',
+                    '末班时间我们没有核实，请出发前自己确认，或者改打车。')
+        return (f'{visit} evening: last train not verified', f'{as_of}: you leave {stop} {when} by public transport.',
+                ' We have not verified the last service. Check it before you set off, or take a taxi.')
+    line = facts.get('line')
+    last, spare = facts['last_departure'], facts['buffer_minutes']
+    if zh:
+        service = f'{line}末班' if line else '末班'
+    else:  # a Chinese line name is not put in an English sentence
+        service = f'the last {line} service' if line and line.isascii() else 'the last service'
+    if _past_last_service(record):  # leaving at or after the last service, not just short of the buffer
+        if zh:
+            return (f'{visit}晚上出发时末班已过', f'{as_of}，你{when} 从{stop}出发，{service} {last}，那时已经没有车了。',
+                    '可以提早离开，或者改打车。')
+        return (f'{visit}: you leave after the last service',
+                f'{as_of}: you leave {stop} {when}, and {service} is at {last}, before you leave.',
+                ' Leave earlier or take a taxi.')
+    if zh:
+        return (f'{visit}晚上离末班不到 {spare} 分钟', f'{as_of}，你{when} 从{stop}出发，{service} {last}，留不出 {spare} 分钟的余量。',
+                '可以提早离开，或者改打车。')
+    return (f'{visit}: under {spare} min before the last service',
+            f'{as_of}: you leave {stop} {when}, and {service} is at {last}, without {spare} minutes to spare.',
+            ' Leave earlier or take a taxi.')
+
+
 def template(record, language, *, name=None, now=None):
     """The fixed wording of one record; None for a kind the server does not word (computed on the phone)."""
     if language not in LANGUAGES:
@@ -221,37 +262,8 @@ def template(record, language, *, name=None, now=None):
                     f'{as_of}: you plan to visit {sight} on {visit}, a {weekday}, and it is closed that day. Check the '
                     f'official rules and pick another day if you can.', _actions(record, language))
     if kind == 'last_service':
-        stop = name or _pick(language, ('上一项', 'your previous stop'))
-        visit = _day(facts['day'], language)
-        leaves = facts['planned_departure']
-        # A leg leaving after midnight leaves on the next date (`expires_at`), not on the trip day (`day`).
-        night = _leaves_next_day(record)
-        when = (f'{_day(record["expires_at"][:10], language)}凌晨北京时间 {leaves}' if night else
-                f'{visit}北京时间 {leaves}') if zh else \
-            f'at {leaves} Beijing time on {_day(record["expires_at"][:10] if night else facts["day"], language)}'
-        if facts.get('last_departure') is None:
-            return Text(f'{visit}晚上：末班车未核实' if zh else f'{visit} evening: last train not verified',
-                        f'{as_of}，你{when} 从{stop}出发，坐公共交通。末班时间我们没有核实，'
-                        f'请出发前自己确认，或者改打车。' if zh else
-                        f'{as_of}: you leave {stop} {when} by public transport. We have not verified '
-                        f'the last service. Check it before you set off, or take a taxi.', _actions(record, language))
-        line = facts.get('line')
-        last, spare = facts['last_departure'], facts['buffer_minutes']
-        if zh:
-            service = f'{line}末班' if line else '末班'
-        else:  # a Chinese line name is not put in an English sentence
-            service = f'the last {line} service' if line and line.isascii() else 'the last service'
-        if _past_last_service(record):  # leaving at or after the last service, not just short of the buffer
-            return Text(f'{visit}晚上出发时末班已过' if zh else f'{visit}: you leave after the last service',
-                        f'{as_of}，你{when} 从{stop}出发，{service} {last}，那时已经没有车了。'
-                        f'可以提早离开，或者改打车。' if zh else
-                        f'{as_of}: you leave {stop} {when}, and {service} is at {last}, before you leave. Leave '
-                        f'earlier or take a taxi.', _actions(record, language))
-        return Text(f'{visit}晚上离末班不到 {spare} 分钟' if zh else f'{visit}: under {spare} min before the last service',
-                    f'{as_of}，你{when} 从{stop}出发，{service} {last}，留不出 {spare} 分钟的余量。'
-                    f'可以提早离开，或者改打车。' if zh else
-                    f'{as_of}: you leave {stop} {when}, and {service} is at {last}, without '
-                    f'{spare} minutes to spare. Leave earlier or take a taxi.', _actions(record, language))
+        title, fact, rest = _last_service_parts(record, language, name)
+        return Text(title, fact + rest, _actions(record, language))
     # weather_alert
     visit = _day(facts['visit_day'], language)
     colour = _pick(language, COLOURS.get(facts.get('color'), ('', '')))
@@ -331,79 +343,18 @@ def _strip_allowed(text, record, name):
     return text
 
 
-def _true_day(record, clock):
-    """The date a last_service time falls on: the trip day, or the next date for a departure after midnight
-    (`expires_at`) and for a last service before `plan_check.RULES.next_day_before` (A-3's own rule)."""
-    from .plan_check import RULES
-    day = date.fromisoformat(record['facts']['day'])
-    facts = record['facts']
-    if clock == facts.get('planned_departure'):
-        late = _leaves_next_day(record)
-    else:
-        late = _minutes(clock) < _minutes(RULES.next_day_before)
-    return day.fromordinal(day.toordinal() + 1) if late else day
-
-
-_MONTH_DOT = re.compile(r'\b(' + '|'.join(MONTHS) + r')\.\s(?=[0-9])', re.IGNORECASE)  # "Dec. 14" as "Dec 14"
-# What may stand between a date and the time it is written with, as the template writes them: "12月15日凌晨北京时间
-# 00:30", "on 15 Dec, at 00:30", "at 00:30 Beijing time on 15 Dec", "00:30（12月15日）". The time zone is one space.
-_DATE_TO_TIME = r'[\s,，(（]*(?:凌晨|晚上|夜里|当晚|深夜)?[\s,，(（]*(?:at\s+)?'
-_TIME_TO_DATE = r'[\s,，(（]*(?:on\s+)?'
-_EVENING_AFTER = re.compile(r'^\s*(?:的|当天|那天|那个)?\s*(?:晚上|晚间|夜里|夜晚|当晚|深夜)|'
-                            r'^[\s,]*(?:(?:in|on|at|during)\s+the\s+|at\s+)?(?:evening|night)\b', re.IGNORECASE)
-_EVENING_BEFORE = re.compile(r'(?:evening|night)(?:\s+of)?\s*$', re.IGNORECASE)
-
-
-def _misdated(title, body, record):
-    """A last_service text whose dates do not say when its times fall (A-3: `day` is the trip day; a departure after
-    midnight and a last service before 04:00 fall on the next date). Dates may stand only as the template writes them:
-    in the title, the trip day; in the body, each date right next to one of the record's times, with only 凌晨 / 晚上 /
-    北京时间 / at / on / a comma or bracket between, and it must be that time's own date. A date standing on its own in
-    the body, or with any other words before the time, is refused: the text goes back to the template. The next date
-    is not called an evening either."""
+def _off_template(text, record, name, language):
+    """A last_service text whose dates or times are not the template's: its title and first sentence must be the
+    template's word for word (they hold every date and time, filled from the record), and the rest of the body may
+    hold none of the record's dates or times. The model rewords only that rest."""
     if record['kind'] != 'last_service':
         return False
-    facts = record['facts']
-    day = date.fromisoformat(facts['day'])
-    days = (day, day.fromordinal(day.toordinal() + 1))
-    clocks = [c for c in (facts.get('planned_departure'), facts.get('last_departure'))
-              if type(c) is str and _CLOCK.fullmatch(c)]
-    clock = {c: f'(?<![0-9])(?:{c[:2]}|{int(c[:2])}):{c[3:]}(?![0-9])' for c in clocks}
-
-    def norm(text):
-        text = _MONTH_DOT.sub(r'\1 ', _fold(text))
-        for spare in _SPARE:
-            text = text.replace(spare, ' ')
-        return text
-
-    def dates(text):
-        out = []
-        for d in days:
-            tokens, _ = _allowed_tokens({'kind': 'closed_day', 'day': d.isoformat(), 'facts': {}})
-            for token in tokens:
-                for m in re.finditer(r'(?<![0-9])' + re.escape(_fold(token)) + r'(?![0-9])', text, re.IGNORECASE):
-                    out.append((m.start(), m.end(), d))
-        return out
-
-    def evening(text, spans):
-        return any(d == days[1] and (_EVENING_AFTER.search(text[end:end + 20])
-                                     or _EVENING_BEFORE.search(text[max(0, start - 12):start]))
-                   for start, end, d in spans)
-
-    title, body = norm(title), norm(body)
-    spans = dates(title)
-    if evening(title, spans) or any(d != day for _, _, d in spans):
+    title, fact, _ = _last_service_parts(record, language, name)
+    if text.title != title or not text.body.startswith(fact):
         return True
-    spans = dates(body)
-    if evening(body, spans):
-        return True
-    for start, end, d in spans:
-        bound = [c for c in clocks
-                 if re.match(_DATE_TO_TIME + clock[c], body[end:], re.IGNORECASE)
-                 or re.search(clock[c] + _TIME_TO_DATE + '$', body[:start], re.IGNORECASE)]
-        if not bound or any(_true_day(record, c) != d for c in bound):
-            return True
-    return False
+    rest = _fold(text.body[len(fact):])
+    tokens, _ = _allowed_tokens(record)
+    return any(re.search(r'(?<![0-9])' + re.escape(_fold(t)) + r'(?![0-9])', rest, re.IGNORECASE) for t in tokens)
 
 
 def _label_ok(action, label, language, label_max):
@@ -431,7 +382,7 @@ def check(text, record, language, *, name=None, known_names=()):
     left = _strip_allowed(whole, record, name)
     unverified = record['kind'] == 'last_service' and record['facts'].get('last_departure') is None
     if (_DIGITS.search(left) or _ZH_NUMERALS.search(left) or _EN_NUMBERS.search(left)
-            or (unverified and _LAST_CLOCK.search(whole)) or _misdated(text.title, text.body, record)):
+            or (unverified and _LAST_CLOCK.search(whole)) or _off_template(text, record, name, language)):
         reasons.append('number')
     spared = whole
     for phrase in sorted(set(_allowed_strings(record, name)) | set(_SPARE), key=len, reverse=True):
