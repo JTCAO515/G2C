@@ -261,7 +261,7 @@ def test_no_common_env_name_is_refused_by_the_api_or_worker_loader(tmp_path):
             'CJ_BETA_DB_TARGET','CJ_LOCAL_NEEDS_PROFILE'}<=common
     refused_anywhere=(configuration.LIO_SWITCHES|configuration.MODEL_SUPPLIER_KEYS|configuration.FORMAL_SIGNIN_API
                       |configuration.FORMAL_SIGNIN_WORKER|configuration.SIGNIN_ADMIN_WORKER
-                      |configuration.ASSEMBLY_CLEANUP)
+                      |configuration.ASSEMBLY_CLEANUP|configuration.LIO_TRACE_SWITCHES)
     assert not common&refused_anywhere
     # Every role, not only api and worker: the operator containers (migrate, recovery, rehearsal, backup) also get
     # --env-file common.env.
