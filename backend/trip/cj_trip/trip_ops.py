@@ -617,7 +617,7 @@ class _Trip:
 
 # ---------------------------------------------------------------- entry point
 
-def apply_ops(document, ops, *, protected_ids=frozenset(), verify_place=None):
+def apply_ops(document, ops, *, protected_ids=frozenset(), verify_place=None, seed=None):
     """Return :class:`Applied` for ``ops`` on ``document`` (a parsed structured.3/.4 dict).
 
     ``document`` and ``ops`` are not modified and share no object with the result. ``protected_ids``
@@ -634,7 +634,11 @@ def apply_ops(document, ops, *, protected_ids=frozenset(), verify_place=None):
     protected = frozenset(protected_ids)   # once: an iterator is read a single time
     if not all(isinstance(x, str) for x in protected):
         raise TypeError('protected_ids must be a collection of item ids')
-    seed = sha256(packed(document) + packed(ops)).hexdigest()
+    # New item ids: from the caller's seed (an action id) and the ops, so the same ops give the same ids on
+    # another version of the Trip; without one, from the document and the ops as before.
+    if seed is not None and (type(seed) is not str or not seed):
+        raise TypeError('seed must be a non-empty string')
+    seed = sha256((packed(seed) if seed is not None else packed(document)) + packed(ops)).hexdigest()
     trip = _Trip(document, protected, verify_place, seed)
     for index, op in enumerate(ops):
         try:

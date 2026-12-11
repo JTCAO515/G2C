@@ -42,7 +42,7 @@ def main(config, conninfo):
     owner_db = lambda: psycopg.connect(**config)
     database = LocalDatabase(conninfo)
 
-    def account(name):
+    def account(name):  # verify_place: synthetic places count as verified
         owner = scope_for(ISSUER, name)
         database.provision(owner)
         repo = Repository(lambda: database.connect(owner), trip_scope_for(owner), confirm=JourneyConfirm(local_confirmation),
@@ -50,7 +50,7 @@ def main(config, conninfo):
         base = int(name[-2:]) * 1000                                  # distinct journey ids per account
         ids = iter(f'j-{n:032x}' for n in range(base, base + 1000))
         store = JourneyStore(repo, new_id=lambda: next(ids))
-        return repo, store, JourneyOps(store, key=KEY)
+        return repo, store, JourneyOps(store, key=KEY, verify_place=lambda place: True)
 
     repo, store, ops = account('m4-synthetic-demo-journeyops01')
     scope = repo.scope
@@ -212,6 +212,151 @@ def main(config, conninfo):
                          confirmation=c5.confirmation))
     assert s5.reason == 'journey', s5
     print('PASS an ended journey refuses acceptance')
+
+    # ======================================================================= P4-d2
+    repo3, store3, ops3 = account('m4-synthetic-demo-journeyops03')
+    scope3 = repo3.scope
+    pid3 = 'p-old3' + str(time.time_ns())
+    repo3.act(Action('a-old3', 'accept', pid3, repo3.publish(Proposal(pid3, 'trip-old', 0, 'needs-manual.2',
+                                                                    int(time.time()) + 3600, packed(BASE))), 'ref'))
+    j3 = store3.ensure(adopt_trip_id='trip-old')
+    jid3, tid3 = j3.journey_id, j3.trip_id
+
+    def db_now():
+        with owner_db() as conn:
+            return conn.execute('SELECT clock_timestamp()').fetchone()[0]
+
+    def edit(action_id, version, op_list):
+        result = ops3.apply(dict(client_action_id=action_id, journey_id=jid3, trip_id=tid3, expected_version=version,
+                                 ops=op_list))
+        assert result.state == 'saved', result
+        return result
+
+    def accept3(action_id, proposal_ref, confirmation, op_ids=None, journey_id=None, through=None):
+        return (through or ops3).accept(dict(client_action_id=action_id, journey_id=journey_id or jid3,
+                                             proposal_ref=proposal_ref, op_ids=op_ids, confirmation=confirmation))
+
+    # --- tombstone and user marks; origin user after acceptance --------------------------------------------
+    removed_place = next(i['place'] for i in BASE['items'] if i['id'] == 'item-1')
+    edit('app-d2-1', 1, [dict(op='remove_item', item='item-1')])
+    back = ops3.propose(run_id='d2', n=1, message_scope='m-3', ops=[
+        dict(op='add_item', day=1, after_item='d1.1', text='回来的点', place=removed_place, start='13:30', end='13:45'),
+        dict(op='remove_item', item='d2.1')])
+    assert back.state == 'proposed', back
+    assert back.diff[0]['marks'] == ['tombstone'] and back.diff[1]['marks'] == ['user'], back.diff
+    print('PASS marks: a removed place coming back is tombstone, a traveler point is user')
+
+    # --- same diff on a changed version is accepted; new item ids do not depend on unrelated edits ----------
+    c_back = ops3.confirmation(jid3, back.proposal_ref)
+    edit('app-d2-2', 2, [dict(op='rename_trip', title='改过名字')])
+    done = accept3('app-d2-3', back.proposal_ref, c_back.confirmation)
+    assert done.state == 'saved' and done.trip['version'] == 4, done
+    new_id = done.diff[0]['item']
+    assert rows('SELECT origin FROM cj_trip_item_origin WHERE scope=%s AND trip_id=%s AND trip_version=4 AND item_id=%s',
+                (scope3, tid3, new_id)) == [('user',)]
+    print('PASS an unrelated edit after confirmation keeps the diff (stable new ids); accepted items are origin user')
+
+    # --- jc1: expired, other key, other account, tc1-shaped --------------------------------------------------
+    p_k = ops3.propose(run_id='d2', n=2, message_scope='m-3', ops=[dict(op='rename_trip', title='北京')])
+    other_key = JourneyOps(store3, key=b'another-synthetic-confirmation-key-0002')
+    c_other = other_key.confirmation(jid3, p_k.proposal_ref)
+    assert accept3('app-d2-4', p_k.proposal_ref, c_other.confirmation).reason == 'confirmation'
+    c_k = ops3.confirmation(jid3, p_k.proposal_ref)
+    assert accept3('app-d2-5', p_k.proposal_ref, 'tc1' + c_k.confirmation[3:]).reason == 'confirmation'
+    short = JourneyOps(store3, key=KEY, lifetime_seconds=1)
+    c_short = short.confirmation(jid3, p_k.proposal_ref)
+    time.sleep(1.5)
+    assert accept3('app-d2-6', p_k.proposal_ref, c_short.confirmation).reason == 'confirmation'
+    repo4, store4, ops4 = account('m4-synthetic-demo-journeyops04')
+    j4 = store4.ensure()
+    stolen = accept3('app-d2-7', p_k.proposal_ref, c_k.confirmation, journey_id=j4.journey_id, through=ops4)
+    assert stolen.reason == 'unknown_proposal', stolen
+    assert accept3('app-d2-8', p_k.proposal_ref, c_k.confirmation).state == 'saved'
+    print('PASS jc1 refused with another key, as tc1, after expiry, and from another account')
+
+    # --- accepting one op alone stores the wish under the id shown in the proposal ------------------------
+    p_w = ops3.propose(run_id='d2', n=3, message_scope='m-3', ops=[dict(op='wish_add', text='甲'), dict(op='wish_add', text='乙')])
+    c_w = ops3.confirmation(jid3, p_w.proposal_ref, [1])
+    assert accept3('app-d2-9', p_w.proposal_ref, c_w.confirmation, op_ids=[1]).state == 'saved'
+    assert rows('SELECT wish_id,text FROM cj_journey_wish WHERE scope=%s', (scope3,)) == [(p_w.diff[1]['item'], '乙')]
+    print('PASS a partial acceptance keeps the proposal wish id')
+
+    # --- Lio retry after the traveler changed the Trip returns the stored proposal --------------------------
+    p_r = ops3.propose(run_id='d2', n=4, message_scope='m-3', ops=[dict(op='remove_item', item='d2.2')])
+    version = repo3.detail(tid3).version
+    edit('app-d2-10', version, [dict(op='remove_item', item=p_r.diff[0]['item'])])
+    again = ops3.propose(run_id='d2', n=4, message_scope='m-3', ops=[dict(op='remove_item', item='d2.2')])
+    assert (again.state, again.proposal_ref) == ('proposed', p_r.proposal_ref), again
+    print('PASS a retried proposal is matched on its own snapshot, not the changed Trip')
+
+    # --- snapshot as_of, changes_since and handles_as_of -----------------------------------------------------
+    t0 = db_now()
+    shown = store3.read_snapshot(as_of=t0)
+    current_version = repo3.detail(tid3).version
+    assert shown.trip.version == current_version
+    from cj_trip.journey import handles
+    names = handles(shown)
+    victim = names['d2.1']
+    edit('app-d2-11', current_version, [dict(op='remove_item', item=victim)])
+    assert store3.read_snapshot(as_of=t0).trip.version == current_version
+    assert store3.read_snapshot().trip.version == current_version + 1
+    gone = ops3.propose(run_id='d2', n=5, message_scope='m-3', handles_as_of=t0, ops=[dict(op='remove_item', item='d2.1')])
+    assert (gone.state, gone.reason) == ('not_saved', 'stale'), gone
+    kept = ops3.propose(run_id='d2', n=6, message_scope='m-3', handles_as_of=t0, ops=[dict(op='remove_item', item='d2.2')])
+    assert kept.state == 'proposed' and kept.diff[0]['item'] == names['d2.2'], kept
+    lines = store3.changes_since(t0)
+    assert len(lines) == 2 and lines[0].startswith('你在 App 里改了：删除') and lines[1].startswith('Lio 提议修改'), lines
+    assert not any('item-' in line or 'op-' in line for line in lines)
+    assert store3.read_snapshot(as_of=j3.created_at.replace(year=2000)) is None
+    print('PASS read_snapshot(as_of) gives the version then; changes_since lists what came after; handles_as_of '
+          'numbers handles on the shown snapshot and refuses a gone item as stale')
+
+    # --- undo ----------------------------------------------------------------------------------------------
+    def undo(action_id):
+        detail = repo3.detail(tid3)
+        from hashlib import sha256
+        return ops3.undo(dict(client_action_id=action_id, journey_id=jid3, trip_id=tid3, expected_version=detail.version,
+                              content_sha256=sha256(detail.content).hexdigest())), detail
+    before_edit = repo3.detail(tid3)
+    edit('app-d2-12', before_edit.version, [dict(op='set_time', item=names['d2.2'], start='20:00', end='21:00')])
+    undone, latest = undo('app-d2-13')
+    assert undone.state == 'saved' and undone.trip['version'] == latest.version + 1, undone
+    assert repo3.detail(tid3).content == before_edit.content
+    assert rows("SELECT count(*) FROM cj_trip_item_tombstone WHERE scope=%s AND trip_id=%s AND trip_version=%s",
+                (scope3, tid3, undone.trip['version'])) == [(0,)]
+    from hashlib import sha256
+    same = ops3.undo(dict(client_action_id='app-d2-13', journey_id=jid3, trip_id=tid3, expected_version=latest.version,
+                          content_sha256=sha256(latest.content).hexdigest()))
+    assert same.trip == undone.trip, same
+    assert ops3.undo(dict(client_action_id='app-d2-13', journey_id=jid3, trip_id=tid3, expected_version=latest.version - 1,
+                          content_sha256='0' * 64)).reason == 'id_reused'
+    assert ops3.query('app-d2-13').trip == undone.trip                       # reconciled by its receipt
+    assert ops3.undo(dict(client_action_id='app-d2-13', journey_id=j4.journey_id, trip_id=tid3,
+                          expected_version=latest.version, content_sha256=sha256(latest.content).hexdigest())
+                     ).reason == 'id_reused'                                   # same id, another journey
+    redo, _ = undo('app-d2-13b')
+    assert redo.reason == 'undo_unavailable', redo                            # no redo (ADR-0012)
+    reused, _ = undo('app-d2-1')
+    assert reused.reason == 'id_reused', reused                                # an App edit's id
+    edit('app-d2-14', undone.trip['version'], [dict(op='wish_add', text='丙'), dict(op='rename_trip', title='再改名')])
+    blocked, _ = undo('app-d2-15')
+    assert blocked.reason == 'undo_unavailable', blocked
+    repo5, store5, ops5 = account('m4-synthetic-demo-journeyops05')
+    pid5 = 'p-old5' + str(time.time_ns())
+    repo5.act(Action('a-old5', 'accept', pid5, repo5.publish(Proposal(pid5, 'trip-old', 0, 'needs-manual.2',
+                                                                    int(time.time()) + 3600, packed(BASE))), 'ref'))
+    j5 = store5.ensure(adopt_trip_id='trip-old')
+    copy5 = repo5.detail(j5.trip_id)
+    first = ops5.undo(dict(client_action_id='app-d2-17', journey_id=j5.journey_id, trip_id=j5.trip_id, expected_version=1,
+                           content_sha256=sha256(copy5.content).hexdigest()))
+    assert first.reason == 'undo_unavailable', first                          # the adoption copy, version 1
+    stale_undo = ops3.undo(dict(client_action_id='app-d2-16', journey_id=jid3, trip_id=tid3, expected_version=1,
+                                content_sha256='0' * 64))
+    assert stale_undo.reason == 'version'
+    assert any('撤销' in line for line in store3.changes_since(t0))
+    print('PASS undo commits the previous bytes (journey-undo.1, no tombstone), same id same result, reconciled by '
+          'query; refused for another journey, a reused id, a redo, version 1 and a version that also changed wishes; '
+          'changes_since lists it')
 
 
 if __name__ == '__main__':
