@@ -453,5 +453,11 @@ class Repository:
             if cur.fetchone()[0] is True:
                 representation+=(' AND NOT EXISTS(SELECT 1 FROM cj_trip_withdrawal w '
                                  'WHERE w.scope=cj_trip_record.scope AND w.trip_id=cj_trip_record.trip_id)')
+            # ADR-0014: a journey's own Trip (trip-<journey_id>, including an adoption copy) belongs to the
+            # journey contract; the legacy list keeps showing only the Trips the old chain owns.
+            cur.execute("SELECT to_regclass('public.cj_journey') IS NOT NULL")
+            if cur.fetchone()[0] is True:
+                representation+=(' AND NOT EXISTS(SELECT 1 FROM cj_journey j '
+                                 'WHERE j.scope=cj_trip_record.scope AND j.trip_id=cj_trip_record.trip_id)')
             cur.execute('SELECT trip_id,version,content FROM cj_trip_record WHERE scope=%s AND trip_id COLLATE "C">%s COLLATE "C"'+representation+' ORDER BY trip_id COLLATE "C" LIMIT %s', (*parameters,limit))
             return [Trip(r[0],r[1],self._content(bytes(r[2]))) for r in cur.fetchall()]

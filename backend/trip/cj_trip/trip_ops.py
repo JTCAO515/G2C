@@ -649,6 +649,114 @@ def apply_ops(document, ops, *, protected_ids=frozenset(), verify_place=None):
                    removed=frozenset(trip.removed), added=frozenset(trip.added))
 
 
+CREATE_FIELDS = ({'op', 'title', 'days', 'items', 'lodging'}, {'start_date'})
+_CREATE_ITEM = ({'day', 'text'}, {'kind', 'place', 'start', 'end', 'note'})
+
+
+def _rich_place(place, verify_place, index, path):
+    try:
+        structured_v4._place(place)
+    except (FieldRejected, SourceRejected, ValueError, KeyError, TypeError):
+        raise OpRejected('place', index, f'{path}: exact rich place required') from None
+    claims = (place['state'] == 'matched' or place.get('source') is not None
+              or place.get('name_en_source') is not None)
+    if claims and (verify_place is None or not verify_place(deepcopy(place))):
+        raise OpRejected('place', index, f'{path}: place provenance needs verification')
+    return deepcopy(place)
+
+
+def create_document(op, *, verify_place=None):
+    """Build a new structured.4 Trip from one ``create_trip`` op (JOURNEY@1 section 3).
+
+    Items go to their day in list order; a given time is explicit (an overlap or an order contradiction
+    refuses the op); date checks start not checked; legs are unconfirmed. Only the structured.4 limits
+    apply, not the 30 new items / 7 new days of an edit. Returns :class:`Applied` with one ``add_item``
+    diff entry per item (``op`` 0).
+    """
+    index = 0
+    if type(op) is not dict or op.get('op') != 'create_trip':
+        raise OpRejected('unsupported', index, 'create_trip required')
+    required, optional = CREATE_FIELDS
+    if not required <= set(op) <= required | optional:
+        raise OpRejected('invalid', index, 'exact create_trip fields required')
+    try:
+        _text(op['title'], 500)
+    except ValueError:
+        raise OpRejected('invalid', index, 'title') from None
+    days, specs, lodging = op['days'], op['items'], op['lodging']
+    if type(days) is not list or not 1 <= len(days) <= 60:
+        raise OpRejected('invalid', index, 'days')
+    if type(specs) is not list or not 1 <= len(specs) <= 60:
+        raise OpRejected('invalid', index, 'items')
+    for day in days:
+        if type(day) is not dict or set(day) != {'theme', 'area'}:
+            raise OpRejected('invalid', index, 'days: theme and area required')
+        try:
+            _text(day['theme'], 500), _text(day['area'], 500)
+        except ValueError:
+            raise OpRejected('invalid', index, 'days') from None
+    if (type(lodging) is not dict or set(lodging) != {'area', 'recommendations'}
+            or type(lodging['recommendations']) is not list or not 2 <= len(lodging['recommendations']) <= 3):
+        raise OpRejected('invalid', index, 'lodging: area and two or three recommendations required')
+    try:
+        _text(lodging['area'], 500)
+    except ValueError:
+        raise OpRejected('invalid', index, 'lodging.area') from None
+    hotels = []
+    for hotel in lodging['recommendations']:
+        if type(hotel) is not dict or not {'place'} <= set(hotel) <= {'place', 'note'}:
+            raise OpRejected('invalid', index, 'lodging.recommendations')
+        note = hotel.get('note')
+        if note is not None:
+            try:
+                _text(note, 500)
+            except ValueError:
+                raise OpRejected('invalid', index, 'lodging.note') from None
+        hotels.append(dict(place=_rich_place(hotel['place'], verify_place, index, 'lodging'), note=note, reason_refs=[]))
+    start_date = op.get('start_date')
+    if start_date is not None and not _is_date(start_date):
+        raise OpRejected('invalid', index, 'start_date')
+    for spec in specs:
+        need, extra = _CREATE_ITEM
+        if type(spec) is not dict or not need <= set(spec) <= need | extra:
+            raise OpRejected('invalid', index, 'items: exact item fields required')
+        probe = dict(spec, op='add_item')
+        validate_ops([probe])
+        if spec['day'] > len(days):
+            raise OpRejected('unknown_day', index, str(spec['day']))
+    document = dict(content_version=structured_v4.VERSION, title=op['title'],
+                    calendar=dict(state='dated', start_date=start_date) if start_date else dict(state='undated'),
+                    days=[dict(day_index=k, theme=d['theme'], area=d['area']) for k, d in enumerate(days, 1)],
+                    items=[], sources=[],
+                    date_checks=[dict(kind=kind, state='unknown' if start_date else 'not_checked',
+                                      day_indices=list(range(1, len(days) + 1)), item_ids=[],
+                                      reason=RESET_REASON if start_date else 'date_not_set', evidence_refs=[])
+                                 for kind in ('weather', 'day_opening')],
+                    legs=[], lodging=dict(area=lodging['area'], recommendations=hotels))
+    trip = _Trip(document, frozenset(), verify_place, sha256(packed(op)).hexdigest())
+    trip.redate()
+    try:
+        for spec in specs:
+            item = trip.new_item(index, spec, spec['day'])
+            if spec.get('start') is not None:
+                trip.put_time(item, spec['start'], spec.get('end'))
+                if spec.get('end') is not None and _clock(_known(spec['end'])) <= _clock(_known(spec['start'])):
+                    raise OpRejected('invalid', index, 'end must follow start')
+            same = trip.day_items(spec['day'])
+            trip.insert(index, item, spec['day'], same[-1]['id'] if same else None)
+            trip.settle(index, item, explicit=spec.get('start') is not None)
+            trip.added.add(item['id'])
+            trip.diff.append(dict(op=index, kind='add_item', item=item['id'], before=None, after=_where(item)))
+        trip.rebuild_legs(dict(items=[], legs=[]))
+        _validate(trip.doc)
+    except OpRejected:
+        raise
+    except (FieldRejected, SourceRejected, ValueError, KeyError, TypeError, OverflowError) as error:
+        raise OpRejected('invalid', index, f'create_trip cannot be applied: {error}') from None
+    return Applied(document=trip.doc, diff=tuple(trip.diff), touched=frozenset(trip.added),
+                   removed=frozenset(), added=frozenset(trip.added))
+
+
 def unchanged_outside(before, after, applied):
     """Audit helper for the protection rule.
 
