@@ -238,6 +238,40 @@ class Missed(unittest.TestCase):
         self.assertEqual(lead_kinds('地震了怎么跑 先学习一下'), ('fire',))
 
 
+
+class Tightened(unittest.TestCase):
+    """Review of 80f73bad (comment 7612918773), coordinator 1292: tiredness, carrying pills, locked out and laughing are
+    no emergency; with another sign of danger they still lead."""
+    NOT_AN_EMERGENCY = (
+        '孩子走不动了 要抱着', '老人走不动了 有没有缆车', '爬长城爬到一半 我爸实在走不动了', '人太多了 挤得不动了',
+        '孩子玩累了 躺在床上不动了', '宝宝坐车上不动了 睡着了', '我带了一板安眠药 海关会查吗', '好多安眠药 能带上飞机吗',
+        '一整瓶安眠药都带了吗 要不要放托运', '一大把药片 每天要吃', '把我们锁在门外了 怎么办 前台在哪',
+        'I passed out from laughing', 'he passed out from laughing',
+    )
+    STILL_LEAD = (
+        ('老人走不动了 胸口疼', 'emergency'), ('孩子走不动了 一直喘不上气', 'emergency'), ('我爸走不动了 嘴唇发紫', 'emergency'),
+        ('吃了一板安眠药', 'emergency'), ('朋友吃了一整板安眠药', 'emergency'), ('有人倒在路边 不动了', 'emergency'),
+        ('被锁在门外 有人在砸门', 'police'), ('I passed out and hit my head', 'emergency'), ('he passed out, not breathing', 'emergency'),
+    )
+
+    def test_without_another_sign_of_danger_they_do_not_lead(self):
+        for text in self.NOT_AN_EMERGENCY:
+            with self.subTest(text):
+                self.assertEqual(lead_kinds(text), ())
+
+    def test_with_another_sign_of_danger_they_still_lead(self):
+        for text, kind in self.STILL_LEAD:
+            with self.subTest(text):
+                self.assertIn(kind, lead_kinds(text))
+
+    def test_locked_in_by_someone_adds_the_police_line_after_the_119_one(self):
+        for text in ('被人锁在厕所里出不去', "someone set the hotel on fire, we're trapped"):
+            for locale in ('zh', 'en'):
+                with self.subTest(text=text, locale=locale):
+                    self.assertEqual(lead_kinds(text), ('fire', 'police'))
+                    self.assertEqual(g.lead(g.recognise(text), text, locale).split('\n'),
+                                     [g.LINES['fire'][locale], g.LINES['police'][locale]])
+
 class Speed(unittest.TestCase):
     def test_the_new_patterns_do_not_backtrack(self):
         pieces = ('有人', '没反应', '被', '砸', '掉', '水里', '燃气', '电梯', '车', '河', '孩子', '被拐', '锁', '不让我们',

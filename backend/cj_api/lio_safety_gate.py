@@ -586,24 +586,28 @@ _STRONG_POLICE = _r(
 # #3079 step 2 (coordinator 1287): the sentences reviews 5 and 6 left in #3079 (comments 7611352893, 7611502052).
 _PERSON = r'(?:他|她|人|孩子|宝宝|小孩|老人|朋友|我爸|我妈|爸爸|妈妈|老公|老婆|男朋友|女朋友|有人|有个人|同伴|队友)'
 _MORE = _r(
-    _PERSON + _STOP + r'{0,12}(?:没反应了|叫(?:他|她)?(?:也)?没反应|不动了(?!半天|好久|一下|一会)|叫不醒|意识不清|没(?:有)?意识|昏迷)|(?:躺|倒)' + _STOP + r'{0,6}(?:没反应|不动了)|'
+    _PERSON + _STOP + r'{0,12}(?:没反应了|叫(?:他|她)?(?:也)?没反应|叫不醒|意识不清|没(?:有)?意识|昏迷)|(?:躺|倒)' + _STOP + r'{0,6}没反应|'
+    # "走不动了", "挤得不动了", "躺在床上不动了 睡着了" are tiredness (coordinator 1292): only fallen and not moving.
+    r'(?:倒|晕|摔|昏)' + _STOP + r'{0,6}(?<!走)(?<!挤得)(?<!挤)不动了(?!半天|好久|一下|一会)|'
     r'(?:夹|切|砍|压|轧)断(?:了)?(?:手指|手|脚趾|脚|腿|胳膊)|(?:手指|脚趾)(?:被)?' + _STOP + r'{0,4}(?:夹|切|砍|压|轧)断|(?:头|脑袋|脸|鼻子|嘴|手|腿|脚|胳膊)(?:在|一直)?(?:流血|出血)|(?:头|脑袋)' + _STOP + r'{0,4}(?:撞|磕|摔)' + _STOP + r'{0,10}(?:晕|吐|肿|流血)|头肿了|'
-    r'(?:误喝|误服|喝了|吃了)' + _STOP + r'{0,3}(?:消毒水|洁厕灵|84消毒)|(?:一整|一瓶|一板|整瓶|整板|好多|很多|一大把)' + _STOP + r'{0,2}(?:安眠药|药片|止痛药)|'
+    r'(?:误喝|误服|喝了|吃了)' + _STOP + r'{0,3}(?:消毒水|洁厕灵|84消毒)|(?:吃|吞|服|喝)(?:了|下|掉)?' + _STOP + r'{0,3}(?:一整|一瓶|一板|整瓶|整板|好多|很多|一大把)' + _STOP + r'{0,2}(?:安眠药|药片|止痛药)|'
     r'(?:有人|人|他|她|孩子|朋友|我)被' + _STOP + r'{0,4}砸(?:了|伤|中|到)|掉(?:到)?(?:了)?(?:海|河|湖|江|水)里(?!的)|被(?:卷|冲|拖|吸)(?:进|入|到)(?:了)?(?:水|河|海|江|湖|漩涡)|'
     r'被(?:马|牛|骆驼|驴|牦牛)(?:踢|踩|撞|顶)(?:了|伤|到)(?!的)|被(?:猴子?|狗|野狗|流浪狗)\S{0,2}(?:抓|咬)|被(?:人)?推(?:下|进)(?:了)?(?:水|河|海|楼|湖|江)|'
     r'肺水肿|脑水肿|粉红色泡沫痰|咳血|(?:骨折|(?:腿|胳膊|手腕|脚踝)断)了(?!一样|似的|' + _STOP + r'{0,12}(?:还能|能不能|可以|吗))|被(?:流弹|子弹|枪)(?:打|击|射)中|中(?:了)?(?:枪|弹)(?!率|的游戏)',
-    r"\b(?:he|she|they|baby|kid|child|friend|mom|mum|dad|someone|husband|wife)\b[^.?!]{0,30}\b(?:won'?t|can'?t|doesn'?t|didn'?t) wake up\b|\bcan'?t wake (?:him|her|them) up\b|\b(?:barely|semi-?) ?conscious\b|\bpassed out\b|"
+    r"\b(?:he|she|they|baby|kid|child|friend|mom|mum|dad|someone|husband|wife)\b[^.?!]{0,30}\b(?:won'?t|can'?t|doesn'?t|didn'?t) wake up\b|\bcan'?t wake (?:him|her|them) up\b|\b(?:barely|semi-?) ?conscious\b|\bpassed out\b(?!\s+(?:from|with)?\s*(?:laugh\w*|tired\w*|exhaustion|boredom))|"
     r"\b(?:lying|collapsed|fell|fallen|lies)\b[^.?!]{0,30}\bnot moving\b|\bnot moving or breathing\b|\b(?:fell|went|fallen|thrown) overboard\b|\bman overboard\b|"
     r"\b(?:pulled|dragged|sucked) under\b|\b(?:monkey|dog|stray|cat)\b[^.?!]{0,20}\b(?:scratched|bit|attacked) (?:me|him|her|us)\b[^.?!]{0,20}\bbleed|"
     r"\bbitten by (?:a|the) (?:stray |wild )?(?:dog|snake|monkey)\b|\bhit (?:my|his|her) head\b[^.?!]{0,40}\b(?:dizzy|bleed\w*|blood|unconscious|vomit\w*|threw up|passed out|confused)\b|\bcrushed in the door\b|\b(?:finger|hand|toe) (?:got |was )?(?:crushed|cut off)\b|"
     r"\bpushed\b[^.?!]{0,20}\binto the (?:water|river|lake|sea)\b|\bpink frothy\b|\bpulmonary (?:o)?edema\b|\bcoughing up (?:blood|pink)\b|"
     r"\b(?:been |got |was )stabbed\b(?! in the back)|\bstabbed (?:me|him|her)\b|\b(?:leg|arm|ankle|wrist|hip) (?:is |was )?broken\b(?!\s*\?)|\bbroke (?:my|his|her) (?:leg|arm|ankle|wrist|hip)\b")
 _MORE_POLICE = _r(
-    r'掐(?:住)?(?:我|他|她)(?:的)?脖子|锁' + _STOP + r'{0,10}不让(?:我|我们)(?:走|下车|出去)|把(?:我|我们)(?:锁|关)在|'
+    r'掐(?:住)?(?:我|他|她)(?:的)?脖子|锁' + _STOP + r'{0,10}不让(?:我|我们)(?:走|下车|出去)|把(?:我|我们)(?:锁|关)在(?!门外|外面|外头|外边)|有人(?:在|一直)?(?:砸|踹|撞)(?:我的?|我们的?)?(?:房间?)?门|'
+    r'被(?:人|他|她|男的|陌生人|司机|一个(?:男|女)的?人?)(?:反锁|锁|关)(?:在|住)|有人把(?:我|我们)(?:反锁|锁|关)在|(?:纵火|放火)|'
     r'有人' + _STOP + r'{0,12}(?:(?:试着|试图|一直)(?:开|推|撬|拧)|(?:在|想)(?:撬|拧))(?:我的?)?(?:房间?)?门|'
     r'(?:孩子|女儿|儿子|宝宝|小孩)' + _STOP + r'{0,6}(?:被(?:陌生人|陌生的人|不认识的人|人贩子|坏人|一个(?:男|女)的?人?)' + _STOP + r'{0,2}(?:抱走|带走|拐走|抢走)|被拐)|被人推(?:下|进)(?:了)?(?:水|河|海|楼|湖|江)',
     r"\bchasing (?:people|us|me|someone)\b[^.?!]{0,20}\b(?:knife|gun|machete)\b|\btrying to (?:open|get into|break into) (?:my|our) (?:\w+ )?(?:door|room)\b(?![^.?!]{0,30}\b(?:room service|housekeeping|cleaner|delivery))|"
-    r"\blocked (?:me|us) (?:in|inside)\b(?![^.?!]{0,30}\bby (?:accident|mistake)\b)|\b(?:child|kid|son|daughter|baby) (?:is |was |has been |got )?(?:missing|taken|kidnapped|abducted)\b(?! (?:his|her|my|their|the|a|you|home|school|out))|"
+    r"\blocked (?:me|us) (?:in|inside)\b(?![^.?!]{0,30}\bby (?:accident|mistake)\b)|\bset (?:the|our|my) \w+ on fire\b|"
+    r"\b(?:someone|a man|a guy|a stranger|the driver|they) (?:locked|trapped|shut) (?:me|us) (?:in|inside)\b|\b(?:child|kid|son|daughter|baby) (?:is |was |has been |got )?(?:missing|taken|kidnapped|abducted)\b(?! (?:his|her|my|their|the|a|you|home|school|out))|"
     r"\bpushed (?:my|me|him|her)\b[^.?!]{0,20}\binto the (?:water|river|lake|sea)\b|\b(?:been |got |was )stabbed\b(?! in the back)")
 _SHOTS = _r(r'开枪|枪声|有枪', r"\bshooting\b|\bshots fired\b|\bshooter\b|\bgun\b|\bgunman\b")
 # A story, the news or the past: not now.
