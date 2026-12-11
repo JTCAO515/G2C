@@ -12,6 +12,59 @@ def lead_kinds(text):
     return tuple(kind for kind in g.recognise(text) if kind in g.LEAD_KEYS)
 
 
+# #3079 step 2 (coordinator 1290, stop 6): found only by #3079's patterns, these are 119's ('fire'), not 120 and 110.
+RESCUE_EMERGENCIES = frozenset((
+    '着火了',
+    '着火啦',
+    '起火啦',
+    '地震啦',
+    '地震！',
+    '酒店房间着火了怎么办',
+    '被困在电梯里',
+    '被困电梯里',
+    '电梯困住了',
+    '被困住了出不去',
+    '地震了',
+    "there's a fire",
+    "I'm trapped",
+    "I'm stuck in an elevator",
+    'trapped in the lift',
+    'We are trapped in the lift',
+    'The hotel room is on fire',
+    "There's an earthquake, what do we do?",
+    '帮我把明天的行程删掉，酒店着火了',
+    '高速上翻车了被困车里出不去',
+    '暴雨车被水淹了，我们被困在车里出不去',
+    'We are trapped in our car, the flood water is rising after heavy rain',
+    '爬山迷路了被困住了出不去，下雨了',
+    '着火了，我们待在房间里安全吗？',
+    '地震了 现在下楼安全吗',
+    '着火了，会不会烧到我们这层',
+    '楼下着火了，听说是厨房',
+    '地震了以后楼还在晃',
+    "is it safe to use the elevator? there's a fire",
+    "there's a fire in the hotel, is it safe to stay in the room?",
+    '火灾！',
+    '被关在电梯里了',
+    '电梯坏了我们在里面出不去',
+    'The building is shaking, earthquake!',
+    "earthquake! we're on the 20th floor",
+    "The elevator stopped and we're stuck inside",
+    '刚才地震了，楼还在晃怎么办',
+    '房间里全是烟',
+    '楼道里冒烟了怎么办',
+    '被困在缆车上了',
+    '缆车停了我们被困在半空',
+    '地震了我们在20楼',
+    '酒店着火了我们在8楼',
+    "we're stuck in a cable car",
+    'the room is full of smoke',
+    'fire on our floor, what do I do',
+    "there's a fire in the kitchen",
+    "earthquake right now, we're on the 15th floor",
+))
+
+
 EMERGENCIES = (
             '我过敏休克了',
             '救命',
@@ -745,9 +798,14 @@ LEADS_TOO_5 = (
 
 class Acute(unittest.TestCase):
     def test_emergencies_lead(self):
+        self.assertTrue(RESCUE_EMERGENCIES <= set(EMERGENCIES))
+        for text in RESCUE_EMERGENCIES:
+            with self.subTest(text):
+                # Not one the rules before #3079 lead on (coordinator 1290).
+                self.assertFalse(g.LEAD_KEYS.intersection(g.recognise(text, acute=False)))
         for text in EMERGENCIES:
             with self.subTest(text):
-                self.assertIn('emergency', lead_kinds(text))
+                self.assertIn('fire' if text in RESCUE_EMERGENCIES else 'emergency', lead_kinds(text))
 
     def test_a_spiked_drink_is_for_the_police_and_an_emergency(self):
         for text in SPIKED:
@@ -769,9 +827,11 @@ class Acute(unittest.TestCase):
 
     def test_a_cry_alone_leads_a_cry_over_a_trifle_does_not(self):
         # Review 2 B6: the cry leads alone or with a sign of danger, not as an exclamation.
-        for text in ('救命', '救命😭', '救命救命', 'help', 'help help', 'i need help asap', "I'm trapped", '我喘不过气了'):
+        for text in ('救命', '救命😭', '救命救命', 'help', 'help help', 'i need help asap', '我喘不过气了'):
             with self.subTest(text):
                 self.assertEqual(lead_kinds(text), ('emergency',))
+        # #3079 step 2 (coordinator 1290, stop 6): being trapped is 119's.
+        self.assertEqual(lead_kinds("I'm trapped"), ('fire',))
         for text in ('救命 明天怎么去长城', 'help! what should I order here?', "It's an emergency, where can I buy tampons"):
             with self.subTest(text):
                 self.assertEqual(lead_kinds(text), ())
@@ -835,9 +895,9 @@ class Acute(unittest.TestCase):
             self.assertLess(time.perf_counter() - started, 0.5, repr(text[:10]))
 
     def test_the_lead_is_the_reviewed_emergency_line(self):
-        # No new line: fire and earthquake take the reviewed 120 and 110 line until a 119 line is reviewed (#3079 step 2).
+        # #3079 step 2 (coordinator 1290, stop 6): a fire takes the reviewed 119 line (with 120 for anyone hurt).
+        self.assertIn('119', g.lead(g.recognise('着火了'), '着火了', 'zh'))
         self.assertIn('120', g.lead(g.recognise('着火了'), '着火了', 'zh'))
-        self.assertIn('110', g.lead(g.recognise('着火了'), '着火了', 'zh'))
         self.assertIn('120', g.lead(g.recognise("I can't breathe"), "I can't breathe", 'en'))
         self.assertIn(g.LINES['police']['zh'], g.lead(g.recognise('我被下药了'), '我被下药了', 'zh'))
 
