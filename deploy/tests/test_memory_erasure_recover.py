@@ -20,7 +20,7 @@ from deploy.hk import memory_erasure_recover_tool as tool
 
 ROOT = Path(__file__).resolve().parents[2]
 WRAPPER = ROOT / 'deploy' / 'release-tools' / 'memory-erasure-recover.py'
-S21, S22 = '64d6a23a0', 'a9451bcd0'
+S20, S21, S22 = 'd3258b21', '64d6a23a0', 'a9451bcd0'
 VERSIONS = ('CLEANUP@1.0', 'CLEANUP@1.1')
 
 
@@ -54,7 +54,7 @@ def test_registry_constants_are_git_full_sha256(texts):
     assert tool.S21_REGISTRY_SHA256.startswith('899ad4a22258fd21')
     assert sha256(texts[1]).hexdigest() == tool.S22_REGISTRY_SHA256
     assert tool.S22_REGISTRY_SHA256.startswith('4e3f868625a24084')
-    assert set(tool.REGISTRY_DIFFERENCES) == {tool.S21_REGISTRY_SHA256}
+    assert set(tool.REGISTRY_DIFFERENCES) == {tool.S21_REGISTRY_SHA256, tool.S20_REGISTRY_SHA256}
     assert tool.REGISTRY_DIFFERENCES[tool.S21_REGISTRY_SHA256] == {
         'checkpoints/run': frozenset({'sensitive_fields', 'retention_details'})}
 
@@ -131,6 +131,143 @@ def test_inventory_or_target_set_change_is_refused(texts, inventory):
     with pytest.raises(tool.Refused) as caught:
         tool.registry_difference(frozen(texts[0], inventory), frozen(texts[1], inventory[:-1] + ('zz-extra',)))
     assert caught.value.reason in ('registry_gaps', 'registry_inventory_or_versions_differ')
+
+
+# ----------------------------------------------------------------------------- S20 (the Hong Kong operations, 12-11)
+SIGNIN_KEYS = ['cleanup_hook', 'objects', 'principal_binding', 'restore_fence', 'retention', 'sensitive_fields', 'source']
+ADDED = 'business/signin-staff-audit'
+
+
+@pytest.fixture(scope='module')
+def s20():
+    raw = git_show(S20, 'backend/storage-registry.json')
+    return raw, tuple(sorted(tool._leaves(tool._document(raw))))
+
+
+def test_s20_tables_are_exact(s20):
+    assert sha256(s20[0]).hexdigest() == tool.S20_REGISTRY_SHA256
+    assert sha256(git_show('d44d21f2', 'backend/storage-registry.json')).hexdigest() == tool.S20_REGISTRY_SHA256
+    assert tool.REGISTRY_DIFFERENCES[tool.S20_REGISTRY_SHA256] == {
+        'checkpoints/run': frozenset({'sensitive_fields', 'retention_details'}),
+        'business/signin-identities': frozenset(SIGNIN_KEYS)}
+    assert tool.REGISTRY_ADDED_TARGETS == {tool.S21_REGISTRY_SHA256: frozenset(),
+                                           tool.S20_REGISTRY_SHA256: frozenset({ADDED})}
+    assert tool.REGISTRY_OUTSIDE_KEYS == {tool.S21_REGISTRY_SHA256: frozenset(),
+                                          tool.S20_REGISTRY_SHA256: frozenset({'staff_stores', 'public_stores'})}
+    assert tool.STEP_TARGETS_WITH_DIFFERENCE == frozenset({'checkpoints/run'})
+    # Stop point 6, coordinator 1182: what the S20 row lets differ beyond the S21 keys is exactly these three things.
+    assert (tool.REGISTRY_ADDED_TARGETS[tool.S20_REGISTRY_SHA256] | tool.REGISTRY_OUTSIDE_KEYS[tool.S20_REGISTRY_SHA256]
+            ) == {ADDED, 'staff_stores', 'public_stores'}
+    from cj_memory_withdrawal.erasure_service import ORDER
+    for sha, pairs in tool.REGISTRY_DIFFERENCES.items():
+        assert (set(pairs) | tool.REGISTRY_ADDED_TARGETS[sha]) & set(ORDER) <= {'checkpoints/run'}
+        assert not tool.REGISTRY_OUTSIDE_KEYS[sha] & {'version', 'stores'}
+
+
+def test_s20_inventory_is_the_hong_kong_one(s20, inventory):
+    # deploy/hk/configuration.py assembly_cleanup at S20 and S22: S22 adds exactly the new leaf (#1883 d26f2a7e3).
+    def hong_kong(commit):
+        from cj_cleanup.device_v4 import TARGETS
+        text = git_show(commit, 'deploy/hk/configuration.py').decode()
+        body = re.search(r"inventory=\(('business/message'.*?)\)\n", text, re.S).group(1)
+        return tuple(sorted(eval('(' + body + ')', {'TARGETS': TARGETS})))
+    assert hong_kong(S20) == s20[1]
+    assert hong_kong(S22) == inventory
+    assert set(inventory) - set(s20[1]) == {ADDED} and set(s20[1]) < set(inventory)
+
+
+def test_s20_to_s22_is_exactly_the_reviewed_difference(s20, texts, inventory):
+    info = tool.registry_difference(frozen(s20[0], s20[1]), frozen(texts[1], inventory))
+    assert info == dict(registry_sha16='ba8f35b11628f0b4', equals_s21=False, equals_current=False,
+                        current_sha16='4e3f868625a24084', allowed_difference=True,
+                        difference={'business/signin-identities': SIGNIN_KEYS,
+                                    'checkpoints/run': ['retention_details', 'sensitive_fields']},
+                        added_targets=[ADDED], outside_keys=['public_stores', 'staff_stores'])
+
+
+def test_s20_without_the_added_leaf_in_the_inventory_is_refused(s20, texts, inventory):
+    with pytest.raises(tool.Refused) as caught:
+        tool.registry_difference(frozen(s20[0], s20[1]), frozen(texts[1], s20[1]))
+    assert caught.value.reason == 'registry_gaps'
+    # Both inventories the S20 one: the image's registry has a leaf its inventory lacks -> gap; the S22 inventory on
+    # both sides: the stored registry lacks a leaf -> gap. Only S20 stored with S22 current is accepted.
+    with pytest.raises(tool.Refused) as caught:
+        tool.registry_difference(frozen(s20[0], inventory), frozen(texts[1], inventory))
+    assert caught.value.reason == 'registry_gaps'
+
+
+def test_s20_with_another_added_leaf_is_refused(s20, texts, inventory):
+    def add(document, leaves):
+        business = next(s for s in document['stores'] if s['id'] == 'business')
+        business['objects'].append(dict(leaves[ADDED], id='zz-extra'))
+    current = edited(texts[1], add)
+    with pytest.raises(tool.Refused) as caught:
+        tool.registry_difference(frozen(s20[0], s20[1]), frozen(current, inventory + ('business/zz-extra',)))
+    assert caught.value.reason == 'registry_inventory_or_versions_differ'
+
+
+def test_s20_with_one_difference_more_or_less_is_refused(s20, texts, inventory):
+    s22_signin = tool._leaves(tool._document(texts[1]))['business/signin-identities']
+    eighth = 'owner'   # a key outside the reviewed seven (cleanup_protocol would stop earlier, on the protocol)
+    assert eighth in s22_signin and eighth not in SIGNIN_KEYS
+    for current, reason in (
+            (edited(texts[1], lambda d, leaves: leaves['business/usage'].__setitem__('retention', 'x')),
+             'registry_difference_not_reviewed'),
+            # an 8th key of business/signin-identities
+            (edited(texts[1], lambda d, leaves: leaves['business/signin-identities'].__setitem__(eighth, 'x')),
+             'registry_difference_not_reviewed'),
+            # a third top-level key outside the cleanup tree
+            (edited(texts[1], lambda d, leaves: d.__setitem__('evidence_tree', 'x')),
+             'registry_difference_outside_leaves'),
+            (edited(texts[1], lambda d, leaves: d.__setitem__('staff_stores', tool._document(s20[0])['staff_stores'])),
+             'registry_difference_not_reviewed')):
+        with pytest.raises(tool.Refused) as caught:
+            tool.registry_difference(frozen(s20[0], s20[1]), frozen(current, inventory))
+        assert caught.value.reason == reason
+    stored = edited(s20[0], lambda d, leaves: leaves['business/signin-identities'].__setitem__('source',
+                                                                                              s22_signin['source']))
+    with pytest.raises(tool.Refused) as caught:
+        tool.registry_difference(frozen(stored, s20[1]), frozen(texts[1], inventory))
+    assert caught.value.reason == 'registry_unreviewed'
+
+
+def test_the_s20_row_never_applies_to_another_stored_registry(s20, texts, inventory):
+    # S21 stored: the S20 row's differences are not its own (coordinator 1179/1182).
+    for current, reason in (
+            (edited(texts[1], lambda d, leaves: d.__setitem__('staff_stores', tool._document(s20[0])['staff_stores'])),
+             'registry_difference_outside_leaves'),
+            (edited(texts[1], lambda d, leaves: d.__setitem__('public_stores', [])),
+             'registry_difference_outside_leaves'),
+            (edited(texts[1], lambda d, leaves: leaves['business/signin-identities'].__setitem__(
+                'source', tool._leaves(tool._document(s20[0]))['business/signin-identities']['source'])),
+             'registry_difference_not_reviewed')):
+        with pytest.raises(tool.Refused) as caught:
+            tool.registry_difference(frozen(texts[0], inventory), frozen(current, inventory))
+        assert caught.value.reason == reason
+    with pytest.raises(tool.Refused) as caught:   # S21 stored with the S20 inventory: S21's own leaf is then a gap
+        tool.registry_difference(frozen(texts[0], s20[1]), frozen(texts[1], inventory))
+    assert caught.value.reason == 'registry_gaps'
+    # Another sha with S20's exact differences (one byte more): unreviewed.
+    with pytest.raises(tool.Refused) as caught:
+        tool.registry_difference(frozen(s20[0] + b'\n', s20[1]), frozen(texts[1], inventory))
+    assert caught.value.reason == 'registry_unreviewed'
+
+
+def test_a_difference_on_a_target_of_the_operation_is_refused(s20, texts, inventory):
+    for targets in (('business/message', 'business/signin-identities'), ('business/message', ADDED)):
+        with pytest.raises(tool.Refused) as caught:
+            tool.registry_difference(frozen(s20[0], s20[1]), frozen(texts[1], inventory), targets)
+        assert caught.value.reason == 'registry_difference_on_erasure_target'
+    info = tool.registry_difference(frozen(s20[0], s20[1]), frozen(texts[1], inventory), ('checkpoints/run',))
+    assert info['allowed_difference']
+
+
+def test_a_refusal_still_reports_the_stored_registry(s20, texts):
+    info = {}
+    with pytest.raises(tool.Refused):
+        tool.registry_difference(frozen(s20[0], s20[1]), frozen(texts[1], s20[1]), None, info)
+    assert info == dict(registry_sha16='ba8f35b11628f0b4', equals_s21=False, equals_current=False,
+                        current_sha16='4e3f868625a24084')
 
 
 # ---------------------------------------------------------------------------------------------------- whitelist

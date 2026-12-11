@@ -1433,8 +1433,8 @@ class Failure(unittest.TestCase):
             failure._validate()
 
     def test_a_host_that_cannot_show_cards_never_gets_the_ask_card(self):
-        """#2814 review P2-1 (coordinator reminders 538): the wiring writes no ShowCard yet, so a reply must not say
-        "the card below". Ports itself defaults to no cards; only the test host says it can show them."""
+        """#2814 review P2-1 (coordinator reminders 538): a host that cannot show cards never offers the ask card tier.
+        Ports itself defaults to no cards; the test host and the worker host (#2836) say they can show them."""
         from cj_api.lio_harness import failure
         from cj_api.lio_harness.ports import Ports
         from cj_api.lio_harness.testing import FixedState, ListTrace, ScriptedModel
