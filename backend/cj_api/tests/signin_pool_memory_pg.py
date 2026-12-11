@@ -27,6 +27,7 @@ from cj_api.lio_memory_routes import LioMemoryCards
 from cj_memory.typed_api import register_typed_routes
 from cj_memory.typed_runtime import TypedRuntimeConfiguration
 from cj_memory_jobs.model_v2 import SYSTEM as MEMORY_SYSTEM
+from cj_message.lio_memory_commands import REPLIES
 from cj_message.travel import ABI
 from runtime_adapter.contract import encode
 import local_history_pg as harness
@@ -173,6 +174,21 @@ def exercise(root, conninfo):
             print('PASS on, pool account: no suggestion, no extraction job, empty Memory in the model input although an '
                   'item is stored; accept 409, manual save 403, consent grant 403; withdraw and the list still work',
                   flush=True)
+
+            # #3059: with R-0's memory commands on, every command gets the one pool sentence; no model, no write.
+            with patch.dict(os.environ, {'CJ_LIO_MEMORY_COMMANDS': 'on', 'CJ_LIO_MEMORY_GUARD': 'on'}):
+                for mid, text in (('pool-list', 'What do you remember about me?'),
+                                  ('pool-remember', 'Please remember: I prefer slow-paced trips.'),
+                                  ('pool-forget', 'forget my pace')):
+                    before = len(model_inputs)
+                    shown, packets, extraction = say(api, POOL, mid, text)
+                    assert shown['answer'] == REPLIES[('pool', None)]['en'], shown
+                    assert len(model_inputs) == before and extraction == 0 and not shown.get('memory'), shown
+                    assert 'luxury' not in shown['answer']
+                assert rows(POOL) == [('lodging.style', 'active'), ('travel.interests', 'candidate')]
+                assert jobs(POOL) == stored_jobs
+            print('PASS on, pool account with memory commands on: list, remember and forget get "this account does not '
+                  'use Memory", no model call, nothing written', flush=True)
 
             # --- 3. on: the invitation account is unchanged ---------------------------------------------------------
             shown, _, _ = say(api, INVITE, 'invite-two', TWO)
