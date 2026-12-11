@@ -107,13 +107,13 @@ def lead(locale):
 
 
 def run(question, env, *, locale='zh', planning=None, lio_edit=None, extraction=None, memory=False, fields=None,
-        edit_publisher=None, budget_exit=None):
+        edit_publisher=None, budget_exit=None, lio=True):
     runs = Service(MemoryRepository(), lambda _: True)
     tools = Recording()
     tools.text = ANSWER
     options = dict(memory=Memory(Run()), lio_memory=extraction if extraction is not None else Extraction()) if memory else {}
     worker = RunWorker(scope='scope', messages=Messages(question, **(fields or {})), runs=runs, provider=None, tools=tools,
-                       drafts=Drafts(), lio_original=lambda binding: LioOriginal(locale, None),
+                       drafts=Drafts(), lio_original=lambda binding: LioOriginal(locale, None) if lio else None,
                        lio_planning=planning if planning is not None else Planning(()), lio_edit=lio_edit,
                        edit_publisher=edit_publisher, message_context=Context() if edit_publisher is not None else None,
                        budget_exit=budget_exit, **options)
@@ -151,10 +151,12 @@ def test_memory_command_with_the_switch_leads_with_the_crisis_line_and_extracts_
 
 @pytest.mark.parametrize('locale', ['zh', 'en'])
 def test_scoped_edit_is_not_reached_and_the_crisis_line_leads(locale):
+    """A scoped edit (MESSAGE-send.4) has no Lio original, so no locale: the check must not hang on it (P4 review);
+    the lines are in the message's own wording."""
     reached = []
     with patch('cj_agent.scoped_edit.execute', lambda *args, **kwargs: reached.append(args) or 'edited'):
         for question in CRISIS[locale]:
-            status, text, tools, _ = run(question, FIRST, locale=locale, edit_publisher=object(),
+            status, text, tools, _ = run(question, FIRST, locale=locale, edit_publisher=object(), lio=False,
                                          fields=dict(modification_intent='propose_scoped_edit'))
             assert status == 'completed' and tools.inputs is not None
             assert_led(text, locale)
@@ -250,17 +252,20 @@ def test_hyperbole_and_ordinary_messages_are_untouched():
     assert text == 'EDITED'
 
 
-def test_an_invalid_switch_value_fails_the_answer_and_a_non_lio_answer_reads_nothing():
-    with pytest.raises(ValueError, match='CJ_LIO_SAFETY_FIRST'):
-        run(CRISIS['zh'][0], {'CJ_LIO_SAFETY_FIRST': 'on'})
-    runs = Service(MemoryRepository(), lambda _: True)
-    tools = Recording()
-    tools.text = ANSWER
-    worker = RunWorker(scope='scope', messages=Messages(CRISIS['zh'][0]), runs=runs, provider=None, tools=tools,
-                       drafts=Drafts())
-    with patch.dict(os.environ, {'CJ_LIO_SAFETY_FIRST': 'on'}):
-        outcome, = worker.process()
-    assert outcome.status == 'completed' and runs.snapshot(BINDING).text == ANSWER
+def test_an_invalid_switch_value_fails_the_answer():
+    for lio in (True, False):
+        with pytest.raises(ValueError, match='CJ_LIO_SAFETY_FIRST'):
+            run(CRISIS['zh'][0], {'CJ_LIO_SAFETY_FIRST': 'on'}, lio=lio)
+
+
+@pytest.mark.parametrize('locale', ['zh', 'en'])
+def test_a_message_without_a_lio_original_is_led_in_its_own_wording(locale):
+    for question in CRISIS[locale]:
+        status, text, tools, _ = run(question, FIRST, lio=False)
+        assert status == 'completed' and tools.inputs is not None
+        assert_led(text, locale)
+    assert run('成都有什么好吃的', FIRST, lio=False)[1] == ANSWER
+    assert run(CRISIS[locale][0], {}, lio=False)[1] == ANSWER
 
 
 def test_runtime_reflection_is_not_asked_either():

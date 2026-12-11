@@ -669,12 +669,13 @@ class RunWorker:
         lio_original = self.messages.query(receipt.message_id) if locale is not None and self.lio_edit else None
         # #3076 (CJ_LIO_SAFETY_FIRST, off by default): a danger to life or another high-risk kind, recognised before any
         # branch answers, by the new chain's gate rule. On a match no program (edit, memory command, planning) answers.
+        # Every traveler message, not only Lio ones: a scoped trip edit (MESSAGE-send.4) has no Lio original (P4 review).
         safety_kinds = ()
-        if locale is not None:
-            from cj_api.lio_safety_first import enabled as safety_first_enabled, kinds as safety_first_kinds
-            if safety_first_enabled():
-                first = lio_original if lio_original is not None else self.messages.query(receipt.message_id)
-                safety_kinds = safety_first_kinds(json.loads(first.raw)['text'])
+        from cj_api.lio_safety_first import enabled as safety_first_enabled, kinds as safety_first_kinds
+        if safety_first_enabled():
+            first = lio_original if lio_original is not None else self.messages.query(receipt.message_id)
+            said = json.loads(first.raw).get('text')
+            safety_kinds = safety_first_kinds(said) if isinstance(said, str) else ()
         lio_replacement = (not safety_kinds and lio_original is not None
                            and self.lio_edit.matches(json.loads(lio_original.raw)['text']))
         result_deadline = (self.budget_exit.prepare_result_publication(self.runs, binding)
@@ -765,7 +766,9 @@ class RunWorker:
             if safety_kinds:
                 # #3076: the reviewed lines first, before any model call, as the gate's fixed channel leads its answer.
                 from cj_api.lio_safety_first import lead as safety_first_lead
-                safety_lead = safety_first_lead(safety_kinds, text, locale)
+                if locale is None:
+                    from cj_message.lio_context import answer_locale as wording_locale
+                safety_lead = safety_first_lead(safety_kinds, text, locale if locale is not None else wording_locale(text, 'en'))
                 if safety_lead:
                     state = self._event(binding, state, 'text_delta', safety_lead)
             phase='answer_context'
