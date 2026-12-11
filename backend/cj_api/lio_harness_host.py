@@ -293,6 +293,21 @@ def memory_masker(database, scope, turns):
     return tuple(kept)
 
 
+def memory_intent(request, state):
+    """Ports.memory_intent over the R line's recogniser (cj_message.lio_memory_commands.classify, #2660): 'memory_query'
+    for "what do you remember about me", 'memory_command' for remember / change / forget / pause / resume, None for
+    anything else. It recognises a message only when the whole message is the instruction (#2698 review: "忘记带护照了
+    怎么办", "删掉这条行程" and "记住我是美国护照，去上海需要签证吗" are not), so it is asked as it is, whatever
+    CJ_LIO_MEMORY_COMMANDS says. The new chain has no program for either row yet: such a turn goes back to the old
+    chain before any metered call (the worker answers it there, by program when CJ_LIO_MEMORY_COMMANDS is on), and the
+    new chain's model never answers "remember this" as an ordinary message, saying it saved what it did not."""
+    from cj_message.lio_memory_commands import classify
+    command = classify(request.text, request.locale or 'zh')
+    if command is None:
+        return None
+    return 'memory_query' if command.kind == 'list' else 'memory_command'
+
+
 class _Loaded:
     """handle_turn's StatePort for one turn: the state was read once, before the city was confirmed."""
 

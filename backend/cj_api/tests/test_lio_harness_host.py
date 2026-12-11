@@ -13,7 +13,9 @@ from unittest import mock
 from cj_agent.provider import M4_NATIVE_TURN_BUFFERED, M4_NATIVE_TURN_STREAM, ProviderUnknown
 from cj_api import lio_harness_host as host
 from cj_api import lio_state
-from cj_api.lio_harness import prompt, tools
+from cj_api.lio_harness import TurnRequest, TurnState, prompt, tools
+from cj_api.lio_harness.gate import safety_gate
+from cj_api.lio_harness.router import route_intent
 from cj_api.local_app import ISSUER, scope_for
 from cj_api.real_services import NATIONAL_TOOLS, ModelInput
 from cj_usage.metered_exit import BudgetUnknown
@@ -768,6 +770,76 @@ class BackToTheOldChain(unittest.TestCase):
         self.assert_old_chain(outcome, worker)
         self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=error:KeyError intent=-'])
 
+
+class MemoryRecogniser(unittest.TestCase):
+    """#2687 M-7: the worker host asks the R line's recogniser (#2660) through Ports.memory_intent. A memory instruction
+    goes back to the old chain before any metered call; any other message routes as it did without the recogniser."""
+
+    # Real memory instructions, each kind of the recogniser once or more (both languages).
+    MEMORY = (('请记住我对花生过敏', 'memory_command'), ('Remember that I am allergic to shellfish', 'memory_command'),
+              ('Please remember: I prefer slow-paced trips.', 'memory_command'), ('先别记', 'memory_command'),
+              ('别记住', 'memory_command'), ("Please don't remember this", 'memory_command'),
+              ('forget everything about me', 'memory_command'), ('change my saved budget to 500', 'memory_command'),
+              ('resume memory', 'memory_command'), ('恢复记忆', 'memory_command'),
+              ('你都知道我哪些信息？', 'memory_query'), ('你记得我什么', 'memory_query'),
+              ('What do you know about me?', 'memory_query'))
+    # The #2698 review's "same words, another need" (P1-2, P2-5 to P2-7 and the inputs it tried): a passport left behind,
+    # a trip changed, a visa asked about, a place remembered. None is a memory instruction.
+    NOT_MEMORY = ('忘记带护照了怎么办', '忘记密码了，支付宝登不上', 'Forget it, how do I get to the airport?',
+                  'Remember to tell me if I need a visa, I am American', '记住我是美国护照，去上海需要签证吗',
+                  '先别记这个，附近有什么吃的', '删掉这条行程', '删掉刚才那个景点', '删除这条', '忘掉这条，我改成去杭州三天',
+                  '记住：我想规划北京三天行程', 'Remember: plan 3 days in Beijing for me', '你知道我什么时候到吗',
+                  '你知道我什么时候的航班吗', 'Forget about my hotel, find me a restaurant near the Bund',
+                  'Note that the museum is closed on Mondays', 'Remember that restaurant from yesterday', '忘了我的护照放哪了',
+                  'I forgot my passport at the hotel', 'Forget my passport at the hotel, what do I do',
+                  '记下：我持美国护照，入境要签证吗', '请记住我的签证 3 月到期', 'Forget about my hotel. Where can I eat?',
+                  '请记住我住在哪个酒店：和平饭店', '请记住我不吃什么：猪肉', '记住，我是美国人')
+
+    @staticmethod
+    def request(text):
+        from cj_message.lio_context import answer_locale
+        return TurnRequest('run-1', SCOPE, 'm-current', text, answer_locale(text, 'en'), DAY)
+
+    def route(self, text, **options):
+        request = self.request(text)
+        state = TurnState()
+        return route_intent(request, state, safety_gate(request, state), **options)
+
+    def test_a_memory_instruction_is_one_of_the_two_memory_rows(self):
+        for text, key in self.MEMORY:
+            with self.subTest(text=text):
+                self.assertEqual(host.memory_intent(self.request(text), TurnState()), key)
+                route = self.route(text, memory_intent=host.memory_intent)
+                self.assertEqual((route.intent.key, route.by), (key, 'memory'))
+
+    def test_the_2698_counterexamples_route_as_they_do_without_it(self):
+        for text in self.NOT_MEMORY:
+            with self.subTest(text=text):
+                self.assertIsNone(host.memory_intent(self.request(text), TurnState()))
+                route = self.route(text, memory_intent=host.memory_intent)
+                self.assertEqual(route, self.route(text))
+                self.assertNotIn(route.intent.key, ('memory_command', 'memory_query'))
+
+    def test_a_memory_instruction_goes_back_to_the_old_chain_before_any_metered_call(self):
+        for text, key in (('请记住我对花生过敏', 'memory_command'), ('What do you know about me?', 'memory_query')):
+            with self.subTest(text=text):
+                worker = Worker([])
+                outcome, lines = logged(self, lambda: run(text, worker, memory_intent=host.memory_intent))
+                self.assertEqual(outcome.result, 'answered by the old chain')
+                self.assertEqual((worker.operations, worker.events, worker.city_queries), ([], [], []))
+                self.assertEqual(lines, ['LIO_HARNESS_TURN run_id=run-1 outcome=declined:no_program intent=%s' % key])
+
+    def test_the_worker_hands_the_recogniser_to_the_new_chain(self):
+        """scripts/run_worker.py builds the HarnessDispatch with memory_intent=host.memory_intent (no other call site)."""
+        import ast
+        from pathlib import Path
+        source = (Path(__file__).resolve().parents[3] / 'scripts' / 'run_worker.py').read_text(encoding='utf-8')
+        calls = [node for node in ast.walk(ast.parse(source))
+                 if isinstance(node, ast.Call) and getattr(node.func, 'id', None) == 'HarnessDispatch']
+        self.assertEqual(len(calls), 1)
+        keywords = {keyword.arg: keyword.value for keyword in calls[0].keywords}
+        self.assertEqual(getattr(keywords.get('memory_intent'), 'id', None), 'memory_intent')
+        self.assertIn('from cj_api.lio_harness_host import HarnessDispatch, memory_intent', source)
 
 
 class UnderTheMemoryMask(unittest.TestCase):
