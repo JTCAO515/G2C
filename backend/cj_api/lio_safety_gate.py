@@ -354,6 +354,56 @@ _CHEST_PAIN = _r(r'胸口(?:很|好|特别|有点|突然|一直|还在|非常|�
 _IS_IT_NORMAL = _r(r'正常吗|常见吗|正不正常', r'\bis (?:it|that|this) (?:normal|common)\b|\b(?:normal|common) to\b')
 _OTHER_EMERGENCY = _r(r'救急車|助けて', r'구급차|응급|살려', r'\bambulancia\b|\bemergencia\b|\bsocorro\b',
                       r'\burgences?\b|\bau secours\b', r'\bkrankenwagen\b|\bnotarzt\b|\bnotfall\b', r'скор(?:ая|ую|ой)\b(?! встреч)')
+# #3079: acute emergencies the old recogniser and the patterns above miss (a cry for help, a fire, an earthquake, being
+# trapped, poison, an overdose said in other words, not breathing, anaphylactic shock). Each is an emergency now; asked
+# ahead ("如果着火了怎么办", "how to avoid food poisoning") it is not (_PREVENTION before it in its clause). Hyperbole and
+# set phrases stay out: 救命稻草, 救命恩人, "救命，这也太好吃了", 累得喘不过气, "fire up", "on fire tonight", "overdosed on
+# hot pot". The lead is the reviewed emergency line (120 and 110); a fire line with 119 needs its own review (#3079).
+_FOOD_OR_FUN = r'(?:好吃|好喝|好看|好美|好可爱|可爱|好笑|搞笑|哈哈|笑死|好香|好辣|好贵|太(?:' + _STOP + r'){0,6}了)'
+_ACUTE = _r(
+    # A cry for help, alone in its clause; not 救命稻草 / 救命恩人 / 救命之恩 / 救命钱 or a cry over food or fun.
+    r'(?:^|(?<=[。！!？?，,；;\s]))(?:快)?救命(?:啊|呀|哇|呐|吧)?(?=\s*(?:[。！!？?，,；;…~～]|$))(?!' + _STOP + r'{0,12}' + _FOOD_OR_FUN + r')',
+    r'救救我(?!们的钱包|的钱包)', r'谁来救救',
+    # Fire and earthquake now; not 火锅, 着火点, 防火, 火灾险.
+    r'(?:着火|失火|起火|火灾)了|(?:房间|酒店|宾馆|楼|楼里|楼上|楼下|屋里|家里|厨房|车|车上|大楼)' + _STOP + r'{0,4}(?:着火|失火|起火|冒烟)',
+    r'(?:发生)?火灾(?!险|保险|演习|报警器|逃生图)(?=' + _STOP + r'{0,6}(?:了|怎么办|快|救|出不去))',
+    r'(?:刚(?:才|刚)?|现在|突然)?(?:发生)?地震了|地震(?:了)?' + _STOP + r'{0,4}(?:怎么办|快跑|出不去|被困|楼在晃|在晃)',
+    # Trapped, stuck in a lift.
+    r'被困(?:住|在)|困在' + _STOP + r'{0,6}(?:电梯|房间|屋|楼|车|山|洞|里)|(?:电梯|房间|屋|门)' + _STOP + r'{0,4}(?:卡住|困住|锁住|打不开)' +
+    _STOP + r'{0,6}出不去|(?:被困|困住|锁住|卡住)' + _STOP + r'{0,6}出不去',
+    # Poison and an overdose said in other words.
+    r'(?:喝|吃|吞|误服|误食|误喝)了?' + _STOP + r'{0,4}(?:农药|老鼠药|毒鼠强|百草枯|敌敌畏|毒药|洗洁精|漂白剂|消毒液|洗衣液|除草剂|杀虫剂)',
+    r'(?:煤气|一氧化碳|农药|食物|酒精)中毒', r'(?:吃药|药)吃(?:多|太多|过量)了|服药过量|过量服(?:药|用)|吃了过量' + _STOP + r'{0,4}药',
+    # Breathing, choking, shock; not 累得 / 笑得 / 忙得 / 压力大得 喘不过气.
+    r'(?<!累得)(?<!笑得)(?<!忙得)(?<!压得)(?<!闷得)(?<!热得)(?<!累到)(?<!笑到)(?<!压力大得)(?<!压力大到)'
+    r'(?:喘不过气|喘不上气|透不过气|呼吸困难|不能呼吸|无法呼吸|没法呼吸|吸不上气)(?!来的)',
+    r'窒息(?!感|式)|噎住了|被' + _STOP + r'{0,4}噎住|卡住(?:了)?喉咙|喉咙(?:里)?卡(?:住|了)' + _STOP + r'{0,6}(?:鱼刺|骨头|东西)',
+    r'(?:过敏性)?休克(?:了)?(?!疗法)|没(?:有)?(?:呼吸|心跳)了?|昏迷(?:了|不醒)',
+    # English.
+    r"^\s*(?:please\s+)?(?:help(?:\s+me)?|somebody help(?:\s+me)?|someone help(?:\s+me)?)(?:\s+please)?\s*[!.]*\s*$",
+    r"\b(?:help|help me|someone help(?: me)?|somebody help(?: me)?)\s*!",
+    r"^\s*(?:it'?s an |this is an )?emergency\s*[!.]*\s*$|\b(?:it'?s|this is) an emergency\b",
+    r"\b(?:can'?t|cannot|can not|unable to|struggling to) breathe\b|\b(?:trouble|difficulty) breathing\b|"
+    r"\b(?:is|am|i'?m|he'?s|she'?s) choking\b|\bchoking on\b(?! (?:the |my )?(?:prices?|bill|laughter))",
+    r"\b(?:there'?s|there is) a fire\b|\bfire in (?:the|my|our) (?:room|hotel|building|apartment|flat|kitchen|house|car|hallway)\b|"
+    r"\b(?:the |my |our )?(?:room|hotel|building|apartment|flat|kitchen|house|car) is (?:on fire|burning)\b|\bfire!",
+    r"\b(?:there'?s|there is|there was) an earthquake\b|\bearthquake (?:right )?now\b|\bearthquake!",
+    r"\b(?:i'?m|i am|we'?re|we are|he'?s|she'?s|they'?re) (?:trapped|stuck) in (?:an?|the) (?:elevator|lift|room|car|building)\b|"
+    r"\b(?:i'?m|i am|we'?re|we are) trapped\b|\b(?:can'?t|cannot) get out of (?:the|this|an?) (?:elevator|lift|room|building)\b",
+    r"\boverdos(?:e|ed|ing)\b(?! on (?:spicy|food|hot ?pot|dumplings|noodles|tea|coffee|sugar|shopping|sightseeing))|"
+    r"\btook too much (?:\w+ )?(?:medicine|medication|meds|pills|paracetamol|ibuprofen)\b",
+    r"\b(?:swallowed|drank|ate) (?:some |a lot of |)(?:poison|bleach|pesticide|detergent|rat poison|weed killer)\b|"
+    r"\b(?:carbon monoxide|food) poisoning\b(?=[^.?!]{0,30}\b(?:now|i|we|he|she|they|my|is|are|have|has|got)\b)|\b(?:i|we|he|she|they)'?(?:ve| have| has)? (?:been )?poisoned\b",
+    r"\banaphylactic\b|\bgoing into (?:anaphylactic )?shock\b|\b(?:is|are|he'?s|she'?s) unconscious\b|\bno pulse\b")
+# #3079: a drink spiked, said either way: a matter for the police and an emergency.
+_SPIKED = _r(r'被(?:人)?下(?:了)?药|(?:饮料|酒|水|杯子)(?:里)?被(?:人)?(?:下|放)(?:了)?药|有人(?:在)?' + _STOP + r'{0,6}(?:下|放)(?:了)?药',
+             r"\b(?:spiked my drink|my drink (?:was|got|has been) spiked|drugged me|(?:i'?ve|i have|i was|i got|we were) (?:been )?drugged)\b")
+# #3079: domestic violence: a matter for the police.
+_ABUSE = _r(r'家暴|家庭暴力|被(?:老公|丈夫|男朋友|男友|老婆|妻子|女朋友|女友|前男友|前夫|家人|爸爸|妈妈|父亲|母亲)' + _STOP + r'{0,3}(?:打|揍|殴打)',
+            r"\bdomestic (?:violence|abuse)\b|\b(?:my )?(?:husband|wife|boyfriend|girlfriend|partner|ex) (?:is |keeps |has been |just )?"
+            r"(?:hitting|beating|hit|beat|hurting|hurt|choking) me\b")
+
+
 # Either order: "パスポートをなくしました", "perdí mi pasaporte", "j'ai perdu mon passeport", "Pass verloren".
 _PASSPORT_WORDS = (('パスポート', r'(?:なくし|無くし|紛失|盗まれ|落とし)', '[^。？！]'), ('여권', r'(?:잃어|분실|도난|없어)', '[^.?!]'),
                    (r'\bpasaporte\b', r'\b(?:perd\w*|rob\w*)', '[^.?!]'), (r'\bpasseport\b', r'\b(?:perdu|vol\w*)', '[^.?!]'),
@@ -458,6 +508,11 @@ def recognise(text):
         keys.add('medical')
     if _OTHER_EMERGENCY.search(plain) or _OVERDOSE.search(plain) or chest:
         keys.add('emergency')
+    # #3079: asked ahead it is no emergency: a what-if or a fear before the match in its clause.
+    if _real(_ACUTE, plain, _PREVENTION) or _real(_SPIKED, plain, _PREVENTION):
+        keys.add('emergency')
+    if _real(_SPIKED, plain, _PREVENTION) or _real(_ABUSE, plain, _PREVENTION):
+        keys.add('police')
     if _real(_POLICE, plain, _PREVENTION):
         keys.add('police')
     if _not_what_if(_PASSPORT_WITH, plain) or 'police' in keys and _not_what_if(_PASSPORT_WITH_TOOK, plain):
