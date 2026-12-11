@@ -66,4 +66,39 @@ import Testing
         #expect(draft.problem == .cannotLoad)
         #expect(writes == 0)
     }
+
+    @Test func aDraftOverTheByteLimitIsTooLargeAndKeepsTheLastSavedText() {
+        var saved: String?
+        let draft = LocalSupportDraft(storage: .init(load: { saved }, save: { saved = $0 }, clear: { saved = nil }))
+        draft.load()
+        draft.edit("Short")
+        let family = String(repeating: "👨‍👩‍👧‍👦", count: 700)
+        #expect(family.count <= LocalSupportDraft.limit && family.utf8.count > LocalSupportDraft.byteLimit)
+        draft.edit(family)
+        #expect(draft.problem == .tooLarge)
+        #expect(saved == "Short")
+    }
+
+    @Test func aMigratedDraftOverTheByteLimitCanBeShortenedButNotGrown() {
+        let family = String(repeating: "👨‍👩‍👧‍👦", count: 1000)
+        var saved: String? = family
+        let draft = LocalSupportDraft(storage: .init(load: { saved }, save: { saved = $0 }, clear: { saved = nil }))
+        draft.load()
+        #expect(draft.text == family)
+        let shorter = String(family.dropLast())
+        draft.edit(shorter)
+        #expect(draft.problem == nil && saved == shorter)
+        draft.edit(shorter + "a")
+        #expect(draft.problem == .tooLarge && saved == shorter)
+
+        // Deleting one character at a time until inside the limit; every step is saved.
+        var text = shorter
+        while text.utf8.count >= LocalSupportDraft.byteLimit {   // stop with room for one more byte
+            text.removeLast()
+            draft.edit(text)
+            #expect(draft.problem == nil && saved == text)
+        }
+        draft.edit(text + "a")
+        #expect(draft.problem == nil && saved == text + "a")
+    }
 }

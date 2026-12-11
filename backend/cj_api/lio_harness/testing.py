@@ -1,7 +1,7 @@
 """In-memory ports for tests and for lines building on the harness (M-3 to M-6): a scripted model, a tool table and a
 fixed state. No network, no database."""
 from .ports import Ports
-from .data import ModelTurn, ToolCall, ToolResult, TurnState
+from .data import ModelTurn, ToolCall, ToolResult, TurnState, WriteStatus
 
 
 class FixedState:
@@ -58,6 +58,36 @@ class TableTools:
         return entry(call, request, state) if callable(entry) else entry
 
 
+class MemoryWrites:
+    """A WritePort in memory. `rows` holds one entry per key. `lose` holds keys whose first answer is lost (the write
+    happens, the caller hears `submitted_unknown`); `fail` holds keys whose writes fail until the key is taken out.
+    `writes` counts the writes really made."""
+
+    def __init__(self, *, lose=(), fail=()):
+        self.rows = {}
+        self.lose, self.fail = set(lose), set(fail)
+        self.submitted = []
+        self.writes = 0
+
+    def _status(self, action, state):
+        return WriteStatus(action.kind, action.label, state)
+
+    def submit(self, action):
+        self.submitted.append(action.key)
+        if self.rows.get(action.key, 'failed') != 'failed':
+            return self._status(action, self.rows[action.key])
+        # A new key, or one whose earlier write failed and changed nothing: write now.
+        self.rows[action.key] = 'failed' if action.key in self.fail else 'done'
+        self.writes += self.rows[action.key] == 'done'
+        if action.key in self.lose:
+            self.lose.discard(action.key)
+            return self._status(action, 'submitted_unknown')
+        return self._status(action, self.rows[action.key])
+
+    def query(self, action):
+        return self._status(action, self.rows.get(action.key, 'failed'))
+
+
 class ListTrace:
     def __init__(self):
         self.records = []
@@ -66,6 +96,10 @@ class ListTrace:
         self.records.append(trace)
 
 
-def ports(script, *, state=None, tools=None, table=None, programs=None, classify=None, memory_intent=None):
+def ports(script, *, state=None, tools=None, table=None, programs=None, classify=None, memory_intent=None, writes=None,
+          shows_cards=True):
+    # shows_cards: True here, False on Ports itself. This test host draws ShowCards so the ask card tier stays covered;
+    # the worker host sets it too (#2836, LIO-answer-rich.2); a host that cannot show cards leaves it False.
     return Ports(state=FixedState(state), model=ScriptedModel(script), tools=tools or TableTools(table=table),
-                 trace=ListTrace(), programs=programs or {}, classify=classify, memory_intent=memory_intent)
+                 trace=ListTrace(), programs=programs or {}, classify=classify, memory_intent=memory_intent,
+                 writes=writes, shows_cards=shows_cards)

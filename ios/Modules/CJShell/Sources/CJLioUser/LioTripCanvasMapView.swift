@@ -8,6 +8,11 @@ struct LioTripCanvasMapView<Layer: LioTripMapLayer>: View {
     let language: LioLanguage
     let layer: Layer
     @State private var selected: String?
+    /// #2695: with `RDTripMapSheet` on, the full-screen map (opened on the tapped point, if any).
+    @State private var fullScreen: FullScreen?
+
+    private struct FullScreen: Identifiable { let id = UUID(); let selection: String? }
+    private var sheetMap: Bool { LioRedesignFlags.current[.tripMapSheet] }
 
     private var input: LioTripMapInput { LioTripMapInput(canvas: canvas, language: language) }
     private var byDay: Bool { LioRedesignFlags.current[.placeImages] }
@@ -34,12 +39,33 @@ struct LioTripCanvasMapView<Layer: LioTripMapLayer>: View {
             } else {
                 LioTripMapView(input: input, language: language, selectedPointID: selected, layer: layer) { selected = $0 }
             }
-            if let selectedName {
+            #if os(iOS)
+            if sheetMap, !LioTripMapScene(input, language: language).legend.isEmpty {
+                Button { fullScreen = FullScreen(selection: nil) } label: {
+                    Label(language.text("Open the full map", "全屏看地图"), systemImage: "arrow.up.left.and.arrow.down.right")
+                }
+                .buttonStyle(LioSecondaryButtonStyle())
+                .accessibilityIdentifier("lio.trip-canvas.map-full")
+            }
+            #endif
+            if !sheetMap, let selectedName {
                 Text(selectedName)
                     .font(.headline).foregroundStyle(LioTheme.ink)
                     .accessibilityIdentifier("lio.trip-canvas.map-selected")
             }
         }
+        #if os(iOS)
+        .onChange(of: selected) { _, id in
+            // With the sheet map, a tapped point opens its card there.
+            guard sheetMap, let id else { return }
+            fullScreen = FullScreen(selection: id)
+            selected = nil
+        }
+        .fullScreenCover(item: $fullScreen) { item in
+            LioTripMapFullScreen(input: input, places: LioTripMapPlaces.from(canvas: canvas), language: language,
+                                 layer: layer, initialDay: initialDay, initialSelection: item.selection)
+        }
+        #endif
     }
 }
 

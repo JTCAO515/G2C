@@ -1,0 +1,354 @@
+{
+  "format": "lio-write-status.examples.1",
+  "note": "Shared by the server's timeline read and the App's decoding (#2994). cases: the lio_write: effects on one message's RUNs, in event order, and the rich.writes the timeline reads for that message (checked item by item first, then one item per ref, the latest valid one). app_cases: the writes of the loaded messages, oldest first, and the rows the App draws (one per ref: at the oldest loaded message carrying it, with the newest state). Draft for the next build; no code reads it yet. Change it on both sides together.",
+  "cases": [
+    {
+      "name": "one_done_of_each_kind",
+      "effects": [
+        {
+          "ref": "1a2b3c4d5e6f7081",
+          "kind": "trip_save",
+          "state": "done",
+          "label": "上海第一天"
+        },
+        {
+          "ref": "2b3c4d5e6f708192",
+          "kind": "memory_write",
+          "state": "done",
+          "label": "对花生过敏"
+        },
+        {
+          "ref": "3c4d5e6f708192a3",
+          "kind": "memory_delete",
+          "state": "done",
+          "label": "Slow mornings"
+        }
+      ],
+      "writes": [
+        {
+          "ref": "1a2b3c4d5e6f7081",
+          "kind": "trip_save",
+          "state": "done",
+          "label": "上海第一天"
+        },
+        {
+          "ref": "2b3c4d5e6f708192",
+          "kind": "memory_write",
+          "state": "done",
+          "label": "对花生过敏"
+        },
+        {
+          "ref": "3c4d5e6f708192a3",
+          "kind": "memory_delete",
+          "state": "done",
+          "label": "Slow mornings"
+        }
+      ]
+    },
+    {
+      "name": "unknown_then_done_in_one_message",
+      "effects": [
+        {
+          "ref": "4d5e6f708192a3b4",
+          "kind": "trip_save",
+          "state": "submitted_unknown",
+          "label": "Day 1 in Shanghai"
+        },
+        {
+          "ref": "4d5e6f708192a3b4",
+          "kind": "trip_save",
+          "state": "done",
+          "label": "Day 1 in Shanghai"
+        }
+      ],
+      "writes": [
+        {
+          "ref": "4d5e6f708192a3b4",
+          "kind": "trip_save",
+          "state": "done",
+          "label": "Day 1 in Shanghai"
+        }
+      ]
+    },
+    {
+      "name": "failed_with_a_reason_and_the_other_states",
+      "effects": [
+        {
+          "ref": "5e6f708192a3b4c5",
+          "kind": "trip_save",
+          "state": "failed",
+          "label": "第二天",
+          "reason": "这一天已经过去了"
+        },
+        {
+          "ref": "6f708192a3b4c5d6",
+          "kind": "memory_delete",
+          "state": "stopping",
+          "label": "预算"
+        },
+        {
+          "ref": "708192a3b4c5d6e7",
+          "kind": "memory_write",
+          "state": "proposed",
+          "label": ""
+        }
+      ],
+      "writes": [
+        {
+          "ref": "5e6f708192a3b4c5",
+          "kind": "trip_save",
+          "state": "failed",
+          "label": "第二天",
+          "reason": "这一天已经过去了"
+        },
+        {
+          "ref": "6f708192a3b4c5d6",
+          "kind": "memory_delete",
+          "state": "stopping",
+          "label": "预算"
+        },
+        {
+          "ref": "708192a3b4c5d6e7",
+          "kind": "memory_write",
+          "state": "proposed",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "a_bad_item_is_dropped_alone",
+      "effects": [
+        {
+          "ref": "8192a3b4c5d6e7f8",
+          "kind": "place_save",
+          "state": "done",
+          "label": "外滩"
+        },
+        {
+          "ref": "92a3b4c5d6e7f809",
+          "kind": "trip_save",
+          "state": "done",
+          "label": "trip:2026-12-10"
+        },
+        {
+          "ref": "a3b4c5d6e7f8091a",
+          "kind": "memory_write",
+          "state": "done",
+          "label": "不吃猪肉",
+          "reason": "should not be here"
+        },
+        {
+          "ref": "a3b4c5d6e7f8091b",
+          "kind": "memory_write",
+          "state": "done",
+          "label": "不吃牛肉",
+          "extra": "x"
+        },
+        {
+          "ref": "b4c5d6e7f8091a2b",
+          "kind": "memory_write",
+          "state": "done",
+          "label": "不吃猪肉"
+        }
+      ],
+      "writes": [
+        {
+          "ref": "b4c5d6e7f8091a2b",
+          "kind": "memory_write",
+          "state": "done",
+          "label": "不吃猪肉"
+        }
+      ]
+    },
+    {
+      "name": "latest_invalid_falls_back_to_the_latest_valid",
+      "effects": [
+        {
+          "ref": "1b2c3d4e5f607182",
+          "kind": "trip_save",
+          "state": "submitted_unknown",
+          "label": "第三天"
+        },
+        {
+          "ref": "1b2c3d4e5f607182",
+          "kind": "trip_save",
+          "state": "done",
+          "label": "trip:2026-12-12"
+        }
+      ],
+      "writes": [
+        {
+          "ref": "1b2c3d4e5f607182",
+          "kind": "trip_save",
+          "state": "submitted_unknown",
+          "label": "第三天"
+        }
+      ]
+    },
+    {
+      "name": "a_changed_kind_is_not_valid",
+      "effects": [
+        {
+          "ref": "2c3d4e5f60718293",
+          "kind": "memory_write",
+          "state": "submitted_unknown",
+          "label": "预算"
+        },
+        {
+          "ref": "2c3d4e5f60718293",
+          "kind": "memory_delete",
+          "state": "done",
+          "label": "预算"
+        }
+      ],
+      "writes": [
+        {
+          "ref": "2c3d4e5f60718293",
+          "kind": "memory_write",
+          "state": "submitted_unknown",
+          "label": "预算"
+        }
+      ]
+    },
+    {
+      "name": "at_most_four_in_first_seen_order",
+      "effects": [
+        {
+          "ref": "c5d6e7f8091a2b3c",
+          "kind": "memory_write",
+          "state": "done",
+          "label": "一"
+        },
+        {
+          "ref": "d6e7f8091a2b3c4d",
+          "kind": "memory_write",
+          "state": "done",
+          "label": "二"
+        },
+        {
+          "ref": "e7f8091a2b3c4d5e",
+          "kind": "memory_write",
+          "state": "done",
+          "label": "三"
+        },
+        {
+          "ref": "f8091a2b3c4d5e6f",
+          "kind": "memory_write",
+          "state": "done",
+          "label": "四"
+        },
+        {
+          "ref": "091a2b3c4d5e6f70",
+          "kind": "memory_write",
+          "state": "done",
+          "label": "五"
+        }
+      ],
+      "writes": [
+        {
+          "ref": "c5d6e7f8091a2b3c",
+          "kind": "memory_write",
+          "state": "done",
+          "label": "一"
+        },
+        {
+          "ref": "d6e7f8091a2b3c4d",
+          "kind": "memory_write",
+          "state": "done",
+          "label": "二"
+        },
+        {
+          "ref": "e7f8091a2b3c4d5e",
+          "kind": "memory_write",
+          "state": "done",
+          "label": "三"
+        },
+        {
+          "ref": "f8091a2b3c4d5e6f",
+          "kind": "memory_write",
+          "state": "done",
+          "label": "四"
+        }
+      ]
+    }
+  ],
+  "app_cases": [
+    {
+      "name": "unknown_on_an_old_message_done_on_a_newer_one",
+      "messages": [
+        {
+          "message": "m1",
+          "writes": [
+            {
+              "ref": "4d5e6f708192a3b4",
+              "kind": "trip_save",
+              "state": "submitted_unknown",
+              "label": "Day 1 in Shanghai"
+            }
+          ]
+        },
+        {
+          "message": "m2"
+        },
+        {
+          "message": "m3",
+          "writes": [
+            {
+              "ref": "4d5e6f708192a3b4",
+              "kind": "trip_save",
+              "state": "done",
+              "label": "Day 1 in Shanghai"
+            },
+            {
+              "ref": "3d4e5f60718293a4",
+              "kind": "memory_write",
+              "state": "done",
+              "label": "对花生过敏"
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "message": "m1",
+          "ref": "4d5e6f708192a3b4",
+          "kind": "trip_save",
+          "state": "done",
+          "label": "Day 1 in Shanghai"
+        },
+        {
+          "message": "m3",
+          "ref": "3d4e5f60718293a4",
+          "kind": "memory_write",
+          "state": "done",
+          "label": "对花生过敏"
+        }
+      ]
+    },
+    {
+      "name": "only_the_newer_page_loaded",
+      "messages": [
+        {
+          "message": "m3",
+          "writes": [
+            {
+              "ref": "4d5e6f708192a3b4",
+              "kind": "trip_save",
+              "state": "done",
+              "label": "Day 1 in Shanghai"
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "message": "m3",
+          "ref": "4d5e6f708192a3b4",
+          "kind": "trip_save",
+          "state": "done",
+          "label": "Day 1 in Shanghai"
+        }
+      ]
+    }
+  ]
+}

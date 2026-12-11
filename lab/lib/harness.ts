@@ -10,7 +10,7 @@ import { available, callModel, roundMode, parseJsonObject, pausedModels, pickRep
 import { applyChange, describeInjection, isInjectChange, isPromptChange, parseInjection, parseSkillDraft, type Change, type Injection, type SkillDraft } from './harness-change';
 import { COMPARISON_MAX_ATTEMPTS, COMPARISON_REPEATS, HARNESS_COMPARISON_PAIRS, HARNESS_PAIRS } from './paired-evidence';
 import { G2C_PROMPTS, isG2cPrompt } from './g2c-prompts';
-import { JUDGE_MODELS, REPORT_REVIEWERS } from './model-policy';
+import { COMPARISON_JURY, JUDGE_MODELS, REPORT_REVIEWERS } from './model-policy';
 import { thinkingMode } from './providers';
 import { analystSystem, analystUser, DIMENSIONS, HARNESS_AREAS, synthesizerSystem, synthesizerUser } from './prompts';
 
@@ -82,7 +82,7 @@ export function comparisonFinding(row: QuestionPair | undefined, change?: Change
   if (isInjectChange(change) && row.triggered === 0 && !change?.base) return '先补齐这类问法的触发条件，再比较注入文案。';
   if (row.red_lines > row.base_red_lines) return '出现更多红线失败，先修正原答中的违规内容。';
   if (row.accuracy_delta !== null && row.accuracy_delta < 0) return '准确性下降，先核对原答中的事实和限定条件。';
-  if (row.judge_splits * 2 >= row.n) return '两位裁判经常意见相反，先核对双方引用的原句。';
+  if (row.judge_splits * 2 >= row.n) return '裁判经常意见相反，先核对各方引用的原句。';
   if (row.delta !== null && row.delta >= 3) return '质量有改善信号，保留为候选，用新题复验。';
   if (row.delta !== null && row.delta <= -3) return '质量下降，按原答和评语收窄或撤回改动。';
   return '质量差小于 3 分，先看具体答复和裁判分歧。';
@@ -96,7 +96,7 @@ const cut = (s: string | null | undefined, max: number) => (!s ? '' : s.length >
 export async function paired(contestantId: string, controlled = false): Promise<PairedResult> {
   const mode = roundMode();
   const row = controlled
-    ? await one<PairedResult>(HARNESS_COMPARISON_PAIRS, [contestantId, BASE, JUDGE_MODELS, mode])
+    ? await one<PairedResult>(HARNESS_COMPARISON_PAIRS, [contestantId, BASE, COMPARISON_JURY, mode])
     : await one<PairedResult>(HARNESS_PAIRS, [contestantId, BASE, mode]);
   return {
     data_mode: row?.n ? mode : 'unknown',
@@ -126,7 +126,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
      from contestants c join answers a on a.contestant_id = c.id and a.round_id = any($1::text[])
      group by c.id order by composite desc nulls last`, [ids],
   );
-  md.push(`# 证据包\n\n数据来源：${dataMode}。窗口：最近 ${roundCount} 轮（每轮一道题；现役必答，提示词变体和命中条件的 harness 实验同题作答）。评委：Claude Opus 5.5、千问 4 Max，两位都评每份回答。分数 0–100；“现役”指 ${BASE}（${PRODUCTION_MODEL}，${thinkingMode(PRODUCTION_MODEL, true, PRODUCTION_DEPTH)}，现役提示词）。`);
+  md.push(`# 证据包\n\n数据来源：${dataMode}。窗口：最近 ${roundCount} 轮（每轮一道题；现役必答，提示词变体和命中条件的 harness 实验同题作答）。评委：Claude Sonnet 5.5、GPT-6.2 Sol（12-11 起；12-10 另有千问 4 Max，之前是 Claude Opus 5.5 和千问），每位都评每份回答。分数 0–100；“现役”指 ${BASE}（${PRODUCTION_MODEL}，${thinkingMode(PRODUCTION_MODEL, true, PRODUCTION_DEPTH)}，现役提示词）。`);
   md.push('## 1. 选手总表（窗口内）\n\n| 选手 | 模型 | 类型 | 轮数 | 出错 | 综合 | 评审 | 代码检查通过率 | 平均延迟 s | 平均输出 token |\n|---|---|---|---|---|---|---|---|---|---|\n' +
     board.map((c) => `| ${c.label} (${c.id}) | ${c.model}${c.thinking ? ' 思考' : ''} | ${c.harness_item ? 'harness 实验' : c.id === BASE ? '现役' : c.grp === 'prod' ? '提示词变体' : `历史 ${c.grp}`} | ${c.n} | ${c.errors} | ${r1(n0(c.composite))} | ${r1(n0(c.jury))} | ${c.rules === null ? '—' : `${Math.round(Number(c.rules) * 100)}%`} | ${c.latency === null ? '—' : r1(Number(c.latency) / 1000)} | ${c.out_tok === null ? '—' : Math.round(Number(c.out_tok))} |`).join('\n'));
 

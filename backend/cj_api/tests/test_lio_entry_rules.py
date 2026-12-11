@@ -19,7 +19,8 @@ class Detection(unittest.TestCase):
         for text, kind in (('我需要签证吗？', 'visa'), ('美国人入境中国要办签证吗', 'visa'), ('过境北京能免签吗', 'visa'),
                            ('Do I need a visa for China?', 'visa'), ('I have a layover in Shanghai', None), ('I have a layover in Shanghai, do I need a visa?', 'visa'),
                            ('入境卡怎么填？', 'card'), ('How do I fill in the arrival card?', 'card'),
-                           ('去北京玩3天需要签证吗', None), ('Plan 3 days in Beijing, do I need a visa?', None),
+                           # #2581 Part 2 (stop 6 approved, reminders 318): a stay length with a straight visa question is one.
+                           ('去北京玩3天需要签证吗', 'visa'), ('Plan 3 days in Beijing, do I need a visa?', None),
                            ('故宫门票多少钱', None), ('Where can I buy a SIM card?', None),
                            # Review of #1856: card payments, public transport and post-arrival travel are not entry questions.
                            ('Can I pay with Visa?', None), ('Do you accept Visa or Mastercard?', None),
@@ -230,7 +231,7 @@ class FullTables(unittest.TestCase):
         countries = {row['code']: row for row in RULES['countries']}
         visa_free = {code for code, row in countries.items() if any('visa-free' in key for key in row['policies'])}
         transit = {code for code, row in countries.items() if 'transit-240h' in row['policies']}
-        self.assertEqual((len(countries), len(visa_free), len(transit)), (65, 49, 57))
+        self.assertEqual((len(countries), len(visa_free), len(transit)), (65, 50, 57))
         self.assertEqual(visa_free - transit, {'AD', 'BH', 'KW', 'LI', 'OM', 'PE', 'SA', 'UY'})
         # Only an official unilateral notice (and the long-standing US row) says "otherwise get a visa".
         self.assertEqual({code for code, row in countries.items() if row['otherwise'] == 'visa_required'},
@@ -266,6 +267,23 @@ class FullTables(unittest.TestCase):
                 self.assertIn('30', visa_free['summary'][locale])
                 self.assertTrue({row['url'] for row in visa_free['sources']} <= {url for _, _, url in reply.citations})
 
+    def test_brunei_visa_free_has_no_end_date(self):
+        # NIA FAQ, 2026-12-01: 50 countries incl. Brunei; no end date for Brunei, the other 49 to 2028-12-31.
+        brunei = next(row for row in RULES['policies'] if row['id'] == 'brunei-visa-free')
+        self.assertEqual((brunei['kind'], brunei['max_stay_days'], brunei['valid_until']), ('visa_free', 30, None))
+        country = next(row for row in RULES['countries'] if row['code'] == 'BN')
+        self.assertEqual((country['policies'], country['otherwise']), (['brunei-visa-free', 'transit-240h'], 'visa_required'))
+        for question, locale, name in (
+                ('我持文莱普通护照，来中国旅游 12 天，要签证吗？', 'zh', '文莱'),
+                ('I have a Brunei passport. Do I need a visa to visit China?', 'en', 'Brunei')):
+            with self.subTest(question=question):
+                reply = entry_reply(question, [], locale, TODAY, RULES)
+                self.assertIn(name, reply.text)
+                self.assertIn(brunei['summary'][locale], reply.text)
+                # No end date is the current official wording, not a promise.
+                self.assertIn('以官方为准' if locale == 'zh' else 'check the official sources', reply.text)
+                self.assertIn(brunei['sources'][0]['url'], {url for _, _, url in reply.citations})
+
     def test_an_unlisted_passport_gets_no_transit_inference(self):
         transit = next(row for row in RULES['policies'] if row['kind'] == 'transit')
         for question, locale, phrase in (
@@ -298,7 +316,7 @@ class FullTables(unittest.TestCase):
                            ('拿到签证了，北京待5天，有什么好吃的', None), ('I have a visa now, give me 5 days in Shanghai', None),
                            ('帮我安排成都5天，需要签证吗', None), ('给我一条北京路线，另外要签证吗', None),
                            ('Make me a 5 day Beijing route and tell me about the visa', None),
-                           ('去北京玩3天需要签证吗', None)):
+                           ('去北京玩3天需要签证吗', 'visa')):
             with self.subTest(text=text):
                 self.assertEqual(entry_question(text), kind)
 
@@ -548,9 +566,43 @@ class FollowUp2581(unittest.TestCase):
                 self.assertIsNotNone(reply)
                 self.assertNotIn('哪国护照', reply.text)
                 self.assertNotIn('Which country issued', reply.text)
-        # A plan request still goes to planning; a stay without any nationality is unchanged (B waits for the dispatch).
-        for text in ('我是智利人，帮我规划北京12天', '去北京玩3天需要签证吗', '我打算在中国玩12天，要签证吗',
-                     'I want to stay 12 days. Do I need a visa?', '拿到签证了，北京待5天，有什么好吃的'):
+        # A plan request still goes to planning (a stay with a straight visa question: Part 2 below).
+        for text in ('我是智利人，帮我规划北京12天', '拿到签证了，北京待5天，有什么好吃的'):
+            with self.subTest(text=text):
+                self.assertIsNone(entry_question(text))
+
+    def test_b_a_stay_length_and_a_straight_visa_question_without_a_nationality(self):
+        # Part 2: the nationality comes from an earlier message; without one Lio asks for the passport once.
+        for prior, text, code in ((['我持智利普通护照'], '那停留12天要签证吗？', 'CL'),
+                                  (["I'm Chilean"], 'Do I need a visa for 12 days?', 'CL'),
+                                  (['我是日本人'], '我打算在中国玩12天，要签证吗', 'JP'),
+                                  (['I hold a Japanese passport.'], 'I want to stay 12 days. Do I need a visa?', 'JP')):
+            with self.subTest(text=text):
+                self.assertEqual(entry_question(text), 'visa')
+                locale = 'en' if text.isascii() else 'zh'
+                reply = entry_turn(text, prior, locale, TODAY, RULES)
+                name = next(row for row in RULES['countries'] if row['code'] == code)['name'][locale]
+                self.assertIn(name, reply.text)
+                self.assertTrue(reply.citations)
+        for text, locale in (('去北京玩3天需要签证吗', 'zh'), ('我打算在中国玩12天，要签证吗', 'zh'), ('玩5天能免签吗', 'zh'),
+                             ('I want to stay 12 days. Do I need a visa?', 'en'), ('Is a visa required for a 10 day trip?', 'en'),
+                             ('Can I stay 15 days visa-free?', 'en')):
+            with self.subTest(text=text):
+                self.assertEqual(entry_question(text), 'visa')
+                reply = entry_turn(text, [], locale, TODAY, RULES)
+                self.assertIn('哪国护照' if locale == 'zh' else 'Which country issued', reply.text)
+                self.assertEqual(reply.citations, ())
+        # The bare answer to that question is then looked up against the stay question.
+        reply = entry_turn('智利', ['去北京玩3天需要签证吗'], 'zh', TODAY, RULES)
+        self.assertIn('智利', reply.text)
+        reply = entry_turn('Kenya', ['I want to stay 12 days. Do I need a visa?'], 'en', TODAY, RULES)
+        self.assertIn('does not cover', reply.text)
+
+    def test_b_a_stay_length_without_a_straight_visa_question_is_unchanged(self):
+        for text in ('拿到签证了，北京待5天，有什么好吃的', 'I have a visa now, give me 5 days in Shanghai',
+                     '北京待5天，签证已经办好了，住哪里好', 'Staying 12 days, my visa is sorted. Where should I eat?',
+                     '玩12天，我的签证要多久才能办下来', '帮我安排成都5天，需要签证吗', 'Plan 3 days in Beijing, do I need a visa?',
+                     'Make me a 5 day Beijing route and tell me about the visa'):
             with self.subTest(text=text):
                 self.assertIsNone(entry_question(text))
 

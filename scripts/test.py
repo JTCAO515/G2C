@@ -13,7 +13,7 @@ BACKEND = ROOT / 'backend'
 
 # Domain pytest suites that need no database (feasibility/needs/trip run in pg_suites.py).
 DOMAINS = ('agent', 'auth', 'cleanup', 'draft', 'fact', 'feedback', 'manual_edit', 'memory_jobs',
-           'memory_withdrawal', 'message', 'place', 'run', 'service_request', 'usage')
+           'memory_withdrawal', 'message', 'place', 'run', 'service_request', 'trace', 'usage')
 # cj_api wire checks that need a PostgreSQL config run in pg_suites.py.
 PG_WIRE_CHECKS = {'feasibility_wire_checks.py', 'needs_cohost_checks.py',
                   'memory_management_wire_checks.py', 'memory_cohost_checks.py'}
@@ -81,8 +81,12 @@ def main():
     results.append(run('eval/lio_calendar_transitions',
                        [*pytest, 'eval/tests/test_lio_calendar_transitions.py']))
     results.append(run('eval/lio_voice', [*pytest, 'eval/tests/test_lio_voice.py']))
+    results.append(run('eval/callsites', [*pytest, 'eval/tests/test_callsites.py']))
     results.append(run('eval/lio_answer_quality', [*pytest, 'eval/tests/test_lio_answer_quality.py']))
     results.append(run('eval/lio_rich_eval', [*pytest, 'eval/tests/test_lio_rich_eval.py']))
+    results.append(run('eval/lio_fact_evidence_report', [*pytest, 'eval/tests/test_lio_fact_evidence_report.py']))
+    results.append(run('eval/eval_budget', [*pytest, 'eval/tests/test_eval_budget.py']))
+    results.append(run('eval/live_amap_entries', [*pytest, 'eval/tests/test_live_amap_entries.py']))
     results.append(run('eval/lio_entry_judge', [*pytest, 'eval/tests/test_lio_entry_judge.py']))
     results.append(run('eval/release_eval', [*pytest, 'eval/tests/test_release_eval.py']))
     results.append(run('eval/basic_chain', [*pytest, 'eval/tests/test_basic_chain.py','eval/tests/test_basic_cost_v2.py',
@@ -108,6 +112,11 @@ def main():
     results.append(run('fact expiry checks', ['-B', '-m', 'unittest', '-v', 'scripts.test_fact_expiry']))
     # #1757: annotates facts due within 14 days (warning) or expired (error); exits 0 on any date.
     results.append(run('fact expiry alarm', ['-B', 'scripts/fact_expiry.py']))
+    # #2740: the unified fact cards due for review (two levels); a list to work from, exits 0 on any date.
+    results.append(run('fact card review list checks', ['-B', '-m', 'unittest', '-v', 'scripts.test_fact_cards_due']))
+    results.append(run('fact card review list', ['-B', 'scripts/fact_cards_due.py']))
+    # #2740: the NIA list reader, offline only; the live read runs once a day in .github/workflows/nia-watch.yml.
+    results.append(run('nia watch checks', ['-B', '-m', 'unittest', '-v', 'scripts.test_nia_watch']))
     results.append(run('web/vercel ignoreCommand', ['-B', '-m', 'unittest', '-v', 'scripts.test_web_vercel_ignore']))
     # The website's offline checks (#1862): every scripts/test_*.cjs under node's built-in test runner.
     node_tests = sorted(path.relative_to(ROOT).as_posix() for path in (ROOT / 'scripts').glob('test_*.cjs'))

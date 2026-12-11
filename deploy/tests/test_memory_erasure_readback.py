@@ -22,7 +22,7 @@ def wrapper():
 
 
 def statements():
-    found = [tool.CLEANUP_OPERATIONS, tool.CLEANUP_STEPS, tool.FENCE, tool.MANIFEST, tool.ITEMS]
+    found = [tool.CLEANUP_OPERATIONS, tool.CLEANUP_STEPS, tool.FENCE, tool.MANIFEST, tool.ITEMS, tool.ORPHANS]
     found += [tool.INPUT_ROWS.format(table=t, column=c, command=m, kind=k) for t, c, m, k in tool.INPUTS]
     found += [tool.MISSED_ROWS.format(table=t, column=c, command=m) for t, c, m, _ in tool.INPUTS]
     found += [tool.SOURCES]
@@ -157,6 +157,8 @@ class FakeDB:
             return Rows([(4, 1)])
         if text is tool.ITEMS:
             return Rows([('withdrawn', 4)])
+        if text is tool.ORPHANS:
+            return Rows([('account_gone', 1, 1, 0, 0, 0), ('with_cleanup', 3, 1, 3, 1, 1), ('odd', 1, 1, 0, 0, 0)])
         raise AssertionError(text)
 
 
@@ -168,7 +170,14 @@ def test_readback_runs_in_one_read_only_transaction_and_prints_counts_only():
     assert got['cleanup'] == dict(memory_operations=4, blocked=0, without_steps=0, subjects=1,
                                   steps={'business/message in_progress': 4, '<other> <other>': 1})
     assert got['erasure'] == dict(fence={'action': 4, 'item': 4}, fence_action=4, manifest=4, manifest_scopes=1,
-                                  action_equals_manifest=True, item_status={'withdrawn': 4})
+                                  action_equals_manifest=True, item_status={'withdrawn': 4},
+                                  action_orphans={
+                                      'account_gone': dict(rows=1, scopes=1, with_operation=0, with_manifest=0,
+                                                           unfinished=0),
+                                      'with_cleanup': dict(rows=3, scopes=1, with_operation=3, with_manifest=1,
+                                                           unfinished=1),
+                                      '<other>': dict(rows=1, scopes=1, with_operation=0, with_manifest=0,
+                                                      unfinished=0)})
     assert got['inputs'] == {
         'cj_run_record.usage_input_bytes': {'<no_usage>': 2, '<erased>': 1, 'messages,response_mode': 1},
         'cj_run_step_usage.input_bytes': {'messages': 250, '<oversize>': 1},
@@ -198,6 +207,51 @@ def test_readback_stops_at_its_deadline(monkeypatch):
     monkeypatch.setattr(tool.time, 'monotonic', lambda: next(clock))
     with pytest.raises(RuntimeError, match='longer than'):
         tool.readback(FakeDB())
+
+
+class TimedDB(FakeDB):
+    """Logs 'S' for every database statement (FETCH included) and 'T' for every clock read."""
+
+    def __init__(self, events, **kw):
+        super().__init__(**kw)
+        self.events = events
+
+    def cursor(self, name):
+        cursor = super().cursor(name)
+        execute, fetchmany, events = cursor.execute, cursor.fetchmany, self.events
+        cursor.execute = lambda text, params: (events.append('S'), execute(text, params))[1]
+        cursor.fetchmany = lambda n: (events.append('S'), fetchmany(n))[1]
+        return cursor
+
+    def execute(self, text, params=None):
+        if text is tool.CLEANUP_OPERATIONS:
+            self.events.append('first')
+        self.events.append('S')
+        return super().execute(text, params)
+
+
+def test_every_statement_after_the_first_checks_is_preceded_by_a_deadline_check(monkeypatch):
+    # #2725 (R lane): the limit plus at most one statement, not a whole run of unchecked statements.
+    events = []
+    monkeypatch.setattr(tool.time, 'monotonic', lambda: events.append('T') or 0.0)
+    db = TimedDB(events)
+    db.missed = {'cj_run_record': [('A', 'r1', MODEL, model_input(TRIP, slot('gone'), NOW))]}
+    tool.readback(db)
+    assert events[0] == 'T'                                    # the deadline starts before the transaction
+    first = events.index('first')
+    assert events[:first].count('S') == 4                      # SET, SET, read-only and operator checks
+    assert events[first - 1] == 'T'                            # checked before CLEANUP_OPERATIONS
+    after = [e for e in events[first:] if e != 'first']
+    assert after.count('S') > 20 and 'SS' not in ''.join(after), ''.join(after)
+
+
+def test_deadline_plus_one_statement_and_connect_stay_under_the_wrapper_timeout():
+    remote = wrapper().REMOTE
+    assert remote[0] == 'timeout'
+    statement = re.search(r"statement_timeout='(\d+)s'", Path(tool.__file__).read_text())
+    assert statement, 'statement_timeout literal moved'
+    # deadline + the one statement after the last check + connect and the database check before the deadline starts
+    assert tool.DEADLINE + int(statement.group(1)) + 20 < int(remote[1])
 
 
 def test_wrapper_takes_no_arguments(capsys):

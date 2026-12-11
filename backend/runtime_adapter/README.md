@@ -82,7 +82,7 @@ adapter = RuntimeAdapter(b_registered_backend, b_original_binding, pins,
 
 | 槽 | 实际路径 / renderer profile | B最小hook与当前限制 |
 | --- | --- | --- |
-| `prompt.answer_style` | `cj_message.lio_context.answer_prompt(locale)`包含PERSONA；`local_lio_national.intake_prompt`把它接到CURRENT_SYSTEM前，注册`model.lio_intake.7`生成reply；`RealTools.answer`也把它接到TOOL_SYSTEM后。profile=`answer`。 | 在原prompt组装处，仅对`answer_prompt(locale)`这段调用`render(..., [], fragments, profile='answer')`，再接回原策略/日期/源索引；两个入口都需按原RUN绑定候选，不替换CURRENT_SYSTEM、响应schema、compiler或保存authority。 |
+| `prompt.answer_style` | `cj_message.lio_context.answer_prompt(locale)`包含PERSONA；`local_lio_national.intake_prompt`把它接到CURRENT_SYSTEM前，注册`model.lio_intake.9`生成reply；`RealTools.answer`也把它接到TOOL_SYSTEM后。profile=`answer`。 | 在原prompt组装处，仅对`answer_prompt(locale)`这段调用`render(..., [], fragments, profile='answer')`，再接回原策略/日期/源索引；两个入口都需按原RUN绑定候选，不替换CURRENT_SYSTEM、响应schema、compiler或保存authority。 |
 | `tool.lookup.description` | `RealTools._model_input(ModelInput(..., national=True))`序列化`self.national_tools`；`model.tool_turn`消费place_search描述。该tools参数可随任一profile处理，纯工具阶段用`authority`（system不变）。 | 每RUN从原工具列表拷贝、只替换description，在原注册准备/原输入hash/Meter前传入；不全局修改`self.national_tools`。无工具的consult不消费本槽，不能把这类轨迹算作lookup接线验证。 |
 | `example.clarification` | profile=`discussion`只适用于旧`local_lio_planning.DISCUSSION_PROMPT`。reg7的consult/discuss直接取intake.reply，实际intake_prompt不含此锚点；profile=`authority`也不替换prompt。 | **全国NOT_CONNECTED**。B须在#762给明确允许的reply-only文本hook与C0原字节等价方案，必要时与E重新固定基线；不能把旧锚点追加到CURRENT_SYSTEM、改schema/compiler或凭空新增指令。未交前，B整任务准入须将依赖此槽的非C0候选明确UNRUN，不能静默忽略后称三槽已优化。 |
 

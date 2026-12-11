@@ -25,7 +25,7 @@ def test_hk_app_epoch_display_uses_api_policy_without_worker_configuration(tmp_p
     from cj_memory.typed_local import TypedConfiguration
     from cj_memory.epoch_projection import CurrentScopeEpochReader
     from cj_memory import typed_api
-    from cj_trip import local_needs_app,local_manual_app,local_structured_read
+    from cj_trip import local_needs_app,local_manual_app,local_structured_read,local_reminder_read
     from deploy.hk import demo_login
     who='m4-synthetic-demo-0123456789ab';subjects=frozenset({who})if demo else frozenset()
     profile=dict(subjects=['self'],extents=['long_term'],context_ids=[],slots={
@@ -45,7 +45,8 @@ def test_hk_app_epoch_display_uses_api_policy_without_worker_configuration(tmp_p
     monkeypatch.setattr(configuration,'register_assembly_erasure',lambda *args:None)
     for module,name in ((typed_api,'register_typed_routes'),(local_needs_app,'register_local_needs_routes'),
             (local_manual_app,'register_local_manual_routes'),
-            (local_structured_read,'register_local_structured_read_routes'),(demo_login,'register_demo_login')):
+            (local_structured_read,'register_local_structured_read_routes'),(demo_login,'register_demo_login'),
+            (local_reminder_read,'register_local_reminder_routes')):
         monkeypatch.setattr(module,name,lambda *args,**kwargs:None)
     calls=[];factory=CurrentScopeEpochReader.for_api
     def for_api(db,policy):
@@ -202,8 +203,9 @@ def test_lio_switches_are_optional_keys_of_both_api_and_worker_secret_files(tmp_
     process; absent stays the default; an unregistered CJ_LIO_ name is still refused; and none may also arrive
     through the container environment."""
     assert configuration.LIO_SWITCHES>={'CJ_LIO_ANSWER_LAYOUT','CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON',
-        'CJ_LIO_PLAN_DEGRADED_SAVE','CJ_LIO_TRIP_AUTOSAVE','CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON','CJ_LIO_ANSWER_RICH','CJ_LIO_MEMORY_CONSENT_REQUIRED',
-        'CJ_LIO_PROMPT_V2','CJ_LIO_TARGETED_MAX','CJ_LIO_FACT_BLOCKS','CJ_LIO_ARRIVAL_BUTTON','CJ_LIO_SAFETY_LINES'}
+        'CJ_LIO_PLAN_DEGRADED_SAVE','CJ_LIO_ANSWER_RICH','CJ_LIO_MEMORY_CONSENT_REQUIRED',
+        'CJ_LIO_PROMPT_V2','CJ_LIO_TARGETED_MAX','CJ_LIO_FACT_BLOCKS','CJ_LIO_ARRIVAL_BUTTON','CJ_LIO_SAFETY_LINES',
+        'CJ_LIO_NO_TRAILING_QUESTION'}
     for role in ('api','worker'):
         base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES[role][role]))
         path=tmp_path/(role+'.env')
@@ -259,7 +261,7 @@ def test_no_common_env_name_is_refused_by_the_api_or_worker_loader(tmp_path):
             'CJ_BETA_DB_TARGET','CJ_LOCAL_NEEDS_PROFILE'}<=common
     refused_anywhere=(configuration.LIO_SWITCHES|configuration.MODEL_SUPPLIER_KEYS|configuration.FORMAL_SIGNIN_API
                       |configuration.FORMAL_SIGNIN_WORKER|configuration.SIGNIN_ADMIN_WORKER
-                      |configuration.ASSEMBLY_CLEANUP)
+                      |configuration.ASSEMBLY_CLEANUP|configuration.LIO_TRACE_SWITCHES)
     assert not common&refused_anywhere
     # Every role, not only api and worker: the operator containers (migrate, recovery, rehearsal, backup) also get
     # --env-file common.env.

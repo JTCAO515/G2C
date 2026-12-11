@@ -23,7 +23,6 @@ from .lio_planning_grounding import PlanningTurn,standalone_question,NUMBER,_num
 from .local_lio_planning import InvalidDiscussionAnswer,PlanningDetails,register,discuss
 from .rejected_intake_capture import capture_rejected_intake
 from .lio_fixed_partial import followup_for,partial_save_enabled,strip_fixed_output
-from .lio_assistant_context import ASSISTANT_TURNS,assistant_context_enabled,interleave,read_replies
 from .lio_dialogue_history import dialogue_history_enabled
 
 CONTEXT='lio_planning_context.1:'
@@ -185,6 +184,16 @@ def intake_prompt(locale,turns,*,discussion_only=False,scene=None):
     return system if scene is None else system+'\n'+scene
 
 
+class MaskedAnchor(Exception):
+    """#2903 (CJ_LIO_MEMORY_MASK): the origin of a stopped Memory item is the planning context's publication barrier or
+    date boundary, or itself holds publication. Leaving it out would lose that hold, keeping it would hand its text to
+    a model, and no fence refuses it (it is not erased): this turn does not plan. `execute` returns None (the read-only
+    answer, which masks it); the fallback tool path keeps no history. `reason` is 'held' or 'anchor' only."""
+    def __init__(self,reason):
+        super().__init__(reason)
+        self.reason=reason
+
+
 class NationalLioPlanning:
     def __init__(self,database,plan_and_save,*,calendar=None,message_context=None):
         self.database,self.plan_and_save=database,plan_and_save
@@ -198,7 +207,10 @@ class NationalLioPlanning:
         # P0-4 (12-08 drill): the traveler's own recent originals in this conversation (at most MAX_TURNS), read the
         # same way as the answer context, for the safety lines' allergy check.
         today=question_day or datetime.now(ZoneInfo('Asia/Shanghai')).date()
-        texts,_,_=self.context(binding,PlanningTurn(text,today),answer_only=True)
+        # Read for code only (lio_safety.allergy_context), never a model: not noted (lio_context_given).
+        from cj_message.lio_context_given import suspended
+        with suspended(getattr(binding,'run_id',None)):
+            texts,_,_=self.context(binding,PlanningTurn(text,today),answer_only=True)
         return tuple(texts[:-1])
 
     def context(self,binding,current,*,answer_only=False):
@@ -252,6 +264,7 @@ class NationalLioPlanning:
                             and not (answer_only and row[-1]in ('failed','unknown'))):
                         break
                     continuous.append(row)
+            window={row[0]for row in continuous}
             anchors=set()if previous is None else {ref['message_id']for fact in previous.get('facts',{}).values()for ref in fact['sources']}
             for key in ('date_boundary_message_id','resolved_city_source_message_id','authority_barrier_message_id'):
                 if previous is not None and previous.get(key)is not None:anchors.add(previous[key])
@@ -269,6 +282,8 @@ class NationalLioPlanning:
                 if {row[0]for row in saved}!=older or not sourced and any(row[-1]!='completed'for row in saved):
                     raise Unavailable('original nationwide fact source unavailable')
                 continuous=sorted([*continuous,*saved],key=lambda row:row[1],reverse=True)
+        if not answer_only and continuous:
+            continuous,previous=self._without_erased(binding,continuous,previous,window=window)
         originals=[];refs=[]
         for mid,sequence,raw,digest,day,status in continuous:
             if sourced:
@@ -287,6 +302,15 @@ class NationalLioPlanning:
             originals.append((json.loads(command.raw)['text'],day))
             refs.append(dict(conversation_id=binding.conversation_id,generation=binding.generation,message_id=mid,sequence=sequence,input_sha256=digest))
         refs=tuple(reversed(refs))
+        if previous is not None and previous.get('facts'):
+            # P-3 follow-up (#2643): a stored planning context's fact values are derived data (reminders 618): a reply
+            # that saw them keeps the old rule.
+            from cj_message.lio_context_given import note_derived
+            note_derived(getattr(binding,'run_id',None))
+        # P-3 follow-up (#2643): every earlier original this read hands on counts as given as text to this RUN's models,
+        # unless the answer context reads it under `suspended` and notes only what it shows (lio_context_given).
+        from cj_message.lio_context_given import note
+        note(getattr(binding,'run_id',None),originals=[ref['message_id']for ref in refs])
         if answer_only:
             return (*[text for text,_ in reversed(originals)],current.text),refs,None
         turns=tuple(PlanningTurn(text,day or current.question_day) for text,day in reversed(originals))
@@ -304,12 +328,90 @@ class NationalLioPlanning:
                 previous=dict(previous,authority='none',status='discussion',authority_barrier_message_id=barrier)
         return (*turns,current),refs,previous
 
+    def _without_erased(self,binding,rows,previous,*,window=None):
+        """#2717 (with P-3's switch CJ_LIO_MEMORY_MASK, off by default): the planning context leaves out an earlier
+        original under the erasure fence, as P-3 does for the answer context (the same `lio_memory_mask.read_mask`, so
+        every path leaves out the same messages). Kept, the publication fence refuses the whole turn (context_invalid)
+        for as long as the original stays in the window. This only puts less in the context; it relaxes no fence.
+
+        A planning context that leaned on a left-out message falls back to the conservative one a failed answer gets
+        (no facts, no planning grant, the known date boundary and publication barrier kept). When the left-out message
+        is that barrier or date boundary, or itself holds publication, nothing is left out: the turn ends as before
+        rather than lose a hold. Unreadable: unchanged.
+
+        #2951: a planning grant (authority other than 'none') leans on the request messages recorded with it
+        (`authority_source_message_ids`); one of them left out falls back too. A grant recorded before the field existed
+        (its root unknown) is weighed as before. The fallback keeps the read-only data restriction (less of
+        the read-only originals, never fewer restrictions) and drops the originals that only the old context's anchors
+        had pulled in from outside the recent `window`.
+
+        #2903: the origin of a stopped (paused or withdrawn) item (`Mask.masked`) is left out the same way, with the same
+        fallback. No fence refuses it, so when it is the barrier or date boundary, or itself holds publication, the turn
+        does not plan at all (`MaskedAnchor`). An erased barrier kept as above still has the stopped origins left out."""
+        from cj_memory.given import mask_enabled
+        if not mask_enabled():return rows,previous
+        from .lio_memory_mask import read_mask
+        refs=[dict(conversation_id=binding.conversation_id,generation=binding.generation,message_id=mid,sequence=sequence,
+                   input_sha256=digest)for mid,sequence,_,digest,_,_ in rows]
+        mask=read_mask(self.database,binding,refs)
+        if mask is None or not (mask.dropped or mask.masked):return rows,previous
+        audit=logging.getLogger('cj_usage.audit')
+        dropped=mask.dropped
+        masked=mask.masked-dropped
+        held=held_masked=False
+        for mid,_,raw,_,_,_ in rows:
+            if mid in dropped or mid in masked:
+                try:holds=publication_held(json.loads(Command.parse_original(bytes(raw)).raw)['text'])
+                except Exception:holds=True
+                if mid in dropped:held=held or holds
+                else:held_masked=held_masked or holds
+        anchors={previous.get(key)for key in ('authority_barrier_message_id','date_boundary_message_id')}if previous else set()
+        if held_masked or anchors&masked:
+            reason='held'if held_masked else'anchor'
+            audit.info('LIO_PLANNING_MASKED_DECLINED run_id=%s reason=%s',binding.run_id,reason)
+            raise MaskedAnchor(reason)
+        left,pinned=dropped|masked,frozenset()
+        if held or anchors&dropped:
+            audit.info('LIO_PLANNING_ERASED_KEPT run_id=%s dropped=%d reason=%s',binding.run_id,len(dropped),
+                       'held'if held else'anchor')
+            if not masked:return rows,previous
+            # The erased originals stay where they are (the fence still refuses the turn); only stopped origins go.
+            left,pinned=masked,dropped
+        kept=[row for row in rows if row[0]not in left]
+        if previous is not None:
+            used={ref.get('message_id')for fact in previous.get('facts',{}).values()for ref in fact.get('sources',())}
+            used.add(previous.get('resolved_city_source_message_id'))
+            for key in ('nonplanning_message_ids','read_only_data_message_ids','uncompleted_request_message_ids'):
+                used.update(previous.get(key,()))
+            granted=previous.get('authority','none')!='none'
+            roots=previous.get('authority_source_message_ids')
+            reset=bool(used&left)or granted and roots is not None and bool(set(roots)&left)
+            if reset:
+                readonly=[mid for mid in previous.get('read_only_data_message_ids',())if mid not in left]
+                previous=dict(authority='none',status='consult',facts={},
+                    **{key:previous[key]for key in ('authority_barrier_message_id','date_boundary_message_id')
+                       if previous.get(key)is not None},
+                    nonplanning_message_ids=[mid for mid in previous.get('nonplanning_message_ids',())if mid not in left],
+                    **({'read_only_data_message_ids':readonly}if readonly else {}))
+                if window is not None:
+                    keep=window|pinned|{previous.get(key)for key in ('authority_barrier_message_id','date_boundary_message_id')}
+                    kept=[row for row in kept if row[0]in keep]
+        else:reset=False
+        if masked:
+            # Counts only: how many originals were left out of those read, and of them how many stopped origins.
+            audit.info('LIO_PLANNING_MASKED_DROPPED run_id=%s dropped=%d masked=%d context_reset=%s',binding.run_id,
+                       len(rows)-len(kept),len(masked),reset)
+        else:
+            audit.info('LIO_PLANNING_ERASED_DROPPED run_id=%s dropped=%d context_reset=%s',binding.run_id,len(rows)-len(kept),reset)
+        return kept,previous
+
     def answer_context(self,binding,messages):
         # This profile already classifies complete original user context. The
         # fallback tool path receives that same context and its source refs.
         current=PlanningTurn(messages[-1]['content'],datetime.now(ZoneInfo('Asia/Shanghai')).date())
         if standalone_question(current.text):return messages,()
-        turns,refs,_=self.context(binding,current)
+        try:turns,refs,_=self.context(binding,current)
+        except MaskedAnchor:return messages,()   # #2903: a stopped origin held the context; no history (counts logged)
         return [*messages[:-1],*(dict(role='user',content=t.text) for t in turns)],refs
 
     def readonly_answer_context(self,binding,messages):
@@ -319,17 +421,34 @@ class NationalLioPlanning:
         # CJ_LIO_PRACTICAL_STANDALONE=on; off, the context below is unchanged.
         from .lio_practical_question import practical_standalone
         if practical_standalone(current.text):return messages,()
-        texts,refs,_=self.context(binding,current,answer_only=True)
+        from cj_message.lio_context_given import note,suspended
+        with suspended(getattr(binding,'run_id',None)):
+            texts,refs,_=self.context(binding,current,answer_only=True)
+        mask=None
+        from .lio_memory_mask import mask_enabled
+        if mask_enabled():
+            # P-3 (#2643, CJ_LIO_MEMORY_MASK): an erased original is left out with its reference, the origin of a stopped
+            # item becomes a placeholder, and only replies that may carry a stopped item are withheld. Unreadable: the
+            # context below is unchanged (and its replies keep the all-or-nothing rule).
+            from .lio_memory_mask import apply_to_originals,read_mask
+            mask=read_mask(self.database,binding,refs)
+            if mask is not None:
+                from cj_message.lio_context import answer_locale,selected_lio_original_for
+                try:
+                    original=selected_lio_original_for(self.database,binding)
+                    locale=answer_locale(current.text,None if original is None else original.locale)
+                except Exception:
+                    locale=answer_locale(current.text,None)
+                texts,refs=apply_to_originals(mask,texts,refs,locale)
+        # What follows hands these originals to the model: as text unless the mask made them the placeholder.
+        note(getattr(binding,'run_id',None),originals=[ref['message_id']for ref in refs
+                                       if mask is None or ref['message_id']not in mask.masked])
         if dialogue_history_enabled(binding):
             # P0-A (five-traveler drill 12-08): every earlier original is followed by its reply or a fixed placeholder; the
             # originals and refs are those of the switch-off context. A read failure keeps the switch-off context below.
             from .lio_dialogue_history import answer_context
-            alternating=answer_context(self.database,binding,messages[:-1],texts,refs,current.text)
+            alternating=answer_context(self.database,binding,messages[:-1],texts,refs,current.text,mask=mask)
             if alternating is not None:return alternating,refs
-        elif assistant_context_enabled():
-            # W2-2 (#1728): replies to originals already referenced; refs are unchanged.
-            replies=read_replies(self.database,binding,[ref['message_id']for ref in refs[-ASSISTANT_TURNS:]])
-            return interleave(messages[:-1],texts,refs,replies),refs
         return [*messages[:-1],*(dict(role='user',content=text) for text in texts)],refs
 
     def execute(self,worker,binding,state,text,original):
@@ -339,7 +458,10 @@ class NationalLioPlanning:
         capital=ENGLISH_CAPITAL_QUESTION.fullmatch(text)
         if capital is not None and not CAPITAL_PLANNING_TAIL.search(capital['country']):return None
         today=original.question_day or datetime.now(ZoneInfo('Asia/Shanghai')).date()
-        turns,refs,previous=self.context(binding,PlanningTurn(text,today))
+        try:turns,refs,previous=self.context(binding,PlanningTurn(text,today))
+        except MaskedAnchor:
+            # #2903: a stopped origin held the planning context; the read-only answer masks it (LIO_PLANNING_MASKED_DECLINED).
+            return None
         worker.lio_context_city=context_city(previous)
         if not refs and previous is None and _READONLY_DETAILS.fullmatch(text):
             # Planning has no eligible history here. The ordinary model can
@@ -489,10 +611,13 @@ class NationalLioPlanning:
         if resolved_mid is None and previous is not None and previous.get('city',{}).get('status')=='resolved':
             sources=previous.get('facts',{}).get('city',{}).get('sources',[])
             if sources:resolved_mid=sources[0]['message_id']
+        grant_roots=self._grant_roots(previous,None if intake.planning_request_index is None
+                                      else source_ids[intake.planning_request_index])
         def context(worker,binding,state,value):
             nonlocal barrier_mid
             if 'city'not in value and previous is not None and previous.get('city')is not None:
                 value=dict(value,city=previous['city'])
+            value=self._with_grant(value,grant_roots)
             if value['status']in AUTHORITY_BARRIERS:
                 barrier_mid=binding.message_id
             return self._context(worker,binding,state,dict(value,facts=facts,nonplanning_message_ids=list(dict.fromkeys(excluded)),
@@ -515,7 +640,11 @@ class NationalLioPlanning:
         # discard a clarification and send an incomplete plan to native tools.
         planning=authority!='none'and intake.planning_request_index is not None
         from .lio_planning_consult import consult_in_planning
-        if consult_in_planning(intake,text,current=len(turns)-1,planning=planning,booking_unclear=booking_unclear,
+        # #2807 L2 (reminders 568): the intake may drop the planning request index on a later question while the
+        # conversation still holds a plan with authority ("Is the metro safe at night?"). For this answer decision
+        # only, the held plan counts as planning; every other branch keeps `planning` as it was.
+        if consult_in_planning(intake,text,current=len(turns)-1,
+                               planning=planning or authority!='none' and previous is not None,booking_unclear=booking_unclear,
                                held=publication_held(text)):
             # #2633 (CJ_LIO_PLANNING_CONSULT_ANSWER=1): a question inside an ongoing plan is answered by the answer path;
             # the plan context stays exactly as it was, and this message is never a later planning source.
@@ -609,12 +738,17 @@ class NationalLioPlanning:
             if _lio_transit_request(messages):
                 context(worker,binding,state,dict(authority='none',status='consult'))
                 return None
-        if not planning and intake.intent=='consult' and not (intake.needs_tools and intake.city is not None):
+        # #2437 (CJ_LIO_CONSULT_CITY): a consult that names a city has it resolved first, also when the intake needs no
+        # tools, so the answer gets that city's visitor entries (八达岭护照). Unresolved or ambiguous: answered as before.
+        from .lio_consult_city import consult_city_enabled
+        consult_city=(not planning and intake.intent=='consult' and not intake.needs_tools and intake.city is not None
+                      and consult_city_enabled())
+        if not planning and intake.intent=='consult' and not (intake.needs_tools and intake.city is not None) and not consult_city:
             # JT 2026-11-25 B/D: consult questions use the detailed answer path,
             # never the intake side reply or a city question (answer first, then ask).
             context(worker,binding,state,previous if authority!='none'else dict(authority='none',status='consult'))
             return None
-        if not planning and not (intake.intent=='consult'and intake.needs_tools):
+        if not planning and not (intake.intent=='consult'and (intake.needs_tools or consult_city)):
             state=context(worker,binding,state,previous if authority!='none'else dict(authority='none',status='consult'))
             if dialogue_history_enabled(binding):
                 # P0-A: Memory only where the side reply extracted it (consult), never more.
@@ -625,7 +759,17 @@ class NationalLioPlanning:
             state=context(worker,binding,state,dict(authority=authority,status='needs_city'))
             return self._clarify(worker,binding,state,original.locale,intake.reply,question_fields,['city'])
         resolution=self._previous_city(intake,previous,text)
-        if resolution is None:resolution=worker.tools.resolve_city(worker,binding,intake.city)
+        if resolution is None and consult_city:
+            # A refusal before any request (AMap guard) is a definite failure: answer without the city.
+            # An unknown outcome (BudgetUnknown) stays as on every registered exit.
+            from cj_agent.provider import ProviderFailed
+            try:resolution=worker.tools.resolve_city(worker,binding,intake.city)
+            except ProviderFailed:resolution=dict(status='failed')
+        elif resolution is None:resolution=worker.tools.resolve_city(worker,binding,intake.city)
+        if consult_city and resolution['status']!='resolved':
+            logging.getLogger('cj_usage.audit').info('LIO_CONSULT_CITY_UNRESOLVED run_id=%s status=%s',binding.run_id,resolution['status'])
+            context(worker,binding,state,previous if authority!='none'else dict(authority='none',status='consult'))
+            return None
         state=worker._event(binding,state,'effect_committed',CITY+json.dumps(resolution,ensure_ascii=False,separators=(',',':')))
         from cj_message.lio_context import LioCitation
         state=worker._event(binding,state,'effect_committed',LioCitation('city-resolution',
@@ -896,6 +1040,26 @@ class NationalLioPlanning:
         if old.get('status')!='resolved'or len(old.get('candidates',[]))!=1:return False
         city=old['candidates'][0]
         return _normalize(intake.city['query'])in forms(city['name'],city['level'])
+
+    @staticmethod
+    def _grant_roots(previous,request_mid):
+        """#2951: the request messages a planning grant leans on, so erasing one revokes it (`_without_erased`): the
+        ones the previous grant leaned on, and this turn's request. A grant carried from a context recorded before the
+        field existed has an unknown root: this turn's request alone when there is one (erasing it revokes, as only
+        more is revoked), else None and the field stays absent."""
+        carried=()
+        if previous is not None and previous.get('authority','none')!='none':
+            carried=previous.get('authority_source_message_ids')
+            if carried is None:return None if request_mid is None else [request_mid]
+        return list(dict.fromkeys([*carried,*([request_mid]if request_mid is not None else [])]))
+
+    @staticmethod
+    def _with_grant(value,roots):
+        """The context to store: a grant records its roots; no grant, or an unknown root, records none."""
+        value={key:item for key,item in value.items()if key!='authority_source_message_ids'}
+        if value.get('authority','none')!='none'and roots is not None:
+            value=dict(value,authority_source_message_ids=list(roots))
+        return value
 
     @staticmethod
     def _authority(intake,previous,*,current_index=None,turns=(),source_ids=()):

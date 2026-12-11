@@ -192,6 +192,7 @@ def _run_worker(runtime, *, tool_evidence=None,runtime_manifest=None,app_smoke_m
                                      if runtime.demo_subjects else frozenset()),controlled_probe=binding,
         tool_evidence=tool_evidence)
     database=runtime.database()
+    install_lio_trace(database,runtime)
     lio_confirmation = None
     if runtime.demo_subjects and 'CJ_BETA_CONFIRMATION_B64' in os.environ:
         lio_confirmation = ConfirmationSigner(decoded('CJ_BETA_CONFIRMATION_B64', length=32))
@@ -240,6 +241,17 @@ def idle_sleep(previous,had_work,cap):
     """Next wait: 1s after any round with work; otherwise double the previous wait up to ``cap`` (cap 1 is always 1s)."""
     if had_work or cap<=1:return 1
     return min(cap,max(1,previous)*2)
+
+
+def install_lio_trace(database,runtime):
+    """#2646: the RUN trace writer on the worker's runtime database. It records nothing until CJ_LIO_TRACE=1 names an
+    account; its thread deletes rows past their 30 days once an hour either way, through one invited account's
+    runtime connection (the delete policy lets any account remove expired rows), off the worker loop."""
+    import cj_trace
+    subjects=getattr(runtime,'subjects',None)
+    sink=cj_trace.PgSink(database,purge_scope=scope_for(ISSUER,sorted(subjects)[0]) if subjects else None)
+    cj_trace.install(sink,lambda subject:scope_for(ISSUER,subject))
+    sink.start()
 
 
 def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,*,smoke_capture=None,simulator=None):
