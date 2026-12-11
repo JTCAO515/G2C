@@ -18,13 +18,16 @@
 
 照 rich.2 的 `lio_show:` 来做，不走回答流事件：
 
-- 一轮里，宿主每从 WritePort 拿到一条状态（`submit` 或 `query` 的返回值），就写一个运行效果 `lio_write:<json>`（`effect_committed`），写在来源之后、正文之前。每个效果放一条状态，最多 1024 字节；一个 RUN 最多 8 个 `lio_write:` 效果，超出的不写，并记审计行。
+- 一轮里，宿主每从 WritePort 拿到一条状态（`submit` 或 `query` 的返回值），就写一个运行效果 `lio_write:<json>`（`effect_committed`），写在来源之后、正文之前。每个效果放一条状态，最多 1024 字节；一个 RUN 最多 8 个 `lio_write:` 效果，超出的不写，并记审计行。读出时这些效果再按 `ref` 合并，每条消息最多出 4 项（第 4 节），两个上限各管一层。
 - 在后面某一轮回查出之前 `submitted_unknown` 的结果时，写在**当前这一轮**的运行里，`ref` 用原来那条的。旧消息上的效果不改。
 - `/v2/lio/timeline` 在 App 声明 `accepts=LIO-answer-rich.3` 时，**每条消息只读它自己那几个 RUN 上的 `lio_write:` 效果**，读成 `rich.writes`，不跨消息合并。读法见第 4 节，跨消息的“原地更新”由 App 做，见第 5 节。
-- **哪种行带 `writes`**：只看这条消息的 RUN 上有没有 `lio_write:` 效果，和回答状态无关。回答 `completed`、`failed`、`stopped`、截断的行都照样带。最要紧的是“回答失败但写已提交”这一种：写操作的结果和回答是两件事，旅客必须能看到。没有效果的行不带 `writes`。
+- **哪种行带 `writes`**：只看这条消息的 RUN 上有没有 `lio_write:` 效果，和回答状态无关；但 `sending`、`answering` 的行和 rich.1 一样永远不带 `rich`，所以也不带 `writes`，回答结束后重读才出现。回答 `completed`、`failed`、`stopped`、截断的行都照样带。最要紧的是“回答失败但写已提交”这一种：写操作的结果和回答是两件事，旅客必须能看到。没有效果的行不带 `writes`。
 - 重进对话时同样从时间线读回，不需要另开接口。
 - 旧镜像只按已知前缀匹配效果，会忽略 `lio_write:`。时间线、显示快照、摘要、导出、擦除这几处都是如此，和 `lio_show:` 一样。
-- **擦除**：消息被擦除时，它 RUN 上的 `lio_write:` 效果跟着擦除，和 `lio_show:` 同一条路径。`memory_write`、`memory_delete` 的 `label` 含有记忆的原文，所以对应的记忆条目被删除，或者旅客撤回了记忆同意后，读出时丢掉这两类条目；具体读哪张表，下一版和代码一起定，并要有测试。
+- **擦除**：消息被擦除时，它 RUN 上的 `lio_write:` 效果跟着擦除，和 `lio_show:` 同一条路径。`memory_write`、`memory_delete` 的 `label` 含有记忆的原文，两类分开处理：
+  - `memory_write`：对应的记忆条目后来被删除，或者旅客撤回了记忆同意，读出时丢掉这一项。
+  - `memory_delete`：条目被删除正是它要报告的结果，所以条目不在了不丢；`label` 和这条消息一起保留，消息被擦除时跟着擦除。旅客撤回记忆同意时，两类都丢掉。
+  具体读哪张表，下一版和代码一起定，并要有测试。
 - 开关：下一版的代码挂在一个新开关后面，默认关，开关名和代码一起定，并按规则登记。
 
 ## 3. 一条状态的字段
@@ -38,7 +41,7 @@
 | `ref` | 是 | 16 位小写十六进制：`WriteAction.key` 的 UTF-8 字节做 SHA-256，取十六进制的前 16 位。只用来把同一个写操作的各次状态对到一起，不显示给旅客，也不进模型的任何一段（模型看到的 `WriteStatus` 行里没有它）。 |
 | `kind` | 是 | `trip_save`、`memory_write`、`memory_delete` 三者之一，和 `WRITE_KINDS` 一致。 |
 | `state` | 是 | `submitted_unknown`、`done`、`failed`、`stopping`、`proposed` 五者之一，和 `WRITE_STATES` 一致。 |
-| `label` | 是 | 用旅客自己的话说的对象，可以是空字符串，最多 40 个字符（按 Unicode 码位计），不含控制字符和换行。不能出现内部编号：不匹配 `^[a-z_]+:`（如 `trip:`、`memory:`），不含 UUID，不含 `run-` 加十六进制；经 `lio_harness/failure.py` 的 `masked()` 处理后必须不变（和卡片的 `unmasked` 检查相同）。 |
+| `label` | 是 | 用旅客自己的话说的对象，可以是空字符串，最多 40 个字符（按 Unicode 码位计），不含控制字符和换行。不能出现内部编号：不匹配 `^[a-z_]+:`（如 `trip:`、`memory:`；这也会拒掉 `note: x` 这类以小写英文词加冒号开头的说法，是有意的取舍，宿主生成 `label` 时避开即可），不含 UUID，不含 `run-` 加十六进制；经 `lio_harness/failure.py` 的 `masked()` 处理后必须不变（和卡片的 `unmasked` 检查相同）。 |
 | `reason` | 否 | 只在 `state == "failed"` 时可以有，是旅客看得懂的话，最多 80 个字符（同样按码位计，不含控制字符），也要经过上面同样的内部编号和 `masked()` 检查。其他状态带了 `reason`，这一条不合格。 |
 
 除这五个字段外不能有别的字段，有多余字段的条目不合格。
@@ -78,7 +81,7 @@
   - 最新一条不合格时退回前一条合格的；
   - `kind` 变了的效果不合格；
   - 超过 4 项时截断。
-- `app_cases`：App 跨消息合并。给出已加载的几条消息各自的 `writes`（从旧到新），以及应画出的行：在哪条消息上、什么状态。
+- `app_cases`：App 跨消息合并。给出已加载的几条消息各自的 `writes`（从旧到新），以及应画出的行：在哪条消息上、什么状态。`rows` 按所在消息从旧到新排，同一条消息里按 `ref` 在这条消息 `writes` 中的先后排。
 
 服务端的读出测试跑 `cases`，App 的解码测试跑 `cases` 的 `writes` 和全部 `app_cases`。改这份样例要两端同时改。
 
