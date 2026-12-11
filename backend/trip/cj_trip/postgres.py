@@ -43,7 +43,7 @@ class Repository:
         self.autosave = None
 
     @contextmanager
-    def transaction(self, before_commit=None):
+    def transaction(self, before_commit=None, before_lock=None):
         conn = self.connect()
         accepted = False
         commit_started = False
@@ -62,6 +62,8 @@ class Repository:
             bind_scope = getattr(conn, 'bind_scope', None)
             if bind_scope is not None:
                 bind_scope(cur)
+            # A caller's writer fence that must precede the scope row lock (ADR-0014: NEEDS fence first).
+            if before_lock is not None: before_lock(cur)
             self._lock_scope(cur)
             self.guard('transaction')
             yield cur

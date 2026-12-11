@@ -28,16 +28,23 @@ from hashlib import sha256
 import hmac
 import json
 import re
+import threading
 
 from .domain import Action, Proposal, packed
 from .journey import (OPS_CONFIRMED_BASIS, OPS_USER_BASIS, UNDO_BASIS, Wish, diff_line, handles, trip_id_for)
 from .structured import FieldRejected, SourceRejected, _text
 from . import structured_v4
 from .trip_ops import MAX_OPS, OpRejected, apply_ops, create_document
+from cj_needs.domain import Command as NeedsCommand, Conflict as NeedsConflict, InvalidInput as NeedsInvalid, \
+    validate_fields
+from cj_needs.postgres import apply_on_cursor
+from cj_strict_json import compact
 
 DOMAIN = 'journey-confirmation-v1'
 WISH_OPS = frozenset({'wish_add', 'wish_remove', 'wish_to_day'})
 FACT_OPS = frozenset({'set_fact', 'fixed_item_upsert', 'fixed_item_remove'})
+FACT_FIELDS = frozenset({'arrival', 'departure', 'party_size', 'pace'})
+NEEDS_RECORD_LIMIT = 131072   # cj_needs.postgres.apply_on_cursor's cumulative record bound
 CREATE = 'create_trip'
 LIFETIME_SECONDS = 300
 _REF = re.compile(r'jc1\.([1-9][0-9]{0,11})\.(0|[1-9][0-9]{0,11})\.(0|[1-9][0-9]{0,11})\.([0-9a-f]{64})\.([0-9a-f]{64})')
@@ -65,6 +72,7 @@ class WriteResult:
     diff: tuple = ()
     proposal_ref: str | None = None
     detail: dict = field(default_factory=dict)
+    needs_version: int | None = None
 
     @property
     def summary(self):
@@ -72,7 +80,7 @@ class WriteResult:
 
     def wire(self):
         value = dict(action_id=self.action_id, state=self.state, reason=self.reason, trip=self.trip,
-                     needs_version=None, diff=list(self.diff), summary='\n'.join(self.summary))
+                     needs_version=self.needs_version, diff=list(self.diff), summary='\n'.join(self.summary))
         if self.proposal_ref is not None:
             value['proposal_ref'] = self.proposal_ref
         return value
@@ -91,6 +99,9 @@ class _Plan:
     wish_adds: list = field(default_factory=list)     # (wish_id, text, place, note)
     wish_removes: list = field(default_factory=list)  # wish ids
     diff: list = field(default_factory=list)
+    needs_changes: dict = field(default_factory=dict)  # NEEDS fields replaced as a whole (fact ops)
+    needs_base: int = 0                                 # NEEDS version the fact ops were planned on
+    needs_fields: dict | None = None                    # NEEDS fields as the fact ops leave them
 
 
 def _sha(value):
@@ -117,7 +128,7 @@ def _optional_text(value, limit, index, name):
 class JourneyOps:
     """Operation writes for one Trip scope; ``store`` is the :class:`cj_trip.journey.JourneyStore`."""
 
-    def __init__(self, store, *, key, verify_place=None, lifetime_seconds=LIFETIME_SECONDS):
+    def __init__(self, store, *, key, verify_place=None, lifetime_seconds=LIFETIME_SECONDS, needs_scope=None):
         if type(key) is not bytes or len(key) < 32:
             raise ValueError('dedicated confirmation key required')
         if type(lifetime_seconds) is not int or not 1 <= lifetime_seconds <= 600:
@@ -125,6 +136,12 @@ class JourneyOps:
         self.store, self.repository, self.scope = store, store.repository, store.scope
         self.confirm = store.repository.confirm
         self._key, self.verify_place, self.lifetime = key, verify_place, lifetime_seconds
+        # NEEDS scope of the journey's trip facts (``needs_scope_for(message_scope)``); without it fact ops
+        # are refused as invalid.
+        if needs_scope is not None and (type(needs_scope) is not str or not needs_scope):
+            raise ValueError('NEEDS scope string required')
+        self.needs_scope = needs_scope
+        self._fenced = threading.local()   # the cursor holding the NEEDS fence, per thread
 
     # ================================================================== public actions
     def apply(self, request):
@@ -133,7 +150,8 @@ class JourneyOps:
         action_id = self._app_id(request, {'client_action_id', 'journey_id', 'trip_id', 'expected_version', 'ops'},
                                  {'expected_needs_version'})
         request_sha = self._request_sha('apply', request)
-        with self.repository.transaction() as cur:
+        facts = _has_facts(request['ops'])
+        with self.repository.transaction(before_lock=self._fence if facts and self.needs_scope else None) as cur:
             previous = self._previous(cur, action_id, request_sha)
             if previous is not None:
                 return previous
@@ -142,12 +160,17 @@ class JourneyOps:
                 trip, document = self._trip(cur, journey)
                 if request['trip_id'] != journey.trip_id or request['expected_version'] != (trip[1] if trip else 0):
                     raise Refused('version')
+                if facts != ('expected_needs_version' in request):
+                    raise Refused('invalid', None, 'expected_needs_version goes with trip fact ops, and only with them')
                 plan = self._plan(cur, journey, document, request['ops'], action_id=action_id)
+                if facts and (type(request['expected_needs_version']) is not int
+                              or request['expected_needs_version'] != plan.needs_base):
+                    raise Refused('version', None, 'trip facts changed')
             except Refused as refused:
                 return self._not_saved(action_id, refused)
-            committed = self._commit(cur, journey, trip, plan, action_id=action_id, basis=OPS_USER_BASIS,
-                                     ops=request['ops'], request_sha=request_sha)
-            return WriteResult(action_id, 'saved', trip=committed, diff=tuple(plan.diff))
+            committed, needs_version = self._commit(cur, journey, trip, plan, action_id=action_id, basis=OPS_USER_BASIS,
+                                                    ops=request['ops'], request_sha=request_sha)
+            return WriteResult(action_id, 'saved', trip=committed, diff=tuple(plan.diff), needs_version=needs_version)
 
     def propose(self, *, run_id, n, ops, message_scope, handles_as_of=None):
         """Lio's ``edit_trip``: a pending proposal; the Trip does not change. Handles (``d1.2``, ``w1``) in
@@ -188,7 +211,8 @@ class JourneyOps:
                         'base_needs_version,ops,ops_sha256,diff,message_scope,run_id,lio_action_id,status) '
                         'VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)',
                         (self.scope, proposal_id, journey.journey_id, journey.trip_id, trip[1] if trip else 0,
-                         _sha(trip[2]) if trip else None, 0, ops_bytes, _sha(ops_bytes), packed(plan.diff),
+                         _sha(trip[2]) if trip else None, self._needs(cur, journey)[0], ops_bytes, _sha(ops_bytes),
+                         packed(plan.diff),
                          message_scope, str(run_id), action_id, 'pending'))
             self.store.touch_in(cur, journey.journey_id)
             return WriteResult(action_id, 'proposed', diff=tuple(plan.diff), proposal_ref=proposal_id)
@@ -269,12 +293,15 @@ class JourneyOps:
             proposal = self._pending(cur, journey, proposal_ref)
             chosen = self._chosen(proposal, op_ids)
             trip, document = self._trip(cur, journey)
-            diff = self._replan(cur, journey, document, proposal, chosen).diff
+            plan = self._replan(cur, journey, document, proposal, chosen)
+            diff = plan.diff
             now = _now(cur)
             expires_at = int(min(proposal['expires_at'], now + self.lifetime))
             if expires_at <= now:
                 raise Refused('expired')
-            version, needs_version, diff_sha = trip[1] if trip else 0, 0, _sha(packed(diff))
+            # With fact ops, bind the NEEDS version the diff was computed on (one read).
+            needs_version = plan.needs_base if plan.needs_fields is not None else self._needs(cur, journey)[0]
+            version, diff_sha = trip[1] if trip else 0, _sha(packed(diff))
             mac = self._mac(proposal['proposal_id'], chosen, diff_sha, version, needs_version, expires_at)
             return Confirmation(f'jc1.{expires_at}.{version}.{needs_version}.{diff_sha}.{mac}', expires_at, tuple(diff))
 
@@ -283,7 +310,9 @@ class JourneyOps:
         journey_id, proposal_ref, op_ids, confirmation}``."""
         action_id = self._app_id(request, {'client_action_id', 'journey_id', 'proposal_ref', 'op_ids', 'confirmation'})
         request_sha = self._request_sha('accept', request)
-        with self.repository.transaction() as cur:
+        # The proposal's ops are read inside the transaction, so the NEEDS fence is taken whenever this
+        # account has trip facts configured (it precedes the scope lock, ADR-0014).
+        with self.repository.transaction(before_lock=self._fence if self.needs_scope else None) as cur:
             previous = self._previous(cur, action_id, request_sha)
             if previous is not None:
                 return previous
@@ -291,11 +320,13 @@ class JourneyOps:
                 journey = self._journey(cur, request['journey_id'])
                 proposal = self._pending(cur, journey, request['proposal_ref'])
                 chosen = self._chosen(proposal, request['op_ids'])
-                bound = self._check_reference(cur, proposal, chosen, request['confirmation'])
+                bound, bound_needs = self._check_reference(cur, proposal, chosen, request['confirmation'])
                 trip, document = self._trip(cur, journey)
                 plan = self._replan(cur, journey, document, proposal, chosen)
                 if _sha(packed(plan.diff)) != bound:
                     raise Refused('stale', None, 'the change differs from what was confirmed')
+                if plan.needs_changes and plan.needs_base != bound_needs:
+                    raise Refused('stale', None, 'trip facts changed since the confirmation')
                 ops = [proposal['ops'][k] for k in chosen]
             except Refused as refused:
                 return self._not_saved(action_id, refused)
@@ -303,9 +334,10 @@ class JourneyOps:
                         "AND proposal_id=%s AND status='pending'", (action_id, self.scope, proposal['proposal_id']))
             if cur.rowcount != 1:
                 return WriteResult(action_id, 'not_saved', 'already_decided')
-            committed = self._commit(cur, journey, trip, plan, action_id=action_id, basis=OPS_CONFIRMED_BASIS,
-                                     ops=ops, request_sha=request_sha, proposal_id=proposal['proposal_id'])
-            return WriteResult(action_id, 'saved', trip=committed, diff=tuple(plan.diff))
+            committed, needs_version = self._commit(cur, journey, trip, plan, action_id=action_id,
+                                                    basis=OPS_CONFIRMED_BASIS, ops=ops, request_sha=request_sha,
+                                                    proposal_id=proposal['proposal_id'])
+            return WriteResult(action_id, 'saved', trip=committed, diff=tuple(plan.diff), needs_version=needs_version)
 
     def decline(self, request):
         """Decline a pending proposal: ``{client_action_id, journey_id, proposal_ref}``."""
@@ -403,7 +435,7 @@ class JourneyOps:
         return hmac.new(self._key, payload, sha256).hexdigest()
 
     def _check_reference(self, cur, proposal, chosen, reference):
-        """All jc1 checks, before any write; returns the bound diff hash."""
+        """All jc1 checks, before any write; returns the bound diff hash and NEEDS version."""
         match = _REF.fullmatch(reference) if type(reference) is str else None
         if match is None:
             raise Refused('confirmation')
@@ -413,7 +445,7 @@ class JourneyOps:
             raise Refused('confirmation')
         if not _now(cur) < expires_at <= proposal['expires_at']:
             raise Refused('confirmation', None, 'confirmation expired')
-        return diff_sha
+        return diff_sha, needs_version
 
     def _previous(self, cur, action_id, request_sha, *, decline_of=None):
         """The saved or proposed result of ``action_id`` (``request_sha`` None: reconciliation, any entry);
@@ -429,7 +461,8 @@ class JourneyOps:
                 cur.execute('SELECT p.content FROM cj_trip_receipt r JOIN cj_trip_proposal p ON p.scope=r.scope '
                             'AND p.proposal_id=r.proposal_id WHERE r.scope=%s AND r.action_id=%s', (self.scope, action_id))
                 trip = dict(trip_id=row[1], version=row[2], content_sha256=_sha(bytes(cur.fetchone()[0])))
-            return WriteResult(action_id, 'saved', trip=trip, diff=tuple(json.loads(bytes(row[3]))))
+            return WriteResult(action_id, 'saved', trip=trip, diff=tuple(json.loads(bytes(row[3]))),
+                               needs_version=self._needs_version_of(cur, action_id))
         cur.execute("SELECT proposal_id FROM cj_trip_ops_proposal WHERE scope=%s AND decided_action_id=%s "
                     "AND status='declined'", (self.scope, action_id))
         row = cur.fetchone()
@@ -487,6 +520,9 @@ class JourneyOps:
             if type(op) is not dict:
                 raise Refused('invalid', index, 'op object required')
             op = json.loads(packed(op))
+            if op.get('op') in FACT_OPS:   # facts name NEEDS fields and fixed item ids, never handles
+                resolved.append(op)
+                continue
             for key in ('item', 'wish'):
                 if key in op:
                     op[key] = one(index, op[key])
@@ -528,7 +564,8 @@ class JourneyOps:
                 raise Refused('invalid', index, 'op object required')
             kind = op['op']
             if kind in FACT_OPS:
-                raise Refused('invalid', index, 'trip facts are written through NEEDS (P4-d3)')
+                self._fact(cur, journey, plan, index, op)
+                continue
             if kind == CREATE:
                 if index != 0 or document is not None or journey.trip_id is not None:
                     raise Refused('invalid', index, 'create_trip only first, and only before the journey has a Trip')
@@ -603,7 +640,90 @@ class JourneyOps:
         plan.diff.sort(key=lambda entry: entry['op'])   # stable: engine entries keep their order per op
         plan.document = document if (engine or any(op.get('op') == CREATE for op in ops if type(op) is dict)) else None
         self._mark(cur, journey, plan)
+        if plan.needs_changes:
+            self._check_facts(plan)
         return plan
+
+    # ================================================================== trip facts (NEEDS)
+    def _fence(self, cur):
+        """NEEDS writer fence, before the Trip scope lock (cj_needs.runtime order)."""
+        cur.execute("SELECT set_config('cj.needs_runtime_abi','NEEDS-MANUAL-RUNTIME@1',true)")
+        cur.execute('SELECT pg_catalog.pg_advisory_xact_lock(public.cj_needs_fence_key(%s))', (self.needs_scope,))
+        cur.execute('INSERT INTO cj_needs_scope(scope) VALUES(%s) ON CONFLICT DO NOTHING', (self.needs_scope,))
+        self._fenced.cur = cur
+
+    def _needs(self, cur, journey):
+        """(version, fields) of the journey's NEEDS record; (0, {}) when none or no NEEDS scope."""
+        if self.needs_scope is None:
+            return 0, {}
+        cur.execute('SELECT version,content FROM cj_needs_record WHERE scope=%s AND needs_id=%s',
+                    (self.needs_scope, journey.needs_id))
+        row = cur.fetchone()
+        return (row[0], json.loads(bytes(row[1]))) if row else (0, {})
+
+    def _needs_version_of(self, cur, action_id):
+        if self.needs_scope is None:
+            return None
+        cur.execute("SELECT version FROM cj_needs_revision WHERE scope=%s AND operation='manual_patch' AND action_id=%s",
+                    (self.needs_scope, self._needs_action(action_id)))
+        row = cur.fetchone()
+        return row[0] if row else None
+
+    def _needs_action(self, action_id):
+        """The NEEDS revision id of a journey action: derived, so it fits NEEDS ids and never meets an id of
+        another NEEDS writer."""
+        return 'journey-' + _sha(f'{self.scope}\x00{action_id}'.encode())[:40]
+
+    def _fact(self, cur, journey, plan, index, op):
+        """Plan one fact op on the NEEDS fields (whole-field replacement, as NEEDS manual patches do)."""
+        if self.needs_scope is None:
+            raise Refused('invalid', index, 'trip facts are not available here')
+        if plan.needs_fields is None:
+            plan.needs_base, plan.needs_fields = self._needs(cur, journey)
+        fields = plan.needs_fields
+        kind = op['op']
+        try:
+            if kind == 'set_fact':
+                if set(op) != {'op', 'field', 'value'} or op['field'] not in FACT_FIELDS:
+                    raise Refused('invalid', index, 'set_fact needs field (arrival, departure, party_size, pace) and value')
+                validate_fields({op['field']: op['value']})
+                before = fields.get(op['field'])
+                fields[op['field']] = plan.needs_changes[op['field']] = json.loads(packed(op['value']))
+                plan.diff.append(dict(op=index, kind=kind, item=op['field'], before=before, after=op['value']))
+                return
+            items = [dict(x) for x in fields.get('fixed_items', [])]
+            if kind == 'fixed_item_upsert':
+                if set(op) != {'op', 'item'}:
+                    raise Refused('invalid', index, 'fixed_item_upsert needs item')
+                validate_fields({'fixed_items': [op['item']]})
+                item = json.loads(packed(op['item']))
+                before = next((x for x in items if x['item_id'] == item['item_id']), None)
+                items = [item if x['item_id'] == item['item_id'] else x for x in items] if before else items + [item]
+                after = item
+            else:
+                if set(op) != {'op', 'item_id'} or type(op['item_id']) is not str:
+                    raise Refused('invalid', index, 'fixed_item_remove needs item_id')
+                before = next((x for x in items if x['item_id'] == op['item_id']), None)
+                if before is None:
+                    raise Refused('invalid', index, 'unknown fixed item')
+                items = [x for x in items if x['item_id'] != op['item_id']]
+                after = None
+            validate_fields({'fixed_items': items})
+            fields['fixed_items'] = plan.needs_changes['fixed_items'] = items
+            plan.diff.append(dict(op=index, kind=kind, item=(after or before)['item_id'], before=before, after=after))
+        except NeedsInvalid as error:
+            raise Refused('invalid', index, f'trip fact: {error}') from None
+
+    @staticmethod
+    def _check_facts(plan):
+        """The merged NEEDS record must pass what apply_on_cursor checks at commit (complete validation,
+        size), so a bad fact is refused as invalid at planning, never raised at commit."""
+        try:
+            validate_fields(plan.needs_fields, complete=True)
+        except NeedsInvalid as error:
+            raise Refused('invalid', None, f'trip fact: {error}') from None
+        if len(compact(plan.needs_fields)) > NEEDS_RECORD_LIMIT:
+            raise Refused('too_large', None, 'trip facts too large')
 
     def _wish_place(self, place, index):
         try:
@@ -640,7 +760,7 @@ class JourneyOps:
         for entry in plan.diff:
             marks = []
             touched = entry.get('replaced') or entry.get('item')
-            if entry.get('before') is not None and entry['kind'] not in WISH_OPS and touched in user:
+            if entry.get('before') is not None and entry['kind'] not in WISH_OPS | FACT_OPS and touched in user:
                 marks.append('user')
             new = items.get(entry.get('item')) if entry['kind'] in ('add_item', 'replace_item') else None
             if new is not None:
@@ -685,6 +805,18 @@ class JourneyOps:
                         'AND removed_action_id IS NULL', (action_id, self.scope, journey.journey_id, wish_id))
             if cur.rowcount != 1:
                 raise Refused('stale', None, 'wish already removed')
+        # NEEDS before the basis row: the action row is the last write (ADR-0014 decision 4).
+        needs_version = None
+        if plan.needs_changes:
+            if getattr(self._fenced, 'cur', None) is not cur:
+                raise RuntimeError('trip facts are written only under the NEEDS fence')
+            command = NeedsCommand(compact(dict(
+                action_id=self._needs_action(action_id), needs_id=journey.needs_id, expected_version=plan.needs_base,
+                source=dict(kind='manual', text=f'Journey {basis} {action_id}'), changes=plan.needs_changes)))
+            try:
+                needs_version = apply_on_cursor(cur, self.needs_scope, command).version
+            except NeedsConflict:
+                raise Refused('version', None, 'trip facts changed') from None
         ops_bytes = packed(ops)
         cur.execute('INSERT INTO cj_trip_ops_basis(scope,action_id,journey_id,basis,proposal_id,trip_id,trip_version,'
                     'request_sha256,ops,ops_sha256,diff) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)',
@@ -692,7 +824,12 @@ class JourneyOps:
                      committed['trip_id'] if committed else None, committed['version'] if committed else None,
                      request_sha, ops_bytes, _sha(ops_bytes), packed(plan.diff)))
         self.store.touch_in(cur, journey.journey_id)
-        return committed
+        return committed, needs_version
+
+
+def _has_facts(ops):
+    return type(ops) is list and any(type(op) is dict and type(op.get('op')) is str and op['op'] in FACT_OPS
+                                     for op in ops)
 
 
 def depends_on(ops, diff):
