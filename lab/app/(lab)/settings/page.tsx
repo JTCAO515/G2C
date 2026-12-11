@@ -68,7 +68,7 @@ export default async function SettingsPage() {
                   ...(seats.some((seat) => seat.id === LIVE_ID) ? ['现役答题'] : []),
                   ...(seats.some((seat) => seat.grp === 'ref') ? ['参照答题'] : []),
                   ...(seats.some((seat) => seat.grp === 'trial') ? ['思考实测'] : []),
-                  ...(REPORT_REVIEWERS.includes(model) ? ['独立报告评审'] : []),
+                  ...(REPORT_REVIEWERS.includes(model) ? ['报告评审'] : []),
                   ...roles.filter(([, models]) => models.includes(model)).map(([label]) => label),
                 ];
                 const configurations = [...new Set(seats.map((seat) => thinkingMode(model, seat.thinking, seat.depth)))];

@@ -110,7 +110,10 @@ async function runJev(history: Turn[], message: string, settings: DecisionSettin
 }
 
 // ---------- Alibaba tongyi-intent-detect-v3 ----------
+const ALIYUN_DISABLED = true;
 async function runTongyi(history: Turn[], message: string): Promise<Decision> {
+  // 12-11 (JT): the lab no longer calls Aliyun. This direct fetch bypasses modelAllowed, so refuse here too.
+  if (ALIYUN_DISABLED) throw new Error('Lab 已停用阿里云（12-11 起），通义意图模型不再调用');
   const key = process.env.DASHSCOPE_API_KEY;
   if (!key) throw new Error('没有 DASHSCOPE_API_KEY');
   const model = 'dashscope/tongyi-intent-detect-v3';

@@ -66,7 +66,8 @@ export const DEFAULT_SETTINGS = {
   maxProdVariants: 2,
   reviewDisagreement: 18, // judge spread (0–100 points) above which a round goes to the review queue
   reviewRandomRate: 0.1,
-  // Harness reports: both authors analyse the evidence pack, one of them merges the two drafts.
+  // Harness reports: every author analyses the evidence pack and one of them merges the drafts. Since 12-11 the
+  // only author is Claude Sonnet, so it analyses, merges and (as the only report reviewer) reviews its own report.
   analysts: [...AUTHOR_MODELS],
   analystsPerReport: AUTHOR_MODELS.length,
   synthesizers: [...AUTHOR_MODELS],
