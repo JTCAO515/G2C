@@ -192,3 +192,10 @@ def test_the_host_program_computes_the_identity_digest_the_sign_in_service_store
     env.chmod(0o644)
     done = subprocess.run([sys.executable, '-E', '-'], input=program.encode(), capture_output=True, timeout=60)
     assert done.returncode == 2 and done.stdout.decode().strip() == 'REFUSED worker_env_not_10001_0600'
+
+
+def test_runbook_never_tells_an_email_sender_they_never_agreed_when_no_account_is_found():
+    readme = (Path(__file__).resolve().parents[1] / 'hk' / 'README.md').read_text(encoding='utf-8')
+    section = readme[readme.index('`account_known` 为 false'):readme.index('`account_known` 为 true')]
+    assert '`--email`：对方确认邮箱无误也**不要**说「从未同意」' in section
+    assert '找不到用这个邮箱登录的账号；如果你用的是 Apple 隐藏邮箱或其他登录方式，请在 App 内撤回' in section
