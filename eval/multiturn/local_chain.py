@@ -339,6 +339,13 @@ class LocalChain(Chain):
         """本次运行的高德调用：次数、被日上限拒绝的次数、按接口的请求数。fixture 模式为 None。"""
         return None if self.amap is None else self.amap.ledger()
 
+    def dashscope_spent(self):
+        """本次运行百炼一侧的累计花费：DeepSeek 以外的都算（含没有回执、保守计价的 unpriced）。"""
+        if getattr(self, 'budget', None) is None:
+            return Decimal('0')
+        return sum((Decimal(item['cny']) for key, item in self.ledger().items() if not key.startswith('deepseek')),
+                   Decimal('0'))
+
     def spent(self):
         if getattr(self, 'budget', None) is None:
             return Decimal('0')

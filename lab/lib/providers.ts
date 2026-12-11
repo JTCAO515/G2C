@@ -4,7 +4,7 @@ import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { createOpenAI } from '@ai-sdk/openai';
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 import type { JSONValue, LanguageModel } from 'ai';
-import { GEMINI_ARGON, GEMINI_CARBON, QWEN_FLASH, canAnswer, canJudge } from './model-policy.ts';
+import { GEMINI_ARGON, GEMINI_CARBON, QWEN_FLASH, REPORT_REVIEWERS, canAnswer, canAuthor, canJudge } from './model-policy.ts';
 
 export type ProviderId = 'dashscope' | 'deepseek' | 'anthropic' | 'volcengine' | 'zhipu' | 'openai' | 'google' | 'hunyuan' | 'moonshot';
 
@@ -135,9 +135,10 @@ function key(p: Provider): string | undefined {
 
 export const ACTIVE_PROVIDERS: readonly ProviderId[] = ['deepseek', 'anthropic', 'dashscope', 'openai'];
 
+/** In some role on the line-up: answering, judging, writing (questions, prompts, reports) or reviewing reports. */
 export function modelAllowed(model: string): boolean {
   const { provider, id } = splitModel(model);
-  return !!id && !!provider && (canAnswer(model) || canJudge(model));
+  return !!id && !!provider && (canAnswer(model) || canJudge(model) || canAuthor(model) || REPORT_REVIEWERS.includes(model));
 }
 
 export function providerReady(model: string): boolean {

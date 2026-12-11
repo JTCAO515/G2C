@@ -18,7 +18,7 @@ const DEEPSEEK = 'https://api-docs.deepseek.com/api/list-models/';
 export const MODEL_CATALOG: readonly Entry[] = [
   { model: PRODUCTION_MODEL, name: 'DeepSeek V4.1 Flash', use: '唯一答题模型（现役，思考 low）', depth: 'low', docs: DEEPSEEK },
   { model: CLAUDE_SONNET, name: 'Claude Sonnet 5.5', use: '评委、出题、提示词和 Harness 分析', depth: 'medium', docs: 'https://platform.claude.com/docs/en/about-claude/models/overview' },
-  { model: QWEN_MAX, name: '千问 4 Max', use: '评委、出题、提示词和 Harness 分析', depth: 'off', docs: QWEN },
+  { model: QWEN_MAX, name: '千问 4 Max', use: '出题、提示词和 Harness 分析（不当评委）', depth: 'off', docs: QWEN },
   { model: GPT_SOL, name: 'GPT-6.2 Sol', use: '评委（只打分和写优化答案）', depth: 'low', docs: 'https://developers.openai.com/api/docs/models/gpt-6.2-sol' },
 ];
 

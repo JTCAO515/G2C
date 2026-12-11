@@ -112,6 +112,44 @@ struct LioCopyTests {
         }
     }
 
+    /// The chat review consent notice (#2790) is reviewed wording, bound to a text version, and has to say that chats
+    /// are read ("读取"). Only these four exact clauses are set aside, only in that file; the next test fails when one
+    /// of them is gone or appears a different number of times, so the list cannot outlive the wording.
+    private static let chatReviewFile = "LioChatReviewConsent.swift"
+    private static let chatReviewPhrases = [
+        "只有你同意后，我们才会读取你的对话": 1,
+        "不同意的，我们不读取你的对话": 1,
+        "未同意：我们不会读取你的对话。": 1,
+        "已撤回：从下一次抽取起不再读取你的对话。": 1,
+    ]
+
+    private func withoutChatReviewPhrases(_ literal: String, in fileName: String) -> String {
+        guard fileName == Self.chatReviewFile else { return literal }
+        return Self.chatReviewPhrases.keys.reduce(literal) { $0.replacingOccurrences(of: $1, with: " ") }
+    }
+
+    @Test func chatReviewSetsAsideOnlyItsFourClauses() throws {
+        let vocabulary = try NSRegularExpression(pattern: banned, options: [.caseInsensitive])
+        func flagged(_ text: String, in fileName: String = Self.chatReviewFile) -> Bool {
+            let shown = withoutChatReviewPhrases(text, in: fileName)
+            return vocabulary.firstMatch(in: shown, range: NSRange(shown.startIndex..., in: shown)) != nil
+        }
+        let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/CJLioUser/" + Self.chatReviewFile)
+        let source = try String(contentsOf: file, encoding: .utf8)
+        #expect(Self.chatReviewPhrases.count == 4)
+        for (phrase, count) in Self.chatReviewPhrases {
+            #expect(source.components(separatedBy: phrase).count - 1 == count, "\(phrase) no longer appears \(count) time(s)")
+            #expect(!flagged(phrase))
+            // The same clause in any other file is still caught, and so is a real hit next to it.
+            #expect(flagged(phrase, in: "LioHome.swift"), "\(phrase)")
+            #expect(flagged(phrase + "查询结果"), "\(phrase)")
+        }
+        for sample in ["读取结果", "我们会读取你的对话", "原操作"] {
+            #expect(flagged(sample), "\(sample)")
+        }
+    }
+
     @Test func userCopyHasZeroBackendTerms() throws {
         let shell = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
@@ -144,7 +182,8 @@ struct LioCopyTests {
             return literals.matches(in: text, range: NSRange(text.startIndex..., in: text)).compactMap { match in
                 guard let span = Range(match.range, in: text) else { return nil }
                 let literal = String(text[span])
-                guard !isBareURL(literal), vocabulary.firstMatch(in: literal, range: NSRange(literal.startIndex..., in: literal)) != nil else {
+                let shown = withoutChatReviewPhrases(literal, in: file.lastPathComponent)
+                guard !isBareURL(literal), vocabulary.firstMatch(in: shown, range: NSRange(shown.startIndex..., in: shown)) != nil else {
                     return nil
                 }
                 let line = text[..<span.lowerBound].filter { $0 == "\n" }.count + 1

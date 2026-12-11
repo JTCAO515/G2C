@@ -924,6 +924,15 @@ def group_lio_memory_consent():
 GROUPS.update(lio_memory_consent=group_lio_memory_consent)
 
 
+def group_lio_chat_review_consent():
+    # #2790: the account's append-only chat review consent record and the export's read on restricted PG.
+    return _fresh_runtime_check('lio_chat_review_consent',55897,'cj2790_consent',
+        f'/tmp/cj2790-consent-{os.getpid()}','backend/cj_api/tests/lio_chat_review_consent_pg.py')
+
+
+GROUPS.update(lio_chat_review_consent=group_lio_chat_review_consent)
+
+
 def group_trip_autosave():
     # #1994 (ADR-0012): item origin, tombstones, Lio write comparison and undo window on restricted PG.
     return _fresh_runtime_check('trip_autosave',55888,'cj1994_autosave',
@@ -1110,7 +1119,7 @@ MINUTES = {
     'message_source': 0.3, 'hk_cloud_rehearsal': 0.3, 'feasibility_runtime': 0.3,
     'background_limits': 0.3, 'runtime_fixture_boundary': 0.2, 'memory_payload': 0.2,
     'local_budget_exit': 0.2, 'domain_runners': 0.2, 'deploy_recovery': 0.2,
-    'background_jobs': 0.2, 'lio_chip': 0.8, 'lio_memory_consent': 0.4,
+    'background_jobs': 0.2, 'lio_chip': 0.8, 'lio_memory_consent': 0.4, 'lio_chat_review_consent': 0.4,
     # #2360: not yet measured on CI; taken from the CI-measured siblings that run the same
     # harnesses (lio_exploration_rich_selection / _rich_selection_undo). Refresh from CI.
     'lio_rich_publication': 3.4, 'lio_rich_cards': 3.4, 'lio_rich_undo': 1.6,

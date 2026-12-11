@@ -1,6 +1,7 @@
 // Who may do what (JT, 2026-12-07): DeepSeek Flash answers, Claude and Qwen 4 Max judge, write questions, propose
 // prompts and analyse. JT 2026-12-10: Claude Sonnet 5.5 replaces Claude Opus 5.5, and GPT-6.2 Sol joins as a third
-// judge (judging only). Every other model stays in the history but is never called again.
+// judge (judging only). JT 2026-12-11: Qwen no longer judges; it still writes questions, prompts and reports.
+// Every other model stays in the history but is never called again.
 export const DEEPSEEK_FLASH = 'deepseek/deepseek-flash';
 export const QWEN_MAX = 'dashscope/qwen4-max';
 export const CLAUDE_SONNET = 'anthropic/claude-sonnet-5-5';
@@ -16,10 +17,11 @@ export const GEMINI_ARGON = 'google/gemini-4-argon';
 export const DEEPSEEK_PRO = 'deepseek/deepseek-v4-pro';
 
 export const ANSWER_MODELS: readonly string[] = [DEEPSEEK_FLASH];
-export const JUDGE_MODELS: readonly string[] = [CLAUDE_SONNET, QWEN_MAX, GPT_SOL];
-// Controlled harness comparisons need Qwen and at least one more judge on both answers of a pair. Qwen judged every
-// comparison round before 12-10 (with Opus) and after (with Sonnet and Sol), so running experiments keep their pairs.
-export const COMPARISON_JURY: readonly string[] = [QWEN_MAX];
+export const JUDGE_MODELS: readonly string[] = [CLAUDE_SONNET, GPT_SOL];
+// Controlled harness comparisons need at least two judges who scored both answers of a pair. No one judge sat on every
+// era (Opus + Qwen until 12-10, Sonnet + Qwen + Sol on 12-10, Sonnet + Sol since 12-11), so no judge is required by
+// name: each pair is compared within its own round, and older pairs of running experiments still count.
+export const COMPARISON_JURY: readonly string[] = [];
 export const COMPARISON_MIN_JUDGES = 2;
 /** The judges of a controlled comparison round, or null when the comparison jury cannot be seated. */
 export function comparisonJudges(eligible: readonly string[]): string[] | null {
@@ -29,7 +31,7 @@ export function comparisonJudges(eligible: readonly string[]): string[] | null {
 export const AUTHOR_MODELS: readonly string[] = [CLAUDE_SONNET, QWEN_MAX];
 export const REPORT_REVIEWERS: readonly string[] = [CLAUDE_SONNET, QWEN_MAX];
 // A new value resets the judge and author lists saved in the settings to the ones above.
-export const EVALUATOR_POLICY = 'sonnet-qwen-sol-v1';
+export const EVALUATOR_POLICY = 'sonnet-sol-v1';
 export const BENCHMARK_VERSION = 'three-model-g2c-v1';
 
 export const canAnswer = (model: string) => ANSWER_MODELS.includes(model);

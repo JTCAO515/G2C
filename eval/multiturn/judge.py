@@ -128,7 +128,9 @@ VENDORS = {
     # 可选（optional）：JT 12-09 定 Anthropic 评测 Key 稍后给，没有 g2c-anthropic-eval 时跳过、写进报告，不报错
     'claude': dict(kind='anthropic', keychain='g2c-anthropic-eval', default='claude-opus-5-5', abroad=True,
                    optional=True,
-                   prices={'claude-opus-5-5': (4 * USD_CNY, 20 * USD_CNY)}),
+                   # 同一页 “Claude Sonnet 5.5 | $2 / MTok | … | $10 / MTok”（2026-12-11 读取，总控 1230）
+                   prices={'claude-opus-5-5': (4 * USD_CNY, 20 * USD_CNY),
+                           'claude-sonnet-5-5': (2 * USD_CNY, 10 * USD_CNY)}),
     # 出处：OpenAI 官方价格页和型号页（2026-12-10 读取）https://developers.openai.com/api/docs/pricing 、
     # https://developers.openai.com/api/docs/models/gpt-6.2-sol 。默认用“日常工作首选”的 gpt-6.2-sol；旗舰 gpt-6.2-astra 可用
     # --judge-model 指定。输入按 30 分钟缓存写入价（$2.5 / $10，高于基础输入 $2 / $8）保守计，缓存读取不打折；
