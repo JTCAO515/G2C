@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, CLAUDE_SONNET, COMPARISON_JURY, GEMINI_ARGON, GEMINI_CARBON, GPT_ASTRA, GPT_SOL, JUDGE_MODELS, comparisonJudges, QWEN_MAX, REPORT_REVIEWERS, modelRole, permitted } from '../lib/model-policy.ts';
-import { arkEndpoints, googleThinkingLevel, languageModel, modelAllowed, providerReady, thinkingFields, thinkingMode } from '../lib/providers.ts';
+import { ACTIVE_PROVIDERS, arkEndpoints, googleThinkingLevel, languageModel, modelAllowed, providerReady, thinkingFields, thinkingMode } from '../lib/providers.ts';
 
 test('ARK_ENDPOINTS maps model names to endpoints', () => {
   assert.deepEqual(arkEndpoints(''), {});
@@ -37,8 +37,9 @@ test('models that left the line-up on 2026-12-07 cannot be called; Claude goes t
     assert.equal(modelAllowed(model), false, model);
   }
   assert.equal(modelAllowed(CLAUDE_SONNET), true);
-  // Qwen no longer judges (12-11) but still writes questions, prompts and reports, so it stays callable.
-  assert.equal(modelAllowed(QWEN_MAX), true);
+  // 12-11 (JT): the lab drops Aliyun entirely; Qwen holds no role and cannot be called.
+  assert.equal(modelAllowed(QWEN_MAX), false);
+  assert.ok(!ACTIVE_PROVIDERS.includes('dashscope'));
   assert.equal(modelAllowed('deepseek/deepseek-flash'), true);
   assert.throws(() => languageModel(CLAUDE_SONNET, false), /anthropic-ai\/sdk/);
   assert.deepEqual(thinkingFields('hunyuan', false, 'off'), { reasoning_effort: 'no_think' });
@@ -72,11 +73,11 @@ test('the thinking mode label says what the provider really does', () => {
   assert.equal(thinkingMode('zhipu/glm-5.3', false, null), '默认思考（关不掉）');
 });
 
-test('Sonnet 5.5 and GPT-6.2 Sol judge; Sonnet and Qwen 4 Max author; Qwen no longer judges; Opus, Astra and Gemini are out', () => {
+test('Sonnet 5.5 and GPT-6.2 Sol judge; Sonnet alone authors and reviews reports; Qwen, Opus, Astra and Gemini are out', () => {
   for (const purpose of ['generate', 'reflect', 'analyze', 'synthesize']) {
     assert.equal(modelRole(purpose), 'author');
     assert.ok(permitted(CLAUDE_SONNET, modelRole(purpose)));
-    assert.ok(permitted(QWEN_MAX, modelRole(purpose)));
+    assert.equal(permitted(QWEN_MAX, modelRole(purpose)), false);
     assert.equal(permitted(GEMINI_CARBON, modelRole(purpose)), false);
     assert.equal(permitted(GPT_SOL, modelRole(purpose)), false);
     assert.equal(permitted(CLAUDE_OPUS, modelRole(purpose)), false);
@@ -97,6 +98,8 @@ test('Sonnet 5.5 and GPT-6.2 Sol judge; Sonnet and Qwen 4 Max author; Qwen no lo
   assert.equal(comparisonJudges([QWEN_MAX, CLAUDE_OPUS]), null);
   assert.equal(modelRole('distill'), 'answer');
   assert.equal(permitted(GEMINI_ARGON, 'judge'), false);
-  assert.ok(permitted(CLAUDE_SONNET, 'report_review') && permitted(QWEN_MAX, 'report_review'));
+  assert.ok(permitted(CLAUDE_SONNET, 'report_review'));
+  assert.equal(permitted(QWEN_MAX, 'report_review'), false);
+  assert.deepEqual([...AUTHOR_MODELS], [CLAUDE_SONNET]);
   assert.equal(googleThinkingLevel(GEMINI_CARBON, 'off'), 'low');
 });

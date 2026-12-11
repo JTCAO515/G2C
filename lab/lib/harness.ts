@@ -545,7 +545,7 @@ export async function synthesize(settings: Settings, id: string): Promise<string
     if (model && failures.length + 1 <= SYNTH_ATTEMPTS) {
       // Keep the analysts' drafts: the next harness run tries another synthesizer, or lists the proposals as they are.
       await q(`update harness_reports set synth_errors = $2::jsonb where id = $1`, [id, json([...failures, { model, error: message }])]);
-      await logEvent('harness', `harness 报告 ${id}：汇总模型 ${model} 失败（${message.slice(0, 120)}），下次运行换一个模型`, id);
+      await logEvent('harness', `harness 报告 ${id}：汇总模型 ${model} 失败（${message.slice(0, 120)}），下次运行重试`, id);
       return `汇总失败，下次运行重试：${message}`;
     }
     await q(`update harness_reports set status = 'failed', error = $2, finished_at = now() where id = $1`, [id, message]);

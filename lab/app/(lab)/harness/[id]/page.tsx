@@ -69,7 +69,7 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
       )}
 
       {report.evidence?.review && <section className="card matrix-example">
-        <h2>独立报告评审</h2>
+        <h2>报告评审</h2>
         <div className="small muted">{report.evidence.review.model} · {report.evidence.review.status === 'reviewed' ? '已取得评审回执' : '待复核'}</div>
         <p>{report.evidence.review.summary}</p>
       </section>}
