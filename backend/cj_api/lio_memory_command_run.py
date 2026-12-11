@@ -17,6 +17,12 @@ answer that listed items) and what its text was built from (`lio_context_given`:
 earlier originals read for the pause are read by code only). A later answer context then withholds a list reply once
 an item it listed is stopped, and no other command reply for that alone.
 
+#3075 (safety first, 总控 1197/1201): a message about a crisis or an emergency - any lead kind of the new chain's gate
+(`rules.about_safety`: `lio_safety_gate.recognise` and LEAD_KEYS) - is never answered here, even when its words are a
+command (the change kind takes a second clause: "更新我的记忆，我被抢了"; before this the fixed memory sentence was all it
+got). It is not carried out (nothing changed, stopped or paused), goes the ordinary way, gets no program line, and
+nothing is extracted from it for a memory suggestion. What the ordinary way says about the crisis is not decided here.
+
 Needs CJ_LIO_MEMORY_GUARD=on (as #2626 does): without the guard a health or religion item would be listed as saved, so
 with the guard off nothing is taken here and every message goes the ordinary way.
 """
@@ -49,12 +55,19 @@ def _log(binding, kind, outcome):
 def respond(worker, binding, state, text, locale):
     """The completed state of a memory command answered by the program, or None (the message goes on as before)."""
     from cj_message.lio_plan_memory import guard_enabled
-    command = rules.classify(text, locale)
+    # The words alone (safety=False): a command about a crisis or an emergency is taken out just below and logged.
+    command = rules.classify(text, locale, safety=False)
     if not guard_enabled():
         # GUARD off: nothing is taken, and no earlier pause is applied either (the two stay consistent).
         if command is not None:
             _log(binding, command.kind, 'guard_off')
         return None
+    if command is not None and rules.about_safety(text):
+        # #3075: safety first. Not carried out and not answered here; no memory suggestion is extracted from it.
+        # (An unreadable recogniser raises: the RUN fails rather than answering a crisis with a memory sentence.)
+        _log(binding, command.kind, 'safety_deferred')
+        worker.lio_no_memory_extract = binding.run_id
+        command = None
     earlier = _earlier(worker, binding, text)
     worker.lio_memory_earlier = (binding.run_id, earlier)
     if command is None:
@@ -210,6 +223,9 @@ def program_line(worker, binding, text, locale, outcome):
     hint. `outcome` is this turn's extraction outcome (None when extraction did not run)."""
     from cj_message.lio_plan_memory import guard_enabled
     if not guard_enabled():
+        return None
+    if rules.about_safety(text):
+        # #3075: an answer about a crisis or an emergency gets no memory line.
         return None
     if outcome == 'not_granted':
         from cj_api.lio_memory_gate import has_preference_cue
