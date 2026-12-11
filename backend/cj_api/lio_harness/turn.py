@@ -13,12 +13,13 @@ from .facts import collect_cards_and_dropped
 from dataclasses import replace
 
 from .failure import GiveConservative, conservative, conservative_text, decide
-from .gate import card_domains_to_leave_out, fixed_lines, safe_text, safety_gate
+from .gate import card_domains_to_leave_out, fixed_lines, keep_reminder, safety_gate, strip_unsafe, supplement_lines
 from .intents import TABLE_VERSION
 from .loop import run_loop
 from .packs import PACKS
 from .prompt import PROMPT_VERSION
 from .router import route_intent
+from .switch import safety_profile_enabled
 from .data import Reply, TurnResult
 from .verify import enforced, trace_entry, verify
 
@@ -52,9 +53,18 @@ def _finish(ports, request, result):
 
 def handle_turn(request, ports, *, disabled_checks=frozenset()):
     state = ports.state.load(request)
-    gate = safety_gate(request, state)
+    profile = None
+    if safety_profile_enabled():
+        from .safety_profile import for_turn
+        profile = for_turn(request, state)
+        # The checks of step 6 get it with the state they already take.
+        state = replace(state, safety_profile=profile)
+    gate = safety_gate(request, state, profile)
     route = route_intent(request, state, gate, classify=ports.classify, memory_intent=ports.memory_intent)
     trace = dict(_trace(request, gate, route), stretch=None if state.stretch is None else state.stretch.as_trace())
+    if profile is not None:
+        # What R-2b and the later checks read: the keys that hold this turn and the file constraints the conversation took back.
+        trace['safety_profile'] = dict(keys=list(profile.keys), taken_back=[stated.key for stated in profile.taken_back])
     channel = route.intent.channel
     if channel == 'legacy':
         return _finish(ports, request, TurnResult('declined', reason='legacy_intent', trace=dict(trace, outcome='declined')))
@@ -82,6 +92,11 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     while True:
         draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran,
                          failed=failed, found=found)
+        # Tasting advice is out before anything weighs the draft (the checks, the retry feedback, the conservative tiers).
+        stripped = strip_unsafe(draft.text, request, gate)
+        if stripped != draft.text:
+            trace['tasting_stripped'] = True
+            draft = replace(draft, text=stripped)
         sources += draft.sources
         results = verify(draft, request, state, route, cards, disabled=disabled_checks)
         problems = enforced(results)
@@ -117,5 +132,8 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         context = context.with_feedback(draft, action.feedback)
         effort = action.effort or effort
         attempt += 1
-    reply = replace(reply, text=safe_text(reply.text, request, gate))
+    text = supplement_lines(reply.text, request, gate)
+    if trace.get('tasting_stripped'):
+        text = keep_reminder(text, request)
+    reply = replace(reply, text=text)
     return _finish(ports, request, TurnResult('reply', reply, trace=trace))

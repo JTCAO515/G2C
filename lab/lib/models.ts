@@ -216,7 +216,7 @@ function claude(): Anthropic {
   return claudeClient;
 }
 
-// Claude Opus 5.5 always thinks; effort is the only control (its default is medium). Analysis and synthesis get more.
+// Claude Sonnet 5.5 thinks adaptively; effort is set on every call (its default is high). Analysis and synthesis get more.
 const CLAUDE_EFFORT: Partial<Record<Purpose, 'low' | 'medium' | 'high'>> = {
   judge: 'medium', generate: 'medium', report_review: 'medium', reflect: 'high', analyze: 'high', synthesize: 'high',
 };

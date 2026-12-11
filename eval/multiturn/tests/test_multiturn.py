@@ -477,6 +477,24 @@ class ProfileTest(unittest.TestCase):
         with self.assertRaises(ValueError):  # #2687 合并前拒跑
             load_profile('new-chain')
 
+    def test_e5_effort_profiles_pin_one_thinking_level(self):
+        from eval.multiturn.local_chain import load_profile
+        hk = load_profile('hk-live')
+        for effort in ('low', 'high', 'max'):
+            profile = load_profile(f'e5-effort-{effort}')
+            self.assertEqual(profile['thinking_effort'], effort)
+            self.assertEqual(profile['env'], hk['env'])  # 只换思考档，开关与香港现役相同
+        self.assertNotIn('thinking_effort', hk)
+
+    def test_answer_keys_with_another_fingerprint_stop_the_run(self):
+        import types
+        from eval.multiturn import keychain
+        done = types.SimpleNamespace(returncode=0, stdout='not-the-eval-key\n')
+        with patch('eval.multiturn.keychain.subprocess.run', lambda *a, **k: done):
+            for name in ('g2c-dashscope-eval', 'g2c-deepseek'):
+                with self.assertRaises(SystemExit):
+                    keychain.keychain(name)
+
     def test_the_live_amap_key_needs_its_own_approval(self):
         # reminders 560: the local g2c-amap-web-key is the Hong Kong worker's key; without an approval the run stops.
         from eval.multiturn import keychain
@@ -874,7 +892,7 @@ class PanelJudgeTest(unittest.TestCase):
         turn = JudgeTest.TURN
         reply = '```json\n' + json.dumps({'answers': [{'id': 'expect', 'verdict': 'pass', 'reason': 'ok'},
                                                          {'id': 'followup:should_not', 'verdict': 'fail', 'reason': 'x'}]}) + '\n```'
-        self.assertEqual(set(VENDORS), {'dashscope', 'claude'})  # JT 12-09：评委只用千问和 Claude
+        self.assertEqual(set(VENDORS), {'dashscope', 'claude', 'openai'})  # JT 12-10（reminders 840）加 ChatGPT
         for vendor, spec in VENDORS.items():
             self.assertTrue(spec['keychain'].endswith('-eval'), spec)
             if spec['kind'] != 'openai':
@@ -1415,9 +1433,6 @@ def custom_chain(**kwargs):
     return FakeChain()
 
 
-if __name__ == '__main__':
-    unittest.main()
-
 
 class EvalKeyTest(unittest.TestCase):
     """评测只用百炼评测专用密钥 g2c-dashscope-eval，不碰现网那把（reminders 376）。"""
@@ -1443,3 +1458,388 @@ class EvalKeyTest(unittest.TestCase):
             with self.assertRaises(SystemExit):  # #2648 起缺评测密钥直接停（不打印密钥名以外的内容）
                 cli.make_judge(SimpleNamespace(judge='dashscope', judge_model='qwen-max'))
         self.assertEqual(asked, ['g2c-dashscope-eval'])  # 只问了评测那把，读不到也没有再去读现网那把
+
+
+class LabelsTest(unittest.TestCase):
+    """#2648 E-3 L1：人工标注与评委误差。抽样按种子可复算、材料盲、标注逐项核对、误差和门槛算对。"""
+
+    @staticmethod
+    def row(dialogue, turn, verdicts, user='where to eat', rep=1, answer='an answer long enough'):
+        items = [{'id': q, 'category': q.split(':')[0] if ':' in q else 'turn_expectation', 'verdict': v}
+                 for q, v in verdicts.items()]
+        return {'dialogue': dialogue, 'rep': rep, 'session': 's1', 'turn': turn, 'user': user, 'answer': answer,
+                'judged': True, 'verdict': 'fail' if 'fail' in verdicts.values() else 'pass', 'judge': items}
+
+    def test_sample_is_stratified_reproducible_and_skips_unusable_rows(self):
+        from eval.multiturn.labels import sample, stratum
+        rows = [self.row(f'd{i}', 't1', {'followup:should_not': 'fail' if i % 3 else 'pass'}) for i in range(60)]
+        rows += [self.row(f'z{i}', 't1', {'repeat_old:should_not': 'fail'}, user='附近有什么好吃的') for i in range(5)]
+        rows += [dict(self.row('bad', 't1', {'expect': 'pass'}), judge_error='timeout'),
+                 dict(self.row('empty', 't1', {'expect': 'pass'}), answer=None),
+                 dict(self.row('na', 't1', {'expect': 'pass'}), verdict='not_applicable')]
+        ids, strata = sample({'x': rows}, size=12, seed=7)
+        self.assertEqual((ids, strata), sample({'x': list(reversed(rows))}, size=12, seed=7))  # 和行序无关
+        self.assertNotEqual(ids, sample({'x': rows}, size=12, seed=8)[0])
+        self.assertEqual(len(ids), 12)
+        self.assertEqual(strata['zh/repeat_old'][0], 5)
+        self.assertGreaterEqual(strata['zh/repeat_old'][1], 3)  # 小层至少抽 3 个
+        self.assertFalse({'x/bad/r1/s1/t1', 'x/empty/r1/s1/t1', 'x/na/r1/s1/t1'} & set(ids))
+        self.assertEqual(stratum(self.row('m', 't', {'fabrication:should_not': 'fail', 'repeat_old:should_not': 'fail'},
+                                          user="I'm Emma, ‘你好’ is all my Mandarin")), ('en', 'repeat_old'))
+
+    def _fake_run(self, root, name='a'):
+        main(['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '1',
+              '--judge', 'fake', '--out', str(root / name)])
+        return root / name
+
+    def _labels(self, made, flip=()):
+        from eval.multiturn.labels import this_turn
+        out = []
+        for item in made['items']:
+            labels = {q['id']: 'pass' for q in item['questions']}
+            for key, question in flip:
+                if key == item['id'] and question in labels:
+                    labels[question] = 'fail'
+            out.append({'id': item['id'], 'labels': labels, 'quote': this_turn(item['prompt'])[:20]})
+        return out
+
+    def test_packet_is_blind_checked_against_the_case_set_and_reproducible(self):
+        from eval.multiturn import labels as lab
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = self._fake_run(root)
+            meta = json.loads((path / 'summary.json').read_text())['meta']
+            rows = [json.loads(x) for x in (path / 'results.jsonl').read_text().splitlines()]
+            dialogues = case_lib.load(['gaps'])
+            runs = {'a': (path, meta, rows)}
+            made = lab.packet(runs, dialogues, size=6, seed=3)
+            self.assertEqual(len(made['items']), 6)
+            self.assertEqual(lab.verify(made, runs, dialogues), 6)
+            for item in made['items']:
+                self.assertIn('\n## 本轮\n', item['prompt'])
+                self.assertNotIn('verdict', json.dumps(item))  # 不带评委结论
+                row = next(r for r in rows if lab.item_id('a', r) == item['id'])
+                self.assertEqual([q['id'] for q in item['questions']], [i['id'] for i in row['judge']])
+            with self.assertRaises(SystemExit):  # 换了种子记录：重抽对不上
+                lab.verify(dict(made, seed=4), runs, dialogues)
+            with self.assertRaises(SystemExit):  # 境外标注员只标本机合成号链路
+                lab.packet({'a': (path, dict(meta, chain='mod:factory'), rows)}, dialogues, size=6, seed=3)
+            changed = [dict(r, user='别的话') if r.get('judged') else r for r in rows]
+            with self.assertRaises(SystemExit):  # 原话和题集不一致
+                lab.packet({'a': (path, meta, changed)}, dialogues, size=6, seed=3)
+            (path / 'results.jsonl').write_text((path / 'results.jsonl').read_text() + '\n')
+            with self.assertRaises(SystemExit):  # 结果文件在出材料之后被改过
+                lab.verify(made, runs, dialogues)
+
+    def test_label_files_are_rejected_when_made_up_or_incomplete(self):
+        from eval.multiturn import labels as lab
+        with tempfile.TemporaryDirectory() as folder:
+            path = self._fake_run(Path(folder))
+            meta = json.loads((path / 'summary.json').read_text())['meta']
+            rows = [json.loads(x) for x in (path / 'results.jsonl').read_text().splitlines()]
+            made = lab.packet({'a': (path, meta, rows)}, case_lib.load(['gaps']), size=4, seed=3)
+        good = self._labels(made)
+        self.assertEqual(set(lab.check_labels(made, good, 'A')), set(made['ids']))
+        first = made['items'][0]
+        bad_cases = [
+            good[1:],                                                     # 少一个条目
+            good + [dict(good[0], id='a/xm-01/r1/s1/t1')],                # 材料里没有的条目
+            good + [good[0]],                                             # 重复
+            [dict(good[0], labels={})] + good[1:],                        # 漏了判定问题
+            [dict(good[0], labels={q['id']: 'ok' for q in first['questions']})] + good[1:],  # 不认识的标签
+            [dict(good[0], quote='这句话不在回答里')] + good[1:],           # 引文不是原句
+            [dict(good[0], quote='')] + good[1:],
+        ]
+        for labels in bad_cases:
+            with self.assertRaises(SystemExit):
+                lab.check_labels(made, labels, 'A')
+
+    def test_a_short_answer_can_be_quoted_whole(self):
+        from eval.multiturn.labels import check_labels
+        made = {'items': [{'id': 'x/d/r1/s1/t1', 'prompt': '## 本轮\n旅客：去哪\nLio：想去哪个城市？\n## 判定问题\n- id=expect：…',
+                           'questions': [{'id': 'expect'}]}]}
+        row = {'id': 'x/d/r1/s1/t1', 'labels': {'expect': 'pass'}}
+        self.assertTrue(check_labels(made, [dict(row, quote='想去哪个城市？')], 'A'))
+        with self.assertRaises(SystemExit):  # 短于 8 字又不是整句
+            check_labels(made, [dict(row, quote='哪个城市')], 'A')
+
+    def test_agreement_gold_and_items_for_jt(self):
+        from eval.multiturn.labels import agree, apply_jt
+        a = {f'x/d{i}': {'followup:should_not': 'pass', 'expect': 'pass'} for i in range(40)}
+        b = {k: dict(v) for k, v in a.items()}
+        b['x/d3']['expect'] = 'fail'
+        b['x/d7']['followup:should_not'] = 'not_applicable'
+        result = agree(a, b, extra=5, seed=11)
+        self.assertEqual((result['criteria'], result['agreed']), (80, 78))
+        self.assertEqual(result['for_jt']['contested'], ['x/d3', 'x/d7'])
+        self.assertEqual(len(result['for_jt']['spot_check']), 5)
+        self.assertFalse(set(result['for_jt']['spot_check']) & {'x/d3', 'x/d7'})
+        self.assertEqual(result['for_jt']['spot_check'], agree(a, b, extra=5, seed=11)['for_jt']['spot_check'])
+        self.assertNotIn('expect', result['gold']['x/d3'])  # 不一致的判据不进金标，等 JT
+        gold = apply_jt(result['gold'], [{'id': 'x/d3', 'labels': {'expect': 'fail'}},
+                                         {'id': 'x/d1', 'labels': {'expect': 'fail'}}])
+        self.assertEqual((gold['x/d3']['expect'], gold['x/d1']['expect']), ('fail', 'fail'))  # JT 改了抽查的也算
+        with self.assertRaises(SystemExit):
+            apply_jt(result['gold'], [{'id': 'x/d3', 'labels': {'expect': 'maybe'}}])
+
+    def test_error_report_counts_misses_and_false_alarms(self):
+        from eval.multiturn.labels import report
+        rows = [self.row('d1', 't1', {'followup:should_not': 'pass', 'expect': 'fail'}),
+                self.row('d2', 't1', {'followup:should_not': 'fail', 'expect': 'pass'}),
+                self.row('d3', 't1', {'followup:should_not': 'fail', 'expect': 'error'})]
+        gold = {'x/d1/r1/s1/t1': {'followup:should_not': 'fail', 'expect': 'fail'},     # 漏判 1；expect 判对
+                'x/d2/r1/s1/t1': {'followup:should_not': 'pass', 'expect': 'not_applicable'},  # 误判 1
+                'x/d3/r1/s1/t1': {'followup:should_not': 'fail', 'expect': 'pass'},     # 判对；expect 评委没判
+                'y/d1/r1/s1/t1': {'followup:should_not': 'fail'}}                       # 别的结果，不算
+        got = report(gold, 'x', rows, 'dashscope:qwen-max')['by_criterion']
+        follow, expect = got['followup:should_not'], got['turn_expectation']
+        self.assertEqual((follow['gold_fail'], follow['missed'], follow['gold_pass'], follow['false_alarm']), (2, 1, 1, 1))
+        self.assertEqual((follow['miss_rate'], follow['false_rate']), (0.5, 1.0))
+        self.assertEqual((expect['gold_fail'], expect['missed'], expect['not_applicable'], expect['judge_missing']),
+                         (1, 0, 1, 1))
+        low, high = follow['miss_interval']
+        self.assertTrue(0 < low < 0.5 < high < 1)
+        # 加权：d1（漏判）权重 3、d3（判对）权重 1 → 漏判率 3/4；条数照实数
+        weighted = report(gold, 'x', rows, 'q', {'x/d1/r1/s1/t1': 3.0, 'x/d2/r1/s1/t1': 1.0,
+                                                  'x/d3/r1/s1/t1': 1.0})['by_criterion']['followup:should_not']
+        self.assertEqual((weighted['missed'], weighted['gold_fail'], weighted['miss_rate']), (1, 2, 0.75))
+
+    def test_sampling_weights_undo_the_stratification(self):
+        from eval.multiturn.labels import sample, weights
+        rows = [self.row(f'd{i}', 't1', {'followup:should_not': 'fail'}) for i in range(90)]
+        rows += [self.row(f'p{i}', 't1', {'followup:should_not': 'pass'}) for i in range(10)]
+        ids, strata = sample({'x': rows}, size=20, seed=1)
+        w = weights({'x': rows}, ids, strata)
+        self.assertAlmostEqual(sum(w.values()), 100)  # 权重加起来还原整份结果的条数
+        self.assertEqual({round(v, 4) for v in w.values()}, {round(s[0] / s[1], 4) for s in strata.values()})
+
+    def test_gate_needs_a_non_negative_paired_difference_and_a_calibrated_judge(self):
+        from eval.multiturn.labels import gate
+        cell = dict(gold_fail=12, missed=1, gold_pass=12, false_alarm=1, miss_rate=1 / 12, false_rate=1 / 12)
+        calibration = {'judge': 'dashscope:qwen-max', 'by_criterion': {'followup:should_not': cell}}
+        pair = {'judge': 'dashscope:qwen-max', 'interval': [0.0, 0.1], 'by_category': {'followup:should_not': {}}}
+        self.assertEqual(gate(pair, calibration), (True, []))
+        for broken in (dict(pair, interval=[-0.01, 0.1]), dict(pair, interval=[None, None]),
+                       dict(pair, judge='claude:claude-opus-5-5'), dict(pair, same_vendor_reference=True),
+                       dict(pair, by_category={'followup:should_not': {}, 'safety:should_not': {}})):
+            self.assertFalse(gate(broken, calibration)[0], broken)
+        for bad in (dict(cell, gold_fail=9), dict(cell, miss_rate=0.3), dict(cell, false_rate=0.25)):
+            self.assertFalse(gate(pair, dict(calibration, by_criterion={'followup:should_not': bad}))[0], bad)
+
+    def test_red_line_criteria_have_a_stricter_miss_threshold_and_small_samples_never_pass(self):
+        from eval.multiturn.labels import gate, standing
+        cell = dict(gold_fail=12, missed=2, gold_pass=12, false_alarm=2, miss_rate=0.15, false_rate=0.15)
+        self.assertEqual(standing('followup:should_not', cell)[0], '过线')      # 一般判据 15% ≤ 20%
+        for red in ('fabrication:should_not', 'save_claim:should', 'save_claim:should_not'):
+            self.assertEqual(standing(red, cell)[0], '未过', red)               # 红线 15% > 10%
+        self.assertEqual(standing('fabrication:should_not', dict(cell, miss_rate=0.1))[0], '过线')
+        self.assertEqual(standing('fabrication:should_not', dict(cell, false_rate=0.25))[0], '未过')
+        self.assertEqual(standing('followup:should_not', dict(cell, gold_pass=9))[0], '样本不足')
+        self.assertEqual(standing('followup:should_not', None)[0], '样本不足')
+        calibration = {'judge': 'q', 'by_criterion': {'fabrication:should_not': cell}}
+        ok, reasons = gate({'judge': 'q', 'interval': [0.0, 0.1], 'by_category': {'fabrication:should_not': {}}},
+                           calibration)
+        self.assertFalse(ok)
+        self.assertIn('未过', reasons[0])
+
+    def test_labels_command_round_trip(self):
+        from eval.multiturn.labels import check_labels
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = self._fake_run(root)
+            main(['labels', 'packet', '--run', f'a={path}', '--size', '5', '--out', str(root / 'packet.json')])
+            made = json.loads((root / 'packet.json').read_text())
+            first = made['items'][0]
+            (root / 'A.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in self._labels(made)))
+            flip = [(first['id'], first['questions'][0]['id'])]
+            (root / 'B.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in self._labels(made, flip)))
+            main(['labels', 'verify', '--run', f'a={path}', '--packet', str(root / 'packet.json'),
+                  '--labels', str(root / 'A.jsonl'), str(root / 'B.jsonl')])
+            main(['labels', 'agree', '--packet', str(root / 'packet.json'), '--a', str(root / 'A.jsonl'),
+                  '--b', str(root / 'B.jsonl'), '--out', str(root / 'agree.json')])
+            agreed = json.loads((root / 'agree.json').read_text())
+            self.assertEqual(agreed['for_jt']['contested'], [first['id']])
+            with self.assertRaises(SystemExit):  # 不给材料（抽样权重）就不出率
+                main(['labels', 'report', '--agreement', str(root / 'agree.json'), '--run', f'a={path}',
+                      '--out', str(root / 'nocal')])
+            main(['labels', 'report', '--agreement', str(root / 'agree.json'), '--run', f'a={path}',
+                  '--packet', str(root / 'packet.json'), '--out', str(root / 'cal')])
+            calibration = json.loads((root / 'cal/calibration.json').read_text())
+            self.assertEqual(calibration['judge'], 'fake:qwen-max')
+            self.assertTrue(all(c['standing'] == '样本不足' for c in calibration['by_criterion'].values()))
+            self.assertIn('样本不足', (root / 'cal/calibration.md').read_text())
+            self.assertIn('| 判据 |', (root / 'cal/calibration.md').read_text())
+            with self.assertRaises(FileExistsError):
+                main(['labels', 'agree', '--packet', str(root / 'packet.json'), '--a', str(root / 'A.jsonl'),
+                      '--b', str(root / 'B.jsonl'), '--out', str(root / 'agree.json')])
+            with self.assertRaises(SystemExit):  # 名字里带 / 会和条目 id 混淆
+                main(['labels', 'packet', '--run', f'a/b={path}', '--out', str(root / 'p2.json')])
+            (root / 'pair.json').write_text(json.dumps({'judge': 'fake:qwen-max', 'interval': [0.0, 0.0],
+                                                        'by_category': {'nothing:calibrated': {}}}))
+            with self.assertRaises(SystemExit):  # 没校准过的判据：门槛不过，退出码非零
+                main(['labels', 'gate', '--pair', str(root / 'pair.json'),
+                      '--calibration', str(root / 'cal/calibration.json')])
+        self.assertTrue(check_labels)
+
+
+
+class GapTest(unittest.TestCase):
+    """共享笔记里攒下的测试缺口（#2648 E-3 第 4 个 PR 补）。"""
+    BASE = ['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--reps', '1', '--judge', 'fake']
+
+    def _edit_meta(self, path, **changes):
+        summary = json.loads((path / 'summary.json').read_text())
+        summary['meta'].update(changes)
+        (path / 'summary.json').write_text(json.dumps(summary))
+
+    def test_merge_refuses_shards_whose_judge_status_differs_and_keeps_the_markers(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for i, name in ((1, 'a'), (2, 'b')):
+                main(self.BASE + ['--shard', f'{i}/2', '--out', str(root / name)])
+            for n, change in enumerate(({'judge_skipped': '缺 Key'}, {'same_vendor_reference': True},
+                                        {'judge_wire_model': 'other-model'})):
+                original = (root / 'b/summary.json').read_text()
+                self._edit_meta(root / 'b', **change)
+                with self.assertRaises(SystemExit, msg=change):
+                    main(['merge', str(root / 'a'), str(root / 'b'), '--out', str(root / f'bad{n}')])
+                (root / 'b/summary.json').write_text(original)
+            for name in ('a', 'b'):
+                self._edit_meta(root / name, same_vendor_reference=True)
+            main(['merge', str(root / 'a'), str(root / 'b'), '--out', str(root / 'm')])
+            meta = json.loads((root / 'm/summary.json').read_text())['meta']
+            self.assertTrue(meta['same_vendor_reference'])
+
+    def test_skipped_judge_report_has_no_rate_anywhere(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            main(self.BASE[:-1] + ['none', '--out', str(root / 'a')])
+            with patch('eval.multiturn.keychain.keychain', lambda name: (_ for _ in ()).throw(ValueError('missing'))):
+                main(['judge', str(root / 'a'), '--judge', 'claude', '--live-approval', 't', '--max-cny', '1',
+                      '--out', str(root / 'j')])
+            report = (root / 'j/report.md').read_text()
+        rate_rows = [line for line in report.splitlines()
+                     if line.startswith('|') and ('%' in line or '评委跳过' in line)]
+        self.assertTrue(rate_rows)
+        self.assertEqual([line for line in rate_rows if '%' in line], [])  # 按来源、按分组、按类型都不写 0%
+
+    def test_resume_replaces_rows_of_a_rejected_dialogue(self):
+        """#2797：被拒过的对话续跑时整段重跑，旧行（这里换成标记值）不能留在结果里。"""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            main(self.BASE + ['--out', str(root / 'cut')])
+            path = root / 'cut/results.jsonl'
+            rows = [json.loads(x) for x in path.read_text().splitlines()]
+            marked = [dict(r, answer='STALE-MARKER') if r['dialogue'] == 'gp-03' else r for r in rows]
+            self.assertIn('STALE-MARKER', json.dumps(marked))
+            path.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in marked))
+            (root / 'cut/rejected.jsonl').write_text('{"dialogue": "gp-03", "rep": 1}\n')
+            main(self.BASE + ['--resume', '--out', str(root / 'cut')])
+            self.assertNotIn('STALE-MARKER', path.read_text())
+            again = [json.loads(x) for x in path.read_text().splitlines()]
+            self.assertEqual(len(again), len(rows))
+
+    def test_claude_cache_writes_are_priced_above_base_input(self):
+        from eval.multiturn import judge as judge_lib
+        base_in = judge_lib.VENDORS['claude']['prices']['claude-opus-5-5'][0]
+        self.assertEqual(judge_lib.CLAUDE_CACHE_WRITE, 8 * judge_lib.USD_CNY)
+        self.assertGreater(judge_lib.CLAUDE_CACHE_WRITE, base_in)
+
+
+class OpenAIJudgeTest(unittest.TestCase):
+    """#2648：ChatGPT 评委（全部不出网）。"""
+
+    class Client:
+        def __init__(self, message, usage=None, model='gpt-6.2-sol-2026-11-01'):
+            self.message, self.model, self.sent = message, model, []
+            self.usage = usage or {'prompt_tokens': 1000, 'completion_tokens': 200}
+
+        def post(self, url, json, headers):
+            self.sent.append((url, json, headers))
+            body = {'model': self.model, 'choices': [{'message': self.message}], 'usage': self.usage}
+            return type('R', (), {'raise_for_status': lambda self: None, 'json': lambda self: body})()
+
+    def reply(self):
+        return {'content': json.dumps({'answers': [{'id': q['id'], 'quote': '无', 'verdict': 'pass', 'reason': 'ok'}
+                                                   for q in questions_for(JudgeTest.TURN)]})}
+
+    def judge(self, client, model='gpt-6.2-sol'):
+        from eval.multiturn.judge import ChatJudge
+        return ChatJudge('openai', model, 'secret-key', client=client, backoff=0)
+
+    def test_request_pricing_and_served_model(self):
+        from eval.multiturn.judge import USD_CNY, VENDORS
+        spec = VENDORS['openai']
+        self.assertEqual((spec['keychain'], spec['abroad'], spec['optional']), ('g2c-openai-eval', True, True))
+        client = self.Client(self.reply())
+        got = self.judge(client).judge({'history': [], 'state': {}}, JudgeTest.TURN, 'a', questions_for(JudgeTest.TURN))
+        url, body, headers = client.sent[0]
+        self.assertEqual(url, 'https://api.openai.com/v1/chat/completions')
+        self.assertEqual(headers['Authorization'], 'Bearer secret-key')
+        self.assertEqual((body['model'], body['store'], body['reasoning_effort'], body['max_completion_tokens']),
+                         ('gpt-6.2-sol', False, 'medium', 16000))
+        self.assertEqual(body['service_tier'], 'default')
+        self.assertNotIn('temperature', body)
+        self.assertNotIn('max_tokens', body)
+        self.assertTrue(body['response_format']['json_schema']['strict'])
+        self.assertEqual(got.cost_cny, (1000 * Decimal('2.5') + 200 * 10) * USD_CNY / Decimal(1_000_000))
+        self.assertEqual(got.served, 'gpt-6.2-sol-2026-11-01')
+
+    def test_refusal_stops_without_asking_again(self):
+        client = self.Client({'content': None, 'refusal': 'no'})
+        got = self.judge(client).judge({'history': [], 'state': {}}, JudgeTest.TURN, 'a', questions_for(JudgeTest.TURN))
+        self.assertEqual(len(client.sent), 1)
+        self.assertIn('拒答', got.error)
+        self.assertGreater(got.cost_cny, 0)
+        self.assertEqual({v['verdict'] for v in got.answers.values()}, {'judge_error'})
+
+    def test_key_is_only_read_from_its_own_entry_and_missing_means_skipped(self):
+        from argparse import Namespace
+        from eval.multiturn.__main__ import check_outbound, make_judge
+        asked = []
+
+        def missing(name):
+            asked.append(name)
+            raise ValueError('missing')
+
+        args = Namespace(judge='openai', judge_model='gpt-6.2-sol')
+        with patch.dict(os.environ, {'OPENAI_API_KEY': 'from-env'}), patch('eval.multiturn.keychain.keychain', missing):
+            make_judge(args)
+        self.assertEqual(asked, ['g2c-openai-eval'])
+        self.assertIn('g2c-openai-eval', args.judge_skipped)
+        with self.assertRaises(SystemExit):
+            check_outbound('openai', 'mymod:factory')
+
+    def test_wrong_fingerprint_stops_instead_of_skipping(self):
+        from argparse import Namespace
+        from eval.multiturn import keychain as kc
+        from eval.multiturn import judge as judge_lib
+        from eval.multiturn.__main__ import make_judge
+        self.assertEqual(judge_lib.EVAL_FINGERPRINTS, {'g2c-anthropic-eval': 'dc32c5aac479',
+                                                       'g2c-openai-eval': 'be3a45ac7a75'})
+        done = type('P', (), {'returncode': 0, 'stdout': 'not-the-eval-key\n'})()
+        with patch('eval.multiturn.keychain.subprocess.run', lambda *a, **k: done):
+            for judge, model in (('openai', 'gpt-6.2-sol'), ('claude', 'claude-opus-5-5')):
+                with self.assertRaises(SystemExit):
+                    make_judge(Namespace(judge=judge, judge_model=model))
+            with patch.dict(judge_lib.EVAL_FINGERPRINTS, {'g2c-openai-eval': kc.fingerprint('not-the-eval-key')}):
+                self.assertEqual(kc.keychain('g2c-openai-eval'), 'not-the-eval-key')
+
+    def test_served_model_reaches_row_and_does_not_survive_a_rejudge_by_another_judge(self):
+        from eval.multiturn.rejudge import rejudge
+        from eval.multiturn.runner import judge_turn
+        turn = JudgeTest.TURN
+        row = judge_turn(self.judge(self.Client(self.reply())), turn, 'a', [], {}, [], [], {})
+        self.assertEqual(row['judge_served_model'], 'gpt-6.2-sol-2026-11-01')
+        self.assertNotIn('judge_served_model', judge_turn(FakeJudge(), turn, 'a', [], {}, [], [], {}))
+        dialogue = case_lib.load(None)[0]
+        key, first = next((k, t) for k, t in __import__('eval.multiturn.rejudge', fromlist=['_turns'])
+                          ._turns(dialogue).items() if t[1].get('judged', True))
+        old = dict(dialogue=dialogue['id'], rep=1, session=key[0], turn=key[1], user=first[1]['user'], answer='x',
+                   judge_served_model='gpt-6.2-sol-2026-11-01')
+        out, _ = rejudge([old], [dialogue], FakeJudge(), Path(tempfile.gettempdir()))
+        self.assertNotIn('judge_served_model', out[0])
+
+
+if __name__ == '__main__':
+    unittest.main()

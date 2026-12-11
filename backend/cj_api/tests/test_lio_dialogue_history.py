@@ -227,12 +227,12 @@ class NationalAnswerContext(unittest.TestCase):
 
     def test_off_and_unlisted_accounts_keep_the_old_context_byte_for_byte(self):
         planner = self.planner(self.texts, self.refs)
-        with clean_env(CJ_LIO_ASSISTANT_CONTEXT='0'):
+        with clean_env():
             before = planner.readonly_answer_context(self.binding(), list(self.messages))
         self.assertEqual(before[0], [self.messages[0], dict(role='user', content='成都三天怎么玩'),
                                      dict(role='user', content='第二天呢'), self.messages[1]])
         for env in ({history.SWITCH: '0', history.SUBJECTS: 'all'}, on(['someone-else']), {history.SWITCH: 'yes'}):
-            with self.subTest(env=env), clean_env(CJ_LIO_ASSISTANT_CONTEXT='0', **env), \
+            with self.subTest(env=env), clean_env(**env), \
                     patch('cj_api.lio_dialogue_history.read_answers') as reader:
                 after = planner.readonly_answer_context(self.binding(), list(self.messages))
             reader.assert_not_called()
@@ -240,7 +240,7 @@ class NationalAnswerContext(unittest.TestCase):
 
     def test_on_alternates_with_the_same_originals_and_refs(self):
         planner = self.planner(self.texts, self.refs)
-        with clean_env(CJ_LIO_ASSISTANT_CONTEXT='0'):
+        with clean_env():
             _, off_refs = planner.readonly_answer_context(self.binding(), list(self.messages))
         with clean_env(**on()), patch('cj_api.lio_dialogue_history.read_answers',
                                       return_value=({'m1': '第一天看熊猫'}, set())) as reader:
@@ -253,16 +253,14 @@ class NationalAnswerContext(unittest.TestCase):
                                     dict(role='user', content='第二天呢'), dict(role='assistant', content='（这一轮没有给出回答）'),
                                     self.messages[1]])
 
-    def test_on_takes_the_place_of_the_old_assistant_context_and_a_read_failure_keeps_the_old_context(self):
+    def test_a_read_failure_keeps_the_switch_off_context(self):
         from psycopg import errors
         planner = self.planner(self.texts, self.refs, locale='en')
-        with clean_env(CJ_LIO_ASSISTANT_CONTEXT='0'):
+        with clean_env():
             before, _ = planner.readonly_answer_context(self.binding(), list(self.messages))
-        with clean_env(CJ_LIO_ASSISTANT_CONTEXT='1', **on()), \
-                patch('cj_api.lio_dialogue_history.read_answers', side_effect=errors.InsufficientPrivilege('x')), \
-                patch('cj_api.local_lio_national.read_replies') as old:
+        with clean_env(**on()), \
+                patch('cj_api.lio_dialogue_history.read_answers', side_effect=errors.InsufficientPrivilege('x')):
             after, _ = planner.readonly_answer_context(self.binding(), list(self.messages))
-        old.assert_not_called()
         self.assertEqual(after, before)
 
     def test_a_standalone_question_still_keeps_no_earlier_words(self):

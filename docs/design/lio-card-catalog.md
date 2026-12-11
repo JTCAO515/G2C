@@ -52,9 +52,9 @@
 
 `masked` 会遮掉三类信息：5 位以上的数字串（护照号、订单号等）、邮箱、7 位以上的电话号码。
 
-保守回答走 ask_card 档时，正文会写「下面这张卡可以给工作人员看」，所以旅客发的任何消息都不能让询问卡被丢掉。`original` 因此只查遮挡，别的都不查；`zh`、`gloss` 由代码从固定表里取，测试逐条核对固定表都能通过。测试还拿各种消息跑 `ask_card`：5 万字的长消息、CRLF 换行、全角空格、NBSP、ZWJ 组合 emoji、tag 旗帜、零宽字符、BOM、未分配码位、全角护照号、双向控制符，全部通过检查。
+保守回答选 ask_card 档，就是为了给旅客一张询问卡，所以旅客发的任何消息都不能让询问卡被丢掉。正文（`failure.ASK_LEAD`）不指着卡片说话，只告诉旅客自己可以怎么问身边的人，所以在不显示卡片的旧版 App 上也读得通。`original` 因此只查遮挡，别的都不查；`zh`、`gloss` 由代码从固定表里取，测试逐条核对固定表都能通过。测试还拿各种消息跑 `ask_card`：5 万字的长消息、CRLF 换行、全角空格、NBSP、ZWJ 组合 emoji、tag 旗帜、零宽字符、BOM、未分配码位、全角护照号、双向控制符，全部通过检查。
 
-万一询问卡还是被丢了，正文里的那句提示就会对不上。处理办法是让 `failure.conservative` 在选 ask_card 档之前先调 `cards.check`，查不过就退到下一档。这一步属于 M4M5 的 failure.py，已转给 M4M5。
+万一询问卡还是被丢了，正文仍然通顺，只是旅客少了这张卡。处理办法是让 `failure.conservative` 在选 ask_card 档之前先调 `cards.check`，查不过就退到下一档。这一步属于 M4M5 的 failure.py，已转给 M4M5。
 
 ### 给司机看 `driver`
 
@@ -74,6 +74,10 @@
 | `title` | 是 | 单行，≤80 | 来源名称，按外链样式显示（瓷青色） |
 | `url` | 是 | ≤500 | 不直接显示，点击打开 |
 | `observed_at` | 是 | `YYYY-MM-DD`，必须是真实存在的日期，年份在 2000–2099 | 「核对于 12月1日」 |
+| `publisher` | 是 | 单行，≤60 | 发布机构，如「国家移民管理局」 |
+| `published_on` | 是 | 同 `observed_at` | 「发布于 2024年12月17日」 |
+
+`publisher`、`published_on` 是 U-3（#2838）要的，在 cards.1 还没有上线时加入，版本号不变（停点 6，总控 969 批准）。依据：构建 61 和香港现役用的源 `64d6a23a` 里没有 `lio_harness`，也没有 App 的卡片解码；main 上 source 卡也还没有生成方。从 rich.2 上线起，再改字段就要升 `cards.2`。两项缺一，`cards.check` 就不放行这张卡，不靠生成方自觉。
 
 `url` 的要求：
 - 只接受 `https://`；
@@ -118,31 +122,31 @@
 - turn.py 里保守回答那一处调用会把 `trace` 传进来。
 - 检查只看卡片自身的数据，不看开关，不读数据库。
 
-## 5. 线上格式和 App（后续 PR）
+## 5. 线上格式（LIO-answer-rich.2）
 
-本 PR 不改任何线上格式：旧 App、旧服务端收到的字节都不变。
+契约：`contracts/message/LIO-ANSWER-RICH-V2.md`。要点：
 
-线上格式要等两件事：
-- 接线 M-7（#2687）把新链路的 `Reply.cards` 送进 RUN；
-- 下一版 `LIO-answer-rich` 占用一个 contracts 名额（红线：契约）。
+- **写入**：宿主在回答的来源之后、文字之前，写一条 `effect_committed`，值是 `cards.effect(reply.cards)`，即 `lio_show:{"cards":[…],"version":"cards.1"}`。没有卡片就不写。
+  - 键排序、紧凑分隔、非 ASCII 原样写；可选字段没有值就省掉，不写 `null`。
+  - 每个效果最多 8192 字节。唯一没有长度上限的字段是询问卡的 `original`（旅客原话），超出时省掉它，所以效果总能写下。
+  - `original` 里的控制字符（包括 NUL）会被 JSON 转义成 `\u0000` 这样的 ASCII。接线 PR 要核对：RUN 效果如果存在 PG 的 jsonb 里，jsonb 不收 `\u0000`，要先处理。
+  - 孤立代理字符没法按 UTF-8 写出：`failure.ask_card` 先把它换成 U+FFFD；仍带着它的卡，在写入和读出时都按 `character` 丢掉。
+- **读出**：时间线取最后一条 `lio_show:`，用 `cards.wire(value)` 按本次读出时的目录逐张再查一遍：不合格的单张丢掉，同种第二张和超过上限的丢掉。整段读不出、版本不是 `cards.1`，或者一张都不剩，就不带卡片。
+- **给 App**：只有声明 `accepts=LIO-answer-rich.2` 的轮询，`completed` 且正文非空的行上才有 `rich.show`。不声明或声明旧值的，拿到的行和今天逐字节相同。
+- **兼容**：旧服务端对 rich.2 回 400，App 退回 rich.1 重读同一页。
 
-做法参考 #2409：服务端先上线，App 再声明支持。卡片字段按本目录原样上线，Schema 也直接搬过去用。
-
-App 这边：
+App 这边（UI-1）：
 - 每种卡片一个原生视图，复用 R1 组件和 `lioTypeface`；
 - 不认识的类型直接忽略；
 - 中英文、浅色深色、最大辅助字号下都要有截图。
 
-接线时还要注意：
-- `failure.masked` 漏遮夹着 NBSP、全角空格、零宽字符、横线变体的号码，以及非 ASCII 数字写的号码。这是询问卡上的隐私问题，原样印给陌生人看，接线前必须由 M4M5 修好（另开票）。
-- `original` 可能带 NUL，写进 PG 的 jsonb 前要处理。
-- 值为 None 的可选字段，线上格式里要省掉，不要写成 `null`。
-
-接线时，M4M5 的 `Ports.shows_cards` 要改成 True。验证方法：名单账号触发一次 ask_card 档的保守回答，确认文字和卡片都能看到。
+接线时，M4M5 的 `Ports.shows_cards` 要改成 True，三处「the card below」的注释也一起改。验证方法：名单账号触发一次 ask_card 档的保守回答，确认文字和卡片都能看到。
 
 ## 6. 验收进度（#2836）
 
 - [x] 目录文档和 JSON Schema，每种卡片都附了例子（本 PR）
 - [x] 服务端校验：每种卡片都有「数据坏了退回纯文字」的测试（本 PR）
-- [ ] App：每种卡片的截图，以及「未知类型被忽略」的测试（等线上格式）
+- [x] 线上格式：契约 LIO-answer-rich.2、`cards.effect` / `cards.wire` 和测试
+- [ ] App：四种卡片的原生视图（`LioCatalogCards.swift`）、读取与「未知类型被忽略」测试、中英文/深浅色/最大字号截图测试已有；声明 rich.2、解码 `rich.show`、回退 rich.1 由 UI-1 做
+- [ ] 服务端：宿主写 `lio_show:`、时间线读出 `rich.show`、接受 rich.2 的声明（M 线下一个 PR）
 - [ ] 回归集抽查：能做成卡片的内容不再写成段落（等接线和 M-5 的结构检查）

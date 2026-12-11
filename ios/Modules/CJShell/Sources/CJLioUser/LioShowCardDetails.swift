@@ -1,7 +1,7 @@
 import Foundation
 
 /// Details the traveller typed once and needs again (JT, 2026-11-25): the booking name, allergies, the usual
-/// medicine, pharmacy conditions, spice and the usual currency. Kept on this device in the account's folder only,
+/// medicine, pharmacy conditions, spice, the usual currency, and halal or vegetarian (#2853). Kept on this device in the account's folder only,
 /// never uploaded or logged, cleared from the cards page or when the account is removed.
 /// Situational details (symptoms, amounts, places, times) and the hotel (Back to Hotel keeps it) are not kept.
 struct LioShowCardDetails: Codable, Equatable, Sendable {
@@ -15,6 +15,13 @@ struct LioShowCardDetails: Codable, Equatable, Sendable {
     var currency = LioExchangeCurrency.usd
     /// Added after the first version; optional so files written before it still read.
     var wallet: LioPaymentWallet?
+    /// #2853: halal and vegetarian, by `LioDietaryNeed` raw value. Kept as text so a value this version does not
+    /// know is skipped rather than making the whole file unreadable; optional so older files still read.
+    /// Religion is a private category (659): it stays in this file and on the cards shown to staff.
+    var diet: [String]?
+
+    /// The diets the show cards and the menu keep in step (#2853). Allergies sync through `foodAllergies`.
+    static let keptDiets: [LioDietaryNeed] = [.halal, .vegetarian]
 
     init() {}
 
@@ -28,6 +35,42 @@ struct LioShowCardDetails: Codable, Equatable, Sendable {
         spice = input.spice
         currency = input.currency
         wallet = input.wallet
+        let diet = Self.keptDiets.filter(input.diet.contains).map(\.rawValue)
+        self.diet = diet.isEmpty ? nil : diet
+    }
+
+    /// What the cards page saves (#2853): the fields it changed since `baseline` (what it last read or saved) win;
+    /// everything else comes from `saved`, the file as it is now, so allergies or diets the menu page ticked
+    /// meanwhile are not undone. Lists merge item by item.
+    func merged(onto saved: Self, since baseline: Self) -> Self {
+        var result = saved
+        if bookingName != baseline.bookingName { result.bookingName = bookingName }
+        if medicineName != baseline.medicineName { result.medicineName = medicineName }
+        if childAge != baseline.childAge { result.childAge = childAge }
+        if spice != baseline.spice { result.spice = spice }
+        if currency != baseline.currency { result.currency = currency }
+        if wallet != baseline.wallet { result.wallet = wallet }
+        result.drugAllergies = Self.merge(saved.drugAllergies, baseline.drugAllergies, drugAllergies)
+        result.foodAllergies = Self.merge(saved.foodAllergies, baseline.foodAllergies, foodAllergies)
+        result.conditions = Self.merge(saved.conditions, baseline.conditions, conditions)
+        let diet = Self.merge(saved.diet ?? [], baseline.diet ?? [], self.diet ?? [])
+        result.diet = diet.isEmpty ? nil : diet
+        // Back through the input, for the same order and cleaning as every other save.
+        var input = LioShowCardInput()
+        result.apply(to: &input)
+        return Self(input)
+    }
+
+    private static func merge<Item: Hashable>(_ saved: [Item], _ baseline: [Item], _ mine: [Item]) -> [Item] {
+        let added = Set(mine).subtracting(baseline)
+        let removed = Set(baseline).subtracting(mine)
+        let kept = saved.filter { !removed.contains($0) }
+        return kept + mine.filter { added.contains($0) && !kept.contains($0) }
+    }
+
+    /// The kept diets, known values only.
+    var dietNeeds: Set<LioDietaryNeed> {
+        Set((diet ?? []).compactMap(LioDietaryNeed.init(rawValue:)).filter(Self.keptDiets.contains))
     }
 
     /// Replaces the remembered fields; everything else on the input stays as it is.
@@ -41,6 +84,7 @@ struct LioShowCardDetails: Codable, Equatable, Sendable {
         input.spice = spice
         input.currency = currency
         input.wallet = wallet
+        input.diet = dietNeeds
     }
 }
 
