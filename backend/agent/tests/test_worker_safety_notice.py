@@ -79,3 +79,29 @@ def test_what_the_old_rules_lead_on_is_still_the_safety_first_turn(locale):
                              planning=dispatch(old, lambda run, text, original: None))
     assert_led(text, locale)
     assert old.executed == [] and edit.executed == []
+
+
+# --- review 7 (comment 7611890147) ----------------------------------------------------------------------------------
+
+@pytest.mark.parametrize('streamed', ['', 'PART'])
+def test_a_complete_unsettled_answer_is_shown_after_the_noticed_lines(streamed):
+    """B2: the worker wrote the reviewed lines first; the settled answer is compared with them in front."""
+    import os
+    from unittest.mock import patch
+    from cj_message.lio_context import UNSETTLED_VISIBLE_ANSWER, LioOriginal
+    from cj_run.core import Service
+    from cj_run.fixture import MemoryRepository
+    from cj_agent.worker import RunWorker
+    from test_worker_cancel import Drafts
+    from test_worker_safety_first import BINDING, Messages, Unsettled
+    from test_worker_safety_lines import Planning
+    for switch, want in (({}, ANSWER), (FIRST, opening('zh') + '\n\n' + ANSWER)):
+        runs = Service(MemoryRepository(), lambda _: True)
+        tools = Unsettled(streamed and ANSWER[:2], ANSWER)
+        worker = RunWorker(scope='scope', messages=Messages(NOTICED['zh']), runs=runs, provider=None, tools=tools,
+                           drafts=Drafts(), lio_original=lambda binding: LioOriginal('zh', None), lio_planning=Planning(()))
+        with patch.dict(os.environ, switch):
+            worker.process()
+        state = runs.snapshot(BINDING)
+        assert state.status == 'unknown' and state.text == want, switch
+        assert UNSETTLED_VISIBLE_ANSWER in state.effects

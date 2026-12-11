@@ -112,5 +112,31 @@ class Memory(unittest.TestCase):
         self.assertIn('ok', said)
 
 
+
+class MemoryCommands(unittest.TestCase):
+    """Review 7, B1: a memory command only #3079's patterns lead on is still a memory command, as on main."""
+    TEXTS = ('修改我的偏好 我晕车晕得站不稳', '记住我快不行了')
+
+    def test_it_is_not_about_safety_for_the_memory_rules(self):
+        from cj_message.lio_memory_commands import about_safety, classify
+        for text in self.TEXTS:
+            with self.subTest(text):
+                self.assertTrue(notice(text)[1], text)
+                self.assertFalse(about_safety(text))
+                if classify(text, 'zh', safety=False) is not None:
+                    self.assertIsNotNone(classify(text, 'zh'))
+        self.assertTrue(about_safety('把我的记忆改成我不想活了'))
+
+    def test_the_remember_command_extracts_nothing_on_a_noticed_turn(self):
+        from cj_api import lio_memory_command_run as commands
+        called = []
+        worker = SimpleNamespace(lio_memory=SimpleNamespace(extract=lambda worker, binding: called.append(1) or (lambda: None)),
+                                 lio_no_memory_extract='run-1')
+        binding = SimpleNamespace(run_id='run-1', scope='s')
+        with mock.patch.object(commands, '_consent_state', lambda worker, binding: True):
+            self.assertEqual(commands._remember(worker, binding, '记住我喜欢爬山'), ('not_saved', None))
+        self.assertEqual(called, [])
+
+
 if __name__ == '__main__':
     unittest.main()

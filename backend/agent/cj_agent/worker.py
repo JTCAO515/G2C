@@ -673,6 +673,7 @@ class RunWorker:
         # branch answers, by the new chain's gate rule. On a match no program (edit, memory command, planning) answers.
         # Every traveler message, not only Lio ones: a scoped trip edit (MESSAGE-send.4) has no Lio original (P4 review).
         safety_kinds = notice_kinds = ()
+        notice_text = ''  # #3089 step 1: the reviewed lines the worker wrote first, for a complete answer settled later
         from cj_api.lio_safety_first import enabled as safety_first_enabled, kinds as safety_first_kinds, noticed
         safety_first_on = safety_first_enabled()
         # #3089 step 1 (coordinator 1274): what only #3079's patterns find leads, but every program still answers; with the
@@ -703,7 +704,8 @@ class RunWorker:
             self.lio_no_memory_extract = binding.run_id
             logging.getLogger('cj_usage.audit').info('LIO_SAFETY_NOTICE run_id=%s kinds=%s', binding.run_id, ','.join(sorted(set(notice_kinds))))
             if lines:
-                state = self._event(binding, state, 'text_delta', lines.strip() + '\n\n')
+                notice_text = lines.strip() + '\n\n'
+                state = self._event(binding, state, 'text_delta', notice_text)
                 self.lio_notice_led = binding.run_id
         from cj_memory.given import mask_enabled
         if mask_enabled():
@@ -1000,6 +1002,8 @@ class RunWorker:
             # #3076: under a safety lead the visible reply is the lead, a blank line, the answer.
             if safety_lead:
                 complete_answer = safety_lead + '\n\n' + complete_answer
+            # #3089 step 1: the reviewed lines the worker wrote first are part of what was published (#3080 review 7).
+            complete_answer = notice_text + complete_answer
             # Streaming may already have published a prefix of the original.
             if complete_answer.startswith(state.text):
                 suffix = complete_answer[len(state.text):]
