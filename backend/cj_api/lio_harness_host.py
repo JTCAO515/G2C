@@ -394,6 +394,13 @@ class HarnessDispatch:
         worker then leads with the reviewed lines itself and the ordinary answer follows."""
         if not self._enabled(binding.scope):
             return None
+        if self._mask is not None:
+            # The new chain recognises the masked text: when masking hides what the worker found, its gate would not lead,
+            # so the worker leads instead (#3078 review).
+            from .lio_safety_gate import LEAD_KEYS, recognise
+            if not LEAD_KEYS.intersection(recognise(self._mask(text))):
+                self._log(binding, 'declined:safety_masked', None)
+                return None
         run, result = self._new_chain(worker, binding, state, text, original)
         return None if result is None else run.state
 

@@ -698,9 +698,10 @@ class RunWorker:
             from cj_message.lio_context import answer_locale
             locale = answer_locale(text, locale)
             original = replace(original, locale=locale)
-        if self.runtime_reflection is not None and not safety_kinds:  # #3076: covered too
+        if self.runtime_reflection is not None:
             reflection=self.runtime_reflection(binding)
-            if reflection is not None:
+            # #3076: still asked (its own checks stop a RUN), but on a match its reflection does not answer.
+            if reflection is not None and not safety_kinds:
                 if command['creation_intent']!='none':
                     raise BudgetUnknown('reflection cannot carry a publication intent')
                 return self._reflect_runtime(receipt,binding,state,reflection)
@@ -711,7 +712,7 @@ class RunWorker:
             self.lio_memory_status = None
             wrapper=_EditMemoryProvider if self.edit_publisher is not None else _MemoryProvider
             self.provider = wrapper(self.provider, self.memory_run)
-        if self.needs_lease is not None and command['creation_intent'] == 'consider_trip':
+        if self.needs_lease is not None and command['creation_intent'] == 'consider_trip' and not safety_kinds:
             with self.needs_lease(binding) as check_needs:
                 check_needs()
         if safety_kinds:
@@ -728,6 +729,7 @@ class RunWorker:
         proposal_id = None
         buffer = ''
         fact_urls = None
+        safety_lead = ''
         phase='answer_preparation'
         try:
             from cj_message.lio_context import LioCitation, LioDestination, LioDestinationUnclear, LioFollowups, LioLayout, LioToolProgress, answer_prompt
@@ -762,7 +764,6 @@ class RunWorker:
                 if planning is not None:
                     return self._finish(receipt, planning)
                 state=self.runs.snapshot(binding)
-            safety_lead = ''
             if safety_kinds:
                 # #3076: the reviewed lines first, before any model call, as the gate's fixed channel leads its answer.
                 from cj_api.lio_safety_first import lead as safety_first_lead
@@ -926,7 +927,8 @@ class RunWorker:
                     raise
                 except Exception as error:
                     logging.getLogger('cj_usage.audit').info('LIO_CONTEXT_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
-            if split_layout and state.text.strip() and self.lio_memory is not None and hasattr(self.lio_memory, 'consent_prompt'):
+            if (split_layout and state.text.strip() and self.lio_memory is not None and hasattr(self.lio_memory, 'consent_prompt')
+                    and not safety_kinds):  # #3076: no "may Lio remember" marker under a safety lead
                 # #1999 (M-1): the one-time "may Lio remember your preferences?" marker; code only, no model, nothing stored
                 # about the preference. A failure here never touches the answer.
                 try:
@@ -937,7 +939,7 @@ class RunWorker:
                     raise
                 except Exception as error:
                     logging.getLogger('cj_usage.audit').info('LIO_MEMORY_PROMPT_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
-            if self.drafts is not None and command['creation_intent'] == 'consider_trip':
+            if self.drafts is not None and command['creation_intent'] == 'consider_trip' and not safety_kinds:  # #3076: no proposal
                 phase='draft'
                 state, proposal_id = self._draft(binding, state, text, stored)
             phase='memory_extract'
@@ -973,6 +975,9 @@ class RunWorker:
             if fact_urls is not None and fact_urls.active:
                 complete_answer = fact_urls.fix_whole(complete_answer)
                 fact_urls.log()
+            # #3076: under a safety lead the visible reply is the lead, a blank line, the answer.
+            if safety_lead:
+                complete_answer = safety_lead + '\n\n' + complete_answer
             # Streaming may already have published a prefix of the original.
             if complete_answer.startswith(state.text):
                 suffix = complete_answer[len(state.text):]

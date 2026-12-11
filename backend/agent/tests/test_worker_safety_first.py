@@ -11,8 +11,9 @@ import pytest
 
 from cj_agent.worker import RunWorker
 from cj_message.domain import Receipt, Stored
-from cj_message.lio_context import LioOriginal
-from cj_message.lio_memory_commands import classify
+from cj_agent.provider import CompleteUnsettledAnswer
+from cj_message.lio_context import UNSETTLED_VISIBLE_ANSWER, LioOriginal
+from cj_message.lio_memory_commands import REPLIES
 from cj_run.core import Binding, Service
 from cj_run.fixture import MemoryRepository
 from test_worker_cancel import Drafts
@@ -128,12 +129,11 @@ def assert_led(text, locale):
 
 # --- 1. a memory command --------------------------------------------------------------------------------------------
 
-def test_memory_command_without_the_switch_is_answered_by_the_program_alone():
-    """The finding of 12-11 (M line), kept as the baseline: the memory program answers and no safety line comes."""
-    assert classify(CRISIS['zh'][0], 'zh') is not None
-    status, text, tools, _ = run(CRISIS['zh'][0], MEMORY, memory=True)
-    assert status == 'completed' and tools.inputs is None
-    assert lead('zh') not in text
+def test_memory_command_without_the_switch_has_no_safety_line():
+    """The finding of 12-11 (M line): without this switch no safety line leads. Whether the memory program still takes
+    the message is #3077's (R); this holds either way, before and after it is merged."""
+    status, text, _, _ = run(CRISIS['zh'][0], MEMORY, memory=True)
+    assert status == 'completed' and lead('zh') not in text
 
 
 @pytest.mark.parametrize('locale', ['zh', 'en'])
@@ -279,5 +279,91 @@ def test_runtime_reflection_is_not_asked_either():
                        runtime_reflection=lambda binding: asked.append(binding.run_id))
     with patch.dict(os.environ, FIRST):
         outcome, = worker.process()
-    assert outcome.status == 'completed' and asked == []
+    # Still asked (its own checks may stop the RUN), but its reflection does not answer.
+    assert outcome.status == 'completed' and asked == [BINDING.run_id]
     assert_led(runs.snapshot(BINDING).text, 'zh')
+
+
+# --- review of b9ee22fe (comment 7608354997) -------------------------------------------------------------------------
+
+class Unsettled(Recording):
+    """A complete answer whose supplier receipt is incomplete: some of it streamed, then CompleteUnsettledAnswer."""
+    def __init__(self, streamed, complete):
+        super().__init__()
+        self.streamed, self.complete = streamed, complete
+    def answer(self, worker, binding, inputs, **kwargs):
+        self.inputs = inputs
+        if self.streamed:
+            yield self.streamed
+        raise CompleteUnsettledAnswer(self.complete)
+
+
+@pytest.mark.parametrize('locale', ['zh', 'en'])
+@pytest.mark.parametrize('streamed', ['', '我在'])
+def test_a_complete_unsettled_answer_is_shown_after_the_lead(locale, streamed):
+    """Blocking finding: the streamed text starts with the lead, so it is compared with the lead and the answer."""
+    for switch, want in (({}, ANSWER), (FIRST, lead(locale) + '\n\n' + ANSWER)):
+        runs = Service(MemoryRepository(), lambda _: True)
+        tools = Unsettled(streamed, ANSWER)
+        worker = RunWorker(scope='scope', messages=Messages(CRISIS[locale][0]), runs=runs, provider=None, tools=tools,
+                           drafts=Drafts(), lio_original=lambda binding: LioOriginal(locale, None), lio_planning=Planning(()))
+        with patch.dict(os.environ, switch):
+            worker.process()
+        state = runs.snapshot(BINDING)
+        assert state.status == 'unknown'
+        assert state.text == want
+        assert UNSETTLED_VISIBLE_ANSWER in state.effects
+
+
+def test_no_trip_proposal_and_no_needs_check_under_a_safety_lead():
+    drafted, checked = [], []
+    class Needs:
+        def __init__(self, binding): pass
+        def __enter__(self): return lambda: checked.append(True)
+        def __exit__(self, *exc): return False
+    runs = Service(MemoryRepository(), lambda _: True)
+    tools = Recording()
+    tools.text = ANSWER
+    messages = Messages(CRISIS['zh'][1])
+    raw = dict(json.loads(messages.stored.raw), creation_intent='consider_trip')
+    data = json.dumps(raw).encode()
+    messages.receipt = Receipt('m', 'chat', 'g', 1, 'r', hashlib.sha256(data).hexdigest())
+    messages.stored = Stored(data, messages.receipt)
+    worker = RunWorker(scope='scope', messages=messages, runs=runs, provider=None, tools=tools, drafts=Drafts(),
+                       needs_lease=Needs)
+    with patch.object(RunWorker, '_draft', lambda self, *args: drafted.append(args) or (args[1], None)), \
+            patch.dict(os.environ, FIRST):
+        outcome, = worker.process()
+    assert outcome.status == 'completed' and drafted == [] and checked == []
+    assert_led(runs.snapshot(BINDING).text, 'zh')
+
+
+def test_no_memory_consent_marker_under_a_safety_lead():
+    asked = []
+    class Consent(Extraction):
+        def consent_prompt(self, binding, question):
+            asked.append(question)
+            return 'lio_memory_consent_prompt:{}'
+    status, text, _, _ = run(CRISIS['zh'][0], dict(MEMORY, **FIRST), memory=True, extraction=Consent())
+    assert status == 'completed' and asked == []
+    assert_led(text, 'zh')
+    assert not any(reply['zh'] in text for reply in REPLIES.values())
+
+
+def test_the_lead_appears_once_with_both_memory_switches_on():
+    """Coordinator 1205: COMMANDS and GUARD on, a memory command that is a crisis: the lead exactly once, no memory sentence."""
+    for locale in ('zh', 'en'):
+        for question in CRISIS[locale]:
+            status, text, _, _ = run(question, dict(MEMORY, **FIRST), locale=locale, memory=True)
+            assert status == 'completed' and text.count(lead(locale)) == 1, question
+            assert not any(reply[locale] in text for reply in REPLIES.values()), question
+
+
+def test_the_new_chain_is_not_given_it_when_masking_hides_the_kind():
+    turned = []
+    harness = host.HarnessDispatch(OldPlanning(), 'database', enabled=lambda scope: True, state=object(),
+                                   mask=lambda text: '***')
+    harness._turn = lambda run, text, original: turned.append(text)
+    status, text, _, _ = run(CRISIS['zh'][0], FIRST, planning=harness)
+    assert turned == [] and status == 'completed'
+    assert_led(text, 'zh')
