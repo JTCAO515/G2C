@@ -133,6 +133,18 @@ def test_inventory_or_target_set_change_is_refused(texts, inventory):
     assert caught.value.reason in ('registry_gaps', 'registry_inventory_or_versions_differ')
 
 
+def test_protocol_versions_that_differ_are_refused(s20, texts, inventory):
+    # The stored and the current registry are frozen with the same cleanup protocols, or the operation is refused
+    # before anything else is compared: S21 and S20 stored, the same text, either side with one protocol less.
+    for stored, stored_inventory in ((texts[0], inventory), (s20[0], s20[1]), (texts[1], inventory)):
+        for fewer in (('CLEANUP@1.0',), ('CLEANUP@1.1',)):
+            for old, new in ((fewer, VERSIONS), (VERSIONS, fewer)):
+                with pytest.raises(tool.Refused) as caught:
+                    tool.registry_difference(freeze_controls(stored, stored_inventory, versions=old),
+                                             freeze_controls(texts[1], inventory, versions=new))
+                assert caught.value.reason == 'registry_inventory_or_versions_differ', (old, new)
+
+
 # ----------------------------------------------------------------------------- S20 (the Hong Kong operations, 12-11)
 SIGNIN_KEYS = ['cleanup_hook', 'objects', 'principal_binding', 'restore_fence', 'retention', 'sensitive_fields', 'source']
 ADDED = 'business/signin-staff-audit'
