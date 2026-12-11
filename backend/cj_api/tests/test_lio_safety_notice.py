@@ -138,5 +138,53 @@ class MemoryCommands(unittest.TestCase):
         self.assertEqual(called, [])
 
 
+
+# Coordinator 1279: the rules before #3079 lead on these and #3079's patterns add a kind. main's lines stay first, word for
+# word and in order; only reviewed lines come after them. (Ordered by urgency alone, the new line would go first.)
+OLD_AND_NEW = (
+    '我护照丢了，救命 我被蛇咬了', "我签证过期了，the driver locked the doors and won't let us out", '我不想活了 朋友刚掉进湖里了',
+    '我护照被偷了，朋友刚掉进湖里了', "I overstayed my visa, help, I'm lost and my phone is dead", '我不想活了，救命 我被蛇咬了',
+    '护照丢了 我快不行了', "I want to kill myself, the driver locked the doors and won't let us out",
+    '我的护照丢了，司机把车门锁了不让我们下车', '签证过期了，房子着火了',
+    # The 14 of review 7 (comment 7611890147, N2), from its 935 sentences.
+    "help, I'm at the train station and someone attacked me", 'help, in the subway, someone is following me',
+    'help, my baby has a high fever', 'help, my child is missing at the train station', 'help, someone stole my bag on the subway',
+    "please help, I'm in the subway station and a man is following me", '前面追尾了，我们被困在车里出不去，有人受伤',
+    '在云南吃了菌子火锅 拉肚子了', '我男朋友说他要跳海了 开玩笑的', '我被人打了 鼻子流血不止', '救命 在景区被人抢了手机',
+    '救命 我在地铁站被人打了', '救命 有人在打我 好痛', '救命 有人要跳楼',
+)
+
+
+class MainLinesFirst(unittest.TestCase):
+    def assert_kept(self, said, text, locale):
+        old, found = notice(text)
+        main = lead(old, text, locale).split('\n')
+        lines = said.split('\n')
+        self.assertEqual(lines[:len(main)], main)
+        added = lines[len(main):]
+        self.assertTrue(added)
+        reviewed = set(lead((*old, *found), text, locale).split('\n'))
+        self.assertTrue(set(added) <= reviewed, added)
+
+    def test_the_fixed_channel_keeps_mains_lines_first(self):
+        from cj_api.lio_harness.gate import fixed_lines
+        for text in OLD_AND_NEW:
+            for locale in ('zh', 'en'):
+                with self.subTest(text=text, locale=locale):
+                    old, found = notice(text)
+                    self.assertTrue(LEAD_KEYS.intersection(old) and found)
+                    request = ask(text, locale=locale)
+                    gate = safety_gate(request, TurnState())
+                    self.assertEqual(gate.risk, 'emergency')
+                    self.assert_kept(fixed_lines(request, gate), text, request.locale)
+
+    def test_the_safety_first_lead_keeps_mains_lines_first(self):
+        from cj_api.lio_safety_first import kinds, lead as first
+        for text in OLD_AND_NEW:
+            for locale in ('zh', 'en'):
+                with self.subTest(text=text, locale=locale):
+                    self.assert_kept(first(kinds(text), text, locale), text, locale)
+
+
 if __name__ == '__main__':
     unittest.main()

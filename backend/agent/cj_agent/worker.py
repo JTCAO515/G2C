@@ -952,7 +952,7 @@ class RunWorker:
                 except Exception as error:
                     logging.getLogger('cj_usage.audit').info('LIO_CONTEXT_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
             if (split_layout and state.text.strip() and self.lio_memory is not None and hasattr(self.lio_memory, 'consent_prompt')
-                    and not safety_kinds):  # #3076: no "may Lio remember" marker under a safety lead
+                    and not safety_kinds and not notice_kinds):  # #3076, #3089 step 1: no "may Lio remember" marker under a lead
                 # #1999 (M-1): the one-time "may Lio remember your preferences?" marker; code only, no model, nothing stored
                 # about the preference. A failure here never touches the answer.
                 try:

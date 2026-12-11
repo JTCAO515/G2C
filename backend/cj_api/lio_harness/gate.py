@@ -52,10 +52,11 @@ def fixed_lines(request, gate):
     gives the plain conservative answer. Lines exist in Chinese and English; any other answer language gets English."""
     if gate.risk == 'decline':
         return ''
-    from ..lio_safety_gate import LEAD_KEYS, lead, recognise
+    from ..lio_safety_gate import LEAD_KEYS, lead_kept, recognise
     # A gate made by hand (a test, a caller that only knows the risk) carries no kinds: read them from the message.
     keys = (*gate.keys, *gate.notice) if LEAD_KEYS.intersection(gate.keys) else recognise(request.text)
-    return lead(keys, request.text, request.locale)
+    # Coordinator 1279: main's lines first, word for word; a line only #3079's patterns add comes after them.
+    return lead_kept(keys, request.text, request.locale)
 
 
 def notice_lines(request, gate):

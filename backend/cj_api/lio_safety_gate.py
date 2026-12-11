@@ -812,6 +812,18 @@ def lead(keys, text, locale):
     return '\n'.join(out)
 
 
+def lead_kept(keys, text, locale):
+    """`lead` for these kinds with main's lines kept first (coordinator 1279): the lines for what the rules before #3079
+    find, word for word and in their order, then any reviewed line only #3079's patterns add. Without an old leading kind
+    it is `lead` itself."""
+    old = recognise(text, acute=False)
+    first = lead([key for key in keys if key in old], text, locale)
+    if not first:
+        return lead(keys, text, locale)
+    lines = first.split('\n')
+    return '\n'.join(lines + [line for line in lead(keys, text, locale).split('\n') if line and line not in lines])
+
+
 # --- the answer to a lost-passport question the gate gives no lead for (#2661 S-4) --------------------------------
 # "如果护照丢了怎么办" is no emergency now, so no reviewed line leads the answer; the model's own answer must still
 # say the two steps that cannot be skipped: report it to the police, and go to the embassy or consulate.

@@ -105,3 +105,16 @@ def test_a_complete_unsettled_answer_is_shown_after_the_noticed_lines(streamed):
         state = runs.snapshot(BINDING)
         assert state.status == 'unknown' and state.text == want, switch
         assert UNSETTLED_VISIBLE_ANSWER in state.effects
+
+
+@pytest.mark.parametrize('switch', [{}, FIRST])
+def test_no_may_lio_remember_marker_under_the_noticed_lines(switch):
+    """Review 7, N: as under #3078's lead, a turn the reviewed lines lead asks nothing about memory; off, as before."""
+    import os
+    from unittest.mock import patch
+    from test_worker_followups import PromptMemory, _prompt_run
+    memory = PromptMemory('lio_memory_prompt:consent')
+    with patch.dict(os.environ, switch):
+        state = _prompt_run(memory, question=NOTICED['zh'])
+    assert ('lio_memory_prompt:consent' in state.effects) == (not switch)
+    assert state.text.startswith(opening('zh')) == bool(switch)

@@ -43,6 +43,7 @@ def noticed(text):
 
 
 def lead(found, text, locale):
-    """The reviewed lines for these kinds, most urgent first (Chinese or English)."""
-    from .lio_safety_gate import lead as reviewed
-    return reviewed(found, text, locale)
+    """The reviewed lines for these kinds, most urgent first (Chinese or English); main's lines first, then any line only
+    #3079's patterns add (coordinator 1279)."""
+    from .lio_safety_gate import lead_kept
+    return lead_kept(found, text, locale)
