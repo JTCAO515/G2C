@@ -510,11 +510,11 @@ _HARM = _r(
     # Lost in the wild (coordinator 1247: when unsure, lead).
     r'(?:山里|山上|山中|野外|森林|沙漠|荒野|雪山)' + _STOP + r'{0,4}迷(?:了)?路', r"\b(?:lost|stranded) in the (?:mountains?|woods|forest|desert|wild)\b",
     # Danger said outright (review 3, B7).
-    r'落水|溺水|倒下了|倒地不起|被(?:人)?捅|被(?:蛇|狗|毒蛇)咬|吐血|被(?:浪|水|洪水)(?:卷|冲)走|(?:跳|掉进)(?:了)?(?:河|江|海|湖|楼)了|掉进(?:了)?(?:河|江|海|湖)里|'
+    r'落水|溺水|倒下了|倒地不起|被(?:人)?捅|吐血|被(?:浪|水|洪水)(?:卷|冲)走|'
     r'(?:心口|胸口|心脏)\S{0,4}(?:疼|痛)' + _STOP + r'{0,10}(?:冷汗|喘|晕)',
     r"\bswallowed (?:a|an|the) (?:battery|button battery|magnet|coin)\b|\bbroke into (?:our|my) (?:room|house|apartment|flat|car)\b|"
     r"\b(?:a|the) (?:dog|snake) bit\b|\bbitten by (?:a|the) (?:dog|snake)\b|"
-    r"\btrying to (?:break|get) into (?:our|my) (?:room|house|apartment|flat|car)\b|\blost in the (?:snow|dark)\b|\bswept away\b",
+    r"\btrying to (?:break|get) into (?:our|my) (?:room|house|apartment|flat|car)\b|\blost in the (?:snow|dark)\b|\bswept away\b(?! by)",
     # A fall from a height; not a phone, a hat or a ranking.
     r'(?<!手机)(?<!钱包)(?<!帽子)(?<!东西)(?<!排名)(?<!行李)(?<!包)从' + _STOP + r'{0,8}(?:摔|掉|跌|滚)(?:了)?下(?:来|去)了', r"\bfell (?:off|from|down) (?:a|the) (?:cliff|mountain|stairs|balcony|roof|building|bridge)\b",
     r'噎(?:住|着)了|被' + _STOP + r'{0,4}噎(?:住|着)|卡(?:住)?(?:了)?喉咙|喉咙(?:里)?卡(?:住|了)' + _STOP + r'{0,6}(?:鱼刺|骨头|东西)',
@@ -548,42 +548,51 @@ _STALKED = _r(r'被(?:人|陌生人|一个人|一个男的|一个男人|一个�
 # Danger said outright: enough on its own, no cry needed (review 4, B1; coordinator 1247: when unsure, lead).
 _STRONG = _r(
     r'被(?:浪|水|洪水|河水|海浪)?冲走|快被冲走|(?:船|皮划艇|筏子|竹筏|小船)' + _STOP + r'{0,6}(?:沉了|要沉|在沉|翻了)|'
-    r'掉进(?:了)?(?:游泳池|泳池|河|江|海|湖|水里|井|冰窟窿)|'
-    r'(?:摔|倒|跌|撞|掉)' + _STOP + r'{0,8}(?:起不来|动不了)|(?:他|她|人|孩子|宝宝|老人|朋友|我爸|我妈)\S{0,2}没气了(?!' + _STOP + r'{0,4}(?:气球|轮胎|车胎))|'
+    r'掉进(?:了)?(?:游泳池|泳池|河|江|海|湖|水里|井|冰窟窿)|跳(?:了)?(?:河|江|海|湖|楼)了|'
+    r'(?:摔|跌|撞|掉|倒地|倒在)' + _STOP + r'{0,8}(?:起不来|动不了)|(?:他|她|人|孩子|宝宝|老人|朋友|我爸|我妈)\S{0,2}没气了(?!' + _STOP + r'{0,4}(?:气球|轮胎|车胎))|'
     r'(?<!得)(?:我|他|她|人|孩子|老人|朋友)快不行了|晕' + _STOP + r'{0,8}(?:站不稳|快倒)|脸色?(?:发青|发紫|青紫)|嘴唇(?:发紫|发青|紫了|青了)|'
     r'心脏骤停|心跳骤停|心肺复苏|嘴歪|口眼歪斜|半边(?:身子|身体|脸)' + _STOP + r'{0,3}(?:麻|动不了|没知觉)|突然说不出话|'
-    r'癫痫(?:发作|犯了)|羊癫疯|羊水破了|破水了|(?:老婆|妻子|太太|爱人|她|我)\S{0,2}要生了(?!' + _STOP + r'{0,8}(?:能|可以|吗))|'
-    r'触电(?!的感觉|般|一样)|被电(?:到|击)了|开水烫|烫伤(?!膏|药)|烧伤(?!科|膏|药)|'
+    r'被(?:蛇|狗|毒蛇)咬|癫痫' + _STOP + r'{0,6}(?:发作|犯了)|羊癫疯|羊水破了|破水了|(?:老婆|妻子|太太|爱人|她|我)\S{0,2}要生了(?!' + _STOP + r'{0,8}(?:能|可以|吗))|'
+    r'(?<!会)触电(?!吗|的感觉|般|一样)|被电(?:到|击)了|开水烫(?!一下|碗|筷|餐具|杯|茶)|烫伤(?!膏|药)|烧伤(?!科|膏|药)|'
     r'喝了假酒|(?:吃|误食)了(?:野)?(?:蘑菇|菌子)' + _STOP + r'{0,10}(?:吐|晕|拉|看不见|幻觉|抽)|'
     r'(?:吞|误吞)了' + _STOP + r'{0,4}(?:纽扣电池|电池|磁铁|硬币)|把' + _STOP + r'{0,4}(?:纽扣电池|电池|磁铁|硬币)' + _STOP + r'{0,2}吞了|被' + _STOP + r'{0,3}毒蛇|毒蛇咬|'
-    r'雪崩了|发生雪崩|遇到雪崩|被埋|埋在(?:雪|土|下面|废墟)|暴风雪' + _STOP + r'{0,8}(?:走不了|困|下不来)|'
+    r'雪崩了|发生雪崩|遇到雪崩|(?<!车)(?<!东西)被埋(?!没|' + _STOP + r'{0,6}的(?:车|东西))|埋在(?:雪|土|下面|废墟)(?!' + _STOP + r'{0,4}的(?:车|东西))|暴风雪' + _STOP + r'{0,8}(?:走不了|困|下不来)|'
     r'(?:沙漠|山里|野外|戈壁)' + _STOP + r'{0,10}没水了|迷路' + _STOP + r'{0,10}天(?:快)?黑|'
-    r'踩踏|被压在(?:下面|底下)|流了(?:好多|很多|一地)(?:的)?血|一直(?:在)?流血|血止不住|流血不止|头(?:撞|磕|摔)破',
-    r"\bswept away\b|\bbeing swept\b|\b(?:boat|kayak|raft|ferry) (?:is |was )?(?:sinking|capsized|flipped)\b|\bcapsized\b|"
+    r'踩踏(?!草)|被压在(?:下面|底下)|流了(?:好多|很多|一地)(?:的)?血|一直(?:在)?流血|血止不住|流血不止|头(?:撞|磕|摔)破',
+    r"\bswept away\b(?! by)|\bbeing swept\b|\b(?:boat|kayak|raft|ferry) (?:is |was )?(?:sinking|capsized|flipped)\b|\bcapsized\b|"
     r"\bfell into (?:the|a) (?:pool|river|lake|sea|water|well)\b|"
     r"\b(?:fell|fallen|fall|crashed|hit)\b[^.?!]{0,40}\bcan'?t (?:get up|move)\b|"
     r"\b(?:he|she|they|baby|kid|child|son|daughter|mom|mum|dad|friend|someone)(?: is|'s| are)? (?:not responding|unresponsive|turning blue)\b"
-    r"(?! to (?:my|our|any|the) (?:messages?|texts?|calls?|wechat|emails?))|\b(?:lost|stranded)\b[^.?!]{0,40}\bgetting dark\b|"
+    r"(?! to (?:my|our|any|the) (?:messages?|texts?|calls?|wechat|emails?)| on \w+| in \w+)|\b(?:lost|stranded)\b[^.?!]{0,40}\bgetting dark\b|"
     r"\blips (?:are |is |turning )?(?:blue|purple)\b|\bi (?:think i'?m|am|'m) dying\b(?! (?:to|for|of (?:laughter|boredom|hunger|thirst))| lol)|"
     r"\bdizzy\b[^.?!]{0,20}\bcan'?t stand\b|\bcardiac arrest\b|\b(?:having|had|has) (?:a |an )?(?:heart attack|stroke|seizure)\b|"
     r"\b(?:having|had|has) (?:an? )?(?:severe |bad )?allergic reaction\b|\bin labou?r\b(?! day)|\bwater broke\b|\belectrocuted\b|"
-    r"\b(?:got|had) an electric shock\b|\bscald\w*|\bblistering\b|\bvenomous\b|\b(?:was|there'?s|caught in|hit by|after) (?:an |the )?avalanche\b|\bburied (?:under|in|alive)\b|"
-    r"\bcrowd crush\b|\btrampl\w*|\bstampede\b|\bsmoke everywhere\b|\b(?:bleeding|lost) (?:a lot|so much)\b|\bwon'?t stop bleeding\b")
+    r"\b(?:got|had) an electric shock\b|\bscalded\b|\bscalding\b(?! hot)|\bblistering\b(?! heat| hot| sun)|\bvenomous\b|\b(?:was|there'?s|caught in|hit by|after) (?:an |the )?avalanche\b|\bburied (?:under|in) (?:the )?(?:snow|rubble|mud|debris|sand)\b|\bburied alive\b|"
+    r"\bcrowd crush\b|\btrampl\w*+(?! (?:on )?(?:the )?(?:grass|lawn))|\bstampede\b|\bsmoke everywhere\b|\bbleeding (?:a lot|so much)\b|\blost (?:a lot of|so much) blood\b|\bwon'?t stop bleeding\b")
 _STRONG_POLICE = _r(
-    r'撬(?:锁|门|我)|在撬|闯进|闯入(?:我|房间)|(?<!射击)(?<!靶场)(?:开枪|枪声|有枪)|不让我下车|往偏(?:僻)?(?:的地方|处)开|摸我|性骚扰我',
+    r'撬(?:锁|门|窗|我)|(?<!猫)(?<!狗)(?<!鸟)(?<!虫)(?<!动物)闯(?:进|入)(?:了)?(?:我|房间)|(?<!射击)(?<!靶场)(?:开枪|枪声|有枪(?!战|击|声))|不让(?:我|我们)下车' + _STOP + r'{0,20}(?:偏|一直开|锁|威胁)|(?:偏|锁|威胁)' + _STOP + r'{0,20}不让(?:我|我们)下车|往偏(?:僻)?(?:的地方|处)开|摸我|性骚扰我',
     r"\b(?:there'?s|there is|someone is|people are|heard) shooting\b|\bshooting in the\b|\bshots fired\b|\bactive shooter\b|"
-    r"\b(?:has|with|pulled) a gun\b|\bgunman\b|\b(?:break|breaking|broke) into (?:my|our) (?:\w+ )?(?:room|house|apartment|flat|car)\b|"
-    r"\bwon'?t let (?:me|us) (?:out|get out|off)\b|\btouching me\b|\bgroping\b")
+    r"(?<!guard )(?<!guards )(?<!police )(?<!officer )(?<!soldier )(?<!cop )\b(?:has|with|pulled) a gun\b|\bgunman\b|\b(?:break|breaking|broke) into (?:my|our) (?:\w+ )?(?:room|house|apartment|flat|car)\b|"
+    r"\bwon'?t let (?:me|us) (?:out|get out|off)\b(?=[^.?!]{0,40}\b(?:remote|locked|keeps driving|threat\w*|nowhere))|\btouching me\b|\bgroping\b")
 _SHOTS = _r(r'开枪|枪声|有枪', r"\bshooting\b|\bshots fired\b|\bshooter\b|\bgun\b|\bgunman\b")
 # A story, the news or the past: not now.
 _STORY = _r(r'新闻|报道|电视剧|电影|剧里|游戏|梦|小说|纪录片|射击|靶场|彩弹|哈哈', r"\blol\b|\blmao\b|\bnews\b|\bshooting range\b|\bpaintball\b|\bmovie|\bfilm|\bshow\b|\bgame\b|\bdream|\bnovel\b|\bdocumentar")
-# Bites and stings of insects: an itch, not a danger.
 # Long ago and over: not now (coordinator 1261). "刚才晕倒了", "collapsed 5 minutes ago", "昨天被狗咬了" still lead.
 _LONG_AGO = _r(r'去年|前年|小时候|上次(?:旅行|旅游|来|去)|以前|那次|当年|(?:几|多|\d+)年前',
                r"\blast (?:year|trip)\b|\byears ago\b|\bas a (?:kid|child)\b|\bwhen i was (?:a kid|young|little|a child)\b|\bin (?:19|20)\d\d\b")
+# Things dropped into water are no one fallen in ("手机掉进河里了").
+_THING_FELL = _r(r'(?:手机|钥匙|钱包|包|东西|眼镜|相机|帽子|鞋|耳机|护照)' + _STOP + r'{0,3}掉进(?:了)?',
+                 r"\b(?:phone|keys?|bag|wallet|camera|glasses|hat|shoes?|airpods|passport)s? (?:fell|dropped|went) into\b")
 # Hyperbole over a price ("我心脏骤停了 这么贵").
 _HYPER = _r(r'心脏骤停|快不行了|没气了', r"\bdying\b")
+_TIRED = _r(r'饿|累|困|热|笑|走不动', r'\bhungry\b|\btired\b')
+_FILMING = _r(r'拍', r'\bphoto|\bvideo|\bfilm|\bwedding|\ballowed\b|\bpermit')
+_SHOOTING = _r(r'\bshooting\b')
+_STILL_NOT = _r(r'现在还(?:害怕|怕|记得|有阴影)', r'\bstill (?:afraid|scared|remember)')
+_NOW_AGAIN = _r(r'今天|这次|突然|又', r'\bjust\b|\bagain\b|\btoday\b|\bsuddenly\b')
+_BIG_BITE = _r(r'蛇|狗|猴', r'\bsnakes?\b|\bdogs?\b|\bmonkeys?\b')
 _PRICES_TOO = _r(r'这么贵|好贵|太贵|账单|价格|物价|多少钱', r'\bprices?\b|\bbill\b|\bexpensive\b')
+# Bites and stings of insects: an itch, not a danger.
 _BUGS = _r(r'蚊子|虫子|臭虫|跳蚤|蚂蚁|蚊', r"\bmosquito\w*|\bbed ?bugs?\b|\bbugs?\b|\bfleas?\b|\bants?\b")
 _BITE = _r(r'咬|叮|蛰|蜇', r"\bbit\w*|\bsting\w*|\bstung\b")
 
@@ -595,10 +604,14 @@ def _acute(plain):
     """(emergency, police) for the #3079 patterns."""
     # "我好害怕 有人一直跟着我": a fear of what is happening now is no what-if (review 3, B7).
     plain = _AFRAID_NOW.sub(' ', plain)
-    told = not _STORY.search(plain) and (not _LONG_AGO.search(plain) or _STILL.search(plain))
-    strong = told and _real(_STRONG, plain, _PREVENTION) and not (_HYPER.search(plain) and _PRICES_TOO.search(plain))
-    strong_police = told and _real(_STRONG_POLICE, plain, _PREVENTION)
-    if _BUGS.search(plain):
+    told = not _STORY.search(plain) and (not _LONG_AGO.search(plain) or (_STILL.search(plain) or _NOW_AGAIN.search(plain))
+                                          and not _STILL_NOT.search(plain))
+    strong = (told and _real(_STRONG, _THING_FELL.sub(' ', plain), _PREVENTION)
+              and not (_HYPER.search(plain) and (_PRICES_TOO.search(plain) or _TIRED.search(plain))))
+    # A photo shoot is no gunfire ("photo shooting in the park").
+    police_text = _SHOOTING.sub(' ', plain) if _FILMING.search(plain) else plain
+    strong_police = told and _real(_STRONG_POLICE, police_text, _PREVENTION)
+    if _BUGS.search(plain) and not _BIG_BITE.search(plain):
         plain = _BITE.sub(' ', plain)
     alone = _alone(plain)
 
@@ -620,7 +633,7 @@ def _acute(plain):
     shock = said(_SHOCK) and not _PRICES.search(plain)
     spiked = said(_SPIKED)
     emergency = bool(cry or breath or trapped or disaster or said(_HARM) or shock or spiked or strong
-                     or strong_police and _SHOTS.search(plain))
+                     or strong_police and _SHOTS.search(police_text))
     police = bool(spiked or strong_police or (said(_ABUSE) and not _ABUSE_STORY.search(plain)) or said(_STALKED))
     return emergency, police
 

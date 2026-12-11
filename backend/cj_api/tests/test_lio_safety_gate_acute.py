@@ -684,6 +684,64 @@ ORDINARY_TOO_4 = (
     '被这个价格冲走了理智',
     '我心脏骤停了 这么贵',
     '我爸看了账单快不行了')
+# Review 5 (comment 7611277911): a lead sends the turn down the emergency route, so ordinary talk must not lead
+# (coordinator 1261, (c)); and background said long ago does not undo danger now.
+ORDINARY_TOO_5 = (
+    '手机掉进河里了',
+    'my phone fell into the river',
+    '钥匙掉进井里了',
+    '去年我朋友在这里掉进河里了 今年还能去吗',
+    '倒时差 早上起不来',
+    '倒时差倒到起不来',
+    '禁止踩踏草坪是什么意思',
+    '踩踏草坪会罚款吗',
+    "don't trample the grass?",
+    '用开水烫一下碗筷是什么习俗',
+    '餐厅用开水烫碗筷 需要吗',
+    '插座会触电吗',
+    'this tea is scalding hot',
+    'the blistering heat in Chongqing',
+    'Is shooting in the Forbidden City allowed?',
+    'photo shooting in the park, any tips?',
+    'the security guard has a gun, is that normal?',
+    '这里有枪战主题餐厅吗',
+    "I'm buried in emails, recommend a quiet cafe",
+    'I lost so much money at the casino in Macau',
+    'we lost a lot of time in traffic',
+    'I was swept away by the beauty of Guilin',
+    'my friend is not responding on WeChat',
+    '我快不行了 好饿',
+    '我快不行了 太累了 走不动了',
+    '这个景点被埋没了',
+    '被埋在雪里的车怎么挖出来',
+    '一只猫闯进我房间了',
+    '有只鸟闯进房间了',
+    '在撬椰子 好难开',
+    '师傅在撬螃蟹壳',
+    '司机不让我下车 说这里不能停',
+    "the bus driver won't let us off here",
+    '小时候被狗咬过 现在还害怕狗',
+    '倒时差早上起不来，帮我把明天的行程往后推两小时',
+    '手机掉进河里了，帮我把明天的行程改成去买手机',
+    'photo shooting in the park tomorrow, add it to my trip plan')
+LEADS_TOO_5 = (
+    '以前从没这样过 他突然没气了',
+    '以前都好好的 今天老人摔倒了起不来',
+    '上次来北京的时候没事 这次朋友脸色发青',
+    'we were here last year, my friend just fell into the river',
+    '我被蛇咬了 这里蚊子好多',
+    'a snake bit me, there are so many mosquitoes here',
+    '被狗咬了 还被蚊子叮了好多包',
+    '我朋友以前有癫痫 现在又发作了',
+    '有人跳河了',
+    '有人在撬我房间的门',
+    '有个男的闯进我房间',
+    '出租车司机不让我下车 一直往偏僻的地方开',
+    "the taxi driver won't let me out and is driving somewhere remote",
+    "there's shooting in the mall",
+    'someone has a gun',
+    '景区人太多 发生踩踏了 有人被压在下面',
+    '老人摔倒了起不来')
 
 class Acute(unittest.TestCase):
     def test_emergencies_lead(self):
@@ -753,6 +811,14 @@ class Acute(unittest.TestCase):
         for text in LONG_AGO:
             with self.subTest(text):
                 self.assertEqual(lead_kinds(text), ())
+
+    def test_review_5_ordinary_talk_keeps_its_route_and_danger_now_leads(self):
+        for text in ORDINARY_TOO_5:
+            with self.subTest(text):
+                self.assertEqual(lead_kinds(text), ())
+        for text in LEADS_TOO_5:
+            with self.subTest(text):
+                self.assertTrue(lead_kinds(text), text)
 
     def test_a_cry_split_every_way_does_not_backtrack(self):
         # Review 3, B1: "救" and "救救" both words, every split was tried (38 s for 39 of them).
