@@ -227,6 +227,7 @@ class RunWorker:
         self.lio_memory = lio_memory
         # P0-A: the run id whose read-only answer stands in for an intake side reply (no Memory extraction, as before).
         self.lio_no_memory_extract = None
+        self.lio_safety_first_run = None  # #3076: the RUN a safety lead answers; its prompt says no memory changed
         # R-0 #2660: set per RUN (by run_id) only with CJ_LIO_MEMORY_COMMANDS on.
         self.lio_memory_paused = None
         self.lio_memory_earlier = None
@@ -667,7 +668,17 @@ class RunWorker:
             # Interrupted by a crash or restart: the provider may have billed or answered.
             return self._finish(receipt, self._event(binding, state, 'unknown'))
         lio_original = self.messages.query(receipt.message_id) if locale is not None and self.lio_edit else None
-        lio_replacement = lio_original is not None and self.lio_edit.matches(json.loads(lio_original.raw)['text'])
+        # #3076 (CJ_LIO_SAFETY_FIRST, off by default): a danger to life or another high-risk kind, recognised before any
+        # branch answers, by the new chain's gate rule. On a match no program (edit, memory command, planning) answers.
+        # Every traveler message, not only Lio ones: a scoped trip edit (MESSAGE-send.4) has no Lio original (P4 review).
+        safety_kinds = ()
+        from cj_api.lio_safety_first import enabled as safety_first_enabled, kinds as safety_first_kinds
+        if safety_first_enabled():
+            first = lio_original if lio_original is not None else self.messages.query(receipt.message_id)
+            said = json.loads(first.raw).get('text')
+            safety_kinds = safety_first_kinds(said) if isinstance(said, str) else ()
+        lio_replacement = (not safety_kinds and lio_original is not None
+                           and self.lio_edit.matches(json.loads(lio_original.raw)['text']))
         result_deadline = (self.budget_exit.prepare_result_publication(self.runs, binding)
                            if self.edit_results or lio_replacement else None)
         try:
@@ -690,7 +701,8 @@ class RunWorker:
             original = replace(original, locale=locale)
         if self.runtime_reflection is not None:
             reflection=self.runtime_reflection(binding)
-            if reflection is not None:
+            # #3076: still asked (its own checks stop a RUN), but on a match its reflection does not answer.
+            if reflection is not None and not safety_kinds:
                 if command['creation_intent']!='none':
                     raise BudgetUnknown('reflection cannot carry a publication intent')
                 return self._reflect_runtime(receipt,binding,state,reflection)
@@ -701,10 +713,16 @@ class RunWorker:
             self.lio_memory_status = None
             wrapper=_EditMemoryProvider if self.edit_publisher is not None else _MemoryProvider
             self.provider = wrapper(self.provider, self.memory_run)
-        if self.needs_lease is not None and command['creation_intent'] == 'consider_trip':
+        if self.needs_lease is not None and command['creation_intent'] == 'consider_trip' and not safety_kinds:
             with self.needs_lease(binding) as check_needs:
                 check_needs()
-        if self.edit_publisher is not None and command.get('modification_intent')=='propose_scoped_edit':
+        if safety_kinds:
+            # #3076: nothing from this message becomes a memory suggestion (the old answer and the new chain both read it).
+            self.lio_no_memory_extract = binding.run_id
+            self.lio_safety_first_run = binding.run_id
+            logging.getLogger('cj_usage.audit').info('LIO_SAFETY_FIRST run_id=%s kinds=%s', binding.run_id, ','.join(sorted(set(safety_kinds))))
+        if (self.edit_publisher is not None and command.get('modification_intent')=='propose_scoped_edit'
+                and not safety_kinds):
             if self.edit_results:
                 from cj_run.scoped_edit_result import execute
             else:from .scoped_edit import execute
@@ -713,6 +731,7 @@ class RunWorker:
         proposal_id = None
         buffer = ''
         fact_urls = None
+        safety_lead = ''
         phase='answer_preparation'
         try:
             from cj_message.lio_context import LioCitation, LioDestination, LioDestinationUnclear, LioFollowups, LioLayout, LioToolProgress, answer_prompt
@@ -723,7 +742,7 @@ class RunWorker:
                 edited = self.lio_edit.execute(self, binding, state, stored, text, locale, result_deadline)
                 return self._finish(receipt, edited)
             memory_commands=False
-            if locale is not None and self.lio_memory is not None:
+            if locale is not None and self.lio_memory is not None and not safety_kinds:
                 from cj_message.lio_memory_commands import enabled as memory_commands_enabled
                 memory_commands=memory_commands_enabled()
             if memory_commands:
@@ -736,10 +755,25 @@ class RunWorker:
                     return self._finish(receipt, commanded)
             if locale is not None and self.lio_planning is not None:
                 phase='lio_planning'
-                planning = self.lio_planning.execute(self, binding, state, text, original)
+                if safety_kinds:
+                    # #3076: only the new chain may take it (its gate leads with the reviewed lines); the old planning
+                    # programs never do. An object without `safety_first` is the old planning alone.
+                    first_answer = getattr(type(self.lio_planning), 'safety_first', None)
+                    planning = (first_answer(self.lio_planning, self, binding, state, text, original)
+                                if first_answer is not None else None)
+                else:
+                    planning = self.lio_planning.execute(self, binding, state, text, original)
                 if planning is not None:
                     return self._finish(receipt, planning)
                 state=self.runs.snapshot(binding)
+            if safety_kinds:
+                # #3076: the reviewed lines first, before any model call, as the gate's fixed channel leads its answer.
+                from cj_api.lio_safety_first import lead as safety_first_lead
+                if locale is None:
+                    from cj_message.lio_context import answer_locale as wording_locale
+                safety_lead = safety_first_lead(safety_kinds, text, locale if locale is not None else wording_locale(text, 'en'))
+                if safety_lead:
+                    state = self._event(binding, state, 'text_delta', safety_lead)
             phase='answer_context'
             inputs = ([{'role': 'user', 'content': text}] if self.memory_run is None
                       else self._memory_messages(binding, text, answer=True))
@@ -789,6 +823,8 @@ class RunWorker:
                     split_layout |= isinstance(chunk, LioLayout) and chunk.value == 'split'
                     state = self._event(binding, state, 'effect_committed', chunk.effect())
                     continue
+                if safety_lead and not answered and chunk:
+                    buffer += '\n\n'  # the lead, a blank line, the answer (lio_harness compose)
                 buffer += chunk
                 answered += chunk
                 if len(buffer) >= FLUSH_CHARS and (not perf or last_flush is None or time.monotonic() - last_flush >= PERF_FLUSH_SECONDS):
@@ -798,7 +834,7 @@ class RunWorker:
                 state = self._event(binding, state, 'text_delta', buffer)
             if safety_lines:
                 # W2-6 (#1733): fixed safety lines for missing essentials.
-                missing = supplement(text, answered, locale)
+                missing = supplement(text, safety_lead + '\n\n' + answered if safety_lead else answered, locale)
                 if missing:
                     state = self._event(binding, state, 'text_delta', missing)
             # A taxi destination only when the answer's map tools returned exactly one distinct place.
@@ -893,7 +929,8 @@ class RunWorker:
                     raise
                 except Exception as error:
                     logging.getLogger('cj_usage.audit').info('LIO_CONTEXT_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
-            if split_layout and state.text.strip() and self.lio_memory is not None and hasattr(self.lio_memory, 'consent_prompt'):
+            if (split_layout and state.text.strip() and self.lio_memory is not None and hasattr(self.lio_memory, 'consent_prompt')
+                    and not safety_kinds):  # #3076: no "may Lio remember" marker under a safety lead
                 # #1999 (M-1): the one-time "may Lio remember your preferences?" marker; code only, no model, nothing stored
                 # about the preference. A failure here never touches the answer.
                 try:
@@ -904,7 +941,7 @@ class RunWorker:
                     raise
                 except Exception as error:
                     logging.getLogger('cj_usage.audit').info('LIO_MEMORY_PROMPT_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
-            if self.drafts is not None and command['creation_intent'] == 'consider_trip':
+            if self.drafts is not None and command['creation_intent'] == 'consider_trip' and not safety_kinds:  # #3076: no proposal
                 phase='draft'
                 state, proposal_id = self._draft(binding, state, text, stored)
             phase='memory_extract'
@@ -940,6 +977,9 @@ class RunWorker:
             if fact_urls is not None and fact_urls.active:
                 complete_answer = fact_urls.fix_whole(complete_answer)
                 fact_urls.log()
+            # #3076: under a safety lead the visible reply is the lead, a blank line, the answer.
+            if safety_lead:
+                complete_answer = safety_lead + '\n\n' + complete_answer
             # Streaming may already have published a prefix of the original.
             if complete_answer.startswith(state.text):
                 suffix = complete_answer[len(state.text):]
