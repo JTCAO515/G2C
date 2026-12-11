@@ -53,8 +53,8 @@ class ErasureService:
                     else:association=None
                 elif write:
                     raw=freeze(memory,command,subject_digest(principal),max_sources=self.max_sources,max_jobs=self.max_jobs,max_bytes=self.max_bytes,headers=headers)
-                    # #2731: the de-identified Lio trace may quote the deleted memory; clear this account's trace
-                    # rows in the same runtime transaction that freezes the deletion (cj.message_scope is bound).
+                    # #2731: the de-identified Lio trace may quote the deleted memory; blank the content of this account's
+                    # trace rows in the same runtime transaction that freezes the deletion (cj.message_scope is bound).
                     cj_trace.erase_scope(cur)
                     association=json.loads(raw);operation=association['operation_id'];version=association['selection']['item_version'];epoch=association['selection']['scope_epoch']
                 else:raise Unavailable('original delete outcome unknown; absence does not permit resubmission')

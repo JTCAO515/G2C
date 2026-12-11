@@ -41,8 +41,10 @@ def _seed_trace(path,scope):
 
 
 def _trace_counts(path,scope,other):
+    """Rows still holding content per account; a cleared row stays as a blank shell (0069: the runtime holds no DELETE)."""
     with psycopg.connect(**json.loads(path.read_text())) as conn:
-        return tuple(conn.execute('SELECT count(*) FROM cj_lio_turn_trace WHERE scope=%s',(s,)).fetchone()[0] for s in (scope,other))
+        assert conn.execute("SELECT count(*) FROM cj_lio_turn_trace WHERE erased_at IS NOT NULL AND NOT (input='{}' AND output IS NULL AND meta='{}')").fetchone()==(0,)
+        return tuple(conn.execute('SELECT count(*) FROM cj_lio_turn_trace WHERE scope=%s AND erased_at IS NULL',(s,)).fetchone()[0] for s in (scope,other))
 
 
 def exercise(root,path,*,composition=1):
@@ -125,7 +127,7 @@ def exercise(root,path,*,composition=1):
         assert conn.execute('SELECT status FROM cj_memory_item WHERE scope=%s AND item_id=%s',(f['scope'],f['item_id'])).fetchone()==('withdrawn',)
         assert conn.execute('SELECT count(*) FROM cj_memory_erasure_manifest WHERE scope=%s',(f['scope'],)).fetchone()==(1,)
     assert _trace_counts(path,f['scope'],other)==(0,1)  # repeated POSTs reconcile; nothing re-runs or resurrects
-    print('PASS #2731 deleting a memory clears the account\'s Lio trace rows in the freeze transaction; another account keeps its rows')
+    print('PASS #2731 deleting a memory clears the content of the account\'s Lio trace rows in the freeze transaction; another account keeps its content')
     print('PASS candidate signed API freezes exact selected item, stops use, reports genuine UNKNOWN with no fake B erasure; read/repeated POST reconcile original without redispatch, byte alias conflicts, other owner/final-encode withdrawal deny. Backend test hooks observation-only, complete deletion UNRUN')
 
 
