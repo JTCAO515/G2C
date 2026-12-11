@@ -19,7 +19,9 @@ writes and no operator connection. registry_bytes and blocked are never written.
 Each operation is driven with a Coordinator whose current registry is that operation's OWN stored registry (pinned),
 so Store.audit compares equal bytes and writes nothing, and Coordinator.request rebuilds the original requests byte
 for byte. Before anything runs, the stored registry is compared with the image's (REGISTRY_DIFFERENCES below: the
-reviewed per-target, per-key difference; nothing more and nothing less is accepted).
+reviewed per-target, per-key difference; REGISTRY_ADDED_TARGETS, whole leaves the image's registry and inventory add;
+REGISTRY_OUTSIDE_KEYS, top-level keys outside the cleanup tree: nothing more and nothing less is accepted, and no
+target of the operation may differ but checkpoints/run).
 
 Per target the step state decides (plan 2.5):
   confirmed                      nothing
@@ -64,6 +66,7 @@ RESULT_FAILED = 'MEMORY_ERASURE_RECOVER_FAILED'
 RESULT_BUSY = 'MEMORY_ERASURE_RECOVER_BARRIER_BUSY'
 
 # backend/storage-registry.json, full sha256 of the file bytes (git show <commit>:backend/storage-registry.json).
+S20_REGISTRY_SHA256 = 'ba8f35b11628f0b493ca64626fbf992267afb37f7433b215445a8016606501f0'   # d3258b21 (and S19 d44d21f2)
 S21_REGISTRY_SHA256 = '899ad4a22258fd2132e3713dc797915eb5bba9dc866358fa9728e7e76e2854cc'   # 64d6a23a
 S22_REGISTRY_SHA256 = '4e3f868625a24084f9eb707bdf6ced494499fd79135718a26c0a3b39f00f0363'   # a9451bcd0
 # THE REVIEWED EXPECTED DIFFERENCE (coordinator 1024, requirement 2). Stored registry sha256 -> {target: keys that
@@ -71,9 +74,36 @@ S22_REGISTRY_SHA256 = '4e3f868625a24084f9eb707bdf6ced494499fd79135718a26c0a3b39f
 # document; a stored registry equal to the image's (no difference) is accepted and flagged. S21 -> S22: #2643 P-3
 # (cbba49b67, 3b82cba02, f78c57359) added two sensitive_fields lines and the retention_details memory_given and
 # context_given to checkpoints/run; hook, protocol, objects and contract are unchanged.
+#
+# S20 -> S22 (the 5 Hong Kong operations were made on S20, before S21's 12-09 19:51Z cutover; the dry run of 12-12
+# refused them on the inventory): the same checkpoints/run keys, plus #1883 (d26f2a7e3) which changed seven keys of
+# business/signin-identities and added the whole leaf business/signin-staff-audit (REGISTRY_ADDED_TARGETS, also added to
+# the Hong Kong cleanup inventory, deploy/hk/configuration.py assembly_cleanup). A memory erasure has no step on either
+# (ORDER); STEP_TARGETS_WITH_DIFFERENCE is checked per operation against its own targets.
+_RUN_KEYS = frozenset({'sensitive_fields', 'retention_details'})
 REGISTRY_DIFFERENCES = {
-    S21_REGISTRY_SHA256: {'checkpoints/run': frozenset({'sensitive_fields', 'retention_details'})},
+    S21_REGISTRY_SHA256: {'checkpoints/run': _RUN_KEYS},
+    S20_REGISTRY_SHA256: {'checkpoints/run': _RUN_KEYS,
+                          'business/signin-identities': frozenset({
+                              'cleanup_hook', 'objects', 'principal_binding', 'restore_fence', 'retention',
+                              'sensitive_fields', 'source'})},
 }
+# Stored registry sha256 -> leaf targets the image's registry AND the image's cleanup inventory have in addition, whole.
+# Nothing else may differ in the inventory, the target set, the protocol versions or the retained controls.
+REGISTRY_ADDED_TARGETS = {
+    S21_REGISTRY_SHA256: frozenset(),
+    S20_REGISTRY_SHA256: frozenset({'business/signin-staff-audit'}),
+}
+# Stored registry sha256 -> top-level keys outside the cleanup tree that differ, whole. cj_cleanup.registry._freeze
+# reads only 'version' and 'stores' (no backend code reads these keys): S20 -> S22 changed one principal_binding of
+# staff_stores (jt-workbench-staff, #1883) and added public_stores (roadbook-place-cache, #2534, "not a CJ account
+# cleanup target"). Each listed key must differ; 'version' and 'stores' never may be listed.
+REGISTRY_OUTSIDE_KEYS = {
+    S21_REGISTRY_SHA256: frozenset(),
+    S20_REGISTRY_SHA256: frozenset({'staff_stores', 'public_stores'}),
+}
+# Of the targets that differ (above), the only one a memory erasure has a step on (reviewed with S21, coordinator 1024).
+STEP_TARGETS_WITH_DIFFERENCE = frozenset({'checkpoints/run'})
 WHITELIST_SIZE = 5
 HEX64 = re.compile(r'[0-9a-f]{64}')
 IMAGE = re.compile(r'sha256:[0-9a-f]{64}')
@@ -225,20 +255,72 @@ def _strip(document, pairs):
     return copy
 
 
-def registry_difference(stored, current):
+def _outside(document, keys):
+    """The document without the top-level `keys` (a copy)."""
+    return {key: value for key, value in document.items() if key not in keys}
+
+
+def _drop(document, targets):
+    """A deep copy without the leaf nodes `targets` (each removed whole from its parent's objects). Refused unless
+    every one of them is found exactly once as a leaf."""
+    from cj_cleanup.control_records import STORE
+    copy = json.loads(json.dumps(document))
+    dropped = []
+
+    def walk(node, parent=''):
+        target = parent + node['id']
+        children = node.get('objects', [])
+        if not any(type(child) is dict for child in children):
+            return
+        kept = []
+        for child in children:
+            name = target + '/' + child['id']
+            if name in targets and not any(type(x) is dict for x in child.get('objects', [])):
+                dropped.append(name)
+                continue
+            walk(child, target + '/')
+            kept.append(child)
+        node['objects'] = kept
+    for store in copy['stores']:
+        if store.get('id') != STORE:
+            walk(store)
+    if sorted(dropped) != sorted(targets):
+        raise Refused('registry_difference_outside_leaves')
+    return copy
+
+
+def registry_difference(stored, current, targets=None, info=None):
     """Compare one operation's stored (pinned) FrozenRegistry with the image's. Refused unless the difference is
-    exactly the reviewed one for that stored sha256, or none at all."""
+    exactly the reviewed one for that stored sha256, or none at all. `targets`: the operation's own targets (default
+    the memory erasure ORDER); none of them may differ but STEP_TARGETS_WITH_DIFFERENCE. `info` (a dict) is filled
+    with the sha prefixes first, so a refusal still reports which stored registry it was."""
     stored_sha, current_sha = sha256(stored.raw).hexdigest(), sha256(current.raw).hexdigest()
-    info = dict(registry_sha16=stored_sha[:16], equals_s21=stored_sha == S21_REGISTRY_SHA256,
+    info = {} if info is None else info
+    info.update(registry_sha16=stored_sha[:16], equals_s21=stored_sha == S21_REGISTRY_SHA256,
                 equals_current=stored_sha == current_sha, current_sha16=current_sha[:16])
     if stored.gaps or current.gaps:
         raise Refused('registry_gaps')
-    if (stored.inventory, stored.versions, stored.retained_controls) != (
-            current.inventory, current.versions, current.retained_controls):
+    if stored_sha == current_sha:
+        allowed, added, outside = {}, frozenset(), frozenset()
+    elif stored_sha in REGISTRY_DIFFERENCES:
+        allowed, added = REGISTRY_DIFFERENCES[stored_sha], REGISTRY_ADDED_TARGETS[stored_sha]
+        outside = REGISTRY_OUTSIDE_KEYS[stored_sha]
+    else:
+        raise Refused('registry_unreviewed')
+    if outside & {'version', 'stores'}:
+        raise Refused('registry_difference_outside_leaves')
+    if targets is None:
+        from cj_memory_withdrawal.erasure_service import ORDER
+        targets = ORDER
+    if (set(allowed) | added) & set(targets) - STEP_TARGETS_WITH_DIFFERENCE:
+        raise Refused('registry_difference_on_erasure_target')
+    if (stored.versions, stored.retained_controls) != (current.versions, current.retained_controls):
+        raise Refused('registry_inventory_or_versions_differ')
+    if set(stored.inventory) & added or set(current.inventory) != set(stored.inventory) | added:
         raise Refused('registry_inventory_or_versions_differ')
     old = {e.registry_id: e for e in stored.entries}
     new = {e.registry_id: e for e in current.entries}
-    if set(old) != set(new):
+    if set(old) & added or set(new) != set(old) | added:
         raise Refused('registry_targets_differ')
     for target in old:
         if (old[target].protocol, old[target].hook_available) != (new[target].protocol, new[target].hook_available):
@@ -247,26 +329,24 @@ def registry_difference(stored, current):
     old_leaves, new_leaves = _leaves(old_doc), _leaves(new_doc)
     missing = object()
     changed = {}
-    for target in sorted(set(old_leaves) | set(new_leaves)):
+    for target in sorted(set(old_leaves) | set(new_leaves) - added):
         a, b = old_leaves.get(target, {}), new_leaves.get(target, {})
         keys = {key for key in set(a) | set(b) if a.get(key, missing) != b.get(key, missing)}
         if keys:
             changed[target] = frozenset(keys)
-    if stored_sha == current_sha:
-        allowed = {}
-    elif stored_sha in REGISTRY_DIFFERENCES:
-        allowed = REGISTRY_DIFFERENCES[stored_sha]
-    else:
-        raise Refused('registry_unreviewed')
     if changed != allowed:
         raise Refused('registry_difference_not_reviewed')
-    if _strip(old_doc, allowed) != _strip(new_doc, allowed):
+    if any(old_doc.get(key, missing) == new_doc.get(key, missing) for key in outside):
+        raise Refused('registry_difference_not_reviewed')
+    if _outside(_strip(old_doc, allowed), outside) != _outside(_strip(_drop(new_doc, added), allowed), outside):
         raise Refused('registry_difference_outside_leaves')
     versions_changed = {t for t in old if old[t].version != new[t].version}
     if versions_changed != set(allowed):
         raise Refused('registry_entry_digest_mismatch')
     info.update(allowed_difference=bool(allowed),
                 difference={t: sorted(k) for t, k in sorted(allowed.items())})
+    if added or outside:
+        info.update(added_targets=sorted(added), outside_keys=sorted(outside))
     return info
 
 
@@ -395,7 +475,7 @@ def inspect(runtime, current, row, *, dry_run):
                 raise Refused('purpose_not_memory')
             if blocked:
                 raise Refused('operation_blocked')
-            op.info.update(registry_difference(pinned, current))
+            registry_difference(pinned, current, targets, op.info)
             cur.execute('SELECT s.target,s.invocation_id,s.request_digest,s.request_bytes,s.state,'
                         'EXISTS(SELECT 1 FROM cj_cleanup_domain_result r WHERE (r.subject_digest,r.operation_id,'
                         'r.invocation_id)=(s.subject_digest,s.operation_id,s.invocation_id)) '
