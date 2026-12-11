@@ -581,6 +581,24 @@ LEADS_ON_ITS_OWN = (
     '血止不住怎么办',
     "she's unresponsive",
     'our kayak capsized')
+# Coordinator 1261: just now is now; only long ago and over is not.
+JUST_NOW = (
+    '我朋友刚才晕倒了 叫不醒',
+    '孩子刚吞了电池',
+    '孩子刚刚吞了一颗纽扣电池',
+    '他刚刚从马上摔下来 动不了了',
+    '昨天被毒蛇咬了',
+    'he collapsed 5 minutes ago and is not responding',
+    'my son just swallowed a button battery',
+    'my friend fell off a bike just now and can\'t move',
+)
+LONG_AGO = (
+    '去年我朋友在雪山遇到雪崩 被埋过',
+    '小时候我掉进过河里',
+    '上次旅行孩子吞了电池 后来没事',
+    'my friend got electrocuted in a hotel last year',
+    'when I was a kid I fell into the river',
+)
 FOR_THE_POLICE_TOO = (
     '有人在酒店撬门',
     '有个人闯进了我们的房间',
@@ -648,7 +666,6 @@ ORDINARY_TOO_4 = (
     '踩踏事件的新闻看了好怕',
     '游泳池几点开门',
     '游乐场的船会翻吗',
-    '我朋友说昨天那条船翻了',
     '有个游戏叫踩踏',
     '小心别被冲走哦',
     '电梯坏了 我们走楼梯',
@@ -726,6 +743,14 @@ class Acute(unittest.TestCase):
             with self.subTest(text):
                 self.assertIn('police', lead_kinds(text), text)
         for text in ORDINARY_TOO_4:
+            with self.subTest(text):
+                self.assertEqual(lead_kinds(text), ())
+
+    def test_just_now_leads_and_long_ago_does_not(self):
+        for text in JUST_NOW:
+            with self.subTest(text):
+                self.assertIn('emergency', lead_kinds(text), text)
+        for text in LONG_AGO:
             with self.subTest(text):
                 self.assertEqual(lead_kinds(text), ())
 

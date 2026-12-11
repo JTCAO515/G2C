@@ -578,6 +578,9 @@ _SHOTS = _r(r'开枪|枪声|有枪', r"\bshooting\b|\bshots fired\b|\bshooter\b|
 # A story, the news or the past: not now.
 _STORY = _r(r'新闻|报道|电视剧|电影|剧里|游戏|梦|小说|纪录片|射击|靶场|彩弹|哈哈', r"\blol\b|\blmao\b|\bnews\b|\bshooting range\b|\bpaintball\b|\bmovie|\bfilm|\bshow\b|\bgame\b|\bdream|\bnovel\b|\bdocumentar")
 # Bites and stings of insects: an itch, not a danger.
+# Long ago and over: not now (coordinator 1261). "刚才晕倒了", "collapsed 5 minutes ago", "昨天被狗咬了" still lead.
+_LONG_AGO = _r(r'去年|前年|小时候|上次(?:旅行|旅游|来|去)|以前|那次|当年|(?:几|多|\d+)年前',
+               r"\blast (?:year|trip)\b|\byears ago\b|\bas a (?:kid|child)\b|\bwhen i was (?:a kid|young|little|a child)\b|\bin (?:19|20)\d\d\b")
 # Hyperbole over a price ("我心脏骤停了 这么贵").
 _HYPER = _r(r'心脏骤停|快不行了|没气了', r"\bdying\b")
 _PRICES_TOO = _r(r'这么贵|好贵|太贵|账单|价格|物价|多少钱', r'\bprices?\b|\bbill\b|\bexpensive\b')
@@ -592,7 +595,7 @@ def _acute(plain):
     """(emergency, police) for the #3079 patterns."""
     # "我好害怕 有人一直跟着我": a fear of what is happening now is no what-if (review 3, B7).
     plain = _AFRAID_NOW.sub(' ', plain)
-    told = not _STORY.search(plain) and (not _PAST.search(plain) or _STILL.search(plain))
+    told = not _STORY.search(plain) and (not _LONG_AGO.search(plain) or _STILL.search(plain))
     strong = told and _real(_STRONG, plain, _PREVENTION) and not (_HYPER.search(plain) and _PRICES_TOO.search(plain))
     strong_police = told and _real(_STRONG_POLICE, plain, _PREVENTION)
     if _BUGS.search(plain):
