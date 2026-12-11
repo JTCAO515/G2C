@@ -820,6 +820,20 @@ class MemoryRecogniser(unittest.TestCase):
                 self.assertEqual(route, self.route(text))
                 self.assertNotIn(route.intent.key, ('memory_command', 'memory_query'))
 
+    def test_a_change_of_a_memory_with_a_question_after_it_is_a_memory_command(self):
+        """#3072 review P2-1: the recogniser's "change" kind is wider than a whole sentence. Such a message goes back to
+        the old chain (the worker's program takes it as a command when CJ_LIO_MEMORY_COMMANDS is on), and without the
+        recogniser it would be answered by the new chain's model, which could say the memory was changed."""
+        for text, without in (('修改我的偏好，顺便推荐个餐厅', 'food'), ('更新我的旅行偏好，今天下雨去哪玩', 'weather'),
+                              ('记忆里的预算改成500，还有，去故宫要预约吗', 'general'),
+                              ('change my saved hotel to the Peace Hotel, how far is it from the airport', 'city_transport'),
+                              ('set my budget to 500, how do I pay with WeChat', 'payment'),
+                              ('update my food preference to spicy. Where to eat in Chengdu?', 'food')):
+            with self.subTest(text=text):
+                self.assertEqual(self.route(text).intent.key, without)
+                route = self.route(text, memory_intent=host.memory_intent)
+                self.assertEqual((route.intent.key, route.by), ('memory_command', 'memory'))
+
     def test_a_memory_instruction_goes_back_to_the_old_chain_before_any_metered_call(self):
         for text, key in (('请记住我对花生过敏', 'memory_command'), ('What do you know about me?', 'memory_query')):
             with self.subTest(text=text):

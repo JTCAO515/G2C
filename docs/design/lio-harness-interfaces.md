@@ -297,7 +297,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 - 回答先整段检查再显示，和逐字显示冲突，见第 2 节。
 - 意图清单和指令包没有在回归集上验证过；识别规则只在路由评测集上测过规则本身，轻量模型调用还没做（#2688）。
 - 发给模型的消息里有相邻的 user 消息（资料消息、旅客原话、末尾消息）。旧链路今天也这样发，但 `deepseek-flash` 对相邻同角色消息的处理要在 #2687 用真实端口确认一次。
-- `Ports.memory_intent` 已接上（#2687）：`lio_harness_host.memory_intent` 调 #2660 的 `cj_message.lio_memory_commands.classify`，“你记得我什么”返回 `memory_query`，记、改、删、先别记、恢复返回 `memory_command`，其他返回 `None`。它不看 `CJ_LIO_MEMORY_COMMANDS`：识别函数只认整句就是指令的话（#2698 审查里那 26 条反例，测试 `MemoryRecogniser` 逐条核对过路由不变）。新链路还没有这两行的处理函数，所以这类消息在任何计量调用之前退回旧链路，审计行是 `declined:no_program`；旧链路在 `CJ_LIO_MEMORY_COMMANDS` 开时由程序作答。识别函数不认的说法（比如“记住我住在外滩附近的酒店”）仍是普通消息，由模型回答；系统提示词要求“已保存”只能来自状态行，诚实检查在 #2656。
+- `Ports.memory_intent` 已接上（#2687）：`lio_harness_host.memory_intent` 调 #2660 的 `cj_message.lio_memory_commands.classify`，“你记得我什么”返回 `memory_query`，记、改、删、先别记、恢复返回 `memory_command`，其他返回 `None`。它不看 `CJ_LIO_MEMORY_COMMANDS`：#2698 审查里那 26 条“同词不同需求”的反例都不算指令，测试 `MemoryRecogniser` 逐条核对过路由不变。只有“改”这一类比整句宽：改记忆后面再跟一个问题（“修改我的偏好，顺便推荐个餐厅”“set my budget to 500, how do I pay with WeChat”）也算 `memory_command`（#3072 审查 P2-1）。这样保留：`CJ_LIO_MEMORY_COMMANDS` 开时 worker 的程序把同一句话也当指令作答；要改记忆的话不该交给新链路的模型，它可能答出“已改好”。新链路还没有这两行的处理函数，所以这类消息在任何计量调用之前退回旧链路，审计行是 `declined:no_program`；旧链路在 `CJ_LIO_MEMORY_COMMANDS` 开时由程序作答。识别函数不认的说法（比如“记住我住在外滩附近的酒店”）仍是普通消息，由模型回答；系统提示词要求“已保存”只能来自状态行，诚实检查在 #2656。
 - 已经在中国、停留期过了的问法（“我签证过期了还在中国怎么办”）仍和旧链路一样被认成入境政策：只看字面分不开它和“签证过期了还能入境吗”。评测集里标了 `known`，留给轻量模型调用和 #2661。
 - 语言现在按 `zh` 和其他两类处理（事实卡和固定话术只有中英两版）。加语言时改 `facts.py` 和 `gate.py` 的取法。
 
