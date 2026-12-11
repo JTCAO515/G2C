@@ -539,3 +539,42 @@ def test_after_item_removed_earlier_in_the_same_list_is_unknown():
     error = _rejected(doc4(BEIJING), [dict(op='remove_item', item='palace'),
                                       dict(op='add_item', day=2, text='X', after_item='palace')], 'unknown_item')
     assert error.index == 1
+
+
+# ---------------------------------------------------------------- create_trip (P4-d)
+def _hotel(name):
+    return dict(place=dict(state='unconfirmed', amap_id=None, name_zh=name, name_en=name, name_en_source=None,
+                           coordinate=None, coordinate_role=None, address=None, source=None))
+
+
+def _create(**changes):
+    op = dict(op='create_trip', title='北京两日', days=[dict(theme='故宫', area='东城'), dict(theme='长城', area='延庆')],
+              items=[dict(day=2, text='八达岭长城', start='09:00', end='12:00'), dict(day=1, text='故宫'),
+                     dict(day=1, text='景山', start='15:00')],
+              lodging=dict(area='东城', recommendations=[_hotel('甲'), _hotel('乙')]))
+    op.update(changes)
+    return op
+
+
+def test_create_document_builds_structured4_in_day_order():
+    from cj_trip.trip_ops import create_document
+    applied = create_document(_create(start_date='2027-03-12'))
+    document = applied.document
+    assert document['content_version'] == 'structured.4' and document['calendar']['start_date'] == '2027-03-12'
+    assert [(i['schedule']['start']['day_index'], i['text']) for i in document['items']] == [
+        (1, '故宫'), (1, '景山'), (2, '八达岭长城')]
+    assert [e['kind'] for e in applied.diff] == ['add_item'] * 3 and applied.added == applied.touched
+    assert {c['kind'] for c in document['date_checks']} == {'weather', 'day_opening'}
+
+
+def test_create_document_refusals():
+    from cj_trip.trip_ops import create_document
+    for op, code in ((_create(lodging=dict(area='东城', recommendations=[_hotel('甲')])), 'invalid'),
+                     (_create(items=[dict(day=3, text='x')]), 'unknown_day'),
+                     (_create(items=[dict(day=1, text='a', start='10:00', end='12:00'),
+                                     dict(day=1, text='b', start='11:00')]), 'overlap'),
+                     (_create(extra=1), 'invalid'),
+                     (dict(_create(), op='add_item'), 'unsupported')):
+        with pytest.raises(OpRejected) as error:
+            create_document(op)
+        assert error.value.code == code, (op, error.value)

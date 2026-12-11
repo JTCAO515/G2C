@@ -133,6 +133,8 @@ class TurnState:
     writes: tuple = ()  # WriteStatus
     legacy_planning_open: bool = False  # the old planning dialogue is waiting for an answer
     stretch: Stretch | None = None  # where this stretch begins (#2645); metadata for the trace and edit_trip
+    safety_profile: object = None  # safety_profile.Profile of this turn, set by step 1 while CJ_LIO_HARNESS_SAFETY_PROFILE is 1 (M-3);
+    # the checks of step 6 read it from here instead of building it again
 
 
 @dataclass(frozen=True)
@@ -155,6 +157,8 @@ class FactCard:
 class Gate:
     risk: str | None = None  # None | 'emergency' | 'decline' (a request Lio turns down with a reviewed sentence)
     keys: tuple = ()  # the safety requirements that matched
+    allergy: bool = False  # with a profile: strip_unsafe takes tasting advice out (safety_gate computes it); unused without
+    profile: object = None  # the turn's safety_profile.Profile while CJ_LIO_HARNESS_SAFETY_PROFILE is 1 (M-3), else None
 
 
 @dataclass(frozen=True)

@@ -224,3 +224,26 @@ def test_under_the_memory_mask_a_command_answer_records_what_it_showed():
 
     _, state, _, _, _ = run('你记得我什么', ON)
     assert records(state) == ([], [])
+
+
+def test_a_pool_account_gets_one_sentence_for_every_command_and_nothing_is_read_or_prompted():
+    # #3059: CJ_SIGNIN_POOL_MEMORY_OFF on and this scope on the pool roster (#3019).
+    pool = dict(ON, CJ_SIGNIN_POOL_MEMORY_OFF='on')
+    for consent in ({}, {'CJ_LIO_MEMORY_CONSENT_REQUIRED': '1'}):
+        for question, locale in (('你记得我什么', 'zh'), ('What do you remember about me?', 'en'), ('记住我喜欢慢节奏', 'zh'),
+                                 ('Please remember: I prefer slow-paced trips.', 'en'), ('记住我对花生过敏', 'zh'),
+                                 ('把我记忆里的预算改成500', 'zh'), ('forget my pace', 'en'), ('先别记', 'zh'),
+                                 ('resume memory', 'en')):
+            with patch('cj_api.signin_pool_memory._scopes', return_value=frozenset({'scope'})):
+                status, state, tools, extraction, _ = run(question, dict(pool, **consent), locale=locale)
+            assert status == 'completed' and tools.inputs is None and extraction.calls == [], question
+            assert state.text == REPLIES[('pool', None)][locale], question
+            assert state.effects == () and extraction.events == [], question   # no consent prompt, nothing published
+            assert '慢节奏的旅行' not in state.text and 'Museums' not in state.text
+
+
+def test_an_account_off_the_pool_roster_is_answered_as_before():
+    pool = dict(ON, CJ_SIGNIN_POOL_MEMORY_OFF='on')
+    with patch('cj_api.signin_pool_memory._scopes', return_value=frozenset({'another-scope'})):
+        _, state, _, _, _ = run('你记得我什么', pool)
+    assert state.text == '我目前保存了这些偏好：\n- 慢节奏的旅行\n- Museums\n可以在「记忆」页查看和修改。'

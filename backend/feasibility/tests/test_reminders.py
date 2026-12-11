@@ -244,3 +244,89 @@ def test_trip_is_not_changed():
     triggers(value, facts_for(booking={'f': booking_fact()}, closed={'a': closed_fact()}), bj('2026-12-10T09:00:00'),
              ALL)
     assert json.dumps(value, sort_keys=True) == before
+
+
+# --- last service (A-3 #2847) --------------------------------------------------------------------------------------
+from test_plan_check import estimate  # noqa: E402
+
+METRO = (Source('北京地铁', 'https://www.bjsubway.com/', '2026-12-07'),)
+
+
+def late_trip(leaves='22:30', *, ends_next_day=False, start='2026-12-14'):
+    """Day 1 (Monday 12-14): `a` from 20:00 to `leaves`, a transit leg to the hotel."""
+    document = doc([[('a', '后海', '20:00', leaves, 'free_time'), ('b', '酒店', '23:59', None, 'hotel')], []], start)
+    if ends_next_day:
+        next(i for i in document['items'] if i['id'] == 'a')['schedule']['end']['day_index'] = 2
+    return {'trip_id': 'trip-1', 'content': estimate(document, 'a', 'b', 'transit', 600)}
+
+
+def last_card(last='23:00', checked='2026-12-07', **values):
+    fact = Fact('beijing.metro.line-1.last', {'last_service': last, **values}, METRO,
+                date.fromisoformat(checked) + timedelta(days=30), None)
+
+    def facts(topic, subject):
+        return fact if topic == 'last_service' and subject.get('from_item_id') == 'a' else None
+    return facts
+
+
+def test_late_transit_with_no_data_is_a_card_saying_unverified_and_no_time():
+    """Today: no last-service card exists anywhere (#2982), so this is the only last_service record served."""
+    (t,) = triggers(late_trip('22:30'), lambda topic, item: None, bj('2026-12-14T09:00:00'), ALL)
+    assert t.record() == {
+        'version': 'REMINDER-TRIGGER.1', 'kind': 'last_service',
+        'subject': {'trip_id': 'trip-1', 'item_id': 'a', 'key': 'a>b'}, 'day': '2026-12-14', 'fire_at': None,
+        'expires_at': '2026-12-14T22:30:00+08:00', 'level': 'ask',
+        'facts': {'day': '2026-12-14', 'line': None, 'last_departure': None, 'planned_departure': '22:30',
+                  'buffer_minutes': 20},
+        'sources': [], 'dedupe_key': 'last_service:a>b:2026-12-14:unverified',
+        'proposal': ['review_change', 'dismiss', 'mute_kind']}
+
+
+def test_missing_the_last_service_asks_and_may_remind_at_four():
+    (t,) = triggers(late_trip('22:50'), last_card(line='1号线'), bj('2026-12-14T09:00:00'), ALL)
+    record = t.record()
+    assert (record['fire_at'], record['level'], record['subject']['key']) == (
+        '2026-12-14T16:00:00+08:00', 'ask', 'beijing.metro.line-1.last')
+    assert record['facts'] == {'day': '2026-12-14', 'line': '1号线', 'last_departure': '23:00',
+                               'planned_departure': '22:50', 'buffer_minutes': 20}
+    assert record['sources'] == [{'title': '北京地铁', 'url': 'https://www.bjsubway.com/', 'checked_at': '2026-12-07'}]
+    assert record['proposal'] == ['review_change', 'set_reminder', 'dismiss', 'mute_kind']
+    assert record['dedupe_key'] == 'last_service:beijing.metro.line-1.last:2026-12-14'
+
+
+def test_in_time_for_the_last_service_gives_nothing():
+    assert triggers(late_trip('22:40'), last_card(), bj('2026-12-14T09:00:00'), ALL) == ()   # 20 minutes to spare
+    assert triggers(late_trip('21:30'), lambda topic, item: None, bj('2026-12-14T09:00:00'), ALL) == ()  # not late
+
+
+def test_after_four_the_card_stays_without_a_notification_until_departure():
+    (t,) = triggers(late_trip('22:50'), last_card(), bj('2026-12-14T17:00:00'), ALL)
+    assert (t.fire_at, 'set_reminder' in t.proposal) == (None, False)
+    assert triggers(late_trip('22:50'), last_card(), bj('2026-12-14T22:50:00'), ALL) == ()   # gone once departed
+    assert triggers(late_trip('22:50'), last_card(), bj('2026-12-15T09:00:00'), ALL) == ()   # a day past
+
+
+def test_a_card_past_review_is_not_used_and_the_leg_is_unverified():
+    (t,) = triggers(late_trip('22:50'), last_card(checked='2026-11-01'), bj('2026-12-14T09:00:00'), ALL)
+    assert (t.variant, t.key, dict(t.facts)['last_departure'], t.sources) == ('unverified', 'a>b', None, ())
+
+
+def test_a_reminder_never_fires_on_or_after_the_cards_review_day():
+    (t,) = triggers(late_trip('22:50', start='2027-01-06'), last_card(checked='2026-12-07'),
+                    bj('2027-01-05T09:00:00'), ALL)   # review day 2027-01-06 = the trip day
+    assert t.fire_at is None and t.variant is None
+
+
+def test_an_item_past_midnight_leaves_the_next_morning():
+    (t,) = triggers(late_trip('00:30', ends_next_day=True), lambda topic, item: None, bj('2026-12-14T09:00:00'), ALL)
+    assert (t.day.isoformat(), dict(t.facts)['planned_departure'], t.expires_at.isoformat()) == (
+        '2026-12-14', '00:30', '2026-12-15T00:30:00+08:00')
+    (t,) = triggers(late_trip('00:30', ends_next_day=True), last_card(), bj('2026-12-14T09:00:00'), ALL)
+    assert (t.variant, dict(t.facts)['last_departure']) == (None, '23:00')
+
+
+def test_last_service_can_be_turned_off_and_needs_a_dated_trip():
+    assert triggers(late_trip('22:30'), lambda topic, item: None, bj('2026-12-14T09:00:00'),
+                    [k for k in ALL if k != 'last_service']) == ()
+    undated = late_trip('22:30', start=None)
+    assert triggers(undated, lambda topic, item: None, bj('2026-12-14T09:00:00'), ALL) == ()

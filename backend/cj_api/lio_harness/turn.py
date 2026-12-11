@@ -19,6 +19,7 @@ from .loop import run_loop
 from .packs import PACKS
 from .prompt import PROMPT_VERSION
 from .router import route_intent
+from .switch import safety_profile_enabled
 from .data import Reply, TurnResult
 from .verify import enforced, trace_entry, verify
 
@@ -52,9 +53,18 @@ def _finish(ports, request, result):
 
 def handle_turn(request, ports, *, disabled_checks=frozenset()):
     state = ports.state.load(request)
-    gate = safety_gate(request, state)
+    profile = None
+    if safety_profile_enabled():
+        from .safety_profile import for_turn
+        profile = for_turn(request, state)
+        # The checks of step 6 get it with the state they already take.
+        state = replace(state, safety_profile=profile)
+    gate = safety_gate(request, state, profile)
     route = route_intent(request, state, gate, classify=ports.classify, memory_intent=ports.memory_intent)
     trace = dict(_trace(request, gate, route), stretch=None if state.stretch is None else state.stretch.as_trace())
+    if profile is not None:
+        # What R-2b and the later checks read: the keys that hold this turn and the file constraints the conversation took back.
+        trace['safety_profile'] = dict(keys=list(profile.keys), taken_back=[stated.key for stated in profile.taken_back])
     channel = route.intent.channel
     if channel == 'legacy':
         return _finish(ports, request, TurnResult('declined', reason='legacy_intent', trace=dict(trace, outcome='declined')))
