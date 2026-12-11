@@ -138,6 +138,10 @@ LIO_SWITCHES=frozenset({
     # cj_trip.reminder_weather; api only; read on every request; only '1' turns it on). Off until the App is confirmed
     # to show, mute and word weather_alert cards (#2852, coordinator reminders 860). Registered only: absent stays off.
     'CJ_LIO_TRIP_WEATHER_ALERTS',
+    # #2847 (A-3): the trip reminder read also computes `last_service` (cj_trip.local_reminder_read; api only; read on
+    # every request; only '1' turns it on; no external call). Off until the App shows and mutes it (#2852, coordinator
+    # reminders 961). Registered only: absent stays off.
+    'CJ_LIO_TRIP_LAST_SERVICE',
     # #2687 (build 100): the new Lio chain behind the old one (cj_api.lio_harness.switch; worker reads it). The main
     # switch only '0'/'1' with a subject list (or exactly `all`); the two safety switches of #2661 and the
     # thinking-effort switch only '0'/'1'. Registered only: absent stays off. C9 counted these five names in the three

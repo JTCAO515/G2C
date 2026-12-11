@@ -3,7 +3,7 @@
 主动提醒的触发记录（#2663「A 主动提醒与在途」）。方案见 A-1 文档 `docs/plan/build100/proactive-reminders.md`（#2859）第三节。
 
 - 服务端计算：`backend/feasibility/cj_feasibility/reminders.py`，纯函数 `triggers(trip, facts, now, enabled_kinds)`。
-  不连数据库、不联网、不调模型。现在算三类：`booking_release`、`closed_day`（A-2 #2846），以及 `weather_alert`（A-4 #2848，预警由调用方先查好再传进来，见下文）。
+  不连数据库、不联网、不调模型。现在算四类：`booking_release`、`closed_day`（A-2 #2846），`last_service`（A-3 #2847，见下文），以及 `weather_alert`（A-4 #2848，预警由调用方先查好再传进来，见下文）。
 - 本机计算的类别（免签、车次、该出发了）产出同一种记录，由 A-5、A-6、A-8 落实。
 - 读取路由 `GET /v1/trip-reminders` 和服务端开关 `CJ_LIO_TRIP_REMINDERS`：见本目录 `TRIP-REMINDERS.1.md`。
 
@@ -66,6 +66,46 @@
 - `facts.headline`、`facts.event_name` 是预警原文（中文）。卡片文字由 A-7 按旅客的语言来写；`facts.event` 是固定的英文类型名，本机模板可以直接用。
 - `sources`：标题是发布机构（没有就写 QWeather），地址是和风的署名页，`checked_at` 是发布日期。
 - `proposal`：`review_change`（把户外项换成室内项的提议）、`dismiss`、`mute_kind`。和风不提供预警原文的官方链接，所以没有 `open_official`。
+
+## last_service（A-3 #2847，2026-12-10 新增）
+
+只新增这一类的说明，记录格式 REMINDER-TRIGGER.1 一个字段都不变。不调用任何外部接口。服务端由开关 `CJ_LIO_TRIP_LAST_SERVICE` 控制，默认关（见 `TRIP-REMINDERS.1.md` 末尾的「实现状态（A-3）」）。
+
+判定直接用 `plan_check` 的末班检查，可行性检查和提醒共用同一个缓冲（`plan_check.RULES.last_service_buffer_minutes`，20 分钟）。
+
+- **公交段从什么时候算**：从前一项的结束时刻出发。前一项跨过午夜、在次日 04:00 以前结束的（例如夜场演出到 00:30），也算当天的段，出发时刻是次日的那个时刻；到次日早上才结束的项目不算。
+- **只看哪些段**：已有估算、方式是公共交通（`transit`）的段，在有日期的行程、还没过去的那一天上，而且还没出发。打车、步行的段不出。
+
+有两种记录：
+
+1. **末班未核实**（没有可用的末班事实卡，出发时刻在 22:00 或以后）：
+
+```json
+{
+  "version": "REMINDER-TRIGGER.1",
+  "kind": "last_service",
+  "subject": {"trip_id": "trip-1", "item_id": "a", "key": "a>b"},
+  "day": "2026-12-14",
+  "fire_at": null,
+  "expires_at": "2026-12-14T22:30:00+08:00",
+  "level": "ask",
+  "facts": {"day": "2026-12-14", "line": null, "last_departure": null, "planned_departure": "22:30", "buffer_minutes": 20},
+  "sources": [],
+  "dedupe_key": "last_service:a>b:2026-12-14:unverified",
+  "proposal": ["review_change", "dismiss", "mute_kind"]
+}
+```
+
+   - 只出卡，不排通知，不写任何末班时刻。卡上只能说「末班时间未核实，请自己确认或改打车」，与 `plan_check` 的 `last_service_unverified` 一致。
+   - `subject.key` 是这一段的两项 id，写成 `<前一项>><后一项>`，因为没有数据文件可以引用。`sources` 是空的。
+   - **现在事实库里没有任何末班卡（数据源见 #2982），所以服务端只会出这一种。**
+
+2. **赶不上末班**（有可用的末班事实卡，出发时刻加缓冲晚于末班）：`subject.key` 是事实卡的 key；`facts.line` 取卡里的 `line`（没有就是 null）；`last_departure` 是末班时刻；`sources` 是卡的来源。`fire_at` 是当天 16:00，只有旅客在卡上点了 `set_reminder` 才排。这个时刻已过、晚于出发时刻，或落在卡的复核到期日当天或之后，`fire_at` 就为 null，`proposal` 里也不再有 `set_reminder`。
+
+两种记录都满足：
+- `expires_at` 是计划的出发时刻；
+- `facts.planned_departure` 和 `last_departure` 都是 `HH:MM` 北京时间，跨午夜的不带日期，`day` 是这一段所在的行程日；
+- `review_change` 的意思是「看改交通或提早离开的提议」（走 U-4），不代办。
 
 ## 共享测试向量
 

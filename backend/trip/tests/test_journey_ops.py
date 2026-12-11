@@ -40,3 +40,18 @@ def test_confirm_accepts_only_the_registered_basis_and_bytes():
     assert confirm('other', action, proposal) is False
     confirm.forget('s', 'jop-1')
     assert confirm('s', action, proposal) is False
+
+
+def test_diff_line_titles_and_dates_are_plain_values():
+    assert diff_line(dict(op=0, kind='rename_trip', before='北京', after='北京三日', marks=[])) == '- 标题：北京 → 北京三日'
+
+
+def test_seeded_ids_do_not_depend_on_unrelated_content():
+    from cj_trip.trip_ops import apply_ops
+    other = json.loads(json.dumps(DOC))
+    other['title'] = '改过名字'
+    op = [dict(op='add_item', day=1, text='新点')]
+    first = apply_ops(DOC, op, seed='trip-ops-run-1')
+    second = apply_ops(other, op, seed='trip-ops-run-1')
+    assert first.diff[0]['item'] == second.diff[0]['item']
+    assert apply_ops(DOC, op).diff[0]['item'] != apply_ops(other, op).diff[0]['item']   # unseeded: as before
