@@ -9,6 +9,14 @@ import os
 
 SWITCH = 'CJ_LIO_HARNESS'
 SUBJECTS = 'CJ_LIO_HARNESS_SUBJECTS_JSON'
+# The two safety switches of #2661, read here so every switch of the new chain is in one file. Only '0' or '1'.
+DECLINE = 'CJ_LIO_HARNESS_DECLINE'  # the gate may turn a request down with a reviewed sentence
+PII_MASK = 'CJ_LIO_HARNESS_PII_MASK'  # document and card numbers are masked before the model sees them
+# The conversation's safety profile (#2983, M-3): step 1 builds it, the gate's `safety_profile` key and the tasting
+# rewrite follow it. Off, the gate is the allergy_context one of before.
+SAFETY_PROFILE = 'CJ_LIO_HARNESS_SAFETY_PROFILE'
+# The thinking effort each intent names is sent to the model only while this is 1; off, the provider decides as before.
+EFFORT = 'CJ_LIO_HARNESS_EFFORT'
 EVERYONE = 'all'
 _audit = logging.getLogger('cj_usage.audit')
 
@@ -16,6 +24,31 @@ _audit = logging.getLogger('cj_usage.audit')
 def _scopes(subjects):
     from ..local_app import ISSUER, scope_for
     return {scope_for(ISSUER, subject) for subject in subjects}
+
+
+def _on(name, environ):
+    environ = os.environ if environ is None else environ
+    value = environ.get(name, '0')
+    if value not in ('0', '1'):
+        _audit.warning('LIO_HARNESS_INVALID name=%s value_length=%d', name, len(value))
+        return False
+    return value == '1'
+
+
+def decline_enabled(*, environ=None):
+    return _on(DECLINE, environ)
+
+
+def pii_mask_enabled(*, environ=None):
+    return _on(PII_MASK, environ)
+
+
+def safety_profile_enabled(*, environ=None):
+    return _on(SAFETY_PROFILE, environ)
+
+
+def effort_enabled(*, environ=None):
+    return _on(EFFORT, environ)
 
 
 def harness_enabled(scope, *, environ=None, scopes=_scopes):

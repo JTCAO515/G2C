@@ -628,7 +628,18 @@ private struct LioSavedMemoryDetail: View {
             default: notice = language.text("Saved.", "已保存。")
             }
         case .rejected:
-            notice = language.text("Couldn’t save this change. Try again.", "暂时无法保存这次修改，请再试一次。")
+            // #2762: a refusal says this request did not apply, not that the change is missing: an earlier request
+            // may have applied with its answer lost, and this one then carried an old version (409). Read first.
+            await load()
+            if alreadyApplied(operation, text: text) {
+                switch operation {
+                case .pause, .resume: notice = nil
+                default: notice = language.text("Saved.", "已保存。")
+                }
+            } else {
+                notice = language.text("Couldn’t save this change. Try again.", "暂时无法保存这次修改，请再试一次。")
+            }
+            return .finished
         case .notObserved:
             // The service answered that it has not applied this change. Trying again reads it once more first.
             notice = language.text("This change didn’t go through. Try again.", "这次修改没有生效，请再试一次。")

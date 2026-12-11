@@ -420,7 +420,9 @@ private struct LocalSupportEmbassyPicker: View {
             .navigationTitle(language.text("Choose your nationality", "选择你的国籍"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
+                    // R1 (#2782): ink like the other sheets' Close; vermilion stays on the page's main action.
                     Button(language.text("Close", "关闭")) { dismiss() }
+                        .tint(LioTheme.ink)
                 }
             }
         }

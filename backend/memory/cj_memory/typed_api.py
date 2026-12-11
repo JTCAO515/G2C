@@ -193,6 +193,11 @@ def _register_typed_routes(app,*,database,auth_dir,configuration,max_body_bytes,
             first=boundary.checker.check(token)
             if first.status is not AdmissionStatus.ALLOWED:raise MemoryAccessBlocked(first)
             principal=first.principal;scope=scope_for(principal.issuer,principal.subject)
+            if kind=='save':
+                # #3019: no manual save for a formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on, refused
+                # before anything is read or written (403 ACCESS_DENIED, do_not_retry). Off: nothing is read here.
+                from cj_api.signin_pool_memory import memory_off
+                if memory_off(scope):raise MemoryAccessBlocked()
             def admit():
                 current=boundary.checker.check(token)
                 if current.status is not AdmissionStatus.ALLOWED or current.principal!=principal:

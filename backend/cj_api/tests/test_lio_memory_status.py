@@ -119,6 +119,39 @@ class Status(Env):
         self.assertIn('记忆未开启', pm.status_prompt('not_granted'))
 
 
+class Unavailable(Env):
+    """#2721: a fence-only RUN, or one whose every item is past the byte budget, gave the model no Memory although some may
+    be saved: the status says Memory could not be read this time, never "nothing is saved"."""
+    def status(self, texts, *, unavailable, allowed=True):
+        os.environ.update(CJ_LIO_MEMORY_STATUS='on', CJ_LIO_MEMORY_GUARD='on', CJ_LIO_MEMORY_CONSENT_REQUIRED='1')
+        worker = SimpleNamespace(lio_memory=granted(allowed), memory_run=SimpleNamespace(memory_unavailable=unavailable))
+        return pm.answer_guarded(worker, BINDING, MemoryRun(list(texts)).messages('q'))[2]
+
+    def test_no_memory_this_run_is_unavailable_not_empty(self):
+        self.assertEqual(self.status([], unavailable=True), 'unavailable')
+        self.assertEqual(self.status([], unavailable=False), 'empty')
+        self.assertEqual(self.status(['I like museums'], unavailable=True), 'saved')
+        self.assertEqual(self.status([], unavailable=True, allowed=False), 'not_granted')
+        self.assertIsNone(self.status([], unavailable=True, allowed=None))
+        self.assertEqual(self.status([], unavailable='yes'), 'empty')   # only True counts
+
+    def test_the_unavailable_prompt_never_says_nothing_is_saved(self):
+        text = pm.status_prompt('unavailable')
+        self.assertTrue(text.startswith(' Memory status: on, but'))
+        self.assertIn('暂时无法查看已保存的偏好', text)
+        self.assertIn('never say that nothing is saved', text)
+        self.assertNotIn('目前没有保存的偏好', text)
+        self.assertIn('never say it is saved', text)
+
+    def test_the_answer_filters_keep_the_cannot_check_sentence(self):
+        # #2626 A and #1976 rewrite or drop save claims; this readback must reach the traveler as written.
+        for text, locale in (('暂时无法查看已保存的偏好，这次先按你刚说的来安排。', 'zh'),
+                             ("I can't check your saved preferences right now, so I'll go with what you said in this "
+                              "chat.", 'en')):
+            with mock.patch.dict(os.environ, {'CJ_LIO_MEMORY_STATUS': 'on'}):
+                self.assertEqual(display_answer(text, locale), text)
+
+
 class WorkerAnswer(Env):
     def run_worker(self, answer):
         os.environ.update(CJ_LIO_MEMORY_STATUS='on', CJ_LIO_MEMORY_GUARD='on')

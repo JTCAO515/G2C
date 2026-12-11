@@ -22,12 +22,25 @@ struct LioTravelProfile: Equatable, Sendable {
     var nationality: String?
     /// Back to Hotel's saved hotel.
     var hotel: LioStayHotel?
-    /// Food allergies typed on the show cards. Saved memory is on the server and is not read here.
+    /// Halal or vegetarian (#2853), then the food allergies, as kept with the show cards. Saved memory is on the
+    /// server and is not read here. Read only by `menuNeeds`, for the menu page on this phone (659).
     var dietary: [LioDietaryNeed] = []
     /// Whether the traveller flies on to a third country (the transit rules depend on it); trip home's answer.
     var onwardToThirdCountry = false
     /// #1790: the current plan's places that have a day and a start time, for "time to leave" reminders.
     var stops: [Stop] = []
+    /// A-8 (#2852): the current plan, for the server's reminder records of its trip.
+    var currentTrip: Trip?
+    /// A-6 (#2850): the flight or train number the traveller gave in the trip home's arrival step. Kept on the phone;
+    /// only the train check reads it (`LioTravelNumberReminders.trainCheck(profile:now:)`).
+    var arrivalNumber: String?
+
+    struct Trip: Equatable, Sendable {
+        let id: String
+        let version: Int64
+        /// A trip the server keeps (`source == .chat`, the journey's too); a template's id is the phone's own.
+        let fromServer: Bool
+    }
 
     struct Stop: Equatable, Sendable {
         let day: LioTripDay
@@ -62,9 +75,11 @@ struct LioTravelProfile: Equatable, Sendable {
         let code = nationality?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         result.nationality = code.isEmpty ? nil : code
         result.hotel = hotel
-        result.dietary = (showCard?.foodAllergies ?? []).map(\.dietaryNeed)
+        result.dietary = showCard.map(LioDietSync.menuNeeds) ?? []
         result.onwardToThirdCountry = profile?.onwardToThirdCountry ?? false
         result.stops = stops(of: plan, arrival: result.arrival)
+        result.currentTrip = plan.map { Trip(id: $0.tripID, version: $0.tripVersion, fromServer: $0.source == .chat) }
+        result.arrivalNumber = profile?.arrivalNumber
         return result
     }
 
@@ -119,6 +134,43 @@ struct LioTravelProfile: Equatable, Sendable {
     var menuNeeds: [LioDietaryNeed] { dietary }
 }
 
+/// #2853: the show cards and the menu page tick the same diets. Halal and vegetarian are kept as `diet`, the nine
+/// allergens as `foodAllergies`; the menu's other choices (no pork, no coriander…) stay on the menu page.
+enum LioDietSync {
+    /// What the menu page ticks when it opens: the kept diets in the menu's order, then the allergies.
+    static func menuNeeds(_ details: LioShowCardDetails) -> [LioDietaryNeed] {
+        let diets = details.dietNeeds
+        return LioShowCardDetails.keptDiets.filter(diets.contains) + details.foodAllergies.map(\.dietaryNeed)
+    }
+
+    /// The details after the menu page changed its ticks from `before` to `after`. Only what was ticked or unticked
+    /// there changes: a diet or allergy changed meanwhile on the cards page stays, and so does everything else.
+    static func details(_ details: LioShowCardDetails, from before: [LioDietaryNeed],
+                        to after: [LioDietaryNeed]) -> LioShowCardDetails {
+        let added = Set(after).subtracting(before)
+        let removed = Set(before).subtracting(after)
+        var input = LioShowCardInput()
+        details.apply(to: &input)
+        input.diet = input.diet.union(added.intersection(LioShowCardDetails.keptDiets)).subtracting(removed)
+        for allergen in LioFoodAllergen.allCases {
+            if added.contains(allergen.dietaryNeed) { input.foodAllergies.insert(allergen) }
+            if removed.contains(allergen.dietaryNeed) { input.foodAllergies.remove(allergen) }
+        }
+        return LioShowCardDetails(input)
+    }
+
+    /// Writes one change of the menu page's ticks back to the show-card details, as the file is now. A file that
+    /// cannot be read now (account changed, phone locked) throws and is left alone; nothing is written when the
+    /// change touches nothing the cards keep.
+    @MainActor static func keep(from before: [LioDietaryNeed], to after: [LioDietaryNeed],
+                                in store: LioShowCardDetailsStore) throws {
+        let saved = try store.load()
+        let details = details(saved, from: before, to: after)
+        guard details != saved else { return }
+        if details == LioShowCardDetails() { try store.clear() } else { try store.save(details) }
+    }
+}
+
 extension LioFoodAllergen {
     /// The show-card allergen as the menu's dietary need (the two lists name the same nine allergens).
     var dietaryNeed: LioDietaryNeed {
@@ -145,6 +197,8 @@ public struct LioTravelProfileSource: Sendable {
     /// #2305: how the trip home's list differs from the plans saved on this phone (the server's trips beside them);
     /// nil reads the phone's plans alone, as before.
     private var planAdjustment: PlanAdjustment?
+    /// #2853: where the menu page writes back what it ticks; nil when the host keeps no show-card details.
+    private var detailsStore: (@MainActor @Sendable () -> LioShowCardDetailsStore)?
 
     init(read: @escaping @MainActor @Sendable (_ today: LioTripDay) -> LioTravelProfile) { load = { today, _ in read(today) } }
 
@@ -153,6 +207,9 @@ public struct LioTravelProfileSource: Sendable {
     }
 
     @MainActor func read(_ today: LioTripDay) -> LioTravelProfile { load(today, planAdjustment) }
+
+    /// #2853: the show-card details the menu page keeps in step with.
+    @MainActor func showCardDetails() -> LioShowCardDetailsStore? { detailsStore?() }
 
     /// #2305: the same source, picking the current trip from `adjust(saved plans)`, so the tools and "Add to trip"
     /// talk about the trip the trip home shows.
@@ -168,7 +225,7 @@ public struct LioTravelProfileSource: Sendable {
                               defaults: UserDefaults = .standard,
                               isCurrent: @escaping @MainActor @Sendable () -> Bool) -> Self {
         let defaults = UncheckedDefaults(value: defaults)
-        return Self(load: { today, adjust in
+        var source = Self(load: { today, adjust in
             guard isCurrent() else { return LioTravelProfile() }
             let hotelStore = LioReturnHotelStore(
                 directory: LioReturnHotelStore.storageDirectory(inMessageDirectory: messageDirectory), isCurrent: isCurrent)
@@ -179,6 +236,11 @@ public struct LioTravelProfileSource: Sendable {
                 nationality: defaults.value.string(forKey: LioArrivalTrip.nationalityStorageKey),
                 hotel: (try? hotelStore.load()) ?? nil, showCard: try? detailsStore.load(), today: today)
         })
+        source.detailsStore = {
+            LioShowCardDetailsStore(directory: LioShowCardDetailsStore.storageDirectory(inMessageDirectory: messageDirectory),
+                                    isCurrent: isCurrent)
+        }
+        return source
     }
 
     private struct UncheckedDefaults: @unchecked Sendable { let value: UserDefaults }

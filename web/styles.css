@@ -69,6 +69,8 @@ p, li { text-wrap: pretty; }
 }
 
 /* Hero */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.chat-entry { color: var(--ink); font-weight: 600; text-underline-offset: .22em; padding-block: 10px; }
 .hero {
   max-width: var(--wrap); margin: 0 auto; padding: 64px 24px 88px;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; align-items: center;

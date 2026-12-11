@@ -233,8 +233,9 @@ struct LioChatReviewConsentTests {
         #expect(await LioChatReviewConsentSync.run(consent: value, client: nil) == .unavailable)
     }
 
-    /// The wording and its version move together: any change to what the notice says must come with a new
-    /// `textVersion` (contract LIO-CHAT-REVIEW-CONSENT-V1.md), and then this pin is updated with both.
+    /// The wording and its version move together: once a text has shipped, any change to what the notice says must
+    /// come with a new `textVersion` (contract LIO-CHAT-REVIEW-CONSENT-V1.md), and then this pin is updated with both.
+    /// Before the first release (now: chat-review-2026-12 awaits JT) the draft may change under the same version.
     @Test func theWordingIsPinnedToItsVersion() {
         let shown = [LioLanguage.english, .chinese].flatMap { l in
             [LioChatReviewConsentCopy.title(l)] + LioChatReviewConsentCopy.lines(l)
@@ -242,7 +243,28 @@ struct LioChatReviewConsentTests {
         }.joined(separator: "\n")
         let digest = SHA256.hash(data: Data(shown.utf8)).map { String(format: "%02x", $0) }.joined()
         #expect(LioChatReviewConsentCopy.textVersion == "chat-review-2026-12")
-        #expect(digest == "d24b30734637eca89a9c9eaef7a2c500cfe49c32ec563f077f454fc9290bc9c0", "the consent text changed: give it a new textVersion and update this pin")
+        #expect(digest == "c00f67bbf87326fc855096207814c7533903afa8a0c154eb1896d7f8dc828758", "the consent text changed: give it a new textVersion and update this pin")
+    }
+
+    /// Me → Privacy tells "never agreed" from "withdrew" (policy 1.3 section 8: reading stops from the next sample).
+    @Test func offAfterAGrantIsAWithdrawalAndSurvivesARelaunch() throws {
+        let root = try temporaryRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let first = consent(root, hasServer: false)
+        #expect(first.set(false))
+        #expect(first.choice == .withdrawn && !first.everGranted, "declining the question is not a withdrawal")
+        #expect(first.set(true) && first.everGranted)
+        #expect(first.set(false))
+        #expect(first.choice == .withdrawn && first.everGranted)
+        let again = consent(root, hasServer: false)
+        #expect(again.choice == .withdrawn && again.everGranted)
+        let other = try temporaryRoot()
+        defer { try? FileManager.default.removeItem(at: other) }
+        let adopted = consent(other)
+        adopted.finishServerCheck(.init(state: .granted, recorded: true, textVersion: LioChatReviewConsentCopy.textVersion))
+        #expect(adopted.everGranted)
+        #expect(LioChatReviewConsentCopy.settingOffDetail(.chinese) == "未同意：我们不会读取你的对话。")
+        #expect(LioChatReviewConsentCopy.settingWithdrawnDetail(.chinese).hasPrefix("已撤回：从下一次抽取起不再读取"))
     }
 
     @Test func theTextVersionIsTheContractsShape() {

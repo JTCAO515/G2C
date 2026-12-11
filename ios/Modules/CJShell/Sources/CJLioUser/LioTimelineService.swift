@@ -20,12 +20,12 @@ struct LioTimelineTurn: Sendable {
     let memoryPrompt: Bool
     /// Tool cards under the answer (LIO-answer-rich.1, #1993).
     let cards: [LioTimelineWire.Card]
+    /// The new chain's catalogue cards (LIO-answer-rich.2, #2836).
+    var showCards: [LioCatalogCard] = []
     /// #2001: which remembered preferences the answer was based on (nil unless rich and the note are both on).
     let memoryNote: LioMemoryUsedNote?
     /// #2010: the saved memories the server says this plan was based on. Passive data: nothing shows it by itself.
     let memoryUsed: LioTimelineWire.MemoryUsed?
-    /// #1994: what the automatic save of this answer did (nil unless rich and the notice or undo switch are on).
-    let tripReceipt: LioTimelineWire.TripReceipt?
 
     var isActive: Bool {
         switch status {
@@ -36,8 +36,6 @@ struct LioTimelineTurn: Sendable {
 
     init(_ message: LioTimelineWire.Message, richEnabled: Bool = LioAnswerRichFeature.enabledInBuild,
          memoryNoteEnabled: Bool = LioMemoryNoteFeature.enabledInBuild,
-         autosaveNoticeEnabled: Bool = LioAutosaveNoticeFeature.enabledInBuild,
-         autosaveUndoEnabled: Bool = LioAutosaveUndoFeature.enabledInBuild,
          places repository: LioPlaceRepository = .bundled) {
         messageID = message.id
         text = message.question
@@ -51,10 +49,11 @@ struct LioTimelineTurn: Sendable {
             ? LioPlaceMentions.resolve(answer: message.answer, entities: message.rich?.entities ?? [], in: repository) : []
         memoryPrompt = richEnabled && message.rich?.memoryPrompt == true
         cards = richEnabled ? message.rich?.cards ?? [] : []
+        showCards = richEnabled ? LioCatalogCard.cards((message.rich?.show ?? []).compactMap {
+            try? JSONSerialization.jsonObject(with: $0)
+        }) : []
         memoryNote = richEnabled && memoryNoteEnabled ? LioMemoryUsedNote(message.rich?.memoryUsed) : nil
         memoryUsed = richEnabled ? Self.displayable(message.rich?.memoryUsed) : nil
-        tripReceipt = LioAutosaveReceiptFeature.reads(notice: autosaveNoticeEnabled, undo: autosaveUndoEnabled, rich: richEnabled)
-            ? message.rich?.tripReceipt : nil
         memoryTags = message.memoryTags.filter { LioPublicDisplay.permitsText($0.text) }
         sources = Self.projectSources(message.sources.map { ($0.title, $0.link) }, messageID: message.id)
         status = Self.status(message.state, activity: message.activity, answer: message.answer)
@@ -73,7 +72,6 @@ struct LioTimelineTurn: Sendable {
         cards = []
         memoryNote = nil
         memoryUsed = nil
-        tripReceipt = nil
         // Native calendar/rich summaries keep their actual type and binding in exploration.trip.
         itinerary = nil
         memoryTags = message.memoryTags.filter { LioPublicDisplay.permitsText($0.text) }
@@ -115,6 +113,9 @@ struct LioTimelineTurn: Sendable {
 enum LioTimelineUpdate: Sendable {
     case snapshot(LioTimelinePage)
     case failed(LioRequestProblem)
+    /// #2632: these active answers have not changed for `stallStopAfter`; automatic reads stopped (the stream ends after
+    /// this). The message offers a manual refresh.
+    case paused(Set<Data>)
 }
 
 struct LioTimelinePage: Sendable {
@@ -177,7 +178,8 @@ extension LioService {
         }, read: { id, before in
             try await noted(readFailed) {
                 try await client.timeline(conversationID: id, before: before, version: version,
-                                          declaresAnswerLayout: answerLayout, declaresAnswerRich: answerRich)
+                                          declaresAnswerLayout: answerLayout, declaresAnswerRich: answerRich,
+                                          declaresAnswerShow: answerRich)
             }
         }, destination: destination, scopedVersion: version, recoverFirst: { id in
             try await noted(readFailed, stage: .firstSendLookup) {
@@ -318,6 +320,7 @@ extension LioService {
                             switch update {
                             case .snapshot(let page): timeline = page
                             case .failed(let failure): continuation.yield(.readFailed(failure)); continue
+                            case .paused(let ids): continuation.yield(.paused(ids)); return
                             }
                             continuation.yield(.snapshot(timeline))
                             if let status = timeline.turns.first(where: { $0.id == question.id })?.status {
@@ -440,7 +443,8 @@ private actor LioTimelineSession {
                 // probe decides when a full read happens. nil otherwise, and then nothing below changes.
                 var probing: LioProbeSchedule?
                 if let adaptive, adaptive.probe != nil, !adaptive.probeAvailability.isUnavailable {
-                    probing = LioProbeSchedule(adaptive.tuning, watching: waitingIDs)
+                    probing = LioProbeSchedule(adaptive.tuning, watching: waitingIDs,
+                                               alreadyUsed: adaptive.probeBudget.used(by: waitingIDs, at: start))
                 }
                 var lastFullRead: ContinuousClock.Instant?
                 var boundary: String?
@@ -450,6 +454,8 @@ private actor LioTimelineSession {
                 /// #2444: failed reads in a row. One failure says nothing about whether the answer is still being
                 /// written, so the last known activity carries over until `activeReadFailureLimit` reads fail.
                 var failedReads = 0
+                /// #2632: the last read showed only answers unchanged for `stallSlowAfter`: the next read waits `stallInterval`.
+                var stallSlowed = false
                 /// In the background nothing is requested; false when the observation was cancelled meanwhile.
                 func foreground() async -> Bool {
                     guard let adaptive else { return true }
@@ -538,6 +544,20 @@ private actor LioTimelineSession {
                         }
                         if adaptive != nil { readProgress = .init(timeline.turns, waiting: waitingIDs) }
                         lastFullRead = clock.now
+                        if let adaptive {
+                            // #2632: an answer the server never moves, or a message waited for that never shows on the
+                            // timeline (nothing active: read every recovery interval before), is read less often, then
+                            // not at all. With nothing waited for and nothing active there is nothing to count.
+                            let stalled = LioTimelineSessionStall.entries(timeline.turns, waiting: waitingIDs)
+                            let quiet = adaptive.stallClock.quiet(stalled, at: clock.now)
+                            if quiet >= adaptive.tuning.stallStopAfter {
+                                continuation.yield(.paused(Set(stalled.map(\.id))))
+                                return
+                            }
+                            stallSlowed = quiet >= adaptive.tuning.stallSlowAfter
+                        } else {
+                            stallSlowed = false
+                        }
                         if probeGated {
                             // Probing serves only the wait for the first text: once a read shows the answer streaming
                             // (or a settled one was read), the ordinary adaptive schedule goes on.
@@ -578,14 +598,17 @@ private actor LioTimelineSession {
                     if let failureDelay {
                         delay = withinWindow ? failureDelay : max(failureDelay, recoveryInterval ?? failureDelay)
                     } else if let readProgress, schedule != nil {
-                        delay = schedule!.afterRead(readProgress, knownActive: knownActive, withinWindow: withinWindow,
-                                                    at: start.duration(to: now), recovery: recoveryInterval)
+                        let adaptiveDelay = schedule!.afterRead(readProgress, knownActive: knownActive,
+                                                                withinWindow: withinWindow, at: start.duration(to: now),
+                                                                recovery: recoveryInterval)
+                        delay = stallSlowed ? max(adaptiveDelay, adaptive?.tuning.stallInterval ?? adaptiveDelay) : adaptiveDelay
                     } else if knownActive || withinWindow {
                         delay = interval
                     } else {
                         // The foreground observer keeps only read access after the send task ends.
                         delay = recoveryInterval ?? interval
                     }
+                    if stallSlowed { probing = nil }
                     if failureDelay == nil, probing != nil, knownActive || withinWindow, await probeTarget().applicable {
                         // The probe decides when the next full read is due (and never before the floor).
                         continue
@@ -627,6 +650,35 @@ private actor LioTimelineSession {
 
 @MainActor private final class LioOperationObservation {
     var value: LioTimelineHTTP.Observation?
+}
+
+/// #2632: what the observer compares between reads to tell an answer the server never moves.
+enum LioTimelineSessionStall {
+    /// #2632: the answers whose progress decides whether reading is slowed, each with its signature.
+    /// - The messages waited for that are active, and those not on the timeline yet (a message just sent, counted from
+    ///   when it was first missed): an older stalled answer never pauses the wait for a new one.
+    /// - Every active answer only when nothing is waited for, or every message waited for is on the timeline and settled.
+    static func entries(_ turns: [LioTimelineTurn], waiting: Set<Data>) -> [(id: Data, signature: Int)] {
+        let active = turns.filter(\.isActive)
+        let present = Set(turns.map(\.id))
+        var waited = active.filter { waiting.contains($0.id) }.map { (id: $0.id, signature: signature($0)) }
+        waited += waiting.subtracting(present).sorted { $0.lexicographicallyPrecedes($1) }
+            .map { (id: $0, signature: missingSignature) }
+        return waited.isEmpty ? active.map { (id: $0.id, signature: signature($0)) } : waited
+    }
+
+    /// The signature of a message waited for that the timeline does not show yet.
+    static let missingSignature = 0
+
+    /// #2632: what counts as a change of an active answer: its state, the length of its text, or its progress line.
+    static func signature(_ turn: LioTimelineTurn) -> Int {
+        var hasher = Hasher()
+        hasher.combine(String(describing: turn.status))
+        hasher.combine(turn.answer.unicodeScalars.count)
+        hasher.combine(turn.exploration.map { String(describing: $0) })
+        return hasher.finalize()
+    }
+
 }
 
 extension LioPollSchedule.Progress {

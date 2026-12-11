@@ -1,7 +1,8 @@
-"""Offline LIO-answer-rich.1 checks (#1984): schema plus the rules JSON Schema cannot say.
+"""Offline LIO-answer-rich.1 and .2 checks (#1984, #2836): schema plus the rules JSON Schema cannot say.
 
-    python3 -B contracts/message/check_lio_answer_rich.py        # runs the examples file
+    python3 -B contracts/message/check_lio_answer_rich.py        # runs both examples files
     from check_lio_answer_rich import check; check(rich, answer)   # raises ValueError / ValidationError
+    check(rich, answer, accepts='LIO-answer-rich.2')              # a row of a poll that declared rich.2
 
 No network, no server, no model. The server and the App run the same rules on what they send and read
 (D-1 #1989, D-2 #1990, T-1 #1994, M-1 #1999, M-3 #2001); this file is the contract's reference.
@@ -19,10 +20,16 @@ from referencing import Registry, Resource
 HERE = Path(__file__).resolve().parent
 SCHEMA = json.loads((HERE / 'lio-answer-rich-schema.1.json').read_text(encoding='utf-8'))
 EXAMPLES_PATH = HERE / 'lio-answer-rich-examples.1.json'
+SCHEMA_2 = json.loads((HERE / 'lio-answer-rich-schema.2.json').read_text(encoding='utf-8'))
+EXAMPLES_2_PATH = HERE / 'lio-answer-rich-examples.2.json'
+# The card catalogue (cards.1) lives with the code that checks it (#2836); rich.2 carries its cards as they are.
+CATALOGUE = json.loads((HERE.parents[1] / 'backend/cj_api/tests/lio_card_catalog.schema.v1.json').read_text(encoding='utf-8'))
 _HISTORY = json.loads((HERE / 'lio-trip-history-schema.4.json').read_text(encoding='utf-8'))
-VALIDATOR = Draft202012Validator(
-    SCHEMA, registry=Registry().with_resource(_HISTORY['$id'], Resource.from_contents(_HISTORY)),
-    format_checker=FormatChecker())
+_REGISTRY = Registry().with_resources(
+    (document['$id'], Resource.from_contents(document)) for document in (_HISTORY, SCHEMA, CATALOGUE))
+VALIDATOR = Draft202012Validator(SCHEMA, registry=_REGISTRY, format_checker=FormatChecker())
+VALIDATOR_2 = Draft202012Validator(SCHEMA_2, registry=_REGISTRY, format_checker=FormatChecker())
+VALIDATORS = {'LIO-answer-rich.1': VALIDATOR, 'LIO-answer-rich.2': VALIDATOR_2}
 
 MAX_RICH_BYTES = 16384
 MAX_ANSWER_SCALARS = 200000
@@ -173,12 +180,24 @@ def _memory(row):
         raise ValueError('a memory item is listed once')
 
 
-def check(rich, answer=None):
-    """Raise unless `rich` is a valid LIO-answer-rich.1 object for this row's `answer`."""
-    VALIDATOR.validate(rich)
+def _show(show):
+    """rich.2's catalogue cards: one per kind. Characters, masking and calendar dates are the catalogue's own rules
+    (cards.check, re-run by the server at every read), which this file does not repeat."""
+    kinds = [card['kind'] for card in show['cards']]
+    if len(set(kinds)) != len(kinds):
+        raise ValueError('one catalogue card per kind')
+
+
+def check(rich, answer=None, accepts='LIO-answer-rich.1'):
+    """Raise unless `rich` is a valid object for this row's `answer` on a poll that declared `accepts`."""
+    VALIDATORS[accepts].validate(rich)
     if len(json.dumps(rich, ensure_ascii=False, separators=(',', ':')).encode('utf-8')) > MAX_RICH_BYTES:
         raise ValueError('rich is longer than 16384 bytes')
-    for path, value in _walk_strings(rich):
+    if 'show' in rich:
+        _show(rich['show'])
+    # `show` follows the catalogue's character rules, not these: one-line fields keep the joiner and selectors emoji
+    # are built of (catalogue example steps-emoji-joiner), and an ask card's `original` keeps the traveler's line breaks.
+    for path, value in _walk_strings({key: item for key, item in rich.items() if key != 'show'}):
         if _CONTROL.search(value) or value != value.strip():
             raise ValueError(f'{path}: control, separator, zero-width or bidi character, or edge blank')
     if 'entities' in rich:
@@ -209,12 +228,12 @@ def _privacy(rich):
                 raise ValueError('forbidden field in ' + part + ': ' + key)
 
 
-def run_examples(path=EXAMPLES_PATH):
+def run_examples(path=EXAMPLES_PATH, accepts='LIO-answer-rich.1'):
     examples = json.loads(Path(path).read_text(encoding='utf-8'))
     answers = examples['answers']
     def verify(example):
         answer = answers[example['answer']]
-        check(example['rich'], answer)
+        check(example['rich'], answer, accepts)
         # `pieces` is what the entities are meant to point at; an offset counted in the wrong unit lands elsewhere
         found = [answer[row['start']:row['end']] for row in example['rich'].get('entities', [])]
         if 'pieces' in example and found != example['pieces']:
@@ -233,4 +252,6 @@ def run_examples(path=EXAMPLES_PATH):
 if __name__ == '__main__':
     valid, invalid = run_examples()
     print(f'LIO-answer-rich.1: {valid} valid and {invalid} invalid examples checked')
+    valid, invalid = run_examples(EXAMPLES_2_PATH, 'LIO-answer-rich.2')
+    print(f'LIO-answer-rich.2: {valid} valid and {invalid} invalid examples checked')
     sys.exit(0)
