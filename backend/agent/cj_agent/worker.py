@@ -227,6 +227,7 @@ class RunWorker:
         self.lio_memory = lio_memory
         # P0-A: the run id whose read-only answer stands in for an intake side reply (no Memory extraction, as before).
         self.lio_no_memory_extract = None
+        self.lio_safety_first_run = None  # #3076: the RUN a safety lead answers; its prompt says no memory changed
         # R-0 #2660: set per RUN (by run_id) only with CJ_LIO_MEMORY_COMMANDS on.
         self.lio_memory_paused = None
         self.lio_memory_earlier = None
@@ -718,6 +719,7 @@ class RunWorker:
         if safety_kinds:
             # #3076: nothing from this message becomes a memory suggestion (the old answer and the new chain both read it).
             self.lio_no_memory_extract = binding.run_id
+            self.lio_safety_first_run = binding.run_id
             logging.getLogger('cj_usage.audit').info('LIO_SAFETY_FIRST run_id=%s kinds=%s', binding.run_id, ','.join(sorted(set(safety_kinds))))
         if (self.edit_publisher is not None and command.get('modification_intent')=='propose_scoped_edit'
                 and not safety_kinds):

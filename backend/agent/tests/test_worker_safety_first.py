@@ -108,9 +108,9 @@ def lead(locale):
 
 
 def run(question, env, *, locale='zh', planning=None, lio_edit=None, extraction=None, memory=False, fields=None,
-        edit_publisher=None, budget_exit=None, lio=True):
+        edit_publisher=None, budget_exit=None, lio=True, tools=None):
     runs = Service(MemoryRepository(), lambda _: True)
-    tools = Recording()
+    tools = tools if tools is not None else Recording()
     tools.text = ANSWER
     options = dict(memory=Memory(Run()), lio_memory=extraction if extraction is not None else Extraction()) if memory else {}
     worker = RunWorker(scope='scope', messages=Messages(question, **(fields or {})), runs=runs, provider=None, tools=tools,
@@ -367,3 +367,15 @@ def test_the_new_chain_is_not_given_it_when_masking_hides_the_kind():
     status, text, _, _ = run(CRISIS['zh'][0], FIRST, planning=harness)
     assert turned == [] and status == 'completed'
     assert_led(text, 'zh')
+
+
+def test_the_answer_is_told_no_memory_changed_only_under_a_safety_lead():
+    """Coordinator 1209: the worker marks the RUN a safety lead answers, which RealTools turns into a prompt rule."""
+    for switch, want in ((dict(MEMORY), ([], [False])), (dict(MEMORY, **FIRST), ([True],))):
+        seen = []
+        class Seeing(Recording):
+            def answer(self, worker, binding, inputs, **kwargs):
+                seen.append(getattr(worker, 'lio_safety_first_run', None) == binding.run_id)
+                yield from super().answer(worker, binding, inputs, **kwargs)
+        run(CRISIS['zh'][0], switch, memory=True, tools=Seeing())
+        assert seen in want, switch

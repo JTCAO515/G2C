@@ -1652,6 +1652,43 @@ class Boundaries(unittest.TestCase):
             self.assertNotIn('Memory status:',system(None,lio_layout=True))
         self.assertEqual(self.sent,[])
 
+    def test_safety_first_tells_the_worker_answer_no_memory_changed(self):
+        # #3076 (coordinator 1209): when a safety lead answers the message (a memory command gave way), the worker's
+        # answer is told nothing in memory changed; another RUN, or another caller, is told nothing.
+        from cj_api.local_app import ISSUER,scope_for
+        from cj_api.real_services import SAFETY_FIRST_MEMORY_RULE
+
+        provider = self.provider(sse())
+        subject = 'm4-synthetic-one'
+        tools = RealTools(RealServices(provider,KEY,frozenset({subject})))
+        binding = SimpleNamespace(scope=scope_for(ISSUER,subject), run_id='synthetic-safety-first')
+
+        def system(run, **options):
+            seen = []
+            class Worker:
+                lio_planning=None
+                lio_memory_status=None
+                lio_safety_first_run=run
+                def _model_history(self, *args):
+                    pass
+
+                def _registered_stream(self, binding, key, registration, argument, *, progress=None):
+                    seen.append(argument.system)
+                    yield json.dumps(dict(version='MODEL-tool-turn.1',kind='answer',
+                        answer=dict(zh='好的。',en='Okay.'),calls=[]))
+
+            worker = Worker()
+            worker.provider = provider
+            list(tools.answer(worker,binding,[dict(role='user',content="Update my memory: I can't breathe")],lio_locale='en',
+                              **options))
+            return seen[0]
+
+        self.assertIn(SAFETY_FIRST_MEMORY_RULE,system('synthetic-safety-first',lio_layout=True))
+        self.assertNotIn(SAFETY_FIRST_MEMORY_RULE,system('another-run',lio_layout=True))
+        self.assertNotIn(SAFETY_FIRST_MEMORY_RULE,system(None,lio_layout=True))
+        self.assertNotIn(SAFETY_FIRST_MEMORY_RULE,system('synthetic-safety-first'))
+        self.assertEqual(self.sent,[])
+
     def test_lio_observed_route_links_the_registered_endpoints(self):
         from cj_api.local_app import ISSUER, scope_for
         from cj_message.lio_context import LioCitation
