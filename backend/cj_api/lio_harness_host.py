@@ -293,6 +293,28 @@ def memory_masker(database, scope, turns):
     return tuple(kept)
 
 
+def memory_intent(request, state):
+    """Ports.memory_intent over the R line's recogniser (cj_message.lio_memory_commands.classify, #2660): 'memory_query'
+    for "what do you remember about me", 'memory_command' for remember / change / forget / pause / resume, None for
+    anything else. None of the #2698 review's "same words, another need" is one ("忘记带护照了怎么办", "删掉这条行程",
+    "记住我是美国护照，去上海需要签证吗"), so it is asked as it is, whatever CJ_LIO_MEMORY_COMMANDS says. One kind is
+    wider than a whole sentence: a change of a memory followed by a question ("修改我的偏好，顺便推荐个餐厅", "set my
+    budget to 500, how do I pay with WeChat") is 'memory_command' as well (#3072 review P2-1). Kept so: the worker's
+    program takes the same message as a command when CJ_LIO_MEMORY_COMMANDS is on, and a message that asks to change a
+    memory is not one for the new chain's model, which could answer "changed".
+    The new chain has no program for either row yet: such a turn goes back to the old chain before any metered call (the
+    worker answers it there, by program when CJ_LIO_MEMORY_COMMANDS is on), and the new chain's model never answers
+    "remember this" as an ordinary message, saying it saved what it did not.
+    `request.text` is the message after HarnessDispatch's `mask`; the worker classifies the message before it. The
+    worker host passes no `mask` today, so both read the same words; a mask given later must leave these instructions as
+    they are (#3072 review P3-1)."""
+    from cj_message.lio_memory_commands import classify
+    command = classify(request.text, request.locale or 'zh')
+    if command is None:
+        return None
+    return 'memory_query' if command.kind == 'list' else 'memory_command'
+
+
 class _Loaded:
     """handle_turn's StatePort for one turn: the state was read once, before the city was confirmed."""
 

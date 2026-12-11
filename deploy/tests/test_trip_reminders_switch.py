@@ -13,7 +13,8 @@ NAME = 'CJ_LIO_TRIP_REMINDERS'
 
 
 @pytest.mark.parametrize('name,switch', [(NAME, 'SWITCH'), ('CJ_LIO_TRIP_WEATHER_ALERTS', 'WEATHER_SWITCH'),
-                                         ('CJ_LIO_TRIP_LAST_SERVICE', 'LAST_SERVICE_SWITCH')])
+                                         ('CJ_LIO_TRIP_LAST_SERVICE', 'LAST_SERVICE_SWITCH'),
+                                         ('CJ_LIO_TRIP_REMINDER_TEXT', 'TEXT_SWITCH')])
 def test_registered_hot_for_the_api_and_not_set_in_common_env(name, switch):
     assert name == getattr(local_reminder_read, switch)
     assert name in configuration.LIO_SWITCHES and name not in configuration.COMMON_ENV_NAMES
