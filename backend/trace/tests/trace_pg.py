@@ -1,0 +1,257 @@
+"""#2646: the RUN trace on a fresh restricted PG (scripts/pg_suites.py lio_trace). Synthetic data only.
+
+Writes go through cj_trace.PgSink over the real LocalDatabase (cj_m1_runtime); reads through cj_trace.view as the
+cluster owner (a superuser, as the Hong Kong operator is). Fixtures and inspection use the cluster owner.
+"""
+from hashlib import sha256
+import io
+import json
+import os
+from pathlib import Path
+import sys
+from types import SimpleNamespace
+
+import psycopg
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import migrate  # noqa: E402
+import cj_trace  # noqa: E402
+from cj_trace import view  # noqa: E402
+from cj_api.local_app import ISSUER, LocalDatabase, scope_for  # noqa: E402
+
+SUBJECT = {c: 'trace-2646-' + c for c in ('alice', 'bob', 'erin')}
+ALICE, BOB, ERIN = (scope_for(ISSUER, SUBJECT[c]) for c in ('alice', 'bob', 'erin'))
+CHAT = {ALICE: 'chat-alice', BOB: 'chat-bob', ERIN: 'chat-erin'}
+PHONE = '13800138000'
+
+
+def refused(connection, sql, parameters=(), sqlstate='42501'):
+    try:
+        with connection.transaction():
+            connection.execute(sql, parameters)
+    except psycopg.Error as error:
+        assert error.sqlstate in sqlstate.split('|'), (sql, error.sqlstate, str(error)[:200])
+        return
+    raise AssertionError('allowed: ' + sql)
+
+
+def bound(connection, scope):
+    connection.execute("SELECT set_config('cj.message_scope',%s,true)", (scope,))
+
+
+class Sink(cj_trace.PgSink):
+    """The real writer, stepped by hand instead of by its thread."""
+    def _ensure_thread(self):
+        pass
+
+    def drain(self):
+        while not self.queue.empty():
+            self.step()
+
+
+def binding(scope, run):
+    return SimpleNamespace(scope=scope, run_id=run, conversation_id=CHAT[scope], message_id='msg-' + run)
+
+
+def main(config, conninfo):
+    owner = lambda: psycopg.connect(**config, autocommit=True)
+    runtime = lambda: psycopg.connect(**dict(config, user='cj_m1_runtime'), autocommit=True)
+    with owner() as conn:
+        assert conn.execute('SELECT max(version) FROM cj.schema_migrations').fetchone()[0] >= 69
+        for scope, run in ((ALICE, 'run-a1'), (ALICE, 'run-a2'), (BOB, 'run-b1'), (ERIN, 'run-e1')):
+            conn.execute('INSERT INTO cj_message_scope(scope) VALUES(%s) ON CONFLICT DO NOTHING', (scope,))
+            conn.execute("INSERT INTO cj_message_chat(scope,conversation_id,generation,epoch,active) "
+                         "VALUES(%s,%s,'g',0,true) ON CONFLICT DO NOTHING", (scope, CHAT[scope]))
+            sequence = conn.execute('SELECT count(*)+1 FROM cj_message_receipt WHERE scope=%s', (scope,)).fetchone()[0]
+            conn.execute('INSERT INTO cj_message_receipt(scope,message_id,conversation_id,generation,sequence,run_id,'
+                         "input_sha256,raw_input) VALUES(%s,%s,%s,'g',%s,%s,%s,%s)",
+                         (scope, 'msg-' + run, CHAT[scope], sequence, run, '0' * 64, b'{}'))
+        assert conn.execute("SELECT count(*) FROM pg_roles WHERE rolname LIKE 'cj_lio%'").fetchone()[0] == 0
+    print('PASS 0069 applied; no new role')
+
+    # --- writes: switch off writes nothing, on writes de-identified rows ---------------------------------
+    sink = Sink(LocalDatabase(conninfo))
+    cj_trace.install(sink, lambda subject: scope_for(ISSUER, subject))
+    os.environ.pop(cj_trace.SWITCH, None)
+    assert cj_trace.begin(binding(ALICE, 'run-a1'), kind='model', name='model.answer', raw=b'{}') is None
+    os.environ[cj_trace.SWITCH] = '1'
+    os.environ[cj_trace.SUBJECTS] = json.dumps([SUBJECT['alice'], SUBJECT['bob']])
+    request = json.dumps({'system': 'You are Lio. The traveler is allergic to peanuts.',
+                          'messages': [{'role': 'user', 'content': f'Call me on {PHONE}. Where to eat near 116.397428,39.909230?'}],
+                          'native_tools': [{'type': 'function', 'function': {'name': 'lio_poi2'}}]}).encode()
+    call = cj_trace.begin(binding(ALICE, 'run-a1'), kind='model', name='model.answer', raw=request,
+                          step=SimpleNamespace(command=SimpleNamespace(attempt_id='att-1')))
+    cj_trace.attach_usage(call, input_tokens=2048, cached_tokens=1024, output_tokens=12, reasoning_tokens=0)
+    assert list(cj_trace.observe(call, (c for c in ['{"answer":', '"Try Da Dong, mail ', 'x@y.com"}']))) == \
+        ['{"answer":', '"Try Da Dong, mail ', 'x@y.com"}']
+    tool = cj_trace.begin(binding(ALICE, 'run-a1'), kind='tool', name='tool.lio_poi2.1', raw=b'{"keywords":"duck"}')
+    list(cj_trace.observe(tool, (c for c in ['{"pois":[{"name":"Da Dong","tel":"010-12345678"}]}'])))
+    cj_trace.record(binding(ALICE, 'run-a1'), 'check', 'harness.facts', input={'claims': 2},
+                    output={'unsupported': 1}, status='fail')
+    cj_trace.record(binding(BOB, 'run-b1'), 'note', 'harness.context', input={'sections': 7})
+    cj_trace.record(binding(ERIN, 'run-e1'), 'note', 'harness.context', input={'x': 1})     # not named: skipped
+    sink.drain()
+    assert (sink.written, sink.failed) == (4, 0)
+    with owner() as conn:
+        rows = conn.execute('SELECT scope,kind,name,status,attempt_id,input,output,meta,created_at,expires_at '
+                            'FROM cj_lio_turn_trace ORDER BY id').fetchall()
+    assert [(r[0], r[1], r[2], r[3]) for r in rows] == [
+        (ALICE, 'model', 'model.answer', 'ok'), (ALICE, 'tool', 'tool.lio_poi2.1', 'ok'),
+        (ALICE, 'check', 'harness.facts', 'fail'), (BOB, 'note', 'harness.context', 'ok')]
+    model = rows[0]
+    assert model[4] == 'att-1'
+    assert model[5]['system'] == 'You are Lio. [health].'
+    assert model[5]['messages'][0]['content'] == 'Call me on [phone]. Where to eat near 116.40,39.91?'
+    assert model[6] == {'answer': 'Try Da Dong, mail [email]'}
+    assert model[7]['input_sha256'] == sha256(request).hexdigest() and model[7]['redacted']['health'] == 1
+    with owner() as conn:
+        tokens = conn.execute('SELECT kind,input_tokens,output_tokens,cached_tokens,reasoning_tokens '
+                              'FROM cj_lio_turn_trace ORDER BY id').fetchall()
+    assert tokens[0] == ('model', 2048, 12, 1024, 0) and tokens[1] == ('tool', None, None, None, None)
+    assert rows[1][6] == {'pois': [{'name': 'Da Dong', 'tel': '[phone]'}]}
+    stored = json.dumps([list(r[5:8]) for r in rows], ensure_ascii=False)
+    assert PHONE not in stored and 'peanut' not in stored and 'x@y.com' not in stored and '116.397428' not in stored
+    assert all((r[9] - r[8]).days == 30 for r in rows)
+    print('PASS switch off writes nothing; on, every call and check is stored de-identified with a 30-day expiry')
+
+    # --- runtime boundaries ------------------------------------------------------------------------------
+    row = ('run-a1', 'chat-alice', 'msg-run-a1', 'old', 'note', 'x', 'ok', '{}', '{}', 'lio-trace-redact.1')
+    insert = ('INSERT INTO cj_lio_turn_trace(scope,run_id,conversation_id,message_id,chain,kind,name,status,'
+              'started_at,input,meta,redaction) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,now(),%s,%s,%s)')
+    with runtime() as conn:
+        with conn.transaction():
+            bound(conn, BOB)
+            refused(conn, insert, (ALICE, *row))                               # another account
+        with conn.transaction():
+            bound(conn, ALICE)
+            refused(conn, 'SELECT input FROM cj_lio_turn_trace')               # content never readable
+            refused(conn, 'SELECT output,meta FROM cj_lio_turn_trace')
+            assert conn.execute('SELECT count(*) FROM cj_lio_turn_trace').fetchone()[0] == 3
+            refused(conn, "UPDATE cj_lio_turn_trace SET status='x'")
+            refused(conn, 'TRUNCATE cj_lio_turn_trace')
+            refused(conn, 'DELETE FROM cj_lio_turn_trace')                     # no DELETE for the runtime
+            refused(conn, "UPDATE cj_lio_turn_trace SET input='{\"a\":1}'")      # blanking is the only change
+            refused(conn, 'UPDATE cj_lio_turn_trace SET erased_at=now()')
+            refused(conn, 'INSERT INTO cj_lio_turn_trace(scope,created_at) VALUES(%s,now())', (ALICE,))
+        with conn.transaction():
+            bound(conn, BOB)
+            assert conn.execute('SELECT count(*) FROM cj_lio_turn_trace').fetchone()[0] == 1   # only its own
+    print('PASS runtime: own account only, no content reads, no DELETE/TRUNCATE, only blanking, no clock columns')
+
+    # A retired account cannot get new rows (0035 account_retired).
+    erin_digest = sha256(ERIN.encode()).hexdigest()
+    fence = sha256(b'trace-2646-fence').hexdigest()
+    with owner() as conn:
+        conn.execute("INSERT INTO cj_cleanup_request(subject_digest,operation_id,action_id,input_digest,registry_bytes,"
+                     "inventory,plan_digest,binding_id,phase) VALUES(%s,'trace-2646-retire','trace-2646-action',%s,%s,"
+                     "'[]'::jsonb,%s,'trace-2646','confirmed')",
+                     (fence, sha256(b'2646').hexdigest(), b'2646', sha256(b'2646').hexdigest()))
+        conn.execute("INSERT INTO cj_account_fence(subject_digest,owner_digest,operation_id,namespace_digests) "
+                     "VALUES(%s,%s,'trace-2646-retire',%s::jsonb)", (fence, erin_digest, json.dumps([erin_digest])))
+    with runtime() as conn, conn.transaction():
+        bound(conn, ERIN)
+        refused(conn, insert, (ERIN, 'run-e1', 'chat-erin', 'msg-run-e1', *row[3:]))
+    print('PASS a retired account gets no trace rows')
+
+    # --- reading: the views, the HTML page, read-only, and refused for a role that cannot see every account --
+    with owner() as conn:
+        out = io.StringIO()
+        assert view.cli(conn, ['runs', '--hours', '1'], out=out) == 0
+        listing = out.getvalue()
+        assert 'run-a1' in listing and 'run-b1' in listing and ALICE not in listing
+        assert view.account(ALICE) in listing and 'calls=3 failures=1' in listing
+        assert 'tokens_in=2048 cached=1024 out=12' in listing
+        out = io.StringIO()
+        view.cli(conn, ['run', 'run-a1'], out=out)
+        text = out.getvalue()
+        assert '--- input.system' in text and '[health]' in text and 'output.json' in text
+        assert 'tokens in 2048 out 12 cached 1024 thinking 0' in text
+        assert 'input.tools' in text and 'lio_poi2' in text and PHONE not in text
+        page = Path(os.environ.get('TMPDIR', '/tmp')) / f'trace-2646-{os.getpid()}.html'
+        try:
+            view.cli(conn, ['conversation', 'chat-alice', '--html', str(page)], out=io.StringIO())
+            content = page.read_text()
+            assert content.startswith('<!doctype html>') and 'harness.facts' in content and PHONE not in content
+        finally:
+            page.unlink(missing_ok=True)
+        exported = io.StringIO()
+        view.cli(conn, ['export', '--hours', '1'], out=exported)
+        lines = [json.loads(line) for line in exported.getvalue().splitlines()]
+        assert len(lines) == 4 and all('scope' not in line and len(line['account']) == 12 for line in lines)
+        with view.reader(conn) as cursor:
+            refused(cursor.connection, "INSERT INTO cj_lio_turn_trace(scope) VALUES('x')", sqlstate='25006|42501')
+    with runtime() as conn:
+        try:
+            view.cli(conn, ['runs'], out=io.StringIO())
+        except RuntimeError as error:
+            assert str(error) == 'lio_trace_reader_does_not_see_every_scope'
+        else:
+            raise AssertionError('a row-limited role read the trace as if it were empty')
+    print('PASS reader: lists, one RUN, one conversation (HTML), export; read-only; a limited role is refused')
+
+    # --- retention: expired rows vanish for the reader, and any runtime connection blanks them -------------
+    with owner() as conn:
+        conn.execute('ALTER TABLE cj_lio_turn_trace DISABLE TRIGGER cj_lio_turn_trace_stamp')
+        conn.execute("UPDATE cj_lio_turn_trace SET created_at=created_at-interval '31 days',"
+                     "expires_at=expires_at-interval '31 days' WHERE scope=%s AND kind='tool'", (ALICE,))
+        conn.execute('ALTER TABLE cj_lio_turn_trace ENABLE TRIGGER cj_lio_turn_trace_stamp')
+        with view.reader(conn) as cursor:
+            assert [r['kind'] for r in view.run(cursor, 'run-a1')] == ['model', 'check']
+    assert sink.purge(BOB) == 1                                                 # Bob's connection blanks Alice's
+    assert sink.purge(BOB) == 0
+    blanked = ('SELECT count(*) FROM cj_lio_turn_trace WHERE scope=%s AND erased_at IS NOT NULL '
+               "AND input='{}' AND output IS NULL AND meta='{}'")
+    with owner() as conn:
+        assert conn.execute(blanked, (ALICE,)).fetchone()[0] == 1
+    print('PASS expired rows are hidden from readers and their content is blanked through any account')
+
+    # --- erasure: the account's own erase, and the receipt cascade the account hook relies on ----------------
+    with runtime() as conn, conn.transaction():
+        bound(conn, BOB)
+        assert cj_trace.erase_scope(conn.cursor()) == 1
+    with owner() as conn:
+        assert conn.execute(blanked, (BOB,)).fetchone()[0] == 1
+        assert conn.execute(blanked, (ALICE,)).fetchone()[0] == 1                 # only the expired one
+        with view.reader(conn) as cursor:
+            assert view.run(cursor, 'run-b1') == []
+        # The account hook deletes receipts as cj_local_cleanup, which has no privilege on the trace table: the
+        # cascade must still go through (referential actions bypass grants and row security).
+        with conn.transaction():
+            conn.execute('CREATE POLICY t2646 ON cj_message_receipt FOR ALL TO cj_local_cleanup USING(true)')
+            conn.execute('SET LOCAL ROLE cj_local_cleanup')
+            refused(conn, 'SELECT 1 FROM cj_lio_turn_trace')
+            assert conn.execute("DELETE FROM cj_message_receipt WHERE scope=%s AND run_id='run-a1'",
+                                (ALICE,)).rowcount == 1
+            conn.execute('RESET ROLE')
+            conn.execute('DROP POLICY t2646 ON cj_message_receipt')
+        assert conn.execute('SELECT count(*) FROM cj_lio_turn_trace WHERE scope=%s', (ALICE,)).fetchone()[0] == 0
+        assert conn.execute('SELECT count(*) FROM cj_lio_turn_trace').fetchone()[0] == 1     # Bob's blanked row
+    print('PASS erase_scope blanks one account; the cleanup role deleting the RUN receipt cascades its trace')
+
+    # --- writer failure never raises; down refuses while rows exist, then reverts cleanly ------------------
+    cj_trace.record(binding(ALICE, 'run-missing'), 'note', 'harness.context', input={})   # FK: no such RUN
+    sink.drain()
+    assert sink.failed == 1
+    cj_trace.record(binding(ALICE, 'run-a2'), 'note', 'harness.context', input={})
+    sink.drain()
+    migrations = migrate.load()
+    with owner() as conn:
+        try:
+            migrate.down(conn, migrations, 68)
+        except psycopg.Error as error:
+            assert 'down refused' in str(error)
+        else:
+            raise AssertionError('down dropped retained trace rows')
+        conn.execute("DELETE FROM cj_message_receipt WHERE run_id='run-a2'")
+        migrate.down(conn, migrations, 68)
+        assert conn.execute("SELECT to_regclass('public.cj_lio_turn_trace')").fetchone()[0] is None
+        migrate.up(conn, migrations, 69)
+        assert conn.execute("SELECT to_regclass('public.cj_lio_turn_trace')").fetchone()[0] is not None
+    cj_trace.uninstall()
+    print('PASS a failed write is counted, not raised; down refuses retained rows, then drops the table; up again')
+
+
+if __name__ == '__main__':
+    path = Path(os.environ['CJ_E2E_CONNINFO'])
+    main(json.loads(path.read_text()), path)

@@ -40,6 +40,7 @@ from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled, tools
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
 from .lio_harness.switch import effort_enabled
+from .lio_harness.cards import effect as show_effect
 from .lio_harness.gate import safety_gate
 from .lio_harness.router import route_intent
 from .lio_harness.turn import BUILT_IN_PROGRAMS
@@ -463,7 +464,7 @@ class HarnessDispatch:
         ports = Ports(state=_Loaded(state, inner), model=WorkerModel(run, profile),
                       tools=WorkerTools(run, city, original.locale == 'zh'),
                       trace=self._trace if self._trace is not None else TraceStore(binding),
-                      programs=self._programs, memory_intent=self._memory_intent)
+                      programs=self._programs, memory_intent=self._memory_intent, shows_cards=True)
         result = handle_turn(request, ports)
         if not result.handled:
             # Only a program that could not answer gets here, and it has begun nothing (the city is not looked up for it).
@@ -475,6 +476,12 @@ class HarnessDispatch:
         from .lio_harness.failure import conservative_text
         for source in result.reply.sources:
             run.event('effect_committed', LioCitation(source.key, source.title, source.url, source.observed_at).effect())
+        # LIO-answer-rich.2 (#2836): the reply's catalogue cards, one effect, after the sources and before the text, so a
+        # reader never sees the text of a reply whose cards are still to come. Written whatever App reads it later; a
+        # reply with no card that passes the catalogue writes none. Older images ignore the prefix.
+        shown = show_effect(result.reply.cards)
+        if shown is not None:
+            run.event('effect_committed', shown)
         run.event('text_delta', result.reply.text if result.reply.text.strip() else conservative_text(request))
         self._record_given(run)
         # As the old answer path ends: the memory extraction of this traveler message is sent before the RUN completes
