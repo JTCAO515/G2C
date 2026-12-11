@@ -17,6 +17,7 @@ import sys
 
 from pathlib import Path
 
+from eval.dashscope_budget import DashScopeDay
 from .core import (SUPPLIERS, FakeClient, HttpClient, Ledger, Reply, Run, body, parse_candidate, summarize,
                    worst_cost_cny)
 from .memory_extract import MemoryExtract
@@ -65,6 +66,8 @@ def main(argv=None):
     print(f'{args.callsite}: {len(cases)} cases x {len(candidates)} candidates x {args.repeats} = '
           f'{len(cases) * len(candidates) * args.repeats} calls; worst case {worst:.2f} CNY', file=sys.stderr)
     if args.real:
+        if any(c.supplier == 'dashscope' for c in candidates):
+            DashScopeDay().check()  # 读 key、打开 --out 之前就停
         check_keys(candidates, os.environ)
         client, ledger = HttpClient(), Ledger(args.max_cost_cny, path=args.ledger)
     else:
@@ -73,7 +76,8 @@ def main(argv=None):
         ledger = None
     out = open(args.out, 'w', encoding='utf-8') if args.out else None
     try:
-        run = Run(adapter, cases, candidates, client, args.repeats, ledger)
+        run = Run(adapter, cases, candidates, client, args.repeats, ledger,
+                  daily=DashScopeDay() if args.real else None)
         def on_row(row):
             # One line per call, flushed at once: a run that is stopped or crashes keeps every call it paid for.
             out.write(json.dumps(row, ensure_ascii=False) + '\n')

@@ -371,7 +371,7 @@ export async function runRound(question: Question, settings: Settings): Promise<
     throw new Error('没有能上场的现役选手（检查 DeepSeek 密钥、余额和每日上限）');
   }
   const judges = comparisonJury ?? pickJudges({ ...settings, judges: eligibleJudges });
-  if (!judges.length) throw new Error('没有能用的评委（检查 Claude、千问和 GPT 的密钥、余额和每日上限）');
+  if (!judges.length) throw new Error('没有能用的评委（检查 Claude 和 GPT 的密钥、余额和每日上限）');
   return playEvaluationRound(question, settings, contestants, judges, newId('r'));
 }
 

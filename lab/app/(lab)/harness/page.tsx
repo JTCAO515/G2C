@@ -113,7 +113,7 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
     <>
       <h1>Harness 实验</h1>
       <p className="small muted">
-        用 DeepSeek Flash 回答，千问、Claude Sonnet 和 GPT 盲评。可以测试注入事实卡和行为指引，也可以直接测试回答结构和问答策略。每 {settings.harnessEvery} 轮 Claude 和千问还会根据最近 {settings.harnessWindow} 轮写一份改进报告。
+        用 DeepSeek Flash 回答，Claude Sonnet 和 GPT 盲评。可以测试注入事实卡和行为指引，也可以直接测试回答结构和问答策略。每 {settings.harnessEvery} 轮 Claude 和千问还会根据最近 {settings.harnessWindow} 轮写一份改进报告。
         采纳的条目可以导出给 Codex 或 Claude Code，在 G2C 中实现和复验。
       </p>
       <div className="actions" style={{ marginBottom: 12 }}>

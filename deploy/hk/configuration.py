@@ -104,6 +104,10 @@ LIO_SWITCHES=frozenset({
     # #2527/#2529: safety must-include lines appended after the answer (lio_safety; worker only; only '0' or '1',
     # anything else fails the answer). Registered only: absent stays off; whether Hong Kong turns it on is decided apart.
     'CJ_LIO_SAFETY_LINES',
+    # #3076: a danger to life or another high-risk kind is recognised before any worker branch answers; no program
+    # answers it, the reviewed lines lead (cj_api.lio_safety_first; worker only; only '0' or '1', anything else fails
+    # the answer). Registered only: absent stays off.
+    'CJ_LIO_SAFETY_FIRST',
     # P0-A (five-traveler drill 12-08): the answer context alternates traveler and Lio messages, plus two host prompt
     # sections (lio_dialogue_history; worker reads it). Only '0'/'1' and a subject list (or exactly `all`); absent = off.
     'CJ_LIO_DIALOGUE_HISTORY','CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON',
@@ -146,6 +150,10 @@ LIO_SWITCHES=frozenset({
     # every request; only '1' turns it on; no external call). Off until the App shows and mutes it (#2852, coordinator
     # reminders 961). Registered only: absent stays off.
     'CJ_LIO_TRIP_LAST_SERVICE',
+    # #2851 (A-7): a trip reminder read that asks for TRIP-REMINDERS.2 gets each record's words (cj_trip.
+    # local_reminder_read, cj_feasibility.reminder_text; api only; read on every request; only '1' turns it on; off,
+    # the request is answered in TRIP-REMINDERS.1). Registered only: absent stays off.
+    'CJ_LIO_TRIP_REMINDER_TEXT',
     # #2687 (build 100): the new Lio chain behind the old one (cj_api.lio_harness.switch; worker reads it). The main
     # switch only '0'/'1' with a subject list (or exactly `all`); the two safety switches of #2661 and the
     # thinking-effort switch only '0'/'1'. Registered only: absent stays off. C9 counted these five names in the three

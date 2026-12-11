@@ -37,6 +37,9 @@ def main():
                     "has_column_privilege('cj_local_cleanup','cj_run_background_job','command_bytes','UPDATE')").fetchone()==(True,False,True,False)
                 migrate.down(conn,chain,44);assert acls(conn)==before,'M45 down changed original table/column/function ACLs'
                 migrate.up(conn,chain,45)
+                # The consumer below runs the current erasure code, which also clears the Lio trace (#2731, table
+                # 0069): run it against the full chain, as production does; the ACL roundtrip above stays at M45.
+                migrate.up(conn,chain,chain[-1]['version'])
                 print('PASS M45 empty up/down/up exact original table/column/function ACLs; dedicated minimal columns, runtime no DELETE/TRUNCATE/membership/private intent functions, neither role bypasses RLS',flush=True)
             path=root/'connection.json';path.write_text(json.dumps(config));path.chmod(0o600)
             result=p.script('backend/cj_api/tests/memory_payload_pg.py',env=dict(p.clean_env(),CJ_E2E_CONNINFO=str(path)))

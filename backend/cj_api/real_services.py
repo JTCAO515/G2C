@@ -421,6 +421,10 @@ class RealServices:
         return cls(model,secret('CJ_AMAP_WEB_KEY'),subjects,demo_subjects,national_subjects)
 
 
+# #3076 (coordinator 1209): told to the worker's answer when a safety lead answers the message.
+SAFETY_FIRST_MEMORY_RULE=(' This turn changed nothing in the traveler\'s saved memory, preferences or trip plan: do not say that '
+    'anything was remembered, saved, updated, changed, added or deleted.')
+
 class RealTools:
     def __init__(self,services,*,allowed_native=NATIVE_TOOLS,coordinate_routes=True,streaming_subject=None,
                  assembly_streaming_subjects=frozenset(),buffered_streaming_subjects=frozenset(),controlled_probe=None,
@@ -1105,6 +1109,9 @@ class RealTools:
             # #2626 (CJ_LIO_MEMORY_STATUS): what the memory data means, for the worker's answer only; off, None adds nothing.
             from cj_message.lio_plan_memory import status_prompt
             system+=status_prompt(getattr(worker,'lio_memory_status',None))
+        if lio_layout and getattr(worker,'lio_safety_first_run',None)==binding.run_id:
+            # #3076 (coordinator 1209): a memory command gave way to safety; the model must not claim it was carried out.
+            system+=SAFETY_FIRST_MEMORY_RULE
         if lio_locale is not None:
             # W2-8 (#1738): read the task call sent before intake; any failure keeps the old prompt.
             from .lio_tasks import guidance_text,take_pending
