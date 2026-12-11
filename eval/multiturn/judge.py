@@ -167,7 +167,7 @@ def _strip_fence(raw):
 class ChatJudge:
     """OpenAI 兼容接口的评委。一轮一个调用；漏答整轮重问，最多三次；花的钱（含失败重试）全部记账。"""
 
-    def __init__(self, vendor, model, key, *, client=None, timeout=None, backoff=2):
+    def __init__(self, vendor, model, key, *, client=None, timeout=None, backoff=2, on_cost=None):
         import httpx
         if VENDORS.get(vendor, {}).get('kind') != 'openai':
             raise ValueError(f'评委厂商 {vendor} 没有登记为 OpenAI 兼容接口')
@@ -175,6 +175,7 @@ class ChatJudge:
         if model not in spec['prices']:
             raise ValueError(f'评委模型 {vendor}:{model} 没有登记单价')
         self.vendor, self.model, self._key = vendor, model, key
+        self.on_cost = on_cost  # 每次请求的金额回调：百炼的日上限记账（总控 1223）
         self.name, self.url, self.backoff = vendor, spec['url'], backoff
         self.wire_model = model
         self.reasoning = bool(spec.get('reasoning'))
@@ -210,7 +211,10 @@ class ChatJudge:
                 prompt, completion = int(usage.get('prompt_tokens', 0)), int(usage.get('completion_tokens', 0))
                 tokens['prompt_tokens'] += prompt
                 tokens['completion_tokens'] += completion
-                cost += (Decimal(prompt) * price_in + Decimal(completion) * price_out) / Decimal(1_000_000)
+                charged = (Decimal(prompt) * price_in + Decimal(completion) * price_out) / Decimal(1_000_000)
+                cost += charged
+                if self.on_cost is not None:
+                    self.on_cost(charged)
                 message = data['choices'][0]['message']
                 if message.get('refusal'):  # 拒答重问也一样，不再花钱
                     last = f"评委拒答：{message['refusal']}"[:300]

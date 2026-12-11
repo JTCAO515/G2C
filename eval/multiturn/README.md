@@ -134,6 +134,7 @@ uv run --locked python -B -m eval.multiturn pair <判过的结果 A> <判过的�
   - `new-chain`：继承 `hk-live`，再加 M 线新链路的开关 `CJ_LIO_HARNESS=1` 和 `CJ_LIO_HARNESS_SUBJECTS_JSON`（评测号名单）。接线票 #2687 合并前开关没有效果，执行器拒跑。
 - **授权时钟**：本机授权账本已过期，执行器给 `AuthorizationBudget` 注入固定时钟（JT 12-09 批准）。只在评测执行器里，只认 `m4-synthetic-*` 合成号、`CJ_ENV=local`、本次起的私有 PG，任一不满足就不组装；生产代码不改。
 - 真模型要用本机钥匙串里的三把密钥：`g2c-dashscope-eval`（百炼评测专用账号，旧链路意图层和评委都用它）、`g2c-deepseek`、`g2c-amap-web-key`。
+- 百炼每天最多花 ¥30（按账本公开标价估算，上海日期；评测密钥和现网共用阿里云余额，总控 1223）。`eval.multiturn run / judge` 和 `eval.callsites --real` 共用计数文件 `~/.local/state/g2c-eval/dashscope-daily.json`（`CJ_EVAL_DASHSCOPE_STATE` 可换位置）；开跑前已满就不读 key，中途到了就停，不排队不重试，超出最多是各进程手上那一轮。开跑前先估算，超过 ¥10 先报总控。`eval/lio_entry_judge.py`、`eval/real.py` 这些老入口还没接这个上限。
 - `g2c-amap-web-key` 就是香港现网那把高德 key。用它要传 `--allow-live-amap <批准记录>`，所有入口合计每天不超过 100 次（按上海日期算）。计数文件是 `~/.local/state/g2c-eval/amap-daily.json`，可以用 `CJ_EVAL_AMAP_STATE` 换位置；文件读不懂或当天已用满时，读 key 之前就停。下面这些老入口也照这个办，共用同一个计数文件（#2928）：
   - `eval/real.py`；
   - 经 `eval/real.py` 跑的 `eval/smoke.py` 和 `eval/real_worker.py` 子进程；

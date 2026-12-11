@@ -6,6 +6,7 @@ system fingerprint the supplier reported. Nothing is sent over the network unles
 a real client always carries a cost ceiling (Ledger) that stops the run before it can be crossed.
 """
 from dataclasses import dataclass, field
+from decimal import Decimal
 import fcntl
 import json
 import math
@@ -257,6 +258,7 @@ class Run:
     client: object
     repeats: int = 3
     ledger: Ledger | None = None
+    daily: object = None  # dashscope_budget.DashScopeDay：百炼每天的上限（总控 1223）
     rows: list = field(default_factory=list)
 
     def __post_init__(self):
@@ -276,10 +278,15 @@ class Run:
                         worst = worst_cost_cny(candidate, payload)
                         if self.ledger is not None:
                             self.ledger.admit(worst)
+                        counted = self.daily if candidate.supplier == 'dashscope' else None
+                        if counted is not None and counted.reached():
+                            raise BudgetReached(counted.reached())
                         reply = self.client.send(candidate, payload)
                         cost = cost_cny(candidate, reply, worst)
                         if self.ledger is not None:
                             self.ledger.charge(candidate.supplier, self.adapter.name, cost)
+                        if counted is not None:
+                            counted.add(Decimal(str(round(cost, 6))))
                         empty = reply.error is None and (not reply.text.strip() and not reply.tool_calls
                                                          or reply.finish == 'length')
                         # A failed or empty reply still counts against every measure this case is scored on.

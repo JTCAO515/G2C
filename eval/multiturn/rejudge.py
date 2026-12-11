@@ -35,7 +35,7 @@ def _evidence(row, answers_dir):
     return {MISSING: True} if names else {}
 
 
-def rejudge(rows, dialogues, judge, answers_dir, *, max_cny=None, on_row=None):
+def rejudge(rows, dialogues, judge, answers_dir, *, max_cny=None, on_row=None, daily=None):
     """rows：作答结果（results.jsonl 的行，按原顺序）。返回 (新行, 停下原因或 None)。
 
     上限和 run 一样留余量：已花的钱加上目前最贵的一次评委调用够到上限，就停在下一轮之前。"""
@@ -63,6 +63,9 @@ def rejudge(rows, dialogues, judge, answers_dir, *, max_cny=None, on_row=None):
         # 作答的钱在原结果里已经记过；这里只记评委的钱，原数留档
         new['answer_cost_cny'], new['answer_cost_cny_source'] = '0', row.get('answer_cost_cny', '0')
         if turn.get('judged', True):
+            reason = daily() if daily is not None else None
+            if reason:
+                return out, reason
             if max_cny is not None and spent + dearest >= max_cny:
                 return out, f'评委费用到上限：已花 ¥{spent}，单次最多 ¥{dearest}，上限 ¥{max_cny}'
             evidence = _evidence(row, answers_dir)
