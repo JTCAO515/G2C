@@ -422,8 +422,8 @@ class RealServices:
 
 
 # #3076 (coordinator 1209): told to the worker's answer when a safety lead answers the message.
-SAFETY_FIRST_MEMORY_RULE=(' This turn changed nothing in the traveler\'s saved memory or preferences: do not say that anything was '
-    'remembered, saved, updated, changed or deleted.')
+SAFETY_FIRST_MEMORY_RULE=(' This turn changed nothing in the traveler\'s saved memory, preferences or trip plan: do not say that '
+    'anything was remembered, saved, updated, changed, added or deleted.')
 
 class RealTools:
     def __init__(self,services,*,allowed_native=NATIVE_TOOLS,coordinate_routes=True,streaming_subject=None,
