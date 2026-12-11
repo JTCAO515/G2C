@@ -133,7 +133,8 @@ function key(p: Provider): string | undefined {
   return process.env[p.keyEnv] || (p.id === 'google' ? process.env.GEMINI_API_KEY : undefined);
 }
 
-export const ACTIVE_PROVIDERS: readonly ProviderId[] = ['deepseek', 'anthropic', 'dashscope', 'openai'];
+// Aliyun (dashscope) left on 2026-12-11 (JT): its balance is shared with production Lio.
+export const ACTIVE_PROVIDERS: readonly ProviderId[] = ['deepseek', 'anthropic', 'openai'];
 
 /** In some role on the line-up: answering, judging, writing (questions, prompts, reports) or reviewing reports. */
 export function modelAllowed(model: string): boolean {

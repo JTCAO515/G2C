@@ -177,8 +177,8 @@ export const CLASSIFIERS: ClassifierDef[] = [
   },
   {
     id: 'qwen-flash', name: '千问 3.8 Flash 当分类器', kind: 'llm', model: 'dashscope/qwen3.8-flash', vendor: 'dashscope',
-    note: '便宜的通用模型做分类，对照“小模型是不是一定要专用”',
-    ready: () => !!process.env.DASHSCOPE_API_KEY, run: llmClassifier('dashscope/qwen3.8-flash'),
+    note: '便宜的通用模型做分类，对照“小模型是不是一定要专用”。历史实验，12-11 起 Lab 不再调用阿里云。',
+    ready: () => false, run: llmClassifier('dashscope/qwen3.8-flash'),
   },
 ];
 

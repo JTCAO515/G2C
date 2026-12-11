@@ -68,7 +68,7 @@ export const DEFAULT_SETTINGS = {
   reviewRandomRate: 0.1,
   // Harness reports: both authors analyse the evidence pack, one of them merges the two drafts.
   analysts: [...AUTHOR_MODELS],
-  analystsPerReport: 2,
+  analystsPerReport: AUTHOR_MODELS.length,
   synthesizers: [...AUTHOR_MODELS],
   harnessEvery: 40, // write a harness report every N rounds
   harnessWindow: 150, // the evidence pack covers the last N finished rounds
