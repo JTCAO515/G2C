@@ -96,10 +96,10 @@ test('controlled comparisons use the same complete two-judge rounds for all arms
       assert.equal(by_question.casual.n, 1);
       assert.equal(by_question.casual.triggered, 0);
     }
-    // Since 12-10 the comparison jury is Qwen plus any one more judge: the same rounds count, and the round where
+    // Since 12-11 no judge is required by name, only two on both answers: the same rounds count, and the round where
     // Opus missed one answer (Qwen alone on both) still does not.
     for (const arm of ['a', 'b']) {
-      const result = await db.query<{ n: number }>(HARNESS_COMPARISON_PAIRS, [arm, 'live', ['Qwen'], 'real']);
+      const result = await db.query<{ n: number }>(HARNESS_COMPARISON_PAIRS, [arm, 'live', [], 'real']);
       assert.equal(result.rows[0].n, 2);
     }
   } finally {
