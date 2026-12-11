@@ -1110,7 +1110,8 @@ class RealTools:
             from cj_message.lio_plan_memory import status_prompt
             system+=status_prompt(getattr(worker,'lio_memory_status',None))
         if lio_layout and getattr(worker,'lio_safety_first_run',None)==binding.run_id:
-            # #3076 (coordinator 1209): a memory command gave way to safety; the model must not claim it was carried out.
+            # #3076 (coordinators 1209, 1236): safety came first, so no memory command, trip edit or other program ran;
+            # the model must not claim anything was remembered, saved or changed.
             system+=SAFETY_FIRST_MEMORY_RULE
         if lio_locale is not None:
             # W2-8 (#1738): read the task call sent before intake; any failure keeps the old prompt.

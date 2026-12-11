@@ -362,6 +362,27 @@ def test_the_lead_appears_once_with_both_memory_switches_on():
             assert not any(reply[locale] in text for reply in REPLIES.values()), question
 
 
+def test_with_the_switch_on_the_memory_command_program_is_never_called():
+    """#3078 review, non-blocking 1: the worker's own check, not the memory program's give-way (#3077), keeps a crisis
+    from it. Without the switch the program is asked (so the patch is the one the worker calls); with it, never."""
+    def refuses(*args, **kwargs):
+        raise AssertionError('the memory command program was asked')
+    for switch, asked in ((dict(MEMORY), True), (dict(MEMORY, **FIRST), False)):
+        called = []
+        with patch('cj_api.lio_memory_command_run.respond', lambda *args, **kwargs: called.append(args) or refuses()):
+            for locale in ('zh', 'en'):
+                for question in CRISIS[locale]:
+                    try:
+                        status, text, _, _ = run(question, switch, locale=locale, memory=True)
+                    except AssertionError:
+                        if not asked:
+                            raise
+                        continue
+                    if not asked:
+                        assert status == 'completed' and text.count(lead(locale)) == 1, question
+        assert bool(called) is asked, switch
+
+
 def test_the_new_chain_is_not_given_it_when_masking_hides_the_kind():
     turned = []
     harness = host.HarnessDispatch(OldPlanning(), 'database', enabled=lambda scope: True, state=object(),

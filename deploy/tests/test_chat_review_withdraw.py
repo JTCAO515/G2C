@@ -24,7 +24,8 @@ def wrapper():
 
 
 def test_the_only_write_is_one_withdrawn_row():
-    reads = [tool.TABLE, tool.SEES_EVERY_SCOPE, tool.CAN_INSERT, tool.KNOWN, tool.SCOPES, tool.LOCK, tool.LAST]
+    reads = [tool.TABLE, tool.SEES_EVERY_SCOPE, tool.CAN_INSERT, tool.KNOWN, tool.SCOPES, tool.LOCK, tool.LAST,
+             tool.IDENTITY_TABLE, tool.EMAIL_SCOPE, tool.PROVIDER]
     assert tool.READ_ONLY == 'SHOW transaction_read_only'
     for text in reads:
         assert text.strip().upper().startswith('SELECT')
@@ -38,7 +39,7 @@ def test_the_only_write_is_one_withdrawn_row():
     assert not re.search(r'\b(UPDATE|DELETE FROM|TRUNCATE|CREATE TABLE|DROP)\b', body)
 
 
-@pytest.mark.parametrize('argv,expected', [([D], (D, False)), ([D, '--apply'], (D, True))])
+@pytest.mark.parametrize('argv,expected', [([D], (D, False, False)), ([D, '--apply'], (D, True, False))])
 def test_tool_takes_one_digest_and_optionally_apply(argv, expected):
     assert tool.parse(argv) == expected
 
@@ -123,3 +124,78 @@ def test_wrapper_refuses_without_contacting_the_host():
     assert w.main([], stdin=io.StringIO('someone@example.com\n'), run=ran) == 2
     assert w.main(['--yes'], stdin=io.StringIO('G2C@01\n'), run=ran) == 2
     assert ran.calls == []
+
+
+# #2816: email-sign-in accounts. The address is normalised on the Mac, travels only inside the host program on stdin,
+# and the identity digest is made on the host with worker.env's key.
+
+def test_tool_takes_the_email_identity_flag():
+    assert tool.parse([D, '--email-identity']) == (D, False, True)
+    assert tool.parse([D, '--email-identity', '--apply']) == (D, True, True)
+    assert tool.parse([D]) == (D, False, False)
+    with pytest.raises(tool.Refused):
+        tool.parse([D, '--email-identity', '--email-identity'])
+    assert "provider='email'" in tool.EMAIL_SCOPE and 'apple' not in tool.EMAIL_SCOPE
+    assert tool.PROVIDER.startswith('SELECT EXISTS') and "('apple','google')" in tool.PROVIDER
+
+
+def test_email_mode_sends_the_address_only_inside_the_program_on_stdin(capsys):
+    w = wrapper()
+    ran = Ran(answer(scope_digest=None))
+    assert w.main(['--email'], stdin=io.StringIO('  Traveller@Example.COM \n'), run=ran) == 0
+    (args, kwargs), = ran.calls
+    assert args == w.SSH + w.HOST_REMOTE
+    assert 'traveller@example.com' not in ' '.join(args).lower()
+    program = kwargs['input'].decode('utf-8')
+    assert program.startswith("EMAIL='traveller@example.com'\nAPPLY=False\n")
+    assert repr(Path(tool.__file__).read_text()) in program
+    out = capsys.readouterr()
+    assert 'traveller' not in (out.out + out.err).lower()
+    ran = Ran(answer(outcome='withdrawn', applied=True))
+    assert w.main(['--email', '--apply'], stdin=io.StringIO('traveller@example.com\n'), run=ran) == 0
+    assert '\nAPPLY=True\n' in ran.calls[0][1]['input'].decode()
+
+
+@pytest.mark.parametrize('argv,line,reason', [(['--email'], '\n', 'empty_input'), (['--email'], 'not-an-address', 'email_invalid'),
+                                              (['--email', '--scope-digest'], 'a@b.cn', 'usage')])
+def test_email_mode_refuses_without_contacting_the_host(argv, line, reason, capsys):
+    ran = Ran(answer())
+    assert wrapper().main(argv, stdin=io.StringIO(line), run=ran) == 2
+    assert ran.calls == []
+    err = capsys.readouterr().err
+    if reason != 'usage':
+        assert err == 'REFUSED %s\n' % reason   # a fixed line: the input is never echoed
+
+
+def test_the_host_program_computes_the_identity_digest_the_sign_in_service_stores(tmp_path):
+    """Run the host program here with worker.env and the database call swapped out: the digest it hands the tool is
+    formal_signin's HMAC of ('email', normalised address) under the identity key, and nothing else is printed."""
+    import base64
+    import os
+    import sys
+    from cj_auth.formal_signin import _mac, normalize_email
+    key = bytes(range(32))
+    env = tmp_path / 'worker.env'
+    env.write_bytes(b'OTHER=1\nCJ_FORMAL_SIGNIN_IDENTITY_KEY_B64=' + base64.b64encode(key) + b'\n')
+    env.chmod(0o600)
+    w = wrapper()
+    program = w.email_program('traveller@example.com', False)
+    program = (program.replace("'/srv/g2c-beta/worker.env'", repr(str(env)))
+               .replace('(10001,10001)', '(%d,%d)' % (os.getuid(), os.getgid()))
+               .replace("['timeout','60','docker','exec','-i',PG,'python','-B','-',digest]",
+                        "[%r,'-c','import sys;sys.stdin.read();print(sys.argv[1:])',digest]" % sys.executable))
+    done = subprocess.run([sys.executable, '-E', '-'], input=program.encode(), capture_output=True, timeout=60)
+    assert done.returncode == 0, done.stderr
+    expected = _mac(key, 'email', normalize_email('traveller@example.com'))
+    assert done.stdout.decode().strip() == str([expected, '--email-identity'])
+    assert b'traveller' not in done.stdout + done.stderr
+    env.chmod(0o644)
+    done = subprocess.run([sys.executable, '-E', '-'], input=program.encode(), capture_output=True, timeout=60)
+    assert done.returncode == 2 and done.stdout.decode().strip() == 'REFUSED worker_env_not_10001_0600'
+
+
+def test_runbook_never_tells_an_email_sender_they_never_agreed_when_no_account_is_found():
+    readme = (Path(__file__).resolve().parents[1] / 'hk' / 'README.md').read_text(encoding='utf-8')
+    section = readme[readme.index('`account_known` 为 false'):readme.index('`account_known` 为 true')]
+    assert '`--email`：对方确认邮箱无误也**不要**说「从未同意」' in section
+    assert '找不到用这个邮箱登录的账号；如果你用的是 Apple 隐藏邮箱或其他登录方式，请在 App 内撤回' in section
