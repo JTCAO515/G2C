@@ -1035,7 +1035,7 @@ GROUPS.update(memory_erasure_recover=group_memory_erasure_recover)
 
 
 def group_memory_erasure_recover_s20():
-    # #3029, 12-12: the five HK erasures were made on S20 (registry ba8f35b1, inventory without signin-staff-audit).
+    # #3029, 12-11: the five HK erasures were made on S20 (registry ba8f35b1, inventory without signin-staff-audit).
     return _fresh_runtime_check('memory_erasure_recover_s20',55898,'cj3029_recover_s20',
         f'/tmp/cj3029-recover-s20-{os.getpid()}','backend/memory_withdrawal/tests/erasure_recover_s20_pg.py')
 

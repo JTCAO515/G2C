@@ -75,7 +75,7 @@ S22_REGISTRY_SHA256 = '4e3f868625a24084f9eb707bdf6ced494499fd79135718a26c0a3b39f
 # (cbba49b67, 3b82cba02, f78c57359) added two sensitive_fields lines and the retention_details memory_given and
 # context_given to checkpoints/run; hook, protocol, objects and contract are unchanged.
 #
-# S20 -> S22 (the 5 Hong Kong operations were made on S20, before S21's 12-09 19:51Z cutover; the dry run of 12-12
+# S20 -> S22 (the 5 Hong Kong operations were made on S20, before S21's 12-09 19:51Z cutover; the dry run of 12-11
 # refused them on the inventory): the same checkpoints/run keys, plus #1883 (d26f2a7e3) which changed seven keys of
 # business/signin-identities and added the whole leaf business/signin-staff-audit (REGISTRY_ADDED_TARGETS, also added to
 # the Hong Kong cleanup inventory, deploy/hk/configuration.py assembly_cleanup). A memory erasure has no step on either

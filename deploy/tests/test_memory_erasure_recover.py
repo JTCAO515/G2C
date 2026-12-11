@@ -133,7 +133,7 @@ def test_inventory_or_target_set_change_is_refused(texts, inventory):
     assert caught.value.reason in ('registry_gaps', 'registry_inventory_or_versions_differ')
 
 
-# ----------------------------------------------------------------------------- S20 (the Hong Kong operations, 12-12)
+# ----------------------------------------------------------------------------- S20 (the Hong Kong operations, 12-11)
 SIGNIN_KEYS = ['cleanup_hook', 'objects', 'principal_binding', 'restore_fence', 'retention', 'sensitive_fields', 'source']
 ADDED = 'business/signin-staff-audit'
 
@@ -155,6 +155,9 @@ def test_s20_tables_are_exact(s20):
     assert tool.REGISTRY_OUTSIDE_KEYS == {tool.S21_REGISTRY_SHA256: frozenset(),
                                           tool.S20_REGISTRY_SHA256: frozenset({'staff_stores', 'public_stores'})}
     assert tool.STEP_TARGETS_WITH_DIFFERENCE == frozenset({'checkpoints/run'})
+    # Stop point 6, coordinator 1182: what the S20 row lets differ beyond the S21 keys is exactly these three things.
+    assert (tool.REGISTRY_ADDED_TARGETS[tool.S20_REGISTRY_SHA256] | tool.REGISTRY_OUTSIDE_KEYS[tool.S20_REGISTRY_SHA256]
+            ) == {ADDED, 'staff_stores', 'public_stores'}
     from cj_memory_withdrawal.erasure_service import ORDER
     for sha, pairs in tool.REGISTRY_DIFFERENCES.items():
         assert (set(pairs) | tool.REGISTRY_ADDED_TARGETS[sha]) & set(ORDER) <= {'checkpoints/run'}
@@ -205,11 +208,15 @@ def test_s20_with_another_added_leaf_is_refused(s20, texts, inventory):
 
 def test_s20_with_one_difference_more_or_less_is_refused(s20, texts, inventory):
     s22_signin = tool._leaves(tool._document(texts[1]))['business/signin-identities']
+    eighth = 'owner'   # a key outside the reviewed seven (cleanup_protocol would stop earlier, on the protocol)
+    assert eighth in s22_signin and eighth not in SIGNIN_KEYS
     for current, reason in (
             (edited(texts[1], lambda d, leaves: leaves['business/usage'].__setitem__('retention', 'x')),
              'registry_difference_not_reviewed'),
-            (edited(texts[1], lambda d, leaves: leaves['business/signin-identities'].__setitem__('owner', 'x')),
+            # an 8th key of business/signin-identities
+            (edited(texts[1], lambda d, leaves: leaves['business/signin-identities'].__setitem__(eighth, 'x')),
              'registry_difference_not_reviewed'),
+            # a third top-level key outside the cleanup tree
             (edited(texts[1], lambda d, leaves: d.__setitem__('evidence_tree', 'x')),
              'registry_difference_outside_leaves'),
             (edited(texts[1], lambda d, leaves: d.__setitem__('staff_stores', tool._document(s20[0])['staff_stores'])),
@@ -221,6 +228,28 @@ def test_s20_with_one_difference_more_or_less_is_refused(s20, texts, inventory):
                                                                                               s22_signin['source']))
     with pytest.raises(tool.Refused) as caught:
         tool.registry_difference(frozen(stored, s20[1]), frozen(texts[1], inventory))
+    assert caught.value.reason == 'registry_unreviewed'
+
+
+def test_the_s20_row_never_applies_to_another_stored_registry(s20, texts, inventory):
+    # S21 stored: the S20 row's differences are not its own (coordinator 1179/1182).
+    for current, reason in (
+            (edited(texts[1], lambda d, leaves: d.__setitem__('staff_stores', tool._document(s20[0])['staff_stores'])),
+             'registry_difference_outside_leaves'),
+            (edited(texts[1], lambda d, leaves: d.__setitem__('public_stores', [])),
+             'registry_difference_outside_leaves'),
+            (edited(texts[1], lambda d, leaves: leaves['business/signin-identities'].__setitem__(
+                'source', tool._leaves(tool._document(s20[0]))['business/signin-identities']['source'])),
+             'registry_difference_not_reviewed')):
+        with pytest.raises(tool.Refused) as caught:
+            tool.registry_difference(frozen(texts[0], inventory), frozen(current, inventory))
+        assert caught.value.reason == reason
+    with pytest.raises(tool.Refused) as caught:   # S21 stored with the S20 inventory: S21's own leaf is then a gap
+        tool.registry_difference(frozen(texts[0], s20[1]), frozen(texts[1], inventory))
+    assert caught.value.reason == 'registry_gaps'
+    # Another sha with S20's exact differences (one byte more): unreviewed.
+    with pytest.raises(tool.Refused) as caught:
+        tool.registry_difference(frozen(s20[0] + b'\n', s20[1]), frozen(texts[1], inventory))
     assert caught.value.reason == 'registry_unreviewed'
 
 

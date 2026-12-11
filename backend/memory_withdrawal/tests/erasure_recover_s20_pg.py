@@ -1,6 +1,6 @@
-"""#3029, 12-12: the recovery tool on the real Hong Kong shape. The five stuck erasures were made on S20 (d3258b21),
+"""#3029, 12-11: the recovery tool on the real Hong Kong shape. The five stuck erasures were made on S20 (d3258b21),
 before S21's 12-09 19:51Z cutover: their stored registry is S20's text (ba8f35b1) and their stored inventory is S20's
-Hong Kong cleanup inventory, without business/signin-staff-audit (#1883, d26f2a7e3). The dry run of 12-12 refused all
+Hong Kong cleanup inventory, without business/signin-staff-audit (#1883, d26f2a7e3). The dry run of 12-11 refused all
 five on that inventory (registry_inventory_or_versions_differ); erasure_recover_pg.py made its operations with S21's
 text and the current inventory, so it could not see this.
 
