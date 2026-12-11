@@ -97,9 +97,12 @@ def _journey_id():
 class JourneyConfirm:
     """Confirmation adapter for the journey bases, delegating every other basis to ``fallback``.
 
-    ``journey-adopt.1`` is accepted only for a copy this process registered inside the same scope
-    transaction, after reading the source bytes under the scope lock: the candidate must be exactly
-    those bytes. Any other journey basis is refused until P4-d registers its evidence check.
+    A journey basis is accepted only for a candidate this process registered inside the same scope
+    transaction (:meth:`expect`), after it checked the authority itself under the scope lock: the
+    adoption copy read the source bytes (``journey-adopt.1``); the traveler's App request was
+    authenticated and its ops applied by code (``trip-ops-user.1``); the ``jc1.`` confirmation, the
+    proposal and the re-applied diff were checked (``trip-ops-confirmed.1``). The candidate must be
+    exactly the registered bytes under the registered basis. Nothing else is accepted for these bases.
     """
 
     def __init__(self, fallback=None):
@@ -114,19 +117,22 @@ class JourneyConfirm:
         if final is not None:
             final(scope, action, proposal, database_now)
 
+    def expect(self, scope, proposal_id, basis, content):
+        if basis not in JOURNEY_BASES:
+            raise ValueError('journey basis required')
+        self._copies[(scope, proposal_id)] = (basis, sha256(content).hexdigest())
+
     def expect_copy(self, scope, proposal_id, content):
-        self._copies[(scope, proposal_id)] = sha256(content).hexdigest()
+        self.expect(scope, proposal_id, ADOPT_BASIS, content)
 
     def forget(self, scope, proposal_id):
         self._copies.pop((scope, proposal_id), None)
 
     def __call__(self, scope, action, proposal):
-        if proposal.basis_version == ADOPT_BASIS:
+        if proposal.basis_version in JOURNEY_BASES:
             expected = self._copies.get((scope, proposal.proposal_id))
             return (expected is not None and action.kind == 'accept'
-                    and expected == sha256(proposal.content).hexdigest())
-        if proposal.basis_version in JOURNEY_BASES:
-            return False
+                    and expected == (proposal.basis_version, sha256(proposal.content).hexdigest()))
         if self.fallback is None:
             return False
         return self.fallback(scope, action, proposal)
@@ -363,20 +369,36 @@ def _where_text(where):
     return f"第 {where['day']} 天「{where['name']}」" + (f"（{where['time']}）" if where.get('time') else '（时间待定）')
 
 
-def _diff_line(entry):
+_MARKS = {'user': '旅客定的', 'tombstone': '之前删掉过'}
+
+
+def diff_line(entry):
     """One code-written line per diff entry; the model explains why, never what changed."""
-    kind, before, after = entry.get('kind'), _where_text(entry.get('before')), _where_text(entry.get('after'))
+    kind = entry.get('kind')
+    marks = ''.join(f'［{_MARKS[m]}］' for m in entry.get('marks', ()) if m in _MARKS)
+    if kind in ('wish_add', 'wish_remove', 'wish_to_day'):
+        wish = entry.get('after') or entry.get('before') or {}
+        text = wish.get('text', '')
+        if kind == 'wish_add':
+            return f'- 想去：加「{text}」{marks}'
+        if kind == 'wish_remove':
+            return f'- 想去：去掉「{text}」'
+        return f"- 想去「{text}」排进第 {wish.get('day')} 天{marks}"
+    before, after = _where_text(entry.get('before')), _where_text(entry.get('after'))
     if before and after:
-        return f'- {before} → {after}'
+        return f'- {before} → {after}{marks}'
     if after:
-        return f'- 新增 {after}'
+        return f'- 新增 {after}{marks}'
     if before:
-        return f'- 删除 {before}'
+        return f'- 删除 {before}{marks}'
     if kind in ('add_day', 'remove_day'):
         return f"- {'加一天' if kind == 'add_day' else '删掉空的一天'}：第 {entry.get('day')} 天"
     if kind in ('set_dates', 'rename_trip'):
         return f"- {'日期' if kind == 'set_dates' else '标题'}：{entry.get('before')} → {entry.get('after')}"
     return f'- {kind}'
+
+
+_diff_line = diff_line
 
 
 def prompt_lines(snapshot, facts_lines=()):

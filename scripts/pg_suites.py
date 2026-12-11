@@ -942,6 +942,15 @@ def group_trip_journey():
 GROUPS.update(trip_journey=group_trip_journey)
 
 
+def group_trip_journey_ops():
+    # #2644 P4-d (ADR-0014): App edits, Lio proposals, jc1 confirmation and acceptance on restricted PG.
+    return _fresh_runtime_check('trip_journey_ops',55897,'cj2644_journey_ops',
+        f'/tmp/cj2644-jops-{os.getpid()}','backend/trip/tests/journey_ops_pg.py')
+
+
+GROUPS.update(trip_journey_ops=group_trip_journey_ops)
+
+
 def group_service_ops():
     # #1771: operations console (App session + staff roster, cj_ops_console role, staff audit) on restricted PG.
     return _fresh_runtime_check('service_ops',55887,'cj1771_ops',
