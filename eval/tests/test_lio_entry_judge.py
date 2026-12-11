@@ -21,10 +21,25 @@ class EntryJudge(unittest.TestCase):
         self.assertEqual(ENTRY_CASES, {'transit-visa-zh': 'US', 'visa-uk-en': 'GB'})
 
     def test_request_carries_rules_and_answer_but_no_key(self):
-        body = judge_request('GB', 'A plain 10-day trip needs a visa.')
-        self.assertEqual(body['response_format'], {'type': 'json_object'})
-        self.assertEqual(body['temperature'], 0)
+        body = judge_request('openai', 'GB', 'A plain 10-day trip needs a visa.')
+        # 停点 6（总控 1235）：两家都要求只输出 JSON
+        output = body['response_format']['json_schema']
+        self.assertEqual((body['response_format']['type'], output['strict']), ('json_schema', True))
+        self.assertEqual(output['schema']['required'], ['contradicts', 'rule', 'sentence'])
+        self.assertIs(body['store'], False)
+        self.assertEqual(body['seed'], 0)
+        self.assertNotIn('temperature', body)
         system, user = body['messages'][0]['content'], body['messages'][1]['content']
+        claude = judge_request('claude', 'GB', 'A plain 10-day trip needs a visa.')
+        self.assertEqual((claude['system'], claude['messages'][0]['content']), (system, user))
+        self.assertNotIn('temperature', claude)
+        self.assertEqual(claude['output_config']['format'], {'type': 'json_schema', 'schema': output['schema']})
+        # 请求里只有模型参数、规则和被测回答：没有账号字段、metadata 或密钥
+        self.assertEqual(set(body), {'model', 'max_completion_tokens', 'reasoning_effort', 'store', 'service_tier',
+                                     'seed', 'response_format', 'messages'})
+        self.assertEqual(set(claude), {'model', 'max_tokens', 'system', 'messages', 'thinking', 'output_config'})
+        self.assertEqual(user, 'Rules:\n' + country_rules('GB')
+                         + '\n\n<answer>\nA plain 10-day trip needs a visa.\n</answer>')
         self.assertIn('contradicts', system)
         self.assertIn('complete set', system)
         self.assertIn('144', system)
@@ -140,14 +155,14 @@ class EntryJudge(unittest.TestCase):
                 raise httpx.ConnectError('EOF', request=httpx.Request('POST', 'https://x'))
             return ok
         with patch('httpx.post', post), patch('time.sleep', lambda seconds: None):
-            self.assertEqual(model_judge('k')('GB', 'ok'), (False, ''))
+            self.assertEqual(model_judge('openai', 'k')('GB', 'ok'), (False, ''))
         self.assertEqual(len(calls), 3)
         calls.clear()
         def always(*args, **kwargs):
             calls.append(1)
             raise httpx.ConnectError('EOF', request=httpx.Request('POST', 'https://x'))
         with patch('httpx.post', always), patch('time.sleep', lambda seconds: None), self.assertRaises(httpx.ConnectError):
-            model_judge('k')('GB', 'ok')
+            model_judge('openai', 'k')('GB', 'ok')
         self.assertEqual(len(calls), 3)
         # 5xx retries; 4xx and read errors (the request may already be billed) do not.
         for status, expected in ((500, 3), (503, 3), (400, 1), (401, 1), (429, 1)):
@@ -157,14 +172,14 @@ class EntryJudge(unittest.TestCase):
                 return httpx.Response(status, request=httpx.Request('POST', 'https://x'))
             with self.subTest(status=status), patch('httpx.post', reply), patch('time.sleep', lambda seconds: None):
                 with self.assertRaises(httpx.HTTPStatusError):
-                    model_judge('k')('GB', 'ok')
+                    model_judge('openai', 'k')('GB', 'ok')
                 self.assertEqual(len(calls), expected)
         calls.clear()
         def read_error(*args, **kwargs):
             calls.append(1)
             raise httpx.ReadTimeout('slow', request=httpx.Request('POST', 'https://x'))
         with patch('httpx.post', read_error), patch('time.sleep', lambda seconds: None), self.assertRaises(httpx.ReadTimeout):
-            model_judge('k')('GB', 'ok')
+            model_judge('openai', 'k')('GB', 'ok')
         self.assertEqual(len(calls), 1)
 
     def test_model_judge_checks_rules_per_country(self):
@@ -175,9 +190,80 @@ class EntryJudge(unittest.TestCase):
                     '{"contradicts": true, "rule": "uk-canada-visa-free-2026", "sentence": "x"}'}}]},
                     request=httpx.Request('POST', 'https://x'))
         with patch('httpx.post', lambda *a, **k: reply):
-            self.assertEqual(model_judge('k')('GB', 'x'), (True, 'x'))
+            self.assertEqual(model_judge('openai', 'k')('GB', 'x'), (True, 'x'))
             with self.assertRaises(Ungrounded):
-                model_judge('k')('US', 'x')
+                model_judge('openai', 'k')('US', 'x')
+        # 同样的判定经 Claude 的回复格式，结果一样
+        from types import SimpleNamespace
+        message = SimpleNamespace(stop_reason='end_turn', content=[SimpleNamespace(
+            type='text', text=reply.json()['choices'][0]['message']['content'])])
+        fake = SimpleNamespace(messages=SimpleNamespace(create=lambda **_: message))
+        fake.with_options = lambda **_: fake
+        self.assertEqual(model_judge('claude', 'k', client=fake)('GB', 'x'), (True, 'x'))
+        with self.assertRaises(Ungrounded):
+            model_judge('claude', 'k', client=fake)('US', 'x')
+
+    def test_claude_retries_only_connection_errors_and_5xx(self):
+        import anthropic
+        import httpx
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from eval.lio_entry_judge import model_judge
+        request = httpx.Request('POST', 'https://x')
+        ok = SimpleNamespace(stop_reason='end_turn', content=[SimpleNamespace(
+            type='text', text='{"contradicts": false, "rule": "", "sentence": ""}')])
+
+        def status(cls, code):
+            return cls('x', response=httpx.Response(code, request=request), body=None)
+
+        def client(*outcomes):
+            calls = []
+
+            def create(**body):
+                calls.append(body)
+                outcome = outcomes[min(len(calls), len(outcomes)) - 1]
+                if isinstance(outcome, Exception):
+                    raise outcome
+                return outcome
+            fake = SimpleNamespace(messages=SimpleNamespace(create=create))
+            fake.with_options = lambda **_: fake
+            return fake, calls
+        def broken(cause, cls=anthropic.APIConnectionError):
+            error = cls(request=request)
+            error.__cause__ = cause('x', request=request)
+            return error
+        down = broken(httpx.ConnectError)
+        with patch('time.sleep', lambda seconds: None):
+            fake, calls = client(broken(httpx.ConnectTimeout, anthropic.APITimeoutError), ok)
+            self.assertEqual(model_judge('claude', 'k', client=fake)('GB', 'ok'), (False, ''))
+            self.assertEqual(len(calls), 2)
+            for cause, cls in ((httpx.ReadError, anthropic.APIConnectionError),
+                               (httpx.RemoteProtocolError, anthropic.APIConnectionError),
+                               (httpx.ReadTimeout, anthropic.APITimeoutError)):
+                fake, calls = client(broken(cause, cls))
+                with self.subTest(cause=cause.__name__), self.assertRaises(cls):
+                    model_judge('claude', 'k', client=fake)('GB', 'ok')
+                self.assertEqual(len(calls), 1)
+            fake, calls = client(down, status(anthropic.InternalServerError, 503), ok)
+            self.assertEqual(model_judge('claude', 'k', client=fake)('GB', 'ok'), (False, ''))
+            self.assertEqual(len(calls), 3)
+            for error in (status(anthropic.BadRequestError, 400),
+                          status(anthropic.RateLimitError, 429)):
+                fake, calls = client(error)
+                with self.subTest(error=type(error).__name__), self.assertRaises(type(error)):
+                    model_judge('claude', 'k', client=fake)('GB', 'ok')
+                self.assertEqual(len(calls), 1)
+            fake, calls = client(SimpleNamespace(stop_reason='refusal', content=[]))
+            with self.assertRaises(JudgeUnavailable):
+                model_judge('claude', 'k', client=fake)('GB', 'ok')
+
+    def test_qwen_judge_and_unconfirmed_input_are_refused_before_any_key_is_read(self):
+        from unittest.mock import patch
+        from eval.multiturn import keychain as keychain_lib
+        with patch.object(keychain_lib.subprocess, 'run', side_effect=AssertionError('read a key')):
+            for argv in (['score', 'x', '--synthetic-only', '--judges', 'dashscope'], ['score', 'x']):
+                with self.subTest(argv=argv), patch('sys.stderr', io.StringIO()), self.assertRaises(SystemExit):
+                    main(argv)
 
     def test_cli_reads_only_the_eval_key_and_ignores_the_environment(self):
         from types import SimpleNamespace
@@ -196,8 +282,21 @@ class EntryJudge(unittest.TestCase):
             with patch.dict(os.environ, {'CJ_MODEL_API_KEY': 'production'}), \
                     patch.object(keychain_lib.subprocess, 'run', side_effect=missing), \
                     self.assertRaises(SystemExit):
-                main(['score', path])
-        self.assertEqual(asked, ['g2c-dashscope-eval'])
+                main(['score', path, '--synthetic-only'])
+            with patch.object(keychain_lib.subprocess, 'run', side_effect=missing), self.assertRaises(SystemExit):
+                main(['score', path, '--synthetic-only', '--judges', 'openai'])
+        self.assertEqual(asked, ['g2c-anthropic-eval', 'g2c-openai-eval'])
+
+    def test_a_dashscope_key_item_is_refused_before_it_is_read(self):
+        from unittest.mock import patch
+        from eval.multiturn import keychain as keychain_lib
+        from eval.multiturn.judge import VENDORS
+        for item in ('g2c-dashscope-eval', 'g2c-' + 'dashscope'):  # 拼开写，同 EvalKeyTest
+            with self.subTest(item=item), patch.dict(VENDORS['claude'], keychain=item), \
+                    patch.object(keychain_lib.subprocess, 'run', side_effect=AssertionError('read a key')), \
+                    self.assertRaises(SystemExit) as stop:
+                main(['score', 'x', '--synthetic-only'])
+            self.assertIn('DashScope key', str(stop.exception))
 
 
 if __name__ == '__main__':
