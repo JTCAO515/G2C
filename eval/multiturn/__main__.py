@@ -7,10 +7,10 @@
     # 基线（真模型，需批准记录）
     CJ_ENV=local uv run --locked python -B -m eval.multiturn run --chain local --profile hk-live \
         --mode live --live-approval '<总控批准的消息时间与上限>' --splits optimize validate \
-        --reps 3 --judge dashscope --judge-model qwen-max --out <目录>
+        --reps 3 --judge claude --out <目录>
 
     # 只评判：拿已跑完的作答结果换评委重判，不再作答（#2648；作答用 run --judge none）
-    uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge dashscope --judge-model qwen-max \
+    uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge claude \
         --live-approval '<批准记录>' --max-cny 5 --out <目录>
 
     # 只看题集数量与分类
@@ -118,10 +118,10 @@ def make_judge(args):
     return judge
 
 
-def charge_daily(judge, vendor, daily):
-    """百炼评委的每次请求记进当天上限。"""
-    if daily is not None and vendor == 'dashscope':
-        judge.on_cost = daily.add
+def check_judge_allowed(args):
+    """千问评委已停用（总控 1227，JT：只换评委）。被测回答仍可以用百炼生成。"""
+    if args.judge == 'dashscope':
+        raise SystemExit('千问评委已停用（总控 1227）：评委只用 Claude 或 ChatGPT')
 
 
 def command_run(args):
@@ -135,6 +135,7 @@ def command_run(args):
         raise SystemExit('没有选中任何题')
     if any(d['split'] == 'sealed' for d in dialogues) and not args.release:
         raise SystemExit('封存集只在发版前跑：加 --release 或去掉 sealed')
+    check_judge_allowed(args)
     resolve_judge_model(args)
     check_vendor(args, args.chain, args.profile)
     check_outbound(args.judge, args.chain)
@@ -154,6 +155,10 @@ def command_run(args):
         if args.shard:  # 几份并行时每份只拿总上限的 1/N，合起来不超总数
             cap = (cap / int(args.shard.split('/')[1])).quantize(Decimal('0.0001'))
     args.cap_cny = None if cap is None else str(cap)
+    # 百炼日上限（作答一侧）：读 key、建输出目录之前先看当天是否已满
+    daily = DashScopeDay() if args.mode == 'live' else None
+    if daily:
+        daily.check()
     out = Path(args.out)
     prior_rows, started = [], datetime.now(timezone.utc).isoformat(timespec='seconds')
     if args.resume and (out / 'run.json').exists():
@@ -191,12 +196,9 @@ def command_run(args):
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')
     part = out / 'ledger-parts' / f"{stamp}-{os.getpid()}.json"
     part.parent.mkdir(exist_ok=True)
-    # 百炼日上限：真模型链路和百炼评委都花百炼的钱；读 key 之前先看当天是否已满
-    daily = DashScopeDay() if args.mode == 'live' or args.judge == 'dashscope' else None
-    if daily:
-        daily.check()
     chain, judge = make_chain(args), make_judge(args)
-    charge_daily(judge, args.judge, daily)
+    if daily and args.chain not in ('fake', 'local') and not hasattr(chain, 'dashscope_spent'):
+        raise SystemExit('真模型链路要实现 dashscope_spent()，否则百炼日上限记不到账')
     judge.same_vendor = args.same_vendor_reference
     record = json.loads((out / 'run.json').read_text())
     skipped = getattr(args, 'judge_skipped', None)
@@ -216,7 +218,7 @@ def command_run(args):
     try:
         rows = run(chain, judge, dialogues, reps=args.reps, out_dir=out, max_cny=cap, on_row=on_row,
                    skip=done, prior_cny=prior_cny, prior_dearest=prior_dearest,
-                   daily=RunGuard(daily, chain if args.mode == 'live' else None) if daily else None)
+                   daily=RunGuard(daily, chain if hasattr(chain, 'dashscope_spent') else None) if daily else None)
         if hasattr(chain, 'ledger'):
             part.write_text(json.dumps(chain.ledger(), ensure_ascii=False))
         # 高德只记本次进程的调用；续跑之前用掉的次数在日计数文件里（跨进程共用），不在这里
@@ -371,6 +373,7 @@ def command_judge(args):
     meta = json.loads((source / 'summary.json').read_text())['meta']
     if meta.get('cases_digest') != case_lib.digest():
         raise SystemExit('作答结果的题集摘要和当前题集不同，不能重判（判据可能已经改了）')
+    check_judge_allowed(args)
     resolve_judge_model(args)
     check_vendor(args, meta.get('chain'), meta.get('profile'))
     check_outbound(args.judge, meta.get('chain'))
@@ -383,17 +386,13 @@ def command_judge(args):
         raise SystemExit('--max-cny 要写成正数（元）') from None
     if cap is not None and (not cap.is_finite() or cap <= 0):
         raise SystemExit('--max-cny 要写成有限的正数（元）')
-    daily = DashScopeDay() if args.judge == 'dashscope' else None
-    if daily:
-        daily.check()
     judge = make_judge(args)  # 先建评委（缺密钥等就停），再建输出目录，失败不留空目录
-    charge_daily(judge, args.judge, daily)
     judge.same_vendor = args.same_vendor_reference
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=False)
     started = datetime.now(timezone.utc).isoformat(timespec='seconds')
     rows, stopped = rejudge(_read_rows(source / 'results.jsonl'), case_lib.load(None), judge, source,
-                            max_cny=cap, daily=RunGuard(daily) if daily else None, on_row=lambda r: print(
+                            max_cny=cap, on_row=lambda r: print(
                                 f"{r['dialogue']}/{r['session']}/{r['turn']} r{r['rep']} {r.get('verdict', '-')}",
                                 flush=True))
     with (out / 'results.jsonl').open('w') as stream:

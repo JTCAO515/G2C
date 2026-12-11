@@ -4,9 +4,10 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 from eval.dashscope_budget import DAILY_CAP, SHANGHAI, DashScopeDay, RunGuard
-from eval.multiturn import judge as judge_lib
+from eval.multiturn.__main__ import main
 from eval.multiturn.runner import run
 
 
@@ -58,23 +59,14 @@ class DashScopeDayTest(unittest.TestCase):
         self.assertEqual(list(rows), [])
         self.assertIn('百炼今日费用到上限', rows.stopped)
 
-    def test_judge_reports_each_charge(self):
-        class Response:
-            def raise_for_status(self):
-                pass
-
-            def json(self):
-                return {'usage': {'prompt_tokens': 1000, 'completion_tokens': 1000},
-                        'choices': [{'message': {'content': '{}'}}]}
-
-        class Client:
-            def post(self, *args, **kwargs):
-                return Response()
-        charged = []
-        judge = judge_lib.ChatJudge('dashscope', 'qwen-max', 'k', client=Client(), backoff=0, on_cost=charged.append)
-        verdicts = judge.judge({'history': [], 'state': {}, 'evidence': {}}, {'checks': [], 'user': 'u'}, 'a', [])
-        self.assertTrue(charged)
-        self.assertEqual(sum(charged), verdicts.cost_cny)
+    def test_qwen_judge_is_refused_before_any_key_is_read(self):
+        for argv in (['run', '--chain', 'fake', '--files', 'gaps', '--splits', 'optimize', '--judge', 'dashscope',
+                      '--max-cny', '1', '--live-approval', 'x', '--out', str(self.path.parent / 'o')],):
+            with mock.patch('eval.multiturn.keychain.keychain', side_effect=AssertionError('read a key')):
+                with self.assertRaises(SystemExit) as stop:
+                    main(argv)
+            self.assertIn('千问评委已停用', str(stop.exception))
+        self.assertFalse((self.path.parent / 'o').exists())
 
 
 if __name__ == '__main__':

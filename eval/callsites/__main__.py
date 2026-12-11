@@ -66,6 +66,8 @@ def main(argv=None):
     print(f'{args.callsite}: {len(cases)} cases x {len(candidates)} candidates x {args.repeats} = '
           f'{len(cases) * len(candidates) * args.repeats} calls; worst case {worst:.2f} CNY', file=sys.stderr)
     if args.real:
+        if any(c.supplier == 'dashscope' for c in candidates):
+            DashScopeDay().check()  # 读 key、打开 --out 之前就停
         check_keys(candidates, os.environ)
         client, ledger = HttpClient(), Ledger(args.max_cost_cny, path=args.ledger)
     else:

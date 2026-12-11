@@ -128,7 +128,9 @@ VENDORS = {
     # 可选（optional）：JT 12-09 定 Anthropic 评测 Key 稍后给，没有 g2c-anthropic-eval 时跳过、写进报告，不报错
     'claude': dict(kind='anthropic', keychain='g2c-anthropic-eval', default='claude-opus-5-5', abroad=True,
                    optional=True,
-                   prices={'claude-opus-5-5': (4 * USD_CNY, 20 * USD_CNY)}),
+                   # 同一页 “Claude Sonnet 5.5 | $2 / MTok | … | $10 / MTok”（2026-12-11 读取，总控 1230）
+                   prices={'claude-opus-5-5': (4 * USD_CNY, 20 * USD_CNY),
+                           'claude-sonnet-5-5': (2 * USD_CNY, 10 * USD_CNY)}),
     # 出处：OpenAI 官方价格页和型号页（2026-12-10 读取）https://developers.openai.com/api/docs/pricing 、
     # https://developers.openai.com/api/docs/models/gpt-6.2-sol 。默认用“日常工作首选”的 gpt-6.2-sol；旗舰 gpt-6.2-astra 可用
     # --judge-model 指定。输入按 30 分钟缓存写入价（$2.5 / $10，高于基础输入 $2 / $8）保守计，缓存读取不打折；
@@ -167,7 +169,7 @@ def _strip_fence(raw):
 class ChatJudge:
     """OpenAI 兼容接口的评委。一轮一个调用；漏答整轮重问，最多三次；花的钱（含失败重试）全部记账。"""
 
-    def __init__(self, vendor, model, key, *, client=None, timeout=None, backoff=2, on_cost=None):
+    def __init__(self, vendor, model, key, *, client=None, timeout=None, backoff=2):
         import httpx
         if VENDORS.get(vendor, {}).get('kind') != 'openai':
             raise ValueError(f'评委厂商 {vendor} 没有登记为 OpenAI 兼容接口')
@@ -175,7 +177,6 @@ class ChatJudge:
         if model not in spec['prices']:
             raise ValueError(f'评委模型 {vendor}:{model} 没有登记单价')
         self.vendor, self.model, self._key = vendor, model, key
-        self.on_cost = on_cost  # 每次请求的金额回调：百炼的日上限记账（总控 1223）
         self.name, self.url, self.backoff = vendor, spec['url'], backoff
         self.wire_model = model
         self.reasoning = bool(spec.get('reasoning'))
@@ -211,10 +212,7 @@ class ChatJudge:
                 prompt, completion = int(usage.get('prompt_tokens', 0)), int(usage.get('completion_tokens', 0))
                 tokens['prompt_tokens'] += prompt
                 tokens['completion_tokens'] += completion
-                charged = (Decimal(prompt) * price_in + Decimal(completion) * price_out) / Decimal(1_000_000)
-                cost += charged
-                if self.on_cost is not None:
-                    self.on_cost(charged)
+                cost += (Decimal(prompt) * price_in + Decimal(completion) * price_out) / Decimal(1_000_000)
                 message = data['choices'][0]['message']
                 if message.get('refusal'):  # 拒答重问也一样，不再花钱
                     last = f"评委拒答：{message['refusal']}"[:300]
