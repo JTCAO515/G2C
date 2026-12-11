@@ -26,6 +26,7 @@ struct LioMeView<Menu: View>: View {
     @State private var copiedProblemNotes = false
     @Environment(LioRouter.self) private var router: LioRouter?
     @Environment(\.lioLocationConsent) private var locationConsent
+    @Environment(\.lioChatReviewConsent) private var chatReviewConsent
     @Environment(\.lioConsent) private var consent
 
     var body: some View {
@@ -73,6 +74,16 @@ struct LioMeView<Menu: View>: View {
                             row(LioConsentCopy.privacyTitle(language), symbol: "lock.shield",
                                 detail: consent.aiProcessing ? language.text("AI processing is on", "AI 处理已开启")
                                                              : language.text("AI processing is off", "AI 处理已关闭"))
+                        }
+                        .accessibilityIdentifier("lio.me.privacy")
+                    }
+                    // #2790: without the first-launch page, Me → Privacy holds only the chat review choice.
+                    if consent == nil, let chatReviewConsent {
+                        NavigationLink {
+                            LioChatReviewPrivacyView(language: language, consent: chatReviewConsent)
+                        } label: {
+                            row(LioConsentCopy.privacyTitle(language), symbol: "lock.shield",
+                                detail: LioChatReviewConsentCopy.settingTitle(language))
                         }
                         .accessibilityIdentifier("lio.me.privacy")
                     }
