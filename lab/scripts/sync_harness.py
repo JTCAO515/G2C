@@ -38,8 +38,8 @@ WHEN = {
 COMPONENTS = [
     dict(id='answer_prompt', name='回答提示词', what='The single system prompt of every Lio answer, built from the named blocks above.',
          files=['backend/message/cj_message/lio_prompt.py', 'backend/message/cj_message/lio_context.py'], in_lab=True),
-    dict(id='answer_context', name='回答上下文', what='What the answer model sees besides the prompt: recent assistant replies, saved-trip scene, profile cards, fact blocks, entry rules.',
-         files=['backend/cj_api/lio_assistant_context.py', 'backend/cj_api/lio_scene.py', 'backend/cj_api/lio_profile_cards.py',
+    dict(id='answer_context', name='回答上下文', what='What the answer model sees besides the prompt: earlier Lio replies (dialogue history), saved-trip scene, profile cards, fact blocks, entry rules.',
+         files=['backend/cj_api/lio_dialogue_history.py', 'backend/cj_api/lio_assistant_context.py', 'backend/cj_api/lio_scene.py', 'backend/cj_api/lio_profile_cards.py',
                 'backend/cj_api/lio_fact_blocks.py', 'backend/cj_api/lio_entry_rules.py'], in_lab=False),
     dict(id='tasks', name='任务理解', what='An extra flash call that lists the tasks in the latest message, the scene pack and the missing facts; code picks at most one question and adds guidance to the answer prompt (CJ_LIO_TASKS).',
          files=['backend/cj_api/lio_tasks.py', 'backend/message/cj_message/lio_tasks_schema.py'], in_lab=False),

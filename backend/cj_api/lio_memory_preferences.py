@@ -131,6 +131,20 @@ def _statements(text):
     return [part.strip() for part in re.split(r'(?<=[.!。！])\s+|[。！]', text) if part.strip()]
 
 
+def stated_slots(text):
+    """R-0 (#2660): the slots of `text` when every sentence of it is, whole, a supported statement of some slot (the
+    forms `_value` accepts, all seven slots), else (). Nothing else may be in it: a mixed message ("记住我喜欢慢节奏，给我一个三天
+    行程", "remember we are vegetarian and pick a restaurant") gives (). Sensitive text is the caller's own question."""
+    statements = _statements(_REMEMBER.sub('', text.strip()))
+    found = []
+    for statement in statements:
+        slots = [slot for slot, form in _FORMS.items() if _value(form, statement) is not None]
+        if not slots:
+            return ()
+        found.append(slots[0])
+    return tuple(found)
+
+
 def explicit_pilot_preferences(text, slots, *, max_entries):
     """Resolve a whole allowed statement or independent, fully supported statements."""
     single = explicit_pilot_preference(text, slots)

@@ -106,6 +106,9 @@ def current_source(cursor, scope, selection):
         raise Unavailable('formal Trip unavailable')
     if row[0] != selection.expected_version:
         raise ContextConflict('formal Trip version changed')
+    # P-3 follow-up (#2643): which Trip version a worker RUN read (lio_context_given; R-1a's clearing watermark).
+    from .lio_context_given import note_derived
+    note_derived(trip=(selection.id, row[0]))
     raw = bytes(row[1])
     decode_source(raw, selection)
     return raw

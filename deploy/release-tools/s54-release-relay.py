@@ -16,6 +16,26 @@ CODE = Path(__file__).resolve().parent
 # Private state (gates, evidence, logs, tokens) stays outside the repository; see README.md.
 STATE = Path(os.environ.get('G2C_RELEASE_STATE', '~/.local/share/g2c/b-server-smoke-20261118')).expanduser().resolve()
 PREFIX=b'G2C_RELEASE_GITHUB_GET '
+# Upper bound on GitHub GETs per run. Build 54: 45 exact reviews exceeded 128; run -49 (57 reviews) exceeded 256;
+# S22 run -87 (64d6a23a..a9451bcd: 218 first-parent merges, 56 related reviews) exceeded 512 after 13.5 minutes.
+GITHUB_READ_CAP=1024
+# application_release.verify_release_range reads at most 10 compare pages of 100 commits and refuses a longer range
+# ('complete release range inventory required'); S22 (64d6a23a..a9451bcd) is 999 commits.
+COMPARE_COMMIT_LIMIT=1000
+
+
+def github_read_floor(previous,source,related):
+    """The fewest GETs application_release.py can make for this forward gate (each page counted once).
+
+    CI at least 1 (a passing run makes 4: workflows, check-runs, jobs, status); the gate's own review 2 (pull, first comment page); each related review 3 (pull, comment page,
+    compare); the range compare one page per 100 commits; each first-parent merge 1 pull, plus 1 comment page for
+    every merge not already approved by the gate or a related review. Also returns the range's total commit count."""
+    if any(re.fullmatch('[0-9a-f]{40}',sha) is None for sha in (previous,source)):
+        raise ValueError('exact 40-hex release range required')
+    def count(*flags):
+        return int(subprocess.check_output(['git','rev-list',*flags,'--count',previous+'..'+source],text=True))
+    first,every=count('--first-parent'),count()
+    return 1+2+3*related+max(1,-(-every//100))+first+max(0,first-1-related),every
 HOST='''import base64, hashlib, io, json, runpy, sys
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -122,6 +142,15 @@ def main():
         hashes=[hashlib.sha256((ops['PREVIOUS']/script).read_bytes()).hexdigest(),'-']
     else:
         assert local_gate['source']==source
+        floor,every=github_read_floor(local_gate['previous_source'],source,len(local_gate.get('related_reviews',[])))
+        print(f'GitHub reads needed: at least {floor} (cap {GITHUB_READ_CAP}); range commits {every} '
+              f'(limit {COMPARE_COMMIT_LIMIT})',file=sys.stderr,flush=True)
+        # Refuse in seconds, before the authenticated run output is written, instead of failing after minutes of
+        # reads. The run is still spent (stage-permanent and write-gate already used it): retry with a new run number.
+        if floor>=GITHUB_READ_CAP:
+            raise SystemExit(f'release range needs at least {floor} GitHub reads, over the cap {GITHUB_READ_CAP}')
+        if every>COMPARE_COMMIT_LIMIT:
+            raise SystemExit(f'release range has {every} commits, over the HK compare limit {COMPARE_COMMIT_LIMIT}')
         driver=remote_dir+'/application_release_host.py'
         hashes=[hashlib.sha256(subprocess.check_output(['git','show',source+':deploy/hk/'+name])).hexdigest()
                 for name in ('application_release_host.py','application_release.py')]
@@ -138,7 +167,7 @@ def main():
             for line in remote.stdout:
                 if line.startswith(PREFIX):
                     path=endpoint(json.loads(line[len(PREFIX):]))
-                    assert len(requests)<512  # Build 54: 45 exact reviews exceeded 128; run -49 (57 reviews) exceeded 256
+                    assert len(requests)<GITHUB_READ_CAP
                     transport='authenticated'
                     try:
                         data=github_read(path)

@@ -1,0 +1,549 @@
+{
+ "version": "g2c-lio-harness-tools-results.2",
+ "note": "What lio_harness_tools.call returned for these calls when #3027 was reviewed; the body equalled the old WorkerTools.call apart from next_step (SameAsTheOldPort). Version 2 adds every source field and the lookup each operation sent (#3039 review P2); content, events and order are unchanged from version 1. Change it only together with a reviewed change of call().",
+ "results": [
+  {
+   "id": "place_search.ok",
+   "ok": true,
+   "content": "{\"results\":[{\"index\":0,\"name\":\"place_search\",\"result\":{\"outcome\":\"ok\",\"places\":[{\"coordinate\":{\"value\":{\"raw\":\"121.492156,31.227252\"}},\"name\":\"豫园\",\"provider_id\":\"B0FFFAB6J2\"}],\"query\":{},\"routes\":[],\"source\":{\"observed_at\":\"2026-12-10T08:00:00+08:00\",\"title\":\"Amap\",\"url\":\"https://uri.amap.com/marker?position=121.492156%2C31.227252\"}},\"tool\":\"place\"}]}",
+   "sources": [
+    {
+     "key": "tool.0.0",
+     "title": "Amap",
+     "url": "https://uri.amap.com/marker?position=121.492156%2C31.227252",
+     "observed_at": "2026-12-10T08:00:00+08:00"
+    }
+   ],
+   "events": [
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":\"checking_places\"}"
+    ],
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":null}"
+    ]
+   ],
+   "operations": [
+    {
+     "key": "tool.0.0",
+     "registration": "tool.place",
+     "sent": {
+      "query": {
+       "city": "310000",
+       "keyword": "Yu Garden",
+       "kind": "Search",
+       "page": 1,
+       "page_size": 5
+      },
+      "version": "PLACE-query.1"
+     },
+     "reference": "op-58cf2af709a060466a39b841cf9c2fa8eb87c73b6a4819a2c54cea6a95f57c14",
+     "city": [
+      "310000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "place_detail.ok",
+   "ok": true,
+   "content": "{\"results\":[{\"index\":0,\"name\":\"place_detail\",\"result\":{\"outcome\":\"ok\",\"places\":[{\"coordinate\":{\"value\":{\"raw\":\"121.492156,31.227252\"}},\"name\":\"豫园\",\"provider_id\":\"B0FFFAB6J2\"}],\"query\":{},\"routes\":[],\"source\":{\"observed_at\":\"2026-12-10T08:00:00+08:00\",\"title\":\"Amap\",\"url\":\"https://uri.amap.com/marker?position=121.492156%2C31.227252\"}},\"tool\":\"place\"}]}",
+   "sources": [
+    {
+     "key": "tool.0.0",
+     "title": "Amap",
+     "url": "https://uri.amap.com/marker?position=121.492156%2C31.227252",
+     "observed_at": "2026-12-10T08:00:00+08:00"
+    }
+   ],
+   "events": [
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":\"checking_places\"}"
+    ],
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":null}"
+    ]
+   ],
+   "operations": [
+    {
+     "key": "tool.0.0",
+     "registration": "tool.place",
+     "sent": {
+      "query": {
+       "kind": "Detail",
+       "provider_id": "B0FFFAB6J2"
+      },
+      "version": "PLACE-query.1"
+     },
+     "reference": "op-58cf2af709a060466a39b841cf9c2fa8eb87c73b6a4819a2c54cea6a95f57c14",
+     "city": [
+      "310000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "place_route.ok",
+   "ok": true,
+   "content": "{\"results\":[{\"index\":0,\"name\":\"place_route\",\"result\":{\"outcome\":\"ok\",\"places\":[{\"coordinate\":{\"value\":{\"raw\":\"121.492156,31.227252\"}},\"name\":\"豫园\",\"provider_id\":\"B0FFFAB6J2\"}],\"query\":{},\"routes\":[],\"source\":{\"observed_at\":\"2026-12-10T08:00:00+08:00\",\"title\":\"Amap\",\"url\":\"https://uri.amap.com/marker?position=121.492156%2C31.227252\"}},\"tool\":\"place\"}]}",
+   "sources": [
+    {
+     "key": "tool.0.0",
+     "title": "Amap",
+     "url": "https://uri.amap.com/marker?position=121.492156%2C31.227252",
+     "observed_at": "2026-12-10T08:00:00+08:00"
+    }
+   ],
+   "events": [
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":\"checking_places\"}"
+    ],
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":null}"
+    ]
+   ],
+   "operations": [
+    {
+     "key": "tool.0.0",
+     "registration": "tool.place",
+     "sent": {
+      "query": {
+       "departure": {
+        "at": null,
+        "condition": "at_query_time"
+       },
+       "destination": {
+        "coordinate": {
+         "crs": "GCJ-02",
+         "latitude": "31.240018",
+         "longitude": "121.490317",
+         "raw": "121.490317,31.240018"
+        },
+        "coordinate_role": "poi_center",
+        "provider_id": "B00155LJ6V"
+       },
+       "kind": "RouteQuery",
+       "mode": "walking",
+       "origin": {
+        "coordinate": {
+         "crs": "GCJ-02",
+         "latitude": "31.227252",
+         "longitude": "121.492156",
+         "raw": "121.492156,31.227252"
+        },
+        "coordinate_role": "entrance",
+        "provider_id": "B0FFFAB6J2"
+       }
+      },
+      "version": "PLACE-query.1"
+     },
+     "reference": "op-58cf2af709a060466a39b841cf9c2fa8eb87c73b6a4819a2c54cea6a95f57c14",
+     "city": [
+      "310000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weather.ok",
+   "ok": true,
+   "content": "{\"results\":[{\"index\":0,\"name\":\"weather\",\"result\":{\"dates\":{\"end\":\"2026-12-11\",\"start\":\"2026-12-10\"},\"forecasts\":[{\"date\":\"2026-12-10\",\"dayweather\":\"小雨\"}],\"note\":\"This is a forecast. Conditions may change.\",\"report_time\":\"2026-12-09 07:30:00\",\"source\":{\"observed_at\":\"2026-12-09T08:00:00+08:00\",\"title\":\"Amap Weather\",\"url\":null}},\"tool\":\"weather\"}]}",
+   "sources": [
+    {
+     "key": "tool.0.0",
+     "title": "Amap Weather",
+     "url": null,
+     "observed_at": "2026-12-09T08:00:00+08:00"
+    }
+   ],
+   "events": [
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":\"checking_weather\"}"
+    ],
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":null}"
+    ]
+   ],
+   "operations": [
+    {
+     "key": "tool.0.0",
+     "registration": "tool.weather",
+     "sent": {
+      "city": {
+       "adcode": "310000",
+       "level": "province",
+       "name": "上海市",
+       "parent_city": null,
+       "province": "上海市",
+       "timezone": "Asia/Shanghai"
+      },
+      "dates": {
+       "end": "2026-12-11",
+       "start": "2026-12-10"
+      },
+      "version": "LIO-weather-query.1"
+     },
+     "reference": "op-58cf2af709a060466a39b841cf9c2fa8eb87c73b6a4819a2c54cea6a95f57c14",
+     "city": [
+      "310000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fact.ok",
+   "ok": true,
+   "content": "{\"results\":[{\"index\":0,\"name\":\"fact\",\"result\":{\"excerpts\":[{\"text\":\"240-Hour Visa-Free Transit Policy\"}],\"source\":{\"observed_at\":\"2026-12-10T08:00:00+08:00\",\"title\":\"National Immigration Administration\",\"url\":\"https://en.nia.gov.cn/n147418/n147463/index.html\"}},\"tool\":\"fact\"}]}",
+   "sources": [
+    {
+     "key": "tool.0.0",
+     "title": "National Immigration Administration",
+     "url": "https://en.nia.gov.cn/n147418/n147463/index.html",
+     "observed_at": "2026-12-10T08:00:00+08:00"
+    }
+   ],
+   "events": [
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":\"checking_travel_information\"}"
+    ],
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":null}"
+    ]
+   ],
+   "operations": [
+    {
+     "key": "tool.0.0",
+     "registration": "tool.fact",
+     "sent": {
+      "conditions": {},
+      "dates": {
+       "end": "2026-12-10",
+       "start": "2026-12-10"
+      },
+      "fact_key": "entry_notice",
+      "region": "China",
+      "version": "FACT-query.1"
+     },
+     "reference": "op-58cf2af709a060466a39b841cf9c2fa8eb87c73b6a4819a2c54cea6a95f57c14",
+     "city": [
+      "310000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fact.ok.no_city",
+   "ok": true,
+   "content": "{\"results\":[{\"index\":0,\"name\":\"fact\",\"result\":{\"excerpts\":[{\"text\":\"240-Hour Visa-Free Transit Policy\"}],\"source\":{\"observed_at\":\"2026-12-10T08:00:00+08:00\",\"title\":\"National Immigration Administration\",\"url\":\"https://en.nia.gov.cn/n147418/n147463/index.html\"}},\"tool\":\"fact\"}]}",
+   "sources": [
+    {
+     "key": "tool.0.0",
+     "title": "National Immigration Administration",
+     "url": "https://en.nia.gov.cn/n147418/n147463/index.html",
+     "observed_at": "2026-12-10T08:00:00+08:00"
+    }
+   ],
+   "events": [
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":\"checking_travel_information\"}"
+    ],
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":null}"
+    ]
+   ],
+   "operations": [
+    {
+     "key": "tool.0.0",
+     "registration": "tool.fact",
+     "sent": {
+      "conditions": {},
+      "dates": {
+       "end": "2026-12-10",
+       "start": "2026-12-10"
+      },
+      "fact_key": "entry_notice",
+      "region": "China",
+      "version": "FACT-query.1"
+     },
+     "reference": "op-58cf2af709a060466a39b841cf9c2fa8eb87c73b6a4819a2c54cea6a95f57c14",
+     "city": []
+    }
+   ]
+  },
+  {
+   "id": "visitor_fact.ok",
+   "ok": true,
+   "content": "{\"results\":[{\"index\":0,\"name\":\"visitor_fact\",\"result\":{\"data_origin\":\"local\",\"entries\":[{\"checked_on\":\"2026-12-01\",\"expires_on\":\"2027-03-01\",\"source_urls\":[\"https://www.pbc.gov.cn/\"],\"text\":\"Foreign cards can be added to Alipay.\"}],\"status\":\"found\"},\"tool\":\"visitor_fact\"}]}",
+   "sources": [
+    {
+     "key": "tool.0.0:payment-1",
+     "title": "Travel guidance (checked 2026-12-01)",
+     "url": "https://www.pbc.gov.cn/",
+     "observed_at": null
+    }
+   ],
+   "events": [
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":\"checking_travel_information\"}"
+    ],
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":null}"
+    ]
+   ],
+   "operations": [
+    {
+     "key": "tool.0.0",
+     "registration": "tool.visitor_fact",
+     "sent": {
+      "city": "310000",
+      "topic": "payment",
+      "version": "FACT-query.2"
+     },
+     "reference": "op-58cf2af709a060466a39b841cf9c2fa8eb87c73b6a4819a2c54cea6a95f57c14",
+     "city": [
+      "310000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "visitor_fact.ok.no_city",
+   "ok": true,
+   "content": "{\"results\":[{\"index\":0,\"name\":\"visitor_fact\",\"result\":{\"data_origin\":\"local\",\"entries\":[{\"checked_on\":\"2026-12-01\",\"expires_on\":\"2027-03-01\",\"source_urls\":[\"https://www.pbc.gov.cn/\"],\"text\":\"Foreign cards can be added to Alipay.\"}],\"status\":\"found\"},\"tool\":\"visitor_fact\"}]}",
+   "sources": [
+    {
+     "key": "tool.0.0:payment-1",
+     "title": "Travel guidance (checked 2026-12-01)",
+     "url": "https://www.pbc.gov.cn/",
+     "observed_at": null
+    }
+   ],
+   "events": [
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":\"checking_travel_information\"}"
+    ],
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":null}"
+    ]
+   ],
+   "operations": [
+    {
+     "key": "tool.0.0",
+     "registration": "tool.visitor_fact",
+     "sent": {
+      "topic": "payment",
+      "version": "FACT-query.3"
+     },
+     "reference": "op-58cf2af709a060466a39b841cf9c2fa8eb87c73b6a4819a2c54cea6a95f57c14",
+     "city": []
+    }
+   ]
+  },
+  {
+   "id": "place_search.no_results",
+   "ok": true,
+   "content": "{\"next_step\":\"Nothing matched this call of place_search. Try once more with a shorter or more common keyword (the place name alone, without district or street), or answer without it and say you could not find the place.\",\"results\":[{\"index\":0,\"name\":\"place_search\",\"result\":{\"outcome\":\"no_results\",\"places\":[],\"query\":{},\"routes\":[],\"source\":{\"observed_at\":\"2026-12-10T08:00:00+08:00\",\"title\":\"Amap\",\"url\":null}},\"tool\":\"place\"}]}",
+   "sources": [
+    {
+     "key": "tool.0.0",
+     "title": "Amap",
+     "url": null,
+     "observed_at": "2026-12-10T08:00:00+08:00"
+    }
+   ],
+   "events": [
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":\"checking_places\"}"
+    ],
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":null}"
+    ]
+   ],
+   "operations": [
+    {
+     "key": "tool.0.0",
+     "registration": "tool.place",
+     "sent": {
+      "query": {
+       "city": "310000",
+       "keyword": "Yu Garden",
+       "kind": "Search",
+       "page": 1,
+       "page_size": 5
+      },
+      "version": "PLACE-query.1"
+     },
+     "reference": "op-58cf2af709a060466a39b841cf9c2fa8eb87c73b6a4819a2c54cea6a95f57c14",
+     "city": [
+      "310000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "place_search.rate_limited",
+   "ok": true,
+   "content": "{\"next_step\":\"place_search failed on the provider side just now and returned nothing. Do not send the same call again. Answer from what you have and say what you could not confirm.\",\"results\":[{\"index\":0,\"name\":\"place_search\",\"result\":{\"outcome\":\"rate_limited\",\"places\":[],\"query\":{},\"routes\":[],\"source\":{\"observed_at\":\"2026-12-10T08:00:00+08:00\",\"title\":\"Amap\",\"url\":null}},\"tool\":\"place\"}]}",
+   "sources": [
+    {
+     "key": "tool.0.0",
+     "title": "Amap",
+     "url": null,
+     "observed_at": "2026-12-10T08:00:00+08:00"
+    }
+   ],
+   "events": [
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":\"checking_places\"}"
+    ],
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":null}"
+    ]
+   ],
+   "operations": [
+    {
+     "key": "tool.0.0",
+     "registration": "tool.place",
+     "sent": {
+      "query": {
+       "city": "310000",
+       "keyword": "Yu Garden",
+       "kind": "Search",
+       "page": 1,
+       "page_size": 5
+      },
+      "version": "PLACE-query.1"
+     },
+     "reference": "op-58cf2af709a060466a39b841cf9c2fa8eb87c73b6a4819a2c54cea6a95f57c14",
+     "city": [
+      "310000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weather.empty",
+   "ok": true,
+   "content": "{\"next_step\":\"Nothing matched this call of weather. A forecast covers only the next few days; ask for dates within them, or say no forecast is out yet.\",\"results\":[{\"index\":0,\"name\":\"weather\",\"result\":{\"dates\":{\"end\":\"2026-12-11\",\"start\":\"2026-12-10\"},\"forecasts\":[],\"note\":\"A forecast is not available for the requested dates.\",\"report_time\":\"2026-12-09 07:30:00\",\"source\":{\"observed_at\":\"2026-12-09T08:00:00+08:00\",\"title\":\"Amap Weather\",\"url\":null}},\"tool\":\"weather\"}]}",
+   "sources": [
+    {
+     "key": "tool.0.0",
+     "title": "Amap Weather",
+     "url": null,
+     "observed_at": "2026-12-09T08:00:00+08:00"
+    }
+   ],
+   "events": [
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":\"checking_weather\"}"
+    ],
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":null}"
+    ]
+   ],
+   "operations": [
+    {
+     "key": "tool.0.0",
+     "registration": "tool.weather",
+     "sent": {
+      "city": {
+       "adcode": "310000",
+       "level": "province",
+       "name": "上海市",
+       "parent_city": null,
+       "province": "上海市",
+       "timezone": "Asia/Shanghai"
+      },
+      "dates": {
+       "end": "2026-12-11",
+       "start": "2026-12-10"
+      },
+      "version": "LIO-weather-query.1"
+     },
+     "reference": "op-58cf2af709a060466a39b841cf9c2fa8eb87c73b6a4819a2c54cea6a95f57c14",
+     "city": [
+      "310000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weather.provider_failed",
+   "ok": false,
+   "content": "weather failed on the provider side just now and returned nothing. Do not send the same call again. Answer from what you have and say what you could not confirm.",
+   "sources": [],
+   "events": [
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":\"checking_weather\"}"
+    ],
+    [
+     "effect_committed",
+     "lio_tool:{\"key\":\"tool.0.0\",\"activity\":null}"
+    ]
+   ],
+   "operations": [
+    {
+     "key": "tool.0.0",
+     "registration": "tool.weather",
+     "sent": {
+      "city": {
+       "adcode": "310000",
+       "level": "province",
+       "name": "上海市",
+       "parent_city": null,
+       "province": "上海市",
+       "timezone": "Asia/Shanghai"
+      },
+      "dates": {
+       "end": "2026-12-11",
+       "start": "2026-12-10"
+      },
+      "version": "LIO-weather-query.1"
+     },
+     "reference": "op-58cf2af709a060466a39b841cf9c2fa8eb87c73b6a4819a2c54cea6a95f57c14",
+     "city": [
+      "310000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "place_route.codec_refuses",
+   "ok": false,
+   "content": "place_route was not run: its arguments could not be used for this lookup. Send the call again with exactly the fields its definition lists, for example place_route({\"origin_provider_id\": \"B0FFFAB6J2\", \"origin_coordinate\": \"121.492156,31.227252\", \"origin_coordinate_role\": \"entrance\", \"destination_provider_id\": \"B00155LJ6V\", \"destination_coordinate\": \"121.490317,31.240018\", \"destination_coordinate_role\": \"poi_center\", \"mode\": \"walking\"}) (the IDs and coordinates are copied from place results).",
+   "sources": [],
+   "events": [],
+   "operations": []
+  },
+  {
+   "id": "weather.no_city",
+   "ok": false,
+   "content": "No destination city is confirmed yet, so weather cannot run. If the answer depends on the city, ask the traveler which city in one short question (for example \"Which city are you in?\"); otherwise answer without this lookup.",
+   "sources": [],
+   "events": [],
+   "operations": []
+  }
+ ]
+}

@@ -204,7 +204,8 @@ def test_lio_switches_are_optional_keys_of_both_api_and_worker_secret_files(tmp_
     through the container environment."""
     assert configuration.LIO_SWITCHES>={'CJ_LIO_ANSWER_LAYOUT','CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON',
         'CJ_LIO_PLAN_DEGRADED_SAVE','CJ_LIO_ANSWER_RICH','CJ_LIO_MEMORY_CONSENT_REQUIRED',
-        'CJ_LIO_PROMPT_V2','CJ_LIO_TARGETED_MAX','CJ_LIO_FACT_BLOCKS','CJ_LIO_ARRIVAL_BUTTON','CJ_LIO_SAFETY_LINES'}
+        'CJ_LIO_PROMPT_V2','CJ_LIO_TARGETED_MAX','CJ_LIO_FACT_BLOCKS','CJ_LIO_ARRIVAL_BUTTON','CJ_LIO_SAFETY_LINES',
+        'CJ_LIO_NO_TRAILING_QUESTION'}
     for role in ('api','worker'):
         base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES[role][role]))
         path=tmp_path/(role+'.env')

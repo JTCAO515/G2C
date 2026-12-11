@@ -1,0 +1,373 @@
+{
+ "version": "visa-stay-boundary-vectors.1",
+ "about": "Boundary vectors added after visa-stay-vectors.v1 (A-5 #2849 follow-up), in their own file so the frozen v1 stays unchanged. The rules are v1's rules with one more policy (p-free-20-open, no valid_from or valid_until) and one more test country (XA, a user-assigned code, so never a real one; v1 uses ZZ for a country not in the rules); both exist only in these vectors, never in the bundled rules. Same runner and same meaning as v1: the App (LioArrivalRules.evaluate, LioReminderPlanner.stayTriggers, and stay/stayRequests for the fire times) and the server (cj_feasibility.visa_stay) must give the expected outcome and exactly the expected records. Each boundary has its positive case and the negative case on the day next to it.",
+ "rules": {
+  "data_version": 1,
+  "checked_at": "2026-12-08",
+  "review_every_days": 90,
+  "official_fallback": [
+   {
+    "url": "https://cs.mfa.gov.cn/",
+    "publisher": {
+     "zh": "中国领事服务网（外交部）",
+     "en": "China Consular Service (Ministry of Foreign Affairs)"
+    }
+   }
+  ],
+  "policies": [
+   {
+    "id": "p-free-30",
+    "kind": "visa_free",
+    "max_stay_days": 30,
+    "valid_from": null,
+    "valid_until": "2028-12-31",
+    "checked_at": "2026-12-08",
+    "summary": {
+     "zh": "测试用免签政策，最多 30 天。",
+     "en": "Test visa-free policy, up to 30 days."
+    },
+    "not_covered": {
+     "zh": "不符合的需办签证。",
+     "en": "Otherwise get a visa."
+    },
+    "sources": [
+     {
+      "url": "https://www.nia.gov.cn/n741440/n741577/c1829939/content.html",
+      "publisher": {
+       "zh": "国家移民管理局：单方面免签政策常见问题解答",
+       "en": "NIA: unilateral visa-free FAQ"
+      },
+      "published": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "p-free-15-later",
+    "kind": "visa_free",
+    "max_stay_days": 15,
+    "valid_from": "2027-03-01",
+    "valid_until": null,
+    "checked_at": "2026-12-08",
+    "summary": {
+     "zh": "测试用免签政策，2027-03-01 起，最多 15 天。",
+     "en": "Test visa-free policy from 2027-03-01, up to 15 days."
+    },
+    "not_covered": {
+     "zh": "不符合的需办签证。",
+     "en": "Otherwise get a visa."
+    },
+    "sources": [
+     {
+      "url": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html",
+      "publisher": {
+       "zh": "外交部：测试来源",
+       "en": "MFA: test source"
+      },
+      "published": "2026-12-01"
+     }
+    ]
+   },
+   {
+    "id": "p-transit-10",
+    "kind": "transit",
+    "max_stay_days": 10,
+    "valid_from": null,
+    "valid_until": null,
+    "checked_at": "2026-12-01",
+    "summary": {
+     "zh": "测试用过境免签，最多 10 天，有停留区域限制。",
+     "en": "Test transit rule, up to 10 days, within set areas."
+    },
+    "not_covered": {
+     "zh": "须持第三国联程客票。",
+     "en": "An onward ticket to a third country is required."
+    },
+    "sources": [
+     {
+      "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+      "publisher": {
+       "zh": "国家移民管理局：过境免签政策",
+       "en": "NIA: visa-free transit"
+      },
+      "published": null
+     }
+    ]
+   },
+   {
+    "id": "p-free-20-open",
+    "kind": "visa_free",
+    "max_stay_days": 20,
+    "valid_from": null,
+    "valid_until": null,
+    "checked_at": "2026-12-08",
+    "summary": {
+     "zh": "测试用免签政策，未设施行期限，最多 20 天。",
+     "en": "Test visa-free policy with no end date, up to 20 days."
+    },
+    "not_covered": {
+     "zh": "不符合的需办签证。",
+     "en": "Otherwise get a visa."
+    },
+    "sources": [
+     {
+      "url": "https://www.nia.gov.cn/n741440/n741577/c1829939/content.html",
+      "publisher": {
+       "zh": "国家移民管理局：单方面免签政策常见问题解答",
+       "en": "NIA: unilateral visa-free FAQ"
+      },
+      "published": "2026-12-01"
+     }
+    ]
+   }
+  ],
+  "countries": [
+   {
+    "code": "AA",
+    "name": {
+     "zh": "甲国",
+     "en": "Country A"
+    },
+    "policies": [
+     "p-free-30",
+     "p-transit-10"
+    ],
+    "otherwise": "visa_required",
+    "checked_at": "2026-12-08"
+   },
+   {
+    "code": "BB",
+    "name": {
+     "zh": "乙国",
+     "en": "Country B"
+    },
+    "policies": [
+     "p-transit-10"
+    ],
+    "otherwise": "visa_required",
+    "checked_at": "2026-12-08"
+   },
+   {
+    "code": "CC",
+    "name": {
+     "zh": "丙国",
+     "en": "Country C"
+    },
+    "policies": [],
+    "otherwise": "check_official",
+    "checked_at": "2026-12-08"
+   },
+   {
+    "code": "DD",
+    "name": {
+     "zh": "丁国",
+     "en": "Country D"
+    },
+    "policies": [
+     "p-free-15-later"
+    ],
+    "otherwise": "check_official",
+    "checked_at": "2026-12-08"
+   },
+   {
+    "code": "XA",
+    "name": {
+     "zh": "戊国",
+     "en": "Country E"
+    },
+    "policies": [
+     "p-free-20-open"
+    ],
+    "otherwise": "visa_required",
+    "checked_at": "2026-12-08"
+   }
+  ],
+  "arrival_card": {
+   "checked_at": "2026-12-08",
+   "summary": {
+    "zh": "测试用入境卡说明。",
+    "en": "Test arrival card notice."
+   },
+   "sources": [
+    {
+     "url": "https://www.nia.gov.cn/n741440/n741577/c1829939/content.html",
+     "publisher": {
+      "zh": "国家移民管理局",
+      "en": "NIA"
+     },
+     "published": null
+    }
+   ]
+  }
+ },
+ "cases": [
+  {
+   "name": "arrival on the day a policy starts: counted (valid_from is inclusive)",
+   "trip": {
+    "country": "DD",
+    "arrival": "2027-03-01",
+    "stay_days": 10,
+    "onward": false,
+    "trip_last_day": null
+   },
+   "now": "2027-02-01T09:00:00+08:00",
+   "expect": {
+    "outcome": "visa_free",
+    "policy": "p-free-15-later",
+    "triggers": []
+   }
+  },
+  {
+   "name": "arrival on the last day a policy is valid: counted (valid_until is inclusive)",
+   "trip": {
+    "country": "AA",
+    "arrival": "2028-12-31",
+    "stay_days": 1,
+    "onward": false,
+    "trip_last_day": null
+   },
+   "now": "2026-12-10T08:00:00+08:00",
+   "expect": {
+    "outcome": "visa_free",
+    "policy": "p-free-30",
+    "triggers": []
+   }
+  },
+  {
+   "name": "a visa-free policy with no end date: counted and reminded like any other",
+   "trip": {
+    "country": "XA",
+    "arrival": "2026-12-10",
+    "stay_days": 20,
+    "onward": false,
+    "trip_last_day": null
+   },
+   "now": "2026-12-10T08:00:00+08:00",
+   "expect": {
+    "outcome": "visa_free",
+    "policy": "p-free-20-open",
+    "triggers": [
+     {
+      "version": "REMINDER-TRIGGER.1",
+      "kind": "visa_stay",
+      "subject": {
+       "trip_id": null,
+       "item_id": null,
+       "key": "p-free-20-open"
+      },
+      "day": "2026-12-29",
+      "fire_at": "2026-12-26T09:00:00+08:00",
+      "expires_at": "2026-12-26T23:59:59+08:00",
+      "level": "notify",
+      "facts": {
+       "policy_id": "p-free-20-open",
+       "kind": "visa_free",
+       "max_days": 20,
+       "arrival_day": "2026-12-10",
+       "last_allowed_day": "2026-12-29",
+       "planned_last_day": "2026-12-29",
+       "days_left": 3
+      },
+      "sources": [
+       {
+        "title": "国家移民管理局：单方面免签政策常见问题解答",
+        "url": "https://www.nia.gov.cn/n741440/n741577/c1829939/content.html",
+        "checked_at": "2026-12-08"
+       }
+      ],
+      "dedupe_key": "visa_stay:p-free-20-open:2026-12-29:3",
+      "proposal": [
+       "open_official",
+       "set_reminder",
+       "dismiss",
+       "mute_kind"
+      ]
+     },
+     {
+      "version": "REMINDER-TRIGGER.1",
+      "kind": "visa_stay",
+      "subject": {
+       "trip_id": null,
+       "item_id": null,
+       "key": "p-free-20-open"
+      },
+      "day": "2026-12-29",
+      "fire_at": "2026-12-28T09:00:00+08:00",
+      "expires_at": "2026-12-28T23:59:59+08:00",
+      "level": "notify",
+      "facts": {
+       "policy_id": "p-free-20-open",
+       "kind": "visa_free",
+       "max_days": 20,
+       "arrival_day": "2026-12-10",
+       "last_allowed_day": "2026-12-29",
+       "planned_last_day": "2026-12-29",
+       "days_left": 1
+      },
+      "sources": [
+       {
+        "title": "国家移民管理局：单方面免签政策常见问题解答",
+        "url": "https://www.nia.gov.cn/n741440/n741577/c1829939/content.html",
+        "checked_at": "2026-12-08"
+       }
+      ],
+      "dedupe_key": "visa_stay:p-free-20-open:2026-12-29:1",
+      "proposal": [
+       "open_official",
+       "set_reminder",
+       "dismiss",
+       "mute_kind"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "arrival the day before a policy starts: not counted (check official sources)",
+   "trip": {
+    "country": "DD",
+    "arrival": "2027-02-28",
+    "stay_days": 10,
+    "onward": false,
+    "trip_last_day": null
+   },
+   "now": "2027-02-01T09:00:00+08:00",
+   "expect": {
+    "outcome": "check_official:not_verified",
+    "policy": null,
+    "triggers": []
+   }
+  },
+  {
+   "name": "arrival the day after a policy ends: not counted (policy ended)",
+   "trip": {
+    "country": "AA",
+    "arrival": "2029-01-01",
+    "stay_days": 1,
+    "onward": false,
+    "trip_last_day": null
+   },
+   "now": "2026-12-10T08:00:00+08:00",
+   "expect": {
+    "outcome": "check_official:policy_ended",
+    "policy": null,
+    "triggers": []
+   }
+  },
+  {
+   "name": "arrival on the last valid day for two days: not counted (the policy may end during the trip)",
+   "trip": {
+    "country": "AA",
+    "arrival": "2028-12-31",
+    "stay_days": 2,
+    "onward": false,
+    "trip_last_day": null
+   },
+   "now": "2026-12-10T08:00:00+08:00",
+   "expect": {
+    "outcome": "check_official:policy_may_end_during_trip",
+    "policy": null,
+    "triggers": []
+   }
+  }
+ ]
+}

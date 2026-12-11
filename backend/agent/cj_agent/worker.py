@@ -227,6 +227,9 @@ class RunWorker:
         self.lio_memory = lio_memory
         # P0-A: the run id whose read-only answer stands in for an intake side reply (no Memory extraction, as before).
         self.lio_no_memory_extract = None
+        # R-0 #2660: set per RUN (by run_id) only with CJ_LIO_MEMORY_COMMANDS on.
+        self.lio_memory_paused = None
+        self.lio_memory_earlier = None
         self._lio_active = False
         self.runtime_reflection = runtime_reflection
         self.run_timing = None  # W2-3 (#1729): set per executed RUN by _one; logging only
@@ -393,9 +396,9 @@ class RunWorker:
         if self.memory_history and registration in ('model.lio_exploration.1','model.lio_tasks.1'):
             import json
             self._model_history(binding,json.loads(argument.messages),argument.system,message_refs=message_refs)
-        if self.memory_history and registration in ('model.answer','model.draft','model.lio_intake.1','model.lio_intake.2','model.lio_intake.3','model.lio_intake.4','model.lio_intake.5','model.lio_intake.6','model.lio_intake.7','model.lio_intake.8','model.lio_intake.9'):
+        if self.memory_history and registration in ('model.answer','model.draft','model.lio_intake.9'):
             from cj_message.lio_context import DiscussionPreviewInput
-            if registration in ('model.lio_intake.3','model.lio_intake.4','model.lio_intake.5','model.lio_intake.6','model.lio_intake.7','model.lio_intake.8','model.lio_intake.9'):messages,system,_,_=argument
+            if registration=='model.lio_intake.9':messages,system,_,_=argument
             elif type(argument) is DiscussionPreviewInput:messages,system=argument.messages,argument.system
             else:messages,system,_=argument
             self._model_history(binding,messages,system,message_refs=message_refs)
@@ -586,16 +589,24 @@ class RunWorker:
                               runs=Service(OwnedRepository(), runs.valid))
             owned.run_timing = RunTiming(binding)
             status = 'exception'
+            from cj_message.lio_context_given import forget, running
             try:
-                if self.edit_publisher is not None:
-                    with self.message_context.worker_repository(owned.runs.repository):
-                        outcome = owned._owned(receipt,binding)
-                else:
-                    outcome = owned._owned(receipt, binding)
+                # P-3 follow-up (#2643): reads of Trip/draft/NEEDS rows in this context count for this RUN.
+                with running(binding.run_id):
+                    if self.edit_publisher is not None:
+                        with self.message_context.worker_repository(owned.runs.repository):
+                            outcome = owned._owned(receipt,binding)
+                    else:
+                        outcome = owned._owned(receipt, binding)
                 status = outcome.status
                 return outcome
             finally:
                 owned.run_timing.log(status)
+                # P-3 follow-up (#2643): this attempt's notes end with it. A completed answer already took them. Every
+                # 'waiting' outcome comes before the 'started' event, so before any model call; once started, a RUN
+                # ends terminal (an interrupted one as unknown) and is never resumed, so no later answer joins the
+                # output of a model call whose notes are forgotten here.
+                forget(binding.run_id)
 
     def _owned(self, receipt, binding):
         try:
@@ -663,6 +674,13 @@ class RunWorker:
             state = self._event(binding, state, 'started')
         except Conflict:
             return Outcome(receipt.message_id, receipt.run_id, 'waiting')
+        from cj_memory.given import mask_enabled
+        if mask_enabled():
+            # P-3 follow-up (#2643): the readers of earlier originals and replies note, for this RUN, what they hand a
+            # model; the completed answer records it (lio_context_given) so a later context withholds only what saw a
+            # stopped or erased original. Off unless CJ_LIO_MEMORY_MASK=on.
+            from cj_message.lio_context_given import begin
+            begin(binding.run_id)
         stored = lio_original if lio_original is not None else self.messages.query(receipt.message_id)
         command = json.loads(stored.raw)
         text = command['text']
@@ -704,6 +722,18 @@ class RunWorker:
                 phase='lio_edit'
                 edited = self.lio_edit.execute(self, binding, state, stored, text, locale, result_deadline)
                 return self._finish(receipt, edited)
+            memory_commands=False
+            if locale is not None and self.lio_memory is not None:
+                from cj_message.lio_memory_commands import enabled as memory_commands_enabled
+                memory_commands=memory_commands_enabled()
+            if memory_commands:
+                # R-0 #2660 (CJ_LIO_MEMORY_COMMANDS, off by default): a memory command is answered by the program from
+                # what really happened; no planning, intake or answer model sees it. Off, nothing here runs.
+                phase='lio_memory_command'
+                from cj_api.lio_memory_command_run import respond as memory_command
+                commanded = memory_command(self, binding, state, text, locale)
+                if commanded is not None:
+                    return self._finish(receipt, commanded)
             if locale is not None and self.lio_planning is not None:
                 phase='lio_planning'
                 planning = self.lio_planning.execute(self, binding, state, text, original)
@@ -850,6 +880,19 @@ class RunWorker:
                     raise
                 except Exception as error:
                     logging.getLogger('cj_usage.audit').info('LIO_MEMORY_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
+            if state.text.strip():
+                # P-3 follow-up (#2643): which earlier originals and replies this answer's models were given as text, and
+                # whether it had a Memory run at all. Written with or without Memory; nothing unless noting began (mask
+                # on). A failure never touches the answer: that reply then keeps the old rule.
+                try:
+                    from cj_message.lio_context_given import take
+                    record = take(binding.run_id, memory=self.memory_run is not None)
+                    if record is not None:
+                        state = self._event(binding, state, 'effect_committed', record)
+                except _NEVER_SWALLOWED:
+                    raise
+                except Exception as error:
+                    logging.getLogger('cj_usage.audit').info('LIO_CONTEXT_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
             if split_layout and state.text.strip() and self.lio_memory is not None and hasattr(self.lio_memory, 'consent_prompt'):
                 # #1999 (M-1): the one-time "may Lio remember your preferences?" marker; code only, no model, nothing stored
                 # about the preference. A failure here never touches the answer.
@@ -865,9 +908,20 @@ class RunWorker:
                 phase='draft'
                 state, proposal_id = self._draft(binding, state, text, stored)
             phase='memory_extract'
-            publish_memory = (self.lio_memory.extract(self, binding)
-                              if locale is not None and self.lio_memory is not None
-                              and getattr(self, 'lio_no_memory_extract', None) != binding.run_id else None)
+            extracting = (locale is not None and self.lio_memory is not None
+                          and getattr(self, 'lio_no_memory_extract', None) != binding.run_id)
+            if not memory_commands:
+                publish_memory = self.lio_memory.extract(self, binding) if extracting else None
+            else:
+                reader = getattr(self.lio_memory, 'extract_outcome', None)
+                publish_memory, extracted = ((None, None) if not extracting else reader(self, binding) if reader is not None
+                                             else (self.lio_memory.extract(self, binding), None))
+                if state.text.strip():
+                    # R-0 3.2 / 3.3: at most one program line ("not saved", or the one-time diet/mobility hint).
+                    from cj_api.lio_memory_command_run import program_line
+                    line = program_line(self, binding, text, locale, extracted)
+                    if line is not None:
+                        state = self._event(binding, state, 'text_delta', '\n\n' + line)
             phase='completion_event'
             state = self._event(binding, state, 'completed')
             if publish_memory is not None:
