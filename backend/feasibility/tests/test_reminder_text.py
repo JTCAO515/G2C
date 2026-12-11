@@ -381,22 +381,90 @@ def test_every_button_keeps_the_apps_words(case_id):
 
 
 # --- A-3's own records (#2847, merged into main before this PR) --------------------------------------------------------
-def test_the_last_service_records_a3_makes_are_worded_and_pass_the_check():
-    """The question set's last_service records were written from the A-3 contract; these are the ones its code
-    actually makes (unverified, a Chinese and an ASCII line name, a leg past midnight), so the two agree on the facts."""
+def a3_records():
+    """The last_service records A-3's code makes (unverified, a Chinese and an ASCII line name, legs past midnight,
+    a leg leaving after the last service, a last service itself after midnight), by name."""
     from test_reminders import ALL, bj, last_card, late_trip
     from cj_feasibility.reminders import triggers
     now = bj('2026-12-14T09:00:00')
-    made = [triggers(late_trip('22:30'), lambda topic, item: None, now, ALL),
-            triggers(late_trip('22:50'), last_card(line='1号线'), now, ALL),
-            triggers(late_trip('22:50'), last_card(line='Line 1'), now, ALL),
-            triggers(late_trip('00:30', ends_next_day=True), last_card(), now, ALL)]
-    assert [len(found) for found in made] == [1, 1, 1, 1]
-    for (trigger,) in made:
-        record = trigger.record()
-        for language, name in (('zh', '后海'), ('en', 'Houhai')):
-            text, source = render(record, language, name=name, now=now, known_names=KNOWN)
-            assert source == rt.TEMPLATE
-            assert check(text, record, language, name=name, known_names=KNOWN) == []
-            assert (record['facts']['last_departure'] is None) == ('未核实' in text.title if language == 'zh'
-                                                                     else 'not verified' in text.title)
+    made = {
+        'unverified': triggers(late_trip('22:30'), lambda topic, item: None, now, ALL),
+        'line_zh': triggers(late_trip('22:50'), last_card(line='1号线'), now, ALL),
+        'line_en': triggers(late_trip('22:50'), last_card(line='Line 1'), now, ALL),
+        'night_unverified': triggers(late_trip('00:30', ends_next_day=True), lambda topic, item: None, now, ALL),
+        'night_past': triggers(late_trip('00:30', ends_next_day=True), last_card(), now, ALL),
+        'past': triggers(late_trip('23:30'), last_card(), now, ALL),
+        'night_short': triggers(late_trip('00:05', ends_next_day=True), last_card(last='00:15'), now, ALL),
+    }
+    assert {key: len(found) for key, found in made.items()} == dict.fromkeys(made, 1)
+    return now, {key: found[0].record() for key, (*found,) in made.items()}
+
+
+def worded(record, language, now):
+    name = '后海' if language == 'zh' else 'Houhai'
+    text, source = render(record, language, name=name, now=now, known_names=KNOWN)
+    assert source == rt.TEMPLATE
+    assert check(text, record, language, name=name, known_names=KNOWN) == []
+    return text
+
+
+def test_the_last_service_records_a3_makes_are_worded_and_pass_the_check():
+    """The question set's last_service records were written from the A-3 contract; these are the ones its code makes."""
+    now, records = a3_records()
+    for key, record in records.items():
+        for language in ('zh', 'en'):
+            text = worded(record, language, now)
+            unverified = '未核实' in text.title if language == 'zh' else 'not verified' in text.title
+            assert unverified == (record['facts']['last_departure'] is None), (key, language)
+
+
+def test_a_leg_past_midnight_is_written_on_the_date_it_leaves():
+    """`day` is the trip day; a leg leaving at 00:30 leaves on the next date (`expires_at`). The card says so."""
+    now, records = a3_records()
+    for key in ('night_unverified', 'night_past', 'night_short'):
+        record = records[key]
+        assert (record['facts']['day'], record['expires_at'][:10]) == ('2026-12-14', '2026-12-15')
+        leaves = record['facts']['planned_departure']
+        zh, en = worded(record, 'zh', now), worded(record, 'en', now)
+        assert f'12月15日凌晨北京时间 {leaves}' in zh.body and f'12月14日北京时间 {leaves}' not in zh.body
+        assert f'at {leaves} Beijing time on 15 Dec' in en.body and '14 Dec,' not in en.body
+    same_day = worded(records['unverified'], 'zh', now)
+    assert '12月14日北京时间 22:30' in same_day.body and '凌晨' not in same_day.body
+
+
+def test_a_written_text_may_not_put_a_night_leg_on_the_trip_day():
+    """The check refuses the trip day's date next to a past-midnight departure, either way round, in both languages;
+    the trip day elsewhere in the text and the right date are fine."""
+    now, records = a3_records()
+    record = records['night_unverified']
+    fixed = template(record, 'zh', name='后海', now=now)
+    for body in ('你12月14日 00:30 从后海出发，坐公共交通。末班时间我们没有核实，请出发前自己确认。',
+                 '你 00:30（12月14日）从后海出发，坐公共交通。末班时间我们没有核实，请出发前自己确认。'):
+        assert 'number' in check(Text(fixed.title, body, fixed.actions), record, 'zh', name='后海', known_names=KNOWN)
+    for body in ('12月14日晚上的行程，你12月15日凌晨 00:30 从后海出发，坐公共交通。末班时间我们没有核实，请出发前自己确认。',
+                 '你12月15日 00:30 从后海出发，坐公共交通。末班时间我们没有核实，请出发前自己确认。'):
+        assert check(Text(fixed.title, body, fixed.actions), record, 'zh', name='后海', known_names=KNOWN) == []
+    fixed_en = template(record, 'en', name='Houhai', now=now)
+    for body, ok in (('You leave Houhai at 00:30 on 14 Dec. We have not verified the last service.', False),
+                     ('You leave Houhai on 14 Dec at 00:30. We have not verified the last service.', False),
+                     ('You leave Houhai at 00:30 on 15 Dec. We have not verified the last service.', True)):
+        reasons = check(Text(fixed_en.title, body, fixed_en.actions), record, 'en', name='Houhai', known_names=KNOWN)
+        assert (reasons == []) == ok, (body, reasons)
+    # A leg on the trip day itself keeps its date next to its time.
+    same = records['unverified']
+    plain = template(same, 'zh', name='后海', now=now)
+    assert check(Text(plain.title, '你12月14日 22:30 从后海出发，坐公共交通。末班时间我们没有核实，请出发前自己确认。',
+                      plain.actions), same, 'zh', name='后海', known_names=KNOWN) == []
+
+
+def test_leaving_after_the_last_service_is_not_called_short_of_the_buffer():
+    """A-3 flags a leg whose departure plus the buffer passes the last service; leaving at or after the last service
+    itself is worded as such, not as "under 20 min". A last service before 04:00 is after midnight, as in A-3."""
+    now, records = a3_records()
+    for key in ('past', 'night_past'):
+        zh, en = worded(records[key], 'zh', now), worded(records[key], 'en', now)
+        assert zh.title == '12月14日晚上出发时末班已过' and '不到' not in zh.title + zh.body
+        assert en.title == '14 Dec: you leave after the last service' and 'under' not in en.title + en.body
+    for key in ('line_zh', 'night_short'):   # 22:50 for 23:00; 00:05 for 00:15 the next day
+        assert worded(records[key], 'zh', now).title == '12月14日晚上离末班不到 20 分钟'
+        assert worded(records[key], 'en', now).title == '14 Dec: under 20 min before the last service'

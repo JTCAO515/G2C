@@ -225,6 +225,33 @@ class RouteChecks(unittest.TestCase):
             body = self.get(client, 'trip_id=trip-1&kinds=last_service').json()
         self.assertEqual((body['trip_version'], body['triggers']), (3, []))
 
+    def test_last_service_with_words_when_both_switches_are_on(self):
+        """A-3 and A-7 together: with both switches on, a last_service record goes out in .2 with its words, a leg past
+        midnight on the date it leaves; with the last-service switch off, .2 asks the engine for no last_service."""
+        night = reminders.Trigger(
+            'last_service', 'trip-1', 'item-1', 'item-1>item-2', date(2026, 12, 14), None,
+            datetime.fromisoformat('2026-12-15T00:30:00+08:00'), 'ask',
+            tuple(sorted({'day': '2026-12-14', 'line': None, 'last_departure': None, 'planned_departure': '00:30',
+                          'buffer_minutes': 20}.items())), (), ('review_change', 'dismiss', 'mute_kind'), 'unverified')
+        seen = []
+
+        def engine(trip, facts, now, kinds, *, alerts=None):
+            seen.append(tuple(kinds))
+            return (night,) if 'last_service' in kinds else ()
+        client = self.client()
+        query = 'trip_id=trip-1&kinds=last_service&version=TRIP-REMINDERS.2&language={}'
+        with patch.object(route.reminders, 'triggers', engine):
+            with patch.dict(os.environ, {route.SWITCH: '1', route.TEXT_SWITCH: '1', route.LAST_SERVICE_SWITCH: '1'}):
+                zh, en = (self.get(client, query.format(language)).json() for language in ('zh', 'en'))
+            with patch.dict(os.environ, {route.SWITCH: '1', route.TEXT_SWITCH: '1', route.LAST_SERVICE_SWITCH: '0'}):
+                off = self.get(client, query.format('zh')).json()
+        self.assertEqual(seen, [('last_service',), ('last_service',), ()])
+        self.assertEqual((zh['version'], [t['kind'] for t in zh['triggers']]), (route.VERSION_2, ['last_service']))
+        self.assertEqual(zh['triggers'][0]['text']['title'], '12月14日晚上：末班车未核实')
+        self.assertIn('12月15日凌晨北京时间 00:30', zh['triggers'][0]['text']['body'])
+        self.assertIn('at 00:30 Beijing time on 15 Dec', en['triggers'][0]['text']['body'])
+        self.assertEqual((off['version'], off['triggers']), (route.VERSION_2, []))
+
     @patch.dict(os.environ, {route.SWITCH: '1'})
     def test_not_the_owner_or_no_trip_reads_as_none(self):
         client = self.client()

@@ -144,6 +144,29 @@ def _clock(text):
     return text[11:16] if 'T' in text else text[:5]
 
 
+def _minutes(text):
+    return int(text[:2]) * 60 + int(text[3:5])
+
+
+def _leaves_next_day(record):
+    """A last_service leg leaving after midnight: its departure (`expires_at`) is on the date after the trip day."""
+    expires = record.get('expires_at')
+    return (record['kind'] == 'last_service' and type(expires) is str and _DATE.match(expires) is not None
+            and expires[:10] != record['facts'].get('day'))
+
+
+def _past_last_service(record):
+    """The leg leaves at or after the last service itself (A-3's own rule: a last service before
+    `plan_check.RULES.next_day_before` is after midnight)."""
+    from .plan_check import RULES
+    facts = record['facts']
+    last, leaves = facts.get('last_departure'), facts.get('planned_departure')
+    if type(last) is not str or type(leaves) is not str or not _CLOCK.fullmatch(last) or not _CLOCK.fullmatch(leaves):
+        return False
+    last_at = _minutes(last) + (1440 if _minutes(last) < _minutes(RULES.next_day_before) else 0)
+    return _minutes(leaves) + (1440 if _leaves_next_day(record) else 0) >= last_at
+
+
 def _actions(record, language):
     return tuple((a, _pick(language, ACTION_LABELS[a])) for a in record['proposal'] if a in ACTION_LABELS)
 
@@ -201,12 +224,16 @@ def template(record, language, *, name=None, now=None):
         stop = name or _pick(language, ('上一项', 'your previous stop'))
         visit = _day(facts['day'], language)
         leaves = facts['planned_departure']
+        # A leg leaving after midnight leaves on the next date (`expires_at`), not on the trip day (`day`).
+        night = _leaves_next_day(record)
+        when = (f'{_day(record["expires_at"][:10], language)}凌晨北京时间 {leaves}' if night else
+                f'{visit}北京时间 {leaves}') if zh else \
+            f'at {leaves} Beijing time on {_day(record["expires_at"][:10] if night else facts["day"], language)}'
         if facts.get('last_departure') is None:
             return Text(f'{visit}晚上：末班车未核实' if zh else f'{visit} evening: last train not verified',
-                        f'{as_of}，你{visit}北京时间 {leaves} 从{stop}出发，坐公共交通。末班时间我们没有核实，'
+                        f'{as_of}，你{when}从{stop}出发，坐公共交通。末班时间我们没有核实，'
                         f'请出发前自己确认，或者改打车。' if zh else
-                        f'{as_of}: you leave {stop} at {leaves} Beijing time on {visit} by public transport. We have '
-                        f'not verified '
+                        f'{as_of}: you leave {stop} {when} by public transport. We have not verified '
                         f'the last service. Check it before you set off, or take a taxi.', _actions(record, language))
         line = facts.get('line')
         last, spare = facts['last_departure'], facts['buffer_minutes']
@@ -214,10 +241,16 @@ def template(record, language, *, name=None, now=None):
             service = f'{line}末班' if line else '末班'
         else:  # a Chinese line name is not put in an English sentence
             service = f'the last {line} service' if line and line.isascii() else 'the last service'
+        if _past_last_service(record):  # leaving at or after the last service, not just short of the buffer
+            return Text(f'{visit}晚上出发时末班已过' if zh else f'{visit}: you leave after the last service',
+                        f'{as_of}，你{when}从{stop}出发，{service} {last}，那时已经没有车了。'
+                        f'可以提早离开，或者改打车。' if zh else
+                        f'{as_of}: you leave {stop} {when}, and {service} is at {last}, before you leave. Leave '
+                        f'earlier or take a taxi.', _actions(record, language))
         return Text(f'{visit}晚上离末班不到 {spare} 分钟' if zh else f'{visit}: under {spare} min before the last service',
-                    f'{as_of}，你{visit}北京时间 {leaves} 从{stop}出发，{service} {last}，留不出 {spare} 分钟的余量。'
+                    f'{as_of}，你{when}从{stop}出发，{service} {last}，留不出 {spare} 分钟的余量。'
                     f'可以提早离开，或者改打车。' if zh else
-                    f'{as_of}: you leave {stop} at {leaves} Beijing time on {visit}, and {service} is at {last}, without '
+                    f'{as_of}: you leave {stop} {when}, and {service} is at {last}, without '
                     f'{spare} minutes to spare. Leave earlier or take a taxi.', _actions(record, language))
     # weather_alert
     visit = _day(facts['visit_day'], language)
@@ -262,7 +295,8 @@ def _allowed_tokens(record):
     for key, value in record['facts'].items():
         if type(value) is int and key in _NUMBER_CONTEXT and not (unverified and key == 'buffer_minutes'):
             numbers[str(value)] = _NUMBER_CONTEXT[key]
-    for value in [record.get('day'), *record['facts'].values()]:
+    departs = [record['expires_at']] if _leaves_next_day(record) else []
+    for value in [record.get('day'), *record['facts'].values(), *departs]:
         if type(value) is not str:
             continue
         if (day := _DATE.match(value)) is not None:
@@ -297,6 +331,20 @@ def _strip_allowed(text, record, name):
     return text
 
 
+def _wrong_night(text, record):
+    """A leg leaving after midnight written with the trip day's date next to its departure time ("12月14日 00:30",
+    "00:30 on 14 Dec"): the traveler would read a time a day early. Only a date and time with no sentence break between
+    them count, either way round."""
+    if not _leaves_next_day(record):
+        return False
+    tokens, _ = _allowed_tokens({'kind': 'closed_day', 'day': record['facts']['day'], 'facts': {}})
+    days = '|'.join(re.escape(_fold(t)) for t in sorted(tokens, key=len, reverse=True))
+    h, m = _CLOCK.fullmatch(record['facts']['planned_departure']).groups()
+    clock = f'(?<![0-9]){int(h)}:{m}(?![0-9])|(?<![0-9]){h}:{m}(?![0-9])'
+    gap = r'[^。.，,；;!！?？\n]{0,15}?'
+    return re.search(f'(?:{days}){gap}(?:{clock})|(?:{clock}){gap}(?:{days})', text, re.IGNORECASE) is not None
+
+
 def _label_ok(action, label, language, label_max):
     if type(label) is not str or not label.strip() or len(label) > label_max:
         return False
@@ -322,7 +370,7 @@ def check(text, record, language, *, name=None, known_names=()):
     left = _strip_allowed(whole, record, name)
     unverified = record['kind'] == 'last_service' and record['facts'].get('last_departure') is None
     if (_DIGITS.search(left) or _ZH_NUMERALS.search(left) or _EN_NUMBERS.search(left)
-            or (unverified and _LAST_CLOCK.search(whole))):
+            or (unverified and _LAST_CLOCK.search(whole)) or _wrong_night(whole, record)):
         reasons.append('number')
     spared = whole
     for phrase in sorted(set(_allowed_strings(record, name)) | set(_SPARE), key=len, reverse=True):
