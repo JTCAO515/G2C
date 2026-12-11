@@ -148,5 +148,5 @@ App 这边（UI-1）：
 - [x] 服务端校验：每种卡片都有「数据坏了退回纯文字」的测试（本 PR）
 - [x] 线上格式：契约 LIO-answer-rich.2、`cards.effect` / `cards.wire` 和测试
 - [ ] App：四种卡片的原生视图（`LioCatalogCards.swift`）、读取与「未知类型被忽略」测试、中英文/深浅色/最大字号截图测试已有；声明 rich.2、解码 `rich.show`、回退 rich.1 由 UI-1 做
-- [ ] 服务端：宿主写 `lio_show:`、时间线读出 `rich.show`、接受 rich.2 的声明（M 线下一个 PR）
+- [x] 服务端：宿主写 `lio_show:`（来源之后、文字之前，`Ports.shows_cards=True`）、时间线读出 `rich.show`、`/v2/lio/timeline` 接受 rich.2 的声明（#2836 接线 PR；测试 `test_lio_rich_show_row.py`）
 - [ ] 回归集抽查：能做成卡片的内容不再写成段落（等接线和 M-5 的结构检查）

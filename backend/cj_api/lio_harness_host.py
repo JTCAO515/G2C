@@ -40,6 +40,7 @@ from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled, tools
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
 from .lio_harness.switch import effort_enabled
+from .lio_harness.cards import effect as show_effect
 from .lio_harness.gate import safety_gate
 from .lio_harness.router import route_intent
 from .lio_harness.turn import BUILT_IN_PROGRAMS
@@ -292,6 +293,28 @@ def memory_masker(database, scope, turns):
     return tuple(kept)
 
 
+def memory_intent(request, state):
+    """Ports.memory_intent over the R line's recogniser (cj_message.lio_memory_commands.classify, #2660): 'memory_query'
+    for "what do you remember about me", 'memory_command' for remember / change / forget / pause / resume, None for
+    anything else. None of the #2698 review's "same words, another need" is one ("忘记带护照了怎么办", "删掉这条行程",
+    "记住我是美国护照，去上海需要签证吗"), so it is asked as it is, whatever CJ_LIO_MEMORY_COMMANDS says. One kind is
+    wider than a whole sentence: a change of a memory followed by a question ("修改我的偏好，顺便推荐个餐厅", "set my
+    budget to 500, how do I pay with WeChat") is 'memory_command' as well (#3072 review P2-1). Kept so: the worker's
+    program takes the same message as a command when CJ_LIO_MEMORY_COMMANDS is on, and a message that asks to change a
+    memory is not one for the new chain's model, which could answer "changed".
+    The new chain has no program for either row yet: such a turn goes back to the old chain before any metered call (the
+    worker answers it there, by program when CJ_LIO_MEMORY_COMMANDS is on), and the new chain's model never answers
+    "remember this" as an ordinary message, saying it saved what it did not.
+    `request.text` is the message after HarnessDispatch's `mask`; the worker classifies the message before it. The
+    worker host passes no `mask` today, so both read the same words; a mask given later must leave these instructions as
+    they are (#3072 review P3-1)."""
+    from cj_message.lio_memory_commands import classify
+    command = classify(request.text, request.locale or 'zh')
+    if command is None:
+        return None
+    return 'memory_query' if command.kind == 'list' else 'memory_command'
+
+
 class _Loaded:
     """handle_turn's StatePort for one turn: the state was read once, before the city was confirmed."""
 
@@ -463,7 +486,7 @@ class HarnessDispatch:
         ports = Ports(state=_Loaded(state, inner), model=WorkerModel(run, profile),
                       tools=WorkerTools(run, city, original.locale == 'zh'),
                       trace=self._trace if self._trace is not None else TraceStore(binding),
-                      programs=self._programs, memory_intent=self._memory_intent)
+                      programs=self._programs, memory_intent=self._memory_intent, shows_cards=True)
         result = handle_turn(request, ports)
         if not result.handled:
             # Only a program that could not answer gets here, and it has begun nothing (the city is not looked up for it).
@@ -475,6 +498,12 @@ class HarnessDispatch:
         from .lio_harness.failure import conservative_text
         for source in result.reply.sources:
             run.event('effect_committed', LioCitation(source.key, source.title, source.url, source.observed_at).effect())
+        # LIO-answer-rich.2 (#2836): the reply's catalogue cards, one effect, after the sources and before the text, so a
+        # reader never sees the text of a reply whose cards are still to come. Written whatever App reads it later; a
+        # reply with no card that passes the catalogue writes none. Older images ignore the prefix.
+        shown = show_effect(result.reply.cards)
+        if shown is not None:
+            run.event('effect_committed', shown)
         run.event('text_delta', result.reply.text if result.reply.text.strip() else conservative_text(request))
         self._record_given(run)
         # As the old answer path ends: the memory extraction of this traveler message is sent before the RUN completes

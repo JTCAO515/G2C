@@ -97,6 +97,7 @@ OTHER_CONNECTIONS = {
     'backend/cj_api/local_cleanup.py': 'account cleanup',
     'backend/cj_api/supabase_cleanup.py': 'account cleanup',
     'backend/cj_api/edit_result_profile.py': 'profile activation (an operator command), no RUN',
+    'backend/trace/cj_trace/view.py': 'RUN trace reader (an operator command), no RUN',
 }
 
 # What the guard looks for: reading stored originals or reply text.

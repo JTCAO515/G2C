@@ -297,7 +297,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 - 回答先整段检查再显示，和逐字显示冲突，见第 2 节。
 - 意图清单和指令包没有在回归集上验证过；识别规则只在路由评测集上测过规则本身，轻量模型调用还没做（#2688）。
 - 发给模型的消息里有相邻的 user 消息（资料消息、旅客原话、末尾消息）。旧链路今天也这样发，但 `deepseek-flash` 对相邻同角色消息的处理要在 #2687 用真实端口确认一次。
-- 没有接上 `Ports.memory_intent` 之前，“请记住……”这类话在新链路里是普通消息，由模型回答；系统提示词要求“已保存”只能来自状态行，诚实检查在 #2656。接线（#2687）时把 #2660 的识别函数接上。
+- `Ports.memory_intent` 已接上（#2687）：`lio_harness_host.memory_intent` 调 #2660 的 `cj_message.lio_memory_commands.classify`，“你记得我什么”返回 `memory_query`，记、改、删、先别记、恢复返回 `memory_command`，其他返回 `None`。它不看 `CJ_LIO_MEMORY_COMMANDS`：#2698 审查里那 26 条“同词不同需求”的反例都不算指令，测试 `MemoryRecogniser` 逐条核对过路由不变。只有“改”这一类比整句宽：改记忆后面再跟一个问题（“修改我的偏好，顺便推荐个餐厅”“set my budget to 500, how do I pay with WeChat”）也算 `memory_command`（#3072 审查 P2-1）。这样保留：`CJ_LIO_MEMORY_COMMANDS` 开时 worker 的程序把同一句话也当指令作答；要改记忆的话不该交给新链路的模型，它可能答出“已改好”。新链路还没有这两行的处理函数，所以这类消息在任何计量调用之前退回旧链路，审计行是 `declined:no_program`；旧链路在 `CJ_LIO_MEMORY_COMMANDS` 开时由程序作答。识别函数不认的说法（比如“记住我住在外滩附近的酒店”）仍是普通消息，由模型回答；系统提示词要求“已保存”只能来自状态行，诚实检查在 #2656。
 - 已经在中国、停留期过了的问法（“我签证过期了还在中国怎么办”）仍和旧链路一样被认成入境政策：只看字面分不开它和“签证过期了还能入境吗”。评测集里标了 `known`，留给轻量模型调用和 #2661。
 - 语言现在按 `zh` 和其他两类处理（事实卡和固定话术只有中英两版）。加语言时改 `facts.py` 和 `gate.py` 的取法。
 
@@ -305,7 +305,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 
 宿主适配在包外：`backend/cj_api/lio_harness_host.py`。包本身仍然不读库、不发网络。
 
-- `HarnessDispatch(legacy, database, *, enabled=, mask=, memory_intent=, programs=, trace=)`：包在 worker 的 `lio_planning` 外面（`scripts/run_worker.py` 组装处）。开关关时 `execute` 原样转给旧对象；其余属性（`scene_context`、`answer_context`、`legacy` 等）一律是旧对象的。
+- `HarnessDispatch(legacy, database, *, enabled=, mask=, memory_intent=, programs=, trace=)`：包在 worker 的 `lio_planning` 外面（`scripts/run_worker.py` 组装处，传 `memory_intent=lio_harness_host.memory_intent`）。开关关时 `execute` 原样转给旧对象；其余属性（`scene_context`、`answer_context`、`legacy` 等）一律是旧对象的。
 - 开关开且账号在名单里时的顺序：账号要有原生回合档（`MODEL-TOOL-TURN-STREAM` 或缓冲档）和全国工具，否则退回 → 读状态 → 只用规则路由一次 → 规划类或没有处理程序的程序类意图退回（这时还没有任何计量调用）→ 确认城市 → `handle_turn` → 把来源、正文、`completed` 写成 RUN 事件。
 - 退回旧链路的三种情况都留一条审计行 `LIO_HARNESS_TURN run_id=… outcome=declined:…|error:… intent=…`；新链路答了的轮次 `outcome` 是 `answered`、`answered_after_retry`、`conservative`、`program`、`fixed`。退回之后旧规划对象也不接（`execute` 返回 None）、由 worker 的旧普通回答路径作答时，再记一行 `LIO_LEGACY_PATH run_id=… path=ordinary`（M-6 第 1 批清退的条件之一：没有任何一轮这样作答）。审计行不带任何文本。
 - `WorkerModel`（`ModelPort`）：经注册出口 `model.tool_turn` 调模型，键是 `model.tool_turn.N`；每次调用前照旧走 `worker._model_history`（记忆围栏），并带上历史里每条旅客原话的引用，这一轮进行中有消息被撤回或擦除时调用会被拦下；assistant 消息原样回传。
