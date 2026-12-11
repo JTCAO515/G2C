@@ -148,7 +148,10 @@ LIO_SWITCHES=frozenset({
     # Hong Kong env files on 2026-12-09 05:46:40Z (key names only): 0 lines each in common.env, api.env and worker.env,
     # and no key there begins with CJ_LIO_HARNESS.
     'CJ_LIO_HARNESS','CJ_LIO_HARNESS_SUBJECTS_JSON','CJ_LIO_HARNESS_DECLINE','CJ_LIO_HARNESS_PII_MASK',
-    'CJ_LIO_HARNESS_EFFORT'})
+    'CJ_LIO_HARNESS_EFFORT',
+    # #2983 (M-3): the conversation's safety profile feeds the gate (cj_api.lio_harness.switch; worker reads it; only '0'/'1').
+    # Registered only: absent stays off.
+    'CJ_LIO_HARNESS_SAFETY_PROFILE'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.

@@ -23,7 +23,7 @@ JT 12-09 定了三件事：全部聊天收进一个会话；首页以「今天�
    - 出行的 `trip_id` 可以为空，为空时就是「未定日期的这趟出行」。出行第一次有行程时填上 `trip_id`（只能填一次），行程 id 固定为 `'trip-'+journey_id`。
    - **收编旧行程是复制，不是指向。** **任何入口**（聊天新链路，或 App 的 `POST /v1/journey/ensure`）新建出行时，服务端看账号默认对话的当前行程指针：如果指向一趟没撤回、还没被收编过、内容是 structured.3 或 .4 的行程，就把它当前版本的字节**原样复制**成这趟出行的行程第 1 版（basis `journey-adopt.1`），并在出行上记下来源行程和版本。旧行程和它的对话指针一个字节都不动，所以旧链路照常可用。structured.1/.2 的旧行程不收编，出行从空行程开始。
      - 收编后谁是当前行程：新链路（聊天新链路、`/v1/journey`、开关打开时的 App）只读写副本；旧链路仍读写旧行程。旧行程列表接口（`list_trips`，即 `/v1/trips` 和各版 `trip-structured-list`）不列出出行名下的行程（`trip-<journey_id>`，含副本），所以旧 App 只看到旧行程，不会出现两趟同名的；按 id 读详情照常可读。旧写入口本来就写不了这些行程，各自按来源追溯拒绝：手动保存过 `manual_origin`，旧撤销和撤回过 `needs_lineage`，自动保存和 NEEDS 编辑只认对话指针。
-     - 每趟旧行程最多被收编一次（数据库唯一键）；再要收编时不再复制，出行从空行程开始。所以先 ensure 再聊天、先聊天再 ensure，结果都只有一份副本。结束出行、开始新的一趟（`start_new`）不收编。
+     - 每趟旧行程最多被收编一次（数据库唯一键）；再要收编时不再复制，出行从空行程开始。所以先 ensure 再聊天、先聊天再 ensure，结果都只有一份副本。结束出行、开始新的一趟（`start_new`）不收编。出行到期或旅客结束之后再建出行，仍按同一条规则判断；指针指向的行程已经收编过时不再复制。
      - 墓碑：副本不复制来源行程的墓碑。判断「这是墓碑地点」（修改卡标注、Lio 加回前要确认）时，同时查副本和它的来源行程（`adopted_trip_id`）的墓碑。
      - 副本是普通的 `cj_trip_record` 行程，和旧行程同属 `trip-authoritative` 存储登记与注销清理（`TripAuthorityAccountHook`），保留期相同：随账号保存、注销时删。
    - 换目的地时先问「新的一趟 / 改这趟」。选新的一趟，就结束旧出行、建新出行。
@@ -46,12 +46,13 @@ JT 12-09 定了三件事：全部聊天收进一个会话；首页以「今天�
    - **一次动作的所有写入在同一个事务里**：含出行信息类操作时**先**取 NEEDS 的 writer fence（与 `cj_needs/runtime.py`「fence 先于任何行锁」的约定一致），再锁行程 scope 行；出行信息按 NEEDS 自己的版本 CAS 写（复用 `cj_needs.postgres.apply_on_cursor`）；想去写 `cj_journey_wish`；行程走 `_act_in_tx`；最后写一行动作记录。任何一步失败，整个事务回滚。
    - **动作记录 `cj_trip_ops_basis`**，键 (scope, action_id)，只追加，每个提交了的操作动作一行（包括只改想去或出行信息、没有行程版本的动作）：出行 id、basis、来自哪个提议、产生的行程版本（可空）、请求原字节的哈希、操作原字节和哈希、diff、提交时间。拒绝提议记在提议行上（`decided_action_id`），结束出行记在出行行上（`ended_action_id`）。
    - **幂等先查记录**：收到动作时，先在同一事务里按 action_id 查这三处和 `cj_trip_receipt`（撤销、收编只有回执）。查到且请求哈希相同，返回原结果，不重新应用；哈希不同，返回 `not_saved/id_reused`。没查到才应用。action_id 在一个账号内跨所有写入口唯一，并按来源分前缀：App 的 `app-…`、Lio 的 `trip-ops-<run_id>-<n>`、服务端自己的 `journey-…`（如收编 `journey-adopt-<journey_id>`），三者不会相撞：App 写路由拒绝不以 `app-` 开头的 id。
-   - **撤销**沿用 ADR-0012 的范围（只撤最新一版，第 1 版不能撤），没有 24 小时窗口（那只针对自动保存）。它把上一版字节原样提交为新版本，basis `journey-undo.1`（writer user，在 `cj_trip.autosave.writer` 登记；确认回调核对候选内容等于上一版字节），按 `cj_trip_receipt` 对账。最新一版由含想去或出行信息类操作的动作产生时，撤销返回 `not_saved/undo_unavailable`，不做只撤一半。
+   - **撤销**沿用 ADR-0012 的范围（只撤最新一版，第 1 版不能撤），没有 24 小时窗口（那只针对自动保存）。它把上一版字节原样提交为新版本，basis `journey-undo.1`（writer undo，同 ADR-0012 决定 5：不记墓碑、不算旅客动过；在 `cj_trip.autosave.writer` 的 `UNDO_BASES` 登记；确认回调核对候选内容等于上一版字节），按 `cj_trip_receipt` 对账。最新一版由含想去或出行信息类操作的动作产生时，撤销返回 `not_saved/undo_unavailable`，不做只撤一半。
    - **每个写请求都带 `journey_id`**，不是当前 active 的那趟就返回 `not_saved/journey`。改出行信息的操作另带 `expected_needs_version`，按 NEEDS 版本 CAS。没有进行中的出行时，App 先调 `POST /v1/journey/ensure` 建一趟（已有就返回那趟，天然幂等；收编规则同上）。
    - 新增 basis：
      - `trip-ops-user.1`：旅客在 App 里直接改。授权来源是已认证的 App 写请求本身，和手动保存（ADR-0003）相同；只有 App 的写路由能用这个 basis，Lio 的工具路径用不了。
      - `trip-ops-confirmed.1`：旅客接受了 Lio 的提议，凭据见第 5 条。
      - `journey-adopt.1`：收编时的原样复制。`_act_in_tx` 的确认回调在事务里核对：候选内容和来源行程当前版本逐字节相同，来源行程属于同一 scope、没撤回。
+     - `journey-undo.1`：旅客在 App 里撤销最新一版，见上面「撤销」一条；writer 为 undo。
 
 4. **origin：旅客确认过的 Lio 修改算 `user`。（改动 ADR-0012，停点 5，总控 12-09 批准）**
    - `trip-ops-user.1`、`trip-ops-confirmed.1`、`journey-adopt.1` 的 writer 都是 `user`，在 `cj_trip.autosave.writer` 的表里登记。按 ADR-0012 的 origin 规则，这些写入里新增的点、字节变了的点、换了相对顺序的点，都从这一版起变成 `user`。
