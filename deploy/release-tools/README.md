@@ -177,7 +177,7 @@ s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on`，并去掉自动保存开�
 
 - 新 worktree 第一次 merge 会报 stash failed，重试即可。`c0.source.json` 冲突时取 theirs，再按 source_c0 重新生成。
 - 源提交首轮 CI 必须全绿，verify local 会检查。CI 排队时只能等。
-- 57 条以上审查时，中继的 GitHub 读请求会超过 256；上限已改为 512。
+- 57 条以上审查时，中继的 GitHub 读请求会超过 256，后来改成 512；S22 的 -87（64d6a23a..a9451bcd，218 个 first-parent 合并、56 条 related）又超过了 512，上限改为 1024（#3066）。中继在 apply 读 GitHub 之前，先用本地 git 和 gate 算出最少要读的次数，并检查范围内的提交总数：读取下限达到 1024，或提交总数超过 1000（香港 compare 最多读 10 页），就几秒内拒绝，不会读了十几分钟才失败。但 stage-permanent 和 write-gate 已经用掉这个 run 号，重试要换号。读一次约 1.6 秒，600 次要 16 分钟左右，write-gate 窗口一共 29 分钟：写完门禁就马上 apply。
 - 范围内任何一个 PR 缺精确 head 的 APPROVE，香港端 `verify_release_range` 就会拒绝。所以要在 apply 之前先在本机核对一遍范围。
 - 包含 #1769 或 #1770 的发布，切换前要先把香港 schema 升到 0056 和 0057。
 - C 会话令牌有效期 7 天；过期后发布需要重新走签发授权，由 JT 决定。

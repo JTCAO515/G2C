@@ -29,6 +29,10 @@ basis_version                          writer      path
 ``manual-initialization.1``            user        manual initialization
 ``source-initialization.1``            user        source initialization
 ``scoped-edit.1``                      user        cj_draft.scoped_publisher, accepted by the person
+``trip-ops-user.1``                     user        cj_trip.journey_ops App edit (ADR-0014)
+``trip-ops-confirmed.1``                user        cj_trip.journey_ops accepted Lio proposal (ADR-0014)
+``journey-adopt.1``                     user        cj_trip.journey adoption copy (ADR-0014)
+``journey-undo.1``                      undo        cj_trip.journey_ops App undo (ADR-0014, P4-d2)
 ``run-<run_id>``                       user        cj_agent.draft legacy draft, /v1/trip-actions
 ``needs-run-<run_id>``                 user        cj_draft.needs_publisher draft, /v1/trip-needs-actions
 anything else                          user        conservative default
@@ -71,7 +75,10 @@ UNDO_WINDOW = timedelta(hours=24)
 LIO_BASES = frozenset({'lio-plan.1', 'lio-edit.1', 'lio-calendar-plan.1', 'lio-calendar-edit.1',
                        'lio-rich-plan.1'})
 WITHDRAW_BASIS = 'lio-withdraw.1'
-UNDO_BASES = frozenset({'lio-undo.1', 'lio-calendar-undo.1', 'lio-rich-undo.1', WITHDRAW_BASIS})
+UNDO_BASES = frozenset({'lio-undo.1', 'lio-calendar-undo.1', 'lio-rich-undo.1', WITHDRAW_BASIS,
+                        'journey-undo.1'})   # ADR-0014: the journey undo (P4-d2) is an undo, as ADR-0012 decision 5
+# ADR-0014: the traveler's own journey writes, registered explicitly (not by the conservative default).
+JOURNEY_USER_BASES = frozenset({'trip-ops-user.1', 'trip-ops-confirmed.1', 'journey-adopt.1'})
 LIO, USER, UNDO = 'lio', 'user', 'undo'
 
 
@@ -98,6 +105,8 @@ def writer(basis_version):
         return LIO
     if basis_version in UNDO_BASES:
         return UNDO
+    if basis_version in JOURNEY_USER_BASES:
+        return USER
     return USER
 
 
