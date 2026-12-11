@@ -104,6 +104,10 @@ LIO_SWITCHES=frozenset({
     # #2527/#2529: safety must-include lines appended after the answer (lio_safety; worker only; only '0' or '1',
     # anything else fails the answer). Registered only: absent stays off; whether Hong Kong turns it on is decided apart.
     'CJ_LIO_SAFETY_LINES',
+    # #3076: a danger to life or another high-risk kind is recognised before any worker branch answers; no program
+    # answers it, the reviewed lines lead (cj_api.lio_safety_first; worker only; only '0' or '1', anything else fails
+    # the answer). Registered only: absent stays off.
+    'CJ_LIO_SAFETY_FIRST',
     # P0-A (five-traveler drill 12-08): the answer context alternates traveler and Lio messages, plus two host prompt
     # sections (lio_dialogue_history; worker reads it). Only '0'/'1' and a subject list (or exactly `all`); absent = off.
     'CJ_LIO_DIALOGUE_HISTORY','CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON',

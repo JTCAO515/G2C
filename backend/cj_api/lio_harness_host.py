@@ -373,9 +373,8 @@ class HarnessDispatch:
             raise AttributeError(name) from None
         return getattr(old, name)
 
-    def execute(self, worker, binding, state, text, original):
-        if not self._enabled(binding.scope):
-            return self._old.execute(worker, binding, state, text, original)
+    def _new_chain(self, worker, binding, state, text, original):
+        """(run, result): result None when the new chain did not answer and began nothing."""
         run = _Run(worker, binding, state)
         try:
             result = self._turn(run, text, original)
@@ -386,6 +385,22 @@ class HarnessDispatch:
             # Nothing metered was begun and nothing was written: the old chain answers, as if the switch were off.
             self._log(binding, 'error:' + type(error).__name__, None)
             result = None
+        return run, result
+
+    def safety_first(self, worker, binding, state, text, original):
+        """#3076 (CJ_LIO_SAFETY_FIRST): a message the gate leads on, recognised by the worker before any branch. Only the
+        new chain may answer it here (its gate opens the fixed channel with the reviewed lines); the old planning
+        programs never do. None: the switch is off for the account or the new chain declined, having begun nothing; the
+        worker then leads with the reviewed lines itself and the ordinary answer follows."""
+        if not self._enabled(binding.scope):
+            return None
+        run, result = self._new_chain(worker, binding, state, text, original)
+        return None if result is None else run.state
+
+    def execute(self, worker, binding, state, text, original):
+        if not self._enabled(binding.scope):
+            return self._old.execute(worker, binding, state, text, original)
+        run, result = self._new_chain(worker, binding, state, text, original)
         if result is None:
             answered = self._old.execute(worker, binding, state, text, original)
             if answered is None:
