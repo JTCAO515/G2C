@@ -345,48 +345,56 @@ def _true_day(record, clock):
 
 
 _MONTH_DOT = re.compile(r'\b(' + '|'.join(MONTHS) + r')\.\s', re.IGNORECASE)
-_STOP = re.compile(r'[。！!？?；;\n]|\.(?=\s|$)')
-_EVENING_AFTER = re.compile(r'^\s*(?:晚上|晚间|夜里|夜晚|当晚|evening|night)', re.IGNORECASE)
+# A sentence ends at these; an English full stop only before a capital or the end ("a.m. on", "..." do not end it).
+_STOP = re.compile(r'[。！!？?；;\n]|\.(?=\s+[A-Z]|\s*$)')
+_EVENING_AFTER = re.compile(r'^\s*(?:的|当天|那天|那个)?\s*(?:晚上|晚间|夜里|夜晚|当晚|深夜)|'
+                            r'^[\s,]*(?:(?:in|on|at|during)\s+the\s+|at\s+)?(?:evening|night)\b', re.IGNORECASE)
 _EVENING_BEFORE = re.compile(r'(?:evening|night)(?:\s+of)?\s*$', re.IGNORECASE)
 
 
 def _misdated(text, record):
     """A last_service time written next to a date it does not fall on (A-3: `day` is the trip day; a departure after
     midnight and a last service before 04:00 fall on the next date). For each time of the record, the date closest to
-    it within 20 characters of the same sentence, before or after (commas count as the same sentence; "Beijing time"
-    does not count), must be its own date. The next date may not be called an evening either."""
+    it in the same sentence, before or after, with at most 20 characters between the two (commas count as the same
+    sentence; "Beijing time" counts as one space), must be its own date. The next date may not be called an evening
+    either."""
     if record['kind'] != 'last_service':
         return False
     facts = record['facts']
     day = date.fromisoformat(facts['day'])
     days = (day, day.fromordinal(day.toordinal() + 1))
     text = _MONTH_DOT.sub(r'\1 ', _fold(text))
-    for spare in _SPARE:
-        text = text.replace(spare, ' ' * len(spare))
+    for spare in _SPARE:  # one space: the time zone takes no room, and keeps a date and a time apart
+        text = text.replace(spare, ' ')
     spans = []
     for d in days:
         tokens, _ = _allowed_tokens({'kind': 'closed_day', 'day': d.isoformat(), 'facts': {}})
         for token in tokens:
             for m in re.finditer(r'(?<![0-9])' + re.escape(_fold(token)) + r'(?![0-9])', text, re.IGNORECASE):
                 spans.append((m.start(), m.end(), d))
-    for clock in (facts.get('planned_departure'), facts.get('last_departure')):
-        if type(clock) is not str or not _CLOCK.fullmatch(clock):
-            continue
+    clocks = [c for c in (facts.get('planned_departure'), facts.get('last_departure'))
+              if type(c) is str and _CLOCK.fullmatch(c)]
+    pattern = {c: f'(?<![0-9])(?:{c[:2]}|{int(c[:2])}):{c[3:]}(?![0-9])' for c in clocks}
+    times = [(m.start(), m.end()) for c in clocks for m in re.finditer(pattern[c], text)]
+    for clock in clocks:
         true = _true_day(record, clock)
-        h, mi = clock.split(':')
-        for m in re.finditer(f'(?<![0-9])(?:{h}|{int(h)}):{mi}(?![0-9])', text):
+        for m in re.finditer(pattern[clock], text):
             stops_before = [s.end() for s in _STOP.finditer(text, 0, m.start())]
-            low = max([m.start() - 20] + stops_before[-1:])
+            low = stops_before[-1] if stops_before else 0
             after_stop = _STOP.search(text, m.end())
-            high = min(m.end() + 20, after_stop.start() if after_stop else len(text))
-            before = [sp for sp in spans if low <= sp[0] and sp[1] <= m.start()]
-            after = [sp for sp in spans if m.end() <= sp[0] and sp[1] <= high]
+            high = after_stop.start() if after_stop else len(text)
+            # The gap is counted between the time and the date's near end, whatever the date's own length.
+            # A date with another time of the record between it and this time is that time's date, not this one's.
+            before = [sp for sp in spans if low <= sp[0] and sp[1] <= m.start() and m.start() - sp[1] <= 20
+                      and not any(sp[1] <= t0 and t1 <= m.start() for t0, t1 in times)]
+            after = [sp for sp in spans if m.end() <= sp[0] and sp[1] <= high and sp[0] - m.end() <= 20
+                     and not any(m.end() <= t0 and t1 <= sp[0] for t0, t1 in times)]
             # The date closest to the time on either side (both when equally close) is the one it is read with.
             near = [(m.start() - sp[1], sp) for sp in before] + [(sp[0] - m.end(), sp) for sp in after]
             if near and any(sp[2] != true for gap, sp in near if gap == min(g for g, _ in near)):
                 return True
     for start, end, d in spans:
-        if d == days[1] and (_EVENING_AFTER.search(text[end:end + 12]) or _EVENING_BEFORE.search(text[max(0, start - 12):start])):
+        if d == days[1] and (_EVENING_AFTER.search(text[end:end + 20]) or _EVENING_BEFORE.search(text[max(0, start - 12):start])):
             return True
     return False
 
