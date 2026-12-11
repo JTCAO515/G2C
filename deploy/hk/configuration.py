@@ -54,6 +54,10 @@ ROADBOOK_INTERNAL_SUBJECTS='CJ_ROADBOOK_INTERNAL_SUBJECTS_JSON'
 # #1607 (M5): worker only; absent or '0' keeps the in-process place cache, '1' uses cj_roadbook_place_cache (0064),
 # anything else closes the roadbook relay. Registered only; Hong Kong sets it after schema 64 is applied.
 ROADBOOK_PG_CACHE='CJ_ROADBOOK_PG_CACHE'
+# #2646 (build 100 E-1): worker only. CJ_LIO_TRACE '1' records the per-RUN trace (cj_trace, table 0069) for the accounts
+# in CJ_LIO_TRACE_SUBJECTS_JSON (a subject list or exactly `all`); absent or '0' records nothing, anything else is off.
+# Registered only: Hong Kong sets them after schema 69 is applied and JT agrees which accounts are traced.
+LIO_TRACE_SWITCHES=frozenset({'CJ_LIO_TRACE','CJ_LIO_TRACE_SUBJECTS_JSON'})
 METRO_NEARBY_INTERNAL_SUBJECTS='CJ_METRO_NEARBY_INTERNAL_SUBJECTS_JSON'
 MENU_INTERNAL_SUBJECTS='CJ_MENU_INTERNAL_SUBJECTS_JSON'
 TRANSLATION_TTS_ENABLED='CJ_TRANSLATION_TTS_ENABLED'
@@ -138,13 +142,20 @@ LIO_SWITCHES=frozenset({
     # cj_trip.reminder_weather; api only; read on every request; only '1' turns it on). Off until the App is confirmed
     # to show, mute and word weather_alert cards (#2852, coordinator reminders 860). Registered only: absent stays off.
     'CJ_LIO_TRIP_WEATHER_ALERTS',
+    # #2847 (A-3): the trip reminder read also computes `last_service` (cj_trip.local_reminder_read; api only; read on
+    # every request; only '1' turns it on; no external call). Off until the App shows and mutes it (#2852, coordinator
+    # reminders 961). Registered only: absent stays off.
+    'CJ_LIO_TRIP_LAST_SERVICE',
     # #2687 (build 100): the new Lio chain behind the old one (cj_api.lio_harness.switch; worker reads it). The main
     # switch only '0'/'1' with a subject list (or exactly `all`); the two safety switches of #2661 and the
     # thinking-effort switch only '0'/'1'. Registered only: absent stays off. C9 counted these five names in the three
     # Hong Kong env files on 2026-12-09 05:46:40Z (key names only): 0 lines each in common.env, api.env and worker.env,
     # and no key there begins with CJ_LIO_HARNESS.
     'CJ_LIO_HARNESS','CJ_LIO_HARNESS_SUBJECTS_JSON','CJ_LIO_HARNESS_DECLINE','CJ_LIO_HARNESS_PII_MASK',
-    'CJ_LIO_HARNESS_EFFORT'})
+    'CJ_LIO_HARNESS_EFFORT',
+    # #2983 (M-3): the conversation's safety profile feeds the gate (cj_api.lio_harness.switch; worker reads it; only '0'/'1').
+    # Registered only: absent stays off.
+    'CJ_LIO_HARNESS_SAFETY_PROFILE'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.
@@ -228,7 +239,7 @@ def load_secret_environment(role,*,root=Path('/run/secrets')):
                    QWEATHER_KEY,VARIFLIGHT_MCP_KEY}|ASSEMBLY_CLEANUP|LIO_SWITCHES|FORMAL_SIGNIN_API if role=='api' and file=='api' else
                   {MEMORY_RUN_POLICY,MEMORY_RUN_POLICY_GZIP,MODEL_STREAM_SUBJECT,ASSEMBLY_RUN_CREDENTIAL_SUBJECTS,ASSEMBLY_MODEL_STREAM_SUBJECTS,
                    ASSEMBLY_PROBE_MESSAGE,'CJ_BETA_CONFIRMATION_B64',TRANSLATION_INTERNAL_SUBJECTS,
-                   NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,ROADBOOK_PG_CACHE,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES|MODEL_SUPPLIER_KEYS|FORMAL_SIGNIN_WORKER|SIGNIN_ADMIN_WORKER
+                   NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,ROADBOOK_PG_CACHE,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES|LIO_TRACE_SWITCHES|MODEL_SUPPLIER_KEYS|FORMAL_SIGNIN_WORKER|SIGNIN_ADMIN_WORKER
                   if role=='worker' and file=='worker' else set())
         perf=PERF_SWITCHES_API if role=='api' and file=='api' else PERF_SWITCHES_WORKER if role=='worker' and file=='worker' else frozenset()
         allowed=names|optional|perf

@@ -942,6 +942,24 @@ def group_trip_autosave():
 GROUPS.update(trip_autosave=group_trip_autosave)
 
 
+def group_trip_journey():
+    # #2644 (ADR-0014): journey tables (0068), adoption by copy and the journey store on restricted PG.
+    return _fresh_runtime_check('trip_journey',55896,'cj2644_journey',
+        f'/tmp/cj2644-journey-{os.getpid()}','backend/trip/tests/journey_pg.py')
+
+
+GROUPS.update(trip_journey=group_trip_journey)
+
+
+def group_trip_journey_ops():
+    # #2644 P4-d (ADR-0014): App edits, Lio proposals, jc1 confirmation and acceptance on restricted PG.
+    return _fresh_runtime_check('trip_journey_ops',55897,'cj2644_journey_ops',
+        f'/tmp/cj2644-jops-{os.getpid()}','backend/trip/tests/journey_ops_pg.py')
+
+
+GROUPS.update(trip_journey_ops=group_trip_journey_ops)
+
+
 def group_service_ops():
     # #1771: operations console (App session + staff roster, cj_ops_console role, staff audit) on restricted PG.
     return _fresh_runtime_check('service_ops',55887,'cj1771_ops',
@@ -1025,6 +1043,15 @@ def group_memory_erasure_recover():
 GROUPS.update(memory_erasure_recover=group_memory_erasure_recover)
 
 
+def group_memory_erasure_recover_s20():
+    # #3029, 12-11: the five HK erasures were made on S20 (registry ba8f35b1, inventory without signin-staff-audit).
+    return _fresh_runtime_check('memory_erasure_recover_s20',55898,'cj3029_recover_s20',
+        f'/tmp/cj3029-recover-s20-{os.getpid()}','backend/memory_withdrawal/tests/erasure_recover_s20_pg.py')
+
+
+GROUPS.update(memory_erasure_recover_s20=group_memory_erasure_recover_s20)
+
+
 def group_roadbook_cache():
     # #1607: 0064 public place cache: runtime/cleanup boundary, PgRoadbookCache via LocalDatabase, retention, down.
     return _fresh_runtime_check('roadbook_cache',55892,'cj1607_roadbook',
@@ -1032,6 +1059,15 @@ def group_roadbook_cache():
 
 
 GROUPS.update(roadbook_cache=group_roadbook_cache)
+
+
+def group_lio_turn_trace():
+    # #2646: 0069 RUN trace: PgSink writes via LocalDatabase, RLS/column grants, read-only views, retention, erasure, down.
+    return _fresh_runtime_check('lio_turn_trace',55896,'cj2646_trace',
+        f'/tmp/cj2646-trace-{os.getpid()}','backend/trace/tests/trace_pg.py')
+
+
+GROUPS.update(lio_turn_trace=group_lio_turn_trace)
 
 
 def group_multiturn_local():
@@ -1099,6 +1135,8 @@ MINUTES = {
     'signin_admin_actions': 0.3,
     # #3029: local run 0.21 min (five accounts, one producer run, five answer runs). Refresh from CI.
     'memory_erasure_recover': 0.4,
+    # #3029 S20 shape: the same five accounts, one dry run and one execute. Estimate. Refresh from CI.
+    'memory_erasure_recover_s20': 0.3,
 }
 DEFAULT_MINUTES = 0.1
 

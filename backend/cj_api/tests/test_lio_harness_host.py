@@ -13,7 +13,7 @@ from unittest import mock
 from cj_agent.provider import M4_NATIVE_TURN_BUFFERED, M4_NATIVE_TURN_STREAM, ProviderUnknown
 from cj_api import lio_harness_host as host
 from cj_api import lio_state
-from cj_api.lio_harness import prompt
+from cj_api.lio_harness import prompt, tools
 from cj_api.local_app import ISSUER, scope_for
 from cj_api.real_services import NATIONAL_TOOLS, ModelInput
 from cj_usage.metered_exit import BudgetUnknown
@@ -209,6 +209,34 @@ class Answered(unittest.TestCase):
         first = Worker(['ok'])
         run('What should I wear to a temple?', first)
         self.assertEqual(first.histories[0][2], {})
+
+    def test_the_reply_cards_are_one_lio_show_effect_after_the_sources_and_before_the_text(self):
+        """#2836 LIO-answer-rich.2: the host shows cards (Ports.shows_cards) and writes them once, as `cards.effect`
+        makes them, after the sources and before the text; a reply whose cards all fail the catalogue writes none."""
+        from cj_api.lio_harness import cards
+        from cj_api.lio_harness.data import Reply, ShowCard, Source, TurnResult
+        seen = []
+        ask = ShowCard('ask', '您好！能请您帮帮我吗？', 'Show this card to someone nearby.', 'Where is exit A?')
+        source = Source('k', 'Shanghai Metro', 'https://www.shmetro.com/', '2026-12-01')
+
+        def answered(shown):
+            def handle(request, ports):
+                seen.append(ports.shows_cards)
+                return TurnResult('reply', Reply('Ask at the gate.', (source,), shown), trace={'outcome': 'answered'})
+            return handle
+        worker = Worker([])
+        with mock.patch.object(host, 'handle_turn', answered((ask, ShowCard('ask', '', 'g')))):
+            run('Where is exit A?', worker)
+        kinds = [kind for kind, _ in worker.events]
+        self.assertEqual(kinds, ['effect_committed', 'effect_committed', 'text_delta', 'completed'])
+        self.assertTrue(worker.events[0][1].startswith('lio_source:'))
+        self.assertEqual(worker.events[1][1], cards.effect((ask,)))
+        self.assertEqual(cards.wire(worker.events[1][1])['cards'], [dict(kind='ask', zh=ask.zh, gloss=ask.gloss, original=ask.original)])
+        none = Worker([])
+        with mock.patch.object(host, 'handle_turn', answered((ShowCard('ask', '', 'g'),))):
+            run('Where is exit A?', none)
+        self.assertFalse(any(value.startswith('lio_show:') for _, value in none.events))
+        self.assertEqual(seen, [True, True])
 
     def test_fact_card_sources_are_written_before_the_text(self):
         worker = Worker(['Book ahead on the official site.'])
@@ -406,7 +434,7 @@ class Tools(unittest.TestCase):
     def test_a_failed_lookup_tells_the_model_and_the_turn_goes_on(self):
         worker = self.weather_turn(tools_table={'tool.weather': ProviderUnknown('weather')})
         outcome, lines = logged(self, lambda: run('Will it rain in Shanghai tomorrow?', worker))
-        self.assertEqual(worker.operations[2][2].messages[-1]['content'], host.LOOKUP_FAILED)
+        self.assertEqual(worker.operations[2][2].messages[-1]['content'], tools.upstream_failed('weather'))
         self.assertEqual(worker.events[-2:], [('text_delta', 'Light rain tomorrow.'), ('completed', '')])
         self.assertEqual(lines[0], 'LIO_HARNESS_TOOL_FAILED run_id=run-1 tool=weather error=ProviderUnknown')
         # The progress line is closed even though the lookup failed, and no source is shown.
@@ -417,7 +445,7 @@ class Tools(unittest.TestCase):
         worker = Worker([[call('weather', dict(when='tomorrow'))], 'I could not check.'], city=SHANGHAI)
         run('Will it rain in Shanghai tomorrow?', worker)
         self.assertEqual([registration for _, registration, _ in worker.operations], ['model.tool_turn', 'model.tool_turn'])
-        self.assertEqual(worker.operations[1][2].messages[-1]['content'], host.BAD_ARGUMENTS)
+        self.assertEqual(worker.operations[1][2].messages[-1]['content'], tools.bad_arguments('weather', 'the fields start_date, end_date are missing'))
 
     def test_the_city_lookup_counts_towards_the_runs_allowance(self):
         from cj_api.lio_harness import loop

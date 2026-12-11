@@ -276,6 +276,17 @@ def clear_autosave_audit(db):
     2026-11-27: clearing must not hide the new protection), then clears them so the older down scripts
     below it reach their own original-data refusal, which is what these checks assert."""
     db.execute("UPDATE public.cj_message_scope SET demo_invite_expires_at='2027-01-01T00:00:00+08:00'::timestamptz WHERE demo_invite_expires_at>'2027-01-01T00:00:00+08:00'::timestamptz")  # 0062 down refuses an invitation ending after the old 2027-01-01 bound
+    if db.execute("SELECT to_regclass('public.cj_journey')").fetchone()[0] is not None:
+        journey=('cj_trip_ops_basis','cj_trip_ops_proposal','cj_journey_wish','cj_journey')  # 0068, FK order
+        if any(db.execute(f'SELECT count(*) FROM public.{table}').fetchone()[0] for table in journey):
+            try:  # same rule as 0061 below: prove 0068 down refuses before clearing (#2644)
+                with db.transaction():migrate.down(db,migrate.load(),67)
+            except psycopg.errors.RaiseException as exc:
+                assert 'journey down refused: retained private data' in str(exc)
+            else:raise AssertionError('0068 down dropped journeys or the operations basis')
+            assert migrate.applied(db)[-1]>=68
+            for table in journey:
+                db.execute(f'DELETE FROM public.{table}')
     if db.execute("SELECT to_regclass('public.cj_signin_pool')").fetchone()[0] is not None:
         signin=('cj_signin_revocation','cj_signin_challenge','cj_signin_identity','cj_signin_pool')
         if db.execute("SELECT to_regclass('public.cj_signin_password')").fetchone()[0] is not None:

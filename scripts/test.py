@@ -13,7 +13,7 @@ BACKEND = ROOT / 'backend'
 
 # Domain pytest suites that need no database (feasibility/needs/trip run in pg_suites.py).
 DOMAINS = ('agent', 'auth', 'cleanup', 'draft', 'fact', 'feedback', 'manual_edit', 'memory_jobs',
-           'memory_withdrawal', 'message', 'place', 'run', 'service_request', 'usage')
+           'memory_withdrawal', 'message', 'place', 'run', 'service_request', 'trace', 'usage')
 # cj_api wire checks that need a PostgreSQL config run in pg_suites.py.
 PG_WIRE_CHECKS = {'feasibility_wire_checks.py', 'needs_cohost_checks.py',
                   'memory_management_wire_checks.py', 'memory_cohost_checks.py'}
@@ -115,6 +115,8 @@ def main():
     # #2740: the unified fact cards due for review (two levels); a list to work from, exits 0 on any date.
     results.append(run('fact card review list checks', ['-B', '-m', 'unittest', '-v', 'scripts.test_fact_cards_due']))
     results.append(run('fact card review list', ['-B', 'scripts/fact_cards_due.py']))
+    # #2740: the NIA list reader, offline only; the live read runs once a day in .github/workflows/nia-watch.yml.
+    results.append(run('nia watch checks', ['-B', '-m', 'unittest', '-v', 'scripts.test_nia_watch']))
     results.append(run('web/vercel ignoreCommand', ['-B', '-m', 'unittest', '-v', 'scripts.test_web_vercel_ignore']))
     # The website's offline checks (#1862): every scripts/test_*.cjs under node's built-in test runner.
     node_tests = sorted(path.relative_to(ROOT).as_posix() for path in (ROOT / 'scripts').glob('test_*.cjs'))

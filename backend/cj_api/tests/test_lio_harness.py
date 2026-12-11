@@ -1433,8 +1433,8 @@ class Failure(unittest.TestCase):
             failure._validate()
 
     def test_a_host_that_cannot_show_cards_never_gets_the_ask_card(self):
-        """#2814 review P2-1 (coordinator reminders 538): the wiring writes no ShowCard yet, so a reply must not say
-        "the card below". Ports itself defaults to no cards; only the test host says it can show them."""
+        """#2814 review P2-1 (coordinator reminders 538): a host that cannot show cards never offers the ask card tier.
+        Ports itself defaults to no cards; the test host and the worker host (#2836) say they can show them."""
         from cj_api.lio_harness import failure
         from cj_api.lio_harness.ports import Ports
         from cj_api.lio_harness.testing import FixedState, ListTrace, ScriptedModel
@@ -1534,7 +1534,8 @@ class AnswerChecks(unittest.TestCase):
         self.assertEqual([(check.key, check.mode) for check in verify.CHECKS], [
             ('not_empty', 'enforce'), ('write_claims', 'enforce'), ('no_internal_ids', 'enforce'), ('share_safe', 'enforce'),
             ('sourced', 'observe'), ('no_absolutes', 'observe'), ('invented_party', 'observe'), ('contract', 'observe'),
-            ('contract_labels', 'observe'), ('lost_passport_steps', 'observe')])
+            ('contract_labels', 'observe'), ('lost_passport_steps', 'observe'),
+            ('halal', 'observe'), ('diet_allergy', 'observe'), ('mobility', 'observe')])
         with self.assertRaises(ValueError):
             verify.Check('x', lambda *a: (), 'sometimes')
         # An observing check is traced with its mode and the sentence it would stop, and nothing is done about it.
