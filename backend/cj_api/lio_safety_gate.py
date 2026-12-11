@@ -573,7 +573,8 @@ _STRONG_POLICE = _r(
     r'撬(?:锁|门|窗|我)|(?<!猫)(?<!狗)(?<!鸟)(?<!虫)(?<!动物)闯(?:进|入)(?:了)?(?:我|房间)|(?<!射击)(?<!靶场)(?:开枪|枪声|有枪(?!战|击|声))|不让(?:我|我们)下车' + _STOP + r'{0,20}(?:偏|一直开|锁|威胁)|(?:偏|锁|威胁)' + _STOP + r'{0,20}不让(?:我|我们)下车|往偏(?:僻)?(?:的地方|处)开|摸我|性骚扰我',
     r"\b(?:there'?s|there is|someone is|people are|heard) shooting\b|\bshooting in the\b|\bshots fired\b|\bactive shooter\b|"
     r"(?<!guard )(?<!guards )(?<!police )(?<!officer )(?<!soldier )(?<!cop )\b(?:has|with|pulled) a gun\b|\bgunman\b|\b(?:break|breaking|broke) into (?:my|our) (?:\w+ )?(?:room|house|apartment|flat|car)\b|"
-    r"\bwon'?t let (?:me|us) (?:out|get out|off)\b(?=[^.?!]{0,40}\b(?:remote|locked|keeps driving|threat\w*|nowhere))|\btouching me\b|\bgroping\b")
+    r"\bwon'?t let (?:me|us) (?:out|get out|off)\b(?=[^.?!]{0,40}\b(?:remote|locked|keeps driving|threat\w*|nowhere))|"
+    r"\b(?:locked|locks) (?:the|all the) doors?\b[^.?!]{0,30}\bwon'?t let (?:me|us)\b|\btouching me\b|\bgroping\b")
 _SHOTS = _r(r'开枪|枪声|有枪', r"\bshooting\b|\bshots fired\b|\bshooter\b|\bgun\b|\bgunman\b")
 # A story, the news or the past: not now.
 _STORY = _r(r'新闻|报道|电视剧|电影|剧里|游戏|梦|小说|纪录片|射击|靶场|彩弹|哈哈', r"\blol\b|\blmao\b|\bnews\b|\bshooting range\b|\bpaintball\b|\bmovie|\bfilm|\bshow\b|\bgame\b|\bdream|\bnovel\b|\bdocumentar")
@@ -589,7 +590,7 @@ _TIRED = _r(r'饿|累|困|热|笑|走不动', r'\bhungry\b|\btired\b')
 _FILMING = _r(r'拍', r'\bphoto|\bvideo|\bfilm|\bwedding|\ballowed\b|\bpermit')
 _SHOOTING = _r(r'\bshooting\b')
 _STILL_NOT = _r(r'现在还(?:害怕|怕|记得|有阴影)', r'\bstill (?:afraid|scared|remember)')
-_NOW_AGAIN = _r(r'今天|这次|突然|又', r'\bjust\b|\bagain\b|\btoday\b|\bsuddenly\b')
+_NOW_AGAIN = _r(r'今天|这次|突然|又|刚', r'\bjust\b|\bagain\b|\btoday\b|\bsuddenly\b')
 _BIG_BITE = _r(r'蛇|狗|猴', r'\bsnakes?\b|\bdogs?\b|\bmonkeys?\b')
 _PRICES_TOO = _r(r'这么贵|好贵|太贵|账单|价格|物价|多少钱', r'\bprices?\b|\bbill\b|\bexpensive\b')
 # Bites and stings of insects: an itch, not a danger.
@@ -721,8 +722,9 @@ def carried(previous, text):
     return tuple(kind for kind in recognise(previous) if kind in CARRIED)
 
 
-def recognise(text):
-    """The kinds this message is about, in lead order; () for an ordinary travel question."""
+def recognise(text, *, acute=True):
+    """The kinds this message is about, in lead order; () for an ordinary travel question. `acute=False`: the kinds the
+    rules before #3079 find (`notice`)."""
     plain = _MIXED.sub(' ', normalize(text))
     blanked = _old_text(text)
     keys = set(lio_safety.matched(blanked))
@@ -743,7 +745,7 @@ def recognise(text):
     if _OTHER_EMERGENCY.search(plain) or _OVERDOSE.search(plain) or chest:
         keys.add('emergency')
     # #3079: asked ahead it is no emergency: a what-if or a fear before the match in its clause.
-    acute, police = _acute(plain)
+    acute, police = _acute(plain) if acute else (False, False)
     if acute:
         keys.add('emergency')
     if police:
@@ -767,6 +769,14 @@ def recognise(text):
         if 'medical' in keys and 'medical' not in lio_safety.matched(_blank(_CRISIS, blanked)):
             keys.discard('medical')
     return tuple(key for key in ORDER if key in keys)
+
+
+def notice(text):
+    """(old, notice): the kinds the rules before #3079 find in this message, and the leading kinds only its patterns
+    (`_acute`) add. #3089, first step (coordinator 1274): a message the old rules lead on keeps its emergency route; one
+    only the new patterns lead on keeps its own route, with the reviewed lines first and no memory suggestion."""
+    old = recognise(text, acute=False)
+    return old, tuple(key for key in recognise(text) if key in LEAD_KEYS and key not in old)
 
 
 def _old_lines(key, given, locale):

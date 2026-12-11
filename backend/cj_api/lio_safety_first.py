@@ -27,10 +27,19 @@ def enabled():
 
 
 def kinds(text):
-    """Every kind the gate recognises in this message when one of them leads, else ()."""
-    from .lio_safety_gate import LEAD_KEYS, recognise
-    found = tuple(recognise(text))
-    return found if LEAD_KEYS.intersection(found) else ()
+    """Every kind the gate recognises in this message when the rules before #3079 lead on it, else (): the gate opens its
+    emergency route on those alone (#3089 step 1, coordinator 1274)."""
+    from .lio_safety_gate import LEAD_KEYS, notice, recognise
+    old, _ = notice(text)
+    return tuple(recognise(text)) if LEAD_KEYS.intersection(old) else ()
+
+
+def noticed(text):
+    """#3089 step 1: the leading kinds only #3079's patterns find, when the rules before it lead on nothing. Every program
+    still answers; the reviewed lines go first and no memory suggestion is extracted."""
+    from .lio_safety_gate import LEAD_KEYS, notice
+    old, found = notice(text)
+    return () if LEAD_KEYS.intersection(old) else found
 
 
 def lead(found, text, locale):

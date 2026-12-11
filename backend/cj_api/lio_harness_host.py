@@ -409,6 +409,11 @@ class HarnessDispatch:
             result = None
         return run, result
 
+    def notices(self, scope):
+        """#3089 step 1: the worker leads with the reviewed lines for what only #3079's patterns find, as the new chain's
+        gate would, for an account the new chain is on for: a turn it declines (a trip edit) still gets them first."""
+        return bool(self._enabled(scope))
+
     def safety_first(self, worker, binding, state, text, original):
         """#3076 (CJ_LIO_SAFETY_FIRST): a message the gate leads on, recognised by the worker before any branch. Only the
         new chain may answer it here (its gate opens the fixed channel with the reviewed lines); the old planning
@@ -424,7 +429,8 @@ class HarnessDispatch:
                 masked = self._mask(text)
             except Exception:
                 masked = None  # a failing mask must not cost the lead: the worker leads (#3078 review 2)
-            if not isinstance(masked, str) or not LEAD_KEYS.intersection(recognise(masked)):
+            # The gate routes on the rules before #3079 alone (#3089 step 1), so the check reads those.
+            if not isinstance(masked, str) or not LEAD_KEYS.intersection(recognise(masked, acute=False)):
                 self._log(binding, 'declined:safety_masked', None)
                 return None
         run, result = self._new_chain(worker, binding, state, text, original)
@@ -530,7 +536,12 @@ class HarnessDispatch:
         shown = show_effect(result.reply.cards)
         if shown is not None:
             run.event('effect_committed', shown)
-        run.event('text_delta', result.reply.text if result.reply.text.strip() else conservative_text(request))
+        reply_text = result.reply.text
+        noticed = result.trace.get('notice_lead')
+        if noticed and getattr(worker, 'lio_notice_led', None) == binding.run_id and reply_text.startswith(noticed.strip()):
+            # #3089 step 1: the worker already wrote these reviewed lines first (CJ_LIO_SAFETY_FIRST); not twice.
+            reply_text = reply_text[len(noticed.strip()):].lstrip('\n')
+        run.event('text_delta', reply_text if reply_text.strip() else conservative_text(request))
         self._record_given(run)
         # As the old answer path ends: the memory extraction of this traveler message is sent before the RUN completes
         # and published after. A fixed program reply (who are you) carries none, as in the old chain. Nor does a turn
@@ -540,7 +551,8 @@ class HarnessDispatch:
                        for call in result.trace.get('calls', ()))
         memory = getattr(worker, 'lio_memory', None)
         publish = (memory.extract(worker, binding) if memory is not None and channel != 'program' and not filtered
-                   and getattr(worker, 'lio_no_memory_extract', None) != binding.run_id else None)
+                   and getattr(worker, 'lio_no_memory_extract', None) != binding.run_id
+                   and not result.trace.get('gate', {}).get('notice') else None)
         run.event('completed')
         if publish is not None:
             publish()

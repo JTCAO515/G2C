@@ -1,0 +1,116 @@
+"""#3089 step 1 (coordinator 1274): what only #3079's patterns find keeps its own route, with the reviewed lines first and no
+memory suggestion; what the rules before #3079 find routes exactly as before."""
+from types import SimpleNamespace
+import unittest
+from unittest import mock
+
+from cj_api import lio_safety_gate
+from cj_api.lio_harness import handle_turn
+from cj_api.lio_harness.gate import safety_gate
+from cj_api.lio_harness.router import route_intent
+from cj_api.lio_harness.testing import ports
+from cj_api.lio_harness.data import TurnState
+from cj_api.lio_safety_gate import LEAD_KEYS, lead, notice, recognise
+
+from test_lio_harness import ask
+import test_lio_harness_host as hosted
+
+# Only #3079's patterns lead on these; each carries a request its own route answers (review 6, 7611502052).
+NOTICED = (
+    '今天太累了 倒在床上就起不来了 明天的行程晚点开始',
+    '爬长城 我快不行了 腿好酸 帮我把下午的行程取消',
+    'my drone fell into the lake, add a shop stop to my trip',
+    '救命 我被蛇咬了',
+    "help, I'm lost and my phone is dead",
+    '我们去年来过这里 朋友刚掉进湖里了',
+    "the driver locked the doors and won't let us out",
+)
+# The rules before #3079 lead on these: the emergency route, as on main.
+OLD_LED = ('签证明天到期，我朋友晕倒了', '有人拿刀威胁我，我签证明天到期', '我不想活了', 'I overstayed my visa by two days, what now?')
+
+
+def without_notice(text):
+    """The route the message gets when #3079's patterns find nothing: its own route."""
+    with mock.patch.object(lio_safety_gate, 'recognise', lambda said, acute=True: recognise(said, acute=False)):
+        request = ask(text)
+        return route_intent(request, TurnState(), safety_gate(request, TurnState())).intent.key
+
+
+class Notice(unittest.TestCase):
+    def test_the_noticed_messages_lead_only_by_the_new_patterns(self):
+        for text in NOTICED:
+            with self.subTest(text):
+                old, found = notice(text)
+                self.assertFalse(LEAD_KEYS.intersection(old))
+                self.assertTrue(found)
+
+    def test_a_noticed_message_keeps_its_route_and_its_first_line_is_the_reviewed_line(self):
+        for text in NOTICED:
+            with self.subTest(text):
+                request = ask(text)
+                gate = safety_gate(request, TurnState())
+                self.assertIsNone(gate.risk)
+                own = without_notice(text)
+                self.assertNotEqual(own, 'emergency')
+                self.assertEqual(route_intent(request, TurnState(), gate).intent.key, own)
+                result = handle_turn(request, ports(['MODEL']))
+                self.assertEqual(result.trace['route']['intent'], own)
+                self.assertEqual(result.trace['gate']['notice'], list(gate.notice))
+                opening = lead(gate.notice, text, request.locale)
+                self.assertTrue(opening)
+                if result.reply is None:
+                    # A trip edit is the old chain's (legacy): declined here, the worker leads (test_worker_safety_notice).
+                    self.assertEqual(result.trace['route']['channel'], 'legacy')
+                    continue
+                self.assertTrue(result.reply.text.startswith(opening + '\n\n'), result.reply.text)
+                self.assertEqual(result.reply.text.split('\n')[0], opening.split('\n')[0])
+
+    def test_what_the_old_rules_lead_on_takes_the_emergency_route_as_before(self):
+        for text in OLD_LED:
+            with self.subTest(text):
+                request = ask(text)
+                gate = safety_gate(request, TurnState())
+                self.assertEqual(gate.risk, 'emergency')
+                self.assertEqual(gate.keys, tuple(key for key in recognise(text, acute=False)))
+                self.assertIn(route_intent(request, TurnState(), gate).intent.key, ('emergency', 'overstay'))
+                self.assertNotIn('notice', handle_turn(request, ports(['MODEL'])).trace['gate'])
+
+    def test_an_ordinary_question_has_no_notice(self):
+        for text in ('故宫值得去吗', 'Any noodle restaurant nearby?', '手机掉进河里了，帮我把明天的行程改成去买手机'):
+            with self.subTest(text):
+                result = handle_turn(ask(text), ports(['MODEL']))
+                self.assertNotIn('notice', result.trace['gate'])
+                self.assertNotIn('notice_lead', result.trace)
+                self.assertIn(result.reply.text if result.reply is not None else None, ('MODEL', None))
+
+
+class Memory(unittest.TestCase):
+    def test_a_noticed_turn_sends_no_memory_extraction_and_an_ordinary_one_does(self):
+        """Coordinator 1270: health, papers and safety are sensitive; no suggestion without consent."""
+        for text, extracted in (("help, I'm lost and my phone is dead", False),
+                                ('What should I wear to a temple?', True)):
+            with self.subTest(text):
+                order = []
+                worker = hosted.Worker(['ok'])
+                worker.lio_memory = SimpleNamespace(extract=lambda worker, binding: order.append('extract') or (lambda: None))
+                hosted.run(text, worker)
+                self.assertEqual(bool(order), extracted)
+                said = ''.join(value.text if hasattr(value, 'text') else str(value)
+                               for kind, value in worker.events if kind == 'text_delta')
+                if not extracted:
+                    self.assertTrue(said.startswith(lead(notice(text)[1], text, 'en')), said)
+
+    def test_the_worker_lead_is_not_written_twice(self):
+        """CJ_LIO_SAFETY_FIRST on: the worker wrote the reviewed lines first; the new chain's reply carries them once."""
+        text = "help, I'm lost and my phone is dead"
+        worker = hosted.Worker(['ok'])
+        worker.lio_notice_led = 'run-1'
+        hosted.run(text, worker)
+        said = ''.join(value.text if hasattr(value, 'text') else str(value)
+                       for kind, value in worker.events if kind == 'text_delta')
+        self.assertNotIn(lead(notice(text)[1], text, 'en').split('\n')[0], said)
+        self.assertIn('ok', said)
+
+
+if __name__ == '__main__':
+    unittest.main()
