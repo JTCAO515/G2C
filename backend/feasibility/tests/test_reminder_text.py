@@ -456,7 +456,9 @@ MISDATED = [
     ('night_unverified', 'en', None, 'You leave Houhai on Dec. 14 at 00:30.' + _EN_UNVERIFIED, False),
     ('night_unverified', 'en', None, 'On 15 Dec you leave Houhai at 00:30 on 14 Dec.' + _EN_UNVERIFIED, False),
     ('night_unverified', 'en', None, 'You leave Houhai on Dec 15, at 00:30.' + _EN_UNVERIFIED, True),
-    ('night_unverified', 'zh', None, '12月14日晚上的行程，你12月15日凌晨 00:30 从后海出发，坐公共交通。' + _ZH_UNVERIFIED, True),
+    # A date standing on its own in the body goes back to the template, even a right one: dates stand only with their
+    # time, as the template writes them.
+    ('night_unverified', 'zh', None, '12月14日晚上的行程，你12月15日凌晨 00:30 从后海出发，坐公共交通。' + _ZH_UNVERIFIED, False),
     ('night_unverified', 'zh', None, '你12月15日 00:30 从后海出发，坐公共交通。' + _ZH_UNVERIFIED, True),
     ('night_short', 'zh', None, '你12月15日凌晨 00:05 从后海出发，末班 12月14日 00:15，留不出 20 分钟的余量。', False),
     ('night_short', 'en', None, 'You leave Houhai at 00:05 on 15 Dec, and the last service is at 00:15 on 14 Dec.', False),
@@ -485,11 +487,26 @@ MISDATED = [
      False),
     ('night_unverified', 'en', None, 'You leave Houhai on 15 Dec at night, at 00:30.' + _EN_UNVERIFIED, False),
     ('night_unverified', 'en', None, 'You leave Houhai on 15 Dec in the evening, at 00:30.' + _EN_UNVERIFIED, False),
-    ('night_unverified', 'en', None, 'On the evening of 14 Dec you leave Houhai at 00:30 on 15 Dec.' + _EN_UNVERIFIED, True),
-    ('line_zh', 'zh', None, '12月14日晚上，你 22:50 从后海出发，1号线末班 23:00，留不出 20 分钟的余量。', True),
+    ('night_unverified', 'en', None, 'On the evening of 14 Dec you leave Houhai at 00:30 on 15 Dec.' + _EN_UNVERIFIED, False),
+    ('line_zh', 'zh', None, '12月14日晚上，你 22:50 从后海出发，1号线末班 23:00，留不出 20 分钟的余量。', False),
+    ('line_zh', 'zh', None, '你12月14日晚上 22:50 从后海出发，1号线末班 23:00，留不出 20 分钟的余量。', True),
     # A date goes with the time next to it, not with one past another time.
     ('night_past', 'zh', None, '你12月15日凌晨 00:30 从后海出发，末班 23:00，那时已经没有车了。', True),
     ('night_past', 'zh', None, '你 00:30 从后海出发，末班 23:00（12月15日），那时已经没有车了。', False),
+    # English with the date first and the place in between (review of 81039d679): the date is not next to its time.
+    ('night_unverified', 'en', None, 'On 14 Dec, you leave Houhai at 00:30 by public transport.' + _EN_UNVERIFIED, False),
+    ('night_unverified', 'en', None, 'On 14 Dec you leave Houhai at 00:30 by public transport.' + _EN_UNVERIFIED, False),
+    ('night_unverified', 'en', None, '14 Dec: you leave Houhai at 00:30 by public transport.' + _EN_UNVERIFIED, False),
+    ('night_unverified', 'en', None, 'On 14 Dec, you will leave Houhai at 00:30.' + _EN_UNVERIFIED, False),
+    ('night_unverified', 'en', None, 'On 2026-12-14, you take public transport and leave Houhai at 00:30.' + _EN_UNVERIFIED,
+     False),
+    ('night_unverified', 'en', None, 'On 14 Dec, you take public transport from Houhai at 00:30.' + _EN_UNVERIFIED, False),
+    ('night_past', 'en', None, 'On 14 Dec, you leave Houhai at 00:30, after the last service at 23:00.', False),
+    ('night_past', 'en', None, 'On 15 Dec, the last service from Houhai is at 23:00, before you leave at 00:30.', False),
+    # Written as the template does, with the right dates: these pass.
+    ('night_past', 'en', None, 'You leave Houhai at 00:30 on 15 Dec. Last train: 23:00.', True),
+    ('night_past', 'zh', None, '末班 23:00，你12月15日凌晨 00:30 才出发。', True),
+    ('night_past', 'en', None, 'You leave Houhai on 15 Dec at 00:30; the last service is at 23:00 on 14 Dec.', True),
 ]
 
 

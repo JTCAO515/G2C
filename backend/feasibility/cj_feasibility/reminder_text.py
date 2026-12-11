@@ -344,57 +344,64 @@ def _true_day(record, clock):
     return day.fromordinal(day.toordinal() + 1) if late else day
 
 
-_MONTH_DOT = re.compile(r'\b(' + '|'.join(MONTHS) + r')\.\s', re.IGNORECASE)
-# A sentence ends at these; an English full stop only before a capital or the end ("a.m. on", "..." do not end it).
-_STOP = re.compile(r'[。！!？?；;\n]|\.(?=\s+[A-Z]|\s*$)')
+_MONTH_DOT = re.compile(r'\b(' + '|'.join(MONTHS) + r')\.\s(?=[0-9])', re.IGNORECASE)  # "Dec. 14" as "Dec 14"
+# What may stand between a date and the time it is written with, as the template writes them: "12月15日凌晨北京时间
+# 00:30", "on 15 Dec, at 00:30", "at 00:30 Beijing time on 15 Dec", "00:30（12月15日）". The time zone is one space.
+_DATE_TO_TIME = r'[\s,，(（]*(?:凌晨|晚上|夜里|当晚|深夜)?[\s,，(（]*(?:at\s+)?'
+_TIME_TO_DATE = r'[\s,，(（]*(?:on\s+)?'
 _EVENING_AFTER = re.compile(r'^\s*(?:的|当天|那天|那个)?\s*(?:晚上|晚间|夜里|夜晚|当晚|深夜)|'
                             r'^[\s,]*(?:(?:in|on|at|during)\s+the\s+|at\s+)?(?:evening|night)\b', re.IGNORECASE)
 _EVENING_BEFORE = re.compile(r'(?:evening|night)(?:\s+of)?\s*$', re.IGNORECASE)
 
 
-def _misdated(text, record):
-    """A last_service time written next to a date it does not fall on (A-3: `day` is the trip day; a departure after
-    midnight and a last service before 04:00 fall on the next date). For each time of the record, the date closest to
-    it in the same sentence, before or after, with at most 20 characters between the two (commas count as the same
-    sentence; "Beijing time" counts as one space), must be its own date. The next date may not be called an evening
-    either."""
+def _misdated(title, body, record):
+    """A last_service text whose dates do not say when its times fall (A-3: `day` is the trip day; a departure after
+    midnight and a last service before 04:00 fall on the next date). Dates may stand only as the template writes them:
+    in the title, the trip day; in the body, each date right next to one of the record's times, with only 凌晨 / 晚上 /
+    北京时间 / at / on / a comma or bracket between, and it must be that time's own date. A date standing on its own in
+    the body, or with any other words before the time, is refused: the text goes back to the template. The next date
+    is not called an evening either."""
     if record['kind'] != 'last_service':
         return False
     facts = record['facts']
     day = date.fromisoformat(facts['day'])
     days = (day, day.fromordinal(day.toordinal() + 1))
-    text = _MONTH_DOT.sub(r'\1 ', _fold(text))
-    for spare in _SPARE:  # one space: the time zone takes no room, and keeps a date and a time apart
-        text = text.replace(spare, ' ')
-    spans = []
-    for d in days:
-        tokens, _ = _allowed_tokens({'kind': 'closed_day', 'day': d.isoformat(), 'facts': {}})
-        for token in tokens:
-            for m in re.finditer(r'(?<![0-9])' + re.escape(_fold(token)) + r'(?![0-9])', text, re.IGNORECASE):
-                spans.append((m.start(), m.end(), d))
     clocks = [c for c in (facts.get('planned_departure'), facts.get('last_departure'))
               if type(c) is str and _CLOCK.fullmatch(c)]
-    pattern = {c: f'(?<![0-9])(?:{c[:2]}|{int(c[:2])}):{c[3:]}(?![0-9])' for c in clocks}
-    times = [(m.start(), m.end()) for c in clocks for m in re.finditer(pattern[c], text)]
-    for clock in clocks:
-        true = _true_day(record, clock)
-        for m in re.finditer(pattern[clock], text):
-            stops_before = [s.end() for s in _STOP.finditer(text, 0, m.start())]
-            low = stops_before[-1] if stops_before else 0
-            after_stop = _STOP.search(text, m.end())
-            high = after_stop.start() if after_stop else len(text)
-            # The gap is counted between the time and the date's near end, whatever the date's own length.
-            # A date with another time of the record between it and this time is that time's date, not this one's.
-            before = [sp for sp in spans if low <= sp[0] and sp[1] <= m.start() and m.start() - sp[1] <= 20
-                      and not any(sp[1] <= t0 and t1 <= m.start() for t0, t1 in times)]
-            after = [sp for sp in spans if m.end() <= sp[0] and sp[1] <= high and sp[0] - m.end() <= 20
-                     and not any(m.end() <= t0 and t1 <= sp[0] for t0, t1 in times)]
-            # The date closest to the time on either side (both when equally close) is the one it is read with.
-            near = [(m.start() - sp[1], sp) for sp in before] + [(sp[0] - m.end(), sp) for sp in after]
-            if near and any(sp[2] != true for gap, sp in near if gap == min(g for g, _ in near)):
-                return True
+    clock = {c: f'(?<![0-9])(?:{c[:2]}|{int(c[:2])}):{c[3:]}(?![0-9])' for c in clocks}
+
+    def norm(text):
+        text = _MONTH_DOT.sub(r'\1 ', _fold(text))
+        for spare in _SPARE:
+            text = text.replace(spare, ' ')
+        return text
+
+    def dates(text):
+        out = []
+        for d in days:
+            tokens, _ = _allowed_tokens({'kind': 'closed_day', 'day': d.isoformat(), 'facts': {}})
+            for token in tokens:
+                for m in re.finditer(r'(?<![0-9])' + re.escape(_fold(token)) + r'(?![0-9])', text, re.IGNORECASE):
+                    out.append((m.start(), m.end(), d))
+        return out
+
+    def evening(text, spans):
+        return any(d == days[1] and (_EVENING_AFTER.search(text[end:end + 20])
+                                     or _EVENING_BEFORE.search(text[max(0, start - 12):start]))
+                   for start, end, d in spans)
+
+    title, body = norm(title), norm(body)
+    spans = dates(title)
+    if evening(title, spans) or any(d != day for _, _, d in spans):
+        return True
+    spans = dates(body)
+    if evening(body, spans):
+        return True
     for start, end, d in spans:
-        if d == days[1] and (_EVENING_AFTER.search(text[end:end + 20]) or _EVENING_BEFORE.search(text[max(0, start - 12):start])):
+        bound = [c for c in clocks
+                 if re.match(_DATE_TO_TIME + clock[c], body[end:], re.IGNORECASE)
+                 or re.search(clock[c] + _TIME_TO_DATE + '$', body[:start], re.IGNORECASE)]
+        if not bound or any(_true_day(record, c) != d for c in bound):
             return True
     return False
 
@@ -424,7 +431,7 @@ def check(text, record, language, *, name=None, known_names=()):
     left = _strip_allowed(whole, record, name)
     unverified = record['kind'] == 'last_service' and record['facts'].get('last_departure') is None
     if (_DIGITS.search(left) or _ZH_NUMERALS.search(left) or _EN_NUMBERS.search(left)
-            or (unverified and _LAST_CLOCK.search(whole)) or _misdated(text.title + '\n' + text.body, record)):
+            or (unverified and _LAST_CLOCK.search(whole)) or _misdated(text.title, text.body, record)):
         reasons.append('number')
     spared = whole
     for phrase in sorted(set(_allowed_strings(record, name)) | set(_SPARE), key=len, reverse=True):
