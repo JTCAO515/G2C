@@ -276,9 +276,12 @@ def test_runtime_reflection_is_not_asked_either():
     tools.text = ANSWER
     worker = RunWorker(scope='scope', messages=Messages(CRISIS['zh'][0]), runs=runs, provider=None, tools=tools,
                        drafts=Drafts(), lio_original=lambda binding: LioOriginal('zh', None), lio_planning=Planning(()),
-                       runtime_reflection=lambda binding: asked.append(binding.run_id))
-    with patch.dict(os.environ, FIRST):
+                       runtime_reflection=lambda binding: asked.append(binding.run_id) or {'reflection': 'payload'})
+    reflected = []
+    with patch.object(RunWorker, '_reflect_runtime', lambda self, *args: reflected.append(args)), \
+            patch.dict(os.environ, FIRST):
         outcome, = worker.process()
+    assert reflected == []
     # Still asked (its own checks may stop the RUN), but its reflection does not answer.
     assert outcome.status == 'completed' and asked == [BINDING.run_id]
     assert_led(runs.snapshot(BINDING).text, 'zh')
@@ -379,3 +382,14 @@ def test_the_answer_is_told_no_memory_changed_only_under_a_safety_lead():
                 yield from super().answer(worker, binding, inputs, **kwargs)
         run(CRISIS['zh'][0], switch, memory=True, tools=Seeing())
         assert seen in want, switch
+
+
+def test_a_failing_mask_leaves_the_lead_to_the_worker():
+    def broken(text):
+        raise RuntimeError('mask')
+    turned = []
+    harness = host.HarnessDispatch(OldPlanning(), 'database', enabled=lambda scope: True, state=object(), mask=broken)
+    harness._turn = lambda run, text, original: turned.append(text)
+    status, text, _, _ = run(CRISIS['zh'][0], FIRST, planning=harness)
+    assert turned == [] and status == 'completed'
+    assert_led(text, 'zh')
