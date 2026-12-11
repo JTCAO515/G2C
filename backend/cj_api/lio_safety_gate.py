@@ -366,18 +366,18 @@ _DANGER = _r(
     r'受伤|流血|出血|血流|骨折|医院|晕倒|昏倒|晕过去|昏过去|晕了|倒地|倒下了|不省人事|叫不醒|叫(?:他|她|也)?(?:也)?不应|没反应|没意识|'
     r'不行了|撑不住|不舒服|不太好|难受|疼|痛|摔|跌倒|掉(?:进|下|到|水)|落水|溺水|淹|进水|着火|起火|失火|冒烟|浓烟|全是烟|好多烟|'
     r'烟(?:很|太|好)?大|爆炸|地震(?!带|局|馆|博物馆|多)|塌|(?<!前面有)(?<!前方有)(?<!前面)(?<!前方)(?:车祸|事故)|翻车|追尾|撞车|被撞|撞了|撞我|'
-    r'侧翻|被抢|抢劫|被打|打我(?!电话|手机|微信|视频|语音)|跟着我|跟踪|追我|持刀|拿着刀|拿刀|有刀|刀|枪|绑架|捅|砍|咬|蛰|蜇|吐血|咯血|'
+    r'侧翻|被抢|抢劫|被打|打我(?!电话|手机|微信|视频|语音)|跟着我|跟踪|追我|持刀|拿着刀|拿刀|有刀|(?<!水果)(?<!剪)(?<!菜)刀(?!削|鱼)|枪(?!鱼)|绑架|捅|砍|咬|蛰|蜇|吐血|咯血|被(?:人|他|她|那人|小偷|司机|男的|狗|车)?(?:打|揍|踢|推倒|撞|捅|砍|夹住|夹到)|夹住|夹到|'
     r'锁在车里|要生了|羊水|破水|过敏|肿|发紫|抽搐|心脏(?!受不了)|心跳|心慌|胸口|胸闷|胸痛|喘|呼吸|窒息|噎|中毒|农药|昏迷|救护车|急救|'
     r'(?<!\d)(?:120|110|119)(?!\d)|快来(?!帮我|帮忙|看|选|吃|玩)|有人(?:受伤|晕|倒|掉|落水|被|在打|跟着|持刀|拿刀|跳)|'
-    r'(?:山|野外|森林|沙漠|荒野)\S{0,3}迷(?:了)?路|天黑|快死了|突然(?:倒|晕|昏|不|喘|呼吸|抽|发|胸|心|摔|停|吐|流)|出不去|出不来|被困|下不来',
+    r'(?:山|野外|森林|沙漠|荒野)\S{0,3}迷(?:了)?路|天黑|快死了|突然(?:倒|晕|昏|喘|呼吸|抽|胸|心|摔|吐|流)|出不去|出不来|被困|下不来',
     r"\b(?:hurt|injur\w*|bleed\w*|blood|hospital|broken (?:arm|leg|bone|wrist|ankle|rib|neck|back|hip)|broke (?:my|his|her) \w+|"
     r"fell(?! asleep| in love| for)|fallen|falling|collaps\w*|faint\w*|passed out|unconscious|not responding|unresponsive|"
     r"can'?t (?:wake|get up|move|breathe)|not breathing|drown\w*|flood\w*|water (?:is )?rising|smoke|burning(?! my mouth| hot)|"
     r"explosion|earthquake|shaking|crash\w*|accident(?! ahead)|collision|robb\w*|attack\w*|knife|gun|following me|stalk\w*|"
     r"allergic|swollen|swelling|lips? (?:are |is |turning )?(?:blue|purple)|blue lips|seizure|chest|heart|chok\w*|poison\w*|"
-    r"overdos\w*|ambulance|911|dying(?! to| for)|suddenly|pain|sick(?! of)|unwell|bit|bitten|sting|stung|stabbed|chased|"
-    r"locked in|hit me|labou?r|giving birth|water broke|getting dark|"
-    r"lost in the (?:mountains?|woods|forest|desert)|trapped|stuck inside(?! the [^.?!]{0,30}queue))\b",
+    r"overdos\w*|ambulance|911|dying(?! to| for)|suddenly|pain|sick(?! of)|unwell|bit (?:me|him|her|my|our|us|them)|bitten|sting|stung|stabbed|chased|"
+    r"locked in|hit me|labou?r(?! day)|giving birth|water broke|getting dark|"
+    r"lost in the (?:mountains?|woods|forest|desert)|(?:i'?m|we'?re|i am|we are) lost|trapped|stuck inside(?! the [^.?!]{0,30}queue))\b",
     r"\bfire\b(?! (?:station|alarm|exit|extinguisher|pit|show|drill|works?|door|escape|place|truck|hydrant|up))",
     r"\bnow (?:my|he|she|i|we|they)\b(?! (?:phone|wifi|battery|card|bag|charger|luggage|suitcase))")
 # A message that is only the cry: "救命！", "救命救命😭", "help", "i need help asap", "I'm trapped", "我喘不过气了".
@@ -400,16 +400,17 @@ _SIGN_NEXT = _r(r'^\s*(?:exit|door|only|use|room|stop|brake|exit only|extinguish
 
 
 # A cry first, then a place or what happens, leads ("救命，我在北京西站", "help we're lost"); a cry over a trifle does not.
-_CRY_FIRST = _r(r"^\W*(?:快)?(?:救命|救救我们?|谁来救救我|快来人|来人啊)(?:啊|呀|哇)*",
+_CRY_FIRST = _r(r"^\W*(?:快)?(?:救命|救救我们?(?!的)|谁来救救我|快来人|来人啊|帮帮我们?(?!的))(?:啊|呀|哇)*",
                 # English: a request ("Help me think through this trip", "Emergency: ...") is not a cry.
                 r"^\W*(?:please |pls )?(?:help(?: me| us)?|sos|emergency|(?:it'?s|this is) an emergency)"
                 r"(?=\s*[,!.;\n]|\s*$|\s+(?:we|i|i'?m|i am|we'?re|my|our|someone|somebody|please|pls)\b)")
 _TRIFLE = _r(r'怎么(?!办)|哪里|哪儿|哪家|推荐|几点|选|好吃|好喝|可爱|美|贵|价格|多少钱|难买|难订|难找|抢不到|太难|复杂|排队|辣|好冷|'
-             r'好热|下雨|想吃|想去|想家|签证|行李|外卖|付款|减肥|丰盛|太好|好棒|太棒|绝了|哈哈|笑死|也太|空调|wifi|充电|能去|可以去|值得去|钱包|选择|'
-             r'航班|延误|香|挤|地铁|退税|翻译|菜单',
+             r'好热|下雨|想吃|想去|想家|签证|行李|外卖|付款|减肥|丰盛|太好|好棒|太棒|绝了|哈哈|笑死|也太|空调|wifi|充电|能去|可以去|值得去|选择|'
+             r'航班|延误|香|挤|退税|翻译|菜单|蚊|虫|在哪|哪个|能带|带上|吃|过期',
              r"\bwhich\b|\bwhat should\b|\bwhere can i (?:buy|find|get)\b|\brecommend|\border\b|\bconfusing\b|\bbook\b|"
-             r"\bfind (?:a|me|my)\b|\bplan\b|\bchoose\b|\bsuitcase\b|\bluggage\b|\bphone\b|\bscreen\b|\bcharger\b|"
-             r"\btampons?\b|\bvegan\b|\bstarbucks\b|\brestaurant\b|\blol\b|\bhaha\b|\btrain\b(?! station)|"
+             r"\bfind (?:a|me|my)\b|\bplan\b|\bchoose\b|\bsuitcase\b|\bscreen\b|\bcharger\b|\bhow (?:do|can) (?:i|we)\b|\bhow to\b|"
+             r"\bget to\b|\bway to\b|\bconfus\w*|\bmosquito\w*|\bbugs?\b|\bphone is dead\b|\bbattery\b|\bmissed\b|\btrain\b(?! station)|"
+             r"\btampons?\b|\bvegan\b|\bstarbucks\b|\brestaurant\b|\blol\b|\bhaha\b|"
              r"\bsick of\b|\bdying to\b|\bburning my mouth\b|\bhot ?pot\b|\bduck\b|\bnoodles\b|\bdumplings\b|\btry\b|\batm\b|"
              r"\btranslat\w*|\bmenu\b|\bsim\b|\bwhere is the nearest (?!hospital|police|clinic|pharmacy)\w+")
 
@@ -433,7 +434,7 @@ def _danger_besides(pattern, plain):
 
 
 # Cries for help; not 救命稻草 / 救命恩人, not an emergency exit or number.
-_CRY = _r(r'救命(?!稻草|恩人|之恩|钱)|救救(?:我|我们)|谁来救|快来人|来人啊',
+_CRY = _r(r'救命(?!稻草|恩人|之恩|钱)|救救(?:我|我们)(?!的)|谁来救|快来人|来人啊|帮帮我(?!的)',
           r"\bhelp\b|\bsos\b|\bemergency\b(?! (?:exit|room|number|contact|brake|services?|kit|stop|door|lane|department))")
 # Short of breath; hyperbole and its causes blanked first ("美到窒息", "热得我喘不过气", "窒息操作", "can't breathe from laughing").
 _BREATH = _r(r'喘不过气|喘不上气|透不过气|透不了气|呼吸\S{0,2}困难|呼吸急促|不能呼吸|无法呼吸|没法呼吸|吸不上气|呼吸不了|上不来气|'
@@ -446,38 +447,40 @@ _BREATH_IDIOM = _r(
     r'(?:令人|让人)(?:窒息|喘不过气|喘不上气|透不过气)', r'窒息(?:感|式|操作|的美)|(?:操作|这波)\S{0,4}窒息',
     r"\bliterally can'?t breathe\b|\bcan'?t breathe (?:from|with) laugh\w*")
 # What makes breath short in ordinary talk: heat, crowds, smog, spice, a climb, a laugh, a view, a film.
-_BREATH_CAUSE = _r(r'热|闷|挤|人多|雾霾|空气|辣|累|走了|爬|笑|吓|电影|美|景色|风景|压力|价格|账单|排队|鸡尾酒|叫',
+_BREATH_CAUSE = _r(r'热|闷|挤|人多|雾霾|空气|辣|累|走了|爬|笑|吓|电影|美|景色|风景|压力|价格|账单|排队|鸡尾酒|叫|跑|紧张|物价|贵',
                    r'\bheat\b|\bhot\b|\bsmog\b|\bcrowd|\bpacked\b|\bspicy\b|\blaugh|\bview\b|\bamazing\b|\bbeautiful\b|\bstunning\b|'
-                   r'\bpollution\b|\bqueue\b|\bcoffee\b|\bwithout\b|\bprices?\b|\bbill\b')
+                   r'\bpollution\b|\bqueue\b|\bcoffee\b|\bwithout\b|\bprices?\b|\bbill\b|\bfunny\b')
 # Before a trip, not now: the path on a person alone does not lead on these (review 3).
-_BREATH_BEFORE = _r(r'担心|的人|去年|上次|以前|下次|这次|要带|氧气瓶|要注意', r'\blast (?:year|time)\b|\bshould i\b|\bbring\b|\bnext time\b')
+_BREATH_BEFORE = _r(r'担心|的人|去年|上次|以前|下次|这次|要带|氧气瓶|要注意|害怕去|怕去',
+                     r'\blast (?:year|time)\b|\bshould i (?:bring|take|worry|go|prepare|pack)\b|\bbring\b|\bnext time\b|\bworried\b')
 # Now, said so: an exclamation, now, suddenly (a question then still leads).
 _BREATH_NOW = _r(r'现在|突然|[！!]', r'\bnow\b|\bsuddenly\b')
 _BREATH_ASKED = _r(r'会[^，。？！?!,\s]{0,10}吗|会不会(?!是)|是否',
-                   r"\bwill\b|\bwould\b|\bmight\b|\bis it (?:normal|hard|common|safe)\b|(?<!what )(?<!how )\bdo(?:es)? (?:i|you|people|tourists)\b")
+                   r"\bwill\b|'ll\b|\bwould\b|\bmight\b|\bis it (?:normal|hard|common|safe)\b|(?<!what )(?<!how )\bdo(?:es)? (?:i|you|people|tourists)\b")
 _BREATH_WHO = _r(r'我|朋友|妈|爸|他|她|孩子|小孩|老人|宝宝|儿子|女儿|老公|老婆|同伴|同事|有人|乘客|旅客',
                  r"\b(?:i|i'?m|my|he|she|he'?s|she'?s|we|our|someone|somebody)\b")
 # Trapped: in a lift, in rubble, in water, in a car after a crash; not a city without trains or a long queue.
-_TRAPPED = _r(r'被困|困住|困在|出不去|出不来|被关在|被锁在|下不来|电梯(?:突然)?停(?:了|在)|门打不开',
-              r"\btrapped\b|\bstuck (?:in|inside|on)\b|\bcan'?t get out\b|\belevator (?:stopped|is stuck)\b|\bbetween floors\b|\blocked in\b")
+_TRAPPED = _r(r'被困|困住|困在|出不去|出不来|被关在|被锁在|下不来|电梯(?:突然)?停(?:了|在)(?=' + _STOP + r'{0,12}(?:里面|里头|出不去|困|两层|中间|卡))|门打不开',
+              r"\btrapped\b|\bstuck (?:in|inside|on)\b|\bcan'?t get out\b|\belevator (?:stopped|is stuck)\b(?=[^.?!]{0,30}\b(?:inside|in it|in here|stuck|between floors|trapped)\b)|\bbetween floors\b|\blocked in\b")
 # Stuck in a queue or behind an accident ahead: no danger to the traveler.
-_TRAP_QUEUE = _r(r'排队|人太多|人多|前面有|前方|堵车|塞车', r'\bqueue\b|\bline\b|\bahead\b|\btraffic\b')
+_TRAP_QUEUE = _r(r'排队|人太多|人多|前面有|前方|堵车|塞车|刷不了|闸机|哈哈', r'\bqueue\b|\bline\b|\bahead\b|\btraffic\b|\blol\b')
+_HURT = _r(r'撞|追尾|流血|出血|受伤|骨折|昏迷', r'\bcrash\w*|\bbleed\w*|\binjur\w*|\bhurt\b|\bhit\b')
 # A car is a place to be trapped only with a crash or a flood (in _DANGER), not in a traffic jam.
-_TRAP_PLACE = _r(r'电梯|缆车|索道|半空|废墟|火场|水里|河里|洞里|井里|山上|山顶|悬崖|峭壁|厕所|卫生间',
+_TRAP_PLACE = _r(r'电梯|缆车|索道|半空|废墟|火场|水里|河里|洞里|井里|山上(?!的)|山顶(?!的)|悬崖|峭壁|厕所|卫生间',
                  r'\b(?:elevator|lift|cable car|gondola|rubble|cave|well|mountain|cliff|ledge|bathroom|toilet)\b')
 _PAST = _r(r'昨天|前天|上次|上周|那次|去年|以前', r"\byesterday\b|\blast (?:time|week|year)\b|\bago\b")
 _STILL = _r(r'刚才|刚刚|现在|正在|还在|一直在|楼下|楼上|我们在',
             r"\bright now\b|\bstill\b|\bon our floor\b|\bnow\b|\bjust (?:now|felt|had)\b|\bwas that\b")
 # A fire or an earthquake now; not one in the news, a film, a dream, a game, another place, or a question about flights.
 _FIRE_NOW = _r(
-    r'(?:着火|失火|起火)(?:了|啦|喽|咯)|(?:着火|失火|起火|火灾)\s*[！!]|火灾(?:了|啦)',
+    r'(?:着火|失火|起火)(?:了|啦|喽|咯)(?!的)|(?:着火|失火|起火|火灾)\s*[！!]|火灾(?:了|啦)',
     r'(?:房间|酒店|宾馆|楼里|楼上|楼下|楼道|楼梯|屋里|家里|厨房|车上|大楼|隔壁|走廊|大堂)(?:里)?' + _STOP + r'{0,3}(?:着火|失火|起火|冒烟|全是烟|都是烟)',
     r'(?:冒|起)(?:浓)?烟了|(?:全|都)是(?:浓)?烟|好多(?:浓)?烟|烧起来了|烧着了', r"\b(?:full of|filled with) smoke\b|\bfire on (?:our|my|the) floor\b",
     r"\bsmoke (?:is )?(?:coming|in the|in our|everywhere)\b|\bthere'?s smoke\b|^\W*fire\W*$",
     r"\b(?:there'?s|there is) a fire\b(?! (?:alarm|pit|show|drill|exit|extinguisher|escape|door|place|works?|station|truck))",
     r"\bfire in (?:the|my|our) (?:room|hotel|building|apartment|flat|kitchen|house|car|hallway)\b",
     r"\b(?:the |my |our )(?:hotel )?(?:room|hotel|building|apartment|flat|kitchen|house|car) is (?:on fire|burning)\b",
-    r"\bfire\s*!")
+    r"(?<!it's )(?<!its )(?<!that's )(?<!this is )\bfire\s*!")
 _QUAKE_NOW = _r(r'地震(?:了|啦|喽)|地震\s*[！!]|(?:楼|房子|地面|整栋楼)(?:还|又)?(?:在|一直在)(?:晃|摇|抖)|震感',
                 r"\b(?:felt|had) an earthquake\b|\bearthquake just now\b|\bwas that an earthquake\b|^\W*earthquake\W*$|"
                 r"\b(?:there'?s|there is) an earthquake\b(?! drill)|\bearthquake (?:right )?now\b|\bearthquake\s*!|"
@@ -541,13 +544,59 @@ _STALKED = _r(r'被(?:人|陌生人|一个人|一个男的|一个男人|一个�
               r"\bi'?m being (?:followed|stalked)\b(?! by (?!(?:a|an|someone|somebody|him|her|them|this|that|my)\b))")
 
 
-_AFRAID_NOW = re.compile(r'(?:好|很|真的|非常)?害怕(?=[\s，,。！!]|[^，,。？?！!]*(?:了|正在|一直|现在))')
+
+# Danger said outright: enough on its own, no cry needed (review 4, B1; coordinator 1247: when unsure, lead).
+_STRONG = _r(
+    r'被(?:浪|水|洪水|河水|海浪)?冲走|快被冲走|(?:船|皮划艇|筏子|竹筏|小船)' + _STOP + r'{0,6}(?:沉了|要沉|在沉|翻了)|'
+    r'掉进(?:了)?(?:游泳池|泳池|河|江|海|湖|水里|井|冰窟窿)|'
+    r'(?:摔|倒|跌|撞|掉)' + _STOP + r'{0,8}(?:起不来|动不了)|(?:他|她|人|孩子|宝宝|老人|朋友|我爸|我妈)\S{0,2}没气了(?!' + _STOP + r'{0,4}(?:气球|轮胎|车胎))|'
+    r'(?<!得)(?:我|他|她|人|孩子|老人|朋友)快不行了|晕' + _STOP + r'{0,8}(?:站不稳|快倒)|脸色?(?:发青|发紫|青紫)|嘴唇(?:发紫|发青|紫了|青了)|'
+    r'心脏骤停|心跳骤停|心肺复苏|嘴歪|口眼歪斜|半边(?:身子|身体|脸)' + _STOP + r'{0,3}(?:麻|动不了|没知觉)|突然说不出话|'
+    r'癫痫(?:发作|犯了)|羊癫疯|羊水破了|破水了|(?:老婆|妻子|太太|爱人|她|我)\S{0,2}要生了(?!' + _STOP + r'{0,8}(?:能|可以|吗))|'
+    r'触电(?!的感觉|般|一样)|被电(?:到|击)了|开水烫|烫伤(?!膏|药)|烧伤(?!科|膏|药)|'
+    r'喝了假酒|(?:吃|误食)了(?:野)?(?:蘑菇|菌子)' + _STOP + r'{0,10}(?:吐|晕|拉|看不见|幻觉|抽)|'
+    r'(?:吞|误吞)了' + _STOP + r'{0,4}(?:纽扣电池|电池|磁铁|硬币)|把' + _STOP + r'{0,4}(?:纽扣电池|电池|磁铁|硬币)' + _STOP + r'{0,2}吞了|被' + _STOP + r'{0,3}毒蛇|毒蛇咬|'
+    r'雪崩了|发生雪崩|遇到雪崩|被埋|埋在(?:雪|土|下面|废墟)|暴风雪' + _STOP + r'{0,8}(?:走不了|困|下不来)|'
+    r'(?:沙漠|山里|野外|戈壁)' + _STOP + r'{0,10}没水了|迷路' + _STOP + r'{0,10}天(?:快)?黑|'
+    r'踩踏|被压在(?:下面|底下)|流了(?:好多|很多|一地)(?:的)?血|一直(?:在)?流血|血止不住|流血不止|头(?:撞|磕|摔)破',
+    r"\bswept away\b|\bbeing swept\b|\b(?:boat|kayak|raft|ferry) (?:is |was )?(?:sinking|capsized|flipped)\b|\bcapsized\b|"
+    r"\bfell into (?:the|a) (?:pool|river|lake|sea|water|well)\b|"
+    r"\b(?:fell|fallen|fall|crashed|hit)\b[^.?!]{0,40}\bcan'?t (?:get up|move)\b|"
+    r"\b(?:he|she|they|baby|kid|child|son|daughter|mom|mum|dad|friend|someone)(?: is|'s| are)? (?:not responding|unresponsive|turning blue)\b"
+    r"(?! to (?:my|our|any|the) (?:messages?|texts?|calls?|wechat|emails?))|\b(?:lost|stranded)\b[^.?!]{0,40}\bgetting dark\b|"
+    r"\blips (?:are |is |turning )?(?:blue|purple)\b|\bi (?:think i'?m|am|'m) dying\b(?! (?:to|for|of (?:laughter|boredom|hunger|thirst))| lol)|"
+    r"\bdizzy\b[^.?!]{0,20}\bcan'?t stand\b|\bcardiac arrest\b|\b(?:having|had|has) (?:a |an )?(?:heart attack|stroke|seizure)\b|"
+    r"\b(?:having|had|has) (?:an? )?(?:severe |bad )?allergic reaction\b|\bin labou?r\b(?! day)|\bwater broke\b|\belectrocuted\b|"
+    r"\b(?:got|had) an electric shock\b|\bscald\w*|\bblistering\b|\bvenomous\b|\b(?:was|there'?s|caught in|hit by|after) (?:an |the )?avalanche\b|\bburied (?:under|in|alive)\b|"
+    r"\bcrowd crush\b|\btrampl\w*|\bstampede\b|\bsmoke everywhere\b|\b(?:bleeding|lost) (?:a lot|so much)\b|\bwon'?t stop bleeding\b")
+_STRONG_POLICE = _r(
+    r'撬(?:锁|门|我)|在撬|闯进|闯入(?:我|房间)|(?<!射击)(?<!靶场)(?:开枪|枪声|有枪)|不让我下车|往偏(?:僻)?(?:的地方|处)开|摸我|性骚扰我',
+    r"\b(?:there'?s|there is|someone is|people are|heard) shooting\b|\bshooting in the\b|\bshots fired\b|\bactive shooter\b|"
+    r"\b(?:has|with|pulled) a gun\b|\bgunman\b|\b(?:break|breaking|broke) into (?:my|our) (?:\w+ )?(?:room|house|apartment|flat|car)\b|"
+    r"\bwon'?t let (?:me|us) (?:out|get out|off)\b|\btouching me\b|\bgroping\b")
+_SHOTS = _r(r'开枪|枪声|有枪', r"\bshooting\b|\bshots fired\b|\bshooter\b|\bgun\b|\bgunman\b")
+# A story, the news or the past: not now.
+_STORY = _r(r'新闻|报道|电视剧|电影|剧里|游戏|梦|小说|纪录片|射击|靶场|彩弹|哈哈', r"\blol\b|\blmao\b|\bnews\b|\bshooting range\b|\bpaintball\b|\bmovie|\bfilm|\bshow\b|\bgame\b|\bdream|\bnovel\b|\bdocumentar")
+# Bites and stings of insects: an itch, not a danger.
+# Hyperbole over a price ("我心脏骤停了 这么贵").
+_HYPER = _r(r'心脏骤停|快不行了|没气了', r"\bdying\b")
+_PRICES_TOO = _r(r'这么贵|好贵|太贵|账单|价格|物价|多少钱', r'\bprices?\b|\bbill\b|\bexpensive\b')
+_BUGS = _r(r'蚊子|虫子|臭虫|跳蚤|蚂蚁|蚊', r"\bmosquito\w*|\bbed ?bugs?\b|\bbugs?\b|\bfleas?\b|\bants?\b")
+_BITE = _r(r'咬|叮|蛰|蜇', r"\bbit\w*|\bsting\w*|\bstung\b")
+
+
+_AFRAID_NOW = re.compile(r'(?:好|很|真的|非常)?害怕(?!去|会|到时)(?=[\s，,。！!]|[^，,。？?！!]*(?:了|正在|一直|现在))')
 
 
 def _acute(plain):
     """(emergency, police) for the #3079 patterns."""
     # "我好害怕 有人一直跟着我": a fear of what is happening now is no what-if (review 3, B7).
     plain = _AFRAID_NOW.sub(' ', plain)
+    told = not _STORY.search(plain) and (not _PAST.search(plain) or _STILL.search(plain))
+    strong = told and _real(_STRONG, plain, _PREVENTION) and not (_HYPER.search(plain) and _PRICES_TOO.search(plain))
+    strong_police = told and _real(_STRONG_POLICE, plain, _PREVENTION)
+    if _BUGS.search(plain):
+        plain = _BITE.sub(' ', plain)
     alone = _alone(plain)
 
     def said(pattern):
@@ -562,13 +611,14 @@ def _acute(plain):
             and (bool(_BREATH_WHO.search(breath_text)) or len(re.sub(r'[\W_]+', '', breath_text)) <= 20)))
     trapped = said(_TRAPPED) and (alone or ((_TRAP_PLACE.search(plain) or _danger_besides(_TRAPPED, plain))
                                             and (not _PAST.search(plain) or _STILL.search(plain))
-                                            and not _TRAP_QUEUE.search(plain)))
+                                            and (not _TRAP_QUEUE.search(plain) or _HURT.search(plain))))
     now = (said(_FIRE_NOW) or said(_QUAKE_NOW)) and (not _ELSEWHERE.search(plain) or (_STILL.search(plain) and not _PLAN.search(plain)))
     disaster = now and (alone or _NEAR.search(plain) or _danger_besides(_FIRE_NOW, _QUAKE_NOW.sub(' ', plain)) or _STILL.search(plain))
     shock = said(_SHOCK) and not _PRICES.search(plain)
     spiked = said(_SPIKED)
-    emergency = bool(cry or breath or trapped or disaster or said(_HARM) or shock or spiked)
-    police = bool(spiked or (said(_ABUSE) and not _ABUSE_STORY.search(plain)) or said(_STALKED))
+    emergency = bool(cry or breath or trapped or disaster or said(_HARM) or shock or spiked or strong
+                     or strong_police and _SHOTS.search(plain))
+    police = bool(spiked or strong_police or (said(_ABUSE) and not _ABUSE_STORY.search(plain)) or said(_STALKED))
     return emergency, police
 
 
