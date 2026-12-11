@@ -119,6 +119,17 @@ class IgnoreCommandTests(unittest.TestCase):
     def test_single_commit_history_builds(self):
         self.assertBuilds()
 
+    def test_redeploying_the_same_commit_builds(self):
+        """A redeploy of the deployed commit (to pick up changed environment variables) must build: the previous
+        deployment's SHA is HEAD, so the diff is empty and would skip it (dpl_37HsHonVsWUrRxvZVAYECDHc6p1C)."""
+        self.repo.merge([('backend/app.py', 'x')])
+        head = self.repo.git('rev-parse', 'HEAD')
+        self.assertBuilds(previous=head)
+        self.assertBuilds(env='preview', previous=head)
+        previous = head
+        self.repo.merge([('docs/a.md', 'y')])
+        self.assertSkips(previous=previous)  # a later commit without web/ changes still skips
+
 
 if __name__ == '__main__':
     unittest.main()
