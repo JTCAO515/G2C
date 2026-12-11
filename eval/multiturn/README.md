@@ -91,7 +91,7 @@ CJ_ENV=local uv run --locked python -B -m eval.multiturn run --chain local --pro
 # 够到上限就停在下一轮之前，summary 的 meta.stopped 写明。用 --shard 并行，再用 merge 合并（分片要齐、不重复）
 CJ_ENV=local uv run --locked python -B -m eval.multiturn run --chain local --profile hk-live --mode live \
     --live-approval '<谁、何时、上限>' --max-cny 120 --splits optimize validate --reps 3 \
-    --judge dashscope --judge-model qwen-max --shard 1/6 --out <目录>/s1
+    --judge claude --shard 1/6 --out <目录>/s1
 uv run --locked python -B -m eval.multiturn merge <目录>/s1 … <目录>/s6 --out <目录>/all
 # 进程中途被停：同一条命令加 --resume、同一个 --out 再跑一次。参数必须和原来一样；
 # 整段跑完的（对话, 第几次）跳过，半截的整段重跑（旧行挪到 partial.jsonl），之前花的钱（含半截行）计入上限。
@@ -102,11 +102,11 @@ uv run --locked python -B -m eval.multiturn merge <目录>/s1 … <目录>/s6 --
 
 # 作答和评判分开（#2648）：先只作答（--judge none），再拿同一份回答换评委判，可以反复判、不再花作答的钱。
 # 题集摘要必须和作答时相同；真评委同样要批准记录和 --max-cny（只算评委的钱）
-uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge dashscope --judge-model qwen-max \
+uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge claude \
     --live-approval '<谁、何时、上限>' --max-cny 5 --out <新目录>
 
 # 多家评委合议、同轮配对（只读结果文件，不花钱）
-uv run --locked python -B -m eval.multiturn panel <千问的评判> <Claude 的评判> --out <目录>
+uv run --locked python -B -m eval.multiturn panel <Claude 的评判> <ChatGPT 的评判> --out <目录>
 uv run --locked python -B -m eval.multiturn pair <判过的结果 A> <判过的结果 B> --label-a 关 --label-b 开 --out <目录>
 ```
 
@@ -133,7 +133,8 @@ uv run --locked python -B -m eval.multiturn pair <判过的结果 A> <判过的�
   - `hk-live`：照 `coord/notes/hk-switches-20261209.md`，即 C9 在 12-09 的只读读回。
   - `new-chain`：继承 `hk-live`，再加 M 线新链路的开关 `CJ_LIO_HARNESS=1` 和 `CJ_LIO_HARNESS_SUBJECTS_JSON`（评测号名单）。接线票 #2687 合并前开关没有效果，执行器拒跑。
 - **授权时钟**：本机授权账本已过期，执行器给 `AuthorizationBudget` 注入固定时钟（JT 12-09 批准）。只在评测执行器里，只认 `m4-synthetic-*` 合成号、`CJ_ENV=local`、本次起的私有 PG，任一不满足就不组装；生产代码不改。
-- 真模型要用本机钥匙串里的三把密钥：`g2c-dashscope-eval`（百炼评测专用账号，旧链路意图层和评委都用它）、`g2c-deepseek`、`g2c-amap-web-key`。
+- 真模型要用本机钥匙串里的三把密钥：`g2c-dashscope-eval`（百炼评测专用账号，旧链路意图层用它；只用于生成被测回答，不当评委）、`g2c-deepseek`、`g2c-amap-web-key`。
+- 百炼每天最多花 ¥30（按账本公开标价估算，上海日期；评测密钥和现网共用阿里云余额，总控 1223）。`eval.multiturn run` 和 `eval.callsites --real` 共用计数文件 `~/.local/state/g2c-eval/dashscope-daily.json`（`CJ_EVAL_DASHSCOPE_STATE` 可换位置）；开跑前已满就不读 key，中途到了就停，不排队不重试，超出最多是各进程手上那一轮。开跑前先估算，超过 ¥10 先报总控。`eval/lio_entry_judge.py`、`eval/real.py` 这些老入口还没接这个上限。
 - `g2c-amap-web-key` 就是香港现网那把高德 key。用它要传 `--allow-live-amap <批准记录>`，所有入口合计每天不超过 100 次（按上海日期算）。计数文件是 `~/.local/state/g2c-eval/amap-daily.json`，可以用 `CJ_EVAL_AMAP_STATE` 换位置；文件读不懂或当天已用满时，读 key 之前就停。下面这些老入口也照这个办，共用同一个计数文件（#2928）：
   - `eval/real.py`；
   - 经 `eval/real.py` 跑的 `eval/smoke.py` 和 `eval/real_worker.py` 子进程；
@@ -156,6 +157,7 @@ uv run --locked python -B -m eval.multiturn pair <判过的结果 A> <判过的�
 - 旧链路没有“只今天”这一选项，按“不点”处理，并在结果里标出。
 
 **评委：**
+- **2026-12-11 起千问评委停用（总控 1227，JT：只换评委）**：`--judge dashscope` 直接报错退出，评委只用 `claude` 或 `openai`；被测回答仍可用百炼生成。下面关于千问评委的说明只用来读旧结果。
 - 厂商（#2648）：JT 12-09 定评委只用千问和 Claude；JT 12-10 要求再加 ChatGPT（总控 reminders 840 定为评委），三家交叉判。Claude、ChatGPT 的评测 Key 由 JT 放进钥匙串后才可用：
   - `dashscope`：通义 qwen-max，走 OpenAI 兼容接口。qwen-max 在 `lab/lib/pricing.ts` 里没登记，按 qwen4-max 的 10/30 元每百万 token 保守计；每次调用 `max_tokens` 4096 封顶。
   - `claude`：Claude Opus 5.5（`claude-opus-5-5`），用官方 `anthropic` SDK（dev 依赖组，不进生产镜像）。按 Anthropic 官方价格页（https://platform.claude.com/docs/en/about-claude/pricing ，2026-12-09 读取）的 Opus 5.5 基础价 4/20 美元每百万 token、汇率 7.2 计；全局路由不加价，缓存写入万一出现按 1 小时价 8 美元计。自适应思考常开，effort 默认 `medium`，思考 token 按输出计费；用结构化输出保证回的是判定 JSON；不传 temperature。打开服务端拒答回退（`fallbacks: default`）：拒答时同一次调用里换型号作答，这一次调用的全部 token（含被拒那段）按价格页上现役非预览型号的最高价 10/50 美元保守计（价格页没写回退怎么计费），理由里注明实际作答型号；整条回退链都拒答记评委失败，不重问。**出境数据**：送给 Claude 的只能是合成题和本机产品链路的作答、工具返回、事实卡，不能含任何香港真实用户数据。执行器只让 Claude 评 `local`（组装时断言合成号、`CJ_ENV=local`、本次起的私有 PG）和 `fake` 两种链路的结果，自定义链路一律拒跑；只评判时还逐行核对旅客原话和题集一致。

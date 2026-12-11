@@ -4,6 +4,7 @@
 用开关接入（见 ``profiles/``），也可以用 ``--chain module:factory`` 接任意实现。
 """
 from dataclasses import asdict, dataclass, field
+from contextlib import contextmanager
 from decimal import Decimal
 import json
 import re
@@ -228,8 +229,10 @@ def row_cost(row):
 
 
 def run(chain, judge, dialogues, *, reps, out_dir, on_row=None, max_cny=None, skip=frozenset(),
-        prior_cny=Decimal('0'), prior_dearest=Decimal('0')):
-    """max_cny：硬费用上限（作答加评委）。已花的钱加上目前最贵一轮的花费够到上限，就不再开始下一轮。
+        prior_cny=Decimal('0'), prior_dearest=Decimal('0'), daily=None):
+    """daily：百炼日上限（dashscope_budget.RunGuard），每轮开始前和收尾时调用，返回原因就停。
+
+    max_cny：硬费用上限（作答加评委）。已花的钱加上目前最贵一轮的花费够到上限，就不再开始下一轮。
 
     续跑：skip 是已经跑完的 (对话 id, 第几次)，不再跑；prior_cny 是之前几次运行已花的钱，计入上限；
     prior_dearest 是之前最贵一轮的花费，续跑后的第一轮也按它留余量。
@@ -250,6 +253,10 @@ def run(chain, judge, dialogues, *, reps, out_dir, on_row=None, max_cny=None, sk
             with (out_dir / REJECTED_FILE).open('a') as stream:  # 续跑时这些段整段重跑
                 stream.writelines(json.dumps({'dialogue': d, 'rep': r}) + '\n' for d, r in all_rows.rejected)
             return True
+        reason = daily() if daily is not None else None
+        if reason:
+            all_rows.stopped = reason
+            return True
         if max_cny is None:
             return False
         spent = sum((row_cost(r) for r in seen), Decimal('0'))
@@ -264,7 +271,7 @@ def run(chain, judge, dialogues, *, reps, out_dir, on_row=None, max_cny=None, sk
             return True
         return False
 
-    with results.open('a') as stream:
+    with results.open('a') as stream, _final(daily):
         for dialogue in dialogues:
             for rep in range(1, reps + 1):
                 if (dialogue['id'], rep) in skip:
@@ -280,6 +287,16 @@ def run(chain, judge, dialogues, *, reps, out_dir, on_row=None, max_cny=None, sk
                 if all_rows.stopped:
                     return all_rows
     return all_rows
+
+
+@contextmanager
+def _final(daily):
+    """最后一轮的花费也要记进当天，中途出错同样记。"""
+    try:
+        yield
+    finally:
+        if daily is not None:
+            daily()
 
 
 def judge_ledger(rows, model):
