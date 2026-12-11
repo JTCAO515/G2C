@@ -1052,6 +1052,15 @@ def group_roadbook_cache():
 GROUPS.update(roadbook_cache=group_roadbook_cache)
 
 
+def group_lio_turn_trace():
+    # #2646: 0069 RUN trace: PgSink writes via LocalDatabase, RLS/column grants, read-only views, retention, erasure, down.
+    return _fresh_runtime_check('lio_turn_trace',55896,'cj2646_trace',
+        f'/tmp/cj2646-trace-{os.getpid()}','backend/trace/tests/trace_pg.py')
+
+
+GROUPS.update(lio_turn_trace=group_lio_turn_trace)
+
+
 def group_multiturn_local():
     """#2647: multi-turn regression executor against the local product chain, fixture model only."""
     return script('eval/multiturn/tests/local_chain_pg.py')
