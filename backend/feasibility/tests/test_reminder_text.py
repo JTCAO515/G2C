@@ -426,35 +426,57 @@ def test_a_leg_past_midnight_is_written_on_the_date_it_leaves():
         assert (record['facts']['day'], record['expires_at'][:10]) == ('2026-12-14', '2026-12-15')
         leaves = record['facts']['planned_departure']
         zh, en = worded(record, 'zh', now), worded(record, 'en', now)
-        assert f'12月15日凌晨北京时间 {leaves}' in zh.body and f'12月14日北京时间 {leaves}' not in zh.body
+        assert f'12月15日凌晨北京时间 {leaves} 从后海' in zh.body and f'12月14日北京时间 {leaves}' not in zh.body
         assert f'at {leaves} Beijing time on 15 Dec' in en.body and '14 Dec,' not in en.body
     same_day = worded(records['unverified'], 'zh', now)
     assert '12月14日北京时间 22:30' in same_day.body and '凌晨' not in same_day.body
 
 
-def test_a_written_text_may_not_put_a_night_leg_on_the_trip_day():
-    """The check refuses the trip day's date next to a past-midnight departure, either way round, in both languages;
-    the trip day elsewhere in the text and the right date are fine."""
+_ZH_UNVERIFIED = '末班时间我们没有核实，请出发前自己确认。'
+_EN_UNVERIFIED = ' We have not verified the last service.'
+# (record, language, title or None for the template's, body, passes). night_past: leaves 00:30 on 15 Dec, last
+# service 23:00 on 14 Dec; night_short: leaves 00:05 on 15 Dec, last service 00:15 on 15 Dec.
+MISDATED = [
+    ('night_past', 'zh', None, '你12月15日凌晨 00:30 从后海出发，末班 12月15日 23:00，那时已经没有车了。', False),
+    ('night_past', 'en', None, 'You leave Houhai at 00:30 on 15 Dec, and the last service is at 23:00 on 15 Dec.', False),
+    ('night_past', 'zh', '12月15日晚上出发时末班已过', '你12月15日凌晨 00:30 从后海出发，末班 23:00，那时已经没有车了。', False),
+    ('night_past', 'en', '15 Dec evening: you leave after the last service',
+     'You leave Houhai at 00:30 on 15 Dec, and the last service is at 23:00.', False),
+    ('night_past', 'en', 'Evening of 15 Dec: you leave after the last service',
+     'You leave Houhai at 00:30 on 15 Dec, and the last service is at 23:00.', False),
+    ('night_past', 'zh', None, '你12月15日凌晨 00:30 从后海出发，末班 12月14日 23:00，那时已经没有车了。', True),
+    ('night_past', 'en', None, 'You leave Houhai at 00:30 on 15 Dec, and the last service is at 23:00 on 14 Dec.', True),
+    ('night_unverified', 'zh', None, '你12月14日 00:30 从后海出发，坐公共交通。' + _ZH_UNVERIFIED, False),
+    ('night_unverified', 'zh', None, '你 00:30（12月14日）从后海出发，坐公共交通。' + _ZH_UNVERIFIED, False),
+    ('night_unverified', 'zh', None, '你12月14日，00:30 从后海出发，坐公共交通。' + _ZH_UNVERIFIED, False),
+    ('night_unverified', 'en', None, 'You leave Houhai at 00:30 on 14 Dec.' + _EN_UNVERIFIED, False),
+    ('night_unverified', 'en', None, 'You leave Houhai on Dec 14, 00:30.' + _EN_UNVERIFIED, False),
+    ('night_unverified', 'en', None, 'You leave Houhai at 00:30, 14 Dec.' + _EN_UNVERIFIED, False),
+    ('night_unverified', 'en', None, 'You leave Houhai on Dec 14, at 00:30.' + _EN_UNVERIFIED, False),
+    ('night_unverified', 'en', None, 'You leave Houhai on Dec. 14 at 00:30.' + _EN_UNVERIFIED, False),
+    ('night_unverified', 'en', None, 'On 15 Dec you leave Houhai at 00:30 on 14 Dec.' + _EN_UNVERIFIED, False),
+    ('night_unverified', 'en', None, 'You leave Houhai on Dec 15, at 00:30.' + _EN_UNVERIFIED, True),
+    ('night_unverified', 'zh', None, '12月14日晚上的行程，你12月15日凌晨 00:30 从后海出发，坐公共交通。' + _ZH_UNVERIFIED, True),
+    ('night_unverified', 'zh', None, '你12月15日 00:30 从后海出发，坐公共交通。' + _ZH_UNVERIFIED, True),
+    ('night_short', 'zh', None, '你12月15日凌晨 00:05 从后海出发，末班 12月14日 00:15，留不出 20 分钟的余量。', False),
+    ('night_short', 'en', None, 'You leave Houhai at 00:05 on 15 Dec, and the last service is at 00:15 on 14 Dec.', False),
+    ('night_short', 'en', None, 'You leave Houhai at 00:05 on 15 Dec, and the last service is at 00:15 on 15 Dec.', True),
+    ('unverified', 'zh', None, '你12月14日 22:30 从后海出发，坐公共交通。' + _ZH_UNVERIFIED, True),
+    ('unverified', 'en', None, 'You leave Houhai on 14 Dec, at 22:30.' + _EN_UNVERIFIED, True),
+    ('line_zh', 'zh', None, '你12月14日 22:50 从后海出发，1号线末班 12月14日 23:00，留不出 20 分钟的余量。', True),
+]
+
+
+@pytest.mark.parametrize('key,language,title,body,passes', MISDATED)
+def test_a_written_text_puts_each_time_on_its_own_date(key, language, title, body, passes):
+    """Each time of a last_service record is read with the date closest to it: a departure after midnight and a last
+    service before 04:00 fall on the next date, the rest on the trip day. The next date is not an evening."""
     now, records = a3_records()
-    record = records['night_unverified']
-    fixed = template(record, 'zh', name='后海', now=now)
-    for body in ('你12月14日 00:30 从后海出发，坐公共交通。末班时间我们没有核实，请出发前自己确认。',
-                 '你 00:30（12月14日）从后海出发，坐公共交通。末班时间我们没有核实，请出发前自己确认。'):
-        assert 'number' in check(Text(fixed.title, body, fixed.actions), record, 'zh', name='后海', known_names=KNOWN)
-    for body in ('12月14日晚上的行程，你12月15日凌晨 00:30 从后海出发，坐公共交通。末班时间我们没有核实，请出发前自己确认。',
-                 '你12月15日 00:30 从后海出发，坐公共交通。末班时间我们没有核实，请出发前自己确认。'):
-        assert check(Text(fixed.title, body, fixed.actions), record, 'zh', name='后海', known_names=KNOWN) == []
-    fixed_en = template(record, 'en', name='Houhai', now=now)
-    for body, ok in (('You leave Houhai at 00:30 on 14 Dec. We have not verified the last service.', False),
-                     ('You leave Houhai on 14 Dec at 00:30. We have not verified the last service.', False),
-                     ('You leave Houhai at 00:30 on 15 Dec. We have not verified the last service.', True)):
-        reasons = check(Text(fixed_en.title, body, fixed_en.actions), record, 'en', name='Houhai', known_names=KNOWN)
-        assert (reasons == []) == ok, (body, reasons)
-    # A leg on the trip day itself keeps its date next to its time.
-    same = records['unverified']
-    plain = template(same, 'zh', name='后海', now=now)
-    assert check(Text(plain.title, '你12月14日 22:30 从后海出发，坐公共交通。末班时间我们没有核实，请出发前自己确认。',
-                      plain.actions), same, 'zh', name='后海', known_names=KNOWN) == []
+    record, name = records[key], '后海' if language == 'zh' else 'Houhai'
+    fixed = template(record, language, name=name, now=now)
+    reasons = check(Text(title or fixed.title, body, fixed.actions), record, language, name=name, known_names=KNOWN)
+    assert (reasons == []) == passes, reasons
+    assert passes or reasons == ['number']
 
 
 def test_leaving_after_the_last_service_is_not_called_short_of_the_buffer():
