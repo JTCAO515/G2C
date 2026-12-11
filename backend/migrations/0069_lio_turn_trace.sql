@@ -5,13 +5,15 @@
 -- Written only while CJ_LIO_TRACE=1 names the account (cj_trace.recorder); absent or 0 writes nothing.
 --
 -- Erasure: rows cascade from the RUN's cj_message_receipt (scope, run_id), which the existing business/message
--- account hook deletes; the runtime may also delete its own account's rows (cj_trace.erase_scope).
+-- account hook deletes. The runtime holds no DELETE (no table grants it one): it can only blank the content columns
+-- (input, output, meta) of its own account's rows (cj_trace.erase_scope) and the database stamps erased_at.
 -- Retention: the database stamps created_at and expires_at = created_at + 30 days (never the writer's clock);
--- the worker deletes expired rows of any account (cj_trace.purge, hourly). The runtime role can INSERT, and can
--- SELECT only id, scope and expires_at (enough to delete), never the content columns.
+-- the worker blanks the content of expired rows of any account (cj_trace.purge, hourly). A blanked row keeps ids,
+-- names, status, timing and token counts until its RUN receipt goes. The runtime role can INSERT, can SELECT only
+-- id, scope, expires_at and erased_at (enough to blank), never the content columns.
 -- Reading is by the operator (the cluster superuser, like deploy/hk/memory_sensitive_count) inside a READ ONLY
--- transaction that shows unexpired rows only (cj_trace.view); no new role. No UPDATE or TRUNCATE for anyone;
--- no SECURITY DEFINER.
+-- transaction that shows unexpired, unerased rows only (cj_trace.view); no new role. No TRUNCATE for anyone, no
+-- UPDATE other than that blanking; no SECURITY DEFINER.
 CREATE TABLE public.cj_lio_turn_trace (
  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
  scope text NOT NULL,
@@ -39,38 +41,51 @@ CREATE TABLE public.cj_lio_turn_trace (
  redaction text NOT NULL CHECK(redaction ~ '^lio-trace-redact\.[0-9]{1,4}$'),
  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
  expires_at timestamptz NOT NULL DEFAULT clock_timestamp() + interval '30 days',
+ -- Set by the database when the content was blanked (erasure or expiry); never written by the caller.
+ erased_at timestamptz,
+ CHECK(erased_at IS NULL OR (input='{}'::jsonb AND output IS NULL AND meta='{}'::jsonb)),
  CHECK(expires_at = created_at + interval '30 days'),
  FOREIGN KEY(scope,run_id) REFERENCES public.cj_message_receipt(scope,run_id) ON DELETE CASCADE
 );
 CREATE INDEX cj_lio_turn_trace_run ON public.cj_lio_turn_trace(scope,run_id,started_at,id);
-CREATE INDEX cj_lio_turn_trace_expiry ON public.cj_lio_turn_trace(expires_at);
+CREATE INDEX cj_lio_turn_trace_expiry ON public.cj_lio_turn_trace(expires_at) WHERE erased_at IS NULL;
 CREATE INDEX cj_lio_turn_trace_recent ON public.cj_lio_turn_trace(created_at);
 ALTER TABLE public.cj_lio_turn_trace ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.cj_lio_turn_trace FORCE ROW LEVEL SECURITY;
 REVOKE ALL ON public.cj_lio_turn_trace FROM PUBLIC;
 
--- Runtime: insert only for the bound, not-retired account; see and delete its own rows or any expired row
+-- Runtime: insert only for the bound, not-retired account; see and blank its own rows or any expired row
 -- (column grants keep the content unreadable either way).
 CREATE POLICY lio_trace_runtime_insert ON public.cj_lio_turn_trace FOR INSERT TO cj_m1_runtime
  WITH CHECK(scope=nullif(current_setting('cj.message_scope',true),''));
 CREATE POLICY lio_trace_runtime_select ON public.cj_lio_turn_trace FOR SELECT TO cj_m1_runtime
  USING(scope=nullif(current_setting('cj.message_scope',true),'') OR expires_at<clock_timestamp());
-CREATE POLICY lio_trace_runtime_delete ON public.cj_lio_turn_trace FOR DELETE TO cj_m1_runtime
- USING(scope=nullif(current_setting('cj.message_scope',true),'') OR expires_at<clock_timestamp());
+CREATE POLICY lio_trace_runtime_update ON public.cj_lio_turn_trace FOR UPDATE TO cj_m1_runtime
+ USING(scope=nullif(current_setting('cj.message_scope',true),'') OR expires_at<clock_timestamp())
+ WITH CHECK(scope=nullif(current_setting('cj.message_scope',true),'') OR expires_at<clock_timestamp());
 CREATE POLICY account_retired ON public.cj_lio_turn_trace AS RESTRICTIVE FOR INSERT TO cj_m1_runtime
  WITH CHECK(public.cj_account_scope_current(scope));
 GRANT INSERT(scope,run_id,conversation_id,message_id,chain,kind,name,attempt_id,status,started_at,duration_ms,
              input_tokens,output_tokens,cached_tokens,reasoning_tokens,input,output,meta,redaction) ON public.cj_lio_turn_trace TO cj_m1_runtime;
-GRANT SELECT(id,scope,expires_at),DELETE ON public.cj_lio_turn_trace TO cj_m1_runtime;
+GRANT SELECT(id,scope,expires_at,erased_at),UPDATE(input,output,meta) ON public.cj_lio_turn_trace TO cj_m1_runtime;
 
--- created_at/expires_at are the database's; UPDATE and TRUNCATE are refused for every role.
+-- created_at/expires_at/erased_at are the database's; for every role the only UPDATE is blanking the content, once,
+-- and TRUNCATE is refused.
 CREATE FUNCTION public.cj_lio_turn_trace_stamp() RETURNS trigger
  LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,public,pg_temp AS $$
 BEGIN
     IF TG_OP='INSERT' THEN
         NEW.created_at := clock_timestamp();
         NEW.expires_at := NEW.created_at + interval '30 days';
+        NEW.erased_at := NULL;
         RETURN NEW;
+    END IF;
+    IF TG_OP='UPDATE' THEN
+        IF OLD.erased_at IS NULL AND NEW.input='{}'::jsonb AND NEW.output IS NULL AND NEW.meta='{}'::jsonb
+           AND to_jsonb(NEW)-'{input,output,meta,erased_at}'::text[] = to_jsonb(OLD)-'{input,output,meta,erased_at}'::text[] THEN
+            NEW.erased_at := clock_timestamp();
+            RETURN NEW;
+        END IF;
     END IF;
     RAISE EXCEPTION USING ERRCODE='42501', MESSAGE='lio turn trace rows are never changed';
 END;

@@ -46,10 +46,10 @@
 ## 4. 存放、保留与删除
 
 - 位置：香港现有 PostgreSQL，与业务表同库，不出境、不出机器。
-- 保留：30 天。`created_at`、`expires_at` 由数据库触发器写入，写入方不能指定；worker 的追踪线程每小时删一次过期行（开关关着也删），不占 worker 主循环。写入队列最多 1024 条或 64 MiB，满了就丢弃新行。查看只显示未过期行。镜像恢复会重新打戳，过期时间最多顺延恢复耗时。
+- 保留：30 天。`created_at`、`expires_at` 由数据库触发器写入，写入方不能指定；worker 的追踪线程每小时清空一次过期行的内容（`input`、`output`、`meta`，开关关着也清；编号、名称、状态、耗时、token 数随 RUN receipt 保留，账号删除时级联删除），不占 worker 主循环。写入队列最多 1024 条或 64 MiB，满了就丢弃新行。查看只显示未过期且未清空的行。镜像恢复会重新打戳，过期时间最多顺延恢复耗时。
 - 删除账号：账号清理删除 RUN 的 receipt 时，追踪行随外键级联删除，不需要新的清理钩子（PG 测试用清理角色验证过）。
-- 清空历史、删除单条记忆：目前不立即删追踪行，最长 30 天后过期删除。接入 `cj_trace.erase_scope(cursor)` 的跟进票是 [#2731](https://github.com/JTCAO515/G2C/issues/2731)；这张票关闭之前，追踪只开给 JT 的测试账号。
-- 运行时角色 `cj_m1_runtime` 只能为当前绑定的账号插入（退役账号拒绝），只能读 `id`、`scope`、`expires_at` 三列（足够删除），读不到内容列；没有任何角色可以 UPDATE 或 TRUNCATE。
+- 清空历史、删除单条记忆：目前不立即清追踪行，最长 30 天后过期清空。接入 `cj_trace.erase_scope(cursor)` 的跟进票是 [#2731](https://github.com/JTCAO515/G2C/issues/2731)；这张票关闭之前，追踪只开给 JT 的测试账号。
+- 运行时角色 `cj_m1_runtime` 只能为当前绑定的账号插入（退役账号拒绝），只能读 `id`、`scope`、`expires_at`、`erased_at` 四列，读不到内容列；它没有 DELETE，唯一能做的改动是把本账号或已过期行的内容清空（触发器拒绝其他任何改动，清空时间由数据库写入）；任何角色都不能 TRUNCATE。
 
 ## 5. 开关（只在 worker.env，默认关）
 
@@ -83,5 +83,5 @@ python -m cj_trace.view --conninfo-json PATH runs --hours 24
 
 - [L0] 选型：本文第 1 节，已读三家 LICENSE 原文并写明资源。
 - [L1] 本地落库可按 RUN 回看：`backend/trace/tests/trace_pg.py`（`scripts/pg_suites.py lio_turn_trace`）用真实 runtime 连接写入，并用查看命令读出 RUN、会话和 HTML。
-- [L1] 写入时打码，删除账号时跟着删：同上 PG 测试加 `backend/trace/tests/test_redact.py`。清空历史和删除单条记忆最长 30 天删除（第 4 节），立即删除在 [#2731](https://github.com/JTCAO515/G2C/issues/2731) 跟进。
+- [L1] 写入时打码，删除账号时跟着删：同上 PG 测试加 `backend/trace/tests/test_redact.py`。清空历史和删除单条记忆最长 30 天清空内容（第 4 节），立即清空在 [#2731](https://github.com/JTCAO515/G2C/issues/2731) 跟进。
 - [L2 → #32] 香港部署后，用 JT 测试账号开开关问一轮，C9 用 `runs` 和 `run` 读回，去敏摘要贴回 #2646。
