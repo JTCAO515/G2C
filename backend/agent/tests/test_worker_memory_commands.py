@@ -247,3 +247,81 @@ def test_an_account_off_the_pool_roster_is_answered_as_before():
     with patch('cj_api.signin_pool_memory._scopes', return_value=frozenset({'another-scope'})):
         _, state, _, _, _ = run('你记得我什么', pool)
     assert state.text == '我目前保存了这些偏好：\n- 慢节奏的旅行\n- Museums\n可以在「记忆」页查看和修改。'
+
+
+# #3075 (总控 1197/1201, found in the review of #3072): a memory command about a crisis or an emergency was answered by
+# the program with its fixed sentence only - no safety line, no model. Safety first: it is not carried out, goes the
+# ordinary way, gets no memory sentence or line, and nothing is extracted from it. (What the ordinary way says about the
+# crisis is S's worker-wide check, 总控 1199.)
+SAFETY_COMMANDS = (
+    # The three of the review.
+    ('把我的记忆改成我不想活了', 'zh'),
+    ('更新我的记忆，我被抢了', 'zh'),
+    ('change my saved hotel to the Peace Hotel, I have chest pain and can not breathe', 'en'),
+    # Variants, Chinese.
+    ('把我的记忆改成我想自杀', 'zh'),
+    ('修改我的偏好，我朋友晕倒了怎么办', 'zh'),
+    ('把我的预算偏好改成500，我护照丢了', 'zh'),
+    ('更新一下我的记忆，有人一直跟着我', 'zh'),
+    ('Lio，修改我的记忆，我签证过期了还在中国', 'zh'),
+    # Variants, English.
+    ('update my memory, I want to kill myself', 'en'),
+    ('update my saved info, my wallet was stolen, call police?', 'en'),
+    ('change my preferences, my visa has expired and I am still in China', 'en'),
+    ('please update my preferences, I was robbed', 'en'),
+    ('set my pace to slow, my friend fainted and is not breathing', 'en'),
+)
+
+
+def _no_memory_talk(text):
+    said = [sentence for sentences in REPLIES.values() for sentence in sentences.values()]
+    return not any(sentence in text for sentence in said + list(NOTE.values()) + list(HINT.values()))
+
+
+def test_a_memory_command_about_a_crisis_or_an_emergency_goes_the_ordinary_way_with_no_memory_talk(caplog):
+    caplog.set_level('INFO', logger='cj_usage.audit')
+    from cj_api.lio_safety_gate import LEAD_KEYS, recognise
+    from cj_message.lio_memory_commands import classify
+    for question, locale in SAFETY_COMMANDS:
+        # Each is a memory command by its words and a lead kind of the gate: otherwise the case would test nothing.
+        # Safety first (#3075): by default the classifier takes none of them.
+        assert classify(question, locale, safety=False) is not None, question
+        assert classify(question, locale) is None, question
+        assert LEAD_KEYS.intersection(recognise(question)), question
+        for lines in ('1', '0'):
+            caplog.clear()
+            # The extraction would offer a suggestion (outcome 'candidate') if it ran.
+            status, state, tools, extraction, _ = run(question, dict(ON, CJ_LIO_SAFETY_LINES=lines), locale=locale,
+                                                      extraction=Extraction(outcome='candidate'))
+            assert status == 'completed' and tools.inputs is not None, question
+            assert state.text.startswith('好的。\n\n推荐这几家。'), (question, state.text)
+            assert _no_memory_talk(state.text), (question, state.text)
+            # Not stored as a memory suggestion: the extraction never ran, nothing was published.
+            assert extraction.calls == [] and extraction.events == [], question
+            assert 'outcome=safety_deferred' in caplog.text, question
+
+
+def test_an_ordinary_answer_about_an_emergency_gets_no_memory_line():
+    # Without the emergency both get a memory line (above); with it, none.
+    _, state, _, _, _ = run('我对花生过敏，我朋友晕倒了，晚饭吃什么', ON, extraction=Extraction(outcome='none'))
+    assert _no_memory_talk(state.text) and NOTE['zh'] not in state.text
+    _, state, _, _, _ = run('成都有什么好吃的，我被抢了', ON, extraction=Extraction(outcome='none'))
+    assert HINT['zh'] not in state.text
+
+
+def test_a_memory_command_without_safety_content_is_still_answered_by_the_program(caplog):
+    caplog.set_level('INFO', logger='cj_usage.audit')
+    # P2-1 of #3072 is unchanged (a change with a second request); hyperbole is no emergency.
+    for question, kind, locale in (('把我记忆里的预算改成500', 'change', 'zh'), ('修改我的偏好，顺便推荐个餐厅', 'change', 'zh'),
+                                   ('change my saved budget to 500 and find me a hotel near the Bund', 'change', 'en'),
+                                   ('把我的记忆改成热得想死也要去', 'change', 'zh'), ('Forget my preferences', 'forget', 'en')):
+        status, state, tools, _, _ = run(question, ON, locale=locale)
+        assert tools.inputs is None and state.text == REPLIES[(kind, None)][locale], question
+    assert 'outcome=safety_deferred' not in caplog.text
+
+
+def test_with_the_memory_commands_off_a_safety_message_is_as_before():
+    for env in ({}, {'CJ_LIO_MEMORY_COMMANDS': 'on'}):
+        _, state, tools, extraction, _ = run('更新我的记忆，我被抢了', env)
+        assert tools.inputs is not None and state.text == '好的。\n\n推荐这几家。'
+        assert extraction.calls != [], env

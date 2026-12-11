@@ -17,6 +17,10 @@ Kinds:
   pause     "don't remember this"             → no suggestion is extracted for the rest of this conversation
   resume    "you can remember again"          → ends a pause
 
+Safety first (#3075): a message about a crisis or an emergency - a lead kind of the new chain's gate,
+`cj_api.lio_safety_gate.recognise` - is never a memory command, whatever its words ("更新我的记忆，我被抢了"): `classify`
+returns None and the message goes the ordinary way.
+
 A formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on (#3019) gets the one ('pool', None) sentence for
 every kind (#3059).
 """
@@ -141,8 +145,24 @@ def _whole_statement(body):
     return bool(stated_slots(body))
 
 
-def classify(text, locale='zh'):
-    """The memory command this whole message is, or None (then it goes the ordinary way)."""
+def about_safety(text):
+    """True when the new chain's gate finds a lead kind in this message (crisis, emergency, police, lost documents,
+    medical, overstay): the same recogniser, not a second list."""
+    from cj_api.lio_safety_gate import LEAD_KEYS, recognise
+    return bool(LEAD_KEYS.intersection(recognise(text)))
+
+
+def classify(text, locale='zh', *, safety=True):
+    """The memory command this whole message is, or None (then it goes the ordinary way). A message about a crisis or an
+    emergency is none (#3075); `safety=False` is only for the worker (`cj_api.lio_memory_command_run.respond`), which
+    then logs it deferred and extracts nothing from it."""
+    command = _classify(text, locale)
+    if command is not None and safety and about_safety(text):
+        return None
+    return command
+
+
+def _classify(text, locale):
     if type(text) is not str:
         return None
     text = text.strip()

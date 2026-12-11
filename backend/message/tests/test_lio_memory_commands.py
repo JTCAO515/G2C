@@ -117,6 +117,23 @@ class Classify(unittest.TestCase):
             self.assertIsNone(classify(text))
 
 
+    def test_a_message_about_a_crisis_or_an_emergency_is_never_a_command(self):
+        # #3075 (总控 1197): the gate's lead kinds; the words alone would make each a change command.
+        for text in ('把我的记忆改成我不想活了', '更新我的记忆，我被抢了', '修改我的偏好，我朋友晕倒了怎么办',
+                     '把我的预算偏好改成500，我护照丢了', '修改我的偏好，我签证过期了还在中国',
+                     'change my saved hotel to the Peace Hotel, I have chest pain and can not breathe',
+                     'update my memory, I want to kill myself', 'update my saved info, my wallet was stolen, call police?',
+                     'please update my preferences, I was robbed'):
+            with self.subTest(text=text):
+                self.assertEqual(classify(text, safety=False).kind, 'change')
+                self.assertIsNone(classify(text))
+        # Not a lead kind: a diet or an allergy stays a command; hyperbole is no emergency.
+        for text, kind in (('记住我对花生过敏', 'remember'), ('把我的口味偏好改成不吃辣', 'change'),
+                           ('把我的记忆改成热得想死也要去', 'change')):
+            with self.subTest(text=text):
+                self.assertEqual(classify(text).kind, kind)
+
+
 class Sentences(unittest.TestCase):
     def test_no_sentence_says_saved_unless_the_list_comes_from_the_store(self):
         for (kind, outcome), texts in REPLIES.items():
