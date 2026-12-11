@@ -1034,6 +1034,15 @@ def group_memory_erasure_recover():
 GROUPS.update(memory_erasure_recover=group_memory_erasure_recover)
 
 
+def group_memory_erasure_recover_s20():
+    # #3029, 12-11: the five HK erasures were made on S20 (registry ba8f35b1, inventory without signin-staff-audit).
+    return _fresh_runtime_check('memory_erasure_recover_s20',55898,'cj3029_recover_s20',
+        f'/tmp/cj3029-recover-s20-{os.getpid()}','backend/memory_withdrawal/tests/erasure_recover_s20_pg.py')
+
+
+GROUPS.update(memory_erasure_recover_s20=group_memory_erasure_recover_s20)
+
+
 def group_roadbook_cache():
     # #1607: 0064 public place cache: runtime/cleanup boundary, PgRoadbookCache via LocalDatabase, retention, down.
     return _fresh_runtime_check('roadbook_cache',55892,'cj1607_roadbook',
@@ -1117,6 +1126,8 @@ MINUTES = {
     'signin_admin_actions': 0.3,
     # #3029: local run 0.21 min (five accounts, one producer run, five answer runs). Refresh from CI.
     'memory_erasure_recover': 0.4,
+    # #3029 S20 shape: the same five accounts, one dry run and one execute. Estimate. Refresh from CI.
+    'memory_erasure_recover_s20': 0.3,
 }
 DEFAULT_MINUTES = 0.1
 

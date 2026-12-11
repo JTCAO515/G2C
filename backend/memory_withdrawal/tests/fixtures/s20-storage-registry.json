@@ -1,0 +1,1186 @@
+{
+  "version": "1.30.0",
+  "stores": [
+    {
+      "id": "business",
+      "owner": "CJ-005 / domain owners",
+      "status": "not_provisioned",
+      "principal_binding": "Required before user data is stored; server-authenticated principal, never caller owner",
+      "sensitive_fields": "Enumerated per object below; new objects require domain-owner registration before activation",
+      "retention": "UNDECIDED; activation blocked",
+      "cleanup_hook": "UNIMPLEMENTED; domain owner must register before activation",
+      "restore_fence": "UNIMPLEMENTED; must replay revocations before reads",
+      "objects": [
+        {
+          "id": "message",
+          "owner": "CJ-009",
+          "objects": [
+            "cj_message_scope",
+            "cj_message_chat",
+            "cj_message_receipt",
+            "cj_message_delivery",
+            "cj_message_draft",
+            "cj_travel_context",
+            "cj_travel_context_action",
+            "cj_message_context_profile",
+            "cj_message_travel_reference",
+            "cj_message_needs_selection",
+            "cj_message_needs_binding",
+            "cj_local_run_requirement",
+            "cj_local_run_protection",
+            "cj_local_metered_profile",
+            "cj_message_metered_requirement",
+            "cj_message_trip_profile",
+            "cj_message_trip_reference",
+            "cj_message_edit_profile",
+            "cj_message_edit_reference",
+            "cj_message_edit_result_profile",
+            "cj_lio_chip",
+            "cj_lio_memory_consent"
+          ],
+          "source": "backend/message/sql/candidate.sql@b722281001f57cc7bc1c7df8dd38f2543e7dc250",
+          "status": "candidate_or_local_only; production_not_provisioned",
+          "principal_binding": "Server-authenticated principal -> approved canonical storage scope; provisioning unresolved",
+          "sensitive_fields": [
+            "raw_input bytes",
+            "draft original_utf8",
+            "conversation/message/run IDs and receipts",
+            "delivery state/history metadata",
+            "travel_reference_version and immutable owner/message/run/generation/sequence/raw-input hash binding",
+            "travel context identity/version/active and original action/receipt bytes",
+            "per-conversation selection_epoch and explicit travel/none reference; no Trip or Memory facts",
+            "MESSAGE-SOURCE@1 explicit conversation end_id/generation/epoch/through and reserved conversation_type (travel only); source consent authority is owned by C, not inferred from this metadata",
+            "MSG3/4 copied source_content/hash physically erasable under original memory intent; retained original selection/raw chat are human history, not permission to reconstruct model context",
+            "cj_lio_chip (#1727, migration 0059): one-time tap-to-ask tickets for an answer: random 43-character ticket, SHA-256 of the offered question text (never the text), chain level 1-4, 24 h expiry, and the messages that used and were made free by it (cj_message_receipt.demo_chip_free marks a free question); written by the server when an answer completes, spent in the transaction that records the traveler's question; erased by ON DELETE CASCADE from cj_message_chat and cj_message_receipt under the existing account hook (no DELETE grant, no new hook)",
+            "cj_lio_memory_consent (#1970, migration 0060): the account's append-only record of consent to Lio memory suggestions: number, state granted or withdrawn, consent text version string (never the text), request id and server time; written only by the signed account through PUT /v1/lio/memory/consent, read by the server before generating or delivering a suggestion while CJ_LIO_MEMORY_CONSENT_REQUIRED is on; erased by ON DELETE CASCADE from cj_message_scope under the existing account hook (no DELETE grant, no new hook)"
+          ],
+          "retention": "Chat, drafts, travel context and action/association evidence until user/account deletion; profile/fence rows remain non-recyclable through cleanup",
+          "cleanup_hook": "cj_cleanup.account_hooks.DomainHook; explicit code-owned tables, original persisted intent, account fence, verified physical erasure and atomic original result; no owner/C data guessing; memory purpose B-MEMORY-PAYLOAD@1 clears proven copied Trip/edit source caches and stops old delivery, preserving raw human chat; MESSAGE-history.5 explicitly reports erased source",
+          "restore_fence": "Replay cj_account_fence hashed namespace before runtime access; restrictive account_retired RLS prevents sensitive read/write/reconstruction; backup validation remains #30",
+          "travel_context_local": {
+            "contract": [
+              "TRAVEL-CONTEXT@1",
+              "MESSAGE-send.2",
+              "MESSAGE-TRAVEL-REFERENCE@1",
+              "MESSAGE-TRAVEL-LEASE@1"
+            ],
+            "source": "backend/migrations/0018_travel_context.sql",
+            "status": "local_runtime_only; cloud_and_production_not_authorized",
+            "principal_binding": "canonical MESSAGE owner scope; fresh AUTH plus original binding; LOCAL consumer ABI is not authorization",
+            "cleanup_hook": "UNIMPLEMENTED #27; no DELETE/TRUNCATE grants, no real-user activation",
+            "restore_fence": "UNIMPLEMENTED #27; retain original action/ref/profile, reject nonempty down; no identity recycling"
+          },
+          "owner_line": "B",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1"
+        },
+        {
+          "id": "usage",
+          "owner": "CJ-008",
+          "objects": [
+            "cj_usage_ledger_candidate",
+            "cj_native4_usage_profile"
+          ],
+          "source": "backend/usage/sql/001_candidate.sql@5c248ad22f449aef8e42d7f4256bfc19e6c346a2",
+          "status": "candidate_or_local_only; production_not_provisioned",
+          "principal_binding": "Server-authenticated principal -> approved canonical storage scope; provisioning unresolved",
+          "sensitive_fields": [
+            "budget scope/configuration",
+            "attempt and reservation identifiers",
+            "charges and usage ledger JSON",
+            "operator-qualified native4 policy and original ledger scope; codec2 per-RUN profile/provider counters"
+          ],
+          "retention": "Account reconciliation until account deletion; not diagnostic logs; no 90-day TTL",
+          "cleanup_hook": "cj_cleanup.account_hooks.UsageHook; explicit code-owned tables, original persisted intent, account fence, verified physical erasure and atomic original result; no owner/C data guessing; native4 eligibility metadata cascades only with an approved original account-parent cleanup, without new DELETE grants",
+          "restore_fence": "Replay cj_account_fence hashed namespace before runtime access; restrictive account_retired RLS prevents sensitive read/write/reconstruction; backup validation remains #30",
+          "read_consumers": [
+            {
+              "contract": "USAGE-STATUS-WIRE@0.1.0-rc.1",
+              "producer": "8cf6a85b56651cab9f20d056fcec2831b31f543d",
+              "auth_context": "8b6abb236cf10c1865a9cc8c6155bd8ac732c07e",
+              "persistence": "NONE; plain SELECT/read-only transaction, no revision/config/ledger write",
+              "scope": "Original attempt under trusted environment/issuer/subject/audience and authorized historical period; opaque unit and confirmed receipt are not current balance/charge",
+              "projection": "Minimum original attempt/status/units/receipt only, exact integer strings or null; no whole ledger/input digest/prompt"
+            }
+          ],
+          "owner_line": "B",
+          "retention_category": "account_reconciliation",
+          "cleanup_protocol": "CLEANUP@1.1"
+        },
+        {
+          "id": "memory-authoritative",
+          "owner": "CJ-011 (lifecycle CJ-019/020/021/024)",
+          "objects": [
+            "cj_memory_scope",
+            "cj_memory_source",
+            "cj_memory_item",
+            "cj_memory_operation",
+            "cj_memory_erasure_manifest",
+            "cj_memory_erasure_fence"
+          ],
+          "source": "backend/memory/schema.sql@426d337b0647d7770f1716fad83f2e5e724d28e4",
+          "status": "provided/local_runtime_only; production_not_provisioned",
+          "principal_binding": "Explicit environment/profile + trusted issuer/subject/audience mapped host scope; public guarded Service; manual source/item/ledger only via explicit ManualPolicy in one transaction; no caller source/approval",
+          "sensitive_fields": [
+            "original_input and approved_input exact bytes (also duplicated in operation ledger)",
+            "source references/version/approval and expiry",
+            "subject/slot/context/operation/item IDs",
+            "content/types/status/version/record and occurrence times",
+            "Temporary immutable original deletion command, full exact source/message/job association and stopped selection until all original domains confirm; removed with authority step or account erasure",
+            "MEMORY-ERASURE-EVIDENCE@1 exact enqueue/Pub bytes and source/text/document hashes in same temporary immutable manifest; no invented C prepared SHA; same item/account hook deletes all proof bytes"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_memory_withdrawal.item_cleanup.erasure_hooks(store,memory_scope): explicit CLEANUP@1.1 account/item dispatch; original manifest + require_intent; item authority runs after all payload domains confirm; account hook also deletes new manifest. Old account_hooks stays account-only.",
+          "restore_fence": "M35/M41 account fences; M44 irreversible scope/reference SHA256 item/source/operation/message/decision/job/action barriers. No content or private IDs retained; restore must replay barriers before reads/writes. Offline/device restoration remains A scope.",
+          "owner_line": "C",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1"
+        },
+        {
+          "id": "trip-authoritative",
+          "owner": "CJ-015; cleanup CJ-024",
+          "objects": [
+            "cj_trip_scope",
+            "cj_trip_proposal",
+            "cj_trip_record",
+            "cj_trip_receipt",
+            "cj_trip_manual_basis",
+            "cj_trip_manual_intent",
+            "cj_trip_needs_basis",
+            "cj_trip_needs_action",
+            "cj_trip_needs_current",
+            "cj_trip_needs_edit",
+            "cj_trip_needs_plan_context",
+            "cj_trip_scoped_basis",
+            "cj_trip_scoped_action",
+            "cj_trip_scoped_result",
+            "cj_trip_item_origin",
+            "cj_trip_item_tombstone",
+            "cj_trip_commit_time",
+            "cj_trip_withdrawal"
+          ],
+          "source": "backend/trip/sql/candidate.sql@5fd115fc97e542bc8776a445d8245fd272000e56",
+          "status": "provided/local_runtime_only; production_not_provisioned",
+          "principal_binding": "Fresh existing AUTH plus explicit environment/profile and issuer/subject scope mapping; server-held review/confirmation validator required, default absent denies",
+          "sensitive_fields": [
+            "exact private itinerary/proposal content and evidence references",
+            "scope/trip/proposal/action identifiers, basis/version/expiry/status and scoped candidate digest",
+            "canonical original action bytes including confirmation_ref and historical receipt",
+            "cj_trip_item_origin / cj_trip_item_tombstone / cj_trip_commit_time / cj_trip_withdrawal (#1994, migration 0061, ADR-0012 and revision 1): per committed version the item ids and whether Lio or the person wrote each one; item id and Gaode place id of items the person removed; database time of each accepted commit receipt and whether it was an automatic Lio save; Trip id, version, undo action id and database time of a Trip whose creating automatic save the person undid (withdrawn: kept read-only, not listed). Computed by the server in the sole commit transaction, append-only (SELECT/INSERT runtime grant, UPDATE/TRUNCATE refused by trigger); erased with the account by the existing business/trip-authoritative account hook (cj_local_cleanup, purpose account); no item text or content is copied"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_memory_withdrawal.item_cleanup.erasure_hooks: account retains existing exact account hook; memory purpose uses original intent + canonical Trip lock, clears owned derived scoped results and nonaccepted proposals/drafts, preserves accepted formal Trip. M30 has no item FK: explicitly owned_trip_derived_scope, never precise item-match claim.",
+          "restore_fence": "M35/M41 account fences; M44 Memory stop epoch and original evidence SHA256 barriers invalidate publication and reconstruction. Accepted formal Trip preserved on item deletion; offline/device restoration remains A scope.",
+          "read_consumers": [
+            {
+              "contract": "MANUAL-PREVIEW-WIRE@0.1.0-rc.1",
+              "producer": "6944a66186800ecd26246ce7028d9c9a8767f810",
+              "persistence": "NONE; explicit original/after/diff transient only, no server draft/Proposal/receipt/action/lock or Memory write",
+              "scope": "Actual own current formal Trip inside existing public TRIP lifetime; caller base is exact comparison only; protection UNKNOWN/save unavailable"
+            }
+          ],
+          "owner_line": "C",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1"
+        },
+        {
+          "id": "needs-current-planning",
+          "owner": "CJ-013; cleanup CJ-024",
+          "objects": [
+            "cj_needs_scope",
+            "cj_needs_record",
+            "cj_needs_revision"
+          ],
+          "source": "backend/needs/sql/candidate.sql@c821b34d607016c6dbc1020c203621841f1a60e8",
+          "status": "candidate/local_only; production_not_provisioned",
+          "principal_binding": "Existing fresh AUTH and explicit host environment/issuer/subject scope; manual user-provided input only, no caller owner/source authority",
+          "sensitive_fields": [
+            "exact original manual UTF8/source text and retained action/revision identifiers",
+            "full current and historical planning snapshots including budget, dates/zones, party/companion labels, fixed intent and temporary conditions",
+            "scope/version/record times and action receipts"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.account_hooks.DomainHook; explicit code-owned tables, original persisted intent, account fence, verified physical erasure and atomic original result; no owner/C data guessing",
+          "restore_fence": "Replay cj_account_fence hashed namespace before runtime access; restrictive account_retired RLS prevents sensitive read/write/reconstruction; backup validation remains #30",
+          "feasibility_current_candidate": {
+            "owner": "CJ-035 / CJ-005",
+            "source": "2df1fe0d0a363ee24f3f372405dd2f31f57b3fbb",
+            "producer": "4cc9c815293a4e03225b26adfa228fdd0b50b2e7",
+            "wire": "FEASIBILITY-CURRENT-WIRE@0.1.0-rc.1",
+            "persistence": "NONE; report and complete BASE bytes in original read lifetime only; no table/cache/log/queue",
+            "private_output": "Current content hash plus exact original input UTF8/revision/action hashes and declarations; authenticated private read only",
+            "status": "factory_hard_closed_pending_consumer_gates; old c821 pin unchanged; no cohost approval",
+            "authority": "NEEDS-only local CONFLICT/UNKNOWN, overall always UNKNOWN; INVALID input withheld; no solver/routes/provider/write permission"
+          },
+          "owner_line": "B",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1"
+        },
+        {
+          "id": "feedback-private-actions",
+          "owner": "CJ-023; cleanup CJ-024",
+          "objects": [
+            "cj_feedback_action",
+            "cj_feedback_scope"
+          ],
+          "source": "backend/feedback/sql/candidate.sql@cf48196e5eb5012630603172951d5c75a46adec4",
+          "status": "candidate/local_only; production_not_provisioned",
+          "principal_binding": "Fresh existing AUTH and explicit host scope; referenced writes use concrete MESSAGE bf79/RUN eadda Sources and same canonical checker, missing Sources rejects new references",
+          "sensitive_fields": [
+            "sole exact original voluntary problem/expectation UTF8 and requested message/run IDs",
+            "scope/action ID/input digest/database submission time",
+            "nullable minimal verified message/run binding, message input hash, read-time status/event highwater; no source transcript/tool payload copied",
+            "Irreversible nonsecret scope digest/retired fence; no plaintext identity in the fence"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_feedback.lifecycle.FeedbackHook: same original account operation, scope-lock/irreversible fence then actual action erasure and atomic original result; no revived writer",
+          "restore_fence": "Replay retired scope digest before any feedback read/write; trigger/row lock reject retired insertion",
+          "owner_line": "B",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1"
+        },
+        {
+          "id": "service-requests",
+          "owner": "W9-2 #1769 service line; cleanup CJ-024",
+          "objects": [
+            "cj_service_request",
+            "cj_service_request_history",
+            "cj_service_request_view",
+            "cj_service_request_scope"
+          ],
+          "source": "backend/migrations/0056_service_request.sql",
+          "status": "candidate/local_only; production_not_provisioned; CJ_SERVICE_REQUEST_ENABLED default off",
+          "principal_binding": "Server-resolved owner scope (cj.message_scope) bound per transaction; caller cannot supply owner/state/quote/staff fields; other owners indistinguishable from missing",
+          "sensitive_fields": [
+            "exact original SERVICE-REQUEST@1 UTF8 bytes and sha256: customer name, E.164 contact phone, venue, service date/time window, meeting purpose, counterpart company/name, note, consent text version",
+            "state, quote (amount, outside-app instructions), human_service (escort display name, arrival time/place, cancellation/refund texts)",
+            "append-only history: actor kind, server-only staff ref, evidence kind and body (completion summary, reasons)",
+            "escort view audit: viewer ref, shared field names, view time",
+            "Irreversible nonsecret scope digest/retired fence; no plaintext identity in the fence"
+          ],
+          "retention": "12 months after first terminal state (request, history, evidence); completion_summary body 90 days; cutoffs from DB clock via Repository.purge_expired (summary bodies as runtime, 12-month deletion as cj_local_cleanup), no scheduler (PIPIA service-request section 9)",
+          "cleanup_hook": "cj_service_request.lifecycle.ServiceRequestHook: same original account operation, scope-lock/irreversible fence then physical erasure of requests, history, evidence and view audit with verification and atomic original result; no revived writer",
+          "restore_fence": "Replay retired scope digest before any service request read/write; trigger/row lock reject retired insertion or update; restrictive account_retired RLS",
+          "owner_line": "service line",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1"
+        },
+        {
+          "id": "service-sessions",
+          "owner": "W9-3 #1770 service line; cleanup CJ-024",
+          "objects": [
+            "cj_service_message",
+            "cj_service_message_authority"
+          ],
+          "source": "backend/migrations/0057_service_conversation.sql",
+          "status": "candidate/local_only; production_not_provisioned; CJ_SERVICE_REQUEST_ENABLED default off",
+          "principal_binding": "Server-resolved owner scope (cj.message_scope) bound per transaction; written only by the server on SERVICE-REQUEST state changes under the MESSAGE scope row lock; other owners see nothing",
+          "sensitive_fields": [
+            "server-initiated service conversation messages, not de-identified (ADR-0009 section 4): bilingual body that may name the human escort, arrival time and place; provided_by_human flag; conversation/sequence/message id",
+            "internal authority audit, never projected and not runtime-readable: service request id, history seq and target state that authorized each message"
+          ],
+          "retention": "Same as the service conversation (cj_message_chat); authority audit also ends with its SERVICE-REQUEST history row (12 months after first terminal state)",
+          "cleanup_hook": "cj_message.service_session_cleanup.ServiceSessionHook: verify-only after the original account fence; rows are erased by FOREIGN KEY ON DELETE CASCADE when business/message deletes cj_message_chat (authority also cascades from cj_service_request_history); no DELETE grant to cleanup; any remaining row refuses and blocks (fail-closed)",
+          "restore_fence": "Replay the account fence before reads; restrictive account_retired RLS and the cascade parent fence reject retired insertion",
+          "owner_line": "service line",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1"
+        },
+        {
+          "id": "service-staff-audit",
+          "owner": "W9-4 #1771 service line; cleanup CJ-024",
+          "objects": [
+            "cj_service_request_staff_audit"
+          ],
+          "source": "backend/migrations/0058_service_ops_console.sql",
+          "status": "candidate/local_only; production_not_provisioned; CJ_OPS_CONSOLE_ENABLED default off",
+          "principal_binding": "Written only by the operations console API as cj_ops_console after the App session subject matched the server-side staff roster; never projected to customers; not runtime-readable",
+          "sensitive_fields": [
+            "append-only staff audit: internal staff ref, action time, action (list, view, clear_note, staff transition target)",
+            "user-linkable owner scope and service request id (cleared on account erasure)"
+          ],
+          "retention": "Follows the service request (ON DELETE CASCADE at the 12-month deletion); on account erasure request id and owner scope are cleared, staff ref/time/action kept and deleted 12 months after the action via OpsConsole.purge_delinked_audit as cj_local_cleanup, no scheduler (统筹 2026-11-26, PIPIA service-request section 9)",
+          "cleanup_hook": "cj_service_request.lifecycle.ServiceStaffAuditHook: same original account operation; clears owner scope and request id of the erased owner and confirms none remain (ServiceRequestHook also de-links before deleting, so either order holds); deletes nothing",
+          "restore_fence": "Replay the service request scope fence before any read; the FOREIGN KEY to cj_service_request refuses linked audit rows for erased requests",
+          "owner_line": "service line",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1"
+        },
+        {
+          "id": "signin-identities",
+          "owner": "C8 formal sign-in #1883 (ADR-0011); cleanup CJ-024",
+          "objects": [
+            "cj_signin_identity",
+            "cj_signin_pool",
+            "cj_signin_challenge",
+            "cj_signin_revocation"
+          ],
+          "source": "backend/migrations/0063_formal_signin.sql",
+          "status": "candidate/local_only; production_not_provisioned; CJ_FORMAL_SIGNIN_METHODS empty by default (routes 404), admission closed",
+          "principal_binding": "Written only by the Demo signing worker as cj_signin_worker behind the private Unix socket, after verifying a provider ID token, an email code or a link code; the API process and cj_m1_runtime have no privilege; never projected to customers",
+          "sensitive_fields": [
+            "identity binding: provider (apple, google, email) and HMAC of the provider subject or normalized email under a worker-only key (no raw subject or email stored); account scope; first and last sign-in time",
+            "pool account state (unbound, bound, retired) and times",
+            "one-time challenges: HMAC/digest of nonce or 6-digit code, HMAC of the email it was sent to, link target identity HMAC and account scope, attempts, expiry and use time",
+            "Apple revocation: Apple token encrypted under a worker-only key, not linked to any account"
+          ],
+          "retention": "Identity bindings live as long as the account; account erasure deletes them and retires the pool row (never reused). Challenges: 10-minute validity, deleted 24 hours after expiry via cj_auth.signin_cleanup.purge_expired as cj_local_cleanup; link codes are also deleted on account erasure; email codes carry only an email HMAC and are not account-linked, so they follow the 24-hour retention. Apple revocation rows: ciphertext destroyed on success or abandonment, row deleted once done or after at most 7 days (ADR-0011 section 7). No scheduler is wired by 0063.",
+          "cleanup_hook": "cj_auth.signin_cleanup.SigninIdentityHook: same original account operation; retires the account's pool row, deletes its identity bindings and link codes, confirms none remain and the pool row is retired or absent (invitation accounts)",
+          "restore_fence": "A restore must replay account erasure before sign-in reads: a restored identity of an erased account would re-admit it; the retired pool state is never reverted (trigger refuses any transition out of retired)",
+          "owner_line": "signin line",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1"
+        },
+        {
+          "id": "cleanup-metadata",
+          "owner": "CJ-024 / CJ-005",
+          "objects": [
+            "cj_cleanup_journal_candidate",
+            "cj_cleanup_operation",
+            "cj_cleanup_step",
+            "cj_cleanup_domain_result",
+            "cj_cleanup_request",
+            "cj_account_fence",
+            "cj_cleanup_device_binding",
+            "cj_cleanup_device_call",
+            "cj_cleanup_account_gate",
+            "cj_cleanup_device_action"
+          ],
+          "source": "backend/cleanup/cj_cleanup/postgres.py@514aba717dd0e0a7f7783b6d9072d347cdb0a623",
+          "status": "candidate_or_local_only; production_not_provisioned",
+          "principal_binding": "Trusted current authenticated principal + explicit host environment -> canonical cleanup Scope; no caller owner/env/scope",
+          "sensitive_fields": [
+            "Full original journal and receipt bytes",
+            "Confirmation digest, invocation IDs, frozen registry and gap details",
+            "Environment/issuer/subject/audience scope and original operation ID",
+            "Frozen original domain scope/selection plan and exact hook request bytes (cleared by the final metadata hook); bounded opaque operation/target/digest/result only remain",
+            "Prepared HTTP domain scope plan (cleared atomically by metadata hook); original action/operation/device invocation hashes and bounded purpose-bound progress metadata; credentials/signing keys are not stored here",
+            "V3 exact original client action/input digest to original server binding/invocation; read-only recovery, no credentials stored"
+          ],
+          "retention": "Account reconciliation until account deletion; not diagnostic logs; no 90-day TTL",
+          "cleanup_hook": "cj_cleanup.metadata_hook.MetadataHook with explicit same-transaction HTTP plan erasure; only bounded hashed identity/fence/original progress/device result metadata remain",
+          "restore_fence": "UNIMPLEMENTED; backups/offline/external retention remain explicit original barriers",
+          "read_consumer": "GET /v1/account-cleanup-progress; current ALLOWED account and original operation only; five-field progress whitelist; no private journal or post-logout capability",
+          "owner_line": "B",
+          "retention_category": "account_reconciliation",
+          "cleanup_protocol": "CLEANUP@1.1"
+        },
+        {
+          "id": "memory-management-actions",
+          "owner": "CJ-019 / CJ-011 / CJ-005",
+          "objects": [
+            "cj_memory_management_action"
+          ],
+          "source": "backend/memory_management/schema.sql@a7e706ce44095d43ab0b80c2e75a2bf81927ce76",
+          "status": "provided/local_runtime_only; production_not_provisioned",
+          "principal_binding": "Existing host authenticated MEMORY scope; canonical guarded Service and same cj_memory_scope/source/item transaction/row lock; no new source authority",
+          "sensitive_fields": [
+            "Exact original action UTF8 bytes and action/item IDs",
+            "Historical resulting version/status and stored original-input SHA256"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_memory_withdrawal.item_cleanup.erasure_hooks: original CLEANUP@1.1 account hook or selected-item ManagementItemHook, exact manifest/require_intent/scope lock, selected action bytes physically removed and same-transaction original result.",
+          "restore_fence": "M35/M41 account barriers; M44 item/source/operation SHA256 prevents original source/action resurrection; no weakened runtime boundary.",
+          "read_consumer": "Original action receipt query only; null is absence observation, not proof of noncommit or retry authorization",
+          "candidate_sql_registration": "Local runtime migrations M19/M32/M41; dedicated cleanup role only, no runtime DELETE",
+          "owner_line": "C",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1"
+        }
+      ],
+      "owner_line": "B / domain owners",
+      "retention_category": "domain_specific"
+    },
+    {
+      "id": "checkpoints",
+      "owner": "CJ-002 / CJ-010",
+      "status": "not_provisioned",
+      "principal_binding": "Required before user data is stored; server-authenticated principal, never caller owner",
+      "sensitive_fields": "Enumerated per object below; new objects require domain-owner registration before activation",
+      "retention": "UNDECIDED; activation blocked",
+      "cleanup_hook": "UNIMPLEMENTED; domain owner must register before activation",
+      "restore_fence": "UNIMPLEMENTED; must replay revocations before reads",
+      "objects": [
+        {
+          "id": "run",
+          "owner": "CJ-010",
+          "objects": [
+            "cj_run_scope",
+            "cj_run_record",
+            "cj_run_event",
+            "cj_run_step_usage",
+            "cj_run_metered_binding",
+            "cj_run_metered_operation",
+            "cj_run_background_job",
+            "cj_run_payload_erasure"
+          ],
+          "source": "backend/migrations/0040_background_jobs.sql; 0043_background_v3.sql appends immutable protocol and accepted-decision digest on the same job table; 0045_memory_payload_erasure.sql adds only hashed irreversible payload/write barriers",
+          "status": "candidate_or_local_only; production_not_provisioned",
+          "principal_binding": "Server-authenticated scope; RUN/MESSAGE/USAGE association and dispatch fences unresolved",
+          "sensitive_fields": [
+            "private event text/effect values",
+            "message/run association",
+            "exact usage command/input bytes",
+            "status and expiry",
+            "diagnostic_at for newly persisted run events only (no historical backfill); 90-day diagnostic timing, separate from answer/event/accounting retention",
+            "Original C job/attempt and source/Travel references, exact filtered prepared model bytes, immutable registered command/config, original publication hashes",
+            "RUN-BACKGROUND@3 immutable protocol and accepted decision_source_sha256 comparison header; actual authority remains C's accepted Trip/Memory holders",
+            "cj_run_payload_erasure: SHA256 owner/object/input/C-enqueue digests and finite kind/outcome only; no plaintext scope/IDs/content"
+          ],
+          "retention": "Retained answer/output content until user/account deletion; diagnostic-only events/checkpoints 90 days; no blanket run deletion",
+          "cleanup_hook": "cj_cleanup.account_hooks.DomainHook; explicit code-owned tables, original persisted intent, account fence, verified physical erasure and atomic original result; no owner/C data guessing; memory purpose: cj_cleanup.memory_payloads.hooks + hold_payloads, B-MEMORY-PAYLOAD@1 exact original association/evidence and physical worker barrier; visible history/command/config/UNKNOWN accounting retained",
+          "restore_fence": "Replay cj_account_fence hashed namespace before runtime access; restrictive account_retired RLS prevents sensitive read/write/reconstruction; backup validation remains #30; M45 permanent original-hash stopped-run/erased-or-empty-job barriers reject new/late writes; replay before restoration",
+          "read_consumers": [
+            {
+              "contract": "RUN-DISPLAY-WIRE@0.1.0-rc.1",
+              "producer": "414e5c19d8470ac2fbdc645ddfaedeee8dd6039f",
+              "output": "Original-message refs/status/highwater/persisted display text/text_state only; no raw user message/events/effects/usage/outbound bytes",
+              "persistence": "NONE; no new cache/queue/table; existing cleanup/restore limitations remain"
+            },
+            {
+              "contract": "ORIGINAL-USAGE-WIRE@0.1.0-rc.1",
+              "producer": "0685dbf8ad9622ad56c4435cb2fc47c3096046d1",
+              "persistence": "NONE; original stored RUN usage association only, no backfill/attempt mint/USAGE read or write",
+              "output": "Original message/run/attempt/operation references only; not reservation/status/execution/fee/dispatch proof; no command/input bytes/digest/reserve"
+            }
+          ],
+          "owner_line": "B",
+          "retention_category": "mixed_content_diagnostics",
+          "retention_details": {
+            "content": "Persisted user-visible answer/effects and source associations: until user/account deletion",
+            "diagnostic_90d": "Diagnostic-only events/checkpoints, once separated from answer/reconciliation state",
+            "account_reconciliation": "Metered binding/operation, exact original command/input and unknown settlement: no 90-day TTL",
+            "background_jobs": "Prepared input is user content until user/account deletion; immutable command/config, BG3 protocol/decision digest and original/unknown Meter evidence are account reconciliation, never diagnostic logs or subject to a 90-day TTL. Only minimal irreversible original hashes/fences may survive content erasure.",
+            "memory_payload_erasure": "Memory-purpose erases proven related model/tool inputs, original BG2/3 input copies and owned Trip-derived B caches. Immutable command/config/original cost and UNKNOWN ledger remain accounting evidence, no 90-day TTL; minimal irreversible payload/write barrier hashes survive content erasure, like C M44, with no raw scope/IDs/content."
+          },
+          "cleanup_protocol": "CLEANUP@1.1",
+          "background_contract": "RUN-BACKGROUND@2 unchanged; explicit RUN-BACKGROUND@3 consumes C filtered DATA/EXTRACT/PUBLICATION@3 accepted decisions with original before_commit, existing Meter and isolated protocol rows; no MESSAGE receipt or terminal RUN reuse",
+          "memory_cleanup_contract": "B-MEMORY-PAYLOAD@1; RUN-MEMORY-HISTORY@1; CLEANUP@1.1 memory purpose. No unadapted MSG3+Memory enablement."
+        }
+      ],
+      "owner_line": "B",
+      "retention_category": "domain_specific"
+    },
+    {
+      "id": "memory-derived",
+      "owner": "CJ-003 / CJ-020 / CJ-021",
+      "status": "provided/local_runtime_only; production_not_provisioned",
+      "principal_binding": "Original protected MESSAGE principal/scope and fresh ACCOUNT-ADMISSION@2; consent defaults off; MESSAGE -> optional genuine Travel -> MEMORY -> history lock order",
+      "sensitive_fields": [
+        "Exact original consent/job UTF8 and committed message batches",
+        "Conversation/generation/epoch/source and withdrawal versions; task/attempt IDs",
+        "Derived candidate bytes and processing cursors",
+        "Erasure fence retains scope SHA256 and erased flag only, without account scope plaintext",
+        "Immutable original model output checkpoints, reviewed candidate action/receipt bytes, and exact original-message metadata associated with canonical Memory sources/items",
+        "Original typed publication receipt in history_job.candidate; explicit V1/V2 discrimination, opaque model refs and immutable source associations for filtering before model entry",
+        "Exact complete end-head comparison and logical 1-100 message segment bounds in original history job input; candidate discovery is a transient canonical-origin projection with no new index/cache"
+      ],
+      "retention": "User content until user deletion or account closure; no automatic age/capacity erasure; minimal opaque non-resurrection fence remains",
+      "cleanup_hook": "cj_memory_withdrawal.item_cleanup.erasure_hooks: account retains original CleanupHook; selected-item DerivedItemHook erases exact sources/origins/candidate actions and every immutable associated job payload, including shared jobs. Unrelated canonical candidates survive and V6 projection/Action1 work without old job payload.",
+      "restore_fence": "M34 account history fence + M44 permanent exact message/accepted-decision/item/source/job SHA256 barriers before new queue/model input/publication; minimal processing hashes retained, no content. Replay barriers must precede restored reads/writes.",
+      "owner_line": "C",
+      "retention_category": "user_content",
+      "objects": [
+        "cj_memory_history_fence",
+        "cj_memory_history_consent",
+        "cj_memory_history_action",
+        "cj_memory_history_job",
+        "cj_memory_history_cursor",
+        "cj_memory_history_candidate_action",
+        "cj_memory_history_origin"
+      ],
+      "source": "backend/migrations/0034_memory_history.sql; backend/migrations/0037_memory_publication.sql; #409/#410/#411; existing tables only",
+      "cleanup_protocol": "CLEANUP@1.1",
+      "decision_intake": "MEMORY-DECISION-JOBS@1 / Data3 / Output3 / Pub3; genuine accepted Trip under MESSAGE->Trip->MEMORY; original bounded accepted document in existing job.batch, never authoritative Memory or provider permission",
+      "decision_provenance": "M42 decision_source_sha256 on history_origin; first real producer retained, admitted message refs monotonically appended for V3 rows only; account hook deletes the entire row with existing content; item erasure uses immutable MEMORY-ERASURE-ASSOCIATION@1 and exact digest/job union, never current-row inference"
+    },
+    {
+      "id": "device-cache",
+      "owner": "CJ-007 / CJ-009 / CJ-022",
+      "status": "provided/local_runtime_only; production_not_provisioned",
+      "principal_binding": "Required before user data is stored; server-authenticated principal, never caller owner",
+      "sensitive_fields": "Enumerated per object below; new objects require domain-owner registration before activation",
+      "retention": "Until user/account deletion; offline read maximum14days since last successful sync; expiry is not remote physical-erasure proof",
+      "cleanup_hook": "CLEANUP-DEVICE@1/@2/@3/@4 original invocation bridge; A native report verifies exact known own-scope targets, no all-device/backup completion claim",
+      "restore_fence": "UNIMPLEMENTED; must replay revocations before reads",
+      "objects": [
+        {
+          "id": "encrypted-message-file",
+          "owner": "CJ-009",
+          "objects": [
+            "AES-GCM .sealed snapshot"
+          ],
+          "source": "ios/Modules/CJMessageClient/Sources/CJMessageClient/EncryptedFileStorage.swift",
+          "status": "candidate_or_local_only; production_not_provisioned",
+          "principal_binding": "Environment/account-scoped authenticated key header; external scoped key provider",
+          "sensitive_fields": [
+            "action originalUTF8/receipt",
+            "draft bytes",
+            "pending edits/save revisions"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@1/@2/@3/@4: persisted original call and purpose-bound authenticated current-device report; A resolves known target to exact native namespace/state/key primitives; other/offline devices stay pending",
+          "restore_fence": "A exact native scope/state/key fence plus server hashed account retirement; reconnect uses original invalidation invocation, no SDK key clear inferred as all-device erasure",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@1",
+            "CLEANUP-DEVICE@2",
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "sdk-session-keychain",
+          "owner": "CJ-007 / CJ-005",
+          "objects": [
+            "device-only nonsynchronizable session item"
+          ],
+          "source": "ios/Modules/CJAuth/Sources/CJSession/KeychainSessionStore.swift",
+          "status": "candidate_or_local_only; production_not_provisioned",
+          "principal_binding": "Explicit service/slot/applicationIdentifier/accessGroup namespace",
+          "sensitive_fields": [
+            "SDK session bytes"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@1/@2/@3/@4: persisted original call and purpose-bound authenticated current-device report; A resolves known target to exact native namespace/state/key primitives; other/offline devices stay pending",
+          "restore_fence": "A exact native scope/state/key fence plus server hashed account retirement; reconnect uses original invalidation invocation, no SDK key clear inferred as all-device erasure",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@1",
+            "CLEANUP-DEVICE@2",
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "message-key-keychain",
+          "owner": "CJ-007 / CJ-009",
+          "objects": [
+            "device-only scoped 256-bit key and UUID"
+          ],
+          "source": "ios/Modules/CJAuth/Sources/CJMessageKeys/ScopedMessageKeyProvider.swift; KeychainMessageKeys.swift",
+          "status": "candidate_or_local_only; production_not_provisioned",
+          "principal_binding": "Explicit namespace/accessGroup + exact expected key UUID; no cross-account/broad deletion",
+          "sensitive_fields": [
+            "message encryption key bytes and identifier"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@1/@2/@3/@4: persisted original call and purpose-bound authenticated current-device report; A resolves known target to exact native namespace/state/key primitives; other/offline devices stay pending",
+          "restore_fence": "A exact native scope/state/key fence plus server hashed account retirement; reconnect uses original invalidation invocation, no SDK key clear inferred as all-device erasure",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@1",
+            "CLEANUP-DEVICE@2",
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "trip-pending-file",
+          "owner": "CJ-015 / CJ-007",
+          "objects": [
+            "TripPendingStore AES-GCM .trip original-action and proposal snapshots"
+          ],
+          "source": "ios/Modules/CJTripClient/Sources/CJTripClient/TripPendingStore.swift; ios/App/DevelopmentTripHost.swift",
+          "status": "DEBUG_simulator_development_only; production_not_provisioned",
+          "principal_binding": "AES-GCM associated data binds environment/account/purpose/key ID; explicit scoped key provider; Application Support G2CDevelopmentTrip/<environment>/<account> directory 0700 and exclusive files 0600",
+          "sensitive_fields": [
+            "Exact original action UTF8 and confirmation reference",
+            "Proposal snapshot/content hash and action/proposal IDs"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@1/@2/@3/@4: persisted original call and purpose-bound authenticated current-device report; A resolves known target to exact native namespace/state/key primitives; other/offline devices stay pending",
+          "restore_fence": "A exact native scope/state/key fence plus server hashed account retirement; reconnect uses original invalidation invocation, no SDK key clear inferred as all-device erasure",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@1",
+            "CLEANUP-DEVICE@2",
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "offline-trip",
+          "owner": "CJ-022; A physical cache/clock anchor",
+          "owner_line": "A",
+          "objects": [
+            "AcceptedDetailSnapshotCache encrypted snapshot",
+            "KeychainSessionStore M3.OfflineTrip.Anchor protected integrity anchor"
+          ],
+          "source": "ios/Modules/CJOfflineTrip/Sources/CJOfflineTrip/AcceptedDetailSnapshotCache.swift; OfflineDeviceFactory.swift",
+          "status": "provided/local_runtime_only; production_not_provisioned",
+          "principal_binding": "A trusted SDK namespace + scoped authenticated encrypted envelope and exact current key/state; server bridge has original subject/binding/invocation digests only",
+          "sensitive_fields": [
+            "Formal Trip projection/cache version/last sync/valid-until",
+            "Scoped key/anchor identifiers, no key bytes in bridge"
+          ],
+          "retention": "14day read cap; user/account invalidation cleanup; no automatic authoritative Trip deletion",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook; A exact native primitive/report, original operation and namespace/state refs",
+          "restore_fence": "No read after session/account/key/state invalidation; no remote all-device erasure claim",
+          "device_versions": [
+            "CLEANUP-DEVICE@1",
+            "CLEANUP-DEVICE@2",
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "feedback-pending",
+          "owner": "CJ-012 / CJ-007; A native device owner",
+          "objects": [
+            "FeedbackPendingStore AES-GCM Answer/General original feedback attempts"
+          ],
+          "source": "ios/Modules/CJFeedbackClient/Sources/CJFeedbackClient/FeedbackPendingStore.swift; ios/App/DevelopmentTripHost.swift",
+          "status": "provided/DEBUG_simulator_local_only; cleanup_consumer_pending_A_27",
+          "principal_binding": "Canonical SDK environment/account plus localFeedbackPendingV1; G2CDevelopmentFeedback/<environment>/<account>/Answer|General; original current key/state required",
+          "sensitive_fields": [
+            "Original feedback action UTF8/hash, voluntary fields, accepted receipt"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@1/@2/@3/@4: persisted original call and purpose-bound authenticated current-device report; A resolves known target to exact native namespace/state/key primitives; other/offline devices stay pending",
+          "restore_fence": "A exact native scope/state/key fence plus server hashed account retirement; reconnect uses original invalidation invocation, no SDK key clear inferred as all-device erasure",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@1",
+            "CLEANUP-DEVICE@2",
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "feedback-key-keychain",
+          "owner": "CJ-012 / CJ-007; A native device owner",
+          "objects": [
+            "ScopedMessageKeyProvider localFeedbackPendingV1 canonical account-scoped key"
+          ],
+          "source": "ios/App/DevelopmentTripHost.swift; ios/Modules/CJMessageClient/Sources/CJMessageClient/ScopedMessageKeyProvider.swift",
+          "status": "provided/DEBUG_simulator_local_only; cleanup_consumer_pending_A_27",
+          "principal_binding": "Canonical SDK environment/account plus localFeedbackPendingV1; G2CDevelopmentFeedback/<environment>/<account>/Answer|General; original current key/state required",
+          "sensitive_fields": [
+            "Device-only key material, exact environment/account/purpose/key ID"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@1/@2/@3/@4: persisted original call and purpose-bound authenticated current-device report; A resolves known target to exact native namespace/state/key primitives; other/offline devices stay pending",
+          "restore_fence": "A exact native scope/state/key fence plus server hashed account retirement; reconnect uses original invalidation invocation, no SDK key clear inferred as all-device erasure",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@1",
+            "CLEANUP-DEVICE@2",
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "memory-manual-pending",
+          "owner": "CJ-003 / CJ-017 / CJ-007; A native device owner",
+          "objects": [
+            "MemoryPendingStore encrypted originals"
+          ],
+          "source": "ios/App/DevelopmentTripHost.swift; ios/Modules/CJAuth/Sources/CJMessageKeys/MessageKeyInterfaces.swift",
+          "status": "provided/DEBUG_simulator_local_only; native_cleanup_consumer_pending_A_27",
+          "principal_binding": "A captured canonical SDK environment/account/generation/key state; G2CDevelopmentMemory/<environment>/<account>",
+          "sensitive_fields": [
+            "Exact original user actions, pending payloads and receipts or purpose-scoped key material; no keys in bridge"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@2: exact original target membership and same-device/state report coverage; A owns physical primitives, unknown stays pending",
+          "restore_fence": "A exact native scope/state/key fence plus server hashed account retirement; reconnect uses original invalidation invocation, no SDK key clear inferred as all-device erasure",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@2",
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "memory-lifecycle-pending",
+          "owner": "CJ-003 / CJ-017 / CJ-007; A native device owner",
+          "objects": [
+            "MemoryManagementPendingStore encrypted original lifecycle actions"
+          ],
+          "source": "ios/App/DevelopmentTripHost.swift; ios/Modules/CJAuth/Sources/CJMessageKeys/MessageKeyInterfaces.swift",
+          "status": "provided/DEBUG_simulator_local_only; native_cleanup_consumer_pending_A_27",
+          "principal_binding": "A captured canonical SDK environment/account/generation/key state; G2CDevelopmentMemory/<environment>/<account>.lifecycle",
+          "sensitive_fields": [
+            "Exact original user actions, pending payloads and receipts or purpose-scoped key material; no keys in bridge"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@2: exact original target membership and same-device/state report coverage; A owns physical primitives, unknown stays pending",
+          "restore_fence": "A exact native scope/state/key fence plus server hashed account retirement; reconnect uses original invalidation invocation, no SDK key clear inferred as all-device erasure",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@2",
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "memory-typed-pending",
+          "owner": "CJ-003 / CJ-017 / CJ-007; A native device owner",
+          "objects": [
+            "TypedMemoryPendingStore encrypted original typed actions"
+          ],
+          "source": "ios/App/DevelopmentTripHost.swift; ios/Modules/CJAuth/Sources/CJMessageKeys/MessageKeyInterfaces.swift",
+          "status": "provided/DEBUG_simulator_local_only; native_cleanup_consumer_pending_A_27",
+          "principal_binding": "A captured canonical SDK environment/account/generation/key state; G2CDevelopmentMemory/<environment>/<account>.typed-v2",
+          "sensitive_fields": [
+            "Exact original user actions, pending payloads and receipts or purpose-scoped key material; no keys in bridge"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@2: exact original target membership and same-device/state report coverage; A owns physical primitives, unknown stays pending",
+          "restore_fence": "A exact native scope/state/key fence plus server hashed account retirement; reconnect uses original invalidation invocation, no SDK key clear inferred as all-device erasure",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@2",
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "memory-key-keychain",
+          "owner": "CJ-003 / CJ-017 / CJ-007; A native device owner",
+          "objects": [
+            "ScopedMessageKeyProvider localMemoryPendingV1 key shared by those journals"
+          ],
+          "source": "ios/App/DevelopmentTripHost.swift; ios/Modules/CJAuth/Sources/CJMessageKeys/MessageKeyInterfaces.swift",
+          "status": "provided/DEBUG_simulator_local_only; native_cleanup_consumer_pending_A_27",
+          "principal_binding": "A captured canonical SDK environment/account/generation/key state; canonical environment/account/localMemoryPendingV1 key namespace",
+          "sensitive_fields": [
+            "Exact original user actions, pending payloads and receipts or purpose-scoped key material; no keys in bridge"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@2: exact original target membership and same-device/state report coverage; A owns physical primitives, unknown stays pending",
+          "restore_fence": "A exact native scope/state/key fence plus server hashed account retirement; reconnect uses original invalidation invocation, no SDK key clear inferred as all-device erasure; DEVICE4 additionally requires M.erasure-v1 and M.erasure-v1.CJMemoryErasureObservationsV1 empty with all existing Memory roots before clearing localMemoryPendingV1; A482 additionally requires M.candidate-v1 and M.candidate-v1.CJMemoryCandidateRejectionsV1 empty",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@2",
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "needs-pending",
+          "owner": "CJ-003 / CJ-017 / CJ-007; A native device owner",
+          "objects": [
+            "NeedsPendingStore encrypted original actions"
+          ],
+          "source": "ios/App/DevelopmentTripHost.swift; ios/Modules/CJAuth/Sources/CJMessageKeys/MessageKeyInterfaces.swift",
+          "status": "provided/DEBUG_simulator_local_only; native_cleanup_consumer_pending_A_27",
+          "principal_binding": "A captured canonical SDK environment/account/generation/key state; G2CDevelopmentNeeds/<environment>/<account>",
+          "sensitive_fields": [
+            "Exact original user actions, pending payloads and receipts or purpose-scoped key material; no keys in bridge"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@2: exact original target membership and same-device/state report coverage; A owns physical primitives, unknown stays pending",
+          "restore_fence": "A exact native scope/state/key fence plus server hashed account retirement; reconnect uses original invalidation invocation, no SDK key clear inferred as all-device erasure",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@2",
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "needs-key-keychain",
+          "owner": "CJ-003 / CJ-017 / CJ-007; A native device owner",
+          "objects": [
+            "ScopedMessageKeyProvider localNeedsPendingV1 key"
+          ],
+          "source": "ios/App/DevelopmentTripHost.swift; ios/Modules/CJAuth/Sources/CJMessageKeys/MessageKeyInterfaces.swift",
+          "status": "provided/DEBUG_simulator_local_only; native_cleanup_consumer_pending_A_27",
+          "principal_binding": "A captured canonical SDK environment/account/generation/key state; canonical environment/account/localNeedsPendingV1 key namespace",
+          "sensitive_fields": [
+            "Exact original user actions, pending payloads and receipts or purpose-scoped key material; no keys in bridge"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@2: exact original target membership and same-device/state report coverage; A owns physical primitives, unknown stays pending",
+          "restore_fence": "A exact native scope/state/key fence plus server hashed account retirement; reconnect uses original invalidation invocation, no SDK key clear inferred as all-device erasure",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@2",
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "memory-history-pending",
+          "owner": "CJ-007 / CJ-020 / CJ-022; A native device owner",
+          "objects": [
+            "MemoryHistoryPendingStore .history-v1 encrypted originals and CJMemoryHistoryRejectionsV1"
+          ],
+          "source": "ios/Modules/CJMemoryClient/Sources/CJMemoryClient/MemoryHistoryPendingStore.swift",
+          "status": "provided/main_b398_storage; native_V3_erasure_consumer_pending_A_27",
+          "principal_binding": "M.history-v1 and M.history-v1.CJMemoryHistoryRejectionsV1; shared localMemoryPendingV1",
+          "sensitive_fields": [
+            "Original action/candidate/receipt ciphertext or exact purpose-scoped key material; no key bytes in server bridge"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@3 original call; target must be present in actual native report, every own device/state group covered; unsupported residue stays unknown",
+          "restore_fence": "Recorded/current trusted SDK namespace/generation/key UUID/state, writer retirement and exact native original receipt; no broad key deletion or all-device/backup claim",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "trip-scoped-pending",
+          "owner": "CJ-007 / CJ-020 / CJ-022; A native device owner",
+          "objects": [
+            "ScopedTripClient paired originals and settlement .scoped journals"
+          ],
+          "source": "ios/Modules/CJManualPreviewClient/Sources/CJManualPreviewClient/ScopedTripClient.swift",
+          "status": "provided/main_b398_storage; native_V3_erasure_consumer_pending_A_27",
+          "principal_binding": "T.ScopedOriginals and T.ScopedReceipts; shared localTripPendingV1",
+          "sensitive_fields": [
+            "Original action/candidate/receipt ciphertext or exact purpose-scoped key material; no key bytes in server bridge"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@3 original call; target must be present in actual native report, every own device/state group covered; unsupported residue stays unknown",
+          "restore_fence": "Recorded/current trusted SDK namespace/generation/key UUID/state, writer retirement and exact native original receipt; no broad key deletion or all-device/backup claim",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "needs-planning-pending",
+          "owner": "CJ-007 / CJ-020 / CJ-022; A native device owner",
+          "objects": [
+            "NeedsPlanningClient paired originals and settlement .scoped journals"
+          ],
+          "source": "ios/Modules/CJManualPreviewClient/Sources/CJManualPreviewClient/NeedsPlanningClient.swift",
+          "status": "provided/main_b398_storage; native_V3_erasure_consumer_pending_A_27",
+          "principal_binding": "T.NeedsPlanningOriginals and T.NeedsPlanningReceipts; shared localTripPendingV1",
+          "sensitive_fields": [
+            "Original action/candidate/receipt ciphertext or exact purpose-scoped key material; no key bytes in server bridge"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@3 original call; target must be present in actual native report, every own device/state group covered; unsupported residue stays unknown",
+          "restore_fence": "Recorded/current trusted SDK namespace/generation/key UUID/state, writer retirement and exact native original receipt; no broad key deletion or all-device/backup claim",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "trip-key-keychain",
+          "owner": "CJ-007 / CJ-020 / CJ-022; A native device owner",
+          "objects": [
+            "ScopedMessageKeyProvider localTripPendingV1 exact scoped key UUID"
+          ],
+          "source": "ios/Modules/CJAuth/Sources/CJMessageKeys/MessageKeyInterfaces.swift; KeychainMessageKeys.swift",
+          "status": "provided/main_b398_storage; native_V3_erasure_consumer_pending_A_27",
+          "principal_binding": "Exact environment/account/localTripPendingV1 service/slot/accessGroup; all base/manual/scoped/planning journals must verify empty",
+          "sensitive_fields": [
+            "Original action/candidate/receipt ciphertext or exact purpose-scoped key material; no key bytes in server bridge"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@3 original call; target must be present in actual native report, every own device/state group covered; unsupported residue stays unknown",
+          "restore_fence": "Recorded/current trusted SDK namespace/generation/key UUID/state, writer retirement and exact native original receipt; no broad key deletion or all-device/backup claim",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "offline-key-keychain",
+          "owner": "CJ-007 / CJ-020 / CJ-022; A native device owner",
+          "objects": [
+            "ScopedMessageKeyProvider localOfflineTripSnapshotV1 exact scoped key UUID"
+          ],
+          "source": "ios/Modules/CJOfflineTrip/Sources/CJOfflineTrip/OfflineDeviceFactory.swift",
+          "status": "provided/main_b398_storage; native_V3_erasure_consumer_pending_A_27",
+          "principal_binding": "Exact environment/account/localOfflineTripSnapshotV1; snapshot and known temporary ciphertext must verify empty",
+          "sensitive_fields": [
+            "Original action/candidate/receipt ciphertext or exact purpose-scoped key material; no key bytes in server bridge"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@3 original call; target must be present in actual native report, every own device/state group covered; unsupported residue stays unknown",
+          "restore_fence": "Recorded/current trusted SDK namespace/generation/key UUID/state, writer retirement and exact native original receipt; no broad key deletion or all-device/backup claim",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "offline-write-residue",
+          "owner": "CJ-007 / CJ-020 / CJ-022; A native device owner",
+          "objects": [
+            "AtomicSnapshotStore .write-UUID known writer temporary ciphertext state"
+          ],
+          "source": "ios/Modules/CJOfflineTrip/Sources/CJOfflineTrip/AtomicSnapshotStore.swift",
+          "status": "provided/main_b398_storage; native_V3_erasure_consumer_pending_A_27",
+          "principal_binding": "Only exact captured G2COfflineTrip/E/A directory/known writer UUID state; unknown entries/links/replacements remain unconfirmed",
+          "sensitive_fields": [
+            "Original action/candidate/receipt ciphertext or exact purpose-scoped key material; no key bytes in server bridge"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@3 original call; target must be present in actual native report, every own device/state group covered; unsupported residue stays unknown",
+          "restore_fence": "Recorded/current trusted SDK namespace/generation/key UUID/state, writer retirement and exact native original receipt; no broad key deletion or all-device/backup claim",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@3",
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "memory-erasure-pending",
+          "owner": "CJ-003 / CJ-022; A native device owner",
+          "objects": [
+            "CJMemoryErasurePendingV1 encrypted original action evidence; sha256(action_id).memory and existing UUID.memory",
+            "CJMemoryErasureObservationsV1 encrypted original action evidence; sha256(action_id).memory and existing UUID.memory"
+          ],
+          "source": "ios/Modules/CJMemoryClient/Sources/CJMemoryClient/MemoryErasurePendingStore.swift; ios/App/DevelopmentTripHost.swift",
+          "status": "provided_A480/local_only; native_DEVICE4_consumer_pending",
+          "principal_binding": "Canonical SDK environment/account/generation; indivisible family M.erasure-v1 AND M.erasure-v1.CJMemoryErasureObservationsV1, with M=G2CDevelopmentMemory/<environment>/<account>; shared localMemoryPendingV1",
+          "sensitive_fields": [
+            "Original deletion action and source/item/operation/progress evidence ciphertext"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@4; actual own original native receipt required; A MemoryErasurePendingStore.clearLocalFiles clears both exact provided directories; one original target/intent authorizes the entire paired family, never one directory alone",
+          "restore_fence": "Original SDK namespace/generation/state/key identity; both erasure roots and all existing shared Memory roots empty before localMemoryPendingV1 clear; never create replacement key",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@4"
+          ]
+        },
+        {
+          "id": "memory-candidate-pending",
+          "owner": "CJ-003 / CJ-022; A native device owner",
+          "objects": [
+            "CJMemoryCandidatePendingV1 encrypted original actions; sha256(action_id).memory",
+            "CJMemoryCandidateRejectionsV1 encrypted observations; sha256(action_id).memory"
+          ],
+          "source": "ios/Modules/CJMemoryClient/Sources/CJMemoryClient/MemoryCandidatePendingStore.swift; ios/App/DevelopmentTripHost.swift",
+          "status": "provided_A482/local_only; native_DEVICE4_consumer_pending",
+          "principal_binding": "Canonical SDK environment/account/generation; indivisible family M.candidate-v1 AND M.candidate-v1.CJMemoryCandidateRejectionsV1, with M=G2CDevelopmentMemory/<environment>/<account>; shared localMemoryPendingV1",
+          "sensitive_fields": [
+            "Original candidate review/confirmation action and rejection observation ciphertext"
+          ],
+          "retention": "Until explicit user deletion/account deletion; no automatic TTL",
+          "cleanup_hook": "cj_cleanup.device_bridge.DeviceHook + CLEANUP-DEVICE@4; actual own original native receipt required; A MemoryCandidatePendingStore.clearLocalFiles clears both exact provided directories; one original target/intent authorizes the entire paired family, never one directory alone",
+          "restore_fence": "Original SDK namespace/generation/state/key identity; both candidate roots and all existing shared Memory roots including both erasure roots empty before localMemoryPendingV1 clear; never create replacement key",
+          "owner_line": "A",
+          "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1",
+          "device_versions": [
+            "CLEANUP-DEVICE@4"
+          ]
+        }
+      ],
+      "owner_line": "A",
+      "retention_category": "user_content"
+    },
+    {
+      "id": "cleanup-control",
+      "owner": "A / actual App cleanup coordination",
+      "owner_line": "A",
+      "retention_category": "cleanup_reconciliation",
+      "status": "provided_control_records; A_finalization_pending",
+      "objects": [
+        {
+          "id": "selected",
+          "owner": "A / App original cleanup control records",
+          "owner_line": "A",
+          "status": "provided_in_App_Root_PR453_f254fab6; finalization_not_yet_verified",
+          "objects": [
+            "Keychain:G2C.CJAuth.session.<verified-backend-uuid>/M3.Cleanup.Selected"
+          ],
+          "service_template": "G2C.CJAuth.session.<verified-backend-uuid>",
+          "slot_template": "M3.Cleanup.Selected",
+          "source": "ios/App/DevelopmentTripHost.swift@f254fab6; actual Root and native evidence tracked in #27/PR453",
+          "principal_binding": "Exact verified backend/account/applicationIdentifier/accessGroup and original control bytes; Selected is environment-wide and must still point at the original account",
+          "sensitive_fields": [
+            "Original backend/account/device/generation routing; no server operation ID or capability"
+          ],
+          "retention_category": "cleanup_reconciliation",
+          "retention": "Retain original recovery evidence while pending/UNKNOWN; after original content completion and acknowledged device receipt, A must retire writers and finalize exact original records. Never a90-day log TTL or ordinary business access grant.",
+          "cleanup_protocol": "CLEANUP-CONTROL-RECORDS@1",
+          "finalization_protocol": "CLEANUP-CONTROL-RECORDS@1",
+          "cleanup_hook": "A-owned local post-terminal finalization; no server content hook or DEVICE3 receipt attests these records. App-wide completion requires actual native finalization evidence.",
+          "restore_fence": "Finalized controls cannot restore SDK/ordinary access; optional nonsecret hashed terminal marker only; mismatched/replaced/unknown records remain unconfirmed"
+        },
+        {
+          "id": "manifest",
+          "owner": "A / App original cleanup control records",
+          "owner_line": "A",
+          "status": "provided_in_App_Root_PR453_f254fab6; finalization_not_yet_verified",
+          "objects": [
+            "Keychain:G2C.CJAuth.session.<verified-backend-uuid>/M3.Cleanup.Manifest.<verified-account-uuid>"
+          ],
+          "service_template": "G2C.CJAuth.session.<verified-backend-uuid>",
+          "slot_template": "M3.Cleanup.Manifest.<verified-account-uuid>",
+          "source": "ios/App/DevelopmentTripHost.swift@f254fab6; actual Root and native evidence tracked in #27/PR453",
+          "principal_binding": "Exact verified backend/account/applicationIdentifier/accessGroup and original control bytes; Selected is environment-wide and must still point at the original account",
+          "sensitive_fields": [
+            "Original scope/nonce, SDK bytes hash, exact native directory references and key UUIDs"
+          ],
+          "retention_category": "cleanup_reconciliation",
+          "retention": "Retain original recovery evidence while pending/UNKNOWN; after original content completion and acknowledged device receipt, A must retire writers and finalize exact original records. Never a90-day log TTL or ordinary business access grant.",
+          "cleanup_protocol": "CLEANUP-CONTROL-RECORDS@1",
+          "finalization_protocol": "CLEANUP-CONTROL-RECORDS@1",
+          "cleanup_hook": "A-owned local post-terminal finalization; no server content hook or DEVICE3 receipt attests these records. App-wide completion requires actual native finalization evidence.",
+          "restore_fence": "Finalized controls cannot restore SDK/ordinary access; optional nonsecret hashed terminal marker only; mismatched/replaced/unknown records remain unconfirmed"
+        },
+        {
+          "id": "execution",
+          "owner": "A / App original cleanup control records",
+          "owner_line": "A",
+          "status": "provided_in_App_Root_PR453_f254fab6; finalization_not_yet_verified",
+          "objects": [
+            "Keychain:G2C.CJAuth.session.<verified-backend-uuid>/M3.Cleanup.Execution.<verified-account-uuid>"
+          ],
+          "service_template": "G2C.CJAuth.session.<verified-backend-uuid>",
+          "slot_template": "M3.Cleanup.Execution.<verified-account-uuid>",
+          "source": "ios/App/DevelopmentTripHost.swift@f254fab6; actual Root and native evidence tracked in #27/PR453",
+          "principal_binding": "Exact verified backend/account/applicationIdentifier/accessGroup and original control bytes; Selected is environment-wide and must still point at the original account",
+          "sensitive_fields": [
+            "Original native intent ID, scope/binding hashes and per-target physical outcomes"
+          ],
+          "retention_category": "cleanup_reconciliation",
+          "retention": "Retain original recovery evidence while pending/UNKNOWN; after original content completion and acknowledged device receipt, A must retire writers and finalize exact original records. Never a90-day log TTL or ordinary business access grant.",
+          "cleanup_protocol": "CLEANUP-CONTROL-RECORDS@1",
+          "finalization_protocol": "CLEANUP-CONTROL-RECORDS@1",
+          "cleanup_hook": "A-owned local post-terminal finalization; no server content hook or DEVICE3 receipt attests these records. App-wide completion requires actual native finalization evidence.",
+          "restore_fence": "Finalized controls cannot restore SDK/ordinary access; optional nonsecret hashed terminal marker only; mismatched/replaced/unknown records remain unconfirmed"
+        },
+        {
+          "id": "device",
+          "owner": "A / App original cleanup control records",
+          "owner_line": "A",
+          "status": "provided_in_App_Root_PR453_f254fab6; finalization_not_yet_verified",
+          "objects": [
+            "Keychain:G2C.CJAuth.session.<verified-backend-uuid>/M3.Cleanup.Device.<verified-account-uuid>"
+          ],
+          "service_template": "G2C.CJAuth.session.<verified-backend-uuid>",
+          "slot_template": "M3.Cleanup.Device.<verified-account-uuid>",
+          "source": "ios/App/DevelopmentTripHost.swift@f254fab6; actual Root and native evidence tracked in #27/PR453",
+          "principal_binding": "Exact verified backend/account/applicationIdentifier/accessGroup and original control bytes; Selected is environment-wide and must still point at the original account",
+          "sensitive_fields": [
+            "Exact original registration/action/call/receipt bytes, limited device/receipt capabilities, refusal/ACK and native intent state"
+          ],
+          "retention_category": "cleanup_reconciliation",
+          "retention": "Retain original recovery evidence while pending/UNKNOWN; after original content completion and acknowledged device receipt, A must retire writers and finalize exact original records. Never a90-day log TTL or ordinary business access grant.",
+          "cleanup_protocol": "CLEANUP-CONTROL-RECORDS@1",
+          "finalization_protocol": "CLEANUP-CONTROL-RECORDS@1",
+          "cleanup_hook": "A-owned local post-terminal finalization; no server content hook or DEVICE3 receipt attests these records. App-wide completion requires actual native finalization evidence.",
+          "restore_fence": "Finalized controls cannot restore SDK/ordinary access; optional nonsecret hashed terminal marker only; mismatched/replaced/unknown records remain unconfirmed"
+        },
+        {
+          "id": "account",
+          "owner": "A / App original cleanup control records",
+          "owner_line": "A",
+          "status": "provided_in_App_Root_PR453_f254fab6; finalization_not_yet_verified",
+          "objects": [
+            "Keychain:G2C.CJAuth.session.<verified-backend-uuid>/M3.Cleanup.Account.<verified-account-uuid>"
+          ],
+          "service_template": "G2C.CJAuth.session.<verified-backend-uuid>",
+          "slot_template": "M3.Cleanup.Account.<verified-account-uuid>",
+          "source": "ios/App/DevelopmentTripHost.swift@f254fab6; actual Root and native evidence tracked in #27/PR453",
+          "principal_binding": "Exact verified backend/account/applicationIdentifier/accessGroup and original control bytes; Selected is environment-wide and must still point at the original account",
+          "sensitive_fields": [
+            "Exact original preparation/confirmation/progress bytes and limited original-operation progress/device capability"
+          ],
+          "retention_category": "cleanup_reconciliation",
+          "retention": "Retain original recovery evidence while pending/UNKNOWN; after original content completion and acknowledged device receipt, A must retire writers and finalize exact original records. Never a90-day log TTL or ordinary business access grant.",
+          "cleanup_protocol": "CLEANUP-CONTROL-RECORDS@1",
+          "finalization_protocol": "CLEANUP-CONTROL-RECORDS@1",
+          "cleanup_hook": "A-owned local post-terminal finalization; no server content hook or DEVICE3 receipt attests these records. App-wide completion requires actual native finalization evidence.",
+          "restore_fence": "Finalized controls cannot restore SDK/ordinary access; optional nonsecret hashed terminal marker only; mismatched/replaced/unknown records remain unconfirmed"
+        }
+      ],
+      "principal_binding": "Actual App Root verified backend/account/applicationIdentifier/accessGroup; exact original record and Selected routing comparison",
+      "sensitive_fields": "Original cleanup requests/responses, limited-purpose capabilities and native manifests/intents; no ordinary SDK token is granted by this category",
+      "retention": "Original recovery evidence until terminal proofs; A post-terminal exact-record finalization required, never diagnostic TTL",
+      "cleanup_hook": "CLEANUP-CONTROL-RECORDS@1 local A finalization obligation, distinct from online content hooks and DEVICE3 targets",
+      "restore_fence": "Retire original control writers; never recover business identity; optional nonsecret hashed terminal marker only"
+    },
+    {
+      "id": "external-processing",
+      "owner": "CJ-008 / provider owners",
+      "status": "not_provisioned",
+      "principal_binding": "Required before user data is stored; server-authenticated principal, never caller owner",
+      "sensitive_fields": "Domain owner must enumerate before activation",
+      "retention": "UNDECIDED; activation blocked",
+      "cleanup_hook": "UNIMPLEMENTED; domain owner must register before activation",
+      "restore_fence": "UNIMPLEMENTED; must replay revocations before reads",
+      "owner_line": "B / provider owners",
+      "retention_category": "external_unprovisioned"
+    }
+  ],
+  "staff_stores": [
+    {
+      "id": "jt-workbench-staff",
+      "owner": "JT Agent workbench / operations",
+      "status": "hk_staff_demo_only; no CJ or customer principal",
+      "principal_binding": "Dedicated JT username, assigned staff role and password sign-in only (no second factor since 2026-11-27). No CJ account or user UUID mapping.",
+      "sensitive_fields": "Staff usernames and authorization state, salted password hashes, session digests, dormant legacy authenticator columns (cleared by migration 004), append-only audit, synthetic signals and reviews.",
+      "retention": "Staff credentials and sessions are erased on confirmed offboarding. Retain append-only audit under the staff access policy and keep the disabled username reserved for that audit. Initial backups are restricted to the dedicated instance-local directory. Off-host backup and local backup retention require a separate approved policy.",
+      "cleanup_hook": "deploy/hk/jt-workbench/offboard.py: dedicated owner only, requires an already disabled exact staff username, erases credentials, legacy setup grants, throttling and sessions in one transaction. Audit remains append-only. This store has no CJ account cleanup target.",
+      "restore_fence": "Restore only into the isolated workbench database while its public route is disabled. Clear all restored sessions and passwords and reconcile retired accounts against the latest staff roster before reopening; the approved recovery administrator sets a new password and then resets the passwords of the other current staff.",
+      "owner_line": "JT2 and deployment operator",
+      "retention_category": "employee_access_and_append_only_audit"
+    }
+  ],
+  "evidence_tree": "3c52f72daf1d8e2304c0c569b47e68d92a4b323e",
+  "production_activation": "BLOCKED; source/local acceptance does not provision production",
+  "candidate_sources": {
+    "memory": "426d337b0647d7770f1716fad83f2e5e724d28e4",
+    "trip": "5fd115fc97e542bc8776a445d8245fd272000e56",
+    "needs": "c821b34d607016c6dbc1020c203621841f1a60e8",
+    "feedback": "cf48196e5eb5012630603172951d5c75a46adec4",
+    "run_display": "414e5c19d8470ac2fbdc645ddfaedeee8dd6039f",
+    "manual_preview": "6944a66186800ecd26246ce7028d9c9a8767f810",
+    "usage_status": "8cf6a85b56651cab9f20d056fcec2831b31f543d",
+    "original_usage_association": "0685dbf8ad9622ad56c4435cb2fc47c3096046d1",
+    "cleanup_progress": "514aba717dd0e0a7f7783b6d9072d347cdb0a623",
+    "memory_management": "a7e706ce44095d43ab0b80c2e75a2bf81927ce76",
+    "memory_lifecycle_adapter": "0045e423f004f873e2786aa98b2600b70772a921",
+    "feasibility_current": "2df1fe0d0a363ee24f3f372405dd2f31f57b3fbb"
+  }
+}
