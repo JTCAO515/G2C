@@ -551,9 +551,9 @@
       "version": 69,
       "name": "lio_turn_trace",
       "file": "backend/migrations/0069_lio_turn_trace.sql",
-      "sha256": "c64a2b13864cfae913b59f806570dd513850c89fdb3ebcdca33e81473bf3bd45",
+      "sha256": "3d59c1bb14561c6fce3022787aa7566e7addc199e8e7ad76ba6e5f8fb8ecfb7e",
       "down": "backend/migrations/down/0069_lio_turn_trace.down.sql",
-      "down_sha256": "3d2a7928ffc7012cb035ab005ad50e6e9255ceec03cdeaa43120fd4e95739197"
+      "down_sha256": "5b2cbe608f8c6abf9a16b6eca3e9b363404360a14aa6035d07d54ea3b644d1f0"
     }
   ]
 }

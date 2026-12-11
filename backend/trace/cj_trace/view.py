@@ -1,6 +1,6 @@
 """Read-only views of the RUN trace (#2646).
 
-Every read runs in one READ ONLY transaction and shows unexpired cj_lio_turn_trace rows only. The table has FORCE
+Every read runs in one READ ONLY transaction and shows unexpired, unerased cj_lio_turn_trace rows only. The table has FORCE
 ROW LEVEL SECURITY with policies for the runtime role alone, so the reader must be the cluster superuser (or
 BYPASSRLS), as for deploy/hk/memory_sensitive_count; anything else would read zero rows and look like "no trace",
 so it is refused. Accounts are shown as the first 12 hex of SHA-256(scope), never the scope itself. Stored values
@@ -25,7 +25,7 @@ import os
 import sys
 
 SEES_EVERY_SCOPE = 'SELECT rolsuper OR rolbypassrls FROM pg_roles WHERE rolname = current_user'
-LIVE = 'expires_at>clock_timestamp()'
+LIVE = 'expires_at>clock_timestamp() AND erased_at IS NULL'
 COLUMNS = ('id', 'scope', 'run_id', 'conversation_id', 'message_id', 'chain', 'kind', 'name', 'attempt_id', 'status',
            'started_at', 'duration_ms', 'input_tokens', 'output_tokens', 'cached_tokens', 'reasoning_tokens', 'input',
            'output', 'meta', 'redaction', 'expires_at')

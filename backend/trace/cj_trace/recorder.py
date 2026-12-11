@@ -258,9 +258,11 @@ def _prepare(item):
 INSERT = ('INSERT INTO cj_lio_turn_trace(scope,run_id,conversation_id,message_id,chain,kind,name,attempt_id,status,'
           'started_at,duration_ms,input_tokens,output_tokens,cached_tokens,reasoning_tokens,input,output,meta,redaction) '
           'VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,to_timestamp(%s),%s,%s,%s,%s,%s,%s::jsonb,%s::jsonb,%s::jsonb,%s)')
-PURGE = ('DELETE FROM cj_lio_turn_trace WHERE id IN (SELECT id FROM cj_lio_turn_trace '
-         'WHERE expires_at<clock_timestamp() ORDER BY expires_at LIMIT 1000)')
-ERASE = "DELETE FROM cj_lio_turn_trace WHERE scope=nullif(current_setting('cj.message_scope',true),'')"
+# The runtime role holds no DELETE: purge and erasure blank the content; the database stamps erased_at.
+BLANK = "UPDATE cj_lio_turn_trace SET input='{}',output=NULL,meta='{}' WHERE erased_at IS NULL AND "
+PURGE = (BLANK + 'id IN (SELECT id FROM cj_lio_turn_trace WHERE erased_at IS NULL AND expires_at<clock_timestamp() '
+         'ORDER BY expires_at LIMIT 1000)')
+ERASE = BLANK + "scope=nullif(current_setting('cj.message_scope',true),'')"
 
 
 class PgSink:
@@ -391,7 +393,7 @@ class PgSink:
         _audit.warning('LIO_TRACE_WRITE_FAILED reason=%s rows=%d', type(error).__name__, count)
 
     def purge(self, scope):
-        """Delete expired rows of every account through one runtime connection; returns how many."""
+        """Blank expired rows of every account through one runtime connection; returns how many."""
         total = 0
         with self.database.connect(scope) as connection:
             for _ in range(100):
@@ -418,10 +420,10 @@ class PgSink:
 
 
 def erase_scope(cursor):
-    """Delete every trace row of the account bound to `cursor` (cj.message_scope), inside the caller's transaction.
+    """Blank every trace row of the account bound to `cursor` (cj.message_scope), inside the caller's transaction.
 
     For erasure paths that must also clear de-identified copies (e.g. a traveler deleting a memory item):
-    one line in that transaction. Returns the number of rows deleted.
+    one line in that transaction. Returns the number of rows blanked.
     """
     cursor.execute(ERASE)
     return cursor.rowcount

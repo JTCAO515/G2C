@@ -130,11 +130,14 @@ def main(config, conninfo):
             assert conn.execute('SELECT count(*) FROM cj_lio_turn_trace').fetchone()[0] == 3
             refused(conn, "UPDATE cj_lio_turn_trace SET status='x'")
             refused(conn, 'TRUNCATE cj_lio_turn_trace')
+            refused(conn, 'DELETE FROM cj_lio_turn_trace')                     # no DELETE for the runtime
+            refused(conn, "UPDATE cj_lio_turn_trace SET input='{\"a\":1}'")      # blanking is the only change
+            refused(conn, 'UPDATE cj_lio_turn_trace SET erased_at=now()')
             refused(conn, 'INSERT INTO cj_lio_turn_trace(scope,created_at) VALUES(%s,now())', (ALICE,))
         with conn.transaction():
             bound(conn, BOB)
             assert conn.execute('SELECT count(*) FROM cj_lio_turn_trace').fetchone()[0] == 1   # only its own
-    print('PASS runtime: own account only, no content reads, no UPDATE/TRUNCATE, no clock columns')
+    print('PASS runtime: own account only, no content reads, no DELETE/TRUNCATE, only blanking, no clock columns')
 
     # A retired account cannot get new rows (0035 account_retired).
     erin_digest = sha256(ERIN.encode()).hexdigest()
@@ -187,7 +190,7 @@ def main(config, conninfo):
             raise AssertionError('a row-limited role read the trace as if it were empty')
     print('PASS reader: lists, one RUN, one conversation (HTML), export; read-only; a limited role is refused')
 
-    # --- retention: expired rows vanish for the reader, and any runtime connection purges them -------------
+    # --- retention: expired rows vanish for the reader, and any runtime connection blanks them -------------
     with owner() as conn:
         conn.execute('ALTER TABLE cj_lio_turn_trace DISABLE TRIGGER cj_lio_turn_trace_stamp')
         conn.execute("UPDATE cj_lio_turn_trace SET created_at=created_at-interval '31 days',"
@@ -195,18 +198,23 @@ def main(config, conninfo):
         conn.execute('ALTER TABLE cj_lio_turn_trace ENABLE TRIGGER cj_lio_turn_trace_stamp')
         with view.reader(conn) as cursor:
             assert [r['kind'] for r in view.run(cursor, 'run-a1')] == ['model', 'check']
-    assert sink.purge(BOB) == 1                                                 # Bob's connection purges Alice's
+    assert sink.purge(BOB) == 1                                                 # Bob's connection blanks Alice's
+    assert sink.purge(BOB) == 0
+    blanked = ('SELECT count(*) FROM cj_lio_turn_trace WHERE scope=%s AND erased_at IS NOT NULL '
+               "AND input='{}' AND output IS NULL AND meta='{}'")
     with owner() as conn:
-        assert conn.execute('SELECT count(*) FROM cj_lio_turn_trace').fetchone()[0] == 3
-    print('PASS expired rows are hidden from readers and purged through any account')
+        assert conn.execute(blanked, (ALICE,)).fetchone()[0] == 1
+    print('PASS expired rows are hidden from readers and their content is blanked through any account')
 
     # --- erasure: the account's own erase, and the receipt cascade the account hook relies on ----------------
     with runtime() as conn, conn.transaction():
         bound(conn, BOB)
         assert cj_trace.erase_scope(conn.cursor()) == 1
     with owner() as conn:
-        assert conn.execute('SELECT count(*) FROM cj_lio_turn_trace WHERE scope=%s', (BOB,)).fetchone()[0] == 0
-        assert conn.execute('SELECT count(*) FROM cj_lio_turn_trace WHERE scope=%s', (ALICE,)).fetchone()[0] == 2
+        assert conn.execute(blanked, (BOB,)).fetchone()[0] == 1
+        assert conn.execute(blanked, (ALICE,)).fetchone()[0] == 1                 # only the expired one
+        with view.reader(conn) as cursor:
+            assert view.run(cursor, 'run-b1') == []
         # The account hook deletes receipts as cj_local_cleanup, which has no privilege on the trace table: the
         # cascade must still go through (referential actions bypass grants and row security).
         with conn.transaction():
@@ -217,8 +225,9 @@ def main(config, conninfo):
                                 (ALICE,)).rowcount == 1
             conn.execute('RESET ROLE')
             conn.execute('DROP POLICY t2646 ON cj_message_receipt')
-        assert conn.execute('SELECT count(*) FROM cj_lio_turn_trace').fetchone()[0] == 0
-    print('PASS erase_scope clears one account; the cleanup role deleting the RUN receipt cascades its trace')
+        assert conn.execute('SELECT count(*) FROM cj_lio_turn_trace WHERE scope=%s', (ALICE,)).fetchone()[0] == 0
+        assert conn.execute('SELECT count(*) FROM cj_lio_turn_trace').fetchone()[0] == 1     # Bob's blanked row
+    print('PASS erase_scope blanks one account; the cleanup role deleting the RUN receipt cascades its trace')
 
     # --- writer failure never raises; down refuses while rows exist, then reverts cleanly ------------------
     cj_trace.record(binding(ALICE, 'run-missing'), 'note', 'harness.context', input={})   # FK: no such RUN
