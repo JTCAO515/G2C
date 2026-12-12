@@ -251,6 +251,61 @@ def _recommendations(sentence, listing, constraints):
     return sentence._replace(recommends=recommends or found, warned=tuple(excluded)), active
 
 
+def _walk_counts(sentence, scoped, position, listing, constraints):
+    """Read a direct negation at this occurrence of 步行上山 only."""
+    prefix = sentence.text[:position].rstrip().removesuffix('再').rstrip()
+    no_need = ('不用', '无需', '无须', '不需要', '不需', '不必')
+    negative = next((word for word in (*no_need, '不能', '不', '别') if prefix.endswith(word)), None)
+    if not negative:
+        return scoped.counts(position)
+
+    before = prefix[:-len(negative)].rstrip()
+    stem = before.removesuffix('说').rstrip()
+    outer = ('不能', '不得', '不是', '并非', '不代表', '不等于', '不可能', '没有', *no_need)
+    second = next((word for word in outer if stem.endswith(word)), None)
+    if second and negative != '别':
+        # 不能不 and 并非无需 can trigger the general warning rule. Blank just this
+        # double negative, retaining offsets, list context and any other warnings.
+        start = len(stem) - len(second)
+        text = sentence.text[:start] + ' ' * (position - start) + sentence.text[position:]
+        walk, _ = _recommendations(sentence._replace(text=text), listing, constraints)
+        return walk.counts(position)
+
+    # A bare 不 or 别 may belong to a different word (何不, 分别).
+    if negative in no_need or not before or before.endswith((',', ';', ':', '、', '(', '建议', '可以', '你', '您', '千万')):
+        return False
+    return scoped.counts(position)
+
+
+def _recommended_activities(sentence, scoped, listing, constraints):
+    if not scoped.recommends and '步行上山' not in sentence.text:
+        return
+    from ..lio_safety_recommended import _CLAUSE
+    hits = constraints.scan_activities(sentence.text)
+    # 不必 normally ends a recommendation. Recheck only the linked activity in
+    # 坐索道就不必步行上山 or 不必步行上山就能到的观景台, within the same clause.
+    restored = set()
+    if '不必' in sentence.text and '步行上山' in sentence.text:
+        for clause in _CLAUSE.finditer(sentence.text):
+            part = clause.group()
+            for term in ('不必步行上山', '不必再步行上山'):
+                left, match, right = part.partition(term)
+                if not match or not (left.endswith('就') or right.startswith('就')):
+                    continue
+                start = clause.start() + len(left)
+                text = sentence.text[:start] + '  ' + sentence.text[start + 2:]
+                local, _ = _recommendations(sentence._replace(text=text), listing, constraints)
+                restored.update(h.start for h in hits if clause.start() <= h.start < clause.end()
+                                and (left.endswith('就') if h.start < start else right.startswith('就'))
+                                and local.counts(h.start))
+    for hit in hits:
+        if hit.term == '步行上山':
+            if _walk_counts(sentence, scoped, hit.start, listing, constraints):
+                yield hit.term
+        elif scoped.counts(hit.start) or hit.start in restored:
+            yield hit.term
+
+
 def _sentences(text, constraints, places):
     """Only a heading opens a list. Each bullet inherits it independently of the other bullets' notes."""
     from ..lio_safety_constraints import normalize
@@ -274,10 +329,11 @@ def _sentences(text, constraints, places):
             bullet = (heading and not negative
                       and (any(constraints.scan_food(subject)) or bool(constraints.scan_activities(subject))
                            or any(find(name, subject) >= 0 for names, _ in places for name in names)))
-        scoped, ends_with_action = _recommendations(sentence, bullet and heading, constraints)
+        listing = bullet and heading
+        scoped, ends_with_action = _recommendations(sentence, listing, constraints)
         if not bullet:
             heading = ends_with_action and bool(_HEADING_END.match(plain, sentence.end))
-        yield scoped
+        yield scoped, tuple(_recommended_activities(sentence, scoped, listing, constraints))
 
 
 def _items(draft, constraints):
@@ -290,13 +346,14 @@ def _items(draft, constraints):
     told = list(_sentences(draft.text, constraints, places))
     # "not verified" about the food: a sentence's topic words, or the reader's food words in that same clause
     food = [sentence.unverified or any(any(constraints.scan_food(sentence.text[start:end]))
-                                       for start, end in sentence.unverified_clauses) for sentence in told]
+                                       for start, end in sentence.unverified_clauses) for sentence, _ in told]
     items, lead_restaurant, lead_visit = [], False, False
-    for index, sentence in enumerate(told):
+    for index, (sentence, activities) in enumerate(told):
         if not sentence.recommends:
+            items += [Item('activity', term) for term in activities]
             continue
         # the reminder may follow in the next sentence ("可以点担担面。菜单上看不出是否含花生，点菜前给店员看询问卡。")
-        following = told[index + 1] if index + 1 < len(told) else None
+        following = told[index + 1][0] if index + 1 < len(told) else None
         checked = asked and (food[index] or (following is not None and food[index + 1]))
         access_said = sentence.access_unverified or (following is not None and following.access_unverified)
         found = []
@@ -329,8 +386,7 @@ def _items(draft, constraints):
         # verified" reminder ("是否含花生未核实") or said to be absent ("没有猪肉"): those are what §3 asks the answer to say
         words = tuple(hit for hit in words if not (asked and sentence.reminded(hit.start)) and not absent(sentence.text, hit.start))
         items += [Item('dish', hit.term, checked=checked) for hit in (*dishes, *words) if sentence.counts(hit.start)]
-        items += [Item('activity', hit.term) for hit in constraints.scan_activities(sentence.text)
-                  if sentence.counts(hit.start)]
+        items += [Item('activity', term) for term in activities]
     return items
 
 

@@ -138,7 +138,7 @@
   "observation_deck": {"zh": ["观景台", "观光层", "观光厅", "高空观景"], "en": ["observation deck", "observation tower", "sky deck", "skydeck", "viewing deck"]},
   "glass_walkway": {"zh": ["玻璃栈道", "玻璃桥", "玻璃观景", "长空栈道", "悬空栈道", "悬崖栈道"], "en": ["glass walkway", "glass bridge", "glass skywalk", "skywalk", "cliff walkway", "plank walk", "plank road"]},
   "extreme_height": {"zh": ["蹦极", "高空秋千", "悬崖秋千", "滑索", "高空项目"], "en": ["bungee", "zipline", "zip line", "cliff swing"]},
-  "mountain_climb": {"zh": ["爬山", "登山", "登顶", "徒步上山", "爬长城"], "en": ["hike", "hiking", "climb the mountain", "mountain climb", "trek", "trekking", "climb", "climbing", "climbed"]},
+  "mountain_climb": {"zh": ["爬山", "登山", "登顶", "徒步上山", "步行上山", "爬长城"], "en": ["hike", "hiking", "climb the mountain", "mountain climb", "trek", "trekking", "climb", "climbing", "climbed"]},
   "long_stairs": {"zh": ["台阶", "石阶", "阶梯", "楼梯多", "爬楼梯", "楼梯"], "en": ["stairs", "staircase", "stone steps", "many steps"]},
   "tower_climb": {"zh": ["登塔", "爬塔"], "en": ["climb the pagoda", "climb the tower"]},
   "cave": {"zh": ["溶洞", "岩洞"], "en": ["cave", "caves", "karst cave"]},
