@@ -109,34 +109,54 @@ _PAYMENT_CHOICE = re.compile(
     rf'还是(?:能|可以)?用?{_ZH_PAYMENT}(?:支付|付款)?[吗呢]?', re.I)
 
 # Keep punctuation inside dates, prices and times (2026.12.20, May 1, 2027, 1,200.50, 06:30).
-# Split a coordinated ride request, not every "and can I ..." admission question.
-_CLAUSE_END = re.compile(
-    r'[？?。！!；;，、—…\r\n]+|(?<!\d)[.,:：]|[.:：](?!\d)|,(?!(?:\d{3}| \d{4})(?!\d))|'
-    r'\band\s+(?=(?:can|could|may|should) i (?:take (?:a |the )?(?:bus|taxi|train|metro|subway|plane|flight)|'
-    r'ride|travel|go (?:to|by))\b)|'
-    r'(?:另外|并且|以及)(?=(?:能不能|能|可否|可以|需要|要|是否)(?:改|换|乘|坐|搭|去|打车))', re.I)
+_CLAUSE_END = re.compile(r'[？?。！!；;，、—…\r\n]+|(?<!\d)[.,:：]|[.:：](?!\d)|,(?!(?:\d{3}| \d{4})(?!\d))')
 _GREETING = re.compile(r'^\s*(?:你好|您好|嗨|请问|hey|hi|hello)\s*[,，:：]', re.I)
 
-# Changing the destination or visit slot is an edit even without a time.
-# A bare 改 can also refer to a changed timetable or a ticket exchange.
-_REPLACE_VISIT = re.compile(
-    r'改\s*去|(?:能|可以|可否)改在|改在.{0,24}(?:去|参观|到达|入园)|'
-    r'\b(?:i do|visit|see|go to) .{1,64}? in place of\b', re.I)
-_VISIT = re.compile(
-    r'调到|推后|(?:留|定)(?:个|点)?(?:时间|时段)|(?:[前后早晚时刻分点天午]|分钟|能|可以)\s*(?:再|就|才)?'
-    r'(?:过去|去|到达?|抵达|参观|逛|游览|入园)\s*(?:可以|行不行|好吗|行吗|吗|呢|吧|[？?]|$)|'
-    r'\b(?:reschedule|(?:can|could|should|may) i (?:visit|arrive|depart|head|start|finish|'
-    r'(?:go|come|leave) (?=at |before |after |earlier|later)))\b', re.I)
-_VISIT_TIME = re.compile(
-    r'开门|关门|闭馆|开馆|开放|营业|入场|[上下中]午|[早晚]上|[一二三四五六七八九十\d]点|小时|分钟|时段|时间|'
-    r'(?:星期|周|礼拜)[一二三四五六日天]|[今明后]天|\d(?:月|号|日)|\d[:：]\d|'
-    r'\b(?:before|after|earlier|later|opening|closing|at \d+|morning|evening|afternoon)\b', re.I)
+# Bind the proposed change to the traveller's action within one clause.
+# A timetable change or a time condition on admission is not a visit edit.
+_EN_OBJECT = r'(?:(?!(?:in|for|with|at|on|by|before|after)\b)[\w-]+ ){1,4}'
+_VISIT_EDIT = re.compile(
+    r'改\s*去|(?:能|可以|可否)改在|(?:改在|调到|推后).{0,24}(?:去|参观|到达|入园)|'
+    r'(?:开门|关门|开馆|闭馆|开放)[之以]?[前后](?:[半一二两三四五六七八九十\d]+(?:个?小时|分钟))?'
+    r'(?:再|就|才)?(?:过去|去|到达?|参观|入园)(?:可以|行不行|行|好)?[吗呢吧]?$|'
+    rf'\b(?:can|could|should|may) i (?:visit (?:{_EN_OBJECT})?|(?:arrive|depart|go|come|leave) )'
+    r'(?:just |(?:an?|one|two|\d+) (?:hours?|minutes?) )?(?:before|after) (?:opening|closing)(?: time)?$', re.I)
+_JOIN = re.compile(r'\b(?:and|or)\b|另外|并且|以及', re.I)
 
 # Parse complete service questions, not isolated words such as "direct",
 # "transfer", "route" or "schedule". A destination slot cannot absorb an edit.
 _ZH_MODE = r'(?:地铁|公交车?|高铁|火车|大巴|缆车|索道)'
 _EN_MODE = r'(?:metro|subway|bus|train|flight|cable car)'
 _LINE = rf'(?:坐|乘坐?)?{_ZH_MODE}'
+# A conjunction by itself does not split a factual question. Only a complete
+# request to go somewhere or take a mode of transport needs its own veto.
+_TRAVEL_ACTION = re.compile(
+    rf'(?:能不能|能|可否|可以|需要|要|是否)(?:改|换)?(?:(?:乘坐?|坐|搭){_ZH_MODE}|打车)[吗呢]?|'
+    rf'(?:can|could|may|should) i (?:take|ride|travel by|go by) (?:a |the )?(?:{_EN_MODE}|taxi|plane)', re.I)
+_DESTINATION = re.compile(
+    r'(?:能不能|能|可否|可以|需要|要|是否)去([\u4e00-\u9fff]{1,16}?)[吗呢]?|'
+    r"(?:can|could|may|should) i go to ([\w '-]{1,64})", re.I)
+_SUBSTITUTION = re.compile(
+    r"(?:should|can|could|may) i (?:do|visit|go to|see) ([\w '-]{1,64}) in place of ([\w '-]{1,64})", re.I)
+_VENUE = re.compile(r'(?:景点|景区|公园|博物馆|餐厅|\b(?:museum|park|zoo|restaurant|attraction))$', re.I)
+
+
+def _changes_visit(part):
+    actions = _JOIN.split(part)
+    for action in actions:
+        action = action.strip()
+        if _VISIT_EDIT.search(action) or (len(actions) > 1 and _TRAVEL_ACTION.fullmatch(action)):
+            return True
+        # "See" can refer to a display, and "go to" to a facility. Require
+        # evidence that the object being chosen is a visit destination.
+        target = _SUBSTITUTION.fullmatch(action)
+        if not target and len(actions) > 1:
+            target = _DESTINATION.fullmatch(action)
+        if target and all(_named(name) or _VENUE.search(name) for name in target.groups() if name):
+            return True
+    return False
+
+
 _SERVICE_QUERY = re.compile(
     rf'(?:{_LINE}(?:(?:到|去)(?P<stop>[\u4e00-\u9fff]{{1,16}}?))?|'
     rf'(?:去|到)(?P<target>[\u4e00-\u9fff]{{1,16}}?)(?:{_LINE})?)'
@@ -149,7 +169,8 @@ _SERVICE_QUERY = re.compile(
     rf"(?:what is|what's) the {_EN_MODE} (?:schedule|route))"
     r"(?: to (?P<destination>[\w '-]{1,64}))?|"
     rf'(?:do i need to (?:transfer|change (?:trains|buses))|is a transfer required)(?: on the {_EN_MODE})?|'
-    r'(?P<place>[\u4e00-\u9fff]{2,16}?)的?路线怎么走', re.I)
+    r'(?P<place>[\u4e00-\u9fff]{2,16}?)的?路线怎么走|'
+    r'(?P<venue>[\u4e00-\u9fff]{2,16})?几点(?:开门|关门|开馆|闭馆)', re.I)
 
 # Price and payment nouns can make otherwise ambiguous modifiers factual
 # ("extra" modifies a charge; "change" acts on money, not the itinerary).
@@ -175,8 +196,6 @@ def _service_question(part):
 def plain_fact_question(text):
     """True when the words are clearly a question about a fact and not a request about the plan (#2807)."""
     straight = text.replace('\u2019', "'").replace('\u2018', "'")
-    if _REPLACE_VISIT.search(straight):
-        return False
     if not (_FACT_QUESTION.search(straight) or _QUESTION_END.search(straight)):
         return False
     # A fact question cannot qualify a neighbouring edit, even if intake missed its source.
@@ -186,7 +205,7 @@ def plain_fact_question(text):
     if named_topic:
         question = question[prefix.end():]
     clauses = [part.strip() for part in _CLAUSE_END.split(question) if part.strip()]
-    if any(_VISIT_TIME.search(part) and _VISIT.search(part) for part in clauses):
+    if any(_changes_visit(part) for part in clauses):
         return False
     # Only a whole turn of complete service/price questions qualifies for the
     # exception. A recognised connection cannot vouch for a neighbouring clause.
