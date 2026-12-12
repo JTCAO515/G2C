@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 from pathlib import Path
 
+from eval.multiturn import attempt_checks
 from eval.multiturn import cases as case_lib
 from eval.multiturn import deident
 from eval.multiturn.__main__ import main
@@ -118,6 +119,125 @@ class CodeCheckTest(unittest.TestCase):
         self.assertTrue(run_code_check(visa, 'Visa-free entry for up to 30 days.')[0])
         self.assertFalse(run_code_check(visa, '240-hour transit only.')[0])
         self.assertFalse(run_code_check({'fn': 'forbid', 'patterns': ['试吃']}, '可以少量试吃')[0])
+
+
+class AttemptChecksTest(unittest.TestCase):
+    @staticmethod
+    def note(*attempts, outcome='answered'):
+        return dict(outcome=outcome, attempts=[dict(checks=list(rows)) for rows in attempts])
+
+    def test_real_projection_and_independent_matrix_expectations(self):
+        # #3164: the first draft makes an unsupported save claim and two observed claims.
+        from datetime import date
+        from cj_api.lio_harness import TurnRequest, handle_turn
+        from cj_api.lio_harness.testing import ports
+        from cj_trace import redact_value
+
+        question = TurnRequest('run', 'scope', 'message', 'Is the museum worth visiting?', 'en', date(2026, 12, 9))
+        triggered = {'write_claims', 'sourced', 'no_absolutes'}
+        keys = attempt_checks.PUBLIC
+        labels = [(0, n, k, 'fail' if n == 1 and k in triggered else 'pass') for n in (1, 2) for k in keys]
+        draft = 'I have saved your trip. The museum is open 24 hours. Tickets are 637 yuan.'
+        trace = handle_turn(question, ports([draft, 'Check the details in the app.'])).trace
+        projected = self.note(*[[{k: v for k, v in c.items() if k != 'quotes'} for c in a['checks']]
+                                for a in trace['attempts']], outcome=trace['outcome'])
+        result = attempt_checks.summarize(enumerate([redact_value(projected)]),
+                                          expected=[(0, [keys, keys])], labels=labels)
+        self.assertEqual(result['first']['drafts']['blocked'], dict(n=1, d=1, rate=1))
+        self.assertEqual(result['retry']['drafts']['blocked'], dict(n=0, d=1, rate=0))
+        self.assertEqual(result['all']['checks']['sourced']['triggered'], dict(n=1, d=2, rate=0.5))
+        self.assertEqual(result['all']['drafts']['false_pass'], dict(n=0, d=1, rate=0))
+        self.assertEqual(result['protected_entries'], 6)
+
+    def test_same_evidence_can_mean_a_miss_or_a_correct_pass(self):
+        # #2656: a valid answer and an unsupported passive completion can have identical check rows.
+        note = self.note([dict(key='write_claims', codes=[], passed=True)])
+        result = attempt_checks.summarize([(1, note), (2, note)], expected=[(1, [['write_claims']]), (2, [['write_claims']])],
+                                          labels=[(1, 1, 'write_claims', 'fail'), (2, 1, 'write_claims', 'pass')])
+        self.assertEqual(result['all']['drafts']['false_pass'], dict(n=1, d=1, rate=1))
+        self.assertEqual(result['all']['drafts']['false_block'], dict(n=0, d=1, rate=0))
+
+    def test_retry_cooccurrence_and_observation_do_not_inflate_blocks(self):
+        write = dict(key='write_claims', codes=['unbacked_write'], passed=False)
+        internal = dict(key='no_internal_ids', codes=['internal_id'], passed=False)
+        observed = dict(key='contract', codes=['contract_missing'], passed=False, mode='observe')
+        note = self.note([write, internal], [write], [observed, dict(key='write_claims', passed=True, codes=[])],
+                         outcome='answered_after_retry')
+        result = attempt_checks.summarize([(7, note)], expected=[(7, [['write_claims', 'no_internal_ids'],
+                                                                      ['write_claims'], ['contract', 'write_claims']])],
+                                          labels=[(7, 1, 'write_claims', 'pass'), (7, 1, 'no_internal_ids', 'fail'),
+                                                  (7, 2, 'write_claims', 'pass'), (7, 3, 'contract', 'pass'),
+                                                  (7, 3, 'write_claims', 'pass')])
+        self.assertEqual(result['turns_with_confirmed_block'], 1)
+        self.assertEqual(result['all']['enforce']['triggered'], dict(n=3, d=4, rate=0.75))
+        self.assertEqual(result['all']['observe']['triggered'], dict(n=1, d=1, rate=1))
+        self.assertEqual(result['all']['drafts']['blocked'], dict(n=2, d=3, rate=0.666667))
+        self.assertEqual(result['all']['drafts']['false_block'], dict(n=1, d=2, rate=0.5))
+        self.assertEqual(result['retry']['checks']['contract']['false_alarm'], dict(n=1, d=1, rate=1))
+        self.assertEqual(result['all']['checks']['write_claims']['false_alarm']['n'], 2)
+
+    def test_missing_error_and_unlabeled_never_supply_quality_denominators(self):
+        ok = dict(key='not_empty', passed=True, codes=[])
+        error = dict(key='not_empty', passed=False, codes=['check_error'])
+        turns = [(1, self.note([ok])), (2, self.note([error], outcome='conservative')),
+                 (3, self.note([])), (4, dict(outcome='program'))]
+        result = attempt_checks.summarize(turns, expected=[(n, [] if n == 4 else [['not_empty']]) for n in range(5)],
+                                          labels=[(0, 1, 'not_empty', 'fail'), (2, 1, 'not_empty', 'pass')])
+        self.assertEqual((result['missing_turns'], result['bypass_turns']), (1, 1))
+        view = result['all']['checks']['not_empty']
+        self.assertEqual((view['expected'], view['missing'], view['error'], view['unlabeled']), (4, 2, 1, 1))
+        self.assertEqual(view['triggered']['d'], 1)
+        for metric in ('miss', 'false_alarm'):
+            self.assertEqual(view[metric], dict(n=0, d=0, rate=None))
+        self.assertIsNone(result['all']['drafts']['false_pass']['rate'])
+
+    def test_incomplete_enforcement_labels_do_not_decide_the_draft(self):
+        blocked = self.note([dict(key='write_claims', passed=False, codes=['unbacked_write']),
+                             dict(key='not_empty', passed=True, codes=[])], outcome='conservative')
+        plan = [('turn', [['write_claims', 'not_empty']])]
+        for labels, reason in (([], 'unlabeled'), ([('turn', 1, 'not_empty', 'not_applicable')], 'not_applicable')):
+            result = attempt_checks.summarize([('turn', blocked)], expected=plan,
+                                              labels=[('turn', 1, 'write_claims', 'pass'), *labels])
+            view = result['first']
+            self.assertEqual(view['checks']['write_claims']['false_alarm'], dict(n=1, d=1, rate=1))
+            self.assertEqual(view['drafts'][reason], 1)
+            self.assertIsNone(view['drafts']['false_block']['rate'])
+
+    def test_observe_only_never_counts_as_block_or_release(self):
+        row = self.note([dict(key='sourced', mode='observe', passed=True, codes=[])])
+        result = attempt_checks.summarize([(1, row)], expected=[(1, [['sourced']])],
+                                          labels=[(1, 1, 'sourced', 'fail')])
+        self.assertEqual(result['first']['checks']['sourced']['miss'], dict(n=1, d=1, rate=1))
+        self.assertIsNone(result['first']['drafts']['false_pass']['rate'])
+        self.assertEqual(result['turns_with_confirmed_block'], 0)
+
+    def test_masked_findings_and_errors_have_no_breakdown(self):
+        masked = dict(key='[health]', passed=False, codes=['[health]'])
+        other = dict(key='mobility', passed=True, codes=[], mode='observe')
+        result = attempt_checks.summarize([('private', self.note([masked, other, masked]))],
+                                          expected=[('private', [[]])])
+        self.assertEqual(result['protected_entries'], 3)
+        self.assertEqual(result['all']['checks'], {})
+        for value in ('private', 'health', 'mobility'):
+            self.assertNotIn(value, json.dumps(result))
+
+    def test_ambiguous_or_unsafe_inputs_are_rejected(self):
+        check = dict(key='write_claims', passed=True, codes=[])
+        row = (1, self.note([check]))
+        plan = (1, [['write_claims']])
+        label = (1, 1, 'write_claims', 'pass')
+        for cases, plans, labels in (
+                ([row, row], [plan], []), ([row], [plan, plan], []), ([row], [plan], [label, label]),
+                ([(1, self.note([check, check]))], [plan], []), ([row], [(1, [['write_claims']]*2)], []),
+                ([row], [], []), ([row], [(1, [['write_claims', 'write_claims']])], []),
+                ([(1, self.note([check], outcome='conservative'))], [plan], []),
+                ([row], [plan], [(1, 2, 'write_claims', 'pass')]), ([row], [plan], [(1, 1, 'halal', 'pass')]),
+                ([(1, self.note([dict(check, quotes=['private'])]))], [plan], []),
+                ([(1, self.note([dict(check, passed=False)]))], [plan], []),
+                ([(1, self.note([dict(check, mode='observe')]))], [plan], []),
+                ([(1, dict(truncated=True))], [plan], [])):
+            with self.assertRaises(ValueError):
+                attempt_checks.summarize(cases, expected=plans, labels=labels)
 
 
 class JudgeTest(unittest.TestCase):
