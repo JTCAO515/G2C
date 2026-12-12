@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import lio_harness_pg as pg
 from lio_dispatch_concurrency_pg import city_catalog, confirm_model_write, reject_unmocked_connection
+from cj_api.lio_harness import tools
 from cj_usage.metered_exit import BudgetUnknown
 from cj_place.gaode import Response
 from cj_place.https_transport import TransportResult
@@ -140,6 +141,12 @@ def check(api, _headers, database, auth, _subject, _scope, memory, root, *, foll
         assert POI[key] not in content, key
     if followup:
         assert '2350' in packets[3]['messages'][-1]['content']
+    expected_tools = {t['function']['name']: t['function'] for t in tools.TOOLS}
+    for step, packet in enumerate(packets, 1):
+        offered = {t['function']['name']: t['function'] for t in packet['tools']}
+        mismatches = {name: offered[name]['description'] for name in ('place_detail', 'place_route')
+                      if offered[name] != expected_tools[name]}
+        assert not mismatches, (step, mismatches)
     print('PASS private PG, model requests:', len(packets), 'settled operations:', len(journal))
 
 

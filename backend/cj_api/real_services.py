@@ -169,6 +169,8 @@ class ModelInput:
     # #2687: the thinking effort the caller names for this turn (provider.THINKING_EFFORTS). None, the default and
     # what every old-chain call passes, leaves the prepared input and the call exactly as they were.
     effort:str|None=None
+    # Only the admitted WorkerModel uses RUN-local labels. This marker is never a wire field.
+    harness_place_labels:bool=False
 
 
 def _taxi_destination(data):
@@ -772,6 +774,16 @@ class RealTools:
             eligible=[tool for tool in selected_tools if tool['function']['name']in('fact','visitor_fact')]
             if eligible:selected_tools=eligible
             else:final_answer=True
+        if native_turn and argument.harness_place_labels is True:
+            if (not argument.national or not argument.lio_answer or self.runtime_fragments is not None
+                    or turn_profile not in (M4_NATIVE_TURN_BUFFERED, M4_NATIVE_TURN_STREAM)):
+                raise BudgetUnknown('place labels require a native harness turn')
+            from .lio_harness.tools import PLACE_LABEL_DESCRIPTIONS
+            # Filter first. Only replace text on the tools this registration already selected.
+            selected_tools = [
+                dict(tool, function=dict(tool['function'], description=PLACE_LABEL_DESCRIPTIONS[tool['function']['name']]))
+                if tool['function']['name'] in PLACE_LABEL_DESCRIPTIONS else tool
+                for tool in selected_tools]
         if self.runtime_fragments is not None:
             if exploration or tasks:raise BudgetUnknown('native4 is not a legacy national runtime text slot')
             from runtime_adapter.contract import decode,Invalid
