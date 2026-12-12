@@ -10,11 +10,12 @@
 
 | 级别 | 含义 | 例 |
 |---|---|---|
-| L0 | 可重复的静态核对与测试：单测、契约、mock、FakeProvider | `scripts/test.py`、`swift test` |
+| L0 | 可在 CI 环境中复现的静态核对与测试：单测、契约、mock、FakeProvider | `scripts/test.py`、`swift test` |
 | L1 | 本机真实组合：全新私有 PG + 本地 app + FakeProvider 端到端；或 iOS 模拟器跑通 | `scripts/pg_suites.py e2e`、模拟器录得的 PASS 表 |
 | L2 | 真实外部服务：DashScope、Supabase OTP / 云数据库、高德等 | `scripts/provider_smoke.py` |
 | L3 | 真机、受邀内测、目标网络 | CJ-026 / CJ-029 |
 
+- **L0 逐项判定**：仅在作者本机可复跑、在 CI 环境中无法复现的检查，不能单独作为 L0 关票证据。其他 CI 检查通过也不能替代该项证据。
 - **功能票（`type:feature`）的关闭标准**：所有能在 L0/L1 证明的验收框都 PASS，并在框后附 PR 或 CI 链接。
 - **只能在 L2/L3 证明的框不删除**，原地改写为 `→ L2 #32` 或 `→ L3 #29`，并在 #32（CJ-028）或 #29（CJ-026）里新增对应条目，回链原票。功能票此后不再等这些框。
 - **“I 前置”只约束 L2/L3。** 上游票用真实实现还是本地实现，只影响集中验证票；功能票按上述 L0/L1 条件关闭。
