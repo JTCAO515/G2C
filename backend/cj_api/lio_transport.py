@@ -26,8 +26,6 @@ from .variflight_tools import ROUTE as FLIGHTS_ROUTE, DAILY_LIMIT as FLIGHTS_DAI
 ROUTE = '/v1/tools/transport/search'
 VERSION = 'TRANSPORT.1'
 DAILY_LIMIT = 50                      # searches per person per day (route)
-RAIL_DAILY_LIMIT = 30                 # M4 item 12 ④: per person per day, enforced by the worker budget
-RAIL_TOTAL_LIMIT = 1500               # M4 item 12 ④: all accounts together, shared AMap cash service table
 MAX_DAYS_AHEAD = 60
 MAX_ITEMS = 20
 DATE = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}')
@@ -155,7 +153,8 @@ class TransportInput(WireModel):
         if not DATE.fullmatch(value):
             raise ValueError('ISO calendar date required')
         day = date.fromisoformat(value)
-        if not today() <= day <= today() + timedelta(days=MAX_DAYS_AHEAD):
+        start = today()
+        if not start <= day <= start + timedelta(days=MAX_DAYS_AHEAD):
             raise ValueError('travel day out of range')
         return day.isoformat()
 
@@ -182,7 +181,7 @@ def _clock(value):
     return match[1] + ':' + match[2], int(match[1]) * 60 + int(match[2])
 
 
-def _span(depart, arrive):
+def _rail_span(depart, arrive):
     minutes = arrive - depart
     return (minutes + 1440, True) if minutes <= 0 else (minutes, False)
 
@@ -261,7 +260,7 @@ def rail_items(value):
             departure, arrival = railway['departure_stop'], railway['arrival_stop']
             depart_time, depart = _clock(departure['time'])
             arrive_time, arrive = _clock(arrival['time'])
-            minutes, next_day = _span(depart, arrive)
+            minutes, next_day = _rail_span(depart, arrive)
             item = dict(number=number, depart_station=_station(departure['name']),
                         arrive_station=_station(arrival['name']), depart_time=depart_time, arrive_time=arrive_time,
                         duration_min=minutes, next_day=next_day, seats=_seats(railway.get('spaces'), dropped),
@@ -296,7 +295,6 @@ def validate_rail_items(items):
     """Whether a worker reply has exactly the shape `rail_items` produces; checked once where it enters the API."""
     if type(items) is not list or len(items) > MAX_ITEMS:
         return False
-    classes = SEAT_CLASSES
     for item in items:
         if (type(item) is not dict or item.keys() != ITEM_KEYS or item['availability'] is not None
                 or type(item['number']) is not str or not TRAIN.fullmatch(item['number'])
@@ -307,15 +305,16 @@ def validate_rail_items(items):
                 or type(item['next_day']) is not bool
                 or type(item['seats']) is not list or len(item['seats']) > len(SEAT_CLASSES)):
             return False
-        named = [(seat.get('class_zh'), seat.get('class_en')) for seat in item['seats'] if type(seat) is dict]
-        if len(set(map(str, named))) != len(item['seats']):
-            return False
+        seen = set()
         for seat in item['seats']:
             if (type(seat) is not dict or seat.keys() != {'class_zh', 'class_en', 'price_cny_minor'}
                     or type(seat['class_zh']) is not str or type(seat['class_en']) is not str
-                    or (seat['class_zh'], seat['class_en']) not in classes
                     or type(seat['price_cny_minor']) is not int or not 0 < seat['price_cny_minor'] <= 10_000_000):
                 return False
+            seat_class = seat['class_zh'], seat['class_en']
+            if seat_class not in SEAT_CLASSES or seat_class in seen:
+                return False
+            seen.add(seat_class)
     return True
 
 
@@ -330,34 +329,34 @@ def _stamp(value):
     return match[1], match[2] + ':' + match[3], int(match[2]) * 60 + int(match[3])
 
 
-def _airport(code, fallback_zh, fallback_en):
-    zh, en = AIRPORTS.get(code, (fallback_zh, fallback_en))
-    airport = dict(iata=code)
-    if zh:
-        airport['name_zh'] = zh
-    if en:
-        airport['name_en'] = en
-    return airport
+def _airport(code):
+    zh, en = AIRPORTS[code]
+    return dict(iata=code, name_zh=zh, name_en=en)
 
 
-def _flight_items(rows, day):
+def _flight_items(rows, day, departures, arrivals):
     items, seen = [], set()
     # Operating flights first, so a codeshare with the same airports and times is the one dropped.
     for row in sorted(rows, key=lambda row: row.get('codeshare') is True):
+        if row.get('departure') not in departures or row.get('arrival') not in arrivals:
+            continue
         try:
             depart_day, depart_time, depart = _stamp(row.get('planned_departure'))
             arrive_day, arrive_time, arrive = _stamp(row.get('planned_arrival'))
-            if depart_day != day or 'departure' not in row or 'arrival' not in row:
+            if depart_day != day:
                 continue
             if arrive_day == depart_day:
-                minutes, next_day = _span(depart, arrive)
+                # Flights carry explicit dates. Only undated rail clocks can imply a rollover.
+                if arrive <= depart:
+                    continue
+                minutes, next_day = arrive - depart, False
             elif date.fromisoformat(arrive_day) == date.fromisoformat(depart_day) + timedelta(days=1):
                 minutes, next_day = arrive + 1440 - depart, True
             else:
                 continue
         except ValueError:
             continue
-        key = (row['departure'], row['arrival'], depart_time, arrive_time)
+        key = (row['departure'], row['arrival'], depart_time, arrive_day, arrive_time)
         if key in seen:
             continue
         seen.add(key)
@@ -367,10 +366,7 @@ def _flight_items(rows, day):
         if carrier:
             item['carrier'] = carrier
         item.update(
-            depart_airport=_airport(row['departure'], row.get('departure_airport_name_zh'),
-                                    row.get('departure_airport_name_en')),
-            arrive_airport=_airport(row['arrival'], row.get('arrival_airport_name_zh'),
-                                    row.get('arrival_airport_name_en')),
+            depart_airport=_airport(row['departure']), arrive_airport=_airport(row['arrival']),
             depart_time=depart_time, arrive_time=arrive_time, duration_min=minutes, next_day=next_day)
         items.append(item)
     items.sort(key=lambda item: (item['depart_time'], item['number']))
@@ -451,15 +447,18 @@ class TransportService:
         except PluginError as error:
             return dict(result, status=_status(error))
         # One getFlightList per search: VariFlight takes up to three airports per side, comma separated (#1521).
-        lookup = RouteLookup(day, ','.join(code for code, _, _ in origin.airports[:3]),
-                             ','.join(code for code, _, _ in destination.airports[:3]))
+        departures = tuple(code for code, _, _ in origin.airports[:3])
+        arrivals = tuple(code for code, _, _ in destination.airports[:3])
+        lookup = RouteLookup(day, ','.join(departures), ','.join(arrivals))
         try:
             rows = self.flights.query(lookup, reserve)['items']
         except PluginError as error:
             return dict(result, status=_status(error))
         except (KeyError, TypeError):
             return dict(result, status='unavailable')
-        items = _flight_items(rows, day)
+        items = _flight_items(rows, day, departures, arrivals)
+        if rows and not items:
+            return dict(result, status='unavailable')
         return dict(result, status='ok' if items else 'empty', items=items)
 
     def query(self, request, reserve, token):
