@@ -133,7 +133,7 @@ def status_prompt(status):
 
 
 def _unreadable(messages):
-    """Check the original data when the guard left nothing to list. A dropped packet need not mean an empty list."""
+    """Check the original packet before filtering can hide a malformed item alongside a valid preference."""
     for message in messages:
         if not _is_memory(message):
             continue
@@ -183,14 +183,16 @@ def answer_guarded(worker, binding, messages):
         result, given = guarded(worker, binding, messages)
         return result, given, None
     state = _consent_state(worker, binding)
-    result, given = shape(messages, state is True)
+    # Match the list command: a damaged packet cannot establish which preferences are saved.
+    unreadable = state is True and _unreadable(messages)
+    result, given = shape(messages, state is True and not unreadable)
     if state is None:
         status = None
     elif state is False:
         status = 'not_granted'
     elif given:
         status = 'saved'
-    elif getattr(getattr(worker, 'memory_run', None), 'memory_unavailable', False) is True or _unreadable(messages):
+    elif unreadable or getattr(getattr(worker, 'memory_run', None), 'memory_unavailable', False) is True:
         status = 'unavailable'
     else:
         status = 'empty'
