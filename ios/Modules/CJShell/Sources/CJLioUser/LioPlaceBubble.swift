@@ -28,8 +28,8 @@ enum LioPlaceBubbleCopy: String, CaseIterable, Sendable {
         case .saveFailed: ("Couldn’t save your changes.", "未能保存。")
         case .placeKind: ("place", "地点")
         case .mentionHint: ("Opens a card for this place", "打开这个地点的卡片")
-        case .added: ("Added to your trip", "已加入行程")
-        case .alreadyAdded: ("Already in your trip", "已在行程里")
+        case .added: ("Saved to wishlist on this device", "已加到本机的「想去」")
+        case .alreadyAdded: ("Already saved on this device", "本机已保存过这个地点")
         case .close: ("Close", "关闭")
         }
     }
@@ -64,7 +64,7 @@ struct LioPlaceBubbleCard: View {
     let actions: LioPlaceActions
     /// The place comes from the unreviewed development pack (Debug builds only): the card says so, as the place page does.
     var developmentData = false
-    /// Whether "Add to trip" can work here; `addResult` is what the last tap did.
+    /// Whether "Save to wishlist" can work here; `addResult` is what the last tap did.
     let canAdd: Bool
     let addResult: LioPlaceTripAdd?
     var add: () -> Void = {}
@@ -233,7 +233,7 @@ struct LioPlaceMentionHost<Content: View>: View {
     let spans: [LioPlaceSpan]
     let language: LioLanguage
     var repository: LioPlaceRepository = .bundled
-    /// Puts a place on the traveller's trip; nil hides "Add to trip".
+    /// Saves a place locally; nil hides "Save to wishlist".
     var addToTrip: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)?
     private let content: (@escaping (String) -> Void) -> Content
 
@@ -332,7 +332,12 @@ struct LioPlaceMentionHost<Content: View>: View {
         let card = LioPlaceBubbleCard(
             place: place, language: language, actions: actions, developmentData: repository.isDevelopmentData(place),
             canAdd: addToTrip != nil, addResult: addResult,
-            add: { addResult = addToTrip?(place) ?? .failed },
+            add: {
+                guard let addToTrip else { return }
+                let result = addToTrip(place)
+                addResult = result
+                AccessibilityNotification.Announcement(LioWishlistReceipt(result).text(language)).post()
+            },
             open: { route in if router?.open(route) == true { selection = nil } },
             showDriver: {
                 driverCard = actions.driver
@@ -378,7 +383,9 @@ struct LioPlaceMentionHost<Content: View>: View {
     private func placePage(_ id: String) -> some View {
         NavigationStack {
             LioPlacePage(placeID: id, language: language, repository: repository,
-                         onAddToTrip: addToTrip.map { add -> @MainActor (LioPlace) -> Void in { place in _ = add(place) } },
+                         onAddToTrip: addToTrip.map { add -> @MainActor (LioPlace) -> LioWishlistReceipt in
+                             { place in LioWishlistReceipt(add(place)) }
+                         },
                          onOpenPlace: { other in page = PageItem(id: other) })
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {

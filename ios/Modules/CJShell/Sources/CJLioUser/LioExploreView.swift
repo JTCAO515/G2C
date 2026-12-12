@@ -4,7 +4,7 @@ import SwiftUI
 /// Explore (#2005): restaurants, sights and shops near the traveller that are also in our place library, best first.
 /// The search is AMap's (`LioNearbyService`, the same relay as Nearby); only results that are places we have collected
 /// are shown, so this is a short list of recommendations rather than everything around. Sight booking and the menu
-/// helper open from here. "Add to trip" goes through the host's `lioAddPlaceToTrip`.
+/// helper open from here. "Save to wishlist" goes through the host's `lioAddPlaceToTrip`.
 struct LioExploreView: View {
     let language: LioLanguage
     let service: LioNearbyService
@@ -27,7 +27,6 @@ struct LioExploreView: View {
     @State private var phase = Phase.locating
     @State private var items: [LioExploreGuide.Item] = []
     @State private var opened: LioPlaceCatalog.Entry?
-    @State private var addedID: String?
 
     /// Only the kinds Explore offers count: a library of hotels alone is an empty guide here.
     private var libraryIsEmpty: Bool {
@@ -52,11 +51,6 @@ struct LioExploreView: View {
         .navigationBarTitleDisplayMode(.inline)
         .lioNavigationBarBackground()
         .toolbarColorScheme(colorScheme, for: .navigationBar)
-        .overlay(alignment: .bottom) {
-            if addedID != nil {
-                LioAddedToTripNotice(language: language).padding(.bottom, LioTheme.Spacing.lg).transition(.opacity)
-            }
-        }
         .sheet(item: $opened) { entry in
             NavigationStack {
                 LioPlacePage(placeID: entry.id, language: language, repository: catalog.repository,
@@ -83,12 +77,9 @@ struct LioExploreView: View {
                       "值得推荐的地点还在收录中，暂时没有可看的。")
     }
 
-    /// "Add to trip" on the place page: the host's action, then the notice here.
-    private var placePageAction: (@MainActor (LioPlace) -> Void)? {
+    private var placePageAction: (@MainActor (LioPlace) -> LioWishlistReceipt)? {
         guard let add = addToTrip else { return nil }
-        return { place in
-            if add(place) { showAdded(place.id) }
-        }
+        return { place in LioWishlistReceipt(toolSucceeded: add(place)) }
     }
 
     // MARK: Filters
@@ -198,14 +189,10 @@ struct LioExploreView: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("lio.explore.open." + item.id)
-            if let addToTrip {
-                Button {
-                    if addToTrip(place) { showAdded(place.id) }
-                } label: {
-                    Label(LioPlaceCopy.addToTrip.text(language), systemImage: "plus.circle")
+            if let placePageAction {
+                LioWishlistButton(language: language, identifier: "lio.explore.add." + item.id) {
+                    placePageAction(place)
                 }
-                .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
-                .accessibilityIdentifier("lio.explore.add." + item.id)
             }
         }
         .padding(LioTheme.Spacing.md)
@@ -310,14 +297,6 @@ struct LioExploreView: View {
         case .timedOut: language.text("This took too long. Try again.", "查找超时，请重试。")
         case .unavailable: language.text("Nearby isn’t available right now. Try again.", "附近暂时不可用，请重试。")
         case .consentNeeded: language.text("Use your location to see places around you.", "使用你的位置，才能显示周围的地点。")
-        }
-    }
-
-    private func showAdded(_ id: String) {
-        withAnimation(LioTheme.Motion.change) { addedID = id }
-        Task {
-            try? await Task.sleep(for: .seconds(2))
-            if addedID == id { withAnimation(LioTheme.Motion.change) { addedID = nil } }
         }
     }
 }

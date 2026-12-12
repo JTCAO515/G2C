@@ -167,7 +167,6 @@ private struct LioNearbyActionPreview: View {
     let place: LioNearbyPlace
     let action: LioNearbyPlace.Operation
 
-    @State private var selectedDay = 1
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -183,12 +182,7 @@ private struct LioNearbyActionPreview: View {
                         .textSelection(.enabled)
                     Text(language.text("This sample did not send a chat message.", "此示例未发送聊天消息。"))
                 case .addToTrip:
-                    Picker(language.text("Day", "第几天"), selection: $selectedDay) {
-                        ForEach(1...3, id: \.self) { day in
-                            Text(language.text("Day \(day)", "第 \(day) 天")).tag(day)
-                        }
-                    }
-                    Text(language.text("This sample does not save changes to your trip.", "此示例不会保存行程修改。"))
+                    Text(language.text("This preview doesn’t save places to your wishlist.", "此预览不会把地点加到想去。"))
                 case .taxi, .showAddress:
                     EmptyView()
                 }

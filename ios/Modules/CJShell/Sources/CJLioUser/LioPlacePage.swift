@@ -8,19 +8,19 @@ import UIKit
 ///
 /// It shows a photo slot (a placeholder: no picture is shown until its licence is on record), the Chinese and
 /// English names, an intro, opening and booking notes, how to get there, nearby places to eat and five buttons:
-/// add to trip, taxi, show the driver, directions and booking. The tool buttons reuse the trip's actions
+/// save to wishlist, taxi, show the driver, directions and booking. The tool buttons reuse the trip's actions
 /// (`LioPlaceActions`, #1740): taxi and booking open their tools through `LioRouter` (taxi with the destination
 /// the tool reads, booking with the sight), the driver card is the shared show card, directions open AMap or
 /// Apple Maps. A button appears only when it can work for that place; there are no greyed-out buttons.
 ///
-/// Add to trip is a callback: the page does not talk to the server. Without a callback the button is not shown.
+/// Save to wishlist is a callback: the page does not talk to the server. Without a callback the button is not shown.
 /// Identifiers start with `lio.place.`; the driver card's are `lio.place.driver.card.*`.
 struct LioPlacePage: View {
     let placeID: String
     let language: LioLanguage
     var repository: LioPlaceRepository = .bundled
-    /// Called with the place when the traveller taps "Add to trip".
-    var onAddToTrip: (@MainActor (LioPlace) -> Void)?
+    /// Called with the place when the traveller taps "Save to wishlist".
+    var onAddToTrip: (@MainActor (LioPlace) -> LioWishlistReceipt)?
     /// Called with a place id when the traveller taps a nearby place; the host decides how to show it.
     var onOpenPlace: (@MainActor (String) -> Void)?
     /// Called after a tool opened (the page has already asked to be dismissed).
@@ -128,11 +128,10 @@ struct LioPlacePage: View {
         let actions = page.actions { routable && visibleTools.contains($0) }
         return VStack(spacing: LioTheme.Spacing.sm) {
             if let onAddToTrip {
-                Button { onAddToTrip(place) } label: {
-                    Label(LioPlaceCopy.addToTrip.text(language), systemImage: "plus.circle.fill")
+                LioWishlistButton(language: language, identifier: "lio.place.add", primary: true) {
+                    onAddToTrip(place)
                 }
-                .buttonStyle(LioPrimaryButtonStyle())
-                .accessibilityIdentifier("lio.place.add")
+                .id(place.id)
             }
             if !actions.actions.isEmpty {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: LioTheme.Spacing.sm)],
