@@ -65,13 +65,11 @@ struct LioToolsView: View {
         return LioRedesignFlags.current[.toolsGroups]
     }
 
-    @ViewBuilder private func suggestions(_ context: LioToolContext, visible: [LioTool]) -> some View {
-        if redesignGroups {
-            TimelineView(.everyMinute) { clock in
-                let (stage, hour) = suggestionMoment(context, now: clock.date)
-                LioToolSuggestionRow(stage: stage, hour: hour, available: Set(visible), language: language) { route in
-                    path.wrappedValue.append(route)
-                }
+    private func suggestions(_ context: LioToolContext, visible: [LioTool]) -> some View {
+        TimelineView(.everyMinute) { clock in
+            let (stage, hour) = suggestionMoment(context, now: clock.date)
+            LioToolSuggestionRow(stage: stage, hour: hour, available: Set(visible), language: language) { route in
+                path.wrappedValue.append(route)
             }
         }
     }
@@ -112,12 +110,19 @@ struct LioToolsView: View {
                         .foregroundStyle(LioTheme.ink)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .accessibilityAddTraits(.isHeader)
-                    suggestions(context, visible: visible)
                     if redesignGroups {
-                        ForEach(LioToolCatalog.grouped(LioToolCatalog.groupedCards(cards, visible: visible))) { section in
+                        let home = LioToolCatalog.home(cards: cards, visible: visible)
+                        if !home.quick.isEmpty {
+                            quickAccess(home.quick)
+                        }
+                        suggestions(context, visible: visible)
+                        ForEach(home.sections) { section in
                             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                                 LioToolGroupHeading(group: section.group, language: language)
                                 grid(section.tools, grouped: true)
+                                ForEach(LioToolCatalog.shortcuts(in: section, visible: visible), id: \.self) { tool in
+                                    shortcut(tool)
+                                }
                             }
                         }
                     } else {
@@ -134,10 +139,10 @@ struct LioToolsView: View {
                 Color.clear.frame(height: 0).background(.bar, ignoresSafeAreaEdges: .top)
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                // Build 60 feedback (JT 2026-12-03): the list of tools has nothing specific to ask about, and a fixed
-                // "About travel tools:" in front of the traveller's question only made Lio's answer worse. The chat
-                // opens with the message box focused and whatever the traveller had typed left as it was.
-                LioAskLioBar(context: "", language: language)
+                // Grouped Tools already has Ask Lio in the floating tab bar. Keep the flat layout unchanged.
+                if !redesignGroups {
+                    LioAskLioBar(context: "", language: language)
+                }
             }
             .navigationTitle(LioToolCatalog.title(language))
             .navigationBarTitleDisplayMode(.inline)
@@ -148,6 +153,56 @@ struct LioToolsView: View {
             }
         }
         .tint(LioTheme.vermilion)
+    }
+
+    private func quickAccess(_ tools: [LioTool]) -> some View {
+        let layout = typeSize >= .xxLarge
+            ? AnyLayout(VStackLayout(spacing: LioTheme.Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: LioTheme.Spacing.sm))
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+            Text(language.text("Quick access", "常用工具"))
+                .lioTypeface(.section)
+                .foregroundStyle(LioTheme.ink)
+                .accessibilityAddTraits(.isHeader)
+            layout {
+                ForEach(tools, id: \.self) { tool in
+                    link(tool, identifier: tool.identifier) {
+                        VStack(spacing: LioTheme.Spacing.xxs) {
+                            Image(systemName: tool.symbol)
+                                .font(.title3.weight(.semibold))
+                                .foregroundStyle(LioTheme.vermilion)
+                            Text(tool.name(language))
+                                .font(.subheadline.bold())
+                                .foregroundStyle(LioTheme.ink)
+                                .multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .padding(LioTheme.Spacing.xs)
+                        .frame(maxWidth: .infinity, minHeight: 64, maxHeight: .infinity)
+                        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                    }
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func shortcut(_ tool: LioTool) -> some View {
+        link(tool, identifier: "lio.shortcut." + tool.rawValue) {
+            HStack {
+                Image(systemName: tool.symbol)
+                Text(tool.name(language))
+                    .font(.body)
+                    .foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote)
+            }
+            .padding(.horizontal, LioTheme.Spacing.md)
+            .padding(.vertical, LioTheme.Spacing.xs)
+            .frame(minHeight: 44)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+        }
     }
 
     /// An eager grid preserves offscreen cards for the Dynamic Type audit (#1742).
@@ -170,16 +225,22 @@ struct LioToolsView: View {
         }
     }
 
-    @ViewBuilder private func card(_ tool: LioTool) -> some View {
+    private func card(_ tool: LioTool) -> some View {
+        link(tool, identifier: tool.identifier) {
+            LioToolCard(tool: tool, language: language)
+        }
+    }
+
+    @ViewBuilder private func link<Content: View>(_ tool: LioTool, identifier: String,
+                                                  @ViewBuilder label: () -> Content) -> some View {
         if let route = LioRoute(tool: tool) {
-            NavigationLink(value: route) {
-                LioToolCard(tool: tool, language: language)
-            }
-            .buttonStyle(LioToolCardStyle())
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(tool.accessibilityLabel(language))
-            .accessibilityAddTraits(.isButton)
-            .accessibilityIdentifier(tool.identifier)
+            NavigationLink(value: route, label: label)
+                .contentShape(Rectangle())
+                .buttonStyle(LioToolCardStyle())
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(tool.accessibilityLabel(language))
+                .accessibilityAddTraits(.isButton)
+                .accessibilityIdentifier(identifier)
         }
     }
 
