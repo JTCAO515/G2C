@@ -28,7 +28,8 @@ def safety_gate(request, state, profile=None):
     overstay) are keys too; and `Gate.allergy`, which strip_unsafe follows, is true when old_allergy holds, or the
     profile holds an allergy:* constraint, or an unread entry. So halal said in the conversation alone takes no
     sentence out, halal in the traveler file does (old_allergy sees the entry)."""
-    from ..lio_safety_gate import LEAD_KEYS, notice
+    from ..lio_safety_gate import LEAD_KEYS, decline_key, notice
+    from .switch import decline_enabled
     # #3089 step 1 (coordinator 1274): the route is opened by the rules before #3079 alone, so whatever they led on routes
     # as before; what only #3079's patterns find is `notice`.
     old, found = notice(request.text)
@@ -43,15 +44,21 @@ def safety_gate(request, state, profile=None):
     elif floor:
         keys.append('safety_profile')
     risk = 'emergency' if LEAD_KEYS.intersection(keys) else None
+    # #2990: neither a reviewed lead nor a #3089 notice may be displaced by a refusal.
+    if risk is None and not found and decline_enabled():
+        key = decline_key(request.text)
+        if key:
+            risk = 'decline'
+            keys.append(key)
     return Gate(risk, tuple(dict.fromkeys(keys)), profile=profile, allergy=allergy, notice=found)
 
 
 def fixed_lines(request, gate):
     """The reviewed lines for what the gate found in this message, word for word, most urgent first. A decline: the
-    reviewed sentence for gate.keys, to come with the decline list (#2661 S-5); until then there is none and the turn
-    gives the plain conservative answer. Lines exist in Chinese and English; any other answer language gets English."""
+    single sentence selected by gate.keys (#2990). Any answer language other than Chinese gets English."""
     if gate.risk == 'decline':
-        return ''
+        from ..lio_safety_gate import decline_line
+        return decline_line(gate.keys, request.locale)
     from ..lio_safety_gate import LEAD_KEYS, lead_kept, recognise
     # A gate made by hand (a test, a caller that only knows the risk) carries no kinds: read them from the message.
     keys = (*gate.keys, *gate.notice) if LEAD_KEYS.intersection(gate.keys) else recognise(request.text)
