@@ -32,14 +32,27 @@ public struct LioOfflineAccount {
 
     /// Saved trips and kept roadbook copies, read once. Kept copies replace a saved trip of the same id.
     @MainActor func roadbooks(language: LioLanguage) -> [LioRoadbook] {
-        guard isCurrent() else { return [] }
-        let plans = LioSavedPlansModel(store: LioSavedPlans(
-            directory: LioSavedPlans.storageDirectory(inMessageDirectory: messageDirectory), isCurrent: isCurrent)).plans
+        offlineTrips(language: language).books
+    }
+
+    @MainActor func offlineTrips(language: LioLanguage) -> LioOfflineTrips {
+        guard isCurrent() else { return LioOfflineTrips() }
+        let store = LioSavedPlans(directory: LioSavedPlans.storageDirectory(inMessageDirectory: messageDirectory),
+                                  isCurrent: isCurrent)
+        var trips = LioOfflineTrips()
+        var candidates: [LioRoadbook] = []
+        do {
+            candidates = try store.load().map { LioRoadbook(savedPlan: $0) }
+        } catch {
+            trips.plansUnreadable = true
+        }
         let kept = LioRoadbookStore(directory: LioAccountFolders.roadbooks(inMessageDirectory: messageDirectory),
                                     isCurrent: isCurrent).load()
-        // The traveller's own trips only: popular routes are not "today's trip".
-        return LioRoadbook.library(kept: kept, candidates: plans.map { LioRoadbook(savedPlan: $0) }, language: language)
+        guard isCurrent() else { return LioOfflineTrips() }
+        trips.keptIDs = Set(kept.map(\.id))
+        trips.books = LioRoadbook.library(kept: kept, candidates: candidates, language: language)
             .filter { $0.source != .template }
+        return trips
     }
 
     /// Translation on the phone follows the AI processing choice, as the privacy policy says (E1, #2854).
@@ -47,6 +60,36 @@ public struct LioOfflineAccount {
         guard LioConsentFeature.enabledInBuild else { return true }
         return LioConsent(store: LioConsentStore(directory: LioConsentStore.storageDirectory(inMessageDirectory: messageDirectory)))
             .aiProcessing
+    }
+}
+
+struct LioOfflineTrips {
+    var books: [LioRoadbook] = []
+    var keptIDs: Set<String> = []
+    var plansUnreadable = false
+
+    func source(_ book: LioRoadbook, _ language: LioLanguage) -> String {
+        // For a converted plan, createdAt is the time of reading, not the time of saving.
+        guard keptIDs.contains(book.id) else { return language.text("Saved trip on this phone", "本机已保存行程") }
+        let stamp = book.createdAt.formatted(.dateTime.year().month().day().hour().minute()
+            .locale(Locale(identifier: language == .chinese ? "zh_CN" : "en_US")))
+        return language.text("Roadbook saved on this phone · \(stamp)", "本机路书 · 保存于 \(stamp)")
+    }
+
+    func notice(_ language: LioLanguage) -> String? {
+        if plansUnreadable {
+            if books.isEmpty {
+                return language.text("Couldn’t read saved trips on this phone. No trips are available to view right now.",
+                                     "本机保存的行程打不开。当前没有可查看的行程。")
+            }
+            return language.text("Couldn’t read saved trips on this phone. You can still view roadbooks in “Trips on this phone”.",
+                                 "本机保存的行程打不开。仍可在「本机行程」查看路书。")
+        }
+        // The roadbook store skips unreadable files, so an empty result only tells us what's available.
+        if books.isEmpty {
+            return language.text("No trips are available to view on this phone.", "这台手机上暂无可查看的行程。")
+        }
+        return nil
     }
 }
 
@@ -118,8 +161,10 @@ public struct LioOfflineView: View {
     let language: LioLanguage
     let account: LioOfflineAccount
     let close: () -> Void
-    @State private var books: [LioRoadbook] = []
+    @State private var trips = LioOfflineTrips()
+    @State private var hotelUnreadable = false
     @State private var hotel: LioStayHotel?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var phone = ""
     @State private var notice: String?
     @State private var driverSign: DriverSign?
@@ -145,13 +190,13 @@ public struct LioOfflineView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
-                    Text(language.text("No connection. These are kept on this phone and work offline.",
-                                       "没有网络。下面这些保存在这台手机上，离线也能用。"))
+                    Text(language.text("You’re viewing copies on this phone. Sync with the server hasn’t been verified.",
+                                       "这里显示的是这台手机上的副本，尚未确认是否已与服务器同步。"))
                         .font(.subheadline)
                         .foregroundStyle(LioTheme.inkSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("lio.offline.intro")
-                    todayCard
+                    if loaded { todayCard }
                     hotelCard
                     links
                     if let notice {
@@ -186,12 +231,13 @@ public struct LioOfflineView: View {
         .task {
             guard !loaded else { return }
             loaded = true
-            books = account.roadbooks(language: language)
+            guard account.isCurrent() else { close(); return }
+            trips = account.offlineTrips(language: language)
             do {
                 hotel = try account.hotelStore.load()
                 phone = hotel?.phone ?? ""
             } catch {
-                hotel = nil
+                hotelUnreadable = true
             }
         }
         .sheet(item: $driverSign) { sign in
@@ -203,15 +249,25 @@ public struct LioOfflineView: View {
     @ViewBuilder private var todayCard: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             Label(language.text("Today", "今天"), systemImage: "calendar").font(.headline)
+                .accessibilityIdentifier("lio.offline.today")
                 .accessibilityAddTraits(.isHeader)
-            if let today = LioOfflineToday.find(in: books, language: language) {
+            if trips.plansUnreadable, let message = trips.notice(language) {
+                Text(message).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                    .accessibilityIdentifier("lio.offline.trips.notice")
+            }
+            if let today = LioOfflineToday.find(in: trips.books, language: language) {
                 Text(today.title).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                if let book = trips.books.first(where: { $0.id == today.roadbookID }) {
+                    Text(trips.source(book, language)).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("lio.offline.today.source")
+                }
                 ForEach(today.day.stops) { stop in
                     stopRow(stop)
                 }
-            } else {
-                Text(language.text("No saved trip has a day dated today. Your saved trips are below.",
-                                   "已保存的行程里没有今天的安排。全部行程在下面。"))
+            } else if !trips.plansUnreadable {
+                Text(language.text("No saved trip has a day dated today among the trips available on this phone.",
+                                   "本机可查看的行程里没有今天的安排。"))
                     .font(.subheadline)
                     .foregroundStyle(LioTheme.inkSecondary)
                     .accessibilityIdentifier("lio.offline.today.none")
@@ -220,7 +276,6 @@ public struct LioOfflineView: View {
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-        .accessibilityIdentifier("lio.offline.today")
     }
 
     private func stopRow(_ stop: LioRichItinerary.Stop) -> some View {
@@ -259,21 +314,26 @@ public struct LioOfflineView: View {
                 if let room = hotel.roomNumber {
                     Text(language.text("Room \(room)", "房间号 \(room)")).font(.subheadline)
                 }
-                HStack {
-                    Text(language.text("Phone", "酒店电话")).foregroundStyle(LioTheme.inkSecondary)
-                    TextField(language.text("Optional", "选填"), text: $phone)
-                        .keyboardType(.phonePad)
-                        .textContentType(.telephoneNumber)
-                        .textFieldStyle(.roundedBorder)
-                        .onChange(of: phone) { _, value in savePhone(value) }
-                        .accessibilityIdentifier("lio.offline.hotel.phone")
-                    if let url = hotel.dialURL {
-                        Link(destination: url) {
-                            Image(systemName: "phone.fill").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
-                        }
-                        .accessibilityLabel(language.text("Call the hotel", "给酒店打电话"))
-                        .accessibilityIdentifier("lio.offline.hotel.call")
+                Text(language.text("Phone", "酒店电话"))
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .accessibilityHidden(true)
+                TextField(language.text("Optional", "选填"), text: $phone,
+                          axis: dynamicTypeSize > .large ? .vertical : .horizontal)
+                    .keyboardType(.phonePad)
+                    .textContentType(.telephoneNumber)
+                    .textFieldStyle(.roundedBorder)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .onChange(of: phone) { _, value in savePhone(value) }
+                    .accessibilityLabel(language.text("Hotel phone, optional", "酒店电话，选填"))
+                    .accessibilityIdentifier("lio.offline.hotel.phone")
+                if let url = hotel.dialURL {
+                    Link(destination: url) {
+                        Label(language.text("Call the hotel", "给酒店打电话"), systemImage: "phone.fill")
+                            .fixedSize(horizontal: false, vertical: true)
                     }
+                    .buttonStyle(LioSecondaryButtonStyle())
+                    .accessibilityIdentifier("lio.offline.hotel.call")
                 }
                 Button {
                     driverSign = DriverSign(nameZH: hotel.place.nameZH, nameEN: hotel.place.nameEN,
@@ -283,9 +343,10 @@ public struct LioOfflineView: View {
                 }
                 .buttonStyle(LioSecondaryButtonStyle())
                 .accessibilityIdentifier("lio.offline.hotel.driver")
-            } else {
-                Text(language.text("No hotel saved on this phone. You can set it in Back to Hotel once you are online.",
-                                   "这台手机上没有保存酒店。联网后可以在「回酒店」里设置。"))
+            } else if loaded {
+                Text(hotelUnreadable
+                     ? language.text("Couldn’t read hotel details on this phone.", "本机保存的酒店信息打不开。")
+                     : language.text("No hotel details available on this phone.", "本机暂无可查看的酒店信息。"))
                     .font(.subheadline)
                     .foregroundStyle(LioTheme.inkSecondary)
             }
@@ -306,8 +367,8 @@ public struct LioOfflineView: View {
                 LioLocalSupportView(language: language)
             }
             Divider().padding(.leading, LioTheme.Spacing.md)
-            link(language.text("All saved trips", "全部已保存行程"), symbol: "book.closed", id: "lio.offline.trips") {
-                LioOfflineTripList(language: language, books: books)
+            link(language.text("Trips on this phone", "本机行程"), symbol: "book.closed", id: "lio.offline.trips") {
+                LioOfflineTripList(language: language, trips: trips)
             }
             if account.allowsTranslation {
                 Divider().padding(.leading, LioTheme.Spacing.md)
@@ -368,8 +429,8 @@ public struct LioOfflineEntry: View {
         Button(action: open) {
             HStack(spacing: LioTheme.Spacing.sm) {
                 Image(systemName: "wifi.slash").accessibilityHidden(true)
-                Text(language.text("No connection? Today's trip, show cards and phone numbers still work.",
-                                   "没有网络？今天的行程、出示卡和电话仍可用。"))
+                Text(language.text("View trips, show cards and phone numbers available offline.",
+                                   "查看本机可用的行程、出示卡和电话。"))
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
                 Text(language.text("Open", "打开")).font(.subheadline.weight(.semibold))
@@ -390,16 +451,18 @@ public struct LioOfflineEntry: View {
 /// The saved trips, day by day, read only (no saving, no place lookups).
 struct LioOfflineTripList: View {
     let language: LioLanguage
-    let books: [LioRoadbook]
+    let trips: LioOfflineTrips
 
     var body: some View {
         List {
-            if books.isEmpty {
-                Text(language.text("No trips saved on this phone.", "这台手机上没有保存的行程。"))
+            if let message = trips.notice(language) {
+                Text(message)
                     .foregroundStyle(LioTheme.inkSecondary)
             }
-            ForEach(books) { book in
+            ForEach(trips.books) { book in
                 Section {
+                    Text(trips.source(book, language)).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                     ForEach(book.itinerary.days) { day in
                         VStack(alignment: .leading, spacing: 4) {
                             Text(book.dayTitle(day, language)).font(.subheadline.weight(.semibold))
@@ -418,7 +481,7 @@ struct LioOfflineTripList: View {
                 }
             }
         }
-        .navigationTitle(language.text("Saved trips", "已保存行程"))
+        .navigationTitle(language.text("Trips on this phone", "本机行程"))
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("lio.offline.trip-list")
     }
