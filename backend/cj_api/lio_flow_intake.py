@@ -10,8 +10,8 @@ from cj_agent.lio_intake_flat_schema import DTO,City
 from cj_needs.domain import InvalidInput,decode
 from .lio_sourced_intake import parse_sourced,BookingSourceUnclear
 from .lio_positive_trip import destination_query,known_city_term
-from .lio_planning_grounding import FIXED as _FIXED_MARK,NEGATED,NUMBER,NUMBERS,OPEN_PLAN,PLAN_REQUEST
-from .lio_national_intake import ZONE_LITERAL,_clock_zone_marker,_UNSUPPORTED_DATE_PREFIX
+from .lio_planning_grounding import FIXED as _FIXED_MARK,NUMBER,NUMBERS,OPEN_PLAN,PLAN_REQUEST
+from .lio_national_intake import ZONE_LITERAL,_clock_zone_marker
 
 CORE=('start_date','duration_days','party_size')
 _CHONGQING_CITY_ANSWER=re.compile(r'^\s*(?:去)?(?P<city>重庆|Chongqing)(?:,\s*China)?[。.!！]',re.I)
@@ -631,10 +631,9 @@ def _duration_quote(text,days,city=None):
 
 def _missing_duration(text,city):
     """A missing value needs a complete request. A matching clause alone can precede a retraction."""
-    if type(city)is not str or not re.fullmatch(r"[\u4e00-\u9fff]+|[A-Za-z]+(?:['-][A-Za-z]+)*",city):return None
-    # A model locator can swallow a date, correction or alternative into the city itself.
-    if (DATE_EVIDENCE.fullmatch(city)or _DATE_REVISION.search(city)or _UNSUPPORTED_DATE_PREFIX.search(city)
-            or NEGATED.search(city)or re.search(r'或|更正|改为|约$|大致|左右|最多|至少|不到|不超',city)):return None
+    # Only a code-owned city term may stand for the destination in the request grammar.
+    # A verbatim model span like 北京不打算玩 would otherwise hide the denial before 三天.
+    if type(city)is not str or not known_city_term(city):return None
     request=text.strip().rstrip('。.!！').strip()
     match=_LOOSE_SPAN.search(request)
     if not match or _clause_of(request,match.start(),match.end())!=request:return None
