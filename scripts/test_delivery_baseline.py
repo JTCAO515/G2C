@@ -20,13 +20,13 @@ class DeliveryBaseline(unittest.TestCase):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        self.pr = dict(pr=1, head="a", ci=10, m=3, package="A", openUTC=at(0), mergedUTC=at(50),
+        self.pr = dict(pr=1, head="a" * 40, ci=10, m=3, package="A", openUTC=at(0), mergedUTC=at(50),
                        approvedUTC=at(25), first=5, changes=2, ciRuns=1, tail=999)
-        self.run_row = dict(pr=1, run=10, head="a", result="success", attempts=1, jobs=1,
+        self.run_row = dict(pr=1, run=10, head="a" * 40, result="success", attempts=1, jobs=1,
                             createdUTC=at(1), endUTC=at(20), runnerMin=999)
         self.job = dict(pr=1, run=10, id=100, name="swift", conclusion="success", run_attempt=1,
                         runnerOrSteps="unknown", started_at=at(3), completed_at=at(18), seconds=999)
-        self.lint = dict(number=1, id=11, head_sha="a", conclusion="success", updated_at=at(30))
+        self.lint = dict(number=1, id=11, head_sha="a" * 40, conclusion="success", updated_at=at(30))
         self.tables = {"prs": [self.pr], "ci": [self.run_row], "jobs": [self.job], "lint": [self.lint]}
 
     def report(self, group="milestone"):
@@ -66,9 +66,58 @@ class DeliveryBaseline(unittest.TestCase):
         self.assertEqual({k: v["p50"] for k, v in data["minutes"].items()},
                          dict(lead=50, first_review=5, approval=25, queue=2, ci_wall=19, post_checks=20))
 
+    def test_retry_success_keeps_first_attempt_evidence_and_minutes(self):
+        self.run_row.update(attempts=2, jobs=2)
+        self.job.update(runnerOrSteps=1, completed_at=at(8))
+        self.tables["jobs"].append(dict(self.job, id=101, run_attempt=2, started_at=at(12), completed_at=at(18)))
+        for result in ("failure", "cancelled", "success"):
+            with self.subTest(result=result):
+                self.job["conclusion"] = result
+                data = self.report()["all"]
+                self.assertEqual(data["ci"]["results"], {"success": 1})
+                self.assertEqual(data["ci"]["extra_attempts"], 1)
+                self.assertEqual(data["estimated_minutes"]["runner"], 11)
+                self.assertEqual(data["attempts"]["before_retry"], {"total": 1, "executed_" + result: 1})
+                self.assertEqual(data["attempts"]["last_by_result"]["success"], dict(total=1, executed_success=1))
+
+    def test_mixed_attempt_counts_each_label_once_without_using_workflow_result_as_job_evidence(self):
+        self.run_row.update(result="cancelled", jobs=6)
+        self.tables["jobs"].extend([
+            dict(self.job, id=101, conclusion="failure", runnerOrSteps=1),
+            dict(self.job, id=102, conclusion="failure", runnerOrSteps=1),
+            dict(self.job, id=103, conclusion="cancelled", runnerOrSteps=1),
+            dict(self.job, id=104, conclusion="skipped", runnerOrSteps=0),
+            dict(self.job, id=105, conclusion="cancelled", runnerOrSteps=0),
+        ])
+        observed = self.report()["all"]["attempts"]["last_by_result"]
+        self.assertEqual(observed["cancelled"], dict(total=1, executed_failure=1, executed_cancelled=1,
+                                                     skipped=1, inferred_success=1, unassigned_cancelled=1))
+        self.run_row.update(result="failure", jobs=1)
+        self.tables["jobs"] = [dict(self.job, conclusion="cancelled", runnerOrSteps=0)]
+        observed = self.report()["all"]["attempts"]["last_by_result"]
+        self.assertEqual(observed["failure"], dict(total=1, unassigned_cancelled=1))
+
+    def test_missing_attempt_and_unverified_failure_stay_unknown(self):
+        self.run_row.update(attempts=4, jobs=4)
+        self.job.update(conclusion="failure", runnerOrSteps="unknown")
+        self.tables["jobs"].append(dict(self.job, id=101, run_attempt=3, conclusion="cancelled", runnerOrSteps=0))
+        attempts = self.report()["all"]["attempts"]
+        self.assertEqual(attempts["before_retry"], dict(total=3, unknown=2, unassigned_cancelled=1))
+        self.assertEqual(attempts["last_by_result"]["success"], dict(total=1, unknown=1))
+
+    def test_all_head_columns_require_complete_hex_and_lint_must_match(self):
+        for row, key in [(self.pr, "head"), (self.run_row, "head"), (self.lint, "head_sha")]:
+            for value in ("", "a" * 39, "a" * 41, "z" * 40):
+                row[key] = value
+                with self.subTest(key=key, value=value), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                    self.report()
+            row[key] = "a" * 40
+        self.lint["head_sha"] = "b" * 40
+        self.assertIsNone(self.report()["all"]["minutes"]["post_checks"]["p50"])
+
     def test_cancelled_with_and_without_work_and_skipped(self):
         self.pr["ciRuns"] = 4
-        self.tables["ci"].extend(dict(self.run_row, run=i, head="b", result="cancelled", jobs=n)
+        self.tables["ci"].extend(dict(self.run_row, run=i, head="b" * 40, result="cancelled", jobs=n)
                                  for i, n in [(5, 0), (6, 2), (7, 1)])
         self.tables["jobs"].extend([
             dict(self.job, run=6, id=101, conclusion="cancelled", runnerOrSteps=0),
@@ -86,13 +135,13 @@ class DeliveryBaseline(unittest.TestCase):
         self.tables["lint"].extend([
             dict(self.lint, id=12, updated_at=at(34)),
             dict(self.lint, id=13, updated_at=at(55)),
-            dict(self.lint, id=14, updated_at=at(41), head_sha="old"),
+            dict(self.lint, id=14, updated_at=at(41), head_sha="c" * 40),
             dict(self.lint, id=15, updated_at=at(43), conclusion="cancelled"),
         ])
         self.assertEqual(self.report()["all"]["minutes"]["post_checks"]["p50"], 16)
         self.pr["approvedUTC"] = at(40)
         self.assertEqual(self.report()["all"]["minutes"]["post_checks"]["p50"], 10)
-        self.run_row["head"] = "old"
+        self.run_row["head"] = "c" * 40
         data = self.report()["all"]
         self.assertIsNone(data["minutes"]["post_checks"]["p50"])
         self.assertEqual(data["ci"]["unmatched_final_run"], 1)
@@ -136,7 +185,7 @@ class DeliveryBaseline(unittest.TestCase):
         self.assertTrue(data["runner_sample_partial"])
 
     def test_grouped_by_explicit_labels_no_ci_coverage_and_percentiles(self):
-        self.tables["prs"].append(dict(self.pr, pr=2, head="b", ci=20, m="", package="A",
+        self.tables["prs"].append(dict(self.pr, pr=2, head="b" * 40, ci=20, m="", package="A",
                                         mergedUTC=at(12), approvedUTC="", changes=0))
         data = self.report()
         self.assertEqual(data["all"]["no_ci_sample"], 1)

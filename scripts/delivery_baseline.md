@@ -23,7 +23,15 @@ UTF-8，可带 BOM。时间使用带时区的 ISO 8601。除 Token 汇总外允�
 | `--lint` 可选 | `number,id,head_sha,conclusion,updated_at` | number 是 PR 号。缺表时检查后等待未知。 |
 | `--tokens` 可选 | `input_tokens,cached_input_tokens,output_tokens,reasoning_output_tokens` | 只接受这四列和一行全样本汇总。缓存属于输入，推理属于输出，分别校验上限。未缓存输入由相减得到。缺表为 null。禁止传入会话明细，不向工作包分摊。 |
 
-同表内按 PR 号、运行号、Job ID 或 lint ID 去掉完全重复的行。同 ID 冲突、孤立关联、跨 PR 的 Job 或越界尝试会报错退出。使用一致的完整 head 做精确匹配。相同 head 的不同运行各自计算占用，`heads` 只计一次。每次运行超过首次的尝试计入 `extra_attempts`。CI 结论分别统计，空结论为 pending。取消、跳过、未完成均不计为失败或通过。
+同表内按 PR 号、运行号、Job ID 或 lint ID 去掉完全重复的行。同 ID 冲突、孤立关联、跨 PR 的 Job 或越界尝试会报错退出。PR、CI 的 `head` 和 lint 的 `head_sha` 必须为完整的 40 位十六进制 SHA，统一小写后精确匹配，短值或空值会报错。相同 head 的不同运行各自计算占用，`heads` 只计一次。每次运行超过首次的尝试计入 `extra_attempts`。CI 结论分别统计，空结论为 pending。取消、跳过、未完成均不计为失败或通过。
+
+## 重试前发生了什么
+
+`ci.results` 统计工作流最终结论。另看 `attempts.before_retry`（所有非最后一次尝试）和 `attempts.last_by_result`（最后一次尝试，按工作流最终结论分组）。每组的 `total` 按运行号和尝试序号去重。每次尝试里每种证据最多计一次，同一次可以命中多种，不能把类别相加当作尝试总数。
+
+- 有执行器或步骤记录时，`executed_failure`、`executed_cancelled`、`executed_success` 分别表示至少一个 Job 失败、取消、成功。先失败再重试通过会在前一组保留失败，在后一组保留成功。
+- `skipped` 为跳过，`unassigned_cancelled` 为未获执行器就取消，`unassigned` 为其他未分配。缺执行器明细但有成功结论时单列 `inferred_success`。
+- 已声明的尝试没有 Job 记录，或有 Job 无法判定执行情况或结论，记 `unknown`。仅有工作流失败不能推断某个 Job 执行失败，部分记录缺失还需核对 `jobs.incomplete_runs`。
 
 ## 读结果
 

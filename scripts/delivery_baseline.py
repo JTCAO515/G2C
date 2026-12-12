@@ -7,6 +7,7 @@ from datetime import datetime
 import json
 from math import ceil, isfinite
 from pathlib import Path
+import re
 from statistics import median
 
 
@@ -18,6 +19,12 @@ def count(value):
     if not value.isascii() or not value.isdecimal():
         raise InputError("expected a non-negative integer")
     return int(value)
+
+
+def full_sha(value):
+    if not re.fullmatch(r"[0-9a-fA-F]{40}", value):
+        raise InputError("expected a full 40-digit hexadecimal head SHA")
+    return value.lower()
 
 
 def timestamp(value):
@@ -54,8 +61,7 @@ def load(prs, ci, jobs, lint):
     checks = records(lint, "number id head_sha conclusion updated_at", "id") if lint else {}
 
     for pr in pulls.values():
-        if not pr["head"]:
-            raise InputError("missing PR head")
+        pr["head"] = full_sha(pr["head"])
         pr["runs"], pr["checks"] = [], []
         for field in ("openUTC", "mergedUTC", "approvedUTC"):
             pr[field] = timestamp(pr[field])
@@ -69,8 +75,9 @@ def load(prs, ci, jobs, lint):
         pr["ciRuns"] = count(pr["ciRuns"]) if pr.get("ciRuns") else None
 
     for run in runs.values():
-        if run["pr"] not in pulls or not run["head"]:
+        if run["pr"] not in pulls:
             raise InputError("unlinked CI run")
+        run["head"] = full_sha(run["head"])
         run["tasks"] = []
         run["attempts"] = count(run["attempts"])
         run["jobs"] = count(run["jobs"])
@@ -96,6 +103,7 @@ def load(prs, ci, jobs, lint):
     for check in checks.values():
         if check["number"] not in pulls:
             raise InputError("unlinked lint run")
+        check["head_sha"] = full_sha(check["head_sha"])
         check["updated_at"] = timestamp(check["updated_at"])
         pulls[check["number"]]["checks"].append(check)
     return pulls.values()
@@ -115,11 +123,28 @@ def distribution(values):
             "p90": round(samples[ceil(0.9 * n) - 1], 3) if n else None}
 
 
-def job_metrics(run, jobs, duration):
+def count_attempts(run, evidence, attempts):
+    """Count each kind of evidence once per (run, attempt), even for parallel jobs."""
+    last = run["attempts"]
+    if not last:
+        return
+    final = attempts["last_by_result"][run["result"] or "pending"]
+    final["total"] += 1
+    final.update(evidence.pop(last, {"unknown"}))
+    prior = attempts["before_retry"]
+    prior["total"] += last - 1
+    missing = last - 1 - len(evidence)
+    if missing:
+        prior["unknown"] += missing
+    for labels in evidence.values():
+        prior.update(labels)
+
+
+def job_metrics(run, jobs, duration, attempts):
     """Accumulate job seconds across attempts. Return first execution only for complete samples."""
     tasks = run["tasks"]
-    attempts_seen = {j["run_attempt"] for j in tasks}
-    complete = len(tasks) == run["jobs"] and (not tasks or len(attempts_seen) == run["attempts"])
+    evidence = {j["run_attempt"]: set() for j in tasks}
+    complete = len(tasks) == run["jobs"] and (not tasks or len(evidence) == run["attempts"])
     if not run["jobs"]:
         jobs["zero_job_runs"] += 1
         complete = complete and run["result"] in ("cancelled", "skipped")
@@ -130,12 +155,15 @@ def job_metrics(run, jobs, duration):
     executed = False
     for job in tasks:
         jobs["rows"] += 1
+        labels = evidence[job["run_attempt"]]
         result = job["conclusion"]
         flag = job["runnerOrSteps"]
         elapsed = seconds(job["started_at"], job["completed_at"])
         if result == "skipped":
+            labels.add("skipped")
             jobs["skipped"] += 1
         elif flag == "0":
+            labels.add("unassigned_cancelled" if result == "cancelled" else "unassigned")
             jobs["unassigned"] += 1
             # GitHub can report reversed timestamps for cancellations before execution.
             if elapsed is not None:
@@ -143,11 +171,17 @@ def job_metrics(run, jobs, duration):
             else:
                 jobs["unassigned_invalid_interval"] += 1
         elif flag != "1" and result != "success":
+            labels.add("unknown")
             jobs["unknown_execution"] += 1
             unknown = True
         else:
             if flag != "1":
+                labels.add("inferred_success")
                 jobs["inferred_from_success"] += 1
+            elif result in ("failure", "cancelled", "success"):
+                labels.add("executed_" + result)
+            else:
+                labels.add("unknown")
             executed = True
             jobs["executed"] += 1
             if elapsed is None:
@@ -161,6 +195,7 @@ def job_metrics(run, jobs, duration):
                 duration["pg"] += elapsed
             if job["name"] == "swift":
                 duration["swift"] += elapsed
+    count_attempts(run, evidence, attempts)
     if run["result"] == "cancelled":
         if executed:
             jobs["cancelled_runs_with_work"] += 1
@@ -197,6 +232,7 @@ def timings(pr, final, first_start):
 def summarize(pulls):
     jobs, duration, results, lint = Counter(), Counter(), Counter(), Counter()
     heads, waits = set(), defaultdict(list)
+    attempts = {"before_retry": Counter(), "last_by_result": defaultdict(Counter)}
     retries = final_retries = multiple = mismatches = unmatched = 0
     for pr in pulls:
         final = first_start = None
@@ -210,7 +246,7 @@ def summarize(pulls):
             extra = max(0, run["attempts"] - 1)
             retries += extra
             before = duration["runner"]
-            started = job_metrics(run, jobs, duration)
+            started = job_metrics(run, jobs, duration, attempts)
             if run["head"] == pr["head"]:
                 duration["final_head"] += duration["runner"] - before
                 final_retries += extra
@@ -240,6 +276,7 @@ def summarize(pulls):
                "extra_attempts": retries, "final_head_extra_attempts": final_retries},
         "lint": lint,
         "jobs": jobs,
+        "attempts": attempts,
         "estimated_minutes": estimates,
         "minutes": {k: distribution(waits[k]) for k in
                     ("lead", "first_review", "approval", "queue", "ci_wall", "post_checks")},
