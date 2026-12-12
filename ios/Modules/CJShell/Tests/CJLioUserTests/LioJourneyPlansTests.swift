@@ -894,3 +894,175 @@ extension LioJourneyPlansTests {
         #expect(active().flatMap { $0.itinerary.days.flatMap(\.stops) }.compactMap { LioRoadbook.taxiDestination($0.place) }.count == 2)
     }
 }
+
+// #1723: the taxi tool may open before the Trips tab binds its Journey.
+extension LioJourneyPlansTests {
+    @MainActor private final class TaxiHost {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let owner = LioJourneyClient.Owner(environment: UUID(), account: UUID())
+        let source = LioJourneySource(), server = LioJourneyStoreTests.Server()
+        var session = LioSessionAvailability(revision: UUID(), available: true)
+        var current = true
+
+        func store(_ identity: LioJourneyClient.Owner) -> LioSavedPlans {
+            let directory = root.appendingPathComponent(identity.environment.uuidString, isDirectory: true)
+                .appendingPathComponent(identity.account.uuidString, isDirectory: true)
+            return LioSavedPlans(directory: LioSavedPlans.storageDirectory(inMessageDirectory: directory),
+                                 isCurrent: { self.current })
+        }
+
+        func places(_ model: LioSavedPlansModel, _ store: LioSavedPlans,
+                    _ client: LioJourneyClient?, active: Bool = true) -> [LioTaxiPlace] {
+            LioTaxiTripPlaces.forTools(saved: model, store: store, source: source, client: client,
+                                       session: session, isCurrent: active)
+        }
+    }
+
+    @MainActor @Test func taxiBeforeTripsShowsOnlyTheSavedTemplateOfThisSession() throws {
+        let host = TaxiHost()
+        defer { try? FileManager.default.removeItem(at: host.root) }
+        let client = host.server.journeyClient(host.owner), store = host.store(host.owner)
+        let template = try store.saveTemplate(LioRoadbookTemplates.all(.chinese)[0])
+        let expected = LioTaxiTripPlaces.confirmed(in: [template])
+        #expect(expected.count == 12)
+        let model = LioSavedPlansModel(store: store)
+        #expect(host.places(model, store, client) == expected)
+        #expect(host.places(model, store, client, active: false).isEmpty)
+        #expect(host.places(model, store, host.server.journeyClient()).isEmpty)
+        host.session = .init(revision: UUID(), available: false)
+        #expect(host.places(model, store, client).isEmpty)
+        host.session = .init(revision: UUID(), available: true)
+        let resumed = host.store(host.owner)
+        #expect(host.places(model, resumed, client).isEmpty)
+        #expect(host.places(LioSavedPlansModel(store: resumed), resumed, client) == expected)
+        for other in [LioJourneyClient.Owner(environment: UUID(), account: host.owner.account),
+                      LioJourneyClient.Owner(environment: host.owner.environment, account: UUID())] {
+            let next = host.server.journeyClient(other), nextStore = host.store(other)
+            #expect(host.places(model, store, next).isEmpty)
+            #expect(host.places(model, nextStore, next).isEmpty)
+            let shanghai = try nextStore.saveTemplate(LioRoadbookTemplates.all(.english)[1])
+            let own = LioTaxiTripPlaces.confirmed(in: [shanghai])
+            #expect(!own.isEmpty && own != expected)
+            #expect(host.places(LioSavedPlansModel(store: nextStore), nextStore, next) == own)
+        }
+        host.current = false
+        #expect(host.places(model, store, client).isEmpty)
+        host.current = true
+        model.remove(template)
+        #expect(host.places(model, store, client).isEmpty && host.server.routes.isEmpty)
+    }
+
+    @MainActor @Test func neitherChatNorAnotherRoutesContentsCanStandInForASavedTemplate() throws {
+        let host = TaxiHost()
+        defer { try? FileManager.default.removeItem(at: host.root) }
+        let client = host.server.journeyClient(host.owner), store = host.store(host.owner)
+        let templates = LioRoadbookTemplates.all(.chinese).map(LioPlanSummary.init(template:))
+        let first = templates[0]
+        let chat = LioPlanSummary(tripID: "trip-j-1", tripVersion: 1, source: .chat, startDate: nil, itinerary: first.itinerary)
+        try store.save(chat)
+        let legacy = LioTaxiTripPlaces.confirmed(in: [chat])
+        #expect(!legacy.isEmpty)
+        let model = LioSavedPlansModel(store: store)
+        #expect(host.places(model, store, nil) == legacy)
+        #expect(host.places(model, store, client).isEmpty)
+        for (source, content) in [(LioPlanSummary.Source.template, templates[1]), (.chat, first)] {
+            let replacement = LioPlanSummary(tripID: first.tripID, tripVersion: 0, source: source,
+                                             startDate: nil, itinerary: content.itinerary)
+            try store.save(replacement)
+            #expect(host.places(LioSavedPlansModel(store: store), store, client).isEmpty)
+        }
+    }
+
+    @MainActor @Test func taxiFollowsTheBoundJourneyAndDoesNotReviveAWithdrawnTemplateID() async throws {
+        let host = TaxiHost()
+        defer { try? FileManager.default.removeItem(at: host.root) }
+        let client = host.server.journeyClient(host.owner), store = host.store(host.owner)
+        let plan = try store.saveTemplate(LioRoadbookTemplates.all(.chinese)[0])
+        let model = LioSavedPlansModel(store: store)
+        let expected = LioTaxiTripPlaces.confirmed(in: [plan])
+        host.server.script = [.offline, .json(try reply("甲")), .offline, .status(403, "{}"),
+                              .json(try reply("乙", trip: plan.tripID)), .json(Self.journeyJSON)]
+        func refresh() async {
+            await host.source.refresh(client: client, session: host.session.revision)
+        }
+        await refresh()
+        #expect(host.places(model, store, client) == expected)
+        await refresh()
+        let bound = host.places(model, store, client)
+        #expect(bound.first?.addressZH == "甲路1号" && bound.count > expected.count)
+        await refresh()
+        #expect(host.places(model, store, client) == bound)
+        await refresh()
+        #expect(host.places(model, store, client) == expected)
+        await refresh()
+        let sameID = host.places(model, store, client)
+        #expect(sameID.first?.addressZH == "乙路1号" && sameID.count == 2)
+        await refresh()
+        #expect(host.places(model, store, client).isEmpty)
+        host.session = .init(revision: UUID(), available: true)
+        let resumed = host.store(host.owner)
+        #expect(host.places(LioSavedPlansModel(store: resumed), resumed, client).isEmpty)
+        #expect(host.server.routes == Array(repeating: "GET /v1/journey", count: 6))
+    }
+}
+
+extension LioJourneyPlansTests {
+    @MainActor @Test(arguments: [false, true])
+    func taxiAfterSuccessfulEmptyReadUsesTheSameConfirmedChatStopsAsTrips(_ hasJourney: Bool) async throws {
+        let host = TaxiHost()
+        defer { try? FileManager.default.removeItem(at: host.root) }
+        let store = host.store(host.owner), client = host.server.journeyClient(host.owner)
+        let trace = LioChatTripPlacesTests.trace, id = LioChatTripPlacesTests.tripID
+        let content = try richContent("matched")
+        let hash = try RichStructuredTripDocument.decode(canonical(content)).contentSHA256
+        let trip: [String: Any] = ["trip_id": id, "version": 4, "content_sha256": hash, "content": content]
+        let bytes = try canonical(["version": "TRIP-structured-read.3", "request_id": trace, "trip": trip] as [String: Any])
+        let read = LioChatTripPlaces(enabled: true, read: { requested in
+            #expect(requested == id)
+            return .init(status: 200, requestID: trace, bytes: bytes)
+        })
+        let card = LioPlanSummary(tripID: id, tripVersion: 3, title: "北京", startDate: nil, undated: true, days: local(id).days)
+        let reference = LioChatTripReference(tripID: id, tripVersion: 3, contentSHA256: hash)
+        let outcome = await LioSavedPlansModel(store: store).save(card, reference: reference, places: read)
+        #expect(outcome == .replaced)
+        let model = LioSavedPlansModel(store: store)
+        #expect(model.plans.first?.tripVersion == 4)
+        #expect(host.places(model, store, client).isEmpty && host.server.routes.isEmpty)
+
+        let empty = hasJourney ? Self.journeyJSON
+            : #"{"version":"journey.1","journey":null,"trip":null,"facts":null,"wishes":[],"proposals":[]}"#
+        host.server.script = [.json(empty), .offline, .offline, .status(403, "{}"), .offline,
+                              .json(empty), .json(try reply("乙", trip: id)), .json(empty)]
+        func refresh() async {
+            await host.source.refresh(client: client, session: host.session.revision)
+        }
+        await refresh()
+        let bound = try #require(host.source.displayStore(client: client, session: host.session.revision))
+        let snapshot = try #require(bound.visibleSnapshot)
+        #expect((snapshot.journey != nil) == hasJourney && snapshot.trip == nil)
+        let expected = LioTaxiTripPlaces.confirmed(in: bound.displayPlans(model.plans))
+        #expect(expected.count == 2) // The third stop in matched has no confirmed location.
+        #expect(host.places(model, store, client) == expected)
+        await refresh()
+        #expect(host.places(model, store, client) == expected)
+        let other = host.server.journeyClient(.init(environment: host.owner.environment, account: UUID()))
+        #expect(host.places(model, store, other).isEmpty)
+        host.session = .init(revision: UUID(), available: true)
+        let resumed = host.store(host.owner), reopened = LioSavedPlansModel(store: resumed)
+        func places() -> [LioTaxiPlace] { host.places(reopened, resumed, client) }
+        #expect(places().isEmpty)
+        await refresh() // Same account, re-bound offline, last successful read retained.
+        #expect(places() == expected && host.places(model, resumed, client).isEmpty)
+        await refresh()
+        #expect(places().isEmpty)
+        await refresh()
+        #expect(places().isEmpty)
+        await refresh()
+        #expect(places() == expected)
+        await refresh()
+        #expect(places().first?.addressZH == "乙路1号")
+        await refresh() // The same ID was explicitly withdrawn. Its phone copy must not reappear.
+        #expect(bound.withdrawnTripIDs.contains(id) && places().isEmpty)
+        #expect(host.server.routes == Array(repeating: "GET /v1/journey", count: 8))
+    }
+}
