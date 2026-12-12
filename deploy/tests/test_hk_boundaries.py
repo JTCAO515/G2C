@@ -67,7 +67,7 @@ from scripts.m4_budget_transfer import seal,adopt
 from scripts import m4_budget_transfer as transfer
 
 
-@pytest.mark.parametrize('schema',[53,54,55,59,60,61,63,67])
+@pytest.mark.parametrize('schema',[53,54,55,59,60,61,63,67,70])
 def test_schema53_readiness_requires_its_completed_signed_anchor_and_keeps_quota_gate(tmp_path,monkeypatch,schema):
     from deploy.hk import demo_quota,entrypoint
     from contextlib import nullcontext

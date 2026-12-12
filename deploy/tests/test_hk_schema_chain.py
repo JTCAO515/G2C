@@ -175,3 +175,157 @@ def test_preflight_finds_every_name_qualify_calls_in_the_new_operator(monkeypatc
     printed.clear()
     exec(module['QUALIFY_NAMES_PROGRAM'], {})
     assert printed == [[('demo_schema', 'require_signin_email_match')]]
+
+
+# --- S24: the 67 -> 70 chain (0068 #2723, 0069 #2722, 0070 #2802 on a host at 67) ---------------------------------
+
+S24_TABLES = ('cj_journey', 'cj_journey_wish', 'cj_trip_ops_proposal', 'cj_trip_ops_basis', 'cj_lio_turn_trace',
+              'cj_lio_chat_review_consent')
+
+
+def test_the_70_chain_from_67():
+    assert schema_chain.CHAIN_FROM[70] == 67 and schema_chain.CHAIN_FROM[67] == 63 and 68 not in schema_chain.CHAIN_FROM
+    assert schema_chain.inside_chain(68) and schema_chain.inside_chain(69)
+    assert not any(schema_chain.inside_chain(v) for v in (63, 67, 70, 71))
+    assert schema_chain.signed_anchors(70) == [60, 61, 62, 63, 67, 70]
+    assert schema_chain.signed_anchors(71) == [60, 61, 62, 63, 67, 70, 71]
+    for inner in (68, 69):
+        with pytest.raises(ValueError, match=f'HK schema{inner} cutover incomplete'):
+            schema_chain.signed_anchors(inner)
+    assert schema_chain.prior_anchors(70) == [59, 60, 61, 62, 63, 67]
+    assert schema_chain.prior_anchors(71) == [59, 60, 61, 62, 63, 67, 70]
+    assert schema_chain.chain_versions(70) == [68, 69, 70]
+    assert schema_chain.chain_versions(67) == [64, 65, 66, 67]
+    assert schema_chain.chain_versions(71) == [71]
+
+
+def test_demo_schema_entry_points_follow_the_70_chain():
+    assert demo_schema._supported(70) and not demo_schema._supported(68) and not demo_schema._supported(69)
+    assert demo_schema._previous(70) == list(range(1, 68))
+    for inner in (68, 69):
+        for command in (['--target', str(inner)], ['--check-rollback', str(inner)], [f'--resume-schema{inner}']):
+            assert demo_schema.single_command(command) is None, command
+    assert demo_schema.single_command(['--target', '70']) == ('target', 70)
+    assert demo_schema.single_command(['--check-rollback', '70']) == ('check-rollback', 70)
+    assert demo_schema.single_command(['--resume-schema70']) == ('resume-schema', 70)
+
+
+def test_check_rollback_70_lists_0070_0069_0068(monkeypatch):
+    # each down drops only its own new tables (0068: four, FK order)
+    assert [demo_schema.rollback_tables(v) for v in (68, 69, 70)] == [
+        ('cj_trip_ops_basis', 'cj_trip_ops_proposal', 'cj_journey_wish', 'cj_journey'), ('cj_lio_turn_trace',),
+        ('cj_lio_chat_review_consent',)]
+    seen = []
+    monkeypatch.setattr(demo_schema, 'rollback_rows', lambda db, version: seen.append(version) or {})
+    assert list(demo_schema.rollback_step_rows(None, 70)) == [70, 69, 68] and seen == [70, 69, 68]
+
+
+def test_the_70_chain_forces_no_gated_role(monkeypatch):
+    seen = []
+    monkeypatch.setattr(demo_schema, '_gated_role_nologin', lambda db, role, **kw: seen.append((role, kw['apply'])))
+    demo_schema._login_gated_roles_nologin(None, 70, applying=True, control=None, lineage='L')
+    # 0068-0070 create no role: 0063's and 0066's roles are only checked (NOLOGIN, or LOGIN with JT's marker)
+    assert seen == [('cj_signin_admin', False), ('cj_signin_worker', False)]
+
+
+def test_0068_0070_only_create_new_tables():
+    """ADDED_COLUMNS={} and the byte-identical row comparison rely on this: no ALTER of an existing table, no write."""
+    module = program_module()
+    assert module['ADDED_COLUMNS'] == {} and tuple(module['NEW_TABLES']) == S24_TABLES
+    created = []
+    for name in ('0068_journey', '0069_lio_turn_trace', '0070_lio_chat_review_consent'):
+        text = re.sub(r'--[^\n]*', '', (ROOT / f'backend/migrations/{name}.sql').read_text())
+        created += re.findall(r'CREATE TABLE public\.(\w+)', text)
+        assert set(re.findall(r'ALTER TABLE (?:public\.)?(\w+)', text)) <= set(S24_TABLES), name
+        assert not re.search(r'\b(?:INSERT INTO|UPDATE public\.\w+ SET|DELETE FROM|ALTER ROLE|CREATE ROLE|SECURITY DEFINER)\b',
+                             text), name
+    assert sorted(created) == sorted(S24_TABLES)
+    assert sorted(t for v in (68, 69, 70) for t in demo_schema.rollback_tables(v)) == sorted(S24_TABLES)
+
+
+def test_release_program_is_the_67_to_70_chain():
+    module = program_module()
+    assert (module['FROM'], module['TARGET']) == (67, 70)
+    migrations = {f'backend/migrations/{m}' for m in (
+        '0068_journey.sql', '0069_lio_turn_trace.sql', '0070_lio_chat_review_consent.sql',
+        'down/0068_journey.down.sql', 'down/0069_lio_turn_trace.down.sql', 'down/0070_lio_chat_review_consent.down.sql')}
+    assert set(module['MIGRATION_SHA256']) == migrations
+    ledger = json.loads((ROOT / 'backend/migrations/manifest.json').read_text())['migrations']
+    manifest = {m['file']: m['sha256'] for m in ledger} | {m['down']: m['down_sha256'] for m in ledger}
+    for name, sha in module['MIGRATION_SHA256'].items():
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == sha == manifest[name], name
+    assert module['EXPECTED'] == dict(pool_rows=0, signin_role=1, admin_role=1, email_match_role=1, new_tables=[],
+                                      default_acl=0)
+    for name in ('QUALIFY', 'EXPECT', 'MIGRATION_PROGRAM', 'CHAIN_PROGRAM', 'QUALIFY_NAMES_PROGRAM'):
+        compile(module[name], name, 'exec')
+    assert repr(S24_TABLES) in module['EXPECT']
+    qualify = module['QUALIFY']
+    assert 'migrate.applied(db)==list(range(1,71))' in qualify
+    assert 'demo_schema.rollback_step_rows(db,70)' in qualify and 'demo_schema.require_signin_email_match(db)' in qualify
+    assert 'schema_chain.signed_anchors(70)' in qualify and 'range(68,70)' in qualify
+    assert repr(sorted(module['READBACK'].items())) in qualify and len(module['READBACK']) == 21
+    assert module['POOL_ROWS'] not in qualify
+    assert module['CHAIN_PROGRAM'].endswith('schema_chain.CHAIN_FROM.get(70))')
+    preflight = PROGRAM[:PROGRAM.index('STEP%d_PREFLIGHT_PASS')]
+    assert 'CHAIN_PROGRAM' in preflight and 'MIGRATION_PROGRAM' in preflight and 'QUALIFY_NAMES_PROGRAM' in preflight
+    assert 'nothing of 0068-0070' in PROGRAM and '0070..0068' in PROGRAM and '0064-0067 required' not in PROGRAM
+
+
+def test_readback_70_covers_every_new_table_and_keeps_the_s21_queries():
+    readback = program_module()['READBACK']
+    s21 = [q for q in readback if 'cj_signin_admin' in q or 'cj_roadbook_place_cache' in q or 'cj_message_scope' in q
+           or 'prosecdef ORDER BY 1' in q]
+    assert len(s21) == 13
+    new = [q for q in readback if q not in s21]
+    assert len(new) == 8 and all("'cj_lio_chat_review_consent'" in q or "public.cj_lio_chat_review_consent'" in q
+                                 for q in new)
+    # each table appears in the RLS, policy, trigger, owner rows
+    for query in new:
+        rows = readback[query]
+        if rows != [[0]] and 'proname' not in query.split('FROM')[0] and 'string_agg' not in query \
+                and 'privilege_type,count' not in query:
+            assert {r[0] for r in rows} == set(S24_TABLES), query
+
+
+def test_readback_70_column_counts_match_the_migration_text():
+    """Column privileges expand table grants once per column: the expected counts follow the CREATE TABLE text."""
+    columns = {}
+    for name in ('0068_journey', '0069_lio_turn_trace', '0070_lio_chat_review_consent'):
+        text = (ROOT / f'backend/migrations/{name}.sql').read_text()
+        for table, body in re.findall(r'CREATE TABLE public\.(\w+) \((.*?)\n\);', text, re.S):
+            columns[table] = sum(1 for line in body.splitlines() if line.strip() and not line.strip().startswith(
+                ('--', 'PRIMARY', 'UNIQUE', 'FOREIGN', 'CHECK')))
+    assert columns == dict(cj_journey=15, cj_journey_wish=11, cj_trip_ops_proposal=18, cj_trip_ops_basis=13,
+                           cj_lio_turn_trace=23, cj_lio_chat_review_consent=6)
+    [query] = [q for q in program_module()['READBACK'] if 'information_schema.column_privileges x' in q]
+    for table, grantee, privilege, count in program_module()['READBACK'][query]:
+        if (table, privilege) in (('cj_journey', 'UPDATE'), ('cj_journey_wish', 'UPDATE'), ('cj_trip_ops_proposal', 'UPDATE'),
+                                  ('cj_lio_turn_trace', 'INSERT'), ('cj_lio_turn_trace', 'SELECT'),
+                                  ('cj_lio_turn_trace', 'UPDATE')):
+            continue  # column-level grants: 8, 2, 3 (0068) and 19, 4, 3 (0069), checked by the rehearsal
+        assert count == columns[table], (table, grantee, privilege)
+
+
+def test_s24_source_list_matches_the_gate_script():
+    contains = ast.literal_eval(constant('SOURCE_CONTAINS'))
+    assert len(contains) == 9 and len(set(contains.values())) == 9
+    assert all(re.fullmatch('#[0-9]{4} .+', k) and re.fullmatch('[0-9a-f]{40}', v) for k, v in contains.items())
+    assert {k.split()[0] for k in contains} == {'#2723', '#2722', '#2802', '#3077', '#3078', '#3080', '#3092', '#3098',
+                                                '#2844'}
+    assert f'-eq {len(contains)} ]]' in GATE and 'S24 list must have 9 merges' in GATE
+    assert 'DIR=/srv/g2c-beta/probes/step70-release-2026MMDD' in GATE and 'step70-release-20261[12][0-9]{2}$' in GATE
+    # T1 cannot list itself: the gate checks SOURCE carries this chain table instead
+    line = next(l for l in (ROOT / 'deploy/hk/schema_chain.py').read_text().splitlines() if l.startswith('CHAIN_FROM='))
+    assert f"grep -qx '{line}'" in GATE
+    assert 'merge-base --is-ancestor "$FIXED_BY" "$SOURCE"' in GATE
+
+
+def test_program_refuses_a_gate_without_exactly_the_s24_list(tmp_path):
+    module = program_module()
+    contains = dict(module['SOURCE_CONTAINS'])
+    for wrong in (dict(contains, content_b='d' * 40), {k: v for k, v in list(contains.items())[1:]},
+                  dict(contains, **{'#2723 0068_journey': 'e' * 40}), None):
+        with pytest.raises(ValueError, match='exact S24 source list'):
+            module['main']([gate(tmp_path, wrong)])
+    with pytest.raises(ValueError, match='fixed private release directory'):
+        module['main']([gate(tmp_path, contains)])
