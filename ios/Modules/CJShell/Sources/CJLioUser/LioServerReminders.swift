@@ -1,9 +1,10 @@
+import CryptoKit
 import Foundation
 
 /// A-8 (#2852, A-1 §4): the notifications set from the server's trigger records, per account: identifier → the
 /// record's `dedupe_key`. A refresh removes only these, and only when the new records no longer carry their key; a
 /// sight booking reminder the traveler set by hand on the booking page (#1588) is never in it, so a refresh never
-/// touches one. Kept in `UserDefaults` under the account's one-way segment; it names nothing but sights and days.
+/// touches one. Kept in `UserDefaults` under the account's one-way segment; booking ownership is a digest only.
 struct LioServerReminderLedger {
     let defaults: UserDefaults
     let scope: LioAttractionReminderScope
@@ -13,12 +14,62 @@ struct LioServerReminderLedger {
         return "g2c.reminders.server.\(segment)"
     }
 
-    func load() -> [String: String] {
-        (defaults.dictionary(forKey: key) as? [String: String] ?? [:]).filter { scope.owns($0.key) }
+    private var stored: [String: String] {
+        defaults.dictionary(forKey: key) as? [String: String] ?? [:]
     }
 
-    func save(_ entries: [String: String]) {
-        entries.isEmpty ? defaults.removeObject(forKey: key) : defaults.set(entries, forKey: key)
+    func load() -> [String: String] {
+        stored.filter { scope.owns($0.key) }
+    }
+
+    // Same defaults dictionary, unchanged notification IDs and dedupe values. Older readers
+    // filter out these unscoped keys and drop them on rewrite, leaving ownership unknown.
+    // Bind the digest to this account's exact notification and key, never store a trip ID.
+    private func slot(_ id: String, _ dedupe: String) -> String {
+        let digest = SHA256.hash(data: Data((id + "\0" + dedupe).utf8))
+        return "booking-owner.v1." + Data(digest).base64EncodedString()
+    }
+
+    private func marker(_ slot: String, trip: String) -> String {
+        Data(SHA256.hash(data: Data((slot + "\0" + trip).utf8))).base64EncodedString()
+    }
+
+    func save(_ entries: [String: String], bookingTrips: [String: String] = [:]) {
+        let previous = stored
+        var updated = entries
+        for (id, dedupe) in entries where scope.owns(id) && dedupe.hasPrefix(LioReminderKind.bookingRelease.key + ":") {
+            let field = slot(id, dedupe)
+            if let trip = bookingTrips[id] {
+                updated[field] = marker(field, trip: trip)
+            } else if previous[id] == dedupe {
+                updated[field] = previous[field]
+            }
+        }
+        updated.isEmpty ? defaults.removeObject(forKey: key) : defaults.set(updated, forKey: key)
+    }
+
+    /// A replacement can take effect even if add throws or the session changes. Invalidate the
+    /// previous proof before crossing that boundary. A successful commit installs the next one.
+    func prepareReplacement(_ id: String, trip: String?) {
+        var previous = stored
+        guard let dedupe = previous[id] else { return }
+        let field = slot(id, dedupe)
+        guard let old = previous[field], trip.map({ marker(field, trip: $0) }) != old else { return }
+        previous.removeValue(forKey: field)
+        defaults.set(previous, forKey: key)
+    }
+
+    func withdrawnBookings(in missing: Set<String>) -> Set<String> {
+        guard !missing.isEmpty else { return [] }
+        let saved = stored
+        return Set(saved.compactMap { id, dedupe in
+            guard scope.owns(id), let item = LioAttractionReminderItem(id: id), item.rule != nil,
+                  dedupe == "booking_release:\(item.ruleID):\(LioAttractionReminder.dayKey(item.visit))" else { return nil }
+            let field = slot(id, dedupe)
+            guard let proof = saved[field], missing.contains(where: { !$0.isEmpty && marker(field, trip: $0) == proof })
+            else { return nil }
+            return id
+        })
     }
 
     /// The traveler set this one by hand (A-1 review 1): from now on it is theirs, and a refresh leaves it.
@@ -95,6 +146,7 @@ enum LioServerReminderPlanner {
         let kind: LioReminderKind
         let request: LioAttractionReminder.Request
         let dedupeKey: String
+        var bookingTripID: String? = nil
     }
 
     static func identifier(_ trigger: LioReminderTrigger, scope: LioAttractionReminderScope) -> String? {
@@ -132,7 +184,7 @@ enum LioServerReminderPlanner {
             case .bookingRelease? where settings.notifies(.bookingRelease):
                 return Planned(kind: .bookingRelease, request: bookingRequest(trigger, rule: rule, id: id, fire: fire,
                                                                               language: language),
-                               dedupeKey: trigger.dedupeKey)
+                               dedupeKey: trigger.dedupeKey, bookingTripID: trigger.tripID)
             case .closedDay? where settings.level(.closedDay) != .off && remind.contains(trigger.dedupeKey)
                 && trigger.offersReminder:
                 return Planned(kind: .closedDay, request: closedRequest(trigger, rule: rule, id: id, fire: fire,
