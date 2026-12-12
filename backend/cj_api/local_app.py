@@ -715,6 +715,10 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
                     from .lio_trip_routes import LioTripBoundary
                     register_lio_rich_undo_routes(app,LioTripBoundary(database,exploration_checker,confirmation_signer,
                         calendar=True,rich_undo_sources=lio_rich_undo_sources))
+                if confirmation_signer is not None:
+                    # #2644 P4-e: the JOURNEY@1 App routes, registered only while CJ_JOURNEY is on.
+                    from .journey_routes import register_journey_routes
+                    register_journey_routes(app,database,exploration_checker,confirmation_signer)
             # #2790: the account's separate consent to having its chats read to improve Lio. Not tied to memory: no
             # route reads it, only the account itself and the sample export.
             from .lio_chat_review_consent import ConsentStore as ChatReviewConsentStore

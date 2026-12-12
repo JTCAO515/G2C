@@ -506,10 +506,119 @@ def main(config, conninfo):
                                  op_ids=None, confirmation=c8.confirmation))
     assert trip_only.state == 'saved' and trip_only.trip['version'] == 4 and trip_only.needs_version is None, trip_only
     assert facts('app-d3-23', [dict(op='set_fact', field='pace', value=known('快'))], True, trip_version=4).reason \
-        in ('invalid', 'version')
+        == 'version'
     assert needs_row()[0] == 10
     print('PASS a companion the NEEDS record lacks is refused at planning; Lio proposes a fixed item and its '
           'acceptance replays with needs_version; a trip-only proposal survives a NEEDS change')
+
+
+    # ======================================================================= P4-e: App entry points
+    from cj_trip.domain import Conflict
+    from cj_trip.journey_ops import retryable
+    j6 = store6.read_snapshot().journey
+    current = lambda: ops6.view()['trip']['version']
+    pace = lambda action_id, value, needs: ops6.apply(dict(
+        client_action_id=action_id, journey_id=j6.journey_id, trip_id=j6.trip_id, expected_version=current(),
+        ops=[dict(op='set_fact', field='pace', value=known(value))], expected_needs_version=needs))
+
+    # --- a NEEDS fence held elsewhere (Lio's revision lease) times out as not_saved/busy, nothing written ----
+    before = needs_row()
+    with owner_db() as holder:
+        holder.execute('SELECT pg_catalog.pg_advisory_xact_lock(public.cj_needs_fence_key(%s))', (nscope6,))
+        started = time.monotonic()
+        busy = pace('app-e-1', '慢', before[0])
+        waited = time.monotonic() - started
+        holder.rollback()
+    assert busy.state == 'not_saved' and busy.reason == 'busy' and busy.action_id == 'app-e-1', busy
+    assert 4.5 <= waited < 9, waited                                     # the 5 s lock timeout, not the 10 s statement one
+    assert needs_row() == before and ops6.query('app-e-1') is None       # nothing written, nothing to reconcile
+    again = pace('app-e-1', '慢', before[0])                             # same id, same input: now saved
+    assert again.state == 'saved' and again.needs_version == before[0] + 1, again
+    with owner_db() as holder:
+        holder.execute('SELECT pg_catalog.pg_advisory_xact_lock(public.cj_needs_fence_key(%s))', (nscope6,))
+        p10 = ops6.propose(run_id='e', n=1, message_scope='m-6', ops=[dict(op='rename_trip', title='北京十日')])
+        c10 = ops6.confirmation(j6.journey_id, p10.proposal_ref)         # no fence for a proposal or its reference
+        took10 = ops6.accept(dict(client_action_id='app-e-2', journey_id=j6.journey_id, proposal_ref=p10.proposal_ref,
+                                  op_ids=None, confirmation=c10.confirmation))
+        holder.rollback()
+    assert took10.state == 'not_saved' and took10.reason == 'busy', took10   # accept takes the fence
+    assert ops6.accept(dict(client_action_id='app-e-2', journey_id=j6.journey_id, proposal_ref=p10.proposal_ref,
+                            op_ids=None, confirmation=c10.confirmation)).state == 'saved'
+
+    class Timeout(Exception):
+        sqlstate = '55P03'
+    late = Timeout()
+    late.commit_possible = True
+    assert retryable(Timeout()) and not retryable(late) and not retryable(ValueError())
+    print('PASS a held NEEDS fence: the App fact edit and the acceptance answer not_saved/busy after the 5 s lock '
+          'timeout with nothing written; the same id and input then save')
+
+    # --- GET /v1/journey shape ------------------------------------------------------------------------------
+    p11 = ops6.propose(run_id='e', n=2, message_scope='m-6', ops=[dict(op='rename_trip', title='北京'),
+                                                                   dict(op='wish_add', text='景山')])
+    view = ops6.view()
+    assert view['version'] == 'journey.1' and view['journey']['journey_id'] == j6.journey_id, view['journey']
+    assert view['journey']['state'] == 'active' and view['journey']['created_at'].endswith('Z')
+    assert view['facts'] == dict(needs_version=needs_row()[0], fields=needs_row()[1]), view['facts']
+    trip6 = view['trip']
+    assert trip6['version'] == current() and set(trip6['origins']) == {i['id'] for i in trip6['content']['items']}
+    assert set(trip6['origins'].values()) <= {'lio', 'user'} and len(trip6['content_sha256']) == 64
+    shown = {p['proposal_ref']: p for p in view['proposals']}
+    assert p11.proposal_ref in shown and p10.proposal_ref not in shown, list(shown)
+    p11v = shown[p11.proposal_ref]
+    assert [o['op'] for o in p11v['ops']] == [0, 1] and all(o['depends_on'] == [] for o in p11v['ops'])
+    assert [d['kind'] for d in p11v['ops'][1]['diff']] == ['wish_add'] and p11v['expires_at'].endswith('Z')
+    assert p11v['summary'] and p11v['base_version'] == current(), p11v
+    print('PASS view: journey head, Trip with content hash and origins of every item, facts as the NEEDS record, '
+          'pending proposals with per-op diffs')
+
+    # --- the Trip scope row lock held elsewhere: decline, undo and end (no NEEDS fence) also answer busy -------
+    trip_now = ops6.view()['trip']
+    waits = dict(
+        decline=lambda: ops6.decline(dict(client_action_id='app-e-3', journey_id=j6.journey_id,
+                                          proposal_ref=p11.proposal_ref)),
+        undo=lambda: ops6.undo(dict(client_action_id='app-e-4', journey_id=j6.journey_id, trip_id=trip_now['trip_id'],
+                                    expected_version=trip_now['version'], content_sha256=trip_now['content_sha256'])),
+        end=lambda: ops6.end(dict(client_action_id='app-e-5', journey_id=j6.journey_id)))
+    with owner_db() as holder:
+        holder.execute('SELECT 1 FROM cj_trip_scope WHERE scope=%s FOR UPDATE', (repo6.scope,))
+        for name, call in waits.items():
+            result = call()
+            assert result.state == 'not_saved' and result.reason == 'busy', (name, result)
+        holder.rollback()
+    assert all(ops6.query(f'app-e-{n}') is None for n in (3, 4, 5))
+    assert ops6.view()['journey']['journey_id'] == j6.journey_id and ops6.view()['trip'] == trip_now
+    print('PASS a held Trip scope lock: decline, undo and end answer not_saved/busy with nothing written')
+
+    # --- end (4.4), ensure (4.0), and ids reused across entries --------------------------------------------
+    end = dict(client_action_id='app-e-end', journey_id=j6.journey_id)
+    assert ops6.end(dict(end, client_action_id='app-d3-1')).reason == 'id_reused'   # an ops id is not an end id
+    assert ops6.end(end).state == 'saved' and ops6.end(end).state == 'saved'
+    assert ops6.query('app-e-end').state == 'saved'
+    assert ops6.view() == dict(version='journey.1', journey=None, trip=None, facts=None, wishes=[], proposals=[])
+    assert ops6.end(dict(end, client_action_id='app-e-end2')).reason == 'journey'
+    fresh = ops6.ensure()
+    assert fresh['journey']['origin'] == 'user' and fresh['journey']['journey_id'] != j6.journey_id, fresh
+    assert fresh['trip'] is None and fresh['facts'] == dict(needs_version=0, fields={}), fresh
+    assert ops6.ensure()['journey']['journey_id'] == fresh['journey']['journey_id']        # no second journey
+    assert ops6.apply(dict(client_action_id='app-e-end', journey_id=fresh['journey']['journey_id'], trip_id=None,
+                           expected_version=0, ops=[dict(op='wish_add', text='景山')])).reason == 'id_reused'
+    newer = store6.start_new('app-e-new')
+    assert store6.start_new('app-e-new') == newer
+    replaced = newer.journey_id
+    store6.start_new('app-e-new2')                                   # ends `newer` with reason new_journey
+    assert ops6.end(dict(client_action_id='app-e-new2', journey_id=replaced)).reason == 'id_reused'   # not a user end
+    for reused, origin in (('app-e-new', 'auto'), ('app-e-end', 'user')):
+        try:
+            store6.start_new(reused, origin=origin)
+        except Conflict:
+            continue
+        raise AssertionError(f'start_new({reused!r}, origin={origin!r}) must be a Conflict')
+    print('PASS end is idempotent and reconcilable; ensure creates one user journey; an id another entry used is '
+          'id_reused or a Conflict, never a unique-key error; start_new compares the origin')
+
+    import journey_http_pg
+    journey_http_pg.main(config, conninfo)
 
 
 if __name__ == '__main__':

@@ -161,6 +161,9 @@ LIO_SWITCHES=frozenset({
     # and no key there begins with CJ_LIO_HARNESS.
     'CJ_LIO_HARNESS','CJ_LIO_HARNESS_SUBJECTS_JSON','CJ_LIO_HARNESS_DECLINE','CJ_LIO_HARNESS_PII_MASK',
     'CJ_LIO_HARNESS_EFFORT',
+    # #2644 P4-e: the JOURNEY@1 App routes (/v1/journey…; API reads it; only 'off' or 'on', anything else is off).
+    # Registered only: absent stays off. Hong Kong must have #2789 merged before it is turned on.
+    'CJ_JOURNEY',
     # #2983 (M-3): the conversation's safety profile feeds the gate (cj_api.lio_harness.switch; worker reads it; only '0'/'1').
     # Registered only: absent stays off.
     'CJ_LIO_HARNESS_SAFETY_PROFILE'})
