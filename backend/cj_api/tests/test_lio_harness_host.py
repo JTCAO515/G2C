@@ -952,15 +952,30 @@ class UnderTheMemoryMask(unittest.TestCase):
         self.addCleanup(self.switch.stop)
 
     def masks(self, by_conversation, *, current=True):
-        """read_mask answers from `by_conversation` ({conversation: Mask or None}); every call is kept."""
+        """Supply one account result from the per-chat fixtures. Keep asserting the real window
+        bindings used on overflow. A simulated concurrent change is visible on the final epoch read."""
         from cj_api import lio_memory_mask
         calls = []
 
-        def read_mask(database, binding, refs):
-            calls.append((binding, [ref['message_id'] for ref in refs]))
-            return by_conversation[binding.conversation_id]
+        def read_mask(database, binding, refs, *, timeline):
+            self.assertTrue(timeline)
+            parts = []
+            for window, group in lio_memory_mask._conversation_windows(binding, refs):
+                calls.append((window, [r['message_id'] for r in group]))
+                parts.append(by_conversation[window.conversation_id])
+            if None in parts:
+                return None
+            return lio_memory_mask.Mask(
+                parts[0].epoch, frozenset().union(*(part.dropped for part in parts)),
+                frozenset().union(*(part.masked for part in parts)),
+                frozenset().union(*(part.withheld for part in parts)),
+                any(part.within_conversation for part in parts))
+
+        def still_current(database, binding, mask):
+            return current and mask.epoch == by_conversation[calls[-1][0].conversation_id].epoch
+
         patches = (mock.patch.object(lio_memory_mask, 'read_mask', read_mask),
-                   mock.patch.object(lio_memory_mask, 'still_current', lambda database, binding, mask: current))
+                   mock.patch.object(lio_memory_mask, 'still_current', still_current))
         for patch in patches:
             patch.start()
             self.addCleanup(patch.stop)

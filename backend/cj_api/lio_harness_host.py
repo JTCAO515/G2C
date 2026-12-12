@@ -234,19 +234,9 @@ def memory_masker(database, scope, turns):
     """HarnessState's `masker` over the R line's rules (cj_api.lio_memory_mask, #2643): the earlier turns as the models
     may see them, or None when the switch is off or the mask cannot be decided (HarnessState then sends all or nothing).
 
-    The turns are handed to read_mask conversation by conversation (this RUN's conversation with its own binding;
-    another one up to the newest of these turns), and read_mask weighs each against the whole account (#3016): every
-    conversation's erased originals, stopped origins and records, so a reply that saw another conversation's turn is
-    withheld when that turn's original or reply is. A turn it drops (an erased original) is left out; an original that
-    is the origin of a stopped item becomes the placeholder and loses its reply; a reply that may repeat a stopped
-    item or original is withheld (the turn then reads as unanswered). A RUN handed another conversation's turns is
-    recorded complete by HarnessState.load, like any other, except when the account is past read_mask's MAX_SCAN:
-    then read_mask weighs each conversation on its own, as before #3016 (`Mask.within_conversation`), the turns are
-    returned as `WithinConversation` and HarnessState.load records such a RUN incomplete (B1 of #3023).
-
-    All the masks must be of one Memory epoch, and that epoch must still be current after the last one was read (the
-    reply texts were read before): a stop committed in between gives None."""
-    from types import SimpleNamespace
+    Read the timeline once, including the records of conversations outside the window. Past MAX_SCAN the
+    reader checks each conversation separately and marks the result so HarnessState cannot certify cross-chat
+    context. A stop committed during the read invalidates the whole timeline."""
     from cj_memory.given import mask_enabled
     if not mask_enabled():
         return None
@@ -255,31 +245,22 @@ def memory_masker(database, scope, turns):
     if loading is None:
         return None   # not called from this module's load: no binding and no placeholder language, so nothing is decided
     current, locale = loading
-    run_id = current.run_id
-    groups = {}
-    for turn in turns:
-        groups.setdefault((turn.conversation_id, turn.generation), []).append(turn)
-    masks, binding = {}, None
-    for (conversation, generation), group in groups.items():
-        here = (conversation, generation) == (current.conversation_id, current.generation)
-        binding = SimpleNamespace(scope=scope, run_id=run_id, conversation_id=conversation, generation=generation,
-                                  message_sequence=current.message_sequence if here
-                                  else max(turn.sequence for turn in group) + 1)
-        mask = read_mask(database, binding, [dict(conversation_id=turn.conversation_id, generation=turn.generation,
-                                                  sequence=turn.sequence, message_id=turn.message_id,
-                                                  input_sha256=turn.input_sha256) for turn in group])
-        if mask is None:
-            return None
-        masks[conversation, generation] = mask
-    if not masks:
+    from .lio_state import WithinConversation
+    if current.scope != scope:
+        raise ValueError('timeline scope mismatch')
+    if not turns:
         return ()
-    if len({mask.epoch for mask in masks.values()}) != 1 or not still_current(database, binding, mask):
-        _audit.info('LIO_MEMORY_MASK_STALE run_id=%s', run_id)
+    refs = [dict(conversation_id=t.conversation_id, generation=t.generation, sequence=t.sequence,
+                 message_id=t.message_id, input_sha256=t.input_sha256) for t in turns]
+    mask = read_mask(database, current, refs, timeline=True)
+    if mask is None:
+        return None
+    if not still_current(database, current, mask):
+        _audit.info('LIO_MEMORY_MASK_STALE run_id=%s', current.run_id)
         return None
     placeholder = PLACEHOLDER['zh' if locale == 'zh' else 'en']
     kept = []
     for turn in turns:
-        mask = masks[turn.conversation_id, turn.generation]
         if turn.message_id in mask.dropped:
             continue
         if turn.message_id in mask.masked:
@@ -287,12 +268,8 @@ def memory_masker(database, scope, turns):
         elif turn.message_id in mask.withheld:
             turn = replace(turn, reply=None)
         kept.append(turn)
-    for key, mask in masks.items():   # counts only, one line per conversation
-        log(binding, mask, sum(1 for turn in kept if (turn.conversation_id, turn.generation) == key and turn.reply is not None))
-    if any(mask.within_conversation for mask in masks.values()):
-        from .lio_state import WithinConversation
-        return WithinConversation(kept)
-    return tuple(kept)
+    log(current, mask, sum(t.reply is not None for t in kept))
+    return WithinConversation(kept) if mask.within_conversation else tuple(kept)
 
 
 def memory_intent(request, state):
