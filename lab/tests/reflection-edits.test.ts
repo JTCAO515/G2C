@@ -5,12 +5,14 @@ import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { test } from 'node:test';
 import { PGlite } from '@electric-sql/pglite';
+import snapshot from '../data/repo-snapshot.json' with { type: 'json' };
+import map from '../data/harness-snapshot.json' with { type: 'json' };
 import { reflectionBlocks, reflectionEdit, type ReflectionVersion } from '../lib/harness-change.ts';
 
 const blocks = [
-  { name: 'OPENING', text: 'Start with the main point.', invariant: false, when: 'always' },
-  { name: 'FACTS', text: 'Do not invent facts.', invariant: true, when: 'always' },
-  { name: 'LANGUAGE.zh', text: 'Chinese only.', invariant: false, when: 'zh' },
+  { name: 'OPENING', text: 'Start with the main point.', invariant: false, when: 'always', in_lab_zh: true, in_lab_en: true },
+  { name: 'FACTS', text: 'Do not invent facts.', invariant: true, when: 'always', in_lab_zh: true, in_lab_en: true },
+  { name: 'LANGUAGE.zh', text: 'Chinese only.', invariant: false, when: 'zh', in_lab_zh: true, in_lab_en: false },
 ];
 const invariants = [blocks[1].text];
 const base: ReflectionVersion = {
@@ -71,6 +73,61 @@ test('replay follows the selected branch through replacement and append; legacy 
   }
 });
 
+test('language ownership survives shared substrings, position shifts and replay of a damaged child', async () => {
+  const history = new Map<string, ReflectionVersion>();
+  const load = async (id: string) => history.get(id);
+  let current: ReflectionVersion = { id: 'root', parent_id: null, changes: null,
+    text_zh: snapshot.prompts.zh_flat, text_en: snapshot.prompts.en_flat };
+  const zhOnly = 'Use local place names.';
+  const enOnly = 'Answer in English. ' + zhOnly;
+  const replacement = 'Answer in Chinese.';
+  for (const [id, name, text] of [
+    ['zh', 'LANGUAGE.zh', zhOnly], ['en', 'LANGUAGE.en', enOnly],
+    ['new-zh', 'LANGUAGE.zh', replacement], ['shared', 'OPENING', 'Start with one clear answer.'],
+  ]) {
+    const available = await reflectionBlocks(current, map.prompt_blocks, snapshot.invariants, load);
+    assert.ok(Array.isArray(available));
+    const block = available.find(b => b.name === name)!;
+    const result = reflectionEdit(edit(name, text), current, available, snapshot.invariants);
+    assert.ok(!('error' in result));
+    const expectedLangs = name === 'OPENING' ? ['zh', 'en'] : [name.split('.')[1]];
+    assert.deepEqual(result.changes.map(x => JSON.parse(x).lang), expectedLangs);
+    for (const lang of ['zh', 'en'] as const) {
+      const parent = current[`text_${lang}`];
+      assert.equal(result[lang], expectedLangs.includes(lang) ? parent.replace(block.text, () => text) : parent);
+    }
+    history.set(current.id, current);
+    current = { id, parent_id: current.id, text_zh: result.zh, text_en: result.en, changes: result.changes };
+    if (id === 'new-zh') {
+      const damaged = { ...current, text_en: result.en.replace(zhOnly, replacement),
+        changes: [...result.changes, JSON.stringify({ ...JSON.parse(result.changes[0]), lang: 'en' })] };
+      assert.ok('error' in await reflectionBlocks(damaged, map.prompt_blocks, snapshot.invariants, load));
+    }
+  }
+  const replayed = await reflectionBlocks(current, map.prompt_blocks, snapshot.invariants, load);
+  assert.ok(Array.isArray(replayed));
+  assert.equal(replayed.find(b => b.name === 'LANGUAGE.en')?.text, enOnly);
+  assert.ok(current.text_en.includes(enOnly));
+});
+
+test('legacy blocks cannot claim another slot or edit one half of a shared block', async () => {
+  const valid = edit('OPENING', 'Lead with this.');
+  for (const en of [
+    'Unstructured history. Do not invent facts. English only.',
+    'Do not invent facts. Start with the main point. English only.',
+    'Start with the main point. Do not invent facts. Start with the main point.',
+  ]) {
+    const legacy = { ...base, changes: ['Earlier summary'], text_en: en };
+    const available = await reflectionBlocks(legacy, blocks, invariants, async () => undefined);
+    assert.ok(Array.isArray(available));
+    assert.ok('error' in reflectionEdit(valid, legacy, available, invariants));
+  }
+  const extra = reflectionEdit(edit('FACTS', 'Cite evidence.', 'prompt_append'), base, blocks, invariants);
+  assert.ok(!('error' in extra));
+  assert.deepEqual(extra.changes.map(x => JSON.parse(x).lang), ['zh', 'en']);
+  assert.ok(extra.zh.includes(invariants[0]) && extra.en.includes(invariants[0]));
+});
+
 // Resolve the same Next imports as round-accounting.test.ts. Only this test process sees the embedded database.
 const source = new URL('../lib/', import.meta.url).href;
 registerHooks({
@@ -93,8 +150,10 @@ test('fake evolution persists a linked version atomically across reopen, failed 
   t.mock.method(globalThis, 'fetch', () => { throw new Error('network disabled'); });
   process.env.LAB_FAKE_MODELS = '1';
   let loseReceipt = false;
+  let afterLookup: (() => Promise<void>) | undefined;
   Object.assign(globalThis, { __labRunner: Promise.resolve(async (sql: string, params = []) => {
     const { rows } = await pg.query(sql, params);
+    if (sql.startsWith('select id from prompts where parent_id')) await afterLookup?.();
     if (loseReceipt && sql.includes('insert into prompts')) throw new Error('lost commit receipt');
     return rows;
   }) });
@@ -123,6 +182,42 @@ test('fake evolution persists a linked version atomically across reopen, failed 
   }
   await score(LIVE_ID, 2);
   const initial = await counts();
+  // Both reflections complete the preflight before either can save. Roll back this synthetic race only.
+  for (const maxProdVariants of [1, 2]) {
+    await q('begin');
+    try {
+      const simultaneous = { ...settings, maxProdVariants };
+      let arrived = 0;
+      const barrier = Promise.withResolvers<void>();
+      afterLookup = async () => {
+        if (++arrived === 2) barrier.resolve();
+        await barrier.promise;
+      };
+      const results = await Promise.all([evolve(simultaneous), evolve(simultaneous)]);
+      assert.equal(arrived, 2);
+      assert.equal(results.filter(Boolean).length, 1);
+      assert.equal((await q('select id from contestants where parent_id = $1 and enabled', [LIVE_ID])).length, 1);
+      assert.equal((await q("select id from prompts where parent_id = 'p-baseline'")).length, 1);
+    } finally {
+      afterLookup = undefined;
+      await q('rollback');
+    }
+  }
+  // A different proposal can take the last seat after the initial board was read.
+  await q('begin');
+  try {
+    afterLookup = async () => {
+      await q(`insert into contestants (id, label, model, prompt_id, grp, generation)
+        values ('late-seat','synthetic','test','another-prompt','prod',1)`);
+    };
+    assert.equal(await evolve({ ...settings, maxProdVariants: 1 }), null);
+    assert.equal((await counts())?.versions, initial?.versions);
+    assert.deepEqual(await q("select id from contestants where grp = 'prod' and enabled and generation > 0"),
+      [{ id: 'late-seat' }]);
+  } finally {
+    afterLookup = undefined;
+    await q('rollback');
+  }
   await q('alter table contestants add constraint fail_seat check (generation < 1)');
   await assert.rejects(evolve(settings), /fail_seat/);
   assert.deepEqual(await counts(), initial);

@@ -738,17 +738,32 @@ export async function evolve(settings: Settings): Promise<string | null> {
   const contestantId = newId('v');
   const label = `第 ${generation} 代变体（${model.split('/')[1]} 提）`;
   const message = `${champion.questions} 题双评，较现役 ${champion.gain.toFixed(1)} 分。 ${model} 针对 ${champion.label} 提出新提示词：${proposal.rationale}`.slice(0, 600);
-  // Same single-statement write as the harness variants. No version or retirement without a seat.
+  // Locking the parent alone cannot refresh an already running Postgres statement's snapshot.
+  // Compare-and-swap one internal settings key across all parents: a competing commit after
+  // our snapshot makes claimed empty. This marker rolls back with the version and seat.
   const saved = await one<{ id: string }>(
-    `with eligible as (
-       select c.* from contestants c join prompts p on p.id = c.prompt_id
+    `with configuration as (
+       select least($19::int, (value->>'maxProdVariants')::int) as capacity from settings where key = 'main' for update
+     ), active as (
+       select id from contestants where grp = 'prod' and enabled and not protected
+         and harness_item is null and generation > 0 order by id for update
+     ), eligible as (
+       select c.* from contestants c join prompts p on p.id = c.prompt_id cross join configuration
        where c.id = $1 and c.prompt_id = $2 and c.enabled and c.grp = 'prod'
          and c.generation = $3 and p.text_zh = $4 and p.text_en = $5
          and p.parent_id is not distinct from $6 and p.changes is not distinct from $7::jsonb
+         and not exists (select 1 from prompts where parent_id = $2 and text_zh = $9 and text_en = $10)
+         and ($16::text is null or exists (select 1 from active where id = $16))
+         and (select count(*) from active where id is distinct from $16) < configuration.capacity
        for update of c,p
+     ), claimed as (
+       insert into settings (key, value) select 'reflection:last-seat', to_jsonb($14::text) from eligible
+       on conflict (key) do update set value = excluded.value
+         where settings.value = (select value from settings where key = 'reflection:last-seat')
+       returning key
      ), created as (
        insert into prompts (id, parent_id, text_zh, text_en, author, rationale, changes)
-       select $8, prompt_id, $9, $10, $11, $12, $13::jsonb from eligible returning id
+       select $8, prompt_id, $9, $10, $11, $12, $13::jsonb from eligible cross join claimed returning id
      ), seated as (
        insert into contestants (id, label, model, thinking, depth, prompt_id, grp, generation, parent_id)
        select $14, $15, c.model, c.thinking, c.depth, p.id, 'prod', c.generation + 1, c.id
@@ -765,10 +780,10 @@ export async function evolve(settings: Settings): Promise<string | null> {
     [parent.id, prompt.id, parent.generation, prompt.text_zh, prompt.text_en, prompt.parent_id,
      prompt.changes === null ? null : json(prompt.changes), promptId, proposal.zh, proposal.en, model,
      proposal.rationale, json(proposal.changes), contestantId, label, retire?.id ?? null,
-     retire ? `停测 ${retire.label}，保留历史结果` : null, message],
+     retire ? `停测 ${retire.label}，保留历史结果` : null, message, settings.maxProdVariants],
   );
   if (!saved) {
-    await logEvent('evolve', '基准选手或提示词版本已变化，未保存本次提案');
+    await logEvent('evolve', '提案重复，或基准版本、变体席位已变化，未保存本次提案');
     return null;
   }
   return contestantId;
