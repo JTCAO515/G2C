@@ -4,11 +4,11 @@
 
 ## 角色与写权
 
-**任务写清预期结果、允许改动的范围、必须保留的行为和验收证据。** 按[子票模板](../.github/ISSUE_TEMPLATE/slice.md)列出 2–6 个可核对的验收项，标明证据级别。实现方法由执行者根据仓库现状选择，优先复用已有模块和验证入口。
+[七条责任线与队列](plan/issue-plan.md#责任线与工作包)按结果组织工作包。总控协调优先级、锁冲突和授权，按实际容量安排开发与独审。开工时在[原票](../.github/ISSUE_TEMPLATE/slice.md)或 Goal 写清目标、各票验收行、负责人、允许文件、依赖与锁、base SHA、验证和回滚方式。具体实现由执行者决定。
 
-- 从最新 `origin/main` 建独立分支，只改获分配的文件，保留他人的在途工作。开 PR 前按 [ADR-0007 §2](adr/0007-issue-closure-workflow.md) 逐一核对开放 PR 的变更文件，遵守共享文件与[互斥范围](../.github/scripts/pr_overlap.py)。有依赖的 PR 按依赖顺序合并。
-- 新功能默认关。遇到跨线写权冲突，或需要调整既有测试断言、开关默认值，先报总控。不得为通过检查删除、跳过或放宽测试。一般阻塞写明受阻的验收项、证据与解除条件，继续已授权且不受影响的部分。
-- 改 `AGENTS.md`、ADR、放宽门禁、变更已应用迁移或冻结契约，以及超出[授权清单](authorizations/)的外部操作，按仓库停点交总控转 JT 决定。写清拟做动作、影响、建议与完成条件。账号权限、费用、真实数据删除、生产和对外发布都要核实具体授权。收到 STOP 后停止新动作，通知相关负责人，只做安全收尾与只读核对，等明确恢复指令。
+- 同一模块、权限边界和上下文仍有效时复用会话。换主题、权限变化或已无法准确复述目标时，交回后换会话。接手先核 Git、原票和在途工作，保留原分支、未提交补丁及证据。换会话不转移审批或写权。
+- 开 PR 前核对[文件与共享区](plan/issue-plan.md#现行流程)。进 CI 或等待外部条件时交回完整 head、变更文件、逐票证据与环境、未跑项、阻塞、下一步和负责人。待审积压时优先消化返修与独审，等待不占位。
+- 新功能默认关。调整测试断言或默认值先报总控，受限动作按 [ADR-0007 §2、§4](adr/0007-issue-closure-workflow.md) 核对 JT 授权。收到 STOP 后停止新动作，通知相关负责人，只做安全收尾与只读核对，等明确恢复指令。
 
 例如，修复行程确认超时，验收要能证明断网重启后按原操作查回结果、只写一次、其他账号读不到。具体如何组织代码和复现故障由执行者决定。
 
@@ -43,10 +43,21 @@
 
 ### 提交与合并
 
-- 按 [PR 模板](../.github/pull_request_template.md) 首行用 `Closes #子票号` 关联完整交付，写明精确 base/head、红线类别和逐项证据。标注环境、范围、复现入口及 PASS / FAIL / UNRUN / UNKNOWN。分段交付用 `Refs #子票号` 加 `Part n/m` 说明缺口。PR 挂所属里程碑。
-- 合并前核对精确 head 的全部适用检查与独立审查。审查者不得继承作者上下文或自批，放行评论首行写 `Review: APPROVE <40 位 head SHA>` 并附逐项结论。head 变化后复核。总控按[合并脚本](../.github/scripts/merge_pr.py)检查冻结与冲突，锁定 head 合并。禁止直推 main、强推或改写历史。
-- [CI](../.github/workflows/ci.yml) 按[路径规则](../.github/scripts/ci_paths.py)决定 PR 跑哪些任务。只有 `docs/` 与根 `HANDOFF.md` 属于 `docs_only`，根 `README.md` 和 `ios/` 下的说明都不在其中。按规则跳过的检查没有实际执行。合并后核对 main 全量 CI，取消或被替换的运行不能作为发布证据。
-- 开 PR、阻塞和合并时在子票简记 head、结果与未跑项。合并后回填验收框和 PR 链接，同步父票。交接按 [AGENTS.md](../AGENTS.md) 单独处理，修改 [JSON 源](handoff.json) 后用 `python3 -B scripts/handoff.py render` 重新生成，再用 `python3 -B scripts/handoff.py check` 校验。不要手改生成文件。
+按 [PR 模板](../.github/pull_request_template.md) 逐票写 `Closes` 或 `Refs`，每项对应环境、证据与 PASS / FAIL / UNRUN / UNKNOWN。相关改动只有能一起安全回滚才考虑合为一个 PR。审查、冻结、串行合并和续作按 [ADR-0007 §3、§7](adr/0007-issue-closure-workflow.md)。
+
+| 已有检查 | 仍须核对 |
+|---|---|
+| [pr-lint](../.github/workflows/pr-lint.yml) 检查至少一处票号引用，报告开放 PR 重叠 | 每张关联票能否关闭，工作区、共享组及在途写权是否冲突 |
+| [CI](../.github/workflows/ci.yml) 按[路径规则](../.github/scripts/ci_paths.py)选任务。只有 `docs/` 和根 `HANDOFF.md` 属于 `docs_only` | 区分跳过、取消、失败与真正执行。PR 检查与合后 main 全量 CI 分开记录 |
+| [合并脚本](../.github/scripts/merge_pr.py) 核对冻结、目标、最新成员审查结论、检查与主线文件重叠，锁定 head | 核实审查会话独立、组合验证、权限与发布影响。总控调度，原开发者在统一锁内执行 |
+
+**组合验证**要覆盖变动接口的直接调用方。例如删除或改名函数时，搜索引用，在最新 main 与 PR head 的候选树上验证导入、调用方和相关负例。记录 main、head、候选树及验证范围。基线已失败时分列原版复现和隔离组合结果，保留红灯，修复后同步复验。
+
+### 交接与试点
+
+进度回写 Issue。按 ADR-0007 §6 集中更新[交接源](handoff.json)时，用 `python3 -B scripts/handoff.py render` 生成 [HANDOFF.md](../HANDOFF.md)，再用 `python3 -B scripts/handoff.py check` 校验，禁止手改生成物。
+
+[#3182](https://github.com/JTCAO515/G2C/issues/3182) 的短摘要、组合回放和等待统计分别验收。短摘要功能合入前继续使用完整交接。合入后可用 `python3 -B scripts/handoff.py brief --lane <已有线键>` 查看对应摘要，使用交接源已有的历史线键，不按七条新责任线猜键。完整入口和原命令保留。试点自动化限只读建议，不授予合并或发布权限。
 
 ## 环境与敏感信息
 

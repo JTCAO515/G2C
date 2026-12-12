@@ -12,7 +12,8 @@ G2C 是面向来华旅客的中英双语 iOS 应用。后端是 CJ Agent，网�
 | 跟踪一条消息如何生成回复 | [Worker](scripts/run_worker.py) → [新旧链路分派](backend/cj_api/lio_harness_host.py) → [Harness 单轮处理](backend/cj_api/lio_harness/turn.py) |
 | 复核回答质量 | [多轮回归集](eval/multiturn/README.md) · [Lab](lab/README.md) · [评测与切换条件](https://github.com/JTCAO515/G2C/issues/2657) |
 | 查产品决策与接口 | [ADR 索引](docs/adr/README.md) · [架构](docs/architecture.md) · [契约约定](docs/contracts.md) · [API 定义](contracts/api/openapi.json) |
-| 认领任务、验证和提交 PR | [AGENTS.md](AGENTS.md) 的阅读顺序 · [工程协作](docs/engineering.md) · [关票规则](docs/adr/0007-issue-closure-workflow.md) |
+| 找到工作包和未完验收 | [Build 101 产品票（#18）](https://github.com/JTCAO515/G2C/milestone/18) · [工程与运维（#15）](https://github.com/JTCAO515/G2C/milestone/15) · [七条责任线与队列](docs/plan/issue-plan.md#责任线与工作包) |
+| 接手任务、验证和提交 PR | [AGENTS.md](AGENTS.md) 的阅读顺序 · [工程协作](docs/engineering.md) · [关票规则](docs/adr/0007-issue-closure-workflow.md) |
 
 **查进度**请看 [里程碑](https://github.com/JTCAO515/G2C/milestones)、[Issue](https://github.com/JTCAO515/G2C/issues)、[开放 PR](https://github.com/JTCAO515/G2C/pulls) 和[对应提交的 CI](https://github.com/JTCAO515/G2C/actions/workflows/ci.yml)。[规划](docs/plan/issue-plan.md)与[依赖索引](https://github.com/JTCAO515/G2C/issues/5)解释任务关系，[交接快照](HANDOFF.md)帮助续作。早期的[范围](docs/scope.md)、[界面规格](docs/ui.md)和[准备清单](docs/readiness.md)保留当时的设计依据，实际入口与放行状态要按目标版本核对。
 
