@@ -961,6 +961,10 @@ def _number_masks(text):
         start = first.start()
         # Only an actual group boundary can start a number. Keep short price/date lists on the original rules.
         after_space = joined[index] and text[start - 1] == ' '
+        # In an equal-width list there is no independent start for a short-group suffix.
+        independent = not joined[index] or (after_space and len(groups[index - 1][0]) != len(first[0]))
+        plus = text[max(0, start - 1):start] == '+'
+        month_only = False
         parts, digits = [], ''
         before_expiry = None
         for end in range(index, len(groups)):
@@ -974,22 +978,25 @@ def _number_masks(text):
             # Immediately before /YY or /YYYY, check only a one- or two-digit month. Both possible
             # prefixes start at the same offset, so the longer verified span covers their union.
             if (14 <= len(number) <= 21 and number == digits and (not joined[index] or after_space)
-                    and (len(first[0]) >= 5 or len(group[0]) >= 5) and attached_year.match(text, group.end())):
+                    and attached_year.match(text, group.end())):
                 for width in (1, 2):
                     if len(group[0]) <= width or not 1 <= int(number[-width:]) <= 12:
                         continue
-                    # Do not split a separate month again after a short final number group.
-                    if width == 1 and any(len(p) != len(parts[0]) for p in parts[:-1]):
-                        continue
-                    combined = _kind_of_groups([number[:-width]], plus=text[max(0, start - 1):start] == '+')
+                    # Check the original groups without the month first. Short tails and unequal group
+                    # sizes can be valid. Width restrictions apply only to the extra, joined interpretation.
+                    trimmed = (*parts[:-1], parts[-1][:-width])
+                    combined = _kind_of_groups(trimmed, plus=plus) if independent else None
+                    if combined is None and not month_only and (len(first[0]) >= 5 or len(group[0]) >= 5):
+                        if width == 2 or all(len(p) == len(parts[0]) for p in parts[:-1]):
+                            combined = _kind_of_groups([number[:-width]], plus=plus)
                     if combined in ('id_card', 'bank_card'):
                         label = '〔证件号已隐去〕' if combined == 'id_card' else '〔卡号已隐去〕'
                         adjacent.append((start, group.end() - width, label))
                         break
-            if len(number) > 19:
+            if month_only or len(number) > 19:
                 break
             if len(number) >= 13:
-                kind = _kind_of_groups(parts, plus=text[max(0, start - 1):start] == '+')
+                kind = _kind_of_groups(parts, plus=plus)
                 whole = not joined[index] and not joined[end + 1]
                 # Apply S-5's broader checksum rule to a complete number, even an unusual split (e.g. 6+10).
                 # Within a longer list, avoid turning arbitrary subsequences of prices or years into identifiers.
@@ -1003,10 +1010,10 @@ def _number_masks(text):
                     if not years:
                         before_expiry = None
                         spans.append((start, group.end() - (len(digits) - len(number)), '〔卡号已隐去〕'))
-                        # Only stop at the original word boundary. With a new suffix keep checking for a
-                        # wider identifier that already covered the month before this change.
+                        # Stop the ordinary scan at the same boundary, but still check whether the next
+                        # group contains a verified final digit followed by a one-digit month.
                         if expiry and not re.match(r'\w', text[expiry.end():expiry.end() + 1]):
-                            break
+                            month_only = True
                 elif (kind is None and expiry and number == digits
                       and (not joined[index] or (after_space and len(first[0]) >= 5))):
                     # Keep the shared classifier's ID priority. The original rules retain a wider match.

@@ -385,3 +385,57 @@ class OverlappingExpiry(unittest.TestCase):
                      invalid + '12/29', '预算 500 1000 2000 3000 4000 12/29', '房间 302 305 1208 12/29',
                      '2026-12-13 12/29', '电话 +86 138 0013 8000 12/29', '9' * 10000 + '/29'):
             self.assertTrue(id_mask(text) == text)
+
+    def test_recognised_groups_with_month_attached_in_each_message(self):
+        from cj_api.lio_memory_quote import _kind_of_groups
+        from test_lio_harness_host import Legacy, Worker, run
+        for shape in ((4, 4, 4, 1), (4, 6, 4), (4, 6, 5), (4, 4, 4, 4, 3)):
+            value = self.synthetic(1, sum(shape))
+            groups = []
+            for width in shape:
+                groups.append(value[:width])
+                value = value[width:]
+            self.assertEqual(_kind_of_groups(groups, plus=False), 'bank_card')
+            # The 15-digit fixture with month 12 also matches a wider pre-existing range. Use 11
+            # for exact suffix checks here. The wider overlap is tested separately.
+            for month in ('2', '11' if shape == (4, 6, 5) else '12'):
+                for prefix, year in (('卡号 ', '/29'), ('Card 23 ', '/2029到期')):
+                    with self.subTest(shape=shape, month=month, year=year):
+                        text = prefix + ' '.join(groups) + month + year
+                        expected = prefix + '〔卡号已隐去〕' + month + year
+                        worker = Worker(['ok'])
+                        run(text, worker, Legacy(texts=[text]), replies={'m-0': text}, mask=id_mask)
+                        self.assertEqual(len(worker.operations), 1)
+                        _, operation, request = worker.operations[0]
+                        self.assertEqual(operation, 'model.tool_turn')
+                        self.assertEqual(len(request.messages[:3]), 3)
+                        for position, message in enumerate(request.messages[:3]):
+                            self.assertTrue(message['content'] == expected, f'message {position}')
+                        self.assertTrue(id_mask(expected) == expected)
+                        with patch.dict(os.environ, {switch.PII_MASK: '0'}):
+                            self.assertTrue(id_mask(text) == text)
+
+    def test_valid_shorter_card_does_not_expose_last_digit_of_longer_grouped_card(self):
+        from cj_api.lio_memory_quote import _kind_of_groups
+        card = self.synthetic(6)
+        parts = [card[i:i + 4] for i in range(0, len(card), 4)]
+        self.assertEqual(_kind_of_groups(parts, plus=False), 'bank_card')
+        self.assertEqual(_kind_of_groups(parts + ['1'], plus=False), 'bank_card')
+        for year in ('/29', '/2029到期'):
+            text = ' '.join(parts) + ' 12' + year
+            self.assertTrue(id_mask(text) == '〔卡号已隐去〕2' + year)
+
+    def test_same_width_controls_and_ambiguous_prefix(self):
+        card = self.synthetic(1, 13)
+        grouped = ' '.join(card[i:i + 4] for i in range(0, len(card), 4))
+        invalid = grouped[:-1] + str((int(grouped[-1]) + 1) % 10)
+        for text in ('预算 1500 2000 1200 3 12/29', 'Budget 1200 3000 2500 5', '电话 +86 138 0013 8000 12/29',
+                     invalid + '12/29', grouped + '12/290', '87654321' + grouped + '12/29'):
+            self.assertTrue(id_mask(text) == text)
+
+    def test_verified_overlapping_tail_of_unequal_groups_is_still_masked(self):
+        from cj_api.lio_memory_quote import _luhn
+        value = self.synthetic(1, 15)
+        self.assertTrue(_luhn(value[4:] + '12'))
+        grouped = ' '.join((value[:4], value[4:10], value[10:]))
+        self.assertTrue(id_mask(grouped + '12/29') == '〔卡号已隐去〕/29')
