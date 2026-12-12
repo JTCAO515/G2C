@@ -11,10 +11,9 @@ export default async function LabLayout({ children }: { children: React.ReactNod
   await requireAuth();
   const settings = await getSettings();
   const keys = keyStatus();
-  // JT, 2026-12-07: four pages. The older pages (model scorecards, format trials, intent detection, cross-model
-  // comparisons) stay reachable from the settings page as read-only history.
   const nav: NavItem[] = [
     { href: '/', label: '总览', hint: '今日评分、运行额度、评委调用与复盘' },
+    { href: '/focus', label: '50 题复测', hint: '固定低分题、常用场景与高分对照，逐代比较提示词和回答结构' },
     { href: '/questions', label: '题库与答题', hint: '题目、DeepSeek 的回答、评委打分和优化答案' },
     { href: '/criteria', label: '评审标准', hint: '评分维度、你的规则和评委提示词' },
     { href: '/harness', label: 'Harness 实验', hint: '按题型注入、提示词实验和改进报告' },

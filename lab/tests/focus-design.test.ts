@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { selectSamples, summarize, nextArms, scenarioResults, FOCUS_ARMS, sameConstraints, type Observation } from '../lib/focus-design.ts';
+
+const candidates = Array.from({ length: 80 }, (_, index) => ({
+  id: 'q' + index, score: index < 40 ? 40 + index / 2 : index < 70 ? 70 : 90,
+  scenario: 'practical', locale: 'en', turns: [index % 2 ? 'train ' + index : 'hotel ' + index],
+  round_id: 'r' + index, answer_id: 'a' + index, fingerprint: 'sample', created_at: '2026-12-13',
+}));
+const samples = selectSamples(candidates);
+const marks = [70, 76, 75, 73].map(score => ({
+  score, dims: { accuracy: 2, task: 3, reading: 4, format: 3, followup: 2, concrete: 2 },
+  accuracy: 3, red: false, injected: 1, latency: 500,
+}));
+const rows: Observation[] = samples.map(sample => ({ question: sample.id, round: sample.round_id, marks: structuredClone(marks) }));
+
+test('locks 35 weak, 10 frequent, 5 strong without duplicating or inventing cases', () => {
+  assert.deepEqual(['低分','常用','高分'].map(band => samples.filter(item => item.band === band).length), [35,10,5]);
+  assert.equal(new Set(samples.map(sample => sample.id)).size, 50);
+  assert.ok(samples.some(sample => sample.score === 40));
+  assert.ok(selectSamples(candidates.slice(0,70)).length < 50);
+  assert.equal(selectSamples([candidates[0], { ...candidates[0], id: 'duplicate' }]).length, 1);
+  assert.equal(sameConstraints(['2 days'], ['3 days']), false);
+  assert.equal(sameConstraints(['2 days'], ['Can I stay 2 days?']), true);
+  assert.equal(sameConstraints(['2 days','follow up'], ['2 days']), false);
+});
+
+test('compare all four or none; preserve accuracy, high scores and red lines', () => {
+  const results = summarize(samples, rows, FOCUS_ARMS);
+  assert.equal(results.best, FOCUS_ARMS[0].title);
+  assert.equal(results.results[0].gain, 6);
+  assert.equal(nextArms(samples, rows, FOCUS_ARMS, 1)[0].text, FOCUS_ARMS[0].text);
+  assert.ok(scenarioResults(samples, rows, FOCUS_ARMS).every(topic => topic.lead === FOCUS_ARMS[0].title));
+  const worse = structuredClone(rows);
+  worse[1].marks[1].red = true;
+  worse[1].marks[2].accuracy = 2;
+  for (const [index,sample] of samples.entries()) if (sample.band === '高分') worse[index].marks[3].score = 60;
+  assert.equal(summarize(samples, worse, FOCUS_ARMS).best, null);
+  worse[0].marks[2].score = null;
+  const partial = summarize(samples, worse, FOCUS_ARMS);
+  assert.equal(partial.pairs, 49);
+  assert.equal(partial.best, null);
+});

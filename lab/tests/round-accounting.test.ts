@@ -168,6 +168,61 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
       }
     });
 
+    await t.test('exclusive focus uses original questions and the same four answers, never writes a new question', async () => {
+      const { candidates, controlFocus, focusTick, observations, readFocus, selectionKey } = await import('../lib/focus.ts');
+      const { LIVE_ID } = await import('../lib/config.ts');
+      const { CONVERSATION_RUBRIC } = await import('../lib/checks.ts');
+      const { harnessRun } = await import('../lib/harness.ts');
+      await q('begin');
+      try {
+        await saveSettings({ generatedPoolTarget: 0, maxHarnessTests: 3, dailyRounds: 2000 });
+        await q(`insert into questions (id,source,author,locale,scenario,turns)
+          select 'case-' || seq,'manual','JT','en','practical',jsonb_build_array('train ' || seq) from generate_series(1,50) seq`);
+        await q(`insert into rounds (id,question_id,data_mode,status,created_at)
+          select 'case-' || seq,'case-' || seq,'fake','done',now() - interval '1 day' from generate_series(1,50) seq`);
+        await q(`insert into answers (id,round_id,contestant_id,blind_label,transcript,final_text,composite,format_stats)
+          select id,id,$1,'A','[]','answer',case when split_part(id,'-',2)::int < 36 then 50
+          when split_part(id,'-',2)::int < 46 then 70 else 90 end,jsonb_build_object('rubric',$2::text) from rounds`,
+          [LIVE_ID,CONVERSATION_RUBRIC]);
+        await q(`insert into answer_scores (answer_id,judge_model,dims,overall)
+          select id,judge,'{"accuracy":3,"format":3,"reading":3,"concrete":3,"task":3,"followup":3}',70
+          from answers cross join unnest($1::text[]) judge`, [settings.judges]);
+        const before = await one('select count(*) as n from questions');
+        const selected = await candidates();
+        assert.equal(selected.length, 50);
+        assert.equal(await controlFocus('start', 'stale'), 'changed');
+        assert.equal(await controlFocus('start', selectionKey(selected)), 'ok');
+        const plan = (await readFocus())!;
+        assert.equal(await controlFocus('start', selectionKey(selected)), 'changed');
+        assert.match(await harnessRun(await getSettings()) ?? '', /专测/);
+        const report = await focusTick();
+        assert.equal(report?.rounds.length, 1, JSON.stringify(report));
+        const results = await observations((await readFocus())!);
+        assert.equal(results[0].question, selected[0].id);
+        const { caseHistory, focusEvidence } = await import('../lib/focus-evidence.ts');
+        const saved = (await readFocus())!;
+        const history = await caseHistory(selected[0].id, 1);
+        assert.equal(history[0].result?.variants.length, 4);
+        const packet = await focusEvidence(saved);
+        assert.equal(packet.cases[0].complete, true);
+        assert.equal(packet.cases[0].suggestions.length, 2);
+        assert.ok(packet.cases[0].variants.every(variant => variant.answer?.ratings.length === 2));
+        assert.deepEqual(results[0].marks.map(mark => mark.injected), [0,1,1,1]);
+        assert.ok(results[0].marks.every(mark => mark.score !== null));
+        assert.equal((await q('select * from judgments where round_id=$1',report!.rounds)).length,2);
+        assert.equal(await controlFocus('pause', plan.id), 'ok');
+        assert.match((await focusTick())?.skipped ?? '', /暂停/);
+        assert.equal(await controlFocus('resume', plan.id), 'ok');
+        await saveSettings({ paused: true });
+        assert.match((await focusTick())?.skipped ?? '', /暂停/);
+        assert.equal(await controlFocus('stop', plan.id), 'ok');
+        assert.equal(await focusTick(), null);
+        assert.deepEqual(await one('select count(*) as n from questions'), before);
+      } finally {
+        await q('rollback');
+      }
+    });
+
     await t.test('failed and unacknowledged attempts retain their seats; eight contenders share one remaining seat', async () => {
       // An invalid historical configuration must not become an unlimited SQL reservation.
       await q("update settings set value = jsonb_set(value, '{dailyCallLimit}', to_jsonb('invalid'::text)) where key = 'main'");

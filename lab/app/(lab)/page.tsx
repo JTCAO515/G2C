@@ -8,6 +8,7 @@ import { runtimeStatus } from '@/lib/runtime-status';
 import { scoreRows, scoreSummary, TODAY_JURY, type ScoreSummary, type ScoreRow } from '@/lib/score-review';
 import { available, fakeMode, pausedModels, roundMode } from '@/lib/models';
 import { clockLabel, dailyWindow, roundPlan } from '@/lib/daily-rounds';
+import { focusOnly } from '@/lib/focus-gate';
 import { leaderboard } from '@/lib/engine';
 import { costCny } from '@/lib/pricing';
 import { ANSWER_MODELS, CLAUDE_OPUS, CLAUDE_SONNET, GPT_ASTRA_63, GPT_SOL, JUDGE_MODELS } from '@/lib/model-policy';
@@ -29,7 +30,8 @@ export default async function Overview({ searchParams }: { searchParams: Promise
   const pageUrl = (value: number, newest = recent) => `/?period=${period}&page=${value}&sort=${newest ? 'recent' : 'weak'}`;
   const size = 12;
   // All independent, so they run at once: one database round trip of wall time.
-  const [settings, status, board, pairs, window, panels, disabled, usage, [stats], rows, events, directions, totalUsage, totals] = await Promise.all([
+  const [exclusive, settings, status, board, pairs, window, panels, disabled, usage, [stats], rows, events, directions, totalUsage, totals] = await Promise.all([
+    focusOnly(),
     getSettings(),
     runtimeStatus(),
     leaderboard(),
@@ -115,7 +117,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         <div className="actions">
           <Link href="/" className="button" aria-current={today ? 'page' : undefined}>今天</Link>
           <Link href="/?period=all" className="button" aria-current={!today ? 'page' : undefined}>全部历史</Link>
-          <form action={runNow}><button type="submit" disabled={!plan.remaining || settings.paused}>立即跑一轮</button></form>
+          {exclusive ? <Link className="button" href="/focus">50 题专测 →</Link> : <form action={runNow}><button type="submit" disabled={!plan.remaining || settings.paused}>立即跑一轮</button></form>}
           {!settings.paused && (
             <form action={setPaused}><input type="hidden" name="paused" value="1" /><button type="submit">暂停自动运行</button></form>
           )}
@@ -203,7 +205,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         {page * size < stats.answered && <Link href={pageUrl(page + 1)}>下一页</Link>}
       </div>
 
-      <section className="card review-agent">
+      {exclusive ? <section className="card review-agent"><b>50 题专测 · 常规实验与出题暂停</b><Link href="/focus">查看逐代评分和对照证据 →</Link></section> : <section className="card review-agent">
         <div>
           <b>自动改进 · RSI</b>
           <div className="small">{settings.maxProdVariants ? `每 ${settings.evolveEvery} 轮复盘提示词` : '提示词迭代已关闭'}，每 {settings.harnessEvery} 轮分析注入与回答结构。仅在 Lab 复测，不自动上线。</div>
@@ -220,7 +222,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
           <Link href="/harness#inject" className="button">做注入实验</Link>
           <form action={harnessNow}><button type="submit">生成改进报告</button></form>
         </div>
-      </section>
+      </section>}
 
       <section className="workbench-directions" aria-labelledby="direction-title">
         <div className="workbench-section-heading">

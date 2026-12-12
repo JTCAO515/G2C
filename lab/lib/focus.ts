@@ -1,0 +1,277 @@
+import { createHash } from 'node:crypto';
+import { callLimit, LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, type Settings } from './config';
+import { acquire, getSettings, json, newId, one, q, release } from './db';
+import { dailyWindow, roundPlan, ScheduleChanged } from './daily-rounds';
+import { tick, runRound, type Question, type TickReport } from './engine';
+import { FOCUS_ARMS, SIZE, selectSamples, wording, type Arm, type Candidate, type Mark, type Observation, type Sample } from './focus-design';
+import { learn } from './focus-learn';
+import { injectionAppliesAtTurn } from './harness-change';
+import { prepareChange } from './harness';
+import { JUDGE_MODELS } from './model-policy';
+import { JURY_WEIGHTS } from './model-scorecard';
+import { available, callsToday, pausedModels, roundMode } from './models';
+import { CONVERSATION_RUBRIC } from './checks';
+import { finishWork, publishWork } from './runtime-status';
+
+type Slot = Arm & { id: string; item: string };
+export type Focus = {
+  id: string; generation: number; mode: 'real' | 'fake'; baseline: string; note: string; samples: Sample[];
+  arms: Slot[]; rounds: string[]; state: 'active' | 'paused' | 'stopped'; pending: string | null;
+};
+const fingerprint = `md5(jsonb_build_array(qn.turns, qn.locale, qn.scenario, qn.checks, qn.reference_answer)::text)`;
+const validJudges = `select count(*) from answer_scores s where s.answer_id = a.id and s.overall is not null
+  and s.judge_model = any($2::text[]) and s.dims ?& array[${Object.keys(JURY_WEIGHTS).map(key => `'${key}'`).join(', ')}]`;
+
+export async function candidates() {
+  const rows = await q<Candidate>(
+    `select distinct on (qn.id) qn.id, qn.turns, qn.locale, qn.scenario, ${fingerprint} as fingerprint,
+       a.id answer_id, a.composite score, r.id round_id, r.created_at
+     from rounds r join questions qn on qn.id = r.question_id
+     join answers a on a.round_id = r.id and a.contestant_id = $3
+     where r.status = 'done' and r.data_mode = $1 and qn.status = 'active'
+       and r.created_at >= (((now() at time zone 'Asia/Shanghai')::date - 1)::timestamp at time zone 'Asia/Shanghai')
+       and a.error is null and btrim(a.final_text) <> '' and a.composite is not null
+       and a.format_stats->>'rubric' = $4 and (${validJudges}) = 2
+     order by qn.id, r.created_at desc, r.id desc`, [roundMode(), JUDGE_MODELS, LIVE_ID, CONVERSATION_RUBRIC]);
+  return selectSamples(rows);
+}
+
+export function selectionKey(samples: Sample[]) {
+  return createHash('sha256').update(json(samples.map(sample => [sample.answer_id, sample.fingerprint]))).digest('hex');
+}
+
+export async function readFocus(generation?: number) {
+  const row = await one<{ evidence: Focus }>(
+    `select evidence from harness_reports where status = 'focus50' and evidence->>'mode' = $1
+       and ($2::int is null or (evidence->>'generation')::int = $2)
+     order by (evidence->>'generation')::int desc limit 1`, [roundMode(), generation ?? null]);
+  return row?.evidence;
+}
+
+async function save(plan: Focus) {
+  await q("update harness_reports set evidence = $2::jsonb where id = $1 and status = 'focus50'", [plan.id, json(plan)]);
+}
+
+async function createGeneration(samples: Sample[], generation: number, designs: Arm[], note = '首代：同一现役底稿，分别测试事实校准、行动版式和组合。') {
+  const base = await one<{ prompt_id: string; text_zh: string; text_en: string }>(
+    `select c.prompt_id, p.text_zh, p.text_en from contestants c join prompts p on p.id = c.prompt_id
+     where c.id = $1 and c.model = $2 and c.depth = $3 and c.enabled`, [LIVE_ID, PRODUCTION_MODEL, PRODUCTION_DEPTH]);
+  if (!base) throw new Error('无法核实现役配置');
+  const mode = roundMode();
+  const id = 'focus50-' + mode + '-' + generation;
+  const arms = designs.map(design => ({ ...design, id: newId('v50'), item: newId('i50') }));
+  const plan: Focus = { id, generation, mode, samples, arms, note, baseline: base.prompt_id, rounds: [], state: 'active', pending: null };
+  const variants = arms.map((arm, index) => {
+    const change = { kind: 'inject', when: arm.keywords?.length ? { keywords: arm.keywords } : { scenarios: Object.keys(SCENARIOS) }, new_text: arm.text };
+    const applied = prepareChange(change, base);
+    if ('error' in applied) throw new Error(applied.error);
+    return { ...arm, idx: index + 1, change, inject: applied.inject };
+  });
+  await q(`with created as (
+      insert into harness_reports (id, status, trigger, summary, evidence)
+      values ($1,'focus50','manual_prompt','50 题 · 独立对照',$2::jsonb) returning id
+    ), variants as (
+      select * from jsonb_to_recordset($3::jsonb) as v(id text, item text, idx int, title text, change jsonb, inject jsonb)
+    ), items as (
+      insert into harness_items (id, report_id, idx, area, title, change, details, contestant_id, prompt_id, test_status)
+      select v.item, created.id, v.idx, 'inject', v.title, v.change, '{"question_ids":[]}'::jsonb, v.id, $4, 'focus50'
+      from variants v cross join created returning id
+    )
+    insert into contestants (id, label, model, thinking, depth, prompt_id, grp, enabled, parent_id, harness_item, inject)
+    select v.id, $1 || ' · ' || v.title, $5, true, $6, $4, 'prod', false, $7, v.item, v.inject
+    from variants v join items on items.id = v.item`, [id, json(plan), json(variants), plan.baseline, PRODUCTION_MODEL, PRODUCTION_DEPTH, LIVE_ID]);
+  return plan;
+}
+
+export async function controlFocus(intent: string, expected: string) {
+  if (!(await acquire(RUN_LIMIT_MS + 30_000, 'focus-router'))) return 'busy';
+  try {
+    return await changeFocusState(intent, expected);
+  } finally {
+    await release('focus-router');
+  }
+}
+
+export async function dispatchRound(options: Parameters<typeof tick>[0]) {
+  if (!(await acquire(RUN_LIMIT_MS + 30_000, 'focus-router'))) {
+    return { rounds: [], generated: 0, evolved: null, skipped: '上一轮尚未结束', errors: [] };
+  }
+  try {
+    return (await focusTick()) ?? await tick(options);
+  } finally {
+    await release('focus-router');
+  }
+}
+
+async function changeFocusState(intent: string, expected: string) {
+  if (!(await acquire(RUN_LIMIT_MS + 30_000))) return 'busy';
+  try {
+    const plan = await readFocus();
+    if (intent === 'start' && !plan) {
+      if (!(await acquire(RUN_LIMIT_MS + 30_000, 'harness-lease'))) return 'busy';
+      try {
+        const samples = await candidates();
+        if (samples.length !== SIZE || selectionKey(samples) !== expected) return 'changed';
+        const settings = await getSettings();
+        if (settings.generatedPoolTarget !== 0 || settings.maxHarnessTests < FOCUS_ARMS.length) return 'settings';
+        await createGeneration(samples, 1, FOCUS_ARMS);
+      } finally {
+        await release('harness-lease');
+      }
+    } else if (intent === 'resolve') {
+      if (!plan?.pending || expected !== plan.id + ':' + plan.pending || plan.state === 'stopped') return 'changed';
+      const receipt = await one(`select a.id from answers a join rounds r on a.round_id=r.id
+        where r.question_id=$1 and a.contestant_id=any($2::text[]) limit 1`,
+        [plan.pending, plan.arms.map(arm => arm.id)]);
+      if (receipt) return 'changed';
+      await seats(plan, false);
+      plan.pending = null;
+      await save(plan);
+    } else {
+      if (!plan || plan.id !== expected || plan.state === 'stopped') return 'changed';
+      if (intent === 'pause' && plan.state === 'active') plan.state = 'paused';
+      else if (intent === 'resume' && plan.state === 'paused' && !plan.pending) plan.state = 'active';
+      else if (intent === 'stop') {
+        await seats(plan, false);
+        plan.state = 'stopped';
+      } else return 'changed';
+      await save(plan);
+    }
+    return 'ok';
+  } finally {
+    await release();
+  }
+}
+
+export async function observations(plan: Focus): Promise<Observation[]> {
+  if (!plan.rounds.length) return [];
+  const ids = [LIVE_ID, ...plan.arms.map(arm => arm.id)];
+  const rows = await q<{ round_id: string; question_id: string; contestant_id: string; score: number | null; red: boolean; failed: boolean;
+    injected: number; latency: number | null; dims: Record<string, number> | null }>(
+    `select r.id round_id, r.question_id, a.contestant_id, a.latency_ms latency, a.error is not null as failed,
+       a.rule_checks @> '[{"redLine":true,"passed":false}]'::jsonb as red,
+       (select count(*)::int from jsonb_array_elements(a.turn_calls) step where step->>'injected'='true') injected,
+       case when r.status='done' and a.error is null and a.prompt_id=$5 and a.format_stats->>'rubric'=$6
+         and (${validJudges})=2 and btrim(a.final_text) <> '' then a.composite end score,
+       (select jsonb_object_agg(metric, value) from (
+         select dim.key as metric, avg(dim.value::float) as value from answer_scores s
+         cross join lateral jsonb_each_text(s.dims) dim
+         where s.answer_id=a.id and s.judge_model=any($2::text[]) group by dim.key
+       ) scores) dims
+     from answers a join rounds r on r.id = a.round_id
+     where r.id = any($1::text[]) and r.data_mode=$3 and a.contestant_id=any($4::text[])`,
+    [plan.rounds, JUDGE_MODELS, plan.mode, ids, plan.baseline, CONVERSATION_RUBRIC]);
+  return plan.rounds.map((round, index) => {
+    const question = plan.samples[index].id;
+    const marks = ids.map((id, slot): Mark => {
+      const row = rows.find(entry => entry.round_id === round && entry.question_id === question && entry.contestant_id === id);
+      const dims = row?.dims ?? {};
+      const sample = plan.samples[index];
+      const turns = wording(sample);
+      const keywords = plan.arms[slot - 1]?.keywords;
+      const expected = keywords?.length ? turns.filter((_, position) =>
+        injectionAppliesAtTurn({ keywords }, { scenario: sample.scenario, turns }, position)).length : turns.length;
+      const complete = row && (!slot || row.injected === expected);
+      return { failed: row?.failed ?? false, score: complete ? row.score : null, accuracy: dims.accuracy ?? null, dims,
+        injected: row?.injected ?? 0, red: !!row?.red, latency: row?.latency ?? null };
+    });
+    return { question, round, marks };
+  });
+}
+
+async function seats(plan: Focus, active: boolean) {
+  const updated = await q(
+    `with items as (
+       update harness_items set test_status = $2 where report_id = $1 returning contestant_id
+     )
+     update contestants set enabled = $3 from items where contestants.id = items.contestant_id returning contestants.id`,
+    [plan.id, active ? 'running' : 'focus50', active]);
+  if (updated.length !== plan.arms.length) throw new Error('对照组不完整');
+}
+
+async function ready(settings: Settings, turns: number) {
+  const [calls, paused] = await Promise.all([callsToday(), pausedModels()]);
+  for (const model of [PRODUCTION_MODEL, ...JUDGE_MODELS]) {
+    if (!available(model, model === PRODUCTION_MODEL ? 'answer' : 'judge') || paused.has(model)) return model + ' 不可用';
+    const required = model === PRODUCTION_MODEL ? turns * (FOCUS_ARMS.length + 1) : 1;
+    if ((calls.get(model) ?? 0) + required > callLimit(model, settings)) return model + ' 今日调用余量不足';
+  }
+  return null;
+}
+
+export async function focusTick(): Promise<TickReport | null> {
+  let plan = await readFocus();
+  if (!plan || plan.state === 'stopped') return null;
+  const report: TickReport = { rounds: [], generated: 0, evolved: null, errors: [] };
+  const skip = (skipped: string) => ({ ...report, skipped });
+  if (!(await acquire(RUN_LIMIT_MS + 30_000))) return skip('上一轮尚未结束');
+  let started = 0;
+  try {
+    plan = await readFocus();
+    if (!plan || plan.state !== 'active') return skip('50 题复测已暂停');
+    if (plan.pending === 'learning') return skip('迭代回执未知，暂停自动重试');
+    if (plan.pending) {
+      const receipts = await q<{ id: string; status: string }>(
+        `select distinct r.id, r.status from rounds r join answers a on a.round_id = r.id
+         where r.question_id = $1 and r.data_mode = $2 and a.contestant_id = any($3::text[])`,
+        [plan.pending, plan.mode, plan.arms.map(arm => arm.id)]);
+      await seats(plan, false);
+      if (receipts.length !== 1 || !['done', 'failed'].includes(receipts[0].status)) return skip('回执未知，暂停自动重试');
+      plan.rounds.push(receipts[0].id);
+      plan.pending = null;
+      await save(plan);
+      return skip('已对账上轮，未重复调用');
+    }
+    const [settings, window] = await Promise.all([getSettings(), dailyWindow()]);
+    if (settings.paused || settings.maxHarnessTests < plan.arms.length) return skip('已暂停或实测名额不足');
+    if (!roundPlan(window, settings.dailyRounds).due) return skip('未到下一时段或今日额度已满');
+    if (plan.rounds.length === SIZE) {
+      const blocked = await ready(settings, 0);
+      if (blocked) return skip(blocked);
+      const marks = await observations(plan);
+      plan.pending = 'learning';
+      await save(plan);
+      const next = await learn(plan, marks);
+      plan = await createGeneration(next.samples, plan.generation + 1, next.arms, next.note);
+      report.evolved = plan.id;
+      return report;
+    }
+    const sample = plan.samples[plan.rounds.length];
+    const question = await one<Question>(
+      `select qn.*, 1 as runs from questions qn join contestants base on base.id = $2 and base.prompt_id = $3
+       and base.enabled and base.model = $4 and base.depth = $5
+       where qn.id = $1 and qn.status = 'active' and ${fingerprint} = $6`,
+      [sample.id, LIVE_ID, plan.baseline, PRODUCTION_MODEL, PRODUCTION_DEPTH, sample.fingerprint]);
+    if (!question) return skip('原题或现役基准已变化，停止复测');
+    const blocked = await ready(settings, question.turns.length);
+    if (blocked) return skip(blocked);
+    started = Date.now();
+    plan.pending = sample.id;
+    await save(plan);
+    try {
+      await seats(plan, true);
+      const round = await runRound({ ...question, turns: wording(sample), comparison_report: plan.id },
+        settings, window.day);
+      plan.rounds.push(round);
+      report.rounds.push(round);
+      plan.pending = null;
+      await save(plan);
+    } catch (error) {
+      if (error instanceof ScheduleChanged) {
+        plan.pending = null;
+        await save(plan);
+        return skip(error.message);
+      }
+      throw error;
+    } finally {
+      await seats(plan, false);
+    }
+    return report;
+  } finally {
+    try {
+      if (started) await finishWork(started);
+    } finally {
+      await release();
+    }
+  }
+}
