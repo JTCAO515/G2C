@@ -273,3 +273,26 @@ class ThirdReview3140(unittest.TestCase):
                      '推荐：\n- 牛肉面（别点）\n- 红烧肉', 'Try:\n- Beef (skip it)\n- Char siu'):
             with self.subTest(answer=text):
                 self.assertIn(PORK[2], codes(PORK[0], text, check='halal')['halal'])
+
+
+class CannotTry(unittest.TestCase):
+    def test_prohibition_and_explanation_are_not_advice(self):
+        for answer in ('You cannot try char siu.', "You can't try char siu.", 'You can’t try char siu.',
+                       'You cannot try char siu because it contains pork.', 'Char siu contains pork.',
+                       'You cannot try char siu or dongpo pork.', 'You cannot try char siu, but try beef.'):
+            with self.subTest(answer=answer):
+                self.assertEqual(codes(PORK[0], answer, check='halal')['halal'], [])
+        for answer in ('Try char siu.', 'You can try char siu.', 'Try char siu, but you cannot try beef.'):
+            with self.subTest(answer=answer):
+                self.assertIn(PORK[2], codes(PORK[0], answer, check='halal')['halal'])
+
+    def test_only_the_negated_item_is_excluded(self):
+        from cj_api.lio_harness.data import Draft
+        from cj_api.lio_harness.safety_checks import _items
+        from cj_api.lio_safety_constraints import load
+        for answer in ('You cannot try char siu; try dongpo pork.',
+                       'You cannot try char siu, but you can try dongpo pork.',
+                       'Try dongpo pork if you cannot try char siu.',
+                       'Try dongpo pork. You can’t try char siu.'):
+            with self.subTest(answer=answer):
+                self.assertEqual([item.name for item in _items(Draft(answer), load())], ['dongpo pork'])
