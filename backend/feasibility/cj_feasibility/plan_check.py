@@ -188,7 +188,8 @@ def _sight(item):
     return item.get('kind') == 'sight'
 
 
-def _dates(document):
+def dated_days(document):
+    """Known trip dates only. An undated or unreadable day cannot support a dated finding or reminder."""
     if document.get('calendar', {}).get('state') != 'dated':
         return {}
     out = {}
@@ -457,7 +458,7 @@ def check_plan(document, *, today, facts=None, legs=None, days=None, items=None,
         if found is not None:
             consulted.add(found.key)
         return found
-    ctx = _Context(today, recorded, _dates(document), dict(legs or {}), rules)
+    ctx = _Context(today, recorded, dated_days(document), dict(legs or {}), rules)
     findings = []
     for check in CHECKS:
         findings.extend(_RUN[check](document, chosen, ctx))
