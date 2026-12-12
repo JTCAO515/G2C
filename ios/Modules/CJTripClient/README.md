@@ -1,41 +1,12 @@
-# CJTripClient — Issue20 local client candidate
+# CJTripClient
 
-CJ Agent domain client and embeddable English / Simplified Chinese proposal,
-formal-trip list/detail, and original-action recovery components. Local candidate;
-not Issue20 closure, account/provider acceptance, or permission to perform live writes.
-CJShell composition remains CJ006's scope.
+The [Trip client](Sources/CJTripClient/TripClient.swift) handles proposals, formal trips and original-action recovery. Lio changes require the traveler's confirmation. Verify the original action when the outcome is unknown. See [ADR-0014](../../../docs/adr/0014-journey-and-trip-ops.md) and [local Trip acceptance](../../App/README.md#trip-confirmation-on-ios-175).
 
-## Fixed inputs and separate dependency preparation
+## Dependencies
 
-- Repository base: `7b98f00e6b803d5dff351450390e490b468f00da` from local
-  `cj-publish/Go2China`; source tree untouched.
-- Formal producer: `5fd115fc97e542bc8776a445d8245fd272000e56`.
-- API: `9dc67ced50a0cb7611a84b4adf97ab0b43c88bea`, source wire implementation
-  `e40d703118fa647a28ddcb8c42c110499ccaba39`; `backend/cj_api/TRIP-WIRE.md`.
-- Single official CJAPI export owner: CJ009
-  `4fb05cc1f28382c5a4e97efdd833d5f079997c96`.
-- CJSession: base's `ab37bae6f91796f9156e29a18213eb250f3fda0c` behavior.
-- Trip key purpose: CJ007 `6fe045cf9c6851eb4076a31da20eea0eb6aed10c`,
-  `MessageKeyPurpose.localTripPendingV1` / `local-trip-pending-v1`.
+[Package.swift](Package.swift) resolves CJAPI from the iOS root package and uses the local CJAuth, CJMessageClient and CJStrictJSON packages. Follow the [Swift guide](../../README.md). The separate CJFoundation exports used during early integration are no longer build inputs.
 
-Local preparation commits `530d32b` and `2530a6e` only import owner-authored
-fixed dependency bytes; they are **not product changes to publish**. Product diff
-starts at `2530a6e`. Only `ios/Modules/CJTripClient/**` is the new product.
-Do not cherry-pick dependency prep over another owner's integrated module.
-Publish must first consume the compatible full official shared export and Trip
-key-purpose change. This module uses the same CJFoundation identity/path:
-
-`../CJMessageClient/.generated/9dc67ced50a0cb7611a84b4adf97ab0b43c88bea/CJFoundation`
-
-Recreate that ignored export using CJ009's fixed `prepare_generated.py` with the
-fixed CJ005 repository. No generated source, date parser, root lock, or wire schema
-is copied into this domain module. Dependency resolution is recorded in this
-module's `Package.resolved`; no new library was introduced.
-
-Encrypted append-only pending mechanics are adapted from CJMemoryClient
-`884a070ab51653776e17f77afb8b3628fd89e994`; generic duplicate-key validation is adapted
-from base CJMessageHTTP. Those modules remain unchanged. Trip's namespace, records,
-AAD and file extension are independent; there is no migration from Message/Memory.
+Trip keeps its own namespace, records, authenticated data and file extension. It does not migrate Message or Memory records.
 
 ## Host consumption
 
@@ -93,9 +64,7 @@ cleanup integration before activation. Never provide a shared/old account direct
 
 ## Accepted formal detail byte source
 
-The current hook uses the single c02 CJAPI identity from `Package.swift`:
-`AcceptedTripDetailSnapshot.apiSourceCommit` is
-`c02cf08e52a0d8ffc2fefac99226654a7e01539c`.
+[AcceptedTripDetailSnapshot.apiSourceCommit](Sources/CJTripClient/AcceptedTripDetailSnapshot.swift) identifies the original snapshot source. The manifest resolves CJAPI from this checkout.
 
 - Synchronously call `prepareDetailSnapshot(id:binding:)` at the original formal
   selection event, before queuing a Task. It returns an opaque one-use
@@ -201,20 +170,11 @@ Append-only persistence and directory fences do not solve hostile same-UID races
 backup rollback or authoritative cleanup. This remains a limit of host-granted live
 writes; signed preparation is not a backup restore policy. Historical candidate checks
 did not perform migration, production storage activation, product API network call, SQL,
-Keychain access, paid provider, permission change or deployment was performed.
+Keychain access, paid provider calls, permission changes or deployment.
 
 ## Verification
 
-```sh
-swift test --disable-sandbox --package-path ios/Modules/CJTripClient \
-  --scratch-path /tmp/cj015-trip-client-build
-# From ios/Modules/CJTripClient:
-xcodebuild -scheme CJTripClient -destination 'generic/platform=iOS Simulator' \
-  -derivedDataPath /tmp/cj015-trip-client-ios CODE_SIGNING_ALLOWED=NO build
-```
-
-See `evidence/repair-c782339/REPORT.md` for the current scoped repair and results;
-`evidence/VALIDATION.md` preserves the original candidate evidence and limitations.
+Run `swift test --force-resolved-versions --package-path ios/Modules/CJTripClient` from the repository root. The [repair report](https://github.com/JTCAO515/G2C/blob/evidence-archive-2026-10-27/ios/Modules/CJTripClient/evidence/repair-c782339/REPORT.md) and [original validation](https://github.com/JTCAO515/G2C/blob/evidence-archive-2026-10-27/ios/Modules/CJTripClient/evidence/VALIDATION.md) describe historical candidates.
 A simulator SDK build is not simulator UI, VoiceOver, real App or physical-device
 acceptance. SwiftUI task cancellation is cooperative; state ownership is rechecked
 separately so a canceled original-action read returns to unknown instead of staying
@@ -236,13 +196,12 @@ The local golden resource is an exact SHA256-pinned copy of
 `contracts/place/v1-examples.json`; every value is synthetic. Positive and actual
 malformed-input decoding tests cover the contract's negative notes and producer
 vectors. This supplies no PLACE transport or tool dispatch and proves **L0 only**.
-#266/#21 PLACE/map L1 stays UNRUN until #265's actual producer is delivered; the
-legacy projection and current TRIP path remain unchanged.
+Check [#266](https://github.com/JTCAO515/G2C/issues/266) for separate PLACE/map integration evidence.
 
 M3 #418: `TripPendingStore.clearLocalFiles()` physically clears the exact encrypted
 Trip journal and its two manual-action/rejection siblings. Unknown entries, links
 and directory replacement fail; partial failures do not report completion and may
 be retried against the same stores. It requires no decrypt/key lookup. The trusted
 cleanup host must first retire bound clients. Scoped/planning journals remain
-owned by CJManualPreviewClient and are not covered by this primitive. CLEANUP@1.0
-App hook integration and native deletion remain separate work in #27.
+owned by CJManualPreviewClient and are not covered by this primitive.
+For CLEANUP@1.0 App integration and native deletion, see [#27](https://github.com/JTCAO515/G2C/issues/27).
