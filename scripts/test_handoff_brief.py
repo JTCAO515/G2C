@@ -40,6 +40,17 @@ class Brief(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, 'unknown lane'):
             handoff.brief(data, 'X')
 
+    def test_archived_paragraphs_inside_array_items_keep_source_indices(self):
+        data = dict(lastUpdated='then', acceptedIssue='', nextAction={'description': 'global'},
+                    activeWork=['Lane D: first\r\n\r\n [历史D] old work\r\n\r\ncontinued'],
+                    blockers=['Lane B: other', 'Lane D: blocked\n\n[历史D停点快照] Lane D: old blocker',
+                              'Lane D: another'])
+        output = handoff.brief(data, 'D')
+        self.assertIn('#/activeWork/0 Lane D: first continued', output)
+        self.assertIn('#/blockers/1（另见下标 2） Lane D: blocked', output)
+        self.assertNotIn('old', output)
+        self.assertIn('old blocker', data['blockers'][1])
+
     def test_real_cli_is_read_only_and_rejects_bad_arguments(self):
         def run(*args):
             return subprocess.run([sys.executable, '-B', 'scripts/handoff.py', *args],

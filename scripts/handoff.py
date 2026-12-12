@@ -82,6 +82,10 @@ def brief(data, lane):
         if len(records) > 1:
             other = ', '.join(str(i if array else i + 1) for i, _ in records[1:9])
             location += f'（另见{"下标" if array else "段号"} {other}{"…" if len(records) > 9 else ""}）'
+        # One array entry can include archived paragraphs after its lane heading.
+        if array:
+            text = ' '.join(part for part in re.split(r'\r?\n[ \t]*\r?\n', text)
+                            if not re.match(r'\s*\[历史[^\]\n]*\]', part))
         excerpt = ' '.join(text.split())
         if len(excerpt) > 180:
             excerpt = excerpt[:180] + '…'
