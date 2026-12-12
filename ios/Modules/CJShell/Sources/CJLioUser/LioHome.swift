@@ -353,7 +353,9 @@ public struct LioHome<MenuContent: View>: View {
     private var taxiEntry: LioTaxiEntry? {
         if let taxiRelay, let taxiRecentDirectory {
             // #1741: the formal saved trip's confirmed places, not the chat's draft itineraries.
-            let places = LioTaxiTripPlaces.confirmed(in: journeyClient == nil ? savedPlans.plans : tripHomePlans)
+            let places = LioTaxiTripPlaces.forTools(saved: savedPlans, store: savedPlansStore,
+                                                   source: journeySource, client: journeyClient,
+                                                   session: session, isCurrent: toolsSessionIsCurrent())
             return LioTaxiEntry.internalBeta(relay: taxiRelay, recentDirectory: taxiRecentDirectory,
                                              tripPlaces: places).requiringLocationConsent(locationConsent)
         }
