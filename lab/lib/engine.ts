@@ -1,7 +1,7 @@
 // The loop. One tick, within its time budget and the daily round limit: write new questions when the pool runs low,
 // play rounds (the live Lio, its prompt variants and the harness experiments that target the question answer it;
 // code checks run; every judge scores blind and each writes an improved answer), and every few rounds let a reflector
-// propose a better whole prompt, which then competes too.
+// propose one prompt-block edit, which then competes too.
 import type { ModelMessage } from 'ai';
 import { CONVERSATION_RUBRIC, formatStats, promptForbids, runConversationChecks, ruleRate, type QuestionChecks } from './checks';
 import type { Depth } from './providers';
@@ -9,7 +9,8 @@ import { callLimit, LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, S
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
 import { automaticSeats, dailyWindow, roundPlan, ScheduleChanged, startScheduledRound } from './daily-rounds';
 import { requestHarnessReport, runTests } from './harness';
-import { injectionApplies, injectionAppliesAtTurn, withInjection, type Injection } from './harness-change';
+import { injectionApplies, injectionAppliesAtTurn, reflectionBlocks, reflectionEdit, type ReflectionVersion, withInjection, type Injection } from './harness-change';
+import { harnessMap } from './harness-map';
 import { isTargetedMaxRule } from './targeted-max.ts';
 import { MAX_CALL_MS, RETRY_MAX_TOKENS, retryBudgetMs, retryReason, type TurnRetry } from './max-retry.ts';
 import { benchmarkConclusion, matrixEvidence, readMatrix, saveMatrix, type Matrix } from './matrix';
@@ -675,7 +676,10 @@ export async function evolve(settings: Settings): Promise<string | null> {
     await logEvent('evolve', '现有变体尚未完成最少测试轮次，暂不新增。');
     return null;
   }
-  const prompt = await one<Prompt>(`select id, text_zh, text_en from prompts where id = $1`, [champion.prompt_id]);
+  const readVersion = (id: string) => one<ReflectionVersion>(
+    `select id, parent_id, text_zh, text_en, changes from prompts where id = $1`, [id],
+  );
+  const prompt = await readVersion(champion.prompt_id);
   if (!prompt) return null;
   const [evidence, notes, experiments] = await Promise.all([
     q<AnswerEvidence>(`${ANSWER_EVIDENCE} and a.contestant_id = $2`,
@@ -699,17 +703,24 @@ export async function evolve(settings: Settings): Promise<string | null> {
   const references = (await q<{ turns: string[]; reference_answer: string }>(
     `select turns, reference_answer from questions where reference_answer is not null order by created_at desc limit 5`,
   )).map((r) => `游客：${r.turns.join(' → ')}\nJT 的答案：${r.reference_answer}`);
+  const blocks = await reflectionBlocks(prompt, harnessMap.prompt_blocks, invariants, readVersion);
+  if ('error' in blocks) {
+    await logEvent('evolve', blocks.error);
+    return null;
+  }
+  if (!blocks.length) {
+    await logEvent('evolve', '当前版本无可定位的提示词块，跳过本次提案');
+    return null;
+  }
   const model = await rotate('reflector', settings.reflectors);
   const reply = await callModel({
     model, purpose: 'reflect', maxOutputTokens: 12000, context: { promptZh: prompt.text_zh, promptEn: prompt.text_en },
     system: reflectorSystem(invariants),
-    messages: [{ role: 'user', content: reflectorUser({ promptZh: prompt.text_zh, promptEn: prompt.text_en, failures, experiments, rules: await activeRules(), references }) }],
+    messages: [{ role: 'user', content: reflectorUser({ blocks, promptZh: prompt.text_zh, promptEn: prompt.text_en, failures, experiments, rules: await activeRules(), references }) }],
   });
-  const proposal = parseJsonObject<{ zh: string; en: string; rationale?: string; changes?: string[] }>(reply.text);
-  const missing = invariants.filter((s) => !proposal.zh?.includes(s) || !proposal.en?.includes(s));
-  const tooLong = (proposal.zh?.length ?? 0) > prompt.text_zh.length * 1.6 || (proposal.en?.length ?? 0) > prompt.text_en.length * 1.6;
-  if (!proposal.zh || !proposal.en || missing.length || tooLong) {
-    await logEvent('evolve', `${model} 的提案被拒：${missing.length ? `删改了 ${missing.length} 条底线句` : tooLong ? '太长' : '缺少中文或英文版'}`);
+  const proposal = reflectionEdit(parseJsonObject<unknown>(reply.text), prompt, blocks, invariants);
+  if ('error' in proposal) {
+    await logEvent('evolve', `${model} 的提案被拒：${proposal.error}`);
     return null;
   }
   const duplicate = await one(`select id from prompts where parent_id = $1 and text_zh = $2 and text_en = $3 limit 1`,
@@ -723,19 +734,43 @@ export async function evolve(settings: Settings): Promise<string | null> {
     return null;
   }
   const promptId = newId('p');
-  await q(`insert into prompts (id, parent_id, text_zh, text_en, author, rationale, changes) values ($1,$2,$3,$4,$5,$6,$7::jsonb)`,
-    [promptId, prompt.id, proposal.zh, proposal.en, model, proposal.rationale ?? null, json(proposal.changes ?? [])]);
   const generation = parent.generation + 1;
   const contestantId = newId('v');
-  await q(
-    `insert into contestants (id, label, model, thinking, depth, prompt_id, grp, generation, parent_id) values ($1,$2,$3,$4,$5,$6,'prod',$7,$8)`,
-    [contestantId, `第 ${generation} 代变体（${model.split('/')[1]} 提）`, parent.model, parent.thinking, parent.depth, promptId, generation, champion.id],
+  const label = `第 ${generation} 代变体（${model.split('/')[1]} 提）`;
+  const message = `${champion.questions} 题双评，较现役 ${champion.gain.toFixed(1)} 分。 ${model} 针对 ${champion.label} 提出新提示词：${proposal.rationale}`.slice(0, 600);
+  // Same single-statement write as the harness variants. No version or retirement without a seat.
+  const saved = await one<{ id: string }>(
+    `with eligible as (
+       select c.* from contestants c join prompts p on p.id = c.prompt_id
+       where c.id = $1 and c.prompt_id = $2 and c.enabled and c.grp = 'prod'
+         and c.generation = $3 and p.text_zh = $4 and p.text_en = $5
+         and p.parent_id is not distinct from $6 and p.changes is not distinct from $7::jsonb
+       for update of c,p
+     ), created as (
+       insert into prompts (id, parent_id, text_zh, text_en, author, rationale, changes)
+       select $8, prompt_id, $9, $10, $11, $12, $13::jsonb from eligible returning id
+     ), seated as (
+       insert into contestants (id, label, model, thinking, depth, prompt_id, grp, generation, parent_id)
+       select $14, $15, c.model, c.thinking, c.depth, p.id, 'prod', c.generation + 1, c.id
+       from eligible c cross join created p returning id
+     ), retired as (
+       update contestants set enabled = false
+       where id = $16 and enabled and not protected and exists (select 1 from seated) returning id
+     ), recorded as (
+       insert into events (kind, message, ref)
+       select 'retire', $17::text, id from retired
+       union all select 'evolve', $18::text, id from seated
+     )
+     select id from seated`,
+    [parent.id, prompt.id, parent.generation, prompt.text_zh, prompt.text_en, prompt.parent_id,
+     prompt.changes === null ? null : json(prompt.changes), promptId, proposal.zh, proposal.en, model,
+     proposal.rationale, json(proposal.changes), contestantId, label, retire?.id ?? null,
+     retire ? `停测 ${retire.label}，保留历史结果` : null, message],
   );
-  if (retire) {
-    await q(`update contestants set enabled = false where id = $1`, [retire.id]);
-    await logEvent('retire', `停测 ${retire.label}，保留历史结果`, retire.id);
+  if (!saved) {
+    await logEvent('evolve', '基准选手或提示词版本已变化，未保存本次提案');
+    return null;
   }
-  await logEvent('evolve', `${champion.questions} 题双评，较现役 ${champion.gain.toFixed(1)} 分。 ${model} 针对 ${champion.label} 提出新提示词：${proposal.rationale ?? ''}`.slice(0, 600), contestantId);
   return contestantId;
 }
 

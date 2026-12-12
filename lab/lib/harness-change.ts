@@ -130,3 +130,97 @@ export function applyChange(
   if (zh.length > base.text_zh.length * 1.6 || en.length > base.text_en.length * 1.6) return { error: '改动后提示词太长' };
   return { zh, en };
 }
+
+/** Automatic reflection accepts one existing block operation. Store the applied diff, never the model's summary. */
+export function reflectionEdit(
+  raw: unknown,
+  base: { text_zh: string; text_en: string },
+  blocks: Block[],
+  invariants: string[],
+) {
+  if (!raw || typeof raw !== 'object' || !('change' in raw) || !('rationale' in raw) ||
+      typeof raw.rationale !== 'string' || !raw.rationale.trim() || Object.keys(raw).length !== 2) {
+    return { error: '仅接受一项提示词块改动和理由' };
+  }
+  const change = raw.change;
+  if (!change || typeof change !== 'object' || !('kind' in change) || !('block' in change) ||
+      !('new_text' in change) || Object.keys(change).length !== 3 ||
+      (change.kind !== 'prompt_append' && change.kind !== 'prompt_replace') ||
+      typeof change.block !== 'string' || typeof change.new_text !== 'string' || !change.new_text.trim()) {
+    return { error: '需要明确的块名、追加或替换操作和非空文字' };
+  }
+  const block = blocks.find(b => b.name === change.block);
+  if (!block || !block.text) return { error: '找不到目标提示词块' };
+  const before = block.text;
+  const applied = applyChange({ kind: change.kind, block: block.name, new_text: change.new_text }, base, blocks, invariants);
+  if ('error' in applied) return applied;
+  if (!applied.zh || !applied.en) return { error: '缺少中文或英文版' };
+  const changes: string[] = [];
+  for (const [lang, text] of [['zh', base.text_zh], ['en', base.text_en]] as const) {
+    if (applied[lang] === text) continue;
+    const at = text.indexOf(before);
+    if (text.indexOf(before, at + 1) >= 0) return { error: '目标块在同一版本中出现多次' };
+    const after = applied[lang].slice(at, at + before.length + applied[lang].length - text.length);
+    if (applied[lang].indexOf(after) !== at || applied[lang].indexOf(after, at + 1) >= 0) {
+      return { error: '改动后无法唯一定位该条目' };
+    }
+    const other = lang === 'zh' ? 'en' : 'zh';
+    if (applied[other] === base[`text_${other}`] && applied[other].includes(after)) {
+      return { error: '改动后条目会误匹配另一语言' };
+    }
+    changes.push(JSON.stringify({ lang, block: block.name, kind: change.kind, from: before, to: after }));
+  }
+  return { ...applied, rationale: raw.rationale.trim(), changes };
+}
+
+export type ReflectionVersion = {
+  id: string; parent_id: string | null; text_zh: string; text_en: string; changes: unknown;
+};
+
+/** Historical free-text notes stay readable. Only replay exact diffs from the selected parent's own lineage. */
+export async function reflectionBlocks<T extends Block>(
+  current: ReflectionVersion, snapshot: T[], invariants: string[],
+  load: (id: string) => Promise<ReflectionVersion | undefined>,
+): Promise<T[] | { error: string }> {
+  const seen = new Set<string>();
+  const history: (ReflectionVersion & { changes: string[] })[] = [];
+  let base = current;
+  while (true) {
+    if (seen.has(base.id)) return { error: '提示词父版本形成循环' };
+    seen.add(base.id);
+    const changes = base.changes;
+    if (changes === null) break;
+    if (!Array.isArray(changes) || !changes.every(item => typeof item === 'string')) {
+      return { error: '提示词变更记录格式异常' };
+    }
+    if (!changes.some(item => item.trimStart().startsWith('{'))) break;
+    history.push({ ...base, changes });
+    const previous = base.parent_id ? await load(base.parent_id) : undefined;
+    if (!previous) return { error: '缺少改动对应的父版本' };
+    base = previous;
+  }
+  const blocks = snapshot.filter(b => base.text_zh.includes(b.text) || base.text_en.includes(b.text));
+  for (const child of history.reverse()) {
+    let edit;
+    try {
+      edit = JSON.parse(child.changes[0]);
+    } catch {
+      return { error: '无法解析提示词条目差异' };
+    }
+    const index = blocks.findIndex(b => b.name === edit?.block);
+    if (index < 0 || blocks[index].text !== edit.from || typeof edit.to !== 'string') {
+      return { error: '变更记录与原条目不一致' };
+    }
+    const text = edit.kind === 'prompt_append' ? edit.to.slice(edit.from.length + 1) : edit.to;
+    const applied = reflectionEdit({
+      change: { kind: edit.kind, block: edit.block, new_text: text }, rationale: 'replay',
+    }, base, blocks, invariants);
+    if ('error' in applied || applied.zh !== child.text_zh || applied.en !== child.text_en ||
+        JSON.stringify(applied.changes) !== JSON.stringify(child.changes)) {
+      return { error: '父版本、条目差异和保存的全文不一致' };
+    }
+    blocks[index] = { ...blocks[index], text: edit.to };
+    base = child;
+  }
+  return blocks;
+}
