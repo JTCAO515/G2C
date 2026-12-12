@@ -351,7 +351,7 @@ extension LioReminderBoardTests {
         #expect(LioServerReminderPlanner.identifier(card, scope: scope) == nil)
         let zh = LioReminderCardWords(trigger: card, language: .chinese)
         let en = LioReminderCardWords(trigger: card, language: .english)
-        #expect(zh.title.contains("末班时间未核实") && zh.detail.contains("改打车"))
+        #expect(zh.title == "12月14日末班时间未确认" && zh.detail.contains("改打车"))
         #expect(en.title.contains("unverified") && en.detail.contains("taxi"))
         #expect(!(zh.title + zh.detail + en.title + en.detail).contains(":"))
         #expect(card.adjustmentDraft(.chinese)?.contains("提早出发") == true)

@@ -647,7 +647,7 @@ struct LioReminderCardWords: Equatable {
                 detail = language.text("The last service leaves \(when). Consider leaving earlier or taking a taxi.",
                                        "末班车于\(when)发车。可以提早出发或改打车。")
             } else {
-                title = language.text("Last service unverified · \(visit)", "\(visit)末班时间未核实")
+                title = language.text("Last service unverified · \(visit)", "\(visit)末班时间未确认")
                 detail = language.text("Check the last metro or bus before you leave, or take a taxi.",
                                        "出发前请自行确认末班地铁或公交时间，或改打车。")
             }
