@@ -608,7 +608,8 @@ def main(config, conninfo):
     replaced = newer.journey_id
     store6.start_new('app-e-new2')                                   # ends `newer` with reason new_journey
     assert ops6.end(dict(client_action_id='app-e-new2', journey_id=replaced)).reason == 'id_reused'   # not a user end
-    for reused, origin in (('app-e-new', 'auto'), ('app-e-end', 'user')):
+    for reused, origin in (('app-e-new', 'auto'), ('app-e-end', 'user'), ('app-d3-1', 'user'), ('app-e-2', 'user'),
+                           ('trip-ops-e-1', 'user')):   # an end, an ops basis, a decision, a Lio proposal
         try:
             store6.start_new(reused, origin=origin)
         except Conflict:
@@ -616,6 +617,48 @@ def main(config, conninfo):
         raise AssertionError(f'start_new({reused!r}, origin={origin!r}) must be a Conflict')
     print('PASS end is idempotent and reconcilable; ensure creates one user journey; an id another entry used is '
           'id_reused or a Conflict, never a unique-key error; start_new compares the origin')
+
+    # ======================================================================= P4-f: the new chain's entry points
+    with owner_db() as clock:
+        started = clock.execute('SELECT clock_timestamp()').fetchone()[0]
+    jf = store6.read_snapshot().journey
+    saved0, preview0, version0 = ops6.prompt_file()
+    assert version0 is None and preview0 == () and '行程：还没有。' in saved0 and '人数：未知' in saved0, saved0
+    assert ops6.apply(dict(client_action_id='app-f-1', journey_id=jf.journey_id, trip_id=None, expected_version=0,
+                           ops=[dict(op='set_fact', field='party_size', value=known(2))],
+                           expected_needs_version=0)).state == 'saved'
+    key = 'trip-ops-' + '5' * 32                                         # the new chain's own write key
+    wish = [dict(op='wish_add', text='景山')]
+    pf = ops6.propose(run_id='f', n=1, message_scope='m-6', ops=wish, action_id=key)
+    assert pf.state == 'proposed' and pf.action_id == key, pf
+    assert ops6.propose(run_id='f2', n=7, message_scope='m-6', ops=wish, action_id=key).proposal_ref == pf.proposal_ref
+    reused = ops6.propose(run_id='f', n=1, message_scope='m-6', ops=[dict(op='wish_add', text='北海')], action_id=key)
+    assert reused.state == 'not_saved' and reused.reason == 'id_reused'
+    back = ops6.query(key)
+    assert back.state == 'proposed' and back.proposal_ref == pf.proposal_ref and back.diff == pf.diff
+    for bad in ('app-x', 'trip-ops-', 'trip-ops-' + 'a' * 120, 'trip-ops-a b', 7):
+        try:
+            ops6.propose(run_id='f', n=1, message_scope='m-6', ops=wish, action_id=bad)
+        except ValueError:
+            continue
+        raise AssertionError(f'action id {bad!r} must be refused')
+    saved1, preview1, _ = ops6.prompt_file()
+    assert '人数：2' in saved1 and preview1 == ('修改建议 1（基于第 0 版，等旅客确认）：', '- 想去：加「景山」'), preview1
+    assert ops6.prompt_file() == (saved1, preview1, None)                # same state, same lines
+    assert ops6.prompt_file(as_of=started) == (saved0, preview0, version0)   # the segment start: before both
+    assert '5' * 32 not in '\n'.join(saved1 + preview1) and pf.proposal_ref not in '\n'.join(saved1 + preview1)
+    with owner_db() as clock:                                            # review P3: the edges of the as_of reads
+        created = clock.execute('SELECT created_at FROM cj_journey WHERE journey_id=%s', (jf.journey_id,)).fetchone()[0]
+        recorded = clock.execute("SELECT recorded_at FROM cj_needs_revision WHERE action_id=%s",
+                                 (ops6._needs_action('app-f-1'),)).fetchone()[0]
+        now = clock.execute('SELECT clock_timestamp()').fetchone()[0]
+    import datetime as _dt
+    assert ops6.prompt_file(as_of=created - _dt.timedelta(microseconds=1)) == (('还没有进行中的出行。',), (), None)
+    assert '人数：2' in ops6.prompt_file(as_of=recorded)[0]                # recorded exactly then: already there
+    assert '人数：2' not in ops6.prompt_file(as_of=recorded - _dt.timedelta(microseconds=1))[0]
+    assert ops6.prompt_file(as_of=now) == ops6.prompt_file()             # the latest revision, not the first
+    print('PASS P4-f: propose takes the caller\'s trip-ops- key (same key same proposal, other ops id_reused, '
+          'query reconciles); prompt_file says unknown facts, lists pending proposals and reads the segment start')
 
     import journey_http_pg
     journey_http_pg.main(config, conninfo)

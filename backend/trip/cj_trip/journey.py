@@ -269,8 +269,11 @@ class JourneyStore:
                 if row[2] != origin:
                     raise Conflict('action id reused with another origin')
                 return Journey(*row)   # the same action again: the journey it started
-            cur.execute('SELECT 1 FROM cj_journey WHERE scope=%s AND %s IN (ended_action_id,device_import_action_id)',
-                        (self.scope, action_id))
+            cur.execute('SELECT 1 FROM cj_journey WHERE scope=%s AND %s IN (ended_action_id,device_import_action_id) '
+                        'UNION ALL SELECT 1 FROM cj_trip_ops_basis WHERE scope=%s AND action_id=%s '
+                        'UNION ALL SELECT 1 FROM cj_trip_ops_proposal WHERE scope=%s AND %s IN (lio_action_id,decided_action_id) '
+                        'UNION ALL SELECT 1 FROM cj_trip_receipt WHERE scope=%s AND action_id=%s',
+                        (self.scope, action_id) * 4)
             if cur.fetchone() is not None:   # another entry's id: a Conflict, not the unique-key error
                 raise Conflict('action id reused')
             current = self.active_in(cur)
@@ -477,6 +480,37 @@ def _fact_text(value):
     parts = [_fact_text(value.get(k)) for k in ('date', 'time', 'place')]
     parts = [x for x in parts if x not in ('未填', '不确定')]
     return ' '.join(parts) if parts else '未填'
+
+
+_FIXED_KINDS = {'hotel': '住宿', 'transport': '城际交通', 'appointment': '预约', 'intent': '打算'}
+_BOOKING = {'booked': '已订', 'intended': '打算订', 'cancelled': '已取消'}
+
+
+def _known(value):
+    text = _fact_text(value)
+    return '未知' if text in ('未填', '不确定') else text
+
+
+def facts_lines(fields):
+    """The trip facts (the journey's NEEDS fields) as prompt lines: arrival, departure, party size, pace and the
+    fixed items. Every missing field is written as unknown, never guessed; no item id appears. Same fields,
+    same lines."""
+    fields = fields if type(fields) is dict else {}
+    lines = [f"{name}：{_known(fields.get(key))}" for key, name in _FACT_NAMES.items()]
+    items = [item for item in fields.get('fixed_items', ()) if type(item) is dict]
+    if not items:
+        lines.append('已定的安排（住宿、城际交通等）：没看到记录')
+        return tuple(lines)
+    lines.append('已定的安排：')
+    for item in items:
+        kind = _FIXED_KINDS.get(item.get('kind'), '安排')
+        start, end = _known(item.get('start')), _known(item.get('end'))
+        when = start if start == end or end == '未知' else f'{start} 到 {end}'
+        booking = item.get('booking_status')
+        state = _BOOKING.get(booking.get('value'), '未知') if type(booking) is dict and booking.get('state') == 'known' \
+            else '是否已订未知'
+        lines.append(f"- {kind}「{item.get('description', '')}」，时间 {when}，{state}")
+    return tuple(lines)
 
 
 def diff_line(entry):

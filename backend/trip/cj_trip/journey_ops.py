@@ -37,7 +37,8 @@ import re
 import threading
 
 from .domain import Action, Proposal, packed
-from .journey import (OPS_CONFIRMED_BASIS, OPS_USER_BASIS, UNDO_BASIS, Wish, diff_line, handles, trip_id_for)
+from .journey import (OPS_CONFIRMED_BASIS, OPS_USER_BASIS, UNDO_BASIS, Wish, diff_line, facts_lines, handles,
+                      prompt_lines, trip_id_for)
 from .structured import FieldRejected, SourceRejected, _text
 from . import structured_v4
 from .trip_ops import MAX_OPS, OpRejected, apply_ops, create_document
@@ -50,6 +51,13 @@ DOMAIN = 'journey-confirmation-v1'
 WISH_OPS = frozenset({'wish_add', 'wish_remove', 'wish_to_day'})
 FACT_OPS = frozenset({'set_fact', 'fixed_item_upsert', 'fixed_item_remove'})
 FACT_FIELDS = frozenset({'arrival', 'departure', 'party_size', 'pace'})
+# (required, optional) fields of the wish ops, as trip_ops._ARGS for the Trip ops; the edit_trip schema is built
+# from both tables.
+WISH_ARGS = {
+    'wish_add': ({'op', 'text'}, {'place', 'note'}),
+    'wish_remove': ({'op', 'wish'}, set()),
+    'wish_to_day': ({'op', 'wish', 'day'}, {'after_item', 'start', 'end'}),
+}
 NEEDS_RECORD_LIMIT = 131072   # cj_needs.postgres.apply_on_cursor's cumulative record bound
 CREATE = 'create_trip'
 LIFETIME_SECONDS = 300
@@ -203,7 +211,7 @@ class JourneyOps:
                                                     ops=request['ops'], request_sha=request_sha)
             return WriteResult(action_id, 'saved', trip=committed, diff=tuple(plan.diff), needs_version=needs_version)
 
-    def propose(self, *, run_id, n, ops, message_scope, handles_as_of=None):
+    def propose(self, *, run_id, n, ops, message_scope, handles_as_of=None, action_id=None):
         """Lio's ``edit_trip``: a pending proposal; the Trip does not change. Handles (``d1.2``, ``w1``) in
         ``item``, ``after_item``, ``items`` and ``wish`` are resolved here; the model never sees ids.
 
@@ -211,8 +219,14 @@ class JourneyOps:
         handles are numbered on that snapshot. A handle whose item or wish is gone from the current journey
         gives ``stale``. Omitted: the current snapshot. A retry of the same action id is checked first and
         resolved the same way (omitted: on the snapshot at the time the proposal was stored).
+
+        ``action_id``: the caller's own idempotency id (``trip-ops-`` and up to 119 of ``A-Za-z0-9_.:-``), e.g.
+        the new chain's write key; omitted: ``trip-ops-<run_id>-<n>``. ``run_id`` is still recorded.
         """
-        action_id = f'trip-ops-{run_id}-{n}'
+        if action_id is None:
+            action_id = f'trip-ops-{run_id}-{n}'
+        elif type(action_id) is not str or not re.fullmatch(r'trip-ops-[A-Za-z0-9_.:-]{1,119}', action_id):
+            raise ValueError('Lio action ids start with trip-ops-')
         if type(n) is not int or n < 1 or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,100}', str(run_id)):
             raise ValueError('run id and a positive call number required')
         with self.repository.transaction() as cur:
@@ -399,6 +413,40 @@ class JourneyOps:
                 if cur.fetchone() is not None:   # an App end (4.4)
                     found = WriteResult(action_id, 'saved')
             return found
+
+    def prompt_file(self, *, as_of=None):
+        """Section 4 of the new chain's prompt (``TurnState.trip``): ``(saved, preview, version)``.
+
+        Read in one transaction as of ``as_of`` (the start of the chat segment, database clock; None: now), so
+        the lines stay the same for the whole segment: the Trip version, wishes and pending proposals then
+        (:meth:`JourneyStore.snapshot_in`) and the trip facts of the NEEDS revision recorded by then. Unknown
+        facts are written as unknown; no internal id appears. ``version`` is the Trip version or None.
+        """
+        with self.repository.transaction() as cur:
+            journey = self.store.active_in(cur)
+            if journey is not None and as_of is not None:
+                cur.execute('SELECT %s::timestamptz < created_at FROM cj_journey WHERE scope=%s AND journey_id=%s',
+                            (as_of, self.scope, journey.journey_id))
+                if cur.fetchone()[0]:
+                    journey = None
+            if journey is None:
+                saved, preview = prompt_lines(None)
+                return saved, preview, None
+            snapshot = self.store.snapshot_in(cur, journey, as_of)
+            fields = self._needs_at(cur, journey, as_of)
+        saved, preview = prompt_lines(snapshot, facts_lines(fields))
+        return saved, preview, snapshot.trip.version if snapshot.trip is not None else None
+
+    def _needs_at(self, cur, journey, as_of):
+        """The journey's NEEDS fields as recorded at ``as_of`` (None: now); {} without a NEEDS scope or record."""
+        if as_of is None:
+            return self._needs(cur, journey)[1]
+        if self.needs_scope is None:
+            return {}
+        cur.execute('SELECT content FROM cj_needs_revision WHERE scope=%s AND needs_id=%s AND recorded_at<=%s '
+                    'ORDER BY version DESC LIMIT 1', (self.needs_scope, journey.needs_id, as_of))
+        row = cur.fetchone()
+        return json.loads(bytes(row[0])) if row else {}
 
     def view(self):
         """``GET /v1/journey`` (JOURNEY@1 2): the active journey, read in one transaction."""
@@ -653,7 +701,8 @@ class JourneyOps:
                 plan.diff.extend(created.diff)
                 continue
             if kind == 'wish_add':
-                if not {'op', 'text'} <= set(op) <= {'op', 'text', 'place', 'note'}:
+                need, extra = WISH_ARGS[kind]
+                if not need <= set(op) <= need | extra:
                     raise Refused('invalid', index, 'exact wish_add fields required')
                 text = _optional_text(op['text'], 200, index, 'text')
                 if text is None:
@@ -671,8 +720,8 @@ class JourneyOps:
                                          after=dict(wish=wish_id, text=text, day=None)))
                 continue
             if kind in ('wish_remove', 'wish_to_day'):
-                allowed = {'op', 'wish'} if kind == 'wish_remove' else {'op', 'wish', 'day', 'after_item', 'start', 'end'}
-                if not {'op', 'wish'} | ({'day'} if kind == 'wish_to_day' else set()) <= set(op) <= allowed:
+                need, extra = WISH_ARGS[kind]
+                if not need <= set(op) <= need | extra:
                     raise Refused('invalid', index, f'exact {kind} fields required')
                 wish = present.pop(op['wish'], None) if type(op['wish']) is str else None
                 if wish is None:
