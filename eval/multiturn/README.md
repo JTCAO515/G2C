@@ -218,19 +218,19 @@ uv run --locked python -B -m eval.multiturn labels gate --pair <pair.json> --cal
 [attempt_checks.summarize](attempt_checks.py) 只读已有的脱敏 `harness.turn` 检查投影。可直接使用按轮提取的脱敏列表（如本地私有 PG 复验的 `checks.json`）。每轮只保留 `outcome` 和按执行顺序排列的 `attempts[].checks[]`，检查仅含 `key`、`passed`、`codes`、可选的 `mode`。不要传入回答、引句、完整追踪、账号或个人信息。函数只返回汇总，不调用评委或写入追踪。
 
 ```python
-import json
 from pathlib import Path
-from eval.multiturn.attempt_checks import PUBLIC, summarize
+from eval.multiturn.attempt_checks import PUBLIC, read_projection, summarize
 
 # 仅示范 #3164 已核对的第一轮对照。两稿均启用全部公开检查，只有一项有独立标注。
-notes = json.loads(Path('checks.json').read_text())[:1]
+notes = read_projection(Path('checks.json'))[:1]
 plan = [(0, [PUBLIC, PUBLIC])]
 gold = [(0, 1, 'write_claims', 'fail'), (0, 2, 'write_claims', 'pass')]
 report = summarize(enumerate(notes), expected=plan, labels=gold)
 ```
 
+- 用 `read_projection` 读取原始投影文件，任意层级的重复 JSON 字段都会被拒绝。默认 JSON 解码可能覆盖前值，传入字典后无法再发现这种重复。
 - 按已有轮次键关联数据、计划和标注。有本地回归轮次键时可用 `(dialogue, rep, session, turn)`。只有已核实相同顺序和批次的完整列表才能按位置关联。内容相同的两轮仍可有不同标注，不能按内容去重。重复轮次、检查或标注，未计划项、截断或无法对齐的稿数都会报错。计划中缺整轮或缺某项记录计入 `missing`，不能据此推断关闭原因。计划不经过模型检查的轮次给空列表。
-- `expected` 每轮列出各稿独立计划的公开检查集合，可用 `PUBLIC` 减去该组事先禁用的检查。`labels` 按轮次、稿序（从 1 开始）、检查键给出独立判定，`pass` 表示应放行，`fail` 表示应命中。没有判定就省略。不能用运行结果、重答或最终答复反推。三项隐私检查只计合计条数，不按名称、顺序或差集推断类别，不提供这些项的标注。
+- `expected` 每轮列出各稿独立计划的公开检查集合，可用 `PUBLIC` 减去该组事先禁用的检查。`labels` 按轮次、稿序（从 1 开始）、检查键给出独立判定，`pass` 表示应放行，`fail` 表示应命中。没有判定就省略。不能用运行结果、重答或最终答复反推。三项隐私检查只计合计条数，不按名称、顺序或差集推断类别，不提供这些项的标注。每稿内可见键不能重复。受保护项的可见键只接受 `observe` 通过记录。脱敏后的 `[health]` 可重复、可省略模式。命中和异常均只保留占位码，不区分原因。
 - `first`、`retry`、`all` 分列首稿、所有重答和合计。每个比率的 `n` 是分子、`d` 是分母，无分母时 `rate` 为 null。单项触发率为命中数除以有效执行数。`enforce` 和 `observe` 各自汇总公开项，按检查次数计算。误报率以应放行为分母，漏报率以应命中为分母。观察项只报告告警，不计拦截。
 - `drafts` 每稿只计一次。所有计划强制项都有效时才统计拦截率。评估误拦、漏放还要求强制项全部有适用标注，全部应放行却被拦是误拦，至少一项应拦却放行是漏放。缺失、检查异常、无标注和不适用分列，不计作判对。结果只描述有证据的草稿，不能外推旅客最终看到的答案。
 
