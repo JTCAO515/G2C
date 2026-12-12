@@ -144,7 +144,8 @@ class WorkerModel:
         # tool while no city is confirmed.
         chunks = run.worker._registered_stream(run.binding, key, 'model.tool_turn', ModelInput(
             messages, request.system, run.worker.provider, native_reply, final_answer=not request.allow_tools,
-            turn_profile=self.profile, lio_answer=True, national=True, confirmed_destination=True, **named))
+            turn_profile=self.profile, lio_answer=True, national=True, confirmed_destination=True,
+            harness_place_labels=True, **named))
         text, called = [], False
         try:
             with closing(chunks):
