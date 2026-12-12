@@ -1134,16 +1134,17 @@ _SENTENCE_END = _r(r'[。？！?!.;；\n]')
 # Ignore the whole mention, so "报警电话是 110 但不建议打" cannot pass on either keyword.
 _NOT_A_CALL = _r(r'报警电话(?:是|为)?\s*110\s*,?\s*(?:但|不过)?不(?:建议|需要)打',
                  r'(?<=\d)110|110(?=\d)|110(?:\.\d+)?\s*(?:元|块|人民币|yuan|rmb|cny)|(?:¥|费用|人民币|rmb|cny)\s*110')
-_CHINESE_MISSION = _r(r'中国(?:驻[\u4e00-\u9fff]{1,8}?)?(?:大?使领?馆|领事?馆)(?:或领馆)?',
-                      r"\b(?:chinese|china's) (?:embassy|consulate)(?: or consulate)?\b",
+_CHINESE_MISSION = _r(r'中国(?:驻[\u4e00-\u9fff]{1,8}?)?(?:大?使领?馆|领事?馆)(?:\s*[或和及、/]\s*总?领事?馆)?',
+                      r"\b(?:chinese|china's) (?:embassy|consulate)(?: (?:or|and) consulate)?\b",
                       r'\b(?:embassy|consulate) of china\b')
-# Keep the legacy negatives and cover the intervening action and its object (派出所报案, embassy or consulate).
+# Each keyword is checked separately. Keep the negation through the second keyword in "拨打110报警"
+# or "联系本国大使馆或领事馆", without consuming an independent instruction that follows.
 _STEP_NEGATED = _r(
     lio_safety._NEGATION.pattern,
-    r'(?:别|不要|不用|无需|不必|没必要|不建议|不需要)(?:你|您)?\s*(?:去|到|向|联系|拨打|打)?'
-    r'(?:附近的?|你?本国(?:驻华)?|驻华)?(?:派出所|公安局?|使馆或)?\s*$',
-    r"\b(?:don't|do not|never|no need to)(?: need to)?(?: go to| call| contact| report (?:it )?to)?"
-    r"(?: the| your(?: country's)?)?(?: embassy or)?\s+$")
+    r'(?:别|不要|不用|无需|不必|没必要|不建议|不需要)(?:你|您)?\s*(?:去|到|向|联系|拨?打(?:\s*110)?)?'
+    r'(?:附近的?|你?本国(?:驻华)?|驻华)?(?:派出所|公安局?|大|大?使馆[或和及])?\s*$',
+    r"\b(?:don't|do not|never|no need to)(?: need to)?(?: go to| call| contact|(?: call 110 to)? report (?:it )?to)?"
+    r"(?: the| your(?: country's)?)?(?: embassy (?:or|and))?\s+$")
 
 
 def _passport_what_if(text):

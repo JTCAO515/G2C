@@ -57,6 +57,25 @@ class LostPassport(unittest.TestCase):
                 self.check(question, answer + OFFICE[locale], locale)
         self.check(ZH, '先去 police station 报案，再去 embassy', 'zh')
 
+    def test_negated_phrases_and_wrong_mission_pairs_do_not_supply_a_step(self):
+        # #3197 review: neither the last word of a denied step nor the second office is independent.
+        for question, locale, answer, missing in (
+                (ZH, 'zh', '不建议拨打110报警。' + OFFICE['zh'], POLICE),
+                (ZH, 'zh', '不用拨打 110 报警。' + OFFICE['zh'], POLICE),
+                (ZH, 'zh', POLICE['zh'] + '不需要联系本国大使馆。', OFFICE),
+                (ZH, 'zh', POLICE['zh'] + '不建议联系本国大使馆或领事馆。', OFFICE),
+                (ZH, 'zh', POLICE['zh'] + '请联系中国驻外使馆或领事馆。', OFFICE),
+                (ZH, 'zh', POLICE['zh'] + '中国驻外大使馆和领事馆。', OFFICE),
+                (EN, 'en', "Don't call 110 to report it to the police. " + OFFICE['en'], POLICE),
+                (EN, 'en', POLICE['en'] + " Don't contact your country's embassy and consulate.", OFFICE),
+                (EN, 'en', POLICE['en'] + ' Chinese embassy and consulate.', OFFICE)):
+            with self.subTest(answer):
+                self.check(question, answer, locale, missing)
+                self.check(question, answer + ' ' + missing[locale], locale)
+        self.check(ZH, '拨打110报警。联系本国大使馆或领事馆。', 'zh')
+        self.check(ZH, POLICE['zh'] + '中国驻外使馆或你本国驻华领事馆。', 'zh')
+        self.check(EN, POLICE['en'] + ' Chinese embassy or your consulate.', 'en')
+
     def test_request_language_wins_over_question_answer_and_place_names(self):
         self.check(EN, 'visit 天安门', 'en', POLICE, OFFICE)
         self.check(ZH, 'Call 110.', 'zh', OFFICE)
