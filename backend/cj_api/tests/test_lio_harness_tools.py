@@ -320,6 +320,25 @@ class WhenItCannot(unittest.TestCase):
                                 table=dict(TABLE, **{'tool.place': dict(NO_PLACE, outcome=outcome)}))
                 self.assertNotIn('next_step', json.loads(result.content))
 
+    def test_only_mismatched_details_and_routes_get_the_new_guidance(self):
+        for name, target in [('place_detail', 'place details'), ('place_route', 'route')]:
+            for outcome in ('binding_mismatch', 'stale', 'unsupported'):
+                with self.subTest(tool=name, outcome=outcome):
+                    data = dict(NO_PLACE, outcome=outcome)
+                    result, worker = one(name, tools.EXAMPLES[name], table={'tool.place': data})
+                    self.assertTrue(result.ok)  # The registered call returned an outcome.
+                    self.assertEqual([op[1] for op in worker.operations], ['tool.place'])
+                    body = json.loads(result.content)
+                    row, = body['results']
+                    self.assertEqual(row['result']['outcome'], outcome)
+                    if outcome == 'binding_mismatch':
+                        self.assertIn('could not verify the ' + target, body['next_step'])
+                        self.assertIn('Do not invent', body['next_step'])
+                        self.assertIn('cite this result as confirmation', body['next_step'])
+                        self.assertIn('Do not repeat the same call', body['next_step'])
+                    else:
+                        self.assertNotIn('next_step', body)
+
     def test_arguments_the_codec_refuses_still_show_a_correct_call(self):
         # Fits the definition but not the route codec: a coordinate that is not "longitude,latitude".
         result, worker = one('place_route', dict(tools.EXAMPLES['place_route'], origin_coordinate='121.49'))

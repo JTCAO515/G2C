@@ -357,7 +357,7 @@
   {
    "id": "place_search.no_results",
    "ok": true,
-   "content": "{\"next_step\":\"Nothing matched this call of place_search. Try once more with a shorter or more common keyword (the place name alone, without district or street), or answer without it and say you could not find the place.\",\"results\":[{\"index\":0,\"name\":\"place_search\",\"result\":{\"outcome\":\"no_results\",\"places\":[],\"query\":{},\"routes\":[],\"source\":{\"observed_at\":\"2026-12-10T08:00:00+08:00\",\"title\":\"Amap\",\"url\":null}},\"tool\":\"place\"}]}",
+   "content": "{\"next_step\":\"Nothing matched this call of place_search. Say you could not find the place. Try a different, shorter or more common keyword only if another tool call is available and it would help.\",\"results\":[{\"index\":0,\"name\":\"place_search\",\"result\":{\"outcome\":\"no_results\",\"places\":[],\"query\":{},\"routes\":[],\"source\":{\"observed_at\":\"2026-12-10T08:00:00+08:00\",\"title\":\"Amap\",\"url\":null}},\"tool\":\"place\"}]}",
    "sources": [
     {
      "key": "tool.0.0",
@@ -532,7 +532,7 @@
   {
    "id": "place_route.codec_refuses",
    "ok": false,
-   "content": "place_route was not run: its arguments could not be used for this lookup. Send the call again with exactly the fields its definition lists, for example place_route({\"origin_provider_id\": \"Yu Garden (1)\", \"origin_coordinate\": \"121.492156,31.227252\", \"origin_coordinate_role\": \"entrance\", \"destination_provider_id\": \"The Bund (2)\", \"destination_coordinate\": \"121.490317,31.240018\", \"destination_coordinate_role\": \"poi_center\", \"mode\": \"walking\"}) (copy the labels and matching coordinates from this turn’s place results).",
+   "content": "place_route was not run: its arguments could not be used for this lookup. Answer from what you have and say what you could not verify. Correct the arguments only if another tool call is available and the values are known. If coordinates conflict for the same place and point role, do not retry or switch labels. Say the route is unverified and do not invent a route, distance or time. For the argument format only, see place_route({\"origin_provider_id\": \"Yu Garden (1)\", \"origin_coordinate\": \"121.492156,31.227252\", \"origin_coordinate_role\": \"entrance\", \"destination_provider_id\": \"The Bund (2)\", \"destination_coordinate\": \"121.490317,31.240018\", \"destination_coordinate_role\": \"poi_center\", \"mode\": \"walking\"}) (copy the labels and matching coordinates from this turn’s place results).",
    "sources": [],
    "events": [],
    "operations": []

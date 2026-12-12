@@ -41,11 +41,12 @@ _PLACE_FAILED = frozenset(('rate_limited', 'provider_error', 'unknown', 'invalid
 
 
 def _next_step(tool, name, data):
-    """What to tell the model after a lookup that returned no usable result, or None when there is a result or the
-    result already says why there is none (binding_mismatch, stale, unsupported)."""
+    """Return guidance for an unusable lookup, leaving other results and outcomes unchanged."""
     if name == 'place':
         if data['outcome'] == 'no_results':
             return tools.no_results(tool)
+        if data['outcome'] == 'binding_mismatch':
+            return tools.BINDING_MISMATCH.get(tool)
         return tools.upstream_failed(tool) if data['outcome'] in _PLACE_FAILED else None
     if not data[{'weather': 'forecasts', 'fact': 'excerpts', 'visitor_fact': 'entries'}[name]]:
         return tools.no_results(tool)
