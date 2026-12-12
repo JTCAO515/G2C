@@ -59,3 +59,18 @@ test('multi-turn checks keep legacy required points across replies and grade exp
   assert.equal(checks.find((check) => check.id === 'uses_context')?.turn, 2);
   assert.equal(checks.filter((check) => check.id === 'app_markup').length, 1);
 });
+
+test('Chinese day markers cover all fourteen days accepted by the importer', () => {
+  const days = '一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四'.split(' ');
+  const plan = days.map((day) => '第' + day + '天：上午游园，下午逛街。');
+  const check = (lines: string[]) => runChecks('planning', 'zh', { days: 14 }, lines.join('\n'));
+  assert.equal(passed(check(plan), 'every_day'), true);
+  assert.equal(passed(check(plan), 'day_periods'), true);
+  assert.equal(passed(check(plan.filter((_, i) => i !== 11)), 'every_day'), false);
+});
+
+test('a weekday ending in day does not count as an itinerary day marker', () => {
+  const check = (plan: string) => passed(runChecks('planning', 'en', { days: 1 }, plan), 'every_day');
+  assert.equal(check('Monday 1 June, morning and afternoon.'), false);
+  assert.equal(check('**Day 1**: morning and afternoon.'), true);
+});

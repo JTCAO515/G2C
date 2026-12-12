@@ -55,6 +55,18 @@ class AnswerQualityTests(unittest.TestCase):
         row = check_answer(self.cases['plan-chengdu-followup-zh'], GOOD_CHENGDU)
         self.assertTrue(row['passed'], row)
 
+    def test_day_markers_include_two_digit_chinese_days_but_not_weekdays(self):
+        case = dict(id='long', scenario='planning', locale='zh', days=14)
+        days = '一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四'.split()
+        plan = [f'第{day}天：上午游园，下午逛街。' for day in days]
+        checks = check_answer(case, '\n'.join(plan))['checks']
+        self.assertTrue(checks['every_day'])
+        self.assertTrue(checks['day_periods'])
+        self.assertFalse(check_answer(case, '\n'.join(plan[:-1]))['checks']['every_day'])
+        english = dict(case, locale='en', days=1)
+        self.assertFalse(check_answer(english, 'Monday 1 June')['checks']['every_day'])
+        self.assertTrue(check_answer(english, '**Day 1**: walk')['checks']['every_day'])
+
     def test_template_opening_fails_outside_greeting(self):
         row = check_answer(self.cases['followup-hangzhou-zh'], BEFORE_TEMPLATE)
         self.assertFalse(row['checks']['no_template'])
