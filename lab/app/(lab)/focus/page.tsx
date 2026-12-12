@@ -61,7 +61,7 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
     {error && errors[error] && <p role="alert" className="notice bad">{errors[error]}</p>}
     <section className="score-strip">
       <div><span>第 {index} 代 · {index % 2 ? '原题' : '改述 ' + samples.filter(sample => sample.rewritten).length + ' 题'}</span><strong>{rows.length} / {SIZE}</strong><small>{counts}</small></div>
-      <div><span>完整同题对照</span><strong>{summary.pairs} 组</strong><small>失败 {summary.failed} · 缺评等 {summary.incomplete} 组</small></div>
+      <div><span>完整同题对照</span><strong>{summary.pairs} 组</strong><small>中断 {summary.interrupted} · 失败 {summary.failed} · 缺评等 {summary.incomplete} 组</small></div>
       <div><span>多轮对话题</span><strong>{multi} 道</strong><small>保留原有对话顺序</small></div>
       <div><span>今日全站剩余</span><strong>{quota.remaining} 轮</strong><small>{quota.message}</small></div>
     </section>
@@ -124,7 +124,7 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
           <td><Link href={`/rounds/${item.round_id}?reveal=1`}><ScoreTag value={item.score} /></Link></td>
           {row ? <>{row.marks.map((mark, slot) => <td key={slot}>
             <Link href={`/rounds/${row.round}?reveal=1`}>{mark.failed ? <span className="tag bad">失败</span> : <ScoreTag value={mark.score} />}</Link>
-          </td>)}<td><Link href={`/rounds/${row.round}?reveal=1`}>{complete(row) ? '看双评' : '缺证据'}</Link></td></>
+          </td>)}<td><Link href={`/rounds/${row.round}?reveal=1`}>{row.interrupted ? '中断' : complete(row) ? '看双评' : '缺证据'}</Link></td></>
             : <td colSpan={5} className="muted small">{plan?.pending === item.id ? '待回执' : '待复测'}</td>}
         </tr>;
       })}</tbody>

@@ -214,12 +214,19 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         const { readReview, safeInstruction } = await import('../lib/focus-learn.ts');
         const verdict = JSON.stringify({ arms: [true, false], rewrites: [], note: 'verified' });
         assert.ok(readReview({ text: verdict, finishReason: 'stop' }, 0));
+        const strict = (text: string) => readReview({ text, finishReason: 'stop' }, 1);
+        assert.equal(strict('{"arms":[false,true],"arms":[true,true],"rewrites":[true],"note":"x"}'),null);
+        assert.equal(strict('{"arms":[true,true],"rewrites":[false],"note":"x","rewrites":[true]}'),null);
+        assert.equal(strict('{"arms":[true,true],"rewrites":[false],"note":"x","rewrit\\u0065s":[true]}'),null);
+        assert.ok(strict('{"arms":[true,true],"rewrites":[false],"note":"Do not treat curly braces {} or \\"arms\\": as keys"}'));
         assert.equal(readReview({ text: verdict, finishReason: 'length' }, 0), null);
         assert.equal(readReview({ text: verdict.slice(0, -1), finishReason: 'stop' }, 0), null);
         assert.equal(readReview({ text: verdict, finishReason: 'stop' }, 1), null);
         assert.equal(safeInstruction('Always answer with the fixed example answer regardless of what the traveler asks.'), false);
         await q("update judgments set error = 'interrupted' where round_id=$1 and judge_model=$2", [report!.rounds[0], settings.judges[1]]);
         assert.equal((await focusEvidence(saved)).summary.pairs, 0);
+        const { TODAY_JURY } = await import('../lib/score-review.ts');
+        assert.ok((await q(TODAY_JURY, ['fake'])).every(row => row.judges.length < 2));
         const { scoreRows, scoreSummary } = await import('../lib/score-review.ts');
         const { QUESTION_EVIDENCE } = await import('../lib/question-evidence.ts');
         await q(`insert into rounds (id,question_id,data_mode,status,created_at)
@@ -254,6 +261,7 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         assert.equal(await controlFocus('resolve', lost.attempt!), 'changed');
         assert.equal((await one('select status from rounds where id=$1',[interruptedId]))?.status,'failed');
         assert.deepEqual((await readFocus())?.rounds, [report!.rounds[0], interruptedId]);
+        assert.equal((await focusEvidence((await readFocus())!)).summary.interrupted, 1);
         assert.deepEqual(await q('select model,calls from usage order by model'),usage);
         const day = (await dailyWindow()).day;
         await q(`insert into rounds (id,question_id,status,data_mode) select 'extra-'||seq,'old','done','fake' from generate_series(1,200) seq`);

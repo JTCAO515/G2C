@@ -10,6 +10,7 @@ export const TODAY_JURY = `with scored as (
   join answer_scores s on s.answer_id = a.id and s.overall is not null
     and s.dims ?& array[${Object.keys(JURY_WEIGHTS).map(key => `'${key}'`).join(', ')}]
   where r.data_mode = $1 and r.status = 'done' and ${ORIGINAL_WORDING} and ${TODAY}
+    and not exists (select 1 from judgments j where j.round_id = r.id and j.judge_model = s.judge_model and j.error is not null)
     and a.error is null and btrim(a.final_text) <> '' and a.composite is not null
   group by a.id, a.composite
 )

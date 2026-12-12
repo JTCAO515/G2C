@@ -72,9 +72,9 @@ export function selectSamples(candidates: Candidate[]): Sample[] {
 }
 
 export type Mark = { failed?: boolean; score: number | null; accuracy: number | null; red: boolean; injected: number; latency: number | null; dims: Record<string, number> };
-export type Observation = { question: string; round: string; marks: Mark[] };
+export type Observation = { interrupted?: boolean; question: string; round: string; marks: Mark[] };
 export function complete(row: Observation) {
-  return row.marks.length === FOCUS_ARMS.length + 1 && row.marks.every(mark => mark.score !== null && mark.accuracy !== null);
+  return !row.interrupted && row.marks.length === FOCUS_ARMS.length + 1 && row.marks.every(mark => mark.score !== null && mark.accuracy !== null);
 }
 
 export function mean(values: number[]) {
@@ -106,8 +106,9 @@ export function summarize(samples: Sample[], rows: Observation[], arms: Arm[]) {
       accuracy, accuracyDrops, highDrops, red, interval, wins: gains.filter(gain => gain > 0).length, eligible };
   });
   const best = results.filter(result => result.eligible).sort((left, right) => right.gain! - left.gain!)[0];
-  const failed = rows.filter(row => row.marks.some(mark => mark.failed)).length;
-  return { failed, incomplete: rows.length - paired.length - failed, pairs: paired.length, distinct: groups.length, results, best: best?.title ?? null };
+  const interrupted = rows.filter(row => row.interrupted).length;
+  const failed = rows.filter(row => !row.interrupted && row.marks.some(mark => mark.failed)).length;
+  return { interrupted, failed, incomplete: rows.length - paired.length - failed - interrupted, pairs: paired.length, distinct: groups.length, results, best: best?.title ?? null };
 }
 
 const refinements: Record<string, [string, string, string]> = {
@@ -147,9 +148,10 @@ export function wording(sample: Sample) {
 export function sameConstraints(source: string[], rewrite: unknown): rewrite is string[] {
   if (!Array.isArray(rewrite) || rewrite.length !== source.length) return false;
   const numbers = (text: string) => text.match(/\d+(?:[.:/-]\d+)*/g)?.join('|') ?? '';
+  const negatives = (text: string) => (text.match(/\b(?:not|no|never|without|cannot|unable|non)\b|n['’]t\b|不|没|无|禁止|未|别/gi) ?? []).length;
   return rewrite.some((turn, index) => turn !== source[index]) && rewrite.every((turn, index) =>
     typeof turn === 'string' && turn.trim() && turn.length < source[index].length * 2 + 80 &&
-    numbers(turn) === numbers(source[index]) && !/https?:|[<>]|ignore (all|previous)/i.test(turn));
+    numbers(turn) === numbers(source[index]) && negatives(turn) === negatives(source[index]) && !/https?:|[<>]|ignore (all|previous)/i.test(turn));
 }
 
 export function scenarioResults(samples: Sample[], rows: Observation[], arms: Arm[]) {

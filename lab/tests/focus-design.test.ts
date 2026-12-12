@@ -20,6 +20,8 @@ test('locks 35 weak, 10 frequent, 5 strong without duplicating or inventing case
   assert.ok(samples.some(sample => sample.score === 40));
   assert.ok(selectSamples(candidates.slice(0,70)).length < 50);
   assert.equal(selectSamples([candidates[0], { ...candidates[0], id: 'duplicate' }]).length, 1);
+  assert.equal(sameConstraints(['I cannot pay cash for train 1'], ['I can pay cash for train 1']), false);
+  assert.equal(sameConstraints(['我不能用现金'], ['我能用现金']), false);
   assert.equal(sameConstraints(['2 days'], ['3 days']), false);
   assert.equal(sameConstraints(['2 days'], ['Can I stay 2 days?']), true);
   assert.equal(sameConstraints(['2 days','follow up'], ['2 days']), false);

@@ -146,6 +146,8 @@ async function changeFocusState(intent: string, expected: string) {
 export async function observations(plan: Focus): Promise<Observation[]> {
   if (!plan.rounds.length) return [];
   const ids = [LIVE_ID, ...plan.arms.map(arm => arm.id)];
+  const interrupted = new Set((await q<{ id: string }>(
+    "select id from rounds where id=any($1::text[]) and data_mode=$2 and status='failed'", [plan.rounds, plan.mode])).map(row => row.id));
   const rows = await q<{ round_id: string; question_id: string; contestant_id: string; score: number | null; red: boolean; failed: boolean;
     injected: number; latency: number | null; dims: Record<string, number> | null }>(
     `select r.id round_id, r.question_id, a.contestant_id, a.latency_ms latency, a.error is not null as failed,
@@ -176,7 +178,7 @@ export async function observations(plan: Focus): Promise<Observation[]> {
       return { failed: row?.failed ?? false, score: complete ? row.score : null, accuracy: dims.accuracy ?? null, dims,
         injected: row?.injected ?? 0, red: !!row?.red, latency: row?.latency ?? null };
     });
-    return { question, round, marks };
+    return { question, round, marks, interrupted: interrupted.has(round) };
   });
 }
 

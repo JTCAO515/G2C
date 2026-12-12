@@ -12,6 +12,17 @@ export type LearningReceipts = { draft?: Receipt; review?: Receipt };
 function readObject(receipt: Receipt, expected: string) {
   if (receipt.finishReason !== expected) return null;
   try {
+    const keys: Set<string>[] = [];
+    for (const token of receipt.text.matchAll(/("(?:\\[\s\S]|[^"\\])*")(\s*:)?|[{}]/g)) {
+      if (token[0] === '{') keys.push(new Set());
+      else if (token[0] === '}') keys.pop();
+      else if (token[2]) {
+        const name: string = JSON.parse(token[1]);
+        const object = keys.at(-1);
+        if (!object || object.has(name)) return null;
+        object.add(name);
+      }
+    }
     const parsed = JSON.parse(receipt.text);
     return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
   } catch (error) {
