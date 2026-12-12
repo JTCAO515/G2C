@@ -1,5 +1,6 @@
 """#2643: a removal request is another possible source of the deleted preference."""
 from hashlib import sha256
+from itertools import combinations, permutations
 import unittest
 from unittest.mock import patch
 
@@ -33,6 +34,7 @@ class RemovalMentions(unittest.TestCase):
             ('我喜欢慢节奏。', '删除我爱慢节奏旅行的记录。'),
             ('I prefer slow-paced trips.', 'Please clear your memory of my slow-paced trips.'),
             ('I prefer slow-paced trips.', 'Clear out any memory of my slow-paced trips.'),
+            ('I prefer slow-paced trips.', 'My request is clear your memory of slow-paced trips and quiet hotels.'),
             ('I prefer slow-paced trips.', 'Forget slow-paced trips and remove the museum from my route.'),
             ('I prefer slow-paced trips.', 'Clear the memories about my quiet hotels and slow-paced trips.'),
             ('I prefer slow-paced trips.', 'Please clear all my slow-pace preferences.'),
@@ -68,6 +70,44 @@ class RemovalMentions(unittest.TestCase):
                                  ({'m1'}, {'m2'}, {'m1', 'm2', 'm3', 'm4'}))
                 self.assertEqual(mask.read_mask(db, binding(conversation='c2'), refs(*rows[2:])).withheld,
                                  {'m3', 'm4'})
+
+    def test_target_order_does_not_change_the_mask_for_any_subset_of_erased_sources(self):
+        # The fourth item is never requested. Its erasure alone must not hide a known, disjoint list.
+        sources = [turn(1, 'I prefer slow-paced trips.'), turn(2, 'I prefer quiet hotels.'),
+                   turn(3, 'I enjoy museums.'), turn(4, 'I prefer budget-friendly trips.')]
+        for objects, pattern, joiner in (
+            (('slow-paced trips', 'quiet hotels', 'museums'), 'Please forget my {} completely.', ' and '),
+            (('慢节奏', '安静的酒店', '博物馆'), '请把{}都删掉，谢谢。', '和'),
+        ):
+            for count in (2, 3):
+                for order in permutations(objects[:count]):
+                    instruction = pattern.format(joiner.join(order))
+                    rows = [*sources, turn(5, instruction), turn(6, 'Where next?'),
+                            turn(7, 'How far?'), turn(8, 'What else?')]
+                    records = {(A, row.mid): [seen()] for row in rows}
+                    records[A, 'm6'] = [seen('m5')]
+                    records[A, 'm7'] = [seen(replies=['m6'])]
+                    for size in range(len(sources) + 1):
+                        for erased in combinations(sources, size):
+                            with self.subTest(instruction=instruction, erased=[row.mid for row in erased]):
+                                db = AccountDb(rows, fenced=erased, records=records)
+                                result = mask.read_mask(db, binding(), refs(*rows))
+                                dropped = {row.mid for row in erased}
+                                hit = any(row in erased for row in sources[:count])
+                                self.assertEqual(result.dropped, dropped)
+                                self.assertEqual(result.masked, {'m5'} if hit else set())
+                                self.assertEqual(result.withheld, dropped | ({'m5', 'm6', 'm7'} if hit else set()))
+
+    def test_partially_recognised_list_cannot_establish_that_the_erased_slot_is_absent(self):
+        for instruction in ('Forget my quiet hotels and taking it easy.',
+                            'Forget taking it easy and my quiet hotels.',
+                            '请把安静的酒店和慢慢玩都删掉。', '请把慢慢玩和安静的酒店都删掉。',
+                            'Clear my preferences for quiet hotels and taking it easy.'):
+            with self.subTest(instruction=instruction):
+                rows = [turn(1, 'I prefer slow-paced trips.'), turn(2, instruction), turn(3, 'Any tips?')]
+                db = AccountDb(rows, fenced=rows[:1], records={(A, 'm2'): [seen()], (A, 'm3'): [seen('m2')]})
+                result = mask.read_mask(db, binding(), refs(*rows))
+                self.assertEqual((result.masked, result.withheld), ({'m2'}, {'m1', 'm2', 'm3'}))
 
     def test_no_unrelated_message_or_other_account_is_masked(self):
         rows = [turn(1, 'I prefer slow-paced trips.'), turn(2, 'Delete my quiet hotels preference.'),
@@ -106,6 +146,7 @@ class RemovalMentions(unittest.TestCase):
                       'Please do not delete my slow-pace preference.',
                       'Please never clear my memory of slow-paced trips.',
                       '请不要把慢节奏删掉。', '请别删除我的慢节奏偏好。',
+                      'Clear skies and quiet hotels are my preferences.',
                       'My preference is clear weather and quiet hotels.'):
             with self.subTest(other=other):
                 rows = [turn(1, 'I prefer slow-paced trips.'), turn(2, other),

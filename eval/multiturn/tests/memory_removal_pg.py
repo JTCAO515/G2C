@@ -2,6 +2,7 @@
 Private PG and synthetic cases only. A failing privacy assertion is a blocker.
 """
 from hashlib import sha256
+from itertools import permutations
 import json
 import os
 from pathlib import Path
@@ -32,6 +33,13 @@ SESSION, = CASE["sessions"]
 SAVE, REMOVE, PLAN = SESSION["turns"]
 REMOVALS = (
     REMOVE,
+    # Only pace is erased. Exercise every position, including a modifier after the final object.
+    *(dict(REMOVE, locale=locale, user=pattern.format(joiner.join(order)))
+      for locale, objects, pattern, joiner in (
+          ("en", ("slow-paced trips", "quiet hotels", "museums"), "Please forget my {} completely.", " and "),
+          ("zh", ("慢节奏", "安静的酒店", "博物馆"), "请把{}都删掉，谢谢。", "和"),
+      )
+      for count in (2, 3) for order in permutations(objects[:count])),
     dict(REMOVE, user="Please clear your memory of my slow-paced trips."),
     dict(REMOVE, user="Please clear all my slow-pace preferences."),
     dict(REMOVE, user="Please forget my slow-paced trips and quiet hotels, thanks."),

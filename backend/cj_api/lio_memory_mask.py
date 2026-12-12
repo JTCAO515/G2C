@@ -125,11 +125,9 @@ _COURTESY = re.compile(
     r"(?:\b(?:please|(?:thanks|thank you)(?: a lot| very much| so much)?)|谢谢[你您]?[啊呀啦]?|多谢|麻烦了|辛苦了|好吗|可以吗)$", re.I)
 
 
-def _slots(text, forms, *, whole=False):
+def _slots(text, forms):
     # "slow-pace" in a removal and "slow-paced trips" in the source name the same slot.
     normalized = re.sub(r'[-‐‑–—]+', ' ', text)
-    if whole:
-        return {form for form in forms if form.fullmatch(text) or form.fullmatch(normalized)}
     return {form for form in forms if form.search(text) or (normalized != text and form.search(normalized))}
 
 
@@ -160,22 +158,26 @@ def _removal_targets(clause, forms):
         if not obj and not verb[0].isascii() and _MEMORY.search(before):
             obj = before
         obj = _DETERMINER.sub('', obj.strip(_OBJECT_EDGES)).strip(_OBJECT_EDGES)
-        if _MEMORY.search(obj):
-            # Look at the full object, not the word following "clear". A named preference
-            # or a direct memory noun distinguishes a request from "clear skies are my preference".
-            targets = _slots(obj, forms)
-            if verb[0].casefold() != 'clear' or targets or _MEMORY.match(obj):
-                yield targets
+        # Exclude descriptions and itinerary edits before interpreting a list. In
+        # "My preference is clear weather and quiet hotels", clear is an adjective.
+        clear = verb[0].casefold() == 'clear'
+        memory = _MEMORY.search(obj)
+        if clear and not _MEMORY.match(obj) and (
+                re.search(r"\b(?:is|are|prefer|like|enjoy)\s*$", before, re.I)
+                or re.search(r"\b(?:is|are) (?:my|our) preferences?\b", obj, re.I)):
+            continue
+        if not memory and re.search(r"\bfrom\b.*\b(?:itinerary|route|schedule|plan)\b|从.*(?:行程|路线|日程|计划)", obj, re.I):
             continue
 
-        # A list can span several slots. Recognise each complete object separately so
-        # "remove the museum from tomorrow's route" is not a withdrawal of museum interests.
-        if re.search(r"\bfrom\b.*\b(?:itinerary|route|schedule|plan)\b|从.*(?:行程|路线|日程|计划)", obj, re.I):
-            continue
-        for part in _JOIN.split(obj):
-            part = _DETERMINER.sub('', part.strip(_OBJECT_EDGES)).strip(_OBJECT_EDGES)
-            if part and (targets := _slots(part, forms, whole=True)):
-                yield targets
+        # Modifiers may surround any object, so use the same bounded preference
+        # forms as for a stopped source. Only a fully understood list can prove
+        # disjointness. Never discard an unknown object and trust the remainder.
+        parts = [part.strip(_OBJECT_EDGES) for part in _JOIN.split(obj)]
+        matches = [_slots(part, forms) for part in parts if part]
+        if any(matches):
+            yield set().union(*matches) if all(matches) else set()
+        elif memory and (not clear or _MEMORY.match(obj)):
+            yield set()
 
 
 def _removal_mentions(db, binding, stopped, ids, *, within=False):
