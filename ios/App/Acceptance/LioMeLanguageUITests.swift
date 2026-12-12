@@ -14,7 +14,22 @@ final class LioMeLanguageUITests: XCTestCase {
             XCTAssertTrue(me.waitForExistence(timeout: 12))
             me.tap()
             let picker = app.buttons["lio.language"]
-            for _ in 0..<10 where !picker.exists || !picker.isHittable { app.swipeUp() }
+            // At AX5 the menu can report hittable while still below the floating tab bar.
+            let navigation = app.navigationBars.firstMatch
+            let tabs = app.tabBars.firstMatch
+            for _ in 0..<10 {
+                if picker.exists {
+                    let row = picker.frame
+                    if row.minY < navigation.frame.maxY {
+                        app.swipeDown()
+                        continue
+                    }
+                    if row.maxY <= tabs.frame.minY && picker.isHittable { break }
+                }
+                app.swipeUp()
+            }
+            XCTAssertGreaterThanOrEqual(picker.frame.minY, navigation.frame.maxY)
+            XCTAssertLessThanOrEqual(picker.frame.maxY, tabs.frame.minY)
             XCTAssertTrue(picker.isHittable)
             XCTAssertTrue(picker.label.contains("Language"), picker.debugDescription)
             XCTAssertEqual(picker.value as? String, "English")
