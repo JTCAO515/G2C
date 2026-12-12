@@ -95,3 +95,129 @@ class BookingMask(TestCase):
             self.assertIn('m1', mask.read_mask(db, binding(), refs(*rows), timeline=True).masked)
         db = AccountDb(rows, fenced=[rows[-1], turn(4, 'Unknown', conversation='c2')])
         self.assertIn('m1', mask.read_mask(db, binding(), refs(*rows)).masked)
+
+    def test_missing_current_source_preserves_the_original_mask_and_quotes(self):
+        class MissingCurrent(AccountDb):
+            def _rows(self, sql, params):
+                rows = super()._rows(sql, params)
+                if 'UNION ALL SELECT NULL::jsonb' in sql:
+                    self_scope, check_scope = params
+                    assert self_scope == check_scope == A
+                    return [*rows, (None,)]
+                return rows
+
+        rows = [turn(1, 'I prefer boutique hotels.'), turn(2, 'Remove my booking at the quiet hotel.'),
+                turn(3, 'Where?'), turn(4, 'Next?')]
+        for status in ('disabled', 'withdrawn'):
+            db = MissingCurrent(rows, items={(A, 'hotel'): status}, origins=[(A, 'hotel', rows[:1])],
+                                records={(A, 'm2'): [seen()], (A, 'm3'): [seen('m2')],
+                                         (A, 'm4'): [seen(replies=['m3'])]})
+            result = mask.read_mask(db, binding(), refs(*rows), timeline=True)
+            self.assertEqual(result.masked, {'m1', 'm2'})
+            self.assertEqual(result.withheld, {'m1', 'm2', 'm3', 'm4'})
+
+
+def check_edit_pg():
+    """Run this file directly for the signed, offline PG17 regression (#2643, R3199)."""
+    import json
+    from pathlib import Path
+    import sys
+    import tempfile
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from eval.multiturn.tests.memory_removal_pg import CASE, SESSION, SAVE, Fixture, EVAL_SUBJECT_TOKEN, assemble
+
+    def exercise(rep, locale, source, value, booking, operation):
+        handle = chain.open(CASE, rep, folder)
+        headers = chain._headers(handle)
+
+        def send(mid, text, reply):
+            chain.fixture_reply = lambda *_: reply
+            turn = dict(id=mid, user=text, locale=locale if mid in ('m1', 'm2') else 'en')
+            result = chain.send(handle, SESSION, turn)
+            assert result.status == 'completed' and result.answer and not result.error
+            return result
+
+        def read():
+            result = chain.api.get('/v3/memories', params={'limit': 100}, headers=headers)
+            assert result.status_code == 200
+            row, = result.json()['items']
+            return row
+
+        def change(row, action, status, **extra):
+            command = row['command']
+            data = dict(version='MEMORY-management.2', action_id='act-' + action, operation=action,
+                        item_id=command['item_id'], expected_version=row['version'],
+                        expected_source_version=command['source_version'], **extra)
+            route = '/v2/memory-management-actions'
+            if action == 'withdraw':
+                route = '/v2/memory-withdrawal-actions'
+                data.update(version='MEMORY-STOP-USE@2', source_id=command['source_id'])
+            response = chain.api.post(route, headers=headers, content=json.dumps(data).encode())
+            assert response.status_code == 200
+            current = read()
+            assert current['status'] == status and current['version'] == response.json()['receipt']['version']
+            return current
+
+        saved = send('m1', source, 'Review this choice.')
+        assert chain.apply(handle, SAVE['ops'][0], saved)['detail'] == 'remembered'
+        initial = read()
+        assert initial['status'] == 'active' and initial['command']['slot'] == 'lodging.style'
+        current = initial
+        if operation != 'unedited':
+            current = change(initial, 'edit', 'active', context=None, text=value)
+            assert current['command']['text'] == value
+            assert current['command']['source_id'] != initial['command']['source_id']
+        quote = 'A quiet hotel would suit you.'
+        echo = 'Choose a room away from the street.'
+        assert send('m2', booking, quote).answer == quote
+        assert send('m3', 'Any other ideas?', echo).answer == echo
+        before = json.dumps(chain.current['bodies'], ensure_ascii=False)
+        assert booking in before and quote in before
+        current = change(current, 'pause', 'disabled')
+        if operation == 'withdraw':
+            current = change(current, 'withdraw', 'withdrawn')
+        if operation != 'unedited':
+            assert current['command']['text'] == value
+
+        captured = []
+
+        def capture(*args):
+            context = assemble(*args)
+            captured.append({s.number: s.text for s in context.sections})
+            return context
+
+        question = 'How can I reach the train station?'
+        with patch('cj_api.lio_harness.turn.assemble', capture):
+            send('m4', question, 'Use the metro.')
+        sections, = captured
+        assert tuple(sections) == ('1', '2', '3', '4', '5a', '5', '6', '7')
+        wire = json.dumps(chain.current['bodies'], ensure_ascii=False)
+        assert question in wire
+        for part in (wire, sections['5']):
+            assert (booking in part) == (operation == 'unedited') and 'Any other ideas?' in part
+        for part in [wire, *sections.values()]:
+            assert all(secret not in part for secret in (source, quote, echo))
+            if operation != 'unedited':
+                assert value.casefold() not in part.casefold()
+        print('PASS signed booking', locale, operation, flush=True)
+
+    cases = [(lang, source, value, booking, operation) for lang, source, value, booking in (
+        ('en', 'I prefer boutique hotels.', 'quiet hotel', 'Please remove my reservation at the quiet hotel.'),
+        ('zh', '我喜欢精品酒店。', '安静的酒店', '请取消我在安静的酒店的预订。'))
+        for operation in ('pause', 'withdraw', 'unedited')]
+    chain = Fixture('main-default', mode='fixture')
+    chain.profile['env'] = dict(CJ_LIO_DIALOGUE_HISTORY='1', CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=EVAL_SUBJECT_TOKEN,
+        CJ_LIO_HARNESS='1', CJ_LIO_HARNESS_SUBJECTS_JSON=EVAL_SUBJECT_TOKEN, CJ_LIO_MEMORY_MASK='on',
+        CJ_LIO_MEMORY_COMMANDS='on', CJ_LIO_MEMORY_GUARD='on', CJ_LIO_MEMORY_EXTRACT_GATE='1',
+        CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON=EVAL_SUBJECT_TOKEN)
+    with tempfile.TemporaryDirectory() as folder:
+        try:
+            chain.prepare([CASE], len(cases), folder)
+            for rep, case in enumerate(cases, 1):
+                exercise(rep, *case)
+        finally:
+            chain.finish()
+
+
+if __name__ == '__main__':
+    check_edit_pg()

@@ -316,13 +316,25 @@ def read_mask(database, binding, refs, *, timeline=False):
                     (digest,)).fetchall()}
                 active = {item_digest(row[0]) for row in db.execute(
                     "SELECT item_id FROM cj_memory_item WHERE scope=%s AND status='active'", (scope,)).fetchall()}
+                # Edits replace item.source_id but keep the earlier history rows. Keep
+                # masking every old origin. A NULL row (origin_refs is NOT NULL) means
+                # at least one current source cannot be traced back to a message.
                 origin_refs = []
+                current_sources_linked = True
                 for (values,) in db.execute(
                         "SELECT o.origin_refs FROM cj_memory_history_origin o JOIN cj_memory_item i USING(scope,item_id) "
-                        "WHERE o.scope=%s AND i.status IN ('disabled','withdrawn')", (scope,)).fetchall():
+                        "WHERE o.scope=%s AND i.status IN ('disabled','withdrawn') "
+                        "UNION ALL SELECT NULL::jsonb WHERE EXISTS ("
+                        "SELECT 1 FROM cj_memory_item i WHERE i.scope=%s AND i.status IN ('disabled','withdrawn') "
+                        "AND NOT EXISTS (SELECT 1 FROM cj_memory_history_origin h WHERE h.scope=i.scope "
+                        "AND h.item_id=i.item_id AND h.source_id=i.source_id))", (scope, scope)).fetchall():
                     values = json.loads(values) if type(values) is str else values
+                    if not values:
+                        current_sources_linked = False
+                        continue
                     for ref in values:
                         if type(ref) is not dict or type(ref.get('message_id')) is not str:
+                            current_sources_linked = False
                             continue
                         # Checked here, inside the read: a reference missing one is unreadable (None), never a
                         # KeyError further on (review of #3023, nit 2).
@@ -368,7 +380,7 @@ def read_mask(database, binding, refs, *, timeline=False):
     dropped = frozenset(ref['message_id'] for ref in refs if ref_digest(ref) in fenced)
     # Keep every previous cutoff below. Only the extra match on the booking
     # text goes away; actual origins, erasure drops and reply evidence still apply.
-    origins.update(mentions - bookings)
+    origins.update(mentions - bookings if current_sources_linked else mentions)
     masked = frozenset(mid for mid in ids if mid in origins) - dropped
     stopped_originals = origins | erased | dropped
     # The cutoffs of the rule before records: per conversation, the first sequence of a stopped origin or erased
