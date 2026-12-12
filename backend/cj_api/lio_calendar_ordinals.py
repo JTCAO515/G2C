@@ -27,14 +27,26 @@ _EN_PAIR = re.compile(
 # These qualify a day but must not hide an operator on either side of it.
 _CLOCK = r'(?:[01]?\d|2[0-3])(?:[:：][0-5]\d(?!\d)|\s*[ap]\.?m\b\.?|[点时時])'
 _CLOCK_SPAN = rf'{_CLOCK}(?:\s*(?:{_DASH}|[~～〜]|到|至|\bto\b)\s*{_CLOCK})?'
+_CLAUSE_CLOCK = re.compile(
+    rf'\b\d{{1,2}}\s*-\s*\d{{1,2}}\s*[ap]\.?m\b|{_CLOCK_SPAN}|[{_NUMERAL}]{{1,3}}[点时時](?:钟|半)?', re.I)
 _DAYPART = (r'(?:凌晨|早晨|早上|上午|中午|下午|傍晚|晚上|夜间|晚间|清晨|午后'
             r'|\b(?:morning|noon|afternoon|evening|night|midnight)\b)')
 # Accept a whole date slot: [event label] [time] [on] DAY(S) [daypart]
 # [clock] [event]. Never strip arbitrary prose from around a numeral.
 # Only the transition into event prose belongs here. The caller separately
 # verifies the actual event, participants, clock values and source quotes.
-_ZH_EVENT = r'(?:酒店|机场|车站|博物馆|火车站)?(?:集合|会议|会面|预订|预约|门票|航班|火车|接送|早餐|午餐|晚餐)'
+_ZH_VENUE = r'(?:酒店|机场|车站|博物馆|火车站)'
+_ZH_ACTIVITY = r'(?:集合|会议|会面|预订|预约|门票|航班|火车|接送|早餐|午餐|晚餐)'
+_ZH_EVENT = rf'{_ZH_VENUE}?{_ZH_ACTIVITY}'
 _EN_EVENT = rf'(?:{EN_FIXED_EVENT}|hotel stay)\b'
+# Only an independently named event or a separate outing can change the
+# subject of a following clause. Unrecognised prose cannot clear a conflict.
+_SEPARATE_ACTIVITY = re.compile(
+    rf'(?:我们?\s*)?(?:在\S+{_ZH_ACTIVITY}|(?:去\s*)?{_ZH_VENUE}(?:{_ZH_ACTIVITY}|(?=安排|定在|在|$))'
+    r'|(?:参观|游览|逛|前往)\s*\S+)'
+    r'|(?:is\s+for\s+)?(?:(?:the|my|our|a|an)\s+)?(?:hotel|airport|museum|train|flight)'
+    rf'(?=\s+{_EN_EVENT}|\s+is\s+on\b|$)'
+    r'|(?:(?:I|we)\s+)?(?:go\s+to|visit|tour)\s+\S+', re.I)
 _LEAD = re.compile(
     rf'(?:(?:{_ZH_EVENT}|{_EN_EVENT})[\s,:，：]*)?'
     rf'(?:{_CLOCK_SPAN}\s*{_DASH}?\s*)?'
@@ -66,9 +78,19 @@ def mentions_day(text):
     return _DAY.search(text) is not None
 
 
-def without_day_mentions(text):
-    """For detecting detached date clauses only. This grants no day or write authority."""
-    return re.sub(_DAY_UNIT, ' ', _DAY.sub(' ', text), flags=re.I)
+def fixed_clause_scope(text, date_patterns):
+    """Identify date evidence and independent subjects, never a replacement date."""
+    # Mask complete clock ranges first. Otherwise 09:00-10:00 could look like
+    # a calendar date, or its dash could conceal a separate activity.
+    clean = _CLAUSE_CLOCK.sub(' ', text)
+    remainder = clean
+    for pattern in date_patterns:
+        remainder = pattern.sub(' ', remainder)
+    remainder = re.sub(_DAY_UNIT, ' ', _DAY.sub(' ', remainder), flags=re.I)
+    action = remainder.strip(_EDGE)
+    action = action[_TIME_TAIL.match(action).end():].lstrip(_EDGE)
+    subject = _SEPARATE_ACTIVITY.match(action)
+    return clean != remainder, subject[0] if subject else None
 
 
 def _ordinal(match):

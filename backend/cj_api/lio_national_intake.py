@@ -537,48 +537,44 @@ SEPARATE_FIXED_OWNER=re.compile(
     r'|\s+(?:also\s+)?(?:has|have)\s+(?:another|a\s+separate))\s+',re.I)
 FIXED_OWNER_SHIFT=re.compile(r'但|不过|而|\b(?:while|although|yet)\b',re.I)
 
-_FIXED_SENTENCES = re.compile(r'[。!?！？;；\n]|\.(?=\s|$)')
-_FIXED_CLAUSES = re.compile(r'[,，]|\b(?:and|but|then)\b|然后|但是', re.I)
+_FIXED_SENTENCES = re.compile(r'[。!?！？\n]|\.(?=\s|$)')
+_FIXED_CLAUSES = re.compile(r'[,;、—]|\s+[–-]\s+|\b(?:and|but|then)\b|然后|但是', re.I)
 _DATE_CHANGE = re.compile(r'日期|改期|另一天|隔天|\b(?:date|reschedul\w*|another day)\b', re.I)
-# Commas may separate an event from its day ("Day 3, hotel meetup") or
-# separate two activities. Only a date fragment can cross that boundary.
-_DATE_MODIFIERS = re.compile(
-    r'(?:(?:更正|改为|改在|改到|改成|移到|换到|倒数|大约|在|不是|上午|下午|晚上)'
-    r'|\b(?:correction|on|not|to|around|morning|afternoon|evening|instead)\b|[\s:：])*', re.I)
 
 
-def _date_clause(text):
-    """Return whether a clause names a date and whether it is just a date phrase."""
-    from .lio_calendar_ordinals import without_day_mentions
-    # Clocks such as 09:00-10:00 must not look like a month and day.
-    clean = re.sub(r'\d{1,2}:\d\d|\b\d{1,2}\s*-\s*\d{1,2}\s*[ap]\.?m\b', ' ', text, flags=re.I)
-    remainder = clean
-    for pattern in (LITERAL_DATE, _MONTH_DAY, _RELATIVE_DAY, _WEEK_SOURCE, _BARE_WEEK, _HOLIDAY, _DATE_CHANGE):
-        remainder = pattern.sub(' ', remainder)
-    remainder = without_day_mentions(remainder)
-    dated = clean != remainder
-    return dated, dated and _DATE_MODIFIERS.fullmatch(remainder) is not None
+def _activity_date_statement(text, label, *, inherited=False):
+    """A pause does not change the subject. A date may precede or follow its event."""
+    from .lio_calendar_ordinals import fixed_clause_scope
 
-
-def _activity_date_statement(text, label):
-    """The same named activity and a date must belong to the same assertion."""
     def key(value):
         return re.sub(r'[\s‐‑–—-]+', '', value.casefold())
+
     label = unicodedata.normalize('NFKC', label)
     name = key(label)
+    dates = (LITERAL_DATE, _MONTH_DAY, _RELATIVE_DAY, _WEEK_SOURCE, _BARE_WEEK, _HOLIDAY, _DATE_CHANGE)
+    named = dated = False
     for sentence in _FIXED_SENTENCES.split(unicodedata.normalize('NFKC', text)):
-        clauses = [part.strip() for part in _FIXED_CLAUSES.split(sentence) if part.strip()]
-        for i, clause in enumerate(clauses):
-            if name not in key(clause):
+        for part in _FIXED_CLAUSES.split(sentence):
+            clause = part.strip()
+            if not clause:
                 continue
+            mentions = name in key(clause)
+            has_date, subject = fixed_clause_scope(clause, dates)
             at = clause.casefold().find(label.casefold())
-            if (at >= 0 and SEPARATE_FIXED_OWNER.fullmatch(clause[:at])
-                    and not FIXED_OWNER_SHIFT.search(clause[at:])):
+            separate_owner = (at >= 0 and SEPARATE_FIXED_OWNER.fullmatch(clause[:at])
+                              and not FIXED_OWNER_SHIFT.search(clause[at:]))
+            # A venue that is part of the current event name is not by
+            # itself evidence of a different event.
+            if separate_owner or (not mentions and subject and key(subject) not in name):
+                named = dated = inherited = False
                 continue
-            if _date_clause(clause)[0]:
+            named |= mentions
+            dated |= has_date
+            if (named or inherited) and dated:
                 return True
-            if any(_date_clause(clauses[j])[1] for j in (i-1, i+1) if 0 <= j < len(clauses)):
-                return True
+        # Only the unfinished part of a cited sentence inherits the old subject.
+        # A new message must name the event for itself.
+        inherited = False
     return False
 
 
@@ -598,7 +594,8 @@ def fixed_date_superseded(label, references, turns):
         index = ref['source_index']
         original = turns[index].text
         tail = original[original.index(quote) + len(quote):]
-        if _activity_date_statement(tail, label):
+        continues = label in quote and not _FIXED_SENTENCES.search(quote.rstrip()[-1:])
+        if _activity_date_statement(tail, label, inherited=continues):
             return True
         if any(_activity_date_statement(turn.text, label) for turn in turns[index+1:]):
             return True
