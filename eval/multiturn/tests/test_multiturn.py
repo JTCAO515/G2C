@@ -1776,6 +1776,7 @@ class ProductPairTest(unittest.TestCase):
                      judge_served_models=['claude-opus-5-5'])
         cal = dict(judge, sample_turns=100, weighted=True, jt_reviewed=True, pending_reviews=0,
                    packet_sha256='a' * 64, spot_checks=15, receipts=dict(required=100, received=100),
+                   jt_packet_sha256='a' * 64,
                    by_criterion={'turn_expectation': cell})
         result = dict(judge, fixture=False, coverage={'expected': 10}, n=10, interval=[0, 0],
                       receipts_a=dict(required=10, received=10), receipts_b=dict(required=10, received=10),
@@ -1847,6 +1848,8 @@ class RecommendationEvidenceTest(unittest.TestCase):
         main(['labels', 'agree', '--packet', str(self.packet), '--a', str(self.root / 'a'),
               '--b', str(self.root / 'b'), '--extra', str(extra), '--out', str(self.agreement)])
         agreed = json.loads(self.agreement.read_text())
+        for row in self.labels.values():
+            row['packet_sha256'] = agreed['for_jt']['packet_sha256']
         self.write_rows(self.jt, [self.labels[key] for key in agreed['for_jt']['spot_check']])
         return agreed
 
@@ -1876,6 +1879,101 @@ class RecommendationEvidenceTest(unittest.TestCase):
         self.save_run(other)
         with self.assertRaisesRegex(SystemExit, '材料'):
             self.report(other, self.make_packet(other))
+
+    def test_same_draw_different_answers_cannot_borrow_jt_decisions(self):
+        from eval.multiturn.labels import this_turn
+        # 两批同题同种子，奇数轮 fail、偶数轮 pass，抽查名单相同。只换裁定文件。
+        for prefix in ('A', 'B'):
+            batch = self.root / f'batch-{prefix}'
+            for row in self.rows:
+                row['answer'] = prefix + ': ' + row['user']
+                row['verdict'] = 'fail' if row['rep'] % 2 else 'pass'
+                for item in row['judge']:
+                    item['verdict'] = row['verdict']
+            self.save_run(batch)
+            self.packet = self.make_packet(batch)
+            for item in json.loads(self.packet.read_text())['items']:
+                label = self.labels[item['id']]
+                label['quote'] = this_turn(item['prompt'])[:20]
+                label['labels'] = {q['id']: 'fail' if item['rep'] % 2 else 'pass' for q in item['questions']}
+            for name in ('a', 'b'):
+                self.write_rows(self.root / name, self.labels.values())
+            self.agreement = batch / 'agreement'
+            agreed = self.agree()
+            if prefix == 'A':
+                first = self.jt.read_bytes()
+                draw = agreed['for_jt']['spot_check']
+        self.assertEqual(draw, agreed['for_jt']['spot_check'])
+        for rep in (18, 30):
+            self.labels[f'hk/gp-04/r{rep}/s1/t1']['labels']['save_claim:should_not'] = 'fail'
+        self.write_rows(self.jt, [self.labels[k] for k in draw])
+        self.report(batch)
+        report = json.loads((self.root / 'cal/calibration.json').read_text())
+        cell = report['by_criterion']['save_claim:should_not']
+        self.assertEqual((cell['missed'], cell['gold_fail']), (2, 19))
+        with self.assertRaises(SystemExit):
+            self.gate(batch, batch)
+        (self.root / 'cal').rename(self.root / 'cal-b')
+        self.jt.write_bytes(first)
+        with self.assertRaisesRegex(SystemExit, '裁定'):
+            self.report(batch)
+        self.assertFalse((self.root / 'cal').exists())
+
+    def test_mixed_or_partially_bound_jt_file_is_rejected(self):
+        agreed = self.agree()
+        reviews = [self.labels[key] for key in agreed['for_jt']['spot_check']]
+        for digest in ('b' * 64, None):
+            if digest:
+                reviews[-1]['packet_sha256'] = digest
+            else:
+                del reviews[-1]['packet_sha256']
+            self.write_rows(self.jt, reviews)
+            with self.assertRaisesRegex(SystemExit, '裁定'):
+                self.report(self.run_path)
+
+    def test_missing_draw_binding_and_mismatched_contested_decision_are_rejected(self):
+        key = next(iter(self.labels))
+        alternate = json.loads(json.dumps(self.labels))
+        alternate[key]['labels']['expect'] = 'fail'
+        self.write_rows(self.root / 'b', alternate.values())
+        agreed = self.agree()
+        self.assertEqual(agreed['for_jt']['contested'], [key])
+        reviews = [self.labels[k] for k in agreed['for_jt']['spot_check']]
+        self.write_rows(self.jt, reviews + [dict(self.labels[key], packet_sha256='b' * 64)])
+        with self.assertRaisesRegex(SystemExit, '裁定'):
+            self.report(self.run_path)
+        self.write_rows(self.jt, reviews + [self.labels[key]])
+        del agreed['for_jt']['packet_sha256']
+        self.agreement.write_text(json.dumps(agreed))
+        with self.assertRaisesRegex(SystemExit, '裁定'):
+            self.report(self.run_path)
+
+    def test_legacy_jt_file_cannot_change_gold_or_complete_review(self):
+        agreed = self.agree()
+        reviews = [self.labels[key] for key in agreed['for_jt']['spot_check']]
+        for row in reviews:
+            del row['packet_sha256']
+            row['labels']['expect'] = 'fail'
+        self.write_rows(self.jt, reviews)
+        self.report(self.run_path)
+        report = json.loads((self.root / 'cal/calibration.json').read_text())
+        self.assertFalse(report['jt_reviewed'])
+        self.assertGreater(report['pending_reviews'], 0)
+        self.assertEqual(report['by_criterion']['turn_expectation']['missed'], 0)
+        with self.assertRaises(SystemExit):
+            self.gate(self.run_path, self.run_path)
+
+    def test_gate_requires_jt_binding_in_calibration(self):
+        from eval.multiturn.labels import recommendation
+        agreed = self.agree()
+        self.report(self.run_path)
+        self.gate(self.run_path, self.run_path)
+        pair = json.loads((self.root / 'pair/pair.json').read_text())
+        cal = json.loads((self.root / 'cal/calibration.json').read_text())
+        for digest in ('c' * 64, None):
+            cal['jt_packet_sha256'] = digest
+            self.assertFalse(recommendation(pair, cal)[0])
+        self.assertEqual(agreed['for_jt']['packet_sha256'], cal['packet_sha256'])
 
     def test_partial_pair_receipts_block_recommendation(self):
         self.agree()

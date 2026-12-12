@@ -420,6 +420,8 @@ def report_markdown(result):
         lines.append(f"| {name} | {c['gold_fail']} | {c['missed']} | {rate(c['miss_rate'], c['miss_interval'])} | "
                      f"{c['gold_pass']} | {c['false_alarm']} | {rate(c['false_rate'], c['false_interval'])} | "
                      f"{c['not_applicable']} | {c['judge_missing']} | {c.get('standing') or standing(name, c)[0]} |")
+    if result.get('unbound_decisions'):
+        lines += ['', f"旧裁定有 {result['unbound_decisions']} 轮未绑定材料，均未应用。仅供分析，不能推荐。"]
     if 'receipts' in result:
         receipt = result['receipts']
         lines += ['', f"本次对照 {result['sample_turns']} 轮，评委回执 {receipt['received']}/{receipt['required']}。"
@@ -494,6 +496,8 @@ def recommendation(pair_result, calibration):
         reasons.append('校准回执范围未覆盖抽样轮')
     if not re.fullmatch(r'[0-9a-f]{64}', calibration.get('packet_sha256') or ''):
         reasons.append('校准未绑定盲标材料')
+    if calibration.get('jt_packet_sha256') != calibration.get('packet_sha256') or calibration.get('unbound_decisions'):
+        reasons.append('JT 裁定未绑定本批校准材料')
     if calibration.get('spot_checks', 0) < EXTRA_FOR_JT:
         reasons.append(f'一致轮抽查不足 {EXTRA_FOR_JT} 轮')
     if not calibration.get('weighted') or not 100 <= calibration.get('sample_turns', 0) <= 200:

@@ -565,6 +565,7 @@ def command_labels(args):
         b = lab.check_labels(made, _read_rows(Path(args.b)), args.b)
         result = lab.agree(a, b, extra=args.extra, seed=made['seed'])
         result.update(a=args.a, b=args.b, packet=str(Path(args.packet).resolve()), packet_sha256=packet_sha256)
+        result['for_jt']['packet_sha256'] = packet_sha256
         _write_new(args.out, json.dumps(result, ensure_ascii=False, indent=1))
         print(json.dumps({k: result[k] for k in ('criteria', 'agreed', 'kappa')} |
                          {'for_jt': len(result['for_jt']['contested']) + len(result['for_jt']['spot_check'])},
@@ -575,6 +576,13 @@ def command_labels(args):
             raise SystemExit('标注未绑定此份盲标材料，请用原材料重新执行 agree')
         spot_checks = lab.review_sample(made, agreed)
         decisions = _read_rows(Path(args.jt)) if args.jt else []
+        # 旧裁定无法证明对应哪份回答。保留未裁定分析，不覆盖金标，也不抵扣待核判据。
+        unbound = 0
+        if decisions and all('packet_sha256' not in row for row in decisions):
+            unbound, decisions = len(decisions), []
+        if decisions and (agreed['for_jt'].get('packet_sha256') != packet_sha256
+                          or any(row.get('packet_sha256') != packet_sha256 for row in decisions)):
+            raise SystemExit('JT 裁定或抽查名单与本批盲标材料不一致或缺少绑定，拒绝整份裁定')
         pending = lab.pending_reviews(agreed, decisions)
         gold = lab.apply_jt(agreed['gold'], decisions)
         if len(args.run) != 1:
@@ -597,13 +605,16 @@ def command_labels(args):
                 raise SystemExit(f'评委结果缺少标注时的回答或回答不一致：{key}')
             sample.append(row)
         result = lab.report(gold, name, rows, meta.get('judge'), made['weights'])
-        result.update(jt_reviewed=spot_checks >= lab.EXTRA_FOR_JT and not pending, pending_reviews=pending,
+        result.update(jt_reviewed=bool(decisions) and spot_checks >= lab.EXTRA_FOR_JT and not pending,
+                      jt_packet_sha256=decisions[0]['packet_sha256'] if decisions else None,
+                      unbound_decisions=unbound, pending_reviews=pending,
                       spot_checks=spot_checks, packet_sha256=packet_sha256, sample_turns=len(sample),
                       receipts=lab.receipts(sample, meta.get('judge_served_models') or []),
                       judge_wire_model=meta.get('judge_wire_model'), judge_served_models=meta.get('judge_served_models'))
         _write_new(Path(args.out) / 'calibration.json', json.dumps(result, ensure_ascii=False, indent=1))
         _write_new(Path(args.out) / 'calibration.md', lab.report_markdown(result))
-        print(json.dumps(dict(judge=result['judge'], criteria=len(result['by_criterion'])), ensure_ascii=False))
+        print(json.dumps(dict(judge=result['judge'], criteria=len(result['by_criterion']),
+                              jt_reviewed=result['jt_reviewed'], unbound_decisions=unbound), ensure_ascii=False))
     elif args.action == 'gate':
         ok, reasons = lab.recommendation(_read_json(Path(args.pair).read_bytes()),
                                          _read_json(Path(args.calibration).read_bytes()))
@@ -675,7 +686,7 @@ def main(argv=None):
     lb.add_argument('--a', help='agree：标注员 A 的文件')
     lb.add_argument('--b', help='agree：标注员 B 的文件')
     lb.add_argument('--agreement', help='report：agree 的输出')
-    lb.add_argument('--jt', help='report：JT 的裁定文件（可选；没有就只用两人一致的金标）')
+    lb.add_argument('--jt', help='report：JT 裁定 JSONL，每行带原材料 packet_sha256；缺绑定的旧文件只出未裁定分析')
     lb.add_argument('--pair', help='gate：pair 子命令的 pair.json')
     lb.add_argument('--calibration', help='gate：report 输出的 calibration.json')
     lb.add_argument('--out', help='packet、agree：输出文件；report：输出目录')
