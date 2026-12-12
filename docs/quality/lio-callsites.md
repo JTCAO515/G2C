@@ -8,7 +8,7 @@
 - 所有出口 id 和步骤名的字符串常量，形如 `model.*`、`memory.*`、`lio.*`；
 - 同时出现模型主机地址或 openai 客户端、以及 HTTP 客户端的模块。
 
-这样，新加一个出口、新加一个有固定步骤名的调用、或新加一个直连模块，都会让测试失败。测试防不住两种情况：在已有出口下动态拼出步骤名，以及完全不出现主机地址的调用。新增这两种调用时要手动在本表加一行，审查时也要查。`lab/`（TS）、`spikes/`、`perf/`、`scripts/` 不在扫描范围：它们是实验、压测和夹具，不是产品链路。其中 `lab/lib/decision/classifiers.ts` 可以作为大类判断的对照。
+这样，新加一个出口、新加一个有固定步骤名的调用、或新加一个直连模块，都会让测试失败。复用已有出口和步骤名的不同调用者、动态拼出的步骤名、未出现主机地址的调用，仍要逐项人工核对。`lab/`（TS）、`spikes/`、`perf/`、`scripts/` 不在扫描范围。第 2 节另按 [worker 装配](../../scripts/run_worker.py) 核对实际调用者。其中 `lab/lib/decision/classifiers.ts` 可以作为大类判断的对照。
 
 ## 0. 定稿（2026-12-10）
 
@@ -19,9 +19,10 @@
 | Lio 回答（1、1a，新链路 `answer`） | 名单内账号 DeepSeek Flash，low；其余千问，关 | **维持**：DeepSeek Flash，low | 4.1：low、high、max 三档没有可信差异，high、max 更慢更贵 | 现状即定稿，不改配置。意图表 `intents.2` 各行默认 low，实际发送条件见第 1 节 |
 | 记忆摘候选（11） | 千问，关 | **建议改** DeepSeek Flash，high | 4.2：主组正确、格式失败、3 次全对三项都是最好；与 low、max 差距小。off 能写成候选的次数相同且更快更便宜，但主组正确少 8 次、格式失败多 18 次。新链路先写入回答，再抽取，RUN 完成后发布候选。未单测旅客等待时长 | **未实现，当前代码仍走千问。** 见下面的前提 |
 | 轻量分类（新链路 `route`） | 不调模型 | 不定 | 没有评测 | 路由接口留了 `classify` 端口，worker 里没有接，现在全靠规则 |
-| 意图收集、讨论、探索、行程管线、行程草案、局部修改（2、4、6–10、12） | 千问，关 | 维持，P4 重做时用同一套办法再定 | 没有评测 | DeepSeek 路径不支持 strict schema 和 `response_format`，换模型要改代码 |
+| 意图收集、讨论、探索、行程管线、行程草案（2、4、6–10） | 千问，关 | 维持，P4 重做时用同一套办法再定 | 没有评测 | DeepSeek 路径不支持 strict schema 和 `response_format`，换模型要改代码 |
+| 局部修改（12） | worker 编辑分支只接本地替身 | 保留原选型记录，真实调用待核 | 原表列千问，当前装配未证实 | 仍缺真实对比 |
 | 旧北京版意图收集、任务理解（3、5） | 千问，关 | 清退，不评 | 计划由规则和 `route` 取代 | 仍有注册，随旧链路清退 |
-| 评测内部（13、14、19–21）、M3 后台记忆（15） | 各自现状 | 不评 | 不在旅客链路上 | — |
+| 评测内部（13、14、19–21）、本地替身（1b–1d、10a–10d、15、15a） | 各自现状 | 不评 | 不在旅客链路上 | — |
 | 路书、点餐、翻译（16–18） | 各自现状 | 不重选 | 插件，不属于 Lio 主链路 | — |
 
 记忆摘候选要落地，先要：
@@ -37,7 +38,7 @@
 
 ## 1. 总规则：谁决定用哪个模型
 
-- 供应商由 `CJ_MODEL_PROVIDER` 决定（`dashscope` 或 `deepseek`，不设即 `dashscope`），安装在 `backend/cj_api/real_services.py`。
+- 真实模型出口的供应商由 `CJ_MODEL_PROVIDER` 决定（`dashscope` 或 `deepseek`，不设即 `dashscope`），安装在 `backend/cj_api/real_services.py`。
 - 设为 `deepseek` 时，只有档位是 `MODEL-TOOL-TURN-STREAM@2` 的调用交给 DeepSeek Flash，其余仍走千问 `qwen3.8-flash`（`backend/agent/cj_agent/provider.py` 的 `supplier_for`、`invoke`）。STREAM@2 只给名单内账号，实际名单以部署读回为准。
 - DeepSeek 路径拒绝 `response_format`、强制 `tool_choice` 和 strict 函数。所以要把结构化调用搬到 DeepSeek，得改代码，不能只改开关。
 - 思考档：
@@ -63,13 +64,15 @@
 
 ## 2. 调用点
 
-“输入”一栏写的是系统提示词的来源，以及用户侧送进模型的内容。提示词常量都在所列文件里。
+“输入”一栏写的是系统提示词的来源，以及用户侧送进模型的内容。同名出口按调用者和装配区分。[run_worker.py](../../scripts/run_worker.py) 的命令行要求 `--real` 与 `--tools-profile real-m4` 同时指定，显式 `--draft-profile` 与工具配置互斥。程序内的 `run_once` 还可为真实服务的规划账号设置 `needs-structured.1`，所以单看这个名字也无法判定模型。下表的本地替身均无供应商思考档。评测宿主也可通过注入替身或模拟传输复用同一出口，须查实际发送记录。
 
 | # | 调用点 | 出口（步骤） | 输入 | 输出格式要求 | 现用模型 / 思考 | 开关 | 构建 100 去向 |
 |---|---|---|---|---|---|---|---|
-| 1 | 旧链路 Lio 回答（工具轮） | `model.tool_turn`（`model.tool_turn.<轮次>`） | 系统：`real_services.TOOL_SYSTEM`，再加 `lio_prompt.render` 或 `lio_context.answer_prompt`，以及场景、记忆状态、任务指引、事实块、路线事实；provider 末尾另追加几句。用户侧：历史消息、本轮原话、工具结果。工具：national/native 工具表，一次 RUN 最多 8 次工具调用。探索里的实用问答用 `local_lio_exploration.PRACTICAL_SYSTEM` | STREAM@1/@2：自由文本加原生工具调用（auto，最后一轮 none）；默认档：strict 函数 `m4_tool_turn_v2`，返回 `{answer:{zh,en}}` 或 `{calls}` | `CJ_MODEL_PROVIDER=deepseek` 且账号在 STREAM@2 名单时：DeepSeek Flash，low（定向类问题 max）；其余：千问，关 | 默认开 | 与 1a 共用出口 |
+| 1 | 旧链路 Lio 回答（工具轮） | `model.tool_turn`（`model.tool_turn.<轮次>`） | 系统：`real_services.TOOL_SYSTEM`，再加 `lio_prompt.render` 或 `lio_context.answer_prompt`，以及场景、记忆状态、任务指引、事实块、路线事实；provider 末尾另追加几句。用户侧：历史消息、本轮原话、工具结果。工具：national/native 工具表，一次 RUN 最多 8 次工具调用。探索里的实用问答用 `local_lio_exploration.PRACTICAL_SYSTEM` | STREAM@1/@2：自由文本加原生工具调用（auto，最后一轮 none）；默认档：strict 函数 `m4_tool_turn_v2`，返回 `{answer:{zh,en}}` 或 `{calls}` | `CJ_MODEL_PROVIDER=deepseek` 且账号在 STREAM@2 名单时：DeepSeek Flash，low（定向类问题 max）；其余：千问，关 | RealTools | 与 1a、1c、1d 共用出口 |
 | 1a | 新链路回答与重答 | `model.tool_turn`（`purpose=answer`） | `lio_harness.context.assemble` 的系统指令、工具表、可用档案与历史、本轮原话、材料和任务，后续加入工具结果或重答反馈 | STREAM@1/@2，正文或工具调用，末步禁用工具 | 同第 1 行，显式档位见第 1 节 | `CJ_LIO_HARNESS` 和名单、流式资格 | 每次尝试按意图限 2–4 步 |
 | 1b | 本地无工具回答 | `model.answer`（`RegisteredExit.prepare` 动态拼接） | 原话和可用上下文，Lio 带 `answer_prompt` | 文本流 | 默认本地 MODEL_REGISTRY 只收 FakeProvider | `RunWorker` 未装工具 | 本地路径 |
+| 1c | [LocalTools.answer](../../backend/cj_api/local_tools.py) | `model.tool_turn`（从 `model.tool_turn.0` 起） | 本地 `TOOL_SYSTEM`、消息，后续追加地点结果 | `MODEL-tool-turn.1` JSON，place 调用或中英回答 | SyntheticToolModel | `--tools-profile synthetic-v1` | 本地模拟 |
+| 1d | [LocalFactTools](../../backend/cj_api/local_fact_tools.py) 继承 1c 的循环 | `model.tool_turn`（从 `model.tool_turn.0` 起） | 本地 `TOOL_SYSTEM`、消息，后续追加事实结果 | `MODEL-tool-turn.1` JSON，fact 调用或中英回答 | SyntheticFactModel | `--tools-profile synthetic-fact-v1` | 本地模拟 |
 | 2 | 全国意图收集 | `model.lio_intake.9`（`model.lio_intake.0`） | 系统：`local_lio_national.intake_prompt`，即 `answer_prompt` 加 `lio_intake_optional_schema.SYSTEM`。用户侧：记忆、带编号的原话、引用上下文 | json_schema strict `lio_optional_planning_v8` | 千问，关 | 全国规划名单；`CJ_LIO_SKIP_INTAKE*` 可用代码替代 | 由规则加 `route` 取代；行程类保留到 P4 |
 | 3 | 旧北京版意图收集 | `model.answer`（`model.lio_intake.0`） | 系统：`local_lio_planning.SYSTEM` 加当天日期。用户侧：原话 | json_object | 千问，关 | 非全国规划时 | 清退，不评 |
 | 4 | 讨论与讨论预览 | `model.answer`（`model.lio_discussion.0`） | 系统：`answer_prompt` 加 `local_lio_planning.DISCUSSION_PROMPT`，再加按天数拼的段落。用户侧：原话，有记忆时带记忆 | 有天数：json_schema strict `LIO_discussion_preview_1`；否则 json_object `{"answer"}` | 千问，关 | 意图收集判为讨论或只读计划时 | P4 |
@@ -78,9 +81,13 @@
 | 7 | 探索回复（含点餐建议） | `model.lio_exploration.1`（`…response.1`） | 系统：`RESPONSE_SYSTEM`；点餐建议用 `_FOOD_PROMPT`。用户侧：理解结果和档案 | json_schema strict | 千问，关 | 同上 | P4 |
 | 8 | 行程管线：计划理解 | `model.lio_exploration.1`（`…plan-understanding.1`） | 系统：`lio_pipeline_model.PLAN_UNDERSTANDING_SYSTEM`。用户侧：原话、档案 | json_schema strict（2 倍 max_tokens） | 千问，关 | 行程管线 | P4 |
 | 9 | 行程管线：骨架、推荐理由 | `model.lio_exploration.1`（`lio4.pipeline.<n>`） | 系统：`SKELETON_SYSTEM`、`WORDING_SYSTEM`。用户侧：计划理解结果、候选地点 | json_schema strict；每份计划最多 6 次 | 千问，关 | 行程管线 | P4 |
-| 10 | 行程草案 | `model.draft` | 系统：分组草案用 `GroupedDraftInput` 的提示词，非分组用发布器的 system 或 `cj_agent.draft.DRAFT_SYSTEM`。用户侧：需求与对话 | 分组草案：json_schema strict；旧路径：json_object | 千问，关 | `creation_intent=consider_trip` | P4 |
+| 10 | 行程草案（真实服务） | `model.draft` | 系统：分组草案用 `GroupedDraftInput` 的提示词，非分组用发布器的 system 或 `cj_agent.draft.DRAFT_SYSTEM`。用户侧：需求与对话 | 分组草案：json_schema strict；旧路径：json_object | 千问，关 | RealTools，`creation_intent=consider_trip` | P4 |
+| 10a | 本地普通草案 | `model.draft` | `DRAFT_SYSTEM` 和消息 | JSON，title 和 items | FakeProvider 或合成工具模型继承的默认实现 | 本地未指定草案配置，进入普通草案分支 | 本地模拟 |
+| 10b | [固定事项草案](../../backend/cj_api/local_plan_model.py) | `model.draft` | `needs_publisher.SYSTEM`、消息和含 fixed_items 的 `TRIP-source-input.1` | `TRIP-model-plan.1` JSON，复制固定事项 | NeedsPlanFakeProvider | CLI `--draft-profile needs-structured.1` | 本地模拟 |
+| 10c | [当前行程重排](../../backend/cj_api/local_plan_model.py) | `model.draft` | `needs_publisher.SYSTEM`、消息和含非空 current_trip 的 `TRIP-source-input.2` | `TRIP-model-plan.1` JSON，沿用当前标题和条目 | CurrentTripPlanFakeProvider | CLI `--draft-profile needs-current-trip.1` | 本地模拟 |
+| 10d | [地点来源草案](../../backend/draft/tests/place_chain_pg.py) | `model.draft` | `place_local.SYSTEM`、消息和含 place_choices 的 `TRIP-place-source-input.1` | `TRIP-place-plan.1` JSON，含 place_refs | 测试注入 PlacePlanFake，工具轮沿用 1c | LocalPlaceDraftTools 配合 PlaceDraftConfiguration | 本地模拟 |
 | 11 | 记忆摘候选 | `memory.lio_extract.1`（`memory.lio_extract.0`） | 系统：`cj_memory_jobs.model_v2.SYSTEM`。用户侧：`MEMORY-EXTRACT-DATA@2` JSON，含本轮消息的不透明引用和原文、偏好槽位，限 4 条、500 字节 | json_object `MEMORY-EXTRACT@2`，由 `model_v2.parse_output` 校验 | 千问，关 | 资格、同意、暂停状态和 `CJ_LIO_MEMORY_EXTRACT_GATE`，本地规则已提取时不发请求 | R-1b 重写提示词，调用点保留 |
-| 12 | 局部修改提案 | `model.draft` | `cj_agent.scoped_edit` 传入发布器的 `prepared.system` 和修改上下文 | json_object | 千问，关 | 需配置 edit_publisher | P4，不评 |
+| 12 | 局部修改提案（`scoped_edit` 或 `scoped_edit_result`） | `model.draft` | 修改上下文和发布器的 `prepared.system`，[标准发布器](../../backend/draft/cj_draft/scoped_publisher.py) 用 `TRIP-scoped-model.1` 指定选中项和原行程 | 要求 `TRIP-manual-edit.1` 或 `.2` JSON | 本地 FakeProvider 类，需匹配编辑格式的替身 | `edit_publisher` 与 `propose_scoped_edit`，worker 的编辑配置不允许同时装 RealTools | 无真实接线实测 |
 | 13 | 运行时反思 | `model.runtime_reflection.1`（`model.runtime_reflection.0`） | `runtime_adapter.profiles.REFLECTION_SYSTEM`、候选和开发反馈 JSON | json_object | 千问，关 | 只在评测宿主 | 评测用，不评 |
 | 14 | 模拟用户 | `model.simulator_actor.1`（`model.simulator_actor.0`） | 系统：固定提示词（`runtime_actor.SYSTEM_SHA256` 锁定），用户侧为 profile、history、attempt | json_object（answers、action），`max_tokens` ≤ 1024 | 千问，关 | 只在评测宿主 | 评测用，不评 |
 | 15 | 后台历史摘取 | `memory.history-extract.1` | `model_v2.SYSTEM`、历史消息 MEMORY-EXTRACT-DATA@2 | MEMORY-EXTRACT@2 JSON | 仅 FakeProvider | 本地后台 | 不评 |
@@ -92,8 +99,9 @@
 | 20 | 多轮回归集评委（直连，评测，#2647） | — `eval/multiturn/judge.py` | 本会话之前各轮、资料、系统状态、本轮问答 | 逐条 pass/fail，千问 json_object，另两家 JSON Schema | 各厂商默认 `qwen-max`（未指定思考档）、`claude-opus-5-5`（自适应 medium）、`gpt-6.2-sol`（medium），可用 `--judge-model` 指定登记型号 | 只在评测 | 评测用 |
 | 21 | 调用点对比运行器（直连，评测） | — `eval/callsites/core.py` | 记忆单条消息或新链路首请求，见 4.3 | 记忆 JSON 或文本，工具轮正文或原生调用 | 千问关，DeepSeek off/low/high/max | 只在显式 `--real --max-cost-cny` 时发出 | 评测用（本票） |
 
-另外三种情况：
-- 只接假模型、不上线的出口：`model.needs_preview`（步骤 `model.needs_preview.0`，`local_needs_preview.py` 将已接受的原话交给 SyntheticNeedsModel，返回 `NEEDS-extraction.1` JSON）；`eval/smoke.py` 的 `model.tool_turn.0` 是对首步的冒烟检查。
+另外几种情况：
+- 同一草案配置的离线评测例子：[PlanFixture](../../eval/optimization/lio_probe.py) 在演示规划分支接收首版规划提示和来源消息，返回 `TRIP-lio-first-plan.1` JSON。[本地对照](../../eval/lio_simulated_user/local_controls.py) 即使用 RealTools，也通过 MockTransport 返回合成响应。两者都不能作为真实模型证据。
+- `--tools-profile synthetic-needs-v1` 走 LocalNeedsPreview 的 `model.needs_preview`（步骤 `model.needs_preview.0`，`local_needs_preview.py` 将已接受的原话交给 SyntheticNeedsModel，返回 `NEEDS-extraction.1` JSON）；`eval/smoke.py` 的 `model.tool_turn.0` 是对首步的冒烟检查。
 - 登记了但没人调用的 `model.lio_intake.1` 到 `model.lio_intake.8`，已在 #2657 清退第 0 批（PR-C）删除注册和分支；schema 模块仍被第 9 代使用，保留。
 - 新链路（`cj_api.lio_harness`，`CJ_LIO_HARNESS` 默认关，只对名单账号生效）已合并。回答走第 1 行的同一个出口；`ModelRequest.purpose` 的 `route` 还没有发出过调用（`classify` 端口未接），[router.py](../../backend/cj_api/lio_harness/router.py) 预留输入为请求和状态，输出只接受 model 通道的意图键，缺省回到 general。无现用模型或思考档。
 
@@ -114,11 +122,12 @@
 | 第 2 节编号 | 已有证据 | 缺项与原因 |
 |---|---|---|
 | 1、1a 回答 | 4.1 固定档位实测。4.4 只测首步选工具 | 4.1 的配置继承 `hk-live`，未显式开启新链路。缺新链路按意图配对、跨模型同题、格式和空答率完整分母。无正文轮数不能代替空答率 |
-| 2、4、6、7、8、9、10、12 | 全国收集、讨论及预览、探索理解及回复、计划理解、骨架及措辞、草案及局部修改均未跑 | 运行器未接这些适配器。需分别按第 2 节各格式和生产校验计分，不能把 JSON 可解析当成满足 strict schema |
+| 2、4、6、7、8、9、10 | 全国收集、讨论及预览、探索理解及回复、计划理解、骨架及措辞、草案均未跑 | 运行器未接这些适配器。需分别按第 2 节各格式和生产校验计分，不能把 JSON 可解析当成满足 strict schema |
 | 3、5 | 旧北京收集、任务理解未跑 | 原计划清退，仍保留在清单中 |
 | 11 | 4.2 五个候选实测 | 缺单列空答率，千问格式项只报 133 次，余下 2 次不能推定为空答。尚无改提示词后同版复验 |
 | `route` | [#2688](https://github.com/JTCAO515/G2C/issues/2688) 已有离线路由题和规则基线 | 无 worker 模型调用，逐题三次、相对规则增益和按意图配对未跑 |
-| 1b、15、15a、需求预览 | 本地模拟出口 | 无真实供应商可比 |
+| 1b–1d、10a–10d、15、15a、需求预览 | 本地模拟，工具轮和草案可与真实路径共用出口名 | [本地注册](../../backend/usage/cj_usage/registered_exit.py)的 `MODEL_REGISTRY` 和后台出口限定 FakeProvider 类，返回由替身生成，无真实供应商可比 |
+| 12 局部修改 | [worker](../../scripts/run_worker.py) 的编辑分支使用本地模型，未见真实接线 | 保留真实对比缺口。替身输出不证明真实格式、成本或延迟 |
 | 13、14、19、20、21 | 反思、模拟用户、裁判和运行器属于评测设施 | 未作为候选对象配对，评委出分不能证明评委选型 |
 | 16、17、18 | 路书、点餐、翻译为独立插件 | E-5 未作选型对比，[#1763](https://github.com/JTCAO515/G2C/issues/1763) 的评审、规划骨架和翻译实测另待核验 |
 
