@@ -55,6 +55,7 @@ dev-mode-dirs = [
     "backend/run",
     "backend/service_request",
     "backend/strict_json",
+    "backend/trace",
     "backend/trip",
     "backend/usage",
 ]
@@ -82,6 +83,7 @@ packages = [
     "backend/run/cj_run",
     "backend/service_request/cj_service_request",
     "backend/strict_json/cj_strict_json",
+    "backend/trace/cj_trace",
     "backend/trip/cj_trip",
     "backend/usage/cj_usage",
 ]
@@ -108,6 +110,7 @@ packages = [
 "backend/run/cj_run" = "cj_run"
 "backend/service_request/cj_service_request" = "cj_service_request"
 "backend/strict_json/cj_strict_json" = "cj_strict_json"
+"backend/trace/cj_trace" = "cj_trace"
 "backend/trip/cj_trip" = "cj_trip"
 "backend/usage/cj_usage" = "cj_usage"
 

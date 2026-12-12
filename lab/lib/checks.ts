@@ -40,7 +40,14 @@ const HAN = /[㐀-䶿一-鿿]/g;
 const WORD = /[A-Za-zÀ-ɏ]+(?:['’-][A-Za-zÀ-ɏ]+)*|\d+(?:[.:]\d+)*/g;
 const INTERNAL = /\b(?:lio-dialogue-|cnat-|run_id|message_id|request_id|source_refs|cj_m1_runtime|TripProposal|RLS)\b/i;
 const COORDINATES = /(?<!\w)[+-]?\d{1,3}\.\d{3,}\s*[,，]\s*[+-]?\d{1,3}\.\d{3,}(?!\w)/;
-const TEST_LEAK = /synthetic|合成(?:数据|测试)|测试数据/i;
+// The product's test accounts (backend/cj_api/lio_answer_layout.py: m4-synthetic-demo-…) and Chinese words for test
+// data. English "synthetic" is ordinary ("quick-dry synthetic shirts") and capped real answers at 30 until 2026-12-12.
+const TEST_LEAK = /\bm4-synthetic-demo-[a-z0-9]+|合成(?:数据|测试)|测试数据/i;
+
+/** The red line: internal identifiers, coordinates or test-data wording in a reply. */
+export function leaksInternal(answer: string): boolean {
+  return INTERNAL.test(answer) || COORDINATES.test(answer) || TEST_LEAK.test(answer);
+}
 const TEMPLATE = /准备去哪儿玩|你好！?准备|Where are you off to|^\s*(?:你好|您好|Hey|Hi|Hello)\s*[!！,，]|^\s*(?:我是\s*Lio|I['’]m Lio)|^\s*(?:好问题|这是个好问题|问得好|great question|good question)/im;
 const TABLE = /^\s*\|?.*\|.*\n\s*\|?\s*:?-{3,}:?\s*\|/m;
 const HEADING = /^\s{0,3}#{1,6}\s+/m;
@@ -127,7 +134,7 @@ export function runChecks(scenario: string, locale: string, checks: TurnChecks, 
     out.push({ id, label: name ?? label(id), passed, redLine: id === 'red_line' || undefined });
   const units = countUnits(answer, locale);
 
-  add('red_line', !(INTERNAL.test(answer) || COORDINATES.test(answer) || TEST_LEAK.test(answer)));
+  add('red_line', !leaksInternal(answer));
   const han = (answer.match(HAN) ?? []).length;
   if (locale === 'zh') add('language', han >= Math.min(20, answer.replace(/\s/g, '').length * 0.3));
   else add('language', han <= Math.max(40, answer.length * 0.08));

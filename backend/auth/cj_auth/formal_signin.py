@@ -46,6 +46,12 @@ MAIL_SLOTS = threading.BoundedSemaphore(8)  # background code mails in flight
 VALIDITY = timedelta(minutes=10)
 MAX_ATTEMPTS = 5
 EMAIL_PER_HOUR, EMAIL_PER_DAY = 5, 10
+# ADR-0017 section 4 (coordinator 12-10, reminders 946): site-wide caps over the last 24 hours, overridable in
+# worker.env (deploy/hk/formal_signin.py DAILY_ENV). New accounts: pool rows bound (cj_signin_pool.bound_at). Mails:
+# email and link codes written (one row per code handed to the mailer). Like the 5-try cap, both counts assume the
+# signer serves one request at a time.
+DAILY_ACCOUNTS, DAILY_MAILS = 20, 300
+DAILY_ACCOUNTS_MAX, DAILY_MAILS_MAX = 1000, 10000
 LEEWAY_SECONDS = 60
 APPLE_ISSUER = 'https://appleid.apple.com'
 GOOGLE_ISSUERS = ('https://accounts.google.com', 'accounts.google.com')
@@ -191,10 +197,17 @@ class ProviderProfile:
     provider: str
     audience: str
     keys: object  # callable kid -> public key or None (JWKS source chosen by the deployment)
+    web_audience: str | None = None  # an explicitly registered second client of this provider
 
     def __post_init__(self):
         if self.provider not in PROVIDERS or type(self.audience) is not str or not self.audience or not callable(self.keys):
             raise ValueError('explicit provider profile required')
+        if self.web_audience is not None:
+            pattern = (r'[a-z][a-z0-9-]*(?:\.[a-z0-9-]+){2,5}' if self.provider == 'apple'
+                       else r'[0-9]{6,20}-[a-z0-9]{20,40}\.apps\.googleusercontent\.com')
+            if (type(self.web_audience) is not str or self.web_audience == self.audience or len(self.web_audience) > 100
+                    or re.fullmatch(pattern, self.web_audience) is None):
+                raise ValueError('one distinct registered web client required')
 
     def verify(self, token, nonce):
         if type(token) is not str or not 0 < len(token) <= 8192:
@@ -209,7 +222,8 @@ class ProviderProfile:
         if key is None:
             raise Denied('unknown key')
         try:
-            claims = jwt.decode(token, key, algorithms=['RS256'], audience=self.audience,
+            audiences = (self.audience, self.web_audience) if self.web_audience is not None else self.audience
+            claims = jwt.decode(token, key, algorithms=['RS256'], audience=audiences,
                                 leeway=LEEWAY_SECONDS,
                                 options={'require': ['iss', 'aud', 'exp', 'iat', 'sub', 'nonce'], 'verify_iss': False})
         except jwt.PyJWTError as exc:
@@ -218,10 +232,10 @@ class ProviderProfile:
         if (self.provider == 'apple' and issuer != APPLE_ISSUER
                 or self.provider == 'google' and issuer not in GOOGLE_ISSUERS):
             raise Denied('issuer')
-        if self.provider == 'google' and 'azp' in claims and claims['azp'] != self.audience:
-            raise Denied('azp')
         if type(claims['aud']) is not str:
             raise Denied('audience')
+        if self.provider == 'google' and 'azp' in claims and claims['azp'] != claims['aud']:
+            raise Denied('azp')
         if type(claims['nonce']) is not str or not hmac.compare_digest(claims['nonce'], nonce_hash(nonce)):
             raise Denied('nonce')
         sub = claims['sub']
@@ -259,6 +273,8 @@ class Configuration:
     identity_key: bytes
     code_key: bytes
     profiles: dict
+    daily_accounts: int = DAILY_ACCOUNTS
+    daily_mails: int = DAILY_MAILS
 
     def __post_init__(self):
         if (type(self.methods) is not tuple or len(set(self.methods)) != len(self.methods)
@@ -268,7 +284,9 @@ class Configuration:
                 or type(self.identity_key) is not bytes or len(self.identity_key) < 32
                 or type(self.code_key) is not bytes or len(self.code_key) < 32
                 or hmac.compare_digest(self.identity_key, self.code_key)
-                or any(p not in self.profiles for p in self.methods if p in PROVIDERS)):
+                or any(p not in self.profiles for p in self.methods if p in PROVIDERS)
+                or type(self.daily_accounts) is not int or not 1 <= self.daily_accounts <= DAILY_ACCOUNTS_MAX
+                or type(self.daily_mails) is not int or not 1 <= self.daily_mails <= DAILY_MAILS_MAX):
             raise ValueError('explicit formal sign-in configuration required')
 
 
@@ -323,7 +341,7 @@ class FormalSignin:
             cur.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s,0))', (digest,))
             held = cur.execute("SELECT 1 FROM cj_signin_identity WHERE provider='email' AND identity_digest=%s",
                                (digest,)).fetchone() is not None
-            send = (held or self._admitted(digest)) and self._under_limit(cur, digest)
+            send = (held or self._admitted(digest)) and self._under_limit(cur, digest) and self._under_daily_mails(cur)
             if send:
                 expires = cur.execute(
                     "INSERT INTO cj_signin_challenge(challenge_id,kind,secret_digest,email_digest,expires_at) "
@@ -425,7 +443,8 @@ class FormalSignin:
             raise Unavailable('no mailer for a link code')
         challenge_id, code = secrets.token_urlsafe(16), f'{secrets.randbelow(10**6):06d}'
         cur.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s,0))', (email_digest,))
-        if not self._under_limit(cur, email_digest):  # same per-address limits as email codes (P2 review P2-5)
+        # same per-address limits as email codes (P2 review P2-5), and the same site-wide daily cap (ADR-0017)
+        if not self._under_limit(cur, email_digest) or not self._under_daily_mails(cur):
             expires = cur.execute('SELECT clock_timestamp()+%s', (VALIDITY,)).fetchone()[0]
             return LinkRequired(challenge_id, _iso(expires)), None
         expires = cur.execute(
@@ -444,7 +463,21 @@ class FormalSignin:
             (email_digest,)).fetchone()
         return hour < EMAIL_PER_HOUR and day < EMAIL_PER_DAY
 
+    def _under_daily_mails(self, cur):
+        """Site-wide: at the cap no code is written or sent; callers answer exactly as for an unsent code."""
+        sent = cur.execute("SELECT count(*) FROM cj_signin_challenge WHERE kind IN ('email_code','link_code') "
+                           "AND created_at > clock_timestamp()-interval '1 day'").fetchone()[0]
+        if sent < self.c.daily_mails:
+            return True
+        self.log('ACCOUNT_SIGNIN_MAIL_DAILY_CAP')
+        return False
+
     def _claim(self, cur):
+        opened = cur.execute("SELECT count(*) FROM cj_signin_pool "
+                             "WHERE bound_at > clock_timestamp()-interval '1 day'").fetchone()[0]
+        if opened >= self.c.daily_accounts:  # answered as an exhausted pool: 503, nothing claimed
+            self.log('ACCOUNT_POOL_DAILY_CAP')
+            raise Unavailable('daily account cap')
         row = cur.execute("SELECT scope FROM cj_signin_pool WHERE state='unbound' ORDER BY created_at "
                           'LIMIT 1 FOR UPDATE SKIP LOCKED').fetchone()
         if row is None:

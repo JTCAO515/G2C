@@ -29,10 +29,16 @@ class FactCards(unittest.TestCase):
         result, tail = turn('北京故宫需要提前预约吗')
         self.assertEqual(result.trace['cards'], ['attraction.booking.beijing-palace-museum'])
         self.assertIn('[attraction.booking.beijing-palace-museum] 故宫博物院：需要提前预约。', tail)
-        self.assertIn('核实于 2026-12-07', tail)
+        from datetime import date, datetime, timedelta, timezone
+        from cj_fact.attraction import load_rules
+        # The checked date comes from the catalogue, so a re-check does not edit this test (#2896, 停点 6); it is
+        # checked on its own so a wrong date still fails.
+        rule, = (r for r in load_rules()['rules'] if r['id'] == 'beijing.palace-museum')
+        self.assertLessEqual(date.fromisoformat(rule['checked_on']), datetime.now(timezone(timedelta(hours=8))).date())
+        self.assertIn(f"核实于 {rule['checked_on']}", tail)
         self.assertEqual(result.trace['cards_dropped'], [])
         sources = [source for source in result.reply.sources if source.key.startswith('attraction.booking.')]
-        self.assertTrue(sources and all(source.title.endswith('（2026-12-07核对）') and source.observed_at is None
+        self.assertTrue(sources and all(source.title.endswith(f"（{rule['checked_on']}核对）") and source.observed_at is None
                                         for source in sources))
 
     def test_2453_the_same_name_elsewhere_gets_no_card(self):

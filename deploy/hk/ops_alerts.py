@@ -1,4 +1,5 @@
-"""Host alerts for the HK synthetic beta: daily-backup heartbeat, disk, api/worker health (#1720).
+"""Host alerts for the HK synthetic beta: daily-backup heartbeat, disk, api/worker health (#1720), and the
+formal sign-in pool and daily caps seen in the worker's last hour of log (ADR-0017).
 
 Runs with the host's own python3 (Alibaba Cloud Linux ships 3.6), stdlib only,
 so it keeps working when Docker or the application images do not.
@@ -51,6 +52,12 @@ DEFAULTS = dict(ALERT_CHANNEL='none', ALERT_WEBHOOK_URL='', ALERT_WEBHOOK_FORMAT
                 ALERT_BACKUP_MAX_HOURS='27', ALERT_DISK_PERCENT='85', ALERT_DISK_PATHS='/',
                 ALERT_REMIND_HOURS='6')
 MAX_MESSAGE = 1000
+# ADR-0017: fixed worker log words of formal sign-in (cj_auth.formal_signin), counted over the last hour. Only the
+# word and a count leave the host; a log line itself is never read into a message.
+SIGNIN_WORDS = (('ACCOUNT_POOL_EXHAUSTED', 'account pool exhausted'),
+                ('ACCOUNT_POOL_DAILY_CAP', 'daily new-account cap reached'),
+                ('ACCOUNT_SIGNIN_MAIL_DAILY_CAP', 'daily code-mail cap reached'))
+SIGNIN_WINDOW = '1h'
 
 
 class ConfigError(ValueError):
@@ -173,6 +180,26 @@ def docker_inspect(container):
     return state if isinstance(state, dict) else None
 
 
+def worker_signin_counts(container=dict(CONTAINERS)['worker']):
+    """{word: lines in the worker's last hour of log}, or None when docker cannot be read."""
+    try:
+        done = subprocess.run(['docker', 'logs', '--since', SIGNIN_WINDOW, container], stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, universal_newlines=True, errors='replace',
+                              timeout=COMMAND_TIMEOUT)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+    if done.returncode != 0:
+        return None
+    lines = done.stdout.splitlines()
+    return {word: sum(1 for line in lines if word in line) for word, _ in SIGNIN_WORDS}
+
+
+def signin_conditions(counts):
+    """One condition per sign-in word seen in the last hour (``counts`` from worker_signin_counts, not None)."""
+    return {'signin:' + word: 'Formal sign-in: %s (%d requests refused in the last hour)' % (label, counts[word])
+            for word, label in SIGNIN_WORDS if counts.get(word)}
+
+
 def backup_unit_active(unit=BACKUP_UNIT):
     """True while the daily backup runs (it stops api/worker on purpose)."""
     try:
@@ -228,7 +255,7 @@ def container_conditions(counts, inspect, backup_active, info=None):
 
 
 def conditions(config, now, heartbeat_path=HEARTBEAT, usage=shutil.disk_usage,
-               inspect=None, backup_active=None, counts=None, info=None):
+               inspect=None, backup_active=None, counts=None, info=None, signin_counts=None):
     """Current alert conditions as {key: message}; an empty dict means all clear.
 
     ``counts`` ({'api': n, 'worker': n}) carries consecutive unhealthy checks
@@ -236,6 +263,12 @@ def conditions(config, now, heartbeat_path=HEARTBEAT, usage=shutil.disk_usage,
     """
     found = container_conditions({} if counts is None else counts, inspect or docker_inspect,
                                  backup_active or backup_unit_active, info)
+    seen = (signin_counts or worker_signin_counts)()
+    if seen is None:  # unreadable: check() keeps the sign-in alerts already active instead of recovering them
+        if info is not None:
+            info['signin_unreadable'] = True
+    else:
+        found.update(signin_conditions(seen))
     beat = _read_json(heartbeat_path)
     stamp = beat.get('succeeded_at') if beat and beat.get('version') == 'g2c-beta-backup-heartbeat.1' else None
     if not isinstance(stamp, int) or isinstance(stamp, bool):
@@ -283,6 +316,10 @@ def check(config, now=None, state_path=STATE, deliver=send, log_path=None, **pro
     info = {}
     active = conditions(config, now, counts=counts, info=info, **probes)
     previous = saved.get('alerts') if isinstance(saved.get('alerts'), dict) else {}
+    if info.get('signin_unreadable'):
+        for key in previous:
+            if key.startswith('signin:'):
+                active.setdefault(key, 'Formal sign-in: %s (worker log unreadable, still active)' % key[len('signin:'):])
     state = {}
     failed = 0
     for key, message in sorted(active.items()):

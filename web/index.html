@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>go2china.space — Your personal agent for China</title>
-  <meta name="description" content="G2C is a personal agent for travellers in China. Ask CJ Agent in English or Chinese, and show people what you need with Chinese cards in the app.">
+  <title>go2china.space — Plan your trip to China with Lio</title>
+  <meta name="description" content="Ask Lio in English or Chinese to plan a trip to China around your dates, interests and pace. Continue in the Go2China app.">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="canonical" href="https://go2china.space/">
   <link rel="icon" type="image/png" href="assets/g2c-logo.png">
   <link rel="apple-touch-icon" href="assets/g2c-logo.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="go2china.space — Your personal agent for China">
-  <meta property="og:description" content="Ask about getting around, paying, eating and booking in China, in English or Chinese.">
+  <meta property="og:title" content="go2china.space — Plan your trip to China with Lio">
+  <meta property="og:description" content="Ask Lio about trains, tickets and local food, and plan your days in China.">
   <meta property="og:url" content="https://go2china.space/">
   <meta property="og:image" content="https://go2china.space/assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,79 +19,114 @@
   <link rel="preload" href="assets/sights/jinshanling.webp" as="image">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="landing">
   <header class="top">
     <div class="top-in">
       <a class="brand" href="#top" aria-label="go2china.space">
         <img src="assets/g2c-logo.png" width="40" height="40" alt="G2C">
-        <span>go2china.space</span>
+        <span>go2china<span class="space">.space</span></span>
       </a>
-      <nav class="links" aria-label="Sections">
-        <a href="#how" data-i18n="nav.how">How it works</a>
-        <a href="#places" data-i18n="nav.places">Places</a>
-        <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+      <button class="menu" type="button" aria-controls="sections" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span class="sr" data-i18n="menu">Menu</span>
+      </button>
+      <nav class="links" id="sections">
+        <a href="#trips" data-i18n="tripNav">Trip ideas</a>
+        <a href="#how" data-i18n="nav.how">Meet Lio</a>
+        <a href="#places" data-i18n="nav.places">Explore China</a>
+        <a href="#questions" data-i18n="faq.nav">Help</a>
+        <a href="#early-access">Apply Early Access</a>
       </nav>
       <div class="top-actions">
         <label class="sr" for="lang-select">Language / 语言</label>
-        <select class="lang" id="lang-select">
-          <option value="en">English</option><option value="zh">简体中文</option>
-          <option value="ru">Русский</option><option value="es">Español</option>
-          <option value="ar">العربية</option><option value="fr">Français</option>
-        </select>
-        <a class="btn btn-sm" href="#early-access">Apply Early Access</a>
+        <div class="languages">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>
+          <select class="lang" id="lang-select">
+            <option value="en">English</option><option value="zh">简体中文</option>
+            <option value="ru">Русский</option><option value="es">Español</option>
+            <option value="ar">العربية</option><option value="fr">Français</option>
+          </select>
+        </div>
+        <a class="btn sign-in" href="/login" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+          <span data-i18n="login">Sign in</span>
+        </a>
       </div>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
+      <img class="landscape" src="assets/sights/jinshanling.webp" fetchpriority="high" alt="">
       <div class="hero-text">
-        <h1 data-i18n="heroTitle">A personal agent for every day in China.</h1>
-        <p class="lede" data-i18n="heroLede">Ask CJ Agent anything about getting around, paying, eating and booking, in English or Chinese.</p>
-        <a class="btn" href="#early-access">Apply Early Access</a>
-        <p class="note" data-i18n="heroNote">Coming to iPhone first. We’re inviting travellers in small groups.</p>
+        <h1 data-i18n="heroTitle">Your China trip starts with a question.</h1>
+        <p class="lede" data-i18n="heroLede">Tell Lio where you’re headed and how you like to travel. Get a day-by-day plan, then ask about trains, tickets or dinner along the way.</p>
+        <a class="chat-entry btn" href="/chat" target="_blank" rel="noopener"><span data-i18n="nav.chat">Plan with Lio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
-
-      <div class="hero-stage">
-        <figure class="hero-photo">
-          <img src="assets/sights/jinshanling.webp" width="1023" height="681" alt="The Great Wall at Jinshanling at sunset">
-          <figcaption class="tag"><b>金山岭长城</b><span data-place="jinshanling">Jinshanling Great Wall, Hebei</span></figcaption>
-        </figure>
-        <div class="phone" role="img" aria-label="Animated preview of a conversation with CJ Agent">
-          <div class="phone-screen">
-            <div class="island"></div>
-            <div class="chat-head">
-              <img src="assets/g2c-logo.png" width="32" height="32" alt="">
-              <div><strong>CJ Agent</strong><span data-i18n="online">Your personal agent</span></div>
-            </div>
-            <div class="chat" id="chat" aria-hidden="true"></div>
-            <div class="suggest" id="suggest" aria-hidden="true"></div>
-            <div class="chat-input" aria-hidden="true">
-              <span class="field"><span id="typed"></span><i class="caret"></i><span class="hint" data-i18n="inputHint">Ask anything about your trip…</span></span>
-              <b id="send"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
-            </div>
-          </div>
+      <div class="scenes">
+        <div class="scene-label" aria-live="polite">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+          <span id="scene-name">Jinshanling Great Wall, Hebei</span>
         </div>
+        <div id="views"></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="trips">
+      <h2 data-i18n="ideas">Where would you start?</h2>
+      <p class="lede" data-i18n="try">Pick a question, sign in and make it your own. Lio chats in English and Chinese.</p>
+      <div class="trips">
+        <a href="/chat?trip=hangzhou" target="_blank" rel="noopener">
+          <img src="assets/sights/westlake.webp" alt="" loading="lazy">
+          <div><h3 data-i18n="trips.hangzhou.title"></h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
+          <p data-i18n="trips.hangzhou.question"></p>
+        </a>
+        <a href="/chat?trip=shanghai" target="_blank" rel="noopener">
+          <img src="assets/sights/shanghai.webp" alt="" loading="lazy">
+          <div><h3 data-i18n="trips.shanghai.title"></h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
+          <p data-i18n="trips.shanghai.question"></p>
+        </a>
+        <a href="/chat?trip=chengdu" target="_blank" rel="noopener">
+          <img src="assets/sights/panda.webp" alt="" loading="lazy">
+          <div><h3 data-i18n="trips.chengdu.title"></h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
+          <p data-i18n="trips.chengdu.question"></p>
+        </a>
       </div>
     </section>
 
     <section class="how" id="how">
-      <div class="wrap">
-        <h2 data-i18n="howTitle">What it does today</h2>
-        <p class="lede" data-i18n="howLede"></p>
-
-        <div class="duo">
-          <article class="role role-cj">
-            <header><h3>CJ Agent</h3><p data-i18n="cjRole">In your chat</p></header>
+      <div class="wrap story">
+        <div class="demo">
+          <img src="assets/sights/hutong.webp" loading="lazy" alt="">
+          <div class="phone" role="img" aria-label="Animated preview of a conversation with CJ Agent">
+            <div class="phone-screen">
+              <div class="island"></div>
+              <div class="chat-head">
+                <img src="assets/g2c-logo.png" width="32" height="32" alt="">
+                <div><strong>CJ Agent</strong><span data-i18n="online">Example conversation</span></div>
+              </div>
+              <div class="chat" id="chat" aria-hidden="true"></div>
+              <div class="suggest" id="suggest" aria-hidden="true"></div>
+              <div class="chat-input" aria-hidden="true">
+                <span class="field"><span id="typed"></span><i class="caret"></i><span class="hint" data-i18n="inputHint">Ask Lio about your trip…</span></span>
+                <b id="send"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h2 data-i18n="howTitle">From the first idea to the last train</h2>
+          <p class="lede" data-i18n="howLede"></p>
+          <details class="role" open>
+            <summary>CJ Agent <span data-i18n="cjRole"></span></summary>
             <ul data-list="cjList"></ul>
-          </article>
-          <article class="role role-tools">
-            <header><h3 data-i18n="toolsName">Tools</h3><p data-i18n="toolsRole">In the app</p></header>
+          </details>
+          <details class="role">
+            <summary><b data-i18n="toolsName">Tools</b> <span data-i18n="toolsRole"></span></summary>
             <ul data-list="toolsList"></ul>
-          </article>
+          </details>
         </div>
       </div>
-
       <div class="wrap">
         <div class="rules" id="rules"></div>
       </div>
@@ -99,22 +134,42 @@
 
     <section class="places" id="places">
       <div class="wrap">
-        <h2 data-i18n="placesTitle">Where are you headed?</h2>
+        <h2 data-i18n="placesTitle">What catches your eye?</h2>
         <p class="lede" data-i18n="placesLede"></p>
       </div>
       <div class="wall" id="wall"></div>
     </section>
 
+    <section class="wrap questions" id="questions">
+      <h2 data-i18n="faq.title">Before your first chat</h2>
+      <div>
+        <details class="role">
+          <summary data-i18n="faq.accountQ"></summary>
+          <p data-i18n="faq.accountA"></p>
+        </details>
+        <details class="role">
+          <summary data-i18n="faq.planQ"></summary>
+          <p data-i18n="faq.planA"></p>
+        </details>
+        <details class="role">
+          <summary data-i18n="faq.appQ"></summary>
+          <p data-i18n="faq.appA"></p>
+        </details>
+      </div>
+    </section>
+
     <section class="privacy" id="privacy">
       <div class="privacy-in">
+        <img loading="lazy" alt="" src="assets/sights/huangshan.webp">
         <div class="privacy-copy">
-          <h2 data-i18n="privTitle">Your details stay yours.</h2>
+          <h2 data-i18n="privTitle">What happens to your messages?</h2>
           <p data-i18n="privLede"></p>
           <ul>
             <li data-i18n="priv1"></li>
             <li data-i18n="priv2"></li>
             <li data-i18n="priv3"></li>
           </ul>
+          <a href="/privacy" data-i18n="privacyLink">Privacy policy</a>
         </div>
       </div>
     </section>
@@ -122,33 +177,38 @@
     <section class="ea" id="early-access">
       <div class="ea-in">
         <div class="ea-art">
+          <h2 data-i18n="eaTitle">Try Go2China on iPhone</h2>
+          <p class="lede" data-i18n="eaLede"></p>
           <img src="assets/mascot.webp" width="1000" height="955" alt="The G2C lion-dance mascot" loading="lazy">
         </div>
         <div class="ea-form">
-          <h2 data-i18n="eaTitle">Apply for early access</h2>
-          <p class="lede" data-i18n="eaLede"></p>
           <form id="ea-form" novalidate>
             <div class="row2">
-              <label class="field-l"><span data-i18n="f.name">Name</span>
+              <label class="field-l"><span data-i18n="f.name">What should we call you?</span>
                 <input name="name" type="text" autocomplete="name" required maxlength="100"></label>
-              <label class="field-l"><span data-i18n="f.email">Email</span>
+              <label class="field-l"><span data-i18n="f.email">Email for your invitation</span>
                 <input name="email" type="email" autocomplete="email" required maxlength="254" dir="ltr"></label>
             </div>
             <div class="row2">
-              <label class="field-l"><span data-i18n="f.source">How did you hear about G2C?</span>
+              <label class="field-l"><span data-i18n="f.source">Where did you hear about Go2China?</span>
                 <select name="source" required id="f-source"></select></label>
               <label class="field-l"><span><span data-i18n="f.country">Country or region</span> <em data-i18n="f.optional">optional</em></span>
                 <input name="country" type="text" autocomplete="country-name" maxlength="80"></label>
             </div>
-            <fieldset class="choice"><legend><span data-i18n="f.when">When will you visit China?</span> <em data-i18n="f.optional">optional</em></legend>
-              <div class="chips" data-group="when" data-type="radio"></div></fieldset>
-            <fieldset class="choice"><legend><span data-i18n="f.dest">Where would you like to go?</span> <em data-i18n="f.optional">optional</em></legend>
-              <div class="chips" data-group="dest" data-type="checkbox"></div>
-              <input class="other" name="destOther" type="text" maxlength="80" data-i18n-ph="f.otherPh"></fieldset>
-            <fieldset class="choice"><legend><span data-i18n="f.needs">What would help you most?</span> <em data-i18n="f.optional">optional</em></legend>
-              <div class="chips" data-group="needs" data-type="checkbox"></div></fieldset>
-            <label class="field-l"><span><span data-i18n="f.note">Anything else?</span> <em data-i18n="f.optional">optional</em></span>
-              <textarea name="note" rows="3" maxlength="1000"></textarea></label>
+            <details class="preferences">
+              <summary data-i18n="preferences">Tell us about your trip (optional)</summary>
+              <div>
+                <fieldset class="choice"><legend><span data-i18n="f.when">When are you planning to travel?</span> <em data-i18n="f.optional">optional</em></legend>
+                  <div class="chips" data-group="when" data-type="radio"></div></fieldset>
+                <fieldset class="choice"><legend><span data-i18n="f.dest">Which places are on your list?</span> <em data-i18n="f.optional">optional</em></legend>
+                  <div class="chips" data-group="dest" data-type="checkbox"></div>
+                  <input class="other" name="destOther" type="text" maxlength="80" data-i18n-ph="f.otherPh"></fieldset>
+                <fieldset class="choice"><legend><span data-i18n="f.needs">What would you like help with?</span> <em data-i18n="f.optional">optional</em></legend>
+                  <div class="chips" data-group="needs" data-type="checkbox"></div></fieldset>
+                <label class="field-l"><span><span data-i18n="f.note">Anything else about your trip?</span> <em data-i18n="f.optional">optional</em></span>
+                  <textarea name="note" rows="3" maxlength="1000"></textarea></label>
+              </div>
+            </details>
             <label class="field-l ea-abroad"><span><input name="consentAbroad" type="checkbox" required>
               <span data-i18n="eaAbroad">I agree to my information being processed outside mainland China (Hong Kong, China and the United States).</span></span></label>
             <p class="ea-policy"><span data-i18n="eaPolicy.before">By applying, you confirm you’ve read our </span><a href="/privacy" data-i18n="eaPolicy.link">privacy policy</a><span data-i18n="eaPolicy.after">. Your application is processed by Jotform in the United States.</span></p>
@@ -167,7 +227,7 @@
     <div class="foot-in">
       <div class="foot-brand">
         <img src="assets/g2c-logo.png" width="44" height="44" alt="" loading="lazy">
-        <div><strong>go2china.space</strong><span data-i18n="footTag">Your personal agent for China.</span></div>
+        <div><strong>go2china.space</strong><span data-i18n="footTag">Plan your trip to China with Lio.</span></div>
       </div>
       <address>
         <strong data-i18n="companyName">Guangzhou Chuangjing Technology Co., Ltd.</strong>

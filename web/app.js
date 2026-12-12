@@ -15,7 +15,7 @@
   // Backup: the hosted Jotform form. It can be unreachable from mainland China, so it is only offered after a failed send.
   const BACKUP_FORM = "https://form.jotform.com/263094082842055";
   const HERO_PLACE = {
-    en: "Jinshanling Great Wall, Hebei", zh: "河北", ru: "Великая стена, Цзиньшаньлин, Хэбэй",
+    en: "Jinshanling Great Wall, Hebei", zh: "金山岭长城，河北", ru: "Великая стена, Цзиньшаньлин, Хэбэй",
     es: "Gran Muralla en Jinshanling, Hebei", fr: "Grande Muraille à Jinshanling, Hebei", ar: "سور الصين العظيم في جينشانلينغ، خبي"
   };
 
@@ -31,6 +31,47 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const pick = (d, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), d);
 
+  const menu = $(".menu");
+  const closeMenu = () => menu.setAttribute("aria-expanded", "false");
+  menu.addEventListener("click", () => {
+    menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+  });
+  document.addEventListener("click", (e) => {
+    if (!menu.contains(e.target)) closeMenu();
+  });
+  document.addEventListener("focusin", (e) => {
+    if (!e.target.closest(".menu, #sections")) closeMenu();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menu.focus();
+    }
+  });
+
+  const account = $(".sign-in");
+  function renderAccount(signedIn) {
+    account.classList.toggle("signed-in", signedIn);
+    account.href = signedIn ? "/chat" : "/login";
+    $("span", account).textContent = signedIn ? T[lang].resume : T[lang].login;
+  }
+  // The homepage only uses session status for navigation. The chat checks the session again.
+  let lastCheck = 0;
+  async function checkAccount() {
+    if (document.hidden || location.protocol === "file:") return;
+    const check = ++lastCheck;
+    let signedIn = false;
+    try {
+      const response = await fetch("/api/chat?op=status", { cache: "no-store", redirect: "error" });
+      signedIn = response.ok && (await response.json()).authenticated === true;
+    } catch {
+      // The sign-in page can explain any connection failure without blocking the public site.
+    }
+    if (check === lastCheck) renderAccount(signedIn);
+  }
+  document.addEventListener("visibilitychange", checkAccount);
+  window.addEventListener("pageshow", checkAccount);
+
   function applyLang() {
     const d = T[lang];
     document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
@@ -39,7 +80,8 @@
     document.querySelectorAll("[data-i18n]").forEach((n) => { const v = pick(d, n.dataset.i18n); if (v != null) n.textContent = v; });
     document.querySelectorAll("[data-i18n-ph]").forEach((n) => { n.placeholder = pick(d, n.dataset.i18nPh) || ""; });
     document.querySelectorAll("[data-list]").forEach((n) => { n.innerHTML = d[n.dataset.list].map((x) => `<li>${esc(x)}</li>`).join(""); });
-    $("[data-place='jinshanling']").textContent = HERO_PLACE[lang];
+    renderScenes();
+    renderAccount(account.classList.contains("signed-in"));
     $("#lang-select").value = lang;
     renderRules();
     renderFormOptions();
@@ -178,17 +220,42 @@
       else if (s.t === "user") composeAndSend(s, () => { render(s); later(next, 700); });
       else go();
     };
-    later(next, 500);
+    next();
   }
 
   /* ---------- Photo wall: one tile at a time swaps to a place not on screen ---------- */
   const wall = $("#wall");
-  const TILES = 7;
-  const order = PLACES.map((p) => p.id);
+  // Open the gallery with places not already pictured in the trip links.
+  const first = ["zhangjiajie", "dimsum", "yugarden", "terracotta", "longji", "lijiang", "harbin"];
+  const queue = PLACES.map((p) => p.id).filter((id) => !first.includes(id));
   const byId = Object.fromEntries(PLACES.map((p) => [p.id, p]));
-  const shown = order.slice(0, TILES);
-  let queue = order.slice(TILES);
   const tileEls = [];
+
+  // Keep each thumbnail in the same position when switching the hero or language.
+  const scenes = ["jinshanling", "yangshuo", "forbidden", "jiuzhaigou"];
+  const sceneButtons = scenes.map((id) => {
+    const button = el("button");
+    const img = el("img");
+    img.alt = "";
+    img.src = `assets/sights/${id}.webp`;
+    button.append(img);
+    $("#views").append(button);
+    button.addEventListener("click", () => {
+      $(".landscape").src = img.src;
+      sceneId = id;
+      renderScenes();
+    });
+    return button;
+  });
+  let sceneId = scenes[0];
+  function renderScenes() {
+    scenes.forEach((id, i) => {
+      const name = id === "jinshanling" ? HERO_PLACE[lang] : altText(id);
+      sceneButtons[i].setAttribute("aria-label", name);
+      sceneButtons[i].setAttribute("aria-pressed", String(id === sceneId));
+      if (id === sceneId) $("#scene-name").textContent = name;
+    });
+  }
 
   function caption(id) {
     const p = byId[id];
@@ -198,10 +265,10 @@
   }
   function altText(id) { const [name, region] = byId[id][lang]; return `${name}, ${region}`; }
 
-  shown.forEach((id, i) => {
+  first.forEach((id) => {
     const fig = el("figure", "tile");
     const img = el("img");
-    img.src = `assets/sights/${id}.webp`; img.alt = altText(id); img.loading = i < 3 ? "eager" : "lazy"; img.decoding = "async";
+    img.src = `assets/sights/${id}.webp`; img.alt = altText(id); img.loading = "lazy"; img.decoding = "async";
     const cap = el("figcaption", null, caption(id));
     fig.append(img, cap);
     wall.appendChild(fig);

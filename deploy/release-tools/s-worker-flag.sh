@@ -98,6 +98,36 @@
 #   does not read it); `set` refuses while either holds the name, as SAFETY. The image must register it (first by
 #   #2578); every older image does not, so rollback-check counts it in worker.env, api.env and common.env: unset it
 #   before rolling back to an image built before 190c0b81. No order with any other key; `lab-off` leaves it.
+# CJ_LIO_NO_TRAILING_QUESTION (#2650, #2975, merged efc0d333; when Hong Kong turns it on is the coordinator's): a flat
+#   answer that has answered the question stops there, with no optional closing question, offer or menu (lio_prompt,
+#   read by the worker only, and only on the template answer path: CJ_LIO_PROMPT_TEMPLATE=1 in common.env).
+#   `set CJ_LIO_NO_TRAILING_QUESTION=1` / `unset CJ_LIO_NO_TRAILING_QUESTION <sha256|unchecked>`, worker.env only, one
+#   recreate each. Only `1` is written: the reader is off unless the value is exactly 1 (anything else is off with the
+#   audit code LIO_SWITCH_INVALID). Off is `unset`. No subject list. `set` also needs exactly one common.env line
+#   CJ_LIO_PROMPT_TEMPLATE=1, or the switch would do nothing (that line's value is compared, never printed; unset is
+#   never restricted). Never in common.env (#2466) or api.env (the API does not read it); `set` refuses while either
+#   holds the name, as SAFETY. The image must register it (first by #2975); every older image does not, so
+#   rollback-check counts it in worker.env, api.env and common.env: unset it before rolling back to an image built
+#   before efc0d333. No order with any other key; `lab-off` leaves it.
+# CJ_LIO_HARNESS and CJ_LIO_HARNESS_SUBJECTS_JSON (build 100, #2657/#2687, registered by #2814, merged 16c61426; when and
+#   for whom Hong Kong turns it on is the coordinator's): the new Lio chain answers a listed account's turn before the
+#   old one (lio_harness.switch, read by the worker only). As the dialogue-history pair above: worker.env only, one
+#   recreate each; never common.env (#2466) or api.env (`set` refuses while either holds the name); the switch takes
+#   only `1`; the list first, then the switch (`set CJ_LIO_HARNESS=1` needs the list line, exactly as this script
+#   writes it: a hand-written `all` or any other value there is refused); unsetting either is never
+#   restricted (either line alone is off); to change the list, unset it and set the new one; read-backs show the list
+#   only as `n=<count>`. Two differences:
+#   - the list takes one to 256 distinct trial subjects (m4-synthetic-demo-<12>), each in common.env's
+#     CJ_BETA_SUBJECTS_JSON: the new chain only takes accounts with the national tools and the buffered turn. In Hong
+#     Kong the national tools go to the trial accounts only (the buffered turn to them and the assembly pair), so any
+#     other subject would fall back to the old chain on every turn;
+#   - `all` cannot be written here (the reader takes it; this script does not until the coordinator says so). A
+#     hand-written `all` is still shown as `all`.
+#   The image must register both (first by #2814); every older image does not, so rollback-check counts both in
+#   worker.env, api.env and common.env: unset both before rolling back to an image built before 16c61426. `lab-off`
+#   leaves them. While CJ_LIO_MEMORY_MASK is on the new chain declines every turn (audit `declined:memory_mask`): the
+#   lines are harmless then, and do nothing. The other three names of the chain (CJ_LIO_HARNESS_EFFORT, _DECLINE,
+#   _PII_MASK) are registered by the image but cannot be written here yet.
 # usage: s-worker-flag.sh set KEY=on                       (the three Lio switches and the two memory switches)
 #        s-worker-flag.sh set CJ_MODEL_PROVIDER=deepseek
 #        s-worker-flag.sh set CJ_LIO_PROMPT_V2=1 | s-worker-flag.sh set CJ_LIO_TARGETED_MAX=1
@@ -107,6 +137,9 @@
 #        s-worker-flag.sh set CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=all|<subject>[,<subject>...]
 #        s-worker-flag.sh set CJ_LIO_DIALOGUE_HISTORY=1
 #        s-worker-flag.sh set CJ_LIO_ENTRY_RULES=1
+#        s-worker-flag.sh set CJ_LIO_NO_TRAILING_QUESTION=1
+#        s-worker-flag.sh set CJ_LIO_HARNESS_SUBJECTS_JSON=<trial subject>[,<trial subject>...]
+#        s-worker-flag.sh set CJ_LIO_HARNESS=1
 #        s-worker-flag.sh rollback-check
 #        s-worker-flag.sh unset KEY <sha256-before-the-set|unchecked>
 #            the sha256 is the "before" value printed by the `set` run being undone. The line is removed only if the
@@ -120,11 +153,11 @@
 #        s-worker-flag.sh show
 #            worker.env sha256, which of these names it holds, and what the running worker reads for them.
 set -euo pipefail
-KEYS='^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_MODEL_PROVIDER|CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_ARRIVAL_BUTTON|CJ_LIO_SAFETY_LINES|CJ_LIO_DIALOGUE_HISTORY|CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON|CJ_LIO_ENTRY_RULES)'
+KEYS='^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_MODEL_PROVIDER|CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_ARRIVAL_BUTTON|CJ_LIO_SAFETY_LINES|CJ_LIO_DIALOGUE_HISTORY|CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON|CJ_LIO_ENTRY_RULES|CJ_LIO_NO_TRAILING_QUESTION|CJ_LIO_HARNESS|CJ_LIO_HARNESS_SUBJECTS_JSON)'
 MODE=${1:?set|unset|show|rollback-check|lab-off}; shift
 case "$MODE" in
-    set) { [ $# -eq 1 ] && [[ "$1" =~ ^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_LIO_ARRIVAL_BUTTON)=on$|^CJ_MODEL_PROVIDER=deepseek$|^(CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_SAFETY_LINES|CJ_LIO_DIALOGUE_HISTORY|CJ_LIO_ENTRY_RULES)=1$|^CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=(all|m4-synthetic-[a-z0-9-]{1,80}(,m4-synthetic-[a-z0-9-]{1,80}){0,255})$ ]]; } \
-             || { echo 'set KEY=on | CJ_MODEL_PROVIDER=deepseek | CJ_LIO_PROMPT_V2=1 | CJ_LIO_TARGETED_MAX=1 | CJ_LIO_FACT_BLOCKS=1 | CJ_LIO_ARRIVAL_BUTTON=on | CJ_LIO_SAFETY_LINES=1 | CJ_LIO_DIALOGUE_HISTORY=1 | CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=all|<subject>,... | CJ_LIO_ENTRY_RULES=1 (one key)' >&2; exit 1; };;
+    set) { [ $# -eq 1 ] && [[ "$1" =~ ^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_LIO_ARRIVAL_BUTTON)=on$|^CJ_MODEL_PROVIDER=deepseek$|^(CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_SAFETY_LINES|CJ_LIO_DIALOGUE_HISTORY|CJ_LIO_ENTRY_RULES|CJ_LIO_NO_TRAILING_QUESTION|CJ_LIO_HARNESS)=1$|^CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=(all|m4-synthetic-[a-z0-9-]{1,80}(,m4-synthetic-[a-z0-9-]{1,80}){0,255})$|^CJ_LIO_HARNESS_SUBJECTS_JSON=m4-synthetic-demo-[a-z0-9]{12}(,m4-synthetic-demo-[a-z0-9]{12}){0,255}$ ]]; } \
+             || { echo 'set KEY=on | CJ_MODEL_PROVIDER=deepseek | CJ_LIO_PROMPT_V2=1 | CJ_LIO_TARGETED_MAX=1 | CJ_LIO_FACT_BLOCKS=1 | CJ_LIO_ARRIVAL_BUTTON=on | CJ_LIO_SAFETY_LINES=1 | CJ_LIO_DIALOGUE_HISTORY=1 | CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=all|<subject>,... | CJ_LIO_ENTRY_RULES=1 | CJ_LIO_NO_TRAILING_QUESTION=1 | CJ_LIO_HARNESS=1 | CJ_LIO_HARNESS_SUBJECTS_JSON=<trial subject>,... (one key)' >&2; exit 1; };;
     unset) { [ $# -eq 2 ] && [[ "$1" =~ $KEYS$ ]] && [[ "$2" =~ ^([0-9a-f]{64}|unchecked)$ ]]; } \
                || { echo 'unset KEY <sha256|unchecked>' >&2; exit 1; };;
     show|rollback-check) [ $# -eq 0 ] || { echo "$MODE takes no argument" >&2; exit 1; };;
@@ -150,26 +183,33 @@ DIALOG='CJ_LIO_DIALOGUE_HISTORY'                  # P0-A #2580: value `1`, worke
 ROSTER='CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON'    # P0-A #2580: `all` or invited subjects (JSON array); worker.env only
 EVERYONE='all'
 ENTRY='CJ_LIO_ENTRY_RULES'                        # P0-3 #2578: value `1`, worker.env only, as SAFETY
-WORKER_ONLY=(ARRIVAL,SAFETY,DIALOG,ROSTER,ENTRY)  # never in api.env (`set` refuses) nor common.env (rollback-check counts)
+TRAIL='CJ_LIO_NO_TRAILING_QUESTION'               # #2650/#2975: value `1`, worker.env only, as ENTRY; needs CJ_LIO_PROMPT_TEMPLATE=1 in common.env
+TEMPLATE_ON=b'CJ_LIO_PROMPT_TEMPLATE=1'           # the only common.env line that lets TRAIL act (lio_prompt.template_enabled)
+HARNESS='CJ_LIO_HARNESS'                          # build 100 #2657/#2814: value `1`, worker.env only; needs HLIST first
+HLIST='CJ_LIO_HARNESS_SUBJECTS_JSON'              # build 100 #2657/#2814: trial subjects (JSON array), never `all` from here; worker.env only
+TRIAL=r'm4-synthetic-demo-[a-z0-9]{12}'           # a trial subject, as deploy.hk.configuration.beta_subjects() requires of the demo list
+LISTS=(ROSTER,HLIST)                              # subject lists: written as a compact JSON array, shown only as a count
+WORKER_ONLY=(ARRIVAL,SAFETY,DIALOG,ROSTER,ENTRY,TRAIL,HARNESS,HLIST)  # never in api.env (`set` refuses) nor common.env (rollback-check counts)
 NEWER=LAB+(FACT,)+WORKER_ONLY                     # first registered after 86effffb: rollback-check counts these
 LABOFF=(MAX,PROMPT,PROVIDER)                      # `lab-off` removes these in one write (GUARD stays)
-ON=dict({k:'on' for k in LIO+MEMORY},**{PROVIDER:'deepseek'},**{k:'1' for k in LAB+(FACT,SAFETY,DIALOG,ENTRY)},**{ARRIVAL:'on'})   # the only value `set` writes (ROSTER: below)
+ON=dict({k:'on' for k in LIO+MEMORY},**{PROVIDER:'deepseek'},**{k:'1' for k in LAB+(FACT,SAFETY,DIALOG,ENTRY,TRAIL,HARNESS)},**{ARRIVAL:'on'})   # the only value `set` writes (LISTS: below)
 KEYS=LIO+MEMORY+(PROVIDER,)+LAB+(FACT,)+WORKER_ONLY             # the keys this script may change
 SHOWN=KEYS+(SECRET,)                                      # the names reported; SECRET only as a count and "loaded"
 OWNER=(10001,10001);LIMIT=65536   # compose runs the worker as 10001:10001; the loader reads at most 65536 bytes
-def roster_value(arg):
-    """The compact JSON array (or `all`) written for ROSTER, from the comma-separated subjects on the command line."""
-    if arg==EVERYONE:return arg
+def roster_value(arg,subject=r'm4-synthetic-[a-z0-9-]{1,80}',everyone=True):
+    """The compact JSON array (or `all`) written for ROSTER, from the comma-separated subjects on the command line.
+    HLIST is written the same way from trial subjects only (`subject=TRIAL`) and never as `all` (`everyone=False`)."""
+    if everyone and arg==EVERYONE:return arg
     subjects=arg.split(',')
     assert 1<=len(subjects)<=256 and len(set(subjects))==len(subjects) \
-        and all(re.fullmatch(r'm4-synthetic-[a-z0-9-]{1,80}',s) for s in subjects),'bad argument'
+        and all(re.fullmatch(subject,s) for s in subjects),'bad argument'
     return json.dumps(subjects,separators=(',',':'))
 def shown(k,v):
-    """What a read-back may print: ROSTER as `all` or `n=<count>` (never a subject), the rest only as a short word."""
+    """What a read-back may print: a subject list as `all` or `n=<count>` (never a subject), the rest only as a short word."""
     if v is None:return None
-    if k==ROSTER:
+    if k in LISTS:
         if v==EVERYONE:return v
-        # The reader's rules (lio_dialogue_history): a list of distinct non-empty strings; anything else it reads as off.
+        # The readers' rules (lio_dialogue_history, lio_harness.switch): a list of distinct non-empty strings; anything else they read as off.
         # An empty list turns it on for nobody, so it is shown as unexpected too (roster_value never writes one).
         try:x=json.loads(v)
         except (ValueError,TypeError,RecursionError):return 'unexpected'
@@ -178,8 +218,8 @@ def shown(k,v):
     return v if isinstance(v,str) and re.fullmatch(r'[a-z0-9]{1,8}',v) else 'unexpected'
 mode=sys.argv[1];confirm=None;VALUE=None
 if mode=='set':
-    key,value=sys.argv[2].split('=',1);assert key in KEYS and (key==ROSTER or value==ON[key]),'bad argument'
-    VALUE=roster_value(value) if key==ROSTER else ON[key]
+    key,value=sys.argv[2].split('=',1);assert key in KEYS and (key in LISTS or value==ON[key]),'bad argument'
+    VALUE=roster_value(value) if key==ROSTER else roster_value(value,TRIAL,False) if key==HLIST else ON[key]
     assert len(sys.argv)==3,'bad argument'
 elif mode=='unset':
     key,expect=sys.argv[2],sys.argv[3];assert key in KEYS and re.fullmatch(r'[0-9a-f]{64}|unchecked',expect),'bad argument'
@@ -234,7 +274,7 @@ def probe():
     """(the running image registers what `key` needs, what the worker's loader reads for these names) in one process.
     A Lio key needs all three Lio switches registered (as in b7c1e8a6); a memory key (s-step68), a Lab key (step 17 ⑦)
     CJ_LIO_FACT_BLOCKS (#2435), CJ_LIO_ARRIVAL_BUTTON (#1595), CJ_LIO_SAFETY_LINES (#2529), either dialogue-history
-    name (#2580) or CJ_LIO_ENTRY_RULES (#2578) needs itself registered; lab-off only removes lines and needs nothing;
+    name (#2580), CJ_LIO_ENTRY_RULES (#2578), CJ_LIO_NO_TRAILING_QUESTION (#2975) or either new-chain name (#2814) needs itself registered; lab-off only removes lines and needs nothing;
     the provider needs both MODEL_SUPPLIER_KEYS."""
     got=in_worker(PROBE)
     if not isinstance(got,dict) or not isinstance(got.get('seen'),dict) or set(got['seen'])!=set(SHOWN):return False,'readback_failed'
@@ -278,7 +318,7 @@ if mode=='show':
     got=in_worker(PROBE);reg=set(got.get('known') or ()) if isinstance(got,dict) else set()
     print(json.dumps(dict(sha256=digest(raw),present={k:count(raw,k) for k in SHOWN},retired=sum(count(raw,k) for k in RETIRED),seen=readback(),preflight=preflight(),
                           registered=dict(lio=set(LIO)<=reg,memory=set(MEMORY)<=reg,provider={PROVIDER,SECRET}<=reg,lab=set(LAB)<=reg,fact=FACT in reg,arrival=ARRIVAL in reg,safety=SAFETY in reg,
-                                          dialogue={DIALOG,ROSTER}<=reg,entry=ENTRY in reg),
+                                          dialogue={DIALOG,ROSTER}<=reg,entry=ENTRY in reg,trailing=TRAIL in reg,harness={HARNESS,HLIST}<=reg),
                           rollback_ready=ready_or_none(raw)),sort_keys=True));sys.exit(0)
 if mode=='rollback-check':
     # Step 17 ⑦: image 86effffb and older refuse a worker.env/api.env name they do not register, so these names must be
@@ -287,7 +327,7 @@ if mode=='rollback-check':
     print(json.dumps(dict(sha256=digest(raw),present=present,rollback_ready=ready,
                           older_than_d3422fb3_also_needs_removed={k:count(raw,k) for k in (PROVIDER,SECRET)}),sort_keys=True))
     if not ready:raise SystemExit('a name newer than 86effffb is still in worker.env, api.env or common.env: unset '+MAX+', then '+PROMPT+
-                                  ', and '+FACT+' (this script, worker.env) and '+ARRIVAL+', '+SAFETY+', '+DIALOG+', '+ROSTER+', '+ENTRY+' (this script, worker.env) before rolling back to 86effffb or 7c355eb1 ('+ARRIVAL+': to any image older than bdbb25ca; '+SAFETY+': to any image built before #2529; the dialogue pair: to any image built before 0e595168; '+ENTRY+': to any image built before 190c0b81)')
+                                  ', and '+FACT+' (this script, worker.env) and '+ARRIVAL+', '+SAFETY+', '+DIALOG+', '+ROSTER+', '+ENTRY+', '+TRAIL+', '+HARNESS+', '+HLIST+' (this script, worker.env) before rolling back to 86effffb or 7c355eb1 ('+ARRIVAL+': to any image older than bdbb25ca; '+SAFETY+': to any image built before #2529; the dialogue pair: to any image built before 0e595168; '+ENTRY+': to any image built before 190c0b81; '+TRAIL+': to any image built before efc0d333; the new-chain pair: to any image built before 16c61426)')
     sys.exit(0)
 # One api/worker change at a time: the same lock as s-common-flag.sh, which also recreates the worker.
 lockfile=open(str(R/'probes/common-flag.lock'),'a')
@@ -302,12 +342,14 @@ assert not any(count(raw,k) for k in RETIRED),'/'.join(k for k in RETIRED if cou
 touched=LABOFF if mode=='lab-off' else (key,)
 for k in touched:assert k.encode() not in names(COMMON.read_bytes()),'key is in common.env; the worker would refuse to start'
 if mode=='set' and key in WORKER_ONLY:
-    # #1595, #2529, #2580, #2578 (WORKER_ONLY): worker only (unset is never refused for this, so it can always be undone).
+    # #1595, #2529, #2580, #2578, #2975, #2814 (WORKER_ONLY): worker only (unset is never refused for this, so it can always be undone).
     # In api.env it is not this script's to remove; the API does not read these names and an image that does not register
     # one refuses it there.
     assert key.encode() not in names((R/'api.env').read_bytes()),key+' is in api.env: it belongs in worker.env only; nothing written'
-if mode=='set' and key==ROSTER and VALUE!=EVERYONE:
+if mode=='set' and key in LISTS and VALUE!=EVERYONE:
     # A typo would silently leave the account out: every listed subject must be an invited one (names compared only).
+    # For HLIST that also makes it a trial account: the loader requires the demo list to be exactly the invited
+    # subjects of the TRIAL form (beta_subjects), and roster_value took nothing else.
     invited=[l.split(b'=',1)[1] for l in COMMON.read_bytes().split(b'\n') if l.split(b'=',1)[0]==b'CJ_BETA_SUBJECTS_JSON']
     assert len(invited)==1,'one CJ_BETA_SUBJECTS_JSON line in common.env required; nothing written'
     try:invited=json.loads(invited[0].decode('utf-8'))
@@ -317,6 +359,21 @@ if mode=='set' and key==ROSTER and VALUE!=EVERYONE:
 if mode=='set' and key==DIALOG:
     # P0-A: the switch without its list is off for everybody; the list goes first so that `set` is never a no-op.
     assert count(raw,ROSTER)==1,ROSTER+' must be in worker.env first; nothing written'
+if mode=='set' and key==TRAIL:
+    # #2650: the switch only acts on the template answer path. Without exactly one CJ_LIO_PROMPT_TEMPLATE=1 line in
+    # common.env it would be a line that does nothing; the value is compared, never printed.
+    template=[l for l in COMMON.read_bytes().split(b'\n') if l.split(b'=',1)[0]==b'CJ_LIO_PROMPT_TEMPLATE']
+    assert template==[TEMPLATE_ON],'CJ_LIO_PROMPT_TEMPLATE=1 must be in common.env exactly once (the switch acts only on the template path); nothing written'
+if mode=='set' and key==HARNESS:
+    # #2657: as DIALOG. The switch without its list is off for everybody, so the list goes first.
+    assert count(raw,HLIST)==1,HLIST+' must be in worker.env first; nothing written'
+    # #2953 review P3-1: and it must be a list this script wrote. A hand-written `all` (the reader takes it) would
+    # turn the chain on for every trial account, which is the coordinator's to decide, not this run's. The value is
+    # compared, never printed.
+    held=[l.split(b'=',1)[1] for l in raw.split(b'\n') if l.split(b'=',1)[0]==HLIST.encode()][0].decode('utf-8','replace')
+    try:ours=json.loads(held);ours=type(ours) is list and all(type(s) is str for s in ours) and roster_value(','.join(ours),TRIAL,False)==held
+    except (ValueError,RecursionError,AssertionError):ours=False
+    assert ours,HLIST+' in worker.env is not a list of trial subjects as this script writes it (`all` or a hand-made value): unset it and set the list again; nothing written'
 if mode=='set' and key==PROVIDER:
     # s-step67 ②/③: the key JT wrote, exactly once, and neither name anywhere the loader would refuse (names only).
     assert count(raw,SECRET)==1,'CJ_DEEPSEEK_API_KEY must be in worker.env exactly once'

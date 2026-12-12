@@ -149,6 +149,20 @@ def _sha(value):
     return sha256(value).hexdigest()
 
 
+def _op_places(ops):
+    """Packed places written in a stored op list: op places, create_trip items and lodging recommendations."""
+    out = set()
+    for op in ops if type(ops) is list else ():
+        if type(op) is not dict:
+            continue
+        values = [op] + [i for i in op.get('items') or () if op.get('op') == 'create_trip' and type(i) is dict]
+        lodging = op.get('lodging') if op.get('op') == 'create_trip' else None
+        if type(lodging) is dict:
+            values += [h for h in lodging.get('recommendations') or () if type(h) is dict]
+        out.update(packed(v['place']) for v in values if type(v.get('place')) is dict)
+    return frozenset(out)
+
+
 def _now(cur):
     cur.execute('SELECT EXTRACT(EPOCH FROM clock_timestamp())')
     return float(cur.fetchone()[0])
@@ -757,18 +771,20 @@ class JourneyOps:
             raise Refused('stale')
         ops = [proposal['ops'][k] for k in chosen]
         try:
-            plan = self._plan(cur, journey, document, ops, action_id=proposal['lio_action_id'], indices=chosen)
+            plan = self._plan(cur, journey, document, ops, action_id=proposal['lio_action_id'], indices=chosen,
+                              held=_op_places(proposal['ops']))
         except Refused as refused:
             raise Refused('stale', None if refused.index is None else chosen[refused.index], refused.reason) from None
         plan.diff = [dict(entry, op=chosen[entry['op']]) for entry in plan.diff]
         return plan
 
-    def _plan(self, cur, journey, document, ops, *, action_id, indices=None):
+    def _plan(self, cur, journey, document, ops, *, action_id, indices=None, held=frozenset()):
         """Apply ``ops`` by code: Trip ops through the engine (one atomic call), wishes here. Refused on error."""
         if type(ops) is not list or not 1 <= len(ops) <= MAX_OPS:
             raise Refused('invalid', None, f'1..{MAX_OPS} ops required')
         plan = _Plan()
         present = {wish.wish_id: wish for wish in self._wishes(cur, journey)}
+        verify = self._place_verifier(present, document, held)
         engine, origin_of = [], []   # engine ops and the request index of each
         wish_entries = []
         for index, op in enumerate(ops):
@@ -782,7 +798,7 @@ class JourneyOps:
                 if index != 0 or document is not None or journey.trip_id is not None:
                     raise Refused('invalid', index, 'create_trip only first, and only before the journey has a Trip')
                 try:
-                    created = create_document(op, verify_place=self.verify_place)
+                    created = create_document(op, verify_place=verify)
                 except OpRejected as error:
                     raise Refused(_REASONS[error.code], index, error.detail) from None
                 document = created.document
@@ -797,7 +813,7 @@ class JourneyOps:
                     raise Refused('invalid', index, 'text')
                 place = op.get('place')
                 if place is not None:
-                    place = self._wish_place(place, index)
+                    place = self._wish_place(place, index, verify)
                 # Same wish id whether the op is accepted alone or with the others: the proposal's op index.
                 origin_index = indices[index] if indices is not None else index
                 wish_id = 'w-' + _sha(f'{self.scope}\x00{action_id}\x00{origin_index}'.encode())[:32]
@@ -843,7 +859,7 @@ class JourneyOps:
             origin_of.append(index)
         if engine:
             try:
-                applied = apply_ops(document, engine, verify_place=self.verify_place, seed=action_id)
+                applied = apply_ops(document, engine, verify_place=verify, seed=action_id)
             except OpRejected as error:
                 index = None if error.index is None else origin_of[error.index]
                 raise Refused(_REASONS[error.code], index, error.detail) from None
@@ -938,13 +954,29 @@ class JourneyOps:
         if len(compact(plan.needs_fields)) > NEEDS_RECORD_LIMIT:
             raise Refused('too_large', None, 'trip facts too large')
 
-    def _wish_place(self, place, index):
+    def _place_verifier(self, wishes, document, held=frozenset()):
+        """``verify_place`` for one plan. A place the journey already holds (a wish's place, a Trip item's place)
+        passes as it is, byte for byte: it came in through this check, or through the Trip's own validated sources
+        (an adopted or legacy-pipeline Trip, checked by ``structured_v4`` when it was saved). So does a place of the
+        stored proposal being confirmed or accepted (``held``: verified by Lio's verifier when it was proposed, the
+        ops bound by ``ops_sha256``), so the traveler's App, which has no provider records, can accept it. Any
+        other place that claims provenance must pass the caller's ``verify_place`` (Lio: the run's own provider
+        observations, :func:`journey_places.observed_place_verifier`) with exactly ``True``."""
+        held = set(held) | {packed(wish.place) for wish in wishes.values() if wish.place is not None}
+        if document is not None:
+            held.update(packed(item['place']) for item in document['items'] if type(item.get('place')) is dict)
+
+        def verify(place):
+            return packed(place) in held or (self.verify_place is not None and self.verify_place(place) is True)
+        return verify
+
+    def _wish_place(self, place, index, verify):
         try:
             structured_v4._place(place)
         except (FieldRejected, SourceRejected, ValueError, KeyError, TypeError):
             raise Refused('place', index, 'exact rich place required') from None
         claims = place['state'] == 'matched' or place.get('source') is not None or place.get('name_en_source') is not None
-        if claims and (self.verify_place is None or not self.verify_place(json.loads(packed(place)))):
+        if claims and not verify(json.loads(packed(place))):
             raise Refused('place', index, 'place provenance needs verification')
         return json.loads(packed(place))
 
