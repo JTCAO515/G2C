@@ -80,10 +80,10 @@ struct LioOfflineTrips {
         if plansUnreadable {
             if books.isEmpty {
                 return language.text("Couldn’t read saved trips on this phone. No trips are available to view right now.",
-                                     "无法读取本机保存的行程。当前没有可查看的行程。")
+                                     "本机保存的行程打不开。当前没有可查看的行程。")
             }
             return language.text("Couldn’t read saved trips on this phone. You can still view roadbooks in “Trips on this phone”.",
-                                 "无法读取本机保存的行程。仍可在「本机行程」查看路书。")
+                                 "本机保存的行程打不开。仍可在「本机行程」查看路书。")
         }
         // The roadbook store skips unreadable files, so an empty result only tells us what's available.
         if books.isEmpty {
@@ -339,7 +339,7 @@ public struct LioOfflineView: View {
                 .accessibilityIdentifier("lio.offline.hotel.driver")
             } else if loaded {
                 Text(hotelUnreadable
-                     ? language.text("Couldn’t read hotel details on this phone.", "无法读取本机酒店信息。")
+                     ? language.text("Couldn’t read hotel details on this phone.", "本机保存的酒店信息打不开。")
                      : language.text("No hotel details available on this phone.", "本机暂无可查看的酒店信息。"))
                     .font(.subheadline)
                     .foregroundStyle(LioTheme.inkSecondary)
