@@ -69,7 +69,8 @@ def _runtime_gate(database, runtime):
             if marker['state']!='COMPLETE'or marker['lineage']!=release['lineage']:
                 raise ValueError('HK service and chip cutover incomplete')
         # Anchors after the 59 chain: one per single step, one per reviewed chain (deploy/hk/schema_chain.py; the 67
-        # chain from 63 has none for 64..66, and an image whose newest migration lies inside a chain refuses).
+        # chain from 63 has none for 64..66, the 70 chain from 67 none for 68..69, and an image whose newest
+        # migration lies inside a chain refuses).
         for target in signed_anchors(checkpoint.versions()[-1]):
             marker=checkpoint.verified(control()/f'demo-schema{target}.json')
             if marker['state']!='COMPLETE'or marker['lineage']!=release['lineage']:
