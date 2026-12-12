@@ -1682,6 +1682,110 @@ class LabelsTest(unittest.TestCase):
         self.assertTrue(check_labels)
 
 
+class ProductPairTest(unittest.TestCase):
+    def test_fixture_is_the_only_new_chain_mode_and_real_judges_stay_blocked(self):
+        from eval.multiturn.local_chain import LocalChain
+        self.assertEqual(LocalChain('new-chain').profile['env']['CJ_LIO_HARNESS'], '1')
+        with self.assertRaisesRegex(ValueError, '还不能跑'):
+            LocalChain('new-chain', mode='live', live_approval='test')
+        with self.assertRaisesRegex(ValueError, '还不能跑'):
+            main(['run', '--chain', 'local', '--profile', 'new-chain', '--mode', 'fixture',
+                  '--ids', 'gp-04', '--judge', 'claude', '--out', 'unused'])
+
+    def test_planned_turns_missing_on_both_sides_and_partial_failure(self):
+        from eval.multiturn.compare import pair
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'run'
+            main(['run', '--chain', 'fake', '--ids', 'gp-04', '--reps', '2', '--judge', 'fake', '--out', str(path)])
+            rows = [json.loads(line) for line in (path / 'results.jsonl').read_text().splitlines()]
+            meta = json.loads((path / 'summary.json').read_text())['meta']
+        other = json.loads(json.dumps(rows[:-2]))
+        other[0]['judge'].pop()
+        other[1]['verdict'] = 'fail'
+        other[1]['judge'][0]['verdict'] = 'judge_error'
+        other[2]['code'].pop()
+        other[3]['judge'][0]['verdict'] = other[3]['verdict'] = 'fail'
+        b = dict(meta, pending_judgments=[['gp-04', 2, 's1', 't2']])
+        got = pair(rows[:-1], other, meta_a=meta, meta_b=b)
+        self.assertEqual(got['coverage'], {'expected': 6, 'a': {'pass': 5, 'not_run': 1},
+                                          'b': {'fail': 1, 'missing_judge': 3, 'missing_check': 1, 'not_run': 1}})
+        self.assertEqual((got['n'], got['a_only']), (1, 1))
+        self.assertEqual(got['raw_failures'], {'a': 0, 'b': 2})
+        self.assertEqual(got['turns']['paired'], [('gp-04', 2, 's1', 't1')])
+        self.assertEqual(got['turns']['b']['not_run'], [('gp-04', 2, 's2', 't1')])
+        with self.assertRaisesRegex(ValueError, '重复'):
+            pair(rows, rows + rows[:1], meta_a=meta, meta_b=meta)
+        with self.assertRaisesRegex(ValueError, '原话'):
+            pair(rows, [dict(rows[0], user='different')], meta_a=meta, meta_b=meta)
+
+    def test_fallback_and_unknown_routes_do_not_count_as_new_answers(self):
+        from eval.multiturn.compare import pair
+        rows = PanelJudgeTest.rows({('d', str(i)): 'pass' for i in range(5)})
+        other = [dict(row) for row in rows]
+        other[0]['audit'] = ['LIO_HARNESS_TURN run_id=x outcome=answered intent=general']
+        other[1]['audit'] = ['LIO_HARNESS_TURN run_id=x outcome=declined:legacy_intent intent=trip_plan']
+        other[3]['verdict'] = 'not_applicable'
+        other[4]['degraded'] = True
+        got = pair(rows, other, meta_b={'profile': 'new-chain'})
+        self.assertEqual(got['n'], 1)
+        self.assertEqual(got['coverage']['b'], {'unknown_route': 1, 'fallback': 1, 'not_applicable': 1, 'degraded': 1, 'pass': 1})
+
+    def test_interrupted_rejudge_keeps_plan_and_counts_remaining_answers_as_missing_votes(self):
+        from eval.multiturn.judge import Verdicts
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            main(['run', '--chain', 'fake', '--ids', 'gp-04', '--judge', 'fake', '--reps', '1',
+                  '--out', str(root / 'answers')])
+
+            def cost(self, context, turn, answer, questions):
+                return Verdicts({q['id']: {'verdict': 'pass'} for q in questions}, cost_cny=Decimal('1'))
+
+            with patch.object(FakeJudge, 'judge', cost):
+                main(['judge', str(root / 'answers'), '--judge', 'fake', '--max-cny', '1', '--out', str(root / 'j')])
+            main(['pair', str(root / 'answers'), str(root / 'j'), '--out', str(root / 'p')])
+            result = json.loads((root / 'p/pair.json').read_text())
+            self.assertEqual(result['coverage']['b'], {'pass': 1, 'missing_judge': 2})
+            self.assertEqual(result['n'], 1)
+            self.assertTrue(result['fixture'])
+            self.assertIn('缺评', (root / 'p/pair.md').read_text())
+
+    def test_pair_requires_matching_judge_wire_model(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in ('a', 'b'):
+                main(['run', '--chain', 'fake', '--ids', 'gp-04', '--judge', 'fake', '--out', str(root / name)])
+                path = root / name / 'summary.json'
+                data = json.loads(path.read_text())
+                data['meta']['judge_wire_model'] = name
+                path.write_text(json.dumps(data))
+            with self.assertRaisesRegex(SystemExit, '请求型号'):
+                main(['pair', str(root / 'a'), str(root / 'b'), '--out', str(root / 'pair')])
+
+    def test_calibration_must_cover_missing_votes_and_review(self):
+        from eval.multiturn.labels import agree, pending_reviews, recommendation
+        a = {'t1': {'expect': 'pass'}, 't2': {'expect': 'fail'}}
+        agreement = agree(a, dict(a, t1={'expect': 'fail'}))
+        self.assertEqual(pending_reviews(agreement, []), 2)
+        reviews = [{'id': k, 'labels': v} for k, v in a.items()]
+        self.assertEqual(pending_reviews(agreement, reviews[:1]), 1)
+        self.assertEqual(pending_reviews(agreement, reviews), 0)
+        with self.assertRaises(SystemExit):
+            pending_reviews(agreement, reviews * 2)
+        cell = dict(gold_fail=50, gold_pass=50, miss_rate=0, false_rate=0, judge_missing=0)
+        judge = dict(judge='claude:claude-opus-5-5', judge_wire_model='claude-opus-5-5',
+                     judge_served_models=['claude-opus-5-5'])
+        cal = dict(judge, sample_turns=100, weighted=True, jt_reviewed=True, pending_reviews=0,
+                   by_criterion={'turn_expectation': cell})
+        result = dict(judge, fixture=False, coverage={'expected': 10}, n=10, interval=[0, 0],
+                      by_category={'turn_expectation': {}})
+        self.assertTrue(recommendation(result, cal)[0])
+        for change in (dict(sample_turns=99), dict(jt_reviewed=False), dict(pending_reviews=1),
+                       dict(judge_wire_model='other'), dict(judge_served_models=['other']),
+                       dict(by_criterion={'turn_expectation': dict(cell, judge_missing=1)})):
+            self.assertFalse(recommendation(result, dict(cal, **change))[0], change)
+        for change in (dict(n=9), dict(coverage={'expected': None}), dict(fixture=True), dict(by_category={})):
+            self.assertFalse(recommendation(dict(result, **change), cal)[0], change)
+
 
 class GapTest(unittest.TestCase):
     """共享笔记里攒下的测试缺口（#2648 E-3 第 4 个 PR 补）。"""

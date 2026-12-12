@@ -13,6 +13,10 @@
 from collections import Counter, defaultdict
 import random
 
+from eval.multiturn import cases
+from eval.multiturn.judge import questions_for
+from eval.multiturn.runner import _turn_verdict
+
 SEED = 2648
 RESAMPLES = 2000
 
@@ -21,8 +25,76 @@ def _key(row):
     return row['dialogue'], row['rep'], row['session'], row['turn']
 
 
-def _judged(rows):
-    return {_key(r): r for r in rows if r.get('judged', True) and r.get('verdict') in ('pass', 'fail')}
+def _planned(meta):
+    """用运行前选中的对话还原分母，包括两侧都没写出结果的轮。旧报告只作描述性比较。"""
+    ids = meta.get('planned_dialogues')
+    if not ids or meta.get('cases_digest') != cases.digest():
+        return None
+    dialogues = cases.select(cases.load(), ids=ids)
+    if len(dialogues) != len(ids):
+        raise ValueError('计划对话重复或不在题集中')
+    return {(d['id'], rep, session['id'], turn['id']): turn
+            for d in dialogues for rep in range(1, meta['reps'] + 1)
+            for session, turn in cases.judged_turns(d)}
+
+
+def _excluded(row, turn, profile):
+    if row.get('verdict') == 'not_applicable':
+        return 'not_applicable'
+    if turn is not None:
+        if row.get('user') != turn['user']:
+            raise ValueError(f'题目原话不一致：{_key(row)}')
+        if Counter(i['id'] for i in row.get('judge') or []) != Counter(q['id'] for q in questions_for(turn)):
+            return 'missing_judge'
+        if Counter(i['id'] for i in row.get('code') or []) != Counter(
+                c['id'] for c in turn['checks'] if c['type'] == 'code'):
+            return 'missing_check'
+        if any(type(c.get('passed')) is not bool for c in row['code']):
+            return 'missing_check'
+    if (row.get('verdict') not in ('pass', 'fail') or row.get('judge_error')
+            or any(i.get('verdict') not in ('pass', 'fail') for i in row.get('judge') or [])):
+        return 'missing_judge'
+    if turn is not None and row['verdict'] != _turn_verdict(row['code'], row['judge']):
+        raise ValueError(f'总判定与逐项结果不一致：{_key(row)}')
+    if row.get('degraded') or (row.get('evidence') or {}).get('inputs_missing'):
+        return 'degraded'
+    if row.get('status', 'completed') != 'completed' and row.get('verdict') == 'pass':
+        return 'execution_error'
+    if profile == 'new-chain':
+        outcomes = [line.partition(' outcome=')[2].split(' ')[0] for line in row.get('audit', [])
+                    if line.startswith('LIO_HARNESS_TURN ')]
+        if len(outcomes) != 1 or not outcomes[0]:
+            return 'unknown_route'
+        if outcomes[0].startswith('declined:'):
+            return 'fallback'
+        if outcomes[0] not in ('answered', 'answered_after_retry', 'conservative', 'program', 'fixed'):
+            return 'unknown_route'
+    elif profile == 'hk-live' and any(line.startswith('LIO_HARNESS_TURN ') for line in row.get('audit', [])):
+        return 'unknown_route'
+    return None
+
+
+def _judged(rows, meta, planned, keys):
+    indexed = {}
+    for row in rows:
+        if not row.get('judged', True):
+            continue
+        key = _key(row)
+        if key in indexed or (planned is not None and key not in planned):
+            raise ValueError(f'判定轮重复或不在计划中：{key}')
+        indexed[key] = row
+    pending = {tuple(k) for k in meta.get('pending_judgments', [])}
+    groups, valid = defaultdict(list), {}
+    for key in sorted(keys):
+        if key not in indexed:
+            groups['missing_judge' if key in pending else 'not_run'].append(key)
+            continue
+        row = indexed[key]
+        reason = _excluded(row, planned[key] if planned is not None else None, meta.get('profile'))
+        groups[reason or row['verdict']].append(key)
+        if not reason:
+            valid[key] = row
+    return valid, dict(groups)
 
 
 def _interval(clusters, seed=SEED, resamples=RESAMPLES):
@@ -39,9 +111,18 @@ def _interval(clusters, seed=SEED, resamples=RESAMPLES):
     return round(diffs[int(0.025 * resamples)], 4), round(diffs[int(0.975 * resamples) - 1], 4)
 
 
-def pair(rows_a, rows_b, *, seed=SEED):
+def pair(rows_a, rows_b, *, seed=SEED, meta_a=None, meta_b=None):
     """返回 {n, a_pass, b_pass, diff, interval, a_only, b_only, by_category}；只算两边都判过（pass/fail）的轮。"""
-    a, b = _judged(rows_a), _judged(rows_b)
+    meta_a, meta_b = meta_a or {}, meta_b or {}
+    plan_a, plan_b = _planned(meta_a), _planned(meta_b)
+    expected = set(plan_a or {}) | set(plan_b or {})
+    expected.update(_key(r) for rows in (rows_a, rows_b) for r in rows if r.get('judged', True))
+    a, groups_a = _judged(rows_a, meta_a, plan_a, expected)
+    b, groups_b = _judged(rows_b, meta_b, plan_b, expected)
+    failures = {side: sum(r.get('judged', True) and r.get('verdict') == 'fail' for r in rows)
+                for side, rows in (('a', rows_a), ('b', rows_b))}
+    coverage = dict(expected=len(expected) if plan_a is not None and plan_b is not None else None,
+                    a={k: len(v) for k, v in groups_a.items()}, b={k: len(v) for k, v in groups_b.items()})
     keys = sorted(set(a) & set(b))
     per_dialogue = defaultdict(lambda: [0, 0, 0])
     a_only = b_only = 0
@@ -66,7 +147,8 @@ def pair(rows_a, rows_b, *, seed=SEED):
                 cell = by_category.setdefault(name, {'n_a': 0, 'fail_a': 0, 'n_b': 0, 'fail_b': 0})
                 cell[f'n_{side}'] += 1
                 cell[f'fail_{side}'] += item['verdict'] == 'fail'
-    return dict(n=n, a_pass=a_pass, b_pass=b_pass, diff=round((b_pass - a_pass) / n, 4) if n else None,
+    return dict(n=n, coverage=coverage, raw_failures=failures, turns={'a': groups_a, 'b': groups_b, 'paired': keys},
+                a_pass=a_pass, b_pass=b_pass, diff=round((b_pass - a_pass) / n, 4) if n else None,
                 interval=[low, high], a_only=a_only, b_only=b_only, dialogues=len(per_dialogue),
                 only_in_a=len(set(a) - set(b)), only_in_b=len(set(b) - set(a)), seed=seed, by_category=by_category)
 
@@ -142,8 +224,21 @@ def pair_markdown(result, label_a, label_b):
     lines = [f'# 同轮配对：{label_a} 对 {label_b}', '']
     if result.get('same_vendor_reference'):
         lines += ['**同厂商评判，仅供参考**：两份结果的评委都和作答模型同厂商，这份对比不作正式结论。', '']
-    lines += [
-             f"- 两边都判过的轮：{result['n']}（{result['dialogues']} 段对话）；只在一边出现：{result['only_in_a']} / {result['only_in_b']}",
+    coverage = result['coverage']
+    total = coverage['expected'] if coverage['expected'] is not None else '未知（旧结果缺计划或题集已变）'
+    lines += [f"- 计划判定轮并集 {total}，有效配对 {result['n']}", '']
+    if result.get('fixture'):
+        lines += ['**模拟结果，仅验证链路，不能用于推荐或切换。**', '']
+    raw = result['raw_failures']
+    lines += [f"筛选前失败轮（含不参与配对的失败）为 {label_a} {raw['a']}、{label_b} {raw['b']}。", '']
+    fields = ('pass', 'fail', 'not_run', 'missing_judge', 'missing_check', 'not_applicable', 'degraded',
+              'fallback', 'unknown_route', 'execution_error')
+    lines += ['| 链路 | 通过 | 失败 | 未跑 | 缺评 | 缺代码检查 | 不适用 | 降级或缺资料 | 退回旧链 | 去向未知 | 状态异常 |',
+              '|---|' + '---|' * len(fields)]
+    for side, label in (('a', label_a), ('b', label_b)):
+        lines.append(f'| {label} | ' + ' | '.join(str(coverage[side].get(k, 0)) for k in fields) + ' |')
+    lines += ['',
+             f"- 两边都判过的轮：{result['n']}（{result['dialogues']} 段对话）；仅一边有效：{result['only_in_a']} / {result['only_in_b']}",
              f"- 通过：{label_a} {result['a_pass']}，{label_b} {result['b_pass']}；"
              f"只 {label_a} 过 {result['a_only']} 轮，只 {label_b} 过 {result['b_only']} 轮",
              f"- 通过率差（{label_b} − {label_a}）：{result['diff']}，95% 区间 {result['interval']}"

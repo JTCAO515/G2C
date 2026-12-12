@@ -25,7 +25,7 @@ import random
 import re
 
 from eval.multiturn.categories import CATEGORIES
-from eval.multiturn.judge import Verdicts, render
+from eval.multiturn.judge import VENDORS, Verdicts, render
 from eval.multiturn.rejudge import rejudge
 
 SEED = 2648
@@ -54,6 +54,8 @@ def standing(name, cell, t=None):
     if cell['gold_fail'] < t['min_n'] or cell['gold_pass'] < t['min_n']:
         return '样本不足', f"金标不通过 {cell['gold_fail']}、通过 {cell['gold_pass']}，每侧至少 {t['min_n']}"
     problems = []
+    if cell.get('judge_missing'):
+        problems.append(f"缺评 {cell['judge_missing']} 条")
     if cell['miss_rate'] > t['max_miss']:
         problems.append(f"漏判率 {cell['miss_rate']:.0%} 超过 {t['max_miss']:.0%}")
     if cell['false_rate'] > t['max_false']:
@@ -292,6 +294,20 @@ def apply_jt(gold, decisions):
     return out
 
 
+def pending_reviews(agreement, decisions):
+    """有裁定文件不代表分歧和抽查都已处理。分歧核到判据，抽查核整轮。"""
+    required = {(d['id'], d['question']) for d in agreement['disagreements']}
+    required.update((key, q) for key in agreement['for_jt']['spot_check'] for q in agreement['gold'][key])
+    reviewed = set()
+    for row in decisions:
+        for question in row['labels']:
+            entry = row['id'], question
+            if entry in reviewed or (entry not in required and question not in agreement['gold'].get(row['id'], {})):
+                raise SystemExit(f'裁定重复或不在标注中：{entry}')
+            reviewed.add(entry)
+    return len(required - reviewed)
+
+
 def wilson(k, n, z=1.96):
     if not n:
         return None, None
@@ -371,6 +387,8 @@ def report_markdown(result):
         lines.append(f"| {name} | {c['gold_fail']} | {c['missed']} | {rate(c['miss_rate'], c['miss_interval'])} | "
                      f"{c['gold_pass']} | {c['false_alarm']} | {rate(c['false_rate'], c['false_interval'])} | "
                      f"{c['not_applicable']} | {c['judge_missing']} | {c.get('standing') or standing(name, c)[0]} |")
+    if 'pending_reviews' in result:
+        lines += ['', f"本次对照 {result['sample_turns']} 轮，整批待裁定或抽查 {result['pending_reviews']} 条判据。"]
     return '\n'.join(lines) + '\n'
 
 
@@ -378,6 +396,14 @@ def gate(pair_result, calibration, thresholds=None):
     """“推荐进产品”门槛。pair_result：compare.pair 的输出（含 judge）；calibration：report 的输出。
     返回 (能否推荐, 理由列表)。理由为空才算过。"""
     reasons = []
+    if pair_result.get('fixture'):
+        reasons.append('模拟结果不作产品推荐')
+    if 'coverage' in pair_result:
+        expected = pair_result['coverage']['expected']
+        if not expected or expected != pair_result['n']:
+            reasons.append('计划轮数未知或有效配对不完整')
+    if not pair_result.get('by_category'):
+        reasons.append('没有可校准的判据')
     if pair_result.get('same_vendor_reference'):
         reasons.append('配对用的是同厂商评委，只作参考')
     low = (pair_result.get('interval') or [None])[0]
@@ -393,4 +419,23 @@ def gate(pair_result, calibration, thresholds=None):
         result, why = standing(name, table.get(name), t)
         if result != '过线':
             reasons.append(f'{name}：{result}（{why}）')
+    return not reasons, reasons
+
+
+def recommendation(pair_result, calibration):
+    """文件入口在统计门槛之外核实证据完整性。旧报告仍可阅读，不能据此推荐。"""
+    _, reasons = gate(pair_result, calibration)
+    if not pair_result.get('coverage') or pair_result.get('fixture') is not False:
+        reasons.append('缺少真实产品链路配对证明')
+    vendor, _, model = pair_result['judge'].partition(':')
+    if (not pair_result.get('judge_wire_model')
+            or calibration.get('judge_wire_model') != pair_result['judge_wire_model']
+            or calibration.get('judge_served_models') != pair_result.get('judge_served_models')
+            or len(pair_result.get('judge_served_models') or []) != 1
+            or vendor == 'dashscope' or model not in VENDORS.get(vendor, {}).get('prices', {})):
+        reasons.append('未核实同一在用评委型号')
+    if not calibration.get('weighted') or not 100 <= calibration.get('sample_turns', 0) <= 200:
+        reasons.append('缺少 100 到 200 轮加权校准')
+    if not calibration.get('jt_reviewed') or calibration.get('pending_reviews') != 0:
+        reasons.append('分歧裁定或抽查未完成')
     return not reasons, reasons

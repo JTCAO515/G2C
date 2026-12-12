@@ -226,6 +226,8 @@ def command_run(args):
     finally:
         if hasattr(chain, 'finish'):
             chain.finish()
+    args.planned_dialogues = [d['id'] for d in dialogues]
+    args.pending_judgments = []
     args.stopped = rows.stopped
     args.answer_ledger = _saved_ledger(out)
     write_outputs(out, prior_rows + list(rows), args, started)
@@ -292,6 +294,7 @@ def write_outputs(out, rows, args, started):
     meta = dict(chain=args.chain, profile=args.profile, mode=args.mode, judge=f'{args.judge}:{args.judge_model}',
                 reps=args.reps, splits=args.splits or list(case_lib.SPLITS), sources=args.sources, ids=args.ids,
                 cases_digest=case_lib.digest(), source_commit=commit, live_approval=args.live_approval,
+                planned_dialogues=args.planned_dialogues, pending_judgments=args.pending_judgments,
                 shard=getattr(args, 'shard', None), merged_from=getattr(args, 'merged_from', None),
                 rejudged_from=getattr(args, 'rejudged_from', None),
                 same_vendor_reference=bool(getattr(args, 'same_vendor_reference', False)),
@@ -363,6 +366,10 @@ def command_merge(args):
                             judge_skipped=first.get('judge_skipped'),
                             stopped='；'.join(f"{Path(d).name}：{m['stopped']}" for d, m in zip(args.shards, metas)
                                              if m.get('stopped')) or None)
+    ns.planned_dialogues = None
+    ns.pending_judgments = []
+    if all(m.get('planned_dialogues') for m in metas):
+        ns.planned_dialogues = [d for m in metas for d in m['planned_dialogues']]
     write_outputs(out, rows, ns, min(m['started'] for m in metas))
 
 
@@ -391,7 +398,8 @@ def command_judge(args):
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=False)
     started = datetime.now(timezone.utc).isoformat(timespec='seconds')
-    rows, stopped = rejudge(_read_rows(source / 'results.jsonl'), case_lib.load(None), judge, source,
+    answers = _read_rows(source / 'results.jsonl')
+    rows, stopped = rejudge(answers, case_lib.load(None), judge, source,
                             max_cny=cap, on_row=lambda r: print(
                                 f"{r['dialogue']}/{r['session']}/{r['turn']} r{r['rep']} {r.get('verdict', '-')}",
                                 flush=True))
@@ -410,6 +418,11 @@ def command_judge(args):
                             judge_wire=getattr(args, 'judge_wire', None), inputs_missing_turns=missing or None,
                             judge_skipped=getattr(args, 'judge_skipped', None),
                             max_cny=args.max_cny, cap_cny=args.max_cny, stopped='；'.join(notes) or None)
+    ns.planned_dialogues = meta.get('planned_dialogues')
+    # 重判中断时，剩下的轮已有作答，不能算作链路未跑。
+    ns.pending_judgments = [*meta.get('pending_judgments', []),
+                            *[[r['dialogue'], r['rep'], r['session'], r['turn']]
+                              for r in answers[len(rows):] if r.get('judged', True)]]
     write_outputs(out, rows, ns, started)
     if stopped:
         print(stopped, flush=True)
@@ -436,12 +449,22 @@ def command_pair(args):
     if same_a != same_b:  # 例如千问评 DeepSeek 对千问评通义：一边是独立评委、一边是同厂商，不能放在一起比
         raise SystemExit(f"一份是同厂商评判（仅供参考）、一份不是（{args.a}: {same_a} / {args.b}: {same_b}），不能配对；"
                          '换一家和两边作答都不同厂商的评委再比')
+    if meta_a.get('judge_wire_model') != meta_b.get('judge_wire_model'):
+        raise SystemExit('两份结果的评委请求型号不同，不能配对')
+    if meta_a.get('judge_served_models') != meta_b.get('judge_served_models'):
+        raise SystemExit('两份结果的评委回执型号不同，不能配对')
+    try:
+        result = pair(rows_a, rows_b, meta_a=meta_a, meta_b=meta_b)
+    except ValueError as error:
+        raise SystemExit(str(error)) from None
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=False)
     labels = (args.label_a or meta_a.get('profile') or 'A', args.label_b or meta_b.get('profile') or 'B')
-    result = pair(rows_a, rows_b)
     result.update(a=str(Path(args.a).resolve()), b=str(Path(args.b).resolve()), labels=list(labels),
-                  judge=meta_a.get('judge'), same_vendor_reference=same_a)
+                  cases_digest=meta_a.get('cases_digest'), judge=meta_a.get('judge'), same_vendor_reference=same_a,
+                  judge_wire_model=meta_a.get('judge_wire_model'), judge_served_models=meta_a.get('judge_served_models'),
+                  fixture=any(m.get('mode') != 'live' or m.get('chain') != 'local'
+                              or m['judge'].split(':')[0] in ('fake', 'none') for m in (meta_a, meta_b)))
     (out / 'pair.json').write_text(json.dumps(result, ensure_ascii=False, indent=1))
     (out / 'pair.md').write_text(pair_markdown(result, *labels))
     print(json.dumps({k: result[k] for k in ('n', 'a_pass', 'b_pass', 'diff', 'interval')}, ensure_ascii=False))
@@ -534,20 +557,34 @@ def command_labels(args):
                          ensure_ascii=False))
     elif args.action == 'report':
         agreed = json.loads(Path(args.agreement).read_text())
-        gold = lab.apply_jt(agreed['gold'], _read_rows(Path(args.jt)) if args.jt else [])
+        decisions = _read_rows(Path(args.jt)) if args.jt else []
+        pending = lab.pending_reviews(agreed, decisions)
+        gold = lab.apply_jt(agreed['gold'], decisions)
         if len(args.run) != 1:
             raise SystemExit('report 只对照一份评委结果：--run 写一个')
         (name, (_path, meta, rows)), = _labelled_runs(args.run).items()
         made = json.loads(Path(args.packet).read_text()) if args.packet else None
         if made is None or 'weights' not in made:
             raise SystemExit('report 要 --packet（带抽样权重）：分层抽样下不加权的率有偏')
+        if not gold.keys() <= made['weights'].keys():
+            raise SystemExit('标注和抽样材料不匹配，缺少权重')
+        answers = {lab.item_id(name, r): r.get('answer') for r in rows}
+        if len(answers) != len(rows):
+            raise SystemExit('评委结果包含重复轮')
+        for item in made['items']:
+            key = item['id']
+            if key.startswith(name + '/') and key in answers and answers[key] != lab.this_turn(item['prompt']):
+                raise SystemExit(f'评委和标注员看的是不同回答：{key}')
         result = lab.report(gold, name, rows, meta.get('judge'), made['weights'])
-        result['jt_reviewed'] = bool(args.jt)
+        result.update(jt_reviewed=bool(decisions) and not pending, pending_reviews=pending,
+                      sample_turns=sum(k.startswith(name + '/') for k in gold),
+                      judge_wire_model=meta.get('judge_wire_model'), judge_served_models=meta.get('judge_served_models'))
         _write_new(Path(args.out) / 'calibration.json', json.dumps(result, ensure_ascii=False, indent=1))
         _write_new(Path(args.out) / 'calibration.md', lab.report_markdown(result))
         print(json.dumps(dict(judge=result['judge'], criteria=len(result['by_criterion'])), ensure_ascii=False))
     elif args.action == 'gate':
-        ok, reasons = lab.gate(json.loads(Path(args.pair).read_text()), json.loads(Path(args.calibration).read_text()))
+        ok, reasons = lab.recommendation(json.loads(Path(args.pair).read_text()),
+                                         json.loads(Path(args.calibration).read_text()))
         print(json.dumps(dict(recommend=ok, reasons=reasons), ensure_ascii=False))
         if not ok:
             raise SystemExit(1)
