@@ -13,7 +13,7 @@ def lost_passport_steps(draft, request, state, route, cards):
     """A question about a lost passport that the gate gives no reviewed lead for ("如果护照丢了怎么办"): the answer still
     says to report it to the police and to go to the embassy or consulate."""
     from ..lio_safety_gate import answer_lacks
-    lines = answer_lacks(request.text, draft.text)
+    lines = answer_lacks(request.text, draft.text, request.locale)
     if not lines:
         return ()
     return (Problem('lost_passport_steps', 'The traveler asks what to do about a lost passport. The answer must also '
