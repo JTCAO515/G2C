@@ -109,6 +109,17 @@
 #   holds the name, as SAFETY. The image must register it (first by #2975); every older image does not, so
 #   rollback-check counts it in worker.env, api.env and common.env: unset it before rolling back to an image built
 #   before efc0d333. No order with any other key; `lab-off` leaves it.
+# CJ_LIO_SAFETY_FIRST (#3076, registered by #3078, merged 9773f466; Hong Kong turns it on after S24, coordinator 1356):
+#   a Lio message about a danger to life or another high-risk matter gets the reviewed safety lines first and changes
+#   no memory that turn, before any answer branch (cj_api.lio_safety_first, read by the worker only: agent worker.py).
+#   `set CJ_LIO_SAFETY_FIRST=1` / `unset CJ_LIO_SAFETY_FIRST <sha256|unchecked>`, worker.env only, one recreate each.
+#   Only `1` is written: the reader takes exactly '0' or '1' and fails the answer on anything else. Off is `unset`.
+#   Never in common.env (#2466) or api.env (the API does not read it); `set` refuses while either holds the name, as
+#   SAFETY. The image must register it (first by #3078); every older image does not (S23 4d5cebfe included), so
+#   rollback-check counts it in worker.env, api.env and common.env: unset it before rolling back to an image built
+#   before 9773f466. One order (coordinator 1207, 1210): CJ_LIO_MEMORY_COMMANDS may only be on while this switch is,
+#   so `unset CJ_LIO_SAFETY_FIRST` is refused while worker.env holds any CJ_LIO_MEMORY_COMMANDS line, `unchecked`
+#   included (this script never writes that name; take it off first by its own procedure). `lab-off` leaves it.
 # CJ_LIO_HARNESS and CJ_LIO_HARNESS_SUBJECTS_JSON (build 100, #2657/#2687, registered by #2814, merged 16c61426; when and
 #   for whom Hong Kong turns it on is the coordinator's): the new Lio chain answers a listed account's turn before the
 #   old one (lio_harness.switch, read by the worker only). As the dialogue-history pair above: worker.env only, one
@@ -138,6 +149,7 @@
 #        s-worker-flag.sh set CJ_LIO_DIALOGUE_HISTORY=1
 #        s-worker-flag.sh set CJ_LIO_ENTRY_RULES=1
 #        s-worker-flag.sh set CJ_LIO_NO_TRAILING_QUESTION=1
+#        s-worker-flag.sh set CJ_LIO_SAFETY_FIRST=1
 #        s-worker-flag.sh set CJ_LIO_HARNESS_SUBJECTS_JSON=<trial subject>[,<trial subject>...]
 #        s-worker-flag.sh set CJ_LIO_HARNESS=1
 #        s-worker-flag.sh rollback-check
@@ -153,11 +165,11 @@
 #        s-worker-flag.sh show
 #            worker.env sha256, which of these names it holds, and what the running worker reads for them.
 set -euo pipefail
-KEYS='^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_MODEL_PROVIDER|CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_ARRIVAL_BUTTON|CJ_LIO_SAFETY_LINES|CJ_LIO_DIALOGUE_HISTORY|CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON|CJ_LIO_ENTRY_RULES|CJ_LIO_NO_TRAILING_QUESTION|CJ_LIO_HARNESS|CJ_LIO_HARNESS_SUBJECTS_JSON)'
+KEYS='^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_MODEL_PROVIDER|CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_ARRIVAL_BUTTON|CJ_LIO_SAFETY_LINES|CJ_LIO_DIALOGUE_HISTORY|CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON|CJ_LIO_ENTRY_RULES|CJ_LIO_NO_TRAILING_QUESTION|CJ_LIO_SAFETY_FIRST|CJ_LIO_HARNESS|CJ_LIO_HARNESS_SUBJECTS_JSON)'
 MODE=${1:?set|unset|show|rollback-check|lab-off}; shift
 case "$MODE" in
-    set) { [ $# -eq 1 ] && [[ "$1" =~ ^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_LIO_ARRIVAL_BUTTON)=on$|^CJ_MODEL_PROVIDER=deepseek$|^(CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_SAFETY_LINES|CJ_LIO_DIALOGUE_HISTORY|CJ_LIO_ENTRY_RULES|CJ_LIO_NO_TRAILING_QUESTION|CJ_LIO_HARNESS)=1$|^CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=(all|m4-synthetic-[a-z0-9-]{1,80}(,m4-synthetic-[a-z0-9-]{1,80}){0,255})$|^CJ_LIO_HARNESS_SUBJECTS_JSON=m4-synthetic-demo-[a-z0-9]{12}(,m4-synthetic-demo-[a-z0-9]{12}){0,255}$ ]]; } \
-             || { echo 'set KEY=on | CJ_MODEL_PROVIDER=deepseek | CJ_LIO_PROMPT_V2=1 | CJ_LIO_TARGETED_MAX=1 | CJ_LIO_FACT_BLOCKS=1 | CJ_LIO_ARRIVAL_BUTTON=on | CJ_LIO_SAFETY_LINES=1 | CJ_LIO_DIALOGUE_HISTORY=1 | CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=all|<subject>,... | CJ_LIO_ENTRY_RULES=1 | CJ_LIO_NO_TRAILING_QUESTION=1 | CJ_LIO_HARNESS=1 | CJ_LIO_HARNESS_SUBJECTS_JSON=<trial subject>,... (one key)' >&2; exit 1; };;
+    set) { [ $# -eq 1 ] && [[ "$1" =~ ^(CJ_LIO_MEMORY_GUARD|CJ_LIO_OPENING_FILTER|CJ_LIO_PRACTICAL_STANDALONE|CJ_LIO_PLAN_MEMORY|CJ_LIO_MEMORY_USED|CJ_LIO_ARRIVAL_BUTTON)=on$|^CJ_MODEL_PROVIDER=deepseek$|^(CJ_LIO_PROMPT_V2|CJ_LIO_TARGETED_MAX|CJ_LIO_FACT_BLOCKS|CJ_LIO_SAFETY_LINES|CJ_LIO_DIALOGUE_HISTORY|CJ_LIO_ENTRY_RULES|CJ_LIO_NO_TRAILING_QUESTION|CJ_LIO_SAFETY_FIRST|CJ_LIO_HARNESS)=1$|^CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=(all|m4-synthetic-[a-z0-9-]{1,80}(,m4-synthetic-[a-z0-9-]{1,80}){0,255})$|^CJ_LIO_HARNESS_SUBJECTS_JSON=m4-synthetic-demo-[a-z0-9]{12}(,m4-synthetic-demo-[a-z0-9]{12}){0,255}$ ]]; } \
+             || { echo 'set KEY=on | CJ_MODEL_PROVIDER=deepseek | CJ_LIO_PROMPT_V2=1 | CJ_LIO_TARGETED_MAX=1 | CJ_LIO_FACT_BLOCKS=1 | CJ_LIO_ARRIVAL_BUTTON=on | CJ_LIO_SAFETY_LINES=1 | CJ_LIO_DIALOGUE_HISTORY=1 | CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=all|<subject>,... | CJ_LIO_ENTRY_RULES=1 | CJ_LIO_NO_TRAILING_QUESTION=1 | CJ_LIO_SAFETY_FIRST=1 | CJ_LIO_HARNESS=1 | CJ_LIO_HARNESS_SUBJECTS_JSON=<trial subject>,... (one key)' >&2; exit 1; };;
     unset) { [ $# -eq 2 ] && [[ "$1" =~ $KEYS$ ]] && [[ "$2" =~ ^([0-9a-f]{64}|unchecked)$ ]]; } \
                || { echo 'unset KEY <sha256|unchecked>' >&2; exit 1; };;
     show|rollback-check) [ $# -eq 0 ] || { echo "$MODE takes no argument" >&2; exit 1; };;
@@ -185,14 +197,16 @@ EVERYONE='all'
 ENTRY='CJ_LIO_ENTRY_RULES'                        # P0-3 #2578: value `1`, worker.env only, as SAFETY
 TRAIL='CJ_LIO_NO_TRAILING_QUESTION'               # #2650/#2975: value `1`, worker.env only, as ENTRY; needs CJ_LIO_PROMPT_TEMPLATE=1 in common.env
 TEMPLATE_ON=b'CJ_LIO_PROMPT_TEMPLATE=1'           # the only common.env line that lets TRAIL act (lio_prompt.template_enabled)
+SFIRST='CJ_LIO_SAFETY_FIRST'                      # #3076/#3078: value `1`, worker.env only, as ENTRY; unset refused while MEMCMD is there
+MEMCMD='CJ_LIO_MEMORY_COMMANDS'                   # #2660: never written here; only its presence is counted (coordinator 1210)
 HARNESS='CJ_LIO_HARNESS'                          # build 100 #2657/#2814: value `1`, worker.env only; needs HLIST first
 HLIST='CJ_LIO_HARNESS_SUBJECTS_JSON'              # build 100 #2657/#2814: trial subjects (JSON array), never `all` from here; worker.env only
 TRIAL=r'm4-synthetic-demo-[a-z0-9]{12}'           # a trial subject, as deploy.hk.configuration.beta_subjects() requires of the demo list
 LISTS=(ROSTER,HLIST)                              # subject lists: written as a compact JSON array, shown only as a count
-WORKER_ONLY=(ARRIVAL,SAFETY,DIALOG,ROSTER,ENTRY,TRAIL,HARNESS,HLIST)  # never in api.env (`set` refuses) nor common.env (rollback-check counts)
+WORKER_ONLY=(ARRIVAL,SAFETY,DIALOG,ROSTER,ENTRY,TRAIL,SFIRST,HARNESS,HLIST)  # never in api.env (`set` refuses) nor common.env (rollback-check counts)
 NEWER=LAB+(FACT,)+WORKER_ONLY                     # first registered after 86effffb: rollback-check counts these
 LABOFF=(MAX,PROMPT,PROVIDER)                      # `lab-off` removes these in one write (GUARD stays)
-ON=dict({k:'on' for k in LIO+MEMORY},**{PROVIDER:'deepseek'},**{k:'1' for k in LAB+(FACT,SAFETY,DIALOG,ENTRY,TRAIL,HARNESS)},**{ARRIVAL:'on'})   # the only value `set` writes (LISTS: below)
+ON=dict({k:'on' for k in LIO+MEMORY},**{PROVIDER:'deepseek'},**{k:'1' for k in LAB+(FACT,SAFETY,DIALOG,ENTRY,TRAIL,SFIRST,HARNESS)},**{ARRIVAL:'on'})   # the only value `set` writes (LISTS: below)
 KEYS=LIO+MEMORY+(PROVIDER,)+LAB+(FACT,)+WORKER_ONLY             # the keys this script may change
 SHOWN=KEYS+(SECRET,)                                      # the names reported; SECRET only as a count and "loaded"
 OWNER=(10001,10001);LIMIT=65536   # compose runs the worker as 10001:10001; the loader reads at most 65536 bytes
@@ -274,7 +288,7 @@ def probe():
     """(the running image registers what `key` needs, what the worker's loader reads for these names) in one process.
     A Lio key needs all three Lio switches registered (as in b7c1e8a6); a memory key (s-step68), a Lab key (step 17 ⑦)
     CJ_LIO_FACT_BLOCKS (#2435), CJ_LIO_ARRIVAL_BUTTON (#1595), CJ_LIO_SAFETY_LINES (#2529), either dialogue-history
-    name (#2580), CJ_LIO_ENTRY_RULES (#2578), CJ_LIO_NO_TRAILING_QUESTION (#2975) or either new-chain name (#2814) needs itself registered; lab-off only removes lines and needs nothing;
+    name (#2580), CJ_LIO_ENTRY_RULES (#2578), CJ_LIO_NO_TRAILING_QUESTION (#2975), CJ_LIO_SAFETY_FIRST (#3078) or either new-chain name (#2814) needs itself registered; lab-off only removes lines and needs nothing;
     the provider needs both MODEL_SUPPLIER_KEYS."""
     got=in_worker(PROBE)
     if not isinstance(got,dict) or not isinstance(got.get('seen'),dict) or set(got['seen'])!=set(SHOWN):return False,'readback_failed'
@@ -318,7 +332,7 @@ if mode=='show':
     got=in_worker(PROBE);reg=set(got.get('known') or ()) if isinstance(got,dict) else set()
     print(json.dumps(dict(sha256=digest(raw),present={k:count(raw,k) for k in SHOWN},retired=sum(count(raw,k) for k in RETIRED),seen=readback(),preflight=preflight(),
                           registered=dict(lio=set(LIO)<=reg,memory=set(MEMORY)<=reg,provider={PROVIDER,SECRET}<=reg,lab=set(LAB)<=reg,fact=FACT in reg,arrival=ARRIVAL in reg,safety=SAFETY in reg,
-                                          dialogue={DIALOG,ROSTER}<=reg,entry=ENTRY in reg,trailing=TRAIL in reg,harness={HARNESS,HLIST}<=reg),
+                                          dialogue={DIALOG,ROSTER}<=reg,entry=ENTRY in reg,trailing=TRAIL in reg,safety_first=SFIRST in reg,harness={HARNESS,HLIST}<=reg),
                           rollback_ready=ready_or_none(raw)),sort_keys=True));sys.exit(0)
 if mode=='rollback-check':
     # Step 17 ⑦: image 86effffb and older refuse a worker.env/api.env name they do not register, so these names must be
@@ -327,7 +341,7 @@ if mode=='rollback-check':
     print(json.dumps(dict(sha256=digest(raw),present=present,rollback_ready=ready,
                           older_than_d3422fb3_also_needs_removed={k:count(raw,k) for k in (PROVIDER,SECRET)}),sort_keys=True))
     if not ready:raise SystemExit('a name newer than 86effffb is still in worker.env, api.env or common.env: unset '+MAX+', then '+PROMPT+
-                                  ', and '+FACT+' (this script, worker.env) and '+ARRIVAL+', '+SAFETY+', '+DIALOG+', '+ROSTER+', '+ENTRY+', '+TRAIL+', '+HARNESS+', '+HLIST+' (this script, worker.env) before rolling back to 86effffb or 7c355eb1 ('+ARRIVAL+': to any image older than bdbb25ca; '+SAFETY+': to any image built before #2529; the dialogue pair: to any image built before 0e595168; '+ENTRY+': to any image built before 190c0b81; '+TRAIL+': to any image built before efc0d333; the new-chain pair: to any image built before 16c61426)')
+                                  ', and '+FACT+' (this script, worker.env) and '+ARRIVAL+', '+SAFETY+', '+DIALOG+', '+ROSTER+', '+ENTRY+', '+TRAIL+', '+SFIRST+', '+HARNESS+', '+HLIST+' (this script, worker.env) before rolling back to 86effffb or 7c355eb1 ('+ARRIVAL+': to any image older than bdbb25ca; '+SAFETY+': to any image built before #2529; the dialogue pair: to any image built before 0e595168; '+ENTRY+': to any image built before 190c0b81; '+TRAIL+': to any image built before efc0d333; '+SFIRST+': to any image built before 9773f466; the new-chain pair: to any image built before 16c61426)')
     sys.exit(0)
 # One api/worker change at a time: the same lock as s-common-flag.sh, which also recreates the worker.
 lockfile=open(str(R/'probes/common-flag.lock'),'a')
@@ -342,7 +356,7 @@ assert not any(count(raw,k) for k in RETIRED),'/'.join(k for k in RETIRED if cou
 touched=LABOFF if mode=='lab-off' else (key,)
 for k in touched:assert k.encode() not in names(COMMON.read_bytes()),'key is in common.env; the worker would refuse to start'
 if mode=='set' and key in WORKER_ONLY:
-    # #1595, #2529, #2580, #2578, #2975, #2814 (WORKER_ONLY): worker only (unset is never refused for this, so it can always be undone).
+    # #1595, #2529, #2580, #2578, #2975, #3078, #2814 (WORKER_ONLY): worker only (unset is never refused for this, so it can always be undone).
     # In api.env it is not this script's to remove; the API does not read these names and an image that does not register
     # one refuses it there.
     assert key.encode() not in names((R/'api.env').read_bytes()),key+' is in api.env: it belongs in worker.env only; nothing written'
@@ -422,6 +436,8 @@ else:
     # Step 17 ⑦: off in the order CJ_LIO_TARGETED_MAX -> CJ_LIO_PROMPT_V2 -> provider -> GUARD. Also with `unchecked`.
     if key==PROMPT:assert count(raw,MAX)==0,MAX+' is in worker.env: unset it first'
     if key==PROVIDER:assert not any(count(raw,k) for k in LAB),'a Lab key is in worker.env: unset '+MAX+' and then '+PROMPT+' first'
+    # Coordinator 1207/1210: memory commands only while safety-first is on. Also with `unchecked`; the name only is read.
+    if key==SFIRST:assert count(raw,MEMCMD)==0,MEMCMD+' is in worker.env: take it off first (not by this script); nothing written'
     new=b'\n'.join(l for l in lines if l.split(b'=',1)[0]!=key.encode())
     assert expect=='unchecked' or digest(new)==expect,'removing the line does not give the expected file; nothing written'
 assert len(new)<=LIMIT,'worker.env would exceed the loader limit'
