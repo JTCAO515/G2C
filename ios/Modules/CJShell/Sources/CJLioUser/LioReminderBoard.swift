@@ -253,6 +253,9 @@ final class LioReminderBoard {
         guard setting.insert(id).inserted else { return .setting }
         defer { setting.remove(id); revision += 1 }
         outcomes.removeValue(forKey: id)
+        // Keep the same cancellation marker through the final pending read, even after the
+        // scheduler has handed the request over to the traveler.
+        let booking = trigger.reminderKind == .bookingRelease ? LioBookingIntent.current(id, in: center) : nil
         var result = await schedule(trigger, scope: scope, client: client, language: language, now: now,
                                     profile: profile, isCurrent: isCurrent)
         guard isCurrent() else { return .failed }
@@ -263,6 +266,8 @@ final class LioReminderBoard {
             guard isCurrent() else { return .failed }
             if !pending { result = .notSet }
         }
+        if booking?.superseded == true { return .notSet }
+        if booking?.cancelled == true { result = .notSet }
         outcomes[id] = result
         return result
     }

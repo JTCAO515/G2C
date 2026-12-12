@@ -238,6 +238,54 @@ extension LioTravelProfile {
     }
 }
 
+/// The card and the booking page can use different schedulers for the same account-scoped ID.
+/// Share one marker for the lifetime of their in-flight operations, never a persistent opt-out.
+/// A cancellation may run inside a notification-centre callback, so it cannot queue behind that add.
+@MainActor final class LioBookingIntent {
+    private static let active = NSHashTable<LioBookingIntent>.weakObjects()
+    private let id: String
+    private let domain: ObjectIdentifier
+    private(set) var cancelled = false
+    private(set) var superseded = false
+    private(set) var removal: Task<Void, Never>?
+
+    private init(id: String, domain: ObjectIdentifier) {
+        self.id = id
+        self.domain = domain
+        Self.active.add(self)
+    }
+
+    static func current(_ id: String, in center: any LioAttractionReminderCenter) -> LioBookingIntent {
+        // System centre wrappers are values pointing to the same device. Each in-memory
+        // notification centre is a separate object, even when it uses the same fixture IDs.
+        let domain = type(of: center) is AnyClass ? ObjectIdentifier(center as AnyObject) : ObjectIdentifier(type(of: center))
+        return active.allObjects.first { !$0.cancelled && $0.id == id && $0.domain == domain }
+            ?? LioBookingIntent(id: id, domain: domain)
+    }
+
+    /// An older cancelled tap must not report "no pending reminder" over a newer explicit booking.
+    func didSchedule() {
+        for prior in Self.active.allObjects where prior.cancelled && prior.id == id && prior.domain == domain {
+            prior.superseded = true
+        }
+    }
+
+    func cancel(in center: any LioAttractionReminderCenter, ledger: LioServerReminderLedger) async {
+        cancelled = true
+        // Invalidate previous taps immediately. A subsequent explicit tap waits only for the
+        // removal, then uses its own marker. Consecutive cancellations finish in order.
+        let next = Self.current(id, in: center)
+        let task = Task { [self] in
+            await removal?.value
+            await center.remove(id)
+            ledger.forget(id)
+        }
+        next.removal = task
+        await task.value
+        next.removal = nil
+    }
+}
+
 /// Makes the system's pending reminders match what the traveller asked for: adds the missing ones, replaces the
 /// changed ones and removes this account's engine reminders that no longer apply (a place left the plan, the lead
 /// time changed, a switch was turned off). Reminders of other kinds and other accounts are never touched.

@@ -488,6 +488,8 @@ extension LioReminderBoardTests {
         @MainActor var duringAuthorization: (() async throws -> Void)?
         @MainActor var granted = true
         @MainActor var duringPendingRead: (() -> Void)?
+        @MainActor var beforeSnapshot: (() async -> Void)?
+        @MainActor var afterSnapshot: (() async -> Void)?
         @MainActor var duringDeliveredRead: (() async -> Void)?
         @MainActor var duringAdd: ((String) async throws -> Void)?
         @MainActor var duringRemove: ((String) -> Void)?
@@ -508,7 +510,10 @@ extension LioReminderBoardTests {
         }
         @MainActor func pendingIDs() async -> Set<String> {
             duringPendingRead?()
-            return inner.pending
+            await beforeSnapshot?()
+            let snapshot = inner.pending
+            await afterSnapshot?()
+            return snapshot
         }
         @MainActor func deliveredIDs() async -> Set<String> {
             await duringDeliveredRead?()
@@ -1228,5 +1233,159 @@ extension LioReminderBoardTests {
         await board.refresh(client: client(exchanges), scope: other, profile: profile(), language: .english, now: now, rules: nil)
         #expect(board.outcome(for: card, scope: other) == nil)
         #expect(await !board.isSet(card, scope: other))
+    }
+}
+
+extension LioReminderBoardTests {
+    /// #3189: a completed cancellation takes precedence over the older tap, even if the final
+    /// pending read captured the old request and a refresh ran before that read returned.
+    @Test(arguments: [true, false], ["authorization", "before-snapshot", "after-read", "after-read-refresh"])
+    func oldBookingCannotUndoCancellation(manual: Bool, when: String) async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let scheduler = LioAttractionReminderScheduler(center: center, scope: scope, defaults: store)
+        let ledger = LioServerReminderLedger(defaults: store, scope: scope)
+        let card = try #require(LioReminderTrigger(record: booking))
+        let id = try #require(LioServerReminderPlanner.identifier(card, scope: scope))
+        if manual {
+            let rule = try #require(card.rule)
+            let date = try #require(LioAttractionBookingRule.day(card.day))
+            let request = try #require(scheduler.request(for: rule, visit: date, now: now, language: .english))
+            try #require(await scheduler.schedule(request) == .scheduled)
+        }
+        LioReminderSettingsStore(defaults: store, scope: scope).save(.init(levels: [.bookingRelease: .inAppAndNotify]))
+        exchanges.body = reply([booking])
+        let client = client(exchanges)
+        await board.refresh(client: client, scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        try #require(center.inner.pending == [id] && ledger.load().isEmpty == manual)
+        var adds = 0, cancellations = 0, reads = 0
+        center.duringAdd = { _ in adds += 1 }
+        let cancel = { @MainActor in
+            await scheduler.cancel(id)
+            cancellations += 1
+            #expect(center.inner.pending.isEmpty)
+        }
+        switch when {
+        case "authorization": center.duringAuthorization = cancel
+        case "before-snapshot":
+            center.beforeSnapshot = { [weak center] in
+                center?.beforeSnapshot = nil
+                await cancel()
+            }
+        default:
+            center.afterSnapshot = { [weak center] in
+                reads += 1
+                guard reads == 2 else { return }
+                center?.afterSnapshot = nil
+                await cancel()
+                if when == "after-read-refresh" {
+                    await board.refresh(client: client, scope: self.scope, profile: self.profile(), language: .english,
+                                        now: self.now.addingTimeInterval(60), rules: nil)
+                }
+            }
+        }
+        let outcome = await board.remind(card, scope: scope, language: .english, now: now, profile: profile())
+        center.duringAuthorization = nil
+        center.afterSnapshot = nil
+        #expect(cancellations == 1)
+        #expect(adds == 0 && center.inner.pending.isEmpty && ledger.load().isEmpty)
+        #expect(outcome == .notSet && board.outcome(for: card, scope: scope) == .notSet)
+        #expect(await board.remind(card, scope: scope, language: .english, now: now, profile: profile()) == .set)
+        #expect(adds == 1 && center.inner.pending == [id] && ledger.load().isEmpty)
+    }
+}
+
+extension LioReminderBoardTests {
+    @Test(arguments: [true, false])
+    func aNewExplicitBookingSurvivesTheOlderCallback(duringAuthorization: Bool) async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let scheduler = LioAttractionReminderScheduler(center: center, scope: scope, defaults: store)
+        let card = try #require(LioReminderTrigger(record: booking))
+        let rule = try #require(card.rule)
+        let date = try #require(LioAttractionBookingRule.day(card.day))
+        let request = try #require(scheduler.request(for: rule, visit: date, now: now, language: .english))
+        try #require(await scheduler.schedule(request) == .scheduled)
+        exchanges.body = reply([booking])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        var reads = 0, adds = 0
+        center.duringAdd = { _ in adds += 1 }
+        let replace = { @MainActor in
+            await scheduler.cancel(request.id)
+            #expect(center.inner.pending.isEmpty)
+            do { #expect(try await scheduler.schedule(request) == .scheduled) }
+            catch { Issue.record(error) }
+        }
+        if duringAuthorization {
+            center.duringAuthorization = { [weak center] in
+                center?.duringAuthorization = nil
+                await replace()
+            }
+        } else {
+            center.afterSnapshot = { [weak center] in
+                reads += 1
+                guard reads == 2 else { return }
+                center?.afterSnapshot = nil
+                await replace()
+            }
+        }
+        let result = await board.remind(card, scope: scope, language: .english, now: now, profile: profile())
+        #expect(result == .notSet && adds == 1)
+        #expect(board.outcome(for: card, scope: scope) == nil, "no stale feedback over the later explicit booking")
+        #expect(center.inner.pending == [request.id])
+        #expect(await board.handSet(card, scope: scope) == 1)
+        #expect(LioServerReminderLedger(defaults: store, scope: scope).load().isEmpty)
+    }
+
+    @Test func cancellingAnotherIDOrAccountDoesNotInvalidateTheCurrentHandover() async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let a = LioAttractionReminderScheduler(center: center, scope: scope, defaults: store)
+        let other = LioAttractionReminderScope(account: "B")
+        let b = LioAttractionReminderScheduler(center: center, scope: other, defaults: store)
+        let card = try #require(LioReminderTrigger(record: booking))
+        let id = try #require(LioServerReminderPlanner.identifier(card, scope: scope))
+        let another = try #require(LioServerReminderPlanner.identifier(card, scope: other))
+        let different = try #require(manualBookings().first)
+        LioReminderSettingsStore(defaults: store, scope: scope).save(.init(levels: [.bookingRelease: .inAppAndNotify]))
+        exchanges.body = reply([booking])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        try await center.inner.add(different)
+        try await center.inner.add(.init(id: another, fire: now, title: "", body: ""))
+        center.duringDeliveredRead = {
+            await b.cancel(id) // Foreign key: no permission to cancel it.
+            await b.cancel(another)
+            await a.cancel(different.id)
+        }
+        let outcome = await board.remind(card, scope: scope, language: .english, now: now, profile: profile())
+        center.duringDeliveredRead = nil
+        #expect(outcome == .set && board.outcome(for: card, scope: scope) == .set)
+        #expect(center.inner.pending == [id])
+        #expect(LioServerReminderLedger(defaults: store, scope: scope).load().isEmpty)
+    }
+
+    @Test(arguments: [true, false])
+    func cancelWhileAddingDoesNotLeaveALateWrite(ambiguousFailure: Bool) async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let scheduler = LioAttractionReminderScheduler(center: center, scope: scope, defaults: store)
+        exchanges.body = reply([booking])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        var entered = false
+        let inner = center.inner
+        center.duringAdd = { id in
+            entered = true
+            await scheduler.cancel(id)
+            if ambiguousFailure {
+                try await inner.add(.init(id: id, fire: self.now, title: "", body: ""))
+                throw SharedFakeNotificationCenter.AddFailed()
+            }
+        }
+        #expect(await board.remind(card, scope: scope, language: .english, now: now) == .notSet)
+        center.duringAdd = nil
+        #expect(entered && center.inner.pending.isEmpty)
+        #expect(board.outcome(for: card, scope: scope) == .notSet)
+        #expect(await board.remind(card, scope: scope, language: .english, now: now) == .set)
     }
 }
