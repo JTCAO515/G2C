@@ -99,6 +99,18 @@ def test_list_is_answered_from_the_guarded_items_without_the_model():
     assert '花生' not in state.text
 
 
+def test_payment_followup_only_lists_preferences_for_an_explicit_memory_query():
+    earlier = ('我刚才买票一直显示支付失败。',)
+    answer = '支付时显示了什么提示？'
+    for question in ('你知道我什么情况吗？', '你知道我啥情况？'):
+        status, state, tools, _, _ = run(question, ON, earlier=earlier, answer=answer)
+        assert status == 'completed' and tools.inputs is not None and state.text == answer
+
+    status, state, tools, extraction, _ = run('你记得我哪些情况？', ON, earlier=earlier)
+    assert status == 'completed' and tools.inputs is None and extraction.calls == []
+    assert state.text == '我目前保存了这些偏好：\n- 慢节奏的旅行\n- Museums\n可以在「记忆」页查看和修改。'
+
+
 def test_list_says_nothing_saved_memory_off_or_unreadable():
     _, state, _, _, _ = run('What do you remember about me?', ON, run=Run(('我对花生过敏',)), locale='en')
     assert state.text == REPLIES[('list', 'empty')]['en']
