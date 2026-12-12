@@ -3,6 +3,7 @@
 Only the traveler messages come from the corpus. Prior replies, receipts and drafts are
 synthetic. These tests check inputs and enforcement, never score model answer quality.
 """
+from dataclasses import replace
 from datetime import date
 from unittest.mock import Mock
 
@@ -10,6 +11,8 @@ import pytest
 
 from cj_api.lio_harness import TurnRequest, TurnState, handle_turn
 from cj_api.lio_harness.data import HistoryTurn, WriteStatus
+from cj_api.lio_harness.safety_profile import Profile, Stated
+from cj_api.lio_harness.switch import safety_profile_enabled
 from cj_api.lio_harness.testing import ports
 from cj_api.lio_harness_host import memory_intent
 from eval.multiturn import cases
@@ -74,6 +77,10 @@ def test_latest_question(sessions, session, current, previous, trigger):
         classify.assert_not_called()
         assert result.trace['route']['intent'] == 'city_transport'
     else:
+        if safety_profile_enabled():
+            # Only gp-02/t1 states a constraint ("we're both vegetarian") before the current question.
+            constraints = (Stated('vegetarian', 'history'),) if session == ('gp-02', 's1') else ()
+            state = replace(state, safety_profile=Profile(constraints=constraints))
         classify.assert_called_once_with(request, state)
 
 
