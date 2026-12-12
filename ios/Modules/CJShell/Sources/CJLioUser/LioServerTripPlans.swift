@@ -71,6 +71,10 @@ final class LioServerTripPlans {
     /// inputs, reads nothing.
     func refresh(library: LioTripLibrary?, localIDs: Set<String>, recent: [String] = [], revision: Int = 0, owner: UUID?,
                  now: ContinuousClock.Instant = .now) async {
+        guard !Task.isCancelled else { return }
+        // Even a visit served from cache supersedes an older request with different inputs.
+        attempt += 1
+        let mine = attempt
         if owner != self.owner {
             self.owner = owner
             missingVersions = [:]
@@ -80,8 +84,6 @@ final class LioServerTripPlans {
         }
         let key = ReadKey(localIDs: localIDs, recent: recent, revision: revision)
         if let lastRead, lastRead.key == key, now - lastRead.at < Self.minimumInterval { return }
-        attempt += 1
-        let mine = attempt
         guard let library else {
             plans = []
             bindings = [:]
@@ -99,7 +101,7 @@ final class LioServerTripPlans {
         let chatFirst = wanted.filter { rank[$0.tripID] != nil }.sorted { rank[$0.tripID, default: 0] > rank[$1.tripID, default: 0] }
         var read: [String: LioPlanSummary] = [:]
         var nextBindings: [String: Binding] = [:]
-        var missing = missingVersions
+        var recovered: [String] = []
         var reads = 0
         for entry in (chatFirst + wanted.filter { rank[$0.tripID] == nil }).prefix(Self.maximumCount) {
             let known = plans.first { $0.tripID == entry.tripID }
@@ -126,9 +128,14 @@ final class LioServerTripPlans {
                 // A read finished after the tab went away: stop here rather than read the rest.
                 guard mine == attempt, !Task.isCancelled else { return }
                 guard let record else {
-                    // A later stale listing cannot re-enable this trip's old destinations.
+                    // A confirmed absence must survive cancellation while reading the next trip.
+                    // Withdraw just this ID now. New and recovered destinations wait for the whole list.
+                    let id = entry.tripID
                     let version = entry.version.map(Int64.init) ?? 0
-                    missing[entry.tripID] = max(version, known?.tripVersion ?? 0, missing[entry.tripID] ?? 0)
+                    missingVersions[id] = max(version, known?.tripVersion ?? 0, missingVersions[id] ?? 0)
+                    bindings.removeValue(forKey: id)
+                    plans.removeAll { $0.tripID == id }
+                    lastRead = nil
                     continue
                 }
                 let matches = entry.contentSHA256 == record.contentSHA256
@@ -143,9 +150,9 @@ final class LioServerTripPlans {
                     read[entry.tripID] = earlier
                     continue
                 }
-                if let withdrawnVersion = missing[entry.tripID] {
+                if let withdrawnVersion = missingVersions[entry.tripID] {
                     guard matches, entry.version != nil, plan.tripVersion >= withdrawnVersion else { continue }
-                    missing.removeValue(forKey: entry.tripID)
+                    recovered.append(entry.tripID)
                 }
                 if entry.contentSHA256 == nil || matches {
                     nextBindings[entry.tripID] = binding
@@ -159,7 +166,7 @@ final class LioServerTripPlans {
         }
         guard mine == attempt, !Task.isCancelled else { return }
         plans = wanted.compactMap { read[$0.tripID] }
-        missingVersions = missing
+        for id in recovered { missingVersions.removeValue(forKey: id) }
         bindings = nextBindings
         lastRead = (key, now)
     }

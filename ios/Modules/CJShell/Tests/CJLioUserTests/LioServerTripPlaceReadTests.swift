@@ -131,12 +131,16 @@ import Testing
         #expect(reads.details == ["trip-a", "trip-a", "trip-a"])
     }
 
+    private func listingRow(_ listed: StructuredTripRecord) -> JSON {
+        ["trip_id": listed.tripID, "version": listed.version, "title": listed.document.title,
+         "content_version": listed.document.version.rawValue, "content_sha256": listed.document.contentSHA256]
+    }
+
     /// Exercise the public list adapter so discarding content_sha256 fails this test.
     private func listed(_ listed: StructuredTripRecord, detail: StructuredTripRecord?,
                         reads: LioServerTripPlansTests.Reads, calendar: Bool = false) throws -> LioTripLibrary {
         let trace = "00000000-0000-4000-8000-000000000001"
-        var row: JSON = ["trip_id": listed.tripID, "version": listed.version, "title": listed.document.title,
-                         "content_version": listed.document.version.rawValue, "content_sha256": listed.document.contentSHA256]
+        var row = listingRow(listed)
         if calendar {
             row["calendar"] = NSNull()
             row["day_count"] = NSNull()
@@ -449,13 +453,16 @@ extension LioServerTripPlaceReadTests {
 }
 
 extension LioServerTripPlaceReadTests {
-    private func missingDetail(_ entry: StructuredTripRecord, reads: LioServerTripPlansTests.Reads) throws -> LioTripLibrary {
+    private func nullDetail() throws -> StructuredTripRecord? {
         let trace = "00000000-0000-4000-8000-000000000001"
         let response = Data("""
         {"version":"TRIP-structured-read.1","request_id":"\(trace)","trip":null}
         """.utf8)
-        let absent = try StructuredTripReadV1.detail(response, requestID: trace)
-        return try listed(entry, detail: absent, reads: reads)
+        return try StructuredTripReadV1.detail(response, requestID: trace)
+    }
+
+    private func missingDetail(_ entry: StructuredTripRecord, reads: LioServerTripPlansTests.Reads) throws -> LioTripLibrary {
+        try listed(entry, detail: nullDetail(), reads: reads)
     }
 
     @Test func confirmedAbsenceRetiresOldLocationsUntilTheDetailReturns() async throws {
@@ -584,5 +591,172 @@ extension LioServerTripPlaceReadTests {
         #expect(server.missingDetails(for: owner).isEmpty && server.missingDetails(for: other).isEmpty)
         await server.refresh(library: try listed(a, detail: a, reads: reads), localIDs: [], revision: 1, owner: other)
         #expect(server.plans == [plan])
+    }
+}
+
+extension LioServerTripPlaceReadTests {
+    private func listingPage(_ listing: [StructuredTripRecord]) throws -> StructuredTripPage {
+        let trace = "00000000-0000-4000-8000-000000000001"
+        let body = try JSONSerialization.data(withJSONObject: ["version": "TRIP-structured-read.1", "request_id": trace,
+                                                               "trips": listing.map(listingRow), "next_after": NSNull()] as JSON)
+        return try StructuredTripReadV1.page(body, requestID: trace)
+    }
+
+    /// A real decoded list and null detail, with one response held until the test releases it.
+    /// The transport intentionally ignores cancellation so the caller must reject a late response.
+    private func pausedRefresh(_ model: LioServerTripPlans, owner: UUID, now: ContinuousClock.Instant,
+                               listing: [StructuredTripRecord], missing: String? = nil, pauseAt: String,
+                               revision: Int = 0) async throws -> (Task<Void, Never>, CheckedContinuation<Void, Never>) {
+        let page = try listingPage(listing)
+        let absent = try nullDetail()
+        let (started, signal) = AsyncStream<CheckedContinuation<Void, Never>>.makeStream()
+        let library = LioTripLibrary(list: { page.trips }, detail: { id in
+            if id == pauseAt {
+                await withCheckedContinuation { signal.yield($0) }
+            }
+            return id == missing ? absent : listing.first { $0.tripID == id }
+        })
+        let task = Task {
+            defer { signal.finish() }
+            await model.refresh(library: library, localIDs: [], revision: revision, owner: owner, now: now)
+        }
+        var events = started.makeAsyncIterator()
+        let resume = try #require(await events.next())
+        return (task, resume)
+    }
+
+    @Test(arguments: [false, true])
+    func cancellationAfterNullWithdrawsOnlyThatTrip(positiveFirst: Bool) async throws {
+        let server = LioServerTripPlans(placesEnabled: true)
+        let owner = UUID()
+        let reads = LioServerTripPlansTests.Reads()
+        let start = ContinuousClock.now
+        let a = try record(version: 2)
+        let b = try record(version: 2, address: "另一条路", longitude: "116.5")
+        let c = try record(version: 2, address: "第三条路", longitude: "116.7")
+        let x = try record(id: "trip-x")
+        let earlier = try record(id: "trip-0")
+        let offline = LioTripLibrary(list: { throw URLError(.notConnectedToInternet) }, detail: { _ in
+            Issue.record("An offline listing cannot supply a detail")
+            return nil
+        })
+        await server.refresh(library: try listed(a, detail: a, reads: reads), localIDs: [], owner: owner, now: start)
+        let first = try #require(server.plans.first)
+        let copy = LioRoadbook(savedPlan: first)
+        let canvas = LioTripCanvasModel(plan: first, store: nil)
+        await server.refresh(library: try listed(b, detail: b, reads: reads), localIDs: [], owner: owner,
+                             now: start.advanced(by: .seconds(40)))
+        let second = try #require(server.plans.first)
+        canvas.receive(second)
+        let edited = LioTripCanvasModel(plan: second, store: nil)
+        edited.addWish("胡同")
+        edited.edit("same-name", name: "我的公园")
+        let mine = edited.canvas
+        await server.refresh(library: offline, localIDs: [], owner: owner, now: start.advanced(by: .seconds(80)))
+        #expect(canvas.mapCanvas.point("source-item-2")?.coordinate?.longitude == 116.5)
+        #expect(server.plans == [second] && server.missingDetails(for: owner).isEmpty)
+
+        let rows = positiveFirst ? [earlier, c, x] : [c, x]
+        let (task, resume) = try await pausedRefresh(server, owner: owner, now: start.advanced(by: .seconds(120)),
+                                                     listing: rows, missing: c.tripID, pauseAt: x.tripID)
+        // No other result, including a successful one before the null, is published early.
+        #expect(server.missingDetails(for: owner) == [c.tripID])
+        #expect(server.plans.isEmpty)
+        task.cancel()
+        resume.resume()
+        await task.value
+        let rollback = try record(version: 1)
+        let attempts = [offline, try listed(rollback, detail: rollback, reads: reads), try listed(c, detail: b, reads: reads)]
+        for (index, source) in attempts.enumerated() {
+            await server.refresh(library: source, localIDs: [], owner: owner, now: start.advanced(by: .seconds(160 + index * 40)))
+            let missing = server.missingDetails(for: owner)
+            #expect(missing == [a.tripID] && server.plans.isEmpty)
+            let candidates = server.plans.map { LioRoadbook(savedPlan: $0) }
+            let books = LioRoadbook.library(kept: [copy], candidates: candidates, language: .chinese, missingDetails: missing)
+            #expect(copy.isWithdrawn(missing) && !books.contains { $0.id == copy.id })
+            #expect(LioTaxiTripPlaces.confirmed(in: server.plans).isEmpty)
+            canvas.receive(server.plans.first, missingDetails: missing)
+            edited.receive(server.plans.first, missingDetails: missing)
+            #expect(edited.canvas == mine && edited.canUndo)
+            for view in [canvas, edited] {
+                #expect(LioTripMapPlaces.from(canvas: view.mapCanvas).allSatisfy { $0.address == nil && $0.coordinate == nil })
+            }
+        }
+        edited.undo()
+        #expect(edited.canvas.wishlist.first?.nameZH == "胡同" && edited.canvas.point("same-name")?.nameZH == "合成公园")
+        #expect(edited.mapCanvas.point("source-item-2")?.coordinate == nil)
+        await server.refresh(library: try listed(c, detail: c, reads: reads), localIDs: [], owner: owner,
+                             now: start.advanced(by: .seconds(280)))
+        let recovered = try #require(server.plans.first)
+        #expect(server.missingDetails(for: owner).isEmpty)
+        canvas.receive(recovered)
+        #expect(canvas.mapCanvas.point("source-item-2")?.coordinate?.longitude == 116.7)
+        let books = LioRoadbook.library(kept: [copy], candidates: [LioRoadbook(savedPlan: recovered)], language: .chinese)
+        let stop = try #require(books.first { $0.id == copy.id }?.itinerary.days.first?.stops.last)
+        let route = try #require(LioPlaceActions(stop: stop, available: { $0 == .taxi }).taxi)
+        #expect(LioTaxiPlace(route: route)?.coordinate.longitude == 116.7)
+    }
+
+    @Test func cancellationLeavesUnrelatedTripsAndDoesNotPublishAPartialRecovery() async throws {
+        let server = LioServerTripPlans(placesEnabled: true)
+        let owner = UUID()
+        let start = ContinuousClock.now
+        let a = try record(version: 2)
+        let c = try record(version: 2, address: "第三条路", longitude: "116.7")
+        let x = try record(id: "trip-x")
+        let z = try record(id: "trip-z", address: "独立地点", longitude: "116.8")
+        let page = try listingPage([a, z])
+        let initial = LioTripLibrary(list: { page.trips }, detail: { $0 == a.tripID ? a : z })
+        await server.refresh(library: initial, localIDs: [], owner: owner, now: start)
+        let other = try #require(server.plans.first { $0.tripID == z.tripID })
+        #expect(server.plans.count == 2)
+
+        // First withdraw A. Next, a matching C detail is staged but that visit never completes.
+        for revision in 1...2 {
+            let (task, resume) = try await pausedRefresh(server, owner: owner, now: start, listing: [c, x],
+                                                         missing: revision == 1 ? c.tripID : nil, pauseAt: x.tripID,
+                                                         revision: revision)
+            #expect(server.plans == [other] && server.missingDetails(for: owner) == [a.tripID])
+            task.cancel()
+            resume.resume()
+            await task.value
+            #expect(server.plans == [other] && server.missingDetails(for: owner) == [a.tripID])
+        }
+        // A new complete visit with the original key must bypass the pre-withdrawal throttle.
+        let reads = LioServerTripPlansTests.Reads()
+        await server.refresh(library: try listed(c, detail: c, reads: reads), localIDs: [], owner: owner, now: start)
+        #expect(server.missingDetails(for: owner).isEmpty && reads.details == [a.tripID])
+        #expect(LioTaxiTripPlaces.confirmed(in: server.plans).first?.coordinate.longitude == 116.7)
+    }
+
+    enum Interruption: CaseIterable, Sendable { case cancel, supersede, changeAccount, cachedVisit }
+
+    @Test(arguments: Interruption.allCases)
+    func aNullArrivingAfterInterruptionCannotWithdrawTheCurrentTrip(_ interruption: Interruption) async throws {
+        let server = LioServerTripPlans(placesEnabled: true)
+        let owner = UUID()
+        let reads = LioServerTripPlansTests.Reads()
+        let start = ContinuousClock.now
+        let a = try record(version: 2)
+        let b = try record(version: 2, address: "另一条路", longitude: "116.5")
+        let c = try record(version: 2, address: "第三条路", longitude: "116.7")
+        let original = try listed(a, detail: a, reads: reads)
+        await server.refresh(library: original, localIDs: [], owner: owner, now: start)
+        let (task, resume) = try await pausedRefresh(server, owner: owner, now: start.advanced(by: .seconds(1)),
+                                                     listing: [c], missing: c.tripID, pauseAt: c.tripID, revision: 1)
+        let current = interruption == .changeAccount ? UUID() : owner
+        switch interruption {
+        case .cancel: task.cancel()
+        case .cachedVisit:
+            await server.refresh(library: original, localIDs: [], owner: owner, now: start.advanced(by: .seconds(2)))
+        case .supersede, .changeAccount:
+            await server.refresh(library: try listed(b, detail: b, reads: reads), localIDs: [], revision: 2,
+                                 owner: current, now: start.advanced(by: .seconds(2)))
+        }
+        resume.resume()
+        await task.value
+        #expect(server.missingDetails(for: owner).isEmpty && server.missingDetails(for: current).isEmpty)
+        let expected = interruption == .supersede || interruption == .changeAccount ? 116.5 : 116.1
+        #expect(LioTaxiTripPlaces.confirmed(in: server.plans).first?.coordinate.longitude == expected)
     }
 }
