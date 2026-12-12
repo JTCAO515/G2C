@@ -44,6 +44,16 @@ import XCTest
         XCTAssertTrue(done.waitForExistence(timeout: 6))
         done.tap()
 
+        let settings = app.buttons["lio.information"]
+        reach(settings, in: app)
+        settings.tap()
+        let info = app.buttons["lio.information.done"]
+        XCTAssertTrue(info.waitForExistence(timeout: 6))
+        info.tap()
+        let help = app.staticTexts[chinese ? "反馈问题" : "Report a problem"]
+        reach(help, in: app)
+        XCTAssertTrue(help.exists)
+
         let profile = app.buttons["lio.me.profile"]
         reach(profile, in: app)
         profile.tap()
@@ -55,16 +65,6 @@ import XCTest
         plans.tap()
         XCTAssertTrue(app.navigationBars[chinese ? "Go2China 会员" : "Go2China plans"].waitForExistence(timeout: 6))
         app.navigationBars.firstMatch.buttons.firstMatch.tap()
-
-        let settings = app.buttons["lio.information"]
-        reach(settings, in: app)
-        settings.tap()
-        let info = app.buttons["lio.information.done"]
-        XCTAssertTrue(info.waitForExistence(timeout: 6))
-        info.tap()
-        let help = app.staticTexts[chinese ? "反馈问题" : "Report a problem"]
-        reach(help, in: app)
-        XCTAssertTrue(help.exists)
     }
 
     private func reach(_ element: XCUIElement, in app: XCUIApplication) {

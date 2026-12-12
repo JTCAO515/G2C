@@ -16,6 +16,7 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--build-dir", required=True, type=Path)
     parser.add_argument("--enabled", action="store_true")
+    parser.add_argument("--hierarchy", action="store_true", help="Exercise Me ordering and accessibility with the selected passport setting.")
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -26,12 +27,15 @@ def main():
     builder = object.__new__(module.XCTestDriver)
     builder.directory = output
     builder.write_project(0)
-    (output / "G2CControl.swift").write_bytes((HERE / "LioPassportUITests.swift").read_bytes())
+    suite = "LioMeHierarchyUITests" if args.hierarchy else "LioPassportUITests"
+    (output / "G2CControl.swift").write_bytes((HERE / f"{suite}.swift").read_bytes())
     project = output / "G2CAcceptance.xcodeproj"
     settings = project / "project.pbxproj"
     settings.write_text(settings.read_text().replace("space.go2china.foundation.local", "space.go2china.lio.acceptance"))
 
     case = "testPassportOnInFourAppearanceCombinations" if args.enabled else "testFlagOffKeepsCurrentMe"
+    if args.hierarchy:
+        case = "testMemoryPrivacyAndSettingsPrecedePreviews"
     result = output / "passport.xcresult"
     command = [
         "xcodebuild", "-project", str(project), "-scheme", "G2CControl",
@@ -41,7 +45,7 @@ def main():
         "-parallel-testing-enabled", "NO",
         "INFOPLIST_PREPROCESSOR_DEFINITIONS=G2C_DEBUG_LOCAL_NETWORK=1 G2C_DEMO_BETA_PLIST=1",
         "ARCHS=arm64", "ONLY_ACTIVE_ARCH=YES", "CODE_SIGNING_ALLOWED=YES", "CODE_SIGN_IDENTITY=-",
-        f"-only-testing:G2CControl/LioPassportUITests/{case}",
+        f"-only-testing:G2CControl/{suite}/{case}",
     ]
     command.append("G2C_RD_PASSPORT_ENABLED=YES" if args.enabled else "G2C_RD_PASSPORT_ENABLED=NO")
     command.append("test")
