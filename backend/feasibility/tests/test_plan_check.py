@@ -5,7 +5,7 @@ from datetime import date
 import pytest
 
 from cj_feasibility import plan_check as pc
-from cj_feasibility.plan_check import CONFLICT, UNVERIFIED, WARN, FactValues, check_plan
+from cj_feasibility.plan_check import CONFLICT, RULES, UNVERIFIED, WARN, FactValues, check_plan
 from cj_feasibility.plan_check_text import MODEL, TRAVELER, UNVERIFIED_TRAVELER, model_lines, traveler_lines
 from cj_trip import structured_v3, structured_v4
 
@@ -425,11 +425,13 @@ def test_hours_boundaries_pass(start, end):
     assert codes(check_plan(document, today=TODAY, facts=cards(hours=dict(a=HOURS))), 'hours') == []
 
 
-def test_leaving_at_the_last_service_passes():
-    document = doc([[('a', '后海', '20:00', '23:00', 'free_time'), ('b', '酒店', '23:59', None, 'hotel')]])
-    estimate(document, 'a', 'b', 'transit', 60)
+def test_leaving_the_buffer_before_the_last_service_passes():
+    """A-3 #2847: 20 minutes before the last service (stop point 6, coordinator 961; was: leaving at it passes)."""
     facts = cards(last_service={'a>b': dict(last_service='23:00')})
-    assert codes(check_plan(document, today=TODAY, facts=facts), 'last_service') == []
+    for leaves, expected in (('22:40', []), ('22:41', [('after_last_service', CONFLICT, ('a', 'b'))])):
+        document = doc([[('a', '后海', '20:00', leaves, 'free_time'), ('b', '酒店', '23:59', None, 'hotel')]])
+        estimate(document, 'a', 'b', 'transit', 60)
+        assert codes(check_plan(document, today=TODAY, facts=facts), 'last_service') == expected
 
 
 def test_a_closed_weekday_on_a_holiday_is_unverified():
@@ -463,3 +465,55 @@ def test_two_items_over_the_same_days_overlap_once():
     document['items'][1]['schedule']['end'] = _event(2, '06:00')
     structured_v4.validate_document(document)
     assert codes(check_plan(document, today=TODAY), 'overlap') == [('overlap', CONFLICT, ('t', 'h'))]
+
+
+# A-3 #2847: the buffer before the last service, and an item that runs past midnight --------------------------------
+def _late(leaves, *, ends_next_day=False):
+    """Day 1: `a` from 20:00 to `leaves` (on day 2 when `ends_next_day`), then the hotel; a transit leg between."""
+    document = doc([[('a', '后海', '20:00', leaves, 'free_time'), ('b', '酒店', '23:59', None, 'hotel')], []])
+    if ends_next_day:
+        next(i for i in document['items'] if i['id'] == 'a')['schedule']['end']['day_index'] = 2
+    return estimate(document, 'a', 'b', 'transit', 60)
+
+
+def test_the_buffer_before_the_last_service_is_twenty_minutes_and_shared():
+    assert RULES.last_service_buffer_minutes == 20
+    facts = cards(last_service={'a>b': dict(last_service='23:00')})
+    assert codes(check_plan(_late('22:40'), today=TODAY, facts=facts), 'last_service') == []
+    found = check_plan(_late('22:41'), today=TODAY, facts=facts).findings
+    assert [(f.code, f.level, f.item_ids) for f in found if f.check == 'last_service'] == [
+        ('after_last_service', CONFLICT, ('a', 'b'))]
+    finding = next(f for f in found if f.check == 'last_service')
+    assert dict(finding.values) == {'leaves': '22:41', 'last_service': '23:00', 'buffer_minutes': 20}
+
+
+@pytest.mark.parametrize('leaves,last,expected', [
+    ('00:30', None, ('last_service_unverified', UNVERIFIED)),  # past midnight with no data: flagged
+    ('00:30', '23:00', ('after_last_service', CONFLICT)),
+    ('00:30', '00:40', ('after_last_service', CONFLICT)),  # inside the buffer of a last service after midnight
+    ('00:30', '01:00', None),
+    ('10:00', None, None),  # ends the next morning: an overnight item, not a late leg
+])
+def test_an_item_running_past_midnight_leaves_the_next_day(leaves, last, expected):
+    facts = cards(last_service={} if last is None else {'a>b': dict(last_service=last)})
+    result = codes(check_plan(_late(leaves, ends_next_day=True), today=TODAY, facts=facts), 'last_service')
+    assert result == ([] if expected is None else [(*expected, ('a', 'b'))])
+    if expected and expected[0] == 'last_service_unverified':
+        finding = check_plan(_late(leaves, ends_next_day=True), today=TODAY, facts=facts).findings
+        assert next(f for f in finding if f.check == 'last_service').value('leaves') == '00:30'
+
+
+def test_leaving_counts_only_known_times_and_one_night():
+    from cj_feasibility.plan_check import leaving
+    document = _late('23:00')
+    item = next(i for i in document['items'] if i['id'] == 'a')
+    assert leaving(item) == 23 * 3600
+    item['schedule']['end']['day_index'] = 2
+    assert leaving(item) is None  # 23:00 the next day is not the small hours
+    item['schedule']['end']['time'] = dict(state='known', value='03:59')
+    assert leaving(item) == 24 * 3600 + 3 * 3600 + 59 * 60
+    item['schedule']['end']['time'] = dict(state='unknown')
+    assert leaving(item) is None
+    item['schedule']['end'].update(day_index=1, time=dict(state='known', value='23:00'))
+    item['schedule']['start']['time'] = dict(state='unknown')
+    assert leaving(item) is None

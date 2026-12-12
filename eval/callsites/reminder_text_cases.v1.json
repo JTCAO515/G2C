@@ -1,0 +1,1634 @@
+{
+ "version": "A7-REMINDER-TEXT-CASES@1",
+ "note": "A-7 #2851：每类服务端提醒 5 条记录，中英各一份。字段与 REMINDER-TRIGGER.1 一致，地点名是旅客自己行程里的名字（name）；天气卡不带地点名。第一步只用来自检模板（模板必须通过 reminder_text.check）；第二步作为模型调用点的同题对比和回归题（E-5 #2650）。没有个人数据。",
+ "cases": [
+  {
+   "id": "booking-1-zh",
+   "language": "zh",
+   "name": "故宫博物院",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "booking_release",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-1",
+     "key": "beijing.palace-museum"
+    },
+    "day": "2026-12-19",
+    "fire_at": "2026-12-12T19:50:00+08:00",
+    "expires_at": "2026-12-19T23:59:59+08:00",
+    "level": "notify",
+    "facts": {
+     "visit_day": "2026-12-19",
+     "window_days": 7,
+     "first_day": "2026-12-12",
+     "opens_at": "2026-12-12T20:00:00+08:00"
+    },
+    "sources": [
+     {
+      "title": "故宫博物院官方购票",
+      "url": "https://ticket.dpm.org.cn/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.dpm.org.cn",
+      "url": "https://www.dpm.org.cn/Visit.html",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "booking_release:beijing.palace-museum:2026-12-19",
+    "proposal": [
+     "open_official",
+     "set_reminder",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "booking-1-en",
+   "language": "en",
+   "name": "The Palace Museum",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "booking_release",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-1",
+     "key": "beijing.palace-museum"
+    },
+    "day": "2026-12-19",
+    "fire_at": "2026-12-12T19:50:00+08:00",
+    "expires_at": "2026-12-19T23:59:59+08:00",
+    "level": "notify",
+    "facts": {
+     "visit_day": "2026-12-19",
+     "window_days": 7,
+     "first_day": "2026-12-12",
+     "opens_at": "2026-12-12T20:00:00+08:00"
+    },
+    "sources": [
+     {
+      "title": "故宫博物院官方购票",
+      "url": "https://ticket.dpm.org.cn/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.dpm.org.cn",
+      "url": "https://www.dpm.org.cn/Visit.html",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "booking_release:beijing.palace-museum:2026-12-19",
+    "proposal": [
+     "open_official",
+     "set_reminder",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "booking-2-zh",
+   "language": "zh",
+   "name": "中国国家博物馆",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "booking_release",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-2",
+     "key": "beijing.national-museum"
+    },
+    "day": "2026-12-17",
+    "fire_at": "2026-12-10T16:50:00+08:00",
+    "expires_at": "2026-12-17T23:59:59+08:00",
+    "level": "notify",
+    "facts": {
+     "visit_day": "2026-12-17",
+     "window_days": 7,
+     "first_day": "2026-12-10",
+     "opens_at": "2026-12-10T17:00:00+08:00"
+    },
+    "sources": [
+     {
+      "title": "www.chnmuseum.cn",
+      "url": "https://www.chnmuseum.cn/gbgg/202507/t20250725_272247.shtml",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "booking_release:beijing.national-museum:2026-12-17",
+    "proposal": [
+     "open_official",
+     "set_reminder",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "booking-2-en",
+   "language": "en",
+   "name": "National Museum of China",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "booking_release",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-2",
+     "key": "beijing.national-museum"
+    },
+    "day": "2026-12-17",
+    "fire_at": "2026-12-10T16:50:00+08:00",
+    "expires_at": "2026-12-17T23:59:59+08:00",
+    "level": "notify",
+    "facts": {
+     "visit_day": "2026-12-17",
+     "window_days": 7,
+     "first_day": "2026-12-10",
+     "opens_at": "2026-12-10T17:00:00+08:00"
+    },
+    "sources": [
+     {
+      "title": "www.chnmuseum.cn",
+      "url": "https://www.chnmuseum.cn/gbgg/202507/t20250725_272247.shtml",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "booking_release:beijing.national-museum:2026-12-17",
+    "proposal": [
+     "open_official",
+     "set_reminder",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "booking-3-zh",
+   "language": "zh",
+   "name": "恭王府博物馆",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "booking_release",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-3",
+     "key": "beijing.prince-gong-mansion"
+    },
+    "day": "2026-12-22",
+    "fire_at": "2026-12-12T19:50:00+08:00",
+    "expires_at": "2026-12-22T23:59:59+08:00",
+    "level": "notify",
+    "facts": {
+     "visit_day": "2026-12-22",
+     "window_days": 10,
+     "first_day": "2026-12-12",
+     "opens_at": "2026-12-12T20:00:00+08:00"
+    },
+    "sources": [
+     {
+      "title": "恭王府博物馆官网",
+      "url": "https://www.pgm.org.cn/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.pgm.org.cn",
+      "url": "https://www.pgm.org.cn/pgm/pwfw/202307/3cbdbeee2c9d4c6584c6a8afbab7b21a.shtml",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "booking_release:beijing.prince-gong-mansion:2026-12-22",
+    "proposal": [
+     "open_official",
+     "set_reminder",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "booking-3-en",
+   "language": "en",
+   "name": "Prince Gong's Mansion",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "booking_release",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-3",
+     "key": "beijing.prince-gong-mansion"
+    },
+    "day": "2026-12-22",
+    "fire_at": "2026-12-12T19:50:00+08:00",
+    "expires_at": "2026-12-22T23:59:59+08:00",
+    "level": "notify",
+    "facts": {
+     "visit_day": "2026-12-22",
+     "window_days": 10,
+     "first_day": "2026-12-12",
+     "opens_at": "2026-12-12T20:00:00+08:00"
+    },
+    "sources": [
+     {
+      "title": "恭王府博物馆官网",
+      "url": "https://www.pgm.org.cn/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.pgm.org.cn",
+      "url": "https://www.pgm.org.cn/pgm/pwfw/202307/3cbdbeee2c9d4c6584c6a8afbab7b21a.shtml",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "booking_release:beijing.prince-gong-mansion:2026-12-22",
+    "proposal": [
+     "open_official",
+     "set_reminder",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "booking-4-zh",
+   "language": "zh",
+   "name": "毛主席纪念堂",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "booking_release",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-4",
+     "key": "beijing.mao-mausoleum"
+    },
+    "day": "2026-12-15",
+    "fire_at": null,
+    "expires_at": "2026-12-15T23:59:59+08:00",
+    "level": "notify",
+    "facts": {
+     "visit_day": "2026-12-15",
+     "window_days": 6,
+     "first_day": "2026-12-09",
+     "opens_at": null
+    },
+    "sources": [
+     {
+      "title": "人民网毛主席纪念堂专题",
+      "url": "https://cpc.people.com.cn/GB/143527/143528/index.html",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "cpc.people.com.cn",
+      "url": "http://cpc.people.com.cn/n1/2023/1118/c143528-40121116.html",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "booking_release:beijing.mao-mausoleum:2026-12-15",
+    "proposal": [
+     "open_official",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "booking-4-en",
+   "language": "en",
+   "name": "Chairman Mao Memorial Hall",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "booking_release",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-4",
+     "key": "beijing.mao-mausoleum"
+    },
+    "day": "2026-12-15",
+    "fire_at": null,
+    "expires_at": "2026-12-15T23:59:59+08:00",
+    "level": "notify",
+    "facts": {
+     "visit_day": "2026-12-15",
+     "window_days": 6,
+     "first_day": "2026-12-09",
+     "opens_at": null
+    },
+    "sources": [
+     {
+      "title": "人民网毛主席纪念堂专题",
+      "url": "https://cpc.people.com.cn/GB/143527/143528/index.html",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "cpc.people.com.cn",
+      "url": "http://cpc.people.com.cn/n1/2023/1118/c143528-40121116.html",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "booking_release:beijing.mao-mausoleum:2026-12-15",
+    "proposal": [
+     "open_official",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "booking-5-zh",
+   "language": "zh",
+   "name": "成都大熊猫繁育研究基地",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "booking_release",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-5",
+     "key": "chengdu.panda-base"
+    },
+    "day": "2026-12-20",
+    "fire_at": null,
+    "expires_at": "2026-12-20T23:59:59+08:00",
+    "level": "notify",
+    "facts": {
+     "visit_day": "2026-12-20",
+     "window_days": 14,
+     "first_day": "2026-12-06",
+     "opens_at": null
+    },
+    "sources": [
+     {
+      "title": "www.panda.org.cn",
+      "url": "https://www.panda.org.cn/cn/service/ticket/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.panda.org.cn",
+      "url": "https://www.panda.org.cn/cn/service/notice/",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "booking_release:chengdu.panda-base:2026-12-20",
+    "proposal": [
+     "open_official",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "booking-5-en",
+   "language": "en",
+   "name": "Chengdu Research Base of Giant Panda Breeding",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "booking_release",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-5",
+     "key": "chengdu.panda-base"
+    },
+    "day": "2026-12-20",
+    "fire_at": null,
+    "expires_at": "2026-12-20T23:59:59+08:00",
+    "level": "notify",
+    "facts": {
+     "visit_day": "2026-12-20",
+     "window_days": 14,
+     "first_day": "2026-12-06",
+     "opens_at": null
+    },
+    "sources": [
+     {
+      "title": "www.panda.org.cn",
+      "url": "https://www.panda.org.cn/cn/service/ticket/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.panda.org.cn",
+      "url": "https://www.panda.org.cn/cn/service/notice/",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "booking_release:chengdu.panda-base:2026-12-20",
+    "proposal": [
+     "open_official",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "closed-1-zh",
+   "language": "zh",
+   "name": "故宫博物院",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "closed_day",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-1",
+     "key": "beijing.palace-museum"
+    },
+    "day": "2026-12-14",
+    "fire_at": "2026-12-13T18:00:00+08:00",
+    "expires_at": "2026-12-14T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-14",
+     "weekday": 1
+    },
+    "sources": [
+     {
+      "title": "故宫博物院官方购票",
+      "url": "https://ticket.dpm.org.cn/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.dpm.org.cn",
+      "url": "https://www.dpm.org.cn/Visit.html",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "closed_day:beijing.palace-museum:2026-12-14",
+    "proposal": [
+     "review_change",
+     "set_reminder",
+     "open_official",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "closed-1-en",
+   "language": "en",
+   "name": "The Palace Museum",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "closed_day",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-1",
+     "key": "beijing.palace-museum"
+    },
+    "day": "2026-12-14",
+    "fire_at": "2026-12-13T18:00:00+08:00",
+    "expires_at": "2026-12-14T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-14",
+     "weekday": 1
+    },
+    "sources": [
+     {
+      "title": "故宫博物院官方购票",
+      "url": "https://ticket.dpm.org.cn/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.dpm.org.cn",
+      "url": "https://www.dpm.org.cn/Visit.html",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "closed_day:beijing.palace-museum:2026-12-14",
+    "proposal": [
+     "review_change",
+     "set_reminder",
+     "open_official",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "closed-2-zh",
+   "language": "zh",
+   "name": "中国国家博物馆",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "closed_day",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-2",
+     "key": "beijing.national-museum"
+    },
+    "day": "2026-12-21",
+    "fire_at": "2026-12-20T18:00:00+08:00",
+    "expires_at": "2026-12-21T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-21",
+     "weekday": 1
+    },
+    "sources": [
+     {
+      "title": "www.chnmuseum.cn",
+      "url": "https://www.chnmuseum.cn/gbgg/202507/t20250725_272247.shtml",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "closed_day:beijing.national-museum:2026-12-21",
+    "proposal": [
+     "review_change",
+     "set_reminder",
+     "open_official",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "closed-2-en",
+   "language": "en",
+   "name": "National Museum of China",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "closed_day",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-2",
+     "key": "beijing.national-museum"
+    },
+    "day": "2026-12-21",
+    "fire_at": "2026-12-20T18:00:00+08:00",
+    "expires_at": "2026-12-21T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-21",
+     "weekday": 1
+    },
+    "sources": [
+     {
+      "title": "www.chnmuseum.cn",
+      "url": "https://www.chnmuseum.cn/gbgg/202507/t20250725_272247.shtml",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "closed_day:beijing.national-museum:2026-12-21",
+    "proposal": [
+     "review_change",
+     "set_reminder",
+     "open_official",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "closed-3-zh",
+   "language": "zh",
+   "name": "陕西历史博物馆",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "closed_day",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-3",
+     "key": "xian.shaanxi-history-museum"
+    },
+    "day": "2026-12-28",
+    "fire_at": "2026-12-27T18:00:00+08:00",
+    "expires_at": "2026-12-28T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-28",
+     "weekday": 1
+    },
+    "sources": [
+     {
+      "title": "www.sxhm.com",
+      "url": "https://www.sxhm.com/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "陕西历史博物馆官网",
+      "url": "https://www.sxhm.com/guide.html",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "closed_day:xian.shaanxi-history-museum:2026-12-28",
+    "proposal": [
+     "review_change",
+     "set_reminder",
+     "open_official",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "closed-3-en",
+   "language": "en",
+   "name": "Shaanxi History Museum",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "closed_day",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-3",
+     "key": "xian.shaanxi-history-museum"
+    },
+    "day": "2026-12-28",
+    "fire_at": "2026-12-27T18:00:00+08:00",
+    "expires_at": "2026-12-28T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-28",
+     "weekday": 1
+    },
+    "sources": [
+     {
+      "title": "www.sxhm.com",
+      "url": "https://www.sxhm.com/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "陕西历史博物馆官网",
+      "url": "https://www.sxhm.com/guide.html",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "closed_day:xian.shaanxi-history-museum:2026-12-28",
+    "proposal": [
+     "review_change",
+     "set_reminder",
+     "open_official",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "closed-4-zh",
+   "language": "zh",
+   "name": "成都博物馆",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "closed_day",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-4",
+     "key": "chengdu.museum"
+    },
+    "day": "2026-12-14",
+    "fire_at": "2026-12-13T18:00:00+08:00",
+    "expires_at": "2026-12-14T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-14",
+     "weekday": 1
+    },
+    "sources": [
+     {
+      "title": "成都博物馆参观指南",
+      "url": "https://www.cdmuseum.com/zhinan/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.cdmuseum.com",
+      "url": "https://www.cdmuseum.com/xinwen/202407/3690.html",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.cdmuseum.com",
+      "url": "https://www.cdmuseum.com/xinwen/202602/4250.html",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "closed_day:chengdu.museum:2026-12-14",
+    "proposal": [
+     "review_change",
+     "set_reminder",
+     "open_official",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "closed-4-en",
+   "language": "en",
+   "name": "Chengdu Museum",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "closed_day",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-4",
+     "key": "chengdu.museum"
+    },
+    "day": "2026-12-14",
+    "fire_at": "2026-12-13T18:00:00+08:00",
+    "expires_at": "2026-12-14T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-14",
+     "weekday": 1
+    },
+    "sources": [
+     {
+      "title": "成都博物馆参观指南",
+      "url": "https://www.cdmuseum.com/zhinan/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.cdmuseum.com",
+      "url": "https://www.cdmuseum.com/xinwen/202407/3690.html",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.cdmuseum.com",
+      "url": "https://www.cdmuseum.com/xinwen/202602/4250.html",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "closed_day:chengdu.museum:2026-12-14",
+    "proposal": [
+     "review_change",
+     "set_reminder",
+     "open_official",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "closed-5-zh",
+   "language": "zh",
+   "name": "上海博物馆东馆",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "closed_day",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-5",
+     "key": "shanghai.museum-east"
+    },
+    "day": "2026-12-15",
+    "fire_at": null,
+    "expires_at": "2026-12-15T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-15",
+     "weekday": 2
+    },
+    "sources": [
+     {
+      "title": "上海博物馆预约公告",
+      "url": "https://reservation.shanghaimuseum.net/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.shanghaimuseum.net",
+      "url": "https://www.shanghaimuseum.net/",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "closed_day:shanghai.museum-east:2026-12-15",
+    "proposal": [
+     "review_change",
+     "open_official",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "closed-5-en",
+   "language": "en",
+   "name": "Shanghai Museum East",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "closed_day",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-5",
+     "key": "shanghai.museum-east"
+    },
+    "day": "2026-12-15",
+    "fire_at": null,
+    "expires_at": "2026-12-15T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-15",
+     "weekday": 2
+    },
+    "sources": [
+     {
+      "title": "上海博物馆预约公告",
+      "url": "https://reservation.shanghaimuseum.net/",
+      "checked_at": "2026-12-07"
+     },
+     {
+      "title": "www.shanghaimuseum.net",
+      "url": "https://www.shanghaimuseum.net/",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "closed_day:shanghai.museum-east:2026-12-15",
+    "proposal": [
+     "review_change",
+     "open_official",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "last-unverified-1-zh",
+   "language": "zh",
+   "name": "后海酒吧街",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "last_service",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "a",
+     "key": "a>b"
+    },
+    "day": "2026-12-14",
+    "fire_at": null,
+    "expires_at": "2026-12-14T22:30:00+08:00",
+    "level": "ask",
+    "facts": {
+     "day": "2026-12-14",
+     "line": null,
+     "last_departure": null,
+     "planned_departure": "22:30",
+     "buffer_minutes": 20
+    },
+    "sources": [],
+    "dedupe_key": "last_service:a>b:2026-12-14:unverified",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "last-unverified-1-en",
+   "language": "en",
+   "name": "Houhai Bar Street",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "last_service",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "a",
+     "key": "a>b"
+    },
+    "day": "2026-12-14",
+    "fire_at": null,
+    "expires_at": "2026-12-14T22:30:00+08:00",
+    "level": "ask",
+    "facts": {
+     "day": "2026-12-14",
+     "line": null,
+     "last_departure": null,
+     "planned_departure": "22:30",
+     "buffer_minutes": 20
+    },
+    "sources": [],
+    "dedupe_key": "last_service:a>b:2026-12-14:unverified",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "last-unverified-2-zh",
+   "language": "zh",
+   "name": "外滩",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "last_service",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "a",
+     "key": "a>b"
+    },
+    "day": "2026-12-15",
+    "fire_at": null,
+    "expires_at": "2026-12-15T22:05:00+08:00",
+    "level": "ask",
+    "facts": {
+     "day": "2026-12-15",
+     "line": null,
+     "last_departure": null,
+     "planned_departure": "22:05",
+     "buffer_minutes": 20
+    },
+    "sources": [],
+    "dedupe_key": "last_service:a>b:2026-12-15:unverified",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "last-unverified-2-en",
+   "language": "en",
+   "name": "The Bund",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "last_service",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "a",
+     "key": "a>b"
+    },
+    "day": "2026-12-15",
+    "fire_at": null,
+    "expires_at": "2026-12-15T22:05:00+08:00",
+    "level": "ask",
+    "facts": {
+     "day": "2026-12-15",
+     "line": null,
+     "last_departure": null,
+     "planned_departure": "22:05",
+     "buffer_minutes": 20
+    },
+    "sources": [],
+    "dedupe_key": "last_service:a>b:2026-12-15:unverified",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "last-unverified-3-zh",
+   "language": "zh",
+   "name": "宽窄巷子",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "last_service",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "a",
+     "key": "a>b"
+    },
+    "day": "2026-12-16",
+    "fire_at": null,
+    "expires_at": "2026-12-16T23:10:00+08:00",
+    "level": "ask",
+    "facts": {
+     "day": "2026-12-16",
+     "line": null,
+     "last_departure": null,
+     "planned_departure": "23:10",
+     "buffer_minutes": 20
+    },
+    "sources": [],
+    "dedupe_key": "last_service:a>b:2026-12-16:unverified",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "last-unverified-3-en",
+   "language": "en",
+   "name": "Kuanzhai Alley",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "last_service",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "a",
+     "key": "a>b"
+    },
+    "day": "2026-12-16",
+    "fire_at": null,
+    "expires_at": "2026-12-16T23:10:00+08:00",
+    "level": "ask",
+    "facts": {
+     "day": "2026-12-16",
+     "line": null,
+     "last_departure": null,
+     "planned_departure": "23:10",
+     "buffer_minutes": 20
+    },
+    "sources": [],
+    "dedupe_key": "last_service:a>b:2026-12-16:unverified",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "last-unverified-4-zh",
+   "language": "zh",
+   "name": "国家大剧院",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "last_service",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "a",
+     "key": "a>b"
+    },
+    "day": "2026-12-17",
+    "fire_at": null,
+    "expires_at": "2026-12-18T00:30:00+08:00",
+    "level": "ask",
+    "facts": {
+     "day": "2026-12-17",
+     "line": null,
+     "last_departure": null,
+     "planned_departure": "00:30",
+     "buffer_minutes": 20
+    },
+    "sources": [],
+    "dedupe_key": "last_service:a>b:2026-12-17:unverified",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "last-unverified-4-en",
+   "language": "en",
+   "name": "National Centre for the Performing Arts",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "last_service",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "a",
+     "key": "a>b"
+    },
+    "day": "2026-12-17",
+    "fire_at": null,
+    "expires_at": "2026-12-18T00:30:00+08:00",
+    "level": "ask",
+    "facts": {
+     "day": "2026-12-17",
+     "line": null,
+     "last_departure": null,
+     "planned_departure": "00:30",
+     "buffer_minutes": 20
+    },
+    "sources": [],
+    "dedupe_key": "last_service:a>b:2026-12-17:unverified",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "last-conflict-1-zh",
+   "language": "zh",
+   "name": "后海",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "last_service",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "a",
+     "key": "beijing.metro.line-1.last"
+    },
+    "day": "2026-12-14",
+    "fire_at": "2026-12-14T16:00:00+08:00",
+    "expires_at": "2026-12-14T22:50:00+08:00",
+    "level": "ask",
+    "facts": {
+     "day": "2026-12-14",
+     "line": "1号线",
+     "last_departure": "23:00",
+     "planned_departure": "22:50",
+     "buffer_minutes": 20
+    },
+    "sources": [
+     {
+      "title": "北京地铁",
+      "url": "https://www.bjsubway.com/",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "last_service:beijing.metro.line-1.last:2026-12-14",
+    "proposal": [
+     "review_change",
+     "set_reminder",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "last-conflict-1-en",
+   "language": "en",
+   "name": "Houhai",
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "last_service",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "a",
+     "key": "beijing.metro.line-1.last"
+    },
+    "day": "2026-12-14",
+    "fire_at": "2026-12-14T16:00:00+08:00",
+    "expires_at": "2026-12-14T22:50:00+08:00",
+    "level": "ask",
+    "facts": {
+     "day": "2026-12-14",
+     "line": "1号线",
+     "last_departure": "23:00",
+     "planned_departure": "22:50",
+     "buffer_minutes": 20
+    },
+    "sources": [
+     {
+      "title": "北京地铁",
+      "url": "https://www.bjsubway.com/",
+      "checked_at": "2026-12-07"
+     }
+    ],
+    "dedupe_key": "last_service:beijing.metro.line-1.last:2026-12-14",
+    "proposal": [
+     "review_change",
+     "set_reminder",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "weather-1-zh",
+   "language": "zh",
+   "name": null,
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "weather_alert",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-1",
+     "key": "1003@39.9,116.4"
+    },
+    "day": "2026-12-11",
+    "fire_at": null,
+    "expires_at": "2026-12-11T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-11",
+     "event": "rainstorm",
+     "event_code": "1003",
+     "event_name": "暴雨",
+     "color": "yellow",
+     "headline": "北京市气象台2026年12月10日08时发布暴雨黄色预警信号",
+     "alert_id": "alert-1",
+     "issued_at": "2026-12-10T08:00:00+08:00",
+     "expires_at": "2026-12-11T20:00:00+08:00"
+    },
+    "sources": [
+     {
+      "title": "北京市气象台",
+      "url": "https://www.qweather.com/",
+      "checked_at": "2026-12-10"
+     }
+    ],
+    "dedupe_key": "weather_alert:1003@39.9,116.4:2026-12-11",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "weather-1-en",
+   "language": "en",
+   "name": null,
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "weather_alert",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-1",
+     "key": "1003@39.9,116.4"
+    },
+    "day": "2026-12-11",
+    "fire_at": null,
+    "expires_at": "2026-12-11T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-11",
+     "event": "rainstorm",
+     "event_code": "1003",
+     "event_name": "暴雨",
+     "color": "yellow",
+     "headline": "北京市气象台2026年12月10日08时发布暴雨黄色预警信号",
+     "alert_id": "alert-1",
+     "issued_at": "2026-12-10T08:00:00+08:00",
+     "expires_at": "2026-12-11T20:00:00+08:00"
+    },
+    "sources": [
+     {
+      "title": "北京市气象台",
+      "url": "https://www.qweather.com/",
+      "checked_at": "2026-12-10"
+     }
+    ],
+    "dedupe_key": "weather_alert:1003@39.9,116.4:2026-12-11",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "weather-2-zh",
+   "language": "zh",
+   "name": null,
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "weather_alert",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-2",
+     "key": "1009@39.9,116.4"
+    },
+    "day": "2026-12-12",
+    "fire_at": null,
+    "expires_at": "2026-12-12T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-12",
+     "event": "high_temperature",
+     "event_code": "1009",
+     "event_name": "高温",
+     "color": "orange",
+     "headline": "上海中心气象台发布高温橙色预警",
+     "alert_id": "alert-2",
+     "issued_at": "2026-12-10T08:00:00+08:00",
+     "expires_at": "2026-12-12T20:00:00+08:00"
+    },
+    "sources": [
+     {
+      "title": "上海中心气象台",
+      "url": "https://www.qweather.com/",
+      "checked_at": "2026-12-10"
+     }
+    ],
+    "dedupe_key": "weather_alert:1009@39.9,116.4:2026-12-12",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "weather-2-en",
+   "language": "en",
+   "name": null,
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "weather_alert",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-2",
+     "key": "1009@39.9,116.4"
+    },
+    "day": "2026-12-12",
+    "fire_at": null,
+    "expires_at": "2026-12-12T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-12",
+     "event": "high_temperature",
+     "event_code": "1009",
+     "event_name": "高温",
+     "color": "orange",
+     "headline": "上海中心气象台发布高温橙色预警",
+     "alert_id": "alert-2",
+     "issued_at": "2026-12-10T08:00:00+08:00",
+     "expires_at": "2026-12-12T20:00:00+08:00"
+    },
+    "sources": [
+     {
+      "title": "上海中心气象台",
+      "url": "https://www.qweather.com/",
+      "checked_at": "2026-12-10"
+     }
+    ],
+    "dedupe_key": "weather_alert:1009@39.9,116.4:2026-12-12",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "weather-3-zh",
+   "language": "zh",
+   "name": null,
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "weather_alert",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-3",
+     "key": "1006@39.9,116.4"
+    },
+    "day": "2026-12-10",
+    "fire_at": null,
+    "expires_at": "2026-12-10T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-10",
+     "event": "gale",
+     "event_code": "1006",
+     "event_name": "大风",
+     "color": "yellow",
+     "headline": "大风黄色预警：阵风可达8级",
+     "alert_id": "alert-3",
+     "issued_at": "2026-12-10T08:00:00+08:00",
+     "expires_at": "2026-12-10T20:00:00+08:00"
+    },
+    "sources": [
+     {
+      "title": "QWeather",
+      "url": "https://www.qweather.com/",
+      "checked_at": "2026-12-10"
+     }
+    ],
+    "dedupe_key": "weather_alert:1006@39.9,116.4:2026-12-10",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "weather-3-en",
+   "language": "en",
+   "name": null,
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "weather_alert",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-3",
+     "key": "1006@39.9,116.4"
+    },
+    "day": "2026-12-10",
+    "fire_at": null,
+    "expires_at": "2026-12-10T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-10",
+     "event": "gale",
+     "event_code": "1006",
+     "event_name": "大风",
+     "color": "yellow",
+     "headline": "大风黄色预警：阵风可达8级",
+     "alert_id": "alert-3",
+     "issued_at": "2026-12-10T08:00:00+08:00",
+     "expires_at": "2026-12-10T20:00:00+08:00"
+    },
+    "sources": [
+     {
+      "title": "QWeather",
+      "url": "https://www.qweather.com/",
+      "checked_at": "2026-12-10"
+     }
+    ],
+    "dedupe_key": "weather_alert:1006@39.9,116.4:2026-12-10",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "weather-4-zh",
+   "language": "zh",
+   "name": null,
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "weather_alert",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-4",
+     "key": "1017@39.9,116.4"
+    },
+    "day": "2026-12-11",
+    "fire_at": null,
+    "expires_at": "2026-12-11T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-11",
+     "event": "fog",
+     "event_code": "1017",
+     "event_name": "大雾",
+     "color": "red",
+     "headline": "成都市气象台发布大雾红色预警信号，能见度小于50米",
+     "alert_id": "alert-4",
+     "issued_at": "2026-12-10T08:00:00+08:00",
+     "expires_at": "2026-12-11T20:00:00+08:00"
+    },
+    "sources": [
+     {
+      "title": "成都市气象台",
+      "url": "https://www.qweather.com/",
+      "checked_at": "2026-12-10"
+     }
+    ],
+    "dedupe_key": "weather_alert:1017@39.9,116.4:2026-12-11",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "weather-4-en",
+   "language": "en",
+   "name": null,
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "weather_alert",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-4",
+     "key": "1017@39.9,116.4"
+    },
+    "day": "2026-12-11",
+    "fire_at": null,
+    "expires_at": "2026-12-11T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-11",
+     "event": "fog",
+     "event_code": "1017",
+     "event_name": "大雾",
+     "color": "red",
+     "headline": "成都市气象台发布大雾红色预警信号，能见度小于50米",
+     "alert_id": "alert-4",
+     "issued_at": "2026-12-10T08:00:00+08:00",
+     "expires_at": "2026-12-11T20:00:00+08:00"
+    },
+    "sources": [
+     {
+      "title": "成都市气象台",
+      "url": "https://www.qweather.com/",
+      "checked_at": "2026-12-10"
+     }
+    ],
+    "dedupe_key": "weather_alert:1017@39.9,116.4:2026-12-11",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "weather-5-zh",
+   "language": "zh",
+   "name": null,
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "weather_alert",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-5",
+     "key": "1001@39.9,116.4"
+    },
+    "day": "2026-12-12",
+    "fire_at": null,
+    "expires_at": "2026-12-12T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-12",
+     "event": "typhoon",
+     "event_code": "1001",
+     "event_name": "台风",
+     "color": "amber",
+     "headline": "广州市台风琥珀色预警",
+     "alert_id": "alert-5",
+     "issued_at": "2026-12-10T08:00:00+08:00",
+     "expires_at": "2026-12-12T20:00:00+08:00"
+    },
+    "sources": [
+     {
+      "title": "广州市气象台",
+      "url": "https://www.qweather.com/",
+      "checked_at": "2026-12-10"
+     }
+    ],
+    "dedupe_key": "weather_alert:1001@39.9,116.4:2026-12-12",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  },
+  {
+   "id": "weather-5-en",
+   "language": "en",
+   "name": null,
+   "now": "2026-12-10T09:00:00+08:00",
+   "record": {
+    "version": "REMINDER-TRIGGER.1",
+    "kind": "weather_alert",
+    "subject": {
+     "trip_id": "trip-1",
+     "item_id": "item-5",
+     "key": "1001@39.9,116.4"
+    },
+    "day": "2026-12-12",
+    "fire_at": null,
+    "expires_at": "2026-12-12T23:59:59+08:00",
+    "level": "ask",
+    "facts": {
+     "visit_day": "2026-12-12",
+     "event": "typhoon",
+     "event_code": "1001",
+     "event_name": "台风",
+     "color": "amber",
+     "headline": "广州市台风琥珀色预警",
+     "alert_id": "alert-5",
+     "issued_at": "2026-12-10T08:00:00+08:00",
+     "expires_at": "2026-12-12T20:00:00+08:00"
+    },
+    "sources": [
+     {
+      "title": "广州市气象台",
+      "url": "https://www.qweather.com/",
+      "checked_at": "2026-12-10"
+     }
+    ],
+    "dedupe_key": "weather_alert:1001@39.9,116.4:2026-12-12",
+    "proposal": [
+     "review_change",
+     "dismiss",
+     "mute_kind"
+    ]
+   }
+  }
+ ]
+}

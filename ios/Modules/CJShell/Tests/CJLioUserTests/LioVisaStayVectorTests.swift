@@ -2,18 +2,22 @@ import Foundation
 import Testing
 @testable import CJLioUser
 
-/// The visa-free stay vectors shared with the server (A-5 #2849): `contracts/reminders/visa-stay-vectors.v1.json`.
+/// The visa-free stay vectors shared with the server (A-5 #2849): `contracts/reminders/visa-stay-vectors.v1.json`, and
+/// `visa-stay-boundary-vectors.v1.json` added after it (its own rules; v1 stays frozen).
 /// `cj_feasibility.visa_stay` runs the same cases; both must give the same outcome and exactly the same records.
 struct LioVisaStayVectorTests {
-    private static var vectorsURL: URL {
+    private static func vectorsURL(_ name: String) -> URL {
         URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("contracts/reminders/visa-stay-vectors.v1.json")
+            .appendingPathComponent("contracts/reminders/\(name)")
     }
 
-    private static func vectors() throws -> [String: Any] {
-        try #require(JSONSerialization.jsonObject(with: Data(contentsOf: vectorsURL)) as? [String: Any])
+    private static let v1 = "visa-stay-vectors.v1.json"
+    private static let boundary = "visa-stay-boundary-vectors.v1.json"
+
+    private static func vectors(_ name: String = v1) throws -> [String: Any] {
+        try #require(JSONSerialization.jsonObject(with: Data(contentsOf: vectorsURL(name))) as? [String: Any])
     }
 
     private static func instant(_ text: String) -> Date? {
@@ -50,12 +54,19 @@ struct LioVisaStayVectorTests {
         #expect(rules.policies.count == 3 && rules.countries.count == 4)
     }
 
-    @Test func everySharedCaseGivesTheExpectedOutcomeAndRecords() throws {
-        let vectors = try Self.vectors()
-        #expect(vectors["version"] as? String == "visa-stay-vectors.1")
+    @Test func theBoundaryRulesAreV1sRulesPlusOneTestPolicyAndCountry() throws {
+        let rules = try LioArrivalRules.decode(Self.canonical(try #require(Self.vectors(Self.boundary)["rules"])))
+        #expect(rules.reviewDue.description == "2027-03-08")
+        #expect(rules.policies.count == 4 && rules.countries.count == 5)
+    }
+
+    @Test(arguments: [(v1, "visa-stay-vectors.1", 30), (boundary, "visa-stay-boundary-vectors.1", 3)])
+    func everySharedCaseGivesTheExpectedOutcomeAndRecords(file: String, version: String, atLeast: Int) throws {
+        let vectors = try Self.vectors(file)
+        #expect(vectors["version"] as? String == version)
         let rules = try LioArrivalRules.decode(Self.canonical(try #require(vectors["rules"])))
         let cases = try #require(vectors["cases"] as? [[String: Any]])
-        #expect(cases.count >= 30)
+        #expect(cases.count >= atLeast)
         for item in cases {
             let name = item["name"] as? String ?? "?"
             let trip = try #require(item["trip"] as? [String: Any], "\(name)")
@@ -76,6 +87,38 @@ struct LioVisaStayVectorTests {
             let expected = try #require(expect["triggers"] as? [Any], "\(name)")
             #expect(try Self.canonical(records) == Self.canonical(expected), "\(name)")
         }
+    }
+
+    /// The notifications the phone really schedules (`stay` then `stayRequests`) fire exactly at the records'
+    /// `fire_at`, case by case: the shared vectors pin the production path too, not only `stayTriggers` (review P2).
+    @Test(arguments: [(v1, 10), (boundary, 2)])
+    func theScheduledNotificationsFireAtTheRecordsFireAt(file: String, atLeast: Int) throws {
+        let vectors = try Self.vectors(file)
+        let rules = try LioArrivalRules.decode(Self.canonical(try #require(vectors["rules"])))
+        let scope = LioAttractionReminderScope(account: "6F1B0C52-4F2E-4C58-9E57-0C1B8E6A7D01")
+        var scheduled = 0
+        for item in try #require(vectors["cases"] as? [[String: Any]]) {
+            let name = item["name"] as? String ?? "?"
+            let trip = try #require(item["trip"] as? [String: Any], "\(name)")
+            let now = try #require(Self.instant(item["now"] as? String ?? ""), "\(name)")
+            let arrival = try #require(LioArrivalDay(trip["arrival"] as? String ?? ""), "\(name)")
+            let stayDays = trip["stay_days"] as? Int ?? -1
+            let onward = trip["onward"] as? Bool ?? false
+            var profile = LioTravelProfile()
+            profile.nationality = trip["country"] as? String
+            profile.arrival = LioTripDay(arrival.description)
+            profile.stayDays = stayDays
+            profile.onwardToThirdCountry = onward
+            let fired = LioReminderPlanner.stay(profile: profile, rules: rules, today: LioArrivalDay(date: now))
+                .map { LioReminderPlanner.stayRequests($0, now: now, language: .english, scope: scope).map(\.fire) } ?? []
+            let travel = LioArrivalTrip(countryCode: trip["country"] as? String ?? "", arrival: arrival,
+                                        stayDays: stayDays, onwardToThirdCountry: onward)
+            let expected = LioReminderPlanner.stayTriggers(trip: travel, tripLastDay: nil, rules: rules, now: now)
+                .compactMap(\.fireAt)
+            #expect(fired == expected, "\(name)")
+            scheduled += fired.count
+        }
+        #expect(scheduled >= atLeast)
     }
 
     @Test func recordsCarryTheirOwnDedupeKey() throws {

@@ -227,6 +227,11 @@ class RunWorker:
         self.lio_memory = lio_memory
         # P0-A: the run id whose read-only answer stands in for an intake side reply (no Memory extraction, as before).
         self.lio_no_memory_extract = None
+        self.lio_safety_first_run = None  # #3076: the RUN a safety lead answers; its prompt says no memory changed
+        self.lio_notice_led = None  # #3089 step 1: the RUN whose reviewed lines the worker wrote first, programs still answering
+        # R-0 #2660: set per RUN (by run_id) only with CJ_LIO_MEMORY_COMMANDS on.
+        self.lio_memory_paused = None
+        self.lio_memory_earlier = None
         self._lio_active = False
         self.runtime_reflection = runtime_reflection
         self.run_timing = None  # W2-3 (#1729): set per executed RUN by _one; logging only
@@ -393,9 +398,9 @@ class RunWorker:
         if self.memory_history and registration in ('model.lio_exploration.1','model.lio_tasks.1'):
             import json
             self._model_history(binding,json.loads(argument.messages),argument.system,message_refs=message_refs)
-        if self.memory_history and registration in ('model.answer','model.draft','model.lio_intake.1','model.lio_intake.2','model.lio_intake.3','model.lio_intake.4','model.lio_intake.5','model.lio_intake.6','model.lio_intake.7','model.lio_intake.8','model.lio_intake.9'):
+        if self.memory_history and registration in ('model.answer','model.draft','model.lio_intake.9'):
             from cj_message.lio_context import DiscussionPreviewInput
-            if registration in ('model.lio_intake.3','model.lio_intake.4','model.lio_intake.5','model.lio_intake.6','model.lio_intake.7','model.lio_intake.8','model.lio_intake.9'):messages,system,_,_=argument
+            if registration=='model.lio_intake.9':messages,system,_,_=argument
             elif type(argument) is DiscussionPreviewInput:messages,system=argument.messages,argument.system
             else:messages,system,_=argument
             self._model_history(binding,messages,system,message_refs=message_refs)
@@ -586,16 +591,24 @@ class RunWorker:
                               runs=Service(OwnedRepository(), runs.valid))
             owned.run_timing = RunTiming(binding)
             status = 'exception'
+            from cj_message.lio_context_given import forget, running
             try:
-                if self.edit_publisher is not None:
-                    with self.message_context.worker_repository(owned.runs.repository):
-                        outcome = owned._owned(receipt,binding)
-                else:
-                    outcome = owned._owned(receipt, binding)
+                # P-3 follow-up (#2643): reads of Trip/draft/NEEDS rows in this context count for this RUN.
+                with running(binding.run_id):
+                    if self.edit_publisher is not None:
+                        with self.message_context.worker_repository(owned.runs.repository):
+                            outcome = owned._owned(receipt,binding)
+                    else:
+                        outcome = owned._owned(receipt, binding)
                 status = outcome.status
                 return outcome
             finally:
                 owned.run_timing.log(status)
+                # P-3 follow-up (#2643): this attempt's notes end with it. A completed answer already took them. Every
+                # 'waiting' outcome comes before the 'started' event, so before any model call; once started, a RUN
+                # ends terminal (an interrupted one as unknown) and is never resumed, so no later answer joins the
+                # output of a model call whose notes are forgotten here.
+                forget(binding.run_id)
 
     def _owned(self, receipt, binding):
         try:
@@ -656,13 +669,51 @@ class RunWorker:
             # Interrupted by a crash or restart: the provider may have billed or answered.
             return self._finish(receipt, self._event(binding, state, 'unknown'))
         lio_original = self.messages.query(receipt.message_id) if locale is not None and self.lio_edit else None
-        lio_replacement = lio_original is not None and self.lio_edit.matches(json.loads(lio_original.raw)['text'])
+        # #3076 (CJ_LIO_SAFETY_FIRST, off by default): a danger to life or another high-risk kind, recognised before any
+        # branch answers, by the new chain's gate rule. On a match no program (edit, memory command, planning) answers.
+        # Every traveler message, not only Lio ones: a scoped trip edit (MESSAGE-send.4) has no Lio original (P4 review).
+        safety_kinds = notice_kinds = ()
+        notice_text = ''  # #3089 step 1: the reviewed lines the worker wrote first, for a complete answer settled later
+        from cj_api.lio_safety_first import enabled as safety_first_enabled, kinds as safety_first_kinds, noticed
+        safety_first_on = safety_first_enabled()
+        # #3089 step 1 (coordinator 1274): what only #3079's patterns find leads, but every program still answers; with the
+        # switch on, or the new chain on for the account (whose gate finds it; a turn it declines comes back here).
+        notices = getattr(self.lio_planning, 'notices', None) if locale is not None else None
+        noticing = safety_first_on or (notices is not None and notices(binding.scope))
+        if noticing:
+            first = lio_original if lio_original is not None else self.messages.query(receipt.message_id)
+            said = json.loads(first.raw).get('text')
+            if safety_first_on:
+                safety_kinds = safety_first_kinds(said) if isinstance(said, str) else ()
+            notice_kinds = noticed(said) if isinstance(said, str) and not safety_kinds else ()
+        lio_replacement = (not safety_kinds and lio_original is not None
+                           and self.lio_edit.matches(json.loads(lio_original.raw)['text']))
         result_deadline = (self.budget_exit.prepare_result_publication(self.runs, binding)
                            if self.edit_results or lio_replacement else None)
         try:
             state = self._event(binding, state, 'started')
         except Conflict:
             return Outcome(receipt.message_id, receipt.run_id, 'waiting')
+        if notice_kinds:
+            # #3089 step 1: the reviewed lines are the answer's first text, before any program or model writes; nothing
+            # from this message becomes a memory suggestion (coordinator 1270: health, papers, safety are sensitive).
+            from cj_api.lio_safety_first import lead as notice_lead
+            if locale is None:
+                from cj_message.lio_context import answer_locale as notice_locale
+            lines = notice_lead(notice_kinds, said, locale if locale is not None else notice_locale(said, 'en'))
+            self.lio_no_memory_extract = binding.run_id
+            logging.getLogger('cj_usage.audit').info('LIO_SAFETY_NOTICE run_id=%s kinds=%s', binding.run_id, ','.join(sorted(set(notice_kinds))))
+            if lines:
+                notice_text = lines.strip() + '\n\n'
+                state = self._event(binding, state, 'text_delta', notice_text)
+                self.lio_notice_led = binding.run_id
+        from cj_memory.given import mask_enabled
+        if mask_enabled():
+            # P-3 follow-up (#2643): the readers of earlier originals and replies note, for this RUN, what they hand a
+            # model; the completed answer records it (lio_context_given) so a later context withholds only what saw a
+            # stopped or erased original. Off unless CJ_LIO_MEMORY_MASK=on.
+            from cj_message.lio_context_given import begin
+            begin(binding.run_id)
         stored = lio_original if lio_original is not None else self.messages.query(receipt.message_id)
         command = json.loads(stored.raw)
         text = command['text']
@@ -672,7 +723,8 @@ class RunWorker:
             original = replace(original, locale=locale)
         if self.runtime_reflection is not None:
             reflection=self.runtime_reflection(binding)
-            if reflection is not None:
+            # #3076: still asked (its own checks stop a RUN), but on a match its reflection does not answer.
+            if reflection is not None and not safety_kinds:
                 if command['creation_intent']!='none':
                     raise BudgetUnknown('reflection cannot carry a publication intent')
                 return self._reflect_runtime(receipt,binding,state,reflection)
@@ -683,10 +735,16 @@ class RunWorker:
             self.lio_memory_status = None
             wrapper=_EditMemoryProvider if self.edit_publisher is not None else _MemoryProvider
             self.provider = wrapper(self.provider, self.memory_run)
-        if self.needs_lease is not None and command['creation_intent'] == 'consider_trip':
+        if self.needs_lease is not None and command['creation_intent'] == 'consider_trip' and not safety_kinds:
             with self.needs_lease(binding) as check_needs:
                 check_needs()
-        if self.edit_publisher is not None and command.get('modification_intent')=='propose_scoped_edit':
+        if safety_kinds:
+            # #3076: nothing from this message becomes a memory suggestion (the old answer and the new chain both read it).
+            self.lio_no_memory_extract = binding.run_id
+            self.lio_safety_first_run = binding.run_id
+            logging.getLogger('cj_usage.audit').info('LIO_SAFETY_FIRST run_id=%s kinds=%s', binding.run_id, ','.join(sorted(set(safety_kinds))))
+        if (self.edit_publisher is not None and command.get('modification_intent')=='propose_scoped_edit'
+                and not safety_kinds):
             if self.edit_results:
                 from cj_run.scoped_edit_result import execute
             else:from .scoped_edit import execute
@@ -695,6 +753,7 @@ class RunWorker:
         proposal_id = None
         buffer = ''
         fact_urls = None
+        safety_lead = ''
         phase='answer_preparation'
         try:
             from cj_message.lio_context import LioCitation, LioDestination, LioDestinationUnclear, LioFollowups, LioLayout, LioToolProgress, answer_prompt
@@ -704,12 +763,39 @@ class RunWorker:
                 phase='lio_edit'
                 edited = self.lio_edit.execute(self, binding, state, stored, text, locale, result_deadline)
                 return self._finish(receipt, edited)
+            memory_commands=False
+            if locale is not None and self.lio_memory is not None and not safety_kinds:
+                from cj_message.lio_memory_commands import enabled as memory_commands_enabled
+                memory_commands=memory_commands_enabled()
+            if memory_commands:
+                # R-0 #2660 (CJ_LIO_MEMORY_COMMANDS, off by default): a memory command is answered by the program from
+                # what really happened; no planning, intake or answer model sees it. Off, nothing here runs.
+                phase='lio_memory_command'
+                from cj_api.lio_memory_command_run import respond as memory_command
+                commanded = memory_command(self, binding, state, text, locale)
+                if commanded is not None:
+                    return self._finish(receipt, commanded)
             if locale is not None and self.lio_planning is not None:
                 phase='lio_planning'
-                planning = self.lio_planning.execute(self, binding, state, text, original)
+                if safety_kinds:
+                    # #3076: only the new chain may take it (its gate leads with the reviewed lines); the old planning
+                    # programs never do. An object without `safety_first` is the old planning alone.
+                    first_answer = getattr(type(self.lio_planning), 'safety_first', None)
+                    planning = (first_answer(self.lio_planning, self, binding, state, text, original)
+                                if first_answer is not None else None)
+                else:
+                    planning = self.lio_planning.execute(self, binding, state, text, original)
                 if planning is not None:
                     return self._finish(receipt, planning)
                 state=self.runs.snapshot(binding)
+            if safety_kinds:
+                # #3076: the reviewed lines first, before any model call, as the gate's fixed channel leads its answer.
+                from cj_api.lio_safety_first import lead as safety_first_lead
+                if locale is None:
+                    from cj_message.lio_context import answer_locale as wording_locale
+                safety_lead = safety_first_lead(safety_kinds, text, locale if locale is not None else wording_locale(text, 'en'))
+                if safety_lead:
+                    state = self._event(binding, state, 'text_delta', safety_lead)
             phase='answer_context'
             inputs = ([{'role': 'user', 'content': text}] if self.memory_run is None
                       else self._memory_messages(binding, text, answer=True))
@@ -759,6 +845,8 @@ class RunWorker:
                     split_layout |= isinstance(chunk, LioLayout) and chunk.value == 'split'
                     state = self._event(binding, state, 'effect_committed', chunk.effect())
                     continue
+                if safety_lead and not answered and chunk:
+                    buffer += '\n\n'  # the lead, a blank line, the answer (lio_harness compose)
                 buffer += chunk
                 answered += chunk
                 if len(buffer) >= FLUSH_CHARS and (not perf or last_flush is None or time.monotonic() - last_flush >= PERF_FLUSH_SECONDS):
@@ -768,7 +856,7 @@ class RunWorker:
                 state = self._event(binding, state, 'text_delta', buffer)
             if safety_lines:
                 # W2-6 (#1733): fixed safety lines for missing essentials.
-                missing = supplement(text, answered, locale)
+                missing = supplement(text, safety_lead + '\n\n' + answered if safety_lead else answered, locale)
                 if missing:
                     state = self._event(binding, state, 'text_delta', missing)
             # A taxi destination only when the answer's map tools returned exactly one distinct place.
@@ -850,7 +938,21 @@ class RunWorker:
                     raise
                 except Exception as error:
                     logging.getLogger('cj_usage.audit').info('LIO_MEMORY_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
-            if split_layout and state.text.strip() and self.lio_memory is not None and hasattr(self.lio_memory, 'consent_prompt'):
+            if state.text.strip():
+                # P-3 follow-up (#2643): which earlier originals and replies this answer's models were given as text, and
+                # whether it had a Memory run at all. Written with or without Memory; nothing unless noting began (mask
+                # on). A failure never touches the answer: that reply then keeps the old rule.
+                try:
+                    from cj_message.lio_context_given import take
+                    record = take(binding.run_id, memory=self.memory_run is not None)
+                    if record is not None:
+                        state = self._event(binding, state, 'effect_committed', record)
+                except _NEVER_SWALLOWED:
+                    raise
+                except Exception as error:
+                    logging.getLogger('cj_usage.audit').info('LIO_CONTEXT_GIVEN_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
+            if (split_layout and state.text.strip() and self.lio_memory is not None and hasattr(self.lio_memory, 'consent_prompt')
+                    and not safety_kinds and not notice_kinds):  # #3076, #3089 step 1: no "may Lio remember" marker under a lead
                 # #1999 (M-1): the one-time "may Lio remember your preferences?" marker; code only, no model, nothing stored
                 # about the preference. A failure here never touches the answer.
                 try:
@@ -861,13 +963,24 @@ class RunWorker:
                     raise
                 except Exception as error:
                     logging.getLogger('cj_usage.audit').info('LIO_MEMORY_PROMPT_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
-            if self.drafts is not None and command['creation_intent'] == 'consider_trip':
+            if self.drafts is not None and command['creation_intent'] == 'consider_trip' and not safety_kinds:  # #3076: no proposal
                 phase='draft'
                 state, proposal_id = self._draft(binding, state, text, stored)
             phase='memory_extract'
-            publish_memory = (self.lio_memory.extract(self, binding)
-                              if locale is not None and self.lio_memory is not None
-                              and getattr(self, 'lio_no_memory_extract', None) != binding.run_id else None)
+            extracting = (locale is not None and self.lio_memory is not None
+                          and getattr(self, 'lio_no_memory_extract', None) != binding.run_id)
+            if not memory_commands:
+                publish_memory = self.lio_memory.extract(self, binding) if extracting else None
+            else:
+                reader = getattr(self.lio_memory, 'extract_outcome', None)
+                publish_memory, extracted = ((None, None) if not extracting else reader(self, binding) if reader is not None
+                                             else (self.lio_memory.extract(self, binding), None))
+                if state.text.strip():
+                    # R-0 3.2 / 3.3: at most one program line ("not saved", or the one-time diet/mobility hint).
+                    from cj_api.lio_memory_command_run import program_line
+                    line = program_line(self, binding, text, locale, extracted)
+                    if line is not None:
+                        state = self._event(binding, state, 'text_delta', '\n\n' + line)
             phase='completion_event'
             state = self._event(binding, state, 'completed')
             if publish_memory is not None:
@@ -886,6 +999,11 @@ class RunWorker:
             if fact_urls is not None and fact_urls.active:
                 complete_answer = fact_urls.fix_whole(complete_answer)
                 fact_urls.log()
+            # #3076: under a safety lead the visible reply is the lead, a blank line, the answer.
+            if safety_lead:
+                complete_answer = safety_lead + '\n\n' + complete_answer
+            # #3089 step 1: the reviewed lines the worker wrote first are part of what was published (#3080 review 7).
+            complete_answer = notice_text + complete_answer
             # Streaming may already have published a prefix of the original.
             if complete_answer.startswith(state.text):
                 suffix = complete_answer[len(state.text):]

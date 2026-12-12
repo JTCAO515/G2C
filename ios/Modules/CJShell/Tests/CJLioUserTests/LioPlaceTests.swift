@@ -149,8 +149,8 @@ struct LioPlaceTests {
 
     @Test func theStatusLineSaysBookingAndClosingDays() throws {
         let palace = try #require(Self.samples.place(id: "pl_bj_gugong"))
-        #expect(LioPlacePresentation(palace, language: .english).statusLine == "Booking required · Closed Mondays")
-        #expect(LioPlacePresentation(palace, language: .chinese).statusLine == "需要预约 · 周一闭馆")
+        #expect(LioPlacePresentation(palace, language: .english).statusLine == "Book ahead · Closed Mondays")
+        #expect(LioPlacePresentation(palace, language: .chinese).statusLine == "需要提前预订 · 周一闭馆")
         let tiantan = try #require(Self.samples.place(id: "pl_bj_tiantan"))
         #expect(LioPlacePresentation(tiantan, language: .english).statusLine == "No booking needed")
         let jingshan = try #require(Self.samples.place(id: "pl_bj_jingshan"))
@@ -167,7 +167,7 @@ struct LioPlaceTests {
         let english = LioPlacePresentation(palace, language: .english)
         #expect(english.hours.count == 2 && english.hours[0].contains("08:30") && english.hoursAreChineseOnly)
         #expect(!LioPlacePresentation(palace, language: .chinese).hoursAreChineseOnly)
-        #expect(english.tickets == ["Booking required", "Passport required"])
+        #expect(english.tickets == ["Book ahead", "Passport required"])
         #expect(english.bookingChannel != nil && english.bookingURL?.scheme == "https")
         #expect(english.directions == ["北京市东城区景山前街4号"])
         #expect(english.checkedText == "Checked on 2026-11-27")

@@ -421,6 +421,10 @@ class RealServices:
         return cls(model,secret('CJ_AMAP_WEB_KEY'),subjects,demo_subjects,national_subjects)
 
 
+# #3076 (coordinator 1209): told to the worker's answer when a safety lead answers the message.
+SAFETY_FIRST_MEMORY_RULE=(' This turn changed nothing in the traveler\'s saved memory, preferences or trip plan: do not say that '
+    'anything was remembered, saved, updated, changed, added or deleted.')
+
 class RealTools:
     def __init__(self,services,*,allowed_native=NATIVE_TOOLS,coordinate_routes=True,streaming_subject=None,
                  assembly_streaming_subjects=frozenset(),buffered_streaming_subjects=frozenset(),controlled_probe=None,
@@ -467,14 +471,6 @@ class RealTools:
             from .local_lio_provider_sources import ROUTE_REGISTRATION
             pipeline[ROUTE_REGISTRATION]=route_registration(self.services)
         return MappingProxyType({'model.answer':Registration('model',self._answer_input),'model.draft':model,'model.tool_turn':model,
-            'model.lio_intake.1':Registration('model',self._lio_intake_input),
-            'model.lio_intake.2':Registration('model',self._lio_intake_schema_input),
-            'model.lio_intake.3':Registration('model',self._lio_intake_current_input),
-            'model.lio_intake.4':Registration('model',self._lio_intake_modes_input),
-            'model.lio_intake.5':Registration('model',self._lio_intake_start_input),
-            'model.lio_intake.6':Registration('model',self._lio_intake_flat_input),
-            'model.lio_intake.7':Registration('model',self._lio_intake_facts_input),
-            'model.lio_intake.8':Registration('model',self._lio_intake_flow_input),
             'model.lio_intake.9':Registration('model',self._lio_intake_optional_input),
             'model.lio_exploration.1':Registration('model',self._lio_exploration_input),
             'model.lio_tasks.1':Registration('model',self._lio_tasks_input),
@@ -702,32 +698,8 @@ class RealTools:
             return invoke
         return InvocationInput(original,None,bind,_receipt(metadata),tool_output_limit=PLACE_CHECK_OUTPUT_LIMIT)
 
-    def _lio_intake_input(self,argument):
-        return self._model_input(argument,national_intake=True)
-
     def _answer_input(self,argument):
         return self._model_input(argument,answer_preparation=True)
-
-    def _lio_intake_schema_input(self,argument):
-        return self._model_input(argument,national_intake=True,intake_profile='LIO-planning-intake.2')
-
-    def _lio_intake_current_input(self,argument):
-        return self._model_input(argument,national_intake=True,intake_profile='LIO-planning-intake.3')
-
-    def _lio_intake_modes_input(self,argument):
-        return self._model_input(argument,national_intake=True,intake_profile='LIO-planning-intake.4')
-
-    def _lio_intake_start_input(self,argument):
-        return self._model_input(argument,national_intake=True,intake_profile='LIO-planning-intake.5')
-
-    def _lio_intake_flat_input(self,argument):
-        return self._model_input(argument,national_intake=True,intake_profile='LIO-planning-intake.6')
-
-    def _lio_intake_facts_input(self,argument):
-        return self._model_input(argument,national_intake=True,intake_profile='LIO-planning-intake.7')
-
-    def _lio_intake_flow_input(self,argument):
-        return self._model_input(argument,national_intake=True,intake_profile='LIO-planning-intake.8')
 
     def _lio_intake_optional_input(self,argument):
         return self._model_input(argument,national_intake=True,intake_profile='LIO-planning-intake.9')
@@ -751,7 +723,7 @@ class RealTools:
             raise BudgetUnknown('explicit task understanding packet required')
         return self._model_input(argument,national_intake=True,intake_profile=TASKS)
 
-    def _model_input(self,argument,*,release_after_send=False,national_intake=False,intake_profile='LIO-planning-intake.1',answer_preparation=False):
+    def _model_input(self,argument,*,release_after_send=False,national_intake=False,intake_profile=None,answer_preparation=False):
         from cj_draft.grouped_plan import GroupedDraftInput,response_format_sha256 as grouped_schema_sha256
         from cj_message.lio_context import DiscussionPreviewInput,discussion_preview_format_sha256
         from cj_message.lio_exploration_schema import ExplorationInput,response_format_sha256 as exploration_sha
@@ -763,7 +735,7 @@ class RealTools:
         grouped=type(argument) is GroupedDraftInput
         discussion_preview=type(argument) is DiscussionPreviewInput
         native_turn = type(argument) is ModelInput
-        indexed=intake_profile in ('LIO-planning-intake.3','LIO-planning-intake.4','LIO-planning-intake.5','LIO-planning-intake.6','LIO-planning-intake.7','LIO-planning-intake.8','LIO-planning-intake.9')
+        indexed=intake_profile=='LIO-planning-intake.9'
         if exploration or tasks:
             if not national_intake or release_after_send or answer_preparation:
                 raise BudgetUnknown('explicit exploration registration required')
@@ -793,16 +765,8 @@ class RealTools:
         wrapped=type(provider) in (_MemoryProvider,_EditMemoryProvider)
         if (provider.original if wrapped else provider) is not self.services.model:
             raise BudgetUnknown('M4 model registration mismatch')
-        from cj_agent.lio_intake_schema import SCHEMA_SHA256
-        from cj_agent.lio_intake_current_schema import response_format_sha256
-        from cj_agent.lio_intake_modes_schema import response_format_sha256 as modes_sha256
-        from cj_agent.lio_intake_start_schema import response_format_sha256 as start_sha256
-        from cj_agent.lio_intake_flat_schema import response_format_sha256 as flat_sha256
-        from cj_agent.lio_intake_facts_schema import response_format_sha256 as facts_sha256
-        from cj_agent.lio_intake_flow_schema import response_format_sha256 as flow_sha256
-        from cj_agent.lio_intake_optional_schema import response_format_sha256 as optional_sha256
-        indexed_sha=(optional_sha256 if intake_profile=='LIO-planning-intake.9' else flow_sha256 if intake_profile=='LIO-planning-intake.8' else facts_sha256 if intake_profile=='LIO-planning-intake.7' else flat_sha256 if intake_profile=='LIO-planning-intake.6' else start_sha256 if intake_profile=='LIO-planning-intake.5' else
-                     modes_sha256 if intake_profile=='LIO-planning-intake.4' else response_format_sha256)
+        # #2657: only the ninth intake generation is registered; the first eight were retired.
+        from cj_agent.lio_intake_optional_schema import response_format_sha256 as indexed_sha
         selected_tools=(self.national_tools if argument.national else self.native_tools) if native_turn else None
         if native_turn and argument.national and not argument.confirmed_destination:
             eligible=[tool for tool in selected_tools if tool['function']['name']in('fact','visitor_fact')]
@@ -840,7 +804,6 @@ class RealTools:
                            **({'structured_profile':intake_profile} if national_intake else {}),
                            **({'response_format_sha256':exploration_sha(intake_profile),'lio_origin':argument.origin.descriptor()} if exploration else {}),
                            **({'response_format_sha256':exploration_sha(intake_profile)} if tasks else {}),
-                           **({'response_format_sha256':SCHEMA_SHA256} if national_intake and intake_profile=='LIO-planning-intake.2' else {}),
                            **({'current_source_index':source_index,'response_format_sha256':
                                indexed_sha(source_index)}
                               if indexed else {}),
@@ -1146,6 +1109,10 @@ class RealTools:
             # #2626 (CJ_LIO_MEMORY_STATUS): what the memory data means, for the worker's answer only; off, None adds nothing.
             from cj_message.lio_plan_memory import status_prompt
             system+=status_prompt(getattr(worker,'lio_memory_status',None))
+        if lio_layout and getattr(worker,'lio_safety_first_run',None)==binding.run_id:
+            # #3076 (coordinators 1209, 1236): safety came first, so no memory command, trip edit or other program ran;
+            # the model must not claim anything was remembered, saved or changed.
+            system+=SAFETY_FIRST_MEMORY_RULE
         if lio_locale is not None:
             # W2-8 (#1738): read the task call sent before intake; any failure keeps the old prompt.
             from .lio_tasks import guidance_text,take_pending

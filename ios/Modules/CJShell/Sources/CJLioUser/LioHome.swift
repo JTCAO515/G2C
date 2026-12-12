@@ -39,6 +39,9 @@ public struct LioHome<MenuContent: View>: View {
     private let memoryActions: LioMemoryActionsClient?
     /// #1999: carries the traveller's memory choice to the server. Nil where the host has no signed Lio client.
     private let memoryConsent: LioMemoryConsentClient?
+    /// #2790: the account's separate consent to having its chats read to improve Lio (`G2CChatReviewConsentEnabled`).
+    private let chatReviewClient: LioChatReviewConsentClient?
+    @State private var chatReview: LioChatReviewConsent?
     /// Bumped to have the trip list read again.
     @State private var tripListRevision = 0
     /// #2297: the server's trips the trip home shows beside the phone's saved plans (`G2CTripHomeServerTripsEnabled`).
@@ -48,6 +51,10 @@ public struct LioHome<MenuContent: View>: View {
     /// source. The client is the host's current one (a resumed session brings a new one); the source follows it.
     private let journeyClient: LioJourneyClient?
     @State private var journeySource = LioJourneySource()
+    /// A-8 (#2852): the server's reminder records (`/v1/trip-reminders`). nil while `G2CRemindersEnabled` is off: no
+    /// refresh is mounted and nothing is asked.
+    private let reminderClient: LioTripReminderClient?
+    @State private var reminderBoard = LioReminderBoard()
     /// #1999: whether this build asks before showing memory suggestions (`G2CMemoryConsentEnabled`); off means as before.
     private let memoryConsentOn = LioMemoryConsentFeature.enabledInBuild
     private let savedMemory: AnyView?
@@ -148,6 +155,13 @@ public struct LioHome<MenuContent: View>: View {
         let session: UUID?
         let ready: Bool
     }
+    /// What starts (or restarts) the server check and the write of the chat review choice (#2790).
+    private struct ChatReviewWork: Equatable {
+        let active: Bool
+        let session: UUID?
+        let ready: Bool
+        let request: String?
+    }
     /// What starts (or restarts) the write of the memory choice to the server (#1999).
     private struct MemoryConsentWrite: Equatable {
         let active: Bool
@@ -182,6 +196,7 @@ public struct LioHome<MenuContent: View>: View {
                 tripHistory: LioTripHistoryClient? = nil,
                 memoryActions: LioMemoryActionsClient? = nil,
                 memoryConsent: LioMemoryConsentClient? = nil,
+                chatReviewConsent: LioChatReviewConsentClient? = nil,
                 savedMemory: AnyView? = nil,
                 recordedMap: (@MainActor (StructuredTripDocument) -> AnyView)? = nil,
                 session: LioSessionAvailability? = nil,
@@ -197,6 +212,7 @@ public struct LioHome<MenuContent: View>: View {
                 roadbookRelay: LioRoadbookRelayClient? = nil,
                 menuRelay: LioMenuRelayClient? = nil,
                 journeyClient: LioJourneyClient? = nil,
+                reminderClient: LioTripReminderClient? = nil,
                 tripHomeStore: LioTripHomeStore? = nil,
                 messageDirectory: URL? = nil,
                 toolsDraftStorage: LocalSupportDraftStorage? = nil,
@@ -235,11 +251,17 @@ public struct LioHome<MenuContent: View>: View {
         self.tripHomeStore = tripHomeStore
         self.messageDirectory = messageDirectory
         self.journeyClient = journeyClient
+        self.reminderClient = reminderClient
         _locationConsent = State(initialValue: LioLocationConsentFeature.enabledInBuild ? LioLocationConsent(
             store: messageDirectory.map {
                 LioLocationConsentStore(directory: LioLocationConsentStore.storageDirectory(inMessageDirectory: $0),
                                         isCurrent: toolsSessionIsCurrent)
             }, isCurrent: toolsSessionIsCurrent) : nil)
+        chatReviewClient = chatReviewConsent
+        _chatReview = State(initialValue: LioChatReviewConsentFeature.enabledInBuild ? LioChatReviewConsent(
+            store: messageDirectory.map {
+                LioChatReviewConsentStore(directory: LioChatReviewConsentStore.storageDirectory(inMessageDirectory: $0))
+            }, hasServer: chatReviewConsent != nil) : nil)
         _consent = State(initialValue: LioConsentFeature.enabledInBuild ? LioConsent(
             store: messageDirectory.map { LioConsentStore(directory: LioConsentStore.storageDirectory(inMessageDirectory: $0)) }) : nil)
         let savedPlansModel = LioSavedPlansModel(store: plans)
@@ -282,6 +304,13 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     /// #1999: shown as buttons, asked about first, or not shown (withdrawn). Always `.show` with the flag off.
+    /// #2790: the question is up while the account still has to answer it, after the first-launch page.
+    private var chatReviewAsking: Bool {
+        guard let chatReview, chatReview.needsAsking, scenePhase == .active, !chatReviewFailed else { return false }
+        return consent.map(\.storageAgreed) ?? true
+    }
+    @State private var chatReviewFailed = false
+
     private var memoryGate: LioMemoryCandidateGate { consent.memoryCandidateGate(featureOn: memoryConsentOn) }
 
     /// The turn that gets the one-time question: the newest answer that has a suggestion waiting, or that the server
@@ -369,14 +398,25 @@ public struct LioHome<MenuContent: View>: View {
                       menu: menu)
         }
         .environment(\.lioAskLioDraft, askDraftHandler)
+        // A-8 (#2852): the server's reminder records, read at launch, in the foreground and when the trip changes.
+        // Inside the services transform below, so it reads the same current trip as the trip home (server trips and
+        // the journey included).
+        .background { if let reminderClient { LioReminderRefresher(board: reminderBoard, client: reminderClient, language: language) } }
         // #2305: the tools pick the current trip from the same list as the trip home (server trips included).
         .transformEnvironment(\.lioToolServices) { services in
             guard let profilePlans, let source = services.get(LioTravelProfileSource.self) else { return }
             services = services.with(source.adjustingPlans(profilePlans))
         }
+        // A-8 (#2852): a reminder notification opened brings the trip home forward (the home shows its card).
+        .onChange(of: LioReminderRoute.shared.pending, initial: true) { _, opened in
+            guard opened != nil, reminderClient != nil else { return }
+            tab = .trips
+            showsAllTrips = false
+        }
         .environment(\.lioTaxiEntry, taxiEntry)
         .environment(\.lioLocationConsent, locationConsent)
         .environment(\.lioConsent, consent)
+        .environment(\.lioChatReviewConsent, chatReview)
         // The latest check, not the one from when this screen was first made: the app going to the background and
         // coming back builds a new session for the same account without rebuilding this screen.
         .environment(\.lioConsentSessionIsCurrent, toolsSessionIsCurrent)
@@ -533,6 +573,13 @@ public struct LioHome<MenuContent: View>: View {
             }
             if let pending { memoryPending = pending }
         }
+        .task(id: ChatReviewWork(active: scenePhase == .active, session: session?.revision,
+                                 ready: session?.available != false, request: chatReview?.unsynced?.requestID)) {
+            guard scenePhase == .active, session?.available != false, let chatReview else { return }
+            await LioChatReviewConsentSync.check(consent: chatReview, client: chatReviewClient, isCurrent: toolsSessionIsCurrent)
+            guard chatReview.unsynced != nil else { return }
+            _ = await LioChatReviewConsentSync.run(consent: chatReview, client: chatReviewClient, isCurrent: toolsSessionIsCurrent)
+        }
         .task(id: MemoryConsentWrite(active: scenePhase == .active, session: session?.revision,
                                      ready: session?.available != false, request: consent?.memoryUnsynced?.requestID)) {
             guard memoryConsentOn, scenePhase == .active, session?.available != false, let consent,
@@ -610,6 +657,7 @@ public struct LioHome<MenuContent: View>: View {
                     await journeySource.refresh(client: journeyClient, session: journeyRead.session)
                 }
                 .environment(\.lioJourneyStore, journeySource.environmentStore(client: journeyClient))
+                .environment(\.lioReminderBoard, LioReminderBoard.shown(reminderBoard, client: reminderClient))
         } else {
             LioTripsView(itineraries: conversation.itineraries, language: language, library: tripLibrary,
                          tripPlan: tripPlan, currentPlan: tripPlan?.current(for: tripCard),
@@ -884,6 +932,16 @@ public struct LioHome<MenuContent: View>: View {
             if let consent {
                 LioConsentView(language: language, consent: consent) { leaveToSignIn?() }
             }
+        }
+        // #2790: asked once, after the first-launch page (when the build has one) and only once the server has said
+        // whether this account already chose.
+        .sheet(isPresented: Binding(get: { chatReviewAsking }, set: { _ in })) {
+            LioChatReviewConsentSheet(language: language) { granted in
+                if chatReview?.set(granted, isCurrent: toolsSessionIsCurrent) != true { chatReviewFailed = true }
+            }
+        }
+        .alert(LioChatReviewConsentCopy.failed(language), isPresented: $chatReviewFailed) {
+            Button(language.text("OK", "好")) {}
         }
         .sheet(isPresented: $menuOpen) {
             NavigationStack {
@@ -1655,6 +1713,10 @@ public struct LioHome<MenuContent: View>: View {
                 if answerRichOn, turn.status == .finished, !turn.cards.isEmpty {
                     LioAnswerCards(cards: turn.cards, language: language, routable: chatRoutableTools,
                                    open: { openCard($0) })
+                }
+                // #2836: the new chain's catalogue cards.
+                if answerRichOn, turn.status == .finished, !turn.showCards.isEmpty {
+                    LioCatalogCards(cards: turn.showCards, language: language)
                 }
                 if turn.status == .finished, let note = turn.memoryNote {
                     LioMemoryNoteLine(note: note, language: language,

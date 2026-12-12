@@ -73,6 +73,10 @@ class RoutingSet(unittest.TestCase):
         table, misses = report.measure(self.cases)
         self.assertEqual(len(misses), sum('known' in case for case in self.cases))
         self.assertEqual(sum(hits for _, hits, _, _ in table.values()) + sum(near for _, _, _, near in table.values()), len(self.cases))
+        # The sum above always holds; this is the floor on the total hit count (#2688 P2): the same count the report prints.
+        self.assertGreaterEqual(len(self.cases) - len(misses), 174)
+        # A message of the entry-policy row itself is never marked as a known miss.
+        self.assertEqual([case['text'] for case in self.cases if case['intent'] == 'entry_policy' and 'known' in case], [])
 
 
 if __name__ == '__main__':

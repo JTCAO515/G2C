@@ -55,6 +55,10 @@ def markdown(summary, meta, failures):
                      f"按接口：{paths}")
     lines.append('')
     runs, every = summary['runs'], summary['all_reps_pass']
+
+    def rate_or_skipped(item):  # 评委被跳过时，按来源、按分组、去掉受影响判次后的通过率也都没有意义
+        return '—（评委跳过）' if meta.get('judge_skipped') else f"{pct(item['rate'])}（{item['pass']}/{item['n']}）"
+
     if meta.get('judge_skipped'):  # 评委没跑：通过率没有意义，不写 0%
         rate_cell = every_cell = '—（评委跳过）'
     else:
@@ -68,7 +72,7 @@ def markdown(summary, meta, failures):
               f"| 连跑 {meta['reps']} 次全对的比例 | {every_cell} |",
               f"| 无正文 | {summary['no_answer']} |",
               f"| 受链路做不了的操作影响（记忆页操作、只今天等）的判次 | {summary['degraded']['n']}，其中通过 {summary['degraded']['pass']} |",
-              f"| 去掉这些判次后的单次通过率 | {pct(summary['clean']['rate'])}（{summary['clean']['pass']}/{summary['clean']['n']}） |",
+              f"| 去掉这些判次后的单次通过率 | {rate_or_skipped(summary['clean'])} |",
               f"| 不适用（链路缺前提，不计入分母） | {summary['not_applicable_turns']} 轮 |"]
     same = summary.get('same_vendor') or {}
     if same.get('n'):
@@ -79,15 +83,15 @@ def markdown(summary, meta, failures):
     lines += ['判定结果分布：' + '，'.join(f"{VERDICT_NAMES.get(k, k)} {v}" for k, v in sorted(summary['verdicts'].items())), '']
     lines += ['## 按来源', '', '| 来源 | 单次通过率 |', '|---|---|']
     for name, item in summary['by_source'].items():
-        lines.append(f"| {SOURCE_NAMES.get(name, name)} | {pct(item['rate'])}（{item['pass']}/{item['n']}） |")
+        lines.append(f"| {SOURCE_NAMES.get(name, name)} | {rate_or_skipped(item)} |")
     lines += ['', '## 按分组', '', '| 分组 | 单次通过率 |', '|---|---|']
     for name, item in summary['by_split'].items():
-        lines.append(f"| {SPLIT_NAMES.get(name, name)} | {pct(item['rate'])}（{item['pass']}/{item['n']}） |")
+        lines.append(f"| {SPLIT_NAMES.get(name, name)} | {rate_or_skipped(item)} |")
     lines += ['', '## 按失败类型', '', '每类判据单独计数；一轮可以同时在几类上不通过。', '',
               '| 失败类型 | 判次 | 不通过 | 不通过率 | 评委出错 |', '|---|---|---|---|---|']
     for key, item in sorted(summary['by_category'].items(), key=lambda kv: -kv[1]['fail']):
-        rate = item['fail'] / item['n'] if item['n'] else None
-        lines.append(f"| {category_name(key)} | {item['n']} | {item['fail']} | {pct(rate)} | {item['judge_error']} |")
+        rate = '—（评委跳过）' if meta.get('judge_skipped') else pct(item['fail'] / item['n'] if item['n'] else None)
+        lines.append(f"| {category_name(key)} | {item['n']} | {item['fail']} | {rate} | {item['judge_error']} |")
     if failures:
         lines += ['', '## 不通过的轮（每轮取第一次不通过的那次）', '',
                   '完整回答、评委理由和送给模型的完整内容见 `results.jsonl` 对应行的 `model_inputs`。', '']

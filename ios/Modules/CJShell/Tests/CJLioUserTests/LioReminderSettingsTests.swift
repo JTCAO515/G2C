@@ -163,17 +163,48 @@ struct LioReminderSettingsTests {
         #expect(center.pending == [other, legacy], "off takes this account's away; another account's and old ones stay")
     }
 
-    @Test func theOtherKindsPrefixesAreNotOwnedUntilTheyAreScheduledHere() async throws {
-        // A-1 §5: a sync removes what the engine owns and does not want. Until closed day, last service and train
-        // check are planned in `requests(settings:)`, a notification a card set for them must survive every sync.
-        let ids = [LioReminderPlanner.closedKind + "1.2026-12-08", LioReminderPlanner.lastKind + "2300.2026-12-08",
-                   LioReminderPlanner.trainKind + "G1.2026-12-08"].map { scopeA.prefix + $0 }
+    @Test func closedDaysAreOwnedNowAndTheOtherKindsPrefixesAreNotYet() async throws {
+        // A-1 §5: a sync removes what the engine owns and does not want. Closed days joined the sync with the server's
+        // records (#2852 part 3): `closed-` is owned, and the closed-day reminder a card set is kept by the ledger of
+        // server-set notifications. Train checks joined with their own rule (A-6 #2850; stop 6 approved, 总控 1068):
+        // `train-` is owned too. Until last service is planned here, a notification a card set for it must survive
+        // every sync.
+        let closed = scopeA.prefix + LioReminderPlanner.closedKind + "beijing.palace-museum.2026-12-15"
+        let ids = [LioReminderPlanner.lastKind + "2300.2026-12-08"].map { scopeA.prefix + $0 }
+        let train = scopeA.prefix + LioReminderPlanner.trainKind + "G1.2026-12-08"
+        #expect(LioReminderPlanner.owns(closed, scope: scopeA))
         for id in ids { #expect(!LioReminderPlanner.owns(id, scope: scopeA)) }
-        let center = SharedFakeNotificationCenter(pending: Set(ids))
+        #expect(LioReminderPlanner.owns(train, scope: scopeA))
+        let name = "g2c.reminder-settings.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        LioServerReminderLedger(defaults: defaults, scope: scopeA).save([closed: "closed_day:beijing.palace-museum:2026-12-15"])
+        let center = SharedFakeNotificationCenter(pending: Set(ids + [closed, train]))
         var settings = LioReminderSettings()
         settings.set(.leave, .inAppAndNotify)
-        _ = try await LioReminderSync(center: center, scope: scopeA)
+        _ = try await LioReminderSync(center: center, scope: scopeA, defaults: defaults)
             .apply(settings: settings, profile: profile(stops: 2), rules: nil, now: now, language: .english)
+        #expect(center.pending.isSuperset(of: Set(ids + [closed])))
+        // The train check: a card-only level takes its notification away; the third level sets it (18:00 the day
+        // before, `LioTrainCheckBoardTests`).
+        var withTrain = profile(stops: 2)
+        withTrain.arrival = LioTripDay("2026-12-08")
+        withTrain.arrivalNumber = "G1"
+        var trainLevels = settings
+        trainLevels.set(.trainCheck, .inApp)
+        try await center.add(.init(id: train, fire: now.addingTimeInterval(3600), title: "", body: ""))
+        _ = try await LioReminderSync(center: center, scope: scopeA, defaults: defaults)
+            .apply(settings: trainLevels, profile: withTrain, rules: nil, now: now, language: .english)
+        #expect(!center.pending.contains(train))
+        trainLevels.set(.trainCheck, .inAppAndNotify)
+        _ = try await LioReminderSync(center: center, scope: scopeA, defaults: defaults)
+            .apply(settings: trainLevels, profile: withTrain, rules: nil, now: now, language: .english)
+        #expect(center.pending.contains(train))
+        // Not in the ledger, a closed-day notification is not one the sync set: it goes.
+        LioServerReminderLedger(defaults: defaults, scope: scopeA).clear()
+        _ = try await LioReminderSync(center: center, scope: scopeA, defaults: defaults)
+            .apply(settings: settings, profile: profile(stops: 2), rules: nil, now: now, language: .english)
+        #expect(!center.pending.contains(closed))
         #expect(center.pending.isSuperset(of: Set(ids)))
     }
 }

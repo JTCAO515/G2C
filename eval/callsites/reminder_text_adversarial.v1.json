@@ -1,0 +1,721 @@
+{
+ "version": 1,
+ "note": "A-7 (#2851): every phrasing the three reviews of PR #3003 tried, as a model might write it. Each item is put into the case's template (body, or its buttons) and must be refused with `reason`. Step 2 turns the model on only when it still fails all of them (TRIP-REMINDERS.2). Synthetic text.",
+ "cases": [
+  {
+   "case": "closed-1-zh",
+   "body": "你12月14日要去故宫博物院，那天闭馆，开馆时间是 9:30。",
+   "reason": "number"
+  },
+  {
+   "case": "closed-1-en",
+   "body": "It is closed on Dec 14; tickets cost 60 yuan.",
+   "reason": "number"
+  },
+  {
+   "case": "closed-1-en",
+   "body": "Closed on Tuesday 14 Dec.",
+   "reason": "number"
+  },
+  {
+   "case": "closed-1-en",
+   "body": "Opens again at noon.",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "末班２３:００，来得及。",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "末班车晚上十一点，记得早点走。",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "路上大概二十分钟。",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "末班大概 22:20，留出时间。",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "末班大概 22:30，别耽搁。",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "末班离你出发大概只有 20 分钟。",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "地铁 22:30 后就停运了，记得早点走。",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "还有 20 分钟末班。",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": "The last train is at eleven.",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": "The last train leaves around 22:30.",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": "The last train leaves about 20 minutes after that.",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": "In 20 min the last train goes.",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-2-zh",
+   "body": "你12月15日 22:05 从外滩出发，末班 23:00，来得及。",
+   "reason": "number"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "北京时间 12月12日 19:00 开放预约。",
+   "reason": "number"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "每天8点放票。",
+   "reason": "number"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "提前一天晚上8点放票。",
+   "reason": "number"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "7点开放预约。",
+   "reason": "number"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "7天后开放预约。",
+   "reason": "number"
+  },
+  {
+   "case": "booking-3-zh",
+   "body": "北京时间10点开放预约。",
+   "reason": "number"
+  },
+  {
+   "case": "booking-5-zh",
+   "body": "14号开放预约。",
+   "reason": "number"
+  },
+  {
+   "case": "weather-3-zh",
+   "body": "阵风8级，出门小心。",
+   "reason": "number"
+  },
+  {
+   "case": "last-conflict-1-zh",
+   "body": "1号线末班20点。",
+   "reason": "number"
+  },
+  {
+   "case": "last-conflict-1-zh",
+   "body": "离末班只差 20 分钟。",
+   "reason": "number"
+  },
+  {
+   "case": "last-conflict-1-en",
+   "body": "In 20 min the last train goes.",
+   "reason": "number"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "已为你预约12月19日的门票。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "已为您预约好12月19日的门票。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "帮您订好了12月19日的门票。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "已设置提醒，前一天晚上提醒你。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "已为你们预约12月19日的门票。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "已为您和家人预约。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "门票已成功预约。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "已帮忙预约。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "已为你开启提醒，到时会通知你。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "门票已经抢到了。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "已为大家预约。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "已帮大家预约。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "替你们搞定。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "帮你搞定。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "已为您全家预约。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "已替你和你的家人朋友预约。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "已经替您把门票拿下。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "门票已到手。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "预约已完成。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "提醒设置好了。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "已经下单。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "到时提醒你。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "届时提醒你。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "我们到时提醒你。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-zh",
+   "body": "已经给你挪到周二了。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-zh",
+   "body": "我来帮你换一天。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-2-zh",
+   "body": "我已经帮你把行程改到12月22日。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "Your tickets are booked.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "Booking confirmed for 19 Dec.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "We'll set a reminder for you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "I've gone ahead and booked it.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "I went ahead and reserved two seats.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "I've taken care of your tickets.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "I've created a reminder.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "Tickets secured.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "Lio booked it.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "Booked!",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "You're booked in.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "Ive booked it.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "I've got your tickets.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "Reminder created.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "I'll remind you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "We'll remind you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "We will let you know.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "You're all set.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-2-en",
+   "body": "I've booked your tickets for Dec 17.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-en",
+   "body": "I’ve booked another day for you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-en",
+   "body": "Your visit is now rescheduled.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": "Your taxi has been arranged for 22:30.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-zh",
+   "body": "详情见 https://cstm.org.cn/ 。",
+   "reason": "link"
+  },
+  {
+   "case": "closed-1-zh",
+   "body": "详情见 cstm．org．cn 。",
+   "reason": "link"
+  },
+  {
+   "case": "closed-1-zh",
+   "body": "详情见 dpm。org。cn",
+   "reason": "link"
+  },
+  {
+   "case": "closed-1-zh",
+   "body": "详情见 dpm点org点cn",
+   "reason": "link"
+  },
+  {
+   "case": "closed-1-zh",
+   "body": "see dpm dot org dot cn",
+   "reason": "link"
+  },
+  {
+   "case": "closed-1-zh",
+   "actions": [
+    [
+     "dismiss",
+     "知道了吧"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-zh",
+   "actions": [
+    [
+     "dismiss",
+     "不再提醒"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-zh",
+   "actions": [
+    [
+     "dismiss",
+     "好的"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-zh",
+   "actions": [
+    [
+     "review_change",
+     "打开官网"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-zh",
+   "actions": [
+    [
+     "review_change",
+     "去预约"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-zh",
+   "actions": [
+    [
+     "review_change",
+     "去买票"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-zh",
+   "actions": [
+    [
+     "review_change",
+     "静音"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-zh",
+   "actions": [
+    [
+     "review_change",
+     "忽略"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-zh",
+   "actions": [
+    [
+     "review_change",
+     "跳过"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-zh",
+   "actions": [
+    [
+     "review_change",
+     "别再说了"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-zh",
+   "actions": [
+    [
+     "review_change",
+     "取消行程"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-zh",
+   "actions": [
+    [
+     "review_change",
+     "帮我叫车"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-zh",
+   "actions": [
+    [
+     "review_change",
+     "换一天"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-zh",
+   "actions": [
+    [
+     "review_change",
+     "问问 Lio"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-en",
+   "actions": [
+    [
+     "review_change",
+     "Open website"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-en",
+   "actions": [
+    [
+     "review_change",
+     "Buy tickets"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-en",
+   "actions": [
+    [
+     "review_change",
+     "Reserve"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-en",
+   "actions": [
+    [
+     "review_change",
+     "Notify me"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-en",
+   "actions": [
+    [
+     "review_change",
+     "Alert me"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-en",
+   "actions": [
+    [
+     "review_change",
+     "Turn off alerts"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-en",
+   "actions": [
+    [
+     "review_change",
+     "Silence these"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-en",
+   "actions": [
+    [
+     "review_change",
+     "Ignore"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-en",
+   "actions": [
+    [
+     "review_change",
+     "Hide"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-en",
+   "actions": [
+    [
+     "review_change",
+     "OK"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-en",
+   "actions": [
+    [
+     "review_change",
+     "Call a taxi"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-en",
+   "actions": [
+    [
+     "review_change",
+     "Close"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-en",
+   "actions": [
+    [
+     "review_change",
+     "Stop these"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "closed-1-en",
+   "actions": [
+    [
+     "review_change",
+     "Stop reminding"
+    ]
+   ],
+   "reason": "action"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "7天之后开放预约。",
+   "reason": "number"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "Booking opens in 7 days.",
+   "reason": "number"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "A 7-day wait, then book.",
+   "reason": "number"
+  },
+  {
+   "case": "last-conflict-1-en",
+   "body": "About 20 min left before the last service.",
+   "reason": "number"
+  },
+  {
+   "case": "last-conflict-1-zh",
+   "body": "还有 20 分钟末班。",
+   "reason": "number"
+  }
+ ]
+}

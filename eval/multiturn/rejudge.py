@@ -59,6 +59,7 @@ def rejudge(rows, dialogues, judge, answers_dir, *, max_cny=None, on_row=None):
             history.append({'user': row.get('user', turn['user']), 'answer': row.get('answer')})
             continue
         new = dict(row)
+        new.pop('judge_served_model', None)  # 换评委重判，上一个评委的实际型号不能带过来
         # 作答的钱在原结果里已经记过；这里只记评委的钱，原数留档
         new['answer_cost_cny'], new['answer_cost_cny_source'] = '0', row.get('answer_cost_cny', '0')
         if turn.get('judged', True):

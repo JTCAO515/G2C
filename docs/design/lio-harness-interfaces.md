@@ -111,10 +111,11 @@ Ports(state, model, tools, trace=None, programs={}, classify=None, memory_intent
 
 - `ModelPort.complete` 抛出的计量、授权、预算类异常，新链路不吞，原样抛给宿主，RUN 的终态仍由 worker 决定。
 - `ToolPort.call`：模型能照着改的失败，返回 `ToolResult(ok=False, content=错误说明)`，或抛 `ports.ToolFailed(错误说明)`，循环把它转成 `ok=False`，这一轮继续；其他异常（计量、授权）原样抛给宿主。
+- `ToolPort.query`（可选）：`(call) -> 可哈希值`，宿主把参数规范化之后这次调用问的是什么。两次调用的 `query` 相同就算同一次查询，第二次不执行、不计量，模型收到“已经查过”。不给时循环用 `loop.query_of`（只消除参数键的顺序差别）。宿主的 `WorkerTools.query` 用 `canonical_tool`，例如确认城市后模型写的 `city` 不同的两次地点搜索算一次（#2814 复审 R-4）。
 - `programs`：程序类意图的处理函数，`{意图键: (request, state) -> Reply | None}`。没有处理函数或返回 `None`，这一轮退回旧链路。
 - `classify`：规则都没认出来时的那一次轻量模型调用，`(request, state) -> 意图键`。不给就走通用路径。它只能在 `model` 通道的行里选：不能打开高风险固定通道，不能造出表里没有的意图，也不能把消息退回旧链路或交给程序（退回只由规则决定，所以退回之前不会花模型调用）。
-- `memory_intent`：记忆线的识别函数，`(request, state) -> 'memory_command' | 'memory_query' | None`。约定：只有整句话就是记忆指令、没有别的请求时才返回键；它排在护栏、入境政策和行程之后，抢不走这三类。不给就没有任何消息算记忆指令。新链路自己不为“记住、忘掉、删掉”写关键词（两轮审查都在这里找到误判）。
-- 测试和后续各线用 `lio_harness/testing.py` 里的内存端口：`ports(script, state=, table=, programs=, classify=)`、`ScriptedModel`、`TableTools`、`FixedState`、`ListTrace`。不需要模型、网络和数据库。
+- `memory_intent`：记忆线的识别函数，`(request, state) -> 'memory_command' | 'memory_query' | None`。约定：只有整句话就是记忆指令、没有别的请求时才返回键；它排在护栏、入境政策和行程之后，抢不走这三类。不给就没有任何消息算记忆指令。新链路自己不为“记住、忘掉、删掉”写关键词（两轮审查都在这里找到误判）。识别函数抛异常时新链路不当成“不是记忆指令”（否则“请忘掉……”会被模型当普通消息回答），原样抛给宿主；路由在任何计量调用之前，所以宿主把这一轮退回旧链路，审计行 `outcome=error:<异常类型>`（#2698 复审 P2-8，测试 `test_a_memory_recogniser_that_raises_sends_the_turn_back`）。
+- 测试和后续各线用 `lio_harness/testing.py` 里的内存端口：`ports(script, state=, tools=, table=, programs=, classify=, memory_intent=, writes=, shows_cards=True)`、`ScriptedModel`、`TableTools`、`FixedState`、`ListTrace`。不需要模型、网络和数据库。
 
 真实端口（把 `ModelPort` 接到 `worker._registered_stream(..., 'model.tool_turn', ModelInput(...))`，把 `ToolPort` 接到现有的 `tool.place`、`tool.weather`、`tool.fact`、`tool.visitor_fact` 注册出口，把 `Reply` 转成 `text_delta` 和 `LioCitation` 事件）在接线票 #2687 里做，计量、授权和记忆租约沿用现有出口，不另开通道。
 
@@ -136,12 +137,12 @@ Intent(key, channel, patterns=(), unless=(), needs=(), pack=None, aux_packs=(),
 | `tools` | 这类意图本轮允许执行的工具 |
 | `step_limit` | 模型步数上限（1–8），最后一步只能回答 |
 | `effort` | 思考档（`low`、`high`、`max`），按意图配置 |
-| `contract` | 输出契约的键，见 `intents.CONTRACTS`（必含要素清单，M-5 和 U 线据此检查） |
+| `contract` | 输出契约的键，见 `contracts.CONTRACTS`（键 × 读者，#2837；`intents.CONTRACTS` 只是从它导入的旅客一栏，M-5 和 U 线据此检查） |
 | `cards` | 这一行每轮都带的事实卡（F-1 卡键的元组，#2740）。不看问句里的词，排在规则匹配到的卡之前，由 `facts.py` 取；卡目录读不出或键不存在时跳过并留审计码，这一轮照常进行 |
 
 表在导入时自检（`intents.validate`）：指令包、工具、契约不存在，或步数越界，就直接报错；`cards` 必须是卡键的元组，键的形状按事实线自己的规则（`cj_fact.card_keys.KEY`），不重复，张数不超过每轮注入上限（写成字符串会被逐字符当成卡键、取不到卡也不报错，所以在这里拦）。卡键在卡目录里是否存在不在导入时查（目录是数据，worker 没有它也要能启动），由测试钉住。
 
-现在十三行：`emergency`（fixed，只由护栏触发，入口指定和轻量调用都打不开）、`overstay`（fixed，同样只由护栏触发：护栏认出停留期到期或逾期且人在境内，`gate.keys` 含 `overstay`。固定开头是审过的那句“去出入境管理部门，或拨 12367”，模型在后面补充；每轮带事实卡“停留期快到期或已逾期怎么办”（#2740）。不带 `entry-policy` 包、不带入境规则卡、不追问国籍：入境规则卡回答的是“能不能免签入境”，对已在境内逾期的人要么是“你持哪国护照”，要么是免签和过境规则，容易被说成“可以免签”，和 S 线 12-09 定的。同一个理由，只要护栏认出逾期（`gate.keys` 含 `overstay`），不管走这一行还是 `emergency` 行，这一轮都不带按关键词匹配来的入境域事实卡（免签停留期、过境等）：`gate.card_domains_to_leave_out(gate)` 给出 `('entry',)`，`turn.py` 传给 `facts.collect_cards_and_dropped(..., without_domains=...)`（#2740）；这一行点名的逾期卡和其他域的关键词卡照带。同时认出证件丢失时仍走这一行；同时认出危及生命的类别（危机、急症、就医）或报警类时走 `emergency` 行、不带这张卡，免得模型只拿着逾期卡把篇幅放在签证上。报警类现在分不出是财物还是人身，所以一律算；等 S 线给人身伤害加标记后，财物类再改回这一行。两种走法的固定开头都按护栏认出的全部类别拼）、`decline`（fixed_only：护栏判定要婉拒的请求，回答就是审过的那一句，同样只由护栏触发，#2661）、`memory_command`（program：记、改、删、“先别记”）、`memory_query`（program：“你记得我什么”）；这两行在表里没有关键词，哪句话算记忆指令由记忆线的识别函数 `Ports.memory_intent` 决定、`about_lio`（program，沿用旧链路审过的固定回答）、`entry_policy`（model，带 `entry-policy` 包）、`trip_plan`（legacy）、`city_transport`、`payment`、`food`、`weather`、`general`（兜底，不带包，全部工具，不判“超出范围”）。意图清单还要按 #2649 的错误分析定稿。每一行的识别规则在路由评测集上测（#2688）：`eval/lio_routing/cases.v1.json` 有 209 条带标签的问法，每行既有自己的问法，也有“关键词相同但需求不同”的反例；`python -m eval.lio_routing.report` 报各行命中率。规则判错的每一条都在文件里标了 `known` 和原因，测试 `test_lio_harness_routing.py` 保证这份清单和实际一致。现在规则路由 209 条里对 163 条；判错的 46 条里，9 条归安全识别（#2661），14 条是行程行故意放宽、退回旧链路，3 条是只看字面看不出来的行程修改（要结合旅客有没有行程来判，#2688 第二部分），其余 20 条是规则分不出来的（一句话问两件事、同词不同需求），留给轻量模型调用。这套规则是照着评测集调的，集外问法的命中率明显更低（独立审查另写的 60 条里只对了 27 条），所以这些数字只说明规则在这批题上的表现；关键词规则的上限就在这里，再往上要靠状态和轻量模型调用。
+现在十三行：`emergency`（fixed，只由护栏触发，入口指定和轻量调用都打不开）、`overstay`（fixed，同样只由护栏触发：护栏认出停留期到期或逾期且人在境内，`gate.keys` 含 `overstay`。固定开头是审过的那句“去出入境管理部门，或拨 12367”，模型在后面补充；每轮带事实卡“停留期快到期或已逾期怎么办”（#2740）。不带 `entry-policy` 包、不带入境规则卡、不追问国籍：入境规则卡回答的是“能不能免签入境”，对已在境内逾期的人要么是“你持哪国护照”，要么是免签和过境规则，容易被说成“可以免签”，和 S 线 12-09 定的。同一个理由，只要护栏认出逾期（`gate.keys` 含 `overstay`），不管走这一行还是 `emergency` 行，这一轮都不带按关键词匹配来的入境域事实卡（免签停留期、过境等）：`gate.card_domains_to_leave_out(gate)` 给出 `('entry',)`，`turn.py` 传给 `facts.collect_cards_and_dropped(..., without_domains=...)`（#2740）；这一行点名的逾期卡和其他域的关键词卡照带。同时认出证件丢失时仍走这一行；同时认出危及生命的类别（危机、急症、就医）或报警类时走 `emergency` 行、不带这张卡，免得模型只拿着逾期卡把篇幅放在签证上。报警类现在分不出是财物还是人身，所以一律算；等 S 线给人身伤害加标记后，财物类再改回这一行。两种走法的固定开头都按护栏认出的全部类别拼）、`decline`（fixed_only：护栏判定要婉拒的请求，回答就是审过的那一句，同样只由护栏触发，#2661）、`memory_command`（program：记、改、删、“先别记”）、`memory_query`（program：“你记得我什么”）；这两行在表里没有关键词，哪句话算记忆指令由记忆线的识别函数 `Ports.memory_intent` 决定、`about_lio`（program，沿用旧链路审过的固定回答）、`entry_policy`（model，带 `entry-policy` 包）、`trip_plan`（legacy）、`city_transport`、`payment`、`food`、`weather`、`general`（兜底，不带包，全部工具，不判“超出范围”）。意图清单还要按 #2649 的错误分析定稿。每一行的识别规则在路由评测集上测（#2688）：`eval/lio_routing/cases.v1.json` 有 214 条带标签的问法，每行既有自己的问法，也有“关键词相同但需求不同”的反例；`python -m eval.lio_routing.report` 报各行命中率。规则判错的每一条都在文件里标了 `known` 和原因，测试 `test_lio_harness_routing.py` 保证这份清单和实际一致。现在规则路由 214 条里对 177 条；判错的 37 条里，16 条是行程行故意放宽、退回旧链路，3 条是只看字面看不出来的行程修改（要结合旅客有没有行程来判，#2688 第二部分），其余 18 条是规则分不出来的（一句话问两件事、同词不同需求、同时贴合两行），留给轻量模型调用。这套规则是照着评测集调的，集外问法的命中率明显更低（独立审查另写的 60 条：首个 head 上只对 27 条；那一版把入境政策行排除了一部分问法，修掉这条排除规则后是 37/60，main 上是 36/60，其中 22 条已并入评测集，所以上面的 214 条里含这 22 条，不再算集外），所以这些数字只说明规则在这批题上的表现；关键词规则的上限就在这里，再往上要靠状态和轻量模型调用。
 
 路由顺序（`router.route_intent`）：护栏命中（急症类：`gate.keys` 含 `overstay` 且不含危机、急症、就医、报警时走 `overstay` 行，否则 `emergency` 行；再 `decline`）→ 入口指定（不能指定 `fixed`、`fixed_only`）→ 旧规划对话还开着 → 固定身份问答 → 入境政策（沿用 `lio_entry_rules.entry_question`）→ 表内规则命中 `legacy` 行（行程）就退回 → 记忆线的识别函数 → 表内其余规则（只命中一行就走那一行，命中多行走 `general`）→ 轻量模型调用（只能在 `model` 通道的行里选）→ `general`。同时命中多个 `model` 行的话算一句问了几件事，走 `general`（它有全部工具）；命中 `legacy` 行的优先退回。入境政策只由 `entry_question` 认，表里不再加关键词收窄它：带“签证过期、签证办好了”字样的话多数仍是入境问题，高风险的行宁可多带事实卡。新链路里只有这一处判定，没有第二套 intake；包里除 `intents.py` 外没有别的正则（有测试）。
 
@@ -238,7 +239,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 | 每项检查独立、有日志、可单独关掉 | `verify.Check(key, run, mode='enforce')`，加进 `verify.CHECKS`；`run(draft, request, state, route, cards)` 返回若干 `Problem`。结果按检查逐项写进追踪的 `attempts[].checks`（`key`、`passed`、`codes`；观察模式的加 `mode`，有被拦原句的加 `quotes`）；`handle_turn(..., disabled_checks=)` 按键关掉做对照 |
 | 执行和观察 | `mode='enforce'` 的问题触发重试和保守回答；`mode='observe'` 的照跑、照记追踪，不做任何处理。启发式的几项先观察，误拦率在回归集上量过再改成执行（改一个词，单独 PR） |
 | 事实来源、诚实、内部标识、绝对说法、对外内容 | 都在 `checks.py`（包里除 `intents.py` 外唯一能有正则的文件；路由不导入它，有测试）。检查只报告，不改文本；要拦下不重试的用 `severity='block'` |
-| 输出契约的必含要素 | `checks.contract`：按 `route.intent.contract` 查 `intents.CONTRACTS` 里代码能看出来的两项（事实卡的官方渠道、核对日期）；结论、步骤、付款、备选判断不了，不查 |
+| 输出契约的必含要素 | `checks.contract`：按 `route.intent.contract` 查 `contracts.CONTRACTS` 旅客一栏里代码能看出来的两项（事实卡的官方渠道、核对日期）；结论、步骤、付款、备选判断不了，不查 |
 | 写操作可回查、不重复提交 | `WritePort`（#2690）和 `ports.perform(port, action)`：先 `submit`，结果未知就 `query` 原动作，不再提交；幂等键是账号、消息号、类型和写入对象（target）的哈希，不含内容，同一条消息重发得到同一个键；上次失败的可以用同一个键重写。结果经 `TurnState.writes` 告诉模型，`WriteStatus` 没有编号字段，键和内容不进任何一段（有测试）。保存行程、写记忆、删记忆的真实端口由 P4（#2644）、R（#2659）或接线（#2687）实现 |
 
 首批检查（`verify.CHECKS`）：
@@ -272,7 +273,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 | S 安全（#2661） | 高风险识别在 `gate.safety_gate`（返回 `Gate(risk, keys)`，`risk` 为 `emergency` 或 `decline`；新的识别规则放包外，包内不写正则），固定话术在 `gate.fixed_lines(request, gate)`，按护栏的键取（急症类现在逐字取自 `lio_safety`；婉拒句等 S 线写好并审过，在那之前给保守回答）；忌口、过敏、行动限制用 `FileEntry(safety=True)`，每轮都带；推荐条目的检查写成 `Check` |
 | R 记忆（#2659、#2660） | 读：填 `TurnState.traveler` 和 `updates`。记忆指令：识别函数给 `Ports.memory_intent`（和旧链路 #2660 用同一个，正反例在记忆线测），处理函数给 `Ports.programs['memory_command']`（记、改、删、先别记）和 `Ports.programs['memory_query']`（查），回答里的状态来自真实操作结果。只给识别函数不给处理函数时，这类消息退回旧链路。一句话里既有记忆指令又有问题时，识别函数返回 `None`，这一轮按问题走模型通道，记忆那一半怎么办由 R 线定 |
 | P4 行程（#2644） | 读：填 `TurnState.trip`（已保存和预览分开）。对话里改行程：等 `WritePort` 和行程对象就绪后，把 `trip_plan` 从 `legacy` 改成 `model` |
-| U 呈现（#2662） | `Reply.cards`、`intents.CONTRACTS`、`compose.compose` |
+| U 呈现（#2662） | `Reply.cards`、`contracts.CONTRACTS`、`compose.compose` |
 
 ## 7. 直接复用的旧资产
 
@@ -296,7 +297,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 - 回答先整段检查再显示，和逐字显示冲突，见第 2 节。
 - 意图清单和指令包没有在回归集上验证过；识别规则只在路由评测集上测过规则本身，轻量模型调用还没做（#2688）。
 - 发给模型的消息里有相邻的 user 消息（资料消息、旅客原话、末尾消息）。旧链路今天也这样发，但 `deepseek-flash` 对相邻同角色消息的处理要在 #2687 用真实端口确认一次。
-- 没有接上 `Ports.memory_intent` 之前，“请记住……”这类话在新链路里是普通消息，由模型回答；系统提示词要求“已保存”只能来自状态行，诚实检查在 #2656。接线（#2687）时把 #2660 的识别函数接上。
+- `Ports.memory_intent` 已接上（#2687）：`lio_harness_host.memory_intent` 调 #2660 的 `cj_message.lio_memory_commands.classify`，“你记得我什么”返回 `memory_query`，记、改、删、先别记、恢复返回 `memory_command`，其他返回 `None`。它不看 `CJ_LIO_MEMORY_COMMANDS`：#2698 审查里那 26 条“同词不同需求”的反例都不算指令，测试 `MemoryRecogniser` 逐条核对过路由不变。只有“改”这一类比整句宽：改记忆后面再跟一个问题（“修改我的偏好，顺便推荐个餐厅”“set my budget to 500, how do I pay with WeChat”）也算 `memory_command`（#3072 审查 P2-1）。这样保留：`CJ_LIO_MEMORY_COMMANDS` 开时 worker 的程序把同一句话也当指令作答；要改记忆的话不该交给新链路的模型，它可能答出“已改好”。新链路还没有这两行的处理函数，所以这类消息在任何计量调用之前退回旧链路，审计行是 `declined:no_program`；旧链路在 `CJ_LIO_MEMORY_COMMANDS` 开时由程序作答。识别函数不认的说法（比如“记住我住在外滩附近的酒店”）仍是普通消息，由模型回答；系统提示词要求“已保存”只能来自状态行，诚实检查在 #2656。
 - 已经在中国、停留期过了的问法（“我签证过期了还在中国怎么办”）仍和旧链路一样被认成入境政策：只看字面分不开它和“签证过期了还能入境吗”。评测集里标了 `known`，留给轻量模型调用和 #2661。
 - 语言现在按 `zh` 和其他两类处理（事实卡和固定话术只有中英两版）。加语言时改 `facts.py` 和 `gate.py` 的取法。
 
@@ -304,16 +305,17 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 
 宿主适配在包外：`backend/cj_api/lio_harness_host.py`。包本身仍然不读库、不发网络。
 
-- `HarnessDispatch(legacy, database, *, enabled=, mask=, memory_intent=, programs=, trace=)`：包在 worker 的 `lio_planning` 外面（`scripts/run_worker.py` 组装处）。开关关时 `execute` 原样转给旧对象；其余属性（`scene_context`、`answer_context`、`legacy` 等）一律是旧对象的。
+- `HarnessDispatch(legacy, database, *, enabled=, mask=, memory_intent=, programs=, trace=)`：包在 worker 的 `lio_planning` 外面（`scripts/run_worker.py` 组装处，传 `memory_intent=lio_harness_host.memory_intent`）。开关关时 `execute` 原样转给旧对象；其余属性（`scene_context`、`answer_context`、`legacy` 等）一律是旧对象的。
 - 开关开且账号在名单里时的顺序：账号要有原生回合档（`MODEL-TOOL-TURN-STREAM` 或缓冲档）和全国工具，否则退回 → 读状态 → 只用规则路由一次 → 规划类或没有处理程序的程序类意图退回（这时还没有任何计量调用）→ 确认城市 → `handle_turn` → 把来源、正文、`completed` 写成 RUN 事件。
-- 退回旧链路的三种情况都留一条审计行 `LIO_HARNESS_TURN run_id=… outcome=declined:…|error:… intent=…`；新链路答了的轮次 `outcome` 是 `answered`、`answered_after_retry`、`conservative`、`program`、`fixed`。审计行不带任何文本。
+- 退回旧链路的三种情况都留一条审计行 `LIO_HARNESS_TURN run_id=… outcome=declined:…|error:… intent=…`；新链路答了的轮次 `outcome` 是 `answered`、`answered_after_retry`、`conservative`、`program`、`fixed`。退回之后旧规划对象也不接（`execute` 返回 None）、由 worker 的旧普通回答路径作答时，再记一行 `LIO_LEGACY_PATH run_id=… path=ordinary`（M-6 第 1 批清退的条件之一：没有任何一轮这样作答）。审计行不带任何文本。
 - `WorkerModel`（`ModelPort`）：经注册出口 `model.tool_turn` 调模型，键是 `model.tool_turn.N`；每次调用前照旧走 `worker._model_history`（记忆围栏），并带上历史里每条旅客原话的引用，这一轮进行中有消息被撤回或擦除时调用会被拦下；assistant 消息原样回传。
 - `WorkerTools`（`ToolPort`）：定义就是 `worker.tools.national_tools`；执行经 `canonical_tool` 和 `tool.place`、`tool.weather`、`tool.fact`、`tool.visitor_fact` 出口，结果按旧链路的办法整形（`_lio_tool_result`），进度和来源事件与旧链路同形。参数不合规、工具自身失败（`ProviderUnknown`、`ProviderFailed`）都变成给模型的说明，这一轮继续；预算和授权类异常原样抛出。
 - 整轮追踪：默认的 `TracePort` 是 `TraceStore`，每轮调一次 `cj_trace.record(binding, 'note', 'harness.turn', ...)`（#2646）。存进去的是瘦身后的记录（`slim_trace`）：每次模型和工具调用只留操作键（`model.tool_turn.N`、`tool.N.M`，和追踪表里该次注册调用的那一行对应）、步数、思考档、token 数，工具另留入参和返回；完整的消息不再存第二遍。追踪包没合并、账号不在追踪名单里时什么也不做。
-- 回答写完后照旧链路普通回答的收尾：`completed` 之前发这句话的记忆抽取（`worker.lio_memory.extract`），之后发布；固定身份回答不抽取。
+- 回答写完后照旧链路普通回答的收尾：`completed` 之前发这句话的记忆抽取（`worker.lio_memory.extract`），之后发布；固定身份回答不抽取，被服务商内容审核拒绝的轮次也不抽取（旧链路这时 RUN 以未知结束，什么都不抽）。地图服务 10012（无权限）时和旧链路一样先留 `LIO_TOOL_PROVIDER_DENIED run_id=… code=10012 tool=…`，再让 RUN 失败。
 - 模型出口抛出的异常不吞。只有“还没有开始任何计量调用、也没有写任何事件”时出的错才退回旧链路。
-- `ConversationState`：最小的 `StatePort`，读本对话的旅客原话和 Lio 的回答（和旧链路同一个读法，停用过记忆时用占位句）。段快照、按天整理、旅客档案、行程由 #2654 的 `cj_api/lio_state.py` 接替。
-- 已确认城市：取旅客最后提到的城市名（本条消息、之前的消息、对话的规划上下文），经注册出口 `tool.lio_city.1` 解析到唯一一个行政区才算数。城市名表只有 14 个城市，夹在路名、河名、菜名里的不算（“南京路”“北京烤鸭”；“成都街头小吃”“西安门票”这类只是开头相同的词仍算城市；“路线”“路上”拿不准，不算）。本条消息里的城市名如果只出现在别的名字里，就当作没有城市，不再回退到之前消息或规划上下文里的城市（#2814 复审 R-2：“我上周在北京”之后问成都，曾被确认成北京）；本条消息完全没有城市名时才看之前的。**这条规则只对表内 14 个城市有效**：本句说的是表外的城市（天津、三亚、哈尔滨等）时，程序看不出本句有城市名，仍会用之前消息里的城市，会认错。这是灰度前的硬前提之一，要等工具自己带城市参数（#2735）或扩大城市名表才能去掉。认不出城市时工具被拦下，由模型问旅客在哪个城市。城市解析算在每个 RUN 的 8 次工具额度里。
+- 状态：`cj_api/lio_state.py` 的 `HarnessState`（#2654；进程里一份，各 scope 的线程共用，表按 scope 分键并加锁）。读账号的一条时间线：本段历史、之前按天整理的摘要。它的其余钩子（旅客档案、行程、写入结果、安全条目）这次没有接，各线的函数合并后再传；所以新链路现在不把任何记忆条目交给模型。
+- 交给擦除围栏的引用：`HarnessState.refs(request)` 给出这一轮交给模型的全部早先原话的引用（含别的会话的、含换成占位句的），每次调模型都交给 `worker._model_history(..., message_refs=...)`；返回 None（没有记录）时这一轮不调模型、退回旧链路。
+- 已确认城市：取旅客最后提到的城市名（本条消息、本段历史里旅客说过的话（遮盖之后的文字）、对话最近一次存下的规划上下文里已解析的城市），经注册出口 `tool.lio_city.1` 解析到唯一一个行政区才算数。城市名表只有 14 个城市，夹在路名、河名、菜名里的不算（“南京路”“北京烤鸭”；“成都街头小吃”“西安门票”这类只是开头相同的词仍算城市；“路线”“路上”拿不准，不算）。本条消息里的城市名如果只出现在别的名字里，就当作没有城市，不再回退到之前消息或规划上下文里的城市（#2814 复审 R-2：“我上周在北京”之后问成都，曾被确认成北京）；本条消息完全没有城市名时才看之前的。**这条规则只对表内 14 个城市有效**：本句说的是表外的城市（天津、三亚、哈尔滨等）时，程序看不出本句有城市名，仍会用之前消息里的城市，会认错。这是灰度前的硬前提之一，要等工具自己带城市参数（#2735）或扩大城市名表才能去掉。认不出城市时工具被拦下，由模型问旅客在哪个城市。城市解析算在每个 RUN 的 8 次工具额度里。
 - 当前这句话在构造 `TurnRequest` 时过 `mask`（S-5 的遮盖函数，默认不遮），历史里的旅客原话过同一个函数，所以同一句话每一轮送出去的字节相同。`mask` 现在没有人传：`CJ_LIO_HARNESS_PII_MASK`、`CJ_LIO_HARNESS_DECLINE` 两个开关只登记了名字，由 S 线的函数自己读。
 - 追踪写入失败不影响回答：只留一条审计行 `LIO_HARNESS_TRACE_FAILED`。
 - 端到端测试 `backend/cj_api/tests/lio_harness_pg.py`：真实的 worker、数据库、计量出口和签名时间线，只有服务商的网络是假的。覆盖开关关、账号不在名单、普通回答、一轮工具调用、固定身份回答、模型输出被截断（RUN 以未知结束，不退回旧链路）。
@@ -325,13 +327,14 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 - App 上看得见的：回答下方的追问按钮和工具卡片（一屏两个气泡的布局）、地点实体链接、“用了哪些记忆”标记、记忆同意提示、入境按钮；回答整段出现，不再逐字流出。
 - 回答内容上的：入境规则的代码直答（新链路把同一份规则作为事实卡交给模型转述）、过境免签的专门处理、回答里的链接与事实卡来源的核对、开场自我介绍的过滤、“今天、明天”天气的日期改写（模型自己填日期）、独立问题不带历史的处理、任务指导调用。
 - 账号范围：没有原生回合档、没有全国工具的账号，新链路不接，退回旧链路。
-- 记忆遮盖（#2643，`CJ_LIO_MEMORY_MASK`）打开时，新链路一轮都不接，全部退回旧链路（审计 `declined:memory_mask`）。旧链路的普通回答在这个开关下会把已擦除的原话从历史里去掉、把已停用条目的出处换成占位、扣下可能复述它的回答，并记下每次回答给了模型哪些条目；接线读历史的地方还没有做这些（换用 `cj_api.lio_state` 的状态读取时补上），所以先不接。
+- 记忆遮盖（#2643，`CJ_LIO_MEMORY_MASK`）打开时，新链路照常接（不再退回旧链路）。状态按 R 线的规则读（`lio_harness_host.memory_masker`，底下是 `lio_memory_mask.read_mask`，按会话逐个算）：被擦除的原话整轮去掉；已停用条目的出处换成占位句、它的回答去掉；可能复述它们的回答去掉（这一轮显示为“没有给出回答”）。任何一个会话算不出、各会话的记忆纪元不一致、或读完后记忆又变了，就按旧规则全有或全无。开关关着时，停用过任何记忆的账号照旧整段不给早先内容。
+- 记账（#2643 后续，`lio_context_given`）：`HarnessState.load` 记下交给模型的早先原话和回答（占位也算）；有别的会话的轮次时记成不完整；读到存下的规划上下文时记“派生”。新链路答完时，在回答文字之后、`completed` 之前写这条记录（只在开关打开时），`memory` 为假。**新链路的 RUN 不写 `lio_memory_given`**（R 线的条件：写了会让看过别的会话内容的回答绕过“停用过就扣”的旧规则）。以后接上旅客档案时，跨会话的 RUN 仍不能写它，除非 `read_mask` 先改成按整个账号算。退回旧链路的轮次不写，记账留给 worker 自己的那次写入，两边取并集，只会多扣。
 - 运行范围：这个 RUN 的计量出口必须就是 worker 自己的那一套（`worker.budget_exit.registrations` 与 `worker.tools.registrations` 逐项相同），否则退回旧链路。绑定了运行时候选文本的 RUN、模拟器包过一层的 RUN 都属于这种（冒烟采集原样返回 worker 自己的注册表，不属于，这类 RUN 可以进新链路）：候选文本不在 `worker.tools` 上，而在为那个 RUN 复制出来的工具对象上，RUN 带着的是它自己的注册表（#2814 复审 R-1：原来看 `worker.tools.runtime_fragments`，生产上永远是空的）。同一个账号的普通 RUN 不受影响。
-- 运维：发布工具 `s-worker-flag.sh` 还不认识这五个开关名，香港要写值之前先补（#2657）。
+- 运维：发布工具 `s-worker-flag.sh` 只能写 `CJ_LIO_HARNESS`（只写 `1`）和 `CJ_LIO_HARNESS_SUBJECTS_JSON`（只收试用账号，不收 `all`；先名单、后开关）。另外三个开关名（`_EFFORT`、`_DECLINE`、`_PII_MASK`）它还不能写，要用之前先补（#2657）。
 
 来自 provider 的三项（provider 的改动在另一个 PR，c0 槽；它合并之前这三项只是没有，不会出错）：
 
-- token 和缓存命中数：`native_reply['usage']`（`input_tokens`、`output_tokens`、`cached_tokens`、`reasoning_tokens`）读进 `ModelTurn.usage`，写进追踪的 `calls[]`。
+- token 和缓存命中数：`native_reply['usage']`（`input_tokens`、`output_tokens`、`cached_tokens`、`reasoning_tokens`）按名字读进 `ModelTurn.usage`：`prompt_tokens = input_tokens`，`cache_hit_tokens = cached_tokens`，`cache_miss_tokens = input_tokens − cached_tokens`（没有缓存数时为 None）；思考 token 数不进追踪。写进追踪的 `calls[]`（#2814 复审 P2-U）。
 - 按意图配置思考档：`ModelInput.effort`，只在 `CJ_LIO_HARNESS_EFFORT=1` 时才传（默认关，这时仍由 provider 自己定档）。
 - 服务商内容审核拒绝：`provider.content_filtered(error)` 为真的 `ProviderUnknown` 变成 `ModelTurn(finish='content_filter')`，留一条审计行 `LIO_HARNESS_MODEL_FILTERED`，RUN 不失败。现在骨架把它当空回答重试一次再给保守回答（有固定开头时只出固定开头）；不重试的处理由 #2655、#2661 定。
 

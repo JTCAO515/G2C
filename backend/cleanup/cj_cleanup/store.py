@@ -49,6 +49,16 @@ def record_result(cursor, request: HookRequest, outcome: str):
     return old
 
 
+def all_confirmed(states,targets) -> bool:
+    """Every frozen target has its own step row and each one is confirmed.
+
+    No targets, a missing row or a row outside the targets is never complete.
+    """
+    targets=tuple(targets)
+    return (bool(targets) and len(set(targets))==len(targets) and set(states)==set(targets)
+            and all(states[t]=='confirmed' for t in targets))
+
+
 def _load_operation(cur,subject_digest,operation_id,*,lock_mode=None):
     cur.execute('SELECT confirmation_digest,purpose,registry_bytes,inventory,blocked,plan_bytes,plan_digest,protocol_versions,targets FROM cj_cleanup_operation WHERE subject_digest=%s AND operation_id=%s'+({None:'','update':' FOR UPDATE','share':' FOR SHARE'}[lock_mode]),
                 (subject_digest,operation_id))
@@ -192,9 +202,16 @@ class Store:
 
     def audit(self,operation_id,current):
         with self.transaction(operation_id) as cur:
-            _,old,_,_,_=self._load(cur,operation_id,lock=True)
+            _,old,_,_,targets=self._load(cur,operation_id,lock=True)
             if (old.raw,old.inventory,old.versions)!=(current.raw,current.inventory,current.versions):
+                # #3031: rechecked under the root row lock that every step write
+                # also takes, so a step confirmed after the caller's read wins.
+                if all_confirmed(self._steps(cur,operation_id),targets):return
                 cur.execute('UPDATE cj_cleanup_operation SET blocked=true WHERE subject_digest=%s AND operation_id=%s',(self.subject_digest,operation_id))
+
+    def _steps(self,cur,operation_id):
+        cur.execute('SELECT target,state FROM cj_cleanup_step WHERE subject_digest=%s AND operation_id=%s',(self.subject_digest,operation_id))
+        return dict(cur.fetchall())
 
     def query(self,operation_id):
         with self.transaction(operation_id,writing=False) as cur:
@@ -202,13 +219,15 @@ class Store:
 
     def read_progress(self,cur,operation_id):
         _,manifest,blocked,_,targets=self._load(cur,operation_id)
-        cur.execute('SELECT target,state FROM cj_cleanup_step WHERE subject_digest=%s AND operation_id=%s',(self.subject_digest,operation_id))
-        states=dict(cur.fetchall())
+        states=self._steps(cur,operation_id)
         if any(k not in targets or v not in ('in_progress','unknown','failed','confirmed') for k,v in states.items()):
             raise Unavailable('cleanup state unavailable')
         steps=tuple(dict(target=target,state=states.get(target,'pending')) for target in targets)
-        status=('blocked' if blocked else 'unknown' if 'unknown' in states.values() else 'failed' if 'failed' in states.values()
-                else 'complete' if len(states)==len(steps) and all(v=='confirmed' for v in states.values()) else 'in_progress')
+        # #3031: complete first. A latch written after (or racing) the last
+        # confirmation changes nothing for a finished operation; stored blocked
+        # stays as is (no unlatch, no write).
+        status=('complete' if all_confirmed(states,targets) else 'blocked' if blocked else 'unknown' if 'unknown' in states.values()
+                else 'failed' if 'failed' in states.values() else 'in_progress')
         value=dict(operation_id=operation_id,status=status,steps=steps)
         return value
 

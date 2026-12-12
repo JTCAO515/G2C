@@ -20,7 +20,9 @@ Checks (`CHECKS`, in this order):
                    named holiday break (or a date the holiday calendar does not cover) a closed weekday is unverified:
                    whether the public-holiday exception applies is not known (`cj_trip.rich_calendar`, the same rule
                    as the rich notices).
-6. `last_service`  a transit leg does not leave after the line's last service; late transit with no data is flagged.
+6. `last_service`  a transit leg leaves at least `RULES.last_service_buffer_minutes` before the line's last service;
+                   late transit with no data is flagged. A leg leaves when its first item ends, also when that item
+                   runs past midnight into the small hours (before `RULES.next_day_before`, A-3 #2847).
 
 Every finding has one level:
 
@@ -61,6 +63,8 @@ class Rules:
     """Every number the checks use, in one table (total control 12-09, reminders 426)."""
     transfer_buffer_minutes: int = 10
     late_departure: str = '22:00'  # transit leaving at or after this with no last-service data is flagged
+    # A-3 #2847: a transit leg must leave this long before the last service (shared by the reminder, plan section 2).
+    last_service_buffer_minutes: int = 20
     next_day_before: str = '04:00'  # a last service earlier than this is after midnight
     route_lookups_per_call: int = 6  # F5-c: route lookups inside one edit_trip call
     weather_lookups_per_call: int = 2  # F5-c / F5-d
@@ -135,6 +139,24 @@ def _span(item):
     if start is None:
         return None
     return day, start, _clock(_known(schedule['end']['time']))
+
+
+def leaving(item, rules=None):
+    """Seconds after the midnight of the item's start day at which it ends, the moment a leg from it leaves; None when
+    not known. An item ending the next day counts only before `next_day_before` (a late show, not an overnight stay)."""
+    rules = RULES if rules is None else rules
+    schedule = item['schedule']
+    first, last = schedule['start']['day_index'], schedule['end']['day_index']
+    if _clock(_known(schedule['start']['time'])) is None:
+        return None
+    end = _clock(_known(schedule['end']['time']))
+    if end is None:
+        return None
+    if last == first:
+        return end
+    if last == first + 1 and end < _clock(rules.next_day_before):
+        return DAY + end
+    return None
 
 
 def _spans(item):
@@ -377,10 +399,9 @@ def _last_service(document, items, ctx):
         a, b = by_id.get(leg['from_item_id']), by_id.get(leg['to_item_id'])
         if a is None or b is None or (a['id'] not in wanted and b['id'] not in wanted):
             continue
-        span = _span(a)
-        if span is None or span[2] is None:
+        leaves = leaving(a, ctx.rules)
+        if leaves is None:
             continue
-        leaves = span[2]
         found = ctx.facts('last_service', leg)
         last = _clock(_values(found).get('last_service'))
         if last is None:
@@ -391,9 +412,11 @@ def _last_service(document, items, ctx):
             continue
         if last < _clock(ctx.rules.next_day_before):
             last += DAY
-        if leaves > last:
+        buffer = ctx.rules.last_service_buffer_minutes
+        if leaves + buffer * 60 > last:
             out.append(Finding('last_service', 'after_last_service', CONFLICT, leg['day_index'], (a['id'], b['id']),
-                               _pack(leaves=_hhmm(leaves), last_service=_hhmm(last)), found.key))
+                               _pack(leaves=_hhmm(leaves), last_service=_hhmm(last), buffer_minutes=buffer),
+                               found.key))
     return out
 
 
