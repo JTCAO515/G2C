@@ -43,6 +43,20 @@ PLACES = (
     ('Any restaurants nearby?', '310000', '110000'),
     ('我上周在北京，潮州附近有什么好吃的？', '445100', None),
     ('I am no longer in Beijing. Any restaurants nearby?', '110000', None),
+    # The only city recognized by the host belongs to another leg, in either order.
+    ('Any restaurants in Foshan before I fly to Beijing?', '440600', None),
+    ('请推荐潮州的餐厅，吃完再去北京。', '445100', None),
+    ('我想在佛山吃饭，吃完再去上海。', '440600', None),
+    ('Before I fly to Beijing, any restaurants in Foshan?', '110000', None),
+    ('下一站是上海，先在佛山吃饭，推荐餐厅。', '310000', None),
+    ('Restaurants in Shanghai before going to Foshan?', '310000', None),
+    ('I will fly to Shanghai. Any restaurants nearby?', '310000', None),
+    # Existence questions and explicit single-location requests. Deliberately wrong model codes.
+    ('上海有没有餐厅？', '110000', '310000'),
+    ('请推荐上海的餐厅。', '110000', '310000'),
+    ('Are there any restaurants in Shanghai?', '110000', '310000'),
+    ('In Shanghai, are there any restaurants?', '110000', '310000'),
+    ('我现在在上海，附近有没有餐厅？', '110000', '310000'),
 )
 SUBJECTS = [f'm4-synthetic-city-{i}' for i in range((len(CASES) + len(PLACES)) * 2)]
 

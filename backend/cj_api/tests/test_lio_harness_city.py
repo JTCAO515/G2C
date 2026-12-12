@@ -69,9 +69,50 @@ class CityBinding(unittest.TestCase):
                 assert worker.tools.resolve_city.call_args.args[2]['query'] == '上海'
                 assert [args[2].adcode for _, reg, args in worker.operations if reg == 'tool.place'] == ['310000']
 
+    def test_existence_questions_bind_the_requested_city_not_the_model_code(self):
+        for question in ('上海有没有餐厅？', '在上海，有没有餐厅？', '请推荐上海的餐厅。',
+                         'Are there any restaurants in Shanghai?', 'In Shanghai, are there any restaurants?',
+                         'I am in Shanghai. Any restaurants nearby?'):
+            with self.subTest(question=question):
+                place = dict(query={}, outcome='found', places=[], routes=[], source=None)
+                args = dict(tools.EXAMPLES['place_search'], keyword='restaurant', city='110000')
+                worker = Worker([[call('place_search', args)], 'Here are the results.'], tools_table={'tool.place': place})
+                worker.tools.resolve_city = Mock(side_effect=resolve)
+                run(question, worker, Legacy(texts=['I was in Beijing last week.']),
+                    locale='en' if question.isascii() else 'zh')
+                worker.tools.resolve_city.assert_called_once()
+                assert [args[2].adcode for _, reg, args in worker.operations if reg == 'tool.place'] == ['310000']
+
+    def test_context_and_weather_cannot_supply_a_map_binding(self):
+        for question in ('Tell me about Shanghai.', 'We will arrive in Shanghai.', 'Will it rain in Shanghai?'):
+            with self.subTest(question=question):
+                worker = Worker([[call('place_search', tools.EXAMPLES['place_search'])], 'Which city?'])
+                worker.tools.resolve_city = Mock(side_effect=resolve)
+                run(question, worker)
+                assert '310000' in worker.operations[0][2].messages[-1]['content']
+                assert [reg for _, reg, _ in worker.operations] == ['model.tool_turn', 'model.tool_turn']
+                assert worker.operations[-1][2].messages[-1]['content'] == tools.needs_city('place_search')
+
+    def test_a_next_stop_does_not_become_a_local_reference(self):
+        for prior in ('We will arrive in Shanghai.', 'Restaurants in Foshan, then a train to Shanghai',
+                      '我想在佛山吃饭，吃完再去上海。'):
+            with self.subTest(prior=prior):
+                worker = Worker([[call('place_search', tools.EXAMPLES['place_search'])], 'Which city?'])
+                worker.tools.resolve_city = Mock(side_effect=resolve)
+                run('Any restaurants nearby?', worker, Legacy(texts=['I am in Beijing', prior]))
+                worker.tools.resolve_city.assert_not_called()
+                assert worker.operations[-1][2].messages[-1]['content'] == loop.NEEDS_CITY
+
     def test_place_search_requires_a_unique_destination_or_a_complete_local_reference(self):
         for question in (
             '潮州附近有什么好吃的？', 'Are there any restaurants in Foshan?',
+            'Any restaurants in Foshan before I fly to Beijing?',
+            'Before I fly to Beijing, any restaurants in Foshan?',
+            'After lunch in Foshan I will be in Beijing', 'Hotels in Zhuhai, then a train to Shanghai',
+            '请推荐潮州的餐厅，吃完再去北京。', '我想在佛山吃饭，吃完再去上海。',
+            '下一站北京，想先在潮州吃饭', '在北京吃饭后去潮州，哪里有餐厅？',
+            '我不在上海，附近有没有餐厅？', '我没在北京，推荐附近的餐厅',
+            'I am not in Shanghai, are there any restaurants nearby?',
             'Are there any places to visit in Foshan?', '我不在北京，天津附近有什么好吃的？',
             'Are there any restaurants?', 'Any hotels nearby in Nanning?', '附近', 'I am not in Beijing.',
             '我不想去北京，附近有什么好吃的？', '我已经不住在北京', 'I am no longer in Beijing.',
