@@ -135,7 +135,7 @@ struct LioTripCanvasView: View {
                 }
                 if model.sourceUnavailable {
                     Label(language.text("Trip details unavailable. Previous trip locations are hidden.",
-                                        "当前行程详情不可用，已隐藏原行程的定位。"),
+                                        "无法查看行程详情，已隐藏之前的地点标记。"),
                           systemImage: "exclamationmark.triangle")
                         .font(.footnote).accessibilityIdentifier("lio.trip-canvas.unavailable")
                 } else if model.newerPlan != nil {

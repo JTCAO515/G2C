@@ -828,7 +828,7 @@ struct LioRoadbookView: View {
                 return
             case .changed:
                 notice = language.text("The offline copy changed or couldn’t be read. Nothing was replaced.",
-                                       "离线副本已变动或暂时无法读取，没有替换。")
+                                       "离线副本已更改或暂时打不开，因此未替换。")
             case .saved:
                 notice = nil
             }
