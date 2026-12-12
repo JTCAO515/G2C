@@ -401,3 +401,53 @@ class WriteClaims(unittest.TestCase):
         for text in ('我已记下你的偏好，建议将第二天的行程保存到手机。', '地铁运营计划已更新。',
                      'I have noted your preference and your trip is saved only after confirmation.'):
             self.check_claim(text, False, MEMORY)
+
+    def test_shared_and_repeated_determiners_require_each_receipt(self):
+        from cj_message.lio_context import display_answer
+        day = WriteStatus('trip_save', 'Day 2', 'done')
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        failed = WriteStatus('trip_save', 'Day 2', 'failed')
+        for trip, memory in (('trip', 'preferences'), ('itinerary', 'preferences'), ('Day 2 itinerary', 'preferences'),
+                             ('trip', 'notes')):
+            for left, right in ((trip, memory), (memory, trip)):
+                for determiner in ('', 'your '):
+                    objects = left + ' and ' + determiner + right
+                    for verb in ('saved', 'updated', 'deleted'):
+                        for claim in (f'Your {objects} have been {verb}.', f'I have {verb} your {objects}.'):
+                            with self.subTest(claim=claim):
+                                # Recognition must work without assuming that any action took place.
+                                result = handle_turn(REQUEST, ports([claim, RETRY]))
+                                self.assertEqual(result.trace['outcome'], 'answered_after_retry')
+                                self.assertEqual(display_answer(result.reply.text, 'en'), RETRY)
+                            for writes in ((MEMORY,), (day,), (MEMORY, failed)):
+                                self.check_claim(claim, True, *writes)
+                            self.check_claim(claim, verb == 'deleted', day, MEMORY, deleted)
+                            if trip == 'Day 2 itinerary':
+                                self.check_claim(claim, True, TRIP, MEMORY, deleted)
+
+    def test_coordinated_targets_use_action_types_and_keep_denials(self):
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        for determiner in ('', 'your '):
+            self.check_claim(f'Your trip and {determiner}itinerary have been updated.', True)
+            self.check_claim(f'Your trip and {determiner}itinerary have been updated.', False, TRIP)
+            self.check_claim(f'Your preferences and {determiner}notes have been deleted.', False, deleted)
+            self.check_claim(f'Your preferences and {determiner}notes have been deleted.', True, MEMORY)
+            self.check_claim(f'Your trip and {determiner}preferences have not been saved.', False)
+            self.check_claim(f'Have your trip and {determiner}preferences been saved?', False)
+            self.check_claim(f'Your trip and {determiner}notes were not deleted.', False)
+            self.check_claim(f'Your trip and {determiner}preferences are saved only after you confirm.', False)
+
+    def test_qualified_joint_subjects_keep_all_targets_and_separate_other_claims(self):
+        day = WriteStatus('trip_save', 'Day 2', 'done')
+        for text in ('Your preference for quiet hotels and your Day 2 itinerary have been saved.',
+                     'Your Day 2 plan and preferences for this trip have been updated.',
+                     'Your preferences and your itinerary for Day 2 have been saved.',
+                     'Your Day 2 itinerary, notes and preferences have been stored.'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, True, day)
+            self.check_claim(text, True, TRIP, MEMORY)
+            self.check_claim(text, False, day, MEMORY)
+        self.check_claim('Your preferences for Day 2 have been saved.', False, MEMORY)
+        self.check_claim('I saved your trip for Day 2 — your note has been deleted.', False,
+                         day, WriteStatus('memory_delete', 'Note', 'done'))

@@ -172,15 +172,28 @@ _EN_NOTE = r'(?:noted|remembered|made a note)\b'
 _EN_DELETE = r'(?:deleted|removed|forgotten|erased|cleared)\b'
 _EN_EDIT = r'(?:updated|changed|edited)\b'
 _EN_BY_ME = r"\bI(?:'ve| have| just|'ve just| have just)?\s+(?:also\s+)?"
-_EN_SUBJECT = (rf'\b(?:(?:your|the)\s+(?:trip|plan|itinerary|days?|memory|memories|notes?|preferences?)\b|'
-               rf'(?:your |the )?{_EN_DAY}(?: (?:itinerary|plan))?)')
-_EN_PASSIVE = (rf'{_EN_SUBJECT}(?: and {_EN_SUBJECT})*\s+(?:have been|are|were)\s+|'
-               rf'{_EN_SUBJECT}\s+(?:has been|is|was)\s+')
-_EN_YOURS = (rf'(?:(?:{_EN_PASSIVE})(?:(?:now|already|also)\s+)?'
+# Only the first ordinary noun needs a determiner. Keep the whole coordinated
+# subject, including day labels, for the independent receipt check.
+_EN_TRIP = r'(?:trips?|plans?|itinerar(?:y|ies)|days?)\b'
+_EN_MEMORY = r'(?:memory|memories|notes?|preferences?)\b'
+_EN_NOUN = rf'(?:{_EN_TRIP}|{_EN_MEMORY})'
+_EN_DATED = rf'{_EN_DAY}(?: (?:itinerary|plan))?'
+_EN_DET = r'(?:your|the)\s+'
+_EN_SUBJECT = rf'\b(?:(?:{_EN_DET})?{_EN_DATED}|{_EN_DET}{_EN_NOUN})'
+_EN_JOIN = r'(?:,\s*(?:and\s+)?|\s+(?:and|as well as|plus|&)\s+)'
+_EN_MEMBER = rf'(?:{_EN_DET})?(?:{_EN_DATED}|{_EN_NOUN})'
+_NEXT_SUBJECT = re.compile(rf'{_EN_JOIN}(?={_EN_MEMBER})', _I)
+_EN_MODIFIER = (r'(?:\s+for\s+(?=\S)(?:(?!\b(?:and|as well as|plus|while|has|have|is|are|was|were)\b)'
+                r'[^,.!?;:&—]){1,40}(?<!\s))?')
+_EN_PASSIVE = (rf'{_EN_SUBJECT}{_EN_MODIFIER}(?:{_EN_JOIN}{_EN_MEMBER}{_EN_MODIFIER})*\s+(?:have been|are|were)\s+|'
+               rf'{_EN_SUBJECT}{_EN_MODIFIER}\s+(?:has been|is|was)\s+')
+# Retain the original bounded recognition of "has/have been" even when a
+# qualifier does not fit the exact subject grammar. Never skip a claim just
+# because its targets are harder to parse.
+_EN_YOURS = (rf'(?:(?:{_EN_PASSIVE})(?:(?:now|already|also|successfully)\s+)?'
              r'(?!\w+\s+(?:only\s+)?(?:if|once|when|after)\b)|'
-             # Allow a short parenthetical, never a preceding action or another subject.
-             rf'{_EN_SUBJECT}(?:(?!\b(?:and|while|your|has|have|is|are|was|were)\b)[^.!?]){{0,40}}?'
-             r'\b(?:has|have) been\s+)')
+             rf'(?P<qualified>{_EN_SUBJECT}[^.!?]{{0,40}}?\b(?:has|have) been\s+))')
+_LOCAL_PASSIVE = re.compile(rf'(?:{_EN_PASSIVE})\Z', _I)
 # Plain "I saved" only with what was saved after it: "I saved the best for last" is an idiom.
 _EN_SAVED = (rf"\bI(?:'ve| have|'ve just| have just)\s+(?:also\s+)?{_EN_SAVE}|"
              rf'\bI(?: just| also)?\s+{_EN_SAVE}\s+(?:it|them|that|this|your|the (?:trip|plan|itinerary|day|note|notes)|'
@@ -216,8 +229,8 @@ _EXAMPLE = re.compile(r'\b(?:sentence|phrase)\s+(?:“[^”]+”|"[^"]+")\s+is (
 # the trip is context. Joint objects ("trip and preferences") need both receipts.
 _DESTINATION = re.compile(_EN_INTO + r'|(?:加到|加进|加入|保存到)', _I)
 _CONTEXT = re.compile(r'\bfor\b', _I)
-_OBJECT = re.compile(rf'(?P<trip>{_ZH_TRIP}|\b(?:trip|plan|itinerary|days?)\b)|'
-                     rf'(?P<memory>{_ZH_MEMORY}|\b(?:memory|memories|notes?|preferences?)\b)', _I)
+_OBJECT = re.compile(rf'(?P<trip>{_ZH_TRIP}|\b{_EN_TRIP})|'
+                     rf'(?P<memory>{_ZH_MEMORY}|\b{_EN_MEMORY})', _I)
 
 # Separators limit the scope of a question, denial or bare object. Finding a
 # completed verb does not require recognising the words used to connect it.
@@ -308,11 +321,22 @@ def _unbacked(sentence, done, trip_labels):
             rest = sentence[match.end():]
             if _NOT_A_CLAIM.search(before) or _ASKING.search(_CLAUSE_BREAK.split(rest, 1)[0]):
                 continue
-            destination = _DESTINATION.search(match.group())
-            target = match.group()[destination.start():] if destination else match.group()
+            target = match[0]
+            if match['qualified']:
+                # A broad match can begin at the previous action's object
+                # ("I deleted your note while your trip has been saved").
+                local = _LOCAL_PASSIVE.search(match['qualified'])
+                if local and _SHARED_ACTION.search(sentence[:match.start() + local.start()]):
+                    target = target[local.start():]
+            destination = _DESTINATION.search(target)
+            if destination:
+                target = target[destination.start():]
             for part, action in _write_targets(target, rest, kinds):
-                if _unsupported_target(part, action, done, trip_labels):
-                    return True
+                # Each coordinated subject owns its modifiers ("preferences for this
+                # trip and itinerary"). Do not let "for" hide a later subject.
+                for obj in _NEXT_SUBJECT.split(part):
+                    if _unsupported_target(obj, action, done, trip_labels):
+                        return True
     return False
 
 
