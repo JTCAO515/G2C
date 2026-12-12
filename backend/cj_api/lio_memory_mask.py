@@ -198,13 +198,52 @@ def _booking_only(text):
     return form is not None and (form['en'] or form['zh']) == hotel
 
 
-def _removal_mentions(db, binding, stopped, ids, *, unmatched_fence, within=False):
+def _stopped_origins(db, scope):
+    """All historical links plus whether every stopped item has a current link.
+
+    A manual item may have no origin at all. Edits replace the source without
+    removing the earlier links. A NULL row signals an unlinked current source.
+    """
+    origin_refs = []
+    current_sources_linked = True
+    for (values,) in db.execute(
+            "SELECT o.origin_refs FROM cj_memory_history_origin o JOIN cj_memory_item i USING(scope,item_id) "
+            "WHERE o.scope=%s AND i.status IN ('disabled','withdrawn') "
+            "UNION ALL SELECT NULL::jsonb WHERE EXISTS ("
+            "SELECT 1 FROM cj_memory_item i WHERE i.scope=%s AND i.status IN ('disabled','withdrawn') "
+            "AND NOT EXISTS (SELECT 1 FROM cj_memory_history_origin h WHERE h.scope=i.scope "
+            "AND h.item_id=i.item_id AND h.source_id=i.source_id))", (scope, scope)).fetchall():
+        values = json.loads(values) if type(values) is str else values
+        if not values:
+            current_sources_linked = False
+            continue
+        for ref in values:
+            if type(ref) is not dict or type(ref.get('message_id')) is not str:
+                current_sources_linked = False
+                continue
+            # Checked here, inside the read: a reference missing one is unreadable (None), never a
+            # KeyError further on (review of #3023, nit 2).
+            if type(ref.get('sequence')) is not int:
+                raise ValueError('origin sequence')
+            if type(ref.get('conversation_id')) is not str or type(ref.get('generation')) is not str:
+                raise ValueError('origin conversation')
+            origin_refs.append(ref)
+    return origin_refs, current_sources_linked
+
+
+def _removal_mentions(db, binding, stopped, ids, *, incomplete_sources, within=False):
     """Re-use the pilot preference forms to distinguish a deletion that names a different
     slot. Text is checked locally against its receipt, never returned or added to effects.
     When either side is ambiguous, protect the explicit memory removal, not ordinary turns.
     Return the full cutoff set and, separately, booking-only ids exempt from text masking.
     Beyond the account cap read only the same conversation (only the window if it too is long).
     """
+    # A missing origin is a reason to check removal requests, even if it
+    # leaves no id or fence. Never use another item's slot to clear a request.
+    if not stopped and not incomplete_sources:
+        return set(), set()
+    if incomplete_sources:
+        ids = [mid for mid in ids if mid not in stopped]
     if not ids:
         return set(), set()
     from cj_message.demo_dialogue import LIO_VERSION
@@ -251,7 +290,7 @@ def _removal_mentions(db, binding, stopped, ids, *, unmatched_fence, within=Fals
     # Only narrow by slot when every account fence was matched. Each scoped message
     # has one receipt and its full reference contributes one distinct digest. A local
     # match must not hide the fact that another chat's erased source is out of sight.
-    unknown = unmatched_fence or not sources or sources.keys() != stopped or not all(sources.values())
+    unknown = incomplete_sources or not sources or sources.keys() != stopped or not all(sources.values())
     affected = set().union(*sources.values())
     hidden.update(mid for mid, targets in removals.items() if unknown or targets & affected)
     return hidden, bookings if booking_safe and not unknown else set()
@@ -316,33 +355,7 @@ def read_mask(database, binding, refs, *, timeline=False):
                     (digest,)).fetchall()}
                 active = {item_digest(row[0]) for row in db.execute(
                     "SELECT item_id FROM cj_memory_item WHERE scope=%s AND status='active'", (scope,)).fetchall()}
-                # Edits replace item.source_id but keep the earlier history rows. Keep
-                # masking every old origin. A NULL row (origin_refs is NOT NULL) means
-                # at least one current source cannot be traced back to a message.
-                origin_refs = []
-                current_sources_linked = True
-                for (values,) in db.execute(
-                        "SELECT o.origin_refs FROM cj_memory_history_origin o JOIN cj_memory_item i USING(scope,item_id) "
-                        "WHERE o.scope=%s AND i.status IN ('disabled','withdrawn') "
-                        "UNION ALL SELECT NULL::jsonb WHERE EXISTS ("
-                        "SELECT 1 FROM cj_memory_item i WHERE i.scope=%s AND i.status IN ('disabled','withdrawn') "
-                        "AND NOT EXISTS (SELECT 1 FROM cj_memory_history_origin h WHERE h.scope=i.scope "
-                        "AND h.item_id=i.item_id AND h.source_id=i.source_id))", (scope, scope)).fetchall():
-                    values = json.loads(values) if type(values) is str else values
-                    if not values:
-                        current_sources_linked = False
-                        continue
-                    for ref in values:
-                        if type(ref) is not dict or type(ref.get('message_id')) is not str:
-                            current_sources_linked = False
-                            continue
-                        # Checked here, inside the read: a reference missing one is unreadable (None), never a
-                        # KeyError further on (review of #3023, nit 2).
-                        if type(ref.get('sequence')) is not int:
-                            raise ValueError('origin sequence')
-                        if type(ref.get('conversation_id')) is not str or type(ref.get('generation')) is not str:
-                            raise ValueError('origin conversation')
-                        origin_refs.append(ref)
+                origin_refs, current_sources_linked = _stopped_origins(db, scope)
                 # Each message judged: its conversation (and generation), its sequence there, and when the worker took it.
                 messages, erased = {}, set()
                 for message_id, conversation_id, generation, sequence, input_sha256, taken in receipts:
@@ -369,7 +382,7 @@ def read_mask(database, binding, refs, *, timeline=False):
                         _union(contexts, message_id, parse_context(value))
                 mentions, bookings = _removal_mentions(
                     db, binding, origins | erased, list(messages),
-                    unmatched_fence=len(erased) != len(fenced)) if origins or fenced else (set(), set())
+                    incomplete_sources=not current_sources_linked or len(erased) != len(fenced))
     except (DatabaseError, ValueError, TypeError, KeyError) as error:
         _audit.info('LIO_MEMORY_MASK_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
         return None
@@ -380,7 +393,7 @@ def read_mask(database, binding, refs, *, timeline=False):
     dropped = frozenset(ref['message_id'] for ref in refs if ref_digest(ref) in fenced)
     # Keep every previous cutoff below. Only the extra match on the booking
     # text goes away; actual origins, erasure drops and reply evidence still apply.
-    origins.update(mentions - bookings if current_sources_linked else mentions)
+    origins.update(mentions - bookings)
     masked = frozenset(mid for mid in ids if mid in origins) - dropped
     stopped_originals = origins | erased | dropped
     # The cutoffs of the rule before records: per conversation, the first sequence of a stopped origin or erased
@@ -465,20 +478,11 @@ def _read_within_conversation(db, binding, ids, digest, *, timeline_refs=None):
         (digest,)).fetchall()}
     active = {item_digest(row[0]) for row in db.execute(
         "SELECT item_id FROM cj_memory_item WHERE scope=%s AND status='active'", (scope,)).fetchall()}
-    origins, cutoff = set(), None
-    for (values,) in db.execute(
-            "SELECT o.origin_refs FROM cj_memory_history_origin o JOIN cj_memory_item i USING(scope,item_id) "
-            "WHERE o.scope=%s AND i.status IN ('disabled','withdrawn')", (scope,)).fetchall():
-        values = json.loads(values) if type(values) is str else values
-        for ref in values:
-            if type(ref) is not dict or type(ref.get('message_id')) is not str:
-                continue
-            origins.add(ref['message_id'])
-            if (ref.get('conversation_id'), ref.get('generation')) == (binding.conversation_id, binding.generation):
-                sequence = ref.get('sequence')
-                if type(sequence) is not int:
-                    raise ValueError('origin sequence')
-                cutoff = sequence if cutoff is None else min(cutoff, sequence)
+    origin_refs, current_sources_linked = _stopped_origins(db, scope)
+    origins = {ref['message_id'] for ref in origin_refs}
+    cutoff = min((ref['sequence'] for ref in origin_refs
+                  if (ref['conversation_id'], ref['generation']) == (binding.conversation_id, binding.generation)),
+                 default=None)
     # Every earlier original of this conversation, inside the window or not.
     receipts = db.execute(
         'SELECT message_id,sequence,input_sha256 FROM cj_message_receipt WHERE scope=%s '
@@ -534,12 +538,13 @@ def _read_within_conversation(db, binding, ids, digest, *, timeline_refs=None):
             _audit.info('LIO_MEMORY_MASK_UNVERIFIED_CONTEXT run_id=%s replies=%d', binding.run_id, len(untrusted))
             for mid in untrusted:
                 given[mid] = None
-    if origins or fenced:
+    if origins or fenced or not current_sources_linked:
         # A fenced source in a different conversation may be out of sight. Do not read
         # that conversation again; handle explicit removal requests here conservatively.
         window = [mid for mid, _, _ in receipts] if scan else ids
-        mentions, _ = _removal_mentions(db, binding, origins | erased, window,
-                                        unmatched_fence=len(erased) != len(fenced), within=True)
+        mentions, _ = _removal_mentions(
+            db, binding, origins | erased, window, within=True,
+            incomplete_sources=not current_sources_linked or len(erased) != len(fenced))
         origins.update(mentions)
         for mid, sequence, _ in receipts:
             if mid in mentions:
