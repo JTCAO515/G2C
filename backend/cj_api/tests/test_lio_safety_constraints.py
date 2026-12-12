@@ -310,6 +310,45 @@ class Activities(unittest.TestCase):
         answer = '### 推荐路线：步行上山不可避免\n- 甲园。无障碍设施未核实，请提前问景区。'
         self.assertEqual(codes('我坐轮椅', answer, [('甲园', '110000')])['mobility'], ['mobility_avoid'])
 
+    def test_walk_warning_in_a_recommended_route_preserves_its_children(self):
+        places = [('甲园', '110000')]
+        children = '\n- 坐索道\n- 午餐：红烧肉、花生\n- 甲园'
+        expected = {
+            '我坐轮椅': ('mobility', ['accessibility_unverified_lead']),
+            '我膝盖不好': ('mobility', []),
+            '孩子怕高': ('mobility', ['mobility_avoid']),
+            '我们是穆斯林': ('halal', ['halal_pork_dish', 'dish_unverified']),
+            '我对花生过敏': ('diet_allergy', ['dish_unverified', 'allergen_dish']),
+        }
+        for warning in ('请勿', '最好别', '请别', '不能', '禁止', '无须', '不要'):
+            for heading in ('### 推荐路线（{}步行上山）', '推荐以下行程（{}步行上山）：',
+                            '### 推荐路线：{}步行上山，改坐索道', '推荐以下路线：\n### **坐索道（{}步行上山）**'):
+                answer = heading.format(warning) + children
+                for said, (key, problems) in expected.items():
+                    with self.subTest(answer=answer, said=said):
+                        self.assertEqual(codes(said, answer, places, check=key)[key], problems)
+
+    def test_walk_warning_cannot_open_a_list_or_close_an_unrelated_recommendation(self):
+        from cj_api.lio_harness.data import Draft
+        from cj_api.lio_harness.safety_checks import _items
+        for stop in ('### 请勿步行上山', '### 不推荐的路线', '### 不推荐的路线（请勿步行上山）'):
+            answer = ('### 推荐路线（请勿步行上山）\n- 坐索道\n' + stop + '\n- 红烧肉\n- 走石阶\n'
+                      '### 推荐以下行程（最好别步行上山）\n- 观景台')
+            with self.subTest(stop=stop):
+                self.assertEqual([i.name for i in _items(Draft(answer), C)], ['索道', '观景台'])
+
+        for optional in ('无需', '不用', '不需要'):
+            answer = f'推荐以下路线：\n### {optional}步行上山\n- 坐索道'
+            self.assertEqual([i.name for i in _items(Draft(answer), C)], ['索道'])
+
+    def test_reminders_after_route_with_local_warning(self):
+        from test_lio_safety_checks import ASK
+        answer = ('### 推荐路线（请勿步行上山）\n- 甲园。无障碍设施未核实，请提前问景区。\n'
+                  '- 担担面。是否含花生未核实，请给店员看询问卡。')
+        self.assertEqual(codes('我坐轮椅', answer, [('甲园', '110000')])['mobility'], [])
+        self.assertIn('dish_unverified', codes('我对花生过敏', answer)['diet_allergy'])
+        self.assertNotIn('dish_unverified', codes('我对花生过敏', answer, show=(ASK,))['diet_allergy'])
+
     def test_heights(self):
         self.assertEqual(self.found('可以坐缆车上去，再去观景台和玻璃栈道', 'no_heights'),
                          {('no_heights', 'cable_car'), ('no_heights', 'observation_deck'), ('no_heights', 'glass_walkway')})

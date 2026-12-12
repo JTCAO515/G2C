@@ -254,18 +254,19 @@ def _recommendations(sentence, listing, constraints):
 def _walk_scope(text):
     """Prepare one offset-preserving reading for action words, headings and activities.
 
-    A required walk is not a warning. A prohibition is a warning. A walk that
-    isn't needed is just absent from the recommendation, e.g. 不用步行上山的观景台.
-    Only the action reader sees this copy. Names and item scans use the original.
+    A requirement can contain a warning word. Mask it only for the action reader.
+    A warning cannot carry an old heading forward. An optional walk can describe
+    a route under that heading. Neither is a recommendation to walk.
     """
-    from ..lio_safety_recommended import _LIST_ITEM, _recommending
+    from ..lio_safety_recommended import _LIST_ITEM
     walk = '步行上山'
     if walk not in text:
-        return text, (), False
+        return text, {}
     no_need = ('不用', '无需', '无须', '不需要', '不需', '不必')
+    direct = (*no_need, '不能', '禁止', '不可', '不要', '避免', '勿')
     outer = ('不能', '不得', '不可', '不是', '并非', '不代表', '不等于', '不可能', '没有', *no_need)
     unavoidable = ('无法避免', '不能避免', '不可避免', '难以避免')
-    chars, omitted, last_warning = list(text), set(), None
+    chars, omitted = list(text), {}
     start = text.find(walk)
     while start >= 0:
         end = start + len(walk)
@@ -280,7 +281,7 @@ def _walk_scope(text):
                 break
         prefix = left[:-1] if left.endswith(('避免地', '避免要')) else left
         prefix = prefix.removesuffix('再').rstrip()
-        negative = next((w for w in (*unavoidable, *no_need, '不能', '禁止', '不', '别', '勿') if prefix.endswith(w)), None)
+        negative = next((w for w in (*unavoidable, *direct, '不', '别') if prefix.endswith(w)), None)
         if negative:
             before = prefix[:-len(negative)].rstrip(' *_\t')
             stem = before.removesuffix('说').rstrip()
@@ -289,23 +290,17 @@ def _walk_scope(text):
             if negative in unavoidable or (second and negative not in ('别', '勿')):
                 pos = len(prefix) - len(negative) if negative in unavoidable else len(stem) - len(second)
                 chars[pos:start] = ' ' * (start - pos)
-            elif negative in no_need:
-                omitted.add(start)
-                if negative == '不必' and (before.endswith('就') or right.startswith('就')):
-                    chars[len(prefix) - len(negative):len(prefix)] = ' ' * len(negative)
-            elif (negative in ('禁止', '勿') or not before or (marker and not before[marker.end():].strip(' *_'))
+            elif (negative in direct or not before or (marker and not before[marker.end():].strip(' *_'))
                   or before.endswith((',', ';', ':', '、', '(', '建议', '可以', '你', '您', '千万', '请', '最好'))):
-                # A direct warning applies to the walk, not the rest of the sentence.
-                # It also closes a heading unless a later recommendation reopens it.
-                omitted.add(start)
-                last_warning = end
+                omitted[start] = 'optional' if negative in no_need else 'warning'
+                # A warning in its own clause qualifies just the walk, not the
+                # surrounding route. Keep ordinary warnings over coordinated items.
+                isolated = before.removesuffix('请').rstrip().endswith((',', ':', '(')) and (
+                    not right or right.startswith((',', ':', ')')))
+                if isolated or (negative == '不必' and (before.endswith('就') or right.startswith('就'))):
+                    chars[len(prefix) - len(negative):len(prefix)] = ' ' * len(negative)
         start = text.find(walk, end)
-    action_text = ''.join(chars)
-    if last_warning is not None:
-        rest = action_text[last_warning:]
-        if not (_recommending(rest) or _matches(rest, _actions()['recommend'])):
-            return action_text, omitted, True
-    return action_text, omitted, False
+    return ''.join(chars), omitted
 
 
 def _sentences(text, constraints, places):
@@ -326,16 +321,19 @@ def _sentences(text, constraints, places):
             # names an ingredient. Check the title before an item's comma-separated aside.
             subject = title.partition('(')[0].partition(',')[0]
             actions = _actions()
-            subject_scope, _, prohibited = _walk_scope(subject)
-            negative = (prohibited or _warning_start(subject_scope, actions) < len(subject)
+            subject_scope, omitted = _walk_scope(subject)
+            negative = (_warning_start(subject_scope, actions) < len(subject)
                         or any(_rejects_item(title[i + 1:j - 1], actions) for i, j in _note_spans(title)))
+            # A warning alone cannot inherit the preceding list. A recommended
+            # route or another named item still can, even with a warning aside.
             bullet = (heading and not negative
-                      and (any(constraints.scan_food(subject)) or bool(constraints.scan_activities(subject))
+                      and (any(constraints.scan_food(subject))
+                           or any(omitted.get(hit.start) != 'warning' for hit in constraints.scan_activities(subject))
                            or any(find(name, subject) >= 0 for names, _ in places for name in names)))
-        action_text, omitted, prohibited = _walk_scope(sentence.text)
+        action_text, omitted = _walk_scope(sentence.text)
         scoped, ends_with_action = _recommendations(sentence._replace(text=action_text), bullet and heading, constraints)
         if not bullet:
-            heading = ends_with_action and not prohibited and bool(_HEADING_END.match(plain, sentence.end))
+            heading = ends_with_action and bool(_HEADING_END.match(plain, sentence.end))
         yield scoped._replace(text=sentence.text), omitted
 
 
