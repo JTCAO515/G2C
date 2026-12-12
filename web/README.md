@@ -4,11 +4,13 @@ G2C 官网落地页：介绍 CJ Agent 和 App 里已上线的工具，提供网�
 
 - `index.html` — 页面结构
 - `styles.css` — 样式（字体自托管，见 `assets/fonts/`）
-- `i18n.js` — 六种语言文案（英、简中、俄、西、阿、法），含聊天演示、工具清单、照片墙地名、表单选项、使用说明和照片署名页导读。整页只写已上线的能力（#1839）：脱敏、JT Agent 后台跟进、工单与真人同事接手的承诺和演示已撤下，每项上线后再写回
+- `i18n.js` — 六种语言文案（英、简中、俄、西、阿、法），含聊天演示、照片墙地名、表单选项、使用说明和照片署名页导读。整页只写已上线的能力（#1839）：脱敏、JT Agent 后台跟进、工单与真人同事接手的承诺和演示已撤下，每项上线后再写回
+- `showcase*.js`、`showcase.css` 用中英文截图展示 App 的 8 个场景。
+- `travel-*.js`、`travel-tools.css` 分 6 组展示 App 内工具，区分第三方下单、操作指南和未开放的礼宾服务。
 - `app.js` — 渲染与交互：聊天演示（预设问题打字/删除，仅动效）、照片墙轮换、报名表单
 - `api/early-access.js` — 报名接口：校验后经 Jotform 官方 API 写入现有 Jotform 表单
 - `service-request.js`、`api/service-request.js`、`api/_service-request-destination.js` — 广州中英商务陪同的申请表与接口（#1777），开关默认关，见下文「服务申请入口」
-- `credits.html`、`credits.js`、`assets/sights/CREDITS.md` — 景点照片作者与许可（CC BY / BY-SA 需署名，勿删）
+- `credits.html`、`credits.js`、`assets/travel/CREDITS.md` — 景点照片作者与许可（CC BY / BY-SA 需署名，勿删）
 - `assets/` — LOGO、吉祥物、景点照片、字体
 
 ## 本地预览
@@ -70,7 +72,9 @@ Jotform 自身的页面在中国大陆经常打不开（Jotform 支持论坛与 
 
 ## 图片
 
-`assets/sights/` 的景点照片来自 rawpixel、Flickr 和 Wikimedia Commons 等，仅缩放并转为 WebP。页脚“Photo credits”链接到 `credits.html` 列出作者与许可。新增照片须补充署名。
+`assets/travel/` 的 27 张旅行照片来自 Wikimedia Commons，按原比例缩放并转为 WebP。长边为 2560–3840 像素。每张照片只分配给一个展示位置，仅封面选择器使用 previews/ 中的 240 像素缩略图，选中才下载对应高清图。页脚“Photo credits”列出原作和许可，换图时同步更新 `credits.html` 和 `assets/travel/CREDITS.md`。旧版 `assets/sights/` 留给旧链接和缓存，当前页面不引用。
+
+`assets/app/` 取自 [App 内测截图](../docs/design/redesign/screens/README.md)，[采集说明](../docs/design/redesign/notes/RA-5.md)。使用模拟器中的示例数据。15 张 1206×2622 PNG 保留原文件，中文和英文均使用同一张司机中文亮卡。对应原文件为 07-03-existing-chat、07-05-questions、07-10-canvas、07-18-landing、07-11-tools、07-12-driver、07-12-front、07-14-passport 的浅色版本。
 
 ## Logo 来源
 

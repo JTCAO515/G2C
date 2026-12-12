@@ -2,9 +2,10 @@
 window.G2C = {
  "T": {
   "en": {
+   "sceneError": "Couldn’t load the photo.",
    "nav": {
     "chat": "Plan with Lio",
-    "how": "Meet Lio",
+    "how": "App tour",
     "places": "Explore China",
     "privacy": "Privacy"
    },
@@ -190,13 +191,6 @@ window.G2C = {
    "companyName": "Guangzhou Chuangjing Technology Co., Ltd.",
    "companyAddress": "Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China",
    "toolsName": "Travel tools",
-   "toolsRole": "In the app",
-   "toolsList": [
-    "Show a taxi driver your destination in Chinese.",
-    "Photograph a menu and explain allergies or how spicy you like your food.",
-    "Find a metro stop in English or Chinese and check where to change lines.",
-    "Check when tickets go on sale and set a reminder."
-   ],
    "sr": {
     "nav": "Guangzhou business visits",
     "entry": "Meeting business partners in Guangzhou? Ask for a companion who speaks English and Chinese.",
@@ -261,9 +255,9 @@ window.G2C = {
     "appA": "Web access and iPhone invitations are separate. Sign in or choose Create an account to check your web access. Apply for the iPhone app below."
    },
    "photoGuide": {
-    "intro": "Find a photograph you liked, then follow the link to the original or check its licence. We found these public domain and Creative Commons images through Openverse and Wikimedia Commons. We only resized them and converted them to WebP.",
+    "intro": "These photographs come from Wikimedia Commons. Follow the source links for the originals. We resized them and converted them to WebP under the licences listed below.",
     "columns": [
-     "Photo",
+     "Image size",
      "Title",
      "Photographer",
      "Licence",
@@ -274,9 +268,10 @@ window.G2C = {
    }
   },
   "zh": {
+   "sceneError": "照片加载失败",
    "nav": {
     "chat": "和 Lio 一起规划",
-    "how": "认识 Lio",
+    "how": "App 导览",
     "places": "探索中国",
     "privacy": "隐私"
    },
@@ -462,13 +457,6 @@ window.G2C = {
    "companyName": "广州创竞科技有限公司",
    "companyAddress": "广州市天河区黄埔大道西100号富力盈泰广场A座410A室",
    "toolsName": "随身工具",
-   "toolsRole": "在 App 里使用",
-   "toolsList": [
-    "把目的地做成中文大字卡，给出租车司机看。",
-    "拍下菜单，用中文告诉店员你有哪些过敏原、能吃多辣。",
-    "用中文或英文找地铁站，查清在哪一站换乘。",
-    "看看景点什么时候放票，提前设好提醒。"
-   ],
    "sr": {
     "nav": "广州商务出行",
     "entry": "来广州见客户？可以申请中英双语商务陪同。",
@@ -533,9 +521,9 @@ window.G2C = {
     "appA": "网页账号和 iPhone 体验邀请分开办理。点击「登录」可查看账号是否已开放网页体验，也可以选择「立即注册」。想体验 iPhone 版，请在下方单独报名。"
    },
    "photoGuide": {
-    "intro": "喜欢哪一张照片？在下表中可以查看原图、摄影者和使用许可。照片来自 Openverse 和维基共享资源，属于公有领域或采用知识共享许可。我们仅调整了尺寸并转换为 WebP 格式。",
+    "intro": "下表列出了每张旅行照片的作者、许可和原图链接。照片来自维基共享资源，我们按表中许可调整了尺寸，转换为 WebP 格式。",
     "columns": [
-     "照片",
+     "图片尺寸",
      "作品名称",
      "摄影者",
      "使用许可",
@@ -546,9 +534,10 @@ window.G2C = {
    }
   },
   "ru": {
+   "sceneError": "Не удалось загрузить фото.",
    "nav": {
     "chat": "Планировать с Lio",
-    "how": "Знакомьтесь с Lio",
+    "how": "Обзор приложения",
     "places": "Откройте Китай",
     "privacy": "Конфиденциальность"
    },
@@ -733,14 +722,7 @@ window.G2C = {
    "footTag": "Планируйте поездку в Китай с Lio.",
    "companyName": "Guangzhou Chuangjing Technology Co., Ltd.",
    "companyAddress": "Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China",
-   "toolsName": "В помощь путешественнику",
-   "toolsRole": "В приложении",
-   "toolsList": [
-    "Покажите таксисту название места назначения на китайском.",
-    "Сфотографируйте меню и объясните, на что у вас аллергия и насколько острое вы любите.",
-    "Найдите станцию метро по названию на английском или китайском и узнайте, где пересесть.",
-    "Узнайте, когда откроется продажа билетов, и поставьте напоминание."
-   ],
+   "toolsName": "Инструменты",
    "sr": {
     "nav": "Деловые встречи в Гуанчжоу",
     "entry": "Едете в Гуанчжоу на переговоры? Запросите сопровождение на английском и китайском.",
@@ -805,9 +787,9 @@ window.G2C = {
     "appA": "Доступ к сайту и приглашение в приложение для iPhone оформляются отдельно. Войдите или выберите регистрацию, чтобы проверить доступ. Заявку на версию для iPhone можно оставить ниже."
    },
    "photoGuide": {
-    "intro": "Найдите понравившийся снимок, откройте оригинал или проверьте лицензию. Эти фотографии из общественного достояния или под лицензиями Creative Commons мы нашли через Openverse и Wikimedia Commons. Мы изменили только размер и формат файлов на WebP.",
+    "intro": "Фотографии взяты с Викисклада. По ссылкам доступны оригиналы. Мы изменили размер и преобразовали изображения в WebP на условиях указанных лицензий.",
     "columns": [
-     "Фото",
+     "Размер",
      "Название",
      "Автор",
      "Лицензия",
@@ -818,9 +800,10 @@ window.G2C = {
    }
   },
   "es": {
+   "sceneError": "No se pudo cargar la foto.",
    "nav": {
     "chat": "Planifica con Lio",
-    "how": "Conoce a Lio",
+    "how": "Ver la app",
     "places": "Explora China",
     "privacy": "Privacidad"
    },
@@ -1006,13 +989,6 @@ window.G2C = {
    "companyName": "Guangzhou Chuangjing Technology Co., Ltd.",
    "companyAddress": "Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China",
    "toolsName": "Herramientas de viaje",
-   "toolsRole": "En la app",
-   "toolsList": [
-    "Muestra al taxista tu destino en chino.",
-    "Fotografía el menú e indica si tienes alergias o cuánto picante te gusta.",
-    "Busca una estación de metro en inglés o chino y consulta dónde hacer transbordo.",
-    "Consulta cuándo salen a la venta las entradas y programa un recordatorio."
-   ],
    "sr": {
     "nav": "Negocios en Cantón",
     "entry": "¿Tienes reuniones en Cantón? Solicita un acompañante que hable inglés y chino.",
@@ -1077,9 +1053,9 @@ window.G2C = {
     "appA": "El acceso a la web y la invitación para iPhone se gestionan por separado. Inicia sesión o crea una cuenta para comprobar tu acceso. Solicita la versión para iPhone más abajo."
    },
    "photoGuide": {
-    "intro": "Busca la foto que te gustó para ver el original o consultar su licencia. Encontramos estas imágenes de dominio público o con licencia Creative Commons en Openverse y Wikimedia Commons. Solo ajustamos el tamaño y las convertimos a WebP.",
+    "intro": "Estas fotos proceden de Wikimedia Commons. Sigue los enlaces para ver los originales. Ajustamos el tamaño y las convertimos a WebP según las licencias indicadas.",
     "columns": [
-     "Foto",
+     "Tamaño",
      "Título",
      "Autoría",
      "Licencia",
@@ -1090,9 +1066,10 @@ window.G2C = {
    }
   },
   "fr": {
+   "sceneError": "Photo indisponible.",
    "nav": {
     "chat": "Planifier avec Lio",
-    "how": "Découvrir Lio",
+    "how": "Voir l’appli",
     "places": "Explorer la Chine",
     "privacy": "Confidentialité"
    },
@@ -1278,13 +1255,6 @@ window.G2C = {
    "companyName": "Guangzhou Chuangjing Technology Co., Ltd.",
    "companyAddress": "Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China",
    "toolsName": "Outils de voyage",
-   "toolsRole": "Dans l’appli",
-   "toolsList": [
-    "Montrez votre destination au chauffeur de taxi en chinois.",
-    "Prenez le menu en photo et indiquez vos allergies ou le niveau de piment souhaité.",
-    "Cherchez une station de métro en anglais ou en chinois et repérez les correspondances.",
-    "Consultez la date de mise en vente des billets et programmez un rappel."
-   ],
    "sr": {
     "nav": "Affaires à Canton",
     "entry": "Des rendez-vous à Canton ? Demandez un accompagnateur qui parle anglais et chinois.",
@@ -1349,9 +1319,9 @@ window.G2C = {
     "appA": "L’accès au site est indépendant des invitations pour iPhone. Connectez-vous ou créez un compte pour vérifier votre accès. Pour la version iPhone, inscrivez-vous ci-dessous."
    },
    "photoGuide": {
-    "intro": "Repérez la photo qui vous a plu pour voir l’original ou consulter sa licence. Ces images du domaine public ou sous licence Creative Commons proviennent d’Openverse et de Wikimedia Commons. Nous les avons uniquement redimensionnées et converties au format WebP.",
+    "intro": "Ces photos proviennent de Wikimedia Commons. Les liens renvoient aux originaux. Nous les avons redimensionnées et converties au format WebP sous les licences indiquées.",
     "columns": [
-     "Photo",
+     "Dimensions",
      "Titre",
      "Auteur",
      "Licence",
@@ -1362,9 +1332,10 @@ window.G2C = {
    }
   },
   "ar": {
+   "sceneError": "تعذّر تحميل الصورة.",
    "nav": {
     "chat": "خطّط مع ليو",
-    "how": "تعرّف إلى ليو",
+    "how": "جولة في التطبيق",
     "places": "استكشف الصين",
     "privacy": "الخصوصية"
    },
@@ -1550,13 +1521,6 @@ window.G2C = {
    "companyName": "Guangzhou Chuangjing Technology Co., Ltd.",
    "companyAddress": "Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China",
    "toolsName": "أدوات السفر",
-   "toolsRole": "في التطبيق",
-   "toolsList": [
-    "أرِ سائق التاكسي وجهتك مكتوبة بالصينية.",
-    "صوّر قائمة الطعام ووضّح ما يسبّب لك الحساسية أو مدى حبّك للطعام الحار.",
-    "ابحث عن محطة مترو بالإنجليزية أو الصينية واعرف أين تنتقل إلى خط آخر.",
-    "تحقّق من موعد طرح التذاكر للبيع واضبط تذكيرًا."
-   ],
    "sr": {
     "nav": "اجتماعات العمل في قوانغتشو",
     "entry": "هل لديك اجتماعات في قوانغتشو؟ اطلب مرافقًا يتحدث الإنجليزية والصينية.",
@@ -1621,9 +1585,9 @@ window.G2C = {
     "appA": "الدخول إلى الموقع منفصل عن دعوة تطبيق iPhone. سجّل الدخول أو أنشئ حسابًا للتحقق من إمكانية الدخول. يمكنك طلب تجربة التطبيق أدناه."
    },
    "photoGuide": {
-    "intro": "ابحث عن الصورة التي أعجبتك لعرض الأصل أو الاطّلاع على ترخيصها. عثرنا على هذه الصور المتاحة ضمن الملكية العامة أو بموجب تراخيص المشاع الإبداعي عبر Openverse وWikimedia Commons. اقتصر التعديل على تغيير الأبعاد والتحويل إلى صيغة WebP.",
+    "intro": "الصور من ويكيميديا كومنز. تقودك الروابط إلى الصور الأصلية. غيّرنا الأبعاد وحوّلنا الصور إلى صيغة WebP وفق التراخيص الموضّحة.",
     "columns": [
-     "الصورة",
+     "الأبعاد",
      "العنوان",
      "المصوّر",
      "الترخيص",

@@ -219,13 +219,13 @@
   margin-bottom: 13px;
 }
 .starter[data-trip='hangzhou']::before {
-  background-image: url(/assets/sights/westlake.webp);
+  background-image: url(/assets/travel/hangzhou-chat.webp);
 }
 .starter[data-trip='shanghai']::before {
-  background-image: url(/assets/sights/shanghai.webp);
+  background-image: url(/assets/travel/shanghai-chat.webp);
 }
 .starter[data-trip='chengdu']::before {
-  background-image: url(/assets/sights/panda.webp);
+  background-image: url(/assets/travel/chengdu-chat.webp);
 }
 .starter strong {
   font-size: 18px;

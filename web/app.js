@@ -80,6 +80,8 @@
     document.querySelectorAll("[data-i18n]").forEach((n) => { const v = pick(d, n.dataset.i18n); if (v != null) n.textContent = v; });
     document.querySelectorAll("[data-i18n-ph]").forEach((n) => { n.placeholder = pick(d, n.dataset.i18nPh) || ""; });
     document.querySelectorAll("[data-list]").forEach((n) => { n.innerHTML = d[n.dataset.list].map((x) => `<li>${esc(x)}</li>`).join(""); });
+    window.renderShowcase(lang);
+    window.renderTravelTools(lang);
     renderScenes();
     renderAccount(account.classList.contains("signed-in"));
     $("#lang-select").value = lang;
@@ -226,28 +228,48 @@
   /* ---------- Photo wall: one tile at a time swaps to a place not on screen ---------- */
   const wall = $("#wall");
   // Open the gallery with places not already pictured in the trip links.
-  const first = ["zhangjiajie", "dimsum", "yugarden", "terracotta", "longji", "lijiang", "harbin"];
-  const queue = PLACES.map((p) => p.id).filter((id) => !first.includes(id));
+  const first = ["zhangjiajie", "dimsum", "harbin", "terracotta", "tigerleaping", "cantontower", "jiuzhaigou"];
+  let nextPhoto = "forbidden";
   const byId = Object.fromEntries(PLACES.map((p) => [p.id, p]));
   const tileEls = [];
 
   // Keep each thumbnail in the same position when switching the hero or language.
-  const scenes = ["jinshanling", "yangshuo", "forbidden", "jiuzhaigou"];
+  const scenes = ["yangshuo", "jinshanling", "chongqing", "longji"];
   const sceneButtons = scenes.map((id) => {
     const button = el("button");
     const img = el("img");
     img.alt = "";
-    img.src = `assets/sights/${id}.webp`;
+    img.src = `assets/travel/previews/${id}.webp`;
     button.append(img);
     $("#views").append(button);
-    button.addEventListener("click", () => {
-      $(".landscape").src = img.src;
-      sceneId = id;
-      renderScenes();
-    });
+    button.addEventListener("click", () => chooseScene(id));
     return button;
   });
   let sceneId = scenes[0];
+  let pendingScene = null;
+  async function chooseScene(id) {
+    const cover = $(".landscape");
+    const image = new Image();
+    pendingScene = image;
+    cover.setAttribute("aria-busy", "true");
+    $("#scene-error").hidden = true;
+    image.src = `assets/travel/${id}.webp`;
+    try {
+      await image.decode();
+      if (pendingScene !== image) return;
+      cover.src = image.src;
+      sceneId = id;
+      renderScenes();
+    } catch {
+      if (pendingScene === image) $("#scene-error").hidden = false;
+    } finally {
+      if (pendingScene === image) {
+        pendingScene = null;
+        cover.removeAttribute("aria-busy");
+      }
+    }
+  }
+
   function renderScenes() {
     scenes.forEach((id, i) => {
       const name = id === "jinshanling" ? HERO_PLACE[lang] : altText(id);
@@ -268,7 +290,8 @@
   first.forEach((id) => {
     const fig = el("figure", "tile");
     const img = el("img");
-    img.src = `assets/sights/${id}.webp`; img.alt = altText(id); img.loading = "lazy"; img.decoding = "async";
+    img.loading = "lazy"; img.decoding = "async";
+    img.src = `assets/travel/${id}.webp`; img.alt = altText(id);
     const cap = el("figcaption", null, caption(id));
     fig.append(img, cap);
     wall.appendChild(fig);
@@ -281,27 +304,39 @@
 
   let wallVisible = false, swapTimer = null, lastTile = -1;
   function swapOne() {
+    if (!nextPhoto) return;
     const visibleTiles = tileEls.filter((t) => t.fig.offsetParent !== null);
     if (!visibleTiles.length) return;
     let t;
     do { t = visibleTiles[Math.floor(Math.random() * visibleTiles.length)]; } while (visibleTiles.length > 1 && tileEls.indexOf(t) === lastTile);
     lastTile = tileEls.indexOf(t);
-    const nextId = queue.shift();
-    queue.push(t.id);
+    const nextId = nextPhoto;
+    nextPhoto = null;
     const incoming = el("img");
     incoming.alt = altText(nextId); incoming.decoding = "async"; incoming.className = "out";
-    incoming.src = `assets/sights/${nextId}.webp`;
-    const show = () => {
+    incoming.src = `assets/travel/${nextId}.webp`;
+    incoming.decode().then(() => {
       t.fig.insertBefore(incoming, t.cap);
       t.cap.style.opacity = "0";
       requestAnimationFrame(() => requestAnimationFrame(() => incoming.classList.remove("out")));
-      setTimeout(() => { t.img.remove(); t.img = incoming; t.id = nextId; t.cap.innerHTML = caption(nextId); t.cap.style.opacity = "1"; }, 1000);
-    };
-    (incoming.decode ? incoming.decode() : Promise.resolve()).then(show, show);
+      setTimeout(() => {
+        nextPhoto = t.id;
+        t.img.remove();
+        t.img = incoming;
+        t.id = nextId;
+        renderWallCaptions();
+        t.cap.style.opacity = "1";
+        syncWallTimer();
+      }, 1000);
+    }, () => {
+      // Keep the last complete gallery if a large photo cannot be decoded.
+      clearInterval(swapTimer);
+      swapTimer = null;
+    });
   }
   function syncWallTimer() {
     const run = wallVisible && !document.hidden && !reduced;
-    if (run && !swapTimer) swapTimer = setInterval(swapOne, 2600);
+    if (run && !swapTimer && nextPhoto) swapTimer = setInterval(swapOne, 2600);
     if (!run && swapTimer) { clearInterval(swapTimer); swapTimer = null; }
   }
   if ("IntersectionObserver" in window) {

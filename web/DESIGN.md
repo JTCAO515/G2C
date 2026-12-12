@@ -4,7 +4,7 @@ Read this before changing the page. It exists so the site keeps looking like a r
 
 ## Subject
 
-Foreign travellers in mainland China. The page sells one thing: a personal agent in your pocket (CJ Agent) and the tools in the app. It lists only what is live today (#1839); JT Agent's background follow-up, human help and redaction come back to the page when each one ships. Everything on the page should be about travelling in China; if a sentence would fit any other app's site, rewrite it.
+Foreign travellers in mainland China. The page sells one thing: a personal agent in your pocket (CJ Agent) and the tools in the app. Describe what the app actually does (#1839), including where travellers complete a booking. Mark the planned concierge service as unavailable, with no booking button or promise of human follow-up. Everything on the page should be about travelling in China; if a sentence would fit any other app's site, rewrite it.
 
 References that informed this direction: Mindtrip (real photography, big plain headlines, solid colour story panels), Flighty (the product's real UI as the hero), Layla and Wanderlog (one clear call to action).
 
@@ -40,7 +40,7 @@ Solid colours only: no gradients, glows, glass or blur.
 ## Motion
 
 - The chat demo moves on its own because it shows the product (typing, deleting, sending). The photo wall swaps one photo at a time. The redaction demo and the scenario tabs were removed in #1839: the site does not show or promise a capability the product does not have yet.
-- The cover and sign-in photographs change only on request. Trip photos take visitors to an editable chat suggestion.
+- Use a different travel photograph at each location, with at least 2048 pixels on the long edge. The cover, the sign-in photographs and the iOS screenshot tour change only on request. Trip photos take visitors to an editable chat suggestion.
 - No fade-up on scroll. Respect `prefers-reduced-motion`: show final states, stop the photo swaps.
 
 ## China access
