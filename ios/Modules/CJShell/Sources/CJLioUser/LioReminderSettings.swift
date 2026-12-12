@@ -204,7 +204,8 @@ extension LioReminderKind {
         case .closedDay:
             language.text("When a place in your plan is closed on the day you go.", "计划里的地方在你去的那天闭馆时提醒你。")
         case .lastService:
-            language.text("Before the last metro or bus back on a late day.", "晚归的日子，在回程末班地铁或公交之前提醒你。")
+            language.text("Unverified times appear only in the app. For a verified last service, tap “Remind me” on the card to get a notification.",
+                          "末班时间未核实时，只在 App 里提示。核实后，还需在卡片上点「提醒我」才会收到通知。")
         case .weatherAlert:
             language.text("Official weather warnings where you are going. Shown in the app only.",
                           "目的地的官方天气预警，只在 App 里显示。")

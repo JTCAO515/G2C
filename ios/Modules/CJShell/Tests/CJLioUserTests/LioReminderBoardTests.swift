@@ -316,3 +316,163 @@ struct LioReminderTapCompletionTests {
     }
 }
 #endif
+
+// MARK: - A-3 / A-8 (#2852)
+
+extension LioReminderBoardTests {
+    private func service(_ day: String = "2026-12-14", verified: Bool = false,
+                         key: String = "beijing.metro.line-1.last") -> [String: Any] {
+        let subject = verified ? key : "a>b"
+        var record = LioServerReminderTests.record(
+            kind: "last_service", key: subject, day: day, fire: verified ? "\(day)T16:00:00+08:00" : nil,
+            dedupe: "last_service:\(subject):\(day)" + (verified ? "" : ":unverified"),
+            proposal: verified ? ["review_change", "set_reminder", "dismiss", "mute_kind"]
+                               : ["review_change", "dismiss", "mute_kind"])
+        record["level"] = "ask"
+        record["facts"] = ["day": day, "line": NSNull(), "planned_departure": "22:30", "buffer_minutes": 20,
+                           "last_departure": verified ? "22:40" as Any : NSNull()] as [String: Any]
+        record["expires_at"] = "\(day)T22:30:00+08:00"
+        record["sources"] = verified ? [["title": "北京地铁", "url": "https://www.bjsubway.com/", "checked_at": "2026-12-07"]] : []
+        return record
+    }
+
+    @Test func unverifiedServiceIsACardOnlyAndMutingItLeavesOtherKindsOn() async throws {
+        let store = defaults(), center = FakeReminderCenter(), exchanges = Exchanges()
+        let settings = LioReminderSettingsStore(defaults: store, scope: scope)
+        #expect(LioReminderKind.pageOrder.contains(.lastService))
+        settings.save(.init(levels: [.lastService: .inAppAndNotify]))
+        exchanges.body = reply([service(), closed])
+        let board = LioReminderBoard(defaults: store, center: center)
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .chinese, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        #expect(card.reminderKind == .lastService && !card.offersReminder)
+        #expect(LioServerReminderPlanner.identifier(card, scope: scope) == nil)
+        let zh = LioReminderCardWords(trigger: card, language: .chinese)
+        let en = LioReminderCardWords(trigger: card, language: .english)
+        #expect(zh.title.contains("末班时间未核实") && zh.detail.contains("改打车"))
+        #expect(en.title.contains("unverified") && en.detail.contains("taxi"))
+        #expect(!(zh.title + zh.detail + en.title + en.detail).contains(":"))
+        #expect(card.adjustmentDraft(.chinese)?.contains("提早出发") == true)
+        #expect(await board.remind(card, scope: scope, language: .english, now: now) == .failed)
+        #expect(exchanges.requests.first?.url?.query?.contains("last_service") == true)
+        await board.mute(card, scope: scope, language: .english, now: now)
+        #expect(settings.load().mutedKinds.contains(.lastService))
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(version: 4), language: .english,
+                            now: now, rules: nil)
+        #expect(exchanges.requests.count == 2)
+        #expect(exchanges.requests.last?.url?.query?.contains("last_service") == false)
+        #expect(board.cards(scope: scope, now: now).map(\.reminderKind) == [.closedDay])
+        #expect(await center.authorizationRequests == 0)
+        #expect(await center.added.isEmpty)
+    }
+
+    @Test func malformedLastServicesCannotOfferNotifications() {
+        var unverified = service()
+        unverified["fire_at"] = "2026-12-14T16:00:00+08:00"
+        unverified["proposal"] = ["set_reminder"]
+        #expect(LioReminderTrigger(record: unverified) == nil)
+        var verified = service(verified: true)
+        verified["sources"] = []
+        #expect(LioReminderTrigger(record: verified) == nil)
+        verified = service(verified: true)
+        verified["fire_at"] = "2026-12-14T17:00:00+08:00"
+        #expect(LioReminderTrigger(record: verified) == nil)
+        verified["fire_at"] = NSNull()
+        verified["proposal"] = ["dismiss", "mute_kind", "review_change"]
+        #expect(LioReminderTrigger(record: verified)?.offersReminder == false)
+    }
+
+    @Test func onlyATapSchedulesVerifiedServiceAndOffCancelsItEvenOffline() async throws {
+        let store = defaults(), exchanges = Exchanges(), center = SharedFakeNotificationCenter()
+        let settings = LioReminderSettingsStore(defaults: store, scope: scope)
+        settings.save(.init(levels: [.lastService: .inAppAndNotify]))
+        let board = LioReminderBoard(defaults: store, center: center)
+        exchanges.body = reply([service(verified: true)])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        #expect(center.pending.isEmpty)
+        #expect(LioReminderCardWords(trigger: card, language: .english).detail.contains("22:40 Beijing time"))
+        #expect(await board.remind(card, scope: scope, language: .english, now: now) == .set)
+        let id = try #require(center.pending.first)
+        #expect(id.hasPrefix(scope.prefix + "last-") && LioReminderPlanner.owns(id, scope: scope))
+        #expect(board.card(for: id, scope: scope, now: now) == card)
+        #expect(await board.handSet(card, scope: scope) == 1)
+        let sync = LioReminderSync(center: center, scope: scope, defaults: store)
+        _ = try await sync.apply(settings: settings.load(), profile: .init(), rules: nil, now: now, language: .english)
+        #expect(center.pending == [id])
+        settings.save(.init(levels: [.lastService: .off]))
+        _ = try await sync.apply(settings: settings.load(), profile: .init(), rules: nil, now: now, language: .english)
+        #expect(center.pending.isEmpty && board.cards(scope: scope, now: now).isEmpty)
+        settings.save(.init())
+        _ = try await sync.apply(settings: settings.load(), profile: .init(), rules: nil, now: now,
+                                 language: .english, server: .records([card]))
+        #expect(center.pending.isEmpty, "turning it on again needs another tap")
+    }
+
+    @Test func mutingStillCancelsWhenAnotherKindCannotGetPermission() async throws {
+        let store = defaults()
+        let card = try #require(LioReminderTrigger(record: service(verified: true)))
+        let id = try #require(LioServerReminderPlanner.identifier(card, scope: scope))
+        let center = SharedFakeNotificationCenter(pending: [id], granted: false)
+        let ledger = LioServerReminderLedger(defaults: store, scope: scope)
+        ledger.save([id: card.dedupeKey])
+        let settings = LioReminderSettings(levels: [.lastService: .off, .leave: .inAppAndNotify])
+        var trip = profile()
+        trip.stops = [.init(day: try #require(LioTripDay("2026-12-08")), time: "12:00", nameZH: "甲", nameEN: nil)]
+        let result = try await LioReminderSync(center: center, scope: scope, defaults: store)
+            .apply(settings: settings, profile: trip, rules: nil, now: now, language: .english, server: .records([card]))
+        #expect(result == .notAllowed)
+        #expect(center.pending.isEmpty && ledger.load().isEmpty)
+    }
+
+    @Test func aMidnightServiceIsOnTheNextBeijingDate() throws {
+        var record = service(verified: true)
+        record["expires_at"] = "2026-12-15T00:30:00+08:00"
+        record["facts"] = ["day": "2026-12-14", "planned_departure": "00:30", "last_departure": "00:40"]
+        let card = try #require(LioReminderTrigger(record: record))
+        #expect(card.lastServiceTime == LioReminderTrigger.time("2026-12-15T00:40:00+08:00"))
+        #expect(LioReminderCardWords(trigger: card, language: .chinese).detail.contains("12月15日 00:40"))
+    }
+
+    @Test func oneLastServicePerBeijingDayForSevenDaysOnly() throws {
+        let records = (8...15).map { service(String(format: "2026-12-%02d", $0), verified: true) }
+            + [service(verified: true, key: "line-2")]
+        let cards = try records.map { try #require(LioReminderTrigger(record: $0)) }
+        let requests = LioServerReminderPlanner.requests(cards, settings: .init(), remind: Set(cards.map(\.dedupeKey)),
+                                                         now: now, language: .chinese, scope: scope)
+        #expect(requests.count == 7)
+        #expect(Set(requests.map(\.request.fire)).count == 7)
+        #expect(requests.last?.request.fire == LioReminderTrigger.time("2026-12-14T16:00:00+08:00"))
+        #expect(requests.allSatisfy { $0.request.body.contains("按你上次打开 App 时的行程") })
+    }
+
+    @Test func lastServicesStayWithTheirAccountAndSignOutErasesWaitingAndDelivered() async throws {
+        let other = LioAttractionReminderScope(account: "0B8E4D77-91A3-4E0C-8D62-3A5F7C19E2B4")
+        let suite = "g2c.last-service.\(UUID().uuidString)"
+        let store = try #require(UserDefaults(suiteName: suite)), exchanges = Exchanges(), center = SharedFakeNotificationCenter()
+        defer { store.removePersistentDomain(forName: suite) }
+        let board = LioReminderBoard(defaults: store, center: center)
+        exchanges.body = reply([service(verified: true), service("2026-12-13", verified: true)])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let cards = board.cards(scope: scope, now: now)
+        try #require(cards.count == 2)
+        #expect(board.cards(scope: other, now: now).isEmpty)
+        for card in cards { #expect(await board.remind(card, scope: scope, language: .english, now: now) == .set) }
+        try #require(center.pending.count == 2)
+        center.fire(try #require(center.pending.first))
+        let theirs = try #require(LioServerReminderPlanner.identifier(cards[0], scope: other))
+        exchanges.status = 503
+        await board.refresh(client: client(exchanges), scope: other, profile: profile(), language: .english, now: now, rules: nil)
+        #expect(board.cards(scope: other, now: now).isEmpty)
+        #expect(await board.remind(cards[0], scope: scope, language: .english, now: now) == .failed)
+        try await center.add(.init(id: theirs, fire: now, title: "", body: ""))
+        try await Self.signOut(account, center: center, suite: suite)
+        #expect(center.pending == [theirs] && center.delivered.isEmpty)
+    }
+
+    private nonisolated static func signOut(_ account: String, center: SharedFakeNotificationCenter, suite: String) async throws {
+        let store = try #require(UserDefaults(suiteName: suite))
+        try await LioAttractionReminderPurge.signOut(account: account, in: center, defaults: store)
+        #expect(LioServerReminderLedger(defaults: store, scope: .init(account: account)).load().isEmpty)
+    }
+}
