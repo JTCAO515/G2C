@@ -59,9 +59,9 @@ def check_history(api, headers, database, auth, subject, scope, memory, root):
         other_host = worker(scope_for(ISSUER, other))
         first, _ = turn(host, headers, 'first')
         foreign, _ = turn(other_host, other_headers, 'foreign-first')
-        for dialogue in ('0', '1'):
-            switches = {'CJ_LIO_ASSISTANT_CONTEXT': '1', 'CJ_LIO_DIALOGUE_HISTORY': dialogue,
-                        'CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON': 'all'}
+        # Only the dialogue history reads replies (CJ_LIO_ASSISTANT_CONTEXT retired, #2657); with it off there are none.
+        for dialogue in ('1',):
+            switches = {'CJ_LIO_DIALOGUE_HISTORY': dialogue, 'CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON': 'all'}
             with patch.dict(os.environ, switches):
                 _, before = turn(host, headers, 'before-' + dialogue, first)
                 assert any(old in reply for reply in assistant(before)), before
@@ -75,8 +75,7 @@ def check_history(api, headers, database, auth, subject, scope, memory, root):
         assert result.json()['receipt']['status'] == 'active'
         leaks, unexpected_replies = [], []
         for dialogue in ('0', '1'):
-            with patch.dict(os.environ, {'CJ_LIO_ASSISTANT_CONTEXT': '1', 'CJ_LIO_DIALOGUE_HISTORY': dialogue,
-                                         'CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON': 'all'}):
+            with patch.dict(os.environ, {'CJ_LIO_DIALOGUE_HISTORY': dialogue, 'CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON': 'all'}):
                 _, after = turn(host, headers, 'after-' + dialogue, first)
                 if any(old in message['content'] for message in after):
                     leaks.append(dialogue)
@@ -84,7 +83,10 @@ def check_history(api, headers, database, auth, subject, scope, memory, root):
                 if set(assistant(after)) != ({NOT_SHOWN['en']} if dialogue == '1' else set()):
                     unexpected_replies.append(dialogue)
                 _, control = turn(other_host, other_headers, 'foreign-after-' + dialogue, foreign)
-                assert any(reply.startswith('Travel preference:') for reply in assistant(control)), control
+                if dialogue == '1':
+                    assert any(reply.startswith('Travel preference:') for reply in assistant(control)), control
+                else:   # no reply is read without the dialogue history (CJ_LIO_ASSISTANT_CONTEXT retired, #2657)
+                    assert assistant(control) == [], control
         assert not leaks and not unexpected_replies, dict(old_preference_in=leaks, unexpected_history_in=unexpected_replies)
     print('PASS pause -> edit -> resume: neither model input contains the old reply, new Memory remains, '
-          'foreign history remains usable in both modes')
+          'foreign history remains usable with the dialogue history and absent without it')

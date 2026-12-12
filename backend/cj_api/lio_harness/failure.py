@@ -47,10 +47,13 @@ TRIMMED_NOTE = {
     'zh': '有些细节我没能核实，先略去了。',
     'en': 'I left out some details I could not confirm.',
 }
+# Reads the same with or without the ask card under it: an older App does not read the card (`rich.show`, only
+# LIO-answer-rich.2), and the reply text is written before it is known which App reads it. So it never points at the card;
+# it says what the traveler can do themselves, and the card (when shown) only makes that easier.
 ASK_LEAD = {
-    'zh': '这个问题我现在给不出可靠的回答。下面这张卡可以直接给工作人员或身边的人看，请他们帮你。',
-    'en': 'I can’t give you a reliable answer to this right now. Hand the card below to staff or someone nearby: it '
-          'asks them, in Chinese, to help with your question.',
+    'zh': '这个问题我现在给不出可靠的回答。建议直接问身边的工作人员或路人：说清楚要去的地方或要找的东西，用简单的词、手势或者指一指都可以。',
+    'en': 'I can’t give you a reliable answer to this right now. Your best bet is to ask someone nearby or the staff '
+          'there: name the place or the thing you need; a few simple words, gestures or pointing all work.',
 }
 OFFICIAL_LEAD = {
     'zh': '这个问题我现在给不出可靠的回答，请以官方渠道为准：',
@@ -154,6 +157,15 @@ def trim(text, problems):
 
 _PHONE_CHARS = frozenset('0123456789 -+()/')
 _TOKEN_CHARS = frozenset('@._-')
+# Phone numbers written two other ways (#2889), hidden only when a cue word is near, because both shapes are common in
+# ordinary text (amounts, lists, counting rhymes): Chinese numerals, and digits split by commas or middle dots.
+# No patterns here: only intents.py and checks.py hold them (#2652).
+_CUES_ZH = ('电话', '手机', '号码', '联系方式', '打给')
+_CUES_EN = frozenset(('call', 'phone', 'telephone', 'cellphone', 'mobile', 'tel', 'number', 'numbers'))
+_HANZI = frozenset('〇零一二三四五六七八九')
+_SPLIT_MARKS = frozenset(',、·・')
+_SPLIT_CHARS = frozenset('0123456789 -+') | _SPLIT_MARKS
+_CLAUSE = '。！？!?；;\n,，'
 
 
 def _spans(text, member, hide):
@@ -169,10 +181,59 @@ def _spans(text, member, hide):
     return spans
 
 
+def _cued(norm, words, a, b):
+    """A cue word within 12 characters of norm[a:b], or in the same clause (commas end a clause, but not those inside
+    the run itself)."""
+    left = a
+    while left and norm[left - 1] not in _CLAUSE:
+        left -= 1
+    right = b
+    while right < len(norm) and norm[right] not in _CLAUSE:
+        right += 1
+    for start, end in ((min(left, max(a - 12, 0)), a), (b, max(right, b + 12))):
+        if any(cue in norm[start:end] for cue in _CUES_ZH) or any(s >= start and e <= end for s, e in words):
+            return True
+    return False
+
+
+def _other_phones(norm):
+    """Spans of mainland mobile numbers in Chinese numerals, or split by commas or middle dots, near a cue word."""
+    words = _spans(norm.lower(), lambda ch: 'a' <= ch <= 'z', lambda run: run in _CUES_EN)  # whole: not hotel's tel
+
+    def hanzi(run):
+        return len(run) == 11 and run[0] == '一' and run[1] in '三四五六七八九'
+    spans = [(a, b) for a, b in _spans(norm, lambda ch: ch in _HANZI, hanzi) if _cued(norm, words, a, b)]
+    for a, b in _spans(norm, lambda ch: ch in _SPLIT_CHARS, _SPLIT_MARKS.intersection):
+        run = norm[a:b]
+        digits = [i for i, ch in enumerate(run) if ch.isdigit()]
+        if not digits:
+            continue
+        start = digits[0] - 1 if digits[0] and run[digits[0] - 1] == '+' else digits[0]
+        a, b = a + start, a + digits[-1] + 1
+        number = ''.join(ch for ch in norm[a:b] if ch.isdigit())
+        if norm[a] == '+' and number.startswith('86'):
+            number = number[2:]
+        elif number.startswith('0086'):
+            number = number[4:]
+        if len(number) == 11 and number[0] == '1' and number[1] in '3456789' \
+                and _SPLIT_MARKS.intersection(norm[a:b]) and _cued(norm, words, a, b):
+            spans.append((a, b))
+    return spans
+
+
 def masked(text):
+    """`_mask_once` until nothing changes: hiding an address or a long number can bring a cue word within reach of a
+    number it was too far from (#3002 review)."""
+    while (hidden := _mask_once(text)) != text:
+        text = hidden
+    return text
+
+
+def _mask_once(text):
     """The traveler's message as it may go on a card for a stranger: a word with five or more digits (passport, ID,
     booking numbers), an email address, and a phone-like run with seven or more digits (spaces, dashes, slashes or
-    brackets between them) become ***. The search runs on `fold_numbers(text)` (#2881): full-width letters, any digit,
+    brackets between them) become ***; so does a mainland mobile number in Chinese numerals, or split by commas or
+    middle dots, when a phone cue word is near (#2889). The search runs on `fold_numbers(text)` (#2881): full-width letters, any digit,
     any whitespace and any dash count as their plain forms, and what shows nothing (format characters, combining marks,
     Hangul fillers) inside a number does not split it. Everything that is not hidden is shown exactly as written, and
     masked(masked(text)) == masked(text)."""
@@ -189,6 +250,7 @@ def masked(text):
     for a, b in _spans(norm, lambda ch: ch in _PHONE_CHARS, phone):
         run = norm[a:b]
         hidden.append((a + len(run) - len(run.lstrip()), b - (len(run) - len(run.rstrip()))))
+    hidden += _other_phones(norm)
     # Back to the original: a folded run [a, b) covers text[origin[a]:origin[b - 1] + 1], with anything dropped inside.
     hidden = [(origin[a], origin[b - 1] + 1) for a, b in hidden if b > a]
     out, at = [], 0
@@ -203,8 +265,13 @@ def masked(text):
     return ''.join(out)
 
 
+def _whole(text):
+    """A lone surrogate (MESSAGE takes one) becomes U+FFFD: the card must be writable as UTF-8 (review of #3005)."""
+    return ''.join('\ufffd' if 0xD800 <= ord(ch) <= 0xDFFF else ch for ch in text)
+
+
 def ask_card(request, route):
-    return ShowCard('ask', CARD_ZH[route.intent.key], CARD_GLOSS[_language(request)], masked(request.text.strip()))
+    return ShowCard('ask', CARD_ZH[route.intent.key], CARD_GLOSS[_language(request)], masked(_whole(request.text).strip()))
 
 
 def fallback(route):

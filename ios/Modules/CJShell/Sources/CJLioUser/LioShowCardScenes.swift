@@ -35,7 +35,7 @@ struct LioShowCardContent: Equatable, Sendable {
     var brightFace: (greeting: String?, main: String) {
         let hello = "您好，"
         guard presentation != .driver else { return (presentation.greeting, mainZH) }
-        if leadZH?.hasPrefix("您好") == true { return (nil, mainZH) }
+        if leadZH?.hasPrefix("您好") == true || mainZH.hasPrefix("您好！") { return (nil, mainZH) }
         guard mainZH.hasPrefix(hello), mainZH.count > hello.count else { return (presentation.greeting, mainZH) }
         return (Presentation.general.greeting, String(mainZH.dropFirst(hello.count)))
     }
@@ -119,11 +119,23 @@ enum LioShowCardScene: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
+/// #2853 step 2: the cards to lift to the top of the page from the trip's travel info (halal, vegetarian, allergies,
+/// getting around), each only for a kind of info the traveller agreed to share. Waits for R-2a #2669's consent
+/// layer; until then nothing is lifted and the page keeps its fixed order.
+enum LioShowCardPins {
+    struct Consent: Equatable, Sendable {
+        var diet = false
+        var mobility = false
+    }
+
+    static func pinned(details: LioShowCardDetails, consent: Consent) -> [LioShowCardKind] { [] }
+}
+
 /// One card. Declaration order is the order shown in each scene.
 enum LioShowCardKind: String, CaseIterable, Identifiable, Sendable {
     case checkIn, extendStay, luggage, callTaxi
     case symptoms, sameMedicine, drugAllergy
-    case noChilli, foodAllergy
+    case noChilli, foodAllergy, halal, vegetarian
     case payCash, payForeignCard, scanMyCode, paymentFailed
     case howToGet, nearest, lost
     case exchange, atmCard, foreignCardATM
@@ -134,7 +146,7 @@ enum LioShowCardKind: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .checkIn, .extendStay, .luggage, .callTaxi: .hotel
         case .symptoms, .sameMedicine, .drugAllergy: .pharmacy
-        case .noChilli, .foodAllergy: .restaurant
+        case .noChilli, .foodAllergy, .halal, .vegetarian: .restaurant
         case .payCash, .payForeignCard, .scanMyCode, .paymentFailed: .payment
         case .howToGet, .nearest, .lost: .directions
         case .exchange, .atmCard, .foreignCardATM: .bank
@@ -142,6 +154,15 @@ enum LioShowCardKind: String, CaseIterable, Identifiable, Sendable {
     }
 
     var identifier: String { "lio.show-card." + rawValue }
+
+    /// #2853: the diet a halal or vegetarian card stands for; nil for every other card.
+    var dietaryNeed: LioDietaryNeed? {
+        switch self {
+        case .halal: .halal
+        case .vegetarian: .vegetarian
+        default: nil
+        }
+    }
 
     func title(_ language: LioLanguage) -> String {
         switch self {
@@ -154,6 +175,8 @@ enum LioShowCardKind: String, CaseIterable, Identifiable, Sendable {
         case .drugAllergy: language.text("Medicine allergies", "药物过敏")
         case .noChilli: language.text("No chilli", "不要辣")
         case .foodAllergy: language.text("Food allergies", "食物过敏")
+        case .halal: language.text("Halal", "清真")
+        case .vegetarian: language.text("Vegetarian", "素食")
         case .payCash: language.text("Can I pay cash?", "可以付现金吗")
         case .payForeignCard: language.text("Can I pay by card?", "可以刷外国卡吗")
         case .scanMyCode: language.text("Scan my payment code", "扫我的付款码")
@@ -179,6 +202,7 @@ enum LioShowCardKind: String, CaseIterable, Identifiable, Sendable {
         case .drugAllergy: [.drugAllergies]
         case .noChilli: [.spice]
         case .foodAllergy: [.foodAllergies]
+        case .halal, .vegetarian: [.rememberDiet]
         case .payCash, .payForeignCard, .paymentFailed: []
         case .scanMyCode: [.wallet]
         case .howToGet: [.place]
@@ -286,6 +310,11 @@ enum LioShowCardKind: String, CaseIterable, Identifiable, Sendable {
                 return LioShowCardContent(mainZH: "请少放辣椒，只要一点点辣。",
                                           detailsZH: ["谢谢！"], english: ["Only a little chilli, please. Thank you!"])
             }
+        case .halal, .vegetarian:
+            // #2853: the sentence is the menu's own (`LioDietaryNeed`), so the card and the order card say the same.
+            guard let need = dietaryNeed else { preconditionFailure("diet cards have a dietary need") }
+            return LioShowCardContent(mainZH: need.staffSentenceZH, detailsZH: ["谢谢！"],
+                                      english: [need.staffSentenceEN + " Thank you!"])
         case .foodAllergy:
             let allergies = LioFoodAllergen.allCases.filter(input.foodAllergies.contains)
             guard !allergies.isEmpty else {
@@ -375,7 +404,7 @@ enum LioShowCardKind: String, CaseIterable, Identifiable, Sendable {
 enum LioShowCardField: String, CaseIterable, Sendable {
     case bookingName, nights, roomNumber, pickUpTime, destination
     case symptoms, symptomDays, conditions, medicineName, drugAllergies
-    case spice, foodAllergies
+    case spice, foodAllergies, rememberDiet
     case wallet
     case place, nearest, hotel
     case amount, currency, atmLocation
@@ -435,6 +464,8 @@ struct LioShowCardInput: Equatable, Sendable {
     var drugAllergies: Set<LioDrugAllergen> = []
     var spice = LioSpiceLevel.none
     var foodAllergies: Set<LioFoodAllergen> = []
+    /// #2853: halal or vegetarian, ticked on its card or on the menu; stays on this phone (659).
+    var diet: Set<LioDietaryNeed> = []
     var wallet: LioPaymentWallet?
     var placeZH: String?
     var nearest = LioNearestPlace.metro

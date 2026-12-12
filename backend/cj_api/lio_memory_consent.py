@@ -35,6 +35,10 @@ class Conflict(Exception):
     """The request id was used for a different consent change."""
 
 
+class PoolMemoryOff(Exception):
+    """#3019: a formal sign-in pool account may not grant consent while CJ_SIGNIN_POOL_MEMORY_OFF is on."""
+
+
 class ConsentStore:
     """Reads and appends one account's consent records through the account-scoped connection."""
 
@@ -138,6 +142,12 @@ def register_lio_memory_consent_routes(app, boundary, store):
             change = parse_request(await _read_body(request, 4096)) if write else None
 
             def operate(context):
+                if write and change[0] == 'granted':
+                    # #3019: a pool account cannot turn its Memory back on by granting (withdrawing stays allowed);
+                    # refused like an account the boundary blocks. Switch off: nothing is read here.
+                    from .signin_pool_memory import memory_off
+                    if memory_off(context.scope):
+                        raise PoolMemoryOff()
                 return store.record(context.scope, *change) if write else store.current(context.scope)
 
             return _json(wire(await run_in_threadpool(boundary.with_history_context, token, operate)))
@@ -147,7 +157,7 @@ def register_lio_memory_consent_routes(app, boundary, store):
             return _failure(400)
         except Conflict:
             return _failure(409)
-        except (AccessBlocked, IdentityChanged):
+        except (AccessBlocked, IdentityChanged, PoolMemoryOff):
             return _failure(403)
         except Exception:
             return _failure(503)

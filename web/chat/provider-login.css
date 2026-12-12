@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #1d1d1b;
+  background: #fcfbf8;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+}
+main {
+  box-sizing: border-box;
+  width: min(27rem, calc(100% - 2rem));
+  margin: 24px auto;
+  padding: 0 20px 34px;
+  background: white;
+  border: 1px solid #e4e2dd;
+  border-radius: 18px;
+  text-align: center;
+}
+main::before {
+  display: block;
+  content: '';
+  margin: -1px -21px -34px;
+  height: clamp(120px, 20svh, 180px);
+  border-radius: 18px 18px 0 0;
+  background: #f3f2ef url('/assets/sights/yangshuo.webp') center / cover;
+}
+main > img {
+  padding: 4px;
+  background: white;
+  border-radius: 50%;
+}
+h1 {
+  margin: 12px 0;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+p {
+  margin: 0 0 20px;
+  color: #62605b;
+  line-height: 1.55;
+}
+a {
+  color: #0d6450;
+  display: inline-block;
+  padding: 10px 0;
+  text-underline-offset: 4px;
+}
+#choose {
+  display: grid;
+  justify-content: center;
+}
+#choose:not(:empty) {
+  margin-bottom: 12px;
+}
+.apple {
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.65rem 1.25rem;
+  color: white;
+  background: #191919;
+  cursor: pointer;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #0d6450;
+  outline-offset: 3px;
+}

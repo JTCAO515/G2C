@@ -546,6 +546,22 @@
       "sha256": "47b4fd3ec0396e38afdba1bb54530d93ba470f2c6f5595133f81d8b5aa250841",
       "down": "backend/migrations/down/0068_journey.down.sql",
       "down_sha256": "09570eb5310c438ea359b23da1aa2f7ca3351d44c1f6775e0518940e7065b5cb"
+    },
+    {
+      "version": 69,
+      "name": "lio_turn_trace",
+      "file": "backend/migrations/0069_lio_turn_trace.sql",
+      "sha256": "3d59c1bb14561c6fce3022787aa7566e7addc199e8e7ad76ba6e5f8fb8ecfb7e",
+      "down": "backend/migrations/down/0069_lio_turn_trace.down.sql",
+      "down_sha256": "5b2cbe608f8c6abf9a16b6eca3e9b363404360a14aa6035d07d54ea3b644d1f0"
+    },
+    {
+      "version": 70,
+      "name": "lio_chat_review_consent",
+      "file": "backend/migrations/0070_lio_chat_review_consent.sql",
+      "sha256": "dfcd08e1d6ceafd4797cdee8c93b5d36ec153898a2a0636a0174b572489346a0",
+      "down": "backend/migrations/down/0070_lio_chat_review_consent.down.sql",
+      "down_sha256": "4e28449181ba1e53bc9d71d806905d12cc026ab71fe2ca9b02f4142f82e69b1b"
     }
   ]
 }

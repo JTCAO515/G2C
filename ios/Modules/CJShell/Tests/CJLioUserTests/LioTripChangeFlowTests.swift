@@ -102,6 +102,34 @@ struct LioTripChangeFlowTests {
         #expect(flow.touchedStops == ["n1"])
     }
 
+    /// U-5 (#2840): each result of saving a change reads and looks as the status table says for a trip save, in both
+    /// languages. P4's `.saved`, `.unknown` and `.failed` / `.refused` are the table's done, submitted-unknown and
+    /// failed; a proposal waiting for the traveler is the change card itself. `stopping` has no trip-change case.
+    @Test func eachSaveResultReadsAsTheStatusTable() async throws {
+        let outcomes: [(LioJourneyStore.Outcome, LioWriteState, String)] = [
+            (.saved(try Self.result("saved", version: 4)), .done, ""),
+            (.unknown(actionID: "id-1"), .submittedUnknown, ""),
+            (.notSaved(try Self.result("not_saved", "expired")), .failed, "expired"),
+            (.failed(.unavailable), .failed, ""),
+        ]
+        for (outcome, state, code) in outcomes {
+            for language in [LioLanguage.chinese, .english] {
+                let journey = Journey()
+                journey.nextConfirmation = { try Self.confirmation(ops: $0) }
+                journey.nextAccept = [outcome]
+                let flow = try flow(journey)
+                flow.language = language
+                flow.choose(2)
+                await flow.send()
+                var reason = ""
+                if case .failed(let refusal)? = flow.status { reason = refusal.text(language) }
+                #expect(code.isEmpty || !reason.isEmpty, "a known code is said in words")
+                #expect(flow.line(title: "北京") == LioStatusCopy.line(.tripSave, state, label: "北京", reason: reason, language))
+                #expect(flow.tone == LioStatusCopy.tone(state))
+            }
+        }
+    }
+
     @Test func theProposalIsSentOnceAndCannotBeChosenFromAgain() async throws {
         let journey = Journey()
         journey.nextConfirmation = { try Self.confirmation(ops: $0) }

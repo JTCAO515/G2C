@@ -7,10 +7,10 @@
     # 基线（真模型，需批准记录）
     CJ_ENV=local uv run --locked python -B -m eval.multiturn run --chain local --profile hk-live \
         --mode live --live-approval '<总控批准的消息时间与上限>' --splits optimize validate \
-        --reps 3 --judge dashscope --judge-model qwen-max --out <目录>
+        --reps 3 --judge claude --out <目录>
 
     # 只评判：拿已跑完的作答结果换评委重判，不再作答（#2648；作答用 run --judge none）
-    uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge dashscope --judge-model qwen-max \
+    uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge claude \
         --live-approval '<批准记录>' --max-cny 5 --out <目录>
 
     # 只看题集数量与分类
@@ -25,6 +25,7 @@ import os
 from pathlib import Path
 import subprocess
 
+from eval.dashscope_budget import DashScopeDay, RunGuard
 from eval.multiturn import cases as case_lib
 from eval.multiturn import judge as judge_lib
 from eval.multiturn.report import first_failures, markdown
@@ -84,7 +85,7 @@ OUTBOUND_CHAINS = ('local', 'fake')
 
 
 def check_outbound(judge, chain):
-    """出境数据（#2648）：送给境外评委（Claude）的只能是合成题和本机产品链路的作答、工具返回、事实卡，
+    """出境数据（#2648）：送给境外评委（Claude、ChatGPT）的只能是合成题和本机产品链路的作答、工具返回、事实卡，
     不能含任何香港真实用户数据。只认两种链路：``local``（组装时已断言合成号、CJ_ENV=local、本次起的私有 PG，
     见 local_chain.assert_synthetic_only）和 ``fake``；自定义链路、读别处结果的一律拒跑。逐行原话另在 rejudge 里核对。"""
     if judge_lib.VENDORS.get(judge, {}).get('abroad') and chain not in OUTBOUND_CHAINS:
@@ -117,6 +118,12 @@ def make_judge(args):
     return judge
 
 
+def check_judge_allowed(args):
+    """千问评委已停用（总控 1227，JT：只换评委）。被测回答仍可以用百炼生成。"""
+    if args.judge == 'dashscope':
+        raise SystemExit('千问评委已停用（总控 1227）：评委只用 Claude 或 ChatGPT')
+
+
 def command_run(args):
     dialogues = case_lib.select(case_lib.load(args.files), splits=args.splits, sources=args.sources, ids=args.ids)
     if args.shard:
@@ -128,6 +135,7 @@ def command_run(args):
         raise SystemExit('没有选中任何题')
     if any(d['split'] == 'sealed' for d in dialogues) and not args.release:
         raise SystemExit('封存集只在发版前跑：加 --release 或去掉 sealed')
+    check_judge_allowed(args)
     resolve_judge_model(args)
     check_vendor(args, args.chain, args.profile)
     check_outbound(args.judge, args.chain)
@@ -147,6 +155,10 @@ def command_run(args):
         if args.shard:  # 几份并行时每份只拿总上限的 1/N，合起来不超总数
             cap = (cap / int(args.shard.split('/')[1])).quantize(Decimal('0.0001'))
     args.cap_cny = None if cap is None else str(cap)
+    # 百炼日上限（作答一侧）：读 key、建输出目录之前先看当天是否已满
+    daily = DashScopeDay() if args.mode == 'live' else None
+    if daily:
+        daily.check()
     out = Path(args.out)
     prior_rows, started = [], datetime.now(timezone.utc).isoformat(timespec='seconds')
     if args.resume and (out / 'run.json').exists():
@@ -185,6 +197,8 @@ def command_run(args):
     part = out / 'ledger-parts' / f"{stamp}-{os.getpid()}.json"
     part.parent.mkdir(exist_ok=True)
     chain, judge = make_chain(args), make_judge(args)
+    if daily and args.chain not in ('fake', 'local') and not hasattr(chain, 'dashscope_spent'):
+        raise SystemExit('真模型链路要实现 dashscope_spent()，否则百炼日上限记不到账')
     judge.same_vendor = args.same_vendor_reference
     record = json.loads((out / 'run.json').read_text())
     skipped = getattr(args, 'judge_skipped', None)
@@ -203,7 +217,8 @@ def command_run(args):
 
     try:
         rows = run(chain, judge, dialogues, reps=args.reps, out_dir=out, max_cny=cap, on_row=on_row,
-                   skip=done, prior_cny=prior_cny, prior_dearest=prior_dearest)
+                   skip=done, prior_cny=prior_cny, prior_dearest=prior_dearest,
+                   daily=RunGuard(daily, chain if hasattr(chain, 'dashscope_spent') else None) if daily else None)
         if hasattr(chain, 'ledger'):
             part.write_text(json.dumps(chain.ledger(), ensure_ascii=False))
         # 高德只记本次进程的调用；续跑之前用掉的次数在日计数文件里（跨进程共用），不在这里
@@ -281,6 +296,7 @@ def write_outputs(out, rows, args, started):
                 rejudged_from=getattr(args, 'rejudged_from', None),
                 same_vendor_reference=bool(getattr(args, 'same_vendor_reference', False)),
                 answer_vendor=getattr(args, 'answer_vendor', None), judge_wire_model=getattr(args, 'judge_wire', None),
+                judge_served_models=sorted({r['judge_served_model'] for r in rows if r.get('judge_served_model')}),
                 inputs_missing_turns=getattr(args, 'inputs_missing_turns', None),
                 judge_skipped=getattr(args, 'judge_skipped', None),
                 max_cny=getattr(args, 'max_cny', None), cap_cny=getattr(args, 'cap_cny', None),
@@ -318,7 +334,7 @@ def command_merge(args):
                                    for p in row.get('model_inputs', [])]
             rows.append(row)
     keys = ('chain', 'profile', 'mode', 'judge', 'reps', 'cases_digest', 'source_commit', 'splits', 'sources',
-            'ids', 'max_cny', 'live_approval', 'judge_skipped', 'same_vendor_reference')
+            'ids', 'max_cny', 'live_approval', 'judge_skipped', 'same_vendor_reference', 'judge_wire_model')
     for key in keys:
         if len({json.dumps(m.get(key)) for m in metas}) != 1:
             raise SystemExit(f'分片的 {key} 不一致，不能合并')
@@ -357,6 +373,7 @@ def command_judge(args):
     meta = json.loads((source / 'summary.json').read_text())['meta']
     if meta.get('cases_digest') != case_lib.digest():
         raise SystemExit('作答结果的题集摘要和当前题集不同，不能重判（判据可能已经改了）')
+    check_judge_allowed(args)
     resolve_judge_model(args)
     check_vendor(args, meta.get('chain'), meta.get('profile'))
     check_outbound(args.judge, meta.get('chain'))
@@ -469,6 +486,73 @@ def command_panel(args):
                           verdicts=dict(Counter(r.get('verdict') for r in merged))), ensure_ascii=False))
 
 
+def _labelled_runs(specs):
+    """--run 名字=目录：读判过的结果；题集必须和现在的一样（判定问题要对得上）。"""
+    runs = {}
+    for spec in specs:
+        name, _, path = spec.partition('=')
+        if not name or not path or '/' in name or name in runs:
+            raise SystemExit(f'--run 要写成 名字=目录，名字不重复、不含 /：{spec}')
+        meta, rows = _judged_dir(path)
+        if meta.get('cases_digest') != case_lib.digest():
+            raise SystemExit(f'{path} 的题集和现在的不同，判定问题对不上')
+        runs[name] = (Path(path), meta, rows)
+    return runs
+
+
+def _write_new(path, text):
+    path = Path(path)
+    if path.exists():
+        raise FileExistsError(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+
+
+def command_labels(args):
+    """人工标注与评委误差（不花钱）：出盲标材料、核对标注、两人比对、误差报告、推荐门槛。"""
+    from eval.multiturn import labels as lab
+    if args.action == 'packet':
+        dialogues = case_lib.load(None)
+        made = lab.packet(_labelled_runs(args.run), dialogues, size=args.size, seed=args.seed)
+        _write_new(args.out, json.dumps(made, ensure_ascii=False, indent=1))
+        print(json.dumps(dict(items=len(made['ids']), strata=made['strata']), ensure_ascii=False))
+    elif args.action == 'verify':
+        made = json.loads(Path(args.packet).read_text())
+        count = lab.verify(made, _labelled_runs(args.run), case_lib.load(None))
+        for path in args.labels:
+            lab.check_labels(made, _read_rows(Path(path)), path)
+        print(json.dumps(dict(items=count, labels_checked=len(args.labels)), ensure_ascii=False))
+    elif args.action == 'agree':
+        made = json.loads(Path(args.packet).read_text())
+        a = lab.check_labels(made, _read_rows(Path(args.a)), args.a)
+        b = lab.check_labels(made, _read_rows(Path(args.b)), args.b)
+        result = lab.agree(a, b, extra=args.extra, seed=made['seed'])
+        result.update(a=args.a, b=args.b, packet=str(Path(args.packet).resolve()))
+        _write_new(args.out, json.dumps(result, ensure_ascii=False, indent=1))
+        print(json.dumps({k: result[k] for k in ('criteria', 'agreed', 'kappa')} |
+                         {'for_jt': len(result['for_jt']['contested']) + len(result['for_jt']['spot_check'])},
+                         ensure_ascii=False))
+    elif args.action == 'report':
+        agreed = json.loads(Path(args.agreement).read_text())
+        gold = lab.apply_jt(agreed['gold'], _read_rows(Path(args.jt)) if args.jt else [])
+        if len(args.run) != 1:
+            raise SystemExit('report 只对照一份评委结果：--run 写一个')
+        (name, (_path, meta, rows)), = _labelled_runs(args.run).items()
+        made = json.loads(Path(args.packet).read_text()) if args.packet else None
+        if made is None or 'weights' not in made:
+            raise SystemExit('report 要 --packet（带抽样权重）：分层抽样下不加权的率有偏')
+        result = lab.report(gold, name, rows, meta.get('judge'), made['weights'])
+        result['jt_reviewed'] = bool(args.jt)
+        _write_new(Path(args.out) / 'calibration.json', json.dumps(result, ensure_ascii=False, indent=1))
+        _write_new(Path(args.out) / 'calibration.md', lab.report_markdown(result))
+        print(json.dumps(dict(judge=result['judge'], criteria=len(result['by_criterion'])), ensure_ascii=False))
+    elif args.action == 'gate':
+        ok, reasons = lab.gate(json.loads(Path(args.pair).read_text()), json.loads(Path(args.calibration).read_text()))
+        print(json.dumps(dict(recommend=ok, reasons=reasons), ensure_ascii=False))
+        if not ok:
+            raise SystemExit(1)
+
+
 def command_inventory(args):
     dialogues = case_lib.load(args.files)
     print(json.dumps(case_lib.inventory(dialogues), ensure_ascii=False, indent=1))
@@ -521,6 +605,22 @@ def main(argv=None):
     pa.add_argument('judged', nargs='+')
     pa.add_argument('--out', required=True)
     pa.set_defaults(func=command_panel)
+    lb = sub.add_parser('labels', help='人工标注与评委误差（不花钱）')
+    lb.add_argument('action', choices=('packet', 'verify', 'agree', 'report', 'gate'))
+    lb.add_argument('--run', action='append', default=[], help='名字=判过的结果目录（packet、verify 可多个；report 一个）')
+    lb.add_argument('--size', type=int, default=150)
+    lb.add_argument('--seed', type=int, default=2648)
+    lb.add_argument('--packet', help='packet 的输出文件')
+    lb.add_argument('--labels', nargs='*', default=[], help='verify：要核对的标注文件')
+    lb.add_argument('--extra', type=int, default=15, help='agree：两人一致的里面再抽多少轮交 JT（reminders 773 定 15）')
+    lb.add_argument('--a', help='agree：标注员 A 的文件')
+    lb.add_argument('--b', help='agree：标注员 B 的文件')
+    lb.add_argument('--agreement', help='report：agree 的输出')
+    lb.add_argument('--jt', help='report：JT 的裁定文件（可选；没有就只用两人一致的金标）')
+    lb.add_argument('--pair', help='gate：pair 子命令的 pair.json')
+    lb.add_argument('--calibration', help='gate：report 输出的 calibration.json')
+    lb.add_argument('--out', help='packet、agree：输出文件；report：输出目录')
+    lb.set_defaults(func=command_labels)
     i = sub.add_parser('inventory')
     i.add_argument('--files', nargs='*')
     i.set_defaults(func=command_inventory)

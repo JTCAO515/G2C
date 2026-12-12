@@ -31,6 +31,7 @@ public final class LioTimelineHTTP {
     private var busyTurnedAway: Set<Data> = []
     private var defaultCalendarConversationID: String?
     private var richDeclaration = LioAnswerRichDeclaration()
+    private var showDeclaration = LioAnswerRichDeclaration()
 
     /// Request kinds named only for on-device problem notes.
     public enum RequestKind: Sendable, Equatable, CaseIterable {
@@ -337,7 +338,8 @@ public final class LioTimelineHTTP {
     public func timeline(conversationID: String? = nil, before: String? = nil,
                          version: LioTimelineWire.Version = .v1,
                          declaresAnswerLayout: Bool = false,
-                         declaresAnswerRich: Bool = false) async throws -> LioTimelineWire.Page {
+                         declaresAnswerRich: Bool = false,
+                         declaresAnswerShow: Bool = false) async throws -> LioTimelineWire.Page {
         observe(.timeline)
         let token = try await bearer()
         let observed: @MainActor @Sendable (HTTPResponse) -> Void = { [self] response in
@@ -346,9 +348,18 @@ public final class LioTimelineHTTP {
         // Rich includes followups.1, so a build that asks for rich at least declares that.
         let layout = declaresAnswerLayout || declaresAnswerRich
         var rich = declaresAnswerRich && version == .v2 && richDeclaration.allows(at: Date())
+        // rich.2 is rich.1 plus cards (#2836): a server that does not know it gets the same page asked with rich.1.
+        let show = rich && declaresAnswerShow && showDeclaration.allows(at: Date())
         var (response, body) = try await transport.readLio(conversationID: conversationID, before: before, bearer: token,
-            version: version, declaresAnswerLayout: layout, declaresAnswerRich: rich, observedResponse: observed)
+            version: version, declaresAnswerLayout: layout, declaresAnswerRich: rich, declaresAnswerShow: show,
+            observedResponse: observed)
         observe(.timeline, response)
+        if show, response.status.code == 400 {
+            showDeclaration.refused(at: Date())
+            (response, body) = try await transport.readLio(conversationID: conversationID, before: before, bearer: token,
+                version: version, declaresAnswerLayout: layout, declaresAnswerRich: true, observedResponse: observed)
+            observe(.timeline, response)
+        }
         if rich, response.status.code == 400 {
             richDeclaration.refused(at: Date())
             rich = false
@@ -544,6 +555,35 @@ public final class LioTimelineHTTP {
         let (response, body) = try await transport.readLioMemoryConsent(bearer: token)
         observe(.memoryChoice, response)
         return try await memoryConsentOutcome(response, body)
+    }
+
+    /// The account's chat review consent (#2790), the same answers as the memory consent. Problem notes file it under the
+    /// memory choice kind (a consent write of the same shape); that kind decides nothing.
+    func submitChatReviewConsent(_ request: LioChatReviewConsentWire.Request) async throws -> LioChatReviewConsentClient.Outcome {
+        observe(.memoryChoice)
+        let token = try await bearer()
+        let (response, body) = try await transport.sendLioChatReviewConsent(request, bearer: token)
+        observe(.memoryChoice, response)
+        return try await chatReviewConsentOutcome(response, body)
+    }
+
+    func readChatReviewConsent() async throws -> LioChatReviewConsentClient.Outcome {
+        observe(.memoryChoice)
+        let token = try await bearer()
+        let (response, body) = try await transport.readLioChatReviewConsent(bearer: token)
+        observe(.memoryChoice, response)
+        return try await chatReviewConsentOutcome(response, body)
+    }
+
+    private func chatReviewConsentOutcome(_ response: HTTPResponse, _ body: HTTPBody?) async throws -> LioChatReviewConsentClient.Outcome {
+        switch response.status.code {
+        case 200:
+            return .accepted(try LioChatReviewConsentWire.decodeReceipt(try await json(response, body, limit: 65_536)))
+        case 400, 401, 403, 409:
+            return .refused(status: response.status.code)
+        default:
+            throw MessageHTTPFailure.exchangeUnknown
+        }
     }
 
     private func memoryConsentOutcome(_ response: HTTPResponse, _ body: HTTPBody?) async throws -> LioMemoryConsentClient.Outcome {

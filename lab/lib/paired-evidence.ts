@@ -1,5 +1,6 @@
 import { CONVERSATION_RUBRIC } from './checks.ts';
 import { JURY_WEIGHTS } from './model-scorecard.ts';
+import { COMPARISON_MIN_JUDGES } from './model-policy.ts';
 
 // Both queries bind a to the experiment answer and b to its same-round baseline.
 // Use only judges who scored both answers on the same dimensions. The round's
@@ -73,7 +74,7 @@ function harnessPairs(controlled: boolean) {
     join prompts p on p.id = a.prompt_id
     ${MATCHED_JURY}
     where ${controlled ? `a.contestant_id in (select contestant_id from arms)
-      and jury.judge_models @> $3::text[]
+      and jury.judge_models @> $3::text[] and jury.judge_count >= ${COMPARISON_MIN_JUDGES}
       and a.format_stats->>'rubric' = '${CONVERSATION_RUBRIC}'
       and b.format_stats->>'rubric' = '${CONVERSATION_RUBRIC}'` : 'a.contestant_id = $1'}
       and r.data_mode = ${controlled ? '$4' : '$3'} and c.model = base.model and ${FINISHED_PAIR}

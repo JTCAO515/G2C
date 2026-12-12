@@ -1,6 +1,6 @@
 // The loop. One tick, within its time budget and the daily round limit: write new questions when the pool runs low,
 // play rounds (the live Lio, its prompt variants and the harness experiments that target the question answer it;
-// code checks run; both judges score blind and each writes an improved answer), and every few rounds let a reflector
+// code checks run; every judge scores blind and each writes an improved answer), and every few rounds let a reflector
 // propose a better whole prompt, which then competes too.
 import type { ModelMessage } from 'ai';
 import { CONVERSATION_RUBRIC, formatStats, promptForbids, runConversationChecks, ruleRate, type QuestionChecks } from './checks';
@@ -15,7 +15,7 @@ import { benchmarkConclusion, matrixEvidence, readMatrix, saveMatrix, type Matri
 import { QUESTION_EVIDENCE } from './question-evidence';
 import { answerQuality } from './model-scorecard';
 import { COMPARISON_MAX_ATTEMPTS, COMPARISON_REPEATS } from './paired-evidence';
-import { AUTHOR_MODELS, JUDGE_MODELS } from './model-policy';
+import { AUTHOR_MODELS, comparisonJudges } from './model-policy';
 import { finishWork, publishWork } from './runtime-status';
 import { available, callModel, callsToday, chinaDates, fakeMode, roundMode, parseJsonObject, pausedModels, vendorOf } from './models';
 import { contestantSystem, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser, scoreDims } from './prompts';
@@ -114,7 +114,8 @@ export async function tick(opts: { questionId?: string; matrixId?: string; force
     const roundsSoFar = await counter('rounds');
     await runTests(settings).catch((error) => report.errors.push(`harness 实测准备失败：${String((error as Error).message ?? error)}`));
     const pool = await one<{ n: number }>(`select count(*)::int as n from questions where source = 'generated' and status = 'active'`);
-    if (!opts.questionId && ((pool?.n ?? 0) < settings.generatedPoolTarget / 4 || (roundsSoFar > 0 && roundsSoFar % settings.generateEvery === 0))) {
+    // A pool target of 0 turns question writing off (JT 2026-12-12: the 204 written questions were never answered).
+    if (!opts.questionId && settings.generatedPoolTarget > 0 && ((pool?.n ?? 0) < settings.generatedPoolTarget / 4 || (roundsSoFar > 0 && roundsSoFar % settings.generateEvery === 0))) {
       try {
         report.generated = await generateQuestions(settings, 5, true);
       } catch (error) {
@@ -357,9 +358,9 @@ export async function runRound(question: Question, settings: Settings): Promise<
   const underLimit = (model: string) => (used.get(model) ?? 0) < callLimit(model, settings);
   const playable = (model: string) => available(model) && underLimit(model) && !paused.has(model);
   const eligibleJudges = settings.judges.filter((m) => available(m, 'judge') && underLimit(m) && !paused.has(m));
-  // Controlled rounds are isolated: one baseline, the chosen variants, and both named judges.
-  const comparison = question.comparison_report && JUDGE_MODELS.every((model) => eligibleJudges.includes(model))
-    ? question.comparison_report : null;
+  // Controlled rounds are isolated: one baseline, the chosen variants, the comparison jury and every other judge free.
+  const comparisonJury = question.comparison_report ? comparisonJudges(eligibleJudges) : null;
+  const comparison = comparisonJury ? question.comparison_report : null;
   const contestants = (await q<Contestant>(
     `select c.* from contestants c left join harness_items i on i.id = c.harness_item
      where c.enabled and c.grp = 'prod'
@@ -370,8 +371,8 @@ export async function runRound(question: Question, settings: Settings): Promise<
   if (!contestants.length || (comparison && !contestants.some((c) => c.id === LIVE_ID))) {
     throw new Error('没有能上场的现役选手（检查 DeepSeek 密钥、余额和每日上限）');
   }
-  const judges = comparison ? [...JUDGE_MODELS] : pickJudges({ ...settings, judges: eligibleJudges });
-  if (!judges.length) throw new Error('没有能用的评委（检查 Claude 和千问的密钥、余额和每日上限）');
+  const judges = comparisonJury ?? pickJudges({ ...settings, judges: eligibleJudges });
+  if (!judges.length) throw new Error('没有能用的评委（检查 Claude 和 GPT 的密钥、余额和每日上限）');
   return playEvaluationRound(question, settings, contestants, judges, newId('r'));
 }
 
