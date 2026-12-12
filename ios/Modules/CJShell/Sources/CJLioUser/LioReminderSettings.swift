@@ -159,6 +159,21 @@ enum LioReminderBudget {
         pending.filter { LioAttractionReminderItem(id: $0)?.rule != nil }
     }
 
+    /// Reserve each pending ID once across the device, irrespective of account. Classification
+    /// does not confer ownership: unrecognised IDs consume only a slot in the overall budget.
+    static func occupied(by pending: Set<String>) -> (byKind: [LioReminderKind: Int], other: Int) {
+        var counts: [LioReminderKind: Int] = [:]
+        for id in pending {
+            guard let item = LioAttractionReminderItem(id: id) else { continue }
+            if item.rule != nil {
+                counts[.bookingRelease, default: 0] += 1
+            } else if item.account != nil, let kind = LioReminderPlanner.engineKind(suffix: item.ruleID[...]) {
+                counts[kind, default: 0] += 1
+            }
+        }
+        return (counts, pending.count - counts.values.reduce(0, +))
+    }
+
     static func fits(_ item: LioAttractionReminderItem, in pending: Set<String>) -> Bool {
         if pending.contains(item.id) { return true }
         // Rebuilding the same legacy reminder takes no additional permanent slot.

@@ -220,13 +220,9 @@ struct LioRemindersView: View {
         guard loaded, sessionIsCurrent() else { return }
         store.save(settings)
         do {
-            let sync = sync, settings = settings, profile = currentProfile(), rules = rules, language = language
-            // One sync at a time with the trip home's cards (#2949 review 5).
-            result = try await LioReminderSyncLine.run { () async -> Result<LioReminderSync.Outcome, any Error> in
-                do { return .success(try await sync.apply(settings: settings, profile: profile, rules: rules, now: .now,
-                                                          language: language, isCurrent: sync.sessionIsCurrent)) }
-                catch { return .failure(error) }
-            }.get()
+            let sync = sync
+            result = try await sync.apply(settings: settings, profile: currentProfile(), rules: rules, now: .now,
+                                          language: language, isCurrent: sync.sessionIsCurrent)
             failed = false
         } catch {
             failed = true

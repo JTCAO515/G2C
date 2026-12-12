@@ -259,7 +259,7 @@ final class LioReminderBoard {
             let scheduler = LioAttractionReminderScheduler(center: center, scope: scope, defaults: defaults)
             guard let request = scheduler.request(for: rule, visit: visit, now: now, language: language) else { return .failed }
             do {
-                switch try await scheduler.schedule(request, isCurrent: isCurrent) {
+                switch try await scheduler.schedule(request, isCurrent: { client.isCurrentSession }, cardIsCurrent: isCurrent) {
                 case .scheduled: return .set
                 case .notAllowed: return .notAllowed
                 case .full: return .notSet
@@ -341,12 +341,23 @@ final class LioReminderBoard {
 /// the earlier one's notifications.
 @MainActor enum LioReminderSyncLine {
     private static var last: Task<Void, Never>?
+    @TaskLocal private static var inLine = false
+
+    /// A standalone apply needs the same exclusion as a card tap. Board actions already hold
+    /// the line across their preference reads and writes and cannot enqueue behind themselves.
+    static func apply<T: Sendable>(_ work: @escaping @MainActor () async throws -> T) async throws -> T {
+        if inLine { return try await work() }
+        return try await run { () async -> Result<T, any Error> in
+            do { return .success(try await work()) }
+            catch { return .failure(error) }
+        }.get()
+    }
 
     static func run<T: Sendable>(_ work: @escaping @MainActor () async -> T) async -> T {
         let previous = last
         let task = Task { @MainActor in
             await previous?.value
-            return await work()
+            return await $inLine.withValue(true) { await work() }
         }
         last = Task { _ = await task.value }
         return await task.value
@@ -626,8 +637,8 @@ struct LioReminderCards: View {
         case .set?: language.text("Reminder set on this phone.", "已在这台手机上设好提醒。")
         case .notAllowed?: language.text("Notifications are off for Go2China. Turn them on in iOS Settings.",
                                          "Go2China 的通知没有打开，请在 iOS 设置里打开。")
-        case .notSet?: language.text("The reminder could not be set: its time has passed or the phone has too many.",
-                                     "提醒没能排上：时间已过，或手机上的提醒太多了。")
+        case .notSet?: language.text("No new reminder was set. Check the time and your existing reminders.",
+                                     "没有新增提醒，请检查时间和已设置的提醒。")
         case .failed?: language.text("Could not set the reminder. Try again.", "提醒没设成功，请再试一次。")
         case nil: nil
         }

@@ -185,10 +185,10 @@ struct LioAttractionReminderScheduler: Sendable {
     /// claim it) is rebuilt here in the account's own shape: added first, then the old one removed, so it does not
     /// fire twice and a failed add leaves it as it was.
     @MainActor
-    func schedule(_ request: LioAttractionReminder.Request, isCurrent: @escaping @MainActor () -> Bool = { true })
-        async throws -> Outcome {
+    func schedule(_ request: LioAttractionReminder.Request, isCurrent: @escaping @MainActor () -> Bool = { true },
+                  cardIsCurrent: @escaping @MainActor () -> Bool = { true }) async throws -> Outcome {
         guard let item = LioAttractionReminderItem(id: request.id), item.account == scope.segment, item.rule != nil,
-              isCurrent() else { throw CancellationError() }
+              isCurrent(), cardIsCurrent() else { throw CancellationError() }
         let store = LioReminderSettingsStore(defaults: defaults, scope: scope)
         guard store.load().level(.bookingRelease) != .off else { return .off }
         guard await center.requestAuthorization() else { return .notAllowed }
@@ -196,14 +196,21 @@ struct LioAttractionReminderScheduler: Sendable {
         // and count pending requests inside this line so simultaneous taps cannot take the same slot.
         return try await LioReminderSyncLine.run { () async -> Result<Outcome, any Error> in
             let pending = await center.pendingIDs()
-            guard isCurrent() else { return .failure(CancellationError()) }
+            let notifications = center as? any LioReminderNotifications
+            let alreadyShown = await notifications?.deliveredIDs().contains(request.id) == true
+            guard isCurrent(), cardIsCurrent() else { return .failure(CancellationError()) }
             guard store.load().level(.bookingRelease) != .off else { return .success(.off) }
             guard LioReminderBudget.fits(item, in: pending) else { return .success(.full) }
-            do { try await center.add(request) } catch { return .failure(error) }
-            guard isCurrent(), store.load().level(.bookingRelease) != .off else {
-                await center.remove(request.id)
-                (center as? any LioReminderNotifications)?.removeDelivered([request.id])
-                return .failure(CancellationError())
+
+            // The same sight and day already has its notification. Take ownership on a valid
+            // confirmation without replacing it, so a stale tap cannot erase a previous choice.
+            if !pending.contains(request.id) {
+                do { try await center.add(request) } catch { return .failure(error) }
+                guard isCurrent(), cardIsCurrent(), store.load().level(.bookingRelease) != .off else {
+                    await center.remove(request.id)
+                    if !isCurrent() || !alreadyShown { notifications?.removeDelivered([request.id]) }
+                    return .failure(CancellationError())
+                }
             }
             // A hand-set reminder wins over the automatic request with the same ID.
             LioServerReminderLedger(defaults: defaults, scope: scope).forget(request.id)
