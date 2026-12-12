@@ -101,6 +101,53 @@ class Timeline(unittest.TestCase):
             kept = load(db, A, window, binding(), 'en')
             self.assertEqual(kept, (replace(window[0], reply=None), window[1]))
 
+    def test_an_added_local_stop_never_restores_another_chats_removal_or_its_quotes(self):
+        hotel = turn(1, 'I prefer quiet hotels.')
+        pace = turn(2, 'I prefer slow-paced trips.', conversation='c2')
+        removal = turn(3, 'Please delete my slow-pace preference.')
+        quote, echo = turn(4, 'Where next?'), turn(5, 'What else?')
+        fare = turn(6, 'How much?', conversation='c2')
+        prior = [removal, quote, echo, fare]
+        rows = [hotel, pace, *prior, *(Message(f'x{i}', 'c3', i, at(i)) for i in range(1, 1995))]
+        for count in (1000, 1001, 2000):
+            for effects in ([], [given()]):
+                records = {(A, r.mid): [*effects, context] for r, context in zip(
+                    prior, [seen(), seen('m3'), seen(replies=['m4']), seen()])}
+                for remote in ('erased', 'disabled'):
+                    for local in (None, 'erased', 'disabled'):
+                        with self.subTest(count=count, given=bool(effects), remote=remote, local=local):
+                            stops = [(hotel, local), (pace, remote)]
+                            db = AccountDb(rows[:count], records=records,
+                                           fenced=[r for r, status in stops if status == 'erased'],
+                                           items={(A, r.mid): status for r, status in stops if status == 'disabled'},
+                                           origins=[(A, r.mid, [r]) for r, status in stops if status == 'disabled'])
+                            for order in (prior, prior[::-1]):
+                                result = load(db, A, timeline(*order), binding(), 'en')
+                                by_id = {t.message_id: t for t in result}
+                                self.assertEqual(by_id['m3'].text, mask.PLACEHOLDER['en'])
+                                self.assertTrue(all(by_id[mid].reply is None for mid in ('m3', 'm4', 'm5')))
+                                self.assertEqual(by_id['m6'], timeline(fare)[0])
+                                self.assertEqual(sum(sql == mask._RECEIPTS for sql, _ in db.statements), 1)
+                                db.statements.clear()
+
+    def test_unmatched_fence_without_a_readable_source_protects_only_the_removal_and_quotes(self):
+        missing = turn(1, 'I prefer slow-paced trips.', conversation='c2')
+        removal, quote, fare = turn(2, 'Please forget my slow pace.'), turn(3, 'Where next?'), turn(4, 'Fare?')
+        db = AccountDb([removal, quote, fare], fenced=[missing],
+                       records={(A, 'm2'): [seen()], (A, 'm3'): [seen('m2')], (A, 'm4'): [seen()]})
+        kept = load(db, A, timeline(removal, quote, fare), binding(), 'en')
+        self.assertEqual(kept[0].text, mask.PLACEHOLDER['en'])
+        self.assertIsNone(kept[1].reply)
+        self.assertEqual(kept[2], timeline(fare)[0])
+
+    def test_foreign_erasure_cannot_expand_a_fully_explained_local_fence(self):
+        local = turn(1, 'I prefer quiet hotels.')
+        remote = turn(2, 'I prefer slow-paced trips.', conversation='c2', scope=B)
+        request = turn(3, 'Please delete my slow-pace preference.')
+        rows = [local, remote, request] + [Message(f'x{i}', 'c3', i, at(i)) for i in range(1, 1000)]
+        db = AccountDb(rows, fenced=[local, remote], records={(A, 'm3'): [seen()]})
+        self.assertEqual(load(db, A, timeline(request), binding(), 'en'), timeline(request))
+
     def test_wrong_owner_mismatched_receipt_and_db_failure_never_return_a_partial_result(self):
         rows = [turn(1, 'First'), turn(2, 'Second', conversation='c2')]
         db = AccountDb(rows)

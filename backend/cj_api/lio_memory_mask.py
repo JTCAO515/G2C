@@ -180,7 +180,7 @@ def _removal_targets(clause, forms):
             yield set()
 
 
-def _removal_mentions(db, binding, stopped, ids, *, within=False):
+def _removal_mentions(db, binding, stopped, ids, *, unmatched_fence, within=False):
     """Re-use the pilot preference forms to distinguish a deletion that names a different
     slot. Text is checked locally against its receipt, never returned or added to effects.
     When either side is ambiguous, protect the explicit memory removal, not ordinary turns.
@@ -221,7 +221,10 @@ def _removal_mentions(db, binding, stopped, ids, *, within=False):
                         hidden.add(mid)
                     else:
                         removals.setdefault(mid, set()).update(targets)
-    unknown = not sources or sources.keys() != stopped or not all(sources.values())
+    # Only narrow by slot when every account fence was matched. Each scoped message
+    # has one receipt and its full reference contributes one distinct digest. A local
+    # match must not hide the fact that another chat's erased source is out of sight.
+    unknown = unmatched_fence or not sources or sources.keys() != stopped or not all(sources.values())
     affected = set().union(*sources.values())
     hidden.update(mid for mid, targets in removals.items() if unknown or targets & affected)
     return hidden
@@ -325,7 +328,9 @@ def read_mask(database, binding, refs, *, timeline=False):
                         _union(given, message_id, None if record is None else tuple(record))
                     elif value.startswith(CONTEXT_EFFECT):
                         _union(contexts, message_id, parse_context(value))
-                mentions = _removal_mentions(db, binding, origins | erased, list(messages)) if origins or erased else set()
+                mentions = _removal_mentions(
+                    db, binding, origins | erased, list(messages),
+                    unmatched_fence=len(erased) != len(fenced)) if origins or fenced else set()
     except (DatabaseError, ValueError, TypeError, KeyError) as error:
         _audit.info('LIO_MEMORY_MASK_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
         return None
@@ -492,7 +497,8 @@ def _read_within_conversation(db, binding, ids, digest, *, timeline_refs=None):
         # A fenced source in a different conversation may be out of sight. Do not read
         # that conversation again; handle explicit removal requests here conservatively.
         window = [mid for mid, _, _ in receipts] if scan else ids
-        mentions = _removal_mentions(db, binding, origins | erased, window, within=True)
+        mentions = _removal_mentions(db, binding, origins | erased, window,
+                                     unmatched_fence=len(erased) != len(fenced), within=True)
         origins.update(mentions)
         for mid, sequence, _ in receipts:
             if mid in mentions:
