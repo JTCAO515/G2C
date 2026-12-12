@@ -109,18 +109,24 @@ _PAYMENT_CHOICE = re.compile(
     rf'还是(?:能|可以)?用?{_ZH_PAYMENT}(?:支付|付款)?[吗呢]?', re.I)
 
 # Keep punctuation inside dates, prices and times (2026.12.20, May 1, 2027, 1,200.50, 06:30).
+# Split a coordinated ride request, not every "and can I ..." admission question.
 _CLAUSE_END = re.compile(
     r'[？?。！!；;，、—…\r\n]+|(?<!\d)[.,:：]|[.:：](?!\d)|,(?!(?:\d{3}| \d{4})(?!\d))|'
-    r'\band\s+(?=(?:can|could|may|should) i (?:take|ride|go|travel)\b)|'
-    r'(?:另外|并且|以及)(?=能|可否|可以|要|需|是否)', re.I)
+    r'\band\s+(?=(?:can|could|may|should) i (?:take (?:a |the )?(?:bus|taxi|train|metro|subway|plane|flight)|'
+    r'ride|travel|go (?:to|by))\b)|'
+    r'(?:另外|并且|以及)(?=(?:能不能|能|可否|可以|需要|要|是否)(?:改|换|乘|坐|搭|去|打车))', re.I)
 _GREETING = re.compile(r'^\s*(?:你好|您好|嗨|请问|hey|hi|hello)\s*[,，:：]', re.I)
 
-# An opening time may be the anchor of a proposed visit. Keep the whole turn
-# when a traveller action is timed relative to it, even across punctuation.
+# Changing the destination or visit slot is an edit even without a time.
+# A bare 改 can also refer to a changed timetable or a ticket exchange.
+_REPLACE_VISIT = re.compile(
+    r'改\s*去|(?:能|可以|可否)改在|改在.{0,24}(?:去|参观|到达|入园)|'
+    r'\b(?:i do|visit|see|go to) .{1,64}? in place of\b', re.I)
 _VISIT = re.compile(
-    r'改|调到|推后|(?:留|定)(?:个|点)?(?:时间|时段)|(?:[前后早晚时刻分点天午]|分钟|能|可以)\s*(?:再|就|才)?'
+    r'调到|推后|(?:留|定)(?:个|点)?(?:时间|时段)|(?:[前后早晚时刻分点天午]|分钟|能|可以)\s*(?:再|就|才)?'
     r'(?:过去|去|到达?|抵达|参观|逛|游览|入园)\s*(?:可以|行不行|好吗|行吗|吗|呢|吧|[？?]|$)|'
-    r'\b(?:reschedule|(?:can|could|should|may) i (?:visit|arrive|depart|head|start|finish|go|come|leave))\b', re.I)
+    r'\b(?:reschedule|(?:can|could|should|may) i (?:visit|arrive|depart|head|start|finish|'
+    r'(?:go|come|leave) (?=at |before |after |earlier|later)))\b', re.I)
 _VISIT_TIME = re.compile(
     r'开门|关门|闭馆|开馆|开放|营业|入场|[上下中]午|[早晚]上|[一二三四五六七八九十\d]点|小时|分钟|时段|时间|'
     r'(?:星期|周|礼拜)[一二三四五六日天]|[今明后]天|\d(?:月|号|日)|\d[:：]\d|'
@@ -169,7 +175,7 @@ def _service_question(part):
 def plain_fact_question(text):
     """True when the words are clearly a question about a fact and not a request about the plan (#2807)."""
     straight = text.replace('\u2019', "'").replace('\u2018', "'")
-    if _VISIT_TIME.search(straight) and _VISIT.search(straight):
+    if _REPLACE_VISIT.search(straight):
         return False
     if not (_FACT_QUESTION.search(straight) or _QUESTION_END.search(straight)):
         return False
@@ -180,16 +186,19 @@ def plain_fact_question(text):
     if named_topic:
         question = question[prefix.end():]
     clauses = [part.strip() for part in _CLAUSE_END.split(question) if part.strip()]
+    if any(_VISIT_TIME.search(part) and _VISIT.search(part) for part in clauses):
+        return False
+    # Only a whole turn of complete service/price questions qualifies for the
+    # exception. A recognised connection cannot vouch for a neighbouring clause.
+    if clauses and all(_service_question(part) or _COST_QUERY.fullmatch(part) for part in clauses):
+        return True
     if _REQUEST.search(straight) or _PLAN_WORDS.search(text):
-        # A single unrecognised fragment keeps the original whole-turn veto.
-        return bool(clauses) and all(_service_question(part) or _COST_QUERY.fullmatch(part) for part in clauses)
+        return False
     if len(clauses) == 2 and _PAYMENT_QUESTION.fullmatch(clauses[0]) and _PAYMENT_CHOICE.fullmatch(clauses[1]):
         return True
     # Only a complete question may follow a detached landmark. Otherwise the
     # generic ending in "故宫，能先吃饭吗？" would turn a request into a fact.
     for part in clauses:
-        if _service_question(part):
-            continue
         if (named_topic or len(clauses) > 1) and not _FACT_QUESTION.search(part):
             if named_topic or not _QUESTION_END.search(part):
                 return False

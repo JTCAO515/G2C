@@ -281,20 +281,33 @@ class PlanningConsult(unittest.TestCase):
         for first, city, locale, edits, facts in (
                 ('去北京玩三天', '北京', 'zh',
                  ('故宫，能改在闭馆前一小时去吗？', '地铁要换乘吗？能改在开门后去吗？',
-                  '故宫几点开门？能改乘公交吗？'),
+                  '故宫几点开门？能改乘公交吗？',
+                  '地铁要换乘吗？晚饭改去这家餐厅行吗？', '晚饭改去这家餐厅行吗？地铁要换乘吗？',
+                  '地铁要换乘吗，能改去免费景点吗？', '晚饭改去这家餐厅行吗？', '门票多少钱？晚饭改去这家餐厅行吗？',
+                  '地铁要换乘吗？明天免费景点行吗？', '门票多少钱以及能坐地铁吗？'),
                  ('故宫，周一开门吗？', '地铁要换乘吗？', '坐地铁去机场需要换乘吗？', '高铁能直达北京吗？',
                   '地铁要换乘吗？门票具体多少钱？', '长城的路线怎么走？', '明天去机场要多久？',
-                  '故宫几点开门，怎么去？', '下午去需要预约吗？', '熊猫基地还有多少门票？')),
+                  '故宫几点开门，怎么去？', '下午去需要预约吗？', '熊猫基地还有多少门票？',
+                  '故宫的开放时间改了吗？', '故宫的开放时间改在几点？', '明天的高铁票改签要多少钱？',
+                  '故宫几点开门以及需要带学生证吗？', '故宫几点开门以及需要带护照吗？')),
                 ('Beijing for three days', 'Beijing', 'en',
                  ('The Forbidden City: can I visit an hour before closing?',
                   'Does the metro run directly to the airport, can I come after opening?',
-                  'Can I change money at the airport and can I switch to the bus?'),
+                  'Can I change money at the airport and can I switch to the bus?',
+                  'Does the metro go directly to the airport? Should I do the free museum in place of the zoo?',
+                  'Should I do the free museum in place of the zoo? Does the metro go directly to the airport?',
+                  'Does the metro go directly to the airport? Should I do the free museum?',
+                  'How much are tickets and can I take the bus?'),
                  ('Does the metro go directly to the airport?', 'Do I need to change trains?',
                   'Does the train go straight to Beijing and do I need to transfer?',
                   'Is there a bus route to the Great Wall?', "What's the train schedule to Xi'an?",
                   'Can I change money at the airport?', 'Is there an extra fee for the cable car?',
                   'Do I need cash instead of Alipay?', 'Is it open and how late?',
-                  'How much is the ticket and can I get it online?'))):
+                  'How much is the ticket and can I get it online?',
+                  'Can I leave luggage at the station before check-in?',
+                  'Is the museum open and can I go inside with a stroller?',
+                  'Is the museum open and can I take photos?', 'Is it open and can I take my stroller inside?',
+                  'Can I use Alipay in place of cash?', 'Do I need cash in place of Alipay?'))):
             stored = preview(first, city, locale)
             # The Worker fixture relabels the first turn prior-0 when the second arrives.
             stored['resolved_city_source_message_id'] = 'prior-0'
