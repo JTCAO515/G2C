@@ -84,7 +84,9 @@ _FACT_TOPIC = re.compile(
     r'crowded|busy|expensive|cheap|entrance|exit|english|menu\w*|signs?|audio guides?|accessib\w*|wheelchair\w*|last (?:train|bus|metro|subway))(?![a-z])',
     re.I)
 
-_SENTENCE_END = re.compile(r'[？?。！!；;\n]+')
+# Keep punctuation inside dates, prices and times (2026.12.20, May 1, 2027, 1,200.50, 06:30).
+_CLAUSE_END = re.compile(r'[？?。！!；;，、—…\r\n]+|(?<!\d)[.,:：]|[.:：](?!\d)|,(?!(?:\d{3}| \d{4})(?!\d))')
+_GREETING = re.compile(r'^\s*(?:你好|您好|嗨|请问|hey|hi|hello)\s*[,，:：]', re.I)
 
 
 def plain_fact_question(text):
@@ -94,9 +96,13 @@ def plain_fact_question(text):
         return False
     if not _FACT_QUESTION.search(straight):
         return False
-    # #2830 review: "熊猫基地几点开门？能第一个去吗" asks a fact and then edits the plan. Every sentence must name a fact.
-    sentences = [part for part in _SENTENCE_END.split(straight) if part.strip(' \t,，、')]
-    return bool(sentences) and all(_FACT_TOPIC.search(part) for part in sentences)
+    # A fact question cannot qualify a neighbouring edit, even if intake missed its source.
+    clauses = [part.strip() for part in _CLAUSE_END.split(_GREETING.sub('', straight)) if part.strip()]
+    # In a mixed turn even a topic like "airport" in "two nights near the airport"
+    # needs its own question form. A single question can still rely on its question mark.
+    if len(clauses) > 1 and not all(_FACT_QUESTION.search(part) for part in clauses):
+        return False
+    return bool(clauses) and all(_FACT_TOPIC.search(part) for part in clauses)
 
 
 def planning_consult_enabled():

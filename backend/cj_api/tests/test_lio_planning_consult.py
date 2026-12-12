@@ -169,6 +169,51 @@ class PlanningConsult(unittest.TestCase):
                 else:
                     self.assertIsNone(result)
 
+    def test_a_fact_cannot_hide_a_plan_edit_in_another_clause(self):
+        from cj_api.lio_planning_consult import plain_fact_question
+        for edit, question in (('那就四天吧', '熊猫基地几点开门'), ('12月20号到', '门票多少钱'),
+                               ('4 days', 'What time does the panda base open'),
+                               ('Two nights near the airport', 'Is the metro safe')):
+            for separator in ('，', ', ', '。', '. ', '.', '；', '; ', '：', ': ', '、', '—', '\n', '？', '? '):
+                for text in (edit + separator + question + '?', question + separator + edit + '?'):
+                    with self.subTest(text=text):
+                        self.assertFalse(plain_fact_question(text))
+
+    def test_greetings_numbers_and_separate_fact_questions(self):
+        from cj_api.lio_planning_consult import plain_fact_question
+        for text in ('你好，熊猫基地几点开门，门票多少钱？', '您好，12月20日开放吗？需要预约吗？',
+                     '故宫2026.12.20开门吗？', '地铁票价是3.50元吗？', '地铁会在22：30停运吗？',
+                     'Is the museum open on May 1, 2027?', 'Is a 4-day metro ticket available?',
+                     'Hi, is the museum open, and how much are tickets?',
+                     'Hello, is the price 1,200.50 yuan? Can I pay by card?',
+                     'Hey, is the metro open at 06:30? Is it safe at night?'):
+            with self.subTest(text=text):
+                self.assertTrue(plain_fact_question(text))
+
+    def test_mixed_followup_preserves_the_planning_source_even_if_intake_misses_it(self):
+        from test_lio_missing_duration import missing, prior_context
+        for first, city, locale, mixed, factual in (
+                ('帮我规划北京两天', '北京', 'zh', '你好，故宫几点开门，能第一个去吗？', '你好，4天的地铁票多少钱？'),
+                ('plan 3 days in Beijing', 'Beijing', 'en', 'Hi, 4 days. What time does the zoo open?',
+                 'Hi, is a 4-day metro ticket available?')):
+            _, events, _, _ = run(missing(first, city), first, locale=locale, discussion_output='{"answer":"..."}')
+            stored = prior_context(events)
+            self.assertEqual(stored['status'], 'plan_preview')
+            self.assertEqual(stored['facts']['duration_days']['value'], 2 if locale == 'zh' else 3)
+            for intent in ('consult', 'plan'):
+                for text, days, direct in ((mixed, None, False), (factual, None, True), (factual, 4, False)):
+                    with self.subTest(text=text, intent=intent, days=days):
+                        with patch('cj_api.lio_planning_consult.planning_consult_enabled', return_value=True), \
+                                self.assertLogs('cj_usage.audit', 'INFO') as logs:
+                            published, events, _, result, _ = followup(first, stored, text, locale, days=days, intent=intent)
+                        self.assertEqual(published, [])
+                        self.assertEqual(result is None, direct)
+                        self.assertEqual(any('LIO_PLANNING_CONSULT_ANSWERED' in line for line in logs.output), direct)
+                        kept = context(events)
+                        self.assertEqual('national-message' in kept.get('nonplanning_message_ids', []), direct)
+                        if direct:
+                            self.assertEqual(kept['facts'], stored['facts'])
+
     def test_on_a_plane_is_no_plan(self):
         os.environ[SWITCH] = '1'
         first, city = 'Chengdu for three days', 'Chengdu'
