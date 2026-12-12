@@ -15,9 +15,10 @@ class SourceCard:
     kind: str = 'source'
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class ArrivalCardFact(FactCard):
-    page: SourceCard | None = None
+    summary: str
+    page: SourceCard | None
 
 
 # F01 A8: the Beijing Foreign Affairs Office's English republication, not the NIA original.
@@ -40,15 +41,19 @@ def entry_fact(text, sources, rules, locale, today):
         title, publisher = (('警惕假冒外国人入境卡填报网站', '北京市人民政府外事办公室') if locale == 'zh' else
                             ('Beware of fraudulent arrival card websites', 'Foreign Affairs Office of Beijing Municipal Government'))
         page = SourceCard(title, publisher, sources[0].url, row['published'], _CHECKED.isoformat())
-    return ArrivalCardFact('entry-rules', 'entry', text, sources, page)
+    return ArrivalCardFact('entry-rules', 'entry', text, sources, summary=fact['summary'][locale], page=page)
 
 
 def with_source(text, cards, locale):
+    # A fact in the prompt alone says nothing about the model's claims. Only the
+    # complete reviewed summary or entry_reply's version with its check line qualifies.
+    body = text.strip()
     for card in cards:
-        if isinstance(card, ArrivalCardFact):
-            if card.page is not None:
-                return text, (card.page,)
+        if not isinstance(card, ArrivalCardFact) or body not in (card.summary, card.text):
+            continue
+        if card.page is not None:
+            return text, (card.page,)
+        if body == card.summary:
             note = '请以官方为准。' if locale == 'zh' else 'Please check the official source.'
-            if ('以官方为准' if locale == 'zh' else 'check the official source') not in text.lower():
-                text += '\n\n' + note
+            return body + '\n\n' + note, ()
     return text, ()
