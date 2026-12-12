@@ -71,6 +71,18 @@ class ShareSafe(unittest.TestCase):
         note = SimpleNamespace(values={'pickup_note': 'Please use the entrance with step-free access.'})
         self.assertEqual(self.check_card('no_stairs', 'step-free access', note), [])
 
+    def test_only_complete_requests_are_exempt_from_reason_matching(self):
+        for key, request, disclosure in (
+                ('halal', '清真餐', '我是穆斯林，只吃清真餐'),
+                ('halal', 'Halal only', 'Halal only because I am Muslim'),
+                ('wheelchair', '需要轮椅', '下肢瘫痪，需要轮椅'),
+                ('no_pork', 'No pork, please.', 'No pork, please. I am Muslim.')):
+            with self.subTest(key=key, request=request):
+                self.assertEqual(self.check_card(key, request, ShowCard('ask', request, 'Show this.')), [])
+                self.assertEqual(self.check_card(key, disclosure, ShowCard('ask', disclosure, 'Show this.')),
+                                 [('share_leak:reason', 'block')])
+                self.assertEqual(self.check_card(key, disclosure, ShowCard('ask', request, 'Show this.')), [])
+
     def test_bilingual_request_labels_are_allowed(self):
         from cj_api.lio_safety_constraints import load
         for key in checks.REQUEST_KEYS:

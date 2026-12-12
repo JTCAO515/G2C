@@ -313,6 +313,8 @@ _REQUEST_ONLY = re.compile(
     r"(?:i )?(?:don't|do not) eat pork|(?:i use a )?wheelchair|few stairs|afraid of heights|with an infant|"
     r'(?:please )?(?:halal|vegetarian|vegan|no pork|(?:no )?(?:gluten|lactose)|(?:gluten|lactose)-free|'
     r'(?:step-free|wheelchair) access|(?:step-free|wheelchair[- ]accessible) entrance)(?: please)?')
+# These additional phrases are requests only under the matching key. Never strip them from longer statements.
+_REQUEST_PHRASES = {('halal', '清真餐'), ('halal', 'halal only'), ('wheelchair', '需要轮椅'), ('no_pork', 'no pork, please')}
 # Paralysis and fatal reactions are missing from the memory vocabulary.
 _HEALTH_REASON = re.compile(r'瘫痪|会死|致命|\b(?:paralys(?:is|ed)|paralyzed|fatal|(?:could|will|might) die)\b')
 
@@ -322,7 +324,8 @@ def _quotes_reason(key, text, face):
         return False
     if not is_request(key) and category(key) != 'allergy':
         return True
-    if _REQUEST_ONLY.fullmatch(text.rstrip('.。!！')):
+    phrase = text.rstrip('.。!！')
+    if _REQUEST_ONLY.fullmatch(phrase) or (key, phrase) in _REQUEST_PHRASES:
         return False
     return bool(_HEALTH_REASON.search(text) or private_categories(text))
 
