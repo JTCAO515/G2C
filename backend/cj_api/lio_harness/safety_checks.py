@@ -1,6 +1,11 @@
 """Step 6 checks that hold the answer to the safety rules (#2661). The rules live in cj_api.lio_safety_gate, as the
 gate's do: this package holds no regular expressions for the traveler's message.
 """
+from functools import lru_cache
+from itertools import pairwise
+import json
+from string import ascii_lowercase
+
 from .data import Problem
 
 
@@ -26,7 +31,6 @@ HALAL_FAMILY = ('halal', 'no_pork')
 
 def _places(evidence):
     """(name, typecode) of every place this turn's lookups returned, in order, each once."""
-    import json
     out, seen = [], set()
     for content in evidence:
         try:
@@ -58,14 +62,94 @@ def _restaurant(code, name):
     return any(part.startswith(FOOD_PLACE) for part in code.split('|'))
 
 
+# S-4c (#2985). The v1 reader has a closed set of top-level fields. Keep the action vocabulary
+# under notes, validate it once like the other bilingual lists and cache only the vocabulary.
+@lru_cache(maxsize=1)
+def _actions():
+    from cj_strict_json import reject_duplicates
+    from ..lio_safety_constraints import PATH, ConstraintsError, _words
+    data = json.loads(PATH.read_text(encoding='utf-8'), object_pairs_hook=reject_duplicates(ConstraintsError, 'repeated key'))
+    actions = data['notes']['actions']
+    for key in ('recommend', 'exclude', 'contrast', 'explain', 'postfix'):
+        pair = actions[key]
+        _words(pair, 'notes.actions.' + key)
+        if not pair['zh'] or not pair['en']:
+            raise ConstraintsError('empty action list: ' + key)
+    actions['postfix'] = frozenset(actions['postfix']['zh'] + actions['postfix']['en'])
+    return actions
+
+
+def _starts(text, pair):
+    """Literal action phrases in normalized text. No plural suffix on verbs, and no 'try' in 'country'."""
+    for language, words in pair.items():
+        for word in words:
+            start = text.find(word)
+            while start >= 0:
+                end = start + len(word)
+                if language == 'zh' or ((not start or text[start - 1] not in ascii_lowercase)
+                                        and (end == len(text) or text[end] not in ascii_lowercase)):
+                    yield start
+                start = text.find(word, end)
+
+
+def _matches(text, pair):
+    return next(_starts(text, pair), None) is not None
+
+
+def _recommendations(sentence, listing):
+    """Scope actions to their objects. Retain #2984's list headings and continuation items, but don't
+    carry a recommendation backwards to an explanation or across a warning ('try A rather than B')."""
+    from ..lio_safety_recommended import _CLAUSE, _WARN, _recommending
+    actions = _actions()
+    active = listing
+    excluded = []
+    recommends = False
+    topic = False
+    for clause in _CLAUSE.finditer(sentence.text):
+        cuts = sorted({0, len(clause.group()), *_starts(clause.group(), actions['contrast'])})
+        for start, end in pairwise(cuts):
+            part = ' '.join(clause.group()[start:end].split())
+            previous_topic, topic = topic, False
+            if previous_topic and part in actions['postfix']:
+                excluded.pop()  # '红烧肉，可以试试': the preceding bare topic is the object
+                active = True
+            elif _WARN.search(part) or _matches(part, actions['exclude']):
+                active = False
+            elif (_matches(part, actions['recommend']) or _recommending(part)
+                  or (sentence.recommends and part.startswith('去'))):
+                active = True
+            elif clause.span() not in sentence.unverified_clauses and _matches(part, actions['explain']):
+                # A verification reminder still needs the ask card (checked in _items).
+                active = False
+            else:
+                topic = not active
+            if active:
+                recommends = True
+            else:
+                excluded.append((clause.start() + start, clause.start() + end))
+    return sentence._replace(recommends=recommends, warned=tuple(excluded))
+
+
+def _sentences(text):
+    """An old action match can open a Markdown list. Don't inherit a negated heading."""
+    from ..lio_safety_recommended import _recommending, sentences
+    heading = False
+    for sentence in sentences(text):
+        direct = _recommending(sentence.text)
+        scoped = _recommendations(sentence, heading and sentence.recommends and not direct)
+        if direct:
+            heading = scoped.recommends
+        yield scoped
+
+
 def _items(draft, constraints):
     """The items this answer recommends, as safety_items.Item, in the answer's order; the first restaurant and the first
     place or restaurant are the main ones (lead)."""
-    from ..lio_safety_recommended import absent, find, sentences
+    from ..lio_safety_recommended import absent, find
     from .safety_items import Item
     asked = any(card.kind == 'ask' for card in draft.show)
     places = _places(draft.evidence)
-    told = sentences(draft.text)
+    told = list(_sentences(draft.text))
     # "not verified" about the food: a sentence's topic words, or the reader's food words in that same clause
     food = [sentence.unverified or any(any(constraints.scan_food(sentence.text[start:end]))
                                        for start, end in sentence.unverified_clauses) for sentence in told]
@@ -78,9 +162,16 @@ def _items(draft, constraints):
         checked = asked and (food[index] or (following is not None and food[index + 1]))
         access_said = sentence.access_unverified or (following is not None and following.access_unverified)
         found = []
+        # Mask only for place lookup, keeping offsets: a description can name the same place first.
+        place_text = sentence.text
+        if places and sentence.warned:
+            chars = list(place_text)
+            for start, end in sentence.warned:
+                chars[start:end] = ' ' * (end - start)
+            place_text = ''.join(chars)
         for names, code in places:
-            spots = [spot for spot in (find(name, sentence.text) for name in names) if spot >= 0]
-            if spots and sentence.counts(min(spots)):
+            spots = [spot for spot in (find(name, place_text) for name in names) if spot >= 0]
+            if spots:
                 found.append((min(spots), names, code))
         for _, names, code in sorted(found, key=lambda entry: entry[0]):  # the answer's order, not the lookup's
             restaurant = _restaurant(code, names[0])

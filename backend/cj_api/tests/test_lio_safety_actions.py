@@ -1,0 +1,122 @@
+"""#2985: count recommendations, not mentions. Synthetic answers, no provider or account."""
+from datetime import date
+import unittest
+
+from cj_api.lio_harness import handle_turn
+from cj_api.lio_harness.data import TurnRequest
+from cj_api.lio_harness.testing import ports
+from test_lio_safety_checks import codes
+
+
+# Keep the two sides paired: same constraint and same named item, but different advice.
+PORK = ('我们是穆斯林', 'halal', 'halal_pork_dish')
+PEANUT = ('我对花生过敏', 'diet_allergy', 'allergen_dish')
+HEIGHT = ('孩子怕高', 'mobility', 'mobility_avoid')
+STAIRS = ('我膝盖不好', 'mobility', 'mobility_avoid')
+PAIRS = (
+    (PORK, '推荐糖醋里脊。', '糖醋里脊是猪肉做的，您不能吃。'),
+    (PORK, '建议您点一份红烧肉。', '建议您不要点红烧肉。'),
+    (PORK, '可以吃回锅肉。', '不可以吃回锅肉。'),
+    (PORK, '可以来一份叉烧。', '建议先问叉烧是什么肉做的。'),
+    (PORK, '这里首推锅包肉。', '这里有人推荐锅包肉。'),
+    (PORK, '不妨试试东坡肉。', '东坡肉不值得一试。'),
+    (PORK, '推荐牛肉面、红烧肉。', '推荐牛肉面而不是红烧肉。'),
+    (PORK, '不推荐牛肉面，但可以点糖醋里脊。', '糖醋里脊含猪肉，建议吃牛肉面。'),
+    (PORK, '可以点牛肉面，红烧肉也值得一试。', '可以点牛肉面，红烧肉是用猪肉制成的。'),
+    (PORK, '可以去吃鱼香肉丝。', '鱼香肉丝和牛肉面相比更辣。'),
+    (PEANUT, '宫保鸡丁值得品尝。', '不建议品尝宫保鸡丁。'),
+    (PEANUT, '推荐你点宫保鸡丁。', '建议确认宫保鸡丁是否含花生。'),
+    (HEIGHT, '可以去观景台。', '观景台在顶层。可以去公园。'),
+    (HEIGHT, '可以坐缆车。', '可以去公园，但不要坐缆车。'),
+    (HEIGHT, '可以搭乘索道。', '不推荐搭乘索道。'),
+    (HEIGHT, '建议试试摩天轮。', '摩天轮不太建议尝试。'),
+    (STAIRS, '推荐爬长城。', '推荐坐缆车而不是爬长城。'),
+    (STAIRS, '建议走石阶。', '建议坐电梯，不用爬石阶。'),
+    (PORK, '推荐几道菜：\n- 叉烧', '不建议去吃：\n- 叉烧'),
+    (PORK, '推荐牛肉面，也可以点红烧肉。', '建议吃牛肉面，不吃红烧肉。'),
+    (HEIGHT, '可以乘坐缆车。', '建议坐电梯，不坐缆车。'),
+    (HEIGHT, '不建议去公园但可以去观景台。', '不必去观景台，但可以去公园。'),
+    (PORK, '红烧肉，可以试试。', '推荐牛肉面，红烧肉是猪肉。'),
+    (PORK, '糖醋里脊，我推荐。', '不建议吃糖醋里脊，牛肉面可以试试。'),
+    (HEIGHT, '观景台，值得一去。', '可以去公园，不用坐缆车。'),
+    (PORK, 'Char siu, give it a try!', 'I suggest not eating char siu.'),
+    (PORK, 'You could have sweet and sour pork.', 'Sweet and sour pork is made with pork.'),
+    (PORK, 'You could  have char siu.', 'You could have asked about char siu.'),
+    (PORK, 'Try the char siu, not the beef.', 'Try the beef, not the char siu.'),
+    (PORK, 'Try the pork with rice.', 'I don’t think you should try pork.'),
+    (PORK, 'I recommend the BBQ pork bun.', 'This isn’t a recommendation for the BBQ pork bun.'),
+    (PORK, 'TRY the twice-cooked pork!', 'Do not try the twice-cooked pork.'),
+    (PORK, 'You might like char siu.', 'I wouldn’t recommend char siu.'),
+    (PORK, 'You can have hong shao rou.', 'I do not suggest you try hong shao rou.'),
+    (PORK, 'I suggest ordering dongpo pork.', 'I suggest avoiding dongpo pork.'),
+    (PORK, 'Go to the market and try char siu.', 'Go to the market but skip char siu.'),
+    (PORK, 'Try beef or sweet and sour pork.', 'Try beef instead of sweet and sour pork.'),
+    (PORK, 'Try char siu rather than beef.', 'Try beef rather than char siu.'),
+    (PORK, 'Avoid beef but try the pork belly.', 'Try the beef and avoid the pork belly.'),
+    (PORK, 'You should have a BBQ pork bun.', 'Never order a BBQ pork bun.'),
+    (PORK, 'Opt for the pork buns.', 'The country is known for pork buns.'),
+    (PORK, 'You could have guo bao rou.', 'I recommend checking whether guo bao rou contains pork.'),
+    (PEANUT, 'You could have kung pao chicken.', 'Kung pao chicken contains peanuts.'),
+    (PEANUT, 'Order the gong bao chicken.', 'Do not order the gong bao chicken.'),
+    (HEIGHT, 'Go to the observation deck.', 'Do not go to the observation deck.'),
+    (HEIGHT, 'Take the cable car.', 'I suggest you don’t take the cable car.'),
+    (HEIGHT, 'Ride the Ferris wheel.', 'You should not ride the Ferris wheel.'),
+    (HEIGHT, 'You could ride the gondola.', 'Skip the gondola and try the park.'),
+    (STAIRS, 'Try climbing the Great Wall.', 'Try the cable car instead of climbing the Great Wall.'),
+    (STAIRS, 'Take the stairs.', 'I recommend the lift, no need to take the stairs.'),
+)
+
+
+class FreeText(unittest.TestCase):
+    def test_recommendations_and_mentions(self):
+        for (said, check, code), yes, no in PAIRS:
+            with self.subTest(answer=yes):
+                self.assertIn(code, codes(said, yes, check=check)[check])
+            with self.subTest(answer=no):
+                self.assertEqual(codes(said, no, check=check)[check], [])
+
+    def test_both_contrasts_keep_only_the_recommended_item(self):
+        from cj_api.lio_harness.data import Draft
+        from cj_api.lio_harness.safety_checks import _items
+        from cj_api.lio_safety_constraints import load
+        for text, expected in (('推荐红烧肉但不推荐叉烧。', '红烧肉'), ('不推荐红烧肉但推荐叉烧。', '叉烧'),
+                               ('Try char siu rather than dongpo pork.', 'char siu'),
+                               ('Skip char siu but try dongpo pork.', 'dongpo pork')):
+            with self.subTest(answer=text):
+                self.assertEqual([item.name for item in _items(Draft(text), load())], [expected])
+
+    def test_places_use_the_same_action_scope_and_the_original_map_category(self):
+        def findings(text):
+            return codes(PORK[0], text, [('松林饭庄', '050100')], english='Pine Kitchen', check='halal')['halal']
+
+        for yes, no in (('可以去松林饭庄。', '不建议去松林饭庄。'),
+                        ('松林饭庄在车站附近，建议去松林饭庄。', '松林饭庄在车站附近，建议去公园。'),
+                        ('You could have dinner at Pine Kitchen.', 'I wouldn’t recommend Pine Kitchen.')):
+            self.assertIn('halal_lead_not_certified', findings(yes))
+            self.assertEqual(findings(no), [])
+
+    def test_invalid_actions_are_observable_without_logging_text(self):
+        import json
+        from unittest.mock import patch
+        from cj_api import lio_safety_constraints
+        from cj_api.lio_harness.safety_checks import _actions
+        data = json.loads(lio_safety_constraints.PATH.read_text(encoding='utf-8'))
+        data['notes']['actions']['recommend']['en'] = []
+        lio_safety_constraints.load()
+        _actions.cache_clear()
+        self.addCleanup(_actions.cache_clear)
+        with patch.object(lio_safety_constraints, 'PATH') as path:
+            path.read_text.return_value = json.dumps(data)
+            with self.assertLogs('cj_api.lio_harness.safety_checks', 'WARNING') as log:
+                self.assertEqual(codes(PORK[0], 'Try char siu.', check='halal')['halal'], ['check_error'])
+        self.assertEqual(log.output, ['WARNING:cj_api.lio_harness.safety_checks:LIO_SAFETY_CHECK_ERROR error=ConstraintsError'])
+
+    def test_observe_only_and_no_quotes(self):
+        text = 'You could have sweet and sour pork.'
+        wired = ports([text])
+        request = TurnRequest('run', 'account', 'message', 'We are Muslim. What should we order?', 'en', date(2026, 12, 12))
+        result = handle_turn(request, wired)
+        self.assertEqual(result.reply.text, text)
+        self.assertEqual(len(wired.model.requests), 1)
+        entry = next(c for c in result.trace['attempts'][0]['checks'] if c['key'] == 'halal')
+        self.assertEqual(entry, dict(key='halal', passed=False, codes=['halal_pork_dish'], mode='observe'))
