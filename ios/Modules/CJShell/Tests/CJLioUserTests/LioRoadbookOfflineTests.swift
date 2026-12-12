@@ -53,6 +53,59 @@ import Testing
     }
 
     #if os(iOS)
+    @MainActor @Observable fileprivate final class FillProgress {
+        var filled: [String: LioRoadbookDetail] = [:]
+        var kept = true
+        var filling = true
+        var notice: String?
+    }
+
+    @Test func foregroundRefreshBetweenBatchesKeepsAllDetails() async throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioRoadbookStore(directory: directory)
+        let route = LioRoadbookTests.roadbook(LioRoadbookTests.itinerary(stopsPerDay: 3))
+        try store.save(route)
+        let detail = try #require(try LioRoadbookWire.read(Data(LioRoadbookDetailTests.reply.utf8),
+            asked: LioRoadbookDetailTests.places.map(\.id))["d1s2"]?.detail)
+        let batches = LioRoadbookWire.batches(route.placesToFillIn())
+        #expect(batches.map(\.count) == [8, 1])
+        let progress = FillProgress()
+        let bindings = Bindable(progress)
+        let state = LioRoadbookFillState(filled: bindings.filled, notice: bindings.notice,
+                                         filling: bindings.filling, kept: bindings.kept)
+        let enricher = LioRoadbookEnricher { batch in
+            if batch.count == 1 {
+                #expect(progress.filled.count == 8)
+                let shown = route.with(details: progress.filled)
+                let status = LioRoadbookOffline.read(shown, store: store)
+                #expect(status == .different)
+                progress.kept = status.keepDetails(wasKept: progress.kept, filling: progress.filling)
+                #expect(progress.kept)
+                #expect(!status.keepDetails(wasKept: false, filling: true))
+            }
+            return Dictionary(uniqueKeysWithValues: batch.map { ($0.id, .ready(detail)) })
+        }
+        await LioRoadbookView.fill(batches, enricher: enricher, roadbook: route, store: store,
+                                   language: .chinese, state: state)
+        #expect(!progress.filling && progress.notice == nil)
+        let reopened = try #require(store.load().first)
+        #expect(reopened.details.count == 9)
+        #expect(reopened.details == progress.filled)
+        #expect(reopened.createdAt == route.createdAt)
+    }
+
+    @Test func fillCannotRestoreDeletedOrOverwriteChangedCopies() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioRoadbookStore(directory: directory)
+        try store.save(book)
+        let inactive = LioRoadbookStore(directory: directory, isCurrent: { false })
+        #expect(LioRoadbookOffline.copyForUpdate(book, store: inactive) == nil)
+        try store.save(LioRoadbookTests.roadbook(LioRoadbookTests.itinerary(stopsPerDay: 1)))
+        #expect(LioRoadbookOffline.copyForUpdate(book, store: store) == nil)
+        try store.remove(book.id)
+        #expect(LioRoadbookOffline.copyForUpdate(book, store: store) == nil)
+    }
+
     @Test func rendersOfflineCardInBothLanguages() {
         for language in [LioLanguage.chinese, .english] {
             for status in [LioRoadbookOffline.missing, .preview, .unreadable, .different, .saved(.now)] {

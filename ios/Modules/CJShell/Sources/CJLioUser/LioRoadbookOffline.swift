@@ -35,9 +35,25 @@ enum LioRoadbookOffline: Equatable {
         guard let copy = copies.books.first(where: { $0.id == book.id }) else {
             return store.contains(book.id) || copies.failure == .directory ? .unreadable : .missing
         }
-        guard copy.itinerary == book.itinerary, copy.details == book.details,
-              copy.source == book.source, copy.city == book.city else { return .different }
+        guard sameRoute(copy, book), copy.details == book.details else { return .different }
         return .saved(copy.createdAt)
+    }
+
+    private static func sameRoute(_ copy: LioRoadbook, _ book: LioRoadbook) -> Bool {
+        copy.itinerary == book.itinerary && copy.source == book.source && copy.city == book.city
+    }
+
+    /// A foreground refresh can see details from an unfinished batch that are not on disk yet.
+    func keepDetails(wasKept: Bool, filling: Bool) -> Bool {
+        isSaved || (filling && wasKept && self == .different)
+    }
+
+    /// Only extend an existing, readable copy. Never recreate a removed copy or replace other edits.
+    @MainActor static func copyForUpdate(_ book: LioRoadbook, store: LioRoadbookStore) -> LioRoadbook? {
+        guard let copy = store.load().first(where: { $0.id == book.id }),
+              sameRoute(copy, book),
+              copy.details.allSatisfy({ book.details[$0.key] == $0.value }) else { return nil }
+        return book.kept(at: copy.createdAt)
     }
 
     var isSaved: Bool {
@@ -49,7 +65,7 @@ enum LioRoadbookOffline: Equatable {
         switch self {
         case .preview: language.text("Preview only · Offline saving unavailable", "仅供预览 · 当前无法离线保存")
         case .missing: language.text("Preview · Not saved offline", "预览 · 路书尚未离线保存")
-        case .unreadable: language.text("Couldn’t verify an offline copy", "无法读取或核实本机副本")
+        case .unreadable: language.text("Couldn’t verify an offline copy", "暂时打不开本机副本")
         case .different: language.text("This version isn’t saved offline", "本机副本与当前版本不同")
         case .saved(let date):
             language.text("Saved on this phone · ", "本机保存于 ") + date.formatted(date: .abbreviated, time: .shortened)

@@ -51,7 +51,7 @@ struct LioRoadbookLibraryView: View {
                     .foregroundStyle(LioTheme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                 if readFailed {
-                    Label(language.text("Some offline copies couldn’t be read.", "部分本机路书无法读取。"),
+                    Label(language.text("Some offline copies couldn’t be read.", "部分本机路书暂时打不开。"),
                           systemImage: "exclamationmark.triangle")
                 } else if books.isEmpty {
                     Text(language.text("No roadbooks yet. Ask Lio to plan a trip in Chat, then make a roadbook from it.",
@@ -751,7 +751,7 @@ struct LioRoadbookView: View {
 
     private func refreshOffline() {
         offline = .read(book, store: store)
-        kept = offline.isSaved
+        kept = offline.keepDetails(wasKept: kept, filling: filling)
     }
 
     private func keep() {
@@ -785,7 +785,7 @@ struct LioRoadbookView: View {
         }
     }
 
-    private static func fill(_ batches: [[LioRoadbookPlaceQuery]], enricher: LioRoadbookEnricher,
+    static func fill(_ batches: [[LioRoadbookPlaceQuery]], enricher: LioRoadbookEnricher,
                              roadbook: LioRoadbook, store: LioRoadbookStore?, language: LioLanguage,
                              state: LioRoadbookFillState) async {
         defer { state.filling.wrappedValue = false }
@@ -820,9 +820,9 @@ struct LioRoadbookView: View {
         if state.kept.wrappedValue, let store {
             // Keep the time the copy was first kept, not the route's own date.
             let book = roadbook.with(details: state.filled.wrappedValue)
-            let keptAt = store.load().first { $0.id == book.id }?.createdAt ?? .now
+            guard let update = LioRoadbookOffline.copyForUpdate(book, store: store) else { return }
             do {
-                try store.save(book.kept(at: keptAt))
+                try store.save(update)
             } catch {
                 // Same notice as a failed first keep: the copy on the phone still lacks these places.
                 state.notice.wrappedValue = language.text("Couldn’t keep this roadbook on your phone. Try again.",
