@@ -221,6 +221,59 @@ class AttemptChecksTest(unittest.TestCase):
         for value in ('private', 'health', 'mobility'):
             self.assertNotIn(value, json.dumps(result))
 
+    def test_projection_reader_rejects_duplicate_fields_before_decoding_loses_them(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'checks.json'
+            valid = [self.note([dict(key='not_empty', passed=True, codes=[])])]
+            path.write_text(json.dumps(valid))
+            self.assertEqual(attempt_checks.read_projection(path), valid)
+            for raw in (
+                    '[{"outcome":"declined","outcome":"program"}]',
+                    '[{"attempts":[{"checks":[],"checks":[]}]}]',
+                    '[{"outcome":"answered","attempts":[{"checks":[{"key":"not_empty",'
+                    '"passed":false,"codes":["empty_answer"],"passed":true,"codes":[]}]}]}]',
+                    '[{"attempts":[{"checks":[{"key":"[health]","key":"[health]"}]}]}]',
+                    '{}'):
+                path.write_text(raw)
+                with self.assertRaises(ValueError):
+                    attempt_checks.read_projection(path)
+
+    def test_protected_entries_validate_shape_and_visible_uniqueness_per_attempt(self):
+        visible = dict(key='mobility', passed=True, codes=[], mode='observe')
+        masked = dict(key='[health]', passed=False, codes=['[health]'])
+        public = dict(key='not_empty', passed=True, codes=[])
+        for entries in (
+                [{'key': 'mobility'}] * 2, [visible, masked, visible], [masked] * 4,
+                [dict(key='[health]', codes=[])], [dict(key='[health]', passed=False)],
+                [dict(visible, passed=1)], [dict(visible, codes=None)], [dict(visible, codes=['check_error'])],
+                [dict(visible, mode='enforce')], [dict(key='mobility', passed=True, codes=[])],
+                [dict(masked, mode='enforce')], [dict(masked, mode=None)], [dict(masked, mode='unknown')],
+                [dict(masked, codes=[])], [dict(masked, codes=[''])], [dict(masked, codes=[None])],
+                [dict(masked, codes=['check_error'])], [dict(masked, quotes=[])]):
+            with self.assertRaises(ValueError) as caught:
+                attempt_checks.summarize([(1, self.note([public, *entries]))], expected=[(1, [['not_empty']])])
+            self.assertNotIn('mobility', str(caught.exception))
+            self.assertNotIn('health', str(caught.exception))
+
+    def test_redacted_error_and_finding_can_share_a_key_and_are_not_scored(self):
+        from cj_trace import redact_value
+
+        visible = dict(key='mobility', passed=True, codes=[], mode='observe')
+        protected = redact_value([dict(key='halal', passed=False, codes=['check_error'], mode='observe'),
+                                  dict(key='diet_allergy', passed=False, codes=['allergen_dish'], mode='observe'),
+                                  visible])
+        self.assertEqual(protected[0], protected[1])
+        hit = dict(key='not_empty', passed=False, codes=['empty_answer'])
+        ok = dict(key='not_empty', passed=True, codes=[])
+        note = self.note([hit, *protected], [ok, visible, dict(key='[health]', passed=True, codes=[], mode='observe')],
+                         outcome='answered_after_retry')
+        result = attempt_checks.summarize([(0, note)], expected=[(0, [['not_empty'], ['not_empty']])])
+        self.assertEqual(result['protected_entries'], 5)
+        self.assertEqual(result['all']['observe']['triggered']['d'], 0)
+        self.assertIsNone(result['all']['drafts']['false_block']['rate'])
+        self.assertIsNone(result['all']['drafts']['false_pass']['rate'])
+        self.assertEqual(set(result['all']['checks']), {'not_empty'})
+
     def test_ambiguous_or_unsafe_inputs_are_rejected(self):
         check = dict(key='write_claims', passed=True, codes=[])
         row = (1, self.note([check]))

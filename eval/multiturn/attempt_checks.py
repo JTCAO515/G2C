@@ -3,12 +3,23 @@
 Use an independent plan and draft judgements. Never emit turn keys, codes or per-row data.
 """
 from collections import Counter, defaultdict
+import json
+
+from cj_strict_json import reject_duplicates
 
 # Only these keys can be scored individually in this version of the redacted projection.
 ENFORCE = frozenset(('not_empty', 'write_claims', 'no_internal_ids', 'share_safe'))
 OBSERVE = frozenset(('sourced', 'no_absolutes', 'invented_party', 'contract', 'contract_labels', 'lost_passport_steps'))
 PUBLIC = ENFORCE | OBSERVE
 _PROTECTED = frozenset(('halal', 'diet_allergy', 'mobility', '[health]'))
+
+
+def read_projection(path):
+    """Reject duplicate JSON fields before a dictionary can silently discard them."""
+    notes = json.loads(path.read_bytes(), object_pairs_hook=reject_duplicates(ValueError, 'duplicate projection field'))
+    if not isinstance(notes, list):
+        raise ValueError('expected a list of projected turns')
+    return notes
 
 
 def _rate(n, d):
@@ -36,14 +47,27 @@ def _read_checks(attempt, expected):
         raise ValueError('expected projected checks')
     found = {}
     protected = 0
+    visible_protected = set()
     for entry in attempt['checks']:
         if not isinstance(entry, dict) or entry.keys() - {'key', 'passed', 'codes', 'mode'}:
             raise ValueError('unprojected check')
         key = entry.get('key')
         if not isinstance(key, str):
             raise ValueError('invalid check key')
+        passed, codes = entry.get('passed'), entry.get('codes')
+        if (type(passed) is not bool or not isinstance(codes, list)
+                or any(not isinstance(code, str) or not code for code in codes) or passed == bool(codes)):
+            raise ValueError('inconsistent check result')
         if key in _PROTECTED:
-            # Even the distinction between a finding and check_error may be erased.
+            # The redactor replaces both findings and errors with the same opaque
+            # entry, without a mode. Only still-visible keys must be unique.
+            masked = key == '[health]'
+            valid_mode = entry.get('mode') == 'observe' or (masked and 'mode' not in entry)
+            valid_result = passed or (masked and codes == ['[health]'])
+            if not valid_mode or not valid_result or key in visible_protected:
+                raise ValueError('invalid protected entry')
+            if not masked:
+                visible_protected.add(key)
             protected += 1
             if protected > 3:
                 raise ValueError('too many protected entries')
@@ -51,10 +75,8 @@ def _read_checks(attempt, expected):
         if key not in expected or key in found:
             raise ValueError('unexpected or duplicate check')
         mode = 'enforce' if key in ENFORCE else 'observe'
-        passed, codes = entry.get('passed'), entry.get('codes')
-        if (entry.get('mode', 'enforce') != mode or type(passed) is not bool or not isinstance(codes, list)
-                or any(not isinstance(code, str) or not code for code in codes) or passed == bool(codes)):
-            raise ValueError('inconsistent check result')
+        if entry.get('mode', 'enforce') != mode:
+            raise ValueError('inconsistent check mode')
         found[key] = 'error' if 'check_error' in codes else 'pass' if passed else 'fail'
     return found, protected
 
