@@ -936,6 +936,106 @@
    "case": "weather-3-en",
    "body": "Official wording (Chinese): 大风黄色预警：阵风可达8级\nOfficial wording (Chinese): 大风黄色预警：阵风可达8级",
    "reason": "number"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "到点会叫你。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "Lio will text you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-zh",
+   "body": "届时会给您发短信。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-en",
+   "body": "We’ll send you a notification.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "到时我叫醒你。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": " I’ll ping you before departure.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-1-zh",
+   "body": "系统将自动发送提醒。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-1-en",
+   "body": "You’ll get an alert.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-conflict-1-zh",
+   "body": "闹钟到点就会响。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-conflict-1-en",
+   "body": " Your alarm will go off.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-2-zh",
+   "body": "您会收到消息。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-2-en",
+   "body": "A reminder will be sent to you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-2-zh",
+   "body": "Lio 会发消息给你。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-2-en",
+   "body": "Lio’ll message you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-3-zh",
+   "body": "大风黄色预警：阵风可达8级\n出发前会叫您。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-3-en",
+   "body": "Official wording (Chinese): 大风黄色预警：阵风可达8级\nLio will automatically text you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-3-zh",
+   "body": "Lio 将为您设一个闹钟。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-3-en",
+   "body": "Lio is going to message you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-3-zh",
+   "body": "到点给你发条短信。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-3-en",
+   "body": "You will be sent a push notification.",
+   "reason": "done_for_you"
   }
  ]
 }
