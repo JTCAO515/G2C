@@ -11,6 +11,7 @@ from datetime import date
 import re
 import unicodedata
 
+from ..lio_memory_private import private_categories
 from .cards import values_of
 from .contracts import CATEGORY_WORDS, NAME_FIELDS, REASON_FIELDS, category
 from .data import Problem
@@ -268,11 +269,9 @@ def share_leaks(card, request, state):
     `zh`, or one of `contracts.REASON_FIELDS`: the card's face) holds a word of the category of one of the traveler's
     safety entries (`contracts.CATEGORY_WORDS`): "no peanuts" may go on a card, "I go into shock" may not.
 
-    A safety entry's own words on the face are a reason too ('乙肝携带者', 'HIV', '抑郁症' have no category word), except
-    where they are the very thing to do, which is the card's job (#2911 review): a request key (`REQUEST_KEYS`: '清真',
-    '不吃猪肉', '坐轮椅') and an allergy entry, whose words are often just the food ('花生'); an allergy is caught by its
-    category words ('过敏', '休克'). Off the face (the gloss), and for an entry that is not a safety one, the words are
-    matched as before and reported under the entry key."""
+    A safety entry's own words on the face count too. For requests and allergies, check what the words disclose:
+    '坐轮椅' and '花生' can be necessary, '下肢瘫痪' and '吃了会死' are private reasons (#2837). Off the face (the gloss),
+    and for an entry that is not a safety one, the words are matched as before and reported under the entry key."""
     values = values_of(card)
     face_names = ('zh', *REASON_FIELDS)
     written = ' '.join(str(value) for name, value in values.items() if value and name != 'original' and name not in NAME_FIELDS)
@@ -283,8 +282,8 @@ def share_leaks(card, request, state):
     for entry in state.traveler.entries:
         text = entry.text.strip()
         words = CATEGORY_WORDS.get(category(entry.key), ()) if entry.safety else ()
-        own = entry.safety and len(text) >= 2 and not is_request(entry.key) and category(entry.key) != 'allergy'
-        if any(_plain(word) in face for word in words) or own and _plain(text) in face:
+        quoted_reason = entry.safety and len(text) >= 2 and _quotes_reason(entry.key, _plain(text), face)
+        if quoted_reason or any(_plain(word) in face for word in words):
             leaks.append('reason:' + entry.key)
         elif len(text) >= 2 and text in (off_face if entry.safety else written):
             leaks.append(entry.key)
@@ -294,9 +293,8 @@ def share_leaks(card, request, state):
     return leaks
 
 
-# Safety entry keys whose words are a request, not a reason: what the card is there to ask for. The constraint keys of
-# lio_safety_constraints.v1.json; a test keeps every one of them sorted into a request, an allergy or a reason. Any
-# other key, 'diet.*' included ('diet.gluten_free' may say '乳糜泻'), is matched word for word (#2911 review).
+# Safety keys whose text can be the request itself (#2911). Other keys, including diet.gluten_free, may name
+# a condition without a category word and still get the unconditional word-for-word check.
 REQUEST_KEYS = ('halal', 'no_pork', 'vegetarian', 'vegan', 'no_stairs', 'wheelchair', 'no_heights', 'infant')
 
 
@@ -305,6 +303,22 @@ def is_request(entry_key):
     if category(entry_key) is not None:
         return False
     return any(entry_key == key or entry_key.startswith(key + '.') or entry_key.startswith(key + ':') for key in REQUEST_KEYS)
+
+
+# Memory treats even a bare dietary or access request as private. Leave those words out only when classifying
+# a quoted request, so that a reason alongside them still counts. Paralysis and fatal reactions are missing
+# from the memory vocabulary.
+_REQUEST_WORDS = re.compile(r'清真|不吃猪肉?|吃素|素食|轮椅|无障碍|麸质|怕高|带婴儿|'
+                            r'\b(?:halal|no pork|eat pork|vegetarian|vegan|wheelchair|gluten|afraid of heights|with an infant)\b')
+_HEALTH_REASON = re.compile(r'瘫痪|会死|致命|\b(?:paralys(?:is|ed)|paralyzed|fatal|(?:could|will|might) die)\b')
+
+
+def _quotes_reason(key, text, face):
+    if text not in face:
+        return False
+    if not is_request(key) and category(key) != 'allergy':
+        return True
+    return bool(_HEALTH_REASON.search(text) or private_categories(_REQUEST_WORDS.sub(' ', text)))
 
 
 def _plain(text):
