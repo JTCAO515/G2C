@@ -7,6 +7,7 @@ the App withholds conclusions and points to the official channel.
 """
 from datetime import timedelta
 import json
+import math
 from pathlib import Path
 
 from cj_strict_json import reject_duplicates
@@ -20,8 +21,12 @@ KEYS = frozenset({'data_version', 'checked_at', 'review_every_days', 'official_f
 MAX_BYTES = 262144
 
 
-def _constant(_):
-    raise FactFailure('nonfinite_arrival_json')
+def _finite_float(token):
+    # JSON exponents such as 1e999 overflow without invoking parse_constant.
+    value = float(token)
+    if not math.isfinite(value):
+        raise FactFailure('nonfinite_arrival_json')
+    return value
 
 
 def _day(value):
@@ -48,7 +53,7 @@ def load_rules(path=RULES_PATH):
     if not 0 < len(raw) <= MAX_BYTES:
         raise FactFailure('arrival_rules_unavailable')
     try:
-        value = json.loads(raw.decode('utf8'), parse_constant=_constant,
+        value = json.loads(raw.decode('utf8'), parse_constant=_finite_float, parse_float=_finite_float,
                            object_pairs_hook=reject_duplicates(FactFailure, 'duplicate_arrival_key'))
     except (ValueError, UnicodeError, RecursionError):
         raise FactFailure('invalid_arrival_json') from None

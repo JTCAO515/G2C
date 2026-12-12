@@ -60,6 +60,27 @@ def test_source_is_valid_json_object():
     assert type(json.loads(SOURCE.read_text(encoding='utf-8'))) is dict
 
 
+def _with_extra(tmp_path, raw_value):
+    # Inject literal JSON tokens before decoding: a float fixture would already be infinity.
+    document = json.loads(RULES_PATH.read_bytes())
+    document['arrival_card']['extra'] = 'RAW_VALUE'
+    path = tmp_path / 'rules.json'
+    path.write_text(json.dumps(document).replace('"RAW_VALUE"', raw_value), encoding='utf-8')
+    return path
+
+
+@pytest.mark.parametrize('token', ['1e999', '-1e999', '[{"nested": -1E+999}]', 'NaN', 'Infinity', '-Infinity'])
+def test_nonfinite_numbers_fail_when_reading_the_rules(tmp_path, token):
+    path = _with_extra(tmp_path, token)
+    with pytest.raises(FactFailure, match='^nonfinite_arrival_json$'):
+        load_rules(path)
+
+
+def test_finite_decimals_and_exponents_keep_their_values(tmp_path):
+    path = _with_extra(tmp_path, '[1.25, -2.5e-3, 1e308, "1e999"]')
+    assert load_rules(path)['arrival_card']['extra'] == [1.25, -0.0025, 1e308, '1e999']
+
+
 @pytest.mark.parametrize('module, code', [
     (arrival, 'invalid_arrival_date'),
     (attraction, 'invalid_attraction_date'),
