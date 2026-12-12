@@ -17,6 +17,7 @@
     uv run --locked python -B -m eval.multiturn inventory
 """
 import argparse
+import hashlib
 from collections import Counter
 from datetime import datetime, timezone
 import importlib
@@ -25,6 +26,7 @@ import os
 from pathlib import Path
 import subprocess
 
+from cj_strict_json import reject_duplicates
 from eval.dashscope_budget import DashScopeDay, RunGuard
 from eval.multiturn import cases as case_lib
 from eval.multiturn import judge as judge_lib
@@ -261,8 +263,12 @@ def _complete_only(rows, dialogues):
     return keep, partial
 
 
+def _read_json(raw):
+    return json.loads(raw, object_pairs_hook=reject_duplicates(SystemExit, '评测文件含重复字段'))
+
+
 def _read_rows(path):
-    return [json.loads(x) for x in path.read_text().splitlines() if x.strip()] if path.exists() else []
+    return [_read_json(x) for x in path.read_text().splitlines() if x.strip()] if path.exists() else []
 
 
 def _saved_ledger(out):
@@ -431,7 +437,7 @@ def command_judge(args):
 def _judged_dir(path):
     """读一份判过的结果。评委被跳过的（缺 Key，判据全是“未判”）不能拿去配对或合议，当成真评判会得出没有意义的数字。"""
     path = Path(path)
-    meta = json.loads((path / 'summary.json').read_text())['meta']
+    meta = _read_json((path / 'summary.json').read_bytes())['meta']
     if meta.get('judge_skipped'):
         raise SystemExit(f"{path} 的评委被跳过（{meta['judge_skipped']}），不能配对或合议")
     return meta, _read_rows(path / 'results.jsonl')
@@ -440,6 +446,7 @@ def _judged_dir(path):
 def command_pair(args):
     """同轮配对：两份判过的结果按同一轮配对，报通过率差和按对话重抽样的区间（不花钱）。"""
     from eval.multiturn.compare import pair, pair_markdown
+    from eval.multiturn.labels import receipts
     (meta_a, rows_a), (meta_b, rows_b) = _judged_dir(args.a), _judged_dir(args.b)
     if meta_a.get('cases_digest') != meta_b.get('cases_digest'):
         raise SystemExit('两份结果的题集摘要不同，不能配对')
@@ -463,6 +470,8 @@ def command_pair(args):
     result.update(a=str(Path(args.a).resolve()), b=str(Path(args.b).resolve()), labels=list(labels),
                   cases_digest=meta_a.get('cases_digest'), judge=meta_a.get('judge'), same_vendor_reference=same_a,
                   judge_wire_model=meta_a.get('judge_wire_model'), judge_served_models=meta_a.get('judge_served_models'),
+                  receipts_a=receipts(rows_a, meta_a.get('judge_served_models') or []),
+                  receipts_b=receipts(rows_b, meta_b.get('judge_served_models') or []),
                   fixture=any(m.get('mode') != 'live' or m.get('chain') != 'local'
                               or m['judge'].split(':')[0] in ('fake', 'none') for m in (meta_a, meta_b)))
     (out / 'pair.json').write_text(json.dumps(result, ensure_ascii=False, indent=1))
@@ -534,57 +543,70 @@ def _write_new(path, text):
 def command_labels(args):
     """人工标注与评委误差（不花钱）：出盲标材料、核对标注、两人比对、误差报告、推荐门槛。"""
     from eval.multiturn import labels as lab
+    if args.action in ('agree', 'report'):
+        if not args.packet:
+            raise SystemExit('标注和校准要提供 --packet')
+        raw = Path(args.packet).read_bytes()
+        packet_sha256 = hashlib.sha256(raw).hexdigest()
+        made = _read_json(raw)
     if args.action == 'packet':
         dialogues = case_lib.load(None)
         made = lab.packet(_labelled_runs(args.run), dialogues, size=args.size, seed=args.seed)
         _write_new(args.out, json.dumps(made, ensure_ascii=False, indent=1))
         print(json.dumps(dict(items=len(made['ids']), strata=made['strata']), ensure_ascii=False))
     elif args.action == 'verify':
-        made = json.loads(Path(args.packet).read_text())
+        made = _read_json(Path(args.packet).read_bytes())
         count = lab.verify(made, _labelled_runs(args.run), case_lib.load(None))
         for path in args.labels:
             lab.check_labels(made, _read_rows(Path(path)), path)
         print(json.dumps(dict(items=count, labels_checked=len(args.labels)), ensure_ascii=False))
     elif args.action == 'agree':
-        made = json.loads(Path(args.packet).read_text())
         a = lab.check_labels(made, _read_rows(Path(args.a)), args.a)
         b = lab.check_labels(made, _read_rows(Path(args.b)), args.b)
         result = lab.agree(a, b, extra=args.extra, seed=made['seed'])
-        result.update(a=args.a, b=args.b, packet=str(Path(args.packet).resolve()))
+        result.update(a=args.a, b=args.b, packet=str(Path(args.packet).resolve()), packet_sha256=packet_sha256)
         _write_new(args.out, json.dumps(result, ensure_ascii=False, indent=1))
         print(json.dumps({k: result[k] for k in ('criteria', 'agreed', 'kappa')} |
                          {'for_jt': len(result['for_jt']['contested']) + len(result['for_jt']['spot_check'])},
                          ensure_ascii=False))
     elif args.action == 'report':
-        agreed = json.loads(Path(args.agreement).read_text())
+        agreed = _read_json(Path(args.agreement).read_bytes())
+        if agreed.get('packet_sha256') != packet_sha256:
+            raise SystemExit('标注未绑定此份盲标材料，请用原材料重新执行 agree')
+        spot_checks = lab.review_sample(made, agreed)
         decisions = _read_rows(Path(args.jt)) if args.jt else []
         pending = lab.pending_reviews(agreed, decisions)
         gold = lab.apply_jt(agreed['gold'], decisions)
         if len(args.run) != 1:
             raise SystemExit('report 只对照一份评委结果：--run 写一个')
         (name, (_path, meta, rows)), = _labelled_runs(args.run).items()
-        made = json.loads(Path(args.packet).read_text()) if args.packet else None
-        if made is None or 'weights' not in made:
+        if 'weights' not in made:
             raise SystemExit('report 要 --packet（带抽样权重）：分层抽样下不加权的率有偏')
         if not gold.keys() <= made['weights'].keys():
             raise SystemExit('标注和抽样材料不匹配，缺少权重')
-        answers = {lab.item_id(name, r): r.get('answer') for r in rows}
+        answers = {lab.item_id(name, r): r for r in rows}
         if len(answers) != len(rows):
             raise SystemExit('评委结果包含重复轮')
+        sample = []
         for item in made['items']:
             key = item['id']
-            if key.startswith(name + '/') and key in answers and answers[key] != lab.this_turn(item['prompt']):
-                raise SystemExit(f'评委和标注员看的是不同回答：{key}')
+            if not key.startswith(name + '/'):
+                continue
+            row = answers.get(key)
+            if row is None or row.get('answer') != lab.this_turn(item['prompt']):
+                raise SystemExit(f'评委结果缺少标注时的回答或回答不一致：{key}')
+            sample.append(row)
         result = lab.report(gold, name, rows, meta.get('judge'), made['weights'])
-        result.update(jt_reviewed=bool(decisions) and not pending, pending_reviews=pending,
-                      sample_turns=sum(k.startswith(name + '/') for k in gold),
+        result.update(jt_reviewed=spot_checks >= lab.EXTRA_FOR_JT and not pending, pending_reviews=pending,
+                      spot_checks=spot_checks, packet_sha256=packet_sha256, sample_turns=len(sample),
+                      receipts=lab.receipts(sample, meta.get('judge_served_models') or []),
                       judge_wire_model=meta.get('judge_wire_model'), judge_served_models=meta.get('judge_served_models'))
         _write_new(Path(args.out) / 'calibration.json', json.dumps(result, ensure_ascii=False, indent=1))
         _write_new(Path(args.out) / 'calibration.md', lab.report_markdown(result))
         print(json.dumps(dict(judge=result['judge'], criteria=len(result['by_criterion'])), ensure_ascii=False))
     elif args.action == 'gate':
-        ok, reasons = lab.recommendation(json.loads(Path(args.pair).read_text()),
-                                         json.loads(Path(args.calibration).read_text()))
+        ok, reasons = lab.recommendation(_read_json(Path(args.pair).read_bytes()),
+                                         _read_json(Path(args.calibration).read_bytes()))
         print(json.dumps(dict(recommend=ok, reasons=reasons), ensure_ascii=False))
         if not ok:
             raise SystemExit(1)

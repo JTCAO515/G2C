@@ -258,6 +258,17 @@ def _kappa(pairs):
     return None if expected == 1 else round((observed - expected) / (1 - expected), 4)
 
 
+def _spot_checks(ids, contested, seed, extra):
+    settled = sorted(set(ids) - set(contested))
+    # 加抽时也保留原定的 15 轮，避免 random.sample 在样本量变化时换掉必查项。
+    rng = random.Random(seed)
+    picked = rng.sample(settled, min(extra, EXTRA_FOR_JT, len(settled)))
+    if extra > EXTRA_FOR_JT:
+        rest = sorted(set(settled) - set(picked))
+        picked.extend(rng.sample(rest, min(extra - EXTRA_FOR_JT, len(rest))))
+    return sorted(picked)
+
+
 def agree(a, b, *, extra=EXTRA_FOR_JT, seed=SEED):
     """a、b：check_labels 的结果。返回一致率、kappa、金标（两人一致的判据）和交 JT 的条目。"""
     pairs, disagreements, gold = [], [], {}
@@ -270,8 +281,7 @@ def agree(a, b, *, extra=EXTRA_FOR_JT, seed=SEED):
             else:
                 disagreements.append(dict(id=key, question=question, a=left, b=right))
     contested = sorted({d['id'] for d in disagreements})
-    settled = sorted(k for k in a if k not in set(contested))
-    spot = sorted(random.Random(seed).sample(settled, min(extra, len(settled))))
+    spot = _spot_checks(a, contested, seed, extra)
     by_criterion = defaultdict(list)
     for key in sorted(a):
         for question, left in a[key].items():
@@ -294,15 +304,38 @@ def apply_jt(gold, decisions):
     return out
 
 
+def review_sample(packet, agreement):
+    """按材料核对标注覆盖、分歧和抽查。小样本仍可分析，但不能抵足额抽查。"""
+    ids = packet['ids']
+    expected = [(item['id'], q['id']) for item in packet['items'] for q in item['questions']]
+    gold = [(key, q) for key, labels in agreement['gold'].items() for q in labels]
+    disputed = [(d['id'], d['question']) for d in agreement['disagreements']]
+    if (len(set(ids)) != len(ids) or ids != [i['id'] for i in packet['items']]
+            or len(set(expected)) != len(expected) or Counter(gold + disputed) != Counter(expected)):
+        raise SystemExit('标注与材料的轮次或判据不一致，存在重复或遗漏')
+    contested = sorted({key for key, _ in disputed})
+    review = agreement['for_jt']
+    spot = review['spot_check']
+    if (review['seed'] != packet['seed'] or review['contested'] != contested
+            or spot != _spot_checks(ids, contested, packet['seed'], len(spot))):
+        raise SystemExit('分歧或抽查轮次与材料重算结果不一致')
+    return len(spot)
+
+
 def pending_reviews(agreement, decisions):
     """有裁定文件不代表分歧和抽查都已处理。分歧核到判据，抽查核整轮。"""
     required = {(d['id'], d['question']) for d in agreement['disagreements']}
-    required.update((key, q) for key in agreement['for_jt']['spot_check'] for q in agreement['gold'][key])
-    reviewed = set()
+    review = agreement['for_jt']
+    mandatory = _spot_checks(agreement['gold'], review['contested'], review['seed'], EXTRA_FOR_JT)
+    required.update((key, q) for key in set(mandatory) | set(review['spot_check']) for q in agreement['gold'][key])
+    reviewed, seen = set(), set()
     for row in decisions:
+        if row['id'] in seen or not row['labels']:
+            raise SystemExit(f"裁定轮重复或为空：{row['id']}")
+        seen.add(row['id'])
         for question in row['labels']:
             entry = row['id'], question
-            if entry in reviewed or (entry not in required and question not in agreement['gold'].get(row['id'], {})):
+            if entry not in required and question not in agreement['gold'].get(row['id'], {}):
                 raise SystemExit(f'裁定重复或不在标注中：{entry}')
             reviewed.add(entry)
     return len(required - reviewed)
@@ -387,8 +420,11 @@ def report_markdown(result):
         lines.append(f"| {name} | {c['gold_fail']} | {c['missed']} | {rate(c['miss_rate'], c['miss_interval'])} | "
                      f"{c['gold_pass']} | {c['false_alarm']} | {rate(c['false_rate'], c['false_interval'])} | "
                      f"{c['not_applicable']} | {c['judge_missing']} | {c.get('standing') or standing(name, c)[0]} |")
-    if 'pending_reviews' in result:
-        lines += ['', f"本次对照 {result['sample_turns']} 轮，整批待裁定或抽查 {result['pending_reviews']} 条判据。"]
+    if 'receipts' in result:
+        receipt = result['receipts']
+        lines += ['', f"本次对照 {result['sample_turns']} 轮，评委回执 {receipt['received']}/{receipt['required']}。"
+                      f"抽查名单 {result['spot_checks']} 轮（推荐至少 {EXTRA_FOR_JT} 轮），"
+                      f"整批待裁定或抽查 {result['pending_reviews']} 条判据。"]
     return '\n'.join(lines) + '\n'
 
 
@@ -422,6 +458,22 @@ def gate(pair_result, calibration, thresholds=None):
     return not reasons, reasons
 
 
+def receipts(rows, models):
+    """从逐轮结果重算，避免把汇总里一个型号当成每轮都有回执。无正文的直接失败不调用评委。"""
+    required = received = 0
+    for row in rows:
+        if not row.get('judged', True) or row.get('verdict') == 'not_applicable':
+            continue
+        if not row.get('answer') and row.get('verdict') == 'fail' and not row.get('judge_calls'):
+            continue
+        required += 1
+        served = row.get('judge_served_model')
+        if (type(row.get('judge_calls')) is int and row['judge_calls'] > 0
+                and isinstance(served, str) and served.strip() and served in models):
+            received += 1
+    return dict(required=required, received=received)
+
+
 def recommendation(pair_result, calibration):
     """文件入口在统计门槛之外核实证据完整性。旧报告仍可阅读，不能据此推荐。"""
     _, reasons = gate(pair_result, calibration)
@@ -434,6 +486,16 @@ def recommendation(pair_result, calibration):
             or len(pair_result.get('judge_served_models') or []) != 1
             or vendor == 'dashscope' or model not in VENDORS.get(vendor, {}).get('prices', {})):
         reasons.append('未核实同一在用评委型号')
+    for name, record in (('配对 A', pair_result.get('receipts_a')), ('配对 B', pair_result.get('receipts_b')),
+                         ('校准', calibration.get('receipts'))):
+        if not record or not record.get('required') or record['required'] != record.get('received'):
+            reasons.append(f'{name}缺少逐轮评委回执')
+    if (calibration.get('receipts') or {}).get('required') != calibration.get('sample_turns'):
+        reasons.append('校准回执范围未覆盖抽样轮')
+    if not re.fullmatch(r'[0-9a-f]{64}', calibration.get('packet_sha256') or ''):
+        reasons.append('校准未绑定盲标材料')
+    if calibration.get('spot_checks', 0) < EXTRA_FOR_JT:
+        reasons.append(f'一致轮抽查不足 {EXTRA_FOR_JT} 轮')
     if not calibration.get('weighted') or not 100 <= calibration.get('sample_turns', 0) <= 200:
         reasons.append('缺少 100 到 200 轮加权校准')
     if not calibration.get('jt_reviewed') or calibration.get('pending_reviews') != 0:
