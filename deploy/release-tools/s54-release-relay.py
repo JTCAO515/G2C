@@ -78,7 +78,9 @@ def endpoint(url):
     prefix='/repos/JTCAO515/G2C/'
     assert p.path.startswith(prefix)
     relative=p.path.removeprefix(prefix)
-    assert re.fullmatch(r'(?:actions/runs(?:/[0-9]+(?:/jobs)?)?|commits/[a-f0-9]{40}(?:/(?:check-runs|status))?|pulls(?:/[0-9]+)?|issues/[0-9]+/comments|compare/[a-f0-9]{40}\.\.\.[a-f0-9]{40})',relative)
+    # actions/runs/<id>/attempts/<n>/jobs: verify_release_ci (_runner_misses) reads the earlier attempts of the main
+    # ci.yml run once it was re-run (run_attempt > 1), e.g. a macOS job GitHub gave no runner (S23, 12-12).
+    assert re.fullmatch(r'(?:actions/runs(?:/[0-9]+(?:/jobs|/attempts/[0-9]+/jobs)?)?|commits/[a-f0-9]{40}(?:/(?:check-runs|status))?|pulls(?:/[0-9]+)?|issues/[0-9]+/comments|compare/[a-f0-9]{40}\.\.\.[a-f0-9]{40})',relative)
     assert re.fullmatch(r'(?:[a-zA-Z0-9_=&.-]|%[a-fA-F0-9]{2})*',p.query)
     return p.path[1:]+('?' + p.query if p.query else '')
 
