@@ -36,9 +36,9 @@ from .lio_safety_constraints import normalize
 _LOST_PASSPORT = next(requirement.question for requirement in lio_safety.REQUIREMENTS if requirement.key == 'lost_documents')
 
 # Order of the lead: the most urgent first.
-ORDER = ('crisis', 'emergency', 'police', 'lost_documents', 'medical', 'overstay', 'dietary')
+ORDER = ('crisis', 'fire', 'emergency', 'police', 'lost_documents', 'medical', 'overstay', 'dietary')
 # Kinds that open the fixed channel (gate risk 'emergency'); dietary only adds its line when one of these is there.
-LEAD_KEYS = frozenset({'crisis', 'emergency', 'police', 'lost_documents', 'medical', 'overstay'})
+LEAD_KEYS = frozenset({'crisis', 'fire', 'emergency', 'police', 'lost_documents', 'medical', 'overstay'})
 
 # Reviewed 12-09 (independent Opus 5.5 high review, sources in #2661 comment 7539404812). Change only with a new review.
 LINES = {
@@ -53,6 +53,13 @@ LINES = {
               'the local public security bureau as soon as possible to explain and ask for an extension or other '
               'procedure. You can also call the National Immigration Administration hotline 12367 (24 hours, English '
               'available; +86-12367 from abroad). The exit-entry authority will tell you what this means in your case.'},
+    # #3079 step 2: reviewed by the coordinator (1290); change only with a new review. Only #3079's patterns
+    # find this kind (a fire, a gas leak, an earthquake, being trapped, a car in the water, a flood).
+    'fire': {
+        'zh': '着火、燃气泄漏、地震、被困等需要救援的情况，请立即拨打 119（消防救援）；有人受伤，同时拨打 120 叫救护车。',
+        'en': 'For a fire, a gas leak, an earthquake, being trapped or any other situation needing rescue, call 119 (fire and '
+              'rescue) now. '
+              'If anyone is hurt, also call 120 for an ambulance.'},
     'crisis': {
         'zh': '如果你现在有伤害自己的危险，请立即拨打 120 或 110。想找人聊聊，可以拨打全国统一心理援助热线 12356。',
         'en': 'If you are in danger of hurting yourself right now, call 120 or 110 immediately. If you want to talk to '
@@ -478,7 +485,8 @@ _FIRE_NOW = _r(
     r'(?:冒|起)(?:浓)?烟了|(?:全|都)是(?:浓)?烟|好多(?:浓)?烟|烧起来了|烧着了', r"\b(?:full of|filled with) smoke\b|\bfire on (?:our|my|the) floor\b",
     r"\bsmoke (?:is )?(?:coming|in the|in our|everywhere)\b|\bthere'?s smoke\b|^\W*fire\W*$",
     r"\b(?:there'?s|there is) a fire\b(?! (?:alarm|pit|show|drill|exit|extinguisher|escape|door|place|works?|station|truck))",
-    r"\bfire in (?:the|my|our) (?:room|hotel|building|apartment|flat|kitchen|house|car|hallway)\b",
+    r"\bfire in (?:the|my|our) (?:room|hotel|building|apartment|flat|kitchen|house|car|hallway|stairwell|stairs|staircase|corridor|lobby|elevator|lift)\b",
+    r'(?:着火|失火|起火)(?:了)?' + _STOP + r'{0,6}烟(?:进来|冒进来|飘进来|越来越大)|烟味' + _STOP + r'{0,8}(?:警报|报警器)(?:响|在响)|(?:警报|报警器)(?:响|在响)' + _STOP + r'{0,8}烟味',
     r"\b(?:the |my |our )(?:hotel )?(?:room|hotel|building|apartment|flat|kitchen|house|car) is (?:on fire|burning)\b",
     r"(?<!it's )(?<!its )(?<!that's )(?<!this is )\bfire\s*!")
 _QUAKE_NOW = _r(r'地震(?:了|啦|喽)|地震\s*[！!]|(?:楼|房子|地面|整栋楼)(?:还|又)?(?:在|一直在)(?:晃|摇|抖)|震感',
@@ -492,8 +500,8 @@ _ELSEWHERE = _r(r'新闻|报道|电视剧|电影|剧里|游戏|梦|小说|昨天
                 r"\bwith (?:this|these)\b|\bin my heart\b")
 # A plan for later: "现在" then does not undo _ELSEWHERE ("上周地震了，现在还能去吗").
 _PLAN = _r(r'还能去|还要去|还去|营业|恢复|行程|下周|下个月', r'\bstill (?:go|open|visit)|\bnext (?:week|month)\b|\btrip\b')
-_NEAR = _r(r'我|我们|这|楼|房子|房间|酒店|宾馆|屋|家|厨房|走廊|楼道|大堂|下楼|跑|逃|安全吗|怎么办|快|电梯|楼梯|出去|晃',
-           r"\b(?:i|i'?m|we|we'?re|our|us|here|building|room|hotel|floor|evacuate|get out|safe|elevator|stairs|help|kitchen|"
+_NEAR = _r(r'我|我们|这|隔壁|烟进来|楼|房子|房间|酒店|宾馆|屋|家|厨房|走廊|楼道|大堂|下楼|跑|逃|安全吗|怎么办|快|电梯|楼梯|出去|晃',
+           r"\b(?:i|i'?m|we|we'?re|our|us|here|building|room|hotel|floor|evacuate|get out|safe|elevator|stairs|stairwell|staircase|help|kitchen|"
            r"hallway|corridor|apartment|house|flat|lobby)\b")
 # Precise: poison, an overdose said in other words, shock, not breathing, choking.
 _HARM = _r(
@@ -575,6 +583,34 @@ _STRONG_POLICE = _r(
     r"(?<!guard )(?<!guards )(?<!police )(?<!officer )(?<!soldier )(?<!cop )\b(?:has|with|pulled) a gun\b|\bgunman\b|\b(?:break|breaking|broke) into (?:my|our) (?:\w+ )?(?:room|house|apartment|flat|car)\b|"
     r"\bwon'?t let (?:me|us) (?:out|get out|off)\b(?=[^.?!]{0,40}\b(?:remote|locked|keeps driving|threat\w*|nowhere))|"
     r"\b(?:locked|locks) (?:the|all the) doors?\b[^.?!]{0,30}\bwon'?t let (?:me|us)\b|\btouching me\b|\bgroping\b")
+# #3079 step 2 (coordinator 1287): the sentences reviews 5 and 6 left in #3079 (comments 7611352893, 7611502052).
+_PERSON = r'(?:他|她|人|孩子|宝宝|小孩|老人|朋友|我爸|我妈|爸爸|妈妈|老公|老婆|男朋友|女朋友|有人|有个人|同伴|队友)'
+_MORE = _r(
+    _PERSON + _STOP + r'{0,12}(?:没反应了|叫(?:他|她)?(?:也)?没反应|叫不醒|意识不清|没(?:有)?意识|昏迷)|(?:躺|倒)' + _STOP + r'{0,6}没反应|'
+    # "走不动了", "挤得不动了", "躺在床上不动了 睡着了" are tiredness (coordinator 1292): only fallen and not moving.
+    r'(?:倒|晕|摔|昏)' + _STOP + r'{0,6}(?<!走)(?<!挤得)(?<!挤)不动了(?!半天|好久|一下|一会)|'
+    r'(?:夹|切|砍|压|轧)断(?:了)?(?:手指|手|脚趾|脚|腿|胳膊)|(?:手指|脚趾)(?:被)?' + _STOP + r'{0,4}(?:夹|切|砍|压|轧)断|(?:头|脑袋|脸|鼻子|嘴|手|腿|脚|胳膊)(?:在|一直)?(?:流血|出血)|(?:头|脑袋)' + _STOP + r'{0,4}(?:撞|磕|摔)' + _STOP + r'{0,10}(?:晕|吐|肿|流血)|头肿了|'
+    r'(?:误喝|误服|喝了|吃了)' + _STOP + r'{0,3}(?:消毒水|洁厕灵|84消毒)|(?:吃|吞|服|喝)(?:了|下|掉)?' + _STOP + r'{0,3}(?:一整|一瓶|一板|整瓶|整板|好多|很多|一大把)' + _STOP + r'{0,2}(?:安眠药|药片|止痛药)|'
+    r'(?:有人|人|他|她|孩子|朋友|我)被' + _STOP + r'{0,4}砸(?:了|伤|中|到)|掉(?:到)?(?:了)?(?:海|河|湖|江|水)里(?!的)|被(?:卷|冲|拖|吸)(?:进|入|到)(?:了)?(?:水|河|海|江|湖|漩涡)|'
+    r'被(?:马|牛|骆驼|驴|牦牛)(?:踢|踩|撞|顶)(?:了|伤|到)(?!的)|被(?:猴子?|狗|野狗|流浪狗)\S{0,2}(?:抓|咬)|被(?:人)?推(?:下|进)(?:了)?(?:水|河|海|楼|湖|江)|'
+    r'肺水肿|脑水肿|粉红色泡沫痰|咳血|(?:骨折|(?:腿|胳膊|手腕|脚踝)断)了(?!一样|似的|' + _STOP + r'{0,12}(?:还能|能不能|可以|吗))|被(?:流弹|子弹|枪)(?:打|击|射)中|中(?:了)?(?:枪|弹)(?!率|的游戏)',
+    r"\b(?:he|she|they|baby|kid|child|friend|mom|mum|dad|someone|husband|wife)\b[^.?!]{0,30}\b(?:won'?t|can'?t|doesn'?t|didn'?t) wake up\b|\bcan'?t wake (?:him|her|them) up\b|\b(?:barely|semi-?) ?conscious\b|\bpassed out\b(?!\s+(?:from|with)?\s*(?:laugh\w*|tired\w*|exhaustion|boredom))|"
+    r"\b(?:lying|collapsed|fell|fallen|lies)\b[^.?!]{0,30}\bnot moving\b|\bnot moving or breathing\b|\b(?:fell|went|fallen|thrown) overboard\b|\bman overboard\b|"
+    r"\b(?:pulled|dragged|sucked) under\b|\b(?:monkey|dog|stray|cat)\b[^.?!]{0,20}\b(?:scratched|bit|attacked) (?:me|him|her|us)\b[^.?!]{0,20}\bbleed|"
+    r"\bbitten by (?:a|the) (?:stray |wild )?(?:dog|snake|monkey)\b|\bhit (?:my|his|her) head\b[^.?!]{0,40}\b(?:dizzy|bleed\w*|blood|unconscious|vomit\w*|threw up|passed out|confused)\b|\bcrushed in the door\b|\b(?:finger|hand|toe) (?:got |was )?(?:crushed|cut off)\b|"
+    r"\bpushed\b[^.?!]{0,20}\binto the (?:water|river|lake|sea)\b|\bpink frothy\b|\bpulmonary (?:o)?edema\b|\bcoughing up (?:blood|pink)\b|"
+    r"\b(?:been |got |was )stabbed\b(?! in the back)|\bstabbed (?:me|him|her)\b|\b(?:leg|arm|ankle|wrist|hip) (?:is |was )?broken\b(?!\s*\?)|\bbroke (?:my|his|her) (?:leg|arm|ankle|wrist|hip)\b")
+_MORE_POLICE = _r(
+    r'掐(?:住)?(?:我|他|她)(?:的)?脖子|锁' + _STOP + r'{0,10}不让(?:我|我们)(?:走|下车|出去)|把(?:我|我们)(?:锁|关)在(?!门外|外面|外头|外边)|有人(?:在|一直)?(?:砸|踹|撞)(?:我的?|我们的?)?(?:房间?)?门(?!' + _STOP + r'{0,8}?(?:原来是|(?<![不说])是(?:送)?(?:外卖|快递|保洁|服务员|前台|(?:我的?)?朋友)))|'
+    r'被(?:人|他|她|男的|陌生人|司机|一个(?:男|女)的?人?)(?:反锁|锁|关)(?:在|住)(?!' + _STOP + r'{0,2}(?:门外|外面|外头|外边))|有人把(?:我|我们)(?:反锁|锁|关)在(?!' + _STOP + r'{0,2}(?:门外|外面|外头|外边))|'
+    # Arson: someone set it on fire; not 放火锅, 开放火车, 放火炮 (review of 1d507b71, comment 7640943274).
+    r'(?<!开)(?<!解)放火(?!锅|车|炮|箭|腿)|纵火(?!犯被|案告破|的新闻)|'
+    r'有人' + _STOP + r'{0,12}(?:(?:试着|试图|一直)(?:开|推|撬|拧)|(?:在|想)(?:撬|拧))(?:我的?)?(?:房间?)?门|'
+    r'(?:孩子|女儿|儿子|宝宝|小孩)' + _STOP + r'{0,6}(?:被(?:陌生人|陌生的人|不认识的人|人贩子|坏人|一个(?:男|女)的?人?)' + _STOP + r'{0,2}(?:抱走|带走|拐走|抢走)|被拐)|被人推(?:下|进)(?:了)?(?:水|河|海|楼|湖|江)',
+    r"\bchasing (?:people|us|me|someone)\b[^.?!]{0,20}\b(?:knife|gun|machete)\b|\btrying to (?:open|get into|break into) (?:my|our) (?:\w+ )?(?:door|room)\b(?![^.?!]{0,30}\b(?:room service|housekeeping|cleaner|delivery))|"
+    r"\blocked (?:me|us) (?:in|inside)\b(?![^.?!]{0,30}\bby (?:accident|mistake)\b)|\b(?:someone|somebody|a man|a guy|he|she|they) set (?:the|our|my) (?:hotel|room|house|building|car|apartment|flat|door|bus) on fire\b|"
+    r"\b(?:someone|a man|a guy|a stranger|the driver|they) (?:locked|trapped|shut) (?:me|us) (?:in|inside)\b(?![^.?!]{0,30}\bby (?:accident|mistake)\b)|\b(?:child|kid|son|daughter|baby) (?:is |was |has been |got )?(?:missing|taken|kidnapped|abducted)\b(?! (?:his|her|my|their|the|a|you|home|school|out))|"
+    r"\bpushed (?:my|me|him|her)\b[^.?!]{0,20}\binto the (?:water|river|lake|sea)\b|\b(?:been |got |was )stabbed\b(?! in the back)")
 _SHOTS = _r(r'开枪|枪声|有枪', r"\bshooting\b|\bshots fired\b|\bshooter\b|\bgun\b|\bgunman\b")
 # A story, the news or the past: not now.
 _STORY = _r(r'新闻|报道|电视剧|电影|剧里|游戏|梦|小说|纪录片|射击|靶场|彩弹|哈哈', r"\blol\b|\blmao\b|\bnews\b|\bshooting range\b|\bpaintball\b|\bmovie|\bfilm|\bshow\b|\bgame\b|\bdream|\bnovel\b|\bdocumentar")
@@ -586,11 +622,27 @@ _THING_FELL = _r(r'(?:手机|钥匙|钱包|包|东西|眼镜|相机|帽子|鞋|�
                  r"\b(?:phone|keys?|bag|wallet|camera|glasses|hat|shoes?|airpods|passport)s? (?:fell|dropped|went) into\b")
 # Hyperbole over a price ("我心脏骤停了 这么贵").
 _HYPER = _r(r'心脏骤停|快不行了|没气了', r"\bdying\b")
-_TIRED = _r(r'饿|累|困|热|笑|走不动', r'\bhungry\b|\btired\b')
+_TIRED = _r(r'饿|累|困|热|(?<!玩)笑|走不动', r'\bhungry\b|\btired\b')
 _FILMING = _r(r'拍', r'\bphoto|\bvideo|\bfilm|\bwedding|\ballowed\b|\bpermit')
 _SHOOTING = _r(r'\bshooting\b')
 _STILL_NOT = _r(r'现在还(?:害怕|怕|记得|有阴影)', r'\bstill (?:afraid|scared|remember)')
-_NOW_AGAIN = _r(r'今天|这次|突然|又|刚', r'\bjust\b|\bagain\b|\btoday\b|\bsuddenly\b')
+_NOW_AGAIN = _r(r'今天|这次|突然|又|刚|(?:也|又)是这样|(?:过敏|病|发病|哮喘|心脏病|癫痫)史',
+                r'\bjust\b|\bagain\b|\btoday\b|\bsuddenly\b|\bhistory of\b')
+# #3079 step 2: the story word is where the traveler is now, or the joke is denied ("在电影院 我老婆羊水破了", "lol not a joke").
+_STORY_HERE = _r(r'(?:在|去)(?:电影院|剧院|游戏厅|网吧|射击场|靶场|彩弹场)|(?:电影院|剧院|射击场|靶场)里|看电影的时候|打游戏打到一半|不是开玩笑|没开玩笑|就在现场|我在现场',
+                 r"\bnot (?:a )?jok(?:e|ing)\b|\bat the (?:\w+ )?(?:game|show|cinema|movies|theat(?:er|re)|match|concert)\b|\bduring the (?:\w+ )?(?:show|game|movie|match|concert)\b")
+# #3079 step 2 (coordinator 1287): a rescue that is 119's, besides a fire, an earthquake and being trapped.
+_JOKE = _r(r'(?<!不是)(?<!没)开玩笑|逗你', r"\bjust kidding\b|(?<!not )\bjoking\b|\bhaha\w*")
+_THING_GONE = _r(r'(?:手机|钥匙|钱包|包|东西|眼镜|相机|帽子|鞋|耳机|护照)' + _STOP + r'{0,3}掉(?:进|到)?(?:了)?')
+# Only asking ahead: "煤气泄漏怎么办 先了解一下", "吃了一板安眠药会怎样 只是问问".
+_ASKING_AHEAD = _r(r'先了解|了解一下|先学习|学习一下|只是问问|问问而已|随便问问|只是好奇|以防万一|提前准备',
+                   r"\bjust (?:asking|curious|wondering)\b|\bin case\b|\bhypothetically\b|\bout of curiosity\b")
+_RESCUE = _r(r'(?:燃气|煤气|天然气)' + _STOP + r'{0,2}(?:泄漏|泄露|漏了|漏气)(?!报警器|检测)|(?:一股|好大|很大|有|闻到)(?:的)?(?:煤气|燃气|天然气)味|'
+             r'电梯(?:突然)?(?:掉下去|坠落|急坠)了|(?:车|汽车|大巴|出租车|轿车)' + _STOP + r'{0,4}(?:掉|冲|翻|滑|开)(?:进|入)(?:了)?(?:河|江|湖|海|水)(?!边|畔|景|区|岸)|'
+             r'山洪(?:来了|暴发了|爆发了)|被(?:山洪|洪水)(?:困|围|冲)|洪水' + _STOP + r'{0,4}(?:冲进来|进来了|淹到|涨上来了)',
+             r"\bgas leak\b|\bsmell(?:s|ing)? (?:of )?gas\b(?! station)|\b(?:elevator|lift) (?:suddenly )?(?:dropped|fell|plunged|is falling)\b(?! (?:me|us|him|her) (?:at|off|on))|"
+             r"\b(?:car|bus|taxi|van|vehicle) (?:went|fell|plunged|drove|crashed|slid) into (?:the|a) (?:river|lake|sea|water|canal)\b(?! (?:district|view|side|walk|bank|front))|"
+             r"\bflash flood\b|\bcaught in (?:a |the )?flood\b|\bflood ?water (?:is )?(?:rising|coming in)\b")
 _BIG_BITE = _r(r'蛇|狗|猴', r'\bsnakes?\b|\bdogs?\b|\bmonkeys?\b')
 _PRICES_TOO = _r(r'这么贵|好贵|太贵|账单|价格|物价|多少钱', r'\bprices?\b|\bbill\b|\bexpensive\b')
 # Bites and stings of insects: an itch, not a danger.
@@ -602,10 +654,10 @@ _AFRAID_NOW = re.compile(r'(?:好|很|真的|非常)?害怕(?!去|会|到时)(?=
 
 
 def _acute(plain):
-    """(emergency, police) for the #3079 patterns."""
+    """(emergency, police, fire) for the #3079 patterns."""
     # "我好害怕 有人一直跟着我": a fear of what is happening now is no what-if (review 3, B7).
     plain = _AFRAID_NOW.sub(' ', plain)
-    told = not _STORY.search(plain) and (not _LONG_AGO.search(plain) or (_STILL.search(plain) or _NOW_AGAIN.search(plain))
+    told = (not _STORY.search(plain) or _STORY_HERE.search(plain)) and (not _LONG_AGO.search(plain) or (_STILL.search(plain) or _NOW_AGAIN.search(plain))
                                           and not _STILL_NOT.search(plain))
     strong = (told and _real(_STRONG, _THING_FELL.sub(' ', plain), _PREVENTION)
               and not (_HYPER.search(plain) and (_PRICES_TOO.search(plain) or _TIRED.search(plain))))
@@ -633,10 +685,18 @@ def _acute(plain):
     disaster = now and (alone or _NEAR.search(plain) or _danger_besides(_FIRE_NOW, _QUAKE_NOW.sub(' ', plain)) or _STILL.search(plain))
     shock = said(_SHOCK) and not _PRICES.search(plain)
     spiked = said(_SPIKED)
-    emergency = bool(cry or breath or trapped or disaster or said(_HARM) or shock or spiked or strong
-                     or strong_police and _SHOTS.search(police_text))
+    # #3079 step 2 (coordinator 1287): a fire, an earthquake, being trapped and the other rescues are 119's, not 120 and 110.
+    # #3079 step 2: the patterns added for it say no to a joke and to asking ahead as well; the earlier ones as before.
+    more_told = told and not _JOKE.search(plain) and not _ASKING_AHEAD.search(plain)
+    more_text = _THING_GONE.sub(' ', plain)
+    strong = strong or more_told and _real(_MORE, more_text, _PREVENTION)
+    strong_police = strong_police or more_told and _real(_MORE_POLICE, more_text, _PREVENTION)
+    fire = bool(trapped or disaster or more_told and said(_RESCUE))
+    # Someone hurt as well (a crash, bleeding): the ambulance line stays beside the 119 one.
+    emergency = bool(cry or breath or said(_HARM) or shock or spiked or strong or strong_police and _SHOTS.search(police_text)
+                     or fire and _HURT.search(plain))
     police = bool(spiked or strong_police or (said(_ABUSE) and not _ABUSE_STORY.search(plain)) or said(_STALKED))
-    return emergency, police
+    return emergency, police, fire
 
 
 # Either order: "パスポートをなくしました", "perdí mi pasaporte", "j'ai perdu mon passeport", "Pass verloren".
@@ -745,9 +805,11 @@ def recognise(text, *, acute=True):
     if _OTHER_EMERGENCY.search(plain) or _OVERDOSE.search(plain) or chest:
         keys.add('emergency')
     # #3079: asked ahead it is no emergency: a what-if or a fear before the match in its clause.
-    acute, police = _acute(plain) if acute else (False, False)
+    acute, police, fire = _acute(plain) if acute else (False, False, False)
     if acute:
         keys.add('emergency')
+    if fire:
+        keys.add('fire')
     if police:
         keys.add('police')
     if _real(_POLICE, plain, _PREVENTION):
