@@ -1,38 +1,18 @@
-# 工程协作、验证与环境准备
+# 工程协作与验证
 
-JT 已授权正式开发；以下协作约定已启用。PR #36 文档基线已合并，技术、契约与环境仍按对应任务验证，不因授权或合并推定完成。本次 CJ-DOC-36 返修仅更新文档状态。
+从 [AGENTS.md](../AGENTS.md) 的阅读顺序开始。核对当前任务和父票、最新主线、开放 PR、CI 与冻结状态。[Issue](https://github.com/JTCAO515/G2C/issues) 记录进度，[规划](plan/issue-plan.md)说明依赖，[ADR](adr/README.md)记录决策。交接快照里的旧分工或旧授权不能替代当前指派。
 
 ## 角色与写权
 
-> **2026-10-27 起由 [ADR-0004](adr/0004-delivery-flow-and-repo-hygiene.md) 收敛（accepted）：** 交接源改为仓库内 [docs/handoff.json](handoff.json) / [HANDOFF.md](../HANDOFF.md)；一个 PR 对应一个 Issue 切片，CI 绿 + 一次独立 Review 即合并，trunk-based，不再经 integration 分支中转。合并与审查条件随后由 [ADR-0007](adr/0007-issue-closure-workflow.md) 改为审查分级与关票流程。下文角色表保留为历史协作记录，与 ADR-0004 / ADR-0007 冲突处以后者为准。
+**任务写清预期结果、允许改动的范围、必须保留的行为和验收证据。** 按[子票模板](../.github/ISSUE_TEMPLATE/slice.md)列出 2–6 个可核对的验收项，标明证据级别。实现方法由执行者根据仓库现状选择，优先复用已有模块和验证入口。
 
-职责链：**JT → Dots → 唯一 Main → 常驻 Testing / Review / Publish + 独立执行子线程**。所有新线程必须归 Codex **CJ Agent** 项目，不能在旧 VP 项目研发。
+- 从最新 `origin/main` 建独立分支，只改获分配的文件，保留他人的在途工作。开 PR 前按 [ADR-0007 §2](adr/0007-issue-closure-workflow.md) 逐一核对开放 PR 的变更文件，遵守共享文件与[互斥范围](../.github/scripts/pr_overlap.py)。有依赖的 PR 按依赖顺序合并。
+- 新功能默认关。遇到跨线写权冲突，或需要调整既有测试断言、开关默认值，先报总控。不得为通过检查删除、跳过或放宽测试。一般阻塞写明受阻的验收项、证据与解除条件，继续已授权且不受影响的部分。
+- 改 `AGENTS.md`、ADR、放宽门禁、变更已应用迁移或冻结契约，以及超出[授权清单](authorizations/)的外部操作，按仓库停点交总控转 JT 决定。写清拟做动作、影响、建议与完成条件。账号权限、费用、真实数据删除、生产和对外发布都要核实具体授权。收到 STOP 后停止新动作，通知相关负责人，只做安全收尾与只读核对，等明确恢复指令。
 
-唯一 Main 为 `01a15e24-928b-7540-97a4-14b52e6ee995`；原本机 HANDOFF（`<local>/Documents/Codex/2026-10-21/task-5/HANDOFF.md`）已由仓库内 HANDOFF.md 取代，仅作历史。原 Main `01a15e22-5fca-729b-9db0-045c4eef70f4` 已中断，不恢复、不派工。现有常驻 Review `01a15e23-aac4-7c81-9a9d-1f0bc02aa775`、Testing `01a15e23-c4ac-7131-b216-be0ecef5bb72`、Publish `01a15e23-dd2c-7050-b519-19f57a469a63`；后续运行状态读 HANDOFF，不在此复制队列。
+例如，修复行程确认超时，验收要能证明断网重启后按原操作查回结果、只写一次、其他账号读不到。具体如何组织代码和复现故障由执行者决定。
 
-| 角色 | 职责 |
-|---|---|
-| JT / Dots | JT 决定方向与授权；Dots 对齐目标、范围、优先级/验收并汇报 |
-| Main | 只拆分、排序、派工、协调依赖/owner、维护唯一 HANDOFF 并汇总证据；不开发、诊断修复、独立审阅、执行测试或发布 |
-| Testing | 独立制定受影响验证计划、执行回归/真实链路，报告缺口；不改源码后自验 |
-| Review | 固定 base/head/diff 独立审查，失败回原 owner，修复后定向复审；不能自批 |
-| Publish | 共享集成线单 writer，串行集成、适用 CI、按保护规则合并/读回；只有另行授权才部署/发布 |
-| 执行子线程 | 明确任务、独占分支/工作树与责任文件，完成实现/诊断/自测；不成为第二 Main |
-
-独立任务由 Main 在授权范围新建执行子线程；同任务返修、恢复与重试回原线程。常驻职责按候选/变化/失败事件处理队列，无工作等待；不靠循环轮询维持“活跃”。本次不创建线程，也不把此文档作者自称独立 Review。
-
-最小任务包只需：目标/排除、Issue/规格、唯一 owner 与线程、精确 base、输出/候选 head、文件/资源写权、所需契约版本、验收、允许动作/停止条件。Main 维护上述唯一 HANDOFF，不另建镜像运行状态库。共享文件单 writer，既有 dirty 和失败证据保留；换人先保全、核在途动作并释放写权。
-
-模型是**项目偏好**：Dots/Main `gpt-6-astra` medium；Testing/Publish/常驻默认 `gpt-6.1-sol` medium；Review `gpt-6.1-sol` high；执行默认 `gpt-6.1-sol` medium，按内容选 `gpt-6-luna` medium、`gpt-6.1-sol` high 或 Astra。当前 Main requested Astra/medium，Review requested Sol6.1/high，Testing/Publish requested Sol6.1/medium；Main 与三角色的 effective 均为 **UNKNOWN**。官方目录存在相应组合不代表配置生效；目的 host 的 requested/接受回执/current effective 分开记录，不用显示名或 prompt 冒配置成功。
-
-## 后续开工顺序
-
-1. JT 正式开发授权与唯一 Main/三常驻职责已明确；各任务核 CJ Agent 项目归属、仓库/权限、既有成果和具体写权后接续。当前仍不授权付费调用、云资源、权限/凭据变更、外联、公开发布或删除旧数据，先交具体需求再按范围取得授权。
-2. 按 [CJ-005](https://github.com/JTCAO515/G2C/issues/5) 的 H/C/I 图组织前沿。先建立 C0 最小统一契约、owner/共享写权；消费所需固定版本/正负样例后并行，不等待无关上游整票关闭。未决字段只阻使用它的部分。
-3. CJ-002/003/004 在各自获准边界验证 Agent/记忆/iOS 候选；基础工程不提前绑定未验证组件。CJ-005 分清 C0 契约、C1 干净最小 iOS→API、C2 获准隔离 Auth/数据/HTTPS 真实联通；mock 不等于 C1/C2。
-4. 模块实现与测试、最早真实闭环、完整记忆、真实集成与真机增量推进。验证/发布准备可提前准备；最终关闭按 I 图与全部适用验收，不只数原生 blocker。无原生 blocker 不等于 ready 或获准开发。
-
-H 是整票起工/完整验证的原生硬门槛；C 是固定契约后可并行；I 是关闭前真实集成前置。r3 为 35 票、7 票有 blocker / 13 条 H 边、86 条 I 边另有收费条件边；完整矩阵只保留在 Issue #5。技术验证不阻无关布局/契约工作，但不能用 mock 关闭真实集成。
+写法参考 OpenAI 的 [Codex 目标与验证](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex) 和 [GPT-6.3 提示建议](https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices)。票据、权限与门禁由本仓库规定。
 
 ## 信任边界
 
@@ -50,43 +30,24 @@ H 是整票起工/完整验证的原生硬门槛；C 是固定契约后可并行
 
 ## 测试与交付证据
 
-| 层 | 能证明的范围 | 主要责任与重点 |
-|---|---|---|
-| mock / 契约 | 固定版本正常/负例、消费者隔离行为 | owner；无真实写出口，不冒真实服务 |
-| 模块 / 领域 | 该候选逻辑、事务/并发与约束 | 执行 owner 必要自测；确认/幂等/局部保护/撤回反例 |
-| Review / Testing | 固定 head 的独立审查及受影响回归 | 角色分别报告，不自批，不降低断言凑绿 |
-| CI / 合并 | 适用检查与准确 merged head | Publish 遵守实时保护规则，不强推/绕过；合并不代表部署 |
-| 真实服务 / 数据 | 真账号、真实库、provider、重启/恢复/清理 | Testing；跨用户拒绝、费用未知、旧任务晚到、备份防复活 |
-| 真机 / 产品 | 真实设备、中英核心旅程与完整记忆、网络/可用性 | CJ-025/026/028；最终真机验收不能由模拟器代替 |
+按受影响的行为选择[本地检查](../README.md#本地检查)和专项验收。契约、迁移、鉴权、签名、计量与数据删除等高风险变更，逐项覆盖 [ADR-0007 §3](adr/0007-issue-closure-workflow.md) 的追加检查。保留跨账号拒绝、重启恢复、旧任务晚到与备份恢复后数据不复活等相关反例。严重事实错误、隔离、确认或撤回失效不能用平均分抵消。
 
-每项证据带候选 head、环境/配置、范围、步骤与产物指针，使用 PASS / FAIL / UNRUN / UNKNOWN；不适用可用 SKIP 并说明。新变更只补受影响检查；共享契约/迁移/权限使旧证据失效时扩大相关验证。严重事实编造、隔离/正式写入/撤回失效独立阻断，不被平均质量分抵消。质量、延迟分位数、成本/限额与目标网络口径由 CJ-001/028 明确；当前无性能或费用实测。
-
-所有未知写入先只读查原动作/目标再决定重试；被平台拒绝不换路径、身份或工具绕过。STOP 时停止新动作、传播到各 owner、仅安全收尾/只读核对，未知项保留 UNKNOWN，恢复需明确指令。
-
-## 环境变量名与准备
-
-以下仅为**拟议配置名**，不是已实现代码需要的变量，也不是第三方 SDK 官方变量保证。CJ-005 与领域 owner 初始化时确定最终命名/校验并生成无秘密样例。这里不填任何 key、token、地址或默认生产值。
-
-| 拟议名称 | 所属与用途 | 暴露边界 |
-|---|---|---|
-| `CJ_ENV`、`CJ_API_BASE_URL` | 环境身份、App 测试 API 地址 | 可公开配置；缺失就失败，不回落旧生产 |
-| `SUPABASE_URL`、`SUPABASE_PUBLISHABLE_KEY` | 候选 Auth 项目地址/公开客户端标识 | 最终采用 SDK 后核名称；公开 key 不代表业务权限 |
-| `CJ_DATABASE_URL` | 新业务数据库连接 | 服务端秘密，绝不入 App/日志/仓库 |
-| `CJ_AUTH_ISSUER`、`CJ_AUTH_AUDIENCE` | 服务端身份验证预期 | 公开元数据；验证方式与缓存策略待 AUTH 固定 |
-| `CJ_MODEL_API_BASE_URL`、`CJ_MODEL_ID`、`CJ_MODEL_API_KEY` | 单主模型端点/ID/凭据 | API key 仅服务端，真实 ID/地域由 CJ-002 核验 |
-| `CJ_GAODE_API_KEY`、`CJ_FACT_PROVIDER_API_KEY` | 地点/路线、实际选中事实来源凭据 | 服务端秘密；来源未选不用虚构 key；iOS 地图 SDK 如需独立标识另行登记 |
-| `CJ_WORKFLOW_DATABASE_URL`、`CJ_MEMORY_STORAGE_PATH` | 候选持久执行与内部记忆存储 | 服务端；非临时盘，实际要求待 CJ-002/003 验证 |
-| `CJ_RUN_MAX_SECONDS`、`CJ_USER_USAGE_LIMIT` | 运行上限与用量准入 | 服务端；数值/计量单位待预算和 USAGE 契约，不写猜测默认值 |
-
-不为未采用供应商创建凭据，不假定需要高权 service-role key。初始化后确认每一变量 owner、必需性、单位、环境、缺失行为和脱敏策略；实际秘密通过官方安全入口交接，不在聊天/文档/样例中填写。
-
-| 准备项 | 状态（2026-11-04 核对；PR #36 时为文档基线）/ 后续 owner（进展见 HANDOFF） |
+| 级别 | 证据能证明什么 |
 |---|---|
-| Swift/Xcode、Python、依赖管理与锁定、最低系统矩阵 | Python `requires-python >=3.12,<3.15`（`.python-version` 3.14），`uv.lock` 锁定；Swift 包各带 `Package.resolved`；CI 在 ubuntu-latest 与 macos-26 运行；真机系统矩阵归 CJ-004/#29 |
-| iOS/API 启动、构建、测试、lint、生成客户端命令 | `scripts/test.py`、`scripts/pg_suites.py`、`scripts/check.sh`；CI 的 python、postgres（8 分片）、swift-packages、swift（唯一的 macOS job：App 构建与 Swift 包测试，原 ios-app 已并入）与 pr-lint 全部阻塞，见 README 与 backend/README.md；PR 阶段按路径跳过（只改 iOS 跳过 PG 分片、不碰 App 相关路径跳过 swift），main 推送全量运行且只验证最新提交：已开始的运行跑完，新 push 只替换排队中的较早 push（#1568）（JT 2026-11-24，#1445）；生成代码一致性（`scripts/generate.sh --check`、`ios/scripts/generate_api.py --check`）与 `scripts/check-generated-*.sh` 尚未进 CI（#521） |
-| 空库 schema / 后续迁移 / 回退检查 | 47 版有序迁移链（`backend/migrations/manifest.json`），每版有 down 与 sha256，CI 跑 up → down → up；表仍在 public schema；本地运行角色 `cj_m1_runtime`、清理角色 `cj_local_cleanup` 与逐表 ENABLE/FORCE RLS 只用于本地运行，生产角色与授权待 CJ-027/#30 |
-| 隔离 Auth/数据空间、设备可达 HTTPS、私有存储/日志登记 | 未创建；CJ-005/CJ-027 在实际授权范围内准备并验证 |
-| 主模型/地图/事实来源端点、预算与地域网络 | 未调用；对应验证票与 JT 预算决定 |
-| 测试/正式配置隔离、恢复、备份、留存/清理 | 未验证；CJ-024/027 与各域 hook 组合，缺配置不得静默连旧资源 |
+| L0 | 可重复的单测、契约检查、模拟响应或静态检查 |
+| L1 | 本地真实组合，如私有数据库配本地 API 和 FakeProvider，或指定系统的模拟器操作 |
+| L2 | 获准的真实服务调用、身份、数据与回执，注明环境、用量与未知费用 |
+| L3 | 真机、受邀内测或目标网络中的实际体验，注明设备、版本、语言与覆盖范围 |
 
-本机工程技能已读取用于规则整理，未复制旧项目治理：`dispatch-parallel-delivery`、`writing-for-agents`、`pr`；来源留在本轮 PR/交付证据。普通开发按仓库具体任务选技能，不把技能清单当环境已安装或服务已通过。
+功能票的 L0/L1 项全部通过才可关闭。只能在 L2/L3 证明的项目保留原框，按 [ADR-0007 §1](adr/0007-issue-closure-workflow.md) 标注 `→ L2 #32` 或 `→ L3 #29` 并在对应验证票回链。验证、决策和发布票沿用原验收。写入结果未知时先只读核对原动作，再决定能否重试。平台拒绝后不得换身份、路径或工具绕过。
+
+### 提交与合并
+
+- 按 [PR 模板](../.github/pull_request_template.md) 首行用 `Closes #子票号` 关联完整交付，写明精确 base/head、红线类别和逐项证据。标注环境、范围、复现入口及 PASS / FAIL / UNRUN / UNKNOWN。分段交付用 `Refs #子票号` 加 `Part n/m` 说明缺口。PR 挂所属里程碑。
+- 合并前核对精确 head 的全部适用检查与独立审查。审查者不得继承作者上下文或自批，放行评论首行写 `Review: APPROVE <40 位 head SHA>` 并附逐项结论。head 变化后复核。总控按[合并脚本](../.github/scripts/merge_pr.py)检查冻结与冲突，锁定 head 合并。禁止直推 main、强推或改写历史。
+- [CI](../.github/workflows/ci.yml) 按[路径规则](../.github/scripts/ci_paths.py)决定 PR 跑哪些任务。只有 `docs/` 与根 `HANDOFF.md` 属于 `docs_only`，根 `README.md` 和 `ios/` 下的说明都不在其中。按规则跳过的检查没有实际执行。合并后核对 main 全量 CI，取消或被替换的运行不能作为发布证据。
+- 开 PR、阻塞和合并时在子票简记 head、结果与未跑项。合并后回填验收框和 PR 链接，同步父票。交接按 [AGENTS.md](../AGENTS.md) 单独处理，修改 [JSON 源](handoff.json) 后用 `python3 -B scripts/handoff.py render` 重新生成，再用 `python3 -B scripts/handoff.py check` 校验。不要手改生成文件。
+
+## 环境与敏感信息
+
+工具版本与命令见[后端](../backend/README.md)和 [iOS](../ios/README.md)，迁移顺序看[清单](../backend/migrations/manifest.json)。按目标入口的配置读取代码确认环境、必需项和缺失行为。测试与生产隔离，缺配置不得静默连接旧资源。凭据走安全渠道，服务端秘密不进 App。仓库和 PR 不写凭据、本机绝对路径或原始旅客数据。日志、录屏与构建产物留在仓库外，仅引用[脱敏证据](evidence.md)。

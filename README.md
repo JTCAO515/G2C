@@ -1,46 +1,36 @@
 # G2C
 
-面向在华外国人（旅游、商务、在华就医协助；JT 2026-11-26 扩展，见 [ADR-0010](docs/adr/0010-local-assistant-and-scene-packs.md)）：记住已授权的事实、经历与偏好，提供有来源的旅行建议，并在持续修改中保护已经确认的安排。App 名为 **G2C**，Web 品牌为 **go2china.space**，后端为 **CJ Agent 系统**。
+G2C 是面向来华旅客的中英双语 iOS 应用。后端是 CJ Agent，网站是 [go2china.space](web/)。旅客可以问 Lio、查看和调整行程、使用在华办事工具，并在「我的」管理账号和记忆。场景覆盖旅行、商务与在华就医协助，具体服务边界见 [ADR-0010](docs/adr/0010-local-assistant-and-scene-packs.md)。
 
-**当前状态（2026-11-26）：** M0–M3 已关闭：M1 主链路闭环（模拟器 L1）、M2 记忆与行程能力、M3 数据生命周期与反馈。[M4](docs/plan/issue-plan.md) 真实环境与受邀内测进行中（85 张已关、23 张未关）：香港受邀内测环境已上线，数据/权限/故障恢复不变量 #28、中英全流程真机验收 #29、环境重建与备份恢复 #30 已关闭，高德地图替换 #398 已完成；仍未关闭的验证票是真实规划效果、目标网络、延迟与成本 #32。公开首发准备在 M5（收费方向 #6 待定）。流程按 [ADR-0007](docs/adr/0007-issue-closure-workflow.md)；里程碑与并行线见 [issue-plan](docs/plan/issue-plan.md)，当前状态与唯一下一步见 [HANDOFF.md](HANDOFF.md)（由 [docs/handoff.json](docs/handoff.json) 生成），复现见 [App README](ios/App/README.md)。
+## 从哪里开始
 
-## 已确认的产品边界
-
-- 中英同时首发；先少量受邀外国测试者内测，再准备公开首发。
-- 四 Tab 顺序：助手 / 行程 / 插件 / 记忆；账号、设置、退出与注销放在记忆内。
-- 首批完整长记忆，覆盖跨会话和不同旅行；Muse 风格布局按规格实现。
-- 插件 v1 明确占位；语音、附件、礼物/referral 是视觉入口，不据此增加后端能力。
-- 使用全新账号与数据，不继承旧账号、行程、订阅或权益；此次不迁移或删除旧数据。
-
-## 文档导航
-
-| 阅读目的 | 入口 |
+| 要做的事 | 入口 |
 |---|---|
-| 首版交付与排除项、待决事项 | [范围](docs/scope.md) |
-| 已确认与推荐的区别、决策理由 | [ADR 索引](docs/adr/README.md) |
-| 模块职责、信任与数据流 | [架构](docs/architecture.md) |
-| API、事件、版本、幂等与错误语义 | [契约设计约定](docs/contracts.md) |
-| 长记忆完整生命周期 | [记忆规格](docs/memory.md) |
-| Muse 布局与双语交互 | [UI 规格](docs/ui.md) |
-| 协作、测试、环境与后续初始化 | [工程说明](docs/engineering.md) |
-| 本轮证据、开工与后续放行清单 | [Readiness](docs/readiness.md) |
+| 在 Xcode 打开 App，区分预览、Beta 和本地验收 | [App 运行与验收](ios/App/README.md) · [Swift 包与测试](ios/README.md) |
+| 找到 Ask Lio、行程、工具和「我的」 | [CJLioUser 与 CJShell](ios/Modules/CJShell/README.md) · [页面容器](ios/Modules/CJShell/Sources/CJLioUser/LioTabContainer.swift) |
+| 启动本地 API、检查迁移 | [后端](backend/README.md) · [数据库](backend/migrations/README.md) |
+| 跟踪一条消息如何生成回复 | [Worker](scripts/run_worker.py) → [新旧链路分派](backend/cj_api/lio_harness_host.py) → [Harness 单轮处理](backend/cj_api/lio_harness/turn.py) |
+| 复核回答质量 | [多轮回归集](eval/multiturn/README.md) · [Lab](lab/README.md) · [评测与切换条件](https://github.com/JTCAO515/G2C/issues/2657) |
+| 查产品决策与接口 | [ADR 索引](docs/adr/README.md) · [架构](docs/architecture.md) · [契约约定](docs/contracts.md) · [API 定义](contracts/api/openapi.json) |
+| 认领任务、验证和提交 PR | [AGENTS.md](AGENTS.md) 的阅读顺序 · [工程协作](docs/engineering.md) · [关票规则](docs/adr/0007-issue-closure-workflow.md) |
 
-工作清单及 H/C/I 依赖的唯一入口为 [CJ-005 / GitHub #5](https://github.com/JTCAO515/G2C/issues/5)。35 项 CJ 编号与 GitHub Issue 号不同，本文不复制全量依赖图。Issue 管范围和任务依赖，ADR 管决策理由，规格管行为；变更时共同核对，冲突显式报告，不悄悄以旧讨论覆盖新确认。
+**查进度**请看 [里程碑](https://github.com/JTCAO515/G2C/milestones)、[Issue](https://github.com/JTCAO515/G2C/issues)、[开放 PR](https://github.com/JTCAO515/G2C/pulls) 和[对应提交的 CI](https://github.com/JTCAO515/G2C/actions/workflows/ci.yml)。[规划](docs/plan/issue-plan.md)与[依赖索引](https://github.com/JTCAO515/G2C/issues/5)解释任务关系，[交接快照](HANDOFF.md)帮助续作。早期的[范围](docs/scope.md)、[界面规格](docs/ui.md)和[准备清单](docs/readiness.md)保留当时的设计依据，实际入口与放行状态要按目标版本核对。
 
-## 模块与开工方式
+## 开发时要保护什么
 
-客户端展示与收集操作；CJ API 校验身份、版本和业务写入；单主 Agent 提出建议；地点/事实/求解工具提供证据；业务库保存正式状态；内部记忆组件提供受控派生检索。详见[模块边界](docs/architecture.md#模块职责)。客户端与模型均不能直接改正式旅程。
+- **正式行程由旅客确认。** Lio 提出改动，旅客确认后由服务端校验身份、归属和版本并提交。本机「想去」、对话建议和正式行程是不同状态。回执不明时先查原操作，避免重复写入。见 [ADR-0014](docs/adr/0014-journey-and-trip-ops.md)。
+- **记忆按授权使用。** 核对主体、适用范围、同意和当前状态。停用、撤回或删除后，旧会话与缓存也要遵守限制。见[记忆规格](docs/memory.md)、[数据模型](docs/adr/0015-memory-data-model.md)和[删除与同意](docs/adr/0016-memory-erasure-and-consent.md)。新账号与数据独立，不继承旧账号、行程、订阅或权益。
+- **区分代码和实际启用范围。** Lio 新链路由[开关和账号范围](backend/cj_api/lio_harness/switch.py)控制，默认关闭。未启用或新链路在计量与写入前明确不接管时，沿用原路径。已经开始的调用不能因报错而转到旧链路重做。保留授权、计量和记忆检查。[设计方案](docs/plan/build100/README.md)和本地评测都不能证明线上已切换。
 
-## 本地检查（与 CI 一致）
+## 本地检查
 
-```bash
+从仓库根目录按改动范围选用。Python 版本见 [.python-version](.python-version)，依赖由 [uv.lock](uv.lock) 锁定。非数据库套件还会用 Node.js 运行网站测试。
+
+```sh
 uv sync --locked
-uv run --locked python -B scripts/test.py        # 无数据库的全部套件
-uv run --locked python -B scripts/pg_suites.py   # PostgreSQL 套件与迁移 up/down/up，需 CJ_PG_BINDIR 或 pg_config
+uv run --locked python -B scripts/test.py       # 非 PostgreSQL 检查
+uv run --locked python -B scripts/pg_suites.py  # 私有 PostgreSQL 测试集群
+python3 -B .github/scripts/swift_packages.py    # 核对 Swift 包清单，不编译
 ```
 
-后端入口与约定见 [backend/README.md](backend/README.md)，迁移见 [backend/migrations/README.md](backend/migrations/README.md)；CI（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)）全部阻塞，是唯一的“绿”。PR 阶段按改动路径跳过（JT 2026-11-24 批准，#1445；规则在 [`.github/scripts/ci_paths.py`](.github/scripts/ci_paths.py)）：只改文档的 PR 跳过重型 job；只改 `ios/`（可含文档）的 PR 跳过 8 个 PostgreSQL 分片；不碰 `ios/`、`contracts/`、`digital-assets/`、`.github/`、`.gitattributes` 的 PR 跳过 macOS job `swift`（App 模拟器构建与全部 Swift 包测试，2026-11-25 起由原 swift、ios-app 两个 job 合并而成）。被跳过的 job 显示为 skipped，满足必需检查。main push 的运行不按路径跳过，发布门禁只认 main 上全量 ci 结果；main 只验证最新提交（JT 2026-11-24 批准）：已开始的 main 运行一定跑完，新的 main push 在其后排队，并替换仍在排队的较早 push（#1568）；被替换的提交不能作发布源。历史证据已出仓，见 [docs/evidence.md](docs/evidence.md)。开发授权不包含付费调用、云资源、权限/凭据变更、外联、公开发布或删除旧数据。
-
-交接更新：先改 `docs/handoff.json`，再运行 `python3 -B scripts/handoff.py render` 和 `python3 -B scripts/handoff.py check`。检查已进入 CI 的 python job，不依赖本机技能或 npm。CI 全部 job 阻塞；合并与审查条件见 [ADR-0007](docs/adr/0007-issue-closure-workflow.md)。
-
-GitHub 当前可见性为 PUBLIC（2026-10-27 只读核实）；许可证和产品法律条款仍待定，公开不等于授予开源许可。P2 范围为北京、邮箱 OTP、最低 iOS 17。
+PostgreSQL 套件需要本机数据库工具，完整运行需准备 16 和 17，见[后端说明](backend/README.md)。Swift 单包测试和 App 构建见 [iOS 指南](ios/README.md)。合并看[精确提交的 CI 与独立审查](docs/engineering.md#测试与交付证据)。开发权限不包含发布、付费调用或删除旧数据，仓库公开可读也不等于授予开源许可。
