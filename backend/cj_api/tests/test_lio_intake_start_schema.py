@@ -175,6 +175,87 @@ class StartSchema(unittest.TestCase):
                 self.assertFalse(fixed_sources_complete(intake, fields, turns, CITY))
                 self.assertIn('哪天', ''.join(text for kind, text in events if kind == 'text_delta'))
 
+    def detail_day_case(self, messages, refs, proposed, primary):
+        value, turns = sample()
+        turns[0].text = value['city']['quote'] = '去成都玩14天'
+        value['duration_days'] = 14
+        value['field_sources']['duration_days'][0]['quote'] = '14天'
+        item, = value['extraction']['fields']['fixed_items']
+        turns[1].text = turns[1].text.replace(ZH_FIXED, primary)
+        item['source_ref']['quote'] = primary
+        turns += tuple(SimpleNamespace(text=text, question_day=date(2026, 11, 12)) for text in messages)
+        value['current_source_index'] = len(turns) - 1
+        item['detail_refs'] = [dict(source_index=index, quote=quote) for index, quote in refs]
+        for edge in ('start', 'end'):
+            item[edge]['date']['value'] = proposed
+        intake = checked(value, turns)
+        self.assertFalse(intake.fixed_detail_ambiguous)
+        fields = prepared(intake, turns)
+        return value, turns, intake, fields
+
+    def check_detail_day(self, messages, refs, expected, proposed='2026-11-14', primary=ZH_FIXED.removeprefix('第一天')):
+        value, turns, intake, fields = self.detail_day_case(messages, refs, proposed, primary)
+        execution = fixtures.NationalExecution()
+        legacy = execution.envelope(turns[-1].text, start=None, party=None)
+        published, events, _, _ = execution.run_intake(
+            legacy, turns=turns, previous=dict(authority='plan', status='needs_details'), model_output=value)
+        self.assertEqual(len(published), int(expected))
+        self.assertEqual(fixed_sources_complete(intake, fields, turns, CITY), expected)
+        if expected:
+            saved, = published[0][3].fields['fixed_items']
+            self.assertTrue(saved['locked']['value'])
+            self.assertEqual([saved[e]['date']['value'] for e in ('start', 'end')], [proposed, proposed])
+        else:
+            self.assertIn('哪天', ''.join(text for kind, text in events if kind == 'text_delta'))
+
+    def test_date_in_a_later_detail_must_be_whole_in_its_own_message(self):
+        day = '第 2 天酒店集合'
+        for message, quote, expected, proposed in (
+            ('倒数' + day, day, False, '2026-11-14'),
+            ('倒数' + day, '倒数' + day, False, '2026-11-14'),
+            (day, day, True, '2026-11-14'),
+            ('酒店集合在第十一天前，时间不变', '酒店集合在第十一天', False, '2026-11-23'),
+            ('酒店集合在第十一天', '酒店集合在第十一天', True, '2026-11-23'),
+            (day + '。倒数' + day, day, False, '2026-11-14'),
+        ):
+            with self.subTest(message=message, quote=quote):
+                self.check_detail_day([message], [(2, quote)], expected, proposed)
+
+    def test_literal_detail_date_cannot_lose_a_qualifier_at_the_source_boundary(self):
+        quote = '酒店集合在2026-11-14'
+        for message, expected in ((quote, True), (quote + '前', False)):
+            with self.subTest(message=message):
+                _, turns, intake, fields = self.detail_day_case(
+                    [message], [(2, quote)], '2026-11-14', ZH_FIXED.removeprefix('第一天'))
+                self.assertEqual(fixed_sources_complete(intake, fields, turns, CITY), expected)
+
+    def test_date_detail_bindings_do_not_borrow_context_from_another_ref(self):
+        day = '第 2 天酒店集合'
+        clock = '酒店集合09:00到10:00'
+        person = '酒店集合本人参加'
+        for messages, refs, expected in (
+            ([day, '倒数' + day], [(3, day)], False),
+            ([day, '倒数' + day], [(2, day)], False),
+            ([day, '倒数' + day], [(2, day), (3, day)], False),
+            ([day, '酒店集合在第十一天前，时间不变'], [(2, day), (3, '酒店集合')], False),
+            (['倒数' + day, day], [(2, day)], False),
+            (['倒数' + day, day], [(3, day)], True),
+            ([person, '倒数' + day], [(2, person), (3, day)], False),
+            (['倒数' + day, person], [(3, person), (2, day)], False),
+            ([day, '第3天酒店集合'], [(2, day), (3, '第3天酒店集合')], False),
+            ([day, '只有我一人，' + person], [(2, day), (3, person)], True),
+            (['时间不变，' + clock, day], [(2, clock), (3, day)], True),
+        ):
+            with self.subTest(messages=messages, refs=refs):
+                self.check_detail_day(messages, refs, expected)
+
+    def test_a_later_detail_cannot_hide_a_date_change_by_citing_only_the_participant(self):
+        quote = '酒店集合本人参加'
+        primary = '第二天' + ZH_FIXED.removeprefix('第一天')
+        for message, expected in (('第三天' + quote, False), ('参加人确认，' + quote, True)):
+            with self.subTest(message=message):
+                self.check_detail_day([message], [(2, quote)], expected, primary=primary)
+
     def test_person_answer_then_fixed_source_and_missing_timezone_compile_without_invention(self):
         for locale in ('zh','en'):
             value,turns=sample(locale,True);intake=checked(value,turns);fields=prepared(intake,turns)

@@ -493,29 +493,30 @@ _FIXED_GROUP_SCOPE=re.compile(
  r'all (?:the )?(?:travelers|travellers|participants|guests)|'
  r'my (?:friends?|companions?|partner|children|family)|'
  r'(?:with|alongside) (?:me|my|us|our))\b',re.I)
-_FIXED_SENTENCE_END=frozenset('.。!?！？;；\n')
+_FIXED_SENTENCE_END = re.compile(r'[.。!?！？;；\n]')
 
 
-def _whole_fixed_statement(description,primary,turns):
- """The exact quote must not lose a leading modifier or trailing alternative."""
- index=primary['source_index']
- original=turns[index].text
- if original.count(description)!=1:return False
- start=original.index(description)
- end=start+len(description)
- # A clock abbreviation cannot turn the middle of a statement into an edge.
- boundaries=re.sub(r'\b[ap]\.m\.',lambda match:' '*len(match[0]),original,flags=re.I)
- before=boundaries[:start].rstrip(' \t\r')
- after=boundaries[end:].lstrip(' \t\r')
- if before and before[-1] not in _FIXED_SENTENCE_END:return False
- if after and boundaries[start:end].rstrip()[-1] not in _FIXED_SENTENCE_END and after[0] not in _FIXED_SENTENCE_END:
-  return False
- return True
+def _fixed_statement(quote, original):
+    """Return the full statement surrounding one uniquely located quote."""
+    start = original.find(quote)
+    if start < 0 or original.find(quote, start + 1) >= 0:
+        return None
+    end = start + len(quote)
+    # A clock abbreviation cannot turn the middle of a statement into an edge.
+    masked = re.sub(r'\b[ap]\.m\.', lambda match: ' ' * len(match[0]), original, flags=re.I)
+    left = 0
+    for boundary in _FIXED_SENTENCE_END.finditer(masked, 0, start):
+        left = boundary.end()
+    right = end
+    if not _FIXED_SENTENCE_END.search(masked[start:end].rstrip()[-1:]):
+        stop = _FIXED_SENTENCE_END.search(masked, end)
+        right = stop.start() if stop else len(original)
+    return original[left:start].lstrip(' \t\r') + quote + original[end:right].rstrip(' \t\r')
 
 
 def _unclipped_fixed_source(description,primary,turns):
  from .lio_planning_grounding import PARTY
- if not _whole_fixed_statement(description,primary,turns):return False
+ if _fixed_statement(description, turns[primary['source_index']].text) != description:return False
  return not any(_FIXED_GROUP_SCOPE.search(turn.text) or PARTY.search(turn.text) for turn in turns)
 
 
@@ -523,6 +524,43 @@ def fixed_detail_indexes(quote,bindings):
  """Identify fixed items whose original label uniquely binds a detail quote."""
  return {index for index,(label,_)in enumerate(bindings)if label in quote
          and sum(label in primary for _,primary in bindings)==1}
+
+
+def _fixed_evidence_text(description, evidence, turns, first):
+    """Bind the date to its own source before combining separate event details."""
+    from .lio_calendar_ordinals import absolute_fixed_days, mentions_day
+    from .lio_planning_grounding import ISO
+
+    def has_date(text, use_ordinal):
+        return (use_ordinal and mentions_day(text)) or re.search(ISO, text) is not None
+
+    primary = next((ref for ref in evidence if description in ref['quote']), None)
+    if primary is None:
+        raise InvalidInput('unbound fixed arrangement')
+    parts = []
+    dated = False
+    for ref in evidence:
+        text = description if ref is primary else ref['quote']
+        index = ref['source_index']
+        original = turns[index].text
+        # Undated plans take their ordinal only from the primary declaration.
+        # A later request to fill another day does not date this appointment.
+        use_ordinal = first is not None or ref is primary
+        quoted_date = has_date(text, use_ordinal)
+        if quoted_date or has_date(original, use_ordinal):
+            statement = _fixed_statement(text, original)
+            if statement is None:
+                raise InvalidInput('ambiguous fixed date source')
+            if statement != text and (quoted_date or has_date(statement, use_ordinal)):
+                raise InvalidInput('clipped fixed date source')
+        if quoted_date:
+            if dated or any(text in later.text for later in turns[index + 1:]):
+                raise InvalidInput('competing fixed date sources')
+            dated = True
+            if first is not None:
+                text = absolute_fixed_days(text, first)
+        parts.append(text)
+    return '\n'.join(parts)
 
 
 def fixed_sources_complete(intake,fields,turns,city_reference,*,ordinal_days=None,rich_phrases=False,
@@ -534,7 +572,7 @@ def fixed_sources_complete(intake,fields,turns,city_reference,*,ordinal_days=Non
  narrow an unsourced group label to the traveler after validating the entire
  original fixed event. Unverifiable commitments still require clarification.
  """
- from .lio_calendar_ordinals import absolute_fixed_days, fixed_ordinals, mentions_day
+ from .lio_calendar_ordinals import fixed_ordinals
  from .lio_planning_grounding import RANGE,ISO,_fixed_item
  if check_coverage and not fixed_declarations_complete(fields,turns,rich_phrases=rich_phrases):return False
  fixed_declaration=_fixed_declaration(rich_phrases)
@@ -548,19 +586,13 @@ def fixed_sources_complete(intake,fields,turns,city_reference,*,ordinal_days=Non
   evidence=intake.sources.get('fixed_items.'+str(index),intake.sources.get('fixed_items',[]))
   description=item['description']
   if not any(description in turn.text for turn in turns) or fixed_declaration.search(description) is None:return False
-  if mentions_day(description) and not any(
-      _whole_fixed_statement(description,ref,turns) for ref in evidence if description in ref['quote']):
-   return False
   if intake.start_date is not None and sum(1 for _ in RANGE.finditer(re.sub(ISO,' ',description)))>1:return False
-  details='\n'.join(ref['quote'] for ref in evidence if description not in ref['quote'])
-  comparison=description+'\n'+details
+  try:comparison=_fixed_evidence_text(description,evidence,turns,first)
+  except InvalidInput:return False
   # A final instruction on wording is not a negation of the earlier meetup.
   comparison=re.sub(r'(?<=[，。；])不要声称已有预约[。！]?\s*\Z','',comparison)
   if first is None and ordinal_days is not None:
    try:fixed_ordinals(description,ordinal_days)
-   except InvalidInput:return False
-  if first is not None:
-   try:comparison=absolute_fixed_days(comparison,first)
    except InvalidInput:return False
   personal=re.search(r'本人|我参加|我(?=\s*(?:[0-9]|要|需|将|会|在))|\bI (?:have|need|must|am)\b',description,re.I)
   collective=re.search(r'全体|大家|我们|\b(?:for our party|for everyone|both of us|all of us)\b',description,re.I)
