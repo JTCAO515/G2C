@@ -55,6 +55,7 @@ final class LioReminderBoard {
     private var segment: String?
     private var currentTrip: LioTravelProfile.Trip?
     private var recordsTrip: LioTravelProfile.Trip?
+    @ObservationIgnored private var missingDetails = Set<String>()
     /// An outage keeps the last good response, but only its own trip and version can use it.
     private var currentRecords: [LioReminderTrigger] {
         recordsTrip != nil && recordsTrip == currentTrip ? records : []
@@ -82,27 +83,31 @@ final class LioReminderBoard {
         let profile: LioTravelProfile
         let language: LioLanguage
         var readTrip: (@MainActor () -> LioTravelProfile.Trip?)?
+        var missingDetails: Set<String> = []
     }
 
     /// Asks for a read. One read runs at a time, in a task the board owns; a request that comes while one runs is
     /// kept (the newest wins) and read when it ends, so none is dropped.
     func request(_ request: Request) {
         // Invalidate an in-flight tap as soon as the selection changes, even if a read is still queued.
-        select(request.scope, trip: request.profile.currentTrip, client: request.client, readTrip: request.readTrip)
+        select(request.scope, trip: request.profile.currentTrip, client: request.client, readTrip: request.readTrip,
+               missingDetails: request.missingDetails)
         waiting = (request, LioBookingIntent.Refresh(center: center, scope: request.scope))
         guard running == nil else { return }
         running = Task { [weak self] in
             while let self, let (next, refresh) = self.waiting {
                 self.waiting = nil
                 await self.refresh(client: next.client, scope: next.scope, profile: next.profile,
-                                   language: next.language, readTrip: next.readTrip, bookingRefresh: refresh)
+                                   language: next.language, readTrip: next.readTrip, bookingRefresh: refresh,
+                                   missingDetails: next.missingDetails)
             }
             self?.running = nil
         }
     }
 
     private func select(_ scope: LioAttractionReminderScope, trip: LioTravelProfile.Trip?, client: LioTripReminderClient,
-                        readTrip: (@MainActor () -> LioTravelProfile.Trip?)?) {
+                        readTrip: (@MainActor () -> LioTravelProfile.Trip?)?, missingDetails: Set<String>) {
+        self.missingDetails = missingDetails
         currentClient = client
         self.readTrip = readTrip
         if currentTrip != trip || segment != scope.segment { outcomes.removeAll() }
@@ -136,10 +141,12 @@ final class LioReminderBoard {
     func refresh(client: LioTripReminderClient, scope: LioAttractionReminderScope, profile: LioTravelProfile,
                  language: LioLanguage, now: Date = .now, rules: LioArrivalRules? = try? LioArrivalRules.bundled(),
                  readTrip: (@MainActor () -> LioTravelProfile.Trip?)? = nil,
-                 bookingRefresh: LioBookingIntent.Refresh? = nil) async {
+                 bookingRefresh: LioBookingIntent.Refresh? = nil, missingDetails: Set<String> = []) async {
         let refresh = bookingRefresh ?? LioBookingIntent.Refresh(center: center, scope: scope)
-        select(scope, trip: profile.currentTrip, client: client, readTrip: readTrip)
-        let isCurrent: @MainActor () -> Bool = { [self] in client.isCurrentSession && matches(scope, trip: profile.currentTrip) }
+        select(scope, trip: profile.currentTrip, client: client, readTrip: readTrip, missingDetails: missingDetails)
+        let isCurrent: @MainActor () -> Bool = { [self] in
+            client.isCurrentSession && matches(scope, trip: profile.currentTrip) && self.missingDetails == missingDetails
+        }
         guard isCurrent() else { return }
         localRecords = Self.local(profile: profile, now: now)
         let store = LioReminderSettingsStore(defaults: defaults, scope: scope)
@@ -182,7 +189,8 @@ final class LioReminderBoard {
             // The traveler can mute a kind while the read or an earlier sync is in flight.
             guard isCurrent() else { return }
             _ = try? await sync.apply(settings: store.load(), profile: profile, rules: rules, now: now,
-                                      language: language, server: input, bookingRefresh: refresh, isCurrent: isCurrent)
+                                      language: language, server: input, bookingRefresh: refresh,
+                                      missingDetails: profile.currentTrip == nil ? missingDetails : [], isCurrent: isCurrent)
             // The booking page can cancel or reset an ID between server reads. Only clear
             // outdated presence claims, never a permission error, an unknown result or a newer action.
             guard isCurrent() else { return }
@@ -532,6 +540,7 @@ struct LioReminderRefresher: View {
     let board: LioReminderBoard
     let client: LioTripReminderClient
     let language: LioLanguage
+    @Environment(\.lioMissingTripDetails) private var missingDetails
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.lioReminderScope) private var scope
     @Environment(\.lioToolServices) private var services
@@ -543,17 +552,19 @@ struct LioReminderRefresher: View {
         let active: Bool
         let wakeups: Int
         let segment: String?
+        let missingDetails: Set<String>
     }
 
     var body: some View {
         Color.clear
             .frame(width: 0, height: 0)
             .accessibilityHidden(true)
-            .task(id: Key(active: scenePhase == .active, wakeups: board.wakeups, segment: scope?.segment)) {
+            .task(id: Key(active: scenePhase == .active, wakeups: board.wakeups, segment: scope?.segment,
+                          missingDetails: missingDetails)) {
                 guard scenePhase == .active, let scope else { return }
                 let read = { @MainActor [services, nationality] in LioReminderProfile.read(services, nationality: nationality) }
                 board.request(.init(client: client, scope: scope, profile: read(), language: language,
-                                    readTrip: { read().currentTrip }))
+                                    readTrip: { read().currentTrip }, missingDetails: missingDetails))
             }
     }
 }

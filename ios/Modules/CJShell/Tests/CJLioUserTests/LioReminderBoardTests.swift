@@ -1724,3 +1724,192 @@ extension LioReminderBoardTests {
         #expect(center.inner.pending.contains(request.id) == (phase != "cancel-after-snapshot"))
     }
 }
+
+extension LioReminderBoardTests {
+    private var bookingSettings: LioReminderSettings { .init(levels: [.bookingRelease: .inAppAndNotify]) }
+    private var ledgerKey: String { "g2c.reminders.server.\(scope.segment)" }
+
+    @Test(arguments: ["sync", "other-board"])
+    func aWithdrawalFollowsTheLastCommittedTripEvenWithTheSameBookingKey(_ writer: String) async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let ledger = LioServerReminderLedger(defaults: store, scope: scope)
+        LioReminderSettingsStore(defaults: store, scope: scope).save(bookingSettings)
+        exchanges.body = reply([booking])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let original = try #require(board.records.first)
+        let id = try #require(LioServerReminderPlanner.identifier(original, scope: scope))
+        try #require(ledger.withdrawnBookings(in: ["trip-1"]) == [id] && center.inner.pending == [id])
+
+        let record = LioServerReminderTests.record(trip: "trip-2")
+        let next = try #require(LioReminderTrigger(record: record))
+        try #require(next.dedupeKey == original.dedupeKey && next.tripID != original.tripID)
+        let replacement = profile(trip: "trip-2")
+        var writes = 0
+        center.duringAdd = { key in
+            writes += 1
+            #expect(key == id && ledger.withdrawnBookings(in: ["trip-1", "trip-2"]).isEmpty)
+        }
+        if writer == "sync" {
+            let sync = LioReminderSync(center: center, scope: scope, defaults: store)
+            _ = try await sync.apply(settings: bookingSettings, profile: replacement, rules: nil, now: now,
+                                     language: .english, server: .records([next]))
+        } else {
+            let sibling = LioReminderBoard(defaults: store, center: center)
+            exchanges.body = reply([record], trip: "trip-2")
+            await sibling.refresh(client: client(exchanges), scope: scope, profile: replacement, language: .english,
+                                  now: now, rules: nil)
+        }
+        await board.refresh(client: client(exchanges), scope: scope, profile: .init(), language: .english,
+                            now: now, rules: nil, missingDetails: ["trip-1"])
+        #expect(center.inner.pending == [id] && ledger.load() == [id: original.dedupeKey])
+        #expect(ledger.withdrawnBookings(in: ["trip-2"]) == [id])
+        await board.refresh(client: client(exchanges), scope: scope, profile: .init(), language: .english,
+                            now: now, rules: nil, missingDetails: ["trip-2"])
+        #expect(writes == 1 && center.inner.pending.isEmpty && store.object(forKey: ledgerKey) == nil)
+    }
+
+    @Test(arguments: ["cold", "old-write", "invalid-proof", "sign-out", "off", "manual"])
+    func onlyAConfirmedAutomaticBookingCanBeWithdrawnAfterRestart(_ mode: String) async throws {
+        let suite = "g2c.booking-owner.\(UUID().uuidString)"
+        let store = try #require(UserDefaults(suiteName: suite))
+        defer { store.removePersistentDomain(forName: suite) }
+        let center = SharedFakeNotificationCenter()
+        let card = try #require(LioReminderTrigger(record: booking))
+        let other = LioAttractionReminderScope(account: UUID().uuidString)
+        let id = try #require(LioServerReminderPlanner.identifier(card, scope: scope))
+        let otherID = try #require(LioServerReminderPlanner.identifier(card, scope: other))
+        for owner in [scope, other] {
+            LioReminderSettingsStore(defaults: store, scope: owner).save(bookingSettings)
+            let sync = LioReminderSync(center: center, scope: owner, defaults: store)
+            _ = try await sync.apply(settings: bookingSettings, profile: profile(), rules: nil, now: now,
+                                     language: .english, server: .records([card]))
+        }
+        try #require(center.pending == [id, otherID])
+        var raw = try #require(store.dictionary(forKey: ledgerKey) as? [String: String])
+        // The pre-marker reader retained just the scoped IDs. Reproduce its exact write-back.
+        let old = raw.filter { scope.owns($0.key) }
+        #expect(old == [id: card.dedupeKey] && raw.count == 2)
+        let field = try #require(raw.keys.first { !scope.owns($0) })
+        let proof = try #require(raw[field])
+        #expect(!(field + proof).contains("trip-1") && !(field + proof).contains(account.lowercased()))
+        #expect(Data(base64Encoded: proof)?.count == 32)
+        if mode == "old-write" { store.set(old, forKey: ledgerKey) }
+        if mode == "invalid-proof" {
+            raw[field] = "invalid"
+            store.set(raw, forKey: ledgerKey)
+        }
+        let reopened = try #require(UserDefaults(suiteName: suite))
+        let ledger = LioServerReminderLedger(defaults: reopened, scope: scope)
+        let board = LioReminderBoard(defaults: reopened, center: center)
+        #expect(ledger.load() == old)
+        let scheduler = LioAttractionReminderScheduler(center: center, scope: scope, defaults: reopened)
+        let rule = try #require(card.rule)
+        let day = try #require(LioAttractionBookingRule.day(card.day))
+        let request = try #require(scheduler.request(for: rule, visit: day, now: now, language: .english))
+        if mode == "manual" { try #require(await scheduler.schedule(request) == .scheduled) }
+        if mode == "sign-out" {
+            try await Self.signOut(account, center: center, suite: suite)
+        } else if mode == "off" {
+            await LioReminderSync(center: center, scope: scope, defaults: reopened).cancel(.bookingRelease)
+        } else {
+            await board.refresh(client: client(Exchanges()), scope: scope, profile: .init(), language: .english,
+                                now: now, rules: nil, missingDetails: ["trip-1"])
+        }
+        if mode == "old-write" || mode == "invalid-proof" {
+            #expect(ledger.load() == old && center.pending == [id, otherID])
+        } else {
+            #expect(reopened.object(forKey: ledgerKey) == nil)
+            #expect(center.pending.contains(id) == (mode == "manual"))
+        }
+        if mode == "cold" {
+            try #require(await scheduler.schedule(request) == .scheduled)
+            await board.refresh(client: client(Exchanges()), scope: scope, profile: .init(), language: .english,
+                                now: now, rules: nil, missingDetails: ["trip-1"])
+            #expect(center.pending == [id, otherID] && ledger.load().isEmpty)
+        }
+        let untouched = LioServerReminderLedger(defaults: reopened, scope: other)
+        #expect(center.pending.contains(otherID) && untouched.withdrawnBookings(in: ["trip-1"]) == [otherID])
+    }
+}
+
+extension LioReminderBoardTests {
+    @Test(arguments: ["denied", "failed", "written-then-failed", "stale"])
+    func aFailedRebindCannotGiveTheWrongTripRemovalRights(_ mode: String) async throws {
+        let store = defaults(), center = InterleavingCenter()
+        let inner = center.inner
+        let ledger = LioServerReminderLedger(defaults: store, scope: scope)
+        let sync = LioReminderSync(center: center, scope: scope, defaults: store)
+        let first = try #require(LioReminderTrigger(record: booking))
+        let next = try #require(LioReminderTrigger(record: LioServerReminderTests.record(trip: "trip-2")))
+        let id = try #require(LioServerReminderPlanner.identifier(first, scope: scope))
+        _ = try await sync.apply(settings: bookingSettings, profile: profile(), rules: nil, now: now,
+                                 language: .english, server: .records([first]))
+        try #require(ledger.withdrawnBookings(in: ["trip-1"]) == [id])
+        var current = true
+        center.granted = mode != "denied"
+        center.duringAdd = { entering in
+            #expect(entering == id && ledger.withdrawnBookings(in: ["trip-1", "trip-2"]).isEmpty)
+            if mode == "stale" { current = false; return }
+            if mode == "written-then-failed" { try await inner.add(.init(id: id, fire: self.now, title: "", body: "")) }
+            throw SharedFakeNotificationCenter.AddFailed()
+        }
+        let replace = { @MainActor in
+            try await sync.apply(settings: self.bookingSettings, profile: self.profile(trip: "trip-2"), rules: nil,
+                                 now: self.now, language: .english, server: .records([next]), isCurrent: { current })
+        }
+        switch mode {
+        case "denied": #expect(try await replace() == .notAllowed)
+        case "stale": await #expect(throws: CancellationError.self) { _ = try await replace() }
+        default: await #expect(throws: SharedFakeNotificationCenter.AddFailed.self) { _ = try await replace() }
+        }
+        #expect(ledger.load() == [id: first.dedupeKey] && inner.pending == [id])
+        #expect(ledger.withdrawnBookings(in: ["trip-1"]).contains(id) == (mode == "denied"))
+        #expect(ledger.withdrawnBookings(in: ["trip-2"]).isEmpty)
+        _ = try await sync.apply(settings: bookingSettings, profile: .init(), rules: nil, now: now,
+                                 language: .english, missingDetails: ["trip-1", "trip-2"])
+        #expect(inner.pending.isEmpty == (mode == "denied"))
+        #expect(ledger.load().isEmpty == (mode == "denied"))
+    }
+
+    @Test(arguments: ["offline", "interrupted", "other-session", "session-ended", "trip-returned", "missing"])
+    func anEmptyProfileOnlyWithdrawsExplicitMissingDetailsForTheLiveSession(_ mode: String) async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let ledger = LioServerReminderLedger(defaults: store, scope: scope)
+        LioReminderSettingsStore(defaults: store, scope: scope).save(bookingSettings)
+        exchanges.body = reply([booking])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let id = try #require(center.inner.pending.first)
+        try #require(ledger.withdrawnBookings(in: ["trip-1"]) == [id])
+
+        let plans = LioServerTripPlans(placesEnabled: true)
+        let session = UUID()
+        let library = LioTripLibrary(entries: {
+            if mode == "offline" { throw URLError(.notConnectedToInternet) }
+            return [.init(tripID: "trip-1", title: "Fixture", calendar: nil, dayCount: nil, version: 3)]
+        }, record: { _ in
+            if mode == "interrupted" { throw URLError(.networkConnectionLost) }
+            return nil
+        })
+        await plans.refresh(library: library, localIDs: [], owner: mode == "other-session" ? UUID() : session)
+        let missing = plans.missingDetails(for: session)
+        #expect(missing.isEmpty == ["offline", "interrupted", "other-session"].contains(mode))
+        var active = true
+        var selected = LioTravelProfile()
+        center.duringPendingRead = {
+            if mode == "session-ended" { active = false }
+            if mode == "trip-returned" { selected = self.profile() }
+        }
+        let reader = LioTripReminderClient(baseURL: URL(string: "https://example.invalid")!,
+                                          isCurrent: { active }, bearer: { "t" }) { _ in
+            Issue.record("No profile selected, so the board must not issue a request")
+            throw URLError(.badURL)
+        }
+        await board.refresh(client: reader, scope: scope, profile: selected, language: .english, now: now, rules: nil,
+                            readTrip: { selected.currentTrip }, missingDetails: missing)
+        #expect(center.inner.pending.contains(id) == (mode != "missing"))
+        #expect(ledger.withdrawnBookings(in: ["trip-1"]).contains(id) == (mode != "missing"))
+        #expect(ledger.load().isEmpty == (mode == "missing"))
+    }
+}
