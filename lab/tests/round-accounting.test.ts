@@ -39,6 +39,66 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
       context: { model: PRODUCTION_MODEL, locale: 'en', turns: ['hello'] } };
     const settings = await getSettings();
 
+    await t.test('the China-day schedule releases rounds across all 288 slots and paces a refreshed window', async () => {
+      const { automaticSeats, roundPlan } = await import('../lib/daily-rounds.ts');
+      assert.equal(automaticSeats(418, 200, 1), 2);
+      assert.equal(automaticSeats(418, 200, 2), 1);
+      assert.equal(automaticSeats(2, 1, 3), 0);
+      assert.equal(automaticSeats(100, 200, 1), 1);
+      const due = (elapsed: number, used: number, start = 0, limit = 200) => roundPlan({ elapsed, start, used }, limit);
+      assert.equal(due(0, 0).due, 1);
+      assert.equal(due(4, 1).due, 0);
+      assert.equal(due(719, 0).due, 100);
+      assert.equal(due(1439, 0).due, 200);
+      assert.equal(due(1439, 201).remaining, 0);
+      assert.equal(due(1030, 0, 1030).due, 3);
+      assert.equal(due(1439, 199, 1030).due, 1);
+      assert.equal(due(500, 0, 0, 0).due, 0);
+    });
+
+    await t.test('refresh is date-bound, exhausted only and once per day; no score, cost or hard quota reset', async () => {
+      const { dailyWindow, refreshToday } = await import('../lib/daily-rounds.ts');
+      const { tick } = await import('../lib/engine.ts');
+      const { scoreSummary, scoreRows, TODAY_JURY } = await import('../lib/score-review.ts');
+      const { LIVE_ID } = await import('../lib/config.ts');
+      await q('begin');
+      try {
+        const { CLEAR_FAILURES_KEY } = await import('../lib/db.ts');
+        await q("update settings set value = to_jsonb((now() - interval '2 days')::text) where key = $1", [CLEAR_FAILURES_KEY]);
+        await saveSettings({ dailyRounds: 1 });
+        const { day } = await dailyWindow();
+        assert.equal(await refreshToday(day, 1), 'changed');
+        await q(`insert into rounds (id, question_id, status, data_mode, created_at)
+          select 'today-' || days, id, 'done', 'fake', ($1::date - days)::timestamp at time zone 'Asia/Shanghai'
+          from (select id from questions limit 1) first_question cross join generate_series(0, 1) as days`, [day]);
+        await q(`insert into answers (id, round_id, contestant_id, blind_label, transcript, final_text, composite)
+          select id, id, $1, 'A', '[]', 'body', 80 from rounds`, [LIVE_ID]);
+        await q(`insert into answer_scores (answer_id, judge_model, overall, dims)
+          select id, judge, 80, '{"task":3,"accuracy":3,"format":3,"reading":3,"concrete":3,"followup":3}'
+          from answers cross join unnest($1::text[]) as judge`, [settings.judges]);
+        await q(`insert into usage (day, model, calls, input_tokens) values ($1, $2, 5, 100)`, [day, PRODUCTION_MODEL]);
+        assert.equal((await dailyWindow()).used, 1);
+        assert.match((await tick()).skipped ?? '', /用完/);
+        assert.equal(await refreshToday('2020-01-01', 1), 'changed');
+        assert.equal(await refreshToday(day, 2), 'changed');
+        assert.equal(await refreshToday(day, 1), 'done');
+        assert.equal(await refreshToday(day, 1), 'changed');
+        const window = await dailyWindow();
+        assert.deepEqual([window.used, window.started, window.completed, window.refreshed], [0, 1, 1, true]);
+        assert.equal((await getSettings()).dailyRounds, 1);
+        assert.equal((await one('select calls from usage where model = $1', [PRODUCTION_MODEL]))?.calls, 5);
+        assert.equal((await one(scoreSummary(true), ['fake']))?.replies, 1);
+        assert.equal((await one(scoreSummary(false), ['fake']))?.replies, 2);
+        assert.equal((await one(scoreSummary(true), ['real']))?.answered, 0);
+        assert.equal((await one(TODAY_JURY, ['fake']))?.rounds, 1);
+        const rows = await q(scoreRows(true, true), ['fake', '', '', 10, 0]);
+        assert.deepEqual(rows.map(row => row.round_id), ['today-0']);
+        assert.deepEqual(rows[0].judge_models, [...settings.judges].sort());
+      } finally {
+        await q('rollback');
+      }
+    });
+
     await t.test('failed and unacknowledged attempts retain their seats; eight contenders share one remaining seat', async () => {
       // An invalid historical configuration must not become an unlimited SQL reservation.
       await q("update settings set value = jsonb_set(value, '{dailyCallLimit}', to_jsonb('invalid'::text)) where key = 'main'");
