@@ -15,6 +15,7 @@ It lives outside lio_harness/ because that package keeps all its patterns in int
 """
 import bisect
 import json
+import math
 import re
 from dataclasses import dataclass
 
@@ -92,7 +93,8 @@ def _number(text):
         return None
     text = text.replace(',', '')
     if text[0].isdigit():
-        return float(text)
+        value = float(text)
+        return value if math.isfinite(value) else None
     value = _cn_number(text)
     return None if value is None else float(value)
 
@@ -167,10 +169,11 @@ def _times(text):
     return [(match, value, loose) for match, value, loose in found if value is not None]
 
 
-# A time is a fact only in a clause about when something is open, starts, runs or stops. "建议9点出发" is advice.
+# A time is a fact in a clause about opening hours, service times or a forecast. "建议9点出发" is advice.
 # A range on its own ("14:00–15:30 看展") is a plan, not opening hours: the clause must say open, close or last entry.
 _TIME_CUE = re.compile(r'开放|开门|开馆|开到|营业|关门|闭馆|闭园|停止入场|停止售票|停止检票|最晚入场|最后入场|入场时间|截止入场|'
-                       r'首班|末班|最后一班|运营时间|'
+                       r'首班|末班|最后一班|运营时间|将(?:会)?(?:下雨|下雪|转晴)|'
+                       r'\b(?:will be|expect)\s+(?:\d{1,2}:\d{2}\s+)?(?:sunny|cloudy|rainy|snowy|raining|snowing)\b|'
                        r'\b(?:open|opens|opening hours|close(?!\s+to\b)|closes|closing|closed|open until|hours are|last (?:entry|admission|train|bus|'
                        r'metro|subway)|first (?:train|bus|metro|subway))\b', _I)
 # Advice and estimates are not facts to look up: a budget, cash to carry, "about", "most museums". A budget word holds
@@ -435,7 +438,7 @@ def _key_kind(key):
 def _leaf_number(leaf):
     """A JSON value that is a number as a whole: 60, "60", "1,200". Not a time, date, phone or coordinate pair."""
     if isinstance(leaf, (int, float)):
-        return float(leaf)
+        return leaf
     text = str(leaf).strip().replace(',', '')
     return float(text) if re.fullmatch(r'-?\d+(?:\.\d+)?', text) else None
 
