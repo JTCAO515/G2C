@@ -163,11 +163,20 @@ def _followup(text):
             or text in ('明天', '后天', 'tomorrow', 'and tomorrow', 'and tonight', 'and today'))
 
 
-# A reference to the ongoing conversation or the same place can carry context for
-# a recap or a local search, without making it a weather destination.
-_CONTEXT = re.compile(r"这(?:次|段|个)(?:对话|聊天)|前面|刚才|之前说|那边|那里|那儿|附近|当地|"
-                      r"\b(?:(?:our|this|the previous) (?:chat|conversation|discussion)|earlier|"
-                      r"nearby|around here|there|that city|same place)\b")
+# A complete local follow-up has no destination slot left for an unknown place.
+# In particular, "there" in "are there ... in Foshan?" is not a location.
+_PLACE_ZH = (r'(?:的|有(?:什么|哪些|没有)?|找|推荐)?'
+             r'(?:好吃的|餐厅|饭店|美食|(?:街头|街边)?小吃|咖啡店|好玩的|景点|酒店|超市|地铁站)(?:推荐|吗|呢)?')
+_PLACE_EN = r'(?:good |local )?(?:restaurants?|cafes?|hotels?|places to (?:eat|visit)|things to do|food|shops?|museums?)'
+_LOCAL = re.compile(
+    rf'(?:推荐|找)?(?:那|这)?(?:附近|边上|周围|当地|那里|那儿|这边|那边){_PLACE_ZH}|'
+    rf'(?:(?:are there|can you recommend|what about|how about) )?(?:any |some )?{_PLACE_EN} '
+    r'(?:nearby|around here|there|in (?:that|the same) city)')
+_AFTER_CITY = re.compile(
+    rf'{_PLACE_ZH}|{_PLACE_EN}|by (?:metro|subway|bus|train|taxi)|now|today|tomorrow|'
+    r'(?:this|last|next) week|on (?:mon|tues|wednes|thurs|fri|satur|sun)day|市|呢')
+_RECAP = re.compile(r'这(?:次|段|个)(?:对话|聊天)|刚才说|之前说|'
+                    r'\b(?:our|this|the previous) (?:chat|conversation|discussion)\b')
 
 
 def _prior_turns(run, state):
@@ -188,33 +197,47 @@ def _prior_turns(run, state):
 
 
 def _place_term(text):
-    """A single affirmative mention in a general question or a referenced earlier turn."""
+    """Use the same single affirmative city and spelling check across all place intents."""
     name = city_term((text,))
-    if name is None or NEGATED.search(text) or re.search('不在|不是|不去|并非', text):
+    if name is None or NEGATED.search(text) or re.search(r'[不没未勿]|并非|\bno\b', text):
         return None
-    mentions = _CITY.findall(text)
-    if len(mentions) != 1 or _ALIASES.get(mentions[0], mentions[0]) != name:
+    mentions = list(_CITY.finditer(text))
+    if len(mentions) != 1:
         return None
-    return _lookup_term(mentions[0])
+    mention, = mentions
+    if _ALIASES.get(mention[0], mention[0]) != name:
+        return None
+    # A recognized origin or a city in a previous clause does not identify an
+    # unrecognized destination. Accept a locative, not the last dictionary hit.
+    before, after = text[:mention.start()].strip(), text[mention.end():].strip(' ,，。.')
+    if before and not re.search(r'(?:在|到|去|关于|推荐|找|\b(?:in|at|to|near|around|about))$', before):
+        return None
+    if after and not (_LOCAL.fullmatch(after) or _AFTER_CITY.fullmatch(after)):
+        return None
+    return _lookup_term(mention[0])
 
 
-def _place_destination(run, text, state, intent):
-    """Keep place context independent of weather eligibility, including follow-ups ending in 呢."""
-    folded = _fold(text)
-    if intent == 'weather' or (intent == 'general' and _WEATHER.search(folded)):
-        return None
-    if _CITY.search(folded):
-        return _place_term(folded) if intent == 'general' else city_term((text,))
-    if not _CONTEXT.search(folded):
-        return None
+def _earlier_place(run, state):
     for previous in _prior_turns(run, state):
         if previous is None:
             return None
-        if _CITY.search(previous):
+        if not _LOCAL.fullmatch(previous):
             return _place_term(previous)
-        if not _CONTEXT.search(previous):
-            return None
     return state.city.name if state.city is not None else None
+
+
+def _place_destination(run, text, state, intent):
+    """Return the lookup term and whether it may be used by tools rather than only for a recap."""
+    folded = _fold(text)
+    if intent == 'weather' or (intent == 'general' and _WEATHER.search(folded)):
+        return None, False
+    if _CITY.search(folded):
+        return _place_term(folded), True
+    if _LOCAL.fullmatch(folded):
+        return _earlier_place(run, state), True
+    if _RECAP.search(folded):
+        return _earlier_place(run, state), False
+    return None, False
 
 
 def _weather_destination(run, text, state):
@@ -639,14 +662,19 @@ class HarnessDispatch:
             self._log(binding, 'declined:' + ('legacy_intent' if channel == 'legacy' else 'no_program'), route.intent.key)
             return None
         city = weather_term = None
+        city_for_tools = False
         if channel in ('model', 'fixed'):
             weather_term = _weather_destination(run, request.text, state)
-            term = weather_term or _place_destination(run, request.text, state, route.intent.key)
+            if weather_term is not None:
+                term, city_for_tools = weather_term, True
+            else:
+                term, city_for_tools = _place_destination(run, request.text, state, route.intent.key)
             city = self._city(run, term)
         # Only a city the registered lookup confirmed in this RUN counts: the tools are given that one, or none.
         state = replace(state, city=None if city is None else City(city.name, city.adcode))
         ports = Ports(state=_Loaded(state, inner), model=WorkerModel(run, profile),
-                      tools=WorkerTools(run, city, original.locale == 'zh', place_only=weather_term is None),
+                      tools=WorkerTools(run, city if city_for_tools else None, original.locale == 'zh',
+                                        place_only=weather_term is None),
                       trace=self._trace if self._trace is not None else TraceStore(binding),
                       programs=self._programs, memory_intent=self._memory_intent, shows_cards=True)
         result = handle_turn(request, ports)

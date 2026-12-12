@@ -9,6 +9,8 @@ from unittest.mock import patch
 
 import lio_harness_pg as pg
 from cj_api.lio_harness.tools import EXAMPLES
+from cj_place.gaode import Response
+from cj_place.https_transport import TransportResult
 from lio_dispatch_concurrency_pg import city_catalog, confirm_model_write, flow, reject_unmocked_connection
 from test_lio_city import node
 
@@ -26,7 +28,23 @@ CASES = (
     ('我不在北京，天津明天有雨吗？', None), ('我不在北京，天津明天下雨吗？', None),
     ('Will it be sunny in Suzhou?', None),  # same ambiguity as Weather in Suzhou, above
 )
-SUBJECTS = [f'm4-synthetic-city-{i}' for i in range(len(CASES) * 2)]
+# The model can supply a plausible but wrong code. Assert what the registered map transport
+# actually sees, independently of the city it proposes and of the eventual reply.
+PLACES = (
+    ('潮州附近有什么好吃的？', '445100', None),
+    ('Are there any restaurants in Foshan?', '440600', None),
+    ('Are there any places to visit in Foshan?', '440600', None),
+    ('我不在北京，天津附近有什么好吃的？', '120000', None),
+    ('What about restaurants in Suzhou?', '341300', None),
+    ('上海有什么好吃的呢？', '310000', '310000'),
+    ('What about restaurants in Shanghai?', '310000', '310000'),
+    ('上海有什么好吃的？', '110000', '310000'),
+    ('那附近有什么好吃的呢？', '310000', '110000'),
+    ('Any restaurants nearby?', '310000', '110000'),
+    ('我上周在北京，潮州附近有什么好吃的？', '445100', None),
+    ('I am no longer in Beijing. Any restaurants nearby?', '110000', None),
+)
+SUBJECTS = [f'm4-synthetic-city-{i}' for i in range((len(CASES) + len(PLACES)) * 2)]
 
 
 async def catalogue(key, guard, *, send_under_fence):
@@ -47,7 +65,8 @@ async def catalogue(key, guard, *, send_under_fence):
 
 @patch('asyncio.open_connection', new=reject_unmocked_connection)
 def check(api, _headers, database, auth, _subject, _scope, memory, root):
-    for index, (question, expected) in enumerate(CASES):
+    scenarios = [(text, None, code) for text, code in CASES] + list(PLACES)
+    for index, (question, model_city, expected) in enumerate(scenarios):
         for new in (False, True):
             subject = SUBJECTS[2 * index + new]
             subjects, scope = frozenset({subject}), pg.scope_for(pg.ISSUER, subject)
@@ -70,7 +89,7 @@ def check(api, _headers, database, auth, _subject, _scope, memory, root):
                     **({'conversation_id': cid} if cid else {'new_conversation': True}))))
                 assert posted.status_code == 200
                 cid = posted.json()['conversation_id']
-                codes = exercise(worker, database, scope, subject, new, text, mid, expected)
+                codes = exercise(worker, database, scope, subject, new, text, mid, expected, model_city)
             timeline = api.get('/v2/lio/timeline', headers=headers, params={'conversation_id': cid})
             assert timeline.status_code == 200
             assert {m['message_id']: m['status'] for m in timeline.json()['messages']} == {
@@ -78,26 +97,29 @@ def check(api, _headers, database, auth, _subject, _scope, memory, root):
             print('PASS', index, 'new' if new else 'old', codes, flush=True)
 
 
-def exercise(worker, database, scope, subject, new, text, mid, expected):
-    packets, weather_codes = [], []
-    ask_weather = new and mid == 'question'
+def exercise(worker, database, scope, subject, new, text, mid, expected, model_city):
+    packets, weather_codes, place_codes = [], [], []
+    ask_weather = new and mid == 'question' and model_city is None
+    ask_place = new and mid == 'question' and model_city is not None
+    name = 'weather' if model_city is None else 'place_search'
+    arguments = EXAMPLES[name] if model_city is None else dict(EXAMPLES[name], keyword='restaurant', city=model_city)
 
     async def wire(config, raw, guard, observation, *, send_under_fence=None):
         await confirm_model_write(guard, send_under_fence)
         packet = json.loads(raw)
         packets.append(packet)
         # Identical policy on both chains. The fixture's old intake returns a plain consult,
-        # so without a confirmed city its answer model is offered no weather tool.
+        # so without a confirmed city its answer model is offered neither weather nor place search.
         offered = {t['function']['name'] for t in packet.get('tools', [])}
-        call = mid == 'question' and 'weather' in offered and packet['messages'][-1]['role'] != 'tool'
+        call = mid == 'question' and name in offered and packet['messages'][-1]['role'] != 'tool'
         if 'response_format' in packet:
             assert not new
             intake = flow(text, city=None, days=None, intent='consult', questions=(), index=int(mid == 'question'))
             intake.update(version='LIO-planning-intake.8', needs_tools=False, planning_request_index=None)
             delta = dict(content=json.dumps(intake))
         elif call:
-            delta = dict(tool_calls=[dict(index=0, id='weather-test', type='function',
-                                          function=dict(name='weather', arguments=json.dumps(EXAMPLES['weather'])))])
+            delta = dict(tool_calls=[dict(index=0, id=name + '-test', type='function',
+                                          function=dict(name=name, arguments=json.dumps(arguments)))])
         else:
             delta = dict(content='I cannot confirm the forecast.' if text.isascii() else '我无法确认天气预报。')
         yield pg._M4_REQUEST_SENT
@@ -113,10 +135,18 @@ def exercise(worker, database, scope, subject, new, text, mid, expected):
         return pg.encode(dict(status='1', infocode='10000', count='1', forecasts=[
             dict(adcode=adcode, casts=[dict(date=EXAMPLES['weather']['start_date'], dayweather='rain')])]))
 
+    async def place(config, request, credentials, *, before_send, send_under_fence, **options):
+        await confirm_model_write(before_send, send_under_fence)
+        place_codes.append(request.query.city)
+        payload = pg.encode(dict(status='1', info='OK', infocode='10000', count='0', pois=[]))
+        return TransportResult('received', 'fixture', Response(
+            request.binding_digest, request.origin, request.path, 200, payload, datetime.now(timezone.utc)))
+
     old = worker.lio_planning._old
     with (patch.dict(os.environ, {pg.SWITCH: str(int(new)), pg.SUBJECTS: json.dumps([subject])}),
           patch.object(old, 'execute', wraps=old.execute) as legacy,
           patch('cj_agent.provider._m4_wire', wire), patch('cj_api.lio_city.catalog_response', catalogue),
+          patch('cj_api.real_services.fetch_candidate', place),
           patch('cj_fact.live_source._weather_exchange', weather)):
         outcome, = worker.process()
     assert outcome.status == 'completed', (text, new, outcome.status, len(packets))
@@ -125,22 +155,27 @@ def exercise(worker, database, scope, subject, new, text, mid, expected):
         _, binding, state, original_text, original = legacy.call_args.args
         assert binding.message_id == mid and state.status == 'running' and state.sequence == 1
         assert original_text.encode() == text.encode() and original.locale == ('en' if text.isascii() else 'zh')
-    assert len(packets) == 1 + int(ask_weather) + int('response_format' in packets[0]), (text, new, len(packets))
+    if ask_place:
+        assert len(packets) == 2 and 'response_format' not in packets[0]
+    else:
+        assert len(packets) == 1 + int(ask_weather) + int('response_format' in packets[0]), (text, new, len(packets))
     messages = packets[0]['messages']
     assert messages[0]['content'].startswith(pg.prompt.SYSTEM_PROMPT) == new
     assert any(m['role'] == 'user' and text in m['content'] for m in messages)
     assert weather_codes == ([expected] if ask_weather and expected else []), (text, weather_codes)
+    assert place_codes == ([expected] if ask_place and expected else []), (text, place_codes)
     with database.connect(scope) as db:
         calls = db.execute('SELECT registration_id FROM cj_run_metered_operation WHERE scope=%s AND run_id=%s',
                            (scope, outcome.run_id)).fetchall()
+    assert calls.count(('tool.place',)) == len(place_codes)
     assert calls.count(('tool.weather',)) == len(weather_codes)
     assert calls.count(('tool.lio_city.1',)) <= 1
-    if ask_weather:
+    if ask_weather or ask_place:
         assert calls.count(('tool.lio_city.1',)) == int(expected is not None or 'Suzhou' in text)
         assert packets[1]['messages'][-1]['role'] == 'tool'
         if not expected:
             assert 'No destination city is confirmed' in packets[1]['messages'][-1]['content']
-    return weather_codes
+    return weather_codes if model_city is None else place_codes
 
 
 if __name__ == '__main__':

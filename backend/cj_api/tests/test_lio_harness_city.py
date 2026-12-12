@@ -69,6 +69,53 @@ class CityBinding(unittest.TestCase):
                 assert worker.tools.resolve_city.call_args.args[2]['query'] == '上海'
                 assert [args[2].adcode for _, reg, args in worker.operations if reg == 'tool.place'] == ['310000']
 
+    def test_place_search_requires_a_unique_destination_or_a_complete_local_reference(self):
+        for question in (
+            '潮州附近有什么好吃的？', 'Are there any restaurants in Foshan?',
+            'Are there any places to visit in Foshan?', '我不在北京，天津附近有什么好吃的？',
+            'Are there any restaurants?', 'Any hotels nearby in Nanning?', '附近', 'I am not in Beijing.',
+            '我不想去北京，附近有什么好吃的？', '我已经不住在北京', 'I am no longer in Beijing.',
+            '我没在北京，附近有什么美食？', '我上周在北京，潮州附近有什么好吃的？',
+            'From Beijing to Foshan, any good restaurants nearby?', 'Beijing or Foshan for museums?',
+            '我现在在南京路，附近有什么小吃？', 'Any cafes near Beijing Road?',
+        ):
+            with self.subTest(question=question):
+                worker = Worker([[call('place_search', tools.EXAMPLES['place_search'])], 'Which city?'])
+                worker.tools.resolve_city = Mock(side_effect=resolve)
+                run(question, worker, Legacy(texts=['我上周在北京'], previous=BEIJING),
+                    locale='en' if question.isascii() else 'zh')
+                worker.tools.resolve_city.assert_not_called()
+                assert [reg for _, reg, _ in worker.operations] == ['model.tool_turn', 'model.tool_turn']
+                assert 'No destination city is confirmed.' in worker.operations[0][2].messages[-1]['content']
+
+    def test_place_search_preserves_the_ambiguous_spelling_and_does_not_choose_the_model_code(self):
+        for question in ('What about restaurants in Suzhou?', 'Any museums in Suzhou?'):
+            with self.subTest(question=question):
+                args = dict(tools.EXAMPLES['place_search'], city='341300')
+                worker = Worker([[call('place_search', args)], 'Which city?'])
+                worker.tools.resolve_city = Mock(side_effect=resolve)
+                run(question, worker, Legacy(texts=['I was in Beijing last week.']))
+                worker.tools.resolve_city.assert_called_once()
+                assert worker.tools.resolve_city.call_args.args[2] == dict(query='Suzhou', normalized_name=None, province=None)
+                assert [reg for _, reg, _ in worker.operations] == ['model.tool_turn', 'model.tool_turn']
+
+    def test_recap_is_not_a_place_request_and_an_intervening_turn_blocks_stale_history(self):
+        for question, turns, fenced in (
+            ('Can you recap our conversation?', ['I am in Shanghai'], set()),
+            ('Any restaurants nearby?', ['I am in Beijing', 'Now in Foshan'], set()),
+            ('Any restaurants nearby?', ['I am in Beijing', 'I am in Shanghai'], {'m-1'}),
+        ):
+            with self.subTest(question=question, turns=turns):
+                worker = Worker([[call('place_search', tools.EXAMPLES['place_search'])], 'Please confirm.'])
+                worker.tools.resolve_city = Mock(side_effect=resolve)
+                legacy = Legacy(texts=turns, previous=BEIJING)
+                run(question, worker, legacy, database=stored(legacy, question, fenced=fenced))
+                assert [reg for _, reg, _ in worker.operations] == ['model.tool_turn', 'model.tool_turn']
+                if fenced or len(turns) > 1:
+                    worker.tools.resolve_city.assert_not_called()
+                else:
+                    assert '310000' in worker.operations[0][2].messages[-1]['content']
+
     def test_general_turn_cannot_spend_a_place_binding_on_weather(self):
         for question in ('Tell me about Shanghai.', 'Can you recap our conversation?', '回顾一下刚才说的内容'):
             with self.subTest(question=question):
