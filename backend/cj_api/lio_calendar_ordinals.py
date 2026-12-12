@@ -48,9 +48,8 @@ _EVENT_START = re.compile(
 _EDGE = ' \t\r\n,，:：()（）'
 # A choice or another day unit anywhere in the same assertion makes the
 # ordinal insufficient, even if intervening prose is not a recognised time.
-_UNRESOLVED = re.compile(
-    rf'或|还是|日期|[{_NUMERAL}今明昨前后次隔翌另每][天日周月]|{ISO}'
-    r'|\b(?:or|days?|weeks?|months?|yesterday|today|tomorrow)\b', re.I)
+_DAY_UNIT = rf'[{_NUMERAL}今明昨前后次隔翌另每][天日周月]|\b(?:days?|weeks?|months?|yesterday|today|tomorrow)\b'
+_UNRESOLVED = re.compile(rf'或|还是|日期|{ISO}|\bor\b|{_DAY_UNIT}', re.I)
 _DAY = re.compile(
     rf'第\s*(?P<zh>{_ZH_NUMBER})\s*天(?P<relative>[后之])?'
     r'|\bday\s+(?P<number>[+-]?\d+(?:\.\d+)?)\b'
@@ -65,6 +64,11 @@ _TENS = re.compile(r'([二三四五六七八九]?)十([一二三四五六七八�
 def mentions_day(text):
     """A quote with day evidence must be checked against the complete original statement."""
     return _DAY.search(text) is not None
+
+
+def without_day_mentions(text):
+    """For detecting detached date clauses only. This grants no day or write authority."""
+    return re.sub(_DAY_UNIT, ' ', _DAY.sub(' ', text), flags=re.I)
 
 
 def _ordinal(match):

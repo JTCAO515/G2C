@@ -78,6 +78,8 @@ class Intake:
  fixed_detail_ambiguous:bool=False
  publication_hold:bool=False
  planning_request_index:int|None=None
+ # Internal item indexes only. Never added to the extraction or stored source references.
+ stale_fixed_dates:frozenset[int]=frozenset()
 
 
 class StartDateConflict(InvalidInput):
@@ -346,6 +348,7 @@ def parse(raw,turns,*,version=VERSION,current_dates=False):
  if extraction['version']!=expected_extraction or type(extraction['fields']) is not dict:
   raise InvalidInput('original NEEDS extraction required')
  ambiguous=False
+ stale_dates=frozenset()
  if canonical_start:
   from cj_agent.lio_intake_start_schema import FIXED_FIELDS
   fields=json.loads(json.dumps(extraction['fields']))
@@ -363,6 +366,8 @@ def parse(raw,turns,*,version=VERSION,current_dates=False):
    bindings.append((label,ref,details))
    item['description']=ref['quote'];primary.append(ref)
    item_sources['fixed_items.'+str(n)]=[ref,*details]
+  stale_dates=frozenset(n for n,(label,ref,details) in enumerate(bindings)
+                        if fixed_date_superseded(label,(ref,*details),turns))
   binding_labels=tuple((label,ref['quote'])for label,ref,_ in bindings)
   for n,(_,_,details) in enumerate(bindings):
    for detail in details:
@@ -402,7 +407,7 @@ def parse(raw,turns,*,version=VERSION,current_dates=False):
    else:_date_source(start['value'],sources['start_date'],turns)
    sources={**sources,'arrival.date':sources['start_date']}
  intent='discuss' if value['intent'] in ('plan','save') and NONPERSISTENT.search(turns[-1].text) else value['intent']
- return Intake(intent,value['reply'],value['needs_tools'],city,days,extraction,sources,current_request,start,ambiguous)
+ return Intake(intent,value['reply'],value['needs_tools'],city,days,extraction,sources,current_request,start,ambiguous,stale_fixed_dates=stale_dates)
 
 
 def fields_for(intake,city_reference,*,message_id,run_id,source_text):
@@ -526,6 +531,80 @@ def fixed_detail_indexes(quote,bindings):
          and sum(label in primary for _,primary in bindings)==1}
 
 
+SEPARATE_FIXED_OWNER=re.compile(
+    r'(?:我(?:的)?|我们(?:的)?)?(?:朋友|同伴|同事)(?:也有|另有)(?:一)?(?:个|场|次)?'
+    r'|(?:my|our)\s+(?:friend|companion|colleague)(?:[’\x27]s\s+(?:separate|other)'
+    r'|\s+(?:also\s+)?(?:has|have)\s+(?:another|a\s+separate))\s+',re.I)
+FIXED_OWNER_SHIFT=re.compile(r'但|不过|而|\b(?:while|although|yet)\b',re.I)
+
+_FIXED_SENTENCES = re.compile(r'[。!?！？;；\n]|\.(?=\s|$)')
+_FIXED_CLAUSES = re.compile(r'[,，]|\b(?:and|but|then)\b|然后|但是', re.I)
+_DATE_CHANGE = re.compile(r'日期|改期|另一天|隔天|\b(?:date|reschedul\w*|another day)\b', re.I)
+# Commas may separate an event from its day ("Day 3, hotel meetup") or
+# separate two activities. Only a date fragment can cross that boundary.
+_DATE_MODIFIERS = re.compile(
+    r'(?:(?:更正|改为|改在|改到|改成|移到|换到|倒数|大约|在|不是|上午|下午|晚上)'
+    r'|\b(?:correction|on|not|to|around|morning|afternoon|evening|instead)\b|[\s:：])*', re.I)
+
+
+def _date_clause(text):
+    """Return whether a clause names a date and whether it is just a date phrase."""
+    from .lio_calendar_ordinals import without_day_mentions
+    # Clocks such as 09:00-10:00 must not look like a month and day.
+    clean = re.sub(r'\d{1,2}:\d\d|\b\d{1,2}\s*-\s*\d{1,2}\s*[ap]\.?m\b', ' ', text, flags=re.I)
+    remainder = clean
+    for pattern in (LITERAL_DATE, _MONTH_DAY, _RELATIVE_DAY, _WEEK_SOURCE, _BARE_WEEK, _HOLIDAY, _DATE_CHANGE):
+        remainder = pattern.sub(' ', remainder)
+    remainder = without_day_mentions(remainder)
+    dated = clean != remainder
+    return dated, dated and _DATE_MODIFIERS.fullmatch(remainder) is not None
+
+
+def _activity_date_statement(text, label):
+    """The same named activity and a date must belong to the same assertion."""
+    def key(value):
+        return re.sub(r'[\s‐‑–—-]+', '', value.casefold())
+    label = unicodedata.normalize('NFKC', label)
+    name = key(label)
+    for sentence in _FIXED_SENTENCES.split(unicodedata.normalize('NFKC', text)):
+        clauses = [part.strip() for part in _FIXED_CLAUSES.split(sentence) if part.strip()]
+        for i, clause in enumerate(clauses):
+            if name not in key(clause):
+                continue
+            at = clause.casefold().find(label.casefold())
+            if (at >= 0 and SEPARATE_FIXED_OWNER.fullmatch(clause[:at])
+                    and not FIXED_OWNER_SHIFT.search(clause[at:])):
+                continue
+            if _date_clause(clause)[0]:
+                return True
+            if any(_date_clause(clauses[j])[1] for j in (i-1, i+1) if 0 <= j < len(clauses)):
+                return True
+    return False
+
+
+def continuous_source_start(sequences):
+    """Index of the first original with no missing messages through the current turn."""
+    return max((i for i in range(1, len(sequences)) if sequences[i] != sequences[i-1] + 1), default=0)
+
+
+def fixed_date_superseded(label, references, turns):
+    """Check the uncited remainder of the source and every later traveller original."""
+    from .lio_calendar_ordinals import mentions_day
+    from .lio_planning_grounding import ISO
+    for ref in references:
+        quote = ref['quote']
+        if not (mentions_day(quote) or re.search(ISO, quote)):
+            continue
+        index = ref['source_index']
+        original = turns[index].text
+        tail = original[original.index(quote) + len(quote):]
+        if _activity_date_statement(tail, label):
+            return True
+        if any(_activity_date_statement(turn.text, label) for turn in turns[index+1:]):
+            return True
+    return False
+
+
 def _fixed_evidence_text(description, evidence, turns, first):
     """Bind the date to its own source before combining separate event details."""
     from .lio_calendar_ordinals import absolute_fixed_days, mentions_day
@@ -551,7 +630,8 @@ def _fixed_evidence_text(description, evidence, turns, first):
             statement = _fixed_statement(text, original)
             if statement is None:
                 raise InvalidInput('ambiguous fixed date source')
-            if statement != text and (quoted_date or has_date(statement, use_ordinal)):
+            if statement != text and (quoted_date or (has_date(statement, use_ordinal)
+                    and _activity_date_statement(statement, text))):
                 raise InvalidInput('clipped fixed date source')
         if quoted_date:
             if dated or any(text in later.text for later in turns[index + 1:]):
@@ -583,6 +663,7 @@ def fixed_sources_complete(intake,fields,turns,city_reference,*,ordinal_days=Non
  party=party['value'] if party.get('state')=='known' else None
  confirmed_self=[]
  for index,item in enumerate(items):
+  if index in intake.stale_fixed_dates:return False
   evidence=intake.sources.get('fixed_items.'+str(index),intake.sources.get('fixed_items',[]))
   description=item['description']
   if not any(description in turn.text for turn in turns) or fixed_declaration.search(description) is None:return False
@@ -631,7 +712,8 @@ def split_fixed(intake,fields,turns,city_reference,*,ordinal_days=None,rich_phra
     for index,item in enumerate(all_items):
         evidence=intake.sources.get('fixed_items.'+str(index),intake.sources.get('fixed_items',[]))
         details=[ref for ref in evidence if item['description'] not in ref['quote']]
-        one=replace(intake,sources={**intake.sources,'fixed_items':[evidence[0]],'fixed_items.0':evidence})
+        one=replace(intake,stale_fixed_dates=frozenset({0}) if index in intake.stale_fixed_dates else frozenset(),
+                    sources={**intake.sources,'fixed_items':[evidence[0]],'fixed_items.0':evidence})
         single=dict(fields,fixed_items=[deepcopy(item)])
         ok=(not (intake.fixed_detail_ambiguous and details)
             and fixed_sources_complete(one,single,turns,city_reference,ordinal_days=ordinal_days,rich_phrases=rich_phrases,
@@ -656,7 +738,8 @@ def keep_fixed(intake,kept):
     if kept:sources['fixed_items']=[primary[i] for i in kept]
     for number,index in enumerate(kept):
         sources['fixed_items.'+str(number)]=intake.sources['fixed_items.'+str(index)]
-    return replace(intake,extraction=extraction,sources=sources,fixed_detail_ambiguous=False)
+    stale=frozenset(n for n,original in enumerate(kept) if original in intake.stale_fixed_dates)
+    return replace(intake,extraction=extraction,sources=sources,fixed_detail_ambiguous=False,stale_fixed_dates=stale)
 
 
 _PROJECTION_REASONS={'structured trip event required':'trip_event',

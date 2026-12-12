@@ -249,6 +249,121 @@ class StartSchema(unittest.TestCase):
             with self.subTest(messages=messages, refs=refs):
                 self.check_detail_day(messages, refs, expected)
 
+    def test_uncited_date_changes_for_the_same_meetup_block_the_old_save(self):
+        day = '第 2 天酒店集合'
+        person = '酒店集合本人参加'
+        for later, expected in (
+            ('倒数第 2 天，酒店集合', False),
+            ('酒店集合在第 3 天，不是第 2 天', False),
+            ('更正：第 3 天酒店集合。酒店集合本人参加', False),
+            ('酒店集合本人参加。更正：第 3 天酒店集合', False),
+            ('酒店集合在第3天', False),
+            ('酒店集合是第3天，时间仍为9点', False),
+            ('博物馆安排在第三天，酒店集合本人参加', True),
+            ('酒店集合本人参加，第三天去博物馆', True),
+            ('第 3 天去博物馆。酒店集合本人参加', True),
+            ('第 3 天去博物馆，酒店集合本人参加', True),
+            ('第三天在机场集合', True),
+            ('我朋友另有一场酒店集合在第三天', True),
+            ('酒店集合时间仍为09:00–10:00', True),
+            ('酒店集合由我本人参加', True),
+        ):
+            with self.subTest(later=later):
+                refs = [(2, day)]
+                if person in later:
+                    refs.append((3, person))
+                self.check_detail_day([day, later], refs, expected)
+
+    def test_corrections_survive_unrelated_turns_and_the_latest_clear_source_can_be_used(self):
+        old, new = '第 2 天酒店集合', '第 3 天酒店集合'
+        more = '继续规划'
+        self.check_detail_day([old, new, more], [(2, old)], False)
+        self.check_detail_day([old, new, more], [(3, new)], True, proposed='2026-11-15')
+        self.check_detail_day([old + '。更正：酒店集合在第3天'], [(2, old)], False)
+        self.check_detail_day(['酒店集合在第 3 天'], [], False,
+                              primary=ZH_FIXED.replace('第一天', '第二天'))
+
+    def test_calendar_corrections_after_a_plan_preview_cannot_save_a_stale_day(self):
+        day = '第 2 天酒店集合'
+        for changed in ('酒店集合改在11月15日', '酒店集合改到明天', '酒店集合日期待定', '酒店集合推迟一天',
+                        '酒店集合改到第 3 天', '酒店集合移到周五', '酒店集合，改到第三天',
+                        '更正：酒店集合改到第三天。酒店集合09:00到10:00'):
+            with self.subTest(changed=changed):
+                value, turns, intake, fields = self.detail_day_case(
+                    [day, changed], [(2, day)], '2026-11-14', ZH_FIXED.removeprefix('第一天'))
+                self.assertFalse(fixed_sources_complete(intake, fields, turns, CITY))
+                execution = fixtures.NationalExecution()
+                legacy = execution.envelope(changed, start=None, party=None)
+                published, events, _, _ = execution.run_intake(
+                    legacy, turns=turns, previous=dict(authority='plan', status='plan_preview'), model_output=value)
+                self.assertEqual(published, [])
+                self.assertIn('哪天', ''.join(text for kind, text in events if kind == 'text_delta'))
+
+    def test_partial_save_only_withholds_the_arrangement_with_a_date_conflict(self):
+        from cj_api.lio_national_intake import keep_fixed, split_fixed
+        value, turns = sample()
+        items = value['extraction']['fields']['fixed_items']
+        other = deepcopy(items[0])
+        other['item_id'] = 'airport'
+        other['label'] = '机场集合'
+        other['source_ref']['quote'] = ZH_FIXED.replace('酒店集合', '机场集合')
+        items.append(other)
+        turns[1].text += other['source_ref']['quote'] + '。'
+        turns += (SimpleNamespace(text='机场集合在第三天。酒店集合我参加。', question_day=turns[-1].question_day),)
+        value['current_source_index'] = 2
+        intake = checked(value, turns)
+        fields = prepared(intake, turns)
+        kept, pending, uncovered = split_fixed(intake, fields, turns, CITY)
+        self.assertEqual(kept, [0])
+        self.assertEqual(pending, [other['source_ref']['quote']])
+        self.assertFalse(uncovered)
+        for index in (0, 1):
+            reduced = keep_fixed(intake, [index])
+            self.assertEqual(fixed_sources_complete(reduced, prepared(reduced, turns), turns, CITY,
+                                                    check_coverage=False), index == 0)
+
+    def test_a_missing_message_after_an_older_fixed_source_blocks_save(self):
+        day = '第 2 天酒店集合'
+        value, turns, _, _ = self.detail_day_case(
+            [day, '继续规划'], [(2, day)], '2026-11-14', ZH_FIXED.removeprefix('第一天'))
+        execution = fixtures.NationalExecution()
+        legacy = execution.envelope(turns[-1].text, start=None, party=None)
+        published, events, _, _ = execution.run_intake(
+            legacy, turns=turns, previous=dict(authority='plan', status='needs_details'),
+            model_output=value, message_sequence=len(turns) + 1)
+        self.assertEqual(published, [])
+        self.assertIn('哪天', ''.join(text for kind, text in events if kind == 'text_delta'))
+
+    def test_english_meetup_corrections_are_checked_even_if_the_model_omits_them(self):
+        for message, expected in (
+            ('Correction: move the HOTEL MEETUP to day 3, not day 1.', False),
+            ('Day 3, hotel meetup.', False),
+            ('The hotel meetup will be on Friday.', False),
+            ('Day 3 is for the museum. I will attend the hotel meetup.', True),
+            ('The museum visit is on day 3, and the hotel meetup is still at 09:00.', True),
+            ('The hotel meetup is at 9:00 a.m.', True),
+            ('My friend has a separate hotel meetup on day 3.', True),
+            ('The hotel meetup time is still 9-10 am.', True),
+            ('The hotel meetup moves back two days.', False),
+            ('The hotel meetup is at 09:00-10:00.', True),
+            ('The hotel-meetup is now on day 2.', False),
+        ):
+            with self.subTest(message=message):
+                value, turns = sample('en')
+                turns += (SimpleNamespace(text=message, question_day=date(2026, 11, 12)),)
+                value['current_source_index'] = 2
+                intake = checked(value, turns)
+                fields = prepared(intake, turns)
+                execution = fixtures.NationalExecution()
+                legacy = execution.envelope(message, start=None, party=None)
+                published, events, _, _ = execution.run_intake(
+                    legacy, turns=turns, previous=dict(authority='plan', status='plan_preview'),
+                    model_output=value, locale='en')
+                self.assertEqual(len(published), int(expected))
+                self.assertEqual(fixed_sources_complete(intake, fields, turns, CITY), expected)
+                if not expected:
+                    self.assertIn('which day', ''.join(text for kind, text in events if kind == 'text_delta'))
+
     def test_a_later_detail_cannot_hide_a_date_change_by_citing_only_the_participant(self):
         quote = '酒店集合本人参加'
         primary = '第二天' + ZH_FIXED.removeprefix('第一天')

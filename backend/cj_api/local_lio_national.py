@@ -18,6 +18,7 @@ from .lio_city import CityReference,forms,_normalize
 from .lio_sourced_intake import BookingSourceUnclear
 from .lio_positive_trip import destination_query,destination_request,known_city_term,known_destination,supports
 from .lio_flow_intake import ReadOnlyPlanningData,ReadOnlyPlanningQuestion,parse_flow
+from .lio_national_intake import continuous_source_start
 from .lio_national_intake import Intake,NONPERSISTENT,fields_for,fixed_declarations_complete,fixed_sources_complete,keep_fixed,projection_reason,salvage_fixed,split_fixed,province_evidence,diagnostic_code,StartDateConflict,FixedTimezoneConflict,DateDurationConflict,DateSourceUnclear
 from .lio_planning_grounding import PlanningTurn,standalone_question,NUMBER,_number,PLAN_REQUEST,discussion_reply
 from .local_lio_planning import InvalidDiscussionAnswer,PlanningDetails,register,discuss
@@ -819,6 +820,16 @@ class NationalLioPlanning:
             return self._answer(worker,binding,state,original.locale,
                 '请说明这条补充针对哪一项固定安排，并使用该安排的名称；尚未保存。',
                 'Please name the fixed arrangement this clarification applies to; nothing has been saved.')
+        # Older anchors may precede a window gap or a masked message. Do not
+        # read behind the mask or assume that a missing correction never happened.
+        if refs and intake.extraction and intake.extraction['fields'].get('fixed_items'):
+            floor = continuous_source_start([ref['sequence'] for ref in refs] + [binding.message_sequence])
+            if floor:
+                uncertain = frozenset(
+                    i for i in range(len(intake.extraction['fields']['fixed_items']))
+                    if any(ref['source_index'] < floor for ref in intake.sources['fixed_items.' + str(i)])
+                )
+                intake = replace(intake, stale_fixed_dates=intake.stale_fixed_dates | uncertain)
         dropped_fixed=list(intake_aside)   # CJ_LIO_FIXED_PARTIAL_SAVE: fixed items set aside before or by the projection; named
         try:
             fields,checked=fields_for(intake,city,message_id=binding.message_id,run_id=binding.run_id,
