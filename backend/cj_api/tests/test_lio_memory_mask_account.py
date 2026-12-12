@@ -129,6 +129,44 @@ def refs(*messages):
     return [x.ref() for x in messages]
 
 
+class RepeatedEffects(unittest.TestCase):
+    def test_only_identical_effects_share_a_parse_and_only_within_one_read(self):
+        messages = [Message(f'm{i}', 'c1', i, at(i)) for i in range(1, 5)]
+        records = {(A, msg.mid): [given('pace'), seen(memory=True)] for msg in messages}
+        records[A, 'm3'].append(GIVEN_EFFECT + 'invalid')
+        records[A, 'm4'] = [given('museums'), given('pace')]
+        db = AccountDb(messages, items={(A, 'pace'): 'active', (A, 'museums'): 'withdrawn'}, records=records)
+        with mock.patch.object(m, 'parse_given', wraps=m.parse_given) as parse:
+            first = m.read_mask(db, binding(), refs(*messages))
+            self.assertEqual(first.withheld, {'m3', 'm4'})
+            self.assertEqual(parse.call_count, 4)
+            db.items[A, 'pace'] = 'disabled'
+            db.epoch += 1
+            self.assertFalse(m.still_current(db, binding(), first))
+            second = m.read_mask(db, binding(), refs(*messages))
+            self.assertEqual(second.withheld, {'m1', 'm2', 'm3', 'm4'})
+            self.assertEqual(parse.call_count, 8)
+
+    def test_concurrent_accounts_with_identical_effects_decide_independently(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        messages = [Message(mid, 'c1', i, at(i), scope=scope)
+                    for scope in (A, B) for i, mid in enumerate(('m1', 'm2'), 1)]
+        db = AccountDb(messages, items={(A, 'pace'): 'active', (B, 'pace'): 'withdrawn'},
+                       records={(msg.scope, msg.mid): [given('pace')] for msg in messages})
+        both_reading = Barrier(2, timeout=5)
+        parse = m.parse_given
+
+        def synchronized(value):
+            both_reading.wait()
+            return parse(value)
+
+        with mock.patch.object(m, 'parse_given', synchronized), ThreadPoolExecutor(2) as pool:
+            a, b = pool.map(lambda scope: m.read_mask(db, binding(scope), refs(*messages[:2])), (A, B))
+        self.assertEqual(a.withheld, set())
+        self.assertEqual(b.withheld, {'m1', 'm2'})
+
+
 class AcrossConversations(unittest.TestCase):
     def setUp(self):
         # c2's b1 is taken first; c1 then runs on the one timeline and its records name c2's turns.
