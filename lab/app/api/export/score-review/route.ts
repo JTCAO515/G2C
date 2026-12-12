@@ -27,7 +27,13 @@ export async function GET(request: Request) {
     q<RunComparison>(RSI_COMPARISONS, [mode, JUDGE_MODELS]),
     q(`select i.id, i.report_id, i.title, i.area, i.problem, i.change, i.target, i.test, i.expected, i.risk,
          i.decision, i.test_status, i.details->'examples' as examples, r.evidence->'review'->>'status' as review_status,
-         (select entry from jsonb_array_elements(r.evidence->'review'->'items') entry where entry->>'id' = i.id limit 1) as independent_review,
+         r.synthesizer, r.evidence->'review'->>'model' as reviewer,
+         case when r.synthesizer is null or r.evidence->'review'->>'model' is null or
+                   r.evidence->'review'->>'status' is distinct from 'reviewed' then 'unknown'
+              when r.synthesizer = r.evidence->'review'->>'model' then 'self'
+              when split_part(r.synthesizer, '/', 1) = split_part(r.evidence->'review'->>'model', '/', 1) then 'same_vendor'
+              else 'independent' end as review_kind,
+         (select entry from jsonb_array_elements(r.evidence->'review'->'items') entry where entry->>'id' = i.id limit 1) as review,
          case when i.test_result->>'data_mode' = $1 then i.test_result end as paired_result
        from harness_items i join harness_reports r on r.id = i.report_id
        where r.status = 'ready' and r.evidence->>'data_mode' = $1 and i.decision <> 'reject' and i.test_status <> 'invalid'

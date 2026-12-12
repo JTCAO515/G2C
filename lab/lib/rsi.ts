@@ -10,8 +10,7 @@ export const RSI_COMPARISONS = `with recent as (
   select * from rounds where status = 'done' and data_mode = $1 order by created_at desc, id desc limit 60
 ), matched as (
   select c.id, c.label, c.prompt_id, r.id as round_id, r.question_id, r.created_at, ${QUALITY_PAIR_SCORES},
-    (jury.tdims->>'accuracy')::float - (jury.bdims->>'accuracy')::float as accuracy_delta,
-    a.rule_checks @> '[{"redLine":true,"passed":false}]'::jsonb as violation
+    (jury.tdims->>'accuracy')::float - (jury.bdims->>'accuracy')::float as accuracy_delta
   from recent r join questions q on q.id = r.question_id and q.status = 'active'
   join answers b on b.round_id = r.id and b.contestant_id = '${LIVE_ID}'
   join contestants base on base.id = b.contestant_id and b.prompt_id = base.prompt_id
@@ -23,12 +22,15 @@ export const RSI_COMPARISONS = `with recent as (
     and ${fullJury('$2')}
 ), by_question as (
   select id, label, prompt_id, question_id, count(*) as pairs, avg(tc - bc) as gain, avg(accuracy_delta) as accuracy_delta,
-    count(*) filter (where violation) as violations, avg(tc) as quality,
+    avg(tc) as quality,
     (array_agg(round_id order by created_at desc, round_id desc))[1] as sample
   from matched where tc is not null and bc is not null group by id, label, prompt_id, question_id
 )
 select id, label, prompt_id, count(*)::int as questions, sum(pairs)::int as pairs,
-  avg(gain) as gain, avg(accuracy_delta) as accuracy_delta, sum(violations)::int as violations,
+  avg(gain) as gain, avg(accuracy_delta) as accuracy_delta,
+  (select count(*)::int from recent r join answers candidate on candidate.round_id = r.id
+   where candidate.contestant_id = by_question.id and candidate.prompt_id = by_question.prompt_id
+     and candidate.rule_checks @> '[{"redLine":true,"passed":false}]'::jsonb) as violations,
   (array_agg(sample order by quality, question_id))[1:6] as weak_rounds
 from by_question group by id, label, prompt_id order by gain desc, questions desc, id`;
 

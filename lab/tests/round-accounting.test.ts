@@ -63,6 +63,41 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
       assert.deepEqual(await one('select calls, failures from usage where model = $1', [PRODUCTION_MODEL]), { calls: 3, failures: 1 });
     });
 
+    await t.test('a missing review cannot hide a red line, but other modes and prompt versions stay isolated', async () => {
+      const { LIVE_ID } = await import('../lib/config.ts');
+      const { CONVERSATION_RUBRIC } = await import('../lib/checks.ts');
+      const { RSI_COMPARISONS, nextParent } = await import('../lib/rsi.ts');
+      await q('begin');
+      try {
+        await q(`insert into contestants (id, label, model, thinking, depth, prompt_id, grp, generation)
+          select 'candidate','test', model, thinking, depth, 'trial-version', grp, 1 from contestants where id = $1`, [LIVE_ID]);
+        await q(`insert into rounds (id, question_id, status, data_mode)
+          select 'test-' || row_number() over (), id, 'done', 'fake' from questions where status = 'active' limit 8`);
+        await q("update rounds set data_mode = 'real' where id = 'test-7'");
+        await q(`insert into answers (id, round_id, contestant_id, prompt_id, blind_label, transcript, composite, rule_rate, rule_checks, format_stats)
+          select r.id || c.id, r.id, c.id, case when r.id = 'test-8' and c.id = 'candidate' then 'stale' else c.prompt_id end,
+            'A', '[]', 90, 1, case when c.id = 'candidate' and r.id in ('test-7','test-8')
+              then '[{"redLine":true,"passed":false}]'::jsonb else '[]'::jsonb end, jsonb_build_object('rubric', $2::text)
+          from rounds r cross join contestants c where c.id in ($1,'candidate')`, [LIVE_ID, CONVERSATION_RUBRIC]);
+        await q(`insert into answer_scores (answer_id, judge_model, overall, dims)
+          select a.id, judge, 90, jsonb_build_object('accuracy', grade, 'task', grade, 'concrete', grade,
+            'reading', grade, 'format', grade, 'followup', grade)
+          from (select *, case when contestant_id = 'candidate' then 4 else 3 end grade from answers) a
+          cross join unnest($1::text[]) as judge
+          where a.id <> 'test-6candidate' or judge <> $2`, [settings.judges, settings.judges[1]]);
+        const compare = () => q<import('../lib/rsi.ts').RunComparison>(RSI_COMPARISONS, ['fake', settings.judges]);
+        assert.equal(nextParent(await compare(), 5, new Set())?.id, 'candidate');
+        await q(`update answers set rule_checks = '[{"redLine":true,"passed":false}]', composite = 30 where id = 'test-6candidate'`);
+        const rows = await compare();
+        const candidate = rows.find(row => row.id === 'candidate');
+        assert.equal(candidate?.pairs, 5);
+        assert.equal(candidate?.violations, 1);
+        assert.equal(nextParent(rows, 5, new Set())?.id, LIVE_ID);
+      } finally {
+        await q('rollback');
+      }
+    });
+
     await t.test('ten simulated rounds stay simulated across mode switches, old rows stay unknown', async () => {
       await saveSettings(settings);
       const question = await one<Question>("select * from questions where jsonb_array_length(turns) = 1 limit 1");
