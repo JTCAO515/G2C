@@ -300,3 +300,35 @@ class AdjacentExpiry(unittest.TestCase):
         both = first + last
         text = ' '.join(both[i:i + 4] for i in range(0, len(both), 4))
         self.assertTrue(id_mask(text) == '〔卡号已隐去〕')
+
+    def test_expiry_with_chinese_suffix_and_dual_checksum_in_each_message(self):
+        from cj_api.lio_memory_quote import _id_card, _luhn
+        from test_lio_harness_host import Legacy, Worker, run
+        prefix = '4' + str(65).zfill(16)
+        dual = next(prefix + str(i) for i in range(10) if _luhn(prefix + str(i)))
+        self.assertTrue(_id_card(dual))
+        for value, label in ((self.card, '〔卡号已隐去〕'), (dual, '〔证件号已隐去〕')):
+            grouped = ' '.join(value[i:i + 5] for i in range(0, len(value), 5))
+            for suffix in (' 12/29到期', ' 12/2029到期', ' 12/29', ' 12/29，后续', ' 12/2029。', ' 12/29!'):
+                with self.subTest(length=len(value), suffix=suffix):
+                    text = '卡号 ' + grouped + suffix
+                    expected = '卡号 ' + label + suffix
+                    worker = Worker(['ok'])
+                    run(text, worker, Legacy(texts=[text]), replies={'m-0': text}, mask=id_mask)
+                    self.assertEqual(len(worker.operations), 1)
+                    _, operation, request = worker.operations[0]
+                    self.assertEqual(operation, 'model.tool_turn')
+                    self.assertEqual(len(request.messages[:3]), 3)
+                    for position, message in enumerate(request.messages[:3]):
+                        self.assertTrue(message['content'] == expected, f'message {position}')
+                    self.assertTrue(id_mask(expected) == expected)
+                    with patch.dict(os.environ, {switch.PII_MASK: '0'}):
+                        self.assertTrue(id_mask(text) == text)
+
+    def test_expiry_never_truncates_a_longer_year_or_weakens_a_wider_match(self):
+        for suffix in (' 12/290到期', ' 12/20291', ' 12/２０２９５。'):
+            text = ' '.join(self.parts) + suffix
+            self.assertTrue(id_mask(text) == text)
+        # A separate, already valid card retains its label, and the wider ID still covers both month digits.
+        for shape, label in ((self.card, '〔卡号已隐去〕'), (' '.join(self.parts), '〔证件号已隐去〕')):
+            self.assertTrue(id_mask(shape + ' 06/29到期') == label + '/29到期')
