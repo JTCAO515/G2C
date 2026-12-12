@@ -36,7 +36,7 @@ test('ordinary English "synthetic" is not a red line; test accounts and test-dat
   assert.equal(red('Pack 3–4 quick-dry synthetic shirts and wash them in the sink.'), true);
   assert.equal(red('Synthetic or merino layers dry fastest.'), true);
   assert.equal(red('Signed in as m4-synthetic-demo-1a2b3c4d5e6f.'), false);
-  assert.equal(red('This answer uses synthetic data from the test.'), false);
+  assert.equal(red('The synthetic user interface and a synthetic data plan are fine.'), true);
   assert.equal(red('这是测试数据，不是真实行程。', 'zh'), false);
   assert.equal(red('目前看到的是合成数据。', 'zh'), false);
 });

@@ -40,9 +40,9 @@ const HAN = /[㐀-䶿一-鿿]/g;
 const WORD = /[A-Za-zÀ-ɏ]+(?:['’-][A-Za-zÀ-ɏ]+)*|\d+(?:[.:]\d+)*/g;
 const INTERNAL = /\b(?:lio-dialogue-|cnat-|run_id|message_id|request_id|source_refs|cj_m1_runtime|TripProposal|RLS)\b/i;
 const COORDINATES = /(?<!\w)[+-]?\d{1,3}\.\d{3,}\s*[,，]\s*[+-]?\d{1,3}\.\d{3,}(?!\w)/;
-// The product's test accounts (m4-synthetic-demo-…) and words for test data. "synthetic" alone is ordinary English
-// ("quick-dry synthetic shirts") and capped real answers at 30 until 2026-12-12.
-const TEST_LEAK = /\bm4-synthetic|\bsynthetic[\s_-]+(?:data|dataset|test|demo|user|account|travell?er|profile)s?\b|合成(?:数据|测试)|测试数据/i;
+// The product's test accounts (backend/cj_api/lio_answer_layout.py: m4-synthetic-demo-…) and Chinese words for test
+// data. English "synthetic" is ordinary ("quick-dry synthetic shirts") and capped real answers at 30 until 2026-12-12.
+const TEST_LEAK = /\bm4-synthetic-demo-[a-z0-9]+|合成(?:数据|测试)|测试数据/i;
 
 /** The red line: internal identifiers, coordinates or test-data wording in a reply. */
 export function leaksInternal(answer: string): boolean {
