@@ -1,3 +1,4 @@
+.landscape[aria-busy] ~ .scenes #views button { cursor: progress; }
 .tour-heading, .tour-arrows, .tool-link { display: flex; align-items: center; gap: 12px; }
 .tour-heading { justify-content: space-between; align-items: end; }
 .tour-arrows button, #preview-close {

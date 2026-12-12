@@ -2,6 +2,7 @@
 window.G2C = {
  "T": {
   "en": {
+   "sceneError": "Couldn’t load the photo.",
    "nav": {
     "chat": "Plan with Lio",
     "how": "App tour",
@@ -267,6 +268,7 @@ window.G2C = {
    }
   },
   "zh": {
+   "sceneError": "照片加载失败",
    "nav": {
     "chat": "和 Lio 一起规划",
     "how": "App 导览",
@@ -532,6 +534,7 @@ window.G2C = {
    }
   },
   "ru": {
+   "sceneError": "Не удалось загрузить фото.",
    "nav": {
     "chat": "Планировать с Lio",
     "how": "Обзор приложения",
@@ -797,6 +800,7 @@ window.G2C = {
    }
   },
   "es": {
+   "sceneError": "No se pudo cargar la foto.",
    "nav": {
     "chat": "Planifica con Lio",
     "how": "Ver la app",
@@ -1062,6 +1066,7 @@ window.G2C = {
    }
   },
   "fr": {
+   "sceneError": "Photo indisponible.",
    "nav": {
     "chat": "Planifier avec Lio",
     "how": "Voir l’appli",
@@ -1327,6 +1332,7 @@ window.G2C = {
    }
   },
   "ar": {
+   "sceneError": "تعذّر تحميل الصورة.",
    "nav": {
     "chat": "خطّط مع ليو",
     "how": "جولة في التطبيق",

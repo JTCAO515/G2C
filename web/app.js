@@ -239,18 +239,37 @@
     const button = el("button");
     const img = el("img");
     img.alt = "";
-    img.fetchPriority = "low";
-    img.src = `assets/travel/${id}.webp`;
+    img.src = `assets/travel/previews/${id}.webp`;
     button.append(img);
     $("#views").append(button);
-    button.addEventListener("click", () => {
-      $(".landscape").src = img.src;
-      sceneId = id;
-      renderScenes();
-    });
+    button.addEventListener("click", () => chooseScene(id));
     return button;
   });
   let sceneId = scenes[0];
+  let pendingScene = null;
+  async function chooseScene(id) {
+    const cover = $(".landscape");
+    const image = new Image();
+    pendingScene = image;
+    cover.setAttribute("aria-busy", "true");
+    $("#scene-error").hidden = true;
+    image.src = `assets/travel/${id}.webp`;
+    try {
+      await image.decode();
+      if (pendingScene !== image) return;
+      cover.src = image.src;
+      sceneId = id;
+      renderScenes();
+    } catch {
+      if (pendingScene === image) $("#scene-error").hidden = false;
+    } finally {
+      if (pendingScene === image) {
+        pendingScene = null;
+        cover.removeAttribute("aria-busy");
+      }
+    }
+  }
+
   function renderScenes() {
     scenes.forEach((id, i) => {
       const name = id === "jinshanling" ? HERO_PLACE[lang] : altText(id);

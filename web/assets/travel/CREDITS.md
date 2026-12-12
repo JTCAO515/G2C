@@ -1,6 +1,6 @@
 # Travel photos
 
-From Wikimedia Commons. Only resized and encoded as WebP. Each WebP retains the listed licence.
+From Wikimedia Commons. Only resized and encoded as WebP. Each WebP retains the listed licence. The small selector thumbnails in previews/ use the same originals and licences as the matching full-size files.
 
 | Asset | Original | WebP | Title | Author | Licence |
 |---|---|---|---|---|---|

@@ -72,7 +72,7 @@ Jotform 自身的页面在中国大陆经常打不开（Jotform 支持论坛与 
 
 ## 图片
 
-`assets/travel/` 的 27 张旅行照片来自 Wikimedia Commons，按原比例缩放并转为 WebP。长边为 2560–3840 像素。每张照片只分配给一个展示位置，封面选择器显示对应缩略图。页脚“Photo credits”列出原作和许可，换图时同步更新 `credits.html` 和 `assets/travel/CREDITS.md`。旧版 `assets/sights/` 留给旧链接和缓存，当前页面不引用。
+`assets/travel/` 的 27 张旅行照片来自 Wikimedia Commons，按原比例缩放并转为 WebP。长边为 2560–3840 像素。每张照片只分配给一个展示位置，仅封面选择器使用 previews/ 中的 240 像素缩略图，选中才下载对应高清图。页脚“Photo credits”列出原作和许可，换图时同步更新 `credits.html` 和 `assets/travel/CREDITS.md`。旧版 `assets/sights/` 留给旧链接和缓存，当前页面不引用。
 
 `assets/app/` 取自 [App 内测截图](../docs/design/redesign/screens/README.md)，[采集说明](../docs/design/redesign/notes/RA-5.md)。使用模拟器中的示例数据。15 张 1206×2622 PNG 保留原文件，中文和英文均使用同一张司机中文亮卡。对应原文件为 07-03-existing-chat、07-05-questions、07-10-canvas、07-18-landing、07-11-tools、07-12-driver、07-12-front、07-14-passport 的浅色版本。
 
