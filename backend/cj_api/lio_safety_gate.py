@@ -951,12 +951,28 @@ def _number_masks(text):
     from .lio_memory_quote import _GROUP, _JOIN, _id_card, _kind_of_groups, _luhn
     # A year can be followed immediately by Chinese text. Only another digit extends the numeric field.
     expiry_after = re.compile(r' +(?:0?[1-9]|1[0-2])/[0-9]{2}(?:[0-9]{2})?(?![0-9])')
+    attached_year = re.compile(r'/[0-9]{2}(?:[0-9]{2})?(?![0-9])')
     groups = list(_GROUP.finditer(text))
+    spans, adjacent = [], []
+    verified_ends = set()
+    needs_right_boundary = {}
     # Retain S-5's short repeated dash separators as well as every join accepted by the shared recogniser.
     gaps = (text[a.end():b.start()] for a, b in zip(groups, groups[1:]))
     joined = [False] + [bool(_JOIN.fullmatch(gap) or re.fullmatch(r'[ -]{1,3}', gap)) for gap in gaps] + [False]
     for index, first in enumerate(groups):
         start = first.start()
+        previous = needs_right_boundary.pop(index, ())
+        count = len(spans) + len(adjacent)
+        # Only an actual group boundary can start a number. Keep short price/date lists on the original rules.
+        after_space = joined[index] and text[start - 1] == ' '
+        # A complete, already verified number is a boundary even if the next group has the same width.
+        # Do not split the chain: a wider overlapping match must still be honoured.
+        boundary = not joined[index] or groups[index - 1].end() in verified_ends
+        # A pending left span has passed its own checksum and ends exactly before this group.
+        # It permits checking the right shape, not masking either side without a second match.
+        check_shape = boundary or bool(previous) or (after_space and len(groups[index - 1][0]) != len(first[0]))
+        plus = text[max(0, start - 1):start] == '+'
+        month_only = False
         parts, digits = [], ''
         before_expiry = None
         for end in range(index, len(groups)):
@@ -967,10 +983,28 @@ def _number_masks(text):
             digits += group[0]
             # Only a verified ID owns a trailing X. An X between groups ends the number.
             number = digits.rstrip('Xx')
-            if len(number) > 19:
+            # Immediately before /YY or /YYYY, check only a one- or two-digit month. Both possible
+            # prefixes start at the same offset, so the longer verified span covers their union.
+            if (14 <= len(number) <= 21 and number == digits and (check_shape or after_space)
+                    and attached_year.match(text, group.end())):
+                for width in (1, 2):
+                    if len(group[0]) <= width or not 1 <= int(number[-width:]) <= 12:
+                        continue
+                    # Check the original groups without the month first. Short tails and unequal group
+                    # sizes can be valid. Width restrictions apply only to the extra, joined interpretation.
+                    trimmed = (*parts[:-1], parts[-1][:-width])
+                    combined = _kind_of_groups(trimmed, plus=plus) if check_shape else None
+                    if combined is None and not month_only and (len(first[0]) >= 5 or len(group[0]) >= 5):
+                        if width == 2 or all(len(p) == len(parts[0]) for p in parts[:-1]):
+                            combined = _kind_of_groups([number[:-width]], plus=plus)
+                    if combined in ('id_card', 'bank_card'):
+                        label = '〔证件号已隐去〕' if combined == 'id_card' else '〔卡号已隐去〕'
+                        adjacent.append((start, group.end() - width, label))
+                        break
+            if month_only or len(number) > 19:
                 break
             if len(number) >= 13:
-                kind = _kind_of_groups(parts, plus=text[max(0, start - 1):start] == '+')
+                kind = _kind_of_groups(parts, plus=plus)
                 whole = not joined[index] and not joined[end + 1]
                 # Apply S-5's broader checksum rule to a complete number, even an unusual split (e.g. 6+10).
                 # Within a longer list, avoid turning arbitrary subsequences of prices or years into identifiers.
@@ -978,27 +1012,49 @@ def _number_masks(text):
                 expiry = expiry_after.match(text, group.end())
                 if kind == 'id_card' or (check_split and _id_card(digits)):
                     before_expiry = None
-                    yield start, group.end(), '〔证件号已隐去〕'
+                    spans.append((start, group.end(), '〔证件号已隐去〕'))
+                    verified_ends.add(group.end())
                 elif kind == 'bank_card' or (kind is None and check_split and _luhn(number)):
                     years = not whole and all(re.fullmatch(r'(19|20)[0-9]{2}', part) for part in parts)
                     if not years:
                         before_expiry = None
-                        yield start, group.end() - (len(digits) - len(number)), '〔卡号已隐去〕'
-                        # Only stop at the original word boundary. With a new suffix keep checking for a
-                        # wider identifier that already covered the month before this change.
+                        right = group.end() - (len(digits) - len(number))
+                        spans.append((start, right, '〔卡号已隐去〕'))
+                        verified_ends.add(right)
+                        # Stop the ordinary scan at the same boundary, but still check whether the next
+                        # group contains a verified final digit followed by a one-digit month.
                         if expiry and not re.match(r'\w', text[expiry.end():expiry.end() + 1]):
-                            break
-                elif kind is None and not joined[index] and expiry and number == digits:
-                    # A single group can pass both checks. Preserve the shared classifier's ID priority,
-                    # and still let a wider match that includes the month replace this candidate.
+                            month_only = True
+                elif (kind is None and expiry and number == digits
+                      and (boundary or (after_space and len(first[0]) >= 5))):
+                    # Keep the shared classifier's ID priority. The original rules retain a wider match.
                     combined = _kind_of_groups([number], plus=False)
                     if combined in ('id_card', 'bank_card'):
                         label = '〔证件号已隐去〕' if combined == 'id_card' else '〔卡号已隐去〕'
-                        before_expiry = start, group.end(), label
+                        verified_ends.add(group.end())
+                        if after_space:
+                            adjacent.append((start, group.end(), label))
+                        else:
+                            before_expiry = start, group.end(), label
+                elif (kind is None and not check_split and number == digits
+                      and (boundary or (previous and not joined[end + 1]))
+                      and all(len(part) == 5 for part in parts[:-1])):
+                    # A five-digit grouping that passes the standalone check may be first or last.
+                    # Defer a left neighbour until this scan verifies the next number at its exact start.
+                    combined = _kind_of_groups([number], plus=plus)
+                    if combined in ('id_card', 'bank_card'):
+                        label = '〔证件号已隐去〕' if combined == 'id_card' else '〔卡号已隐去〕'
+                        if not joined[end + 1]:
+                            adjacent.append((start, group.end(), label))
+                        elif text[group.end()] == ' ':
+                            needs_right_boundary.setdefault(end + 1, []).append((start, group.end(), label))
             if number != digits:
                 break
         if before_expiry:
-            yield before_expiry
+            spans.append(before_expiry)
+        if previous and len(spans) + len(adjacent) > count:
+            adjacent.extend(previous)
+    return spans, adjacent
 
 
 def id_mask(text):
@@ -1008,10 +1064,12 @@ def id_mask(text):
         return text
     from .text_numbers import fold_numbers
     folded, offsets = fold_numbers(text)
-    spans = list(_number_masks(folded))
+    spans, adjacent = _number_masks(folded)
     # Do not treat the word in "is 411111 ..." as a passport prefix of the first card group.
-    numeric = {left for left, _, _ in spans}
+    numeric = {left: right for left, right, _ in spans}
     spans.extend((m.start(), m.end(), '〔证件号已隐去〕') for m in _DOCUMENT.finditer(folded) if m.start(1) not in numeric)
+    # New numeric matches must not change which passport prefixes the original rules hide.
+    spans.extend(span for span in adjacent if span[1] > numeric.get(span[0], 0))
     parts, start = [], 0
     for left, right, label in sorted(spans):
         if offsets[left] >= start:
