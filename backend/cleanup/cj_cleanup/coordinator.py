@@ -5,7 +5,8 @@ from .store import CODECS
 
 
 class Coordinator:
-    def __init__(self,store,current_registry,hooks):
+    def __init__(self,store,current_registry,hooks,*,before_execute=None):
+        self.before_execute=before_execute
         self.store,self.current_registry,self.hooks=store,current_registry,hooks
 
     def create(self,operation_id,confirmation_digest,purpose,plan):
@@ -50,6 +51,7 @@ class Coordinator:
             raise Denied('cleanup hook unavailable')
         if self.store.intent(request):
             # Intent COMMIT has completed. A repeat advance never redispatches.
+            if self.before_execute is not None:self.before_execute(request)
             result=self.hooks[request.target].execute(request)
             self.store.receipt(request,result)
         return self.query(request.operation_id)

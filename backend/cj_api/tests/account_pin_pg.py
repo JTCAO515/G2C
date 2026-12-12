@@ -19,7 +19,7 @@ from cj_cleanup.device_bridge import DeviceHook
 from cj_cleanup.gateway_store import GatewayStore
 from cj_cleanup.metadata_hook import MetadataHook
 from cj_cleanup.postgres import Unavailable
-from cj_cleanup.store import CODECS
+from cj_cleanup.store import CODECS, Store
 
 import dev_auth
 
@@ -33,7 +33,8 @@ INVENTORY = (FEEDBACK, DEVICE, METADATA)
 def exercise_pin(root, path):
     auth = root / 'pin-auth'
     subjects = ['pin-race', 'pin-unsafe', 'pin-off', 'pin-new', 'pin-toggle', 'pin-removed']
-    dev_auth.init(auth, subjects)
+    races = ['pin-intent', 'pin-confirm', 'pin-fence', 'pin-root', 'pin-plan', 'pin-target']
+    dev_auth.init(auth, subjects + races)
     config = json.loads(path.read_bytes())
     catalog = json.loads((Path(__file__).resolve().parents[2] / 'storage-registry.json').read_bytes())
     controls = next(s for s in catalog['stores'] if s['id'] == 'cleanup-control')
@@ -85,6 +86,41 @@ def exercise_pin(root, path):
             gateway.resume(subject, op)
         registry.write_bytes(original)
         frozen = runtime.registry()
+        if who in ('pin-confirm', 'pin-fence', 'pin-root', 'pin-plan'):
+            # Force drift after initial validation, or corrupt the operation
+            # binding after creation but before the retirement transaction.
+            owner, method = (Coordinator, 'create') if who == 'pin-confirm' else (GatewayStore, 'confirm')
+            original_method = Coordinator.create if who == 'pin-confirm' else GatewayStore.confirm
+
+            def interleave(instance, *args, **kwargs):
+                if who in ('pin-confirm', 'pin-fence'):
+                    registry.write_bytes(described)
+                else:
+                    with psycopg.connect(**config) as audit:
+                        if who == 'pin-root':
+                            audit.execute('UPDATE cj_cleanup_operation SET inventory=%s::jsonb WHERE operation_id=%s',
+                                          (json.dumps([FEEDBACK]), op))
+                        else:
+                            audit.execute('UPDATE cj_cleanup_request SET plan_bytes=%s,plan_digest=%s WHERE operation_id=%s',
+                                          (modified, digest(modified), op))
+                return original_method(instance, *args, **kwargs)
+
+            modified_plan = json.loads(metadata.query(op).plan_bytes)
+            modified_plan[METADATA]['domain_scope'] = 'different'
+            modified = encode(modified_plan)
+            with patch.object(owner, method, interleave):
+                post(url + '/confirmation', confirm, status=409)
+            assert metadata.active_operation() is None and metadata.query(op).phase == 'prepared'
+            with psycopg.connect(**config) as audit:
+                assert audit.execute('SELECT count(*) FROM cj_cleanup_step WHERE operation_id=%s', (op,)).fetchone() == (0,)
+            for raw in (described, original):
+                registry.write_bytes(raw)
+                progress_read = client.get(url, headers={'Authorization': 'Cleanup ' + prepared['progress_token']})
+                assert progress_read.status_code == 200 and progress_read.json()['status'] == 'awaiting_confirmation'
+            assert post('/v1/account-cleanup-operations', dict(version='CLEANUP-API@1', action_id='next',
+                        binding_id=binding))['phase'] == 'prepared'
+            print('PASS #3117 confirmation conflict, no retirement, no steps, progress readable:', who)
+            return
         result = post(url + '/confirmation', confirm)
         assert result['online_status'] == 'unknown' and metadata.active_operation() == op
         assert result['business_access'] == 'revoked'
@@ -131,6 +167,46 @@ def exercise_pin(root, path):
         assert before[0] is False and (DEVICE, expected[DEVICE], 'unknown') in before[2]
         registry.write_bytes(described)
         assert progress() == proof() == 'unknown' and state() == before
+        if who in ('pin-intent', 'pin-target'):
+            changed = json.loads(original)
+            leaf = changed['stores'][1]['objects'][1]
+            leaf['retention'] = 'description only'
+            registry.write_bytes(encode(changed))
+            intent, execute = Store.intent, MetadataHook.execute
+            committed, executions = [], []
+
+            def change_after_commit(store, request):
+                created = intent(store, request)
+                if created and request.target == METADATA:
+                    committed.append(request.digest)
+                    if who == 'pin-intent':
+                        leaf['principal_binding'] = 'different'
+                    else:
+                        leaf['objects'] = ['different-table']
+                    registry.write_bytes(encode(changed))
+                return created
+
+            def track(hook, request):
+                executions.append(request.digest)
+                return execute(hook, request)
+
+            with patch.object(Store, 'intent', change_after_commit), patch.object(MetadataHook, 'execute', track):
+                post('/v4/cleanup-device-receipts', receipt, 'Cleanup', call['receipt_token'], 403)
+            assert committed == [expected[METADATA]] and executions == []
+            assert metadata.query(op).plan_bytes == captured.plan_bytes and metadata.active_operation() == op
+            blocked, _, steps, _ = state()
+            assert blocked and (METADATA, expected[METADATA], 'in_progress') in steps
+            with psycopg.connect(**config) as audit:
+                assert audit.execute('SELECT plan_bytes FROM cj_cleanup_operation WHERE operation_id=%s',
+                                     (op,)).fetchone()[0] == captured.plan_bytes
+                assert audit.execute('SELECT count(*) FROM cj_cleanup_domain_result WHERE operation_id=%s AND request_digest=%s',
+                                     (op, expected[METADATA])).fetchone() == (0,)
+            registry.write_bytes(original)
+            assert progress() == proof() == 'blocked'
+            with pytest.raises(Denied):
+                gateway.resume(subject, op)
+            print('PASS #3117 drift after final intent commit, no execution, original plans and fence intact:', who)
+            return
         if drift is not None:
             registry.write_bytes(drift)
             with patch.object(DeviceHook, 'reconcile', side_effect=AssertionError('unsafe reconcile')):
@@ -232,6 +308,8 @@ def exercise_pin(root, path):
     assert memory.query('memory')['status'] == 'blocked'
 
     with TestClient(create_local_app(conninfo_path=path, auth_dir=auth, cleanup_configuration=options)) as client:
+        for scenario in races:
+            exercise(scenario, None)
         for who, change in zip(subjects, (None, unsafe, described, added, unsafe, removed), strict=True):
             exercise(who, change)
     print('PASS #3051 signed V4/V2: repeated descriptive drift, fault, concurrent original reports, one dispatch, '

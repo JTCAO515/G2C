@@ -89,18 +89,30 @@ class Gateway:
         if confirmation!='DELETE_ACCOUNT':raise Denied('explicit account confirmation required')
         metadata=GatewayStore(binding.store);prepared=metadata.query(operation_id)
         current=self.current_registry()
-        if digest(prepared.registry_bytes)!=registry_digest or current.raw!=prepared.registry_bytes:
+        if (digest(prepared.registry_bytes)!=registry_digest or current.raw!=prepared.registry_bytes
+                or current.inventory!=prepared.inventory):
             raise Conflict('cleanup scope changed; confirm a new explicit preparation')
         if prepared.plan_bytes is None:raise Denied('original confirmed plan unavailable')
         plan=json.loads(prepared.plan_bytes)
-        coordinator=Coordinator(binding.store,self.current_registry,binding.hooks)
+        # Confirmation has no drift exception. Never create against a second
+        # version or retire the account on a stale admission/registry check.
+        def exact_registry():
+            if self.current_registry()!=current:
+                raise Conflict('cleanup scope changed; confirm a new explicit preparation')
+            return current
+
+        def check_confirmation():
+            self._same(token,principal)
+            exact_registry()
+
+        coordinator=Coordinator(binding.store,exact_registry,binding.hooks)
         progress=coordinator.create(operation_id,input_digest,'account',plan)
         if progress['status']=='blocked':
             # Readiness failure is not account revocation or deletion success.
             return project(dict(version=VERSION,operation_id=operation_id,phase='prepared',status='blocked',
                 steps=progress['steps'],reason='domain_hooks_unavailable',business_access='unchanged'))
         metadata.confirm(operation_id,input_digest,current,owner_scope=binding.owner_scope,namespaces=binding.namespaces,
-                         check_admission=lambda:self._same(token,principal))
+                         check_admission=check_confirmation)
         # From here only this captured original cleanup context may continue.
         self._continue_original(binding,operation_id,plan)
         DeviceBridge(metadata,self.issuer).call(prepared.binding_id,'account_cleanup',operation_id=operation_id)
@@ -140,17 +152,31 @@ class Gateway:
         return self._progress(binding,operation_id)
 
     def _original_coordinator(self,binding,operation_id):
-        if not self.pin_descriptive_drift:
-            return Coordinator(binding.store,self.current_registry,binding.hooks)
-        # One immutable original per operation, never shared across requests.
-        # Re-read the live registry at each audit, including immediately before
-        # dispatch. An incompatible change must still reach Store.audit.
-        with binding.store.snapshot(operation_id) as cur:
-            stored,blocked,_=GatewayStore(binding.store).confirmed_registry(cur,operation_id)
+        metadata=GatewayStore(binding.store)
+
+        def original():
+            with binding.store.snapshot(operation_id) as cur:
+                return metadata.confirmed_registry(cur,operation_id)
+
         def registry():
+            if not self.pin_descriptive_drift:return self.current_registry()
+            stored,blocked,_=original()
             current=self.current_registry()
             return current if blocked else account_registry(stored,current)
-        return Coordinator(binding.store,registry,binding.hooks)
+
+        def before_execute(request):
+            # The intent transaction may have waited or crossed a release.
+            # Verify the fence again and sample live coverage after COMMIT.
+            stored,blocked,_=original()
+            if blocked or stored.digest!=request.registry_digest:
+                raise Denied('original cleanup intent unavailable')
+            current=self.current_registry()
+            if self.pin_descriptive_drift:current=account_registry(stored,current)
+            if current!=stored:
+                binding.store.audit(operation_id,current)
+                raise Denied('cleanup scope changed before dispatch')
+
+        return Coordinator(binding.store,registry,binding.hooks,before_execute=before_execute)
 
     def _run_original(self,coordinator,operation_id,plan):
         order=('memory-derived','business/memory-management-actions','business/memory-authoritative',
