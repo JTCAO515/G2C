@@ -76,6 +76,7 @@ def respond(worker, binding, state, text, locale):
             worker.lio_memory_paused = binding.run_id
         return None
     publish = None
+    titles = ()
     outcome = None
     marker = False
     if _pool_off(binding):
@@ -84,7 +85,7 @@ def respond(worker, binding, state, text, locale):
         sentence = rules.reply('pool', command.locale)
     elif command.kind == 'list':
         outcome, titles = _saved(worker, binding)
-        sentence = rules.reply('list', command.locale, outcome, titles)
+        sentence = _list_reply(command.locale, outcome, titles)
     elif command.kind == 'remember':
         outcome, publish = _remember(worker, binding, text)
         marker = outcome == 'not_granted'
@@ -95,7 +96,7 @@ def respond(worker, binding, state, text, locale):
     state = worker._event(binding, state, 'text_delta', sentence)
     if marker:
         state = _consent_marker(worker, binding, state, text)
-    state = _records(worker, binding, state, listed=command.kind == 'list' and outcome == 'saved')
+    state = _records(worker, binding, state, listed=bool(titles))
     state = worker._event(binding, state, 'completed')
     if publish is not None:
         publish()
@@ -147,10 +148,20 @@ def _consent_state(worker, binding):
     return read(worker, binding)
 
 
+def _list_reply(locale, outcome, titles):
+    if outcome == 'truncated':
+        return ("I can't show the full list right now. Please check the Memory page." if locale == 'en'
+                else '我现在没法列出完整的偏好，请到「记忆」页查看。')
+    if outcome == 'partial':
+        head = 'I can only show some of your saved preferences right now:' if locale == 'en' else '我现在只能列出部分已保存的偏好：'
+        return '\n'.join((head, *('- ' + title for title in titles), rules._MEMORY_PAGE[locale]))
+    # #2626 C3: the answer must not reveal even the presence of a guarded item.
+    return rules.reply('list', locale, 'empty' if outcome == 'guarded' else outcome, titles)
+
+
 def _saved(worker, binding):
-    """`(outcome, titles)` for a list command: 'not_granted', 'unreadable', 'empty' or 'saved' with the titles of the
-    items the guard leaves (health and religion items are not listed, as #2626 C3)."""
-    from cj_message.lio_plan_memory import MEMORY_PREFIX, _is_memory, shape
+    """List only guarded payload titles. The same RUN's snapshot also covers slots and bytes omitted by selection."""
+    from cj_message.lio_plan_memory import MEMORY_PREFIX, _is_memory, _listed, kept_item, shape
     consent = _consent_state(worker, binding)
     if consent is False:
         return 'not_granted', ()
@@ -158,17 +169,23 @@ def _saved(worker, binding):
     if consent is None or run is None:
         return 'unreadable', ()
     try:
-        messages, _ = shape(run.messages(''), True)
-        titles = []
-        for message in messages:
-            if not _is_memory(message):
-                continue
-            for item in json.loads(message['content'][len(MEMORY_PREFIX):])['items']:
-                titles.append(_title(item))
+        raw = run.messages('')
+        if _listed(raw) is None:  # shape silently removes unreadable envelopes as well as sensitive items.
+            return 'unreadable', ()
+        messages, _ = shape(raw, True)
+        titles = tuple(_title(item) for message in messages if _is_memory(message)
+                       for item in json.loads(message['content'][len(MEMORY_PREFIX):])['items'])
+        current = run.snapshot.items
+        if not current:
+            # A fence-only capture has no snapshot items. A byte cut retains the complete snapshot (#2721).
+            return ('unreadable' if run.memory_unavailable else 'empty'), ()
+        # Compare only counts after the same guard. Never derive a title from the snapshot.
+        if len(titles) < len(current) and len(titles) < sum(kept_item(item.command) for item in current):
+            return ('partial' if titles else 'truncated'), titles
+        return ('saved' if titles else 'guarded'), titles
     except Exception as error:
         _AUDIT.info('LIO_MEMORY_COMMAND_LIST_UNREAD run_id=%s error=%s', binding.run_id, type(error).__name__)
         return 'unreadable', ()
-    return ('saved', tuple(titles)) if titles else ('empty', ())
 
 
 def _title(item):
