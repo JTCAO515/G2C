@@ -51,6 +51,11 @@ class TripSavePort:
 
     def submit(self, action: WriteAction) -> WriteStatus:
         action_id = self._action_id(action)
+        # A replay may carry invalid arguments or refer to handles removed by the original action.
+        # Only a successful lookup with no record permits a first submission.
+        existing = self._read(action_id, missing=None)
+        if existing is not None:
+            return existing
         try:
             ops = parse_arguments(action.payload)
         except ValueError:
@@ -70,21 +75,26 @@ class TripSavePort:
             return _UNKNOWN
         if result.action_id != action_id:
             return _UNKNOWN
-        if result.state == 'not_saved' and result.reason != 'id_reused':
-            return WriteStatus('trip_save', '行程修改建议', 'failed', json.loads(tool_result(result))['reason'])
-        # Even an identical replay returns "proposed" after a decision. A conflict rejects the new ops;
-        # reconcile only the original proposal. Never describe it with this attempt's label or payload.
-        if result.state == 'proposed' or (result.state == 'not_saved' and result.reason == 'id_reused'):
+        # Another submission can win between the lookup and propose. Even a refusal such as
+        # invalid can precede the engine's id_reused check. Prefer the winner if there is one.
+        if result.state == 'not_saved':
+            if result.reason == 'id_reused':
+                return self._read(action_id)
+            refusal = WriteStatus('trip_save', '行程修改建议', 'failed', json.loads(tool_result(result))['reason'])
+            return self._read(action_id, missing=refusal)
+        if result.state == 'proposed':
             return self._read(action_id, result.proposal_ref)
         return _UNKNOWN
 
     def query(self, action: WriteAction) -> WriteStatus:
         return self._read(self._action_id(action))
 
-    def _read(self, action_id, expected_ref=None):
+    def _read(self, action_id, expected_ref=None, *, missing=_UNKNOWN):
         try:
             original = self.journey.query(action_id)
-            if (original is None or original.action_id != action_id or original.state != 'proposed'
+            if original is None:
+                return missing
+            if (original.action_id != action_id or original.state != 'proposed'
                     or not original.proposal_ref or (expected_ref is not None and original.proposal_ref != expected_ref)):
                 return _UNKNOWN
             status = original.detail.get('status')

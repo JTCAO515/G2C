@@ -3,7 +3,7 @@ from dataclasses import replace
 from datetime import date, datetime, timezone
 import json
 import unittest
-from unittest.mock import Mock, call
+from unittest.mock import Mock, call, patch
 
 import psycopg
 
@@ -36,11 +36,12 @@ class TripSaveTests(unittest.TestCase):
         self.journey.query.return_value = self.original
 
     def test_lost_reply_only_queries_original_and_never_authorizes_a_save_claim(self):
+        self.journey.query.side_effect = [None, self.original]
         self.journey.propose.side_effect = CommitUnknown()
         status = perform(self.port, self.action)
         self.journey.propose.assert_called_once_with(run_id=self.request.run_id, n=3, message_scope=self.request.account,
                                                      ops=self.ops, handles_as_of=self.at, action_id=self.key)
-        self.journey.query.assert_called_once_with(self.key)
+        self.assertEqual(self.journey.query.call_args_list, [call(self.key)] * 2)
         self.assertEqual(status.state, 'proposed')
         state = TurnState(writes=(status,))
         self.assertTrue(checks.write_claims(Draft('已保存。'), self.request, state, None, ()))
@@ -58,31 +59,53 @@ class TripSaveTests(unittest.TestCase):
             with self.subTest(reply=reply):
                 self.journey.reset_mock()
                 self.journey.propose.side_effect = TimeoutError()
-                self.journey.query.side_effect = [reply]
+                self.journey.query.side_effect = [None, reply]
                 self.assertEqual(perform(self.port, self.action).state, 'submitted_unknown')
                 self.journey.propose.assert_called_once()
-                self.journey.query.assert_called_once_with(self.key)
+                self.assertEqual(self.journey.query.call_args_list, [call(self.key)] * 2)
+
+    def test_lookup_timeout_never_permits_propose(self):
+        self.journey.query.side_effect = [TimeoutError(), None]
+        self.assertEqual(perform(self.port, self.action).state, 'submitted_unknown')
+        self.assertEqual(self.journey.query.call_args_list, [call(self.key)] * 2)
+        self.journey.propose.assert_not_called()
+
+    def test_existing_proposal_precedes_even_malformed_or_changed_payload(self):
+        for decision, expected in (('pending', 'proposed'), ('accepted', 'done'), ('declined', 'failed')):
+            self.journey.query.return_value = replace(self.original, detail={'status': decision})
+            for payload in ('{', '{"ops":[]}', self.action.payload):
+                status = perform(self.port, replace(self.action, payload=payload))
+                self.assertEqual(status.state, expected)
+                self.assertNotIn(self.action.label, status.label)
+        self.assertEqual(self.journey.query.call_args_list, [call(self.key)] * 9)
+        self.journey.propose.assert_not_called()
+
+    def test_concurrent_winner_precedes_early_engine_refusal(self):
+        self.journey.query.side_effect = [None, replace(self.original, detail={'status': 'accepted'})]
+        self.journey.propose.return_value = WriteResult(self.key, 'not_saved', 'invalid')
+        self.assertEqual(self.port.submit(self.action).state, 'done')
+        self.journey.propose.assert_called_once()
+        self.assertEqual(self.journey.query.call_args_list, [call(self.key)] * 2)
 
     def test_conflict_and_late_decisions_use_original_status_only(self):
         self.journey.propose.return_value = WriteResult(self.key, 'not_saved', 'id_reused')
         for decision, expected in (('pending', 'proposed'), ('accepted', 'done'), ('declined', 'failed'),
                                    ('expired', 'failed'), ('superseded', 'failed')):
             with self.subTest(decision=decision):
-                self.journey.query.return_value = replace(self.original, detail={'status': decision})
+                self.journey.query.side_effect = [None, replace(self.original, detail={'status': decision})]
                 status = self.port.submit(self.action)
                 self.assertEqual(status.state, expected)
                 self.assertEqual(bool(status.reason), expected == 'failed')
                 self.assertNotIn(self.action.label, status.label)
                 self.assertNotIn(decision, status.reason)
-        self.assertEqual(self.journey.query.call_args_list, [call(self.key)] * 5)
-        self.journey.query.return_value = None
+        self.assertEqual(self.journey.query.call_args_list, [call(self.key)] * 10)
+        self.journey.query.side_effect = [None, None]
         self.assertEqual(self.port.submit(self.action).state, 'submitted_unknown')
 
     def test_mismatched_proposal_or_no_longer_live_is_not_evidence(self):
         self.journey.propose.return_value = replace(self.original, proposal_ref='another')
-        self.journey.query.return_value = replace(self.original, detail={'status': 'accepted'})
+        self.journey.query.side_effect = [None, replace(self.original, detail={'status': 'accepted'}), self.original]
         self.assertEqual(self.port.submit(self.action).state, 'submitted_unknown')
-        self.journey.query.return_value = self.original
         self.journey.store.read_snapshot.return_value.proposals = ()
         self.assertEqual(self.port.query(self.action).state, 'submitted_unknown')
 
@@ -108,18 +131,20 @@ class TripSaveTests(unittest.TestCase):
         port = replace(self.port, journey=JourneyOps(store, key=b'k' * 32))
         for kind in ('fixed_item_remove', 'fixed_item_upsert'):
             action = write_action(self.request, 'trip_save', '', 'trip:fixed', {'ops': [{'op': kind}]})
-            self.assertEqual(port.submit(action).state, 'failed')
+            with patch.object(port.journey, 'query', return_value=None):
+                self.assertEqual(port.submit(action).state, 'failed')
         store.repository.transaction.assert_not_called()
 
     def test_conflict_does_not_swallow_authorization_or_program_errors(self):
         self.journey.propose.return_value = WriteResult(self.key, 'not_saved', 'id_reused')
         for error in (Denied(), psycopg.errors.InsufficientPrivilege(), psycopg.errors.InvalidAuthorizationSpecification(),
                       RuntimeError()):
-            self.journey.query.side_effect = error
+            self.journey.query.side_effect = [None, error]
             with self.assertRaises(type(error)):
                 self.port.submit(self.action)
 
     def test_only_edit_trip_arguments_are_allowed_and_refusal_reason_is_in_words(self):
+        self.journey.query.return_value = None
         bad = write_action(self.request, 'trip_save', '', 'trip', dict(ops=self.ops, confirmation='yes'))
         self.assertEqual(self.port.submit(bad).state, 'failed')
         self.journey.propose.assert_not_called()
@@ -127,4 +152,5 @@ class TripSaveTests(unittest.TestCase):
         status = self.port.submit(self.action)
         self.assertEqual(status.state, 'failed')
         self.assertIn('固定', status.reason)
-        self.journey.query.assert_not_called()
+        self.assertEqual(self.journey.query.call_args_list,
+                         [call('trip-ops-' + bad.key[:32]), call(self.key), call(self.key)])

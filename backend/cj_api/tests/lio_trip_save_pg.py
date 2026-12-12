@@ -1,6 +1,6 @@
 """#2690: isolated trip_save PG checks. Run with CJ_ENV=local and no PG* or LIBPQ* variables.
 
-Default: two synthetic MESSAGE scopes compatible with 0068, restricted role and real scope binding.
+Default: synthetic MESSAGE scopes compatible with 0068, restricted role and real scope binding.
 --host-scope: independently exercise LocalDatabase's actual issuer, including its slashes. Until the
 proposal message_scope constraint accepts that format, this probe MUST fail, without rewriting the scope.
 """
@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
-from unittest.mock import patch
+from unittest.mock import DEFAULT, patch
 
 import psycopg
 
@@ -66,18 +66,16 @@ def exercise(database, host_scope):
     assert port.query(action).state == 'submitted_unknown'
 
     # The first response disappears AFTER the transaction committed. perform must only read from here.
-    def lose_response(stage):
-        if stage == 'return':
-            engine.repository.guard = guard
-            raise ConnectionResetError()
+    submit_proposal = engine.propose
 
-    guard = engine.repository.guard
-    engine.repository.guard = lose_response
-    with patch.object(engine, 'propose', wraps=engine.propose) as propose:
+    def lose_response(**kwargs):
+        assert submit_proposal(**kwargs).state == 'proposed'
+        raise ConnectionResetError()
+
+    with patch.object(engine, 'propose', side_effect=lose_response) as propose:
         try:
             pending = perform(port, action)
         except CompositionUnavailable as failure:
-            engine.repository.guard = guard
             cause = failure.__context__
             if isinstance(cause, psycopg.errors.CheckViolation):
                 assert engine.store.read_snapshot().proposals == ()
@@ -105,7 +103,9 @@ def exercise(database, host_scope):
     def denied(stage):
         raise Denied('revoked')
 
-    with patch.object(engine.repository, 'guard', revoke_after_conflict):
+    # Simulate a miss just before a competing request commits. All subsequent reads use the real guard.
+    with (patch.object(engine.repository, 'guard', revoke_after_conflict),
+          patch.object(engine, 'query', wraps=engine.query, side_effect=[None, DEFAULT])):
         try:
             retry.submit(changed)
         except Denied:
@@ -149,6 +149,96 @@ def exercise(database, host_scope):
     print('PASS fixed items refused, App decline survives same and conflicting replay, other account unchanged')
 
 
+def refreshed(port, msg, run):
+    with port.journey.repository.transaction() as cur:
+        cur.execute('SELECT clock_timestamp()')
+        instant = cur.fetchone()[0]
+    return replace(port, request=replace(port.request, message_id=msg, run_id=run), n=port.n + 1, handles_as_of=instant)
+
+
+def app_accept(port, action, op_ids=None):
+    # Only the test's simulated traveler issues and uses the App confirmation, outside TripSavePort.
+    engine = port.journey
+    jid = engine.store.read_snapshot().journey.journey_id
+    ref = engine.query('trip-ops-' + action.key[:32]).proposal_ref
+    shown = engine.confirmation(jid, ref, op_ids)
+    saved = engine.accept(dict(client_action_id='app-accept-' + port.request.message_id,
+                               journey_id=jid, proposal_ref=ref, op_ids=op_ids, confirmation=shown.confirmation))
+    assert saved.state == 'saved'
+    return saved
+
+
+def replay(database, host_scope):
+    first = turn(database, 'm4-synthetic-demo-w0203', host_scope)
+    engine = first.journey
+    add = wish(first, '景山')
+    remove_ops = dict(ops=[dict(op='wish_remove', wish='w1')])
+    invalid = write_action(first.request, 'trip_save', '移除', add.target, remove_ops)
+    assert perform(first, invalid).state == 'failed'
+    assert engine.query('trip-ops-' + invalid.key[:32]) is None
+    pending = perform(first, add)
+    assert pending.state == 'proposed'
+    with patch.object(engine, 'propose', wraps=engine.propose) as propose:
+        assert perform(first, invalid) == pending
+        propose.assert_not_called()
+    app_accept(first, add)
+    with patch.object(engine, 'propose', wraps=engine.propose) as propose:
+        assert perform(first, invalid).state == first.query(add).state == 'done'
+        propose.assert_not_called()
+    assert [w.text for w in engine.store.read_snapshot().wishes] == ['景山']
+    print('PASS invalid replacement handle cannot override a pending or accepted proposal')
+
+    second = refreshed(first, 'message-2', 'run-2')
+    remove = write_action(second.request, 'trip_save', '移除', add.target, remove_ops)
+    assert perform(second, remove).state == 'proposed'
+    app_accept(second, remove)
+    assert engine.store.read_snapshot().wishes == ()
+    retry = refreshed(second, 'message-2', 'run-3')
+    with patch.object(engine, 'propose', wraps=engine.propose) as propose:
+        assert perform(retry, remove).state == retry.query(remove).state == 'done'
+        assert perform(first, add).state == 'done'
+        propose.assert_not_called()
+    assert engine.store.read_snapshot().wishes == ()
+    with engine.repository.transaction() as cur:
+        cur.execute('SELECT status FROM cj_trip_ops_proposal')
+        assert cur.fetchall() == [('accepted',), ('accepted',)]
+    print('PASS fresh snapshot without w1 still reads the original removal and never re-adds the wish')
+
+    def hotel(name):
+        return dict(place=dict(state='unconfirmed', amap_id=None, name_zh=name, name_en=name, name_en_source=None,
+                               coordinate=None, coordinate_role=None, address=None, source=None))
+
+    third = refreshed(first, 'message-3', 'run-4')
+    create = dict(op='create_trip', title='北京一日', days=[dict(theme='故宫', area='东城')],
+                  items=[dict(day=1, text='故宫')],
+                  lodging=dict(area='东城', recommendations=[hotel('酒店甲'), hotel('酒店乙')]))
+    plan = write_action(third.request, 'trip_save', '', 'trip:plan', dict(ops=[create]))
+    assert perform(third, plan).state == 'proposed'
+    app_accept(third, plan)
+    fourth = refreshed(first, 'message-4', 'run-5')
+    edits = [dict(op='rename_trip', title='东城一日'), dict(op='wish_add', text='北海')]
+    change = write_action(fourth.request, 'trip_save', '加北海', 'trip:plan', dict(ops=edits))
+    assert perform(fourth, change).state == 'proposed'
+    accepted = app_accept(fourth, change, op_ids=[0])
+    current = engine.store.read_snapshot()
+    assert current.document['title'] == '东城一日' and current.wishes == ()
+    with patch.object(engine, 'propose', wraps=engine.propose) as propose:
+        status = perform(fourth, change)
+        assert status.state == 'done' and '北海' not in status.label
+        assert engine.store.read_snapshot().wishes == ()
+        # Explicit App undo is a separate action. Reconciliation reports the original decision only.
+        undone = engine.undo(dict(client_action_id='app-undo-w02', journey_id=current.journey.journey_id,
+                                  trip_id=accepted.trip['trip_id'], expected_version=accepted.trip['version'],
+                                  content_sha256=accepted.trip['content_sha256']))
+        assert undone.state == 'saved'
+        assert perform(fourth, change) == fourth.query(change) == status
+        propose.assert_not_called()
+    after = engine.store.read_snapshot()
+    assert after.trip.version == 3 and after.document['title'] == '北京一日'
+    assert after.wishes == () and after.proposals == ()
+    print('PASS partial acceptance and explicit undo: replay reads the receipt without restoring undone edits')
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--host-scope', action='store_true')
@@ -161,7 +251,9 @@ def main():
                 migrate.up(db, migrations, migrations[-1]['version'])
             conninfo = root / 'connection.json'
             conninfo.write_text(json.dumps(config))
-            exercise(LocalDatabase(conninfo), args.host_scope)
+            database = LocalDatabase(conninfo)
+            exercise(database, args.host_scope)
+            replay(database, args.host_scope)
 
 
 if __name__ == '__main__':
