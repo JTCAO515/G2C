@@ -3,7 +3,7 @@ registered operation, its result shaped for the model and the traveler's sources
 
 Moved from `lio_harness_host.WorkerTools.call` (#2687) without changing what runs: every lookup goes through
 `worker._registered_stream` on the same registration (`tool.place`, `tool.weather`, `tool.fact`, `tool.visitor_fact`),
-with the same keys, the same allowance per RUN and the same projection. What changes is what the model reads when a call
+with the same keys, the same allowance per RUN and RUN-local place labels. What changes is what the model reads when a call
 cannot run or finds nothing: it says what to do next and shows a correct call (`lio_harness.tools`).
 
 Metering, authorisation and budget errors are not caught here; they reach the host and the RUN ends as on the old chain.
@@ -52,17 +52,57 @@ def _next_step(tool, name, data):
     return None
 
 
+_POINTS = {'poi_center': 'coordinate', 'entrance': 'entrance_coordinate', 'exit': 'exit_coordinate'}
+
+
+def _place_result(result, refs, arguments):
+    """Only the registered operation uses supplier IDs. Keep the public category for safety_checks."""
+    places = []
+    for place in result['places']:
+        label = f"{place['name_zh'][:60]} ({len(refs) + 1})"
+        refs[label] = place
+        row = {k: v for k, v in place.items() if k in (
+            'provider', 'name', 'name_zh', 'address_zh', 'official_name_en', 'official_address_en',
+            'typecode', *_POINTS.values())}
+        places.append(dict(row, provider_id=label))
+
+    # The PLACE codec repeats the same bound endpoints in each route, even if only one path was found.
+    query = result['query']
+    if 'provider_id' in query:
+        query = dict(query, provider_id=arguments['provider_id'])
+    elif 'origin' in query:
+        query = dict(query, origin=dict(query['origin'], provider_id=arguments['origin_provider_id']),
+                     destination=dict(query['destination'], provider_id=arguments['destination_provider_id']))
+    return dict(result, places=places, query=query, routes=[dict(route, query=query) for route in result['routes']])
+
+
+def _canonical(name, arguments, ctx):
+    """Use identical RUN-local bindings for duplicate detection and actual dispatch."""
+    from .real_services import canonical_tool
+    if name == 'place_detail':
+        place = ctx.run.place_refs[arguments['provider_id']]
+        arguments = dict(provider_id=place['provider_id'])
+    elif name == 'place_route':
+        arguments = arguments.copy()
+        for prefix in ('origin_', 'destination_'):
+            place = ctx.run.place_refs[arguments[prefix + 'provider_id']]
+            point = place[_POINTS[arguments[prefix + 'coordinate_role']]]['value']
+            if point is None or point['raw'] != arguments[prefix + 'coordinate']:
+                raise ValueError('point not returned for this place')
+            arguments[prefix + 'provider_id'] = place['provider_id']
+    return canonical_tool(name, json.dumps(arguments), city=ctx.city)
+
+
 def call(name, arguments, ctx):
     """Run the call `name(arguments)`; `arguments` is what `tools.parse` returned for it."""
     from cj_agent.provider import ProviderFailed, ProviderUnknown
     from cj_message.lio_context import LioToolProgress
     from cj_usage.authorization_budget import canonical
-    from .real_services import canonical_tool
     if name in tools.CITY_TOOLS and ctx.city is None:
         return ToolResult(tools.needs_city(name), ok=False)
     run = ctx.run
     try:
-        registration, arguments_text = canonical_tool(name, json.dumps(arguments), city=ctx.city)
+        registration, arguments_text = _canonical(name, arguments, ctx)
     except (ProviderUnknown, ValueError, KeyError, TypeError, StopIteration):
         return ToolResult(tools.bad_arguments(name, 'its arguments could not be used for this lookup'), ok=False)
     # The old chain's allowance for one RUN, the city lookup included (real_services.MAX_TOOLS_PER_RUN).
@@ -97,6 +137,8 @@ def call(name, arguments, ctx):
         _audit.warning('LIO_TOOL_PROVIDER_DENIED run_id=%s code=10012 tool=%s', run.binding.run_id, name)
         raise ProviderFailed('place service permission denied; operator action required')
     result, sources = _project(key, registration, data, arguments_text, ctx.chinese)
+    if registration == 'place':
+        result = _place_result(result, run.place_refs, arguments)
     body = dict(results=[dict(index=0, name=name, tool=registration, result=result)])
     next_step = _next_step(name, registration, data)
     if next_step is not None:
@@ -110,11 +152,10 @@ def query(name, arguments, ctx):
     differ only in how the model wrote the same lookup give the same value, so the loop meters them once. None when
     `call` would send nothing: no confirmed city for a city tool, or arguments the codec refuses."""
     from cj_agent.provider import ProviderUnknown
-    from .real_services import canonical_tool
     if name in tools.CITY_TOOLS and ctx.city is None:
         return None
     try:
-        registration, sent = canonical_tool(name, json.dumps(arguments), city=ctx.city)
+        registration, sent = _canonical(name, arguments, ctx)
     except (ProviderUnknown, ValueError, KeyError, TypeError, StopIteration):
         return None
     return registration, json.dumps(sent, sort_keys=True, ensure_ascii=False, default=str)

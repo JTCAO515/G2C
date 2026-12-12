@@ -108,6 +108,7 @@ class _Run:
     def __init__(self, worker, binding, state):
         self.worker, self.binding, self.state, self.first = worker, binding, state, state
         self.model_calls = self.step_tools = self.begun = self.lookups = 0
+        self.place_refs = {}  # Only this RUN can resolve the labels returned by its place lookups.
         self.refs = ()  # the earlier originals whose text is in the model input: the Memory fence checks them
 
     def event(self, kind, value=''):
