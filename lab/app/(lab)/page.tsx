@@ -7,7 +7,8 @@ import { RuntimePanel } from '../runtime-panel';
 import { runtimeStatus } from '@/lib/runtime-status';
 import { scoreRows, scoreSummary, TODAY_JURY, type ScoreSummary, type ScoreRow } from '@/lib/score-review';
 import { available, fakeMode, pausedModels, roundMode } from '@/lib/models';
-import { clockLabel, dailyWindow, roundPlan } from '@/lib/daily-rounds';
+import { clockLabel, dailyWindow, focusBudget, roundPlan } from '@/lib/daily-rounds';
+import { focusOnly } from '@/lib/focus-gate';
 import { leaderboard } from '@/lib/engine';
 import { costCny } from '@/lib/pricing';
 import { ANSWER_MODELS, CLAUDE_OPUS, CLAUDE_SONNET, GPT_ASTRA_63, GPT_SOL, JUDGE_MODELS } from '@/lib/model-policy';
@@ -29,7 +30,8 @@ export default async function Overview({ searchParams }: { searchParams: Promise
   const pageUrl = (value: number, newest = recent) => `/?period=${period}&page=${value}&sort=${newest ? 'recent' : 'weak'}`;
   const size = 12;
   // All independent, so they run at once: one database round trip of wall time.
-  const [settings, status, board, pairs, window, panels, disabled, usage, [stats], rows, events, directions, totalUsage, totals] = await Promise.all([
+  const [exclusive, settings, status, board, pairs, window, panels, disabled, usage, [stats], rows, events, directions, totalUsage, totals] = await Promise.all([
+    focusOnly(),
     getSettings(),
     runtimeStatus(),
     leaderboard(),
@@ -65,7 +67,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
          (select count(*)::int from harness_items where test_status = 'running') as tests_running,
          (select count(*)::int from judgments where better_answer is not null) as better`, [mode]),
   ]);
-  const plan = roundPlan(window, settings.dailyRounds);
+  const plan = exclusive ? focusBudget(window, settings.dailyRounds) : roundPlan(window, settings.dailyRounds);
   const currentPanel = panels.find(panel => panel.judges.length === JUDGE_MODELS.length && JUDGE_MODELS.every(model => panel.judges.includes(model)));
   const comparisons = pairs.filter(row => row.id !== LIVE_ID);
   const prod = board.filter((c) => c.grp === 'prod' && c.enabled);
@@ -115,7 +117,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         <div className="actions">
           <Link href="/" className="button" aria-current={today ? 'page' : undefined}>今天</Link>
           <Link href="/?period=all" className="button" aria-current={!today ? 'page' : undefined}>全部历史</Link>
-          <form action={runNow}><button type="submit" disabled={!plan.remaining || settings.paused}>立即跑一轮</button></form>
+          {exclusive ? <Link className="button" href="/focus">50 题专测 →</Link> : <form action={runNow}><button type="submit" disabled={!plan.remaining || settings.paused}>立即跑一轮</button></form>}
           {!settings.paused && (
             <form action={setPaused}><input type="hidden" name="paused" value="1" /><button type="submit">暂停自动运行</button></form>
           )}
@@ -135,7 +137,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
           <span className={`tag ${settings.paused || !plan.remaining ? 'warn' : 'accent'}`}>{settings.paused ? '已暂停' : plan.message}</span>
         </div>
         <div className="small">
-          全天开跑 {window.started} 轮，已完成 {window.completed} 轮。{window.refreshed && `${clockLabel(window.start)} 刷新后已用 ${window.used} 轮。`}
+          全天开跑 {window.started} 轮，已完成 {window.completed} 轮。{!exclusive && window.refreshed && `${clockLabel(window.start)} 刷新后已用 ${window.used} 轮。`}
           自动额度剩余 <b>{plan.remaining} / {plan.limit} 轮</b>，按剩余时段分配。各型号调用上限另计。
         </div>
         <div className="daily-models">
@@ -145,7 +147,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         <div className="small muted">双评均分只计两位现任评委都打齐六维分的现役回答，按轮统计。调用数还包括改写、出题和报告等任务。</div>
         {panels.some(panel => panel !== currentPanel) && <div className="small">其他评分组合：{panels.filter(panel => panel !== currentPanel).map(panel =>
           `${panel.judges.map(modelName).join(' + ')} · ${panel.rounds} 轮 · 均分 ${fmt(panel.mean, 1)}`).join('；')}</div>}
-        {!window.refreshed && settings.dailyRounds > 0 && !plan.remaining && <details>
+        {!exclusive && !window.refreshed && settings.dailyRounds > 0 && !plan.remaining && <details>
           <summary>刷新今日自动轮数</summary>
           <form action={refreshDailyRounds} className="actions">
             <input type="hidden" name="day" value={window.day} />
@@ -203,7 +205,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         {page * size < stats.answered && <Link href={pageUrl(page + 1)}>下一页</Link>}
       </div>
 
-      <section className="card review-agent">
+      {exclusive ? <section className="card review-agent"><b>50 题专测 · 常规实验与出题暂停</b><Link href="/focus">查看逐代评分和对照证据 →</Link></section> : <section className="card review-agent">
         <div>
           <b>自动改进 · RSI</b>
           <div className="small">{settings.maxProdVariants ? `每 ${settings.evolveEvery} 轮复盘提示词` : '提示词迭代已关闭'}，每 {settings.harnessEvery} 轮分析注入与回答结构。仅在 Lab 复测，不自动上线。</div>
@@ -220,7 +222,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
           <Link href="/harness#inject" className="button">做注入实验</Link>
           <form action={harnessNow}><button type="submit">生成改进报告</button></form>
         </div>
-      </section>
+      </section>}
 
       <section className="workbench-directions" aria-labelledby="direction-title">
         <div className="workbench-section-heading">

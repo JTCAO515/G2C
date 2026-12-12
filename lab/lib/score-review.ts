@@ -1,4 +1,5 @@
 import { LIVE_ID } from './config.ts';
+import { ORIGINAL_WORDING } from './question-evidence.ts';
 import { JURY_WEIGHTS } from './model-scorecard.ts';
 
 const TODAY = "r.created_at >= (date_trunc('day', now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')";
@@ -8,7 +9,8 @@ export const TODAY_JURY = `with scored as (
   from rounds r join answers a on a.round_id = r.id and a.contestant_id = '${LIVE_ID}'
   join answer_scores s on s.answer_id = a.id and s.overall is not null
     and s.dims ?& array[${Object.keys(JURY_WEIGHTS).map(key => `'${key}'`).join(', ')}]
-  where r.data_mode = $1 and r.status = 'done' and ${TODAY}
+  where r.data_mode = $1 and r.status = 'done' and ${ORIGINAL_WORDING} and ${TODAY}
+    and not exists (select 1 from judgments j where j.round_id = r.id and j.judge_model = s.judge_model and j.error is not null)
     and a.error is null and btrim(a.final_text) <> '' and a.composite is not null
   group by a.id, a.composite
 )
@@ -20,7 +22,7 @@ function latestAnswers(today: boolean) {
   select distinct on (r.question_id) r.question_id, r.id as round_id, r.created_at, a.id as answer_id,
     a.composite as score, count(*) over (partition by r.question_id)::int as replies
   from rounds r join answers a on a.round_id = r.id and a.contestant_id = '${LIVE_ID}'
-  where r.data_mode = $1 and r.status = 'done' and a.error is null and btrim(a.final_text) <> ''
+  where r.data_mode = $1 and r.status = 'done' and ${ORIGINAL_WORDING} and a.error is null and btrim(a.final_text) <> ''
     ${today ? 'and ' + TODAY : ''}
   order by r.question_id, r.created_at desc, r.id desc
 )`;

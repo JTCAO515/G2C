@@ -8,7 +8,9 @@ import { revalidatePath } from 'next/cache';
 import { checkPassword, COOKIE, requireAuth } from '@/lib/auth';
 import { getSettings, json, logEvent, newId, one, q, saveSettings } from '@/lib/db';
 import { refreshToday } from '@/lib/daily-rounds';
-import { evolve, generateQuestions, pickJudges, tick } from '@/lib/engine';
+import { focusOnly } from '@/lib/focus-gate';
+import { controlFocus, dispatchRound } from '@/lib/focus';
+import { evolve, generateQuestions, pickJudges } from '@/lib/engine';
 import { preparePostTraining, runPostTraining } from '@/lib/post-training';
 import { queueMatrix } from '@/lib/matrix';
 import { queueManualPrompt, requestHarnessReport } from '@/lib/harness';
@@ -27,6 +29,7 @@ export async function login(form: FormData) {
 
 export async function refreshDailyRounds(form: FormData) {
   await requireAuth();
+  await ordinaryOnly();
   const result = await refreshToday(text(form, 'day'), Number(text(form, 'limit')));
   revalidatePath('/');
   redirect(`/?refresh=${result}`);
@@ -47,9 +50,21 @@ function background(work: () => Promise<unknown>, label: string) {
   });
 }
 
+export async function changeFocus(form: FormData) {
+  await requireAuth();
+  const result = await controlFocus(text(form, 'intent'), text(form, 'expected'));
+  revalidatePath('/');
+  revalidatePath('/focus');
+  redirect(result === 'ok' ? '/focus' : '/focus?error=' + result);
+}
+
+async function ordinaryOnly() {
+  if (await focusOnly()) redirect('/focus?error=exclusive');
+}
+
 export async function runNow() {
   await requireAuth();
-  background(() => tick({ force: true }), '手动运行');
+  background(() => dispatchRound({ force: true }), '手动运行');
   await logEvent('manual', '手动触发了一轮');
   revalidatePath('/');
 }
@@ -64,12 +79,14 @@ export async function setPaused(form: FormData) {
 
 export async function evolveNow() {
   await requireAuth();
+  await ordinaryOnly();
   background(async () => evolve(await getSettings()), '手动进化');
   revalidatePath('/');
 }
 
 export async function generateNow() {
   await requireAuth();
+  await ordinaryOnly();
   background(async () => generateQuestions(await getSettings(), 5), '手动出题');
   revalidatePath('/questions');
 }
@@ -77,6 +94,7 @@ export async function generateNow() {
 // ---------- questions ----------
 export async function addQuestion(form: FormData) {
   await requireAuth();
+  await ordinaryOnly();
   const turns = lines(text(form, 'turns'));
   const locale = text(form, 'locale') === 'en' ? 'en' : 'zh';
   const scenario = text(form, 'scenario') || 'practical';
@@ -94,7 +112,7 @@ export async function addQuestion(form: FormData) {
     [id, locale, scenario, json(turns), json(checks), text(form, 'why') || null, text(form, 'reference') || null],
   );
   await logEvent('question', `你出了一道题：${turns[0].slice(0, 60)}`, id);
-  if (form.get('run_now')) background(() => tick({ questionId: id, force: true }), '作答');
+  if (form.get('run_now')) background(() => dispatchRound({ questionId: id, force: true }), '作答');
   redirect(`/questions/${id}`);
 }
 
@@ -102,6 +120,7 @@ export async function addQuestion(form: FormData) {
  * high priority, played first, and each one's first round goes to the review queue for a spot check. */
 export async function importQuestions(form: FormData) {
   await requireAuth();
+  await ordinaryOnly();
   const builtin = text(form, 'builtin');
   let raw: unknown;
   if (builtin) {
@@ -140,8 +159,9 @@ export async function importQuestions(form: FormData) {
 
 export async function runQuestion(form: FormData) {
   await requireAuth();
+  await ordinaryOnly();
   const id = text(form, 'id');
-  background(() => tick({ questionId: id, force: true }), '作答');
+  background(() => dispatchRound({ questionId: id, force: true }), '作答');
   revalidatePath(`/questions/${id}`);
 }
 
@@ -204,6 +224,7 @@ export async function toggleRule(form: FormData) {
 // ---------- contestants ----------
 export async function toggleContestant(form: FormData) {
   await requireAuth();
+  await ordinaryOnly();
   await q(`update contestants set enabled = not enabled where id = $1`, [text(form, 'id')]);
   revalidatePath('/contestants');
 }
@@ -254,6 +275,7 @@ export async function updateSettings(form: FormData) {
 // ---------- harness reports ----------
 export async function harnessNow() {
   await requireAuth();
+  await ordinaryOnly();
   // The next run of /api/harness/run (cron, every 5 minutes, 800 s limit) picks the request up. A server action
   // cannot hold a report: its function stops at 300 s, and analysis plus synthesis can take longer.
   await requestHarnessReport();
@@ -264,6 +286,7 @@ export async function harnessNow() {
 
 export async function queuePromptTrial(form: FormData) {
   await requireAuth();
+  await ordinaryOnly();
   const variants = [];
   for (const suffix of ['', '_b']) {
     const title = text(form, `title${suffix}`);
@@ -286,6 +309,7 @@ export async function queuePromptTrial(form: FormData) {
  * answers with an extra context block and/or another thinking depth, paired against the live Lio on the same round. */
 export async function queueInjection(form: FormData) {
   await requireAuth();
+  await ordinaryOnly();
   const fail = (message: string) => redirect('/harness?inject_error=' + encodeURIComponent(message) + '#inject');
   const scenarios = form.getAll('scenarios').map(String).filter(Boolean);
   const keywords = text(form, 'keywords').split(/[,，、\n]/).map((w) => w.trim()).filter(Boolean);
@@ -313,6 +337,7 @@ export async function queueInjection(form: FormData) {
 
 export async function decideHarnessItem(form: FormData) {
   await requireAuth();
+  await ordinaryOnly();
   const id = text(form, 'id');
   const decision = ['adopt', 'reject', 'later', 'pending'].includes(text(form, 'decision')) ? text(form, 'decision') : 'pending';
   const item = await one<{ report_id: string; contestant_id: string | null; test_status: string }>(
@@ -329,6 +354,7 @@ export async function decideHarnessItem(form: FormData) {
 
 export async function createMatrix(form: FormData) {
   await requireAuth();
+  await ordinaryOnly();
   const fail = (message: string) => redirect('/harness/compare?error=' + encodeURIComponent(message));
   const questionId = text(form, 'question');
   const hypothesis = text(form, 'hypothesis');
@@ -364,14 +390,16 @@ export async function createMatrix(form: FormData) {
 
 export async function runMatrixNow(form: FormData) {
   await requireAuth();
+  await ordinaryOnly();
   const matrixId = text(form, 'id');
   if (!/^mx-[0-9a-f]{8}$/.test(matrixId)) redirect('/harness/compare');
-  background(() => tick({ matrixId, force: true }), '跨模型对照');
+  background(() => dispatchRound({ matrixId, force: true }), '跨模型对照');
   revalidatePath(`/harness/compare/${matrixId}`);
 }
 
 export async function createPostTraining(form: FormData) {
   await requireAuth();
+  await ordinaryOnly();
   const result = await preparePostTraining(text(form, 'source_id'), text(form, 'teacher'));
   if ('error' in result) redirect('/harness/post-training?error=' + encodeURIComponent(result.error));
   background(() => runPostTraining(result.id), 'Harness 后训练');

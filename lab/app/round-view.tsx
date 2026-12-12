@@ -49,6 +49,9 @@ export async function RoundView({ roundId, reveal, reviewMode, basePath }: { rou
       `select * from reviews where round_id = $1 order by created_at`, [roundId]),
   ]);
   if (!round) return <p className="muted">找不到这一轮。</p>;
+  const actual = answers.find(answer => !answer.error && answer.transcript.length)?.transcript
+    .filter(message => message.role === 'user').map(message => message.content);
+  const changed = !!actual?.length && JSON.stringify(actual) !== JSON.stringify(question?.turns);
   const name = (a: AnswerRow) => (reveal ? `${a.label} · ${a.model}${a.depth ? ` · ${DEPTHS[a.depth]}` : a.thinking ? ' · 思考' : ''}` : `回答 ${a.blind_label}`);
 
   return (
@@ -63,7 +66,7 @@ export async function RoundView({ roundId, reveal, reviewMode, basePath }: { rou
           {round.reviewed && <span className="tag good">已抽查</span>}
           <span className="muted small" style={{ marginLeft: 'auto' }}>{when(round.created_at)} · 裁判分歧 {fmt(round.disagreement)} 分</span>
         </div>
-        {question && <Turns turns={question.turns} />}
+        {changed ? <><b>本轮实际问法 · 与题库原文不同</b><Turns turns={actual} /></> : question && <Turns turns={question.turns} />}
         {question?.why && <div className="muted small">出题意图：{question.why}</div>}
         <div className="actions small">
           {question && <Link href={`/questions/${question.id}`}>这道题的全部记录</Link>}

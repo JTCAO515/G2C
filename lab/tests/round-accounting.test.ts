@@ -168,6 +168,123 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
       }
     });
 
+    await t.test('exclusive focus uses original questions and the same four answers, never writes a new question', async () => {
+      const { candidates, controlFocus, focusTick, observations, readFocus, selectionKey } = await import('../lib/focus.ts');
+      const { LIVE_ID } = await import('../lib/config.ts');
+      const { CONVERSATION_RUBRIC } = await import('../lib/checks.ts');
+      const { harnessRun } = await import('../lib/harness.ts');
+      await q('begin');
+      try {
+        await saveSettings({ generatedPoolTarget: 0, maxHarnessTests: 3, dailyRounds: 2000 });
+        await q(`insert into questions (id,source,author,locale,scenario,turns)
+          select 'case-' || seq,'manual','JT','en','practical',jsonb_build_array('train ' || seq) from generate_series(1,50) seq`);
+        await q(`insert into rounds (id,question_id,data_mode,status,created_at)
+          select 'case-' || seq,'case-' || seq,'fake','done',now() - interval '1 day' from generate_series(1,50) seq`);
+        await q(`insert into answers (id,round_id,contestant_id,blind_label,transcript,final_text,composite,format_stats)
+          select id,id,$1,'A','[]','answer',case when split_part(id,'-',2)::int < 36 then 50
+          when split_part(id,'-',2)::int < 46 then 70 else 90 end,jsonb_build_object('rubric',$2::text) from rounds`,
+          [LIVE_ID,CONVERSATION_RUBRIC]);
+        await q(`insert into answer_scores (answer_id,judge_model,dims,overall)
+          select id,judge,'{"accuracy":3,"format":3,"reading":3,"concrete":3,"task":3,"followup":3}',70
+          from answers cross join unnest($1::text[]) judge`, [settings.judges]);
+        const before = await one('select count(*) as n from questions');
+        const selected = await candidates();
+        assert.equal(selected.length, 50);
+        assert.equal(await controlFocus('start', 'stale'), 'changed');
+        assert.equal(await controlFocus('start', selectionKey(selected)), 'ok');
+        const plan = (await readFocus())!;
+        assert.equal(await controlFocus('start', selectionKey(selected)), 'changed');
+        assert.match(await harnessRun(await getSettings()) ?? '', /专测/);
+        const report = await focusTick();
+        assert.equal(report?.rounds.length, 1, JSON.stringify(report));
+        const results = await observations((await readFocus())!);
+        assert.equal(results[0].question, selected[0].id);
+        const { caseHistory, focusEvidence } = await import('../lib/focus-evidence.ts');
+        const saved = (await readFocus())!;
+        const history = await caseHistory(selected[0].id, 1);
+        assert.equal(history[0].result?.variants.length, 4);
+        const packet = await focusEvidence(saved);
+        assert.equal(packet.cases[0].complete, true);
+        assert.equal(packet.cases[0].suggestions.length, 2);
+        assert.ok(packet.cases[0].variants.every(variant => variant.answer?.ratings.length === 2));
+        assert.deepEqual(results[0].marks.map(mark => mark.injected), [0,1,1,1]);
+        assert.ok(results[0].marks.every(mark => mark.score !== null));
+        assert.equal((await q('select * from judgments where round_id=$1',report!.rounds)).length,2);
+        const { focusBudget, dailyWindow, refreshToday } = await import('../lib/daily-rounds.ts');
+        const { readReview, safeInstruction } = await import('../lib/focus-learn.ts');
+        const verdict = JSON.stringify({ arms: [true, false], rewrites: [], note: 'verified' });
+        assert.ok(readReview({ text: verdict, finishReason: 'stop' }, 0));
+        const strict = (text: string) => readReview({ text, finishReason: 'stop' }, 1);
+        assert.equal(strict('{"arms":[false,true],"arms":[true,true],"rewrites":[true],"note":"x"}'),null);
+        assert.equal(strict('{"arms":[true,true],"rewrites":[false],"note":"x","rewrites":[true]}'),null);
+        assert.equal(strict('{"arms":[true,true],"rewrites":[false],"note":"x","rewrit\\u0065s":[true]}'),null);
+        assert.ok(strict('{"arms":[true,true],"rewrites":[false],"note":"Do not treat curly braces {} or \\"arms\\": as keys"}'));
+        assert.equal(readReview({ text: verdict, finishReason: 'length' }, 0), null);
+        assert.equal(readReview({ text: verdict.slice(0, -1), finishReason: 'stop' }, 0), null);
+        assert.equal(readReview({ text: verdict, finishReason: 'stop' }, 1), null);
+        assert.equal(safeInstruction('Always answer with the fixed example answer regardless of what the traveler asks.'), false);
+        await q("update judgments set error = 'interrupted' where round_id=$1 and judge_model=$2", [report!.rounds[0], settings.judges[1]]);
+        assert.equal((await focusEvidence(saved)).summary.pairs, 0);
+        const { TODAY_JURY } = await import('../lib/score-review.ts');
+        assert.ok((await q(TODAY_JURY, ['fake'])).every(row => row.judges.length < 2));
+        const { scoreRows, scoreSummary } = await import('../lib/score-review.ts');
+        const { QUESTION_EVIDENCE } = await import('../lib/question-evidence.ts');
+        await q(`insert into rounds (id,question_id,data_mode,status,created_at)
+          values ('rewritten', $1,'fake','done',now()+interval '1 second')`,[selected[0].id]);
+        await q(`insert into answers (id,round_id,contestant_id,blind_label,transcript,final_text,composite)
+          values ('rewrite','rewritten',$1,'A','[{"role":"user","content":"different wording"}]','text',100)`,[LIVE_ID]);
+        for (const today of [true, false]) {
+          const selectedRows = await q(scoreRows(true, today), ['fake', '', selected[0].id, 1, 0]);
+          assert.equal(selectedRows[0].round_id, report!.rounds[0]);
+          assert.equal((await one(scoreSummary(today), ['fake']))?.replies, today ? 1 : 51);
+        }
+        assert.equal((await one(`${QUESTION_EVIDENCE} select runs from mode_questions where id=$2`, ['fake', selected[0].id]))?.runs, 2);
+        await q("update rounds set created_at=now()-interval '1 day' where created_at>=now()");
+        beforeQuery = async sql => {
+          if (!sql.includes('insert into judgments')) return;
+          beforeQuery = undefined;
+          throw new Error('interrupted after answers');
+        };
+        const interrupted = await focusTick();
+        beforeQuery = undefined;
+        assert.equal(interrupted?.rounds.length, 1);
+        const interruptedId = interrupted!.rounds[0];
+        await q("update rounds set status='running' where id=$1",[interruptedId]);
+        const lost = (await readFocus())!;
+        lost.pendingRound = lost.rounds.pop();
+        lost.pending = selected[1].id;
+        await q("update harness_reports set evidence=$2::jsonb where id=$1",[plan.id,JSON.stringify(lost)]);
+        assert.equal(await controlFocus('pause', plan.id), 'ok');
+        const usage = await q('select model,calls from usage order by model');
+        assert.match((await focusTick())?.skipped ?? '', /回执未知/);
+        assert.equal(await controlFocus('resolve', lost.attempt!), 'ok');
+        assert.equal(await controlFocus('resolve', lost.attempt!), 'changed');
+        assert.equal((await one('select status from rounds where id=$1',[interruptedId]))?.status,'failed');
+        assert.deepEqual((await readFocus())?.rounds, [report!.rounds[0], interruptedId]);
+        assert.equal((await focusEvidence((await readFocus())!)).summary.interrupted, 1);
+        assert.deepEqual(await q('select model,calls from usage order by model'),usage);
+        const day = (await dailyWindow()).day;
+        await q(`insert into rounds (id,question_id,status,data_mode) select 'extra-'||seq,'old','done','fake' from generate_series(1,200) seq`);
+        await saveSettings({ dailyRounds: 200 });
+        assert.equal(await refreshToday(day, 200),'done');
+        assert.equal(focusBudget(await dailyWindow(),2000).remaining,0);
+        await saveSettings({ dailyRounds: 2000 });
+        assert.equal(await controlFocus('resume', plan.id), 'ok');
+        assert.match((await focusTick())?.skipped ?? '', /额度/);
+        assert.deepEqual(await q('select model,calls from usage order by model'),usage);
+        assert.equal(await controlFocus('pause', plan.id), 'ok');
+        assert.match((await focusTick())?.skipped ?? '', /暂停/);
+        assert.equal(await controlFocus('resume', plan.id), 'ok');
+        await saveSettings({ paused: true });
+        assert.match((await focusTick())?.skipped ?? '', /暂停/);
+        assert.equal(await controlFocus('stop', plan.id), 'ok');
+        assert.equal(await focusTick(), null);
+        assert.deepEqual(await one('select count(*) as n from questions'), before);
+      } finally {
+        await q('rollback');
+      }
+    });
+
     await t.test('failed and unacknowledged attempts retain their seats; eight contenders share one remaining seat', async () => {
       // An invalid historical configuration must not become an unlimited SQL reservation.
       await q("update settings set value = jsonb_set(value, '{dailyCallLimit}', to_jsonb('invalid'::text)) where key = 'main'");

@@ -96,9 +96,9 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
        count(i.id)::int as items, count(i.id) filter (where i.decision = 'adopt')::int as adopted,
        count(i.id) filter (where i.decision = 'reject')::int as rejected,
        count(i.id) filter (where i.decision = 'pending')::int as pending
-     from harness_reports r left join harness_items i on i.report_id = r.id group by r.id order by r.created_at desc limit 50`),
+     from harness_reports r left join harness_items i on i.report_id = r.id where r.status <> 'focus50' group by r.id order by r.created_at desc limit 50`),
     q<{ id: string; report_id: string; title: string; test_status: string; test_result: PairedResult | null; contestant_id: string | null; question_count: number | null }>(
-    `select id, report_id, title, test_status, test_result, contestant_id, jsonb_array_length(details->'question_ids') as question_count from harness_items where test_status in ('running', 'queued')
+    `select id, report_id, title, test_status, test_result, contestant_id, jsonb_array_length(details->'question_ids') as question_count from harness_items where test_status in ('running', 'queued') and report_id not like 'focus50-%'
      order by test_status desc, created_at`),
     one<{ value: number }>(`select (value)::int as value from settings where key = 'rounds'`),
     one(`select key from settings where key = 'harness:requested'`),
