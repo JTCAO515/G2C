@@ -2458,7 +2458,8 @@ import CryptoKit
                 app.launch()
                 XCTAssertTrue(app.staticTexts["An earlier reply."].waitForExistence(timeout: 12))
                 let menu = app.buttons["lio.menu"]
-                for button in [menu, app.buttons["lio.attach"], app.buttons["lio.voice"]] {
+                XCTAssertFalse(app.buttons["lio.attach"].exists)
+                for button in [menu, app.buttons["lio.voice"]] {
                     XCTAssertTrue(button.isHittable)
                     XCTAssertGreaterThanOrEqual(button.frame.width, 44)
                     XCTAssertGreaterThanOrEqual(button.frame.height, 44)
@@ -2521,30 +2522,27 @@ import CryptoKit
             for tab in tabs { XCTAssertTrue(tab.exists, tab.debugDescription) }
             for pair in zip(tabs, tabs.dropFirst()) { XCTAssertLessThan(pair.0.frame.midX, pair.1.frame.midX) }
             XCTAssertTrue(tabs[3].isSelected)
-            let attach = app.buttons["lio.attach"], voice = app.buttons["lio.voice"]
-            XCTAssertTrue(attach.exists && voice.exists)
+            let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
+            let keyboard = app.buttons["lio.voice"]
+            XCTAssertTrue(composer.isHittable && keyboard.isHittable)
+            XCTAssertEqual(keyboard.label, en ? "Open keyboard" : "打开键盘")
+            for id in ["lio.attach", "lio.attach.menu", "lio.attach.unavailable",
+                       "lio.attach.camera", "lio.attach.photos", "lio.attach.file"] {
+                XCTAssertFalse(app.descendants(matching: .any)[id].exists, id)
+            }
             XCTAssertFalse(app.buttons["lio.send"].exists)
-            // The 44pt targets sit 2pt inside the capsule, so the rings' centres are 24pt in from its ends.
-            XCTAssertEqual(attach.frame.midY, voice.frame.midY, accuracy: 1)
-            XCTAssertEqual(attach.frame.minX - 2, bar.frame.minX, accuracy: 1.5)
-            XCTAssertEqual(voice.frame.maxX + 2, bar.frame.maxX, accuracy: 1.5)
+            // The text starts 16pt inside the 2pt inset. The keyboard target ends at the opposite inset.
+            XCTAssertEqual(composer.frame.midY, keyboard.frame.midY, accuracy: 1)
+            XCTAssertEqual(composer.frame.minX - 18, bar.frame.minX, accuracy: 1.5)
+            XCTAssertEqual(keyboard.frame.maxX + 2, bar.frame.maxX, accuracy: 1.5)
             XCTAssertEqual(bar.frame.minX - window.minX, window.maxX - bar.frame.maxX, accuracy: 1)
-            XCTAssertEqual(bar.frame.minY - (attach.frame.maxY + 1.5), 12, accuracy: 2)
-            for button in [menu, sos, attach, voice] {
+            XCTAssertEqual(bar.frame.minY - (keyboard.frame.maxY + 1.5), 12, accuracy: 2)
+            for button in [menu, sos, keyboard] {
                 XCTAssertGreaterThanOrEqual(button.frame.width, 44)
                 XCTAssertGreaterThanOrEqual(button.frame.height, 44)
             }
             shot("home")
             try app.auditOnceSettled(for: .all)
-
-            // Plus opens the attachment menu; its items are shown, not offered, and say why.
-            attach.tap()
-            let unavailable = app.staticTexts["lio.attach.unavailable"]
-            XCTAssertTrue(unavailable.waitForExistence(timeout: 3))
-            for id in ["camera", "photos", "file"] { XCTAssertFalse(app.buttons["lio.attach.\(id)"].isEnabled) }
-            shot("attachments")
-            attach.tap()
-            XCTAssertTrue(unavailable.waitForNonExistence(timeout: 3))
 
             // New chat from the menu (before sending: a reply still on its way keeps New chat unavailable).
             menu.tap()
@@ -2556,15 +2554,18 @@ import CryptoKit
             XCTAssertTrue(app.buttons["lio.example.0"].waitForExistence(timeout: 8))
             XCTAssertFalse(app.staticTexts["An earlier reply."].exists)
 
-            // Keyboard: the tab bar steps aside, Send replaces the microphone once there is text, and sends.
-            let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
-            composer.tap()
+            // Focus through the keyboard shortcut. Only an explicit Send submits the draft.
+            keyboard.tap()
             XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
             XCTAssertTrue(bar.waitForNonExistence(timeout: 3), "the bar steps aside for the keyboard")
-            composer.typeText(en ? "Is the Bund open at night?" : "外滩晚上能去吗？")
+            let draft = en ? "Is the Bund open at night?" : "外滩晚上能去吗？"
+            composer.typeText(draft)
+            XCTAssertEqual(composer.value as? String, draft)
             let send = app.buttons["lio.send"]
             XCTAssertTrue(send.waitForExistence(timeout: 3))
-            XCTAssertFalse(voice.exists)
+            XCTAssertFalse(keyboard.exists)
+            XCTAssertGreaterThanOrEqual(send.frame.width, 44)
+            XCTAssertGreaterThanOrEqual(send.frame.height, 44)
             shot("typing")
             XCTAssertTrue(send.isEnabled)
             send.tap()
