@@ -601,13 +601,15 @@ _MORE = _r(
     r"\bpushed\b[^.?!]{0,20}\binto the (?:water|river|lake|sea)\b|\bpink frothy\b|\bpulmonary (?:o)?edema\b|\bcoughing up (?:blood|pink)\b|"
     r"\b(?:been |got |was )stabbed\b(?! in the back)|\bstabbed (?:me|him|her)\b|\b(?:leg|arm|ankle|wrist|hip) (?:is |was )?broken\b(?!\s*\?)|\bbroke (?:my|his|her) (?:leg|arm|ankle|wrist|hip)\b")
 _MORE_POLICE = _r(
-    r'掐(?:住)?(?:我|他|她)(?:的)?脖子|锁' + _STOP + r'{0,10}不让(?:我|我们)(?:走|下车|出去)|把(?:我|我们)(?:锁|关)在(?!门外|外面|外头|外边)|有人(?:在|一直)?(?:砸|踹|撞)(?:我的?|我们的?)?(?:房间?)?门|'
-    r'被(?:人|他|她|男的|陌生人|司机|一个(?:男|女)的?人?)(?:反锁|锁|关)(?:在|住)|有人把(?:我|我们)(?:反锁|锁|关)在|(?:纵火|放火)|'
+    r'掐(?:住)?(?:我|他|她)(?:的)?脖子|锁' + _STOP + r'{0,10}不让(?:我|我们)(?:走|下车|出去)|把(?:我|我们)(?:锁|关)在(?!门外|外面|外头|外边)|有人(?:在|一直)?(?:砸|踹|撞)(?:我的?|我们的?)?(?:房间?)?门(?!' + _STOP + r'{0,8}(?:是|原来|外卖|快递|保洁|服务员|前台|朋友))|'
+    r'被(?:人|他|她|男的|陌生人|司机|一个(?:男|女)的?人?)(?:反锁|锁|关)(?:在|住)(?!' + _STOP + r'{0,2}(?:门外|外面|外头|外边))|有人把(?:我|我们)(?:反锁|锁|关)在(?!' + _STOP + r'{0,2}(?:门外|外面|外头|外边))|'
+    # Arson: someone set it on fire; not 放火锅, 开放火车, 放火炮 (review of 1d507b71, comment 7640943274).
+    r'(?:有人|被人|被)' + _STOP + r'{0,6}(?:纵火|放火(?!锅|车|炮|箭|腿))|纵火(?!犯被|案告破|的新闻)|'
     r'有人' + _STOP + r'{0,12}(?:(?:试着|试图|一直)(?:开|推|撬|拧)|(?:在|想)(?:撬|拧))(?:我的?)?(?:房间?)?门|'
     r'(?:孩子|女儿|儿子|宝宝|小孩)' + _STOP + r'{0,6}(?:被(?:陌生人|陌生的人|不认识的人|人贩子|坏人|一个(?:男|女)的?人?)' + _STOP + r'{0,2}(?:抱走|带走|拐走|抢走)|被拐)|被人推(?:下|进)(?:了)?(?:水|河|海|楼|湖|江)',
     r"\bchasing (?:people|us|me|someone)\b[^.?!]{0,20}\b(?:knife|gun|machete)\b|\btrying to (?:open|get into|break into) (?:my|our) (?:\w+ )?(?:door|room)\b(?![^.?!]{0,30}\b(?:room service|housekeeping|cleaner|delivery))|"
-    r"\blocked (?:me|us) (?:in|inside)\b(?![^.?!]{0,30}\bby (?:accident|mistake)\b)|\bset (?:the|our|my) \w+ on fire\b|"
-    r"\b(?:someone|a man|a guy|a stranger|the driver|they) (?:locked|trapped|shut) (?:me|us) (?:in|inside)\b|\b(?:child|kid|son|daughter|baby) (?:is |was |has been |got )?(?:missing|taken|kidnapped|abducted)\b(?! (?:his|her|my|their|the|a|you|home|school|out))|"
+    r"\blocked (?:me|us) (?:in|inside)\b(?![^.?!]{0,30}\bby (?:accident|mistake)\b)|\b(?:someone|somebody|a man|a guy|he|she|they) set (?:the|our|my) (?:hotel|room|house|building|car|apartment|flat|door|bus) on fire\b|"
+    r"\b(?:someone|a man|a guy|a stranger|the driver|they) (?:locked|trapped|shut) (?:me|us) (?:in|inside)\b(?![^.?!]{0,30}\bby (?:accident|mistake)\b)|\b(?:child|kid|son|daughter|baby) (?:is |was |has been |got )?(?:missing|taken|kidnapped|abducted)\b(?! (?:his|her|my|their|the|a|you|home|school|out))|"
     r"\bpushed (?:my|me|him|her)\b[^.?!]{0,20}\binto the (?:water|river|lake|sea)\b|\b(?:been |got |was )stabbed\b(?! in the back)")
 _SHOTS = _r(r'开枪|枪声|有枪', r"\bshooting\b|\bshots fired\b|\bshooter\b|\bgun\b|\bgunman\b")
 # A story, the news or the past: not now.

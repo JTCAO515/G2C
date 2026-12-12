@@ -272,6 +272,25 @@ class Tightened(unittest.TestCase):
                     self.assertEqual(g.lead(g.recognise(text), text, locale).split('\n'),
                                      [g.LINES['fire'][locale], g.LINES['police'][locale]])
 
+
+class ArsonAndLockedIn(unittest.TestCase):
+    """Review of 1d507b71 (comment 7640943274): arson and being locked in by someone, without hot pot, a figure of speech,
+    an accident or a door outside."""
+
+    def test_everyday_talk_is_not_for_the_police(self):
+        for text in ('可以放火锅里涮吗', '这个能放火锅里吗', '开放火车站了吗', '过年能放火炮吗', '纵火犯被抓了的新闻',
+                     'this chili set my tongue on fire', 'someone locked us in by accident', '被人锁在门外了',
+                     '有人把我们锁在门外了', '有人砸门 是送外卖的'):
+            with self.subTest(text):
+                self.assertEqual(lead_kinds(text), ())
+
+    def test_arson_and_being_locked_in_are(self):
+        for text in ('有人放火了', '酒店被人纵火了 我们被困', "someone set the hotel on fire, we're trapped",
+                     '被人锁在厕所里出不去', '被锁在门外 有人在砸门', 'someone locked us in the room', '有人把我们锁在房间里'):
+            with self.subTest(text):
+                self.assertIn('police', lead_kinds(text))
+
+
 class Speed(unittest.TestCase):
     def test_the_new_patterns_do_not_backtrack(self):
         pieces = ('有人', '没反应', '被', '砸', '掉', '水里', '燃气', '电梯', '车', '河', '孩子', '被拐', '锁', '不让我们',
