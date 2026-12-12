@@ -1,30 +1,25 @@
-# CJMessageClient — local recovery core candidate
+# CJMessageClient
 
-Owner: CJ009; exclusive `ios/Modules/CJMessageClient/**`. Parent source
-`9e2a7e3cfe89cccabb691c5febe9e74938c6b1ee`. No CJShell/CJAuth/root project/generated
-client changes. Self-contained Swift6 package using platform Foundation/CryptoKit;
-no third-party package, network, endpoint or second OpenAPI. iOS17/macOS14 manifest
-platforms are engineering baselines, not a product support declaration.
+The [manifest](Package.swift) separates [original-action recovery](Sources/CJMessageClient/), [HTTP and Lio wire handling](Sources/CJMessageHTTP/) and the [key bridge](Sources/CJMessageKeyBridge/). The HTTP target uses CJAPI from the root package. The bridge uses CJMessageKeys from CJAuth. Use the [current Swift package workflow](../../README.md) without separate Git exports or key preparation.
+
+A recovered action is for reconciliation. Check the [send permit](../../../contracts/message/SEND-PERMIT.md) and [ADR-0008](../../../docs/adr/0008-message-send-permit.md) before changing first-send behavior. A missing receipt does not authorize resending.
 
 ## Original action and recovery
 
-Host supplies the original UTF-8 Data and stable message ID once, before first send.
-The package never builds/re-encodes server JSON, creates replacement message IDs,
+The host supplies the original UTF-8 data and stable message ID once, before first send.
+The [recovery core](Sources/CJMessageClient/Recovery.swift) never re-encodes server JSON, creates replacement message IDs,
 changes bytes for language, or derives authority from payload. `stage` preserves exact
 bytes; same ID/different bytes conflicts and the same raw body cannot be re-keyed.
 ID dictionary keys encode exact UTF-8, avoiding Swift canonical-Unicode equality aliases.
-The future generated transport must validate that body and ID correspond to its fixed
+The transport must validate that body and ID correspond to its fixed
 wire schema before staging; staging is not server schema validation or acceptance.
 No semantic-equivalence inference detects a caller deliberately inventing an entirely
 new body/ID; this package exposes no automatic retry/re-key workflow.
 
 `beginSubmission` atomically persists queryRequired BEFORE returning bytes to transport.
-Thus only the first staged action can produce a submission; a crash before actual send
-may conservatively require query. Unknown result, commitUnknown and lost ACK stay
+Only a fresh authorization for that lease and digest permits submission. Reloading a staged action makes it query-only, even if a crash preceded dispatch. Unknown result, commitUnknown and lost ACK stay
 query-only. Query null becomes notObserved, never authority for another POST. Only a
-current operation with matching original ID/digest accepts an opaque receipt. A later
-transport must decode/verify the official receipt first; this package defines no wire
-receipt type. Accepted records cannot be downgraded by duplicate/old callbacks.
+current operation with matching original ID/digest accepts an opaque receipt. The transport must decode and verify the official receipt before handing it to the core. Accepted records cannot be downgraded by duplicate/old callbacks.
 
 Drafts remain separate from staged actions; edits/language changes do not modify any
 original action or implicitly clear a newer draft. No automatic deletion/TTL policy.
@@ -70,7 +65,9 @@ loss proof. Size/retention/backups/key rotation/deletion and rollback of old val
 snapshots need the approved storage/cleanup lifecycle; this package does not supply an
 anti-rollback monotonic authority or claim full cleanup. Host must bound inputs/storage.
 
-## Tests and current result
+## Historical tests and integration notes
+
+The results, fixed exports and preparation steps below apply only to their original revisions. They do not describe the current dependency graph or enable live writes.
 
 `swift test --package-path ios/Modules/CJMessageClient` (9 Swift Testing cases). Some
 sandboxes require the normal tool approval to run SwiftPM manifests; local caches were
@@ -85,7 +82,7 @@ provider. All data are synthetic, with no real credentials and no network calls.
 
 Core PASS does not prove generated transport, actual AUTH/Keychain host integration,
 iOS device file protection, CJShell behavior, real service or independent acceptance.
-No existing PG suite rerun. Issue10 remains open; early core is ready for fixed-head review.
+No existing PG suite rerun. For later work see [#10](https://github.com/JTCAO515/G2C/issues/10).
 
 Transport delta: see [TRANSPORT.md](TRANSPORT.md). CJMessageHTTP now consumes exact
 CJ005 d886677 CJAPI through an ignored fixed export (prepare script required). Receive

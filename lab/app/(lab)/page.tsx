@@ -5,32 +5,42 @@ import { getSettings, one, q } from '@/lib/db';
 import { HARNESS_AREAS } from '@/lib/prompts';
 import { RuntimePanel } from '../runtime-panel';
 import { runtimeStatus } from '@/lib/runtime-status';
-import { scoreRows, SCORE_SUMMARY, type ScoreSummary, type ScoreRow } from '@/lib/score-review';
-import { fakeMode, roundMode } from '@/lib/models';
-import { leaderboard, roundsToday, TODAY_START } from '@/lib/engine';
+import { scoreRows, scoreSummary, TODAY_JURY, type ScoreSummary, type ScoreRow } from '@/lib/score-review';
+import { available, fakeMode, pausedModels, roundMode } from '@/lib/models';
+import { clockLabel, dailyWindow, roundPlan } from '@/lib/daily-rounds';
+import { leaderboard } from '@/lib/engine';
 import { costCny } from '@/lib/pricing';
-import { ANSWER_MODELS, JUDGE_MODELS } from '@/lib/model-policy';
-import { harnessNow, runNow, setPaused } from '../actions';
+import { ANSWER_MODELS, CLAUDE_OPUS, CLAUDE_SONNET, GPT_ASTRA_63, GPT_SOL, JUDGE_MODELS } from '@/lib/model-policy';
+import { harnessNow, refreshDailyRounds, runNow, setPaused } from '../actions';
 import { fmt, ScoreTag, SOURCE, when } from '../ui';
 
-export default async function Overview({ searchParams }: { searchParams: Promise<{ sort?: string; page?: string }> }) {
+const names: Record<string, string> = {
+  [CLAUDE_OPUS]: 'Claude Opus 5.5', [GPT_ASTRA_63]: 'GPT-6.3 Astra', [CLAUDE_SONNET]: 'Sonnet 5.5', [GPT_SOL]: 'GPT-6.2 Sol',
+};
+const modelName = (model: string) => names[model] ?? model.split('/').at(-1);
+
+export default async function Overview({ searchParams }: { searchParams: Promise<{ sort?: string; page?: string; period?: string; refresh?: string }> }) {
   const params = await searchParams;
   const mode = roundMode();
   const page = /^[1-9]\d{0,5}$/.test(params.page ?? '') ? Number(params.page) : 1;
-  const recent = params.sort === 'recent';
-  const pageUrl = (value: number) => `/?page=${value}${recent ? '&sort=recent' : ''}`;
+  const today = params.period !== 'all';
+  const period = today ? 'today' : 'all';
+  const recent = params.sort ? params.sort === 'recent' : today;
+  const pageUrl = (value: number, newest = recent) => `/?period=${period}&page=${value}&sort=${newest ? 'recent' : 'weak'}`;
   const size = 12;
   // All independent, so they run at once: one database round trip of wall time.
-  const [settings, status, board, pairs, today, usage, [stats], rows, events, directions, totalUsage, totals] = await Promise.all([
+  const [settings, status, board, pairs, window, panels, disabled, usage, [stats], rows, events, directions, totalUsage, totals] = await Promise.all([
     getSettings(),
     runtimeStatus(),
     leaderboard(),
     q<RunComparison>(RSI_COMPARISONS, [mode, JUDGE_MODELS]),
-    roundsToday(),
+    dailyWindow(),
+    q<{ judges: string[]; rounds: number; mean: number }>(TODAY_JURY, [mode]),
+    pausedModels(),
     q<{ model: string; calls: number; failures: number; input_tokens: string; output_tokens: string }>(
       `select model, calls, failures, input_tokens, output_tokens from usage where day = (now() at time zone 'Asia/Shanghai')::date`),
-    q<ScoreSummary>(SCORE_SUMMARY, [mode]),
-    q<ScoreRow>(scoreRows(recent), [mode, '', '', size, (page - 1) * size]),
+    q<ScoreSummary>(scoreSummary(today), [mode]),
+    q<ScoreRow>(scoreRows(recent, today), [mode, '', '', size, (page - 1) * size]),
     q<{ at: string; kind: string; message: string; ref: string | null }>(`select * from events order by id desc limit 12`),
     q<{ id: string; report_id: string; area: string; title: string; problem: string | null; test_status: string; delta: number | null; pairs: number | null }>(
       `select i.id, i.report_id, i.area, i.title, i.problem, i.test_status,
@@ -42,13 +52,11 @@ export default async function Overview({ searchParams }: { searchParams: Promise
     q<{ model: string; calls: number; input_tokens: string; output_tokens: string }>(
       `select model, sum(calls)::int as calls, sum(input_tokens)::text as input_tokens, sum(output_tokens)::text as output_tokens
        from usage group by model`),
-    one<{ first: string | null; rounds: number; today_done: number; today_start: string; questions: number; refs: number; prompts: number; same_mode: boolean;
+    one<{ first: string | null; rounds: number; questions: number; refs: number; prompts: number; same_mode: boolean;
       reports: number; tests_done: number; tests_running: number; better: number }>(
       `select (select min(created_at) from rounds) as first,
          not exists (select 1 from rounds where data_mode <> $1) as same_mode,
          (select count(*)::int from rounds where status = 'done') as rounds,
-         (select count(*)::int from rounds where status = 'done' and created_at >= ${TODAY_START}) as today_done,
-         ${TODAY_START} as today_start,
          (select count(*)::int from questions) as questions,
          (select count(*)::int from questions where reference_answer is not null) as refs,
          (select count(*)::int from prompts) as prompts,
@@ -57,6 +65,8 @@ export default async function Overview({ searchParams }: { searchParams: Promise
          (select count(*)::int from harness_items where test_status = 'running') as tests_running,
          (select count(*)::int from judgments where better_answer is not null) as better`, [mode]),
   ]);
+  const plan = roundPlan(window, settings.dailyRounds);
+  const currentPanel = panels.find(panel => panel.judges.length === JUDGE_MODELS.length && JUDGE_MODELS.every(model => panel.judges.includes(model)));
   const comparisons = pairs.filter(row => row.id !== LIVE_ID);
   const prod = board.filter((c) => c.grp === 'prod' && c.enabled);
   const models = [...ANSWER_MODELS, ...JUDGE_MODELS];
@@ -66,6 +76,15 @@ export default async function Overview({ searchParams }: { searchParams: Promise
   const bands = [['< 60', stats.under60], ['60–<75', stats.under75], ['75–<90', stats.under90], ['≥ 90', stats.top]] as const;
   const spent = usage.reduce((sum, u) => sum + (cost(u) ?? 0), 0);
   const spentAll = totalUsage.reduce((sum, u) => sum + (cost(u) ?? 0), 0);
+  const amount = today ? spent : spentAll;
+  const unknownPrice = today ? partialToday : partial;
+  const callStatus = (model: string) => {
+    const count = usage.find(entry => entry.model === model)?.calls ?? 0;
+    const limit = callLimit(model, settings);
+    const reason = !available(model, JUDGE_MODELS.includes(model) ? 'judge' : 'answer') ? '未配置'
+      : disabled.has(model) ? '暂时停用' : count >= limit ? '已达调用上限' : '';
+    return `${count} / ${limit} 次${reason ? ' · ' + reason : ''}`;
+  };
   const perRound = (yuan: number, rounds: number) => rounds ? `约 ¥${fmt(yuan / rounds, 2)}` : '—';
   // Every model that ever ran, current roster first, so the history of retired ones stays visible.
   const tableModels = [...models, ...totalUsage.map((u) => u.model).filter((m) => !models.includes(m))];
@@ -91,11 +110,12 @@ export default async function Overview({ searchParams }: { searchParams: Promise
       <header className="review-heading">
         <div>
           <div className="small muted">DeepSeek Flash · {ROUND_SOURCES[mode]} · 当前评委 Opus 5.5 / Astra 6.3</div>
-          <h1>回答评分</h1>
+          <h1>{today ? '今日评分' : '累计评分'}</h1>
         </div>
         <div className="actions">
-          <Link href="/questions" className="button">题库</Link>
-          <form action={runNow}><button type="submit">立即跑一轮</button></form>
+          <Link href="/" className="button" aria-current={today ? 'page' : undefined}>今天</Link>
+          <Link href="/?period=all" className="button" aria-current={!today ? 'page' : undefined}>全部历史</Link>
+          <form action={runNow}><button type="submit" disabled={!plan.remaining || settings.paused}>立即跑一轮</button></form>
           {!settings.paused && (
             <form action={setPaused}><input type="hidden" name="paused" value="1" /><button type="submit">暂停自动运行</button></form>
           )}
@@ -106,7 +126,36 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         <div><span>平均分</span><strong>{fmt(stats.mean, 1)}</strong><small>中位数 {fmt(stats.median, 1)}</small></div>
         <div><span>已回答问题</span><strong>{stats.answered}</strong><small>现役回答 {stats.replies} 次</small></div>
         <div><span>已评分问题</span><strong>{stats.scored}</strong><small>未评分 {stats.answered - stats.scored} 题</small></div>
-        <div><span>{fakeMode() ? '模拟估算 · 非账单' : '累计估算 · 全 Lab'}</span><strong>¥{fmt(spentAll, 2)}</strong><small>{partial ? '仅含已知单价' : totals?.same_mode && stats.answered ? `摊至每题 ¥${fmt(spentAll / stats.answered, 2)}` : '含评委、出题、实验与报告'}</small></div>
+        <div><span>{fakeMode() ? '模拟估算 · 非账单' : today ? '今日费用估算' : '累计估算 · 全 Lab'}</span><strong>¥{fmt(amount, 2)}</strong><small>{unknownPrice ? '仅含已知单价' : totals?.same_mode && stats.answered ? `摊至每题 ¥${fmt(amount / stats.answered, 2)}` : '含评委、出题、实验与报告'}</small></div>
+      </section>
+
+      <section className="card daily-board" aria-label="今日运行">
+        <div className="review-heading">
+          <b>今日运行 · 北京时间 {window.day}</b>
+          <span className={`tag ${settings.paused || !plan.remaining ? 'warn' : 'accent'}`}>{settings.paused ? '已暂停' : plan.message}</span>
+        </div>
+        <div className="small">
+          全天开跑 {window.started} 轮，已完成 {window.completed} 轮。{window.refreshed && `${clockLabel(window.start)} 刷新后已用 ${window.used} 轮。`}
+          自动额度剩余 <b>{plan.remaining} / {plan.limit} 轮</b>，按剩余时段分配。各型号调用上限另计。
+        </div>
+        <div className="daily-models">
+          <div><span>当前双评 · 现役均分</span><b>{fmt(currentPanel?.mean, 1)} · {currentPanel?.rounds ?? 0} 轮</b></div>
+          {models.map(model => <div key={model}><span>{modelName(model)}</span><b>{callStatus(model)}</b></div>)}
+        </div>
+        <div className="small muted">双评均分只计两位现任评委都打齐六维分的现役回答，按轮统计。调用数还包括改写、出题和报告等任务。</div>
+        {panels.some(panel => panel !== currentPanel) && <div className="small">其他评分组合：{panels.filter(panel => panel !== currentPanel).map(panel =>
+          `${panel.judges.map(modelName).join(' + ')} · ${panel.rounds} 轮 · 均分 ${fmt(panel.mean, 1)}`).join('；')}</div>}
+        {!window.refreshed && settings.dailyRounds > 0 && !plan.remaining && <details>
+          <summary>刷新今日自动轮数</summary>
+          <form action={refreshDailyRounds} className="actions">
+            <input type="hidden" name="day" value={window.day} />
+            <input type="hidden" name="limit" value={settings.dailyRounds} />
+            <span>今天仅限一次，额外最多 {settings.dailyRounds} 轮，会产生模型费用。不清零调用次数、成绩或花费。</span>
+            <button type="submit">确认刷新今日轮数</button>
+          </form>
+        </details>}
+        {params.refresh === 'changed' && <span role="alert">未刷新：额度、日期或使用情况已变化。</span>}
+        {params.refresh === 'busy' && <span role="alert">未刷新：任务正在运行，请等结束后再试。</span>}
       </section>
 
       <section className="score-distribution card">
@@ -121,10 +170,10 @@ export default async function Overview({ searchParams }: { searchParams: Promise
       </section>
 
       <div className="workbench-section-heading">
-        <h2>逐题评分</h2>
+        <h2>{today ? '今日' : '全部'}逐题评分</h2>
         <div className="actions">
-          <Link href="/" className="button" aria-current={!recent ? 'page' : undefined}>低分优先</Link>
-          <Link href="/?sort=recent" className="button" aria-current={recent ? 'page' : undefined}>最近回答</Link>
+          <Link href={pageUrl(1, false)} className="button" aria-current={!recent ? 'page' : undefined}>低分优先</Link>
+          <Link href={pageUrl(1, true)} className="button" aria-current={recent ? 'page' : undefined}>最近回答</Link>
         </div>
       </div>
       <div className="score-list card">
@@ -136,7 +185,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
             </Link>
             <div>
               <Link className="review-title" href={`/questions/${row.question_id}`}>{row.turns.join(' → ').slice(0, 150)}</Link>
-              <div className="small muted">{SOURCE[row.source] ?? row.source} · {SCENARIOS[row.scenario] ?? row.scenario} · {when(row.created_at)} · 答过 {row.replies} 次</div>
+              <div className="small muted">{SOURCE[row.source] ?? row.source} · {SCENARIOS[row.scenario] ?? row.scenario} · {when(row.created_at)} · 答过 {row.replies} 次{row.judges > 0 && ` · ${row.judge_models.map(modelName).join(' + ')}`}</div>
               {row.variants.length > 0 && <div className="tags">{row.variants.map((variant, index) =>
                 <span className="small" key={index}>{variant.label} <ScoreTag value={variant.score} /></span>)}</div>}
             </div>
@@ -167,7 +216,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
           <div className="small muted">Codex / Claude Code 可读取低分原答、逐轮注入、评委建议与配对结果。仅限授权使用。</div>
         </div>
         <div className="actions">
-          <a className="button" href="/api/export/score-review" download="lio-score-review.json">下载复盘包 · 10 题</a>
+          <a className="button" href={`/api/export/score-review?period=${period}`} download="lio-score-review.json">下载{today ? '今日' : '历史'}复盘包 · 最多 10 题</a>
           <Link href="/harness#inject" className="button">做注入实验</Link>
           <form action={harnessNow}><button type="submit">生成改进报告</button></form>
         </div>
@@ -208,10 +257,9 @@ export default async function Overview({ searchParams }: { searchParams: Promise
           </div>
         </div>
         <div className="card">
-          <div className="small muted">今天（中国时间）{totals?.today_start && new Date(totals.today_start).getTime() > Date.now() - (Date.now() + 8 * 3_600_000) % 86_400_000
-            ? `· 轮数从 ${when(totals.today_start)} 重新起算` : ''}</div>
+          <div className="small muted">今天（中国时间）</div>
           <div style={{ fontSize: 28, fontWeight: 600 }}>¥{fmt(spent, 2)}{partialToday && "（部分）"}</div>
-          <div>已跑 <b>{today}</b> / {settings.dailyRounds} 轮（完成 {totals?.today_done ?? 0}）· 平均每轮 {perRound(spent, totals?.today_done ?? 0)}</div>
+          <div>全天已跑 <b>{window.started}</b> 轮（完成 {window.completed}）· 平均每轮 {perRound(spent, window.completed)}</div>
 
         </div>
       </div>

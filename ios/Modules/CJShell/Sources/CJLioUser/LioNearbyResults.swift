@@ -52,7 +52,7 @@ struct LioNearbyPlace: Identifiable, Equatable {
             case .directions: language.text("Directions", "导航")
             case .showAddress: language.text("Show the address", "出示中文地址")
             case .askLio: language.text("Ask Lio", "问 Lio")
-            case .addToTrip: language.text("Add to trip", "加进行程")
+            case .addToTrip: LioPlaceCopy.addToTrip.text(language)
             }
         }
     }

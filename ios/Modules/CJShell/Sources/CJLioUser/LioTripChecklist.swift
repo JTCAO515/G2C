@@ -462,18 +462,22 @@ struct LioTripChecklist: Equatable, Sendable {
             return .landingTasks(done: landing.count - open.count, total: landing.count, next: nextTask(open, now: input.now))
         case .inChina(let day), .departureDay(let day):
             let hour = LioTripDay.gregorian(input.timeZone).component(.hour, from: input.now)
-            let evening = hour >= eveningHour || hour < nightEndHour
-            if case .inChina = phase, evening, let saved = input.hotelSaved { return .backToHotel(saved: saved) }
             let stops = planDay(plan, number: day, today: today, arrival: arrival)?.items ?? []
             let clock = clockText(input.now, timeZone: input.timeZone)
-            // Places without a time keep their order and count as still to come. Times are `HH:mm[:ss]`.
-            let upcoming = stops.drop(while: { item in item.startTime.map { $0.prefix(5) < clock } ?? false })
-            if stops.isEmpty || !upcoming.isEmpty {
-                let next = upcoming.first.map { LioTripStopRef(name: $0.label, time: $0.startTime, nameEN: $0.labelEN) }
-                return .today(day: day, next: next, remaining: upcoming.count)
+            let hotel: Bool? = if case .inChina = phase { input.hotelSaved } else { nil }
+            // After midnight only an explicit pre-dawn time displaces the hotel, not the new day's daytime plan.
+            let beforeDawn = hotel != nil && hour < nightEndHour
+            let dawn = String(format: "%02d:00", nightEndHour)
+            // Fixed and flexible stops keep their plan order. Times are HH:mm[:ss].
+            let upcoming = stops.drop(while: { item in
+                guard let time = item.startTime?.prefix(5) else { return beforeDawn }
+                return time < clock || (beforeDawn && time >= dawn)
+            })
+            if let saved = hotel, upcoming.isEmpty, !stops.isEmpty || hour >= eveningHour || beforeDawn {
+                return .backToHotel(saved: saved)
             }
-            if case .inChina = phase, let saved = input.hotelSaved { return .backToHotel(saved: saved) }
-            return .today(day: day, next: nil, remaining: 0)
+            let next = upcoming.first.map { LioTripStopRef(name: $0.label, time: $0.startTime, nameEN: $0.labelEN) }
+            return .today(day: day, next: next, remaining: upcoming.count)
         case .ended:
             return .ended(days: stayDays)
         }

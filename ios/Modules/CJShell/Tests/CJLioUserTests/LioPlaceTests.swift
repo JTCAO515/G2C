@@ -196,7 +196,7 @@ struct LioPlaceTests {
             "place.hours.label", "place.navigate.button", "place.nearby_food.label", "place.official_info.button",
             "place.show_driver.button", "place.taxi.button", "place.tickets.label",
         ])
-        #expect(LioPlaceCopy.addToTrip.text(.chinese) == "加入行程" && LioPlaceCopy.addToTrip.text(.english) == "Add to trip")
+        #expect(LioPlaceCopy.addToTrip.text(.chinese) == "加到想去" && LioPlaceCopy.addToTrip.text(.english) == "Save to wishlist")
         #expect(LioPlaceCopy.taxi.text(.chinese) == "打车去" && LioPlaceCopy.book.text(.english) == "Book")
         #expect(LioPlaceCopy.showDriver.text(.chinese) == "给司机看" && LioPlaceCopy.navigate.text(.english) == "Get directions")
         #expect(Set(LioPlaceCopy.allCases.map(\.rawValue)).count == LioPlaceCopy.allCases.count)
@@ -204,6 +204,22 @@ struct LioPlaceTests {
             #expect(key.rawValue.hasPrefix("place.") && !key.text(.chinese).isEmpty && !key.text(.english).isEmpty)
             #expect(key.text(.chinese) != key.text(.english), "\(key.rawValue)")
         }
+    }
+
+    @Test func wishlistFeedbackOnlyClaimsWhatTheSaveResultConfirms() {
+        #expect(LioNearbyPlace.Operation.addToTrip.title(.english) == "Save to wishlist")
+        #expect(LioNearbyPlace.Operation.addToTrip.title(.chinese) == "加到想去")
+        let cases: [(LioWishlistReceipt, String, String)] = [
+            (.init(.added), "Saved to wishlist on this device", "已加到本机的「想去」"),
+            (.init(.alreadyThere), "Already saved on this device", "本机已保存过这个地点"),
+            (.init(toolSucceeded: true), "Saved on this device", "已保存在本机"),
+            (.init(.failed), "Couldn’t save your changes.", "未能保存。"),
+        ]
+        for (receipt, english, chinese) in cases {
+            #expect(receipt.text(.english) == english)
+            #expect(receipt.text(.chinese) == chinese)
+        }
+        #expect(LioWishlistReceipt(toolSucceeded: false) == .failed)
     }
 
     // MARK: Buttons

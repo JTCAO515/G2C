@@ -686,12 +686,21 @@ def main(config, conninfo):
                                  ops=[dict(op='wish_add', text='x'), op])   # the same ops, explicitly opened
         assert opened.state == 'proposed', opened
     assert ops6.prompt_file()[0] == held_view[0]                           # nothing saved
+    assert pf.feasibility is None                                        # wishes only: the Trip is not touched
     print('PASS P4-f: propose takes the caller\'s trip-ops- key (same key same proposal, other ops id_reused, '
           'query reconciles); prompt_file says unknown facts, lists pending proposals and reads the segment start')
 
+    # Both cases need an empty journey: places commits a Trip, while F5-b leaves pending proposals.
+    def fresh_journey(action_id):
+        store6.start_new(action_id)
+        snapshot = store6.read_snapshot()
+        assert snapshot.journey.created_action_id == action_id
+        assert snapshot.trip is None and not snapshot.wishes and not snapshot.proposals
+        return snapshot.journey
+
     # ============================================ F5-b: the feasibility check of a Lio proposal (#2737)
     from cj_feasibility.plan_check import FactValues
-    assert pf.feasibility is None                                        # wishes only: the Trip is not touched
+    fresh_journey('app-f5b-new')
     shut = lambda topic, subject: FactValues('test.closed', dict(closed_weekdays=(1, 2, 3, 4, 5, 6, 7))) \
         if topic == 'closed' else None
     ops6c = JourneyOps(store6, key=KEY, verify_place=lambda place: True, needs_scope=nscope6, plan_facts=shut)
@@ -711,9 +720,11 @@ def main(config, conninfo):
     assert 'feasibility' not in fb.wire() and ops6.query(fb.action_id).state == 'proposed'
     print('PASS F5-b: a proposal that changes the Trip carries the feasibility check (code-written zh/en notes, '
           'a conflict never refuses); a retry gets the same check; wishes-only proposals carry none')
+
     # ============================== P4-f: Gaode place provenance (observed records only; held places pass)
     from hashlib import sha256 as _sha256
     from cj_trip.journey_places import observed_place_verifier, place_from_record, resolve_places
+    jf = fresh_journey('app-f-places-new')
     seen = dict(amap_id='B000A8UIN8', name_zh='故宫博物院', address='景山前街4号', coordinate_role='poi_center',
                 coordinate=dict(raw='116.397029,39.917839', longitude='116.397029', latitude='39.917839', crs='GCJ-02'))
     rec = dict(provider='amap', kind='place', reference='op-1:poi:B000A8UIN8',

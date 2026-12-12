@@ -1,56 +1,61 @@
-# C1 local foundation probe
+# G2C for iOS
 
-This small SwiftUI app exercises BASE@1.0 through the official generated client and URLSession transport. It is an engineering probe, not the product shell or a replacement for CJ-004's rendering/auth selection. No Agent, memory, Auth or business data is included.
+Open [CJProbeApp.xcodeproj](CJProbeApp.xcodeproj) for the **G2C App**. The Xcode project kept its early name. The separate `CJProbe` command line tool only checks a local API connection.
 
-Tested: Xcode 27.1 (27A9275), Swift 6.4, arm64, dedicated iPhone 17 Pro simulator on iOS 26.5. Package/app deployment target iOS 17 and macOS 14 are experiment settings only; they do not decide product support. Older runtimes, x86, physical device, signing/archive and App Store are UNRUN.
+| Task | Start here |
+|---|---|
+| Run the App or choose an acceptance suite | [App guide](App/README.md) and [SwiftUI entry point](App/CJProbeApp.swift) |
+| Work on Lio screens, routing or the engineering shell | [CJShell package](Modules/CJShell/README.md) |
+| Trace sign-in, message recovery or Trip confirmation | [CJAuth](Modules/CJAuth/README.md) · [CJMessageClient](Modules/CJMessageClient/README.md) · [CJTripClient](Modules/CJTripClient/README.md) |
+| Check the API client and its generated types | [CJFoundation manifest](Package.swift) and [CJAPI](Sources/CJAPI/) |
+| Test build configuration parsing | [G2CDevelopmentConfiguration](App/Package.swift) is a macOS test package. Its source list excludes the SwiftUI App entry. |
 
-From repository root:
+## Packages and builds
+
+Run examples from the repository root. The [Xcode target](CJProbeApp.xcodeproj/project.pbxproj) requires iOS 17. The Swift packages declare macOS 14 for host tests and, where applicable, iOS 17. Use a toolchain that supports the manifests (Swift tools 6.0 and 6.1) and the SDKs the selected tests use. Simulator suite requirements vary.
 
 ```sh
-. ./scripts/env.sh
-uv sync --locked
-python3 -B ios/scripts/generate_api.py --check
-./scripts/swift.sh test
-./scripts/swift.sh build --product CJProbe
-CJ_ENV=local ./scripts/start-local.sh 18765
-# Another terminal, API remains running:
-CJ_ENV=local CJ_API_BASE_URL=http://127.0.0.1:18765 uv run --locked python scripts/check_wire.py
-./scripts/build-ios.sh YOUR_SIMULATOR_UDID
+python3 -B .github/scripts/swift_packages.py
+swift test --force-resolved-versions --package-path ios/Modules/CJShell
 ```
 
-Build command only compiles. Install `.local/DerivedData/Build/Products/Debug-iphonesimulator/CJProbeApp.app` into an authorized isolated simulator, then launch `space.go2china.foundation.local` with explicit environment `CJ_ENV=local` and `CJ_API_BASE_URL=http://127.0.0.1:18765`. Xcode scheme does not embed a default API address. XcodeBuildMCP `launch_app_sim` accepts these in `env`; setting session defaults alone did not inject them during the tested `build_run_sim`. In Xcode, add them to Run / Arguments / Environment Variables for a local session. Do not put secrets in the scheme.
+The first command compares tracked iOS manifests with the [CI inventory](../.github/swift-packages.json) without building. The second tests one package on the host. Substitute another inventory path for a narrower task. In particular, `--package-path ios` tests the root package alone. Use the checked-in manifests and lockfiles. Older module notes about fixed Git exports, preparation scripts and individual test counts describe historical candidates. See the [evidence archive](../docs/evidence.md).
 
-The only accepted target is explicit HTTP IPv4 loopback with a port; missing/other environment, external host, userinfo or query fails before dispatch. The local-only app has `NSAllowsLocalNetworking`, no broad ATS bypass. The transport uses ephemeral URLSession without cookies or URL cache. It checks the generated response header against body request_id and requires a UUID; decode/trace/transport failure remains visible. All HTTP redirects are refused by the URLSession task delegate before following, including loopback-to-loopback redirects. Redirect responses surface as explicit HTTP 3xx rejection without requesting the destination or inventing a trace receipt; CLI exits 1. A non-redirect 3xx that cannot decode the canonical envelope remains an explicit unavailable/invalid response failure. No automatic retry is implemented. The UI task is cancelled with view lifetime; cancelled late results do not update the screen.
+To compile the Debug App without launching a simulator, set `CJ_DERIVED_DATA` to a dedicated build directory outside the checkout:
 
-For a real 404, relaunch with `CJ_API_BASE_URL=http://127.0.0.1:18765/missing`; the generated operation reaches an unmatched route and decodes the canonical error envelope. For unavailable state, stop the owned API and relaunch with the original URL. No server failure-mode query or mock business route is shipped.
+```sh
+xcodebuild -project ios/CJProbeApp.xcodeproj -scheme CJProbeApp -configuration Debug \
+  -destination 'generic/platform=iOS Simulator' -derivedDataPath "${CJ_DERIVED_DATA:?set a build directory}" \
+  ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
+```
 
-`Package.resolved` is the editable Swift lock. Xcode's workspace mirror is generated by `build-ios.sh`; do not edit it independently. Generated API source is checked in for consumer review. Regenerate the iOS target with `python3 -B ios/scripts/generate_api.py`; the root generator continues to own the unchanged backend output. Package and Xcode build/dependency outputs stay in `.local` / `ios/.build`. Tool-managed XcodeBuildMCP logs are external to these outputs and are referenced in evidence.
+When selected, the [CI Swift job](../.github/workflows/ci.yml) builds the App for the simulator, checks a Beta build with all listed flags on, and [runs package tests](../.github/scripts/swift_packages.py) on macOS (both debug and release for `ios/App`). This checks compilation, flag wiring and host tests. It cannot establish which flags ship, whether UI flows pass or whether a real provider works.
 
-Run `uv run --locked python scripts/check_redirects.py` after building `CJProbe` for the focused redirect regression: two IPv4-loopback listeners, five redirect statuses, disallowed `localhost` and different-port loopback destinations, zero destination requests. See `evidence/C1.md` for original steps/results and `evidence/C1-R1.md` for the narrow repair, first failures and limits. C2 remains unprovisioned; no device-reachable HTTPS, real auth/database or product acceptance is claimed.
+## Local API probe
+
+With the [backend dependencies](../backend/README.md) installed, build the CLI and start the loopback server in one terminal:
+
+```sh
+./scripts/swift.sh build --product CJProbe
+CJ_ENV=local ./scripts/start-local.sh 18765
+```
+
+In another terminal, from the same checkout:
+
+```sh
+CJ_ENV=local CJ_API_BASE_URL=http://127.0.0.1:18765 uv run --locked python -B scripts/check_wire.py
+uv run --locked python -B scripts/check_redirects.py
+```
+
+Stop the server you started when finished. Both checks expect `ios/.build/debug/CJProbe`. The wire check covers success, a genuine 404 and invalid configuration. [ProbeConnection](Sources/CJAPI/ProbeConnection.swift) requires explicit local HTTP on IPv4 loopback with a port, rejects credentials, queries and fragments, uses an ephemeral session and checks the request UUID against the response header. It refuses redirects before dispatch, including loopback destinations. A missing or invalid receipt stays a failure. The probe does not retry or authenticate a traveler.
 
 ## Required-null compatibility in typed API generation
 
-The canonical wire contract remains `contracts/api/openapi.json`. The pinned
-Swift generator skips bare `type: null` branches, which previously removed
-required receipt/head/reference fields from MESSAGE-send-status.2 and required
-null fields from original context references. The iOS generator derives a
-transient input naming only those null nodes and uses Apple's documented schema
-type override to `ExplicitJSONNull`. It still invokes the official pinned CLI;
-no generated Swift is edited by hand and no canonical schema is changed.
+The [canonical schema](../contracts/api/openapi.json) requires some keys even when their value is null, including MESSAGE send status and original context references. The [iOS generator](scripts/generate_api.py) adapts the input for the pinned generator and uses `ExplicitJSONNull` for those branches. Missing keys and malformed objects must still fail. Keep the canonical limits, version and conditional context checks.
 
-`ExplicitJSONNull` decodes only null and encodes an explicit null. Required keys
-remain required; an absent key or malformed object cannot become null. Other
-schema constraints and application authority checks remain at their existing
-boundaries. The transient input is not a new wire contract or validator. The
-original schema/limits/version and conditional context semantics stay canonical.
+```sh
+python3 -B ios/scripts/test_generate_api.py
+python3 -B ios/scripts/generate_api.py --check
+```
 
-Run `python3 -B ios/scripts/test_generate_api.py` and
-`python3 -B ios/scripts/generate_api.py --check` to verify input preservation and
-reproducibility. Optional `--provenance` writes hashes/changed-node paths only to
-a repository-external evidence file. Generation updates follow the
-contracts+generated lock group; this compatibility fix is a prerequisite for
-#228's full App/typed-memory integration, not that integration's acceptance.
-
-The legacy root script still invokes the raw Swift input. Use the iOS command
-for Swift output so required nullable fields are retained. SDK regression tests
-fail if incompatible raw output overwrites the compatible output.
+The first command tests the transformation. The second runs the Swift generator and compares its output with the checked-in SDK. When authorized to update the contract and generated files together, use the iOS generator without `--check`. Keep optional `--provenance` output outside Git. Never hand-edit generated Swift. The [root script](../scripts/generate.sh) also writes Swift from the raw schema in write mode and omits this compatibility step.
