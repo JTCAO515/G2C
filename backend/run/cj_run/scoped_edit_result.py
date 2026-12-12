@@ -34,8 +34,8 @@ def execute(worker,receipt,binding,state,inputs,*,deadline):
     except BudgetExceeded:
         state=worker._budget_rejection(binding,'draft')
         state=worker._event(binding,state,'completed')
-    except ProviderUnknown:
-        state=worker._event(binding,worker.runs.snapshot(binding),'unknown')
+    except ProviderUnknown as error:
+        state = worker._stop_event(binding, worker.runs.snapshot(binding), 'unknown', error)
     except (DraftRejected,ProviderFailed) as exc:
         outcome='validation_failed' if isinstance(exc,DraftRejected) else 'provider_failed'
         state=worker._event(binding,worker.runs.snapshot(binding),'draft_outcome',outcome)
