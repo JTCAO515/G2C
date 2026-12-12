@@ -1,7 +1,116 @@
 {
   "schema": 1,
-  "currentBuild": 61,
+  "currentBuild": 100,
   "releases": [
+    {
+      "build": 100,
+      "previousBuild": 61,
+      "sections": [
+        {
+          "id": "changes",
+          "title": {
+            "en": "New and improved",
+            "zh": "本版新增和修改"
+          },
+          "items": {
+            "zh": [
+              "100（内部测试组）：Apple、Google 登录现在可以用，和邮箱密码、邀请码并列。",
+              "登录页、聊天首页、行程首页、工具页、「我的」和设置、邀请码页、隐私页按新设计整理：统一的背景、字号、按钮主次和图标；点外部链接统一用瓷青色。",
+              "行程首页新增「今天」地图卡，点开进全屏行程地图（底部抽屉、地点卡、按天筛选）；首页也会显示你账号在服务器上保存的行程。",
+              "回答等了很久还没出现时，3 分钟后每 30 秒自动再看一次，15 分钟后停止并给「点此刷新」。",
+              "连不上服务器时可以离线查看：本机已保存的行程、酒店电话和本机翻译。",
+              "有行程（包括出发前）时，打开 App 直接进行程页；没有行程仍进聊天。",
+              "「本地求助」里没发出去的话加密存放在本机；点餐的清真卡、素食卡与忌口选择同步；行程和订票的状态字样统一；注销账号完成页的按钮更稳。",
+              "入境和景点预约规则更新：文莱单方面免签，景点预约规则按 12 月 10 日的官方页面复核。"
+            ],
+            "en": [
+              "100 (internal testing group): Apple and Google sign-in now work, next to email and password and the invitation code.",
+              "The sign-in page, chat home, trip home, Tools, Me and settings, the invitation page and the privacy page follow the new design: one background, type scale, button hierarchy and icons; links that leave the app all use the same celadon colour.",
+              "The trip home has a Today map card that opens a full-screen trip map (bottom sheet, place card, filter by day); the trip home also shows the trips your account has saved on the server.",
+              "When an answer has not appeared for a long time, the app checks again every 30 seconds after 3 minutes, stops after 15 minutes, and offers “Tap to refresh”.",
+              "When the server cannot be reached you can view offline: the trips saved on this phone, hotel phone numbers and on-phone translation.",
+              "With a trip (even before departure), the app opens on the trip page; with no trip it still opens on chat.",
+              "Drafts in Local Support that were not sent are stored encrypted on this phone; the halal and vegetarian cards stay in step with your dietary choices when ordering; trip and booking status wording is consistent; the Done button on the account deletion page is steadier.",
+              "Entry and sight booking rules updated: unilateral visa-free entry for Brunei, and the sight booking rules were re-checked against the official pages on 10 December."
+            ]
+          }
+        },
+        {
+          "id": "comparison",
+          "title": {
+            "en": "Changes since the previous build",
+            "zh": "与上一版的区别"
+          },
+          "items": {
+            "zh": [
+              "构建 100 接续 61：主要是新页面设计、「今天」地图卡和全屏地图、离线查看、等回答时自动重看，以及 Apple、Google 登录在服务端打开。还没打开的新功能（记忆、旅程、提醒等）不会出现。"
+            ],
+            "en": [
+              "Build 100 follows build 61: mainly the new page design, the Today map card and full-screen map, offline viewing, automatic re-checks while waiting for an answer, and Apple and Google sign-in now open on the server. New features that are not open yet (memory, journeys, reminders and so on) do not appear."
+            ]
+          }
+        },
+        {
+          "id": "testing",
+          "title": {
+            "en": "Suggested checks",
+            "zh": "建议怎么测"
+          },
+          "items": {
+            "zh": [
+              "邀请码、邮箱、Apple、Google 各登录一次；每次到「我的」退出再试下一种。Google 在中国大陆直连可能打不开，属预期，请改用邮箱或 Apple。",
+              "飞行模式下打开 App，看本机已保存的行程能不能看；有行程的账号冷启动，看是不是落在行程页。",
+              "在行程首页点「今天」地图卡进全屏地图，试按天筛选、点地点卡，再逐个打开工具页看新页面。",
+              "登录不上或提示不对，请记下时间和登录方式，连同截图发到内部测试群。"
+            ],
+            "en": [
+              "Sign in once each with an invitation code, email, Apple and Google; sign out from Me after each one before trying the next. Google may not load on a direct connection in mainland China, which is expected; use email or Apple instead.",
+              "Open the app in airplane mode and check that the trips saved on this phone can be viewed; cold-start an account that has a trip and check that it opens on the trip page.",
+              "On the trip home tap the Today map card to open the full-screen map, try the day filter and the place card, then open each tool page to see the new look.",
+              "If sign-in fails or a message looks wrong, note the time and the sign-in method and send it with a screenshot to the internal test group."
+            ]
+          }
+        },
+        {
+          "id": "known",
+          "title": {
+            "en": "Known issues and checks to avoid",
+            "zh": "已知问题和暂不测试内容"
+          },
+          "items": {
+            "zh": [
+              "这一版只发内部测试组，不发外部测试员。",
+              "「今天」地图卡和全屏地图目前只用示例数据看过一天（没看大字号和深色模式）；发现错位请截图。",
+              "注销用 Apple 登录的账号时，这一版还不会替你撤销 Apple 的授权；需要的话可在系统「设置」› 你的名字 ›「登录与安全」›「通过 Apple 登录」里删除 Go2China。",
+              "机场和火车站信息仍是草稿；记忆、旅程、提醒、读对话同意都没打开。"
+            ],
+            "en": [
+              "This build goes to the internal testing group only, not to external testers.",
+              "The Today map card and the full-screen map have so far been looked at only with sample data for one day (not with large text or dark mode); please send a screenshot if anything is misplaced.",
+              "Deleting an account that signed in with Apple does not yet stop this app’s Sign in with Apple permission; to stop it, go to Settings › your name › Sign-In & Security › Sign in with Apple and remove Go2China.",
+              "Airport and station information is still a draft; memory, journeys, reminders and consent to chat review are not switched on."
+            ]
+          }
+        },
+        {
+          "id": "service",
+          "title": {
+            "en": "Online service changes",
+            "zh": "在线服务变化"
+          },
+          "items": {
+            "zh": [
+              "Apple、Google 登录现在由服务端打开：登录时，App 把 Apple、Google 给出的登录凭证发到我们的服务器验证。",
+              "行程首页会向我们的服务器要你账号已保存的行程列表和详情（只看，不改），和本机保存的一起显示。"
+            ],
+            "en": [
+              "Apple and Google sign-in are now open on the server: when you sign in, the app sends the sign-in token from Apple or Google to our server to verify it.",
+              "The trip home asks our server for the list and details of the trips your account has saved (viewing only, no changes) and shows them with the ones saved on this phone."
+            ]
+          }
+        }
+      ]
+    },
     {
       "build": 61,
       "previousBuild": 60,
@@ -96,111 +205,6 @@
             ],
             "en": [
               "New online use: when you sign in, the app sends the email and password you type, or the sign-in token from Apple or Google, to our server to verify it. The server keeps only a one-way hash of the password, never the password itself. Code emails are sent for us by Alibaba Cloud DirectMail."
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "build": 60,
-      "previousBuild": 59,
-      "sections": [
-        {
-          "id": "changes",
-          "title": {
-            "en": "New and improved",
-            "zh": "本版新增和修改"
-          },
-          "items": {
-            "zh": [
-              "58.2（速度与稳定性）+ 新界面：带上 58.2 的提速，并第一次打开整套新界面；功能和数据照旧。",
-              "回答出现得更快；服务器很忙时显示「人有点多，正在排队」并自动重发，一直忙时点感叹号再发。",
-              "开屏：朱红印落下，归位到聊天顶栏；第一次登录后点 Lio 的两只眼睛把它点醒。",
-              "聊天：等待时 Lio 睁眼并显示当前状态；新对话有问候、城市灵感卡和快捷按钮；探索题一页一题横滑；行程卡带封面，保存后盖印；长按回答可做成分享卡。",
-              "行程：首页是城市大字和头图，落地当天打招呼；现在卡突出下一站和此刻用得上的工具；画布站点带字印和中英名，可让 Lio 改、到了盖章；热门路线带封面；落地后打开直接进行程页。",
-              "工具：按出行、住宿、吃饭、沟通、钱、应急分组；出示卡可翻面亮给对方看，白底大字并调亮屏幕；多处有「问 Lio」；空、出错、断网提示统一。",
-              "我的与分享：护照和集章；路书海报、今天的一页、旅行回顾和入境卡样式的邀请图，都可以分享。"
-            ],
-            "en": [
-              "58.2 (speed and stability) + new look: the 58.2 speed-ups, plus the whole new interface turned on for the first time; features and data are unchanged.",
-              "Answers show up sooner. When the server is very busy you see \"It’s busy right now. You’re in the queue.\" and the message is resent by itself; if it stays busy, tap the exclamation mark.",
-              "Launch: a red seal drops and settles into the chat header; after your first sign-in, tap Lio’s two eyes to wake it.",
-              "Chat: Lio’s eyes and a status line while you wait; a new chat opens with a greeting, city inspiration cards and shortcuts; explore questions swipe one per page; trip cards get a cover and a seal once saved; long-press an answer to make a share card.",
-              "Trips: the city name in large type over a cover, with an arrival-day greeting; the Now card leads with the next stop and useful tools; canvas stops show a type seal and both names, let you ask Lio to change them and stamp them on arrival; popular routes have covers; after landing the app opens on Trips.",
-              "Tools: grouped by need; the show card flips to a large white Chinese side and brightens the screen; Ask Lio appears in several places; empty, error and offline states share one look.",
-              "Me and sharing: a passport with city stamps; roadbook posters, a page of your day, a trip recap and an arrival-card invite, all shareable."
-            ]
-          }
-        },
-        {
-          "id": "comparison",
-          "title": {
-            "en": "Changes since the previous build",
-            "zh": "与上一版的区别"
-          },
-          "items": {
-            "zh": [
-              "构建 60 接续构建 59：回答更快、忙时排队，加上整套新界面；功能、数据和在线服务不变。"
-            ],
-            "en": [
-              "Build 60 follows build 59: sooner answers, queuing when busy, and the new interface; features, data and online services are unchanged."
-            ]
-          }
-        },
-        {
-          "id": "testing",
-          "title": {
-            "en": "Suggested checks",
-            "zh": "建议怎么测"
-          },
-          "items": {
-            "zh": [
-              "新界面：开屏、聊天、行程、工具、我的各走一遍，浅色深色、中英文、大字号都看看；动效太多可以打开系统的「减弱动态效果」。",
-              "分享：生成海报或回答卡片，看文字和二维码是否清楚、能否发到其他应用。",
-              "出示卡：亮卡时屏幕变亮，翻回或离开后恢复。",
-              "觉得变慢、卡住或消息发了两次，请记下时间，连同截图发到内部测试群。"
-            ],
-            "en": [
-              "New look: walk through launch, chat, trips, tools and Me in light and dark, Chinese and English, and large text; if motion is too much, turn on Reduce Motion.",
-              "Sharing: make a poster or answer card; check the text and QR code are clear and it shares to other apps.",
-              "Show card: the screen brightens while shown and returns to normal when you flip back or leave.",
-              "If anything feels slow or stuck, or a message is sent twice, note the time and share it with a screenshot in the internal testing group."
-            ]
-          }
-        },
-        {
-          "id": "known",
-          "title": {
-            "en": "Known issues and checks to avoid",
-            "zh": "已知问题和暂不测试内容"
-          },
-          "items": {
-            "zh": [
-              "新界面第一次给内测看，真机上的字体、触感、亮度和动效还没走查，别扭的地方请直接说。",
-              "城市图目前只有北京、上海、广州，其他城市用文字代替；插画是示意，不是实景。",
-              "回答下面的地点图卡要等服务端对内测账号开启；自动保存没开，行程卡上的印通常显示待确认。",
-              "58.1 已列的照旧：航班号服务关着，机场和火车站信息是草稿，成都地铁暂无官方链接。"
-            ],
-            "en": [
-              "This is the first internal look at the new interface; type, haptics, brightness and motion are not yet checked on real devices, so tell us what feels off.",
-              "City images exist only for Beijing, Shanghai and Guangzhou; other cities show text. Illustrations are drawings, not photos.",
-              "Place image cards under answers wait for the server to enable them for test accounts; auto-save is off, so trip card seals usually show as pending.",
-              "Unchanged from 58.1: flight numbers are off, airport and station info is a draft, and Chengdu has no official metro link."
-            ]
-          }
-        },
-        {
-          "id": "service",
-          "title": {
-            "en": "Online service changes",
-            "zh": "在线服务变化"
-          },
-          "items": {
-            "zh": [
-              "没有新增必须联网的功能。新界面的图和字体随 App 安装；分享图在手机上生成，不上传；集章只存在本机，注销账号时删除；邀请码只用来出图，不保存。"
-            ],
-            "en": [
-              "No new feature requires a connection. Images and fonts ship with the app; share images are made on the phone and not uploaded; stamps stay on this device and are deleted with your account; invite codes are only drawn, not saved."
             ]
           }
         }
