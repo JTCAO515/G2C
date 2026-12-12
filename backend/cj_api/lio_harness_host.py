@@ -298,6 +298,7 @@ class _Run:
     def __init__(self, worker, binding, state):
         self.worker, self.binding, self.state, self.first = worker, binding, state, state
         self.model_calls = self.step_tools = self.begun = self.lookups = 0
+        self.mismatched_place_sources = []  # Keep the evidence through verification and trace for this RUN.
         self.place_refs = {}  # Only this RUN can resolve the labels returned by its place lookups.
         self.refs = ()  # the earlier originals whose text is in the model input: the Memory fence checks them
 
@@ -713,6 +714,9 @@ class HarnessDispatch:
         from cj_message.lio_context import LioCitation
         from .lio_harness.failure import conservative_text
         for source in result.reply.sources:
+            # compose keeps the original Source objects. A fact card can win the same key independently.
+            if any(source is unverified for unverified in run.mismatched_place_sources):
+                continue
             run.event('effect_committed', LioCitation(source.key, source.title, source.url, source.observed_at).effect())
         # LIO-answer-rich.2 (#2836): the reply's catalogue cards, one effect, after the sources and before the text, so a
         # reader never sees the text of a reply whose cards are still to come. Written whatever App reads it later; a

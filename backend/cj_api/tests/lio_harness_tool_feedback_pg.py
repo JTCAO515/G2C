@@ -98,8 +98,9 @@ def exercise(api, database, auth, memory, root, subject, name, case, audit):
         national_planning=True, lio_confirmation=pg.load_confirmation_signer(auth), lio_memory_enabled=False)
     headers = {'Authorization': 'Bearer ' + pg.dev_auth.token(auth, subject, 300),
                'Content-Type': 'application/octet-stream'}
-    posted = api.post('/v2/lio/messages', headers=headers, content=pg.encode(dict(
-        version='LIO-message.2', message_id='tool-feedback', text=question, locale='en', new_conversation=True)))
+    request_body = pg.encode(dict(
+        version='LIO-message.2', message_id='tool-feedback', text=question, locale='en', new_conversation=True))
+    posted = api.post('/v2/lio/messages', headers=headers, content=request_body)
     assert posted.status_code == 200
     packets = []
     dispatched = case not in ('city', 'missing')
@@ -262,6 +263,15 @@ def exercise(api, database, auth, memory, root, subject, name, case, audit):
     assert (last['role'], last['tool_call_id']) == ('tool', f'call-{target_step}')
     cited = [s for s in sources if s['key'] == key or s['key'].startswith(key + ':')]
     text = last['content']
+    if case == 'mismatch':
+        # The successful search and the mismatched follow-up both have an Amap source without a URL.
+        search = json.loads(packets[1]['messages'][-1]['content'])['results'][0]['result']['source']
+        assert search['title'] == 'Amap' and search['url'] is None
+        assert [s for s in sources if s['key'].startswith('tool.')] == [dict(search, key='tool.0.0')]
+        assert not cited
+        replay = api.post('/v2/lio/messages', headers=headers, content=request_body)
+        assert replay.status_code == 200 and replay.json() == posted.json()
+        assert worker.process() == [] and budget.inspect() == journal
     if not dispatched:
         assert not cited
     if case == 'city':
@@ -291,6 +301,7 @@ def check_result(name, case, text, cited, key):
     result = row['result']
     if case == 'mismatch':
         assert result['outcome'] == 'binding_mismatch' and result['places'] == result['routes'] == []
+        assert result['source']['title'] == 'Amap' and result['source']['url'] is None
         assert '121.50,31.27' not in text
         target = 'place details' if name == 'place_detail' else 'route'
         assert 'could not verify the ' + target in body['next_step']
