@@ -1,14 +1,14 @@
 # go2china.space 网页
 
-G2C 官网落地页：介绍 CJ Agent 和 App 里已上线的工具，推荐 App，唯一 CTA 为 `Apply Early Access`（所有语言固定使用该文案）。纯静态页面加一个 Vercel Function，无构建步骤、无前端依赖。改页面前先读 [DESIGN.md](DESIGN.md)。
+G2C 官网落地页：介绍 CJ Agent 和 App 里已上线的工具，提供网页版 Ask Lio 登录入口，App 报名按钮为 `Apply Early Access`（所有语言固定使用该文案）。静态页面加 Vercel Functions，无构建步骤、无前端依赖。改页面前先读 [DESIGN.md](DESIGN.md)。
 
 - `index.html` — 页面结构
 - `styles.css` — 样式（字体自托管，见 `assets/fonts/`）
-- `i18n.js` — 六种语言文案（英、简中、俄、西、阿、法），含聊天演示、工具清单、照片墙地名、表单选项。整页只写已上线的能力（#1839）：脱敏、JT Agent 后台跟进、工单与真人同事接手的承诺和演示已撤下，每项上线后再写回
+- `i18n.js` — 六种语言文案（英、简中、俄、西、阿、法），含聊天演示、工具清单、照片墙地名、表单选项、使用说明和照片署名页导读。整页只写已上线的能力（#1839）：脱敏、JT Agent 后台跟进、工单与真人同事接手的承诺和演示已撤下，每项上线后再写回
 - `app.js` — 渲染与交互：聊天演示（预设问题打字/删除，仅动效）、照片墙轮换、报名表单
 - `api/early-access.js` — 报名接口：校验后经 Jotform 官方 API 写入现有 Jotform 表单
 - `service-request.js`、`api/service-request.js`、`api/_service-request-destination.js` — 广州中英商务陪同的申请表与接口（#1777），开关默认关，见下文「服务申请入口」
-- `credits.html`、`assets/sights/CREDITS.md` — 景点照片作者与许可（CC BY / BY-SA 需署名，勿删）
+- `credits.html`、`credits.js`、`assets/sights/CREDITS.md` — 景点照片作者与许可（CC BY / BY-SA 需署名，勿删）
 - `assets/` — LOGO、吉祥物、景点照片、字体
 
 ## 本地预览
@@ -70,7 +70,7 @@ Jotform 自身的页面在中国大陆经常打不开（Jotform 支持论坛与 
 
 ## 图片
 
-`assets/sights/` 共 36 张景点照片，来自 rawpixel（CC0）与 Flickr（CC BY 2.0 / CC BY-SA 2.0），经 Openverse 检索，仅缩放并转为 WebP。页脚“Photo credits”链接到 `credits.html` 列出作者与许可。新增照片须补充署名。
+`assets/sights/` 的景点照片来自 rawpixel、Flickr 和 Wikimedia Commons 等，仅缩放并转为 WebP。页脚“Photo credits”链接到 `credits.html` 列出作者与许可。新增照片须补充署名。
 
 ## Logo 来源
 
@@ -94,7 +94,7 @@ Onest（拉丁、西里尔）与 IBM Plex Sans Arabic 来自 Fontsource，均为
 
 ## Ask Lio 网页版
 
-`/login` 和 `/chat` 是同一网页应用的两个入口，使用中英文。首页报名继续由 `/api/early-access` 处理。`/api/chat` 只把列出的账号和 Lio 操作转交现有香港 G2C API。服务端用旅客自己的会话检查账号和额度、读消息和记忆、运行 Harness、确认行程变更。网页只在收到真实结果后更新状态。
+`/login` 和 `/chat` 是同一网页应用的两个入口，使用中英文。首页只用 `GET /api/chat?op=status` 判断显示「登录」还是「继续聊天」，不存会话信息。旅行灵感只通过站内链接传递固定目的地名（例如 `/chat?trip=hangzhou`）。登录后按聊天语言预填可编辑问题，用户自行发送。未完成的发送恢复优先。首页报名继续由 `/api/early-access` 处理。`/api/chat` 只把列出的账号和 Lio 操作转交现有香港 G2C API。服务端用旅客自己的会话检查账号和额度、读消息和记忆、运行 Harness、确认行程变更。网页只在收到真实结果后更新状态。
 
 在 Vercel `go2china` 项目中单独配置生产环境。会话封装使用 `G2C_WEB_SESSION_KEY`（32 个随机字节，base64url 无填充，通过秘密管理入口写入）。`G2C_WEB_CHAT_ENABLED=1` 允许网页转发真实账号请求。未设置开关时，登录及聊天 API 关闭，页面显示当前不可用。停用开关并重新部署可关闭网页入口。轮换封装密钥会退出已有的网页会话。
 

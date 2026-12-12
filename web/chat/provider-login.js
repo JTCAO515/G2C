@@ -1,15 +1,18 @@
-import { linkStorage } from './providers.js';
+import { linkStorage, tripStarter } from './providers.js';
 
 const params = new URLSearchParams(location.search);
 const provider = params.get('method');
+const trip = tripStarter();
+const suffix = trip ? '?trip=' + trip : '';
 const zh = params.get('lang') === 'zh';
 const say = (en, cn) => (zh ? cn : en);
 const notice = document.querySelector('#notice');
 const choose = document.querySelector('#choose');
 document.documentElement.lang = zh ? 'zh-CN' : 'en';
-document.querySelector('#heading').textContent = say('Sign in to Ask Lio', '登录问 Lio');
-document.querySelector('#back').textContent = say('Back to sign in', '返回登录');
-notice.textContent = say('Preparing secure sign-in…', '正在准备安全登录…');
+document.querySelector('#heading').textContent = say('Sign in to Ask Lio', '登录后，和 Lio 聊聊');
+document.querySelector('#back').textContent = say('Back to sign-in options', '返回登录页');
+document.querySelector('#back').href = '/login' + suffix;
+notice.textContent = say('Getting ready to sign you in…', '正在准备登录…');
 
 async function exchange(op, body) {
   const response = await fetch(`/api/chat?op=${op}`, {
@@ -40,8 +43,8 @@ function loadSDK(src) {
 function fail() {
   choose.replaceChildren();
   notice.textContent = say(
-    'Sign-in could not be completed. Return to sign in and try again.',
-    '未能完成登录。请返回登录页再试。',
+    'We couldn’t sign you in. Go back to try again or choose another sign-in method.',
+    '未能登录。请返回重试，或选择其他登录方式。',
   );
 }
 async function start() {
@@ -53,7 +56,7 @@ async function start() {
     if (submitted) return;
     submitted = true;
     choose.replaceChildren();
-    notice.textContent = say('Finishing sign-in…', '正在完成登录…');
+    notice.textContent = say('Signing you in…', '正在登录…');
     try {
       if (!identityToken) throw new Error('Missing identity token');
       const grant = await exchange('provider', { method: provider, state, id_token: identityToken });
@@ -63,7 +66,7 @@ async function start() {
         channel.postMessage('session changed');
         channel.close();
       }
-      location.replace('/chat');
+      location.replace('/chat' + suffix);
     } catch (err) {
       const challenge = err.data;
       if (err.status === 409 && challenge?.challenge_id && challenge.expires_at) {
@@ -72,7 +75,7 @@ async function start() {
             linkStorage,
             JSON.stringify({ challenge_id: challenge.challenge_id, expires_at: challenge.expires_at }),
           );
-          location.replace('/login');
+          location.replace('/login' + suffix);
           return;
         } catch {
           /* Back to the existing login if the browser cannot complete account linking. */
@@ -122,6 +125,6 @@ async function start() {
       locale: zh ? 'zh_CN' : 'en',
     });
   }
-  notice.textContent = say('Continue to your G2C account.', '继续登录你的 G2C 账号。');
+  notice.textContent = say('Continue with the account you use in the Go2China app.', '请使用与 Go2China App 相同的账号登录。');
 }
 start().catch(fail);
