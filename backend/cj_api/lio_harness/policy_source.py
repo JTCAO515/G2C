@@ -1,6 +1,9 @@
 """Reviewed page metadata for the entry-rules citation, never for model or tool sources (#2838)."""
 from dataclasses import dataclass
 from datetime import date
+from hashlib import sha256
+
+from cj_strict_json import compact
 
 from .data import FactCard
 
@@ -24,6 +27,9 @@ class ArrivalCardFact(FactCard):
 # F01 A8: the Beijing Foreign Affairs Office's English republication, not the NIA original.
 # Checked against the free filing channels and scam warning on 2026-12-12. A later
 # refresh of the rules must not silently extend this independent page review.
+# F01 A8 reviewed the arrival_card object at 5160afc15, including both summaries and
+# the complete source row. Renew the digest only after reviewing a changed record.
+_A8_DIGEST = '30f7e4674483edb3b11ec96f64ceaebcc4b2b60a4b298c816d777381fa8580c6'
 _PAGE = 'https://wb.beijing.gov.cn/en/express/202512/t20251231_4383257.html'
 _CHECKED = date(2026, 12, 12)
 _REVIEW = date(2027, 1, 8)
@@ -37,7 +43,9 @@ def entry_fact(text, sources, rules, locale, today):
     row = fact['sources'][0]
     page = None
     if (sources[0].url == _PAGE and row.get('published') == '2025-12-31'
-            and fact.get('checked_at') == '2026-12-08' and _CHECKED <= today < _REVIEW):
+            and fact.get('checked_at') == '2026-12-08' and _CHECKED <= today < _REVIEW
+            and sha256(compact(fact, sort_keys=True, ensure_ascii=True, allow_nan=False)).hexdigest() == _A8_DIGEST
+            and row['publisher'][locale] == sources[0].title):
         title, publisher = (('警惕假冒外国人入境卡填报网站', '北京市人民政府外事办公室') if locale == 'zh' else
                             ('Beware of fraudulent arrival card websites', 'Foreign Affairs Office of Beijing Municipal Government'))
         page = SourceCard(title, publisher, sources[0].url, row['published'], _CHECKED.isoformat())
