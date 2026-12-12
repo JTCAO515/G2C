@@ -34,7 +34,7 @@ struct LioTripCanvasScreen: View {
     /// #2644 P4-g4: the journey's canvas when the plan is the journey's Trip (or there is none), else the phone's.
     private func makeModel() -> LioTripCanvasModel {
         guard let journey else { return LioTripCanvasModel(plan: plan, store: store) }
-        let journeyTrip: String? = journey.snapshot?.trip?.tripID
+        let journeyTrip: String? = journey.visibleSnapshot?.trip?.tripID
         let planTrip: String? = plan?.tripID
         if planTrip == nil || planTrip == journeyTrip { return LioTripCanvasModel(journey: journey) }
         return LioTripCanvasModel(plan: plan, store: store)
@@ -44,8 +44,9 @@ struct LioTripCanvasScreen: View {
     /// steps with plain types: one expression was too slow for the type checker on CI.
     private var journeyKey: [String] {
         guard let journey else { return [] }
-        let snapshot = journey.snapshot
-        var key: [String] = [String(snapshot?.trip?.version ?? 0)]
+        let snapshot = journey.visibleSnapshot
+        var key: [String] = [snapshot?.journey?.journeyID ?? "", snapshot?.trip?.tripID ?? "",
+                             String(snapshot?.trip?.version ?? 0), snapshot?.trip?.contentSHA256 ?? ""]
         for wish in snapshot?.wishes ?? [] { key.append(wish.wishID) }
         key.append("|")
         key.append(contentsOf: journey.unresolved)
@@ -54,7 +55,7 @@ struct LioTripCanvasScreen: View {
 
     var body: some View {
         Group {
-            if let model, !model.isJourney && (!model.sessionIsCurrent || store?.current == false) {
+            if let model, !model.follows(journey) || (!model.isJourney && (!model.sessionIsCurrent || store?.current == false)) {
                 Text(language.text("This trip is unavailable in this session.", "当前会话无法查看这趟行程。"))
             } else if let model {
                 LioTripCanvasView(language: language, model: model, openChat: openChat, map: map,
@@ -69,14 +70,14 @@ struct LioTripCanvasScreen: View {
             if model == nil { model = makeModel() }
             model?.receive(plan, missingDetails: missingDetails)
             if changes == nil, let board = LioTripChangeBoard.make(journey: journey, language: language) {
-                board.receive(journey?.snapshot?.proposals ?? [])
+                board.receive(journey?.visibleSnapshot?.proposals ?? [])
                 changes = board
             }
         }
         .onChange(of: language) { changes?.use(language) }
         // U-4 (#2839): proposals arriving or leaving with the journey's reads.
-        .onChange(of: journey?.snapshot?.proposals.map(\.proposalRef) ?? []) {
-            changes?.receive(journey?.snapshot?.proposals ?? [])
+        .onChange(of: journey?.visibleSnapshot?.proposals.map(\.proposalRef) ?? []) {
+            changes?.receive(journey?.visibleSnapshot?.proposals ?? [])
         }
         // #2644 P4-g4: the journey read again (a Lio change accepted elsewhere) while the canvas is open.
         .onChange(of: journeyKey) { model?.receiveJourney() }

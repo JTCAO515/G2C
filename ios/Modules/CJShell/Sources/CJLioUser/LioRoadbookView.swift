@@ -4,6 +4,7 @@ import UIKit
 
 extension EnvironmentValues {
     @Entry var lioMissingTripDetails: Set<String> = []
+    @Entry var lioJourneyAccessRefused: Bool = false
 }
 
 /// Tools → Roadbook (#1514): roadbooks kept on this phone plus ones that can be made from trips and routes.
@@ -18,6 +19,7 @@ struct LioRoadbookLibraryView: View {
     var canvasUse: LioTemplateCanvasUse? = nil
     var fromOfflineAndExport = false
     @Environment(\.lioMissingTripDetails) private var missingDetails
+    @Environment(\.lioJourneyAccessRefused) private var journeyAccessRefused
     @State private var kept: [LioRoadbook] = []
     @State private var readFailed = false
     @Environment(\.scenePhase) private var scenePhase
@@ -39,7 +41,8 @@ struct LioRoadbookLibraryView: View {
     }
 
     private var books: [LioRoadbook] {
-        LioRoadbook.library(kept: kept, candidates: candidates, language: language, missingDetails: missingDetails)
+        LioRoadbook.library(kept: kept, candidates: candidates, language: language,
+                            missingDetails: missingDetails, journeyAccessRefused: journeyAccessRefused)
     }
 
     var body: some View {
@@ -57,7 +60,7 @@ struct LioRoadbookLibraryView: View {
                                    "带有离线保存标记的路书已存到本机。导出 PDF 不会在 App 内保存离线路书。"))
                     .foregroundStyle(LioTheme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
-                ForEach(kept.filter { $0.isWithdrawn(missingDetails) }) { copy in
+                ForEach(kept.filter { $0.isWithdrawn(missingDetails, journeyAccessRefused: journeyAccessRefused) }) { copy in
                     NavigationLink {
                         LioRoadbookView(roadbook: copy, language: language, store: store, archiveOnly: true)
                     } label: {
@@ -208,7 +211,10 @@ struct LioRoadbookView: View {
     var earlierCopy: LioRoadbook? = nil
     var archiveOnly = false
     @Environment(\.lioMissingTripDetails) private var missingDetails
-    private var readingArchive: Bool { archiveOnly || roadbook.isWithdrawn(missingDetails) }
+    @Environment(\.lioJourneyAccessRefused) private var journeyAccessRefused
+    private var readingArchive: Bool {
+        archiveOnly || roadbook.isWithdrawn(missingDetails, journeyAccessRefused: journeyAccessRefused)
+    }
     @State private var replacement: LioRoadbook?
     @Environment(LioRouter.self) private var router: LioRouter?
     @State private var selectedDay: Int?
@@ -328,7 +334,7 @@ struct LioRoadbookView: View {
         }
         .onDisappear(perform: LioRoadbookPDF.removeExports)
         .sheet(item: $taxiPlace) { place in
-            if let taxiEntry {
+            if !readingArchive, let taxiEntry {
                 NavigationStack {
                     LioTaxiView(language: language, service: taxiEntry.service, tripPlaces: taxiEntry.tripPlaces,
                                 recentStore: taxiEntry.recentStore, destination: place)
@@ -337,9 +343,11 @@ struct LioRoadbookView: View {
         }
         .fullScreenCover(item: Binding(get: { driverPlace.map(DriverPlace.init) }, set: { driverPlace = $0?.place })) { item in
             // The app's shared driver sign (#1550): large Chinese name and checked address, screen kept awake.
-            LioDriverSign(language: language, nameZH: item.place.nameZH, nameEN: item.place.nameEN,
-                          addressZH: LioRoadbook.driverAddress(item.place), requestZH: "请送我到这里",
-                          identifierPrefix: "lio.roadbook.driver")
+            if !readingArchive {
+                LioDriverSign(language: language, nameZH: item.place.nameZH, nameEN: item.place.nameEN,
+                              addressZH: LioRoadbook.driverAddress(item.place), requestZH: "请送我到这里",
+                              identifierPrefix: "lio.roadbook.driver")
+            }
         }
     }
 

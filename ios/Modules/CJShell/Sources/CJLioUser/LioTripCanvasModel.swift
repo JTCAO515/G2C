@@ -213,7 +213,8 @@ final class LioTripCanvasModel {
     /// The Trip version the last saved write of this screen made, when undoing goes back exactly that write: the
     /// server undoes its latest version, so a write of wishes only (no new version), one the server cannot undo (a
     /// wish placed on a day or a stop moved to "want to go"), or any version made since (a Lio change accepted) has none.
-    private var undoVersion: Int?
+    private var undoTarget: LioJourneyStore.DisplayIdentity?
+    private var displayed: LioJourneyStore.DisplayIdentity?
     /// The write on its way; one at a time (a change made meanwhile is not taken).
     @ObservationIgnored private(set) var writing: Task<Void, Never>?
     private let makeID: @MainActor () -> String
@@ -274,16 +275,25 @@ final class LioTripCanvasModel {
         store = nil
         self.journey = journey
         self.makeID = makeID
-        canvas = journey.snapshot.map(LioTripCanvas.init(journey:)) ?? LioTripCanvas(emptyTripID: LioTripCanvas.journeyID)
+        displayed = journey.displayIdentity
+        canvas = journey.visibleSnapshot.map(LioTripCanvas.init(journey:)) ?? LioTripCanvas(emptyTripID: LioTripCanvas.journeyID)
     }
 
     var isJourney: Bool { journey != nil }
 
+    func follows(_ current: LioJourneyStore?) -> Bool {
+        guard let journey else { return true }
+        return journey === current && journey.visibleSnapshot != nil
+    }
+
     /// The journey was read again (a Lio change accepted, another device): the canvas follows it unless a write of
     /// this screen is still on its way.
     func receiveJourney() {
-        guard let journey, writing == nil, let snapshot = journey.snapshot else { return }
-        if snapshot.trip?.version != undoVersion { undoVersion = nil }
+        guard let journey else { return }
+        if journey.displayIdentity != undoTarget { undoTarget = nil }
+        guard writing == nil || displayed != journey.displayIdentity else { return }
+        displayed = journey.displayIdentity
+        guard let snapshot = journey.visibleSnapshot else { return }
         // A write whose outcome was not known is settled now (by its id): the canvas is the server's, whatever it was.
         if case .unknown(let id) = journeyWrite, !journey.unresolved.contains(id) { journeyWrite = nil }
         let next = LioTripCanvas(journey: snapshot)
@@ -298,7 +308,7 @@ final class LioTripCanvasModel {
     /// version, exactly, or answers `undo_unavailable`).
     var canUndo: Bool {
         guard let journey else { return before != nil }
-        return journeyWrite == .saved && writing == nil && undoVersion != nil && undoVersion == journey.snapshot?.trip?.version
+        return journeyWrite == .saved && writing == nil && undoTarget != nil && undoTarget == journey.displayIdentity
     }
 
     // MARK: - A newer version of the plan (#2332)
@@ -344,6 +354,9 @@ final class LioTripCanvasModel {
     /// An edited canvas is still the traveller's. Hide superseded destinations only on the map,
     /// without changing any stored point, order, wish or undo. Never bind by display name.
     var mapCanvas: LioTripCanvas {
+        if let journey, journey.visibleSnapshot == nil || displayed != journey.displayIdentity {
+            return journey.visibleSnapshot.map(LioTripCanvas.init(journey:)) ?? LioTripCanvas(emptyTripID: LioTripCanvas.journeyID)
+        }
         guard let latestPlan, latestPlan.source == .chat,
               sourceUnavailable || (canvas.hasLocalChanges && latestPlan.tripVersion >= canvas.sourceVersion) else { return canvas }
         let current = sourceUnavailable ? [:] : Dictionary(uniqueKeysWithValues: LioTripCanvas(plan: latestPlan).days
@@ -438,11 +451,12 @@ final class LioTripCanvasModel {
     /// Goes back one change. Undoing is itself not undoable.
     func undo() {
         if let journey {
-            guard canUndo else { return }
+            guard canUndo, let target = undoTarget else { return }
             journeyWrite = .saving
             writing = Task { [weak self] in
+                guard target == journey.displayIdentity else { self?.superseded(); return }
                 let outcome = await journey.undo()
-                self?.settle(outcome, undoing: true, undoable: false)
+                self?.settle(outcome, target: target, undoing: true, undoable: false)
             }
             return
         }
@@ -484,7 +498,7 @@ final class LioTripCanvasModel {
 
     private func write(_ next: LioTripCanvas, kind: Notice.Kind, point: LioTripCanvas.Point?, id: String?,
                        to journey: LioJourneyStore) {
-        guard writing == nil else { return }
+        guard writing == nil, let target = displayed, target == journey.displayIdentity else { return }
         guard let ops = LioJourneyCanvasOps.ops(point: id, before: canvas, after: next,
                                                 context: .of(journey.snapshot)) else {
             journeyWrite = .refused(nil)
@@ -493,22 +507,37 @@ final class LioTripCanvasModel {
         canvas = next
         notice = Notice(kind: kind, nameZH: point?.nameZH ?? "", nameEN: point?.name(.english) ?? "")
         journeyWrite = .saving
-        undoVersion = nil
+        undoTarget = nil
         let undoable = !ops.contains { $0.name.hasPrefix("wish_") }
         let actionID = JourneyV1.newActionID()
         writing = Task { [weak self] in
+            guard target == journey.displayIdentity else { self?.superseded(); return }
             let outcome = await journey.apply(ops, actionID: actionID)
-            self?.settle(outcome, undoing: false, undoable: undoable)
+            self?.settle(outcome, target: target, undoing: false, undoable: undoable)
         }
     }
 
-    private func settle(_ outcome: LioJourneyStore.Outcome, undoing: Bool, undoable: Bool) {
+    private func superseded() {
         writing = nil
-        undoVersion = nil
+        undoTarget = nil
+        journeyWrite = nil
+        notice = nil
+        follow()
+    }
+
+    private func settle(_ outcome: LioJourneyStore.Outcome, target: LioJourneyStore.DisplayIdentity,
+                        undoing: Bool, undoable: Bool) {
+        let current = journey?.displayIdentity
+        if let id = target.trip?.tripID, id != current?.trip?.tripID || target.journeyID != current?.journeyID {
+            superseded()
+            return
+        }
+        writing = nil
+        undoTarget = nil
         switch outcome {
         case .saved(let result):
             journeyWrite = undoing ? nil : .saved
-            if undoable { undoVersion = result.trip?.version }
+            if undoable, let saved = result.trip, saved == current?.trip { undoTarget = current }
             if undoing { notice = nil }
             follow()
         case .notSaved(let result):
@@ -524,7 +553,8 @@ final class LioTripCanvasModel {
 
     /// The canvas the journey has now.
     private func follow() {
-        guard let snapshot = journey?.snapshot else { return }
+        displayed = journey?.displayIdentity
+        guard let snapshot = journey?.visibleSnapshot else { return }
         canvas = LioTripCanvas(journey: snapshot)
     }
 

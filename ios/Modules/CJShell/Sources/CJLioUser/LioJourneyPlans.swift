@@ -10,6 +10,12 @@ import Observation
 /// A structured.4 Trip keeps what the server has for every place (address, coordinate, kind: #1723), as a chat
 /// trip's newer version does; a structured.3 Trip has names and times only, every place unconfirmed.
 enum LioJourneyPlans {
+    /// ADR-0014 and migration 0068 reserve trip-j- for Journey trips and adopted copies.
+    /// Only restrict actions with this prefix. It never establishes ownership or grants access.
+    static func restricted(_ tripID: String, accessRefused: Bool) -> Bool {
+        accessRefused && tripID.hasPrefix("trip-j-")
+    }
+
     /// The journey's Trip first, then the phone's plans. A phone plan is left out when it is the same trip, or the
     /// old Trip this journey's was copied from (`adopted_from`, #2831 review): adoption copies a Trip under a new
     /// id, and the copy is the one that changes from now on.
@@ -73,6 +79,16 @@ enum LioJourneyPlans {
     }
 }
 
+extension LioJourneyStore {
+    /// The same read feeds Trips, the roadbook and the tools. Keep unrelated phone plans.
+    func displayPlans(_ local: [LioPlanSummary]) -> [LioPlanSummary] {
+        LioJourneyPlans.merged(journey: visibleSnapshot, local: local).filter {
+            !withdrawnTripIDs.contains($0.tripID)
+                && !($0.source == .chat && LioJourneyPlans.restricted($0.tripID, accessRefused: accessRefused))
+        }
+    }
+}
+
 /// #2831 review: the journey store of the signed-in account. The host builds a new client whenever it rebuilds the
 /// session (a resume from the background, a retry): the same account keeps its store — the last read stays on
 /// screen, offline too, and writes not settled yet are reconciled — now sending through the new client. Another
@@ -80,12 +96,32 @@ enum LioJourneyPlans {
 @MainActor @Observable
 final class LioJourneySource {
     private(set) var store: LioJourneyStore?
-    @ObservationIgnored private var account: LioJourneyClient.Owner?
-    @ObservationIgnored private var session: UUID?
+    private var account: LioJourneyClient.Owner?
+    private var session: UUID?
     /// What the store knows as its owner: one per account, kept across that account's sessions.
     @ObservationIgnored private var owner = UUID()
 
     var snapshot: JourneyV1.Snapshot? { store?.snapshot }
+
+    /// The view can rebuild with another client before its refresh task runs.
+    func displayStore(client: LioJourneyClient?, session: UUID?) -> LioJourneyStore? {
+        guard let session, session == self.session, let owner = client?.owner, owner == account else { return nil }
+        return environmentStore(client: client)
+    }
+
+    /// Same-account offline books stay read-only even before Trips binds the next session.
+    /// Only the exclusions follow the account. Showing a snapshot still requires the bound session.
+    func withdrawnTripIDs(for client: LioJourneyClient) -> Set<String> {
+        guard let owner = client.owner, owner == account else { return [] }
+        return store?.withdrawnTripIDs ?? []
+    }
+
+    /// A new session of the same account inherits a refusal until it reads successfully.
+    /// No snapshot or archive contents are exposed while waiting for that binding.
+    func accessRefused(for client: LioJourneyClient?) -> Bool {
+        guard let owner = client?.owner, owner == account else { return false }
+        return store?.accessRefused == true
+    }
 
     /// The store for the host's current session, and the owner to read it as (nil: no session, signed out). The same
     /// session keeps its store; a new session of the same account keeps it too, sending through the new client.
@@ -106,8 +142,10 @@ final class LioJourneySource {
 
     /// Reads the journey for the host's current session and settles earlier writes.
     func refresh(client: LioJourneyClient, session: UUID?) async {
+        guard !Task.isCancelled else { return }
         let (store, owner) = store(client: client, session: session)
         await store.refresh(owner: owner)
+        guard store === self.store, session == self.session, !Task.isCancelled else { return }
         await store.reconcile()
     }
 }
