@@ -370,6 +370,44 @@ struct LioTripChecklistTests {
         #expect(LioTripChecklist(Self.everything(Self.at(now))).now == expected)
     }
 
+    @Test(arguments: [
+        ("2026-12-08 20:00", LioTripNow.landing(done: 0, total: 6)),
+        ("2026-12-09 19:00", .today(day: 2, next: .init(name: "Dinner", time: "19:00"), remaining: 2)),
+        ("2026-12-09 19:01", .today(day: 2, next: .init(name: "Show", time: "20:00:00"), remaining: 1)),
+        ("2026-12-09 20:01", .backToHotel(saved: true)),
+        ("2026-12-10 00:00", .today(day: 3, next: .init(name: "Train", time: "00:30"), remaining: 2)),
+        ("2026-12-10 00:31", .backToHotel(saved: true)),
+        ("2026-12-11 19:00", .backToHotel(saved: true)),
+        ("2026-12-14 19:00", .today(day: 7, next: nil, remaining: 0)),
+        ("2026-12-15 19:00", .ended(days: 7))
+    ])
+    func eveningStopsTakePriorityOverTheHotel(now: String, expected: LioTripNow) {
+        var input = Self.everything(Self.at(now))
+        input.hotelSaved = true
+        input.plans = [LioPlanSummary(tripID: "night", tripVersion: 1, title: "Beijing",
+                                      startDate: "2026-12-08", undated: false, days: [
+            .init(number: 2, date: nil, items: [
+                .init(id: "a", label: "Dinner", startTime: "19:00", endTime: nil, fixed: false),
+                .init(id: "b", label: "Show", startTime: "20:00:00", endTime: nil, fixed: true)
+            ]),
+            .init(number: 3, date: nil, items: [
+                .init(id: "c", label: "Train", startTime: "00:30", endTime: nil, fixed: true),
+                .init(id: "d", label: "Park", startTime: "08:00", endTime: nil, fixed: false)
+            ])
+        ])]
+        #expect(LioTripChecklist(input).now == expected)
+    }
+
+    @Test func untimedStopsStayInOrderButDoNotImplyAnOvernightVisit() {
+        var input = Self.everything(Self.at("2026-12-09 19:00"))
+        input.plans = [Self.plan(days: [[], [("Market", nil)], [("Park", nil), ("Train", "01:00")]])]
+        #expect(LioTripChecklist(input).now == .today(day: 2, next: .init(name: "Market", time: nil), remaining: 1))
+        input.now = Self.at("2026-12-10 00:30")
+        #expect(LioTripChecklist(input).now == .today(day: 3, next: .init(name: "Train", time: "01:00"), remaining: 1))
+        input.hotelSaved = nil
+        #expect(LioTripChecklist(input).now == .today(day: 3, next: .init(name: "Park", time: nil), remaining: 2))
+    }
+
     @Test func withoutBackToHotelTheEveningKeepsTodaysPlan() {
         var input = Self.everything(Self.at("2026-12-09 20:00"))
         input.hotelSaved = nil
