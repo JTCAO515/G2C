@@ -162,21 +162,29 @@ def _followup(text):
             or text in ('明天', '后天', 'tomorrow', 'and tomorrow', 'and tonight', 'and today'))
 
 
-# A complete local follow-up has no destination slot left for an unknown place.
-# In particular, "there" in "are there ... in Foshan?" is not a location.
-_PLACE_ZH = (r'(?:的|有(?:什么|哪些|没有)?|找|推荐)?'
-             r'(?:好吃的|餐厅|饭店|美食|(?:街头|街边)?小吃|咖啡店|好玩的|景点|酒店|超市|地铁站)(?:推荐|吗|呢)?')
-_PLACE_EN = r'(?:good |local )?(?:restaurants?|cafes?|hotels?|places to (?:eat|visit)|things to do|food|shops?|museums?)'
-# A city can fill the location slot of a request or merely be mentioned as context.
-# Match the whole request. No unrestricted prefix/suffix can absorb a second trip leg.
-_ASK_EN = rf'(?:(?:are there|can you recommend|what about|how about) )?(?:any |some )?{_PLACE_EN}'
-_ASK_ZH = r'(?:请)?(?:帮我)?(?:推荐|找)?'
+# Share the same request forms between named cities and true local follow-ups.
+# The city or local reference still occupies a single slot in the whole utterance.
+_FIND_ZH = r'(?:推荐|找|查找)(?:一家|一个|一些)?'
+_WHERE_ZH = r'(?:哪里|哪儿)'
+_PLACE_ZH = (
+    rf'(?:(?:的|有(?:什么|哪些|没有)?|{_WHERE_ZH}(?:有|能找到|可以找到)|{_FIND_ZH})?'
+    r'(?:好吃的|餐厅|饭店|美食|(?:街头|街边)?小吃|咖啡店|好玩的|景点|博物馆|酒店|超市|地铁站)(?:推荐)?'
+    rf'|{_WHERE_ZH}(?:能|可以)吃饭)(?:吗|呢)?')
+_ASK_ZH = rf'(?:请问|请)?(?:帮我)?(?:{_FIND_ZH})?'
+_PLACE_EN = (r'(?:(?:any|some|a|an) )?(?:(?:good|local) )?'
+             r'(?:restaurants?|cafes?|hotels?|places to (?:eat|visit)|things to do|food|shops?|museums?)')
+_FIND_EN = (r'(?:(?:can|could|would) you )?(?:please )?(?:help (?:me|us) )?'
+            r'(?:find|recommend|suggest|show|search for|look for)(?: me| us)?')
+_WHERE_EN = rf'(?:can|should) (?:i|we) (?:eat|dine|stay|find {_PLACE_EN})'
+_ASK_EN = (
+    rf'(?:(?:(?:are there|is there|what about|how about|{_FIND_EN}) )?{_PLACE_EN}'
+    rf'|where {_WHERE_EN})')
 _LOCAL = re.compile(
     rf'{_ASK_ZH}(?:那|这)?(?:附近|边上|周围|当地|那里|那儿|这边|那边){_PLACE_ZH}|'
     rf'{_ASK_EN} (?:nearby|around here|there|in (?:that|the same) city)')
 _NAMED = re.compile(
     rf'{_ASK_ZH}在?@市?[，, ]?(?:附近|周围)?{_PLACE_ZH}|'
-    rf'{_ASK_EN} (?:in|near|around) @|(?:in )?@,? {_ASK_EN}')
+    rf'{_ASK_EN} (?:in|near|around) @|(?:in )?@,? {_ASK_EN}|where in @ {_WHERE_EN}')
 _DIRECTIONS = re.compile(r'how (?:do i|can i|to) get to (.{1,64}) in @(?: by (?:metro|bus|taxi|subway))?')
 _LOCATION = re.compile(
     r'(?:(?:我|我们)?(?:现在|上周)?在|(?:i am|we are|i was|we were|now) in )@'

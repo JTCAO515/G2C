@@ -70,7 +70,11 @@ class CityBinding(unittest.TestCase):
                 assert [args[2].adcode for _, reg, args in worker.operations if reg == 'tool.place'] == ['310000']
 
     def test_existence_questions_bind_the_requested_city_not_the_model_code(self):
-        for question in ('上海有没有餐厅？', '在上海，有没有餐厅？', '请推荐上海的餐厅。',
+        for question in ('Find restaurants in Shanghai.', '上海哪里有餐厅？', 'Where can I eat in Shanghai?',
+                         'Can you recommend a restaurant in Shanghai?', 'Where in Shanghai should we eat?',
+                         'Could you please help me find a hotel in Shanghai?', '帮我在上海找一家餐厅。',
+                         '在上海，哪里能吃饭？', '请问上海哪儿有博物馆？', 'Show me some cafes in Shanghai.',
+                         '上海有没有餐厅？', '在上海，有没有餐厅？', '请推荐上海的餐厅。',
                          'Are there any restaurants in Shanghai?', 'In Shanghai, are there any restaurants?',
                          'I am in Shanghai. Any restaurants nearby?'):
             with self.subTest(question=question):
@@ -105,6 +109,10 @@ class CityBinding(unittest.TestCase):
 
     def test_place_search_requires_a_unique_destination_or_a_complete_local_reference(self):
         for question in (
+            'Find restaurants in Shanghai or Beijing.', 'Do not find a restaurant in Shanghai.',
+            'Where can I eat in Foshan before I fly to Shanghai?', 'Find restaurants in Foshan.',
+            '请帮我在潮州找一家餐厅，吃完再去北京。', '不要在上海找餐厅。', '北京和上海哪里有餐厅？',
+            'Where can I eat in Shanghai Road?', 'Find restaurants in the next city.',
             '潮州附近有什么好吃的？', 'Are there any restaurants in Foshan?',
             'Any restaurants in Foshan before I fly to Beijing?',
             'Before I fly to Beijing, any restaurants in Foshan?',
@@ -130,7 +138,8 @@ class CityBinding(unittest.TestCase):
                 assert 'No destination city is confirmed.' in worker.operations[0][2].messages[-1]['content']
 
     def test_place_search_preserves_the_ambiguous_spelling_and_does_not_choose_the_model_code(self):
-        for question in ('What about restaurants in Suzhou?', 'Any museums in Suzhou?'):
+        for question in ('Find restaurants in Suzhou.', 'Where can I eat in Suzhou?',
+                         'Can you recommend a restaurant in Suzhou?', 'What about restaurants in Suzhou?', 'Any museums in Suzhou?'):
             with self.subTest(question=question):
                 args = dict(tools.EXAMPLES['place_search'], city='341300')
                 worker = Worker([[call('place_search', args)], 'Which city?'])

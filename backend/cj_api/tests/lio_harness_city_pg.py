@@ -57,6 +57,15 @@ PLACES = (
     ('Are there any restaurants in Shanghai?', '110000', '310000'),
     ('In Shanghai, are there any restaurants?', '110000', '310000'),
     ('我现在在上海，附近有没有餐厅？', '110000', '310000'),
+    # Explicit searches, recommendations and where-questions, with the wrong model code.
+    ('Find restaurants in Shanghai.', '110000', '310000'),
+    ('上海哪里有餐厅？', '110000', '310000'),
+    ('Where can I eat in Shanghai?', '110000', '310000'),
+    ('Can you recommend a restaurant in Shanghai?', '110000', '310000'),
+    ('请问北京哪儿有博物馆？', '310000', '110000'),
+    ('Where can I find a cafe in Beijing?', '310000', '110000'),
+    ('Find restaurants in Foshan before I fly to Shanghai.', '310000', None),
+    ('Can you recommend a restaurant in Suzhou?', '341300', None),
 )
 SUBJECTS = [f'm4-synthetic-city-{i}' for i in range((len(CASES) + len(PLACES)) * 2)]
 
