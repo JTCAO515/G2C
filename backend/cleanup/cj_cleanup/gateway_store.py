@@ -47,6 +47,20 @@ class GatewayStore:
             if type(plan) is not dict or set(plan)!=set(row[3]):raise Unavailable('original HTTP plan unavailable')
         return Prepared(row[0],row[1],bytes(row[2]),tuple(row[3]),raw,*row[5:])
 
+    def confirmed_registry(self,cur,operation):
+        purpose,manifest,blocked,_,targets=self.store._load(cur,operation)
+        prepared=self._load(cur,operation)
+        cur.execute('SELECT f.operation_id,o.confirmation_digest,o.plan_digest FROM cj_account_fence f '
+                    'JOIN cj_cleanup_operation o USING (subject_digest,operation_id) WHERE f.subject_digest=%s',
+                    (self.store.subject_digest,))
+        if (purpose!='account' or prepared.phase!='confirmed'
+                or cur.fetchone()!=(operation,prepared.confirmation_digest,prepared.plan_digest)):
+            raise Denied('original retired account operation unavailable')
+        if (manifest.raw!=prepared.registry_bytes or manifest.inventory!=prepared.inventory):
+            raise Unavailable('original account registry differs')
+        if tuple(sorted(targets))!=manifest.inventory:raise Unavailable('original account target inventory differs')
+        return manifest,blocked,targets
+
     def query(self,operation_id):
         with self.store.transaction(operation_id,writing=False) as cur:
             result=self._load(cur,operation_id)

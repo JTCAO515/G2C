@@ -6,6 +6,7 @@ from .core import Denied,Conflict,digest
 from .coordinator import Coordinator
 from .gateway_store import GatewayStore
 from .device_bridge import DeviceBridge
+from .registry_drift import account_registry
 
 VERSION='CLEANUP-API@1'
 
@@ -21,7 +22,10 @@ class Binding:
 
 
 class Gateway:
-    def __init__(self,*,checker,resolve_principal,resolve_subject,resolve_original,current_registry,issuer,clock):
+    def __init__(self,*,checker,resolve_principal,resolve_subject,resolve_original,current_registry,issuer,clock,
+                 pin_descriptive_drift='off'):
+        if pin_descriptive_drift not in ('on','off'):raise ValueError('explicit cleanup drift on/off required')
+        self.pin_descriptive_drift=pin_descriptive_drift=='on'
         self.checker,self.resolve_principal,self.resolve_subject=checker,resolve_principal,resolve_subject
         self.current_registry,self.issuer,self.clock=current_registry,issuer,clock
         self.resolve_original=resolve_original
@@ -98,15 +102,18 @@ class Gateway:
         metadata.confirm(operation_id,input_digest,current,owner_scope=binding.owner_scope,namespaces=binding.namespaces,
                          check_admission=lambda:self._same(token,principal))
         # From here only this captured original cleanup context may continue.
-        self._continue_original(binding,operation_id,plan,current)
+        self._continue_original(binding,operation_id,plan)
         DeviceBridge(metadata,self.issuer).call(prepared.binding_id,'account_cleanup',operation_id=operation_id)
         return project(self._progress(binding,operation_id))
 
-    def _continue_original(self,binding,operation_id,plan,current):
+    def _continue_original(self,binding,operation_id,plan):
         # Every execution/resumption entrance passes the same preflight. In
         # particular, a device report is never authority to erase a live worker
         # or its unresolved accounting evidence.
         metadata=GatewayStore(binding.store)
+        coordinator=self._original_coordinator(binding,operation_id)
+        if self.pin_descriptive_drift and coordinator.query(operation_id)['status']=='blocked':
+            raise Denied('cleanup hook unavailable')
         if binding.stop_tasks(operation_id) is not True:
             metadata.record_gate(operation_id,'original_tasks_not_yet_stopped')
             return
@@ -116,7 +123,7 @@ class Gateway:
                 metadata.record_gate(operation_id,'original_usage_outcome_unresolved')
                 return
         metadata.record_gate(operation_id,None)
-        self._run_original(binding,operation_id,plan,current)
+        self._run_original(coordinator,operation_id,plan)
 
     def resume(self,subject_digest,operation_id):
         """Trusted host job only: re-open the captured original, never fresh AUTH.
@@ -129,25 +136,34 @@ class Gateway:
         if metadata.active_operation()!=operation_id:raise Denied('original active operation required')
         prepared=metadata.query(operation_id)
         if prepared.plan_bytes is not None:
-            self._continue_original(binding,operation_id,json.loads(prepared.plan_bytes),self.current_registry())
+            self._continue_original(binding,operation_id,json.loads(prepared.plan_bytes))
         return self._progress(binding,operation_id)
 
-    def _run_original(self,binding,operation_id,plan,current):
-        coordinator=Coordinator(binding.store,self.current_registry,binding.hooks)
+    def _original_coordinator(self,binding,operation_id):
+        if not self.pin_descriptive_drift:
+            return Coordinator(binding.store,self.current_registry,binding.hooks)
+        # One immutable original per operation, never shared across requests.
+        # Re-read the live registry at each audit, including immediately before
+        # dispatch. An incompatible change must still reach Store.audit.
+        with binding.store.snapshot(operation_id) as cur:
+            stored,blocked,_=GatewayStore(binding.store).confirmed_registry(cur,operation_id)
+        def registry():
+            current=self.current_registry()
+            return current if blocked else account_registry(stored,current)
+        return Coordinator(binding.store,registry,binding.hooks)
+
+    def _run_original(self,coordinator,operation_id,plan):
         order=('memory-derived','business/memory-management-actions','business/memory-authoritative',
                'business/trip-authoritative','checkpoints/run','business/message','business/needs-current-planning','business/usage')
         targets=sorted(plan,key=lambda t:order.index(t) if t in order else len(order))
         if 'business/cleanup-metadata' in targets:
             targets.remove('business/cleanup-metadata');targets.append('business/cleanup-metadata')
         for target in targets:
-            selected=plan[target]
-            from .store import CODECS
-            entry=next(e for e in current.entries if e.registry_id==target)
-            request=coordinator.request(operation_id,target,selected['domain_scope'],
-                CODECS[entry.protocol].Selection.from_dict(selected['selection']))
-            observed=coordinator.query(operation_id)
+            observed,manifest=coordinator.audited(operation_id)
+            if observed['status']=='blocked':raise Denied('cleanup hook unavailable')
             state=next(s['state'] for s in observed['steps'] if s['target']==target)
             if state=='confirmed':continue
+            request=coordinator.planned_request(manifest,operation_id,target,plan[target])
             result=coordinator.advance(request) if state=='pending' else coordinator.reconcile(request)
             if next(s['state'] for s in result['steps'] if s['target']==target)!='confirmed':return
 
@@ -157,7 +173,7 @@ class Gateway:
         prepared=metadata.query(operation_id)
         if prepared.phase=='prepared':
             return dict(version=VERSION,operation_id=operation_id,phase='prepared',status='awaiting_confirmation',revision=prepared.revision,steps=[])
-        Coordinator(binding.store,self.current_registry,binding.hooks).query(operation_id)
+        self._original_coordinator(binding,operation_id).query(operation_id)
         prepared,progress,devices,reason=metadata.snapshot(operation_id)
         # No online-domain result is relabelled as backup/all-device erasure.
         aggregate=progress['status'] if progress['status'] in ('blocked','unknown','failed') else 'unknown' if reason else 'in_progress'
@@ -210,7 +226,7 @@ class Gateway:
             original=self.resolve_original(claims.subject_digest,operation_id)
             prepared=metadata.query(operation_id)
             if prepared.plan_bytes is not None:
-                self._continue_original(original,operation_id,json.loads(prepared.plan_bytes),self.current_registry())
+                self._continue_original(original,operation_id,json.loads(prepared.plan_bytes))
         return project(report)
 
     def device_query(self,capability,invocation_id,project,*,device_version='CLEANUP-DEVICE@1'):
