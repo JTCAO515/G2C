@@ -147,6 +147,9 @@ def call(name, arguments, ctx):
         raise ProviderFailed('place service permission denied; operator action required')
     result, sources = _project(key, registration, data, arguments_text, ctx.chinese)
     if registration == 'place':
+        if (name in ('place_detail', 'place_route') and data['outcome'] == 'binding_mismatch'
+                and not data['places'] and not data['routes']):
+            run.mismatched_place_sources.extend(sources)
         result = _place_result(result, run.place_refs, arguments)
     body = dict(results=[dict(index=0, name=name, tool=registration, result=result)])
     next_step = _next_step(name, registration, data)
