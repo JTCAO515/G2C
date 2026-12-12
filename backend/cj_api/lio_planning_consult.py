@@ -20,7 +20,7 @@ question about something else qualifies; anything that could touch the plan stay
 import os
 import re
 
-from .lio_practical_question import _LANDMARKS
+from .lio_practical_question import _LANDMARKS, _named
 
 SWITCH = 'CJ_LIO_PLANNING_CONSULT_ANSWER'
 
@@ -109,14 +109,67 @@ _PAYMENT_CHOICE = re.compile(
     rf'还是(?:能|可以)?用?{_ZH_PAYMENT}(?:支付|付款)?[吗呢]?', re.I)
 
 # Keep punctuation inside dates, prices and times (2026.12.20, May 1, 2027, 1,200.50, 06:30).
-_CLAUSE_END = re.compile(r'[？?。！!；;，、—…\r\n]+|(?<!\d)[.,:：]|[.:：](?!\d)|,(?!(?:\d{3}| \d{4})(?!\d))')
+_CLAUSE_END = re.compile(
+    r'[？?。！!；;，、—…\r\n]+|(?<!\d)[.,:：]|[.:：](?!\d)|,(?!(?:\d{3}| \d{4})(?!\d))|'
+    r'\band\s+(?=(?:can|could|may|should) i (?:take|ride|go|travel)\b)|'
+    r'(?:另外|并且|以及)(?=能|可否|可以|要|需|是否)', re.I)
 _GREETING = re.compile(r'^\s*(?:你好|您好|嗨|请问|hey|hi|hello)\s*[,，:：]', re.I)
+
+# An opening time may be the anchor of a proposed visit. Keep the whole turn
+# when a traveller action is timed relative to it, even across punctuation.
+_VISIT = re.compile(
+    r'改|调到|推后|(?:留|定)(?:个|点)?(?:时间|时段)|(?:[前后早晚时刻分点天午]|分钟|能|可以)\s*(?:再|就|才)?'
+    r'(?:过去|去|到达?|抵达|参观|逛|游览|入园)\s*(?:可以|行不行|好吗|行吗|吗|呢|吧|[？?]|$)|'
+    r'\b(?:reschedule|(?:can|could|should|may) i (?:visit|arrive|depart|head|start|finish|go|come|leave))\b', re.I)
+_VISIT_TIME = re.compile(
+    r'开门|关门|闭馆|开馆|开放|营业|入场|[上下中]午|[早晚]上|[一二三四五六七八九十\d]点|小时|分钟|时段|时间|'
+    r'(?:星期|周|礼拜)[一二三四五六日天]|[今明后]天|\d(?:月|号|日)|\d[:：]\d|'
+    r'\b(?:before|after|earlier|later|opening|closing|at \d+|morning|evening|afternoon)\b', re.I)
+
+# Parse complete service questions, not isolated words such as "direct",
+# "transfer", "route" or "schedule". A destination slot cannot absorb an edit.
+_ZH_MODE = r'(?:地铁|公交车?|高铁|火车|大巴|缆车|索道)'
+_EN_MODE = r'(?:metro|subway|bus|train|flight|cable car)'
+_LINE = rf'(?:坐|乘坐?)?{_ZH_MODE}'
+_SERVICE_QUERY = re.compile(
+    rf'(?:{_LINE}(?:(?:到|去)(?P<stop>[\u4e00-\u9fff]{{1,16}}?))?|'
+    rf'(?:去|到)(?P<target>[\u4e00-\u9fff]{{1,16}}?)(?:{_LINE})?)'
+    r'(?:(?:需不需要|要不要|用不用|是否需要)(?:换乘|转车|转乘)|'
+    r'(?:需要|要|得)?(?:换乘|转车|转乘)[吗呢]|'
+    r'(?:是否|可以|能|能不能)?直达(?P<end>[\u4e00-\u9fff]{0,16})[吗呢])|'
+    rf'(?:(?:does|can) (?:the )?{_EN_MODE} (?:go|run) (?:direct(?:ly)?|straight|nonstop)|'
+    rf'is (?:the )?{_EN_MODE} (?:direct|nonstop)|'
+    rf'is there (?:a )?(?:direct )?{_EN_MODE}(?: route)?|'
+    rf"(?:what is|what's) the {_EN_MODE} (?:schedule|route))"
+    r"(?: to (?P<destination>[\w '-]{1,64}))?|"
+    rf'(?:do i need to (?:transfer|change (?:trains|buses))|is a transfer required)(?: on the {_EN_MODE})?|'
+    r'(?P<place>[\u4e00-\u9fff]{2,16}?)的?路线怎么走', re.I)
+
+# Price and payment nouns can make otherwise ambiguous modifiers factual
+# ("extra" modifies a charge; "change" acts on money, not the itinerary).
+_COST_QUERY = re.compile(
+    rf'(?:门票|票价|车票|打车|{_ZH_MODE})(?:具体|到底|大概)?(?:要)?多少钱|'
+    rf'(?:(?:is there|do i pay) (?:an? )?)?extra (?:charge|fee|cost)(?: for (?:the )?(?:luggage|tickets?|{_EN_MODE}))?|'
+    rf'do i need {_EN_PAYMENT} (?:instead of|or) {_EN_PAYMENT}|'
+    r'(?:where can i|can i|how do i) (?:change|exchange) (?:money|cash|currency)(?: at the (?:airport|station|bank))?',
+    re.I)
+
+
+def _service_question(part):
+    for clause in re.split(r'\band\b', part, flags=re.I):
+        match = _SERVICE_QUERY.fullmatch(clause.strip())
+        if not match:
+            return False
+        for place in match.groups():
+            if place and not _named(place) and place.casefold().removeprefix('the ') not in ('机场', 'airport'):
+                return False
+    return True
 
 
 def plain_fact_question(text):
     """True when the words are clearly a question about a fact and not a request about the plan (#2807)."""
     straight = text.replace('\u2019', "'").replace('\u2018', "'")
-    if _REQUEST.search(straight) or _PLAN_WORDS.search(text):
+    if _VISIT_TIME.search(straight) and _VISIT.search(straight):
         return False
     if not (_FACT_QUESTION.search(straight) or _QUESTION_END.search(straight)):
         return False
@@ -127,11 +180,16 @@ def plain_fact_question(text):
     if named_topic:
         question = question[prefix.end():]
     clauses = [part.strip() for part in _CLAUSE_END.split(question) if part.strip()]
+    if _REQUEST.search(straight) or _PLAN_WORDS.search(text):
+        # A single unrecognised fragment keeps the original whole-turn veto.
+        return bool(clauses) and all(_service_question(part) or _COST_QUERY.fullmatch(part) for part in clauses)
     if len(clauses) == 2 and _PAYMENT_QUESTION.fullmatch(clauses[0]) and _PAYMENT_CHOICE.fullmatch(clauses[1]):
         return True
     # Only a complete question may follow a detached landmark. Otherwise the
     # generic ending in "故宫，能先吃饭吗？" would turn a request into a fact.
     for part in clauses:
+        if _service_question(part):
+            continue
         if (named_topic or len(clauses) > 1) and not _FACT_QUESTION.search(part):
             if named_topic or not _QUESTION_END.search(part):
                 return False
