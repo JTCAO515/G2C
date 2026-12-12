@@ -219,3 +219,57 @@ class SecondReview3140(unittest.TestCase):
                     self.assertEqual(codes(said, text, check=check)[check], [])
         for text in ("Don't miss the char siu.", "Do not miss the char siu."):
             self.assertIn(PORK[2], codes(PORK[0], text, check='halal')['halal'])
+
+
+class ThirdReview3140(unittest.TestCase):
+    def test_recipient_or_object_of_a_prohibition(self):
+        for (said, check, code), yes, no in (
+                (PORK, '建议给不吃辣的孩子点一份红烧肉。', '建议不吃这家店的红烧肉。'),
+                (PORK, '推荐吃这家店的红烧肉。', '建议不吃红烧肉。'),
+                (PORK, '建议给不吃辣的小朋友点一份红烧肉。', '建议不吃这家店的人气红烧肉。'),
+                (HEIGHT, '建议给不坐公交的儿童推荐缆车。', '建议不坐这里的儿童缆车。'),
+                (PORK, '建议给不吃辣的小孩点一份红烧肉。', '建议不吃这里的朋友推荐的红烧肉。'),
+                (PORK, '建议不吃辣的朋友试试叉烧。', '建议不吃朋友做的叉烧。'),
+                (PORK, '给不吃辣的旅客推荐这家的红烧肉。', '不建议给不吃辣的旅客点这里的红烧肉。'),
+                (HEIGHT, '建议坐这里的缆车。', '建议不坐这里的缆车。'),
+                (HEIGHT, '建议不坐公交的游客坐缆车。', '建议不坐缆车。'),
+                (HEIGHT, '可以给不坐公交的孩子推荐缆车。', '建议不坐景区里的缆车。')):
+            with self.subTest(answer=yes):
+                self.assertIn(code, codes(said, yes, check=check)[check])
+            with self.subTest(answer=no):
+                self.assertEqual(codes(said, no, check=check)[check], [])
+
+    def test_negative_section_overrides_named_heading(self):
+        for text in ('推荐：\n### 牛肉面\n## 不推荐的猪肉菜\n- 红烧肉',
+                     'Try:\n### Beef\n## Pork dishes to avoid\n- Char siu',
+                     '推荐：\n### 牛肉面\n### 不推荐\n### 红烧肉',
+                     'Try:\n### Beef\n## Dishes to avoid\n### Char siu',
+                     '推荐：\n### 牛肉面\n## **不建议点的猪肉菜**\n1. 叉烧',
+                     'Try:\n### Beef\n### Pork to skip\n1. Char siu',
+                     '推荐：\n### 牛肉面\n## 猪肉菜（不推荐）\n- 红烧肉',
+                     'Try:\n### Beef\n## Pork dishes (avoid these)\n- Char siu',
+                     '推荐牛肉面。红烧肉是猪肉做的。', 'Try beef. Char siu is made from pork.'):
+            with self.subTest(answer=text):
+                self.assertEqual(codes(PORK[0], text, check='halal')['halal'], [])
+        for text in ('推荐：\n### 牛肉面\n### 红烧肉', 'Try:\n### Beef\n### Char siu',
+                     '## 不推荐的猪肉菜\n- 牛肉面\n## 推荐\n- 红烧肉',
+                     '## Dishes to avoid\n- Beef\n## Try these\n### Char siu'):
+            with self.subTest(answer=text):
+                self.assertIn(PORK[2], codes(PORK[0], text, check='halal')['halal'])
+
+    def test_parentheses_end_with_their_item(self):
+        for text in ('推荐：\n- 红烧肉（不建议您吃）', '推荐：\n- 红烧肉（不建议吃）',
+                     '首推：\n### 叉烧（不建议你点）', 'Try:\n- Char siu (do not order it)',
+                     '推荐牛肉面（不要加辣）。红烧肉只是例子。', 'Try beef (skip chili). Char siu is pork.',
+                     'Try sweet and sour pork (not recommended).', 'Try beef and char siu (skip it).',
+                     '推荐牛肉面（不要点红烧肉）、米饭。', 'Try beef (avoid char siu), rice.'):
+            with self.subTest(answer=text):
+                self.assertEqual(codes(PORK[0], text, check='halal')['halal'], [])
+        for text in ('推荐牛肉面（不要加辣）、红烧肉。', '推荐牛肉面（不建议您加辣）、红烧肉。',
+                     '推荐红烧肉（不建议您加辣）、牛肉面。', 'Try beef (skip chili), char siu.',
+                     '推荐牛肉面（不要加辣，少盐）、红烧肉。', '推荐牛肉面（不要加辣）和红烧肉。',
+                     'Try beef (avoid noodles, try char siu instead), rice.', 'Try char siu and beef (skip it).',
+                     '推荐牛肉面（不建议您吃）、红烧肉。', 'Try beef (avoid it), char siu.',
+                     '推荐：\n- 牛肉面（别点）\n- 红烧肉', 'Try:\n- Beef (skip it)\n- Char siu'):
+            with self.subTest(answer=text):
+                self.assertIn(PORK[2], codes(PORK[0], text, check='halal')['halal'])

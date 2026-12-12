@@ -100,13 +100,21 @@ def _matches(text, pair):
 def _recipient_modifiers(text):
     """In 给不吃辣的孩子点一份…, the relative clause describes the recipient, not the order.
     Leave out its food names too (给不吃红烧肉的孩子点牛肉面)."""
+    recipients = ('孩子', '小孩', '儿童', '老人', '小朋友', '朋友', '旅客', '游客', '乘客', '客人', '家人', '同伴', '人')
+    predicates = ('点', '买', '吃', '尝', '试', '选', '去', '坐', '乘', '搭', '来', '建议', '推荐', '可以', '也可以', '不妨')
     for index, char in enumerate(text):
         if char != '不' or not text.startswith(('不吃', '不能吃', '不喝', '不坐', '不喜欢', '不爱'), index):
             continue
         end = text.find('的', index + 1)
-        if end >= 0 and (text[:index].endswith(('给', '为', '替', '让', '建议', '推荐'))
-                         or text.startswith(('孩子', '老人', '朋友', '人', '旅客', '游客'), end + 1)):
-            yield index, end + 1
+        if end < 0:
+            continue
+        # Require a recipient and a new predicate. 人气红烧肉 and 儿童缆车 are objects, not people.
+        for noun in recipients:
+            if text.startswith(noun, end + 1):
+                rest = text[end + 1 + len(noun):]
+                if not rest or (rest.startswith(predicates) and not rest.startswith(('推荐的', '建议的'))):
+                    yield index, end + 1
+                break
 
 
 def _warning_start(text, actions):
@@ -134,32 +142,38 @@ def _before_warning(raw, actions):
     return (first, stop) if first < stop else None
 
 
-def _parts(text, actions):
-    # Notes are separate instructions, except when the entire note is a verdict about
-    # the preceding item: 'char siu (avoid extra chili)' versus 'char siu (avoid)'.
-    cuts = {0, len(text), *(start for start, _ in _spans(text, actions['contrast']))}
-    rejected = set()
+def _rejects_item(note, actions):
+    """A verdict about the item may include an addressee or an explicit pronoun."""
+    note = ' '.join(note.strip(' *_.!。').split())
+    if note in actions['reject_item']:
+        return True
+    for pronoun in ('你们', '您', '你', '大家', '各位'):
+        note = note.replace(pronoun, '')
+    for reference in (' it', ' this', ' these', ' them', '这道菜', '这道', '这个', '这些'):
+        note = note.removesuffix(reference)
+    return note in actions['reject_item']
+
+
+def _note_spans(text):
+    """Balanced notes only. Offsets refer to the normalized sentence, including both parentheses."""
+    depth = 0
     for index, char in enumerate(text):
         if char == '(':
-            note = text[index + 1:].partition(')')[0].strip()
-            if note in actions['reject_item']:
-                rejected.add(index)
-            else:
-                cuts.add(index)
-    for start, end in pairwise(sorted(cuts)):
-        yield start, end, any(start <= index < end for index in rejected)
+            if not depth:
+                start = index
+            depth += 1
+        elif char == ')' and depth:
+            depth -= 1
+            if not depth:
+                yield start, index + 1
 
 
-def _recommendations(sentence, listing):
-    """Scope actions to their objects. Retain #2984's list headings and continuation items, but don't
-    carry a recommendation backwards to an explanation or across a warning ('try A rather than B')."""
+def _scope(sentence, left, right, active, excluded, actions):
+    """One stretch of text in the same scope. Keep offsets in the original normalized sentence."""
     from ..lio_safety_recommended import _CLAUSE, _recommending
-    actions = _actions()
-    active = listing
-    excluded, modifiers = [], []
     recommends = False
     pending = None  # first bare item in a comma-separated group awaiting a trailing action
-    for clause in _CLAUSE.finditer(sentence.text):
+    for clause in _CLAUSE.finditer(sentence.text, left, right):
         separator = sentence.text[clause.start() - 1] if clause.start() else ''
         reminder = clause.span() in sentence.unverified_clauses
         if separator not in (',', '、'):
@@ -167,18 +181,22 @@ def _recommendations(sentence, listing):
         if separator == ';' and not reminder:
             active = False
         text = clause.group()
-        for left, right in _recipient_modifiers(text):
-            modifiers.append((clause.start() + left, clause.start() + right))
-            text = text[:left] + ' ' * (right - left) + text[right:]
-        for start, end, rejected in _parts(text, actions):
+        for begin, finish in _recipient_modifiers(text):
+            excluded.append((clause.start() + begin, clause.start() + finish))
+            text = text[:begin] + ' ' * (finish - begin) + text[finish:]
+        # A reported recommendation inside a noun phrase (朋友推荐的菜) does not
+        # introduce a new action after a warning.
+        cuts = {0, len(text)}
+        for start, end in _spans(text, actions['contrast']):
+            if not (text[start] == '的' and text.startswith(('推荐的', '建议的'), end)):
+                cuts.add(start)
+        for start, end in pairwise(sorted(cuts)):
             raw = text[start:end]
             part = ' '.join(raw.split())
             group, pending = pending, None
             if group is not None and part in actions['postfix']:
                 del excluded[group:]  # '红烧肉、牛肉面，我推荐' applies to both
                 active = True
-            elif rejected:
-                active = False
             elif _warning_start(part, actions) < len(part):
                 earlier = _before_warning(raw, actions)
                 if earlier:
@@ -199,7 +217,38 @@ def _recommendations(sentence, listing):
                 recommends = True
             else:
                 excluded.append((clause.start() + start, clause.start() + end))
-    return sentence._replace(recommends=recommends, warned=tuple(excluded + modifiers)), active
+    return recommends, active
+
+
+def _verdict_start(prefix, constraints):
+    # A verdict belongs to the last coordinated item, not its siblings. Don't break a dish
+    # name at a conjunction inside it (sweet and sour pork).
+    start = max((prefix.rfind(sep) + len(sep) for sep in (',', '、', ';', ':', '和', '或', ' and ', ' or ')
+                 if sep in prefix), default=0)
+    if start:
+        for dish in constraints.scan_food(prefix)[0]:
+            if dish.start < start < dish.end:
+                return dish.start
+    return start
+
+
+def _recommendations(sentence, listing, constraints):
+    """An aside inherits the current recommendation. Its own instructions end at the closing
+    parenthesis. Only a verdict on the item itself excludes the preceding object."""
+    actions = _actions()
+    excluded = []
+    active, recommends, cursor = listing, False, 0
+    for start, end in _note_spans(sentence.text):
+        found, active = _scope(sentence, cursor, start, active, excluded, actions)
+        recommends |= found
+        if _rejects_item(sentence.text[start + 1:end - 1], actions):
+            excluded.append((_verdict_start(sentence.text[:start], constraints), end))
+        else:
+            found, _ = _scope(sentence, start + 1, end - 1, active, excluded, actions)
+            recommends |= found
+        cursor = end
+    found, active = _scope(sentence, cursor, len(sentence.text), active, excluded, actions)
+    return sentence._replace(recommends=recommends or found, warned=tuple(excluded)), active
 
 
 def _sentences(text, constraints, places):
@@ -215,10 +264,17 @@ def _sentences(text, constraints, places):
         if marker and '#' in marker.group():
             # A Markdown heading under a list can itself be a named item. Other headings
             # start a fresh section and must not pass the old recommendation to their bullets.
-            title = plain[marker.end():].partition('\n')[0].partition('(')[0]
-            bullet = heading and (any(constraints.scan_food(title)) or bool(constraints.scan_activities(title))
-                                  or any(find(name, title) >= 0 for names, _ in places for name in names))
-        scoped, ends_with_action = _recommendations(sentence, bullet and heading)
+            title = plain[marker.end():].partition('\n')[0]
+            # A warning heading (e.g. 'Pork dishes to avoid') changes section even when it
+            # names an ingredient. Check the title before an item's comma-separated aside.
+            subject = title.partition('(')[0].partition(',')[0]
+            actions = _actions()
+            negative = (_warning_start(subject, actions) < len(subject)
+                        or any(_rejects_item(title[i + 1:j - 1], actions) for i, j in _note_spans(title)))
+            bullet = (heading and not negative
+                      and (any(constraints.scan_food(subject)) or bool(constraints.scan_activities(subject))
+                           or any(find(name, subject) >= 0 for names, _ in places for name in names)))
+        scoped, ends_with_action = _recommendations(sentence, bullet and heading, constraints)
         if not bullet:
             heading = ends_with_action and bool(_HEADING_END.match(plain, sentence.end))
         yield scoped
