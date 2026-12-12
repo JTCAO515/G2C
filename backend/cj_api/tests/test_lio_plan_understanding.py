@@ -425,6 +425,20 @@ class PlanUnderstandingBoundary(unittest.TestCase):
                     with self.assertRaises(InvalidInput):
                         self.compile(value, turns)
 
+    def test_coordinated_change_is_checked_before_preflight_and_final_compilation(self):
+        for first, second in (('酒店集合', '机场集合'), ('机场集合', '酒店集合')):
+            for link, action in (('、', '都改到第三天'), ('和', '都改到第三天'), ('，', '，两个都改到第三天')):
+                followup = first + link + second + action
+                with self.subTest(followup=followup):
+                    value, turns = self.fixed_case()
+                    turns = (turns[0], PlanningTurn(followup, turns[0].question_day), turns[1])
+                    value['current_source_index'] = 2
+                    parsed = parse_plan_understanding(packed(value), turns)
+                    with self.assertRaises(InvalidInput):
+                        prepare_plan_fields(parsed, turns)
+                    with self.assertRaises(InvalidInput):
+                        self.compile(value, turns)
+
     def test_retained_anchor_is_not_enough_to_prove_no_intervening_correction(self):
         from types import SimpleNamespace
         from unittest.mock import patch

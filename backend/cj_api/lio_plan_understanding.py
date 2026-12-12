@@ -17,7 +17,7 @@ from cj_message.lio_plan_input_schema import PLAN_FIELDS,PlanUnderstanding
 from cj_needs.domain import InvalidInput,decode,validate_fields,money
 from .lio_flat_intake import _observations
 from .lio_national_intake import _current_date_value,_current_date_anchors,_WEEK_SOURCE,ZONE_LITERAL,fields_for,fixed_sources_complete
-from .lio_national_intake import FIXED_OWNER_SHIFT, SEPARATE_FIXED_OWNER, fixed_date_superseded, fixed_detail_indexes
+from .lio_national_intake import FIXED_OWNER_SHIFT, SEPARATE_FIXED_OWNER, fixed_detail_indexes, stale_fixed_dates
 from .lio_sourced_intake import _booking_source
 from .lio_planning_grounding import PlanningTurn
 from .lio_planning_grounding import CLOCK,RANGE,NUMBER,NEGATED,OTHER,DATE_REFUSAL,DATES_UNDECIDED,_clock,_number
@@ -486,8 +486,9 @@ def _require_start_sources(value,turns):
 
 
 def _stale_fixed_dates(value, projection, turns):
-    return frozenset(index for index, item in enumerate(value.fixed_items)
-                     if fixed_date_superseded(item.label, projection.sources['fixed_items.'+str(index)], turns))
+    bindings = [(item.label, projection.sources['fixed_items.' + str(index)])
+                for index, item in enumerate(value.fixed_items)]
+    return stale_fixed_dates(bindings, turns)
 
 
 def prepare_plan_fields(value,turns,*,start_unconfirmed=False):

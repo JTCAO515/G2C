@@ -339,6 +339,81 @@ class StartSchema(unittest.TestCase):
                 self.assertEqual(published, [])
                 self.assertIn('哪天', ''.join(text for kind, text in events if kind == 'text_delta'))
 
+    def test_one_shared_change_invalidates_every_named_activity_in_partial_save(self):
+        from itertools import permutations
+        from unittest.mock import patch
+        import os
+        from cj_api.lio_national_intake import split_fixed
+        from test_lio_fixed_partial import PartialSave, SWITCH
+
+        labels = ('酒店集合', '机场集合', '博物馆集合')
+        cases = [
+            ('酒店集合、机场集合、博物馆集合中只把机场集合改到第三天', [0, 2]),
+            ('酒店集合、机场集合改到第三天', [2]),
+            ('更正：机场集合、酒店集合都改到第三天', [2]),
+            ('酒店集合本人参加，机场集合改到第三天', [0, 2]),
+            ('机场集合改到第三天，酒店集合本人参加', [0, 2]),
+            ('酒店集合、机场集合都改到第三天，博物馆集合时间不变', [2]),
+            ('酒店集合时间不变，机场集合、博物馆集合都改到第一天', [0]),
+            ('酒店集合、机场集合都是上午九点，博物馆集合本人参加', [0, 1, 2]),
+            ('我朋友另有一场酒店集合在第三天。机场集合由我参加', [0, 1, 2]),
+        ]
+        for first, second in permutations(labels[:2]):
+            for link, action in (('、', '都改到第三天'), ('和', '都改到第三天'), ('，', '，两个都改到第三天')):
+                cases.append((first + link + second + action, [2]))
+        for order in permutations(labels):
+            cases.append(('、'.join(order) + '都推迟一天', []))
+            cases.append(('，'.join(order) + '，全部改到第二天', []))
+
+        value, turns = sample()
+        items = value['extraction']['fields']['fixed_items']
+        for i, label in enumerate(labels[1:], 1):
+            item = deepcopy(items[0])
+            item.update(item_id='event-' + str(i), label=label)
+            quote = ZH_FIXED.replace('酒店集合', label).replace('第一天', ('第二天', '第三天')[i-1])
+            item['source_ref']['quote'] = quote
+            for edge in ('start', 'end'):
+                item[edge]['date']['value'] = ('2026-11-14', '2026-11-15')[i-1]
+            items.append(item)
+            turns[1].text += quote + '。'
+        value['current_source_index'] = 2
+        execution = fixtures.NationalExecution()
+        for changed, expected in cases:
+            with self.subTest(changed=changed):
+                messages = (*turns, SimpleNamespace(text=changed, question_day=turns[1].question_day))
+                intake = checked(value, messages)
+                fields = prepared(intake, messages)
+                original_ok = fixed_sources_complete(intake, fields, messages, CITY)
+                kept, pending, uncovered = split_fixed(intake, fields, messages, CITY)
+                with patch.dict(os.environ, SWITCH), PartialSave().patched():
+                    published, _, _, _ = execution.run_intake(
+                        execution.envelope(changed, start=None, party=None), turns=messages,
+                        previous=dict(authority='plan', status='plan_preview'), model_output=value)
+                self.assertEqual(len(published), 1)
+                saved = published[0][3].fields.get('fixed_items', [])
+                self.assertEqual([item['description'] for item in saved],
+                                 [items[i]['source_ref']['quote'] for i in expected])
+                self.assertEqual(kept, expected)
+                self.assertEqual(original_ok, len(expected) == len(items))
+                self.assertEqual(len(pending), len(items) - len(expected))
+                self.assertFalse(uncovered)
+
+    def test_another_event_in_the_change_need_not_appear_in_the_proposed_plan(self):
+        day = '第 2 天酒店集合'
+        for changed in ('酒店集合、机场集合都改到第三天', '机场集合、酒店集合都改到第三天',
+                        '酒店集合，机场集合，两个都改到第三天', '酒店集合和机场集合都改到第三天',
+                        '酒店集合、机场集合改到第三天', '酒店集合、机场集合、博物馆集合都改到第三天'):
+            with self.subTest(changed=changed):
+                value, turns, intake, fields = self.detail_day_case(
+                    [day, changed], [(2, day)], '2026-11-14', ZH_FIXED.removeprefix('第一天'))
+                execution = fixtures.NationalExecution()
+                published, events, _, _ = execution.run_intake(
+                    execution.envelope(changed, start=None, party=None), turns=turns,
+                    previous=dict(authority='plan', status='plan_preview'), model_output=value)
+                self.assertEqual(published, [])
+                self.assertFalse(fixed_sources_complete(intake, fields, turns, CITY))
+                self.assertIn('哪天', ''.join(text for kind, text in events if kind == 'text_delta'))
+
     def test_partial_save_only_withholds_the_arrangement_with_a_date_conflict(self):
         from cj_api.lio_national_intake import keep_fixed, split_fixed
         value, turns = sample()
@@ -386,6 +461,8 @@ class StartSchema(unittest.TestCase):
             ('The hotel meetup time is still 9-10 am.', True),
             ('The hotel meetup moves back two days.', False),
             ('The hotel meetup, postponed by a day.', False),
+            ('The hotel meetup and airport meetup both moved to day 3.', False),
+            ('Airport meetup, hotel meetup, both postponed by one day.', False),
             ('Hotel meetup, now on day 3 at 9 am.', False),
             ('Hotel meetup, the time is unchanged, moved to day 3.', False),
             ('The hotel meetup, 09:00–10:00, only me.', True),

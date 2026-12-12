@@ -39,6 +39,9 @@ _ZH_VENUE = r'(?:酒店|机场|车站|博物馆|火车站)'
 _ZH_ACTIVITY = r'(?:集合|会议|会面|预订|预约|门票|航班|火车|接送|早餐|午餐|晚餐)'
 _ZH_EVENT = rf'{_ZH_VENUE}?{_ZH_ACTIVITY}'
 _EN_EVENT = rf'(?:{EN_FIXED_EVENT}|hotel stay)\b'
+_EVENT_NOUN = re.compile(rf'(?:{_ZH_EVENT}|{_EN_EVENT})$', re.I)
+# A new event with its own singular date assertion is a separate clause.
+_EVENT_ASSERTION = re.compile(rf'(?:{_ZH_EVENT}在|{_EN_EVENT}\s+(?:is|was)\b)', re.I)
 # Only an independently named event or a separate outing can change the
 # subject of a following clause. Unrecognised prose cannot clear a conflict.
 _SEPARATE_ACTIVITY = re.compile(
@@ -90,7 +93,10 @@ def fixed_clause_scope(text, date_patterns):
     action = remainder.strip(_EDGE)
     action = action[_TIME_TAIL.match(action).end():].lstrip(_EDGE)
     subject = _SEPARATE_ACTIVITY.match(action)
-    return clean != remainder, subject[0] if subject else None
+    dated = clean != remainder
+    bare = not dated and _EVENT_NOUN.search(text) is not None
+    noun = subject and _EVENT_NOUN.fullmatch(subject[0]) and not _EVENT_ASSERTION.match(text)
+    return dated, subject[0] if subject else None, bare, bool(noun)
 
 
 def _ordinal(match):
