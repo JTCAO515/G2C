@@ -562,6 +562,10 @@ QUALIFY_DRIFTS+=(
     ('GRANT EXECUTE ON FUNCTION public.cj_lio_turn_trace_stamp() TO PUBLIC',
      'REVOKE EXECUTE ON FUNCTION public.cj_lio_turn_trace_stamp() FROM PUBLIC',
      "(f.proacl IS NULL OR EXISTS (SELECT 1 FROM aclexplode(f.proacl)"),
+    # the operator session is the local bootstrap superuser, which owns everything 0068-0070 created
+    ('ALTER TABLE public.cj_journey OWNER TO cj_local_cleanup',
+     'ALTER TABLE public.cj_journey OWNER TO CURRENT_USER',
+     "SELECT relname,relowner=(SELECT o.relowner FROM pg_class o WHERE o.oid='public.cj_signin_pool'::regclass) "),
 )
 
 

@@ -4,9 +4,12 @@
 # Times must be written as 2026-12-17T14:00:00.000000+00:00; a trailing Z is rejected by the program.
 # Step 24 (67 -> 70, one chain): before anything reaches HK, every merge in the program's SOURCE_CONTAINS (the S24
 # list) must be an ancestor of SOURCE in a fetched local clone (G2C_REPO, default: this checkout); the gate records
-# that list, and the program refuses a gate without exactly that list. OLD must be an ancestor of SOURCE. The merge
-# that brings the 70 chain itself (T1) cannot be in that list (it would name itself): SOURCE's deploy/hk/schema_chain.py
-# must be T1's exact blob.
+# that list, and the program refuses a gate without exactly that list. SOURCE must be a first-parent commit of a
+# freshly fetched origin/main (a side branch carrying the same files never passes), and OLD an ancestor of SOURCE.
+# The merge that brings the 70 chain itself (T1) cannot be in that list (it would name itself): SOURCE's
+# deploy/hk/schema_chain.py must be T1's exact blob. audit.source_ci is not typed by hand: it is the sha256 of the
+# evidence `s54-release-verify.py local $SOURCE <PR>` wrote (G2C_RELEASE_STATE), which it writes only after the
+# exact-source main push ci.yml run and every exact-head approval passed; its source and image must be this gate's.
 set -euo pipefail
 SSH=(ssh -i "${G2C_RELEASE_SSH_KEY:-$HOME/.ssh/g2c-beta.pem}" -o BatchMode=yes root@47.83.147.176)
 P=$(cd "$(dirname "$0")" && pwd)/step-release-program.py
@@ -15,12 +18,13 @@ H=$(shasum -a 256 "$P" | cut -d' ' -f1)
 DIR=/srv/g2c-beta/probes/step70-release-2026MMDD
 SOURCE=FILL_40_HEX OLD=FILL_40_HEX OLD_OPERATOR=FILL_40_HEX
 IMAGE_ID=sha256:FILL OPERATOR_IMAGE_ID=sha256:FILL PREVIOUS_IMAGE_ID=sha256:FILL PREVIOUS_OPERATOR_IMAGE_ID=sha256:FILL
-AUDIT_REVIEWS='FILL' AUDIT_HK_VERIFY='FILL' AUDIT_RANGE_CHECK='FILL' AUDIT_SOURCE_CI='FILL'
+AUDIT_REVIEWS='FILL' AUDIT_HK_VERIFY='FILL' AUDIT_RANGE_CHECK='FILL'
+STATE=${G2C_RELEASE_STATE:-$HOME/.local/share/g2c/b-server-smoke-20261118}
 [[ $# -eq 4 && $DIR =~ ^/srv/g2c-beta/probes/step70-release-20261[12][0-9]{2}$ ]] || { echo "args or DIR not filled" >&2; exit 2; }
 for x in "$SOURCE" "$OLD" "$OLD_OPERATOR"; do [[ $x =~ ^[0-9a-f]{40}$ ]] || { echo "identity not filled: $x" >&2; exit 2; }; done
 for x in "$IMAGE_ID" "$OPERATOR_IMAGE_ID" "$PREVIOUS_IMAGE_ID" "$PREVIOUS_OPERATOR_IMAGE_ID"; do
   [[ $x =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "image id not filled: $x" >&2; exit 2; }; done
-for x in "$AUDIT_REVIEWS" "$AUDIT_HK_VERIFY" "$AUDIT_RANGE_CHECK" "$AUDIT_SOURCE_CI"; do
+for x in "$AUDIT_REVIEWS" "$AUDIT_HK_VERIFY" "$AUDIT_RANGE_CHECK"; do
   [[ -n $x && $x != FILL ]] || { echo "audit not filled" >&2; exit 2; }; done
 # The S24 list comes from the program itself (the reviewed, hashed copy), so this script and HK check one list.
 LIST=$(python3 - "$P" <<'PY'
@@ -32,12 +36,19 @@ PY
 )
 [[ $(wc -l <<<"$LIST") -eq 9 ]] || { echo "S24 list must have 9 merges" >&2; exit 2; }
 git -C "$REPO" cat-file -e "$SOURCE^{commit}" || { echo "SOURCE $SOURCE not in $REPO (fetch first)" >&2; exit 2; }
+# A failed fetch is never read as "main did not move": refuse.
+git -C "$REPO" fetch -q origin +refs/heads/main:refs/remotes/origin/main \
+  || { echo "fetch of origin main failed: nothing written" >&2; exit 2; }
+FIRST=$(git -C "$REPO" rev-list --first-parent refs/remotes/origin/main | grep -cx "$SOURCE" || true)
+[[ $FIRST == 1 ]] || { echo "SOURCE $SOURCE is not a first-parent commit of origin/main" >&2; exit 2; }
+echo "on main: SOURCE $SOURCE (first parent)"
 while read -r c name; do
   git -C "$REPO" merge-base --is-ancestor "$c" "$SOURCE" || { echo "NOT IN SOURCE: $name $c" >&2; exit 2; }
   echo "in source: $name $c"
 done <<<"$LIST"
-# SOURCE moves forward only: the live source OLD (S23 4d5cebfe, which carries all 18 merges of the S21 list) must be
-# an ancestor of SOURCE. With #2844 c3bd6be1 in the list above, SOURCE is also a descendant of c3bd6be1.
+# SOURCE moves forward only: the live source OLD must be an ancestor of SOURCE. (The 18 merges of the S21 list are
+# held by constants, not by OLD: #2844 c3bd6be1 above contains S23 4d5cebfe, which contains all 18; tested.)
+git -C "$REPO" cat-file -e "$OLD^{commit}" || { echo "OLD $OLD not in $REPO (fetch first)" >&2; exit 2; }
 git -C "$REPO" merge-base --is-ancestor "$OLD" "$SOURCE" || { echo "OLD $OLD is not an ancestor of SOURCE" >&2; exit 2; }
 echo "in source: OLD $OLD"
 # T1 (this program's own merge) cannot name itself in the list: SOURCE must carry T1's schema_chain.py byte for byte
@@ -58,6 +69,19 @@ for x in "$OLD" "$OLD_OPERATOR"; do
   if git -C "$REPO" merge-base --is-ancestor "$BROKEN_FROM" "$x" && ! git -C "$REPO" merge-base --is-ancestor "$FIXED_BY" "$x"; then
     echo "previous identity $x is built from #2466 without #2473: it refuses to start in HK" >&2; exit 2; fi
 done
+# audit.source_ci: bound to the local verify evidence of this SOURCE and IMAGE_ID (never typed by hand).
+EVIDENCE=$STATE/release-20261119-${SOURCE:0:8}-evidence.json
+AUDIT_SOURCE_CI=$(python3 - "$EVIDENCE" "$SOURCE" "$IMAGE_ID" <<'PY'
+import hashlib,json,sys
+from pathlib import Path
+path,source,image=Path(sys.argv[1]),sys.argv[2],sys.argv[3]
+raw=path.read_bytes();values=json.loads(raw)
+if values.get('source')!=source or values.get('image')!=image or (values.get('primary') or {}).get('source')!=source:
+    raise SystemExit('s54-release-verify.py local evidence is not for this SOURCE and IMAGE_ID')
+print('s54-release-verify.py local %s sha256=%s'%(path.name,hashlib.sha256(raw).hexdigest()))
+PY
+) || { echo "no matching s54-release-verify.py local evidence in $STATE: run it first; nothing written" >&2; exit 2; }
+echo "audit.source_ci: $AUDIT_SOURCE_CI"
 timeout 30 "${SSH[@]}" "test -d $DIR || mkdir -m 0700 $DIR; test -e $DIR/step-release-program.py || cat > $DIR/step-release-program.py; chmod 0600 $DIR/step-release-program.py; sha256sum $DIR/step-release-program.py | cut -d' ' -f1" < "$P" | grep -qx "$H"
 # All values travel as one base64 JSON argument, so audit text needs no shell quoting on either side.
 ARGS=$(python3 -c 'import base64,json,sys;print(base64.b64encode(json.dumps(sys.argv[1:]).encode()).decode())' \

@@ -294,3 +294,75 @@ def test_program_refuses_a_gate_without_exactly_the_s24_list(tmp_path):
             module['main']([gate(tmp_path, wrong)])
     with pytest.raises(ValueError, match='fixed private release directory'):
         module['main']([gate(tmp_path, contains)])
+
+
+S21_LIST = ('dbdb026d290d35394ab0e02113de6fcfc21d9ffa', '3ca95e3a31e073b4ad60d2fd40f388ac6a100918',
+            'e3fa152405df7b56c39584089cd4d38306742d9f', 'd2c6932244ea18794cd4920afe2931fed6539ea8',
+            'bb55686b7436020f16866a5de65326f95a585098', '7ac8c1f718149f9451852a910d4effcb0be1be88',
+            'eb4ca7bb41d940b03ac1ca4236d131f9c6a3b1ab', '1edea9bf2d1121b64a433de593013e98ebc34902',
+            'cc58a20c8a139e73f114ae0a29be2a51923325a2', 'e3c8d71271c3e07394fce6cd080b489776e04728',
+            '798c5d39c0793f32b8d3bdbaba01efe8fd51c624', '6bdacb26f68c3bb706c7252dfcbcf122bf01038f',
+            '190c0b817fdf9b8b2bafcdcdccf5e87ee2f6d887', '0e5951685e24547541f04c4094d503ff95e408dd',
+            '791c84e5c785f2f0f52fdc4eef4fdd4847ad5722', '9915103c0895e20d416900a77ec96ceed0b7f3ae',
+            '949ef9970d2f8ffeb570f5b4029c0375865266ea', 'fbb5cfae86865601eadc6e8da7ce130a5dd0348e')
+S23_SOURCE = '4d5cebfeb0011b427222554498e9f05c61f70238'
+
+
+def test_the_s21_list_is_held_by_the_s24_list_through_constants():
+    """The 18 S21 merges are not listed again: #2844 c3bd6be1 (in the S24 list) contains S23 4d5cebfe, which contains
+    all 18. This holds by constants, whatever OLD the gate is given (#3102 review P3-2; CI checks out full history)."""
+    contains = ast.literal_eval(constant('SOURCE_CONTAINS'))
+    anchor = contains['#2844 journey adopted_from']
+    def ancestor(a, b):
+        return subprocess.run(['git', '-C', str(ROOT), 'merge-base', '--is-ancestor', a, b]).returncode == 0
+    assert ancestor(S23_SOURCE, anchor)
+    assert all(ancestor(sha, S23_SOURCE) for sha in S21_LIST)
+    assert len(set(S21_LIST)) == 18 and set(S21_LIST).isdisjoint(contains.values())
+
+
+def test_gate_requires_a_first_parent_main_source_and_binds_source_ci():
+    # a failed fetch refuses; SOURCE must be on origin/main's first-parent line (a side branch never passes)
+    assert 'fetch -q origin +refs/heads/main:refs/remotes/origin/main \\\n  || { echo "fetch of origin main failed' in GATE
+    assert 'rev-list --first-parent refs/remotes/origin/main | grep -cx "$SOURCE" || true)' in GATE
+    assert '[[ $FIRST == 1 ]] ||' in GATE
+    # OLD missing locally says so before the ancestor check
+    assert GATE.index('cat-file -e "$OLD^{commit}"') < GATE.index('merge-base --is-ancestor "$OLD" "$SOURCE"')
+    # audit.source_ci is never typed by hand
+    assert "AUDIT_SOURCE_CI='FILL'" not in GATE and 'AUDIT_SOURCE_CI=$(python3 - "$EVIDENCE" "$SOURCE" "$IMAGE_ID"' in GATE
+    assert 'EVIDENCE=$STATE/release-20261119-${SOURCE:0:8}-evidence.json' in GATE
+    # every check runs before anything reaches HK
+    first_ssh = GATE.index('timeout 30 "${SSH[@]}"')
+    for needle in ('[[ $FIRST == 1 ]]', 'AUDIT_SOURCE_CI=$(', 'CHAIN_BLOB=', '"$FIXED_BY" "$SOURCE"'):
+        assert GATE.index(needle) < first_ssh, needle
+
+
+def evidence_program():
+    start = GATE.index('AUDIT_SOURCE_CI=$(python3 - "$EVIDENCE" "$SOURCE" "$IMAGE_ID" <<\'PY\'\n')
+    body = GATE[GATE.index('\n', start) + 1:]
+    return body[:body.index('\nPY\n') + 1]
+
+
+@pytest.mark.parametrize('change,ok', [
+    ({}, True),
+    ({'source': 'b' * 40}, False),
+    ({'image': 'sha256:' + 'c' * 64}, False),
+    ({'primary': {'source': 'b' * 40}}, False),
+    ({'primary': None}, False),
+])
+def test_gate_source_ci_evidence_must_name_this_source_and_image(tmp_path, change, ok):
+    source, image = 'a' * 40, 'sha256:' + 'd' * 64
+    values = dict(source=source, image=image, primary=dict(source=source, pr_number=3102), related=[], local={})
+    values.update(change)
+    path = tmp_path / f'release-20261119-{source[:8]}-evidence.json'
+    raw = json.dumps(values, sort_keys=True).encode()
+    path.write_bytes(raw)
+    done = subprocess.run([sys.executable, '-', str(path), source, image], input=evidence_program(), text=True,
+                          capture_output=True)
+    if ok:
+        assert done.returncode == 0 and done.stdout == (
+            f's54-release-verify.py local {path.name} sha256={hashlib.sha256(raw).hexdigest()}\n')
+    else:
+        assert done.returncode != 0 and done.stdout == ''
+    missing = subprocess.run([sys.executable, '-', str(tmp_path / 'absent.json'), source, image],
+                             input=evidence_program(), text=True, capture_output=True)
+    assert missing.returncode != 0 and missing.stdout == ''
