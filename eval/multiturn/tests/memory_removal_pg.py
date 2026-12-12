@@ -1,6 +1,7 @@
 """#2643. Run from the checkout with uv run --locked python -B <this file>.
 Private PG and synthetic cases only. A failing privacy assertion is a blocker.
 """
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -14,7 +15,8 @@ from fastapi.testclient import TestClient
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from cj_api.lio_harness.context import assemble
-from cj_api.lio_memory_mask import PLACEHOLDER
+from cj_api.lio_memory_mask import PLACEHOLDER, ref_digest
+from cj_api.local_app import ISSUER, LocalDatabase, scope_for
 from cj_api.local_cleanup import Configuration
 from cj_api.local_run_context import load_run_context
 from cj_cleanup.memory_payloads import hooks, hold_payloads
@@ -30,6 +32,10 @@ SESSION, = CASE["sessions"]
 SAVE, REMOVE, PLAN = SESSION["turns"]
 REMOVALS = (
     REMOVE,
+    dict(REMOVE, user="Please clear your memory of my slow-paced trips."),
+    dict(REMOVE, user="Please clear all my slow-pace preferences."),
+    dict(REMOVE, user="Please forget my slow-paced trips and quiet hotels, thanks."),
+    dict(REMOVE, user="请把慢节奏和安静的酒店删掉，谢谢。", locale="zh"),
     dict(REMOVE, user="Please forget my slow-paced trips, thanks."),
     dict(REMOVE, user="Forget my “slow-paced trips”，please！"),
     dict(REMOVE, user="请把慢节奏删掉。", locale="zh"),
@@ -70,9 +76,17 @@ class Fixture(LocalChain):
         return super()._fixture_exchange(request)
 
 
-def erase(headers, row):
+def erase(headers, row, scope, source_mid):
     conn = Path(os.environ["CJ_E2E_CONNINFO"])
     root = conn.parent
+    # Only the saved t1 is an origin. t2 mentions it without becoming a second deletion.
+    database = LocalDatabase(conn, travel_context=True)
+    with database.connect(scope) as db:
+        # The candidate and its confirmation each carry the same source coordinates.
+        (refs,), = db.execute("SELECT DISTINCT origin_refs FROM cj_memory_history_origin "
+                              "WHERE scope=%s AND item_id=%s", (scope, row["command"]["item_id"])).fetchall()
+    origin, = refs
+    assert origin["message_id"] == source_mid
     inventory = root / "inventory.json"
     write_inventory(inventory, "private-gp12")
     config = Configuration({"local": os.urandom(32)}, "local", 3600, ORDER, inventory)
@@ -87,6 +101,11 @@ def erase(headers, row):
         receipt = response.json()["result"]
         assert receipt["online_status"] == "complete" and receipt["stop_use"] == "stopped"
         assert receipt["item_id"] == raw["item_id"] and all(s["state"] == "confirmed" for s in receipt["steps"])
+        assert receipt["action_id"] == raw["action_id"] and len(receipt["steps"]) == 8
+    with database.connect(scope) as db:
+        fenced = db.execute("SELECT reference_sha256 FROM cj_memory_erasure_fence "
+                            "WHERE scope_digest=%s AND kind='message'", (sha256(scope.encode()).hexdigest(),)).fetchall()
+        assert fenced == [(ref_digest(origin),)]
         print("PASS delete", receipt["online_status"], len(receipt["steps"]), "steps confirmed")
 
 
@@ -127,6 +146,7 @@ def check(chain, folder, rep, removal):
         extra("weather", WEATHER, WEATHER_REPLY)
         extra("before", "Any tips for newcomers?", KEEP)
     first, _ = send(SAVE, NORMAL)
+    source_mid = chain.current["message_id"]
     accepted = chain.apply(handle, SAVE["ops"][0], first)
     assert accepted["detail"] == "remembered"
     response = chain.api.get("/v3/memories", params={"limit": 100}, headers=headers)
@@ -149,13 +169,28 @@ def check(chain, folder, rep, removal):
         for text in [*sections.values(), wire]:
             assert all(forbidden not in text for forbidden in ("slow-pace", QUOTE, first.answer))
         print("PASS pause: unrelated reply + unrelated question retained, origin and quote absent in 1–7 incl. 5a and wire")
+
+        # Withdraw only the paused item. A separate confirmed preference must stay active and visible.
+        hotel = dict(SAVE, id="hotel", user="Please remember that I prefer quiet hotels.")
+        candidate, _ = send(hotel, NORMAL)
+        assert chain.apply(handle, hotel["ops"][0], candidate)["detail"] == "remembered"
+        withdraw = dict(action, version="MEMORY-STOP-USE@2", action_id="withdraw-pace", operation="withdraw",
+                        source_id=item["source_id"], expected_version=paused.json()["receipt"]["version"])
+        stopped = chain.api.post("/v2/memory-withdrawal-actions", headers=headers, content=json.dumps(withdraw).encode())
+        assert stopped.status_code == 200 and stopped.json()["receipt"]["status"] == "withdrawn"
+        assert sorted((m["slot"], m["status"]) for m in chain.state(handle)["memory"]) == [
+            ("lodging.style", "active"), ("travel.pace", "withdrawn")]
+        sections, wire = extra("withdrawn", "Any other packing tips?", "Pack a reusable bottle.")
+        assert hotel["user"] in sections["5"] and hotel["user"] in wire
+        assert all("slow-pace" not in text and QUOTE not in text for text in [*sections.values(), wire])
+        print("PASS single withdrawal: hotel stays active and visible, pace and quote absent")
         return
     chain.removal = removal["user"]
     second, before = send(removal, HELP)
     assert second.answer == HELP and SAVE["user"] in json.dumps(before)
     op, = removal["ops"]
     assert op["op"] == "delete_memory" and op["match"] in item["text"]
-    erase(headers, row)
+    erase(headers, row, scope_for(ISSUER, handle["subject"]), source_mid)
     assert chain.state(handle)["memory"] == []
     third, packets = send(PLAN, NORMAL)
     assert checks == 6 and packets and PLAN["user"] in json.dumps(packets)

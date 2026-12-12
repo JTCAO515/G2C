@@ -27,7 +27,24 @@ class RemovalMentions(unittest.TestCase):
             ('I enjoy museums.', 'Please forget my museums.'),
             ('请记住我喜欢慢节奏。', '麻烦删掉我的慢节奏。'),
             ('我喜欢慢节奏。', '请取消我的慢节奏偏好。'),
+            ('我喜欢慢节奏。', '我的慢节奏偏好请删除。'),
+            ('I prefer not too spicy food.', 'Forget my not too spicy food and quiet hotels.'),
+            ('I prefer slow-paced trips.', 'Do not delete my quiet hotels, but forget my slow-paced trips.'),
             ('我喜欢慢节奏。', '删除我爱慢节奏旅行的记录。'),
+            ('I prefer slow-paced trips.', 'Please clear your memory of my slow-paced trips.'),
+            ('I prefer slow-paced trips.', 'Clear out any memory of my slow-paced trips.'),
+            ('I prefer slow-paced trips.', 'Forget slow-paced trips and remove the museum from my route.'),
+            ('I prefer slow-paced trips.', 'Clear the memories about my quiet hotels and slow-paced trips.'),
+            ('I prefer slow-paced trips.', 'Please clear all my slow-pace preferences.'),
+            ('I prefer slow-paced trips.', 'Please forget my slow-paced trips and quiet hotels, thanks.'),
+            ('我喜欢慢节奏。', '请把慢节奏和安静的酒店删掉，谢谢。'),
+            ('I prefer slow-paced trips.', 'Clear both my quiet hotels and my slow-paced trips.'),
+            ('I prefer quiet hotels.', 'Please forget my slow-paced trips and quiet hotels, thanks.'),
+            ('我喜欢慢节奏。', '请把安静的酒店、博物馆以及慢节奏删掉。'),
+            ('I prefer slow-paced trips.', 'Forget quiet hotels, museums, and slow-paced trips.'),
+            ('I prefer slow-paced trips.', 'Please delete my slow-pace preference and keep quiet hotels.'),
+            ('我喜欢慢节奏。', '别删安静的酒店，但把慢节奏删掉。'),
+            ('I prefer slow-paced trips.', 'Please do not use my slow-paced trips.'),
             ('I prefer slow-paced trips.', 'Please forget my slow-paced trips, thanks.'),
             ('I prefer slow-paced trips.', 'Please forget my slow-paced trips thank you!'),
             ('I prefer slow-paced trips.', 'Forget my “slow-paced trips”，please！'),
@@ -80,7 +97,16 @@ class RemovalMentions(unittest.TestCase):
     def test_unrelated_weather_and_route_keep_their_direct_and_indirect_replies(self):
         for other in ('My preference is clear weather.', 'Clear skies are my preference.',
                       'Remove the museum from tomorrow’s route, thanks.',
-                      'Please forget my quiet hotels, thanks.', '请把安静的酒店删掉，谢谢。'):
+                      'Please forget my quiet hotels, thanks.', '请把安静的酒店删掉，谢谢。',
+                      'Please clear your memory of my quiet hotels.',
+                      'Please keep slow-paced trips but forget my quiet hotels.',
+                      'Please do not remove slow-paced trips and quiet hotels.',
+                      'Please remove my quiet hotels and museums.',
+                      'Delete my quiet hotels preference but keep slow-paced trips.',
+                      'Please do not delete my slow-pace preference.',
+                      'Please never clear my memory of slow-paced trips.',
+                      '请不要把慢节奏删掉。', '请别删除我的慢节奏偏好。',
+                      'My preference is clear weather and quiet hotels.'):
             with self.subTest(other=other):
                 rows = [turn(1, 'I prefer slow-paced trips.'), turn(2, other),
                         turn(3, 'What else?'), turn(4, 'And tomorrow?')]
@@ -88,6 +114,12 @@ class RemovalMentions(unittest.TestCase):
                     (A, 'm2'): [seen()], (A, 'm3'): [seen('m2')], (A, 'm4'): [seen(replies=['m3'])]})
                 result = mask.read_mask(db, binding(), refs(*rows))
                 self.assertEqual((result.dropped, result.masked, result.withheld), ({'m1'}, set(), {'m1'}))
+
+    def test_removing_stops_from_a_route_is_not_a_memory_request(self):
+        rows = [turn(1, 'I like museums.'), turn(2, 'Remove the museum and the park from my itinerary.')]
+        db = AccountDb(rows, fenced=rows[:1], records={(A, 'm2'): [seen()]})
+        result = mask.read_mask(db, binding(), refs(*rows))
+        self.assertEqual((result.masked, result.withheld), (set(), {'m1'}))
 
     def test_scan_limit_never_rereads_the_other_conversation(self):
         rows = [turn(1, '我喜欢慢节奏。', conversation='c2'), turn(2, '请删除慢节奏偏好。'), turn(3, 'How much?')]

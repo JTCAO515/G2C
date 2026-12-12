@@ -114,32 +114,68 @@ def _union(records, message_id, value):
 _REMOVE = re.compile(
     r"\b(?:delete|erase|forget|remove|clear|wipe|stop using|don['’]t use|do not use)\b|"
     r"删除|删掉|删了|清除|清空|忘掉|忘记|去掉|停用|取消|别再用|不要再用", re.I)
-_DETERMINER = re.compile(r"^(?:(?:my saved|that saved|my|that|the)\s+|我(?:的)?|那个|那条)", re.I)
-_MEMORY = re.compile(r"\b(?:preferences?|memor(?:y|ies))\b|记忆|偏好|喜好|习惯|记录|记住|喜欢", re.I)
+_NEGATED = re.compile(r"(?:\b(?:not|never|don['’]?t)|不要|别|不用|不必|不想|不能|勿)\s*$", re.I)
+_KEEP = re.compile(r"\b(?:but|except|keep|retain|instead of|rather than|not(?! too\b))\b|但|保留|留下|别删|不要删", re.I)
+_JOIN = re.compile(r"\b(?:and|or|plus|as well as)\b|以及|还有|或者|[和与及或、，,&/]", re.I)
+_DETERMINER = re.compile(r"^(?:(?:all(?: of)?|both(?: of)?|my|your|that|this|the|those|these|saved|stored)\s+)+"
+                         r"|^(?:我的?|你的?|那个|那条|所有|全部)", re.I)
+_MEMORY = re.compile(r"\b(?:preferences?|memor(?:y|ies)|prefer(?:red)?|remember(?:ed)?)\b|记忆|偏好|喜好|习惯|记录|记住|喜欢", re.I)
 _OBJECT_EDGES = " \t,，、:：~～…—–‘’“”「」『』《》'\""
 _COURTESY = re.compile(
     r"(?:\b(?:please|(?:thanks|thank you)(?: a lot| very much| so much)?)|谢谢[你您]?[啊呀啦]?|多谢|麻烦了|辛苦了|好吗|可以吗)$", re.I)
 
 
-def _removes_preference(clause, verb, forms):
-    """A memory command, or a removal whose object is itself a supported preference."""
-    after = clause[verb.end():].strip(_OBJECT_EDGES)
-    # Chinese 把 / 将 puts the object before the verb, e.g. 请把慢节奏删掉，谢谢。
-    front = re.search(r'[把将]([^把将]+)$', clause[:verb.start()]) if not verb[0].isascii() else None
-    obj = front[1].removesuffix('给') if front else _COURTESY.sub('', after).rstrip(_OBJECT_EDGES).removesuffix('吧')
-    target = _DETERMINER.sub('', obj.strip(_OBJECT_EDGES)).strip(_OBJECT_EDGES)
-    normalized = re.sub(r'[-‐‑–—]+', ' ', target)
+def _slots(text, forms, *, whole=False):
+    # "slow-pace" in a removal and "slow-paced trips" in the source name the same slot.
+    normalized = re.sub(r'[-‐‑–—]+', ' ', text)
+    if whole:
+        return {form for form in forms if form.fullmatch(text) or form.fullmatch(normalized)}
+    return {form for form in forms if form.search(text) or (normalized != text and form.search(normalized))}
 
-    # "My preference is clear weather" and "clear skies are my preference" use an adjective.
-    # Require a direct memory object for clear, even when a noun occurs elsewhere in the clause.
-    if verb[0].casefold() == 'clear' and not (
-            _DETERMINER.match(after) or _MEMORY.match(target) or any(form.match(normalized) for form in forms)):
-        return False
-    # Without a memory noun, keep the whole-object check. "Remove the museum from tomorrow's
-    # route, thanks" must not be taken as a request to remove the museum preference.
-    return (_MEMORY.search(clause) is not None
-            or re.search(r"\b(?:prefer(?:red)?|remember(?:ed)?)\b", target, re.I) is not None
-            or any(form.fullmatch(target) or form.fullmatch(normalized) for form in forms))
+
+def _removal_targets(clause, forms):
+    """Yield the targeted slots per instruction. An empty set means an explicit but untyped removal."""
+    from cj_message.lio_memory_commands import classify
+
+    # Reuse R-0 for whole commands. The history can also contain a request with named values
+    # that was handled as ordinary conversation, never itself an instruction to the store.
+    command = classify(clause)
+    if command is not None and command.kind == 'forget':
+        yield _slots(clause, forms)
+        return
+
+    verbs = list(_REMOVE.finditer(clause))
+    for index, verb in enumerate(verbs):
+        # Adjacent commands have separate objects, including any route or keep qualifier.
+        left = verbs[index - 1].end() if index else 0
+        right = verbs[index + 1].start() if index + 1 < len(verbs) else len(clause)
+        before = clause[left:verb.start()]
+        front = re.search(r'[把将]([^把将]+)$', before) if not verb[0].isascii() else None
+        if _NEGATED.search(before[:front.start()] if front else before):
+            continue
+        # The object is before the verb with 把/将, otherwise after it. A keep clause
+        # is not a removal target. "Do not use" is a removal verb, unlike "do not delete".
+        obj = front[1].removesuffix('给') if front else _KEEP.split(clause[verb.end():right], 1)[0]
+        obj = _COURTESY.sub('', obj.strip(_OBJECT_EDGES)).rstrip(_OBJECT_EDGES).removesuffix('吧')
+        if not obj and not verb[0].isascii() and _MEMORY.search(before):
+            obj = before
+        obj = _DETERMINER.sub('', obj.strip(_OBJECT_EDGES)).strip(_OBJECT_EDGES)
+        if _MEMORY.search(obj):
+            # Look at the full object, not the word following "clear". A named preference
+            # or a direct memory noun distinguishes a request from "clear skies are my preference".
+            targets = _slots(obj, forms)
+            if verb[0].casefold() != 'clear' or targets or _MEMORY.match(obj):
+                yield targets
+            continue
+
+        # A list can span several slots. Recognise each complete object separately so
+        # "remove the museum from tomorrow's route" is not a withdrawal of museum interests.
+        if re.search(r"\bfrom\b.*\b(?:itinerary|route|schedule|plan)\b|从.*(?:行程|路线|日程|计划)", obj, re.I):
+            continue
+        for part in _JOIN.split(obj):
+            part = _DETERMINER.sub('', part.strip(_OBJECT_EDGES)).strip(_OBJECT_EDGES)
+            if part and (targets := _slots(part, forms, whole=True)):
+                yield targets
 
 
 def _removal_mentions(db, binding, stopped, ids, *, within=False):
@@ -169,26 +205,23 @@ def _removal_mentions(db, binding, stopped, ids, *, within=False):
         return set(ids)
 
     forms = _forms()
-
-    def slots(text):
-        # "slow-pace" in a removal and "slow-paced trips" in the source name the same slot.
-        normalized = re.sub(r'[-‐‑–—]+', ' ', text)
-        return {form for form in forms if form.search(text) or (normalized != text and form.search(normalized))}
-
     hidden, sources, removals = set(), {}, {}
     for mid, conversation, digest, raw in rows:
         text = _original_text(raw, conversation, mid, digest)
         if text is None:
             hidden.add(mid)
         elif mid in stopped:
-            sources[mid] = slots(text)
+            sources[mid] = _slots(text, forms)
         elif _REMOVE.search(text):
             for clause in re.split(r'[.!?。！？;；\n]', text):
-                if any(_removes_preference(clause, verb, forms) for verb in _REMOVE.finditer(clause)):
-                    removals.setdefault(mid, set()).update(slots(clause))
+                for targets in _removal_targets(clause, forms):
+                    if not targets:
+                        hidden.add(mid)
+                    else:
+                        removals.setdefault(mid, set()).update(targets)
     unknown = not sources or sources.keys() != stopped or not all(sources.values())
     affected = set().union(*sources.values())
-    hidden.update(mid for mid, targets in removals.items() if unknown or not targets or targets & affected)
+    hidden.update(mid for mid, targets in removals.items() if unknown or targets & affected)
     return hidden
 
 
