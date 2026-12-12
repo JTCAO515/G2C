@@ -111,15 +111,27 @@ enum LioTripCanvasFeature {
     func canvas(for tripID: String) throws -> LioTripCanvas? { try load().first { $0.tripID == tripID } }
 
     /// #2427: the trip's canvas and the one kept to undo "Use the new version", if any.
-    func entry(for tripID: String) throws -> (canvas: LioTripCanvas?, undo: LioTripCanvas?) {
+    typealias Entry = (canvas: LioTripCanvas?, undo: LioTripCanvas?)
+
+    func entry(for tripID: String) throws -> Entry {
         let (all, undo, _) = try read()
-        return (all.first { $0.tripID == tripID }, undo.first { $0.tripID == tripID }?.canvas)
+        return entry(for: tripID, in: all, undo: undo)
     }
+
+    private func entry(for tripID: String, in all: [LioTripCanvas], undo: [Undo]) -> Entry {
+        (all.first { $0.tripID == tripID }, undo.first { $0.tripID == tripID }?.canvas)
+    }
+
+    enum SaveError: Error, Equatable { case invalidEntry, changed }
 
     /// Saves the canvas. Every save replaces the trip's kept undo: `undo` is kept only when given, so the next save
     /// without one (any other change, an undo) drops it.
-    func save(_ canvas: LioTripCanvas, undo: LioTripCanvas? = nil) throws {
+    func save(_ canvas: LioTripCanvas, undo: LioTripCanvas? = nil, replacing expected: Entry? = nil) throws {
         let (all, kept, damaged) = try read()
+        // Reject anything that the archive reader would discard, before touching the previous entry.
+        guard canvas.isValid else { throw SaveError.invalidEntry }
+        if let undo, undo.tripID != canvas.tripID || !undo.isValid { throw SaveError.invalidEntry }
+        if let expected, entry(for: canvas.tripID, in: all, undo: kept) != expected { throw SaveError.changed }
         if damaged { try keepDamagedCopy() }
         let canvases = Array(([canvas] + all.filter { $0.tripID != canvas.tripID }).prefix(Self.maximumCount))
         let trips = Set(canvases.map(\.tripID))
@@ -207,6 +219,8 @@ final class LioTripCanvasModel {
     private let makeID: @MainActor () -> String
     private(set) var canvas: LioTripCanvas
     private var before: LioTripCanvas?
+    /// Another screen may save a wish, dismiss undo, or switch to the same plan from a different edit.
+    @ObservationIgnored private var lastStored: LioTripCanvasStore.Entry = (nil, nil)
     /// The file exists but could not be read: nothing is written until it can be.
     private var unread = false
     /// Set when the last write did not reach the phone; cleared by the next one that does.
@@ -233,6 +247,7 @@ final class LioTripCanvasModel {
             }
         }
         unread = unreadable
+        lastStored = (stored, storedUndo)
         if let plan {
             canvas = LioTripCanvas.resolved(stored: stored, plan: plan)
             // #1997: a popular route's canvas not made yet (the route was saved before the canvas switch was on) gets
@@ -300,10 +315,14 @@ final class LioTripCanvasModel {
         notice = nil
     }
 
-    /// Replaces the changed canvas with the newer version. One step: Undo brings the traveller's canvas back.
+    /// #2428: the entire local merge is one undoable step.
     func takeNewer() {
         guard let plan = newerPlan else { return }
-        replace(with: LioTripCanvas(plan: plan), kind: .newerTaken)
+        guard let merged = canvas.takingNewer(plan) else {
+            saveFailed = true
+            return
+        }
+        replace(with: merged, kind: .newerTaken)
     }
 
     /// Keeps the traveller's canvas and stops offering this version; a later one is offered again.
@@ -315,10 +334,10 @@ final class LioTripCanvasModel {
     }
 
     private func replace(with next: LioTripCanvas, kind: Notice.Kind) {
+        guard write(next, undo: kind == .newerTaken ? canvas : nil) else { return }
         before = canvas
         canvas = next
         notice = Notice(kind: kind, nameZH: "", nameEN: "")
-        write()
     }
 
     // MARK: - Changes
@@ -373,21 +392,22 @@ final class LioTripCanvasModel {
             return
         }
         guard let before else { return }
+        // Keep the persisted undo available if the phone could not restore it.
+        let saved = write(before)
+        guard saved || notice?.kind != .newerTaken else { return }
         canvas = before
         self.before = nil
         notice = nil
-        write()
     }
 
     /// Closing the bar gives up the undo. A kept undo of "Use the new version" leaves the phone with it, so it does not
     /// come back on reopening.
     func dismissNotice() {
-        let kept = notice?.kind == .newerTaken && before != nil
-        notice = nil
-        if kept {
+        if notice?.kind == .newerTaken, before != nil {
+            guard write(canvas) else { return }
             before = nil
-            write()
         }
+        notice = nil
     }
 
     /// Runs one change on a copy; only a change that did something is kept, noticed and written.
@@ -403,7 +423,7 @@ final class LioTripCanvasModel {
         before = canvas
         canvas = next
         notice = Notice(kind: kind, nameZH: point?.nameZH ?? "", nameEN: point?.name(.english) ?? "")
-        write()
+        write(canvas)
     }
 
     private func write(_ next: LioTripCanvas, kind: Notice.Kind, point: LioTripCanvas.Point?, id: String?,
@@ -452,18 +472,25 @@ final class LioTripCanvasModel {
         canvas = LioTripCanvas(journey: snapshot)
     }
 
-    private func write() {
-        guard let store else { return }
+    @discardableResult
+    private func write(_ next: LioTripCanvas, undo: LioTripCanvas? = nil) -> Bool {
+        guard let store else {
+            saveFailed = false
+            return true
+        }
         guard !unread else {
             saveFailed = true
-            return
+            return false
         }
         do {
-            // #2427: only the switch to a newer version keeps its undo on the phone; any other write drops it.
-            try store.save(canvas, undo: notice?.kind == .newerTaken ? before : nil)
+            // #2427: only the switch to a newer version keeps its undo on the phone.
+            try store.save(next, undo: undo, replacing: lastStored)
+            lastStored = (next, undo)
             saveFailed = false
+            return true
         } catch {
             saveFailed = true
+            return false
         }
     }
 }

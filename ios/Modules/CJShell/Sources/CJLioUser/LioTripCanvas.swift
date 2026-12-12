@@ -243,6 +243,7 @@ struct LioTripCanvas: Equatable, Codable, Sendable {
         guard let from = locate(id) else { return false }
         var length = wishlist.count
         if case .wishlist = from { length -= 1 }
+        guard length < Self.maximumWishlist else { return false }
         let at = min(max(index, 0), length)
         if case .wishlist(let i) = from, i == at { return false }
         var point = take(from)
@@ -367,11 +368,41 @@ struct LioTripCanvas: Equatable, Codable, Sendable {
 
     /// The canvas to show: the saved one, unless the plan has a newer version and the traveller changed nothing here,
     /// in which case the newer plan is converted afresh. A changed canvas is kept, and the screen offers the newer
-    /// version (`isOutdated`, #2332); nothing merges the two (changes stay on this phone in build 61).
+    /// version (`isOutdated`, #2332). Only an explicit switch merges the two.
     static func resolved(stored: LioTripCanvas?, plan: LioPlanSummary) -> LioTripCanvas {
         guard let stored, stored.tripID == plan.tripID else { return LioTripCanvas(plan: plan) }
         if plan.tripVersion > stored.sourceVersion, !stored.hasLocalChanges { return LioTripCanvas(plan: plan) }
         return stored
+    }
+
+    /// #2428: only after "Use the new version". The inbox stays intact, even when a stop moved there
+    /// reappears in the plan. Remove that scheduled copy and its legs, never the wish.
+    func takingNewer(_ plan: LioPlanSummary) -> Self? {
+        var next = Self(plan: plan)
+        let plannedDays = next.days
+        let plannedIDs = Set(plannedDays.flatMap { $0.points.map(\.id) })
+        for wish in wishlist where plannedIDs.contains(wish.id) {
+            next.remove(wish.id)
+        }
+        next.wishlist = wishlist
+
+        for day in days {
+            // Moving or renaming a Lio stop also marks it as user-owned. For a shared stop ID the
+            // explicit choice of version decides the conflict, without duplicating the stop.
+            let additions = day.points.filter { $0.origin == .user && !plannedIDs.contains($0.id) }
+            guard !additions.isEmpty else { continue }
+            let target = plannedDays.first { candidate in
+                if let date = day.date, !date.isEmpty { return candidate.date == date }
+                return candidate.id == day.id
+            }
+            if let target, let position = next.dayPosition(target.id) {
+                next.segments[position.segment].days[position.day].points.append(contentsOf: additions)
+            } else {
+                next.wishlist.append(contentsOf: additions)
+            }
+        }
+        // Never save a partial merge or a canvas the archive would discard on the next read.
+        return next.isValid ? next : nil
     }
 
     /// #2332: `plan` is a newer version of this trip than the one the canvas was made from, held back because the
