@@ -97,6 +97,62 @@ def check_turn_usage(owner, runtime, sink):
     print('PASS RUN totals: tool excluded, duplicate notes and partial usage unknown, columns first, zero preserved')
 
 
+def check_attempt_ids(owner, runtime, sink):
+    """#2687: a replay makes totals unknown only for that account's RUN, even with a complete note."""
+    alice = binding(ALICE, 'run-a2')
+    bob = binding(BOB, alice.run_id)
+    bob.conversation_id = alice.conversation_id
+    with owner() as conn:
+        # Same conversation, message, RUN and attempt IDs for two accounts.
+        conn.execute("INSERT INTO cj_message_chat(scope,conversation_id,generation,epoch,active) "
+                     "VALUES(%s,%s,'g',0,true)", (BOB, bob.conversation_id))
+        conn.execute('INSERT INTO cj_message_receipt(scope,message_id,conversation_id,generation,sequence,run_id,'
+                     "input_sha256,raw_input) VALUES(%s,%s,%s,'g',1,%s,%s,%s)",
+                     (BOB, bob.message_id, bob.conversation_id, bob.run_id, '0' * 64, b'{}'))
+
+    def model(turn, attempt, cached):
+        call = cj_trace.begin(turn, kind='model', name='model.tool_turn', raw=b'{}', attempt_id=attempt)
+        cj_trace.attach_usage(call, input_tokens=100, output_tokens=20, cached_tokens=cached)
+        list(cj_trace.observe(call, iter(['ok'])))
+
+    def totals():
+        sink.drain()
+        with owner() as conn, view.reader(conn) as cursor:
+            return {r['account']: (r['input_tokens'], r['output_tokens'], r['cached_tokens'])
+                    for r in view.runs(cursor) if r['run_id'] == alice.run_id}
+
+    a, b = view.account(ALICE), view.account(BOB)
+    missing = (None, None, None)
+    with runtime() as conn, conn.transaction():
+        bound(conn, ALICE)
+        cj_trace.erase_scope(conn.cursor())
+    model(alice, 'a3', 0)
+    model(bob, 'a3', 64)
+    assert totals() == {a: (100, 20, 0), b: (100, 20, 64)}
+    model(bob, 'a3', 64)
+    cj_trace.record(bob, 'note', 'harness.turn', input=dict(calls=[
+        dict(kind='model', key=f'model.tool_turn.{i}', prompt_tokens=100, completion_tokens=20, cache_hit_tokens=64)
+        for i in range(2)]))
+    model(alice, 'a3', 32)
+    observed = totals()
+    assert observed == {a: missing, b: missing}, observed
+    with owner() as conn, view.reader(conn) as cursor:
+        rows = view.run(cursor, bob.run_id)
+        assert [r['cached_tokens'] for r in rows if r['scope'] == BOB and r['kind'] == 'model'] == [64, 64]
+
+    with runtime() as conn, conn.transaction():
+        bound(conn, BOB)
+        cj_trace.erase_scope(conn.cursor())
+    model(bob, 'a3', 64)
+    tool = cj_trace.begin(bob, kind='tool', name='tool.weather', raw=b'{}', attempt_id='a3')
+    list(cj_trace.observe(tool, iter(['ok'])))
+    model(bob, 'a4', 64)
+    assert totals() == {a: missing, b: (200, 40, 128)}
+    model(bob, 'a4', 0)
+    assert totals() == {a: missing, b: missing}
+    print('PASS repeated model attempts withheld, equal distinct attempts counted, tool and other scope isolated')
+
+
 def main(config, conninfo):
     owner = lambda: psycopg.connect(**config, autocommit=True)
     runtime = lambda: psycopg.connect(**dict(config, user='cj_m1_runtime'), autocommit=True)
@@ -279,6 +335,7 @@ def main(config, conninfo):
     cj_trace.record(binding(ALICE, 'run-a2'), 'note', 'harness.context', input={})
     sink.drain()
     check_turn_usage(owner, runtime, sink)
+    check_attempt_ids(owner, runtime, sink)
     migrations = migrate.load()
     with owner() as conn:
         try:
