@@ -153,18 +153,31 @@ struct LioReminderSettingsStore {
 enum LioReminderBudget {
     static let totalCap = 59
 
+    /// Both the booking page and the automatic planner share the device's slots. Include older IDs
+    /// with no account segment. Ownership still determines which reminders a sync can cancel.
+    static func bookingIDs(in pending: Set<String>) -> Set<String> {
+        pending.filter { LioAttractionReminderItem(id: $0)?.rule != nil }
+    }
+
+    static func fits(_ item: LioAttractionReminderItem, in pending: Set<String>) -> Bool {
+        if pending.contains(item.id) { return true }
+        // Rebuilding the same legacy reminder takes no additional permanent slot.
+        let others = pending.subtracting([item.legacyID])
+        return others.count < totalCap && bookingIDs(in: others).count < LioReminderKind.bookingRelease.notificationCap
+    }
+
     /// `wanted` are the notifications the engine would set, by kind; `held` are pending ones it does not own but that
     /// count against a kind's cap (the sight booking reminders the traveler set on the booking page, old ones without
     /// an account segment included). Returns the ones to set.
     static func allocate(_ wanted: [(LioReminderKind, LioAttractionReminder.Request)],
-                         held: [LioReminderKind: Int] = [:]) -> [LioAttractionReminder.Request] {
+                         held: [LioReminderKind: Int] = [:], otherPending: Int = 0) -> [LioAttractionReminder.Request] {
         var seen = Set<String>()
         var byKind: [LioReminderKind: [LioAttractionReminder.Request]] = [:]
         for (kind, request) in wanted.sorted(by: { ($0.1.fire, $0.1.id) < ($1.1.fire, $1.1.id) })
         where seen.insert(request.id).inserted {
             byKind[kind, default: []].append(request)
         }
-        var left = totalCap - held.values.reduce(0, +)
+        var left = totalCap - otherPending - held.values.reduce(0, +)
         var result: [LioAttractionReminder.Request] = []
         for kind in LioReminderKind.keepOrder {
             let room = max(0, min(kind.notificationCap - held[kind, default: 0], left))

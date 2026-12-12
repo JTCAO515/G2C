@@ -258,7 +258,14 @@ final class LioReminderBoard {
             guard let rule = trigger.rule, let visit = LioAttractionBookingRule.day(trigger.day) else { return .failed }
             let scheduler = LioAttractionReminderScheduler(center: center, scope: scope, defaults: defaults)
             guard let request = scheduler.request(for: rule, visit: visit, now: now, language: language) else { return .failed }
-            do { return try await scheduler.schedule(request) == .scheduled ? .set : .notAllowed } catch { return .failed }
+            do {
+                switch try await scheduler.schedule(request, isCurrent: isCurrent) {
+                case .scheduled: return .set
+                case .notAllowed: return .notAllowed
+                case .full: return .notSet
+                case .off: return .failed
+                }
+            } catch { return .failed }
         default:
             return .failed
         }
@@ -312,16 +319,15 @@ final class LioReminderBoard {
         store.save(settings)
         revision += 1
         let sync = sync(for: scope, client: client)
-        if kind == .lastService {
-            await LioReminderSyncLine.run { await sync.cancelLastServices() }
-            return
-        }
-        let trip = currentTrip
-        let input: LioServerReminderInput = recordsTrip != nil && recordsTrip == trip ? .records(records) : .keep
-        _ = await LioReminderSyncLine.run { [self] in
-            try? await sync.apply(settings: settings, profile: profile, rules: try? LioArrivalRules.bundled(), now: now,
-                                  language: language, server: input, isCurrent: { matches(scope, trip: trip) })
-        }
+        await LioReminderSyncLine.run { await sync.cancel(kind) }
+    }
+
+    /// "Ask Lio" only prefills the composer. The card may have been muted or replaced since it was drawn.
+    func askAbout(_ trigger: LioReminderTrigger, scope: LioAttractionReminderScope, language: LioLanguage,
+                  now: Date = .now, draft: (String) -> Void) {
+        guard trigger.proposal.contains("review_change"), cards(scope: scope, now: now).contains(trigger),
+              let text = trigger.adjustmentDraft(language) else { return }
+        draft(text)
     }
 
     /// The card a notification belongs to, by its identifier.
@@ -589,10 +595,10 @@ struct LioReminderCards: View {
             .buttonStyle(.borderedProminent).tint(LioTheme.vermilion)
             .accessibilityIdentifier("lio.reminder-card.remind")
         }
-        if trigger.proposal.contains("review_change"), let draft = trigger.adjustmentDraft(language), let askDraft {
+        if trigger.proposal.contains("review_change"), trigger.adjustmentDraft(language) != nil, let askDraft {
             // Only fills the message box; the traveler reads it and sends it, or not.
             Button(language.text("Ask Lio how to adjust", "问 Lio 怎么调整")) {
-                askDraft(draft)
+                board.askAbout(trigger, scope: scope, language: language, draft: askDraft)
             }
             .buttonStyle(.borderedProminent).tint(LioTheme.vermilion)
             .accessibilityIdentifier("lio.reminder-card.ask")

@@ -169,7 +169,7 @@ protocol LioAttractionReminderCenter: Sendable {
 }
 
 struct LioAttractionReminderScheduler: Sendable {
-    enum Outcome: Equatable, Sendable { case scheduled, notAllowed }
+    enum Outcome: Equatable, Sendable { case scheduled, notAllowed, off, full }
     let center: any LioAttractionReminderCenter
     /// The signed-in account every identifier this scheduler builds, reads or removes belongs to (#1922).
     let scope: LioAttractionReminderScope
@@ -184,19 +184,32 @@ struct LioAttractionReminderScheduler: Sendable {
     /// Sets the reminder. One set before #1922 for the same sight and day (no account segment, so no account can
     /// claim it) is rebuilt here in the account's own shape: added first, then the old one removed, so it does not
     /// fire twice and a failed add leaves it as it was.
-    func schedule(_ request: LioAttractionReminder.Request) async throws -> Outcome {
+    @MainActor
+    func schedule(_ request: LioAttractionReminder.Request, isCurrent: @escaping @MainActor () -> Bool = { true })
+        async throws -> Outcome {
+        guard let item = LioAttractionReminderItem(id: request.id), item.account == scope.segment, item.rule != nil,
+              isCurrent() else { throw CancellationError() }
+        let store = LioReminderSettingsStore(defaults: defaults, scope: scope)
+        guard store.load().level(.bookingRelease) != .off else { return .off }
         guard await center.requestAuthorization() else { return .notAllowed }
-        // In the sync's line (#2954): a sync running at the same time read the ledger before and would write this
-        // identifier back as the server's, and a later read would then take the traveler's reminder away.
-        try await LioReminderSyncLine.run { () async -> Result<Void, any Error> in
+        // One writer with the automatic planner. Recheck the live preference after the prompt
+        // and count pending requests inside this line so simultaneous taps cannot take the same slot.
+        return try await LioReminderSyncLine.run { () async -> Result<Outcome, any Error> in
+            let pending = await center.pendingIDs()
+            guard isCurrent() else { return .failure(CancellationError()) }
+            guard store.load().level(.bookingRelease) != .off else { return .success(.off) }
+            guard LioReminderBudget.fits(item, in: pending) else { return .success(.full) }
             do { try await center.add(request) } catch { return .failure(error) }
-            // A-8 (#2852, A-1 review 1): set by hand now, so it is the traveler's; a refresh of the server's records
-            // no longer removes it.
+            guard isCurrent(), store.load().level(.bookingRelease) != .off else {
+                await center.remove(request.id)
+                (center as? any LioReminderNotifications)?.removeDelivered([request.id])
+                return .failure(CancellationError())
+            }
+            // A hand-set reminder wins over the automatic request with the same ID.
             LioServerReminderLedger(defaults: defaults, scope: scope).forget(request.id)
-            if let legacy = LioAttractionReminderItem(id: request.id)?.legacyID { await center.remove(legacy) }
-            return .success(())
+            if pending.contains(item.legacyID) { await center.remove(item.legacyID) }
+            return .success(.scheduled)
         }.get()
-        return .scheduled
     }
 
     func isScheduled(_ id: String) async -> Bool { await center.pendingIDs().contains(id) }
