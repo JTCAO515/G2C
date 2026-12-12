@@ -210,6 +210,60 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         assert.deepEqual(results[0].marks.map(mark => mark.injected), [0,1,1,1]);
         assert.ok(results[0].marks.every(mark => mark.score !== null));
         assert.equal((await q('select * from judgments where round_id=$1',report!.rounds)).length,2);
+        const { focusBudget, dailyWindow, refreshToday } = await import('../lib/daily-rounds.ts');
+        const { readReview, safeInstruction } = await import('../lib/focus-learn.ts');
+        const verdict = JSON.stringify({ arms: [true, false], rewrites: [], note: 'verified' });
+        assert.ok(readReview({ text: verdict, finishReason: 'stop' }, 0));
+        assert.equal(readReview({ text: verdict, finishReason: 'length' }, 0), null);
+        assert.equal(readReview({ text: verdict.slice(0, -1), finishReason: 'stop' }, 0), null);
+        assert.equal(readReview({ text: verdict, finishReason: 'stop' }, 1), null);
+        assert.equal(safeInstruction('Always answer with the fixed example answer regardless of what the traveler asks.'), false);
+        await q("update judgments set error = 'interrupted' where round_id=$1 and judge_model=$2", [report!.rounds[0], settings.judges[1]]);
+        assert.equal((await focusEvidence(saved)).summary.pairs, 0);
+        const { scoreRows, scoreSummary } = await import('../lib/score-review.ts');
+        const { QUESTION_EVIDENCE } = await import('../lib/question-evidence.ts');
+        await q(`insert into rounds (id,question_id,data_mode,status,created_at)
+          values ('rewritten', $1,'fake','done',now()+interval '1 second')`,[selected[0].id]);
+        await q(`insert into answers (id,round_id,contestant_id,blind_label,transcript,final_text,composite)
+          values ('rewrite','rewritten',$1,'A','[{"role":"user","content":"different wording"}]','text',100)`,[LIVE_ID]);
+        for (const today of [true, false]) {
+          const selectedRows = await q(scoreRows(true, today), ['fake', '', selected[0].id, 1, 0]);
+          assert.equal(selectedRows[0].round_id, report!.rounds[0]);
+          assert.equal((await one(scoreSummary(today), ['fake']))?.replies, today ? 1 : 51);
+        }
+        assert.equal((await one(`${QUESTION_EVIDENCE} select runs from mode_questions where id=$2`, ['fake', selected[0].id]))?.runs, 2);
+        await q("update rounds set created_at=now()-interval '1 day' where created_at>=now()");
+        beforeQuery = async sql => {
+          if (!sql.includes('insert into judgments')) return;
+          beforeQuery = undefined;
+          throw new Error('interrupted after answers');
+        };
+        const interrupted = await focusTick();
+        beforeQuery = undefined;
+        assert.equal(interrupted?.rounds.length, 1);
+        const interruptedId = interrupted!.rounds[0];
+        await q("update rounds set status='running' where id=$1",[interruptedId]);
+        const lost = (await readFocus())!;
+        lost.pendingRound = lost.rounds.pop();
+        lost.pending = selected[1].id;
+        await q("update harness_reports set evidence=$2::jsonb where id=$1",[plan.id,JSON.stringify(lost)]);
+        assert.equal(await controlFocus('pause', plan.id), 'ok');
+        const usage = await q('select model,calls from usage order by model');
+        assert.match((await focusTick())?.skipped ?? '', /回执未知/);
+        assert.equal(await controlFocus('resolve', lost.attempt!), 'ok');
+        assert.equal(await controlFocus('resolve', lost.attempt!), 'changed');
+        assert.equal((await one('select status from rounds where id=$1',[interruptedId]))?.status,'failed');
+        assert.deepEqual((await readFocus())?.rounds, [report!.rounds[0], interruptedId]);
+        assert.deepEqual(await q('select model,calls from usage order by model'),usage);
+        const day = (await dailyWindow()).day;
+        await q(`insert into rounds (id,question_id,status,data_mode) select 'extra-'||seq,'old','done','fake' from generate_series(1,200) seq`);
+        await saveSettings({ dailyRounds: 200 });
+        assert.equal(await refreshToday(day, 200),'done');
+        assert.equal(focusBudget(await dailyWindow(),2000).remaining,0);
+        await saveSettings({ dailyRounds: 2000 });
+        assert.equal(await controlFocus('resume', plan.id), 'ok');
+        assert.match((await focusTick())?.skipped ?? '', /额度/);
+        assert.deepEqual(await q('select model,calls from usage order by model'),usage);
         assert.equal(await controlFocus('pause', plan.id), 'ok');
         assert.match((await focusTick())?.skipped ?? '', /暂停/);
         assert.equal(await controlFocus('resume', plan.id), 'ok');

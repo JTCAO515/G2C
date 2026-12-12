@@ -7,7 +7,7 @@ import { RuntimePanel } from '../runtime-panel';
 import { runtimeStatus } from '@/lib/runtime-status';
 import { scoreRows, scoreSummary, TODAY_JURY, type ScoreSummary, type ScoreRow } from '@/lib/score-review';
 import { available, fakeMode, pausedModels, roundMode } from '@/lib/models';
-import { clockLabel, dailyWindow, roundPlan } from '@/lib/daily-rounds';
+import { clockLabel, dailyWindow, focusBudget, roundPlan } from '@/lib/daily-rounds';
 import { focusOnly } from '@/lib/focus-gate';
 import { leaderboard } from '@/lib/engine';
 import { costCny } from '@/lib/pricing';
@@ -67,7 +67,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
          (select count(*)::int from harness_items where test_status = 'running') as tests_running,
          (select count(*)::int from judgments where better_answer is not null) as better`, [mode]),
   ]);
-  const plan = roundPlan(window, settings.dailyRounds);
+  const plan = exclusive ? focusBudget(window, settings.dailyRounds) : roundPlan(window, settings.dailyRounds);
   const currentPanel = panels.find(panel => panel.judges.length === JUDGE_MODELS.length && JUDGE_MODELS.every(model => panel.judges.includes(model)));
   const comparisons = pairs.filter(row => row.id !== LIVE_ID);
   const prod = board.filter((c) => c.grp === 'prod' && c.enabled);
@@ -137,7 +137,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
           <span className={`tag ${settings.paused || !plan.remaining ? 'warn' : 'accent'}`}>{settings.paused ? '已暂停' : plan.message}</span>
         </div>
         <div className="small">
-          全天开跑 {window.started} 轮，已完成 {window.completed} 轮。{window.refreshed && `${clockLabel(window.start)} 刷新后已用 ${window.used} 轮。`}
+          全天开跑 {window.started} 轮，已完成 {window.completed} 轮。{!exclusive && window.refreshed && `${clockLabel(window.start)} 刷新后已用 ${window.used} 轮。`}
           自动额度剩余 <b>{plan.remaining} / {plan.limit} 轮</b>，按剩余时段分配。各型号调用上限另计。
         </div>
         <div className="daily-models">
@@ -147,7 +147,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         <div className="small muted">双评均分只计两位现任评委都打齐六维分的现役回答，按轮统计。调用数还包括改写、出题和报告等任务。</div>
         {panels.some(panel => panel !== currentPanel) && <div className="small">其他评分组合：{panels.filter(panel => panel !== currentPanel).map(panel =>
           `${panel.judges.map(modelName).join(' + ')} · ${panel.rounds} 轮 · 均分 ${fmt(panel.mean, 1)}`).join('；')}</div>}
-        {!window.refreshed && settings.dailyRounds > 0 && !plan.remaining && <details>
+        {!exclusive && !window.refreshed && settings.dailyRounds > 0 && !plan.remaining && <details>
           <summary>刷新今日自动轮数</summary>
           <form action={refreshDailyRounds} className="actions">
             <input type="hidden" name="day" value={window.day} />

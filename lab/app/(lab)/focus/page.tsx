@@ -4,7 +4,7 @@ import { getSettings } from '@/lib/db';
 import { candidates, observations, readFocus, selectionKey } from '@/lib/focus';
 import { complete, FOCUS_ARMS, SIZE, scenarioResults, summarize, wording, wordingResults } from '@/lib/focus-design';
 import { roundMode } from '@/lib/models';
-import { dailyWindow, roundPlan } from '@/lib/daily-rounds';
+import { dailyWindow, focusBudget } from '@/lib/daily-rounds';
 import { changeFocus } from '../../actions';
 import { fmt, ScoreTag } from '../../ui';
 
@@ -38,7 +38,7 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
   const topics = scenarioResults(samples, rows, arms);
   const index = plan?.generation ?? 1;
   const historical = current && current.id !== plan?.id;
-  const quota = roundPlan(window, settings.dailyRounds);
+  const quota = focusBudget(window, settings.dailyRounds);
   const multi = samples.filter(item => item.turns.length > 1).length;
   const counts = ['低分','常用','高分'].map(band => band + ' ' + samples.filter(item => item.band === band).length).join(' · ');
   const state = settings.paused ? 'Lab 已暂停' : !plan ? '选题预览' : historical ? '历史记录'
@@ -78,8 +78,8 @@ export default async function FocusPage({ searchParams }: { searchParams: Promis
         <p className="small">{plan.note}</p>
         {!historical && plan.pending && <details>
           <summary>回执异常处理</summary>
-          <p>进行中请等待。若模型中断且已核实回执与费用，才可放弃未确认结果，重新申请本次调用；可能产生额外费用。</p>
-          <Control intent="resolve" expected={plan.id + ':' + plan.pending} label="已核实异常，允许重新申请" />
+          <p>进行中请等待。若已核对中断记录和费用，确认后将保留部分回答并把未完成的轮次记为失败，不重复计费。换代时保留已有提案，仅重新申请缺少回执的步骤，可能产生费用。</p>
+          <Control intent="resolve" expected={plan.attempt!} label="已核实异常，确认处理" />
         </details>}
         {!historical && plan.pending === 'learning' && <p>正在准备新一代。若提案回执未知，暂停付费重试。</p>}
         {!historical && plan.pending && plan.pending !== 'learning' && <p>第 {rows.length + 1} 题已提交。回执未知时停止重试，避免重复计费。</p>}

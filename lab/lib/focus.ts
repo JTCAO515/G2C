@@ -1,13 +1,14 @@
 import { createHash } from 'node:crypto';
 import { callLimit, LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, type Settings } from './config';
 import { acquire, getSettings, json, newId, one, q, release } from './db';
-import { dailyWindow, roundPlan, ScheduleChanged } from './daily-rounds';
+import { dailyWindow, focusBudget, focusReservation, ScheduleChanged } from './daily-rounds';
 import { tick, runRound, type Question, type TickReport } from './engine';
 import { FOCUS_ARMS, SIZE, selectSamples, wording, type Arm, type Candidate, type Mark, type Observation, type Sample } from './focus-design';
-import { learn } from './focus-learn';
+import { learn, type LearningReceipts } from './focus-learn';
 import { injectionAppliesAtTurn } from './harness-change';
 import { prepareChange } from './harness';
 import { JUDGE_MODELS } from './model-policy';
+import { ORIGINAL_WORDING } from './question-evidence';
 import { JURY_WEIGHTS } from './model-scorecard';
 import { available, callsToday, pausedModels, roundMode } from './models';
 import { CONVERSATION_RUBRIC } from './checks';
@@ -16,6 +17,7 @@ import { finishWork, publishWork } from './runtime-status';
 type Slot = Arm & { id: string; item: string };
 export type Focus = {
   id: string; generation: number; mode: 'real' | 'fake'; baseline: string; note: string; samples: Sample[];
+  receipts?: LearningReceipts; pendingRound?: string; attempt?: string;
   arms: Slot[]; rounds: string[]; state: 'active' | 'paused' | 'stopped'; pending: string | null;
 };
 const fingerprint = `md5(jsonb_build_array(qn.turns, qn.locale, qn.scenario, qn.checks, qn.reference_answer)::text)`;
@@ -28,7 +30,8 @@ export async function candidates() {
        a.id answer_id, a.composite score, r.id round_id, r.created_at
      from rounds r join questions qn on qn.id = r.question_id
      join answers a on a.round_id = r.id and a.contestant_id = $3
-     where r.status = 'done' and r.data_mode = $1 and qn.status = 'active'
+     where r.status = 'done' and r.data_mode = $1 and qn.status = 'active' and ${ORIGINAL_WORDING}
+       and not exists (select 1 from judgments j where j.round_id=r.id and j.judge_model=any($2::text[]) and j.error is not null)
        and r.created_at >= (((now() at time zone 'Asia/Shanghai')::date - 1)::timestamp at time zone 'Asia/Shanghai')
        and a.error is null and btrim(a.final_text) <> '' and a.composite is not null
        and a.format_stats->>'rubric' = $4 and (${validJudges}) = 2
@@ -119,11 +122,8 @@ async function changeFocusState(intent: string, expected: string) {
         await release('harness-lease');
       }
     } else if (intent === 'resolve') {
-      if (!plan?.pending || expected !== plan.id + ':' + plan.pending || plan.state === 'stopped') return 'changed';
-      const receipt = await one(`select a.id from answers a join rounds r on a.round_id=r.id
-        where r.question_id=$1 and a.contestant_id=any($2::text[]) limit 1`,
-        [plan.pending, plan.arms.map(arm => arm.id)]);
-      if (receipt) return 'changed';
+      if (!plan?.pending || expected !== plan.attempt || plan.state === 'stopped') return 'changed';
+      if (plan.pendingRound && !(await reconcile(plan, true))) return 'changed';
       await seats(plan, false);
       plan.pending = null;
       await save(plan);
@@ -151,7 +151,8 @@ export async function observations(plan: Focus): Promise<Observation[]> {
     `select r.id round_id, r.question_id, a.contestant_id, a.latency_ms latency, a.error is not null as failed,
        a.rule_checks @> '[{"redLine":true,"passed":false}]'::jsonb as red,
        (select count(*)::int from jsonb_array_elements(a.turn_calls) step where step->>'injected'='true') injected,
-       case when r.status='done' and a.error is null and a.prompt_id=$5 and a.format_stats->>'rubric'=$6
+       case when r.status in ('done','focus_rewrite') and
+         (select count(distinct j.judge_model) from judgments j where j.round_id=r.id and j.judge_model=any($2::text[]) and j.error is null)=2 and a.error is null and a.prompt_id=$5 and a.format_stats->>'rubric'=$6
          and (${validJudges})=2 and btrim(a.final_text) <> '' then a.composite end score,
        (select jsonb_object_agg(metric, value) from (
          select dim.key as metric, avg(dim.value::float) as value from answer_scores s
@@ -177,6 +178,24 @@ export async function observations(plan: Focus): Promise<Observation[]> {
     });
     return { question, round, marks };
   });
+}
+
+async function reconcile(plan: Focus, confirm = false) {
+  if (!plan.pendingRound || !plan.pending) return false;
+  const sample = plan.samples[plan.rounds.length];
+  const receipt = await one<{ status: string }>(
+    `select status from rounds where id=$1 and question_id=$2 and data_mode=$3`, [plan.pendingRound, plan.pending, plan.mode]);
+  if (!receipt || (receipt.status === 'running' && !confirm)) return false;
+  if (receipt.status === 'running') {
+    await q(`update rounds set status='failed', error='专测中断，已核对并保留部分回执' where id=$1 and status='running'`, [plan.pendingRound]);
+  } else if (receipt.status === 'done' && sample.rewritten) {
+    await q("update rounds set status='focus_rewrite' where id=$1 and status='done'", [plan.pendingRound]);
+  } else if (!['done', 'failed', 'focus_rewrite'].includes(receipt.status)) return false;
+  plan.rounds.push(plan.pendingRound);
+  plan.pending = null;
+  delete plan.pendingRound;
+  await save(plan);
+  return true;
 }
 
 async function seats(plan: Focus, active: boolean) {
@@ -208,30 +227,31 @@ export async function focusTick(): Promise<TickReport | null> {
   let started = 0;
   try {
     plan = await readFocus();
-    if (!plan || plan.state !== 'active') return skip('50 题复测已暂停');
+    if (!plan || plan.state === 'stopped') return skip('专测已结束');
     if (plan.pending === 'learning') return skip('迭代回执未知，暂停自动重试');
     if (plan.pending) {
-      const receipts = await q<{ id: string; status: string }>(
-        `select distinct r.id, r.status from rounds r join answers a on a.round_id = r.id
-         where r.question_id = $1 and r.data_mode = $2 and a.contestant_id = any($3::text[])`,
-        [plan.pending, plan.mode, plan.arms.map(arm => arm.id)]);
       await seats(plan, false);
-      if (receipts.length !== 1 || !['done', 'failed'].includes(receipts[0].status)) return skip('回执未知，暂停自动重试');
-      plan.rounds.push(receipts[0].id);
-      plan.pending = null;
-      await save(plan);
+      if (!(await reconcile(plan))) return skip('回执未知，暂停自动重试');
       return skip('已对账上轮，未重复调用');
     }
+    if (plan.state === 'paused') return skip('50 题复测已暂停');
     const [settings, window] = await Promise.all([getSettings(), dailyWindow()]);
     if (settings.paused || settings.maxHarnessTests < plan.arms.length) return skip('已暂停或实测名额不足');
-    if (!roundPlan(window, settings.dailyRounds).due) return skip('未到下一时段或今日额度已满');
+    if (!focusBudget(window, settings.dailyRounds).due) return skip('未到下一时段或今日额度已满');
     if (plan.rounds.length === SIZE) {
       const blocked = await ready(settings, 0);
       if (blocked) return skip(blocked);
       const marks = await observations(plan);
       plan.pending = 'learning';
+      plan.attempt = newId('attempt');
       await save(plan);
-      const next = await learn(plan, marks);
+      const active = plan;
+      const next = await learn(active, marks, async () => save(active), async () => {
+        const latest = await getSettings();
+        const clock = await dailyWindow();
+        if (latest.paused || latest.maxHarnessTests < active.arms.length || clock.day !== window.day ||
+            !focusBudget(clock, latest.dailyRounds).due) throw new ScheduleChanged('已暂停、跨日或用量达到上限');
+      });
       plan = await createGeneration(next.samples, plan.generation + 1, next.arms, next.note);
       report.evolved = plan.id;
       return report;
@@ -247,15 +267,17 @@ export async function focusTick(): Promise<TickReport | null> {
     if (blocked) return skip(blocked);
     started = Date.now();
     plan.pending = sample.id;
+    plan.attempt = newId('attempt');
     await save(plan);
     try {
       await seats(plan, true);
-      const round = await runRound({ ...question, turns: wording(sample), comparison_report: plan.id },
-        settings, window.day);
-      plan.rounds.push(round);
+      const reportId = plan.id;
+      const round = await focusReservation.run(reportId, () => runRound({
+        ...question, turns: wording(sample), comparison_report: reportId,
+      }, settings, window.day));
+      plan.pendingRound = round;
+      if (!(await reconcile(plan))) throw new Error('无法确认专测轮次回执');
       report.rounds.push(round);
-      plan.pending = null;
-      await save(plan);
     } catch (error) {
       if (error instanceof ScheduleChanged) {
         plan.pending = null;

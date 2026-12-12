@@ -1,4 +1,5 @@
 import { RUN_LIMIT_MS, type RoundSource } from './config';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { acquire, CLEAR_FAILURES_KEY, getSettings, one, q, release } from './db';
 
 const DAY = "(now() at time zone 'Asia/Shanghai')::date";
@@ -27,10 +28,16 @@ export async function dailyWindow() {
        floor(extract(epoch from since - midnight) / 60)::int as start, refreshed_at is not null as refreshed, confirmed,
        counts.*
      from limits cross join lateral (
-       select count(*)::int as started, count(*) filter (where status = 'done')::int as completed,
+       select count(*)::int as started, count(*) filter (where status in ('done','focus_rewrite'))::int as completed,
          count(*) filter (where created_at >= since)::int as used from rounds where created_at >= midnight
      ) counts`);
   return window;
+}
+
+export const focusReservation = new AsyncLocalStorage<string>();
+
+export function focusBudget(window: DailyWindow, configured: number) {
+  return roundPlan({ ...window, used: window.started, start: 0, confirmed: null }, Math.min(configured, 200));
 }
 
 export function automaticSeats(callsLeft: number, roundsLeft: number, turns: number) {
@@ -59,17 +66,29 @@ export function roundPlan(window: Pick<DailyWindow, 'elapsed' | 'start' | 'used'
 export class ScheduleChanged extends Error {}
 
 export async function startScheduledRound(roundId: string, questionId: string, mode: RoundSource, day: string, limit: number) {
+  const focus = focusReservation.getStore();
   const started = await one(
     `with configuration as (
        select value from settings where key = 'main' for update
-     )
+     ), permit as (
+       select id from harness_reports where id = $6 and status = 'focus50'
+         and evidence->>'state'='active' and evidence->>'pending'=$2 and evidence->>'mode'=$3
+         and evidence->>'pendingRound' is null for update
+     ), started as (
      insert into rounds (id, question_id, status, data_mode)
      select $1, $2, 'running', $3 from configuration
      where ${DAY}::text = $4 and value->'paused' = 'false'::jsonb
        and (value->>'dailyRounds')::int = $5::int
        and (select count(*) from rounds where created_at >= greatest(${BASE_START}, ${REFRESH_AT}))
          < least($5::int, ${REFRESH_LIMIT})
-     returning id`, [roundId, questionId, mode, day, limit]);
+       and ($6::text is null or (exists (select 1 from permit)
+         and (select count(*) from rounds where created_at >= ${MIDNIGHT}) < least(200, $5::int)))
+     returning id
+     ), receipt as (
+       update harness_reports set evidence=jsonb_set(evidence, '{pendingRound}', to_jsonb(started.id))
+       from started where harness_reports.id=$6 returning started.id
+     )
+     select id from started where $6::text is null or exists (select 1 from receipt)`, [roundId, questionId, mode, day, limit, focus ?? null]);
   if (!started) throw new ScheduleChanged('已暂停、日期或轮数发生变化，本次停止开轮');
 }
 

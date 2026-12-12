@@ -29,6 +29,7 @@ export async function login(form: FormData) {
 
 export async function refreshDailyRounds(form: FormData) {
   await requireAuth();
+  await ordinaryOnly();
   const result = await refreshToday(text(form, 'day'), Number(text(form, 'limit')));
   revalidatePath('/');
   redirect(`/?refresh=${result}`);
