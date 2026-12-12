@@ -1,6 +1,6 @@
 """F-3 step a (#2735): the new chain's tool list (cj_api.lio_harness.tools) and its host side (cj_api.lio_harness_tools).
 
-The list is today's six tools, byte for byte; what the model reads when a call cannot run or finds nothing says what to
+Only the two RUN-local label descriptions differ; what the model reads when a call cannot run or finds nothing says what to
 do next and shows a call that would pass. The host side runs on the stub worker of test_lio_harness_host, with the real
 codecs (canonical_tool, _lio_tool_result) underneath.
 """
@@ -59,8 +59,18 @@ def one(name, arguments, *, table=TABLE, city=CITY, chinese=False):
 
 class TheList(unittest.TestCase):
 
-    def test_step_a_defines_todays_six_tools_byte_for_byte_and_in_order(self):
-        self.assertEqual(json.dumps(list(tools.TOOLS), sort_keys=False), json.dumps(NATIONAL_TOOLS, sort_keys=False))
+    def test_only_the_two_place_label_descriptions_differ_from_the_national_tools(self):
+        expected = json.loads(json.dumps(NATIONAL_TOOLS))
+        changed = []
+        for tool in expected:
+            fn = tool['function']
+            if fn['name'] in ('place_detail', 'place_route'):
+                description = tools.PLACE_LABEL_DESCRIPTIONS[fn['name']]
+                self.assertNotEqual(description, fn['description'])
+                fn['description'] = description
+                changed.append(fn['name'])
+        self.assertEqual(changed, ['place_detail', 'place_route'])
+        self.assertEqual(json.dumps(list(tools.TOOLS), sort_keys=False), json.dumps(expected, sort_keys=False))
         self.assertEqual(tools.NAMES, TOOL_NAMES)
 
     def test_every_tool_is_in_exactly_one_of_the_four_groups(self):

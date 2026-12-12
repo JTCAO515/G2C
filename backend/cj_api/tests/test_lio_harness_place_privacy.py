@@ -51,6 +51,14 @@ class PlacePrivacy(unittest.TestCase):
         self.assertNotIn('parent_id', result.content)
         self.assertNotIn('navigation_id', result.content)
 
+    def test_first_descriptions_require_this_turn_labels(self):
+        definitions = {t['function']['name']: t['function'] for t in tools.TOOLS}
+        for name in ('place_detail', 'place_route'):
+            description = definitions[name]['description']
+            self.assertIn('provider_id label', description)
+            self.assertIn('this turn', description)
+            self.assertIn('Do not send', description)
+
     def test_query_and_dispatch_use_the_same_bound_place(self):
         self.worker.table['tool.place'] = dict(PLACE, places=[A], query=dict(provider_id=A['provider_id']))
         args = dict(provider_id=self.a)
@@ -97,6 +105,9 @@ class PlacePrivacy(unittest.TestCase):
         other = context(Worker())
         for ctx, name, args in (
             (other, 'place_detail', dict(provider_id=self.a)),
+            (other, 'place_route', self.route),
+            (self.ctx, 'place_route', dict(self.route, origin_provider_id=A['provider_id'])),
+            (self.ctx, 'place_route', dict(self.route, destination_provider_id=B['provider_id'])),
             (self.ctx, 'place_detail', dict(provider_id=A['provider_id'])),
             (self.ctx, 'place_route', dict(self.route, origin_coordinate_role='exit')),
             (self.ctx, 'place_route', dict(self.route, origin_coordinate=self.route['destination_coordinate'])),
