@@ -439,3 +439,48 @@ class OverlappingExpiry(unittest.TestCase):
         self.assertTrue(_luhn(value[4:] + '12'))
         grouped = ' '.join((value[:4], value[4:10], value[10:]))
         self.assertTrue(id_mask(grouped + '12/29') == '〔卡号已隐去〕/29')
+
+    def test_verified_card_ends_are_boundaries_for_the_next_card_in_every_message(self):
+        from cj_api.lio_memory_quote import _kind_of_groups
+        from test_lio_harness_host import Legacy, Worker, run
+
+        def grouped(seed, shape):
+            digits = self.synthetic(seed, sum(shape))
+            parts = []
+            for size in shape:
+                parts.append(digits[:size])
+                digits = digits[size:]
+            kind = _kind_of_groups(parts, plus=False)
+            self.assertIn(kind, ('bank_card', 'id_card'))
+            return ' '.join(parts), '〔证件号已隐去〕' if kind == 'id_card' else '〔卡号已隐去〕'
+
+        second, second_label = grouped(1, (4, 4, 4, 1))
+        for seed, shape in ((311, (4, 4, 4, 4)), (1, (4, 6, 5)), (65, (4, 4, 4, 4, 2))):
+            first, first_label = grouped(seed, shape)
+            for gap in (' ', '\n', '\t', '　', '\r\n', ', '):
+                for expiry in ('12/29', '12/2029到期', ' 12/29'):
+                    with self.subTest(shape=shape, gap=gap, expiry=expiry):
+                        text = '卡号 ' + first + gap + second + expiry
+                        expected = '卡号 ' + first_label + gap + second_label + expiry
+                        self.assertTrue(id_mask(text) == expected)
+                        self.assertTrue(id_mask(expected) == expected)
+                        with patch.dict(os.environ, {switch.PII_MASK: '0'}):
+                            self.assertTrue(id_mask(text) == text)
+                        worker = Worker(['ok'])
+                        run(text, worker, Legacy(texts=[text]), replies={'m-0': text}, mask=id_mask)
+                        self.assertEqual(len(worker.operations), 1)
+                        messages = worker.operations[0][2].messages
+                        self.assertEqual(len(messages[:3]), 3)
+                        for position, message in enumerate(messages[:3]):
+                            self.assertTrue(message['content'] == expected, f'message {position}')
+
+    def test_irregular_card_only_uses_verified_neighbour_boundaries(self):
+        card = self.synthetic(311)
+        regular = ' '.join(card[i:i + 4] for i in range(0, len(card), 4))
+        irregular = ' '.join(card[i:i + 5] for i in range(0, len(card), 5))
+        for left, right in ((regular, irregular), (irregular, regular), (irregular, irregular)):
+            text = left + '\n' + right
+            self.assertTrue(id_mask(text) == '〔卡号已隐去〕\n〔卡号已隐去〕')
+            self.assertTrue(id_mask(id_mask(text)) == id_mask(text))
+        for text in ('预算 1000 2000 3000 4000 12/29', '房间 302 305 1208 12/29'):
+            self.assertTrue(id_mask(text) == text)
