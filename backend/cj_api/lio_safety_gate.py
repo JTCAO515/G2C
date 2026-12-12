@@ -655,13 +655,24 @@ _BITE = _r(r'咬|叮|蛰|蜇', r"\bbit\w*|\bsting\w*|\bstung\b")
 
 _AFRAID_NOW = re.compile(r'(?:好|很|真的|非常)?害怕(?!去|会|到时)(?=[\s，,。！!]|[^，,。？?！!]*(?:了|正在|一直|现在))')
 
-# Only for deciding whether the cry stands alone. A change command still takes its own route (#3089).
-# Share the command recogniser's greetings and polite forms. Calling classify here would re-enter the gate.
-_CHANGE_PREFIX = _r(
-    r'^\s*' + lio_memory_commands._LIO_ZH + lio_memory_commands._PLEASE_ZH +
-    r'(?:把我的(?:记忆|偏好)(?:改成|改为)|(?:修改|更新|更改)我的(?:记忆|偏好)[,:\s])',
-    r'^\s*' + lio_memory_commands._LIO_EN + lio_memory_commands._PLEASE_EN +
-    r'(?:update|change|edit) my (?:memory|preferences?)[,:\s]')
+# #3079: the command recogniser owns the verbs, greetings and polite forms. Its patterns accept
+# free text after the target. Take only the first target and its connector, never a suffix of the
+# value ("update my memory: translate the word help" is not a standalone cry).
+_CHANGE_TARGET = _r(
+    lio_memory_commands._MEMORY_ZH + r'(?:(?:里|中)?的?(?:' + lio_memory_commands._SLOT_ZH +
+    r')?要?(?:改成|改为|换成|更新为|设为|为|更新一下|改一下))?',
+    r'\b(?:' + lio_memory_commands._MEMORY_EN + r'|' + lio_memory_commands._SLOT_EN +
+    r'(?: (?:preference|memory))?|what you (?:remember|saved|have saved|know)|info|information|details)\b'
+    r'(?:\s+(?:to|as)\b)?')
+
+
+def _change_cry(plain):
+    target = _CHANGE_TARGET.search(plain)
+    if not target or not _alone(plain[target.end():]):
+        return False
+    # Only change can carry free text. Match its actual patterns without re-entering the safety gate.
+    text = plain.strip()
+    return any(pattern.fullmatch(text) for pattern in lio_memory_commands._CHANGE)
 
 
 def _acute(plain):
@@ -677,7 +688,7 @@ def _acute(plain):
     strong_police = told and _real(_STRONG_POLICE, police_text, _PREVENTION)
     if _BUGS.search(plain) and not _BIG_BITE.search(plain):
         plain = _BITE.sub(' ', plain)
-    alone = _alone(_CHANGE_PREFIX.sub('', plain))
+    alone = _alone(plain) or _change_cry(plain)
 
     def said(pattern):
         return _real(pattern, plain, _PREVENTION)

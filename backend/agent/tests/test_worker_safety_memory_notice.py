@@ -33,8 +33,10 @@ def test_original_and_change_command_get_the_same_opening(locale, report):
     assert status == 'completed' and answer == opening + '\n\n' + ANSWER + suffix
     assert not extraction.calls and not extraction.events
 
-    prefixes = (('修改我的偏好，', '请修改我的偏好，', 'Lio，麻烦你帮我更新我的记忆，') if locale == 'zh' else
-                ('Update my memory: ', 'Please update my memory: ', 'Hey Lio, could you update my memory: '))
+    prefixes = (('修改我的偏好，', '请修改我的偏好，', 'Lio，麻烦你帮我更新我的记忆，',
+                 '修改偏好，', '请修改偏好，', 'Lio，麻烦你帮我更新记忆，') if locale == 'zh' else
+                ('Update my memory: ', 'Please update my memory: ', 'Hey Lio, could you update my memory: ',
+                 'Update my memory to ', 'Please update my memory to ', 'Hey Lio, could you update my memory to '))
     for prefix in prefixes:
         check_change(prefix + report, locale, (old, kinds), opening)
 

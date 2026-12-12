@@ -41,6 +41,30 @@ class MemoryNotice(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(notice(text), ((), ()))
 
+    def test_change_targets_leave_the_entire_value_for_the_cry_check(self):
+        # Exercise all eight change patterns, including named fields and omitted possessives.
+        for prefix in ('把我记忆里的预算改成', '把预算偏好改为', '请帮我修改一下旅行偏好，', '我的偏好要改成',
+                       'change my saved budget to ', 'correct the memories: ', 'set my pace to ',
+                       'update what you know about me to ', 'edit what you remember to ',
+                       'change my stored information to '):
+            with self.subTest(prefix=prefix):
+                zh = not prefix.isascii()
+                text = prefix + ('救命' if zh else 'help')
+                self.assertEqual(routed(text, memory_intent=memory_intent).intent.key, 'memory_command')
+                self.assertEqual(notice(text), ((), ('emergency',)))
+                ordinary = prefix + ('救命这也太好吃了' if zh else 'help me find a hotel')
+                self.assertEqual(notice(ordinary), ((), ()))
+
+    def test_change_does_not_cut_at_a_later_target_or_drop_prevention(self):
+        for text in ('请修改偏好，热得想死', '修改偏好，辣到想报警', '修改偏好，救命这也太好吃了',
+                     '请修改偏好，如果地震了怎么办', '修改偏好，怎么预防被困在电梯里',
+                     'Update my memory to help with luggage', 'Please update my memory to emergency exit',
+                     'Hey Lio, could you update my memory to how to avoid being trapped?',
+                     'Update my memory: translate the word help', 'Update my memory: what you remember to help',
+                     'I need to update my memory to help', '酒店的偏好，救命'):
+            with self.subTest(text=text):
+                self.assertEqual(notice(text), ((), ()))
+
     @patch.dict(os.environ, CJ_LIO_MEMORY_STATUS='on')
     def test_update_claims_are_replaced_once_without_changing_readbacks_or_trip_edits(self):
         self.assertEqual(display_answer('我为你更新了记忆。已为你更新偏好。下一句。', 'zh'), FOLLOW_THIS_TURN[0] + '下一句。')
