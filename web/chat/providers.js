@@ -2,21 +2,22 @@
 const providerNames = { apple: 'Apple', google: 'Google' };
 export const linkStorage = 'g2c.formal-link';
 
+// Carry only a public destination through the same-site sign-in pages.
+export function tripStarter() {
+  const trips = new URLSearchParams(location.search).getAll('trip');
+  return trips.length === 1 && ['hangzhou', 'shanghai', 'chengdu'].includes(trips[0]) ? trips[0] : null;
+}
+
 export function mountProviders({ root, methods, providers, locale, onLink }) {
   const chinese = locale() === 'zh';
+  const trip = tripStarter();
   for (const [provider, name] of Object.entries(providerNames)) {
-    const enabled = methods.includes(provider) && Boolean(providers?.[provider]?.client_id);
-    const control = document.createElement(enabled ? 'a' : 'button');
+    if (!methods.includes(provider) || !providers?.[provider]?.client_id) continue;
+    const control = document.createElement('a');
     control.className = 'quiet provider-choice';
-    if (enabled) {
-      control.href = `/chat/provider-login?method=${provider}&lang=${chinese ? 'zh' : 'en'}`;
-    } else {
-      control.type = 'button';
-      control.disabled = true;
-    }
-    control.textContent = chinese
-      ? `使用 ${name} 登录${enabled ? '' : '（暂未开放）'}`
-      : `Continue with ${name}${enabled ? '' : ' (unavailable)'}`;
+    control.href = `/chat/provider-login?method=${provider}&lang=${chinese ? 'zh' : 'en'}`;
+    if (trip) control.search += '&trip=' + trip;
+    control.textContent = chinese ? `使用 ${name} 登录` : `Continue with ${name}`;
     root.append(control);
   }
   // Only a short-lived challenge reference, never the identity token or email code.

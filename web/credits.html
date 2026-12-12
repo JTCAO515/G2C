@@ -8,22 +8,31 @@
   <link rel="icon" type="image/png" href="assets/g2c-logo.png">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .credits { max-width: 980px; margin: 0 auto; padding: 56px 24px 80px; }
+    .credits { max-width: 1080px; margin: 0 auto; padding: 24px 24px 80px; }
+    .credits .brand { color: var(--ink); margin-bottom: 48px; font-size: 21px; }
+    .credits .brand span { display: inline; }
+    .photos { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; margin-top: 28px; }
     .credits h1 { font-size: clamp(32px, 4vw, 44px); }
     .credits p { color: var(--muted); max-width: 70ch; }
-    .credits table { width: 100%; border-collapse: collapse; margin-top: 28px; font-size: 15px; }
-    .credits th { text-align: start; color: var(--muted); font-weight: 600; font-size: 14px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    .credits table { width: 100%; border-collapse: collapse; min-width: 670px; font-size: 15px; }
+    .credits th { background: var(--stone); text-align: start; color: var(--muted); font-weight: 600; font-size: 14px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
     .credits td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
     .credits td img { width: 96px; height: 64px; object-fit: cover; border-radius: 8px; }
     .credits a { color: var(--jade); }
-    @media (max-width: 720px) { .credits td:nth-child(1), .credits th:nth-child(1) { display: none; } .credits table { font-size: 14px; } }
+    .credits tr:last-child td { border-bottom: 0; }
+    @media (max-width: 720px) {
+      .credits { padding: 20px 16px 64px; }
+      .credits .brand { margin-bottom: 28px; }
+      .credits table { font-size: 14px; }
+    }
   </style>
 </head>
 <body>
   <main class="credits">
-    <p><a href="./">go2china.space</a></p>
+    <a class="brand" href="/"><img src="assets/g2c-logo.png" width="40" height="40" alt=""><span>go2china.space</span></a>
     <h1>Photo credits</h1>
     <p>The photos of places in China on go2china.space come from Creative Commons and public domain collections, found through Openverse and Wikimedia Commons. They were resized and converted to WebP, otherwise unchanged. Thank you to every photographer below.</p>
+    <div class="photos" tabindex="0" role="region" aria-label="Photo credits">
     <table>
       <thead><tr><th>Photo</th><th>Title</th><th>Author</th><th>Licence</th><th>Source</th></tr></thead>
       <tbody>
@@ -71,6 +80,7 @@
         <tr><td><img src="assets/sights/peking-duck.webp" alt="" width="96" height="64" loading="lazy"></td><td>Peking Duck, 2014 (02)</td><td>City Foodsters</td><td><a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener">CC BY 2.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Peking_Duck,_2014_(02).jpg" rel="noopener">Original</a></td></tr>
       </tbody>
     </table>
+    </div>
     <p>The G2C mascot and logo belong to Guangzhou Chuangjing Technology Co., Ltd.</p>
   </main>
 </body>

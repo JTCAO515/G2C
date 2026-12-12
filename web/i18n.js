@@ -1,64 +1,79 @@
-/* Copy for go2china.space in six languages. Edit here; app.js only renders it.
-   Chat-demo and footer strings come from the previous page version. */
+/* Copy for go2china.space in six languages. Edit here; app.js only renders it. */
 window.G2C = {
  "T": {
   "en": {
    "nav": {
-    "chat": "Sign in to Ask Lio",
-    "how": "How it works",
-    "places": "Places",
+    "chat": "Plan with Lio",
+    "how": "Meet Lio",
+    "places": "Explore China",
     "privacy": "Privacy"
    },
-   "heroTitle": "A personal agent for every day in China.",
-   "heroLede": "Ask CJ Agent anything about getting around, paying, eating and booking, in English or Chinese.",
-   "heroNote": "Coming to iPhone first. We’re inviting travellers in small groups.",
-   "howTitle": "What it does today",
-   "howLede": "Ask CJ Agent in the chat, or open a tool when you need to show someone something in Chinese.",
-   "cjRole": "In your chat",
+   "heroTitle": "Your China trip starts with a question.",
+   "heroLede": "Tell Lio where you’re headed and how you like to travel. Get a day-by-day plan, then ask about trains, tickets or dinner along the way.",
+   "login": "Sign in",
+   "ideas": "Where would you start?",
+   "try": "Pick a question, sign in and make it your own. Lio chats in English and Chinese.",
+   "preferences": "Tell us about your trip (optional)",
+   "trips": {
+    "hangzhou": {
+     "title": "A day in Hangzhou",
+     "question": "How do I visit West Lake on a day trip by train from Shanghai?"
+    },
+    "shanghai": {
+     "title": "Shanghai, slowly",
+     "question": "Plan three days in Shanghai with less walking."
+    },
+    "chengdu": {
+     "title": "Pandas in Chengdu",
+     "question": "When is the best time to see pandas in Chengdu?"
+    }
+   },
+   "howTitle": "From the first idea to the last train",
+   "howLede": "Ask Lio in your browser. Sign in with the same account in the Go2China app to pick up the conversation on the road.",
+   "cjRole": "Behind Ask Lio",
    "cjList": [
-    "Answers questions about payments, transport, food and tickets, with sources you can check.",
-    "Plans your days around what it remembers about you, and keeps confirmed plans in place.",
-    "Shows phrases and booking details in Chinese when you need to show someone.",
-    "Speaks English and Chinese in the same conversation."
+    "Build a route around your dates, interests and how far you want to walk.",
+    "Ask what needs booking and where to check the details.",
+    "Change your mind? Ask for a new plan and review the changes before saving."
    ],
    "rules": [
     [
-     "You decide",
-     "Nothing that costs money or changes your trip happens without your yes."
+     "Set the pace",
+     "Tell Lio if you need a rest after lunch or want to skip an early start."
     ],
     [
-     "You’ll know",
-     "Answers about rules and opening hours come with sources you can check."
+     "Check the details",
+     "Follow source links to check opening hours and booking rules."
     ],
     [
-     "Your data",
-     "We don’t sell it, and you can delete your account in the app."
+     "Decide what to save",
+     "Review suggested itinerary changes before you confirm them."
     ]
    ],
-   "placesTitle": "Where are you headed?",
-   "placesLede": "Beijing to Kashgar, dim sum to hotpot. Ask about any of them in English or Chinese.",
-   "privTitle": "Your details stay yours.",
-   "eaTitle": "Apply for early access",
-   "eaLede": "We’re inviting travellers in small groups, starting on iPhone. Tell us a little about your trip and we’ll email you when there’s a place for you.",
+   "placesTitle": "What catches your eye?",
+   "placesLede": "A morning of dim sum in Guangzhou or an evening by the river in Fenghuang? Ask Lio how to fit it into your route.",
+   "privTitle": "What happens to your messages?",
+   "eaTitle": "Try Go2China on iPhone",
+   "eaLede": "Want to take Lio with you? Apply for early access to the app. We’ll email you when a spot opens up.",
    "f": {
-    "name": "Name",
-    "email": "Email",
-    "source": "How did you hear about G2C?",
-    "sourcePh": "Choose one",
+    "name": "What should we call you?",
+    "email": "Email for your invitation",
+    "source": "Where did you hear about Go2China?",
+    "sourcePh": "Select a source",
     "country": "Country or region",
     "optional": "optional",
-    "when": "When will you visit China?",
-    "dest": "Where would you like to go?",
-    "other": "Somewhere else",
+    "when": "When are you planning to travel?",
+    "dest": "Which places are on your list?",
+    "other": "Another destination",
     "otherPh": "City or region",
-    "needs": "What would help you most?",
-    "note": "Anything else?"
+    "needs": "What would you like help with?",
+    "note": "Anything else about your trip?"
    },
-   "sending": "Sending…",
-   "ok": "Thanks, you’re on the list. We’ll email you when your invitation is ready.",
-   "bad": "Please add your name, a valid email and how you heard about G2C.",
-   "fail": "We couldn’t send your application just now. Please try again in a minute, or email hello@go2china.space.",
-   "failAlt": "You can also use the backup form.",
+   "sending": "Sending your request…",
+   "ok": "Thanks for applying. Look out for an invitation by email.",
+   "bad": "Enter your name and a valid email, then select how you found us.",
+   "fail": "We couldn’t send your request. Try again later or email hello@go2china.space.",
+   "failAlt": "Try the backup form",
    "opt": {
     "source": [
      "Friend or family",
@@ -110,78 +125,77 @@ window.G2C = {
    },
    "eaAbroad": "I agree to my information being processed outside mainland China (Hong Kong, China and the United States).",
    "eaAbroadBad": "Please tick the box to agree to your information being processed outside mainland China (Hong Kong, China and the United States).",
-   "online": "Your personal agent",
-   "inputHint": "Ask anything about your trip…",
+   "online": "Example conversation",
+   "inputHint": "Ask Lio about your trip…",
    "suggest": [
-    "Paying in China",
+    "Beijing for two",
     "3 days in Beijing",
-    "Using the Shanghai metro"
+    "Local food"
    ],
    "chat": [
     {
      "t": "hello",
-     "text": "Hi! I'm CJ, your personal agent for China. Ask me anything."
+     "text": "Where would you like to go?"
     },
     {
      "t": "user",
      "q": 0,
-     "draft": "Do I need cash in Chi",
-     "text": "How do I pay for things without cash?"
+     "draft": "We have a week",
+     "text": "Three days in Beijing with my mum. She loves local food."
     },
     {
      "t": "bot",
-     "text": "Most places use Alipay or WeChat Pay, and both accept foreign Visa and Mastercard. Set one up before you fly and I'll walk you through it.",
-     "src": "Source: official Alipay & WeChat Pay guides"
+     "text": "How about a hutong breakfast walk? How much walking is comfortable for her?"
     },
     {
      "t": "user",
      "q": 1,
-     "draft": "Plan 3 days in Shang",
-     "text": "Landing in Beijing on Friday for 3 days. Love food, hate crowds."
+     "draft": "An hour or",
+     "text": "Half an hour at a time. Let’s leave afternoons free."
     },
     {
      "t": "bot",
-     "text": "Lovely. I'll remember that for this trip and the next."
+     "text": "I’ll keep the walks short and plan one outing each morning."
     },
     {
      "t": "mem",
-     "text": "Remembered · loves food · avoids crowds"
+     "text": "Short walks · free afternoons"
     },
     {
      "t": "plan",
-     "title": "3 days in Beijing",
-     "tag": "DRAFT",
+     "title": "Beijing together",
+     "tag": "Draft",
      "rows": [
       [
        "Fri",
-       "Hutong breakfast walk, out before the tour buses"
+       "Hutong breakfast and a tea break"
       ],
       [
        "Sat",
-       "Great Wall at Mutianyu, the quieter stretch"
+       "Temple of Heaven park and noodles"
       ],
       [
        "Sun",
-       "Temple of Heaven at opening, then a dumpling class"
+       "A dumpling class near the hotel"
       ]
      ],
-     "foot": "Sources: official opening hours · transit times"
+     "foot": "Review the plan before saving."
     }
    ],
-   "privLede": "To answer you, the messages you send are processed by the AI model service we use. Share only the personal details a task needs.",
-   "priv1": "We don’t sell your personal data.",
-   "priv2": "You can delete your account in the app at any time.",
-   "priv3": "Your memory is yours: see it, correct it, delete it whenever you like.",
-   "footTag": "Your personal agent for China.",
+   "privLede": "Our AI provider processes your messages to answer you. Share only what’s needed for the trip.",
+   "priv1": "We don’t sell personal information.",
+   "priv2": "You can review, correct or delete saved memories.",
+   "priv3": "You can delete your account in the app.",
+   "footTag": "Plan your trip to China with Lio.",
    "companyName": "Guangzhou Chuangjing Technology Co., Ltd.",
    "companyAddress": "Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China",
-   "toolsName": "Tools",
+   "toolsName": "Travel tools",
    "toolsRole": "In the app",
    "toolsList": [
-    "Show cards: big Chinese text for a taxi driver, the hotel front desk or a pharmacy.",
-    "Ordering: photograph a menu and build your order in Chinese, with spice level and allergies.",
-    "Metro guide: line maps for major cities, find stations in English or Chinese, and see lines, transfers and what’s around each station.",
-    "Sight bookings: which sights need booking ahead, whether your passport is accepted, how far ahead you can book, and a reminder when booking opens."
+    "Show a taxi driver your destination in Chinese.",
+    "Photograph a menu and explain allergies or how spicy you like your food.",
+    "Find a metro stop in English or Chinese and check where to change lines.",
+    "Check when tickets go on sale and set a reminder."
    ],
    "sr": {
     "nav": "Guangzhou companion",
@@ -232,65 +246,84 @@ window.G2C = {
     "ok": "Thanks, we’ve got your request. We usually reply by email from hello@go2china.space within 1 business day (Beijing time).",
     "bad": "Please add what to call you, a valid email and a date, and tick all four boxes.",
     "fail": "We couldn’t send your request just now. Please try again in a minute, or email hello@go2china.space."
-   }
+   },
+   "menu": "Menu",
+   "tripNav": "Trip ideas",
+   "resume": "Continue chat"
   },
   "zh": {
    "nav": {
-    "chat": "登录问 Lio",
-    "how": "运作方式",
-    "places": "目的地",
+    "chat": "和 Lio 一起规划",
+    "how": "认识 Lio",
+    "places": "探索中国",
     "privacy": "隐私"
    },
-   "heroTitle": "在中国的每一天，都有你的私人助理。",
-   "heroLede": "出行、支付、吃饭、预订，有问题就用中文或英文问 CJ Agent。",
-   "heroNote": "首先登陆 iPhone，正在分批邀请旅行者体验。",
-   "howTitle": "现在能帮你做什么",
-   "howLede": "在对话里问 CJ Agent；需要给别人看中文时，打开工具。",
-   "cjRole": "在对话里",
+   "heroTitle": "来中国旅行，先问问 Lio。",
+   "heroLede": "想在北京逛胡同，还是去成都看熊猫？告诉 Lio 你有几天、喜欢怎么玩，一起把每天的路线、交通和吃饭安排好。",
+   "login": "登录",
+   "ideas": "想从哪里出发？",
+   "try": "选一个感兴趣的问题，登录后改成自己的行程，再用中文或英文发给 Lio。",
+   "preferences": "聊聊你的旅行计划（选填）",
+   "trips": {
+    "hangzhou": {
+     "title": "杭州一日游",
+     "question": "从上海坐高铁去杭州，怎么安排西湖一日游？"
+    },
+    "shanghai": {
+     "title": "慢游上海",
+     "question": "帮我安排上海三天，尽量少走路。"
+    },
+    "chengdu": {
+     "title": "成都看熊猫",
+     "question": "去成都看大熊猫，什么时候去比较好？"
+    }
+   },
+   "howTitle": "从定路线到赶末班车",
+   "howLede": "出发前，在网页上和 Lio 商量行程。到了中国，用同一个账号登录 Go2China App，就能接着聊。",
+   "cjRole": "为 Lio 提供行程规划和问答",
    "cjList": [
-    "回答支付、交通、餐饮和门票问题，并附上可以核对的来源。",
-    "根据它记住的你来安排每天的行程，已确认的安排不会被打乱。",
-    "需要给别人看时，用中文显示短句和预订信息。",
-    "同一段对话里，中英文随时切换。"
+    "告诉 Lio 出行日期、兴趣和每天能走多远，让它帮你安排路线。",
+    "想去的景点要不要预约？问完还可以查看信息来源。",
+    "临时想换个地方？先看看新安排，确认后再保存。"
    ],
    "rules": [
     [
-     "由你决定",
-     "花钱或改变行程的事，都要先得到你的同意。"
+     "按你的节奏走",
+     "想睡个懒觉，或给午饭后留点休息时间，直接告诉 Lio。"
     ],
     [
-     "让你知道",
-     "关于规定和开放时间的回答，附上你可以核对的来源。"
+     "出发前再核对",
+     "点开回答里的来源，查看开放时间和预约规则。"
     ],
     [
-     "你的数据",
-     "我们不出售你的数据，你也可以在 App 里删除账号。"
+     "由你决定怎么改",
+     "先对比行程中的改动，确认后再保存。"
     ]
    ],
-   "placesTitle": "你想去哪里？",
-   "placesLede": "从北京到喀什，从早茶到火锅，用中文或英文问都可以。",
-   "privTitle": "你的信息，只属于你。",
-   "eaTitle": "申请抢先体验",
-   "eaLede": "我们正在分批邀请旅行者，首先在 iPhone 上开放。简单介绍一下你的旅行，有名额时我们会发邮件通知你。",
+   "placesTitle": "哪一幕让你想出发？",
+   "placesLede": "想在广州喝早茶，还是去凤凰古城看夜景？告诉 Lio 你感兴趣的地方，看看怎么把它排进旅程。",
+   "privTitle": "发给 Lio 的消息会怎么用？",
+   "eaTitle": "在 iPhone 上体验 Go2China",
+   "eaLede": "想带着 Lio 出门？留下邮箱，申请 App 抢先体验。有名额时，我们会发邮件邀请你。",
    "f": {
-    "name": "名字",
-    "email": "邮箱",
-    "source": "你是怎么知道 G2C 的？",
-    "sourcePh": "请选择",
+    "name": "怎么称呼你？",
+    "email": "接收邀请的邮箱",
+    "source": "你从哪里了解到 Go2China？",
+    "sourcePh": "请选择来源",
     "country": "国家或地区",
     "optional": "选填",
-    "when": "什么时候来中国？",
-    "dest": "想去哪里？",
-    "other": "其他地方",
+    "when": "打算什么时候来中国？",
+    "dest": "想去哪些地方？",
+    "other": "其他目的地",
     "otherPh": "城市或地区",
-    "needs": "最需要哪方面的帮助？",
-    "note": "还有什么想说的？"
+    "needs": "希望我们帮你解决什么问题？",
+    "note": "还有什么想告诉我们？"
    },
-   "sending": "正在提交…",
-   "ok": "谢谢！你已在名单上，邀请准备好后我们会发邮件给你。",
-   "bad": "请填写名字、有效的邮箱，并选择你是怎么知道 G2C 的。",
-   "fail": "暂时没能提交，请稍后再试，或发邮件到 hello@go2china.space。",
-   "failAlt": "也可以使用备用表单。",
+   "sending": "正在提交申请…",
+   "ok": "已收到申请。名额开放时，请留意邮箱里的邀请。",
+   "bad": "请填写称呼、有效邮箱，并选择你了解我们的渠道。",
+   "fail": "申请没能发出，请稍后再试，或发邮件到 hello@go2china.space。",
+   "failAlt": "试试备用表单",
    "opt": {
     "source": [
      "亲友推荐",
@@ -342,78 +375,77 @@ window.G2C = {
    },
    "eaAbroad": "我同意传到中国大陆以外（中国香港和美国）处理。",
    "eaAbroadBad": "请勾选同意传到中国大陆以外（中国香港和美国）处理。",
-   "online": "你的私人助理",
-   "inputHint": "问问关于行程的任何事…",
+   "online": "对话示例",
+   "inputHint": "问问 Lio，旅途怎么安排…",
    "suggest": [
-    "不带现金怎么付款",
-    "北京 3 日游",
-    "上海地铁怎么坐"
+    "和家人去北京",
+    "北京三日游",
+    "当地美食"
    ],
    "chat": [
     {
      "t": "hello",
-     "text": "你好！我是 CJ，你在中国的私人助理，想问什么都可以。"
+     "text": "你想去哪里玩？"
     },
     {
      "t": "user",
      "q": 0,
-     "draft": "在中国需要带现",
-     "text": "没有现金，在中国怎么付款？"
+     "draft": "打算玩一周",
+     "text": "我想带妈妈去北京玩三天，她喜欢尝当地小吃。"
     },
     {
      "t": "bot",
-     "text": "大多数地方用支付宝或微信支付，两者都支持绑定境外 Visa / Mastercard。建议出发前开通，我一步步带你设置。",
-     "src": "来源：支付宝与微信支付官方指引"
+     "text": "早上去胡同里吃早点怎么样？妈妈一次走多久比较舒服？"
     },
     {
      "t": "user",
      "q": 1,
-     "draft": "帮我规划上海",
-     "text": "周五落地北京，玩 3 天。爱吃，怕人多。"
+     "draft": "一个小时",
+     "text": "一次半小时吧。下午想留给她休息。"
     },
     {
      "t": "bot",
-     "text": "好的，这次和以后的旅程我都会记住。"
+     "text": "好，每天上午只安排一处，路上留点时间歇脚。"
     },
     {
      "t": "mem",
-     "text": "已记住 · 爱美食 · 避开人流"
+     "text": "少走路 · 下午休息"
     },
     {
      "t": "plan",
-     "title": "北京 3 日",
+     "title": "和妈妈的北京三日游",
      "tag": "草稿",
      "rows": [
       [
        "周五",
-       "胡同早餐漫步，赶在旅行团之前"
+       "胡同里吃早点，再坐下来喝茶"
       ],
       [
        "周六",
-       "慕田峪长城，走人少的那一段"
+       "逛天坛公园，午餐吃碗炸酱面"
       ],
       [
        "周日",
-       "天坛开门即入，再去上饺子课"
+       "在酒店附近一起学包饺子"
       ]
      ],
-     "foot": "来源：官方开放时间 · 交通时长"
+     "foot": "确认安排后再保存。"
     }
    ],
-   "privLede": "为了回答你，你发出的消息会交给我们使用的 AI 模型服务处理。请只提供办事需要的个人信息。",
-   "priv1": "我们不出售你的个人数据。",
-   "priv2": "你可以随时在 App 里删除账号。",
-   "priv3": "记忆归你所有：随时查看、更正或删除。",
-   "footTag": "你在中国的私人助理。",
+   "privLede": "为了回答你的问题，我们使用的 AI 模型服务会处理你发送的消息。只需提供本次行程需要的信息。",
+   "priv1": "我们不出售个人信息。",
+   "priv2": "你可以查看、更正或删除保存的记忆。",
+   "priv3": "你可以在 App 内注销账号。",
+   "footTag": "和 Lio 一起规划中国之旅。",
    "companyName": "广州创竞科技有限公司",
    "companyAddress": "广州市天河区黄埔大道西100号富力盈泰广场A座410A室",
-   "toolsName": "工具",
-   "toolsRole": "在 App 里",
+   "toolsName": "随身工具",
+   "toolsRole": "在 App 里使用",
    "toolsList": [
-    "出示卡：大字中文，给出租车司机、酒店前台或药店看。",
-    "点餐：拍下菜单，用中文点好菜，可以标注辣度和过敏。",
-    "地铁指南：主要城市的线路图，用中文或英文找车站，看线路、换乘和站点周边。",
-    "景点预约：哪些景点要提前实名预约、能否用护照、最多提前几天，放票时提醒你。"
+    "把目的地做成中文大字卡，给出租车司机看。",
+    "拍下菜单，用中文告诉店员你有哪些过敏原、能吃多辣。",
+    "用中文或英文找地铁站，查清在哪一站换乘。",
+    "看看景点什么时候放票，提前设好提醒。"
    ],
    "sr": {
     "nav": "广州商务陪同",
@@ -464,65 +496,84 @@ window.G2C = {
     "ok": "已收到你的申请。我们通常会在 1 个工作日内（北京时间）通过邮件回复，发件地址是 hello@go2china.space。",
     "bad": "请填写称呼、有效的邮箱和日期，并勾选全部四项。",
     "fail": "暂时没能提交，请稍后再试，或发邮件到 hello@go2china.space。"
-   }
+   },
+   "menu": "菜单",
+   "tripNav": "旅行灵感",
+   "resume": "继续聊天"
   },
   "ru": {
    "nav": {
-    "chat": "Войти в чат с Lio",
-    "how": "Как это работает",
-    "places": "Места",
+    "chat": "Планировать с Lio",
+    "how": "Знакомьтесь с Lio",
+    "places": "Откройте Китай",
     "privacy": "Конфиденциальность"
    },
-   "heroTitle": "Личный помощник на каждый день в Китае.",
-   "heroLede": "Спрашивайте CJ Agent обо всём: как передвигаться, платить, где поесть и что забронировать — по-английски или по-китайски.",
-   "heroNote": "Сначала на iPhone. Приглашаем путешественников небольшими группами.",
-   "howTitle": "Что уже умеет",
-   "howLede": "Спрашивайте CJ Agent в чате или откройте инструмент, когда нужно показать что-то по-китайски.",
-   "cjRole": "В вашем чате",
+   "heroTitle": "Поездка в Китай начинается с вопроса.",
+   "heroLede": "Расскажите Lio, куда вы едете и как любите путешествовать. Получите план по дням, а в пути спрашивайте о поездах, билетах или о том, где поужинать.",
+   "login": "Войти",
+   "ideas": "С чего начнёте?",
+   "try": "Выберите вопрос, войдите и измените его под себя. Lio общается на английском и китайском.",
+   "preferences": "Расскажите о поездке (необязательно)",
+   "trips": {
+    "hangzhou": {
+     "title": "День в Ханчжоу",
+     "question": "Как за день съездить на поезде из Шанхая к озеру Сиху?"
+    },
+    "shanghai": {
+     "title": "Шанхай без спешки",
+     "question": "Составь план на три дня в Шанхае, чтобы поменьше ходить пешком."
+    },
+    "chengdu": {
+     "title": "Панды в Чэнду",
+     "question": "Когда лучше ехать в Чэнду, чтобы увидеть больших панд?"
+    }
+   },
+   "howTitle": "От первой идеи до последнего поезда",
+   "howLede": "Спросите Lio в браузере. Чтобы продолжить разговор в пути, войдите в приложение Go2China с тем же аккаунтом.",
+   "cjRole": "Как работает Ask Lio",
    "cjList": [
-    "Отвечает на вопросы об оплате, транспорте, еде и билетах и даёт проверяемые источники.",
-    "Планирует дни с учётом того, что помнит о вас, и сохраняет подтверждённые планы.",
-    "Показывает фразы и данные брони по-китайски, когда их нужно кому-то показать.",
-    "Говорит по-английски и по-китайски в одном чате."
+    "Составьте маршрут с учётом дат, интересов и того, сколько вы готовы пройти пешком.",
+    "Узнайте, что нужно бронировать заранее и где уточнить детали.",
+    "Передумали? Попросите новый план и проверьте изменения перед сохранением."
    ],
    "rules": [
     [
-     "Решаете вы",
-     "Ничего, что стоит денег или меняет поездку, не происходит без вашего «да»."
+     "Выберите свой темп",
+     "Скажите Lio, если хотите отдохнуть после обеда или не любите рано вставать."
     ],
     [
-     "Вы в курсе",
-     "Ответы о правилах и часах работы приходят с источниками, которые можно проверить."
+     "Уточните детали",
+     "По ссылкам на источники проверьте часы работы и правила бронирования."
     ],
     [
-     "Ваши данные",
-     "Мы их не продаём, а аккаунт можно удалить в приложении."
+     "Решайте, что сохранить",
+     "Просмотрите предложенные изменения маршрута, прежде чем подтвердить их."
     ]
    ],
-   "placesTitle": "Куда вы едете?",
-   "placesLede": "От Пекина до Кашгара, от димсамов до хого. Спрашивайте о любом месте по-английски или по-китайски.",
-   "privTitle": "Ваши данные остаются вашими.",
-   "eaTitle": "Заявка на ранний доступ",
-   "eaLede": "Мы приглашаем путешественников небольшими группами, начиная с iPhone. Расскажите немного о поездке, и мы напишем, когда для вас появится место.",
+   "placesTitle": "Что вам приглянулось?",
+   "placesLede": "Димсамы на завтрак в Гуанчжоу или вечер у реки в Фэнхуане? Спросите Lio, как включить это в маршрут.",
+   "privTitle": "Что происходит с вашими сообщениями?",
+   "eaTitle": "Попробуйте Go2China на iPhone",
+   "eaLede": "Хотите взять Lio с собой? Подайте заявку на ранний доступ к приложению. Мы напишем вам, когда появится место.",
    "f": {
-    "name": "Имя",
-    "email": "Эл. почта",
-    "source": "Откуда вы узнали о G2C?",
-    "sourcePh": "Выберите",
+    "name": "Как к вам обращаться?",
+    "email": "Электронная почта для приглашения",
+    "source": "Откуда вы узнали о Go2China?",
+    "sourcePh": "Выберите источник",
     "country": "Страна или регион",
     "optional": "необязательно",
-    "when": "Когда вы поедете в Китай?",
-    "dest": "Куда хотите поехать?",
-    "other": "Другое место",
+    "when": "Когда планируете поездку?",
+    "dest": "Какие места хотите посетить?",
+    "other": "Другое направление",
     "otherPh": "Город или регион",
-    "needs": "Что поможет вам больше всего?",
-    "note": "Что-нибудь ещё?"
+    "needs": "В чём вам помочь?",
+    "note": "Что ещё хотите рассказать о поездке?"
    },
-   "sending": "Отправляем…",
-   "ok": "Спасибо, вы в списке. Мы напишем, когда приглашение будет готово.",
-   "bad": "Укажите имя, корректную почту и откуда вы узнали о G2C.",
-   "fail": "Не удалось отправить заявку. Попробуйте через минуту или напишите на hello@go2china.space.",
-   "failAlt": "Можно также воспользоваться запасной формой.",
+   "sending": "Отправляем заявку…",
+   "ok": "Спасибо за заявку. Приглашение придёт по электронной почте.",
+   "bad": "Укажите имя и действующий адрес электронной почты, затем выберите, откуда вы о нас узнали.",
+   "fail": "Не удалось отправить заявку. Попробуйте позже или напишите на hello@go2china.space.",
+   "failAlt": "Открыть запасную форму",
    "opt": {
     "source": [
      "Друзья или семья",
@@ -574,78 +625,77 @@ window.G2C = {
    },
    "eaAbroad": "Я согласен(на) на обработку моих данных за пределами материкового Китая (в Гонконге (Китай) и в США).",
    "eaAbroadBad": "Отметьте согласие на обработку ваших данных за пределами материкового Китая (в Гонконге (Китай) и в США).",
-   "online": "Ваш личный помощник",
-   "inputHint": "Спросите о поездке…",
+   "online": "Пример диалога",
+   "inputHint": "Спросите Lio о поездке…",
    "suggest": [
-    "Оплата в Китае",
+    "Пекин вдвоём",
     "3 дня в Пекине",
-    "Метро в Шанхае"
+    "Местная кухня"
    ],
    "chat": [
     {
      "t": "hello",
-     "text": "Привет! Я CJ, ваш личный помощник в Китае. Спрашивайте!"
+     "text": "Куда хотите поехать?"
     },
     {
      "t": "user",
      "q": 0,
-     "draft": "Нужны ли наличные",
-     "text": "Как платить без наличных?"
+     "draft": "У нас неделя",
+     "text": "Едем с мамой в Пекин на три дня. Она любит местную кухню."
     },
     {
      "t": "bot",
-     "text": "Чаще всего используют Alipay и WeChat Pay. Можно привязать иностранную Visa или Mastercard. Лучше настроить всё до вылета — помогу по шагам.",
-     "src": "Источник: официальные инструкции Alipay и WeChat Pay"
+     "text": "Как насчёт прогулки по хутунам с завтраком? Сколько маме комфортно идти без перерыва?"
     },
     {
      "t": "user",
      "q": 1,
-     "draft": "План на три дня",
-     "text": "Прилетаю в Пекин в пятницу на 3 дня. Люблю вкусно поесть, не люблю толпы."
+     "draft": "Час или",
+     "text": "По полчаса. Давай оставим вторую половину дня свободной."
     },
     {
      "t": "bot",
-     "text": "Запомню это для этой и следующих поездок."
+     "text": "Тогда каждое утро запланирую по одной короткой прогулке."
     },
     {
      "t": "mem",
-     "text": "Сохранено · любит еду · избегает толп"
+     "text": "Короткие прогулки · после обеда отдых"
     },
     {
      "t": "plan",
-     "title": "3 дня в Пекине",
-     "tag": "ЧЕРНОВИК",
+     "title": "Вдвоём в Пекине",
+     "tag": "Черновик",
      "rows": [
       [
        "Пт",
-       "Завтрак в хутунах до приезда групп"
+       "Завтрак в хутунах и перерыв на чай"
       ],
       [
        "Сб",
-       "Великая стена в Мутяньюй — тихий участок"
+       "Парк Храма Неба и лапша на обед"
       ],
       [
        "Вс",
-       "Храм Неба к открытию, затем урок пельменей"
+       "Лепим пельмени рядом с отелем"
       ]
      ],
-     "foot": "Источники: часы работы · время в пути"
+     "foot": "Проверьте план перед сохранением."
     }
    ],
-   "privLede": "Чтобы ответить вам, ваши сообщения обрабатывает сервис ИИ-модели, которым мы пользуемся. Сообщайте только те личные данные, которые нужны для задачи.",
-   "priv1": "Мы не продаём ваши персональные данные.",
-   "priv2": "Вы можете в любой момент удалить аккаунт в приложении.",
-   "priv3": "Вы можете просматривать, исправлять и удалять сохранённые сведения.",
-   "footTag": "Ваш личный помощник в Китае.",
+   "privLede": "Чтобы вы получили ответ, наш поставщик ИИ обрабатывает ваши сообщения. Делитесь только тем, что нужно для поездки.",
+   "priv1": "Мы не продаём персональные данные.",
+   "priv2": "Вы можете посмотреть, исправить или удалить то, что Lio запомнил о вас.",
+   "priv3": "Удалить аккаунт можно в приложении.",
+   "footTag": "Планируйте поездку в Китай с Lio.",
    "companyName": "Guangzhou Chuangjing Technology Co., Ltd.",
    "companyAddress": "Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China",
-   "toolsName": "Инструменты",
+   "toolsName": "В помощь путешественнику",
    "toolsRole": "В приложении",
    "toolsList": [
-    "Карточки для показа: крупный текст по-китайски для таксиста, ресепшена отеля или аптеки.",
-    "Заказ еды: сфотографируйте меню и соберите заказ по-китайски, с остротой и аллергиями.",
-    "Метро: схемы линий крупных городов, поиск станций по-английски или по-китайски, линии, пересадки и что рядом со станцией.",
-    "Достопримечательности: где нужна предварительная запись, принимают ли паспорт, за сколько дней можно записаться, и напоминание, когда откроется запись."
+    "Покажите таксисту название места назначения на китайском.",
+    "Сфотографируйте меню и объясните, на что у вас аллергия и насколько острое вы любите.",
+    "Найдите станцию метро по названию на английском или китайском и узнайте, где пересесть.",
+    "Узнайте, когда откроется продажа билетов, и поставьте напоминание."
    ],
    "sr": {
     "nav": "Сопровождение в Гуанчжоу",
@@ -696,65 +746,84 @@ window.G2C = {
     "ok": "Спасибо, запрос получен. Обычно мы отвечаем по почте с адреса hello@go2china.space в течение 1 рабочего дня (по пекинскому времени).",
     "bad": "Укажите, как к вам обращаться, корректную почту и дату, и отметьте все четыре пункта.",
     "fail": "Не удалось отправить запрос. Попробуйте через минуту или напишите на hello@go2china.space."
-   }
+   },
+   "menu": "Меню",
+   "tripNav": "Идеи поездок",
+   "resume": "Продолжить чат"
   },
   "es": {
    "nav": {
-    "chat": "Iniciar sesión en Ask Lio",
-    "how": "Cómo funciona",
-    "places": "Destinos",
+    "chat": "Planifica con Lio",
+    "how": "Conoce a Lio",
+    "places": "Explora China",
     "privacy": "Privacidad"
    },
-   "heroTitle": "Tu asistente para cada día en China.",
-   "heroLede": "Pregunta a CJ Agent cómo moverte, pagar, comer y reservar, en inglés o en chino.",
-   "heroNote": "Primero en iPhone. Estamos invitando a viajeros en pequeños grupos.",
-   "howTitle": "Lo que hace hoy",
-   "howLede": "Pregunta a CJ Agent en el chat o abre una herramienta cuando necesites enseñar algo en chino.",
-   "cjRole": "En tu chat",
+   "heroTitle": "Tu viaje a China empieza con una pregunta.",
+   "heroLede": "Cuéntale a Lio adónde vas y cómo te gusta viajar. Recibe un plan día a día y, por el camino, pregunta por trenes, entradas o dónde cenar.",
+   "login": "Entrar",
+   "ideas": "¿Por dónde empezarías?",
+   "try": "Elige una pregunta, inicia sesión y adáptala a tu viaje. Lio conversa en inglés y chino.",
+   "preferences": "Cuéntanos sobre tu viaje (opcional)",
+   "trips": {
+    "hangzhou": {
+     "title": "Un día en Hangzhou",
+     "question": "¿Cómo visito el Lago del Oeste en un día en tren desde Shanghái?"
+    },
+    "shanghai": {
+     "title": "Shanghái sin prisas",
+     "question": "Organiza tres días en Shanghái sin caminar mucho."
+    },
+    "chengdu": {
+     "title": "Pandas en Chengdu",
+     "question": "¿Cuándo es mejor ver pandas gigantes en Chengdu?"
+    }
+   },
+   "howTitle": "Desde la primera idea hasta el último tren",
+   "howLede": "Pregunta a Lio desde el navegador. Durante el viaje, entra en la app Go2China con la misma cuenta para retomar la conversación.",
+   "cjRole": "Detrás de Ask Lio",
    "cjList": [
-    "Responde sobre pagos, transporte, comida y entradas, con fuentes que puedes comprobar.",
-    "Planifica tus días según lo que recuerda de ti y respeta lo que ya confirmaste.",
-    "Te muestra frases y datos de la reserva en chino cuando tienes que enseñárselos a alguien.",
-    "Habla en inglés y en chino dentro de la misma conversación."
+    "Crea una ruta según tus fechas, tus intereses y cuánto quieras caminar.",
+    "Pregunta qué hay que reservar y dónde consultar los detalles.",
+    "¿Cambio de planes? Pide otra ruta y revisa los cambios antes de guardarla."
    ],
    "rules": [
     [
-     "Tú decides",
-     "Nada que cueste dinero o cambie tu viaje ocurre sin tu sí."
+     "Tú marcas el ritmo",
+     "Dile a Lio si necesitas descansar después de comer o prefieres no madrugar."
     ],
     [
-     "Lo sabrás",
-     "Las respuestas sobre normas y horarios incluyen fuentes que puedes comprobar."
+     "Verifica los detalles",
+     "Consulta los enlaces a las fuentes para comprobar horarios y condiciones de reserva."
     ],
     [
-     "Tus datos",
-     "No los vendemos, y puedes eliminar tu cuenta en la app."
+     "Elige qué guardar",
+     "Revisa los cambios propuestos para tu itinerario antes de confirmarlos."
     ]
    ],
-   "placesTitle": "¿Adónde vas?",
-   "placesLede": "De Pekín a Kashgar, del dim sum al hot pot. Pregunta por cualquiera en inglés o en chino.",
-   "privTitle": "Tus datos siguen siendo tuyos.",
-   "eaTitle": "Solicita acceso anticipado",
-   "eaLede": "Invitamos a viajeros en pequeños grupos, empezando por iPhone. Cuéntanos un poco sobre tu viaje y te escribiremos cuando haya una plaza para ti.",
+   "placesTitle": "¿Qué te llama la atención?",
+   "placesLede": "¿Una mañana de dim sum en Cantón o una velada junto al río en Fenghuang? Pregúntale a Lio cómo incluirlo en tu ruta.",
+   "privTitle": "¿Qué pasa con tus mensajes?",
+   "eaTitle": "Prueba Go2China en el iPhone",
+   "eaLede": "¿Quieres llevarte a Lio de viaje? Solicita acceso anticipado a la app. Te escribiremos por correo cuando haya una plaza libre.",
    "f": {
-    "name": "Nombre",
-    "email": "Correo electrónico",
-    "source": "¿Cómo conociste G2C?",
+    "name": "¿Cómo te llamamos?",
+    "email": "Correo para recibir tu invitación",
+    "source": "¿Cómo conociste Go2China?",
     "sourcePh": "Elige una opción",
     "country": "País o región",
     "optional": "opcional",
-    "when": "¿Cuándo visitarás China?",
-    "dest": "¿Adónde te gustaría ir?",
-    "other": "Otro lugar",
+    "when": "¿Cuándo tienes pensado viajar?",
+    "dest": "¿Qué lugares quieres visitar?",
+    "other": "Otro destino",
     "otherPh": "Ciudad o región",
-    "needs": "¿Qué te ayudaría más?",
-    "note": "¿Algo más?"
+    "needs": "¿En qué te gustaría recibir ayuda?",
+    "note": "¿Algo más sobre tu viaje?"
    },
-   "sending": "Enviando…",
-   "ok": "¡Gracias! Ya estás en la lista. Te escribiremos cuando tu invitación esté lista.",
-   "bad": "Indica tu nombre, un correo válido y cómo conociste G2C.",
-   "fail": "No hemos podido enviar tu solicitud. Inténtalo de nuevo en un minuto o escribe a hello@go2china.space.",
-   "failAlt": "También puedes usar el formulario alternativo.",
+   "sending": "Enviando tu solicitud…",
+   "ok": "Gracias por tu solicitud. Recibirás la invitación por correo.",
+   "bad": "Escribe tu nombre y un correo válido, y selecciona cómo nos conociste.",
+   "fail": "No hemos podido enviar tu solicitud. Inténtalo más tarde o escribe a hello@go2china.space.",
+   "failAlt": "Probar el formulario alternativo",
    "opt": {
     "source": [
      "Amigos o familia",
@@ -806,78 +875,77 @@ window.G2C = {
    },
    "eaAbroad": "Acepto que mis datos se traten fuera de China continental (en Hong Kong, China, y en Estados Unidos).",
    "eaAbroadBad": "Marca la casilla para aceptar que tus datos se traten fuera de China continental (en Hong Kong, China, y en Estados Unidos).",
-   "online": "Tu asistente personal",
-   "inputHint": "Pregunta sobre tu viaje…",
+   "online": "Ejemplo de conversación",
+   "inputHint": "Pregúntale a Lio sobre tu viaje…",
    "suggest": [
-    "Pagar en China",
+    "Pekín para dos",
     "3 días en Pekín",
-    "Metro de Shanghái"
+    "Comida local"
    ],
    "chat": [
     {
      "t": "hello",
-     "text": "¡Hola! Soy CJ, tu asistente personal para China. ¿En qué te ayudo?"
+     "text": "¿Adónde te gustaría ir?"
     },
     {
      "t": "user",
      "q": 0,
-     "draft": "¿Necesito efectivo",
-     "text": "¿Cómo puedo pagar sin efectivo?"
+     "draft": "Tenemos una semana",
+     "text": "Tres días en Pekín con mi madre. Le encanta la comida local."
     },
     {
      "t": "bot",
-     "text": "Lo habitual es usar Alipay o WeChat Pay. Ambos permiten vincular Visa y Mastercard extranjeras. Conviene configurarlos antes de volar; te guío paso a paso.",
-     "src": "Fuente: guías oficiales de Alipay y WeChat Pay"
+     "text": "¿Qué tal un paseo por los hutongs con una parada para desayunar? ¿Cuánto tiempo puede caminar sin cansarse?"
     },
     {
      "t": "user",
      "q": 1,
-     "draft": "Organiza tres días",
-     "text": "Llego a Pekín el viernes para 3 días. Me encanta comer y evito las multitudes."
+     "draft": "Una hora o",
+     "text": "Media hora seguida. Dejemos las tardes libres."
     },
     {
      "t": "bot",
-     "text": "Lo recordaré para este viaje y los siguientes."
+     "text": "Organizaré una salida cada mañana, con paseos cortos."
     },
     {
      "t": "mem",
-     "text": "Guardado · le gusta comer · evita multitudes"
+     "text": "Paseos cortos · tardes libres"
     },
     {
      "t": "plan",
-     "title": "3 días en Pekín",
-     "tag": "BORRADOR",
+     "title": "Pekín para dos",
+     "tag": "Borrador",
      "rows": [
       [
-       "Vie",
-       "Desayuno por los hutong antes de los grupos"
+       "Vie.",
+       "Desayuno en los hutongs y pausa para el té"
       ],
       [
-       "Sáb",
-       "Gran Muralla en Mutianyu, por el tramo tranquilo"
+       "Sáb.",
+       "Parque del Templo del Cielo y fideos"
       ],
       [
-       "Dom",
-       "Templo del Cielo al abrir y clase de jiaozi"
+       "Dom.",
+       "Taller de empanadillas chinas cerca del hotel"
       ]
      ],
-     "foot": "Fuentes: horarios oficiales · tiempos de traslado"
+     "foot": "Revisa el plan antes de guardarlo."
     }
    ],
-   "privLede": "Para responderte, tus mensajes los procesa el servicio de modelos de IA que usamos. Comparte solo los datos personales que necesite cada gestión.",
-   "priv1": "No vendemos tus datos personales.",
-   "priv2": "Puedes eliminar tu cuenta en la app cuando quieras.",
-   "priv3": "Puedes consultar, corregir o borrar lo que se recuerda de ti.",
-   "footTag": "Tu asistente personal para China.",
+   "privLede": "Nuestro proveedor de IA procesa tus mensajes para responderte. Comparte solo lo necesario para el viaje.",
+   "priv1": "No vendemos datos personales.",
+   "priv2": "Puedes consultar, corregir o borrar lo que Lio ha guardado en su memoria.",
+   "priv3": "Puedes eliminar tu cuenta en la app.",
+   "footTag": "Planifica tu viaje a China con Lio.",
    "companyName": "Guangzhou Chuangjing Technology Co., Ltd.",
    "companyAddress": "Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China",
-   "toolsName": "Herramientas",
+   "toolsName": "Herramientas de viaje",
    "toolsRole": "En la app",
    "toolsList": [
-    "Tarjetas para enseñar: texto grande en chino para el taxista, la recepción del hotel o la farmacia.",
-    "Pedir comida: fotografía la carta y prepara tu pedido en chino, con nivel de picante y alergias.",
-    "Guía del metro: planos de las principales ciudades, busca estaciones en inglés o chino y consulta líneas, transbordos y qué hay cerca de cada estación.",
-    "Reservas de lugares: qué sitios piden reserva previa, si aceptan pasaporte, con cuánta antelación se puede reservar y un aviso cuando abren las reservas."
+    "Muestra al taxista tu destino en chino.",
+    "Fotografía el menú e indica si tienes alergias o cuánto picante te gusta.",
+    "Busca una estación de metro en inglés o chino y consulta dónde hacer transbordo.",
+    "Consulta cuándo salen a la venta las entradas y programa un recordatorio."
    ],
    "sr": {
     "nav": "Acompañante en Cantón",
@@ -928,65 +996,84 @@ window.G2C = {
     "ok": "Gracias, hemos recibido tu solicitud. Solemos responder por correo desde hello@go2china.space en 1 día laborable (hora de Pekín).",
     "bad": "Indica cómo te llamamos, un correo válido y una fecha, y marca las cuatro casillas.",
     "fail": "No hemos podido enviar tu solicitud. Inténtalo de nuevo en un minuto o escribe a hello@go2china.space."
-   }
+   },
+   "menu": "Menú",
+   "tripNav": "Ideas de viaje",
+   "resume": "Seguir el chat"
   },
   "fr": {
    "nav": {
-    "chat": "Se connecter à Ask Lio",
-    "how": "Fonctionnement",
-    "places": "Destinations",
+    "chat": "Planifier avec Lio",
+    "how": "Découvrir Lio",
+    "places": "Explorer la Chine",
     "privacy": "Confidentialité"
    },
-   "heroTitle": "Votre assistant pour chaque jour en Chine.",
-   "heroLede": "Demandez à CJ Agent comment vous déplacer, payer, manger et réserver, en anglais ou en chinois.",
-   "heroNote": "D’abord sur iPhone. Nous invitons les voyageurs par petits groupes.",
-   "howTitle": "Ce qu’il fait aujourd’hui",
-   "howLede": "Posez vos questions à CJ Agent dans la conversation, ou ouvrez un outil quand vous devez montrer quelque chose en chinois.",
-   "cjRole": "Dans votre conversation",
+   "heroTitle": "Votre voyage en Chine commence par une question.",
+   "heroLede": "Dites à Lio où vous allez et comment vous aimez voyager. Obtenez un itinéraire jour par jour, puis demandez quel train prendre, où acheter vos billets ou où dîner.",
+   "login": "Connexion",
+   "ideas": "Par où commenceriez-vous ?",
+   "try": "Choisissez une question, connectez-vous et adaptez-la à votre voyage. Lio répond en anglais et en chinois.",
+   "preferences": "Parlez-nous de votre voyage (facultatif)",
+   "trips": {
+    "hangzhou": {
+     "title": "Une journée à Hangzhou",
+     "question": "Comment visiter le lac de l’Ouest en une journée en train depuis Shanghai ?"
+    },
+    "shanghai": {
+     "title": "Shanghai sans se presser",
+     "question": "Prépare un séjour de trois jours à Shanghai avec peu de marche."
+    },
+    "chengdu": {
+     "title": "Les pandas de Chengdu",
+     "question": "Quand voir les pandas géants à Chengdu ?"
+    }
+   },
+   "howTitle": "De la première idée au dernier train",
+   "howLede": "Posez vos questions à Lio dans votre navigateur. En route, connectez-vous à l’appli Go2China avec le même compte pour reprendre la conversation.",
+   "cjRole": "Derrière Ask Lio",
    "cjList": [
-    "Répond sur les paiements, les transports, la cuisine et les billets, avec des sources vérifiables.",
-    "Organise vos journées selon ce qu’il sait de vous et garde intact ce qui est confirmé.",
-    "Affiche des phrases et les détails de réservation en chinois quand vous devez les montrer.",
-    "Parle anglais et chinois dans la même conversation."
+    "Préparez un itinéraire selon vos dates, vos envies et la distance que vous souhaitez parcourir à pied.",
+    "Découvrez ce qu’il faut réserver et où vérifier les détails.",
+    "Vous changez d’avis ? Demandez un nouvel itinéraire et vérifiez les modifications avant de l’enregistrer."
    ],
    "rules": [
     [
-     "Vous décidez",
-     "Rien qui coûte de l’argent ou modifie votre voyage ne se fait sans votre accord."
+     "À votre rythme",
+     "Dites à Lio si vous souhaitez faire une pause après le déjeuner ou éviter de partir trop tôt."
     ],
     [
-     "Vous êtes informé",
-     "Les réponses sur les règles et les horaires citent des sources que vous pouvez vérifier."
+     "Vérifiez les détails",
+     "Suivez les liens vers les sources pour vérifier les horaires et les conditions de réservation."
     ],
     [
-     "Vos données",
-     "Nous ne les vendons pas, et vous pouvez supprimer votre compte dans l’app."
+     "Choisissez quoi enregistrer",
+     "Examinez les changements proposés pour votre itinéraire avant de les confirmer."
     ]
    ],
-   "placesTitle": "Où allez-vous ?",
-   "placesLede": "De Pékin à Kachgar, des dim sum à la fondue chinoise. Posez vos questions en anglais ou en chinois.",
-   "privTitle": "Vos données restent les vôtres.",
-   "eaTitle": "Demander un accès anticipé",
-   "eaLede": "Nous invitons les voyageurs par petits groupes, d’abord sur iPhone. Parlez-nous un peu de votre voyage : nous vous écrirons quand une place sera disponible.",
+   "placesTitle": "Qu’est-ce qui vous tente ?",
+   "placesLede": "Des dim sum au petit déjeuner à Canton ou une soirée au bord de la rivière à Fenghuang ? Demandez à Lio comment l’intégrer à votre itinéraire.",
+   "privTitle": "Que deviennent vos messages ?",
+   "eaTitle": "Essayez Go2China sur iPhone",
+   "eaLede": "Envie d’emmener Lio avec vous ? Demandez un accès anticipé à l’appli. Nous vous écrirons dès qu’une place se libérera.",
    "f": {
-    "name": "Nom",
-    "email": "E-mail",
-    "source": "Comment avez-vous connu G2C ?",
-    "sourcePh": "Choisissez",
+    "name": "Comment vous appeler ?",
+    "email": "Adresse e-mail pour l’invitation",
+    "source": "Comment avez-vous connu Go2China ?",
+    "sourcePh": "Sélectionnez une source",
     "country": "Pays ou région",
     "optional": "facultatif",
-    "when": "Quand venez-vous en Chine ?",
-    "dest": "Où aimeriez-vous aller ?",
-    "other": "Ailleurs",
+    "when": "Quand prévoyez-vous de partir ?",
+    "dest": "Quels lieux aimeriez-vous visiter ?",
+    "other": "Autre destination",
     "otherPh": "Ville ou région",
-    "needs": "Qu’est-ce qui vous aiderait le plus ?",
-    "note": "Autre chose ?"
+    "needs": "Comment pouvons-nous vous aider ?",
+    "note": "Autre chose à préciser sur votre voyage ?"
    },
-   "sending": "Envoi…",
-   "ok": "Merci, vous êtes sur la liste. Nous vous écrirons quand votre invitation sera prête.",
-   "bad": "Indiquez votre nom, un e-mail valide et comment vous avez connu G2C.",
-   "fail": "Votre demande n’a pas pu être envoyée. Réessayez dans une minute ou écrivez à hello@go2china.space.",
-   "failAlt": "Vous pouvez aussi utiliser le formulaire de secours.",
+   "sending": "Envoi de votre demande…",
+   "ok": "Merci pour votre demande. Vous recevrez une invitation par e-mail.",
+   "bad": "Indiquez votre nom et une adresse e-mail valide, puis sélectionnez comment vous avez connu Go2China.",
+   "fail": "Votre demande n’a pas pu être envoyée. Réessayez plus tard ou écrivez-nous à hello@go2china.space.",
+   "failAlt": "Essayer le formulaire de secours",
    "opt": {
     "source": [
      "Amis ou famille",
@@ -1038,78 +1125,77 @@ window.G2C = {
    },
    "eaAbroad": "J’accepte que mes informations soient traitées hors de Chine continentale (à Hong Kong, Chine, et aux États-Unis).",
    "eaAbroadBad": "Cochez la case pour accepter que vos informations soient traitées hors de Chine continentale (à Hong Kong, Chine, et aux États-Unis).",
-   "online": "Votre assistant personnel",
-   "inputHint": "Posez une question sur votre voyage…",
+   "online": "Exemple de conversation",
+   "inputHint": "Parlez de votre voyage à Lio…",
    "suggest": [
-    "Payer en Chine",
+    "Pékin à deux",
     "3 jours à Pékin",
-    "Métro de Shanghai"
+    "Cuisine locale"
    ],
    "chat": [
     {
      "t": "hello",
-     "text": "Bonjour ! Je suis CJ, votre assistant pour la Chine. Posez-moi vos questions."
+     "text": "Où aimeriez-vous aller ?"
     },
     {
      "t": "user",
      "q": 0,
-     "draft": "Faut-il du liquide",
-     "text": "Comment payer sans espèces ?"
+     "draft": "On a une semaine",
+     "text": "Trois jours à Pékin avec ma mère. Elle adore la cuisine locale."
     },
     {
      "t": "bot",
-     "text": "Alipay et WeChat Pay sont très utilisés et acceptent les cartes Visa et Mastercard étrangères. Configurez-les avant le départ : je vous guide.",
-     "src": "Source : guides officiels Alipay et WeChat Pay"
+     "text": "Une balade dans les hutongs avec une pause petit déjeuner, ça vous dit ? Combien de temps peut-elle marcher sans se fatiguer ?"
     },
     {
      "t": "user",
      "q": 1,
-     "draft": "Prépare trois jours",
-     "text": "J’arrive à Pékin vendredi pour 3 jours. J’aime bien manger, mais pas les foules."
+     "draft": "Une heure ou",
+     "text": "Une demi-heure à la fois. Gardons les après-midi libres."
     },
     {
      "t": "bot",
-     "text": "Je le retiens pour ce voyage et les prochains."
+     "text": "Je prévois une sortie chaque matin, avec de courtes marches."
     },
     {
      "t": "mem",
-     "text": "Mémorisé · aime la cuisine · évite les foules"
+     "text": "Marches courtes · après-midi libres"
     },
     {
      "t": "plan",
-     "title": "3 jours à Pékin",
-     "tag": "BROUILLON",
+     "title": "Pékin à deux",
+     "tag": "Brouillon",
      "rows": [
       [
-       "Ven",
-       "Petit-déjeuner dans les hutong avant les groupes"
+       "Ven.",
+       "Petit déjeuner dans les hutongs et pause thé"
       ],
       [
-       "Sam",
-       "Grande Muraille à Mutianyu, côté tranquille"
+       "Sam.",
+       "Parc du Temple du Ciel et bol de nouilles"
       ],
       [
-       "Dim",
-       "Temple du Ciel à l’ouverture, puis cours de raviolis"
+       "Dim.",
+       "Atelier de raviolis près de l’hôtel"
       ]
      ],
-     "foot": "Sources : horaires officiels · temps de trajet"
+     "foot": "Vérifiez l’itinéraire avant de l’enregistrer."
     }
    ],
-   "privLede": "Pour vous répondre, vos messages sont traités par le service de modèle d’IA que nous utilisons. Ne partagez que les données personnelles nécessaires à la démarche.",
+   "privLede": "Notre fournisseur d’IA traite vos messages pour vous répondre. Partagez uniquement les informations nécessaires au voyage.",
    "priv1": "Nous ne vendons pas vos données personnelles.",
-   "priv2": "Vous pouvez supprimer votre compte dans l’app à tout moment.",
-   "priv3": "Consultez, corrigez ou supprimez les informations mémorisées à tout moment.",
-   "footTag": "Votre assistant personnel pour la Chine.",
+   "priv2": "Vous pouvez consulter, corriger ou supprimer ce que Lio a mémorisé.",
+   "priv3": "Vous pouvez supprimer votre compte dans l’appli.",
+   "footTag": "Préparez votre voyage en Chine avec Lio.",
    "companyName": "Guangzhou Chuangjing Technology Co., Ltd.",
    "companyAddress": "Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China",
-   "toolsName": "Outils",
-   "toolsRole": "Dans l’app",
+   "toolsName": "Outils de voyage",
+   "toolsRole": "Dans l’appli",
    "toolsList": [
-    "Cartes à montrer : un grand texte en chinois pour le chauffeur de taxi, la réception de l’hôtel ou la pharmacie.",
-    "Commander : photographiez le menu et composez votre commande en chinois, avec le niveau de piment et les allergies.",
-    "Guide du métro : plans des grandes villes, recherche des stations en anglais ou en chinois, lignes, correspondances et alentours de chaque station.",
-    "Réservations de sites : quels sites demandent une réservation, si le passeport est accepté, combien de jours à l’avance, et un rappel à l’ouverture des réservations."
+    "Montrez votre destination au chauffeur de taxi en chinois.",
+    "Prenez le menu en photo et indiquez vos allergies ou le niveau de piment souhaité.",
+    "Cherchez une station de métro en anglais ou en chinois et repérez les correspondances.",
+    "Consultez la date de mise en vente des billets et programmez un rappel."
    ],
    "sr": {
     "nav": "Accompagnateur à Canton",
@@ -1160,65 +1246,84 @@ window.G2C = {
     "ok": "Merci, nous avons bien reçu votre demande. Nous répondons en général par e-mail depuis hello@go2china.space sous 1 jour ouvré (heure de Pékin).",
     "bad": "Indiquez comment vous appeler, un e-mail valide et une date, et cochez les quatre cases.",
     "fail": "Votre demande n’a pas pu être envoyée. Réessayez dans une minute ou écrivez à hello@go2china.space."
-   }
+   },
+   "menu": "Menu",
+   "tripNav": "Idées de voyage",
+   "resume": "Reprendre le chat"
   },
   "ar": {
    "nav": {
-    "chat": "تسجيل الدخول إلى Lio",
-    "how": "كيف يعمل",
-    "places": "الوجهات",
+    "chat": "خطّط مع ليو",
+    "how": "تعرّف إلى ليو",
+    "places": "استكشف الصين",
     "privacy": "الخصوصية"
    },
-   "heroTitle": "مساعدك الشخصي في كل يوم في الصين.",
-   "heroLede": "اسأل CJ Agent عن التنقل والدفع والطعام والحجز، بالإنجليزية أو بالصينية.",
-   "heroNote": "يصل أولًا إلى iPhone. ندعو المسافرين على دفعات صغيرة.",
-   "howTitle": "ما الذي يفعله اليوم",
-   "howLede": "اسأل CJ Agent في المحادثة، أو افتح أداة عندما تحتاج إلى أن تُري أحدًا شيئًا بالصينية.",
-   "cjRole": "في محادثتك",
+   "heroTitle": "رحلتك إلى الصين تبدأ بسؤال.",
+   "heroLede": "أخبر ليو بوجهتك وكيف تحب أن تسافر. احصل على برنامج لكل يوم، واسأله في الطريق عن القطارات أو التذاكر أو أين تتناول العشاء.",
+   "login": "تسجيل الدخول",
+   "ideas": "من أين تودّ أن تبدأ؟",
+   "try": "اختر سؤالًا، ثم سجّل الدخول وعدّله كما تشاء. يمكنك التحدث مع ليو بالإنجليزية والصينية.",
+   "preferences": "أخبرنا عن رحلتك (اختياري)",
+   "trips": {
+    "hangzhou": {
+     "title": "يوم في هانغتشو",
+     "question": "كيف أزور البحيرة الغربية في رحلة يوم واحد بالقطار من شنغهاي؟"
+    },
+    "shanghai": {
+     "title": "شنغهاي على مهل",
+     "question": "خطط لي ثلاثة أيام في شنغهاي مع القليل من المشي."
+    },
+    "chengdu": {
+     "title": "باندا تشنغدو",
+     "question": "ما أفضل وقت لرؤية الباندا العملاقة في تشنغدو؟"
+    }
+   },
+   "howTitle": "من أول فكرة إلى آخر قطار",
+   "howLede": "اسأل ليو من متصفحك. وأثناء السفر، سجّل الدخول إلى تطبيق Go2China بالحساب نفسه لمتابعة المحادثة.",
+   "cjRole": "كيف يعمل Ask Lio",
    "cjList": [
-    "يجيب عن الدفع والمواصلات والطعام والتذاكر، مع مصادر يمكنك التحقق منها.",
-    "ينظم أيامك وفق ما يتذكره عنك، ويحافظ على الخطط التي أكّدتها.",
-    "يعرض عبارات وتفاصيل الحجز بالصينية عندما تحتاج إلى إظهارها لأحد.",
-    "يتحدث الإنجليزية والصينية في المحادثة نفسها."
+    "خطّط لمسارك بحسب مواعيدك واهتماماتك والمسافة التي تفضّل قطعها سيرًا.",
+    "اسأل عمّا يتطلب حجزًا مسبقًا وأين يمكنك التحقق من التفاصيل.",
+    "غيّرت رأيك؟ اطلب خطة جديدة وراجع التعديلات قبل حفظها."
    ],
    "rules": [
     [
-     "القرار لك",
-     "لا شيء يكلّف مالًا أو يغيّر رحلتك يحدث دون موافقتك."
+     "سافر بالوتيرة التي تناسبك",
+     "أخبر ليو إن كنت تحتاج إلى استراحة بعد الغداء أو تفضّل ألا تبدأ يومك مبكرًا."
     ],
     [
-     "ستعرف",
-     "تأتي الإجابات عن القواعد ومواعيد العمل مع مصادر يمكنك التحقق منها."
+     "تحقّق من التفاصيل",
+     "افتح روابط المصادر للتأكد من أوقات العمل وشروط الحجز."
     ],
     [
-     "بياناتك",
-     "لا نبيعها، ويمكنك حذف حسابك من التطبيق."
+     "اختر ما تحفظه",
+     "راجع التعديلات المقترحة على برنامج رحلتك قبل تأكيدها."
     ]
    ],
-   "placesTitle": "إلى أين تتجه؟",
-   "placesLede": "من بكين إلى كاشغر، ومن الديم سام إلى الهوت بوت. اسأل عن أي منها بالإنجليزية أو بالصينية.",
-   "privTitle": "بياناتك تبقى ملكك.",
-   "eaTitle": "اطلب الوصول المبكر",
-   "eaLede": "ندعو المسافرين على دفعات صغيرة، بدءًا من iPhone. أخبرنا قليلًا عن رحلتك وسنراسلك عندما يتوفر لك مكان.",
+   "placesTitle": "ما الذي يلفت نظرك؟",
+   "placesLede": "فطور ديم سام في غوانغتشو أم أمسية على ضفاف النهر في فنغهوانغ؟ اسأل ليو كيف تضيف ذلك إلى مسار رحلتك.",
+   "privTitle": "ماذا يحدث لرسائلك؟",
+   "eaTitle": "جرّب Go2China على iPhone",
+   "eaLede": "هل تودّ أن يرافقك ليو في رحلتك؟ اطلب الوصول المبكر إلى التطبيق. سنراسلك بالبريد الإلكتروني عندما يتوفر مكان.",
    "f": {
-    "name": "الاسم",
-    "email": "البريد الإلكتروني",
-    "source": "كيف عرفت G2C؟",
-    "sourcePh": "اختر",
+    "name": "بأي اسم نناديك؟",
+    "email": "البريد الإلكتروني لتلقّي الدعوة",
+    "source": "كيف سمعت عن Go2China؟",
+    "sourcePh": "اختر المصدر",
     "country": "البلد أو المنطقة",
     "optional": "اختياري",
-    "when": "متى ستزور الصين؟",
-    "dest": "إلى أين تود الذهاب؟",
-    "other": "مكان آخر",
+    "when": "متى تخطط للسفر؟",
+    "dest": "ما الأماكن التي تودّ زيارتها؟",
+    "other": "وجهة أخرى",
     "otherPh": "المدينة أو المنطقة",
-    "needs": "ما الذي يساعدك أكثر؟",
-    "note": "هل من شيء آخر؟"
+    "needs": "كيف يمكننا مساعدتك؟",
+    "note": "هل تودّ إضافة شيء عن رحلتك؟"
    },
-   "sending": "جارٍ الإرسال…",
-   "ok": "شكرًا! أنت على القائمة. سنراسلك عندما تكون دعوتك جاهزة.",
-   "bad": "أدخل اسمك وبريدًا إلكترونيًا صحيحًا وكيف عرفت G2C.",
-   "fail": "تعذّر إرسال طلبك الآن. حاول مرة أخرى بعد دقيقة أو راسلنا على hello@go2china.space.",
-   "failAlt": "يمكنك أيضًا استخدام النموذج البديل.",
+   "sending": "جارٍ إرسال طلبك…",
+   "ok": "شكرًا لتقديم طلبك. ترقّب الدعوة في بريدك الإلكتروني.",
+   "bad": "أدخل اسمك وعنوان بريد إلكتروني صالحًا، ثم اختر كيف سمعت عنّا.",
+   "fail": "تعذّر إرسال طلبك. حاول لاحقًا أو راسلنا على hello@go2china.space.",
+   "failAlt": "جرّب النموذج البديل",
    "opt": {
     "source": [
      "الأصدقاء أو العائلة",
@@ -1270,78 +1375,77 @@ window.G2C = {
    },
    "eaAbroad": "أوافق على معالجة معلوماتي خارج البر الرئيسي الصيني (في هونغ كونغ، الصين، وفي الولايات المتحدة).",
    "eaAbroadBad": "يرجى تحديد المربع للموافقة على معالجة معلوماتك خارج البر الرئيسي الصيني (في هونغ كونغ، الصين، وفي الولايات المتحدة).",
-   "online": "مساعدك الشخصي",
-   "inputHint": "اسأل عن رحلتك…",
+   "online": "مثال على محادثة",
+   "inputHint": "اسأل ليو عن رحلتك…",
    "suggest": [
-    "الدفع في الصين",
-    "3 أيام في بكين",
-    "مترو شنغهاي"
+    "بكين لشخصين",
+    "٣ أيام في بكين",
+    "مأكولات محلية"
    ],
    "chat": [
     {
      "t": "hello",
-     "text": "مرحبًا! أنا CJ، مساعدك الشخصي في الصين. كيف أساعدك؟"
+     "text": "إلى أين تودّ السفر؟"
     },
     {
      "t": "user",
      "q": 0,
-     "draft": "هل أحتاج إلى النقد",
-     "text": "كيف أدفع دون نقود؟"
+     "draft": "لدينا أسبوع",
+     "text": "ثلاثة أيام في بكين مع أمي. تحب الأطباق المحلية."
     },
     {
      "t": "bot",
-     "text": "يشيع استخدام Alipay وWeChat Pay، وكلاهما يدعم بطاقات Visa وMastercard الأجنبية. من الأفضل إعدادهما قبل السفر، وسأرشدك خطوة بخطوة.",
-     "src": "المصدر: أدلة Alipay وWeChat Pay الرسمية"
+     "text": "ما رأيك في جولة صباحية في أزقّة الهوتونغ مع وجبة فطور؟ كم من الوقت يمكنها المشي دون تعب؟"
     },
     {
      "t": "user",
      "q": 1,
-     "draft": "خطط لثلاثة أيام",
-     "text": "أصل إلى بكين الجمعة لثلاثة أيام. أحب الطعام وأتجنب الزحام."
+     "draft": "ساعة أو",
+     "text": "نصف ساعة في كل مرة. لنترك فترة ما بعد الظهر حرة."
     },
     {
      "t": "bot",
-     "text": "سأتذكر ذلك لهذه الرحلة والرحلات القادمة."
+     "text": "سأجعل جولات المشي قصيرة وأخطّط لنزهة واحدة كل صباح."
     },
     {
      "t": "mem",
-     "text": "تم الحفظ · يحب الطعام · يتجنب الزحام"
+     "text": "جولات قصيرة · وقت حر بعد الظهر"
     },
     {
      "t": "plan",
-     "title": "3 أيام في بكين",
+     "title": "بكين معًا",
      "tag": "مسودة",
      "rows": [
       [
        "الجمعة",
-       "إفطار في أزقة الهوتونغ قبل وصول المجموعات"
+       "فطور في أزقّة الهوتونغ واستراحة شاي"
       ],
       [
        "السبت",
-       "سور الصين في موتيانيو، في الجزء الأهدأ"
+       "حديقة معبد السماء وطبق نودلز"
       ],
       [
        "الأحد",
-       "معبد السماء عند الافتتاح، ثم درس لتحضير الزلابية"
+       "ورشة لإعداد الزلابية الصينية قرب الفندق"
       ]
      ],
-     "foot": "المصادر: أوقات العمل الرسمية · أوقات التنقل"
+     "foot": "راجع الخطة قبل حفظها."
     }
    ],
-   "privLede": "للإجابة عن أسئلتك، تُعالَج رسائلك لدى خدمة نموذج الذكاء الاصطناعي التي نستخدمها. شارك فقط البيانات الشخصية التي تحتاجها المهمة.",
-   "priv1": "لا نبيع بياناتك الشخصية.",
-   "priv2": "يمكنك حذف حسابك من التطبيق في أي وقت.",
-   "priv3": "يمكنك عرض المعلومات المحفوظة وتصحيحها أو حذفها متى شئت.",
-   "footTag": "مساعدك الشخصي في الصين.",
+   "privLede": "يعالج مزوّد خدمة الذكاء الاصطناعي رسائلك للردّ عليك. شارك فقط ما يلزم للرحلة.",
+   "priv1": "لا نبيع معلوماتك الشخصية.",
+   "priv2": "يمكنك مراجعة ما حفظه ليو في ذاكرته أو تصحيحه أو حذفه.",
+   "priv3": "يمكنك حذف حسابك من التطبيق.",
+   "footTag": "خطّط لرحلتك إلى الصين مع ليو.",
    "companyName": "Guangzhou Chuangjing Technology Co., Ltd.",
    "companyAddress": "Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China",
-   "toolsName": "الأدوات",
+   "toolsName": "أدوات السفر",
    "toolsRole": "في التطبيق",
    "toolsList": [
-    "بطاقات للعرض: نص صيني كبير لسائق سيارة الأجرة أو لاستقبال الفندق أو للصيدلية.",
-    "الطلب في المطعم: صوّر قائمة الطعام وجهّز طلبك بالصينية، مع مستوى البهارات الحارة والحساسية.",
-    "دليل المترو: خرائط الخطوط في المدن الكبرى، والبحث عن المحطات بالإنجليزية أو الصينية، والخطوط والتحويلات وما حول كل محطة.",
-    "حجز المعالم: أي المعالم تحتاج حجزًا مسبقًا، وهل يُقبل جواز السفر، وكم يومًا مسبقًا يمكنك الحجز، وتذكير عند فتح الحجز."
+    "أرِ سائق التاكسي وجهتك مكتوبة بالصينية.",
+    "صوّر قائمة الطعام ووضّح ما يسبّب لك الحساسية أو مدى حبّك للطعام الحار.",
+    "ابحث عن محطة مترو بالإنجليزية أو الصينية واعرف أين تنتقل إلى خط آخر.",
+    "تحقّق من موعد طرح التذاكر للبيع واضبط تذكيرًا."
    ],
    "sr": {
     "nav": "مرافق في قوانغتشو",
@@ -1392,7 +1496,10 @@ window.G2C = {
     "ok": "شكرًا، استلمنا طلبك. نرد عادةً بالبريد الإلكتروني من العنوان hello@go2china.space خلال يوم عمل واحد (بتوقيت بكين).",
     "bad": "أدخل الاسم الذي نناديك به وبريدًا إلكترونيًا صحيحًا وتاريخًا، وحدّد المربعات الأربعة كلها.",
     "fail": "تعذّر إرسال طلبك الآن. حاول مرة أخرى بعد دقيقة أو راسلنا على hello@go2china.space."
-   }
+   },
+   "menu": "القائمة",
+   "tripNav": "أفكار للرحلة",
+   "resume": "متابعة المحادثة"
   }
  },
  "PLACES": [

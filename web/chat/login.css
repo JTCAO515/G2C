@@ -1,0 +1,378 @@
+/* The masthead is shared by sign-in and the conversation. */
+.mast .wordmark {
+  gap: 8px;
+  font-size: 21px;
+  letter-spacing: -0.045em;
+}
+.mast .wordmark .space {
+  color: var(--muted);
+  font-weight: 500;
+}
+.language-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.language-picker svg,
+.welcome svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.language-picker svg {
+  position: absolute;
+  width: 17px;
+  pointer-events: none;
+}
+.language-picker svg:first-child {
+  left: 13px;
+}
+.language-picker svg:last-child {
+  right: 10px;
+}
+.mast .language-picker select {
+  appearance: none;
+  padding-inline: 37px 31px;
+  cursor: pointer;
+  background: transparent;
+}
+.lio-page:has(#welcome:not([hidden])) {
+  background: #fcfbf8;
+}
+.lio-page:has(#welcome:not([hidden])) main {
+  display: grid;
+  align-content: center;
+}
+.welcome {
+  display: grid;
+  grid-template-columns: 1.07fr 1fr;
+  gap: clamp(32px, 5vw, 86px);
+  min-height: min(795px, calc(100svh - 145px));
+}
+.postcard {
+  position: relative;
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--stone);
+}
+.postcard img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.postcard figcaption {
+  position: absolute;
+  inset: auto 25px 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.location,
+.postcard button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 50px;
+}
+.location {
+  margin-inline-end: auto;
+  gap: 7px;
+  padding: 9px 15px;
+  font-weight: 500;
+  font-size: 14px;
+}
+.location svg {
+  color: var(--cinnabar);
+  width: 17px;
+}
+.postcard button {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+}
+.postcard button:hover {
+  background: var(--stone);
+}
+.auth-pane {
+  display: grid;
+  place-items: center;
+  padding-block: clamp(22px, 4vh, 60px);
+}
+.auth-box {
+  width: min(100%, 414px);
+}
+.auth-box h1 {
+  font-size: clamp(34px, 3.5vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+.auth-box h1:lang(zh) {
+  letter-spacing: 0;
+}
+#auth-intro {
+  margin: 12px 0 30px;
+  line-height: 1.5;
+}
+#auth-form {
+  display: grid;
+  gap: 19px;
+}
+.auth-box label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  width: fit-content;
+}
+.entry,
+.password-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.entry {
+  position: relative;
+}
+.entry > svg {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.entry:focus-within > svg {
+  color: var(--jade);
+}
+#auth-form input {
+  height: 52px;
+  width: 100%;
+  border: 1px solid #cccac3;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  padding-inline: 46px 14px;
+  margin-top: 7px;
+  font-size: 16px;
+}
+#auth-form input::placeholder {
+  color: #78766f;
+}
+#auth-form input:focus {
+  border-color: var(--jade);
+  outline: 2px solid var(--jade);
+  outline-offset: -2px;
+}
+#auth-form #password {
+  padding-right: 50px;
+}
+#auth-form #code {
+  padding-inline: 18px;
+  font-size: 20px;
+  letter-spacing: 0.45em;
+  font-variant-numeric: tabular-nums;
+}
+#reveal {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  border-radius: 50%;
+}
+#reveal:hover {
+  color: var(--ink);
+}
+#password[type='password'] + #reveal .slash {
+  display: none;
+}
+#pass-hint {
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+#auth-submit,
+#email-mode,
+.lio-page .provider-choice {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  border-radius: 999px;
+  min-height: 51px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+#auth-submit {
+  gap: 9px;
+  margin-top: 6px;
+  border: 0;
+  background: var(--cinnabar);
+  color: var(--paper);
+}
+#auth-submit:hover:not(:disabled) {
+  background: var(--cinnabar-dark);
+}
+#email-mode,
+.lio-page .provider-choice {
+  margin-top: 12px;
+  border-color: #d8d6cf;
+  background: transparent;
+}
+#auth-info {
+  margin: 13px 0 0;
+  font-size: 14px;
+}
+#auth-info:not(.muted) {
+  color: var(--cinnabar-dark);
+}
+#auth-links {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  margin-top: 18px;
+}
+#auth-links:empty,
+#auth-info:empty {
+  display: none;
+}
+.auth-box .text-btn {
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0;
+}
+.auth-box .text-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#forgot {
+  font-size: 14px;
+  padding-block: 8px;
+  margin-block: -8px;
+}
+#auth-links button {
+  min-height: 38px;
+}
+.data-path {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin: 21px 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 13px;
+}
+#welcome-footer {
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  padding: 18px clamp(16px, 4vw, 56px);
+  color: var(--muted);
+  font-size: 13px;
+}
+#welcome-footer a {
+  text-underline-offset: 3px;
+}
+@media (max-width: 920px) {
+  .welcome {
+    grid-template-columns: minmax(0, 1fr) minmax(350px, 1.1fr);
+  }
+  .postcard figcaption {
+    inset: auto 12px 12px;
+  }
+  .location {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+}
+@media (max-width: 760px) {
+  .welcome {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    min-height: 0;
+    margin: 0 auto;
+    width: min(500px, 100%);
+  }
+  .lio-page:has(#welcome:not([hidden])) main {
+    padding-inline: 20px;
+    align-content: start;
+  }
+  .lio-page:has(#welcome:not([hidden])) .mast {
+    padding: 13px 20px;
+    width: min(540px, 100%);
+  }
+  .postcard {
+    height: clamp(125px, 20svh, 195px);
+  }
+  .postcard figcaption {
+    gap: 6px;
+  }
+  .postcard button {
+    width: 38px;
+    height: 38px;
+  }
+  .auth-pane {
+    padding: 0;
+  }
+  .auth-box {
+    width: 100%;
+  }
+  .auth-box h1 {
+    font-size: 32px;
+  }
+  #auth-intro {
+    font-size: 15px;
+    margin: 7px 0 19px;
+  }
+  #auth-form {
+    gap: 14px;
+  }
+  #auth-links,
+  .data-path {
+    margin-top: 12px;
+  }
+  #welcome-footer {
+    justify-content: center;
+  }
+}
+@media (max-width: 480px) {
+  .mast .language-picker select {
+    padding-inline: 12px 28px;
+  }
+  .language-picker svg:first-child {
+    display: none;
+  }
+  .mast .wordmark {
+    gap: 6px;
+    font-size: 18px;
+  }
+  .mast .wordmark img {
+    width: 31px;
+  }
+}
+@media (max-width: 410px) {
+  .mast:has(#logout:not([hidden])) .space {
+    display: none;
+  }
+  .mast:has(#logout:not([hidden])) .wordmark {
+    font-size: 16px;
+  }
+}
