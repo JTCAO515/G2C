@@ -180,17 +180,37 @@ def _removal_targets(clause, forms):
             yield set()
 
 
+# A single booking operation, never a preference clause or a second object.
+# Require a bare, recognised hotel description, not arbitrary text between the nouns.
+_BOOKING = re.compile(
+    r"(?:(?:please |(?:can|could) you (?:please )?)?remove (?:my|the) (?:booking|reservation) at "
+    r"(?:the|a) (?P<en>[a-z-]+ hotel)|"
+    r"(?:请|麻烦)?(?:帮我)?取消(?:我)?在(?P<zh>[一-鿿]+酒店)的(?:预订|预定))[.!?。！？]?", re.I)
+
+
+def _booking_only(text):
+    from .lio_memory_preferences import _FORMS
+    match = _BOOKING.fullmatch(text.strip())
+    if not match:
+        return False
+    hotel = match['en'] or match['zh']
+    form = _FORMS['lodging.style'].fullmatch(hotel)
+    return form is not None and (form['en'] or form['zh']) == hotel
+
+
 def _removal_mentions(db, binding, stopped, ids, *, unmatched_fence, within=False):
     """Re-use the pilot preference forms to distinguish a deletion that names a different
     slot. Text is checked locally against its receipt, never returned or added to effects.
     When either side is ambiguous, protect the explicit memory removal, not ordinary turns.
+    Return the full cutoff set and, separately, booking-only ids exempt from text masking.
     Beyond the account cap read only the same conversation (only the window if it too is long).
     """
     if not ids:
-        return set()
+        return set(), set()
     from cj_message.demo_dialogue import LIO_VERSION
     from .lio_state import _original_text
     from .lio_memory_gate import _forms
+    from .lio_memory_preferences import _stated_any
     from psycopg import Error as DatabaseError
 
     where, params = 'scope=%s', (binding.scope,)
@@ -204,9 +224,11 @@ def _removal_mentions(db, binding, stopped, ids, *, unmatched_fence, within=Fals
     except DatabaseError as error:
         # None would give the legacy answer path the originals. Keep the erasure drops and hide the rest.
         _audit.info('LIO_MEMORY_MASK_REMOVAL_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
-        return set(ids)
+        return set(ids), set()
 
     forms = _forms()
+    bookings = set()
+    booking_safe = not within
     hidden, sources, removals = set(), {}, {}
     for mid, conversation, digest, raw in rows:
         text = _original_text(raw, conversation, mid, digest)
@@ -214,7 +236,12 @@ def _removal_mentions(db, binding, stopped, ids, *, unmatched_fence, within=Fals
             hidden.add(mid)
         elif mid in stopped:
             sources[mid] = _slots(text, forms)
+            # A bare source such as "quiet hotel" could be repeated verbatim inside
+            # the booking. Require every source to be a whole first-person statement.
+            booking_safe = booking_safe and _stated_any(text)
         elif _REMOVE.search(text):
+            if booking_safe and _booking_only(text):
+                bookings.add(mid)
             for clause in re.split(r'[.!?。！？;；\n]', text):
                 for targets in _removal_targets(clause, forms):
                     if not targets:
@@ -227,7 +254,7 @@ def _removal_mentions(db, binding, stopped, ids, *, unmatched_fence, within=Fals
     unknown = unmatched_fence or not sources or sources.keys() != stopped or not all(sources.values())
     affected = set().union(*sources.values())
     hidden.update(mid for mid, targets in removals.items() if unknown or targets & affected)
-    return hidden
+    return hidden, bookings if booking_safe and not unknown else set()
 
 
 def _conversation_windows(binding, refs):
@@ -328,9 +355,9 @@ def read_mask(database, binding, refs, *, timeline=False):
                         _union(given, message_id, None if record is None else tuple(record))
                     elif value.startswith(CONTEXT_EFFECT):
                         _union(contexts, message_id, parse_context(value))
-                mentions = _removal_mentions(
+                mentions, bookings = _removal_mentions(
                     db, binding, origins | erased, list(messages),
-                    unmatched_fence=len(erased) != len(fenced)) if origins or fenced else set()
+                    unmatched_fence=len(erased) != len(fenced)) if origins or fenced else (set(), set())
     except (DatabaseError, ValueError, TypeError, KeyError) as error:
         _audit.info('LIO_MEMORY_MASK_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
         return None
@@ -339,7 +366,9 @@ def read_mask(database, binding, refs, *, timeline=False):
     for ref in refs:
         messages.setdefault(ref['message_id'], ((ref['conversation_id'], ref['generation']), ref['sequence'], None))
     dropped = frozenset(ref['message_id'] for ref in refs if ref_digest(ref) in fenced)
-    origins.update(mentions)
+    # Keep every previous cutoff below. Only the extra match on the booking
+    # text goes away; actual origins, erasure drops and reply evidence still apply.
+    origins.update(mentions - bookings)
     masked = frozenset(mid for mid in ids if mid in origins) - dropped
     stopped_originals = origins | erased | dropped
     # The cutoffs of the rule before records: per conversation, the first sequence of a stopped origin or erased
@@ -497,8 +526,8 @@ def _read_within_conversation(db, binding, ids, digest, *, timeline_refs=None):
         # A fenced source in a different conversation may be out of sight. Do not read
         # that conversation again; handle explicit removal requests here conservatively.
         window = [mid for mid, _, _ in receipts] if scan else ids
-        mentions = _removal_mentions(db, binding, origins | erased, window,
-                                     unmatched_fence=len(erased) != len(fenced), within=True)
+        mentions, _ = _removal_mentions(db, binding, origins | erased, window,
+                                        unmatched_fence=len(erased) != len(fenced), within=True)
         origins.update(mentions)
         for mid, sequence, _ in receipts:
             if mid in mentions:
