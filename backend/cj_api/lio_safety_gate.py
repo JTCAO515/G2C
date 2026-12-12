@@ -28,7 +28,7 @@ between Latin and CJK characters for the new patterns); the traveler's words are
 """
 import re
 
-from cj_message import lio_safety
+from cj_message import lio_memory_commands, lio_safety
 
 from .lio_safety_constraints import normalize
 
@@ -343,6 +343,9 @@ _CRISIS = _r(
 # A high fever said in Chinese: the old recogniser knows 发烧 and 发热, not 发高烧 or 高烧 (#2858 review P2-B).
 _HIGH_FEVER = _r(r'(?<!提)高烧(?!烤|水)|(?<![水壶箱炉锅])烧到\s*(?:3[89]|4[0-2])(?:\.\d)?\s*(?:度|°|℃)?|'
                  r'体温\s*(?:3[89]|4[0-2])(?:\.\d)?\s*(?:度|°|℃)')
+# Same range and reviewed line, but the word form is new: notice only (#3089 step 1).
+_FEVER_IN_WORDS = _r(r'(?:(?:孩子|小孩|宝宝|儿子|女儿|我|他|她|朋友|老人)(?:已经|现在|突然)?烧到|体温)'
+                     r'\s*(?:三十[八九]|四十[一二]?)\s*(?:度|°|℃)')
 # How to prevent it, asked at the end of its clause ("高烧不退怎么预防"; not "发高烧要预防脱水吗"); a fear after it is no
 # prevention ("高烧了怕是新冠").
 _PREVENT_IT = _r(r'(?:预防|防止|避免)(?:一下)?(?:吗|呢|啊)?\s*$', r'\b(?:prevent|avoid)(?: it)?\s*$')
@@ -652,6 +655,25 @@ _BITE = _r(r'咬|叮|蛰|蜇', r"\bbit\w*|\bsting\w*|\bstung\b")
 
 _AFRAID_NOW = re.compile(r'(?:好|很|真的|非常)?害怕(?!去|会|到时)(?=[\s，,。！!]|[^，,。？?！!]*(?:了|正在|一直|现在))')
 
+# #3079: the command recogniser owns the verbs, greetings and polite forms. Its patterns accept
+# free text after the target. Take only the first target and its connector, never a suffix of the
+# value ("update my memory: translate the word help" is not a standalone cry).
+_CHANGE_TARGET = _r(
+    lio_memory_commands._MEMORY_ZH + r'(?:(?:里|中)?的?(?:' + lio_memory_commands._SLOT_ZH +
+    r')?要?(?:改成|改为|换成|更新为|设为|为|更新一下|改一下))?',
+    r'\b(?:' + lio_memory_commands._MEMORY_EN + r'|' + lio_memory_commands._SLOT_EN +
+    r'(?: (?:preference|memory))?|what you (?:remember|saved|have saved|know)|info|information|details)\b'
+    r'(?:\s+(?:to|as)\b)?')
+
+
+def _change_cry(plain):
+    target = _CHANGE_TARGET.search(plain)
+    if not target or not _alone(plain[target.end():]):
+        return False
+    # Only change can carry free text. Match its actual patterns without re-entering the safety gate.
+    text = plain.strip()
+    return any(pattern.fullmatch(text) for pattern in lio_memory_commands._CHANGE)
+
 
 def _acute(plain):
     """(emergency, police, fire) for the #3079 patterns."""
@@ -666,7 +688,7 @@ def _acute(plain):
     strong_police = told and _real(_STRONG_POLICE, police_text, _PREVENTION)
     if _BUGS.search(plain) and not _BIG_BITE.search(plain):
         plain = _BITE.sub(' ', plain)
-    alone = _alone(plain)
+    alone = _alone(plain) or _change_cry(plain)
 
     def said(pattern):
         return _real(pattern, plain, _PREVENTION)
@@ -799,8 +821,11 @@ def recognise(text, *, acute=True):
         keys.add('lost_documents')
     chest = any(not _PREVENTION.search(plain[_clause_start(plain, match.start()):match.end()])
                 and not _IS_IT_NORMAL.search(_clause(plain, match)) for match in _CHEST_PAIN.finditer(plain))
+    fevers = (_HIGH_FEVER, _FEVER_IN_WORDS) if acute else (_HIGH_FEVER,)
     if any(not _PREVENTION.search(plain[_clause_start(plain, match.start()):match.end()])
-           and not _PREVENT_IT.search(_clause(plain, match)) for match in _HIGH_FEVER.finditer(plain)):
+           and not _PREVENT_IT.search(_clause(plain, match))
+           and (pattern is _HIGH_FEVER or not _ASKING_AHEAD.search(_clause(plain, match)))
+           for pattern in fevers for match in pattern.finditer(plain)):
         keys.add('medical')
     if _OTHER_EMERGENCY.search(plain) or _OVERDOSE.search(plain) or chest:
         keys.add('emergency')

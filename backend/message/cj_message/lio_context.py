@@ -400,6 +400,11 @@ _JUST_SAVED_ZH = re.compile(
     r'(?:帮你|为你|给你)(?:保存|存|记|添加|加)(?:到|进|入|在)了?(?:你的)?[^。！？，,；;：:\n]{0,4}?(?:偏好|记忆)'
     r'|我(?:(?:已经|已|刚刚?)(?:把[^。！？，,；;：:\n]{1,20}?)?|把[^。！？，,；;：:\n]{1,20}?)(?:保存|存|记|添加|加)(?:到|进|入|在)了?'
     r'(?:你的)?[^。！？，,；;：:\n]{0,4}?(?:偏好|记忆)')
+# #3079: a direct update claim after a memory command yielded to the safety lead.
+# Match only the whole sentence, so a readback, a question or a trip edit stays intact.
+_UPDATED_ZH = re.compile(r'\s*(?:我(?:已经|已|刚刚?)(?:为你|帮你|给你)?更新了?|(?:已经|已)(?:为你|帮你|给你)更新了?'
+                         r'|我(?:为你|帮你|给你)?更新了|(?:已经|已)更新了?(?=你的))(?:你的)?(?:记忆|偏好)了?[。！!.]?\s*')
+_UPDATED_EN = re.compile(r"\s*I(?:'ve| have)? (?:just |now )?updated your (?:memory|preferences?)[.!]?\s*", re.I)
 _NEGATED_EN = re.compile(r"\b(?:not|no|nothing|never|can't|cannot|won't)\b|n't\b", re.I)
 _NEGATED_ZH = re.compile(r'没|未|不会|不能|无法|并不')
 FOLLOW_THIS_TURN = ('这次对话我会照这个来。', "I'll go with that in this chat.")
@@ -409,7 +414,8 @@ def _replace_just_saved(text, chinese):
     parts = _SENTENCE_END.split(text)
     def claim(part):
         english = part.replace('’', "'")
-        return bool((_JUST_SAVED_ZH.search(part) and not _NEGATED_ZH.search(part))
+        return bool(_UPDATED_ZH.fullmatch(part) or _UPDATED_EN.fullmatch(english)
+                    or (_JUST_SAVED_ZH.search(part) and not _NEGATED_ZH.search(part))
                     or (_JUST_SAVED_EN.search(english) and not _NEGATED_EN.search(english)))
     if not any(claim(part) for part in parts):
         return text   # nothing to replace: the bytes stay exactly as written
