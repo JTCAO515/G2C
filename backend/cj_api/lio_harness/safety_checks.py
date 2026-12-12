@@ -251,6 +251,58 @@ def _recommendations(sentence, listing, constraints):
     return sentence._replace(recommends=recommends or found, warned=tuple(excluded)), active
 
 
+def _walk_scope(text):
+    """Prepare one offset-preserving reading for action words, headings and activities.
+
+    A requirement can contain a warning word. Mask it only for the action reader.
+    A warning cannot carry an old heading forward. An optional walk can describe
+    a route under that heading. Neither is a recommendation to walk.
+    """
+    from ..lio_safety_recommended import _LIST_ITEM
+    walk = '步行上山'
+    if walk not in text:
+        return text, {}
+    no_need = ('不用', '无需', '无须', '不需要', '不需', '不必')
+    direct = (*no_need, '不能', '禁止', '不可', '不要', '避免', '勿')
+    outer = ('不能', '不得', '不可', '不是', '并非', '不代表', '不等于', '不可能', '没有', *no_need)
+    unavoidable = ('无法避免', '不能避免', '不可避免', '难以避免')
+    chars, omitted = list(text), {}
+    start = text.find(walk)
+    while start >= 0:
+        end = start + len(walk)
+        # Ignore emphasis around an item without moving it or crossing punctuation.
+        left, right = text[:start].rstrip(' *_\t'), text[end:].lstrip(' *_\t')
+        # Both 无法避免步行上山 and 步行上山是不可避免的 describe the same route.
+        after = right.removeprefix('是').lstrip()
+        for word in (*unavoidable, '必不可少'):
+            if after.startswith(word):
+                pos = len(text) - len(after)
+                chars[pos:pos + len(word)] = ' ' * len(word)
+                break
+        prefix = left[:-1] if left.endswith(('避免地', '避免要')) else left
+        prefix = prefix.removesuffix('再').rstrip()
+        negative = next((w for w in (*unavoidable, *direct, '不', '别') if prefix.endswith(w)), None)
+        if negative:
+            before = prefix[:-len(negative)].rstrip(' *_\t')
+            stem = before.removesuffix('说').rstrip()
+            second = next((w for w in outer if stem.endswith(w)), None)
+            marker = _LIST_ITEM.match(prefix)
+            if negative in unavoidable or (second and negative not in ('别', '勿')):
+                pos = len(prefix) - len(negative) if negative in unavoidable else len(stem) - len(second)
+                chars[pos:start] = ' ' * (start - pos)
+            elif (negative in direct or not before or (marker and not before[marker.end():].strip(' *_'))
+                  or before.endswith((',', ';', ':', '、', '(', '建议', '可以', '你', '您', '千万', '请', '最好'))):
+                omitted[start] = 'optional' if negative in no_need else 'warning'
+                # A warning in its own clause qualifies just the walk, not the
+                # surrounding route. Keep ordinary warnings over coordinated items.
+                isolated = before.removesuffix('请').rstrip().endswith((',', ':', '(')) and (
+                    not right or right.startswith((',', ':', ')')))
+                if isolated or (negative == '不必' and (before.endswith('就') or right.startswith('就'))):
+                    chars[len(prefix) - len(negative):len(prefix)] = ' ' * len(negative)
+        start = text.find(walk, end)
+    return ''.join(chars), omitted
+
+
 def _sentences(text, constraints, places):
     """Only a heading opens a list. Each bullet inherits it independently of the other bullets' notes."""
     from ..lio_safety_constraints import normalize
@@ -269,15 +321,20 @@ def _sentences(text, constraints, places):
             # names an ingredient. Check the title before an item's comma-separated aside.
             subject = title.partition('(')[0].partition(',')[0]
             actions = _actions()
-            negative = (_warning_start(subject, actions) < len(subject)
+            subject_scope, omitted = _walk_scope(subject)
+            negative = (_warning_start(subject_scope, actions) < len(subject)
                         or any(_rejects_item(title[i + 1:j - 1], actions) for i, j in _note_spans(title)))
+            # A warning alone cannot inherit the preceding list. A recommended
+            # route or another named item still can, even with a warning aside.
             bullet = (heading and not negative
-                      and (any(constraints.scan_food(subject)) or bool(constraints.scan_activities(subject))
+                      and (any(constraints.scan_food(subject))
+                           or any(omitted.get(hit.start) != 'warning' for hit in constraints.scan_activities(subject))
                            or any(find(name, subject) >= 0 for names, _ in places for name in names)))
-        scoped, ends_with_action = _recommendations(sentence, bullet and heading, constraints)
+        action_text, omitted = _walk_scope(sentence.text)
+        scoped, ends_with_action = _recommendations(sentence._replace(text=action_text), bullet and heading, constraints)
         if not bullet:
             heading = ends_with_action and bool(_HEADING_END.match(plain, sentence.end))
-        yield scoped
+        yield scoped._replace(text=sentence.text), omitted
 
 
 def _items(draft, constraints):
@@ -290,13 +347,13 @@ def _items(draft, constraints):
     told = list(_sentences(draft.text, constraints, places))
     # "not verified" about the food: a sentence's topic words, or the reader's food words in that same clause
     food = [sentence.unverified or any(any(constraints.scan_food(sentence.text[start:end]))
-                                       for start, end in sentence.unverified_clauses) for sentence in told]
+                                       for start, end in sentence.unverified_clauses) for sentence, _ in told]
     items, lead_restaurant, lead_visit = [], False, False
-    for index, sentence in enumerate(told):
+    for index, (sentence, omitted) in enumerate(told):
         if not sentence.recommends:
             continue
         # the reminder may follow in the next sentence ("可以点担担面。菜单上看不出是否含花生，点菜前给店员看询问卡。")
-        following = told[index + 1] if index + 1 < len(told) else None
+        following = told[index + 1][0] if index + 1 < len(told) else None
         checked = asked and (food[index] or (following is not None and food[index + 1]))
         access_said = sentence.access_unverified or (following is not None and following.access_unverified)
         found = []
@@ -330,7 +387,7 @@ def _items(draft, constraints):
         words = tuple(hit for hit in words if not (asked and sentence.reminded(hit.start)) and not absent(sentence.text, hit.start))
         items += [Item('dish', hit.term, checked=checked) for hit in (*dishes, *words) if sentence.counts(hit.start)]
         items += [Item('activity', hit.term) for hit in constraints.scan_activities(sentence.text)
-                  if sentence.counts(hit.start)]
+                  if hit.start not in omitted and sentence.counts(hit.start)]
     return items
 
 

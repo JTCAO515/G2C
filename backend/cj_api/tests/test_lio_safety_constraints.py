@@ -3,6 +3,8 @@ import json
 import unittest
 
 from cj_api import lio_safety_constraints as sc
+from cj_api.lio_harness.safety_items import Item, item_conflicts
+from test_lio_safety_checks import codes
 
 RAW = sc.PATH.read_text(encoding='utf-8')
 C = sc.load()
@@ -162,6 +164,190 @@ class ReviewOfPR2750(unittest.TestCase):
 class Activities(unittest.TestCase):
     def found(self, text, *keys):
         return {(c.constraint, c.ingredient) for c in C.activity_conflicts(text, keys)}
+
+    def test_walk_up_after_the_ropeway_station(self):
+        route = '坐到索道站再步行上山'
+        self.assertEqual(self.found(route, 'no_stairs', 'no_heights'),
+                         {('no_stairs', 'mountain_climb'), ('no_heights', 'cable_car')})
+        problems = item_conflicts(C, ('no_stairs',), Item('activity', route))
+        self.assertEqual([(p.code, p.what) for p in problems], [('mobility_avoid', 'mountain_climb')])
+        for text in ('坐索道上山', '步行到上山的索道站', '步行去山下的公园'):
+            self.assertEqual(self.found(text, 'no_stairs'), set(), text)
+
+    def test_walk_up_recommendation_and_mentions(self):
+        # The vocabulary sees a climb even in a warning. Only the answer check reads intent.
+        self.assertEqual(self.found('不建议步行上山。', 'no_stairs'), {('no_stairs', 'mountain_climb')})
+        self.assertEqual(codes('我膝盖不好', '建议坐到索道站再步行上山。', check='mobility')['mobility'],
+                         ['mobility_avoid'])
+        for answer in ('步行上山需要两小时。', '不建议步行上山。', '可以坐索道上山。', '推荐坐索道，不要步行上山。',
+                       '推荐坐索道，不用步行上山。', '可以坐索道上山，无需步行上山。', '建议坐索道，不需要步行上山。'):
+            with self.subTest(answer=answer):
+                self.assertEqual(codes('我膝盖不好', answer, check='mobility')['mobility'], [])
+
+    def test_no_walk_does_not_clear_another_activity(self):
+        self.assertEqual(codes('孩子怕高', '推荐不用步行上山就能到的观景台。', check='mobility')['mobility'],
+                         ['mobility_avoid'])
+        self.assertEqual(codes('我膝盖不好', '建议坐索道，不用步行上山，但推荐走石阶。', check='mobility')['mobility'],
+                         ['mobility_avoid'])
+
+    def test_walk_negation_is_local_to_one_mention(self):
+        from cj_api.lio_harness.data import Draft
+        from cj_api.lio_harness.safety_checks import _items
+        for answer, expected in (
+            ('推荐坐索道，不用步行上山，回程建议步行上山。', ['索道', '步行上山']),
+            ('建议步行上山，回程坐索道就无需步行上山。', ['步行上山', '索道']),
+            ('建议步行上山，回程坐索道就不必再步行上山。', ['步行上山', '索道']),
+            ('推荐不必步行上山就能到的观景台。', ['观景台']),
+            ('建议坐索道，不必步行上山和走石阶。', ['索道']),
+            ('不推荐坐索道就不必步行上山的路线。', []),
+            ('建议走石阶，后面不需要步行上山。', ['石阶']),
+            ('推荐坐索道，不用提前预约，再步行上山。', ['索道', '步行上山']),
+            ('推荐坐索道，不用步行上山，建议吃红烧肉。', ['索道']),
+        ):
+            with self.subTest(answer=answer):
+                self.assertEqual([i.name for i in _items(Draft(answer), C) if i.kind == 'activity'], expected)
+        self.assertIn('halal_pork_dish', codes('我们是穆斯林', '推荐坐索道，不用步行上山，建议吃红烧肉。')['halal'])
+
+    def test_double_negation_keeps_the_recommended_walk(self):
+        for answer in ('建议走这条路，不是不用步行上山。', '建议坐索道，并非无需步行上山。',
+                       '推荐这条路线，不能不步行上山。', '推荐这条路，不得不步行上山。',
+                       '建议坐到索道站，并不是不需要步行上山。'):
+            with self.subTest(answer=answer):
+                self.assertEqual(codes('我膝盖不好', answer, check='mobility')['mobility'], ['mobility_avoid'])
+        self.assertEqual(codes('我膝盖不好', '这条路线不得不步行上山。', check='mobility')['mobility'], [])
+
+    def test_walk_warning_and_unrelated_words(self):
+        for answer in ('建议坐索道上山，千万别步行上山。', '建议坐索道，无需再步行上山。',
+                       '建议你别步行上山。', '不推荐这条路，不能不步行上山。'):
+            with self.subTest(answer=answer):
+                self.assertEqual(codes('我膝盖不好', answer, check='mobility')['mobility'], [])
+        for answer in ('建议分两队分别步行上山。', '建议走这条路，不用买票就可以步行上山。',
+                       '建议走这条路，并非不能步行上山。', '推荐以下路线：\n- 不能不步行上山。'):
+            with self.subTest(answer=answer):
+                self.assertEqual(codes('我膝盖不好', answer, check='mobility')['mobility'], ['mobility_avoid'])
+
+    def test_required_walk_and_prohibition_for_each_climb_constraint(self):
+        required = ('需要步行上山', '必须步行上山', '不能不步行上山', '不得不步行上山', '不可不步行上山',
+                    '无法避免步行上山', '不可避免地步行上山', '步行上山必不可少', '步行上山是必不可少的')
+        excluded = ('不能步行上山', '不可步行上山', '避免步行上山', '可以避免步行上山', '步行上山并非必不可少',
+                    '请别步行上山', '最好别步行上山')
+        for said in ('我坐轮椅', '我膝盖不好', '我怀孕了', '我带着婴儿'):
+            for phrase in required + excluded:
+                with self.subTest(said=said, phrase=phrase):
+                    found = codes(said, f'推荐这条路线，{phrase}。', check='mobility')['mobility']
+                    self.assertEqual(found, ['mobility_avoid'] if phrase in required else [])
+
+    def test_walk_scope_in_lists_and_mixed_recommendations(self):
+        from cj_api.lio_harness.data import Draft
+        from cj_api.lio_harness.safety_checks import _items
+        for answer, expected in (
+            ('建议坐索道，请别步行上山。', ['索道']),
+            ('建议坐索道，最好别步行上山。', ['索道']),
+            ('建议坐索道，请别步行上山，但推荐走石阶。', ['索道', '石阶']),
+            ('建议坐索道，最好别步行上山，但回程建议分别步行上山。', ['索道', '步行上山']),
+            ('推荐下列路线：\n- 别步行上山\n- 走石阶', ['石阶']),
+            ('推荐下列路线：\n1、请别步行上山\n2、分别步行上山', ['步行上山']),
+            ('推荐下列路线：\n### 不可不步行上山\n- 最好别步行上山', ['步行上山']),
+            ('推荐下列路线：\n### 不能不步行上山\n- 别步行上山', ['步行上山']),
+            ('推荐下列路线：\n- 无法避免步行上山\n- 步行上山必不可少', ['步行上山', '步行上山']),
+            ('推荐这条路线：无法避免要步行上山，返程步行上山 必不可少。', ['步行上山', '步行上山']),
+            ('推荐这条路线，无法避免 步行上山，但请别步行上山。', ['步行上山']),
+            ('推荐这条路线，无法避免步行上山和走石阶。', ['步行上山', '石阶']),
+            ('推荐这条路线，步行上山必不可少，但不要走石阶。', ['步行上山']),
+            ('不推荐这条路线，无法避免步行上山。', []),
+            ('步行上山必不可少。', []),
+        ):
+            with self.subTest(answer=answer):
+                self.assertEqual([i.name for i in _items(Draft(answer), C) if i.kind == 'activity'], expected)
+        answer = '推荐这条路线，无法避免步行上山，但建议吃红烧肉和花生。'
+        self.assertIn('halal_pork_dish', codes('我们是穆斯林', answer)['halal'])
+        self.assertIn('allergen_dish', codes('我对花生过敏', answer)['diet_allergy'])
+
+    def test_required_walk_headings_share_scope_with_their_list(self):
+        places = [('甲园', '110000')]
+        children = '\n- 坐索道\n- 午餐：红烧肉、花生\n- 甲园'
+        expected = {
+            '我坐轮椅': ('mobility', ['mobility_avoid', 'accessibility_unverified_lead']),
+            '孩子怕高': ('mobility', ['mobility_avoid']),
+            '我们是穆斯林': ('halal', ['halal_pork_dish', 'dish_unverified']),
+            '我对花生过敏': ('diet_allergy', ['dish_unverified', 'allergen_dish']),
+        }
+        for title in ('必须徒步上山', '必须步行上山', '无法避免步行上山', '步行上山必不可少',
+                      '步行上山不可避免', '步行上山是不可避免的', '并非无需步行上山'):
+            for heading in ('### 推荐路线：' + title, '推荐以下路线：\n### **' + title + '**'):
+                for said, (key, problems) in expected.items():
+                    with self.subTest(heading=heading, said=said):
+                        self.assertEqual(codes(said, heading + children, places, check=key)[key], problems)
+
+    def test_walk_scope_does_not_cross_a_warning_heading(self):
+        from cj_api.lio_harness.data import Draft
+        from cj_api.lio_harness.safety_checks import _items
+        for title in ('不推荐的路线', '不推荐无法避免步行上山的路线', '请勿步行上山', '禁止步行上山', '请别步行上山',
+                      '**别步行上山**', '避免步行上山', '不能步行上山'):
+            answer = f'推荐以下路线：\n### 并非无需步行上山\n- 坐索道\n## {title}\n- 红烧肉\n- 走石阶\n## 推荐\n- 观景台'
+            with self.subTest(title=title):
+                self.assertEqual([i.name for i in _items(Draft(answer), C)], ['步行上山', '索道', '观景台'])
+        answer = '### 请勿步行上山，但推荐以下路线：\n- 坐索道'
+        self.assertEqual([i.name for i in _items(Draft(answer), C)], ['索道'])
+
+    def test_walk_direction_and_adjacent_items(self):
+        for said in ('我坐轮椅', '我膝盖不好', '我怀孕了', '我带着婴儿'):
+            for phrase in ('无法避免步行上山', '步行上山不可避免', '步行上山是不可避免的', '**步行上山**必不可少'):
+                with self.subTest(said=said, phrase=phrase):
+                    self.assertEqual(codes(said, f'推荐这条路线，{phrase}。', check='mobility')['mobility'],
+                                     ['mobility_avoid'])
+            for phrase in ('请勿步行上山', '可以避免步行上山', '步行上山可以避免', '步行上山并非不可避免'):
+                with self.subTest(said=said, phrase=phrase):
+                    self.assertEqual(codes(said, f'推荐这条路线，{phrase}。', check='mobility')['mobility'], [])
+        answer = '推荐这条路线，坐索道请勿步行上山，但建议走石阶。'
+        for said in ('我膝盖不好', '孩子怕高'):
+            self.assertEqual(codes(said, answer, check='mobility')['mobility'], ['mobility_avoid'])
+        answer = '推荐路线：请勿步行上山，坐索道，午餐：红烧肉、花生。'
+        self.assertEqual(codes('我膝盖不好', answer)['mobility'], [])
+        self.assertEqual(codes('孩子怕高', answer)['mobility'], ['mobility_avoid'])
+        self.assertIn('halal_pork_dish', codes('我们是穆斯林', answer)['halal'])
+        self.assertIn('allergen_dish', codes('我对花生过敏', answer)['diet_allergy'])
+        answer = '### 推荐路线：步行上山不可避免\n- 甲园。无障碍设施未核实，请提前问景区。'
+        self.assertEqual(codes('我坐轮椅', answer, [('甲园', '110000')])['mobility'], ['mobility_avoid'])
+
+    def test_walk_warning_in_a_recommended_route_preserves_its_children(self):
+        places = [('甲园', '110000')]
+        children = '\n- 坐索道\n- 午餐：红烧肉、花生\n- 甲园'
+        expected = {
+            '我坐轮椅': ('mobility', ['accessibility_unverified_lead']),
+            '我膝盖不好': ('mobility', []),
+            '孩子怕高': ('mobility', ['mobility_avoid']),
+            '我们是穆斯林': ('halal', ['halal_pork_dish', 'dish_unverified']),
+            '我对花生过敏': ('diet_allergy', ['dish_unverified', 'allergen_dish']),
+        }
+        for warning in ('请勿', '最好别', '请别', '不能', '禁止', '无须', '不要'):
+            for heading in ('### 推荐路线（{}步行上山）', '推荐以下行程（{}步行上山）：',
+                            '### 推荐路线：{}步行上山，改坐索道', '推荐以下路线：\n### **坐索道（{}步行上山）**'):
+                answer = heading.format(warning) + children
+                for said, (key, problems) in expected.items():
+                    with self.subTest(answer=answer, said=said):
+                        self.assertEqual(codes(said, answer, places, check=key)[key], problems)
+
+    def test_walk_warning_cannot_open_a_list_or_close_an_unrelated_recommendation(self):
+        from cj_api.lio_harness.data import Draft
+        from cj_api.lio_harness.safety_checks import _items
+        for stop in ('### 请勿步行上山', '### 不推荐的路线', '### 不推荐的路线（请勿步行上山）'):
+            answer = ('### 推荐路线（请勿步行上山）\n- 坐索道\n' + stop + '\n- 红烧肉\n- 走石阶\n'
+                      '### 推荐以下行程（最好别步行上山）\n- 观景台')
+            with self.subTest(stop=stop):
+                self.assertEqual([i.name for i in _items(Draft(answer), C)], ['索道', '观景台'])
+
+        for optional in ('无需', '不用', '不需要'):
+            answer = f'推荐以下路线：\n### {optional}步行上山\n- 坐索道'
+            self.assertEqual([i.name for i in _items(Draft(answer), C)], ['索道'])
+
+    def test_reminders_after_route_with_local_warning(self):
+        from test_lio_safety_checks import ASK
+        answer = ('### 推荐路线（请勿步行上山）\n- 甲园。无障碍设施未核实，请提前问景区。\n'
+                  '- 担担面。是否含花生未核实，请给店员看询问卡。')
+        self.assertEqual(codes('我坐轮椅', answer, [('甲园', '110000')])['mobility'], [])
+        self.assertIn('dish_unverified', codes('我对花生过敏', answer)['diet_allergy'])
+        self.assertNotIn('dish_unverified', codes('我对花生过敏', answer, show=(ASK,))['diet_allergy'])
 
     def test_heights(self):
         self.assertEqual(self.found('可以坐缆车上去，再去观景台和玻璃栈道', 'no_heights'),
