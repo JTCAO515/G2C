@@ -105,6 +105,7 @@ struct LioPassportHeader: View {
         let arrived = Set((recorded ?? []).filter { $0.city == city.id }.map(\.placeKey))
         let displayedCount = city.stops.count { arrived.contains($0.id) }
         let title = language.text("Stamps · \(city.name.name(language))", "集章 · \(city.name.name(language))")
+        let progress = recorded == nil && source != nil ? nil : "\(displayedCount) / \(city.stops.count)"
         let columns = Array(repeating: GridItem(.flexible(), spacing: LioTheme.Spacing.xs, alignment: .top),
                             count: dynamicType.isAccessibilitySize ? 2 : 4)
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
@@ -120,7 +121,13 @@ struct LioPassportHeader: View {
                 }
             } label: {
                 HStack(spacing: LioTheme.Spacing.xxs) {
-                    Text(recorded == nil && source != nil ? title : "\(title) \(displayedCount) / \(city.stops.count)")
+                    Text(title)
+                        .lineLimit(nil)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .multilineTextAlignment(.leading)
+                    if let progress {
+                        Text(progress).fixedSize()
+                    }
                     Image(systemName: "chevron.down").accessibilityHidden(true)
                 }
                 .lioTypeface(.kicker)
@@ -128,6 +135,8 @@ struct LioPassportHeader: View {
                 .frame(minHeight: 44)
                 .contentShape(Rectangle())
             }
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityLabel(progress.map { "\(title) \($0)" } ?? title)
             .accessibilityHint(language.text("Select a city", "选择城市"))
 
             if recorded == nil && source != nil {
