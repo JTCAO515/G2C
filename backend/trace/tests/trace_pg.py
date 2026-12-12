@@ -54,6 +54,49 @@ def binding(scope, run):
     return SimpleNamespace(scope=scope, run_id=run, conversation_id=CHAT[scope], message_id='msg-' + run)
 
 
+def check_turn_usage(owner, runtime, sink):
+    """#2687: the operator may use a complete note once, never a partial sum or a guessed zero."""
+    turn = binding(ALICE, 'run-a2')
+
+    def totals():
+        sink.drain()
+        with owner() as conn, view.reader(conn) as cursor:
+            row, = view.runs(cursor)
+            return row['input_tokens'], row['output_tokens'], row['cached_tokens']
+
+    for index in range(2):
+        call = cj_trace.begin(turn, kind='model', name='model.tool_turn', raw=b'{}', attempt_id=f'a{index}')
+        list(cj_trace.observe(call, iter(['ok'])))
+    assert totals() == (None, None, None)
+    note = dict(calls=[dict(kind='model', key='model.tool_turn.0', prompt_tokens=100, completion_tokens=20,
+                            cache_hit_tokens=0), dict(kind='tool'),
+                       dict(kind='model', key='model.tool_turn.1', prompt_tokens=150, completion_tokens=12,
+                            cache_hit_tokens=64)])
+    cj_trace.record(turn, 'note', 'harness.turn', input=note)
+    assert totals() == (250, 32, 64)
+    cj_trace.record(turn, 'note', 'harness.turn', input=note)
+    assert totals() == (None, None, None)  # ambiguous: two notes for one RUN
+    call = cj_trace.begin(turn, kind='model', name='model.tool_turn', raw=b'{}', attempt_id='a2')
+    cj_trace.attach_usage(call, input_tokens=30, output_tokens=10, cached_tokens=0)
+    list(cj_trace.observe(call, iter(['ok'])))
+    assert totals() == (None, None, None)  # only one of three model rows reports usage
+
+    # Clear this synthetic RUN's trace using the ordinary runtime erasure path. Its old notes must stay hidden.
+    with runtime() as conn, conn.transaction():
+        bound(conn, ALICE)
+        cj_trace.erase_scope(conn.cursor())
+    call = cj_trace.begin(turn, kind='model', name='model.tool_turn', raw=b'{}', attempt_id='a3')
+    cj_trace.attach_usage(call, input_tokens=100, output_tokens=0)
+    list(cj_trace.observe(call, iter(['ok'])))
+    cj_trace.record(turn, 'note', 'harness.turn', input=dict(calls=note['calls'][:1]))
+    assert totals() == (100, 0, None)  # authoritative columns, no addition of the note or invented cache hit
+    with owner() as conn:
+        out = io.StringIO()
+        view.cli(conn, ['runs'], out=out)
+        assert 'tokens_in=100 out=0' in out.getvalue() and 'cached=' not in out.getvalue()
+    print('PASS RUN totals: tool excluded, duplicate notes and partial usage unknown, columns first, zero preserved')
+
+
 def main(config, conninfo):
     owner = lambda: psycopg.connect(**config, autocommit=True)
     runtime = lambda: psycopg.connect(**dict(config, user='cj_m1_runtime'), autocommit=True)
@@ -235,6 +278,7 @@ def main(config, conninfo):
     assert sink.failed == 1
     cj_trace.record(binding(ALICE, 'run-a2'), 'note', 'harness.context', input={})
     sink.drain()
+    check_turn_usage(owner, runtime, sink)
     migrations = migrate.load()
     with owner() as conn:
         try:
