@@ -126,6 +126,28 @@ class CompleteGraphPreflight(unittest.TestCase):
             with self.subTest(description=description), self.assertRaises(InvalidInput):
                 fixed_day_map(fields, 14, None)
 
+    def test_shared_day_units_keep_both_endpoints_and_choices_stay_unresolved(self):
+        item = fixed()
+        fields = {'fixed_items': [item]}
+        for description, expected in (
+            ('第一至第十一天我9:00–10:00要在酒店集合', (1, 11)),
+            ('第1至11天住这家酒店', (1, 11)),
+            ('第一天到第十一天住这家酒店', (1, 11)),
+            ('Hotel stay day 1 through 3', (1, 3)),
+            ('Day 1 - 09:00 hotel meetup', (1, 1)),
+            ('第十一天在酒店集合', (11, 11)),
+        ):
+            item['description'] = description
+            with self.subTest(description=description):
+                self.assertEqual(fixed_day_map(fields, 14, None), {item['item_id']: expected})
+        for description in ('第一至第十一天', '第十一天或第十二日', '第十一天或十二天',
+                            '第一或第三天', '第十一至第一天', 'day 1 through 30', 'day 1 or 3',
+                            '第十一天或第十二', '第1天至11', 'day 1 through 3 or 4', '1 through day 3'):
+            item['description'] = description
+            count = 10 if description == '第一至第十一天' else 14
+            with self.subTest(description=description), self.assertRaises(InvalidInput):
+                fixed_day_map(fields, count, None)
+
     def test_fixed_day_mapping_has_no_day_one_date_or_out_of_window_fallback(self):
         item=fixed();self.assertEqual(fixed_day_map({'fixed_items':[item]},3,None),{item['item_id']:(2,2)})
         item['description']='固定集合'

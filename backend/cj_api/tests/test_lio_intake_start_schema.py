@@ -71,6 +71,57 @@ class StartSchema(unittest.TestCase):
                 self.assertTrue(fixed['locked']['value'])
                 self.assertFalse(any('几个人' in text or '哪天开始' in text for kind,text in events if kind=='text_delta'))
 
+    def test_fixed_appointment_cannot_save_only_one_end_of_a_range_or_choice(self):
+        for locale, expression, proposed, should_save in (
+            ('zh', '第一至第十一天', '2026-11-23', False),
+            ('zh', '第一至第十一天', '2026-11-13', False),
+            ('zh', '第一天到第十一天', '2026-11-23', False),
+            ('zh', '第十一天或第十二日', '2026-11-23', False),
+            ('zh', '第十一天或第十一天', '2026-11-23', False),
+            ('en', 'day 1 through 3', '2026-11-13', False),
+            ('en', 'day 1 or 3', '2026-11-13', False),
+            ('en', '1 through day 3', '2026-11-15', False),
+            ('zh', '第十一天或第十二', '2026-11-23', False),
+            ('zh', '第十一天', '2026-11-23', True),
+            ('en', 'day 1', '2026-11-13', True),
+            ('en', 'Day 1 - 09:00', '2026-11-13', True),
+        ):
+            with self.subTest(expression=expression, proposed=proposed):
+                value, turns = sample(locale)
+                duration = '14天' if locale == 'zh' else '14-day'
+                source, = value['field_sources']['duration_days']
+                turns[0].text = turns[0].text.replace(source['quote'], duration)
+                value['city']['quote'] = turns[0].text
+                source['quote'] = duration
+                value['duration_days'] = 14
+                item, = value['extraction']['fields']['fixed_items']
+                marker = '第一天' if locale == 'zh' else 'day 1'
+                ref = item['source_ref']
+                original = ref['quote']
+                if expression == 'Day 1 - 09:00':
+                    ref['quote'] = 'On Day 1 - 09:00–10:00 I have a fixed hotel meetup; keep it unchanged'
+                else:
+                    ref['quote'] = original.replace(marker, expression)
+                turns[1].text = turns[1].text.replace(original, ref['quote'])
+                for edge in ('start', 'end'):
+                    item[edge]['date']['value'] = proposed
+                intake = checked(value, turns)
+                fields = prepared(intake, turns)
+                execution = fixtures.NationalExecution()
+                legacy = execution.envelope(turns[-1].text, start=None, party=None)
+                published, events, _, _ = execution.run_intake(
+                    legacy, turns=turns, previous=dict(authority='plan', status='needs_details'),
+                    model_output=value, locale=locale)
+                self.assertEqual(len(published), int(should_save))
+                self.assertEqual(fixed_sources_complete(intake, fields, turns, CITY), should_save)
+                if should_save:
+                    saved, = published[0][3].fields['fixed_items']
+                    self.assertTrue(saved['locked']['value'])
+                    self.assertEqual([saved[e]['date']['value'] for e in ('start', 'end')], [proposed, proposed])
+                else:
+                    answer = ''.join(text for kind, text in events if kind == 'text_delta')
+                    self.assertIn('哪天' if locale == 'zh' else 'which day', answer)
+
     def test_person_answer_then_fixed_source_and_missing_timezone_compile_without_invention(self):
         for locale in ('zh','en'):
             value,turns=sample(locale,True);intake=checked(value,turns);fields=prepared(intake,turns)
