@@ -39,6 +39,7 @@ from zoneinfo import ZoneInfo
 from . import lio_harness_tools
 from .lio_hotel_search import TRIP_CITIES
 from .lio_positive_trip import known_city_term
+from .lio_planning_grounding import NEGATED
 from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled, tools
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
@@ -139,15 +140,18 @@ def _weather_query(text):
         return False, None
     if match is None:
         return True, None
-    key = match[0]
+    return True, _lookup_term(match[0])
+
+
+def _lookup_term(key):
     name = _ALIASES.get(key, key)
     if key != name and not known_city_term(key):
         # Outside the established canonical trip aliases, let the resolver see the pinyin
         # (Suzhou can mean 苏州 or 宿州). Conventional spellings like Harbin use the bilingual table.
         from .lio_city import forms
         if key in forms(name, 'city'):
-            return True, TRIP_CITIES[name][0]
-    return True, name
+            return TRIP_CITIES[name][0]
+    return name
 
 
 def _fold(text):
@@ -159,30 +163,74 @@ def _followup(text):
             or text in ('明天', '后天', 'tomorrow', 'and tomorrow', 'and tonight', 'and today'))
 
 
-def _destination(run, text, state):
-    folded = _fold(text)
-    weather = _WEATHER.search(folded)
-    if not weather and not _followup(folded):
-        # A language or payment question is not permission to look up the previous destination.
-        return city_term((text,))
-    understood, term = _weather_query(folded)
-    if not understood:
-        return None
-    if weather and term:
-        return term
+# A reference to the ongoing conversation or the same place can carry context for
+# a recap or a local search, without making it a weather destination.
+_CONTEXT = re.compile(r"这(?:次|段|个)(?:对话|聊天)|前面|刚才|之前说|那边|那里|那儿|附近|当地|"
+                      r"\b(?:(?:our|this|the previous) (?:chat|conversation|discussion)|earlier|"
+                      r"nearby|around here|there|that city|same place)\b")
 
+
+def _prior_turns(run, state):
     # Only the masked traveler text of this stretch, never replies, summaries or originals behind a mask.
-    # Don't reach across a gap left by erasure to find an older weather question.
+    # Don't reach across a gap left by erasure to find an older city.
     turns = [turn.text for turn in state.history if turn.role == 'traveler']
     seq = run.binding.message_sequence
     for prior, ref in zip(reversed(turns), reversed(run.refs[:len(turns)]), strict=True):
         seq -= 1
         if (ref['conversation_id'], ref['generation'], ref['sequence']) != (
                 run.binding.conversation_id, run.binding.generation, seq):
-            return None
+            yield None
+            return
         previous = _fold(prior)
         if previous in ('thanks', 'thank you', '谢谢', '好的', 'see you there'):
             continue
+        yield previous
+
+
+def _place_term(text):
+    """A single affirmative mention in a general question or a referenced earlier turn."""
+    name = city_term((text,))
+    if name is None or NEGATED.search(text) or re.search('不在|不是|不去|并非', text):
+        return None
+    mentions = _CITY.findall(text)
+    if len(mentions) != 1 or _ALIASES.get(mentions[0], mentions[0]) != name:
+        return None
+    return _lookup_term(mentions[0])
+
+
+def _place_destination(run, text, state, intent):
+    """Keep place context independent of weather eligibility, including follow-ups ending in 呢."""
+    folded = _fold(text)
+    if intent == 'weather' or (intent == 'general' and _WEATHER.search(folded)):
+        return None
+    if _CITY.search(folded):
+        return _place_term(folded) if intent == 'general' else city_term((text,))
+    if not _CONTEXT.search(folded):
+        return None
+    for previous in _prior_turns(run, state):
+        if previous is None:
+            return None
+        if _CITY.search(previous):
+            return _place_term(previous)
+        if not _CONTEXT.search(previous):
+            return None
+    return state.city.name if state.city is not None else None
+
+
+def _weather_destination(run, text, state):
+    folded = _fold(text)
+    weather = _WEATHER.search(folded)
+    if not weather and not _followup(folded):
+        return None
+    understood, term = _weather_query(folded)
+    if not understood:
+        return None
+    if weather and term:
+        return term
+
+    for previous in _prior_turns(run, state):
+        if previous is None:
+            return None
         valid, place = _weather_query(previous)
         if not valid:
             return None
@@ -273,14 +321,18 @@ class WorkerTools:
     """ToolPort over the registered tool operations: the tools and their checks are lio_harness.tools, the run is
     lio_harness_tools."""
 
-    def __init__(self, run, city, chinese):
+    def __init__(self, run, city, chinese, *, place_only=False):
         self.run, self.city, self.chinese = run, city, chinese
+        self.weather_city = None if place_only else city
 
     def definitions(self):
         return tools.TOOLS
 
-    def _context(self, request=None, state=None):
-        return ToolContext(self.run, city=self.city, chinese=self.chinese, request=request, state=state)
+    def _context(self, name, request=None, state=None):
+        # The same binding for deduplication, first dispatch and retries, including general intent.
+        # With no weather city the existing tool port refuses before any meter or provider call.
+        city = self.weather_city if name == 'weather' else self.city
+        return ToolContext(self.run, city=city, chinese=self.chinese, request=request, state=state)
 
     def query(self, call):
         """What the call asks once normalised as `lio_harness_tools.call` runs it (#2814 review R-4): two calls that
@@ -293,14 +345,14 @@ class WorkerTools:
             return query_of(call)
         if isinstance(parsed, ToolResult):
             return query_of(call)
-        normalised = lio_harness_tools.query(call.name, parsed, self._context())
+        normalised = lio_harness_tools.query(call.name, parsed, self._context(call.name))
         return query_of(call) if normalised is None else normalised
 
     def call(self, call, request, state):
         parsed = tools.parse(call)
         if isinstance(parsed, ToolResult):
             return parsed
-        return lio_harness_tools.call(call.name, parsed, self._context(request, state))
+        return lio_harness_tools.call(call.name, parsed, self._context(call.name, request, state))
 
 
 # The turn being loaded, for `memory_masker` (HarnessState calls it with the database, the scope and the turns only):
@@ -586,11 +638,15 @@ class HarnessDispatch:
         if channel == 'legacy' or channel == 'program' and route.intent.key not in programs:
             self._log(binding, 'declined:' + ('legacy_intent' if channel == 'legacy' else 'no_program'), route.intent.key)
             return None
-        city = self._city(run, request, state) if channel in ('model', 'fixed') else None
+        city = weather_term = None
+        if channel in ('model', 'fixed'):
+            weather_term = _weather_destination(run, request.text, state)
+            term = weather_term or _place_destination(run, request.text, state, route.intent.key)
+            city = self._city(run, term)
         # Only a city the registered lookup confirmed in this RUN counts: the tools are given that one, or none.
         state = replace(state, city=None if city is None else City(city.name, city.adcode))
         ports = Ports(state=_Loaded(state, inner), model=WorkerModel(run, profile),
-                      tools=WorkerTools(run, city, original.locale == 'zh'),
+                      tools=WorkerTools(run, city, original.locale == 'zh', place_only=weather_term is None),
                       trace=self._trace if self._trace is not None else TraceStore(binding),
                       programs=self._programs, memory_intent=self._memory_intent, shows_cards=True)
         result = handle_turn(request, ports)
@@ -655,11 +711,10 @@ class HarnessDispatch:
         except Exception as error:
             _audit.info('LIO_CONTEXT_GIVEN_UNAVAILABLE run_id=%s error=%s', run.binding.run_id, type(error).__name__)
 
-    def _city(self, run, request, state):
+    def _city(self, run, term):
         """Only a single candidate confirmed by the registered lookup may reach the tools."""
         from cj_agent.provider import ProviderFailed, ProviderUnknown
         from .lio_city import CityReference
-        term = _destination(run, request.text, state)
         if term is None:
             return None
         run.begun += 1

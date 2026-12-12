@@ -23,6 +23,8 @@ CASES = (
     ('天津和北京天气', None), ('Weather in Suzhou?', None),
     ('天气怎么样，潮州？', None), ('Will it rain in Atlantis?', None),
     ('明天Tianjin天气', '120000'), ('Weather in 三亚?', '460200'),
+    ('我不在北京，天津明天有雨吗？', None), ('我不在北京，天津明天下雨吗？', None),
+    ('Will it be sunny in Suzhou?', None),  # same ambiguity as Weather in Suzhou, above
 )
 SUBJECTS = [f'm4-synthetic-city-{i}' for i in range(len(CASES) * 2)]
 

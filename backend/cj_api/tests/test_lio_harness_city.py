@@ -40,6 +40,8 @@ def exercise(text, history, *, previous=None, failure=None, fenced=(), mask=None
 class CityBinding(unittest.TestCase):
     def test_no_guess_from_unknown_mixed_or_unrelated_text(self):
         for text in [
+            '我不在北京，明天有雨吗？', 'I am not in Beijing. Is it sunny?',
+            '我不在北京，天津明天有雨吗？', '我不在北京，天津明天下雨吗？',
             'Weather in Foshan?', '潮州天气', '南京路会下雨吗', 'Is it cold on Nanjing Road?',
             '我不在北京，明天下雨吗', '上海和天津谁更冷', 'Compare the weather in Beijing and Tianjin',
             'Will it rain in Shanghai or Haikou?', '北京和潮州天气', 'Will it rain in Shenzhen or Foshan?',
@@ -53,6 +55,31 @@ class CityBinding(unittest.TestCase):
             with self.subTest(text=text):
                 assert exercise(text, ['我在北京'], previous=BEIJING, blocked=loop.NOT_FOR_THIS) == ([], [])
 
+    def test_place_search_keeps_its_own_city_on_non_weather_followups(self):
+        for question in ('上海有什么好吃的呢？', 'What about restaurants in Shanghai?',
+                         '那附近有什么好吃的呢？', 'Any restaurants nearby?'):
+            with self.subTest(question=question):
+                place = dict(query={}, outcome='found', places=[], routes=[], source=None)
+                worker = Worker([[call('place_search', tools.EXAMPLES['place_search'])], 'Here are the results.'],
+                                tools_table={'tool.place': place})
+                worker.tools.resolve_city = Mock(side_effect=resolve)
+                history = ['I am in Beijing', 'Now in Shanghai'] if '附近' in question or 'nearby' in question else ['北京']
+                run(question, worker, Legacy(texts=history), locale='en' if question.isascii() else 'zh')
+                worker.tools.resolve_city.assert_called_once()
+                assert worker.tools.resolve_city.call_args.args[2]['query'] == '上海'
+                assert [args[2].adcode for _, reg, args in worker.operations if reg == 'tool.place'] == ['310000']
+
+    def test_general_turn_cannot_spend_a_place_binding_on_weather(self):
+        for question in ('Tell me about Shanghai.', 'Can you recap our conversation?', '回顾一下刚才说的内容'):
+            with self.subTest(question=question):
+                worker = Worker([[call('weather', tools.EXAMPLES['weather'])], 'Please confirm the city.'])
+                worker.tools.resolve_city = Mock(side_effect=resolve)
+                run(question, worker, Legacy(texts=['We will arrive in Shanghai.']))
+                worker.tools.resolve_city.assert_called_once()
+                assert '310000' in worker.operations[0][2].messages[-1]['content']
+                assert [reg for _, reg, _ in worker.operations] == ['model.tool_turn', 'model.tool_turn']
+                assert worker.operations[-1][2].messages[-1]['content'] == tools.needs_city('weather')
+
     def test_only_visible_unambiguous_weather_destination(self):
         for text, history, queries, codes in [
             ('明天会下雨吗', ['我上周在北京'], ['北京'], ['110000']),
@@ -61,6 +88,8 @@ class CityBinding(unittest.TestCase):
             ('上海呢？', ['北京天气'], ['上海'], ['310000']),
             ('明天呢？', ['北京天气', '上海呢？'], ['上海'], ['310000']),
             ('明天呢？', ['北京天气', '明天呢？', '后天呢？'], ['北京'], ['110000']),
+            ('Will it be sunny in Suzhou?', ['I am in Beijing'], ['Suzhou'], []),
+            ('Weather in Suzhou?', ['I am in Beijing'], ['Suzhou'], []),
             ('How about Suzhou?', ['Weather in Beijing?'], ['Suzhou'], []),
             ('天气怎么样？', ['我在北京', '我改去潮州'], [], []),
             ('Weather tomorrow?', ['I was in Beijing', 'How about Atlantis?'], [], []),
