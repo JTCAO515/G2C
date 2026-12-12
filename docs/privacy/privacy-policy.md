@@ -20,8 +20,8 @@
 锚点按生成器写法写在对应行的行尾（生成器只给英文版写 id，所以第 12 节中英两条都写）：recipients（第 5 节，避免生成器按节号默认给第 5 节 cross-border）、cross-border（第 6 节）、in-person-services、website-requests、trip-sync（第 12 节）。
 -->
 
-- 版本：1.6　生效日期：【待定：开放当天填写】
-- Version: 1.6　Effective date: [Pending: the day open registration starts]
+- 版本：1.6　生效日期：2026 年 12 月 13 日
+- Version: 1.6　Effective date: 13 December 2026
 - 中英文如有不一致，以中文版为准。/ If the Chinese and English versions differ, the Chinese version prevails.
 
 ## 1. 我们是谁 / Who we are
@@ -35,7 +35,7 @@ Go2China ("we") is a local assistant that helps foreigners get things done in Ch
 本政策适用于 Go2China iOS App 和官网 go2china.space。
 
 - App 目前通过 Apple TestFlight 提供，还没有在 App Store 上架。
-- 内测期到 2026 年 12 月 31 日（北京时间）。这期间，用 Apple、Google、邮箱验证码或邮箱密码注册的用户都可以使用，不需要邀请码；名额有限，名额用完时暂时无法注册。位置、记忆建议、问题反馈等功能是否可用，仍按本政策各节所说的开关和同意决定。
+- 内测期到 2026 年 12 月 31 日（北京时间）。内测期间分批开放，注册资格和名额以登录页及服务端实际开放情况为准。位置、记忆建议、问题反馈等功能是否可用，仍按本政策各节所说的开关和同意决定。
 - 内测期结束后停止新注册；已注册账号可以继续登录使用，最晚到 2027 年 2 月 1 日 0 点（北京时间）。是否删除账号及其数据，由我们另行决定，删除前会通知你（见第 7 节）；账号停用后，你仍可以发邮件到 hello@go2china.space 要求删除。
 - 官网目前提供产品介绍、「抢先体验」申请表和网页聊天（`go2china.space/chat`）。
 - 你通过我们跳转到第三方平台（例如滴滴、Trip.com、Klook、12306、景点官网）后，由该平台按其隐私政策处理你的信息。
@@ -43,7 +43,7 @@ Go2China ("we") is a local assistant that helps foreigners get things done in Ch
 This policy covers the Go2China iOS app and the website go2china.space.
 
 - The app is currently offered through Apple TestFlight. It is not yet on the App Store.
-- The beta runs until 31 December 2026 (Beijing time). During the beta, anyone who registers with Apple, Google, an email code or an email and password can use it, without an invite code. Places are limited; when they run out, registration is temporarily unavailable. Whether features such as location, memory suggestions and in-app feedback are available still depends on the switches and consents described in this policy.
+- The beta runs until 31 December 2026 (Beijing time). Access to the beta is being rolled out in phases. Registration eligibility and available places depend on what the sign-in page shows and what the server currently allows. Whether features such as location, memory suggestions and in-app feedback are available still depends on the switches and consents described in this policy.
 - When the beta ends, no new accounts can be registered; accounts already registered can still be used to sign in, at the latest until 00:00 on 1 February 2027 (Beijing time). Whether accounts and their data will be deleted will be decided separately, and we will notify you before deleting anything (see section 7); after an account stops working you can still email hello@go2china.space to ask us to delete it.
 - The website currently offers product information, an early access application form and web chat (go2china.space/chat).
 - When we send you to a third-party platform (for example DiDi, Trip.com, Klook, 12306 or an attraction's official site), that platform handles your information under its own privacy policy.
