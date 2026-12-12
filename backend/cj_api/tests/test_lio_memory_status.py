@@ -10,6 +10,7 @@ import unittest
 from unittest import mock
 
 from cj_agent.worker import RunWorker
+from cj_api.lio_dialogue_routes import _message
 from cj_message import lio_plan_memory as pm
 from cj_message.lio_context import FOLLOW_THIS_TURN, display_answer
 from cj_run.core import Binding
@@ -135,6 +136,19 @@ class Unavailable(Env):
         self.assertIsNone(self.status([], unavailable=True, allowed=None))
         self.assertEqual(self.status([], unavailable='yes'), 'empty')   # only True counts
 
+    def test_unreadable_memory_with_access_is_not_an_empty_list(self):
+        os.environ.update(CJ_LIO_MEMORY_STATUS='on', CJ_LIO_MEMORY_GUARD='on', CJ_LIO_MEMORY_CONSENT_REQUIRED='1')
+        question = dict(role='user', content='What is saved?')
+        for data in ('{not json', '{}', '{"items":{}}', '{"items":[null]}', '{"items":[{"text":42}]}'):
+            with self.subTest(data=data):
+                messages = [dict(role='user', content=pm.MEMORY_PREFIX + data), question]
+                worker = SimpleNamespace(lio_memory=granted(True))
+                self.assertEqual(pm.answer_guarded(worker, BINDING, messages), ([question], False, 'unavailable'))
+                worker.lio_memory = granted(False)
+                self.assertEqual(pm.answer_guarded(worker, BINDING, messages), ([question], False, 'not_granted'))
+                worker.lio_memory = granted(None)
+                self.assertEqual(pm.answer_guarded(worker, BINDING, messages), ([question], False, None))
+
     def test_the_unavailable_prompt_never_says_nothing_is_saved(self):
         text = pm.status_prompt('unavailable')
         self.assertTrue(text.startswith(' Memory status: on, but'))
@@ -188,6 +202,21 @@ class JustSaved(Env):
         self.assertEqual(display_answer("Got it, I've saved that as a preference.", 'en'), FOLLOW_THIS_TURN[1])
         for text in ('好的，我已经帮你保存到偏好里。', '我已为你记到偏好里了。', '我刚把慢节奏存进你的偏好。', '帮你加到偏好了。'):
             with self.subTest(text=text):self.assertEqual(display_answer(text, 'zh'), FOLLOW_THIS_TURN[0])
+
+    def test_timeline_keeps_a_readback_but_replaces_a_new_claim_with_a_candidate_present(self):
+        os.environ['CJ_LIO_MEMORY_STATUS'] = 'on'
+        for locale, question, saved, claim, neutral in (
+            ('en', 'I enjoy museums.', 'Your only saved preference is luxury hotels. ',
+             '"likes museums" is now on your saved preferences.', FOLLOW_THIS_TURN[1]),
+            ('zh', '我喜欢博物馆。', '目前已保存的偏好只有豪华酒店。', '我已经把博物馆加到你的偏好里。', FOLLOW_THIS_TURN[0]),
+        ):
+            with self.subTest(locale=locale):
+                item = SimpleNamespace(message_id='m1', text=question, locale=locale)
+                state = SimpleNamespace(status='completed', text=saved + claim, effects=(), draft_outcome=None)
+                candidate = dict(tags=[dict(text=question)])
+                row = _message(item, state, memory=candidate)
+                self.assertEqual(row['answer'], saved + neutral)
+                self.assertEqual(row['memory'], candidate)
 
     def test_on_readbacks_and_trip_saves_are_kept(self):
         os.environ['CJ_LIO_MEMORY_STATUS'] = 'on'

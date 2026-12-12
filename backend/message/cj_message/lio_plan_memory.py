@@ -114,8 +114,10 @@ STATUS_PROMPTS = {
                    'saved, say that you cannot check them right now (暂时无法查看已保存的偏好); never say that nothing '
                    'is saved.',
 }
-STATUS_RULE = (' A preference the traveler states in this conversation is not saved by your reply: never say it is saved, '
-               'added to their preferences or remembered for later; say you will follow it in this conversation.')
+STATUS_RULE = (' Your reply cannot save preferences. A request or a suggestion to remember something is not proof of '
+               'a save. For an unlisted preference, never say it is saved, added or remembered for later, even in '
+               'passive wording. Say “I’ll go with that in this chat” or “这次对话我会照这个来”. '
+               'Describe a listed preference as already on file, never as just saved by you.')
 
 
 def status_enabled():
@@ -130,22 +132,20 @@ def status_prompt(status):
     return STATUS_PROMPTS[status] + STATUS_RULE if status in STATUS_PROMPTS else ''
 
 
-def _listed(messages):
-    """True/False whether the memory message lists an item; None when it cannot be read (no status is then given)."""
-    found = False
+def _unreadable(messages):
+    """Check the original data when the guard left nothing to list. A dropped packet need not mean an empty list."""
     for message in messages:
         if not _is_memory(message):
             continue
         if type(message['content']) is not str:
-            return None
+            return True
         try:
             items = json.loads(message['content'][len(MEMORY_PREFIX):])['items']
-        except Exception:
-            return None
-        if type(items) is not list:
-            return None
-        found = found or bool(items)
-    return found
+        except (ValueError, KeyError, TypeError, RecursionError):
+            return True
+        if type(items) is not list or any(type(item) is not dict or type(item.get('text')) is not str for item in items):
+            return True
+    return False
 
 
 def _consent_state(worker, binding):
@@ -176,7 +176,7 @@ def answer_guarded(worker, binding, messages):
     be read, gives no status (None, nothing is added to the prompt). Otherwise 'not_granted' (consent required and not
     granted), 'saved' (an item is left for the model) or 'empty'; 'unavailable' instead of 'empty' when the memory run
     gave the model nothing although items may be saved (#2721: `memory_unavailable`, a fence-only RUN or every item past
-    the byte budget). The messages are shaped by the same consent answer
+    the byte budget, or unreadable memory data). The messages are shaped by the same consent answer
     (a read that fails is no memory, as in `allowed`), read once. Health and religion items removed by the guard are not
     listed, so they count as not saved (#2626 C3, until #2631)."""
     if not status_enabled() or not guard_enabled():
@@ -188,11 +188,12 @@ def answer_guarded(worker, binding, messages):
         status = None
     elif state is False:
         status = 'not_granted'
+    elif given:
+        status = 'saved'
+    elif getattr(getattr(worker, 'memory_run', None), 'memory_unavailable', False) is True or _unreadable(messages):
+        status = 'unavailable'
     else:
-        listed = _listed(result)
-        status = None if listed is None else 'saved' if listed else 'empty'
-        if status == 'empty' and getattr(getattr(worker, 'memory_run', None), 'memory_unavailable', False) is True:
-            status = 'unavailable'
+        status = 'empty'
     _log_status(binding, status, messages, result)
     return result, given, status
 
