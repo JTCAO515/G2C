@@ -14,7 +14,7 @@
 - 开关：`CJ_LIO_HARNESS`（只认 `0`、`1`）加 `CJ_LIO_HARNESS_SUBJECTS_JSON`（账号数组，或恰好是 `all`）。读法在 `lio_harness/switch.py` 的 `harness_enabled(scope)`，和 `CJ_LIO_DIALOGUE_HISTORY` 同一个形状：值不合法就当关，并留一条审计码，不让回答失败。这两个键、S 线的 `CJ_LIO_HARNESS_DECLINE`、`CJ_LIO_HARNESS_PII_MASK` 和思考档开关 `CJ_LIO_HARNESS_EFFORT` 已登记到 `deploy/hk/configuration.py` 的 `LIO_SWITCHES`（只有 worker 读这些键；`LIO_SWITCHES` 的规则是 worker.env 和 api.env 都接受、容器环境里出现则拒启；C9 12-09 05:46:40Z 只读核对，香港三份 env 文件里这五个键名都是 0 行），香港还没有写任何值。
 - 分叉点（已接，见第 9 节）：`scripts/run_worker.py` 组装 `RunWorker` 时，把 `lio_planning` 包一层。开关开且账号在名单里时，这一层先调 `handle_turn`；结果是 `reply` 就用它结束这个 RUN，结果是 `declined` 就原样交给旧对象。这个位置不碰被快照的文件。
 - 新链路现在不接的消息会退回旧链路：规划和修改行程（等 P4 的行程对象），以及没有处理程序的程序类意图（记忆指令，等 R 线）。退回发生在任何模型调用之前，旧链路看到的输入和今天完全一样。
-- 同题对比（M-6）：同一道题用两个账号各跑一次，一个在名单里，一个不在。每条追踪记录带 `chain`、`prompt`、`intents` 三个版本号和各指令包的版本号。回退办法是把账号移出名单，或把开关写回 `0`。
+- 同题对比只在线下跑，线上每条消息只走一条链路。追踪记录带 `chain`、`prompt`、`intents` 和各指令包的版本号。配对与回退见第 6 节 M-6，发布工具不接受写 `0`。
 
 ## 2. 一条消息的八步
 
@@ -260,7 +260,39 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 
 ### M-6（#2657）：并行、对比、切换、清退
 
-见第 1 节。接线（#2687）合并后才能在真实模型上跑。切换方案、配对办法、清退清单在 #2657 里写。
+以下核对[原方案](https://github.com/JTCAO515/G2C/issues/2657#issuecomment-7542885202)和后续决定。方案、清单两项 L0 与真实配对、灰度、切换、稳定期、清退分别在 #2657 留证。
+
+#### 配对与切换
+
+1. 用 [#2647 回归集](../../eval/multiturn/README.md)，优化 159 轮和验证 147 轮分开，封存 74 轮只在全量前按 `--release` 跑一次。两侧用隔离的合成账号，同一代码、题集、初始状态、作答模型及独立评委，每题各跑三次。核实 `hk-live` 快照日期，`new-chain` 只加主开关和评测名单。保留每轮输入、工具返回、事实卡、版本及判据。[#2651 基线](../../eval/multiturn/baselines/20261209-old-chain.md)受工具预算截止日影响的对话段需重测，旧总分不能充当配对结果。
+2. 按对话、重复序号、会话、判定轮配对。按第 9 节审计核实实际作答方，`declined:*`、起步前 `error:*` 单列退回率，不算新链作答。全量和有效对分别报分母，列出不适用、缺侧、未跑、缺评和失败。无正文判失败，缺评不能算通过。报三次全对率、配对胜负、通过率差及区间、分类错误、保守回答率、费用和时延。谎称已记已删、安全违反、内部编号外露均须为零，编造不多于旧链。沿用原方案和 #2648 的[人工校准](../../eval/multiturn/baselines/20261210-judge-calibration.md)、争议裁定和产品回归门槛，差值区间下界非负不能单独证明胜出。未定阈值报 JT。
+3. [本地执行器](../../eval/multiturn/local_chain.py)拒绝带 `pending` 的 [new-chain](../../eval/multiturn/profiles/new-chain.json)。#2687 的[三题冒烟](https://github.com/JTCAO515/G2C/issues/2687#issuecomment-7587891119)和 #2648 的离线替身不能证明真实配对胜出。按 #2648 用同批 100–200 轮人工标注逐评委核漏判和误判。每类金标正负各至少 10 条，误判率和一般漏判率均 ≤20%，编造、谎称已记已删的漏判率 ≤10%。样本不足或裁定不全不放行。现役评委校准、Lab 推荐入口和完整配对仍须核验。
+4. 已合入绑定候选文本的 RUN 退回（#2858）、逾期时过滤入境关键词卡（#2894）、历史遮盖与上下文记录（#2966）、出示卡（#3035）和记忆识别（#3072）。缺处理程序的记忆指令仍退回。#3039 接了六个工具，城市仍由宿主确认。先说“我上周在北京”，再问“天津明天下雨吗”，`HarnessDispatch._city` 仍把北京交给查询工具。按 [R-2](https://github.com/JTCAO515/G2C/issues/2657#issuecomment-7549281316)，表外城市问题解决前任何账号均不进名单。其余灰度前提核 #2687，安全开放条件核 #3076。
+5. 首档仅拟 JT 试用号。满足前提且获准后，由香港发布线核实镜像、受邀账号、原生回合档和全国工具，先写 worker 名单再开主开关。每档读回配置摘要、普通轮、规划退回、审计分布与事故，香港回归记在 #32。扩大到 JT 试用号以外前，#3055 要求千问、DeepSeek 各自的 e、b 两组按 grounded 三次全对率均 ≥90%，另人工抽 5 题最终回答全部未超出卡片，原 correct 分列。全量还须原方案封存验证、五用户 12 题、最后一档连续至少 3 天无回滚及 JT 批准。读取器认 `all`，当前发布工具拒写。
+
+#### 回退
+
+出现原方案 A 类事故、RUN 失败率高于旧链同期或费用超额时，由总控决定回退。按 [#2953 的发布工具](../../deploy/release-tools/s-worker-flag.sh)，整体回退用 `unset` 撤主开关并核对预期摘要，缺键即关。缩名单不能覆盖原值，须先撤旧名单再写剩余受邀试用号，期间全退旧链。重建 worker 后核实配置、旧链回答和原动作回执。已开始计量或写入的轮次不重发，未知只查原动作，不回滚数据。回旧镜像前核对所有键、数据和契约兼容性，早于 #2814 的镜像不认识主开关和名单。旧路径清退后开关无法恢复它，须保有已验证的兼容镜像。
+
+#### 清退清单
+
+下表省略 `CJ_LIO_` 前缀，“含名单”覆盖对应的 `_SUBJECTS_JSON`。每批先核线上使用、旧客户端、历史数据和回退目标。保留第 7 节复用模块。开关按原方案先停读、获准后由香港发布线核实并清理环境键、下一版才移除登记。
+
+| 阶段 | 资产与退出条件 |
+|---|---|
+| 已合并 | #2971 只退全国 intake 第 1–8 代注册和分支，#2973 补第 9 代跨账号拒绝测试并修正说明和样例。保留第 9 代引用的嵌套 schema 和响应版本。#2963 退了 `ASSISTANT_CONTEXT`，#2913 退了 `TRIP_AUTOSAVE`（含名单）及恢复入口，不得重开。 |
+| 第 1 批剩余项的前提 | 新链路能处理行程修改和记忆指令，规划不接和起步失败也不再落入旧普通回答。`all` 连续稳定至少两周，按 RUN 核齐退回及 `LIO_LEGACY_PATH path=ordinary`，后者为零。漏记、无流量不能证明满足。 |
+| 第 1 批普通回答 | 原始提示词、模板、Lab V2（`PROMPT_TEMPLATE`、`PROMPT_V2`）、`NO_TRAILING_QUESTION`、`TARGETED_MAX`、`DIALOGUE_HISTORY`（含名单）、`PRACTICAL_STANDALONE`、`FACT_BLOCKS`、`ENTRY_RULES`、`TRIP_FACTS`。六层只退旧调用，逐项核开场过滤 `OPENING_FILTER`、安全补行 `SAFETY_LINES`、事实链接校正、过敏试吃句删除、内部词过滤替换、自我介绍覆盖。 |
+| 第 1 批其他消费者 | 核 `TASKS`、`EXPLORATION_ENABLED`、`SKIP_INTAKE`（含名单）、`SKIP_INTAKE_LATER`、`CONSULT_CITY`、`PLANNING_CONSULT_ANSWER` 的旧规划和协议依赖，仍用就留。记忆线确认替代后再退 `MEMORY_STATUS`、`MEMORY_USED`、`PLAN_MEMORY`、`MEMORY_GUARD` 的旧调用。第 2 档前逐项核第 9 节可见差异，含 `ANSWER_LAYOUT`（含名单）、`ANSWER_RICH`、`CARDS`、`ENTITIES`，由 JT 定去留。 |
+| 第 2 批 | 整份方案也由新链承接，审计不再有正常退回，只剩异常兜底。再核全国 `model.lio_intake.9`、北京 `model.answer` 的 intake 路径（`.0` 是操作键）、旧规划、理解及普通回答路径、`PLAN_DEGRADED_SAVE`、`FIXED_PARTIAL_SAVE`（含名单）。默认组装、CI 和旧消费者都退出后才可退对应路径。旧链完全退出才评估 `HARNESS`（含名单）和 `HARNESS_EFFORT`。 |
+| 旧客户端与回执 | 分别核 v1、v2、v3 的发送、读取和恢复。v4 探索路由须等强制更新后最低支持版不再依赖它。服务端 `lio_dialogue_routes.py`、`lio_exploration_routes.py` 与 App `Transport.swift`、`LioTimelineWire.swift` 仍有对应路径。历史原件、重发、回执和撤销不再依赖旧格式后才可退对应路由或解码。第 2 批再核 `lio_autosave` 属性、Lio 专用回执及 App 读端，保留 0061、共用提交、来源、墓碑、回执表与撤回保护。 |
+| 保留 | [地点核验决定](https://github.com/JTCAO515/G2C/issues/2657#issuecomment-7543347615)保留 `PLACE_CHECK`（含名单）。`journey_places` 已能核对本轮地点来源，仍须核实旧行程保存后检查和读端是否退出。独立的 `ARRIVAL_BUTTON`、`MEMORY_CONSENT_REQUIRED`、`MEMORY_PREFILTER`、`MEMORY_EXTRACT_GATE`（含名单）、`PERF_STREAM`（含名单）、`TIMELINE_STATUS`、`READ_LEASE`、`USER_MAX_PENDING` 不随旧链删。 |
+| 独立控制，不随旧链删 | 记忆 `MEMORY_MASK`、`MEMORY_COMMANDS`、`MEMORY_FENCE_ONLY`，安全 `SAFETY_FIRST`、`HARNESS_SAFETY_PROFILE`、`HARNESS_DECLINE`、`HARNESS_PII_MASK`，追踪 `TRACE`（含名单），提醒 `TRIP_REMINDERS`、`TRIP_REMINDER_TEXT`、`TRIP_WEATHER_ALERTS`、`TRIP_LAST_SERVICE`。 |
+
+以下两票均等旧链实际清退。按 [ADR-0014](../adr/0014-journey-and-trip-ops.md) 和 #2644 验新链，不在旧链补第二套。
+
+- #2211 核不完整固定项经提议、旅客确认写入 `cj_journey_wish`，重开后 App 与服务端一致。已有 `wish_add` 和画布读写不能证明聊天已接通。保留旧行程与出行副本隔离，不往 structured.4 新加类别。
+- #2426 核动作记录 `cj_trip_ops_basis`、操作和逐项差异，不能仅靠 `origin=user` 区分整份接受与逐项调整。重出方案要保留旅客动过的点，替换未动的模型条目，拒绝沿用被替换条目的观测。旧 `rich_replan.kept` 只看用户提供或已固定，`JourneyOps._replan` 是重验已选操作。#2428 单验本机换版与撤销，不能替代这两项。
 
 ### 其他线
 
@@ -283,12 +315,12 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 | 事实卡：`lio_fact_blocks.collect`（景点预约、广州商务、全国出行；过期不出，每轮最多 3 块） | `facts.collect_cards` 直接调用，来源随回答带出 |
 | 安全识别与固定文案：`lio_safety.matched`、`allergy_context`、`supplement`、`strip_tasting` | 护栏（#2820 起经 `cj_api.lio_safety_gate.recognise`，在旧识别上做了纠正并加了报警、逾期停留、危机三类及其新文案）、固定通道和回答末尾的必说行；旧类别的文案逐字沿用 |
 | 固定身份回答：`lio_context.self_description`、`greeting_reply` | `about_lio` 的程序回答 |
-| 六个工具的定义与执行：`real_services.NATIONAL_TOOLS`、`canonical_tool`，以及 `tool.*` 注册出口 | ② 段用同一份定义；执行经接线层走原出口 |
+| 六个工具的执行 | #3039 后定义取自 `lio_harness.tools.TOOLS`，通过 `lio_harness_tools` 复用 `canonical_tool` 和原注册出口，保留两边仍依赖的部分 |
 | 模型调用、计量与授权：`MeteredDashScopeProvider`、注册出口 `model.tool_turn`、显式低思考档、`reasoning_content` 回传 | 经接线层走原出口；`ModelTurn.message` 原样回传 assistant 消息 |
 | 来源和进度事件：`LioCitation`、`LioToolProgress` | 接线层把 `Reply.sources` 转成同样的事件，App 契约不变 |
 | 记忆的同意、擦除和“用了哪些记忆”管线 | 不动；R 线通过 `StatePort` 读 |
 
-不复用、随切换清退的：`lio_prompt.py` 的三代提示词、九代 intake、`lio_tasks` 的任务指导调用、探索式路径、一屏两个气泡的布局、六层事后改写。清退条件在 #2657。
+旧路径、仅退旧调用的部分和保留项按第 6 节 M-6 逐项核对，切换当天不清退。
 
 ## 8. 没做和待定
 
@@ -309,7 +341,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 - 开关开且账号在名单里时的顺序：账号要有原生回合档（`MODEL-TOOL-TURN-STREAM` 或缓冲档）和全国工具，否则退回 → 读状态 → 只用规则路由一次 → 规划类或没有处理程序的程序类意图退回（这时还没有任何计量调用）→ 确认城市 → `handle_turn` → 把来源、正文、`completed` 写成 RUN 事件。
 - 退回旧链路的三种情况都留一条审计行 `LIO_HARNESS_TURN run_id=… outcome=declined:…|error:… intent=…`；新链路答了的轮次 `outcome` 是 `answered`、`answered_after_retry`、`conservative`、`program`、`fixed`。退回之后旧规划对象也不接（`execute` 返回 None）、由 worker 的旧普通回答路径作答时，再记一行 `LIO_LEGACY_PATH run_id=… path=ordinary`（M-6 第 1 批清退的条件之一：没有任何一轮这样作答）。审计行不带任何文本。
 - `WorkerModel`（`ModelPort`）：经注册出口 `model.tool_turn` 调模型，键是 `model.tool_turn.N`；每次调用前照旧走 `worker._model_history`（记忆围栏），并带上历史里每条旅客原话的引用，这一轮进行中有消息被撤回或擦除时调用会被拦下；assistant 消息原样回传。
-- `WorkerTools`（`ToolPort`）：定义就是 `worker.tools.national_tools`；执行经 `canonical_tool` 和 `tool.place`、`tool.weather`、`tool.fact`、`tool.visitor_fact` 出口，结果按旧链路的办法整形（`_lio_tool_result`），进度和来源事件与旧链路同形。参数不合规、工具自身失败（`ProviderUnknown`、`ProviderFailed`）都变成给模型的说明，这一轮继续；预算和授权类异常原样抛出。
+- `WorkerTools`（`ToolPort`）：#3039 后定义和解析由 `lio_harness.tools` 提供，查询和调用交给 `lio_harness_tools`，仍用原计量出口。六个工具不含 `edit_trip`。参数不合规、工具自身失败（`ProviderUnknown`、`ProviderFailed`）都变成给模型的说明，这一轮继续；预算和授权类异常原样抛出。
 - 整轮追踪：默认的 `TracePort` 是 `TraceStore`，每轮调一次 `cj_trace.record(binding, 'note', 'harness.turn', ...)`（#2646）。存进去的是瘦身后的记录（`slim_trace`）：每次模型和工具调用只留操作键（`model.tool_turn.N`、`tool.N.M`，和追踪表里该次注册调用的那一行对应）、步数、思考档、token 数，工具另留入参和返回；完整的消息不再存第二遍。追踪包没合并、账号不在追踪名单里时什么也不做。
 - 回答写完后照旧链路普通回答的收尾：`completed` 之前发这句话的记忆抽取（`worker.lio_memory.extract`），之后发布；固定身份回答不抽取，被服务商内容审核拒绝的轮次也不抽取（旧链路这时 RUN 以未知结束，什么都不抽）。地图服务 10012（无权限）时和旧链路一样先留 `LIO_TOOL_PROVIDER_DENIED run_id=… code=10012 tool=…`，再让 RUN 失败。
 - 模型出口抛出的异常不吞。只有“还没有开始任何计量调用、也没有写任何事件”时出的错才退回旧链路。
@@ -330,7 +362,7 @@ Pack(key, version, when, not_for, confirm_first, steps, must_include, examples=(
 - 记忆遮盖（#2643，`CJ_LIO_MEMORY_MASK`）打开时，新链路照常接（不再退回旧链路）。状态按 R 线的规则读（`lio_harness_host.memory_masker`，底下是 `lio_memory_mask.read_mask`，按会话逐个算）：被擦除的原话整轮去掉；已停用条目的出处换成占位句、它的回答去掉；可能复述它们的回答去掉（这一轮显示为“没有给出回答”）。任何一个会话算不出、各会话的记忆纪元不一致、或读完后记忆又变了，就按旧规则全有或全无。开关关着时，停用过任何记忆的账号照旧整段不给早先内容。
 - 记账（#2643 后续，`lio_context_given`）：`HarnessState.load` 记下交给模型的早先原话和回答（占位也算）；有别的会话的轮次时记成不完整；读到存下的规划上下文时记“派生”。新链路答完时，在回答文字之后、`completed` 之前写这条记录（只在开关打开时），`memory` 为假。**新链路的 RUN 不写 `lio_memory_given`**（R 线的条件：写了会让看过别的会话内容的回答绕过“停用过就扣”的旧规则）。以后接上旅客档案时，跨会话的 RUN 仍不能写它，除非 `read_mask` 先改成按整个账号算。退回旧链路的轮次不写，记账留给 worker 自己的那次写入，两边取并集，只会多扣。
 - 运行范围：这个 RUN 的计量出口必须就是 worker 自己的那一套（`worker.budget_exit.registrations` 与 `worker.tools.registrations` 逐项相同），否则退回旧链路。绑定了运行时候选文本的 RUN、模拟器包过一层的 RUN 都属于这种（冒烟采集原样返回 worker 自己的注册表，不属于，这类 RUN 可以进新链路）：候选文本不在 `worker.tools` 上，而在为那个 RUN 复制出来的工具对象上，RUN 带着的是它自己的注册表（#2814 复审 R-1：原来看 `worker.tools.runtime_fragments`，生产上永远是空的）。同一个账号的普通 RUN 不受影响。
-- 运维：发布工具 `s-worker-flag.sh` 只能写 `CJ_LIO_HARNESS`（只写 `1`）和 `CJ_LIO_HARNESS_SUBJECTS_JSON`（只收试用账号，不收 `all`；先名单、后开关）。另外三个开关名（`_EFFORT`、`_DECLINE`、`_PII_MASK`）它还不能写，要用之前先补（#2657）。
+- 运维：发布工具 `s-worker-flag.sh` 只能写 `CJ_LIO_HARNESS`（只写 `1`）和 `CJ_LIO_HARNESS_SUBJECTS_JSON`（只收试用账号，不收 `all`；先名单、后开关）。另外四个开关名（`_EFFORT`、`_DECLINE`、`_PII_MASK`、`_SAFETY_PROFILE`）它还不能写，要用之前先补（#2657）。
 
 来自 provider 的三项（provider 的改动在另一个 PR，c0 槽；它合并之前这三项只是没有，不会出错）：
 
