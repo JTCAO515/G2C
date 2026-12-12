@@ -161,7 +161,7 @@ def _list_reply(locale, outcome, titles):
 
 def _saved(worker, binding):
     """List only guarded payload titles. The same RUN's snapshot also covers slots and bytes omitted by selection."""
-    from cj_message.lio_plan_memory import MEMORY_PREFIX, _is_memory, _listed, kept_item, shape
+    from cj_message.lio_plan_memory import MEMORY_PREFIX, _is_memory, _unreadable, kept_item, shape
     consent = _consent_state(worker, binding)
     if consent is False:
         return 'not_granted', ()
@@ -170,7 +170,7 @@ def _saved(worker, binding):
         return 'unreadable', ()
     try:
         raw = run.messages('')
-        if _listed(raw) is None:  # shape silently removes unreadable envelopes as well as sensitive items.
+        if _unreadable(raw):  # shape silently removes unreadable envelopes as well as sensitive items.
             return 'unreadable', ()
         messages, _ = shape(raw, True)
         titles = tuple(_title(item) for message in messages if _is_memory(message)
