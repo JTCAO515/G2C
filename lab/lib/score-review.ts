@@ -1,47 +1,72 @@
 import { LIVE_ID } from './config.ts';
 import { JURY_WEIGHTS } from './model-scorecard.ts';
 
-export const LATEST_ANSWERS = `with latest as (
+const TODAY = "r.created_at >= (date_trunc('day', now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')";
+
+export const TODAY_JURY = `with scored as (
+  select a.id, a.composite, array_agg(s.judge_model order by s.judge_model) as judges
+  from rounds r join answers a on a.round_id = r.id and a.contestant_id = '${LIVE_ID}'
+  join answer_scores s on s.answer_id = a.id and s.overall is not null
+    and s.dims ?& array[${Object.keys(JURY_WEIGHTS).map(key => `'${key}'`).join(', ')}]
+  where r.data_mode = $1 and r.status = 'done' and ${TODAY}
+    and a.error is null and btrim(a.final_text) <> '' and a.composite is not null
+  group by a.id, a.composite
+)
+select judges, count(*)::int as rounds, avg(composite) as mean from scored
+group by judges order by rounds desc`;
+
+function latestAnswers(today: boolean) {
+  return `with latest as (
   select distinct on (r.question_id) r.question_id, r.id as round_id, r.created_at, a.id as answer_id,
     a.composite as score, count(*) over (partition by r.question_id)::int as replies
   from rounds r join answers a on a.round_id = r.id and a.contestant_id = '${LIVE_ID}'
   where r.data_mode = $1 and r.status = 'done' and a.error is null and btrim(a.final_text) <> ''
+    ${today ? 'and ' + TODAY : ''}
   order by r.question_id, r.created_at desc, r.id desc
 )`;
+}
+
+export const LATEST_ANSWERS = latestAnswers(false);
 
 export type ScoreSummary = {
   answered: number; replies: number; scored: number; mean: number | null; median: number | null;
   under60: number; under75: number; under90: number; top: number;
 };
 
-export const SCORE_SUMMARY = `${LATEST_ANSWERS}
+export function scoreSummary(today: boolean) {
+  return `${latestAnswers(today)}
   select count(*)::int answered, coalesce(sum(replies), 0)::int replies, count(score)::int scored,
     avg(score) as mean, percentile_cont(0.5) within group (order by score) as median,
     count(*) filter (where score < 60)::int under60,
     count(*) filter (where score >= 60 and score < 75)::int under75,
     count(*) filter (where score >= 75 and score < 90)::int under90,
     count(*) filter (where score >= 90)::int top from latest`;
+}
+
+export const SCORE_SUMMARY = scoreSummary(false);
 
 export type ScoreRow = {
   question_id: string; round_id: string; answer_id: string; created_at: string; score: number | null;
   replies: number; turns: string[]; scenario: string; locale: string; source: string; batch: string | null;
-  variants: { label: string; score: number | null }[]; judges: number; better: number; has_reference: boolean;
+  variants: { label: string; score: number | null }[]; judges: number; judge_models: string[]; better: number; has_reference: boolean;
 };
 
-export function scoreRows(recent: boolean) {
-  return `${LATEST_ANSWERS}, page as (
+export function scoreRows(recent: boolean, today = false) {
+  return `${latestAnswers(today)}, page as (
     select latest.*, q.turns, q.scenario, q.locale, q.source, q.batch, q.origin, q.why, q.checks, q.reference_answer is not null as has_reference
     from latest join questions q on q.id = question_id
     where ($2 = '' or q.source = $2) and ($3 = '' or q.id = $3)
     order by ${recent ? '' : 'score asc nulls last,'} latest.created_at desc, round_id desc limit $4 offset $5
   )
   select page.*,
-    (select count(*)::int from answer_scores s where s.answer_id = page.answer_id and s.overall is not null) as judges,
+    cardinality(jury.models) as judges, jury.models as judge_models,
     (select count(*)::int from judgments j where j.round_id = page.round_id and j.better_answer is not null) as better,
     coalesce((select jsonb_agg(jsonb_build_object('label', c.label, 'score', a.composite) order by c.id)
       from answers a join contestants c on c.id = a.contestant_id
       where a.round_id = page.round_id and a.id <> page.answer_id and a.error is null and btrim(a.final_text) <> ''), '[]') as variants
-  from page order by ${recent ? '' : 'score asc nulls last,'} created_at desc, round_id desc`;
+  from page cross join lateral (select array(select s.judge_model from answer_scores s
+    where s.answer_id = page.answer_id and s.overall is not null order by s.judge_model) as models) jury
+  order by ${recent ? '' : 'score asc nulls last,'} created_at desc, round_id desc`;
 }
 
 type Dimension = keyof typeof JURY_WEIGHTS;

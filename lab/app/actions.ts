@@ -7,6 +7,7 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { checkPassword, COOKIE, requireAuth } from '@/lib/auth';
 import { getSettings, json, logEvent, newId, one, q, saveSettings } from '@/lib/db';
+import { refreshToday } from '@/lib/daily-rounds';
 import { evolve, generateQuestions, pickJudges, tick } from '@/lib/engine';
 import { preparePostTraining, runPostTraining } from '@/lib/post-training';
 import { queueMatrix } from '@/lib/matrix';
@@ -22,6 +23,13 @@ export async function login(form: FormData) {
   if (!session) redirect('/login?error=1');
   (await cookies()).set(COOKIE, session, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: 60 * 60 * 24 * 30 });
   redirect('/');
+}
+
+export async function refreshDailyRounds(form: FormData) {
+  await requireAuth();
+  const result = await refreshToday(text(form, 'day'), Number(text(form, 'limit')));
+  revalidatePath('/');
+  redirect(`/?refresh=${result}`);
 }
 
 export async function logout() {
