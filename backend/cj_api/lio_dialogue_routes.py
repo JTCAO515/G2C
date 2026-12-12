@@ -22,6 +22,7 @@ from cj_message.lio_entities import ENTITIES_EFFECT
 
 from .local_lio_planning import ITINERARY_PREVIEW_VERSION,read_itinerary_preview
 from .lio_weather import CITY_EFFECT,reference as city_weather_reference
+from .lio_harness import cards as harness_cards
 from .history_routes import _query
 from .message_routes import BodyError, _read_body, _token, message_failure
 from cj_message.auth_boundary import UserBusy
@@ -30,7 +31,11 @@ from cj_message.auth_boundary import UserBusy
 TIMELINE_VERSION = 'LIO-timeline.1'
 RECEIPT_VERSION = 'LIO-message-receipt.1'
 BEIJING_PUBLIC_FORECAST = 'https://www.weather.com.cn/weather/101010100.shtml'
-RICH_VERSION = 'LIO-answer-rich.1'   # #1984; `accepts` takes exactly one of FOLLOWUPS_VERSION, RICH_VERSION
+RICH_VERSION = 'LIO-answer-rich.1'   # #1984; `accepts` takes exactly one of FOLLOWUPS_VERSION, RICH_VERSION, RICH_2_VERSION
+# #2836: rich.1 plus `rich.show`, the new chain's catalogue cards (contracts/message/LIO-ANSWER-RICH-V2.md); v2 timeline only
+RICH_2_VERSION = 'LIO-answer-rich.2'
+RICH_DECLARED = ('rich', 'rich2')   # the internal names of the two rich declarations
+SHOW_EFFECT = harness_cards.PREFIX   # 'lio_show:', written by the new chain's host (lio_harness_host)
 MAX_RICH_BYTES = 16384
 RECEIPT_EFFECT = 'lio_trip_receipt:'   # written by the trip side (T-1); this module only reads it
 
@@ -82,6 +87,7 @@ def _message(item, state, *, expired=False, trip=None, memory=None, identity=Tru
     amap_weather = False
     weather_city = None
     activity = None
+    show = None
     if state is not None:
         for effect in state.effects:
             if effect.startswith(SOURCE_EFFECT):
@@ -95,6 +101,8 @@ def _message(item, state, *, expired=False, trip=None, memory=None, identity=Tru
                 used = effect
             elif effect == PROMPT_EFFECT:
                 prompt = True
+            elif effect.startswith(SHOW_EFFECT):
+                show = effect   # the last one counts (LIO-answer-rich.2)
             elif effect.startswith(lio_cards.CARDS_EFFECT):
                 cards = effect
             elif effect.startswith(ENTITIES_EFFECT):
@@ -145,13 +153,15 @@ def _message(item, state, *, expired=False, trip=None, memory=None, identity=Tru
             row['layout'] = layout
         if status == 'completed' and answer and followups is not None and trip is None and layout == 'split':
             row['followups'] = followups
-        if declared == 'rich' and status in ('completed', 'failed'):
+        if declared in RICH_DECLARED and status in ('completed', 'failed'):
             # Entities and cards need a finished answer; the save receipt also rides a failed row, because a save
             # that committed before the answer failed still needs its undo (contract).
             finished = status == 'completed' and bool(answer)
             rich = _rich(answer, entities if finished else None, cards if finished and trip is None else None, receipt,
                          prompt=prompt_open if finished and prompt else None,
-                         used=(used, used_titles) if finished and used is not None and used_titles is not None else None)
+                         used=(used, used_titles) if finished and used is not None and used_titles is not None else None,
+                         show=show if declared == 'rich2' and finished and trip is None else None,
+                         version=RICH_2_VERSION if declared == 'rich2' else RICH_VERSION)
             if rich is not None:
                 row['rich'] = rich
                 # The one difference from the followups.1 row: a taxi card replaces the taxi button.
@@ -167,8 +177,8 @@ def _message(item, state, *, expired=False, trip=None, memory=None, identity=Tru
     return row
 
 
-def _rich(answer, entities, cards=None, receipt=None, prompt=None, used=None):
-    """`rich` for a row of a poll that declared LIO-answer-rich.1, or None. Every part fails alone and quietly:
+def _rich(answer, entities, cards=None, receipt=None, prompt=None, used=None, show=None, version=RICH_VERSION):
+    """`rich` for a row of a poll that declared LIO-answer-rich.1 or .2 (`version`), or None. Every part fails alone and quietly:
     a bad or missing part is left out, `rich` never fails the page. Parts are added here as their tickets land
     (entities D-1 #1989; cards D-2 #1990; receipt T-1 #1994; memory M-1/M-3)."""
     try:
@@ -201,10 +211,16 @@ def _rich(answer, entities, cards=None, receipt=None, prompt=None, used=None):
             checked = lio_rich_receipt.wire(receipt)
             if checked is not None:
                 value['trip_receipt'] = checked
+        if show is not None:
+            # rich.2 only (the caller passes it for that declaration alone): every card is checked again by this read's
+            # catalogue, and a bad card is dropped alone (harness_cards.wire); nothing left, no `show`.
+            checked = harness_cards.wire(show)
+            if checked is not None:
+                value['show'] = checked
         if not value:
             return None
-        value = dict(version=RICH_VERSION, **value)
-        for part in ('entities', 'cards'):   # the drop order of the contract: entities, then cards; never the receipt
+        value = dict(version=version, **value)
+        for part in ('entities', 'cards', 'show'):   # the drop order of the contract: entities, cards, show; never the receipt
             if len(json.dumps(value, ensure_ascii=False, separators=(',', ':')).encode('utf-8')) <= MAX_RICH_BYTES:
                 break
             value.pop(part, None)
@@ -240,7 +256,10 @@ def _prompt_open(memory_cards, context):
         if not memo:   # one read for the whole page
             from .lio_memory_consent import consent_required
             from .lio_memory_prompt import never_chosen
-            memo.append(consent_required() and never_chosen(getattr(memory_cards, 'consent', None), context.scope))
+            from .signin_pool_memory import memory_off
+            # #3019: never to a formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on (it could not grant).
+            memo.append(consent_required() and not memory_off(context.scope)
+                        and never_chosen(getattr(memory_cards, 'consent', None), context.scope))
         return memo[0]
     return check
 
@@ -294,9 +313,9 @@ def _timeline(boundary, resolve_runs, trip_cards, memory_cards, token, conversat
                           if memory_cards is not None and state is not None and state.status == 'completed'
                           and (present is None or item.message_id in present) else None)
                 messages.append(_message(item, state, expired=expired, trip=trip, memory=memory, declared=declared,
-                                         receipt=_receipt(receipt_reader, context, binding, state) if declared == 'rich' else None,
-                                         prompt_open=_prompt_open(memory_cards, context) if declared == 'rich' else None,
-                                         used_titles=_used_titles(memory_cards, context) if declared in ('rich', 'plan-memory') else None))
+                                         receipt=_receipt(receipt_reader, context, binding, state) if declared in RICH_DECLARED else None,
+                                         prompt_open=_prompt_open(memory_cards, context) if declared in RICH_DECLARED else None,
+                                         used_titles=_used_titles(memory_cards, context) if declared in (*RICH_DECLARED, 'plan-memory') else None))
         version = 'LIO-timeline.3' if calendar else 'LIO-timeline.2' if multiple else TIMELINE_VERSION
         response = _json(dict(version=version, conversation_id=page.conversation_id,
                               messages=messages, next_before=page.next_before))
@@ -380,9 +399,10 @@ def register_lio_dialogue_routes(app, boundary, resolve_runs, trip_cards, *, pre
             return _failure(401)
         try:
             params = _query(request, (), ('conversation_id', 'before', 'accepts'))
-            # W2-1 (#1727): the v2 conversation timeline takes followups.1 or rich.1. #2100: the v3 calendar timeline (the App's
-            # plan rows, LIO-message.3/.4) takes rich.1 only, and its rows carry nothing from it but `rich.memory.used`.
-            if 'accepts' in params and (not multiple or params['accepts'] not in ((RICH_VERSION,) if calendar else (FOLLOWUPS_VERSION, RICH_VERSION))):
+            # W2-1 (#1727): the v2 conversation timeline takes followups.1, rich.1 or (#2836) rich.2. #2100: the v3 calendar
+            # timeline (the App's plan rows, LIO-message.3/.4) takes rich.1 only, and its rows carry nothing from it but
+            # `rich.memory.used`; rich.2 there is a 400 (plan rows carry no cards).
+            if 'accepts' in params and (not multiple or params['accepts'] not in ((RICH_VERSION,) if calendar else (FOLLOWUPS_VERSION, RICH_VERSION, RICH_2_VERSION))):
                 raise ValueError('unsupported accepts')
             conversation = params.get('conversation_id')
             if conversation is not None and not LIO_CHAT_PATTERN.fullmatch(conversation):
@@ -394,7 +414,8 @@ def register_lio_dialogue_routes(app, boundary, resolve_runs, trip_cards, *, pre
             return await run_in_threadpool(_leased_read, _timeline, calendar_boundary if calendar else boundary, resolve_runs,
                                            calendar_cards if calendar else trip_cards, memory_cards, token,
                                            conversation, before, multiple,calendar,
-                                           ('plan-memory' if calendar else 'rich') if params.get('accepts') == RICH_VERSION else 'accepts' in params,
+                                           (('plan-memory' if calendar else 'rich') if params.get('accepts') == RICH_VERSION else
+                                            'rich2' if params.get('accepts') == RICH_2_VERSION else 'accepts' in params),
                                            trip_receipt_reader if not calendar else None)
         except Exception as exc:
             return _failure(message_failure(request, exc, False).status_code)

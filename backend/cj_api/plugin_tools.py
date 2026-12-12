@@ -57,6 +57,46 @@ class PluginCalls:
             raise PluginError(503, 'unavailable') from None
 
 
+    def _connect(self):
+        target = Path(self.path).absolute().as_uri() + '?mode=rw' if self.require_existing else self.path
+        return closing(sqlite3.connect(target, uri=self.require_existing))
+
+    def reserve_month(self, operation, limit):
+        """A-4 (#2848): one call of `operation` against a cap for the whole service in this Beijing month (all accounts
+        together), committed before the provider is called. Returns (month, used after this call). Over the cap:
+        PluginError 429 quota_exceeded, nothing counted."""
+        if type(limit) is not int or limit < 1:
+            raise ValueError('positive monthly limit required')
+        month = self.clock().astimezone(SHANGHAI).strftime('%Y-%m')
+        try:
+            with self._connect() as db, db:
+                db.execute("""CREATE TABLE IF NOT EXISTS plugin_month (
+                    month TEXT NOT NULL, operation TEXT NOT NULL, used INTEGER NOT NULL,
+                    PRIMARY KEY (month, operation))""")
+                changed = db.execute("""INSERT INTO plugin_month VALUES (?, ?, 1)
+                    ON CONFLICT (month, operation) DO UPDATE SET used = used + 1 WHERE used < ?""",
+                    (month, operation, limit)).rowcount
+                if changed != 1:
+                    raise PluginError(429, 'quota_exceeded')
+                used, = db.execute('SELECT used FROM plugin_month WHERE month = ? AND operation = ?',
+                                   (month, operation)).fetchone()
+                return month, used
+        except sqlite3.Error:
+            raise PluginError(503, 'unavailable') from None
+
+    def month_usage(self, operation):
+        """(month, calls counted so far this Beijing month) for `operation`; 0 before the first."""
+        month = self.clock().astimezone(SHANGHAI).strftime('%Y-%m')
+        try:
+            with self._connect() as db:
+                exists = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='plugin_month'").fetchone()
+                row = exists and db.execute('SELECT used FROM plugin_month WHERE month = ? AND operation = ?',
+                                            (month, operation)).fetchone()
+                return month, row[0] if row else 0
+        except sqlite3.Error:
+            raise PluginError(503, 'unavailable') from None
+
+
 def _authorize(checker, token, internal):
     decision = checker.check(token)
     if decision.status is AdmissionStatus.DENIED:

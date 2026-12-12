@@ -51,6 +51,8 @@ class _PreparedCall:
     receipt: object = None
     materialize_with_guard: object = None
     provider_kind: str | None = None
+    # #2646: a cj_trace Call while this account is traced (CJ_LIO_TRACE), else None. Observation only.
+    trace: object = None
 
 
 class MeteredExitCore:

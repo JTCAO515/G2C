@@ -110,6 +110,10 @@
       "plist": "G2CMemoryConsentEnabled"
     },
     {
+      "setting": "G2C_CHAT_REVIEW_CONSENT_ENABLED",
+      "plist": "G2CChatReviewConsentEnabled"
+    },
+    {
       "setting": "G2C_MEMORY_NOTE_ENABLED",
       "plist": "G2CMemoryNoteEnabled"
     },
@@ -201,7 +205,8 @@
       "G2C_RD_SHARE_ENABLED",
       "G2C_RD_RECAP_ENABLED",
       "G2C_RD_NAMING_ENABLED",
-      "G2C_RD_LANDING_TRIP_ENABLED"
+      "G2C_RD_LANDING_TRIP_ENABLED",
+      "G2C_OFFLINE_MODE_ENABLED"
     ]
   }
 }

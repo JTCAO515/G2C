@@ -1,0 +1,190 @@
+import Foundation
+#if os(iOS)
+import CJMessageHTTP
+#endif
+
+/// A-8 (#2852): a record as the server sends it (TRIP-REMINDERS.1 `triggers`). Only what the phone uses is checked;
+/// free text is never part of a record.
+extension LioReminderTrigger {
+    /// nil when the record is not one this build can read whole (another version, a kind it does not know, a field
+    /// missing or of the wrong shape, a `dedupe_key` that is not its own): such a record is left out, never guessed at.
+    init?(record object: Any) {
+        guard let record = object as? [String: Any], record["version"] as? String == Self.version,
+              let kind = record["kind"] as? String, LioReminderKind.allCases.contains(where: { $0.key == kind }),
+              let subject = record["subject"] as? [String: Any], let key = subject["key"] as? String, !key.isEmpty,
+              let day = record["day"] as? String, LioAttractionBookingRule.day(day) != nil,
+              let expires = (record["expires_at"] as? String).flatMap(Self.time),
+              let dedupe = record["dedupe_key"] as? String, let actions = record["proposal"] as? [String] else { return nil }
+        let base = "\(kind):\(key):\(day)"
+        let variant: String?
+        if dedupe == base { variant = nil }
+        else if dedupe.hasPrefix(base + ":"), dedupe.count > base.count + 1 { variant = String(dedupe.dropFirst(base.count + 1)) }
+        else { return nil }
+        let fire: Date?
+        switch record["fire_at"] {
+        case is NSNull, nil: fire = nil
+        case let text as String: guard let time = Self.time(text) else { return nil }; fire = time
+        default: return nil
+        }
+        var facts: [String: Fact] = [:]
+        for (name, value) in record["facts"] as? [String: Any] ?? [:] {
+            if let text = value as? String { facts[name] = .text(text) }
+            else if let number = value as? NSNumber, CFGetTypeID(number) != CFBooleanGetTypeID() { facts[name] = .number(number.intValue) }
+        }
+        let sources: [Source] = (record["sources"] as? [[String: Any]] ?? []).compactMap { source in
+            guard let title = source["title"] as? String, let url = source["url"] as? String,
+                  URL(string: url)?.scheme == "https", let checked = source["checked_at"] as? String else { return nil }
+            return Source(title: title, url: url, checkedAt: checked)
+        }
+        self.init(kind: kind, tripID: subject["trip_id"] as? String, itemID: subject["item_id"] as? String, key: key,
+                  day: day, variant: variant, fireAt: fire, expiresAt: expires, level: record["level"] as? String ?? "",
+                  facts: facts, sources: sources, proposal: actions)
+    }
+
+    static func time(_ text: String) -> Date? {
+        let format = ISO8601DateFormatter()
+        format.formatOptions = [.withInternetDateTime]
+        return format.date(from: text)
+    }
+
+    var reminderKind: LioReminderKind? { LioReminderKind.allCases.first { $0.key == kind } }
+
+    /// Booking release: when tickets open, when the rule says (`facts.opens_at`).
+    var opensAt: Date? {
+        if case .text(let text)? = facts["opens_at"] { return Self.time(text) }
+        return nil
+    }
+
+    /// The sight the record is about, from the phone's own copy of the booking rules (for its names).
+    var rule: LioAttractionBookingRule? { LioAttractionBookingRule.all.first { $0.id == key } }
+
+    var offersReminder: Bool { proposal.contains("set_reminder") }
+}
+
+/// The reply of `GET /v1/trip-reminders` (TRIP-REMINDERS.1).
+struct LioTripRemindersReply: Equatable, Sendable {
+    let tripID: String
+    /// nil: not this account's trip, or no such trip; then there are no triggers.
+    let tripVersion: Int64?
+    let triggers: [LioReminderTrigger]
+
+    static let version = "TRIP-REMINDERS.1"
+
+    init?(_ data: Data, tripID: String) {
+        guard let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              object["version"] as? String == Self.version, object["trip_id"] as? String == tripID,
+              let triggers = object["triggers"] as? [Any] else { return nil }
+        let version: Int64?
+        switch object["trip_version"] {
+        case is NSNull, nil: version = nil
+        case let number as NSNumber where CFGetTypeID(number) != CFBooleanGetTypeID(): version = number.int64Value
+        default: return nil
+        }
+        self.tripID = tripID
+        tripVersion = version
+        // Records for another trip are not this trip's (the route never sends them; a reply that did is not trusted).
+        self.triggers = version == nil ? [] : triggers.compactMap { LioReminderTrigger(record: $0) }.filter { $0.tripID == tripID }
+    }
+}
+
+/// `GET /v1/trip-reminders` with the session's bearer. Nothing here retries or schedules: the caller decides.
+@MainActor public struct LioTripReminderClient {
+    typealias Exchange = @MainActor (URLRequest) async throws -> (Data, URLResponse)
+
+    enum Outcome: Equatable, Sendable {
+        case read(LioTripRemindersReply)
+        /// 404: the server's switch is off (or the route is unknown). The same as "the server has no reminders".
+        case off
+        /// No answer, 503, or a reply this build cannot read: keep what was scheduled from the last read.
+        case keep
+        /// 401: the usual sign-in flow; nothing changes here.
+        case signInRequired
+        /// 400: this build formed a bad request; not retried.
+        case invalid
+        /// Every kind is off: nothing is asked (the contract says not to send).
+        case nothingEnabled
+    }
+
+    static let maximumResponseBytes = 256 * 1024
+    private let baseURL: URL
+    private let isCurrent: @MainActor () -> Bool
+    private let bearer: @MainActor () -> String?
+    private let exchange: Exchange
+
+    /// Whether the session this client was made for is still the signed-in one.
+    @MainActor var isCurrentSession: Bool { isCurrent() }
+
+    init(baseURL: URL, isCurrent: @escaping @MainActor () -> Bool, bearer: @escaping @MainActor () -> String?,
+         exchange: @escaping Exchange) {
+        self.baseURL = baseURL
+        self.isCurrent = isCurrent
+        self.bearer = bearer
+        self.exchange = exchange
+    }
+
+    /// The query's `kinds`: the kinds on at all, once each, comma-separated, in the contract's order.
+    static func kindsParameter(_ kinds: [LioReminderKind]) -> String {
+        LioReminderKind.allCases.filter(kinds.contains).map(\.key).joined(separator: ",")
+    }
+
+    func read(tripID: String, kinds: [LioReminderKind]) async -> Outcome {
+        guard !kinds.isEmpty else { return .nothingEnabled }
+        guard !tripID.isEmpty, isCurrent(), let token = bearer(), !token.isEmpty else { return .signInRequired }
+        var url = baseURL.appending(path: "v1/trip-reminders")
+        url.append(queryItems: [URLQueryItem(name: "trip_id", value: tripID),
+                                URLQueryItem(name: "kinds", value: Self.kindsParameter(kinds))])
+        var request = URLRequest(url: url, timeoutInterval: 20)
+        request.httpMethod = "GET"
+        request.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer " + token, forHTTPHeaderField: "Authorization")
+        guard let (data, response) = try? await exchange(request), isCurrent(),
+              let http = response as? HTTPURLResponse, http.url == url, data.count <= Self.maximumResponseBytes
+        else { return .keep }
+        switch http.statusCode {
+        case 200: return LioTripRemindersReply(data, tripID: tripID).map(Outcome.read) ?? .keep
+        case 404: return .off
+        case 401: return .signInRequired
+        case 400: return .invalid
+        default: return .keep
+        }
+    }
+}
+
+extension LioTripReminderClient {
+    /// The client a host gets: none while `G2CRemindersEnabled` is off or the endpoint is not the beta's (the route is
+    /// registered for demo accounts only). Without one the home mounts no refresh, so nothing asks the route.
+    static func gated(enabled: Bool, allowsBeta: Bool, make: () -> LioTripReminderClient) -> LioTripReminderClient? {
+        enabled && allowsBeta ? make() : nil
+    }
+}
+
+#if os(iOS)
+extension LioTripReminderClient {
+    public static func internalBeta(endpoint: MessageEndpoint, enabled: Bool = LioReminderFeature.enabledInBuild,
+                                    isCurrent: @escaping @MainActor () -> Bool,
+                                    bearer: @escaping @MainActor () -> String?) -> LioTripReminderClient? {
+        gated(enabled: enabled, allowsBeta: endpoint.allowsDemoBetaActivation) {
+            LioTripReminderClient(baseURL: endpoint.url, isCurrent: isCurrent, bearer: bearer) { request in
+                let policy = URLSessionConfiguration.ephemeral
+                policy.timeoutIntervalForResource = 30
+                policy.urlCache = nil
+                policy.httpCookieStorage = nil
+                policy.urlCredentialStorage = nil
+                let delegate = LioRelayNoRedirect(bodyLength: 0, uploadFinished: nil)
+                let session = URLSession(configuration: policy, delegate: delegate, delegateQueue: nil)
+                defer { session.invalidateAndCancel() }
+                let (stream, response) = try await session.bytes(for: request)
+                let limit = min(endpoint.maximumResponseBytes, Self.maximumResponseBytes)
+                guard response.expectedContentLength <= limit else { throw URLError(.dataLengthExceedsMaximum) }
+                var body = Data()
+                for try await byte in stream {
+                    guard body.count < limit else { throw URLError(.dataLengthExceedsMaximum) }
+                    body.append(byte)
+                }
+                return (body, response)
+            }
+        }
+    }
+}
+#endif

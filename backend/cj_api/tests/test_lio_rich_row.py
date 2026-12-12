@@ -167,7 +167,7 @@ class Accepts(unittest.TestCase):
         for value in (FOLLOWUPS_VERSION, RICH_VERSION):
             ok = http.get('/v2/lio/timeline?accepts=' + value, headers=headers)
             self.assertEqual((ok.status_code, ok.json()), (200, base.json()))
-        for query in ('accepts=', 'accepts=LIO-answer-rich.2', 'accepts=lio-answer-rich.1', 'accepts=LIO-answer-rich.1+',
+        for query in ('accepts=', 'accepts=LIO-answer-rich.3', 'accepts=lio-answer-rich.1', 'accepts=LIO-answer-rich.1+',
                       'accepts=LIO-answer-rich.1%20', 'accepts=LIO-answer-rich', 'accepts=' + FOLLOWUPS_VERSION + ',' + RICH_VERSION,
                       'accepts=' + FOLLOWUPS_VERSION + '%2C' + RICH_VERSION, 'accepts=' + RICH_VERSION + '&accepts=' + RICH_VERSION,
                       'accepts=' + RICH_VERSION + '&accepts=' + FOLLOWUPS_VERSION, 'accept=' + RICH_VERSION):

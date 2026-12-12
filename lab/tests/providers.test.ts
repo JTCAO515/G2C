@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, GEMINI_ARGON, GEMINI_CARBON, JUDGE_MODELS, QWEN_MAX, REPORT_REVIEWERS, modelRole, permitted } from '../lib/model-policy.ts';
-import { arkEndpoints, googleThinkingLevel, languageModel, modelAllowed, providerReady, thinkingFields, thinkingMode } from '../lib/providers.ts';
+import { ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, CLAUDE_SONNET, COMPARISON_JURY, GEMINI_ARGON, GEMINI_CARBON, GPT_ASTRA, GPT_SOL, JUDGE_MODELS, comparisonJudges, QWEN_MAX, REPORT_REVIEWERS, modelRole, permitted } from '../lib/model-policy.ts';
+import { ACTIVE_PROVIDERS, arkEndpoints, googleThinkingLevel, languageModel, modelAllowed, providerReady, thinkingFields, thinkingMode } from '../lib/providers.ts';
 
 test('ARK_ENDPOINTS maps model names to endpoints', () => {
   assert.deepEqual(arkEndpoints(''), {});
@@ -24,7 +24,7 @@ test('contestants without a depth keep the model default; a depth is sent explic
 });
 
 test('retired providers cannot construct clients or enter the runtime roster', () => {
-  for (const model of ['openai/gpt-6.2-sol', 'zhipu/glm-5.3', 'typesafe/jev', 'volcengine/doubao-seed-2-1-pro']) {
+  for (const model of ['openai/gpt-6.2-astra', 'zhipu/glm-5.3', 'typesafe/jev', 'volcengine/doubao-seed-2-1-pro']) {
     assert.equal(modelAllowed(model), false);
     assert.equal(providerReady(model), false);
     assert.throws(() => languageModel(model, false), /不在 Lab 的运行名单/);
@@ -32,13 +32,16 @@ test('retired providers cannot construct clients or enter the runtime roster', (
 });
 
 test('models that left the line-up on 2026-12-07 cannot be called; Claude goes through its own SDK', () => {
-  for (const model of ['hunyuan/hy4-flash', 'moonshot/kimi-k2.6', 'dashscope/qwen3.8-flash', GEMINI_CARBON, 'openai/gpt-6.2-astra']) {
+  // 12-10 (JT): Sonnet 5.5 replaces Opus 5.5; GPT-6.2 Sol comes back as a judge, Astra stays out.
+  for (const model of ['hunyuan/hy4-flash', 'moonshot/kimi-k2.6', 'dashscope/qwen3.8-flash', GEMINI_CARBON, GPT_ASTRA, CLAUDE_OPUS]) {
     assert.equal(modelAllowed(model), false, model);
   }
-  assert.equal(modelAllowed(CLAUDE_OPUS), true);
-  assert.equal(modelAllowed(QWEN_MAX), true);
+  assert.equal(modelAllowed(CLAUDE_SONNET), true);
+  // 12-11 (JT): the lab drops Aliyun entirely; Qwen holds no role and cannot be called.
+  assert.equal(modelAllowed(QWEN_MAX), false);
+  assert.ok(!ACTIVE_PROVIDERS.includes('dashscope'));
   assert.equal(modelAllowed('deepseek/deepseek-flash'), true);
-  assert.throws(() => languageModel(CLAUDE_OPUS, false), /anthropic-ai\/sdk/);
+  assert.throws(() => languageModel(CLAUDE_SONNET, false), /anthropic-ai\/sdk/);
   assert.deepEqual(thinkingFields('hunyuan', false, 'off'), { reasoning_effort: 'no_think' });
 });
 
@@ -70,16 +73,33 @@ test('the thinking mode label says what the provider really does', () => {
   assert.equal(thinkingMode('zhipu/glm-5.3', false, null), '默认思考（关不掉）');
 });
 
-test('Claude Opus 5.5 and Qwen 4 Max hold every evaluator role; Gemini no longer judges', () => {
+test('Sonnet 5.5 and GPT-6.2 Sol judge; Sonnet alone authors and reviews reports; Qwen, Opus, Astra and Gemini are out', () => {
   for (const purpose of ['generate', 'reflect', 'analyze', 'synthesize']) {
     assert.equal(modelRole(purpose), 'author');
-    assert.ok(permitted(CLAUDE_OPUS, modelRole(purpose)));
-    assert.ok(permitted(QWEN_MAX, modelRole(purpose)));
+    assert.ok(permitted(CLAUDE_SONNET, modelRole(purpose)));
+    assert.equal(permitted(QWEN_MAX, modelRole(purpose)), false);
     assert.equal(permitted(GEMINI_CARBON, modelRole(purpose)), false);
+    assert.equal(permitted(GPT_SOL, modelRole(purpose)), false);
+    assert.equal(permitted(CLAUDE_OPUS, modelRole(purpose)), false);
   }
+  assert.ok(permitted(GPT_SOL, 'judge'));
+  assert.equal(permitted(GPT_SOL, 'report_review'), false);
+  assert.equal(permitted(GPT_SOL, 'answer'), false);
+  assert.ok(modelAllowed(GPT_SOL) && modelAllowed(CLAUDE_SONNET));
+  assert.equal(permitted(CLAUDE_OPUS, 'judge') || permitted(GPT_ASTRA, 'judge'), false);
+  // JT 12-11: Qwen keeps writing questions, prompts and reports but no longer judges.
+  assert.equal(permitted(QWEN_MAX, 'judge'), false);
+  assert.deepEqual([...JUDGE_MODELS], [CLAUDE_SONNET, GPT_SOL]);
+  // Controlled comparisons: any two judges on both answers; no judge is required by name.
+  assert.deepEqual([...COMPARISON_JURY], []);
+  assert.deepEqual(comparisonJudges([GPT_SOL, QWEN_MAX, CLAUDE_SONNET]), [CLAUDE_SONNET, GPT_SOL]);
+  assert.equal(comparisonJudges([QWEN_MAX, GPT_SOL]), null);
+  assert.equal(comparisonJudges([CLAUDE_SONNET]), null);
+  assert.equal(comparisonJudges([QWEN_MAX, CLAUDE_OPUS]), null);
   assert.equal(modelRole('distill'), 'answer');
   assert.equal(permitted(GEMINI_ARGON, 'judge'), false);
-  assert.ok(permitted(CLAUDE_OPUS, 'judge') && permitted(QWEN_MAX, 'judge'));
-  assert.ok(permitted(CLAUDE_OPUS, 'report_review') && permitted(QWEN_MAX, 'report_review'));
+  assert.ok(permitted(CLAUDE_SONNET, 'report_review'));
+  assert.equal(permitted(QWEN_MAX, 'report_review'), false);
+  assert.deepEqual([...AUTHOR_MODELS], [CLAUDE_SONNET]);
   assert.equal(googleThinkingLevel(GEMINI_CARBON, 'off'), 'low');
 });

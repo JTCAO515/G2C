@@ -1,0 +1,301 @@
+"""R-0 (#2660, CJ_LIO_MEMORY_COMMANDS, off by default): memory commands are answered by the program, and what it says
+comes from what really happened.
+
+This module is pure rules: which messages are a memory command (`classify`), the fixed sentences, and three small
+checks the worker uses around an ordinary answer (`paused`, `unsaved_note`, `constraint_hint`). It reads no store and
+calls no model; `cj_api.lio_memory_command_run` does the reading and writing.
+
+Recognition is deliberately narrow: only an unmistakable command is taken. A message that also asks something, or that
+uses the same words for something else ("Remember to tell me when it closes", "把第二天删掉"), is left to the ordinary
+path, where #2626 (CJ_LIO_MEMORY_STATUS) still keeps the answer from claiming a save.
+
+Kinds:
+  list      what is saved                     → the guarded items, or "nothing saved", or "memory is off"
+  remember  a preference with no question     → this turn's extraction is run now; the sentence follows its result
+  change    change a saved memory             → R-0 cannot change it in chat; says where to do it
+  forget    forget / stop / delete a memory   → R-0 cannot stop or delete it in chat; says where, and that it is still used
+  pause     "don't remember this"             → no suggestion is extracted for the rest of this conversation
+  resume    "you can remember again"          → ends a pause
+
+Safety first (#3075): a message about a crisis or an emergency - a lead kind of the new chain's gate,
+`cj_api.lio_safety_gate.recognise` - is never a memory command, whatever its words ("更新我的记忆，我被抢了"): `classify`
+returns None and the message goes the ordinary way.
+
+A formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on (#3019) gets the one ('pool', None) sentence for
+every kind (#3059).
+"""
+from dataclasses import dataclass
+import os
+import re
+
+
+SWITCH = 'CJ_LIO_MEMORY_COMMANDS'
+
+
+def enabled():
+    value = os.environ.get(SWITCH, 'off')
+    if value not in ('off', 'on'):
+        raise ValueError('explicit CJ_LIO_MEMORY_COMMANDS value required')
+    return value == 'on'
+
+
+@dataclass(frozen=True)
+class Command:
+    kind: str
+    locale: str
+
+
+_END_ZH = r'[。！!～~\s]*'
+_END_EN = r'[.!\s]*'
+_LIO_ZH = r'(?:lio[，,\s]*)?'
+_LIO_EN = r'(?:(?:hey |hi )?lio[,\s]+)?'
+_PLEASE_ZH = r'(?:请|麻烦)?(?:你)?(?:帮我)?'
+_PLEASE_EN = r'(?:please[,\s]+|can you |could you )?'
+_MEMORY_ZH = r'(?:记忆|偏好|(?:记住|记得|保存|存|存下)的(?:记忆|偏好)?)'
+_MEMORY_EN = (r'(?:memory|memories|preferences?|what you (?:remember|saved|have saved|know) about me|'
+              r'saved (?:\w+ )?(?:preferences?|info|information|details)|remembered (?:\w+ )?(?:preferences?|info|details))')
+_SLOT_EN = (r'(?:pace|budget|interests?|food (?:preferences?|tastes?)|taste in food|spice (?:level|preference)|'
+            r'lodging|hotel (?:preferences?|style)|travel (?:style|preferences?))')
+_SLOT_ZH = r'(?:节奏|预算|兴趣|口味|住宿|酒店|游览|旅行|出行)(?:偏好|习惯|喜好)?'
+
+_LIST = (
+    re.compile(_LIO_ZH + r'(?:你)?(?:都|还)?(?:记得|记住了|记着|知道|存了|保存了)(?:关于)?我(?:的)?'
+               r'(?:什么|哪些|啥|多少)(?:偏好|事情|事|东西|信息)?[吗呢？?。！!\s]*', re.I),
+    re.compile(_LIO_ZH + r'你(?:都)?(?:记住|记得|存|保存|存下)了(?:我)?(?:哪些|什么|啥)(?:偏好|东西|信息)?[吗呢？?。\s]*', re.I),
+    re.compile(_LIO_ZH + r'(?:我的)?(?:记忆|偏好)(?:里|中)?(?:现在)?(?:都)?(?:有|存了)(?:哪些|什么|啥)(?:内容|东西)?[？?。\s]*', re.I),
+    re.compile(_LIO_ZH + _PLEASE_ZH + r'(?:查看|看看|看一下|列出|列一下|说说|告诉我)(?:一下)?(?:你)?(?:记住的|保存的|存的)?(?:我的)?'
+               r'(?:记忆|偏好)(?:都有哪些|有哪些|有什么)?[吧？?。！!\s]*', re.I),
+    re.compile(_LIO_ZH + r'你(?:有)?(?:记住|保存|存)(?:了)?我的(?:什么|哪些)?偏好(?:吗|了吗)?[？?。\s]*', re.I),
+    re.compile(_LIO_EN + r'what (?:do|did) you (?:remember|know|have saved|save|keep) about me' + r'[?.!\s]*', re.I),
+    re.compile(_LIO_EN + r'what (?:have you|did you) (?:remembered|remember|saved|stored|kept)(?: about me)?' + r'[?.!\s]*', re.I),
+    re.compile(_LIO_EN + r'what(?:\'s| is| are) (?:in )?my (?:saved )?(?:memory|memories|preferences)' + r'[?.!\s]*', re.I),
+    re.compile(_LIO_EN + r'(?:which|what) (?:preferences|things|memories) (?:do you have|have you saved|are saved|did you save)'
+               r'(?: (?:for|about) me)?' + r'[?.!\s]*', re.I),
+    re.compile(_LIO_EN + _PLEASE_EN + r'(?:show me|list|tell me) (?:my |your )?(?:saved |remembered )?(?:memory|memories|preferences)'
+               r'(?: (?:you have|you saved|you remember))?' + r'[?.!\s]*', re.I),
+    re.compile(_LIO_EN + r'do you remember (?:anything|something) about me' + r'[?.!\s]*', re.I),
+)
+
+_REMEMBER_ZH = re.compile(_LIO_ZH + _PLEASE_ZH + r'(?:记住|记下|记一下|记着)(?:这个|这点|这一点)?[，,、：:\s]*(?P<body>(?:我|我们).+)', re.I)
+_REMEMBER_EN = re.compile(_LIO_EN + _PLEASE_EN + r'(?:remember|note|keep in mind|save)(?: that)?[,:\s]+(?P<body>(?:I|we|my|our)\b.+)', re.I)
+# #2800 review (two rounds): a blacklist of request words never closes ("记住我们是素食者晚饭去哪"), so a remember command is
+# taken only when its body is, whole, what the store could hold: every sentence a supported statement of a preference
+# slot (`lio_memory_preferences.stated_slots`), or one plain allergy statement (answered "not stored"). Anything else -
+# a second clause, a request, an unsupported wording - goes the ordinary way (3.2's note and #2626 still apply there).
+_CLAUSE_END = re.compile(r'[。.！!\s]+$')
+# The allergen is a short name: 1-6 characters / one or two words, never a question or request ("我对什么过敏",
+# "allergic to what", "allergic to peanuts recommend": #2800 third review).
+_NOT_ALLERGEN_ZH = r'(?![^过]*?(?:什么|哪|谁|啥|几|推荐|帮|给|避|找|订|排|吗|呢))'
+_NOT_ALLERGEN_EN = (r'(?!(?:\w+ )?(?:and|or|so|but|then|plus|what|which|who|how|recommend|suggest|find|book|plan|show|'
+                    r'give|tell|please|help|avoid|any|some)\b)')
+_ALLERGY_ALONE = re.compile(r'(?:我|我们)对' + _NOT_ALLERGEN_ZH + r'[^，,。.！!？?\s、；;：:过]{1,6}过敏|'
+                            r"(?:I am|I'm|we are|we're) allergic to " + _NOT_ALLERGEN_EN + r'[A-Za-z]+(?: [A-Za-z]+)?', re.I)
+_CHANGE = (
+    re.compile(_LIO_ZH + _PLEASE_ZH + r'把(?:我的?)?(?:' + _MEMORY_ZH + r'(?:里|中)?的?)' + r'.{0,12}?(?:改成|改为|换成|更新为|设为).+' + _END_ZH, re.I),
+    re.compile(_LIO_ZH + _PLEASE_ZH + r'把(?:我的?)?.{1,10}?(?:偏好|记忆)(?:改成|改为|换成|更新为|设为).+' + _END_ZH, re.I),
+    re.compile(_LIO_ZH + _PLEASE_ZH + r'(?:修改|更改|更新|改一下|改改)(?:一下)?(?:我的?)?(?:' + _SLOT_ZH + r')?(?:记忆|偏好)' + r'.*', re.I),
+    re.compile(_LIO_ZH + _PLEASE_ZH + r'(?:我的)?(?:' + _MEMORY_ZH + r')(?:里)?(?:的)?.{0,10}?(?:要)?(?:改成|改为|换成|更新为|更新一下|改一下)' + r'.*', re.I),
+    re.compile(_LIO_EN + _PLEASE_EN + r'(?:change|update|edit|correct|set) (?:my |the )?(?:saved |remembered |stored )' + r'.+', re.I),
+    re.compile(_LIO_EN + _PLEASE_EN + r'(?:change|update|edit|correct) (?:my |the )?(?:memory|memories|preferences?)' + r'.*', re.I),
+    re.compile(_LIO_EN + _PLEASE_EN + r'(?:change|update|edit|set) (?:my |the )?' + _SLOT_EN + r' (?:preference |memory )?(?:to|as) .+', re.I),
+    re.compile(_LIO_EN + _PLEASE_EN + r'(?:change|update|edit) what you (?:remember|saved|have saved|know)(?: about me)?' + r'.*', re.I),
+)
+
+_FORGET = (
+    re.compile(_LIO_ZH + _PLEASE_ZH + r'(?:把)?(?:我的?)?(?:' + _SLOT_ZH + r')?(?:' + _MEMORY_ZH + r')(?:都|全部)?'
+               r'(?:忘掉|忘记|删掉|删除|清除|清空|停用|去掉)(?:吧|了)?' + _END_ZH, re.I),
+    re.compile(_LIO_ZH + _PLEASE_ZH + r'(?:忘掉|忘记|删掉|删除|清除|清空|停用|去掉|别再用|不要再用)(?:掉)?(?:你)?(?:所有)?(?:关于)?(?:我的?)?'
+               r'(?:' + _SLOT_ZH + r')?(?:' + _MEMORY_ZH + r')' + _END_ZH, re.I),
+    re.compile(_LIO_ZH + _PLEASE_ZH + r'(?:忘掉|忘记)(?:我的?)(?:' + _SLOT_ZH + r')' + _END_ZH, re.I),
+    re.compile(_LIO_ZH + r'(?:以后)?(?:别|不要)再(?:用|参考)(?:我的?)?(?:' + _SLOT_ZH + r')?(?:' + _MEMORY_ZH + r')(?:了)?' + _END_ZH, re.I),
+    re.compile(_LIO_EN + _PLEASE_EN + r'(?:forget|delete|remove|erase|clear|wipe|stop using|don\'t use|do not use)'
+               r'(?: about)?(?: all(?: of)?)? (?:my |the |your )?' + _MEMORY_EN + r'(?: about me)?' + _END_EN, re.I),
+    re.compile(_LIO_EN + _PLEASE_EN + r'(?:forget|delete|remove|erase|stop using|don\'t use|do not use)(?: about)? my ' + _SLOT_EN
+               + r'(?: preference)?' + _END_EN, re.I),
+    re.compile(_LIO_EN + _PLEASE_EN + r'(?:forget|delete|erase) (?:everything|all) (?:you know |you remember |you saved )?about me' + _END_EN, re.I),
+)
+
+_PAUSE = (
+    re.compile(_LIO_ZH + r'(?:这次|这段对话|这次对话|今天)?(?:里)?(?:先)?(?:别|不要|不用|别再|不要再)(?:帮我)?(?:记|记住|记下|记录|保存|存)'
+               r'(?:我说的)?(?:这个|这些|这条|任何东西|任何内容|了|啊|哦|吧)?' + _END_ZH, re.I),
+    re.compile(_LIO_ZH + r'(?:先)?(?:暂停|关掉|停一下|停止)(?:一下)?记(?:忆|录)?' + _END_ZH, re.I),
+    re.compile(_LIO_EN + r'(?:please[,\s]+)?(?:don\'t|do not|dont) (?:remember|save|store|keep|note) (?:this|that|any of this|anything)'
+               r'(?: (?:for now|this time|in this chat|from this chat|right now))?' + _END_EN, re.I),
+    re.compile(_LIO_EN + r'(?:please[,\s]+)?(?:stop|pause) (?:remembering|saving|storing)(?: (?:things|anything|for now|in this chat))?' + _END_EN, re.I),
+    re.compile(_LIO_EN + r'(?:this is )?off the record' + _END_EN, re.I),
+)
+
+_RESUME = (
+    re.compile(_LIO_ZH + r'(?:恢复记忆|恢复记录|可以记了|可以记住了|可以继续记了|继续记吧|继续记|重新开始记|开始记吧)' + _END_ZH, re.I),
+    re.compile(_LIO_EN + r'(?:resume (?:memory|remembering|saving)|you can remember (?:things |again|things again)+|'
+               r'start remembering again|you can (?:save|remember) again)' + _END_EN, re.I),
+)
+
+_HAN = re.compile(r'[㐀-鿿]')
+
+
+def _locale(text, fallback):
+    return 'zh' if _HAN.search(text) else 'en' if re.search(r'[A-Za-z]', text) else fallback
+
+
+def _whole_statement(body):
+    from cj_api.lio_memory_preferences import sensitive, stated_slots
+    if sensitive(body):
+        return _ALLERGY_ALONE.fullmatch(body) is not None
+    return bool(stated_slots(body))
+
+
+def about_safety(text):
+    """True when the new chain's gate opens its emergency route on this message (crisis, emergency, police, lost
+    documents, medical, overstay): the same recogniser, not a second list. The rules before #3079 alone, as the gate
+    routes (#3089 step 1, coordinator 1274): what only #3079's patterns find keeps its route, a memory command included,
+    with the reviewed lines first (#3080 review 7)."""
+    from cj_api.lio_safety_gate import LEAD_KEYS, recognise
+    return bool(LEAD_KEYS.intersection(recognise(text, acute=False)))
+
+
+def classify(text, locale='zh', *, safety=True):
+    """The memory command this whole message is, or None (then it goes the ordinary way). A message about a crisis or an
+    emergency is none (#3075); `safety=False` is only for the worker (`cj_api.lio_memory_command_run.respond`), which
+    then logs it deferred and extracts nothing from it."""
+    command = _classify(text, locale)
+    if command is not None and safety and about_safety(text):
+        return None
+    return command
+
+
+def _classify(text, locale):
+    if type(text) is not str:
+        return None
+    text = text.strip()
+    if not text or len(text) > 200 or '\n' in text:
+        return None
+    lang = _locale(text, locale)
+    for kind, patterns in (('pause', _PAUSE), ('resume', _RESUME), ('list', _LIST), ('forget', _FORGET), ('change', _CHANGE)):
+        if any(pattern.fullmatch(text) for pattern in patterns):
+            return Command(kind, lang)
+    match = _REMEMBER_ZH.fullmatch(text) or _REMEMBER_EN.fullmatch(text)
+    if match is not None:
+        body = _CLAUSE_END.sub('', match['body'])
+        if _whole_statement(body):
+            return Command('remember', lang)
+    return None
+
+
+# What the traveler sees. Never "saved" unless the store says so; "this conversation" (not "today") on the old path,
+# where a conversation does not carry another one's words (总控 12-09, b100-r-plan §3.1).
+_MEMORY_PAGE = {'zh': '可以在「记忆」页查看和修改。', 'en': 'You can see and change them on the Memory page.'}
+REPLIES = {
+    # #3063: no claim about what is stored. Items saved before consent was withdrawn stay readable and deletable on the
+    # Memory page; only their use stops. No place to turn Memory on is named: the Memory page has no such switch, and
+    # the Privacy page shows one only in builds with G2C_MEMORY_CONSENT_ENABLED.
+    ('list', 'not_granted'): {'zh': '记忆功能现在没有开启，所以我不会用到记忆里的内容。如果以前保存过偏好，可以在「记忆」页查看或删除。',
+                              'en': "Memory isn't on right now, so I'm not using anything in it. If you saved preferences before, you can see or delete them on the Memory page."},
+    ('list', 'empty'): {'zh': '目前没有保存的偏好。' + _MEMORY_PAGE['zh'],
+                        'en': "No preferences are saved yet. " + _MEMORY_PAGE['en']},
+    ('list', 'unreadable'): {'zh': '我现在读不到你保存的偏好，请稍后再问，或者到「记忆」页查看。',
+                             'en': "I can't read your saved preferences right now. Please ask again later, or check the Memory page."},
+    ('remember', 'not_granted'): {'zh': '记忆功能还没开启，所以这条没有保存。这次对话里我会照这个来。',
+                                  'en': "Memory isn't turned on, so this wasn't saved. I'll follow it in this conversation."},
+    ('remember', 'sensitive'): {'zh': '这类信息（忌口、健康、信仰相关）现在还不会存进记忆。这次对话里我会照顾到。',
+                                'en': "This kind of information (diet rules, health, faith) isn't saved to memory yet. I'll keep it in mind in this conversation."},
+    ('remember', 'not_saved'): {'zh': '这条我没存上。这次对话里我会照这个来；也可以在「记忆」页手动添加。',
+                                'en': "I couldn't save this. I'll follow it in this conversation; you can also add it yourself on the Memory page."},
+    ('remember', 'candidate'): {'zh': '这条还没有保存：点下方的「记住」才会存下来。这次对话里我会照这个来。',
+                                'en': "This isn't saved yet. Tap Remember below if you want to keep it. I'll follow it in this conversation."},
+    ('change', None): {'zh': '在聊天里我还改不了已保存的记忆，请在「记忆」页修改。这次对话里我会按你刚说的来。',
+                       'en': "I can't change saved memories in chat yet; please change it on the Memory page. In this conversation I'll go by what you just said."},
+    ('forget', None): {'zh': '在聊天里我还不能停用或删除记忆，请在「记忆」页操作；在那之前它还会被用到。',
+                       'en': "I can't stop or delete memories in chat yet; please do it on the Memory page. Until then it will still be used."},
+    ('pause', None): {'zh': '好的，这次对话里我不再提议记住任何内容。说“恢复记忆”就恢复。',
+                      'en': "OK, I won't suggest remembering anything for the rest of this conversation. Say \"resume memory\" to turn it back on."},
+    ('resume', None): {'zh': '好的，这次对话里我会照常提议记住你的偏好，点「记住」才会保存。',
+                       'en': "OK, I'll suggest preferences to remember again in this conversation; nothing is saved until you tap Remember."},
+    # #3059: every command from a formal sign-in pool account while CJ_SIGNIN_POOL_MEMORY_OFF is on (#3019). Such an
+    # account cannot turn Memory on, and nothing it says is used later: the sentences above would not be true for it.
+    # No claim about what is stored: items kept from before the switch stay readable on the Memory page (#3019).
+    # Only Memory is promised: the message itself and a trip's needs are still kept as for any account.
+    ('pool', None): {'zh': '这个账号不使用记忆，你说的偏好也不会存进记忆。这次对话里我会照你说的来。',
+                     'en': "This account doesn't use Memory, and nothing you say here is saved to it. In this conversation I'll go by what you say."},
+}
+
+
+def reply(kind, locale, outcome=None, titles=()):
+    """The fixed sentence for a command and its real outcome. `titles` only for a saved list."""
+    lang = 'en' if locale == 'en' else 'zh'
+    if kind == 'list' and outcome == 'saved':
+        head = '我目前保存了这些偏好：' if lang == 'zh' else 'These are the preferences I have saved:'
+        return '\n'.join((head, *('- ' + title for title in titles), _MEMORY_PAGE[lang]))
+    return REPLIES[(kind, outcome)][lang]
+
+
+def paused(earlier):
+    """True when the traveler's latest pause/resume command among `earlier` (oldest first) is a pause."""
+    state = False
+    for text in earlier:
+        command = classify(text)
+        if command is not None and command.kind in ('pause', 'resume'):
+            state = command.kind == 'pause'
+    return state
+
+
+# 3.2: a first-person diet, allergy or mobility statement inside an ordinary question is never saved (M-2 gate), so the
+# answer says so once. First person keeps "我想看清真寺建筑" out; the M-2 word list decides what is health or faith.
+_FIRST_PERSON = re.compile(r'(?:我|我们|咱们|\bI\b|\bI\'m\b|\bwe\b|\bwe\'re\b|\bmy\b|\bour\b)', re.I)
+_DIET_RULE = re.compile(r'不吃|不能吃|吃不了|不碰|忌口|\b(?:can\'t|cannot|don\'t|do not|never) eat\b|\bno (?:pork|beef|meat|alcohol)\b', re.I)
+NOTE = {'zh': '（这条没有存进记忆，这次对话里我会照顾到。）', 'en': "(This wasn't saved to memory; I'll keep it in mind in this conversation.)"}
+
+
+def _constraint(text):
+    from cj_api.lio_memory_preferences import sensitive
+    return type(text) is str and (sensitive(text) or _DIET_RULE.search(text) is not None)
+
+
+# A clause about going to see something ("我想看清真寺建筑", "we want to visit a mosque") is not a statement about
+# oneself, even with a first person and a listed word in it.
+_SIGHTSEEING = re.compile(r'看|去|参观|逛|拍|游览|\b(?:visit|visiting|see|seeing|tour|explore|photograph)\b', re.I)
+
+
+def first_person_constraint(text):
+    if not _constraint(text):
+        return False
+    for clause in re.split(r'[。！!？?；;，,\n]|(?<=[.])\s', text):
+        if _constraint(clause) and _FIRST_PERSON.search(clause) and not _SIGHTSEEING.search(clause):
+            return True
+    return False
+
+
+def unsaved_note(text, locale, outcome):
+    """The one program line for an ordinary answer whose turn stated something that will not be saved, or None.
+    `outcome` is this turn's extraction outcome (`cj_api.local_lio_memory.LioMemoryExtraction.extract_outcome`)."""
+    lang = 'en' if locale == 'en' else 'zh'
+    if outcome in ('rejected', 'not_granted_cue') or first_person_constraint(text):
+        return NOTE[lang]
+    return None
+
+
+# 3.3: no trip information on the old path, so before Lio recommends food or things to do it asks once per
+# conversation about diet and mobility limits. Topic words are this table's own (lio_followups.topics knows only
+# payment, taxi and entry).
+_EAT_PLAY = re.compile(
+    r'吃什么|吃啥|好吃|美食|小吃|餐厅|饭店|馆子|吃饭|晚饭|午饭|早饭|早餐|午餐|晚餐|夜宵|宵夜|菜馆|特色菜|'
+    r'玩什么|玩啥|好玩|景点|去哪(?:儿|里)?玩|逛什么|逛哪|去哪逛|游玩|一日游|半日游|'
+    r'\b(?:eat|food|restaurants?|dinner|lunch|breakfast|brunch|snacks?|street food|cuisine|dishes)\b|'
+    r'\b(?:things to do|what to do|attractions?|sights?|sightseeing|places to (?:visit|see|go)|day trip|must[- ]see)\b', re.I)
+HINT = {'zh': '我还不知道你们有没有忌口或行动上的限制，有的话告诉我。',
+        'en': "I don't know yet whether you have any diet or mobility limits; tell me if you do."}
+
+
+def eat_or_play(text):
+    return type(text) is str and _EAT_PLAY.search(text) is not None
+
+
+def constraint_hint(text, locale, earlier):
+    """The fixed hint for the first food or things-to-do question of a conversation that has not mentioned any diet or
+    mobility limit, or None. `earlier` are this conversation's earlier originals; an earlier food or things-to-do
+    question means the hint was already given (or was not needed)."""
+    if not eat_or_play(text) or _constraint(text):
+        return None
+    if any(eat_or_play(previous) or _constraint(previous) for previous in earlier):
+        return None
+    return HINT['en' if locale == 'en' else 'zh']

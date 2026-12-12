@@ -1,8 +1,8 @@
 """CJ_LIO_DIALOGUE_HISTORY (off by default): the ordinary answer sees the real back-and-forth (P0-A, five-traveler drill 12-08).
 
-Without it the read-only answer context is the traveler's earlier originals and the current text, all as user messages (or, with
-CJ_LIO_ASSISTANT_CONTEXT=1, the last three replies cut to 400 characters). The model read eight unanswered user messages as one
-eight-part question and answered the old ones again. With the switch on and the account named in
+Without it the read-only answer context is the traveler's earlier originals and the current text, all as user messages (the
+older CJ_LIO_ASSISTANT_CONTEXT, the last three replies cut to 400 characters, was retired in #2657). The model read eight
+unanswered user messages as one eight-part question and answered the old ones again. With the switch on and the account named in
 CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON, every earlier original is followed by one assistant message:
 
 * the visible text of its completed RUN, cut to REPLY_CHARACTERS with a marked cut;
@@ -138,6 +138,10 @@ def answer_context(database, binding, history, texts, refs, question, *, mask=No
         _audit.info('LIO_ANSWER_CONTEXT_SKIPPED run_id=%s reason=replies_unavailable', binding.run_id)
         return None
     messages = alternate(history, texts, refs, replies, answered, locale)
+    if replies is not None:
+        # P-3 follow-up (#2643): the replies `alternate` shows as text (a placeholder is not noted).
+        from cj_message.lio_context_given import note
+        note(getattr(binding,'run_id',None), replies=[ref['message_id'] for ref in refs if ref['message_id'] in replies])
     _audit.info('LIO_ANSWER_CONTEXT run_id=%s roles=%s chars=%d', binding.run_id, roles(messages, len(messages) - 1),
                 sum(len(m['content']) for m in messages if type(m.get('content')) is str))
     return messages

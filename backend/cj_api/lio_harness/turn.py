@@ -13,12 +13,13 @@ from .facts import collect_cards_and_dropped
 from dataclasses import replace
 
 from .failure import GiveConservative, conservative, conservative_text, decide
-from .gate import card_domains_to_leave_out, fixed_lines, safe_text, safety_gate
+from .gate import card_domains_to_leave_out, fixed_lines, keep_reminder, notice_lines, safety_gate, strip_unsafe, supplement_lines
 from .intents import TABLE_VERSION
 from .loop import run_loop
 from .packs import PACKS
 from .prompt import PROMPT_VERSION
 from .router import route_intent
+from .switch import safety_profile_enabled
 from .data import Reply, TurnResult
 from .verify import enforced, trace_entry, verify
 
@@ -36,7 +37,7 @@ def _trace(request, gate, route):
     packs = [key for key in (route.intent.pack, *route.intent.aux_packs) if key]
     return dict(chain=VERSION, prompt=PROMPT_VERSION, intents=TABLE_VERSION, run_id=request.run_id,
                 message_id=request.message_id, locale=request.locale,
-                gate=dict(risk=gate.risk, keys=list(gate.keys)),
+                gate=dict(risk=gate.risk, keys=list(gate.keys), **({'notice': list(gate.notice)} if gate.notice else {})),
                 route=dict(intent=route.intent.key, channel=route.intent.channel, by=route.by, missing=list(route.missing),
                            packs={key: PACKS[key].version for key in packs}, step_limit=route.intent.step_limit,
                            effort=route.intent.effort, contract=route.intent.contract))
@@ -52,10 +53,23 @@ def _finish(ports, request, result):
 
 def handle_turn(request, ports, *, disabled_checks=frozenset()):
     state = ports.state.load(request)
-    gate = safety_gate(request, state)
+    profile = None
+    if safety_profile_enabled():
+        from .safety_profile import for_turn
+        profile = for_turn(request, state)
+        # The checks of step 6 get it with the state they already take.
+        state = replace(state, safety_profile=profile)
+    gate = safety_gate(request, state, profile)
     route = route_intent(request, state, gate, classify=ports.classify, memory_intent=ports.memory_intent)
     trace = dict(_trace(request, gate, route), stretch=None if state.stretch is None else state.stretch.as_trace())
+    if profile is not None:
+        # What R-2b and the later checks read: the keys that hold this turn and the file constraints the conversation took back.
+        trace['safety_profile'] = dict(keys=list(profile.keys), taken_back=[stated.key for stated in profile.taken_back])
     channel = route.intent.channel
+    # #3089 step 1: on its own route, the reviewed lines for what only #3079's patterns found come first.
+    noticed = notice_lines(request, gate)
+    if noticed:
+        trace['notice_lead'] = noticed
     if channel == 'legacy':
         return _finish(ports, request, TurnResult('declined', reason='legacy_intent', trace=dict(trace, outcome='declined')))
     if channel == 'program':
@@ -63,6 +77,8 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         reply = program(request, state) if program is not None else None
         if reply is None:
             return _finish(ports, request, TurnResult('declined', reason='no_program', trace=dict(trace, outcome='declined')))
+        if noticed:
+            reply = replace(reply, text='\n\n'.join(part for part in (noticed.strip(), reply.text.strip()) if part))
         return _finish(ports, request, TurnResult('reply', reply, trace=dict(trace, outcome='program')))
     if channel == 'fixed_only':
         # No model call. Without a reviewed sentence the traveler still gets an answer, the conservative one.
@@ -70,7 +86,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         reply = Reply(lines, conservative=False) if lines else Reply(conservative_text(request), conservative=True)
         outcome = 'fixed' if lines else 'conservative'
         return _finish(ports, request, TurnResult('reply', reply, trace=dict(trace, outcome=outcome)))
-    lead = fixed_lines(request, gate) if channel == 'fixed' else ''
+    lead = fixed_lines(request, gate) if channel == 'fixed' else noticed
     cards, cards_dropped = collect_cards_and_dropped(request, state, route, without_domains=card_domains_to_leave_out(gate))
     context = assemble(request, state, route, ports.tools.definitions(), cards)
     trace.update(
@@ -82,6 +98,11 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     while True:
         draft = run_loop(context, route, ports, request, state, effort=effort, calls=trace['calls'], ran=ran,
                          failed=failed, found=found)
+        # Tasting advice is out before anything weighs the draft (the checks, the retry feedback, the conservative tiers).
+        stripped = strip_unsafe(draft.text, request, gate)
+        if stripped != draft.text:
+            trace['tasting_stripped'] = True
+            draft = replace(draft, text=stripped)
         sources += draft.sources
         results = verify(draft, request, state, route, cards, disabled=disabled_checks)
         problems = enforced(results)
@@ -94,7 +115,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         action = decide(attempt, problems, effort=effort or route.intent.effort)
         if isinstance(action, GiveConservative):
             trace['outcome'] = 'conservative'
-            if lead:
+            if lead and channel == 'fixed':
                 # A fixed lead already is the reviewed answer; nothing is added to it.
                 reply = compose('', lead=lead, cards=cards, conservative=True)
                 trace['conservative_tier'] = 'fixed'
@@ -110,12 +131,15 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
             # A trimmed answer keeps what it is based on (a policy answer cites its rules card); the official tier names
             # the cards' channels. The card and plain tiers state nothing, so they cite nothing.
             cited = cards if fallback.tier in ('trimmed', 'official') else ()
-            reply = compose(fallback.text, draft_sources=fallback.sources, cards=cited,
+            reply = compose(fallback.text, lead=lead, draft_sources=fallback.sources, cards=cited,
                             conservative=True, show=fallback.cards, trace=trace)
             trace['conservative_tier'] = fallback.tier
             break
         context = context.with_feedback(draft, action.feedback)
         effort = action.effort or effort
         attempt += 1
-    reply = replace(reply, text=safe_text(reply.text, request, gate))
+    text = supplement_lines(reply.text, request, gate)
+    if trace.get('tasting_stripped'):
+        text = keep_reminder(text, request)
+    reply = replace(reply, text=text)
     return _finish(ports, request, TurnResult('reply', reply, trace=trace))
