@@ -32,6 +32,8 @@ SCENARIOS = (
     ('place_search', 'denied'), ('weather', 'matched'), ('weather', 'empty'), ('weather', 'invalid'),
     ('fact', 'matched'), ('fact', 'empty'),
     ('place_detail', 'final'), ('place_detail', 'duplicate'), ('place_detail', 'reworded'),
+    ('place_search', 'last-search'),
+    ('place_detail', 'mismatch'), ('place_route', 'mismatch'),
 )
 SUBJECTS = [f'm4-synthetic-feedback-{i}' for i in range(len(SCENARIOS))]
 
@@ -74,6 +76,8 @@ def exercise(api, database, auth, memory, root, subject, name, case, audit):
         if detail_case == 'final':
             question = RESTAURANTS
     retry = detail_case in ('duplicate', 'reworded')
+    if case == 'last-search':
+        question = RESTAURANTS
     if case == 'city':
         question = question.replace(' in Shanghai', '')
     if name == 'visitor_fact' and case in ('matched', 'other-city'):
@@ -99,7 +103,7 @@ def exercise(api, database, auth, memory, root, subject, name, case, audit):
     assert posted.status_code == 200
     packets = []
     dispatched = case not in ('city', 'missing')
-    prior = dispatched and name in ('place_detail', 'place_route')
+    prior = (dispatched and name in ('place_detail', 'place_route')) or case == 'last-search'
     target_step = 2 if prior else 1
     args = tools.EXAMPLES[name].copy()
     if case == 'missing':
@@ -114,6 +118,8 @@ def exercise(api, database, auth, memory, root, subject, name, case, audit):
         assert packet['tools'] == list(tools.TOOLS)
         if prior and step == 1:
             target, values = 'place_search', SEARCH_ARGS if detail_case else tools.EXAMPLES['place_search']
+        elif case == 'last-search' and step == 2:
+            target, values = 'place_search', dict(SEARCH_ARGS, keyword='garden')
         elif step == target_step:
             target, values = name, followup(name, packet['messages'][-1]) if prior else args
         elif retry and step == 3:
@@ -137,7 +143,10 @@ def exercise(api, database, auth, memory, root, subject, name, case, audit):
 
     async def place(config, request, credentials, *, before_send, send_under_fence, **options):
         await confirm_model_write(before_send, send_under_fence)
-        if prior and request.path.endswith('/text'):
+        if case == 'last-search':
+            assert request.query.keyword == ('Yu Garden' if len(packets) == 1 else 'garden')
+            payload = dict(status='1', info='OK', infocode='10000', count='0', pois=[])
+        elif prior and request.path.endswith('/text'):
             if detail_case:
                 assert request.query.keyword == ('garden' if len(packets) == 3 else 'park')
             payload = dict(status='1', info='OK', infocode='10000', count='2', pois=[POI, SECOND])
@@ -146,7 +155,14 @@ def exercise(api, database, auth, memory, root, subject, name, case, audit):
                 assert request.query.provider_id == POI['id']
             if name == 'place_route':
                 assert (request.query.origin.provider_id, request.query.destination.provider_id) == (POI['id'], SECOND['id'])
-            if case == 'empty':
+            if case == 'mismatch':
+                # Valid supplier response, but for a different place or different route origin.
+                if name == 'place_detail':
+                    payload = dict(status='1', info='OK', infocode='10000', count='1', pois=[SECOND])
+                else:
+                    payload = dict(status='1', info='OK', infocode='10000', count='0',
+                                   route=dict(origin='121.50,31.27', destination=SECOND['location'], paths=[]))
+            elif case == 'empty':
                 payload = dict(status='1', info='OK', infocode='10000', count='0')
                 if name == 'place_route':
                     payload['route'] = dict(origin=POI['location'], destination=SECOND['location'], paths=[])
@@ -253,7 +269,16 @@ def exercise(api, database, auth, memory, root, subject, name, case, audit):
     elif case == 'missing':
         assert f'the field {missing} is missing' in text and tools.example(name) in text, text
         assert tools.parse(ToolCall('example', name, json.dumps(tools.EXAMPLES[name]))) == tools.EXAMPLES[name]
+        assert 'Send the call again' not in text and 'only if another tool call is available' in text
+        if name in ('weather', 'fact', 'visitor_fact'):
+            assert packets[-1]['tool_choice'] == 'none'
+            assert 'could not verify' in text
     else:
+        if case == 'last-search':
+            assert packets[-1]['tool_choice'] == 'none'
+            hint = json.loads(text)['next_step']
+            assert 'only if another tool call is available' in hint and 'could not find' in hint
+            case = 'empty'
         check_result(name, case, text, cited, key)
 
 
@@ -264,7 +289,13 @@ def check_result(name, case, text, cited, key):
     row, = body['results']
     assert (row['name'], row['tool']) == (name, registration.removeprefix('tool.'))
     result = row['result']
-    if case == 'upstream':
+    if case == 'mismatch':
+        assert result['outcome'] == 'binding_mismatch' and result['places'] == result['routes'] == []
+        assert '121.50,31.27' not in text
+        target = 'place details' if name == 'place_detail' else 'route'
+        assert 'could not verify the ' + target in body['next_step']
+        assert 'Do not invent' in body['next_step'] and 'Do not repeat the same call' in body['next_step']
+    elif case == 'upstream':
         assert result['outcome'] == 'rate_limited'
         assert 'Do not send the same call again' in body['next_step']
         assert 'say what you could not confirm' in body['next_step']

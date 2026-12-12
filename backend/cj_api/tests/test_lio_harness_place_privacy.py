@@ -122,6 +122,9 @@ class PlacePrivacy(unittest.TestCase):
                     result = port.call('place_route', args, self.ctx)
                     self.assertFalse(result.ok)
                     self.assertNotIn('PRIVATE', result.content)
+                    self.assertIn('do not retry or switch labels', result.content)
+                    self.assertIn('do not invent a route', result.content)
+                    self.assertIn(tools.example('place_route'), result.content)
         self.assertEqual((len(self.worker.operations), self.ctx.run.lookups, self.ctx.run.begun), (3, 3, 3))
 
     def test_missing_role_can_be_supplied_without_changing_the_original_label(self):

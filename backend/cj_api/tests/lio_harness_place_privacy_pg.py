@@ -19,7 +19,7 @@ SECOND = dict(id='POI_PRIVATE_B', name='合成广场', location='121.5,31.24')
 
 
 @patch('asyncio.open_connection', new=reject_unmocked_connection)
-def check(api, _headers, database, auth, _subject, _scope, memory, root, *, followup=False, revoke=False):
+def check(api, _headers, database, auth, _subject, _scope, memory, root, *, followup=False, revoke=False, conflict=False):
     subjects = frozenset({SUBJECT})
     scope = pg.scope_for(pg.ISSUER, SUBJECT)
     headers = {'Authorization': 'Bearer ' + pg.dev_auth.token(auth, SUBJECT, 300),
@@ -65,7 +65,8 @@ def check(api, _headers, database, auth, _subject, _scope, memory, root, *, foll
             payload = dict(count='1', route=dict(origin=start, destination=end, paths=[path]))
         elif request.path.endswith('/detail'):
             assert request.query.provider_id == POI['id']
-            payload = dict(count='1', pois=[POI])
+            detail = dict(POI, location='121.48,31.24') if conflict else POI
+            payload = dict(count='1', pois=[detail])
         else:
             payload = dict(count='2', pois=[POI, SECOND])
         raw = pg.encode(dict(status='1', info='OK', infocode='10000', **payload))
@@ -123,7 +124,11 @@ def check(api, _headers, database, auth, _subject, _scope, memory, root, *, foll
         print('PASS local revocation, detail write blocked, no retry, unsettled INTENT, RUN unknown')
         return
     assert outcome.status == 'completed' and len(packets) == (4 if followup else 2), (outcome.status, len(packets))
-    if followup:
+    if conflict:
+        assert sent == ['/v3/place/text', '/v3/place/detail'], sent
+        expected += ['place', 'model', 'model']
+        keys += ['tool.1.0', 'model.tool_turn.2', 'model.tool_turn.3']
+    elif followup:
         expected += ['place', 'model', 'route', 'model']
         keys += ['tool.1.0', 'model.tool_turn.2', 'tool.2.0', 'model.tool_turn.3']
     assert operations == sorted(keys), operations
@@ -139,7 +144,16 @@ def check(api, _headers, database, auth, _subject, _scope, memory, root, *, foll
     assert result['places'][0]['typecode']['value'] == POI['typecode']  # Safety checks consume the public category.
     for key in ('id', 'parent', 'navi_poiid'):
         assert POI[key] not in content, key
-    if followup:
+    if conflict:
+        assert packets[-1]['tool_choice'] == 'none'
+        refused = packets[-1]['messages'][-1]
+        assert (refused['role'], refused['tool_call_id']) == ('tool', 'lookup-3')
+        text = refused['content']
+        assert 'Send the call again' not in text
+        assert 'conflict' in text and 'do not retry' in text
+        assert 'could not verify' in text and 'do not invent' in text
+        assert tools.example('place_route') in text
+    elif followup:
         assert '2350' in packets[3]['messages'][-1]['content']
     expected_tools = {t['function']['name']: t['function'] for t in tools.TOOLS}
     for step, packet in enumerate(packets, 1):
@@ -150,9 +164,10 @@ def check(api, _headers, database, auth, _subject, _scope, memory, root, *, foll
     print('PASS private PG, model requests:', len(packets), 'settled operations:', len(journal))
 
 
-def main(*, followup=False, revoke=False):
+def main(*, followup=False, revoke=False, conflict=False):
     harness = pg.projection.harness
-    with patch.object(pg.lio_dispatch_concurrency_pg, 'check_dispatch', partial(check, followup=followup, revoke=revoke)), \
+    scenario = partial(check, followup=followup, revoke=revoke, conflict=conflict)
+    with patch.object(pg.lio_dispatch_concurrency_pg, 'check_dispatch', scenario), \
          patch.object(harness, 'exercise', lambda auth, config: pg.projection.exercise(
              auth.parent / 'place', config, dispatch_check=True, extra_subjects=[SUBJECT])):
         harness.main()
@@ -162,3 +177,4 @@ if __name__ == '__main__':
     main()
     main(followup=True)
     main(followup=True, revoke=True)
+    main(followup=True, conflict=True)

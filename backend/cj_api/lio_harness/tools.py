@@ -107,8 +107,12 @@ def needs_city(name):
 
 
 def bad_arguments(name, problem):
-    return ('%s was not run: %s. Send the call again with exactly the fields its definition lists, for example %s.'
-            % (name, problem, example(name)))
+    guidance = ('Answer from what you have and say what you could not verify. '
+                'Correct the arguments only if another tool call is available and the values are known.')
+    if name == 'place_route':
+        guidance += (' If coordinates conflict for the same place and point role, do not retry or switch labels. '
+                     'Say the route is unverified and do not invent a route, distance or time.')
+    return '%s was not run: %s. %s For the argument format only, see %s.' % (name, problem, guidance, example(name))
 
 
 def upstream_failed(name):
@@ -116,10 +120,20 @@ def upstream_failed(name):
             'what you have and say what you could not confirm.' % name)
 
 
+# The response could not be matched to the request. Preserve the original outcome and evidence.
+BINDING_MISMATCH = MappingProxyType({
+    'place_detail': 'The result does not match the requested place. Say you could not verify the place details. '
+                    'Do not invent details or cite this result as confirmation. Do not repeat the same call.',
+    'place_route': 'The result does not match the requested route. Say you could not verify the route. '
+                   'Do not invent directions, distance or travel time. Never cite this result as confirmation. '
+                   'Do not repeat the same call.',
+})
+
+
 def no_results(name):
     hint = {
-        'place_search': 'Try once more with a shorter or more common keyword (the place name alone, without district or '
-                        'street), or answer without it and say you could not find the place.',
+        'place_search': 'Say you could not find the place. Try a different, shorter or more common keyword '
+                        'only if another tool call is available and it would help.',
         'place_detail': 'Answer from this turn’s search results and say which details you could not verify. '
                         'Do not invent details or show IDs or labels to the traveler. Never repeat the same search. '
                         'Search the place again with place_search using a different keyword only if another tool call '
