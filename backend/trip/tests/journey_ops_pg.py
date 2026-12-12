@@ -660,6 +660,28 @@ def main(config, conninfo):
     print('PASS P4-f: propose takes the caller\'s trip-ops- key (same key same proposal, other ops id_reused, '
           'query reconciles); prompt_file says unknown facts, lists pending proposals and reads the segment start')
 
+    # ============================================ F5-b: the feasibility check of a Lio proposal (#2737)
+    from cj_feasibility.plan_check import FactValues
+    assert pf.feasibility is None                                        # wishes only: the Trip is not touched
+    shut = lambda topic, subject: FactValues('test.closed', dict(closed_weekdays=(1, 2, 3, 4, 5, 6, 7))) \
+        if topic == 'closed' else None
+    ops6c = JourneyOps(store6, key=KEY, verify_place=lambda place: True, needs_scope=nscope6, plan_facts=shut)
+    plan = [dict(op='create_trip', title='北京一日', days=[dict(theme='故宫', area='东城')],
+                 items=[dict(day=1, text='故宫', start='09:00', end='12:00'), dict(day=1, text='景山', start='13:00',
+                                                                                end='14:00')],
+                 lodging=dict(area='东城', recommendations=[HOTEL('酒店甲'), HOTEL('酒店乙')]))]
+    fb = ops6c.propose(run_id='f5b', n=1, message_scope='m-6', ops=plan)
+    assert fb.state == 'proposed' and fb.feasibility['state'] == 'checked', fb
+    assert [f.code for f in fb.feasibility['findings'] if f.check == 'closed'] == ['closed_weekdays'] * 2, fb.feasibility
+    assert fb.feasibility['fact_keys'] == ('test.closed',) and len(fb.feasibility['notes']['zh']) >= 1
+    assert fb.feasibility['notes']['zh'] != fb.feasibility['notes']['en']
+    again = ops6c.propose(run_id='f5b', n=1, message_scope='m-6', ops=plan)   # a retry gets the same check
+    assert again.proposal_ref == fb.proposal_ref and again.feasibility == fb.feasibility, again
+    plain = ops6.propose(run_id='f5b', n=2, message_scope='m-6', ops=plan)    # no fact cards: not verified
+    assert {f.code for f in plain.feasibility['findings'] if f.check == 'closed'} == {'closed_unverified'}
+    assert 'feasibility' not in fb.wire() and ops6.query(fb.action_id).state == 'proposed'
+    print('PASS F5-b: a proposal that changes the Trip carries the feasibility check (code-written zh/en notes, '
+          'a conflict never refuses); a retry gets the same check; wishes-only proposals carry none')
     # ============================== P4-f: Gaode place provenance (observed records only; held places pass)
     from hashlib import sha256 as _sha256
     from cj_trip.journey_places import observed_place_verifier, place_from_record, resolve_places
