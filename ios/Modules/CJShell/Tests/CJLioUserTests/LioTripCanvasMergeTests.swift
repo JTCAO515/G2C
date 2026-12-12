@@ -135,4 +135,93 @@ import Testing
         #expect(fresh.saveFailed && fresh.canvas.sourceVersion == 2)
         #expect(try store.canvas(for: "trip") == edited.canvas)
     }
+
+    @Test func aMergeFillingTheInboxRejectsAnotherMoveWithoutLosingTheStoredUndo() throws {
+        let store = store()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        var original = LioTripCanvas(plan: plan(1, dates: [nil, nil]))
+        original.addWish(id: "extra", name: "Extra")
+        original.moveToEnd("extra", ofDay: "day-2")
+        for index in 1..<LioTripCanvas.maximumWishlist { original.addWish(id: "w-\(index)", name: "Wish") }
+        try store.save(original)
+        let newer = plan(2, dates: [nil])
+        let model = LioTripCanvasModel(plan: newer, store: store)
+        model.takeNewer()
+        let full = model.canvas
+        try #require(full.wishlist.count == LioTripCanvas.maximumWishlist && full.isValid)
+
+        model.moveToWishlist("stop-2-0")
+        model.drop("stop-2-0", onto: "w-1")
+        #expect(model.canvas == full && model.notice?.kind == .newerTaken && model.canUndo)
+        let reopened = LioTripCanvasModel(plan: newer, store: store)
+        #expect(reopened.canvas == full && reopened.canUndo)
+        reopened.undo()
+        let restored = LioTripCanvasModel(plan: newer, store: store)
+        #expect(restored.canvas == original && !restored.canUndo && restored.newerPlan == newer)
+
+        restored.takeNewer()
+        restored.drop("extra", onto: "w-1")
+        #expect(restored.canvas.wishlist.first?.id == "extra" && restored.canvas.isValid)
+        #expect(try store.canvas(for: "trip") == restored.canvas)
+    }
+
+    @Test func anOlderScreenCannotRestoreOrClearAReplacedUndoForAnIdenticalCanvas() throws {
+        let store = store()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let newer = LioTripCanvasTests.plan(version: 2)
+        let first = LioTripCanvasModel(plan: LioTripCanvasTests.plan(), store: store)
+        first.addWish("Wish")
+        first.edit("a", name: "First")
+        first.receive(newer)
+        first.takeNewer()
+        let stale = LioTripCanvasModel(plan: newer, store: store)
+        let other = LioTripCanvasModel(plan: newer, store: store)
+        other.undo()
+        other.edit("a", name: "Second")
+        let second = other.canvas
+        other.takeNewer()
+        try #require(first.canvas == other.canvas && second.point("a")?.nameZH == "Second")
+
+        stale.dismissNotice()
+        #expect(stale.saveFailed && stale.canUndo)
+        first.undo()
+        #expect(first.saveFailed && first.canvas == other.canvas)
+        let reopened = LioTripCanvasModel(plan: newer, store: store)
+        #expect(reopened.canvas == other.canvas && reopened.canUndo)
+        reopened.undo()
+        #expect(try store.canvas(for: newer.tripID) == second)
+    }
+
+    @Test func dismissingTheUndoOnAnotherScreenInvalidatesTheOldUndo() throws {
+        let store = store()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let newer = plan(2, dates: [nil])
+        let first = LioTripCanvasModel(plan: plan(1, dates: [nil]), store: store)
+        first.addWish("Wish")
+        first.receive(newer)
+        first.takeNewer()
+        let other = LioTripCanvasModel(plan: newer, store: store)
+        other.dismissNotice()
+        first.undo()
+        #expect(first.saveFailed && first.canvas == other.canvas)
+        let reopened = LioTripCanvasModel(plan: newer, store: store)
+        #expect(reopened.canvas == other.canvas && !reopened.canUndo)
+    }
+
+    @Test func invalidCanvasOrUndoCannotReplaceAReadableArchive() throws {
+        let store = store()
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let original = LioTripCanvas(plan: plan(1, dates: [nil]))
+        let current = LioTripCanvas(plan: plan(2, dates: [nil]))
+        try store.save(current, undo: original)
+        let file = store.directory.appendingPathComponent(LioTripCanvasStore.fileName)
+        let bytes = try Data(contentsOf: file)
+        var invalid = current
+        invalid.wishlist = (0...LioTripCanvas.maximumWishlist).map {
+            .init(id: "w-\($0)", nameZH: "想去", nameEN: "Wish", kind: .unspecified, origin: .user)
+        }
+        #expect(throws: LioTripCanvasStore.SaveError.invalidEntry) { try store.save(invalid) }
+        #expect(throws: LioTripCanvasStore.SaveError.invalidEntry) { try store.save(current, undo: invalid) }
+        #expect(try Data(contentsOf: file) == bytes)
+    }
 }

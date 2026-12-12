@@ -243,6 +243,7 @@ struct LioTripCanvas: Equatable, Codable, Sendable {
         guard let from = locate(id) else { return false }
         var length = wishlist.count
         if case .wishlist = from { length -= 1 }
+        guard length < Self.maximumWishlist else { return false }
         let at = min(max(index, 0), length)
         if case .wishlist(let i) = from, i == at { return false }
         var point = take(from)

@@ -111,19 +111,27 @@ enum LioTripCanvasFeature {
     func canvas(for tripID: String) throws -> LioTripCanvas? { try load().first { $0.tripID == tripID } }
 
     /// #2427: the trip's canvas and the one kept to undo "Use the new version", if any.
-    func entry(for tripID: String) throws -> (canvas: LioTripCanvas?, undo: LioTripCanvas?) {
+    typealias Entry = (canvas: LioTripCanvas?, undo: LioTripCanvas?)
+
+    func entry(for tripID: String) throws -> Entry {
         let (all, undo, _) = try read()
-        return (all.first { $0.tripID == tripID }, undo.first { $0.tripID == tripID }?.canvas)
+        return entry(for: tripID, in: all, undo: undo)
     }
 
-    private struct CanvasChanged: Error {}
+    private func entry(for tripID: String, in all: [LioTripCanvas], undo: [Undo]) -> Entry {
+        (all.first { $0.tripID == tripID }, undo.first { $0.tripID == tripID }?.canvas)
+    }
+
+    enum SaveError: Error, Equatable { case invalidEntry, changed }
 
     /// Saves the canvas. Every save replaces the trip's kept undo: `undo` is kept only when given, so the next save
     /// without one (any other change, an undo) drops it.
-    func save(_ canvas: LioTripCanvas, undo: LioTripCanvas? = nil,
-              ifUnchanged: (LioTripCanvas?) -> Bool = { _ in true }) throws {
+    func save(_ canvas: LioTripCanvas, undo: LioTripCanvas? = nil, replacing expected: Entry? = nil) throws {
         let (all, kept, damaged) = try read()
-        guard ifUnchanged(all.first { $0.tripID == canvas.tripID }) else { throw CanvasChanged() }
+        // Reject anything that the archive reader would discard, before touching the previous entry.
+        guard canvas.isValid else { throw SaveError.invalidEntry }
+        if let undo, undo.tripID != canvas.tripID || !undo.isValid { throw SaveError.invalidEntry }
+        if let expected, entry(for: canvas.tripID, in: all, undo: kept) != expected { throw SaveError.changed }
         if damaged { try keepDamagedCopy() }
         let canvases = Array(([canvas] + all.filter { $0.tripID != canvas.tripID }).prefix(Self.maximumCount))
         let trips = Set(canvases.map(\.tripID))
@@ -211,8 +219,8 @@ final class LioTripCanvasModel {
     private let makeID: @MainActor () -> String
     private(set) var canvas: LioTripCanvas
     private var before: LioTripCanvas?
-    /// A place card can save a wish while the canvas is open. A stale screen must not overwrite it.
-    @ObservationIgnored private var lastStored: LioTripCanvas?
+    /// Another screen may save a wish, dismiss undo, or switch to the same plan from a different edit.
+    @ObservationIgnored private var lastStored: LioTripCanvasStore.Entry = (nil, nil)
     /// The file exists but could not be read: nothing is written until it can be.
     private var unread = false
     /// Set when the last write did not reach the phone; cleared by the next one that does.
@@ -239,7 +247,7 @@ final class LioTripCanvasModel {
             }
         }
         unread = unreadable
-        lastStored = stored
+        lastStored = (stored, storedUndo)
         if let plan {
             canvas = LioTripCanvas.resolved(stored: stored, plan: plan)
             // #1997: a popular route's canvas not made yet (the route was saved before the canvas switch was on) gets
@@ -476,8 +484,8 @@ final class LioTripCanvasModel {
         }
         do {
             // #2427: only the switch to a newer version keeps its undo on the phone.
-            try store.save(next, undo: undo, ifUnchanged: { $0 == lastStored })
-            lastStored = next
+            try store.save(next, undo: undo, replacing: lastStored)
+            lastStored = (next, undo)
             saveFailed = false
             return true
         } catch {
