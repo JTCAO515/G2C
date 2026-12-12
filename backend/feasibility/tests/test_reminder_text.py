@@ -568,3 +568,71 @@ def test_last_service_advice_keeps_local_directions_but_rejects_new_times(langua
         assert check(text, record, language, name=name) == ([] if allowed else ['number']), key
         expected = (text, rt.MODEL) if allowed else (template(record, language, name=name, now=now), rt.TEMPLATE)
         assert render(record, language, name=name, now=now, written=text) == expected, key
+
+
+@pytest.mark.parametrize('language,field,value,where,claim', [
+    ('zh', 'event_code', '1003', 'body', '费用 1003 元。'),
+    ('en', 'event_code', '1003', 'title', 'Fee: １００３ yuan'),
+    ('zh', 'event_code', '1003', 'title', '费用91003元'),
+    ('en', 'event_code', '1003', 'body', 'Fee: 10039 yuan.'),
+    ('zh', 'alert_id', '82651', 'title', '费用82651元'),
+    ('en', 'alert_id', '82651', 'body', 'Fee: USD82651.'),
+    ('zh', 'alert_id', '16:37', 'body', '请在 16:37 出发。'),
+    ('en', 'alert_id', '2026-07-21', 'body', 'Leave on 21 Jul.'),
+])
+def test_weather_identifiers_cannot_supply_numbers_or_times(language, field, value, where, claim):
+    c = case('weather-1-' + language)
+    record = c['record']
+    record['facts'][field] = value
+    fixed = template(record, language)
+    text = Text(claim, fixed.body, ()) if where == 'title' else Text(fixed.title, fixed.body + ' ' + claim, ())
+    assert check(text, record, language, **args(c)) == ['number']
+    assert render(record, language, written=text, **args(c)) == (fixed, rt.TEMPLATE)
+
+
+@pytest.mark.parametrize('language', ['zh', 'en'])
+def test_weather_number_in_a_quote_is_not_available_outside_it(language):
+    c = case('weather-1-' + language)
+    record = c['record']
+    record['sources'][0]['title'] = '第8气象台'
+    record['facts']['headline'] = '2026-12-09 第8气象台发布暴雨黄色预警，编号1003'
+    fixed = template(record, language)
+    assert check(fixed, record, language, **args(c)) == []
+    claims = ('8元', '费用1003元', '12月9日出发') if language == 'zh' else ('8 yuan', 'USD 1003', 'Leave on 9 Dec')
+    for claim in claims:
+        for body in (claim + ' ' + fixed.body, fixed.body + ' ' + claim):
+            text = Text(fixed.title, body, ())
+            assert check(text, record, language, **args(c)) == ['number']
+            assert render(record, language, written=text, **args(c)) == (fixed, rt.TEMPLATE)
+
+
+@pytest.mark.parametrize('language', ['zh', 'en'])
+@pytest.mark.parametrize('headline', [
+    '2026-12-10 16:37', '2026-12-10T16:37:00+08:00', '2026-12-10 16:37 发布暴雨预警', '2026-12-10 08:00',
+])
+def test_weather_headline_is_quoted_only_in_its_own_slot(language, headline):
+    c = case('weather-1-' + language)
+    record = c['record']
+    record['facts']['headline'] = headline
+    fixed = template(record, language)
+    assert check(fixed, record, language, **args(c)) == []
+    issued = '发布时间为北京时间 08:00。' if language == 'zh' else ' Issued at 08:00 Beijing time.'
+    good = Text(fixed.title, fixed.body + issued, fixed.actions)
+    assert render(record, language, written=good, **args(c)) == (good, rt.MODEL)
+
+    leave = f'请在{headline}出发。' if language == 'zh' else f'Leave at {headline}.'
+    clock = '请在16:37出发。' if language == 'zh' else 'Leave at 16:37.'
+    quote = fixed.body.split('\n', 1)[0]
+    for title, body in [
+        (fixed.title, fixed.body + '\n' + leave),
+        (fixed.title, fixed.body + '\n' + quote),
+        (fixed.title, ('请在' if language == 'zh' else 'Leave at ') + quote),
+        (fixed.title, fixed.body + '\n' + clock),
+        (fixed.title, leave),
+        (fixed.title, leave + '\n' + fixed.body),
+        (leave, fixed.body),
+    ]:
+        for actions in (fixed.actions, ()):
+            text = Text(title, body, actions)
+            assert 'number' in check(text, record, language, **args(c))
+            assert render(record, language, written=text, **args(c)) == (fixed, rt.TEMPLATE)

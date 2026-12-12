@@ -891,6 +891,51 @@
    "case": "last-unverified-1-zh",
    "body": "查一下周边的交通，再查一下下周围绕车站的安排。",
    "reason": "number"
+  },
+  {
+   "case": "weather-1-zh",
+   "body": "费用 1003 元。",
+   "reason": "number"
+  },
+  {
+   "case": "weather-1-en",
+   "body": "The fee is 1003 yuan.",
+   "reason": "number"
+  },
+  {
+   "case": "weather-2-zh",
+   "body": "步行１００９米。",
+   "reason": "number"
+  },
+  {
+   "case": "weather-3-en",
+   "body": "Gusts up to 1006 km/h.",
+   "reason": "number"
+  },
+  {
+   "case": "weather-4-zh",
+   "body": "请支付alert-4元。",
+   "reason": "number"
+  },
+  {
+   "case": "weather-5-en",
+   "body": "Fee: USD1001.",
+   "reason": "number"
+  },
+  {
+   "case": "weather-4-en",
+   "body": "Tickets secured.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-3-zh",
+   "body": "大风黄色预警：阵风可达8级\n请在大风黄色预警：阵风可达8级时出发。",
+   "reason": "number"
+  },
+  {
+   "case": "weather-3-en",
+   "body": "Official wording (Chinese): 大风黄色预警：阵风可达8级\nOfficial wording (Chinese): 大风黄色预警：阵风可达8级",
+   "reason": "number"
   }
  ]
 }

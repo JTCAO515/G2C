@@ -90,6 +90,7 @@ _DONE_EN = re.compile(r'\b(?:' + '|'.join(DONE_EN) + r')\b', re.IGNORECASE)
 _CJK = re.compile(r'[㐀-鿿豈-﫿]')
 _LINK = re.compile(r'(?:https?://|www\s*[.。点]|(?<![a-z0-9-])[a-z0-9-]+\s*(?:\.|。|点|dot|\(dot\))\s*'
                    r'(?:com|cn|org|net|gov|edu|io|info|top|xyz|hk)(?![a-z0-9]))', re.IGNORECASE)
+_WEATHER_PREFIX = 'Official wording (Chinese): '
 _SPARE = ('北京时间', 'Beijing time')  # the time zone, not a place
 _ZH_NUMERALS = re.compile(r'[〇零二三四五六七八九十百千万两]|一(?=[点时分刻月日号级元块岁米度周]|小时|分钟|公里)|'
                           r'(?:周|星期|礼拜)[一二三四五六日天]')
@@ -287,7 +288,7 @@ def template(record, language, *, name=None, now=None):
     english = f'{colour} {event}' if colour else event[:1].upper() + event[1:]
     return Text(f'{colour}{event}预警 · {visit}' if zh else f'{english} warning · {visit}',
                 f'{facts["headline"]}\n{via}{check}' if zh else
-                f'Official wording (Chinese): {facts["headline"]}\n{via} {check}', _actions(record, language))
+                f'{_WEATHER_PREFIX}{facts["headline"]}\n{via} {check}', _actions(record, language))
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -302,14 +303,44 @@ _DATE = re.compile(r'(\d{4})-(\d{2})-(\d{2})')
 _CLOCK = re.compile(r'(\d{2}):(\d{2})')
 
 
+# A code or ID may look like a number, date or clock. Only the fields used for that purpose can supply one.
+_QUOTED_FACTS = {'weather_alert': ('event_name',), 'last_service': ('line',)}
+_TIME_FACTS = {
+    'booking_release': ('visit_day', 'first_day', 'opens_at'),
+    'closed_day': ('visit_day',),
+    'last_service': ('day', 'planned_departure', 'last_departure'),
+    'weather_alert': ('visit_day', 'issued_at', 'expires_at'),
+}
+
+
 def _allowed_strings(record, name):
     """Strings quoted as they are: the item name, the sources' titles and the record's text facts (official wording,
     sender, line). Dates and times are not among them: those must appear in a short form (`_allowed_tokens`)."""
     out = [name] if name else []
     out.extend(s['title'] for s in record['sources'])
-    out.extend(v for v in record['facts'].values()
-               if type(v) is str and not _DATE.match(v) and not _CLOCK.fullmatch(v))
+    quotes = (record['facts'].get(key) for key in _QUOTED_FACTS.get(record['kind'], ()))
+    out.extend(v for v in quotes if type(v) is str and not _DATE.match(v) and not _CLOCK.fullmatch(v))
     return [_fold(s) for s in out if s]
+
+
+def _weather_advice(body, record, language):
+    """Separate one official quote from the writer's text. Keep any extra words before the English label
+    visible to the checks and flag a misplaced label, even if the headline consists entirely of valid tokens."""
+    headline = record['facts']['headline']
+    if not headline:
+        return body, False
+    before, quote, after = body.partition(headline)
+    if not quote or '\n' in before:
+        return body, False
+    if not after or after.startswith('\n'):
+        if not before:
+            return ' ' + after, False
+        if language == 'en' and before.endswith(_WEATHER_PREFIX):
+            return before + ' ' + after, before != _WEATHER_PREFIX
+    if (language == 'zh' and record['sources'] and before == record['sources'][0]['title'] + '：'
+            and after.startswith('。')):
+        return before + ' ' + after, False
+    return body, False
 
 
 def _allowed_tokens(record):
@@ -320,7 +351,8 @@ def _allowed_tokens(record):
         if type(value) is int and key in _NUMBER_CONTEXT and not (unverified and key == 'buffer_minutes'):
             numbers[str(value)] = _NUMBER_CONTEXT[key]
     departs = [record['expires_at']] if _leaves_next_day(record) else []
-    for value in [record.get('day'), *record['facts'].values(), *departs]:
+    times = (record['facts'].get(key) for key in _TIME_FACTS.get(record['kind'], ()))
+    for value in [record.get('day'), *times, *departs]:
         if type(value) is not str:
             continue
         if (day := _DATE.match(value)) is not None:
@@ -393,12 +425,20 @@ def check(text, record, language, *, name=None, known_names=()):
     labels = ([str(pair[1]) for pair in text.actions if type(pair) is tuple and len(pair) == 2]
               if type(text.actions) is tuple else [])
     whole = _fold('\n'.join([text.title, text.body, *labels]))
-    left = _strip_allowed(whole, record, name)
+    checked, misplaced = whole, False
+    if record['kind'] == 'weather_alert':
+        advice, misplaced = _weather_advice(text.body, record, language)
+        checked = _fold('\n'.join([text.title, advice, *labels]))
+        # The issue date and clock may both be valid separately. They do not authorize reusing the headline.
+        headline = _fold(record['facts']['headline'])
+        if _DATE.match(headline) and headline in checked:
+            misplaced = True
+    left = _strip_allowed(checked, record, name)
     unverified = record['kind'] == 'last_service' and record['facts'].get('last_departure') is None
-    if (any(ch.isdigit() for ch in left) or _ZH_NUMERALS.search(left) or _EN_NUMBERS.search(left)
+    if (misplaced or any(ch.isdigit() for ch in left) or _ZH_NUMERALS.search(left) or _EN_NUMBERS.search(left)
             or (unverified and _LAST_CLOCK.search(whole)) or _off_template(text, record, name, language)):
         reasons.append('number')
-    spared = whole
+    spared = checked
     for phrase in sorted(set(_allowed_strings(record, name)) | set(_SPARE), key=len, reverse=True):
         spared = spared.replace(phrase, ' ')
     lowered = spared.lower()
