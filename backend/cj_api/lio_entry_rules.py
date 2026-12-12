@@ -487,6 +487,29 @@ def _sources(rows, locale, prefix):
     return tuple((f'{prefix}:{index}', row['publisher'][locale], row['url']) for index, row in enumerate(rows))
 
 
+def _policy_sources(policy, country, locale, today):
+    """Label the two checks where the selected country and policy are still known.
+    Neither is the page's publication date or a live observation timestamp.
+    """
+    rows = _sources(policy['sources'], locale, 'entry-' + policy['id'])
+    listed, checked = country.get('checked_at'), policy.get('checked_at')
+    for value in (listed, checked):
+        try:
+            day = date.fromisoformat(value)
+        except (TypeError, ValueError):
+            return rows
+        if day.isoformat() != value or day > today:
+            return rows
+    if locale == 'zh':
+        suffix = (f'（国别名单与政策已于 {listed} 核对）' if listed == checked else
+                  f'（国别名单已于 {listed} 核对，政策已于 {checked} 核对）')
+    else:
+        suffix = (f' (country list and policy checked {listed})' if listed == checked else
+                  f' (country list checked {listed}, policy checked {checked})')
+    return tuple((key, title + suffix if title and title.strip() and url and url.strip() else title, url)
+                 for key, title, url in rows)
+
+
 def _official(rules, locale, lead):
     names = '、'.join(row['publisher']['zh'] for row in rules['official_fallback']) if locale == 'zh' else \
         ', '.join(row['publisher']['en'] for row in rules['official_fallback'])
@@ -531,7 +554,7 @@ def entry_reply(question, prior_texts, locale, today, rules=None, *, selected_pa
     citations = []
     for policy in active:
         parts.append(policy['summary'][locale] + ('' if locale == 'zh' else ' ') + policy['not_covered'][locale])
-        citations += _sources(policy['sources'], locale, 'entry-' + policy['id'])
+        citations += _policy_sources(policy, country, locale, today)
     if not active or country['otherwise'] == 'check_official':
         if active and all(row['kind'] == 'transit' for row in active):
             parts.append(('上面是过境政策，只适用于经中国前往第三国或地区，不能用来判断单纯来华旅游要不要签证。'
