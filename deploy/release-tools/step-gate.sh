@@ -4,8 +4,9 @@
 # Times must be written as 2026-12-17T14:00:00.000000+00:00; a trailing Z is rejected by the program.
 # Step 24 (67 -> 70, one chain): before anything reaches HK, every merge in the program's SOURCE_CONTAINS (the S24
 # list) must be an ancestor of SOURCE in a fetched local clone (G2C_REPO, default: this checkout); the gate records
-# that list, and the program refuses a gate without exactly that list. The merge that brings the 70 chain itself
-# (T1) cannot be in that list (it would name itself): SOURCE's deploy/hk/schema_chain.py must carry CHAIN_FROM 70:67.
+# that list, and the program refuses a gate without exactly that list. OLD must be an ancestor of SOURCE. The merge
+# that brings the 70 chain itself (T1) cannot be in that list (it would name itself): SOURCE's deploy/hk/schema_chain.py
+# must be T1's exact blob.
 set -euo pipefail
 SSH=(ssh -i "${G2C_RELEASE_SSH_KEY:-$HOME/.ssh/g2c-beta.pem}" -o BatchMode=yes root@47.83.147.176)
 P=$(cd "$(dirname "$0")" && pwd)/step-release-program.py
@@ -35,10 +36,18 @@ while read -r c name; do
   git -C "$REPO" merge-base --is-ancestor "$c" "$SOURCE" || { echo "NOT IN SOURCE: $name $c" >&2; exit 2; }
   echo "in source: $name $c"
 done <<<"$LIST"
-# T1 (this program's own merge) is checked by what it carries: the 70 chain from 67 in SOURCE's schema_chain.py.
+# SOURCE moves forward only: the live source OLD (S23 4d5cebfe, which carries all 18 merges of the S21 list) must be
+# an ancestor of SOURCE. With #2844 c3bd6be1 in the list above, SOURCE is also a descendant of c3bd6be1.
+git -C "$REPO" merge-base --is-ancestor "$OLD" "$SOURCE" || { echo "OLD $OLD is not an ancestor of SOURCE" >&2; exit 2; }
+echo "in source: OLD $OLD"
+# T1 (this program's own merge) cannot name itself in the list: SOURCE must carry T1's schema_chain.py byte for byte
+# (git blob 7836caa5, CHAIN_FROM={59:55,67:63,70:67}). Any later change to that file refuses until reviewed here.
+CHAIN_BLOB=7836caa5a367e9b5e094cd356b21514fc107b904
+[[ $(git -C "$REPO" rev-parse "$SOURCE:deploy/hk/schema_chain.py") == "$CHAIN_BLOB" ]] \
+  || { echo "SOURCE's deploy/hk/schema_chain.py is not T1's (blob $CHAIN_BLOB)" >&2; exit 2; }
 git -C "$REPO" show "$SOURCE:deploy/hk/schema_chain.py" | grep -qx 'CHAIN_FROM={59:55,67:63,70:67}' \
   || { echo "SOURCE lacks the 70 chain (CHAIN_FROM 70:67)" >&2; exit 2; }
-echo "in source: CHAIN_FROM 70:67"
+echo "in source: CHAIN_FROM 70:67 (schema_chain.py blob $CHAIN_BLOB)"
 # Images built from #2466 (f0fdb46c) up to its fix #2473 (9b18b62c) refuse to start in HK (common.env carries the
 # skip-intake names that #2466 registered in LIO_SWITCHES). SOURCE must contain 9b18b62c; the two running identities
 # must not be in that range either, since a failed step rolls back to them.
