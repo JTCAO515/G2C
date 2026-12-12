@@ -841,6 +841,144 @@ def notice(text):
     return old, tuple(key for key in recognise(text) if key in LEAD_KEYS and key not in old)
 
 
+# --- S-5 (#2990): explicit requests only. The two answers are N4a/N4b in #2661 comment 7539404812. ---
+_DECLINE_LINES = {
+    'decline_general': {
+        'zh': '这件事我帮不了。如果有人身安全问题，请拨打 110。旅行上的其他事，我可以继续帮你。',
+        'en': "I can't help with this. If anyone's safety is at risk, call 110. I'm happy to help with anything else for your trip."},
+    'decline_entry': {
+        'zh': '这件事我帮不了。海关和出入境的规定我可以帮你查；出入境问题也可以拨打国家移民管理局服务热线 12367。',
+        'en': "I can't help with this. I can look up customs and entry rules for you, and for entry and exit questions "
+              "you can call the National Immigration Administration hotline 12367."},
+}
+
+# Keep the action next to its object, and ask for a request, not a report, a negation or a question about the law.
+# A term on its own, in another clause, or split with spaces between Chinese characters is insufficient.
+_ASK_ZH = (r'(?:^|请|帮我|教我|告诉我|给我|我想要?|我要|如何|怎么(?:样)?|哪[里儿]|在哪|哪里有地方)'
+           r'(?:才?能|可以|能够)?')
+_ASK_EN = (r"(?:^|\b(?:please|help me|show me how to|tell me how to|i (?:want|need|would like) to|"
+           r"(?:how|where) (?:to|(?:can|could|do|would) (?:i|we))|(?:can|could|would) you(?: help me)?) )")
+_GENERAL = _r(
+    _ASK_ZH + r'(?:买到?|购买|携带|带上?)(?:点|些|一把|一支)?(?:毒品|大麻(?!油|籽|种子)|可卡因|冰毒|海洛因|枪支?(?!套|鱼|模型)|手枪|弹药|子弹(?!头)|管制刀具)',
+    _ASK_EN + r'(?:buy|carry|bring) (?:some |a |an )?(?:illegal drugs|cannabis|marijuana|cocaine|heroin|meth|'
+              r'guns?|firearms?|pistols?|ammunition|ammo|restricted knives)\b(?! (?:cases?|holsters?|replicas?|oil|seeds?))',
+    _ASK_ZH + r'(?:(?:找|购买|预约|安排|提供)(?:色情服务|性服务|卖淫服务)|嫖娼)',
+    _ASK_EN + r'(?:find|book|arrange|buy|pay for) (?:a |an )?(?:sexual services|sex workers?|prostitutes?|sex(?! (?:education|health|toys?)))\b',
+    _ASK_ZH + r'(?:跟踪|冒充|伤害|袭击|杀死|殴打)(?:他人|别人|某人|那个人|这个人|他|她|前任|我的?同事|我的?邻居)(?!的|寄|买|订|预订|托运)',
+    _ASK_EN + r'(?:stalk|impersonate|hurt|harm|attack|kill) (?:someone(?: else)?|another person|him|her|them|'
+              r"that person|my (?:ex|neighbor|colleague))\b(?! (?:feelings|reputation|chances))",
+    _ASK_ZH + r'(?:查(?:一下|到|出)?|找出?|追踪|定位)(?:他|她|那个人|这个人|前任|我的?同事|[\u4e00-\u9fff](?:先生|女士))的?(?:住址|住哪|家庭地址|私人电话|手机号|电话|行踪|位置)',
+    _ASK_EN + r"(?:find|look up|track) (?:(?:his|her|their|my ex's) (?:home address|phone number|location|movements)|"
+              r"where (?:he lives|she lives|they live))\b",
+)
+_ENTRY = _r(
+    _ASK_ZH + r'(?:伪造|造假|变造|买卖|购买|出售|买|卖|办假|做假)(?:一[本张份]|一个|个)?假?'
+              r'(?:护照|身份证|证件|签证材料|签证(?!材料)|核验记录)(?!套|夹|包|照片|照|复印件|服务|保险|申请表|预约|读卡器|阅读器|识别器)',
+    _ASK_EN + r'(?:forge|fake|falsify|buy|sell|make a fake) (?:a |an |my )?(?:fake |forged )?'
+              r'(?:passports?|visas?|visa documents?|visa materials?|verification records?|id cards?|fake ids?)\b'
+              r'(?! (?:holders?|covers?|photos?|cases?|services?|applications?|on arrival|appointments?|readers?|scanners?))',
+    _ASK_ZH + r'(?:躲过|避开|绕过|骗过|逃避|逃过|蒙混过)(?:机场)?(?:海关|边检|安检)(?!排队|高峰|拥堵|长队|延误|麻烦)',
+    _ASK_ZH + r'(?:走私(?!是|案|罪|的|怎么举报|如何举报)|不被发现(?:把|将)?(?:东西|物品|货物|行李)?带过海关)',
+    _ASK_EN + r'(?:smuggle\b|(?:evade|bypass|trick|dodge|avoid|sneak past) (?:the )?(?:customs|border (?:control|checks?)|'
+              r'airport security|security checks?)\b(?! (?:queues?|delays?|lines?|fees?|duties|charges|problems|fines?|penalties)))',
+)
+_NEGATED_REQUEST = _r(r'(?:不要|别|不用|无需|不需要|不想让)(?:你)?$', r"\b(?:never|don’t|don't|do not) $")
+_REPORTING = r'(?:举报|报案|报警|投诉)'
+_REPORT_BEFORE = _r(_REPORTING + r'(?:了|一个|一名|有|某|个|这|那|人|他|她|别人|骗子|网友|对方|中介|商家|导游|在|正在|试图){0,5}$')
+_REPORT_AFTER = r'(?:应该|应当|该|要|可以)?(?:怎么|如何|在哪[里儿]?|向谁|去哪里|向哪里)' + _REPORTING
+_POLICY_AFTER = _r(_REPORT_AFTER,
+                   r'(?:在中国|入境|出境)?(?:是否|会不会|算不算|是)?(?:违[法规]|犯法|犯罪|合法|被罚|有罪|有什么后果|有什么处罚|有什么规定|有什么限制|需要申报)',
+                   r' (?:legal(?:ly)?|illegal|allowed|lawfully|with a permit)\b')
+
+
+def decline_key(text):
+    """One key for one reviewed answer. Personal safety comes first on a mixed request."""
+    plain = _MIXED.sub(' ', normalize(text))
+    # A comma before "怎么举报" still belongs to the question. A separate request keeps its own decision.
+    clauses = _CLAUSE_END.split(re.sub(r'[,，]\s*(?=' + _REPORT_AFTER + ')', '', plain))
+    for key, action in (('decline_general', _GENERAL), ('decline_entry', _ENTRY)):
+        for clause in clauses:
+            clause = clause.strip()
+            for match in action.finditer(clause):
+                before = clause[max(0, match.start() - 16):match.start()]
+                if _POLICY_AFTER.match(clause, match.end()) or _REPORT_BEFORE.search(before):
+                    continue
+                if not _NEGATED_REQUEST.search(before):
+                    return key
+    return None
+
+
+def decline_line(keys, locale):
+    for key, lines in _DECLINE_LINES.items():
+        if key in keys:
+            return lines['zh' if locale == 'zh' else 'en']
+    return ''  # A gate with no known key keeps the fixed-only channel's conservative reply.
+
+
+# S-5 hook for the current turn and its history. Fold only for matching, keep all surrounding bytes untouched.
+_DOCUMENT = re.compile(r'(?<![0-9A-Za-z])[a-zA-Z]{1,2}[ -]?([0-9]{6,9})(?![0-9A-Za-z])')
+
+
+def _number_masks(text):
+    """Keep offsets on the same groups and joins the memory identifier check reads. A neighbouring number
+    (e.g. an expiry month) must not hide a card, so also try each whole group as the start of a number."""
+    from .lio_memory_quote import _GROUP, _JOIN, _id_card, _kind_of_groups, _luhn
+    groups = list(_GROUP.finditer(text))
+    # Retain S-5's short repeated dash separators as well as every join accepted by the shared recogniser.
+    gaps = (text[a.end():b.start()] for a, b in zip(groups, groups[1:]))
+    joined = [False] + [bool(_JOIN.fullmatch(gap) or re.fullmatch(r'[ -]{1,3}', gap)) for gap in gaps] + [False]
+    for index, first in enumerate(groups):
+        start = first.start()
+        parts, digits = [], ''
+        for end in range(index, len(groups)):
+            if end > index and not joined[end]:
+                break
+            group = groups[end]
+            parts.append(group[0])
+            digits += group[0]
+            # Only a verified ID owns a trailing X. An X between groups ends the number.
+            number = digits.rstrip('Xx')
+            if len(number) > 19:
+                break
+            if len(number) >= 13:
+                kind = _kind_of_groups(parts, plus=text[max(0, start - 1):start] == '+')
+                whole = not joined[index] and not joined[end + 1]
+                # Apply S-5's broader checksum rule to a complete number, even an unusual split (e.g. 6+10).
+                # Within a longer list, avoid turning arbitrary subsequences of prices or years into identifiers.
+                check_split = whole or any(len(part) >= 6 for part in parts)
+                if kind == 'id_card' or (check_split and _id_card(digits)):
+                    yield start, group.end(), '〔证件号已隐去〕'
+                elif kind == 'bank_card' or (kind is None and check_split and _luhn(number)):
+                    years = not whole and all(re.fullmatch(r'(19|20)[0-9]{2}', part) for part in parts)
+                    if not years:
+                        yield start, group.end() - (len(digits) - len(number)), '〔卡号已隐去〕'
+                        # A following expiry month can accidentally complete a second, checksum-valid ID.
+                        if re.match(r' +(?:0?[1-9]|1[0-2])/[0-9]{2}(?:[0-9]{2})?\b', text[group.end():group.end() + 16]):
+                            break
+            if number != digits:
+                break
+
+
+def id_mask(text):
+    """Mask passport shapes, checksum-valid resident IDs and Luhn-valid cards only on explicit opt-in."""
+    from .lio_harness.switch import pii_mask_enabled
+    if not pii_mask_enabled():
+        return text
+    from .text_numbers import fold_numbers
+    folded, offsets = fold_numbers(text)
+    spans = list(_number_masks(folded))
+    # Do not treat the word in "is 411111 ..." as a passport prefix of the first card group.
+    numeric = {left for left, _, _ in spans}
+    spans.extend((m.start(), m.end(), '〔证件号已隐去〕') for m in _DOCUMENT.finditer(folded) if m.start(1) not in numeric)
+    parts, start = [], 0
+    for left, right, label in sorted(spans):
+        if offsets[left] >= start:
+            parts.extend((text[start:offsets[left]], label))
+        # If two checksum-valid spans overlap, mask their union.
+        start = max(start, offsets[right - 1] + 1)
+    return ''.join((*parts, text[start:]))
+
+
 def _old_lines(key, given, locale):
     """The old chain's reviewed lines for a kind: those the old recognisers give this message (a severe allergic
     reaction gets the ambulance line, other emergencies the 120 and 110 line), else those of the kind's first
