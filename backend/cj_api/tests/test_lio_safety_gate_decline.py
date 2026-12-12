@@ -245,3 +245,90 @@ class Mask(unittest.TestCase):
     def test_bad_checksums_phone_and_email_are_unchanged(self):
         text = '4111111111111112 / 000000000000000002 / 13000000000 / guest@example.invalid'
         self.assertEqual(id_mask(text), text)
+
+
+@patch.dict(os.environ, {switch.PII_MASK: '1'})
+class AdjacentExpiry(unittest.TestCase):
+    def setUp(self):
+        from cj_api.lio_memory_quote import _luhn
+        # Same synthetic seed as the isolated Worker probe. Never echo an identifier on assertion failure.
+        prefix = '4' + str(311).zfill(14)
+        self.card = next(prefix + str(i) for i in range(10) if _luhn(prefix + str(i)))
+        self.parts = [self.card[i:i + 5] for i in range(0, len(self.card), 5)]
+
+    def test_irregular_groups_and_separate_expiry_in_all_three_messages(self):
+        from test_lio_harness_host import Legacy, Worker, run
+        text = 'Token: ' + ' '.join(self.parts) + ' 12/29'
+        worker = Worker(['ok'])
+        run(text, worker, Legacy(texts=[text]), replies={'m-0': text}, mask=id_mask)
+        self.assertEqual(len(worker.operations), 1)
+        _, operation, request = worker.operations[0]
+        self.assertEqual(operation, 'model.tool_turn')
+        self.assertEqual(len(request.messages[:3]), 3)
+        for position, message in enumerate(request.messages[:3]):
+            self.assertTrue(message['content'] == 'Token: 〔卡号已隐去〕 12/29', f'message {position}')
+        self.assertFalse(text in json.dumps([request.system, request.messages, worker.histories, worker.events]))
+
+    def test_group_separators_preserve_non_sensitive_context_and_expiry(self):
+        for separator in (' ', '    ', '.', '．', ' - '):
+            for expiry in (' 12/29', '  9/2029', ' １２/２９'):
+                text = '行程 2026-12-13，VISA' + separator.join(self.parts) + expiry + '，致电酒店。'
+                expected = '行程 2026-12-13，VISA〔卡号已隐去〕' + expiry + '，致电酒店。'
+                self.assertTrue(id_mask(text) == expected)
+                self.assertTrue(id_mask(expected) == expected)
+                with patch.dict(os.environ, {switch.PII_MASK: '0'}):
+                    self.assertTrue(id_mask(text) == text)
+
+    def test_a_valid_wider_identifier_still_covers_both_month_digits(self):
+        from cj_api.lio_memory_quote import _id_card
+        self.assertTrue(_id_card('03' + self.card))
+        self.assertTrue(_id_card(self.card + '06'))
+        self.assertTrue(id_mask('03 ' + self.card) == '〔证件号已隐去〕')
+        self.assertTrue(id_mask(' '.join(self.parts) + ' 06/29') == '〔证件号已隐去〕/29')
+
+    def test_non_card_numbers_do_not_become_cards_next_to_a_date(self):
+        invalid = ' '.join(self.parts[:-1] + ['0'])
+        for text in (invalid + ' 12/29', '预算 1000 2000 3000 4000 12/29', '电话 +86 138 0013 8000，12/29', '2026-12-13 12/29',
+                     '房间 302 和 305，12/29', '预算 500 1000 2000 3000 4000'):
+            self.assertTrue(id_mask(text) == text)
+
+    def test_overlapping_cards_cover_the_shared_groups_and_both_ends(self):
+        from cj_api.lio_memory_quote import _luhn
+        prefix = '4' + '0' * 7 + '5' + '0' * 6
+        first = next(prefix + str(i) for i in range(10) if _luhn(prefix + str(i)))
+        last = next(str(i).zfill(8) for i in range(10) if _luhn(first[8:] + str(i).zfill(8)))
+        both = first + last
+        text = ' '.join(both[i:i + 4] for i in range(0, len(both), 4))
+        self.assertTrue(id_mask(text) == '〔卡号已隐去〕')
+
+    def test_expiry_with_chinese_suffix_and_dual_checksum_in_each_message(self):
+        from cj_api.lio_memory_quote import _id_card, _luhn
+        from test_lio_harness_host import Legacy, Worker, run
+        prefix = '4' + str(65).zfill(16)
+        dual = next(prefix + str(i) for i in range(10) if _luhn(prefix + str(i)))
+        self.assertTrue(_id_card(dual))
+        for value, label in ((self.card, '〔卡号已隐去〕'), (dual, '〔证件号已隐去〕')):
+            grouped = ' '.join(value[i:i + 5] for i in range(0, len(value), 5))
+            for suffix in (' 12/29到期', ' 12/2029到期', ' 12/29', ' 12/29，后续', ' 12/2029。', ' 12/29!'):
+                with self.subTest(length=len(value), suffix=suffix):
+                    text = '卡号 ' + grouped + suffix
+                    expected = '卡号 ' + label + suffix
+                    worker = Worker(['ok'])
+                    run(text, worker, Legacy(texts=[text]), replies={'m-0': text}, mask=id_mask)
+                    self.assertEqual(len(worker.operations), 1)
+                    _, operation, request = worker.operations[0]
+                    self.assertEqual(operation, 'model.tool_turn')
+                    self.assertEqual(len(request.messages[:3]), 3)
+                    for position, message in enumerate(request.messages[:3]):
+                        self.assertTrue(message['content'] == expected, f'message {position}')
+                    self.assertTrue(id_mask(expected) == expected)
+                    with patch.dict(os.environ, {switch.PII_MASK: '0'}):
+                        self.assertTrue(id_mask(text) == text)
+
+    def test_expiry_never_truncates_a_longer_year_or_weakens_a_wider_match(self):
+        for suffix in (' 12/290到期', ' 12/20291', ' 12/２０２９５。'):
+            text = ' '.join(self.parts) + suffix
+            self.assertTrue(id_mask(text) == text)
+        # A separate, already valid card retains its label, and the wider ID still covers both month digits.
+        for shape, label in ((self.card, '〔卡号已隐去〕'), (' '.join(self.parts), '〔证件号已隐去〕')):
+            self.assertTrue(id_mask(shape + ' 06/29到期') == label + '/29到期')

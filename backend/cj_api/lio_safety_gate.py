@@ -949,6 +949,8 @@ def _number_masks(text):
     """Keep offsets on the same groups and joins the memory identifier check reads. A neighbouring number
     (e.g. an expiry month) must not hide a card, so also try each whole group as the start of a number."""
     from .lio_memory_quote import _GROUP, _JOIN, _id_card, _kind_of_groups, _luhn
+    # A year can be followed immediately by Chinese text. Only another digit extends the numeric field.
+    expiry_after = re.compile(r' +(?:0?[1-9]|1[0-2])/[0-9]{2}(?:[0-9]{2})?(?![0-9])')
     groups = list(_GROUP.finditer(text))
     # Retain S-5's short repeated dash separators as well as every join accepted by the shared recogniser.
     gaps = (text[a.end():b.start()] for a, b in zip(groups, groups[1:]))
@@ -956,6 +958,7 @@ def _number_masks(text):
     for index, first in enumerate(groups):
         start = first.start()
         parts, digits = [], ''
+        before_expiry = None
         for end in range(index, len(groups)):
             if end > index and not joined[end]:
                 break
@@ -972,17 +975,30 @@ def _number_masks(text):
                 # Apply S-5's broader checksum rule to a complete number, even an unusual split (e.g. 6+10).
                 # Within a longer list, avoid turning arbitrary subsequences of prices or years into identifiers.
                 check_split = whole or any(len(part) >= 6 for part in parts)
+                expiry = expiry_after.match(text, group.end())
                 if kind == 'id_card' or (check_split and _id_card(digits)):
+                    before_expiry = None
                     yield start, group.end(), '〔证件号已隐去〕'
                 elif kind == 'bank_card' or (kind is None and check_split and _luhn(number)):
                     years = not whole and all(re.fullmatch(r'(19|20)[0-9]{2}', part) for part in parts)
                     if not years:
+                        before_expiry = None
                         yield start, group.end() - (len(digits) - len(number)), '〔卡号已隐去〕'
-                        # A following expiry month can accidentally complete a second, checksum-valid ID.
-                        if re.match(r' +(?:0?[1-9]|1[0-2])/[0-9]{2}(?:[0-9]{2})?\b', text[group.end():group.end() + 16]):
+                        # Only stop at the original word boundary. With a new suffix keep checking for a
+                        # wider identifier that already covered the month before this change.
+                        if expiry and not re.match(r'\w', text[expiry.end():expiry.end() + 1]):
                             break
+                elif kind is None and not joined[index] and expiry and number == digits:
+                    # A single group can pass both checks. Preserve the shared classifier's ID priority,
+                    # and still let a wider match that includes the month replace this candidate.
+                    combined = _kind_of_groups([number], plus=False)
+                    if combined in ('id_card', 'bank_card'):
+                        label = '〔证件号已隐去〕' if combined == 'id_card' else '〔卡号已隐去〕'
+                        before_expiry = start, group.end(), label
             if number != digits:
                 break
+        if before_expiry:
+            yield before_expiry
 
 
 def id_mask(text):
