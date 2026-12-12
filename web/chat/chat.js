@@ -492,6 +492,7 @@ function paintAuth() {
   }
   providerCleanup?.();
   providerCleanup = null;
+  $('provider-info').hidden = true;
   const root = $('identity-providers');
   root.replaceChildren();
   if (!authLoading && !authBusy && signingIn) {

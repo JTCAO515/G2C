@@ -11,14 +11,25 @@ export function tripStarter() {
 export function mountProviders({ root, methods, providers, locale, onLink }) {
   const chinese = locale() === 'zh';
   const trip = tripStarter();
+  const unavailable = [];
   for (const [provider, name] of Object.entries(providerNames)) {
-    if (!methods.includes(provider) || !providers?.[provider]?.client_id) continue;
+    if (!methods.includes(provider) || !providers?.[provider]?.client_id) {
+      unavailable.push(name);
+      continue;
+    }
     const control = document.createElement('a');
     control.className = 'quiet provider-choice';
     control.href = `/chat/provider-login?method=${provider}&lang=${chinese ? 'zh' : 'en'}`;
     if (trip) control.search += '&trip=' + trip;
     control.textContent = chinese ? `使用 ${name} 登录` : `Continue with ${name}`;
     root.append(control);
+  }
+  if (unavailable.length && methods.length) {
+    const info = document.querySelector('#provider-info');
+    info.textContent = chinese
+      ? `网页端暂未开放 ${unavailable.join(' 和 ')} 登录。`
+      : `${unavailable.join(' and ')} sign-in is not available on the web yet.`;
+    info.hidden = false;
   }
   // Only a short-lived challenge reference, never the identity token or email code.
   let link;

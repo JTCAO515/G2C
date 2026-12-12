@@ -30,9 +30,9 @@
 <body>
   <main class="credits">
     <a class="brand" href="/"><img src="assets/g2c-logo.png" width="40" height="40" alt=""><span>go2china.space</span></a>
-    <h1>Photo credits</h1>
-    <p>The photos of places in China on go2china.space come from Creative Commons and public domain collections, found through Openverse and Wikimedia Commons. They were resized and converted to WebP, otherwise unchanged. Thank you to every photographer below.</p>
-    <div class="photos" tabindex="0" role="region" aria-label="Photo credits">
+    <h1 id="heading">Photo credits</h1>
+    <p id="intro">Find a photograph you liked, then follow the link to the original or check its licence. We found these public domain and Creative Commons images through Openverse and Wikimedia Commons. We only resized them and converted them to WebP.</p>
+    <div class="photos" tabindex="0" role="region" aria-labelledby="heading">
     <table>
       <thead><tr><th>Photo</th><th>Title</th><th>Author</th><th>Licence</th><th>Source</th></tr></thead>
       <tbody>
@@ -81,7 +81,9 @@
       </tbody>
     </table>
     </div>
-    <p>The G2C mascot and logo belong to Guangzhou Chuangjing Technology Co., Ltd.</p>
+    <p id="rights">The G2C mascot and logo belong to Guangzhou Chuangjing Technology Co., Ltd.</p>
   </main>
+  <script src="i18n.js" defer></script>
+  <script src="credits.js" defer></script>
 </body>
 </html>

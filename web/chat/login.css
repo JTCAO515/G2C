@@ -233,6 +233,11 @@
   border-color: #d8d6cf;
   background: transparent;
 }
+#provider-info {
+  margin: 14px 0 0;
+  font-size: 14px;
+  text-align: center;
+}
 #auth-info {
   margin: 13px 0 0;
   font-size: 14px;

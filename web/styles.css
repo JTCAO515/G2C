@@ -73,7 +73,7 @@ p, li { text-wrap: pretty; }
 .landing .top-in { padding-block: 16px; }
 .landing .brand { font-size: 21px; gap: 8px; letter-spacing: -.045em; }
 .landing .space { color: var(--muted); font-weight: 500; }
-.landing .links { gap: 22px; margin-inline-start: 12px; }
+.landing .links { gap: 18px; margin-inline-start: 12px; }
 .landing .links a { color: var(--ink); font-size: 15px; font-weight: 500; text-decoration: none; }
 .landing .links a:hover { color: var(--cinnabar); }
 .sign-in { gap: 9px; min-height: 46px; padding-inline: 20px 24px; font-size: 16px; }
@@ -214,6 +214,12 @@ p, li { text-wrap: pretty; }
 .tile figcaption b { font-weight: 600; }
 .tile figcaption span { color: var(--muted); }
 .tile figcaption .han { margin-inline-start: 6px; color: var(--cinnabar); font-weight: 500; }
+
+/* Practical questions */
+.questions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 6%; padding-bottom: clamp(54px, 6vw, 90px); }
+.questions .role summary { font-size: 20px; line-height: 1.4; font-weight: 600; }
+.questions .role p { color: var(--muted); margin: 0 0 22px; font-size: 17px; }
+.questions h2 { overflow-wrap: anywhere; }
 
 /* Privacy */
 .privacy, .ea { max-width: var(--wrap); margin: auto; padding-inline: var(--gutter); }
@@ -358,6 +364,7 @@ address a:hover { text-decoration: underline; }
   .trips { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .trips div { margin-top: 12px; }
   .story, .ea-in, .privacy-in { grid-template-columns: minmax(0, 1fr); }
+  .questions { grid-template-columns: 1fr; gap: 22px; }
   .intro { grid-row: 1; }
   .role summary { font-size: 20px; gap: 10px; overflow-wrap: anywhere; }
   .demo { padding-block: 20px; }

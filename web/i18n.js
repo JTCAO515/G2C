@@ -76,22 +76,22 @@ window.G2C = {
    "failAlt": "Try the backup form",
    "opt": {
     "source": [
-     "Friend or family",
-     "Search engine",
+     "A friend or relative",
+     "A web search",
      "Instagram",
      "TikTok",
      "YouTube",
      "Xiaohongshu (RED)",
      "Reddit",
-     "Event",
-     "Other"
+     "At an event",
+     "Somewhere else"
     ],
     "when": [
-     "Within 3 months",
-     "In 3–6 months",
-     "In 6–12 months",
-     "Not sure yet",
-     "Already in China"
+     "Within the next 3 months",
+     "3–6 months from now",
+     "6–12 months from now",
+     "Dates still open",
+     "I’m in China now"
     ],
     "dest": [
      "Beijing",
@@ -99,23 +99,23 @@ window.G2C = {
      "Xi’an",
      "Chengdu",
      "Guangzhou & Shenzhen",
-     "Not sure yet"
+     "Still deciding where to go"
     ],
     "needs": [
-     "Payments",
-     "Getting around",
-     "Trip planning",
-     "Booking",
-     "Food",
-     "Language",
-     "Visa & entry"
+     "Paying for things",
+     "Finding my way around",
+     "Planning each day",
+     "Making reservations",
+     "Finding places to eat",
+     "Communicating in Chinese",
+     "Checking visa and entry rules"
     ]
    },
    "credits": "Photo credits",
    "privacyLink": "Privacy policy",
    "privacyPage": {
     "title": "Privacy policy",
-    "back": "Back to go2china.space",
+    "back": "Back to the Go2China homepage",
     "fallback": ""
    },
    "eaPolicy": {
@@ -198,10 +198,10 @@ window.G2C = {
     "Check when tickets go on sale and set a reminder."
    ],
    "sr": {
-    "nav": "Guangzhou companion",
-    "entry": "In Guangzhou for business? Request an English–Chinese business companion",
-    "title": "A business companion in Guangzhou",
-    "lede": "Meeting suppliers or partners in Guangzhou? Ask for an English–Chinese business companion. A person on our team reads each request. Sending one doesn’t book or charge anything.",
+    "nav": "Guangzhou business visits",
+    "entry": "Meeting business partners in Guangzhou? Ask for a companion who speaks English and Chinese.",
+    "title": "Business meetings in Guangzhou",
+    "lede": "If you’re visiting a supplier or meeting a business partner, you can request an English–Chinese companion. A person on our team reads each request. Sending one doesn’t book or charge anything.",
     "rows": [
      [
       "Service",
@@ -249,7 +249,29 @@ window.G2C = {
    },
    "menu": "Menu",
    "tripNav": "Trip ideas",
-   "resume": "Continue chat"
+   "resume": "Continue chat",
+   "faq": {
+    "nav": "Help",
+    "title": "Before you start",
+    "accountQ": "How do I continue a chat from the app?",
+    "accountA": "Sign in to your Go2China account in the browser, then open App chats and choose a conversation. New to Go2China? Register on the web. Please use fictional trip details during this preview.",
+    "planQ": "Will Lio save changes or book tickets for me?",
+    "planA": "Review Lio’s suggestions first. Changes are saved only after you confirm them. Lio won’t book tickets automatically.",
+    "appQ": "Do I need an iPhone invitation to use the website?",
+    "appA": "Web access and iPhone invitations are separate. Sign in or choose Create an account to check your web access. Apply for the iPhone app below."
+   },
+   "photoGuide": {
+    "intro": "Find a photograph you liked, then follow the link to the original or check its licence. We found these public domain and Creative Commons images through Openverse and Wikimedia Commons. We only resized them and converted them to WebP.",
+    "columns": [
+     "Photo",
+     "Title",
+     "Photographer",
+     "Licence",
+     "Source"
+    ],
+    "original": "Original",
+    "rights": "The G2C mascot and logo belong to Guangzhou Chuangjing Technology Co., Ltd."
+   }
   },
   "zh": {
    "nav": {
@@ -326,22 +348,22 @@ window.G2C = {
    "failAlt": "试试备用表单",
    "opt": {
     "source": [
-     "亲友推荐",
-     "搜索引擎",
+     "朋友或家人介绍",
+     "网上搜索",
      "Instagram",
      "TikTok",
      "YouTube",
      "小红书",
      "Reddit",
-     "活动",
-     "其他"
+     "参加活动时了解到",
+     "其他渠道"
     ],
     "when": [
-     "3 个月内",
-     "3–6 个月",
-     "6–12 个月",
-     "还不确定",
-     "已经在中国"
+     "未来 3 个月内",
+     "3 到 6 个月后",
+     "6 到 12 个月后",
+     "还没定时间",
+     "我已经在中国了"
     ],
     "dest": [
      "北京",
@@ -349,23 +371,23 @@ window.G2C = {
      "西安",
      "成都",
      "广州和深圳",
-     "还不确定"
+     "还没想好去哪儿"
     ],
     "needs": [
-     "支付",
-     "交通",
-     "行程规划",
-     "预订",
-     "美食",
-     "语言",
-     "签证与入境"
+     "怎么付款",
+     "怎么坐车和换乘",
+     "安排每天的行程",
+     "订票和预约",
+     "找当地美食",
+     "用中文沟通",
+     "了解签证和入境要求"
     ]
    },
    "credits": "图片来源",
    "privacyLink": "隐私政策",
    "privacyPage": {
     "title": "隐私政策",
-    "back": "返回 go2china.space",
+    "back": "返回 Go2China 首页",
     "fallback": ""
    },
    "eaPolicy": {
@@ -448,10 +470,10 @@ window.G2C = {
     "看看景点什么时候放票，提前设好提醒。"
    ],
    "sr": {
-    "nav": "广州商务陪同",
-    "entry": "来广州谈生意？申请一位中英商务陪同",
-    "title": "广州中英商务陪同",
-    "lede": "在广州见供应商或合作伙伴？可以申请一位中英商务陪同。每条申请都由我们团队的真人查看。提交申请不会产生预订，也不会收费。",
+    "nav": "广州商务出行",
+    "entry": "来广州见客户？可以申请中英双语商务陪同。",
+    "title": "在广州安排商务陪同",
+    "lede": "拜访供应商或约见合作伙伴时，可以申请一位会说中文和英语的商务陪同。每条申请都由我们团队的真人查看。提交申请不会产生预订，也不会收费。",
     "rows": [
      [
       "服务",
@@ -499,7 +521,29 @@ window.G2C = {
    },
    "menu": "菜单",
    "tripNav": "旅行灵感",
-   "resume": "继续聊天"
+   "resume": "继续聊天",
+   "faq": {
+    "nav": "帮助",
+    "title": "出发前，你可能想问",
+    "accountQ": "怎么在网页上接着聊？",
+    "accountA": "用已有的 Go2China 账号登录网页，打开「App 对话」，选一段历史对话就能继续。还没有账号？可以直接在网页注册。现阶段请用虚构的行程信息试用。",
+    "planQ": "Lio 会直接改行程或帮我订票吗？",
+    "planA": "你可以先查看 Lio 建议的改动，确认后才会保存。Lio 不会自动订票。",
+    "appQ": "用网页版需要等 iPhone 邀请吗？",
+    "appA": "网页账号和 iPhone 体验邀请分开办理。点击「登录」可查看账号是否已开放网页体验，也可以选择「立即注册」。想体验 iPhone 版，请在下方单独报名。"
+   },
+   "photoGuide": {
+    "intro": "喜欢哪一张照片？在下表中可以查看原图、摄影者和使用许可。照片来自 Openverse 和维基共享资源，属于公有领域或采用知识共享许可。我们仅调整了尺寸并转换为 WebP 格式。",
+    "columns": [
+     "照片",
+     "作品名称",
+     "摄影者",
+     "使用许可",
+     "来源"
+    ],
+    "original": "查看原图",
+    "rights": "G2C 吉祥物与标志归广州创竞科技有限公司所有。"
+   }
   },
   "ru": {
    "nav": {
@@ -576,22 +620,22 @@ window.G2C = {
    "failAlt": "Открыть запасную форму",
    "opt": {
     "source": [
-     "Друзья или семья",
-     "Поиск",
+     "От друзей или родных",
+     "Через поисковик",
      "Instagram",
      "TikTok",
      "YouTube",
      "Xiaohongshu (RED)",
      "Reddit",
-     "Мероприятие",
-     "Другое"
+     "На мероприятии",
+     "Из другого источника"
     ],
     "when": [
-     "В ближайшие 3 месяца",
+     "В течение 3 месяцев",
      "Через 3–6 месяцев",
      "Через 6–12 месяцев",
-     "Пока не знаю",
-     "Уже в Китае"
+     "Даты ещё не выбраны",
+     "Я уже в Китае"
     ],
     "dest": [
      "Пекин",
@@ -599,24 +643,24 @@ window.G2C = {
      "Сиань",
      "Чэнду",
      "Гуанчжоу и Шэньчжэнь",
-     "Пока не знаю"
+     "Ещё выбираю маршрут"
     ],
     "needs": [
-     "Оплата",
-     "Транспорт",
-     "Планирование поездки",
-     "Бронирование",
-     "Еда",
-     "Язык",
-     "Виза и въезд"
+     "Как расплачиваться",
+     "Как добраться",
+     "План по дням",
+     "Как забронировать",
+     "Где поесть",
+     "Как объясниться по-китайски",
+     "Визы и правила въезда"
     ]
    },
    "credits": "Авторы фотографий",
    "privacyLink": "Политика конфиденциальности",
    "privacyPage": {
     "title": "Политика конфиденциальности",
-    "back": "Вернуться на go2china.space",
-    "fallback": "Политика конфиденциальности опубликована только на китайском и английском языках, поэтому она показана на английском."
+    "back": "На главную Go2China",
+    "fallback": "Политика конфиденциальности доступна на китайском и английском. Ниже приведена английская версия."
    },
    "eaPolicy": {
     "before": "Отправляя заявку, вы подтверждаете, что прочитали ",
@@ -698,10 +742,10 @@ window.G2C = {
     "Узнайте, когда откроется продажа билетов, и поставьте напоминание."
    ],
    "sr": {
-    "nav": "Сопровождение в Гуанчжоу",
-    "entry": "Едете в Гуанчжоу по делам? Запросите делового сопровождающего",
-    "title": "Деловое сопровождение в Гуанчжоу",
-    "lede": "Встречи с поставщиками или партнёрами в Гуанчжоу? Запросите делового сопровождающего с английским и китайским. Каждый запрос читает человек из нашей команды. Запрос ничего не бронирует и ничего не стоит.",
+    "nav": "Деловые встречи в Гуанчжоу",
+    "entry": "Едете в Гуанчжоу на переговоры? Запросите сопровождение на английском и китайском.",
+    "title": "Сопровождение на встречах в Гуанчжоу",
+    "lede": "На встречу с поставщиком или партнёром можно запросить сопровождающего, который говорит по-английски и по-китайски. Каждый запрос читает человек из нашей команды. Запрос ничего не бронирует и ничего не стоит.",
     "rows": [
      [
       "Услуга",
@@ -749,7 +793,29 @@ window.G2C = {
    },
    "menu": "Меню",
    "tripNav": "Идеи поездок",
-   "resume": "Продолжить чат"
+   "resume": "Продолжить чат",
+   "faq": {
+    "nav": "Помощь",
+    "title": "Перед поездкой",
+    "accountQ": "Как продолжить разговор из приложения?",
+    "accountA": "Войдите в свой аккаунт Go2China в браузере, откройте App chats и выберите беседу. Если аккаунта ещё нет, зарегистрируйтесь на сайте. Пока идёт тестирование, используйте вымышленные данные о поездке.",
+    "planQ": "Может ли Lio сам изменить маршрут или купить билеты?",
+    "planA": "Вы сначала увидите предложения Lio. Изменения сохранятся только после вашего подтверждения. Lio не бронирует билеты автоматически.",
+    "appQ": "Нужно ли ждать приглашения на iPhone, чтобы пользоваться сайтом?",
+    "appA": "Доступ к сайту и приглашение в приложение для iPhone оформляются отдельно. Войдите или выберите регистрацию, чтобы проверить доступ. Заявку на версию для iPhone можно оставить ниже."
+   },
+   "photoGuide": {
+    "intro": "Найдите понравившийся снимок, откройте оригинал или проверьте лицензию. Эти фотографии из общественного достояния или под лицензиями Creative Commons мы нашли через Openverse и Wikimedia Commons. Мы изменили только размер и формат файлов на WebP.",
+    "columns": [
+     "Фото",
+     "Название",
+     "Автор",
+     "Лицензия",
+     "Источник"
+    ],
+    "original": "Оригинал",
+    "rights": "Талисман и логотип G2C принадлежат Guangzhou Chuangjing Technology Co., Ltd."
+   }
   },
   "es": {
    "nav": {
@@ -826,21 +892,21 @@ window.G2C = {
    "failAlt": "Probar el formulario alternativo",
    "opt": {
     "source": [
-     "Amigos o familia",
-     "Buscador",
+     "Por amigos o familiares",
+     "Una búsqueda en internet",
      "Instagram",
      "TikTok",
      "YouTube",
      "Xiaohongshu (RED)",
      "Reddit",
-     "Evento",
-     "Otro"
+     "En un evento",
+     "Por otro medio"
     ],
     "when": [
-     "En los próximos 3 meses",
-     "En 3–6 meses",
-     "En 6–12 meses",
-     "Aún no lo sé",
+     "Dentro de los próximos 3 meses",
+     "Dentro de 3 a 6 meses",
+     "Dentro de 6 a 12 meses",
+     "Sin fecha aún",
      "Ya estoy en China"
     ],
     "dest": [
@@ -849,24 +915,24 @@ window.G2C = {
      "Xi’an",
      "Chengdu",
      "Cantón y Shenzhen",
-     "Aún no lo sé"
+     "Aún estoy eligiendo destino"
     ],
     "needs": [
-     "Pagos",
-     "Transporte",
-     "Planificar el viaje",
-     "Reservas",
-     "Comida",
-     "Idioma",
-     "Visado y entrada"
+     "Cómo pagar",
+     "Cómo moverme",
+     "Organizar cada día",
+     "Hacer reservas",
+     "Dónde comer",
+     "Comunicarme en chino",
+     "Consultar los requisitos de visado y entrada"
     ]
    },
    "credits": "Créditos de las fotos",
    "privacyLink": "Política de privacidad",
    "privacyPage": {
     "title": "Política de privacidad",
-    "back": "Volver a go2china.space",
-    "fallback": "La política de privacidad solo se publica en chino e inglés, por eso se muestra en inglés."
+    "back": "Volver al inicio de Go2China",
+    "fallback": "La política de privacidad está disponible en chino e inglés. Aquí puedes leer la versión en inglés."
    },
    "eaPolicy": {
     "before": "Al enviar la solicitud confirmas que has leído nuestra ",
@@ -948,10 +1014,10 @@ window.G2C = {
     "Consulta cuándo salen a la venta las entradas y programa un recordatorio."
    ],
    "sr": {
-    "nav": "Acompañante en Cantón",
-    "entry": "¿Viaje de negocios a Cantón? Pide un acompañante de negocios en inglés y chino",
-    "title": "Un acompañante de negocios en Cantón",
-    "lede": "¿Reuniones con proveedores o socios en Cantón (Guangzhou)? Pide un acompañante de negocios en inglés y chino. Una persona de nuestro equipo lee cada solicitud. Enviarla no reserva ni cobra nada.",
+    "nav": "Negocios en Cantón",
+    "entry": "¿Tienes reuniones en Cantón? Solicita un acompañante que hable inglés y chino.",
+    "title": "Acompañamiento para reuniones en Cantón",
+    "lede": "Si vas a visitar a proveedores o socios en Cantón (Guangzhou), puedes pedir un acompañante que hable inglés y chino. Una persona de nuestro equipo lee cada solicitud. Enviarla no reserva ni cobra nada.",
     "rows": [
      [
       "Servicio",
@@ -999,7 +1065,29 @@ window.G2C = {
    },
    "menu": "Menú",
    "tripNav": "Ideas de viaje",
-   "resume": "Seguir el chat"
+   "resume": "Seguir el chat",
+   "faq": {
+    "nav": "Ayuda",
+    "title": "Antes de empezar",
+    "accountQ": "¿Cómo retomo una conversación de la app?",
+    "accountA": "Entra en la web con tu cuenta de Go2China y elige la conversación en «App chats». Si no tienes cuenta, puedes registrarte en la web. En esta versión de prueba, usa datos de viaje ficticios.",
+    "planQ": "¿Lio cambia mi itinerario o reserva entradas por su cuenta?",
+    "planA": "Primero revisa las sugerencias de Lio. Los cambios solo se guardan cuando los confirmas. Lio no reserva entradas automáticamente.",
+    "appQ": "¿Necesito una invitación para iPhone para usar la web?",
+    "appA": "El acceso a la web y la invitación para iPhone se gestionan por separado. Inicia sesión o crea una cuenta para comprobar tu acceso. Solicita la versión para iPhone más abajo."
+   },
+   "photoGuide": {
+    "intro": "Busca la foto que te gustó para ver el original o consultar su licencia. Encontramos estas imágenes de dominio público o con licencia Creative Commons en Openverse y Wikimedia Commons. Solo ajustamos el tamaño y las convertimos a WebP.",
+    "columns": [
+     "Foto",
+     "Título",
+     "Autoría",
+     "Licencia",
+     "Fuente"
+    ],
+    "original": "Ver original",
+    "rights": "La mascota y el logotipo de G2C pertenecen a Guangzhou Chuangjing Technology Co., Ltd."
+   }
   },
   "fr": {
    "nav": {
@@ -1076,22 +1164,22 @@ window.G2C = {
    "failAlt": "Essayer le formulaire de secours",
    "opt": {
     "source": [
-     "Amis ou famille",
-     "Moteur de recherche",
+     "Par un proche",
+     "Par une recherche en ligne",
      "Instagram",
      "TikTok",
      "YouTube",
      "Xiaohongshu (RED)",
      "Reddit",
-     "Événement",
-     "Autre"
+     "Lors d’un événement",
+     "Par un autre moyen"
     ],
     "when": [
-     "D’ici 3 mois",
+     "Dans les 3 prochains mois",
      "Dans 3 à 6 mois",
      "Dans 6 à 12 mois",
-     "Je ne sais pas encore",
-     "Déjà en Chine"
+     "Dates à définir",
+     "Je suis déjà en Chine"
     ],
     "dest": [
      "Pékin",
@@ -1099,24 +1187,24 @@ window.G2C = {
      "Xi’an",
      "Chengdu",
      "Canton et Shenzhen",
-     "Je ne sais pas encore"
+     "Je choisis encore ma destination"
     ],
     "needs": [
-     "Paiements",
-     "Transports",
-     "Organisation du voyage",
-     "Réservations",
-     "Cuisine",
-     "Langue",
-     "Visa et entrée"
+     "Comment payer",
+     "Me déplacer",
+     "Préparer chaque journée",
+     "Faire des réservations",
+     "Où manger",
+     "Me faire comprendre en chinois",
+     "Vérifier les formalités de visa et d’entrée"
     ]
    },
    "credits": "Crédits photo",
    "privacyLink": "Politique de confidentialité",
    "privacyPage": {
     "title": "Politique de confidentialité",
-    "back": "Retour à go2china.space",
-    "fallback": "La politique de confidentialité n’est publiée qu’en chinois et en anglais ; elle s’affiche donc en anglais."
+    "back": "Retour à l’accueil de Go2China",
+    "fallback": "La politique de confidentialité est disponible en chinois et en anglais. Vous consultez la version anglaise."
    },
    "eaPolicy": {
     "before": "En envoyant votre demande, vous confirmez avoir lu notre ",
@@ -1198,10 +1286,10 @@ window.G2C = {
     "Consultez la date de mise en vente des billets et programmez un rappel."
    ],
    "sr": {
-    "nav": "Accompagnateur à Canton",
-    "entry": "En voyage d’affaires à Canton ? Demandez un accompagnateur anglais–chinois",
-    "title": "Un accompagnateur d’affaires à Canton",
-    "lede": "Des rendez-vous avec des fournisseurs ou des partenaires à Canton (Guangzhou) ? Demandez un accompagnateur d’affaires anglais–chinois. Une personne de notre équipe lit chaque demande. L’envoyer ne réserve et ne facture rien.",
+    "nav": "Affaires à Canton",
+    "entry": "Des rendez-vous à Canton ? Demandez un accompagnateur qui parle anglais et chinois.",
+    "title": "Un accompagnateur pour vos rendez-vous à Canton",
+    "lede": "Si vous rencontrez des fournisseurs ou des partenaires à Canton (Guangzhou), vous pouvez demander un accompagnateur bilingue anglais-chinois. Une personne de notre équipe lit chaque demande. L’envoyer ne réserve et ne facture rien.",
     "rows": [
      [
       "Service",
@@ -1249,7 +1337,29 @@ window.G2C = {
    },
    "menu": "Menu",
    "tripNav": "Idées de voyage",
-   "resume": "Reprendre le chat"
+   "resume": "Reprendre le chat",
+   "faq": {
+    "nav": "Aide",
+    "title": "Avant de commencer",
+    "accountQ": "Comment reprendre une conversation de l’appli ?",
+    "accountA": "Connectez-vous au site avec votre compte Go2China et choisissez une conversation dans « App chats ». Vous pouvez aussi créer un compte sur le site. Pour cet essai, utilisez des détails de voyage fictifs.",
+    "planQ": "Lio peut-il modifier mon itinéraire ou réserver des billets sans mon accord ?",
+    "planA": "Vous pouvez examiner les suggestions de Lio. Les modifications ne sont enregistrées qu’après votre confirmation. Lio ne réserve pas de billets automatiquement.",
+    "appQ": "Faut-il une invitation pour iPhone pour utiliser le site ?",
+    "appA": "L’accès au site est indépendant des invitations pour iPhone. Connectez-vous ou créez un compte pour vérifier votre accès. Pour la version iPhone, inscrivez-vous ci-dessous."
+   },
+   "photoGuide": {
+    "intro": "Repérez la photo qui vous a plu pour voir l’original ou consulter sa licence. Ces images du domaine public ou sous licence Creative Commons proviennent d’Openverse et de Wikimedia Commons. Nous les avons uniquement redimensionnées et converties au format WebP.",
+    "columns": [
+     "Photo",
+     "Titre",
+     "Auteur",
+     "Licence",
+     "Source"
+    ],
+    "original": "Voir l’original",
+    "rights": "La mascotte et le logo de G2C appartiennent à Guangzhou Chuangjing Technology Co., Ltd."
+   }
   },
   "ar": {
    "nav": {
@@ -1326,22 +1436,22 @@ window.G2C = {
    "failAlt": "جرّب النموذج البديل",
    "opt": {
     "source": [
-     "الأصدقاء أو العائلة",
-     "محرك البحث",
+     "عن طريق صديق أو قريب",
+     "من خلال البحث على الإنترنت",
      "Instagram",
      "TikTok",
      "YouTube",
      "Xiaohongshu (RED)",
      "Reddit",
-     "فعالية",
-     "غير ذلك"
+     "في إحدى الفعاليات",
+     "من مصدر آخر"
     ],
     "when": [
-     "خلال 3 أشهر",
-     "بعد 3–6 أشهر",
-     "بعد 6–12 شهرًا",
-     "لست متأكدًا بعد",
-     "أنا في الصين الآن"
+     "خلال الأشهر الثلاثة المقبلة",
+     "بعد ٣ إلى ٦ أشهر",
+     "بعد ٦ إلى ١٢ شهرًا",
+     "لم أحدد الموعد بعد",
+     "أنا حاليًا في الصين"
     ],
     "dest": [
      "بكين",
@@ -1349,24 +1459,24 @@ window.G2C = {
      "شيآن",
      "تشنغدو",
      "قوانغتشو وشنتشن",
-     "لست متأكدًا بعد"
+     "ما زلت أختار وجهتي"
     ],
     "needs": [
-     "الدفع",
-     "المواصلات",
-     "تخطيط الرحلة",
-     "الحجز",
-     "الطعام",
-     "اللغة",
-     "التأشيرة والدخول"
+     "طرق الدفع",
+     "التنقّل بين الأماكن",
+     "ترتيب برنامج كل يوم",
+     "إجراء الحجوزات",
+     "اختيار أماكن لتناول الطعام",
+     "التواصل بالصينية",
+     "معرفة شروط التأشيرة والدخول"
     ]
    },
    "credits": "مصادر الصور",
    "privacyLink": "سياسة الخصوصية",
    "privacyPage": {
     "title": "سياسة الخصوصية",
-    "back": "العودة إلى go2china.space",
-    "fallback": "تُنشر سياسة الخصوصية باللغتين الصينية والإنجليزية فقط، لذلك تُعرض باللغة الإنجليزية."
+    "back": "العودة إلى صفحة Go2China الرئيسية",
+    "fallback": "تتوفر سياسة الخصوصية بالصينية والإنجليزية. تظهر هنا النسخة الإنجليزية."
    },
    "eaPolicy": {
     "before": "بإرسال الطلب تؤكد أنك قرأت ",
@@ -1448,10 +1558,10 @@ window.G2C = {
     "تحقّق من موعد طرح التذاكر للبيع واضبط تذكيرًا."
    ],
    "sr": {
-    "nav": "مرافق في قوانغتشو",
-    "entry": "في رحلة عمل إلى قوانغتشو؟ اطلب مرافق أعمال بالإنجليزية والصينية",
-    "title": "مرافق أعمال في قوانغتشو",
-    "lede": "لديك اجتماعات مع موردين أو شركاء في قوانغتشو؟ اطلب مرافق أعمال يتحدث الإنجليزية والصينية. يقرأ كل طلب شخص من فريقنا. إرسال الطلب لا يحجز شيئًا ولا يفرض أي رسوم.",
+    "nav": "اجتماعات العمل في قوانغتشو",
+    "entry": "هل لديك اجتماعات في قوانغتشو؟ اطلب مرافقًا يتحدث الإنجليزية والصينية.",
+    "title": "مرافق لاجتماعاتك في قوانغتشو",
+    "lede": "إذا كنت ستلتقي بمورّدين أو شركاء في قوانغتشو، يمكنك طلب مرافق أعمال يتحدث الإنجليزية والصينية. يقرأ كل طلب شخص من فريقنا. إرسال الطلب لا يحجز شيئًا ولا يفرض أي رسوم.",
     "rows": [
      [
       "الخدمة",
@@ -1499,7 +1609,29 @@ window.G2C = {
    },
    "menu": "القائمة",
    "tripNav": "أفكار للرحلة",
-   "resume": "متابعة المحادثة"
+   "resume": "متابعة المحادثة",
+   "faq": {
+    "nav": "مساعدة",
+    "title": "قبل أن تبدأ",
+    "accountQ": "كيف أتابع محادثة بدأتُها في التطبيق؟",
+    "accountA": "سجّل الدخول إلى الموقع بحسابك في Go2China، ثم افتح «App chats» واختر المحادثة. يمكنك إنشاء حساب على الموقع إذا لم يكن لديك حساب. استخدم تفاصيل رحلة افتراضية خلال هذه التجربة.",
+    "planQ": "هل يعدّل ليو خطتي أو يحجز التذاكر تلقائيًا؟",
+    "planA": "راجع اقتراحات ليو أولًا. لن تُحفظ التغييرات إلا بعد تأكيدك، ولن يحجز ليو التذاكر تلقائيًا.",
+    "appQ": "هل أحتاج إلى دعوة لتطبيق iPhone لاستخدام الموقع؟",
+    "appA": "الدخول إلى الموقع منفصل عن دعوة تطبيق iPhone. سجّل الدخول أو أنشئ حسابًا للتحقق من إمكانية الدخول. يمكنك طلب تجربة التطبيق أدناه."
+   },
+   "photoGuide": {
+    "intro": "ابحث عن الصورة التي أعجبتك لعرض الأصل أو الاطّلاع على ترخيصها. عثرنا على هذه الصور المتاحة ضمن الملكية العامة أو بموجب تراخيص المشاع الإبداعي عبر Openverse وWikimedia Commons. اقتصر التعديل على تغيير الأبعاد والتحويل إلى صيغة WebP.",
+    "columns": [
+     "الصورة",
+     "العنوان",
+     "المصوّر",
+     "الترخيص",
+     "المصدر"
+    ],
+    "original": "عرض الأصل",
+    "rights": "تمتلك شركة Guangzhou Chuangjing Technology Co., Ltd. شعار G2C وشخصيته الرمزية."
+   }
   }
  },
  "PLACES": [
