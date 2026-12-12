@@ -79,6 +79,21 @@ enum LioToolCatalog {
         cards + groupedOnlyCards.filter { visible.contains($0) && !cards.contains($0) }
     }
 
+    /// Move cards, rather than duplicating them under their original headings.
+    static func home(cards: [LioTool], visible: [LioTool]) -> (quick: [LioTool], sections: [GroupedTools]) {
+        let shown = groupedCards(cards, visible: visible)
+        let quick = [LioTool.translation, .showCards, .returnHotel].filter(shown.contains)
+        return (quick, grouped(shown.filter { !quick.contains($0) }))
+    }
+
+    /// Keep the hub itself for its overview. Its registry gate supplies the order of direct links.
+    static func shortcuts(in section: GroupedTools, visible: [LioTool]) -> [LioTool] {
+        section.tools.flatMap { tool -> [LioTool] in
+            guard case .anyOf(let children) = LioToolRegistry.entry(for: tool)?.gate else { return [] }
+            return children.filter { visible.contains($0) && !section.tools.contains($0) }
+        }
+    }
+
     struct GroupedTools: Identifiable {
         let group: Group
         let tools: [LioTool]
