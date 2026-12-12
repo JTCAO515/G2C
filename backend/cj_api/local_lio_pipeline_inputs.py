@@ -9,7 +9,9 @@ from dataclasses import dataclass
 
 from cj_message.lio_plan_input_schema import PLAN_UNDERSTANDING,PlanUnderstanding
 from cj_feasibility.rich_edges import activity_windows
+from cj_needs.domain import InvalidInput
 
+from .lio_national_intake import continuous_source_start
 from .lio_pipeline_model import PLAN_UNDERSTANDING_SYSTEM
 from .lio_plan_understanding import (original_plan_turns,parse_plan_understanding,compile_plan_fields,prepare_plan_fields,
     degraded_save_enabled,parse_plan_understanding_degraded)
@@ -49,8 +51,14 @@ def understand_constraints(host,worker,binding,view,*,locale):
              original_question_days=[turn.question_day.isoformat()for turn in turns]))
     if degraded_save_enabled():
         value,unconfirmed=parse_plan_understanding_degraded(raw,turns)
-        return PlanConstraints(value,turns,unconfirmed,True)
-    return PlanConstraints(parse_plan_understanding(raw,turns),turns)
+        constraints = PlanConstraints(value,turns,unconfirmed,True)
+    else:
+        constraints = PlanConstraints(parse_plan_understanding(raw,turns),turns)
+    if constraints.value.fixed_items:
+        floor = continuous_source_start([original.sequence for original in view.originals])
+        if any(ref.source_index < floor for item in constraints.value.fixed_items for ref in (item, *item.detail_refs)):
+            raise InvalidInput('fixed arrangement crosses a gap in the original messages')
+    return constraints
 
 
 def planning_details(projection,city_reference,references):

@@ -7,13 +7,10 @@ struct LioArrivalDay: Comparable, Hashable, Sendable, CustomStringConvertible, D
     let year: Int, month: Int, day: Int
 
     init?(_ text: String) {
-        let parts = text.split(separator: "-", omittingEmptySubsequences: false)
-        guard parts.count == 3, parts[0].count == 4, parts[1].count == 2, parts[2].count == 2,
-              let year = Int(parts[0]), let month = Int(parts[1]), let day = Int(parts[2]) else { return nil }
-        var components = DateComponents(year: year, month: month, day: day)
-        components.calendar = Self.calendar
-        guard components.isValidDate else { return nil }
-        self.year = year; self.month = month; self.day = day
+        guard let parsed = LioTripDay(text) else { return nil }
+        year = parsed.year
+        month = parsed.month
+        day = parsed.day
     }
 
     /// The Beijing calendar day of an instant (used for "today").

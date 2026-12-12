@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 from cj_strict_json import reject_duplicates
+from .catalogue_fields import calendar_day
 from .policy import FactFailure
 
 RULES_PATH = Path(__file__).with_name('attraction_booking_rules.v1.json')
@@ -27,12 +28,7 @@ def _constant(_):
 
 
 def _day(value):
-    if type(value) is not str or len(value) != 10:
-        raise FactFailure('invalid_attraction_date')
-    try:
-        return date.fromisoformat(value)
-    except ValueError:
-        raise FactFailure('invalid_attraction_date') from None
+    return calendar_day(value, 'invalid_attraction_date')
 
 
 def load_rules(path=RULES_PATH):

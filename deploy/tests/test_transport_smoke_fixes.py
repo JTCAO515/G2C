@@ -153,3 +153,31 @@ def test_one_malformed_flight_is_skipped_not_the_whole_list(caplog):
 def test_a_reply_where_every_flight_is_malformed_is_still_a_supplier_failure():
     bad = dict(flight('MU5101', 'SHA', 'PEK', '2026-12-02 07:30:00', '2026-12-02 09:40:00'), fnum='???')
     assert transport_flights([bad, bad])['status'] == 'unavailable'
+
+
+def test_transport_keeps_only_the_requested_route_and_explicit_overnight_dates():
+    result = transport_flights([
+        flight('MU5101', 'SHA', 'CAN', '2026-12-02 08:00', '2026-12-02 10:00'),
+        flight('MU5102', 'CAN', 'PEK', '2026-12-02 08:00', '2026-12-02 10:00'),
+        flight('MU5103', 'SHA', 'PEK', '2026-12-02 23:00', '2026-12-02 01:00'),
+        flight('MU5104', 'SHA', 'PEK', '2026-12-02 23:00', '2026-12-03 01:00'),
+        flight('MU5105', 'PVG', 'PKX', '2026-12-02 07:00', '2026-12-02 09:00'),
+    ])
+    assert result['status'] == 'ok'
+    assert [(item['number'], item['next_day'], item['duration_min']) for item in result['items']] == [
+        ('MU5105', False, 120), ('MU5104', True, 120)]
+
+
+@pytest.mark.parametrize('dep,arr,start,end', [
+    ('SHA', 'CAN', '2026-12-02 07:00', '2026-12-02 09:00'),
+    ('SHA', 'PEK', '2026-12-02 07:00', '2026-12-02 07:00'),
+    ('SHA', 'PEK', '2026-12-02 23:00', '2026-12-02 01:00'),
+    ('SHA', 'PEK', '2026-12-02 23:00', 'broken'),
+])
+def test_an_unusable_route_reply_is_not_an_empty_schedule(dep, arr, start, end):
+    result = transport_flights([flight('MU5101', dep, arr, start, end)])
+    assert result['status'] == 'unavailable' and result['items'] == []
+
+
+def test_no_flights_is_still_empty():
+    assert transport_flights([])['status'] == 'empty'

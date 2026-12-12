@@ -124,3 +124,15 @@ struct LioAttractionBookingTests {
         rules.first { $0.id == id }!
     }
 }
+
+extension LioAttractionBookingTests {
+    @Test func bookingAndTripDatesRequireARealCanonicalDay() throws {
+        for bad in ["2026-02-29", "2026-04-31", "2026--12-01", "2026-xx-12-01", "2026-1-01", "2026-+1-01", "2026-01-+1"] {
+            #expect(LioAttractionBookingRule.day(bad) == nil, "booking: \(bad)")
+            #expect(LioTripDay(bad) == nil, "trip: \(bad)")
+            #expect(LioArrivalDay(bad) == nil, "arrival: \(bad)")
+        }
+        let leapDay = try #require(LioAttractionBookingRule.day("2028-02-29"))
+        #expect(leapDay == ISO8601DateFormatter().date(from: "2028-02-28T16:00:00Z"))
+    }
+}

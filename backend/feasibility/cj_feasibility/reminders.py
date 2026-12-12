@@ -56,7 +56,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta, timezone
 import re
 
-from .plan_check import RULES, FactValues, check_plan, leaving
+from .plan_check import RULES, FactValues, check_plan, dated_days, leaving
 
 VERSION = 'REMINDER-TRIGGER.1'
 BEIJING = timezone(timedelta(hours=8))
@@ -222,18 +222,6 @@ def booking_plan(values, review_due, visit, now):
 
 
 # ----------------------------------------------------------------------------------------------------------------
-def _dates(document):
-    if document.get('calendar', {}).get('state') != 'dated':
-        return {}
-    out = {}
-    for day in document['days']:
-        try:
-            out[day['day_index']] = date.fromisoformat(day['date'])
-        except (KeyError, TypeError, ValueError):
-            continue
-    return out
-
-
 def _end_of(day):
     return _at(day, time(23, 59, 59))
 
@@ -325,7 +313,7 @@ def _point(item):
 
 def _weather_slots(document, now):
     """{(day, point): first item id}, for the days from today to WEATHER_DAYS - 1 ahead, in day then content order."""
-    dates = _dates(document)
+    dates = dated_days(document)
     today = now.astimezone(BEIJING).date()
     slots = {}
     for item in document.get('items', ()):
@@ -464,7 +452,7 @@ def triggers(trip, facts, now, enabled_kinds, *, alerts=None):
         raise ValueError(f'unknown reminder kinds: {sorted(unknown)}')
     now = now.astimezone(BEIJING)
     document = trip['content']
-    dates = _dates(document)
+    dates = dated_days(document)
     out, keys = [], set()
     for kind in COMPUTED:
         if kind not in enabled:

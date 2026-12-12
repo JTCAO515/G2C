@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 
 from cj_strict_json import compact,reject_duplicates
 from .model import aware
+from .catalogue_fields import calendar_day
 from .policy import FactFailure,canonical_url
 
 QUERY_VERSION='FACT-query.2'
@@ -63,10 +64,7 @@ def _load(raw,limit):
 
 
 def _day(value):
-    if type(value)is not str or re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}',value)is None:
-        raise FactFailure('invalid_visitor_date')
-    try:return date.fromisoformat(value)
-    except ValueError:raise FactFailure('invalid_visitor_date')from None
+    return calendar_day(value, 'invalid_visitor_date')
 
 
 @dataclass(frozen=True)
