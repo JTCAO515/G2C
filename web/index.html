@@ -16,8 +16,10 @@
   <meta property="og:image" content="https://go2china.space/assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/onest-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/sights/jinshanling.webp" as="image">
+  <link rel="preload" href="assets/travel/yangshuo.webp" as="image">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="travel-tools.css">
 </head>
 <body class="landing">
   <header class="top">
@@ -32,8 +34,8 @@
       </button>
       <nav class="links" id="sections">
         <a href="#trips" data-i18n="tripNav">Trip ideas</a>
-        <a href="#how" data-i18n="nav.how">Meet Lio</a>
-        <a href="#places" data-i18n="nav.places">Explore China</a>
+        <a href="#how" data-i18n="nav.how">App tour</a>
+        <a href="#travel-tools" data-i18n="toolsName">Travel tools</a>
         <a href="#questions" data-i18n="faq.nav">Help</a>
         <a href="#early-access">Apply Early Access</a>
       </nav>
@@ -57,7 +59,7 @@
 
   <main id="top">
     <section class="hero">
-      <img class="landscape" src="assets/sights/jinshanling.webp" fetchpriority="high" alt="">
+      <img class="landscape" src="assets/travel/yangshuo.webp" fetchpriority="high" alt="">
       <div class="hero-text">
         <h1 data-i18n="heroTitle">Your China trip starts with a question.</h1>
         <p class="lede" data-i18n="heroLede">Tell Lio where you’re headed and how you like to travel. Get a day-by-day plan, then ask about trains, tickets or dinner along the way.</p>
@@ -66,7 +68,7 @@
       <div class="scenes">
         <div class="scene-label" aria-live="polite">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
-          <span id="scene-name">Jinshanling Great Wall, Hebei</span>
+          <span id="scene-name">Yangshuo, Guangxi</span>
         </div>
         <div id="views"></div>
       </div>
@@ -77,17 +79,17 @@
       <p class="lede" data-i18n="try">Pick a question, sign in and make it your own. Lio chats in English and Chinese.</p>
       <div class="trips">
         <a href="/chat?trip=hangzhou" target="_blank" rel="noopener">
-          <img src="assets/sights/westlake.webp" alt="" loading="lazy">
+          <img src="assets/travel/hangzhou.webp" alt="" loading="lazy">
           <div><h3 data-i18n="trips.hangzhou.title"></h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           <p data-i18n="trips.hangzhou.question"></p>
         </a>
         <a href="/chat?trip=shanghai" target="_blank" rel="noopener">
-          <img src="assets/sights/shanghai.webp" alt="" loading="lazy">
+          <img src="assets/travel/shanghai.webp" alt="" loading="lazy">
           <div><h3 data-i18n="trips.shanghai.title"></h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           <p data-i18n="trips.shanghai.question"></p>
         </a>
         <a href="/chat?trip=chengdu" target="_blank" rel="noopener">
-          <img src="assets/sights/panda.webp" alt="" loading="lazy">
+          <img src="assets/travel/chengdu.webp" alt="" loading="lazy">
           <div><h3 data-i18n="trips.chengdu.title"></h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           <p data-i18n="trips.chengdu.question"></p>
         </a>
@@ -95,9 +97,32 @@
     </section>
 
     <section class="how" id="how">
+      <div class="wrap showcase">
+        <div class="tour-heading">
+          <div>
+            <h2 id="tour-title"></h2>
+            <p id="tour-intro" class="lede"></p>
+          </div>
+          <div class="tour-arrows">
+            <button type="button" aria-controls="screens" id="tour-back"></button>
+            <button type="button" aria-controls="screens" id="tour-forward"></button>
+          </div>
+        </div>
+        <div id="screens" aria-labelledby="tour-title" role="group"></div>
+        <p id="tour-note"></p>
+        <dialog id="preview" aria-labelledby="screen-title">
+          <button type="button" id="preview-close" autofocus></button>
+          <img id="screen-image" alt="">
+          <div class="tour-arrows">
+            <button type="button" id="screen-back"></button>
+            <span id="screen-title" aria-live="polite"></span>
+            <button type="button" id="screen-forward"></button>
+          </div>
+        </dialog>
+      </div>
       <div class="wrap story">
         <div class="demo">
-          <img src="assets/sights/hutong.webp" loading="lazy" alt="">
+          <img src="assets/travel/hutong.webp" loading="lazy" alt="">
           <div class="phone" role="img" aria-label="Animated preview of a conversation with CJ Agent">
             <div class="phone-screen">
               <div class="island"></div>
@@ -121,16 +146,17 @@
             <summary>CJ Agent <span data-i18n="cjRole"></span></summary>
             <ul data-list="cjList"></ul>
           </details>
-          <details class="role">
-            <summary><b data-i18n="toolsName">Tools</b> <span data-i18n="toolsRole"></span></summary>
-            <ul data-list="toolsList"></ul>
-          </details>
+          <a class="tool-link" href="#travel-tools"><span data-i18n="toolsName">Travel tools</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16m-7-7 7 7 7-7"/></svg>
+          </a>
         </div>
       </div>
       <div class="wrap">
         <div class="rules" id="rules"></div>
       </div>
     </section>
+
+    <section id="travel-tools" class="wrap"></section>
 
     <section class="places" id="places">
       <div class="wrap">
@@ -160,7 +186,7 @@
 
     <section class="privacy" id="privacy">
       <div class="privacy-in">
-        <img loading="lazy" alt="" src="assets/sights/huangshan.webp">
+        <img loading="lazy" alt="" src="assets/travel/longjing.webp">
         <div class="privacy-copy">
           <h2 data-i18n="privTitle">What happens to your messages?</h2>
           <p data-i18n="privLede"></p>
@@ -239,6 +265,10 @@
   </footer>
 
   <script src="i18n.js" defer></script>
+  <script src="showcase-copy.js" defer></script>
+  <script src="showcase.js" defer></script>
+  <script src="travel-copy.js" defer></script>
+  <script src="travel-tools.js" defer></script>
   <script src="app.js" defer></script>
   <script src="service-request.js" defer></script>
 </body>

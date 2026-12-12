@@ -64,7 +64,7 @@
   margin: 0;
   padding: 12px;
   height: clamp(116px, 21dvh, 186px);
-  background: var(--stone) url(/assets/sights/huangshan.webp) center / cover;
+  background: var(--stone) url(/assets/travel/suzhou.webp) center / cover;
   border-radius: 18px;
 }
 .journey-landscape figcaption {

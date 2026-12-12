@@ -7,10 +7,10 @@ const copy = {
     welcome: 'Ask Lio',
     previousPhoto: 'Previous photo',
     nextPhoto: 'Next photo',
-    yangshuo: 'Yangshuo, Guangxi',
-    jinshanling: 'Jinshanling Great Wall',
-    shanghai: 'Pudong, Shanghai',
-    zhangjiajie: 'Zhangjiajie, Hunan',
+    fenghuang: 'Fenghuang, Hunan',
+    heaven: 'Temple of Heaven, Beijing',
+    huangshan: 'Huangshan, Anhui',
+    danxia: 'Zhangye, Gansu',
     showPassword: 'Show password',
     hidePassword: 'Hide password',
     passHint: 'Use 8–128 characters. Your password can’t be your email address.',
@@ -109,10 +109,10 @@ const copy = {
     welcome: '问 Lio',
     previousPhoto: '上一张照片',
     nextPhoto: '下一张照片',
-    yangshuo: '广西 · 阳朔',
-    jinshanling: '河北 · 金山岭长城',
-    shanghai: '上海 · 浦东',
-    zhangjiajie: '湖南 · 张家界',
+    fenghuang: '湖南 · 凤凰古城',
+    heaven: '北京 · 天坛',
+    huangshan: '安徽 · 黄山',
+    danxia: '甘肃 · 张掖丹霞',
     showPassword: '显示密码',
     hidePassword: '隐藏密码',
     passHint: '请用 8 至 128 个字符，密码不能与邮箱地址相同。',
@@ -393,12 +393,12 @@ function resetAccount() {
   $('logout').hidden = true;
   paintAuth();
 }
-const destinations = ['yangshuo', 'jinshanling', 'shanghai', 'zhangjiajie'];
+const destinations = ['fenghuang', 'heaven', 'huangshan', 'danxia'];
 let photo = 0;
 function showPhoto(step) {
   photo = (photo + step + destinations.length) % destinations.length;
   const place = destinations[photo];
-  $('destination').src = `/assets/sights/${place}.webp`;
+  $('destination').src = `/assets/travel/${place}.webp`;
   $('destination-name').textContent = t(place);
 }
 $('previous-photo').addEventListener('click', () => showPhoto(-1));

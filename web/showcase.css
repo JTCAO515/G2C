@@ -1,0 +1,58 @@
+.tour-heading, .tour-arrows, .tool-link { display: flex; align-items: center; gap: 12px; }
+.tour-heading { justify-content: space-between; align-items: end; }
+.tour-arrows button, #preview-close {
+  width: 46px; height: 46px; background: var(--paper); color: var(--ink); display: grid;
+  place-items: center; border: 1px solid #cfccc4; border-radius: 50%; cursor: pointer; flex: none;
+}
+.showcase svg, .tool-link svg {
+  width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.tour-arrows:dir(rtl) svg { transform: scaleX(-1); }
+.tour-arrows button:disabled { opacity: .4; cursor: default; }
+.tour-arrows button:enabled:hover, #preview-close:hover { background: var(--ink); color: white; }
+#screens {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 72px) / 4); gap: 24px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
+  margin: 32px 0 12px; padding-block: 5px 20px; scrollbar-width: thin; scrollbar-color: #aea99e transparent;
+}
+#screens button {
+  scroll-snap-align: start; display: flex; flex-direction: column; text-align: start;
+  padding: 0; border: 0; background: transparent; font: inherit; color: inherit; cursor: zoom-in; position: relative;
+}
+#screens button:focus-visible { outline-offset: -3px; border-radius: 26px; }
+#screens .glass {
+  width: 100%; background: #191916; padding: 2.3%; border-radius: 15% / 7.2%;
+  box-shadow: inset 0 0 0 2px #4a4946; overflow: hidden;
+}
+#screens img { width: 100%; height: auto; border-radius: 13% / 6.2%; }
+#screens button > svg {
+  position: absolute; top: 16px; inset-inline-end: 14px; background: var(--ink); color: white;
+  width: 34px; height: 34px; padding: 8px; border-radius: 50%; opacity: 0;
+}
+#screens button:is(:hover,:focus-visible) > svg { opacity: 1; }
+#screens strong { margin: 22px 0 7px; font-size: 21px; line-height: 1.25; letter-spacing: -.02em; }
+#screens .caption { font-size: 15px; color: var(--muted); }
+#tour-note { color: var(--muted); font-size: 14px; margin: 0; }
+.showcase { margin-bottom: clamp(40px, 6vw, 88px); }
+.tool-link { color: var(--jade); padding: 18px 0; border-block: 1px solid #cfccc4; font-weight: 600; text-decoration: none; }
+.tool-link:hover { text-decoration: underline; }
+#preview { width: min(94vw, 520px); max-width: none; max-height: 96dvh; border: 0; background: transparent; padding: 0; color: white; }
+#preview::backdrop { background: #101110eb; }
+#preview-close { margin-inline-start: auto; width: 40px; height: 40px; }
+#screen-image { margin: 4px auto 10px; height: min(76dvh, calc(96dvh - 120px)); width: auto; object-fit: contain; border-radius: 16px; }
+#preview .tour-arrows { justify-content: center; text-align: center; }
+#screen-title { min-width: min(48vw, 250px); line-height: 1.3; }
+html:has(#preview[open]) { overflow: hidden; }
+.trips [href$="chengdu"] img { object-position: center 22%; }
+#travel-tools + .places { padding-top: 0; }
+@media (max-width: 1050px) {
+  #screens { grid-auto-columns: calc((100% - 40px) / 3); gap: 20px; }
+}
+@media (max-width: 720px) {
+  #screens { grid-auto-columns: min(70vw, 256px); gap: 18px; margin-top: 14px; }
+  .tour-heading { display: block; }
+  .tour-heading .tour-arrows { margin-top: 18px; }
+  #screens strong { margin-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { #screens { scroll-behavior: auto; } }
