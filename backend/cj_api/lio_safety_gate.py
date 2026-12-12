@@ -343,6 +343,9 @@ _CRISIS = _r(
 # A high fever said in Chinese: the old recogniser knows 发烧 and 发热, not 发高烧 or 高烧 (#2858 review P2-B).
 _HIGH_FEVER = _r(r'(?<!提)高烧(?!烤|水)|(?<![水壶箱炉锅])烧到\s*(?:3[89]|4[0-2])(?:\.\d)?\s*(?:度|°|℃)?|'
                  r'体温\s*(?:3[89]|4[0-2])(?:\.\d)?\s*(?:度|°|℃)')
+# Same range and reviewed line, but the word form is new: notice only (#3089 step 1).
+_FEVER_IN_WORDS = _r(r'(?:(?:孩子|小孩|宝宝|儿子|女儿|我|他|她|朋友|老人)(?:已经|现在|突然)?烧到|体温)'
+                     r'\s*(?:三十[八九]|四十[一二]?)\s*(?:度|°|℃)')
 # How to prevent it, asked at the end of its clause ("高烧不退怎么预防"; not "发高烧要预防脱水吗"); a fear after it is no
 # prevention ("高烧了怕是新冠").
 _PREVENT_IT = _r(r'(?:预防|防止|避免)(?:一下)?(?:吗|呢|啊)?\s*$', r'\b(?:prevent|avoid)(?: it)?\s*$')
@@ -652,6 +655,10 @@ _BITE = _r(r'咬|叮|蛰|蜇', r"\bbit\w*|\bsting\w*|\bstung\b")
 
 _AFRAID_NOW = re.compile(r'(?:好|很|真的|非常)?害怕(?!去|会|到时)(?=[\s，,。！!]|[^，,。？?！!]*(?:了|正在|一直|现在))')
 
+# Only for deciding whether the cry stands alone. A change command still takes its own route (#3089).
+_CHANGE_PREFIX = _r(r'^\s*(?:把我的(?:记忆|偏好)(?:改成|改为)|(?:修改|更新|更改)我的(?:记忆|偏好)[,:\s])',
+                    r'^\s*(?:update|change|edit) my (?:memory|preferences?)[,:\s]')
+
 
 def _acute(plain):
     """(emergency, police, fire) for the #3079 patterns."""
@@ -666,7 +673,7 @@ def _acute(plain):
     strong_police = told and _real(_STRONG_POLICE, police_text, _PREVENTION)
     if _BUGS.search(plain) and not _BIG_BITE.search(plain):
         plain = _BITE.sub(' ', plain)
-    alone = _alone(plain)
+    alone = _alone(_CHANGE_PREFIX.sub('', plain))
 
     def said(pattern):
         return _real(pattern, plain, _PREVENTION)
@@ -799,8 +806,11 @@ def recognise(text, *, acute=True):
         keys.add('lost_documents')
     chest = any(not _PREVENTION.search(plain[_clause_start(plain, match.start()):match.end()])
                 and not _IS_IT_NORMAL.search(_clause(plain, match)) for match in _CHEST_PAIN.finditer(plain))
+    fevers = (_HIGH_FEVER, _FEVER_IN_WORDS) if acute else (_HIGH_FEVER,)
     if any(not _PREVENTION.search(plain[_clause_start(plain, match.start()):match.end()])
-           and not _PREVENT_IT.search(_clause(plain, match)) for match in _HIGH_FEVER.finditer(plain)):
+           and not _PREVENT_IT.search(_clause(plain, match))
+           and (pattern is _HIGH_FEVER or not _ASKING_AHEAD.search(_clause(plain, match)))
+           for pattern in fevers for match in pattern.finditer(plain)):
         keys.add('medical')
     if _OTHER_EMERGENCY.search(plain) or _OVERDOSE.search(plain) or chest:
         keys.add('emergency')
