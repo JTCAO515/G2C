@@ -1,0 +1,123 @@
+"""#2690: the trip_save WritePort for one authenticated turn, outside the database-free harness.
+
+The host supplies its guarded JourneyOps and the snapshot time used for edit_trip handles. Only the App
+can decide a proposal. After an uncertain submission, use query with the original turn and action.
+"""
+from dataclasses import dataclass
+from datetime import datetime
+import json
+
+from psycopg import OperationalError
+from psycopg.errors import CheckViolation
+
+from cj_agent.draft import trip_scope_for
+from cj_message.needs_binding import needs_scope_for
+from cj_trip.domain import CommitUnknown, Denied
+from cj_trip.journey_ops import JourneyOps, WISH_OPS
+from cj_trip.journey_tool import parse_arguments, tool_result
+
+from .composition import CompositionUnavailable
+from .lio_harness.data import TurnRequest, WriteAction, WriteStatus, write_action
+
+_UNKNOWN = WriteStatus('trip_save', '行程修改建议', 'submitted_unknown')
+_UNAVAILABLE = (CommitUnknown, TimeoutError, ConnectionError, OperationalError)
+_FAILED = {'declined': '旅客已拒绝这份建议。', 'expired': '这份建议已过期。', 'superseded': '这份建议已被替换。'}
+
+
+def _uncertain(error):
+    # libpq can lose a connection without a SQLSTATE. Other server errors (including authorization)
+    # must reach the host; only connection loss, timeouts and shutdown make the answer unavailable.
+    return (not isinstance(error, OperationalError) or error.sqlstate is None or error.sqlstate.startswith('08')
+            or error.sqlstate in ('55P03', '57014', '57P01', '57P02'))
+
+
+@dataclass(frozen=True)
+class TripSavePort:
+    request: TurnRequest
+    journey: JourneyOps
+    n: int
+    handles_as_of: datetime | None
+
+    def __post_init__(self):
+        owner = self.request.account
+        if self.journey.scope != trip_scope_for(owner) or self.journey.needs_scope not in (None, needs_scope_for(owner)):
+            raise Denied('trip_save scope mismatch')
+
+    def _action_id(self, action):
+        # WriteAction carries no principal. Bind both reads and writes to the original account and message.
+        if action.kind != 'trip_save' or action.key != write_action(self.request, 'trip_save', '', action.target, {}).key:
+            raise Denied('not a trip_save action for this turn')
+        return 'trip-ops-' + action.key[:32]
+
+    def submit(self, action: WriteAction) -> WriteStatus:
+        action_id = self._action_id(action)
+        # A replay may carry invalid arguments or refer to handles removed by the original action.
+        # Only a successful lookup with no record permits a first submission.
+        existing = self._read(action_id, missing=None)
+        if existing is not None:
+            return existing
+        try:
+            ops = parse_arguments(action.payload)
+        except ValueError:
+            return WriteStatus('trip_save', '行程修改建议', 'failed', '行程修改的格式不正确。')
+        try:
+            result = self.journey.propose(run_id=self.request.run_id, n=self.n, ops=ops,
+                                          message_scope=self.request.account, handles_as_of=self.handles_as_of,
+                                          action_id=action_id)
+        except CheckViolation as error:
+            # 0068 rejects the host's URL-based MESSAGE scope. Never invent an alias or expose the failing row.
+            if error.diag.constraint_name != 'cj_trip_ops_proposal_message_scope_check':
+                raise
+            raise CompositionUnavailable('trip_save: MESSAGE scope incompatible with journey storage') from None
+        except _UNAVAILABLE as error:
+            if not _uncertain(error):
+                raise
+            return _UNKNOWN
+        if result.action_id != action_id:
+            return _UNKNOWN
+        # Another submission can win between the lookup and propose. Even a refusal such as
+        # invalid can precede the engine's id_reused check. Prefer the winner if there is one.
+        if result.state == 'not_saved':
+            if result.reason == 'id_reused':
+                return self._read(action_id)
+            refusal = WriteStatus('trip_save', '行程修改建议', 'failed', json.loads(tool_result(result))['reason'])
+            return self._read(action_id, missing=refusal)
+        if result.state == 'proposed':
+            return self._read(action_id, result.proposal_ref)
+        return _UNKNOWN
+
+    def query(self, action: WriteAction) -> WriteStatus:
+        return self._read(self._action_id(action))
+
+    def _read(self, action_id, expected_ref=None, *, missing=_UNKNOWN):
+        try:
+            original = self.journey.query(action_id)
+            if original is None:
+                return missing
+            if (original.action_id != action_id or original.state != 'proposed'
+                    or not original.proposal_ref or (expected_ref is not None and original.proposal_ref != expected_ref)):
+                return _UNKNOWN
+            status = original.detail.get('status')
+            if status == 'accepted':
+                # The traveler may have chosen a subset. The proposal's full diff is not the accepted diff.
+                return WriteStatus('trip_save', '旅客确认的行程改动', 'done')
+            if status in _FAILED:
+                return WriteStatus('trip_save', '行程修改建议', 'failed', _FAILED[status])
+            if status != 'pending':
+                return _UNKNOWN
+            # A row can still say pending after its lifetime or journey ended. Only live proposals are shown.
+            snapshot = self.journey.store.read_snapshot()
+        except _UNAVAILABLE as error:
+            if not _uncertain(error):
+                raise
+            return _UNKNOWN
+        if snapshot is None or not any(p.proposal_id == original.proposal_ref for p in snapshot.proposals):
+            return _UNKNOWN
+        # Only describe the original category. The diff also contains private free text and internal ids.
+        kinds = {entry['kind'] for entry in original.diff}
+        label = '行程修改建议'
+        if kinds and kinds <= WISH_OPS:
+            label = '想去清单的修改建议'
+        elif kinds == {'set_fact'}:
+            label = '出行信息的修改建议'
+        return WriteStatus('trip_save', label, 'proposed')
