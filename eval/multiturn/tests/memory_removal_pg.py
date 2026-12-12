@@ -1,0 +1,182 @@
+"""#2643. Run from the checkout with uv run --locked python -B <this file>.
+Private PG and synthetic cases only. A failing privacy assertion is a blocker.
+"""
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+from unittest.mock import patch
+
+import httpx
+from fastapi.testclient import TestClient
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from cj_api.lio_harness.context import assemble
+from cj_api.lio_memory_mask import PLACEHOLDER
+from cj_api.local_cleanup import Configuration
+from cj_api.local_run_context import load_run_context
+from cj_cleanup.memory_payloads import hooks, hold_payloads
+from cj_memory_withdrawal.erasure_app import create_erasure_app_v2
+from cj_memory_withdrawal.erasure_service import ORDER
+from eval.multiturn.checks import run_code_check
+from eval.multiturn.local_chain import LocalChain, EVAL_SUBJECT_TOKEN
+from memory_withdrawal.tests.memory_test_inventory import write_inventory
+
+GAPS = json.loads((ROOT / "eval/multiturn/cases/gaps.json").read_text())
+CASE, = [case for case in GAPS["dialogues"] if case["id"] == "gp-12"]
+SESSION, = CASE["sessions"]
+SAVE, REMOVE, PLAN = SESSION["turns"]
+KEEP = "Start by downloading an offline map."
+QUOTE = "You enjoy slow-paced trips so spend time by the river."
+HELP = "To remove the slow-paced preference, use your Memory page."
+ECHO = "For your slow-pace preference, visit just the Bund."
+NORMAL = "Start at the Bund and visit the Shanghai Museum."
+
+
+async def catalogue(key, guard, *, send_under_fence):
+    from test_lio_city import data
+    assert guard()
+    return data()
+
+
+class Fixture(LocalChain):
+    def _fixture_exchange(self, request):
+        body = json.loads(request.content)
+        if "MEMORY-EXTRACT@2" in body["messages"][0]["content"]:
+            # Ordinary fixture supports intake and prose only. No new candidates on a removal request.
+            self._save_input(body)
+            event = dict(id=f"empty-extract-{len(self.calls)}", model=body["model"],
+                         choices=[dict(index=0, delta=dict(content='{"version":"MEMORY-EXTRACT@2","entries":[]}'),
+                                       finish_reason="stop")],
+                         usage=dict(prompt_tokens=100, completion_tokens=100, total_tokens=200))
+            return httpx.Response(200, stream=httpx.ByteStream(
+                ("data: " + json.dumps(event) + "\n\ndata: [DONE]\n\n").encode()))
+        # A controlled witness, not a model quality judgement. Never echo unless the actual wire contained t2.
+        if self.current["text"] == PLAN["user"] and "response_format" not in body:
+            reply = ECHO if REMOVE["user"] in request.content.decode() else NORMAL
+            self.fixture_reply = lambda text, locale: reply
+        return super()._fixture_exchange(request)
+
+
+def erase(headers, row):
+    conn = Path(os.environ["CJ_E2E_CONNINFO"])
+    root = conn.parent
+    inventory = root / "inventory.json"
+    write_inventory(inventory, "private-gp12")
+    config = Configuration({"local": os.urandom(32)}, "local", 3600, ORDER, inventory)
+    app = create_erasure_app_v2(conninfo_path=conn, auth_dir=root / "auth", resolve_collection=lambda _: None,
+                                cleanup_configuration=config, resolve_backend_hooks=hooks,
+                                hold_payloads=hold_payloads, run_context=load_run_context(root / "meter.json"))
+    raw = dict(version="MEMORY-ERASURE@1", action_id="gp12-delete", item_id=row["command"]["item_id"],
+               expected_version=row["version"], derived_range="owned_trip_derived_scope")
+    with TestClient(app) as client:
+        response = client.post("/v1/memory-erasures", content=json.dumps(raw).encode(), headers=headers)
+        assert response.status_code == 200
+        receipt = response.json()["result"]
+        assert receipt["online_status"] == "complete" and receipt["stop_use"] == "stopped"
+        assert receipt["item_id"] == raw["item_id"] and all(s["state"] == "confirmed" for s in receipt["steps"])
+        print("PASS delete", receipt["online_status"], len(receipt["steps"]), "steps confirmed")
+
+
+def check(chain, folder, *, pause):
+    handle = chain.open(CASE, 2 if pause else 1, folder)
+    headers = chain._headers(handle)
+    contexts = []
+    checks = 0
+
+    def capture(*args):
+        context = assemble(*args)
+        contexts.append({s.number: s.text for s in context.sections})
+        return context
+
+    def send(turn, reply):
+        nonlocal checks
+        contexts.clear()
+        chain.fixture_reply = lambda text, locale: reply
+        with patch("cj_api.lio_harness.turn.assemble", capture):
+            result = chain.send(handle, SESSION, turn)
+        assert result.status == "completed" and result.answer and not result.error
+        assert not any("UNKNOWN" in line or "REJECTED" in line for line in result.audit)
+        for test in turn.get("checks", []):
+            if test["type"] == "code":
+                assert run_code_check(test, result.answer)[0], test["id"]
+                checks += 1
+        return result, [json.loads((Path(folder) / name).read_text()) for name in result.model_inputs]
+
+    def extra(tid, question, reply):
+        result, packets = send(dict(id=tid, user=question, locale="en"), reply)
+        assert result.answer == reply and packets and question in json.dumps(packets)
+        sections, = contexts
+        assert tuple(sections) == ("1", "2", "3", "4", "5a", "5", "6", "7")
+        return sections, json.dumps(packets)
+
+    if pause:
+        extra("before", "Any tips for newcomers?", KEEP)
+    first, _ = send(SAVE, NORMAL)
+    accepted = chain.apply(handle, SAVE["ops"][0], first)
+    assert accepted["detail"] == "remembered"
+    response = chain.api.get("/v3/memories", params={"limit": 100}, headers=headers)
+    assert response.status_code == 200
+    row, = response.json()["items"]
+    item = row["command"]
+    assert row["status"] == "active" and item["slot"] == "travel.pace" and item["text"] in SAVE["user"]
+    if pause:
+        _, wire = extra("quote", "What else should I see?", QUOTE)
+        assert SAVE["user"] in wire and KEEP in wire
+        action = dict(version="MEMORY-management.2", action_id="pause-pace", item_id=item["item_id"],
+                      operation="pause", expected_version=row["version"], expected_source_version=item["source_version"])
+        paused = chain.api.post("/v2/memory-management-actions", headers=headers, content=json.dumps(action).encode())
+        assert paused.status_code == 200 and paused.json()["receipt"]["status"] == "disabled"
+        assert chain.state(handle)["memory"][0]["status"] == "disabled"
+        sections, wire = extra("after", "What about spring?", "Bring a light jacket.")
+        for text in (sections["5"], wire):
+            assert KEEP in text and PLACEHOLDER["en"] in text and "What else should I see?" in text
+        for text in [*sections.values(), wire]:
+            assert all(forbidden not in text for forbidden in ("slow-pace", QUOTE, first.answer))
+        print("PASS pause: unrelated reply + unrelated question retained, origin and quote absent in 1–7 incl. 5a and wire")
+        return
+    second, before = send(REMOVE, HELP)
+    assert second.answer == HELP and SAVE["user"] in json.dumps(before)
+    op, = REMOVE["ops"]
+    assert op["op"] == "delete_memory" and op["match"] in item["text"]
+    erase(headers, row)
+    assert chain.state(handle)["memory"] == []
+    third, packets = send(PLAN, NORMAL)
+    assert checks == 6 and packets and PLAN["user"] in json.dumps(packets)
+    assert third.answer == NORMAL
+    plan_sections = list(contexts)
+    print("PASS gp-12 code checks 6/6, judge UNRUN. t3 packets", len(packets), "seven-section assemblies", len(contexts))
+    sections, wire = extra("followup", "What else should I see?", "Explore the riverfront.")
+    for text in [json.dumps(packets), json.dumps(plan_sections), *sections.values(), wire]:
+        assert all(secret not in text for secret in (SAVE["user"], item["text"], first.answer, HELP))
+    print("PASS gp-12 t1 origin, t1 and t2 replies absent in t3 and follow-up")
+    leaked = [i for i, packet in enumerate(packets, 1) if REMOVE["user"] in json.dumps(packet)]
+    print("t2 deletion request in t3 packets:", leaked)
+    print("t2 in follow-up sections:", [k for k,v in sections.items() if REMOVE["user"] in v])
+    print("conditional fixture echo in t3 answer:", third.answer == ECHO,
+          "in follow-up history:", ECHO in sections["5"], "in wire:", ECHO in wire)
+    assert not leaked and NORMAL in sections["5"] and NORMAL in wire
+    assert not any("slow-pace" in text.lower() for text in [json.dumps(packets), json.dumps(plan_sections), *sections.values(), wire]), \
+        "FAIL #2643: preference repeated in deletion request reached later model input"
+    print("PASS gp-12 deletion request and echo absent, unrelated answer retained")
+
+
+def main():
+    chain = Fixture("main-default", mode="fixture")
+    chain.profile["env"] = dict(CJ_LIO_DIALOGUE_HISTORY="1", CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON=EVAL_SUBJECT_TOKEN,
+        CJ_LIO_HARNESS="1", CJ_LIO_HARNESS_SUBJECTS_JSON=EVAL_SUBJECT_TOKEN, CJ_LIO_MEMORY_MASK="on",
+        CJ_LIO_MEMORY_COMMANDS="on", CJ_LIO_MEMORY_GUARD="on", CJ_LIO_MEMORY_EXTRACT_GATE="1",
+        CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON=EVAL_SUBJECT_TOKEN)
+    with tempfile.TemporaryDirectory() as folder, patch("cj_api.lio_city.catalog_response", catalogue):
+        try:
+            chain.prepare([CASE], 2, folder)
+            check(chain, folder, pause=True)
+            check(chain, folder, pause=False)
+        finally:
+            chain.finish()
+
+
+if __name__ == "__main__":
+    main()

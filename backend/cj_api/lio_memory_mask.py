@@ -35,6 +35,8 @@ given which item. That rule stays as the fallback; with the switch on it is narr
   conversation's turns under such a mask incomplete (`fail`).
 * A record that says its RUN had no Memory run at all counts as given no Memory item (it is not withheld under the
   "ever stopped" rule above for want of a `lio_memory_given` record).
+* A historical request to remove a preference can name it again. Treat that request as another masked
+  original for the reply graph, without changing the stored source, erasure fence or the traveler's current turn.
 * An earlier traveler message under the erasure fence (`cj_memory_erasure_fence` kind `message`, the erased item's
   original evidence) is left out of the context together with its reply and its source reference, so the publication
   fence (`References.require_current`) is never handed an erased original. It never relaxes that fence.
@@ -50,6 +52,7 @@ from functools import lru_cache
 from hashlib import sha256
 import json
 import logging
+import re
 
 from cj_strict_json import compact
 
@@ -106,6 +109,74 @@ def _union(records, message_id, value):
         records[message_id] = (records.get(message_id) or []) + [value] if value is not None else None
 
 
+# A deletion request can repeat the value in a second traveler message (#2643). This is a
+# history filter only. It neither executes a command nor changes the erasure association.
+_REMOVE = re.compile(
+    r"\b(?:delete|erase|forget|remove|clear|wipe|stop using|don['’]t use|do not use)\b|"
+    r"删除|删掉|删了|清除|清空|忘掉|忘记|去掉|停用|取消|别再用|不要再用", re.I)
+_DETERMINER = re.compile(r"^(?:(?:my saved|that saved|my|that|the)\s+|我(?:的)?|那个|那条)", re.I)
+_MEMORY = re.compile(r"\b(?:preferences?|memor(?:y|ies))\b|记忆|偏好|喜好|习惯|记录|记住|喜欢", re.I)
+
+
+def _removal_mentions(db, binding, stopped, ids, *, within=False):
+    """Re-use the pilot preference forms to distinguish a deletion that names a different
+    slot. Text is checked locally against its receipt, never returned or added to effects.
+    When either side is ambiguous, protect the explicit memory removal, not ordinary turns.
+    Beyond the account cap read only the same conversation (only the window if it too is long).
+    """
+    if not ids:
+        return set()
+    from cj_message.demo_dialogue import LIO_VERSION
+    from .lio_state import _original_text
+    from .lio_memory_gate import _forms
+    from psycopg import Error as DatabaseError
+
+    where, params = 'scope=%s', (binding.scope,)
+    if within:
+        where += ' AND conversation_id=%s AND generation=%s AND sequence<%s'
+        params += (binding.conversation_id, binding.generation, binding.message_sequence)
+    try:
+        rows = db.execute('SELECT message_id,conversation_id,input_sha256,raw_input FROM cj_message_receipt WHERE '
+                          + where + ' AND demo_dialogue_protocol=%s AND message_id=ANY(%s)',
+                          (*params, LIO_VERSION, ids)).fetchall()
+    except DatabaseError as error:
+        # None would give the legacy answer path the originals. Keep the erasure drops and hide the rest.
+        _audit.info('LIO_MEMORY_MASK_REMOVAL_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
+        return set(ids)
+
+    forms = _forms()
+
+    def slots(text):
+        # "slow-pace" in a removal and "slow-paced trips" in the source name the same slot.
+        normalized = re.sub(r'[-‐‑–—]+', ' ', text)
+        return {form for form in forms if form.search(text) or (normalized != text and form.search(normalized))}
+
+    hidden, sources, removals = set(), {}, {}
+    for mid, conversation, digest, raw in rows:
+        text = _original_text(raw, conversation, mid, digest)
+        if text is None:
+            hidden.add(mid)
+        elif mid in stopped:
+            sources[mid] = slots(text)
+        elif _REMOVE.search(text):
+            for clause in re.split(r'[.!?。！？;；\n]', text):
+                verb = _REMOVE.search(clause)
+                if not verb:
+                    continue
+                # Without a memory noun the object must itself be a supported preference.
+                # "Remove the museum from tomorrow's route" is not a preference withdrawal.
+                target = _DETERMINER.sub('', clause[verb.end():].strip()).replace('-', ' ')
+                # An English statement verb must follow the removal verb. “I prefer clear weather”
+                # contains both words but asks to remove nothing.
+                if (_MEMORY.search(clause) or re.search(r"\b(?:prefer(?:red)?|remember(?:ed)?)\b", target, re.I)
+                        or any(form.fullmatch(target) for form in forms)):
+                    removals.setdefault(mid, set()).update(slots(clause))
+    unknown = not sources or sources.keys() != stopped or not all(sources.values())
+    affected = set().union(*sources.values())
+    hidden.update(mid for mid, targets in removals.items() if unknown or not targets or targets & affected)
+    return hidden
+
+
 def read_mask(database, binding, refs):
     """The Mask for these original references (aligned with the answer context), or None when it cannot be decided.
 
@@ -147,6 +218,14 @@ def read_mask(database, binding, refs):
                         if type(ref.get('conversation_id')) is not str or type(ref.get('generation')) is not str:
                             raise ValueError('origin conversation')
                         origin_refs.append(ref)
+                # Each message judged: its conversation (and generation), its sequence there, and when the worker took it.
+                messages, erased = {}, set()
+                for message_id, conversation_id, generation, sequence, input_sha256, taken in receipts:
+                    messages[message_id] = ((conversation_id, generation), sequence, taken)
+                    if fenced and ref_digest(dict(conversation_id=conversation_id, generation=generation, message_id=message_id,
+                                                  sequence=sequence, input_sha256=input_sha256)) in fenced:
+                        erased.add(message_id)
+                origins = {ref['message_id'] for ref in origin_refs}
                 ever_stopped = db.execute(
                     "SELECT EXISTS(SELECT 1 FROM cj_memory_item WHERE scope=%(scope)s AND status IN ('disabled','withdrawn')) "
                     "OR EXISTS(SELECT 1 FROM cj_memory_management_action WHERE scope=%(scope)s AND operation IN ('pause','withdraw')) "
@@ -163,28 +242,22 @@ def read_mask(database, binding, refs):
                         _union(given, message_id, None if record is None else tuple(record))
                     elif value.startswith(CONTEXT_EFFECT):
                         _union(contexts, message_id, parse_context(value))
+                mentions = _removal_mentions(db, binding, origins | erased, list(messages)) if origins or erased else set()
     except (DatabaseError, ValueError, TypeError, KeyError) as error:
         _audit.info('LIO_MEMORY_MASK_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
         return None
     if within is not None:
         return _within_conversation(epoch, refs, ids, *within)
-    # Each message judged: its conversation (and generation), its sequence there, and when the worker took it.
-    messages, erased = {}, set()
-    for message_id, conversation_id, generation, sequence, input_sha256, taken in receipts:
-        messages[message_id] = ((conversation_id, generation), sequence, taken)
-        if fenced and ref_digest(dict(conversation_id=conversation_id, generation=generation, message_id=message_id,
-                                      sequence=sequence, input_sha256=input_sha256)) in fenced:
-            erased.add(message_id)
     for ref in refs:
         messages.setdefault(ref['message_id'], ((ref['conversation_id'], ref['generation']), ref['sequence'], None))
     dropped = frozenset(ref['message_id'] for ref in refs if ref_digest(ref) in fenced)
-    origins = {ref['message_id'] for ref in origin_refs}
+    origins.update(mentions)
     masked = frozenset(mid for mid in ids if mid in origins) - dropped
     stopped_originals = origins | erased | dropped
     # The cutoffs of the rule before records: per conversation, the first sequence of a stopped origin or erased
     # original; across the account, when the worker took the first one of each conversation (None: not known).
     stops = [((ref['conversation_id'], ref['generation']), ref['sequence'], ref['message_id']) for ref in origin_refs]
-    stops += [(messages[mid][0], messages[mid][1], mid) for mid in erased | dropped if mid in messages]
+    stops += [(messages[mid][0], messages[mid][1], mid) for mid in erased | dropped | mentions if mid in messages]
     cutoffs, taken_first = {}, {}
     for key, sequence, mid in stops:
         cutoffs[key] = sequence if key not in cutoffs else min(cutoffs[key], sequence)
@@ -321,12 +394,21 @@ def _read_within_conversation(db, binding, ids, digest):
             if context is not None and not (context.originals | context.replies) <= own:
                 context = None   # it names another conversation's message: not trusted here (see above)
             _union(contexts, message_id, context)
+    if origins or fenced:
+        # A fenced source in a different conversation may be out of sight. Do not read
+        # that conversation again; handle explicit removal requests here conservatively.
+        window = [mid for mid, _, _ in receipts] if scan else ids
+        mentions = _removal_mentions(db, binding, origins | erased, window, within=True)
+        origins.update(mentions)
+        for mid, sequence, _ in receipts:
+            if mid in mentions:
+                cutoff = sequence if cutoff is None else min(cutoff, sequence)
     return fenced, active, origins, cutoff, receipts, erased, ever_stopped, scan, given, contexts
 
 
 def _within_conversation(epoch, refs, ids, fenced, active, origins, cutoff, receipts, erased, ever_stopped, scan,
                          given, contexts):
-    """The decision of read_mask before #3016 (main before #3023, unchanged), marked `within_conversation`."""
+    """The per-conversation decision, including removal mentions, marked `within_conversation`."""
     dropped = frozenset(ref['message_id'] for ref in refs if ref_digest(ref) in fenced)
     masked = frozenset(mid for mid in ids if mid in origins) - dropped
     stopped_originals = origins | erased | dropped

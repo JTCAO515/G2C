@@ -52,6 +52,8 @@ class Db:
         if sql.startswith('SELECT message_id,sequence,input_sha256 FROM cj_message_receipt'):
             # Past MAX_SCAN (B1 of #3023): the conversation's own messages, as before #3016.
             return [(mid, int(mid[1:]), '0' * 64) for mid in self.receipts]
+        if sql.startswith('SELECT message_id,conversation_id,input_sha256,raw_input FROM cj_message_receipt'):
+            return []  # these fixtures have only metadata, no Lio messages
         if 'origin_refs' in sql:
             return [(json.dumps([ref(mid) for mid in mids]),) for item, mids in self.origins.items()
                     if self.items.get(item) in ('disabled', 'withdrawn')]
