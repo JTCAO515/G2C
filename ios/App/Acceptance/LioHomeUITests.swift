@@ -2484,10 +2484,54 @@ import CryptoKit
                 app.terminate()
             }
         }
+        for appearance in ["light", "dark"] {
+            for enabled in [true, false] {
+                let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+                app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", "en",
+                                       "-lio.ui.appearance.v1", appearance, "-UIPreferredContentSizeCategoryName",
+                                       "UICTContentSizeCategoryAccessibilityXXXL"]
+                if !enabled { app.launchArguments.append("--lio-consent-preview") }
+                app.launch()
+                defer { app.terminate() }
+                if !enabled {
+                    let agree = app.buttons["lio.consent.agree"]
+                    XCTAssertTrue(app.staticTexts["lio.consent.title"].waitForExistence(timeout: 12))
+                    for _ in 0..<8 where !agree.isHittable { app.swipeUp() }
+                    agree.tap()
+                    XCTAssertTrue(app.descendants(matching: .any)["lio.consent.ai-off"].waitForExistence(timeout: 8))
+                }
+                let keyboard = app.buttons["lio.voice"]
+                XCTAssertTrue(keyboard.waitForExistence(timeout: 12))
+                XCTAssertEqual(keyboard.label, "Open keyboard")
+                XCTAssertEqual(keyboard.isEnabled, enabled)
+                let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
+                let send = app.buttons["lio.send"]
+                XCTAssertFalse(send.exists)
+                func capture(_ button: XCUIElement, _ state: String) {
+                    let screenshot = button.screenshot()
+                    let scale = screenshot.image.scale
+                    XCTAssertGreaterThanOrEqual((button.frame.width * scale).rounded(), 44 * scale)
+                    XCTAssertGreaterThanOrEqual((button.frame.height * scale).rounded(), 44 * scale)
+                    let shot = XCTAttachment(screenshot: screenshot)
+                    shot.name = "composer-XXXL-\(appearance)-\(state)"
+                    shot.lifetime = .keepAlways
+                    add(shot)
+                }
+                if enabled { capture(keyboard, "empty") }
+                composer.tap()
+                composer.typeText("101")
+                XCTAssertTrue(send.waitForExistence(timeout: 3))
+                XCTAssertEqual(composer.value as? String, "101")
+                XCTAssertEqual(send.label, "Send")
+                XCTAssertEqual(send.isEnabled, enabled)
+                XCTAssertLessThanOrEqual(send.frame.maxY, app.keyboards.firstMatch.frame.minY)
+                capture(send, enabled ? "enabled" : "disabled")
+            }
+        }
     }
 
     /// The 2026-12-07 Ask Lio chrome on a real app run: symmetric header, composer above the floating tab bar with the
-    /// same outer edges, the attachment menu, keyboard, sending, New chat from the menu, SOS and the four tabs.
+    /// same outer edges, keyboard access, sending, New chat from the menu, SOS and the four tabs.
     func testAskLioChromeHeaderComposerAndFloatingTabs() throws {
         continueAfterFailure = false
         for language in ["en", "zh-Hans"] {

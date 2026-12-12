@@ -911,7 +911,13 @@ public struct LioHome<MenuContent: View>: View {
                 if let continuity = chatLibrary?.continuity, continuity.positionIssue != nil {
                     positionSaveNotice(continuity).lioRedesignLaunchBlock(2, enabled: redesignLaunch)
                 }
-                if !consent.allowsAIProcessing { LioAIOffNotice(language: language) }
+                if !consent.allowsAIProcessing {
+                    // Keep the composer above the keyboard when large type makes the notice taller than the space left.
+                    ViewThatFits(in: .vertical) {
+                        LioAIOffNotice(language: language)
+                        ScrollView { LioAIOffNotice(language: language) }
+                    }
+                }
                 composer.lioHandoffEntrance(.composer)
             }
         }
@@ -1336,6 +1342,7 @@ public struct LioHome<MenuContent: View>: View {
         let placeholder = language.text("Ask Lio…", "问 Lio…")
         let empty = draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         let canSend = !empty && conversation.pending == nil && !chatFading && consent.allowsAIProcessing
+        let arrowColor: Color = colorScheme == .dark ? .black : .white
         let showsJump = !followsAnswer && !conversation.turns.isEmpty
         return HStack(alignment: .bottom, spacing: 0) {
             TextField(placeholder, text: Binding(get: { draft }, set: { setDraft($0) }),
@@ -1371,11 +1378,11 @@ public struct LioHome<MenuContent: View>: View {
                     composerRing(filled: canSend) {
                         Image(systemName: "arrow.up")
                             .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(canSend ? Color.white : LioGlassPalette.muted)
+                            .foregroundStyle(canSend ? arrowColor : LioGlassPalette.muted)
                     }
                 }
                 .disabled(!canSend)
-                .buttonStyle(.plain)
+                .buttonStyle(ComposerSendStyle())
                 .sensoryFeedback(.impact(weight: .light), trigger: sendCount)
                 .accessibilityLabel(language.text("Send", "发送"))
                 .accessibilityIdentifier("lio.send")
@@ -1403,6 +1410,13 @@ public struct LioHome<MenuContent: View>: View {
         // The chat is always a tab: the band its tab reserves already ends 12pt above the floating bar.
         .padding(.bottom, typing ? LioTheme.Spacing.xs : 0)
         .frame(maxWidth: .infinity)
+    }
+
+    // The unfilled ring denotes disabled. PlainButtonStyle also dims the arrow against the glass.
+    private struct ComposerSendStyle: ButtonStyle {
+        func makeBody(configuration: Configuration) -> some View {
+            configuration.label.opacity(configuration.isPressed ? 0.8 : 1)
+        }
     }
 
     /// A 31pt thin ring (or a filled circle, for Send) inside a 44pt touch target.
