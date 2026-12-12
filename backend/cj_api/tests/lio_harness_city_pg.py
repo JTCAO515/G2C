@@ -1,0 +1,149 @@
+"""#2657 R-2: signed two-turn conversations with the actual worker, private PG and offline supplier wires.
+
+CJ_ENV=local TMPDIR=/tmp uv run --locked python -B backend/cj_api/tests/lio_harness_city_pg.py
+"""
+from datetime import datetime, timezone
+import json
+import os
+from unittest.mock import patch
+
+import lio_harness_pg as pg
+from cj_api.lio_harness.tools import EXAMPLES
+from lio_dispatch_concurrency_pg import city_catalog, confirm_model_write, flow, reject_unmocked_connection
+from test_lio_city import node
+
+
+CASES = (
+    ('天津明天下雨吗', '120000'), ('Will it rain in Tianjin tomorrow?', '120000'),
+    ('三亚天气', '460200'), ('Weather in Sanya?', '460200'),
+    ('哈尔滨天气', '230100'), ('Will it be cold in Harbin in January?', '230100'),
+    ('张家界天气', '430800'), ('Weather in Zhangjiajie?', '430800'),
+    ('无锡明天会下雨吗', '320200'), ('Weather in Dalian?', '210200'),
+    ('明天会下雨吗', '110000'), ('Will it rain tomorrow?', '110000'),
+    ('天津和北京天气', None), ('Weather in Suzhou?', None),
+    ('天气怎么样，潮州？', None), ('Will it rain in Atlantis?', None),
+    ('明天Tianjin天气', '120000'), ('Weather in 三亚?', '460200'),
+)
+SUBJECTS = [f'm4-synthetic-city-{i}' for i in range(len(CASES) * 2)]
+
+
+async def catalogue(key, guard, *, send_under_fence):
+    await confirm_model_write(guard, send_under_fence)
+    response = json.loads(city_catalog())
+    provinces = response['districts'][0]['districts']
+    provinces.append(node('天津市', '120000', 'province'))
+    for province, name, code in [('海南省', '三亚市', '460200'), ('黑龙江省', '哈尔滨市', '230100'),
+                                 ('湖南省', '张家界市', '430800'), ('江苏省', '无锡市', '320200'),
+                                 ('辽宁省', '大连市', '210200')]:
+        existing = next((p for p in provinces if p['name'] == province), None)
+        if existing is None:
+            existing = node(province, code[:2] + '0000', 'province')
+            provinces.append(existing)
+        existing['districts'].append(node(name, code, 'city'))
+    return pg.encode(response)
+
+
+@patch('asyncio.open_connection', new=reject_unmocked_connection)
+def check(api, _headers, database, auth, _subject, _scope, memory, root):
+    for index, (question, expected) in enumerate(CASES):
+        for new in (False, True):
+            subject = SUBJECTS[2 * index + new]
+            subjects, scope = frozenset({subject}), pg.scope_for(pg.ISSUER, subject)
+            headers = {'Authorization': 'Bearer ' + pg.dev_auth.token(auth, subject, 300),
+                       'Content-Type': 'application/octet-stream'}
+            budget = pg.AuthorizationBudget(root / subject, clock=lambda: datetime(2026, 11, 18, tzinfo=timezone.utc))
+            model = pg.MeteredDashScopeProvider(pg.DashScopeConfig(pg.M4_BASE, pg.M4_MODEL, 'local-only-fixture'), budget)
+            services = pg.RealServices(model, 'local-only-fixture', subjects, demo_subjects=subjects, national_subjects=subjects)
+            worker = pg.run_worker._worker_for_scope(
+                database, model, auth, scope, pg.checker_for(auth), memory_configuration=memory,
+                tools_configuration=pg.RealTools(services, buffered_streaming_subjects=subjects),
+                draft_profile='needs-structured.1', assembly_planning=True, demo_planning=True, national_planning=True,
+                lio_confirmation=pg.load_confirmation_signer(auth), lio_memory_enabled=False)
+            locale = 'en' if question.isascii() else 'zh'
+            prior = 'I was in Beijing last week.' if locale == 'en' else '我上周在北京'
+            cid = None
+            for mid, text in (('history', prior), ('question', question)):
+                posted = api.post('/v2/lio/messages', headers=headers, content=pg.encode(dict(
+                    version='LIO-message.2', message_id=mid, text=text, locale=locale,
+                    **({'conversation_id': cid} if cid else {'new_conversation': True}))))
+                assert posted.status_code == 200
+                cid = posted.json()['conversation_id']
+                codes = exercise(worker, database, scope, subject, new, text, mid, expected)
+            timeline = api.get('/v2/lio/timeline', headers=headers, params={'conversation_id': cid})
+            assert timeline.status_code == 200
+            assert {m['message_id']: m['status'] for m in timeline.json()['messages']} == {
+                'history': 'completed', 'question': 'completed'}
+            print('PASS', index, 'new' if new else 'old', codes, flush=True)
+
+
+def exercise(worker, database, scope, subject, new, text, mid, expected):
+    packets, weather_codes = [], []
+    ask_weather = new and mid == 'question'
+
+    async def wire(config, raw, guard, observation, *, send_under_fence=None):
+        await confirm_model_write(guard, send_under_fence)
+        packet = json.loads(raw)
+        packets.append(packet)
+        # Identical policy on both chains. The fixture's old intake returns a plain consult,
+        # so without a confirmed city its answer model is offered no weather tool.
+        offered = {t['function']['name'] for t in packet.get('tools', [])}
+        call = mid == 'question' and 'weather' in offered and packet['messages'][-1]['role'] != 'tool'
+        if 'response_format' in packet:
+            assert not new
+            intake = flow(text, city=None, days=None, intent='consult', questions=(), index=int(mid == 'question'))
+            intake.update(version='LIO-planning-intake.8', needs_tools=False, planning_request_index=None)
+            delta = dict(content=json.dumps(intake))
+        elif call:
+            delta = dict(tool_calls=[dict(index=0, id='weather-test', type='function',
+                                          function=dict(name='weather', arguments=json.dumps(EXAMPLES['weather'])))])
+        else:
+            delta = dict(content='I cannot confirm the forecast.' if text.isascii() else '我无法确认天气预报。')
+        yield pg._M4_REQUEST_SENT
+        observation['http_status'] = 200
+        data = dict(id=f'{mid}-{len(packets)}', model=pg.M4_MODEL,
+                    choices=[dict(index=0, delta=delta, finish_reason='tool_calls' if call else 'stop')],
+                    usage=dict(prompt_tokens=100, completion_tokens=20, total_tokens=120))
+        yield ('data: ' + json.dumps(data) + '\n\ndata: [DONE]\n\n').encode()
+
+    async def weather(key, guard, *, adcode, send_under_fence):
+        await confirm_model_write(guard, send_under_fence)
+        weather_codes.append(adcode)
+        return pg.encode(dict(status='1', infocode='10000', count='1', forecasts=[
+            dict(adcode=adcode, casts=[dict(date=EXAMPLES['weather']['start_date'], dayweather='rain')])]))
+
+    old = worker.lio_planning._old
+    with (patch.dict(os.environ, {pg.SWITCH: str(int(new)), pg.SUBJECTS: json.dumps([subject])}),
+          patch.object(old, 'execute', wraps=old.execute) as legacy,
+          patch('cj_agent.provider._m4_wire', wire), patch('cj_api.lio_city.catalog_response', catalogue),
+          patch('cj_fact.live_source._weather_exchange', weather)):
+        outcome, = worker.process()
+    assert outcome.status == 'completed', (text, new, outcome.status, len(packets))
+    assert legacy.call_count == int(not new)
+    if not new:
+        _, binding, state, original_text, original = legacy.call_args.args
+        assert binding.message_id == mid and state.status == 'running' and state.sequence == 1
+        assert original_text.encode() == text.encode() and original.locale == ('en' if text.isascii() else 'zh')
+    assert len(packets) == 1 + int(ask_weather) + int('response_format' in packets[0]), (text, new, len(packets))
+    messages = packets[0]['messages']
+    assert messages[0]['content'].startswith(pg.prompt.SYSTEM_PROMPT) == new
+    assert any(m['role'] == 'user' and text in m['content'] for m in messages)
+    assert weather_codes == ([expected] if ask_weather and expected else []), (text, weather_codes)
+    with database.connect(scope) as db:
+        calls = db.execute('SELECT registration_id FROM cj_run_metered_operation WHERE scope=%s AND run_id=%s',
+                           (scope, outcome.run_id)).fetchall()
+    assert calls.count(('tool.weather',)) == len(weather_codes)
+    assert calls.count(('tool.lio_city.1',)) <= 1
+    if ask_weather:
+        assert calls.count(('tool.lio_city.1',)) == int(expected is not None or 'Suzhou' in text)
+        assert packets[1]['messages'][-1]['role'] == 'tool'
+        if not expected:
+            assert 'No destination city is confirmed' in packets[1]['messages'][-1]['content']
+    return weather_codes
+
+
+if __name__ == '__main__':
+    harness = pg.projection.harness
+    with patch.object(pg.lio_dispatch_concurrency_pg, 'check_dispatch', check), \
+         patch.object(harness, 'exercise', lambda auth, config: pg.projection.exercise(
+             auth.parent / 'city', config, dispatch_check=True, extra_subjects=SUBJECTS)):
+        harness.main()

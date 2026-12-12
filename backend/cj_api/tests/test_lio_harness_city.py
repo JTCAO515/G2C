@@ -1,0 +1,93 @@
+"""R-2 (#2657): check both the city sent to the resolver and what reaches weather, not the model answer."""
+import unittest
+from unittest.mock import Mock
+
+from cj_agent.provider import ProviderFailed, ProviderUnknown
+from cj_api import lio_city, lio_weather
+from cj_api.lio_harness import loop, tools
+from cj_run.core import Denied
+from cj_usage.metered_exit import BudgetUnknown
+from test_lio_city import data
+from test_lio_harness_host import Legacy, WEATHER, Worker, call, run, stored
+
+
+BEIJING = dict(status='discussion', city=dict(status='resolved', candidates=[dict(name='北京市', adcode='110000')]))
+
+
+def resolve(_worker, _binding, args):
+    return lio_city.resolve(data(), args['query'], args['province'], args['normalized_name'])
+
+
+def exercise(text, history, *, previous=None, failure=None, fenced=(), mask=None, blocked=loop.NEEDS_CITY):
+    worker = Worker([[call('weather', tools.EXAMPLES['weather'])], 'Please confirm the city.'],
+                    tools_table={'tool.weather': WEATHER})
+    legacy = Legacy(texts=history, previous=previous)
+    database = stored(legacy, text, fenced=fenced)
+    worker.tools.resolve_city = Mock(side_effect=failure or resolve)
+    run(text, worker, legacy, database=database, mask=mask, locale='en' if text.isascii() else 'zh')
+    assert not legacy.executed
+    queries = [c.args[2] for c in worker.tools.resolve_city.call_args_list]
+    assert all(q == dict(query=q['query'], normalized_name=None, province=None) for q in queries)
+    codes = [lio_weather.decode_query(args[0]).region for _, reg, args in worker.operations if reg == 'tool.weather']
+    events = [v for _, v in worker.events if v.startswith(lio_weather.CITY_EFFECT)]
+    assert len(events) == len(codes)
+    if not codes:
+        assert 'No destination city is confirmed.' in worker.operations[0][2].messages[-1]['content']
+        assert worker.operations[-1][2].messages[-1]['content'] == blocked
+    return [q['query'] for q in queries], codes
+
+
+class CityBinding(unittest.TestCase):
+    def test_no_guess_from_unknown_mixed_or_unrelated_text(self):
+        for text in [
+            'Weather in Foshan?', '潮州天气', '南京路会下雨吗', 'Is it cold on Nanjing Road?',
+            '我不在北京，明天下雨吗', '上海和天津谁更冷', 'Compare the weather in Beijing and Tianjin',
+            'Will it rain in Shanghai or Haikou?', '北京和潮州天气', 'Will it rain in Shenzhen or Foshan?',
+            '请把我的名字和证件号码交给天气查询', 'What is the exchange rate?',
+        ]:
+            with self.subTest(text=text):
+                assert exercise(text, ['我上周在北京'], previous=BEIJING) == ([], [])
+
+    def test_an_unrelated_intent_does_not_consult_the_previous_city(self):
+        for text in ['我想吃北京烤鸭', '怎么用支付宝？']:
+            with self.subTest(text=text):
+                assert exercise(text, ['我在北京'], previous=BEIJING, blocked=loop.NOT_FOR_THIS) == ([], [])
+
+    def test_only_visible_unambiguous_weather_destination(self):
+        for text, history, queries, codes in [
+            ('明天会下雨吗', ['我上周在北京'], ['北京'], ['110000']),
+            ('And tomorrow?', ['Weather in Beijing?'], ['北京'], ['110000']),
+            ('那后天呢？', ['北京天气', '明天会下雨吗'], ['北京'], ['110000']),
+            ('上海呢？', ['北京天气'], ['上海'], ['310000']),
+            ('明天呢？', ['北京天气', '上海呢？'], ['上海'], ['310000']),
+            ('明天呢？', ['北京天气', '明天呢？', '后天呢？'], ['北京'], ['110000']),
+            ('How about Suzhou?', ['Weather in Beijing?'], ['Suzhou'], []),
+            ('天气怎么样？', ['我在北京', '我改去潮州'], [], []),
+            ('Weather tomorrow?', ['I was in Beijing', 'How about Atlantis?'], [], []),
+            ('无锡呢？', ['北京天气', '我想问地铁'], [], []),
+            ('天津呢？', ['我没问北京天气'], [], []),
+            ('What about Dalian?', ['I am in Beijing'], [], []),
+            ('Weather in 上海 tomorrow?', ['I am in Beijing'], ['上海'], ['310000']),
+            ('明天Shanghai天气', ['我在北京'], ['上海'], ['310000']),
+            ('芜湖天气', ['我在北京'], [], []),
+            ('哈尔滨天气', ['我在北京'], ['哈尔滨'], []),  # absent from this catalogue
+        ]:
+            with self.subTest(text=text):
+                assert exercise(text, history, previous=BEIJING) == (queries, codes)
+
+    def test_a_mask_or_erasure_does_not_promote_an_older_city(self):
+        history = ['北京天气', '上海天气']
+        assert exercise('明天呢？', history, fenced={'m-1'}) == ([], [])
+        assert exercise('明天下雨吗', history, mask=lambda text: text.replace('上海', '[hidden]')) == ([], [])
+        assert exercise('上海天气', history, mask=lambda text: text.replace('上海', '[hidden]')) == ([], [])
+
+    def test_city_provider_failure_does_not_retry_or_consult_the_plan(self):
+        for failure in [ProviderFailed, ProviderUnknown]:
+            with self.subTest(failure=failure):
+                assert exercise('天津天气', ['我在北京'], previous=BEIJING, failure=failure('fixture')) == (['天津'], [])
+
+    def test_city_authorization_and_metering_errors_propagate(self):
+        for failure in [Denied, BudgetUnknown]:
+            with self.subTest(failure=failure):
+                with self.assertRaises(failure):
+                    exercise('天津天气', ['我在北京'], failure=failure('fixture'))
