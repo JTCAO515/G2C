@@ -32,10 +32,13 @@ from dataclasses import replace
 from datetime import datetime
 import json
 import logging
+import re
 import threading
 from zoneinfo import ZoneInfo
 
 from . import lio_harness_tools
+from .lio_hotel_search import TRIP_CITIES
+from .lio_positive_trip import known_city_term
 from .lio_harness import Ports, TurnRequest, handle_turn, harness_enabled, tools
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
@@ -47,8 +50,8 @@ from .lio_harness.turn import BUILT_IN_PROGRAMS
 
 _audit = logging.getLogger('cj_usage.audit')
 CHINA = ZoneInfo('Asia/Shanghai')
-# Stopgap (#2735 gives the tools a city of their own): the cities the place data covers, by the names a traveler
-# writes. The name is only what is looked up; the confirmed city is what tool.lio_city.1 resolves it to.
+
+# Leave non-weather city selection on the original place vocabulary.
 CITY_TERMS = (('北京', ('beijing',)), ('上海', ('shanghai',)), ('成都', ('chengdu',)), ('杭州', ('hangzhou',)),
               ('西安', ("xi'an", 'xian')), ('广州', ('guangzhou',)), ('深圳', ('shenzhen',)), ('重庆', ('chongqing',)),
               ('南京', ('nanjing',)), ('苏州', ('suzhou',)), ('厦门', ('xiamen',)), ('青岛', ('qingdao',)),
@@ -100,6 +103,193 @@ def city_term(texts):
         if position >= 0:
             return name
     return None
+
+
+# For weather, use only the bilingual names (not the hotel IDs) until #2735 supplies an explicit
+# destination. Keep word boundaries between Latin names but accept Chinese immediately next to them.
+_ALIASES = {alias: name for name, (english, _) in TRIP_CITIES.items()
+            for alias in (english.lower(), english.lower().replace("'", ''))}
+_CITY = re.compile('|'.join(map(re.escape, TRIP_CITIES)) + r"|(?<![a-z0-9])(?:"
+                   + '|'.join(map(re.escape, _ALIASES)) + r")(?![a-z0-9])")
+
+
+# Do not infer "no other city" from a miss in a finite list. Only a plain weather question can borrow
+# the previous place. Unconsumed words (another destination, a comparison, a denial ...) block it.
+_WEATHER = re.compile(r"天气|气温|下雨|下雪|下不下雨|降雨|带伞|冷不冷|热不热|暖和|冷吗|热吗|更冷|更热|下不下雪|刮风|几度|降温|要不要带伞|"
+                      r"(?<![a-z])(?:weather|forecast|temperatures?|rain(?:y|s|ing)?|snow(?:y|s|ing)?|umbrella|cold|hot(?! pot)|warm|humid|windy)(?![a-z])")
+_WEATHER_WORDS = re.compile(
+    r"请问|帮我|查一下|看看|想知道|现在|我在|我|住在|这里|那里|那边|这边|当地|明天|今天|后天|今晚|明早|上午|下午|晚上|"
+    r"上周|下周|周末|[一二三四五六七八九十0-9]{1,3}月|周[一二三四五六日天]|预报|怎么样|如何|多少|会不会|需要|要带什么衣服|还|"
+    r"适合|带小孩|带老人|带孩子|逛公园|散步|出门|爬山|户外活动|[那再呢吗的会要去在市和了有看]|"
+    r"(?<![a-z])(?:what's|what|is|how's|how|about|the|a|an|will|it|going|to|be|in|for|like|there|here|now|"
+    r"this|next|weekend|week|morning|afternoon|evening|today|tomorrow|tonight|on|(?:mon|tues|wednes|thurs|fri|satur|sun)day|"
+    r"january|february|march|april|may|june|july|august|september|october|november|december|"
+    r"i'm|i|am|was|earlier|last|and|need|should|do|pack|please|check|bring|take|expect)(?![a-z])|[\s,.，。!！?？]")
+
+
+def _weather_query(text):
+    """Return (understood, lookup term). Only an understood question with no term may inherit a place."""
+    found = list(_CITY.finditer(text))
+    if len(found) > 1:
+        return False, None
+    match = found[0] if found else None
+    # A street or a dish (南京路, Beijing duck) leaves words outside the weather vocabulary too.
+    other = text[:match.start()] + ' ' + text[match.end():] if match else text
+    if _WEATHER_WORDS.sub('', _WEATHER.sub(' ', other)):
+        return False, None
+    if match is None:
+        return True, None
+    return True, _lookup_term(match[0])
+
+
+def _lookup_term(key):
+    name = _ALIASES.get(key, key)
+    if key != name and not known_city_term(key):
+        # Outside the established canonical trip aliases, let the resolver see the pinyin
+        # (Suzhou can mean 苏州 or 宿州). Conventional spellings like Harbin use the bilingual table.
+        from .lio_city import forms
+        if key in forms(name, 'city'):
+            return TRIP_CITIES[name][0]
+    return name
+
+
+def _fold(text):
+    return text.casefold().replace('’', "'").strip().rstrip('?？。.!！')
+
+
+def _followup(text):
+    return (text.endswith('呢') or text.startswith(('what about ', 'how about '))
+            or text in ('明天', '后天', 'tomorrow', 'and tomorrow', 'and tonight', 'and today'))
+
+
+# Share the same request forms between named cities and true local follow-ups.
+# The city or local reference still occupies a single slot in the whole utterance.
+_FIND_ZH = r'(?:推荐|找|查找)(?:一家|一个|一些)?'
+_WHERE_ZH = r'(?:哪里|哪儿)'
+_PLACE_ZH = (
+    rf'(?:(?:的|有(?:什么|哪些|没有)?|{_WHERE_ZH}(?:有|能找到|可以找到)|{_FIND_ZH})?'
+    r'(?:好吃的|餐厅|饭店|美食|(?:街头|街边)?小吃|咖啡店|好玩的|景点|博物馆|酒店|超市|地铁站)(?:推荐)?'
+    rf'|{_WHERE_ZH}(?:能|可以)吃饭)(?:吗|呢)?')
+_ASK_ZH = rf'(?:请问|请)?(?:帮我)?(?:{_FIND_ZH})?'
+_PLACE_EN = (r'(?:(?:any|some|a|an) )?(?:(?:good|local) )?'
+             r'(?:restaurants?|cafes?|hotels?|places to (?:eat|visit)|things to do|food|shops?|museums?)')
+_FIND_EN = (r'(?:(?:can|could|would) you )?(?:please )?(?:help (?:me|us) )?'
+            r'(?:find|recommend|suggest|show|search for|look for)(?: me| us)?')
+_WHERE_EN = rf'(?:can|should) (?:i|we) (?:eat|dine|stay|find {_PLACE_EN})'
+_ASK_EN = (
+    rf'(?:(?:(?:are there|is there|what about|how about|{_FIND_EN}) )?{_PLACE_EN}'
+    rf'|where {_WHERE_EN})')
+_LOCAL = re.compile(
+    rf'{_ASK_ZH}(?:那|这)?(?:附近|边上|周围|当地|那里|那儿|这边|那边){_PLACE_ZH}|'
+    rf'{_ASK_EN} (?:nearby|around here|there|in (?:that|the same) city)')
+_NAMED = re.compile(
+    rf'{_ASK_ZH}在?@市?[，, ]?(?:附近|周围)?{_PLACE_ZH}|'
+    rf'{_ASK_EN} (?:in|near|around) @|(?:in )?@,? {_ASK_EN}|where in @ {_WHERE_EN}')
+_DIRECTIONS = re.compile(r'how (?:do i|can i|to) get to (.{1,64}) in @(?: by (?:metro|bus|taxi|subway))?')
+_LOCATION = re.compile(
+    r'(?:(?:我|我们)?(?:现在|上周)?在|(?:i am|we are|i was|we were|now) in )@'
+    r'(?:市| now| last week)?')
+# A future arrival can be recalled in this chat. It does not locate a current search.
+_CONTEXT = re.compile(
+    r'(?:i|we) (?:will )?(?:land|arrive) in @(?: on (?:mon|tues|wednes|thurs|fri|satur|sun)day)?|'
+    r'tell me about @|how do i pay in @|will it be [a-z]+ in @')
+_RECAP = re.compile(r'这(?:次|段|个)(?:对话|聊天)|刚才说|之前说|'
+                    r'\b(?:our|this|the previous) (?:chat|conversation|discussion)\b')
+
+
+def _prior_turns(run, state):
+    # Only the masked traveler text of this stretch, never replies, summaries or originals behind a mask.
+    # Don't reach across a gap left by erasure to find an older city.
+    turns = [turn.text for turn in state.history if turn.role == 'traveler']
+    seq = run.binding.message_sequence
+    for prior, ref in zip(reversed(turns), reversed(run.refs[:len(turns)]), strict=True):
+        seq -= 1
+        if (ref['conversation_id'], ref['generation'], ref['sequence']) != (
+                run.binding.conversation_id, run.binding.generation, seq):
+            yield None
+            return
+        previous = _fold(prior)
+        if previous in ('thanks', 'thank you', '谢谢', '好的', 'see you there'):
+            continue
+        yield previous
+
+
+def _place_evidence(text):
+    """One recognized name, with its role proven by the rest of the traveler's message."""
+    mentions = list(_CITY.finditer(text))
+    if len(mentions) != 1 or '@' in text:
+        return None, None
+    mention, = mentions
+    if _ALIASES.get(mention[0], mention[0]) != city_term((text,)):
+        return None, None
+    shape = text[:mention.start()] + '@' + text[mention.end():]
+    term = _lookup_term(mention[0])
+    parts = re.split(r'[.!?。！？,，]\s*', shape, maxsplit=1)
+    if len(parts) == 2 and _LOCATION.fullmatch(parts[0]) and _LOCAL.fullmatch(parts[1]):
+        return term, 'place'
+    if _NAMED.fullmatch(shape):
+        return term, 'place'
+    route = _DIRECTIONS.fullmatch(shape)
+    if route:
+        from .lio_practical_question import _named
+        if _named(route[1]):
+            return term, 'place'
+    if _LOCATION.fullmatch(shape):
+        return term, 'location'
+    if _CONTEXT.fullmatch(parts[-1]):
+        return term, 'context'
+    return None, None
+
+
+def _place_destination(run, text, state, intent):
+    """Only a named request or a complete local follow-up can supply the map's city."""
+    folded = _fold(text)
+    if intent == 'weather' or (intent == 'general' and _WEATHER.search(folded)):
+        return None, False
+    if _CITY.search(folded):
+        term, role = _place_evidence(folded)
+        return term, role == 'place'
+    local = _LOCAL.fullmatch(folded)
+    if not local and not _RECAP.search(folded):
+        return None, False
+    for previous in _prior_turns(run, state):
+        if previous is None:
+            return None, False
+        if _LOCAL.fullmatch(previous):
+            continue
+        term, role = _place_evidence(previous)
+        if local and role not in ('place', 'location'):
+            return None, False
+        return term, bool(local)
+    return (state.city.name if not local and state.city is not None else None), False
+
+
+def _weather_destination(run, text, state):
+    folded = _fold(text)
+    weather = _WEATHER.search(folded)
+    if not weather and not _followup(folded):
+        return None
+    understood, term = _weather_query(folded)
+    if not understood:
+        return None
+    if weather and term:
+        return term
+
+    for previous in _prior_turns(run, state):
+        if previous is None:
+            return None
+        valid, place = _weather_query(previous)
+        if not valid:
+            return None
+        if not weather:
+            weather = _WEATHER.search(previous)
+            if not weather and not _followup(previous):
+                return None
+        if term is None:
+            term = place
+        if weather and term:
+            return term
+    return state.city.name if weather and state.city is not None else None
 
 
 class _Run:
@@ -178,14 +368,18 @@ class WorkerTools:
     """ToolPort over the registered tool operations: the tools and their checks are lio_harness.tools, the run is
     lio_harness_tools."""
 
-    def __init__(self, run, city, chinese):
+    def __init__(self, run, city, chinese, *, city_tools=tools.NAMES):
         self.run, self.city, self.chinese = run, city, chinese
+        self.city_tools = city_tools
 
     def definitions(self):
         return tools.TOOLS
 
-    def _context(self, request=None, state=None):
-        return ToolContext(self.run, city=self.city, chinese=self.chinese, request=request, state=state)
+    def _context(self, name, request=None, state=None):
+        # The same binding for deduplication, first dispatch and retries, including general intent.
+        # Neither an unrelated tool nor the model's city code grants a map destination.
+        city = self.city if name in self.city_tools else None
+        return ToolContext(self.run, city=city, chinese=self.chinese, request=request, state=state)
 
     def query(self, call):
         """What the call asks once normalised as `lio_harness_tools.call` runs it (#2814 review R-4): two calls that
@@ -198,14 +392,14 @@ class WorkerTools:
             return query_of(call)
         if isinstance(parsed, ToolResult):
             return query_of(call)
-        normalised = lio_harness_tools.query(call.name, parsed, self._context())
+        normalised = lio_harness_tools.query(call.name, parsed, self._context(call.name))
         return query_of(call) if normalised is None else normalised
 
     def call(self, call, request, state):
         parsed = tools.parse(call)
         if isinstance(parsed, ToolResult):
             return parsed
-        return lio_harness_tools.call(call.name, parsed, self._context(request, state))
+        return lio_harness_tools.call(call.name, parsed, self._context(call.name, request, state))
 
 
 # The turn being loaded, for `memory_masker` (HarnessState calls it with the database, the scope and the turns only):
@@ -491,11 +685,22 @@ class HarnessDispatch:
         if channel == 'legacy' or channel == 'program' and route.intent.key not in programs:
             self._log(binding, 'declined:' + ('legacy_intent' if channel == 'legacy' else 'no_program'), route.intent.key)
             return None
-        city = self._city(run, request, state) if channel in ('model', 'fixed') else None
+        city, city_tools = None, ()
+        if channel in ('model', 'fixed'):
+            term = _weather_destination(run, request.text, state)
+            if term is not None:
+                city_tools = ('weather', 'visitor_fact')
+            else:
+                term, for_map = _place_destination(run, request.text, state, route.intent.key)
+                if for_map:
+                    city_tools = ('place_search', 'place_detail', 'place_route', 'visitor_fact')
+                elif route.intent.key == 'payment':
+                    city_tools = ('visitor_fact',)
+            city = self._city(run, term)
         # Only a city the registered lookup confirmed in this RUN counts: the tools are given that one, or none.
         state = replace(state, city=None if city is None else City(city.name, city.adcode))
         ports = Ports(state=_Loaded(state, inner), model=WorkerModel(run, profile),
-                      tools=WorkerTools(run, city, original.locale == 'zh'),
+                      tools=WorkerTools(run, city, original.locale == 'zh', city_tools=city_tools),
                       trace=self._trace if self._trace is not None else TraceStore(binding),
                       programs=self._programs, memory_intent=self._memory_intent, shows_cards=True)
         result = handle_turn(request, ports)
@@ -560,22 +765,10 @@ class HarnessDispatch:
         except Exception as error:
             _audit.info('LIO_CONTEXT_GIVEN_UNAVAILABLE run_id=%s error=%s', run.binding.run_id, type(error).__name__)
 
-    def _city(self, run, request, state):
-        """The confirmed destination: the city named last (this message, then the earlier ones of this stretch as the
-        models see them, then the city the conversation's stored planning context resolved), confirmed by the
-        registered city lookup to exactly one place; else None."""
+    def _city(self, run, term):
+        """Only a single candidate confirmed by the registered lookup may reach the tools."""
         from cj_agent.provider import ProviderFailed, ProviderUnknown
         from .lio_city import CityReference
-        term = city_term((request.text,))
-        if term is None:
-            # This message writes a city name only inside another name (南京路, Beijing duck): which city it is about is
-            # not known, and an older message's city is not it (review of #2814: 成都… after "我上周在北京" became
-            # Beijing). No city is the safe side: a city tool is withheld and the model asks.
-            if writes_a_city_name(request.text):
-                return None
-            # The masked history, never the originals behind it: a placeholder names no city.
-            said = [turn.text for turn in reversed(state.history) if turn.role == 'traveler']
-            term = city_term(said) or (state.city.name if state.city is not None else None)
         if term is None:
             return None
         run.begun += 1
