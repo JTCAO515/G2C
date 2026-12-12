@@ -466,3 +466,108 @@ extension LioJourneyPlansTests {
         }
     }
 }
+
+extension LioJourneyPlansTests {
+    enum Request: CaseIterable { case write, lookup, reconcile, confirmation, ensure }
+
+    @MainActor @Test(arguments: [401, 403], Request.allCases)
+    func deniedJourneyRequestsHidePlacesButKeepTheOriginalAction(_ status: Int, _ request: Request) async throws {
+        let server = LioJourneyStoreTests.Server(), owner = UUID()
+        let client = LioJourneyClient(baseURL: URL(string: "https://fixture.invalid")!, isCurrent: { true },
+                                      bearer: { "synthetic" }, exchange: server.exchange)
+        let store = LioJourneyStore(client: client)
+        server.script = [.json(try reply("甲"))]
+        await store.refresh(owner: owner)
+        let screen = LioTripCanvasModel(journey: store)
+        let plan = try #require(store.displayPlans([]).first)
+        let kept = LioRoadbook(savedPlan: plan).kept(at: Date(timeIntervalSince1970: 123))
+        let denial = LioJourneyStoreTests.Server.Reply.status(status, "{}")
+        let failure: LioJourneyFailure = status == 401 ? .signInRequired : .denied
+        let id = "app-1723"
+        let unknown = request == .lookup || request == .reconcile
+        server.script = [denial]
+        switch request {
+        case .write:
+            #expect(await store.apply([.wishAdd("故宫")], actionID: id) == .failed(failure))
+        case .lookup, .reconcile:
+            server.script = request == .lookup ? [.offline, denial] : [.offline, .offline, denial]
+            #expect(await store.apply([.wishAdd("故宫")], actionID: id) == .unknown(actionID: id))
+            if request == .reconcile {
+                #expect(screen.follows(store) && store.displayPlans([]) == [plan])
+                await store.reconcile()
+            }
+        case .confirmation:
+            #expect(await store.confirmation(proposalRef: "p-1", opIDs: [1]) == .failure(failure))
+        case .ensure:
+            #expect(await store.ensure() == nil)
+        }
+        #expect(server.script.isEmpty)
+        for offline in [false, true] {
+            if offline {
+                server.script = [.offline]
+                await store.refresh(owner: owner)
+            }
+            #expect(store.displayPlans([plan, local("other")]).map(\.tripID) == ["other"])
+            #expect(LioTaxiTripPlaces.confirmed(in: store.displayPlans([])).isEmpty)
+            #expect(!screen.follows(store) && screen.mapCanvas.days.isEmpty)
+            #expect(!LioRoadbook.library(kept: [kept], candidates: [], language: .chinese,
+                                        missingDetails: store.withdrawnTripIDs).contains { $0.source == .saved })
+            #expect(store.unresolved == (unknown ? [id] : []))
+        }
+        server.script = [.json(try reply("乙"))]
+        if unknown {
+            let saved = #"{"action_id":"app-1723","state":"saved","reason":null,"trip":null,"needs_version":null,"diff":[],"summary":""}"#
+            server.script.insert(.json(saved), at: 0)
+            await store.reconcile()
+            #expect(server.routes.filter { $0 == "POST /v1/journey/ops" }.count == 1)
+            let lookups = server.routes.filter { $0.contains("/actions") }
+            #expect(lookups == Array(repeating: "GET /v1/journey/actions?id=app-1723", count: request == .lookup ? 2 : 3))
+            #expect(store.unresolved.isEmpty && store.takeSettled(id) != nil)
+        } else {
+            await store.refresh(owner: owner)
+        }
+        #expect(screen.follows(store) && !store.withdrawnTripIDs.contains(plan.tripID))
+        #expect(LioTaxiTripPlaces.confirmed(in: store.displayPlans([])).first?.addressZH == "乙路1号")
+    }
+}
+
+extension LioJourneyPlansTests {
+    @MainActor @Test func lateRefusalCannotHideAReboundSessionOrANewerTrip() async throws {
+        for change in ["owner", "session", "trip", "correction", "offline"] {
+            let server = LioJourneyStoreTests.Server(), owner = UUID()
+            let client = LioJourneyClient(baseURL: URL(string: "https://fixture.invalid")!, isCurrent: { true },
+                                          bearer: { "synthetic" }, exchange: server.exchange)
+            let store = LioJourneyStore(client: client)
+            server.script = [.json(try reply("甲"))]
+            await store.refresh(owner: owner)
+            let other = try reply("乙", trip: change == "trip" ? "trip-j-2" : "trip-j-1")
+            let offline = change == "session" || change == "offline"
+            server.script = [offline ? .offline : .json(other), .status(403, "{}")]
+            server.meanwhile = {
+                if change == "session" { store.rebind(client: client) }
+                await store.refresh(owner: change == "owner" ? UUID() : owner)
+            }
+            #expect(await store.apply([.wishAdd("故宫")], actionID: "app-late") == .failed(.denied))
+            let places = LioTaxiTripPlaces.confirmed(in: store.displayPlans([]))
+            if change == "offline" {
+                #expect(places.isEmpty) // An offline attempt is not a new authorization.
+            } else {
+                #expect(places.first?.addressZH == (offline ? "甲路1号" : "乙路1号"))
+            }
+        }
+    }
+
+    @MainActor @Test func earlierReadCannotUndoANewerRefusal() async throws {
+        let server = LioJourneyStoreTests.Server(), owner = UUID()
+        let client = LioJourneyClient(baseURL: URL(string: "https://fixture.invalid")!, isCurrent: { true },
+                                      bearer: { "synthetic" }, exchange: server.exchange)
+        let store = LioJourneyStore(client: client)
+        server.script = [.json(try reply("甲")), .status(401, "{}"), .json(try reply("乙"))]
+        await store.refresh(owner: owner)
+        server.meanwhile = {
+            #expect(await store.confirmation(proposalRef: "p-1", opIDs: [1]) == .failure(.signInRequired))
+        }
+        await store.refresh(owner: owner)
+        #expect(store.displayPlans([]).isEmpty && store.withdrawnTripIDs == ["trip-j-1"])
+    }
+}

@@ -64,6 +64,8 @@ final class LioJourneyStore {
     @ObservationIgnored private var owner: UUID?
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var readSequence = 0
+    /// A rebind or successful snapshot supersedes earlier access decisions. A timeout does not.
+    @ObservationIgnored private var accessRevision = 0
     @ObservationIgnored private var sentAt: [String: ContinuousClock.Instant] = [:]
 
     init(client: LioJourneyClient,
@@ -79,6 +81,7 @@ final class LioJourneyStore {
     /// had sent and lost with its session is reconciled through this one by the same id.
     func rebind(client: LioJourneyClient) {
         readSequence += 1
+        accessRevision += 1
         self.client = client
     }
 
@@ -89,6 +92,7 @@ final class LioJourneyStore {
         if owner != self.owner {
             self.owner = owner
             generation += 1
+            accessRevision += 1
             withdrawnTripIDs = []
             accessRefused = false
             snapshot = nil
@@ -109,7 +113,7 @@ final class LioJourneyStore {
         let sequence = readSequence
         guard let value = try? await retryingBusy({
             guard mine == self.generation, sequence == self.readSequence else { throw CancellationError() }
-            return try await self.client.ensure()
+            return try await self.checkingAccess { try await self.client.ensure() }
         }), mine == generation, sequence == readSequence else { return nil }
         publish(value)
         return value.journey
@@ -142,7 +146,9 @@ final class LioJourneyStore {
               let body = try? JourneyV1.confirmationBody(journeyID: journey.journeyID, proposalRef: proposalRef, opIDs: opIDs)
         else { return .failure(.invalidRequest) }
         do {
-            return .success(try await retryingBusy { try await self.client.confirmation(body) })
+            return .success(try await checkingAccess {
+                try await retryingBusy { try await self.client.confirmation(body) }
+            })
         } catch let failure as LioJourneyFailure {
             return .failure(failure)
         } catch {
@@ -215,7 +221,29 @@ final class LioJourneyStore {
         settled.removeValue(forKey: id)
     }
 
+    /// A refusal affects presentation even when a write still needs reconciliation by its original id.
+    private func checkingAccess<T>(_ request: @MainActor () async throws -> T) async throws -> T {
+        let revision = accessRevision
+        let sequence = readSequence
+        do {
+            return try await request()
+        } catch let failure as LioJourneyFailure where failure == .denied || failure == .signInRequired {
+            if revision == accessRevision {
+                // A snapshot requested before the refusal cannot restore access.
+                if sequence == readSequence { readSequence += 1 }
+                withdrawAccess()
+            }
+            throw failure
+        }
+    }
+
+    private func withdrawAccess() {
+        accessRefused = true
+        if let id = snapshot?.trip?.tripID { withdrawnTripIDs.insert(id) }
+    }
+
     private func publish(_ value: JourneyV1.Snapshot) {
+        accessRevision += 1
         if let id = snapshot?.trip?.tripID, value.trip?.tripID != id { withdrawnTripIDs.insert(id) }
         if let id = value.journey?.adoptedFrom?.tripID { withdrawnTripIDs.insert(id) }
         if let id = value.trip?.tripID { withdrawnTripIDs.remove(id) }
@@ -240,10 +268,7 @@ final class LioJourneyStore {
             return true
         } catch let failure as LioJourneyFailure {
             guard mine == generation, sequence == readSequence, !Task.isCancelled else { return false }
-            if failure == .denied || failure == .signInRequired {
-                accessRefused = true
-                if let id = snapshot?.trip?.tripID { withdrawnTripIDs.insert(id) }
-            }
+            if failure == .denied || failure == .signInRequired { withdrawAccess() }
             readFailure = failure
             return false
         } catch {
@@ -261,7 +286,7 @@ final class LioJourneyStore {
             sentAt[id] = now()
             let result: JourneyV1.WriteResult
             do {
-                result = try await send()
+                result = try await checkingAccess(send)
             } catch LioJourneyFailure.busy {
                 guard attempt < Self.busyAttempts, (try? await pause(.seconds(5))) != nil else { break }
                 continue
@@ -313,7 +338,7 @@ final class LioJourneyStore {
     /// nil: not known yet. `.missing`: not found and no longer possibly on its way (taken as not saved).
     private func lookup(_ id: String) async -> Settled? {
         do {
-            let result = try await client.action(id)
+            let result = try await checkingAccess { try await client.action(id) }
             return result.state == .unknown ? nil : .result(result)
         } catch LioJourneyFailure.unknownAction {
             guard let sent = sentAt[id], now() - sent >= Self.inFlightWindow else { return nil }
