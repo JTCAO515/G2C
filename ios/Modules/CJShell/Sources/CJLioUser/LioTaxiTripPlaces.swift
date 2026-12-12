@@ -17,7 +17,8 @@ enum LioTaxiTripPlaces {
         guard let store, saved.storeID == store.id, !saved.unreadable,
               belongs(store, to: owner) else { return confirmed(in: journey?.displayPlans([]) ?? []) }
         let local = saved.plans
-        if let journey, journey.visibleSnapshot?.trip != nil {
+        // A successful read can have no Journey or no Trip. Trips still shows the phone's saved plans.
+        if let journey, journey.visibleSnapshot != nil {
             return confirmed(in: journey.displayPlans(local))
         }
         // A matching name or ID alone cannot turn a chat plan into a checked template.
