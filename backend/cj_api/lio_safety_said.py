@@ -136,9 +136,10 @@ _STATED = (
                          r'(?<![a-z])meat[- ]free(?![a-z])')),
     (('vegan',), _r(r'纯素|严格素食|全素', r'(?<![a-z])vegans?(?![a-z])', r'(?<![a-z])plant[- ]based(?![a-z])')),
     (('wheelchair',), _r(r'轮椅', r'(?<![a-z])wheel-?chairs?(?![a-z])')),
-    (('no_stairs',), _r(r'腿脚不(?:好|便|太好|方便|利索)|膝盖' + _IN + r'{0,3}(?:不好|疼|痛|有问题|受过伤|做过手术|动过手术)|'
-                        r'(?:走|爬|上)不(?:了|动)' + _IN + r'{0,4}(?:台阶|楼梯|山|坡|路)|不(?:能|太能|方便|便)(?:走|爬|上)' + _IN + r'{0,2}(?:台阶|楼梯|山|坡)|'
-                        r'少(?:走|爬)' + _IN + r'{0,2}(?:台阶|楼梯|路)|行动不(?:便|方便)|走不动|腿(?:脚)?不(?:好|行|太好|灵便|灵活|利索)|膝盖有伤|残疾|残障|走路不(?:便|方便|太方便|利索)|走不(?:远|了远路|了太远)|拄(?:着)?拐|拐杖|助行器|腿' + _IN + r'{0,2}(?:受伤|骨折|不方便|摔伤)',
+    # Capture only the wildcard gaps in no_stairs. _blanked must not hide a qualification inside one (#3018).
+    (('no_stairs',), _r(r'腿脚不(?:好|便|太好|方便|利索)|膝盖(' + _IN + r'{0,3})(?:不好|疼|痛|有问题|受过伤|做过手术|动过手术)|'
+                        r'(?:走|爬|上)不(?:了|动)(' + _IN + r'{0,4})(?:台阶|楼梯|山|坡|路)|不(?:能|太能|方便|便)(?:走|爬|上)(' + _IN + r'{0,2})(?:台阶|楼梯|山|坡)|'
+                        r'少(?:走|爬)(' + _IN + r'{0,2})(?:台阶|楼梯|路)|行动不(?:便|方便)|走不动|腿(?:脚)?不(?:好|行|太好|灵便|灵活|利索)|膝盖有伤|残疾|残障|走路不(?:便|方便|太方便|利索)|走不(?:远|了远路|了太远)|拄(?:着)?拐|拐杖|助行器|腿(' + _IN + r'{0,2})(?:受伤|骨折|不方便|摔伤)',
                         r'(?<![a-z])bad (?:knees?|legs?|hips?)(?![a-z])', r'(?<![a-z])(?:knees?|legs?|hips?) (?:are|is) (?:bad|weak|not good|not great)(?![a-z])',
                         r'(?<![a-z])(?:can\'?t|cannot|unable to) walk (?:far|long distances|much|very far)(?![a-z])', r'(?<![a-z])(?:knee|hip) (?:problems?|issues?|injury|injuries|pain|surgery)(?![a-z])',
                         r'(?<![a-z])(?:can\'?t|cannot|unable to|struggles? (?:with|to)|hard to) (?:climb|walk up|do|manage)?\s*(?:many |a lot of |too many |lots of |long )?(?:stairs|steps)(?![a-z])',
@@ -211,9 +212,8 @@ _TO_BEFORE = re.compile(r'(?:对|to\s*)$')
 # The core of "我们 … 是穆斯林": only this, with the negation right before it, is blanked; the words the reach lets
 # in between (难道, 不会, 要, 大概, 家的司机) stay for the filler test (sixth review of #2999, B14).
 _HALAL_CORE = re.compile(r'(?:是|信仰|信)?(?:穆斯林|回族|回民|伊斯兰教?)')
-# Words inside a stated constraint's own reach (_IN{0,6} in "我们以前不是穆斯林") that tell it is not said of now
-# or not plainly: they stay unblanked, so they are not fillers and stop the taking back.
-_NOT_PLAIN = re.compile(r'以前|从前|曾经|过去|原来|本来|那时|小时候|被|误认为|以为|认为|觉得|说|听说|据说|好像|可能|也许|希望|假装|开玩笑')
+# A direct denial of a knee problem can stand alone. Denying a degree of pain or an injury type cannot.
+_KNEE_DENIAL = re.compile(r'膝盖(?:并?不是|并非)(?:不好|有问题)')
 
 
 def _blank(chars, plain, start, end, before=None):
@@ -229,16 +229,20 @@ def _blanked(plain):
     """plain with every constraint word, allergen, allergy word and taking-back phrase blanked (same length); a
     negation right before a constraint or allergy word and the 对/to before an allergen go with it."""
     chars = list(plain)
-    for _, pattern in _STATED:
+    for keys, pattern in _STATED:
         for match in pattern.finditer(plain):
+            if keys == ('no_stairs',) and any(match.groups()):
+                # Keep qualified statements visible to _whole ("腿不是骨折", "不是膝盖一直不好").
+                # A direct denial already has its negator; leave any second one visible too.
+                if _KNEE_DENIAL.fullmatch(match.group()):
+                    _blank(chars, plain, match.start(), match.end())
+                continue
             cores = list(_HALAL_CORE.finditer(plain, match.start(), match.end()))
             if cores:
                 for core in cores:
                     _blank(chars, plain, core.start(), core.end(), _NEGATION_BEFORE)
                 continue
             _blank(chars, plain, match.start(), match.end(), _NEGATION_BEFORE)
-            for word in _NOT_PLAIN.finditer(plain, match.start(), match.end()):
-                chars[word.start():word.end()] = list(word.group())
     for _, pattern in _TAKEN_BACK:
         for match in pattern.finditer(plain):
             _blank(chars, plain, match.start(), match.end())
