@@ -145,7 +145,8 @@ final class LioReminderBoard {
         let refresh = bookingRefresh ?? LioBookingIntent.Refresh(center: center, scope: scope)
         select(scope, trip: profile.currentTrip, client: client, readTrip: readTrip, missingDetails: missingDetails)
         let isCurrent: @MainActor () -> Bool = { [self] in
-            client.isCurrentSession && matches(scope, trip: profile.currentTrip) && self.missingDetails == missingDetails
+            client.isCurrentSession && matches(scope, trip: profile.currentTrip)
+                && self.missingDetails == missingDetails && !refresh.wasWithdrawn(profile.currentTrip)
         }
         guard isCurrent() else { return }
         localRecords = Self.local(profile: profile, now: now)
