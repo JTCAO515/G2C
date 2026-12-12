@@ -168,6 +168,35 @@ class CompleteGraphPreflight(unittest.TestCase):
             with self.subTest(description=description):
                 self.assertEqual(fixed_day_map(fields, 14, None), {item['item_id']: (1, 1)})
 
+    def test_time_qualifiers_do_not_turn_a_choice_or_relative_day_into_a_single_day(self):
+        item = fixed()
+        fields = {'fixed_items': [item]}
+        for day, periods, alternatives in (
+            ('第十一天', ('', '上午', '的上午', '晚上', ' 09:00–10:00 '),
+             ('或另一天上午', '或隔天上午', '的前一天', '的后两天', '至隔日', '或其他日期')),
+            ('day 11', ('', ' morning', ' in the afternoon', ' at 09:00', ' - 09:00 to 10:00'),
+             (' or another date', ' through an unspecified day', ' or tomorrow morning')),
+        ):
+            for period in periods:
+                item['description'] = day + period
+                with self.subTest(single=item['description']):
+                    self.assertEqual(fixed_day_map(fields, 14, None), {item['item_id']: (11, 11)})
+                for alternative in alternatives:
+                    item['description'] = day + period + alternative
+                    with self.subTest(ambiguous=item['description']), self.assertRaises(InvalidInput):
+                        fixed_day_map(fields, 14, None)
+        for description in ('the day before day 11', 'two days after day 11', '前一天或上午第十一天',
+                            '第十一天上午，另选日期', '第十一天上午（2026-12-01）', 'the week before day 11',
+                            'before day 11', '第十一天的前一周'):
+            item['description'] = description
+            with self.subTest(relative=description), self.assertRaises(InvalidInput):
+                fixed_day_map(fields, 14, None)
+        for description in ('第一天到达酒店后，我9:00–10:00要在酒店集合', '第一天上午到达酒店后集合',
+                            '第一天上午酒店集合。请给每天的行程分时段。', '第一天9:00前往酒店'):
+            item['description'] = description
+            with self.subTest(arrival=description):
+                self.assertEqual(fixed_day_map(fields, 14, None), {item['item_id']: (1, 1)})
+
     def test_fixed_day_mapping_has_no_day_one_date_or_out_of_window_fallback(self):
         item=fixed();self.assertEqual(fixed_day_map({'fixed_items':[item]},3,None),{item['item_id']:(2,2)})
         item['description']='固定集合'

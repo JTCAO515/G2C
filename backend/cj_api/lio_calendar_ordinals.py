@@ -4,12 +4,13 @@ import re
 
 from cj_needs.domain import InvalidInput
 
-from .lio_planning_grounding import NUMBERS
+from .lio_planning_grounding import CLAUSE_BREAK, ISO, NUMBERS
 
 
 # Match the whole number before validating it. Ignoring a bad second endpoint
 # would turn a range or an alternative into a confident one-day commitment.
-_ZH_NUMBER = r'[+-]?[零〇一二两三四五六七八九十百千万\d]+(?:[.．]\d+)?'
+_NUMERAL = r'零〇一二两三四五六七八九十百千万\d'
+_ZH_NUMBER = rf'[+-]?[{_NUMERAL}]+(?:[.．]\d+)?'
 _DASH = r'[–—－-]'
 _ZH_RANGE = rf'(?:到|至|{_DASH})'
 _EN_RANGE = r'(?:through|to)'
@@ -22,17 +23,27 @@ _ZH_PAIR = re.compile(
 _EN_PAIR = re.compile(
     rf'\bday\s+([+-]?\d+)\s+({_EN_RANGE})\s+([+-]?\d+(?:\.\d+)?)\b(?!:|\s*[ap]\.?m\b)', re.I)
 
-# A connector *outside* the complete day expression is unresolved, regardless
-# of whether the missing endpoint is numeric, relative or another alternative.
-_JOIN = rf'(?:{_ZH_RANGE}|或者?|或是|还是|和|与|、|[~～〜/／]|\b(?:{_EN_RANGE}|until|thru|or|and)\b)'
-_BEFORE = re.compile(rf'{_JOIN}(?:\s+on)?(?:\s+the)?(?:\s*在)?$', re.I)
-_AFTER = re.compile(_JOIN, re.I)
-_EDGE_PUNCTUATION = ' \t\r\n,，()（）'
-# A dash may separate a day and a clock rather than two day numbers.
-_CLOCK = r'(?:[01]?\d|2[0-3])(?:[:：][0-5]\d(?!\d)|\s*[ap]\.?m\b\.?|[点時时])'
-_CLOCK_BEFORE = re.compile(rf'(?<!\d){_CLOCK}\s*{_DASH}$', re.I)
-_CLOCK_AFTER = re.compile(rf'{_DASH}\s*{_CLOCK}', re.I)
-
+# A fixed date phrase may have a daypart, a clock or a clock interval.
+# These qualify a day but must not hide an operator on either side of it.
+_CLOCK = r'(?:[01]?\d|2[0-3])(?:[:：][0-5]\d(?!\d)|\s*[ap]\.?m\b\.?|[点时時])'
+_CLOCK_SPAN = rf'{_CLOCK}(?:\s*(?:{_DASH}|[~～〜]|到|至|\bto\b)\s*{_CLOCK})?'
+_DAYPART = (r'(?:凌晨|早晨|早上|上午|中午|下午|傍晚|晚上|夜间|晚间|清晨|午后'
+            r'|\b(?:morning|noon|afternoon|evening|night|midnight)\b)')
+_TIME = re.compile(rf'(?:的|\b(?:in the|at|from)\s+)?(?:{_DAYPART}|{_CLOCK_SPAN})', re.I)
+_CLOCK_BEFORE = re.compile(rf'(?<!\d){_CLOCK_SPAN}\s*{_DASH}\s*$', re.I)
+_CLOCK_AFTER = re.compile(rf'^\s*{_DASH}\s*{_CLOCK_SPAN}', re.I)
+_EDGE = ' \t\r\n,，()（）'
+# A choice or another day unit anywhere in the same assertion makes the
+# ordinal insufficient, even if intervening prose is not a recognised time.
+_UNRESOLVED = re.compile(
+    rf'或|还是|日期|[{_NUMERAL}今明昨前后次隔翌另每][天日周月]|{ISO}'
+    r'|\b(?:or|days?|weeks?|months?|yesterday|today|tomorrow)\b', re.I)
+_JOIN = rf'(?:至|和|与|、|{_DASH}|[~～〜/／]|\b(?:{_EN_RANGE}|until|thru|and)\b)'
+_BEFORE = re.compile(rf'(?:到|{_JOIN}|\b(?:before|after))(?:\s+on)?(?:\s+the)?(?:\s*在)?$', re.I)
+# Bare directional characters can also start a verb. Treat them as operators
+# when bound to a date/quantity, a relative modifier, or a missing endpoint.
+_AFTER = re.compile(
+    rf'{_JOIN}|(?:的\s*)?(?:[之以][前后]|[到前后]\s*(?=$|第|{_ZH_NUMBER}|半|个|早|晚))', re.I)
 _DAY = re.compile(
     rf'第\s*(?P<zh>{_ZH_NUMBER})\s*天(?P<relative>[后之])?'
     r'|\bday\s+(?P<number>[+-]?\d+(?:\.\d+)?)\b'
@@ -60,6 +71,21 @@ def _ordinal(match):
     raise InvalidInput('unsupported fixed day ordinal')
 
 
+def _check_context(before, after):
+    # Only the clauses adjoining the ordinal can qualify it. The original
+    # text, including separate planning instructions, stays intact for grounding.
+    before = CLAUSE_BREAK.split(before)[-1]
+    after = CLAUSE_BREAK.split(after, maxsplit=1)[0]
+    for context in (before, after):
+        if _UNRESOLVED.search(context):
+            raise InvalidInput('fixed day has an alternative or relative date')
+    # A dash attached to a clock is punctuation, not another day endpoint.
+    left = _TIME.sub(' ', _CLOCK_BEFORE.sub('', before)).rstrip(_EDGE)
+    right = _TIME.sub(' ', _CLOCK_AFTER.sub('', after)).lstrip(_EDGE)
+    if _BEFORE.search(left) or _AFTER.match(right):
+        raise InvalidInput('incomplete fixed day expression')
+
+
 def _day_mentions(text):
     """Recognise one complete day or range before either caller uses a single endpoint."""
     text = _ZH_PAIR.sub(r'第\1天\2第\3天', text)
@@ -67,11 +93,7 @@ def _day_mentions(text):
     mentions = [(match, _ordinal(match)) for match in _DAY.finditer(text)]
     if not mentions:
         return text, mentions  # Literal dates are checked by the caller.
-    before = text[:mentions[0][0].start()].rstrip(_EDGE_PUNCTUATION)
-    after = text[mentions[-1][0].end():].lstrip(_EDGE_PUNCTUATION)
-    if ((_BEFORE.search(before) and not _CLOCK_BEFORE.search(before))
-            or (_AFTER.match(after) and not _CLOCK_AFTER.match(after))):
-        raise InvalidInput('incomplete fixed day expression')
+    _check_context(text[:mentions[0][0].start()], text[mentions[-1][0].end():])
     if len(mentions) > 2:
         raise InvalidInput('fixed arrangement needs a single day range')
     if len(mentions) == 2:
