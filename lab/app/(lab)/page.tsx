@@ -1,43 +1,51 @@
 import Link from 'next/link';
-import { callLimit, LIVE_ID, ROUND_SOURCES, type RoundSource } from '@/lib/config';
+import { RSI_COMPARISONS, type RunComparison } from '@/lib/rsi';
+import { callLimit, LIVE_ID, ROUND_SOURCES, SCENARIOS } from '@/lib/config';
 import { getSettings, one, q } from '@/lib/db';
 import { HARNESS_AREAS } from '@/lib/prompts';
 import { RuntimePanel } from '../runtime-panel';
 import { runtimeStatus } from '@/lib/runtime-status';
-import { fakeMode } from '@/lib/models';
+import { scoreRows, SCORE_SUMMARY, type ScoreSummary, type ScoreRow } from '@/lib/score-review';
+import { fakeMode, roundMode } from '@/lib/models';
 import { leaderboard, roundsToday, TODAY_START } from '@/lib/engine';
 import { costCny } from '@/lib/pricing';
 import { ANSWER_MODELS, JUDGE_MODELS } from '@/lib/model-policy';
 import { harnessNow, runNow, setPaused } from '../actions';
-import { fmt, ScoreTag, when } from '../ui';
+import { fmt, ScoreTag, SOURCE, when } from '../ui';
 
-export default async function Overview() {
+export default async function Overview({ searchParams }: { searchParams: Promise<{ sort?: string; page?: string }> }) {
+  const params = await searchParams;
+  const mode = roundMode();
+  const page = /^[1-9]\d{0,5}$/.test(params.page ?? '') ? Number(params.page) : 1;
+  const recent = params.sort === 'recent';
+  const pageUrl = (value: number) => `/?page=${value}${recent ? '&sort=recent' : ''}`;
+  const size = 12;
   // All independent, so they run at once: one database round trip of wall time.
-  const [settings, status, board, today, usage, recent, events, directions, totalUsage, totals] = await Promise.all([
+  const [settings, status, board, pairs, today, usage, [stats], rows, events, directions, totalUsage, totals] = await Promise.all([
     getSettings(),
     runtimeStatus(),
     leaderboard(),
+    q<RunComparison>(RSI_COMPARISONS, [mode, JUDGE_MODELS]),
     roundsToday(),
     q<{ model: string; calls: number; failures: number; input_tokens: string; output_tokens: string }>(
       `select model, calls, failures, input_tokens, output_tokens from usage where day = (now() at time zone 'Asia/Shanghai')::date`),
-    q<{ id: string; created_at: string; question_id: string; turns: string[]; base: number | null; answers: number; better: number; has_reference: boolean; status: string; data_mode: RoundSource }>(
-      `select r.id, r.created_at, r.question_id, qn.turns, r.status, r.data_mode, qn.reference_answer is not null as has_reference,
-         (select composite from answers a where a.round_id = r.id and a.contestant_id = '${LIVE_ID}') as base,
-         (select count(*)::int from answers a where a.round_id = r.id) as answers,
-         (select count(*)::int from judgments j where j.round_id = r.id and j.better_answer is not null) as better
-       from rounds r join questions qn on qn.id = r.question_id order by r.created_at desc limit 15`),
+    q<ScoreSummary>(SCORE_SUMMARY, [mode]),
+    q<ScoreRow>(scoreRows(recent), [mode, '', '', size, (page - 1) * size]),
     q<{ at: string; kind: string; message: string; ref: string | null }>(`select * from events order by id desc limit 12`),
-    q<{ id: string; report_id: string; area: string; title: string; problem: string | null; test_status: string }>(
-      `select i.id, i.report_id, i.area, i.title, i.problem, i.test_status
+    q<{ id: string; report_id: string; area: string; title: string; problem: string | null; test_status: string; delta: number | null; pairs: number | null }>(
+      `select i.id, i.report_id, i.area, i.title, i.problem, i.test_status,
+         case when i.test_result->>'data_mode' = $1 then (i.test_result->>'delta')::float end as delta,
+         case when i.test_result->>'data_mode' = $1 then (i.test_result->>'n')::int end as pairs
        from harness_items i join harness_reports r on r.id = i.report_id
-       where r.status = 'ready' and r.trigger <> 'manual_prompt' and i.decision in ('pending', 'later')
-       order by r.created_at desc, i.idx limit 5`),
+       where r.status = 'ready' and r.evidence->>'data_mode' = $1 and i.test_status <> 'invalid' and r.trigger <> 'manual_prompt' and i.decision in ('pending', 'later')
+       order by r.created_at desc, i.idx limit 5`, [mode]),
     q<{ model: string; calls: number; input_tokens: string; output_tokens: string }>(
       `select model, sum(calls)::int as calls, sum(input_tokens)::text as input_tokens, sum(output_tokens)::text as output_tokens
        from usage group by model`),
-    one<{ first: string | null; rounds: number; today_done: number; today_start: string; questions: number; refs: number; prompts: number;
+    one<{ first: string | null; rounds: number; today_done: number; today_start: string; questions: number; refs: number; prompts: number; same_mode: boolean;
       reports: number; tests_done: number; tests_running: number; better: number }>(
       `select (select min(created_at) from rounds) as first,
+         not exists (select 1 from rounds where data_mode <> $1) as same_mode,
          (select count(*)::int from rounds where status = 'done') as rounds,
          (select count(*)::int from rounds where status = 'done' and created_at >= ${TODAY_START}) as today_done,
          ${TODAY_START} as today_start,
@@ -47,13 +55,17 @@ export default async function Overview() {
          (select count(*)::int from harness_reports where status = 'ready') as reports,
          (select count(*)::int from harness_items where test_status = 'done') as tests_done,
          (select count(*)::int from harness_items where test_status = 'running') as tests_running,
-         (select count(*)::int from judgments where better_answer is not null) as better`),
+         (select count(*)::int from judgments where better_answer is not null) as better`, [mode]),
   ]);
+  const comparisons = pairs.filter(row => row.id !== LIVE_ID);
   const prod = board.filter((c) => c.grp === 'prod' && c.enabled);
   const models = [...ANSWER_MODELS, ...JUDGE_MODELS];
-  const cost = (u: { model: string; input_tokens: string; output_tokens: string }) => costCny(u.model, Number(u.input_tokens), Number(u.output_tokens)) ?? 0;
-  const spent = usage.reduce((sum, u) => sum + cost(u), 0);
-  const spentAll = totalUsage.reduce((sum, u) => sum + cost(u), 0);
+  const cost = (u: { model: string; input_tokens: string; output_tokens: string }) => costCny(u.model, Number(u.input_tokens), Number(u.output_tokens));
+  const partial = totalUsage.some(row => cost(row) === null);
+  const partialToday = usage.some(row => cost(row) === null);
+  const bands = [['< 60', stats.under60], ['60–<75', stats.under75], ['75–<90', stats.under90], ['≥ 90', stats.top]] as const;
+  const spent = usage.reduce((sum, u) => sum + (cost(u) ?? 0), 0);
+  const spentAll = totalUsage.reduce((sum, u) => sum + (cost(u) ?? 0), 0);
   const perRound = (yuan: number, rounds: number) => rounds ? `约 ¥${fmt(yuan / rounds, 2)}` : '—';
   // Every model that ever ran, current roster first, so the history of retired ones stays visible.
   const tableModels = [...models, ...totalUsage.map((u) => u.model).filter((m) => !models.includes(m))];
@@ -76,85 +88,90 @@ export default async function Overview() {
         </section>
       )}
 
-      <section className="workbench-hero" aria-labelledby="workbench-title">
+      <header className="review-heading">
         <div>
-          <h1 id="workbench-title">Lio Lab</h1>
-          <p>DeepSeek Flash 答题库里的题，Claude Sonnet 5.5 和 GPT-6.2 Sol 打分并各写一份优化答案；你改好后存成标准答案。Harness 实验研究每类问题该注入什么。</p>
-          <div className="actions">
-            <Link href="/questions" className="button workbench-primary">题库与答题</Link>
-            <Link href="/harness#inject" className="button">做注入实验</Link>
-            <form action={harnessNow}><button type="submit">生成改进报告</button></form>
-          </div>
+          <div className="small muted">DeepSeek Flash · {ROUND_SOURCES[mode]} · 当前评委 Opus 5.5 / Astra 6.3</div>
+          <h1>回答评分</h1>
         </div>
-        <RuntimePanel initial={status} fake={fakeMode()} />
+        <div className="actions">
+          <Link href="/questions" className="button">题库</Link>
+          <form action={runNow}><button type="submit">立即跑一轮</button></form>
+          {!settings.paused && (
+            <form action={setPaused}><input type="hidden" name="paused" value="1" /><button type="submit">暂停自动运行</button></form>
+          )}
+        </div>
+      </header>
+
+      <section className="score-strip" aria-label="现役评分统计">
+        <div><span>平均分</span><strong>{fmt(stats.mean, 1)}</strong><small>中位数 {fmt(stats.median, 1)}</small></div>
+        <div><span>已回答问题</span><strong>{stats.answered}</strong><small>现役回答 {stats.replies} 次</small></div>
+        <div><span>已评分问题</span><strong>{stats.scored}</strong><small>未评分 {stats.answered - stats.scored} 题</small></div>
+        <div><span>{fakeMode() ? '模拟估算 · 非账单' : '累计估算 · 全 Lab'}</span><strong>¥{fmt(spentAll, 2)}</strong><small>{partial ? '仅含已知单价' : totals?.same_mode && stats.answered ? `摊至每题 ¥${fmt(spentAll / stats.answered, 2)}` : '含评委、出题、实验与报告'}</small></div>
       </section>
 
-      <h2>花费与进度</h2>
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
-        <div className="card">
-          <div className="small muted">累计（自 {totals?.first ? when(totals.first) : '—'} Lab 设立起）</div>
-          <div style={{ fontSize: 28, fontWeight: 600 }}>¥{fmt(spentAll, 1)}</div>
-          <div>完成 <b>{totals?.rounds ?? 0}</b> 轮 · 平均每轮 {perRound(spentAll, totals?.rounds ?? 0)}</div>
-          <div className="small muted" style={{ marginTop: 6 }}>
-            题库 {totals?.questions ?? 0} 道 · 标准答案 {totals?.refs ?? 0} 道 · 评委优化答案 {totals?.better ?? 0} 份<br />
-            提示词版本 {totals?.prompts ?? 0} 个 · Harness 报告 {totals?.reports ?? 0} 份 · 实验已测完 {totals?.tests_done ?? 0} 条、在测 {totals?.tests_running ?? 0} 条
-          </div>
+      <section className="score-distribution card">
+        <div>
+          <b>分数分布</b>
+          <div className="small muted">每题取最近一次成功的现役回答，重答不重复计题。未评不进均分，历史评委可能不同。</div>
         </div>
-        <div className="card">
-          <div className="small muted">今天（中国时间）{totals?.today_start && new Date(totals.today_start).getTime() > Date.now() - (Date.now() + 8 * 3_600_000) % 86_400_000
-            ? `· 轮数从 ${when(totals.today_start)} 重新起算` : ''}</div>
-          <div style={{ fontSize: 28, fontWeight: 600 }}>¥{fmt(spent, 1)}</div>
-          <div>已跑 <b>{today}</b> / {settings.dailyRounds} 轮（完成 {totals?.today_done ?? 0}）· 平均每轮 {perRound(spent, totals?.today_done ?? 0)}</div>
-          <div className="actions" style={{ marginTop: 8 }}>
-            <form action={runNow}><button type="submit">立即跑一轮</button></form>
-            {!settings.paused && (
-              <form action={setPaused}><input type="hidden" name="paused" value="1" /><button type="submit">暂停自动运行</button></form>
-            )}
-          </div>
+        {stats.scored ? <div>
+          <div className="score-bar" aria-hidden>{bands.map(([label, count]) => <span key={label} style={{ flex: count }} />)}</div>
+          <div className="score-key">{bands.map(([label, count]) => <span key={label}>{label} <b>{count}</b></span>)}</div>
+        </div> : <span className="muted">暂无评分</span>}
+      </section>
+
+      <div className="workbench-section-heading">
+        <h2>逐题评分</h2>
+        <div className="actions">
+          <Link href="/" className="button" aria-current={!recent ? 'page' : undefined}>低分优先</Link>
+          <Link href="/?sort=recent" className="button" aria-current={recent ? 'page' : undefined}>最近回答</Link>
         </div>
       </div>
-      <table style={{ marginTop: 12 }}>
-        <thead><tr><th>模型</th><th className="num">今天调用 / 上限</th><th className="num">今天失败</th><th className="num">今天费用</th><th className="num">累计调用</th><th className="num">累计费用</th></tr></thead>
-        <tbody>
-          {tableModels.map((model) => {
-            const u = usage.find((row) => row.model === model);
-            const t = totalUsage.find((row) => row.model === model);
-            const active = models.includes(model);
-            return (
-              <tr key={model} className={active ? undefined : 'muted'}>
-                <td>{model}{active ? '' : '（已停用）'}</td>
-                <td className="num">{active ? `${u?.calls ?? 0} / ${callLimit(model, settings)}` : u?.calls ?? 0}</td>
-                <td className="num">{u?.failures ? <span className="tag bad">{u.failures}</span> : 0}</td>
-                <td className="num">{u ? `¥${fmt(cost(u), 1)}` : '—'}</td>
-                <td className="num">{t?.calls ?? 0}</td>
-                <td className="num">{t ? `¥${fmt(cost(t), 1)}` : '—'}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      <p className="small muted">费用按各家刊例价和记录的 token 估算，不含缓存折扣；平均每轮把出题、改提示词和写报告的花费也摊进去了。</p>
+      <div className="score-list card">
+        {rows.map(row => (
+          <article className="score-row" key={row.question_id}>
+            <Link href={`/rounds/${row.round_id}?reveal=1`} className="score-number">
+              <ScoreTag value={row.score} />
+              <small>{row.judges} 位评分</small>
+            </Link>
+            <div>
+              <Link className="review-title" href={`/questions/${row.question_id}`}>{row.turns.join(' → ').slice(0, 150)}</Link>
+              <div className="small muted">{SOURCE[row.source] ?? row.source} · {SCENARIOS[row.scenario] ?? row.scenario} · {when(row.created_at)} · 答过 {row.replies} 次</div>
+              {row.variants.length > 0 && <div className="tags">{row.variants.map((variant, index) =>
+                <span className="small" key={index}>{variant.label} <ScoreTag value={variant.score} /></span>)}</div>}
+            </div>
+            <div className="review-links small">
+              <Link href={`/rounds/${row.round_id}?reveal=1`}>回答与评语 →</Link>
+              {row.has_reference ? '已有标准答案' : row.better > 0 && <Link href={`/rounds/${row.round_id}?reveal=1#better`}>{row.better} 份优化答案</Link>}
+            </div>
+          </article>
+        ))}
+        {!rows.length && <p className="muted">本页没有已回答的问题。<Link href="/questions?show=all">查看全部题库</Link></p>}
+      </div>
+      <div className="actions review-pager">
+        {page > 1 && <Link href={pageUrl(page - 1)}>上一页</Link>}
+        第 {page} 页 · 共 {stats.answered} 题
+        {page * size < stats.answered && <Link href={pageUrl(page + 1)}>下一页</Link>}
+      </div>
 
-      <h2>最近答题</h2>
-      <table>
-        <thead><tr><th>时间</th><th>问题</th><th className="num">现役得分</th><th>优化答案</th></tr></thead>
-        <tbody>
-          {recent.map((r) => (
-            <tr key={r.id}>
-              <td className="small muted">{when(r.created_at)} · {ROUND_SOURCES[r.data_mode]}</td>
-              <td><Link href={`/rounds/${r.id}?reveal=1`}>{r.turns.join(' → ').slice(0, 80)}</Link>
-                {r.answers > 1 && <span className="small muted"> · {r.answers} 份回答</span>}</td>
-              <td className="num">{r.status === 'running' ? <span className="tag warn">进行中</span> : <ScoreTag value={r.base} />}</td>
-              <td className="small">
-                {r.has_reference ? <span className="tag good">已有标准答案</span>
-                  : r.better ? <Link className="tag accent" href={`/rounds/${r.id}?reveal=1#better`}>{r.better} 份待你确认</Link>
-                  : <span className="muted">—</span>}
-              </td>
-            </tr>
-          ))}
-          {!recent.length && <tr><td colSpan={4} className="muted">暂无答题。</td></tr>}
-        </tbody>
-      </table>
+      <section className="card review-agent">
+        <div>
+          <b>自动改进 · RSI</b>
+          <div className="small">{settings.maxProdVariants ? `每 ${settings.evolveEvery} 轮复盘提示词` : '提示词迭代已关闭'}，每 {settings.harnessEvery} 轮分析注入与回答结构。仅在 Lab 复测，不自动上线。</div>
+          <div className="small muted">最近 60 轮 · 当前两位评委同题盲评 · 现役 {pairs.find(row => row.id === LIVE_ID)?.questions ?? 0} 题 · 至少 {settings.minRoundsForChampion} 题才迭代</div>
+          {comparisons.length === 0 && <div className="small">暂无可比较的提示词变体，不能判断是否提分。</div>}
+          {comparisons.map(row => <div className="small" key={row.id}>
+            {row.label} · {row.questions} 题 {row.pairs} 对 · 较现役 <b>{row.gain > 0 ? '+' : ''}{fmt(row.gain, 1)} 分</b>
+            {' · '}准确性差 {fmt(row.accuracy_delta, 2)} / 4 · 底线未过 {row.violations} 次
+          </div>)}
+          <div className="small muted">Codex / Claude Code 可读取低分原答、逐轮注入、评委建议与配对结果。仅限授权使用。</div>
+        </div>
+        <div className="actions">
+          <a className="button" href="/api/export/score-review" download="lio-score-review.json">下载复盘包 · 10 题</a>
+          <Link href="/harness#inject" className="button">做注入实验</Link>
+          <form action={harnessNow}><button type="submit">生成改进报告</button></form>
+        </div>
+      </section>
 
       <section className="workbench-directions" aria-labelledby="direction-title">
         <div className="workbench-section-heading">
@@ -170,13 +187,57 @@ export default async function Overview() {
                   <Link className="workbench-direction-title" href={`/harness/${item.report_id}#${item.id}`}>{item.title}</Link>
                   {item.problem && <div className="small muted">{item.problem}</div>}
                 </div>
-                <span className="small muted">{item.test_status === 'done' ? '已实测' : item.test_status === 'running' ? '实测中' : '待审核'}</span>
+                <span className="small muted">{item.delta != null && item.pairs ? `${item.pairs} 对 · ${item.delta > 0 ? '+' : ''}${fmt(item.delta, 1)} 分` : item.test_status === 'done' ? '缺配对分' : item.test_status === 'running' ? '实测中' : '待审核'}</span>
               </li>
             ))}
           </ul>
         ) : <div className="card muted">报告生成后，这里列出提示词、注入和流程方面的建议。</div>}
       </section>
 
+      <details className="card workbench-diagnostics">
+      <summary>调用与费用明细 · 今日 ¥{fmt(spent, 2)}{partialToday && '（部分）'}</summary>
+      <RuntimePanel initial={status} fake={fakeMode()} />
+      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
+        <div className="card">
+          <div className="small muted">累计（自 {totals?.first ? when(totals.first) : '—'} Lab 设立起）</div>
+          <div style={{ fontSize: 28, fontWeight: 600 }}>¥{fmt(spentAll, 2)}{partial && "（部分）"}</div>
+          <div>完成 <b>{totals?.rounds ?? 0}</b> 轮 · 平均每轮 {perRound(spentAll, totals?.rounds ?? 0)}</div>
+          <div className="small muted" style={{ marginTop: 6 }}>
+            题库 {totals?.questions ?? 0} 道 · 标准答案 {totals?.refs ?? 0} 道 · 评委优化答案 {totals?.better ?? 0} 份<br />
+            提示词版本 {totals?.prompts ?? 0} 个 · Harness 报告 {totals?.reports ?? 0} 份 · 实验已测完 {totals?.tests_done ?? 0} 条、在测 {totals?.tests_running ?? 0} 条
+          </div>
+        </div>
+        <div className="card">
+          <div className="small muted">今天（中国时间）{totals?.today_start && new Date(totals.today_start).getTime() > Date.now() - (Date.now() + 8 * 3_600_000) % 86_400_000
+            ? `· 轮数从 ${when(totals.today_start)} 重新起算` : ''}</div>
+          <div style={{ fontSize: 28, fontWeight: 600 }}>¥{fmt(spent, 2)}{partialToday && "（部分）"}</div>
+          <div>已跑 <b>{today}</b> / {settings.dailyRounds} 轮（完成 {totals?.today_done ?? 0}）· 平均每轮 {perRound(spent, totals?.today_done ?? 0)}</div>
+
+        </div>
+      </div>
+      <table style={{ marginTop: 12 }}>
+        <thead><tr><th>模型</th><th className="num">今天调用 / 上限</th><th className="num">今天失败</th><th className="num">今天费用</th><th className="num">累计调用</th><th className="num">累计费用</th></tr></thead>
+        <tbody>
+          {tableModels.map((model) => {
+            const u = usage.find((row) => row.model === model);
+            const t = totalUsage.find((row) => row.model === model);
+            const active = models.includes(model);
+            return (
+              <tr key={model} className={active ? undefined : 'muted'}>
+                <td>{model}{active ? '' : '（已停用）'}</td>
+                <td className="num">{active ? `${u?.calls ?? 0} / ${callLimit(model, settings)}` : u?.calls ?? 0}</td>
+                <td className="num">{u?.failures ? <span className="tag bad">{u.failures}</span> : 0}</td>
+                <td className="num">{u && cost(u) !== null ? `¥${fmt(cost(u), 1)}` : '—'}</td>
+                <td className="num">{t?.calls ?? 0}</td>
+                <td className="num">{t && cost(t) !== null ? `¥${fmt(cost(t), 1)}` : '—'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p className="small muted">费用是全 Lab 累计估算，不是账单；缺单价不计入合计。每题按已回答题数分摊，有不同来源轮次时不分摊。费用按各家刊例价和记录的 token 估算，不含缓存折扣；平均每轮把出题、改提示词和写报告的花费也摊进去了。</p>
+
+      </details>
       <details className="card workbench-diagnostics">
         <summary>上线组（现役、提示词变体和 Harness 实验，最近 60 轮）</summary>
         <table>

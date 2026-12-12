@@ -15,7 +15,9 @@ import { benchmarkConclusion, matrixEvidence, readMatrix, saveMatrix, type Matri
 import { QUESTION_EVIDENCE } from './question-evidence';
 import { answerQuality } from './model-scorecard';
 import { COMPARISON_MAX_ATTEMPTS, COMPARISON_REPEATS } from './paired-evidence';
-import { AUTHOR_MODELS, comparisonJudges } from './model-policy';
+import { ANSWER_EVIDENCE, diagnose, type AnswerEvidence } from './score-review';
+import { nextParent, RSI_COMPARISONS, type RunComparison } from './rsi';
+import { AUTHOR_MODELS, comparisonJudges, JUDGE_MODELS } from './model-policy';
 import { finishWork, publishWork } from './runtime-status';
 import { available, callModel, callsToday, chinaDates, fakeMode, roundMode, parseJsonObject, pausedModels, vendorOf } from './models';
 import { contestantSystem, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser, scoreDims } from './prompts';
@@ -359,7 +361,8 @@ export async function runRound(question: Question, settings: Settings): Promise<
   const playable = (model: string) => available(model) && underLimit(model) && !paused.has(model);
   const eligibleJudges = settings.judges.filter((m) => available(m, 'judge') && underLimit(m) && !paused.has(m));
   // Controlled rounds are isolated: one baseline, the chosen variants, the comparison jury and every other judge free.
-  const comparisonJury = question.comparison_report ? comparisonJudges(eligibleJudges) : null;
+  const fullPanel = comparisonJudges(eligibleJudges);
+  const comparisonJury = question.comparison_report ? fullPanel : null;
   const comparison = comparisonJury ? question.comparison_report : null;
   const contestants = (await q<Contestant>(
     `select c.* from contestants c left join harness_items i on i.id = c.harness_item
@@ -367,7 +370,7 @@ export async function runRound(question: Question, settings: Settings): Promise<
        and case when $2::text is not null then c.id = $3 or (i.report_id = $2 and i.test_status = 'running')
          else i.details->'question_ids' is null and (i.details->>'question_id' is null or i.details->>'question_id' = $1) end
      order by c.created_at`, [question.id, comparison, LIVE_ID],
-  )).filter((c) => playable(c.model) && (comparison || !c.inject || injectionApplies(c.inject.when, question))).slice(0, LABELS.length);
+  )).filter((c) => playable(c.model) && (fullPanel || c.id === LIVE_ID) && (comparison || !c.inject || injectionApplies(c.inject.when, question))).slice(0, LABELS.length);
   if (!contestants.length || (comparison && !contestants.some((c) => c.id === LIVE_ID))) {
     throw new Error('没有能上场的现役选手（检查 DeepSeek 密钥、余额和每日上限）');
   }
@@ -613,34 +616,47 @@ export async function leaderboard(windowRounds = 60) {
 }
 
 export async function evolve(settings: Settings): Promise<string | null> {
-  // Harness tests play in the production group but are not candidates to evolve from.
-  const board = (await leaderboard()).filter((c) => c.grp === 'prod' && c.enabled && !c.harness_item && c.n >= settings.minRoundsForChampion && c.composite !== null);
-  if (!board.length) {
-    await logEvent('evolve', `跳过：上线组还没有选手跑满 ${settings.minRoundsForChampion} 轮`);
+  if (settings.maxProdVariants === 0) return null;
+  const [board, comparisons] = await Promise.all([
+    leaderboard(), q<RunComparison>(RSI_COMPARISONS, [roundMode(), JUDGE_MODELS]),
+  ]);
+  const champion = nextParent(comparisons, settings.minRoundsForChampion, new Set(board.filter(row => row.errors).map(row => row.id)));
+  if (!champion) {
+    await logEvent('evolve', `跳过：现役还没有 ${settings.minRoundsForChampion} 道不同问题的本届双评证据`);
     return null;
   }
-  const champion = board[0];
+  const parent = await one<Contestant>(`select * from contestants where id = $1`, [champion.id]);
+  if (!parent) throw new Error('提示词迭代的基准选手已不存在');
+  const variants = board.filter(row => row.grp === 'prod' && row.enabled && !row.protected && !row.harness_item && row.generation > 0);
+  const retire = variants.length >= settings.maxProdVariants
+    ? variants.filter(row => row.n >= settings.minRoundsForChampion)
+      .sort((left, right) => Number(left.id === champion.id) - Number(right.id === champion.id) ||
+        (left.composite ?? -1) - (right.composite ?? -1))[0] : null;
+  if (variants.length >= settings.maxProdVariants && !retire) {
+    await logEvent('evolve', '现有变体尚未完成最少测试轮次，暂不新增。');
+    return null;
+  }
   const prompt = await one<Prompt>(`select id, text_zh, text_en from prompts where id = $1`, [champion.prompt_id]);
   if (!prompt) return null;
-  const worst = await q<{ id: string; round_id: string; final_text: string; composite: number; turns: string[]; question_id: string }>(
-    `select a.id, a.round_id, a.final_text, a.composite, qn.turns, qn.id as question_id from answers a
-     join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
-     where a.contestant_id = $1 and r.data_mode = $2 and a.composite is not null order by a.created_at desc limit 40`,
-    [champion.id, roundMode()],
-  );
-  const lows = worst.sort((x, y) => x.composite - y.composite).slice(0, 6);
-  const failures: string[] = [];
-  for (const low of lows) {
-    const reasons = await q<{ reason: string; fact_issue: string | null }>(`select reason, fact_issue from answer_scores where answer_id = $1`, [low.id]);
-    const best = await one<{ final_text: string; composite: number }>(
-      `select final_text, composite from answers where round_id = $1 and composite is not null order by composite desc limit 1`, [low.round_id]);
-    failures.push([
-      `游客：${low.turns.join(' → ')}`,
-      `当前回答（${Math.round(low.composite)} 分）：${low.final_text}`,
-      `评审理由：${reasons.map((r) => r.reason + (r.fact_issue ? `（事实存疑：${r.fact_issue}）` : '')).join('；')}`,
-      best && best.composite > low.composite ? `同题最高分回答（${Math.round(best.composite)} 分）：${best.final_text}` : '',
-    ].filter(Boolean).join('\n'));
-  }
+  const [evidence, notes, experiments] = await Promise.all([
+    q<AnswerEvidence>(`${ANSWER_EVIDENCE} and a.contestant_id = $2`,
+      [champion.weak_rounds, champion.id]),
+    q<{ round_id: string; judge_model: string; better_note: string }>(
+      `select round_id, judge_model, better_note from judgments where round_id = any($1::text[]) and error is null and better_note is not null`,
+      [champion.weak_rounds]),
+    q(`select i.id, i.area, i.title, i.test_result->'n' as pairs, i.test_result->'distinct_questions' as questions,
+         i.test_result->'delta' as gain, i.test_result->'accuracy_delta' as accuracy_delta, i.test_result->'format_delta' as format_delta
+       from harness_items i join harness_reports r on r.id = i.report_id join prompts p on p.id = i.prompt_id
+       join contestants base on base.id = $1 and p.parent_id = base.prompt_id
+       where i.test_status = 'done' and i.decision <> 'reject' and i.test_result->>'data_mode' = $2
+         and r.evidence->>'data_mode' = $2 and r.evidence->'rsi_jury' = $3::jsonb
+       order by i.created_at desc limit 8`, [LIVE_ID, roundMode(), json(JUDGE_MODELS)]),
+  ]);
+  const failures = evidence.map(answer => JSON.stringify({
+    round: answer.round_id, answer: answer.answer_id, score: answer.score, dialogue: answer.transcript,
+    turn_calls: answer.turn_calls, checks: answer.rule_checks, judges: answer.ratings, hypothesis: diagnose(answer),
+    suggestions: notes.filter(note => note.round_id === answer.round_id),
+  }));
   const references = (await q<{ turns: string[]; reference_answer: string }>(
     `select turns, reference_answer from questions where reference_answer is not null order by created_at desc limit 5`,
   )).map((r) => `游客：${r.turns.join(' → ')}\nJT 的答案：${r.reference_answer}`);
@@ -648,7 +664,7 @@ export async function evolve(settings: Settings): Promise<string | null> {
   const reply = await callModel({
     model, purpose: 'reflect', maxOutputTokens: 12000, context: { promptZh: prompt.text_zh, promptEn: prompt.text_en },
     system: reflectorSystem(invariants),
-    messages: [{ role: 'user', content: reflectorUser({ promptZh: prompt.text_zh, promptEn: prompt.text_en, failures, rules: await activeRules(), references }) }],
+    messages: [{ role: 'user', content: reflectorUser({ promptZh: prompt.text_zh, promptEn: prompt.text_en, failures, experiments, rules: await activeRules(), references }) }],
   });
   const proposal = parseJsonObject<{ zh: string; en: string; rationale?: string; changes?: string[] }>(reply.text);
   const missing = invariants.filter((s) => !proposal.zh?.includes(s) || !proposal.en?.includes(s));
@@ -657,27 +673,30 @@ export async function evolve(settings: Settings): Promise<string | null> {
     await logEvent('evolve', `${model} 的提案被拒：${missing.length ? `删改了 ${missing.length} 条底线句` : tooLong ? '太长' : '缺少中文或英文版'}`);
     return null;
   }
+  const duplicate = await one(`select id from prompts where parent_id = $1 and text_zh = $2 and text_en = $3 limit 1`,
+    [prompt.id, proposal.zh, proposal.en]);
+  if (duplicate) {
+    await logEvent('evolve', '同一基准已有相同提案，不重复测试。');
+    return null;
+  }
+  if (proposal.zh.trim() === prompt.text_zh.trim() && proposal.en.trim() === prompt.text_en.trim()) {
+    await logEvent('evolve', '未提出变更，不重复创建相同变体。');
+    return null;
+  }
   const promptId = newId('p');
   await q(`insert into prompts (id, parent_id, text_zh, text_en, author, rationale, changes) values ($1,$2,$3,$4,$5,$6,$7::jsonb)`,
     [promptId, prompt.id, proposal.zh, proposal.en, model, proposal.rationale ?? null, json(proposal.changes ?? [])]);
-  const parent = await one<Contestant>(`select * from contestants where id = $1`, [champion.id]);
-  const generation = (parent?.generation ?? 0) + 1;
+  const generation = parent.generation + 1;
   const contestantId = newId('v');
   await q(
     `insert into contestants (id, label, model, thinking, depth, prompt_id, grp, generation, parent_id) values ($1,$2,$3,$4,$5,$6,'prod',$7,$8)`,
-    [contestantId, `第 ${generation} 代变体（${model.split('/')[1]} 提）`, champion.model, champion.thinking, parent?.depth ?? null, promptId, generation, champion.id],
+    [contestantId, `第 ${generation} 代变体（${model.split('/')[1]} 提）`, parent.model, parent.thinking, parent.depth, promptId, generation, champion.id],
   );
-  // Keep at most maxProdVariants evolved prod contestants: retire the weakest one that has had a fair run.
-  const variants = (await leaderboard()).filter((c) => c.grp === 'prod' && c.enabled && !c.protected && c.generation > 0);
-  if (variants.length > settings.maxProdVariants) {
-    const loser = variants.filter((v) => v.n >= settings.minRoundsForChampion && v.id !== contestantId && v.composite !== null)
-      .sort((a, b) => (a.composite ?? 0) - (b.composite ?? 0))[0];
-    if (loser) {
-      await q(`update contestants set enabled = false where id = $1`, [loser.id]);
-      await logEvent('retire', `淘汰 ${loser.label}（近期 ${Math.round(loser.composite ?? 0)} 分）`, loser.id);
-    }
+  if (retire) {
+    await q(`update contestants set enabled = false where id = $1`, [retire.id]);
+    await logEvent('retire', `停测 ${retire.label}，保留历史结果`, retire.id);
   }
-  await logEvent('evolve', `${model} 针对 ${champion.label} 提出新提示词：${proposal.rationale ?? ''}`.slice(0, 600), contestantId);
+  await logEvent('evolve', `${champion.questions} 题双评，较现役 ${champion.gain.toFixed(1)} 分。 ${model} 针对 ${champion.label} 提出新提示词：${proposal.rationale ?? ''}`.slice(0, 600), contestantId);
   return contestantId;
 }
 

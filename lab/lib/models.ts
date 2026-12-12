@@ -216,7 +216,6 @@ function claude(): Anthropic {
   return claudeClient;
 }
 
-// Claude Sonnet 5.5 thinks adaptively; effort is set on every call (its default is high). Analysis and synthesis get more.
 const CLAUDE_EFFORT: Partial<Record<Purpose, 'low' | 'medium' | 'high'>> = {
   judge: 'medium', generate: 'medium', report_review: 'medium', reflect: 'high', analyze: 'high', synthesize: 'high',
 };
@@ -227,8 +226,6 @@ async function callClaude(input: CallInput, started: number): Promise<CallResult
   const { id } = splitModel(input.model);
   const maxTokens = (input.maxOutputTokens ?? 4096) + CLAUDE_THINKING_ROOM;
   // Streamed, so a long analysis never hits the HTTP timeout; finalMessage() collects the whole reply.
-  // Refusal fallbacks (beta): a request a safety classifier declines is retried server-side on the model
-  // Anthropic recommends for that category, instead of failing the judgment.
   const stream = claude().beta.messages.stream({
     model: id,
     max_tokens: maxTokens,
@@ -239,8 +236,6 @@ async function callClaude(input: CallInput, started: number): Promise<CallResult
     })),
     thinking: { type: 'adaptive' },
     output_config: { effort: CLAUDE_EFFORT[input.purpose] ?? 'medium' },
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default',
   }, { timeout: input.timeoutMs ?? 150_000 });
   const message = await stream.finalMessage();
   if (message.stop_reason === 'refusal') throw new Error('Claude 拒绝回答（refusal），兜底模型也没有接手');

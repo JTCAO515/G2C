@@ -44,7 +44,7 @@ export const DEFAULT_SETTINGS = {
   // Set when the lab paused itself because a provider ran out of money; cleared when JT resumes.
   pauseReason: null as PauseReason | null,
   evaluatorPolicy: EVALUATOR_POLICY,
-  // Every judge scores every answer: Claude Sonnet 5.5 and GPT-6.2 Sol. Each also writes an improved answer.
+  // Every judge scores every answer: Claude Opus 5.5 and GPT-6.3 Astra. Each also writes an improved answer.
   judges: [...JUDGE_MODELS],
   judgesPerRound: JUDGE_MODELS.length,
   // Kept at zero: reference models and format/depth trials no longer play (fields stay for old saved settings).
@@ -66,8 +66,6 @@ export const DEFAULT_SETTINGS = {
   maxProdVariants: 2,
   reviewDisagreement: 18, // judge spread (0–100 points) above which a round goes to the review queue
   reviewRandomRate: 0.1,
-  // Harness reports: every author analyses the evidence pack and one of them merges the drafts. Since 12-11 the
-  // only author is Claude Sonnet, so it analyses, merges and (as the only report reviewer) reviews its own report.
   analysts: [...AUTHOR_MODELS],
   analystsPerReport: AUTHOR_MODELS.length,
   synthesizers: [...AUTHOR_MODELS],

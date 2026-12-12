@@ -15,10 +15,10 @@ export default async function QuestionPage({ params }: { params: Promise<{ id: s
   one<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; checks: Record<string, any>; why: string | null; origin: string | null; reference_answer: string | null; status: string; runs: number; avg_score: number | null; created_at: string }>(
     `${QUESTION_EVIDENCE} select * from mode_questions where id = $2`, [mode, id]),
   q<{ id: string; created_at: string; status: string; data_mode: RoundSource; review_reason: string | null }>(
-    `select id, created_at, status, data_mode, review_reason from rounds where question_id = $1 order by created_at desc limit 30`, [id]),
+    `select id, created_at, status, data_mode, review_reason from rounds where question_id = $1 and data_mode = $2 order by created_at desc limit 30`, [id, mode]),
   q<{ round_id: string; label: string; composite: number | null; error: string | null }>(
     `select a.round_id, c.label, a.composite, a.error from answers a join contestants c on c.id = a.contestant_id
-     join rounds r on r.id = a.round_id where r.question_id = $1 order by c.grp desc, c.created_at`, [id]),
+     join rounds r on r.id = a.round_id where r.question_id = $1 and r.data_mode = $2 order by c.grp desc, c.created_at`, [id, mode]),
   ]);
   if (!question) notFound();
   const checks = question.checks ?? {};
@@ -39,7 +39,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ id: s
           <span className="tag">{question.locale === 'zh' ? '中文' : '英文'}</span>
           <span className="tag accent">{SOURCE[question.source] ?? question.source}{question.source === 'generated' ? ` · ${question.author}` : ''}</span>
           {question.status !== 'active' && <span className="tag warn">已停用</span>}
-          <span className="small muted" style={{ marginLeft: 'auto' }}>{when(question.created_at)} · {ROUND_SOURCES[mode]}跑过 {question.runs} 次 · 现役得分 <ScoreTag value={question.avg_score} /></span>
+          <span className="small muted" style={{ marginLeft: 'auto' }}>{when(question.created_at)} · {ROUND_SOURCES[mode]}跑过 {question.runs} 次 · 历史加权分 <ScoreTag value={question.avg_score} /></span>
         </div>
         <Turns turns={question.turns} />
         {question.why && <div className="small muted">出题意图：{question.why}</div>}
@@ -60,6 +60,8 @@ export default async function QuestionPage({ params }: { params: Promise<{ id: s
         </div>
       </div>
 
+      <details open={!!question.reference_answer}>
+        <summary>查看或编辑标准答案</summary>
       <form action={setReference} className="card grid" style={{ gap: 8, marginTop: 12 }}>
         <input type="hidden" name="id" value={id} />
         {rounds[0] && !question.reference_answer && <div className="small"><Link href={`/rounds/${rounds[0].id}?reveal=1#better`}>看最近一轮评委写的优化答案 →</Link></div>}
@@ -69,7 +71,9 @@ export default async function QuestionPage({ params }: { params: Promise<{ id: s
         <div><button type="submit">保存标准答案</button></div>
       </form>
 
+      </details>
       <h2>历次答题</h2>
+      {question.runs > 0 && <a href={`/api/export/score-review?question=${encodeURIComponent(id)}`} download="lio-case.json">下载此题的 Agent 复盘包</a>}
       {rounds.length === 0 && <p className="muted">还没跑过。刚保存的题一般 1–3 分钟后出结果，刷新即可。</p>}
       <table>
         <tbody>

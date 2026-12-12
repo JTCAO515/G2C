@@ -1,0 +1,89 @@
+import { LIVE_ID } from './config.ts';
+import { JURY_WEIGHTS } from './model-scorecard.ts';
+
+export const LATEST_ANSWERS = `with latest as (
+  select distinct on (r.question_id) r.question_id, r.id as round_id, r.created_at, a.id as answer_id,
+    a.composite as score, count(*) over (partition by r.question_id)::int as replies
+  from rounds r join answers a on a.round_id = r.id and a.contestant_id = '${LIVE_ID}'
+  where r.data_mode = $1 and r.status = 'done' and a.error is null and btrim(a.final_text) <> ''
+  order by r.question_id, r.created_at desc, r.id desc
+)`;
+
+export type ScoreSummary = {
+  answered: number; replies: number; scored: number; mean: number | null; median: number | null;
+  under60: number; under75: number; under90: number; top: number;
+};
+
+export const SCORE_SUMMARY = `${LATEST_ANSWERS}
+  select count(*)::int answered, coalesce(sum(replies), 0)::int replies, count(score)::int scored,
+    avg(score) as mean, percentile_cont(0.5) within group (order by score) as median,
+    count(*) filter (where score < 60)::int under60,
+    count(*) filter (where score >= 60 and score < 75)::int under75,
+    count(*) filter (where score >= 75 and score < 90)::int under90,
+    count(*) filter (where score >= 90)::int top from latest`;
+
+export type ScoreRow = {
+  question_id: string; round_id: string; answer_id: string; created_at: string; score: number | null;
+  replies: number; turns: string[]; scenario: string; locale: string; source: string; batch: string | null;
+  variants: { label: string; score: number | null }[]; judges: number; better: number; has_reference: boolean;
+};
+
+export function scoreRows(recent: boolean) {
+  return `${LATEST_ANSWERS}, page as (
+    select latest.*, q.turns, q.scenario, q.locale, q.source, q.batch, q.origin, q.why, q.checks, q.reference_answer is not null as has_reference
+    from latest join questions q on q.id = question_id
+    where ($2 = '' or q.source = $2) and ($3 = '' or q.id = $3)
+    order by ${recent ? '' : 'score asc nulls last,'} latest.created_at desc, round_id desc limit $4 offset $5
+  )
+  select page.*,
+    (select count(*)::int from answer_scores s where s.answer_id = page.answer_id and s.overall is not null) as judges,
+    (select count(*)::int from judgments j where j.round_id = page.round_id and j.better_answer is not null) as better,
+    coalesce((select jsonb_agg(jsonb_build_object('label', c.label, 'score', a.composite) order by c.id)
+      from answers a join contestants c on c.id = a.contestant_id
+      where a.round_id = page.round_id and a.id <> page.answer_id and a.error is null and btrim(a.final_text) <> ''), '[]') as variants
+  from page order by ${recent ? '' : 'score asc nulls last,'} created_at desc, round_id desc`;
+}
+
+type Dimension = keyof typeof JURY_WEIGHTS;
+type Rating = { judge: string; overall: number; dims: Partial<Record<Dimension, number>>; reason: string; quote: string; fact_issue: string | null };
+export type AnswerEvidence = {
+  round_id: string; answer_id: string; contestant_id: string; model: string; prompt_id: string; score: number | null;
+  transcript: { role: string; content: string }[]; turn_calls: unknown; rule_checks: { redLine?: boolean; passed: boolean }[];
+  ratings: Rating[];
+};
+
+export const ANSWER_EVIDENCE = `select a.round_id, a.id as answer_id, a.contestant_id, c.model, a.prompt_id,
+  a.composite as score, a.transcript, a.turn_calls, a.rule_checks, a.latency_ms, a.format_stats, c.inject, c.harness_item,
+  coalesce((select jsonb_agg(jsonb_build_object('judge', s.judge_model, 'overall', s.overall, 'dims', s.dims,
+    'reason', s.reason, 'quote', s.quote, 'fact_issue', s.fact_issue) order by s.judge_model)
+    from answer_scores s where s.answer_id = a.id and s.overall is not null), '[]') as ratings
+  from answers a join contestants c on c.id = a.contestant_id
+  where a.round_id = any($1::text[]) and a.error is null and btrim(a.final_text) <> ''`;
+
+const interventions = {
+  accuracy: ['事实注入', '核对评委指出的事实，检查触发轮和事实卡；证据不足时明确不确定性。'],
+  task: ['意图与约束', '核对哪一轮漏了约束，先回答当前意图，再补必要的澄清。'],
+  concrete: ['可执行性', '把泛泛建议改为下一步、条件与备选方案，避免编造细节。'],
+  reading: ['阅读顺序', '把结论移到首屏，合并重复背景。'],
+  format: ['回答板块', '按问题选择结论、步骤、注意事项，删去不适用的空板块。'],
+  followup: ['多轮追问', '重放前文，只追问会改变建议且用户尚未给出的条件。'],
+};
+
+export function diagnose(answer: Pick<AnswerEvidence, 'score' | 'ratings' | 'rule_checks'>) {
+  if (answer.rule_checks?.some(check => check.redLine && !check.passed)) {
+    return { area: '底线检查', action: '先复现未通过的底线检查，不修改评分规则。', metric: 'red_line' };
+  }
+  if (answer.score === null || !answer.ratings.length) {
+    return { area: '评分缺失', action: '核查评审是否完成，不把缺分当低分。', metric: null };
+  }
+  const gaps = (Object.keys(JURY_WEIGHTS) as Dimension[]).flatMap(key => {
+    const values = answer.ratings.flatMap(rating => rating.dims?.[key] == null ? [] : [rating.dims[key]]);
+    if (!values.length) return [];
+    const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
+    return [{ key, mean, loss: (4 - mean) * JURY_WEIGHTS[key] }];
+  }).sort((left, right) => right.loss - left.loss);
+  const gap = gaps[0];
+  if (!gap?.loss) return { area: '回归对照', action: '检查规则扣分并保留为对照，不凭高分修改提示词。', metric: null };
+  const [area, action] = interventions[gap.key];
+  return { area, action, metric: gap.key, mean: gap.mean };
+}
