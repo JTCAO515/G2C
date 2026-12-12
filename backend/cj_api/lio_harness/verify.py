@@ -7,9 +7,10 @@ Mode: an `enforce` check's problems are acted on (retry, then a conservative ans
 and is traced the same way, but nothing is done about it: the heuristic ones start there until the regression set
 measures how often they stop a good answer (#2647, #2649); moving one to `enforce` is a one-word change and a reviewed PR.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Callable
 
+from .. import lio_fact_evidence as evidence
 from . import checks, safety_checks
 from .data import CheckResult, Problem
 
@@ -45,12 +46,33 @@ def _not_empty(draft, request, state, route, cards):
     return (Problem('empty_answer', 'The answer was empty. Write the answer itself.', effort='down'),)
 
 
+def _sourced(draft, request, state, route, cards):
+    """#2736: keep each tool result intact so a JSON price cannot be confused with a temperature or an id."""
+    lookups = (*draft.evidence, *(card.text for card in cards),
+               *(source.url for source in draft.sources),
+               *(source.url for card in cards for source in card.sources))
+    found = evidence.index((*lookups, checks._said(request, state)))
+    if found.urls:
+        # The traveler can supply a time or price, but only a lookup or fact card can vouch for a link.
+        found = replace(found, urls=evidence.index(lookups).urls)
+    missing = {}
+    for miss in evidence.unsupported(draft.text, found):
+        # A query parameter such as ?trip_id=... may already be an enforced identifier violation.
+        if miss.kind == 'url' and checks.internal_ids(replace(draft, text=miss.written), request, state, route, cards):
+            continue
+        missing.setdefault(miss.sentence, []).append(miss.written)
+    # One quote per sentence, even if several details are unsupported.
+    return tuple(Problem('unsourced_fact', f'Missing from the current lookups and fact cards: {", ".join(values)}. '
+                         'Leave these details out, or say they need checking.', quote=sentence)
+                 for sentence, values in missing.items())
+
+
 CHECKS = (
     Check('not_empty', _not_empty),
     Check('write_claims', checks.write_claims),
     Check('no_internal_ids', checks.internal_ids),
     Check('share_safe', checks.share_safe),
-    Check('sourced', checks.sourced, 'observe'),
+    Check('sourced', _sourced, 'observe'),
     Check('no_absolutes', checks.no_absolutes, 'observe'),
     Check('invented_party', checks.invented_party, 'observe'),
     Check('contract', checks.contract, 'observe'),
