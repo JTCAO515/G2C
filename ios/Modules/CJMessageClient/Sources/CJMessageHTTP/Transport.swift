@@ -232,7 +232,7 @@ public final class NoRedirectTransport: ClientTransport, Sendable {
 
     func readLio(conversationID: String?, before: String?, bearer: String,
                  version: LioTimelineWire.Version = .v1, declaresAnswerLayout: Bool = false,
-                 declaresAnswerRich: Bool = false,
+                 declaresAnswerRich: Bool = false, declaresAnswerShow: Bool = false,
                  observedResponse: (@MainActor @Sendable (HTTPResponse) -> Void)? = nil) async throws -> (HTTPResponse, HTTPBody?) {
         var query: [URLQueryItem] = []
         if let conversationID {
@@ -246,8 +246,8 @@ public final class NoRedirectTransport: ClientTransport, Sendable {
         // LIO-answer-followups.1 (#1727) and LIO-answer-rich.1 (#1991): read-side only, the server accepts them on the
         // v2 timeline alone, and takes exactly one value. Rich includes what followups.1 gives.
         if version == .v2, declaresAnswerRich || declaresAnswerLayout {
-            query.append(URLQueryItem(name: "accepts", value: declaresAnswerRich ? LioTimelineWire.answerRichVersion
-                                                                                  : LioTimelineWire.answerFollowupsVersion))
+            query.append(URLQueryItem(name: "accepts", value: declaresAnswerShow ? LioTimelineWire.answerShowVersion
+                : declaresAnswerRich ? LioTimelineWire.answerRichVersion : LioTimelineWire.answerFollowupsVersion))
         }
         return try await lioRead(path: "/v\(version.rawValue)/lio/timeline", query: query,
                                  operation: "readLioTimelineV\(version.rawValue)", bearer: bearer, observedResponse: observedResponse)
@@ -360,6 +360,22 @@ public final class NoRedirectTransport: ClientTransport, Sendable {
     /// `GET /v1/lio/memory/consent`: no query string.
     func readLioMemoryConsent(bearer: String) async throws -> (HTTPResponse, HTTPBody?) {
         try await lioRead(path: "/v1/lio/memory/consent", query: [], operation: "readLioMemoryConsentV1", bearer: bearer)
+    }
+
+    /// `PUT /v1/lio/chat-review/consent` (LIO-chat-review-consent.1, #2790): the body is the original bytes of one user action.
+    func sendLioChatReviewConsent(_ consent: LioChatReviewConsentWire.Request, bearer: String) async throws -> (HTTPResponse, HTTPBody?) {
+        guard let messages, messages.wire == .lio else { throw MessageHTTPFailure.productionActivationUnavailable }
+        var request = HTTPRequest(method: .put, scheme: nil, authority: nil, path: "/v1/lio/chat-review/consent")
+        request.headerFields[.authorization] = "Bearer " + bearer
+        request.headerFields[.contentType] = "application/octet-stream"
+        request.headerFields[.accept] = "application/json"
+        return try await sendLocalWrite(request, body: HTTPBody(consent.originalUTF8), baseURL: messages.endpoint.url,
+                                        operationID: "putLioChatReviewConsentV1", capability: messages.boundary, messageWire: nil)
+    }
+
+    /// `GET /v1/lio/chat-review/consent`: no query string.
+    func readLioChatReviewConsent(bearer: String) async throws -> (HTTPResponse, HTTPBody?) {
+        try await lioRead(path: "/v1/lio/chat-review/consent", query: [], operation: "readLioChatReviewConsentV1", bearer: bearer)
     }
 
     private func lioMemoryRequest(_ action: LioMemoryWire.Action, bearer: String, path: String,

@@ -663,6 +663,93 @@ def main(config, conninfo):
     print('PASS P4-f: propose takes the caller\'s trip-ops- key (same key same proposal, other ops id_reused, '
           'query reconciles); prompt_file says unknown facts, lists pending proposals and reads the segment start')
 
+    # ============================================ F5-b: the feasibility check of a Lio proposal (#2737)
+    from cj_feasibility.plan_check import FactValues
+    assert pf.feasibility is None                                        # wishes only: the Trip is not touched
+    shut = lambda topic, subject: FactValues('test.closed', dict(closed_weekdays=(1, 2, 3, 4, 5, 6, 7))) \
+        if topic == 'closed' else None
+    ops6c = JourneyOps(store6, key=KEY, verify_place=lambda place: True, needs_scope=nscope6, plan_facts=shut)
+    plan = [dict(op='create_trip', title='北京一日', days=[dict(theme='故宫', area='东城')],
+                 items=[dict(day=1, text='故宫', start='09:00', end='12:00'), dict(day=1, text='景山', start='13:00',
+                                                                                end='14:00')],
+                 lodging=dict(area='东城', recommendations=[HOTEL('酒店甲'), HOTEL('酒店乙')]))]
+    fb = ops6c.propose(run_id='f5b', n=1, message_scope='m-6', ops=plan)
+    assert fb.state == 'proposed' and fb.feasibility['state'] == 'checked', fb
+    assert [f.code for f in fb.feasibility['findings'] if f.check == 'closed'] == ['closed_weekdays'] * 2, fb.feasibility
+    assert fb.feasibility['fact_keys'] == ('test.closed',) and len(fb.feasibility['notes']['zh']) >= 1
+    assert fb.feasibility['notes']['zh'] != fb.feasibility['notes']['en']
+    again = ops6c.propose(run_id='f5b', n=1, message_scope='m-6', ops=plan)   # a retry gets the same check
+    assert again.proposal_ref == fb.proposal_ref and again.feasibility == fb.feasibility, again
+    plain = ops6.propose(run_id='f5b', n=2, message_scope='m-6', ops=plan)    # no fact cards: not verified
+    assert {f.code for f in plain.feasibility['findings'] if f.check == 'closed'} == {'closed_unverified'}
+    assert 'feasibility' not in fb.wire() and ops6.query(fb.action_id).state == 'proposed'
+    print('PASS F5-b: a proposal that changes the Trip carries the feasibility check (code-written zh/en notes, '
+          'a conflict never refuses); a retry gets the same check; wishes-only proposals carry none')
+    # ============================== P4-f: Gaode place provenance (observed records only; held places pass)
+    from hashlib import sha256 as _sha256
+    from cj_trip.journey_places import observed_place_verifier, place_from_record, resolve_places
+    seen = dict(amap_id='B000A8UIN8', name_zh='故宫博物院', address='景山前街4号', coordinate_role='poi_center',
+                coordinate=dict(raw='116.397029,39.917839', longitude='116.397029', latitude='39.917839', crs='GCJ-02'))
+    rec = dict(provider='amap', kind='place', reference='op-1:poi:B000A8UIN8',
+               sha256=_sha256(packed(seen)).hexdigest(), payload=seen)
+    palace = place_from_record(rec)
+    lio = JourneyOps(store6, key=KEY, needs_scope=nscope6, verify_place=observed_place_verifier([rec]))
+    bare = JourneyOps(store6, key=KEY, needs_scope=nscope6)                # no verifier: the App's JourneyOps
+    wish = resolve_places([dict(op='wish_add', text='故宫', place='B000A8UIN8')], [rec])
+    assert lio.propose(run_id='fp', n=1, message_scope='m-6', ops=wish).state == 'proposed'
+    assert bare.propose(run_id='fp', n=2, message_scope='m-6', ops=wish).reason == 'place'   # not held, not observed
+    forged = [dict(op='wish_add', text='故宫', place=dict(palace, address='别处'))]
+    assert lio.propose(run_id='fp', n=3, message_scope='m-6', ops=forged).reason == 'place'
+    unseen = resolve_places([dict(op='wish_add', text='故宫', place='B0NOTSEEN')], [rec])
+    assert lio.propose(run_id='fp', n=4, message_scope='m-6', ops=unseen).reason == 'place'
+    held = lio.apply(dict(client_action_id='app-f-p1', journey_id=jf.journey_id, trip_id=None, expected_version=0,
+                          ops=wish))
+    assert held.state == 'saved', held
+    wid = next(w.wish_id for w in store6.read_snapshot().wishes if w.text == '故宫')
+    create = dict(op='create_trip', title='北京一日', days=[dict(theme='景山', area='东城')],
+                  items=[dict(day=1, text='景山', start='13:00', end='14:00')],
+                  lodging=dict(area='东城', recommendations=[HOTEL('酒店甲'), HOTEL('酒店乙')]))
+    moved = bare.apply(dict(client_action_id='app-f-p2', journey_id=jf.journey_id, trip_id=None, expected_version=0,
+                            ops=[create, dict(op='wish_to_day', wish=wid, day=1)]))
+    assert moved.state == 'saved', moved                                # the held wish place needs no record
+    snap = store6.read_snapshot()
+    assert [i['place'] for i in snap.document['items'] if i['text'] == '故宫'] == [palace], snap.document['items']
+    # Held places pass only byte for byte (review P2-4): the wish is gone, the Trip item now holds the place.
+    trip_id, version = snap.trip.trip_id, snap.trip.version
+    def app_add(cid, place):
+        return bare.apply(dict(client_action_id=cid, journey_id=jf.journey_id, trip_id=trip_id,
+                               expected_version=version, ops=[dict(op='add_item', day=1, text='故宫', place=place)]))
+    for k, near in enumerate((dict(palace, address='别处'), dict(palace, name_en='Temple of Heaven'),
+                              dict(palace, source=dict(palace['source'], sha256='0' * 64)))):
+        assert app_add(f'app-f-p3{k}', near).reason == 'place', near
+    again = app_add('app-f-p4', palace)                                   # held by a Trip item: passes
+    assert again.state == 'saved', again
+    version = again.trip['version']
+    one = JourneyOps(store6, key=KEY, needs_scope=nscope6, verify_place=lambda place: 1)   # truthy is not True
+    assert one.propose(run_id='fp', n=5, message_scope='m-6',
+                       ops=[dict(op='wish_add', text='x', place=place_from_record(dict(rec, reference='op-9:poi:B0')))]
+                       ).reason == 'place'
+    # The real path (review P2-1): Lio proposes an observed place, the App (no records) confirms and accepts it.
+    other = dict(seen, amap_id='B0JINGSHAN', name_zh='景山公园', address='景山西街44号',
+                 coordinate=dict(raw='116.396920,39.925350', longitude='116.396920', latitude='39.925350', crs='GCJ-02'))
+    rec2 = dict(provider='amap', kind='place', reference='op-2:poi:B0JINGSHAN', sha256=_sha256(packed(other)).hexdigest(),
+                payload=other)
+    lio2 = JourneyOps(store6, key=KEY, needs_scope=nscope6, verify_place=observed_place_verifier([rec2]))
+    offer = lio2.propose(run_id='fp', n=6, message_scope='m-6', ops=resolve_places(
+        [dict(op='add_item', day=1, text='景山', place='B0JINGSHAN'), dict(op='wish_add', text='景山', place='B0JINGSHAN')],
+        [rec2]))
+    assert offer.state == 'proposed', offer
+    shown = bare.confirmation(jf.journey_id, offer.proposal_ref)
+    taken = bare.accept(dict(client_action_id='app-f-p5', journey_id=jf.journey_id, proposal_ref=offer.proposal_ref,
+                             op_ids=None, confirmation=shown.confirmation))
+    assert taken.state == 'saved', taken
+    snap = store6.read_snapshot()
+    assert place_from_record(rec2) in [i['place'] for i in snap.document['items']]
+    assert place_from_record(rec2) in [w.place for w in snap.wishes]
+    print('PASS P4-f places: a matched place passes only as this run observed it, pinyin name included (forged, '
+          'unseen or renamed: place); a held place passes byte for byte only; the App confirms and accepts a Lio '
+          'proposal with observed places; a verifier must return exactly True')
+
     import journey_http_pg
     journey_http_pg.main(config, conninfo)
 

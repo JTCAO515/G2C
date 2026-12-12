@@ -135,6 +135,8 @@ private var developmentHostEnvironment: [String: String] {
     let lioRoadbookRelay: LioRoadbookRelayClient?
     let lioMenuRelay: LioMenuRelayClient?
     let lioJourney: LioJourneyClient?
+    /// A-8 (#2852): TRIP-REMINDERS.1. nil while `G2CRemindersEnabled` is off, so nothing asks the route.
+    let lioTripReminders: LioTripReminderClient?
     #endif
     let messages: DevelopmentMessageHost
     #if DEBUG
@@ -261,6 +263,9 @@ private var developmentHostEnvironment: [String: String] {
         // MENU.1 replies are capped at 256 KB by the client; the menu photo is the request body.
         lioMenuRelay = LioMenuRelayClient.internalBeta(endpoint: endpoint, isCurrent: relaySessionIsCurrent,
                                                        bearer: relayBearer)
+        // TRIP-REMINDERS.1 (A-8 #2852): none while `G2CRemindersEnabled` is off.
+        lioTripReminders = LioTripReminderClient.internalBeta(endpoint: endpoint, isCurrent: relaySessionIsCurrent,
+                                                              bearer: relayBearer)
         // JOURNEY@1 (#2644): replies carry a whole Trip; the client caps them at 4.5 MB.
         lioJourney = LioJourneyClient.internalBeta(
             endpoint: endpoint, owner: .init(environment: configuration.environmentID, account: configuration.accountID),
@@ -921,6 +926,8 @@ private var developmentHostEnvironment: [String: String] {
     let lioTripHistory: LioTripHistoryClient
     let lioMemoryActions: LioMemoryActionsClient
     let lioMemoryConsent: LioMemoryConsentClient
+    /// #2790: the account's chat review consent (does nothing unless `G2CChatReviewConsentEnabled`).
+    let lioChatReviewConsent: LioChatReviewConsentClient
     /// #1723 PR-2: reads a chat plan's places before saving (does nothing unless `G2CChatTripPlacesEnabled`).
     let lioChatTripPlaces: LioChatTripPlaces
     let lioTranslationHistory: LioTranslationHistory
@@ -1022,6 +1029,7 @@ private var developmentHostEnvironment: [String: String] {
         lioTripHistory = LioTripHistoryClient(timeline: lioClient, recovery: recovery, scope: scope, lease: lease)
         lioMemoryActions = LioMemoryActionsClient(timeline: lioClient, recovery: recovery, scope: scope, lease: lease)
         lioMemoryConsent = LioMemoryConsentClient(timeline: lioClient)
+        lioChatReviewConsent = LioChatReviewConsentClient(timeline: lioClient)
         lioChatTripPlaces = .signed(lioClient)
         #endif
         let betaRead = configuration.endpoint.host == "api-beta.go2china.space"
@@ -1783,6 +1791,7 @@ private struct DevelopmentVerificationTransport: ClientTransport {
             try LioPassportCleanup.erase(in: captured[0])
             try LioLocationConsentCleanup.erase(in: captured[0])
             try LioConsentCleanup.erase(in: captured[0])
+            try LioChatReviewConsentCleanup.erase(in: captured[0])
             #endif
         case .tripPending:
             guard let url else { throw CleanupFailure.unavailable }
@@ -2108,6 +2117,7 @@ private func developmentCleanupHash(_ value: Data) -> String {
                 let reminders = LioAttractionReminderScope(account: scope.account.uuidString)
                 try LioAttractionReminderPurge.erase(reminderSnapshot, of: reminders, in: LioSystemReminderNotifications())
                 reminderSnapshot = reminderSnapshot?.withoutSightReminders(of: reminders)
+                LioAttractionReminderPurge.forgetServerRecords(account: scope.account.uuidString)
                 // A-8 (#2852): and the sight booking reminders set before #1922, which carry no account segment.
                 // Notifications on this phone only.
                 try LioAttractionReminderPurge.eraseLegacy(reminderSnapshot, in: LioSystemReminderNotifications())

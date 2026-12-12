@@ -7,6 +7,7 @@ from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 import json
 import unittest
+from unittest import mock
 
 from psycopg import Error as DatabaseError
 
@@ -148,6 +149,98 @@ class Load(unittest.TestCase):
         self.assertEqual((state.history, state.stretch), ((), None))
 
 
+
+def ref_of(row):
+    conversation, generation, sequence, mid, _, digest = row.value[:6]
+    return dict(conversation_id=conversation, generation=generation, sequence=sequence, message_id=mid, input_sha256=digest)
+
+
+class Refs(unittest.TestCase):
+    """#2687: `refs` gives the host the original references of exactly the earlier turns `load` handed over (the same
+    turns lio_context_given notes), for the Memory fence of every model call; None when there is no such record."""
+
+    def test_the_turns_handed_over_of_any_conversation_a_placeholder_included(self):
+        other = Row('m2', T0, 'In Chengdu now', conversation='c2', sequence=1)
+        stopped = Row('m3', T0 + timedelta(minutes=1), 'We eat halal')
+        kept = Row('m4', T0 + timedelta(minutes=2), 'Is it far?')
+        rows = chat(Row('m0', T0 - timedelta(days=2), 'erased'), Row('m1', T0 - timedelta(days=2), 'dropped by the mask'),
+                    other, stopped, kept)
+
+        def masker(database, scope, turns):
+            return tuple(replace(t, text='(placeholder)', reply=None) if t.message_id == 'm3' else t
+                         for t in turns if t.message_id != 'm1')
+        port = lio_state.HarnessState(FakeDatabase(rows, fenced={'m0'}), masker=masker)
+        state = port.load(ask('m9'))
+        self.assertIn('(placeholder)', [t.text for t in state.history])
+        self.assertEqual(sorted(port.refs(ask('m9')), key=lambda r: r['message_id']), [ref_of(other), ref_of(stopped), ref_of(kept)])
+
+    def test_a_placeholder_turn_is_a_reference_but_not_a_noted_original(self):
+        """R's review of #2966 (P2): the fence gets the placeholder turn's reference (stricter); the record does not
+        count its original as handed over, so a later reply that only saw the placeholder is not withheld for it."""
+        from cj_message import lio_context_given
+        stopped = Row('m3', T0, 'We eat halal', reply='Noted.')
+        kept = Row('m4', T0 + timedelta(minutes=1), 'Is it far?', reply='No.')
+
+        def masker(database, scope, turns):
+            return tuple(replace(t, text='(placeholder)', reply=None) if t.message_id == 'm3' else t for t in turns)
+        lio_context_given.forget('run-m9')
+        self.addCleanup(lio_context_given.forget, 'run-m9')
+        lio_context_given.begin('run-m9')
+        port = lio_state.HarnessState(FakeDatabase(chat(stopped, kept)), masker=masker)
+        port.load(ask('m9'))
+        self.assertEqual([r['message_id'] for r in port.refs(ask('m9'))], ['m3', 'm4'])
+        record = lio_context_given.parse_context(lio_context_given.take('run-m9', memory=False))
+        digest = lio_context_given.message_digest
+        self.assertEqual((record.originals, record.replies), (frozenset({digest('m4')}), frozenset({digest('m4')})))
+
+    def test_nothing_handed_over_is_an_empty_tuple(self):
+        rows = chat(Row('m1', T0 - timedelta(days=1), 'We eat halal'), Row('m2', T0, 'Is it far?'))
+        withheld = lio_state.HarnessState(FakeDatabase(rows, clear=False))
+        self.assertTrue(withheld.load(ask('m9')).stretch.withheld)
+        self.assertEqual(withheld.refs(ask('m9')), ())
+        alone = lio_state.HarnessState(FakeDatabase(chat()))
+        alone.load(ask('m9'))
+        self.assertEqual(alone.refs(ask('m9')), ())
+
+    def test_no_record_is_none_and_never_the_last_attempts(self):
+        port = lio_state.HarnessState(FakeDatabase(chat(Row('m1', T0, 'x'))))
+        self.assertIsNone(port.refs(ask('m9')))                       # never loaded
+        port.load(ask('m9'))
+        self.assertEqual(len(port.refs(ask('m9'))), 1)
+        # The same message again, and this time load finds no current message: the earlier record is gone.
+        port.database = FakeDatabase([Row('m1', T0, 'x')])
+        port.load(ask('m9'))
+        self.assertIsNone(port.refs(ask('m9')))
+        # A load that raises leaves no record either.
+        port.load(ask('m9'))
+        port.database = FakeDatabase(chat(Row('m1', T0, 'x')), fenced=DatabaseError('down'))
+        with self.assertRaises(DatabaseError):
+            port.load(ask('m9'))
+        self.assertIsNone(port.refs(ask('m9')))
+
+    def test_threads_of_other_scopes_may_share_one_state(self):
+        import threading
+        port = lio_state.HarnessState(FakeDatabase(chat(Row('m1', T0, 'x'))))
+        errors = []
+
+        def turns(index):
+            try:
+                for n in range(300):
+                    request = TurnRequest('run-%d-%d' % (index, n), 'scope-%d' % index, 'm9', 'q', 'en', date(2026, 12, 9))
+                    port.load(request)
+                    port.refs(request)
+                    port.commit(request, None)
+            except Exception as error:   # noqa: BLE001 - the test reports any
+                errors.append(error)
+        threads = [threading.Thread(target=turns, args=(i,)) for i in range(8)]
+        with mock.patch.object(lio_state, '_KEYS_KEPT', 16):
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join()
+        self.assertEqual(errors, [])
+
+
 class Mask(unittest.TestCase):
     def test_without_the_r_mask_a_stopped_memory_withholds_everything(self):
         rows = chat(Row('m1', T0 - timedelta(days=1), 'We eat halal'), Row('m2', T0, 'Is it far?'))
@@ -179,6 +272,62 @@ class Mask(unittest.TestCase):
                                        .replace('E12345678', '〔证件号已隐去〕')).load(ask('m9'))
         self.assertIn('〔卡号已隐去〕', state.earlier)
         self.assertEqual(state.history[0].text, 'passport 〔证件号已隐去〕')
+
+
+class ContextGiven(unittest.TestCase):
+    """P-3 follow-up (#2643): load notes the earlier originals and replies it hands the models (history and the by-day
+    summary), never the current message; a placeholder reply still counts (stricter); withheld notes nothing."""
+
+    def taken(self, port, mid='m9'):
+        from cj_message.lio_context_given import begin, forget, parse_context, take
+        forget('run-' + mid)  # other tests load the same RUN outside begin/take
+        begin('run-' + mid)
+        port.load(ask(mid))
+        return parse_context(take('run-' + mid, memory=False))
+
+    def test_history_and_the_by_day_summary_are_noted(self):
+        rows = chat(Row('m1', T0 - timedelta(days=2), 'Where is the Bund?', reply='On the river.'),
+                    Row('m2', T0, 'Is it far?', reply=None, status='failed'),
+                    Row('m3', T0, 'secret', erased=True))
+        record = self.taken(lio_state.HarnessState(FakeDatabase(rows)))
+        digest = lambda *ids: {sha256(i.encode()).hexdigest() for i in ids}
+        self.assertEqual((record.originals, record.replies, record.derived), (digest('m1', 'm2'), digest('m1'), False))
+
+    def test_a_masked_turn_is_not_noted_and_a_placeholder_reply_still_is(self):
+        rows = chat(Row('m1', T0 - timedelta(days=1), 'We eat halal'), Row('m2', T0, 'Is it far?', reply='No.'))
+        masker = lambda db, scope, turns: tuple(replace(t, reply='(hidden)') if t.message_id == 'm2' else t
+                                                for t in turns if t.message_id != 'm1')
+        record = self.taken(lio_state.HarnessState(FakeDatabase(rows, clear=False), masker=masker))
+        m2 = {sha256(b'm2').hexdigest()}
+        self.assertEqual((record.originals, record.replies), (m2, m2))
+
+    def test_withheld_notes_nothing_and_a_planning_context_is_derived(self):
+        rows = chat(Row('m1', T0, 'Plan Shanghai', context=dict(status='needs_city')))
+        withheld = self.taken(lio_state.HarnessState(FakeDatabase(rows, clear=False)))
+        self.assertEqual((withheld.originals, withheld.replies), (frozenset(), frozenset()))
+        self.assertTrue(self.taken(lio_state.HarnessState(FakeDatabase(rows))).derived)
+
+    def test_another_conversation_handed_to_the_models_gets_a_complete_record(self):
+        from cj_message.lio_context_given import begin, forget, take
+        rows = chat(Row('m1', T0, 'Here'), Row('b2', T0, 'There', conversation='c2', sequence=1))
+        forget('run-m9')
+        begin('run-m9')
+        lio_state.HarnessState(FakeDatabase(rows)).load(ask('m9'))
+        # #3016 停点 6 总控 1004 批准: complete (was false): read_mask weighs the whole account, so load no
+        # longer calls `fail`.
+        self.assertIn('"complete":true', take('run-m9', memory=False))
+        alone = self.taken(lio_state.HarnessState(FakeDatabase(chat(Row('m1', T0, 'Here')))))
+        self.assertEqual(alone.originals, {sha256(b'm1').hexdigest()})
+
+    def test_a_trip_its_changes_or_write_results_are_derived(self):
+        rows = chat(Row('m1', T0, 'Hi'))
+        plain = lio_state.HarnessState(FakeDatabase(rows), trip_snapshot=lambda scope, at: None,
+                                       trip_changes=lambda scope, since, locale: (), write_reader=lambda scope, runs: ())
+        self.assertFalse(self.taken(plain).derived)
+        for hooks in (dict(trip_snapshot=lambda scope, at: TripFile(saved=('Day 1: Bund',), version='3')),
+                      dict(trip_changes=lambda scope, since, locale: ('Day 2 moved',)),
+                      dict(write_reader=lambda scope, runs: (WriteStatus('trip_save', 'Day 1', 'done'),))):
+            self.assertTrue(self.taken(lio_state.HarnessState(FakeDatabase(rows), **hooks)).derived, hooks)
 
 
 class Snapshot(unittest.TestCase):
@@ -233,6 +382,31 @@ class Snapshot(unittest.TestCase):
         broken = chat(Row('m1', T0, 'x', context=dict(status='needs_city', city=dict(status='resolved', candidates=[]))))
         state = lio_state.HarnessState(FakeDatabase(broken)).load(ask('m9'))
         self.assertEqual((state.city, state.legacy_planning_open), (None, True))
+
+    def test_the_city_needs_its_source_handed_on_as_written(self):
+        """#2951: a stored context's city resolved from an erased original, or from one the mask made a placeholder, or
+        while everything earlier is withheld, is not handed on; resolved from a turn handed on as written, it is."""
+        resolved = dict(status='needs_details', resolved_city_source_message_id='m0',
+                        city=dict(status='resolved', candidates=[dict(name='上海市', adcode='310000')]))
+        rows = chat(Row('m0', T0, 'Shanghai please'), Row('m1', T0, 'three days', context=resolved))
+        self.assertEqual(lio_state.HarnessState(FakeDatabase(rows)).load(ask('m9')).city.adcode, '310000')
+        self.assertIsNone(lio_state.HarnessState(FakeDatabase(rows, fenced={'m0'})).load(ask('m9')).city)
+        placeholder = lambda database, scope, turns: tuple(
+            replace(t, text='(paused)') if t.message_id == 'm0' else t for t in turns)
+        self.assertIsNone(lio_state.HarnessState(FakeDatabase(rows), masker=placeholder).load(ask('m9')).city)
+        self.assertIsNone(lio_state.HarnessState(FakeDatabase(rows, clear=False)).load(ask('m9')).city)
+        # Without the field, the old chain's reading: the city fact's first source, else the context's own message.
+        by_fact = dict(resolved, facts=dict(city=dict(value='上海', sources=[dict(message_id='m0', quote='Shanghai')])))
+        del by_fact['resolved_city_source_message_id']
+        rows = chat(Row('m0', T0, 'Shanghai please'), Row('m1', T0, 'three days', context=by_fact))
+        self.assertIsNone(lio_state.HarnessState(FakeDatabase(rows, fenced={'m0'})).load(ask('m9')).city)
+        own = dict(resolved); del own['resolved_city_source_message_id']
+        rows = chat(Row('m0', T0, 'hello'), Row('m1', T0, 'Shanghai, three days', context=own))
+        self.assertEqual(lio_state.HarnessState(FakeDatabase(rows, fenced={'m0'})).load(ask('m9')).city.adcode, '310000')
+        # The context's own message as the source: its context is still read, but its text is a placeholder.
+        own_placeholder = lambda database, scope, turns: tuple(
+            replace(t, text='(paused)') if t.message_id == 'm1' else t for t in turns)
+        self.assertIsNone(lio_state.HarnessState(FakeDatabase(rows), masker=own_placeholder).load(ask('m9')).city)
 
 
 class Prefix(unittest.TestCase):

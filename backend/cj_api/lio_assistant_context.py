@@ -1,16 +1,11 @@
-"""Recent assistant replies in the answer context (W2-2, #1728).
+"""Visible Lio replies for the answer context: one reader and its Memory rule.
 
-The read-only answer path already gives the model the traveler's own recent
-originals. Follow-ups such as "the second one" or "make it shorter" also need
-what Lio said. With CJ_LIO_ASSISTANT_CONTEXT=1 the answer context interleaves
-the visible reply of the most recent completed RUNs, each cut to a bounded
-length, after the traveler message it answered.
-
-Only replies to originals already in the context are read, so the source
-references handed to the model-history fence stay exactly the same: a reply is
-derived from its own original message. A reply is data the model wrote; it is
-never a source for planning facts, saving or authority, and it is not added to
-the planning or intake paths.
+The answer context reads Lio's earlier replies only through the dialogue history
+(lio_dialogue_history, CJ_LIO_DIALOGUE_HISTORY). The old switch
+CJ_LIO_ASSISTANT_CONTEXT (W2-2, #1728), which added the last three replies cut
+to 400 characters, was replaced by it and retired in #2657 (batch 1, PR-B).
+What remains here is shared: the reply reader and the rule for when no reply
+may be used at all.
 
 A reply may repeat saved Memory that was injected into its RUN. The erasure
 fence only covers an item's source originals, so once this traveler has ever
@@ -21,21 +16,11 @@ counts. A read failure also adds no reply.
 """
 from hashlib import sha256
 import logging
-import os
 
 from psycopg import Error as DatabaseError
 
-ASSISTANT_TURNS = 3
 REPLY_CHARACTERS = 400
 ELLIPSIS = '…'
-
-
-def assistant_context_enabled():
-    """Server switch; off unless explicitly set to 1."""
-    value = os.environ.get('CJ_LIO_ASSISTANT_CONTEXT', '0')
-    if value not in ('0', '1'):
-        raise ValueError('explicit assistant context switch value required')
-    return value == '1'
 
 
 def shorten(text, limit=REPLY_CHARACTERS):
@@ -83,27 +68,3 @@ def visible_replies(database, binding, message_ids):
         replies[message_id] = replies.get(message_id, '') + value
     return replies
 
-
-def read_replies(database, binding, message_ids):
-    return visible_replies(database, binding, message_ids) or {}
-
-
-def interleave(history, texts, refs, replies, *, turns=ASSISTANT_TURNS):
-    """Prior traveler texts with the replies to the last few, then the current text.
-
-    history: messages before the traveler's turns (for example a Memory system
-    message); texts: prior originals oldest first plus the current text last;
-    refs: the source references of the prior originals, aligned with texts[:-1].
-    """
-    prior, current = texts[:-1], texts[-1]
-    if len(prior) != len(refs):
-        raise ValueError('aligned original references required')
-    recent = {ref['message_id'] for ref in refs[-turns:]} if turns else set()
-    messages = list(history)
-    for text, ref in zip(prior, refs):
-        messages.append(dict(role='user', content=text))
-        reply = replies.get(ref['message_id'])
-        if ref['message_id'] in recent and reply and reply.strip():
-            messages.append(dict(role='assistant', content=shorten(reply)))
-    messages.append(dict(role='user', content=current))
-    return messages

@@ -110,7 +110,10 @@ async function runJev(history: Turn[], message: string, settings: DecisionSettin
 }
 
 // ---------- Alibaba tongyi-intent-detect-v3 ----------
+const ALIYUN_DISABLED = true;
 async function runTongyi(history: Turn[], message: string): Promise<Decision> {
+  // 12-11 (JT): the lab no longer calls Aliyun. This direct fetch bypasses modelAllowed, so refuse here too.
+  if (ALIYUN_DISABLED) throw new Error('Lab 已停用阿里云（12-11 起），通义意图模型不再调用');
   const key = process.env.DASHSCOPE_API_KEY;
   if (!key) throw new Error('没有 DASHSCOPE_API_KEY');
   const model = 'dashscope/tongyi-intent-detect-v3';
@@ -177,8 +180,8 @@ export const CLASSIFIERS: ClassifierDef[] = [
   },
   {
     id: 'qwen-flash', name: '千问 3.8 Flash 当分类器', kind: 'llm', model: 'dashscope/qwen3.8-flash', vendor: 'dashscope',
-    note: '便宜的通用模型做分类，对照“小模型是不是一定要专用”',
-    ready: () => !!process.env.DASHSCOPE_API_KEY, run: llmClassifier('dashscope/qwen3.8-flash'),
+    note: '便宜的通用模型做分类，对照“小模型是不是一定要专用”。历史实验，12-11 起 Lab 不再调用阿里云。',
+    ready: () => false, run: llmClassifier('dashscope/qwen3.8-flash'),
   },
 ];
 

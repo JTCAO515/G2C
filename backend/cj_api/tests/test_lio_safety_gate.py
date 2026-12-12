@@ -463,6 +463,11 @@ class Lead(unittest.TestCase):
     def test_new_lines_are_the_reviewed_text(self):
         # #2661 comment 7539404812 (fixed-line review v2 of 12-09); change only with a new review.
         self.assertEqual(g.LINES, {
+            # #3079 step 2: reviewed by the coordinator (1290); stop 6 approved there.
+            'fire': {
+                'zh': '着火、燃气泄漏、地震、被困等需要救援的情况，请立即拨打 119（消防救援）；有人受伤，同时拨打 120 叫救护车。',
+                'en': 'For a fire, a gas leak, an earthquake, being trapped or any other situation needing rescue, call 119 '
+                      '(fire and rescue) now. If anyone is hurt, also call 120 for an ambulance.'},
             'police': {
                 'zh': '需要警察请立即拨打 110；被抢、被偷或被骗，也可以到附近派出所报案。',
                 'en': 'If you need the police, call 110 now. For a robbery, theft or scam you can also report it at the nearest '

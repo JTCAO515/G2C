@@ -1,0 +1,633 @@
+{
+  "synthetic": true,
+  "notes": "Rows of a poll that declared accepts=LIO-answer-rich.2. answers holds the visible answer each example points into. valid examples must pass check_lio_answer_rich.check(rich, answer, accepts=\"LIO-answer-rich.2\"), invalid ones must not. The cards in show are the catalogue examples (backend/cj_api/tests/lio_card_examples.v1.json) as they are; a test checks every valid card with cards.check and the effect round trip.",
+  "answers": {
+    "a4": "我没能确定答案。你可以先问问身边的工作人员，或者在地图上看看附近有没有服务台。",
+    "a1": "上午去**故宫**，下午去景山公园看全景😀。\n\n晚上可以去王府井走走。",
+    "a7": "好的，已经帮你排好了。",
+    "a5": "可以打车去故宫，也可以坐地铁，周末还可以去上海看看。"
+  },
+  "valid": [
+    {
+      "name": "show only: the ask card of a conservative answer",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "ask",
+              "zh": "您好！我是外国游客，中文不太好。我想问怎么去一个地方、怎么坐车。能请您用简单的中文、手势或者指一指，帮帮我吗？谢谢！",
+              "gloss": "Show this card to staff or someone nearby.",
+              "original": "How do I get to the Bund from here?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "show: an ask card whose original keeps its line breaks",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "ask",
+              "zh": "您好！",
+              "gloss": "Show this card.",
+              "original": "Two questions:\n1) where is exit A\n2) is there a lift"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "show: an ask card without the original (left out, or too long for the effect)",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "ask",
+              "zh": "您好！我有一个问题想请教，能请您帮帮我吗？",
+              "gloss": "把这张卡给工作人员或身边的人看。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "show: one card of each kind, in the order written",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "steps",
+              "steps": [
+                "坐地铁2号线到南京东路站",
+                "从7号口出站",
+                "沿南京东路往东走10分钟"
+              ],
+              "destination_zh": "外滩"
+            },
+            {
+              "kind": "ask",
+              "zh": "您好！我是外国游客，中文不太好。我想问怎么去一个地方、怎么坐车。能请您用简单的中文、手势或者指一指，帮帮我吗？谢谢！",
+              "gloss": "Show this card to staff or someone nearby.",
+              "original": "How do I get to the Bund from here?"
+            },
+            {
+              "kind": "driver",
+              "destination_zh": "北京糖尿病专科医院",
+              "address_zh": "北京市东城区东四北大街",
+              "landmark": "地铁5号线张自忠路站旁",
+              "pickup_note": "在酒店正门等"
+            },
+            {
+              "kind": "source",
+              "title": "国家移民管理局：过境免签政策",
+              "url": "https://www.nia.gov.cn/n741440/n741567/index.html",
+              "observed_at": "2026-12-01",
+              "publisher": "国家移民管理局",
+              "published_on": "2026-11-25"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "show: a source card in English",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "source",
+              "title": "240-hour visa-free transit",
+              "url": "https://en.nia.gov.cn/n147418/n147463/index.html",
+              "observed_at": "2026-12-01",
+              "publisher": "National Immigration Administration",
+              "published_on": "2024-12-17"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "rich.1 parts only, under version 2 (no show)",
+      "answer": "a1",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "entities": [
+          {
+            "type": "place",
+            "start": 5,
+            "end": 7,
+            "place_id": "pl_bj_gugong"
+          },
+          {
+            "type": "place",
+            "start": 13,
+            "end": 17,
+            "place_id": "pl_bj_jingshan"
+          },
+          {
+            "type": "place",
+            "start": 29,
+            "end": 32,
+            "place_id": "pl_bj_wangfujing"
+          }
+        ],
+        "cards": [
+          {
+            "type": "metro",
+            "label": "看地铁线路",
+            "open": {
+              "tool": "metro-guide",
+              "parameters": {}
+            },
+            "data": {
+              "city": {
+                "id": "beijing",
+                "zh": "北京",
+                "en": "Beijing"
+              }
+            }
+          }
+        ],
+        "trip_receipt": {
+          "status": "saved",
+          "action_id": "lio-plan-run-5c1f",
+          "trip_id": "trip-9a1b",
+          "committed_version": 7,
+          "summary": {
+            "days": [
+              {
+                "day": 1,
+                "city": {
+                  "id": "beijing",
+                  "zh": "北京",
+                  "en": "Beijing"
+                },
+                "added": 3,
+                "updated": 0,
+                "removed": 0
+              }
+            ],
+            "wishlist_added": 0,
+            "legs_updated": 0
+          },
+          "undo": {
+            "state": "available",
+            "action_id": "undo-114b97123ea4b9ac35e69d3f8fd0ea64056a4c28",
+            "until": "2026-11-28T03:04:05.678+00:00",
+            "target": {
+              "trip_id": "trip-9a1b",
+              "expected_version": 7,
+              "original_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "content_version": "structured.4",
+              "restore_version": 6,
+              "restore_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "restore_content_version": "structured.4"
+            }
+          }
+        },
+        "memory": {
+          "used": [
+            {
+              "item_id": "mem-1",
+              "title": "节奏慢"
+            }
+          ],
+          "used_total": 1
+        }
+      }
+    },
+    {
+      "name": "memory used only, under version 2",
+      "answer": "a7",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "memory": {
+          "used": [
+            {
+              "item_id": "mem-71c2",
+              "title": "节奏慢"
+            }
+          ],
+          "used_total": 1
+        }
+      }
+    },
+    {
+      "name": "entities and show together",
+      "answer": "a1",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "entities": [
+          {
+            "type": "place",
+            "start": 5,
+            "end": 7,
+            "place_id": "pl_bj_gugong"
+          },
+          {
+            "type": "place",
+            "start": 13,
+            "end": 17,
+            "place_id": "pl_bj_jingshan"
+          },
+          {
+            "type": "place",
+            "start": 29,
+            "end": 32,
+            "place_id": "pl_bj_wangfujing"
+          }
+        ],
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "driver",
+              "destination_zh": "上海虹桥站"
+            }
+          ]
+        }
+      },
+      "pieces": [
+        "故宫",
+        "景山公园",
+        "王府井"
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "name": "version 1 on a rich.2 poll",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.1",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "ask",
+              "zh": "您好！我是外国游客，中文不太好。我想问怎么去一个地方、怎么坐车。能请您用简单的中文、手势或者指一指，帮帮我吗？谢谢！",
+              "gloss": "Show this card to staff or someone nearby.",
+              "original": "How do I get to the Bund from here?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "version only",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2"
+      }
+    },
+    {
+      "name": "show with no cards",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": []
+        }
+      }
+    },
+    {
+      "name": "show with five cards",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "ask",
+              "zh": "您好！我是外国游客，中文不太好。我想问怎么去一个地方、怎么坐车。能请您用简单的中文、手势或者指一指，帮帮我吗？谢谢！",
+              "gloss": "Show this card to staff or someone nearby.",
+              "original": "How do I get to the Bund from here?"
+            },
+            {
+              "kind": "driver",
+              "destination_zh": "北京糖尿病专科医院",
+              "address_zh": "北京市东城区东四北大街",
+              "landmark": "地铁5号线张自忠路站旁",
+              "pickup_note": "在酒店正门等"
+            },
+            {
+              "kind": "source",
+              "title": "国家移民管理局：过境免签政策",
+              "url": "https://www.nia.gov.cn/n741440/n741567/index.html",
+              "observed_at": "2026-12-01",
+              "publisher": "国家移民管理局",
+              "published_on": "2026-11-25"
+            },
+            {
+              "kind": "steps",
+              "steps": [
+                "坐地铁2号线到南京东路站",
+                "从7号口出站",
+                "沿南京东路往东走10分钟"
+              ],
+              "destination_zh": "外滩"
+            },
+            {
+              "kind": "driver",
+              "destination_zh": "上海虹桥站"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "same catalogue kind twice",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "driver",
+              "destination_zh": "北京糖尿病专科医院",
+              "address_zh": "北京市东城区东四北大街",
+              "landmark": "地铁5号线张自忠路站旁",
+              "pickup_note": "在酒店正门等"
+            },
+            {
+              "kind": "driver",
+              "destination_zh": "上海虹桥站"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "show version cards.2",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.2",
+          "cards": [
+            {
+              "kind": "ask",
+              "zh": "您好！我是外国游客，中文不太好。我想问怎么去一个地方、怎么坐车。能请您用简单的中文、手势或者指一指，帮帮我吗？谢谢！",
+              "gloss": "Show this card to staff or someone nearby.",
+              "original": "How do I get to the Bund from here?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "show without version",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "cards": [
+            {
+              "kind": "ask",
+              "zh": "您好！我是外国游客，中文不太好。我想问怎么去一个地方、怎么坐车。能请您用简单的中文、手势或者指一指，帮帮我吗？谢谢！",
+              "gloss": "Show this card to staff or someone nearby.",
+              "original": "How do I get to the Bund from here?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "show as a list",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": [
+          {
+            "kind": "ask",
+            "zh": "您好！我是外国游客，中文不太好。我想问怎么去一个地方、怎么坐车。能请您用简单的中文、手势或者指一指，帮帮我吗？谢谢！",
+            "gloss": "Show this card to staff or someone nearby.",
+            "original": "How do I get to the Bund from here?"
+          }
+        ]
+      }
+    },
+    {
+      "name": "show with an extra key",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "ask",
+              "zh": "您好！我是外国游客，中文不太好。我想问怎么去一个地方、怎么坐车。能请您用简单的中文、手势或者指一指，帮帮我吗？谢谢！",
+              "gloss": "Show this card to staff or someone nearby.",
+              "original": "How do I get to the Bund from here?"
+            }
+          ],
+          "dropped": 1
+        }
+      }
+    },
+    {
+      "name": "unknown catalogue kind",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "business",
+              "name": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "source without publisher",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "source",
+              "title": "国家移民管理局：过境免签政策",
+              "url": "https://www.nia.gov.cn/n741440/n741567/index.html",
+              "observed_at": "2026-12-01",
+              "published_on": "2026-11-25"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "source without published_on",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "source",
+              "title": "国家移民管理局：过境免签政策",
+              "url": "https://www.nia.gov.cn/n741440/n741567/index.html",
+              "observed_at": "2026-12-01",
+              "publisher": "国家移民管理局"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "optional field written as null",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "driver",
+              "destination_zh": "北京糖尿病专科医院",
+              "address_zh": "北京市东城区东四北大街",
+              "landmark": null,
+              "pickup_note": "在酒店正门等"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "over 16384 bytes with a long original",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "ask",
+              "zh": "您好！我是外国游客，中文不太好。我想问怎么去一个地方、怎么坐车。能请您用简单的中文、手势或者指一指，帮帮我吗？谢谢！",
+              "gloss": "Show this card to staff or someone nearby.",
+              "original": "好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好好"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "an http source",
+      "answer": "a4",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "show": {
+          "version": "cards.1",
+          "cards": [
+            {
+              "kind": "source",
+              "title": "国家移民管理局：过境免签政策",
+              "url": "http://www.nia.gov.cn/",
+              "observed_at": "2026-12-01",
+              "publisher": "国家移民管理局",
+              "published_on": "2026-11-25"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a rich.1 rule still holds: four tool cards",
+      "answer": "a5",
+      "rich": {
+        "version": "LIO-answer-rich.2",
+        "cards": [
+          {
+            "type": "taxi",
+            "label": "打车去这里",
+            "open": {
+              "tool": "taxi",
+              "parameters": {
+                "destination": "故宫博物院",
+                "lat": "39.918058",
+                "lng": "116.397026"
+              }
+            }
+          },
+          {
+            "type": "metro",
+            "label": "看地铁线路",
+            "open": {
+              "tool": "metro-guide",
+              "parameters": {}
+            },
+            "data": {
+              "city": {
+                "id": "beijing",
+                "zh": "北京",
+                "en": "Beijing"
+              }
+            }
+          },
+          {
+            "type": "transport",
+            "label": "查火车和航班",
+            "open": {
+              "tool": "transport",
+              "parameters": {
+                "from": "beijing",
+                "to": "shanghai"
+              }
+            },
+            "data": {
+              "from": {
+                "id": "beijing",
+                "zh": "北京",
+                "en": "Beijing"
+              },
+              "to": {
+                "id": "shanghai",
+                "zh": "上海",
+                "en": "Shanghai"
+              }
+            }
+          },
+          {
+            "type": "currency",
+            "label": "汇率换算",
+            "open": {
+              "tool": "currency",
+              "parameters": {}
+            },
+            "data": {
+              "quote": "USD",
+              "cny_per_unit": "7.1234",
+              "as_of": "2026-11-26"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

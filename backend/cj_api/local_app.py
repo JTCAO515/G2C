@@ -225,7 +225,9 @@ class LocalDatabase:
         pass
 
     def _open_runtime_connection(self):
-        return psycopg.connect(**self.conninfo,autocommit=True)
+        # P-3 follow-up (#2643): the noting cursor marks a worker RUN that read Trip/draft/NEEDS rows (lio_context_given).
+        from cj_message.lio_context_given import instrument
+        return instrument(psycopg.connect(**self.conninfo,autocommit=True))
 
     def _open_dedicated_runtime_connection(self):
         return self._open_runtime_connection()
@@ -717,6 +719,11 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
                     # #2644 P4-e: the JOURNEY@1 App routes, registered only while CJ_JOURNEY is on.
                     from .journey_routes import register_journey_routes
                     register_journey_routes(app,database,exploration_checker,confirmation_signer)
+            # #2790: the account's separate consent to having its chats read to improve Lio. Not tied to memory: no
+            # route reads it, only the account itself and the sample export.
+            from .lio_chat_review_consent import ConsentStore as ChatReviewConsentStore
+            from .lio_chat_review_consent import register_lio_chat_review_consent_routes
+            register_lio_chat_review_consent_routes(app, lio_boundary, ChatReviewConsentStore(database))
             if memory_cards is not None:
                 from .lio_memory_consent import register_lio_memory_consent_routes
                 from .lio_memory_routes import register_lio_memory_routes

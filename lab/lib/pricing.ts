@@ -40,8 +40,9 @@ export const PRICES: Record<string, Price> = {
   'zhipu/glm-5.3': { input: 8, output: 28, cached: 2, source: '多家第三方报道一致（智谱 8 月 21 日公布）', checked: '2026-12-02', estimate: true },
   'zhipu/glm-5.3-flash': { input: usd(0.15), output: usd(0.5), cached: usd(0.03), source: '第三方报道的 Z.ai 美元价', checked: '2026-12-02', estimate: true },
   'anthropic/claude-opus-5-5': { input: usd(4), output: usd(20), cached: usd(0.2), source: 'Anthropic 官方模型表（Opus 5.5：输入 4、输出 20、缓存读 0.2 美元/百万）', checked: '2026-12-07', note: '思考 token 按输出计费' },
+  'anthropic/claude-sonnet-5-5': { input: usd(2), output: usd(10), cached: usd(0.1), source: 'Anthropic 官方模型表（Sonnet 5.5：输入 2、输出 10、缓存读 0.1 美元/百万）', checked: '2026-12-10', note: '思考 token 按输出计费' },
   'openai/gpt-6.2-astra': { input: usd(8), output: usd(40), cached: usd(0.4), source: 'https://developers.openai.com/api/docs/models/gpt-6.2-astra', checked: '2026-12-03' },
-  'openai/gpt-6.2-sol': { input: usd(2), output: usd(10), cached: usd(0.1), source: '第三方汇总（OpenAI 官网未核对）', checked: '2026-12-02', estimate: true },
+  'openai/gpt-6.2-sol': { input: usd(2), output: usd(10), cached: usd(0.1), source: 'https://developers.openai.com/api/docs/models/gpt-6.2-sol', checked: '2026-12-10' },
   'google/gemini-4-carbon': { input: usd(2), output: usd(10), source: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/', checked: '2026-12-03', note: '官方公布起步刊例，缓存折扣未单列' },
   'google/gemini-4-argon': {
     input: usd(4), output: usd(20), cached: usd(0.2), source: '第三方汇总（12 月 1 日起的标准价）', checked: '2026-12-02', estimate: true,

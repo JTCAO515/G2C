@@ -111,6 +111,9 @@ class WriteResult:
     proposal_ref: str | None = None
     detail: dict = field(default_factory=dict)
     needs_version: int | None = None
+    # F5-b (#2737): the feasibility check of a proposal's new Trip content (:func:`plan_feasibility`); None when
+    # the proposal leaves the Trip as it is (wishes, facts, title only). Lio-side only: not on the App wire.
+    feasibility: dict | None = None
 
     @property
     def summary(self):
@@ -146,9 +149,76 @@ def _sha(value):
     return sha256(value).hexdigest()
 
 
+def _op_places(ops):
+    """Packed places written in a stored op list: op places, create_trip items and lodging recommendations."""
+    out = set()
+    for op in ops if type(ops) is list else ():
+        if type(op) is not dict:
+            continue
+        values = [op] + [i for i in op.get('items') or () if op.get('op') == 'create_trip' and type(i) is dict]
+        lodging = op.get('lodging') if op.get('op') == 'create_trip' else None
+        if type(lodging) is dict:
+            values += [h for h in lodging.get('recommendations') or () if type(h) is dict]
+        out.update(packed(v['place']) for v in values if type(v.get('place')) is dict)
+    return frozenset(out)
+
+
 def _now(cur):
     cur.execute('SELECT EXTRACT(EPOCH FROM clock_timestamp())')
     return float(cur.fetchone()[0])
+
+
+def _beijing_date(cur):
+    """Today in Beijing (UTC+8, no daylight saving) by the database clock."""
+    cur.execute("SELECT (clock_timestamp() AT TIME ZONE 'Asia/Shanghai')::date")
+    return cur.fetchone()[0]
+
+
+# Diff kinds that never touch the Trip content, and kinds whose effect is the whole Trip (dates, day numbers).
+_NO_TRIP_KINDS = frozenset(('wish_add', 'wish_remove', 'set_fact', 'fixed_item_upsert', 'fixed_item_remove',
+                            'rename_trip'))
+_WHOLE_TRIP_KINDS = frozenset(('add_day', 'remove_day', 'set_dates'))
+
+
+def check_scope(diff):
+    """``(days, items)`` to re-check after ``diff`` (cj_feasibility ``check_plan`` scope): the items it touched and
+    the days they left or joined, so each new neighbour pair is checked. ``(None, None)``: the whole Trip (a day
+    added or removed, new dates). ``(set(), set())``: nothing in the Trip content changed."""
+    days, items = set(), set()
+    for entry in diff:
+        kind = entry.get('kind')
+        if kind in _NO_TRIP_KINDS:
+            continue
+        if kind in _WHOLE_TRIP_KINDS:
+            return None, None
+        if kind != 'remove_item' and type(entry.get('item')) is str and kind != 'wish_to_day':
+            items.add(entry['item'])
+        for side in ('before', 'after'):
+            where = entry.get(side)
+            if type(where) is dict and type(where.get('day')) is int:
+                days.add(where['day'])
+    return days, items
+
+
+def plan_feasibility(document, diff, *, today, facts=None, whole=False):
+    """F5-b (#2737): run cj_feasibility ``check_plan`` on a proposal's new Trip content, scoped by ``diff``
+    (:func:`check_scope`; ``whole``: a new Trip, check all of it), and write the traveler's notes by code (zh and
+    en templates of ``plan_check_text``). A conflict is reported, never a refusal: the traveler decides. Returns
+    None when nothing in the Trip content changed, ``{state: 'checked', findings, fact_keys, notes: {zh, en}}``,
+    or ``{state: 'unchecked', error}`` when the check itself failed (the proposal is kept either way).
+    """
+    from cj_feasibility.plan_check import check_plan
+    from cj_feasibility.plan_check_text import traveler_lines
+    days, items = (None, None) if whole else check_scope(diff)
+    if days is not None and not days and not items:
+        return None
+    try:
+        result = check_plan(document, today=today, facts=facts, days=frozenset(days or ()) or None,
+                            items=frozenset(items or ()) or None)
+        notes = dict(zh=traveler_lines(result, document, 'zh'), en=traveler_lines(result, document, 'en'))
+    except Exception as error:   # the proposal still stands; the traveler is told it was not checked
+        return dict(state='unchecked', error=type(error).__name__)
+    return dict(state='checked', findings=result.findings, fact_keys=result.fact_keys, notes=notes)
 
 
 def _optional_text(value, limit, index, name):
@@ -166,7 +236,8 @@ def _optional_text(value, limit, index, name):
 class JourneyOps:
     """Operation writes for one Trip scope; ``store`` is the :class:`cj_trip.journey.JourneyStore`."""
 
-    def __init__(self, store, *, key, verify_place=None, lifetime_seconds=LIFETIME_SECONDS, needs_scope=None):
+    def __init__(self, store, *, key, verify_place=None, lifetime_seconds=LIFETIME_SECONDS, needs_scope=None,
+                 plan_facts=None):
         if type(key) is not bytes or len(key) < 32:
             raise ValueError('dedicated confirmation key required')
         if type(lifetime_seconds) is not int or not 1 <= lifetime_seconds <= 600:
@@ -179,6 +250,9 @@ class JourneyOps:
         if needs_scope is not None and (type(needs_scope) is not str or not needs_scope):
             raise ValueError('NEEDS scope string required')
         self.needs_scope = needs_scope
+        # F5-b: ``(topic, subject) -> FactValues | None`` for the feasibility check (F-1 cards, wired by the
+        # caller); None: every fact-based check of a proposal is "not verified".
+        self.plan_facts = plan_facts
         self._fenced = threading.local()   # the cursor holding the NEEDS fence, per thread
 
     # ================================================================== public actions
@@ -230,8 +304,8 @@ class JourneyOps:
         if type(n) is not int or n < 1 or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,100}', str(run_id)):
             raise ValueError('run id and a positive call number required')
         with self.repository.transaction() as cur:
-            cur.execute('SELECT proposal_id,ops_sha256,diff,journey_id,created_at FROM cj_trip_ops_proposal '
-                        'WHERE scope=%s AND lio_action_id=%s', (self.scope, action_id))
+            cur.execute('SELECT proposal_id,ops_sha256,diff,journey_id,created_at,trip_id,base_version '
+                        'FROM cj_trip_ops_proposal WHERE scope=%s AND lio_action_id=%s', (self.scope, action_id))
             row = cur.fetchone()
             journey = self.store.active_in(cur) if row is None else self.store.journey_in(cur, row[3])
             if journey is None:
@@ -245,7 +319,9 @@ class JourneyOps:
             if row is not None:
                 if row[1] != _sha(ops_bytes):
                     return WriteResult(action_id, 'not_saved', 'id_reused')
-                return WriteResult(action_id, 'proposed', diff=tuple(json.loads(bytes(row[2]))), proposal_ref=row[0])
+                diff = tuple(json.loads(bytes(row[2])))
+                return WriteResult(action_id, 'proposed', diff=diff, proposal_ref=row[0],
+                                   feasibility=self._replayed_feasibility(cur, journey, row, resolved, diff, action_id))
             try:
                 trip, document = self._trip(cur, journey)
                 plan = self._plan(cur, journey, document, resolved, action_id=action_id)
@@ -260,7 +336,33 @@ class JourneyOps:
                          packed(plan.diff),
                          message_scope, str(run_id), action_id, 'pending'))
             self.store.touch_in(cur, journey.journey_id)
-            return WriteResult(action_id, 'proposed', diff=tuple(plan.diff), proposal_ref=proposal_id)
+            return WriteResult(action_id, 'proposed', diff=tuple(plan.diff), proposal_ref=proposal_id,
+                               feasibility=self._feasibility(cur, document, plan.document, plan.diff))
+
+    def _feasibility(self, cur, before, after, diff):
+        """F5-b: check the proposal's new Trip content (``after``) on what it changed; None when it changes none."""
+        if after is None:
+            return None
+        return plan_feasibility(after, diff, today=_beijing_date(cur), facts=self.plan_facts, whole=before is None)
+
+    def _replayed_feasibility(self, cur, journey, row, resolved, diff, action_id):
+        """A retried proposal gets the same check: its ops planned again on the Trip version it was based on (the
+        engine is seeded by the action id, so the content is the stored proposal's). Unchecked when that
+        version or the plan is no longer available (e.g. a wish it moved has since gone)."""
+        if not any(entry.get('kind') not in _NO_TRIP_KINDS for entry in diff):
+            return None
+        trip_id, base_version = row[5], row[6]
+        base = None
+        if base_version:
+            content = self._content_at(cur, trip_id, base_version)
+            if content is None:
+                return dict(state='unchecked')
+            base = json.loads(content)
+        try:
+            plan = self._plan(cur, journey, base, resolved, action_id=action_id)
+        except Refused:
+            return dict(state='unchecked')
+        return self._feasibility(cur, base, plan.document, plan.diff)
 
     @_app_write
     def undo(self, request):
@@ -669,18 +771,20 @@ class JourneyOps:
             raise Refused('stale')
         ops = [proposal['ops'][k] for k in chosen]
         try:
-            plan = self._plan(cur, journey, document, ops, action_id=proposal['lio_action_id'], indices=chosen)
+            plan = self._plan(cur, journey, document, ops, action_id=proposal['lio_action_id'], indices=chosen,
+                              held=_op_places(proposal['ops']))
         except Refused as refused:
             raise Refused('stale', None if refused.index is None else chosen[refused.index], refused.reason) from None
         plan.diff = [dict(entry, op=chosen[entry['op']]) for entry in plan.diff]
         return plan
 
-    def _plan(self, cur, journey, document, ops, *, action_id, indices=None):
+    def _plan(self, cur, journey, document, ops, *, action_id, indices=None, held=frozenset()):
         """Apply ``ops`` by code: Trip ops through the engine (one atomic call), wishes here. Refused on error."""
         if type(ops) is not list or not 1 <= len(ops) <= MAX_OPS:
             raise Refused('invalid', None, f'1..{MAX_OPS} ops required')
         plan = _Plan()
         present = {wish.wish_id: wish for wish in self._wishes(cur, journey)}
+        verify = self._place_verifier(present, document, held)
         engine, origin_of = [], []   # engine ops and the request index of each
         wish_entries = []
         for index, op in enumerate(ops):
@@ -694,7 +798,7 @@ class JourneyOps:
                 if index != 0 or document is not None or journey.trip_id is not None:
                     raise Refused('invalid', index, 'create_trip only first, and only before the journey has a Trip')
                 try:
-                    created = create_document(op, verify_place=self.verify_place)
+                    created = create_document(op, verify_place=verify)
                 except OpRejected as error:
                     raise Refused(_REASONS[error.code], index, error.detail) from None
                 document = created.document
@@ -709,7 +813,7 @@ class JourneyOps:
                     raise Refused('invalid', index, 'text')
                 place = op.get('place')
                 if place is not None:
-                    place = self._wish_place(place, index)
+                    place = self._wish_place(place, index, verify)
                 # Same wish id whether the op is accepted alone or with the others: the proposal's op index.
                 origin_index = indices[index] if indices is not None else index
                 wish_id = 'w-' + _sha(f'{self.scope}\x00{action_id}\x00{origin_index}'.encode())[:32]
@@ -755,7 +859,7 @@ class JourneyOps:
             origin_of.append(index)
         if engine:
             try:
-                applied = apply_ops(document, engine, verify_place=self.verify_place, seed=action_id)
+                applied = apply_ops(document, engine, verify_place=verify, seed=action_id)
             except OpRejected as error:
                 index = None if error.index is None else origin_of[error.index]
                 raise Refused(_REASONS[error.code], index, error.detail) from None
@@ -850,13 +954,29 @@ class JourneyOps:
         if len(compact(plan.needs_fields)) > NEEDS_RECORD_LIMIT:
             raise Refused('too_large', None, 'trip facts too large')
 
-    def _wish_place(self, place, index):
+    def _place_verifier(self, wishes, document, held=frozenset()):
+        """``verify_place`` for one plan. A place the journey already holds (a wish's place, a Trip item's place)
+        passes as it is, byte for byte: it came in through this check, or through the Trip's own validated sources
+        (an adopted or legacy-pipeline Trip, checked by ``structured_v4`` when it was saved). So does a place of the
+        stored proposal being confirmed or accepted (``held``: verified by Lio's verifier when it was proposed, the
+        ops bound by ``ops_sha256``), so the traveler's App, which has no provider records, can accept it. Any
+        other place that claims provenance must pass the caller's ``verify_place`` (Lio: the run's own provider
+        observations, :func:`journey_places.observed_place_verifier`) with exactly ``True``."""
+        held = set(held) | {packed(wish.place) for wish in wishes.values() if wish.place is not None}
+        if document is not None:
+            held.update(packed(item['place']) for item in document['items'] if type(item.get('place')) is dict)
+
+        def verify(place):
+            return packed(place) in held or (self.verify_place is not None and self.verify_place(place) is True)
+        return verify
+
+    def _wish_place(self, place, index, verify):
         try:
             structured_v4._place(place)
         except (FieldRejected, SourceRejected, ValueError, KeyError, TypeError):
             raise Refused('place', index, 'exact rich place required') from None
         claims = place['state'] == 'matched' or place.get('source') is not None or place.get('name_en_source') is not None
-        if claims and (self.verify_place is None or not self.verify_place(json.loads(packed(place)))):
+        if claims and not verify(json.loads(packed(place))):
             raise Refused('place', index, 'place provenance needs verification')
         return json.loads(packed(place))
 

@@ -409,6 +409,59 @@ policy 覆盖的主体在 canonical MESSAGE resolver 建行/入队前保持不�
 真实 withdraw/stop-use/物理清理如超出旧授权演练范围，仍先按 #495 取得具体授权。
 实际已验范围与尚未运行的 worker/正式 Trip/真实用户部分记录在 #586/#30，不能据配置或私有 PG 提升。
 
+## 读对话同意：邮件撤回（#2806）
+
+隐私政策 1.3 第 8 节：不方便在 App 内撤回「为改进服务阅读对话」同意的人，可以发邮件到 hello@go2china.space。
+同意记录在 `cj_lio_chat_review_consent`（0070，只追加）。运行时角色只能写已登录账号自己的行，
+所以邮件撤回只走经审查的工具 `deploy/release-tools/chat-review-withdraw.py`，不手写 SQL。
+**开始读对话之前，这个工具必须已经合并并可用。**
+
+1. 核对账号：回信请对方提供邀请码（长码、G2C@NN 或 CJ_Tester@NN），不能只凭邮箱地址。
+   邀请码账号干跑前，先把来信邮箱和这个邀请码的发放记录对上：短码 `G2C@NN` 只有两位，输错一位很可能正好是另一个真实账号，
+   这时工具报 `account_known=true`，照做就会撤回别人的同意。对不上就回信请对方再核对，不要干跑。
+   正式登录账号没有邀请码，按下面两种情况处理：
+   - 用邮箱登录的账号（#2816）：先确认来信地址就是对方登录用的邮箱，再用 `--email`，从 stdin 读入这个邮箱，
+     其余步骤与邀请码相同。邮箱先在本机规范化，然后只放在经 ssh stdin 送到香港的程序里，不出现在任何命令行，也不打印。
+     香港主机上用 worker.env（10001 0600）里的身份密钥算出摘要后，邮箱和密钥都丢弃，只把摘要交给数据库工具。
+     工具只查 provider 为 'email' 的身份。只要找到账号，输出里的 `scope_digest` 就是账号 scope 摘要的前 12 位，
+     账号没有同意记录时也一样；找不到账号时为 null。
+     `has_provider_identity` 为 true，表示这个账号同时有 Apple 或 Google 身份：要么是用 Apple、Google 登录时带了
+     已验证邮箱，要么是先用邮箱注册、后来通过链接码绑定了 Apple 或 Google。两种情况都有 email 身份，所以能找到。
+     撤回照常进行（只追加一行撤回，方向安全），并把结果报总控。
+   - Apple、Google 登录、没有 email 身份的账号：凭邮箱对不上是哪个账号。Apple、Google 账号目前一律排除在读取范围外
+     （总控 reminders 423，E1 的抽取条件），收到这类邮件请报总控，不要猜。
+2. 先干跑（默认，什么都不写）。邀请码不要写进命令行、执行单或聊天：把它放进 0600 的文件，用重定向输入，
+   或者从剪贴板 `pbpaste |` 输入：
+   `G2C_RELEASE_WORKTREE=<干净的发布源检出> deploy/release-tools/rel.sh chat-review-withdraw.py < <0600 文件>`
+   rel.sh 会在发布源检出里设置 `PYTHONPATH=.:scripts:backend`，包装脚本从这里导入 `invitation_subject` 和 `scope_for`，
+   在本机把邀请码换算成 scope 的 sha256；ssh 命令行上只有这个摘要。
+   输出一行 JSON，`outcome` 为下列之一：
+   - `would_withdraw`；
+   - `already_withdrawn`；
+   - `no_record`：要同时看 `account_known`。
+     - `account_known` 为 false：码（`--email` 时是邮箱）输错了、账号已注销，或者对方从没用过 App、从没登录过
+       （没有账号记录）。先回信请对方核对邀请码或登录邮箱，不要回「没有记录」。
+       - 邀请码：对方确认无误的，按「从未同意，无需处理」回复，没用过 App 的人不可能同意过。
+       - `--email`：对方确认邮箱无误也**不要**说「从未同意」，对方可能用 Apple 隐藏邮箱或别的登录方式用过 App。
+         回复：「找不到用这个邮箱登录的账号；如果你用的是 Apple 隐藏邮箱或其他登录方式，请在 App 内撤回」。
+     - `account_known` 为 true：账号在，但从没做过选择（没有同意记录），按「从未同意，无需处理」回复。`--email` 时
+       输出里仍有 `scope_digest`，可以写进执行单备查。极少数情况下是竞态：工具找到账号后、加锁前账号被删了。
+       再干跑一次，结果会变成 `account_known` 为 false。
+   JSON 里另有计数和摘要前 12 位。
+3. 写之前报总控批准。执行单里不写邀请码或邮箱，只写干跑输出的摘要前 12 位，以及码文件（`--email` 时是邮箱文件）放在哪里。
+   由 C9 按执行单执行，同一条命令加 `--apply`。码文件或邮箱文件（0600）由 C9 在 `--apply` 读回成功、回信发出之后删除；
+   不执行的（对不上、从未同意）在回信后由准备执行单的人删除。码文件不进任何仓库或共享笔记：
+   - 追加一行 `withdrawn`，字段和 App 自己写的撤回行相同；seq 取下一个号，文案版本沿用最后一行的版本；
+   - 同一事务内读回一次，提交后另开连接再读回一次；
+   - 只有 `readback_ok` 为 true 才算完成；
+   - 最后一行已经是 `withdrawn` 的，输出 `already_withdrawn`，不再写。
+   任何失败（包括超时）之后，先干跑看清状态，再决定是否重跑。
+4. 回信告知对方：从下一次抽取起不再读取；之前已经导出的副本按第 7 节到期删除。
+
+手里没有邀请码、只有 scope 摘要时，加 `--scope-digest`，从 stdin 读入 64 位十六进制摘要。
+表还没迁移（0070 未上线）时，工具报 `chat_review_table_missing`，不会建表。operator 角色没有这张表的 INSERT
+权限时，干跑阶段就会报 `operator_cannot_insert`（香港的 operator 是 initdb 超级用户，正常不会出现）。
+
 ## 可选的 typed Memory worker 准备
 
 worker 的原 `worker.env`（UID10001、0600）可单独配置
