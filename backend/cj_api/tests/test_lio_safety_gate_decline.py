@@ -332,3 +332,56 @@ class AdjacentExpiry(unittest.TestCase):
         # A separate, already valid card retains its label, and the wider ID still covers both month digits.
         for shape, label in ((self.card, '〔卡号已隐去〕'), (' '.join(self.parts), '〔证件号已隐去〕')):
             self.assertTrue(id_mask(shape + ' 06/29到期') == label + '/29到期')
+
+
+@patch.dict(os.environ, {switch.PII_MASK: '1'})
+class OverlappingExpiry(unittest.TestCase):
+    @staticmethod
+    def synthetic(seed, length=16):
+        from cj_api.lio_memory_quote import _luhn
+        prefix = '4' + str(seed).zfill(length - 2)
+        return next(prefix + str(i) for i in range(10) if _luhn(prefix + str(i)))
+
+    def test_separate_front_and_attached_month_in_current_and_both_history_roles(self):
+        from cj_api.lio_memory_quote import _id_card
+        from test_lio_harness_host import Legacy, Worker, run
+        dual = self.synthetic(65, 18)
+        self.assertTrue(_id_card(dual))
+        for value, label in ((self.synthetic(311), '〔卡号已隐去〕'), (dual, '〔证件号已隐去〕')):
+            grouped = ' '.join(value[i:i + 5] for i in range(0, len(value), 5))
+            for front, suffix in (('23 ', ' 12/29到期'), ('', '12/2029到期'), ('23 ', '2/29'), ('', '２/２９。')):
+                with self.subTest(length=len(value), front=bool(front), suffix=suffix):
+                    text = '卡号 ' + front + grouped + suffix
+                    expected = '卡号 ' + front + label + suffix
+                    worker = Worker(['ok'])
+                    run(text, worker, Legacy(texts=[text]), replies={'m-0': text}, mask=id_mask)
+                    self.assertEqual(len(worker.operations), 1)
+                    messages = worker.operations[0][2].messages
+                    self.assertEqual(len(messages[:3]), 3)
+                    for position, message in enumerate(messages[:3]):
+                        self.assertTrue(message['content'] == expected, f'message {position}')
+                    self.assertTrue(id_mask(expected) == expected)
+                    with patch.dict(os.environ, {switch.PII_MASK: '0'}):
+                        self.assertTrue(id_mask(text) == text)
+
+    def test_only_independently_verified_overlap_can_cover_part_of_the_month(self):
+        from cj_api.lio_memory_quote import _id_card, _luhn
+        value = self.synthetic(6)
+        self.assertTrue(_luhn(value + '1'))
+        self.assertFalse(_id_card(value + '12'))
+        self.assertTrue(id_mask(value + '12/29') == '〔卡号已隐去〕2/29')
+        wider = self.synthetic(65)
+        self.assertTrue(_id_card(wider + '12'))
+        self.assertTrue(id_mask(wider + '12/29') == '〔证件号已隐去〕/29')
+        # A label visible before the change stays visible. A previously masked passport stays covered.
+        self.assertTrue(id_mask('is ' + wider[:7] + ' ' + wider[7:] + '12/29') == 'is 〔证件号已隐去〕/29')
+        card = self.synthetic(311)
+        self.assertTrue(id_mask('AB' + card[:7] + ' ' + card[7:] + '12/29') == '〔证件号已隐去〕12/29')
+
+    def test_no_interior_start_or_arbitrary_cut_and_no_change_to_ordinary_text(self):
+        card = self.synthetic(311)
+        invalid = card[:-1] + '0'
+        for text in ('87654321' + card + '12/29', card + '12/290到期', card + '12/20291',
+                     invalid + '12/29', '预算 500 1000 2000 3000 4000 12/29', '房间 302 305 1208 12/29',
+                     '2026-12-13 12/29', '电话 +86 138 0013 8000 12/29', '9' * 10000 + '/29'):
+            self.assertTrue(id_mask(text) == text)
