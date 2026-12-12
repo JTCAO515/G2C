@@ -1,6 +1,7 @@
 """#3012: run the actual capture budget, guard, command worker and timeline filter over a local store double."""
 from contextlib import nullcontext
 from datetime import datetime, timezone
+from types import SimpleNamespace
 
 import pytest
 
@@ -10,6 +11,7 @@ from cj_memory.runtime import RuntimeMemory, Selection
 from cj_message.lio_context import display_answer
 from cj_message.lio_context_given import parse_context
 from cj_message.lio_memory_commands import REPLIES
+from cj_message.lio_plan_memory import answer_guarded
 from cj_run.core import Binding
 from test_worker_memory_commands import ON, run
 
@@ -106,3 +108,16 @@ def test_unreadable_envelope_is_not_empty(caplog):
     captured = capture(())
     captured.payload = b'{bad json'
     assert answer(captured, 'en', caplog, 'unreadable') == REPLIES['list', 'unreadable']['en']
+
+
+@pytest.mark.parametrize('payload', [b'{}', b'{"items":{}}', b'{"items":[null]}', b'{"items":[{"text":42}]}'])
+def test_damaged_payload_is_unavailable_for_both_answers_and_commands(payload, caplog, monkeypatch):
+    monkeypatch.setenv('CJ_LIO_MEMORY_STATUS', 'on')
+    monkeypatch.setenv('CJ_LIO_MEMORY_GUARD', 'on')
+    monkeypatch.setenv('CJ_LIO_MEMORY_CONSENT_REQUIRED', '0')
+    captured = capture((HOTEL,))
+    captured.payload = payload
+    messages, given, status = answer_guarded(SimpleNamespace(memory_run=captured), BINDING, captured.messages('q'))
+    assert (messages, given, status) == ([dict(role='user', content='q')], False, 'unavailable')
+    for locale in QUESTIONS:
+        assert answer(captured, locale, caplog, 'unreadable') == REPLIES['list', 'unreadable'][locale]

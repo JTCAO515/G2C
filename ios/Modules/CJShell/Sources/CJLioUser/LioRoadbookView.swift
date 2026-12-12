@@ -14,6 +14,8 @@ struct LioRoadbookLibraryView: View {
     var canvasUse: LioTemplateCanvasUse? = nil
     var fromOfflineAndExport = false
     @State private var kept: [LioRoadbook] = []
+    @State private var readFailed = false
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.lioRoadbookEnricher) private var injectedEnricher
 
@@ -34,13 +36,24 @@ struct LioRoadbookLibraryView: View {
     private var books: [LioRoadbook] { LioRoadbook.library(kept: kept, candidates: candidates, language: language) }
 
     var body: some View {
+        if store?.isCurrent() == false {
+            Text(language.text("Roadbooks unavailable for this session.", "当前会话无法查看路书。"))
+        } else {
+            content
+        }
+    }
+
+    private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
-                Text(language.text("Take your trip day by day, even offline. Export it as a PDF to print or share.",
-                                   "按天带着走的旅行手册，离线也能看，可导出 PDF 打印或分享。"))
+                Text(language.text("Only marked roadbooks are saved on this phone. Exporting a PDF doesn’t save an offline copy in the app.",
+                                   "带有离线保存标记的路书已存到本机。导出 PDF 不会在 App 内保存离线路书。"))
                     .foregroundStyle(LioTheme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
-                if books.isEmpty {
+                if readFailed {
+                    Label(language.text("Some offline copies couldn’t be read.", "部分本机路书暂时打不开。"),
+                          systemImage: "exclamationmark.triangle")
+                } else if books.isEmpty {
                     Text(language.text("No roadbooks yet. Ask Lio to plan a trip in Chat, then make a roadbook from it.",
                                        "还没有路书。先在聊天里让 Lio 规划行程，再生成路书。"))
                         .padding(LioTheme.Spacing.md)
@@ -74,9 +87,14 @@ struct LioRoadbookLibraryView: View {
         .navigationBarTitleDisplayMode(.inline)
         .tint(LioTheme.vermilion)
         .onAppear(perform: reload)
+        .onChange(of: scenePhase) { _, phase in if phase == .active { reload() } }
     }
 
-    private func reload() { kept = store?.load() ?? [] }
+    private func reload() {
+        let copies = LioRoadbookCopies(store: store)
+        kept = copies.books
+        readFailed = copies.failure != nil
+    }
 
     /// #2696: the R1 library (Ask Lio background, covers on every card). Off, the page is as before.
     private var redesigned: Bool { LioRedesignFlags.current[.tripHome] }
@@ -171,7 +189,10 @@ struct LioRoadbookView: View {
     var onChange: () -> Void = {}
     @Environment(LioRouter.self) private var router: LioRouter?
     @State private var selectedDay: Int?
+    // The existing fill task observes saves made while it is in flight.
     @State private var kept = false
+    @State private var offline = LioRoadbookOffline.preview
+    @Environment(\.scenePhase) private var scenePhase
     @State private var notice: String?
     @State private var exporting = false
     @State private var shared: SharedFile?
@@ -210,9 +231,22 @@ struct LioRoadbookView: View {
     }
 
     var body: some View {
+        if store?.isCurrent() == false {
+            Text(language.text("Roadbooks unavailable for this session.", "当前会话无法查看路书。"))
+        } else {
+            content
+        }
+    }
+
+    private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
                 if redesigned { redesignedCover } else { cover }
+                LioRoadbookOfflineCard(status: offline, book: book, language: language)
+                if filling {
+                    Text(language.text("New details are online only until saved.", "新补充的详情在保存前仅供在线预览。"))
+                        .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                }
                 if let notice {
                     Text(notice).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                         .accessibilityIdentifier("lio.roadbook.notice")
@@ -243,7 +277,9 @@ struct LioRoadbookView: View {
         .navigationDestination(isPresented: $composingPoster) {
             LioTripPosterComposer(data: LioTripPosterData(book: book, language: language), language: language)
         }
-        .onAppear { kept = store?.contains(book.id) ?? false }
+        .onAppear(perform: refreshOffline)
+        .onChange(of: scenePhase) { _, phase in if phase == .active { refreshOffline() } }
+        .onChange(of: filling) { _, busy in if !busy { refreshOffline() } }
         // The exported PDF may hold a saved trip: it leaves the phone only through the share sheet
         // and is removed as soon as sharing ends or the roadbook closes.
         .sheet(item: $shared, onDismiss: LioRoadbookPDF.removeExports) { file in
@@ -285,18 +321,7 @@ struct LioRoadbookView: View {
             Text(book.coverLine(language)).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                 .accessibilityIdentifier("lio.roadbook.cover.line")
             HStack(spacing: LioTheme.Spacing.xs) {
-                if kept {
-                    Label(language.text("On this phone", "已离线保存"), systemImage: "checkmark.circle.fill")
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.jade)
-                        .frame(minHeight: 44)
-                        .accessibilityIdentifier("lio.roadbook.kept")
-                } else if store != nil {
-                    Button { keep() } label: {
-                        Label(language.text("Keep offline", "离线保存"), systemImage: "arrow.down.circle")
-                    }
-                    .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
-                    .accessibilityIdentifier("lio.roadbook.keep")
-                }
+                keepAction
                 Button { export() } label: {
                     Label(language.text("PDF", "导出 PDF"), systemImage: "doc.richtext")
                 }
@@ -374,7 +399,7 @@ struct LioRoadbookView: View {
     }
 
     @ViewBuilder private var keepAction: some View {
-        if kept {
+        if offline.isSaved {
             Label(language.text("On this phone", "已离线保存"), systemImage: "checkmark.circle.fill")
                 .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.jade)
                 .frame(minHeight: 44)
@@ -724,11 +749,16 @@ struct LioRoadbookView: View {
         canvasUse.open(LioPlanSummary(template: roadbook).tripID)
     }
 
+    private func refreshOffline() {
+        offline = .read(book, store: store)
+        kept = offline.keepDetails(wasKept: kept, filling: filling)
+    }
+
     private func keep() {
         guard let store else { return }
         do {
             try store.save(book.kept())
-            kept = true
+            refreshOffline()
             notice = nil
             onChange()
         } catch {
@@ -755,7 +785,7 @@ struct LioRoadbookView: View {
         }
     }
 
-    private static func fill(_ batches: [[LioRoadbookPlaceQuery]], enricher: LioRoadbookEnricher,
+    static func fill(_ batches: [[LioRoadbookPlaceQuery]], enricher: LioRoadbookEnricher,
                              roadbook: LioRoadbook, store: LioRoadbookStore?, language: LioLanguage,
                              state: LioRoadbookFillState) async {
         defer { state.filling.wrappedValue = false }
@@ -790,9 +820,9 @@ struct LioRoadbookView: View {
         if state.kept.wrappedValue, let store {
             // Keep the time the copy was first kept, not the route's own date.
             let book = roadbook.with(details: state.filled.wrappedValue)
-            let keptAt = store.load().first { $0.id == book.id }?.createdAt ?? .now
+            guard let update = LioRoadbookOffline.copyForUpdate(book, store: store) else { return }
             do {
-                try store.save(book.kept(at: keptAt))
+                try store.save(update)
             } catch {
                 // Same notice as a failed first keep: the copy on the phone still lacks these places.
                 state.notice.wrappedValue = language.text("Couldn’t keep this roadbook on your phone. Try again.",

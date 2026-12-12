@@ -112,6 +112,112 @@ class CompleteGraphPreflight(unittest.TestCase):
         with self.assertRaises(CapacityExceeded):self.build(days=9,retained=retained)
         self.assertEqual(packed(retained),before)
 
+    def test_range_does_not_collapse_to_its_only_recognised_endpoint(self):
+        item = fixed()
+        fields = {'fixed_items': [item]}
+        for description in ('第一天到第十一天住这家酒店', '第1天到第11天住这家酒店', 'day 1 through day 11'):
+            item['description'] = description
+            self.assertEqual(fixed_day_map(fields, 14, None), {item['item_id']: (1, 11)})
+            with self.assertRaises(InvalidInput):
+                fixed_day_map(fields, 10, None)
+        for description in ('第1天到第0天', '第1天到第百天', '第1天或第十一天', '第1天到第3天后',
+                            'day 1 or day 100', 'day 1 through day 0', 'day 1 to day 02'):
+            item['description'] = description
+            with self.subTest(description=description), self.assertRaises(InvalidInput):
+                fixed_day_map(fields, 14, None)
+
+    def test_shared_day_units_keep_both_endpoints_and_choices_stay_unresolved(self):
+        item = fixed()
+        fields = {'fixed_items': [item]}
+        for description, expected in (
+            ('第一至第十一天我9:00–10:00要在酒店集合', (1, 11)),
+            ('第1至11天住这家酒店', (1, 11)),
+            ('第一天到第十一天住这家酒店', (1, 11)),
+            ('Hotel stay day 1 through 3', (1, 3)),
+            ('Day 1 - 09:00 hotel meetup', (1, 1)),
+            ('第十一天在酒店集合', (11, 11)),
+        ):
+            item['description'] = description
+            with self.subTest(description=description):
+                self.assertEqual(fixed_day_map(fields, 14, None), {item['item_id']: expected})
+        for description in ('第一至第十一天', '第十一天或第十二日', '第十一天或十二天',
+                            '第一或第三天', '第十一至第一天', 'day 1 through 30', 'day 1 or 3',
+                            '第十一天或第十二', '第1天至11', 'day 1 through 3 or 4', '1 through day 3'):
+            item['description'] = description
+            count = 10 if description == '第一至第十一天' else 14
+            with self.subTest(description=description), self.assertRaises(InvalidInput):
+                fixed_day_map(fields, count, None)
+
+    def test_a_single_day_must_not_have_an_unresolved_neighbour(self):
+        item = fixed()
+        fields = {'fixed_items': [item]}
+        for description in (
+            '第一～第十一天', '第1~第十一天', '第十一天～次日', '第十一天或次日', '次日或者第十一天',
+            '第十一天或另一天', '第一至第十一天或次日', '第十一天或', '前一天至第十一天',
+            'day 1 or the 2nd day', 'the 2nd day or day 1', 'day 1 or the following day',
+            'day 1 through 3 or the 5th day', 'day 1 until further notice', 'day 1 through',
+            'day 1 (or a later date)', 'another date or on the first day', 'day 1 morning or the 2nd day',
+            '第十一天早上或次日', '第十一天（或另选一天）', '第一～第十一天或第十二天',
+        ):
+            item['description'] = description
+            with self.subTest(description=description), self.assertRaises(InvalidInput):
+                fixed_day_map(fields, 14, None)
+        for description in ('Day 1 - 09:00', 'Day 1 – 9 am', '第一天 09:00～10:00 集合',
+                            '09:00 - Day 1', 'On the first day, meet at the hotel at 9:00'):
+            item['description'] = description
+            with self.subTest(description=description):
+                self.assertEqual(fixed_day_map(fields, 14, None), {item['item_id']: (1, 1)})
+
+    def test_time_qualifiers_do_not_turn_a_choice_or_relative_day_into_a_single_day(self):
+        item = fixed()
+        fields = {'fixed_items': [item]}
+        for day, periods, alternatives in (
+            ('第十一天', ('', '上午', '的上午', '晚上', ' 09:00–10:00 '),
+             ('或另一天上午', '或隔天上午', '的前一天', '的后两天', '至隔日', '或其他日期')),
+            ('day 11', ('', ' morning', ' in the afternoon', ' at 09:00', ' - 09:00 to 10:00'),
+             (' or another date', ' through an unspecified day', ' or tomorrow morning')),
+        ):
+            for period in periods:
+                item['description'] = day + period
+                with self.subTest(single=item['description']):
+                    self.assertEqual(fixed_day_map(fields, 14, None), {item['item_id']: (11, 11)})
+                for alternative in alternatives:
+                    item['description'] = day + period + alternative
+                    with self.subTest(ambiguous=item['description']), self.assertRaises(InvalidInput):
+                        fixed_day_map(fields, 14, None)
+        for description in ('the day before day 11', 'two days after day 11', '前一天或上午第十一天',
+                            '第十一天上午，另选日期', '第十一天上午（2026-12-01）', 'the week before day 11',
+                            'before day 11', '第十一天的前一周'):
+            item['description'] = description
+            with self.subTest(relative=description), self.assertRaises(InvalidInput):
+                fixed_day_map(fields, 14, None)
+        for description in ('第一天到达酒店后，我9:00–10:00要在酒店集合', '第一天上午到达酒店后集合',
+                            '第一天上午酒店集合。请给每天的行程分时段。', '第一天9:00前往酒店'):
+            item['description'] = description
+            with self.subTest(arrival=description):
+                self.assertEqual(fixed_day_map(fields, 14, None), {item['item_id']: (1, 1)})
+
+    def test_only_a_complete_forward_day_phrase_can_bind_a_fixed_item(self):
+        item = fixed()
+        fields = {'fixed_items': [item]}
+        for day, number in (('第 2 天', 2), ('第二天', 2), ('第十一天', 11), ('第 11 天', 11)):
+            for suffix in ('', '上午', '前往酒店', '到达酒店后', ' 09:00–10:00'):
+                item['description'] = day + suffix + '，我在酒店集合'
+                with self.subTest(valid=item['description']):
+                    self.assertEqual(fixed_day_map(fields, 14, None), {item['item_id']: (number, number)})
+            for template in ('倒数{}', '倒数 {}', '从最后往前数{}', '大约{}', '预计在{}',
+                             '{}前', '{}上午前', '{}以前', '{}左右', '{}前后', '{}附近', '{}加两日'):
+                for pause in ('', '，', ',', ' '):
+                    item['description'] = template.format(day) + pause + '我在酒店集合'
+                    with self.subTest(modified=item['description']), self.assertRaises(InvalidInput):
+                        fixed_day_map(fields, 14, None)
+        for text in ('day 2 from the end', 'approximately day 2', 'by day 2', 'day 2 or so',
+                     'day 2 at the latest', 'after the morning of day 2', 'day 2 plus 24 hours',
+                     '倒数第一至第十一天', '第一至第十一天之前', 'around day 1 through day 3'):
+            item['description'] = text
+            with self.subTest(modified=text), self.assertRaises(InvalidInput):
+                fixed_day_map(fields, 14, None)
+
     def test_fixed_day_mapping_has_no_day_one_date_or_out_of_window_fallback(self):
         item=fixed();self.assertEqual(fixed_day_map({'fixed_items':[item]},3,None),{item['item_id']:(2,2)})
         item['description']='固定集合'

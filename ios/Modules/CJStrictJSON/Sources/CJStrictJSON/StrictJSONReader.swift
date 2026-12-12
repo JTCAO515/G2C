@@ -137,9 +137,8 @@ public struct StrictJSONReader<Policy: StrictJSONPolicy> {
             let start = index
             while index < bytes.count && ![9, 10, 13, 32, 44, 93, 125].contains(bytes[index]) { index += 1 }
             let token = String(decoding: bytes[start..<index], as: UTF8.self)
-            // Foundation accepts trailing array commas. They cannot produce an
-            // empty numeric value in the explicitly strict new numeric policy.
-            if Policy.preservesUnboundedNumberTokens, token.isEmpty { throw Policy.failure }
+            // Foundation permits a trailing array comma. A missing element is never a number.
+            guard !token.isEmpty else { throw Policy.failure }
             switch token {
             case "true": return .boolean(true)
             case "false": return .boolean(false)

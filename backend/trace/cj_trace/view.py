@@ -52,16 +52,69 @@ def _rows(cursor):
     return [dict(zip(COLUMNS, row)) for row in cursor.fetchall()]
 
 
+def _turn_usage(calls, models):
+    """#2687: one complete harness.turn note for this RUN's successful model.tool_turn calls.
+
+    The host also writes 0/0 for a missing receipt. Never reconstruct counts from text or cache misses.
+    """
+    unknown = (None, None, None)
+    if not models or not isinstance(calls, list):
+        return unknown
+    prompt = completion = cached = 0
+    index = 0
+    for call in calls:
+        if not isinstance(call, dict):
+            return unknown
+        if call.get('kind') == 'tool':
+            continue
+        if call.get('kind') != 'model' or call.get('key') != f'model.tool_turn.{index}':
+            return unknown
+        sent, received, hits = call.get('prompt_tokens'), call.get('completion_tokens'), call.get('cache_hit_tokens')
+        if not all(type(n) is int and 0 <= n <= 1_000_000 for n in (sent, received)) or sent + received == 0:
+            return unknown
+        prompt += sent
+        completion += received
+        cached = cached + hits if cached is not None and type(hits) is int and 0 <= hits <= sent else None
+        index += 1
+    return (prompt, completion, cached) if index == models else unknown
+
+
 def runs(cursor, *, hours=24, limit=200):
-    cursor.execute(
-        'SELECT min(started_at),scope,conversation_id,run_id,count(*),'
-        "count(*) FILTER (WHERE status NOT IN ('ok','pass')),array_agg(DISTINCT chain ORDER BY chain),"
-        'sum(input_tokens),sum(output_tokens),sum(cached_tokens) '
-        'FROM cj_lio_turn_trace WHERE ' + LIVE + ' AND created_at>clock_timestamp()-make_interval(hours=>%s) '
-        'GROUP BY scope,conversation_id,run_id ORDER BY 1 DESC LIMIT %s', (hours, limit))
-    return [dict(started_at=r[0], account=account(r[1]), conversation_id=r[2], run_id=r[3], calls=r[4],
-                 failures=r[5], chains=list(r[6]), input_tokens=r[7], output_tokens=r[8], cached_tokens=r[9])
-            for r in cursor.fetchall()]
+    # Prefer the dedicated model columns. Only when all are absent read the single turn note, after LIMIT.
+    # Group on the stored identifiers: free text in the note (including a copy of run_id) is redacted.
+    cursor.execute(f"""
+        WITH recent AS (
+            SELECT min(started_at) AS started, scope, conversation_id, run_id, count(*) AS calls,
+                   count(*) FILTER (WHERE status NOT IN ('ok','pass')) AS failures,
+                   array_agg(DISTINCT chain ORDER BY chain) AS chains,
+                   count(*) FILTER (WHERE kind='model') AS models,
+                   CASE WHEN bool_and(input_tokens IS NOT NULL) FILTER (WHERE kind='model')
+                        THEN sum(input_tokens) FILTER (WHERE kind='model') END AS sent,
+                   CASE WHEN bool_and(output_tokens IS NOT NULL) FILTER (WHERE kind='model')
+                        THEN sum(output_tokens) FILTER (WHERE kind='model') END AS received,
+                   CASE WHEN bool_and(cached_tokens IS NOT NULL) FILTER (WHERE kind='model')
+                        THEN sum(cached_tokens) FILTER (WHERE kind='model') END AS cached,
+                   CASE WHEN count(*) FILTER (WHERE kind='note' AND name='harness.turn') = 1
+                         AND min(message_id) = max(message_id)
+                         AND count(*) FILTER (WHERE kind='model') =
+                             count(DISTINCT attempt_id) FILTER (WHERE kind='model' AND name='model.tool_turn'
+                                 AND status='ok' AND input_tokens IS NULL AND output_tokens IS NULL AND cached_tokens IS NULL)
+                        THEN max(id) FILTER (WHERE kind='note' AND name='harness.turn' AND status='ok') END AS note_id
+            FROM cj_lio_turn_trace WHERE {LIVE} AND created_at>clock_timestamp()-make_interval(hours=>%s)
+            GROUP BY scope,conversation_id,run_id ORDER BY started DESC LIMIT %s
+        )
+        SELECT r.started,r.scope,r.conversation_id,r.run_id,r.calls,r.failures,r.chains,r.models,
+               r.sent,r.received,r.cached,n.input->'calls'
+        FROM recent r LEFT JOIN cj_lio_turn_trace n ON n.id=r.note_id AND {LIVE}
+        ORDER BY r.started DESC""", (hours, limit))
+    results = []
+    for started, scope, chat, rid, calls, failures, chains, models, sent, received, cached, note in cursor:
+        if note is not None:
+            sent, received, cached = _turn_usage(note, models)
+        results.append(dict(started_at=started, account=account(scope), conversation_id=chat, run_id=rid,
+                            calls=calls, failures=failures, chains=list(chains), input_tokens=sent,
+                            output_tokens=received, cached_tokens=cached))
+    return results
 
 
 def run(cursor, run_id):
@@ -199,9 +252,9 @@ def cli(connection, argv=None, out=sys.stdout):
                 out.write(f"{_when(item['started_at'])}  {item['account']}  {item['conversation_id']}  "
                           f"{item['run_id']}  calls={item['calls']} failures={item['failures']} "
                           f"chains={','.join(item['chains'])}"
-                          + ('' if item['input_tokens'] is None else
-                             f" tokens_in={item['input_tokens']} cached={item['cached_tokens'] or 0}"
-                             f" out={item['output_tokens'] or 0}") + '\n')
+                          + ''.join(f" {label}={item[key]}" for label, key in (
+                              ('tokens_in', 'input_tokens'), ('cached', 'cached_tokens'), ('out', 'output_tokens'))
+                              if item[key] is not None) + '\n')
             return 0
         if args.command == 'export':
             for line in export(cursor, hours=args.hours):

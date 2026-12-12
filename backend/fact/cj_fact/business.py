@@ -12,9 +12,9 @@ from datetime import date
 import json
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
 
 from cj_strict_json import reject_duplicates
+from .catalogue_fields import calendar_day, catalogue_source, catalogue_text
 from .policy import FactFailure
 
 CATALOGUE_PATH = Path(__file__).with_name('business_guangzhou.v1.json')
@@ -32,29 +32,7 @@ def _constant(_):
 
 
 def _day(value):
-    if type(value) is not str or re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', value) is None:
-        raise FactFailure('invalid_business_date')
-    try:
-        return date.fromisoformat(value)
-    except ValueError:
-        raise FactFailure('invalid_business_date') from None
-
-
-def _text(value):
-    return type(value) is str and value != '' and value.strip() == value and '\n' not in value
-
-
-def _source(url):
-    """A specific https page, as validate.py requires; the approved-host list is checked there, on the source."""
-    if not _text(url):
-        return False
-    try:
-        parts = urlsplit(url)
-        port = parts.port
-    except ValueError:
-        return False
-    return (parts.scheme == 'https' and bool(parts.hostname) and port is None and parts.path not in ('', '/')
-            and not parts.username and not parts.password and not parts.fragment)
+    return calendar_day(value, 'invalid_business_date')
 
 
 def load_catalogue(path=CATALOGUE_PATH):
@@ -76,13 +54,13 @@ def load_catalogue(path=CATALOGUE_PATH):
         raise FactFailure('invalid_business_knowledge')
     seen = set()
     for entry in doc['entries']:
-        if (type(entry) is not dict or entry.keys() != ENTRY_KEYS or not _text(entry['id']) or entry['id'] in seen
+        if (type(entry) is not dict or entry.keys() != ENTRY_KEYS or not catalogue_text(entry['id']) or entry['id'] in seen
                 or ID.fullmatch(entry['id']) is None or type(entry['topic']) is not str or entry['topic'] not in TOPICS
                 or type(entry['title']) is not dict or entry['title'].keys() != {'zh', 'en'}
-                or not all(_text(entry['title'][key]) for key in ('zh', 'en'))
-                or not _text(entry['text_zh']) or not _text(entry['text_en'])
+                or not all(catalogue_text(entry['title'][key]) for key in ('zh', 'en'))
+                or not catalogue_text(entry['text_zh']) or not catalogue_text(entry['text_en'])
                 or type(entry['source_urls']) is not list or not entry['source_urls']
-                or not all(_source(url) for url in entry['source_urls'])
+                or not all(catalogue_source(url) for url in entry['source_urls'])
                 or len(set(entry['source_urls'])) != len(entry['source_urls'])):
             raise FactFailure('invalid_business_knowledge')
         seen.add(entry['id'])

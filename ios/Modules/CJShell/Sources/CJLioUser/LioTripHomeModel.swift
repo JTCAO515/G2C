@@ -7,9 +7,8 @@ struct LioTripDay: Codable, Comparable, Hashable, Sendable, CustomStringConverti
     let year: Int, month: Int, day: Int
 
     init?(_ text: String) {
-        let parts = text.split(separator: "-", omittingEmptySubsequences: false)
-        guard parts.count == 3, parts[0].count == 4, parts[1].count == 2, parts[2].count == 2,
-              let year = Int(parts[0]), let month = Int(parts[1]), let day = Int(parts[2]) else { return nil }
+        guard let parts = text.wholeMatch(of: /([0-9]{4})-([0-9]{2})-([0-9]{2})/),
+              let year = Int(parts.1), let month = Int(parts.2), let day = Int(parts.3) else { return nil }
         var components = DateComponents(year: year, month: month, day: day)
         components.calendar = Self.gregorian(TimeZone(identifier: "UTC")!)
         guard components.isValidDate else { return nil }

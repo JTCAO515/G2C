@@ -26,13 +26,16 @@ struct LioRemindersView: View {
     /// The signed-in account (#1922), the same scope the sight booking reminders use; signed out or in a preview,
     /// one shared scope that no account deletion targets.
     @Environment(\.lioReminderScope) private var accountScope
+    @Environment(\.lioConsentSessionIsCurrent) private var sessionIsCurrent
 
     private var scope: LioAttractionReminderScope { accountScope ?? LioAttractionReminderScope(account: nil) }
 
     private func currentProfile() -> LioTravelProfile { profile().withNationality(nationality) }
 
     private var store: LioReminderSettingsStore { .init(defaults: defaults, scope: scope) }
-    private var sync: LioReminderSync { .init(center: center, scope: scope) }
+    private var sync: LioReminderSync {
+        .init(center: center, scope: scope, defaults: defaults, sessionIsCurrent: sessionIsCurrent)
+    }
 
     var body: some View {
         ScrollView {
@@ -47,7 +50,7 @@ struct LioRemindersView: View {
         .lioNavigationBarBackground()
         .navigationTitle(LioTool.reminders.name(language))
         .navigationBarTitleDisplayMode(.inline)
-        .task {
+        .task(id: scope.segment) {
             settings = store.load()
             loaded = true
             schedule()
@@ -214,16 +217,12 @@ struct LioRemindersView: View {
     }
 
     private func apply() async {
-        guard loaded else { return }
+        guard loaded, sessionIsCurrent() else { return }
         store.save(settings)
         do {
-            let sync = sync, settings = settings, profile = currentProfile(), rules = rules, language = language
-            // One sync at a time with the trip home's cards (#2949 review 5).
-            result = try await LioReminderSyncLine.run { () async -> Result<LioReminderSync.Outcome, any Error> in
-                do { return .success(try await sync.apply(settings: settings, profile: profile, rules: rules, now: .now,
-                                                          language: language)) }
-                catch { return .failure(error) }
-            }.get()
+            let sync = sync
+            result = try await sync.apply(settings: settings, profile: currentProfile(), rules: rules, now: .now,
+                                          language: language, isCurrent: sync.sessionIsCurrent)
             failed = false
         } catch {
             failed = true

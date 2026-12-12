@@ -15,6 +15,7 @@ It lives outside lio_harness/ because that package keeps all its patterns in int
 """
 import bisect
 import json
+import math
 import re
 from dataclasses import dataclass
 
@@ -92,7 +93,8 @@ def _number(text):
         return None
     text = text.replace(',', '')
     if text[0].isdigit():
-        return float(text)
+        value = float(text)
+        return value if math.isfinite(value) else None
     value = _cn_number(text)
     return None if value is None else float(value)
 
@@ -167,10 +169,11 @@ def _times(text):
     return [(match, value, loose) for match, value, loose in found if value is not None]
 
 
-# A time is a fact only in a clause about when something is open, starts, runs or stops. "建议9点出发" is advice.
+# A time is a fact in a clause about opening hours, service times or a forecast. "建议9点出发" is advice.
 # A range on its own ("14:00–15:30 看展") is a plan, not opening hours: the clause must say open, close or last entry.
 _TIME_CUE = re.compile(r'开放|开门|开馆|开到|营业|关门|闭馆|闭园|停止入场|停止售票|停止检票|最晚入场|最后入场|入场时间|截止入场|'
-                       r'首班|末班|最后一班|运营时间|'
+                       r'首班|末班|最后一班|运营时间|将(?:会)?(?:下雨|下雪|转晴)|'
+                       r'\b(?:will be|expect)\s+(?:\d{1,2}:\d{2}\s+)?(?:sunny|cloudy|rainy|snowy|raining|snowing)\b|'
                        r'\b(?:open|opens|opening hours|close(?!\s+to\b)|closes|closing|closed|open until|hours are|last (?:entry|admission|train|bus|'
                        r'metro|subway)|first (?:train|bus|metro|subway))\b', _I)
 # Advice and estimates are not facts to look up: a budget, cash to carry, "about", "most museums". A budget word holds
@@ -202,7 +205,7 @@ _RANGE = r'(?:\s*(?:[-–—~～至到]|to)\s*' + rf'({_NUM}))?'
 _MONEY_BEFORE = re.compile(r'(?:¥|￥|\bRMB|\bCNY|人民币)\s*' + rf'(\d+(?:,\d{{3}})*(?:\.\d+)?)(?!\d|[.,]\d)' + _RANGE +
                            r'(?!s\b|\s*(?:notes?|bills?|纸币|钞|面额))', _I)
 _MONEY_AFTER = re.compile(rf'(?<![\d.,几数上好多{_CN}])({_NUM})' + _RANGE +
-                          r'\s*(?:元|块钱|(?<=\d)块(?!儿)|(?<=\d\s)块(?!儿)|圆|\byuan\b|\bRMB\b|\bCNY\b)'
+                          r'\s*(?:元|块钱|(?<=\d)块(?!儿)|(?<=\d\s)块(?!儿)|圆|(?:yuan|RMB|CNY)\b)'
                           # 三元桥, 三元里: a place name, not 3 yuan
                           r'(?<![一二两三四五六七八九十百千零〇]元(?=[桥里路街村坊区]))', _I)
 # Free admission only: 免费 Wi-Fi, 免费取消 and a free riverside walk are not a price to look up.
@@ -210,7 +213,7 @@ _FREE = re.compile(r'门票免费|免费(?:参观|入场|入园|进入|开放|�
                    r'(?<![-‐])\bfree (?:admission|entry)\b|\b(?:admission|entry) is free\b|\bno (?:admission|entrance) fee\b', _I)
 
 
-_PERCENT = re.compile(r'(?<![\d.])(\d+(?:\.\d+)?)\s*[%％]|百分之\s*' + rf'({_NUM})')
+_PERCENT = re.compile(r'(?<![\d.])(\d+(?:\.\d+)?)\s*(?:[%％]|percent\b)|百分之\s*' + rf'({_NUM})', _I)
 # A whole JSON value that says entry costs nothing: {"cost": "免费"}, {"price": "free"}.
 _FREE_VALUE = re.compile(r'免费|免票|免门票|free|free (?:admission|entry)|0(?:\.0+)?\s*(?:元|yuan|rmb|cny)?', _I)
 
@@ -293,8 +296,9 @@ def _phone_known(digits, phones):
 
 
 # --- days of stay, of validity, of booking ahead -----------------------------------------------------------------
+# Only the English unit uses ASCII case folding: Unicode İ, ı and ſ do not lower to keys in _UNITS.
 _DAYS = re.compile(rf'(?<![\d.月几数{_CN}])(?<!前台\s)(?<!前台)(?<!营业)(?<!全天)({_NUM})\s*(?:个\s*)?(天|日(?!\d)|小时|晚)(?!\s*(?:行程|游|之内的行程))|'
-                   r'(?<![\d.])(\d+)[\s-]*(days?|hours?|nights?)\b', _I)
+                   r'(?<![\d.])(\d+)[\s-]*(?ai:(days?|hours?|nights?))\b')
 _ORDINAL = re.compile(r'第\s*$|\bday\s*$', _I)
 # Days are a fact only about staying, entering, transit, validity, or booking ahead. "3天行程" is the traveler's plan.
 # "前 / 内 / before / within" alone are not cues: "出发前一天", "控制在两小时内", "2 hours before your flight" (#2864 B5).
@@ -435,7 +439,7 @@ def _key_kind(key):
 def _leaf_number(leaf):
     """A JSON value that is a number as a whole: 60, "60", "1,200". Not a time, date, phone or coordinate pair."""
     if isinstance(leaf, (int, float)):
-        return float(leaf)
+        return leaf
     text = str(leaf).strip().replace(',', '')
     return float(text) if re.fullmatch(r'-?\d+(?:\.\d+)?', text) else None
 

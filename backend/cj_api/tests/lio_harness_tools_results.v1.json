@@ -5,7 +5,7 @@
   {
    "id": "place_search.ok",
    "ok": true,
-   "content": "{\"results\":[{\"index\":0,\"name\":\"place_search\",\"result\":{\"outcome\":\"ok\",\"places\":[{\"coordinate\":{\"value\":{\"raw\":\"121.492156,31.227252\"}},\"name\":\"豫园\",\"provider_id\":\"B0FFFAB6J2\"}],\"query\":{},\"routes\":[],\"source\":{\"observed_at\":\"2026-12-10T08:00:00+08:00\",\"title\":\"Amap\",\"url\":\"https://uri.amap.com/marker?position=121.492156%2C31.227252\"}},\"tool\":\"place\"}]}",
+   "content": "{\"results\":[{\"index\":0,\"name\":\"place_search\",\"result\":{\"outcome\":\"ok\",\"places\":[{\"coordinate\":{\"value\":{\"raw\":\"121.492156,31.227252\"}},\"name\":\"豫园\",\"name_zh\":\"豫园\",\"provider_id\":\"豫园 (1)\"}],\"query\":{},\"routes\":[],\"source\":{\"observed_at\":\"2026-12-10T08:00:00+08:00\",\"title\":\"Amap\",\"url\":\"https://uri.amap.com/marker?position=121.492156%2C31.227252\"}},\"tool\":\"place\"}]}",
    "sources": [
     {
      "key": "tool.0.0",
@@ -48,7 +48,7 @@
   {
    "id": "place_detail.ok",
    "ok": true,
-   "content": "{\"results\":[{\"index\":0,\"name\":\"place_detail\",\"result\":{\"outcome\":\"ok\",\"places\":[{\"coordinate\":{\"value\":{\"raw\":\"121.492156,31.227252\"}},\"name\":\"豫园\",\"provider_id\":\"B0FFFAB6J2\"}],\"query\":{},\"routes\":[],\"source\":{\"observed_at\":\"2026-12-10T08:00:00+08:00\",\"title\":\"Amap\",\"url\":\"https://uri.amap.com/marker?position=121.492156%2C31.227252\"}},\"tool\":\"place\"}]}",
+   "content": "{\"results\":[{\"index\":0,\"name\":\"place_detail\",\"result\":{\"outcome\":\"ok\",\"places\":[{\"coordinate\":{\"value\":{\"raw\":\"121.492156,31.227252\"}},\"name\":\"豫园\",\"name_zh\":\"豫园\",\"provider_id\":\"豫园 (3)\"}],\"query\":{},\"routes\":[],\"source\":{\"observed_at\":\"2026-12-10T08:00:00+08:00\",\"title\":\"Amap\",\"url\":\"https://uri.amap.com/marker?position=121.492156%2C31.227252\"}},\"tool\":\"place\"}]}",
    "sources": [
     {
      "key": "tool.0.0",
@@ -88,7 +88,7 @@
   {
    "id": "place_route.ok",
    "ok": true,
-   "content": "{\"results\":[{\"index\":0,\"name\":\"place_route\",\"result\":{\"outcome\":\"ok\",\"places\":[{\"coordinate\":{\"value\":{\"raw\":\"121.492156,31.227252\"}},\"name\":\"豫园\",\"provider_id\":\"B0FFFAB6J2\"}],\"query\":{},\"routes\":[],\"source\":{\"observed_at\":\"2026-12-10T08:00:00+08:00\",\"title\":\"Amap\",\"url\":\"https://uri.amap.com/marker?position=121.492156%2C31.227252\"}},\"tool\":\"place\"}]}",
+   "content": "{\"results\":[{\"index\":0,\"name\":\"place_route\",\"result\":{\"outcome\":\"ok\",\"places\":[{\"coordinate\":{\"value\":{\"raw\":\"121.492156,31.227252\"}},\"name\":\"豫园\",\"name_zh\":\"豫园\",\"provider_id\":\"豫园 (3)\"}],\"query\":{},\"routes\":[],\"source\":{\"observed_at\":\"2026-12-10T08:00:00+08:00\",\"title\":\"Amap\",\"url\":\"https://uri.amap.com/marker?position=121.492156%2C31.227252\"}},\"tool\":\"place\"}]}",
    "sources": [
     {
      "key": "tool.0.0",
@@ -532,7 +532,7 @@
   {
    "id": "place_route.codec_refuses",
    "ok": false,
-   "content": "place_route was not run: its arguments could not be used for this lookup. Send the call again with exactly the fields its definition lists, for example place_route({\"origin_provider_id\": \"B0FFFAB6J2\", \"origin_coordinate\": \"121.492156,31.227252\", \"origin_coordinate_role\": \"entrance\", \"destination_provider_id\": \"B00155LJ6V\", \"destination_coordinate\": \"121.490317,31.240018\", \"destination_coordinate_role\": \"poi_center\", \"mode\": \"walking\"}) (the IDs and coordinates are copied from place results).",
+   "content": "place_route was not run: its arguments could not be used for this lookup. Send the call again with exactly the fields its definition lists, for example place_route({\"origin_provider_id\": \"Yu Garden (1)\", \"origin_coordinate\": \"121.492156,31.227252\", \"origin_coordinate_role\": \"entrance\", \"destination_provider_id\": \"The Bund (2)\", \"destination_coordinate\": \"121.490317,31.240018\", \"destination_coordinate_role\": \"poi_center\", \"mode\": \"walking\"}) (copy the labels and matching coordinates from this turn’s place results).",
    "sources": [],
    "events": [],
    "operations": []

@@ -23,7 +23,7 @@ from test_lio_harness_host import SHANGHAI, WEATHER, Worker
 
 CITY = CityReference(**SHANGHAI)
 PLACE = dict(query={}, outcome='ok', routes=[], places=[dict(
-    provider_id='B0FFFAB6J2', name='豫园', coordinate=dict(value=dict(raw='121.492156,31.227252')))],
+    provider_id='B0FFFAB6J2', name='豫园', name_zh='豫园', coordinate=dict(value=dict(raw='121.492156,31.227252')))],
     source=dict(endpoint='https://restapi.amap.com/v5/place/text', received_at=dict(iso8601='2026-12-10T08:00:00+08:00')))
 NO_PLACE = dict(PLACE, places=[], outcome='no_results')
 FACT = dict(source_url='https://en.nia.gov.cn/n147418/n147463/index.html', retrieved_at='2026-12-10T08:00:00+08:00',
@@ -34,8 +34,17 @@ VISITOR = dict(data_origin='local', status='found', entries=[dict(
 TABLE = {'tool.place': PLACE, 'tool.weather': WEATHER, 'tool.fact': FACT, 'tool.visitor_fact': VISITOR}
 
 
-def context(worker, *, city=CITY, chinese=False):
+# A prior search in the same RUN. Keep the provider inputs independent of the model's examples.
+PRIOR = {
+    'Yu Garden (1)': dict(provider_id='B0FFFAB6J2', entrance_coordinate=dict(value=dict(raw='121.492156,31.227252'))),
+    'The Bund (2)': dict(provider_id='B00155LJ6V', coordinate=dict(value=dict(raw='121.490317,31.240018'))),
+}
+
+
+def context(worker, *, city=CITY, chinese=False, followup=None):
     run = host._Run(worker, type('Binding', (), {'run_id': 'run-1'})(), type('State', (), {'sequence': 1})())
+    if followup in ('place_detail', 'place_route'):
+        run.place_refs.update(PRIOR)
     run.model_calls = 1
     return host_tools.ToolContext(run, city=city, chinese=chinese)
 
@@ -45,7 +54,7 @@ def one(name, arguments, *, table=TABLE, city=CITY, chinese=False):
     parsed = tools.parse(ToolCall('c1', name, json.dumps(arguments)))
     if isinstance(parsed, ToolResult):
         return parsed, worker
-    return host_tools.call(name, parsed, context(worker, city=city, chinese=chinese)), worker
+    return host_tools.call(name, parsed, context(worker, city=city, chinese=chinese, followup=name)), worker
 
 
 class TheList(unittest.TestCase):
@@ -129,7 +138,12 @@ class Runs(unittest.TestCase):
         for name in tools.NAMES:
             with self.subTest(name=name):
                 _, worker = one(name, tools.EXAMPLES[name])
-                _, expected = canonical_tool(name, json.dumps(tools.EXAMPLES[name]), city=CITY)
+                internal = tools.EXAMPLES[name].copy()
+                if name == 'place_detail':
+                    internal['provider_id'] = 'B0FFFAB6J2'
+                elif name == 'place_route':
+                    internal.update(origin_provider_id='B0FFFAB6J2', destination_provider_id='B00155LJ6V')
+                _, expected = canonical_tool(name, json.dumps(internal), city=CITY)
                 self.assertEqual(worker.operations[0][2][0], expected)
                 self.assertIs(worker.operations[0][2][2], CITY)
 
@@ -190,7 +204,7 @@ class Pinned(unittest.TestCase):
         for case_id, name, arguments, table, city in cases:
             with self.subTest(case=case_id):
                 worker = Worker(tools_table=table)
-                ctx = context(worker, city=city)
+                ctx = context(worker, city=city, followup=name)
                 events = []
                 ctx.run.event = lambda *event: events.append(list(event))
                 with self.assertNoLogs('cj_usage.audit', 'WARNING'):
@@ -198,6 +212,12 @@ class Pinned(unittest.TestCase):
                 want = recorded[case_id]
                 self.assertEqual(result.ok, want['ok'])
                 self.assertEqual(result.content, want['content'])
+                if name.startswith('place_'):
+                    for entry in PRIOR.values():
+                        self.assertNotIn(entry['provider_id'], result.content)
+                    if case_id.endswith('.ok'):
+                        row, = json.loads(result.content)['results'][0]['result']['places']
+                        self.assertEqual(ctx.run.place_refs[row['provider_id']], PLACE['places'][0])
                 self.assertEqual(recorded_sources(result), want['sources'])
                 self.assertEqual(events, want['events'])
                 self.assertEqual(recorded_operations(worker), want['operations'])
@@ -214,7 +234,7 @@ class Query(unittest.TestCase):
                 with self.subTest(name=name, city=city):
                     raw = ToolCall('c1', name, json.dumps(tools.EXAMPLES[name]))
                     worker = Worker(tools_table=TABLE)
-                    ctx = context(worker, city=city)
+                    ctx = context(worker, city=city, followup=name)
                     got = host_tools.query(name, tools.parse(raw), ctx)
                     host_tools.call(name, tools.parse(raw), ctx)
                     sent = worker.operations[0][2][0]
@@ -235,6 +255,8 @@ class Query(unittest.TestCase):
         self.assertIsNone(host_tools.query('weather', tools.EXAMPLES['weather'], context(Worker(), city=None)))
         self.assertIsNone(host_tools.query('place_route', dict(tools.EXAMPLES['place_route'], origin_coordinate='121.49'),
                                            context(Worker())))
+        self.assertIsNone(host_tools.query('place_route', dict(tools.EXAMPLES['place_route'], origin_coordinate='121.49'),
+                                           context(Worker(), followup='place_route')))
 
 
 class WhenItCannot(unittest.TestCase):

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from cj_fact import arrival, attraction
 from cj_fact.arrival import RULES_PATH, load_rules, review_due
 from cj_fact.policy import FactFailure
 
@@ -57,3 +58,20 @@ def test_missing_copy_fails_closed(tmp_path):
 
 def test_source_is_valid_json_object():
     assert type(json.loads(SOURCE.read_text(encoding='utf-8'))) is dict
+
+
+@pytest.mark.parametrize('module, code', [
+    (arrival, 'invalid_arrival_date'),
+    (attraction, 'invalid_attraction_date'),
+])
+@pytest.mark.parametrize('bad', ['2026-W50-1', '20261207', '2026-02-29', None])
+def test_rule_copies_only_accept_real_calendar_dates(tmp_path, module, code, bad):
+    document = json.loads(module.RULES_PATH.read_bytes())
+    if module is arrival:
+        document['checked_at'] = bad
+    else:
+        document['rules'][0]['checked_on'] = bad
+    path = tmp_path / 'rules.json'
+    path.write_text(json.dumps(document, ensure_ascii=False), encoding='utf-8')
+    with pytest.raises(FactFailure, match=code):
+        module.load_rules(path)

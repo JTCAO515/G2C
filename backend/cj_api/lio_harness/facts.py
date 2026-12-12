@@ -16,6 +16,7 @@ recorded in the trace.
 import logging
 
 from .data import FactCard, Source
+from .policy_source import entry_fact
 
 _audit = logging.getLogger('cj_usage.audit')
 MAX_CARDS = 4
@@ -96,15 +97,17 @@ def collect_cards_and_dropped(request, state, route, *, without_domains=()):
     cards = _intent_cards(route, catalogue or {}, locale, request.today)
     if route.intent.key == 'entry_policy':
         from cj_fact.policy import FactFailure
+        from cj_fact.arrival import load_rules
         from ..lio_entry_rules import entry_turn
         said = [turn.text for turn in state.history if turn.role == 'traveler']
         try:
-            reply = entry_turn(request.text, said, locale, request.today)
+            rules = load_rules()
+            reply = entry_turn(request.text, said, locale, request.today, rules)
         except FactFailure:
             _audit.info('LIO_HARNESS_FACTS_UNAVAILABLE code=entry_rules')
             reply = None
         if reply is not None:
-            cards.append(FactCard('entry-rules', 'entry', reply.text, _sources(reply.citations)))
+            cards.append(entry_fact(reply.text, _sources(reply.citations), rules, locale, request.today))
     from ..lio_fact_blocks import collect
     blocks = collect(request.text, locale, today=request.today)
     if blocks:

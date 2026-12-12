@@ -13,9 +13,10 @@ TABLE_VERSION = 'intents.2'
 CHANNELS = ('model', 'program', 'fixed', 'fixed_only', 'legacy')
 # The tools the model can call (lio_harness.tools, #2735).
 from .tools import NAMES as TOOL_NAMES  # noqa: E402
-# The output contracts live in contracts.py (#2837, contracts.1: key × reader); this is its one-dimensional view of
-# the traveler cell, kept under the old name so a row's `contract` is checked against the one table.
-from .contracts import ELEMENTS as CONTRACTS  # noqa: E402
+from . import contracts  # noqa: E402
+
+# Keep the traveler element names for one-dimensional readers. Intent rows must resolve in the actual table.
+CONTRACTS = contracts.ELEMENTS
 _I = re.I
 
 
@@ -121,7 +122,9 @@ def validate(intents=INTENTS, packs=None):
     if len(set(keys)) != len(keys) or keys[-1] != 'general':
         raise ValueError('intent keys')
     for intent in intents:
-        if (intent.channel not in CHANNELS or intent.contract not in CONTRACTS or intent.effort not in EFFORTS
+        if (intent.channel not in CHANNELS or intent.contract not in CONTRACTS
+                or 'traveler' not in contracts.CONTRACTS.get(intent.contract, {})
+                or intent.effort not in EFFORTS
                 or not 1 <= intent.step_limit <= 8 or len(intent.aux_packs) > 2
                 or any(key not in packs for key in (*((intent.pack,) if intent.pack else ()), *intent.aux_packs))
                 or any(tool not in TOOL_NAMES for tool in intent.tools)

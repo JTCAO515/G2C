@@ -110,6 +110,19 @@ uv run --locked python -B -m eval.multiturn panel <Claude 的评判> <ChatGPT �
 uv run --locked python -B -m eval.multiturn pair <判过的结果 A> <判过的结果 B> --label-a 关 --label-b 开 --out <目录>
 ```
 
+**离线核对新旧链路（#2648）**。在空目录里依次跑两组相同的合成补缺题。假模型复述旅客原话，记忆抽取返回空条目，城市查询使用测试城市目录。保留私有数据库、合成账号、发送前授权检查和断网保护。账本里的估算金额来自模拟回执，实际费用为零。
+
+```bash
+out=$(mktemp -d)
+for profile in hk-live new-chain; do
+  CJ_ENV=local uv run --locked python -B -m eval.multiturn run --chain local --profile "$profile" \
+    --mode fixture --files gaps --splits optimize validate --reps 1 --judge fake --out "$out/$profile"
+done
+uv run --locked python -B -m eval.multiturn pair "$out/hk-live" "$out/new-chain" --out "$out/pair"
+```
+
+`pair.md` 和 `pair.json` 按两侧计划判定轮的并集计算覆盖，分片合并和重判保留原计划。两边同时漏跑的轮也计入未跑。重判中断时，已有回答但无判定的轮记为缺评。原始失败数包括被排除的失败，表内通过和失败只数该侧有效的轮。新链看 `LIO_HARNESS_TURN` 的实际去向，退回旧链和去向未知的轮单列。只有双方有效的同一轮才进配对。`pair.json` 的 `turns` 按类别列出对话、重复次数序号、会话和轮次，可以逐轮回查。旧结果缺计划时仍能比较已有轮，计划总数显示未知。模拟结果只能核对链路和计数。
+
 **产品代码必须来自本次检出。** 共用的虚拟环境可能用 `.pth` 把 `backend/` 指向别的工作树（#2807 L2 第一次运行就因此跑了旧代码）。`--chain local` 组装后和每轮开始前都会核对已加载的产品模块，路径不在本检出的 `backend/`、`scripts/` 下就报错停下。遇到时把本检出的 `backend` 各目录放到 `PYTHONPATH` 前面，或者用本检出自己的虚拟环境（`uv run --locked`）。
 
 **产出：**
@@ -131,7 +144,7 @@ uv run --locked python -B -m eval.multiturn pair <判过的结果 A> <判过的�
 - **开关组** 放在 `profiles/`：
   - `main-default`：代码默认值。
   - `hk-live`：照 `coord/notes/hk-switches-20261209.md`，即 C9 在 12-09 的只读读回。
-  - `new-chain`：继承 `hk-live`，再加 M 线新链路的开关 `CJ_LIO_HARNESS=1` 和 `CJ_LIO_HARNESS_SUBJECTS_JSON`（评测号名单）。接线票 #2687 合并前开关没有效果，执行器拒跑。
+  - `new-chain`：继承 `hk-live`，再加 M 线新链路的开关 `CJ_LIO_HARNESS=1` 和 `CJ_LIO_HARNESS_SUBJECTS_JSON`（评测号名单）。worker 已接线（#2995）。目前只支持断网的本地假模型。真实作答和真实评委仍受 #2687 的 pending 限制。
 - **授权时钟**：本机授权账本已过期，执行器给 `AuthorizationBudget` 注入固定时钟（JT 12-09 批准）。只在评测执行器里，只认 `m4-synthetic-*` 合成号、`CJ_ENV=local`、本次起的私有 PG，任一不满足就不组装；生产代码不改。
 - 真模型要用本机钥匙串里的三把密钥：`g2c-dashscope-eval`（百炼评测专用账号，旧链路意图层用它；只用于生成被测回答，不当评委）、`g2c-deepseek`、`g2c-amap-web-key`。
 - 百炼每天最多花 ¥30（按账本公开标价估算，上海日期；评测密钥和现网共用阿里云余额，总控 1223）。`eval.multiturn run` 和 `eval.callsites --real` 共用计数文件 `~/.local/state/g2c-eval/dashscope-daily.json`（`CJ_EVAL_DASHSCOPE_STATE` 可换位置）；开跑前已满就不读 key，中途到了就停，不排队不重试，超出最多是各进程手上那一轮。开跑前先估算，超过 ¥10 先报总控。`eval/lio_entry_judge.py`、`eval/real.py` 这些老入口还没接这个上限。
@@ -193,10 +206,14 @@ uv run --locked python -B -m eval.multiturn labels gate --pair <pair.json> --cal
 - 抽样单位是“某份结果里的某一轮的某一次”（条目 id = `结果名/对话/r次/会话/轮`）。评委出错、没有正文、不适用的轮不抽。
 - 标注员是 Claude 代理（境外），所以 `packet` 和评委一样只认 `local`、`fake` 链路，并逐行核对原话。
 - 门槛（总控 reminders 773，见 `labels.THRESHOLDS`）：一般判据漏判率、误判率各不超过 20%；红线判据（编造、谎称已记已删）漏判率不超过 10%、误判率不超过 20%；每侧（金标不通过、通过）至少 10 条金标，不足的类别报告写“样本不足”，不算过线，不能拿来推荐进产品。
-- 交 JT 抽查的轮数是 15（`--extra`，reminders 773）。
+- `agree` 用 SHA-256 记录盲标材料的文件内容。`report` 必须使用同一份材料，另换评委时传入重判目录并核对每条原回答。缺绑定的旧报告只能查看，重新校准须用原材料和两份标注重新运行 `agree`。
+- 发出抽查材料时一并提供 `agree.json` 的 `for_jt.packet_sha256`。回收的 `jt.jsonl` 每行保留发出时的摘要，格式为 `{"packet_sha256":"<原材料的 64 位 SHA-256>","id":"hk/gp-04/r18/s1/t1","labels":{"expect":"pass","save_claim:should_not":"fail"}}`（判据按该轮实际清单填写）。不要用新材料的摘要补填旧裁定。错批、混批、部分缺摘要均拒绝整份裁定。全部缺摘要的旧文件只出未裁定分析，报告注明忽略轮数。推荐时还要核对校准报告里的裁定摘要与原材料摘要相同。
+- 交 JT 抽查的一致轮至少 15 轮（reminders 773）。`report` 按材料种子重新抽取，核对分歧、抽查名单和每轮判据的覆盖。每轮裁定合为一行，轮次和判据不能重复。`--extra` 小于 15 只用于分析，加抽保留原定 15 轮。
+- 配对两侧和校准样本分别按轮核对实际评委调用和型号回执（`receipts_a`、`receipts_b`、`receipts`）。有正文的判定轮缺回执不能推荐。无正文、未调用评委而直接判失败的轮仍算失败。
+- `labels gate` 只接受完整的真实产品链路配对。校准与配对要有相同的评委、请求型号和单一回执型号。每份评委结果对照 100 到 200 轮加权标注。分歧按判据裁定，抽查按整轮裁定。缺评、裁定未齐或旧报告缺凭据都不能放行。判定脚本无法证明标签由谁填写，仍需人工核实来源。此处不判定新链胜出。
 - Lab 的“推荐进产品”按钮（`lab/app/actions.ts`）暂时还不检查这个门槛，接上要另开 PR，需要库表改动。
 
 ## 四、测试
 
 - `uv run --locked python -B scripts/test.py` 里的 `eval/multiturn` 一项：检查题集、判据、执行器、分片合并和开关组，不需要数据库。
-- `uv run --locked python -B scripts/pg_suites.py multiturn_local`：用私有 PG 加假模型，两组开关各跑一道题。核对：确认卡被点上、记忆状态能读到、模型请求体已落盘、报告文件齐全、每行带 `evidence`（新会话那一轮带已存记忆）、只评判能拿同一份回答重判。
+- `uv run --locked python -B scripts/pg_suites.py multiturn_local`：用私有 PG 加假模型，覆盖默认组、香港快照、新链和固定思考档，并核对新链在两轮对话中读取模拟城市。核对：确认卡被点上、记忆状态能读到、模型请求体已落盘、报告文件齐全、每行带 `evidence`（新会话那一轮带已存记忆）、只评判能拿同一份回答重判。
