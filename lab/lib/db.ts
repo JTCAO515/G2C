@@ -282,31 +282,28 @@ async function clearFailures() {
 
 /** One time: answers the old "synthetic" red line capped at 30 get the score their judges gave (lib/redline-rescore.ts). */
 async function rescoreFalseRedLines() {
-  // Claim the key first so only one cold start does the work; give it back if the work fails, so the next start retries.
-  const claimed = await raw(`insert into settings (key, value) values ($1, to_jsonb(now()::text)) on conflict (key) do nothing
-    returning key`, [REDLINE_KEY]);
-  if (!claimed.length) return;
-  try {
-    const rows = await raw(`select a.id, a.transcript, a.final_text, a.rule_checks,
-        coalesce(jsonb_agg(s.dims) filter (where s.answer_id is not null), '[]'::jsonb) as dims
-      from answers a left join answer_scores s on s.answer_id = a.id
-      where a.rule_checks @> '[{"id":"red_line","passed":false}]'::jsonb group by a.id`);
-    let fixed = 0;
-    for (const row of rows) {
-      const next = rescoreRedLine(row.transcript as any, row.final_text as string | null, row.rule_checks as any,
-        row.dims as (Record<string, number> | null)[]);
-      if (!next) continue;
-      await raw(`update answers set rule_checks = $2::jsonb, rule_rate = $3, composite = coalesce($4, composite) where id = $1`,
-        [row.id, json(next.checks), next.rate, next.composite]);
-      fixed++;
-    }
-    await raw(`insert into events (kind, message) values ('seed', $1)`, [
-      `红线误判修复：旧规则把普通英文 synthetic 当成测试数据，${rows.length} 份红线未过的回答里有 ${fixed} 份按评委分重算了综合分`,
-    ]);
-  } catch (error) {
-    await raw(`delete from settings where key = $1`, [REDLINE_KEY]);
-    throw error;
+  if ((await raw(`select 1 from settings where key = $1`, [REDLINE_KEY])).length) return;
+  // The work is idempotent (only rows whose red line still fails are read), so a killed start just redoes the rest
+  // next time; the key goes in last, and only the start that inserts it writes the event.
+  const rows = await raw(`select a.id, a.transcript, a.final_text, a.rule_checks,
+      coalesce(jsonb_agg(s.dims) filter (where s.answer_id is not null), '[]'::jsonb) as dims
+    from answers a left join answer_scores s on s.answer_id = a.id
+    where a.rule_checks @> '[{"id":"red_line","passed":false}]'::jsonb group by a.id`);
+  let fixed = 0;
+  for (const row of rows) {
+    const next = rescoreRedLine(row.transcript as any, row.final_text as string | null, row.rule_checks as any,
+      row.dims as (Record<string, number> | null)[]);
+    if (!next) continue;
+    await raw(`update answers set rule_checks = $2::jsonb, rule_rate = $3, composite = coalesce($4, composite) where id = $1`,
+      [row.id, json(next.checks), next.rate, next.composite]);
+    fixed++;
   }
+  const won = await raw(`insert into settings (key, value) values ($1, to_jsonb(now()::text)) on conflict (key) do nothing
+    returning key`, [REDLINE_KEY]);
+  if (!won.length) return;
+  await raw(`insert into events (kind, message) values ('seed', $1)`, [
+    `红线误判修复：旧规则把普通英文 synthetic 当成测试数据，${rows.length} 份红线未过的回答里有 ${fixed} 份按评委分重算了综合分`,
+  ]);
 }
 
 /** JT confirmed the refill. Recheck Astra on its next scheduled call while preserving its last error. */
