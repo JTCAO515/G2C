@@ -148,3 +148,20 @@ test("the page asks for the consent, blocks without it and links the privacy pol
   assert.equal(w.G2C.T.en.eaAbroad, "I agree to my information being processed outside mainland China (Hong Kong, China and the United States).");
   assert.match(form, /data-i18n="eaAbroad">I agree to my information being processed outside mainland China \(Hong Kong, China and the United States\)\.</);
 });
+
+test("never changes the recipient by shortening or stripping characters inside an email", async (t) => {
+  configure(t);
+  const limit = "a".repeat(64) + "@" + ("b".repeat(60) + ".").repeat(3) + "co.ukx";
+  assert.equal(limit.length, 254);
+  const outbound = t.mock.method(globalThis, "fetch", async (_url, options) => {
+    assert.equal(options.body.get("submission[3]"), limit);
+    return Response.json({ responseCode: 200 });
+  });
+  for (const email of [limit + "z", "gu\u0000est@example.com"]) {
+    assert.deepEqual(await submit({ body: { ...application, email } }),
+      { status: 422, result: { ok: false, error: "invalid", field: "email" } });
+  }
+  assert.equal(outbound.mock.callCount(), 0);
+  assert.equal((await submit({ body: { ...application, email: " " + limit + " " } })).status, 200);
+  assert.equal(outbound.mock.callCount(), 1);
+});
