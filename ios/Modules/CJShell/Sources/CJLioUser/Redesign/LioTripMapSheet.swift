@@ -29,13 +29,27 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
         let shown = LioTripMapDays.shown(day, in: days)
         let shownInput = input.shown(day: shown)
         let mapInput = typeSize.isAccessibilitySize ? shownInput.withoutLegLabels : shownInput
-        layer.content(scene: LioTripMapScene(mapInput, language: language), selectedID: selected) { id in
-            change { selected = id }
+        let scene = LioTripMapScene(mapInput, language: language)
+        Group {
+            if let message = scene.emptyMessage {
+                ScrollView {
+                    if let place = places.first(where: { $0.id == selected }) {
+                        placeCard(place)
+                    } else {
+                        LioTripMapNotice(message: message, language: language)
+                        rows(LioTripMapPlaces.places(places, day: shown), showsDay: shown == nil)
+                    }
+                }
+                .padding(.horizontal, LioTheme.Spacing.md)
+            } else {
+                layer.content(scene: scene, selectedID: selected) { id in
+                    change { selected = id }
+                }
+                .accessibilityIdentifier("lio.tripmap.full.map")
+                .safeAreaInset(edge: .bottom, spacing: 0) { sheet(day: shown) }
+            }
         }
-        // The map draws under the bars but fits its points inside them (MapKit frames the camera in the safe area).
-        .accessibilityIdentifier("lio.tripmap.full.map")
         .safeAreaInset(edge: .top, spacing: 0) { topBar(legend: legend, shown: shown) }
-        .safeAreaInset(edge: .bottom, spacing: 0) { sheet(day: shown) }
         .background(LioTheme.paper)
         .task(id: days) {
             guard !started, !days.isEmpty else { return }
@@ -81,18 +95,21 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
         .padding(.vertical, LioTheme.Spacing.xs)
     }
 
+    private func placeCard(_ place: LioTripMapPlace) -> some View {
+        LioTripMapPlaceCard(place: place, language: language, showDriver: { driver = place },
+                            close: { change { selected = nil } })
+    }
+
     @ViewBuilder private func sheet(day: Int?) -> some View {
         let list = LioTripMapPlaces.places(places, day: day)
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             Capsule().fill(LioTheme.hairline).frame(width: 36, height: 5)
                 .frame(maxWidth: .infinity).accessibilityHidden(true)
             if let place = places.first(where: { $0.id == selected }) {
-                let card = LioTripMapPlaceCard(place: place, language: language, showDriver: { driver = place },
-                                               close: { change { selected = nil } })
                 // As tall as the card, up to 440 pt: on a small screen at large text sizes it scrolls rather than
                 // pushing the map away.
                 ScrollView {
-                    card.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { cardHeight = $0 }
+                    placeCard(place).onGeometryChange(for: CGFloat.self) { $0.size.height } action: { cardHeight = $0 }
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .frame(height: min(cardHeight, 440))
@@ -162,6 +179,9 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
                     if let english = place.secondName {
                         Text(english).lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary)
                     }
+                    if place.coordinate == nil, let address = place.address {
+                        Text(address).lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary)
+                    }
                     // At accessibility sizes the time goes under the names, so the names keep the width.
                     if typeSize.isAccessibilitySize, let time = place.time {
                         Text(time).lioTypeface(.timeMono).foregroundStyle(LioTheme.inkSecondary)
@@ -179,7 +199,7 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(LioTripMapPlaces.spoken(place, language: language))
-        .accessibilityHint(language.text("Shows this place on the map", "在地图上查看这个地点"))
+        .accessibilityHint(language.text("Shows place details", "查看地点详情"))
         .accessibilityIdentifier("lio.tripmap.sheet.place.\(place.id)")
     }
 }
