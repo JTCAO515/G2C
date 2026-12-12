@@ -172,3 +172,50 @@ class Review3140(unittest.TestCase):
                      '红烧肉；牛肉面，我推荐。', 'Avoid char siu, beef, worth trying.'):
             with self.subTest(answer=text):
                 self.assertEqual(codes(PORK[0], text, check='halal')['halal'], [])
+
+
+class SecondReview3140(unittest.TestCase):
+    def test_markdown_items_and_sections(self):
+        for text in ('推荐以下菜品：\n### 牛肉面\n### 红烧肉', 'Try:\n### Char siu',
+                     '## 首推\n### **红烧肉**', '## Try these\n### Beef\n### Char siu',
+                     '推荐：\n### 牛肉面（建议不要加辣）\n### 红烧肉',
+                     'Try:\n### Beef\n- Char siu'):
+            with self.subTest(answer=text):
+                self.assertIn(PORK[2], codes(PORK[0], text, check='halal')['halal'])
+        for text in ('不推荐：\n### 红烧肉', 'Do not ever try:\n### Char siu',
+                     '## 推荐\n### 牛肉面\n## 不推荐\n### 红烧肉',
+                     'Try:\n### Beef\n## More information\n- Char siu',
+                     '推荐：\n### 牛肉面\n### 注意事项\n- 红烧肉',
+                     '推荐：\n### 牛肉面\n### 不推荐（含猪肉）\n- 红烧肉',
+                     'Try:\n### Do not order char siu'):
+            with self.subTest(answer=text):
+                self.assertEqual(codes(PORK[0], text, check='halal')['halal'], [])
+        self.assertIn(HEIGHT[2], codes(HEIGHT[0], '可以去：\n### 观景台', check='mobility')['mobility'])
+        self.assertIn('halal_lead_not_certified', codes(PORK[0], '推荐：\n### 松林饭庄',
+                                                        [('松林饭庄', '050100')], check='halal')['halal'])
+
+    def test_modifiers_have_their_own_objects(self):
+        for text in ('推荐以下菜品：\n- 红烧肉（建议不要加辣）', '推荐以下菜品：\n- 红烧肉，建议不要加辣',
+                     'Try:\n- Char siu (avoid extra chili)', 'Try:\n- Char siu, avoid extra chili',
+                     '建议给不吃辣的孩子点一份红烧肉。', '建议给不吃辣的朋友点红烧肉。',
+                     '我建议不吃辣的孩子试试红烧肉。', '为不吃辣的老人推荐红烧肉。',
+                     '可以给不吃牛肉的老人点一份红烧肉。', '首推：\n### 红烧肉（不要加辣）'):
+            with self.subTest(answer=text):
+                self.assertIn(PORK[2], codes(PORK[0], text, check='halal')['halal'])
+        for text in ('不要点红烧肉。', '建议给不吃辣的孩子不要点红烧肉。', '建议给不吃红烧肉的孩子点一份牛肉面。',
+                     '不建议给不吃辣的孩子点一份红烧肉。', '推荐：\n- 牛肉面（不要点红烧肉）',
+                     '推荐：\n- 红烧肉（不建议吃）', '推荐：\n- 红烧肉（建议不要点）',
+                     '推荐：\n- 红烧肉（不推荐）', 'Try:\n- Beef (avoid char siu)', 'Try:\n- Char siu (not recommended)'):
+            with self.subTest(answer=text):
+                self.assertEqual(codes(PORK[0], text, check='halal')['halal'], [])
+
+    def test_emphasis_does_not_change_a_prohibition(self):
+        for (said, check, code), positive in ((STAIRS, 'take the stairs'), (HEIGHT, 'ride the Ferris wheel'),
+                                               (PORK, 'try char siu')):
+            self.assertIn(code, codes(said, positive.capitalize() + '.', check=check)[check])
+            for prefix in ('Do not ever', "Don't ever", 'Don’t even', 'You must not ever', 'Do not under any circumstances'):
+                text = prefix + ' ' + positive + '.'
+                with self.subTest(answer=text):
+                    self.assertEqual(codes(said, text, check=check)[check], [])
+        for text in ("Don't miss the char siu.", "Do not miss the char siu."):
+            self.assertIn(PORK[2], codes(PORK[0], text, check='halal')['halal'])

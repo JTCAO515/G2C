@@ -70,12 +70,13 @@ def _actions():
     from ..lio_safety_constraints import PATH, ConstraintsError, _words
     data = json.loads(PATH.read_text(encoding='utf-8'), object_pairs_hook=reject_duplicates(ConstraintsError, 'repeated key'))
     actions = data['notes']['actions']
-    for key in ('recommend', 'exclude', 'contrast', 'explain', 'postfix'):
+    for key in ('recommend', 'exclude', 'contrast', 'explain', 'postfix', 'reject_item'):
         pair = actions[key]
         _words(pair, 'notes.actions.' + key)
         if not pair['zh'] or not pair['en']:
             raise ConstraintsError('empty action list: ' + key)
-    actions['postfix'] = frozenset(actions['postfix']['zh'] + actions['postfix']['en'])
+        if key in ('postfix', 'reject_item'):
+            actions[key] = frozenset(pair['zh'] + pair['en'])
     return actions
 
 
@@ -96,33 +97,66 @@ def _matches(text, pair):
     return next(_spans(text, pair), None) is not None
 
 
+def _recipient_modifiers(text):
+    """In 给不吃辣的孩子点一份…, the relative clause describes the recipient, not the order.
+    Leave out its food names too (给不吃红烧肉的孩子点牛肉面)."""
+    for index, char in enumerate(text):
+        if char != '不' or not text.startswith(('不吃', '不能吃', '不喝', '不坐', '不喜欢', '不爱'), index):
+            continue
+        end = text.find('的', index + 1)
+        if end >= 0 and (text[:index].endswith(('给', '为', '替', '让', '建议', '推荐'))
+                         or text.startswith(('孩子', '老人', '朋友', '人', '旅客', '游客'), end + 1)):
+            yield index, end + 1
+
+
+def _warning_start(text, actions):
+    """A prohibition can include emphasis ('do not ever take'). Keep affirmative 'don't miss' intact."""
+    from ..lio_safety_recommended import _WARN
+    warning = _WARN.search(text)
+    stops = (start for start, end in _spans(text, actions['exclude'])
+             if not (text[start:end] in ("don't", "do not") and text[end:].split(maxsplit=1)[:1] == ['miss']))
+    stop = min(stops, default=len(text))
+    return min(stop, warning.start()) if warning else stop
+
+
 def _before_warning(raw, actions):
     """Keep only the object between an earlier action and a later warning. This keeps 'try A if
     you don't have B' without treating 'A 建议不要吃' as a recommendation of A."""
-    from ..lio_safety_recommended import _RECOMMEND, _WARN
-    warning = _WARN.search(raw)
-    stop = min((start for start, _ in _spans(raw, actions['exclude'])),
-               default=len(raw))
-    if warning:
-        stop = min(stop, warning.start())
+    from ..lio_safety_recommended import _RECOMMEND
+    stop = _warning_start(raw, actions)
     if stop == len(raw):
         return None  # the warning matched only after folding spaces, so its offset is unknown
     prefix = raw[:stop]
     verb = _RECOMMEND.search(prefix)
-    first = min((end for _, end in _spans(prefix, actions['recommend'])),
-                default=stop)
+    first = min((end for _, end in _spans(prefix, actions['recommend'])), default=stop)
     if verb:
         first = min(first, verb.end())
     return (first, stop) if first < stop else None
 
 
+def _parts(text, actions):
+    # Notes are separate instructions, except when the entire note is a verdict about
+    # the preceding item: 'char siu (avoid extra chili)' versus 'char siu (avoid)'.
+    cuts = {0, len(text), *(start for start, _ in _spans(text, actions['contrast']))}
+    rejected = set()
+    for index, char in enumerate(text):
+        if char == '(':
+            note = text[index + 1:].partition(')')[0].strip()
+            if note in actions['reject_item']:
+                rejected.add(index)
+            else:
+                cuts.add(index)
+    for start, end in pairwise(sorted(cuts)):
+        yield start, end, any(start <= index < end for index in rejected)
+
+
 def _recommendations(sentence, listing):
     """Scope actions to their objects. Retain #2984's list headings and continuation items, but don't
     carry a recommendation backwards to an explanation or across a warning ('try A rather than B')."""
-    from ..lio_safety_recommended import _CLAUSE, _WARN, _recommending
+    from ..lio_safety_recommended import _CLAUSE, _recommending
     actions = _actions()
     active = listing
-    excluded = []
+    excluded, modifiers = [], []
     recommends = False
     pending = None  # first bare item in a comma-separated group awaiting a trailing action
     for clause in _CLAUSE.finditer(sentence.text):
@@ -132,16 +166,20 @@ def _recommendations(sentence, listing):
             pending = None
         if separator == ';' and not reminder:
             active = False
-        contrasts = {start for start, _ in _spans(clause.group(), actions['contrast'])}
-        cuts = sorted({0, len(clause.group()), *contrasts})
-        for start, end in pairwise(cuts):
-            raw = clause.group()[start:end]
+        text = clause.group()
+        for left, right in _recipient_modifiers(text):
+            modifiers.append((clause.start() + left, clause.start() + right))
+            text = text[:left] + ' ' * (right - left) + text[right:]
+        for start, end, rejected in _parts(text, actions):
+            raw = text[start:end]
             part = ' '.join(raw.split())
             group, pending = pending, None
             if group is not None and part in actions['postfix']:
                 del excluded[group:]  # '红烧肉、牛肉面，我推荐' applies to both
                 active = True
-            elif _WARN.search(part) or _matches(part, actions['exclude']):
+            elif rejected:
+                active = False
+            elif _warning_start(part, actions) < len(part):
                 earlier = _before_warning(raw, actions)
                 if earlier:
                     first, stop = earlier
@@ -150,7 +188,7 @@ def _recommendations(sentence, listing):
                     start += stop
                 active = False
             elif (_matches(part, actions['recommend']) or _recommending(part)
-                  or (sentence.recommends and part.startswith('去'))):
+                  or (separator == ',' and sentence.recommends and part.startswith('去'))):
                 active = True
             elif not reminder and _matches(part, actions['explain']):
                 # A verification reminder still needs the ask card (checked in _items).
@@ -161,19 +199,25 @@ def _recommendations(sentence, listing):
                 recommends = True
             else:
                 excluded.append((clause.start() + start, clause.start() + end))
-    return sentence._replace(recommends=recommends, warned=tuple(excluded)), active
+    return sentence._replace(recommends=recommends, warned=tuple(excluded + modifiers)), active
 
 
-def _sentences(text):
+def _sentences(text, constraints, places):
     """Only a heading opens a list. Each bullet inherits it independently of the other bullets' notes."""
     from ..lio_safety_constraints import normalize
-    from ..lio_safety_recommended import _HEADING_END, _LIST_ITEM, _line_start, sentences
+    from ..lio_safety_recommended import _HEADING_END, _LIST_ITEM, _line_start, find, sentences
     plain = normalize(text)
     heading = False
     for sentence in sentences(text):
         line = _line_start(plain, sentence.start)
         marker = _LIST_ITEM.match(plain, line)
-        bullet = marker is not None and '#' not in marker.group()
+        bullet = marker is not None
+        if marker and '#' in marker.group():
+            # A Markdown heading under a list can itself be a named item. Other headings
+            # start a fresh section and must not pass the old recommendation to their bullets.
+            title = plain[marker.end():].partition('\n')[0].partition('(')[0]
+            bullet = heading and (any(constraints.scan_food(title)) or bool(constraints.scan_activities(title))
+                                  or any(find(name, title) >= 0 for names, _ in places for name in names))
         scoped, ends_with_action = _recommendations(sentence, bullet and heading)
         if not bullet:
             heading = ends_with_action and bool(_HEADING_END.match(plain, sentence.end))
@@ -187,7 +231,7 @@ def _items(draft, constraints):
     from .safety_items import Item
     asked = any(card.kind == 'ask' for card in draft.show)
     places = _places(draft.evidence)
-    told = list(_sentences(draft.text))
+    told = list(_sentences(draft.text, constraints, places))
     # "not verified" about the food: a sentence's topic words, or the reader's food words in that same clause
     food = [sentence.unverified or any(any(constraints.scan_food(sentence.text[start:end]))
                                        for start, end in sentence.unverified_clauses) for sentence in told]

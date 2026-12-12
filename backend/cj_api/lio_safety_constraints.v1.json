@@ -8,12 +8,12 @@
   "gaps": "No lift or step data for metro stations. No accessibility data for sights. Free text can imply an unsuitable choice without naming it (去吃当地烤串), use new or dialect names or actions outside the Chinese and English lists, or split a suggestion across sentences. Comparisons and indirect negation can be ambiguous. No match does not establish safety.",
   "actions": {
    "recommend": {
-    "zh": ["推荐", "建议", "可以去", "可以吃", "可以坐", "可以点", "可以乘坐", "可以搭乘", "可以来一份", "不妨", "试试看", "值得品尝", "首推", "必点", "不容错过"],
-    "en": ["recommend", "suggest", "try", "go to", "you could have", "you can have", "you might like", "you should have", "you could order", "ride the", "opt for", "give it a try", "take the", "you could eat", "you could ride"]
+    "zh": ["推荐", "建议", "可以给", "可以去", "可以吃", "可以坐", "可以点", "可以乘坐", "可以搭乘", "可以来一份", "不妨", "试试看", "值得品尝", "首推", "必点", "不容错过"],
+    "en": ["recommend", "suggest", "try", "go to", "you could have", "you can have", "you might like", "you should have", "you could order", "ride the", "opt for", "give it a try", "take the", "you could eat", "you could ride", "do not miss", "don't miss"]
    },
    "exclude": {
     "zh": ["不建议", "不推荐", "不太建议", "不太推荐", "不要", "别点", "别尝", "别试", "别选", "别乘", "不能", "不可", "不该", "不应", "不必", "不吃", "不坐", "不点", "不用爬", "无需爬", "不值得", "忌食", "远离", "而不是", "而非", "并非", "不是我推荐", "不是推荐", "不是建议", "不做推荐", "不作推荐", "不再推荐", "不再建议", "不会推荐", "没必要", "建议先问", "建议询问", "建议确认", "建议核实", "建议先确认", "建议查看", "是否可以", "能否推荐", "有人推荐", "店家推荐", "推荐语", "不用坐", "不用乘", "无需坐", "无需乘", "不需要坐", "无需去", "不去", "没有推荐", "没推荐", "未推荐", "没有建议", "没建议", "未建议", "不首推", "没有首推", "未首推", "别尝试", "没说可以", "没有说可以"],
-    "en": ["not to", "not try", "not go", "not suggest", "not suggesting", "not worth", "isn't worth", "not a recommendation", "isn't a recommendation", "not something", "don't recommend", "don't suggest", "don't think", "don't advise", "don't ride", "don't have", "don't visit", "do not visit", "do not ride", "do not have", "wouldn't", "shouldn't", "should not", "would not", "can't recommend", "can't suggest", "cannot recommend", "cannot suggest", "never", "avoiding", "skipping", "against", "rather than", "instead of", "but not", "and not", "stay away from", "no need to", "recommend asking", "recommend checking", "suggest asking", "suggest checking", "try to find out", "whether you can", "whether you could", "you could have asked", "some people recommend", "the recommendation", "menu says", "suggest not", "recommend not", "not eating", "not taking", "not trying", "not going", "not ordering", "not riding", "not visiting", "not having", "not a good choice", "must not", "mustn't", "not take", "not ride", "not order", "not eat", "not visit", "not have", "cannot take", "cannot ride", "cannot have", "can't take", "can't ride", "can't have", "not asking"]
+    "en": ["not to", "not try", "not go", "not suggest", "not suggesting", "not worth", "isn't worth", "not a recommendation", "isn't a recommendation", "not something", "don't recommend", "don't suggest", "don't think", "don't advise", "don't ride", "don't have", "don't visit", "do not visit", "do not ride", "do not have", "wouldn't", "shouldn't", "should not", "would not", "can't recommend", "can't suggest", "cannot recommend", "cannot suggest", "never", "avoiding", "skipping", "against", "rather than", "instead of", "but not", "and not", "stay away from", "no need to", "recommend asking", "recommend checking", "suggest asking", "suggest checking", "try to find out", "whether you can", "whether you could", "you could have asked", "some people recommend", "the recommendation", "menu says", "suggest not", "recommend not", "not eating", "not taking", "not trying", "not going", "not ordering", "not riding", "not visiting", "not having", "not a good choice", "must not", "mustn't", "not take", "not ride", "not order", "not eat", "not visit", "not have", "cannot take", "cannot ride", "cannot have", "can't take", "can't ride", "can't have", "not asking", "do not", "don't"]
    },
    "contrast": {
     "zh": ["但", "而不是", "而非", "而是", "却可以", "改为", "改吃", "改坐", "并避免", "并不推荐", "并不建议", "的朋友", "的人", "的旅客", "的游客", "所以", "也可以", "则可以", "的话"],
@@ -22,6 +22,10 @@
    "explain": {
     "zh": ["是用", "做的", "制成", "含有", "一般用", "通常用", "含猪肉", "含花生", "是猪肉", "有猪肉", "用猪肉", "有花生", "常用", "由猪肉"],
     "en": ["made with", "made from", "made of", "contains", "usually has", "not", "without"]
+   },
+   "reject_item": {
+    "zh": ["不推荐", "不建议", "不建议吃", "不建议点", "不建议坐", "不建议去", "建议不要点", "建议不要吃", "建议避开", "不要吃", "不要点", "不要坐", "不要去", "别点", "别吃", "避开", "避免", "慎选", "不适合"],
+    "en": ["avoid", "skip", "not recommended", "not suitable", "not for you", "avoid it", "skip it", "do not order", "don't order", "do not try", "don't try"]
    },
    "postfix": {
     "zh": ["可以试试", "可以尝尝", "建议试试", "我推荐", "值得一试", "值得一去", "值得品尝", "推荐", "必点"],
