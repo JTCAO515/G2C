@@ -30,6 +30,12 @@ final class LioServerTripPlans {
     /// depends on changed (the phone's list, the open chat's trips, an undo).
     static let minimumInterval: Duration = .seconds(30)
 
+    private let placesEnabled: Bool
+
+    init(placesEnabled: Bool = LioChatTripPlacesFeature.enabledInBuild) {
+        self.placesEnabled = placesEnabled
+    }
+
     private(set) var plans: [LioPlanSummary] = []
     @ObservationIgnored private var owner: UUID?
     @ObservationIgnored private var attempt = 0
@@ -79,9 +85,14 @@ final class LioServerTripPlans {
                 read[entry.tripID] = known
                 continue
             }
+            // A changed or unknown version can keep the earlier schedule, never its old taxi destinations.
+            let earlier = known.map { plan in
+                LioPlanSummary(tripID: plan.tripID, tripVersion: plan.tripVersion, title: plan.title,
+                               startDate: plan.startDate, undated: plan.undated, days: plan.days)
+            }
             guard reads < Self.readsPerRefresh else {
                 // Out of reads for this visit: an earlier copy stays; a trip not read yet waits for the next visit.
-                read[entry.tripID] = known
+                read[entry.tripID] = earlier
                 continue
             }
             reads += 1
@@ -89,11 +100,23 @@ final class LioServerTripPlans {
                 let record = try await library.detail(entry.tripID)
                 // A read finished after the tab went away: stop here rather than read the rest.
                 guard mine == attempt, !Task.isCancelled else { return }
-                read[entry.tripID] = record.flatMap(LioPlanSummary.init(serverTrip:))
+                guard let record else { continue }
+                let includePlaces = placesEnabled && owner != nil && entry.version != nil
+                guard let plan = try LioPlanSummary(serverTrip: record, includePlaces: includePlaces) else { continue }
+                // A detail can race a listing. Never attach it to a different trip or version.
+                guard plan.tripID == entry.tripID, entry.version == nil || entry.version == Int(plan.tripVersion) else {
+                    read[entry.tripID] = earlier
+                    continue
+                }
+                if let known, plan.tripVersion < known.tripVersion {
+                    read[entry.tripID] = earlier
+                    continue
+                }
+                read[entry.tripID] = plan
             } catch {
                 // A read cut short (the tab went away) must not publish half a list.
                 guard mine == attempt, !Task.isCancelled else { return }
-                read[entry.tripID] = known
+                read[entry.tripID] = earlier
             }
         }
         guard mine == attempt, !Task.isCancelled else { return }
@@ -116,18 +139,48 @@ final class LioServerTripPlans {
     }
 }
 
+private extension LioTripLibrary.Record {
+    /// #1723: the same validated source snapshots as All Trips, never a lookup by display name.
+    func serverPlaces() throws -> [TripPlaceProjection] {
+        switch self {
+        case .legacy(let value):
+            try TripPlaceProjection.read(from: value.document)
+        case .calendar(let value):
+            switch value.content {
+            case .legacy(let document): try TripPlaceProjection.read(from: document)
+            case .calendar(let document): try TripPlaceProjection.read(from: document)
+            }
+        }
+    }
+}
+
 extension LioPlanSummary {
-    /// A trip read from the server's library, as the chat's own plans are: names and times only, every place
-    /// unconfirmed (no map marker, taxi or driver card). A trip without a single stop has nothing to show at home.
+    /// The Journey's legacy display and builds without place reads keep names and times only.
     init?(serverTrip record: LioTripLibrary.Record) {
+        self.init(serverTrip: record, places: [])
+    }
+
+    fileprivate init?(serverTrip record: LioTripLibrary.Record, includePlaces: Bool) throws {
+        let places: [TripPlaceProjection]
+        do {
+            places = includePlaces ? try record.serverPlaces() : []
+        } catch TripFailure.invalidResponse {
+            // A malformed place must not hide the schedule or become a confirmed address.
+            self.init(serverTrip: record)
+            return
+        }
+        self.init(serverTrip: record, places: places)
+    }
+
+    private init?(serverTrip record: LioTripLibrary.Record, places: [TripPlaceProjection]) {
         let itinerary: LioItinerary
         let version: Int
         switch record {
         case .legacy(let value):
-            itinerary = LioItinerary(value)
+            itinerary = LioItinerary(value, places: places)
             version = value.version
         case .calendar(let value):
-            itinerary = LioItinerary(value)
+            itinerary = LioItinerary(value, places: places)
             version = value.version
         }
         guard itinerary.days.contains(where: { !$0.stops.isEmpty }) else { return nil }
@@ -137,11 +190,26 @@ extension LioPlanSummary {
         case .undated: start = nil
         case nil: start = itinerary.days.first?.date
         }
-        self.init(tripID: itinerary.id, tripVersion: Int64(version), title: itinerary.title, startDate: start,
-                  undated: start == nil, days: itinerary.days.map { day in
-            Day(number: day.number, date: day.date, items: day.stops.map {
-                Item(id: $0.id, label: $0.name, startTime: $0.time, endTime: $0.endTime, fixed: $0.fixed)
-            })
-        })
+        let days = itinerary.days.map { day in
+            LioRichItinerary.Day(number: day.number, date: day.date, theme: "", area: "",
+                                 stops: day.stops.map { $0.serverStop }, legs: [])
+        }
+        self.init(tripID: itinerary.id, tripVersion: Int64(version), source: .chat, startDate: start,
+                  itinerary: .init(title: itinerary.title, undated: start == nil, days: days, lodgingArea: "", hotels: []))
+    }
+}
+
+private extension LioItinerary.Stop {
+    /// Only a source-bound GCJ-02 point yields a destination. Old records have no itinerary kind.
+    var serverStop: LioRichItinerary.Stop {
+        let place: LioRichItinerary.Place
+        if let taxiDestination, let point, LioTripDisplayText.permits(taxiDestination.nameEN),
+           taxiDestination.addressZH.map(LioTripDisplayText.permits) ?? true {
+            place = .init(nameZH: name, nameEN: taxiDestination.nameEN, address: taxiDestination.addressZH,
+                          matched: true, point: point)
+        } else {
+            place = .init(nameZH: name, nameEN: name, address: nil, matched: false, point: nil)
+        }
+        return .init(id: id, kind: .unspecified, text: "", time: time, place: place, note: nil, tip: nil, fixed: fixed)
     }
 }
