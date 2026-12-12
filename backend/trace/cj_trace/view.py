@@ -88,6 +88,8 @@ def runs(cursor, *, hours=24, limit=200):
                    count(*) FILTER (WHERE status NOT IN ('ok','pass')) AS failures,
                    array_agg(DISTINCT chain ORDER BY chain) AS chains,
                    count(*) FILTER (WHERE kind='model') AS models,
+                   count(attempt_id) FILTER (WHERE kind='model') >
+                       count(DISTINCT attempt_id) FILTER (WHERE kind='model') AS repeated_attempt,
                    CASE WHEN bool_and(input_tokens IS NOT NULL) FILTER (WHERE kind='model')
                         THEN sum(input_tokens) FILTER (WHERE kind='model') END AS sent,
                    CASE WHEN bool_and(output_tokens IS NOT NULL) FILTER (WHERE kind='model')
@@ -104,12 +106,15 @@ def runs(cursor, *, hours=24, limit=200):
             GROUP BY scope,conversation_id,run_id ORDER BY started DESC LIMIT %s
         )
         SELECT r.started,r.scope,r.conversation_id,r.run_id,r.calls,r.failures,r.chains,r.models,
-               r.sent,r.received,r.cached,n.input->'calls'
+               r.sent,r.received,r.cached,r.repeated_attempt,n.input->'calls'
         FROM recent r LEFT JOIN cj_lio_turn_trace n ON n.id=r.note_id AND {LIVE}
         ORDER BY r.started DESC""", (hours, limit))
     results = []
-    for started, scope, chat, rid, calls, failures, chains, models, sent, received, cached, note in cursor:
-        if note is not None:
+    for started, scope, chat, rid, calls, failures, chains, models, sent, received, cached, repeated, note in cursor:
+        if repeated:
+            # The rows can disagree. Keep the trace visible but never report a total for a replayed attempt.
+            sent = received = cached = None
+        elif note is not None:
             sent, received, cached = _turn_usage(note, models)
         results.append(dict(started_at=started, account=account(scope), conversation_id=chat, run_id=rid,
                             calls=calls, failures=failures, chains=list(chains), input_tokens=sent,
