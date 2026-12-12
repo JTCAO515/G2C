@@ -45,6 +45,13 @@ private func nested(_ depth: Int) -> String { String(repeating: "[", count: dept
         #expect(throws: Refused.self) { try invalid.check() }
     }
 
+    @Test(arguments: ["[1,]", "[null,  ]", "[[0,]]", #"{"items":[1,]}"#])
+    func missingArrayElementsAreNeverNumberTokens(_ text: String) {
+        #expect(!accepted(Default.self, text))
+        #expect(!accepted(Fragments.self, text))
+        #expect(!accepted(ObjectRoot.self, text))
+    }
+
     @Test func policyDifferencesStayExplicit() {
         #expect(accepted(Default.self, "[]") && !accepted(ObjectRoot.self, "[]") && accepted(ObjectRoot.self, " {} "))
         #expect(accepted(Default.self, nested(32)) && !accepted(Shallow.self, nested(33)) && accepted(Shallow.self, nested(32)))
