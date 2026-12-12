@@ -417,6 +417,7 @@ struct LioLanguagePicker: View {
     let shell: ShellState
     /// The Me icon well; off on the invitation and sign-in pages, whose design is settled (#2683).
     var showsIcon = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Menu {
@@ -426,16 +427,24 @@ struct LioLanguagePicker: View {
                 Text("简体中文").tag(ShellLanguage.chinese)
             }
         } label: {
-            HStack(spacing: showsIcon ? 12 : nil) { // default spacing where the picker has no icon (invite and sign-in pages)
-                if showsIcon { LioMeRowIcon("globe") } // #2683: the same icon well as the other Me rows.
-                RunReadableText(text: shell.language.text("Language", "语言"), color: LioTheme.ink)
-                Spacer(minLength: 8)
-                RunReadableText(text: shell.language.text("English", "简体中文"), color: LioTheme.inkSecondary)
-                    .fixedSize(horizontal: true, vertical: true)
-                Image(systemName: "chevron.up.chevron.down").font(.caption)
-                    // On Me the chevron matches Appearance's; the invitation and sign-in pages keep theirs.
-                    .foregroundStyle(showsIcon ? AnyShapeStyle(LioTheme.inkSecondary) : AnyShapeStyle(.tint))
-                    .accessibilityHidden(true)
+            let stacked = showsIcon && typeSize.isAccessibilitySize
+            let layout = stacked
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                : AnyLayout(HStackLayout(spacing: showsIcon ? 12 : nil))
+            layout {
+                HStack(spacing: 12) {
+                    if showsIcon { LioMeRowIcon("globe") }
+                    RunReadableText(text: shell.language.text("Language", "语言"), color: LioTheme.ink)
+                }
+                if !stacked { Spacer(minLength: 8) }
+                HStack(spacing: showsIcon ? 12 : nil) {
+                    RunReadableText(text: shell.language.text("English", "简体中文"), color: LioTheme.inkSecondary)
+                        .fixedSize(horizontal: !stacked, vertical: true)
+                    if stacked { Spacer(minLength: 8) }
+                    Image(systemName: "chevron.up.chevron.down").font(.caption)
+                        .foregroundStyle(showsIcon ? AnyShapeStyle(LioTheme.inkSecondary) : AnyShapeStyle(.tint))
+                        .accessibilityHidden(true)
+                }
             }
             .frame(minHeight: 44)
             .contentShape(Rectangle())
