@@ -25,6 +25,15 @@ class CalendarOrdinals(unittest.TestCase):
         with self.assertRaises(InvalidInput):
             absolute_fixed_days('第一天到第0天', date(2026, 12, 24))
 
+    def test_unsupported_day_mentions_cannot_disappear_beside_a_valid_day(self):
+        for text in ('第一天到第1.5天', '第一天到最后一天', 'day 1 or day nine',
+                     'day 1 through the fourth day', 'Day 1–3'):
+            with self.subTest(text=text), self.assertRaises(InvalidInput):
+                fixed_ordinals(text, 14)
+            with self.subTest(text=text), self.assertRaises(InvalidInput):
+                absolute_fixed_days(text, date(2026, 12, 24))
+        self.assertEqual(fixed_ordinals('Day 1 - 09:00 hotel meetup', 3), (1, 1))
+
     def test_missing_ambiguous_reversed_and_out_of_range_are_not_repaired(self):
         for quote in ('酒店集合', '第4天酒店集合', 'Day 0 meetup', '第0天集合',
                       '第一天和第三天集合', 'day 1 or day 2', '不是第1天而是第2天',

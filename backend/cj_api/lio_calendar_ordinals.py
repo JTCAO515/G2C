@@ -9,19 +9,23 @@ from .lio_planning_grounding import NUMBERS
 
 # Match the whole number before validating it. Ignoring a bad second endpoint
 # would turn a range or an alternative into a confident one-day commitment.
-_DAY = re.compile(r'第\s*([+-]?[零〇一二两三四五六七八九十百千万\d]+)\s*天([后之]?)|'
-                  r'\bday\s+([+-]?\d+(?:\.\d+)?)\b|\b(first|second|third)\s+day\b', re.I)
+_DAY = re.compile(
+    r'第\s*(?P<zh>[+-]?[零〇一二两三四五六七八九十百千万\d]+(?:[.．]\d+)?)\s*天(?P<relative>[后之])?'
+    r'|\bday\s+(?P<number>[+-]?\d+(?:\.\d+)?)\b(?P<short_range>\s*[–—-]\s*\d+\b(?!:))?'
+    r'|\b(?P<ordinal>first|second|third)\s+day\b'
+    r'|(?P<unsupported>最后一天|\b(?:fourth|fifth|sixth|seventh|eighth|ninth|tenth|last)\s+day\b'
+    r'|\bday\s+(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b)', re.I)
 _ENGLISH_ORDINAL = {'first': 1, 'second': 2, 'third': 3}
 _RANGE = re.compile(r'\s*(?:到|至|[–—-]|to|through)\s*', re.I)
 _TENS = re.compile(r'([二三四五六七八九]?)十([一二三四五六七八九]?)')
 
 
 def _ordinal(match):
-    if match[4]:
-        return _ENGLISH_ORDINAL[match[4].casefold()]
-    if match[2]:
-        raise InvalidInput('relative day is not a fixed ordinal')
-    raw = match[1] or match[3]
+    if match['unsupported'] or match['relative'] or match['short_range']:
+        raise InvalidInput('unsupported fixed day expression')
+    if match['ordinal']:
+        return _ENGLISH_ORDINAL[match['ordinal'].casefold()]
+    raw = match['zh'] or match['number']
     if re.fullmatch(r'[1-9][0-9]?', raw):
         return int(raw)
     if raw in NUMBERS:
