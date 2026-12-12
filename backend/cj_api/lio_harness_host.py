@@ -549,10 +549,12 @@ class HarnessDispatch:
         # nothing, and a message refused for its content is not one to learn from (#2814 review, ninth round).
         filtered = any(call.get('kind') == 'model' and call.get('finish') == 'content_filter'
                        for call in result.trace.get('calls', ()))
+        # Use the final gate decision: a fixed-only refusal must not call a model through extraction either (#2990).
+        gate = result.trace.get('gate', {})
         memory = getattr(worker, 'lio_memory', None)
         publish = (memory.extract(worker, binding) if memory is not None and channel != 'program' and not filtered
                    and getattr(worker, 'lio_no_memory_extract', None) != binding.run_id
-                   and not result.trace.get('gate', {}).get('notice') else None)
+                   and not gate.get('notice') and gate.get('risk') != 'decline' else None)
         run.event('completed')
         if publish is not None:
             publish()
