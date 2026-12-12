@@ -926,6 +926,16 @@
    "case": "weather-4-en",
    "body": "Tickets secured.",
    "reason": "done_for_you"
+  },
+  {
+   "case": "weather-3-zh",
+   "body": "大风黄色预警：阵风可达8级\n请在大风黄色预警：阵风可达8级时出发。",
+   "reason": "number"
+  },
+  {
+   "case": "weather-3-en",
+   "body": "Official wording (Chinese): 大风黄色预警：阵风可达8级\nOfficial wording (Chinese): 大风黄色预警：阵风可达8级",
+   "reason": "number"
   }
  ]
 }
