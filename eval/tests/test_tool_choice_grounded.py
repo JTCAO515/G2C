@@ -118,6 +118,7 @@ def test_dual_report_keeps_original_score(loaded):
 
 
 @pytest.mark.parametrize('miss', [Reply(), Reply(error='offline'), replace(DIRECT, finish='length'),
+                                  Reply(text='You can'), Reply(text='You can', error='TimeoutError'),
                                   replace(DIRECT, finish='tool_calls'), Reply(tool_calls=(WRONG,))])
 @pytest.mark.parametrize('group,other,count', [('e', 'b', 4), ('b', 'e', 2)])
 def test_one_miss_loses_the_case_only_for_its_candidate_and_group(loaded, miss, group, other, count):
@@ -129,7 +130,10 @@ def test_one_miss_loses_the_case_only_for_its_candidate_and_group(loaded, miss, 
             return next(replies)
         return DIRECT
 
-    report = tool_choice.grounded_report(comparison(loaded, answer))
+    run = comparison(loaded, answer)
+    attempts = [row for row in run.rows if row['candidate'] == 'd' and row['case'] == group + '-01']
+    assert [row['grounded'] for row in attempts] == [True, True, False]
+    report = tool_choice.grounded_report(run)
     assert report['d'][group] == dict(cases=count, correct=0, grounded=(count - 1) / count, meets_90_percent=False)
     assert report['d'][other]['grounded'] == report['q']['e']['grounded'] == report['q']['b']['grounded'] == 1
 

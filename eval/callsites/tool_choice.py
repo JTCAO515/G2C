@@ -164,8 +164,8 @@ class ToolChoice:
         extra = dict(permitted=all(name in permitted for name in called), args_ok=args_ok)
         if case['id'] in GROUNDED_CARDS:
             # cases() checked the cards on the exact cached request. Any tool call keeps the original verdict.
-            extra['grounded'] = correct or (not called and format_ok and reply.error is None
-                                            and reply.finish in (None, 'stop'))
+            # EOF can leave partial text with neither a finish reason nor an error.
+            extra['grounded'] = correct or (not called and format_ok and reply.error is None and reply.finish == 'stop')
         return Score(format_ok, correct, detail, extra=extra)
 
 
