@@ -214,6 +214,50 @@ class PlanningConsult(unittest.TestCase):
                         if direct:
                             self.assertEqual(kept['facts'], stored['facts'])
 
+    def test_transit_edits_and_punctuated_facts_after_a_preview(self):
+        for first, city, locale, edits, facts in (
+                ('去北京玩三天', '北京', 'zh',
+                 ('门票多少钱，能改坐地铁吗？', '能改乘高铁吗？故宫几点开门？', '能换坐公交吗；门票多少钱？',
+                  '故宫，能改搭出租车去吃饭吗？', '门票多少钱能改坐地铁吗？'),
+                 ('故宫周一开门吗？', '故宫，周一开门吗？', '您好，颐和园：12月20日开放吗？',
+                  '需要现金，还是能用支付宝？', '地铁可以刷卡吗？', '去机场坐高铁要多久？')),
+                ('Beijing for three days', 'Beijing', 'en',
+                 ('How much are tickets, can I take the bus?', 'Can I take the train to Beijing? Is the zoo open?',
+                  'Is the museum open, or can I switch to the subway?'),
+                 ('Do I need cash or is Alipay fine?', 'Do I need cash, or is Alipay fine?',
+                  'Can I pay by card, or is WeChat Pay accepted?', 'The Forbidden City, is it open on Monday?',
+                  'Hi, Summer Palace: is it open on May 1, 2027?', 'Is the metro safe at 22:30?'))):
+            stored = preview(first, city, locale)
+            for intent in ('consult', 'plan'):
+                for text in edits + facts:
+                    with self.subTest(intent=intent, text=text):
+                        with patch('cj_api.lio_planning_consult.planning_consult_enabled', return_value=True), \
+                                self.assertLogs('cj_usage.audit', 'INFO') as logs:
+                            published, events, _, result, _ = followup(first, stored, text, locale, intent=intent)
+                        direct = text in facts
+                        self.assertEqual(published, [])
+                        self.assertEqual(result is None, direct)
+                        self.assertEqual(any('LIO_PLANNING_CONSULT_ANSWERED' in line for line in logs.output), direct)
+                        kept = context(events)
+                        self.assertEqual('national-message' in kept.get('nonplanning_message_ids', []), direct)
+                        if direct:
+                            self.assertEqual(dict(kept, nonplanning_message_ids=None), dict(stored, nonplanning_message_ids=None))
+                        else:
+                            self.assertEqual(kept['status'], 'plan_preview')
+
+    def test_only_recognised_topics_and_payment_pairs_may_share_a_question(self):
+        from cj_api.lio_planning_consult import plain_fact_question
+        for text in ('故宫，门票多少钱，能改坐地铁吗？', '去故宫，周一开门吗？', '那就三天，周一开门吗？', '故宫，能先吃饭吗？',
+                     'The other place, is it open?', 'Do I need cash, or is a taxi fine?',
+                     'Do I need cash, or is Alipay fine, four nights?', 'Is the museum open, or is Alipay fine?'):
+            with self.subTest(text=text):
+                self.assertFalse(plain_fact_question(text))
+        for text in ('你好，故宫: 2026.12.20开放吗？', 'Do I need cash，or is Alipay fine?',
+                     'Can I use cash; or are credit cards accepted?', '故宫，门票是1,200.50元吗？',
+                     'How long does the train take?', '地铁怎么换乘？'):
+            with self.subTest(text=text):
+                self.assertTrue(plain_fact_question(text))
+
     def test_on_a_plane_is_no_plan(self):
         os.environ[SWITCH] = '1'
         first, city = 'Chengdu for three days', 'Chengdu'
