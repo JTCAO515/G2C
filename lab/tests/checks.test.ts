@@ -31,6 +31,16 @@ test('internal identifiers and coordinates are a red line', () => {
   assert.equal(r.find((c) => c.id === 'red_line')?.passed, false);
 });
 
+test('ordinary English "synthetic" is not a red line; test accounts and test-data wording still are', () => {
+  const red = (text: string, locale = 'en') => runChecks('practical', locale, {}, text).find((c) => c.id === 'red_line')?.passed;
+  assert.equal(red('Pack 3–4 quick-dry synthetic shirts and wash them in the sink.'), true);
+  assert.equal(red('Synthetic or merino layers dry fastest.'), true);
+  assert.equal(red('Signed in as m4-synthetic-demo-1a2b3c4d5e6f.'), false);
+  assert.equal(red('This answer uses synthetic data from the test.'), false);
+  assert.equal(red('这是测试数据，不是真实行程。', 'zh'), false);
+  assert.equal(red('目前看到的是合成数据。', 'zh'), false);
+});
+
 test('an English answer written in Chinese fails the language check', () => {
   assert.equal(passed(runChecks('practical', 'en', {}, '你可以用滴滴国际版打车，绑定外卡就能付款，司机看中文地址更方便。'.repeat(3)), 'language'), false);
   assert.equal(passed(runChecks('practical', 'en', {}, 'Use DiDi (**滴滴**) with an international card.'), 'language'), true);

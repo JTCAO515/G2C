@@ -8,6 +8,7 @@ import {
   DEFAULT_CONTESTANTS, DEFAULT_SETTINGS, LIVE_ID, LIVE_LABEL, OLD_LIVE_ID, OLD_LIVE_LABEL, PRODUCTION_DEPTH, PRODUCTION_MODEL, type Settings,
 } from './config';
 import { trialSeeds } from './trials';
+import { rescoreRedLine } from './redline-rescore';
 import { ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, DEEPSEEK_FLASH, EVALUATOR_POLICY, GPT_ASTRA, JUDGE_MODELS, QWEN_MAX, canAuthor } from './model-policy';
 
 type Row = Record<string, any>;
@@ -129,6 +130,8 @@ export const CLEAR_FAILURES_KEY = 'migration:clear-billing-failures-2026-12-07';
 // The comparison G2C asked for before the 12-19 switch (JT 2026-12-07): the full prompt v-71470e56 plays every round
 // until 12-18, so evolution must not retire it on a few noisy rounds.
 const PROTECT_KEY = 'migration:protect-v-71470e56-2026-12-07';
+// The red line stopped matching the bare word "synthetic" (2026-12-12); answers it capped at 30 are rescored once.
+const REDLINE_KEY = 'migration:redline-synthetic-rescore-2026-12-12';
 
 // Changes whenever SCHEMA or the list of trial contestants changes, so a new deployment applies new statements and
 // adds new trials once, and every later cold start costs one query instead of one round trip per statement.
@@ -140,6 +143,7 @@ const SCHEMA_VERSION = createHash('sha1')
   .update(OPENAI_CREDIT_REFRESH)
   .update(CLEAR_FAILURES_KEY)
   .update(PROTECT_KEY)
+  .update(REDLINE_KEY)
   .digest('hex').slice(0, 12);
 
 const g = globalThis as unknown as { __labRunner?: Promise<Runner>; __labReady?: Promise<void> };
@@ -197,6 +201,7 @@ function ready(): Promise<void> {
     await refreshOpenAICredit();
     await simplifyLab();
     await clearFailures();
+    await rescoreFalseRedLines();
     if (!(await raw(`select 1 from settings where key = $1`, [PROTECT_KEY])).length) {
       await raw(`update contestants set protected = true, enabled = true where id = 'v-71470e56'`);
       await raw(`insert into settings (key, value) values ($1, to_jsonb(now()::text)) on conflict (key) do nothing`, [PROTECT_KEY]);
@@ -272,6 +277,28 @@ async function clearFailures() {
   await raw(`insert into settings (key, value) values ($1, to_jsonb(now()::text)) on conflict (key) do nothing`, [CLEAR_FAILURES_KEY]);
   await raw(`insert into events (kind, message) values ('seed', $1)`, [
     `清除欠费造成的失败记录：失败回答 ${answers} 份、无人答出的轮 ${rounds} 轮、失败评审 ${judgments} 份、失败报告 ${reports} 份、失败调用 ${calls[0]?.n ?? 0} 次；成功的回答和评分都保留`,
+  ]);
+}
+
+/** One time: answers the old "synthetic" red line capped at 30 get the score their judges gave (lib/redline-rescore.ts). */
+async function rescoreFalseRedLines() {
+  if ((await raw(`select 1 from settings where key = $1`, [REDLINE_KEY])).length) return;
+  const rows = await raw(`select a.id, a.transcript, a.final_text, a.rule_checks,
+      coalesce(jsonb_agg(s.dims) filter (where s.answer_id is not null), '[]'::jsonb) as dims
+    from answers a left join answer_scores s on s.answer_id = a.id
+    where a.rule_checks @> '[{"id":"red_line","passed":false}]'::jsonb group by a.id`);
+  let fixed = 0;
+  for (const row of rows) {
+    const next = rescoreRedLine(row.transcript as any, row.final_text as string | null, row.rule_checks as any,
+      row.dims as (Record<string, number> | null)[]);
+    if (!next) continue;
+    await raw(`update answers set rule_checks = $2::jsonb, rule_rate = $3, composite = coalesce($4, composite) where id = $1`,
+      [row.id, json(next.checks), next.rate, next.composite]);
+    fixed++;
+  }
+  await raw(`insert into settings (key, value) values ($1, to_jsonb(now()::text)) on conflict (key) do nothing`, [REDLINE_KEY]);
+  await raw(`insert into events (kind, message) values ('seed', $1)`, [
+    `红线误判修复：旧规则把普通英文 synthetic 当成测试数据，${rows.length} 份红线未过的回答里有 ${fixed} 份按评委分重算了综合分`,
   ]);
 }
 

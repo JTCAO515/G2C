@@ -103,7 +103,7 @@ export default async function SettingsPage() {
           <label className="field">DeepSeek Flash 每天最多调用（现役、变体和实验共用）<input type="number" name="liveCallLimit" defaultValue={settings.liveCallLimit} /></label>
           <label className="field">每几轮提一版新提示词<input type="number" name="evolveEvery" defaultValue={settings.evolveEvery} /></label>
           <label className="field">每几轮出一批新题<input type="number" name="generateEvery" defaultValue={settings.generateEvery} /></label>
-          <label className="field">模型出题保有量<input type="number" name="generatedPoolTarget" defaultValue={settings.generatedPoolTarget} /></label>
+          <label className="field">模型出题保有量（0 = 不出题）<input type="number" name="generatedPoolTarget" defaultValue={settings.generatedPoolTarget} /></label>
           <label className="field">上线组最多几个变体<input type="number" name="maxProdVariants" defaultValue={settings.maxProdVariants} /></label>
         </div>
         <h3 style={{ margin: '6px 0 0' }}>Harness 报告</h3>
