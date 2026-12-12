@@ -29,6 +29,7 @@ struct LioTripCanvasScreen: View {
     /// #2644 P4-g4: set while the journey is on; the canvas of the journey's Trip (or of a journey with no Trip yet)
     /// writes through it.
     @Environment(\.lioJourneyStore) private var journey
+    @Environment(\.lioMissingTripDetails) private var missingDetails
 
     /// #2644 P4-g4: the journey's canvas when the plan is the journey's Trip (or there is none), else the phone's.
     private func makeModel() -> LioTripCanvasModel {
@@ -66,6 +67,7 @@ struct LioTripCanvasScreen: View {
         }
         .task {
             if model == nil { model = makeModel() }
+            model?.receive(plan, missingDetails: missingDetails)
             if changes == nil, let board = LioTripChangeBoard.make(journey: journey, language: language) {
                 board.receive(journey?.snapshot?.proposals ?? [])
                 changes = board
@@ -79,7 +81,8 @@ struct LioTripCanvasScreen: View {
         // #2644 P4-g4: the journey read again (a Lio change accepted elsewhere) while the canvas is open.
         .onChange(of: journeyKey) { model?.receiveJourney() }
         // #1723: checked places can change even when the trip version stays the same.
-        .onChange(of: plan) { model?.receive(plan) }
+        .onChange(of: plan) { model?.receive(plan, missingDetails: missingDetails) }
+        .onChange(of: missingDetails) { model?.receive(plan, missingDetails: missingDetails) }
     }
 }
 
@@ -130,7 +133,12 @@ struct LioTripCanvasView: View {
                 if let changes {
                     LioTripChangeSection(board: changes, tripTitle: canvas.title, language: language)
                 }
-                if model.newerPlan != nil {
+                if model.sourceUnavailable {
+                    Label(language.text("Trip details unavailable. Previous trip locations are hidden.",
+                                        "当前行程详情不可用，已隐藏原行程的定位。"),
+                          systemImage: "exclamationmark.triangle")
+                        .font(.footnote).accessibilityIdentifier("lio.trip-canvas.unavailable")
+                } else if model.newerPlan != nil {
                     LioTripCanvasNewerVersion(language: language, takeNewer: { model.takeNewer() }, keepMine: { model.keepMine() })
                 }
                 if let memoryLabel {
@@ -210,13 +218,14 @@ struct LioTripCanvasView: View {
     @ViewBuilder private var mapSlot: some View {
         if let map {
             let display = model.mapCanvas
-            if display != canvas {
+            if !model.sourceUnavailable, display != canvas {
                 Label(language.text("Your edits are kept. Map pins that conflict with the current trip are hidden.",
                                     "已保留你的编辑。与当前行程不一致的地图标记已隐藏。"),
                       systemImage: "exclamationmark.triangle")
                     .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
             }
-            map(display)
+            // Dismiss any old pin or driver sheet when its source disappears.
+            map(display).id(model.sourceUnavailable)
         } else {
             VStack(spacing: LioTheme.Spacing.xs) {
                 Image(systemName: "map").font(.title).foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)

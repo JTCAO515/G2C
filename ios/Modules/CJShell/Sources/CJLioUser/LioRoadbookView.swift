@@ -2,6 +2,10 @@
 import SwiftUI
 import UIKit
 
+extension EnvironmentValues {
+    @Entry var lioMissingTripDetails: Set<String> = []
+}
+
 /// Tools → Roadbook (#1514): roadbooks kept on this phone plus ones that can be made from trips and routes.
 struct LioRoadbookLibraryView: View {
     let language: LioLanguage
@@ -13,6 +17,7 @@ struct LioRoadbookLibraryView: View {
     /// #1997: given only with the trip canvas on; "Use as my trip" then makes and opens the canvas.
     var canvasUse: LioTemplateCanvasUse? = nil
     var fromOfflineAndExport = false
+    @Environment(\.lioMissingTripDetails) private var missingDetails
     @State private var kept: [LioRoadbook] = []
     @State private var readFailed = false
     @Environment(\.scenePhase) private var scenePhase
@@ -33,7 +38,9 @@ struct LioRoadbookLibraryView: View {
               count: typeSize.isAccessibilitySize ? 1 : 2)
     }
 
-    private var books: [LioRoadbook] { LioRoadbook.library(kept: kept, candidates: candidates, language: language) }
+    private var books: [LioRoadbook] {
+        LioRoadbook.library(kept: kept, candidates: candidates, language: language, missingDetails: missingDetails)
+    }
 
     var body: some View {
         if store?.isCurrent() == false {
@@ -50,6 +57,15 @@ struct LioRoadbookLibraryView: View {
                                    "带有离线保存标记的路书已存到本机。导出 PDF 不会在 App 内保存离线路书。"))
                     .foregroundStyle(LioTheme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
+                ForEach(kept.filter { $0.isWithdrawn(missingDetails) }) { copy in
+                    NavigationLink {
+                        LioRoadbookView(roadbook: copy, language: language, store: store, archiveOnly: true)
+                    } label: {
+                        Label(language.text("View earlier offline copy", "查看旧离线副本") + " · " + copy.coverTitle(language),
+                              systemImage: "clock.arrow.circlepath")
+                    }
+                    .accessibilityIdentifier("lio.roadbook.withdrawn.\(copy.id)")
+                }
                 if readFailed {
                     Label(language.text("Some offline copies couldn’t be read.", "部分本机路书暂时打不开。"),
                           systemImage: "exclamationmark.triangle")
@@ -190,7 +206,9 @@ struct LioRoadbookView: View {
     var canvasUse: LioTemplateCanvasUse? = nil
     var onChange: () -> Void = {}
     var earlierCopy: LioRoadbook? = nil
-    var readingArchive = false
+    var archiveOnly = false
+    @Environment(\.lioMissingTripDetails) private var missingDetails
+    private var readingArchive: Bool { archiveOnly || roadbook.isWithdrawn(missingDetails) }
     @State private var replacement: LioRoadbook?
     @Environment(LioRouter.self) private var router: LioRouter?
     @State private var selectedDay: Int?
@@ -293,6 +311,13 @@ struct LioRoadbookView: View {
         .navigationDestination(isPresented: $composingPoster) {
             LioTripPosterComposer(data: LioTripPosterData(book: book, language: language), language: language)
         }
+        .onChange(of: readingArchive) {
+            if readingArchive {
+                taxiPlace = nil
+                driverPlace = nil
+                replacement = nil
+            }
+        }
         .onAppear(perform: refreshOffline)
         .onChange(of: scenePhase) { _, phase in if phase == .active { refreshOffline() } }
         .onChange(of: filling) { _, busy in if !busy { refreshOffline() } }
@@ -336,7 +361,7 @@ struct LioRoadbookView: View {
             if redesigned { redesignedCover } else { cover }
             if let earlierCopy {
                 NavigationLink {
-                    LioRoadbookView(roadbook: earlierCopy, language: language, store: store, readingArchive: true)
+                    LioRoadbookView(roadbook: earlierCopy, language: language, store: store, archiveOnly: true)
                 } label: {
                     Label(language.text("View earlier offline copy", "查看旧离线副本"), systemImage: "clock.arrow.circlepath")
                 }

@@ -235,17 +235,26 @@ extension LioRoadbook {
         return .saved
     }
 
+    /// Match only the complete saved trip ID, never a display name or a prefix shared by another trip.
+    func isWithdrawn(_ missing: Set<String>) -> Bool {
+        guard source == .saved, !missing.isEmpty, id.hasPrefix("saved."),
+              let separator = id.lastIndex(of: "."), id[separator...].hasPrefix(".v") else { return false }
+        return missing.contains(String(id[..<separator].dropFirst("saved.".count)))
+    }
+
     /// One card per ID. A current saved trip takes precedence over a conflicting offline snapshot.
     /// Keep unrelated versions, enriched matching copies and standalone offline books as before.
-    static func library(kept: [LioRoadbook], candidates: [LioRoadbook], language: LioLanguage) -> [LioRoadbook] {
-        let current = Dictionary(candidates.filter { $0.source == .saved }.map { ($0.id, $0) },
+    static func library(kept: [LioRoadbook], candidates: [LioRoadbook], language: LioLanguage,
+                        missingDetails: Set<String> = []) -> [LioRoadbook] {
+        let active = candidates.filter { !$0.isWithdrawn(missingDetails) }
+        let current = Dictionary(active.filter { $0.source == .saved }.map { ($0.id, $0) },
                                  uniquingKeysWith: { first, _ in first })
-        let resolved = kept.map { copy in
+        let resolved = kept.filter { !$0.isWithdrawn(missingDetails) }.map { copy in
             guard let candidate = current[copy.id], candidate.route != copy.route else { return copy }
             return candidate
         }
         var seen = Set<String>()
-        let all = (resolved + candidates + LioRoadbookTemplates.all(language)).filter { seen.insert($0.id).inserted }
+        let all = (resolved + active + LioRoadbookTemplates.all(language)).filter { seen.insert($0.id).inserted }
         return Source.allCases.flatMap { source in all.filter { $0.source == source } }
     }
 }

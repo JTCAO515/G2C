@@ -132,7 +132,7 @@ import Testing
     }
 
     /// Exercise the public list adapter so discarding content_sha256 fails this test.
-    private func listed(_ listed: StructuredTripRecord, detail: StructuredTripRecord,
+    private func listed(_ listed: StructuredTripRecord, detail: StructuredTripRecord?,
                         reads: LioServerTripPlansTests.Reads, calendar: Bool = false) throws -> LioTripLibrary {
         let trace = "00000000-0000-4000-8000-000000000001"
         var row: JSON = ["trip_id": listed.tripID, "version": listed.version, "title": listed.document.title,
@@ -148,7 +148,7 @@ import Testing
             let page = try CalendarStructuredTripReadV2.page(body, requestID: trace)
             return LioTripLibrary(calendarList: { page.trips }, calendarDetail: { id in
                 reads.details.append(id)
-                return .init(tripID: detail.tripID, version: detail.version, content: .legacy(detail.document))
+                return detail.map { .init(tripID: $0.tripID, version: $0.version, content: .legacy($0.document)) }
             })
         }
         let page = try StructuredTripReadV1.page(body, requestID: trace)
@@ -445,5 +445,144 @@ extension LioServerTripPlaceReadTests {
         reopened.undo()
         #expect(reopened.canvas == mine && reopened.newerPlan == summary)
         #expect(try store.load() == [mine])
+    }
+}
+
+extension LioServerTripPlaceReadTests {
+    private func missingDetail(_ entry: StructuredTripRecord, reads: LioServerTripPlansTests.Reads) throws -> LioTripLibrary {
+        let trace = "00000000-0000-4000-8000-000000000001"
+        let response = Data("""
+        {"version":"TRIP-structured-read.1","request_id":"\(trace)","trip":null}
+        """.utf8)
+        let absent = try StructuredTripReadV1.detail(response, requestID: trace)
+        return try listed(entry, detail: absent, reads: reads)
+    }
+
+    @Test func confirmedAbsenceRetiresOldLocationsUntilTheDetailReturns() async throws {
+        let model = LioServerTripPlans(placesEnabled: true)
+        let owner = UUID()
+        let reads = LioServerTripPlansTests.Reads()
+        let a = try record(version: 2)
+        let b = try record(version: 2, address: "另一条路", longitude: "116.5")
+        let c = try record(version: 2, address: "第三条路", longitude: "116.7")
+        await model.refresh(library: try listed(a, detail: a, reads: reads), localIDs: [], owner: owner)
+        let first = try #require(model.plans.first)
+        let copy = LioRoadbook(savedPlan: first, createdAt: Date(timeIntervalSince1970: 1_700_000_000))
+        let screen = LioTripCanvasModel(plan: first, store: nil)
+        let sources = [try listed(b, detail: b, reads: reads), try missingDetail(c, reads: reads), try listed(c, detail: c, reads: reads)]
+        for (index, source) in sources.enumerated() {
+            await model.refresh(library: source, localIDs: [], revision: index + 1, owner: owner)
+            screen.receive(model.plans.first)
+            let expected: [Double?] = [116.5, nil, 116.7]
+            #expect(model.plans.count == (index == 1 ? 0 : 1))
+            let candidates = model.plans.map { LioRoadbook(savedPlan: $0) }
+            let missing = model.missingDetails(for: owner)
+            let books = LioRoadbook.library(kept: [copy], candidates: candidates, language: .chinese, missingDetails: missing)
+            let book = books.first { $0.id == copy.id }
+            #expect(copy.isWithdrawn(missing) == (index == 1))
+            #expect((book == nil) == (index == 1))
+            let places = LioTripMapPlaces.from(canvas: screen.mapCanvas)
+            let destinations = (book?.itinerary.days ?? []).flatMap(\.stops).compactMap {
+                LioPlaceActions(stop: $0, available: { $0 == .taxi }).taxi.flatMap(LioTaxiPlace.init(route:))
+            }
+            #expect(destinations.first?.coordinate.longitude == expected[index])
+            #expect(places.last?.longitude == expected[index])
+            if index == 1 {
+                #expect(destinations.isEmpty)
+                #expect(places.allSatisfy { $0.address == nil && $0.coordinate == nil })
+            }
+        }
+    }
+
+    @Test func savedTimeBelongsOnlyToTheMatchingOfflineRoute() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let account = LioOfflineAccount(messageDirectory: directory, accountID: "fixture", isCurrent: { true })
+        let store = LioRoadbookStore(directory: LioAccountFolders.roadbooks(inMessageDirectory: directory))
+        let saved = LioSavedPlans(directory: LioSavedPlans.storageDirectory(inMessageDirectory: directory), isCurrent: { true })
+        let model = LioServerTripPlans(placesEnabled: true)
+        let owner = UUID()
+        await model.refresh(library: try library(record()), localIDs: [], owner: owner)
+        let first = try #require(model.plans.first)
+        let stamp = Date(timeIntervalSince1970: 1_700_000_000)
+        try store.save(LioRoadbook(savedPlan: first, createdAt: stamp))
+        await model.refresh(library: try library(record(address: "另一条路", longitude: "116.5")), localIDs: [], revision: 1, owner: owner)
+        let changed = try #require(model.plans.first)
+        try saved.save(changed)
+        let trips = account.offlineTrips(language: .chinese)
+        let plan = try #require(trips.books.first)
+        #expect(plan.itinerary == changed.itinerary)
+        #expect(LioRoadbookOffline.read(plan, store: store) == .different)
+        #expect(trips.keptIDs.isEmpty)
+        #expect(trips.source(plan, .chinese) == "本机已保存行程")
+        #expect(trips.source(plan, .english) == "Saved trip on this phone")
+        try saved.remove(changed.tripID)
+        let archived = account.offlineTrips(language: .english)
+        let book = try #require(archived.books.first)
+        #expect(book.createdAt == stamp && archived.source(book, .english).contains("2023"))
+        #expect(archived.source(LioRoadbook(savedPlan: first), .chinese).contains("2023"))
+        #expect(archived.source(plan, .chinese) == "本机已保存行程")
+    }
+}
+
+extension LioServerTripPlaceReadTests {
+    @Test func anOutageIsNotAWithdrawalAndCannotUndoOne() async throws {
+        let server = LioServerTripPlans(placesEnabled: true)
+        let owner = UUID(), other = UUID()
+        let reads = LioServerTripPlansTests.Reads()
+        let a = try record(id: "trip-a.v1", version: 2)
+        let b = try record(id: a.tripID, version: 2, address: "另一条路", longitude: "116.5")
+        let stale = try record(id: a.tripID, version: 1)
+        let offline = LioTripLibrary(list: { throw URLError(.notConnectedToInternet) }, detail: { _ in
+            Issue.record("No detail read after a failed listing")
+            return nil
+        })
+        await server.refresh(library: try listed(a, detail: a, reads: reads), localIDs: [], owner: owner)
+        let plan = try #require(server.plans.first)
+        let copy = LioRoadbook(savedPlan: plan)
+        let unrelated = LioRoadbook(savedPlan: LioTripCanvasTests.plan(id: "trip-a"))
+        let screen = LioTripCanvasModel(plan: plan, store: nil)
+        screen.addWish("公园")
+        screen.edit("same-name", name: "保留我的调整")
+        let edited = screen.canvas
+        await server.refresh(library: offline, localIDs: [], revision: 1, owner: owner)
+        #expect(server.plans == [plan] && server.missingDetails(for: owner).isEmpty)
+        screen.receive(server.plans.first)
+        #expect(screen.mapCanvas.point("source-item-2")?.coordinate?.longitude == 116.1)
+        let offlineBooks = LioRoadbook.library(kept: [copy], candidates: [], language: .english)
+        #expect(offlineBooks.first?.route == copy.route)
+
+        let missing = try missingDetail(b, reads: reads)
+        let rollback = try listed(stale, detail: stale, reads: reads)
+        let mismatch = try listed(b, detail: a, reads: reads)
+        for (index, source) in [missing, offline, rollback, mismatch].enumerated() {
+            await server.refresh(library: source, localIDs: [], revision: index + 2, owner: owner)
+            let withdrawn = server.missingDetails(for: owner)
+            #expect(server.plans.isEmpty && withdrawn == [a.tripID])
+            #expect(server.missingDetails(for: other).isEmpty)
+            let books = LioRoadbook.library(kept: [copy, unrelated], candidates: [copy], language: .english,
+                                           missingDetails: withdrawn)
+            #expect(!books.contains { $0.id == copy.id })
+            #expect(books.contains { $0.id == unrelated.id })
+            #expect(copy.isWithdrawn(withdrawn) && !unrelated.isWithdrawn(withdrawn))
+            screen.receive(plan, missingDetails: withdrawn)
+            #expect(screen.canvas == edited && screen.canUndo && screen.sourceUnavailable)
+            #expect(screen.mapCanvas.point("source-item-2")?.coordinate == nil)
+        }
+        screen.undo()
+        #expect(screen.canvas.wishlist.first?.nameZH == "公园")
+        #expect(screen.canvas.point("same-name")?.nameZH == "合成公园")
+        #expect(screen.mapCanvas.point("source-item-2")?.address == nil)
+        await server.refresh(library: try listed(b, detail: b, reads: reads), localIDs: [], revision: 6, owner: owner)
+        #expect(server.missingDetails(for: owner).isEmpty)
+        screen.receive(server.plans.first)
+        #expect(!screen.sourceUnavailable && screen.canvas.wishlist.first?.nameZH == "公园")
+        #expect(screen.mapCanvas.point("source-item-2")?.address == nil, "the edited copy still contains the old point")
+        await server.refresh(library: try missingDetail(a, reads: reads), localIDs: [], revision: 7, owner: owner)
+        #expect(server.missingDetails(for: owner) == [a.tripID])
+        await server.refresh(library: offline, localIDs: [], owner: other)
+        #expect(server.missingDetails(for: owner).isEmpty && server.missingDetails(for: other).isEmpty)
+        await server.refresh(library: try listed(a, detail: a, reads: reads), localIDs: [], revision: 1, owner: other)
+        #expect(server.plans == [plan])
     }
 }

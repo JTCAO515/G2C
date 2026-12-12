@@ -37,6 +37,15 @@ final class LioServerTripPlans {
     }
 
     private(set) var plans: [LioPlanSummary] = []
+    /// Only a completed detail read with an explicit null withdraws a trip's destinations.
+    /// An absent candidate, a failed list or a network error is not such a read.
+    private var missingVersions: [String: Int64] = [:]
+
+    func missingDetails(for session: UUID?) -> Set<String> {
+        guard let session, session == owner else { return [] }
+        return Set(missingVersions.keys)
+    }
+
     /// A legacy summary with no listing hash can be reused as text only. A temporary summary after
     /// a conflict, rollback or failed read has no cache entry, even if its version later matches.
     private enum Binding: Equatable {
@@ -44,7 +53,8 @@ final class LioServerTripPlans {
         case digest(String)
     }
     @ObservationIgnored private var bindings: [String: Binding] = [:]
-    @ObservationIgnored private var owner: UUID?
+    // Observe session changes even on a cold read where there are no plans to publish.
+    private var owner: UUID?
     @ObservationIgnored private var attempt = 0
     @ObservationIgnored private var lastRead: (key: ReadKey, at: ContinuousClock.Instant)?
 
@@ -63,6 +73,7 @@ final class LioServerTripPlans {
                  now: ContinuousClock.Instant = .now) async {
         if owner != self.owner {
             self.owner = owner
+            missingVersions = [:]
             plans = []
             bindings = [:]
             lastRead = nil
@@ -88,6 +99,7 @@ final class LioServerTripPlans {
         let chatFirst = wanted.filter { rank[$0.tripID] != nil }.sorted { rank[$0.tripID, default: 0] > rank[$1.tripID, default: 0] }
         var read: [String: LioPlanSummary] = [:]
         var nextBindings: [String: Binding] = [:]
+        var missing = missingVersions
         var reads = 0
         for entry in (chatFirst + wanted.filter { rank[$0.tripID] == nil }).prefix(Self.maximumCount) {
             let known = plans.first { $0.tripID == entry.tripID }
@@ -113,7 +125,12 @@ final class LioServerTripPlans {
                 let record = try await library.detail(entry.tripID)
                 // A read finished after the tab went away: stop here rather than read the rest.
                 guard mine == attempt, !Task.isCancelled else { return }
-                guard let record else { continue }
+                guard let record else {
+                    // A later stale listing cannot re-enable this trip's old destinations.
+                    let version = entry.version.map(Int64.init) ?? 0
+                    missing[entry.tripID] = max(version, known?.tripVersion ?? 0, missing[entry.tripID] ?? 0)
+                    continue
+                }
                 let matches = entry.contentSHA256 == record.contentSHA256
                 let includePlaces = placesEnabled && owner != nil && entry.version != nil && matches
                 guard let plan = try LioPlanSummary(serverTrip: record, includePlaces: includePlaces) else { continue }
@@ -125,6 +142,10 @@ final class LioServerTripPlans {
                 if let known, plan.tripVersion < known.tripVersion {
                     read[entry.tripID] = earlier
                     continue
+                }
+                if let withdrawnVersion = missing[entry.tripID] {
+                    guard matches, entry.version != nil, plan.tripVersion >= withdrawnVersion else { continue }
+                    missing.removeValue(forKey: entry.tripID)
                 }
                 if entry.contentSHA256 == nil || matches {
                     nextBindings[entry.tripID] = binding
@@ -138,6 +159,7 @@ final class LioServerTripPlans {
         }
         guard mine == attempt, !Task.isCancelled else { return }
         plans = wanted.compactMap { read[$0.tripID] }
+        missingVersions = missing
         bindings = nextBindings
         lastRead = (key, now)
     }
