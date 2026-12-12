@@ -75,3 +75,35 @@ def test_rule_copies_only_accept_real_calendar_dates(tmp_path, module, code, bad
     path.write_text(json.dumps(document, ensure_ascii=False), encoding='utf-8')
     with pytest.raises(FactFailure, match=code):
         module.load_rules(path)
+
+
+@pytest.mark.parametrize('field', ['url', 'en', 'zh'])
+@pytest.mark.parametrize('bad', [42, ['not a string'], None, '', '  '])
+def test_policy_citation_text_is_checked_at_load(tmp_path, field, bad):
+    document = json.loads(RULES_PATH.read_bytes())
+    source = document['policies'][0]['sources'][0]
+    target = source if field == 'url' else source['publisher']
+    target[field] = bad
+    path = tmp_path / 'rules.json'
+    path.write_text(json.dumps(document), encoding='utf-8')
+    with pytest.raises(FactFailure, match='invalid_arrival_source'):
+        load_rules(path)
+
+
+@pytest.mark.parametrize('mutate', [
+    lambda doc: doc['policies'][0].pop('sources'),
+    lambda doc: doc['policies'][0]['sources'].clear(),
+    lambda doc: doc['policies'][0]['sources'][0].pop('url'),
+    lambda doc: doc['policies'][0]['sources'][0]['publisher'].pop('en'),
+    lambda doc: doc['arrival_card']['sources'][0].pop('publisher'),
+    lambda doc: doc['arrival_card']['sources'][0].update(publisher=['bad']),
+    lambda doc: doc['official_fallback'][0]['publisher'].pop('zh'),
+    lambda doc: doc['official_fallback'].append(None),
+])
+def test_incomplete_source_groups_fail_closed(tmp_path, mutate):
+    document = json.loads(RULES_PATH.read_bytes())
+    mutate(document)
+    path = tmp_path / 'rules.json'
+    path.write_text(json.dumps(document), encoding='utf-8')
+    with pytest.raises(FactFailure, match='invalid_arrival_source'):
+        load_rules(path)

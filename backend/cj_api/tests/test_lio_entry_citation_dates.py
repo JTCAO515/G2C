@@ -107,3 +107,33 @@ class EntryCitationDates(unittest.TestCase):
                     self.assertIn(policy['checked_at'], shown['title'])
                 self.assertEqual(seen, {f'entry-{name}:{index}' for name in country['policies']
                                         for index in range(len(policies[name]['sources']))})
+
+    def test_malformed_page_reaches_both_existing_unavailable_paths(self):
+        import json
+        from unittest.mock import patch
+        from cj_fact.arrival import RULES_PATH
+        from test_lio_entry_rules import Dispatch
+        from test_lio_harness_host import Worker, run
+
+        question = "I'm German. Do I need a visa for a two-week trip?"
+        for field, bad in [('url', 42), ('publisher', ['bad'])]:
+            rules = load_rules()
+            source = rules['policies'][0]['sources'][0]
+            if field == 'url':
+                source['url'] = bad
+            else:
+                source['publisher']['en'] = bad
+            raw = json.dumps(rules).encode()
+            with self.subTest(field=field), patch('cj_fact.arrival.Path') as path:
+                path.return_value.read_bytes.return_value = raw
+                with self.assertLogs('cj_usage.audit', 'INFO') as logs:
+                    result, events, delegated = Dispatch().run_dispatch(question, switch='1', locale='en')
+                    self.assertEqual((result, events, len(delegated)), ('delegated', [], 1))
+                    worker = Worker(['Which passport do you hold?'])
+                    run(question, worker)
+                path.assert_called_with(RULES_PATH)
+                self.assertTrue(any('LIO_ENTRY_RULES_UNAVAILABLE run_id=r1 code=invalid_arrival_source' in line
+                                    for line in logs.output))
+                self.assertTrue(any('LIO_HARNESS_FACTS_UNAVAILABLE code=entry_rules' in line for line in logs.output))
+                self.assertFalse(any(value.startswith(('lio_source:', 'lio_show:')) for kind, value in worker.events
+                                     if kind == 'effect_committed'))

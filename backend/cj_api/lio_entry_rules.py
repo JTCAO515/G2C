@@ -506,7 +506,7 @@ def _policy_sources(policy, country, locale, today):
     else:
         suffix = (f' (country list and policy checked {listed})' if listed == checked else
                   f' (country list checked {listed}, policy checked {checked})')
-    return tuple((key, title + suffix if title and title.strip() and url and url.strip() else title, url)
+    return tuple((key, title + suffix if title and url else title, url)
                  for key, title, url in rows)
 
 
