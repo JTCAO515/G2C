@@ -125,8 +125,135 @@ export function applyChange(
         : `${block.name} 不在工作台跑的提示词里（${block.when}），只能在仓库里验证`,
     };
   }
+  return checkedPrompt(base, zh, en, invariants);
+}
+
+function checkedPrompt(
+  base: { text_zh: string; text_en: string }, zh: string, en: string, invariants: string[],
+): { zh: string; en: string } | { error: string } {
   const lost = invariants.filter((s) => !zh.includes(s) || !en.includes(s));
   if (lost.length) return { error: `改动会删掉 ${lost.length} 条底线句` };
   if (zh.length > base.text_zh.length * 1.6 || en.length > base.text_en.length * 1.6) return { error: '改动后提示词太长' };
   return { zh, en };
+}
+
+type ReflectionBlock = Block & { in_lab_zh: boolean; in_lab_en: boolean };
+
+// A match is usable only in its own locale and ordered slot. Older prompts can have
+// unstructured gaps, but two named blocks must never claim the same span.
+function blockOffset(text: string, lang: 'zh' | 'en', blocks: ReflectionBlock[], target: ReflectionBlock) {
+  const at = text.indexOf(target.text);
+  if (at < 0 || text.lastIndexOf(target.text) !== at) return -1;
+  let before = true;
+  for (const peer of blocks) {
+    if (peer === target) {
+      before = false;
+      continue;
+    }
+    if (!peer[`in_lab_${lang}`]) continue;
+    const start = before ? text.lastIndexOf(peer.text) : text.indexOf(peer.text);
+    if (start < 0) continue;
+    if (before ? start + peer.text.length > at : start < at + target.text.length) return -1;
+  }
+  return at;
+}
+
+/** Automatic reflection accepts one existing block operation. Store the applied diff, never the model's summary. */
+export function reflectionEdit(
+  raw: unknown,
+  base: { text_zh: string; text_en: string },
+  blocks: ReflectionBlock[],
+  invariants: string[],
+) {
+  if (!raw || typeof raw !== 'object' || !('change' in raw) || !('rationale' in raw) ||
+      typeof raw.rationale !== 'string' || !raw.rationale.trim() || Object.keys(raw).length !== 2) {
+    return { error: '仅接受一项提示词块改动和理由' };
+  }
+  const change = raw.change;
+  if (!change || typeof change !== 'object' || !('kind' in change) || !('block' in change) ||
+      !('new_text' in change) || Object.keys(change).length !== 3 ||
+      (change.kind !== 'prompt_append' && change.kind !== 'prompt_replace') ||
+      typeof change.block !== 'string' || typeof change.new_text !== 'string' || !change.new_text.trim()) {
+    return { error: '需要明确的块名、追加或替换操作和非空文字' };
+  }
+  const block = blocks.find(b => b.name === change.block);
+  if (!block || !block.text) return { error: '找不到目标提示词块' };
+  if (block.invariant && change.kind === 'prompt_replace') return { error: '底线块不能替换' };
+  const before = block.text;
+  const value = change.new_text.trim();
+  const after = change.kind === 'prompt_append' ? `${before} ${value}` : value;
+  if (before === after) return { error: '改动后和现役一样' };
+  const changes: string[] = [];
+  const result = { zh: base.text_zh, en: base.text_en };
+  const updated = { ...block, text: after };
+  const next = blocks.map(b => b === block ? updated : b);
+  for (const lang of ['zh', 'en'] as const) {
+    const text = result[lang];
+    if (!block[`in_lab_${lang}`]) {
+      if (text.includes(after)) return { error: '改动后条目会误匹配另一语言' };
+      continue;
+    }
+    const at = blockOffset(text, lang, blocks, block);
+    if (at < 0) return { error: '原条目缺失、重复或位置有歧义' };
+    result[lang] = text.slice(0, at) + after + text.slice(at + before.length);
+    if (blockOffset(result[lang], lang, next, updated) !== at) return { error: '改动后无法唯一定位该条目' };
+    changes.push(JSON.stringify({ lang, block: block.name, kind: change.kind, from: before, to: after }));
+  }
+  if (!changes.length || !result.zh || !result.en) return { error: '条目未启用或缺少中文、英文版' };
+  const applied = checkedPrompt(base, result.zh, result.en, invariants);
+  if ('error' in applied) return applied;
+  return { ...applied, rationale: raw.rationale.trim(), changes };
+}
+
+export type ReflectionVersion = {
+  id: string; parent_id: string | null; text_zh: string; text_en: string; changes: unknown;
+};
+
+/** Historical free-text notes stay readable. Only replay exact diffs from the selected parent's own lineage. */
+export async function reflectionBlocks<T extends ReflectionBlock>(
+  current: ReflectionVersion, snapshot: T[], invariants: string[],
+  load: (id: string) => Promise<ReflectionVersion | undefined>,
+): Promise<T[] | { error: string }> {
+  const seen = new Set<string>();
+  const history: (ReflectionVersion & { changes: string[] })[] = [];
+  let base = current;
+  while (true) {
+    if (seen.has(base.id)) return { error: '提示词父版本形成循环' };
+    seen.add(base.id);
+    const changes = base.changes;
+    if (changes === null) break;
+    if (!Array.isArray(changes) || !changes.every(item => typeof item === 'string')) {
+      return { error: '提示词变更记录格式异常' };
+    }
+    if (!changes.some(item => item.trimStart().startsWith('{'))) break;
+    history.push({ ...base, changes });
+    const previous = base.parent_id ? await load(base.parent_id) : undefined;
+    if (!previous) return { error: '缺少改动对应的父版本' };
+    base = previous;
+  }
+  const blocks = snapshot.filter(b => (b.in_lab_zh && base.text_zh.includes(b.text)) ||
+    (b.in_lab_en && base.text_en.includes(b.text)));
+  for (const child of history.reverse()) {
+    let edit;
+    try {
+      edit = JSON.parse(child.changes[0]);
+    } catch {
+      return { error: '无法解析提示词条目差异' };
+    }
+    const index = blocks.findIndex(b => b.name === edit?.block);
+    if (index < 0 || blocks[index].text !== edit.from || typeof edit.to !== 'string') {
+      return { error: '变更记录与原条目不一致' };
+    }
+    const text = edit.kind === 'prompt_append' ? edit.to.slice(edit.from.length + 1) : edit.to;
+    const applied = reflectionEdit({
+      change: { kind: edit.kind, block: edit.block, new_text: text }, rationale: 'replay',
+    }, base, blocks, invariants);
+    if ('error' in applied || applied.zh !== child.text_zh || applied.en !== child.text_en ||
+        JSON.stringify(applied.changes) !== JSON.stringify(child.changes)) {
+      return { error: '父版本、条目差异和保存的全文不一致' };
+    }
+    blocks[index] = { ...blocks[index], text: edit.to };
+    base = child;
+  }
+  return blocks;
 }
