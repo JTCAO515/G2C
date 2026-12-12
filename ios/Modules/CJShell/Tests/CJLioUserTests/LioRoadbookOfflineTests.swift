@@ -117,3 +117,52 @@ import Testing
     }
     #endif
 }
+
+extension LioRoadbookOfflineTests {
+    @Test func onlyAVerifiedMatchingCopyCanBeReadAfterWithdrawal() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioRoadbookStore(directory: directory)
+        let check = LioRoadbookOffline.ArchiveCheck(directory: directory, route: book.route)
+        for status in [LioRoadbookOffline.preview, .missing, .unreadable, .different] {
+            #expect(status.presentation(restricted: false, checked: nil, requested: nil) == .current)
+            #expect(status.presentation(restricted: true, checked: check, requested: check) == .unavailable)
+        }
+        let keptAt = Date(timeIntervalSince1970: 1_800_123_456)
+        try store.save(book.kept(at: keptAt))
+        let status = LioRoadbookOffline.read(book, store: store)
+        #expect(status == .saved(keptAt))
+        #expect(status.presentation(restricted: true, checked: nil, requested: check) == .unavailable)
+        #expect(status.presentation(restricted: true, checked: check, requested: check) == .savedCopy)
+        // The app went into the background. A return must establish that the copy is still current.
+        #expect(status.presentation(restricted: true, checked: check, requested: nil) == .unavailable)
+        let other = LioRoadbookOffline.ArchiveCheck(directory: directory.appendingPathComponent("other"), route: book.route)
+        #expect(status.presentation(restricted: true, checked: check, requested: other) == .unavailable)
+        let changed = LioRoadbookTests.roadbook(LioRoadbookTests.itinerary(stopsPerDay: 1))
+        try store.save(changed)
+        let reread = LioRoadbookOffline.read(book, store: store)
+        #expect(reread.presentation(restricted: true, checked: check, requested: check) == .unavailable)
+        #expect(reread.presentation(restricted: false, checked: nil, requested: nil) == .current)
+        #expect(store.load().first?.route == changed.route)
+    }
+
+    @Test func matchingRouteWithDifferentDetailsCannotReuseTheSavedResult() throws {
+        let book = LioRoadbookTests.roadbook(LioRoadbookTests.itinerary(stopsPerDay: 3))
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioRoadbookStore(directory: directory)
+        try store.save(book)
+        let detail = try #require(try LioRoadbookWire.read(Data(LioRoadbookDetailTests.reply.utf8),
+            asked: LioRoadbookDetailTests.places.map(\.id))["d1s2"]?.detail)
+        let filled = book.with(details: ["d1s2": detail])
+        #expect(filled.route == book.route && filled.details != book.details)
+        let before = LioRoadbookOffline.ArchiveCheck(directory: directory, route: book.route)
+        let after = LioRoadbookOffline.ArchiveCheck(directory: directory, route: filled.route)
+        let saved = LioRoadbookOffline.read(book, store: store)
+        #expect(saved.presentation(restricted: true, checked: before, requested: after) == .unavailable)
+        let mismatch = LioRoadbookOffline.read(filled, store: store)
+        #expect(mismatch.presentation(restricted: true, checked: after, requested: after) == .unavailable)
+        try store.save(filled)
+        let restored = LioRoadbookOffline.read(filled, store: store)
+        #expect(restored.presentation(restricted: true, checked: after, requested: after) == .savedCopy)
+        #expect(store.load().first?.details == filled.details)
+    }
+}

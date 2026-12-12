@@ -43,6 +43,24 @@ enum LioRoadbookOffline: Equatable {
         copy.itinerary == book.itinerary && copy.source == book.source && copy.city == book.city
     }
 
+    /// Recheck when the account folder, route or details change, even for the same trip version.
+    struct ArchiveCheck: Equatable {
+        let directory: URL
+        let route: LioRoadbook.Route
+
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            lhs.directory == rhs.directory && lhs.route == rhs.route && lhs.route.book.details == rhs.route.book.details
+        }
+    }
+
+    enum Presentation { case current, savedCopy, unavailable }
+
+    func presentation(restricted: Bool, checked: ArchiveCheck?, requested: ArchiveCheck?) -> Presentation {
+        guard restricted else { return .current }
+        guard isSaved, let checked, checked == requested else { return .unavailable }
+        return .savedCopy
+    }
+
     /// A foreground refresh can see details from an unfinished batch that are not on disk yet.
     func keepDetails(wasKept: Bool, filling: Bool) -> Bool {
         isSaved || (filling && wasKept && self == .different)

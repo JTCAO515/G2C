@@ -215,6 +215,22 @@ struct LioRoadbookView: View {
     private var readingArchive: Bool {
         archiveOnly || roadbook.isWithdrawn(missingDetails, journeyAccessRefused: journeyAccessRefused)
     }
+    @State private var checkedArchive: LioRoadbookOffline.ArchiveCheck?
+    private var archiveCheck: LioRoadbookOffline.ArchiveCheck? {
+        guard readingArchive, scenePhase == .active, let store else { return nil }
+        return .init(directory: store.directory, route: book.route)
+    }
+    private var presentation: LioRoadbookOffline.Presentation {
+        offline.presentation(restricted: readingArchive, checked: checkedArchive, requested: archiveCheck)
+    }
+
+    private var pageTitle: String {
+        switch presentation {
+        case .current: book.coverTitle(language)
+        case .savedCopy: language.text("Earlier offline copy", "旧离线副本")
+        case .unavailable: language.text("Preview unavailable", "预览不可用")
+        }
+    }
     @State private var replacement: LioRoadbook?
     @Environment(LioRouter.self) private var router: LioRouter?
     @State private var selectedDay: Int?
@@ -270,28 +286,39 @@ struct LioRoadbookView: View {
     private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
-                routeHeader
-                LioRoadbookOfflineCard(status: offline, book: book, language: language)
-                if filling {
-                    Text(language.text("New details are online only until saved.", "新补充的详情在保存前仅供在线预览。"))
-                        .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                if presentation == .unavailable {
+                    Label(language.text("Check Trips for the latest itinerary.", "请前往行程页查看最新安排。"),
+                          systemImage: "info.circle")
+                        .accessibilityIdentifier("lio.roadbook.preview.unavailable")
+                    if !offline.isSaved { Text(offline.title(language)).font(.footnote) }
+                } else {
+                    routeHeader
+                    if presentation == .current {
+                        LioRoadbookOfflineCard(status: offline, book: book, language: language)
+                    } else {
+                        Text(offline.title(language)).font(.footnote)
+                    }
+                    if filling {
+                        Text(language.text("New details are online only until saved.", "新补充的详情在保存前仅供在线预览。"))
+                            .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                    }
+                    if let notice {
+                        Text(notice).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                            .accessibilityIdentifier("lio.roadbook.notice")
+                    }
+                    if book.itinerary.days.count > 1 { dayPicker }
+                    if let day { dayPage(day) }
+                    lodging
+                    essentials
+                    Text(LioRoadbook.officialNotice(language)).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                 }
-                if let notice {
-                    Text(notice).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
-                        .accessibilityIdentifier("lio.roadbook.notice")
-                }
-                if book.itinerary.days.count > 1 { dayPicker }
-                if let day { dayPage(day) }
-                lodging
-                essentials
-                Text(LioRoadbook.officialNotice(language)).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
             }
             .padding(.horizontal, LioTheme.Spacing.md)
             .padding(.vertical, 18)
         }
         .foregroundStyle(LioTheme.ink)
         .modifier(LioRoadbookPageBackground(redesigned: redesigned))
-        .navigationTitle(readingArchive ? language.text("Earlier offline copy", "旧离线副本") : book.coverTitle(language))
+        .navigationTitle(pageTitle)
         .navigationBarTitleDisplayMode(.inline)
         .tint(LioTheme.vermilion)
         .toolbar {
@@ -325,7 +352,8 @@ struct LioRoadbookView: View {
             }
         }
         .onAppear(perform: refreshOffline)
-        .onChange(of: scenePhase) { _, phase in if phase == .active { refreshOffline() } }
+        .onChange(of: archiveCheck) { refreshOffline() }
+        .onChange(of: scenePhase) { _, phase in if phase == .active && !readingArchive { refreshOffline() } }
         .onChange(of: filling) { _, busy in if !busy { refreshOffline() } }
         // The exported PDF may hold a saved trip: it leaves the phone only through the share sheet
         // and is removed as soon as sharing ends or the roadbook closes.
@@ -824,6 +852,7 @@ struct LioRoadbookView: View {
 
     private func refreshOffline() {
         offline = .read(book, store: store)
+        checkedArchive = archiveCheck
         kept = offline.keepDetails(wasKept: kept, filling: filling)
     }
 
