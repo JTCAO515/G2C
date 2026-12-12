@@ -260,6 +260,41 @@ struct LioTripMapTests {
         #expect(layer.scenes.isEmpty)
     }
 
+    @Test func noStopsAndMissingCoordinatesHaveDifferentBilingualMessages() {
+        for empty in [Self.scene([]), Self.scene([Self.day(1, [])])] {
+            #expect(empty.emptyMessage == .noStops)
+            #expect(empty.emptyMessage?.title(.english) == "No stops planned yet")
+            #expect(empty.emptyMessage?.title(.chinese) == "还没有行程安排")
+        }
+        let invalid = Self.point("a", 1, 91, 116)
+        let missing = Self.point("b", 2, nil, nil)
+        let unplaced = Self.scene([Self.day(1, [invalid, missing])])
+        #expect(unplaced.emptyMessage == .noCoordinates)
+        #expect(unplaced.emptyMessage?.title(.english) == "No coordinates for these places")
+        #expect(unplaced.emptyMessage?.title(.chinese) == "这些地点暂无坐标")
+        #expect(unplaced.unplaced.map(\.pointID) == ["a", "b"])
+        let mixed = Self.scene([Self.day(1, [invalid, missing, Self.point("c", 3, 39, 116)])])
+        #expect(mixed.emptyMessage == nil)
+        #expect(mixed.pins.map(\.id) == ["c"])
+        #expect(mixed.unplaced == unplaced.unplaced)
+    }
+
+    @Test func unplacedRowsSpeakOnlyMatchedAddresses() {
+        let stops = [true, false].map { matched in
+            Self.stop(matched ? "a" : "b", .init(nameZH: "公园", nameEN: "Park", address: "北街1号",
+                                                  matched: matched, point: nil))
+        }
+        let plan = Self.itinerary([Self.richDay(1, stops)])
+        let places = LioTripMapPlaces.from(itinerary: plan)
+        let page = LioTripMapView(input: .init(itinerary: plan, language: .chinese), language: .chinese,
+                                  layer: FakeLayer(), places: places) { _ in }
+        #expect(page.scene.unplaced.map(\.pointID) == places.map(\.id))
+        for language in [LioLanguage.chinese, .english] {
+            #expect(LioTripMapPlaces.spoken(places[0], language: language).contains("北街1号"))
+            #expect(!LioTripMapPlaces.spoken(places[1], language: language).contains("北街1号"))
+        }
+    }
+
     // MARK: Saved plans
 
     @Test func aSavedPlanBecomesDaysOfNumberedPointsWithPositionsOnlyForMatchedPlaces() throws {

@@ -6,6 +6,23 @@ import Testing
 @MainActor struct LioTripMapPlacesTests {
     private var canvas: LioTripCanvas { LioTripCanvas(plan: LioTripCanvasTests.plan()) }
 
+    @Test func drawerCanBuildRowsOffMainActorAndSelectOnMainActor() async {
+        let places = Array(LioTripMapPlaces.from(canvas: canvas).prefix(3))
+        var selected: String?
+        let select: @MainActor @Sendable (String) -> Void = { selected = $0 }
+        let ids = await Task.detached {
+            let rows = LioTripMapPlaceRow.rows(places, showsDay: false, language: .chinese, select: select)
+            let items = rows.data.map(rows.content)
+            return await MainActor.run {
+                if let last = items.last { last.select(last.place.id) }
+                return items.map { $0.place.id }
+            }
+        }.value
+        #expect(ids == places.map(\.id))
+        #expect(ids.count == 3)
+        #expect(selected == places.last?.id)
+    }
+
     @Test func canvasPlacesMatchTheMapsDaysNumbersAndIDs() {
         let places = LioTripMapPlaces.from(canvas: canvas)
         let map = LioTripMapInput(canvas: canvas, language: .chinese)

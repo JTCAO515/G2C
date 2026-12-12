@@ -129,7 +129,7 @@ struct LioTodayMapScreen: View {
                 .pickerStyle(.segmented)
                 .accessibilityIdentifier("lio.today-map.days")
                 LioTripMapView(input: input, language: language, selectedPointID: selected, layer: LioMapKitTripLayer(),
-                               mapHeight: 460) { selected = $0 }
+                               mapHeight: 460, places: map.places) { selected = $0 }
                 if let selectedName {
                     Text(selectedName)
                         .lioTypeface(.cardTitle).foregroundStyle(LioTheme.ink)

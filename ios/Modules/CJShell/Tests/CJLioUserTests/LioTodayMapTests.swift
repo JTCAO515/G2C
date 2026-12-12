@@ -85,6 +85,24 @@ struct LioTodayMapTests {
         #expect(LioTripMapPlaces.places(map.places, day: map.dayNumber).map(\.nameZH) == ["故宫博物院", "景山公园"])
     }
 
+    @Test func standaloneTodayMapKeepsMatchedAddressesWithoutPins() throws {
+        let flags = LioRedesignFlags(info: [LioRedesignFlags.Flag.todayMap.rawValue: "YES"])
+        #expect(!LioTodayMap.opensSheet(flags))
+        let unplaced = [true, false].map { matched in
+            LioRichItinerary.Stop(id: matched ? "2b" : "2c", kind: .sight, text: "", time: nil,
+                                  place: .init(nameZH: "景山公园", nameEN: "Jingshan Park", address: "景山西街44号",
+                                               matched: matched, point: nil), note: nil, tip: nil)
+        }
+        let day = [stop("2a", "故宫博物院", (39.9163, 116.3972))] + unplaced
+        let map = try #require(LioTodayMap(list: try list(plan(day2: day), on: "2026-12-09"), language: .chinese))
+        for input in [map.today, map.wholeTrip] {
+            let rows = LioTripMapScene(input, language: .chinese).unplaced
+            #expect(rows.map(\.pointID) == ["2b", "2c"])
+            let addresses = rows.map { row in map.places.first { $0.id == row.pointID }?.address }
+            #expect(addresses == ["景山西街44号", nil])
+        }
+    }
+
     /// #2826: the card opens the trip map's sheet only when both maps are on; with the today map alone it keeps its page.
     @Test func theCardOpensTheSheetOnlyWithBothFlags() {
         let today = LioRedesignFlags.Flag.todayMap.rawValue, sheet = LioRedesignFlags.Flag.tripMapSheet.rawValue

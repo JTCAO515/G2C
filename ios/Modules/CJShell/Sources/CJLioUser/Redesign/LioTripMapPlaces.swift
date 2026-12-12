@@ -66,7 +66,7 @@ enum LioTripMapPlaces {
     /// What VoiceOver reads for a row: "第 1 天第 2 站，故宫博物院，The Palace Museum，09:45".
     static func spoken(_ place: LioTripMapPlace, language: LioLanguage) -> String {
         let stop = language.text("Day \(place.day), stop \(place.number)", "第 \(place.day) 天第 \(place.number) 站")
-        return ([stop, place.nameZH, place.secondName, place.time].compactMap { $0 }).joined(separator: language.text(", ", "，"))
+        return ([stop, place.nameZH, place.secondName, place.time, place.coordinate == nil ? place.address : nil].compactMap { $0 }).joined(separator: language.text(", ", "，"))
     }
 
     /// Directions in Apple Maps to a place with no position, found by its Chinese name and address. A "+" in them

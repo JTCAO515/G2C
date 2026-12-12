@@ -1,6 +1,7 @@
+import SwiftUI
+
 #if os(iOS)
 import MapKit
-import SwiftUI
 
 /// #2695 (`RDTripMapSheet`): the trip map filling the screen, the day chips on top and a sheet at the bottom. The
 /// sheet lists the chosen day's places in order (each row a button VoiceOver reads one by one); a tap on a row or a
@@ -29,13 +30,27 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
         let shown = LioTripMapDays.shown(day, in: days)
         let shownInput = input.shown(day: shown)
         let mapInput = typeSize.isAccessibilitySize ? shownInput.withoutLegLabels : shownInput
-        layer.content(scene: LioTripMapScene(mapInput, language: language), selectedID: selected) { id in
-            change { selected = id }
+        let scene = LioTripMapScene(mapInput, language: language)
+        Group {
+            if let message = scene.emptyMessage {
+                ScrollView {
+                    if let place = places.first(where: { $0.id == selected }) {
+                        placeCard(place)
+                    } else {
+                        LioTripMapNotice(message: message, language: language)
+                        rows(LioTripMapPlaces.places(places, day: shown), showsDay: shown == nil)
+                    }
+                }
+                .padding(.horizontal, LioTheme.Spacing.md)
+            } else {
+                layer.content(scene: scene, selectedID: selected) { id in
+                    change { selected = id }
+                }
+                .accessibilityIdentifier("lio.tripmap.full.map")
+                .safeAreaInset(edge: .bottom, spacing: 0) { sheet(day: shown) }
+            }
         }
-        // The map draws under the bars but fits its points inside them (MapKit frames the camera in the safe area).
-        .accessibilityIdentifier("lio.tripmap.full.map")
         .safeAreaInset(edge: .top, spacing: 0) { topBar(legend: legend, shown: shown) }
-        .safeAreaInset(edge: .bottom, spacing: 0) { sheet(day: shown) }
         .background(LioTheme.paper)
         .task(id: days) {
             guard !started, !days.isEmpty else { return }
@@ -81,18 +96,21 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
         .padding(.vertical, LioTheme.Spacing.xs)
     }
 
+    private func placeCard(_ place: LioTripMapPlace) -> some View {
+        LioTripMapPlaceCard(place: place, language: language, showDriver: { driver = place },
+                            close: { change { selected = nil } })
+    }
+
     @ViewBuilder private func sheet(day: Int?) -> some View {
         let list = LioTripMapPlaces.places(places, day: day)
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             Capsule().fill(LioTheme.hairline).frame(width: 36, height: 5)
                 .frame(maxWidth: .infinity).accessibilityHidden(true)
             if let place = places.first(where: { $0.id == selected }) {
-                let card = LioTripMapPlaceCard(place: place, language: language, showDriver: { driver = place },
-                                               close: { change { selected = nil } })
                 // As tall as the card, up to 440 pt: on a small screen at large text sizes it scrolls rather than
                 // pushing the map away.
                 ScrollView {
-                    card.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { cardHeight = $0 }
+                    placeCard(place).onGeometryChange(for: CGFloat.self) { $0.size.height } action: { cardHeight = $0 }
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .frame(height: min(cardHeight, 440))
@@ -140,47 +158,19 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
                 }
                 .frame(maxHeight: 320)
             } else if let first = list.first {
-                row(first, showsDay: day == nil)
+                LioTripMapPlaceRow(place: first, showsDay: day == nil, language: language, select: selectPlace)
             }
         }
     }
 
     private func rows(_ list: [LioTripMapPlace], showsDay: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            ForEach(list) { place in row(place, showsDay: showsDay) }
+            LioTripMapPlaceRow.rows(list, showsDay: showsDay, language: language, select: selectPlace)
         }
     }
 
-    private func row(_ place: LioTripMapPlace, showsDay: Bool) -> some View {
-        Button { change { selected = place.id } } label: {
-            HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.sm) {
-                Text(showsDay ? "\(place.day)·\(place.number)" : "\(place.number)")
-                    .lioTypeface(.timeMono).foregroundStyle(LioTheme.vermilion)
-                    .frame(minWidth: 28, alignment: .leading)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(place.nameZH).lioTypeface(.body, text: place.nameZH).foregroundStyle(LioTheme.ink)
-                    if let english = place.secondName {
-                        Text(english).lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary)
-                    }
-                    // At accessibility sizes the time goes under the names, so the names keep the width.
-                    if typeSize.isAccessibilitySize, let time = place.time {
-                        Text(time).lioTypeface(.timeMono).foregroundStyle(LioTheme.inkSecondary)
-                    }
-                }
-                Spacer(minLength: LioTheme.Spacing.xs)
-                if !typeSize.isAccessibilitySize, let time = place.time {
-                    Text(time).lioTypeface(.timeMono).foregroundStyle(LioTheme.inkSecondary)
-                }
-            }
-            .padding(.vertical, LioTheme.Spacing.xs)
-            .frame(minHeight: 44)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(LioTripMapPlaces.spoken(place, language: language))
-        .accessibilityHint(language.text("Shows this place on the map", "在地图上查看这个地点"))
-        .accessibilityIdentifier("lio.tripmap.sheet.place.\(place.id)")
+    private func selectPlace(_ id: String) {
+        change { selected = id }
     }
 }
 
@@ -263,3 +253,56 @@ struct LioTripMapPlaceCard: View {
     }
 }
 #endif
+
+/// SwiftUI can measure the drawer's ForEach off the main actor. Build each row from
+/// values only. The button invokes the selection on the main actor.
+struct LioTripMapPlaceRow: View {
+    let place: LioTripMapPlace
+    let showsDay: Bool
+    let language: LioLanguage
+    let select: @MainActor @Sendable (String) -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    nonisolated static func rows(_ list: [LioTripMapPlace], showsDay: Bool, language: LioLanguage,
+                                 select: @escaping @MainActor @Sendable (String) -> Void)
+        -> ForEach<[LioTripMapPlace], String, Self> {
+        ForEach(list) { @Sendable place in
+            Self(place: place, showsDay: showsDay, language: language, select: select)
+        }
+    }
+
+    var body: some View {
+        Button { select(place.id) } label: {
+            HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.sm) {
+                Text(showsDay ? "\(place.day)·\(place.number)" : "\(place.number)")
+                    .lioTypeface(.timeMono).foregroundStyle(LioTheme.vermilion)
+                    .frame(minWidth: 28, alignment: .leading)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(place.nameZH).lioTypeface(.body, text: place.nameZH).foregroundStyle(LioTheme.ink)
+                    if let english = place.secondName {
+                        Text(english).lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary)
+                    }
+                    if place.coordinate == nil, let address = place.address {
+                        Text(address).lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary)
+                    }
+                    // At accessibility sizes the time goes under the names, so the names keep the width.
+                    if typeSize.isAccessibilitySize, let time = place.time {
+                        Text(time).lioTypeface(.timeMono).foregroundStyle(LioTheme.inkSecondary)
+                    }
+                }
+                Spacer(minLength: LioTheme.Spacing.xs)
+                if !typeSize.isAccessibilitySize, let time = place.time {
+                    Text(time).lioTypeface(.timeMono).foregroundStyle(LioTheme.inkSecondary)
+                }
+            }
+            .padding(.vertical, LioTheme.Spacing.xs)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(LioTripMapPlaces.spoken(place, language: language))
+        .accessibilityHint(language.text("Shows place details", "查看地点详情"))
+        .accessibilityIdentifier("lio.tripmap.sheet.place.\(place.id)")
+    }
+}
