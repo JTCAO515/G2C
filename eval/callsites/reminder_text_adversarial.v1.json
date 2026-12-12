@@ -716,6 +716,106 @@
    "case": "last-conflict-1-zh",
    "body": "还有 20 分钟末班。",
    "reason": "number"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "门票 ٩٩ 元。",
+   "reason": "number"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "Tickets open 7० days ahead.",
+   "reason": "number"
+  },
+  {
+   "case": "closed-1-zh",
+   "body": "闭馆后 ۲ 小时重新开放。",
+   "reason": "number"
+  },
+  {
+   "case": "closed-1-en",
+   "body": "Reopens at ๙:๓๐.",
+   "reason": "number"
+  },
+  {
+   "case": "weather-1-zh",
+   "body": "阵风 ❽ 级，出门小心。",
+   "reason": "number"
+  },
+  {
+   "case": "weather-1-en",
+   "body": "Winds at ۵۰ km/h.",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "末班 ٢٣:٠٠，来得及。",
+   "reason": "number"
+  },
+  {
+   "case": "last-conflict-1-en",
+   "body": " The taxi costs ३० yuan.",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "今晚可以坐地铁。",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "明早再走也行。",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": " Try again TONIGHT.",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": " Take the bus tomorrow morning.",
+   "reason": "number"
+  },
+  {
+   "case": "last-conflict-1-zh",
+   "body": "明天再坐车吧。",
+   "reason": "number"
+  },
+  {
+   "case": "last-conflict-1-zh",
+   "body": "次日清晨有车。",
+   "reason": "number"
+  },
+  {
+   "case": "last-conflict-1-en",
+   "body": " Take a taxi this evening.",
+   "reason": "number"
+  },
+  {
+   "case": "last-conflict-1-en",
+   "body": " You can leave the next day.",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "凌晨再走也行。",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": " Try again in the morning.",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "下周再坐车。",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": " Check again next week.",
+   "reason": "number"
   }
  ]
 }

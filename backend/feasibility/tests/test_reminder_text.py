@@ -511,3 +511,32 @@ def test_leaving_after_the_last_service_is_not_called_short_of_the_buffer():
     for key in ('line_zh', 'night_short'):   # 22:50 for 23:00; 00:05 for 00:15 the next day
         assert worded(records[key], 'zh', now).title == '12月14日晚上离末班不到 20 分钟'
         assert worded(records[key], 'en', now).title == '14 Dec: under 20 min before the last service'
+
+
+@pytest.mark.parametrize('case_id,body', [
+    ('booking-1-zh', '提前 ７ 天开放预约，放票时间为北京时间 ２０：００。'),
+    ('booking-1-en', 'Booking opens ７ days ahead at ２０:００ Beijing time.'),
+    ('last-conflict-1-zh', '离末班不到 20 分钟，请尽早上车。'),
+    ('last-conflict-1-en', ' Under 20 minutes before the last service. Leave earlier.'),
+])
+def test_grounded_numbers_keep_the_written_text(case_id, body):
+    c = case(case_id)
+    text = written(c, body=body)
+    assert render(c['record'], c['language'], written=text, **args(c)) == (text, rt.MODEL)
+
+
+@pytest.mark.parametrize('language,name,advice,bad', [
+    ('zh', '明天广场٢号门', '出发前查一下周边交通，确认后早点离开。', '明 晚再走。'),
+    ('en', 'Tomorrow Square Gate ٢', ' Check before leaving, or take a taxi.', ' Leave the following morning.'),
+])
+def test_after_midnight_only_the_template_supplies_the_date(language, name, advice, bad):
+    now, records = a3_records()
+    record = records['night_unverified']
+    fixed = template(record, language, name=name, now=now)
+    _, fact, _ = rt._last_service_parts(record, language, name)
+    good = Text(fixed.title, fact + advice, fixed.actions)
+    assert render(record, language, name=name, now=now, written=good) == (good, rt.MODEL)
+    for extra in (bad, ' ٢٣:٠٠'):
+        text = Text(fixed.title, fact + advice + extra, fixed.actions)
+        assert check(text, record, language, name=name) == ['number']
+        assert render(record, language, name=name, now=now, written=text) == (fixed, rt.TEMPLATE)
