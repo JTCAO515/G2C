@@ -551,6 +551,12 @@ def test_after_midnight_only_the_template_supplies_the_date(language, name, advi
     ('zh', '请在出发前查一下周围的路况。', True),
     ('zh', '查一下周边交通。', True),
     ('zh', '下周再走。', False),
+    ('zh', '建议下周围绕末班车时间安排返程。', False),
+    ('zh', '查一下周围的路况，下周围绕末班车时间安排返程。', False),
+    ('zh', '下周围绕出发时间做计划，再查一下周边交通。', False),
+    ('zh', '查一下周边交通，下周边走边看。', False),
+    ('zh', '先查一下周围，再看一下周边的路况。', True),
+    ('zh', '查一下周边，也可以查一下周围绕行的路线。', True),
     ('en', ' Check nearby traffic before leaving.', True),
 ])
 def test_last_service_advice_keeps_local_directions_but_rejects_new_times(language, advice, allowed):

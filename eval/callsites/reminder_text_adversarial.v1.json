@@ -866,6 +866,31 @@
    "case": "last-unverified-1-en",
    "body": " Take the bus an hour later.",
    "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "建议下周围绕末班车时间安排返程。",
+   "reason": "number"
+  },
+  {
+   "case": "last-conflict-1-zh",
+   "body": "查一下周围的路况，下周围绕末班车时间安排返程。",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "下周围绕出发时间做计划，再查一下周边交通。",
+   "reason": "number"
+  },
+  {
+   "case": "last-conflict-1-zh",
+   "body": "建议下周边走边看。",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "查一下周边的交通，再查一下下周围绕车站的安排。",
+   "reason": "number"
   }
  ]
 }

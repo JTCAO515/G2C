@@ -102,11 +102,12 @@ _LAST_WORDS = r"(?:末班|最后一班|停运|收车|停止运营|last (?:train|
 _LAST_CLOCK = re.compile(_LAST_WORDS + r"[^。.，,；;!！?？\n]{0,15}?[0-9]{1,2}\s*[:：点]|"
                          r"[0-9]{1,2}\s*[:：点][0-9]{0,2}\s*(?:后|以后|之后|过后|左右|前后)?\s*(?:就|便|即)?\s*"
                          r"(?:会\s*)?" + _LAST_WORDS, re.IGNORECASE)
+# Only the verb complement in 查一下周围 / 看一下周边 is spatial context. In 下周围绕, 下周 is still a date.
+_NEARBY_CHECK = re.compile(r'(?:[查找看搜问]|查询|确认|核对|了解|留意)一下(?=\s*周[围边])')
 # Even without digits, a relative date in the advice can move a departure across midnight.
-# In 查一下周围 and 查一下周边, 下 belongs to the verb phrase and 周 starts a place word.
 _LAST_RELATIVE = re.compile(
     r'[今明昨]\s*[天日早晨午晚夜儿]|后\s*[天日]|[次翌隔]\s*[天日晨晚]|'
-    r'[本这下]\s*(?:一?个\s*)?(?:周(?![边围])|星期|礼拜)|'
+    r'[本这下]\s*(?:一?个\s*)?(?:周|星期|礼拜)|'
     r'凌晨|清晨|(?<![尽提趁])早上|上午|中午|下午|傍晚|晚上|半夜|天亮|天明|白天|深夜|'
     r'\b(?:today|tonight|tomorrow|yesterday|morning|afternoon|evening|dawn|dusk|daybreak|daylight|'
     r'(?:this|next|last|following|previous)\s+(?:day|night|week|weekend)|'
@@ -364,7 +365,7 @@ def _off_template(text, record, name, language):
     if text.title != title or not text.body.startswith(fact):
         return True
     rest = _fold(text.body[len(fact):])
-    if _LAST_RELATIVE.search(rest):
+    if _LAST_RELATIVE.search(_NEARBY_CHECK.sub(' ', rest)):
         return True
     tokens, _ = _allowed_tokens(record)
     return any(re.search(r'(?<![0-9])' + re.escape(_fold(t)) + r'(?![0-9])', rest, re.IGNORECASE) for t in tokens)
