@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 from cj_strict_json import reject_duplicates
-from .catalogue_fields import calendar_day
+from .catalogue_fields import calendar_day, catalogue_text
 from .policy import FactFailure
 
 RULES_PATH = Path(__file__).with_name('arrival_rules.v1.json')
@@ -26,6 +26,17 @@ def _constant(_):
 
 def _day(value):
     return calendar_day(value, 'invalid_arrival_date')
+
+
+def _check_sources(rows):
+    """Official fallback links may be home pages. All citations need a URL and both display labels."""
+    if type(rows) is not list or not rows:
+        raise FactFailure('invalid_arrival_source')
+    for row in rows:
+        if (type(row) is not dict or not catalogue_text(row.get('url'))
+                or type(row.get('publisher')) is not dict
+                or not all(catalogue_text(row['publisher'].get(lang)) for lang in ('zh', 'en'))):
+            raise FactFailure('invalid_arrival_source')
 
 
 def load_rules(path=RULES_PATH):
@@ -45,8 +56,13 @@ def load_rules(path=RULES_PATH):
         raise FactFailure('invalid_arrival_rules')
     if type(value['review_every_days']) is not int or not 1 <= value['review_every_days'] <= 90:
         raise FactFailure('invalid_arrival_rules')
-    if not all(type(value[key]) is list and value[key] for key in ('official_fallback', 'policies', 'countries')):
+    if not all(type(value[key]) is list and value[key] for key in ('policies', 'countries')):
         raise FactFailure('invalid_arrival_rules')
+    _check_sources(value['official_fallback'])
+    for entry in (*value['policies'], value['arrival_card']):
+        if type(entry) is not dict:
+            raise FactFailure('invalid_arrival_rules')
+        _check_sources(entry.get('sources'))
     _day(value['checked_at'])
     return value
 
