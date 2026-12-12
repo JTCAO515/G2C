@@ -496,9 +496,8 @@ _FIXED_GROUP_SCOPE=re.compile(
 _FIXED_SENTENCE_END=frozenset('.。!?！？;；\n')
 
 
-def _unclipped_fixed_source(description,primary,turns):
- """Require the whole fixed statement and check participant qualifiers in the originals."""
- from .lio_planning_grounding import PARTY
+def _whole_fixed_statement(description,primary,turns):
+ """The exact quote must not lose a leading modifier or trailing alternative."""
  index=primary['source_index']
  original=turns[index].text
  if original.count(description)!=1:return False
@@ -511,6 +510,12 @@ def _unclipped_fixed_source(description,primary,turns):
  if before and before[-1] not in _FIXED_SENTENCE_END:return False
  if after and boundaries[start:end].rstrip()[-1] not in _FIXED_SENTENCE_END and after[0] not in _FIXED_SENTENCE_END:
   return False
+ return True
+
+
+def _unclipped_fixed_source(description,primary,turns):
+ from .lio_planning_grounding import PARTY
+ if not _whole_fixed_statement(description,primary,turns):return False
  return not any(_FIXED_GROUP_SCOPE.search(turn.text) or PARTY.search(turn.text) for turn in turns)
 
 
@@ -529,7 +534,7 @@ def fixed_sources_complete(intake,fields,turns,city_reference,*,ordinal_days=Non
  narrow an unsourced group label to the traveler after validating the entire
  original fixed event. Unverifiable commitments still require clarification.
  """
- from .lio_calendar_ordinals import absolute_fixed_days, fixed_ordinals
+ from .lio_calendar_ordinals import absolute_fixed_days, fixed_ordinals, mentions_day
  from .lio_planning_grounding import RANGE,ISO,_fixed_item
  if check_coverage and not fixed_declarations_complete(fields,turns,rich_phrases=rich_phrases):return False
  fixed_declaration=_fixed_declaration(rich_phrases)
@@ -543,6 +548,9 @@ def fixed_sources_complete(intake,fields,turns,city_reference,*,ordinal_days=Non
   evidence=intake.sources.get('fixed_items.'+str(index),intake.sources.get('fixed_items',[]))
   description=item['description']
   if not any(description in turn.text for turn in turns) or fixed_declaration.search(description) is None:return False
+  if mentions_day(description) and not any(
+      _whole_fixed_statement(description,ref,turns) for ref in evidence if description in ref['quote']):
+   return False
   if intake.start_date is not None and sum(1 for _ in RANGE.finditer(re.sub(ISO,' ',description)))>1:return False
   details='\n'.join(ref['quote'] for ref in evidence if description not in ref['quote'])
   comparison=description+'\n'+details

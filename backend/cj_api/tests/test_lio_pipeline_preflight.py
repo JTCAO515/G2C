@@ -197,6 +197,27 @@ class CompleteGraphPreflight(unittest.TestCase):
             with self.subTest(arrival=description):
                 self.assertEqual(fixed_day_map(fields, 14, None), {item['item_id']: (1, 1)})
 
+    def test_only_a_complete_forward_day_phrase_can_bind_a_fixed_item(self):
+        item = fixed()
+        fields = {'fixed_items': [item]}
+        for day, number in (('第 2 天', 2), ('第二天', 2), ('第十一天', 11), ('第 11 天', 11)):
+            for suffix in ('', '上午', '前往酒店', '到达酒店后', ' 09:00–10:00'):
+                item['description'] = day + suffix + '，我在酒店集合'
+                with self.subTest(valid=item['description']):
+                    self.assertEqual(fixed_day_map(fields, 14, None), {item['item_id']: (number, number)})
+            for template in ('倒数{}', '倒数 {}', '从最后往前数{}', '大约{}', '预计在{}',
+                             '{}前', '{}上午前', '{}以前', '{}左右', '{}前后', '{}附近', '{}加两日'):
+                for pause in ('', '，', ',', ' '):
+                    item['description'] = template.format(day) + pause + '我在酒店集合'
+                    with self.subTest(modified=item['description']), self.assertRaises(InvalidInput):
+                        fixed_day_map(fields, 14, None)
+        for text in ('day 2 from the end', 'approximately day 2', 'by day 2', 'day 2 or so',
+                     'day 2 at the latest', 'after the morning of day 2', 'day 2 plus 24 hours',
+                     '倒数第一至第十一天', '第一至第十一天之前', 'around day 1 through day 3'):
+            item['description'] = text
+            with self.subTest(modified=text), self.assertRaises(InvalidInput):
+                fixed_day_map(fields, 14, None)
+
     def test_fixed_day_mapping_has_no_day_one_date_or_out_of_window_fallback(self):
         item=fixed();self.assertEqual(fixed_day_map({'fixed_items':[item]},3,None),{item['item_id']:(2,2)})
         item['description']='固定集合'

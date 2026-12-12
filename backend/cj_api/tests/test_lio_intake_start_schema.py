@@ -97,6 +97,20 @@ class StartSchema(unittest.TestCase):
             ('zh', '第十一天的上午或者别的日期', '2026-11-23', False),
             ('en', 'day 1 in the morning or another date', '2026-11-13', False),
             ('en', 'the day before day 11', '2026-11-23', False),
+            ('zh', '倒数第 2 天', '2026-11-14', False),
+            ('zh', '倒数第二天', '2026-11-14', False),
+            ('zh', '倒数第十一天', '2026-11-23', False),
+            ('zh', '从行程结束往前数第十一天', '2026-11-23', False),
+            ('zh', '第十一天前，', '2026-11-23', False),
+            ('zh', '第十一天上午前，', '2026-11-23', False),
+            ('zh', '第十一天左右，', '2026-11-23', False),
+            ('zh', '大约在第十一天，', '2026-11-23', False),
+            ('zh', '第十一天加一天，', '2026-11-23', False),
+            ('en', 'day 2 from the end', '2026-11-14', False),
+            ('en', 'around day 2', '2026-11-14', False),
+            ('en', 'day 2 at the latest', '2026-11-14', False),
+            ('zh', '第 2 天', '2026-11-14', True),
+            ('zh', '第十一天前往酒店，', '2026-11-23', True),
             ('zh', '第一天到达酒店后，', '2026-11-13', True),
             ('zh', '第十一天上午', '2026-11-23', True),
             ('en', 'day 1 in the morning', '2026-11-13', True),
@@ -139,6 +153,27 @@ class StartSchema(unittest.TestCase):
                 else:
                     answer = ''.join(text for kind, text in events if kind == 'text_delta')
                     self.assertIn('哪天' if locale == 'zh' else 'which day', answer)
+
+    def test_a_model_quote_cannot_clip_the_modifier_out_of_an_ordinal(self):
+        for prefix in ('倒数', '从行程结束往前数', '大约', '第一至', '另一日或'):
+            with self.subTest(prefix=prefix):
+                value, turns = sample('zh')
+                item, = value['extraction']['fields']['fixed_items']
+                ref = item['source_ref']
+                ref['quote'] = ref['quote'].replace('第一天', '第二天')
+                turns[1].text = turns[1].text.replace('第一天', prefix + '第二天')
+                for edge in ('start', 'end'):
+                    item[edge]['date']['value'] = '2026-11-14'
+                intake = checked(value, turns)
+                fields = prepared(intake, turns)
+                execution = fixtures.NationalExecution()
+                legacy = execution.envelope(turns[-1].text, start=None, party=None)
+                published, events, _, _ = execution.run_intake(
+                    legacy, turns=turns, previous=dict(authority='plan', status='needs_details'),
+                    model_output=value)
+                self.assertEqual(published, [])
+                self.assertFalse(fixed_sources_complete(intake, fields, turns, CITY))
+                self.assertIn('哪天', ''.join(text for kind, text in events if kind == 'text_delta'))
 
     def test_person_answer_then_fixed_source_and_missing_timezone_compile_without_invention(self):
         for locale in ('zh','en'):

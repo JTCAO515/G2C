@@ -4,7 +4,7 @@ import re
 
 from cj_needs.domain import InvalidInput
 
-from .lio_planning_grounding import CLAUSE_BREAK, ISO, NUMBERS
+from .lio_planning_grounding import CLAUSE_BREAK, EN_FIXED_EVENT, ISO, NUMBERS
 
 
 # Match the whole number before validating it. Ignoring a bad second endpoint
@@ -29,21 +29,28 @@ _CLOCK = r'(?:[01]?\d|2[0-3])(?:[:：][0-5]\d(?!\d)|\s*[ap]\.?m\b\.?|[点时時]
 _CLOCK_SPAN = rf'{_CLOCK}(?:\s*(?:{_DASH}|[~～〜]|到|至|\bto\b)\s*{_CLOCK})?'
 _DAYPART = (r'(?:凌晨|早晨|早上|上午|中午|下午|傍晚|晚上|夜间|晚间|清晨|午后'
             r'|\b(?:morning|noon|afternoon|evening|night|midnight)\b)')
-_TIME = re.compile(rf'(?:的|\b(?:in the|at|from)\s+)?(?:{_DAYPART}|{_CLOCK_SPAN})', re.I)
-_CLOCK_BEFORE = re.compile(rf'(?<!\d){_CLOCK_SPAN}\s*{_DASH}\s*$', re.I)
-_CLOCK_AFTER = re.compile(rf'^\s*{_DASH}\s*{_CLOCK_SPAN}', re.I)
-_EDGE = ' \t\r\n,，()（）'
+# Accept a whole date slot: [event label] [time] [on] DAY(S) [daypart]
+# [clock] [event]. Never strip arbitrary prose from around a numeral.
+# Only the transition into event prose belongs here. The caller separately
+# verifies the actual event, participants, clock values and source quotes.
+_ZH_EVENT = r'(?:酒店|机场|车站|博物馆|火车站)?(?:集合|会议|会面|预订|预约|门票|航班|火车|接送|早餐|午餐|晚餐)'
+_EN_EVENT = rf'(?:{EN_FIXED_EVENT}|hotel stay)\b'
+_LEAD = re.compile(
+    rf'(?:(?:{_ZH_EVENT}|{_EN_EVENT})[\s,:，：]*)?'
+    rf'(?:{_CLOCK_SPAN}\s*{_DASH}?\s*)?'
+    rf'(?:在|于|(?:on\s+)?the|on|(?:the\s+)?{_DAYPART}\s+of)?', re.I)
+_TIME_TAIL = re.compile(
+    rf'(?:(?:的|in the\s+)?{_DAYPART}\s*)?'
+    rf'(?:(?:{_DASH}\s*|(?:at|from)\s+)?{_CLOCK_SPAN})?', re.I)
+_EVENT_START = re.compile(
+    rf'(?:我(?:们)?|本人|大家|全体)?\s*(?:{_CLOCK}|要在|在|到达|前往|入住|住|参加|出发|固定|{_ZH_EVENT})'
+    rf'|(?:(?:I|we)\s+)?(?:have|meet|arrive|leave|stay|visit|check in|depart)\b|{_EN_EVENT}', re.I)
+_EDGE = ' \t\r\n,，:：()（）'
 # A choice or another day unit anywhere in the same assertion makes the
 # ordinal insufficient, even if intervening prose is not a recognised time.
 _UNRESOLVED = re.compile(
     rf'或|还是|日期|[{_NUMERAL}今明昨前后次隔翌另每][天日周月]|{ISO}'
     r'|\b(?:or|days?|weeks?|months?|yesterday|today|tomorrow)\b', re.I)
-_JOIN = rf'(?:至|和|与|、|{_DASH}|[~～〜/／]|\b(?:{_EN_RANGE}|until|thru|and)\b)'
-_BEFORE = re.compile(rf'(?:到|{_JOIN}|\b(?:before|after))(?:\s+on)?(?:\s+the)?(?:\s*在)?$', re.I)
-# Bare directional characters can also start a verb. Treat them as operators
-# when bound to a date/quantity, a relative modifier, or a missing endpoint.
-_AFTER = re.compile(
-    rf'{_JOIN}|(?:的\s*)?(?:[之以][前后]|[到前后]\s*(?=$|第|{_ZH_NUMBER}|半|个|早|晚))', re.I)
 _DAY = re.compile(
     rf'第\s*(?P<zh>{_ZH_NUMBER})\s*天(?P<relative>[后之])?'
     r'|\bday\s+(?P<number>[+-]?\d+(?:\.\d+)?)\b'
@@ -53,6 +60,11 @@ _DAY = re.compile(
     r'|\bday\s+(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b)', re.I)
 _ENGLISH_ORDINAL = {'first': 1, 'second': 2, 'third': 3}
 _TENS = re.compile(r'([二三四五六七八九]?)十([一二三四五六七八九]?)')
+
+
+def mentions_day(text):
+    """A quote with day evidence must be checked against the complete original statement."""
+    return _DAY.search(text) is not None
 
 
 def _ordinal(match):
@@ -79,11 +91,13 @@ def _check_context(before, after):
     for context in (before, after):
         if _UNRESOLVED.search(context):
             raise InvalidInput('fixed day has an alternative or relative date')
-    # A dash attached to a clock is punctuation, not another day endpoint.
-    left = _TIME.sub(' ', _CLOCK_BEFORE.sub('', before)).rstrip(_EDGE)
-    right = _TIME.sub(' ', _CLOCK_AFTER.sub('', after)).lstrip(_EDGE)
-    if _BEFORE.search(left) or _AFTER.match(right):
-        raise InvalidInput('incomplete fixed day expression')
+    if not _LEAD.fullmatch(before.strip(_EDGE)):
+        raise InvalidInput('unconfirmed fixed day prefix')
+    tail = after.strip(_EDGE)
+    qualifier = _TIME_TAIL.match(tail)
+    event = tail[qualifier.end():].strip(_EDGE)
+    if event and not _EVENT_START.match(event):
+        raise InvalidInput('unconfirmed fixed day suffix')
 
 
 def _day_mentions(text):
