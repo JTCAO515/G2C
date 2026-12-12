@@ -73,6 +73,13 @@ enum LioJourneyPlans {
     }
 }
 
+extension LioJourneyStore {
+    /// The same read feeds Trips, the roadbook and the tools. Keep unrelated phone plans.
+    func displayPlans(_ local: [LioPlanSummary]) -> [LioPlanSummary] {
+        LioJourneyPlans.merged(journey: visibleSnapshot, local: local).filter { !withdrawnTripIDs.contains($0.tripID) }
+    }
+}
+
 /// #2831 review: the journey store of the signed-in account. The host builds a new client whenever it rebuilds the
 /// session (a resume from the background, a retry): the same account keeps its store — the last read stays on
 /// screen, offline too, and writes not settled yet are reconciled — now sending through the new client. Another
@@ -80,12 +87,18 @@ enum LioJourneyPlans {
 @MainActor @Observable
 final class LioJourneySource {
     private(set) var store: LioJourneyStore?
-    @ObservationIgnored private var account: LioJourneyClient.Owner?
-    @ObservationIgnored private var session: UUID?
+    private var account: LioJourneyClient.Owner?
+    private var session: UUID?
     /// What the store knows as its owner: one per account, kept across that account's sessions.
     @ObservationIgnored private var owner = UUID()
 
     var snapshot: JourneyV1.Snapshot? { store?.snapshot }
+
+    /// The view can rebuild with another client before its refresh task runs.
+    func displayStore(client: LioJourneyClient?, session: UUID?) -> LioJourneyStore? {
+        guard let session, session == self.session, let owner = client?.owner, owner == account else { return nil }
+        return environmentStore(client: client)
+    }
 
     /// The store for the host's current session, and the owner to read it as (nil: no session, signed out). The same
     /// session keeps its store; a new session of the same account keeps it too, sending through the new client.
@@ -106,8 +119,10 @@ final class LioJourneySource {
 
     /// Reads the journey for the host's current session and settles earlier writes.
     func refresh(client: LioJourneyClient, session: UUID?) async {
+        guard !Task.isCancelled else { return }
         let (store, owner) = store(client: client, session: session)
         await store.refresh(owner: owner)
+        guard store === self.store, session == self.session, !Task.isCancelled else { return }
         await store.reconcile()
     }
 }

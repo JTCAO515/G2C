@@ -31,6 +31,24 @@ final class LioJourneyStore {
     static let busyAttempts = 3
 
     private(set) var snapshot: JourneyV1.Snapshot?
+    /// Presentation only. Never turn an ordinary offline read into a withdrawal.
+    private(set) var withdrawnTripIDs: Set<String> = []
+    private var accessRefused = false
+    var visibleSnapshot: JourneyV1.Snapshot? {
+        accessRefused ? nil : snapshot
+    }
+    /// A version alone is ambiguous across trips and across corrections to the same version.
+    struct DisplayIdentity: Equatable {
+        let journeyID: String?
+        let trip: JourneyV1.TripRef?
+    }
+    var displayIdentity: DisplayIdentity? {
+        guard let current = visibleSnapshot else { return nil }
+        return DisplayIdentity(journeyID: current.journey?.journeyID, trip: current.trip.map {
+            .init(tripID: $0.tripID, version: $0.version, contentSHA256: $0.contentSHA256)
+        })
+    }
+
     /// The last read failed; `snapshot` still shows the last good read (a failure never empties a page).
     private(set) var readFailure: LioJourneyFailure?
     /// Writes whose outcome is not known yet, oldest first.
@@ -45,6 +63,7 @@ final class LioJourneyStore {
     @ObservationIgnored private let now: @MainActor () -> ContinuousClock.Instant
     @ObservationIgnored private var owner: UUID?
     @ObservationIgnored private var generation = 0
+    @ObservationIgnored private var readSequence = 0
     @ObservationIgnored private var sentAt: [String: ContinuousClock.Instant] = [:]
 
     init(client: LioJourneyClient,
@@ -59,6 +78,7 @@ final class LioJourneyStore {
     /// last read, the writes not settled yet — and from now on goes through `client`. A write the previous client
     /// had sent and lost with its session is reconciled through this one by the same id.
     func rebind(client: LioJourneyClient) {
+        readSequence += 1
         self.client = client
     }
 
@@ -69,6 +89,8 @@ final class LioJourneyStore {
         if owner != self.owner {
             self.owner = owner
             generation += 1
+            withdrawnTripIDs = []
+            accessRefused = false
             snapshot = nil
             readFailure = nil
             unresolved = []
@@ -83,11 +105,13 @@ final class LioJourneyStore {
     @discardableResult
     func ensure() async -> JourneyV1.Journey? {
         let mine = generation
-        guard let value = try? await retryingBusy({ try await self.client.ensure() }), mine == generation else {
-            return snapshot?.journey
-        }
-        snapshot = value
-        readFailure = nil
+        readSequence += 1
+        let sequence = readSequence
+        guard let value = try? await retryingBusy({
+            guard mine == self.generation, sequence == self.readSequence else { throw CancellationError() }
+            return try await self.client.ensure()
+        }), mine == generation, sequence == readSequence else { return nil }
+        publish(value)
         return value.journey
     }
 
@@ -95,7 +119,9 @@ final class LioJourneyStore {
     /// created first (4.0).
     func apply(_ ops: [JourneyV1.Op], actionID: String = JourneyV1.newActionID()) async -> Outcome {
         let mine = generation
-        if snapshot?.journey == nil { await ensure() }
+        if snapshot?.journey == nil, await ensure() == nil {
+            return .failed(mine == generation ? (readFailure ?? .unavailable) : .accountChanged)
+        }
         // The account changed while the journey was being created: this change was the previous account's.
         guard mine == generation else { return .failed(.accountChanged) }
         guard let snapshot, let journey = snapshot.journey else { return .failed(readFailure ?? .unavailable) }
@@ -189,17 +215,36 @@ final class LioJourneyStore {
         settled.removeValue(forKey: id)
     }
 
+    private func publish(_ value: JourneyV1.Snapshot) {
+        if let id = snapshot?.trip?.tripID, value.trip?.tripID != id { withdrawnTripIDs.insert(id) }
+        if let id = value.journey?.adoptedFrom?.tripID { withdrawnTripIDs.insert(id) }
+        if let id = value.trip?.tripID { withdrawnTripIDs.remove(id) }
+        accessRefused = false
+        snapshot = value
+        readFailure = nil
+    }
+
     @discardableResult
     private func read() async -> Bool {
+        guard !Task.isCancelled else { return false }
+        readSequence += 1
+        let sequence = readSequence
         let mine = generation
         do {
-            let value = try await retryingBusy { try await self.client.read() }
-            guard mine == generation else { return false }
-            snapshot = value
-            readFailure = nil
+            let value = try await retryingBusy {
+                guard mine == self.generation, sequence == self.readSequence else { throw CancellationError() }
+                return try await self.client.read()
+            }
+            guard mine == generation, sequence == readSequence, !Task.isCancelled else { return false }
+            publish(value)
             return true
         } catch let failure as LioJourneyFailure {
-            if mine == generation { readFailure = failure }
+            guard mine == generation, sequence == readSequence, !Task.isCancelled else { return false }
+            if failure == .denied || failure == .signInRequired {
+                accessRefused = true
+                if let id = snapshot?.trip?.tripID { withdrawnTripIDs.insert(id) }
+            }
+            readFailure = failure
             return false
         } catch {
             return false
@@ -208,6 +253,7 @@ final class LioJourneyStore {
 
     private func write(_ id: String, _ send: @escaping @MainActor () async throws -> JourneyV1.WriteResult) async -> Outcome {
         let mine = generation
+        let target = displayIdentity
         // An id still being reconciled is never sent again: its first request may already be saved.
         guard !unresolved.contains(id) else { return .unknown(actionID: id) }
         for attempt in 1...Self.busyAttempts {
@@ -223,42 +269,43 @@ final class LioJourneyStore {
                 sentAt[id] = nil
                 return .failed(failure)
             } catch {
-                return await pending(id, mine)
+                return await pending(id, mine, target)
             }
             guard mine == generation else { return .unknown(actionID: id) }
             if result.state == .notSaved, result.reason == .busy, attempt < Self.busyAttempts {
                 guard (try? await pause(.seconds(5))) != nil else { break }
                 continue
             }
-            return await settle(id, result)
+            return await settle(id, result, target)
         }
         // Still busy: nothing was written.
         sentAt[id] = nil
         return .failed(.busy)
     }
 
-    private func settle(_ id: String, _ result: JourneyV1.WriteResult) async -> Outcome {
+    private func settle(_ id: String, _ result: JourneyV1.WriteResult, _ target: DisplayIdentity?) async -> Outcome {
         switch result.state {
         case .saved, .proposed:
             forget(id)
-            await read()
+            // A newer read may already have replaced or withdrawn the target while the POST was in flight.
+            if target == displayIdentity { await read() }
             return .saved(result)
         case .notSaved:
             forget(id)
-            if result.reason == .version || result.reason == .journey { await read() }
+            if target == displayIdentity, result.reason == .version || result.reason == .journey { await read() }
             return .notSaved(result)
         case .unknown:
-            return await pending(id, generation)
+            return await pending(id, generation, target)
         }
     }
 
     /// No outcome yet: ask once by the same id; otherwise keep it for `reconcile()`.
-    private func pending(_ id: String, _ mine: Int) async -> Outcome {
+    private func pending(_ id: String, _ mine: Int, _ target: DisplayIdentity?) async -> Outcome {
         // A write of the previous account is not this account's to reconcile.
         guard mine == generation else { return .unknown(actionID: id) }
         if !unresolved.contains(id) { unresolved.append(id) }
         if case .result(let result)? = await lookup(id), mine == generation, result.state != .unknown {
-            return await settle(id, result)
+            return await settle(id, result, target)
         }
         return .unknown(actionID: id)
     }

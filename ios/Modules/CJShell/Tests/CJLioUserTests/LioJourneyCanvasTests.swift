@@ -49,8 +49,12 @@ import Testing
     }
     private static let items: [(id: String, day: Int, text: String)] =
         [("a", 1, "故宫"), ("b", 1, "景山"), ("c", 2, "颐和园")]
-    private static func saved(_ id: String, version: Int? = nil) -> String {
-        let trip = version.map { #"{"trip_id":"trip-j-1","version":\#($0),"content_sha256":"\#(String(repeating: "a", count: 64))"}"# } ?? "null"
+    private static func saved(_ id: String, matching readback: String) -> String {
+        let trip = try! JourneyV1.snapshot(Data(readback.utf8)).trip!
+        return saved(id, version: trip.version, hash: trip.contentSHA256)
+    }
+    private static func saved(_ id: String, version: Int? = nil, hash: String = String(repeating: "a", count: 64)) -> String {
+        let trip = version.map { #"{"trip_id":"trip-j-1","version":\#($0),"content_sha256":"\#(hash)"}"# } ?? "null"
         return #"{"action_id":"\#(id)","state":"saved","reason":null,"trip":\#(trip),"needs_version":null,"diff":[],"summary":""}"#
     }
     private static func notSaved(_ id: String, _ reason: String) -> String {
@@ -179,7 +183,8 @@ import Testing
     @Test func undoIsTheJourneysUndoOfTheLatestVersion() async {
         let server = Server()
         let (model, _) = await model(server)
-        server.replies = [Self.saved("x", version: 4), Self.journeyJSON(version: 4, items: [("a", 1, "故宫"), ("b", 1, "景山")])]
+        let removed = Self.journeyJSON(version: 4, items: [("a", 1, "故宫"), ("b", 1, "景山")])
+        server.replies = [Self.saved("x", matching: removed), removed]
         model.remove("c")
         await model.writing?.value
         #expect(model.canUndo)
@@ -194,7 +199,7 @@ import Testing
         let server = Server()
         let (model, store) = await model(server)
         let moved = Self.journeyJSON(version: 4, items: [("b", 1, "景山"), ("a", 1, "故宫"), ("c", 2, "颐和园")])
-        server.replies = [Self.saved("x", version: 4), moved]
+        server.replies = [Self.saved("x", matching: moved), moved]
         model.shift("a", by: 1)
         await model.writing?.value
         #expect(model.canUndo)
@@ -206,7 +211,7 @@ import Testing
         model.moveToWishlist("c")                                               // the server cannot undo it
         await model.writing?.value
         #expect(!model.canUndo)
-        server.replies = [Self.saved("w", version: 6), Self.journeyJSON(version: 6)]
+        server.replies = [Self.saved("w", matching: Self.journeyJSON(version: 6)), Self.journeyJSON(version: 6)]
         model.remove("c")
         await model.writing?.value
         #expect(model.canUndo)
@@ -498,5 +503,56 @@ import Testing
         let diff = proposal.ops[1].diff + proposal.ops[0].diff                   // the server's order, re-applied
         let shown = LioTripChange.changes(proposalRef: "p-1", diff: diff, proposal: proposal)
         #expect(shown.map(\.op) == [1, 0] && shown[0].dependsOn == [0])
+    }
+}
+
+extension LioJourneyCanvasTests {
+    @Test func undoCannotFollowAnotherTripOrACorrectionAtTheSameVersion() async {
+        let moved = Self.journeyJSON(version: 4, items: [("b", 1, "景山"), ("a", 1, "故宫"), ("c", 2, "颐和园")])
+        for other in [moved.replacingOccurrences(of: "trip-j-1", with: "trip-j-2"), Self.journeyJSON(version: 4)] {
+            let server = Server(), owner = UUID()
+            let store = LioJourneyStore(client: server.client())
+            server.replies = [Self.journeyJSON(), Self.saved("x", matching: moved), moved, other]
+            await store.refresh(owner: owner)
+            let screen = LioTripCanvasModel(journey: store)
+            screen.shift("a", by: 1)
+            await screen.writing?.value
+            #expect(screen.canUndo)
+            await store.refresh(owner: owner)
+            #expect(!screen.canUndo)
+            screen.receiveJourney()
+            screen.undo()
+            await screen.writing?.value
+            #expect(!server.sent.contains { $0.route == "POST /v1/journey/undo" })
+        }
+    }
+
+    @Test func aLateWriteOrItsReadbackCannotReplaceTheNextTripsSameNameStops() async throws {
+        for latePost in [true, false] {
+            let server = LioJourneyStoreTests.Server(), owner = UUID()
+            let client = LioJourneyClient(baseURL: URL(string: "https://fixture.invalid")!, isCurrent: { true },
+                                          bearer: { "synthetic" }, exchange: server.exchange)
+            let store = LioJourneyStore(client: client)
+            let old = Self.journeyJSON(version: 4)
+            let next = old.replacingOccurrences(of: "trip-j-1", with: "trip-j-2")
+            server.script = [.json(Self.journeyJSON())]
+            await store.refresh(owner: owner)
+            let screen = LioTripCanvasModel(journey: store)
+            let saved = Self.saved("x", matching: old)
+            let switchTrip: @MainActor () async -> Void = { await store.refresh(owner: owner) }
+            if latePost {
+                server.script = [.json(next), .json(saved), .json(old)]
+                server.meanwhile = switchTrip
+            } else {
+                server.script = [.json(saved), .json(next), .json(old)]
+                server.meanwhile = { server.meanwhile = switchTrip }
+            }
+            screen.remove("c")
+            await screen.writing?.value
+            #expect(store.visibleSnapshot?.trip?.tripID == "trip-j-2")
+            #expect(screen.canvas.tripID == "trip-j-2" && !screen.canUndo)
+            #expect(server.routes.filter { $0 == "POST /v1/journey/ops" }.count == 1)
+            #expect(server.routes.count == (latePost ? 3 : 4))
+        }
     }
 }

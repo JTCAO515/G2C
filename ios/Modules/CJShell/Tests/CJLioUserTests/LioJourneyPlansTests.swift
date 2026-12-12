@@ -350,3 +350,119 @@ struct LioJourneyPlansTests {
         #expect(!((release["on"] as? [String]) ?? []).contains("G2C_JOURNEY_ENABLED"))
     }
 }
+
+// #1723: the server is the only copy. Use the real journey decoder and the same tools as the pages.
+extension LioJourneyPlansTests {
+    private func reply(_ street: String, trip: String = "trip-j-1") throws -> String {
+        var content = try richContent("matched")
+        for index in 0..<3 {
+            editItem(&content, index) { item in
+                var place = item["place"] as! [String: Any]
+                place["name_zh"] = "同名公园"
+                if index < 2 { place["address"] = "\(street)路\(index + 1)号" }
+                item["place"] = place
+            }
+        }
+        let hash = try RichStructuredTripDocument.decode(canonical(content)).contentSHA256
+        var root = try #require(JSONSerialization.jsonObject(with: Data(Self.journeyJSON.utf8)) as? [String: Any])
+        root["trip"] = ["trip_id": trip, "version": 4, "content_sha256": hash, "content": content, "origins": [:]] as [String: Any]
+        return String(decoding: try canonical(root), as: UTF8.self)
+    }
+
+    @MainActor @Test func aCorrectedTripFeedsTheMapRoadbookAndTaxiEvenWithoutAPhoneCopy() async throws {
+        let host = Host(), source = LioJourneySource(), revision = UUID()
+        let client = host.client(.init(environment: UUID(), account: UUID()))
+        host.replies = [try reply("甲"), try reply("乙")]
+        await source.refresh(client: client, session: revision)
+        let store = try #require(source.displayStore(client: client, session: revision))
+        let screen = LioTripCanvasModel(journey: store)
+        let first = try #require(store.displayPlans([]).first)
+        let kept = LioRoadbook(savedPlan: first).kept(at: Date(timeIntervalSince1970: 123))
+        let original = store.displayIdentity
+        await source.refresh(client: client, session: revision)
+        #expect(original != store.displayIdentity)
+        screen.receiveJourney()
+        let plans = store.displayPlans([])
+        let plan = try #require(LioTripChecklist(.init(now: .now, plans: plans)).plan)
+        #expect(first.tripVersion == plan.tripVersion && first.tripID == plan.tripID)
+        let book = LioRoadbook.library(kept: [kept], candidates: [LioRoadbook(savedPlan: plan)],
+                                      language: .chinese, missingDetails: store.withdrawnTripIDs)
+        #expect(book.first { $0.id == kept.id }?.itinerary == plan.itinerary)
+        #expect(LioTripMapPlaces.from(canvas: screen.mapCanvas) == LioTripMapPlaces.from(itinerary: plan.itinerary))
+        #expect(screen.canvas.days.flatMap(\.points).map(\.kind) == plan.itinerary.days.flatMap(\.stops).map(\.kind))
+        let taxi = LioTaxiTripPlaces.confirmed(in: plans).filter { $0.nameZH == "同名公园" }
+        #expect(taxi.map(\.addressZH) == ["乙路1号", "乙路2号"])
+        #expect(Set(taxi.map(\.coordinate.longitude)).count == 2)
+        await source.refresh(client: client, session: revision) // offline
+        #expect(store.displayPlans([]) == plans)
+        host.replies = [Self.journeyJSON]
+        await source.refresh(client: client, session: revision)
+        screen.receiveJourney()
+        #expect(screen.mapCanvas.days.isEmpty && store.displayPlans([first]).isEmpty)
+        #expect(!LioRoadbook.library(kept: [kept], candidates: [], language: .chinese,
+                                    missingDetails: store.withdrawnTripIDs).contains { $0.source == .saved })
+        host.replies = [try reply("丙", trip: "trip-j-2")]
+        await source.refresh(client: client, session: revision)
+        screen.receiveJourney()
+        let next = store.displayPlans([first])
+        #expect(next.map(\.tripID) == ["trip-j-2"] && screen.canvas.tripID == "trip-j-2")
+        #expect(LioTaxiTripPlaces.confirmed(in: next).first?.addressZH == "丙路1号")
+        #expect(host.sent == Array(repeating: "GET /v1/journey", count: 5))
+    }
+
+    @MainActor @Test func aLateReplyCannotRestoreTheTripAfterRebindingOrSwitchingAccounts() async throws {
+        let owner = LioJourneyClient.Owner(environment: UUID(), account: UUID())
+        let first = Host(), resumed = Host(), source = LioJourneySource()
+        let a = first.client(owner), b = resumed.client(owner), old = UUID(), current = UUID()
+        first.replies = [try reply("甲"), try reply("乙")]
+        await source.refresh(client: a, session: old)
+        let store = try #require(source.displayStore(client: a, session: old))
+        #expect(source.displayStore(client: b, session: current) == nil)
+        resumed.replies = [Self.journeyJSON]
+        first.meanwhile = { await source.refresh(client: b, session: current) }
+        await source.refresh(client: a, session: old)
+        #expect(source.displayStore(client: b, session: current) === store)
+        #expect(source.displayStore(client: a, session: old) == nil)
+        #expect(store.displayPlans([]).isEmpty && store.withdrawnTripIDs == ["trip-j-1"])
+        let other = first.client(.init(environment: owner.environment, account: UUID()))
+        #expect(source.displayStore(client: other, session: current) == nil)
+        #expect(source.displayStore(client: first.client(nil), session: current) == nil)
+        await source.refresh(client: other, session: current)
+        #expect(!LioTripCanvasModel(journey: store).follows(source.store))
+        #expect(source.store?.withdrawnTripIDs == [])
+    }
+
+    @MainActor @Test func aLateEnsureNeverRetargetsAnEditToTheNewTrip() async throws {
+        let host = Host(), source = LioJourneySource(), revision = UUID()
+        let client = host.client(.init(environment: UUID(), account: UUID()))
+        host.replies = [#"{"version":"journey.1","journey":null,"trip":null,"facts":null,"wishes":[],"proposals":[]}"#]
+        await source.refresh(client: client, session: revision)
+        let store = try #require(source.displayStore(client: client, session: revision))
+        host.replies = [try reply("乙", trip: "trip-j-2"), Self.journeyJSON]
+        host.meanwhile = { await source.refresh(client: client, session: revision) }
+        let outcome = await store.apply([.wishAdd("故宫")], actionID: "app-old")
+        #expect(outcome == .failed(.unavailable))
+        #expect(store.visibleSnapshot?.trip?.tripID == "trip-j-2")
+        #expect(host.sent == ["GET /v1/journey", "POST /v1/journey/ensure", "GET /v1/journey"])
+    }
+
+    @MainActor @Test func refusalStaysHiddenOfflineUntilConfirmedAgain() async throws {
+        let server = LioJourneyStoreTests.Server(), owner = UUID()
+        let client = LioJourneyClient(baseURL: URL(string: "https://fixture.invalid")!, isCurrent: { true },
+                                      bearer: { "synthetic" }, exchange: server.exchange)
+        let store = LioJourneyStore(client: client)
+        for status in [403, 401] {
+            server.script = [.json(try reply("甲")), .status(status, "{}"), .offline, .json(try reply("乙"))]
+            await store.refresh(owner: owner)
+            let original = try #require(store.displayPlans([]).first)
+            let screen = LioTripCanvasModel(journey: store)
+            for _ in 0..<2 {
+                await store.refresh(owner: owner)
+                #expect(!screen.follows(store) && screen.mapCanvas.days.isEmpty)
+                #expect(store.displayPlans([original, local("other")]).map(\.tripID) == ["other"])
+            }
+            await store.refresh(owner: owner)
+            #expect(screen.follows(store) && store.displayPlans([]).first != original)
+        }
+    }
+}

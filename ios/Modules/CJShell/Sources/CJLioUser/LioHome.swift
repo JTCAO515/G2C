@@ -353,7 +353,7 @@ public struct LioHome<MenuContent: View>: View {
     private var taxiEntry: LioTaxiEntry? {
         if let taxiRelay, let taxiRecentDirectory {
             // #1741: the formal saved trip's confirmed places, not the chat's draft itineraries.
-            let places = LioTaxiTripPlaces.confirmed(in: savedPlans.plans)
+            let places = LioTaxiTripPlaces.confirmed(in: journeyClient == nil ? savedPlans.plans : tripHomePlans)
             return LioTaxiEntry.internalBeta(relay: taxiRelay, recentDirectory: taxiRecentDirectory,
                                              tripPlaces: places).requiringLocationConsent(locationConsent)
         }
@@ -653,7 +653,7 @@ public struct LioHome<MenuContent: View>: View {
                     guard let journeyClient, journeyRead.shown else { return }
                     await journeySource.refresh(client: journeyClient, session: journeyRead.session)
                 }
-                .environment(\.lioJourneyStore, journeySource.environmentStore(client: journeyClient))
+                .environment(\.lioJourneyStore, currentJourneyStore)
                 .environment(\.lioReminderBoard, LioReminderBoard.shown(reminderBoard, client: reminderClient))
         } else {
             LioTripsView(itineraries: conversation.itineraries, language: language, library: tripLibrary,
@@ -668,15 +668,24 @@ public struct LioHome<MenuContent: View>: View {
         }
     }
 
+    private var currentJourneyStore: LioJourneyStore? {
+        guard toolsSessionIsCurrent() else { return nil }
+        return journeySource.displayStore(client: journeyClient, session: session?.revision)
+    }
+
     /// #1723: only this session's explicit missing detail responses apply to the active library.
     private var missingTripDetails: Set<String> {
-        guard journeyClient == nil, LioTripHomeServerTripsFeature.enabledInBuild else { return [] }
+        if journeyClient != nil { return currentJourneyStore?.withdrawnTripIDs ?? [] }
+        guard LioTripHomeServerTripsFeature.enabledInBuild else { return [] }
         return serverTripPlans.missingDetails(for: session?.revision)
     }
 
     /// #2297: what the trip home lists. With the build's switch off this is the phone's saved plans, as before.
     private var tripHomePlans: [LioPlanSummary] {
-        if journeyClient != nil { return LioJourneyPlans.merged(journey: journeySource.snapshot, local: savedPlans.plans) }
+        if journeyClient != nil {
+            guard let store = currentJourneyStore else { return [] }
+            return store.displayPlans(savedPlans.plans)
+        }
         guard LioTripHomeServerTripsFeature.enabledInBuild else { return savedPlans.plans }
         return LioServerTripPlans.merged(local: savedPlans.plans, server: serverTripPlans.plans,
                                          recent: conversation.itineraries.map(\.id))
@@ -687,8 +696,8 @@ public struct LioHome<MenuContent: View>: View {
     /// so the tools follow them as they change.
     private var travelProfilePlans: LioTravelProfileSource.PlanAdjustment? {
         if journeyClient != nil {
-            let journey = journeySource.snapshot
-            return { local in LioJourneyPlans.merged(journey: journey, local: local) }
+            guard let store = currentJourneyStore else { return { _ in [] } }
+            return { local in store.displayPlans(local) }
         }
         guard LioTripHomeServerTripsFeature.enabledInBuild else { return nil }
         let server = serverTripPlans.plans, recent = conversation.itineraries.map(\.id)
