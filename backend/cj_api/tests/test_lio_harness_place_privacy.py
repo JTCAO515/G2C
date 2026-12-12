@@ -101,6 +101,49 @@ class PlacePrivacy(unittest.TestCase):
                     port.call(name, args, self.ctx)
         self.assertEqual((len(self.worker.operations), self.ctx.run.lookups), (5, 5))
 
+    def detail_label(self, place):
+        self.worker.table['tool.place'] = dict(PLACE, places=[place], query=dict(provider_id=A['provider_id']))
+        result = port.call('place_detail', dict(provider_id=self.a), self.ctx)
+        self.check_public(result)
+        return json.loads(result.content)['results'][0]['result']['places'][0]['provider_id']
+
+    def test_conflicting_points_block_both_labels_and_either_endpoint(self):
+        self.assertIsNotNone(port.query('place_route', self.route, self.ctx))
+        changed = row(A['provider_id'], '121.48,31.24')
+        alias = self.detail_label(changed)
+        repeated = self.detail_label(A)
+        for label, point in ((self.a, A), (alias, changed), (repeated, A)):
+            raw = point['coordinate']['value']['raw']
+            for args in (dict(self.route, origin_provider_id=label, origin_coordinate=raw),
+                         dict(self.route, origin_provider_id=self.b, origin_coordinate=self.route['destination_coordinate'],
+                              destination_provider_id=label, destination_coordinate=raw)):
+                with self.subTest(label=label, origin=args['origin_provider_id']):
+                    self.assertIsNone(port.query('place_route', args, self.ctx))
+                    result = port.call('place_route', args, self.ctx)
+                    self.assertFalse(result.ok)
+                    self.assertNotIn('PRIVATE', result.content)
+        self.assertEqual((len(self.worker.operations), self.ctx.run.lookups, self.ctx.run.begun), (3, 3, 3))
+
+    def test_missing_role_can_be_supplied_without_changing_the_original_label(self):
+        # A and B have the same name and different IDs. A's entrance is missing in the search.
+        original = port.query('place_route', self.route, self.ctx)
+        self.assertIsNotNone(original)
+        entrance = dict(self.route, origin_coordinate_role='entrance', origin_coordinate='121.48,31.24')
+        alias = self.detail_label(dict(A, entrance_coordinate=dict(value=dict(raw=entrance['origin_coordinate']))))
+        self.assertEqual(original, port.query('place_route', dict(self.route, origin_provider_id=alias), self.ctx))
+        self.assertIsNone(port.query('place_route', entrance, self.ctx))
+        self.assertFalse(port.call('place_route', entrance, self.ctx).ok)
+        args = dict(entrance, origin_provider_id=alias)
+        normalized = port.query('place_route', args, self.ctx)
+        self.worker.table['tool.place'] = NO_PLACE
+        self.check_public(port.call('place_route', args, self.ctx))
+        raw = self.worker.operations[-1][2][0]
+        self.assertEqual(normalized, ('place', json.dumps(raw, default=str)))
+        start = json.loads(raw)['query']['origin']
+        self.assertEqual((start['provider_id'], start['coordinate_role'], start['coordinate']['raw']),
+                         (A['provider_id'], 'entrance', entrance['origin_coordinate']))
+        self.assertEqual((len(self.worker.operations), self.ctx.run.lookups), (3, 3))
+
     def test_unbound_or_mismatched_points_are_refused_before_dispatch(self):
         other = context(Worker())
         for ctx, name, args in (

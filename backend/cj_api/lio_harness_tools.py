@@ -86,9 +86,17 @@ def _canonical(name, arguments, ctx):
         arguments = arguments.copy()
         for prefix in ('origin_', 'destination_'):
             place = ctx.run.place_refs[arguments[prefix + 'provider_id']]
-            point = place[_POINTS[arguments[prefix + 'coordinate_role']]]['value']
+            field = _POINTS[arguments[prefix + 'coordinate_role']]
+            point = place[field]['value']
             if point is None or point['raw'] != arguments[prefix + 'coordinate']:
                 raise ValueError('point not returned for this place')
+            # A second label for the same POI cannot resolve contradictory observations of this role.
+            for ref in ctx.run.place_refs.values():
+                if ref['provider_id'] != place['provider_id'] or field not in ref:
+                    continue
+                other = ref[field]['value']
+                if other is not None and other['raw'] != point['raw']:
+                    raise ValueError('conflicting points for this place and role')
             arguments[prefix + 'provider_id'] = place['provider_id']
     return canonical_tool(name, json.dumps(arguments), city=ctx.city)
 
