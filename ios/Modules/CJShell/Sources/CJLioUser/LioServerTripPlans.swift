@@ -24,7 +24,7 @@ final class LioServerTripPlans {
     /// Each trip costs one detail read. At most this many trips are shown from the server.
     static let maximumCount = 20
     /// The detail reads one visit to the Trips tab may make (the server is a small machine). A trip already read
-    /// costs nothing while its version is unchanged, so later visits fill in the rest, up to `maximumCount`.
+    /// costs nothing while its version and listing hash are unchanged, so later visits fill in the rest, up to `maximumCount`.
     static let readsPerRefresh = 5
     /// #2305: coming back to the Trips tab within this time reads nothing again, unless something the listing
     /// depends on changed (the phone's list, the open chat's trips, an undo).
@@ -37,6 +37,13 @@ final class LioServerTripPlans {
     }
 
     private(set) var plans: [LioPlanSummary] = []
+    /// A legacy summary with no listing hash can be reused as text only. A temporary summary after
+    /// a conflict, rollback or failed read has no cache entry, even if its version later matches.
+    private enum Binding: Equatable {
+        case summary
+        case digest(String)
+    }
+    @ObservationIgnored private var bindings: [String: Binding] = [:]
     @ObservationIgnored private var owner: UUID?
     @ObservationIgnored private var attempt = 0
     @ObservationIgnored private var lastRead: (key: ReadKey, at: ContinuousClock.Instant)?
@@ -57,6 +64,7 @@ final class LioServerTripPlans {
         if owner != self.owner {
             self.owner = owner
             plans = []
+            bindings = [:]
             lastRead = nil
         }
         let key = ReadKey(localIDs: localIDs, recent: recent, revision: revision)
@@ -65,6 +73,7 @@ final class LioServerTripPlans {
         let mine = attempt
         guard let library else {
             plans = []
+            bindings = [:]
             return
         }
         let entries: [LioTripLibrary.Entry]
@@ -78,11 +87,15 @@ final class LioServerTripPlans {
         let rank = Dictionary(recent.enumerated().map { ($0.element, $0.offset) }, uniquingKeysWith: { _, last in last })
         let chatFirst = wanted.filter { rank[$0.tripID] != nil }.sorted { rank[$0.tripID, default: 0] > rank[$1.tripID, default: 0] }
         var read: [String: LioPlanSummary] = [:]
+        var nextBindings: [String: Binding] = [:]
         var reads = 0
         for entry in (chatFirst + wanted.filter { rank[$0.tripID] == nil }).prefix(Self.maximumCount) {
             let known = plans.first { $0.tripID == entry.tripID }
-            if let known, let version = entry.version, known.tripVersion == Int64(version) {
+            let binding = entry.contentSHA256.map(Binding.digest) ?? .summary
+            if let known, let version = entry.version, known.tripVersion == Int64(version),
+               bindings[entry.tripID] == binding {
                 read[entry.tripID] = known
+                nextBindings[entry.tripID] = binding
                 continue
             }
             // A changed or unknown version can keep the earlier schedule, never its old taxi destinations.
@@ -101,7 +114,8 @@ final class LioServerTripPlans {
                 // A read finished after the tab went away: stop here rather than read the rest.
                 guard mine == attempt, !Task.isCancelled else { return }
                 guard let record else { continue }
-                let includePlaces = placesEnabled && owner != nil && entry.version != nil
+                let matches = entry.contentSHA256 == record.contentSHA256
+                let includePlaces = placesEnabled && owner != nil && entry.version != nil && matches
                 guard let plan = try LioPlanSummary(serverTrip: record, includePlaces: includePlaces) else { continue }
                 // A detail can race a listing. Never attach it to a different trip or version.
                 guard plan.tripID == entry.tripID, entry.version == nil || entry.version == Int(plan.tripVersion) else {
@@ -112,6 +126,9 @@ final class LioServerTripPlans {
                     read[entry.tripID] = earlier
                     continue
                 }
+                if entry.contentSHA256 == nil || matches {
+                    nextBindings[entry.tripID] = binding
+                }
                 read[entry.tripID] = plan
             } catch {
                 // A read cut short (the tab went away) must not publish half a list.
@@ -121,6 +138,7 @@ final class LioServerTripPlans {
         }
         guard mine == attempt, !Task.isCancelled else { return }
         plans = wanted.compactMap { read[$0.tripID] }
+        bindings = nextBindings
         lastRead = (key, now)
     }
 
@@ -140,6 +158,13 @@ final class LioServerTripPlans {
 }
 
 private extension LioTripLibrary.Record {
+    var contentSHA256: String {
+        switch self {
+        case .legacy(let record): record.document.contentSHA256
+        case .calendar(let record): record.content.contentSHA256
+        }
+    }
+
     /// #1723: the same validated source snapshots as All Trips, never a lookup by display name.
     func serverPlaces() throws -> [TripPlaceProjection] {
         switch self {

@@ -9,7 +9,7 @@ import Testing
     private typealias JSON = [String: Any]
 
     private func record(id: String = "trip-a", version: Int = 1, crs: String = "GCJ-02",
-                        address: String = "合成路", provider: String = "gaode") throws -> StructuredTripRecord {
+                        address: String = "合成路", longitude: String = "116.1", provider: String = "gaode") throws -> StructuredTripRecord {
         let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
             .appendingPathComponent("../../../CJTripClient/Tests/CJTripClientTests/Fixtures/STRUCTURED-V1.json")
             .standardizedFileURL
@@ -31,6 +31,7 @@ import Testing
         let original = try #require(source["snapshot_utf8_base64"] as? String)
         let snapshot = try #require(Data(base64Encoded: original))
         let changed = Data(String(decoding: snapshot, as: UTF8.self)
+            .replacingOccurrences(of: "116.1", with: longitude)
             .replacingOccurrences(of: "gaode", with: provider)
             .replacingOccurrences(of: "GCJ-02", with: crs)
             .replacingOccurrences(of: "合成路", with: address).utf8)
@@ -48,9 +49,10 @@ import Testing
         return try #require(try StructuredTripReadV1.detail(response, requestID: trace))
     }
 
-    private func library(_ record: StructuredTripRecord, listedVersion: Int? = 1) -> LioTripLibrary {
+    private func library(_ record: StructuredTripRecord, listedVersion: Int? = 1, hasHash: Bool = true) -> LioTripLibrary {
         LioTripLibrary(entries: {
-            [.init(tripID: "trip-a", title: record.document.title, calendar: nil, dayCount: nil, version: listedVersion)]
+            [.init(tripID: "trip-a", title: record.document.title, calendar: nil, dayCount: nil,
+                   version: listedVersion, contentSHA256: hasHash ? record.document.contentSHA256 : nil)]
         }, record: { _ in .legacy(record) })
     }
 
@@ -82,6 +84,7 @@ import Testing
         for (source, enabled, owner) in [
             (normal, false, signedIn), (normal, true, nil as UUID?),
             (try library(record(), listedVersion: nil), true, signedIn),
+            (try library(record(), hasHash: false), true, signedIn),
             (try library(record(crs: "WGS84")), true, signedIn),
             (try library(record(provider: "invalid")), true, signedIn),
             (try library(record(address: "调用高德 /v3/place")), true, signedIn)
@@ -110,6 +113,103 @@ import Testing
         #expect(model.plans.isEmpty)
         await model.refresh(library: source, localIDs: ["trip-a"], owner: owner)
         #expect(model.plans.isEmpty)
+    }
+
+    @Test func aRolledBackListingCannotMakeASummaryAPermanentCacheHit() async throws {
+        let model = LioServerTripPlans(placesEnabled: true)
+        let owner = UUID()
+        let reads = LioServerTripPlansTests.Reads()
+        var counts: [Int] = []
+        for (revision, version) in [2, 1, 2, 2].enumerated() {
+            let detail = try record(version: version)
+            let source = try listed(detail, detail: detail, reads: reads)
+            await model.refresh(library: source, localIDs: [], revision: revision, owner: owner)
+            #expect(model.plans.map(\.tripVersion) == [2])
+            counts.append(LioTaxiTripPlaces.confirmed(in: model.plans).count)
+        }
+        #expect(counts == [1, 0, 1, 1])
+        #expect(reads.details == ["trip-a", "trip-a", "trip-a"])
+    }
+
+    /// Exercise the public list adapter so discarding content_sha256 fails this test.
+    private func listed(_ listed: StructuredTripRecord, detail: StructuredTripRecord,
+                        reads: LioServerTripPlansTests.Reads, calendar: Bool = false) throws -> LioTripLibrary {
+        let trace = "00000000-0000-4000-8000-000000000001"
+        var row: JSON = ["trip_id": listed.tripID, "version": listed.version, "title": listed.document.title,
+                         "content_version": listed.document.version.rawValue, "content_sha256": listed.document.contentSHA256]
+        if calendar {
+            row["calendar"] = NSNull()
+            row["day_count"] = NSNull()
+        }
+        let version = calendar ? "TRIP-structured-read.2" : "TRIP-structured-read.1"
+        let body = try JSONSerialization.data(withJSONObject: ["version": version, "request_id": trace,
+                                                               "trips": [row], "next_after": NSNull()] as JSON)
+        if calendar {
+            let page = try CalendarStructuredTripReadV2.page(body, requestID: trace)
+            return LioTripLibrary(calendarList: { page.trips }, calendarDetail: { id in
+                reads.details.append(id)
+                return .init(tripID: detail.tripID, version: detail.version, content: .legacy(detail.document))
+            })
+        }
+        let page = try StructuredTripReadV1.page(body, requestID: trace)
+        return LioTripLibrary(list: { page.trips }, detail: { id in
+            reads.details.append(id)
+            return detail
+        })
+    }
+
+    @Test(arguments: [false, true])
+    func coldReadWithConflictingContentCannotOfferAPlace(calendar: Bool) async throws {
+        let model = LioServerTripPlans(placesEnabled: true)
+        let reads = LioServerTripPlansTests.Reads()
+        let a = try record(version: 2)
+        let b = try record(version: 2, address: "另一条路", longitude: "116.5")
+        let owner = UUID()
+        await model.refresh(library: try listed(a, detail: b, reads: reads, calendar: calendar), localIDs: [], owner: owner)
+        let summary = try #require(model.plans.first)
+        #expect(summary.stopCount == 2)
+        for stop in summary.itinerary.days.flatMap(\.stops) {
+            #expect(!stop.place.matched && stop.place.address == nil && stop.place.point == nil)
+            #expect(LioPlaceActions(stop: stop, available: { _ in true }).taxi == nil)
+        }
+        #expect(LioTaxiTripPlaces.confirmed(in: model.plans).isEmpty)
+        await model.refresh(library: try listed(a, detail: a, reads: reads, calendar: calendar), localIDs: [], revision: 1, owner: owner)
+        #expect(LioTaxiTripPlaces.confirmed(in: model.plans).map(\.addressZH) == ["合成路"])
+        #expect(reads.details.count == 2)
+    }
+
+    @Test func aMissingListingHashCannotReuseAConfirmedDestination() async throws {
+        let model = LioServerTripPlans(placesEnabled: true)
+        let owner = UUID()
+        let detail = try record()
+        for (revision, hasHash) in [true, false, true].enumerated() {
+            await model.refresh(library: library(detail, hasHash: hasHash), localIDs: [], revision: revision, owner: owner)
+            let plan = try #require(model.plans.first)
+            #expect(plan.stopCount == 2)
+            #expect(LioTaxiTripPlaces.confirmed(in: [plan]).count == (hasHash ? 1 : 0))
+        }
+    }
+
+    @Test func sameVersionWithDifferentListedContentMustReadAgain() async throws {
+        let model = LioServerTripPlans(placesEnabled: true)
+        let reads = LioServerTripPlansTests.Reads()
+        let owner = UUID()
+        let a = try record(version: 2)
+        let b = try record(version: 2, address: "另一条路", longitude: "116.5")
+        for (revision, pair) in [(a, a), (b, b), (b, b), (a, b), (a, a)].enumerated() {
+            let library = try listed(pair.0, detail: pair.1, reads: reads)
+            await model.refresh(library: library, localIDs: [], revision: revision, owner: owner)
+            let destinations = LioTaxiTripPlaces.confirmed(in: model.plans)
+            if revision == 3 {
+                #expect(destinations.isEmpty)
+            } else {
+                let taxi = try #require(destinations.first)
+                let changed = revision == 1 || revision == 2
+                #expect(taxi.addressZH == (changed ? "另一条路" : "合成路"))
+                #expect(taxi.coordinate.longitude == (changed ? 116.5 : 116.1))
+            }
+        }
+        #expect(reads.details.count == 4, "only the unchanged, verified B/B is a cache hit")
     }
 
     /// A read.3 reply alone is enough for a typed plan. The old library's read.1 decoder cannot consume it.
