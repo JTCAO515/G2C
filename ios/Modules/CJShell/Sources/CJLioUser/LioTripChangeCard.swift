@@ -15,14 +15,14 @@ struct LioTripChangeCard: View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             Text(language.text("Suggested changes", "建议的修改"))
                 .font(.caption.weight(.semibold)).foregroundStyle(LioTheme.inkSecondary)
-            if !summary.isEmpty {
+            if flow.isChoosing && !summary.isEmpty {
                 Text(summary).font(.headline).foregroundStyle(LioTheme.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if case .review(let now) = flow.status, flow.isReviewing {
                 review(now)
             } else {
-                ForEach(flow.changes) { change in row(change) }
+                ForEach(flow.displayedChanges) { change in row(change) }
                 if flow.isChoosing { sendButtons }
             }
             statusLine
@@ -67,16 +67,12 @@ struct LioTripChangeCard: View {
         let decision = flow.decisions[change.op] ?? .open
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             entries(change)
-            ForEach(LioTripChangeText.notes(change, language), id: \.self) { note in
-                Text(note).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
             if flow.isChoosing {
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: LioTheme.Spacing.xs) { buttons(change, decision) }
                     VStack(spacing: LioTheme.Spacing.xs) { buttons(change, decision) }
                 }
-            } else {
+            } else if !flow.isBusy && flow.status != .unknown {
                 switch decision {
                 case .accepted:
                     Label(flow.status == .undone ? language.text("Undone", "已撤销") : language.text("Accepted", "已接受"),
@@ -94,22 +90,29 @@ struct LioTripChangeCard: View {
         .accessibilityIdentifier("lio.tripChange.\(change.op)")
     }
 
-    private func entries(_ change: LioTripChange) -> some View {
-        ForEach(Array(change.entries.enumerated()), id: \.offset) { _, entry in
-            let line = LioTripChangeText.line(entry, language)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(line.title).font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.ink)
-                if let before = line.before {
-                    Text(language.text("Was: \(before)", "改前：\(before)"))
-                        .font(.subheadline).foregroundStyle(LioTheme.inkSecondary).strikethrough(line.after == nil)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                if let after = line.after {
-                    Text(language.text("Now: \(after)", "改后：\(after)"))
-                        .font(.subheadline).foregroundStyle(LioTheme.ink)
-                        .fixedSize(horizontal: false, vertical: true)
+    @ViewBuilder private func entries(_ change: LioTripChange) -> some View {
+        if let lines = flow.lines(for: change, language: language) {
+            ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(line.title).font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.ink)
+                    if let before = line.before {
+                        Text(language.text("Was: \(before)", "改前：\(before)"))
+                            .font(.subheadline).foregroundStyle(LioTheme.inkSecondary).strikethrough(line.after == nil)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if let after = line.after {
+                        Text(language.text("Now: \(after)", "改后：\(after)"))
+                            .font(.subheadline).foregroundStyle(LioTheme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
             }
+        } else {
+            Text(LioTripChangeFlow.Refusal.unreadable.text(language))
+        }
+        ForEach(LioTripChangeText.notes(change, language), id: \.self) { note in
+            Text(note).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -143,9 +146,10 @@ struct LioTripChangeCard: View {
     private func review(_ now: [LioTripChange]) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             ForEach(now) { change in entries(change) }
+            if !flow.canShowSelection { Text(LioTripChangeFlow.Refusal.unreadable.text(language)) }
             Button(language.text("Accept these", "接受这些修改")) { Task { await flow.acceptReviewed() } }
                 .buttonStyle(LioPrimaryButtonStyle())
-                .disabled(flow.isBusy)
+                .disabled(flow.isBusy || !flow.canShowSelection)
                 .accessibilityIdentifier("lio.tripChange.acceptReviewed")
             Button(language.text("Back", "返回")) { flow.leaveReview() }
                 .buttonStyle(LioSecondaryButtonStyle())
@@ -217,6 +221,10 @@ public struct LioTripChangePreview: View {
     }
 
     @MainActor final class SampleJourney: LioTripChangeJourney {
+        var confirmationNow: Date { Date(timeIntervalSince1970: 1796785200) } // 2026-12-09 03:00 UTC
+        func basis(for proposal: JourneyV1.Proposal) -> LioTripChangeBasis? {
+            .init(journeyID: "j-1", tripVersion: currentTripVersion, needsVersion: 0)
+        }
         var currentTripVersion: Int? = 4
         var unresolved: [String] = []
         private var version = 3
