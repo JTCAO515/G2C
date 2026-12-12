@@ -42,9 +42,9 @@ struct LioArrivalHotelTests {
             {"version":"TAXI.1","items":[{"name_zh":"示例连锁酒店","address_zh":"\(address)",
               "lat":40,"lng":116,"coordinate_system":"GCJ-02"}]}
             """.utf8)
-            let place = try #require(LioTaxiWire.readPlaces(data).first)
+            let place = try #require(try LioTaxiWire.readPlaces(data).first)
             try store.save(LioStayHotel(place: place, roomNumber: nil, source: .manual))
-            let saved = try #require(store.load())
+            let saved = try #require(try store.load())
             #expect(LioArrivalHotel(myHotel: saved).shortcutAddress == (complete.contains(address) ? address : nil))
         }
     }
