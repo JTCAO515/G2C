@@ -53,7 +53,9 @@ struct LioTripCanvasScreen: View {
 
     var body: some View {
         Group {
-            if let model {
+            if let model, !model.isJourney && (!model.sessionIsCurrent || store?.current == false) {
+                Text(language.text("This trip is unavailable in this session.", "当前会话无法查看这趟行程。"))
+            } else if let model {
                 LioTripCanvasView(language: language, model: model, openChat: openChat, map: map,
                                   memoryLabel: .make(for: plan, labelEnabled: memoryLabelEnabled, canvasEnabled: canvasEnabled),
                                   templateCity: plan?.templateCityID,
@@ -76,8 +78,8 @@ struct LioTripCanvasScreen: View {
         }
         // #2644 P4-g4: the journey read again (a Lio change accepted elsewhere) while the canvas is open.
         .onChange(of: journeyKey) { model?.receiveJourney() }
-        // #2332: a newer version of the plan arriving while the canvas is open (the trip home reads the server again).
-        .onChange(of: plan?.tripVersion) { model?.receive(plan) }
+        // #1723: checked places can change even when the trip version stays the same.
+        .onChange(of: plan) { model?.receive(plan) }
     }
 }
 
@@ -207,7 +209,14 @@ struct LioTripCanvasView: View {
 
     @ViewBuilder private var mapSlot: some View {
         if let map {
-            map(canvas)
+            let display = model.mapCanvas
+            if display != canvas {
+                Label(language.text("Your edits are kept. Map pins that conflict with the current trip are hidden.",
+                                    "已保留你的编辑。与当前行程不一致的地图标记已隐藏。"),
+                      systemImage: "exclamationmark.triangle")
+                    .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+            }
+            map(display)
         } else {
             VStack(spacing: LioTheme.Spacing.xs) {
                 Image(systemName: "map").font(.title).foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)

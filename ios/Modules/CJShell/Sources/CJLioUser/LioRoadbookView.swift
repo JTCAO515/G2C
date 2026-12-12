@@ -6,7 +6,7 @@ import UIKit
 struct LioRoadbookLibraryView: View {
     let language: LioLanguage
     let store: LioRoadbookStore?
-    /// Roadbooks that can be made now (saved trips, Lio's plans, routes). Kept ones replace these by id.
+    /// Roadbooks that can be made now (saved trips, Lio's plans, routes). Matching kept copies include offline details.
     let candidates: [LioRoadbook]
     /// The account's saved trips (#1725): a popular route can be used as my trip from its page.
     var savedPlans: LioSavedPlansModel? = nil
@@ -65,14 +65,14 @@ struct LioRoadbookLibraryView: View {
                     // #2696: every card with a cover, the cards of a row one height.
                     LioRoadbookLibraryGrid(books: books, columns: columns.count) { book in
                         link(book) {
-                            LioRoadbookLibraryCard(roadbook: book, language: language, kept: kept.contains { $0.id == book.id })
+                            LioRoadbookLibraryCard(roadbook: book, language: language, kept: kept.contains { $0.route == book.route })
                         }
                     }
                 } else {
                     LazyVGrid(columns: columns, spacing: LioTheme.Spacing.sm) {
                         ForEach(books) { book in
                             link(book) {
-                                LioRoadbookCard(roadbook: book, language: language, kept: kept.contains { $0.id == book.id })
+                                LioRoadbookCard(roadbook: book, language: language, kept: kept.contains { $0.route == book.route })
                             }
                         }
                     }
@@ -102,7 +102,9 @@ struct LioRoadbookLibraryView: View {
     private func link<Label: View>(_ book: LioRoadbook, @ViewBuilder label: () -> Label) -> some View {
         NavigationLink {
             LioRoadbookView(roadbook: book, language: language, store: store, savedPlans: savedPlans,
-                            canvasUse: canvasUse, onChange: reload)
+                            canvasUse: canvasUse, onChange: reload, earlierCopy: book.earlierCopy(in: kept))
+                // A same-version route change must discard old detail, driver and taxi presentation state.
+                .id(book.route)
                 .environment(\.lioRoadbookEnricher, enricher)
         } label: {
             label()
@@ -187,6 +189,9 @@ struct LioRoadbookView: View {
     /// #1997: given only with the trip canvas on; "Use as my trip" then makes and opens the canvas.
     var canvasUse: LioTemplateCanvasUse? = nil
     var onChange: () -> Void = {}
+    var earlierCopy: LioRoadbook? = nil
+    var readingArchive = false
+    @State private var replacement: LioRoadbook?
     @Environment(LioRouter.self) private var router: LioRouter?
     @State private var selectedDay: Int?
     // The existing fill task observes saves made while it is in flight.
@@ -241,7 +246,7 @@ struct LioRoadbookView: View {
     private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
-                if redesigned { redesignedCover } else { cover }
+                routeHeader
                 LioRoadbookOfflineCard(status: offline, book: book, language: language)
                 if filling {
                     Text(language.text("New details are online only until saved.", "新补充的详情在保存前仅供在线预览。"))
@@ -262,17 +267,28 @@ struct LioRoadbookView: View {
         }
         .foregroundStyle(LioTheme.ink)
         .modifier(LioRoadbookPageBackground(redesigned: redesigned))
-        .navigationTitle(book.coverTitle(language))
+        .navigationTitle(readingArchive ? language.text("Earlier offline copy", "旧离线副本") : book.coverTitle(language))
         .navigationBarTitleDisplayMode(.inline)
         .tint(LioTheme.vermilion)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button { export() } label: {
-                    Label(language.text("Export PDF", "导出 PDF"), systemImage: "square.and.arrow.up")
+            if !readingArchive {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { export() } label: {
+                        Label(language.text("Export PDF", "导出 PDF"), systemImage: "square.and.arrow.up")
+                    }
+                    .disabled(exporting)
+                    .accessibilityIdentifier("lio.roadbook.export")
                 }
-                .disabled(exporting)
-                .accessibilityIdentifier("lio.roadbook.export")
             }
+        }
+        .confirmationDialog(language.text("Replace the earlier offline copy?", "替换旧离线副本？"),
+                            isPresented: Binding(get: { replacement != nil }, set: { if !$0 { replacement = nil } }),
+                            titleVisibility: .visible, presenting: replacement) { previous in
+            Button(language.text("Replace copy", "替换副本"), role: .destructive) { keep(replacing: previous) }
+            Button(language.text("Cancel", "取消"), role: .cancel) {}
+        } message: { _ in
+            Text(language.text("The earlier copy and its saved details will be replaced by this roadbook.",
+                               "这份路书会替换旧离线副本和其中保存的详情。"))
         }
         .navigationDestination(isPresented: $composingPoster) {
             LioTripPosterComposer(data: LioTripPosterData(book: book, language: language), language: language)
@@ -308,6 +324,26 @@ struct LioRoadbookView: View {
     }
 
     // MARK: cover
+
+    @ViewBuilder private var routeHeader: some View {
+        if readingArchive {
+            Label(language.text("Earlier offline copy. Addresses may have changed. Use the current trip for directions and rides.",
+                                "这是旧离线副本，地址可能已变。请从当前行程导航或打车。"),
+                  systemImage: "clock.arrow.circlepath")
+                .font(.headline).accessibilityIdentifier("lio.roadbook.archive")
+            Text(book.coverTitle(language)).font(.title2.bold())
+        } else {
+            if redesigned { redesignedCover } else { cover }
+            if let earlierCopy {
+                NavigationLink {
+                    LioRoadbookView(roadbook: earlierCopy, language: language, store: store, readingArchive: true)
+                } label: {
+                    Label(language.text("View earlier offline copy", "查看旧离线副本"), systemImage: "clock.arrow.circlepath")
+                }
+                .accessibilityIdentifier("lio.roadbook.earlier-copy")
+            }
+        }
+    }
 
     private var cover: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
@@ -571,7 +607,9 @@ struct LioRoadbookView: View {
                 detailSection(detail, stopID: stop.id)
             }
             // #1740: taxi, driver card, directions and booking through the shared row and the tool router.
-            LioPlaceActionRow(stop: stop, language: language, identifierPrefix: "lio.roadbook", compact: redesigned)
+            if !readingArchive {
+                LioPlaceActionRow(stop: stop, language: language, identifierPrefix: "lio.roadbook", compact: redesigned)
+            }
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(LioTheme.Spacing.md)
@@ -613,16 +651,18 @@ struct LioRoadbookView: View {
                             Text(restaurant.addressZH).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                         }
                         Spacer(minLength: 0)
-                        if taxiEntry != nil {
+                        if !readingArchive, taxiEntry != nil {
                             Button { taxiPlace = restaurant.taxiPlace } label: {
                                 Image(systemName: "car.fill").frame(width: 44, height: 44)
                             }
                             .accessibilityLabel(language.text("Taxi to \(restaurant.nameZH)", "打车去\(restaurant.nameZH)"))
                         }
-                        Button { driverPlace = restaurant.place } label: {
-                            Image(systemName: "person.text.rectangle").frame(width: 44, height: 44)
+                        if !readingArchive {
+                            Button { driverPlace = restaurant.place } label: {
+                                Image(systemName: "person.text.rectangle").frame(width: 44, height: 44)
+                            }
+                            .accessibilityLabel(language.text("Show the driver", "给司机看"))
                         }
-                        .accessibilityLabel(language.text("Show the driver", "给司机看"))
                     }
                 }
                 Text(LioRoadbook.officialNotice(language)).font(.caption).foregroundStyle(LioTheme.inkSecondary)
@@ -754,12 +794,20 @@ struct LioRoadbookView: View {
         kept = offline.keepDetails(wasKept: kept, filling: filling)
     }
 
-    private func keep() {
-        guard let store else { return }
+    private func keep(replacing previous: LioRoadbook? = nil) {
+        guard let store, !readingArchive else { return }
         do {
-            try store.save(book.kept())
+            switch try book.keepOffline(in: store, replacing: previous) {
+            case .confirm(let copy):
+                replacement = copy
+                return
+            case .changed:
+                notice = language.text("The offline copy changed or couldn’t be read. Nothing was replaced.",
+                                       "离线副本已变动或暂时无法读取，没有替换。")
+            case .saved:
+                notice = nil
+            }
             refreshOffline()
-            notice = nil
             onChange()
         } catch {
             notice = language.text("Couldn’t keep this roadbook on your phone. Try again.", "暂时无法离线保存，请重试。")

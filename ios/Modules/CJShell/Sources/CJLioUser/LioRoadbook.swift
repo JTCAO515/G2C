@@ -188,11 +188,64 @@ extension LioRoadbook {
 }
 
 extension LioRoadbook {
-    /// The library order: kept copies replace the same roadbook offered again; then my trips, Lio's plans
-    /// and the popular routes (#1509), one card per id.
+    /// Saved IDs include the trip version, but the same version can gain or lose checked locations.
+    /// Details added to an otherwise identical route belong to the kept copy.
+    struct Route: Hashable {
+        let book: LioRoadbook
+
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            lhs.book.id == rhs.book.id && lhs.book.source == rhs.book.source
+                && lhs.book.city == rhs.book.city && lhs.book.itinerary == rhs.book.itinerary
+        }
+
+        func hash(into hasher: inout Hasher) { hasher.combine(book.id) }
+    }
+
+    var route: Route { Route(book: self) }
+
+    func earlierCopy(in kept: [LioRoadbook]) -> LioRoadbook? {
+        guard source == .saved else { return nil }
+        return kept.first { $0.id == id && $0.route != route }
+    }
+
+    enum KeepResult {
+        case saved
+        case confirm(LioRoadbook)
+        case changed
+    }
+
+    /// Re-read on confirmation. Do not replace a different copy or recreate one removed in the meantime.
+    @MainActor func keepOffline(in store: LioRoadbookStore, replacing previous: LioRoadbook? = nil) throws -> KeepResult {
+        guard store.isCurrent() else { throw LioRoadbookStore.Failure.notCurrent }
+        let copies = LioRoadbookCopies(store: store)
+        if let previous {
+            guard let copy = earlierCopy(in: copies.books),
+                  LioRoadbookArchive(copy) == LioRoadbookArchive(previous) else { return .changed }
+        } else if let conflict = earlierCopy(in: copies.books) {
+            return .confirm(conflict)
+        } else if copies.books.contains(where: { $0.id == id }) {
+            // Another page may have added details while this one was open.
+            guard let update = LioRoadbookOffline.copyForUpdate(self, store: store) else { return .changed }
+            try store.save(update)
+            return .saved
+        } else if copies.failure == .directory || store.contains(id) {
+            return .changed
+        }
+        try store.save(kept())
+        return .saved
+    }
+
+    /// One card per ID. A current saved trip takes precedence over a conflicting offline snapshot.
+    /// Keep unrelated versions, enriched matching copies and standalone offline books as before.
     static func library(kept: [LioRoadbook], candidates: [LioRoadbook], language: LioLanguage) -> [LioRoadbook] {
+        let current = Dictionary(candidates.filter { $0.source == .saved }.map { ($0.id, $0) },
+                                 uniquingKeysWith: { first, _ in first })
+        let resolved = kept.map { copy in
+            guard let candidate = current[copy.id], candidate.route != copy.route else { return copy }
+            return candidate
+        }
         var seen = Set<String>()
-        let all = (kept + candidates + LioRoadbookTemplates.all(language)).filter { seen.insert($0.id).inserted }
+        let all = (resolved + candidates + LioRoadbookTemplates.all(language)).filter { seen.insert($0.id).inserted }
         return Source.allCases.flatMap { source in all.filter { $0.source == source } }
     }
 }

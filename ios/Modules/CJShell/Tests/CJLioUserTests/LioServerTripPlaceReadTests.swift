@@ -242,3 +242,208 @@ import Testing
         #expect(LioTaxiTripPlaces.confirmed(in: [plan]).count == 2)
     }
 }
+
+extension LioServerTripPlaceReadTests {
+    @Test func sameVersionRouteChangesReachTheLibraryAndOpenCanvasWithoutReplacingTheArchive() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioRoadbookStore(directory: directory)
+        let model = LioServerTripPlans(placesEnabled: true)
+        let reads = LioServerTripPlansTests.Reads()
+        let owner = UUID()
+        let a = try record(version: 2)
+        let b = try record(version: 2, address: "另一条路", longitude: "116.5")
+        let v3 = try record(version: 3, address: "另一条路", longitude: "116.5")
+        let cases: [(StructuredTripRecord, StructuredTripRecord, String?, Double?)] = [
+            (a, a, "合成路", 116.1), (b, b, "另一条路", 116.5), (a, b, nil, nil), (v3, v3, "另一条路", 116.5)
+        ]
+        var open: LioTripCanvasModel?
+        let stamp = Date(timeIntervalSince1970: 1_700_000_000)
+        for (index, step) in cases.enumerated() {
+            let (listing, detail, address, longitude) = step
+            let library = try listed(listing, detail: detail, reads: reads)
+            await model.refresh(library: library, localIDs: [], revision: index, owner: owner)
+            let home = LioTripChecklist(.init(now: .now, plans: model.plans))
+            let plan = try #require(home.plan)
+            let fresh = LioRoadbook(savedPlan: plan)
+            if index == 0 {
+                try store.save(fresh.kept(at: stamp))
+                open = LioTripCanvasModel(plan: plan, store: nil)
+            }
+            let kept = store.load()
+            let books = LioRoadbook.library(kept: kept, candidates: [fresh], language: .chinese)
+            let current = try #require(books.first { $0.id == fresh.id })
+            #expect(books.filter { $0.id == fresh.id }.count == 1)
+            #expect(current.itinerary == plan.itinerary)
+            let stops = current.itinerary.days.flatMap(\.stops)
+            let routes = stops.compactMap { LioPlaceActions(stop: $0, available: { $0 == .taxi }).taxi }
+            let destinations = routes.compactMap(LioTaxiPlace.init(route:))
+            #expect(destinations.count == (address == nil ? 0 : 1))
+            #expect(destinations.first?.addressZH == address && destinations.first?.coordinate.longitude == longitude)
+            #expect(stops.first?.place.driverAddress == nil && stops.first?.place.mapPoint == nil)
+
+            let screen = try #require(open)
+            screen.receive(plan)
+            let points = LioTripMapPlaces.from(canvas: screen.mapCanvas)
+            #expect(points.map(\.id) == ["same-name", "source-item-2"])
+            #expect(points.first?.address == nil && points.first?.coordinate == nil)
+            #expect(points.last?.address == address && points.last?.longitude == longitude)
+            #expect(!screen.canvas.hasLocalChanges && screen.canvas.sourceVersion == plan.tripVersion)
+            if index == 1 || index == 2 {
+                let previous = try #require(current.earlierCopy(in: kept))
+                #expect(previous.createdAt == stamp && previous.route != current.route)
+                #expect(previous.itinerary.days.first?.stops.last?.place.driverAddress == "合成路")
+                #expect(LioRoadbookOffline.read(current, store: store) == .different)
+            } else {
+                #expect(current.earlierCopy(in: kept) == nil)
+            }
+            #expect(store.load().first?.createdAt == stamp)
+        }
+        let offline = LioRoadbook.library(kept: store.load(), candidates: [], language: .english)
+        #expect(offline.first?.itinerary.days.first?.stops.last?.place.driverAddress == "合成路")
+        #expect(offline.first?.createdAt == stamp)
+    }
+
+    @Test func missingHashAndRollbackHideDestinationsUntilVerifiedAgain() async throws {
+        let model = LioServerTripPlans(placesEnabled: true)
+        let owner = UUID()
+        let a = try record(version: 2)
+        let older = try record(version: 1)
+        let sources = [library(a, listedVersion: 2), library(a, listedVersion: 2, hasHash: false),
+                       library(a, listedVersion: 2), library(older), library(a, listedVersion: 2)]
+        var screen: LioTripCanvasModel?
+        var kept: [LioRoadbook] = []
+        for (index, source) in sources.enumerated() {
+            await model.refresh(library: source, localIDs: [], revision: index, owner: owner)
+            let plan = try #require(model.plans.first)
+            let fresh = LioRoadbook(savedPlan: plan)
+            if index == 0 {
+                screen = LioTripCanvasModel(plan: plan, store: nil)
+                kept = [fresh.kept()]
+            }
+            let current = try #require(LioRoadbook.library(kept: kept, candidates: [fresh], language: .english).first)
+            let address = index.isMultiple(of: 2) ? "合成路" : nil
+            #expect(current.itinerary.days.first?.stops.last?.place.driverAddress == address)
+            screen?.receive(plan)
+            #expect(screen?.canvas.point("source-item-2")?.address == address)
+            #expect(screen?.canvas.sourceVersion == 2)
+        }
+    }
+
+    @Test func aSameVersionRefreshProtectsEditsWishesUndoAndOtherAccounts() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioTripCanvasStore(directory: directory, isCurrent: { true })
+        let model = LioServerTripPlans(placesEnabled: true)
+        let owner = UUID()
+        await model.refresh(library: try library(record()), localIDs: [], owner: owner)
+        let a = try #require(model.plans.first)
+        await model.refresh(library: try library(record(address: "另一条路", longitude: "116.5")),
+                            localIDs: [], revision: 1, owner: owner)
+        let b = try #require(model.plans.first)
+        let untouched = LioTripCanvas(plan: a)
+        try store.save(untouched)
+        let updated = LioTripCanvasModel(plan: b, store: store)
+        #expect(updated.canvas.point("source-item-2")?.address == "另一条路")
+        #expect(try store.load() == [untouched], "refresh must not write")
+        let edited = LioTripCanvasModel(plan: a, store: store)
+        edited.addWish("胡同")
+        edited.edit("same-name", name: "我的公园")
+        let mine = edited.canvas
+        edited.receive(b)
+        #expect(edited.canvas == mine && edited.canUndo)
+        #expect(edited.mapCanvas.point("source-item-2")?.coordinate == nil)
+        #expect(edited.mapCanvas.point("source-item-2")?.address == nil)
+        #expect(edited.mapCanvas.wishlist == mine.wishlist)
+        let reopened = LioTripCanvasModel(plan: b, store: store)
+        #expect(reopened.canvas == mine && reopened.mapCanvas == edited.mapCanvas)
+        #expect(try store.load() == [mine])
+        edited.undo()
+        #expect(edited.canvas.wishlist.first?.nameZH == "胡同")
+        #expect(edited.canvas.point("same-name")?.nameZH == "合成公园")
+
+        let retired = LioTripCanvasStore(directory: directory, isCurrent: { false })
+        let inactive = LioTripCanvasModel(plan: nil, store: retired)
+        #expect(!inactive.sessionIsCurrent && inactive.canvas.isEmpty)
+        #expect(throws: CancellationError.self) { try retired.load() }
+        let books = LioRoadbookStore(directory: directory.appendingPathComponent("books"))
+        try books.save(LioRoadbook(savedPlan: a))
+        let other = LioRoadbookStore(directory: books.directory, isCurrent: { false })
+        #expect(LioRoadbookCopies(store: other).books.isEmpty)
+        #expect(LioRoadbookOffline.read(LioRoadbook(savedPlan: b), store: other) == .preview)
+    }
+}
+
+extension LioServerTripPlaceReadTests {
+    @Test func replacingAnEarlierCopyRequiresTheExactCopyAndTheCurrentAccount() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioRoadbookStore(directory: directory)
+        let plan = LioTripCanvasTests.plan()
+        let old = LioRoadbook(savedPlan: plan, createdAt: Date(timeIntervalSince1970: 100))
+        let current = LioRoadbook(savedPlan: LioPlanSummary(tripID: plan.tripID, tripVersion: plan.tripVersion,
+                                                           title: plan.title, startDate: plan.startDate,
+                                                           undated: plan.undated, days: plan.days))
+        try store.save(old)
+        guard case .confirm(let copy) = try current.keepOffline(in: store) else {
+            Issue.record("Replacing a different route needs confirmation")
+            return
+        }
+        #expect(copy.route == old.route && copy.route != current.route)
+        #expect(try #require(store.load().first).route == old.route)
+        let retired = LioRoadbookStore(directory: directory, isCurrent: { false })
+        #expect(throws: LioRoadbookStore.Failure.notCurrent) { try current.keepOffline(in: retired, replacing: copy) }
+        let detail = try #require(try LioRoadbookWire.read(Data(LioRoadbookDetailTests.reply.utf8),
+            asked: LioRoadbookDetailTests.places.map(\.id))["d1s2"]?.detail)
+        let enriched = old.with(details: ["a": detail])
+        try store.save(enriched)
+        guard case .changed = try old.keepOffline(in: store) else {
+            Issue.record("A stale save cannot strip details from the same route")
+            return
+        }
+        guard case .changed = try current.keepOffline(in: store, replacing: copy) else {
+            Issue.record("Confirmation cannot overwrite a later edit")
+            return
+        }
+        let matching = LioRoadbook.library(kept: store.load(), candidates: [old], language: .english)
+        #expect(matching.first?.details["a"] == detail)
+        let offered = LioRoadbook.library(kept: store.load(), candidates: [current], language: .chinese)
+        #expect(offered.first?.details.isEmpty == true)
+        try store.remove(old.id)
+        guard case .changed = try current.keepOffline(in: store, replacing: enriched) else {
+            Issue.record("A removed copy must not be recreated")
+            return
+        }
+        #expect(store.load().isEmpty)
+        try store.save(enriched)
+        guard case .saved = try current.keepOffline(in: store, replacing: enriched) else {
+            Issue.record("Confirmed replacement failed")
+            return
+        }
+        #expect(store.load().first?.route == current.route)
+    }
+
+    @Test func sameVersionRefreshAndReopenRetainTheTravellersUndo() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioTripCanvasStore(directory: directory, isCurrent: { true })
+        let original = LioTripCanvasTests.plan(version: 1)
+        let checked = LioTripCanvasTests.plan(version: 2)
+        let summary = LioPlanSummary(tripID: checked.tripID, tripVersion: 2, title: checked.title,
+                                     startDate: checked.startDate, undated: checked.undated, days: checked.days)
+        let model = LioTripCanvasModel(plan: original, store: store)
+        model.remove("a")
+        let mine = model.canvas
+        model.receive(checked)
+        model.takeNewer()
+        #expect(model.canUndo && model.canvas.point("a")?.coordinate != nil)
+        model.receive(summary)
+        #expect(model.canUndo && model.canvas.point("a")?.coordinate == nil)
+        let reopened = LioTripCanvasModel(plan: summary, store: store)
+        #expect(reopened.canUndo && reopened.canvas.point("a")?.coordinate == nil)
+        #expect(try store.entry(for: checked.tripID).undo == mine)
+        reopened.undo()
+        #expect(reopened.canvas == mine && reopened.newerPlan == summary)
+        #expect(try store.load() == [mine])
+    }
+}
