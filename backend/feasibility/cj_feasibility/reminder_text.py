@@ -89,9 +89,10 @@ DONE_EN = (r"(?:i|we|ive|weve|lio)(?:'ve|'ll|'d| have| has| will| had)?\s+(?:alr
 _DONE_EN = re.compile(r'\b(?:' + '|'.join(DONE_EN) + r')\b', re.IGNORECASE)
 # Future delivery, distinct from advice to set one's own reminder. Check before masking item and source names:
 # a name such as "Lio" must not hide who is promising to send the message.
-_MESSAGE_ZH = r'(?:一?[条个])?(?:短信|消息|通知|提醒|闹铃|闹钟)'
+_MESSAGE_ZH = r'(?:一?[条个])?(?:出发|预约|行程|天气|推送)?(?:短信|消息|通知|提醒|闹铃|闹钟)'
 _PROMISE_ZH = re.compile(
-    rf"""(?:会|将|到点|到时|届时|稍后|自动|我(?:们)?|Lio)(?:就|再|准时|提前|自动|到点|到时|稍后|直接|马上|在?出发前)*
+    rf"""(?<!不)(?<!不会)(?<!让手机)(?:会|将|到点|到时|届时|稍后|自动|我(?:们)?|Lio)
+         (?:就|再|准时|提前|自动|到点|到时|稍后|直接|马上|在?出发前)*
          (?:(?:叫醒?|喊|唤醒|联系|致电|提醒|通知)你 | 给你打电话 | 响铃
             | (?:给你|向你|为你)?(?:发(?:送|出)?|推送){_MESSAGE_ZH}
             | (?:给你|为你|帮你|替你)设(?:好|置)?(?:一?个)?(?:提醒|闹钟|闹铃))
@@ -99,7 +100,7 @@ _PROMISE_ZH = re.compile(
        | (?:闹钟|闹铃|铃声)(?:到点|到时|届时)?(?:就会|会|将|自动)(?:自动|准时)?响""",
     re.IGNORECASE | re.VERBOSE)
 _MESSAGE_EN = r'(?:texts?|messages?|alerts?|reminders?|notifications?|alarms?|sms)'
-_DELIVERY_EN = r'(?:(?:an?|your)\s+)?(?:(?:automatic|push)\s+)?' + _MESSAGE_EN
+_DELIVERY_EN = r'(?:(?:an?|your)\s+)?(?:(?:automatic|push|departure|booking|trip|weather)\s+){0,2}' + _MESSAGE_EN
 _FUTURE_EN = (r"(?:'ll|\s+(?:will|shall)|(?:'m|'re|'s|\s+(?:am|are|is))\s+going\s+to)\s+"
               r"(?:(?:also|automatically|then|just|make\s+sure\s+to)\s+)?")
 _PROMISE_EN = re.compile(

@@ -642,6 +642,9 @@ def test_weather_headline_is_quoted_only_in_its_own_slot(language, headline):
 @pytest.mark.parametrize('language,suggestion,promise', [
     ('zh', '请在手机上设个闹钟。', '到点会叫您。'),
     ('en', ' You can set your own reminder.', ' Lio will text you.'),
+    ('zh', 'Lio 不会给你发短信，请自己设个闹钟。', '届时会给您发送出发提醒。'),
+    ('zh', '可以让手机到点叫醒你。', '到点会自动响铃。'),
+    ('en', ' Lio will not text you. Set your own alarm.', ' We will send a departure reminder.'),
 ])
 def test_only_the_traveler_can_arrange_an_alert(key, language, suggestion, promise):
     c = case(f'{key}-{language}')
