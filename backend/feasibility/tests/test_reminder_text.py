@@ -540,3 +540,25 @@ def test_after_midnight_only_the_template_supplies_the_date(language, name, advi
         text = Text(fixed.title, fact + advice + extra, fixed.actions)
         assert check(text, record, language, name=name) == ['number']
         assert render(record, language, name=name, now=now, written=text) == (fixed, rt.TEMPLATE)
+
+
+# PR #3152: the same advice must work across verified, unverified and overnight departures.
+@pytest.mark.parametrize('language,advice,allowed', [
+    ('zh', '下个星期再走。', False),
+    ('zh', '等到白天再走。', False),
+    ('en', ' Wait until morning.', False),
+    ('en', ' Leave a day later.', False),
+    ('zh', '请在出发前查一下周围的路况。', True),
+    ('zh', '查一下周边交通。', True),
+    ('zh', '下周再走。', False),
+    ('en', ' Check nearby traffic before leaving.', True),
+])
+def test_last_service_advice_keeps_local_directions_but_rejects_new_times(language, advice, allowed):
+    now, records = a3_records()
+    name = '后海' if language == 'zh' else 'Houhai'
+    for key, record in records.items():
+        title, fact, _ = rt._last_service_parts(record, language, name)
+        text = Text(title, fact + advice, ())  # fallback must restore the buttons too
+        assert check(text, record, language, name=name) == ([] if allowed else ['number']), key
+        expected = (text, rt.MODEL) if allowed else (template(record, language, name=name, now=now), rt.TEMPLATE)
+        assert render(record, language, name=name, now=now, written=text) == expected, key

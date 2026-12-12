@@ -816,6 +816,56 @@
    "case": "last-unverified-1-en",
    "body": " Check again next week.",
    "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "下个星期再走。",
+   "reason": "number"
+  },
+  {
+   "case": "last-conflict-1-zh",
+   "body": "等到白天再走。",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": " Wait until morning.",
+   "reason": "number"
+  },
+  {
+   "case": "last-conflict-1-en",
+   "body": " Leave a day later.",
+   "reason": "number"
+  },
+  {
+   "case": "last-conflict-1-zh",
+   "body": "可以下一个礼拜出发。",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "等天明再出发吧。",
+   "reason": "number"
+  },
+  {
+   "case": "last-conflict-1-zh",
+   "body": "查一下周围的路况，下周再走。",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": " Travel after daybreak.",
+   "reason": "number"
+  },
+  {
+   "case": "last-conflict-1-en",
+   "body": " Try again in a week.",
+   "reason": "number"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": " Take the bus an hour later.",
+   "reason": "number"
   }
  ]
 }
