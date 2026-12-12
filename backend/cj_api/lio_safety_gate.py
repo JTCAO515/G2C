@@ -956,6 +956,7 @@ def _number_masks(text):
     for index, first in enumerate(groups):
         start = first.start()
         parts, digits = [], ''
+        before_expiry = None
         for end in range(index, len(groups)):
             if end > index and not joined[end]:
                 break
@@ -972,17 +973,26 @@ def _number_masks(text):
                 # Apply S-5's broader checksum rule to a complete number, even an unusual split (e.g. 6+10).
                 # Within a longer list, avoid turning arbitrary subsequences of prices or years into identifiers.
                 check_split = whole or any(len(part) >= 6 for part in parts)
+                expiry = re.match(r' +(?:0?[1-9]|1[0-2])/[0-9]{2}(?:[0-9]{2})?\b', text[group.end():group.end() + 16])
                 if kind == 'id_card' or (check_split and _id_card(digits)):
+                    before_expiry = None
                     yield start, group.end(), '〔证件号已隐去〕'
                 elif kind == 'bank_card' or (kind is None and check_split and _luhn(number)):
                     years = not whole and all(re.fullmatch(r'(19|20)[0-9]{2}', part) for part in parts)
                     if not years:
+                        before_expiry = None
                         yield start, group.end() - (len(digits) - len(number)), '〔卡号已隐去〕'
-                        # A following expiry month can accidentally complete a second, checksum-valid ID.
-                        if re.match(r' +(?:0?[1-9]|1[0-2])/[0-9]{2}(?:[0-9]{2})?\b', text[group.end():group.end() + 16]):
+                        if expiry:
                             break
+                elif (kind is None and not joined[index] and expiry and number == digits
+                      and _kind_of_groups([number], plus=False) == 'bank_card'):
+                    # A separated expiry gives the irregular groups a right boundary. Recheck as one card,
+                    # but let any wider verified ID or card that includes the month keep its full coverage.
+                    before_expiry = start, group.end(), '〔卡号已隐去〕'
             if number != digits:
                 break
+        if before_expiry:
+            yield before_expiry
 
 
 def id_mask(text):
