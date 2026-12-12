@@ -68,7 +68,14 @@ def exercise(conninfo):
     six_checks(repo)
     store = JourneyStore(repo)
     store.ensure()
-    ops = JourneyOps(store, key=KEY, plan_facts=facts)
+    closed_card = facts('closed', dict(text='闭馆点'))
+
+    def current_facts(topic, item):
+        if topic == 'closed' and item['text'] == '闭馆点':
+            return closed_card
+        return facts(topic, item)
+
+    ops = JourneyOps(store, key=KEY, plan_facts=current_facts)
     create = dict(op='create_trip', title='三日行程', start_date='2027-03-14',
                   days=[dict(theme=f'第{day}天', area='东城') for day in (1, 2, 3)],
                   items=[dict(day=day, text=f'地点{day}-{hour}', start=f'{hour:02}:00', end=f'{hour+1:02}:00')
@@ -121,6 +128,29 @@ def exercise(conninfo):
     assert 'feasibility' not in first.wire()
     assert store.read_snapshot().trip == before.trip
     print('PASS day 2 conflict, no Trip commit')
+    # Same run and resolver, but the original card disappears, expires, or now says open on Monday.
+    original_card = closed_card
+    for closed_card in (None, FactValues('test.closed', {}), FactValues('test.closed', dict(closed_weekdays=()))):
+        escaped = suggest(2, alternative, dict(op='remove_item', item='d1.1'))
+        assert (escaped.state, escaped.reason) == ('not_saved', 'out_of_scope'), (closed_card, escaped.state)
+        assert ops.query(escaped.action_id) is None
+        unchanged = store.read_snapshot()
+        assert unchanged.trip == before.trip and len(unchanged.document['items']) == 9
+        assert [p.proposal_id for p in unchanged.proposals] == [first.proposal_ref]
+    closed_card = original_card
+    # A new service instance sees the same number of conflicts, but on a different item.
+    def shifted(topic, item):
+        if topic == 'closed':
+            return original_card if item['id'] == before.document['items'][3]['id'] else None
+        return facts(topic, item)
+
+    restarted = JourneyOps(store, key=KEY, plan_facts=shifted)
+    drift = restarted.propose(run_id='repair', n=2, message_scope='m-37',
+                              ops=[closed, dict(op='remove_item', item='d2.1')])
+    assert (drift.state, drift.reason) == ('not_saved', 'out_of_scope')
+    assert restarted.query(drift.action_id) is None and store.read_snapshot().trip == before.trip
+    print('PASS missing, expired, changed or shifted evidence never expands the original repair scope')
+
     for extra in (dict(op='remove_item', item='d1.1'), dict(op='remove_item', item='d3.3'),
                   dict(op='set_time', item='d2.1', start='08:00'), dict(op='rename_trip', title='别的行程')):
         bad = suggest(2, alternative, extra)
@@ -182,6 +212,37 @@ def exercise(conninfo):
     assert (refused.state, refused.reason) == ('not_saved', 'stale')
     assert store.read_snapshot().trip == after.trip
     print('PASS failed check never reported as a pass, unavailable replay never expands scope')
+
+    saved = ops.apply(dict(client_action_id='app-wishes', journey_id=jid, trip_id=after.trip.trip_id,
+                           expected_version=after.trip.version, ops=[dict(op='wish_add', text='想去甲'),
+                                                                    dict(op='wish_add', text='想去乙')]))
+    assert saved.state == 'saved'
+    wishes = store.read_snapshot()
+
+    def schedule(n, *changes):
+        return ops.propose(run_id='schedule', n=n, message_scope='m-37', ops=list(changes))
+
+    placement = dict(op='wish_to_day', wish='w1', day=2, after_item='d2.3', start='17:30', end='18:30')
+    assert 'ops[0] after_closing' in tool_result(schedule(1, placement))
+    corrected = dict(placement, start='16:30', end='17:30')
+    for changes in ([dict(corrected, wish='w2')], [dict(corrected, day=3, after_item='d3.3')],
+                    [dict(corrected, after_item='d2.1', start='10:30', end='11:30')],
+                    [corrected, dict(op='remove_item', item='d1.1')]):
+        rejected = schedule(2, *changes)
+        assert (rejected.state, rejected.reason) == ('not_saved', 'out_of_scope')
+        assert ops.query(rejected.action_id) is None
+    proposed = schedule(2, corrected)
+    assert proposed.state == 'proposed' and proposed.feasibility['state'] == 'checked', proposed
+    assert not any(f.level == 'conflict' for f in proposed.feasibility['findings'])
+    assert schedule(2, corrected) == proposed
+    pending = store.read_snapshot()
+    assert pending.trip == wishes.trip and pending.wishes == wishes.wishes
+    assert accept(proposed, 'app-accept-wish').state == 'saved'
+    placed = store.read_snapshot()
+    assert placed.wishes == wishes.wishes[1:]
+    assert placed.document['items'][6]['text'] == wishes.wishes[0].text
+    assert placed.document['items'][6]['schedule']['start']['time']['value'] == '16:30'
+    print('PASS only the original wish at the original position may be retimed, then confirmed')
 
 
 if __name__ == '__main__':

@@ -235,11 +235,28 @@ def plan_feasibility(document, diff, *, today, facts=None, whole=False, names=No
     return check
 
 
-def _repair_scope(original, diff, conflicts, revised):
+def _repair_targets(check):
+    if check is None or check['state'] != 'checked':
+        return None
+    return {item for f in check['findings'] if f.level == 'conflict' for item in f.item_ids}
+
+
+def _proposal_id(scope, action_id, targets):
+    """Bind the opaque reference to the initial conflict scope, including a checked empty scope.
+
+    A replay may see different cards. The immutable proposal row must still prove which items were
+    in conflict before we let a correction through. Existing references remain valid for lookup and
+    confirmation, but an unbound legacy proposal cannot authorize a new same-run repair.
+    """
+    if targets is None:
+        return 'p-' + _sha(f'{scope}\x00{action_id}'.encode())[:32]
+    return 'p-' + _sha(packed(['journey-proposal-v2', scope, action_id, sorted(targets)]))[:32]
+
+
+def _repair_scope(original, diff, targets, revised):
     """Keep the other operations intact. Compare resolved targets, not handles or newly seeded ids."""
-    targets = {item for finding in conflicts for item in finding.item_ids}
-    targets.update(entry['replaced'] for entry in diff if entry['kind'] == 'replace_item'
-                   and entry['item'] in targets)
+    targets = targets | {entry['replaced'] for entry in diff if entry['kind'] == 'replace_item'
+                         and entry['item'] in targets}
     item_ops = {'move_item', 'replace_item', 'set_time', 'remove_item'}
 
     def local(op):
@@ -255,6 +272,9 @@ def _repair_scope(original, diff, conflicts, revised):
             continue
         if index in added and old['op'] == new['op'] == 'add_item':
             continue
+        if index in added and old['op'] == new['op'] == 'wish_to_day':
+            if all(old.get(key) == new.get(key) for key in ('wish', 'day', 'after_item')):
+                continue
         if index in added and old['op'] == new['op'] == CREATE:
             ids = [entry['item'] for entry in diff if entry['op'] == index]
             if (len(new['items']) == len(ids) and packed(dict(new, items=old['items'])) == packed(old)
@@ -390,7 +410,8 @@ class JourneyOps:
                 self._guard_repair(cur, journey, trip, str(run_id), message_scope, resolved)
             except Refused as refused:
                 return self._not_saved(action_id, refused)
-            proposal_id = 'p-' + _sha(f'{self.scope}\x00{action_id}'.encode())[:32]
+            check = self._feasibility(cur, document, plan.document, plan.diff, names)
+            proposal_id = _proposal_id(self.scope, action_id, _repair_targets(check))
             cur.execute('INSERT INTO cj_trip_ops_proposal(scope,proposal_id,journey_id,trip_id,base_version,base_sha256,'
                         'base_needs_version,ops,ops_sha256,diff,message_scope,run_id,lio_action_id,status) '
                         'VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)',
@@ -400,31 +421,33 @@ class JourneyOps:
                          message_scope, str(run_id), action_id, 'pending'))
             self.store.touch_in(cur, journey.journey_id)
             return WriteResult(action_id, 'proposed', diff=tuple(plan.diff), proposal_ref=proposal_id,
-                               feasibility=self._feasibility(cur, document, plan.document, plan.diff, names))
+                               feasibility=check)
 
     def _guard_repair(self, cur, journey, trip, run_id, message_scope, revised):
         """A second edit_trip after a conflict in this run is a repair. Never trust a model-supplied scope.
         Replay the original pending proposal under the Trip lock, before inserting the new proposal.
         """
-        cur.execute('SELECT trip_id,base_version,ops,diff,lio_action_id FROM cj_trip_ops_proposal '
+        cur.execute('SELECT trip_id,base_version,ops,diff,lio_action_id,proposal_id FROM cj_trip_ops_proposal '
                     'WHERE scope=%s AND journey_id=%s AND message_scope=%s AND run_id=%s '
                     "AND status='pending' AND expires_at>clock_timestamp() ORDER BY created_at,proposal_id LIMIT 1",
                     (self.scope, journey.journey_id, message_scope, run_id))
         row = cur.fetchone()
         if row is None:
             return
-        trip_id, version, ops, diff, action_id = row
+        trip_id, version, ops, diff, action_id, proposal_id = row
         original, diff = json.loads(bytes(ops)), json.loads(bytes(diff))
         check = self._replayed_feasibility(cur, journey, trip_id, version, original, diff, action_id)
         if check is None:
             return
-        if check['state'] != 'checked':
+        targets = _repair_targets(check)
+        if targets is None:
             raise Refused('stale')
-        conflicts = [finding for finding in check['findings'] if finding.level == 'conflict']
-        if conflicts:
+        if _proposal_id(self.scope, action_id, targets) != proposal_id:
+            raise Refused('out_of_scope')
+        if targets:
             if version != (trip[1] if trip else 0):
                 raise Refused('stale')
-            _repair_scope(original, diff, conflicts, revised)
+            _repair_scope(original, diff, targets, revised)
 
     def _feasibility(self, cur, before, after, diff, names=None):
         """F5-b: check the proposal's new Trip content (``after``) on what it changed; None when it changes none."""
