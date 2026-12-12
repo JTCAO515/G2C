@@ -47,6 +47,20 @@ class GatewayStore:
             if type(plan) is not dict or set(plan)!=set(row[3]):raise Unavailable('original HTTP plan unavailable')
         return Prepared(row[0],row[1],bytes(row[2]),tuple(row[3]),raw,*row[5:])
 
+    def confirmed_registry(self,cur,operation):
+        purpose,manifest,blocked,_,targets=self.store._load(cur,operation)
+        prepared=self._load(cur,operation)
+        cur.execute('SELECT f.operation_id,o.confirmation_digest,o.plan_digest FROM cj_account_fence f '
+                    'JOIN cj_cleanup_operation o USING (subject_digest,operation_id) WHERE f.subject_digest=%s',
+                    (self.store.subject_digest,))
+        if (purpose!='account' or prepared.phase!='confirmed'
+                or cur.fetchone()!=(operation,prepared.confirmation_digest,prepared.plan_digest)):
+            raise Denied('original retired account operation unavailable')
+        if (manifest.raw!=prepared.registry_bytes or manifest.inventory!=prepared.inventory):
+            raise Unavailable('original account registry differs')
+        if tuple(sorted(targets))!=manifest.inventory:raise Unavailable('original account target inventory differs')
+        return manifest,blocked,targets
+
     def query(self,operation_id):
         with self.store.transaction(operation_id,writing=False) as cur:
             result=self._load(cur,operation_id)
@@ -156,16 +170,24 @@ class GatewayStore:
     def confirm(self,operation_id,confirmation_digest,current,*,owner_scope,namespaces,check_admission):
         with self.store.transaction(operation_id) as cur:
             self.lock_subject(cur)
-            current_op=self._load(cur,operation_id,lock=True)
-            check_admission()
-            cur.execute('SELECT operation_id FROM cj_account_fence WHERE subject_digest=%s',(self.store.subject_digest,))
-            if cur.fetchone() is not None:raise Denied('query original operation only')
-            if current_op.phase!='prepared' or current_op.registry_bytes!=current.raw:
-                raise Conflict('cleanup scope changed; original preparation cannot be expanded')
-            cur.execute('SELECT confirmation_digest FROM cj_cleanup_operation WHERE subject_digest=%s AND operation_id=%s',
+            # Lock the operation before its request (same order as the
+            # progress triggers). Verify both persisted bindings before the
+            # irreversible fence, even on a resumed confirmation.
+            cur.execute('SELECT confirmation_digest,purpose,registry_bytes,inventory,protocol_versions,targets,'
+                        'plan_digest,plan_bytes,blocked FROM cj_cleanup_operation '
+                        'WHERE subject_digest=%s AND operation_id=%s FOR UPDATE',
                         (self.store.subject_digest,operation_id))
             original=cur.fetchone()
-            if original!=(confirmation_digest,):raise Conflict('original confirmed operation required')
+            current_op=self._load(cur,operation_id,lock=True)
+            cur.execute('SELECT operation_id FROM cj_account_fence WHERE subject_digest=%s',(self.store.subject_digest,))
+            if cur.fetchone() is not None:raise Denied('query original operation only')
+            if (current_op.phase!='prepared' or current_op.registry_bytes!=current.raw
+                    or current_op.inventory!=current.inventory or current_op.plan_bytes is None
+                    or original!=(confirmation_digest,'account',current.raw,list(current.inventory),
+                                  list(current.versions),list(current.inventory),current_op.plan_digest,
+                                  current_op.plan_bytes,False)):
+                raise Conflict('cleanup scope changed; original preparation cannot be expanded')
+            check_admission()
             cur.execute('INSERT INTO cj_account_fence(subject_digest,owner_digest,operation_id,namespace_digests) VALUES(%s,%s,%s,%s::jsonb)',
                 (self.store.subject_digest,digest(owner_scope.encode('utf-8')),operation_id,json.dumps(sorted({digest(s.encode('utf-8')) for s in namespaces}))))
             cur.execute("UPDATE cj_cleanup_request SET phase='confirmed',confirmation_digest=%s,revision=revision+1 WHERE subject_digest=%s AND operation_id=%s",
