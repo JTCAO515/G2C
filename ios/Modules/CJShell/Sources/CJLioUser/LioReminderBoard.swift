@@ -183,12 +183,16 @@ final class LioReminderBoard {
             guard isCurrent() else { return }
             _ = try? await sync.apply(settings: store.load(), profile: profile, rules: rules, now: now,
                                       language: language, server: input, bookingRefresh: refresh, isCurrent: isCurrent)
-            // Returning from the booking page can invalidate a previous success even without a server read.
-            guard isCurrent(), self.outcomes.values.contains(.set) else { return }
+            // The booking page can cancel or reset an ID between server reads. Only clear
+            // outdated presence claims, never a permission error, an unknown result or a newer action.
+            guard isCurrent() else { return }
+            let feedback = self.outcomes.filter { $0.value == .set || $0.value == .notSet }
+            guard !feedback.isEmpty else { return }
             let pending = await self.center.pendingIDs()
             guard isCurrent() else { return }
-            self.outcomes = self.outcomes.filter {
-                $0.value != .set || (pending.contains($0.key) && !refresh.cancelled.contains($0.key))
+            for (id, previous) in feedback where self.outcomes[id] == previous {
+                let waiting = pending.contains(id) && !refresh.cancelled.contains(id)
+                if (previous == .set) != waiting { self.outcomes.removeValue(forKey: id) }
             }
         }
     }

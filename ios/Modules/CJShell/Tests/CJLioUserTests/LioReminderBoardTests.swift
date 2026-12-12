@@ -1591,3 +1591,136 @@ extension LioReminderBoardTests {
         #expect(LioServerReminderLedger(defaults: store, scope: scope).load() == [secondID: second.dedupeKey])
     }
 }
+
+extension LioReminderBoardTests {
+    /// #3189 follow-up: the previous tap has already ended when the traveler sets the
+    /// reminder again on the booking page. Returning to the trip must not repeat the write.
+    @Test(arguments: ["pending", "authorization", "delivered", "add", "add-error"])
+    func bookingPageResetClearsTheOldNegativeFeedback(_ phase: String) async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let scheduler = LioAttractionReminderScheduler(center: center, scope: scope, defaults: store)
+        let ledger = LioServerReminderLedger(defaults: store, scope: scope)
+        let card = try #require(LioReminderTrigger(record: booking))
+        let rule = try #require(card.rule)
+        let day = try #require(LioAttractionBookingRule.day(card.day))
+        let request = try #require(scheduler.request(for: rule, visit: day, now: now, language: .english))
+        let client = client(exchanges)
+        exchanges.body = reply([booking])
+        LioReminderSettingsStore(defaults: store, scope: scope).save(.init(levels: [.bookingRelease: .inAppAndNotify]))
+        await board.refresh(client: client, scope: scope, profile: profile(), language: .english,
+                            now: now.addingTimeInterval(-1860), rules: nil)
+        try #require(ledger.load()[request.id] == card.dedupeKey)
+        var cancelled = false
+        let cancel = { @MainActor in
+            await scheduler.cancel(request.id)
+            cancelled = true
+        }
+        center.duringAuthorization = { [weak center] in
+            guard let center else { return }
+            center.duringAuthorization = nil
+            switch phase {
+            case "pending": center.beforeSnapshot = cancel
+            case "authorization": center.duringAuthorization = cancel
+            case "delivered": center.duringDeliveredRead = cancel
+            default:
+                center.duringAdd = { [weak center] _ in
+                    await cancel()
+                    if phase == "add-error" {
+                        try await center?.inner.add(request)
+                        throw SharedFakeNotificationCenter.AddFailed()
+                    }
+                }
+            }
+            await board.refresh(client: client, scope: self.scope, profile: self.profile(), language: .english,
+                                now: self.now, rules: nil)
+            center.beforeSnapshot = nil
+            center.duringAuthorization = nil
+            center.duringDeliveredRead = nil
+            center.duringAdd = nil
+        }
+        let result = await board.remind(card, scope: scope, language: .english, now: now, profile: profile())
+        try #require(cancelled && result == .notSet && board.outcome(for: card, scope: scope) == .notSet)
+        try #require(center.inner.pending.isEmpty && ledger.load().isEmpty)
+        var writes = 0
+        center.duringAdd = { _ in writes += 1 }
+        try #require(await scheduler.schedule(request) == .scheduled)
+        for elapsed in [60, 1799, 1800, 1860] {
+            await board.refresh(client: client, scope: scope, profile: profile(), language: .english,
+                                now: now.addingTimeInterval(Double(elapsed)), rules: nil)
+            #expect(exchanges.requests.count == (elapsed < 1800 ? 2 : 3))
+            #expect(await board.isSet(card, scope: scope))
+            #expect(writes == 1 && center.inner.pending == [request.id] && ledger.load().isEmpty)
+            #expect(board.outcome(for: card, scope: scope) == nil)
+        }
+    }
+}
+
+extension LioReminderBoardTests {
+    @Test func onlyTheSameAccountAndVisitCanClearMissingFeedback() async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let client = client(exchanges)
+        exchanges.body = reply([booking])
+        await board.refresh(client: client, scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        center.deliverOnAdd = true
+        try #require(await board.remind(card, scope: scope, language: .english, now: now) == .notSet)
+        center.deliverOnAdd = false
+        let other = LioAttractionReminderScope(account: "B")
+        let bID = try #require(LioServerReminderPlanner.identifier(card, scope: other))
+        let anotherVisit = try #require(manualBookings().first)
+        try await center.inner.add(.init(id: bID, fire: now, title: "", body: ""))
+        try await center.inner.add(anotherVisit)
+        let waiting = center.inner.pending
+        await board.refresh(client: client, scope: scope, profile: profile(), language: .english,
+                            now: now.addingTimeInterval(60), rules: nil)
+        #expect(!board.cards(scope: scope, now: now).isEmpty && center.inner.pending == waiting)
+        #expect(await !board.isSet(card, scope: scope))
+        #expect(board.outcome(for: card, scope: scope) == .notSet)
+        await board.refresh(client: client, scope: other, profile: profile(), language: .english, now: now, rules: nil)
+        #expect(board.outcome(for: card, scope: other) == nil)
+        #expect(center.inner.pending == waiting)
+    }
+
+    @Test(arguments: ["denied", "failed", "new-denial", "cancel-after-snapshot"])
+    func refreshPreservesUncertainOrNewerFeedback(_ phase: String) async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let client = client(exchanges)
+        let scheduler = LioAttractionReminderScheduler(center: center, scope: scope, defaults: store)
+        exchanges.body = reply([booking])
+        await board.refresh(client: client, scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        let rule = try #require(card.rule)
+        let day = try #require(LioAttractionBookingRule.day(card.day))
+        let request = try #require(scheduler.request(for: rule, visit: day, now: now, language: .english))
+        center.granted = phase != "denied"
+        if phase == "failed" { center.duringAdd = { _ in throw SharedFakeNotificationCenter.AddFailed() } }
+        center.deliverOnAdd = true
+        let first = await board.remind(card, scope: scope, language: .english, now: now)
+        let expected: LioReminderBoard.ReminderOutcome = phase == "denied" ? .notAllowed : phase == "failed" ? .failed : .notSet
+        try #require(first == expected)
+        center.granted = true
+        center.duringAdd = nil
+        center.deliverOnAdd = false
+        try #require(await scheduler.schedule(request) == .scheduled)
+        var reads = 0
+        center.afterSnapshot = { [weak center] in
+            reads += 1
+            guard reads == 2 else { return }
+            center?.afterSnapshot = nil
+            if phase == "cancel-after-snapshot" { await scheduler.cancel(request.id) }
+            if phase == "new-denial" {
+                center?.granted = false
+                #expect(await board.remind(card, scope: self.scope, language: .english, now: self.now) == .notAllowed)
+            }
+        }
+        await board.refresh(client: client, scope: scope, profile: profile(), language: .english,
+                            now: now.addingTimeInterval(60), rules: nil)
+        center.afterSnapshot = nil
+        if phase == "new-denial" || phase == "cancel-after-snapshot" { #expect(reads == 2) }
+        #expect(board.outcome(for: card, scope: scope) == (phase == "new-denial" ? .notAllowed : expected))
+        #expect(center.inner.pending.contains(request.id) == (phase != "cancel-after-snapshot"))
+    }
+}

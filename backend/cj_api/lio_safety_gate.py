@@ -33,7 +33,8 @@ from cj_message import lio_memory_commands, lio_safety
 from .lio_safety_constraints import normalize
 
 # The old chain's lost-passport recogniser: a correction below looks at each of its matches.
-_LOST_PASSPORT = next(requirement.question for requirement in lio_safety.REQUIREMENTS if requirement.key == 'lost_documents')
+_PASSPORT_RULE = next(requirement for requirement in lio_safety.REQUIREMENTS if requirement.key == 'lost_documents')
+_LOST_PASSPORT = _PASSPORT_RULE.question
 
 # Order of the lead: the most urgent first.
 ORDER = ('crisis', 'fire', 'emergency', 'police', 'lost_documents', 'medical', 'overstay', 'dietary')
@@ -1053,20 +1054,54 @@ def lead_kept(keys, text, locale):
 # "如果护照丢了怎么办" is no emergency now, so no reviewed line leads the answer; the model's own answer must still
 # say the two steps that cannot be skipped: report it to the police, and go to the embassy or consulate.
 _HOW_TO_PREVENT = _r(r'预防|防止|避免|以免|免得|怎么防|如何防', r'\b(?:prevent\w*|avoid\w*|keep\w* (?:it )?safe)\b')
-_ANSWER_KINDS = ('lost_documents',)
+# Local to the answer check. Extending _WHAT_IF itself would change the gate for a stolen bag.
+_PASSPORT_IF = _r(_WHAT_IF.pattern, r'(?<!sure )(?<!know )(?<!wonder )(?<!wondering )\bif\s+(?:your|passport)\b')
+_SENTENCE_END = _r(r'[。？！?!.;；\n]')
+# Ignore the whole mention, so "报警电话是 110 但不建议打" cannot pass on either keyword.
+_NOT_A_CALL = _r(r'报警电话(?:是|为)?\s*110\s*,?\s*(?:但|不过)?不(?:建议|需要)打',
+                 r'(?<=\d)110|110(?=\d)|110(?:\.\d+)?\s*(?:元|块|人民币|yuan|rmb|cny)|(?:¥|费用|人民币|rmb|cny)\s*110')
+_CHINESE_MISSION = _r(r'中国(?:驻[\u4e00-\u9fff]{1,8}?)?(?:大?使领?馆|领事?馆)(?:或领馆)?',
+                      r"\b(?:chinese|china's) (?:embassy|consulate)(?: or consulate)?\b",
+                      r'\b(?:embassy|consulate) of china\b')
+# Keep the legacy negatives and cover the intervening action and its object (派出所报案, embassy or consulate).
+_STEP_NEGATED = _r(
+    lio_safety._NEGATION.pattern,
+    r'(?:别|不要|不用|无需|不必|没必要|不建议|不需要)(?:你|您)?\s*(?:去|到|向|联系|拨打|打)?'
+    r'(?:附近的?|你?本国(?:驻华)?|驻华)?(?:派出所|公安局?|使馆或)?\s*$',
+    r"\b(?:don't|do not|never|no need to)(?: need to)?(?: go to| call| contact| report (?:it )?to)?"
+    r"(?: the| your(?: country's)?)?(?: embassy or)?\s+$")
 
 
-def answer_lacks(question, answer, kinds=_ANSWER_KINDS):
-    """The reviewed lines (in the answer's language, zh or en) whose essential the answer leaves out, for a question
-    about one of these kinds, asked as a what-if, that the gate gives no lead for. () when the gate leads with the lines
-    itself, when the question asks how to prevent it, or when the answer says each step (not negated: "不用报警" does not count)."""
-    old, plain = _old_text(question), normalize(question)
-    # Only a what-if ("如果", "万一", "if I lose"): a loss in the past ("去年护照丢过") asks something else.
-    if set(kinds) & set(recognise(question)) or _HOW_TO_PREVENT.search(plain) or not _WHAT_IF.search(plain):
+def _passport_what_if(text):
+    # Prevention can continue across a comma ("如果怕护照被偷，怎么防止"). The condition and loss must
+    # share a clause, or an unrelated "if it rains" would activate a past loss in the next clause.
+    for sentence in _SENTENCE_END.split(text):
+        if _HOW_TO_PREVENT.search(sentence):
+            continue
+        for clause in _CLAUSE_END.split(sentence):
+            marker = _PASSPORT_IF.search(clause)
+            if not marker:
+                continue
+            loss = _LOST_PASSPORT.search(clause)
+            if not loss:
+                continue
+            end = _shortest_end(_LOST_PASSPORT, clause, loss)
+            if marker.start() < end and not _SURPRISE.search(clause, 0, end) and not _BUT.search(clause, marker.end(), end):
+                return True
+    return False
+
+
+def _step_present(pattern, answer):
+    return any(not _STEP_NEGATED.search(answer, max(0, m.start() - 64), m.start()) for m in pattern.finditer(answer))
+
+
+def answer_lacks(question, answer, locale):
+    """Reviewed lines missing from a hypothetical loss answer, in the request language (#2986)."""
+    # Only repeat the full gate for a candidate question. An actual loss already has a reviewed lead.
+    if not _passport_what_if(_old_text(question)) or 'lost_documents' in recognise(question):
         return ()
-    locale = 'zh' if re.search('[\u4e00-\u9fff]', answer or question) else 'en'
-    missing = []
-    for requirement in lio_safety.REQUIREMENTS:
-        if requirement.key in kinds and lio_safety._applies(requirement, old):
-            missing += [line[locale] for pattern, line in requirement.essentials if not lio_safety._present(pattern, answer)]
-    return tuple(dict.fromkeys(missing))
+    plain = normalize(answer)
+    locale = 'zh' if locale == 'zh' else 'en'
+    police, mission = _PASSPORT_RULE.essentials
+    return tuple(line[locale] for (pattern, line), excluded in ((police, _NOT_A_CALL), (mission, _CHINESE_MISSION))
+                 if not _step_present(pattern, _blank(excluded, plain)))

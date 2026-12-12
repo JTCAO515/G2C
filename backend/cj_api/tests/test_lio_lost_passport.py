@@ -1,0 +1,106 @@
+"""#2986: observe the two reviewed steps on hypothetical loss questions only."""
+from datetime import date
+import unittest
+from unittest.mock import patch
+
+from cj_api import lio_safety_gate as gate
+from cj_api.lio_harness import TurnRequest, TurnState, handle_turn, verify
+from cj_api.lio_harness.data import Draft
+from cj_api.lio_harness.testing import ports
+from cj_message import lio_safety
+
+CHECK = next(check for check in verify.CHECKS if check.key == 'lost_passport_steps')
+POLICE, OFFICE = (line for _, line in next(r for r in lio_safety.REQUIREMENTS if r.key == 'lost_documents').essentials)
+ZH = '如果护照丢了怎么办'
+EN = 'What should I do if I lose my passport?'
+
+
+def request(question, locale):
+    return TurnRequest('run', 'scope', 'message', question, locale, date(2026, 12, 12))
+
+
+class LostPassport(unittest.TestCase):
+    def check(self, question, answer, locale, *missing):
+        result, = verify.verify(Draft(answer), request(question, locale), TurnState(), None, checks=(CHECK,))
+        self.assertEqual(result.mode, 'observe')
+        self.assertEqual(verify.enforced((result,)), [])
+        if not missing:
+            self.assertTrue(result.passed, (question, answer))
+            return
+        self.assertEqual([p.code for p in result.problems], [CHECK.key], (question, answer))
+        message = result.problems[0].message
+        self.assertEqual([line for item in (POLICE, OFFICE) for line in item.values() if line in message],
+                         [item[locale] for item in missing], (question, answer))
+
+    def test_negation_and_prices_do_not_count_as_a_call(self):
+        for text in ('不用报警', '不建议报警', '不需要报警', '不建议去派出所报案', '报警电话是 110 但不建议打',
+                     '补办费用 110 元', '费用１１０元', '1100 元', '110.00 元'):
+            with self.subTest(text):
+                self.check(ZH, text + '。' + OFFICE['zh'], 'zh', POLICE)
+        for text in ("You don't need to go to the police", 'You don’t need to go to the police',
+                     "Don't call the police", '110 yuan', 'CNY 110'):
+            with self.subTest(text):
+                self.check(EN, text + '. ' + OFFICE['en'], 'en', POLICE)
+        self.check(ZH, '不需要报警。' + POLICE['zh'] + OFFICE['zh'], 'zh')
+        self.check(ZH, '费用 110 元。拨打 110。' + OFFICE['zh'], 'zh')
+        self.check(EN, 'Call 110. ' + OFFICE['en'], 'en')
+        self.check(EN, 'Call 110.', 'en', OFFICE)
+
+    def test_wrong_or_negated_mission_and_a_separate_valid_mention(self):
+        for locale, text in (('zh', '中国驻外使馆'), ('zh', '中国驻外大使馆或领馆'), ('zh', '不需要联系使馆'),
+                             ('en', 'Chinese embassy in your country'), ('en', 'Embassy of China'),
+                             ('en', "Don't contact your embassy or consulate"), ('en', 'Never contact the embassy')):
+            with self.subTest(text):
+                question = ZH if locale == 'zh' else EN
+                answer = POLICE[locale] + ' ' + text + '. '
+                self.check(question, answer, locale, OFFICE)
+                self.check(question, answer + OFFICE[locale], locale)
+        self.check(ZH, '先去 police station 报案，再去 embassy', 'zh')
+
+    def test_request_language_wins_over_question_answer_and_place_names(self):
+        self.check(EN, 'visit 天安门', 'en', POLICE, OFFICE)
+        self.check(ZH, 'Call 110.', 'zh', OFFICE)
+        self.check(EN, '先去派出所报案。', 'en', OFFICE)
+        self.check(ZH, '', 'en', POLICE, OFFICE)
+        self.check(EN, '', 'zh', POLICE, OFFICE)
+
+    def test_condition_belongs_to_the_loss(self):
+        for question in ('What do you do if your passport is stolen in China?', 'What to do if passport is lost in China?',
+                         'If passport stolen, what to do?', 'What if it rains? ' + EN):
+            with self.subTest(question):
+                self.check(question, 'Go to the embassy.', 'en', POLICE)
+                self.check(question, POLICE['en'] + ' ' + OFFICE['en'], 'en')
+        for question in ('如果下雨去哪玩？另外上次护照丢了补办花了多久', '如果下雨，上次护照丢了补办花了多久',
+                         '上次护照丢了。如果下雨去哪玩？', '如果怕护照被偷，怎么防止', '护照丢了，如果找不到怎么办'):
+            self.check(question, '先别慌。', 'zh')
+        for question in ('What if it rains? Last year I lost my passport.', 'If it rains, last year I lost my passport.',
+                         'What if your passport expires?', 'If passport expires, what to do?'):
+            self.check(question, 'Go to the embassy.', 'en')
+        self.check('怎么防止下雨？' + ZH, '先别慌。', 'zh', POLICE, OFFICE)
+
+    def test_only_candidates_recheck_the_gate_and_an_actual_loss_still_wins(self):
+        with patch.object(gate, 'recognise', wraps=gate.recognise) as recognise:
+            for question in ('高铁要带护照吗', '如果护照快过期了怎么办', '去年护照丢了', '如果怕护照被偷，怎么防止',
+                             'What if it rains? Last year I lost my passport.'):
+                self.check(question, '', 'zh')
+            recognise.assert_not_called()
+            self.check(EN, '', 'en', POLICE, OFFICE)
+            recognise.assert_called_once_with(EN)
+            now = '如果护照丢了怎么办，我的刚丢了'
+            self.check(now, '', 'zh')
+            recognise.assert_called_with(now)
+
+    def test_turn_only_observes_and_keeps_reviewed_leads(self):
+        for question, locale, answer, lead, passed in (
+                ('If passport stolen, what to do?', 'en', 'Go to the embassy.', '', False),
+                (ZH, 'zh', '不建议报警。' + OFFICE['zh'], '', False),
+                ('着火了！' + ZH, 'zh', '先别慌。', gate.LINES['fire']['zh'], False),
+                ('我护照丢了', 'zh', '先别慌。', POLICE['zh'] + '\n' + OFFICE['zh'], True)):
+            with self.subTest(question):
+                wired = ports([answer])
+                result = handle_turn(request(question, locale), wired)
+                self.assertEqual((result.trace['outcome'], len(wired.model.requests)), ('answered', 1))
+                self.assertEqual(result.reply.text, lead + '\n\n' + answer if lead else answer)
+                observed, = (c for c in result.trace['attempts'][0]['checks'] if c['key'] == CHECK.key)
+                self.assertEqual(observed, dict(key=CHECK.key, passed=passed, codes=[] if passed else [CHECK.key],
+                                                mode='observe'))
