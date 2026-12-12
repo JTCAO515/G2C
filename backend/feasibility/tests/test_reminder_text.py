@@ -636,3 +636,39 @@ def test_weather_headline_is_quoted_only_in_its_own_slot(language, headline):
             text = Text(title, body, actions)
             assert 'number' in check(text, record, language, **args(c))
             assert render(record, language, written=text, **args(c)) == (fixed, rt.TEMPLATE)
+
+
+@pytest.mark.parametrize('key', ['booking-1', 'closed-1', 'last-unverified-1', 'weather-1'])
+@pytest.mark.parametrize('language,suggestion,promise', [
+    ('zh', '请在手机上设个闹钟。', '到点会叫您。'),
+    ('en', ' You can set your own reminder.', ' Lio will text you.'),
+    ('zh', 'Lio 不会给你发短信，请自己设个闹钟。', '届时会给您发送出发提醒。'),
+    ('zh', '可以让手机到点叫醒你。', '到点会自动响铃。'),
+    ('en', ' Lio will not text you. Set your own alarm.', ' We will send a departure reminder.'),
+])
+def test_only_the_traveler_can_arrange_an_alert(key, language, suggestion, promise):
+    c = case(f'{key}-{language}')
+    record = c['record']
+    fixed = template(record, language, name=c['name'])
+    good = Text(fixed.title, fixed.body + suggestion, fixed.actions[:1])
+    assert render(record, language, written=good, **args(c)) == (good, rt.MODEL)
+    for text in (Text(fixed.title, good.body + promise, ()), Text(promise, fixed.body, fixed.actions)):
+        assert 'done_for_you' in check(text, record, language, **args(c))
+        assert render(record, language, written=text, **args(c)) == (fixed, rt.TEMPLATE)
+
+
+@pytest.mark.parametrize('language,promise', [
+    ('zh', '到点会叫你。'),
+    ('en', 'Lio will text you.'),
+])
+def test_weather_quote_and_sender_cannot_hide_a_separate_promise(language, promise):
+    c = case('weather-1-' + language)
+    record = c['record']
+    record['facts']['headline'] = '北京市气象台发布暴雨黄色预警，气象部门将发送短信'
+    record['sources'][0]['title'] = 'Lio' if language == 'en' else '北京市气象台'
+    fixed = template(record, language)
+    assert check(fixed, record, language, **args(c)) == []
+    for body in (promise + ' ' + fixed.body, fixed.body + '\n' + promise):
+        text = Text(fixed.title, body, ())
+        assert 'done_for_you' in check(text, record, language, **args(c))
+        assert render(record, language, written=text, **args(c)) == (fixed, rt.TEMPLATE)
