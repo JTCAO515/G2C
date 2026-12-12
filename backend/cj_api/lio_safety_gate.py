@@ -968,7 +968,9 @@ def _number_masks(text):
         # A complete, already verified number is a boundary even if the next group has the same width.
         # Do not split the chain: a wider overlapping match must still be honoured.
         boundary = not joined[index] or groups[index - 1].end() in verified_ends
-        independent = boundary or (after_space and len(groups[index - 1][0]) != len(first[0]))
+        # A pending left span has passed its own checksum and ends exactly before this group.
+        # It permits checking the right shape, not masking either side without a second match.
+        check_shape = boundary or bool(previous) or (after_space and len(groups[index - 1][0]) != len(first[0]))
         plus = text[max(0, start - 1):start] == '+'
         month_only = False
         parts, digits = [], ''
@@ -983,7 +985,7 @@ def _number_masks(text):
             number = digits.rstrip('Xx')
             # Immediately before /YY or /YYYY, check only a one- or two-digit month. Both possible
             # prefixes start at the same offset, so the longer verified span covers their union.
-            if (14 <= len(number) <= 21 and number == digits and (boundary or after_space)
+            if (14 <= len(number) <= 21 and number == digits and (check_shape or after_space)
                     and attached_year.match(text, group.end())):
                 for width in (1, 2):
                     if len(group[0]) <= width or not 1 <= int(number[-width:]) <= 12:
@@ -991,7 +993,7 @@ def _number_masks(text):
                     # Check the original groups without the month first. Short tails and unequal group
                     # sizes can be valid. Width restrictions apply only to the extra, joined interpretation.
                     trimmed = (*parts[:-1], parts[-1][:-width])
-                    combined = _kind_of_groups(trimmed, plus=plus) if independent else None
+                    combined = _kind_of_groups(trimmed, plus=plus) if check_shape else None
                     if combined is None and not month_only and (len(first[0]) >= 5 or len(group[0]) >= 5):
                         if width == 2 or all(len(p) == len(parts[0]) for p in parts[:-1]):
                             combined = _kind_of_groups([number[:-width]], plus=plus)
