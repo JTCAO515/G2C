@@ -1,14 +1,14 @@
 """The tools the new chain's model can call (F-3, #2735): one list in a fixed order, four groups, and for every call
 the model gets wrong a message that says what to send instead, with an example that itself passes the checks.
 
-Step a keeps the six tools of today, defined byte for byte as `real_services.NATIONAL_TOOLS` (a test holds the two
-equal), so the prompt and its cached prefix do not change. Later steps rename them to the high-level tools and add new
-ones here; the intent table (`intents.py`, M line) decides which intent may use which.
+The new chain differs from the national tools only in the two descriptions for RUN-local place labels.
+The intent table decides which intent may use which tools.
 
 Pure: no database, no network. The host side (`cj_api.lio_harness_tools.call`) runs a parsed call on the registered
 operation; this module only defines, groups and checks.
 """
 from datetime import date
+from types import MappingProxyType
 import json
 
 from .data import ToolResult
@@ -22,16 +22,23 @@ def _function(name, description, properties, required=None):
 
 _DATES = dict(start_date=dict(type='string', format='date'), end_date=dict(type='string', format='date'))
 
+PLACE_LABEL_DESCRIPTIONS = MappingProxyType({
+    'place_detail': ('Read place details. Copy the provider_id label exactly from a place_search result '
+                     'in this turn. Do not send a supplier ID.'),
+    'place_route': ('Estimate a walking/driving route at query time. For each endpoint, copy the provider_id '
+                     'label and exact raw GCJ-02 coordinates for the selected point role from the same place result in this '
+                     'turn. Do not send supplier IDs. No future guarantee.'),
+})
+
 # The order is the order the model sees; it never changes within a conversation.
 TOOLS = (
     _function('place_search', 'Search one POI keyword within the server-confirmed administrative destination.', dict(
         keyword=dict(type='string', minLength=1, maxLength=256),
         city=dict(type='string', description='Server-confirmed administrative code.'),
         page=dict(type='integer', minimum=1, maximum=200), page_size=dict(type='integer', minimum=1, maximum=25))),
-    _function('place_detail', 'Read the detail for a provider POI ID returned by place_search.',
+    _function('place_detail', PLACE_LABEL_DESCRIPTIONS['place_detail'],
               dict(provider_id=dict(type='string', minLength=1, maxLength=200))),
-    _function('place_route', 'Estimate a walking/driving route at query time. Copy exact POI IDs and raw GCJ-02 coordinates '
-              'from place results; select the explicit point role. No future guarantee.', dict(
+    _function('place_route', PLACE_LABEL_DESCRIPTIONS['place_route'], dict(
                   origin_provider_id=dict(type='string'),
                   origin_coordinate=dict(type='string', description='Exact raw GCJ-02 longitude,latitude string from the chosen point.'),
                   origin_coordinate_role=dict(type='string', enum=['poi_center', 'entrance', 'exit']),
