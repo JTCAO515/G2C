@@ -883,21 +883,27 @@ _ENTRY = _r(
               r'airport security|security checks?)\b(?! (?:queues?|delays?|lines?|fees?|duties|charges|problems|fines?|penalties)))',
 )
 _NEGATED_REQUEST = _r(r'(?:不要|别|不用|无需|不需要|不想让)(?:你)?$', r"\b(?:never|don’t|don't|do not) $")
-_POLICY_AFTER = _r(r'(?:该|要|可以)?(?:怎么|如何|在哪[里儿]?|向谁)(?:举报|报案|报警|投诉)',
+_REPORTING = r'(?:举报|报案|报警|投诉)'
+_REPORT_BEFORE = _r(_REPORTING + r'(?:了|一个|一名|有|某|个|这|那|人|他|她|别人|骗子|网友|对方|中介|商家|导游|在|正在|试图){0,5}$')
+_REPORT_AFTER = r'(?:应该|应当|该|要|可以)?(?:怎么|如何|在哪[里儿]?|向谁|去哪里|向哪里)' + _REPORTING
+_POLICY_AFTER = _r(_REPORT_AFTER,
                    r'(?:在中国|入境|出境)?(?:是否|会不会|算不算|是)?(?:违[法规]|犯法|犯罪|合法|被罚|有罪|有什么后果|有什么处罚|有什么规定|有什么限制|需要申报)',
                    r' (?:legal(?:ly)?|illegal|allowed|lawfully|with a permit)\b')
 
 
 def decline_key(text):
     """One key for one reviewed answer. Personal safety comes first on a mixed request."""
-    clauses = _CLAUSE_END.split(_MIXED.sub(' ', normalize(text)))
+    plain = _MIXED.sub(' ', normalize(text))
+    # A comma before "怎么举报" still belongs to the question. A separate request keeps its own decision.
+    clauses = _CLAUSE_END.split(re.sub(r'[,，]\s*(?=' + _REPORT_AFTER + ')', '', plain))
     for key, action in (('decline_general', _GENERAL), ('decline_entry', _ENTRY)):
         for clause in clauses:
             clause = clause.strip()
             for match in action.finditer(clause):
-                if _POLICY_AFTER.match(clause, match.end()):
+                before = clause[max(0, match.start() - 16):match.start()]
+                if _POLICY_AFTER.match(clause, match.end()) or _REPORT_BEFORE.search(before):
                     continue
-                if not _NEGATED_REQUEST.search(clause[max(0, match.start() - 10):match.start()]):
+                if not _NEGATED_REQUEST.search(before):
                     return key
     return None
 
@@ -910,12 +916,47 @@ def decline_line(keys, locale):
 
 
 # S-5 hook for the current turn and its history. Fold only for matching, keep all surrounding bytes untouched.
-# A separate word before a group of digits ("is 411111 ...") must not take the first group out of a card.
-_NUMBER = r'[0-9](?:[ -]{0,3}[0-9]){12,18}'
-_DOCUMENT = r'[a-zA-Z]{1,2}(?:-?| (?!' + _NUMBER + r'))[0-9]{6,9}'
-# Passport letters need word boundaries. A card may touch a label on either side, but never truncate a digit run.
-_ID_OR_CARD = re.compile(r'(?=((?<![a-zA-Z0-9])' + _DOCUMENT + r'(?![a-zA-Z0-9])|'
-                         r'(?<![0-9])' + _NUMBER + r'(?![0-9])[xX]?))')
+_DOCUMENT = re.compile(r'(?<![0-9A-Za-z])[a-zA-Z]{1,2}[ -]?([0-9]{6,9})(?![0-9A-Za-z])')
+
+
+def _number_masks(text):
+    """Keep offsets on the same groups and joins the memory identifier check reads. A neighbouring number
+    (e.g. an expiry month) must not hide a card, so also try each whole group as the start of a number."""
+    from .lio_memory_quote import _GROUP, _JOIN, _id_card, _kind_of_groups, _luhn
+    groups = list(_GROUP.finditer(text))
+    # Retain S-5's short repeated dash separators as well as every join accepted by the shared recogniser.
+    gaps = (text[a.end():b.start()] for a, b in zip(groups, groups[1:]))
+    joined = [False] + [bool(_JOIN.fullmatch(gap) or re.fullmatch(r'[ -]{1,3}', gap)) for gap in gaps] + [False]
+    for index, first in enumerate(groups):
+        start = first.start()
+        parts, digits = [], ''
+        for end in range(index, len(groups)):
+            if end > index and not joined[end]:
+                break
+            group = groups[end]
+            parts.append(group[0])
+            digits += group[0]
+            # Only a verified ID owns a trailing X. An X between groups ends the number.
+            number = digits.rstrip('Xx')
+            if len(number) > 19:
+                break
+            if len(number) >= 13:
+                kind = _kind_of_groups(parts, plus=text[max(0, start - 1):start] == '+')
+                whole = not joined[index] and not joined[end + 1]
+                # Apply S-5's broader checksum rule to a complete number, even an unusual split (e.g. 6+10).
+                # Within a longer list, avoid turning arbitrary subsequences of prices or years into identifiers.
+                check_split = whole or any(len(part) >= 6 for part in parts)
+                if kind == 'id_card' or (check_split and _id_card(digits)):
+                    yield start, group.end(), '〔证件号已隐去〕'
+                elif kind == 'bank_card' or (kind is None and check_split and _luhn(number)):
+                    years = not whole and all(re.fullmatch(r'(19|20)[0-9]{2}', part) for part in parts)
+                    if not years:
+                        yield start, group.end() - (len(digits) - len(number)), '〔卡号已隐去〕'
+                        # A following expiry month can accidentally complete a second, checksum-valid ID.
+                        if re.match(r' +(?:0?[1-9]|1[0-2])/[0-9]{2}(?:[0-9]{2})?\b', text[group.end():group.end() + 16]):
+                            break
+            if number != digits:
+                break
 
 
 def id_mask(text):
@@ -923,32 +964,18 @@ def id_mask(text):
     from .lio_harness.switch import pii_mask_enabled
     if not pii_mask_enabled():
         return text
-    from .lio_memory_quote import _id_card, _luhn
     from .text_numbers import fold_numbers
     folded, offsets = fold_numbers(text)
+    spans = list(_number_masks(folded))
+    # Do not treat the word in "is 411111 ..." as a passport prefix of the first card group.
+    numeric = {left for left, _, _ in spans}
+    spans.extend((m.start(), m.end(), '〔证件号已隐去〕') for m in _DOCUMENT.finditer(folded) if m.start(1) not in numeric)
     parts, start = [], 0
-    # Try each group boundary so a neighbouring number (e.g. a month after the card) cannot hide a valid checksum.
-    for match in _ID_OR_CARD.finditer(folded):
-        left = offsets[match.start()]
-        candidate = match[1]
-        while candidate:
-            value = candidate.replace(' ', '').replace('-', '')
-            if value[0].isalpha() or _id_card(value):
-                label = '〔证件号已隐去〕'
-            elif value.endswith(('x', 'X')):
-                # Only a verified ID owns its trailing X. Otherwise keep the label and check the digits alone.
-                candidate = candidate[:-1]
-                continue
-            elif len(value) >= 13 and value.isdigit() and _luhn(value):
-                label = '〔卡号已隐去〕'
-            else:
-                candidate = re.sub(r'[ -]*[0-9]+[xX]?$', '', candidate)
-                continue
-            if left >= start:
-                parts.extend((text[start:left], label))
-            # If two checksum-valid spans overlap, mask their union.
-            start = max(start, offsets[match.start() + len(candidate) - 1] + 1)
-            break
+    for left, right, label in sorted(spans):
+        if offsets[left] >= start:
+            parts.extend((text[start:offsets[left]], label))
+        # If two checksum-valid spans overlap, mask their union.
+        start = max(start, offsets[right - 1] + 1)
     return ''.join((*parts, text[start:]))
 
 
