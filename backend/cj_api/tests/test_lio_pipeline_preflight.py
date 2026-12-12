@@ -112,6 +112,20 @@ class CompleteGraphPreflight(unittest.TestCase):
         with self.assertRaises(CapacityExceeded):self.build(days=9,retained=retained)
         self.assertEqual(packed(retained),before)
 
+    def test_range_does_not_collapse_to_its_only_recognised_endpoint(self):
+        item = fixed()
+        fields = {'fixed_items': [item]}
+        for description in ('第一天到第十一天住这家酒店', '第1天到第11天住这家酒店', 'day 1 through day 11'):
+            item['description'] = description
+            self.assertEqual(fixed_day_map(fields, 14, None), {item['item_id']: (1, 11)})
+            with self.assertRaises(InvalidInput):
+                fixed_day_map(fields, 10, None)
+        for description in ('第1天到第0天', '第1天到第百天', '第1天或第十一天', '第1天到第3天后',
+                            'day 1 or day 100', 'day 1 through day 0', 'day 1 to day 02'):
+            item['description'] = description
+            with self.subTest(description=description), self.assertRaises(InvalidInput):
+                fixed_day_map(fields, 14, None)
+
     def test_fixed_day_mapping_has_no_day_one_date_or_out_of_window_fallback(self):
         item=fixed();self.assertEqual(fixed_day_map({'fixed_items':[item]},3,None),{item['item_id']:(2,2)})
         item['description']='固定集合'

@@ -455,15 +455,6 @@ def fields_for(intake,city_reference,*,message_id,run_id,source_text):
  return fields,checked
 
 
-def _absolute_fixed_days(text,first):
- from .lio_planning_grounding import NUMBERS
- def replace(match):
-  raw=match[1] or match[2]
-  ordinal=int(raw) if raw.isascii() and raw.isdecimal() else NUMBERS.get(raw)
-  return match[0] if ordinal is None else (first+timedelta(days=ordinal-1)).isoformat()
- return re.sub(r'第([一二两三四五六七八九十0-9]{1,3})天|\bday\s+([1-9][0-9]?)\b',replace,text,flags=re.I)
-
-
 def _fixed_declaration(rich_phrases):
  from .lio_planning_grounding import FIXED
  rich=(r'|\bkeep (?:this|that|the) (?:arrangement|meeting|meetup|appointment|event) unchanged\b'
@@ -538,6 +529,7 @@ def fixed_sources_complete(intake,fields,turns,city_reference,*,ordinal_days=Non
  narrow an unsourced group label to the traveler after validating the entire
  original fixed event. Unverifiable commitments still require clarification.
  """
+ from .lio_calendar_ordinals import absolute_fixed_days, fixed_ordinals
  from .lio_planning_grounding import RANGE,ISO,_fixed_item
  if check_coverage and not fixed_declarations_complete(fields,turns,rich_phrases=rich_phrases):return False
  fixed_declaration=_fixed_declaration(rich_phrases)
@@ -557,11 +549,11 @@ def fixed_sources_complete(intake,fields,turns,city_reference,*,ordinal_days=Non
   # A final instruction on wording is not a negation of the earlier meetup.
   comparison=re.sub(r'(?<=[，。；])不要声称已有预约[。！]?\s*\Z','',comparison)
   if first is None and ordinal_days is not None:
-   from .lio_calendar_ordinals import fixed_ordinals
    try:fixed_ordinals(description,ordinal_days)
    except InvalidInput:return False
   if first is not None:
-   comparison=_absolute_fixed_days(comparison,first)
+   try:comparison=absolute_fixed_days(comparison,first)
+   except InvalidInput:return False
   personal=re.search(r'本人|我参加|我(?=\s*(?:[0-9]|要|需|将|会|在))|\bI (?:have|need|must|am)\b',description,re.I)
   collective=re.search(r'全体|大家|我们|\b(?:for our party|for everyone|both of us|all of us)\b',description,re.I)
   expected=_fixed_item(comparison,first,city_reference.timezone,party,
