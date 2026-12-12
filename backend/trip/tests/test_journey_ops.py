@@ -1,6 +1,6 @@
 """#2644 P4-d: pure parts of the journey operation writes (no database)."""
 from cj_trip.journey import JourneyConfirm, diff_line
-from cj_trip.journey_ops import depends_on
+from cj_trip.journey_ops import depends_on, journey_wire
 from cj_trip.domain import Action, Proposal, packed
 import json
 from pathlib import Path
@@ -55,3 +55,22 @@ def test_seeded_ids_do_not_depend_on_unrelated_content():
     second = apply_ops(other, op, seed='trip-ops-run-1')
     assert first.diff[0]['item'] == second.diff[0]['item']
     assert apply_ops(DOC, op).diff[0]['item'] != apply_ops(other, op).diff[0]['item']   # unseeded: as before
+
+
+def test_journey_wire_names_the_adopted_trip_and_nothing_else():
+    """#2831 review: the App leaves the phone's copy of the adopted Trip out of its list."""
+    from datetime import datetime, timezone
+    from types import SimpleNamespace
+    from cj_trip.journey import Journey
+    when = datetime(2026, 12, 9, 3, 0, tzinfo=timezone.utc)
+
+    def wire(**adopted):
+        journey = Journey(journey_id='j-1', state='active', origin='adopted' if adopted else 'user', trip_id=None,
+                          adopted_trip_id=adopted.get('trip_id'), adopted_trip_version=adopted.get('version'),
+                          created_at=when, last_active_at=when, ended_at=None, ended_reason=None,
+                          ended_action_id=None, device_import_at=None, device_import_action_id=None)
+        return journey_wire(SimpleNamespace(journey=journey, trip=None, proposals=[], wishes=[]), 0, {})['journey']
+
+    assert wire(trip_id='trip-old', version=2)['adopted_from'] == dict(trip_id='trip-old', version=2)
+    assert wire()['adopted_from'] is None
+    assert set(wire()) == {'journey_id', 'state', 'origin', 'created_at', 'last_active_at', 'adopted_from'}
