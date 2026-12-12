@@ -86,6 +86,7 @@ enum LioServerReminderInput: Equatable, Sendable {
 ///   same sight and day is the same notification.
 /// * Closed day: only when the traveler tapped "remind me" on its card, at any level but off (the record's
 ///   `fire_at` is the evening before), as `g2c.attraction.<account>.closed-<rule id>.<day>`.
+/// * Last service: only a verified conflict the traveler chose, at 16:00 Beijing time, once per trip day.
 ///
 /// The words say the reminder follows the trip as it was when the app was last opened, and give Beijing time only: a
 /// local time written into a notification would be wrong once the phone changes time zone.
@@ -100,6 +101,8 @@ enum LioServerReminderPlanner {
         switch trigger.reminderKind {
         case .bookingRelease?: scope.prefix + "\(trigger.key).\(trigger.day)"
         case .closedDay?: scope.prefix + LioReminderPlanner.closedKind + "\(trigger.key).\(trigger.day)"
+        case .lastService? where trigger.variant == nil:
+            scope.prefix + LioReminderPlanner.lastTripKind + "\(trigger.key).\(trigger.day)"
         // A-6: the phone's own record; its notification comes from the planner, never from the server's records.
         case .trainCheck?: scope.prefix + LioReminderPlanner.trainKind + "\(trigger.key).\(trigger.day)"
         default: nil
@@ -108,9 +111,23 @@ enum LioServerReminderPlanner {
 
     static func requests(_ triggers: [LioReminderTrigger], settings: LioReminderSettings, remind: Set<String>,
                          now: Date, language: LioLanguage, scope: LioAttractionReminderScope) -> [Planned] {
-        triggers.compactMap { trigger in
+        var serviceDays = Set<String>()
+        let today = LioTripDay(date: now, timeZone: LioAttractionBookingRule.calendar.timeZone)
+        let end = today.adding(days: LioReminderPlanner.horizonDays).description
+        return triggers.compactMap { trigger in
             guard let fire = trigger.fireAt, fire > now, trigger.expiresAt > now,
-                  let id = identifier(trigger, scope: scope), let rule = trigger.rule else { return nil }
+                  let id = identifier(trigger, scope: scope) else { return nil }
+            if trigger.reminderKind == .lastService {
+                guard settings.level(.lastService) != .off, trigger.offersReminder, remind.contains(trigger.dedupeKey),
+                      trigger.day < end, serviceDays.insert(trigger.day).inserted else { return nil }
+                let request = LioAttractionReminder.Request(
+                    id: id, fire: fire,
+                    title: language.text("Check the last service tonight", "请核对今晚的末班车"),
+                    body: language.text("\(lastOpened.en), you may miss the last service. Consider leaving earlier or taking a taxi.",
+                                        "\(lastOpened.zh)，你可能赶不上末班车。可以提早出发或改打车。"))
+                return Planned(kind: .lastService, request: request, dedupeKey: trigger.dedupeKey)
+            }
+            guard let rule = trigger.rule else { return nil }
             switch trigger.reminderKind {
             case .bookingRelease? where settings.notifies(.bookingRelease):
                 return Planned(kind: .bookingRelease, request: bookingRequest(trigger, rule: rule, id: id, fire: fire,
@@ -163,7 +180,9 @@ enum LioServerReminderPlanner {
 
     /// Which kind a notification in the ledger is, from its identifier.
     static func kind(of id: String, scope: LioAttractionReminderScope) -> LioReminderKind {
-        id.dropFirst(scope.prefix.count).hasPrefix(LioReminderPlanner.closedKind) ? .closedDay : .bookingRelease
+        let suffix = id.dropFirst(scope.prefix.count)
+        if suffix.hasPrefix(LioReminderPlanner.lastTripKind) { return .lastService }
+        return suffix.hasPrefix(LioReminderPlanner.closedKind) ? .closedDay : .bookingRelease
     }
 }
 

@@ -339,7 +339,8 @@ struct LioReminderEngineTests {
 
     @Test func accountDeletionRemovesTheEngineRemindersWithTheSightOnes() async throws {
         var profile = profile()
-        profile.stops = [stop("2026-12-08", "09:30", "甲")]
+        // B already uses one of the two stay slots (A-1 §5). A has one stay and two departures.
+        profile.stops = [stop("2026-12-08", "09:30", "甲"), stop("2026-12-08", "14:00", "乙")]
         let center = SharedFakeNotificationCenter(pending: [scopeB.prefix + "stay-1.2027-01-03"])
         _ = try await sync(center, scopeA).apply(options: .init(leave: true, stay: true), profile: profile, rules: rules(), now: now, language: .english)
         #expect(center.pending.filter(scopeA.owns).count == 3)
@@ -348,6 +349,20 @@ struct LioReminderEngineTests {
 
         try await LioAttractionReminderPurge.purge(of: scopeA, in: center)
         #expect(center.pending == [scopeB.prefix + "stay-1.2027-01-03"], "the other account keeps its own")
+    }
+
+    /// Original single-stop input: B keeps its stay reminder and only the earlier of A's two fits.
+    @Test func theTwoStaySlotsAreSharedWithoutLosingTheDepartureOrTheOtherAccount() async throws {
+        var profile = profile()
+        profile.stops = [stop("2026-12-08", "09:30", "甲")]
+        let theirs = scopeB.prefix + "stay-1.2027-01-03"
+        let center = SharedFakeNotificationCenter(pending: [theirs])
+        let result = try await sync(center, scopeA).apply(options: .init(leave: true, stay: true), profile: profile,
+                                                        rules: rules(), now: now, language: .english)
+        #expect(result == .synced(leave: 1, stay: 1))
+        #expect(center.pending == [theirs, scopeA.prefix + "stay-3.2027-01-03", scopeA.prefix + "go-0930-0.2026-12-08"])
+        try await LioAttractionReminderPurge.purge(of: scopeA, in: center)
+        #expect(center.pending == [theirs])
     }
 
     @Test func aDeliveredReminderIsAlsoRemovedByAccountDeletion() async throws {
