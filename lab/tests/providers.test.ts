@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, CLAUDE_SONNET, COMPARISON_JURY, GEMINI_ARGON, GEMINI_CARBON, GPT_ASTRA, GPT_SOL, JUDGE_MODELS, comparisonJudges, QWEN_MAX, REPORT_REVIEWERS, modelRole, permitted } from '../lib/model-policy.ts';
+import { ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, CLAUDE_SONNET, COMPARISON_JURY, GEMINI_ARGON, GEMINI_CARBON, GPT_ASTRA, GPT_ASTRA_63, GPT_SOL, JUDGE_MODELS, comparisonJudges, QWEN_MAX, REPORT_REVIEWERS, modelRole, permitted } from '../lib/model-policy.ts';
 import { ACTIVE_PROVIDERS, arkEndpoints, googleThinkingLevel, languageModel, modelAllowed, providerReady, thinkingFields, thinkingMode } from '../lib/providers.ts';
 
 test('ARK_ENDPOINTS maps model names to endpoints', () => {
@@ -32,16 +32,15 @@ test('retired providers cannot construct clients or enter the runtime roster', (
 });
 
 test('models that left the line-up on 2026-12-07 cannot be called; Claude goes through its own SDK', () => {
-  // 12-10 (JT): Sonnet 5.5 replaces Opus 5.5; GPT-6.2 Sol comes back as a judge, Astra stays out.
-  for (const model of ['hunyuan/hy4-flash', 'moonshot/kimi-k2.6', 'dashscope/qwen3.8-flash', GEMINI_CARBON, GPT_ASTRA, CLAUDE_OPUS]) {
+  for (const model of ['hunyuan/hy4-flash', 'moonshot/kimi-k2.6', 'dashscope/qwen3.8-flash', GEMINI_CARBON, GPT_ASTRA, CLAUDE_SONNET, GPT_SOL]) {
     assert.equal(modelAllowed(model), false, model);
   }
-  assert.equal(modelAllowed(CLAUDE_SONNET), true);
+  assert.equal(modelAllowed(CLAUDE_OPUS), true);
   // 12-11 (JT): the lab drops Aliyun entirely; Qwen holds no role and cannot be called.
   assert.equal(modelAllowed(QWEN_MAX), false);
   assert.ok(!ACTIVE_PROVIDERS.includes('dashscope'));
   assert.equal(modelAllowed('deepseek/deepseek-flash'), true);
-  assert.throws(() => languageModel(CLAUDE_SONNET, false), /anthropic-ai\/sdk/);
+  assert.throws(() => languageModel(CLAUDE_OPUS, false), /anthropic-ai\/sdk/);
   assert.deepEqual(thinkingFields('hunyuan', false, 'off'), { reasoning_effort: 'no_think' });
 });
 
@@ -73,33 +72,32 @@ test('the thinking mode label says what the provider really does', () => {
   assert.equal(thinkingMode('zhipu/glm-5.3', false, null), '默认思考（关不掉）');
 });
 
-test('Sonnet 5.5 and GPT-6.2 Sol judge; Sonnet alone authors and reviews reports; Qwen, Opus, Astra and Gemini are out', () => {
+test('Opus writes, Astra 6.3 independently reviews, both judge and old models stay disabled', () => {
   for (const purpose of ['generate', 'reflect', 'analyze', 'synthesize']) {
     assert.equal(modelRole(purpose), 'author');
-    assert.ok(permitted(CLAUDE_SONNET, modelRole(purpose)));
+    assert.ok(permitted(CLAUDE_OPUS, modelRole(purpose)));
     assert.equal(permitted(QWEN_MAX, modelRole(purpose)), false);
     assert.equal(permitted(GEMINI_CARBON, modelRole(purpose)), false);
-    assert.equal(permitted(GPT_SOL, modelRole(purpose)), false);
-    assert.equal(permitted(CLAUDE_OPUS, modelRole(purpose)), false);
+    assert.equal(permitted(GPT_ASTRA_63, modelRole(purpose)), false);
+    assert.equal(permitted(CLAUDE_SONNET, modelRole(purpose)), false);
   }
-  assert.ok(permitted(GPT_SOL, 'judge'));
-  assert.equal(permitted(GPT_SOL, 'report_review'), false);
-  assert.equal(permitted(GPT_SOL, 'answer'), false);
-  assert.ok(modelAllowed(GPT_SOL) && modelAllowed(CLAUDE_SONNET));
-  assert.equal(permitted(CLAUDE_OPUS, 'judge') || permitted(GPT_ASTRA, 'judge'), false);
-  // JT 12-11: Qwen keeps writing questions, prompts and reports but no longer judges.
+  assert.ok(permitted(GPT_ASTRA_63, 'judge'));
+  assert.equal(permitted(GPT_ASTRA_63, 'report_review'), true);
+  assert.equal(permitted(GPT_ASTRA_63, 'answer'), false);
+  assert.ok(modelAllowed(GPT_ASTRA_63) && modelAllowed(CLAUDE_OPUS));
+  assert.equal(permitted(CLAUDE_SONNET, 'judge') || permitted(GPT_ASTRA, 'judge'), false);
   assert.equal(permitted(QWEN_MAX, 'judge'), false);
-  assert.deepEqual([...JUDGE_MODELS], [CLAUDE_SONNET, GPT_SOL]);
+  assert.deepEqual([...JUDGE_MODELS], [CLAUDE_OPUS, GPT_ASTRA_63]);
   // Controlled comparisons: any two judges on both answers; no judge is required by name.
   assert.deepEqual([...COMPARISON_JURY], []);
-  assert.deepEqual(comparisonJudges([GPT_SOL, QWEN_MAX, CLAUDE_SONNET]), [CLAUDE_SONNET, GPT_SOL]);
-  assert.equal(comparisonJudges([QWEN_MAX, GPT_SOL]), null);
-  assert.equal(comparisonJudges([CLAUDE_SONNET]), null);
-  assert.equal(comparisonJudges([QWEN_MAX, CLAUDE_OPUS]), null);
+  assert.deepEqual(comparisonJudges([GPT_ASTRA_63, QWEN_MAX, CLAUDE_OPUS]), [CLAUDE_OPUS, GPT_ASTRA_63]);
+  assert.equal(comparisonJudges([QWEN_MAX, GPT_ASTRA_63]), null);
+  assert.equal(comparisonJudges([CLAUDE_OPUS]), null);
+  assert.equal(comparisonJudges([QWEN_MAX, CLAUDE_SONNET]), null);
   assert.equal(modelRole('distill'), 'answer');
   assert.equal(permitted(GEMINI_ARGON, 'judge'), false);
-  assert.ok(permitted(CLAUDE_SONNET, 'report_review'));
+  assert.equal(permitted(CLAUDE_OPUS, 'report_review'), false);
   assert.equal(permitted(QWEN_MAX, 'report_review'), false);
-  assert.deepEqual([...AUTHOR_MODELS], [CLAUDE_SONNET]);
+  assert.deepEqual([...AUTHOR_MODELS], [CLAUDE_OPUS]);
   assert.equal(googleThinkingLevel(GEMINI_CARBON, 'off'), 'low');
 });

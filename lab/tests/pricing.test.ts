@@ -19,6 +19,7 @@ test('cached input tokens are part of the input and billed at the cache price', 
 
 test('USD prices are converted, Jev bills input only, unknown models have no price', () => {
   close(costCny('openai/gpt-6.2-sol', 1_000_000, 0), 2 * USD_CNY);
+  close(costCny('openai/gpt-6.3-astra', 1_000_000, 1_000_000), 48 * USD_CNY);
   close(costCny('typesafe/jev-anything', 1_000_000, 1_000_000), 0.042 * USD_CNY);
   assert.equal(costCny('nobody/model', 10, 10), null);
 });
@@ -52,9 +53,9 @@ test('the live Lio is DeepSeek Flash at thinking low, the only model that answer
   const live = DEFAULT_CONTESTANTS.find((c) => c.id === LIVE_ID);
   assert.ok(live && isLive(live) && live.thinking);
   assert.deepEqual(DEFAULT_CONTESTANTS.map((c) => c.model), ['deepseek/deepseek-flash']);
-  assert.deepEqual([...DEFAULT_SETTINGS.judges].sort(), ['anthropic/claude-sonnet-5-5', 'openai/gpt-6.2-sol']);
+  assert.deepEqual([...DEFAULT_SETTINGS.judges].sort(), ['anthropic/claude-opus-5-5', 'openai/gpt-6.3-astra']);
   assert.equal(DEFAULT_SETTINGS.judgesPerRound, 2);
   const all = [DEFAULT_SETTINGS.generators, DEFAULT_SETTINGS.reflectors, DEFAULT_SETTINGS.analysts, DEFAULT_SETTINGS.synthesizers].flat();
-  assert.ok(all.every((m) => m === 'anthropic/claude-sonnet-5-5'), all.join(','));
+  assert.ok(all.every((m) => m === 'anthropic/claude-opus-5-5'), all.join(','));
   assert.equal(DEFAULT_SETTINGS.dailyRounds, 100);
 });

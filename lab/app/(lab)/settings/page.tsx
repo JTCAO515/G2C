@@ -54,7 +54,7 @@ export default async function SettingsPage() {
       </div>
 
       <h2>模型目录与运行名单</h2>
-      <p className="small muted">只有三个模型会被调用：DeepSeek Flash 答题；Claude Sonnet 5.5 和 GPT-6.2 Sol 当评委；Claude Sonnet 5.5 出题、改提示词和写 Harness 报告。阿里云（千问）12-11 起不再调用（余额和现网共用）；其他厂商的历史数据保留，但不再调用。</p>
+      <p className="small muted">只有三个模型会被调用：DeepSeek Flash 答题；Claude Opus 5.5 和 GPT-6.3 Astra 当评委；Claude Opus 5.5 出题、改提示词和写 Harness 报告。阿里云（千问）12-11 起不再调用（余额和现网共用）；其他厂商的历史数据保留，但不再调用。</p>
       {keys.providers.map((provider) => (
         <section className="card model-provider" key={provider.id}>
           <h3>{provider.name}</h3>
@@ -96,7 +96,7 @@ export default async function SettingsPage() {
 
       <h2>运行参数</h2>
       <form action={updateSettings} className="card grid" style={{ gap: 10 }}>
-        <p className="small muted">评委固定为 {settings.judges.join('、')}，每位都评每一份回答；出题、改提示词和写报告只由 Claude Sonnet 担任（GPT 只当评委）。</p>
+        <p className="small muted">评委固定为 {settings.judges.join('、')}，每位都评每一份回答；出题、改提示词和写报告只由 Claude Opus 担任（GPT 另做独立复核）。</p>
         <div className="row">
           <label className="field">每天最多跑几轮（每轮一道题）<input type="number" name="dailyRounds" defaultValue={settings.dailyRounds} /></label>
           <label className="field">评委模型每天最多调用（每家）<input type="number" name="dailyCallLimit" defaultValue={settings.dailyCallLimit} /></label>
@@ -107,7 +107,7 @@ export default async function SettingsPage() {
           <label className="field">上线组最多几个变体<input type="number" name="maxProdVariants" defaultValue={settings.maxProdVariants} /></label>
         </div>
         <h3 style={{ margin: '6px 0 0' }}>Harness 报告</h3>
-        <p className="small muted">Claude Sonnet 分析证据包并汇总成报告。</p>
+        <p className="small muted">Claude Opus 分析证据包并汇总成报告，GPT-6.3 Astra 复核。</p>
         <div className="row">
           <label className="field">每几轮写一份报告<input type="number" name="harnessEvery" defaultValue={settings.harnessEvery} /></label>
           <label className="field">证据包覆盖最近几轮<input type="number" name="harnessWindow" defaultValue={settings.harnessWindow} /></label>

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ROUND_SOURCES, SCENARIOS } from '@/lib/config';
+import { LATEST_ANSWERS } from '@/lib/score-review';
 import { QUESTION_EVIDENCE } from '@/lib/question-evidence';
 import { roundMode } from '@/lib/models';
 import { q } from '@/lib/db';
@@ -9,19 +10,22 @@ import { ScoreTag, Scenario, SOURCE, when } from '../../ui';
 
 const FILTERS = [['', '全部'], ['manual', '我出的'], ['generated', '模型出题'], ['repo', '题库']] as const;
 
-type Search = { scenario?: string; locale?: string; text?: string; multi?: string; source?: string; error?: string; sort?: string; batch?: string; imported?: string; skipped?: string; import_error?: string };
+type Search = { show?: string; scenario?: string; locale?: string; text?: string; multi?: string; source?: string; error?: string; sort?: string; batch?: string; imported?: string; skipped?: string; import_error?: string };
 
 export default async function Questions({ searchParams }: { searchParams: Promise<Search> }) {
-  const { source = '', error, sort, batch = '', imported, skipped, import_error, scenario = '', locale = '', text = '', multi } = await searchParams;
+  const { show, source = '', error, sort, batch = '', imported, skipped, import_error, scenario = '', locale = '', text = '', multi } = await searchParams;
   const mode = roundMode();
-  const order = sort === 'weak' ? 'avg_score asc nulls last' : 'created_at desc';
+  const showAll = show === 'all' || imported !== undefined;
+  const order = sort === 'weak' ? 'latest.score asc nulls last' : 'latest.created_at desc nulls last';
   const [rows, batches] = await Promise.all([
     q<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; runs: number; avg_score: number | null; status: string; created_at: string; why: string | null; reference_answer: string | null; tags: string[] | null; batch: string | null }>(
-      `${QUESTION_EVIDENCE} select * from mode_questions where ($2 = '' or source = $2) and ($3 = '' or batch = $3)
+      `${LATEST_ANSWERS} select q.id, q.source, q.author, q.locale, q.scenario, q.turns, q.status, q.created_at, q.why, q.reference_answer, q.tags, q.batch,
+         latest.score as avg_score, coalesce(latest.replies, 0) as runs
+       from questions q left join latest on latest.question_id = q.id where ($8::boolean or latest.answer_id is not null) and ($2 = '' or source = $2) and ($3 = '' or batch = $3)
        and ($4 = '' or scenario = $4) and ($5 = '' or locale = $5)
        and ($6 = '' or strpos(lower(turns::text), lower($6)) > 0)
        and (not $7::boolean or jsonb_array_length(turns) > 1)
-       order by status = 'active' desc, ${order} limit 300`, [mode, source, batch, scenario, locale, text.slice(0, 160), multi === '1']),
+       order by status = 'active' desc, ${order}, q.created_at desc limit 300`, [mode, source, batch, scenario, locale, text.slice(0, 160), multi === '1', showAll]),
     q<{ batch: string; n: number; played: number }>(
       `${QUESTION_EVIDENCE} select batch, count(*)::int as n, count(*) filter (where runs > 0)::int as played from mode_questions where batch is not null group by batch`, [mode]),
   ]);
@@ -29,9 +33,10 @@ export default async function Questions({ searchParams }: { searchParams: Promis
   return (
     <>
       <h1>题库</h1>
-      <p className="small muted">本页轮数、现役得分与弱题排序均取自{ROUND_SOURCES[mode]}。</p>
+      <p className="small muted">默认只看已回答。现役得分取最近一次成功回答，数据取自{ROUND_SOURCES[mode]}。</p>
 
       <form method="get" className="card row scorecard-filters">
+        <label className="pick"><input type="checkbox" name="show" value="all" defaultChecked={showAll} />含未回答</label>
         <input type="hidden" name="source" value={source} />
         <input type="hidden" name="batch" value={batch} />
         <input type="hidden" name="sort" value={sort ?? ''} />
@@ -47,6 +52,8 @@ export default async function Questions({ searchParams }: { searchParams: Promis
         <div><button type="submit">筛选题库</button></div>
       </form>
 
+      <details open={!!error || !!import_error || imported !== undefined}>
+      <summary>人工出题与批量导入</summary>
       <form action={addQuestion} className="card grid" style={{ gap: 10 }}>
         <b>人工出题</b>
         <span className="small muted">优先进入下一轮。</span>
@@ -101,7 +108,7 @@ export default async function Questions({ searchParams }: { searchParams: Promis
               <div style={{ flex: 1 }}>
                 <b>{b.batch}</b>（{b.questions.length} 道，出题人 {b.author ?? '—'}）
                 {b.note && <div className="small muted">{b.note}</div>}
-                {done && <div className="small">已导入 {done.n} 道，已作答 {done.played} 道 · <Link href={`/questions?batch=${encodeURIComponent(b.batch)}`}>只看这批</Link></div>}
+                {done && <div className="small">已导入 {done.n} 道，已作答 {done.played} 道 · <Link href={`/questions?show=all&batch=${encodeURIComponent(b.batch)}`}>只看这批</Link></div>}
               </div>
               <button className={done ? undefined : 'primary'} type="submit">{done ? '补导入缺的题' : '导入这批题'}</button>
             </form>
@@ -123,17 +130,20 @@ export default async function Questions({ searchParams }: { searchParams: Promis
         </details>
       </div>
 
+      </details>
+
       <div className="actions" style={{ marginTop: 20 }}>
         {batch && <Link href="/questions" className="button" style={{ borderColor: 'var(--text)' }}>题集：{batch} ✕</Link>}
         {FILTERS.map(([k, v]) => (
-          <Link key={k} href={`/questions?source=${k}${sort ? `&sort=${sort}` : ''}`} className="button" style={source === k ? { borderColor: 'var(--text)' } : undefined}>{v}</Link>
+          <Link key={k} href={`/questions?${showAll ? 'show=all&' : ''}source=${k}${sort ? `&sort=${sort}` : ''}`} className="button" style={source === k ? { borderColor: 'var(--text)' } : undefined}>{v}</Link>
         ))}
-        <Link href={`/questions?source=${source}&sort=${sort === 'weak' ? '' : 'weak'}`} className="button">{sort === 'weak' ? '按时间排' : '现役得分最低的在前'}</Link>
+        <Link href={`/questions?${showAll ? 'show=all&' : ''}source=${source}&sort=${sort === 'weak' ? '' : 'weak'}`} className="button">{sort === 'weak' ? '按时间排' : '现役得分最低的在前'}</Link>
         <form action={generateNow}><button type="submit">让模型现在出 5 道题</button></form>
       </div>
 
+      {!rows.length && <p>没有匹配的题目。<Link href="/questions?show=all">查看全部题库（含未回答）</Link></p>}
       <table style={{ marginTop: 12 }}>
-        <thead><tr><th>问题</th><th>来源</th><th>题型</th><th className="num">跑过</th><th className="num">现役得分</th><th>时间</th></tr></thead>
+        <thead><tr><th>问题</th><th>来源</th><th>题型</th><th className="num">成功作答</th><th className="num">现役得分</th><th>时间</th></tr></thead>
         <tbody>
           {rows.map((r) => (
             <tr key={r.id} style={{ opacity: r.status === 'active' ? 1 : 0.5 }}>
@@ -153,7 +163,7 @@ export default async function Questions({ searchParams }: { searchParams: Promis
           ))}
         </tbody>
       </table>
-      <p className="small muted">现役得分为近期加权平均。共 {rows.length} 题{rows.length >= 300 ? '（只显示前 300）' : ''}。</p>
+      <p className="small muted">本页显示 {rows.length} 题{rows.length >= 300 ? '（只显示前 300）' : ''}。</p>
     </>
   );
 }

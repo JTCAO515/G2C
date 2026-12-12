@@ -1,6 +1,6 @@
 import { CONVERSATION_RUBRIC } from './checks.ts';
 import { JURY_WEIGHTS } from './model-scorecard.ts';
-import { COMPARISON_MIN_JUDGES } from './model-policy.ts';
+import { COMPARISON_MIN_JUDGES, JUDGE_MODELS } from './model-policy.ts';
 
 // Both queries bind a to the experiment answer and b to its same-round baseline.
 // Use only judges who scored both answers on the same dimensions. The round's
@@ -52,7 +52,14 @@ export const FINISHED_PAIR = `r.status = 'done'
 export const COMPARISON_REPEATS = 3;
 export const COMPARISON_MAX_ATTEMPTS = 6;
 
-function harnessPairs(controlled: boolean) {
+export function fullJury(roles: string) {
+  return `jury.judge_models @> ${roles}::text[] and jury.judge_count = ${JUDGE_MODELS.length}
+    and a.format_stats->>'rubric' = '${CONVERSATION_RUBRIC}' and b.format_stats->>'rubric' = '${CONVERSATION_RUBRIC}'
+    and not exists (select 1 from answer_scores s where s.answer_id in (a.id, b.id)
+      and s.judge_model = any(${roles}::text[]) and not (s.dims ?& array[${Object.keys(JURY_WEIGHTS).map(key => `'${key}'`).join(', ')}]))`;
+}
+
+function harnessPairs(controlled: boolean, rsi = false) {
   return `
   with ${controlled ? `
   arms as (
@@ -61,7 +68,7 @@ function harnessPairs(controlled: boolean) {
     join harness_items sibling on sibling.report_id = item.report_id
     where c.id = $1 and sibling.contestant_id is not null
   ), eligible as (` : 'pairs as ('}
-    select r.id, r.question_id, r.created_at, a.contestant_id, ${controlled ? QUALITY_PAIR_SCORES : PAIRED_SCORES}, jury.tj, jury.bj,
+    select r.id, r.question_id, r.created_at, a.contestant_id, ${controlled || rsi ? QUALITY_PAIR_SCORES : PAIRED_SCORES}, jury.tj, jury.bj,
       (jury.tdims->>'accuracy')::double precision - (jury.bdims->>'accuracy')::double precision as accuracy_delta,
       (jury.tdims->>'format')::double precision - (jury.bdims->>'format')::double precision as format_delta,
       a.latency_ms - b.latency_ms as latency_delta
@@ -77,6 +84,7 @@ function harnessPairs(controlled: boolean) {
       and jury.judge_models @> $3::text[] and jury.judge_count >= ${COMPARISON_MIN_JUDGES}
       and a.format_stats->>'rubric' = '${CONVERSATION_RUBRIC}'
       and b.format_stats->>'rubric' = '${CONVERSATION_RUBRIC}'` : 'a.contestant_id = $1'}
+      ${rsi ? `and ${fullJury('$4')}` : ''}
       and r.data_mode = ${controlled ? '$4' : '$3'} and c.model = base.model and ${FINISHED_PAIR}
       and b.prompt_id = case
         when c.harness_item is not null then p.parent_id
@@ -115,6 +123,7 @@ function harnessPairs(controlled: boolean) {
 }
 
 export const HARNESS_PAIRS = harnessPairs(false);
+export const HARNESS_RSI_PAIRS = harnessPairs(false, true);
 export const HARNESS_COMPARISON_PAIRS = harnessPairs(true);
 
 export const FORMAT_DEPTH_PAIRS = `

@@ -8,7 +8,7 @@ import { LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, R
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release } from './db';
 import { available, callModel, roundMode, parseJsonObject, pausedModels, pickReportReviewer, vendorOf } from './models';
 import { applyChange, describeInjection, isInjectChange, isPromptChange, parseInjection, parseSkillDraft, type Change, type Injection, type SkillDraft } from './harness-change';
-import { COMPARISON_MAX_ATTEMPTS, COMPARISON_REPEATS, HARNESS_COMPARISON_PAIRS, HARNESS_PAIRS } from './paired-evidence';
+import { COMPARISON_MAX_ATTEMPTS, COMPARISON_REPEATS, HARNESS_COMPARISON_PAIRS, HARNESS_PAIRS, HARNESS_RSI_PAIRS } from './paired-evidence';
 import { G2C_PROMPTS, isG2cPrompt } from './g2c-prompts';
 import { COMPARISON_JURY, JUDGE_MODELS, REPORT_REVIEWERS } from './model-policy';
 import { thinkingMode } from './providers';
@@ -93,11 +93,12 @@ const r1 = (v: number | null | undefined) => (v === null || v === undefined || N
 const cut = (s: string | null | undefined, max: number) => (!s ? '' : s.length > max ? `${s.slice(0, max)}…` : s);
 
 /** Mean difference on completed rounds with shared jury scores and the matching baseline prompt. */
-export async function paired(contestantId: string, controlled = false): Promise<PairedResult> {
+export async function paired(contestantId: string, controlled = false, rsi = false): Promise<PairedResult> {
   const mode = roundMode();
   const row = controlled
     ? await one<PairedResult>(HARNESS_COMPARISON_PAIRS, [contestantId, BASE, COMPARISON_JURY, mode])
-    : await one<PairedResult>(HARNESS_PAIRS, [contestantId, BASE, mode]);
+    : rsi ? await one<PairedResult>(HARNESS_RSI_PAIRS, [contestantId, BASE, mode, JUDGE_MODELS])
+      : await one<PairedResult>(HARNESS_PAIRS, [contestantId, BASE, mode]);
   return {
     data_mode: row?.n ? mode : 'unknown',
     n: Number(row?.n ?? 0), delta: n0(row?.delta), jury_delta: n0(row?.jury_delta), composite: n0(row?.composite),
@@ -126,7 +127,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
      from contestants c join answers a on a.contestant_id = c.id and a.round_id = any($1::text[])
      group by c.id order by composite desc nulls last`, [ids],
   );
-  md.push(`# 证据包\n\n数据来源：${dataMode}。窗口：最近 ${roundCount} 轮（每轮一道题；现役必答，提示词变体和命中条件的 harness 实验同题作答）。评委：Claude Sonnet 5.5、GPT-6.2 Sol（12-11 起；12-10 另有千问 4 Max，之前是 Claude Opus 5.5 和千问），每位都评每份回答。分数 0–100；“现役”指 ${BASE}（${PRODUCTION_MODEL}，${thinkingMode(PRODUCTION_MODEL, true, PRODUCTION_DEPTH)}，现役提示词）。`);
+  md.push(`# 证据包\n\n数据来源：${dataMode}。窗口：最近 ${roundCount} 轮（每轮一道题；现役必答，提示词变体和命中条件的 harness 实验同题作答）。评委：Claude Opus 5.5、GPT-6.3 Astra（当前；12-10 另有千问 4 Max，之前是 Claude Opus 5.5 和千问），每位都评每份回答。分数 0–100；“现役”指 ${BASE}（${PRODUCTION_MODEL}，${thinkingMode(PRODUCTION_MODEL, true, PRODUCTION_DEPTH)}，现役提示词）。`);
   md.push('## 1. 选手总表（窗口内）\n\n| 选手 | 模型 | 类型 | 轮数 | 出错 | 综合 | 评审 | 代码检查通过率 | 平均延迟 s | 平均输出 token |\n|---|---|---|---|---|---|---|---|---|---|\n' +
     board.map((c) => `| ${c.label} (${c.id}) | ${c.model}${c.thinking ? ' 思考' : ''} | ${c.harness_item ? 'harness 实验' : c.id === BASE ? '现役' : c.grp === 'prod' ? '提示词变体' : `历史 ${c.grp}`} | ${c.n} | ${c.errors} | ${r1(n0(c.composite))} | ${r1(n0(c.jury))} | ${c.rules === null ? '—' : `${Math.round(Number(c.rules) * 100)}%`} | ${c.latency === null ? '—' : r1(Number(c.latency) / 1000)} | ${c.out_tok === null ? '—' : Math.round(Number(c.out_tok))} |`).join('\n'));
 
@@ -251,7 +252,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
     ? past.map((p) => `- [${decided[p.decision] ?? p.decision}] ${p.title}${p.test_result?.data_mode === mode && p.test_result.n ? `（${p.test_result.sample_rounds ? '同裁判配对' : '历史配对'} ${p.test_result.n} 轮，${p.test_result.delta! >= 0 ? '+' : ''}${r1(p.test_result.delta)}）` : ''}${p.note ? `；JT：${p.note}` : ''}`).join('\n')
     : '这是第一份。'));
 
-  const data = { data_mode: dataMode, round_ids: ids, source_commit: harnessMap.source_commit, rounds: roundCount, board, cells, checks, worst: worst.map((w) => w.round_id) };
+  const data = { rsi_jury: JUDGE_MODELS, data_mode: dataMode, round_ids: ids, source_commit: harnessMap.source_commit, rounds: roundCount, board, cells, checks, worst: worst.map((w) => w.round_id) };
   return { data, markdown: md.join('\n\n'), rounds: roundCount };
 }
 
@@ -584,8 +585,8 @@ async function updateTests(settings: Settings): Promise<string[]> {
   const base = await one<{ model: string; thinking: boolean; depth: string | null; prompt_id: string; text_zh: string; text_en: string }>(
     `select c.model, c.thinking, c.depth, c.prompt_id, p.text_zh, p.text_en from contestants c join prompts p on p.id = c.prompt_id where c.id = $1`, [BASE]);
   if (!base) return notes;
-  const running = await q<{ id: string; contestant_id: string; title: string; target_inactive: boolean; peer_stopped: boolean; question_ids: string[] | null }>(
-    `select i.id, i.contestant_id, i.title, i.details->'question_ids' as question_ids,
+  const running = await q<{ id: string; contestant_id: string; title: string; rsi: boolean; target_inactive: boolean; peer_stopped: boolean; question_ids: string[] | null }>(
+    `select i.id, i.contestant_id, i.title, r.evidence ? 'rsi_jury' as rsi, i.details->'question_ids' as question_ids,
        (i.details->>'question_id' is not null and q.status is distinct from 'active')
        or exists (select 1 from jsonb_array_elements_text(i.details->'question_ids') target(id)
          left join questions selected on selected.id = target.id where selected.status is distinct from 'active') as target_inactive,
@@ -593,7 +594,7 @@ async function updateTests(settings: Settings): Promise<string[]> {
        select 1 from harness_items sibling join contestants c on c.id = sibling.contestant_id
        where sibling.report_id = i.report_id and sibling.test_status = 'running' and not c.enabled
      ) as peer_stopped
-     from harness_items i left join questions q on q.id = i.details->>'question_id' where i.test_status = 'running'`);
+     from harness_items i join harness_reports r on r.id = i.report_id left join questions q on q.id = i.details->>'question_id' where i.test_status = 'running'`);
   let active = 0;
   for (const item of running) {
     // The live prompt moved on (a new repo prompt, or the live model changed) since this test was built: its
@@ -608,7 +609,7 @@ async function updateTests(settings: Settings): Promise<string[]> {
       await logEvent('harness', `harness 实测重排：${item.title.slice(0, 60)}（现役已更新）`, item.id);
       continue;
     }
-    const result = await paired(item.contestant_id, !!item.question_ids);
+    const result = await paired(item.contestant_id, !!item.question_ids, item.rsi);
     const withinTarget = (id: string) => (result.by_question?.[id]?.n ?? 0) >= COMPARISON_REPEATS;
     const complete = item.question_ids
       ? item.question_ids.every((id) => withinTarget(id) || (result.by_question?.[id]?.attempts ?? 0) >= COMPARISON_MAX_ATTEMPTS)
