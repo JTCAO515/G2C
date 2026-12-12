@@ -449,6 +449,67 @@ class StartSchema(unittest.TestCase):
         self.assertEqual(published, [])
         self.assertIn('哪天', ''.join(text for kind, text in events if kind == 'text_delta'))
 
+    def test_english_group_scope_survives_word_order_and_partial_extraction(self):
+        import os
+        from unittest.mock import patch
+        from cj_api.lio_national_intake import split_fixed
+        from test_lio_fixed_partial import PartialSave, SWITCH
+
+        labels = ('hotel meetup', 'airport meetup')
+        cases = []
+        for first, last in (labels, labels[::-1]):
+            pair = f'the {first} and the {last}'
+            cases.extend([
+                (f'Both {pair} moved to day 3.', []),
+                (f'The {first} and the {last} both moved to day 3.', []),
+                (f'The {first} and the {last} moved to day 3.', []),
+                (f'Both the {first}, the {last} moved to day 3.', []),
+                (f'Both {pair} are still at 9 am.', list(labels)),
+                (f'Both {pair}, the museum visit is on day 3.', list(labels)),
+                (f'The {first} is unchanged, day 3 is for the {last}.', [first]),
+                (f'The {first} is unchanged, the {last} is on day 3.', [first]),
+                (f'The {first} is unchanged and the {last} moved to day 3.', [first]),
+                (f'The {first} and only the {last} moved to day 3.', [first]),
+                (f'Of {pair}, only the {last} moved to day 3.', [first]),
+            ])
+
+        execution = fixtures.NationalExecution()
+        for partial in (False, True):
+            value, turns = sample('en')
+            items = value['extraction']['fields']['fixed_items']
+            if partial:
+                airport = deepcopy(items[0])
+                airport.update(item_id='airport', label=labels[1])
+                quote = EN_FIXED.replace(labels[0], labels[1]).replace('day 1', 'day 2')
+                airport['source_ref']['quote'] = quote
+                for edge in ('start', 'end'):
+                    airport[edge]['date']['value'] = '2026-11-14'
+                items.append(airport)
+                turns[1].text += ' ' + quote + '.'
+            value['current_source_index'] = 2
+            for message, unchanged in cases:
+                with self.subTest(message=message, partial=partial):
+                    messages = (*turns, SimpleNamespace(text=message, question_day=turns[1].question_day))
+                    intake = checked(value, messages)
+                    fields = prepared(intake, messages)
+                    expected = [i for i, item in enumerate(items) if item['label'] in unchanged]
+                    enabled = SWITCH if partial else {'CJ_LIO_FIXED_PARTIAL_SAVE': '0'}
+                    with patch.dict(os.environ, enabled), PartialSave().patched():
+                        published, events, _, _ = execution.run_intake(
+                            execution.envelope(message, start=None, party=None), turns=messages,
+                            previous=dict(authority='plan', status='plan_preview'), model_output=value, locale='en')
+                    if not partial and not expected:
+                        self.assertEqual(published, [])
+                        self.assertIn('which day', ''.join(t for kind, t in events if kind == 'text_delta'))
+                    else:
+                        self.assertEqual(len(published), 1)
+                        saved = published[0][3].fields.get('fixed_items', [])
+                        self.assertEqual([(item['description'], item['start']['date']['value']) for item in saved],
+                                         [(items[i]['source_ref']['quote'], items[i]['start']['date']['value'])
+                                          for i in expected])
+                    self.assertEqual(fixed_sources_complete(intake, fields, messages, CITY), len(expected) == len(items))
+                    self.assertEqual(split_fixed(intake, fields, messages, CITY)[0], expected)
+
     def test_english_meetup_corrections_are_checked_even_if_the_model_omits_them(self):
         for message, expected in (
             ('Correction: move the HOTEL MEETUP to day 3, not day 1.', False),

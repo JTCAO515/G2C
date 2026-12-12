@@ -47,9 +47,12 @@ _EVENT_ASSERTION = re.compile(rf'(?:{_ZH_EVENT}在|{_EN_EVENT}\s+(?:is|was)\b)',
 _SEPARATE_ACTIVITY = re.compile(
     rf'(?:我们?\s*)?(?:在\S+{_ZH_ACTIVITY}|(?:去\s*)?{_ZH_VENUE}(?:{_ZH_ACTIVITY}|(?=安排|定在|在|$))'
     r'|(?:参观|游览|逛|前往)\s*\S+)'
+    r'|(?:(?:I|we)\s+)?(?:go\s+to|visit|tour)\s+\S+'
+    # Match the entire event before the venue-only fallback. A place prefix
+    # alone cannot distinguish a coordinated noun from a new assertion.
+    rf'|{_EN_EVENT}'
     r'|(?:is\s+for\s+)?(?:(?:the|my|our|a|an)\s+)?(?:hotel|airport|museum|train|flight)'
-    rf'(?=\s+{_EN_EVENT}|\s+is\s+on\b|$)'
-    r'|(?:(?:I|we)\s+)?(?:go\s+to|visit|tour)\s+\S+', re.I)
+    rf'(?=\s+{_EN_EVENT}|\s+is\s+on\b|$)', re.I)
 _LEAD = re.compile(
     rf'(?:(?:{_ZH_EVENT}|{_EN_EVENT})[\s,:，：]*)?'
     rf'(?:{_CLOCK_SPAN}\s*{_DASH}?\s*)?'

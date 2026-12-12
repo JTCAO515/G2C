@@ -560,7 +560,7 @@ def _changed_activities(text, labels, *, inherited=()):
     changed = set()
     dated = False
     for sentence in _FIXED_SENTENCES.split(unicodedata.normalize('NFKC', text)):
-        listing = False
+        listing = collective = False
         parts = _FIXED_CLAUSES.split(sentence)
         for link, part in zip(['', *parts[1::2]], parts[::2], strict=True):
             clause = part.strip()
@@ -588,10 +588,13 @@ def _changed_activities(text, labels, *, inherited=()):
             other = subject_key and not any(subject_key in names[i] for i in active)
             bare = bare or key.endswith(names)
             if members or other or bare:
-                # A complete predicate ends a list. An explicit list join or
-                # collective predicate may bind the final noun and date together.
-                coordinated = re.fullmatch(_LIST_JOIN, link, re.I) and (noun or (members and not subject))
-                shared = listing and (bare or coordinated or _COLLECTIVE.search(clause))
+                # A quantifier scopes the whole noun list, even before the
+                # first item. A separate assertion still ends that list.
+                group_here = bool(_COLLECTIVE.search(clause))
+                joined = collective or re.fullmatch(_LIST_JOIN, link, re.I)
+                coordinated = joined and (noun or (members and not subject))
+                shared = listing and (bare or coordinated or group_here)
+                collective = group_here or (shared and collective)
                 if not shared:
                     if active or not members:
                         dated = False
