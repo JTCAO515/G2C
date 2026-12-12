@@ -76,7 +76,7 @@ struct LioTripChangeCard: View {
                     HStack(spacing: LioTheme.Spacing.xs) { buttons(change, decision) }
                     VStack(spacing: LioTheme.Spacing.xs) { buttons(change, decision) }
                 }
-            } else {
+            } else if !flow.isBusy && flow.status != .unknown {
                 switch decision {
                 case .accepted:
                     Label(flow.status == .undone ? language.text("Undone", "已撤销") : language.text("Accepted", "已接受"),

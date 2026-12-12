@@ -380,6 +380,43 @@ import Testing
 
     private static let proposalJSON = #"[{"proposal_ref":"p-1","base_version":3,"expires_at":"2026-12-09T04:00:00Z","summary":"…","ops":[{"op":0,"diff":[{"op":0,"kind":"add_item","item":"n1","before":null,"after":{"day":2,"time":"10:00-11:00","name":"天坛 / Temple of Heaven"},"time_cleared":false}],"depends_on":[]},{"op":1,"diff":[{"op":1,"kind":"move_item","item":"n1","before":{"day":2,"time":"10:00-11:00","name":"天坛 / Temple of Heaven"},"after":{"day":3,"time":null,"name":"天坛 / Temple of Heaven"},"time_cleared":true,"marks":["user"]}],"depends_on":[0]},{"op":2,"diff":[{"op":2,"kind":"replace_item","item":"n2","replaced":"b","before":{"day":1,"time":null,"name":"景山"},"after":{"day":1,"time":null,"name":"调用高德 /v3/place"},"time_cleared":false,"marks":["tombstone"]}],"depends_on":[]},{"op":3,"diff":[{"op":3,"kind":"rename_trip","before":"北京","after":"北京三日","time_cleared":false},{"op":3,"kind":"add_day","day":4,"before":null,"after":null}],"depends_on":[]},{"op":4,"diff":[{"op":4,"kind":"brand_new_kind","item":"z","before":{"odd":1},"after":7}],"depends_on":[]}]}]"#
 
+    @Test func aChosenChangeAndItsUndoFollowOnlyTheJourneysReadbacks() async throws {
+        let server = Server()
+        let (model, store) = await model(server, journey: Self.journeyJSON(proposals: Self.proposalJSON))
+        let proposal = try #require(store.snapshot?.proposals.first)
+        var sequence = 0
+        let card = LioTripChangeFlow(proposal: proposal, journey: store, language: .chinese,
+                                     makeID: { sequence += 1; return "app-\(sequence)" })
+        card.choose(0)
+        card.skip(2)
+        #expect(server.sent.map(\.route) == ["GET /v1/journey"])
+        let confirmation = #"{"confirmation":"jc1.current","expires_at":"2026-12-09T04:00:00Z","diff":[{"op":0,"kind":"add_item","item":"n1","before":null,"after":{"day":2,"time":"10:00-11:00","name":"天坛 / Temple of Heaven"},"time_cleared":false}]}"#
+        server.replies = [confirmation] // Both the write reply and the immediate lookup are lost.
+        await card.send()
+        await card.acceptAll()
+        #expect(card.status == .unknown && store.unresolved == ["app-1"])
+        #expect(model.canvas.point("n1") == nil && !card.canUndo)
+        let expected = try JourneyV1.acceptBody(actionID: "app-1", journeyID: "j-1", proposalRef: "p-1",
+                                                opIDs: [0], confirmation: "jc1.current")
+        let accepts = server.sent.filter { $0.route == "POST /v1/journey/proposals/accept" }
+        #expect(accepts.map(\.body) == [String(decoding: expected, as: UTF8.self)])
+        server.replies = [Self.saved("app-1", version: 4),
+                          Self.journeyJSON(version: 4, items: Self.items + [("n1", 2, "天坛 / Temple of Heaven")],
+                                           times: ["n1": ("10:00", "11:00")])]
+        await card.refresh()
+        model.receiveJourney()
+        #expect(card.status == .saved && card.canUndo)
+        #expect(model.canvas.days.map { $0.points.map(\.id) } == [["a", "b"], ["c", "n1"]])
+        server.replies = [Self.saved("app-2", version: 5), Self.journeyJSON(version: 5)]
+        await card.undo()
+        model.receiveJourney()
+        #expect(card.status == .undone && !card.canUndo)
+        #expect(model.canvas.days.map { $0.points.map(\.id) } == [["a", "b"], ["c"]])
+        #expect(server.sent.map(\.route) == ["GET /v1/journey", "POST /v1/journey/proposals/confirmation",
+            "POST /v1/journey/proposals/accept", "GET /v1/journey/actions", "GET /v1/journey/actions",
+            "GET /v1/journey/actions", "GET /v1/journey", "POST /v1/journey/undo", "GET /v1/journey"])
+    }
+
     @Test func lioChangesAreReadForTheChangeCard() async throws {
         let (_, store) = await model(Server(), journey: Self.journeyJSON(proposals: Self.proposalJSON))
         let proposal = try #require(store.snapshot?.proposals.first)

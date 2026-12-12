@@ -76,6 +76,134 @@ struct LioTripChangeBoardTests {
         #expect(flow.tone == .waiting, "not a failure of the traveler's: the suggestion is over")
     }
 
+    @Test func aBusyServiceExplainsTheRefusalWithoutEndingTheProposal() async throws {
+        let journey = LioTripChangeFlowTests.Journey()
+        let board = LioTripChangeBoard(journey: journey, language: .chinese)
+        board.receive([try Self.proposal("p-1")])
+        let card = try #require(board.flows.first)
+        journey.nextDecline = .failed(.busy)
+        await card.declineAll()
+        #expect(card.isChoosing)
+        #expect(card.line(title: "北京")?.contains("没能拒绝这些修改：服务正忙") == true)
+        board.use(.english)
+        #expect(card.line(title: "Beijing")?.contains("Could not decline these changes: the service is busy") == true)
+        board.receive([])
+        #expect(!card.isChoosing && card.tone == .waiting)
+        board.receive([try Self.proposal("p-1")])
+        #expect(board.flows.first?.isChoosing == true)
+    }
+
+    @Test func aReturnedProposalStartsFreshAfterRefusalAndNeedsTheCurrentConfirmation() async throws {
+        let journey = LioTripChangeFlowTests.Journey()
+        let board = LioTripChangeBoard(journey: journey, language: .chinese)
+        let proposal = try LioTripChangeFlowTests.proposal()
+        journey.nextConfirmation = { _ in .refused(try LioTripChangeFlowTests.result("not_saved", "busy")) }
+        board.receive([proposal])
+        let old = try #require(board.flows.first)
+        old.choose(2)
+        await old.send()
+        board.receive([])
+        board.receive([proposal])
+        let card = try #require(board.flows.first)
+        #expect(board.flows.count == 1)
+        #expect(card.isChoosing && card.chosen.isEmpty)
+        #expect(board.touchedStops == ["n1"])
+        #expect(journey.confirmations == [[2]])
+        journey.nextConfirmation = { try LioTripChangeFlowTests.confirmation(ops: $0, moved: true) }
+        card.choose(0)
+        card.skip(2)
+        await card.send()
+        #expect(card.isReviewing)
+        #expect(journey.confirmations == [[2], [0]])
+        #expect(journey.accepts.isEmpty)
+        board.receive([])
+        board.receive([proposal])
+        await card.acceptReviewed()
+        await old.declineAll()
+        #expect(journey.accepts.isEmpty && journey.declines.isEmpty)
+        let current = try #require(board.flows.first)
+        journey.nextAccept = [.saved(try LioTripChangeFlowTests.result("saved", version: 4))]
+        current.choose(0)
+        await current.send()
+        #expect(current.isReviewing && journey.accepts.isEmpty)
+        await current.acceptReviewed()
+        #expect(journey.accepts.map(\.ops) == [[0]])
+        #expect(current.decisions == [0: .accepted, 1: .notTaken, 2: .notTaken])
+    }
+
+    @Test func aConfirmationArrivingAfterTheProposalLeftCannotWrite() async throws {
+        let journey = LioTripChangeFlowTests.Journey()
+        let board = LioTripChangeBoard(journey: journey, language: .chinese)
+        let proposal = try LioTripChangeFlowTests.proposal()
+        board.receive([proposal])
+        let old = try #require(board.flows.first)
+        journey.nextConfirmation = { [unowned board] ops in
+            board.receive([])
+            board.receive([proposal])
+            return try LioTripChangeFlowTests.confirmation(ops: ops)
+        }
+        await old.acceptAll()
+        #expect(journey.accepts.isEmpty)
+        #expect(board.flows.first !== old)
+        #expect(board.flows.first?.isChoosing == true)
+    }
+
+    @Test func aReturningProposalKeepsTheOriginalUnknownWriteAndUndoReceipt() async throws {
+        let journey = LioTripChangeFlowTests.Journey()
+        let board = LioTripChangeBoard(journey: journey, language: .chinese)
+        let proposal = try LioTripChangeFlowTests.proposal()
+        board.receive([proposal])
+        let card = try #require(board.flows.first)
+        journey.nextConfirmation = { try LioTripChangeFlowTests.confirmation(ops: $0) }
+        journey.nextAccept = [.unknown(actionID: "pending")]
+        await card.acceptAll()
+        let id = try #require(journey.accepts.first?.id)
+        journey.unresolved = [id]
+        board.receive([])
+        board.receive([proposal])
+        #expect(board.flows.first === card)
+        await card.declineAll()
+        #expect(card.status == .unknown && journey.declines.isEmpty)
+        journey.unresolved = []
+        journey.learned[id] = .result(try LioTripChangeFlowTests.result("saved", version: 4))
+        journey.currentTripVersion = 4
+        await card.refresh()
+        board.receive([])
+        board.receive([proposal])
+        #expect(board.flows.first === card && card.canUndo)
+        journey.nextUndo = .unknown(actionID: "undo")
+        await card.undo()
+        #expect(card.line(title: "北京") == "正在确认是否已撤销修改")
+        let undoID = try #require(journey.undos.first)
+        journey.learned[undoID] = .result(try LioTripChangeFlowTests.result("saved", version: 5))
+        await card.refresh()
+        board.receive([])
+        board.receive([proposal])
+        #expect(board.flows.first === card && card.status == .undone)
+        await card.acceptAll()
+        #expect(journey.accepts.map(\.id) == [id])
+        #expect(journey.undos.count == 1)
+    }
+
+    @Test func aDeclineIsNeverReportedAsASaveOrReopenedAfterReconciliation() async throws {
+        let journey = LioTripChangeFlowTests.Journey()
+        let board = LioTripChangeBoard(journey: journey, language: .english)
+        let proposal = try Self.proposal("p-1")
+        board.receive([proposal])
+        let card = try #require(board.flows.first)
+        journey.nextDecline = .unknown(actionID: "decline")
+        await card.declineAll()
+        #expect(card.line(title: "Beijing") == "Checking whether these changes were declined.")
+        let id = try #require(journey.declines.first)
+        journey.learned[id] = .result(try LioTripChangeFlowTests.result("saved"))
+        await card.refresh()
+        board.receive([])
+        board.receive([proposal])
+        #expect(board.flows.first === card && card.status == .declined)
+        await card.acceptAll()
+        #expect(journey.confirmations.isEmpty && journey.declines == [id])
+    }
+
     @Test func aCardShownAgainWhoseProposalLeftCannotBeAccepted() async throws {
         let journey = LioTripChangeFlowTests.Journey()
         journey.nextConfirmation = { try LioTripChangeFlowTests.confirmation(ops: $0, moved: true) }
