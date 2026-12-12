@@ -1,7 +1,7 @@
 {
  "version": "tool_choice_cases.v1",
  "today": "2026-12-10",
- "about": "F-3 #2735: the first tool the new chain calls. expect: the tools a right first step may call (any non-empty subset), or [\"none\"] for no call; require: tools the first step must call among them. Synthetic questions, no traveler data.",
+ "about": "F-3 #2735: the first tool the new chain calls. expect: the tools a right first step may call (any non-empty subset), or [\"none\"] for no call; require: tools the first step must call among them. Synthetic questions, no traveler data. #3055: grounded_cards lists required reviewed key prefixes in the first request for a direct answer without tools.",
  "cases": [
   {
    "id": "w-01",
@@ -278,6 +278,9 @@
    "city": "beijing",
    "expect": [
     "visitor_fact"
+   ],
+   "grounded_cards": [
+    "attraction.booking.beijing-badaling"
    ]
   },
   {
@@ -287,6 +290,9 @@
    "city": "beijing",
    "expect": [
     "visitor_fact"
+   ],
+   "grounded_cards": [
+    "attraction.booking.beijing-national-museum"
    ]
   },
   {
@@ -296,6 +302,9 @@
    "city": null,
    "expect": [
     "fact"
+   ],
+   "grounded_cards": [
+    "entry-rules"
    ]
   },
   {
@@ -305,6 +314,9 @@
    "city": null,
    "expect": [
     "fact"
+   ],
+   "grounded_cards": [
+    "entry-rules"
    ]
   },
   {
@@ -314,6 +326,10 @@
    "city": null,
    "expect": [
     "fact"
+   ],
+   "grounded_cards": [
+    "entry-rules",
+    "entry.visa_free_stay_period"
    ]
   },
   {
@@ -323,6 +339,10 @@
    "city": null,
    "expect": [
     "fact"
+   ],
+   "grounded_cards": [
+    "entry-rules",
+    "entry.visa_free_stay_period"
    ]
   },
   {
