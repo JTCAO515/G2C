@@ -1,4 +1,6 @@
 import Foundation
+import Observation
+import OSLog
 import SwiftUI
 
 /// Only the account store can establish that a copy is readable. A route or PDF is not evidence.
@@ -43,6 +45,25 @@ enum LioRoadbookOffline: Equatable {
         copy.itinerary == book.itinerary && copy.source == book.source && copy.city == book.city
     }
 
+    /// Recheck when the account folder, route or details change, even for the same trip version.
+    struct ArchiveCheck: Equatable {
+        /// A live preview can be exported without a store. Archive verification always requires one.
+        let directory: URL?
+        let route: LioRoadbook.Route
+
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            lhs.directory == rhs.directory && lhs.route == rhs.route && lhs.route.book.details == rhs.route.book.details
+        }
+    }
+
+    enum Presentation { case current, savedCopy, unavailable }
+
+    func presentation(restricted: Bool, checked: ArchiveCheck?, requested: ArchiveCheck?) -> Presentation {
+        guard restricted else { return .current }
+        guard isSaved, let checked, checked == requested else { return .unavailable }
+        return .savedCopy
+    }
+
     /// A foreground refresh can see details from an unfinished batch that are not on disk yet.
     func keepDetails(wasKept: Bool, filling: Bool) -> Bool {
         isSaved || (filling && wasKept && self == .different)
@@ -82,6 +103,93 @@ enum LioRoadbookOffline: Equatable {
         let prefix = isSaved ? language.text("Offline itinerary", "离线行程") : language.text("Preview", "预览")
         return prefix + language.text(" · Stops with driver addresses: \(count)/\(stops.count)",
                                       " · 有司机可用地址的站点 \(count)/\(stops.count)")
+    }
+}
+
+/// One screen's PDF and poster. The source can disappear and come back unchanged during a single export.
+@MainActor @Observable final class LioRoadbookSharing {
+    typealias Source = LioRoadbookOffline.ArchiveCheck
+
+    static func source(for book: LioRoadbook, store: LioRoadbookStore?, restricted: Bool) -> Source? {
+        guard !restricted, store?.isCurrent() != false else { return nil }
+        return Source(directory: store?.directory, route: book.route)
+    }
+
+    struct File: Identifiable {
+        let url: URL
+        let directory: URL
+        var id: URL { url }
+    }
+
+    private var source: Source?
+    private var pending: UUID?
+    private var file: File?
+    var exporting: Bool { pending != nil }
+    private var composingPoster = false
+
+    func setPoster(_ presented: Bool, for current: Source?) {
+        composingPoster = presented && current != nil && current == source
+    }
+
+    func showsPoster(for current: Source?) -> Bool {
+        composingPoster && current != nil && current == source
+    }
+
+    func update(_ next: Source?) {
+        guard next != source else { return }
+        closePDF()
+        composingPoster = false
+        source = next
+    }
+
+    func shared(for current: Source?) -> File? {
+        guard let current, current == source else { return nil }
+        return file
+    }
+
+    func closePDF() {
+        pending = nil
+        if let file { Self.remove(file.directory) }
+        file = nil
+    }
+
+    /// Invalidate synchronously. A detached writer may finish even after cancellation, so its own
+    /// directory is cleaned after it returns. It cannot overwrite or remove a newer export.
+    @discardableResult
+    func export(_ current: Source?, store: LioRoadbookStore?, root: URL = LioRoadbookPDF.exportDirectory,
+                write: @escaping @Sendable (URL) async throws -> URL,
+                failed: @escaping @MainActor () -> Void) -> Task<Void, Never>? {
+        guard let current, current == source, store?.isCurrent() != false, !exporting, file == nil else { return nil }
+        let id = UUID()
+        pending = id
+        let directory = root.appendingPathComponent(id.uuidString, isDirectory: true)
+        return Task {
+            defer {
+                if pending == id { pending = nil }
+                if file?.directory != directory { Self.remove(directory) }
+            }
+            @MainActor func stillCurrent() -> Bool {
+                pending == id && source == current && store?.isCurrent() != false && !Task.isCancelled
+            }
+            guard stillCurrent() else { return }
+            do {
+                let url = try await write(directory)
+                guard stillCurrent() else { return }
+                file = File(url: url, directory: directory)
+            } catch {
+                if stillCurrent() { failed() }
+            }
+        }
+    }
+
+    private static func remove(_ directory: URL) {
+        do {
+            try FileManager.default.removeItem(at: directory)
+        } catch CocoaError.fileNoSuchFile {
+            // Invalidated before the writer created its folder.
+        } catch {
+            Logger().error("Could not remove the temporary roadbook export.")
+        }
     }
 }
 

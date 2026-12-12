@@ -117,3 +117,163 @@ import Testing
     }
     #endif
 }
+
+extension LioRoadbookOfflineTests {
+    @Test func onlyAVerifiedMatchingCopyCanBeReadAfterWithdrawal() throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioRoadbookStore(directory: directory)
+        let check = LioRoadbookOffline.ArchiveCheck(directory: directory, route: book.route)
+        for status in [LioRoadbookOffline.preview, .missing, .unreadable, .different] {
+            #expect(status.presentation(restricted: false, checked: nil, requested: nil) == .current)
+            #expect(status.presentation(restricted: true, checked: check, requested: check) == .unavailable)
+        }
+        let keptAt = Date(timeIntervalSince1970: 1_800_123_456)
+        try store.save(book.kept(at: keptAt))
+        let status = LioRoadbookOffline.read(book, store: store)
+        #expect(status == .saved(keptAt))
+        #expect(status.presentation(restricted: true, checked: nil, requested: check) == .unavailable)
+        #expect(status.presentation(restricted: true, checked: check, requested: check) == .savedCopy)
+        // The app went into the background. A return must establish that the copy is still current.
+        #expect(status.presentation(restricted: true, checked: check, requested: nil) == .unavailable)
+        let other = LioRoadbookOffline.ArchiveCheck(directory: directory.appendingPathComponent("other"), route: book.route)
+        #expect(status.presentation(restricted: true, checked: check, requested: other) == .unavailable)
+        let changed = LioRoadbookTests.roadbook(LioRoadbookTests.itinerary(stopsPerDay: 1))
+        try store.save(changed)
+        let reread = LioRoadbookOffline.read(book, store: store)
+        #expect(reread.presentation(restricted: true, checked: check, requested: check) == .unavailable)
+        #expect(reread.presentation(restricted: false, checked: nil, requested: nil) == .current)
+        #expect(store.load().first?.route == changed.route)
+    }
+
+    @Test func matchingRouteWithDifferentDetailsCannotReuseTheSavedResult() throws {
+        let book = LioRoadbookTests.roadbook(LioRoadbookTests.itinerary(stopsPerDay: 3))
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioRoadbookStore(directory: directory)
+        try store.save(book)
+        let detail = try #require(try LioRoadbookWire.read(Data(LioRoadbookDetailTests.reply.utf8),
+            asked: LioRoadbookDetailTests.places.map(\.id))["d1s2"]?.detail)
+        let filled = book.with(details: ["d1s2": detail])
+        #expect(filled.route == book.route && filled.details != book.details)
+        let before = LioRoadbookOffline.ArchiveCheck(directory: directory, route: book.route)
+        let after = LioRoadbookOffline.ArchiveCheck(directory: directory, route: filled.route)
+        let saved = LioRoadbookOffline.read(book, store: store)
+        #expect(saved.presentation(restricted: true, checked: before, requested: after) == .unavailable)
+        let mismatch = LioRoadbookOffline.read(filled, store: store)
+        #expect(mismatch.presentation(restricted: true, checked: after, requested: after) == .unavailable)
+        try store.save(filled)
+        let restored = LioRoadbookOffline.read(filled, store: store)
+        #expect(restored.presentation(restricted: true, checked: after, requested: after) == .savedCopy)
+        #expect(store.load().first?.details == filled.details)
+    }
+}
+
+// #1723: suspend the writer, change what the screen may show, then deliver the old PDF.
+extension LioRoadbookOfflineTests {
+    private final class Session { var current = true }
+    enum Change: CaseIterable { case denied, withdrawn, restored, retired, account, trip, details, closed }
+
+    @Test(arguments: Change.allCases, [false, true])
+    func aLateExportCannotOpenSharing(_ change: Change, _ kept: Bool) async throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let session = Session()
+        let store = LioRoadbookStore(directory: directory.appendingPathComponent("books"), isCurrent: { session.current })
+        let root = directory.appendingPathComponent("exports")
+        let plan = LioPlanSummary(tripID: "trip-j-1", tripVersion: 1, source: .chat, startDate: nil, itinerary: book.itinerary)
+        let original = LioRoadbook(savedPlan: plan)
+        if kept { try store.save(original) }
+        let sharing = LioRoadbookSharing()
+        let source = try #require(LioRoadbookSharing.source(for: original, store: store, restricted: false))
+        sharing.update(source)
+        let began = AsyncStream<Void>.makeStream(), finish = AsyncStream<Void>.makeStream()
+        let pending = sharing.export(source, store: store, root: root) { folder in
+            began.continuation.finish()
+            for await _ in finish.stream {}
+            // Even a writer ignoring cancellation returns a file.
+            return try LioRoadbookPDF.write(original, language: .chinese, to: folder)
+        } failed: { Issue.record("A retired export must not report a new failure") }
+        let task = try #require(pending)
+        for await _ in began.stream {}
+        #expect(sharing.exporting && sharing.shared(for: source) == nil)
+        var next: LioRoadbookSharing.Source? = source
+        switch change {
+        case .denied, .withdrawn, .restored:
+            let restricted = original.isWithdrawn(change == .withdrawn ? [plan.tripID] : [],
+                                                  journeyAccessRefused: change != .withdrawn)
+            next = LioRoadbookSharing.source(for: original, store: store, restricted: restricted)
+            #expect(next == nil)
+            sharing.update(next)
+            if change == .restored { next = source }
+        case .retired:
+            session.current = false // No redraw: the completion must check the captured account itself.
+        case .account:
+            next = .init(directory: directory.appendingPathComponent("other"), route: original.route)
+        case .trip:
+            next = .init(directory: store.directory, route: book.route)
+        case .details:
+            let detail = LioRoadbookDetail(poiID: "fixture", content: [:], metro: [], restaurants: [])
+            next = .init(directory: store.directory, route: original.with(details: ["d1s0": detail]).route)
+        case .closed:
+            sharing.closePDF()
+        }
+        sharing.update(next)
+        finish.continuation.finish()
+        await task.value
+        #expect(!sharing.exporting && sharing.shared(for: next) == nil && sharing.shared(for: source) == nil)
+        #expect(try FileManager.default.contentsOfDirectory(atPath: root.path).isEmpty)
+        session.current = true
+        #expect(store.load().map(\.route) == (kept ? [original.route] : []))
+    }
+
+    @Test func aNewOfflineExportSurvivesThePreviousCompletionAndCleansOnlyItsOwnFile() async throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioRoadbookStore(directory: directory.appendingPathComponent("books"))
+        try store.save(book)
+        let root = directory.appendingPathComponent("exports")
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        let sibling = root.appendingPathComponent("unrelated.pdf")
+        try Data("untouched".utf8).write(to: sibling)
+        let sharing = LioRoadbookSharing()
+        let source = try #require(LioRoadbookSharing.source(for: book, store: store, restricted: false))
+        let original = book
+        sharing.update(source)
+        let began = AsyncStream<Void>.makeStream(), finish = AsyncStream<Void>.makeStream()
+        let old = sharing.export(source, store: store, root: root) { folder in
+            began.continuation.finish()
+            for await _ in finish.stream {}
+            return try LioRoadbookPDF.write(original, language: .english, to: folder)
+        } failed: { Issue.record("Stale failure") }
+        let task = try #require(old)
+        for await _ in began.stream {}
+        sharing.update(nil)
+        sharing.update(source)
+        let current = sharing.export(source, store: store, root: root) { folder in
+            try LioRoadbookPDF.write(original, language: .english, to: folder)
+        } failed: { Issue.record("Offline export failed") }
+        await current?.value
+        finish.continuation.finish()
+        await task.value
+        let file = try #require(sharing.shared(for: source))
+        #expect(try Data(contentsOf: file.url).starts(with: Data("%PDF".utf8)))
+        #expect(sharing.shared(for: nil) == nil)
+        sharing.closePDF()
+        #expect(try FileManager.default.contentsOfDirectory(atPath: root.path) == ["unrelated.pdf"])
+        #expect(try Data(contentsOf: sibling) == Data("untouched".utf8))
+        #expect(store.load().first?.route == book.route)
+    }
+
+    @Test func thePosterClosesOnRestrictionAndNeverReopensItself() throws {
+        let sharing = LioRoadbookSharing()
+        let source = try #require(LioRoadbookSharing.source(for: book, store: nil, restricted: false))
+        sharing.update(source)
+        sharing.setPoster(true, for: source)
+        #expect(sharing.showsPoster(for: source))
+        #expect(!sharing.showsPoster(for: nil))
+        sharing.update(nil)
+        sharing.setPoster(true, for: source)
+        sharing.update(source)
+        #expect(!sharing.showsPoster(for: source))
+        sharing.setPoster(true, for: source)
+        sharing.update(.init(directory: directory, route: book.route))
+        #expect(!sharing.showsPoster(for: source))
+    }
+}
