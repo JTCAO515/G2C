@@ -114,7 +114,8 @@ export async function tick(opts: { questionId?: string; matrixId?: string; force
     const roundsSoFar = await counter('rounds');
     await runTests(settings).catch((error) => report.errors.push(`harness 实测准备失败：${String((error as Error).message ?? error)}`));
     const pool = await one<{ n: number }>(`select count(*)::int as n from questions where source = 'generated' and status = 'active'`);
-    if (!opts.questionId && ((pool?.n ?? 0) < settings.generatedPoolTarget / 4 || (roundsSoFar > 0 && roundsSoFar % settings.generateEvery === 0))) {
+    // A pool target of 0 turns question writing off (JT 2026-12-12: the 204 written questions were never answered).
+    if (!opts.questionId && settings.generatedPoolTarget > 0 && ((pool?.n ?? 0) < settings.generatedPoolTarget / 4 || (roundsSoFar > 0 && roundsSoFar % settings.generateEvery === 0))) {
       try {
         report.generated = await generateQuestions(settings, 5, true);
       } catch (error) {
