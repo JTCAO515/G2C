@@ -10,7 +10,8 @@ POSITIVE = {
     'list': {
         'zh': ['你记得我什么', '你都记得我什么？', '你记住了我哪些偏好', '我的记忆里有什么', '看看我的偏好', '你保存了我什么偏好吗',
                '你知道我哪些事', '列出我的记忆', '告诉我你记住的偏好', '你存了我什么', 'Lio，你记得我什么？', '我的偏好有哪些',
-               '你还记得我哪些东西', '查看我的记忆', '你记住了我什么', '说说你保存的偏好'],
+               '你还记得我哪些东西', '查看我的记忆', '你记住了我什么', '说说你保存的偏好',
+               '你记得我哪些情况？', '你还记得我的哪些情况呢？', 'Lio，你记得关于我的什么情况？'],
         'en': ['What do you remember about me?', 'what have you saved about me', 'What is in my memory?',
                'show me my saved preferences', 'which preferences do you have about me', 'do you remember anything about me?',
                'Lio, what do you know about me?', 'what did you save about me?', "what's in my memory", 'list my preferences',
@@ -65,6 +66,7 @@ POSITIVE = {
 
 # Same words, not a command: left to the ordinary path.
 NEGATIVE = [
+    '你记得我哪些情况下需要签证吗？', '你记得我哪些情况？顺便推荐一家餐厅。', '你记得同行人的哪些情况？',
     # #2800 second review: only a body the store could hold is taken (whitelist); everything else goes the ordinary way.
     '记住我们是素食者 晚饭去哪', '记住我们是素食者　晚饭去哪', '记住我们是素食者晚饭去哪', '记住我们是素食者 晚饭吃啥',
     '记住我喜欢慢节奏、排个明天的行程', '记住我喜欢慢节奏、明天去长城', '记住我喜欢慢节奏并且改一下明天', '记住我喜欢慢节奏 做个三天行程',

@@ -109,6 +109,17 @@ def test_list_says_nothing_saved_memory_off_or_unreadable():
     assert state.text == REPLIES[('list', 'unreadable')]['zh']
 
 
+@pytest.mark.parametrize('granted, outcome', [(False, 'not_granted'), (None, 'unreadable')])
+def test_p5_without_confirmed_consent_does_not_read_or_claim_saved_items(granted, outcome):
+    consent = dict(ON, CJ_LIO_MEMORY_CONSENT_REQUIRED='1')
+    memory = Run()
+    with patch.object(memory, 'messages', wraps=memory.messages) as read:
+        status, state, tools, extraction, _ = run('你记得我哪些情况？', consent, extraction=Extraction(granted=granted), run=memory)
+    read.assert_not_called()
+    assert status == 'completed' and tools.inputs is None and extraction.calls == []
+    assert state.text == REPLIES[('list', outcome)]['zh']
+
+
 def test_remember_says_what_the_extraction_really_came_to_and_publishes_after_completion():
     status, state, tools, extraction, _ = run('记住我喜欢慢节奏', ON)
     assert status == 'completed' and tools.inputs is None
