@@ -39,6 +39,7 @@ class Message:
     def __init__(self, mid, conversation, sequence, taken, *, scope=A, generation='g', run=None):
         self.scope, self.mid, self.conversation, self.generation = scope, mid, conversation, generation
         self.sequence, self.taken, self.run = sequence, taken, run or 'run-' + mid
+        self.raw = None
         self.sha = sha256(mid.encode()).hexdigest()
 
     def ref(self):
@@ -100,6 +101,10 @@ class AccountDb:
             scope, digest = params['scope'], params['digest']
             return [(any(s == scope and status in ('disabled', 'withdrawn') for (s, _), status in self.items.items())
                      or any(s == scope for s, _ in self.actions) or any(d == digest for d, _ in self.fenced),)]
+        if sql.startswith('SELECT message_id,conversation_id,input_sha256,raw_input FROM cj_message_receipt'):
+            messages = self.conversation(*params[:4]) if 'sequence<%s' in sql else self.messages
+            return [(x.mid, x.conversation, x.sha, x.raw) for x in messages
+                    if x.scope == params[0] and x.mid in params[-1] and x.raw is not None]
         if sql == m._RECORDS:
             scope, run = params[:2]
             runs = {x.mid: x.run for x in self.messages if x.scope == scope}
