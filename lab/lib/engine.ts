@@ -7,7 +7,7 @@ import { CONVERSATION_RUBRIC, formatStats, promptForbids, runConversationChecks,
 import type { Depth } from './providers';
 import { callLimit, LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, TARGETED_MAX_TOKENS, TICK_BUDGET_MS, type Settings } from './config';
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
-import { automaticSeats, dailyWindow, roundPlan } from './daily-rounds';
+import { automaticSeats, dailyWindow, roundPlan, ScheduleChanged, startScheduledRound } from './daily-rounds';
 import { requestHarnessReport, runTests } from './harness';
 import { injectionApplies, injectionAppliesAtTurn, withInjection, type Injection } from './harness-change';
 import { isTargetedMaxRule } from './targeted-max.ts';
@@ -83,14 +83,14 @@ export type TickReport = { rounds: string[]; generated: number; evolved: string 
 
 export async function tick(opts: { questionId?: string; matrixId?: string; force?: boolean; budgetMs?: number } = {}): Promise<TickReport> {
   const report: TickReport = { rounds: [], generated: 0, evolved: null, errors: [] };
-  const settings = await getSettings();
-  if (settings.paused && !opts.force) return { ...report, skipped: '已暂停' };
   const budget = opts.budgetMs ?? TICK_BUDGET_MS;
   // The lease outlives the function limit, so a slow tick is never joined by the next cron call.
   if (!(await acquire(RUN_LIMIT_MS + 30_000))) return { ...report, skipped: '上一轮还在跑' };
   const started = Date.now();
   let working = false;
   try {
+    const settings = await getSettings();
+    if (settings.paused && (!opts.force || (!opts.questionId && !opts.matrixId))) return { ...report, skipped: '已暂停' };
     let roundsAllowed = 1;
     let day: string | undefined;
     if (!opts.questionId && !opts.matrixId) {
@@ -115,34 +115,56 @@ export async function tick(opts: { questionId?: string; matrixId?: string; force
     }
     const roundsSoFar = await counter('rounds');
     await runTests(settings).catch((error) => report.errors.push(`harness 实测准备失败：${String((error as Error).message ?? error)}`));
-    const pool = await one<{ n: number }>(`select count(*)::int as n from questions where source = 'generated' and status = 'active'`);
-    // A pool target of 0 turns question writing off (JT 2026-12-12: the 204 written questions were never answered).
-    if (!opts.questionId && settings.generatedPoolTarget > 0 && ((pool?.n ?? 0) < settings.generatedPoolTarget / 4 || (roundsSoFar > 0 && roundsSoFar % settings.generateEvery === 0))) {
-      try {
-        report.generated = await generateQuestions(settings, 5, true);
-      } catch (error) {
-        report.errors.push(`出题失败：${String((error as Error).message ?? error)}`);
-      }
-    }
     let first = true;
     // Start another round only while at least half the budget is left; a round takes up to a minute or two.
     while (first || (report.rounds.length < roundsAllowed && Date.now() - started < budget / 2)) {
       let roundsLeft: number | undefined;
       if (day) {
         const current = await dailyWindow();
-        if (current.day !== day || current.used >= settings.dailyRounds) break;
-        if (!opts.force) roundsLeft = settings.dailyRounds - current.used;
+        const plan = roundPlan(current, settings.dailyRounds);
+        if (current.day !== day || !plan.remaining) break;
+        if (!opts.force) roundsLeft = plan.remaining;
       }
-      const question = await pickQuestion(first ? opts.questionId : undefined);
-      first = false;
+      let question = await pickQuestion(first ? opts.questionId : undefined);
+      if (roundsLeft && question) {
+        const remaining = callLimit(PRODUCTION_MODEL, settings) - ((await callsToday()).get(PRODUCTION_MODEL) ?? 0);
+        if (question.turns.length > remaining) {
+          question = await one<Question>(
+            `${QUESTION_EVIDENCE} select * from mode_questions where status = 'active' and jsonb_array_length(turns) <= $2
+             order by (priority > 0 and runs = 0) desc, runs, created_at, id limit 1`, [roundMode(), remaining]);
+          if (!question) {
+            report.skipped = 'DeepSeek 今日剩余调用不足以完成任何可用题目';
+            break;
+          }
+        }
+      }
       if (!question) break;
       try {
-        report.rounds.push(await runRound(question, settings, roundsLeft));
+        report.rounds.push(await runRound(question, settings, day, roundsLeft));
       } catch (error) {
+        if (error instanceof ScheduleChanged) {
+          report.skipped = error.message;
+          break;
+        }
         report.errors.push(`第 ${report.rounds.length + 1} 轮失败：${String((error as Error).message ?? error)}`);
         break;
       }
       const n = await counter('rounds', 1);
+      if (day) {
+        const current = await getSettings();
+        if (current.paused || current.dailyRounds !== settings.dailyRounds) break;
+      }
+      if (first && day && settings.generatedPoolTarget > 0) {
+        const pool = await one<{ n: number }>(`select count(*)::int as n from questions where source = 'generated' and status = 'active'`);
+        if ((pool?.n ?? 0) < settings.generatedPoolTarget / 4 || (roundsSoFar > 0 && roundsSoFar % settings.generateEvery === 0)) {
+          try {
+            report.generated = await generateQuestions(settings, 5, true);
+          } catch (error) {
+            report.errors.push(`出题失败：${String((error as Error).message ?? error)}`);
+          }
+        }
+      }
+      first = false;
       // Stop harness tests that reached their round count, and start queued ones, between rounds.
       await runTests(settings).catch((error) => report.errors.push(`harness 实测记账失败：${String((error as Error).message ?? error)}`));
       if (n % settings.evolveEvery === 0) {
@@ -357,7 +379,7 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
 
 type JudgeAnswer = { label: string; verdict?: string; reason?: string; quote?: string; fact_issue?: string } & Record<string, unknown>;
 
-export async function runRound(question: Question, settings: Settings, roundsLeft?: number): Promise<string> {
+export async function runRound(question: Question, settings: Settings, day?: string, roundsLeft?: number): Promise<string> {
   // The production group plays every round: the live Lio, its prompt variants, and the harness experiments whose
   // target question or injection trigger matches this question. A model without a key, at its daily call limit, or
   // paused after repeated failures sits out instead of taking a seat only to fail.
@@ -392,7 +414,7 @@ export async function runRound(question: Question, settings: Settings, roundsLef
   }
   const judges = comparisonJury ?? pickJudges({ ...settings, judges: eligibleJudges });
   if (!judges.length) throw new Error('没有能用的评委（检查 Claude 和 GPT 的密钥、余额和每日上限）');
-  return playEvaluationRound(question, settings, contestants, judges, newId('r'));
+  return playEvaluationRound(question, settings, contestants, judges, newId('r'), undefined, day);
 }
 
 async function runMatrixRound(plan: Matrix, settings: Settings): Promise<{ round: string } | { message: string }> {
@@ -471,9 +493,10 @@ async function runMatrixRound(plan: Matrix, settings: Settings): Promise<{ round
 }
 
 async function playEvaluationRound(
-  question: Question, settings: Settings, contestants: Contestant[], judges: string[], roundId: string, matrix?: Matrix,
+  question: Question, settings: Settings, contestants: Contestant[], judges: string[], roundId: string, matrix?: Matrix, day?: string,
 ) {
-  await q(`insert into rounds (id, question_id, status, data_mode) values ($1, $2, $3, $4)`,
+  if (day) await startScheduledRound(roundId, question.id, roundMode(), day, settings.dailyRounds);
+  else await q(`insert into rounds (id, question_id, status, data_mode) values ($1, $2, $3, $4)`,
     [roundId, question.id, matrix ? 'matrix_running' : 'running', roundMode()]);
   await publishWork('answering', contestants.map((contestant) => contestant.model), roundId);
   const labels = shuffle(LABELS.slice(0, contestants.length));

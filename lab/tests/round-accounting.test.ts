@@ -23,7 +23,9 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
   // The application SQL and schema run unchanged. Bind its connection to this in-memory database even if the shell
   // running the test has a DATABASE_URL. Refuse every outgoing request, including during the real-mode readback.
   let loseReceipt = false;
+  let beforeQuery: ((sql: string) => Promise<void>) | undefined;
   Object.assign(globalThis, { __labRunner: Promise.resolve(async (sql: string, params = []) => {
+    await beforeQuery?.(sql);
     if (loseReceipt && sql.startsWith('update usage set failures')) throw new Error('simulated accounting interruption');
     return (await pg.query(sql, params)).rows;
   }) });
@@ -94,6 +96,73 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         const rows = await q(scoreRows(true, true), ['fake', '', '', 10, 0]);
         assert.deepEqual(rows.map(row => row.round_id), ['today-0']);
         assert.deepEqual(rows[0].judge_models, [...settings.judges].sort());
+      } finally {
+        await q('rollback');
+      }
+    });
+
+    await t.test('a queued tick cannot borrow its previous limit after a refresh or open a round after pause', async () => {
+      const { dailyWindow, refreshToday } = await import('../lib/daily-rounds.ts');
+      const { CLEAR_FAILURES_KEY } = await import('../lib/db.ts');
+      const { tick } = await import('../lib/engine.ts');
+      await q('begin');
+      try {
+        await q("update settings set value = to_jsonb((now() - interval '2 days')::text) where key = $1", [CLEAR_FAILURES_KEY]);
+        await saveSettings({ dailyRounds: 200, generatedPoolTarget: 0 });
+        const { day } = await dailyWindow();
+        await q(`insert into rounds (id, question_id, status, data_mode, created_at)
+          select 'old-' || seq, 'previous', 'done', 'fake', $1::date::timestamp at time zone 'Asia/Shanghai'
+          from generate_series(1, 200) seq`, [day]);
+        beforeQuery = async sql => {
+          if (!sql.startsWith('insert into settings (key, value) values ($1, to_jsonb(0')) return;
+          beforeQuery = undefined;
+          await saveSettings({ dailyRounds: 1 });
+          assert.equal(await refreshToday(day, 1), 'done');
+        };
+        const result = await tick();
+        assert.deepEqual(result.errors, []);
+        assert.equal(result.rounds.length, 1);
+        assert.equal((await dailyWindow()).used, 1);
+        await saveSettings({ dailyRounds: 200 });
+        assert.match((await tick()).skipped ?? '', /用完/);
+      } finally {
+        beforeQuery = undefined;
+        await q('rollback');
+      }
+      for (const change of [{ paused: true }, { dailyRounds: 0 }]) {
+        await q('begin');
+        try {
+          await saveSettings({ dailyRounds: 200, generatedPoolTarget: 0 });
+          beforeQuery = async sql => {
+            if (!sql.includes('insert into rounds')) return;
+            beforeQuery = undefined;
+            await saveSettings(change);
+          };
+          assert.match((await tick()).skipped ?? '', /停止开轮/);
+          assert.equal((await dailyWindow()).started, 0);
+          assert.equal((await q('select * from usage')).length, 0);
+        } finally {
+          beforeQuery = undefined;
+          await q('rollback');
+        }
+      }
+    });
+
+    await t.test('use the last DeepSeek seat on an affordable question and never generate on a stalled queue', async () => {
+      const { tick } = await import('../lib/engine.ts');
+      await q('begin');
+      try {
+        await saveSettings({ dailyRounds: 100, dailyCallLimit: 10, liveCallLimit: 10, generatedPoolTarget: 10 });
+        await q(`insert into usage (day, model, calls) values ((now() at time zone 'Asia/Shanghai')::date, $1, 9)`, [PRODUCTION_MODEL]);
+        await q(`insert into questions (id, source, author, locale, scenario, turns, priority, created_at) values
+          ('long-first','manual','JT','en','practical','["first","second"]',1,'2020-01-01'),
+          ('short-next','manual','JT','en','practical','["hello"]',1,'2020-01-02')`);
+        const result = await tick({ budgetMs: 0 });
+        assert.deepEqual(result.errors, []);
+        assert.equal((await one('select question_id from rounds where id = $1', result.rounds))?.question_id, 'short-next');
+        const usage = await q('select model,calls from usage order by model');
+        assert.match((await tick({ force: false })).skipped ?? '', /调用不足|下次放出|用完/);
+        assert.deepEqual(await q('select model,calls from usage order by model'), usage);
       } finally {
         await q('rollback');
       }

@@ -136,7 +136,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         </div>
         <div className="small">
           全天开跑 {window.started} 轮，已完成 {window.completed} 轮。{window.refreshed && `${clockLabel(window.start)} 刷新后已用 ${window.used} 轮。`}
-          自动额度剩余 <b>{plan.remaining} / {settings.dailyRounds} 轮</b>，按剩余时段分配。各型号调用上限另计。
+          自动额度剩余 <b>{plan.remaining} / {plan.limit} 轮</b>，按剩余时段分配。各型号调用上限另计。
         </div>
         <div className="daily-models">
           <div><span>当前双评 · 现役均分</span><b>{fmt(currentPanel?.mean, 1)} · {currentPanel?.rounds ?? 0} 轮</b></div>
