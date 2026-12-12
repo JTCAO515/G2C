@@ -169,6 +169,7 @@ struct LioPrivacyView: View {
     @State private var couldNotSave = false
     @State private var couldNotSaveMemory = false
     @Environment(\.lioConsentSessionIsCurrent) private var sessionIsCurrent
+    @Environment(\.lioChatReviewConsent) private var chatReview
 
     var body: some View {
         List {
@@ -195,6 +196,7 @@ struct LioPrivacyView: View {
             }
             .lioRow()
             if LioMemoryConsentFeature.enabledInBuild { memorySection }
+            if let chatReview { LioChatReviewSection(language: language, consent: chatReview) }
         }
         .lioPage()
         .navigationTitle(LioConsentCopy.privacyTitle(language))

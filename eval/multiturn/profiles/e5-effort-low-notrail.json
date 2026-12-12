@@ -1,0 +1,7 @@
+{
+ "id": "e5-effort-low-notrail",
+ "extends": "hk-live",
+ "description": "E-5 #2650：与 e5-effort-low 相同，另在评测进程内打开 CJ_LIO_NO_TRAILING_QUESTION，用于改前改后对比。",
+ "thinking_effort": "low",
+ "env": {"CJ_LIO_NO_TRAILING_QUESTION": "1"}
+}

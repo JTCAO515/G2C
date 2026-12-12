@@ -699,7 +699,9 @@ def group_lio_projection():
             or script('backend/cj_api/tests/lio_ordinary_unsettled_pg.py')
             or script('backend/cj_api/tests/lio_harness_pg.py')
             or script('backend/cj_api/tests/lio_readonly_daily_activity_pg.py')
-            or script('backend/cj_api/tests/lio_harness_state_pg.py'))
+            or script('backend/cj_api/tests/lio_harness_state_pg.py')
+            # #3019: pool accounts keep no Memory (CJ_SIGNIN_POOL_MEMORY_OFF), real worker and API.
+            or script('backend/cj_api/tests/signin_pool_memory_pg.py'))
 
 
 GROUPS.update(lio_projection=group_lio_projection)
@@ -922,6 +924,24 @@ def group_lio_memory_consent():
 GROUPS.update(lio_memory_consent=group_lio_memory_consent)
 
 
+def group_lio_chat_review_consent():
+    # #2790: the account's append-only chat review consent record and the export's read on restricted PG.
+    return _fresh_runtime_check('lio_chat_review_consent',55897,'cj2790_consent',
+        f'/tmp/cj2790-consent-{os.getpid()}','backend/cj_api/tests/lio_chat_review_consent_pg.py')
+
+
+GROUPS.update(lio_chat_review_consent=group_lio_chat_review_consent)
+
+
+def group_chat_review_withdraw():
+    # #2806: ops-only withdrawal (emailed request) of the chat-review consent: dry run, one appended row, read-backs.
+    return _fresh_runtime_check('chat_review_withdraw',55898,'cj2806_withdraw',
+        f'/tmp/cj2806-withdraw-{os.getpid()}','backend/cj_api/tests/chat_review_withdraw_pg.py')
+
+
+GROUPS.update(chat_review_withdraw=group_chat_review_withdraw)
+
+
 def group_trip_autosave():
     # #1994 (ADR-0012): item origin, tombstones, Lio write comparison and undo window on restricted PG.
     return _fresh_runtime_check('trip_autosave',55888,'cj1994_autosave',
@@ -1005,12 +1025,40 @@ GROUPS.update(signin_admin_actions=group_signin_admin_actions)
 
 
 def group_memory_sensitive_count():
-    # #2067: HK read-only count of health/religion memory items (counts only, READ ONLY, refuses an RLS-hidden role).
+    # #2067: HK read-only count of health/religion memory items (counts only, READ ONLY, refuses an RLS-hidden role);
+    # #3019: the same script then runs signin_pool_memory_count_pg.py (s-signin-hk.py pool-memory's counts).
     return _fresh_runtime_check('memory_sensitive_count',55891,'cj2067_count',
         f'/tmp/cj2067-count-{os.getpid()}','backend/cj_api/tests/memory_sensitive_count_pg.py')
 
 
 GROUPS.update(memory_sensitive_count=group_memory_sensitive_count)
+
+
+def group_memory_r1a_readback():
+    # #2665: R-1a read-only readback before 0071 (counts only, READ ONLY, refuses an RLS-hidden role).
+    return _fresh_runtime_check('memory_r1a_readback',55896,'cj2665_readback',
+        f'/tmp/cj2665-readback-{os.getpid()}','backend/cj_api/tests/memory_r1a_readback_pg.py')
+
+
+GROUPS.update(memory_r1a_readback=group_memory_r1a_readback)
+
+
+def group_memory_erasure_recover():
+    # #3029: the one-off recovery of the 5 stuck HK memory erasures (A select + B tool) with fault injection.
+    return _fresh_runtime_check('memory_erasure_recover',55897,'cj3029_recover',
+        f'/tmp/cj3029-recover-{os.getpid()}','backend/memory_withdrawal/tests/erasure_recover_pg.py')
+
+
+GROUPS.update(memory_erasure_recover=group_memory_erasure_recover)
+
+
+def group_memory_erasure_recover_s20():
+    # #3029, 12-11: the five HK erasures were made on S20 (registry ba8f35b1, inventory without signin-staff-audit).
+    return _fresh_runtime_check('memory_erasure_recover_s20',55898,'cj3029_recover_s20',
+        f'/tmp/cj3029-recover-s20-{os.getpid()}','backend/memory_withdrawal/tests/erasure_recover_s20_pg.py')
+
+
+GROUPS.update(memory_erasure_recover_s20=group_memory_erasure_recover_s20)
 
 
 def group_roadbook_cache():
@@ -1022,12 +1070,35 @@ def group_roadbook_cache():
 GROUPS.update(roadbook_cache=group_roadbook_cache)
 
 
+def group_lio_turn_trace():
+    # #2646: 0069 RUN trace: PgSink writes via LocalDatabase, RLS/column grants, read-only views, retention, erasure, down.
+    return _fresh_runtime_check('lio_turn_trace',55896,'cj2646_trace',
+        f'/tmp/cj2646-trace-{os.getpid()}','backend/trace/tests/trace_pg.py')
+
+
+GROUPS.update(lio_turn_trace=group_lio_turn_trace)
+
+
 def group_multiturn_local():
     """#2647: multi-turn regression executor against the local product chain, fixture model only."""
     return script('eval/multiturn/tests/local_chain_pg.py')
 
 
 GROUPS.update(multiturn_local=group_multiturn_local)
+
+
+def group_cleanup_complete_stable():
+    """#3031: a complete cleanup operation is final under registry drift; unfinished ones still latch."""
+    status = _fresh_runtime_check('cleanup_complete_stable', 55525, 'cj3031_stable',
+        f'/tmp/cj3031-stable-{os.getpid()}', 'backend/cleanup/tests/complete_stable_pg.py')
+    status |= _fresh_runtime_check('cleanup_complete_account', 55527, 'cj3031_account',
+        f'/tmp/cj3031-account-{os.getpid()}', 'backend/cj_api/tests/account_complete_drift_pg.py')
+    status |= _fresh_runtime_check('cleanup_complete_memory', 55529, 'cj3031_memory',
+        f'/tmp/cj3031-memory-{os.getpid()}', 'backend/memory_withdrawal/tests/erasure_complete_drift_pg.py')
+    return status
+
+
+GROUPS.update(cleanup_complete_stable=group_cleanup_complete_stable)
 
 
 # CI minutes per group: median of ci runs 45380910374, 45390074551 and 45418513962 on
@@ -1057,7 +1128,7 @@ MINUTES = {
     'message_source': 0.3, 'hk_cloud_rehearsal': 0.3, 'feasibility_runtime': 0.3,
     'background_limits': 0.3, 'runtime_fixture_boundary': 0.2, 'memory_payload': 0.2,
     'local_budget_exit': 0.2, 'domain_runners': 0.2, 'deploy_recovery': 0.2,
-    'background_jobs': 0.2, 'lio_chip': 0.8, 'lio_memory_consent': 0.4,
+    'background_jobs': 0.2, 'lio_chip': 0.8, 'lio_memory_consent': 0.4, 'lio_chat_review_consent': 0.4, 'chat_review_withdraw': 0.3,
     # #2360: not yet measured on CI; taken from the CI-measured siblings that run the same
     # harnesses (lio_exploration_rich_selection / _rich_selection_undo). Refresh from CI.
     'lio_rich_publication': 3.4, 'lio_rich_cards': 3.4, 'lio_rich_undo': 1.6,
@@ -1071,6 +1142,10 @@ MINUTES = {
     'signin_admin': 0.3,
     # #1883 user admin P3: estimate (a few second-long sleeps for the clock-raised floors). Refresh from CI.
     'signin_admin_actions': 0.3,
+    # #3029: local run 0.21 min (five accounts, one producer run, five answer runs). Refresh from CI.
+    'memory_erasure_recover': 0.4,
+    # #3029 S20 shape: the same five accounts, one dry run and one execute. Estimate. Refresh from CI.
+    'memory_erasure_recover_s20': 0.3,
 }
 DEFAULT_MINUTES = 0.1
 

@@ -30,6 +30,8 @@ from cj_cleanup.store import Store  # noqa: E402
 
 PREFIX = 'local:https://local.g2c.invalid:m4-synthetic-demo-'
 APPLE_AUD, GOOGLE_AUD = 'space.go2china.app', 'synthetic-ios-client.apps.googleusercontent.com'
+APPLE_WEB = 'space.go2china.demo-web'
+GOOGLE_WEB = '123456789012-abcdefghijklmnopqrstuvwx.apps.googleusercontent.com'
 KEY, OTHER = (rsa.generate_private_key(public_exponent=65537, key_size=2048) for _ in range(2))
 
 
@@ -75,8 +77,8 @@ def main(config):
     allowed = set()
     log = []
 
-    def service(admission='open', methods=('apple', 'google', 'email')):
-        conf = Configuration(methods, admission, frozenset(allowed), b'i' * 32, b'c' * 32, profiles)
+    def service(admission='open', methods=('apple', 'google', 'email'), provider_profiles=profiles):
+        conf = Configuration(methods, admission, frozenset(allowed), b'i' * 32, b'c' * 32, provider_profiles)
         return FormalSignin(conf, worker, mail, log=log.append)
 
     def pool(*suffixes):
@@ -148,6 +150,38 @@ def main(config):
     # 4. Google with the same verified Gmail-held email: never merged automatically; link code to that email.
     b = google(svc, 'g-2', email='trip@gmail.com')  # new account, verified gmail
     assert b != a
+
+    # Same provider/subject owns one account when explicitly signed for either registered client.
+    # An unchanged, native-only deployment must still reject both web clients.
+    dual = service(provider_profiles={
+        'apple': ProviderProfile('apple', APPLE_AUD, keys, web_audience=APPLE_WEB),
+        'google': ProviderProfile('google', GOOGLE_AUD, keys, web_audience=GOOGLE_WEB)})
+    assert denied(lambda: apple(svc, 'apple-1', aud=APPLE_WEB))
+    assert denied(lambda: google(svc, 'g-2', aud=GOOGLE_WEB, azp=GOOGLE_WEB))
+    assert apple(dual, 'apple-1', aud=APPLE_WEB) == a
+    assert google(dual, 'g-2', aud=GOOGLE_WEB, azp=GOOGLE_WEB) == b
+    assert google(dual, 'g-2', aud=GOOGLE_AUD, azp=GOOGLE_AUD) == b
+    n_web = dual.issue_nonce('google')
+    sign = lambda **kw: token('google', 'g-2', n_web['nonce'], **kw)
+    for bad in (sign(aud=GOOGLE_WEB, azp=GOOGLE_AUD), sign(aud=GOOGLE_AUD, azp=GOOGLE_WEB),
+                sign(aud=[GOOGLE_WEB], azp=GOOGLE_WEB), sign(aud=[GOOGLE_AUD,GOOGLE_WEB]),
+                sign(aud=APPLE_WEB), sign(aud=GOOGLE_WEB, iss='https://appleid.apple.com'),
+                sign(aud=GOOGLE_WEB, key=OTHER), sign(aud=GOOGLE_WEB, exp=-120),
+                token('google','g-2','x'*43,aud=GOOGLE_WEB)):
+        assert denied(dual.sign_in_token,'google',n_web['nonce_id'],n_web['nonce'],bad)
+    assert denied(lambda: apple(dual,'apple-1',aud=GOOGLE_WEB))
+    # Review of #2974: an Apple audience array, each provider given the other's native client, Google's web client
+    # without azp (accepted, as on the native client).
+    assert denied(lambda: apple(dual, 'apple-1', aud=[APPLE_WEB]))
+    assert denied(lambda: apple(dual, 'apple-1', aud=[APPLE_AUD, APPLE_WEB]))
+    assert denied(lambda: apple(dual, 'apple-1', aud=GOOGLE_AUD))
+    assert denied(lambda: google(dual, 'g-2', aud=APPLE_AUD))
+    assert google(dual, 'g-2', aud=GOOGLE_WEB) == b
+    good_web = sign(aud=GOOGLE_WEB, azp=GOOGLE_WEB)
+    assert dual.sign_in_token('google',n_web['nonce_id'],n_web['nonce'],good_web) == b
+    assert denied(dual.sign_in_token,'google',n_web['nonce_id'],n_web['nonce'],good_web)
+    print('PASS native and explicitly registered web clients resolve the same two owner accounts; '
+          'wrong/multiple audiences, crossed azp, forged/expired/wrong issuer/nonce and replay denied')
     try:
         apple(svc, 'apple-2', email='trip@gmail.com')
     except LinkRequired as link:
@@ -236,6 +270,35 @@ def main(config):
         assert conn.execute("SELECT count(*) FROM cj_signin_identity WHERE provider='apple' AND scope=%s",
                             (results[0],)).fetchone() == (1,)
     print('PASS concurrent first sign-in of one identity: exactly one account bound, no second pool account')
+
+    # 8b. ADR-0017 site-wide daily caps, counted by cj_signin_worker over the last 24 hours: at the account cap a new
+    # identity gets 503 and no pool row moves; at the mail cap no code row is written and nothing is sent.
+    pool('800000000001')  # section 8 bound the first eight; section 9 binds this one before the pool runs out
+    with owner() as conn:
+        opened = conn.execute("SELECT count(*) FROM cj_signin_pool WHERE bound_at > now()-interval '1 day'").fetchone()[0]
+        mailed = conn.execute("SELECT count(*) FROM cj_signin_challenge WHERE kind IN ('email_code','link_code') "
+                              "AND created_at > now()-interval '1 day'").fetchone()[0]
+        unbound = conn.execute("SELECT count(*) FROM cj_signin_pool WHERE state='unbound'").fetchone()[0]
+    assert opened >= 1 and mailed >= 1 and unbound >= 1, (opened, mailed, unbound)
+
+    def capped(**caps):
+        conf = Configuration(('apple', 'google', 'email'), 'open', frozenset(allowed), b'i' * 32, b'c' * 32, profiles,
+                             **caps)
+        return FormalSignin(conf, worker, mail, log=log.append)
+    assert denied(apple, capped(daily_accounts=opened), 'daily-cap', kind=Unavailable)
+    assert log[-1] == 'ACCOUNT_POOL_DAILY_CAP'
+    with owner() as conn:
+        assert conn.execute("SELECT count(*) FROM cj_signin_pool WHERE state='unbound'").fetchone()[0] == unbound
+    before = len(mail.sent)
+    answer = capped(daily_mails=mailed).email_challenge('daily-cap@example.invalid', 'en')
+    assert sorted(answer) == ['challenge_id', 'expires_at'] and log[-1] == 'ACCOUNT_SIGNIN_MAIL_DAILY_CAP'
+    with owner() as conn:
+        assert conn.execute("SELECT count(*) FROM cj_signin_challenge WHERE challenge_id=%s",
+                            (answer['challenge_id'],)).fetchone() == (0,)
+    time.sleep(0.2)
+    assert len(mail.sent) == before
+    print('PASS daily caps: new accounts 503 with ACCOUNT_POOL_DAILY_CAP and no pool row taken; code mails answered '
+          'alike with nothing written or sent and ACCOUNT_SIGNIN_MAIL_DAILY_CAP')
 
     # 9. Pool exhaustion: 503 and an alert line, never a bound account.
     with owner() as conn:

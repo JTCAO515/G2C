@@ -117,6 +117,16 @@ class AskCardLineTest(unittest.TestCase):
             if example['card']['kind'] == 'ask':
                 self.assertNotIn('下面', example['card']['zh'], example['id'])
 
+    def test_the_reply_text_reads_the_same_with_or_without_the_card(self):
+        """M request (12-10): an older App does not read the ask card (`rich.show`, LIO-answer-rich.2 only), and the reply
+        text is written before it is known which App reads it. So the ask_card tier's text never points at the card: it
+        says what the traveler can do themselves."""
+        for language, text in failure.ASK_LEAD.items():
+            with self.subTest(language):
+                self.assertFalse([word for word in ('卡', '下面', '下方', '以下', 'card', 'below', 'above')
+                                  if word in text.lower()], text)
+        self.assertEqual(set(failure.ASK_LEAD), {'zh', 'en'})
+
 
 class SchemaFollowsCodeTest(unittest.TestCase):
     def test_every_card_the_code_lets_through_passes_the_schema(self):
@@ -132,7 +142,8 @@ class SchemaFollowsCodeTest(unittest.TestCase):
         for word in words:
             candidates += [dict(kind='driver', destination_zh='外滩', landmark=word), dict(kind='ask', zh=word or '好', gloss='g', original=word),
                            dict(kind='steps', steps=['坐地铁', word]), dict(kind='driver', destination_zh=word)]
-        candidates += [dict(kind='source', title='t', url=url, observed_at=date) for url in urls for date in dates]
+        candidates += [dict(kind='source', title='t', url=url, observed_at=date, publisher='p', published_on=date)
+                       for url in urls for date in dates]
         passed = 0
         for card in candidates:
             if cards.check(card['kind'], _values(card)) == ():
@@ -145,7 +156,8 @@ class SchemaFollowsCodeTest(unittest.TestCase):
 class KeepTest(unittest.TestCase):
     def test_a_bad_card_is_dropped_alone_and_the_text_stays(self):
         good = ShowCard('ask', '您好！', 'Show this card.', 'Where is exit A?')
-        bad = _Card('source', dict(title='t', url='http://example.com/', observed_at='2026-12-01'))
+        bad = _Card('source', dict(title='t', url='http://example.com/', observed_at='2026-12-01', publisher='p',
+                                   published_on='2026-11-25'))
         trace = {}
         reply = compose('The answer text.', show=(bad, good), conservative=True, trace=trace)
         self.assertEqual(reply.text, 'The answer text.')
@@ -167,7 +179,8 @@ class KeepTest(unittest.TestCase):
     def test_unknown_kind_duplicates_and_overflow(self):
         steps = _Card('steps', dict(steps=['a', 'b']))
         driver = _Card('driver', dict(destination_zh='外滩'))
-        source = _Card('source', dict(title='t', url='https://www.gov.cn/', observed_at='2026-12-01'))
+        source = _Card('source', dict(title='t', url='https://www.gov.cn/', observed_at='2026-12-01', publisher='p',
+                                      published_on='2026-11-25'))
         ask = ShowCard('ask', '您好', 'g')
         kept, dropped = cards.keep((_Card('business', dict(name='x')), ask, ask, steps, driver, source))
         self.assertEqual(kept, (ask, steps, driver, source))  # one of each kind always fits
@@ -206,6 +219,115 @@ class TableTest(unittest.TestCase):
             cards.KINDS.clear()
             cards.KINDS.update(saved)
         cards.validate()
+
+
+def _example(identifier):
+    return next(example['card'] for example in EXAMPLES['valid'] if example['id'] == identifier)
+
+
+def _from(card):
+    return _Card(card['kind'], _values(card))
+
+
+class WireTest(unittest.TestCase):
+    """The `lio_show:` effect and `rich.show` (LIO-answer-rich.2, #2836): written once, checked again at every read."""
+
+    def test_effect_and_wire_round_trip_every_valid_example(self):
+        validator = Draft202012Validator(SCHEMA)
+        for example in EXAMPLES['valid']:
+            with self.subTest(example['id']):
+                value = cards.effect((_from(example['card']),))
+                self.assertTrue(value.startswith('lio_show:'))
+                shown = cards.wire(value)
+                self.assertEqual(shown, {'version': 'cards.1', 'cards': [example['card']]})
+                self.assertEqual(list(validator.iter_errors(shown['cards'][0])), [])
+
+    def test_the_effect_is_compact_sorted_and_keeps_chinese(self):
+        card = ShowCard('ask', '您好', 'g', '')
+        self.assertEqual(cards.effect((card,)), 'lio_show:{"cards":[{"gloss":"g","kind":"ask","zh":"您好"}],"version":"cards.1"}')
+        self.assertIsNone(cards.effect(()))
+        self.assertIsNone(cards.effect((ShowCard('ask', '', 'g'),)))  # nothing passes: no effect at all
+
+    def test_one_of_each_kind_in_order(self):
+        rows = [_from(_example(identifier)) for identifier in ('steps-three', 'ask-full', 'driver-full', 'source-full')]
+        shown = cards.wire(cards.effect(rows))
+        self.assertEqual([card['kind'] for card in shown['cards']], ['steps', 'ask', 'driver', 'source'])
+
+    def test_a_long_original_is_left_out_so_the_effect_fits(self):
+        longest = []
+        for kind in cards.KINDS.values():
+            values = {}
+            for field in kind.fields:
+                if field.rule == 'lines':
+                    values[field.name] = ['😀' * field.max_chars] * cards.MAX_STEPS
+                elif field.rule == 'https':
+                    values[field.name] = 'https://a.cn/' + 'x' * (field.max_chars - len('https://a.cn/'))
+                elif field.rule == 'date':
+                    values[field.name] = '2026-12-01'
+                elif field.rule == 'masked':
+                    values[field.name] = '好' * 4000
+                else:
+                    values[field.name] = '😀' * field.max_chars
+            longest.append(_Card(kind.key, values))
+        value = cards.effect(longest)
+        self.assertLessEqual(len(value.encode('utf-8')), cards.MAX_EFFECT_BYTES)
+        shown = cards.wire(value)
+        self.assertEqual([card['kind'] for card in shown['cards']], list(cards.KINDS))
+        self.assertNotIn('original', shown['cards'][0])
+        short = cards.wire(cards.effect((ShowCard('ask', '您好', 'g', '好' * 200),)))
+        self.assertEqual(short['cards'][0]['original'], '好' * 200)  # kept while it fits
+
+    def test_every_read_checks_again_and_drops_alone(self):
+        good = _example('driver-full')
+        stored = {'version': 'cards.1', 'cards': [
+            {'kind': 'source', 'title': 't', 'url': 'https://www.gov.cn/', 'observed_at': '2026-12-01'},  # no publisher
+            {'kind': 'business', 'name': 'x'}, 'not a card', {'kind': ['ask']},
+            good, dict(good, destination_zh='别处'), {'kind': 'ask', 'zh': '您好', 'gloss': 'g', 'original': '13812345678'}]}
+        shown = cards.wire('lio_show:' + json.dumps(stored, ensure_ascii=False))
+        self.assertEqual(shown, {'version': 'cards.1', 'cards': [good]})
+
+    def test_what_cannot_be_read_is_no_cards(self):
+        for value in (None, 7, '', 'lio_cards:{"cards":[]}', 'lio_show:', 'lio_show:{', 'lio_show:[]', 'lio_show:{"cards":[]}',
+                      'lio_show:{"version":"cards.2","cards":[{"kind":"driver","destination_zh":"外滩"}]}',
+                      'lio_show:{"version":"cards.1","cards":{"kind":"driver"}}',
+                      'lio_show:{"version":"cards.1","cards":[{"kind":"driver","destination_zh":""}]}'):
+            with self.subTest(value=value):
+                self.assertIsNone(cards.wire(value))
+
+    def test_a_lone_surrogate_never_breaks_the_effect_or_the_page(self):
+        """Review of #3005 (P1): MESSAGE takes a lone surrogate. The ask card replaces it, the catalogue refuses one
+        that reaches a card anyway, and a stored effect that carries one (as a JSON escape) loses that card only."""
+        class Request:
+            locale = 'en'
+            text = 'where is exit \ud800 A? \udfff'
+
+        from cj_api.lio_harness import intents
+
+        class Route:
+            intent = next(intent for intent in intents.INTENTS if intent.key in failure.CARD_ZH)
+        card = failure.ask_card(Request, Route)
+        self.assertEqual(card.original, 'where is exit � A? �')
+        self.assertEqual(cards.check('ask', cards.values_of(card)), ())
+        self.assertIn('�', cards.wire(cards.effect((card,)))['cards'][0]['original'])
+        self.assertEqual(cards.check('ask', dict(zh='您好', gloss='g', original='a\ud800')), ('card:character:original',))
+        self.assertIsNone(cards.effect((ShowCard('ask', '您好', 'g', 'a\ud800'),)))  # dropped by keep, no exception
+        stored = 'lio_show:{"cards":[{"kind":"ask","zh":"您好","gloss":"g","original":"a\\ud800"},' \
+                 '{"kind":"driver","destination_zh":"外滩"}],"version":"cards.1"}'
+        shown = cards.wire(stored)
+        self.assertEqual(shown['cards'], [{'kind': 'driver', 'destination_zh': '外滩'}])
+        json.dumps(shown, ensure_ascii=False).encode('utf-8')  # the page can be written
+
+    def test_more_than_the_limit_is_cut_at_read(self):
+        driver = {'kind': 'driver', 'destination_zh': '外滩'}
+        stored = {'version': 'cards.1', 'cards': [_example('ask-full'), _example('steps-three'), _example('source-full'),
+                                                  _example('driver-full'), driver]}
+        saved = cards.MAX_CARDS
+        try:
+            cards.MAX_CARDS = 3
+            shown = cards.wire('lio_show:' + json.dumps(stored, ensure_ascii=False))
+        finally:
+            cards.MAX_CARDS = saved
+        self.assertEqual([card['kind'] for card in shown['cards']], ['ask', 'steps', 'source'])
 
 
 if __name__ == '__main__':

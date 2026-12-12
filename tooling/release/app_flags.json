@@ -110,6 +110,10 @@
       "plist": "G2CMemoryConsentEnabled"
     },
     {
+      "setting": "G2C_CHAT_REVIEW_CONSENT_ENABLED",
+      "plist": "G2CChatReviewConsentEnabled"
+    },
+    {
       "setting": "G2C_MEMORY_NOTE_ENABLED",
       "plist": "G2CMemoryNoteEnabled"
     },
@@ -156,8 +160,8 @@
   ],
   "release": {
     "about": "The TestFlight build tooling/release/build_app.py makes. The coordinating thread updates build, previous and on before each release; turning a flag on for a build is JT's decision.",
-    "build": 61,
-    "previous": 60,
+    "build": 100,
+    "previous": 61,
     "marketing_version": "0.1.0",
     "on": [
       "G2C_TAXI_ENABLED",
@@ -177,14 +181,10 @@
       "G2C_TRIP_HOME_ENABLED",
       "G2C_AI_DISCLOSURE_ENABLED",
       "G2C_NEW_SIGN_IN_SCREEN_ENABLED",
-      "G2C_FORMAL_SIGNIN_ENABLED",
-      "G2C_SIGN_IN_A_ENABLED",
       "G2C_ANSWER_LAYOUT_ENABLED",
-      "G2C_ANSWER_RICH_ENABLED",
       "G2C_CHAT_TRIP_PLACES_ENABLED",
       "G2C_TRIP_CANVAS_ENABLED",
-      "G2C_ADAPTIVE_POLLING_ENABLED",
-      "G2C_TIMELINE_PROBE_ENABLED",
+      "G2C_ANSWER_RICH_ENABLED",
       "G2C_RD_LAUNCH_ENABLED",
       "G2C_RD_WAKE_ENABLED",
       "G2C_RD_EYES_ENABLED",
@@ -201,7 +201,15 @@
       "G2C_RD_SHARE_ENABLED",
       "G2C_RD_RECAP_ENABLED",
       "G2C_RD_NAMING_ENABLED",
-      "G2C_RD_LANDING_TRIP_ENABLED"
+      "G2C_RD_LANDING_TRIP_ENABLED",
+      "G2C_RD_TRIP_MAP_SHEET_ENABLED",
+      "G2C_RD_TODAY_MAP_ENABLED",
+      "G2C_ADAPTIVE_POLLING_ENABLED",
+      "G2C_TIMELINE_PROBE_ENABLED",
+      "G2C_TRIP_HOME_SERVER_TRIPS_ENABLED",
+      "G2C_FORMAL_SIGNIN_ENABLED",
+      "G2C_SIGN_IN_A_ENABLED",
+      "G2C_OFFLINE_MODE_ENABLED"
     ]
   }
 }

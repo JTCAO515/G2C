@@ -26,6 +26,8 @@ struct LioMenuOrderView: View {
     /// "no spicy food"; it stays in this page's memory and is never stored or sent.
     let memoryNotes: [LioMenuDietNote]?
     @State private var needs: [LioDietaryNeed] = []
+    /// #2853: halal, vegetarian and allergies ticked here are kept with the show cards; nil keeps nothing.
+    let detailsStore: LioShowCardDetailsStore?
     @State private var appliedMemory = false
     @State private var photo: Data?
     @State private var reading: LioMenuReading?
@@ -37,11 +39,22 @@ struct LioMenuOrderView: View {
     @State private var cameraProblem: String?
 
     /// `needs` are ticked when the page opens (#1739: the show-card food allergies); the traveller can untick them.
-    init(language: LioLanguage, service: LioMenuService, memoryNotes: [LioMenuDietNote]?, needs: [LioDietaryNeed] = []) {
+    init(language: LioLanguage, service: LioMenuService, memoryNotes: [LioMenuDietNote]?, needs: [LioDietaryNeed] = [],
+         detailsStore: LioShowCardDetailsStore? = nil) {
         self.language = language
+        self.detailsStore = detailsStore
         self.service = service
         self.memoryNotes = memoryNotes
         _needs = State(initialValue: needs)
+    }
+
+    /// The Tools page. Server memory is not read by Tools; the diets and allergies kept with the show cards on this
+    /// device are ticked (#1739), and what is ticked here is kept there too (#2853). Built here rather than in the
+    /// registry so the files that touch those details stay apart from the network clients (659 guard test).
+    @MainActor static func inTools(_ context: LioToolContext, service: LioMenuService) -> Self {
+        Self(language: context.language, service: service, memoryNotes: nil,
+             needs: context.travelProfile().profile.menuNeeds,
+             detailsStore: context.services.get(LioTravelProfileSource.self)?.showCardDetails())
     }
 
     private var spicyMemory: String? { memoryNotes.flatMap(LioMenuMemory.noSpicySource) }
@@ -58,11 +71,18 @@ struct LioMenuOrderView: View {
                         LioMenuResults(language: language, reading: reading, restrictions: needs,
                                        order: $order)
                     } else {
-                        LioMenuIntro(language: language, needs: $needs, spicyMemory: spicyMemory) { inputs }
+                        LioMenuIntro(language: language, needs: $needs, spicyMemory: spicyMemory,
+                                     keepsTicks: detailsStore != nil) { inputs }
                         status.id(Self.statusID)
                     }
                 }
                 .padding(18)
+            }
+            .onChange(of: needs) { before, after in
+                // Only this change is written, onto the file as it is now, so a diet or allergy changed meanwhile on
+                // the cards page is not undone. Best effort: a file that cannot be written now keeps its old ticks.
+                guard let detailsStore else { return }
+                try? LioDietSync.keep(from: before, to: after, in: detailsStore)
             }
             .onChange(of: statusKey) {
                 guard reading == nil, photo != nil || failure != nil || cameraProblem != nil else { return }
@@ -228,6 +248,8 @@ struct LioMenuIntro<Actions: View>: View {
     @Binding var needs: [LioDietaryNeed]
     /// The memory words behind a pre-selected "no spicy food", if any.
     let spicyMemory: String?
+    /// #2853: the ticks are kept with the show cards, so the page says so.
+    var keepsTicks = false
     @ViewBuilder let actions: Actions
     @Environment(\.colorScheme) private var colorScheme
 
@@ -262,6 +284,14 @@ struct LioMenuIntro<Actions: View>: View {
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .accessibilityIdentifier("lio.menu.privacy")
+            if keepsTicks {
+                // #2853: wording JT approved 2026-12-10.
+                Text(language.text("Diets and allergies you tick are also kept on this phone for your show cards.",
+                                   "勾选的饮食和过敏也会记在这台手机上，出示卡里会用到。"))
+                    .font(.footnote)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .accessibilityIdentifier("lio.menu.kept")
+            }
         }
     }
 

@@ -89,6 +89,18 @@ def test_other_values():
         assert not tool.valid(key, 'QUJD') and key not in tool.SHOWN
 
 
+def test_web_audiences_are_single_explicit_worker_only_values():
+    for key, provider, value in ((tool.APPLE_WEB, 'apple', 'space.go2china.web'), (tool.GOOGLE_WEB, 'google', GOOGLE)):
+        assert key == formal_signin.WEB_AUDIENCE_ENV[provider]
+        assert key in configuration.FORMAL_SIGNIN_WORKER and key not in configuration.FORMAL_SIGNIN_API
+        assert tool.parse(['set','worker',key+'='+value])['value'] == value
+        assert key in tool.ALL and key in tool.REMOVABLE['worker']
+        with pytest.raises(ValueError):
+            tool.parse(['set','api',key+'='+value])
+        for bad in ('', '*', ' '+value, value+','+value):
+            assert not tool.valid(key,bad)
+
+
 def test_parse():
     assert tool.parse(['set', 'worker', tool.METHODS + '=email'])['value'] == 'email'
     assert tool.parse(['set', 'api', tool.METHODS + '=email,password'])['role'] == 'api'
@@ -520,3 +532,20 @@ def test_precheck_admin_answer_must_be_a_bool():
 def test_the_environment_is_clean_after_the_in_process_runs():
     # Runs after the in-process tests in this file (pytest keeps file order): no fixture name is left behind.
     assert not set(os.environ) & (set(tool.ALL) | set(configuration.SECRET_FILES['worker']['worker']))
+
+
+def test_daily_caps_are_worker_only_bounded_decimals():
+    """ADR-0017: the two site-wide caps, registered for the worker and written only as plain bounded decimals."""
+    from cj_auth.formal_signin import DAILY_ACCOUNTS_MAX, DAILY_MAILS_MAX
+    assert tool.DAILY_MAX == {tool.DAILY_ACCOUNTS: DAILY_ACCOUNTS_MAX, tool.DAILY_MAILS: DAILY_MAILS_MAX}
+    for key, field, top in ((tool.DAILY_ACCOUNTS, 'daily_accounts', DAILY_ACCOUNTS_MAX),
+                            (tool.DAILY_MAILS, 'daily_mails', DAILY_MAILS_MAX)):
+        assert key == formal_signin.DAILY_ENV[field] and key in tool.SHOWN
+        assert key in configuration.FORMAL_SIGNIN_WORKER and key not in configuration.FORMAL_SIGNIN_API
+        assert tool.parse(['set', 'worker', key + '=20'])['value'] == '20'
+        assert key in tool.ALL and key in tool.REMOVABLE['worker']
+        with pytest.raises(ValueError):
+            tool.parse(['set', 'api', key + '=20'])
+        assert tool.valid(key, '1') and tool.valid(key, str(top))
+        for bad in ('', '0', '-1', '+5', '05', ' 5', '5 ', '1e3', str(top + 1), '20,30'):
+            assert not tool.valid(key, bad), bad

@@ -1,5 +1,6 @@
 """Code-owned registrations over the single accounting engine."""
 from cj_strict_json import compact
+import cj_trace
 from dataclasses import dataclass
 import json
 import os
@@ -134,9 +135,18 @@ class RegisteredExit(MeteredExitCore):
             raise BudgetUnknown('original operation preparation unavailable') from None
         bind=(None if prepared_input.bind_operation is None else
               lambda guard:prepared_input.bind_operation(operation,guard))
+        # #2646: the exact prepared input of this exit, kept for the RUN trace only while the account is traced.
+        trace=cj_trace.begin(binding,kind=registration.kind,name=registration_id,raw=prepared_input.original_bytes,
+                             step=operation)
         return _PreparedCall(operation,prepared_input.materialize,stage,lambda:runs.valid(binding),
                              receipt=prepared_input.receipt,materialize_with_guard=bind,provider_kind=provider_kind,
-                             on_settled=prepared_input.on_settled)
+                             on_settled=prepared_input.on_settled,trace=trace)
+
+    def stream(self,call):
+        """The single accounting stream, observed chunk for chunk when the call carries a trace (#2646)."""
+        original=super().stream(call)
+        trace=getattr(call,'trace',None)
+        return original if trace is None else cj_trace.observe(trace,original)
 
     def prepare(self,runs,binding,step_key,messages,system,provider):
         registration_id='model.'+step_key

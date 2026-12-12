@@ -38,8 +38,7 @@ def test_c0_prepared_bytes_equal_for_actual_answer_and_intake_profiles(tools,loc
     registry=tools.runtime_registrations(C0)
     native=ModelInput([dict(role='user',content='Hello')],TOOL_SYSTEM+' '+answer_prompt(locale),
                       tools.services.model,{},lio_answer=True,national=True)
-    for registration,argument in (('model.answer',native),('model.lio_intake.8',arguments(tools,locale)),
-                                  ('model.lio_intake.9',arguments(tools,locale))):
+    for registration,argument in (('model.answer',native),('model.lio_intake.9',arguments(tools,locale))):
         assert registry[registration].prepare_input(argument).original_bytes==tools.registrations[registration].prepare_input(argument).original_bytes
     assert 'model.runtime_reflection.1' not in tools.registrations
 
@@ -50,10 +49,10 @@ def test_run_candidates_cannot_mutate_each_other_or_authority_fields(tools):
     second=tools.runtime_registrations({**C0,'prompt.answer_style':'Second voice.'})
     first['prompt.answer_style']='Changed caller dictionary'
     original=arguments(tools)
-    baseline=decode(tools.registrations['model.lio_intake.8'].prepare_input(original).original_bytes)
-    actual=decode(registry['model.lio_intake.8'].prepare_input(original).original_bytes)
+    baseline=decode(tools.registrations['model.lio_intake.9'].prepare_input(original).original_bytes)
+    actual=decode(registry['model.lio_intake.9'].prepare_input(original).original_bytes)
     assert actual=={**baseline,'system':baseline['system'].replace(C0['prompt.answer_style'],'First voice.',1)}
-    assert 'Second voice.' in decode(second['model.lio_intake.8'].prepare_input(original).original_bytes)['system']
+    assert 'Second voice.' in decode(second['model.lio_intake.9'].prepare_input(original).original_bytes)['system']
     native=ModelInput(original[0],TOOL_SYSTEM,tools.services.model,{},national=True)
     before=decode(tools.registrations['model.tool_turn'].prepare_input(native).original_bytes)
     after=decode(registry['model.tool_turn'].prepare_input(native).original_bytes)
@@ -80,7 +79,7 @@ def test_unsupported_clarification_and_missing_or_duplicate_anchor_fail_before_o
     for system in ('Drifted baseline',C0['prompt.answer_style']*2):
         argument=([dict(role='user',content='Hello')],system,tools.services.model,0)
         with pytest.raises(BudgetUnknown,match='baseline changed'):
-            registry['model.lio_intake.8'].prepare_input(argument)
+            registry['model.lio_intake.9'].prepare_input(argument)
 
 
 def test_each_owned_run_resolves_its_original_registry():
@@ -109,7 +108,7 @@ def test_each_owned_run_resolves_its_original_registry():
 
 
 @pytest.mark.parametrize('locale',['zh','en'])
-@pytest.mark.parametrize('registration',['model.lio_intake.8','model.lio_intake.9'])
+@pytest.mark.parametrize('registration',['model.lio_intake.9'])
 def test_national_v2_three_slot_baseline_is_noop_and_reply_authority_unchanged(tools,locale,registration):
     from cj_api.runtime_text_slots import C0_NATIONAL_V2,REPLY_ANCHOR
     argument=arguments(tools,locale)

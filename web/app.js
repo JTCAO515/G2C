@@ -15,7 +15,7 @@
   // Backup: the hosted Jotform form. It can be unreachable from mainland China, so it is only offered after a failed send.
   const BACKUP_FORM = "https://form.jotform.com/263094082842055";
   const HERO_PLACE = {
-    en: "Jinshanling Great Wall, Hebei", zh: "河北", ru: "Великая стена, Цзиньшаньлин, Хэбэй",
+    en: "Jinshanling Great Wall, Hebei", zh: "金山岭长城，河北", ru: "Великая стена, Цзиньшаньлин, Хэбэй",
     es: "Gran Muralla en Jinshanling, Hebei", fr: "Grande Muraille à Jinshanling, Hebei", ar: "سور الصين العظيم في جينشانلينغ، خبي"
   };
 
@@ -31,6 +31,47 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const pick = (d, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), d);
 
+  const menu = $(".menu");
+  const closeMenu = () => menu.setAttribute("aria-expanded", "false");
+  menu.addEventListener("click", () => {
+    menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+  });
+  document.addEventListener("click", (e) => {
+    if (!menu.contains(e.target)) closeMenu();
+  });
+  document.addEventListener("focusin", (e) => {
+    if (!e.target.closest(".menu, #sections")) closeMenu();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menu.focus();
+    }
+  });
+
+  const account = $(".sign-in");
+  function renderAccount(signedIn) {
+    account.classList.toggle("signed-in", signedIn);
+    account.href = signedIn ? "/chat" : "/login";
+    $("span", account).textContent = signedIn ? T[lang].resume : T[lang].login;
+  }
+  // The homepage only uses session status for navigation. The chat checks the session again.
+  let lastCheck = 0;
+  async function checkAccount() {
+    if (document.hidden || location.protocol === "file:") return;
+    const check = ++lastCheck;
+    let signedIn = false;
+    try {
+      const response = await fetch("/api/chat?op=status", { cache: "no-store", redirect: "error" });
+      signedIn = response.ok && (await response.json()).authenticated === true;
+    } catch {
+      // The sign-in page can explain any connection failure without blocking the public site.
+    }
+    if (check === lastCheck) renderAccount(signedIn);
+  }
+  document.addEventListener("visibilitychange", checkAccount);
+  window.addEventListener("pageshow", checkAccount);
+
   function applyLang() {
     const d = T[lang];
     document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
@@ -39,7 +80,10 @@
     document.querySelectorAll("[data-i18n]").forEach((n) => { const v = pick(d, n.dataset.i18n); if (v != null) n.textContent = v; });
     document.querySelectorAll("[data-i18n-ph]").forEach((n) => { n.placeholder = pick(d, n.dataset.i18nPh) || ""; });
     document.querySelectorAll("[data-list]").forEach((n) => { n.innerHTML = d[n.dataset.list].map((x) => `<li>${esc(x)}</li>`).join(""); });
-    $("[data-place='jinshanling']").textContent = HERO_PLACE[lang];
+    window.renderShowcase(lang);
+    window.renderTravelTools(lang);
+    renderScenes();
+    renderAccount(account.classList.contains("signed-in"));
     $("#lang-select").value = lang;
     renderRules();
     renderFormOptions();
@@ -178,17 +222,62 @@
       else if (s.t === "user") composeAndSend(s, () => { render(s); later(next, 700); });
       else go();
     };
-    later(next, 500);
+    next();
   }
 
   /* ---------- Photo wall: one tile at a time swaps to a place not on screen ---------- */
   const wall = $("#wall");
-  const TILES = 7;
-  const order = PLACES.map((p) => p.id);
+  // Open the gallery with places not already pictured in the trip links.
+  const first = ["zhangjiajie", "dimsum", "harbin", "terracotta", "tigerleaping", "cantontower", "jiuzhaigou"];
+  let nextPhoto = "forbidden";
   const byId = Object.fromEntries(PLACES.map((p) => [p.id, p]));
-  const shown = order.slice(0, TILES);
-  let queue = order.slice(TILES);
   const tileEls = [];
+
+  // Keep each thumbnail in the same position when switching the hero or language.
+  const scenes = ["yangshuo", "jinshanling", "chongqing", "longji"];
+  const sceneButtons = scenes.map((id) => {
+    const button = el("button");
+    const img = el("img");
+    img.alt = "";
+    img.src = `assets/travel/previews/${id}.webp`;
+    button.append(img);
+    $("#views").append(button);
+    button.addEventListener("click", () => chooseScene(id));
+    return button;
+  });
+  let sceneId = scenes[0];
+  let pendingScene = null;
+  async function chooseScene(id) {
+    const cover = $(".landscape");
+    const image = new Image();
+    pendingScene = image;
+    cover.setAttribute("aria-busy", "true");
+    $("#scene-error").hidden = true;
+    image.src = `assets/travel/${id}.webp`;
+    try {
+      await image.decode();
+      if (pendingScene !== image) return;
+      cover.src = image.src;
+      sceneId = id;
+      renderScenes();
+    } catch {
+      if (pendingScene === image) $("#scene-error").hidden = false;
+    } finally {
+      if (pendingScene === image) {
+        pendingScene = null;
+        cover.removeAttribute("aria-busy");
+      }
+    }
+  }
+
+  function renderScenes() {
+    scenes.forEach((id, i) => {
+      const name = id === "jinshanling" ? HERO_PLACE[lang] : altText(id);
+      sceneButtons[i].setAttribute("aria-label", name);
+      sceneButtons[i].setAttribute("aria-pressed", String(id === sceneId));
+      if (id === sceneId) $("#scene-name").textContent = name;
+    });
+  }
 
   function caption(id) {
     const p = byId[id];
@@ -198,10 +287,11 @@
   }
   function altText(id) { const [name, region] = byId[id][lang]; return `${name}, ${region}`; }
 
-  shown.forEach((id, i) => {
+  first.forEach((id) => {
     const fig = el("figure", "tile");
     const img = el("img");
-    img.src = `assets/sights/${id}.webp`; img.alt = altText(id); img.loading = i < 3 ? "eager" : "lazy"; img.decoding = "async";
+    img.loading = "lazy"; img.decoding = "async";
+    img.src = `assets/travel/${id}.webp`; img.alt = altText(id);
     const cap = el("figcaption", null, caption(id));
     fig.append(img, cap);
     wall.appendChild(fig);
@@ -214,27 +304,39 @@
 
   let wallVisible = false, swapTimer = null, lastTile = -1;
   function swapOne() {
+    if (!nextPhoto) return;
     const visibleTiles = tileEls.filter((t) => t.fig.offsetParent !== null);
     if (!visibleTiles.length) return;
     let t;
     do { t = visibleTiles[Math.floor(Math.random() * visibleTiles.length)]; } while (visibleTiles.length > 1 && tileEls.indexOf(t) === lastTile);
     lastTile = tileEls.indexOf(t);
-    const nextId = queue.shift();
-    queue.push(t.id);
+    const nextId = nextPhoto;
+    nextPhoto = null;
     const incoming = el("img");
     incoming.alt = altText(nextId); incoming.decoding = "async"; incoming.className = "out";
-    incoming.src = `assets/sights/${nextId}.webp`;
-    const show = () => {
+    incoming.src = `assets/travel/${nextId}.webp`;
+    incoming.decode().then(() => {
       t.fig.insertBefore(incoming, t.cap);
       t.cap.style.opacity = "0";
       requestAnimationFrame(() => requestAnimationFrame(() => incoming.classList.remove("out")));
-      setTimeout(() => { t.img.remove(); t.img = incoming; t.id = nextId; t.cap.innerHTML = caption(nextId); t.cap.style.opacity = "1"; }, 1000);
-    };
-    (incoming.decode ? incoming.decode() : Promise.resolve()).then(show, show);
+      setTimeout(() => {
+        nextPhoto = t.id;
+        t.img.remove();
+        t.img = incoming;
+        t.id = nextId;
+        renderWallCaptions();
+        t.cap.style.opacity = "1";
+        syncWallTimer();
+      }, 1000);
+    }, () => {
+      // Keep the last complete gallery if a large photo cannot be decoded.
+      clearInterval(swapTimer);
+      swapTimer = null;
+    });
   }
   function syncWallTimer() {
     const run = wallVisible && !document.hidden && !reduced;
-    if (run && !swapTimer) swapTimer = setInterval(swapOne, 2600);
+    if (run && !swapTimer && nextPhoto) swapTimer = setInterval(swapOne, 2600);
     if (!run && swapTimer) { clearInterval(swapTimer); swapTimer = null; }
   }
   if ("IntersectionObserver" in window) {
