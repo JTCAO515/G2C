@@ -39,7 +39,11 @@ def test_each_card_renders_in_both_locales_on_each_level(card):
         for day in days:
             rendered = render(card, locale, day)
             assert rendered.state == state(card, day)
-            assert rendered.text.startswith(card.title[locale])
+            if day >= card.hard_deadline:
+                # A venue name may still appear as part of the official channel.
+                assert rendered.text.startswith('这条资料已过复核期限' if locale == 'zh' else 'This information is past its review deadline')
+            else:
+                assert rendered.text.startswith(card.title[locale])
             assert rendered.citations and all(url.startswith(('https://', 'http://')) for _, _, url in rendered.citations)
             texts.setdefault(rendered.state, set()).add(rendered.text)
         assert all(len(group) == 1 for group in texts.values())

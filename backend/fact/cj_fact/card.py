@@ -123,12 +123,13 @@ def render(card, locale, today):
         raise FactFailure('invalid_fact_card_locale')
     zh = locale == 'zh'
     level = state(card, today)
-    title = card.title[locale]
     if level == EXPIRED:
-        text = (f'{title}：这条资料已过复核期限，我先不下结论。请以官方为准：{_official(card, locale)}。' if zh else
-                f'{title}: my copy of this is past its review deadline, so I will not draw a conclusion. '
+        # A title can itself state the stay limit or where to clear immigration.
+        text = (f'这条资料已过复核期限，我先不下结论。请以官方为准：{_official(card, locale)}。' if zh else
+                'This information is past its review deadline, so I will not draw a conclusion. '
                 f'Please check the official source: {_official(card, locale)}.')
         return Rendered(card.key, level, text, _cite(card, 'official-', card.official, locale))
+    title = card.title[locale]
     parts = [f'{title}：{card.conclusion[locale]}' if zh else f'{title}: {card.conclusion[locale]}']
     sep = '；' if zh else '; '
     if card.applies[locale]:
