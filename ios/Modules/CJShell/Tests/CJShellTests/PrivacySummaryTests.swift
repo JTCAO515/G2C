@@ -46,6 +46,28 @@ struct PrivacySummaryTests {
         }
     }
 
+    /// #3017: policy 1.6 sections 3 and 7. The summary names the sign-in methods and what may happen after the beta,
+    /// and does not say that registration is open, which only the server decides.
+    @Test func saysHowToSignInAndWhatMayHappenAfterTheBeta() {
+        func text(_ id: String, _ language: ShellLanguage) -> String {
+            PrivacySummary.paragraphs(language).first { $0.id == id }?.text ?? ""
+        }
+        #expect(text("process", .english).hasPrefix("You sign in with an invite code, or with Apple, Google or your email,"))
+        #expect(text("process", .chinese).hasPrefix("你用邀请码，或用 Apple、Google、邮箱登录，"))
+        for word in ["After the beta ends (31 December 2026), we may delete all accounts and their data",
+                     "a notice in the app and on go2china.space, at least 7 days in advance"] {
+            #expect(text("keep", .english).contains(word), "\(word)")
+        }
+        for word in ["内测期（到 2026 年 12 月 31 日）结束后，我们可能删除全部账号及其数据",
+                     "在 App 里和官网 go2china.space 发公告通知，至少提前 7 天"] {
+            #expect(text("keep", .chinese).contains(word), "\(word)")
+        }
+        for language in [ShellLanguage.english, .chinese] {
+            #expect(!everything(language).contains("不需要邀请码"))
+            #expect(!everything(language).contains("without an invite code"))
+        }
+    }
+
     @Test func dropsTheBetaNoticeClaimsFoundUntrue() throws {
         let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("Sources/CJShell/PublicInformation.swift")
