@@ -257,10 +257,12 @@ struct LioReminderSync: Sendable {
     /// yet, offline, busy) leaves what the last read set, as long as its kind is still on, and adds nothing. An
     /// identifier that is waiting but not in the ledger is the traveler's own (A-1 review 2): never recorded, never
     /// removed by a read.
+    @MainActor
     func apply(settings: LioReminderSettings, profile: LioTravelProfile, rules: LioArrivalRules?, now: Date,
                language: LioLanguage, server: LioServerReminderInput = .keep,
-               requestedLastService: String? = nil) async throws -> Outcome {
+               requestedLastService: String? = nil, isCurrent: @MainActor () -> Bool = { true }) async throws -> Outcome {
         let pending = await center.pendingIDs()
+        guard isCurrent() else { throw CancellationError() }
         let ledger = LioServerReminderLedger(defaults: defaults, scope: scope)
         let recorded = ledger.load().filter { pending.contains($0.key) }
         let booking = pending.compactMap(LioAttractionReminderItem.init(id:)).filter {
@@ -268,7 +270,10 @@ struct LioReminderSync: Sendable {
                 && $0.rule != nil && recorded[$0.id] == nil
         }
         if settings.level(.bookingRelease) == .off {
-            for item in booking where item.account == scope.segment { await center.remove(item.id) }
+            for item in booking where item.account == scope.segment {
+                await center.remove(item.id)
+                guard isCurrent() else { throw CancellationError() }
+            }
         }
         let handSet = settings.level(.bookingRelease) == .off ? booking.filter { $0.account == nil }.count : booking.count
         var held: [LioReminderKind: Int] = handSet > 0 ? [.bookingRelease: handSet] : [:]
@@ -314,17 +319,38 @@ struct LioReminderSync: Sendable {
                                         scope: scope) + fromServer,
             held: held)
         let ids = Set(wanted.map(\.id)).union(kept)
-        if !wanted.isEmpty, !(await center.requestAuthorization()) {
+        let authorized = wanted.isEmpty ? true : await center.requestAuthorization()
+        guard isCurrent() else { throw CancellationError() }
+        if !authorized {
             // An unrelated permission denial must not leave a cancelled last service on the phone.
             let cancelled = pending.subtracting(ids).filter { $0.hasPrefix(scope.prefix + LioReminderPlanner.lastTripKind) }
-            for id in cancelled { await center.remove(id) }
+            for id in cancelled {
+                await center.remove(id)
+                guard isCurrent() else { throw CancellationError() }
+            }
             if !cancelled.isEmpty { ledger.save(recorded.filter { !cancelled.contains($0.key) }) }
             return .notAllowed
         }
         for id in pending where (LioReminderPlanner.owns(id, scope: scope) || recorded[id] != nil) && !ids.contains(id) {
             await center.remove(id)
+            guard isCurrent() else { throw CancellationError() }
         }
-        for request in wanted { try await center.add(request) }
+        // The account can sign out and finish its purge while add is suspended. Roll back only this
+        // batch, including an add which completed after the purge. Never write its old ledger back.
+        var submitted = [String]()
+        do {
+            for request in wanted {
+                submitted.append(request.id)
+                try await center.add(request)
+                guard isCurrent() else { throw CancellationError() }
+            }
+        } catch {
+            if !isCurrent() {
+                for id in submitted { await center.remove(id) }
+                (center as? any LioReminderNotifications)?.removeDelivered(submitted)
+            }
+            throw error
+        }
         var next = recorded.filter { kept.contains($0.key) }
         for request in wanted { if let key = keys[request.id] { next[request.id] = key } }
         ledger.save(next)
@@ -371,3 +397,11 @@ struct LioReminderOptionsStore {
         }
     }
 }
+
+#if canImport(UserNotifications)
+extension LioSystemReminderCenter: LioReminderNotifications {
+    func deliveredIDs() async -> Set<String> { await LioSystemReminderNotifications().deliveredIDs() }
+    func removePending(_ ids: [String]) { LioSystemReminderNotifications().removePending(ids) }
+    func removeDelivered(_ ids: [String]) { LioSystemReminderNotifications().removeDelivered(ids) }
+}
+#endif

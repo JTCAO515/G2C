@@ -53,7 +53,14 @@ final class LioReminderBoard {
     /// The newest request that came while a read was running; read once that one ends.
     @ObservationIgnored private var waiting: Request?
     private var segment: String?
+    private var currentTrip: LioTravelProfile.Trip?
+    private var recordsTrip: LioTravelProfile.Trip?
+    /// An outage keeps the last good response, but only its own trip and version can use it.
+    private var currentRecords: [LioReminderTrigger] {
+        recordsTrip != nil && recordsTrip == currentTrip ? records : []
+    }
     @ObservationIgnored private var currentClient: LioTripReminderClient?
+    @ObservationIgnored private var readTrip: (@MainActor () -> LioTravelProfile.Trip?)?
     @ObservationIgnored let defaults: UserDefaults
     @ObservationIgnored let center: any LioAttractionReminderCenter
 
@@ -74,29 +81,47 @@ final class LioReminderBoard {
         let scope: LioAttractionReminderScope
         let profile: LioTravelProfile
         let language: LioLanguage
+        var readTrip: (@MainActor () -> LioTravelProfile.Trip?)?
     }
 
     /// Asks for a read. One read runs at a time, in a task the board owns; a request that comes while one runs is
     /// kept (the newest wins) and read when it ends, so none is dropped.
     func request(_ request: Request) {
+        // Invalidate an in-flight tap as soon as the selection changes, even if a read is still queued.
+        select(request.scope, trip: request.profile.currentTrip, client: request.client, readTrip: request.readTrip)
         waiting = request
         guard running == nil else { return }
         running = Task { [weak self] in
             while let self, let next = self.waiting {
                 self.waiting = nil
-                await self.refresh(client: next.client, scope: next.scope, profile: next.profile, language: next.language)
+                await self.refresh(client: next.client, scope: next.scope, profile: next.profile,
+                                   language: next.language, readTrip: next.readTrip)
             }
             self?.running = nil
         }
     }
 
-    private func use(_ scope: LioAttractionReminderScope) {
+    private func select(_ scope: LioAttractionReminderScope, trip: LioTravelProfile.Trip?, client: LioTripReminderClient,
+                        readTrip: (@MainActor () -> LioTravelProfile.Trip?)?) {
+        currentClient = client
+        self.readTrip = readTrip
+        if currentTrip != trip {
+            currentTrip = trip
+            localRecords = []
+            gate.reset()
+        }
         guard segment != scope.segment else { return }
         segment = scope.segment
+        recordsTrip = nil
         records = []
         localRecords = []
         settled = false
         gate.reset()
+    }
+
+    private func matches(_ scope: LioAttractionReminderScope, trip: LioTravelProfile.Trip?) -> Bool {
+        segment == scope.segment && currentClient?.isCurrentSession == true && currentTrip == trip
+            && (readTrip == nil || readTrip?() == trip)
     }
 
     /// Works out the phone's own records, reads the server's records for the profile's trip when due, and syncs. The
@@ -104,20 +129,29 @@ final class LioReminderBoard {
     /// nothing is read. The sync runs on every refresh, a read or not, so the phone's own notifications (the train
     /// check) follow the trip without a server trip; with no new read it keeps what the last read set (`.keep`).
     func refresh(client: LioTripReminderClient, scope: LioAttractionReminderScope, profile: LioTravelProfile,
-                 language: LioLanguage, now: Date = .now, rules: LioArrivalRules? = try? LioArrivalRules.bundled()) async {
-        use(scope)
-        currentClient = client
+                 language: LioLanguage, now: Date = .now, rules: LioArrivalRules? = try? LioArrivalRules.bundled(),
+                 readTrip: (@MainActor () -> LioTravelProfile.Trip?)? = nil) async {
+        select(scope, trip: profile.currentTrip, client: client, readTrip: readTrip)
+        let isCurrent: @MainActor () -> Bool = { [self] in client.isCurrentSession && matches(scope, trip: profile.currentTrip) }
+        guard isCurrent() else { return }
         localRecords = Self.local(profile: profile, now: now)
         let store = LioReminderSettingsStore(defaults: defaults, scope: scope)
         var input = LioServerReminderInput.keep
         if let trip = profile.serverTrip {
             if gate.due(now: now, trip: trip.id, version: trip.version) {
-                let outcome = await client.read(tripID: trip.id, kinds: store.load().enabledKinds)
-                // Signed out (or another account) while reading: nothing is synced, so the last account's
-                // notifications, which signing out took away, are not set again (#2949 review).
-                guard segment == scope.segment, client.isCurrentSession, outcome != .signInRequired else { return }
+                var outcome = await client.read(tripID: trip.id, kinds: store.load().enabledKinds)
+                guard isCurrent() else { return }
+                // TRIP-REMINDERS.1: retry a version mismatch once. A null version means no accessible trip.
+                if case .read(let reply) = outcome, let version = reply.tripVersion, version != trip.version {
+                    recordsTrip = nil
+                    outcome = await client.read(tripID: trip.id, kinds: store.load().enabledKinds)
+                    guard isCurrent() else { return }
+                }
+                guard outcome != .signInRequired else { return }
                 switch outcome {
                 case .read(let reply):
+                    if let version = reply.tripVersion, version != trip.version { break }
+                    recordsTrip = profile.currentTrip
                     records = reply.triggers
                     input = .records(reply.triggers)
                     gate.read(at: now, trip: trip.id, version: trip.version)
@@ -136,13 +170,12 @@ final class LioReminderBoard {
             records = []
         }
         settled = true
-        // Not for an account that is no longer the one signed in (the same rule as after a read).
-        guard segment == scope.segment, client.isCurrentSession else { return }
         let sync = LioReminderSync(center: center, scope: scope, defaults: defaults)
         _ = await LioReminderSyncLine.run {
             // The traveler can mute a kind while the read or an earlier sync is in flight.
-            guard self.segment == scope.segment, client.isCurrentSession else { return }
-            _ = try? await sync.apply(settings: store.load(), profile: profile, rules: rules, now: now, language: language, server: input)
+            guard isCurrent() else { return }
+            _ = try? await sync.apply(settings: store.load(), profile: profile, rules: rules, now: now,
+                                      language: language, server: input, isCurrent: isCurrent)
         }
     }
 
@@ -158,11 +191,11 @@ final class LioReminderBoard {
 
     /// The cards to show: kinds not turned off, records not put away and not expired, sights the phone knows.
     func cards(scope: LioAttractionReminderScope, now: Date = .now) -> [LioReminderTrigger] {
-        guard segment == scope.segment, currentClient?.isCurrentSession == true else { return [] }
+        guard matches(scope, trip: currentTrip) else { return [] }
         _ = revision
         let settings = LioReminderSettingsStore(defaults: defaults, scope: scope).load()
         let dismissed = LioReminderCardChoices(defaults: defaults, scope: scope).dismissed
-        return (records + localRecords).filter { trigger in
+        return (currentRecords + localRecords).filter { trigger in
             guard let kind = trigger.reminderKind, Self.cardKinds.contains(kind), settings.level(kind) != .off else {
                 return false
             }
@@ -190,32 +223,33 @@ final class LioReminderBoard {
     /// "Remind me": a closed day is remembered and set through the sync; a ticket release is set as the traveler's
     /// own booking reminder, the same one the booking page sets.
     func remind(_ trigger: LioReminderTrigger, scope: LioAttractionReminderScope, language: LioLanguage,
-                now: Date = .now, profile: LioTravelProfile = .init()) async -> ReminderOutcome {
+                now: Date = .now, profile: LioTravelProfile? = nil) async -> ReminderOutcome {
         defer { revision += 1 }
+        let trip = currentTrip
+        guard let client = currentClient, profile == nil || profile?.currentTrip == trip else { return .failed }
+        let isCurrent: @MainActor () -> Bool = { [self] in
+            client.isCurrentSession && currentTrip == trip && cards(scope: scope, now: now).contains(trigger)
+        }
+        guard isCurrent() else { return .failed }
         switch trigger.reminderKind {
         case .closedDay?, .lastService?:
             let sync = LioReminderSync(center: center, scope: scope, defaults: defaults)
             let result = await LioReminderSyncLine.run { [self] () async -> LioReminderSync.Outcome? in
-                guard trigger.offersReminder, cards(scope: scope, now: now).contains(trigger) else { return nil }
+                guard trigger.offersReminder, isCurrent() else { return nil }
                 let settings = LioReminderSettingsStore(defaults: defaults, scope: scope).load()
                 if trigger.reminderKind == .closedDay {
                     LioReminderCardChoices(defaults: defaults, scope: scope).chooseReminder(trigger.dedupeKey)
                 }
-                let result = try? await sync.apply(settings: settings, profile: profile, rules: try? LioArrivalRules.bundled(),
-                                                   now: now, language: language, server: .records(records),
-                                                   requestedLastService: trigger.reminderKind == .lastService ? trigger.dedupeKey : nil)
-                // Sign-out can finish while the notification centre is handling this tap.
-                if trigger.reminderKind == .lastService, segment != scope.segment || currentClient?.isCurrentSession != true,
-                   let id = LioServerReminderPlanner.identifier(trigger, scope: scope) {
-                    await center.remove(id)
-                    LioServerReminderLedger(defaults: defaults, scope: scope).forget(id)
-                    return nil
-                }
-                return result
+                return try? await sync.apply(settings: settings, profile: profile ?? .init(), rules: try? LioArrivalRules.bundled(),
+                                             now: now, language: language, server: .records(currentRecords),
+                                             requestedLastService: trigger.reminderKind == .lastService ? trigger.dedupeKey : nil,
+                                             isCurrent: isCurrent)
             }
-            guard let result else { return .failed }
+            guard let result, isCurrent() else { return .failed }
             if result == .notAllowed { return .notAllowed }
-            return await isSet(trigger, scope: scope) ? .set : .notSet
+            let pending = await isSet(trigger, scope: scope)
+            guard isCurrent() else { return .failed }
+            return pending ? .set : .notSet
         case .bookingRelease?:
             guard let rule = trigger.rule, let visit = LioAttractionBookingRule.day(trigger.day) else { return .failed }
             let scheduler = LioAttractionReminderScheduler(center: center, scope: scope, defaults: defaults)
@@ -273,10 +307,11 @@ final class LioReminderBoard {
         store.save(settings)
         revision += 1
         let sync = LioReminderSync(center: center, scope: scope, defaults: defaults)
-        let records = records
-        _ = await LioReminderSyncLine.run {
+        let trip = currentTrip
+        let input: LioServerReminderInput = recordsTrip != nil && recordsTrip == trip ? .records(records) : .keep
+        _ = await LioReminderSyncLine.run { [self] in
             try? await sync.apply(settings: settings, profile: profile, rules: try? LioArrivalRules.bundled(), now: now,
-                                  language: language, server: .records(records))
+                                  language: language, server: input, isCurrent: { matches(scope, trip: trip) })
         }
     }
 
@@ -441,8 +476,9 @@ struct LioReminderRefresher: View {
             .accessibilityHidden(true)
             .task(id: Key(active: scenePhase == .active, wakeups: board.wakeups, segment: scope?.segment)) {
                 guard scenePhase == .active, let scope else { return }
-                board.request(.init(client: client, scope: scope,
-                                    profile: LioReminderProfile.read(services, nationality: nationality), language: language))
+                let read = { @MainActor [services, nationality] in LioReminderProfile.read(services, nationality: nationality) }
+                board.request(.init(client: client, scope: scope, profile: read(), language: language,
+                                    readTrip: { read().currentTrip }))
             }
     }
 }

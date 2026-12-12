@@ -34,9 +34,9 @@ struct LioReminderBoardTests {
         }
     }
 
-    private func reply(_ records: [[String: Any]], trip: String = "trip-1") -> Data {
+    private func reply(_ records: [[String: Any]], trip: String = "trip-1", version: Int64 = 3) -> Data {
         try! JSONSerialization.data(withJSONObject: ["version": "TRIP-REMINDERS.1", "request_id": "r", "trip_id": trip,
-                                                    "trip_version": 3, "triggers": records])
+                                                    "trip_version": version, "triggers": records])
     }
 
     private func profile(trip: String = "trip-1", version: Int64 = 3, fromServer: Bool = true) -> LioTravelProfile {
@@ -80,6 +80,7 @@ struct LioReminderBoardTests {
                             now: now.addingTimeInterval(600), rules: nil)
         #expect(exchanges.requests.count == 1)
         // The trip was edited: at once.
+        exchanges.body = reply([booking], version: 4)
         await board.refresh(client: client, scope: scope, profile: profile(version: 4), language: .chinese,
                             now: now.addingTimeInterval(660), rules: nil)
         #expect(exchanges.requests.count == 2)
@@ -146,7 +147,8 @@ struct LioReminderBoardTests {
         let slow = LioTripReminderClient(baseURL: URL(string: "https://api-beta.go2china.space")!, isCurrent: { true },
                                          bearer: { "t" }) { request in
             exchanges.requests.append(request)
-            try await Task.sleep(for: .milliseconds(100))
+            if exchanges.requests.count == 1 { try await Task.sleep(for: .milliseconds(100)) }
+            else { exchanges.body = self.reply([self.booking], version: 4) }
             return (exchanges.body, HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
         }
         board.request(.init(client: slow, scope: scope, profile: profile(), language: .chinese))
@@ -357,6 +359,7 @@ extension LioReminderBoardTests {
         #expect(exchanges.requests.first?.url?.query?.contains("last_service") == true)
         await board.mute(card, scope: scope, language: .english, now: now)
         #expect(settings.load().mutedKinds.contains(.lastService))
+        exchanges.body = reply([service(), closed], version: 4)
         await board.refresh(client: client(exchanges), scope: scope, profile: profile(version: 4), language: .english,
                             now: now, rules: nil)
         #expect(exchanges.requests.count == 2)
@@ -474,5 +477,133 @@ extension LioReminderBoardTests {
         let store = try #require(UserDefaults(suiteName: suite))
         try await LioAttractionReminderPurge.signOut(account: account, in: center, defaults: store)
         #expect(LioServerReminderLedger(defaults: store, scope: .init(account: account)).load().isEmpty)
+    }
+}
+
+extension LioReminderBoardTests {
+    /// Run the competing action *inside* the awaited centre call. No sleeps, polling or real notifications.
+    private final class InterleavingCenter: LioAttractionReminderCenter, LioReminderNotifications {
+        let inner = SharedFakeNotificationCenter()
+        @MainActor init() {}
+        @MainActor var duringAuthorization: (() async throws -> Void)?
+        @MainActor var duringAdd: ((String) async throws -> Void)?
+        @MainActor var deliverOnAdd = false
+
+        @MainActor func requestAuthorization() async -> Bool {
+            do { try await duringAuthorization?(); return true }
+            catch { Issue.record(error); return false }
+        }
+        @MainActor func add(_ request: LioAttractionReminder.Request) async throws {
+            try await duringAdd?(request.id)
+            try await inner.add(request)
+            if deliverOnAdd { inner.fire(request.id) }
+        }
+        func remove(_ id: String) async { await inner.remove(id) }
+        func pendingIDs() async -> Set<String> { inner.pending }
+        func deliveredIDs() async -> Set<String> { inner.delivered }
+        func removePending(_ ids: [String]) { inner.removePending(ids) }
+        func removeDelivered(_ ids: [String]) { inner.removeDelivered(ids) }
+    }
+
+    @Test(arguments: ["permission", "last-trip-", "go-"])
+    func signingOutDuringATapCannotRestoreAnyPartOfItsBatch(_ step: String) async throws {
+        let suite = "g2c.last-service.signout.\(UUID().uuidString)"
+        let store = try #require(UserDefaults(suiteName: suite))
+        defer { store.removePersistentDomain(forName: suite) }
+        let center = InterleavingCenter(), inner = center.inner
+        let board = LioReminderBoard(defaults: store, center: center)
+        let body = reply([service(verified: true)])
+        var signedIn = true
+        let client = LioTripReminderClient(baseURL: URL(string: "https://example.invalid")!,
+                                          isCurrent: { signedIn }, bearer: { "t" }) { request in
+            (body, HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+        }
+        var trip = profile()
+        trip.stops = [.init(day: try #require(LioTripDay("2026-12-08")), time: "12:00", nameZH: "甲", nameEN: nil)]
+        LioReminderSettingsStore(defaults: store, scope: scope).save(.init(levels: [.leave: .inAppAndNotify]))
+        await board.refresh(client: client, scope: scope, profile: trip, language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        try #require(inner.pending == [scope.prefix + "go-1200-0.2026-12-08"])
+        let other = LioAttractionReminderScope(account: "account-b").prefix + "go-1200-0.2026-12-08"
+        try await inner.add(.init(id: other, fire: now, title: "", body: ""))
+        let signOut = { @MainActor in
+            signedIn = false
+            try await Self.signOut(self.account, center: inner, suite: suite)
+            #expect(inner.pending == [other] && inner.delivered.isEmpty)
+        }
+        center.deliverOnAdd = step == "last-trip-"
+        if step == "permission" { center.duringAuthorization = signOut }
+        else {
+            center.duringAdd = { id in
+                if id.hasPrefix(self.scope.prefix + step) { try await signOut() }
+            }
+        }
+        let result = await board.remind(card, scope: scope, language: .english, now: now, profile: trip)
+        #expect(!signedIn && result == .failed)
+        #expect(inner.pending == [other] && inner.delivered.isEmpty)
+        #expect(LioServerReminderLedger(defaults: store, scope: scope).load().isEmpty)
+    }
+
+    @Test(arguments: [true, false])
+    func tripChangedWhileSchedulingCannotLeaveAnOldReminder(_ duringAdd: Bool) async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        exchanges.body = reply([service(verified: true)])
+        var selected = profile()
+        await board.refresh(client: client(exchanges), scope: scope, profile: selected, language: .english, now: now,
+                            rules: nil, readTrip: { selected.currentTrip })
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        if duringAdd { center.duringAdd = { _ in selected = self.profile(version: 4) } }
+        else { center.duringAuthorization = { selected = self.profile(trip: "trip-2") } }
+        let result = await board.remind(card, scope: scope, language: .english, now: now, profile: selected)
+        #expect(result == .failed && selected.currentTrip != profile().currentTrip)
+        #expect(board.cards(scope: scope, now: now).isEmpty)
+        #expect(center.inner.pending.isEmpty && center.inner.delivered.isEmpty)
+        #expect(LioServerReminderLedger(defaults: store, scope: scope).load().isEmpty)
+    }
+
+    @Test func changingTripsDuringAnOutageKeepsOnlyExistingNotifications() async throws {
+        let store = defaults(), center = SharedFakeNotificationCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        exchanges.body = reply([service("2026-12-13", verified: true), service(verified: true)])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let cards = board.cards(scope: scope, now: now)
+        try #require(cards.count == 2)
+        try #require(await board.remind(cards[0], scope: scope, language: .english, now: now, profile: profile()) == .set)
+        let waiting = center.pending
+        let other = profile(trip: "trip-2", version: 1)
+        #expect(await board.remind(cards[1], scope: scope, language: .english, now: now, profile: other) == .failed)
+        exchanges.status = 503
+        await board.refresh(client: client(exchanges), scope: scope, profile: other, language: .english, now: now, rules: nil)
+        #expect(board.cards(scope: scope, now: now).isEmpty)
+        #expect(await board.remind(cards[1], scope: scope, language: .english, now: now, profile: other) == .failed)
+        #expect(center.pending == waiting && waiting.count == 1)
+        exchanges.status = 200
+        var fresh = service(verified: true, key: "new-line")
+        fresh["subject"] = ["trip_id": "trip-2", "item_id": "b", "key": "new-line"]
+        exchanges.body = reply([fresh], trip: "trip-2", version: 1)
+        await board.refresh(client: client(exchanges), scope: scope, profile: other, language: .english, now: now, rules: nil)
+        let newCard = try #require(board.cards(scope: scope, now: now).first)
+        #expect(newCard.tripID == "trip-2" && center.pending.isEmpty)
+        #expect(await board.remind(newCard, scope: scope, language: .english, now: now, profile: other) == .set)
+        #expect(center.pending.count == 1 && center.pending.isDisjoint(with: waiting))
+    }
+
+    @Test func aStaleVersionIsReadOnceMoreAndNeverMarksTheNewVersionFresh() async throws {
+        let center = SharedFakeNotificationCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: defaults(), center: center)
+        exchanges.body = reply([service(verified: true)])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let old = try #require(board.cards(scope: scope, now: now).first)
+        let edited = profile(version: 4)
+        await board.refresh(client: client(exchanges), scope: scope, profile: edited, language: .english, now: now, rules: nil)
+        #expect(exchanges.requests.count == 3 && board.cards(scope: scope, now: now).isEmpty)
+        #expect(await board.remind(old, scope: scope, language: .english, now: now, profile: edited) == .failed)
+        #expect(center.pending.isEmpty)
+        exchanges.body = reply([service(verified: true, key: "edited-line")], version: 4)
+        await board.refresh(client: client(exchanges), scope: scope, profile: edited, language: .english, now: now, rules: nil)
+        let fresh = try #require(board.cards(scope: scope, now: now).first)
+        #expect(exchanges.requests.count == 4 && fresh.key == "edited-line")
+        #expect(await board.remind(fresh, scope: scope, language: .english, now: now, profile: edited) == .set)
     }
 }
