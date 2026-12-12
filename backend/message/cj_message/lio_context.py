@@ -403,8 +403,8 @@ _JUST_SAVED_ZH = re.compile(
 # #3079: a direct update claim after a memory command yielded to the safety lead.
 # Match only the whole sentence, so a readback, a question or a trip edit stays intact.
 _UPDATED_ZH = re.compile(r'\s*(?:我(?:已经|已|刚刚?)(?:为你|帮你|给你)?更新了?|(?:已经|已)(?:为你|帮你|给你)更新了?'
-                         r'|我(?:为你|帮你|给你)?更新了)(?:你的)?(?:记忆|偏好)了?[。！!.]?\s*')
-_UPDATED_EN = re.compile(r"\s*I(?:'ve| have) (?:just |now )?updated your (?:memory|preferences?)[.!]?\s*", re.I)
+                         r'|我(?:为你|帮你|给你)?更新了|(?:已经|已)更新了?(?=你的))(?:你的)?(?:记忆|偏好)了?[。！!.]?\s*')
+_UPDATED_EN = re.compile(r"\s*I(?:'ve| have)? (?:just |now )?updated your (?:memory|preferences?)[.!]?\s*", re.I)
 _NEGATED_EN = re.compile(r"\b(?:not|no|nothing|never|can't|cannot|won't)\b|n't\b", re.I)
 _NEGATED_ZH = re.compile(r'没|未|不会|不能|无法|并不')
 FOLLOW_THIS_TURN = ('这次对话我会照这个来。', "I'll go with that in this chat.")

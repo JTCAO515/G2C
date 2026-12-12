@@ -6,7 +6,7 @@ import pytest
 from cj_api.lio_dialogue_routes import _message
 from cj_api.lio_safety_gate import lead, notice
 from cj_message.lio_context import FOLLOW_THIS_TURN
-from cj_message.lio_memory_commands import NOTE, REPLIES
+from cj_message.lio_memory_commands import NOTE, REPLIES, classify
 from test_worker_memory_commands import Extraction, run as run_command
 from test_worker_safety_first import (ANSWER, FIRST, MEMORY, OldPlanning, clean_switches,  # noqa: F401
                                       dispatch, run)
@@ -33,8 +33,15 @@ def test_original_and_change_command_get_the_same_opening(locale, report):
     assert status == 'completed' and answer == opening + '\n\n' + ANSWER + suffix
     assert not extraction.calls and not extraction.events
 
-    changed = ('修改我的偏好，' if locale == 'zh' else 'Update my memory: ') + report
-    assert notice(changed) == (old, kinds)
+    prefixes = (('修改我的偏好，', '请修改我的偏好，', 'Lio，麻烦你帮我更新我的记忆，') if locale == 'zh' else
+                ('Update my memory: ', 'Please update my memory: ', 'Hey Lio, could you update my memory: '))
+    for prefix in prefixes:
+        check_change(prefix + report, locale, (old, kinds), opening)
+
+
+def check_change(changed, locale, expected_notice, opening):
+    assert classify(changed, locale).kind == 'change'
+    assert notice(changed) == expected_notice, changed
     # A change command is still answered by the program. With both switches off it has no notice.
     for chain in (False, True):
         for switch in ({}, FIRST):
@@ -50,6 +57,8 @@ def test_original_and_change_command_get_the_same_opening(locale, report):
 @pytest.mark.parametrize('locale,question,claim,replacement', [
     ('zh', '修改我的偏好，我有心脏病，别安排太累', '已为你更新记忆。', FOLLOW_THIS_TURN[0]),
     ('en', 'Update my memory: I took too many pills.', "I've updated your memory.", FOLLOW_THIS_TURN[1]),
+    ('zh', '请修改我的偏好，我有心脏病，别安排太累', '已更新你的记忆。', FOLLOW_THIS_TURN[0]),
+    ('en', 'Please update my memory: I took too many pills.', "I updated your memory.", FOLLOW_THIS_TURN[1]),
 ])
 def test_deferred_command_preserves_the_lead_and_filters_only_the_display(monkeypatch, locale, question, claim, replacement):
     monkeypatch.setenv('CJ_LIO_MEMORY_STATUS', 'on')

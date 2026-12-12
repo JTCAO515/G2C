@@ -28,7 +28,7 @@ between Latin and CJK characters for the new patterns); the traveler's words are
 """
 import re
 
-from cj_message import lio_safety
+from cj_message import lio_memory_commands, lio_safety
 
 from .lio_safety_constraints import normalize
 
@@ -656,8 +656,12 @@ _BITE = _r(r'咬|叮|蛰|蜇', r"\bbit\w*|\bsting\w*|\bstung\b")
 _AFRAID_NOW = re.compile(r'(?:好|很|真的|非常)?害怕(?!去|会|到时)(?=[\s，,。！!]|[^，,。？?！!]*(?:了|正在|一直|现在))')
 
 # Only for deciding whether the cry stands alone. A change command still takes its own route (#3089).
-_CHANGE_PREFIX = _r(r'^\s*(?:把我的(?:记忆|偏好)(?:改成|改为)|(?:修改|更新|更改)我的(?:记忆|偏好)[,:\s])',
-                    r'^\s*(?:update|change|edit) my (?:memory|preferences?)[,:\s]')
+# Share the command recogniser's greetings and polite forms. Calling classify here would re-enter the gate.
+_CHANGE_PREFIX = _r(
+    r'^\s*' + lio_memory_commands._LIO_ZH + lio_memory_commands._PLEASE_ZH +
+    r'(?:把我的(?:记忆|偏好)(?:改成|改为)|(?:修改|更新|更改)我的(?:记忆|偏好)[,:\s])',
+    r'^\s*' + lio_memory_commands._LIO_EN + lio_memory_commands._PLEASE_EN +
+    r'(?:update|change|edit) my (?:memory|preferences?)[,:\s]')
 
 
 def _acute(plain):
