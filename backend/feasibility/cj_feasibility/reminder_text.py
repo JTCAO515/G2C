@@ -302,13 +302,24 @@ _DATE = re.compile(r'(\d{4})-(\d{2})-(\d{2})')
 _CLOCK = re.compile(r'(\d{2}):(\d{2})')
 
 
+# A code or ID may look like a number, date or clock. Only the fields used for that purpose can supply one.
+_QUOTED_FACTS = {'weather_alert': ('headline', 'event_name'), 'last_service': ('line',)}
+_TIME_FACTS = {
+    'booking_release': ('visit_day', 'first_day', 'opens_at'),
+    'closed_day': ('visit_day',),
+    'last_service': ('day', 'planned_departure', 'last_departure'),
+    'weather_alert': ('visit_day', 'issued_at', 'expires_at'),
+}
+
+
 def _allowed_strings(record, name):
     """Strings quoted as they are: the item name, the sources' titles and the record's text facts (official wording,
     sender, line). Dates and times are not among them: those must appear in a short form (`_allowed_tokens`)."""
     out = [name] if name else []
     out.extend(s['title'] for s in record['sources'])
-    out.extend(v for v in record['facts'].values()
-               if type(v) is str and not _DATE.match(v) and not _CLOCK.fullmatch(v))
+    # A headline may start with a date. Allow the complete quote, never a bare date or clock.
+    quotes = (record['facts'].get(key) for key in _QUOTED_FACTS.get(record['kind'], ()))
+    out.extend(v for v in quotes if type(v) is str and not _DATE.fullmatch(v) and not _CLOCK.fullmatch(v))
     return [_fold(s) for s in out if s]
 
 
@@ -320,7 +331,8 @@ def _allowed_tokens(record):
         if type(value) is int and key in _NUMBER_CONTEXT and not (unverified and key == 'buffer_minutes'):
             numbers[str(value)] = _NUMBER_CONTEXT[key]
     departs = [record['expires_at']] if _leaves_next_day(record) else []
-    for value in [record.get('day'), *record['facts'].values(), *departs]:
+    times = (record['facts'].get(key) for key in _TIME_FACTS.get(record['kind'], ()))
+    for value in [record.get('day'), *times, *departs]:
         if type(value) is not str:
             continue
         if (day := _DATE.match(value)) is not None:
