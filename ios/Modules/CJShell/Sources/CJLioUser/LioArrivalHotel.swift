@@ -3,12 +3,14 @@ import SwiftUI
 /// Only the traveller's saved stay supplies a destination. Never fall back to a plan or an English address.
 extension LioArrivalHotel {
     var shortcutAddress: String? {
-        // Exclude recommendations, city-only labels and repeated names.
+        // Require a named street or village followed by a house number. A district or 街道 alone
+        // cannot distinguish branches, even if the traveller explicitly saved the hotel.
+        let numberedAddress = #"\p{Han}(?:路|街|巷|(?<!街)道|弄|村|胡同)\s*[甲乙丙丁]?\s*[1-9１-９一二三四五六七八九十百千][0-9０-９零〇一二三四五六七八九十百千]*\s*号"#
         let name = nameZH.trimmingCharacters(in: .whitespacesAndNewlines)
         guard source == .myHotel, !name.isEmpty,
               let saved = addressZH?.trimmingCharacters(in: .whitespacesAndNewlines),
-              saved != name, saved.range(of: #"未知|待确认|不详|不知道"#, options: .regularExpression) == nil,
-              saved.range(of: #"\p{Han}.*(?:[路街巷道弄号村镇段栋座楼]|大厦|广场|小区|胡同|机场)"#, options: .regularExpression) != nil else { return nil }
+              saved != name, saved.range(of: #"未知|待确认|不详|不知道|暂无|缺失|无门牌|未提供"#, options: .regularExpression) == nil,
+              saved.range(of: numberedAddress, options: .regularExpression) != nil else { return nil }
         return saved
     }
 }

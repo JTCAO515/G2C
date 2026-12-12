@@ -29,6 +29,26 @@ struct LioArrivalHotelTests {
         #expect(LioArrivalHotel(myHotel: stay("示例路8号", name: " ")).shortcutAddress == nil)
     }
 
+    @MainActor @Test func savedSearchResultsNeedMoreThanAnAdministrativeNameOrAddressHint() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioReturnHotelStore(directory: directory, isCurrent: { true })
+        let insufficient = ["江苏省镇江市", "江西省景德镇市", "北京市东城区东华门街道", "暂无门牌号",
+                            "东城区王府井东街", "王府井东街暂无门牌号", "东华门街道8号", "江苏省镇江市8号"]
+        let complete = ["东城区王府井东街8号", "江苏省镇江市中山路18号", "江西省景德镇市珠山路８号",
+                        "北京市东城区东华门街道王府井东街甲八号"]
+        for address in insufficient + complete {
+            let data = Data("""
+            {"version":"TAXI.1","items":[{"name_zh":"示例连锁酒店","address_zh":"\(address)",
+              "lat":40,"lng":116,"coordinate_system":"GCJ-02"}]}
+            """.utf8)
+            let place = try #require(LioTaxiWire.readPlaces(data).first)
+            try store.save(LioStayHotel(place: place, roomNumber: nil, source: .manual))
+            let saved = try #require(store.load())
+            #expect(LioArrivalHotel(myHotel: saved).shortcutAddress == (complete.contains(address) ? address : nil))
+        }
+    }
+
     @MainActor @Test func aRevokedAccountCannotSupplyTheArrivalHotel() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
