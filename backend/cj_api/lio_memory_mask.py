@@ -30,8 +30,8 @@ given which item. That rule stays as the fallback; with the switch on it is narr
   the references' own conversation only (`Mask.within_conversation`), never the whole account again: erased originals
   are still dropped and stopped origins still masked, exactly as before (review of #3023, B1; 总控 1014). That rule
   cannot see another conversation's erased originals or withheld replies, so a context record naming a message
-  outside the conversation is not trusted there (its reply keeps the rule before records, as the incomplete record
-  #2966 wrote for such a RUN before #3016), and HarnessState.load records a RUN that was handed another
+  outside the conversation cannot release the reply after a stop, even with an empty Memory list (#3022).
+  HarnessState.load records a RUN that was handed another
   conversation's turns under such a mask incomplete (`fail`).
 * A record that says its RUN had no Memory run at all counts as given no Memory item (it is not withheld under the
   "ever stopped" rule above for want of a `lio_memory_given` record).
@@ -180,7 +180,7 @@ def _removal_targets(clause, forms):
             yield set()
 
 
-def _removal_mentions(db, binding, stopped, ids, *, within=False):
+def _removal_mentions(db, binding, stopped, ids, *, unmatched_fence, within=False):
     """Re-use the pilot preference forms to distinguish a deletion that names a different
     slot. Text is checked locally against its receipt, never returned or added to effects.
     When either side is ambiguous, protect the explicit memory removal, not ordinary turns.
@@ -221,18 +221,48 @@ def _removal_mentions(db, binding, stopped, ids, *, within=False):
                         hidden.add(mid)
                     else:
                         removals.setdefault(mid, set()).update(targets)
-    unknown = not sources or sources.keys() != stopped or not all(sources.values())
+    # Only narrow by slot when every account fence was matched. Each scoped message
+    # has one receipt and its full reference contributes one distinct digest. A local
+    # match must not hide the fact that another chat's erased source is out of sight.
+    unknown = unmatched_fence or not sources or sources.keys() != stopped or not all(sources.values())
     affected = set().union(*sources.values())
     hidden.update(mid for mid, targets in removals.items() if unknown or targets & affected)
     return hidden
 
 
-def read_mask(database, binding, refs):
+def _conversation_windows(binding, refs):
+    """The current conversation stops before this RUN, each other one at its last visible turn."""
+    from types import SimpleNamespace
+
+    groups = {}
+    for ref in refs:
+        groups.setdefault((ref['conversation_id'], ref['generation']), []).append(ref)
+    for (conversation, generation), group in groups.items():
+        here = (conversation, generation) == (binding.conversation_id, binding.generation)
+        end = binding.message_sequence if here else max(r['sequence'] for r in group) + 1
+        window = SimpleNamespace(scope=binding.scope, run_id=binding.run_id, conversation_id=conversation,
+                                 generation=generation, message_sequence=end)
+        yield window, group
+
+
+def _timeline_over_limit(db, binding, refs, digest, epoch):
+    dropped, masked, withheld = set(), set(), set()
+    for window, group in _conversation_windows(binding, refs):
+        ids = [ref['message_id'] for ref in group]
+        rows = _read_within_conversation(db, window, ids, digest, timeline_refs=group)
+        part = _within_conversation(epoch, group, ids, *rows)
+        dropped.update(part.dropped)
+        masked.update(part.masked)
+        withheld.update(part.withheld)
+    return Mask(epoch, frozenset(dropped), frozenset(masked), frozenset(withheld), within_conversation=True)
+
+
+def read_mask(database, binding, refs, *, timeline=False):
     """The Mask for these original references (aligned with the answer context), or None when it cannot be decided.
 
     Weighed over the whole account (#3016): `binding` gives the scope and the current RUN (its own message is left
     out); the references may be of any conversation. Past MAX_SCAN, weighed within the binding's conversation only,
-    as before #3016 (`Mask.within_conversation`; the references are then that conversation's)."""
+    as before #3016 (`Mask.within_conversation`). For a timeline, split by conversation only past the cap."""
     from psycopg import Error as DatabaseError
     ids = [ref['message_id'] for ref in refs]
     scope = binding.scope
@@ -245,9 +275,15 @@ def read_mask(database, binding, refs):
             if len(receipts) > MAX_SCAN:
                 # Past the limit (B1 of #3023): the reads of the rule before #3016, of this conversation only; the
                 # account is not read again.
-                _audit.info('LIO_MEMORY_MASK_WITHIN_CONVERSATION run_id=%s reason=scan_limit', binding.run_id)
+                if timeline:
+                    return _timeline_over_limit(db, binding, refs, digest, epoch)
                 within = _read_within_conversation(db, binding, ids, digest)
             else:
+                if timeline:
+                    known = {(mid, cid, gen, seq, sha) for mid, cid, gen, seq, sha, _ in receipts}
+                    if any((r['message_id'], r['conversation_id'], r['generation'], r['sequence'],
+                            r['input_sha256']) not in known for r in refs):
+                        raise ValueError('timeline receipt mismatch')
                 fenced = {row[0] for row in db.execute(
                     "SELECT reference_sha256 FROM cj_memory_erasure_fence WHERE scope_digest=%s AND kind='message'",
                     (digest,)).fetchall()}
@@ -292,7 +328,9 @@ def read_mask(database, binding, refs):
                         _union(given, message_id, None if record is None else tuple(record))
                     elif value.startswith(CONTEXT_EFFECT):
                         _union(contexts, message_id, parse_context(value))
-                mentions = _removal_mentions(db, binding, origins | erased, list(messages)) if origins or erased else set()
+                mentions = _removal_mentions(
+                    db, binding, origins | erased, list(messages),
+                    unmatched_fence=len(erased) != len(fenced)) if origins or fenced else set()
     except (DatabaseError, ValueError, TypeError, KeyError) as error:
         _audit.info('LIO_MEMORY_MASK_UNAVAILABLE run_id=%s error=%s', binding.run_id, type(error).__name__)
         return None
@@ -377,16 +415,9 @@ def _withheld(mid, late, ever_stopped, active, given_records, context, stopped_o
     return mid in stopped_originals or bool(context.originals & bad_digests)
 
 
-def _read_within_conversation(db, binding, ids, digest):
-    """For an account past MAX_SCAN (B1 of #3023, 总控 1014): the reads of read_mask before #3016, of the binding's
-    conversation only (main before #3023, unchanged but for one point, only ever stricter).
-
-    That point: a context record naming a message that is not an earlier message of this conversation (the receipts
-    read here) is not trusted, like an incomplete record. Weighed within one conversation, another conversation's
-    erased original or withheld reply is not seen, so such a record could let a reply that may repeat one through.
-    Before #3016 no complete record named another conversation (HarnessState.load called `fail` for such a RUN), so on
-    those rows the result is the rule as it was; a record #3016 wrote complete for such a RUN reads as it would have
-    been written then (incomplete)."""
+def _read_within_conversation(db, binding, ids, digest, *, timeline_refs=None):
+    """Read this conversation only. Untrusted cross-chat quotes must not get through via a Memory effect."""
+    _audit.info('LIO_MEMORY_MASK_WITHIN_CONVERSATION run_id=%s reason=scan_limit', binding.run_id)
     scope = binding.scope
     fenced = {row[0] for row in db.execute(
         "SELECT reference_sha256 FROM cj_memory_erasure_fence WHERE scope_digest=%s AND kind='message'",
@@ -412,6 +443,10 @@ def _read_within_conversation(db, binding, ids, digest):
         'SELECT message_id,sequence,input_sha256 FROM cj_message_receipt WHERE scope=%s '
         'AND conversation_id=%s AND generation=%s AND sequence<%s',
         (scope, binding.conversation_id, binding.generation, binding.message_sequence)).fetchall()
+    if timeline_refs is not None:
+        known = set(receipts)
+        if any((r['message_id'], r['sequence'], r['input_sha256']) not in known for r in timeline_refs):
+            raise ValueError('conversation receipt mismatch')
     erased = set()
     for message_id, sequence, input_sha256 in receipts if fenced else ():
         ref = dict(conversation_id=binding.conversation_id, generation=binding.generation,
@@ -427,7 +462,11 @@ def _read_within_conversation(db, binding, ids, digest):
     # Within MAX_SCAN, the records of every earlier message (a reply may have shown one outside the window);
     # beyond it, the window's own Memory records only and the old rule.
     scan = len(receipts) <= MAX_SCAN
-    own = {message_digest(message_id) for message_id, _, _ in receipts}
+    # For a very long chat we only have effects for this window. A reply outside it
+    # cannot be checked for indirect quotes, even if its receipt belongs to this chat.
+    window_ids = set(ids)
+    own = {message_digest(mid) for mid, _, _ in receipts if scan or mid in window_ids}
+    untrusted = set()
     given, contexts = {}, {}
     for message_id, value in db.execute(
             'SELECT m.message_id,e.value FROM cj_message_receipt m JOIN cj_run_event e USING(scope,run_id) '
@@ -439,16 +478,27 @@ def _read_within_conversation(db, binding, ids, digest):
         if value.startswith(GIVEN_EFFECT):
             record = parse_given(value)
             _union(given, message_id, None if record is None else tuple(record))
-        elif scan and value.startswith(CONTEXT_EFFECT):
+        elif value.startswith(CONTEXT_EFFECT):
             context = parse_context(value)
-            if context is not None and not (context.originals | context.replies) <= own:
-                context = None   # it names another conversation's message: not trusted here (see above)
+            if context is not None and (not context.originals <= own or not context.replies <= own):
+                untrusted.add(message_id)
+                context = None
             _union(contexts, message_id, context)
+    if ever_stopped:
+        # Complete Memory effects (even []) say nothing about seeing another conversation.
+        # Keep unverifiable replies out, including when several effects belong to one RUN.
+        if timeline_refs is not None:
+            untrusted.update(mid for mid in given if not contexts.get(mid))
+        if untrusted:
+            _audit.info('LIO_MEMORY_MASK_UNVERIFIED_CONTEXT run_id=%s replies=%d', binding.run_id, len(untrusted))
+            for mid in untrusted:
+                given[mid] = None
     if origins or fenced:
         # A fenced source in a different conversation may be out of sight. Do not read
         # that conversation again; handle explicit removal requests here conservatively.
         window = [mid for mid, _, _ in receipts] if scan else ids
-        mentions = _removal_mentions(db, binding, origins | erased, window, within=True)
+        mentions = _removal_mentions(db, binding, origins | erased, window,
+                                     unmatched_fence=len(erased) != len(fenced), within=True)
         origins.update(mentions)
         for mid, sequence, _ in receipts:
             if mid in mentions:
@@ -464,12 +514,17 @@ def _within_conversation(epoch, refs, ids, fenced, active, origins, cutoff, rece
     stopped_originals = origins | erased | dropped
     sequences = {ref['message_id']: ref['sequence'] for ref in refs}
     sequences.update({message_id: sequence for message_id, sequence, _ in receipts})
-    order = sorted(sequences, key=sequences.get) if scan else ids
+    order = sorted(sequences if scan else ids, key=sequences.get)
     withheld_all, withheld_digests = set(), set()
     bad_digests = {message_digest(mid) for mid in stopped_originals}
     for mid in order:
-        if _withheld_in_conversation(mid, sequences[mid], cutoff, ever_stopped, active, given.get(mid, ()),
-                                     contexts.get(mid, ()), stopped_originals, bad_digests, withheld_digests):
+        # A long chat keeps the old cutoff even for a complete record. Its window's
+        # context may only withhold more (e.g. a reply quoting a withheld reply).
+        legacy = not scan and _withheld_in_conversation(
+            mid, sequences[mid], cutoff, ever_stopped, active, given.get(mid, ()), (),
+            stopped_originals, bad_digests, withheld_digests)
+        if legacy or _withheld_in_conversation(mid, sequences[mid], cutoff, ever_stopped, active, given.get(mid, ()),
+                                               contexts.get(mid, ()), stopped_originals, bad_digests, withheld_digests):
             withheld_all.add(mid)
             withheld_digests.add(message_digest(mid))
     return Mask(epoch, dropped, masked, frozenset(withheld_all & set(ids)) | dropped | masked,
