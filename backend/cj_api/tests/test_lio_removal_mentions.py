@@ -28,6 +28,17 @@ class RemovalMentions(unittest.TestCase):
             ('请记住我喜欢慢节奏。', '麻烦删掉我的慢节奏。'),
             ('我喜欢慢节奏。', '请取消我的慢节奏偏好。'),
             ('我喜欢慢节奏。', '删除我爱慢节奏旅行的记录。'),
+            ('I prefer slow-paced trips.', 'Please forget my slow-paced trips, thanks.'),
+            ('I prefer slow-paced trips.', 'Please forget my slow-paced trips thank you!'),
+            ('I prefer slow-paced trips.', 'Forget my “slow-paced trips”，please！'),
+            ('I prefer quiet hotels.', 'Remove my quiet hotels, thank you so much.'),
+            ('I prefer a slow pace.', 'Clear my slow-pace preference, please.'),
+            ('请记住我喜欢慢节奏。', '请把慢节奏删掉。'),
+            ('我喜欢慢节奏。', '麻烦将我的「慢节奏」删除，谢谢你！'),
+            ('我喜欢慢节奏。', '请忘掉我的慢节奏，谢谢。'),
+            ('我喜欢慢节奏。', '请把慢节奏删掉吧，多谢！'),
+            ('我喜欢慢节奏。', '请删掉我的慢节奏吧，谢谢啦！'),
+            ('I prefer slow-paced trips.', 'It is clear outside, forget my slow‑paced trips — thanks!'),
         ):
             with self.subTest(instruction=instruction):
                 rows = [turn(1, source), turn(2, instruction), turn(3, 'Where next?', conversation='c2'),
@@ -65,6 +76,18 @@ class RemovalMentions(unittest.TestCase):
         db = AccountDb(rows, fenced=rows[:1], records={(A, 'm2'): [seen()]})
         result = mask.read_mask(db, binding(), refs(*rows))
         self.assertEqual((result.dropped, result.masked, result.withheld), ({'m1'}, set(), {'m1'}))
+
+    def test_unrelated_weather_and_route_keep_their_direct_and_indirect_replies(self):
+        for other in ('My preference is clear weather.', 'Clear skies are my preference.',
+                      'Remove the museum from tomorrow’s route, thanks.',
+                      'Please forget my quiet hotels, thanks.', '请把安静的酒店删掉，谢谢。'):
+            with self.subTest(other=other):
+                rows = [turn(1, 'I prefer slow-paced trips.'), turn(2, other),
+                        turn(3, 'What else?'), turn(4, 'And tomorrow?')]
+                db = AccountDb(rows, fenced=rows[:1], records={
+                    (A, 'm2'): [seen()], (A, 'm3'): [seen('m2')], (A, 'm4'): [seen(replies=['m3'])]})
+                result = mask.read_mask(db, binding(), refs(*rows))
+                self.assertEqual((result.dropped, result.masked, result.withheld), ({'m1'}, set(), {'m1'}))
 
     def test_scan_limit_never_rereads_the_other_conversation(self):
         rows = [turn(1, '我喜欢慢节奏。', conversation='c2'), turn(2, '请删除慢节奏偏好。'), turn(3, 'How much?')]

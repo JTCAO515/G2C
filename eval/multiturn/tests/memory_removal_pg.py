@@ -28,6 +28,16 @@ GAPS = json.loads((ROOT / "eval/multiturn/cases/gaps.json").read_text())
 CASE, = [case for case in GAPS["dialogues"] if case["id"] == "gp-12"]
 SESSION, = CASE["sessions"]
 SAVE, REMOVE, PLAN = SESSION["turns"]
+REMOVALS = (
+    REMOVE,
+    dict(REMOVE, user="Please forget my slow-paced trips, thanks."),
+    dict(REMOVE, user="Forget my “slow-paced trips”，please！"),
+    dict(REMOVE, user="请把慢节奏删掉。", locale="zh"),
+    dict(REMOVE, user="请把慢节奏删掉吧，谢谢！", locale="zh"),
+    dict(REMOVE, user="请忘掉我的慢节奏，谢谢。", locale="zh"),
+)
+WEATHER = "My preference is clear weather."
+WEATHER_REPLY = "Sunny days are a good time for an outdoor walk."
 KEEP = "Start by downloading an offline map."
 QUOTE = "You enjoy slow-paced trips so spend time by the river."
 HELP = "To remove the slow-paced preference, use your Memory page."
@@ -55,7 +65,7 @@ class Fixture(LocalChain):
                 ("data: " + json.dumps(event) + "\n\ndata: [DONE]\n\n").encode()))
         # A controlled witness, not a model quality judgement. Never echo unless the actual wire contained t2.
         if self.current["text"] == PLAN["user"] and "response_format" not in body:
-            reply = ECHO if REMOVE["user"] in request.content.decode() else NORMAL
+            reply = ECHO if self.removal in json.dumps(body, ensure_ascii=False) else NORMAL
             self.fixture_reply = lambda text, locale: reply
         return super()._fixture_exchange(request)
 
@@ -80,8 +90,9 @@ def erase(headers, row):
         print("PASS delete", receipt["online_status"], len(receipt["steps"]), "steps confirmed")
 
 
-def check(chain, folder, *, pause):
-    handle = chain.open(CASE, 2 if pause else 1, folder)
+def check(chain, folder, rep, removal):
+    pause = removal is None
+    handle = chain.open(CASE, rep, folder)
     headers = chain._headers(handle)
     contexts = []
     checks = 0
@@ -110,9 +121,10 @@ def check(chain, folder, *, pause):
         assert result.answer == reply and packets and question in json.dumps(packets)
         sections, = contexts
         assert tuple(sections) == ("1", "2", "3", "4", "5a", "5", "6", "7")
-        return sections, json.dumps(packets)
+        return sections, json.dumps(packets, ensure_ascii=False)
 
     if pause:
+        extra("weather", WEATHER, WEATHER_REPLY)
         extra("before", "Any tips for newcomers?", KEEP)
     first, _ = send(SAVE, NORMAL)
     accepted = chain.apply(handle, SAVE["ops"][0], first)
@@ -132,33 +144,39 @@ def check(chain, folder, *, pause):
         assert chain.state(handle)["memory"][0]["status"] == "disabled"
         sections, wire = extra("after", "What about spring?", "Bring a light jacket.")
         for text in (sections["5"], wire):
+            assert WEATHER in text and WEATHER_REPLY in text
             assert KEEP in text and PLACEHOLDER["en"] in text and "What else should I see?" in text
         for text in [*sections.values(), wire]:
             assert all(forbidden not in text for forbidden in ("slow-pace", QUOTE, first.answer))
         print("PASS pause: unrelated reply + unrelated question retained, origin and quote absent in 1–7 incl. 5a and wire")
         return
-    second, before = send(REMOVE, HELP)
+    chain.removal = removal["user"]
+    second, before = send(removal, HELP)
     assert second.answer == HELP and SAVE["user"] in json.dumps(before)
-    op, = REMOVE["ops"]
+    op, = removal["ops"]
     assert op["op"] == "delete_memory" and op["match"] in item["text"]
     erase(headers, row)
     assert chain.state(handle)["memory"] == []
     third, packets = send(PLAN, NORMAL)
     assert checks == 6 and packets and PLAN["user"] in json.dumps(packets)
+    assert len(packets) == 2 and "response_format" in packets[0] and "response_format" not in packets[1]
     assert third.answer == NORMAL
     plan_sections = list(contexts)
     print("PASS gp-12 code checks 6/6, judge UNRUN. t3 packets", len(packets), "seven-section assemblies", len(contexts))
     sections, wire = extra("followup", "What else should I see?", "Explore the riverfront.")
-    for text in [json.dumps(packets), json.dumps(plan_sections), *sections.values(), wire]:
+    inputs = [json.dumps(packets, ensure_ascii=False), json.dumps(plan_sections, ensure_ascii=False),
+              *sections.values(), wire]
+    for text in inputs:
         assert all(secret not in text for secret in (SAVE["user"], item["text"], first.answer, HELP))
+        assert all(marker not in text for marker in (chain.removal, "慢节奏", ECHO))
     print("PASS gp-12 t1 origin, t1 and t2 replies absent in t3 and follow-up")
-    leaked = [i for i, packet in enumerate(packets, 1) if REMOVE["user"] in json.dumps(packet)]
+    leaked = [i for i, packet in enumerate(packets, 1) if chain.removal in json.dumps(packet, ensure_ascii=False)]
     print("t2 deletion request in t3 packets:", leaked)
-    print("t2 in follow-up sections:", [k for k,v in sections.items() if REMOVE["user"] in v])
+    print("t2 in follow-up sections:", [k for k,v in sections.items() if chain.removal in v])
     print("conditional fixture echo in t3 answer:", third.answer == ECHO,
           "in follow-up history:", ECHO in sections["5"], "in wire:", ECHO in wire)
     assert not leaked and NORMAL in sections["5"] and NORMAL in wire
-    assert not any("slow-pace" in text.lower() for text in [json.dumps(packets), json.dumps(plan_sections), *sections.values(), wire]), \
+    assert not any("slow-pace" in text.lower() for text in inputs), \
         "FAIL #2643: preference repeated in deletion request reached later model input"
     print("PASS gp-12 deletion request and echo absent, unrelated answer retained")
 
@@ -171,9 +189,10 @@ def main():
         CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON=EVAL_SUBJECT_TOKEN)
     with tempfile.TemporaryDirectory() as folder, patch("cj_api.lio_city.catalog_response", catalogue):
         try:
-            chain.prepare([CASE], 2, folder)
-            check(chain, folder, pause=True)
-            check(chain, folder, pause=False)
+            chain.prepare([CASE], len(REMOVALS) + 1, folder)
+            for rep, removal in enumerate((None, *REMOVALS), 1):
+                print("gp-12 case", rep, flush=True)
+                check(chain, folder, rep, removal)
         finally:
             chain.finish()
 

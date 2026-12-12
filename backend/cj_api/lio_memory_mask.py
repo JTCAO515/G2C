@@ -116,6 +116,30 @@ _REMOVE = re.compile(
     r"删除|删掉|删了|清除|清空|忘掉|忘记|去掉|停用|取消|别再用|不要再用", re.I)
 _DETERMINER = re.compile(r"^(?:(?:my saved|that saved|my|that|the)\s+|我(?:的)?|那个|那条)", re.I)
 _MEMORY = re.compile(r"\b(?:preferences?|memor(?:y|ies))\b|记忆|偏好|喜好|习惯|记录|记住|喜欢", re.I)
+_OBJECT_EDGES = " \t,，、:：~～…—–‘’“”「」『』《》'\""
+_COURTESY = re.compile(
+    r"(?:\b(?:please|(?:thanks|thank you)(?: a lot| very much| so much)?)|谢谢[你您]?[啊呀啦]?|多谢|麻烦了|辛苦了|好吗|可以吗)$", re.I)
+
+
+def _removes_preference(clause, verb, forms):
+    """A memory command, or a removal whose object is itself a supported preference."""
+    after = clause[verb.end():].strip(_OBJECT_EDGES)
+    # Chinese 把 / 将 puts the object before the verb, e.g. 请把慢节奏删掉，谢谢。
+    front = re.search(r'[把将]([^把将]+)$', clause[:verb.start()]) if not verb[0].isascii() else None
+    obj = front[1].removesuffix('给') if front else _COURTESY.sub('', after).rstrip(_OBJECT_EDGES).removesuffix('吧')
+    target = _DETERMINER.sub('', obj.strip(_OBJECT_EDGES)).strip(_OBJECT_EDGES)
+    normalized = re.sub(r'[-‐‑–—]+', ' ', target)
+
+    # "My preference is clear weather" and "clear skies are my preference" use an adjective.
+    # Require a direct memory object for clear, even when a noun occurs elsewhere in the clause.
+    if verb[0].casefold() == 'clear' and not (
+            _DETERMINER.match(after) or _MEMORY.match(target) or any(form.match(normalized) for form in forms)):
+        return False
+    # Without a memory noun, keep the whole-object check. "Remove the museum from tomorrow's
+    # route, thanks" must not be taken as a request to remove the museum preference.
+    return (_MEMORY.search(clause) is not None
+            or re.search(r"\b(?:prefer(?:red)?|remember(?:ed)?)\b", target, re.I) is not None
+            or any(form.fullmatch(target) or form.fullmatch(normalized) for form in forms))
 
 
 def _removal_mentions(db, binding, stopped, ids, *, within=False):
@@ -160,16 +184,7 @@ def _removal_mentions(db, binding, stopped, ids, *, within=False):
             sources[mid] = slots(text)
         elif _REMOVE.search(text):
             for clause in re.split(r'[.!?。！？;；\n]', text):
-                verb = _REMOVE.search(clause)
-                if not verb:
-                    continue
-                # Without a memory noun the object must itself be a supported preference.
-                # "Remove the museum from tomorrow's route" is not a preference withdrawal.
-                target = _DETERMINER.sub('', clause[verb.end():].strip()).replace('-', ' ')
-                # An English statement verb must follow the removal verb. “I prefer clear weather”
-                # contains both words but asks to remove nothing.
-                if (_MEMORY.search(clause) or re.search(r"\b(?:prefer(?:red)?|remember(?:ed)?)\b", target, re.I)
-                        or any(form.fullmatch(target) for form in forms)):
+                if any(_removes_preference(clause, verb, forms) for verb in _REMOVE.finditer(clause)):
                     removals.setdefault(mid, set()).update(slots(clause))
     unknown = not sources or sources.keys() != stopped or not all(sources.values())
     affected = set().union(*sources.values())
