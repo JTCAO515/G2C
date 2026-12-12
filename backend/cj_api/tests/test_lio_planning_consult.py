@@ -280,13 +280,14 @@ class PlanningConsult(unittest.TestCase):
     def test_connection_and_visit_questions_in_both_intakes(self):
         for first, city, locale, edits, facts in (
                 ('去北京玩三天', '北京', 'zh',
-                 ('故宫，能改在闭馆前一小时去吗？', '地铁要换乘吗？能改在开门后去吗？',
+                 ('故宫，能改在闭馆前一小时去吗？', '故宫，能改在闭馆前一小时吗？', '地铁要换乘吗？能改在开门后去吗？',
                   '故宫几点开门？能改乘公交吗？',
                   '地铁要换乘吗？晚饭改去这家餐厅行吗？', '晚饭改去这家餐厅行吗？地铁要换乘吗？',
                   '地铁要换乘吗，能改去免费景点吗？', '晚饭改去这家餐厅行吗？', '门票多少钱？晚饭改去这家餐厅行吗？',
                   '地铁要换乘吗？明天免费景点行吗？', '门票多少钱以及能坐地铁吗？',
                   '高铁票多少钱以及能去免费景点吗？', '故宫闭馆前一小时去行吗？'),
                  ('故宫，周一开门吗？', '地铁要换乘吗？', '坐地铁去机场需要换乘吗？', '高铁能直达北京吗？',
+                  '故宫门票能改在网上买吗？', '车票可以改在手机上买吗？',
                   '地铁要换乘吗？门票具体多少钱？', '长城的路线怎么走？', '明天去机场要多久？',
                   '故宫几点开门，怎么去？', '下午去需要预约吗？', '熊猫基地还有多少门票？',
                   '故宫的开放时间改了吗？', '故宫的开放时间改在几点？', '明天的高铁票改签要多少钱？',
@@ -303,7 +304,13 @@ class PlanningConsult(unittest.TestCase):
                   'How much are tickets and can I take the bus?',
                   'Can I see the free museum in place of the zoo?',
                   'Can I visit the Forbidden City before closing?', 'Can I arrive just before closing?',
-                  'Is the museum open and can I go to the free zoo?'),
+                  'Is the museum open and can I go to the free zoo?',
+                  'Can I visit the free museum in place of the temple?',
+                  'Should I do the free museum in place of the zoo tomorrow?',
+                  'Can I take the bus and visit the free museum?',
+                  'Can I take the bus and take the free tram?',
+                  'Can I take the bus and pay by card then visit a free museum?',
+                  'Can I take the bus and pay by card and can I take a taxi?'),
                  ('Does the metro go directly to the airport?', 'Do I need to change trains?',
                   'Does the train go straight to Beijing and do I need to transfer?',
                   'Is there a bus route to the Great Wall?', "What's the train schedule to Xi'an?",
@@ -322,7 +329,13 @@ class PlanningConsult(unittest.TestCase):
                   'Can I leave luggage before opening?',
                   'Can I visit the museum and use cash in place of Alipay?',
                   'Can I see prices in RMB in place of dollars?',
-                  'Is the station open and can I travel by train with a bike?'))):
+                  'Is the station open and can I travel by train with a bike?',
+                  'Can I take the bus and pay by card?', 'Can I take a taxi and pay in cash?',
+                  'Can I take the bus and bring my luggage?', 'Can I take the metro or is it closed for repairs?',
+                  'Can I visit without a reservation before closing?', 'Can I pay by card on the bus?',
+                  'Can I take the metro and pay with a foreign card?',
+                  'Can I take the bus and bring a folded stroller?', 'Can I take the train and pay by card on board?',
+                  'Is the metro closed for repairs?'))):
             stored = preview(first, city, locale)
             # The Worker fixture relabels the first turn prior-0 when the second arrives.
             stored['resolved_city_source_message_id'] = 'prior-0'
