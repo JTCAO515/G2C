@@ -50,6 +50,35 @@ class ShareSafe(unittest.TestCase):
             with self.subTest(key=key, text=text):
                 self.assertEqual(self.check_card(key, text, ShowCard('ask', written, 'Show this.', text)), [])
 
+    def test_request_words_inside_a_diagnosis_are_not_exempt(self):
+        for key, reason, written in (
+                ('allergy:wheat', '我有麸质不耐受', '我有麸质不耐受，请不要放小麦。'),
+                ('allergy:dairy', 'I am lactose intolerant', 'I am lactose intolerant. No lactose please.'),
+                ('no_stairs', 'I have arthritis and need step-free access', 'I have arthritis and need step-free access.')):
+            for card in (ShowCard('ask', written, 'Show this.'), SimpleNamespace(values={'request_zh': written})):
+                with self.subTest(key=key, card=card):
+                    self.assertEqual(self.check_card(key, reason, card), [('share_leak:reason', 'block')])
+
+    def test_dietary_and_access_requests_without_a_diagnosis(self):
+        for key, text, written in (
+                ('allergy:wheat', '我有麸质不耐受', '请不要放小麦。'),
+                ('allergy:wheat', '麸质', '请不要放麸质。'),
+                ('allergy:wheat', '请不要放麸质', '请不要放麸质。'),
+                ('allergy:dairy', 'lactose', 'No lactose please.'),
+                ('allergy:dairy', 'No lactose please.', 'No lactose please.')):
+            with self.subTest(text=text):
+                self.assertEqual(self.check_card(key, text, ShowCard('ask', written, 'Show this.')), [])
+        note = SimpleNamespace(values={'pickup_note': 'Please use the entrance with step-free access.'})
+        self.assertEqual(self.check_card('no_stairs', 'step-free access', note), [])
+
+    def test_bilingual_request_labels_are_allowed(self):
+        from cj_api.lio_safety_constraints import load
+        for key in checks.REQUEST_KEYS:
+            constraint = load().constraint(key)
+            for label in (constraint.label_zh, constraint.label_en):
+                with self.subTest(key=key, label=label):
+                    self.assertEqual(self.check_card(key, label, ShowCard('ask', label, 'Show this.')), [])
+
     def test_field_and_safety_boundaries(self):
         key, text = REASONS[1]
         for field in ('destination_zh', 'address_zh', 'place_zh', 'item_zh'):

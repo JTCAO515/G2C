@@ -305,11 +305,15 @@ def is_request(entry_key):
     return any(entry_key == key or entry_key.startswith(key + '.') or entry_key.startswith(key + ':') for key in REQUEST_KEYS)
 
 
-# Memory treats even a bare dietary or access request as private. Leave those words out only when classifying
-# a quoted request, so that a reason alongside them still counts. Paralysis and fatal reactions are missing
-# from the memory vocabulary.
-_REQUEST_WORDS = re.compile(r'清真|不吃猪肉?|吃素|素食|轮椅|无障碍|麸质|怕高|带婴儿|'
-                            r'\b(?:halal|no pork|eat pork|vegetarian|vegan|wheelchair|gluten|afraid of heights|with an infant)\b')
+# Memory treats even a bare dietary or access request as private. Exempt only whole requests:
+# removing a word like 麸质 from 我有麸质不耐受 would hide the diagnosis from private_categories.
+_REQUEST_ONLY = re.compile(
+    r'我?(?:(?:只吃|要)?清真|不吃猪肉?|吃素|素食|纯素|坐?轮椅|少走台阶)|怕高|带婴儿|'
+    r'请?(?:不要放|不加|无)?(?:麸质|乳糖)|(?:请提供|需要)?无障碍(?:入口|通道|坡道)?|'
+    r"(?:i )?(?:don't|do not) eat pork|(?:i use a )?wheelchair|few stairs|afraid of heights|with an infant|"
+    r'(?:please )?(?:halal|vegetarian|vegan|no pork|(?:no )?(?:gluten|lactose)|(?:gluten|lactose)-free|'
+    r'(?:step-free|wheelchair) access|(?:step-free|wheelchair[- ]accessible) entrance)(?: please)?')
+# Paralysis and fatal reactions are missing from the memory vocabulary.
 _HEALTH_REASON = re.compile(r'瘫痪|会死|致命|\b(?:paralys(?:is|ed)|paralyzed|fatal|(?:could|will|might) die)\b')
 
 
@@ -318,7 +322,9 @@ def _quotes_reason(key, text, face):
         return False
     if not is_request(key) and category(key) != 'allergy':
         return True
-    return bool(_HEALTH_REASON.search(text) or private_categories(_REQUEST_WORDS.sub(' ', text)))
+    if _REQUEST_ONLY.fullmatch(text.rstrip('.。!！')):
+        return False
+    return bool(_HEALTH_REASON.search(text) or private_categories(text))
 
 
 def _plain(text):
