@@ -1,4 +1,5 @@
 """#3012: run the actual capture budget, guard, command worker and timeline filter over a local store double."""
+import json
 from contextlib import nullcontext
 from datetime import datetime, timezone
 from types import SimpleNamespace
@@ -13,7 +14,7 @@ from cj_message.lio_context_given import parse_context
 from cj_message.lio_memory_commands import REPLIES
 from cj_message.lio_plan_memory import answer_guarded
 from cj_run.core import Binding
-from test_worker_memory_commands import ON, run
+from test_worker_memory_commands import Extraction, ON, run
 
 BINDING = Binding('scope', 'chat', 'g', 'm', 'r', 1)
 QUESTIONS = {'zh': '你记得我什么', 'en': 'What do you remember about me?'}
@@ -121,3 +122,57 @@ def test_damaged_payload_is_unavailable_for_both_answers_and_commands(payload, c
     assert (messages, given, status) == ([dict(role='user', content='q')], False, 'unavailable')
     for locale in QUESTIONS:
         assert answer(captured, locale, caplog, 'unreadable') == REPLIES['list', 'unreadable'][locale]
+
+
+def mixed_capture(invalid):
+    captured = capture((HOTEL,))
+    packet = json.loads(captured.payload)
+    packet['items'].append(invalid)
+    captured.payload = json.dumps(packet).encode()
+    return captured
+
+
+@pytest.mark.parametrize('locale', QUESTIONS)
+@pytest.mark.parametrize('invalid', [None, {'text': 42}])
+def test_mixed_damage_withholds_the_whole_packet_from_answer_and_list(locale, invalid, caplog, monkeypatch):
+    monkeypatch.setenv('CJ_LIO_MEMORY_STATUS', 'on')
+    monkeypatch.setenv('CJ_LIO_MEMORY_GUARD', 'on')
+    monkeypatch.setenv('CJ_LIO_MEMORY_CONSENT_REQUIRED', '1')
+    captured = mixed_capture(invalid)
+    question = '我喜欢什么住宿？' if locale == 'zh' else 'What lodging do I prefer?'
+    worker = SimpleNamespace(memory_run=captured, lio_memory=Extraction())
+    expected = [dict(role='user', content=question)]
+    assert answer(captured, locale, caplog, 'unreadable') == REPLIES['list', 'unreadable'][locale]
+    assert answer_guarded(worker, BINDING, captured.messages(question)) == (expected, False, 'unavailable')
+    for consent, status in ((False, 'not_granted'), (None, None)):
+        worker.lio_memory = Extraction(granted=consent)
+        assert answer_guarded(worker, BINDING, captured.messages(question)) == (expected, False, status)
+
+
+def test_a_valid_budget_cut_keeps_only_the_selected_hotel(monkeypatch):
+    monkeypatch.setenv('CJ_LIO_MEMORY_STATUS', 'on')
+    monkeypatch.setenv('CJ_LIO_MEMORY_GUARD', 'on')
+    hotel = capture((HOTEL,))
+    partial = capture((HOTEL, PACE), len(hotel.payload))
+    cut = capture((HOTEL,), len(capture(()).payload))
+
+    def read(captured):
+        worker = SimpleNamespace(memory_run=captured, lio_memory=Extraction())
+        return answer_guarded(worker, BINDING, captured.messages('q'))
+
+    assert read(hotel) == read(partial) == (hotel.messages('q'), True, 'saved')
+    assert read(cut) == ([dict(role='user', content='q')], False, 'unavailable')
+
+
+def test_pool_restriction_takes_priority_over_a_mixed_packet(monkeypatch):
+    from cj_api.local_app import ISSUER, scope_for
+
+    subject = 'm4-synthetic-demo-pool00000001'
+    monkeypatch.setenv('CJ_SIGNIN_POOL_MEMORY_OFF', 'on')
+    monkeypatch.setenv('CJ_SIGNIN_POOL_SUBJECTS_JSON', json.dumps([subject]))
+    monkeypatch.setenv('CJ_LIO_MEMORY_STATUS', 'on')
+    monkeypatch.setenv('CJ_LIO_MEMORY_GUARD', 'on')
+    binding = SimpleNamespace(scope=scope_for(ISSUER, subject), run_id='r')
+    captured = mixed_capture(None)
+    worker = SimpleNamespace(memory_run=captured, lio_memory=Extraction())
+    assert answer_guarded(worker, binding, captured.messages('q')) == ([dict(role='user', content='q')], False, 'not_granted')
