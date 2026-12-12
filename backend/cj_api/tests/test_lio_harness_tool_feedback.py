@@ -19,6 +19,8 @@ from test_lio_harness_host import SHANGHAI, SUBJECT, WEATHER, Worker, call, run
 from test_lio_harness_tools import FACT, NO_PLACE, VISITOR
 from test_m4_real_services import KEY, NOW
 
+GUIDANCE = dict(VISITOR, data_origin='maintainer_summary', status='matched')
+
 TRANSPORT = 'How do I get to the Bund in Shanghai by metro?'
 CASES = {
     # Traveler question, registered operation, empty response, actionable part of the hint.
@@ -29,7 +31,7 @@ CASES = {
                 'ask for dates'),
     'fact': ("I'm German. Do I need a visa for a two-week trip?", 'tool.fact', dict(FACT, excerpts=[]),
              'point the traveler to the National Immigration Administration'),
-    'visitor_fact': ('How do I pay for things in China?', 'tool.visitor_fact', dict(VISITOR, entries=[]),
+    'visitor_fact': ('How do I pay for things in China?', 'tool.visitor_fact', dict(GUIDANCE, status='no_match', entries=[]),
                      'say what to check where'),
 }
 
@@ -159,9 +161,17 @@ class ToolFeedback(unittest.TestCase):
                 _, _, empty, hint = CASES[name]
                 body = json.loads(self.feedback(name, response=empty))
                 self.assertIn(hint, body['next_step'])
+                if name == 'visitor_fact':
+                    self.assertEqual(body['results'][0]['result'], empty)
+                    self.assertIn('Do not cite this lookup', body['next_step'])
+                    self.assertIn('Which city are you in?', body['next_step'])
+                if name == 'place_detail':
+                    self.assertIn('provider_id label', body['next_step'])
 
     def test_guidance_keeps_the_readable_text_without_the_catalogue_id(self):
-        content = self.feedback('visitor_fact', response=VISITOR)
+        content = self.feedback('visitor_fact', response=GUIDANCE)
+        result = json.loads(content)['results'][0]['result']
+        self.assertEqual((result['data_origin'], result['status']), ('maintainer_summary', 'matched'))
         entry, = VISITOR['entries']
         self.assertIn(entry['text_en'], content)
         self.assertNotIn(entry['id'], content)
