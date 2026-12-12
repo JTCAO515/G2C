@@ -10,25 +10,37 @@ from .lio_planning_grounding import NUMBERS
 # Match the whole number before validating it. Ignoring a bad second endpoint
 # would turn a range or an alternative into a confident one-day commitment.
 _ZH_NUMBER = r'[+-]?[零〇一二两三四五六七八九十百千万\d]+(?:[.．]\d+)?'
-# A shared unit belongs to both endpoints. Keep the separator so that a
-# choice cannot be mistaken for a range, even when both numbers are equal.
+_DASH = r'[–—－-]'
+_ZH_RANGE = rf'(?:到|至|{_DASH})'
+_EN_RANGE = r'(?:through|to)'
+_RANGE = re.compile(rf'\s*(?:{_ZH_RANGE}|{_EN_RANGE})\s*', re.I)
+
+# Expand only supported ranges with a shared unit. Alternatives and unfamiliar
+# endpoints must never be collapsed to whichever single day we can read.
 _ZH_PAIR = re.compile(
-    rf'第\s*({_ZH_NUMBER})\s*[天日]?\s*(到|至|或者?|还是|和|、|[–—-])\s*第?\s*({_ZH_NUMBER})\s*[天日]')
+    rf'第\s*({_ZH_NUMBER})\s*[天日]?\s*({_ZH_RANGE})\s*第?\s*({_ZH_NUMBER})\s*[天日]')
 _EN_PAIR = re.compile(
-    r'\bday\s+([+-]?\d+)\s+(through|to|or|and)\s+([+-]?\d+(?:\.\d+)?)\b(?!:|\s*[ap]\.?m\b)', re.I)
-# A number still joined to the outside of the matched days is an unresolved
-# endpoint, not permission to shorten the expression. A clock is not a day.
-_JOIN = r'(?:到|至|或者?|还是|和|、|[–—-]|\b(?:through|to|or|and)\b)'
-_LEFTOVER_BEFORE = re.compile(rf'(?<![\d:：-])(?:第\s*)?{_ZH_NUMBER}\s*{_JOIN}\s*$', re.I)
-_LEFTOVER_AFTER = re.compile(rf'\s*{_JOIN}\s*(?:第\s*)?{_ZH_NUMBER}(?![\d:：])', re.I)
+    rf'\bday\s+([+-]?\d+)\s+({_EN_RANGE})\s+([+-]?\d+(?:\.\d+)?)\b(?!:|\s*[ap]\.?m\b)', re.I)
+
+# A connector *outside* the complete day expression is unresolved, regardless
+# of whether the missing endpoint is numeric, relative or another alternative.
+_JOIN = rf'(?:{_ZH_RANGE}|或者?|或是|还是|和|与|、|[~～〜/／]|\b(?:{_EN_RANGE}|until|thru|or|and)\b)'
+_BEFORE = re.compile(rf'{_JOIN}(?:\s+on)?(?:\s+the)?(?:\s*在)?$', re.I)
+_AFTER = re.compile(_JOIN, re.I)
+_EDGE_PUNCTUATION = ' \t\r\n,，()（）'
+# A dash may separate a day and a clock rather than two day numbers.
+_CLOCK = r'(?:[01]?\d|2[0-3])(?:[:：][0-5]\d(?!\d)|\s*[ap]\.?m\b\.?|[点時时])'
+_CLOCK_BEFORE = re.compile(rf'(?<!\d){_CLOCK}\s*{_DASH}$', re.I)
+_CLOCK_AFTER = re.compile(rf'{_DASH}\s*{_CLOCK}', re.I)
+
 _DAY = re.compile(
     rf'第\s*(?P<zh>{_ZH_NUMBER})\s*天(?P<relative>[后之])?'
     r'|\bday\s+(?P<number>[+-]?\d+(?:\.\d+)?)\b'
     r'|\b(?P<ordinal>first|second|third)\s+day\b'
-    rf'|(?P<unsupported>第\s*{_ZH_NUMBER}\s*日|最后一天|\b(?:fourth|fifth|sixth|seventh|eighth|ninth|tenth|last)\s+day\b'
+    rf'|(?P<unsupported>第\s*{_ZH_NUMBER}\s*日|最后一天|次日|翌日'
+    r'|\b(?:\d+(?:st|nd|rd|th)|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|next|following)\s+day\b'
     r'|\bday\s+(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b)', re.I)
 _ENGLISH_ORDINAL = {'first': 1, 'second': 2, 'third': 3}
-_RANGE = re.compile(r'\s*(?:到|至|[–—-]|to|through)\s*', re.I)
 _TENS = re.compile(r'([二三四五六七八九]?)十([一二三四五六七八九]?)')
 
 
@@ -53,8 +65,12 @@ def _day_mentions(text):
     text = _ZH_PAIR.sub(r'第\1天\2第\3天', text)
     text = _EN_PAIR.sub(r'day \1 \2 day \3', text)
     mentions = [(match, _ordinal(match)) for match in _DAY.finditer(text)]
-    if mentions and (_LEFTOVER_BEFORE.search(text, 0, mentions[0][0].start())
-                     or _LEFTOVER_AFTER.match(text, mentions[-1][0].end())):
+    if not mentions:
+        return text, mentions  # Literal dates are checked by the caller.
+    before = text[:mentions[0][0].start()].rstrip(_EDGE_PUNCTUATION)
+    after = text[mentions[-1][0].end():].lstrip(_EDGE_PUNCTUATION)
+    if ((_BEFORE.search(before) and not _CLOCK_BEFORE.search(before))
+            or (_AFTER.match(after) and not _CLOCK_AFTER.match(after))):
         raise InvalidInput('incomplete fixed day expression')
     if len(mentions) > 2:
         raise InvalidInput('fixed arrangement needs a single day range')

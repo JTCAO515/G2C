@@ -148,6 +148,26 @@ class CompleteGraphPreflight(unittest.TestCase):
             with self.subTest(description=description), self.assertRaises(InvalidInput):
                 fixed_day_map(fields, count, None)
 
+    def test_a_single_day_must_not_have_an_unresolved_neighbour(self):
+        item = fixed()
+        fields = {'fixed_items': [item]}
+        for description in (
+            '第一～第十一天', '第1~第十一天', '第十一天～次日', '第十一天或次日', '次日或者第十一天',
+            '第十一天或另一天', '第一至第十一天或次日', '第十一天或', '前一天至第十一天',
+            'day 1 or the 2nd day', 'the 2nd day or day 1', 'day 1 or the following day',
+            'day 1 through 3 or the 5th day', 'day 1 until further notice', 'day 1 through',
+            'day 1 (or a later date)', 'another date or on the first day', 'day 1 morning or the 2nd day',
+            '第十一天早上或次日', '第十一天（或另选一天）', '第一～第十一天或第十二天',
+        ):
+            item['description'] = description
+            with self.subTest(description=description), self.assertRaises(InvalidInput):
+                fixed_day_map(fields, 14, None)
+        for description in ('Day 1 - 09:00', 'Day 1 – 9 am', '第一天 09:00～10:00 集合',
+                            '09:00 - Day 1', 'On the first day, meet at the hotel at 9:00'):
+            item['description'] = description
+            with self.subTest(description=description):
+                self.assertEqual(fixed_day_map(fields, 14, None), {item['item_id']: (1, 1)})
+
     def test_fixed_day_mapping_has_no_day_one_date_or_out_of_window_fallback(self):
         item=fixed();self.assertEqual(fixed_day_map({'fixed_items':[item]},3,None),{item['item_id']:(2,2)})
         item['description']='固定集合'
