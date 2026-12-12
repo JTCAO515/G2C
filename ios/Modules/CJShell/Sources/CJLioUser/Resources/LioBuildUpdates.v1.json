@@ -20,7 +20,7 @@
               "回答等了很久还没出现时，3 分钟后每 30 秒自动再看一次，15 分钟后停止并给「点此刷新」。",
               "连不上服务器时可以离线查看：本机已保存的行程、酒店电话和本机翻译。",
               "有行程（包括出发前）时，打开 App 直接进行程页；没有行程仍进聊天。",
-              "「本地求助」里没发出去的话加密存放在本机；点餐的清真卡、素食卡与忌口选择同步；行程和订票的状态字样统一；注销账号完成页的按钮更稳。",
+              "「本地协助」里没发出去的话加密存放在本机；点餐的清真卡、素食卡与忌口选择同步；行程和订票的状态字样统一；注销账号完成页的按钮更稳。",
               "入境和景点预约规则更新：文莱单方面免签，景点预约规则按 12 月 10 日的官方页面复核。"
             ],
             "en": [
@@ -43,10 +43,10 @@
           },
           "items": {
             "zh": [
-              "构建 100 接续 61：主要是新页面设计、「今天」地图卡和全屏地图、离线查看、等回答时自动重看，以及 Apple、Google 登录在服务端打开。还没打开的新功能（记忆、旅程、提醒等）不会出现。"
+              "构建 100 接续 61：主要是新页面设计、「今天」地图卡和全屏地图、离线查看、等回答时自动重看，以及 Apple、Google 登录在服务端打开。还没打开的新功能（旅程、提醒等）不会出现。"
             ],
             "en": [
-              "Build 100 follows build 61: mainly the new page design, the Today map card and full-screen map, offline viewing, automatic re-checks while waiting for an answer, and Apple and Google sign-in now open on the server. New features that are not open yet (memory, journeys, reminders and so on) do not appear."
+              "Build 100 follows build 61: mainly the new page design, the Today map card and full-screen map, offline viewing, automatic re-checks while waiting for an answer, and Apple and Google sign-in now open on the server. New features that are not open yet (journeys, reminders and so on) do not appear."
             ]
           }
         },
@@ -82,13 +82,13 @@
               "这一版只发内部测试组，不发外部测试员。",
               "「今天」地图卡和全屏地图目前只用示例数据看过一天（没看大字号和深色模式）；发现错位请截图。",
               "注销用 Apple 登录的账号时，这一版还不会替你撤销 Apple 的授权；需要的话可在系统「设置」› 你的名字 ›「登录与安全」›「通过 Apple 登录」里删除 Go2China。",
-              "机场和火车站信息仍是草稿；记忆、旅程、提醒、读对话同意都没打开。"
+              "机场和火车站信息仍是草稿；旅程、提醒等新功能都没打开。"
             ],
             "en": [
               "This build goes to the internal testing group only, not to external testers.",
               "The Today map card and the full-screen map have so far been looked at only with sample data for one day (not with large text or dark mode); please send a screenshot if anything is misplaced.",
               "Deleting an account that signed in with Apple does not yet stop this app’s Sign in with Apple permission; to stop it, go to Settings › your name › Sign-In & Security › Sign in with Apple and remove Go2China.",
-              "Airport and station information is still a draft; memory, journeys, reminders and consent to chat review are not switched on."
+              "Airport and station information is still a draft; new features such as journeys and reminders are not switched on."
             ]
           }
         },
