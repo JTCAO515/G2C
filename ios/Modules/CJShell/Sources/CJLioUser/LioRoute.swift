@@ -91,9 +91,25 @@ public enum LioTab: Hashable, Sendable {
 /// `open(_:)`, so none of them needs to know how the Tools tab is built.
 @MainActor @Observable
 final class LioRouter {
-    var tab: LioTab
+    var tab: LioTab {
+        didSet {
+            if tab != .tools { toolOrigin = nil }
+        }
+    }
+    private var toolOrigin: LioTab?
     /// Pages open in the Tools tab, first page first.
-    var toolsPath: [LioRoute] = []
+    var toolsPath: [LioRoute] = [] {
+        didSet {
+            // Nested pages pop within Tools. Only closing the last page ends a temporary visit.
+            if toolsPath.isEmpty, let toolOrigin { tab = toolOrigin }
+        }
+    }
+
+    /// Tapping Tools again asks for its root, even when another tab opened the current page.
+    func reselect(_ selected: LioTab) {
+        if selected == .tools { toolOrigin = nil }
+    }
+
     /// False when this build hides the Tools tab; then no route opens.
     let toolsShown: Bool
     /// #2010: "My memory" was asked for (from a trip canvas's label); Me opens it, takes the request and clears it.
@@ -113,7 +129,12 @@ final class LioRouter {
     /// Shows the route's page in the Tools tab, on top of the tool list. False when the Tools tab is hidden.
     @discardableResult
     func open(_ route: LioRoute) -> Bool {
+        show(route, returningTo: tab == .chat || tab == .trips ? tab : nil)
+    }
+
+    private func show(_ route: LioRoute, returningTo origin: LioTab?) -> Bool {
         guard toolsShown else { return false }
+        toolOrigin = origin
         toolsPath = [route]
         tab = .tools
         return true
@@ -130,6 +151,6 @@ final class LioRouter {
     @discardableResult
     func open(url: URL) -> Bool {
         guard let route = LioRoute(url: url) else { return false }
-        return open(route)
+        return show(route, returningTo: nil)
     }
 }

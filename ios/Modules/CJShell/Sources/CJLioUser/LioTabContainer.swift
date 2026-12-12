@@ -104,7 +104,10 @@ struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
                     Spacer(minLength: 0)
                     if barShown {
                         LioTabBarHost(language: language, toolsShown: tools != nil, selection: $router.tab,
-                                      reselect: { reselection.request($0) })
+                                      reselect: { tab in
+                                          router.reselect(tab)
+                                          reselection.request(tab)
+                                      })
                             .frame(maxWidth: LioGlassMetrics.maxBarWidth)
                             .frame(height: LioGlassMetrics.tabHeight)
                             .padding(.horizontal, LioGlassMetrics.edge)
