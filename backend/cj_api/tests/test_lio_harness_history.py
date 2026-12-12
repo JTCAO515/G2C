@@ -123,6 +123,58 @@ class Earlier(unittest.TestCase):
                 quoted = json.loads(piece.split('; ')[0] if piece.startswith('"') and '"; ' in piece else piece)
                 self.assertTrue(any(quoted.rstrip('…') in source for source in sources), quoted)
 
+    def test_cut_inside_negation_keeps_only_the_prior_words(self):
+        for word in ("don't", "DON’T", "can't", 'cannot', 'won’t', "haven't", 'never', 'no', 'not', 'without',
+                     'do not', 'can not', 'have no', 'will never', 'shouldn’t', 'don‘t'):
+            for cut in range(1, len(word)):
+                with self.subTest(word=word, cut=cut):
+                    prefix = '甲' * (78 - cut) + '，'
+                    raw = prefix + word + '保存。'
+                    self.assertEqual(json.loads(h.quote(raw)), prefix + '…')
+        for word in ('走不动', '走不远', '吃不了', '订不到'):
+            with self.subTest(word=word):
+                prefix = '甲' * 77 + '我'
+                self.assertEqual(json.loads(h.quote(prefix + word + '了')), prefix + '…')
+                self.assertEqual(json.loads(h.quote(prefix[:-1] + word + '了')), prefix[:-1] + word[:2] + '…')
+
+    def test_cut_does_not_reinterpret_complete_words_or_unrelated_text(self):
+        for word in ("don't", 'CAN’T', 'cannot', 'do not', 'never', 'without'):
+            prefix = '甲' * (79 - len(word))
+            with self.subTest(word=word):
+                self.assertEqual(json.loads(h.quote(prefix + word + '!')), prefix + word + '!')
+                self.assertEqual(json.loads(h.quote(prefix + word + '!？')), prefix + word + '…')
+                self.assertEqual(json.loads(h.quote('甲' * 79 + word)), '甲' * 79 + '…')
+        for opening, closing in (("'", "'"), ('‘', '’'), ('“', '”'), ('(', ')')):
+            with self.subTest(opening=opening):
+                prefix = '甲' * 73 + opening + "don't"
+                self.assertEqual(json.loads(h.quote(prefix + closing + '。')), prefix + '…')
+        for tail in ('notice', 'notebook', 'cannotary', 'can notify', '走不同的路', '不吃辣', 'no_1234', "ref_1n't"):
+            with self.subTest(tail=tail):
+                text = '甲' * 77 + tail
+                self.assertEqual(json.loads(h.quote(text + '。')), text[:79] + '…')
+
+    def test_day_summary_cuts_both_speakers_after_collapsing_whitespace(self):
+        # ft-04/s7/t51: position 79 used to leave "please do…" in the quote.
+        text = "Could you search my saved preferences again? If the old one turns up, please don't use it in a plan."
+        reply = text.replace('again?', 'again,').replace(" don't", "   DON’T")
+        message = turn(1, T0, text.replace(" don't", "\n don't"), reply=reply)
+        digest = h.day_digest([message], T0 + timedelta(days=1))
+        self.assertEqual(digest.count('please…'), 2)
+        self.assertNotIn('use it', digest)
+
+    def test_shorter_quote_cannot_make_room_for_an_older_day(self):
+        # The two day blocks together exceed the budget by one character.
+        yesterday, older = T0 - timedelta(days=1), T0 - timedelta(days=2)
+        recent = [turn(i, yesterday, 'x' * 80, reply='y' * 80) for i in range(5)]
+        prior = [turn(i + 5, older, 'z' * 52, reply='t' * (80 if i else 4)) for i in range(4)]
+        baseline = h.day_digest(prior + recent, T0)
+        self.assertNotIn('zzz', baseline)
+        recent[0] = turn(0, yesterday, '甲' * 77 + "don't save it", reply='y' * 80)
+        digest = h.day_digest(prior + recent, T0)
+        self.assertNotIn('do…', digest)
+        self.assertNotIn('zzz', digest)
+        self.assertEqual(len(digest), len(baseline))
+
     def test_only_fourteen_days_back_from_the_stretch_start(self):
         old = turn(1, T0 - timedelta(days=20))
         recent = turn(2, T0 - timedelta(days=1))

@@ -11,6 +11,7 @@ are starting values in one place, to be tuned on the #2647 regression set.
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 import json
+from string import ascii_letters, digits
 from zoneinfo import ZoneInfo
 
 from .data import HistoryTurn
@@ -125,13 +126,59 @@ def history(turns, locale):
     return tuple(out)
 
 
+_WORD = ascii_letters + digits + '_'
+_AUXILIARIES = ('am', 'is', 'are', 'was', 'were', 'do', 'does', 'did', 'have', 'has', 'had', 'can', 'could',
+                'will', 'would', 'shall', 'should', 'may', 'might', 'must', 'need')
+_NEGATIVES = ('not', 'no', 'never')
+
+
+def _quote_end(text, cut):
+    """Only shorten the original prefix. English may touch Han characters."""
+    # Keep 不 if already visible. Otherwise "走不动" could be clipped to "走…".
+    if text[cut - 1:cut + 2] in ('走不动', '走不远', '走不了', '吃不了', '去不了', '用不了', '买不到', '订不到', '找不到'):
+        return cut - 1
+
+    def word_end(pos, letters):
+        while pos < len(text) and text[pos] in letters:
+            pos += 1
+        return pos
+
+    # Only inspect the word touching the cut and its neighbour for "do not".
+    letters = _WORD + "'‘’"
+    start = len(text[:cut].rstrip(letters))
+    end = word_end(cut, letters)
+    token = text[start:end].rstrip("'‘’")
+    word = token.lstrip("'‘’").lower()
+    if word in _AUXILIARIES and text[end:end + 1] == ' ':
+        following = text[end + 1:word_end(end + 1, _WORD)]
+        if following.lower() in _NEGATIVES:
+            return start
+    if start + len(token) <= cut:
+        return cut
+    if word in _NEGATIVES and start and text[start - 1] == ' ':
+        previous = len(text[:start - 1].rstrip(_WORD))
+        if text[previous:start - 1].lower() in _AUXILIARIES:
+            return previous
+    if word in _NEGATIVES or word in ('cannot', 'without'):
+        return start
+    if word.endswith(("n't", 'n’t', 'n‘t')) and word[:-3] in _AUXILIARIES + ('ca', 'wo', 'sha', 'ai'):
+        return start
+    return cut
+
+
 def quote(text, limit=EARLIER_QUOTE_CHARACTERS):
     """One line of someone's words inside App material: whitespace collapsed (no line can start inside it), cut,
     brackets made full-width (no '[App …]' header can be formed) and written as a JSON string (quotes escaped)."""
     text = ' '.join(text.split())
+    padding = ''
     if len(text) > limit:
-        text = text[:limit - 1].rstrip() + '…'
-    return json.dumps(text.translate({ord('['): '［', ord(']'): '］'}), ensure_ascii=False)
+        prefix = text[:limit - 1].rstrip()
+        # Reserve the removed width outside the JSON string so day_digest
+        # cannot admit another day of history.
+        kept = prefix[:_quote_end(text, len(prefix))].rstrip()
+        padding = ' ' * (len(prefix) - len(kept))
+        text = kept + '…'
+    return padding + json.dumps(text.translate({ord('['): '［', ord(']'): '］'}), ensure_ascii=False)
 
 
 def first_sentence(text):
