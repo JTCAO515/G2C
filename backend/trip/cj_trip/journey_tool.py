@@ -137,6 +137,7 @@ _STATE_TEXT = {
     'unknown': '提交结果未知，不要重发，也不要说已经改好。',
 }
 _REASONS = {
+    'out_of_scope': '修订超出冲突范围，请只调整出错的地点或路段，保留其他安排。',
     'stale': '你看到的行程已经变了（句柄对不上当前行程），请按最新的行程重新提。',
     'invalid': '操作的写法不对，或者结果不合法（例如删掉最后一个点）。',
     'protected': '动到了固定的点（固定点不能动）。',
@@ -162,6 +163,11 @@ def tool_result(result):
     to say), ``diff_lines`` (code-written) and, when not saved, ``reason`` in words. No reference or id."""
     state = result.state if result.state in _STATE_TEXT else 'unknown'
     value = dict(state=state, summary=_STATE_TEXT[state], diff_lines=list(result.summary))
+    if state == 'proposed' and result.feasibility is not None:
+        check = result.feasibility
+        value['feasibility'] = dict(state=check['state'])
+        if check['state'] == 'checked':
+            value['feasibility']['lines'] = check['model_lines']
     if state == 'not_saved':
         value['reason'] = _REASONS.get(result.reason, '没有生成修改建议。')
         detail = getattr(result, 'detail', None) or {}

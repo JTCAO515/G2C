@@ -203,7 +203,7 @@ def check_scope(diff):
     return days, items
 
 
-def plan_feasibility(document, diff, *, today, facts=None, whole=False):
+def plan_feasibility(document, diff, *, today, facts=None, whole=False, names=None):
     """F5-b (#2737): run cj_feasibility ``check_plan`` on a proposal's new Trip content, scoped by ``diff``
     (:func:`check_scope`; ``whole``: a new Trip, check all of it), and write the traveler's notes by code (zh and
     en templates of ``plan_check_text``). A conflict is reported, never a refusal: the traveler decides. Returns
@@ -211,7 +211,7 @@ def plan_feasibility(document, diff, *, today, facts=None, whole=False):
     or ``{state: 'unchecked', error}`` when the check itself failed (the proposal is kept either way).
     """
     from cj_feasibility.plan_check import check_plan
-    from cj_feasibility.plan_check_text import traveler_lines
+    from cj_feasibility.plan_check_text import model_lines, traveler_lines
     days, items = (None, None) if whole else check_scope(diff)
     if days is not None and not days and not items:
         return None
@@ -221,7 +221,50 @@ def plan_feasibility(document, diff, *, today, facts=None, whole=False):
         notes = dict(zh=traveler_lines(result, document, 'zh'), en=traveler_lines(result, document, 'en'))
     except Exception as error:   # the proposal still stands; the traveler is told it was not checked
         return dict(state='unchecked', error=type(error).__name__)
-    return dict(state='checked', findings=result.findings, fact_keys=result.fact_keys, notes=notes)
+    check = dict(state='checked', findings=result.findings, fact_keys=result.fact_keys, notes=notes)
+    if names is not None:
+        # Prompt handles for existing items, input positions for new items.
+        labels = {item: handle for handle, item in names.items()}
+        for index, entry in enumerate(diff):
+            if entry['kind'] == 'replace_item':
+                labels[entry['item']] = labels[entry['replaced']]
+            elif entry['kind'] == 'add_item':
+                op = entry['op']
+                labels[entry['item']] = f'items[{index}]' if whole and op == 0 else f'ops[{op}]'
+        check['model_lines'] = model_lines(result, labels.get)
+    return check
+
+
+def _repair_scope(original, diff, conflicts, revised):
+    """Keep the other operations intact. Compare resolved targets, not handles or newly seeded ids."""
+    targets = {item for finding in conflicts for item in finding.item_ids}
+    targets.update(entry['replaced'] for entry in diff if entry['kind'] == 'replace_item'
+                   and entry['item'] in targets)
+    item_ops = {'move_item', 'replace_item', 'set_time', 'remove_item'}
+
+    def local(op):
+        return op['op'] in item_ops and op['item'] in targets
+
+    # New items have no prompt handle. Bind them by their original operation (create_trip: spec index).
+    added = {entry['op'] for entry in diff if entry['kind'] == 'add_item' and entry['item'] in targets}
+    for index, old in enumerate(original):
+        if index >= len(revised):
+            raise Refused('out_of_scope', index)
+        new = revised[index]
+        if packed(old) == packed(new) or (local(old) and local(new) and old['item'] == new['item']):
+            continue
+        if index in added and old['op'] == new['op'] == 'add_item':
+            continue
+        if index in added and old['op'] == new['op'] == CREATE:
+            ids = [entry['item'] for entry in diff if entry['op'] == index]
+            if (len(new['items']) == len(ids) and packed(dict(new, items=old['items'])) == packed(old)
+                    and all(item in targets or packed(a) == packed(b)
+                            for item, a, b in zip(ids, old['items'], new['items']))):
+                continue
+        raise Refused('out_of_scope', index)
+    for index in range(len(original), len(revised)):
+        if not local(revised[index]):
+            raise Refused('out_of_scope', index)
 
 
 def _optional_text(value, limit, index, name):
@@ -302,6 +345,9 @@ class JourneyOps:
         gives ``stale``. Omitted: the current snapshot. A retry of the same action id is checked first and
         resolved the same way (omitted: on the snapshot at the time the proposal was stored).
 
+        A second call while this run's first proposal is pending may only correct its conflicting items.
+        Existing action ids still replay before the repair check.
+
         Only the ops in ``lio_ops`` are taken (#2827): any other (the NEEDS fixed items by default) is refused as
         ``invalid`` at its index before anything else is read, so the same id with such an op is ``invalid`` even
         if a proposal was stored under it, and ``invalid`` comes before ``journey`` or ``id_reused``.
@@ -326,8 +372,8 @@ class JourneyOps:
             if journey is None:
                 return WriteResult(action_id, 'not_saved', 'journey')
             try:
-                resolved = self._resolve(cur, journey, ops, handles_as_of if row is None or handles_as_of is not None
-                                         else row[4], check_current=row is None)
+                as_of = row[4] if row is not None and handles_as_of is None else handles_as_of
+                resolved, names = self._resolve(cur, journey, ops, as_of, check_current=row is None)
             except Refused as refused:
                 return self._not_saved(action_id, refused)
             ops_bytes = packed(resolved)
@@ -336,10 +382,12 @@ class JourneyOps:
                     return WriteResult(action_id, 'not_saved', 'id_reused')
                 diff = tuple(json.loads(bytes(row[2])))
                 return WriteResult(action_id, 'proposed', diff=diff, proposal_ref=row[0],
-                                   feasibility=self._replayed_feasibility(cur, journey, row, resolved, diff, action_id))
+                                   feasibility=self._replayed_feasibility(cur, journey, row[5], row[6], resolved,
+                                                                           diff, action_id, names))
             try:
                 trip, document = self._trip(cur, journey)
                 plan = self._plan(cur, journey, document, resolved, action_id=action_id)
+                self._guard_repair(cur, journey, trip, str(run_id), message_scope, resolved)
             except Refused as refused:
                 return self._not_saved(action_id, refused)
             proposal_id = 'p-' + _sha(f'{self.scope}\x00{action_id}'.encode())[:32]
@@ -352,21 +400,45 @@ class JourneyOps:
                          message_scope, str(run_id), action_id, 'pending'))
             self.store.touch_in(cur, journey.journey_id)
             return WriteResult(action_id, 'proposed', diff=tuple(plan.diff), proposal_ref=proposal_id,
-                               feasibility=self._feasibility(cur, document, plan.document, plan.diff))
+                               feasibility=self._feasibility(cur, document, plan.document, plan.diff, names))
 
-    def _feasibility(self, cur, before, after, diff):
+    def _guard_repair(self, cur, journey, trip, run_id, message_scope, revised):
+        """A second edit_trip after a conflict in this run is a repair. Never trust a model-supplied scope.
+        Replay the original pending proposal under the Trip lock, before inserting the new proposal.
+        """
+        cur.execute('SELECT trip_id,base_version,ops,diff,lio_action_id FROM cj_trip_ops_proposal '
+                    'WHERE scope=%s AND journey_id=%s AND message_scope=%s AND run_id=%s '
+                    "AND status='pending' AND expires_at>clock_timestamp() ORDER BY created_at,proposal_id LIMIT 1",
+                    (self.scope, journey.journey_id, message_scope, run_id))
+        row = cur.fetchone()
+        if row is None:
+            return
+        trip_id, version, ops, diff, action_id = row
+        original, diff = json.loads(bytes(ops)), json.loads(bytes(diff))
+        check = self._replayed_feasibility(cur, journey, trip_id, version, original, diff, action_id)
+        if check is None:
+            return
+        if check['state'] != 'checked':
+            raise Refused('stale')
+        conflicts = [finding for finding in check['findings'] if finding.level == 'conflict']
+        if conflicts:
+            if version != (trip[1] if trip else 0):
+                raise Refused('stale')
+            _repair_scope(original, diff, conflicts, revised)
+
+    def _feasibility(self, cur, before, after, diff, names=None):
         """F5-b: check the proposal's new Trip content (``after``) on what it changed; None when it changes none."""
         if after is None:
             return None
-        return plan_feasibility(after, diff, today=_beijing_date(cur), facts=self.plan_facts, whole=before is None)
+        return plan_feasibility(after, diff, today=_beijing_date(cur), facts=self.plan_facts, whole=before is None,
+                                names=names)
 
-    def _replayed_feasibility(self, cur, journey, row, resolved, diff, action_id):
+    def _replayed_feasibility(self, cur, journey, trip_id, base_version, resolved, diff, action_id, names=None):
         """A retried proposal gets the same check: its ops planned again on the Trip version it was based on (the
         engine is seeded by the action id, so the content is the stored proposal's). Unchecked when that
         version or the plan is no longer available (e.g. a wish it moved has since gone)."""
         if not any(entry.get('kind') not in _NO_TRIP_KINDS for entry in diff):
             return None
-        trip_id, base_version = row[5], row[6]
         base = None
         if base_version:
             content = self._content_at(cur, trip_id, base_version)
@@ -377,7 +449,7 @@ class JourneyOps:
             plan = self._plan(cur, journey, base, resolved, action_id=action_id)
         except Refused:
             return dict(state='unchecked')
-        return self._feasibility(cur, base, plan.document, plan.diff)
+        return self._feasibility(cur, base, plan.document, plan.diff, names)
 
     @_app_write
     def undo(self, request):
@@ -737,7 +809,7 @@ class JourneyOps:
 
     # ================================================================== planning
     def _resolve(self, cur, journey, ops, as_of=None, *, check_current=True):
-        """Replace model handles by ids (items ``d<day>.<k>``, wishes ``w<k>``), numbered on the snapshot at
+        """Return resolved ops and the shown mapping of handles to ids (items ``d<day>.<k>``, wishes ``w<k>``), numbered on the snapshot at
         ``as_of`` (None: now); anything else is refused. ``check_current``: every resolved id must still be in
         the current journey, else ``stale``."""
         if type(ops) is not list or not 1 <= len(ops) <= MAX_OPS:
@@ -777,7 +849,7 @@ class JourneyOps:
                 if any(type(x) is str and x not in present for x in named):
                     raise Refused('stale', index, 'the shown item or wish is no longer in the journey')
             resolved.append(op)
-        return resolved
+        return resolved, names
 
     def _replan(self, cur, journey, document, proposal, chosen):
         """The chosen ops re-applied to the current version (a plan whose diff is indexed like the proposal);
