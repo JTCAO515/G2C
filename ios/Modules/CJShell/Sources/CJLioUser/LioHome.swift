@@ -651,7 +651,8 @@ public struct LioHome<MenuContent: View>: View {
                     // #2644: the journey is read (and earlier writes settled) when the Trips tab shows or the session
                     // changes; the phone's own list or the chat's trips changing reads nothing.
                     guard let journeyClient, journeyRead.shown else { return }
-                    await journeySource.refresh(client: journeyClient, session: journeyRead.session)
+                    let books = roadbookDirectory.map { LioRoadbookStore(directory: $0, isCurrent: toolsSessionIsCurrent) }
+                    await journeySource.refresh(client: journeyClient, session: journeyRead.session, roadbooks: books)
                 }
                 .environment(\.lioJourneyStore, currentJourneyStore)
                 .environment(\.lioReminderBoard, LioReminderBoard.shown(reminderBoard, client: reminderClient))

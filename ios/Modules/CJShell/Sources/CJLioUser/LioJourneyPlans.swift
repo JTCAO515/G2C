@@ -73,10 +73,23 @@ enum LioJourneyPlans {
     }
 }
 
+extension LioRoadbook {
+    /// ADR-0014 and migration 0068 reserve trip-j- (including adopted copies). Use the account's
+    /// saved.<tripID>.v<version> key only to restrict actions, never to grant access or infer an owner.
+    var savedJourneyTripID: String? {
+        guard source == .saved, id.hasPrefix("saved.trip-j-"),
+              let separator = id.lastIndex(of: "."), id[separator...].hasPrefix(".v"),
+              let version = Int64(id[separator...].dropFirst(2)), version > 0 else { return nil }
+        return String(id[..<separator].dropFirst("saved.".count))
+    }
+}
+
 extension LioJourneyStore {
     /// The same read feeds Trips, the roadbook and the tools. Keep unrelated phone plans.
     func displayPlans(_ local: [LioPlanSummary]) -> [LioPlanSummary] {
-        LioJourneyPlans.merged(journey: visibleSnapshot, local: local).filter { !withdrawnTripIDs.contains($0.tripID) }
+        LioJourneyPlans.merged(journey: visibleSnapshot, local: local).filter {
+            !withdrawnTripIDs.contains($0.tripID) && !(accessRefused && $0.source == .chat && $0.tripID.hasPrefix("trip-j-"))
+        }
     }
 }
 
@@ -125,10 +138,10 @@ final class LioJourneySource {
     }
 
     /// Reads the journey for the host's current session and settles earlier writes.
-    func refresh(client: LioJourneyClient, session: UUID?) async {
+    func refresh(client: LioJourneyClient, session: UUID?, roadbooks: LioRoadbookStore? = nil) async {
         guard !Task.isCancelled else { return }
         let (store, owner) = store(client: client, session: session)
-        await store.refresh(owner: owner)
+        await store.refresh(owner: owner, roadbooks: roadbooks)
         guard store === self.store, session == self.session, !Task.isCancelled else { return }
         await store.reconcile()
     }

@@ -33,7 +33,7 @@ final class LioJourneyStore {
     private(set) var snapshot: JourneyV1.Snapshot?
     /// Presentation only. Never turn an ordinary offline read into a withdrawal.
     private(set) var withdrawnTripIDs: Set<String> = []
-    private var accessRefused = false
+    private(set) var accessRefused = false
     var visibleSnapshot: JourneyV1.Snapshot? {
         accessRefused ? nil : snapshot
     }
@@ -64,8 +64,9 @@ final class LioJourneyStore {
     @ObservationIgnored private var owner: UUID?
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var readSequence = 0
-    /// A rebind or successful snapshot supersedes earlier access decisions. A timeout does not.
-    @ObservationIgnored private var accessRevision = 0
+    /// Sequence at dispatch, not completion. A refusal is stale only if a later read succeeded or the client changed.
+    @ObservationIgnored private var authorizedRead = 0
+    @ObservationIgnored private var roadbooks: LioRoadbookStore?
     @ObservationIgnored private var sentAt: [String: ContinuousClock.Instant] = [:]
 
     init(client: LioJourneyClient,
@@ -80,19 +81,24 @@ final class LioJourneyStore {
     /// last read, the writes not settled yet — and from now on goes through `client`. A write the previous client
     /// had sent and lost with its session is reconciled through this one by the same id.
     func rebind(client: LioJourneyClient) {
-        readSequence += 1
-        accessRevision += 1
+        invalidateBinding()
         self.client = client
+    }
+
+    private func invalidateBinding() {
+        readSequence += 1
+        authorizedRead = readSequence
+        roadbooks = nil
     }
 
     /// Reads the journey again. `owner` is the signed-in session: when it changes, the previous account's journey
     /// and unresolved writes are dropped before anything is read.
     @discardableResult
-    func refresh(owner: UUID?) async -> Bool {
+    func refresh(owner: UUID?, roadbooks: LioRoadbookStore? = nil) async -> Bool {
         if owner != self.owner {
             self.owner = owner
             generation += 1
-            accessRevision += 1
+            invalidateBinding()
             withdrawnTripIDs = []
             accessRefused = false
             snapshot = nil
@@ -102,6 +108,7 @@ final class LioJourneyStore {
             sentAt = [:]
         }
         guard owner != nil else { return false }
+        self.roadbooks = client.owner == nil ? nil : roadbooks
         return await read()
     }
 
@@ -109,10 +116,11 @@ final class LioJourneyStore {
     @discardableResult
     func ensure() async -> JourneyV1.Journey? {
         let mine = generation
-        readSequence += 1
-        let sequence = readSequence
+        var sequence = readSequence
         guard let value = try? await retryingBusy({
             guard mine == self.generation, sequence == self.readSequence else { throw CancellationError() }
+            self.readSequence += 1
+            sequence = self.readSequence
             return try await self.checkingAccess { try await self.client.ensure() }
         }), mine == generation, sequence == readSequence else { return nil }
         publish(value)
@@ -223,25 +231,26 @@ final class LioJourneyStore {
 
     /// A refusal affects presentation even when a write still needs reconciliation by its original id.
     private func checkingAccess<T>(_ request: @MainActor () async throws -> T) async throws -> T {
-        let revision = accessRevision
+        let sequence = readSequence
         do {
             return try await request()
         } catch let failure as LioJourneyFailure where failure == .denied || failure == .signInRequired {
-            withdrawAccess(since: revision)
+            withdrawAccess(since: sequence)
             throw failure
         }
     }
 
-    private func withdrawAccess(since revision: Int) {
-        guard revision == accessRevision else { return }
+    private func withdrawAccess(since sequence: Int) {
+        guard sequence >= authorizedRead else { return }
         // Invalidate every snapshot already in flight, including reads begun after the denied request.
         readSequence += 1
         accessRefused = true
         if let id = snapshot?.trip?.tripID { withdrawnTripIDs.insert(id) }
+        if let roadbooks { withdrawnTripIDs.formUnion(roadbooks.load().compactMap(\.savedJourneyTripID)) }
     }
 
     private func publish(_ value: JourneyV1.Snapshot) {
-        accessRevision += 1
+        authorizedRead = readSequence
         if let id = snapshot?.trip?.tripID, value.trip?.tripID != id { withdrawnTripIDs.insert(id) }
         if let id = value.journey?.adoptedFrom?.tripID { withdrawnTripIDs.insert(id) }
         if let id = value.trip?.tripID { withdrawnTripIDs.remove(id) }
@@ -253,13 +262,13 @@ final class LioJourneyStore {
     @discardableResult
     private func read() async -> Bool {
         guard !Task.isCancelled else { return false }
-        readSequence += 1
-        let sequence = readSequence
+        var sequence = readSequence
         let mine = generation
-        let revision = accessRevision
         do {
             let value = try await retryingBusy {
                 guard mine == self.generation, sequence == self.readSequence else { throw CancellationError() }
+                self.readSequence += 1
+                sequence = self.readSequence
                 return try await self.client.read()
             }
             guard mine == generation, sequence == readSequence, !Task.isCancelled else { return false }
@@ -269,7 +278,7 @@ final class LioJourneyStore {
             guard mine == generation, !Task.isCancelled else { return false }
             // A later attempt owns the read error, but only a successful snapshot supersedes a refusal.
             if sequence == readSequence { readFailure = failure }
-            if failure == .denied || failure == .signInRequired { withdrawAccess(since: revision) }
+            if failure == .denied || failure == .signInRequired { withdrawAccess(since: sequence) }
             return false
         } catch {
             return false

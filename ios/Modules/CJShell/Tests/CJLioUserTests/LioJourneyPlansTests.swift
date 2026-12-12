@@ -707,3 +707,127 @@ extension LioJourneyPlansTests {
         #expect(LioTaxiTripPlaces.confirmed(in: store.displayPlans([])).first?.addressZH == "乙路1号")
     }
 }
+
+extension LioJourneyPlansTests {
+    /// The GET was issued first. Deliver its unchanged content on either side of the later request's refusal.
+    @MainActor @Test(arguments: [401, 403], [Request.write, .lookup, .reconcile, .confirmation])
+    func olderReadAndLaterRefusal(_ status: Int, _ path: Request) async throws {
+        for readFirst in [true, false] {
+            let server = LioJourneyStoreTests.Server(), owner = UUID()
+            let store = LioJourneyStore(client: server.journeyClient())
+            let original = try reply("甲"), id = "app-order"
+            server.script = [.json(original)]
+            await store.refresh(owner: owner)
+            let screen = LioTripCanvasModel(journey: store)
+            let kept = LioRoadbook(savedPlan: try #require(store.displayPlans([]).first)).kept()
+            if path == .reconcile {
+                server.script = [.offline, .offline]
+                #expect(await store.apply([.wishAdd("故宫")], actionID: id) == .unknown(actionID: id))
+            }
+
+            let denial = LioJourneyStoreTests.Server.Reply.status(status, "{}")
+            server.script = readFirst ? [.json(original), denial] : [denial, .json(original)]
+            let readGate = AsyncStream<Void>.makeStream(), readStarted = AsyncStream<Void>.makeStream()
+            server.meanwhile = {
+                readStarted.continuation.finish()
+                for await _ in readGate.stream {}
+            }
+            let read = Task {
+                defer { readStarted.continuation.finish() }
+                return await store.refresh(owner: owner)
+            }
+            for await _ in readStarted.stream {}
+            let gate = AsyncStream<Void>.makeStream(), started = AsyncStream<Void>.makeStream()
+            let pause: @MainActor () async -> Void = {
+                started.continuation.finish()
+                for await _ in gate.stream {}
+            }
+            if path == .lookup {
+                server.script.insert(.offline, at: 0)
+                server.meanwhile = { server.meanwhile = pause }
+            } else {
+                server.meanwhile = pause
+            }
+            let later = Task {
+                defer { started.continuation.finish() }
+                switch path {
+                case .confirmation: _ = await store.confirmation(proposalRef: "p-1", opIDs: [1])
+                case .reconcile: await store.reconcile()
+                default: _ = await store.apply([.wishAdd("故宫")], actionID: id)
+                }
+            }
+            for await _ in started.stream {}
+            if readFirst {
+                readGate.continuation.finish()
+                #expect(await read.value)
+            }
+            gate.continuation.finish()
+            await later.value
+            if !readFirst {
+                readGate.continuation.finish()
+                #expect(await read.value == false)
+            }
+            for offline in [false, true] {
+                if offline { await store.refresh(owner: owner) }
+                #expect(store.displayPlans([]).isEmpty && !screen.follows(store))
+                #expect(LioTaxiTripPlaces.confirmed(in: store.displayPlans([])).isEmpty)
+                #expect(kept.isWithdrawn(store.withdrawnTripIDs))
+            }
+            #expect(store.unresolved == (path == .lookup || path == .reconcile ? [id] : []))
+            server.script = [.json(try reply("乙"))]
+            await store.refresh(owner: owner)
+            #expect(LioTaxiTripPlaces.confirmed(in: store.displayPlans([])).first?.addressZH == "乙路1号")
+        }
+    }
+}
+
+extension LioJourneyPlansTests {
+    @MainActor @Test(arguments: [401, 403], [false, true])
+    func coldDenialKeepsOnlyJourneyBooksReadOnly(_ status: Int, _ switchBack: Bool) async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let books = LioRoadbookStore(directory: directory)
+        let server = LioJourneyStoreTests.Server()
+        let owner = LioJourneyClient.Owner(environment: UUID(), account: UUID())
+        let a = server.journeyClient(owner), b = server.journeyClient(.init(environment: owner.environment, account: UUID()))
+        var source = LioJourneySource()
+        let original = try reply("甲")
+        server.script = [.json(original)]
+        await source.refresh(client: a, session: UUID())
+        let plan = try #require(source.store?.displayPlans([]).first)
+        let other = local("other-trip-j-1")
+        try books.save(LioRoadbook(savedPlan: plan).kept())
+        try books.save(LioRoadbook(savedPlan: other).kept())
+        func active() -> [LioRoadbook] {
+            LioRoadbook.library(kept: books.load(), candidates: [], language: .chinese,
+                                missingDetails: source.withdrawnTripIDs(for: a)).filter { $0.source == .saved }
+        }
+        func taxiCount() -> Int {
+            active().flatMap { $0.itinerary.days.flatMap(\.stops) }.compactMap { LioRoadbook.taxiDestination($0.place) }.count
+        }
+        // No explicit denial: an offline session can use its own books.
+        server.script = [.offline]
+        await source.refresh(client: a, session: UUID(), roadbooks: books)
+        #expect(active().count == 2 && taxiCount() == 2)
+        if switchBack {
+            await source.refresh(client: b, session: UUID())
+            #expect(source.withdrawnTripIDs(for: b).isEmpty && source.store?.displayPlans([]).isEmpty == true)
+        } else {
+            source = LioJourneySource()
+        }
+        let session = UUID()
+        server.script = [.status(status, "{}"), .offline, .json(original)]
+        for _ in 0..<2 {
+            await source.refresh(client: a, session: session, roadbooks: books)
+            #expect(books.load().count == 2)
+            #expect(active().map(\.id) == [LioRoadbook(savedPlan: other).id])
+            #expect(taxiCount() == 0)
+            #expect(source.store?.displayPlans([plan, other]) == [other])
+            #expect(source.withdrawnTripIDs(for: b).isEmpty)
+        }
+        await source.refresh(client: a, session: session, roadbooks: books)
+        #expect(active().count == 2)
+        #expect(taxiCount() == 2)
+        #expect(books.load().count == 2)
+    }
+}
