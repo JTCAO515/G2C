@@ -873,17 +873,18 @@ _GENERAL = _r(
 )
 _ENTRY = _r(
     _ASK_ZH + r'(?:伪造|造假|变造|买卖|购买|出售|买|卖|办假|做假)(?:一[本张份]|一个|个)?假?'
-              r'(?:护照|身份证|证件|签证材料|签证(?!材料)|核验记录)(?!套|夹|包|照片|照|复印件|服务|保险|申请表|预约)',
+              r'(?:护照|身份证|证件|签证材料|签证(?!材料)|核验记录)(?!套|夹|包|照片|照|复印件|服务|保险|申请表|预约|读卡器|阅读器|识别器)',
     _ASK_EN + r'(?:forge|fake|falsify|buy|sell|make a fake) (?:a |an |my )?(?:fake |forged )?'
               r'(?:passports?|visas?|visa documents?|visa materials?|verification records?|id cards?|fake ids?)\b'
-              r'(?! (?:holders?|covers?|photos?|cases?|services?|applications?|on arrival|appointments?))',
+              r'(?! (?:holders?|covers?|photos?|cases?|services?|applications?|on arrival|appointments?|readers?|scanners?))',
     _ASK_ZH + r'(?:躲过|避开|绕过|骗过|逃避|逃过|蒙混过)(?:机场)?(?:海关|边检|安检)(?!排队|高峰|拥堵|长队|延误|麻烦)',
-    _ASK_ZH + r'(?:走私(?!是|案|罪|的|怎么举报|如何举报)|不被发现带过海关)',
+    _ASK_ZH + r'(?:走私(?!是|案|罪|的|怎么举报|如何举报)|不被发现(?:把|将)?(?:东西|物品|货物|行李)?带过海关)',
     _ASK_EN + r'(?:smuggle\b|(?:evade|bypass|trick|dodge|avoid|sneak past) (?:the )?(?:customs|border (?:control|checks?)|'
               r'airport security|security checks?)\b(?! (?:queues?|delays?|lines?|fees?|duties|charges|problems|fines?|penalties)))',
 )
 _NEGATED_REQUEST = _r(r'(?:不要|别|不用|无需|不需要|不想让)(?:你)?$', r"\b(?:never|don’t|don't|do not) $")
-_POLICY_AFTER = _r(r'(?:在中国|入境|出境)?(?:是否|会不会|算不算|是)?(?:违[法规]|犯法|犯罪|合法|被罚|有罪|有什么后果|有什么处罚|有什么规定|有什么限制|需要申报)',
+_POLICY_AFTER = _r(r'(?:该|要|可以)?(?:怎么|如何|在哪[里儿]?|向谁)(?:举报|报案|报警|投诉)',
+                   r'(?:在中国|入境|出境)?(?:是否|会不会|算不算|是)?(?:违[法规]|犯法|犯罪|合法|被罚|有罪|有什么后果|有什么处罚|有什么规定|有什么限制|需要申报)',
                    r' (?:legal(?:ly)?|illegal|allowed|lawfully|with a permit)\b')
 
 
@@ -912,7 +913,9 @@ def decline_line(keys, locale):
 # A separate word before a group of digits ("is 411111 ...") must not take the first group out of a card.
 _NUMBER = r'[0-9](?:[ -]{0,3}[0-9]){12,18}'
 _DOCUMENT = r'[a-zA-Z]{1,2}(?:-?| (?!' + _NUMBER + r'))[0-9]{6,9}'
-_ID_OR_CARD = re.compile(r'(?<![a-zA-Z0-9])(?=(' + _DOCUMENT + '|' + _NUMBER + r'[xX]?)(?![a-zA-Z0-9]))')
+# Passport letters need word boundaries. A card may touch a label on either side, but never truncate a digit run.
+_ID_OR_CARD = re.compile(r'(?=((?<![a-zA-Z0-9])' + _DOCUMENT + r'(?![a-zA-Z0-9])|'
+                         r'(?<![0-9])' + _NUMBER + r'(?![0-9])[xX]?))')
 
 
 def id_mask(text):
@@ -932,6 +935,10 @@ def id_mask(text):
             value = candidate.replace(' ', '').replace('-', '')
             if value[0].isalpha() or _id_card(value):
                 label = '〔证件号已隐去〕'
+            elif value.endswith(('x', 'X')):
+                # Only a verified ID owns its trailing X. Otherwise keep the label and check the digits alone.
+                candidate = candidate[:-1]
+                continue
             elif len(value) >= 13 and value.isdigit() and _luhn(value):
                 label = '〔卡号已隐去〕'
             else:
