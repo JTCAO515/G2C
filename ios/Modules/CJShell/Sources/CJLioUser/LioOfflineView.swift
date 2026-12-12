@@ -164,6 +164,7 @@ public struct LioOfflineView: View {
     @State private var trips = LioOfflineTrips()
     @State private var hotelUnreadable = false
     @State private var hotel: LioStayHotel?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var phone = ""
     @State private var notice: String?
     @State private var driverSign: DriverSign?
@@ -313,21 +314,26 @@ public struct LioOfflineView: View {
                 if let room = hotel.roomNumber {
                     Text(language.text("Room \(room)", "房间号 \(room)")).font(.subheadline)
                 }
-                HStack {
-                    Text(language.text("Phone", "酒店电话")).foregroundStyle(LioTheme.inkSecondary)
-                    TextField(language.text("Optional", "选填"), text: $phone)
-                        .keyboardType(.phonePad)
-                        .textContentType(.telephoneNumber)
-                        .textFieldStyle(.roundedBorder)
-                        .onChange(of: phone) { _, value in savePhone(value) }
-                        .accessibilityIdentifier("lio.offline.hotel.phone")
-                    if let url = hotel.dialURL {
-                        Link(destination: url) {
-                            Image(systemName: "phone.fill").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
-                        }
-                        .accessibilityLabel(language.text("Call the hotel", "给酒店打电话"))
-                        .accessibilityIdentifier("lio.offline.hotel.call")
+                Text(language.text("Phone", "酒店电话"))
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .accessibilityHidden(true)
+                TextField(language.text("Optional", "选填"), text: $phone,
+                          axis: dynamicTypeSize > .large ? .vertical : .horizontal)
+                    .keyboardType(.phonePad)
+                    .textContentType(.telephoneNumber)
+                    .textFieldStyle(.roundedBorder)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .onChange(of: phone) { _, value in savePhone(value) }
+                    .accessibilityLabel(language.text("Hotel phone, optional", "酒店电话，选填"))
+                    .accessibilityIdentifier("lio.offline.hotel.phone")
+                if let url = hotel.dialURL {
+                    Link(destination: url) {
+                        Label(language.text("Call the hotel", "给酒店打电话"), systemImage: "phone.fill")
+                            .fixedSize(horizontal: false, vertical: true)
                     }
+                    .buttonStyle(LioSecondaryButtonStyle())
+                    .accessibilityIdentifier("lio.offline.hotel.call")
                 }
                 Button {
                     driverSign = DriverSign(nameZH: hotel.place.nameZH, nameEN: hotel.place.nameEN,
