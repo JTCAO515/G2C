@@ -800,14 +800,15 @@ extension LioJourneyPlansTests {
         try books.save(LioRoadbook(savedPlan: other).kept())
         func active() -> [LioRoadbook] {
             LioRoadbook.library(kept: books.load(), candidates: [], language: .chinese,
-                                missingDetails: source.withdrawnTripIDs(for: a)).filter { $0.source == .saved }
+                                missingDetails: source.withdrawnTripIDs(for: a),
+                                journeyAccessRefused: source.accessRefused(for: a)).filter { $0.source == .saved }
         }
         func taxiCount() -> Int {
             active().flatMap { $0.itinerary.days.flatMap(\.stops) }.compactMap { LioRoadbook.taxiDestination($0.place) }.count
         }
         // No explicit denial: an offline session can use its own books.
         server.script = [.offline]
-        await source.refresh(client: a, session: UUID(), roadbooks: books)
+        await source.refresh(client: a, session: UUID())
         #expect(active().count == 2 && taxiCount() == 2)
         if switchBack {
             await source.refresh(client: b, session: UUID())
@@ -818,16 +819,78 @@ extension LioJourneyPlansTests {
         let session = UUID()
         server.script = [.status(status, "{}"), .offline, .json(original)]
         for _ in 0..<2 {
-            await source.refresh(client: a, session: session, roadbooks: books)
+            await source.refresh(client: a, session: session)
             #expect(books.load().count == 2)
             #expect(active().map(\.id) == [LioRoadbook(savedPlan: other).id])
             #expect(taxiCount() == 0)
             #expect(source.store?.displayPlans([plan, other]) == [other])
             #expect(source.withdrawnTripIDs(for: b).isEmpty)
         }
-        await source.refresh(client: a, session: session, roadbooks: books)
+        await source.refresh(client: a, session: session)
         #expect(active().count == 2)
         #expect(taxiCount() == 2)
         #expect(books.load().count == 2)
+    }
+}
+
+extension LioJourneyPlansTests {
+    @MainActor @Test(arguments: [401, 403], [true, false])
+    func restoredRoadbookObeysTheCurrentRefusalEvenWhenTheFileWasUnreadable(_ status: Int, _ wholeDirectory: Bool) async throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? fm.removeItem(at: root) }
+        let books = LioRoadbookStore(directory: root.appendingPathComponent("books"))
+        let server = LioJourneyStoreTests.Server()
+        let owner = LioJourneyClient.Owner(environment: UUID(), account: UUID())
+        let a = server.journeyClient(owner), b = server.journeyClient(.init(environment: owner.environment, account: UUID()))
+        let original = try reply("甲")
+        let first = LioJourneySource()
+        server.script = [.json(original)]
+        await first.refresh(client: a, session: UUID())
+        let plan = try #require(first.store?.displayPlans([]).first)
+        try books.save(LioRoadbook(savedPlan: plan).kept())
+        let file = try #require(fm.contentsOfDirectory(at: books.directory, includingPropertiesForKeys: nil)
+            .first { $0.pathExtension == "json" })
+        let opened = try #require(LioRoadbookCopies(store: books).books.first)
+        let other = LioRoadbook(savedPlan: local("other-trip-j-1")).kept()
+        try books.save(other)
+
+        let source = LioJourneySource(), session = UUID()
+        let unavailable = wholeDirectory ? books.directory : file
+        let backup = root.appendingPathComponent("held")
+        try fm.moveItem(at: unavailable, to: backup)
+        if !wholeDirectory { try fm.createDirectory(at: file, withIntermediateDirectories: false) }
+        let failed = LioRoadbookCopies(store: books)
+        #expect(!failed.books.contains { $0.id == opened.id })
+        if !wholeDirectory { #expect(failed.failure == .skippedFiles) }
+        server.script = [.status(status, "{}"), .offline, .json(original)]
+        await source.refresh(client: a, session: session)
+        if !wholeDirectory { try fm.removeItem(at: file) }
+        try fm.moveItem(at: backup, to: unavailable)
+
+        func active() -> [LioRoadbook] {
+            LioRoadbook.library(kept: LioRoadbookCopies(store: books).books, candidates: [], language: .chinese,
+                                missingDetails: source.withdrawnTripIDs(for: a),
+                                journeyAccessRefused: source.accessRefused(for: a)).filter { $0.source == .saved }
+        }
+        func readOnly() -> Bool {
+            opened.isWithdrawn(source.withdrawnTripIDs(for: a), journeyAccessRefused: source.accessRefused(for: a))
+        }
+        for offline in [false, true] {
+            if offline { await source.refresh(client: a, session: session) }
+            #expect(source.store?.accessRefused == true)
+            #expect(source.accessRefused(for: server.journeyClient(owner)))
+            #expect(!source.accessRefused(for: b) && !source.accessRefused(for: nil))
+            #expect(!source.accessRefused(for: server.journeyClient(.init(environment: UUID(), account: owner.account))))
+            #expect(books.load().count == 2)
+            #expect(active().map(\.id) == [other.id])
+            #expect(readOnly())
+            #expect(active().flatMap { $0.itinerary.days.flatMap(\.stops) }.compactMap { LioRoadbook.taxiDestination($0.place) }.isEmpty)
+            #expect(source.withdrawnTripIDs(for: b).isEmpty)
+        }
+        await source.refresh(client: a, session: session)
+        #expect(!readOnly())
+        #expect(active().count == 2)
+        #expect(active().flatMap { $0.itinerary.days.flatMap(\.stops) }.compactMap { LioRoadbook.taxiDestination($0.place) }.count == 2)
     }
 }

@@ -66,7 +66,6 @@ final class LioJourneyStore {
     @ObservationIgnored private var readSequence = 0
     /// Sequence at dispatch, not completion. A refusal is stale only if a later read succeeded or the client changed.
     @ObservationIgnored private var authorizedRead = 0
-    @ObservationIgnored private var roadbooks: LioRoadbookStore?
     @ObservationIgnored private var sentAt: [String: ContinuousClock.Instant] = [:]
 
     init(client: LioJourneyClient,
@@ -88,13 +87,12 @@ final class LioJourneyStore {
     private func invalidateBinding() {
         readSequence += 1
         authorizedRead = readSequence
-        roadbooks = nil
     }
 
     /// Reads the journey again. `owner` is the signed-in session: when it changes, the previous account's journey
     /// and unresolved writes are dropped before anything is read.
     @discardableResult
-    func refresh(owner: UUID?, roadbooks: LioRoadbookStore? = nil) async -> Bool {
+    func refresh(owner: UUID?) async -> Bool {
         if owner != self.owner {
             self.owner = owner
             generation += 1
@@ -108,7 +106,6 @@ final class LioJourneyStore {
             sentAt = [:]
         }
         guard owner != nil else { return false }
-        self.roadbooks = client.owner == nil ? nil : roadbooks
         return await read()
     }
 
@@ -246,7 +243,6 @@ final class LioJourneyStore {
         readSequence += 1
         accessRefused = true
         if let id = snapshot?.trip?.tripID { withdrawnTripIDs.insert(id) }
-        if let roadbooks { withdrawnTripIDs.formUnion(roadbooks.load().compactMap(\.savedJourneyTripID)) }
     }
 
     private func publish(_ value: JourneyV1.Snapshot) {

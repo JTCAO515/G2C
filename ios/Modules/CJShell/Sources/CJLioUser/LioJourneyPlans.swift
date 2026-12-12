@@ -10,6 +10,12 @@ import Observation
 /// A structured.4 Trip keeps what the server has for every place (address, coordinate, kind: #1723), as a chat
 /// trip's newer version does; a structured.3 Trip has names and times only, every place unconfirmed.
 enum LioJourneyPlans {
+    /// ADR-0014 and migration 0068 reserve trip-j- for Journey trips and adopted copies.
+    /// Only restrict actions with this prefix. It never establishes ownership or grants access.
+    static func restricted(_ tripID: String, accessRefused: Bool) -> Bool {
+        accessRefused && tripID.hasPrefix("trip-j-")
+    }
+
     /// The journey's Trip first, then the phone's plans. A phone plan is left out when it is the same trip, or the
     /// old Trip this journey's was copied from (`adopted_from`, #2831 review): adoption copies a Trip under a new
     /// id, and the copy is the one that changes from now on.
@@ -73,22 +79,12 @@ enum LioJourneyPlans {
     }
 }
 
-extension LioRoadbook {
-    /// ADR-0014 and migration 0068 reserve trip-j- (including adopted copies). Use the account's
-    /// saved.<tripID>.v<version> key only to restrict actions, never to grant access or infer an owner.
-    var savedJourneyTripID: String? {
-        guard source == .saved, id.hasPrefix("saved.trip-j-"),
-              let separator = id.lastIndex(of: "."), id[separator...].hasPrefix(".v"),
-              let version = Int64(id[separator...].dropFirst(2)), version > 0 else { return nil }
-        return String(id[..<separator].dropFirst("saved.".count))
-    }
-}
-
 extension LioJourneyStore {
     /// The same read feeds Trips, the roadbook and the tools. Keep unrelated phone plans.
     func displayPlans(_ local: [LioPlanSummary]) -> [LioPlanSummary] {
         LioJourneyPlans.merged(journey: visibleSnapshot, local: local).filter {
-            !withdrawnTripIDs.contains($0.tripID) && !(accessRefused && $0.source == .chat && $0.tripID.hasPrefix("trip-j-"))
+            !withdrawnTripIDs.contains($0.tripID)
+                && !($0.source == .chat && LioJourneyPlans.restricted($0.tripID, accessRefused: accessRefused))
         }
     }
 }
@@ -120,6 +116,13 @@ final class LioJourneySource {
         return store?.withdrawnTripIDs ?? []
     }
 
+    /// A new session of the same account inherits a refusal until it reads successfully.
+    /// No snapshot or archive contents are exposed while waiting for that binding.
+    func accessRefused(for client: LioJourneyClient?) -> Bool {
+        guard let owner = client?.owner, owner == account else { return false }
+        return store?.accessRefused == true
+    }
+
     /// The store for the host's current session, and the owner to read it as (nil: no session, signed out). The same
     /// session keeps its store; a new session of the same account keeps it too, sending through the new client.
     func store(client: LioJourneyClient, session: UUID?) -> (store: LioJourneyStore, owner: UUID?) {
@@ -138,10 +141,10 @@ final class LioJourneySource {
     }
 
     /// Reads the journey for the host's current session and settles earlier writes.
-    func refresh(client: LioJourneyClient, session: UUID?, roadbooks: LioRoadbookStore? = nil) async {
+    func refresh(client: LioJourneyClient, session: UUID?) async {
         guard !Task.isCancelled else { return }
         let (store, owner) = store(client: client, session: session)
-        await store.refresh(owner: owner, roadbooks: roadbooks)
+        await store.refresh(owner: owner)
         guard store === self.store, session == self.session, !Task.isCancelled else { return }
         await store.reconcile()
     }
