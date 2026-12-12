@@ -100,6 +100,50 @@ class Sourced(unittest.TestCase):
         self.assertIn('八十元', problem.message)
         self.assertIn('3天', problem.message)
 
+    def test_unicode_unit_lookalikes_do_not_interrupt_this_turn_or_the_next(self):
+        text = 'Stay 2 nıghts.'
+        history = TurnState(history=(HistoryTurn('traveler', text),))
+        profile = TurnState(traveler=TravelerFile((FileEntry('lodging', text),)))
+        for question, state, answer in (
+            (text, TurnState(), 'Happy to help.'),
+            ('Any tips?', history, 'Happy to help.'),
+            ('Any tips?', profile, 'Happy to help.'),
+            ('Any tips?', TurnState(), 'Stay 2 NİGHTS.'),
+            ('Any tips?', history, 'Stay 2 dayſ and pay 60yuan.'),
+        ):
+            with self.subTest(question=question, state=state, answer=answer):
+                request = ask(question)
+                on = handle_turn(request, ports([answer], state=state))
+                off = handle_turn(request, ports([answer], state=state), disabled_checks={'sourced'})
+                for result in (on, off):
+                    self.assertEqual((result.trace['outcome'], result.reply.text), ('answered', answer))
+                [attempt] = on.trace['attempts']
+                [observed] = [row for row in attempt['checks'] if row['key'] == 'sourced']
+                if '60yuan' in answer:
+                    self.assertEqual(observed['codes'], ['unsourced_fact'])
+                    self.assertEqual(observed['quotes'], [answer])
+                else:
+                    self.assertTrue(observed['passed'])
+                other = [row for row in attempt['checks'] if row['key'] != 'sourced']
+                self.assertEqual(off.trace['attempts'], [dict(attempt, checks=other)])
+
+    def test_units_and_english_amounts_with_and_without_evidence(self):
+        for answer, source in (
+            ('Stay 2 NIGHTS.', '可停留两晚。'),
+            ('可停留三天。', 'Stay 3 DAYS.'),
+            ('Valid for 24 Hours.', '有效期24小时。'),
+            ('The fee is 3 percent.', '手续费3%。'),
+            ('Admission costs 60yuan.', '门票六十元。'),
+            ('Admission costs 60RMB.', 'Tickets are 60CNY.'),
+            ('The fee is 3%.', 'The fee is 3 PERCENT.'),
+            ('门票60元。', 'Admission costs 60yuan.'),
+        ):
+            with self.subTest(answer=answer):
+                self.assertEqual(self.problems(Draft(answer, evidence=(source,))), ())
+                [problem] = self.problems(Draft(answer))
+                self.assertEqual((problem.code, problem.quote), ('unsourced_fact', answer))
+        self.assertEqual(self.problems(Draft('The 3 percentile groups and 60yuanish labels.')), ())
+
     def test_oversized_numbers_do_not_break_the_turn_or_hide_other_facts(self):
         digits = '9' * 400
         draft = Draft(digits + '点开放。门票六十元。', evidence=('{"price":' + digits + '}',))

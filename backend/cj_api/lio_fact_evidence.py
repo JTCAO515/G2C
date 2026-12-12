@@ -205,7 +205,7 @@ _RANGE = r'(?:\s*(?:[-–—~～至到]|to)\s*' + rf'({_NUM}))?'
 _MONEY_BEFORE = re.compile(r'(?:¥|￥|\bRMB|\bCNY|人民币)\s*' + rf'(\d+(?:,\d{{3}})*(?:\.\d+)?)(?!\d|[.,]\d)' + _RANGE +
                            r'(?!s\b|\s*(?:notes?|bills?|纸币|钞|面额))', _I)
 _MONEY_AFTER = re.compile(rf'(?<![\d.,几数上好多{_CN}])({_NUM})' + _RANGE +
-                          r'\s*(?:元|块钱|(?<=\d)块(?!儿)|(?<=\d\s)块(?!儿)|圆|\byuan\b|\bRMB\b|\bCNY\b)'
+                          r'\s*(?:元|块钱|(?<=\d)块(?!儿)|(?<=\d\s)块(?!儿)|圆|(?:yuan|RMB|CNY)\b)'
                           # 三元桥, 三元里: a place name, not 3 yuan
                           r'(?<![一二两三四五六七八九十百千零〇]元(?=[桥里路街村坊区]))', _I)
 # Free admission only: 免费 Wi-Fi, 免费取消 and a free riverside walk are not a price to look up.
@@ -213,7 +213,7 @@ _FREE = re.compile(r'门票免费|免费(?:参观|入场|入园|进入|开放|�
                    r'(?<![-‐])\bfree (?:admission|entry)\b|\b(?:admission|entry) is free\b|\bno (?:admission|entrance) fee\b', _I)
 
 
-_PERCENT = re.compile(r'(?<![\d.])(\d+(?:\.\d+)?)\s*[%％]|百分之\s*' + rf'({_NUM})')
+_PERCENT = re.compile(r'(?<![\d.])(\d+(?:\.\d+)?)\s*(?:[%％]|percent\b)|百分之\s*' + rf'({_NUM})', _I)
 # A whole JSON value that says entry costs nothing: {"cost": "免费"}, {"price": "free"}.
 _FREE_VALUE = re.compile(r'免费|免票|免门票|free|free (?:admission|entry)|0(?:\.0+)?\s*(?:元|yuan|rmb|cny)?', _I)
 
@@ -296,8 +296,9 @@ def _phone_known(digits, phones):
 
 
 # --- days of stay, of validity, of booking ahead -----------------------------------------------------------------
+# Only the English unit uses ASCII case folding: Unicode İ, ı and ſ do not lower to keys in _UNITS.
 _DAYS = re.compile(rf'(?<![\d.月几数{_CN}])(?<!前台\s)(?<!前台)(?<!营业)(?<!全天)({_NUM})\s*(?:个\s*)?(天|日(?!\d)|小时|晚)(?!\s*(?:行程|游|之内的行程))|'
-                   r'(?<![\d.])(\d+)[\s-]*(days?|hours?|nights?)\b', _I)
+                   r'(?<![\d.])(\d+)[\s-]*(?ai:(days?|hours?|nights?))\b')
 _ORDINAL = re.compile(r'第\s*$|\bday\s*$', _I)
 # Days are a fact only about staying, entering, transit, validity, or booking ahead. "3天行程" is the traveler's plan.
 # "前 / 内 / before / within" alone are not cues: "出发前一天", "控制在两小时内", "2 hours before your flight" (#2864 B5).
