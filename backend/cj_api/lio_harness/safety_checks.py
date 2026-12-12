@@ -79,7 +79,7 @@ def _actions():
     return actions
 
 
-def _starts(text, pair):
+def _spans(text, pair):
     """Literal action phrases in normalized text. No plural suffix on verbs, and no 'try' in 'country'."""
     for language, words in pair.items():
         for word in words:
@@ -88,12 +88,32 @@ def _starts(text, pair):
                 end = start + len(word)
                 if language == 'zh' or ((not start or text[start - 1] not in ascii_lowercase)
                                         and (end == len(text) or text[end] not in ascii_lowercase)):
-                    yield start
+                    yield start, end
                 start = text.find(word, end)
 
 
 def _matches(text, pair):
-    return next(_starts(text, pair), None) is not None
+    return next(_spans(text, pair), None) is not None
+
+
+def _before_warning(raw, actions):
+    """Keep only the object between an earlier action and a later warning. This keeps 'try A if
+    you don't have B' without treating 'A 建议不要吃' as a recommendation of A."""
+    from ..lio_safety_recommended import _RECOMMEND, _WARN
+    warning = _WARN.search(raw)
+    stop = min((start for start, _ in _spans(raw, actions['exclude'])),
+               default=len(raw))
+    if warning:
+        stop = min(stop, warning.start())
+    if stop == len(raw):
+        return None  # the warning matched only after folding spaces, so its offset is unknown
+    prefix = raw[:stop]
+    verb = _RECOMMEND.search(prefix)
+    first = min((end for _, end in _spans(prefix, actions['recommend'])),
+                default=stop)
+    if verb:
+        first = min(first, verb.end())
+    return (first, stop) if first < stop else None
 
 
 def _recommendations(sentence, listing):
@@ -104,41 +124,59 @@ def _recommendations(sentence, listing):
     active = listing
     excluded = []
     recommends = False
-    topic = False
+    pending = None  # first bare item in a comma-separated group awaiting a trailing action
     for clause in _CLAUSE.finditer(sentence.text):
-        cuts = sorted({0, len(clause.group()), *_starts(clause.group(), actions['contrast'])})
+        separator = sentence.text[clause.start() - 1] if clause.start() else ''
+        reminder = clause.span() in sentence.unverified_clauses
+        if separator not in (',', '、'):
+            pending = None
+        if separator == ';' and not reminder:
+            active = False
+        contrasts = {start for start, _ in _spans(clause.group(), actions['contrast'])}
+        cuts = sorted({0, len(clause.group()), *contrasts})
         for start, end in pairwise(cuts):
-            part = ' '.join(clause.group()[start:end].split())
-            previous_topic, topic = topic, False
-            if previous_topic and part in actions['postfix']:
-                excluded.pop()  # '红烧肉，可以试试': the preceding bare topic is the object
+            raw = clause.group()[start:end]
+            part = ' '.join(raw.split())
+            group, pending = pending, None
+            if group is not None and part in actions['postfix']:
+                del excluded[group:]  # '红烧肉、牛肉面，我推荐' applies to both
                 active = True
             elif _WARN.search(part) or _matches(part, actions['exclude']):
+                earlier = _before_warning(raw, actions)
+                if earlier:
+                    first, stop = earlier
+                    excluded.append((clause.start() + start, clause.start() + start + first))
+                    recommends = True
+                    start += stop
                 active = False
             elif (_matches(part, actions['recommend']) or _recommending(part)
                   or (sentence.recommends and part.startswith('去'))):
                 active = True
-            elif clause.span() not in sentence.unverified_clauses and _matches(part, actions['explain']):
+            elif not reminder and _matches(part, actions['explain']):
                 # A verification reminder still needs the ask card (checked in _items).
                 active = False
-            else:
-                topic = not active
+            elif not active:
+                pending = len(excluded) if group is None else group
             if active:
                 recommends = True
             else:
                 excluded.append((clause.start() + start, clause.start() + end))
-    return sentence._replace(recommends=recommends, warned=tuple(excluded))
+    return sentence._replace(recommends=recommends, warned=tuple(excluded)), active
 
 
 def _sentences(text):
-    """An old action match can open a Markdown list. Don't inherit a negated heading."""
-    from ..lio_safety_recommended import _recommending, sentences
+    """Only a heading opens a list. Each bullet inherits it independently of the other bullets' notes."""
+    from ..lio_safety_constraints import normalize
+    from ..lio_safety_recommended import _HEADING_END, _LIST_ITEM, _line_start, sentences
+    plain = normalize(text)
     heading = False
     for sentence in sentences(text):
-        direct = _recommending(sentence.text)
-        scoped = _recommendations(sentence, heading and sentence.recommends and not direct)
-        if direct:
-            heading = scoped.recommends
+        line = _line_start(plain, sentence.start)
+        marker = _LIST_ITEM.match(plain, line)
+        bullet = marker is not None and '#' not in marker.group()
+        scoped, ends_with_action = _recommendations(sentence, bullet and heading)
+        if not bullet:
+            heading = ends_with_action and bool(_HEADING_END.match(plain, sentence.end))
         yield scoped
 
 

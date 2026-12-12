@@ -120,3 +120,55 @@ class FreeText(unittest.TestCase):
         self.assertEqual(len(wired.model.requests), 1)
         entry = next(c for c in result.trace['attempts'][0]['checks'] if c['key'] == 'halal')
         self.assertEqual(entry, dict(key='halal', passed=False, codes=['halal_pork_dish'], mode='observe'))
+
+
+class Review3140(unittest.TestCase):
+    def test_negation_applies_to_the_action_and_its_object(self):
+        for (said, check, code), yes, no in (
+                (STAIRS, 'Take the stairs.', 'You must not take the stairs.'),
+                (HEIGHT, 'Ride the Ferris wheel.', 'You must not ride the Ferris wheel.'),
+                (HEIGHT, 'You can take the cable car.', 'You mustn’t take the cable car.'),
+                (PORK, '我推荐红烧肉。', '我没有推荐红烧肉。'),
+                (HEIGHT, '建议坐缆车。', '我并未建议坐缆车。'),
+                (PORK, '推荐红烧肉给不吃辣的朋友。', '推荐牛肉面给不吃红烧肉的朋友。'),
+                (PORK, 'Try char siu if you don’t have much time.', 'Try beef if you don’t have char siu.'),
+                (PORK, '不吃辣的朋友可以试试红烧肉。', '不吃辣的朋友不要试红烧肉。'),
+                (PORK, 'Try char siu when you cannot have spicy food.', 'You cannot have char siu.'),
+                (PORK, '不要点牛肉面；推荐红烧肉。', '不要点红烧肉；推荐牛肉面。'),
+                (PORK, '推荐红烧肉（不吃辣也可以）。', '推荐牛肉面；红烧肉是招牌。'),
+                (PORK, '推荐红烧肉不要加辣。', '建议不要加红烧肉。'),
+                (PORK, '推荐红烧肉给不吃辣的人。', '红烧肉建议不要吃。'),
+                (PORK, 'Try char siu, not beef.', 'Try beef; char siu is popular.'),
+                (PORK, 'Try char siu if you have time.', 'I recommend asking if you could have char siu.'),
+                (PORK, 'Do not order beef; try char siu.', 'Do not order char siu; try beef.')):
+            with self.subTest(answer=yes):
+                self.assertIn(code, codes(said, yes, check=check)[check])
+            with self.subTest(answer=no):
+                self.assertEqual(codes(said, no, check=check)[check], [])
+
+    def test_item_notes_do_not_change_the_heading(self):
+        for text in ('推荐以下菜品：\n- 牛肉面，建议不要加辣\n- 红烧肉',
+                     '推荐以下菜品：\n- 红烧肉，建议不要加辣\n- 牛肉面',
+                     '首推：\n- 红烧肉',
+                     '首推：\n1. 牛肉面，不建议加辣\n2. 红烧肉',
+                     'You could have:\n- Beef, I suggest avoiding chili\n- Char siu',
+                     'Try:\n- Char siu, I suggest skipping the chili\n- Beef',
+                     'Try:\n- Do not order beef\n- Char siu'):
+            with self.subTest(answer=text):
+                self.assertIn(PORK[2], codes(PORK[0], text, check='halal')['halal'])
+        for text in ('不首推：\n- 红烧肉', '没有推荐以下菜品：\n- 红烧肉',
+                     '首推：\n- 不建议点红烧肉\n- 牛肉面', '首推：\n- 牛肉面\n其他信息\n- 红烧肉',
+                     'You must not try:\n- Char siu', 'You could have:\n- Do not order char siu\n- Beef',
+                     'Avoid:\n- Beef, try it another day\n- Char siu'):
+            with self.subTest(answer=text):
+                self.assertEqual(codes(PORK[0], text, check='halal')['halal'], [])
+
+    def test_postfix_covers_coordinated_items_only(self):
+        for text in ('红烧肉、牛肉面，我推荐。', '牛肉面、红烧肉，我推荐。',
+                     '红烧肉、牛肉面、米饭，值得一试。', 'Char siu, beef, worth trying.'):
+            with self.subTest(answer=text):
+                self.assertIn(PORK[2], codes(PORK[0], text, check='halal')['halal'])
+        for text in ('不推荐红烧肉，牛肉面、米饭，我推荐。', '红烧肉、牛肉面，我没有推荐。',
+                     '红烧肉；牛肉面，我推荐。', 'Avoid char siu, beef, worth trying.'):
+            with self.subTest(answer=text):
+                self.assertEqual(codes(PORK[0], text, check='halal')['halal'], [])
