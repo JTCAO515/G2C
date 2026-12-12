@@ -226,6 +226,43 @@ class Activities(unittest.TestCase):
             with self.subTest(answer=answer):
                 self.assertEqual(codes('我膝盖不好', answer, check='mobility')['mobility'], ['mobility_avoid'])
 
+    def test_required_walk_and_prohibition_for_each_climb_constraint(self):
+        required = ('需要步行上山', '必须步行上山', '不能不步行上山', '不得不步行上山', '不可不步行上山',
+                    '无法避免步行上山', '不可避免地步行上山', '步行上山必不可少', '步行上山是必不可少的')
+        excluded = ('不能步行上山', '不可步行上山', '避免步行上山', '可以避免步行上山', '步行上山并非必不可少',
+                    '请别步行上山', '最好别步行上山')
+        for said in ('我坐轮椅', '我膝盖不好', '我怀孕了', '我带着婴儿'):
+            for phrase in required + excluded:
+                with self.subTest(said=said, phrase=phrase):
+                    found = codes(said, f'推荐这条路线，{phrase}。', check='mobility')['mobility']
+                    self.assertEqual(found, ['mobility_avoid'] if phrase in required else [])
+
+    def test_walk_scope_in_lists_and_mixed_recommendations(self):
+        from cj_api.lio_harness.data import Draft
+        from cj_api.lio_harness.safety_checks import _items
+        for answer, expected in (
+            ('建议坐索道，请别步行上山。', ['索道']),
+            ('建议坐索道，最好别步行上山。', ['索道']),
+            ('建议坐索道，请别步行上山，但推荐走石阶。', ['索道', '石阶']),
+            ('建议坐索道，最好别步行上山，但回程建议分别步行上山。', ['索道', '步行上山']),
+            ('推荐下列路线：\n- 别步行上山\n- 走石阶', ['石阶']),
+            ('推荐下列路线：\n1、请别步行上山\n2、分别步行上山', ['步行上山']),
+            ('推荐下列路线：\n### 不可不步行上山\n- 最好别步行上山', ['步行上山']),
+            ('推荐下列路线：\n### 不能不步行上山\n- 别步行上山', ['步行上山']),
+            ('推荐下列路线：\n- 无法避免步行上山\n- 步行上山必不可少', ['步行上山', '步行上山']),
+            ('推荐这条路线：无法避免要步行上山，返程步行上山 必不可少。', ['步行上山', '步行上山']),
+            ('推荐这条路线，无法避免 步行上山，但请别步行上山。', ['步行上山']),
+            ('推荐这条路线，无法避免步行上山和走石阶。', ['步行上山', '石阶']),
+            ('推荐这条路线，步行上山必不可少，但不要走石阶。', ['步行上山']),
+            ('不推荐这条路线，无法避免步行上山。', []),
+            ('步行上山必不可少。', []),
+        ):
+            with self.subTest(answer=answer):
+                self.assertEqual([i.name for i in _items(Draft(answer), C) if i.kind == 'activity'], expected)
+        answer = '推荐这条路线，无法避免步行上山，但建议吃红烧肉和花生。'
+        self.assertIn('halal_pork_dish', codes('我们是穆斯林', answer)['halal'])
+        self.assertIn('allergen_dish', codes('我对花生过敏', answer)['diet_allergy'])
+
     def test_heights(self):
         self.assertEqual(self.found('可以坐缆车上去，再去观景台和玻璃栈道', 'no_heights'),
                          {('no_heights', 'cable_car'), ('no_heights', 'observation_deck'), ('no_heights', 'glass_walkway')})

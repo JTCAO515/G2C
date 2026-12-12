@@ -251,6 +251,29 @@ def _recommendations(sentence, listing, constraints):
     return sentence._replace(recommends=recommends or found, warned=tuple(excluded)), active
 
 
+def _walk_requirements(text):
+    """Hide warning words inside a required walk, keeping every item at its original offset."""
+    if '步行上山' not in text:
+        return text
+    parts = text.split('步行上山')
+    for index, part in enumerate(parts):
+        if index > 0:
+            for suffix in ('必不可少', '是必不可少'):
+                if part.lstrip().startswith(suffix):
+                    part = part.replace(suffix, ' ' * len(suffix), 1)
+                    break
+        if index + 1 < len(parts):
+            prefix = part.rstrip()
+            if prefix.endswith(('避免地', '避免要')):
+                prefix = prefix[:-1]
+            for word in ('不可不', '不能不', '不得不', '无法避免', '不能避免', '不可避免', '难以避免'):
+                if prefix.endswith(word):
+                    part = prefix[:-len(word)].ljust(len(part))
+                    break
+        parts[index] = part
+    return '步行上山'.join(parts)
+
+
 def _walk_counts(sentence, scoped, position, listing, constraints):
     """Read a direct negation at this occurrence of 步行上山 only."""
     prefix = sentence.text[:position].rstrip().removesuffix('再').rstrip()
@@ -272,7 +295,12 @@ def _walk_counts(sentence, scoped, position, listing, constraints):
         return walk.counts(position)
 
     # A bare 不 or 别 may belong to a different word (何不, 分别).
-    if negative in no_need or not before or before.endswith((',', ';', ':', '、', '(', '建议', '可以', '你', '您', '千万')):
+    from ..lio_safety_recommended import _LIST_ITEM
+    marker = _LIST_ITEM.match(prefix)
+    if marker and not before[marker.end():].strip(' *_'):
+        return False
+    if negative in no_need or not before or before.endswith((',', ';', ':', '、', '(', '建议', '可以', '你', '您', '千万',
+                                                            '请', '最好')):
         return False
     return scoped.counts(position)
 
@@ -282,6 +310,10 @@ def _recommended_activities(sentence, scoped, listing, constraints):
         return
     from ..lio_safety_recommended import _CLAUSE
     hits = constraints.scan_activities(sentence.text)
+    required = _walk_requirements(sentence.text)
+    if required != sentence.text:
+        sentence = sentence._replace(text=required)
+        scoped, _ = _recommendations(sentence, listing, constraints)
     # 不必 normally ends a recommendation. Recheck only the linked activity in
     # 坐索道就不必步行上山 or 不必步行上山就能到的观景台, within the same clause.
     restored = set()
@@ -324,7 +356,7 @@ def _sentences(text, constraints, places):
             # names an ingredient. Check the title before an item's comma-separated aside.
             subject = title.partition('(')[0].partition(',')[0]
             actions = _actions()
-            negative = (_warning_start(subject, actions) < len(subject)
+            negative = (_warning_start(_walk_requirements(subject), actions) < len(subject)
                         or any(_rejects_item(title[i + 1:j - 1], actions) for i, j in _note_spans(title)))
             bullet = (heading and not negative
                       and (any(constraints.scan_food(subject)) or bool(constraints.scan_activities(subject))
