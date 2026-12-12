@@ -6,26 +6,47 @@ private struct LioAddPlaceToTripKey: EnvironmentKey {
 }
 
 extension EnvironmentValues {
-    /// What "Add to trip" does for a place from the place library (#2004, #2005): the host adds it to the traveller's
-    /// saved trip and says whether that worked. Without it the button is not shown.
+    /// The host saves to the local canvas (#2004, #2005). Without a callback the button is hidden.
     var lioAddPlaceToTrip: (@MainActor (LioPlace) -> Bool)? {
         get { self[LioAddPlaceToTripKey.self] }
         set { self[LioAddPlaceToTripKey.self] = newValue }
     }
 }
 
-/// The notice shown for a moment after "Add to trip" (G4: "Added to your trip").
-struct LioAddedToTripNotice: View {
+/// Keep feedback beside its action, including when the place page is presented in a sheet.
+struct LioWishlistButton: View {
     let language: LioLanguage
+    let identifier: String
+    var primary = false
+    let save: @MainActor () -> LioWishlistReceipt
+    @State private var receipt: LioWishlistReceipt?
 
     var body: some View {
-        Label(language.text("Added to your trip", "已加入行程"), systemImage: "checkmark.circle.fill")
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(LioTheme.onVermilion)
-            .padding(.horizontal, LioTheme.Spacing.md)
-            .frame(minHeight: 44)
-            .background(LioTheme.vermilion, in: Capsule())
-            .accessibilityIdentifier("lio.place.added")
+        VStack(alignment: primary ? .center : .leading, spacing: 4) {
+            if primary {
+                button.buttonStyle(LioPrimaryButtonStyle())
+            } else {
+                button.buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
+            }
+            if let receipt {
+                let failed = receipt == .failed
+                Label(receipt.text(language), systemImage: failed ? "exclamationmark.circle" : "checkmark.circle.fill")
+                    .font(.footnote)
+                    .foregroundStyle(failed ? LioTheme.danger : LioTheme.ink)
+                    .accessibilityIdentifier(failed ? "lio.place.add.failed" : "lio.place.added")
+            }
+        }
+    }
+
+    private var button: some View {
+        Button {
+            let result = save()
+            receipt = result
+            AccessibilityNotification.Announcement(result.text(language)).post()
+        } label: {
+            Label(LioPlaceCopy.addToTrip.text(language), systemImage: primary ? "plus.circle.fill" : "plus.circle")
+        }
+        .accessibilityIdentifier(identifier)
     }
 }
 
@@ -75,7 +96,7 @@ struct LioFilterChip: View {
 }
 
 /// Stay (#2004): only the hotels we have collected for foreign travellers, by price and star rating. No web-wide
-/// search: what is not in the library is not here. A hotel opens its place page, and "Add to trip" goes through the
+/// search: what is not in the library is not here. A hotel opens its place page, and "Save to wishlist" goes through the
 /// host's `lioAddPlaceToTrip`.
 struct LioStayView: View {
     let language: LioLanguage
@@ -85,7 +106,6 @@ struct LioStayView: View {
     @Environment(\.colorScheme) private var colorScheme
     @State private var filter = LioStayFilter()
     @State private var opened: LioPlaceCatalog.Entry?
-    @State private var addedID: String?
 
     private var results: [LioPlaceCatalog.Entry] { filter.apply(to: catalog) }
 
@@ -102,12 +122,6 @@ struct LioStayView: View {
         .navigationBarTitleDisplayMode(.inline)
         .lioNavigationBarBackground()
         .toolbarColorScheme(colorScheme, for: .navigationBar)
-        .overlay(alignment: .bottom) {
-            if addedID != nil {
-                LioAddedToTripNotice(language: language).padding(.bottom, LioTheme.Spacing.lg)
-                    .transition(.opacity)
-            }
-        }
         .sheet(item: $opened) { entry in
             NavigationStack {
                 LioPlacePage(placeID: entry.id, language: language, repository: catalog.repository,
@@ -148,12 +162,9 @@ struct LioStayView: View {
         }
     }
 
-    /// "Add to trip" on the place page: the host's action, then the notice here.
-    private var placePageAction: (@MainActor (LioPlace) -> Void)? {
+    private var placePageAction: (@MainActor (LioPlace) -> LioWishlistReceipt)? {
         guard let add = addToTrip else { return nil }
-        return { place in
-            if add(place) { showAdded(place.id) }
-        }
+        return { place in LioWishlistReceipt(toolSucceeded: add(place)) }
     }
 
     // MARK: Filters
@@ -254,14 +265,10 @@ struct LioStayView: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("lio.stay.open." + entry.id)
-            if let addToTrip {
-                Button {
-                    if addToTrip(place) { showAdded(place.id) }
-                } label: {
-                    Label(LioPlaceCopy.addToTrip.text(language), systemImage: "plus.circle")
+            if let placePageAction {
+                LioWishlistButton(language: language, identifier: "lio.stay.add." + entry.id) {
+                    placePageAction(place)
                 }
-                .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
-                .accessibilityIdentifier("lio.stay.add." + entry.id)
             }
         }
         .padding(LioTheme.Spacing.md)
@@ -275,14 +282,6 @@ struct LioStayView: View {
         if let star = entry.extras.star { parts.append(String(repeating: "★", count: star)) }
         if let band = entry.extras.priceBand { parts.append(band.title(language) + language.text(" a night", " / 晚")) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
-    }
-
-    private func showAdded(_ id: String) {
-        withAnimation(LioTheme.Motion.change) { addedID = id }
-        Task {
-            try? await Task.sleep(for: .seconds(2))
-            if addedID == id { withAnimation(LioTheme.Motion.change) { addedID = nil } }
-        }
     }
 }
 #endif

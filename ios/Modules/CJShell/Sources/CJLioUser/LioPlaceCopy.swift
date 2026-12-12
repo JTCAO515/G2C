@@ -49,7 +49,7 @@ enum LioPlaceCopy: String, CaseIterable, Sendable {
 
     private var words: (en: String, zh: String) {
         switch self {
-        case .addToTrip: ("Add to trip", "加入行程")
+        case .addToTrip: ("Save to wishlist", "加到想去")
         case .taxi: ("Get a ride", "打车去")
         case .showDriver: ("Show the driver", "给司机看")
         case .navigate: ("Get directions", "导航")
@@ -90,5 +90,31 @@ enum LioPlaceCopy: String, CaseIterable, Sendable {
     /// `place.official_info.checked_on`: "Checked on {date}" / "核对于{date}".
     static func checkedOn(_ date: String, _ language: LioLanguage) -> String {
         language == .chinese ? "核对于\(date)" : "Checked on \(date)"
+    }
+}
+
+/// The tools return only a Boolean. A duplicate may already be on a day, so don't promise a new wishlist entry.
+enum LioWishlistReceipt: Equatable {
+    case added, existing, savedLocally, failed
+
+    init(_ result: LioPlaceTripAdd) {
+        switch result {
+        case .added: self = .added
+        case .alreadyThere: self = .existing
+        case .failed: self = .failed
+        }
+    }
+
+    init(toolSucceeded: Bool) {
+        self = toolSucceeded ? .savedLocally : .failed
+    }
+
+    func text(_ language: LioLanguage) -> String {
+        switch self {
+        case .added: LioPlaceBubbleCopy.added.text(language)
+        case .existing: LioPlaceBubbleCopy.alreadyAdded.text(language)
+        case .savedLocally: language.text("Saved on this device", "已保存在本机")
+        case .failed: LioPlaceBubbleCopy.saveFailed.text(language)
+        }
     }
 }
