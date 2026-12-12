@@ -6,7 +6,7 @@ from unittest.mock import patch
 from cj_api.lio_entry_rules import entry_reply
 from cj_api.lio_harness import TurnRequest, cards, handle_turn
 from cj_api.lio_harness.data import FactCard, Source
-from cj_api.lio_harness.policy_source import with_source
+from cj_api.lio_harness.policy_source import entry_fact, with_source
 from cj_api.lio_harness.testing import ports
 from cj_fact.arrival import load_rules
 from test_lio_rich_show_row import SPLIT, row
@@ -55,6 +55,37 @@ class PolicySource(unittest.TestCase):
                 self.assertEqual(reply.cards, ())
                 self.assertTrue(reply.text.endswith('Please check the official source.'))
                 self.assertEqual(answer('zh', draft='官方填报免费，请以官方为准。').text, '官方填报免费，请以官方为准。')
+
+    def test_same_url_cannot_carry_the_review_to_another_issuer_or_fact(self):
+        for locale, note in [('zh', '请以官方为准。'), ('en', 'Please check the official source.')]:
+            for field in ('publisher', 'summary'):
+                for changed in ('zh', 'en'):
+                    rules = load_rules()
+                    fact = rules['arrival_card']
+                    source = fact['sources'][0]
+                    labels = source['publisher'] if field == 'publisher' else fact['summary']
+                    labels[changed] += ' (revised)'
+                    draft = fact['summary'][locale]
+                    with self.subTest(locale=locale, field=field, changed=changed), \
+                            patch('cj_fact.arrival.load_rules', return_value=rules):
+                        reply = answer(locale, draft=draft)
+                        self.assertEqual(reply.text, draft + '\n\n' + note)
+                        self.assertIsNone(cards.effect(reply.cards))
+                        self.assertEqual(reply.sources[0], Source('entry-card:0', source['publisher'][locale], URL))
+
+    def test_the_selected_citation_must_match_the_reviewed_row(self):
+        rules = load_rules()
+        summary = rules['arrival_card']['summary']['en']
+        for title in ('Another issuer', ''):
+            fact = entry_fact(summary, (Source('entry-card:0', title, URL),), rules, 'en', DAY)
+            self.assertIsNone(fact.page)
+
+    def test_unrelated_rule_changes_and_json_key_order_do_not_invalidate_the_review(self):
+        rules = load_rules()
+        rules['policies'][0]['summary']['en'] += ' (revised)'
+        rules['arrival_card'] = dict(reversed(rules['arrival_card'].items()))
+        with patch('cj_fact.arrival.load_rules', return_value=rules):
+            self.assertEqual(answer().cards[0].url, URL)
 
     def test_only_complete_reviewed_wording_can_get_a_card_or_missing_page_note(self):
         rules = load_rules()
