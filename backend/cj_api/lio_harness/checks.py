@@ -137,7 +137,8 @@ _CLAUSE = r'(?:^|(?<=[，,。！？!?；;：:\s—-]))'
 _ZH_HELP = r'(?:帮你|为你|给你)?(?:把[^，,。！？!?；;]{0,20}?)?'
 
 # A range is one stated target. Do not infer its completion from either endpoint.
-_ZH_NUMBER = r'[零〇一二三四五六七八九十百两\d]+'
+_ZH_DIGIT = r'[零〇一二三四五六七八九十百两\d]'
+_ZH_NUMBER = _ZH_DIGIT + '+'
 _ZH_DAY = rf'第{_ZH_NUMBER}(?:(?:天?(?:至|到|[-~–—])|、)第?{_ZH_NUMBER})?天'
 _EN_NUMBER = r'(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)'
 _EN_DAY = (rf'\b(?:days?\s*{_EN_NUMBER}(?:\s*(?:(?:to|through|[-–—])\s*(?:day\s*)?|(?:and|&)\s*){_EN_NUMBER})?|'
@@ -151,17 +152,22 @@ def _zh(verbs):
     verb = f'(?:{verbs})(?!的)'
     subject = rf'(?:你的|您的)?(?:行程|计划|安排|偏好|记忆|{_ZH_DAY}(?:[和及、]{_ZH_DAY})*(?:的?(?:行程|计划|安排))?)'
     return (rf'(?:我们?(?:已经?|刚刚?)|{_CLAUSE}(?:{subject}[也都]?)?已经?){_ZH_HELP}{verb}|'
-            rf'我们?{_ZH_HELP}{verb}(?:(?<=了)|[来好下掉过]{{0,2}}了|(?:(?<=[到进])|到)[^，,。！？!?；;吗]{{0,12}}?了)')
+            rf'我们?[又还也]?{_ZH_HELP}{verb}(?:(?<=了)|[来好下掉过]{{0,2}}了|(?:(?<=[到进])|到)[^，,。！？!?；;吗]{{0,12}}?了)')
 
 
+_EN_SAVE = r'(?:saved|stored)\b'
+_EN_ADD = r'(?:added|put)\b'
+_EN_NOTE = r'(?:noted|remembered|made a note)\b'
+_EN_DELETE = r'(?:deleted|removed|forgotten|erased|cleared)\b'
+_EN_EDIT = r'(?:updated|changed|edited)\b'
 _EN_BY_ME = r"\bI(?:'ve| have| just|'ve just| have just)?\s+(?:also\s+)?"
 _EN_YOURS = (rf'(?:\b(?:your|the)\s+(?:trip|plan|itinerary|day|days|memory|memories|note|notes|preference|preferences)\b|'
              rf'{_EN_DAY}(?: and {_EN_DAY})*(?: (?:itinerary|plan))?)'
              r'(?:[^.!?]{0,40}?\b(?:has|have) been|\s+(?:is|are|was|were)(?: (?:now|already))?'
              r'(?!\s+\w+\s+(?:only\s+)?(?:if|once|when|after)\b))\s+')
 # Plain "I saved" only with what was saved after it: "I saved the best for last" is an idiom.
-_EN_SAVED = (r"\bI(?:'ve| have|'ve just| have just)\s+(?:also\s+)?(?:saved|stored)\b|"
-             r'\bI(?: just| also)?\s+(?:saved|stored)\s+(?:it|them|that|this|your|the (?:trip|plan|itinerary|day|note|notes)|'
+_EN_SAVED = (rf"\bI(?:'ve| have|'ve just| have just)\s+(?:also\s+)?{_EN_SAVE}|"
+             rf'\bI(?: just| also)?\s+{_EN_SAVE}\s+(?:it|them|that|this|your|the (?:trip|plan|itinerary|day|note|notes)|'
              rf'(?:the )?{_EN_DAY})\b')
 _EN_INTO = r'\bto your (?:trip|plan|itinerary|notes|memory|memories|preferences)\b'
 _SAVE_OR_EDIT = ('trip_save', 'memory_write')
@@ -172,25 +178,26 @@ _ZH_EDIT = '修改|改好|更新|改成'
 _WRITE_CLAIMS = (
     # (pattern, the kinds of write whose done status line backs it)
     (re.compile(_zh(_ZH_SAVE) + '|' + _EN_SAVED + '|'
-                + _EN_BY_ME + r'(?:added|put)\b[^.!?]{0,60}?' + _EN_INTO + '|' + _EN_YOURS + r'(?:saved|stored)\b', _I),
+                + _EN_BY_ME + _EN_ADD + r'[^.!?]{0,60}?' + _EN_INTO + '|' + _EN_YOURS + _EN_SAVE, _I),
      _SAVE_OR_EDIT),
-    (re.compile(_zh(_ZH_NOTE) + '|' + _EN_BY_ME + r"(?:noted|remembered|made a note)\b|\bI(?:'ll| will) remember\b|"
+    (re.compile(_zh(_ZH_NOTE) + '|' + _EN_BY_ME + _EN_NOTE + r"|\bI(?:'ll| will) remember\b|"
                 + _EN_YOURS + r'noted\b', _I),
      ('memory_write',)),
-    (re.compile(_zh(_ZH_DELETE) + '|' + _EN_BY_ME + r'(?:deleted|removed|forgotten|erased|cleared)\b|'
+    (re.compile(_zh(_ZH_DELETE) + '|' + _EN_BY_ME + _EN_DELETE + '|'
                 + _EN_YOURS + r'(?:deleted|removed|erased|cleared)\b', _I),
      ('memory_delete',)),
-    (re.compile(_zh(_ZH_EDIT) + '|' + _EN_BY_ME + r'(?:updated|changed|edited)\b|'
-                + _EN_YOURS + r'(?:updated|changed|edited)\b', _I),
+    (re.compile(_zh(_ZH_EDIT) + '|' + _EN_BY_ME + _EN_EDIT + '|'
+                + _EN_YOURS + _EN_EDIT, _I),
      _SAVE_OR_EDIT),
 )
 # In the clause of the claim, before it, these make it a condition, an instruction or a denial. Only that clause: an
 # opener such as "没问题，" or "Not a problem —" is not about the claim after it.
-_END = r'[；;：:]|(?<!\d)—|—(?!\d)|\band\s+(?=I\b|(?:do |would )?you\b)|\bbut not\b'
-_CLAUSE_BREAK = re.compile(r'[，,]|' + _END, _I)
+_END = r'[；;：:]|(?<!\d)—|—(?!\d)|\band\s+(?=I\b|(?:do |would )?you\b)|\bbut\b|但(?:是)?'
+_PUNCTUATION = rf'[，,]|(?<!{_ZH_DIGIT})、|' + _END
+_CLAUSE_BREAK = re.compile(_PUNCTUATION, _I)
 _NOT_A_CLAIM = re.compile(r'如果|要是|假如|之后|以后|之前|别|不要|能不能|是否|(?:没有?|未|还没有?|不)\s*$|'
                           r"\b(?:if|once|when|after|before|until|unless|not|never|nothing|make sure|can|could|would)\b|n't", _I)
-_ASKING = re.compile(r'(?:[?？]|[吗呢吧][\s。.!！]*)$')
+_ASKING = re.compile(r'(?:[?？吗呢吧][\s。.!！]*)$')
 # A marked example is not a receipt. Leave other quoted text and the rest of the sentence in scope.
 _EXAMPLE = re.compile(r'\b(?:sentence|phrase)\s+(?:“[^”]+”|"[^"]+")\s+is (?:only |just )?an example\b', _I)
 # The destination of "added a note to your trip" is the trip. In "saved a preference for this trip"
@@ -200,16 +207,19 @@ _CONTEXT = re.compile(r'\bfor\b', _I)
 _OBJECT = re.compile(r'(?P<trip>行程|计划|安排|\b(?:trip|plan|itinerary|days?)\b)|'
                      r'(?P<memory>偏好|记忆|备忘|\b(?:memory|memories|notes?|preferences?)\b)', _I)
 
-# Read each continuation once. Punctuation cannot decide which verb follows, and a
-# bare object inherits the latest action, not necessarily the first one.
-_JOIN = re.compile(rf'(?:[，,；;：:]|(?<!\d)—|—(?!\d)|(?=\bbut not\b)|以及|并且?|然后|(?:\b(?:and|plus|but also)\b|&)(?!\s*{_EN_NUMBER}\b))'
-                   r'\s*(?:and\s+)?', _I)
-_MODIFIERS = re.compile(r'^(?:(?:also|then|have|just|already|now|[a-z]+ly)\s+|也|还|已经?|又|刚刚?)+', _I)
+# Separators limit the scope of a question, denial or bare object. Finding a
+# completed verb does not require recognising the words used to connect it.
+_JOIN = re.compile(_PUNCTUATION + rf'|以及|并且?(?!未|没|不)|然后|(?:\b(?:and|plus)\b|&)(?!\s*{_EN_NUMBER}\b)', _I)
 _SHARED_ACTION = re.compile(
-    rf'{_ZH_HELP}(?:(?P<save>(?:saved|stored|added|put|changed|updated|edited)\b|{_ZH_SAVE}|{_ZH_EDIT})'
-    rf'|(?P<delete>(?:deleted|removed|forgotten|erased|cleared)\b|{_ZH_DELETE})'
-    rf'|(?P<note>(?:noted|remembered|made a note)\b|{_ZH_NOTE}))', _I)
+    rf'{_ZH_HELP}(?:(?P<save>\b(?:{_EN_SAVE}|{_EN_ADD}|{_EN_EDIT})|{_ZH_SAVE}|{_ZH_EDIT})'
+    rf'|(?P<delete>\b{_EN_DELETE}|{_ZH_DELETE})'
+    rf'|(?P<note>\b{_EN_NOTE}|{_ZH_NOTE}))(?!的)', _I)
 _SHARED_KINDS = {'save': _SAVE_OR_EDIT, 'delete': ('memory_delete',), 'note': ('memory_write',)}
+# Instructions, denials and other actors in a following predicate do not assert our success.
+_NON_ASSERTION = re.compile(r'没有|没能|尚未|未曾|不曾|无需|准备|打算|将要|还没|需要|可以|请(?:自行)?|点击|'
+                            r'你(?:自己|说)|(?:没|未|不|会|将)(?:被|能)?\s*$|'
+                            r"\b(?:no|won't|should|might|may|will|please|without|unsaved|pending|yet to be)\b|"
+                            r'\byou(?: yourself)?\s*$', _I)
 _BARE_OBJECT = re.compile(r'(?:your|the|my|a|an)\b|你的|您的', _I)
 
 
@@ -238,6 +248,45 @@ def _unsupported_target(target, kinds, done, unfinished, trip_labels):
     return 'memory' in objects and kinds == _SAVE_OR_EDIT and 'memory_write' not in done
 
 
+def _predicates(part):
+    """Leave attributive words in the object, e.g. 'deleted your saved note' and '删除了这条备注'."""
+    start = 0
+    for verb in _SHARED_ACTION.finditer(part):
+        before = part[start:verb.start()]
+        if verb[0] == '备注' and not part.startswith('了', verb.end()):
+            continue
+        if re.search(r'\b(?:your|the|my|a|an)\s+(?:previously )?$', before, _I):
+            continue
+        yield verb
+        start = verb.end()
+
+
+def _write_targets(first, rest, action):
+    """A verb starts a new action. Only an object without its own verb inherits one."""
+    for index, part in enumerate(_JOIN.split(rest)):
+        if index and _ASKING.search(part):
+            continue
+        verbs = list(_predicates(part))
+        if not index:
+            yield first + (part[:verbs[0].start()] if verbs else part), action
+        elif not verbs:
+            obj = part.strip()
+            if _NOT_A_CLAIM.search(obj) or _NON_ASSERTION.search(obj):
+                continue
+            if _BARE_OBJECT.match(obj) or _OBJECT.search(obj) or _DAY.search(obj):
+                yield obj, action
+        for i, verb in enumerate(verbs):
+            before = part[verbs[i - 1].end() if i else 0:verb.start()]
+            if _NOT_A_CLAIM.search(before) or _NON_ASSERTION.search(before):
+                continue
+            action = _SHARED_KINDS[verb.lastgroup]
+            # A new clause can begin with a passive subject. Within a clause the
+            # previous object's words must not be attributed to the next verb.
+            start = 0 if index and not i else verb.start()
+            end = verbs[i + 1].start() if i + 1 < len(verbs) else len(part)
+            yield part[start:end], action
+
+
 def _unbacked(sentence, done, unfinished, trip_labels):
     for pattern, kinds in _WRITE_CLAIMS:
         for match in pattern.finditer(sentence):
@@ -245,21 +294,9 @@ def _unbacked(sentence, done, unfinished, trip_labels):
             rest = sentence[match.end():]
             if _NOT_A_CLAIM.search(before) or _ASKING.search(_CLAUSE_BREAK.split(rest, 1)[0]):
                 continue
-            parts = _JOIN.split(rest)
             destination = _DESTINATION.search(match.group())
             target = match.group()[destination.start():] if destination else match.group()
-            if _unsupported_target(target + parts[0], kinds, done, unfinished, trip_labels):
-                return True
-            action = kinds
-            for part in parts[1:]:
-                if _ASKING.search(part):
-                    continue
-                part = _MODIFIERS.sub('', part, count=1)
-                verb = _SHARED_ACTION.match(part)
-                if verb:
-                    action = _SHARED_KINDS[verb.lastgroup]
-                elif not (_BARE_OBJECT.match(part) or _OBJECT.match(part) or _DAY.match(part)):
-                    continue
+            for part, action in _write_targets(target, rest, kinds):
                 if _unsupported_target(part, action, done, unfinished, trip_labels):
                     return True
     return False
