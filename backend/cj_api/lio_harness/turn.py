@@ -16,6 +16,7 @@ from .failure import GiveConservative, conservative, conservative_text, decide
 from .gate import card_domains_to_leave_out, fixed_lines, keep_reminder, notice_lines, safety_gate, strip_unsafe, supplement_lines
 from .intents import TABLE_VERSION
 from .loop import run_loop
+from .policy_source import with_source
 from .packs import PACKS
 from .prompt import PROMPT_VERSION
 from .router import route_intent
@@ -109,7 +110,10 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         trace['attempts'].append(dict(steps=draft.steps, finish=draft.finish, tools=list(draft.tool_names),
                                       checks=[trace_entry(result) for result in results]))
         if not problems:
-            reply = compose(draft.text, lead=lead, draft_sources=sources, cards=cards)
+            text, show = draft.text, ()
+            if ports.shows_cards and not lead and not trace.get('tasting_stripped'):
+                text, show = with_source(text, cards, request.locale)
+            reply = compose(text, lead=lead, draft_sources=sources, cards=cards, show=show, trace=trace)
             trace['outcome'] = 'answered' if attempt == 0 else 'answered_after_retry'
             break
         action = decide(attempt, problems, effort=effort or route.intent.effort)

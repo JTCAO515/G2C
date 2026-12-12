@@ -1,0 +1,59 @@
+"""Reviewed page metadata for the entry-rules citation, never for model or tool sources (#2838)."""
+from dataclasses import dataclass
+from datetime import date
+
+from .data import FactCard
+
+
+@dataclass(frozen=True)
+class SourceCard:
+    title: str
+    publisher: str
+    url: str
+    published_on: str
+    observed_at: str
+    kind: str = 'source'
+
+
+@dataclass(frozen=True, kw_only=True)
+class ArrivalCardFact(FactCard):
+    summary: str
+    page: SourceCard | None
+
+
+# F01 A8: the Beijing Foreign Affairs Office's English republication, not the NIA original.
+# Checked against the free filing channels and scam warning on 2026-12-12. A later
+# refresh of the rules must not silently extend this independent page review.
+_PAGE = 'https://wb.beijing.gov.cn/en/express/202512/t20251231_4383257.html'
+_CHECKED = date(2026, 12, 12)
+_REVIEW = date(2027, 1, 8)
+
+
+def entry_fact(text, sources, rules, locale, today):
+    if len(sources) != 1 or sources[0].key != 'entry-card:0':
+        return FactCard('entry-rules', 'entry', text, sources)
+    # entry_turn already withholds entry-card citations from review_due(rules) onwards.
+    fact = rules['arrival_card']
+    row = fact['sources'][0]
+    page = None
+    if (sources[0].url == _PAGE and row.get('published') == '2025-12-31'
+            and fact.get('checked_at') == '2026-12-08' and _CHECKED <= today < _REVIEW):
+        title, publisher = (('警惕假冒外国人入境卡填报网站', '北京市人民政府外事办公室') if locale == 'zh' else
+                            ('Beware of fraudulent arrival card websites', 'Foreign Affairs Office of Beijing Municipal Government'))
+        page = SourceCard(title, publisher, sources[0].url, row['published'], _CHECKED.isoformat())
+    return ArrivalCardFact('entry-rules', 'entry', text, sources, summary=fact['summary'][locale], page=page)
+
+
+def with_source(text, cards, locale):
+    # A fact in the prompt alone says nothing about the model's claims. Only the
+    # complete reviewed summary or entry_reply's version with its check line qualifies.
+    body = text.strip()
+    for card in cards:
+        if not isinstance(card, ArrivalCardFact) or body not in (card.summary, card.text):
+            continue
+        if card.page is not None:
+            return text, (card.page,)
+        if body == card.summary:
+            note = '请以官方为准。' if locale == 'zh' else 'Please check the official source.'
+            return body + '\n\n' + note, ()
+    return text, ()
