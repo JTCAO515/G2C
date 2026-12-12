@@ -239,15 +239,12 @@ struct LioRoadbookView: View {
     @State private var offline = LioRoadbookOffline.preview
     @Environment(\.scenePhase) private var scenePhase
     @State private var notice: String?
-    @State private var exporting = false
-    @State private var shared: SharedFile?
+    @State private var sharing = LioRoadbookSharing()
     @State private var taxiPlace: LioTaxiPlace?
     @State private var driverPlace: LioRichItinerary.Place?
     @State private var filled: [String: LioRoadbookDetail] = [:]
     @State private var filling = false
     @State private var expanded: Set<String> = []
-    /// #2697: the poster composer, opened from the "More" menu (a menu cannot hold a NavigationLink).
-    @State private var composingPoster = false
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var typeSize
     /// #2697: the outlined stop number grows with its digits, so large text stays inside the circle.
@@ -269,18 +266,23 @@ struct LioRoadbookView: View {
     /// The roadbook as shown: places filled in during this visit on top of the ones it already had.
     private var book: LioRoadbook { roadbook.with(details: filled) }
 
-    private struct SharedFile: Identifiable { let url: URL; var id: URL { url } }
+    private var shareSource: LioRoadbookSharing.Source? {
+        LioRoadbookSharing.source(for: book, store: store, restricted: readingArchive)
+    }
 
     private var day: LioRichItinerary.Day? {
         book.itinerary.days.first { $0.number == selectedDay } ?? book.itinerary.days.first
     }
 
     var body: some View {
-        if store?.isCurrent() == false {
-            Text(language.text("Roadbooks unavailable for this session.", "当前会话无法查看路书。"))
-        } else {
-            content
+        Group {
+            if store?.isCurrent() == false {
+                Text(language.text("Roadbooks unavailable for this session.", "当前会话无法查看路书。"))
+            } else {
+                content
+            }
         }
+        .onChange(of: shareSource, initial: true) { sharing.update(shareSource) }
     }
 
     private var content: some View {
@@ -327,7 +329,7 @@ struct LioRoadbookView: View {
                     Button { export() } label: {
                         Label(language.text("Export PDF", "导出 PDF"), systemImage: "square.and.arrow.up")
                     }
-                    .disabled(exporting)
+                    .disabled(sharing.exporting)
                     .accessibilityIdentifier("lio.roadbook.export")
                 }
             }
@@ -341,8 +343,13 @@ struct LioRoadbookView: View {
             Text(language.text("The earlier copy and its saved details will be replaced by this roadbook.",
                                "这份路书会替换旧离线副本和其中保存的详情。"))
         }
-        .navigationDestination(isPresented: $composingPoster) {
-            LioTripPosterComposer(data: LioTripPosterData(book: book, language: language), language: language)
+        .navigationDestination(isPresented: Binding(
+            get: { sharing.showsPoster(for: shareSource) },
+            set: { sharing.setPoster($0, for: shareSource) }
+        )) {
+            if sharing.showsPoster(for: shareSource) {
+                LioTripPosterComposer(data: LioTripPosterData(book: book, language: language), language: language)
+            }
         }
         .onChange(of: readingArchive) {
             if readingArchive {
@@ -357,10 +364,15 @@ struct LioRoadbookView: View {
         .onChange(of: filling) { _, busy in if !busy { refreshOffline() } }
         // The exported PDF may hold a saved trip: it leaves the phone only through the share sheet
         // and is removed as soon as sharing ends or the roadbook closes.
-        .sheet(item: $shared, onDismiss: LioRoadbookPDF.removeExports) { file in
-            LioRoadbookShareSheet(items: [file.url]).ignoresSafeArea()
+        .sheet(item: Binding(
+            get: { sharing.shared(for: shareSource) },
+            set: { if $0 == nil { sharing.closePDF() } }
+        )) { file in
+            if sharing.shared(for: shareSource)?.id == file.id {
+                LioRoadbookShareSheet(items: [file.url]).ignoresSafeArea()
+            }
         }
-        .onDisappear(perform: LioRoadbookPDF.removeExports)
+        .onDisappear { sharing.closePDF() }
         .sheet(item: $taxiPlace) { place in
             if !readingArchive, let taxiEntry {
                 NavigationStack {
@@ -423,12 +435,10 @@ struct LioRoadbookView: View {
                     Label(language.text("PDF", "导出 PDF"), systemImage: "doc.richtext")
                 }
                 .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
-                .disabled(exporting)
+                .disabled(sharing.exporting)
                 .accessibilityIdentifier("lio.roadbook.pdf")
                 if LioRedesignFlags.current[.share] {
-                    NavigationLink {
-                        LioTripPosterComposer(data: LioTripPosterData(book: book, language: language), language: language)
-                    } label: {
+                    Button { sharing.setPoster(true, for: shareSource) } label: {
                         Label(LioShareCopy.poster.text(language), systemImage: "photo.on.rectangle")
                     }
                     .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
@@ -516,7 +526,7 @@ struct LioRoadbookView: View {
         if poster || canFill {
             Menu {
                 if poster {
-                    Button { composingPoster = true } label: {
+                    Button { sharing.setPoster(true, for: shareSource) } label: {
                         Label(LioShareCopy.poster.text(language), systemImage: "photo.on.rectangle")
                     }
                     .accessibilityIdentifier("lio.roadbook.poster")
@@ -943,20 +953,13 @@ struct LioRoadbookView: View {
     #endif
 
     private func export() {
-        guard !exporting else { return }
-        exporting = true
         let roadbook = book, language = language
-        let folder = LioRoadbookPDF.exportDirectory
-        Task {
-            defer { exporting = false }
-            do {
-                let url = try await Task.detached(priority: .userInitiated) {
-                    try LioRoadbookPDF.write(roadbook, language: language, to: folder)
-                }.value
-                shared = SharedFile(url: url)
-            } catch {
-                notice = language.text("Couldn’t make the PDF. Try again.", "暂时无法生成 PDF，请重试。")
-            }
+        sharing.export(shareSource, store: store) { folder in
+            try await Task.detached(priority: .userInitiated) {
+                try LioRoadbookPDF.write(roadbook, language: language, to: folder)
+            }.value
+        } failed: {
+            notice = language.text("Couldn’t make the PDF. Try again.", "暂时无法生成 PDF，请重试。")
         }
     }
 }
