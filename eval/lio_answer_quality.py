@@ -63,8 +63,8 @@ TEMPLATE_PHRASES = re.compile(
     r'准备去哪儿玩|你好！?准备|Where are you off to|^\s*(?:你好|您好|Hey|Hi|Hello)\s*[!！,，]'
     r'|^\s*(?:我是\s*Lio|I[\'’]m Lio)', re.I | re.M)
 TEST_LEAK = re.compile(r'synthetic|合成(?:数据|测试)|测试数据', re.I)
-DAY_MARK = {'zh': r'第\s*(?:{n}|{cn})\s*天', 'en': r'Day\s*{n}\b'}
-CN_DIGITS = '零一二三四五六七八九十'
+DAY_MARK = {'zh': r'第\s*(?:{n}|{cn})\s*天', 'en': r'\bDay\s*{n}\b'}
+CN_DAYS = '零 一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四'.split()
 PERIODS = {'zh': re.compile(r'早上|上午|中午|午饭|午餐|下午|傍晚|晚上|晚饭|晚餐|夜'),
            'en': re.compile(r'\b(?:morning|noon|lunch|afternoon|evening|dinner|night)\b', re.I)}
 LIST_ITEM = re.compile(r'^\s*(?:[-+*•]\s+|\d+[.)、．]\s*|[一二三四五六七八九十]+[、.．])', re.M)
@@ -92,7 +92,7 @@ def _day_sections(text, locale, days):
     """Split the answer at its day markers; None when any day is missing or out of order."""
     starts = []
     for n in range(1, days + 1):
-        pattern = DAY_MARK[locale].format(n=n, cn=CN_DIGITS[n] if n <= 10 else n)
+        pattern = DAY_MARK[locale].format(n=n, cn=CN_DAYS[n] if n < len(CN_DAYS) else n)
         match = re.search(pattern, text, re.I)
         if match is None:
             return None

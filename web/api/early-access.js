@@ -9,11 +9,12 @@
 //   JOTFORM_API_BASE  optional; https://api.jotform.com (default), https://eu-api.jotform.com or https://hipaa-api.jotform.com
 "use strict";
 
+const { emailAddress, readForm, send, text } = require("./_form");
+
 const DEFAULT_FORM_ID = "263094082842055";
 const JOTFORM_API_BASES = new Set([
   "https://api.jotform.com", "https://eu-api.jotform.com", "https://hipaa-api.jotform.com"
 ]);
-const MAX_BODY_BYTES = 16 * 1024;
 
 // Jotform question ids (qid) of the early access form, and the option values the form accepts.
 const QID = { name: 11, email: 3, source: 4, country: 5, when: 6, dest: 7, needs: 8, note: 9 };
@@ -23,11 +24,8 @@ const VALUES = {
   dest: ["Beijing", "Shanghai", "Xi’an", "Chengdu", "Guangzhou & Shenzhen", "Not sure"],
   needs: ["Payments", "Transport", "Trip planning", "Booking", "Food", "Language", "Visa & entry"]
 };
-const LIMITS = { name: 100, email: 254, country: 80, destOther: 80, note: 1000 };
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const MIN_FILL_MS = 2500;
+const LIMITS = { name: 100, country: 80, destOther: 80, note: 1000 };
 
-const text = (v, max) => (typeof v === "string" ? v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, max) : "");
 const list = (v, allowed) => (Array.isArray(v) ? [...new Set(v.filter((x) => allowed.includes(x)))] : []);
 
 // Validates the browser payload once, here at the trust boundary. Returns { ok, data } or { ok: false, field }.
@@ -35,7 +33,7 @@ function validate(body) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return { ok: false, field: "body" };
   const data = {
     name: text(body.name, LIMITS.name),
-    email: text(body.email, LIMITS.email),
+    email: emailAddress(body.email),
     source: VALUES.source.includes(body.source) ? body.source : "",
     country: text(body.country, LIMITS.country),
     when: VALUES.when.includes(body.when) ? body.when : "",
@@ -45,7 +43,7 @@ function validate(body) {
     note: text(body.note, LIMITS.note)
   };
   if (!data.name) return { ok: false, field: "name" };
-  if (!EMAIL.test(data.email)) return { ok: false, field: "email" };
+  if (!data.email) return { ok: false, field: "email" };
   if (!data.source) return { ok: false, field: "source" };
   return { ok: true, data };
 }
@@ -65,69 +63,10 @@ function buildSubmission(data) {
   return p;
 }
 
-function looksLikeBot(body) {
-  if (typeof body.website === "string" && body.website.trim() !== "") return true;
-  return typeof body.elapsedMs === "number" && body.elapsedMs < MIN_FILL_MS;
-}
-
-function send(res, status, payload) {
-  res.statusCode = status;
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Cache-Control", "no-store");
-  res.end(JSON.stringify(payload));
-}
-
-class BodyTooLarge extends Error {}
-
-function checkBodySize(bytes) {
-  if (bytes > MAX_BODY_BYTES) throw new BodyTooLarge();
-}
-
-async function readJson(req) {
-  checkBodySize(Number(req.headers["content-length"]));
-  const body = req.body;
-  if (Buffer.isBuffer(body)) {
-    checkBodySize(body.length);
-    return JSON.parse(body.toString("utf8"));
-  }
-  if (typeof body === "string") {
-    checkBodySize(Buffer.byteLength(body));
-    return JSON.parse(body);
-  }
-  if (body !== undefined) {
-    // Vercel can provide parsed JSON before the handler receives the request.
-    checkBodySize(Buffer.byteLength(JSON.stringify(body)));
-    return body;
-  }
-  const chunks = [];
-  let size = 0;
-  // An early exit must leave the request open long enough to send the 413.
-  for await (const chunk of req.iterator({ destroyOnReturn: false })) {
-    const bytes = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
-    size += bytes.length;
-    checkBodySize(size);
-    chunks.push(bytes);
-  }
-  return JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}");
-}
-
 async function handler(req, res) {
-  if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
-    return send(res, 405, { ok: false, error: "method_not_allowed" });
-  }
-  const mediaType = String(req.headers["content-type"] || "").split(";", 1)[0].trim().toLowerCase();
-  if (mediaType !== "application/json") {
-    return send(res, 415, { ok: false, error: "json_required" });
-  }
-  let body;
-  try { body = await readJson(req); } catch (error) {
-    if (error instanceof BodyTooLarge) return send(res, 413, { ok: false, error: "body_too_large" });
-    return send(res, 400, { ok: false, error: "bad_json" });
-  }
-
-  // Spam traps: answer as if accepted so bots learn nothing, but forward nothing.
-  if (body && typeof body === "object" && looksLikeBot(body)) return send(res, 200, { ok: true });
+  const form = await readForm(req, res);
+  if (!form) return;
+  const { body } = form;
 
   // The visitor must agree to processing outside mainland China (our endpoint in Hong Kong, Jotform in the
   // United States). The Jotform form has no question for it, so the answer is checked here and not forwarded.

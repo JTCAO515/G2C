@@ -128,3 +128,11 @@ test('import accepts one optional rule object per user turn and rejects ambiguou
     assert.ok(validateBatch([{ ...base, checks: { per_turn: invalid } }], SCENARIOS).errors.length);
   }
 });
+
+test('import only accepts configured scenario names', () => {
+  for (const scenario of ['constructor', 'toString', '__proto__']) {
+    const result = validateBatch([{ locale: 'zh', scenario, turns: ['怎么去？'] }], SCENARIOS);
+    assert.equal(result.questions.length, 0);
+    assert.match(result.errors[0], /scenario/);
+  }
+});

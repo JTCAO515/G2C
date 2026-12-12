@@ -403,3 +403,14 @@ test("every language has the full form copy and says only what the form does", (
   assert.equal(en.f.consents[2].text, "I agree to my information being processed outside mainland China (Hong Kong, China and the United States).");
   assert.match(pageScript, /const PRIVACY_URL = "\/privacy";/);
 });
+
+test("an invalid email never reaches the service destination under another address", async () => {
+  const { delivered, destination } = recorder();
+  const handler = createHandler({ enabled: true, destination, now: () => NOW });
+  for (const email of ["gu\u0000est@example.com", "x".repeat(250) + "@example.com"]) {
+    const { status, result } = await submit(handler, { body: { ...request, email } });
+    assert.equal(status, 422);
+    assert.equal(result.field, "email");
+  }
+  assert.equal(delivered.length, 0);
+});

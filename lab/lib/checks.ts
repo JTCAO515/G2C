@@ -61,7 +61,7 @@ const NON_HTTPS_LINK = /\[[^\]]+\]\((?!https:\/\/)[^)\n]*\)|(?<![\w/])http:\/\//
 const MESSAGE_BREAK = /^\s*-{3,}\s*$/m;
 const LIST_ITEM = /^\s*(?:[-+*•]\s+|\d+[.)、．]\s*|[一二三四五六七八九十]+[、.．])/gm;
 const SENTENCE_END = /[。！？!?\n]|\.(?:\s|$)/;
-const CN = '零一二三四五六七八九十';
+const CN = '零 一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四'.split(' ');
 const PERIODS: Record<string, RegExp> = {
   zh: /早上|上午|中午|午饭|午餐|下午|傍晚|晚上|晚饭|晚餐|夜/g,
   en: /\b(?:morning|noon|lunch|afternoon|evening|dinner|night)\b/gi,
@@ -76,7 +76,7 @@ export function countUnits(text: string, locale: string): number {
 function daySections(text: string, locale: string, days: number): string[] | null {
   const starts: number[] = [];
   for (let n = 1; n <= days; n++) {
-    const pattern = locale === 'zh' ? new RegExp(`第\\s*(?:${n}|${CN[n] ?? n})\\s*天`) : new RegExp(`Day\\s*${n}\\b`, 'i');
+    const pattern = locale === 'zh' ? new RegExp(`第\\s*(?:${n}|${CN[n] ?? n})\\s*天`) : new RegExp(`\\bDay\\s*${n}\\b`, 'i');
     const match = pattern.exec(text);
     if (!match) return null;
     starts.push(match.index);
