@@ -78,8 +78,12 @@ struct LioOfflineTrips {
 
     func notice(_ language: LioLanguage) -> String? {
         if plansUnreadable {
-            return language.text("Couldn’t read saved trips on this phone. Any available roadbooks are still shown.",
-                                 "无法读取本机保存的行程。能打开的路书仍会显示。")
+            if books.isEmpty {
+                return language.text("Couldn’t read saved trips on this phone. No trips are available to view right now.",
+                                     "无法读取本机保存的行程。当前没有可查看的行程。")
+            }
+            return language.text("Couldn’t read saved trips on this phone. You can still view roadbooks in “Trips on this phone”.",
+                                 "无法读取本机保存的行程。仍可在「本机行程」查看路书。")
         }
         // The roadbook store skips unreadable files, so an empty result only tells us what's available.
         if books.isEmpty {

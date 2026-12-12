@@ -39,21 +39,37 @@ import Testing
         let account = LioOfflineAccount(messageDirectory: directory, accountID: "a", isCurrent: { true })
         let empty = account.offlineTrips(language: .english)
         #expect(empty.books.isEmpty && !empty.plansUnreadable)
+        #expect(empty.notice(.english) == "No trips are available to view on this phone.")
         #expect(empty.notice(.chinese) == "这台手机上暂无可查看的行程。")
 
-        try LioOfflineFixture.seed(messageDirectory: directory)
+        let tripDay = Date(timeIntervalSince1970: 1_600_000_000)
+        try LioOfflineFixture.seed(messageDirectory: directory, today: tripDay)
+        let saved = account.offlineTrips(language: .english)
+        #expect(saved.notice(.english) == nil)
+        #expect(saved.notice(.chinese) == nil)
         let book = try #require(account.roadbooks(language: .english).first)
         let file = LioSavedPlans.storageDirectory(inMessageDirectory: directory).appendingPathComponent(LioSavedPlans.fileName)
         try Data("broken".utf8).write(to: file)
         let failed = account.offlineTrips(language: .english)
         #expect(failed.plansUnreadable && failed.books.isEmpty)
         #expect(failed.notice(.english) != empty.notice(.english))
+        #expect(failed.notice(.english) == "Couldn’t read saved trips on this phone. No trips are available to view right now.")
+        #expect(failed.notice(.chinese) == "无法读取本机保存的行程。当前没有可查看的行程。")
 
         try LioRoadbookStore(directory: LioAccountFolders.roadbooks(inMessageDirectory: directory)).save(book.kept())
+        let withRoadbook = account.offlineTrips(language: .english)
+        #expect(withRoadbook.books.map(\.id) == [book.id])
         try Data(#"{"version":999}"#.utf8).write(to: file)
         let partial = account.offlineTrips(language: .chinese)
         #expect(partial.books.map(\.id) == [book.id])
         #expect(partial.plansUnreadable)
+        for language in [LioLanguage.english, .chinese] {
+            #expect(withRoadbook.notice(language) == partial.notice(language))
+        }
+        let nextDay = tripDay.addingTimeInterval(86_400)
+        #expect(LioOfflineToday.find(in: partial.books, today: nextDay, language: .english) == nil)
+        #expect(partial.notice(.english) == "Couldn’t read saved trips on this phone. You can still view roadbooks in “Trips on this phone”.")
+        #expect(partial.notice(.chinese) == "无法读取本机保存的行程。仍可在「本机行程」查看路书。")
         #expect(partial.notice(.chinese)?.contains("无法读取") == true)
     }
 }
