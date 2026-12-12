@@ -194,8 +194,13 @@ def from_attractions(doc=None):
         if rule['closed_weekdays'] is None:
             unknown_zh.append('固定闭馆日'); unknown_en.append('regular closing days')
         elif rule['closed_weekdays']:
-            zh.append('闭馆：' + '、'.join(_WEEKDAYS[day][0] for day in rule['closed_weekdays']))
-            en.append('closed on ' + ', '.join(_WEEKDAYS[day][1] for day in rule['closed_weekdays']))
+            closed_zh = '闭馆：' + '、'.join(_WEEKDAYS[day][0] for day in rule['closed_weekdays'])
+            closed_en = 'closed on ' + ', '.join(_WEEKDAYS[day][1] for day in rule['closed_weekdays'])
+            if rule['open_on_public_holidays'] is True:
+                closed_zh += '（法定节假日除外，假期安排请查馆方公告）'
+                closed_en += " except on Chinese public holidays. Check the venue's notice for holiday hours"
+            zh.append(closed_zh)
+            en.append(closed_en)
         else:
             zh.append('没有固定闭馆日'); en.append('no regular closing day')
         if rule['passport'] == 'accepted':
