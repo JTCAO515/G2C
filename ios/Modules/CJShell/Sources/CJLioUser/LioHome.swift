@@ -409,6 +409,7 @@ public struct LioHome<MenuContent: View>: View {
             tab = .trips
             showsAllTrips = false
         }
+        .environment(\.lioMissingTripDetails, missingTripDetails)
         .environment(\.lioTaxiEntry, taxiEntry)
         .environment(\.lioLocationConsent, locationConsent)
         .environment(\.lioConsent, consent)
@@ -665,6 +666,12 @@ public struct LioHome<MenuContent: View>: View {
                          backToTripHome: LioTripHomeFeature.enabledInBuild ? { showsAllTrips = false; tripPath = [] } : nil,
                          listRevision: tripListRevision) { tab = .chat }
         }
+    }
+
+    /// #1723: only this session's explicit missing detail responses apply to the active library.
+    private var missingTripDetails: Set<String> {
+        guard journeyClient == nil, LioTripHomeServerTripsFeature.enabledInBuild else { return [] }
+        return serverTripPlans.missingDetails(for: session?.revision)
     }
 
     /// #2297: what the trip home lists. With the build's switch off this is the phone's saved plans, as before.

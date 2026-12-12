@@ -30,7 +30,7 @@ public struct LioOfflineAccount {
                                 isCurrent: isCurrent)
     }
 
-    /// Saved trips and kept roadbook copies, read once. Kept copies replace a saved trip of the same id.
+    /// Saved trips and kept roadbook copies, read once. Only a matching route inherits a kept timestamp.
     @MainActor func roadbooks(language: LioLanguage) -> [LioRoadbook] {
         offlineTrips(language: language).books
     }
@@ -49,7 +49,7 @@ public struct LioOfflineAccount {
         let kept = LioRoadbookStore(directory: LioAccountFolders.roadbooks(inMessageDirectory: messageDirectory),
                                     isCurrent: isCurrent).load()
         guard isCurrent() else { return LioOfflineTrips() }
-        trips.keptIDs = Set(kept.map(\.id))
+        trips.savedTimes = Dictionary(kept.map { ($0.route, $0.createdAt) }, uniquingKeysWith: max)
         trips.books = LioRoadbook.library(kept: kept, candidates: candidates, language: language)
             .filter { $0.source != .template }
         return trips
@@ -65,13 +65,14 @@ public struct LioOfflineAccount {
 
 struct LioOfflineTrips {
     var books: [LioRoadbook] = []
-    var keptIDs: Set<String> = []
+    fileprivate var savedTimes: [LioRoadbook.Route: Date] = [:]
+    var keptIDs: Set<String> { Set(books.filter { savedTimes[$0.route] != nil }.map(\.id)) }
     var plansUnreadable = false
 
     func source(_ book: LioRoadbook, _ language: LioLanguage) -> String {
         // For a converted plan, createdAt is the time of reading, not the time of saving.
-        guard keptIDs.contains(book.id) else { return language.text("Saved trip on this phone", "本机已保存行程") }
-        let stamp = book.createdAt.formatted(.dateTime.year().month().day().hour().minute()
+        guard let savedAt = savedTimes[book.route] else { return language.text("Saved trip on this phone", "本机已保存行程") }
+        let stamp = savedAt.formatted(.dateTime.year().month().day().hour().minute()
             .locale(Locale(identifier: language == .chinese ? "zh_CN" : "en_US")))
         return language.text("Roadbook saved on this phone · \(stamp)", "本机路书 · 保存于 \(stamp)")
     }

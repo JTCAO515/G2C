@@ -151,6 +151,8 @@ public struct LioTripLibrary {
         let dayCount: Int?
         /// The trip's version in this listing (#2297), so a reader can tell a changed trip from one it already has.
         var version: Int? = nil
+        /// #1723: retained from the protected listing for display-only detail reconciliation.
+        var contentSHA256: String? = nil
     }
     enum Record: Sendable {
         case legacy(StructuredTripRecord), calendar(CalendarStructuredTripRecord)
@@ -169,7 +171,12 @@ public struct LioTripLibrary {
 
     public init(list: @escaping @MainActor () async throws -> [StructuredTripSummary],
                 detail: @escaping @MainActor (String) async throws -> StructuredTripRecord?) {
-        self.list = { try await list().map { Entry(tripID: $0.tripID, title: $0.title, calendar: nil, dayCount: nil, version: $0.version) } }
+        self.list = {
+            try await list().map {
+                Entry(tripID: $0.tripID, title: $0.title, calendar: nil, dayCount: nil,
+                      version: $0.version, contentSHA256: $0.contentSHA256)
+            }
+        }
         self.detail = Self.readOnce { try await detail($0).map(Record.legacy) }
     }
 
@@ -183,7 +190,8 @@ public struct LioTripLibrary {
                 case .dated(let date): calendar = .dated(startDate: date)
                 case nil: calendar = nil
                 }
-                return Entry(tripID: $0.tripID, title: $0.title, calendar: calendar, dayCount: $0.dayCount, version: $0.version)
+                return Entry(tripID: $0.tripID, title: $0.title, calendar: calendar, dayCount: $0.dayCount,
+                             version: $0.version, contentSHA256: $0.contentSHA256)
             }
         }
         detail = Self.readOnce { try await calendarDetail($0).map(Record.calendar) }
