@@ -37,8 +37,8 @@ final class LioTripChangeBoard {
     /// its state; a card the traveler acted on stays (its result shown) after the proposal leaves the list; a card
     /// nobody sent leaves with its proposal (expired, or decided elsewhere), changes only marked on it included.
     func receive(_ proposals: [JourneyV1.Proposal]) {
-        let pending = Set(proposals.map(\.proposalRef))
-        var kept = flows.filter { $0.retainForSnapshot(isPending: pending.contains($0.proposalRef)) }
+        let pending = Dictionary(proposals.map { ($0.proposalRef, $0) }, uniquingKeysWith: { first, _ in first })
+        var kept = flows.filter { $0.retainForSnapshot(pending[$0.proposalRef]) }
         let known = Set(kept.map(\.proposalRef))
         for proposal in proposals where !known.contains(proposal.proposalRef) {
             kept.append(LioTripChangeFlow(proposal: proposal, journey: journey, language: language))

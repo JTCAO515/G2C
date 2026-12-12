@@ -2,12 +2,20 @@ import CJTripClient
 import Foundation
 import Observation
 
+struct LioTripChangeBasis: Equatable {
+    let journeyID: String
+    let tripVersion: Int?
+    let needsVersion: Int?
+}
+
 /// U-4 (#2839): what the change card needs from the journey (contracts/journey/V1.md 4.2 and 4.3). `LioJourneyStore`
 /// is the one in the App; tests give their own.
 @MainActor
 protocol LioTripChangeJourney: AnyObject {
     /// The Trip version the snapshot shows now (nil: no Trip yet).
     var currentTripVersion: Int? { get }
+    var confirmationNow: Date { get }
+    func basis(for proposal: JourneyV1.Proposal) -> LioTripChangeBasis?
     /// Writes whose outcome is not known yet.
     var unresolved: [String] { get }
     func confirmation(proposalRef: String, opIDs: [Int]?) async -> Result<JourneyV1.ConfirmationReply, LioJourneyFailure>
@@ -21,6 +29,11 @@ protocol LioTripChangeJourney: AnyObject {
 
 extension LioJourneyStore: LioTripChangeJourney {
     var currentTripVersion: Int? { snapshot?.trip?.version }
+    var confirmationNow: Date { .now }
+    func basis(for proposal: JourneyV1.Proposal) -> LioTripChangeBasis? {
+        guard let snapshot, let id = snapshot.journey?.journeyID, snapshot.proposals.contains(proposal) else { return nil }
+        return .init(journeyID: id, tripVersion: currentTripVersion, needsVersion: snapshot.facts?.needsVersion)
+    }
 }
 
 /// U-4 (#2839): one proposal on the change card.
@@ -50,12 +63,16 @@ final class LioTripChangeFlow {
     enum Refusal: Equatable {
         case reason(JourneyV1.Reason?)
         case failure(LioJourneyFailure)
+        case unreadable
 
         /// In the traveler's words; empty when there is nothing to tell them (U-5 §3: codes are never shown).
         func text(_ language: LioLanguage) -> String {
             switch self {
             case .reason(let reason): LioTripChangeFlow.reason(reason, language)
             case .failure(let failure): LioTripChangeFlow.reason(failure, language)
+            case .unreadable:
+                language.text("Some changes cannot be shown. Ask Lio for a new suggestion.",
+                              "部分修改无法完整显示，请让 Lio 重新提议。")
             }
         }
     }
@@ -100,9 +117,10 @@ final class LioTripChangeFlow {
         let id: String
         let kind: Kind
         var ops: Set<Int> = []
-        var confirmation: String?
+        var issued: JourneyV1.Confirmation?
         /// The confirmation's diff, shown once saved.
         var shown: [LioTripChange] = []
+        var basis: LioTripChangeBasis?
         /// `undo`: the version it undoes.
         var undoing: Int?
     }
@@ -110,6 +128,7 @@ final class LioTripChangeFlow {
     init(proposal: JourneyV1.Proposal, journey: any LioTripChangeJourney, language: LioLanguage,
          makeID: @escaping @MainActor () -> String = { JourneyV1.newActionID() }) {
         let changes = LioTripChange.changes(of: proposal)
+        self.proposal = proposal
         self.proposalRef = proposal.proposalRef
         self.summary = LioTripDisplayText.permits(proposal.summary) ? proposal.summary : ""
         self.changes = changes
@@ -129,8 +148,12 @@ final class LioTripChangeFlow {
     /// Invalidate even a card leaving the screen: its confirmation may still be on the way.
     /// A refused proposal returning later gets a fresh card. Keep actual writes (including unknown outcomes)
     /// and their receipts tied to the original action, even if the proposal appears again.
-    func retainForSnapshot(isPending: Bool) -> Bool {
-        if isPending {
+    func retainForSnapshot(_ incoming: JourneyV1.Proposal?) -> Bool {
+        if let incoming {
+            if incoming != proposal && (isChoosing || isReviewing || (isBusy && pending == nil)) {
+                end()
+                return false
+            }
             if ended {
                 switch status {
                 case .failed?, .declineFailed?: return false
@@ -177,6 +200,101 @@ final class LioTripChangeFlow {
         guard status == .saved || { if case .undoFailed = status { true } else { false } }(),
               let version = acceptedVersion else { return false }
         return journey.currentTripVersion == version
+    }
+
+    // Compare the canonical server rows, not their abbreviated stop labels. In particular a fact's
+    // observation (including its old value) is not part of LioTripChange.Entry.
+    private let proposal: JourneyV1.Proposal
+    private var savedDiff: [JourneyV1.DiffEntry] = []
+
+    var displayedChanges: [LioTripChange] {
+        guard let pending, pending.kind == .accept else { return changes }
+        return changes.map { old in pending.shown.first { $0.op == old.op } ?? old }
+    }
+
+    func lines(for change: LioTripChange, language: LioLanguage) -> [LioTripChangeText.Line]? {
+        let rows: [JourneyV1.DiffEntry]
+        if let pending, pending.ops.contains(change.op), let issued = pending.issued {
+            rows = issued.diff.filter { $0.op == change.op }
+        } else if decisions[change.op] == .accepted {
+            rows = savedDiff.filter { $0.op == change.op }
+        } else {
+            guard let op = proposal.ops.first(where: { $0.op == change.op }) else { return nil }
+            rows = op.diff
+        }
+        return Self.lines(rows, language)
+    }
+
+    private static func lines(_ rows: [JourneyV1.DiffEntry], _ language: LioLanguage) -> [LioTripChangeText.Line]? {
+        var lines: [LioTripChangeText.Line] = []
+        for row in rows {
+            let entry = LioTripChange.Entry(row)
+            let line = LioTripChangeText.line(entry, language)
+            if let fact = entry.fact {
+                guard let after = row.afterJSON, let next = factText(after, fact, language) else { return nil }
+                let old: String
+                if let before = row.beforeJSON {
+                    guard let previous = factText(before, fact, language) else { return nil }
+                    old = previous
+                } else {
+                    old = language.text("Not provided", "未提供")
+                }
+                lines.append(.init(title: line.title, before: old, after: next))
+            } else {
+                if case .other = entry.kind { return nil }
+                guard line.before != nil || line.after != nil,
+                      row.beforeJSON == nil || line.before != nil,
+                      row.afterJSON == nil || line.after != nil,
+                      entry.before == nil || entry.before?.nameZH != nil,
+                      entry.after == nil || entry.after?.nameZH != nil else { return nil }
+                lines.append(line)
+            }
+        }
+        return lines
+    }
+
+    // JOURNEY@1 §5 uses NEEDS observations. Never render an unknown shape as a made-up value or raw JSON.
+    private enum ObservationState: String { case missing, unknown, uncertain, known }
+
+    private static func factText(_ bytes: Data, _ fact: LioTripChange.Fact, _ language: LioLanguage) -> String? {
+        let value: JourneyV1.Value
+        do { value = try JourneyV1.Value.json(bytes) } catch { return nil }
+        func safe(_ text: String) -> Bool {
+            !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && LioTripDisplayText.permits(text)
+                && text.rangeOfCharacter(from: .controlCharacters) == nil
+        }
+        func observation(_ value: JourneyV1.Value) -> String? {
+            guard case .object(let row) = value, case .string(let name) = row["state"],
+                  let state = ObservationState(rawValue: name) else { return nil }
+            switch state {
+            case .missing where row.count == 1: return language.text("Missing", "尚未填写")
+            case .unknown where row.count == 1: return language.text("Not yet known", "尚不确定")
+            case .uncertain where row.count == 2:
+                guard case .string(let note) = row["note"], safe(note) else { return nil }
+                return language.text("Uncertain (\(note))", "不确定（\(note)）")
+            case .known where row.count == 2:
+                if fact == .partySize {
+                    guard case .int(let n) = row["value"], n > 0 else { return nil }
+                    return language.text(n == 1 ? "1 traveler" : "\(n) travelers", "\(n) 人")
+                }
+                guard case .string(let text) = row["value"], safe(text) else { return nil }
+                return text
+            default: return nil
+            }
+        }
+        switch fact {
+        case .partySize, .pace: return observation(value)
+        case .arrival, .departure:
+            guard case .object(let event) = value, event.count == 4 else { return nil }
+            var parts: [String] = []
+            for (key, label) in [("date", language.text("Date", "日期")), ("time", language.text("Time", "时间")),
+                                 ("timezone", language.text("Time zone", "时区")), ("place", language.text("Place", "地点"))] {
+                guard let field = event[key], let shown = observation(field) else { return nil }
+                parts.append("\(label) \(shown)")
+            }
+            return parts.joined(separator: "\n")
+        case .fixedItem, .other: return nil
+        }
     }
 
     // MARK: - Choosing (nothing is sent)
@@ -240,10 +358,8 @@ final class LioTripChangeFlow {
 
     /// The traveler looked at the changes again (`.review`) and still wants them.
     func acceptReviewed() async {
-        guard isReviewing, let pending, let confirmation = pending.confirmation else { return }
-        status = .working
-        settle(await journey.accept(proposalRef: proposalRef, opIDs: pending.ops.sorted(), confirmation: confirmation,
-                                    actionID: pending.id))
+        guard isReviewing else { return }
+        await submitConfirmed()
     }
 
     /// The traveler looked again and does not want them as they are now: back to choosing; nothing was sent.
@@ -284,10 +400,7 @@ final class LioTripChangeFlow {
         case nil:
             switch pending.kind {
             case .accept:
-                guard let confirmation = pending.confirmation else { return }
-                status = .working
-                settle(await journey.accept(proposalRef: proposalRef, opIDs: pending.ops.sorted(),
-                                            confirmation: confirmation, actionID: pending.id))
+                await submitConfirmed()
             case .decline:
                 status = .working
                 settle(await journey.decline(proposalRef: proposalRef, actionID: pending.id))
@@ -308,6 +421,10 @@ final class LioTripChangeFlow {
 
     private func accept(_ ops: Set<Int>) async {
         guard !ops.isEmpty else { return }
+        guard let basis = journey.basis(for: proposal) else {
+            status = .failed(.reason(.stale))
+            return
+        }
         status = .working
         let reply = await journey.confirmation(proposalRef: proposalRef, opIDs: ops.sorted())
         guard !ended else { return }
@@ -317,18 +434,56 @@ final class LioTripChangeFlow {
         case .success(.refused(let result)):
             status = .failed(.reason(result.reason))
         case .success(.issued(let confirmation)):
-            let now = LioTripChange.changes(proposalRef: proposalRef, diff: confirmation.diff)
-            let id = makeID()
-            pending = Pending(id: id, kind: .accept, ops: ops, confirmation: confirmation.reference, shown: now)
-            let nowByOp = Dictionary(now.map { ($0.op, $0.entries) }, uniquingKeysWith: { first, _ in first })
-            let shown = changes.filter { ops.contains($0.op) }
-            if shown.contains(where: { nowByOp[$0.op] ?? [] != $0.entries }) {
-                status = .review(now.filter { ops.contains($0.op) })
+            guard journey.basis(for: proposal) == basis else {
+                status = .failed(.reason(.stale))
                 return
             }
-            settle(await journey.accept(proposalRef: proposalRef, opIDs: ops.sorted(), confirmation: confirmation.reference,
-                                        actionID: id))
+            let selected = proposal.ops.filter { ops.contains($0.op) }
+            let diff = Dictionary(grouping: confirmation.diff, by: \.op)
+            guard Set(diff.keys).isSubset(of: ops),
+                  Self.lines(confirmation.diff, language) != nil else {
+                status = .failed(.unreadable)
+                return
+            }
+            let now = LioTripChange.changes(proposalRef: proposalRef, diff: confirmation.diff, proposal: proposal)
+            pending = Pending(id: makeID(), kind: .accept, ops: ops, issued: confirmation, shown: now, basis: basis)
+            if selected.contains(where: { $0.diff != (diff[$0.op] ?? []) }) {
+                status = .review(now)
+                return
+            }
+            await submitConfirmed()
         }
+    }
+
+    /// Both the immediate and reviewed paths use the same check at the write boundary.
+    private func submitConfirmed() async {
+        guard !ended, let pending, let issued = pending.issued else { return }
+        let format = ISO8601DateFormatter()
+        guard let expiry = format.date(from: issued.expiresAt),
+              let proposalExpiry = format.date(from: proposal.expiresAt),
+              min(expiry, proposalExpiry) > journey.confirmationNow else {
+            // A lapsed confirmation is not evidence of the outcome of an earlier write.
+            if status != .unknown { settleFailure(.reason(.confirmation), for: .accept) }
+            return
+        }
+        guard journey.basis(for: proposal) == pending.basis else {
+            if status != .unknown { settleFailure(.reason(.stale), for: .accept) }
+            return
+        }
+        guard canShowSelection else {
+            settleFailure(.unreadable, for: .accept)
+            return
+        }
+        status = .working
+        settle(await journey.accept(proposalRef: proposalRef, opIDs: pending.ops.sorted(),
+                                    confirmation: issued.reference, actionID: pending.id))
+    }
+
+    /// An operation with an empty diff on both reads is a no-op. A disappeared change cannot be accepted unseen.
+    var canShowSelection: Bool {
+        guard let pending, let issued = pending.issued else { return false }
+        let shown = Set(issued.diff.map(\.op))
+        return proposal.ops.allSatisfy { !pending.ops.contains($0.op) || $0.diff.isEmpty || shown.contains($0.op) }
     }
 
     private func settle(_ outcome: LioJourneyStore.Outcome) {
@@ -338,6 +493,7 @@ final class LioTripChangeFlow {
             switch pending.kind {
             case .accept:
                 // The changes as the confirmation applied them are what was saved.
+                savedDiff = pending.issued?.diff ?? []
                 let saved = Dictionary(pending.shown.map { ($0.op, $0) }, uniquingKeysWith: { first, _ in first })
                 changes = changes.map { saved[$0.op] ?? $0 }
                 for change in changes {

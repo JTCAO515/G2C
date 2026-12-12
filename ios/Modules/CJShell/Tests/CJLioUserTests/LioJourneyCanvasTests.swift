@@ -378,7 +378,50 @@ import Testing
 
     // MARK: U-4: Lio's changes
 
-    private static let proposalJSON = #"[{"proposal_ref":"p-1","base_version":3,"expires_at":"2026-12-09T04:00:00Z","summary":"…","ops":[{"op":0,"diff":[{"op":0,"kind":"add_item","item":"n1","before":null,"after":{"day":2,"time":"10:00-11:00","name":"天坛 / Temple of Heaven"},"time_cleared":false}],"depends_on":[]},{"op":1,"diff":[{"op":1,"kind":"move_item","item":"n1","before":{"day":2,"time":"10:00-11:00","name":"天坛 / Temple of Heaven"},"after":{"day":3,"time":null,"name":"天坛 / Temple of Heaven"},"time_cleared":true,"marks":["user"]}],"depends_on":[0]},{"op":2,"diff":[{"op":2,"kind":"replace_item","item":"n2","replaced":"b","before":{"day":1,"time":null,"name":"景山"},"after":{"day":1,"time":null,"name":"调用高德 /v3/place"},"time_cleared":false,"marks":["tombstone"]}],"depends_on":[]},{"op":3,"diff":[{"op":3,"kind":"rename_trip","before":"北京","after":"北京三日","time_cleared":false},{"op":3,"kind":"add_day","day":4,"before":null,"after":null}],"depends_on":[]},{"op":4,"diff":[{"op":4,"kind":"brand_new_kind","item":"z","before":{"odd":1},"after":7}],"depends_on":[]}]}]"#
+    private static let proposalJSON = #"[{"proposal_ref":"p-1","base_version":3,"expires_at":"2099-12-09T04:00:00Z","summary":"…","ops":[{"op":0,"diff":[{"op":0,"kind":"add_item","item":"n1","before":null,"after":{"day":2,"time":"10:00-11:00","name":"天坛 / Temple of Heaven"},"time_cleared":false}],"depends_on":[]},{"op":1,"diff":[{"op":1,"kind":"move_item","item":"n1","before":{"day":2,"time":"10:00-11:00","name":"天坛 / Temple of Heaven"},"after":{"day":3,"time":null,"name":"天坛 / Temple of Heaven"},"time_cleared":true,"marks":["user"]}],"depends_on":[0]},{"op":2,"diff":[{"op":2,"kind":"replace_item","item":"n2","replaced":"b","before":{"day":1,"time":null,"name":"景山"},"after":{"day":1,"time":null,"name":"调用高德 /v3/place"},"time_cleared":false,"marks":["tombstone"]}],"depends_on":[]},{"op":3,"diff":[{"op":3,"kind":"rename_trip","before":"北京","after":"北京三日","time_cleared":false},{"op":3,"kind":"add_day","day":4,"before":null,"after":null}],"depends_on":[]},{"op":4,"diff":[{"op":4,"kind":"brand_new_kind","item":"z","before":{"odd":1},"after":7}],"depends_on":[]}]}]"#
+
+    @Test func aReissuedPartySizeUsesTheLatestReferenceAndChecksTheJourneyAgainOnTap() async throws {
+        let server = Server()
+        let original = #"{"op":0,"kind":"set_fact","item":"party_size","before":{"state":"known","value":3},"after":{"state":"known","value":4},"time_cleared":false}"#
+        let proposals = #"[{"proposal_ref":"p-1","base_version":3,"expires_at":"2099-12-09T04:00:00Z","summary":"3 → 4","ops":[{"op":0,"diff":[\#(original)],"depends_on":[]}]}]"#
+        let snapshot = Self.journeyJSON(proposals: proposals)
+        let store = LioJourneyStore(client: server.client(), pause: { _ in })
+        let owner = UUID()
+        server.replies = [snapshot]
+        await store.refresh(owner: owner)
+        let board = LioTripChangeBoard(journey: store, language: .chinese)
+        let proposal = try #require(store.snapshot?.proposals.first)
+        board.receive([proposal])
+        server.replies = [Self.notSaved("app-stale", "stale")]
+        await board.flows[0].acceptAll()
+        board.receive([])
+        board.receive([proposal])
+        let card = try #require(board.flows.first)
+        let updated = original.replacingOccurrences(of: #""value":3"#, with: #""value":5"#)
+        let confirmation = #"{"confirmation":"jc1.latest","expires_at":"2099-12-09T03:30:00Z","diff":[\#(updated)]}"#
+        server.replies = [confirmation]
+        await card.acceptAll()
+        #expect(server.sent.map(\.route) == ["GET /v1/journey", "POST /v1/journey/proposals/confirmation",
+                                            "POST /v1/journey/proposals/confirmation"])
+        guard case .review(let changes) = card.status else { Issue.record("expected review"); return }
+        let change = try #require(changes.first)
+        #expect(card.lines(for: change, language: .chinese)?.first?.before == "5 人")
+        // An unrelated read updates the traveler's facts before they press Accept.
+        let newer = snapshot.replacingOccurrences(of: #""needs_version":0"#, with: #""needs_version":1"#)
+        server.replies = [newer]
+        await store.refresh(owner: owner)
+        await card.acceptReviewed()
+        #expect(card.status == .failed(.reason(.stale)))
+        #expect(!server.sent.contains { $0.route.hasSuffix("/accept") })
+        let fresh = confirmation.replacingOccurrences(of: "jc1.latest", with: "jc1.fresh")
+        server.replies = [fresh, Self.saved("app-saved"), Self.journeyJSON()]
+        await card.acceptAll()
+        #expect(card.isReviewing && !server.sent.contains { $0.route.hasSuffix("/accept") })
+        await card.acceptReviewed()
+        await card.acceptReviewed()
+        let writes = server.sent.filter { $0.route.hasSuffix("/accept") }
+        #expect(writes.count == 1 && writes.first?.body.contains(#""confirmation":"jc1.fresh""#) == true)
+    }
 
     @Test func aChosenChangeAndItsUndoFollowOnlyTheJourneysReadbacks() async throws {
         let server = Server()
@@ -390,7 +433,7 @@ import Testing
         card.choose(0)
         card.skip(2)
         #expect(server.sent.map(\.route) == ["GET /v1/journey"])
-        let confirmation = #"{"confirmation":"jc1.current","expires_at":"2026-12-09T04:00:00Z","diff":[{"op":0,"kind":"add_item","item":"n1","before":null,"after":{"day":2,"time":"10:00-11:00","name":"天坛 / Temple of Heaven"},"time_cleared":false}]}"#
+        let confirmation = #"{"confirmation":"jc1.current","expires_at":"2099-12-09T04:00:00Z","diff":[{"op":0,"kind":"add_item","item":"n1","before":null,"after":{"day":2,"time":"10:00-11:00","name":"天坛 / Temple of Heaven"},"time_cleared":false}]}"#
         server.replies = [confirmation] // Both the write reply and the immediate lookup are lost.
         await card.send()
         await card.acceptAll()
