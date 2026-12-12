@@ -10,8 +10,8 @@ from cj_agent.lio_intake_flat_schema import DTO,City
 from cj_needs.domain import InvalidInput,decode
 from .lio_sourced_intake import parse_sourced,BookingSourceUnclear
 from .lio_positive_trip import destination_query,known_city_term
-from .lio_planning_grounding import FIXED as _FIXED_MARK,NUMBER,NUMBERS,OPEN_PLAN,PLAN_REQUEST
-from .lio_national_intake import ZONE_LITERAL,_clock_zone_marker
+from .lio_planning_grounding import FIXED as _FIXED_MARK,NEGATED,NUMBER,NUMBERS,OPEN_PLAN,PLAN_REQUEST
+from .lio_national_intake import ZONE_LITERAL,_clock_zone_marker,_UNSUPPORTED_DATE_PREFIX
 
 CORE=('start_date','duration_days','party_size')
 _CHONGQING_CITY_ANSWER=re.compile(r'^\s*(?:去)?(?P<city>重庆|Chongqing)(?:,\s*China)?[。.!！]',re.I)
@@ -604,16 +604,18 @@ def _request_forms(city):
     return [form for form in forms if form is not None]
 
 
+def _duration_count(match):
+    number=match[match.lastgroup]
+    return int(number)if number.isdecimal()else NUMBERS.get(number.casefold())
+
+
 def _duration_quote(text,days,city=None):
     """The one exact span of `text` that states `days` as the length of the trip, or None. See the rules above."""
     loose=list(_LOOSE_SPAN.finditer(text))
     if len(loose)!=1:return None
     match=loose[0]
-    group=next(name for name in('n','n2','n3','m')if match[name])
-    number=match[group]
-    count=int(number)if number.isdecimal()else NUMBERS.get(number.casefold())
-    if count!=days:return None
-    before,tail=text[:match.start()],text[match.end(group):]
+    if _duration_count(match)!=days:return None
+    before,tail=text[:match.start()],text[match.end(match.lastgroup):]
     if _BAD_BEFORE.search(before[-10:])or _BAD_AFTER.match(text[match.end():match.end()+12]):return None
     if text.strip().strip('，,。.！!？? ')==match[0].strip():return match[0]       # the whole message is just the answer 「三天」
     clause=_clause_of(text,match.start(),match.end())
@@ -627,19 +629,46 @@ def _duration_quote(text,days,city=None):
     return None
 
 
+def _missing_duration(text,city):
+    """A missing value needs a complete request. A matching clause alone can precede a retraction."""
+    if type(city)is not str or not re.fullmatch(r"[\u4e00-\u9fff]+|[A-Za-z]+(?:['-][A-Za-z]+)*",city):return None
+    # A model locator can swallow a date, correction or alternative into the city itself.
+    if (DATE_EVIDENCE.fullmatch(city)or _DATE_REVISION.search(city)or _UNSUPPORTED_DATE_PREFIX.search(city)
+            or NEGATED.search(city)or re.search(r'或|更正|改为|约$|大致|左右|最多|至少|不到|不超',city)):return None
+    request=text.strip().rstrip('。.!！').strip()
+    match=_LOOSE_SPAN.search(request)
+    if not match or _clause_of(request,match.start(),match.end())!=request:return None
+    count=_duration_count(match)
+    if count is None or not 1<=count<=366:return None
+    # A bare 日 can be a date. Do not accept unconsumed text after a trip noun or destination.
+    head,rest=request[:match.start()],request[match.end():]
+    tail=request[match.end(match.lastgroup):]
+    if match[0].endswith('日')and not rest.startswith('游'):return None
+    if city in head and not any(form.match(head)for form in _request_forms(None)):
+        if not rest or _ZH_AFTER.fullmatch(tail)or _EN_AFTER.fullmatch(tail):return count
+    elif match['m'] and re.fullmatch(r'\s+(?:(?:trip|itinerary|tour)\s+to|in)\s+'+re.escape(city),rest,re.I):
+        return count
+    return None
+
+
 def _restore_duration_source(value,turns):
-    """The model gave a day count but no source for it (the 2026-11-28 Hong Kong run listed only two empty sources and no
-    duration source, though the traveler wrote 「2天」). Restore it from the traveler's own latest message, only when exactly
-    one span states exactly that count; never from Memory, an earlier turn or a guess. Without such a span nothing changes
-    and the normal 'original bounded duration required' check refuses it. Returns 1 when a source was added."""
-    days=value.get('duration_days')if type(value)is dict else None
+    """Only the latest traveler message may supply the missing fact or source."""
+    if not turns:return 0
+    days=value.get('duration_days')
     refs=value.get('field_sources')
-    index=len(turns)-1       # the traveler's latest message; the model's own index may count Memory slots
-    if (type(days)is not int or isinstance(days,bool)or type(refs)is not list or index<0
-            or any(type(ref)is dict and ref.get('field')=='duration_days'for ref in refs)):return 0
+    if type(refs)is not list or any(type(ref)is dict and ref.get('field')=='duration_days'for ref in refs):return 0
+    index=len(turns)-1
+    text=turns[index].text
     city=value.get('city')
-    quote=_duration_quote(turns[index].text,days,city.get('query')if type(city)is dict else None)
+    query=city.get('query')if type(city)is dict else None
+    if days is None:
+        if ('duration_days'not in value or value.get('intent')!='plan' or value.get('publication_hold')is not None
+                or value.get('planning_request_index')!=index or type(city)is not dict or city.get('source_index')!=index):return 0
+        days=_missing_duration(text,query)
+    if type(days)is not int:return 0
+    quote=_duration_quote(text,days,query)
     if quote is None:return 0
+    if value['duration_days']is None:value['duration_days']=days
     refs.append(dict(field='duration_days',source_index=index,quote=quote))
     return 1
 
@@ -647,15 +676,17 @@ def _restore_duration_source(value,turns):
 def parse_flow(raw,turns,refs,message_id,previous,*,schema=FlowIntake,memory_offset=0,read_only=None,lenient_fixed=False):
     value=decode(raw.encode() if type(raw)is str else raw)
     emptied=_drop_empty_field_sources(value)
-    restored=_restore_duration_source(value,turns)if emptied else 0
-    if emptied:
+    rebound=rebind_sources(value,turns,memory_offset=memory_offset)
+    missing=type(value)is dict and value.get('duration_days')is None
+    restored=_restore_duration_source(value,turns)if emptied or missing else 0
+    if emptied or restored:
         import logging
-        logging.getLogger('cj_usage.audit').info('LIO_INTAKE_EMPTY_SOURCE_DROPPED message_id=%s count=%s duration_restored=%s',
-            message_id,emptied,restored)
+        event='LIO_INTAKE_EMPTY_SOURCE_DROPPED'if emptied else'LIO_INTAKE_DURATION_RESTORED'
+        logging.getLogger('cj_usage.audit').info('%s message_id=%s count=%s duration_restored=%s duration_value_restored=%s',
+            event,message_id,emptied,restored,restored if missing else 0)
     if _drop_blank_city(value,None if previous is None else previous.get('facts')):
         import logging
         logging.getLogger('cj_usage.audit').info('LIO_INTAKE_BLANK_CITY_DROPPED message_id=%s',message_id)
-    rebound=rebind_sources(value,turns,memory_offset=memory_offset)
     if rebound:
         import logging
         logging.getLogger('cj_usage.audit').info('LIO_INTAKE_SOURCE_REBOUND message_id=%s count=%s',message_id,rebound)
