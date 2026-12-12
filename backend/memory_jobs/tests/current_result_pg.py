@@ -61,7 +61,7 @@ def exercise(conninfo,auth):
     allowed={};travels=[]
     def content(entry):
         return all((entry.subject,entry.slot,entry.kind,entry.text,entry.extent)==allowed[e.message_id] for e in entry.evidence)
-    extraction=CollectionPolicy(frozenset({'self','companion:one'}),frozenset(slot_kinds),10,4096,
+    extraction=CollectionPolicy(frozenset({'self','companion:other'}),frozenset(slot_kinds),10,4096,
         content,lambda entry,rows:entry.kind!='inference' and all(entry.text==row.text for row in rows))
     def resolve(principal):
         if principal.subject not in tokens:raise MemoryUnavailable('fixture identity unavailable')
@@ -91,7 +91,7 @@ def exercise(conninfo,auth):
                  ('self','pace','preference','Normally a slow pace / 通常慢节奏','long_term'),
                  ('self','pace','preference','Fast pace only for this trip / 本次快节奏','current'),
                  ('self','mobility.temporary','fact','My leg hurts for this trip / 本次腿伤','current'),
-                 ('companion:one','diet.spicy','preference','My companion likes spicy food / 同伴爱辣','long_term'),
+                 ('companion:other','diet.spicy','preference','My companion likes spicy food / 同伴爱辣','long_term'),
                  ('self','interests.art','inference','Maybe I like art / 也许喜欢艺术','long_term'),
                  ('self','experience.visit','experience','Visited a synthetic museum / 去过测试博物馆','long_term')]
         entries=[]
@@ -128,7 +128,7 @@ def exercise(conninfo,auth):
         with host.database.connect(scope) as conn:
             assert conn.execute('SELECT count(*) FROM cj_memory_item').fetchone()==(7,)
         print('PASS actual signed MESSAGE-send.2 source + genuine SOURCE@2 lease publishes current and long-term entries; wrong owned Travel rolls all entries/checkpoint back')
-        profile=dict(subjects=['self','companion:one'],slots={slot:dict(kind=kind,collection_allowed=True,semantic_resolved=True)
+        profile=dict(subjects=['self','companion:other'],slots={slot:dict(kind=kind,collection_allowed=True,semantic_resolved=True)
             for slot,kind in slot_kinds.items()},extents=['long_term','current'],context_ids=[])
         document=dict(version='local-memory-run.2',collection=dict(version='local-memory-typed.1',
             collection=dict(version='local-memory-policy.1',expires_at=deadline.isoformat(),profiles={'alice':profile,'bob':profile}),

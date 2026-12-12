@@ -201,6 +201,7 @@ class Model(unittest.TestCase):
         db = self.db
         legacy(db)
         for change, err in (("subject='companion:name'", errors.CheckViolation),
+                            ("subject='companion:one'", errors.CheckViolation),
                             ("original_input='{}'", errors.RaiseException),
                             ("original_input='invalid'", errors.InvalidTextRepresentation)):
             with self.subTest(change=change), db.transaction(force_rollback=True):
