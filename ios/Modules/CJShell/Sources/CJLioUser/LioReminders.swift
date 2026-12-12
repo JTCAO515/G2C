@@ -444,8 +444,11 @@ struct LioReminderSync: Sendable {
                 }
             }
         case .keep:
-            // Absence of a plan alone (offline, unavailable or not selected) is not a withdrawal.
-            let withdrawn = ledger.withdrawnBookings(in: missingDetails)
+            // Home may already have selected a fallback plan. Protect a recovered selection
+            // without discarding confirmed withdrawals for other trips during an outage.
+            var missing = missingDetails
+            if let selected = profile.currentTrip { missing.remove(selected.id) }
+            let withdrawn = ledger.withdrawnBookings(in: missing)
             for id in recorded.keys where !withdrawn.contains(id) {
                 let kind = LioServerReminderPlanner.kind(of: id, scope: scope)
                 let on = kind == .bookingRelease ? settings.notifies(kind) : settings.level(kind) != .off

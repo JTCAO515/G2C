@@ -1913,3 +1913,92 @@ extension LioReminderBoardTests {
         #expect(ledger.load().isEmpty == (mode == "missing"))
     }
 }
+
+extension LioReminderBoardTests {
+    @Test(arguments: ["template", "server-offline", "no-signal", "recovered"], [60.0, 1860.0])
+    func homeSelectionDoesNotHideAConfirmedWithdrawal(_ mode: String, elapsed: Double) async throws {
+        let store = defaults(), center = SharedFakeNotificationCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let ledger = LioServerReminderLedger(defaults: store, scope: scope)
+        LioReminderSettingsStore(defaults: store, scope: scope).save(bookingSettings)
+        let today = LioTripDay(date: now)
+        let first = LioPlanSummary(tripID: "trip-1", tripVersion: 3, title: "A", startDate: "2026-12-19",
+                                   undated: false, days: [])
+        let next = LioPlanSummary(tripID: mode == "template" ? "template:b" : "trip-2", tripVersion: 3,
+                                  source: mode == "template" ? .template : .chat, startDate: "2026-12-24",
+                                  itinerary: .init(title: "B", undated: false, days: [], lodgingArea: "", hotels: []))
+        func home(_ server: [LioPlanSummary]) -> LioTravelProfile {
+            let plans = LioServerTripPlans.merged(local: next.source == .template ? [next] : [],
+                                                  server: server + (next.source == .chat ? [next] : []), recent: [])
+            return .aggregate(tripHome: nil, plans: plans, nationality: nil, hotel: nil, showCard: nil, today: today)
+        }
+        let initial = home([first])
+        try #require(initial.currentTrip?.id == first.tripID)
+        exchanges.body = reply([booking])
+        await board.refresh(client: client(exchanges), scope: scope, profile: initial, language: .english, now: now, rules: nil)
+        let id = try #require(center.pending.first)
+        try #require(ledger.withdrawnBookings(in: [first.tripID]) == [id])
+
+        let session = UUID(), plans = LioServerTripPlans(placesEnabled: true)
+        let library = LioTripLibrary(entries: {
+            [.init(tripID: first.tripID, title: "A", calendar: nil, dayCount: 1, version: 4)]
+        }, record: { _ in
+            if mode == "no-signal" { throw URLError(.notConnectedToInternet) }
+            return nil
+        })
+        await plans.refresh(library: library, localIDs: [], owner: session)
+        let missing = plans.missingDetails(for: session)
+        try #require(missing == (mode == "no-signal" ? [] : [first.tripID]))
+        let selected = home(mode == "recovered" ? [first] : plans.plans)
+        try #require(selected.currentTrip?.id == (mode == "recovered" ? first.tripID : next.tripID))
+        var reads = 0
+        let offline = LioTripReminderClient(baseURL: URL(string: "https://example.invalid")!,
+                                            isCurrent: { true }, bearer: { "t" }) { _ in
+            reads += 1
+            throw URLError(.notConnectedToInternet)
+        }
+        await board.refresh(client: offline, scope: scope, profile: selected, language: .english,
+                            now: now.addingTimeInterval(elapsed), rules: nil, missingDetails: missing)
+        let shouldKeep = mode == "no-signal" || mode == "recovered"
+        #expect(reads == (mode == "template" || (mode == "recovered" && elapsed < 1800) ? 0 : 1))
+        #expect(center.pending == (shouldKeep ? [id] : []))
+        #expect(ledger.load().isEmpty == !shouldKeep)
+        #expect(ledger.withdrawnBookings(in: [first.tripID]).contains(id) == shouldKeep)
+    }
+}
+
+extension LioReminderBoardTests {
+    @Test(arguments: [false, true])
+    func aLateReplyCannotRestoreAWithdrawnBookingOrTakeItBackFromTheNextTrip(rebound: Bool) async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let ledger = LioServerReminderLedger(defaults: store, scope: scope)
+        LioReminderSettingsStore(defaults: store, scope: scope).save(bookingSettings)
+        exchanges.body = reply([booking])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english,
+                            now: now.addingTimeInterval(-1860), rules: nil)
+        let id = try #require(center.inner.pending.first)
+        try #require(ledger.withdrawnBookings(in: ["trip-1"]) == [id])
+
+        var writes = 0, reads = 0
+        center.duringAdd = { _ in writes += 1 }
+        let late = LioTripReminderClient(baseURL: URL(string: "https://example.invalid")!,
+                                        isCurrent: { true }, bearer: { "t" }) { request in
+            reads += 1
+            let next = Exchanges()
+            next.status = rebound ? 200 : 503
+            next.body = self.reply([LioServerReminderTests.record(trip: "trip-2")], trip: "trip-2")
+            await board.refresh(client: self.client(next), scope: self.scope, profile: self.profile(trip: "trip-2"),
+                                language: .english, now: self.now, rules: nil, missingDetails: ["trip-1"])
+            #expect(next.requests.count == 1)
+            #expect(center.inner.pending == (rebound ? [id] : []))
+            return (exchanges.body, HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+        }
+        await board.refresh(client: late, scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        #expect(reads == 1 && writes == (rebound ? 1 : 0))
+        #expect(center.inner.pending == (rebound ? [id] : []))
+        #expect(ledger.load().isEmpty == !rebound)
+        #expect(ledger.withdrawnBookings(in: ["trip-1"]).isEmpty)
+        #expect(ledger.withdrawnBookings(in: ["trip-2"]).contains(id) == rebound)
+    }
+}

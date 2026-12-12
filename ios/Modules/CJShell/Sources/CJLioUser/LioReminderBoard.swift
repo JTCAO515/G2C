@@ -190,7 +190,7 @@ final class LioReminderBoard {
             guard isCurrent() else { return }
             _ = try? await sync.apply(settings: store.load(), profile: profile, rules: rules, now: now,
                                       language: language, server: input, bookingRefresh: refresh,
-                                      missingDetails: profile.currentTrip == nil ? missingDetails : [], isCurrent: isCurrent)
+                                      missingDetails: missingDetails, isCurrent: isCurrent)
             // The booking page can cancel or reset an ID between server reads. Only clear
             // outdated presence claims, never a permission error, an unknown result or a newer action.
             guard isCurrent() else { return }
