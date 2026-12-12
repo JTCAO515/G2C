@@ -124,6 +124,10 @@ final class LioReminderBoard {
             && (readTrip == nil || readTrip?() == trip)
     }
 
+    private func sync(for scope: LioAttractionReminderScope, client: LioTripReminderClient) -> LioReminderSync {
+        LioReminderSync(center: center, scope: scope, defaults: defaults, sessionIsCurrent: { client.isCurrentSession })
+    }
+
     /// Works out the phone's own records, reads the server's records for the profile's trip when due, and syncs. The
     /// trip is the current plan when it is one the server keeps (`source == .chat`, the journey's included); none,
     /// nothing is read. The sync runs on every refresh, a read or not, so the phone's own notifications (the train
@@ -170,7 +174,7 @@ final class LioReminderBoard {
             records = []
         }
         settled = true
-        let sync = LioReminderSync(center: center, scope: scope, defaults: defaults)
+        let sync = sync(for: scope, client: client)
         _ = await LioReminderSyncLine.run {
             // The traveler can mute a kind while the read or an earlier sync is in flight.
             guard isCurrent() else { return }
@@ -233,7 +237,7 @@ final class LioReminderBoard {
         guard isCurrent() else { return .failed }
         switch trigger.reminderKind {
         case .closedDay?, .lastService?:
-            let sync = LioReminderSync(center: center, scope: scope, defaults: defaults)
+            let sync = sync(for: scope, client: client)
             let result = await LioReminderSyncLine.run { [self] () async -> LioReminderSync.Outcome? in
                 guard trigger.offersReminder, isCurrent() else { return nil }
                 let settings = LioReminderSettingsStore(defaults: defaults, scope: scope).load()
@@ -297,16 +301,21 @@ final class LioReminderBoard {
         }
     }
 
-    /// "Not this kind again": the kind's level goes to off; its cards and notifications go with the next sync.
+    /// Muting is an account preference. Cancelling last services must not depend on the old trip still being current.
     func mute(_ trigger: LioReminderTrigger, scope: LioAttractionReminderScope, language: LioLanguage,
               now: Date = .now, profile: LioTravelProfile = .init()) async {
-        guard let kind = trigger.reminderKind else { return }
+        guard let kind = trigger.reminderKind, segment == scope.segment, let client = currentClient,
+              client.isCurrentSession else { return }
         let store = LioReminderSettingsStore(defaults: defaults, scope: scope)
         var settings = store.load()
         settings.set(kind, .off)
         store.save(settings)
         revision += 1
-        let sync = LioReminderSync(center: center, scope: scope, defaults: defaults)
+        let sync = sync(for: scope, client: client)
+        if kind == .lastService {
+            await LioReminderSyncLine.run { await sync.cancelLastServices() }
+            return
+        }
         let trip = currentTrip
         let input: LioServerReminderInput = recordsTrip != nil && recordsTrip == trip ? .records(records) : .keep
         _ = await LioReminderSyncLine.run { [self] in

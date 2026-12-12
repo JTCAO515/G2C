@@ -244,6 +244,21 @@ struct LioReminderSync: Sendable {
     /// Where the server-set notifications' ledger and the cards' choices are kept (A-1 §4).
     nonisolated(unsafe) var defaults: UserDefaults = .standard
 
+    /// Captured at the start of a board operation. A trip or card may change without ending this session.
+    var sessionIsCurrent: @MainActor @Sendable () -> Bool = { true }
+
+    /// In the sync line, remove only this account's last services. Do not ask for permission or replan other kinds.
+    @MainActor func cancelLastServices() async {
+        let prefix = scope.prefix + LioReminderPlanner.lastTripKind
+        for id in await center.pendingIDs() where id.hasPrefix(prefix) {
+            guard sessionIsCurrent() else { return }
+            await center.remove(id)
+        }
+        guard sessionIsCurrent() else { return }
+        let ledger = LioServerReminderLedger(defaults: defaults, scope: scope)
+        ledger.save(ledger.load().filter { !$0.key.hasPrefix(prefix) })
+    }
+
     func apply(options: LioReminderOptions, profile: LioTravelProfile, rules: LioArrivalRules?, now: Date,
                language: LioLanguage) async throws -> Outcome {
         try await apply(settings: LioReminderSettings(options), profile: profile, rules: rules, now: now, language: language)
@@ -331,24 +346,30 @@ struct LioReminderSync: Sendable {
             if !cancelled.isEmpty { ledger.save(recorded.filter { !cancelled.contains($0.key) }) }
             return .notAllowed
         }
-        for id in pending where (LioReminderPlanner.owns(id, scope: scope) || recorded[id] != nil) && !ids.contains(id) {
-            await center.remove(id)
-            guard isCurrent() else { throw CancellationError() }
-        }
-        // The account can sign out and finish its purge while add is suspended. Roll back only this
-        // batch, including an add which completed after the purge. Never write its old ledger back.
+        // add also replaces existing requests. A failed tap cannot undo another card's previous choice.
+        let notifications = center as? any LioReminderNotifications
+        let delivered = wanted.isEmpty ? [] : await notifications?.deliveredIDs() ?? []
+        guard isCurrent() else { throw CancellationError() }
         var submitted = [String]()
         do {
+            for id in pending where (LioReminderPlanner.owns(id, scope: scope) || recorded[id] != nil) && !ids.contains(id) {
+                await center.remove(id)
+                guard isCurrent() else { throw CancellationError() }
+            }
             for request in wanted {
                 submitted.append(request.id)
                 try await center.add(request)
                 guard isCurrent() else { throw CancellationError() }
             }
         } catch {
-            if !isCurrent() {
-                for id in submitted { await center.remove(id) }
-                (center as? any LioReminderNotifications)?.removeDelivered(submitted)
-            }
+            // A sign-out purge may have completed during add, even for an ID that used to be pending.
+            // Otherwise undo only new requests, including partial success before a later add failed.
+            let rollback = sessionIsCurrent() ? submitted.filter { !pending.contains($0) } : submitted
+            for id in rollback { await center.remove(id) }
+            let shown = sessionIsCurrent() ? rollback.filter { !delivered.contains($0) } : rollback
+            if !shown.isEmpty { notifications?.removeDelivered(shown) }
+            let remaining = await center.pendingIDs()
+            if sessionIsCurrent() { ledger.save(ledger.load().filter { remaining.contains($0.key) }) }
             throw error
         }
         var next = recorded.filter { kept.contains($0.key) }
