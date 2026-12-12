@@ -35,6 +35,11 @@ def check(profile, effort=None):
         assert all(set(r['evidence']) == keys for r in rows), [r['evidence'] for r in rows]
         assert all(isinstance(r['audit'], list) for r in rows), rows  # 每轮都带审计行（含 LIO_INTAKE_REJECTED）
         assert any('travel.pace' in m or 'slow' in m.lower() for m in second['evidence']['memory']), second['evidence']
+        if profile == 'new-chain':
+            assert all(r['status'] == 'completed' for r in rows), rows
+            assert any(' outcome=answered ' in line for line in rows[1]['audit']), rows[1]['audit']
+            assert any(' outcome=declined:' in line for line in first['audit']), first['audit']
+            assert not any('M4_MODEL_UNKNOWN' in line for r in rows for line in r['audit']), rows
         for row in rows:
             assert row['model_inputs'], row
             for name in row['model_inputs']:
@@ -55,7 +60,20 @@ def check(profile, effort=None):
     print('PASS multiturn local chain', profile, flush=True)
 
 
+def check_fixture_city():
+    with tempfile.TemporaryDirectory(prefix='mt-city-') as folder:
+        out = Path(folder) / 'run'
+        main(['run', '--chain', 'local', '--profile', 'new-chain', '--mode', 'fixture', '--ids', 'gp-02',
+              '--reps', '1', '--judge', 'fake', '--out', str(out)])
+        first, second = [json.loads(line) for line in (out / 'results.jsonl').read_text().splitlines()]
+        for row in (first, second):
+            assert row['status'] == 'completed', row
+            assert any('510100' in (out / name).read_text() for name in row['model_inputs']), row
+
+
 if __name__ == '__main__':
     for name in ('main-default', 'hk-live'):
         check(name)
+    check('new-chain')
+    check_fixture_city()
     check('e5-effort-max', effort='max')  # E-5 #2650：固定思考档确实送到作答请求体里

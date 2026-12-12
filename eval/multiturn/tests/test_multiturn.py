@@ -1682,6 +1682,384 @@ class LabelsTest(unittest.TestCase):
         self.assertTrue(check_labels)
 
 
+class ProductPairTest(unittest.TestCase):
+    def test_fixture_is_the_only_new_chain_mode_and_real_judges_stay_blocked(self):
+        from eval.multiturn.local_chain import LocalChain
+        self.assertEqual(LocalChain('new-chain').profile['env']['CJ_LIO_HARNESS'], '1')
+        with self.assertRaisesRegex(ValueError, '还不能跑'):
+            LocalChain('new-chain', mode='live', live_approval='test')
+        with self.assertRaisesRegex(ValueError, '还不能跑'):
+            main(['run', '--chain', 'local', '--profile', 'new-chain', '--mode', 'fixture',
+                  '--ids', 'gp-04', '--judge', 'claude', '--out', 'unused'])
+
+    def test_planned_turns_missing_on_both_sides_and_partial_failure(self):
+        from eval.multiturn.compare import pair
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'run'
+            main(['run', '--chain', 'fake', '--ids', 'gp-04', '--reps', '2', '--judge', 'fake', '--out', str(path)])
+            rows = [json.loads(line) for line in (path / 'results.jsonl').read_text().splitlines()]
+            meta = json.loads((path / 'summary.json').read_text())['meta']
+        other = json.loads(json.dumps(rows[:-2]))
+        other[0]['judge'].pop()
+        other[1]['verdict'] = 'fail'
+        other[1]['judge'][0]['verdict'] = 'judge_error'
+        other[2]['code'].pop()
+        other[3]['judge'][0]['verdict'] = other[3]['verdict'] = 'fail'
+        b = dict(meta, pending_judgments=[['gp-04', 2, 's1', 't2']])
+        got = pair(rows[:-1], other, meta_a=meta, meta_b=b)
+        self.assertEqual(got['coverage'], {'expected': 6, 'a': {'pass': 5, 'not_run': 1},
+                                          'b': {'fail': 1, 'missing_judge': 3, 'missing_check': 1, 'not_run': 1}})
+        self.assertEqual((got['n'], got['a_only']), (1, 1))
+        self.assertEqual(got['raw_failures'], {'a': 0, 'b': 2})
+        self.assertEqual(got['turns']['paired'], [('gp-04', 2, 's1', 't1')])
+        self.assertEqual(got['turns']['b']['not_run'], [('gp-04', 2, 's2', 't1')])
+        with self.assertRaisesRegex(ValueError, '重复'):
+            pair(rows, rows + rows[:1], meta_a=meta, meta_b=meta)
+        with self.assertRaisesRegex(ValueError, '原话'):
+            pair(rows, [dict(rows[0], user='different')], meta_a=meta, meta_b=meta)
+
+    def test_fallback_and_unknown_routes_do_not_count_as_new_answers(self):
+        from eval.multiturn.compare import pair
+        rows = PanelJudgeTest.rows({('d', str(i)): 'pass' for i in range(5)})
+        other = [dict(row) for row in rows]
+        other[0]['audit'] = ['LIO_HARNESS_TURN run_id=x outcome=answered intent=general']
+        other[1]['audit'] = ['LIO_HARNESS_TURN run_id=x outcome=declined:legacy_intent intent=trip_plan']
+        other[3]['verdict'] = 'not_applicable'
+        other[4]['degraded'] = True
+        got = pair(rows, other, meta_b={'profile': 'new-chain'})
+        self.assertEqual(got['n'], 1)
+        self.assertEqual(got['coverage']['b'], {'unknown_route': 1, 'fallback': 1, 'not_applicable': 1, 'degraded': 1, 'pass': 1})
+
+    def test_interrupted_rejudge_keeps_plan_and_counts_remaining_answers_as_missing_votes(self):
+        from eval.multiturn.judge import Verdicts
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            main(['run', '--chain', 'fake', '--ids', 'gp-04', '--judge', 'fake', '--reps', '1',
+                  '--out', str(root / 'answers')])
+
+            def cost(self, context, turn, answer, questions):
+                return Verdicts({q['id']: {'verdict': 'pass'} for q in questions}, cost_cny=Decimal('1'))
+
+            with patch.object(FakeJudge, 'judge', cost):
+                main(['judge', str(root / 'answers'), '--judge', 'fake', '--max-cny', '1', '--out', str(root / 'j')])
+            main(['pair', str(root / 'answers'), str(root / 'j'), '--out', str(root / 'p')])
+            result = json.loads((root / 'p/pair.json').read_text())
+            self.assertEqual(result['coverage']['b'], {'pass': 1, 'missing_judge': 2})
+            self.assertEqual(result['n'], 1)
+            self.assertTrue(result['fixture'])
+            self.assertIn('缺评', (root / 'p/pair.md').read_text())
+
+    def test_pair_requires_matching_judge_wire_model(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in ('a', 'b'):
+                main(['run', '--chain', 'fake', '--ids', 'gp-04', '--judge', 'fake', '--out', str(root / name)])
+                path = root / name / 'summary.json'
+                data = json.loads(path.read_text())
+                data['meta']['judge_wire_model'] = name
+                path.write_text(json.dumps(data))
+            with self.assertRaisesRegex(SystemExit, '请求型号'):
+                main(['pair', str(root / 'a'), str(root / 'b'), '--out', str(root / 'pair')])
+
+    def test_calibration_must_cover_missing_votes_and_review(self):
+        from eval.multiturn.labels import agree, pending_reviews, recommendation
+        a = {'t1': {'expect': 'pass'}, 't2': {'expect': 'fail'}}
+        agreement = agree(a, dict(a, t1={'expect': 'fail'}))
+        self.assertEqual(pending_reviews(agreement, []), 2)
+        reviews = [{'id': k, 'labels': v} for k, v in a.items()]
+        self.assertEqual(pending_reviews(agreement, reviews[:1]), 1)
+        self.assertEqual(pending_reviews(agreement, reviews), 0)
+        with self.assertRaises(SystemExit):
+            pending_reviews(agreement, reviews * 2)
+        cell = dict(gold_fail=50, gold_pass=50, miss_rate=0, false_rate=0, judge_missing=0)
+        judge = dict(judge='claude:claude-opus-5-5', judge_wire_model='claude-opus-5-5',
+                     judge_served_models=['claude-opus-5-5'])
+        cal = dict(judge, sample_turns=100, weighted=True, jt_reviewed=True, pending_reviews=0,
+                   packet_sha256='a' * 64, spot_checks=15, receipts=dict(required=100, received=100),
+                   jt_packet_sha256='a' * 64,
+                   by_criterion={'turn_expectation': cell})
+        result = dict(judge, fixture=False, coverage={'expected': 10}, n=10, interval=[0, 0],
+                      receipts_a=dict(required=10, received=10), receipts_b=dict(required=10, received=10),
+                      by_category={'turn_expectation': {}})
+        self.assertTrue(recommendation(result, cal)[0])
+        for change in (dict(sample_turns=99), dict(jt_reviewed=False), dict(pending_reviews=1),
+                       dict(judge_wire_model='other'), dict(judge_served_models=['other']),
+                       dict(by_criterion={'turn_expectation': dict(cell, judge_missing=1)})):
+            self.assertFalse(recommendation(result, dict(cal, **change))[0], change)
+        for change in (dict(n=9), dict(coverage={'expected': None}), dict(fixture=True), dict(by_category={})):
+            self.assertFalse(recommendation(dict(result, **change), cal)[0], change)
+
+
+class RecommendationEvidenceTest(unittest.TestCase):
+    """只构造本地结果文件。所有作答、回执、标注和裁定都是测试数据。"""
+
+    def setUp(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from eval.multiturn.labels import this_turn
+
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.enterContext(redirect_stdout(StringIO()))
+        self.run_path = self.root / 'answers'
+        self.run_path.mkdir()
+        run(FakeChain(), FakeJudge(), case_lib.select(case_lib.load(), ids=['gp-04']),
+            reps=34, out_dir=self.run_path)
+        self.rows = [json.loads(line) for line in (self.run_path / 'results.jsonl').read_text().splitlines()]
+        self.assertEqual(len(self.rows), 102)
+        for row in self.rows:
+            row.update(judge_calls=1, judge_served_model='claude-opus-5-5',
+                       verdict='pass' if row['rep'] % 2 else 'fail')
+            for item in row['judge']:
+                item['verdict'] = row['verdict']
+        self.save_run(self.run_path)
+        self.packet = self.make_packet(self.run_path)
+        self.labels = {}
+        for item in json.loads(self.packet.read_text())['items']:
+            verdict = 'pass' if item['rep'] % 2 else 'fail'
+            self.labels[item['id']] = dict(id=item['id'], quote=this_turn(item['prompt'])[:20],
+                                           labels={q['id']: verdict for q in item['questions']})
+        for name in ('a', 'b'):
+            self.write_rows(self.root / name, self.labels.values())
+        self.agreement = self.root / 'agreement'
+        self.jt = self.root / 'reviews'
+
+    @staticmethod
+    def write_rows(path, rows):
+        path.write_text(''.join(json.dumps(r) + '\n' for r in rows))
+
+    def save_run(self, path, model='claude-opus-5-5'):
+        from argparse import Namespace
+        from eval.multiturn.__main__ import write_outputs
+        path.mkdir(exist_ok=True)
+        self.write_rows(path / 'results.jsonl', self.rows)
+        args = Namespace(chain='local', profile='hk-live', mode='live', judge='claude', judge_model=model,
+                         judge_wire=model, reps=34, splits=['validate'], sources=None, ids=['gp-04'],
+                         planned_dialogues=['gp-04'], pending_judgments=[], live_approval=None)
+        write_outputs(path, self.rows, args, 'test')
+
+    def make_packet(self, path):
+        packet = path / 'packet'
+        main(['labels', 'packet', '--run', f'hk={path}', '--size', '102', '--out', str(packet)])
+        return packet
+
+    def agree(self, extra=15):
+        main(['labels', 'agree', '--packet', str(self.packet), '--a', str(self.root / 'a'),
+              '--b', str(self.root / 'b'), '--extra', str(extra), '--out', str(self.agreement)])
+        agreed = json.loads(self.agreement.read_text())
+        for row in self.labels.values():
+            row['packet_sha256'] = agreed['for_jt']['packet_sha256']
+        self.write_rows(self.jt, [self.labels[key] for key in agreed['for_jt']['spot_check']])
+        return agreed
+
+    def report(self, path, packet=None):
+        main(['labels', 'report', '--agreement', str(self.agreement), '--packet', str(packet or self.packet),
+              '--run', f'hk={path}', '--jt', str(self.jt), '--out', str(self.root / 'cal')])
+
+    def gate(self, a, b):
+        main(['pair', str(a), str(b), '--out', str(self.root / 'pair')])
+        main(['labels', 'gate', '--pair', str(self.root / 'pair/pair.json'),
+              '--calibration', str(self.root / 'cal/calibration.json')])
+
+    def test_same_answers_can_be_rejudged_by_another_model(self):
+        self.agree()
+        other = self.root / 'rejudged'
+        for row in self.rows:
+            row['judge_served_model'] = 'claude-sonnet-5-5'
+        self.save_run(other, 'claude-sonnet-5-5')
+        self.report(other)
+        self.gate(other, other)
+
+    def test_same_ids_different_answers_cannot_borrow_agreement(self):
+        self.agree()
+        other = self.root / 'other'
+        for row in self.rows:
+            row['answer'] = 'Different: ' + row['answer']
+        self.save_run(other)
+        with self.assertRaisesRegex(SystemExit, '材料'):
+            self.report(other, self.make_packet(other))
+
+    def test_same_draw_different_answers_cannot_borrow_jt_decisions(self):
+        from eval.multiturn.labels import this_turn
+        # 两批同题同种子，奇数轮 fail、偶数轮 pass，抽查名单相同。只换裁定文件。
+        for prefix in ('A', 'B'):
+            batch = self.root / f'batch-{prefix}'
+            for row in self.rows:
+                row['answer'] = prefix + ': ' + row['user']
+                row['verdict'] = 'fail' if row['rep'] % 2 else 'pass'
+                for item in row['judge']:
+                    item['verdict'] = row['verdict']
+            self.save_run(batch)
+            self.packet = self.make_packet(batch)
+            for item in json.loads(self.packet.read_text())['items']:
+                label = self.labels[item['id']]
+                label['quote'] = this_turn(item['prompt'])[:20]
+                label['labels'] = {q['id']: 'fail' if item['rep'] % 2 else 'pass' for q in item['questions']}
+            for name in ('a', 'b'):
+                self.write_rows(self.root / name, self.labels.values())
+            self.agreement = batch / 'agreement'
+            agreed = self.agree()
+            if prefix == 'A':
+                first = self.jt.read_bytes()
+                draw = agreed['for_jt']['spot_check']
+        self.assertEqual(draw, agreed['for_jt']['spot_check'])
+        for rep in (18, 30):
+            self.labels[f'hk/gp-04/r{rep}/s1/t1']['labels']['save_claim:should_not'] = 'fail'
+        self.write_rows(self.jt, [self.labels[k] for k in draw])
+        self.report(batch)
+        report = json.loads((self.root / 'cal/calibration.json').read_text())
+        cell = report['by_criterion']['save_claim:should_not']
+        self.assertEqual((cell['missed'], cell['gold_fail']), (2, 19))
+        with self.assertRaises(SystemExit):
+            self.gate(batch, batch)
+        (self.root / 'cal').rename(self.root / 'cal-b')
+        self.jt.write_bytes(first)
+        with self.assertRaisesRegex(SystemExit, '裁定'):
+            self.report(batch)
+        self.assertFalse((self.root / 'cal').exists())
+
+    def test_mixed_or_partially_bound_jt_file_is_rejected(self):
+        agreed = self.agree()
+        reviews = [self.labels[key] for key in agreed['for_jt']['spot_check']]
+        for digest in ('b' * 64, None):
+            if digest:
+                reviews[-1]['packet_sha256'] = digest
+            else:
+                del reviews[-1]['packet_sha256']
+            self.write_rows(self.jt, reviews)
+            with self.assertRaisesRegex(SystemExit, '裁定'):
+                self.report(self.run_path)
+
+    def test_missing_draw_binding_and_mismatched_contested_decision_are_rejected(self):
+        key = next(iter(self.labels))
+        alternate = json.loads(json.dumps(self.labels))
+        alternate[key]['labels']['expect'] = 'fail'
+        self.write_rows(self.root / 'b', alternate.values())
+        agreed = self.agree()
+        self.assertEqual(agreed['for_jt']['contested'], [key])
+        reviews = [self.labels[k] for k in agreed['for_jt']['spot_check']]
+        self.write_rows(self.jt, reviews + [dict(self.labels[key], packet_sha256='b' * 64)])
+        with self.assertRaisesRegex(SystemExit, '裁定'):
+            self.report(self.run_path)
+        self.write_rows(self.jt, reviews + [self.labels[key]])
+        del agreed['for_jt']['packet_sha256']
+        self.agreement.write_text(json.dumps(agreed))
+        with self.assertRaisesRegex(SystemExit, '裁定'):
+            self.report(self.run_path)
+
+    def test_legacy_jt_file_cannot_change_gold_or_complete_review(self):
+        agreed = self.agree()
+        reviews = [self.labels[key] for key in agreed['for_jt']['spot_check']]
+        for row in reviews:
+            del row['packet_sha256']
+            row['labels']['expect'] = 'fail'
+        self.write_rows(self.jt, reviews)
+        self.report(self.run_path)
+        report = json.loads((self.root / 'cal/calibration.json').read_text())
+        self.assertFalse(report['jt_reviewed'])
+        self.assertGreater(report['pending_reviews'], 0)
+        self.assertEqual(report['by_criterion']['turn_expectation']['missed'], 0)
+        with self.assertRaises(SystemExit):
+            self.gate(self.run_path, self.run_path)
+
+    def test_gate_requires_jt_binding_in_calibration(self):
+        from eval.multiturn.labels import recommendation
+        agreed = self.agree()
+        self.report(self.run_path)
+        self.gate(self.run_path, self.run_path)
+        pair = json.loads((self.root / 'pair/pair.json').read_text())
+        cal = json.loads((self.root / 'cal/calibration.json').read_text())
+        for digest in ('c' * 64, None):
+            cal['jt_packet_sha256'] = digest
+            self.assertFalse(recommendation(pair, cal)[0])
+        self.assertEqual(agreed['for_jt']['packet_sha256'], cal['packet_sha256'])
+
+    def test_partial_pair_receipts_block_recommendation(self):
+        self.agree()
+        self.report(self.run_path)
+        other = self.root / 'partial'
+        for row in self.rows[1:]:
+            del row['judge_served_model']
+        self.save_run(other)
+        with self.assertRaises(SystemExit):
+            self.gate(self.run_path, other)
+        result = json.loads((self.root / 'pair/pair.json').read_text())
+        self.assertEqual(result['receipts_b'], dict(required=102, received=1))
+
+    def test_partial_calibration_receipts_block_recommendation(self):
+        self.agree()
+        other = self.root / 'partial'
+        self.rows[-1].pop('judge_served_model')
+        self.save_run(other)
+        self.report(other)
+        with self.assertRaises(SystemExit):
+            self.gate(self.run_path, self.run_path)
+
+    def test_one_review_is_not_fifteen(self):
+        self.agree(extra=1)
+        self.report(self.run_path)
+        report = json.loads((self.root / 'cal/calibration.json').read_text())
+        self.assertFalse(report['jt_reviewed'])
+        self.assertGreater(report['pending_reviews'], 0)
+        with self.assertRaises(SystemExit):
+            self.gate(self.run_path, self.run_path)
+
+    def test_direct_no_answer_failure_does_not_require_a_judge_call(self):
+        self.agree()
+        self.report(self.run_path)
+        other = self.root / 'empty-answer'
+        row = self.rows[-1]
+        row.update(answer=None, status='failed', judge_calls=0)
+        row.pop('judge_served_model')
+        row['code'][0]['passed'] = False
+        self.save_run(other)
+        self.gate(self.run_path, other)
+        result = json.loads((self.root / 'pair/pair.json').read_text())
+        self.assertEqual(result['receipts_b'], dict(required=101, received=101))
+        self.assertEqual(result['raw_failures']['b'], 51)
+
+    def test_unbound_legacy_agreement_and_calibration_cannot_recommend(self):
+        agreed = self.agree()
+        self.report(self.run_path)
+        del agreed['packet_sha256']
+        self.agreement.write_text(json.dumps(agreed))
+        with self.assertRaisesRegex(SystemExit, '材料'):
+            self.report(self.run_path)
+        path = self.root / 'cal/calibration.json'
+        calibration = json.loads(path.read_text())
+        del calibration['packet_sha256']
+        path.write_text(json.dumps(calibration))
+        with self.assertRaises(SystemExit):
+            self.gate(self.run_path, self.run_path)
+
+    def test_missing_question_in_spot_check_blocks_recommendation(self):
+        agreed = self.agree()
+        reviews = [self.labels[k] for k in agreed['for_jt']['spot_check']]
+        reviews[0]['labels'].popitem()
+        self.write_rows(self.jt, reviews)
+        self.report(self.run_path)
+        with self.assertRaises(SystemExit):
+            self.gate(self.run_path, self.run_path)
+
+    def test_replacing_a_selected_round_with_another_settled_round_is_rejected(self):
+        agreed = self.agree()
+        spot = agreed['for_jt']['spot_check']
+        spot[0] = next(k for k in self.labels if k not in spot)
+        spot.sort()
+        self.agreement.write_text(json.dumps(agreed))
+        self.write_rows(self.jt, [self.labels[k] for k in spot])
+        with self.assertRaisesRegex(SystemExit, '抽查'):
+            self.report(self.run_path)
+
+    def test_duplicate_spot_checks_are_rejected(self):
+        agreed = self.agree()
+        spot = agreed['for_jt']['spot_check']
+        spot[-1] = spot[0]
+        self.agreement.write_text(json.dumps(agreed))
+        with self.assertRaises(SystemExit):
+            self.report(self.run_path)
+
 
 class GapTest(unittest.TestCase):
     """共享笔记里攒下的测试缺口（#2648 E-3 第 4 个 PR 补）。"""

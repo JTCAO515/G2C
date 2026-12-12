@@ -41,9 +41,10 @@ SYNTHETIC_PREFIX = 'm4-synthetic-'
 UNKNOWN_CALL_CNY = Decimal('0.05')
 
 
-def load_profile(name):
+def load_profile(name, *, fixture=False):
     profile = json.loads((PROFILES / f'{name}.json').read_text())
-    if profile.get('pending'):
+    # #2995 已接入 worker。仅在断网的本地假模型中试跑新链，真实作答和评委仍等 #2687。
+    if profile.get('pending') and not (fixture and name == 'new-chain'):
         raise ValueError(f"开关组 {name} 还不能跑：{profile['pending']}")
     if profile.get('extends'):
         base = load_profile(profile['extends'])
@@ -82,7 +83,7 @@ class LocalChain(Chain):
             raise ValueError('mode 只能是 fixture 或 live')
         if mode == 'live' and not live_approval:
             raise ValueError('真模型运行需要 --live-approval（总控 / JT 的批准记录）')
-        self.profile = load_profile(profile)
+        self.profile = load_profile(profile, fixture=mode == 'fixture')
         self.mode, self.live_approval = mode, live_approval
         # 现网高德 key 只在显式批准时才用（写批准记录，如 'reminders 5xx'），否则 live 拒跑。
         self.allow_live_amap = allow_live_amap
@@ -210,7 +211,15 @@ class LocalChain(Chain):
         self.api = self.stack.enter_context(TestClient(app))
         if self.mode == 'fixture':
             from eval.lio_simulated_user.local_controls import no_tcp
+            from lio_dispatch_concurrency_pg import confirm_model_write
+            from test_lio_city import data as city_catalog
+
+            async def fixture_catalog(key, guard, *, send_under_fence):
+                await confirm_model_write(guard, send_under_fence)
+                return city_catalog()
+
             self.stack.enter_context(no_tcp())
+            self.stack.enter_context(patch('cj_api.lio_city.catalog_response', new=fixture_catalog))
         scopes = frozenset(scope_for(ISSUER, s) for s in subjects)
         self.budget = budget
         self.process = lambda: run_worker.run_once(database, model, auth, tools_configuration=tools, real_services=services,
@@ -237,7 +246,10 @@ class LocalChain(Chain):
         self._save_input(body)
         text, locale = self.current['text'], self.current['locale']
         reply = self.fixture_reply(text, locale)
-        if 'response_format' in body:
+        if body.get('response_format') == {'type': 'json_object'} and 'MEMORY-EXTRACT@2' in body['messages'][0]['content']:
+            # 和 eval.callsites 的假模型一样，不推断额外记忆。抽取请求没有 planning 的 json_schema。
+            content = '{"version":"MEMORY-EXTRACT@2","entries":[]}'
+        elif 'response_format' in body:
             index = body['response_format']['json_schema']['schema']['properties']['current_source_index']['const']
             value = flow(text, city=None, days=None, intent='consult', reply=reply, questions=(), index=index)
             value.update(version='LIO-planning-intake.8', planning_request_index=None, needs_tools=False)
@@ -381,13 +393,13 @@ def assert_own_checkout(modules=None, root=ROOT):
         raise RuntimeError(f'产品代码不是来自本检出 {root}（检查 PYTHONPATH 与虚拟环境的 .pth）：{found[:5]}')
 
 
-AUDIT_INFO_PREFIXES = ('LIO_PLANNING_', 'LIO_INTAKE_')
+AUDIT_INFO_PREFIXES = ('LIO_PLANNING_', 'LIO_INTAKE_', 'LIO_HARNESS_TURN ', 'LIO_LEGACY_PATH ')
 
 
 @contextmanager
 def _audit_warnings():
     """收集本轮 cj_provider / cj_usage 审计日志：WARNING 及以上的全部行（M4_MODEL_UNKNOWN、LIO_RUN_UNKNOWN、
-    LIO_INTAKE_REJECTED 等），再加 INFO 级里 ``LIO_PLANNING_`` / ``LIO_INTAKE_`` 开头的行（规划去向、中途咨询直答）。
+    LIO_INTAKE_REJECTED 等），再加 INFO 级的规划、意图、新旧链路去向。
     只有审计码和摘要字段，不含原文。返回 (全部收集的行, 其中 WARNING 及以上的行)。"""
     import logging
     found, warnings = [], []
