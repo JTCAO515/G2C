@@ -120,7 +120,10 @@ def no_results(name):
     hint = {
         'place_search': 'Try once more with a shorter or more common keyword (the place name alone, without district or '
                         'street), or answer without it and say you could not find the place.',
-        'place_detail': 'Search the place again with place_search and copy the provider_id label from that result.',
+        'place_detail': 'Answer from this turn’s search results and say which details you could not verify. '
+                        'Do not invent details or show IDs or labels to the traveler. Never repeat the same search. '
+                        'Search the place again with place_search using a different keyword only if another tool call '
+                        'is available and the new search would help.',
         'place_route': 'Check that both points came from place results; if they did, answer without a route.',
         'weather': 'A forecast covers only the next few days; ask for dates within them, or say no forecast is out yet.',
         'fact': 'Answer without the official excerpt and point the traveler to the National Immigration Administration '
@@ -129,7 +132,7 @@ def no_results(name):
                         'is unknown, ask "Which city are you in?" Otherwise say what to check where.',
     }[name]
     if name == 'place_detail':
-        hint += ' For example, ' + example(name) + '.'
+        hint += ' For the argument format only, see ' + example(name) + '.'
     return 'Nothing matched this call of %s. %s' % (name, hint)
 
 

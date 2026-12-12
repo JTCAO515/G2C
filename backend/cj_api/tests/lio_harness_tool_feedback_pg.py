@@ -10,7 +10,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import lio_harness_pg as pg
-from cj_api.lio_harness import tools
+from cj_api.lio_harness import loop, tools
 from cj_api.lio_harness.data import ToolCall
 from cj_fact.live_source import NOTICE_URL
 from cj_message.lio_context import SOURCE_EFFECT
@@ -18,7 +18,7 @@ from cj_place.gaode import Response
 from cj_place.https_transport import TransportResult
 from lio_dispatch_concurrency_pg import city_catalog, confirm_model_write, reject_unmocked_connection
 from lio_harness_place_privacy_pg import POI, SECOND
-from test_lio_harness_tool_feedback import CASES
+from test_lio_harness_tool_feedback import CASES, RESTAURANTS, SEARCH_ARGS
 
 ENTRY = dict(id='visitor.private-fixture', topic='payment', cities=['shanghai'],
              text_en='Synthetic city-only guidance.', text_zh='合成城市须知。',
@@ -31,6 +31,7 @@ SCENARIOS = (
     *((name, case) for name in ('place_search', 'place_detail', 'place_route') for case in ('empty', 'upstream')),
     ('place_search', 'denied'), ('weather', 'matched'), ('weather', 'empty'), ('weather', 'invalid'),
     ('fact', 'matched'), ('fact', 'empty'),
+    ('place_detail', 'final'), ('place_detail', 'duplicate'), ('place_detail', 'reworded'),
 )
 SUBJECTS = [f'm4-synthetic-feedback-{i}' for i in range(len(SCENARIOS))]
 
@@ -67,6 +68,12 @@ def check(api, _headers, database, auth, _subject, _scope, memory, root):
 
 def exercise(api, database, auth, memory, root, subject, name, case, audit):
     question, registration, _, _ = CASES[name]
+    detail_case = case if case in ('final', 'duplicate', 'reworded') else None
+    if detail_case:
+        case = 'empty'
+        if detail_case == 'final':
+            question = RESTAURANTS
+    retry = detail_case in ('duplicate', 'reworded')
     if case == 'city':
         question = question.replace(' in Shanghai', '')
     if name == 'visitor_fact' and case in ('matched', 'other-city'):
@@ -106,9 +113,13 @@ def exercise(api, database, auth, memory, root, subject, name, case, audit):
         step = len(packets)
         assert packet['tools'] == list(tools.TOOLS)
         if prior and step == 1:
-            target, values = 'place_search', tools.EXAMPLES['place_search']
+            target, values = 'place_search', SEARCH_ARGS if detail_case else tools.EXAMPLES['place_search']
         elif step == target_step:
             target, values = name, followup(name, packet['messages'][-1]) if prior else args
+        elif retry and step == 3:
+            # Deliberately challenge deduplication, then contrast with a different keyword in a separate RUN.
+            target = 'place_search'
+            values = SEARCH_ARGS if detail_case == 'duplicate' else dict(SEARCH_ARGS, keyword='garden')
         else:
             target = None
         if target:
@@ -127,6 +138,8 @@ def exercise(api, database, auth, memory, root, subject, name, case, audit):
     async def place(config, request, credentials, *, before_send, send_under_fence, **options):
         await confirm_model_write(before_send, send_under_fence)
         if prior and request.path.endswith('/text'):
+            if detail_case:
+                assert request.query.keyword == ('garden' if len(packets) == 3 else 'park')
             payload = dict(status='1', info='OK', infocode='10000', count='2', pois=[POI, SECOND])
         else:
             if name == 'place_detail':
@@ -182,7 +195,10 @@ def exercise(api, database, auth, memory, root, subject, name, case, audit):
     stopped = unknown or case == 'denied'
     expected_status = 'unknown' if unknown else 'failed' if stopped else 'completed'
     assert outcome.status == expected_status, (outcome.status, len(packets))
-    assert len(packets) == (target_step if stopped else target_step + 1), len(packets)
+    if retry:
+        assert len(packets) == 4
+    else:
+        assert len(packets) == (target_step if stopped else target_step + 1), len(packets)
     expected = {}
     if 'Shanghai' in question or 'Beijing' in question:
         expected['tool.lio_city.0'] = 'tool.lio_city.1'
@@ -194,6 +210,10 @@ def exercise(api, database, auth, memory, root, subject, name, case, audit):
         expected[key] = registration
     if not stopped:
         expected[f'model.tool_turn.{target_step}'] = 'model.tool_turn'
+    if retry:
+        if detail_case == 'reworded':
+            expected['tool.2.0'] = 'tool.place'
+        expected['model.tool_turn.3'] = 'model.tool_turn'
     assert [(k, reg) for k, reg, _ in operations] == sorted(expected.items()), operations
     attempts = {k: attempt for k, _, attempt in operations}
     assert [e['attempt_id'] for e in journal] == [attempts[k] for k in expected if expected[k] != 'tool.visitor_fact']
@@ -209,7 +229,20 @@ def exercise(api, database, auth, memory, root, subject, name, case, audit):
         assert f'run_id={outcome.run_id} status={expected_status} error={reason} ' in line, line
         assert not sources
         return
-    last = packets[-1]['messages'][-1]
+    if detail_case:
+        choices = ['auto', 'auto', 'auto', 'none'] if retry else ['auto', 'auto', 'none']
+        assert [packet['tool_choice'] for packet in packets] == choices
+        hint = json.loads(packets[2]['messages'][-1]['content'])['next_step']
+        assert hint == tools.no_results('place_detail')
+        if retry:
+            feedback = packets[3]['messages'][-1]
+            assert (feedback['role'], feedback['tool_call_id']) == ('tool', 'call-3')
+            if detail_case == 'duplicate':
+                assert feedback['content'] == loop.ALREADY_LOOKED_UP
+            else:
+                result, = json.loads(feedback['content'])['results']
+                assert result['name'] == 'place_search' and result['result']['query']['keyword'] == 'garden'
+    last = packets[target_step]['messages'][-1]
     assert (last['role'], last['tool_call_id']) == ('tool', f'call-{target_step}')
     cited = [s for s in sources if s['key'] == key or s['key'].startswith(key + ':')]
     text = last['content']

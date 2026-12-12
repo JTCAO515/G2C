@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 from cj_agent.provider import (DashScopeConfig, M4_BASE, M4_MODEL, MeteredDashScopeProvider,
                                ProviderFailed, ProviderUnknown)
-from cj_api.lio_harness import tools
+from cj_api.lio_harness import loop, tools
 from cj_api.real_services import RealServices, RealTools
 from cj_place.gaode import Response
 from cj_usage.authorization_budget import AuthorizationBudget
@@ -22,6 +22,8 @@ from test_m4_real_services import KEY, NOW
 GUIDANCE = dict(VISITOR, data_origin='maintainer_summary', status='matched')
 
 TRANSPORT = 'How do I get to the Bund in Shanghai by metro?'
+RESTAURANTS = 'Find restaurants in Shanghai.'
+SEARCH_ARGS = dict(keyword='park', city='310000', page=1, page_size=2)
 CASES = {
     # Traveler question, registered operation, empty response, actionable part of the hint.
     'place_search': (TRANSPORT, 'tool.place', NO_PLACE, 'shorter or more common keyword'),
@@ -43,7 +45,7 @@ POINTS = [dict(id='park-east', name='East Park', entr_location='121.49,31.23'),
 class SearchFirst(Worker):
     """Run the search on the registered codec with offline transport. Only then script the failed lookup."""
     def __init__(self, name, city, table):
-        search = call('place_search', dict(keyword='park', city='310000', page=1, page_size=2), id='search')
+        search = call('place_search', SEARCH_ARGS, id='search')
         super().__init__([[search], 'I cannot confirm.'], city=city, tools_table=table)
         self.name = name
 
@@ -167,6 +169,35 @@ class ToolFeedback(unittest.TestCase):
                     self.assertIn('Which city are you in?', body['next_step'])
                 if name == 'place_detail':
                     self.assertIn('provider_id label', body['next_step'])
+
+    def test_empty_detail_can_be_answered_on_the_last_turn(self):
+        worker = SearchFirst('place_detail', SHANGHAI, {'tool.place': NO_PLACE})
+        run(RESTAURANTS, worker)
+        self.assertEqual([key for key, _, _ in worker.operations], [
+            'model.tool_turn.0', 'tool.0.0', 'model.tool_turn.1', 'tool.1.0', 'model.tool_turn.2'])
+        final = worker.operations[-1][2]
+        self.assertTrue(final.final_answer)
+        hint = json.loads(final.messages[-1]['content'])['next_step']
+        self.assertIn('Answer from this turn’s search results', hint)
+        self.assertLess(hint.index('Answer from'), hint.index('Search the place again'))
+        self.assertIn('could not verify', hint)
+        self.assertIn('Do not invent details or show IDs or labels', hint)
+        self.assertIn('only if another tool call is available', hint)
+        self.assertIn('different keyword', hint)
+        self.assertIn('Never repeat the same search', hint)
+        self.assertIn(tools.example('place_detail'), hint)
+
+    def test_repeated_search_after_empty_detail_is_not_dispatched(self):
+        worker = SearchFirst('place_detail', SHANGHAI, {'tool.place': NO_PLACE})
+        worker.script.insert(1, [call('place_search', SEARCH_ARGS, id='again')])
+        run(TRANSPORT, worker)
+        self.assertEqual([key for key, _, _ in worker.operations], [
+            'model.tool_turn.0', 'tool.0.0', 'model.tool_turn.1', 'tool.1.0', 'model.tool_turn.2', 'model.tool_turn.3'])
+        detail, final = [op[2] for op in worker.operations[-2:]]
+        self.assertFalse(detail.final_answer)
+        self.assertEqual(json.loads(detail.messages[-1]['content'])['next_step'], tools.no_results('place_detail'))
+        self.assertTrue(final.final_answer)
+        self.assertEqual(final.messages[-1], dict(role='tool', tool_call_id='again', content=loop.ALREADY_LOOKED_UP))
 
     def test_guidance_keeps_the_readable_text_without_the_catalogue_id(self):
         content = self.feedback('visitor_fact', response=GUIDANCE)
