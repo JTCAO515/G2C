@@ -100,6 +100,13 @@ final class LioJourneySource {
         return environmentStore(client: client)
     }
 
+    /// Same-account offline books stay read-only even before Trips binds the next session.
+    /// Only the exclusions follow the account. Showing a snapshot still requires the bound session.
+    func withdrawnTripIDs(for client: LioJourneyClient) -> Set<String> {
+        guard let owner = client.owner, owner == account else { return [] }
+        return store?.withdrawnTripIDs ?? []
+    }
+
     /// The store for the host's current session, and the owner to read it as (nil: no session, signed out). The same
     /// session keeps its store; a new session of the same account keeps it too, sending through the new client.
     func store(client: LioJourneyClient, session: UUID?) -> (store: LioJourneyStore, owner: UUID?) {

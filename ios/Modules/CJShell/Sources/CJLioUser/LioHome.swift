@@ -673,9 +673,9 @@ public struct LioHome<MenuContent: View>: View {
         return journeySource.displayStore(client: journeyClient, session: session?.revision)
     }
 
-    /// #1723: only this session's explicit missing detail responses apply to the active library.
+    /// #1723: Journey exclusions belong to the account, legacy detail responses to the session.
     private var missingTripDetails: Set<String> {
-        if journeyClient != nil { return currentJourneyStore?.withdrawnTripIDs ?? [] }
+        if let journeyClient { return journeySource.withdrawnTripIDs(for: journeyClient) }
         guard LioTripHomeServerTripsFeature.enabledInBuild else { return [] }
         return serverTripPlans.missingDetails(for: session?.revision)
     }

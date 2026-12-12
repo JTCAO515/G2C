@@ -146,8 +146,8 @@ final class LioJourneyStore {
               let body = try? JourneyV1.confirmationBody(journeyID: journey.journeyID, proposalRef: proposalRef, opIDs: opIDs)
         else { return .failure(.invalidRequest) }
         do {
-            return .success(try await checkingAccess {
-                try await retryingBusy { try await self.client.confirmation(body) }
+            return .success(try await retryingBusy {
+                try await self.checkingAccess { try await self.client.confirmation(body) }
             })
         } catch let failure as LioJourneyFailure {
             return .failure(failure)
@@ -224,20 +224,18 @@ final class LioJourneyStore {
     /// A refusal affects presentation even when a write still needs reconciliation by its original id.
     private func checkingAccess<T>(_ request: @MainActor () async throws -> T) async throws -> T {
         let revision = accessRevision
-        let sequence = readSequence
         do {
             return try await request()
         } catch let failure as LioJourneyFailure where failure == .denied || failure == .signInRequired {
-            if revision == accessRevision {
-                // A snapshot requested before the refusal cannot restore access.
-                if sequence == readSequence { readSequence += 1 }
-                withdrawAccess()
-            }
+            withdrawAccess(since: revision)
             throw failure
         }
     }
 
-    private func withdrawAccess() {
+    private func withdrawAccess(since revision: Int) {
+        guard revision == accessRevision else { return }
+        // Invalidate every snapshot already in flight, including reads begun after the denied request.
+        readSequence += 1
         accessRefused = true
         if let id = snapshot?.trip?.tripID { withdrawnTripIDs.insert(id) }
     }
@@ -258,6 +256,7 @@ final class LioJourneyStore {
         readSequence += 1
         let sequence = readSequence
         let mine = generation
+        let revision = accessRevision
         do {
             let value = try await retryingBusy {
                 guard mine == self.generation, sequence == self.readSequence else { throw CancellationError() }
@@ -267,9 +266,10 @@ final class LioJourneyStore {
             publish(value)
             return true
         } catch let failure as LioJourneyFailure {
-            guard mine == generation, sequence == readSequence, !Task.isCancelled else { return false }
-            if failure == .denied || failure == .signInRequired { withdrawAccess() }
-            readFailure = failure
+            guard mine == generation, !Task.isCancelled else { return false }
+            // A later attempt owns the read error, but only a successful snapshot supersedes a refusal.
+            if sequence == readSequence { readFailure = failure }
+            if failure == .denied || failure == .signInRequired { withdrawAccess(since: revision) }
             return false
         } catch {
             return false
