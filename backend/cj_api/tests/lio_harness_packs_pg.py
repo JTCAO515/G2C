@@ -3,7 +3,7 @@
 CJ_ENV=local TMPDIR=/tmp uv run --locked python -B backend/cj_api/tests/lio_harness_packs_pg.py
 """
 from dataclasses import replace
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import json
 import os
 from unittest.mock import patch
@@ -23,13 +23,14 @@ from runtime_adapter.contract import encode
 from test_lio_harness_packs import ENTRY, GUIDE, QUESTIONS
 
 ACCOUNTS = [f'm4-synthetic-pack-{i}' for i in range(2 * len(QUESTIONS) + 1)]
+PAIR_DAY = date(2026, 12, 9)
 
 
 @patch('asyncio.open_connection', new=dispatch.reject_unmocked_connection)
 def check_packs(api, _headers, database, auth, _subject, _scope, memory, root):
     accounts = iter(ACCOUNTS)
 
-    def packet(question, row):
+    def packet(question, row, *, question_day=None):
         # One fresh synthetic account per arm, so neither request sees an earlier answer.
         subject = next(accounts)
         admitted = frozenset({subject})
@@ -46,6 +47,10 @@ def check_packs(api, _headers, database, auth, _subject, _scope, memory, root):
         posted = api.post('/v2/lio/messages', headers=headers, content=encode(dict(
             version='LIO-message.2', message_id='pack-check', text=question, locale='en', new_conversation=True)))
         assert posted.status_code == 200
+        if question_day is not None:
+            # Non-Demo receipts are undated. Keep the bound original read, pinning only the pair's Beijing day.
+            read_original = worker.lio_original
+            worker.lio_original = lambda binding: replace(read_original(binding), question_day=question_day)
         packets = []
 
         async def wire(config, raw, guard, observation, *, send_under_fence=None):
@@ -69,9 +74,10 @@ def check_packs(api, _headers, database, auth, _subject, _scope, memory, root):
         return sent
 
     for case, question in QUESTIONS.items():
-        on = packet(question, ENTRY)
-        off = packet(question, replace(ENTRY, pack=None))
+        on = packet(question, ENTRY, question_day=PAIR_DAY)
+        off = packet(question, replace(ENTRY, pack=None), question_day=PAIR_DAY)
         tail = on['messages'][-1]
+        assert f'Today in China: {PAIR_DAY.isoformat()}.' in tail['content']
         block = GUIDE.text() + '\n\n'
         assert tail['content'].count(block) == 1 and 'Task guide:' not in off['messages'][-1]['content']
         size = len(tail['content'])
