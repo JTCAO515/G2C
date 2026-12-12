@@ -71,7 +71,7 @@ struct LioTripHome: View {
 
     enum Page: Hashable { case task(String), schedule, arrival, hotel, roadbook, canvas, templateCanvas(String), todayMap }
     private enum Sheet: String, Identifiable {
-        case edit, taxi, driver, passport, arrival, stay
+        case edit, taxi, driver, arrivalDriver, passport, arrival, stay
         var id: Self { self }
     }
     private enum After { case entryPage, hotelSearch }
@@ -382,6 +382,10 @@ struct LioTripHome: View {
             } else if !redesign {
                 Label(language.text("Now", "现在"), systemImage: "sparkle")
                     .font(.caption.weight(.semibold)).foregroundStyle(LioTheme.vermilion).accessibilityAddTraits(.isHeader)
+            }
+            if list.phase == .arrivalDay, tools.hotelStore != nil {
+                LioArrivalHotelCard(language: language, hotel: hotel.map(LioArrivalHotel.init(myHotel:)),
+                                    showDriver: { sheet = .arrivalDriver }, chooseHotel: { path.append(.hotel) })
             }
             switch now {
             case .prepare(let done, let total, let next):
@@ -1072,6 +1076,12 @@ struct LioTripHome: View {
                     LioTaxiView(language: language, service: taxiEntry.service, tripPlaces: taxiEntry.tripPlaces,
                                 recentStore: taxiEntry.recentStore, destination: hotel.place)
                 }
+            }
+        case .arrivalDriver:
+            if let hotel = hotel.map(LioArrivalHotel.init(myHotel:)), let address = hotel.shortcutAddress {
+                LioDriverSign(language: language, nameZH: hotel.nameZH, nameEN: hotel.nameEN,
+                              addressZH: address, requestZH: hotel.driverRequestZH,
+                              identifierPrefix: "lio.trip-home.driver")
             }
         case .driver:
             if let hotel {
