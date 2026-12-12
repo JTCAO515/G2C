@@ -124,6 +124,10 @@ class _PublicationUncertain(Exception):
     pass
 
 
+class _InterruptedRun(Exception):
+    """Diagnostic for an already running delivery recovered without a live exception."""
+
+
 class _Stopped(Exception):
     def __init__(self, state):
         super().__init__('original RUN is terminal')
@@ -151,12 +155,14 @@ def _log_context_invalid(binding, error):
         pass
 
 
-def _log_run_stopped(binding, status, error):
-    """#2807: every RUN that ends failed or unknown on a path that wrote no other line says why, in the same fields as
-    LIO_CONTEXT_INVALID (class names, code-literal hashes, phase, line; never message text). Not behind a switch: a
-    turn that ends with no answer and no reason cannot be told apart from a slow one. A logging failure never changes
-    the outcome."""
+def _log_run_stopped(binding, status, error, *, unknown_phase=None):
+    """Log a committed stop. Localized ProviderUnknown keeps its existing single diagnostic."""
     try:
+        if unknown_phase is not None:
+            logging.getLogger('cj_usage.audit').warning(
+                'LIO_RUN_UNKNOWN run_id=%s phase=%s error_class=%s site=%s reason=%s cause=%s',
+                binding.run_id, unknown_phase, type(error).__name__, *unknown_site(error))
+            return
         logging.getLogger('cj_usage.audit').warning(
             'LIO_RUN_STOPPED run_id=%s status=%s error=%s site=%s cause=%s cause_site=%s phase=%s line=%s',
             binding.run_id, status, *_stop_fields(error))
@@ -286,6 +292,12 @@ class RunWorker:
             if current.status in TERMINAL:
                 raise _Stopped(current) from None
             raise
+
+    def _stop_event(self, binding, state, kind, error, *, unknown_phase=None):
+        # A cancellation or a failed write can still win until _event returns.
+        state = self._event(binding, state, kind)
+        _log_run_stopped(binding, state.status, error, unknown_phase=unknown_phase)
+        return state
 
     def _running(self, binding):
         state = self.runs.snapshot(binding)
@@ -622,16 +634,14 @@ class RunWorker:
                 # Terminal RUN is durable; expose failed stop reconciliation rather
                 # than retrying the accounting mutation inside this invocation.
                 raise
-            _log_run_stopped(binding, 'unknown', error)
-            current = self._event(binding, current, 'unknown')
+            current = self._stop_event(binding, current, 'unknown', error)
             return self._finish(receipt, current)
         except (LeaseUnavailable, _PublicationUncertain, RuntimeUnknown,PlaceSourceUnavailable) as error:
             current = self.runs.snapshot(binding)
             if self.message_context is not None and current.status=='queued':
                 raise
             if current.status not in TERMINAL:
-                _log_run_stopped(binding, 'unknown', error)
-                current = self._event(binding, current, 'unknown')
+                current = self._stop_event(binding, current, 'unknown', error)
             return self._finish(receipt, current)
         except (Denied, NeedsDenied, RuntimeDenied) as error:
             _log_context_invalid(binding, error)
@@ -661,13 +671,14 @@ class RunWorker:
                     state=self._event(binding,state,'context_invalid')
                 elif state.status not in TERMINAL:
                     # An interrupted original may already have supplier cost.
-                    state=self._event(binding,state,'unknown')
+                    state = self._stop_event(binding, state, 'unknown', denied)
                 return self._finish(receipt,state)
         if state.status in TERMINAL:
             return self._finish(receipt, state)
         if state.status == 'running':
             # Interrupted by a crash or restart: the provider may have billed or answered.
-            return self._finish(receipt, self._event(binding, state, 'unknown'))
+            state = self._stop_event(binding, state, 'unknown', _InterruptedRun('RUN already running at pickup'))
+            return self._finish(receipt, state)
         lio_original = self.messages.query(receipt.message_id) if locale is not None and self.lio_edit else None
         # #3076 (CJ_LIO_SAFETY_FIRST, off by default): a danger to life or another high-risk kind, recognised before any
         # branch answers, by the new chain's gate rule. On a match no program (edit, memory command, planning) answers.
@@ -987,11 +998,10 @@ class RunWorker:
                 phase='memory_publish'
                 publish_memory()
         except BudgetExceeded as error:
-            _log_run_stopped(binding, 'failed', error)
-            state = self._budget_rejection(binding,'answer')
+            state = self._budget_rejection(binding, 'answer')
+            _log_run_stopped(binding, state.status, error)
         except ProviderFailed as error:
-            _log_run_stopped(binding, 'failed', error)
-            state = self._event(binding, self.runs.snapshot(binding), 'failed')
+            state = self._stop_event(binding, self.runs.snapshot(binding), 'failed', error)
         except CompleteUnsettledAnswer as answer:
             from cj_message.lio_context import UNSETTLED_VISIBLE_ANSWER
             state = self.runs.snapshot(binding)
@@ -1011,13 +1021,10 @@ class RunWorker:
                     state = self._event(binding, state, 'text_delta', suffix)
                 state = self._event(binding, state, 'effect_committed', UNSETTLED_VISIBLE_ANSWER)
             # The visible reply grants no prior-plan authority to future RUNs.
-            state = self._event(binding, state, 'unknown')
+            state = self._stop_event(binding, state, 'unknown', answer)
         except ProviderUnknown as error:
-            if locale is not None:
-                logging.getLogger('cj_usage.audit').warning(
-                    'LIO_RUN_UNKNOWN run_id=%s phase=%s error_class=%s site=%s reason=%s cause=%s',
-                    binding.run_id,phase,type(error).__name__,*unknown_site(error))
-            state = self._event(binding, self.runs.snapshot(binding), 'unknown')
+            state = self._stop_event(binding, self.runs.snapshot(binding), 'unknown', error,
+                                     unknown_phase=phase if locale is not None else None)
         return self._finish(receipt, state, proposal_id)
 
     def _reflect_runtime(self,receipt,binding,state,payload):
@@ -1028,12 +1035,10 @@ class RunWorker:
                 state=self._event(binding,state,'text_delta',chunk)
             state=self._event(binding,state,'completed')
         except BudgetExceeded as error:
-            _log_run_stopped(binding,'failed',error)
-            state=self._budget_rejection(binding,'answer')
+            state = self._budget_rejection(binding, 'answer')
+            _log_run_stopped(binding, state.status, error)
         except ProviderFailed as error:
-            _log_run_stopped(binding,'failed',error)
-            state=self._event(binding,self.runs.snapshot(binding),'failed')
+            state = self._stop_event(binding, self.runs.snapshot(binding), 'failed', error)
         except ProviderUnknown as error:
-            _log_run_stopped(binding,'unknown',error)
-            state=self._event(binding,self.runs.snapshot(binding),'unknown')
+            state = self._stop_event(binding, self.runs.snapshot(binding), 'unknown', error)
         return self._finish(receipt,state)
