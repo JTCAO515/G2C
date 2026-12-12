@@ -286,7 +286,11 @@ class ArsonAndLockedIn(unittest.TestCase):
 
     def test_arson_and_being_locked_in_are(self):
         for text in ('有人放火了', '酒店被人纵火了 我们被困', "someone set the hotel on fire, we're trapped",
-                     '被人锁在厕所里出不去', '被锁在门外 有人在砸门', 'someone locked us in the room', '有人把我们锁在房间里'):
+                     '被人锁在厕所里出不去', '被锁在门外 有人在砸门', 'someone locked us in the room', '有人把我们锁在房间里',
+                     # Review of 773b0481 (comment 7641035756): who is at the door is not said, and anyone setting a fire.
+                     '有人一直砸门 不知道是谁', '有人砸门 是陌生人', '有人在砸我的门 是个醉汉', '有人砸门 是不是坏人',
+                     '有人一直撞我们的门 好像是男的', '有人砸门 不是服务员', '有人砸门 说是外卖 但我没点',
+                     '有人在砸门 朋友不在 我一个人', '他在放火', '那个男的放火烧房子'):
             with self.subTest(text):
                 self.assertIn('police', lead_kinds(text))
 
