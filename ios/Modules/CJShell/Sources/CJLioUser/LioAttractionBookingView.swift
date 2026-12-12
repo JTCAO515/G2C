@@ -132,6 +132,7 @@ struct LioAttractionBookingDetail: View {
     let rule: LioAttractionBookingRule
     let language: LioLanguage
     let reminders: LioAttractionReminderScheduler
+    @Environment(\.lioConsentSessionIsCurrent) private var sessionIsCurrent
     var today: Date = .now
     @State private var visit: Date
     @State private var scheduled = false
@@ -318,10 +319,16 @@ struct LioAttractionBookingDetail: View {
             return
         }
         do {
-            switch try await reminders.schedule(request) {
+            switch try await reminders.schedule(request, isCurrent: sessionIsCurrent) {
             case .scheduled:
                 scheduled = true
                 notice = language.text("Reminder set.", "已设好提醒。")
+            case .off:
+                notice = language.text("Ticket reminders are off. Turn them on in Reminders first.",
+                                       "放票提醒已关闭，请先在「提醒」中打开。")
+            case .full:
+                notice = language.text("No space for another reminder. Cancel one before adding a new one.",
+                                       "提醒名额已满，请先取消一条再添加。")
             case .notAllowed:
                 notice = language.text("Turn on notifications for Go2China in Settings to get reminders.",
                                        "请在系统设置里允许 Go2China 发送通知。")

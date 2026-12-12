@@ -67,9 +67,9 @@ CITY_TOOLS = ('place_search', 'place_detail', 'place_route', 'weather')
 # a test parses each example with `parse`, so an example can never be a call that would be refused.
 EXAMPLES = {
     'place_search': dict(keyword='Yu Garden', city='310000', page=1, page_size=5),
-    'place_detail': dict(provider_id='B0FFFAB6J2'),
-    'place_route': dict(origin_provider_id='B0FFFAB6J2', origin_coordinate='121.492156,31.227252',
-                        origin_coordinate_role='entrance', destination_provider_id='B00155LJ6V',
+    'place_detail': dict(provider_id='Yu Garden (1)'),
+    'place_route': dict(origin_provider_id='Yu Garden (1)', origin_coordinate='121.492156,31.227252',
+                        origin_coordinate_role='entrance', destination_provider_id='The Bund (2)',
                         destination_coordinate='121.490317,31.240018', destination_coordinate_role='poi_center',
                         mode='walking'),
     'weather': dict(start_date='2026-12-10', end_date='2026-12-11'),
@@ -79,8 +79,8 @@ EXAMPLES = {
 # What the example stands for, where a value in it is only a placeholder for one the model must take from elsewhere.
 _EXAMPLE_NOTES = {
     'place_search': 'city is the confirmed city code from the context',
-    'place_detail': 'provider_id is copied from a place_search result',
-    'place_route': 'the IDs and coordinates are copied from place results',
+    'place_detail': 'copy the provider_id label from this turn’s place_search result',
+    'place_route': 'copy the labels and matching coordinates from this turn’s place results',
     'weather': 'dates are local dates, start not after end',
     'fact': 'dates are local dates, start not after end',
     'visitor_fact': 'topic is one of payment, passport_booking, transport, internet, emergency',

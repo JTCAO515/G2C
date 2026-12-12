@@ -98,7 +98,7 @@ export default async function SettingsPage() {
       <form action={updateSettings} className="card grid" style={{ gap: 10 }}>
         <p className="small muted">评委固定为 {settings.judges.join('、')}，每位都评每一份回答；出题、改提示词和写报告只由 Claude Opus 担任（GPT 另做独立复核）。</p>
         <div className="row">
-          <label className="field">每天最多跑几轮（每轮一道题）<input type="number" name="dailyRounds" defaultValue={settings.dailyRounds} /></label>
+          <label className="field">每日自动轮数（全天分配，每轮一道题）<input type="number" name="dailyRounds" defaultValue={settings.dailyRounds} /></label>
           <label className="field">评委模型每天最多调用（每家）<input type="number" name="dailyCallLimit" defaultValue={settings.dailyCallLimit} /></label>
           <label className="field">DeepSeek Flash 每天最多调用（现役、变体和实验共用）<input type="number" name="liveCallLimit" defaultValue={settings.liveCallLimit} /></label>
           <label className="field">每几轮提一版新提示词<input type="number" name="evolveEvery" defaultValue={settings.evolveEvery} /></label>

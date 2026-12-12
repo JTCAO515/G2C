@@ -388,6 +388,73 @@ class PlanUnderstandingBoundary(unittest.TestCase):
         self.assertEqual(item['end']['time'],dict(state='known',value='10:00'))
         self.assertEqual(item['booking_status'],dict(state='missing'))
 
+    def test_omitted_date_correction_invalidates_both_preflight_and_compilation(self):
+        for followup, stale in (
+            ('酒店集合改到第 2 天', True), ('更正：倒数第2天，酒店集合', True),
+            ('第2天去机场集合。酒店集合本人参加', False), ('酒店集合仍然是9:00到10:00', False),
+            ('酒店集合，9点，只有我参加', False), ('酒店集合，机场集合改到第三天', False),
+            ('博物馆安排在第三天，酒店集合本人参加', False),
+            ('酒店集合，我朋友另有一场酒店集合在第三天', False),
+        ):
+            with self.subTest(followup=followup):
+                value, turns = self.fixed_case()
+                turns = (turns[0], PlanningTurn(followup, turns[0].question_day), turns[1])
+                value['current_source_index'] = 2
+                parsed = parse_plan_understanding(packed(value), turns)
+                if stale:
+                    with self.assertRaises(InvalidInput):
+                        prepare_plan_fields(parsed, turns)
+                    with self.assertRaises(InvalidInput):
+                        self.compile(value, turns)
+                else:
+                    self.assertTrue(prepare_plan_fields(parsed, turns).fields['fixed_items'])
+                    self.assertTrue(self.compile(value, turns).fields['fixed_items'])
+
+    def test_a_pause_before_the_new_date_never_authorizes_the_old_day(self):
+        for change in ('推迟一天', '改到第三天了', '改到第三天上午9点', '改到第三天上午09:00–10:00',
+                       '改到第三天', '改到第三天上午9:00'):
+            for separator in ('', '，', ',', '，时间不变，', '；', '。', '\n'):
+                followup = '酒店集合' + separator + change
+                with self.subTest(followup=followup):
+                    value, turns = self.fixed_case()
+                    turns = (turns[0], PlanningTurn(followup, turns[0].question_day), turns[1])
+                    value['current_source_index'] = 2
+                    parsed = parse_plan_understanding(packed(value), turns)
+                    with self.assertRaises(InvalidInput):
+                        prepare_plan_fields(parsed, turns)
+                    with self.assertRaises(InvalidInput):
+                        self.compile(value, turns)
+
+    def test_coordinated_change_is_checked_before_preflight_and_final_compilation(self):
+        for first, second in (('酒店集合', '机场集合'), ('机场集合', '酒店集合')):
+            for link, action in (('、', '都改到第三天'), ('和', '都改到第三天'), ('，', '，两个都改到第三天')):
+                followup = first + link + second + action
+                with self.subTest(followup=followup):
+                    value, turns = self.fixed_case()
+                    turns = (turns[0], PlanningTurn(followup, turns[0].question_day), turns[1])
+                    value['current_source_index'] = 2
+                    parsed = parse_plan_understanding(packed(value), turns)
+                    with self.assertRaises(InvalidInput):
+                        prepare_plan_fields(parsed, turns)
+                    with self.assertRaises(InvalidInput):
+                        self.compile(value, turns)
+
+    def test_retained_anchor_is_not_enough_to_prove_no_intervening_correction(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        import cj_api.local_lio_pipeline_inputs as inputs
+        value, turns = self.fixed_case()
+        host = SimpleNamespace(database=None, _model=lambda *args: packed(value))
+        with patch.object(inputs, 'original_plan_turns', return_value=turns):
+            for seq in ((8, 9), (5, 9)):
+                view = SimpleNamespace(originals=[SimpleNamespace(sequence=n) for n in seq])
+                with self.subTest(sequence=seq):
+                    if seq == (8, 9):
+                        self.assertTrue(inputs.understand_constraints(host, None, None, view, locale='zh').value.fixed_items)
+                    else:
+                        with self.assertRaises(InvalidInput):
+                            inputs.understand_constraints(host, None, None, view, locale='zh')
+
     def test_only_the_fixed_items_original_location_can_seed_a_place_query(self):
         from cj_api.lio_pipeline_document import declared_endpoint_names
         for language, place, label, fixed_text, confirmed, denied, unrelated in (

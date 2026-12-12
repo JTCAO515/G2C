@@ -108,6 +108,7 @@ class _Run:
     def __init__(self, worker, binding, state):
         self.worker, self.binding, self.state, self.first = worker, binding, state, state
         self.model_calls = self.step_tools = self.begun = self.lookups = 0
+        self.place_refs = {}  # Only this RUN can resolve the labels returned by its place lookups.
         self.refs = ()  # the earlier originals whose text is in the model input: the Memory fence checks them
 
     def event(self, kind, value=''):
@@ -549,10 +550,12 @@ class HarnessDispatch:
         # nothing, and a message refused for its content is not one to learn from (#2814 review, ninth round).
         filtered = any(call.get('kind') == 'model' and call.get('finish') == 'content_filter'
                        for call in result.trace.get('calls', ()))
+        # Use the final gate decision: a fixed-only refusal must not call a model through extraction either (#2990).
+        gate = result.trace.get('gate', {})
         memory = getattr(worker, 'lio_memory', None)
         publish = (memory.extract(worker, binding) if memory is not None and channel != 'program' and not filtered
                    and getattr(worker, 'lio_no_memory_extract', None) != binding.run_id
-                   and not result.trace.get('gate', {}).get('notice') else None)
+                   and not gate.get('notice') and gate.get('risk') != 'decline' else None)
         run.event('completed')
         if publish is not None:
             publish()

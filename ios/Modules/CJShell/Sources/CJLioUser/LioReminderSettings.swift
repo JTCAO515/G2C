@@ -153,18 +153,46 @@ struct LioReminderSettingsStore {
 enum LioReminderBudget {
     static let totalCap = 59
 
+    /// Both the booking page and the automatic planner share the device's slots. Include older IDs
+    /// with no account segment. Ownership still determines which reminders a sync can cancel.
+    static func bookingIDs(in pending: Set<String>) -> Set<String> {
+        pending.filter { LioAttractionReminderItem(id: $0)?.rule != nil }
+    }
+
+    /// Reserve each pending ID once across the device, irrespective of account. Classification
+    /// does not confer ownership: unrecognised IDs consume only a slot in the overall budget.
+    static func occupied(by pending: Set<String>) -> (byKind: [LioReminderKind: Int], other: Int) {
+        var counts: [LioReminderKind: Int] = [:]
+        for id in pending {
+            guard let item = LioAttractionReminderItem(id: id) else { continue }
+            if item.rule != nil {
+                counts[.bookingRelease, default: 0] += 1
+            } else if item.account != nil, let kind = LioReminderPlanner.engineKind(suffix: item.ruleID[...]) {
+                counts[kind, default: 0] += 1
+            }
+        }
+        return (counts, pending.count - counts.values.reduce(0, +))
+    }
+
+    static func fits(_ item: LioAttractionReminderItem, in pending: Set<String>) -> Bool {
+        if pending.contains(item.id) { return true }
+        // Rebuilding the same legacy reminder takes no additional permanent slot.
+        let others = pending.subtracting([item.legacyID])
+        return others.count < totalCap && bookingIDs(in: others).count < LioReminderKind.bookingRelease.notificationCap
+    }
+
     /// `wanted` are the notifications the engine would set, by kind; `held` are pending ones it does not own but that
     /// count against a kind's cap (the sight booking reminders the traveler set on the booking page, old ones without
     /// an account segment included). Returns the ones to set.
     static func allocate(_ wanted: [(LioReminderKind, LioAttractionReminder.Request)],
-                         held: [LioReminderKind: Int] = [:]) -> [LioAttractionReminder.Request] {
+                         held: [LioReminderKind: Int] = [:], otherPending: Int = 0) -> [LioAttractionReminder.Request] {
         var seen = Set<String>()
         var byKind: [LioReminderKind: [LioAttractionReminder.Request]] = [:]
         for (kind, request) in wanted.sorted(by: { ($0.1.fire, $0.1.id) < ($1.1.fire, $1.1.id) })
         where seen.insert(request.id).inserted {
             byKind[kind, default: []].append(request)
         }
-        var left = totalCap - held.values.reduce(0, +)
+        var left = totalCap - otherPending - held.values.reduce(0, +)
         var result: [LioAttractionReminder.Request] = []
         for kind in LioReminderKind.keepOrder {
             let room = max(0, min(kind.notificationCap - held[kind, default: 0], left))
@@ -204,7 +232,8 @@ extension LioReminderKind {
         case .closedDay:
             language.text("When a place in your plan is closed on the day you go.", "计划里的地方在你去的那天闭馆时提醒你。")
         case .lastService:
-            language.text("Before the last metro or bus back on a late day.", "晚归的日子，在回程末班地铁或公交之前提醒你。")
+            language.text("Unverified times appear only in the app. For a verified last service, tap “Remind me” on the card to get a notification.",
+                          "末班时间未确认时，只在 App 里提示。时间确认后，在卡片上点「提醒我」才会收到通知。")
         case .weatherAlert:
             language.text("Official weather warnings where you are going. Shown in the app only.",
                           "目的地的官方天气预警，只在 App 里显示。")

@@ -14,7 +14,7 @@ public extension EnvironmentValues {
     }
 }
 
-/// The "Me" tab (#1452): profile, saved memory, subscription preview, settings and account, help.
+/// The "Me" tab (#1452): memory and privacy, account settings, travel features and previews.
 /// Settings and account rows come from the host (`menu`), so the tab adds no new account actions.
 struct LioMeView<Menu: View>: View {
     let language: LioLanguage
@@ -32,24 +32,17 @@ struct LioMeView<Menu: View>: View {
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    if LioRedesignFlags.current[.passport] {
-                        LioPassportHeader(language: language)
-                    } else {
-                        header
-                    }
-                }
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-                if LioRedesignFlags.current[.share], LioRedesignFlags.current[.passport] {
-                    inviteSection
+                if !LioRedesignFlags.current[.passport] {
+                    Section { header }
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets())
                 }
                 Section {
                     // The memory page owns its NavigationStack (it was a tab root), so it is presented on its
                     // own instead of being pushed into this stack: no stack inside a stack (#1458 review).
                     Button { showingMemory = true } label: {
                         HStack {
-                            row(language.text("My memory", "我的记忆"), symbol: "bookmark",
+                            row(language.text("My memory", "我的记忆"), symbol: "bookmark.fill", prominent: true,
                                 detail: language.text("What Lio remembers about you", "Lio 记住的你的偏好"))
                             Spacer(minLength: 8)
                             Image(systemName: "chevron.forward").font(.footnote.weight(.semibold))
@@ -59,13 +52,6 @@ struct LioMeView<Menu: View>: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.me.memory")
-                    NavigationLink {
-                        LioProfilePreview(language: language)
-                    } label: {
-                        row(language.text("Profile", "个人信息"), symbol: "person.text.rectangle",
-                            detail: language.text("Name, home country, travel style", "称呼、常住国家、出行偏好"))
-                    }
-                    .accessibilityIdentifier("lio.me.profile")
                     // #1747: AI processing, on or off.
                     if let consent {
                         NavigationLink {
@@ -102,29 +88,17 @@ struct LioMeView<Menu: View>: View {
                 }
                 .lioRow()
                 Section {
-                    NavigationLink {
-                        LioSubscriptionView(language: language)
-                    } label: {
-                        HStack(spacing: 12) {
-                            LioMeRowIcon("sparkles")
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(language.text("Go2China plans", "Go2China 会员")).font(.headline)
-                                Text(language.text("Coming soon · free during the beta", "即将推出 · 内测期间免费"))
-                                    .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
-                            }
-                        }
-                        .frame(minHeight: 52)
-                    }
-                    .accessibilityIdentifier("lio.me.subscription")
-                }
-                .lioRow()
-                Section {
                     menu
                 } header: {
-                    LioSectionHeader(language.text("Settings and account", "设置与账号"))
+                    LioSectionHeader(language.text("Account and security", "账号与安全"))
                 }
                 .lioRow()
-                if LioRedesignFlags.current[.share], !LioRedesignFlags.current[.passport] {
+                if LioRedesignFlags.current[.passport] {
+                    Section { LioPassportHeader(language: language) }
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets())
+                }
+                if LioRedesignFlags.current[.share] {
                     inviteSection
                 }
                 Section {
@@ -155,14 +129,10 @@ struct LioMeView<Menu: View>: View {
                     LioSectionHeader(language.text("Help and feedback", "帮助与反馈"))
                 }
                 .lioRow()
+                previews
             }
             .lioPage()
-            // R1 (#2782): the passport starts just under the bar instead of below the list's first-section gap.
-            // Only with the passport: the older header keeps the list's own top margin.
-            .modifier(LioPassportTopMargin(on: LioRedesignFlags.current[.passport]))
             .navigationTitle(language.text("Me", "我的"))
-            // #2683: with the passport its own heading is the page's big title, so "Me" sits in the bar (no two titles).
-            .navigationBarTitleDisplayMode(LioRedesignFlags.current[.passport] ? .inline : .automatic)
             .lioNavigationBarBackground(alwaysVisible: false)
         }
         .tint(LioTheme.vermilion)
@@ -173,6 +143,28 @@ struct LioMeView<Menu: View>: View {
             showingMemory = true
             router.memoryRequest = nil
         }
+    }
+
+    private var previews: some View {
+        Section {
+            NavigationLink {
+                LioProfilePreview(language: language)
+            } label: {
+                row(language.text("Profile", "个人信息"), symbol: "person.text.rectangle",
+                    detail: language.text("Read-only preview", "仅供预览，暂不能编辑"))
+            }
+            .accessibilityIdentifier("lio.me.profile")
+            NavigationLink {
+                LioSubscriptionView(language: language)
+            } label: {
+                row(language.text("Go2China plans", "Go2China 会员"), symbol: "sparkles",
+                    detail: language.text("Coming soon · free during the beta", "即将推出 · 内测期间免费"))
+            }
+            .accessibilityIdentifier("lio.me.subscription")
+        } header: {
+            LioSectionHeader(language.text("Previews", "功能预览"))
+        }
+        .lioRow()
     }
 
     private var inviteSection: some View {
@@ -235,14 +227,15 @@ struct LioMeView<Menu: View>: View {
             .lioPageCanvas()
     }
 
-    private func row(_ title: String, symbol: String, detail: String) -> some View {
+    private func row(_ title: String, symbol: String, prominent: Bool = false, detail: String) -> some View {
         HStack(spacing: 12) {
             LioMeRowIcon(symbol)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.body)
+                Text(title).font(prominent ? .headline : .body)
                 Text(detail).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
             }
         }
+        .fixedSize(horizontal: false, vertical: true)
         .frame(minHeight: 52)
     }
 }
@@ -373,17 +366,6 @@ struct LioSubscriptionView: View {
                 .accessibilityLabel(language.text("Not included", "不包含"))
         case .text(let en, let zh):
             Text(language.text(en, zh)).font(.caption).multilineTextAlignment(.center)
-        }
-    }
-}
-
-private struct LioPassportTopMargin: ViewModifier {
-    let on: Bool
-    func body(content: Content) -> some View {
-        if on {
-            content.contentMargins(.top, LioTheme.Spacing.xs, for: .scrollContent)
-        } else {
-            content
         }
     }
 }

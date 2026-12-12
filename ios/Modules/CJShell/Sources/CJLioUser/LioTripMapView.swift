@@ -22,6 +22,7 @@ struct LioTripMapView<Layer: LioTripMapLayer>: View {
     static var defaultMapHeight: CGFloat { 340 }
 
     let scene: LioTripMapScene
+    let places: [LioTripMapPlace]
     let language: LioLanguage
     let selectedPointID: String?
     let layer: Layer
@@ -31,9 +32,10 @@ struct LioTripMapView<Layer: LioTripMapLayer>: View {
     let onSelect: @MainActor (String) -> Void
 
     init(input: LioTripMapInput, language: LioLanguage, selectedPointID: String? = nil, layer: Layer,
-         mapHeight: CGFloat = Self.defaultMapHeight, showsLegend: Bool = true,
+         mapHeight: CGFloat = Self.defaultMapHeight, showsLegend: Bool = true, places: [LioTripMapPlace] = [],
          onSelect: @escaping @MainActor (String) -> Void) {
         scene = LioTripMapScene(input, language: language)
+        self.places = places
         self.language = language
         self.selectedPointID = selectedPointID
         self.layer = layer
@@ -49,8 +51,8 @@ struct LioTripMapView<Layer: LioTripMapLayer>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
-            if scene.isEmpty {
-                emptyState
+            if let message = scene.emptyMessage {
+                LioTripMapNotice(message: message, language: language)
             } else {
                 if showsLegend { legend }
                 mapContent
@@ -85,38 +87,24 @@ struct LioTripMapView<Layer: LioTripMapLayer>: View {
         }
     }
 
-    private var emptyState: some View {
-        VStack(spacing: LioTheme.Spacing.xs) {
-            Image(systemName: "map").font(.title).foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)
-            Text(scene.hasNoPoints
-                 ? language.text("No places to show yet", "还没有可以显示的地点")
-                 : language.text("None of these places has a location yet", "这些地点暂时都没有位置"))
-                .font(.headline).foregroundStyle(LioTheme.ink).multilineTextAlignment(.center)
-            Text(scene.hasNoPoints
-                 ? language.text("Places you add to the trip will appear on the map.", "加入行程的地点会显示在地图上。")
-                 : language.text("They are listed below, so you can still find them.", "它们列在下面，仍然可以查看。"))
-                .font(.subheadline).foregroundStyle(LioTheme.inkSecondary).multilineTextAlignment(.center)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(LioTheme.Spacing.lg)
-        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("lio.tripmap.empty")
-    }
-
     private var unplacedList: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Text(language.text("Places without a location", "没有位置的点"))
+            Text(language.text("Places without coordinates", "暂无坐标的地点"))
                 .font(.headline).foregroundStyle(LioTheme.ink)
                 .accessibilityAddTraits(.isHeader)
             ForEach(scene.unplaced) { item in
                 HStack(spacing: LioTheme.Spacing.xs) {
                     Circle().fill(LioTripMapPalette.color(slot: item.colorSlot)).frame(width: 8, height: 8)
                         .accessibilityHidden(true)
-                    Text(language.text("Day \(item.dayNumber) · \(item.number). \(item.name)",
-                                       "第 \(item.dayNumber) 天 · \(item.number). \(item.name)"))
-                        .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(language.text("Day \(item.dayNumber) · \(item.number). \(item.name)",
+                                           "第 \(item.dayNumber) 天 · \(item.number). \(item.name)"))
+                        if let address = places.first(where: { $0.id == item.pointID })?.address {
+                            Text(address).font(.footnote)
+                        }
+                    }
+                    .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("lio.tripmap.unplaced.\(item.pointID)")
@@ -124,5 +112,46 @@ struct LioTripMapView<Layer: LioTripMapLayer>: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityIdentifier("lio.tripmap.unplaced")
+    }
+}
+
+extension LioTripMapScene {
+    var emptyMessage: LioTripMapMessage? {
+        guard isEmpty else { return nil }
+        return hasNoPoints ? .noStops : .noCoordinates
+    }
+}
+
+enum LioTripMapMessage {
+    case noStops, noCoordinates
+
+    func title(_ language: LioLanguage) -> String {
+        switch self {
+        case .noStops: language.text("No stops planned yet", "还没有行程安排")
+        case .noCoordinates: language.text("No coordinates for these places", "这些地点暂无坐标")
+        }
+    }
+}
+
+struct LioTripMapNotice: View {
+    let message: LioTripMapMessage
+    let language: LioLanguage
+
+    var body: some View {
+        VStack(spacing: LioTheme.Spacing.xs) {
+            Image(systemName: message == .noStops ? "calendar" : "mappin.slash")
+                .font(.title).foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)
+            Text(message.title(language)).font(.headline).foregroundStyle(LioTheme.ink)
+            Text(message == .noStops
+                 ? language.text("Add places to your itinerary to see them here.", "把地点加入行程后，就能在这里查看。")
+                 : language.text("You can still view the places in the list below.", "仍可在下方列表查看地点。"))
+                .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .padding(LioTheme.Spacing.lg)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("lio.tripmap.empty")
     }
 }

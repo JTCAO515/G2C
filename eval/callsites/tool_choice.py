@@ -4,7 +4,7 @@ The request is the one production sends on the first step of a turn: the new cha
 (cj_api.lio_harness.turn.handle_turn on in-memory ports, the first ModelRequest it makes), with the system prompt the
 provider sends on the streaming tool turn (SYSTEM + PROVIDER_SUFFIX, checked against provider.py by the tests), the
 tool list of cj_api.lio_harness.tools and tool_choice auto. A case the chain answers without the model (a fixed answer,
-a program, the old chain) is dropped, as the memory adapter drops what a local rule answers.
+a program, the old chain) is dropped unless #3055 needs it, in which case loading fails.
 
 `correct`: the first step calls only tools the case accepts, and at least one, and every tool the case lists in
 `require` (a recommended place must come from place_search, not from the weather alone); for a case that expects no
@@ -12,14 +12,20 @@ tool, it calls none. `format_ok`: every call names a tool of the list with argum
 what the model would read as BAD_ARGUMENTS), or, with no call, there is an answer. Extra measures: `permitted`, every
 call is one the turn's intent allows (the loop refuses the others as NOT_FOR_THIS); `args_ok`, the arguments pass.
 
+For e/b only, grounded (#3055) also accepts a direct answer with all required reviewed cards in the first request.
+Use grounded_report(run) for the three-repeat comparison. The runner's generic summary covers only observed rows.
+Neither metric checks answer content. Five final answers still need human review.
+
 The cases follow tools.NAMES of today. When F-3 renames or adds tools (#2735 steps b to d), their `expect` changes in the
 same pull request, and a test checks that every expected name is a tool of the list.
 """
 from datetime import date
 import json
 from pathlib import Path
+import re
 
 from cj_api.lio_harness import testing, tools
+from cj_api.lio_harness.context import DATA_NOTE
 from cj_api.lio_harness.data import City, HistoryTurn, ToolCall, ToolResult, TurnRequest, TurnState
 from cj_api.lio_harness.gate import safety_gate
 from cj_api.lio_harness.router import route_intent
@@ -31,6 +37,16 @@ CASES = Path(__file__).with_name('tool_choice_cases.v1.json')
 TODAY = date(2026, 12, 10)          # the China calendar day of every question; dates in the cases are relative to it
 MAX_TOKENS = 1024                   # provider DashScopeConfig.max_output_tokens, the streaming tool turn's limit
 NONE = 'none'
+# Fix the scope and denominators independently of the input file. A broader prefix or another site's card
+# must not silently qualify a question, even if that card is present too.
+GROUNDED_CARDS = {
+    'e-01': ['entry-rules'],
+    'e-02': ['entry-rules'],
+    'e-03': ['entry-rules', 'entry.visa_free_stay_period'],
+    'e-04': ['entry-rules', 'entry.visa_free_stay_period'],
+    'b-01': ['attraction.booking.beijing-badaling'],
+    'b-02': ['attraction.booking.beijing-national-museum'],
+}
 CITIES = {'shanghai': City('上海市', '310000'), 'beijing': City('北京市', '110000'),
           'chengdu': City('成都市', '510100'), 'xian': City('西安市', '610100')}
 # cj_agent.provider._invoke: appended to the system prompt of a Lio answer on the streaming tool turn (incremental).
@@ -59,6 +75,38 @@ def first_request(case):
     return ports.model.requests[0], route.intent.tools
 
 
+def _reviewed_keys(asked, text):
+    """Only section ⑥ of the first answer request, never history, the question, guide or task note."""
+    if (asked.step != 0 or asked.purpose != 'answer' or len(asked.messages) < 2
+            or asked.messages[-2] != dict(role='user', content=text)):
+        return set()
+    material = asked.messages[-1]
+    content = material['content']
+    if material['role'] != 'user' or not content.startswith(f'[This turn — {DATA_NOTE}]\n'):
+        return set()
+    for section in ('Noted during this chat:', 'Status lines:', 'Task note'):
+        content = content.partition(f'\n\n{section}\n')[0]
+    _, _, cards = content.partition('\n\nFact cards (reviewed; use one only for the place or topic it is about):\n')
+    return set(re.findall(r'^\[([a-z0-9_-]+(?:\.[a-z0-9_-]+)*)\] \S', cards, re.MULTILINE))
+
+
+def _check_grounding(case, first):
+    name = case['id']
+    if name not in GROUNDED_CARDS:
+        if 'grounded_cards' in case:
+            raise ValueError(f'{name}: grounded_cards outside the e/b comparison')
+        return
+    expected = 'fact' if name.startswith('e-') else 'visitor_fact'
+    if case.get('grounded_cards') != GROUNDED_CARDS[name] or case['expect'] != [expected]:
+        raise ValueError(f'{name}: wrong grounded_cards or expected tool')
+    if first is None:
+        raise ValueError(f'{name}: no first model request')
+    keys = _reviewed_keys(first[0], case['text'])
+    for prefix in case['grounded_cards']:
+        if not any(key == prefix or key.startswith(prefix + '.') for key in keys):
+            raise ValueError(f'{name}: first request missing reviewed card {prefix}')
+
+
 class ToolChoice:
     name = 'model.tool_turn'
 
@@ -68,7 +116,10 @@ class ToolChoice:
     def cases(self, path=CASES):
         data = json.loads(Path(path).read_text(encoding='utf-8'))
         kept = []
+        requests = {}
         for case in data['cases']:
+            if case['id'] in requests:
+                raise ValueError(f"{case['id']}: duplicate case")
             unknown = set(case['expect']) - set(tools.NAMES) - {NONE}
             unknown |= set(case.get('require', ())) - set(case['expect'])
             if (unknown or not case['expect'] or NONE in case['expect'] and len(case['expect']) > 1
@@ -76,9 +127,14 @@ class ToolChoice:
                 raise ValueError(f"{case['id']}: expect known tools or only none, require within expect, a known city or "
                                  "null, locale en/zh")
             first = first_request(case)
+            _check_grounding(case, first)
             if first is not None:
-                self._first[case['id']] = first
+                requests[case['id']] = first
                 kept.append(case)
+        missing = GROUNDED_CARDS.keys() - requests.keys()
+        if missing:
+            raise ValueError(f'missing grounded cases: {sorted(missing)}')
+        self._first = requests
         return kept
 
     def request(self, case):
@@ -87,7 +143,10 @@ class ToolChoice:
                     tools=list(asked.tools), max_tokens=MAX_TOKENS)
 
     def failed_extra(self, case):
-        return dict(permitted=False, args_ok=False)
+        extra = dict(permitted=False, args_ok=False)
+        if case['id'] in GROUNDED_CARDS:
+            extra['grounded'] = False
+        return extra
 
     def score_reply(self, case, reply):
         _, permitted = self._first[case['id']]
@@ -102,5 +161,38 @@ class ToolChoice:
                        and set(case.get('require', ())) <= set(called))
         want = case['expect'] + [f"require {name}" for name in case.get('require', ())]
         detail = '' if correct else f"called {called or [NONE]} want {want}"
-        return Score(format_ok, correct, detail, extra=dict(permitted=all(name in permitted for name in called),
-                                                           args_ok=args_ok))
+        extra = dict(permitted=all(name in permitted for name in called), args_ok=args_ok)
+        if case['id'] in GROUNDED_CARDS:
+            # cases() checked the cards on the exact cached request. Any tool call keeps the original verdict.
+            # EOF can leave partial text with neither a finish reason nor an error.
+            extra['grounded'] = correct or (not called and format_ok and reply.error is None and reply.finish == 'stop')
+        return Score(format_ok, correct, detail, extra=extra)
+
+
+def grounded_report(run):
+    """Stable correct and grounded rates for one ToolChoice Run, separately per candidate and group."""
+    suppliers = {candidate.name: candidate.supplier for candidate in run.candidates}
+    if (set(suppliers.values()) != {'dashscope', 'deepseek'} or len(suppliers) != len(run.candidates)
+            or run.repeats != 3):
+        raise ValueError('need both suppliers, distinct candidates and three repeats')
+    results = {}
+    for row in run.rows:
+        if row['case'] not in GROUNDED_CARDS:
+            continue
+        key = row['candidate'], row['case'], row['repeat']
+        if (key in results or row['callsite'] != ToolChoice.name or row['candidate'] not in suppliers
+                or row['repeat'] not in range(3)):
+            raise ValueError(f'duplicate or unexpected result: {key}')
+        results[key] = row
+    report = {}
+    for candidate in suppliers:
+        report[candidate] = {}
+        for group in ('e', 'b'):
+            cases = [name for name in GROUNDED_CARDS if name.startswith(group + '-')]
+            rows = [[results.get((candidate, name, i)) for i in range(3)] for name in cases]
+            if any(None in repeats for repeats in rows):
+                raise ValueError(f'{candidate} {group}: missing case or repeat')
+            rates = {metric: sum(all(row[metric] for row in repeats) for repeats in rows) / len(cases)
+                     for metric in ('correct', 'grounded')}
+            report[candidate][group] = dict(cases=len(cases), **rates, meets_90_percent=rates['grounded'] >= 0.9)
+    return report

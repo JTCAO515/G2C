@@ -46,6 +46,7 @@ against the scope epoch read first and checked again after the reply text has be
 A read that fails also gives None.
 """
 from dataclasses import dataclass
+from functools import lru_cache
 from hashlib import sha256
 import json
 import logging
@@ -152,10 +153,13 @@ def read_mask(database, binding, refs):
                     "OR EXISTS(SELECT 1 FROM cj_memory_erasure_fence WHERE scope_digest=%(digest)s)",
                     dict(scope=scope, digest=digest)).fetchone()[0]
                 given, contexts = {}, {}
+                # Consecutive Memory effects often list the same items. Reuse only the last identical
+                # payload's parse in this read, never a decision or a previous read's state.
+                parse_last_given = lru_cache(maxsize=1)(parse_given)
                 for message_id, value in db.execute(
                         _RECORDS, (scope, binding.run_id, GIVEN_EFFECT + '%', CONTEXT_EFFECT + '%')).fetchall():
                     if value.startswith(GIVEN_EFFECT):
-                        record = parse_given(value)
+                        record = parse_last_given(value)
                         _union(given, message_id, None if record is None else tuple(record))
                     elif value.startswith(CONTEXT_EFFECT):
                         _union(contexts, message_id, parse_context(value))
@@ -215,6 +219,8 @@ def _merged(context_records):
     """The union of a RUN's complete `lio_context_given` records; None for none or an unreadable one."""
     if not context_records:
         return None
+    if len(context_records) == 1:
+        return context_records[0]
     return ContextGiven(
         any(c.memory for c in context_records), frozenset().union(*(c.originals for c in context_records)),
         frozenset().union(*(c.replies for c in context_records)), any(c.derived for c in context_records))

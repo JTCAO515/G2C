@@ -7,10 +7,12 @@ exists. Two writers, one check:
   computes (`booking_release`, `closed_day`, `last_service` with its `unverified` variant, `weather_alert`). It is also
   the fallback whenever another writer's text fails the check.
 * A model may word the same record (step 2 of #2851, behind the new chain #2687); its text goes through `check` first.
+  For `last_service` the server supplies the title and first sentence. Only the advice that follows is rewritten,
+  and relative dates like "tonight" there are refused as `number` too.
 
 `check(text, record, language, *, name, known_names)` gives the reasons a text is refused, empty when it passes:
 
-* `number`: a number the record does not hold. The text is NFKC-folded first, so full-width digits count. Dates and
+* `number`: a number the record does not hold. After NFKC, any digit left outside allowed facts counts. Dates and
   times must appear whole, as a short form of a value of the record (`12月14日`, `14 Dec`, `20:00`); a bare number only
   as a whole fact value in the template's own phrasing (`提前 7 天` / `7 days ahead` for `window_days`, `不到 20 分钟` /
   `under 20 min` for `buffer_minutes`); digits inside the item name, the sources' titles and the official wording are
@@ -85,7 +87,6 @@ DONE_EN = (r"(?:i|we|ive|weve|lio)(?:'ve|'ll|'d| have| has| will| had)?\s+(?:alr
            r"all set", r"(?:gone|went) ahead and", r"taken care of",
            r"(?:tickets?|booking|seats?|reservation) (?:is |are )?(?:secured|confirmed|booked|reserved)")
 _DONE_EN = re.compile(r'\b(?:' + '|'.join(DONE_EN) + r')\b', re.IGNORECASE)
-_DIGITS = re.compile(r'[0-9]+')
 _CJK = re.compile(r'[㐀-鿿豈-﫿]')
 _LINK = re.compile(r'(?:https?://|www\s*[.。点]|(?<![a-z0-9-])[a-z0-9-]+\s*(?:\.|。|点|dot|\(dot\))\s*'
                    r'(?:com|cn|org|net|gov|edu|io|info|top|xyz|hk)(?![a-z0-9]))', re.IGNORECASE)
@@ -101,6 +102,13 @@ _LAST_WORDS = r"(?:末班|最后一班|停运|收车|停止运营|last (?:train|
 _LAST_CLOCK = re.compile(_LAST_WORDS + r"[^。.，,；;!！?？\n]{0,15}?[0-9]{1,2}\s*[:：点]|"
                          r"[0-9]{1,2}\s*[:：点][0-9]{0,2}\s*(?:后|以后|之后|过后|左右|前后)?\s*(?:就|便|即)?\s*"
                          r"(?:会\s*)?" + _LAST_WORDS, re.IGNORECASE)
+# Even without digits, a relative date in the advice can move a departure across midnight.
+_LAST_RELATIVE = re.compile(
+    r'[今明昨]\s*[天日早晨午晚夜儿]|后\s*[天日]|[次翌隔]\s*[天日晨晚]|[本这下]\s*(?:周(?!边)|星期|礼拜)|'
+    r'凌晨|清晨|(?<![尽提趁])早上|上午|中午|下午|傍晚|晚上|半夜|天亮|深夜|'
+    r'\b(?:today|tonight|tomorrow|yesterday|(?:this|next|last|following|previous)\s+'
+    r'(?:day|morning|afternoon|evening|night|week|weekend)|in\s+the\s+(?:morning|afternoon|evening)|dawn|dusk)\b',
+    re.IGNORECASE | re.ASCII)
 # A whole number of the record may stand only in the template's own phrasing: (before, after) around it. "提前 7 天"
 # passes; "7 点", "7 天后" and "还有 20 分钟末班" do not.
 _NUMBER_CONTEXT = {
@@ -353,6 +361,8 @@ def _off_template(text, record, name, language):
     if text.title != title or not text.body.startswith(fact):
         return True
     rest = _fold(text.body[len(fact):])
+    if _LAST_RELATIVE.search(rest):
+        return True
     tokens, _ = _allowed_tokens(record)
     return any(re.search(r'(?<![0-9])' + re.escape(_fold(t)) + r'(?![0-9])', rest, re.IGNORECASE) for t in tokens)
 
@@ -381,7 +391,7 @@ def check(text, record, language, *, name=None, known_names=()):
     whole = _fold('\n'.join([text.title, text.body, *labels]))
     left = _strip_allowed(whole, record, name)
     unverified = record['kind'] == 'last_service' and record['facts'].get('last_departure') is None
-    if (_DIGITS.search(left) or _ZH_NUMERALS.search(left) or _EN_NUMBERS.search(left)
+    if (any(ch.isdigit() for ch in left) or _ZH_NUMERALS.search(left) or _EN_NUMBERS.search(left)
             or (unverified and _LAST_CLOCK.search(whole)) or _off_template(text, record, name, language)):
         reasons.append('number')
     spared = whole

@@ -70,6 +70,7 @@ struct LioTripMapByDay<Layer: LioTripMapLayer>: View {
     let layer: Layer
     var initialDay: Int?
     @Binding var selected: String?
+    var places: [LioTripMapPlace] = []
     @State private var day: Int?
     @State private var started = false
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -87,12 +88,12 @@ struct LioTripMapByDay<Layer: LioTripMapLayer>: View {
         let shown = LioTripMapDays.shown(day, in: days)
         VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
             if legend.isEmpty {
-                LioTripMapView(input: input, language: language, selectedPointID: selected, layer: layer) { selected = $0 }
+                LioTripMapView(input: input, language: language, selectedPointID: selected, layer: layer, places: places) { selected = $0 }
             } else {
                 LioTripMapDayPicker(legend: legend, language: language,
                                     selected: Binding(get: { shown }, set: { day = $0; selected = nil }))
                 LioTripMapView(input: onMap(input.shown(day: shown)), language: language, selectedPointID: selected, layer: layer,
-                               showsLegend: false) { selected = $0 }
+                               showsLegend: false, places: places) { selected = $0 }
             }
         }
         // Starts on `initialDay` once there is something on the map (the points may arrive after the page opens).

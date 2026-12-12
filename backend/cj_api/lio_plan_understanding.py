@@ -17,7 +17,7 @@ from cj_message.lio_plan_input_schema import PLAN_FIELDS,PlanUnderstanding
 from cj_needs.domain import InvalidInput,decode,validate_fields,money
 from .lio_flat_intake import _observations
 from .lio_national_intake import _current_date_value,_current_date_anchors,_WEEK_SOURCE,ZONE_LITERAL,fields_for,fixed_sources_complete
-from .lio_national_intake import fixed_detail_indexes
+from .lio_national_intake import FIXED_OWNER_SHIFT, SEPARATE_FIXED_OWNER, fixed_detail_indexes, stale_fixed_dates
 from .lio_sourced_intake import _booking_source
 from .lio_planning_grounding import PlanningTurn
 from .lio_planning_grounding import CLOCK,RANGE,NUMBER,NEGATED,OTHER,DATE_REFUSAL,DATES_UNDECIDED,_clock,_number
@@ -456,6 +456,7 @@ class _PlanningFieldsData:
     sources:dict
     start_date:dict
     duration_days:int
+    stale_fixed_dates:frozenset[int]=frozenset()
 
 
 def _require_start_sources(value,turns):
@@ -484,6 +485,12 @@ def _require_start_sources(value,turns):
         raise InvalidInput('latest explicit original trip date was omitted by planning understanding')
 
 
+def _stale_fixed_dates(value, projection, turns):
+    bindings = [(item.label, projection.sources['fixed_items.' + str(index)])
+                for index, item in enumerate(value.fixed_items)]
+    return stale_fixed_dates(bindings, turns)
+
+
 def prepare_plan_fields(value,turns,*,start_unconfirmed=False):
     """City-free data for complete graph preflight, never a source capability.
 
@@ -496,6 +503,8 @@ def prepare_plan_fields(value,turns,*,start_unconfirmed=False):
     from .lio_national_intake import fixed_declarations_complete
     if not start_unconfirmed:_require_start_sources(value,turns)
     projection=project_plan_fields(value)
+    if _stale_fixed_dates(value, projection, turns):
+        raise InvalidInput('later original conflicts with fixed date')
     if not fixed_declarations_complete(projection.fields,turns,rich_phrases=True):
         raise InvalidInput('complete original fixed declarations required before lookup')
     return projection
@@ -544,7 +553,7 @@ def compile_plan_fields(value,turns,*,day_count,city_reference,message_id,run_id
     for _,refusal in _clock_zone_problems(value,turns,city_reference):
         raise InvalidInput(refusal)
     data=_PlanningFieldsData(dict(version='NEEDS-extraction.1',fields=projection.fields,
-        unresolved=[],long_term_requests=[]),projection.sources,projection.start_date,day_count)
+        unresolved=[],long_term_requests=[]),projection.sources,projection.start_date,day_count,_stale_fixed_dates(value, projection, turns))
     fields,_=fields_for(data,city_reference,message_id=message_id,run_id=run_id,
                         source_text='\n'.join(turn.text for turn in turns))
     beginning=fields['arrival']['date']
@@ -637,11 +646,6 @@ _FIXED_TIME_ONLY=re.compile(
     rf'(?:的?\s*(?:时间|时段)\s*(?:仍为|还为|还是|改为|改到|为|是|在)?\s*|'
     rf'(?:(?:time|schedule|timing)\s+)?(?:(?:is|remains|starts|ends)\s+)?(?:still\s+)?(?:at\s+)?)'
     rf'{_FIXED_CLOCK}',re.I)
-_SEPARATE_FIXED_OWNER=re.compile(
-    r'(?:我(?:的)?|我们(?:的)?)?(?:朋友|同伴|同事)(?:也有|另有)(?:一)?(?:个|场|次)?'
-    r'|(?:my|our)\s+(?:friend|companion|colleague)(?:[’\x27]s\s+(?:separate|other)'
-    r'|\s+(?:also\s+)?(?:has|have)\s+(?:another|a\s+separate))\s+',re.I)
-_FIXED_OWNER_SHIFT=re.compile(r'但|不过|而|\b(?:while|although|yet)\b',re.I)
 _OWN_FIXED_REFERENCE=re.compile(
     r'我(?:们)?的?[这那](?:场|次)的?\s*'
     r'|\b(?:mine|ours|my own|our own)\b\s*(?:(?:is|was|has|will be)\s+)?',re.I)
@@ -692,8 +696,8 @@ def _fixed_place_superseded(label,source_index,after_clause,turns):
         separate_seen=False
         for _,_,clause in _original_clauses(text):
             parts=mention.split(clause,maxsplit=2)
-            if (len(parts)==2 and _SEPARATE_FIXED_OWNER.fullmatch(parts[0])
-                    and not _FIXED_OWNER_SHIFT.search(parts[1])):
+            if (len(parts)==2 and SEPARATE_FIXED_OWNER.fullmatch(parts[0])
+                    and not FIXED_OWNER_SHIFT.search(parts[1])):
                 if _own_fixed_site_revision(parts[1]):
                     return True
                 separate_seen=True

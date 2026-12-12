@@ -32,15 +32,16 @@ struct LioTripCanvasMapView<Layer: LioTripMapLayer>: View {
     }
 
     var body: some View {
+        let places = LioTripMapPlaces.from(canvas: canvas)
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             if byDay {
                 // #2695: with `RDPlaceImages` on, one day at a time, starting on today.
-                LioTripMapByDay(input: input, language: language, layer: layer, initialDay: initialDay, selected: $selected)
+                LioTripMapByDay(input: input, language: language, layer: layer, initialDay: initialDay, selected: $selected, places: places)
             } else {
-                LioTripMapView(input: input, language: language, selectedPointID: selected, layer: layer) { selected = $0 }
+                LioTripMapView(input: input, language: language, selectedPointID: selected, layer: layer, places: places) { selected = $0 }
             }
             #if os(iOS)
-            if sheetMap, !LioTripMapScene(input, language: language).legend.isEmpty {
+            if sheetMap, !places.isEmpty {
                 Button { fullScreen = FullScreen(selection: nil) } label: {
                     Label(language.text("Open the full map", "全屏看地图"), systemImage: "arrow.up.left.and.arrow.down.right")
                 }
@@ -62,7 +63,7 @@ struct LioTripCanvasMapView<Layer: LioTripMapLayer>: View {
             selected = nil
         }
         .fullScreenCover(item: $fullScreen) { item in
-            LioTripMapFullScreen(input: input, places: LioTripMapPlaces.from(canvas: canvas), language: language,
+            LioTripMapFullScreen(input: input, places: places, language: language,
                                  layer: layer, initialDay: initialDay, initialSelection: item.selection)
         }
         #endif

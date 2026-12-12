@@ -260,11 +260,20 @@ pre.prompt { white-space: pre-wrap; word-break: break-word; background: var(--bg
 .review-title { font-weight: 550; color: var(--text); }
 .review-pager { justify-content: center; margin: 14px 0 26px; font-size: 13px; color: var(--muted); gap: 18px; }
 .review-agent { border-left: 4px solid #2d9986; }
-.workbench-section-heading a[aria-current="page"] { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); }
+.review-heading a[aria-current="page"], .workbench-section-heading a[aria-current="page"] { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); }
 @media (max-width: 760px) {
   .score-strip { grid-template-columns: repeat(2, 1fr); }
   .score-strip > div { padding: 12px; font-size: 13px; }
   .score-distribution { grid-template-columns: 1fr; gap: 10px; }
   .score-row { grid-template-columns: 62px 1fr; gap: 6px 12px; }
   .review-links { grid-column: 2; display: flex; gap: 10px; flex-wrap: wrap; }
+}
+
+.daily-board { display: grid; gap: 8px; margin-bottom: 10px; }
+.daily-models { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.daily-models div { padding: 9px 12px; background: var(--bg); border-radius: 8px; overflow-wrap: anywhere; }
+.daily-models span { color: var(--muted); font-size: 12px; display: block; }
+.daily-models b { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .daily-models { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 13px; }
 }

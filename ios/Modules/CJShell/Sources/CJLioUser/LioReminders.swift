@@ -47,8 +47,12 @@ enum LioReminderPlanner {
     /// days joined with the server's records (`LioServerReminderPlanner`), train checks with their own rule (A-6).
     static let closedKind = "closed-"
     static let lastKind = "last-"
+    // Own only the trip records scheduled here, leaving unrelated last- identifiers alone.
+    static let lastTripKind = lastKind + "trip-"
     static let trainKind = "train-"
-    static let engineKinds = [leaveKind, stayKind, closedKind, trainKind]
+    static let engineKinds: [String: LioReminderKind] = [
+        leaveKind: .leave, stayKind: .visaStay, closedKind: .closedDay, lastTripKind: .lastService, trainKind: .trainCheck,
+    ]
 
     /// `HH:mm` from a plan time (which may carry seconds), or nil when it is not a clock time.
     static func clock(_ text: String) -> String? {
@@ -61,9 +65,16 @@ enum LioReminderPlanner {
 
     /// Whether `id` is one of this account's reminders from this engine.
     static func owns(_ id: String, scope: LioAttractionReminderScope) -> Bool {
-        guard scope.owns(id) else { return false }
-        let rest = id.dropFirst(scope.prefix.count)
-        return engineKinds.contains { rest.hasPrefix($0) }
+        engineKind(of: id, scope: scope) != nil
+    }
+
+    static func engineKind(of id: String, scope: LioAttractionReminderScope) -> LioReminderKind? {
+        guard scope.owns(id) else { return nil }
+        return engineKind(suffix: id.dropFirst(scope.prefix.count))
+    }
+
+    static func engineKind(suffix: Substring) -> LioReminderKind? {
+        engineKinds.first { suffix.hasPrefix($0.key) }?.value
     }
 
     // MARK: - Time to leave
@@ -242,6 +253,29 @@ struct LioReminderSync: Sendable {
     /// Where the server-set notifications' ledger and the cards' choices are kept (A-1 §4).
     nonisolated(unsafe) var defaults: UserDefaults = .standard
 
+    /// Captured at the start of a board operation. A trip or card may change without ending this session.
+    var sessionIsCurrent: @MainActor @Sendable () -> Bool = { true }
+
+    /// Turning off one kind is independent of the trip and of permission to add other requests.
+    @MainActor func cancel(_ kind: LioReminderKind) async {
+        let ledger = LioServerReminderLedger(defaults: defaults, scope: scope)
+        let pending = await center.pendingIDs()
+        let recorded = ledger.load()
+        for id in pending where scope.owns(id) {
+            let matches: Bool
+            if let engineKind = LioReminderPlanner.engineKind(of: id, scope: scope) {
+                matches = engineKind == kind
+            } else {
+                matches = kind == .bookingRelease && (recorded[id] != nil || LioAttractionReminderItem(id: id)?.rule != nil)
+            }
+            guard matches else { continue }
+            guard sessionIsCurrent() else { return }
+            await center.remove(id)
+        }
+        guard sessionIsCurrent() else { return }
+        ledger.save(recorded.filter { LioServerReminderPlanner.kind(of: $0.key, scope: scope) != kind })
+    }
+
     func apply(options: LioReminderOptions, profile: LioTravelProfile, rules: LioArrivalRules?, now: Date,
                language: LioLanguage) async throws -> Outcome {
         try await apply(settings: LioReminderSettings(options), profile: profile, rules: rules, now: now, language: language)
@@ -255,20 +289,29 @@ struct LioReminderSync: Sendable {
     /// yet, offline, busy) leaves what the last read set, as long as its kind is still on, and adds nothing. An
     /// identifier that is waiting but not in the ledger is the traveler's own (A-1 review 2): never recorded, never
     /// removed by a read.
+    @MainActor
     func apply(settings: LioReminderSettings, profile: LioTravelProfile, rules: LioArrivalRules?, now: Date,
-               language: LioLanguage, server: LioServerReminderInput = .keep) async throws -> Outcome {
+               language: LioLanguage, server: LioServerReminderInput = .keep,
+               requestedLastService: String? = nil, isCurrent: @escaping @MainActor () -> Bool = { true }) async throws -> Outcome {
+        try await LioReminderSyncLine.apply {
+            try await applyInLine(settings: settings, profile: profile, rules: rules, now: now, language: language,
+                                  server: server, requestedLastService: requestedLastService, isCurrent: isCurrent)
+        }
+    }
+
+    @MainActor
+    private func applyInLine(settings: LioReminderSettings, profile: LioTravelProfile, rules: LioArrivalRules?, now: Date,
+                             language: LioLanguage, server: LioServerReminderInput, requestedLastService: String?,
+                             isCurrent: @MainActor () -> Bool) async throws -> Outcome {
         let pending = await center.pendingIDs()
+        guard isCurrent() else { throw CancellationError() }
         let ledger = LioServerReminderLedger(defaults: defaults, scope: scope)
         let recorded = ledger.load().filter { pending.contains($0.key) }
-        let booking = pending.compactMap(LioAttractionReminderItem.init(id:)).filter {
-            !LioReminderPlanner.owns($0.id, scope: scope) && ($0.account == scope.segment || $0.account == nil)
-                && $0.rule != nil && recorded[$0.id] == nil
-        }
-        if settings.level(.bookingRelease) == .off {
-            for item in booking where item.account == scope.segment { await center.remove(item.id) }
-        }
-        let handSet = settings.level(.bookingRelease) == .off ? booking.filter { $0.account == nil }.count : booking.count
-        var held: [LioReminderKind: Int] = handSet > 0 ? [.bookingRelease: handSet] : [:]
+        // Other accounts and unrelated requests consume space but are never removed by this sync.
+        let unmanaged = pending.filter { !LioReminderPlanner.owns($0, scope: scope) && recorded[$0] == nil }
+        let mutedBookings = settings.level(.bookingRelease) == .off
+            ? LioReminderBudget.bookingIDs(in: unmanaged).filter(scope.owns) : []
+        var (held, otherPending) = LioReminderBudget.occupied(by: unmanaged.subtracting(mutedBookings))
 
         var fromServer: [(LioReminderKind, LioAttractionReminder.Request)] = []
         var keys: [String: String] = [:]
@@ -277,16 +320,40 @@ struct LioReminderSync: Sendable {
         case .records(let triggers):
             let choices = LioReminderCardChoices(defaults: defaults, scope: scope)
             choices.dropPast(before: LioAttractionReminder.dayKey(now))
-            for planned in LioServerReminderPlanner.requests(triggers, settings: settings, remind: choices.remind, now: now,
+            // A tap authorizes this attempt. Only a pending, recorded last service carries that choice
+            // forward, so denial, cancellation and turning the kind off cannot silently re-arm it.
+            var remind = choices.remind.filter { $0.hasPrefix(LioReminderKind.closedDay.key + ":") }
+            for (id, key) in recorded where LioServerReminderPlanner.kind(of: id, scope: scope) == .lastService {
+                remind.insert(key)
+            }
+            // A second tap on another line must not evict a still-valid choice for that day.
+            // The planner keeps the first eligible service per day, so offer the new choice last.
+            var candidates = triggers
+            if let requestedLastService, remind.insert(requestedLastService).inserted,
+               let index = candidates.firstIndex(where: { $0.dedupeKey == requestedLastService }) {
+                let requested = candidates.remove(at: index)
+                candidates.append(requested)
+            }
+            for planned in LioServerReminderPlanner.requests(candidates, settings: settings, remind: remind, now: now,
                                                              language: language, scope: scope)
             where !(pending.contains(planned.request.id) && recorded[planned.request.id] == nil) {
+                // A pre-#1922 reminder belongs to no identifiable account. Leave it in place and
+                // do not create a second notification for the same sight and day.
+                if planned.kind == .bookingRelease, let item = LioAttractionReminderItem(id: planned.request.id),
+                   pending.contains(item.legacyID) { continue }
+                // A last service always fires at 16:00. Keep an existing choice without adding it again.
+                if planned.kind == .lastService, recorded[planned.request.id] == planned.dedupeKey {
+                    kept.insert(planned.request.id)
+                    held[.lastService, default: 0] += 1
+                    continue
+                }
                 fromServer.append((planned.kind, planned.request))
                 keys[planned.request.id] = planned.dedupeKey
             }
         case .keep:
             for id in recorded.keys {
                 let kind = LioServerReminderPlanner.kind(of: id, scope: scope)
-                let on = kind == .closedDay ? settings.level(.closedDay) != .off : settings.notifies(.bookingRelease)
+                let on = kind == .bookingRelease ? settings.notifies(kind) : settings.level(kind) != .off
                 guard on else { continue }
                 kept.insert(id)
                 held[kind, default: 0] += 1
@@ -296,15 +363,43 @@ struct LioReminderSync: Sendable {
         let wanted = LioReminderBudget.allocate(
             LioReminderPlanner.requests(settings: settings, profile: profile, rules: rules, now: now, language: language,
                                         scope: scope) + fromServer,
-            held: held)
-        if !wanted.isEmpty {
-            guard await center.requestAuthorization() else { return .notAllowed }
-        }
+            held: held, otherPending: otherPending)
         let ids = Set(wanted.map(\.id)).union(kept)
-        for id in pending where (LioReminderPlanner.owns(id, scope: scope) || recorded[id] != nil) && !ids.contains(id) {
-            await center.remove(id)
+        // Remove obsolete requests before asking to add anything. A denial must not leave
+        // a muted kind pending, or leave the ledger pointing at cancelled requests.
+        let cancelled = pending.subtracting(ids).filter {
+            LioReminderPlanner.owns($0, scope: scope) || recorded[$0] != nil || mutedBookings.contains($0)
         }
-        for request in wanted { try await center.add(request) }
+        for id in cancelled {
+            await center.remove(id)
+            guard isCurrent() else { throw CancellationError() }
+        }
+        if !cancelled.isEmpty { ledger.save(recorded.filter { !cancelled.contains($0.key) }) }
+        let authorized = wanted.isEmpty ? true : await center.requestAuthorization()
+        guard isCurrent() else { throw CancellationError() }
+        guard authorized else { return .notAllowed }
+        // add also replaces existing requests. A failed tap cannot undo another card's previous choice.
+        let notifications = center as? any LioReminderNotifications
+        let delivered = wanted.isEmpty ? [] : await notifications?.deliveredIDs() ?? []
+        guard isCurrent() else { throw CancellationError() }
+        var submitted = [String]()
+        do {
+            for request in wanted {
+                submitted.append(request.id)
+                try await center.add(request)
+                guard isCurrent() else { throw CancellationError() }
+            }
+        } catch {
+            // A sign-out purge may have completed during add, even for an ID that used to be pending.
+            // Otherwise undo only new requests, including partial success before a later add failed.
+            let rollback = sessionIsCurrent() ? submitted.filter { !pending.contains($0) } : submitted
+            for id in rollback { await center.remove(id) }
+            let shown = sessionIsCurrent() ? rollback.filter { !delivered.contains($0) } : rollback
+            if !shown.isEmpty { notifications?.removeDelivered(shown) }
+            let remaining = await center.pendingIDs()
+            if sessionIsCurrent() { ledger.save(ledger.load().filter { remaining.contains($0.key) }) }
+            throw error
+        }
         var next = recorded.filter { kept.contains($0.key) }
         for request in wanted { if let key = keys[request.id] { next[request.id] = key } }
         ledger.save(next)
@@ -351,3 +446,11 @@ struct LioReminderOptionsStore {
         }
     }
 }
+
+#if canImport(UserNotifications)
+extension LioSystemReminderCenter: LioReminderNotifications {
+    func deliveredIDs() async -> Set<String> { await LioSystemReminderNotifications().deliveredIDs() }
+    func removePending(_ ids: [String]) { LioSystemReminderNotifications().removePending(ids) }
+    func removeDelivered(_ ids: [String]) { LioSystemReminderNotifications().removeDelivered(ids) }
+}
+#endif

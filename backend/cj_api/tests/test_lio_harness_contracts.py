@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import unittest
+from unittest.mock import patch
 
 from cj_api.lio_harness import contracts, intents
 
@@ -68,6 +69,15 @@ class Table(unittest.TestCase):
     def test_every_intent_contract_has_a_traveler_cell(self):
         for intent in intents.INTENTS:
             self.assertIsNotNone(contracts.cell(intent.contract), intent.key)
+
+    def test_intent_validation_requires_the_traveler_cell_even_when_elements_remain(self):
+        with patch.dict(contracts.CONTRACTS):
+            plain = contracts.CONTRACTS.pop('plain')
+            with self.assertRaisesRegex(ValueError, 'intent row: general'):
+                intents.validate((intents.GENERAL,))
+            contracts.CONTRACTS['plain'] = {'staff': plain['staff']}
+            with self.assertRaisesRegex(ValueError, 'intent row: general'):
+                intents.validate((intents.GENERAL,))
 
     def test_the_traveler_cells_match_the_one_dimensional_table(self):
         # intents.CONTRACTS is the table M checks against today; the traveler column keeps every element name.

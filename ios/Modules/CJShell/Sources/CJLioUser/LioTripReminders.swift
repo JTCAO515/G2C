@@ -39,6 +39,35 @@ extension LioReminderTrigger {
         self.init(kind: kind, tripID: subject["trip_id"] as? String, itemID: subject["item_id"] as? String, key: key,
                   day: day, variant: variant, fireAt: fire, expiresAt: expires, level: record["level"] as? String ?? "",
                   facts: facts, sources: sources, proposal: actions)
+        if reminderKind == .lastService, !validLastService { return nil }
+    }
+
+    /// A-3: a late trip without timetable data is a warning only. Never take a supplied fire time or
+    /// "set_reminder" as evidence of a verified service.
+    private var validLastService: Bool {
+        let calendar = LioAttractionBookingRule.calendar
+        guard let visit = LioTripDay(day), facts["day"] == .text(day),
+              case .text(let departure)? = facts["planned_departure"],
+              proposal.allSatisfy({ ["review_change", "dismiss", "mute_kind", "set_reminder"].contains($0) })
+        else { return false }
+        let planned = LioReminderTrigger.instantText(expiresAt)
+        let date = LioTripDay(date: expiresAt, timeZone: calendar.timeZone)
+        guard departure == String(planned.dropFirst(11).prefix(5)),
+              date == visit || (date == visit.adding(days: 1) && departure < "04:00") else { return false }
+        if variant == "unverified" {
+            return facts["last_departure"] == nil && fireAt == nil && !offersReminder
+        }
+        guard variant == nil, !sources.isEmpty, lastServiceTime != nil else { return false }
+        guard let fireAt else { return !offersReminder }
+        return offersReminder && fireAt < expiresAt && fireAt == Self.time("\(day)T16:00:00+08:00")
+    }
+
+    /// The timetable's post-midnight services belong to the next calendar date (A-3).
+    var lastServiceTime: Date? {
+        guard case .text(let clock)? = facts["last_departure"], let visit = LioTripDay(day),
+              clock.wholeMatch(of: /([01][0-9]|2[0-3]):[0-5][0-9]/) != nil else { return nil }
+        let date = clock < "04:00" ? visit.adding(days: 1) : visit
+        return Self.time("\(date)T\(clock):00+08:00")
     }
 
     static func time(_ text: String) -> Date? {
