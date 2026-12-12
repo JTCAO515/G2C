@@ -41,7 +41,7 @@ from .journey import (OPS_CONFIRMED_BASIS, OPS_USER_BASIS, UNDO_BASIS, Wish, dif
                       prompt_lines, trip_id_for)
 from .structured import FieldRejected, SourceRejected, _text
 from . import structured_v4
-from .trip_ops import MAX_OPS, OpRejected, apply_ops, create_document
+from .trip_ops import DOCUMENT_OPS, MAX_OPS, OpRejected, apply_ops, create_document
 from cj_needs.domain import Command as NeedsCommand, Conflict as NeedsConflict, InvalidInput as NeedsInvalid, \
     validate_fields
 from cj_needs.postgres import apply_on_cursor
@@ -58,6 +58,9 @@ WISH_ARGS = {
     'wish_remove': ({'op', 'wish'}, set()),
     'wish_to_day': ({'op', 'wish', 'day'}, {'after_item', 'start', 'end'}),
 }
+# The ops Lio's propose takes (edit_trip). The NEEDS fixed items (fixed_item_upsert / fixed_item_remove) are App-only
+# until they have model handles: the model cannot see their ids, so a change would add a second item (#2827).
+LIO_OPS = frozenset(DOCUMENT_OPS | set(WISH_ARGS) | {'set_fact', 'create_trip'})
 NEEDS_RECORD_LIMIT = 131072   # cj_needs.postgres.apply_on_cursor's cumulative record bound
 CREATE = 'create_trip'
 LIFETIME_SECONDS = 300
@@ -237,7 +240,7 @@ class JourneyOps:
     """Operation writes for one Trip scope; ``store`` is the :class:`cj_trip.journey.JourneyStore`."""
 
     def __init__(self, store, *, key, verify_place=None, lifetime_seconds=LIFETIME_SECONDS, needs_scope=None,
-                 plan_facts=None):
+                 lio_ops=LIO_OPS, plan_facts=None):
         if type(key) is not bytes or len(key) < 32:
             raise ValueError('dedicated confirmation key required')
         if type(lifetime_seconds) is not int or not 1 <= lifetime_seconds <= 600:
@@ -250,6 +253,11 @@ class JourneyOps:
         if needs_scope is not None and (type(needs_scope) is not str or not needs_scope):
             raise ValueError('NEEDS scope string required')
         self.needs_scope = needs_scope
+        # The ops :meth:`propose` takes (#2827). The default leaves out the NEEDS fixed items, which have no model
+        # handles yet; the engine still plans them (the App's apply, and a caller that passes them explicitly).
+        if not isinstance(lio_ops, frozenset) or not lio_ops <= LIO_OPS | FACT_OPS:
+            raise ValueError('Lio ops must be a subset of the journey ops')
+        self.lio_ops = lio_ops
         # F5-b: ``(topic, subject) -> FactValues | None`` for the feasibility check (F-1 cards, wired by the
         # caller); None: every fact-based check of a proposal is "not verified".
         self.plan_facts = plan_facts
@@ -294,6 +302,10 @@ class JourneyOps:
         gives ``stale``. Omitted: the current snapshot. A retry of the same action id is checked first and
         resolved the same way (omitted: on the snapshot at the time the proposal was stored).
 
+        Only the ops in ``lio_ops`` are taken (#2827): any other (the NEEDS fixed items by default) is refused as
+        ``invalid`` at its index before anything else is read, so the same id with such an op is ``invalid`` even
+        if a proposal was stored under it, and ``invalid`` comes before ``journey`` or ``id_reused``.
+
         ``action_id``: the caller's own idempotency id (``trip-ops-`` and up to 119 of ``A-Za-z0-9_.:-``), e.g.
         the new chain's write key; omitted: ``trip-ops-<run_id>-<n>``. ``run_id`` is still recorded.
         """
@@ -303,6 +315,9 @@ class JourneyOps:
             raise ValueError('Lio action ids start with trip-ops-')
         if type(n) is not int or n < 1 or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,100}', str(run_id)):
             raise ValueError('run id and a positive call number required')
+        for index, op in enumerate(ops if type(ops) is list else ()):   # #2827: only the ops the tool offers
+            if type(op) is dict and type(op.get('op')) is str and op['op'] not in self.lio_ops:
+                return self._not_saved(action_id, Refused('invalid', index, f"{op['op']} is not a Lio op"))
         with self.repository.transaction() as cur:
             cur.execute('SELECT proposal_id,ops_sha256,diff,journey_id,created_at,trip_id,base_version '
                         'FROM cj_trip_ops_proposal WHERE scope=%s AND lio_action_id=%s', (self.scope, action_id))
