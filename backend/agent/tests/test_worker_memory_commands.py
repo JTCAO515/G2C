@@ -99,6 +99,18 @@ def test_list_is_answered_from_the_guarded_items_without_the_model():
     assert '花生' not in state.text
 
 
+def test_payment_followup_only_lists_preferences_for_an_explicit_memory_query():
+    earlier = ('我刚才买票一直显示支付失败。',)
+    answer = '支付时显示了什么提示？'
+    for question in ('你知道我什么情况吗？', '你知道我啥情况？'):
+        status, state, tools, _, _ = run(question, ON, earlier=earlier, answer=answer)
+        assert status == 'completed' and tools.inputs is not None and state.text == answer
+
+    status, state, tools, extraction, _ = run('你记得我哪些情况？', ON, earlier=earlier)
+    assert status == 'completed' and tools.inputs is None and extraction.calls == []
+    assert state.text == '我目前保存了这些偏好：\n- 慢节奏的旅行\n- Museums\n可以在「记忆」页查看和修改。'
+
+
 def test_list_says_nothing_saved_memory_off_or_unreadable():
     _, state, _, _, _ = run('What do you remember about me?', ON, run=Run(('我对花生过敏',)), locale='en')
     assert state.text == REPLIES[('list', 'empty')]['en']
@@ -107,6 +119,17 @@ def test_list_says_nothing_saved_memory_off_or_unreadable():
     assert state.text == REPLIES[('list', 'not_granted')]['zh']
     _, state, _, _, _ = run('你记得我什么', consent, extraction=Extraction(granted=None))
     assert state.text == REPLIES[('list', 'unreadable')]['zh']
+
+
+@pytest.mark.parametrize('granted, outcome', [(False, 'not_granted'), (None, 'unreadable')])
+def test_p5_without_confirmed_consent_does_not_read_or_claim_saved_items(granted, outcome):
+    consent = dict(ON, CJ_LIO_MEMORY_CONSENT_REQUIRED='1')
+    memory = Run()
+    with patch.object(memory, 'messages', wraps=memory.messages) as read:
+        status, state, tools, extraction, _ = run('你记得我哪些情况？', consent, extraction=Extraction(granted=granted), run=memory)
+    read.assert_not_called()
+    assert status == 'completed' and tools.inputs is None and extraction.calls == []
+    assert state.text == REPLIES[('list', outcome)]['zh']
 
 
 def test_remember_says_what_the_extraction_really_came_to_and_publishes_after_completion():
