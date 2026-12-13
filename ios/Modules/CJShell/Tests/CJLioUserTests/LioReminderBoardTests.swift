@@ -2549,3 +2549,278 @@ extension LioReminderBoardTests {
         #expect(center.inner.pending == [id] && board.outcome(for: card, scope: scope) == .set)
     }
 }
+
+extension LioReminderBoardTests {
+    @Test(arguments: ["card", "settings", "late-reply"])
+    func closedDayMuteRequiresAnotherTapAfterTheNextServerRead(_ source: String) async throws {
+        let suite = "g2c.closed-day-mute.\(UUID().uuidString)"
+        let store = try #require(UserDefaults(suiteName: suite))
+        defer { store.removePersistentDomain(forName: suite) }
+        let center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let settings = LioReminderSettingsStore(defaults: store, scope: scope)
+        let choices = LioReminderCardChoices(defaults: store, scope: scope)
+        let ledger = LioServerReminderLedger(defaults: store, scope: scope)
+        let sync = LioReminderSync(center: center, scope: scope, defaults: store)
+        exchanges.body = reply([closed])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        let id = try #require(LioServerReminderPlanner.identifier(card, scope: scope))
+        try #require(await board.remind(card, scope: scope, language: .english, now: now) == .set)
+        try #require(choices.remind == [card.dedupeKey] && ledger.load()[id] == card.dedupeKey)
+        let prompt = try #require(await board.requestMute(card, scope: scope, now: now))
+        try #require(prompt.count == 1 && center.inner.pending == [id])
+        let next = now.addingTimeInterval(1860)
+        var writes = 0, prompts = 0
+        center.duringAdd = { _ in writes += 1 }
+        center.duringAuthorization = { prompts += 1 }
+        func turnOffAndReopen() async throws {
+            if source == "settings" {
+                settings.edit { $0.set(.closedDay, .off) }
+                _ = try await sync.apply(settings: settings.load(), profile: profile(), rules: nil, now: now, language: .english)
+            } else {
+                let answer = await board.requestMute(card, scope: scope, confirming: prompt, now: now)
+                #expect(answer == nil)
+            }
+            #expect(settings.load().level(.closedDay) == .off && board.cards(scope: scope, now: now).isEmpty)
+            #expect(center.inner.pending.isEmpty && ledger.load().isEmpty)
+            #expect(choices.remind.isEmpty)
+            settings.edit { $0.set(.closedDay, .inApp) }
+            _ = try await sync.apply(settings: settings.load(), profile: profile(), rules: nil, now: now, language: .english)
+        }
+        if source == "late-reply" {
+            let late = LioTripReminderClient(baseURL: URL(string: "https://example.invalid")!,
+                                            isCurrent: { true }, bearer: { "fixture" }) { request in
+                exchanges.requests.append(request)
+                try await turnOffAndReopen()
+                return (exchanges.body, HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+            }
+            await board.refresh(client: late, scope: scope, profile: profile(), language: .english, now: next, rules: nil)
+        } else {
+            try await turnOffAndReopen()
+            await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: next, rules: nil)
+        }
+        #expect(exchanges.requests.count == 2 && exchanges.requests.last?.url?.query?.contains("closed_day") == true)
+        #expect(board.cards(scope: scope, now: next) == [card] && board.outcome(for: card, scope: scope) == nil)
+        #expect(writes == 0 && prompts == 0)
+        #expect(center.inner.pending.isEmpty && ledger.load().isEmpty && choices.remind.isEmpty)
+        #expect(await board.remind(card, scope: scope, language: .english, now: next) == .set)
+        #expect(center.inner.pending == [id] && ledger.load() == [id: card.dedupeKey])
+        #expect(choices.remind == [card.dedupeKey] && writes == 1 && prompts == 1)
+    }
+}
+
+extension LioReminderBoardTests {
+    @Test(arguments: [false, true])
+    func onlyTheEditedAccountsClosedDayChoicesAreRevoked(reopenFromOlderBuild: Bool) async throws {
+        let suite = "g2c.closed-day-choices.\(UUID().uuidString)"
+        let store = try #require(UserDefaults(suiteName: suite))
+        defer { store.removePersistentDomain(forName: suite) }
+        let settings = LioReminderSettingsStore(defaults: store, scope: scope)
+        let other = LioAttractionReminderScope(account: "B")
+        let choices = LioReminderCardChoices(defaults: store, scope: scope)
+        let otherChoices = LioReminderCardChoices(defaults: store, scope: other)
+        let closedKeys = ["closed_day:beijing.palace-museum:2026-12-15", "closed_day:beijing.palace-museum:2026-12-22"]
+        let unrelated = "last_service:line:2026-12-15"
+        for saved in [choices, otherChoices] {
+            for key in closedKeys + [unrelated] { saved.chooseReminder(key) }
+            saved.dismiss(closedKeys[1])
+            saved.dismiss(unrelated)
+        }
+        let original = choices.remind
+        let dismissed = choices.dismissed
+        settings.edit { $0.set(.weatherAlert, .off) }
+        settings.edit { $0.set(.closedDay, .inAppAndNotify) }
+        #expect(choices.remind == original && choices.dismissed == dismissed)
+        if reopenFromOlderBuild {
+            // The old build saved Off and removed pending notifications but left the choices behind.
+            settings.save(.init(levels: [.closedDay: .off]))
+        } else {
+            settings.edit { $0.set(.closedDay, .off) }
+            #expect(choices.remind == [unrelated])
+        }
+        let cold = try #require(UserDefaults(suiteName: suite))
+        LioReminderSettingsStore(defaults: cold, scope: scope).edit { $0.set(.closedDay, .inApp) }
+        let reopened = LioReminderCardChoices(defaults: cold, scope: scope)
+        #expect(reopened.remind == [unrelated] && reopened.dismissed == dismissed)
+        #expect(otherChoices.remind == original && otherChoices.dismissed == dismissed)
+    }
+
+    @Test(arguments: ["pending", "authorization", "add"])
+    func anInterruptedClosedDayTapCannotRestoreTheChoiceAfterReopening(_ phase: String) async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let settings = LioReminderSettingsStore(defaults: store, scope: scope)
+        let choices = LioReminderCardChoices(defaults: store, scope: scope)
+        let ledger = LioServerReminderLedger(defaults: store, scope: scope)
+        exchanges.body = reply([closed])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        let other = LioAttractionReminderScope(account: "B")
+        let foreign = try #require(LioServerReminderPlanner.identifier(card, scope: other))
+        let manual = scope.prefix + "beijing.palace-museum.2026-12-19"
+        for id in [foreign, manual] { try await center.inner.add(.init(id: id, fire: now, title: "", body: "")) }
+        var changes = 0
+        func reopen() {
+            changes += 1
+            settings.edit { $0.set(.closedDay, .off) }
+            settings.edit { $0.set(.closedDay, .inApp) }
+        }
+        switch phase {
+        case "pending": center.afterSnapshot = { reopen() }
+        case "authorization": center.duringAuthorization = { reopen() }
+        default: center.duringAdd = { _ in reopen() }
+        }
+        let result = await board.remind(card, scope: scope, language: .english, now: now)
+        center.afterSnapshot = nil
+        center.duringAuthorization = nil
+        center.duringAdd = nil
+        #expect(result != .set && changes == 1 && choices.remind.isEmpty)
+        center.duringAuthorization = { Issue.record("A withdrawn choice must not request authorization") }
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english,
+                            now: now.addingTimeInterval(1860), rules: nil)
+        #expect(choices.remind.isEmpty && ledger.load().isEmpty)
+        #expect(center.inner.pending == [foreign, manual])
+    }
+}
+
+extension LioReminderBoardTests {
+    /// Hold the shared line until both edits have committed. Match the settings page's
+    /// task chain and read the latest level inside the line, without timers or a real device.
+    @Test(arguments: ["rapid", "no-revoke", "other-kind", "other-account", "completed", "no-proof"])
+    func queuedSettingsOnlyWithdrawRevokedClosedDaysEvenOffline(_ mode: String) async throws {
+        let suite = "g2c.closed-day-queue.\(UUID().uuidString)"
+        let store = try #require(UserDefaults(suiteName: suite))
+        defer { store.removePersistentDomain(forName: suite) }
+        let center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let settings = LioReminderSettingsStore(defaults: store, scope: scope)
+        let choices = LioReminderCardChoices(defaults: store, scope: scope)
+        let ledger = LioServerReminderLedger(defaults: store, scope: scope)
+        let b = LioAttractionReminderScope(account: "B")
+        let bSettings = LioReminderSettingsStore(defaults: store, scope: b)
+        let bLedger = LioServerReminderLedger(defaults: store, scope: b)
+        let bChoices = LioReminderCardChoices(defaults: store, scope: b)
+        let target = mode == "other-account" ? b : scope
+        let kind: LioReminderKind = mode == "other-kind" ? .weatherAlert : .closedDay
+        let targetStore = LioReminderSettingsStore(defaults: store, scope: target)
+        let sync = LioReminderSync(center: center, scope: target, defaults: store)
+        exchanges.body = reply([closed])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        let id = try #require(LioServerReminderPlanner.identifier(card, scope: scope))
+        let foreign = try #require(LioServerReminderPlanner.identifier(card, scope: b))
+        let manual = scope.prefix + "beijing.palace-museum.2026-12-19"
+        try #require(await board.remind(card, scope: scope, language: .english, now: now) == .set)
+        bChoices.chooseReminder(card.dedupeKey)
+        _ = try await LioReminderSync(center: center, scope: b, defaults: store)
+            .apply(settings: bSettings.load(), profile: profile(), rules: nil, now: now,
+                   language: .english, server: .records([card]))
+        try await center.inner.add(.init(id: manual, fire: now, title: "", body: ""))
+        if mode == "no-proof" { choices.clear() }
+        let readKey = "closed_day:beijing.palace-museum:2026-12-22"
+        choices.dismiss(readKey)
+        try #require(center.inner.pending == [id, foreign, manual])
+        try #require(ledger.load() == [id: card.dedupeKey] && bLedger.load() == [foreign: card.dedupeKey])
+        var removed = [String](), added = [String](), auth = 0, offlineReads = 0
+        var readLevels = [LioReminderLevel]()
+        center.duringRemove = { removed.append($0) }
+        center.duringAdd = { added.append($0) }
+        center.duringAuthorization = { auth += 1 }
+
+        let entered = AsyncStream<Void>.makeStream()
+        let release = AsyncStream<Void>.makeStream()
+        let firstStarted = AsyncStream<Void>.makeStream()
+        let barrier = Task { @MainActor in
+            await LioReminderSyncLine.run {
+                entered.continuation.finish()
+                for await _ in release.stream {}
+            }
+        }
+        for await _ in entered.stream {}
+        var previous: Task<Void, any Error>?
+        func editPage(_ level: LioReminderLevel) {
+            let preceding = previous
+            let work = sync.editingSettings { $0.set(kind, level) }
+            previous = Task { @MainActor in
+                try await preceding?.value
+                firstStarted.continuation.finish()
+                try await LioReminderSyncLine.apply {
+                    let current = targetStore.load()
+                    readLevels.append(current.level(kind))
+                    _ = try await work.apply(settings: current, profile: self.profile(), rules: nil,
+                                             now: self.now, language: .english)
+                }
+            }
+        }
+        editPage(["no-revoke", "no-proof"].contains(mode) ? .inAppAndNotify : .off)
+        for await _ in firstStarted.stream {}
+        #expect(readLevels.isEmpty && removed.isEmpty && added.isEmpty)
+        if mode == "completed" {
+            release.continuation.finish()
+            try await previous?.value
+            try #require(!center.inner.pending.contains(id) && ledger.load().isEmpty)
+            editPage(.inApp)
+        } else {
+            editPage(.inApp)
+            #expect(readLevels.isEmpty && removed.isEmpty && added.isEmpty)
+            release.continuation.finish()
+        }
+        await barrier.value
+        try await previous?.value
+        let expectA = !["rapid", "completed"].contains(mode)
+        let expectB = mode != "other-account"
+        let expected: Set<String> = Set([manual] + (expectA ? [id] : []) + (expectB ? [foreign] : []))
+        let expectedRemovals = [id, foreign].filter { !expected.contains($0) }
+        #expect(readLevels == (mode == "completed" ? [.off, .inApp] : [.inApp, .inApp]))
+        #expect(settings.load().level(.closedDay) == .inApp)
+        let beforeOffline = center.inner.pending
+        let ledgerBefore = ledger.load()
+        let bLedgerBefore = bLedger.load()
+        #expect(beforeOffline == expected)
+        #expect(ledgerBefore.isEmpty == !expectA && bLedgerBefore.isEmpty == !expectB)
+        let offline = LioTripReminderClient(baseURL: URL(string: "https://example.invalid")!,
+                                            isCurrent: { true }, bearer: { "fixture" }) { _ in
+            offlineReads += 1
+            throw URLError(.notConnectedToInternet)
+        }
+        let refreshAt = now.addingTimeInterval(1860)
+        await board.refresh(client: offline, scope: scope, profile: profile(), language: .english, now: refreshAt, rules: nil)
+        #expect(offlineReads == 1 && center.inner.pending == expected)
+        #expect(ledger.load() == ledgerBefore && bLedger.load() == bLedgerBefore)
+        #expect(removed == expectedRemovals && added.isEmpty && auth == 0)
+        #expect(choices.dismissed == [readKey])
+        #expect(choices.remind.contains(card.dedupeKey) == (expectA && mode != "no-proof"))
+        #expect(bChoices.remind.contains(card.dedupeKey) == expectB)
+        if mode == "rapid" || mode == "completed" {
+            #expect(await board.remind(card, scope: scope, language: .english, now: refreshAt) == .set)
+            #expect(center.inner.pending == [id, foreign, manual] && ledger.load() == [id: card.dedupeKey])
+            #expect(choices.remind == [card.dedupeKey] && added == [id] && auth == 1)
+        }
+    }
+
+    @Test func queuedClosedDayWithdrawalPreservesANewerExplicitTap() async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let settings = LioReminderSettingsStore(defaults: store, scope: scope)
+        let choices = LioReminderCardChoices(defaults: store, scope: scope)
+        let ledger = LioServerReminderLedger(defaults: store, scope: scope)
+        let board = LioReminderBoard(defaults: store, center: center)
+        let sync = LioReminderSync(center: center, scope: scope, defaults: store)
+        exchanges.body = reply([closed])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        let id = try #require(LioServerReminderPlanner.identifier(card, scope: scope))
+        try #require(await board.remind(card, scope: scope, language: .english, now: now) == .set)
+        let first = sync.editingSettings { $0.set(.closedDay, .off) }
+        let second = sync.editingSettings { $0.set(.closedDay, .inApp) }
+        try #require(choices.remind.isEmpty && center.inner.pending == [id])
+        try #require(await board.remind(card, scope: scope, language: .english, now: now) == .set)
+        var removals = 0
+        center.duringRemove = { _ in removals += 1 }
+        for work in [first, second] {
+            _ = try await work.apply(settings: settings.load(), profile: profile(), rules: nil, now: now, language: .english)
+        }
+        #expect(removals == 0 && center.inner.pending == [id])
+        #expect(choices.remind == [card.dedupeKey] && ledger.load() == [id: card.dedupeKey])
+    }
+}

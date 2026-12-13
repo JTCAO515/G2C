@@ -376,6 +376,19 @@ struct LioReminderSync: Sendable {
     /// Where the server-set notifications' ledger and the cards' choices are kept (A-1 §4).
     nonisolated(unsafe) var defaults: UserDefaults = .standard
 
+    // A settings edit can wait behind another sync until the level is already back on.
+    // Carry only the choices that this edit actually revoked, never a stale settings snapshot.
+    private(set) var revokedClosedDays: Set<String> = []
+
+    @MainActor func editingSettings(_ change: (inout LioReminderSettings) -> Void) -> Self {
+        let choices = LioReminderCardChoices(defaults: defaults, scope: scope)
+        let before = choices.remind
+        LioReminderSettingsStore(defaults: defaults, scope: scope).edit(change)
+        var work = self
+        work.revokedClosedDays = before.subtracting(choices.remind)
+        return work
+    }
+
     /// Captured at the start of a board operation. A trip or card may change without ending this session.
     var sessionIsCurrent: @MainActor @Sendable () -> Bool = { true }
 
@@ -488,8 +501,12 @@ struct LioReminderSync: Sendable {
             }
         case .keep:
             let withdrawn = ledger.withdrawnBookings(in: missing)
-            for id in recorded.keys where !withdrawn.contains(id) {
+            // A newer explicit tap may have reclaimed the same ID before this work ran.
+            var revoked = revokedClosedDays
+            if !revoked.isEmpty { revoked.subtract(LioReminderCardChoices(defaults: defaults, scope: scope).remind) }
+            for (id, key) in recorded where !withdrawn.contains(id) {
                 let kind = LioServerReminderPlanner.kind(of: id, scope: scope)
+                if kind == .closedDay && revoked.contains(key) { continue }
                 let on = kind == .bookingRelease ? settings.notifies(kind) : settings.level(kind) != .off
                 guard on else { continue }
                 kept.insert(id)

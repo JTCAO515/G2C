@@ -158,6 +158,11 @@ struct LioReminderSettingsStore: Observable {
         let previous = load()
         var settings = previous
         change(&settings)
+        // Revoke at the user's decision, before queued syncs run. Older builds could
+        // leave choices behind while Off, so reopening must also start without them.
+        if (previous.level(.closedDay) == .off) != (settings.level(.closedDay) == .off) {
+            LioReminderCardChoices(defaults: defaults, scope: scope).revokeClosedDayReminders()
+        }
         save(settings)
         for kind in LioReminderBoard.cardKinds where previous.level(kind) != settings.level(kind) {
             LioReminderBoard.levelChanged(kind, muted: settings.level(kind) == .off, in: self)

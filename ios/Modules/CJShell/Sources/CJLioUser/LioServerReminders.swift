@@ -84,8 +84,8 @@ struct LioServerReminderLedger {
 
 /// What the traveler did on the reminder cards, per account: the closed-day records they asked to be reminded of
 /// (`set_reminder`) and the ones they put away (`dismiss`), by `dedupe_key`. A key of a day that has passed is
-/// dropped at the next sync; a key the latest read does not carry stays (the kind may be off for now, or the server's
-/// switch off), so turning it back on keeps what the traveler chose.
+/// dropped at the next sync. A missing record or a temporary server setting does not revoke
+/// a choice. Turning closed-day reminders off explicitly does.
 struct LioReminderCardChoices {
     let defaults: UserDefaults
     let scope: LioAttractionReminderScope
@@ -109,6 +109,14 @@ struct LioReminderCardChoices {
 
     func chooseReminder(_ dedupeKey: String) { write(remind: remind.union([dedupeKey]), dismissed: dismissed) }
     func dismiss(_ dedupeKey: String) { write(remind: remind, dismissed: dismissed.union([dedupeKey])) }
+
+    /// A later server response can offer the card again, but cannot authorize a new notification.
+    func revokeClosedDayReminders() {
+        let chosen = remind
+        let kept = chosen.filter { !$0.hasPrefix(LioReminderKind.closedDay.key + ":") }
+        guard kept.count != chosen.count else { return }
+        write(remind: kept, dismissed: dismissed)
+    }
 
     /// Drops the keys of days before `today` (`yyyy-MM-dd`, the third part of a `dedupe_key`).
     func dropPast(before today: String) {
