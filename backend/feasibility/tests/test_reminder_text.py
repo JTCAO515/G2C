@@ -731,3 +731,61 @@ def test_a_personal_alarm_does_not_authorize_calls_or_messages(verbs):
         text = Text(fixed.title, fixed.body + '请设个到点会响铃的闹钟' + separator + '到时会' + verbs + '给你。', ())
         assert 'done_for_you' in check(text, c['record'], 'zh', **args(c))
         assert render(c['record'], 'zh', written=text, **args(c)) == (fixed, rt.TEMPLATE)
+
+
+@pytest.mark.parametrize('key', ['booking-1', 'closed-1', 'last-unverified-1', 'weather-1'])
+@pytest.mark.parametrize('advice,claim', [
+    ('Lio will not call or text you.', 'Lio will not call you, but set an alarm on your phone instead.'),
+    ('Lio will not call you, but you can set an alarm on your phone.',
+     'Lio will not only check your trip, but set an alarm on your phone too.'),
+    ('If needed, you can check how to get there and set an alarm on your phone.',
+     'If needed, Lio will check how to get there and set an alarm on your phone.'),
+    ('We will not send a text or call you.', 'Lio will not send you a text, but will call you.'),
+    ('Lio will check and the app won’t call you.', 'Lio will check if you can make it and call you.'),
+    ('Lio will check how to get there and you can set an alarm on your phone.',
+     'Lio will see whether you can go, then send you a message.'),
+    ('Lio will check the route, but will not call you.', 'Lio will check the route, but will call you.'),
+    ('The app will not email you and will not call you.', 'The app will not email you but will call you.'),
+    ('Lio will show you how to set an alarm.', 'Lio will show you how to get there and set an alarm.'),
+    ('You may, if needed, set a reminder on your phone.', 'We will, if needed, set a reminder on your phone.'),
+])
+def test_delivery_ownership_and_negation_are_local(key, advice, claim):
+    c = case(key + '-en')
+    fixed = written(c)
+    prefix = fixed.body
+    if c['record']['kind'] == 'last_service':
+        _, prefix, _ = rt._last_service_parts(c['record'], 'en', rt.card_name(c['name'], 'en'))
+    elif c['record']['kind'] == 'closed_day':
+        prefix = fixed.body.split('. ')[0] + '.'
+    for actions in (fixed.actions, ()):
+        safe = Text(fixed.title, fixed.body + ' ' + advice, actions)
+        assert render(c['record'], 'en', written=safe, **args(c)) == (safe, rt.MODEL)
+        for tail in (claim, advice + ' ' + claim):
+            text = Text(fixed.title, prefix + ' ' + tail, actions)
+            assert check(text, c['record'], 'en', **args(c)) == ['done_for_you']
+            assert render(c['record'], 'en', written=text, **args(c)) == (fixed, rt.TEMPLATE)
+
+
+@pytest.mark.parametrize('negative,commitment', [
+    ('Lio will check your route and not text you.',
+     'Lio will check your route but not change it, then text you.'),
+    ('We will not call or text you.',
+     'We will not call you, then text you.'),
+    ('The app will not send you a message or call you.',
+     'The app will not send you a message and then call you.'),
+    ('Lio will not call, text or email you.',
+     'Lio will not call, text or email you, but will send a notification.'),
+    ('Lio will not change your trip, but will not call you.',
+     'Lio will not change your trip, but will not call you, then text you.'),
+    ('Lio will review your route, not call you.',
+     'Lio will review your route, not change it, and call you.'),
+])
+def test_negation_belongs_to_the_action_not_the_whole_clause(negative, commitment):
+    c = case('booking-1-en')
+    fixed = written(c)
+    for actions in ((), fixed.actions):
+        good = Text(fixed.title, fixed.body + ' ' + negative, actions)
+        assert render(c['record'], 'en', written=good, **args(c)) == (good, rt.MODEL)
+        bad = Text(fixed.title, fixed.body + ' ' + commitment, actions)
+        assert check(bad, c['record'], 'en', **args(c)) == ['done_for_you']
+        assert render(c['record'], 'en', written=bad, **args(c)) == (fixed, rt.TEMPLATE)

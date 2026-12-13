@@ -94,14 +94,16 @@ _SELF_SETUP_ZH = re.compile(
     r'设(?:置|定)?(?:一?个)?(?:(?:到点|到时|定时|准时)?(?:会|自动)?响铃的)?(?:闹钟|闹铃|提醒)(?=$|[。！？!?，,；;\n])')
 # A comma alone does not turn a service's predicate into a traveler instruction.
 _SERVICE_EN = r'(?:i|we|lio|app|system|assistant)'
-_USER_EN = r'(?:please|you\s+(?:can|could|may|should))'
+_USER_EN = (r'(?:^|[.!?。！？,;、\n]|\b(?:but|and|then|yet)\b)\s*(?:(?:but|and|then|yet)\s+)?'
+            r'(?:please|you\s+(?:can|could|may|should))\b')
+# Only a short introductory clause, an imperative, or a traveler subject licenses "set ... on your phone".
+# Never consume another clause, and retain the lead for all other checks.
 _SELF_SETUP_EN = re.compile(
     rf"""(?P<lead>
-        (?:^|[.!?。！？\n])\s*
-        (?:(?:if|when|before|after|for|to|at|in|check|review|you|please|no\s+\w+|{_SERVICE_EN}\s+will\s+not)
-           \b[^.!?。！？\n]*?(?:[,;、]|\s+and\b))?
-        | [,;、](?=\s*(?:(?:but|and|then)\s+)?{_USER_EN}\b)
-    )\s*(?:(?:and|then|but)\s+)?(?:{_USER_EN}\s+)?set\s+(?:an?|your(?:\s+own)?)\s+
+         (?:^|[.!?。！？\n])\s*(?:(?:if|when|before|after|for|to|at|in)\b[^.!?。！？,;\n]*[,;]\s*)?
+       | (?:{_USER_EN}|(?:^|[.!?。！？\n])\s*(?:check|review)\b)
+         (?:\s*,\s*(?:if|when)\b[^,.!?。！？;\n]*,|[^.!?。！？,;\n]*?(?:[,;、]|\s+and\b))?\s*
+    ) (?:then\s+)?set\s+(?:an?|your(?:\s+own)?)\s+
     (?:alarm|reminder)\s+on\s+your\s+(?:phone|device)\b""", re.IGNORECASE | re.VERBOSE)
 _MESSAGE_ZH = r'(?:一?[条个])?(?:出发|预约|行程|天气|推送)?(?:短信|消息|通知|提醒|闹铃|闹钟)'
 _WHEN_ZH = r'(?:在?[^。，,！!？?；;不没]{1,6}?(?:之前|前|之时|时|之后|后)|到点|到时|届时)'
@@ -122,21 +124,26 @@ _MESSAGE_EN = r'(?:texts?|messages?|alerts?|reminders?|notifications?|alarms?|sm
 _DELIVERY_EN = r'(?:(?:an?|another|your)\s+)?(?:(?:automatic|push|departure|booking|trip|weather)\s+){0,2}' + _MESSAGE_EN
 _WILL_EN = r"(?:'ll|\s+(?:will|shall)|(?:'m|'re|'s|\s+(?:am|are|is))\s+going\s+to)\b"
 _FUTURE_EN = _WILL_EN + r"\s+(?:(?:also|still|automatically|then|just|make\s+sure\s+to)\s+)?"
-# Carry a service subject across asides and lists, stopping at an explicit user instruction.
-_CONTINUED_EN = (_WILL_EN + rf'(?!\s+(?:not|never)\b)(?:(?!\b(?:{_USER_EN}|how\s+to)\b)[^.!?。！？])*?'
-                 r'(?:[,;、]|\s+(?:and|or|then)\b)\s*(?:(?:and|or|then|also|still)\s+)*')
+# A service subject can carry across coordinated actions. A negation must qualify the action itself,
+# or link it directly to a denied alternative ("not call you or send a message").
+_SERVICE_FUTURE_EN = re.compile(rf"\b{_SERVICE_EN}(?:{_WILL_EN}|\s+won't\b)", re.IGNORECASE)
+_SCOPE_END_EN = re.compile(rf'[.!?。！？]|{_USER_EN}|{_SERVICE_FUTURE_EN.pattern}', re.IGNORECASE)
+_DENIED_ACTION_EN = re.compile(
+    r"\b(?:not|never|won't|nor(?:\s+(?:will|shall)\s+\w+)?)\s+(?:(?!only\b)[a-z]+ly\s+)*\Z", re.IGNORECASE)
+_ALTERNATIVE_EN = re.compile(r'\s*,?\s*or\s+', re.IGNORECASE)
+_USER_INFINITIVE_EN = re.compile(r'\b(?:help|let|show)\s+you\s+(?:how\s+to\s+|to\s+)?\Z', re.IGNORECASE)
 _CONTACT_EN = r'(?:text|message|ping|alert|call|email|wake|remind|notify|buzz)'
 _JOIN_EN = r'(?:\s+(?:or|and)\s+|,\s*(?:(?:or|and)\s+)?)'
 # A negative determiner applies only to the following subject within the same line.
 _NO_DELIVERY_EN = re.compile(r'\bno[ \t]+(?:(?:text|phone|push|automatic|departure|booking|trip|weather)[ \t]+)?\Z',
                              re.IGNORECASE)
+_SERVICE_ACTION_EN = re.compile(
+    rf"""\b(?:{_CONTACT_EN}(?:{_JOIN_EN}{_CONTACT_EN})*\s+you | ring\s+your\s+phone | give\s+you\s+a\s+call
+            | (?:set|schedule|create)\s+(?:up\s+)?{_DELIVERY_EN}
+            | (?:send|push)\s+(?:you\s+)?{_DELIVERY_EN})\b""", re.IGNORECASE | re.VERBOSE)
 _PROMISE_EN = re.compile(
     rf"""\b(?:
-         {_SERVICE_EN}(?:{_FUTURE_EN}|{_CONTINUED_EN})
-         (?:{_CONTACT_EN}(?:{_JOIN_EN}{_CONTACT_EN})*\s+you | ring\s+your\s+phone | give\s+you\s+a\s+call
-            | (?:set|schedule|create)\s+(?:up\s+)?{_DELIVERY_EN}
-            | (?:send|push)\s+(?:you\s+)?{_DELIVERY_EN})
-       | you{_FUTURE_EN}(?:(?:get|receive|be\s+sent)\s+(?:{_DELIVERY_EN}|(?:a\s+)?(?:phone\s+)?calls?)
+         you{_FUTURE_EN}(?:(?:get|receive|be\s+sent)\s+(?:{_DELIVERY_EN}|(?:a\s+)?(?:phone\s+)?calls?)
             | be\s+(?:notified|reminded|alerted|texted))
        | (?P<passive>{_MESSAGE_EN}|phone|calls?){_FUTURE_EN}
          (?:be\s+(?:sent|delivered|set|made|placed)|ring|sound|go\s+off|pop\s+up)
@@ -472,6 +479,18 @@ def _done_for_you(checked, spared):
         return True
     if _PROMISE_ZH.search(re.sub(r'\s+', '', _SELF_SETUP_ZH.sub(' ', checked))):
         return True
+    for speaker in _SERVICE_FUTURE_EN.finditer(checked):
+        start = speaker.end()
+        boundary = _SCOPE_END_EN.search(checked, start)
+        end = boundary.start() if boundary else len(checked)
+        previous = speaker.start()
+        denied = False
+        for action in _SERVICE_ACTION_EN.finditer(checked, start, end):
+            lead = checked[previous:action.start()]
+            denied = bool(_DENIED_ACTION_EN.search(lead) or (denied and _ALTERNATIVE_EN.fullmatch(lead)))
+            if not denied and not _USER_INFINITIVE_EN.search(lead):
+                return True
+            previous = action.end()
     for match in _PROMISE_EN.finditer(checked):
         if match['passive'] and _NO_DELIVERY_EN.search(checked, 0, match.start()):
             continue

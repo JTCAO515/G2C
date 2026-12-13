@@ -1161,6 +1161,76 @@
    "case": "weather-3-zh",
    "body": "大风黄色预警：阵风可达8级\n届时会发短信或打电话给你。",
    "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "Lio will not call you, but set an alarm on your phone instead.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-en",
+   "body": "Lio will not only check your trip, but set an alarm on your phone too.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": " If needed, Lio will check how to get there and set an alarm on your phone.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-1-en",
+   "body": "If needed, Lio will check how to get there, set an alarm on your phone, and call you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-2-en",
+   "body": "Lio will not send you a text, but will call you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-2-en",
+   "body": "You can set a reminder on your phone, but the app will also set an alarm for you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-3-en",
+   "body": "The app will not send a message, yet it will call you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-conflict-1-en",
+   "body": " We won’t send you a message but will set an alarm.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "Lio will check your route but not change it, then text you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-en",
+   "body": "The app will not change the trip and then send you a message.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": " Lio will not change your plan, but will not call you, then text you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-1-en",
+   "body": "We will check how to get there, not edit the route, and call you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-3-en",
+   "body": "Lio will not call you, then send you an alert.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-2-en",
+   "body": "Lio will not change the route; set a reminder for you.",
+   "reason": "done_for_you"
   }
  ]
 }
