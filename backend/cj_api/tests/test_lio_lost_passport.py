@@ -93,6 +93,30 @@ class LostPassport(unittest.TestCase):
                 self.check(question, answer, locale, step)
                 self.check(question, answer + ' ' + step[locale], locale)
 
+    def test_negated_action_and_shared_owner_survive_wraps_and_repeated_modifiers(self):
+        for locale, step, phrase in (
+                ('en', POLICE, "Don't call 110 to report to the police."),
+                ('en', POLICE, "Don't call 110 to report a lost passport to local police."),
+                ('zh', POLICE, '不建议拨打110\n报警。'),
+                ('zh', POLICE, '不建议拨打110向公安机关报案。'),
+                ('zh', OFFICE, '请联系中国驻外使馆或\n领事馆。'),
+                ('zh', OFFICE, '不需要联系本国大使馆或者本国领事馆。'),
+                ('en', OFFICE, "Don't contact your embassy or your consulate."),
+                ('en', OFFICE, 'Contact the embassy or the consulate of China.')):
+            with self.subTest(phrase):
+                question = ZH if locale == 'zh' else EN
+                answer = phrase + ' ' + OFFICE[locale] if step is POLICE else POLICE[locale] + ' ' + phrase
+                self.check(question, answer, locale, step)
+                self.check(question, answer + ' ' + step[locale], locale)
+
+    def test_a_different_owner_or_fresh_instruction_is_independent(self):
+        for owner in ('your own', 'your home country’s'):
+            self.check(EN, POLICE['en'] + f' Contact {owner} embassy or consulate of China.', 'en')
+        self.check(ZH, POLICE['zh'] + '中国驻外使馆或\n你本国的领事馆。', 'zh')
+        self.check(ZH, '不建议拨打110。\n请去派出所报案。' + OFFICE['zh'], 'zh')
+        self.check(ZH, POLICE['zh'] + '不需要联系本国大使馆；\n请联系本国领事馆。', 'zh')
+        self.check(EN, "Don't call 110 to report to the police.\nCall 110. " + OFFICE['en'], 'en')
+
     def test_quoted_mention_is_not_a_correction_but_a_new_instruction_counts(self):
         answer = '不建议拨打110向警方报案。引述：“拨打110报警。”' + OFFICE['zh']
         self.check(ZH, answer, 'zh', POLICE)
