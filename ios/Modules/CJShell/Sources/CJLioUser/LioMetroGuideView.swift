@@ -38,11 +38,11 @@ struct LioMetroGuideView: View {
                                 NavigationLink {
                                     LioMetroMapScreen(language: language, city: city)
                                 } label: {
-                                    LioMetroCityCard(city: city, language: language)
+                                    LioMetroCityCard(city: city)
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityElement(children: .ignore)
-                                .accessibilityLabel(city.name(in: language) + language.text(", ", "，") + city.detail(in: language))
+                                .accessibilityLabel(city.cardLabel(language))
                                 .accessibilityAddTraits(.isButton)
                                 .accessibilityIdentifier(city.identifier)
                             }
@@ -80,28 +80,31 @@ struct LioMetroGuideView: View {
     }
 }
 
-/// One city card (R1 §3, #2680): the Chinese name large, as on the station signs, and under it the English name in
-/// English or the province in Chinese. Twelve identical metro icons said nothing, so the card has none. Text wraps
-/// instead of truncating.
+/// Keep the two names together and give long names the full card width.
 private struct LioMetroCityCard: View {
     let city: LioMetroCity
-    let language: LioLanguage
 
     var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-            Text(city.nameZH)
-                .lioTypeface(.hanziTitle, text: city.nameZH)
+            Text(city.nameEN)
+                .lioTypeface(.cardTitle)
                 .foregroundStyle(LioTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(language == .english ? city.nameEN : city.provinceZH)
-                .font(.subheadline)
+            Text(city.nameZH)
+                .lioTypeface(.hanziStop, text: city.nameZH)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
+            if let drawing = LioMetroLandmark.drawing(for: city.id) {
+                LioMetroLandmark(drawing: drawing)
+                    .frame(height: 62)
+                    .accessibilityHidden(true)
+            }
         }
         .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, alignment: .topLeading)
-        .padding(LioTheme.Spacing.md)
+        .padding(.horizontal, LioTheme.Spacing.sm)
+        .padding(.vertical, LioTheme.Spacing.sm)
         .frame(maxHeight: .infinity, alignment: .top)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
         .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
