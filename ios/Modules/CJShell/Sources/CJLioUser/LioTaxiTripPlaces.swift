@@ -5,25 +5,80 @@ import Foundation
 /// place with a checked coordinate (`LioTaxiPlace(itineraryPlace:)` reads `mapPoint`, which is nil unless matched);
 /// unmatched names are never offered, since the driver would be sent to a guess.
 enum LioTaxiTripPlaces {
+    struct Reference: Sendable, Equatable {
+        enum Item: Equatable, Sendable { case stop(String), hotel(String) }
+        struct Key: Equatable, Sendable {
+            let session: UUID?
+            let owner: LioJourneyClient.Owner?
+            let journeyID: String?
+            let localStore: UUID?
+            let tripID: String
+            let item: Item
+        }
+        let key: Key
+        let isCurrent: @MainActor @Sendable (LioTaxiPlace) -> Bool
+
+        static func == (lhs: Self, rhs: Self) -> Bool { lhs.key == rhs.key }
+    }
+
     /// #1723: Tools can open before Trips has bound the Journey for this session.
     @MainActor static func forTools(saved: LioSavedPlansModel, store: LioSavedPlans?,
                                     source: LioJourneySource, client: LioJourneyClient?,
-                                    session: LioSessionAvailability?, isCurrent: Bool) -> [LioTaxiPlace] {
-        guard let client else { return confirmed(in: saved.plans) }
-        guard isCurrent, let session, session.available, let owner = client.owner else { return [] }
-        let journey = source.displayStore(client: client, session: session.revision)
+                                    session: LioSessionAvailability?, isCurrent: @escaping @MainActor () -> Bool) -> [LioTaxiPlace] {
+        let journey = source.displayStore(client: client, session: session?.revision)
+        let plans = plansForTools(saved: saved, store: store, source: source, client: client,
+                                  journey: journey, session: session, isCurrent: isCurrent())
+        let current = journey?.visibleSnapshot
+        return confirmed(in: plans) { plan, item in
+            let fromJourney = current?.trip?.tripID == plan.tripID
+            let key = Reference.Key(session: session?.revision, owner: client?.owner,
+                                    journeyID: fromJourney ? current?.journey?.journeyID : nil,
+                                    localStore: fromJourney ? nil : saved.storeID, tripID: plan.tripID, item: item)
+            return Reference(key: key) { [weak journey, weak saved] selected in
+                // Async responses can arrive before SwiftUI redraws the picker.
+                guard isCurrent() else { return false }
+                let live: LioPlanSummary?
+                if let id = key.journeyID {
+                    guard let snapshot = journey?.visibleSnapshot, snapshot.journey?.journeyID == id,
+                          snapshot.trip?.tripID == key.tripID else { return false }
+                    live = LioJourneyPlans.plan(of: snapshot)
+                } else {
+                    guard let saved, !saved.unreadable, saved.storeID == key.localStore,
+                          journey?.withdrawnTripIDs.contains(key.tripID) != true else { return false }
+                    live = saved.plans.first { $0.tripID == key.tripID }
+                    if let journey, journey.visibleSnapshot == nil, live?.source != .template { return false }
+                }
+                guard let live else { return false }
+                let value: LioRichItinerary.Place?
+                switch item {
+                case .stop(let id):
+                    value = live.itinerary.days.lazy.flatMap(\.stops).first { $0.id == id }?.place
+                case .hotel(let id):
+                    value = live.itinerary.hotels.first { $0.id == id }?.place
+                }
+                return value.flatMap(LioTaxiPlace.init(itineraryPlace:)) == selected
+            }
+        }
+    }
+
+    @MainActor private static func plansForTools(saved: LioSavedPlansModel, store: LioSavedPlans?,
+                                                 source: LioJourneySource, client: LioJourneyClient?,
+                                                 journey: LioJourneyStore?, session: LioSessionAvailability?,
+                                                 isCurrent: Bool) -> [LioPlanSummary] {
+        guard let client else { return saved.plans }
+        guard isCurrent, session?.available == true, let owner = client.owner else { return [] }
         // The host scopes the store to <environment>/<account>/saved-plans. SwiftUI may still
         // hold the previous model while the host is replacing the session, even for the same folder.
         guard let store, saved.storeID == store.id, !saved.unreadable,
-              belongs(store, to: owner) else { return confirmed(in: journey?.displayPlans([]) ?? []) }
+              belongs(store, to: owner) else { return journey?.displayPlans([]) ?? [] }
         let local = saved.plans
         // A successful read can have no Journey or no Trip. Trips still shows the phone's saved plans.
         if let journey, journey.visibleSnapshot != nil {
-            return confirmed(in: journey.displayPlans(local))
+            return journey.displayPlans(local)
         }
         // A matching name or ID alone cannot turn a chat plan into a checked template.
         let withdrawn = source.withdrawnTripIDs(for: client)
-        return confirmed(in: local.filter { !withdrawn.contains($0.tripID) && templates.contains($0) })
+        return local.filter { !withdrawn.contains($0.tripID) && templates.contains($0) }
     }
 
     @MainActor private static func belongs(_ store: LioSavedPlans, to owner: LioJourneyClient.Owner) -> Bool {
@@ -38,11 +93,48 @@ enum LioTaxiTripPlaces {
 
     /// Stops in day order, then the stays, for each saved plan newest first; each place once.
     static func confirmed(in plans: [LioPlanSummary]) -> [LioTaxiPlace] {
+        confirmed(in: plans) { _, _ in nil }
+    }
+
+    private static func confirmed(in plans: [LioPlanSummary],
+                                  reference: (LioPlanSummary, Reference.Item) -> Reference?) -> [LioTaxiPlace] {
         var seen = Set<LioTaxiPlace.ID>()
-        return plans.flatMap { plan in
-            plan.itinerary.days.flatMap { $0.stops.map(\.place) } + plan.itinerary.hotels.map(\.place)
+        var result: [LioTaxiPlace] = []
+        for plan in plans {
+            func append(_ value: LioRichItinerary.Place, _ item: Reference.Item) {
+                guard var place = LioTaxiPlace(itineraryPlace: value), seen.insert(place.id).inserted else { return }
+                place.tripReference = reference(plan, item)
+                result.append(place)
+            }
+            for day in plan.itinerary.days {
+                for stop in day.stops { append(stop.place, .stop(stop.id)) }
+            }
+            for hotel in plan.itinerary.hotels { append(hotel.place, .hotel(hotel.id)) }
         }
-        .compactMap(LioTaxiPlace.init(itineraryPlace:))
-        .filter { seen.insert($0.id).inserted }
+        return result
+    }
+}
+
+/// A route and its driver card can only use the selection the traveller actually made.
+/// Discard an expired endpoint rather than substituting the newest address.
+struct LioTaxiEndpoints {
+    let pickup: LioTaxiPlace?
+    let destination: LioTaxiPlace?
+    let expired: Bool
+
+    @MainActor init(pickup: LioTaxiPlace?, destination: LioTaxiPlace?, candidates: [LioTaxiPlace]) {
+        self.pickup = pickup.flatMap { $0.usable(in: candidates) ? $0 : nil }
+        self.destination = destination.flatMap { $0.usable(in: candidates) ? $0 : nil }
+        expired = (pickup != nil && self.pickup == nil) || (destination != nil && self.destination == nil)
+    }
+
+    var route: LioTaxiRoute? {
+        guard let pickup, let destination else { return nil }
+        return LioTaxiRoute(pickup: pickup, destination: destination)
+    }
+
+    func driver(_ selected: LioTaxiPlace?) -> LioTaxiPlace? {
+        guard let selected, selected.sameSelection(as: destination) else { return nil }
+        return selected
     }
 }

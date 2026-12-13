@@ -914,7 +914,7 @@ extension LioJourneyPlansTests {
         func places(_ model: LioSavedPlansModel, _ store: LioSavedPlans,
                     _ client: LioJourneyClient?, active: Bool = true) -> [LioTaxiPlace] {
             LioTaxiTripPlaces.forTools(saved: model, store: store, source: source, client: client,
-                                       session: session, isCurrent: active)
+                                       session: session, isCurrent: { active })
         }
     }
 
@@ -1064,5 +1064,111 @@ extension LioJourneyPlansTests {
         await refresh() // The same ID was explicitly withdrawn. Its phone copy must not reappear.
         #expect(bound.withdrawnTripIDs.contains(id) && places().isEmpty)
         #expect(host.server.routes == Array(repeating: "GET /v1/journey", count: 8))
+    }
+}
+
+// #1723: the taxi page stays open while the user visits Trips.
+extension LioJourneyPlansTests {
+    @MainActor @Test(arguments: [401, 403, 200])
+    func aTripDestinationExpiresWithoutRebindingToAnEqualManualPlace(_ status: Int) async throws {
+        let host = TaxiHost()
+        defer { try? FileManager.default.removeItem(at: host.root) }
+        let store = host.store(host.owner), client = host.server.journeyClient(host.owner)
+        try store.saveTemplate(LioRoadbookTemplates.all(.chinese)[0])
+        let model = LioSavedPlansModel(store: store)
+        let original = try reply("甲")
+        host.server.script = [.json(original), .offline, status == 200 ? .json(Self.journeyJSON) : .status(status, "{}"),
+                              .offline, .json(original), .json(try reply("乙"))]
+        func refresh() async { await host.source.refresh(client: client, session: host.session.revision) }
+        func choices() -> [LioTaxiPlace] { host.places(model, store, client) }
+        await refresh()
+        let before = choices()
+        let chosen = try #require(before.first)
+        let other = before[1], template = try #require(before.last)
+        #expect(chosen.nameZH == other.nameZH && chosen.id != other.id)
+        #expect(chosen.tripReference != nil && template.tripReference != nil)
+        let manual = chosen.independent
+        #expect(chosen == manual && !chosen.sameSelection(as: manual))
+        let recent = LioTaxiRecentPlaces(directory: host.root.appendingPathComponent("recents"))
+        _ = try recent.record(manual)
+        let bytes = try Data(contentsOf: host.root.appendingPathComponent("recents").appendingPathComponent(LioTaxiRecentPlaces.fileName))
+        let live = LioTaxiEndpoints(pickup: template, destination: chosen, candidates: before)
+        var requests = LioTaxiRequestState()
+        requests.start(.handoff, route: try #require(live.route))
+        let operation = try #require(requests.current)
+        await refresh()
+        #expect(chosen.usable(in: choices()) && live.driver(chosen) == chosen)
+        await refresh()
+        // A late result may still hold the previous array while the view is catching up.
+        let stale = LioTaxiEndpoints(pickup: template, destination: chosen, candidates: before)
+        #expect(stale.expired && stale.route == nil && stale.driver(chosen) == nil)
+        #expect(!requests.accepts(operation, route: stale.route))
+        let swapped = LioTaxiEndpoints(pickup: chosen, destination: manual, candidates: choices())
+        #expect(swapped.pickup == nil && swapped.driver(manual) == manual)
+        #expect(template.usable(in: choices()) && manual.usable(in: choices()))
+        let loaded = try #require(recent.load().first)
+        #expect(loaded.tripReference == nil && loaded.sameSelection(as: manual))
+        await refresh()
+        #expect(!chosen.usable(in: choices()))
+        await refresh()
+        let recovered = LioTaxiEndpoints(pickup: stale.pickup, destination: stale.destination, candidates: choices())
+        #expect(recovered.destination == nil && recovered.route == nil)
+        let selectedAgain = try #require(choices().first)
+        #expect(selectedAgain.addressZH == "甲路1号" && selectedAgain.usable(in: choices()))
+        await refresh()
+        let updated = try #require(choices().first)
+        #expect(updated.id == selectedAgain.id && updated.addressZH == "乙路1号")
+        #expect(!selectedAgain.usable(in: before) && !selectedAgain.usable(in: choices()))
+        #expect(updated.usable(in: choices()) && manual.usable(in: choices()))
+        let unchanged = try Data(contentsOf: host.root.appendingPathComponent("recents").appendingPathComponent(LioTaxiRecentPlaces.fileName))
+        #expect(bytes == unchanged)
+        #expect(host.server.routes == Array(repeating: "GET /v1/journey", count: 6))
+    }
+
+    @MainActor @Test func identicalPlacesFromAnotherTripOrAccountDoNotValidateTheSelection() async throws {
+        let host = TaxiHost()
+        let client = host.server.journeyClient(host.owner), store = host.store(host.owner)
+        let model = LioSavedPlansModel(store: store)
+        let original = try reply("甲")
+        let otherTrip = try reply("甲", trip: "trip-j-2")
+        host.server.script = [.json(original), .json(otherTrip), .json(otherTrip)]
+        await host.source.refresh(client: client, session: host.session.revision)
+        let initial = host.places(model, store, client)
+        let a = try #require(initial.first)
+        await host.source.refresh(client: client, session: host.session.revision)
+        let second = host.places(model, store, client)
+        let b = try #require(second.first)
+        #expect(a == b && !a.usable(in: second) && !a.usable(in: initial))
+        #expect(b.usable(in: second) && a.independent.usable(in: second))
+        let other = LioJourneyClient.Owner(environment: host.owner.environment, account: UUID())
+        let otherStore = host.store(other), next = host.server.journeyClient(other)
+        let otherModel = LioSavedPlansModel(store: otherStore)
+        await host.source.refresh(client: next, session: host.session.revision)
+        let switched = host.places(otherModel, otherStore, next)
+        #expect(switched.first == b && !b.usable(in: switched))
+        #expect(b.independent.usable(in: switched))
+    }
+}
+
+extension LioJourneyPlansTests {
+    // Retain the same candidate array across a session change, without waiting for a view update.
+    @MainActor @Test func taxiReferencesAreTransientAndCannotOutliveTheHost() async throws {
+        let host = TaxiHost(), store = host.store(host.owner), client = host.server.journeyClient(host.owner)
+        let model = LioSavedPlansModel(store: store)
+        host.server.script = [.json(try reply("丙"))]
+        await host.source.refresh(client: client, session: host.session.revision)
+        let candidates = LioTaxiTripPlaces.forTools(saved: model, store: store, source: host.source,
+                                                    client: client, session: host.session, isCurrent: { host.current })
+        let chosen = try #require(candidates.first)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        let bytes = try encoder.encode(chosen)
+        #expect(try encoder.encode(chosen.independent) == bytes)
+        let history = try JSONDecoder().decode(LioTaxiPlace.self, from: bytes)
+        #expect(history == chosen && history.tripReference == nil)
+        #expect(chosen.usable(in: candidates))
+        host.current = false
+        let endpoints = LioTaxiEndpoints(pickup: nil, destination: chosen, candidates: candidates)
+        #expect(endpoints.destination == nil && endpoints.driver(chosen) == nil)
     }
 }

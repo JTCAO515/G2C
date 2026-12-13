@@ -38,10 +38,11 @@ struct LioTaxiView: View {
         let kind: LioStateKind
     }
 
-    private var route: LioTaxiRoute? {
-        guard let pickup, let destination else { return nil }
-        return LioTaxiRoute(pickup: pickup, destination: destination)
+    private var endpoints: LioTaxiEndpoints {
+        LioTaxiEndpoints(pickup: pickup, destination: destination, candidates: tripPlaces)
     }
+
+    private var route: LioTaxiRoute? { endpoints.route }
 
     private var requestPending: Bool { requests.current != nil }
 
@@ -91,6 +92,14 @@ struct LioTaxiView: View {
             }
             await locatePickup()
         }
+        .onChange(of: endpoints.expired, initial: true) {
+            let current = endpoints
+            guard current.expired else { return }
+            retireRouteRequest()
+            pickup = current.pickup
+            destination = current.destination
+            driverPlace = current.driver(driverPlace)
+        }
         .onDisappear { requests.retire() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { requests.retire() }
@@ -105,16 +114,17 @@ struct LioTaxiView: View {
                 NavigationStack {
                     LioTaxiPlacePicker(
                         language: language, destination: shown == .destination,
-                        tripPlaces: tripPlaces, recent: recent, near: pickup?.coordinate,
+                        tripPlaces: tripPlaces, recent: recent, near: endpoints.pickup?.coordinate,
                         search: service.search,
                         initialQuery: shown == .destination ? initialSearch : ""
                     ) { place in
+                        guard place.usable(in: tripPlaces) else { return }
                         if shown == .destination {
-                            if destination != place {
+                            if !place.sameSelection(as: destination) {
                                 retireRouteRequest()
                                 destination = place
                             }
-                            record(place)
+                            record(place.independent)
                         } else {
                             selectPickup(place)
                         }
@@ -128,8 +138,10 @@ struct LioTaxiView: View {
                     }
             }
         }
-        .fullScreenCover(item: $driverPlace) { place in
-            LioTaxiDriverCard(language: language, place: place)
+        .fullScreenCover(item: Binding(get: { endpoints.driver(driverPlace) }, set: { driverPlace = $0 })) { place in
+            if let current = endpoints.driver(place) {
+                LioTaxiDriverCard(language: language, place: current)
+            }
         }
     }
 
@@ -143,10 +155,10 @@ struct LioTaxiView: View {
             .padding(.vertical, 18)
             .accessibilityHidden(true)
             VStack(spacing: 0) {
-                placeRow(language.text("Pickup", "起点"), place: pickup, identifier: "lio.taxi.pickup",
+                placeRow(language.text("Pickup", "起点"), place: endpoints.pickup, identifier: "lio.taxi.pickup",
                          placeholder: language.text("Choose a pickup point", "选择起点")) { sheet = .pickup }
                 Divider().overlay(LioTheme.hairline)
-                placeRow(language.text("Destination", "终点"), place: destination, identifier: "lio.taxi.destination",
+                placeRow(language.text("Destination", "终点"), place: endpoints.destination, identifier: "lio.taxi.destination",
                          placeholder: language.text("Choose a destination", "选择终点")) { sheet = .destination }
             }
             Button(action: swapPlaces) {
@@ -160,7 +172,7 @@ struct LioTaxiView: View {
                     .background(LioTheme.surfaceSunken, in: Circle())
             }
             .buttonStyle(.plain)
-            .disabled(pickup == nil || destination == nil || requestPending)
+            .disabled(route == nil || requestPending)
             .accessibilityLabel(language.text("Swap pickup and destination", "互换起点和终点"))
             .accessibilityIdentifier("lio.taxi.swap")
         }
@@ -202,7 +214,7 @@ struct LioTaxiView: View {
     }
 
     private func swapPlaces() {
-        guard let pickup, let destination else { return }
+        guard let pickup = endpoints.pickup, let destination = endpoints.destination else { return }
         retireRouteRequest()
         self.pickup = destination
         self.destination = pickup
@@ -258,7 +270,7 @@ struct LioTaxiView: View {
                     .accessibilityIdentifier("lio.taxi.handoff-reason")
             }
             HStack(spacing: LioTheme.Spacing.xs) {
-                if let destination, destination.addressZH != nil {
+                if let destination = endpoints.destination, destination.addressZH != nil {
                     Button(language.text("Show the driver", "给司机看")) { driverPlace = destination }
                         .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                         .accessibilityIdentifier("lio.taxi.driver")
@@ -309,7 +321,7 @@ struct LioTaxiView: View {
     }
 
     private func selectPickup(_ place: LioTaxiPlace) {
-        if pickup != place {
+        if !place.sameSelection(as: pickup) {
             retireRouteRequest()
             pickup = place
         }
