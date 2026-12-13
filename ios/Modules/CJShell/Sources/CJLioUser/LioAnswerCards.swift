@@ -135,7 +135,8 @@ struct LioAnswerCards: View {
             Image(systemName: card.symbol)
                 .font(.title3)
                 .foregroundStyle(opens ? LioTheme.vermilion : LioTheme.inkSecondary)
-                .frame(width: 28)
+                .fixedSize()
+                .frame(minWidth: 28)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
                 Text(card.title).font(.headline).foregroundStyle(opens ? LioTheme.ink : LioTheme.inkSecondary)
