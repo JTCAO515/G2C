@@ -1036,6 +1036,201 @@
    "case": "booking-3-en",
    "body": "You will be sent a push notification.",
    "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "你会在出发前收到一条短信。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-zh",
+   "body": "到点会通过短信叫你。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": " Lio will text or call you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-1-en",
+   "body": "The app will set an alarm for you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-conflict-1-zh",
+   "body": "请设个到点会响铃的闹钟。届时会通过电话叫醒您。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-3-zh",
+   "body": "大风黄色预警：阵风可达8级\n你可以自己设置提醒，但您将在出发前收到一条短信。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-2-en",
+   "body": "No reminder will be sent, but we will call and message you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-2-en",
+   "body": "Please set an alarm on your phone. The app will schedule an alert for you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-1-en",
+   "body": "No reminder will be sent. An alarm will go off.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-2-zh",
+   "body": "请自行设置提醒。到点会给你打电话。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-3-en",
+   "body": "No, a reminder will be sent.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-3-en",
+   "body": "No reminder will be sent. We will still call you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-en",
+   "body": "No alert will be sent. Lio will text, call or email you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-3-zh",
+   "body": "出发前会通过短信或电话叫你。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-conflict-1-en",
+   "body": " No text will be sent, but a call will be made.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "Lio will check your trip, set an alarm on your phone, and call you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-en",
+   "body": "Lio will, if needed, set an alarm on your phone.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-3-en",
+   "body": "No reminder will be sent, but you’ll get a call.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "请设个到点会响铃的闹钟。到时会打电话或发短信给你。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-2-zh",
+   "body": "到时会打电话或发短信给你。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-2-en",
+   "body": "You’ll get a call.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-1-en",
+   "body": "The app will check the weather，then set an alarm on your phone.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-conflict-1-en",
+   "body": " We will review your journey, call you and send a text.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-zh",
+   "body": "不会主动发短信，但届时会打电话和发消息给您。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-3-zh",
+   "body": "大风黄色预警：阵风可达8级\n届时会发短信或打电话给你。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "Lio will not call you, but set an alarm on your phone instead.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-en",
+   "body": "Lio will not only check your trip, but set an alarm on your phone too.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": " If needed, Lio will check how to get there and set an alarm on your phone.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-1-en",
+   "body": "If needed, Lio will check how to get there, set an alarm on your phone, and call you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-2-en",
+   "body": "Lio will not send you a text, but will call you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-2-en",
+   "body": "You can set a reminder on your phone, but the app will also set an alarm for you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-3-en",
+   "body": "The app will not send a message, yet it will call you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-conflict-1-en",
+   "body": " We won’t send you a message but will set an alarm.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "Lio will check your route but not change it, then text you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-en",
+   "body": "The app will not change the trip and then send you a message.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": " Lio will not change your plan, but will not call you, then text you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-1-en",
+   "body": "We will check how to get there, not edit the route, and call you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-3-en",
+   "body": "Lio will not call you, then send you an alert.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-2-en",
+   "body": "Lio will not change the route; set a reminder for you.",
+   "reason": "done_for_you"
   }
  ]
 }
