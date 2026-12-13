@@ -1,3 +1,5 @@
+import Foundation
+
 #if os(iOS)
 import SwiftUI
 import UIKit
@@ -105,7 +107,7 @@ struct LioTaxiView: View {
             do { result = .success(try await service.currentPickup()) }
             catch { result = .failure(error) }
             guard !Task.isCancelled else { return }
-            pickup.finish(read, result: result)
+            pickup.finish(read, result: result, candidates: tripPlaces)
             if pickup.needsNewDestination {
                 destination = nil
                 driverPlace = nil
@@ -577,23 +579,15 @@ private struct LioTaxiPlacePicker: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage("lio.taxi.search-city.v1") private var storedCity = LioTaxiCity.beijing.rawValue
     @State private var city: LioTaxiCity?
-    @State private var query = ""
+    @State private var lookup = LioTaxiPickerSearch()
     @State private var filled = false
-    @State private var submittedQuery: LioTaxiSearchQuery?
-    @State private var result: [LioTaxiPlace] = []
-    @State private var searchNotice: SearchNotice?
-
-    private struct SearchNotice {
-        let kind: LioStateKind
-        let text: String
-    }
-    @State private var isSearching = false
 
     private var selectedCity: LioTaxiCity {
         city ?? near.flatMap(LioTaxiCity.nearest(to:)) ?? LioTaxiCity(rawValue: storedCity) ?? .beijing
     }
 
     var body: some View {
+        let request = lookup.pending
         List {
             if !destination {
                 Section {
@@ -611,11 +605,7 @@ private struct LioTaxiPlacePicker: View {
                     set: { chosen in
                         city = chosen
                         storedCity = chosen.rawValue
-                        // Drop a search still running for the previous city.
-                        submittedQuery = nil
-                        isSearching = false
-                        result = []
-                        searchNotice = nil
+                        lookup.clear()
                     }
                 )) {
                     ForEach(LioTaxiCity.allCases) { option in
@@ -625,12 +615,12 @@ private struct LioTaxiPlacePicker: View {
                 .accessibilityIdentifier("lio.taxi.search-city")
                 TextField(language.text("Place name, e.g. \(selectedCity.exampleZH)",
                                         "地点名，例如\(selectedCity.exampleZH)"),
-                          text: Binding(get: { query }, set: { editQuery($0) }))
+                          text: Binding(get: { lookup.text }, set: { editQuery($0) }))
                     .submitLabel(.search)
                     .onSubmit(submit)
                     .accessibilityIdentifier("lio.taxi.search-field")
                 Button(language.text("Search", "搜索"), action: submit)
-                    .disabled(query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isSearching)
+                    .disabled(lookup.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || request != nil)
                 // #1789: a place shared from a map or social app; LioSharedPlace reads it before searching.
                 if LioSharedPlace.enabledInBuild {
                     HStack {
@@ -639,8 +629,8 @@ private struct LioTaxiPlacePicker: View {
                         Spacer()
                         PasteButton(payloadType: String.self) { strings in
                             Task { @MainActor in
-                                guard let shared = strings.first, !isSearching else { return }
-                                query = shared
+                                guard let shared = strings.first, lookup.pending == nil else { return }
+                                editQuery(shared)
                                 submit()
                             }
                         }
@@ -648,8 +638,8 @@ private struct LioTaxiPlacePicker: View {
                         .accessibilityIdentifier("lio.taxi.paste-share")
                     }
                 }
-                if isSearching { ProgressView(language.text("Searching…", "正在搜索…")) }
-                if let searchNotice {
+                if request != nil { ProgressView(language.text("Searching…", "正在搜索…")) }
+                if let searchNotice = lookup.notice {
                     if LioStateKind.redesignEnabled {
                         LioStateView(kind: searchNotice.kind, title: searchNotice.text, identifier: "lio.taxi.search-notice")
                     } else {
@@ -658,7 +648,7 @@ private struct LioTaxiPlacePicker: View {
                             .accessibilityIdentifier("lio.taxi.search-notice")
                     }
                 }
-                rows(result, identifier: "lio.taxi.search-row")
+                rows(lookup.matches, identifier: "lio.taxi.search-row", searchID: lookup.resultID)
             } header: {
                 Text(language.text("Search for a place", "搜索地点"))
             }
@@ -677,7 +667,7 @@ private struct LioTaxiPlacePicker: View {
         .onAppear {
             guard !filled else { return }
             filled = true
-            if query.isEmpty { editQuery(initialQuery) }
+            if lookup.text.isEmpty { editQuery(initialQuery) }
         }
         .navigationTitle(destination ? language.text("Choose a destination", "选择终点")
                                      : language.text("Choose a pickup point", "选择起点"))
@@ -687,34 +677,13 @@ private struct LioTaxiPlacePicker: View {
                 Button(language.text("Cancel", "取消")) { dismiss() }
             }
         }
-        .task(id: submittedQuery) {
-            guard let submittedQuery else { return }
-            isSearching = true
-            searchNotice = nil
-            result = []
-            do {
-                let matches = try await search(submittedQuery)
-                try Task.checkCancellation()
-                guard self.submittedQuery == submittedQuery else { return }
-                result = matches
-                if matches.isEmpty {
-                    searchNotice = SearchNotice(kind: .empty,
-                                                text: LioTaxiSearchNotice.noMatches(for: submittedQuery, language: language))
-                }
-            } catch is CancellationError {
-                // A session change ends the search without cancelling this task; leave the picker usable.
-                if !Task.isCancelled, self.submittedQuery == submittedQuery {
-                    isSearching = false
-                    self.submittedQuery = nil
-                }
-                return
-            } catch {
-                guard !Task.isCancelled, self.submittedQuery == submittedQuery else { return }
-                searchNotice = SearchNotice(kind: .init(failure: error),
-                                            text: LioTaxiSearchNotice.failure(error, language: language))
-            }
-            isSearching = false
-            self.submittedQuery = nil
+        .task(id: request?.id) {
+            guard let request, lookup.pending?.id == request.id, !Task.isCancelled else { return }
+            let result: Result<[LioTaxiPlace], any Error>
+            do { result = .success(try await search(request.query)) }
+            catch { result = .failure(error) }
+            guard !Task.isCancelled else { return }
+            lookup.finish(request, result: result, language: language)
         }
     }
 
@@ -723,33 +692,33 @@ private struct LioTaxiPlacePicker: View {
         if city == nil, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             city = selectedCity
         }
-        query = text
+        lookup.text = text
     }
 
     private func submit() {
-        guard !isSearching else { return }
+        guard lookup.pending == nil else { return }
         var target = selectedCity, place: LioTaxiPlace.Coordinate?
-        switch LioSharedPlace.enabledInBuild ? LioSharedPlace.read(query) : nil {
+        switch LioSharedPlace.enabledInBuild ? LioSharedPlace.read(lookup.text) : nil {
         case .place(let shared)?:
-            query = shared.name
+            editQuery(shared.name)
             if let named = shared.city, named != target { target = named; city = named; storedCity = named.rawValue }
             place = shared.coordinate
         case .unreadable(let source)?:
-            searchNotice = SearchNotice(kind: .empty, text: LioSharedPlace.unreadableNotice(source, language: language))
+            lookup.unreadable(LioSharedPlace.unreadableNotice(source, language: language))
             return
         case nil:
             break
         }
         let bias = LioSharedPlace.searchBias(shared: place, pickup: near, city: target)
-        let value = LioTaxiSearchQuery(text: query, city: target, near: bias, english: language == .english)
-        guard !value.text.isEmpty, !isSearching else { return }
-        city = target
-        submittedQuery = value
+        if lookup.submit(city: target, near: bias, english: language == .english) { city = target }
     }
 
-    private func rows(_ places: [LioTaxiPlace], identifier: String) -> some View {
+    private func rows(_ places: [LioTaxiPlace], identifier: String, searchID: UUID? = nil) -> some View {
         ForEach(places) { place in
-            Button { select(place) } label: {
+            Button {
+                if let searchID, lookup.resultID != searchID { return }
+                select(place)
+            } label: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(place.name(in: language)).foregroundStyle(LioTheme.ink)
                     if let secondary = place.secondaryName(in: language) {
@@ -777,3 +746,57 @@ struct LioTaxiDriverCard: View {
     }
 }
 #endif
+
+/// Editing or changing city retires both the request and its visible output.
+/// Identical queries submitted again must not accept a previous reply.
+struct LioTaxiPickerSearch {
+    struct Request {
+        let id = UUID()
+        let query: LioTaxiSearchQuery
+    }
+
+    var text = "" {
+        didSet { if text != oldValue { clear() } }
+    }
+    private(set) var pending: Request?
+    private(set) var matches: [LioTaxiPlace] = []
+    private(set) var resultID: UUID?
+    private(set) var notice: (kind: LioStateKind, text: String)?
+
+    mutating func clear() {
+        pending = nil
+        matches = []
+        resultID = nil
+        notice = nil
+    }
+
+    mutating func unreadable(_ message: String) {
+        clear()
+        notice = (.empty, message)
+    }
+
+    @discardableResult
+    mutating func submit(city: LioTaxiCity, near: LioTaxiPlace.Coordinate?, english: Bool) -> Bool {
+        let query = LioTaxiSearchQuery(text: text, city: city, near: near, english: english)
+        guard pending == nil, !query.text.isEmpty else { return false }
+        clear()
+        pending = Request(query: query)
+        return true
+    }
+
+    mutating func finish(_ request: Request, result: Result<[LioTaxiPlace], any Error>, language: LioLanguage) {
+        guard pending?.id == request.id else { return }
+        pending = nil
+        switch result {
+        case .success(let places) where places.isEmpty:
+            notice = (.empty, LioTaxiSearchNotice.noMatches(for: request.query, language: language))
+        case .success(let places):
+            matches = places
+            resultID = request.id
+        case .failure(is CancellationError):
+            break
+        case .failure(let error):
+            notice = (.init(failure: error), LioTaxiSearchNotice.failure(error, language: language))
+        }
+    }
+}

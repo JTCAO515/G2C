@@ -6,7 +6,13 @@ import Foundation
 struct LioTaxiPickupState {
     struct Read {
         let id = UUID()
-        let isCurrent: @MainActor () -> Bool
+        let sessionIsCurrent: @MainActor () -> Bool
+        let consent: LioLocationConsent?
+        let revision: Int?
+
+        @MainActor func isCurrent() -> Bool {
+            sessionIsCurrent() && consent?.revision == revision && consent?.allowed != false
+        }
     }
 
     enum Phase {
@@ -50,18 +56,16 @@ struct LioTaxiPickupState {
             phase = .needsConsent
             return true
         }
-        let revision = consent?.revision
         let manual = pickupRead == nil ? place : nil
-        phase = .locating(Read {
-            isCurrent() && consent?.revision == revision && consent?.allowed != false
-        }, previous: manual)
+        let read = Read(sessionIsCurrent: isCurrent, consent: consent, revision: consent?.revision)
+        phase = .locating(read, previous: manual)
         return true
     }
 
-    mutating func finish(_ read: Read, result: Result<LioTaxiPlace, any Error>) {
+    mutating func finish(_ read: Read, result: Result<LioTaxiPlace, any Error>, candidates: [LioTaxiPlace] = []) {
         guard case let .locating(active, previous) = phase, active.id == read.id else { return }
         guard read.isCurrent() else {
-            phase = .empty
+            phase = afterCancellation(in: candidates, otherwise: read.consent?.allowed == false ? .needsConsent : .empty)
             return
         }
         switch result {
@@ -107,7 +111,7 @@ struct LioTaxiPickupState {
 
     /// Only begin's manual selection may survive. Recheck the original session and live trip binding.
     private func afterCancellation(in candidates: [LioTaxiPlace], otherwise fallback: Phase) -> Phase {
-        guard case let .locating(read, previous?) = phase, read.isCurrent(),
+        guard case let .locating(read, previous?) = phase, read.sessionIsCurrent(),
               previous.usable(in: candidates) else { return fallback }
         return .selected(previous, nil)
     }

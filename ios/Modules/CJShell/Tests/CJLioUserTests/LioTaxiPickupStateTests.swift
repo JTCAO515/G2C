@@ -237,3 +237,142 @@ extension LioTaxiPickupStateTests {
         #expect(state.place == nil && state.pending == nil)
     }
 }
+
+extension LioTaxiPickupStateTests {
+    @Test(arguments: [false, true], [false, true])
+    func withdrawingDuringRefreshKeepsOnlyLiveManualPickup(callbackFirst: Bool, regrant: Bool) throws {
+        let consent = LioLocationConsent(store: nil, isCurrent: { true })
+        try #require(consent.allow())
+        var stop = station
+        stop.tripReference = .init(key: .init(session: UUID(), owner: nil, journeyID: nil, localStore: UUID(),
+                                             tripID: "trip", version: 1, item: .stop("stop"))) { _ in true }
+        var state = LioTaxiPickupState()
+        state.choose(stop)
+        var requests = LioTaxiRequestState()
+        requests.start(.estimate, route: .init(pickup: stop, destination: fix))
+        let old = try #require(requests.current)
+        state.begin(consent: consent, isCurrent: { true })
+        requests.retire()
+        let read = try #require(state.pending)
+        consent.withdraw()
+        if regrant { try #require(consent.allow()) }
+        #expect(state.expired)
+        if callbackFirst { state.finish(read, result: .success(fix), candidates: [stop]) }
+        _ = state.invalidateLocation(consent: consent, candidates: [stop])
+        state.finish(read, result: .success(fix), candidates: [stop])
+        #expect(state.place?.sameSelection(as: stop) == true)
+        #expect(state.pending == nil && !state.usesLocation)
+        let endpoints = LioTaxiEndpoints(pickup: state.place, destination: fix, candidates: [stop])
+        #expect(!endpoints.accepts(old, in: requests))
+    }
+
+    enum ManualSource: CaseIterable { case valid, removedStop, expiredTrip, retiredSession }
+
+    @Test(arguments: ManualSource.allCases)
+    func withdrawalChecksSourceBeforeRestoringManualPickup(_ source: ManualSource) throws {
+        @MainActor final class Binding { var current = true }
+        let session = Binding(), trip = Binding()
+        let consent = LioLocationConsent(store: nil, isCurrent: { true })
+        try #require(consent.allow())
+        var place = station
+        if source == .removedStop || source == .expiredTrip {
+            place.tripReference = .init(key: .init(session: UUID(), owner: nil, journeyID: nil, localStore: UUID(),
+                                                  tripID: "trip", version: 1, item: .stop("stop"))) { _ in trip.current }
+        }
+        var state = LioTaxiPickupState()
+        state.choose(place)
+        state.begin(consent: consent, isCurrent: { session.current })
+        let read = try #require(state.pending)
+        consent.withdraw()
+        session.current = source != .retiredSession
+        trip.current = source != .expiredTrip
+        let candidates = source == .expiredTrip ? [place] : []
+        state.finish(read, result: .failure(LioTaxiFailure.locationDenied), candidates: candidates)
+        #expect(state.place == (source == .valid ? station : nil))
+    }
+
+    @Test func regrantCannotRestoreSwappedGPSOrCompleteANewerRefresh() throws {
+        let consent = LioLocationConsent(store: nil, isCurrent: { true })
+        try #require(consent.allow())
+        var state = LioTaxiPickupState()
+        state.begin(consent: consent, isCurrent: { true })
+        let first = try #require(state.pending)
+        state.finish(first, result: .success(fix))
+        state.swap(with: station)
+        state.begin(consent: consent, isCurrent: { true })
+        let old = try #require(state.pending)
+        consent.withdraw()
+        try #require(consent.allow())
+        #expect(!state.destinationAllowed)
+        let clearDestination = state.invalidateLocation(consent: consent, candidates: [])
+        #expect(clearDestination && state.place == station && !state.usesLocation)
+        state.begin(consent: consent, isCurrent: { true })
+        let fresh = try #require(state.pending)
+        state.finish(old, result: .success(fix))
+        #expect(state.pending?.id == fresh.id && state.place == nil)
+        state.finish(fresh, result: .success(fix))
+        #expect(state.place == fix && !state.destinationUsesLocation)
+    }
+
+    @Test func editingRetiresCompletedMatchesAndNotices() throws {
+        var search = LioTaxiPickerSearch()
+        search.text = "北京站"
+        search.submit(city: .beijing, near: nil, english: false)
+        let first = try #require(search.pending)
+        search.finish(first, result: .success([station]), language: .chinese)
+        #expect(search.matches == [station] && search.resultID == first.id)
+        search.text = "故宫"
+        #expect(search.matches.isEmpty && search.resultID == nil)
+        search.submit(city: .beijing, near: nil, english: false)
+        let second = try #require(search.pending)
+        search.finish(second, result: .success([]), language: .chinese)
+        #expect(search.notice?.text.contains("故宫") == true)
+        search.text = "天坛"
+        #expect(search.notice == nil)
+        search.submit(city: .beijing, near: nil, english: false)
+        let third = try #require(search.pending)
+        search.finish(third, result: .failure(URLError(.timedOut)), language: .chinese)
+        #expect(search.notice?.kind == .error)
+        search.text = ""
+        #expect(search.notice == nil)
+    }
+
+    @Test func editingRetiresInFlightSearchEvenWhenResubmittingSameWord() throws {
+        var search = LioTaxiPickerSearch()
+        search.text = "北京站"
+        search.submit(city: .beijing, near: nil, english: false)
+        let old = try #require(search.pending)
+        search.text = "天坛"
+        #expect(search.pending == nil)
+        search.finish(old, result: .success([station]), language: .chinese)
+        search.finish(old, result: .failure(URLError(.timedOut)), language: .chinese)
+        #expect(search.matches.isEmpty && search.notice == nil)
+        search.text = "北京站"
+        search.submit(city: .beijing, near: nil, english: false)
+        let current = try #require(search.pending)
+        #expect(current.query == old.query && current.id != old.id)
+        search.finish(old, result: .success([]), language: .chinese)
+        search.finish(old, result: .failure(CancellationError()), language: .chinese)
+        #expect(search.pending?.id == current.id && search.notice == nil)
+        search.finish(current, result: .success([station]), language: .chinese)
+        #expect(search.matches == [station] && search.resultID == current.id)
+    }
+
+    @Test func changingCityRetiresSameWordAndSessionCancellationAllowsRetry() throws {
+        var search = LioTaxiPickerSearch()
+        search.text = "Museum"
+        search.submit(city: .beijing, near: nil, english: true)
+        let old = try #require(search.pending)
+        search.clear()
+        search.submit(city: .shanghai, near: nil, english: true)
+        let current = try #require(search.pending)
+        search.finish(old, result: .success([station]), language: .english)
+        #expect(search.matches.isEmpty && search.pending?.query.city == .shanghai)
+        search.finish(current, result: .failure(CancellationError()), language: .english)
+        #expect(search.pending == nil && search.notice == nil)
+        search.submit(city: .shanghai, near: nil, english: true)
+        let retry = try #require(search.pending)
+        search.finish(retry, result: .success([]), language: .english)
+        #expect(search.notice?.text.contains("Shanghai") == true)
+    }
+}
