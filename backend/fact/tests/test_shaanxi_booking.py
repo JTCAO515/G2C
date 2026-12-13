@@ -10,7 +10,7 @@ CARD = next(c for c in from_attractions() if c.source_id == 'attraction:xian.sha
 
 
 @pytest.mark.parametrize('locale,main,branch,terms', [
-    ('zh', '小寨本馆', '秦汉馆', ('散客', '本人有效证件原件', '免预约', '周二', '国家法定节假日除外', '公告')),
+    ('zh', '小寨本馆', '秦汉馆', ('散客', '出示本人有效证件正本', '免预约', '周二', '国家法定节假日除外', '公告')),
     ('en', 'Xiaozhai', 'Qinhan Gallery', ('individual visitors', 'original', 'valid ID', 'without a reservation',
                                         'Tuesdays', 'except on Chinese public holidays', 'notice')),
 ])

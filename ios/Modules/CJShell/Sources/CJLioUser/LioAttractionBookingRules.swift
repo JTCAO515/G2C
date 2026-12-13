@@ -160,7 +160,7 @@ extension LioAttractionBookingRule {
               limitsEN: ["Each ID allows 1 booking per day and up to 4 in 30 days, including cancelled bookings", "Each WeChat account can make up to 3 bookings in 7 days", "You can prefill details for up to 5 visitors per form. This does not confirm a booking", "If your plans change, cancel before ticket checks end for your time slot. Check the museum’s current no-show policy"],
               limitsZH: ["同一证件号每天限预约 1 单，30 天内最多 4 单（含已退票订单）", "同一微信账号 7 天内最多预约 3 单", "每份预填信息最多填 5 人，预填不代表预约成功", "如行程有变，请在预约时段停止检票前退票。爽约限制请查馆方最新规定"],
               notesEN: ["Book regular admission to the main museum in Xiaozhai via its official WeChat account (陕西历史博物馆). Visitors from outside mainland China can book with a passport. See the guide for exemptions", "At the separate Qinhan Gallery, individual visitors can enter without a reservation by showing their own valid ID in its original form. The gallery normally closes on Tuesdays except on Chinese public holidays. Check the museum’s holiday notice for details", "The Tang mural exhibition requires a separate ticket. If you buy it online in advance, you do not need a separate free reservation for the main museum"],
-              notesZH: ["小寨本馆常规参观请通过微信公众号「陕西历史博物馆」预约。非中国内地观众可用护照预约，免约情形请查馆方导览", "秦汉馆散客凭本人有效证件原件可免预约入馆。通常周二闭馆，国家法定节假日除外，假期安排请查馆方公告", "唐代壁画珍品展需单独购票，已在线提前购票的观众无需重复预约本馆免费门票"],
+              notesZH: ["小寨本馆常规参观请通过微信公众号「陕西历史博物馆」预约。非中国内地观众可用护照预约，免约情形请查馆方导览", "秦汉馆散客出示本人有效证件正本可免预约入馆。通常周二闭馆，国家法定节假日除外，假期安排请查馆方公告", "唐代壁画珍品展需单独购票，已在线提前购票的观众无需重复预约本馆免费门票"],
               officialChannel: .init(nameEN: "Shaanxi History Museum", nameZH: "陕西历史博物馆官网",
                                      url: URL(string: "https://www.sxhm.com/guide.html")!),
               partnerLinks: false,
