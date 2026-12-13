@@ -12,7 +12,9 @@ public struct LioTaxiEntry: Sendable {
             try await relay.search(query)
         }, currentPickup: {
             try relay.requireCurrentSession()
-            return try await LioTaxiPickupLocation().pickup()
+            let place = try await LioTaxiPickupLocation().pickup()
+            try relay.requireCurrentSession()
+            return place
         }, estimate: { route in
             try await relay.estimate(route)
         }, rideLink: { route in
