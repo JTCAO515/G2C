@@ -65,9 +65,23 @@ final class LioReminderBoard {
     @ObservationIgnored let defaults: UserDefaults
     @ObservationIgnored let center: any LioAttractionReminderCenter
 
+    // The settings page can be presented outside the trip tab, without its board.
+    // Invalidate only successful claims on live boards sharing these preferences.
+    private static let openBoards = NSHashTable<LioReminderBoard>.weakObjects()
+
     init(defaults: UserDefaults = .standard, center: any LioAttractionReminderCenter = LioSystemReminderCenter()) {
         self.defaults = defaults
         self.center = center
+        Self.openBoards.add(self)
+    }
+
+    static func didMute(_ kind: LioReminderKind, in store: LioReminderSettingsStore) {
+        for board in openBoards.allObjects where board.defaults === store.defaults && board.segment == store.scope.segment {
+            for (id, outcome) in board.outcomes where outcome == .set
+                && LioServerReminderPlanner.kind(of: id, scope: store.scope) == kind {
+                board.outcomes.removeValue(forKey: id)
+            }
+        }
     }
 
     /// The board the pages get: none without a client (the build's reminders off).
@@ -376,20 +390,38 @@ final class LioReminderBoard {
         let scope: LioAttractionReminderScope
         let trigger: LioReminderTrigger
         fileprivate let ids: Set<String>
+        // Holding the scheduler's existing intents lets a cancel + reset of the same ID
+        // invalidate the confirmation without persisting a new version or observing other IDs.
+        fileprivate let bookings: [String: LioBookingIntent]
         var count: Int { ids.count }
+
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            lhs.scope == rhs.scope && lhs.trigger == rhs.trigger && lhs.ids == rhs.ids
+                && lhs.bookings.count == rhs.bookings.count
+                && lhs.bookings.allSatisfy { rhs.bookings[$0.key] === $0.value }
+        }
     }
 
-    /// The pending read can finish after the card disappears or the account changes.
-    /// Recheck the exact set on confirmation, before releasing the shared scheduling line.
+    /// Evaluate the clock again after each wait. The card must still be live when
+    /// presenting a prompt or committing a preference, including at the exact expiry.
     func requestMute(_ trigger: LioReminderTrigger, scope: LioAttractionReminderScope,
-                     confirming: MutePrompt? = nil, now: Date = .now) async -> MutePrompt? {
+                     confirming: MutePrompt? = nil,
+                     now: @autoclosure @escaping @MainActor () -> Date = .now) async -> MutePrompt? {
         guard let client = currentClient, trigger.proposal.contains("mute_kind"),
-              cards(scope: scope, now: now).contains(trigger) else { return nil }
+              cards(scope: scope, now: now()).contains(trigger) else { return nil }
         return await LioReminderSyncLine.run { [self] in
+            guard client.isCurrentSession, cards(scope: scope, now: now()).contains(trigger) else { return nil }
             let ids = await handSetIDs(trigger.reminderKind, scope: scope)
-            guard client.isCurrentSession, cards(scope: scope, now: now).contains(trigger) else { return nil }
-            let current = MutePrompt(scope: scope, trigger: trigger, ids: ids)
-            if !ids.isEmpty && current != confirming { return current }
+            guard client.isCurrentSession, cards(scope: scope, now: now()).contains(trigger) else { return nil }
+            if !ids.isEmpty {
+                let bookings = trigger.reminderKind == .bookingRelease
+                    ? Dictionary(uniqueKeysWithValues: ids.map { ($0, LioBookingIntent.current($0, in: center)) }) : [:]
+                let current = MutePrompt(scope: scope, trigger: trigger, ids: ids, bookings: bookings)
+                guard current == confirming else { return current }
+            } else if confirming != nil {
+                // The pending items named by the old dialog are gone. Do not apply its answer.
+                return nil
+            }
             await applyMute(trigger, scope: scope, client: client)
             return nil
         }
@@ -397,11 +429,11 @@ final class LioReminderBoard {
 
     /// Already confirmed by the traveler. A change of trip during cancellation does not undo the preference.
     func mute(_ trigger: LioReminderTrigger, scope: LioAttractionReminderScope, language: LioLanguage,
-              now: Date = .now, profile: LioTravelProfile = .init()) async {
+              now: @autoclosure @escaping @MainActor () -> Date = .now, profile: LioTravelProfile = .init()) async {
         guard let client = currentClient, trigger.proposal.contains("mute_kind"),
-              cards(scope: scope, now: now).contains(trigger) else { return }
+              cards(scope: scope, now: now()).contains(trigger) else { return }
         await LioReminderSyncLine.run { [self] in
-            guard client.isCurrentSession, cards(scope: scope, now: now).contains(trigger) else { return }
+            guard client.isCurrentSession, cards(scope: scope, now: now()).contains(trigger) else { return }
             await applyMute(trigger, scope: scope, client: client)
         }
     }

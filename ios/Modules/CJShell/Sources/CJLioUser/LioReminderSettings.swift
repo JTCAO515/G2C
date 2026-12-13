@@ -155,9 +155,13 @@ struct LioReminderSettingsStore: Observable {
 
     /// Apply only the traveler's edit to the latest levels, including mutes from another page.
     @MainActor func edit(_ change: (inout LioReminderSettings) -> Void) {
-        var settings = load()
+        let previous = load()
+        var settings = previous
         change(&settings)
         save(settings)
+        for kind in settings.mutedKinds where previous.level(kind) != .off {
+            LioReminderBoard.didMute(kind, in: self)
+        }
     }
 
     func save(_ settings: LioReminderSettings) {
