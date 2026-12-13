@@ -105,10 +105,8 @@ export async function fakeReply(input: { purpose: Purpose; context?: unknown; me
     });
   }
   return JSON.stringify({
-    zh: `${ctx.promptZh} Lead with the answer in the first sentence; when the traveler mentions luggage, children or elderly people, adapt the route to it.`,
-    en: `${ctx.promptEn} Lead with the answer in the first sentence; when the traveler mentions luggage, children or elderly people, adapt the route to it.`,
-    rationale: '（示意）低分题多数开头寒暄、没有回应行李和老人等约束，所以加了一条“先给结论、回应约束”。',
-    changes: ['第一句必须是结论', '游客提到行李、孩子、老人时调整路线'],
+    change: { kind: 'prompt_append', block: 'OPENING', new_text: 'Answer first.' },
+    rationale: '（示意）开头铺垫过多，在开场块追加先给结论的要求。',
   });
 }
 
