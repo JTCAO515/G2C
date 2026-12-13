@@ -625,7 +625,7 @@ private struct LioTaxiPlacePicker: View {
                 .accessibilityIdentifier("lio.taxi.search-city")
                 TextField(language.text("Place name, e.g. \(selectedCity.exampleZH)",
                                         "地点名，例如\(selectedCity.exampleZH)"),
-                          text: Binding(get: { query }, set: editQuery))
+                          text: Binding(get: { query }, set: { editQuery($0) }))
                     .submitLabel(.search)
                     .onSubmit(submit)
                     .accessibilityIdentifier("lio.taxi.search-field")
