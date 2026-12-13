@@ -87,30 +87,46 @@ DONE_EN = (r"(?:i|we|ive|weve|lio)(?:'ve|'ll|'d| have| has| will| had)?\s+(?:alr
            r"all set", r"(?:gone|went) ahead and", r"taken care of",
            r"(?:tickets?|booking|seats?|reservation) (?:is |are )?(?:secured|confirmed|booked|reserved)")
 _DONE_EN = re.compile(r'\b(?:' + '|'.join(DONE_EN) + r')\b', re.IGNORECASE)
-# Future delivery, distinct from advice to set one's own reminder. Check before masking item and source names:
-# a name such as "Lio" must not hide who is promising to send the message.
+
+# Exempt just the traveler's setup instruction, never the rest of the sentence or a later promise.
+_SELF_SETUP_ZH = re.compile(
+    r'(?:^|[。！？!?，,；;\n])\s*(?:请|你可(?:以)?|可以|建议你|记得)(?:在手机上)?(?:自己|自行)?'
+    r'设(?:置|定)?(?:一?个)?(?:(?:到点|到时|定时|准时)?(?:会|自动)?响铃的)?(?:闹钟|闹铃|提醒)(?=$|[。！？!?，,；;\n])')
+_SELF_SETUP_EN = re.compile(
+    r'(?:^|[.!?,;\n])\s*(?:please\s+|you\s+(?:can|could|may)\s+)?set\s+(?:an?|your)\s+'
+    r'(?:alarm|reminder)\s+on\s+your\s+(?:phone|device)\b', re.IGNORECASE)
 _MESSAGE_ZH = r'(?:一?[条个])?(?:出发|预约|行程|天气|推送)?(?:短信|消息|通知|提醒|闹铃|闹钟)'
+_WHEN_ZH = r'(?:在?[^。，,！!？?；;不没]{1,6}?(?:之前|前|之时|时|之后|后)|到点|到时|届时)'
+_MEDIUM_ZH = r'(?:短信|电话|消息|邮件)'
+_CHANNEL_ZH = rf'(?:通过|用|以){_MEDIUM_ZH}(?:[或和、]{_MEDIUM_ZH})?(?:的方式)?'
 _PROMISE_ZH = re.compile(
     rf"""(?<!不)(?<!不会)(?<!让手机)(?:会|将|到点|到时|届时|稍后|自动|我(?:们)?|Lio)
-         (?:就|再|准时|提前|自动|到点|到时|稍后|直接|马上|在?出发前)*
-         (?:(?:叫醒?|喊|唤醒|联系|致电|提醒|通知)你 | 给你打电话 | 响铃
+         (?:就|再|准时|提前|自动|到点|到时|稍后|直接|马上|在?出发前)* (?:{_WHEN_ZH})? (?:{_CHANNEL_ZH})?
+         (?:(?:叫醒?|喊|唤醒|联系|致电|提醒|通知)你 | (?:给|替|帮|代)你打电话 | 打电话给你 | 响铃
             | (?:给你|向你|为你)?(?:发(?:送|出)?|推送){_MESSAGE_ZH}
             | (?:给你|为你|帮你|替你)设(?:好|置)?(?:一?个)?(?:提醒|闹钟|闹铃))
-       | 你(?:将会?|会|到时|届时)(?:自动)?收到{_MESSAGE_ZH}
+       | 你(?:将会?|会|到时|届时)(?:{_WHEN_ZH})?(?:{_CHANNEL_ZH})?(?:自动)?收到{_MESSAGE_ZH}
        | (?:闹钟|闹铃|铃声)(?:到点|到时|届时)?(?:就会|会|将|自动)(?:自动|准时)?响""",
     re.IGNORECASE | re.VERBOSE)
 _MESSAGE_EN = r'(?:texts?|messages?|alerts?|reminders?|notifications?|alarms?|sms)'
 _DELIVERY_EN = r'(?:(?:an?|your)\s+)?(?:(?:automatic|push|departure|booking|trip|weather)\s+){0,2}' + _MESSAGE_EN
 _FUTURE_EN = (r"(?:'ll|\s+(?:will|shall)|(?:'m|'re|'s|\s+(?:am|are|is))\s+going\s+to)\s+"
-              r"(?:(?:also|automatically|then|just|make\s+sure\s+to)\s+)?")
+              r"(?:(?:also|still|automatically|then|just|make\s+sure\s+to)\s+)?")
+_CONTACT_EN = r'(?:text|message|ping|alert|call|email|wake|remind|notify|buzz)'
+_JOIN_EN = r'(?:\s+(?:or|and)\s+|,\s*(?:(?:or|and)\s+)?)'
+# A negative determiner applies only to the following subject within the same line.
+_NO_DELIVERY_EN = re.compile(r'\bno[ \t]+(?:(?:text|push|automatic|departure|booking|trip|weather)[ \t]+)?\Z',
+                             re.IGNORECASE)
 _PROMISE_EN = re.compile(
     rf"""\b(?:
          (?:i|we|lio|app|system){_FUTURE_EN}
-         (?:(?:text|message|ping|alert|call|email|wake|remind|notify|buzz)\s+you | ring\s+your\s+phone
+         (?:{_CONTACT_EN}(?:{_JOIN_EN}{_CONTACT_EN})*\s+you | ring\s+your\s+phone | give\s+you\s+a\s+call
+            | (?:set|schedule|create)\s+(?:up\s+)?{_DELIVERY_EN}
             | (?:send|push)\s+(?:you\s+)?{_DELIVERY_EN})
        | you{_FUTURE_EN}(?:(?:get|receive|be\s+sent)\s+{_DELIVERY_EN}
             | be\s+(?:notified|reminded|alerted|texted))
-       | (?:{_MESSAGE_EN}|phone){_FUTURE_EN}(?:be\s+(?:sent|delivered|set)|ring|sound|go\s+off|pop\s+up)
+       | (?P<passive>{_MESSAGE_EN}|phone|calls?){_FUTURE_EN}
+         (?:be\s+(?:sent|delivered|set|made|placed)|ring|sound|go\s+off|pop\s+up)
     )\b""", re.IGNORECASE | re.VERBOSE)
 _CJK = re.compile(r'[㐀-鿿豈-﫿]')
 _LINK = re.compile(r'(?:https?://|www\s*[.。点]|(?<![a-z0-9-])[a-z0-9-]+\s*(?:\.|。|点|dot|\(dot\))\s*'
@@ -436,6 +452,20 @@ def _label_ok(action, label, language, label_max):
     return action in FIXED_LABELS and label == _pick(language, ACTION_LABELS[action])
 
 
+def _done_for_you(checked, spared):
+    # Source names can hide the speaker, so check promises before name masking. Keep the established
+    # completed-action checks on the text with names removed.
+    if _DONE_ZH.search(_SELF_SETUP_ZH.sub(' ', spared)) or _DONE_EN.search(_SELF_SETUP_EN.sub(' ', spared)):
+        return True
+    if _PROMISE_ZH.search(re.sub(r'\s+', '', _SELF_SETUP_ZH.sub(' ', checked))):
+        return True
+    for match in _PROMISE_EN.finditer(checked):
+        if match['passive'] and _NO_DELIVERY_EN.search(checked, 0, match.start()):
+            continue
+        return True
+    return False
+
+
 def check(text, record, language, *, name=None, known_names=()):
     """Reasons the text is refused for this record, in a fixed order; empty when it passes."""
     reasons = []
@@ -469,9 +499,7 @@ def check(text, record, language, *, name=None, known_names=()):
     lowered = spared.lower()
     if any(known and known.lower() in lowered for known in known_names):
         reasons.append('place')
-    # Only the official weather quote has been removed from checked. A separate promise remains visible.
-    if (_DONE_ZH.search(spared) or _DONE_EN.search(spared)
-            or _PROMISE_ZH.search(re.sub(r'\s+', '', checked)) or _PROMISE_EN.search(checked)):
+    if _done_for_you(checked, spared):
         reasons.append('done_for_you')
     seen = set()
     if type(text.actions) is not tuple:

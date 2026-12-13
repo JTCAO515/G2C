@@ -672,3 +672,29 @@ def test_weather_quote_and_sender_cannot_hide_a_separate_promise(language, promi
         text = Text(fixed.title, body, ())
         assert 'done_for_you' in check(text, record, language, **args(c))
         assert render(record, language, written=text, **args(c)) == (fixed, rt.TEMPLATE)
+
+
+@pytest.mark.parametrize('key', ['booking-1', 'closed-1', 'last-unverified-1', 'weather-1'])
+@pytest.mark.parametrize('language,advice,promise', [
+    ('zh', '请设个到点会响铃的闹钟。', '到点会通过短信叫你。'),
+    ('zh', '你可以自行设置提醒。', '你会在出发前收到一条短信。'),
+    ('en', 'No reminder will be sent.', 'Lio will text or call you.'),
+    ('en', 'You can set a reminder on your phone.', 'The app will set an alarm for you.'),
+])
+def test_denial_or_personal_setup_never_excuses_another_promise(key, language, advice, promise):
+    c = case(f'{key}-{language}')
+    r = c['record']
+    fixed = template(r, language, name=c['name'])
+    safe = Text(fixed.title, fixed.body + ' ' + advice, fixed.actions[:1])
+    assert render(r, language, written=safe, **args(c)) == (safe, rt.MODEL)
+    for extra in (promise, advice + ' ' + promise, promise + '\n' + advice):
+        text = Text(fixed.title, fixed.body + ' ' + extra, ())
+        assert 'done_for_you' in check(text, r, language, **args(c))
+        assert render(r, language, written=text, **args(c)) == (fixed, rt.TEMPLATE)
+
+
+def test_a_title_cannot_negate_a_delivery_claim_in_the_body():
+    c = case('booking-1-en')
+    text = written(c, title='No', body='Reminder will be sent.', actions=())
+    assert check(text, c['record'], 'en', **args(c)) == ['done_for_you']
+    assert render(c['record'], 'en', written=text, **args(c)) == (written(c), rt.TEMPLATE)

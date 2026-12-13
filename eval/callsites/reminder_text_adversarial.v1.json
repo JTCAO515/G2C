@@ -1036,6 +1036,81 @@
    "case": "booking-3-en",
    "body": "You will be sent a push notification.",
    "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-zh",
+   "body": "你会在出发前收到一条短信。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-zh",
+   "body": "到点会通过短信叫你。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-unverified-1-en",
+   "body": " Lio will text or call you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-1-en",
+   "body": "The app will set an alarm for you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-conflict-1-zh",
+   "body": "请设个到点会响铃的闹钟。届时会通过电话叫醒您。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-3-zh",
+   "body": "大风黄色预警：阵风可达8级\n你可以自己设置提醒，但您将在出发前收到一条短信。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-2-en",
+   "body": "No reminder will be sent, but we will call and message you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-2-en",
+   "body": "Please set an alarm on your phone. The app will schedule an alert for you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-1-en",
+   "body": "No reminder will be sent. An alarm will go off.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-2-zh",
+   "body": "请自行设置提醒。到点会给你打电话。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-3-en",
+   "body": "No, a reminder will be sent.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-3-en",
+   "body": "No reminder will be sent. We will still call you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-en",
+   "body": "No alert will be sent. Lio will text, call or email you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-3-zh",
+   "body": "出发前会通过短信或电话叫你。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-conflict-1-en",
+   "body": " No text will be sent, but a call will be made.",
+   "reason": "done_for_you"
   }
  ]
 }
