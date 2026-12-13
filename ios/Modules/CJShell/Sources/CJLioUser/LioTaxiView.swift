@@ -123,7 +123,7 @@ struct LioTaxiView: View {
             driverPlace = current.driver(driverPlace)
         }
         .onDisappear {
-            pickup.cancelPending()
+            pickup.cancelPending(candidates: tripPlaces)
             requests.retire()
         }
         .onChange(of: scenePhase) { _, phase in
@@ -426,7 +426,7 @@ struct LioTaxiView: View {
 
     private func retireLocation() {
         retireRouteRequest()
-        if pickup.invalidateLocation(consent: locationConsent) {
+        if pickup.invalidateLocation(consent: locationConsent, candidates: tripPlaces) {
             destination = nil
             driverPlace = nil
         }

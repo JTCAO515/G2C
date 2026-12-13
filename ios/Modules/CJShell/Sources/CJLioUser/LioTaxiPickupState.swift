@@ -92,14 +92,23 @@ struct LioTaxiPickupState {
     mutating func clearSelection() { phase = .empty }
 
     /// A revoked grant also invalidates a fix moved to the destination. Keep any manual choice.
-    mutating func invalidateLocation(consent: LioLocationConsent?) -> Bool {
-        if pickupRead != nil { phase = consent?.allowed == false ? .needsConsent : .empty }
+    mutating func invalidateLocation(consent: LioLocationConsent?, candidates: [LioTaxiPlace]) -> Bool {
+        if pickupRead != nil {
+            phase = afterCancellation(in: candidates, otherwise: consent?.allowed == false ? .needsConsent : .empty)
+        }
         let clearDestination = destinationRead != nil
         destinationRead = nil
         return clearDestination
     }
 
-    mutating func cancelPending() {
-        if pending != nil { phase = .initial }
+    mutating func cancelPending(candidates: [LioTaxiPlace]) {
+        if pending != nil { phase = afterCancellation(in: candidates, otherwise: .initial) }
+    }
+
+    /// Only begin's manual selection may survive. Recheck the original session and live trip binding.
+    private func afterCancellation(in candidates: [LioTaxiPlace], otherwise fallback: Phase) -> Phase {
+        guard case let .locating(read, previous?) = phase, read.isCurrent(),
+              previous.usable(in: candidates) else { return fallback }
+        return .selected(previous, nil)
     }
 }

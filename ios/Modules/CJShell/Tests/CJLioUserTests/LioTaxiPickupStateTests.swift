@@ -90,7 +90,7 @@ import Testing
         #expect(state.place == nil)
         state.begin(consent: nil, isCurrent: { true })
         let pending = try #require(state.pending)
-        state.cancelPending()
+        state.cancelPending(candidates: [])
         state.finish(pending, result: .success(fix))
         #expect(state.place == nil && state.pending == nil)
         state.begin(consent: nil, isCurrent: { true })
@@ -111,7 +111,7 @@ import Testing
         state.swap(with: station)
         consent.withdraw()
         #expect(state.expired && !state.destinationAllowed)
-        let clearDestination = state.invalidateLocation(consent: consent)
+        let clearDestination = state.invalidateLocation(consent: consent, candidates: [])
         #expect(clearDestination)
         #expect(state.place == station && !state.usesLocation)
         state.choose(fix)
@@ -169,5 +169,71 @@ import Testing
         let refresh = try #require(state.pending)
         state.finish(refresh, result: .success(fix))
         #expect(!state.needsNewDestination && state.destinationAllowed)
+    }
+}
+
+extension LioTaxiPickupStateTests {
+    private func cancel(_ state: inout LioTaxiPickupState, background: Bool, candidates: [LioTaxiPlace]) {
+        if background {
+            _ = state.invalidateLocation(consent: nil, candidates: candidates)
+        } else {
+            state.cancelPending(candidates: candidates)
+        }
+    }
+
+    @Test(arguments: [false, true])
+    func cancellingRefreshPreservesManualPickupAndRejectsLateReplies(background: Bool) throws {
+        var state = LioTaxiPickupState()
+        state.choose(station)
+        state.begin(consent: nil, isCurrent: { true })
+        let read = try #require(state.pending)
+        cancel(&state, background: background, candidates: [])
+        #expect(state.pending == nil && !state.usesLocation)
+        #expect(state.place == station)
+        state.finish(read, result: .success(fix))
+        #expect(state.place == station)
+    }
+
+    @Test(arguments: [false, true])
+    func cancellingRefreshChecksCurrentSessionAndTrip(background: Bool) throws {
+        @MainActor final class Binding {
+            var current = true
+        }
+        let session = Binding(), trip = Binding()
+        var stop = station
+        stop.tripReference = .init(key: .init(session: UUID(), owner: nil, journeyID: nil, localStore: UUID(),
+                                             tripID: "trip", version: 1, item: .stop("stop"))) { _ in trip.current }
+
+        func cancelled(_ previous: LioTaxiPlace, candidates: [LioTaxiPlace],
+                       retireSession: Bool = false, withdrawTrip: Bool = false) throws -> LioTaxiPickupState {
+            var state = LioTaxiPickupState()
+            state.choose(previous)
+            state.begin(consent: nil, isCurrent: { session.current })
+            let read = try #require(state.pending)
+            if retireSession { session.current = false }
+            if withdrawTrip { trip.current = false }
+            cancel(&state, background: background, candidates: candidates)
+            state.finish(read, result: .success(fix))
+            return state
+        }
+
+        let valid = try cancelled(stop, candidates: [stop])
+        #expect(valid.place?.sameSelection(as: stop) == true)
+        #expect(try cancelled(stop, candidates: []).place == nil)
+        #expect(try cancelled(stop, candidates: [stop], withdrawTrip: true).place == nil)
+        #expect(try cancelled(station, candidates: [], retireSession: true).place == nil)
+    }
+
+    @Test(arguments: [false, true])
+    func cancellingRefreshCannotRestoreAnEarlierGPSFix(background: Bool) throws {
+        var state = LioTaxiPickupState()
+        state.begin(consent: nil, isCurrent: { true })
+        let first = try #require(state.pending)
+        state.finish(first, result: .success(fix))
+        state.begin(consent: nil, isCurrent: { true })
+        let second = try #require(state.pending)
+        cancel(&state, background: background, candidates: [])
+        state.finish(second, result: .success(fix))
+        #expect(state.place == nil && state.pending == nil)
     }
 }
