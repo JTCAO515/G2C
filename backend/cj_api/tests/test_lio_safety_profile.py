@@ -211,6 +211,22 @@ def history(*traveler):
 
 
 class Profiles(unittest.TestCase):
+    def test_partial_negation_keeps_no_stairs(self):
+        for earlier, now in (('我膝盖不好', '我膝盖不是很疼'), ('我腿受伤了', '腿不是骨折'),
+                             ('我膝盖不好', '不是膝盖一直不好'), ('我膝盖不好', '我膝盖并非很痛'),
+                             ('腿受伤了', '腿不是摔伤'), ('走不了台阶', '不是走不了很多台阶'),
+                             ('不能爬楼梯', '不是不能爬长楼梯'), ('少走台阶', '不是少走几级台阶'),
+                             ('膝盖不好', '膝盖不是不好吗？'), ('膝盖不好', '不是膝盖不是不好')):
+            with self.subTest(now=now):
+                self.assertIn('no_stairs', profile(now, history(earlier)).keys)
+                self.assertFalse(profile(now, entries=(FileEntry('mobility', earlier, safety=True),)).taken_back)
+
+    def test_explicit_correction_retracts_no_stairs(self):
+        for now in ('我腿脚很利索', '台阶可以', 'my knees are fine now', '不是腿脚不好',
+                    '我们不是走不了台阶', '不是不能爬楼梯', '膝盖不是不好', '膝盖并不是有问题'):
+            with self.subTest(now=now):
+                self.assertNotIn('no_stairs', profile(now, history('我膝盖不好')).keys)
+
     def test_said_earlier_holds_and_taken_back_goes(self):
         self.assertEqual(profile('推荐北京烤鸭店', history('我们是穆斯林')).constraints, (Stated('halal', 'history'),))
         self.assertEqual(profile('推荐北京烤鸭店', history('我们是穆斯林', '其实我们不忌口了，猪肉也行')), Profile())

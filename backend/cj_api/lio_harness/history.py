@@ -130,6 +130,9 @@ _WORD = ascii_letters + digits + '_'
 _AUXILIARIES = ('am', 'is', 'are', 'was', 'were', 'do', 'does', 'did', 'have', 'has', 'had', 'can', 'could',
                 'will', 'would', 'shall', 'should', 'may', 'might', 'must', 'need')
 _NEGATIVES = ('not', 'no', 'never')
+_APOSTROPHES = "'‘’ʼ′＇"
+_PLAIN_APOSTROPHE = str.maketrans(dict.fromkeys(_APOSTROPHES, "'"))
+_NEGATIVE_STEMS = _AUXILIARIES + ('ca', 'wo', 'sha', 'ai')
 
 
 def _quote_end(text, cut):
@@ -143,7 +146,19 @@ def _quote_end(text, cut):
             pos += 1
         return pos
 
-    # Only inspect the word touching the cut and its neighbour for "do not".
+    # Match the negative core even when another contraction follows (can't've).
+    # Fold apostrophes for comparison only: indices and output refer to the original.
+    joined = _WORD + _APOSTROPHES
+    left = len(text[:cut].rstrip(joined))
+    right = word_end(cut, joined)
+    token = text[left:right].translate(_PLAIN_APOSTROPHE).lower()
+    stem, negative, suffix = token.lstrip("'").partition("n't")
+    if negative and stem in _NEGATIVE_STEMS and (not suffix or suffix.startswith("'")):
+        core_end = right - len(suffix)
+        if core_end - len(stem) - len(negative) < cut < core_end:
+            return left
+
+    # Keep the previous boundaries for "do not" and other standalone words.
     letters = _WORD + "'‘’"
     start = len(text[:cut].rstrip(letters))
     end = word_end(cut, letters)
@@ -161,7 +176,7 @@ def _quote_end(text, cut):
             return previous
     if word in _NEGATIVES or word in ('cannot', 'without'):
         return start
-    if word.endswith(("n't", 'n’t', 'n‘t')) and word[:-3] in _AUXILIARIES + ('ca', 'wo', 'sha', 'ai'):
+    if word.endswith(("n't", 'n’t', 'n‘t')) and word[:-3] in _NEGATIVE_STEMS:
         return start
     return cut
 
