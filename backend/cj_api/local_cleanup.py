@@ -36,6 +36,7 @@ class Configuration:
     clock:object=time.time
     extra_hooks:object=None
     control_records:bool=False
+    pin_descriptive_drift:str='off'
 
 
 def load_configuration(path):
@@ -154,4 +155,5 @@ class Runtime:
     def host_gateway(self,checker):
         """Explicit local host composition, also used by the original-op worker."""
         return Gateway(checker=checker,resolve_principal=self.bind,resolve_subject=self.by_subject,resolve_original=self.original,
-                       current_registry=self.registry,issuer=self.issuer,clock=self.configuration.clock)
+                       current_registry=self.registry,issuer=self.issuer,clock=self.configuration.clock,
+                       pin_descriptive_drift=self.configuration.pin_descriptive_drift)

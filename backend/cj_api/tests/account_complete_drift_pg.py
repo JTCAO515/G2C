@@ -130,3 +130,5 @@ def exercise(root,conninfo):
 if __name__=='__main__':
     with tempfile.TemporaryDirectory(prefix='g2c-complete-drift-') as temp:
         exercise(Path(temp),Path(os.environ['CJ_E2E_CONNINFO']))
+        from account_pin_pg import exercise_pin
+        exercise_pin(Path(temp),Path(os.environ['CJ_E2E_CONNINFO']))

@@ -8,6 +8,7 @@ from .core import Denied,Invalid,digest
 from .postgres import Unavailable
 from .store import CODECS
 from .gateway_store import GatewayStore
+from .registry_drift import account_registry
 from .device_bridge import original_call
 from .control_records import VERSION as CONTROL
 from cj_strict_json import reject_duplicates
@@ -53,18 +54,12 @@ def _call(cur,subject,binding,invocation,expected_digest):
     return operation,reason,state,receipt_digest
 
 
-def _account(cur,store,operation,current):
-    purpose,manifest,blocked,_,targets=store._load(cur,operation)
-    prepared=GatewayStore(store)._load(cur,operation)
-    cur.execute('SELECT operation_id FROM cj_account_fence WHERE subject_digest=%s',(store.subject_digest,))
-    if purpose!='account' or prepared.phase!='confirmed' or cur.fetchone()!=(operation,):
-        raise Denied('original retired account operation unavailable')
-    if (manifest.raw!=prepared.registry_bytes or manifest.inventory!=prepared.inventory):
-        raise Unavailable('original account registry differs')
-    if tuple(sorted(targets))!=manifest.inventory:raise Unavailable('original account target inventory differs')
+def _account(cur,store,operation,current,pin):
+    manifest,blocked,targets=GatewayStore(store).confirmed_registry(cur,operation)
+    if pin:current=account_registry(manifest,current)
     matches=(manifest.raw,manifest.inventory,manifest.versions)==(current.raw,current.inventory,current.versions)
     policy=CONTROL if CONTROL in manifest.versions and len(manifest.retained_controls)==5 else None
-    if blocked or manifest.gaps or current.gaps or not matches:return 'blocked',manifest.digest,policy
+    if (blocked and not pin) or manifest.gaps or current.gaps or not matches:return 'blocked',manifest.digest,policy
     progress=store.read_progress(cur,operation)
     if progress['status']!='complete':return progress['status'],manifest.digest,policy
     entries={entry.registry_id:entry for entry in manifest.entries}
@@ -96,7 +91,7 @@ def read(gateway,capability,invocation,request_digest,project,*,device_version='
         binding=_device(cur,claims.subject_digest,claims.binding_id,device_version)
         operation,reason,state,receipt_digest=_call(cur,claims.subject_digest,binding,invocation,request_digest)
         cur.execute("SELECT set_config('cj.cleanup_operation',%s,true)",(operation,))
-        if reason=='account_cleanup':status,registry,policy=_account(cur,store,operation,current)
+        if reason=='account_cleanup':status,registry,policy=_account(cur,store,operation,current,gateway.pin_descriptive_drift)
         else:status,registry,policy='not_applicable',None,None
         value=dict(version=version,operation_id=operation,binding_id=claims.binding_id,invocation_id=invocation,
             request_digest=request_digest,receipt_digest=receipt_digest,reason=reason,device_state=state,
