@@ -26,6 +26,33 @@ struct LioTaxiPlace: Codable, Equatable, Identifiable, Sendable {
 
     var id: ID { ID(name: nameZH, coordinate: coordinate) }
 
+    /// Only a row produced from a saved plan carries this in memory. Recents and route parameters
+    /// remain plain places. Never infer a link from a matching name, coordinate or even an identical value.
+    var tripReference: LioTaxiTripPlaces.Reference?
+    private enum CodingKeys: String, CodingKey { case nameZH, nameEN, addressZH, addressEN, coordinate }
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.nameZH == rhs.nameZH && lhs.nameEN == rhs.nameEN && lhs.addressZH == rhs.addressZH
+            && lhs.addressEN == rhs.addressEN && lhs.coordinate == rhs.coordinate
+    }
+
+    var independent: Self {
+        var place = self
+        place.tripReference = nil
+        return place
+    }
+
+    /// A user may select the same value again after the old choice was revoked.
+    @MainActor func sameSelection(as other: Self?) -> Bool {
+        guard self == other, tripReference == other?.tripReference else { return false }
+        return tripReference?.isCurrent(self) != false && other?.tripReference?.isCurrent(self) != false
+    }
+
+    @MainActor func usable(in candidates: [Self]) -> Bool {
+        guard let tripReference else { return true }
+        return candidates.contains { self == $0 && tripReference == $0.tripReference } && tripReference.isCurrent(self)
+    }
+
     func name(in language: LioLanguage) -> String {
         language == .chinese ? nameZH : nameEN
     }
