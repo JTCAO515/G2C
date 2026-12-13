@@ -24,12 +24,12 @@ struct LioTripListCard: View {
                     }
                     let days = itinerary.days.count
                     let stops = itinerary.days.reduce(0) { $0 + $1.stops.count }
-                    Text(language.text("\(days) days · \(stops) stops", "\(days) 天 · \(stops) 项安排"))
+                    Text(language.text(englishItineraryCount(days: days, stops: stops), "\(days) 天 · \(stops) 项安排"))
                         .font(.subheadline)
                 } else {
                     LioTripCalendarLabel(calendar: calendar, language: language)
                     if let dayCount {
-                        Text(language.text("\(dayCount) days", "\(dayCount) 天"))
+                        Text(language.text(dayCount == 1 ? "1 day" : "\(dayCount) days", "\(dayCount) 天"))
                             .font(.subheadline)
                     }
                 }
