@@ -117,4 +117,57 @@ import Testing
         state.choose(fix)
         #expect(!state.expired && state.place == fix && !state.usesLocation)
     }
+
+    @Test func failedShortcutRestoresOnlyAManualSelection() throws {
+        var state = LioTaxiPickupState()
+        state.choose(station)
+        state.begin(consent: nil, isCurrent: { true })
+        let denied = try #require(state.pending)
+        #expect(state.place == nil)
+        state.finish(denied, result: .failure(LioTaxiFailure.locationDenied))
+        #expect(state.place == station && !state.usesLocation)
+        state.begin(consent: nil, isCurrent: { true })
+        let retry = try #require(state.pending)
+        state.finish(retry, result: .success(fix))
+        #expect(state.place == fix && state.usesLocation)
+        state.begin(consent: nil, isCurrent: { true })
+        let refresh = try #require(state.pending)
+        #expect(state.place == nil)
+        state.finish(refresh, result: .failure(LioTaxiFailure.locationDenied))
+        #expect(state.place == nil && !state.usesLocation)
+    }
+
+    @Test func onlyASuccessfulRefreshClearsASwappedLocationDestination() throws {
+        var state = LioTaxiPickupState()
+        state.begin(consent: nil, isCurrent: { true })
+        let first = try #require(state.pending)
+        state.finish(first, result: .success(fix))
+        state.swap(with: station)
+        state.begin(consent: nil, isCurrent: { true })
+        let denied = try #require(state.pending)
+        #expect(state.destinationUsesLocation && !state.needsNewDestination)
+        state.finish(denied, result: .failure(LioTaxiFailure.locationDenied))
+        #expect(state.place == station && state.destinationUsesLocation && !state.needsNewDestination)
+        state.begin(consent: nil, isCurrent: { true })
+        let retry = try #require(state.pending)
+        state.finish(denied, result: .success(fix))
+        #expect(!state.needsNewDestination && state.destinationUsesLocation)
+        state.finish(retry, result: .success(fix))
+        #expect(state.place == fix && state.needsNewDestination && !state.destinationUsesLocation)
+        state.chooseDestination()
+        #expect(!state.needsNewDestination)
+    }
+
+    @Test func manualDestinationReplacingASwappedFixSurvivesEvenWithTheSameName() throws {
+        var state = LioTaxiPickupState()
+        state.begin(consent: nil, isCurrent: { true })
+        let first = try #require(state.pending)
+        state.finish(first, result: .success(fix))
+        state.swap(with: station)
+        state.chooseDestination()
+        state.begin(consent: nil, isCurrent: { true })
+        let refresh = try #require(state.pending)
+        state.finish(refresh, result: .success(fix))
+        #expect(!state.needsNewDestination && state.destinationAllowed)
+    }
 }

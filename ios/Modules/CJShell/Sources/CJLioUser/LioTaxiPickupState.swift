@@ -10,7 +10,8 @@ struct LioTaxiPickupState {
     }
 
     enum Phase {
-        case initial, locating(Read), needsConsent, unavailable, empty
+        case initial, needsConsent, empty
+        case locating(Read, previous: LioTaxiPlace?), unavailable(previous: LioTaxiPlace?)
         case selected(LioTaxiPlace, Read?)
     }
 
@@ -18,15 +19,18 @@ struct LioTaxiPickupState {
     private var destinationRead: Read?
 
     var pending: Read? {
-        if case .locating(let read) = phase { return read }
+        if case .locating(let read, _) = phase { return read }
         return nil
     }
 
     var place: LioTaxiPlace? {
+        if case .unavailable(let previous) = phase { return previous }
         guard case let .selected(place, read) = phase, read?.isCurrent() != false else { return nil }
         return place
     }
 
+    /// A swapped GPS destination survives a failed refresh, but not a successful second fix.
+    private(set) var needsNewDestination = false
     var destinationUsesLocation: Bool { destinationRead != nil }
     var usesLocation: Bool { pickupRead != nil || destinationUsesLocation }
     var destinationAllowed: Bool { destinationRead?.isCurrent() != false }
@@ -47,28 +51,37 @@ struct LioTaxiPickupState {
             return true
         }
         let revision = consent?.revision
+        let manual = pickupRead == nil ? place : nil
         phase = .locating(Read {
             isCurrent() && consent?.revision == revision && consent?.allowed != false
-        })
+        }, previous: manual)
         return true
     }
 
     mutating func finish(_ read: Read, result: Result<LioTaxiPlace, any Error>) {
-        guard pending?.id == read.id else { return }
+        guard case let .locating(active, previous) = phase, active.id == read.id else { return }
         guard read.isCurrent() else {
             phase = .empty
             return
         }
         switch result {
-        case .success(let place): phase = .selected(place, read)
-        case .failure(is LioLocationConsentFailure): phase = .needsConsent
-        case .failure: phase = .unavailable
+        case .success(let place):
+            phase = .selected(place, read)
+            if destinationRead != nil {
+                destinationRead = nil
+                needsNewDestination = true
+            }
+        case .failure(is LioLocationConsentFailure) where previous == nil: phase = .needsConsent
+        case .failure: phase = .unavailable(previous: previous)
         }
     }
 
     mutating func choose(_ place: LioTaxiPlace) { phase = .selected(place, nil) }
 
-    mutating func chooseDestination() { destinationRead = nil }
+    mutating func chooseDestination() {
+        destinationRead = nil
+        needsNewDestination = false
+    }
 
     mutating func swap(with destination: LioTaxiPlace) {
         let previous = pickupRead

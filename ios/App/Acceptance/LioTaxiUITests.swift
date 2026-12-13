@@ -269,3 +269,42 @@ import XCTest
         XCTAssertFalse(price.exists)
     }
 }
+
+@MainActor extension LioToolsUITests {
+    @objc func testTaxiLocationShortcutIsSeparateFromPickupAndSwap() {
+        continueAfterFailure = false
+        let app = taxiFixture()
+        defer { app.terminate() }
+        let pickup = app.buttons["lio.taxi.pickup"]
+        let locate = app.buttons["lio.taxi.pickup.locate"]
+        let swap = app.buttons["lio.taxi.swap"]
+        let pickerRow = app.buttons["lio.taxi.pickup.current"]
+        let destination = app.buttons["lio.taxi.destination"]
+        let price = app.staticTexts["¥35–48"]
+        XCTAssertTrue(locate.waitForExistence(timeout: 6))
+        XCTAssertEqual(locate.label, "Use current location as pickup")
+        XCTAssertGreaterThanOrEqual(locate.frame.width, 44)
+        XCTAssertGreaterThanOrEqual(locate.frame.height, 44)
+        XCTAssertLessThanOrEqual(pickup.frame.maxX, locate.frame.minX)
+        XCTAssertFalse(swap.frame.intersects(locate.frame))
+
+        selectTaxiDestination(app, label: "Summer Palace")
+        pickup.tap()
+        XCTAssertTrue(pickerRow.waitForExistence(timeout: 6))
+        let manual = app.buttons.matching(identifier: "lio.taxi.trip-row")
+            .matching(NSPredicate(format: "label CONTAINS %@", "Palace Museum")).firstMatch
+        manual.tap()
+        XCTAssertTrue(pickup.label.contains("Palace Museum"))
+        app.buttons["lio.taxi.estimate"].tap()
+        XCTAssertTrue(price.waitForExistence(timeout: 6))
+        locate.tap()
+        let located = NSPredicate(format: "label CONTAINS %@", "Beijing Railway Station")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: located, object: pickup)], timeout: 6),
+                       .completed)
+        XCTAssertFalse(pickerRow.exists)
+        XCTAssertTrue(destination.label.contains("Summer Palace"))
+        XCTAssertFalse(price.exists)
+        pickup.tap()
+        XCTAssertTrue(pickerRow.waitForExistence(timeout: 6))
+    }
+}
