@@ -46,9 +46,11 @@ struct LioItineraryCard<Actions: View>: View {
                             .foregroundStyle(LioTheme.inkSecondary)
                             .accessibilityIdentifier("lio.trip.day.empty")
                     } else {
-                        LioDayStops(day: day, language: language, maximumStops: 4)
-                        if day.stops.count > 4 {
-                            Text(language.text("\(day.stops.count - 4) more stops", "还有 \(day.stops.count - 4) 项安排"))
+                        let previewLimit = 4
+                        LioDayStops(day: day, language: language, maximumStops: previewLimit)
+                        let remaining = day.stops.count - previewLimit
+                        if remaining > 0 {
+                            Text(language.text(remaining == 1 ? "1 more stop" : "\(remaining) more stops", "还有 \(remaining) 项安排"))
                                 .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                                 .accessibilityIdentifier("lio.trip.more-stops")
                         }

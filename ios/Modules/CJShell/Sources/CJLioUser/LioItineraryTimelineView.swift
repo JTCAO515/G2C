@@ -188,13 +188,25 @@ struct LioItineraryTimelineView: View {
     }
 
     private func stopRow(_ stop: LioRichItinerary.Stop, number: Int, last: Bool) -> some View {
-        HStack(alignment: .top, spacing: 10) {
-            Text(stop.time ?? "—").font(.subheadline.weight(.semibold)).monospacedDigit()
-                .frame(width: 48, alignment: .trailing).padding(.top, 14)
-            VStack(spacing: 0) {
-                Text("\(number)").font(.caption.weight(.bold)).foregroundStyle(LioTheme.onVermilion)
-                    .frame(width: 24, height: 24).background(LioTheme.vermilion, in: Circle()).padding(.top, 12)
-                Rectangle().fill(LioTheme.hairline).frame(width: 2).frame(maxHeight: .infinity).opacity(last ? 0 : 1)
+        let stacked = typeSize > .large
+        let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xs))
+                             : AnyLayout(HStackLayout(alignment: .top, spacing: 10))
+        let time = Text(stop.time ?? "—").font(.subheadline.weight(.semibold)).monospacedDigit()
+        let badge = Text("\(number)").font(.caption.weight(.bold)).foregroundStyle(LioTheme.onVermilion)
+        return layout {
+            if stacked {
+                HStack(spacing: LioTheme.Spacing.sm) {
+                    time.fixedSize()
+                    badge.fixedSize().padding(.horizontal, 10).padding(.vertical, 4)
+                        .background(LioTheme.vermilion, in: Capsule())
+                }
+                .padding(.top, LioTheme.Spacing.xs)
+            } else {
+                time.frame(width: 48, alignment: .trailing).padding(.top, 14)
+                VStack(spacing: 0) {
+                    badge.frame(width: 24, height: 24).background(LioTheme.vermilion, in: Circle()).padding(.top, 12)
+                    Rectangle().fill(LioTheme.hairline).frame(width: 2).frame(maxHeight: .infinity).opacity(last ? 0 : 1)
+                }
             }
             VStack(alignment: .leading, spacing: 6) {
                 if stop.kind != .unspecified {
@@ -233,10 +245,13 @@ struct LioItineraryTimelineView: View {
 
     private func legRow(_ leg: LioRichItinerary.Leg) -> some View {
         HStack(spacing: 10) {
-            Spacer().frame(width: 48)
-            Rectangle().fill(LioTheme.hairline).frame(width: 2, height: 34).padding(.horizontal, 11)
+            if typeSize <= .large {
+                Spacer().frame(width: 48)
+                Rectangle().fill(LioTheme.hairline).frame(width: 2, height: 34).padding(.horizontal, 11)
+            }
             Label(leg.description(language), systemImage: leg.symbol)
                 .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                .padding(.vertical, typeSize > .large ? LioTheme.Spacing.xs : 0)
         }
     }
 
