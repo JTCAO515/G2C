@@ -68,8 +68,24 @@ struct LioToolsView: View {
     private func suggestions(_ context: LioToolContext, visible: [LioTool]) -> some View {
         TimelineView(.everyMinute) { clock in
             let (stage, hour) = suggestionMoment(context, now: clock.date)
-            LioToolSuggestionRow(stage: stage, hour: hour, available: Set(visible), language: language) { route in
-                path.wrappedValue.append(route)
+            let tools = LioToolSuggestions.pick(stage: stage, hour: hour, available: Set(visible))
+            if !tools.isEmpty {
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                    heading(language.text("Useful right now", "此刻用得上"))
+                        .accessibilityIdentifier("lio.tools.suggestions.title")
+                    toolButtons(tools) { tool in
+                        if let route = LioToolSuggestions.route(for: tool, stage: stage, hour: hour) {
+                            Button {
+                                path.wrappedValue.append(route)
+                            } label: {
+                                toolTitle(tool)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(tool.name(language))
+                            .accessibilityIdentifier("lio.tools.suggestion." + tool.rawValue)
+                        }
+                    }
+                }
             }
         }
     }
@@ -91,9 +107,9 @@ struct LioToolsView: View {
 
     private var columnCount: Int { typeSize.isAccessibilitySize ? 1 : 2 }
 
-    /// The cards in rows of `columnCount`.
-    private func rows(_ tools: [LioTool]) -> [[LioTool]] {
-        stride(from: 0, to: tools.count, by: columnCount).map { Array(tools[$0..<min($0 + columnCount, tools.count)]) }
+    /// The cards in rows of `columns`.
+    private func rows(_ tools: [LioTool], columns: Int) -> [[LioTool]] {
+        stride(from: 0, to: tools.count, by: columns).map { Array(tools[$0..<min($0 + columns, tools.count)]) }
     }
 
     var body: some View {
@@ -118,7 +134,8 @@ struct LioToolsView: View {
                         suggestions(context, visible: visible)
                         ForEach(home.sections) { section in
                             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                                LioToolGroupHeading(group: section.group, language: language)
+                                heading(section.group.title(language))
+                                    .accessibilityIdentifier("lio.tools.group." + section.group.rawValue)
                                 grid(section.tools, grouped: true)
                                 ForEach(LioToolCatalog.shortcuts(in: section, visible: visible), id: \.self) { tool in
                                     shortcut(tool)
@@ -155,42 +172,52 @@ struct LioToolsView: View {
         .tint(LioTheme.vermilion)
     }
 
+    private func heading(_ title: String) -> some View {
+        Text(title)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(LioTheme.inkSecondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityAddTraits(.isHeader)
+    }
+
     private func quickAccess(_ tools: [LioTool]) -> some View {
-        let layout = typeSize >= .xxLarge
-            ? AnyLayout(VStackLayout(spacing: LioTheme.Spacing.sm))
-            : AnyLayout(HStackLayout(alignment: .top, spacing: LioTheme.Spacing.sm))
-        return VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            Text(language.text("Quick access", "常用工具"))
-                .lioTypeface(.section)
-                .foregroundStyle(LioTheme.ink)
-                .accessibilityAddTraits(.isHeader)
-            layout {
-                ForEach(tools, id: \.self) { tool in
-                    link(tool, identifier: tool.identifier) {
-                        VStack(spacing: LioTheme.Spacing.xxs) {
-                            Image(systemName: tool.symbol)
-                                .font(.title3.weight(.semibold))
-                                .foregroundStyle(LioTheme.vermilion)
-                            Text(tool.name(language))
-                                .font(.subheadline.bold())
-                                .foregroundStyle(LioTheme.ink)
-                                .multilineTextAlignment(.center)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .padding(LioTheme.Spacing.xs)
-                        .frame(maxWidth: .infinity, minHeight: 64, maxHeight: .infinity)
-                        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-                    }
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            heading(language.text("Quick access", "常用工具"))
+            toolButtons(tools) { tool in
+                link(tool, identifier: tool.identifier) {
+                    toolTitle(tool)
                 }
             }
-            .fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    private func toolButtons<Content: View>(_ tools: [LioTool],
+                                             @ViewBuilder button: @escaping (LioTool) -> Content) -> some View {
+        let columns = typeSize >= .xxLarge ? 1 : (tools.count == 3 ? 3 : 2)
+        return Grid(horizontalSpacing: LioTheme.Spacing.xs, verticalSpacing: LioTheme.Spacing.xs) {
+            ForEach(rows(tools, columns: columns), id: \.self) { row in
+                GridRow {
+                    ForEach(row, id: \.self) { tool in button(tool) }
+                }
+            }
+        }
+    }
+
+    private func toolTitle(_ tool: LioTool) -> some View {
+        Text(tool.name(language))
+            .font(.subheadline.bold())
+            .foregroundStyle(LioTheme.ink)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(LioTheme.Spacing.xs)
+            .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+            .contentShape(Rectangle())
     }
 
     private func shortcut(_ tool: LioTool) -> some View {
         link(tool, identifier: "lio.shortcut." + tool.rawValue) {
             HStack {
-                Image(systemName: tool.symbol)
                 Text(tool.name(language))
                     .font(.body)
                     .foregroundStyle(LioTheme.ink)
@@ -208,7 +235,7 @@ struct LioToolsView: View {
     /// An eager grid preserves offscreen cards for the Dynamic Type audit (#1742).
     private func grid(_ tools: [LioTool], grouped: Bool) -> some View {
         Grid(horizontalSpacing: LioTheme.Spacing.sm, verticalSpacing: LioTheme.Spacing.sm) {
-            ForEach(rows(tools), id: \.self) { row in
+            ForEach(rows(tools, columns: columnCount), id: \.self) { row in
                 GridRow(alignment: .top) {
                     // #2675: in the grouped layout a card alone in its row takes the whole row, so a one-card group
                     // ("Help") or the last card of an odd group no longer leaves half a row empty.
@@ -275,23 +302,13 @@ struct LioToolUnavailableView: View {
     }
 }
 
-/// One tool card: tinted icon, name and a one-sentence summary on a `surface` card.
+/// Shared by the Tools grid and the category directories.
 struct LioToolCard: View {
     let tool: LioTool
     let language: LioLanguage
-    /// The icon's tile grows with the symbol (both follow `.title3`), so wide symbols such as `house.and.flag`
-    /// stay inside it at accessibility text sizes.
-    @ScaledMetric(relativeTo: .title3) private var iconTile: CGFloat = 36
 
     var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Image(systemName: tool.symbol)
-                .font(.title3.weight(.semibold))
-                // #2675 (spec §5.3): "Getting around" tools are porcelain, like their group badge.
-                .foregroundStyle(LioToolCatalog.groupsByTool[tool] == .transit ? LioTheme.porcelain : LioTheme.vermilion)
-                .frame(width: iconTile, height: iconTile)
-                .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-                .accessibilityHidden(true)
             // No line limit (#1821): at larger text sizes the name and summary wrap and the card grows, so nothing
             // is cut off. The text size is never reduced.
             Text(tool.name(language))
@@ -302,10 +319,9 @@ struct LioToolCard: View {
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
         }
         .multilineTextAlignment(.leading)
-        .frame(maxWidth: .infinity, minHeight: 108, maxHeight: .infinity, alignment: .topLeading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(LioTheme.Spacing.md)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
         .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
