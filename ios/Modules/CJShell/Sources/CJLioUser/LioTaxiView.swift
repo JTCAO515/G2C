@@ -51,7 +51,13 @@ struct LioTaxiView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 routeCard
-                pickupStatus
+                if sessionIsCurrent() {
+                    pickupStatus
+                } else {
+                    Text(message(LioTaxiFailure.signInRequired))
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .accessibilityIdentifier("lio.taxi.pickup.session-expired")
+                }
                 if let recentNotice { Text(recentNotice).foregroundStyle(LioTheme.inkSecondary) }
                 estimateCard
                 if LioStateKind.redesignEnabled, let failure {
@@ -488,6 +494,7 @@ private struct LioTaxiPlacePicker: View {
     let locating: Bool
     let useCurrentLocation: () -> Void
     @Environment(\.lioLocationConsent) private var locationConsent
+    @Environment(\.lioConsentSessionIsCurrent) private var sessionIsCurrent
     @State private var asksForLocation = false
     var initialQuery = ""
     let select: (LioTaxiPlace) -> Void
@@ -522,13 +529,13 @@ private struct LioTaxiPlacePicker: View {
                             .font(.headline)
                             .frame(minHeight: 44)
                     }
-                    .disabled(locating)
+                    .disabled(locating || !sessionIsCurrent())
                     .accessibilityIdentifier("lio.taxi.pickup.current")
                     .sheet(isPresented: $asksForLocation) {
                         if let locationConsent {
                             LioLocationConsentSheet(language: language, allow: {
                                 asksForLocation = false
-                                if locationConsent.allow() { useCurrentLocation() }
+                                if sessionIsCurrent(), locationConsent.allow() { useCurrentLocation() }
                             }, decline: { asksForLocation = false })
                         }
                     }
