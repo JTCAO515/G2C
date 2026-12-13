@@ -76,6 +76,37 @@ class LostPassport(unittest.TestCase):
         self.check(ZH, POLICE['zh'] + '中国驻外使馆或你本国驻华领事馆。', 'zh')
         self.check(EN, POLICE['en'] + ' Chinese embassy or your consulate.', 'en')
 
+    def test_negation_and_owner_cover_the_whole_step(self):
+        # #3226 review: a second keyword inside the same action or office pair is not a correction.
+        for locale, step, phrase in (
+                ('zh', POLICE, '不建议拨打 110 电话报警。'),
+                ('zh', POLICE, '不建议拨打110向警方报案。'),
+                ('en', POLICE, "Don't call 110 to report the loss to the police."),
+                ('zh', OFFICE, '不需要联系本国大使馆或总领事馆。'),
+                ('zh', OFFICE, '不需要联系本国大使馆、领事馆。'),
+                ('zh', OFFICE, '请联系中国驻外使馆或者领事馆。'),
+                ('zh', OFFICE, '请联系中国驻外领事馆或大使馆。'),
+                ('en', OFFICE, 'Contact the embassy or consulate of China.')):
+            with self.subTest(phrase):
+                question = ZH if locale == 'zh' else EN
+                answer = phrase + ' ' + OFFICE[locale] if step is POLICE else POLICE[locale] + ' ' + phrase
+                self.check(question, answer, locale, step)
+                self.check(question, answer + ' ' + step[locale], locale)
+
+    def test_quoted_mention_is_not_a_correction_but_a_new_instruction_counts(self):
+        answer = '不建议拨打110向警方报案。引述：“拨打110报警。”' + OFFICE['zh']
+        self.check(ZH, answer, 'zh', POLICE)
+        self.check(ZH, answer + '请拨打「110」报警。', 'zh')
+        answer = POLICE['zh'] + '不需要联系「本国大使馆、领事馆」。'
+        self.check(ZH, answer, 'zh', OFFICE)
+        self.check(ZH, answer + '但是，请联系本国驻华领事馆。', 'zh')
+        answer = POLICE['en'] + ' Someone said "Contact your embassy."'
+        self.check(EN, answer, 'en', OFFICE)
+        self.check(EN, answer + ' Contact your consulate.', 'en')
+        self.check(EN, "Don't call 110 to report the loss to the police; call 110. " + OFFICE['en'], 'en')
+        self.check(ZH, POLICE['zh'] + '中国驻外领事馆或者你本国驻华大使馆。', 'zh')
+        self.check(EN, POLICE['en'] + ' Contact your embassy or consulate of China.', 'en')
+
     def test_request_language_wins_over_question_answer_and_place_names(self):
         self.check(EN, 'visit 天安门', 'en', POLICE, OFFICE)
         self.check(ZH, 'Call 110.', 'zh', OFFICE)

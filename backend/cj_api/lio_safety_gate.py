@@ -1134,17 +1134,35 @@ _SENTENCE_END = _r(r'[。？！?!.;；\n]')
 # Ignore the whole mention, so "报警电话是 110 但不建议打" cannot pass on either keyword.
 _NOT_A_CALL = _r(r'报警电话(?:是|为)?\s*110\s*,?\s*(?:但|不过)?不(?:建议|需要)打',
                  r'(?<=\d)110|110(?=\d)|110(?:\.\d+)?\s*(?:元|块|人民币|yuan|rmb|cny)|(?:¥|费用|人民币|rmb|cny)\s*110')
-_CHINESE_MISSION = _r(r'中国(?:驻[\u4e00-\u9fff]{1,8}?)?(?:大?使领?馆|领事?馆)(?:\s*[或和及、/]\s*总?领事?馆)?',
-                      r"\b(?:chinese|china's) (?:embassy|consulate)(?: (?:or|and) consulate)?\b",
-                      r'\b(?:embassy|consulate) of china\b')
-# Each keyword is checked separately. Keep the negation through the second keyword in "拨打110报警"
-# or "联系本国大使馆或领事馆", without consuming an independent instruction that follows.
+# Count one mention per action or coordinated pair, not one per keyword. A different owner or a
+# new instruction starts a separate match ("Chinese embassy or your consulate", "不用报警。请报案").
+_ZH_OFFICE = r'(?:大?使领?馆|总?领事?馆)'
+_EN_OFFICE = r'(?:embassy|consulate)'
+_ZH_OFFICES = rf'{_ZH_OFFICE}(?:[ \t]*(?:或者?|以及|[和及、/])[ \t]*{_ZH_OFFICE})?'
+_EN_OFFICES = rf'\b{_EN_OFFICE}(?:[ \t]*(?:\bor\b|\band\b|/)[ \t]*{_EN_OFFICE})?\b'
+# A trailing "of China" can qualify both names, but never reaches back over an explicit "your".
+_CHINESE_MISSION = _r(r'中国(?:驻[\u4e00-\u9fff]{1,8}?)?' + _ZH_OFFICES,
+                      r"\b(?:chinese|china's) " + _EN_OFFICES,
+                      r"(?<!your )(?<!country's )" + _EN_OFFICES + r' of china\b',
+                      r'\b' + _EN_OFFICE + r' of china\b')
+_POLICE_STEP, _OFFICE_STEP = _PASSPORT_RULE.essentials
+_REPORT_MENTION = _r(
+    r'110[ \t]*(?:电话[ \t]*)?(?:向(?:当地)?(?:警方|公安局?|派出所)[ \t]*)?(?:报警|报案)',
+    r'110 to report (?:it|(?:the|your|a) (?:passport )?(?:loss|theft)) to (?:the )?police\b',
+    _POLICE_STEP[0].pattern)
+_OFFICE_MENTION = _r(_ZH_OFFICES, _EN_OFFICES, _OFFICE_STEP[0].pattern)
 _STEP_NEGATED = _r(
     lio_safety._NEGATION.pattern,
-    r'(?:别|不要|不用|无需|不必|没必要|不建议|不需要)(?:你|您)?\s*(?:去|到|向|联系|拨?打(?:\s*110)?)?'
-    r'(?:附近的?|你?本国(?:驻华)?|驻华)?(?:派出所|公安局?|大|大?使馆[或和及])?\s*$',
-    r"\b(?:don't|do not|never|no need to)(?: need to)?(?: go to| call| contact|(?: call 110 to)? report (?:it )?to)?"
-    r"(?: the| your(?: country's)?)?(?: embassy (?:or|and))?\s+$")
+    r'(?:别|不要|不用|无需|不必|没必要|不建议|不需要)(?:你|您)?\s*(?:去|到|向|联系|拨打|打)?'
+    r'(?:附近的?|你?本国(?:驻华)?|驻华)?(?:派出所|公安局?)?\s*$',
+    r"\b(?:don't|do not|never|no need to)(?: need to)?(?: go to| call| dial| contact| report (?:it )?to)?"
+    r"(?: the| your(?: country's)?)?\s+$")
+# A reported quote alone is not a new instruction. Quotes around a number or office name still
+# belong to the surrounding action ("请拨打「110」", "不需要联系「本国大使馆」").
+_REPORTED_STEP = _r(
+    r'(?:引述|引用|原话|有人说|你说过?|错误示例|\b(?:quote|someone said|you said|bad example)\b)[ \t]*:?[ \t]*'
+    r"""(?:「[^」]*」|『[^』]*』|“[^”]*”|"[^"]*"|'(?:[^']|(?<=[a-z])'(?=[a-z]))*')""")
+_STEP_QUOTES = _r(r'[「」『』“”"]', r"(?<![a-z])'|'(?![a-z])")
 
 
 def _passport_what_if(text):
@@ -1175,8 +1193,11 @@ def answer_lacks(question, answer, locale):
     # Only repeat the full gate for a candidate question. An actual loss already has a reviewed lead.
     if not _passport_what_if(_old_text(question)) or 'lost_documents' in recognise(question):
         return ()
-    plain = normalize(answer)
+    plain = _STEP_QUOTES.sub('', _REPORTED_STEP.sub(' ', normalize(answer)))
     locale = 'zh' if locale == 'zh' else 'en'
-    police, mission = _PASSPORT_RULE.essentials
-    return tuple(line[locale] for (pattern, line), excluded in ((police, _NOT_A_CALL), (mission, _CHINESE_MISSION))
-                 if not _step_present(pattern, _blank(excluded, plain)))
+    missing = []
+    if not _step_present(_REPORT_MENTION, _blank(_NOT_A_CALL, plain)):
+        missing.append(_POLICE_STEP[1][locale])
+    if not _step_present(_OFFICE_MENTION, _blank(_CHINESE_MISSION, plain)):
+        missing.append(_OFFICE_STEP[1][locale])
+    return tuple(missing)
