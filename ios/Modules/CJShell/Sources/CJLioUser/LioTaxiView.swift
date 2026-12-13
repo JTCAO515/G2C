@@ -336,7 +336,7 @@ struct LioTaxiView: View {
     }
 
     private func isCurrent(_ operation: LioTaxiRequestState.Operation) -> Bool {
-        !Task.isCancelled && requests.accepts(operation, route: route)
+        !Task.isCancelled && endpoints.accepts(operation, in: requests)
     }
 
     private func perform(_ operation: LioTaxiRequestState.Operation) async {

@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 
 /// The taxi page's "trip places" (#1741): the confirmed places of the formal saved trip (saved plans v2, their
 /// `itinerary`), not the chat's draft itineraries. A place is a destination only when it was matched to a real
@@ -13,12 +14,37 @@ enum LioTaxiTripPlaces {
             let journeyID: String?
             let localStore: UUID?
             let tripID: String
+            let version: Int64
             let item: Item
         }
         let key: Key
         let isCurrent: @MainActor @Sendable (LioTaxiPlace) -> Bool
 
         static func == (lhs: Self, rhs: Self) -> Bool { lhs.key == rhs.key }
+    }
+
+    /// SwiftUI can coalesce a refusal and a recovery. Observe the main-actor source directly
+    /// so a selection cannot become current again without another explicit choice.
+    @MainActor private final class Continuity {
+        private let matches: @MainActor () -> Bool
+        private var ended = false
+
+        init(matches: @escaping @MainActor () -> Bool) {
+            self.matches = matches
+            observe()
+        }
+
+        var current: Bool { !ended && matches() }
+
+        private func observe() {
+            guard !ended else { return }
+            // Observation fires before mutation. Check the outgoing state before every subsequent
+            // change, including the one restoring access. The caller also checks the live state.
+            let valid = withObservationTracking { matches() } onChange: { [weak self] in
+                MainActor.assumeIsolated { self?.observe() }
+            }
+            if !valid { ended = true }
+        }
     }
 
     /// #1723: Tools can open before Trips has bound the Journey for this session.
@@ -28,27 +54,34 @@ enum LioTaxiTripPlaces {
         let journey = source.displayStore(client: client, session: session?.revision)
         let plans = plansForTools(saved: saved, store: store, source: source, client: client,
                                   journey: journey, session: session, isCurrent: isCurrent())
-        let current = journey?.visibleSnapshot
+        let binding = journey.map(ObjectIdentifier.init)
+        let identity = journey?.displayIdentity
+        let continuity = journey.map { store in
+            Continuity { [weak store, weak source] in
+                guard let store, let source, source.displayStore(client: client, session: session?.revision) === store
+                else { return false }
+                return store.displayIdentity == identity
+            }
+        }
         return confirmed(in: plans) { plan, item in
-            let fromJourney = current?.trip?.tripID == plan.tripID
+            let fromJourney = identity?.trip?.tripID == plan.tripID
             let key = Reference.Key(session: session?.revision, owner: client?.owner,
-                                    journeyID: fromJourney ? current?.journey?.journeyID : nil,
-                                    localStore: fromJourney ? nil : saved.storeID, tripID: plan.tripID, item: item)
-            return Reference(key: key) { [weak journey, weak saved] selected in
-                // Async responses can arrive before SwiftUI redraws the picker.
-                guard isCurrent() else { return false }
-                let live: LioPlanSummary?
-                if let id = key.journeyID {
-                    guard let snapshot = journey?.visibleSnapshot, snapshot.journey?.journeyID == id,
-                          snapshot.trip?.tripID == key.tripID else { return false }
-                    live = LioJourneyPlans.plan(of: snapshot)
-                } else {
-                    guard let saved, !saved.unreadable, saved.storeID == key.localStore,
-                          journey?.withdrawnTripIDs.contains(key.tripID) != true else { return false }
-                    live = saved.plans.first { $0.tripID == key.tripID }
-                    if let journey, journey.visibleSnapshot == nil, live?.source != .template { return false }
-                }
-                guard let live else { return false }
+                                    journeyID: fromJourney ? identity?.journeyID : nil,
+                                    localStore: fromJourney ? nil : saved.storeID, tripID: plan.tripID,
+                                    version: plan.tripVersion, item: item)
+            let needsJourney = client != nil && (fromJourney || plan.source != .template)
+            return Reference(key: key) { [weak source, weak saved] selected in
+                let active = isCurrent()
+                guard active, let source, let saved, !needsJourney || continuity?.current == true else { return false }
+                // The callback can still hold the old candidates. Resolve the actual plan again,
+                // including Journey precedence, adoption, withdrawal and session binding.
+                let bound = source.displayStore(client: client, session: session?.revision)
+                // An already bound session must not fall back to first-open rules after rebinding.
+                if let binding, bound.map(ObjectIdentifier.init) != binding { return false }
+                let visible = plansForTools(saved: saved, store: store, source: source, client: client,
+                                            journey: bound, session: session, isCurrent: active)
+                guard let live = visible.first(where: { $0.tripID == key.tripID }), live.tripVersion == key.version,
+                      (bound?.visibleSnapshot?.trip?.tripID == key.tripID) == fromJourney else { return false }
                 let value: LioRichItinerary.Place?
                 switch item {
                 case .stop(let id):
@@ -133,8 +166,14 @@ struct LioTaxiEndpoints {
         return LioTaxiRoute(pickup: pickup, destination: destination)
     }
 
-    func driver(_ selected: LioTaxiPlace?) -> LioTaxiPlace? {
+    @MainActor func driver(_ selected: LioTaxiPlace?) -> LioTaxiPlace? {
         guard let selected, selected.sameSelection(as: destination) else { return nil }
         return selected
+    }
+
+    @MainActor func accepts(_ operation: LioTaxiRequestState.Operation, in requests: LioTaxiRequestState) -> Bool {
+        requests.accepts(operation, route: route)
+            && operation.route.destination.sameSelection(as: destination)
+            && operation.route.pickup.sameSelection(as: pickup)
     }
 }

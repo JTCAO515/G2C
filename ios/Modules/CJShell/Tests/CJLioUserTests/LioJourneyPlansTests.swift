@@ -1059,7 +1059,17 @@ extension LioJourneyPlansTests {
         #expect(places().isEmpty)
         await refresh()
         #expect(places() == expected)
+        let before = places()
+        let selected = try #require(before.first)
+        let pickup = try #require(before.last).independent
+        var request = LioTaxiRequestState()
+        request.start(.handoff, route: .init(pickup: pickup, destination: selected))
+        let pending = try #require(request.current)
         await refresh()
+        let late = LioTaxiEndpoints(pickup: pickup, destination: selected, candidates: before)
+        #expect(late.driver(selected) == nil)
+        #expect(late.route == nil)
+        #expect(!request.accepts(pending, route: late.route))
         #expect(places().first?.addressZH == "乙路1号")
         await refresh() // The same ID was explicitly withdrawn. Its phone copy must not reappear.
         #expect(bound.withdrawnTripIDs.contains(id) && places().isEmpty)
@@ -1170,5 +1180,96 @@ extension LioJourneyPlansTests {
         host.current = false
         let endpoints = LioTaxiEndpoints(pickup: nil, destination: chosen, candidates: candidates)
         #expect(endpoints.destination == nil && endpoints.driver(chosen) == nil)
+    }
+}
+
+extension LioJourneyPlansTests {
+    @MainActor @Test(arguments: [401, 403, 200])
+    func recoveryBeforeRedrawNeverReplaysAnOldTaxiAction(_ status: Int) async throws {
+        let host = TaxiHost(), store = host.store(host.owner), client = host.server.journeyClient(host.owner)
+        let model = LioSavedPlansModel(store: store)
+        let original = try reply("甲")
+        host.server.script = [.json(original), .offline, status == 200 ? .json(Self.journeyJSON) : .status(status, "{}"),
+                              .json(original)]
+        func refresh() async { await host.source.refresh(client: client, session: host.session.revision) }
+        await refresh()
+        let before = host.places(model, store, client)
+        let chosen = try #require(before.first), pickup = try #require(before.last).independent
+        var requests = LioTaxiRequestState()
+        requests.start(.handoff, route: .init(pickup: pickup, destination: chosen))
+        let old = try #require(requests.current)
+        await refresh()
+        #expect(chosen.usable(in: before))
+        await refresh()
+        await refresh() // No read of the endpoints, no onChange and no retire() between publications.
+        let after = host.places(model, store, client)
+        let stale = LioTaxiEndpoints(pickup: pickup, destination: chosen, candidates: before)
+        #expect(stale.driver(chosen) == nil && stale.route == nil)
+        #expect(!requests.accepts(old, route: stale.route))
+        #expect(!chosen.usable(in: after))
+        let swapped = LioTaxiEndpoints(pickup: chosen, destination: pickup, candidates: before)
+        #expect(swapped.pickup == nil && swapped.destination == pickup)
+        let again = try #require(after.first)
+        #expect(again == chosen && again.usable(in: after) && chosen.independent.usable(in: after))
+        let renewed = LioTaxiEndpoints(pickup: pickup, destination: again, candidates: after)
+        #expect(renewed.driver(chosen) == nil && renewed.driver(again) == again)
+        #expect(!renewed.accepts(old, in: requests))
+        requests.retire()
+        requests.start(.handoff, route: try #require(renewed.route))
+        let fresh = try #require(requests.current)
+        #expect(renewed.accepts(fresh, in: requests) && !renewed.accepts(old, in: requests))
+    }
+
+    @MainActor @Test func sameVersionTakeoverOfALocalPointInvalidatesTheOriginalArray() async throws {
+        let host = TaxiHost()
+        defer { try? FileManager.default.removeItem(at: host.root) }
+        let store = host.store(host.owner), client = host.server.journeyClient(host.owner)
+        let original = try JourneyV1.snapshot(Data(reply("甲", trip: "trip-1").utf8))
+        try store.save(try #require(LioJourneyPlans.plan(of: original)))
+        let model = LioSavedPlansModel(store: store)
+        host.server.script = [.json(Self.journeyJSON), .offline, .json(try reply("乙", trip: "trip-1"))]
+        func refresh() async { await host.source.refresh(client: client, session: host.session.revision) }
+        await refresh()
+        let before = host.places(model, store, client)
+        let chosen = try #require(before.first)
+        await refresh()
+        #expect(chosen.usable(in: before))
+        await refresh()
+        let new = try #require(host.places(model, store, client).first)
+        #expect(chosen.id == new.id && chosen.addressZH != new.addressZH)
+        #expect(!chosen.usable(in: before) && chosen.independent.usable(in: before))
+    }
+}
+
+extension LioJourneyPlansTests {
+    @MainActor @Test func aFreshVersionOrSessionCannotAuthorizeAnEarlierTaxiCallback() async throws {
+        let host = TaxiHost()
+        defer { try? FileManager.default.removeItem(at: host.root) }
+        let store = host.store(host.owner), client = host.server.journeyClient(host.owner)
+        try store.saveTemplate(LioRoadbookTemplates.all(.english)[0])
+        let model = LioSavedPlansModel(store: store)
+        let original = try reply("丙")
+        var root = try #require(JSONSerialization.jsonObject(with: Data(original.utf8)) as? [String: Any])
+        var trip = try #require(root["trip"] as? [String: Any])
+        trip["version"] = 5 // Same place, content and trip ID.
+        root["trip"] = trip
+        let next = String(decoding: try canonical(root), as: UTF8.self)
+        host.server.script = [.json(original), .json(original), .json(next), .offline]
+        func refresh() async { await host.source.refresh(client: client, session: host.session.revision) }
+        await refresh()
+        let before = host.places(model, store, client)
+        let selected = try #require(before.first), template = try #require(before.last)
+        await refresh()
+        #expect(selected.usable(in: before))
+        await refresh()
+        let after = host.places(model, store, client)
+        let newer = try #require(after.first)
+        #expect(selected == newer && !selected.usable(in: before))
+        #expect(template.usable(in: after) && newer.usable(in: after))
+        host.session = .init(revision: UUID(), available: true)
+        await refresh()
+        #expect(!newer.usable(in: after))
+        #expect(!template.usable(in: before))
+        #expect(template.independent.usable(in: before))
     }
 }

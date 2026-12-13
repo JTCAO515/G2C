@@ -42,13 +42,15 @@ struct LioTaxiPlace: Codable, Equatable, Identifiable, Sendable {
         return place
     }
 
-    func sameSelection(as other: Self?) -> Bool {
-        self == other && tripReference == other?.tripReference
+    /// A user may select the same value again after the old choice was revoked.
+    @MainActor func sameSelection(as other: Self?) -> Bool {
+        guard self == other, tripReference == other?.tripReference else { return false }
+        return tripReference?.isCurrent(self) != false && other?.tripReference?.isCurrent(self) != false
     }
 
     @MainActor func usable(in candidates: [Self]) -> Bool {
         guard let tripReference else { return true }
-        return candidates.contains { sameSelection(as: $0) } && tripReference.isCurrent(self)
+        return candidates.contains { self == $0 && tripReference == $0.tripReference } && tripReference.isCurrent(self)
     }
 
     func name(in language: LioLanguage) -> String {
