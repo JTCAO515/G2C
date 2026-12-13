@@ -161,14 +161,45 @@ _OTHER_BEFORE = re.compile(_OTHER_PLACE + r"(?:的|之)?$|" + _OTHER_PLACE + r"(
 _OTHER_AFTER = re.compile(r'^\s*(?:[（(]\s*)?(?:在|位于)?' + _OTHER_PLACE
                           + r"|^\s*(?:,\s*)?(?:[（(]\s*)?(?:(?:in|at|of|from)\s+)?(?:the\s+)?" + _OTHER_PLACE, re.I)
 
+# #2740: the Qinhan Gallery has no booking rule of its own. Its parent museum's
+# name can come before it (陕历博秦汉馆) or after it (Qinhan Gallery of ...).
+_QINHAN = (r'(?:秦汉\s*(?:(?:分|博物)?馆|(?=[）)]))'
+           r'|qin[\s-]*(?:(?:and|&)[\s-]*)?han(?:[\s-]+(?:gallery|branch|museum|hall)(?![a-z])|(?=[）)])))')
+_NAME_WRAPPERS = re.compile(r"""['’]s\b|\bthe\b|["'“”‘’「」『』《》]""")
+_QINHAN_AFTER = re.compile(r'\s*(?:的\s*)?(?:[（(,，:：·–—-]\s*)?' + _QINHAN)
+_QINHAN_BEFORE = re.compile(r'(?<![a-z])' + _QINHAN + r'(?:\s+|\s*[（(,，:：·–—-]\s*|\s+(?:of|at|in)\s+)$')
+_MAIN_BUILDING = r'(?:本馆|小寨本?馆|main (?:building|museum)(?![a-z])|xiaozhai)'
+_JOIN = r'(?:[和与及跟、]|(?:and|with|versus|vs\.?)\s+)'
+_ALSO_MAIN = re.compile(r'\s*(?:[）)]\s*)?' + _JOIN + r'\s*(?:its\s+)?' + _MAIN_BUILDING)
+_MAIN_FIRST = re.compile(r'(?:^|[，,。？！?!：:]|\b(?:compare|both)\s+)\s*' + _MAIN_BUILDING + r'\s*' + _JOIN + r'\s*$')
+_MAIN_AFTER = re.compile(r'\s*[（(]?\s*' + _MAIN_BUILDING)
 
-def _names_the_place(folded, name, city=(), *, homonym=False):
+
+def _qinhan_only(folded, start, end):
+    # Ignore label punctuation and articles locally, preserving word boundaries.
+    preceding = _NAME_WRAPPERS.sub(' ', folded[max(0, start - 96):start])
+    following = _NAME_WRAPPERS.sub(' ', folded[end:end + 96])
+    branch = _QINHAN_AFTER.match(following)
+    if branch:
+        following = following[branch.end():]
+    else:
+        if folded.endswith('本馆', start, end) or _MAIN_AFTER.match(following):
+            return False
+        branch = _QINHAN_BEFORE.search(preceding)
+        if not branch:
+            return False
+        preceding = preceding[:branch.start()]
+    # Only count a main building directly coordinated with the whole gallery name.
+    return not (_ALSO_MAIN.match(following) or _MAIN_FIRST.search(preceding))
+
+
+def _names_the_place(folded, name, city=(), *, rule_id):
     """Length of the name when the question names this place, else 0.
 
     Not a landmark mention (故宫旁边, near the museum), and not part of another place's name:
     a Han character right before a Han name (沈阳故宫, 台北故宫) or a letter before a Latin name
     makes it somebody else's, unless what comes before is the attraction's own city (北京故宫) or a
-    lead-in word (预约故宫, 去故宫). For a rule with a namesake elsewhere (`homonym`), another place named
+    lead-in word (预约故宫, 去故宫). For a rule with a namesake elsewhere, another place named
     right on the name (National Palace Museum in Taipei, 台北的故宫) does too, unless the question also
     names the attraction's city. `city` is the rule's city names, casefolded.
     """
@@ -186,9 +217,10 @@ def _names_the_place(folded, name, city=(), *, homonym=False):
         else:
             part_of_other = bool(before) and before.isalpha()
         near = _NEAR.match(folded[end:end + 4]) or _NEAR_BEFORE.search(folded[max(0, start - 14):start])
-        elsewhere = homonym and not own_city and bool(
+        elsewhere = rule_id in _HOMONYM_RULES and not own_city and bool(
             _OTHER_BEFORE.search(folded[max(0, start - 24):start]) or _OTHER_AFTER.match(folded[end:end + 24]))
-        if not part_of_other and not near and not elsewhere:
+        branch = rule_id == 'xian.shaanxi-history-museum' and _qinhan_only(folded, start, end)
+        if not part_of_other and not near and not elsewhere and not branch:
             return len(name)
         start = folded.find(name, end)
     return 0
@@ -202,8 +234,7 @@ def attraction_blocks(question, locale, *, today=None, doc=None):
     hits = []
     for rule in doc['rules']:
         city = tuple(normalized(rule['city'][locale_key]) for locale_key in ('zh', 'en'))
-        homonym = rule.get('id') in _HOMONYM_RULES
-        best = max(((_names_the_place(folded, normalized(name), city, homonym=homonym), normalized(name))
+        best = max(((_names_the_place(folded, normalized(name), city, rule_id=rule['id']), normalized(name))
                     for name in _names(rule)),
                    default=(0, ''))
         if best[0]:

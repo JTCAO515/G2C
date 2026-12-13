@@ -1,13 +1,13 @@
 """#1826 / #1859: reviewed fact blocks read by code and added to the answer prompt, behind a switch."""
 import os
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from types import SimpleNamespace
 from unittest.mock import patch
 
 from cj_api import lio_fact_blocks as blocks
 from cj_api.scene_pack_config import Switches
-from cj_fact.attraction import load_rules
+from cj_fact.attraction import load_rules, review_due
 from cj_fact.business import load_catalogue
 from cj_fact.policy import FactFailure
 
@@ -41,7 +41,7 @@ class Attraction(unittest.TestCase):
                 self.assertEqual(blocks.attraction_blocks(question, 'zh', today=RULES_DAY), [])
 
     def test_the_checked_date_is_a_real_past_date(self):
-        from datetime import datetime, timedelta, timezone
+        from datetime import datetime, timezone
         today = datetime.now(timezone(timedelta(hours=8))).date()
         for rule in load_rules()['rules']:
             with self.subTest(rule=rule['id']):
@@ -85,6 +85,83 @@ class Attraction(unittest.TestCase):
         for question in ('我想去故宫', '去故宫看看要预约吗'):
             self.assertEqual([block.key for block in blocks.attraction_blocks(question, 'zh', today=RULES_DAY)],
                              ['beijing.palace-museum'])
+
+    def test_qinhan_is_not_a_booking_rule_for_the_main_museum(self):
+        for question in ('陕西历史博物馆秦汉馆要预约吗', '陕历博秦汉馆', '西安陕西历史博物馆的秦汉馆',
+                         '陕西历史博物馆（秦汉馆）要预约吗', '秦汉馆（陕历博）', '秦汉馆要买票吗', '陕历博（秦汉）',
+                         'Shaanxi History Museum (Qinhan Gallery)', 'Shaanxi History Museum Qin and Han Branch',
+                         'Shaanxi History Museum (Qin Han)', 'Qinhan Branch, Shaanxi History Museum',
+                         'Qinhan Gallery Shaanxi History Museum tickets', '秦汉馆 陕西历史博物馆',
+                         "Shaanxi History Museum's Qin Han Gallery", 'Qinhan Gallery of the Shaanxi History Museum',
+                         'Tickets for the Qin and Han Gallery at Shaanxi History Museum?', 'Qinhan Gallery tickets'):
+            with self.subTest(question=question):
+                locale = 'en' if question.isascii() else 'zh'
+                self.assertEqual(blocks.attraction_blocks(question, locale, today=date(2026, 12, 13)), [])
+
+    def test_qinhan_qualifies_one_mention_not_the_whole_question(self):
+        for question in ('陕西历史博物馆要预约吗', '陕历博本馆怎么去', '陕西历史博物馆（小寨馆）怎么预约',
+                         '陕西历史博物馆秦汉馆和陕西历史博物馆本馆分别怎么预约',
+                         '陕西历史博物馆本馆和陕西历史博物馆秦汉馆有什么区别',
+                         '陕历博本馆和秦汉馆分别要预约吗', '陕历博秦汉馆和本馆分别要预约吗',
+                         '秦汉馆，陕西历史博物馆本馆也要预约吗', 'Shaanxi History Museum tickets',
+                         'Shaanxi History Museum (Qinhan Gallery) and its main building',
+                         'Compare Shaanxi History Museum (Qinhan Gallery) with Shaanxi History Museum (Main Building)',
+                         'Do I need to book the Shaanxi History Museum and the Qinhan Gallery?'):
+            with self.subTest(question=question):
+                locale = 'en' if question.isascii() else 'zh'
+                main, = blocks.attraction_blocks(question, locale, today=date(2026, 12, 13))
+                self.assertEqual(main.key, 'xian.shaanxi-history-museum')
+                self.assertIn('requirement=required', main.text)
+                self.assertIn('release time=17:00', main.text)
+        for question in ('陕西历史博物馆秦汉馆和故宫需要预约吗', 'Shaanxi History Museum – Qinhan Gallery and the Forbidden City'):
+            with self.subTest(question=question):
+                locale = 'en' if question.isascii() else 'zh'
+                palace, = blocks.attraction_blocks(question, locale, today=date(2026, 12, 13))
+                self.assertEqual(palace.key, 'beijing.palace-museum')
+
+    def test_quoted_gallery_names_and_explicit_comparisons_reach_the_prompt_with_the_right_sources(self):
+        from cj_api.lio_harness import TurnRequest, handle_turn
+        from cj_api.lio_harness.testing import ports
+
+        gallery_only = (
+            '陕历博的秦汉馆要预约吗？', '陕历博的“秦汉馆”要预约吗？', '陕西历史博物馆「秦汉馆」要预约吗？',
+            'Do I need a reservation for Shaanxi History Museum (Qinhan Gallery)?',
+            'Do I need a reservation for Shaanxi History Museum (the Qinhan Gallery)?',
+            'Do I need to book Shaanxi History Museum’s “Qinhan Gallery”?',
+            'Do I need tickets for “Qinhan Gallery” at the Shaanxi History Museum?',
+            '本馆我上周去过了。陕历博的“秦汉馆”要预约吗？',
+            'Can I book Shaanxi History Museum (the Qinhan Gallery)? I visited the main building last year.',
+        )
+        both = (
+            '陕历博秦汉馆跟本馆都要预约吗？', '陕历博的“秦汉馆”和“本馆”有何区别？',
+            'Do I need to book both the Qinhan Gallery of Shaanxi History Museum and its main building?',
+            'Compare Shaanxi History Museum (Qinhan Gallery) with its main building. Do both require reservations?',
+            'Compare the main building with the Qinhan Gallery of Shaanxi History Museum.',
+        )
+        day = date(2026, 12, 13)
+        card = 'attraction.booking.xian-shaanxi-history-museum'
+        for questions, main in ((gallery_only, False), (both, True)):
+            for question in questions:
+                with self.subTest(question=question):
+                    locale = 'zh' if '馆' in question else 'en'
+                    found = blocks.collect(question, locale, today=day)
+                    self.assertEqual([b.key for b in found], ['xian.shaanxi-history-museum'] if main else [])
+                    self.assertEqual('release time=17:00' in blocks.prompt_text(found, locale), main)
+                    wired = ports(['OK'])
+                    result = handle_turn(TurnRequest('run-1', 'scope-1', 'message-1', question, locale, day, None), wired)
+                    self.assertEqual(result.trace['cards'].count(card), int(main))
+                    self.assertEqual('17:00' in wired.model.requests[0].messages[-1]['content'], main)
+                    self.assertEqual(any(s.key.startswith(card + ':') for s in result.reply.sources), main)
+
+    def test_qinhan_and_main_respect_the_review_cutoff(self):
+        doc = load_rules()
+        rule = next(r for r in doc['rules'] if r['id'] == 'xian.shaanxi-history-museum')
+        due = review_due(doc, rule)
+        for day in (due - timedelta(days=1), due, due + timedelta(days=1)):
+            with self.subTest(day=day):
+                self.assertEqual(blocks.attraction_blocks('陕西历史博物馆秦汉馆要预约吗', 'zh', today=day), [])
+                main = blocks.attraction_blocks('陕西历史博物馆本馆要预约吗', 'zh', today=day)
+                self.assertEqual([block.key for block in main], [rule['id']] if day < due else [])
 
     def test_the_city_or_a_booking_verb_before_the_name_still_names_it(self):
         # #2435 (a): a Han character before the name used to make it another place, so 北京故宫 and 预约故宫 got nothing.
