@@ -175,6 +175,47 @@ class Earlier(unittest.TestCase):
         self.assertNotIn('zzz', digest)
         self.assertEqual(len(digest), len(baseline))
 
+    def test_negative_contractions_at_every_cut_keep_the_original_spelling(self):
+        for negative, suffix in (('canʼt', ''), ('DON＇T', ''), ('won′t', ''), ("can't", "'ve"),
+                                 ('couldn’t', 'ʼve'), ('shouldnʼt', "'ve"), ('WOULDN‘T', '’VE')):
+            word = negative + suffix
+            for cut in range(len(word) + 1):
+                with self.subTest(word=word, cut=cut):
+                    prefix = '甲' * (77 - cut) + 'I '
+                    text = prefix + word + '预订。'
+                    expected = prefix.rstrip() if cut < len(negative) else prefix + word[:cut]
+                    quoted = h.quote(text)
+                    self.assertEqual(json.loads(quoted), expected + '…')
+                    self.assertEqual(len(quoted), len(json.dumps(text[:79].rstrip() + '…', ensure_ascii=False)))
+
+    def test_contraction_inside_an_unrelated_word_is_not_a_negative(self):
+        for word in ('account_canʼt', "scant've", 'Canʼteen', 'donʼt2', 'we’d’ve', 'OʼConnor', "abcwon't've"):
+            for cut in range(1, len(word)):
+                with self.subTest(word=word, cut=cut):
+                    text = '中' * (79 - cut) + word + '。后文'
+                    self.assertEqual(json.loads(h.quote(text)), text[:79] + '…')
+
+    def test_contractions_on_either_side_cannot_change_day_selection(self):
+        # Same one-character budget boundary as the ordinary contraction above.
+        yesterday, older = T0 - timedelta(days=1), T0 - timedelta(days=2)
+        word = "canʼt've"
+        for size in (3, 4):
+            prior = [turn(i, older, 'z' * 52, reply='t' * (80 if i else size)) for i in range(4)]
+            recent = [turn(i + 4, yesterday, 'x' * 80, reply='y' * 80) for i in range(5)]
+            baseline = h.day_digest(prior + recent, T0)
+            self.assertEqual('zzz' in baseline, size == 3)
+            for side in ('traveler', 'lio'):
+                for cut in range(len(word) + 1):
+                    with self.subTest(size=size, side=side, cut=cut):
+                        text = '甲' * (79 - cut) + word + '订票。'
+                        changed = turn(4, yesterday, text if side == 'traveler' else 'x' * 80,
+                                       reply=text if side == 'lio' else 'y' * 80)
+                        digest = h.day_digest(prior + [changed] + recent[1:], T0)
+                        self.assertEqual(len(digest), len(baseline))
+                        self.assertEqual('zzz' in digest, size == 3)
+                        self.assertNotIn('订票', digest)
+                        self.assertNotIn('can…', digest)
+
     def test_only_fourteen_days_back_from_the_stretch_start(self):
         old = turn(1, T0 - timedelta(days=20))
         recent = turn(2, T0 - timedelta(days=1))
