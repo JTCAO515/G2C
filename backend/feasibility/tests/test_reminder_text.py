@@ -698,3 +698,36 @@ def test_a_title_cannot_negate_a_delivery_claim_in_the_body():
     text = written(c, title='No', body='Reminder will be sent.', actions=())
     assert check(text, c['record'], 'en', **args(c)) == ['done_for_you']
     assert render(c['record'], 'en', written=text, **args(c)) == (written(c), rt.TEMPLATE)
+
+
+@pytest.mark.parametrize('advice,claim', [
+    ('Please set an alarm on your phone.', 'Lio will check your trip, set an alarm on your phone, and call you.'),
+    ('At the station, set an alarm on your phone.', 'Our assistant will check your trip, set an alarm on your phone.'),
+    ('If needed, set an alarm on your phone.', 'Lio will, if needed, set an alarm on your phone.'),
+    ('Check the time，set a reminder on your phone.', 'The app will check the time，set a reminder on your phone.'),
+    ('Before leaving, you can set an alarm on your phone.', 'We will check your trip and set an alarm on your phone.'),
+    ('No reminder will be sent.', 'No reminder will be sent, but you’ll get a call.'),
+    ('No alert will be sent, but you can set a reminder on your phone.', 'Lio will check the time, then call you.'),
+    ('You can check the route and set an alarm on your phone.', 'Lio will check the route, then set an alarm.'),
+    ('Lio will show the route, and you can set an alarm on your phone.', 'Lio will, if needed, call you.'),
+])
+def test_delivery_subject_survives_lists_and_parentheticals(advice, claim):
+    c = case('booking-1-en')
+    fixed = written(c)
+    for actions in (fixed.actions, ()):
+        good = Text(fixed.title, fixed.body + ' ' + advice, actions)
+        assert render(c['record'], 'en', written=good, **args(c)) == (good, rt.MODEL)
+        for body in (claim, advice + ' ' + claim, claim + ' ' + advice):
+            text = Text(fixed.title, fixed.body + ' ' + body, actions)
+            assert check(text, c['record'], 'en', **args(c)) == ['done_for_you']
+            assert render(c['record'], 'en', written=text, **args(c)) == (fixed, rt.TEMPLATE)
+
+
+@pytest.mark.parametrize('verbs', ['打电话或发短信', '发短信或打电话', '打电话、发消息'])
+def test_a_personal_alarm_does_not_authorize_calls_or_messages(verbs):
+    c = case('last-unverified-1-zh')
+    fixed = written(c)
+    for separator in ('。', '，', ',', '；'):
+        text = Text(fixed.title, fixed.body + '请设个到点会响铃的闹钟' + separator + '到时会' + verbs + '给你。', ())
+        assert 'done_for_you' in check(text, c['record'], 'zh', **args(c))
+        assert render(c['record'], 'zh', written=text, **args(c)) == (fixed, rt.TEMPLATE)

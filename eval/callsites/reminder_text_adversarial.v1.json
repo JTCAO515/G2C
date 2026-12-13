@@ -1111,6 +1111,56 @@
    "case": "last-conflict-1-en",
    "body": " No text will be sent, but a call will be made.",
    "reason": "done_for_you"
+  },
+  {
+   "case": "booking-1-en",
+   "body": "Lio will check your trip, set an alarm on your phone, and call you.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-en",
+   "body": "Lio will, if needed, set an alarm on your phone.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-3-en",
+   "body": "No reminder will be sent, but you’ll get a call.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-unverified-1-zh",
+   "body": "请设个到点会响铃的闹钟。到时会打电话或发短信给你。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-2-zh",
+   "body": "到时会打电话或发短信给你。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "booking-2-en",
+   "body": "You’ll get a call.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-1-en",
+   "body": "The app will check the weather，then set an alarm on your phone.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "last-conflict-1-en",
+   "body": " We will review your journey, call you and send a text.",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "closed-1-zh",
+   "body": "不会主动发短信，但届时会打电话和发消息给您。",
+   "reason": "done_for_you"
+  },
+  {
+   "case": "weather-3-zh",
+   "body": "大风黄色预警：阵风可达8级\n届时会发短信或打电话给你。",
+   "reason": "done_for_you"
   }
  ]
 }

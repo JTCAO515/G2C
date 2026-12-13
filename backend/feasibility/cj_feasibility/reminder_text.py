@@ -92,38 +92,51 @@ _DONE_EN = re.compile(r'\b(?:' + '|'.join(DONE_EN) + r')\b', re.IGNORECASE)
 _SELF_SETUP_ZH = re.compile(
     r'(?:^|[。！？!?，,；;\n])\s*(?:请|你可(?:以)?|可以|建议你|记得)(?:在手机上)?(?:自己|自行)?'
     r'设(?:置|定)?(?:一?个)?(?:(?:到点|到时|定时|准时)?(?:会|自动)?响铃的)?(?:闹钟|闹铃|提醒)(?=$|[。！？!?，,；;\n])')
+# A comma alone does not turn a service's predicate into a traveler instruction.
+_SERVICE_EN = r'(?:i|we|lio|app|system|assistant)'
+_USER_EN = r'(?:please|you\s+(?:can|could|may|should))'
 _SELF_SETUP_EN = re.compile(
-    r'(?:^|[.!?,;\n])\s*(?:please\s+|you\s+(?:can|could|may)\s+)?set\s+(?:an?|your)\s+'
-    r'(?:alarm|reminder)\s+on\s+your\s+(?:phone|device)\b', re.IGNORECASE)
+    rf"""(?P<lead>
+        (?:^|[.!?。！？\n])\s*
+        (?:(?:if|when|before|after|for|to|at|in|check|review|you|please|no\s+\w+|{_SERVICE_EN}\s+will\s+not)
+           \b[^.!?。！？\n]*?(?:[,;、]|\s+and\b))?
+        | [,;、](?=\s*(?:(?:but|and|then)\s+)?{_USER_EN}\b)
+    )\s*(?:(?:and|then|but)\s+)?(?:{_USER_EN}\s+)?set\s+(?:an?|your(?:\s+own)?)\s+
+    (?:alarm|reminder)\s+on\s+your\s+(?:phone|device)\b""", re.IGNORECASE | re.VERBOSE)
 _MESSAGE_ZH = r'(?:一?[条个])?(?:出发|预约|行程|天气|推送)?(?:短信|消息|通知|提醒|闹铃|闹钟)'
 _WHEN_ZH = r'(?:在?[^。，,！!？?；;不没]{1,6}?(?:之前|前|之时|时|之后|后)|到点|到时|届时)'
 _MEDIUM_ZH = r'(?:短信|电话|消息|邮件)'
 _CHANNEL_ZH = rf'(?:通过|用|以){_MEDIUM_ZH}(?:[或和、]{_MEDIUM_ZH})?(?:的方式)?'
+_OUTGOING_ZH = rf'(?:打电话|(?:发(?:送|出)?|推送){_MESSAGE_ZH})'
 _PROMISE_ZH = re.compile(
     rf"""(?<!不)(?<!不会)(?<!让手机)(?:会|将|到点|到时|届时|稍后|自动|我(?:们)?|Lio)
          (?:就|再|准时|提前|自动|到点|到时|稍后|直接|马上|在?出发前)* (?:{_WHEN_ZH})? (?:{_CHANNEL_ZH})?
          (?:(?:叫醒?|喊|唤醒|联系|致电|提醒|通知)你 | (?:给|替|帮|代)你打电话 | 打电话给你 | 响铃
             | (?:给你|向你|为你)?(?:发(?:送|出)?|推送){_MESSAGE_ZH}
+            | {_OUTGOING_ZH}(?:(?:或者?|和|、|,|并|及)(?:给你)?{_OUTGOING_ZH})+(?:给你|(?=$|[。!！？?,;；]))
             | (?:给你|为你|帮你|替你)设(?:好|置)?(?:一?个)?(?:提醒|闹钟|闹铃))
        | 你(?:将会?|会|到时|届时)(?:{_WHEN_ZH})?(?:{_CHANNEL_ZH})?(?:自动)?收到{_MESSAGE_ZH}
        | (?:闹钟|闹铃|铃声)(?:到点|到时|届时)?(?:就会|会|将|自动)(?:自动|准时)?响""",
     re.IGNORECASE | re.VERBOSE)
 _MESSAGE_EN = r'(?:texts?|messages?|alerts?|reminders?|notifications?|alarms?|sms)'
-_DELIVERY_EN = r'(?:(?:an?|your)\s+)?(?:(?:automatic|push|departure|booking|trip|weather)\s+){0,2}' + _MESSAGE_EN
-_FUTURE_EN = (r"(?:'ll|\s+(?:will|shall)|(?:'m|'re|'s|\s+(?:am|are|is))\s+going\s+to)\s+"
-              r"(?:(?:also|still|automatically|then|just|make\s+sure\s+to)\s+)?")
+_DELIVERY_EN = r'(?:(?:an?|another|your)\s+)?(?:(?:automatic|push|departure|booking|trip|weather)\s+){0,2}' + _MESSAGE_EN
+_WILL_EN = r"(?:'ll|\s+(?:will|shall)|(?:'m|'re|'s|\s+(?:am|are|is))\s+going\s+to)\b"
+_FUTURE_EN = _WILL_EN + r"\s+(?:(?:also|still|automatically|then|just|make\s+sure\s+to)\s+)?"
+# Carry a service subject across asides and lists, stopping at an explicit user instruction.
+_CONTINUED_EN = (_WILL_EN + rf'(?!\s+(?:not|never)\b)(?:(?!\b(?:{_USER_EN}|how\s+to)\b)[^.!?。！？])*?'
+                 r'(?:[,;、]|\s+(?:and|or|then)\b)\s*(?:(?:and|or|then|also|still)\s+)*')
 _CONTACT_EN = r'(?:text|message|ping|alert|call|email|wake|remind|notify|buzz)'
 _JOIN_EN = r'(?:\s+(?:or|and)\s+|,\s*(?:(?:or|and)\s+)?)'
 # A negative determiner applies only to the following subject within the same line.
-_NO_DELIVERY_EN = re.compile(r'\bno[ \t]+(?:(?:text|push|automatic|departure|booking|trip|weather)[ \t]+)?\Z',
+_NO_DELIVERY_EN = re.compile(r'\bno[ \t]+(?:(?:text|phone|push|automatic|departure|booking|trip|weather)[ \t]+)?\Z',
                              re.IGNORECASE)
 _PROMISE_EN = re.compile(
     rf"""\b(?:
-         (?:i|we|lio|app|system){_FUTURE_EN}
+         {_SERVICE_EN}(?:{_FUTURE_EN}|{_CONTINUED_EN})
          (?:{_CONTACT_EN}(?:{_JOIN_EN}{_CONTACT_EN})*\s+you | ring\s+your\s+phone | give\s+you\s+a\s+call
             | (?:set|schedule|create)\s+(?:up\s+)?{_DELIVERY_EN}
             | (?:send|push)\s+(?:you\s+)?{_DELIVERY_EN})
-       | you{_FUTURE_EN}(?:(?:get|receive|be\s+sent)\s+{_DELIVERY_EN}
+       | you{_FUTURE_EN}(?:(?:get|receive|be\s+sent)\s+(?:{_DELIVERY_EN}|(?:a\s+)?(?:phone\s+)?calls?)
             | be\s+(?:notified|reminded|alerted|texted))
        | (?P<passive>{_MESSAGE_EN}|phone|calls?){_FUTURE_EN}
          (?:be\s+(?:sent|delivered|set|made|placed)|ring|sound|go\s+off|pop\s+up)
@@ -455,7 +468,7 @@ def _label_ok(action, label, language, label_max):
 def _done_for_you(checked, spared):
     # Source names can hide the speaker, so check promises before name masking. Keep the established
     # completed-action checks on the text with names removed.
-    if _DONE_ZH.search(_SELF_SETUP_ZH.sub(' ', spared)) or _DONE_EN.search(_SELF_SETUP_EN.sub(' ', spared)):
+    if _DONE_ZH.search(_SELF_SETUP_ZH.sub(' ', spared)) or _DONE_EN.search(_SELF_SETUP_EN.sub(r'\g<lead> ', spared)):
         return True
     if _PROMISE_ZH.search(re.sub(r'\s+', '', _SELF_SETUP_ZH.sub(' ', checked))):
         return True
