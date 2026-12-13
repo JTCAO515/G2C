@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 
 /// A-8 (#2852): one place for every kind of reminder (docs/plan/build100/proactive-reminders.md, A-1 #2845).
 ///
@@ -115,7 +116,7 @@ struct LioReminderSettings: Equatable, Sendable {
 /// The levels, in `UserDefaults` under the same one-way account segment as the reminders' identifiers. An account
 /// that has no levels yet starts from its old two switches (#1790), which stay where they were, so an older build
 /// reads them as before.
-struct LioReminderSettingsStore {
+struct LioReminderSettingsStore: Observable {
     let defaults: UserDefaults
     let scope: LioAttractionReminderScope
 
@@ -125,8 +126,23 @@ struct LioReminderSettingsStore {
     }
     private static let leadKey = "lead"
 
+    // The tool and the cards construct separate stores. Track the same defaults instance
+    // and account key without caching the preferences or observing unrelated defaults.
+    private static let changes = ObservationRegistrar()
+    private subscript(_ storage: UserDefaults, _ accountKey: String) -> [String: Any]? {
+        get {
+            Self.changes.access(self, keyPath: \.[storage, accountKey])
+            return storage.dictionary(forKey: accountKey)
+        }
+        nonmutating set {
+            Self.changes.withMutation(of: self, keyPath: \.[storage, accountKey]) {
+                storage.set(newValue, forKey: accountKey)
+            }
+        }
+    }
+
     func load() -> LioReminderSettings {
-        guard let stored = defaults.dictionary(forKey: key) else {
+        guard let stored = self[defaults, key] else {
             return LioReminderSettings(LioReminderOptionsStore(defaults: defaults, scope: scope).load())
         }
         var levels: [LioReminderKind: LioReminderLevel] = [:]
@@ -137,10 +153,17 @@ struct LioReminderSettingsStore {
                                    leadMinutes: stored[Self.leadKey] as? Int ?? LioReminderPlanner.defaultLeadMinutes)
     }
 
+    /// Apply only the traveler's edit to the latest levels, including mutes from another page.
+    @MainActor func edit(_ change: (inout LioReminderSettings) -> Void) {
+        var settings = load()
+        change(&settings)
+        save(settings)
+    }
+
     func save(_ settings: LioReminderSettings) {
         var stored: [String: Int] = [Self.leadKey: settings.leadMinutes]
         for kind in LioReminderKind.allCases { stored[kind.key] = settings.level(kind).rawValue }
-        defaults.set(stored, forKey: key)
+        self[defaults, key] = stored
         // The old switches follow, so a build from before A-8 still does what the traveler chose here.
         LioReminderOptionsStore(defaults: defaults, scope: scope)
             .save(LioReminderOptions(leave: settings.notifies(.leave), stay: settings.notifies(.visaStay),

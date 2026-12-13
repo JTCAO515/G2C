@@ -332,8 +332,17 @@ final class LioReminderBoard {
         return await center.pendingIDs().contains(id)
     }
 
+    /// A button may still be on screen when the traveler changes settings elsewhere.
+    func officialPage(_ trigger: LioReminderTrigger, scope: LioAttractionReminderScope, now: Date = .now) -> URL? {
+        guard trigger.proposal.contains("open_official"), cards(scope: scope, now: now).contains(trigger) else { return nil }
+        return Self.officialURL(trigger)
+    }
+
     /// "Got it": the card goes; nothing else changes.
     func dismiss(_ trigger: LioReminderTrigger, scope: LioAttractionReminderScope) {
+        guard trigger.proposal.contains("dismiss"), matches(scope, trip: currentTrip),
+              (currentRecords + localRecords).contains(trigger), let kind = trigger.reminderKind,
+              LioReminderSettingsStore(defaults: defaults, scope: scope).load().level(kind) != .off else { return }
         LioReminderCardChoices(defaults: defaults, scope: scope).dismiss(trigger.dismissKey)
         revision += 1
     }
@@ -341,43 +350,71 @@ final class LioReminderBoard {
     /// The reminders the traveler set themselves that "Not this kind again" would cancel (#2954): a closed day's
     /// chosen with "Remind me", and a ticket release's set on the card or the booking page.
     func handSet(_ trigger: LioReminderTrigger, scope: LioAttractionReminderScope) async -> Int {
-        // In the sync's line: a sync between adding and saving its ledger would be counted as the traveler's.
-        let center = center, defaults = defaults, kind = trigger.reminderKind
-        return await LioReminderSyncLine.run { await Self.handSet(kind, center: center, defaults: defaults, scope: scope) }
+        await LioReminderSyncLine.run { [self] in await handSetIDs(trigger.reminderKind, scope: scope).count }
     }
 
-    private static func handSet(_ kind: LioReminderKind?, center: any LioAttractionReminderCenter, defaults: UserDefaults,
-                                scope: LioAttractionReminderScope) async -> Int {
+    /// Count only after the preceding sync has finished saving its ledger. Keep the exact
+    /// IDs for confirmation: the same count can refer to different manual bookings.
+    private func handSetIDs(_ kind: LioReminderKind?, scope: LioAttractionReminderScope) async -> Set<String> {
         let pending = await center.pendingIDs()
         let ledger = LioServerReminderLedger(defaults: defaults, scope: scope).load()
         switch kind {
         case .closedDay?, .lastService?:
-            return pending.filter { ledger[$0] != nil && LioServerReminderPlanner.kind(of: $0, scope: scope) == kind }.count
+            return pending.filter { ledger[$0] != nil && LioServerReminderPlanner.kind(of: $0, scope: scope) == kind }
         case .bookingRelease?:
-            return pending.compactMap(LioAttractionReminderItem.init(id:)).filter {
-                !LioReminderPlanner.owns($0.id, scope: scope) && $0.account == scope.segment && $0.rule != nil
-                    && ledger[$0.id] == nil
-            }.count
+            return pending.filter { id in
+                guard let item = LioAttractionReminderItem(id: id) else { return false }
+                return !LioReminderPlanner.owns(id, scope: scope) && item.account == scope.segment
+                    && item.rule != nil && ledger[id] == nil
+            }
         default:
-            return 0
+            return []
         }
     }
 
-    /// Muting is an account preference. Cancelling last services must not depend on the old trip still being current.
+    struct MutePrompt: Equatable {
+        let scope: LioAttractionReminderScope
+        let trigger: LioReminderTrigger
+        fileprivate let ids: Set<String>
+        var count: Int { ids.count }
+    }
+
+    /// The pending read can finish after the card disappears or the account changes.
+    /// Recheck the exact set on confirmation, before releasing the shared scheduling line.
+    func requestMute(_ trigger: LioReminderTrigger, scope: LioAttractionReminderScope,
+                     confirming: MutePrompt? = nil, now: Date = .now) async -> MutePrompt? {
+        guard let client = currentClient, trigger.proposal.contains("mute_kind"),
+              cards(scope: scope, now: now).contains(trigger) else { return nil }
+        return await LioReminderSyncLine.run { [self] in
+            let ids = await handSetIDs(trigger.reminderKind, scope: scope)
+            guard client.isCurrentSession, cards(scope: scope, now: now).contains(trigger) else { return nil }
+            let current = MutePrompt(scope: scope, trigger: trigger, ids: ids)
+            if !ids.isEmpty && current != confirming { return current }
+            await applyMute(trigger, scope: scope, client: client)
+            return nil
+        }
+    }
+
+    /// Already confirmed by the traveler. A change of trip during cancellation does not undo the preference.
     func mute(_ trigger: LioReminderTrigger, scope: LioAttractionReminderScope, language: LioLanguage,
               now: Date = .now, profile: LioTravelProfile = .init()) async {
-        guard let kind = trigger.reminderKind, segment == scope.segment, let client = currentClient,
-              client.isCurrentSession else { return }
-        let store = LioReminderSettingsStore(defaults: defaults, scope: scope)
-        var settings = store.load()
-        settings.set(kind, .off)
-        store.save(settings)
+        guard let client = currentClient, trigger.proposal.contains("mute_kind"),
+              cards(scope: scope, now: now).contains(trigger) else { return }
+        await LioReminderSyncLine.run { [self] in
+            guard client.isCurrentSession, cards(scope: scope, now: now).contains(trigger) else { return }
+            await applyMute(trigger, scope: scope, client: client)
+        }
+    }
+
+    private func applyMute(_ trigger: LioReminderTrigger, scope: LioAttractionReminderScope,
+                           client: LioTripReminderClient) async {
+        guard let kind = trigger.reminderKind else { return }
+        LioReminderSettingsStore(defaults: defaults, scope: scope).edit { $0.set(kind, .off) }
         for card in records where card.reminderKind == kind {
             if let id = LioServerReminderPlanner.identifier(card, scope: scope) { outcomes.removeValue(forKey: id) }
         }
         revision += 1
-        let sync = sync(for: scope, client: client)
-        await LioReminderSyncLine.run { await sync.cancel(kind) }
+        await sync(for: scope, client: client).cancel(kind)
     }
 
     /// "Ask Lio" only prefills the composer. The card may have been muted or replaced since it was drawn.
@@ -585,25 +622,31 @@ struct LioReminderCards: View {
     @Environment(\.lioAskLioDraft) private var askDraft
     @LioNationalityBinding private var nationality: String
     /// The card whose "Not this kind again" waits for a yes, with how many reminders of the traveler's go with it.
-    @State private var muting: (trigger: LioReminderTrigger, count: Int)?
+    @State private var muting: LioReminderBoard.MutePrompt?
 
     var body: some View {
         if let board, let scope {
             let cards = board.cards(scope: scope)
-            if !cards.isEmpty {
-                VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                    ForEach(cards, id: \.dedupeKey) { trigger in card(trigger, board: board, scope: scope) }
-                }
-                .accessibilityIdentifier("lio.reminder-cards")
-                .alert(LioReminderCardWords.muteTitle(language),
-                       isPresented: Binding(get: { muting != nil }, set: { if !$0 { muting = nil } }), presenting: muting) { asked in
-                    Button(language.text("Turn off and cancel", "关掉并取消"), role: .destructive) {
-                        Task { await board.mute(asked.trigger, scope: scope, language: language, profile: profile()) }
+            let prompt = muting.flatMap { $0.scope == scope && cards.contains($0.trigger) ? $0 : nil }
+            Group {
+                if !cards.isEmpty {
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                        ForEach(cards, id: \.dedupeKey) { trigger in card(trigger, board: board, scope: scope) }
                     }
-                    Button(language.text("Keep for now", "先保留"), role: .cancel) {}
-                } message: { asked in
-                    Text(LioReminderCardWords.muteMessage(asked.count, language: language))
+                    .accessibilityIdentifier("lio.reminder-cards")
                 }
+            }
+            .onChange(of: prompt) { _, current in
+                if current == nil { muting = nil }
+            }
+            .alert(LioReminderCardWords.muteTitle(language),
+                   isPresented: Binding(get: { prompt != nil }, set: { if !$0 { muting = nil } }), presenting: prompt) { asked in
+                Button(language.text("Turn off and cancel", "关掉并取消"), role: .destructive) {
+                    Task { muting = await board.requestMute(asked.trigger, scope: asked.scope, confirming: asked) }
+                }
+                Button(language.text("Keep for now", "先保留"), role: .cancel) {}
+            } message: { asked in
+                Text(LioReminderCardWords.muteMessage(asked.count, language: language))
             }
         }
     }
@@ -651,10 +694,12 @@ struct LioReminderCards: View {
 
     @ViewBuilder
     private func buttons(_ trigger: LioReminderTrigger, board: LioReminderBoard, scope: LioAttractionReminderScope) -> some View {
-        if trigger.proposal.contains("open_official"), let url = LioReminderBoard.officialURL(trigger) {
-            Button(language.text("Official page", "打开官方页面")) { openURL(url) }
-                .buttonStyle(.bordered).lioExternalLink()
-                .accessibilityIdentifier("lio.reminder-card.official")
+        if trigger.proposal.contains("open_official"), LioReminderBoard.officialURL(trigger) != nil {
+            Button(language.text("Official page", "打开官方页面")) {
+                if let url = board.officialPage(trigger, scope: scope) { openURL(url) }
+            }
+            .buttonStyle(.bordered).lioExternalLink()
+            .accessibilityIdentifier("lio.reminder-card.official")
         }
         let outcome = board.outcome(for: trigger, scope: scope)
         if trigger.offersReminder, outcome != .set {
@@ -682,11 +727,7 @@ struct LioReminderCards: View {
         }
         if trigger.proposal.contains("mute_kind") {
             Button(language.text("Not this kind again", "这类不再提醒")) {
-                Task {
-                    let count = await board.handSet(trigger, scope: scope)
-                    if count > 0 { muting = (trigger, count) }
-                    else { await board.mute(trigger, scope: scope, language: language, profile: profile()) }
-                }
+                Task { muting = await board.requestMute(trigger, scope: scope) }
             }
             .buttonStyle(.borderless).foregroundStyle(LioTheme.inkSecondary)
             .accessibilityIdentifier("lio.reminder-card.mute")

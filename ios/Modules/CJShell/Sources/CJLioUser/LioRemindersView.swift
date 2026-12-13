@@ -13,7 +13,7 @@ struct LioRemindersView: View {
     var center: any LioAttractionReminderCenter = LioSystemReminderCenter()
     var defaults: UserDefaults = .standard
 
-    @State private var settings = LioReminderSettings()
+    private var settings: LioReminderSettings { store.load() }
     @State private var loaded = false
     @State private var result: LioReminderSync.Outcome?
     @State private var failed = false
@@ -51,7 +51,6 @@ struct LioRemindersView: View {
         .navigationTitle(LioTool.reminders.name(language))
         .navigationBarTitleDisplayMode(.inline)
         .task(id: scope.segment) {
-            settings = store.load()
             loaded = true
             schedule()
             await pending?.value
@@ -88,8 +87,7 @@ struct LioRemindersView: View {
         ForEach(kind.levels, id: \.self) { level in
             LioFilterChip(title: level.name(language), selected: settings.level(kind) == level,
                           identifier: "lio.reminders.\(kind.key).\(level.identifier)") {
-                settings.set(kind, level)
-                schedule()
+                edit { $0.set(kind, level) }
             }
             .fixedSize()
         }
@@ -120,8 +118,7 @@ struct LioRemindersView: View {
             LioFilterChip(title: language.text("\(minutes) min", "\(minutes) 分钟"),
                           selected: settings.leadMinutes == minutes,
                           identifier: "lio.reminders.lead.\(minutes)") {
-                settings.leadMinutes = minutes
-                schedule()
+                edit { $0.leadMinutes = minutes }
             }
             .fixedSize()
         }
@@ -208,6 +205,12 @@ struct LioRemindersView: View {
         language.text("Could not set the reminders. Try again.", "提醒没设成功，请再试一次。")
     }
 
+    private func edit(_ change: (inout LioReminderSettings) -> Void) {
+        guard loaded, sessionIsCurrent() else { return }
+        store.edit(change)
+        schedule()
+    }
+
     private func schedule() {
         let previous = pending
         pending = Task {
@@ -218,14 +221,20 @@ struct LioRemindersView: View {
 
     private func apply() async {
         guard loaded, sessionIsCurrent() else { return }
-        store.save(settings)
+        let sync = sync
+        // Load the latest preferences inside the common scheduling line. Neither reopening
+        // this page nor resuming a queued task should write an old snapshot back.
         do {
-            let sync = sync
-            result = try await sync.apply(settings: settings, profile: currentProfile(), rules: rules, now: .now,
-                                          language: language, isCurrent: sync.sessionIsCurrent)
+            let outcome = try await LioReminderSyncLine.apply {
+                guard sync.sessionIsCurrent() else { throw CancellationError() }
+                return try await sync.apply(settings: settings, profile: currentProfile(), rules: rules, now: .now,
+                                            language: language, isCurrent: sync.sessionIsCurrent)
+            }
+            guard sync.sessionIsCurrent() else { return }
+            result = outcome
             failed = false
         } catch {
-            failed = true
+            if sync.sessionIsCurrent() { failed = true }
         }
     }
 }
