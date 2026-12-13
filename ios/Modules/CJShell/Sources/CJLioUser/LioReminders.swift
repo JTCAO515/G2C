@@ -315,6 +315,22 @@ extension LioTravelProfile {
         }
     }
 
+    /// A category mute revokes existing taps immediately, even before its sync can
+    /// remove pending items. The preference may already be back on by then.
+    static func invalidate(in center: any LioAttractionReminderCenter, scope: LioAttractionReminderScope) {
+        let domain = domain(of: center)
+        for intent in active.allObjects where !intent.cancelled && intent.domain == domain && scope.owns(intent.id) {
+            intent.cancelled = true
+            // Keep the existing single-ID removal ahead of a new tap even when the
+            // category is turned back on before the removal has finished.
+            if let removal = intent.removal {
+                let next = Self.current(intent.id, in: center)
+                next.removal = removal
+                Task { await removal.value; next.removal = nil }
+            }
+        }
+    }
+
     static func current(_ id: String, in center: any LioAttractionReminderCenter) -> LioBookingIntent {
         let domain = domain(of: center)
         return active.allObjects.first { !$0.cancelled && $0.id == id && $0.domain == domain }

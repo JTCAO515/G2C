@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 import Testing
 @testable import CJLioUser
 
@@ -2109,5 +2110,442 @@ extension LioReminderBoardTests {
                               language: .english, server: .records([first, second]), bookingRefresh: latest)
         #expect(ledger.withdrawnBookings(in: ["trip-1"]) == [id, anotherID])
         if otherAccount { #expect(otherLedger.withdrawnBookings(in: ["trip-2"]) == [claimed]) }
+    }
+}
+
+extension LioReminderBoardTests {
+    @Test func aSettingsMuteInvalidatesOpenCardsWithoutARefreshAndRejectsStaleDismiss() async throws {
+        let store = defaults(), exchanges = Exchanges(), center = SharedFakeNotificationCenter()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let levels = LioReminderSettingsStore(defaults: store, scope: scope)
+        exchanges.body = reply([booking, closed])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        var invalidated = false
+        let shown = withObservationTracking {
+            board.cards(scope: scope, now: now)
+        } onChange: {
+            MainActor.assumeIsolated { invalidated = true }
+        }
+        let card = try #require(shown.first { $0.reminderKind == .bookingRelease })
+        let id = try #require(LioServerReminderPlanner.identifier(card, scope: scope))
+        let off = LioReminderSettings(levels: [.bookingRelease: .off])
+        LioReminderSettingsStore(defaults: store, scope: .init(account: "B")).save(off)
+        #expect(!invalidated)
+        levels.save(off)
+        #expect(invalidated)
+        #expect(board.cards(scope: scope, now: now).map(\.reminderKind) == [.closedDay])
+        #expect(board.card(for: id, scope: scope, now: now) == nil)
+        #expect(await board.remind(card, scope: scope, language: .english, now: now) == .failed)
+        board.dismiss(card, scope: scope)
+        #expect(!LioReminderCardChoices(defaults: store, scope: scope).dismissed.contains(card.dismissKey))
+        levels.save(.init())
+        #expect(board.cards(scope: scope, now: now) == shown)
+        #expect(exchanges.requests.count == 1 && center.pending.isEmpty)
+    }
+
+    @Test func anOldMuteConfirmationCannotCancelANewManualBookingAfterTheCardIsGone() async throws {
+        let store = defaults(), exchanges = Exchanges(), center = SharedFakeNotificationCenter()
+        let board = LioReminderBoard(defaults: store, center: center)
+        exchanges.body = reply([booking])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        let id = try #require(LioServerReminderPlanner.identifier(card, scope: scope))
+        try await center.add(.init(id: id, fire: now, title: "", body: ""))
+        try #require(await board.handSet(card, scope: scope) == 1)
+        exchanges.body = reply([], version: 4)
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(version: 4),
+                            language: .english, now: now, rules: nil)
+        try #require(board.cards(scope: scope, now: now).isEmpty && center.pending == [id])
+        await board.mute(card, scope: scope, language: .english, now: now)
+        #expect(center.pending == [id])
+        #expect(LioReminderSettingsStore(defaults: store, scope: scope).load().level(.bookingRelease) == .inApp)
+    }
+}
+
+extension LioReminderBoardTests {
+    @Test func aMutePromptCannotAuthorizeAnotherManualBookingWithTheSameCount() async throws {
+        let store = defaults(), center = SharedFakeNotificationCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        exchanges.body = reply([booking])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        let id = try #require(LioServerReminderPlanner.identifier(card, scope: scope))
+        let other = scope.prefix + "beijing.palace-museum.2026-12-21"
+        try await center.add(.init(id: id, fire: now, title: "", body: ""))
+        let asked = try #require(await board.requestMute(card, scope: scope, now: now))
+        try #require(asked.count == 1)
+        await center.remove(id)
+        try await center.add(.init(id: other, fire: now, title: "", body: ""))
+        let changed = try #require(await board.requestMute(asked.trigger, scope: asked.scope, confirming: asked, now: now))
+        #expect(center.pending == [other])
+        #expect(board.cards(scope: scope, now: now) == [card])
+        #expect(changed != asked && changed.count == 1)
+        #expect(await board.requestMute(card, scope: scope, confirming: changed, now: now) == nil)
+        #expect(center.pending.isEmpty && board.cards(scope: scope, now: now).isEmpty)
+    }
+
+    @Test func aMuteDuringThePendingReadCannotReopenTheConfirmationOrOfficialPage() async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        exchanges.body = reply([booking, closed])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first { $0.reminderKind == .bookingRelease })
+        let id = try #require(LioServerReminderPlanner.identifier(card, scope: scope))
+        try await center.inner.add(.init(id: id, fire: now, title: "", body: ""))
+        #expect(board.officialPage(card, scope: scope, now: now) != nil)
+        center.afterSnapshot = {
+            LioReminderSettingsStore(defaults: store, scope: self.scope).edit { $0.set(.bookingRelease, .off) }
+        }
+        #expect(await board.requestMute(card, scope: scope, now: now) == nil)
+        #expect(board.officialPage(card, scope: scope, now: now) == nil)
+        #expect(board.cards(scope: scope, now: now).map(\.reminderKind) == [.closedDay])
+        #expect(center.inner.pending == [id])
+    }
+
+    @Test func editingAnotherLevelCannotUndoACardMuteOrReviveALateResponse() async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let levels = LioReminderSettingsStore(defaults: store, scope: scope)
+        exchanges.body = reply([booking, closed])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english,
+                            now: now.addingTimeInterval(-1860), rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first { $0.reminderKind == .bookingRelease })
+        var changed = false
+        let previous = withObservationTracking { levels.load() } onChange: {
+            MainActor.assumeIsolated { changed = true }
+        }
+        try #require(previous.level(.bookingRelease) == .inApp)
+        center.duringAuthorization = { Issue.record("No notification authorization for an in-app card") }
+        let late = LioTripReminderClient(baseURL: URL(string: "https://example.invalid")!,
+                                        isCurrent: { true }, bearer: { "fixture" }) { request in
+            #expect(await board.requestMute(card, scope: self.scope, now: self.now) == nil)
+            #expect(changed && levels.load().level(.bookingRelease) == .off)
+            levels.edit { $0.set(.weatherAlert, .off) }
+            levels.edit { $0.leadMinutes = 90 }
+            return (exchanges.body, HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+        }
+        await board.refresh(client: late, scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        #expect(changed)
+        #expect(levels.load().level(.bookingRelease) == .off && levels.load().level(.weatherAlert) == .off)
+        #expect(levels.load().leadMinutes == 90)
+        #expect(board.cards(scope: scope, now: now).map(\.reminderKind) == [.closedDay])
+        #expect(center.inner.pending.isEmpty)
+    }
+}
+
+extension LioReminderBoardTests {
+    @Test func anOpenMutePromptCannotFollowAnIdenticalCardToAnotherAccount() async throws {
+        let store = defaults(), exchanges = Exchanges(), center = SharedFakeNotificationCenter()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let other = LioAttractionReminderScope(account: "B")
+        exchanges.body = reply([booking])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        let a = try #require(LioServerReminderPlanner.identifier(card, scope: scope))
+        let b = try #require(LioServerReminderPlanner.identifier(card, scope: other))
+        for id in [a, b] { try await center.add(.init(id: id, fire: now, title: "", body: "")) }
+        let prompt = try #require(await board.requestMute(card, scope: scope, now: now))
+        try #require(prompt.count == 1)
+        await board.refresh(client: client(exchanges), scope: other, profile: profile(), language: .english, now: now, rules: nil)
+        try #require(board.cards(scope: other, now: now) == [card])
+        #expect(await board.requestMute(card, scope: prompt.scope, confirming: prompt, now: now) == nil)
+        #expect(board.officialPage(card, scope: scope, now: now) == nil)
+        #expect(board.officialPage(card, scope: other, now: now) != nil)
+        #expect(center.pending == [a, b])
+        for owner in [scope, other] {
+            #expect(LioReminderSettingsStore(defaults: store, scope: owner).load().level(.bookingRelease) == .inApp)
+        }
+    }
+}
+
+extension LioReminderBoardTests {
+    /// Change the time after the call enters the scheduling line or inside the awaited pending read.
+    @Test(arguments: ["queue", "prompt", "confirm", "direct"], [-0.05, 0.0, 0.05])
+    func muteChecksExpiryAtCommit(_ phase: String, offset: TimeInterval) async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        exchanges.body = reply([booking])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        let manual = scope.prefix + "beijing.palace-museum.2026-12-21"
+        try await center.inner.add(.init(id: manual, fire: now, title: "", body: ""))
+        let asking = phase == "prompt"
+        let prompt = asking ? nil : await board.requestMute(card, scope: scope, now: now)
+        if !asking { try #require(prompt?.count == 1) }
+        let end = card.expiresAt.addingTimeInterval(offset)
+        var instant = card.expiresAt.addingTimeInterval(-3)
+        func clock() -> Date {
+            defer { if phase == "queue" || phase == "direct" { instant = end } }
+            return instant
+        }
+        var reads = 0
+        center.afterSnapshot = {
+            reads += 1
+            if phase == "prompt" || phase == "confirm" { instant = end }
+        }
+        if phase == "direct" {
+            await board.mute(card, scope: scope, language: .english, now: clock())
+        } else {
+            let result = await board.requestMute(card, scope: scope, confirming: prompt, now: clock())
+            #expect((result != nil) == (asking && offset < 0))
+        }
+        let applied = !asking && offset < 0
+        #expect(instant == end)
+        #expect(center.inner.pending == (applied ? [] : [manual]))
+        #expect(LioReminderSettingsStore(defaults: store, scope: scope).load().level(.bookingRelease)
+                == (applied ? .off : .inApp))
+        if phase == "queue" && offset >= 0 { #expect(reads == 0) }
+    }
+
+    @Test func aCancelledAndResetBookingRequiresAnotherMuteConfirmation() async throws {
+        let store = defaults(), center = SharedFakeNotificationCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        exchanges.body = reply([booking])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        try #require(await board.remind(card, scope: scope, language: .english, now: now) == .set)
+        let old = try #require(await board.requestMute(card, scope: scope, now: now))
+        let scheduler = LioAttractionReminderScheduler(center: center, scope: scope, defaults: store)
+        let rule = try #require(card.rule)
+        let day = try #require(LioAttractionBookingRule.day(card.day))
+        let request = try #require(scheduler.request(for: rule, visit: day, now: now, language: .english))
+        await scheduler.cancel(request.id)
+        try #require(await scheduler.schedule(request) == .scheduled)
+        let again = await board.requestMute(card, scope: scope, confirming: old, now: now)
+        #expect(center.pending == [request.id] && board.cards(scope: scope, now: now) == [card])
+        let fresh = try #require(again)
+        #expect(fresh.count == 1 && fresh != old)
+        #expect(await board.requestMute(card, scope: scope, confirming: fresh, now: now) == nil)
+        #expect(center.pending.isEmpty)
+    }
+
+    @Test func reopeningASettingDoesNotShowACancelledBookingAsSet() async throws {
+        let store = defaults(), center = SharedFakeNotificationCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let settings = LioReminderSettingsStore(defaults: store, scope: scope)
+        let sync = LioReminderSync(center: center, scope: scope, defaults: store)
+        exchanges.body = reply([booking])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        try #require(await board.remind(card, scope: scope, language: .english, now: now) == .set)
+        settings.edit { $0.set(.weatherAlert, .off) }
+        LioReminderSettingsStore(defaults: store, scope: .init(account: "other")).edit { $0.set(.bookingRelease, .off) }
+        #expect(board.outcome(for: card, scope: scope) == .set)
+        for level in [LioReminderLevel.off, .inApp] {
+            settings.edit { $0.set(.bookingRelease, level) }
+            _ = try await sync.apply(settings: settings.load(), profile: profile(), rules: nil, now: now, language: .english)
+        }
+        #expect(center.pending.isEmpty && board.cards(scope: scope, now: now) == [card])
+        #expect(board.outcome(for: card, scope: scope) == nil)
+        #expect(await board.remind(card, scope: scope, language: .english, now: now) == .set)
+        #expect(board.outcome(for: card, scope: scope) == .set && center.pending.count == 1)
+    }
+}
+
+extension LioReminderBoardTests {
+    @Test(arguments: ["waiting", "settings", "sibling", "off", "other-kind", "other-account", "reset", "denied-reset", "unchanged"])
+    func aLaterPreferenceWinsOverAnEarlierMutePrompt(_ mode: String) async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let levels = LioReminderSettingsStore(defaults: store, scope: scope)
+        let other = LioAttractionReminderScope(account: "B")
+        let sync = LioReminderSync(center: center, scope: scope, defaults: store)
+        let scheduler = LioAttractionReminderScheduler(center: center, scope: scope, defaults: store)
+        exchanges.body = reply([booking])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        let rule = try #require(card.rule)
+        let day = try #require(LioAttractionBookingRule.day(card.day))
+        let request = try #require(scheduler.request(for: rule, visit: day, now: now, language: .english))
+        let otherID = try #require(LioServerReminderPlanner.identifier(card, scope: other))
+        try await center.inner.add(.init(id: otherID, fire: now, title: "", body: ""))
+        try #require(await scheduler.schedule(request) == .scheduled)
+        let prompt = try #require(await board.requestMute(card, scope: scope, now: now))
+        try #require(prompt.count == 1)
+        func syncPage() async throws {
+            _ = try await sync.apply(settings: levels.load(), profile: profile(), rules: nil, now: now, language: .english)
+        }
+        switch mode {
+        case "waiting", "off", "other-kind", "other-account":
+            center.afterSnapshot = { [weak center] in
+                center?.afterSnapshot = nil
+                let target = LioReminderSettingsStore(defaults: store, scope: mode == "other-account" ? other : self.scope)
+                let kind: LioReminderKind = mode == "other-kind" ? .closedDay : .bookingRelease
+                target.edit { $0.set(kind, .off) }
+                if mode != "off" { target.edit { $0.set(kind, .inApp) } }
+            }
+        case "settings", "sibling":
+            if mode == "settings" {
+                levels.edit { $0.set(.bookingRelease, .off) }
+                try await syncPage()
+            } else {
+                let sibling = LioReminderBoard(defaults: store, center: center)
+                await sibling.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english,
+                                      now: now, rules: nil)
+                let second = try #require(await sibling.requestMute(card, scope: scope, now: now))
+                #expect(await sibling.requestMute(card, scope: scope, confirming: second, now: now) == nil)
+            }
+            try #require(center.inner.pending == [otherID])
+            levels.edit { $0.set(.bookingRelease, .inApp) }
+            try await syncPage()
+            try #require(await scheduler.schedule(request) == .scheduled)
+        case "reset", "denied-reset":
+            await scheduler.cancel(request.id)
+            center.granted = mode == "reset"
+            try #require(await scheduler.schedule(request) == (center.granted ? .scheduled : .notAllowed))
+        default: break
+        }
+        let response = await board.requestMute(card, scope: scope, confirming: prompt, now: now)
+        center.afterSnapshot = nil
+        if mode == "waiting" { try await syncPage(); try await syncPage() }
+        if mode == "off" { try await syncPage() }
+        let off = ["off", "other-kind", "other-account", "unchanged"].contains(mode)
+        #expect(levels.load().level(.bookingRelease) == (off ? .off : .inApp))
+        #expect(center.inner.pending.contains(request.id) == (!off && mode != "denied-reset"))
+        #expect(center.inner.pending.contains(otherID))
+        #expect((response != nil) == (mode == "reset"))
+    }
+
+    @Test(arguments: ["permission", "final-read", "denied", "other-account", "other-kind"])
+    func anOldTapCannotRestoreASuccessAfterASettingRoundTrip(_ mode: String) async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let target = mode == "other-account" ? LioAttractionReminderScope(account: "B") : scope
+        let kind: LioReminderKind = mode == "other-kind" ? .closedDay : .bookingRelease
+        let levels = LioReminderSettingsStore(defaults: store, scope: target)
+        let sync = LioReminderSync(center: center, scope: target, defaults: store)
+        exchanges.body = reply([booking])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        let id = try #require(LioServerReminderPlanner.identifier(card, scope: scope))
+        var changes = 0, writes = 0
+        let roundTrip = { @MainActor in
+            changes += 1
+            for level in [LioReminderLevel.off, .inApp] {
+                levels.edit { $0.set(kind, level) }
+                _ = try await sync.apply(settings: levels.load(), profile: self.profile(), rules: nil, now: self.now,
+                                         language: .english)
+            }
+        }
+        center.duringAdd = { _ in writes += 1 }
+        if mode == "final-read" {
+            center.afterSnapshot = { [weak center] in
+                guard let center, center.inner.pending.contains(id) else { return }
+                center.afterSnapshot = nil
+                do { try await roundTrip() } catch { Issue.record(error) }
+            }
+        } else {
+            center.granted = mode != "denied"
+            center.duringAuthorization = roundTrip
+        }
+        let result = await board.remind(card, scope: scope, language: .english, now: now)
+        center.duringAuthorization = nil
+        center.afterSnapshot = nil
+        let unaffected = mode == "other-account" || mode == "other-kind"
+        #expect(changes == 1 && writes == (unaffected || mode == "final-read" ? 1 : 0))
+        #expect(center.inner.pending.contains(id) == unaffected)
+        #expect((result == .set) == unaffected)
+        #expect((board.outcome(for: card, scope: scope) == .set) == unaffected)
+        if !unaffected {
+            center.granted = true
+            #expect(await board.remind(card, scope: scope, language: .english, now: now) == .set)
+            #expect(center.inner.pending == [id])
+        }
+    }
+}
+
+extension LioReminderBoardTests {
+    @Test(arguments: ["presented", "queue", "pending", "delivered", "add", "uncertain-add", "new-tap", "new-level"])
+    func anOldActionCannotOutliveAChangedLevelOrBlockAFreshTap(_ phase: String) async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let levels = LioReminderSettingsStore(defaults: store, scope: scope)
+        exchanges.body = reply([booking])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        let id = try #require(LioServerReminderPlanner.identifier(card, scope: scope))
+        let presented = try #require(board.decision(for: card))
+        var changes = 0
+        func change() {
+            changes += 1
+            levels.edit { $0.set(.bookingRelease, phase == "new-level" ? .inAppAndNotify : .off) }
+            levels.edit { $0.set(.bookingRelease, .inApp) }
+        }
+        switch phase {
+        case "presented":
+            change()
+            #expect(await board.requestMute(card, scope: scope, presented: presented, now: now) == nil)
+        case "queue":
+            // The first clock read is inside the entry check, before the serialized work begins.
+            func beforeQueue() -> Date {
+                if changes == 0 { change() }
+                return now
+            }
+            center.duringPendingRead = { Issue.record("A stale queued mute must not reach the centre") }
+            #expect(await board.requestMute(card, scope: scope, now: beforeQueue()) == nil)
+            center.duringPendingRead = nil
+        case "pending", "new-level":
+            center.afterSnapshot = { change() }
+            #expect(await board.requestMute(card, scope: scope, now: now) == nil)
+            center.afterSnapshot = nil
+        case "delivered":
+            center.duringDeliveredRead = { change() }
+        case "add", "uncertain-add":
+            center.duringAdd = { [weak center] id in
+                change()
+                if phase == "uncertain-add" {
+                    try await center?.inner.add(.init(id: id, fire: self.now, title: "", body: ""))
+                    throw SharedFakeNotificationCenter.AddFailed()
+                }
+            }
+        default:
+            center.duringAuthorization = { [weak center] in
+                center?.duringAuthorization = nil
+                change()
+                #expect(await board.remind(card, scope: self.scope, language: .english, now: self.now) == .set)
+            }
+        }
+        let stale = await board.remind(card, scope: scope, language: .english, now: now, presented: presented)
+        #expect(changes == 1 && levels.load().level(.bookingRelease) == .inApp)
+        #expect(stale != .set && board.decision(for: card) != presented)
+        #expect(center.inner.pending.contains(id) == (phase == "new-tap"))
+        #expect((board.outcome(for: card, scope: scope) == .set) == (phase == "new-tap"))
+        center.duringAdd = nil
+        center.duringDeliveredRead = nil
+        if phase != "new-tap" {
+            #expect(await board.remind(card, scope: scope, language: .english, now: now) == .set)
+            #expect(center.inner.pending == [id])
+        }
+    }
+}
+
+extension LioReminderBoardTests {
+    @Test func aFreshTapStillWaitsForTheEarlierRemovalAcrossASettingRoundTrip() async throws {
+        let store = defaults(), center = InterleavingCenter(), exchanges = Exchanges()
+        let board = LioReminderBoard(defaults: store, center: center)
+        let levels = LioReminderSettingsStore(defaults: store, scope: scope)
+        let scheduler = LioAttractionReminderScheduler(center: center, scope: scope, defaults: store)
+        exchanges.body = reply([booking])
+        await board.refresh(client: client(exchanges), scope: scope, profile: profile(), language: .english, now: now, rules: nil)
+        let card = try #require(board.cards(scope: scope, now: now).first)
+        let id = try #require(LioServerReminderPlanner.identifier(card, scope: scope))
+        try #require(await board.remind(card, scope: scope, language: .english, now: now) == .set)
+        var removals = 0
+        center.duringRemove = { [weak center] key in
+            guard let center else { return }
+            removals += 1
+            let previous = LioBookingIntent.current(key, in: center)
+            #expect(key == id && previous.removal != nil)
+            levels.edit { $0.set(.bookingRelease, .off) }
+            levels.edit { $0.set(.bookingRelease, .inApp) }
+            let next = LioBookingIntent.current(key, in: center)
+            #expect(previous.cancelled && next !== previous && !next.cancelled)
+            #expect(next.removal != nil)
+        }
+        await scheduler.cancel(id)
+        center.duringRemove = nil
+        #expect(removals == 1 && center.inner.pending.isEmpty)
+        #expect(await board.remind(card, scope: scope, language: .english, now: now) == .set)
+        #expect(center.inner.pending == [id] && board.outcome(for: card, scope: scope) == .set)
     }
 }
