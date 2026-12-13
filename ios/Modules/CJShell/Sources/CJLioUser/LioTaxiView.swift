@@ -13,12 +13,11 @@ struct LioTaxiView: View {
     var opensDestinationPicker = false
     var initialSearch = ""
     @State private var openedPicker = false
-    @State private var pickup: LioTaxiPlace?
+    @State private var pickup = LioTaxiPickupState()
+    @Environment(\.lioLocationConsent) private var locationConsent
+    @Environment(\.lioConsentSessionIsCurrent) private var sessionIsCurrent
     @State private var recent: [LioTaxiPlace] = []
     @State private var fares: [LioTaxiFare] = []
-    @State private var pickupNotice: String?
-    /// #1748: the in-app location choice has not been made; the pickup is typed, or chosen after "Use my location".
-    @State private var needsLocationConsent = false
     @State private var recentNotice: String?
     @State private var failure: RequestFailure?
     @State private var requests = LioTaxiRequestState()
@@ -39,7 +38,8 @@ struct LioTaxiView: View {
     }
 
     private var endpoints: LioTaxiEndpoints {
-        LioTaxiEndpoints(pickup: pickup, destination: destination, candidates: tripPlaces)
+        LioTaxiEndpoints(pickup: pickup.place, destination: pickup.destinationAllowed ? destination : nil,
+                         candidates: tripPlaces)
     }
 
     private var route: LioTaxiRoute? { endpoints.route }
@@ -47,16 +47,11 @@ struct LioTaxiView: View {
     private var requestPending: Bool { requests.current != nil }
 
     var body: some View {
+        let read = pickup.pending
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 routeCard
-                if let pickupNotice { Text(pickupNotice).foregroundStyle(LioTheme.inkSecondary) }
-                if needsLocationConsent && pickup == nil {
-                    LioLocationConsentButton(language: language) {
-                        needsLocationConsent = false
-                        Task { await locatePickup() }
-                    }
-                }
+                pickupStatus
                 if let recentNotice { Text(recentNotice).foregroundStyle(LioTheme.inkSecondary) }
                 estimateCard
                 if LioStateKind.redesignEnabled, let failure {
@@ -84,31 +79,49 @@ struct LioTaxiView: View {
         }
         .task {
             if !seenGuide { sheet = .guide }
-            else if opensDestinationPicker, !openedPicker { openedPicker = true; sheet = .destination }
+            else { openInitialDestination() }
             do {
                 if let recentStore { recent = try recentStore.load() }
             } catch {
                 recentNotice = language.text("Recent places are unavailable.", "最近地点暂不可用。")
             }
-            await locatePickup()
+            if case .initial = pickup.phase { useCurrentLocation() }
+        }
+        .task(id: read?.id) {
+            guard let read, pickup.pending?.id == read.id, !Task.isCancelled else { return }
+            guard read.isCurrent() else { retireLocation(); return }
+            let result: Result<LioTaxiPlace, any Error>
+            do { result = .success(try await service.currentPickup()) }
+            catch { result = .failure(error) }
+            guard !Task.isCancelled else { return }
+            pickup.finish(read, result: result)
+        }
+        .onChange(of: pickup.expired, initial: true) {
+            if pickup.expired { retireLocation() }
         }
         .onChange(of: endpoints.expired, initial: true) {
             let current = endpoints
             guard current.expired else { return }
             retireRouteRequest()
-            pickup = current.pickup
+            if current.pickup == nil, pickup.place != nil { pickup.clearSelection() }
             destination = current.destination
             driverPlace = current.driver(driverPlace)
         }
-        .onDisappear { requests.retire() }
+        .onDisappear {
+            pickup.cancelPending()
+            requests.retire()
+        }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background { requests.retire() }
+            if phase == .background {
+                if pickup.usesLocation { retireLocation() }
+                else { requests.retire() }
+            }
         }
         .task(id: requests.current?.id) {
             guard let operation = requests.current else { return }
             await perform(operation)
         }
-        .sheet(item: $sheet) { shown in
+        .sheet(item: $sheet, onDismiss: openInitialDestination) { shown in
             switch shown {
             case .destination, .pickup:
                 NavigationStack {
@@ -116,17 +129,25 @@ struct LioTaxiView: View {
                         language: language, destination: shown == .destination,
                         tripPlaces: tripPlaces, recent: recent, near: endpoints.pickup?.coordinate,
                         search: service.search,
+                        locating: read != nil,
+                        useCurrentLocation: {
+                            guard sheet == .pickup else { return }
+                            sheet = nil
+                            useCurrentLocation()
+                        },
                         initialQuery: shown == .destination ? initialSearch : ""
                     ) { place in
-                        guard place.usable(in: tripPlaces) else { return }
+                        guard sheet == shown, sessionIsCurrent(), place.usable(in: tripPlaces) else { return }
                         if shown == .destination {
-                            if !place.sameSelection(as: destination) {
+                            if pickup.destinationUsesLocation || !place.sameSelection(as: destination) {
                                 retireRouteRequest()
+                                pickup.chooseDestination()
                                 destination = place
                             }
                             record(place.independent)
                         } else {
-                            selectPickup(place)
+                            retireRouteRequest()
+                            pickup.choose(place)
                         }
                         sheet = nil
                     }
@@ -156,7 +177,8 @@ struct LioTaxiView: View {
             .accessibilityHidden(true)
             VStack(spacing: 0) {
                 placeRow(language.text("Pickup", "起点"), place: endpoints.pickup, identifier: "lio.taxi.pickup",
-                         placeholder: language.text("Choose a pickup point", "选择起点")) { sheet = .pickup }
+                         placeholder: pickup.pending == nil ? language.text("Choose a pickup point", "选择起点")
+                             : language.text("Finding your location…", "正在定位…")) { sheet = .pickup }
                 Divider().overlay(LioTheme.hairline)
                 placeRow(language.text("Destination", "终点"), place: endpoints.destination, identifier: "lio.taxi.destination",
                          placeholder: language.text("Choose a destination", "选择终点")) { sheet = .destination }
@@ -216,7 +238,7 @@ struct LioTaxiView: View {
     private func swapPlaces() {
         guard let pickup = endpoints.pickup, let destination = endpoints.destination else { return }
         retireRouteRequest()
-        self.pickup = destination
+        self.pickup.swap(with: destination)
         self.destination = pickup
     }
 
@@ -252,6 +274,12 @@ struct LioTaxiView: View {
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
     }
 
+    private var missingEndpoint: String {
+        if endpoints.destination == nil { return language.text("Choose a destination.", "请选择终点。") }
+        if pickup.pending != nil { return language.text("Waiting for your location…", "正在等待定位…") }
+        return language.text("Choose a pickup point to continue.", "请选择起点。")
+    }
+
     private var rideActions: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             if requestPending { ProgressView(language.text("Getting ride details…", "正在获取打车信息…")) }
@@ -263,8 +291,7 @@ struct LioTaxiView: View {
                 }
             }
             if route == nil {
-                Text(pickup == nil ? language.text("Choose a pickup point to continue.", "先选择起点。")
-                                   : language.text("Choose a destination to continue.", "先选择终点。"))
+                Text(missingEndpoint)
                     .font(.footnote)
                     .foregroundStyle(LioTheme.inkSecondary)
                     .accessibilityIdentifier("lio.taxi.handoff-reason")
@@ -304,29 +331,50 @@ struct LioTaxiView: View {
         requests.start(action, route: route)
     }
 
-    private func locatePickup() async {
-        guard pickup == nil else { return }
-        do {
-            let location = try await service.currentPickup()
-            guard pickup == nil, !Task.isCancelled else { return }
-            selectPickup(location)
-        } catch is LioLocationConsentFailure {
-            guard pickup == nil, !Task.isCancelled else { return }
-            needsLocationConsent = true
-            pickupNotice = language.text("Choose a pickup point, or use your location.", "请选择起点，或使用你的位置。")
-        } catch {
-            guard pickup == nil, !Task.isCancelled else { return }
-            pickupNotice = message(error)
+    private func openInitialDestination() {
+        guard opensDestinationPicker, !openedPicker else { return }
+        openedPicker = true
+        sheet = .destination
+    }
+
+    @ViewBuilder private var pickupStatus: some View {
+        switch pickup.phase {
+        case .locating:
+            ProgressView(endpoints.destination == nil
+                         ? language.text("You can choose a destination now.", "可以直接选择终点。")
+                         : language.text("You can also choose a pickup point manually.", "也可以手动选择起点。"))
+                .accessibilityIdentifier("lio.taxi.locating")
+        case .needsConsent:
+            Text(language.text("Choose a pickup point, or use your location.", "请选择起点，或使用你的位置。"))
+                .foregroundStyle(LioTheme.inkSecondary)
+            LioLocationConsentButton(language: language, allowed: useCurrentLocation)
+        case .unavailable, .empty:
+            if case .unavailable = pickup.phase {
+                Text(message(LioTaxiFailure.locationDenied))
+                    .foregroundStyle(LioTheme.inkSecondary)
+            }
+            Button(action: useCurrentLocation) {
+                Label(language.text("Try location again", "重新定位"), systemImage: "location")
+                    .frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("lio.taxi.pickup.retry")
+        case .initial, .selected:
+            EmptyView()
         }
     }
 
-    private func selectPickup(_ place: LioTaxiPlace) {
-        if !place.sameSelection(as: pickup) {
-            retireRouteRequest()
-            pickup = place
+    private func useCurrentLocation() {
+        guard scenePhase != .background,
+              pickup.begin(consent: locationConsent, isCurrent: sessionIsCurrent) else { return }
+        retireRouteRequest()
+    }
+
+    private func retireLocation() {
+        retireRouteRequest()
+        if pickup.invalidateLocation(consent: locationConsent) {
+            destination = nil
+            driverPlace = nil
         }
-        pickupNotice = nil
-        needsLocationConsent = false
     }
 
     private func retireRouteRequest() {
@@ -437,6 +485,10 @@ private struct LioTaxiPlacePicker: View {
     let recent: [LioTaxiPlace]
     let near: LioTaxiPlace.Coordinate?
     let search: @MainActor (LioTaxiSearchQuery) async throws -> [LioTaxiPlace]
+    let locating: Bool
+    let useCurrentLocation: () -> Void
+    @Environment(\.lioLocationConsent) private var locationConsent
+    @State private var asksForLocation = false
     var initialQuery = ""
     let select: (LioTaxiPlace) -> Void
     @Environment(\.dismiss) private var dismiss
@@ -460,6 +512,28 @@ private struct LioTaxiPlacePicker: View {
 
     var body: some View {
         List {
+            if !destination {
+                Section {
+                    Button {
+                        if locationConsent?.allowed == false { asksForLocation = true }
+                        else { useCurrentLocation() }
+                    } label: {
+                        Label(language.text("Current location", "当前位置"), systemImage: "location.fill")
+                            .font(.headline)
+                            .frame(minHeight: 44)
+                    }
+                    .disabled(locating)
+                    .accessibilityIdentifier("lio.taxi.pickup.current")
+                    .sheet(isPresented: $asksForLocation) {
+                        if let locationConsent {
+                            LioLocationConsentSheet(language: language, allow: {
+                                asksForLocation = false
+                                if locationConsent.allow() { useCurrentLocation() }
+                            }, decline: { asksForLocation = false })
+                        }
+                    }
+                }
+            }
             Section {
                 Picker(language.text("City", "城市"), selection: Binding(
                     get: { selectedCity },
@@ -479,7 +553,8 @@ private struct LioTaxiPlacePicker: View {
                 }
                 .accessibilityIdentifier("lio.taxi.search-city")
                 TextField(language.text("Place name, e.g. \(selectedCity.exampleZH)",
-                                        "地点名，例如\(selectedCity.exampleZH)"), text: $query)
+                                        "地点名，例如\(selectedCity.exampleZH)"),
+                          text: Binding(get: { query }, set: editQuery))
                     .submitLabel(.search)
                     .onSubmit(submit)
                     .accessibilityIdentifier("lio.taxi.search-field")
@@ -531,7 +606,7 @@ private struct LioTaxiPlacePicker: View {
         .onAppear {
             guard !filled else { return }
             filled = true
-            if query.isEmpty { query = initialQuery }
+            if query.isEmpty { editQuery(initialQuery) }
         }
         .navigationTitle(destination ? language.text("Choose a destination", "选择终点")
                                      : language.text("Choose a pickup point", "选择起点"))
@@ -549,6 +624,7 @@ private struct LioTaxiPlacePicker: View {
             do {
                 let matches = try await search(submittedQuery)
                 try Task.checkCancellation()
+                guard self.submittedQuery == submittedQuery else { return }
                 result = matches
                 if matches.isEmpty {
                     searchNotice = SearchNotice(kind: .empty,
@@ -556,19 +632,27 @@ private struct LioTaxiPlacePicker: View {
                 }
             } catch is CancellationError {
                 // A session change ends the search without cancelling this task; leave the picker usable.
-                if !Task.isCancelled {
+                if !Task.isCancelled, self.submittedQuery == submittedQuery {
                     isSearching = false
                     self.submittedQuery = nil
                 }
                 return
             } catch {
-                guard !Task.isCancelled else { return }
+                guard !Task.isCancelled, self.submittedQuery == submittedQuery else { return }
                 searchNotice = SearchNotice(kind: .init(failure: error),
                                             text: LioTaxiSearchNotice.failure(error, language: language))
             }
             isSearching = false
             self.submittedQuery = nil
         }
+    }
+
+    // A late GPS fix may suggest a city only while the picker is untouched.
+    private func editQuery(_ text: String) {
+        if city == nil, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            city = selectedCity
+        }
+        query = text
     }
 
     private func submit() {
@@ -588,6 +672,7 @@ private struct LioTaxiPlacePicker: View {
         let bias = LioSharedPlace.searchBias(shared: place, pickup: near, city: target)
         let value = LioTaxiSearchQuery(text: query, city: target, near: bias, english: language == .english)
         guard !value.text.isEmpty, !isSearching else { return }
+        city = target
         submittedQuery = value
     }
 

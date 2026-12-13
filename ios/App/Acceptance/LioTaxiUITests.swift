@@ -231,3 +231,41 @@ import XCTest
         XCTAssertTrue(app.buttons["lio.taxi.estimate"].waitForExistence(timeout: 6))
     }
 }
+
+@MainActor extension LioToolsUITests {
+    /// #3238: the fixture's GPS point is Beijing Railway Station. No system location or ride is requested.
+    @objc func testTaxiCanRestoreCurrentPickupAfterManualChoice() {
+        continueAfterFailure = false
+        let app = taxiFixture()
+        defer { app.terminate() }
+        let pickup = app.buttons["lio.taxi.pickup"]
+        let current = app.buttons["lio.taxi.pickup.current"]
+        let destination = app.buttons["lio.taxi.destination"]
+        let estimate = app.buttons["lio.taxi.estimate"]
+        let price = app.staticTexts["¥35–48"]
+        XCTAssertTrue(pickup.label.contains("Beijing Railway Station"))
+        destination.tap()
+        let summer = app.buttons.matching(identifier: "lio.taxi.trip-row")
+            .matching(NSPredicate(format: "label CONTAINS %@", "Summer Palace")).firstMatch
+        XCTAssertTrue(summer.waitForExistence(timeout: 6))
+        XCTAssertFalse(current.exists)
+        summer.tap()
+        pickup.tap()
+        XCTAssertTrue(current.waitForExistence(timeout: 6))
+        XCTAssertEqual(current.label, "Current location")
+        XCTAssertLessThan(current.frame.maxY, app.buttons["lio.taxi.search-city"].frame.minY)
+        let manual = app.buttons.matching(identifier: "lio.taxi.trip-row")
+            .matching(NSPredicate(format: "label CONTAINS %@", "Palace Museum")).firstMatch
+        manual.tap()
+        XCTAssertTrue(pickup.label.contains("Palace Museum"))
+        estimate.tap()
+        XCTAssertTrue(price.waitForExistence(timeout: 6))
+        pickup.tap()
+        current.tap()
+        let located = NSPredicate(format: "label CONTAINS %@", "Beijing Railway Station")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: located, object: pickup)], timeout: 6),
+                       .completed)
+        XCTAssertTrue(destination.label.contains("Summer Palace"))
+        XCTAssertFalse(price.exists)
+    }
+}

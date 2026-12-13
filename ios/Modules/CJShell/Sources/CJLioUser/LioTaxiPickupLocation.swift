@@ -39,14 +39,19 @@ import Foundation
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        let coordinate = locations.last(where: { $0.horizontalAccuracy >= 0 })?.coordinate
+        let coordinate = locations.last(where: { $0.horizontalAccuracy >= 0 && CLLocationCoordinate2DIsValid($0.coordinate) })?.coordinate
         let pickup = coordinate.map {
             LioTaxiPlace(nameZH: "当前位置", nameEN: "Current location", addressZH: nil,
                          coordinate: .init(latitude: $0.latitude, longitude: $0.longitude, referenceSystem: .wgs84))
         }
         Task { @MainActor [weak self] in
-            if let pickup { self?.finish(.success(pickup)) }
-            else { self?.finish(.failure(LioTaxiFailure.locationDenied)) }
+            guard let self else { return }
+            let status = self.manager.authorizationStatus
+            if let pickup, status == .authorizedWhenInUse || status == .authorizedAlways {
+                self.finish(.success(pickup))
+            } else {
+                self.finish(.failure(LioTaxiFailure.locationDenied))
+            }
         }
     }
 
