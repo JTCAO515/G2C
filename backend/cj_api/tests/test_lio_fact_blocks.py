@@ -119,6 +119,40 @@ class Attraction(unittest.TestCase):
                 palace, = blocks.attraction_blocks(question, locale, today=date(2026, 12, 13))
                 self.assertEqual(palace.key, 'beijing.palace-museum')
 
+    def test_quoted_gallery_names_and_explicit_comparisons_reach_the_prompt_with_the_right_sources(self):
+        from cj_api.lio_harness import TurnRequest, handle_turn
+        from cj_api.lio_harness.testing import ports
+
+        gallery_only = (
+            '陕历博的秦汉馆要预约吗？', '陕历博的“秦汉馆”要预约吗？', '陕西历史博物馆「秦汉馆」要预约吗？',
+            'Do I need a reservation for Shaanxi History Museum (Qinhan Gallery)?',
+            'Do I need a reservation for Shaanxi History Museum (the Qinhan Gallery)?',
+            'Do I need to book Shaanxi History Museum’s “Qinhan Gallery”?',
+            'Do I need tickets for “Qinhan Gallery” at the Shaanxi History Museum?',
+            '本馆我上周去过了。陕历博的“秦汉馆”要预约吗？',
+            'Can I book Shaanxi History Museum (the Qinhan Gallery)? I visited the main building last year.',
+        )
+        both = (
+            '陕历博秦汉馆跟本馆都要预约吗？', '陕历博的“秦汉馆”和“本馆”有何区别？',
+            'Do I need to book both the Qinhan Gallery of Shaanxi History Museum and its main building?',
+            'Compare Shaanxi History Museum (Qinhan Gallery) with its main building. Do both require reservations?',
+            'Compare the main building with the Qinhan Gallery of Shaanxi History Museum.',
+        )
+        day = date(2026, 12, 13)
+        card = 'attraction.booking.xian-shaanxi-history-museum'
+        for questions, main in ((gallery_only, False), (both, True)):
+            for question in questions:
+                with self.subTest(question=question):
+                    locale = 'zh' if '馆' in question else 'en'
+                    found = blocks.collect(question, locale, today=day)
+                    self.assertEqual([b.key for b in found], ['xian.shaanxi-history-museum'] if main else [])
+                    self.assertEqual('release time=17:00' in blocks.prompt_text(found, locale), main)
+                    wired = ports(['OK'])
+                    result = handle_turn(TurnRequest('run-1', 'scope-1', 'message-1', question, locale, day, None), wired)
+                    self.assertEqual(result.trace['cards'].count(card), int(main))
+                    self.assertEqual('17:00' in wired.model.requests[0].messages[-1]['content'], main)
+                    self.assertEqual(any(s.key.startswith(card + ':') for s in result.reply.sources), main)
+
     def test_qinhan_and_main_respect_the_review_cutoff(self):
         doc = load_rules()
         rule = next(r for r in doc['rules'] if r['id'] == 'xian.shaanxi-history-museum')

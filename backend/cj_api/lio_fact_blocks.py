@@ -165,22 +165,32 @@ _OTHER_AFTER = re.compile(r'^\s*(?:[（(]\s*)?(?:在|位于)?' + _OTHER_PLACE
 # name can come before it (陕历博秦汉馆) or after it (Qinhan Gallery of ...).
 _QINHAN = (r'(?:秦汉\s*(?:(?:分|博物)?馆|(?=[）)]))'
            r'|qin[\s-]*(?:(?:and|&)[\s-]*)?han(?:[\s-]+(?:gallery|branch|museum|hall)(?![a-z])|(?=[）)])))')
-_QINHAN_AFTER = re.compile(r"\s*(?:(?:的|['’]s)\s*)?(?:[（(,，:：·–—-]\s*)?" + _QINHAN)
-_QINHAN_BEFORE = re.compile(r'(?<![a-z])' + _QINHAN + r'(?:\s+|\s*[（(,，:：·–—-]\s*|\s+(?:of|at|in)\s+(?:the\s+)?)$')
-_MAIN_BUILDING = r'(?:本馆|小寨本?馆|main (?:building|museum)|xiaozhai)'
-_ALSO_MAIN = re.compile(r'[）)]?\s*(?:[和与及、]|(?:and|vs\.?)\s+(?:(?:the|its)\s+)?)\s*' + _MAIN_BUILDING)
+_NAME_WRAPPERS = re.compile(r"""['’]s\b|\bthe\b|["'“”‘’「」『』《》]""")
+_QINHAN_AFTER = re.compile(r'\s*(?:的\s*)?(?:[（(,，:：·–—-]\s*)?' + _QINHAN)
+_QINHAN_BEFORE = re.compile(r'(?<![a-z])' + _QINHAN + r'(?:\s+|\s*[（(,，:：·–—-]\s*|\s+(?:of|at|in)\s+)$')
+_MAIN_BUILDING = r'(?:本馆|小寨本?馆|main (?:building|museum)(?![a-z])|xiaozhai)'
+_JOIN = r'(?:[和与及跟、]|(?:and|with|versus|vs\.?)\s+)'
+_ALSO_MAIN = re.compile(r'\s*(?:[）)]\s*)?' + _JOIN + r'\s*(?:its\s+)?' + _MAIN_BUILDING)
+_MAIN_FIRST = re.compile(r'(?:^|[，,。？！?!：:]|\b(?:compare|both)\s+)\s*' + _MAIN_BUILDING + r'\s*' + _JOIN + r'\s*$')
 _MAIN_AFTER = re.compile(r'\s*[（(]?\s*' + _MAIN_BUILDING)
 
 
 def _qinhan_only(folded, start, end):
-    # Qualify this occurrence only. “陕历博秦汉馆和本馆” explicitly names both.
-    following = folded[end:end + 48]
+    # Ignore label punctuation and articles locally, preserving word boundaries.
+    preceding = _NAME_WRAPPERS.sub(' ', folded[max(0, start - 96):start])
+    following = _NAME_WRAPPERS.sub(' ', folded[end:end + 96])
     branch = _QINHAN_AFTER.match(following)
     if branch:
-        return not _ALSO_MAIN.match(following, branch.end())
-    if folded.endswith('本馆', start, end) or _MAIN_AFTER.match(following):
-        return False
-    return bool(_QINHAN_BEFORE.search(folded, max(0, start - 48), start))
+        following = following[branch.end():]
+    else:
+        if folded.endswith('本馆', start, end) or _MAIN_AFTER.match(following):
+            return False
+        branch = _QINHAN_BEFORE.search(preceding)
+        if not branch:
+            return False
+        preceding = preceding[:branch.start()]
+    # Only count a main building directly coordinated with the whole gallery name.
+    return not (_ALSO_MAIN.match(following) or _MAIN_FIRST.search(preceding))
 
 
 def _names_the_place(folded, name, city=(), *, rule_id):
