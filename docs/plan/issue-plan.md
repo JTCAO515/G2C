@@ -1,12 +1,47 @@
 # Issue 总体规划
 
-依据 [ADR-0007](../adr/0007-issue-closure-workflow.md)。本文件只记录**结构**：里程碑、队列、子票和依赖。**进度**以 GitHub Issue 为准，不在这里勾选。最近一次修订：2026-12-09（构建 100 总控，#2641：新增「构建 100 与构建 200」一节）。
+## 当前队列
 
-## 构建 100 与构建 200（2026-12-09 起，优先于下方各节）
+- [Build 101 · 里程碑 #18](https://github.com/JTCAO515/G2C/milestone/18) 管产品候选与构建 100 余项。原范围见 [#2639](https://github.com/JTCAO515/G2C/issues/2639)，构建 100 真机验收见 [#2640](https://github.com/JTCAO515/G2C/issues/2640)。入池不代表发布承诺。
+- [工程与运维 · 里程碑 #15](https://github.com/JTCAO515/G2C/milestone/15) 管跨版本工程事项，包括 [#3182 工作流试点](https://github.com/JTCAO515/G2C/issues/3182)。跨池依赖回链原票，保留原验收、时间窗口和授权，不搬票凑进度。
+- 进度看实时 Issue、PR 和 CI。先修主线，再解锁多票依赖，其余按用户影响和等待时间安排。里程碑收尾须核对原验收、关联依赖及最终主线，不能只看未关票数。
+
+## 责任线与工作包
+
+七条长期责任线维护领域知识、接口和队列。总控按可执行任务、文件归属、独审吞吐与机器容量动态调度，开发并发无固定人数上限。空闲责任线无需常驻会话。
+
+| 主责线 | 交付结果 | 常见协作边界 |
+|---|---|---|
+| 记忆与同意 | 正确读写，撤回后停止使用 | 归属、历史遮盖与删除 |
+| 评测与运行 | 效果可复验，放行有证据 | Lab、评测集、CI 与发布记录 |
+| 安全与隐私 | 高风险提示准确，私人原因不外泄 | 安全规则、出示卡与准入 |
+| 对话与模型 | 回答本轮问题，状态符合真实回执 | Harness、宿主与路由 |
+| 事实与工具 | 地点、时间、来源可核，计量不重复 | 工具注册、地图与内容许可 |
+| 行程与写入 | 确认后写入，跨页一致、可撤销 | 出行、提议、存档与时区 |
+| 旅客界面 | 入口清楚，可返回，弱网可继续 | iOS 容器、地图、卡片与无障碍 |
+
+按同一旅客或工程结果组织相关票。例如把一天的景点改到另一天，由行程与写入线负责确认、写入和读回，对话与界面沿用同一场景分别验证。共用场景不转移接口写权。每票保留独立验收与回滚边界，拆合 PR 见 [ADR-0007 §2](../adr/0007-issue-closure-workflow.md)。
+
+## 现行流程
+
+1. **待准备**。核对每票未完验收、负责人、前置、权限和锁。阻塞写清解除条件，待外部结果不占执行席位。
+2. **可开工**。在原票或 Goal 写明本包范围与回滚方式。同包可多人协作，每人只持明确分配的写锁。独审单独安排。
+3. **实现与验证**。所有开放 PR 之间文件互斥，改名核对新旧路径。[现有脚本](../../.github/scripts/pr_overlap.py)还将 `contracts/`、`docs/plan/`、`backend/migrations/`、`scripts/test.py` 分别视为互斥区。另按约定把契约与生成代码、交接 JSON 与 HANDOFF 各作一组加锁。迁移号与 ADR 号由总控分配。共享宿主、`backend/runtime_adapter/c0.source.json`、`scripts/pg_suites.py` 等按文件协调，跨线写入先核对归属并在相关票声明。只读分析和隔离实验可并行。
+4. **待集成**。PR 进 CI 即交回，保留在途锁。按 [ADR-0007 §3](../adr/0007-issue-closure-workflow.md) 完成精确 head 独审、全部适用检查和主线组合验证。总控调度，获授权的原开发者在串行锁内执行仓库合并脚本。
+5. **待验收**。读回实际提交与主线验证结果，回填对应框并同步父票。普通合并冻结、故障修复及原线续作见 ADR-0007 §7。真机和真实服务仍须各自证据。
+
+锁记录包、负责人、路径或共享区、base、PR、最近活动和释放条件。超时仅提示核查。交接或释放前与原负责人核对未提交、未推送、已归档和远端在途工作，禁止按超时清理。
+
+## 历史规划
+
+以下仅保留原阶段的范围和证据。旧队列、角色、并发、审批和合并安排均已由上文与 [ADR-0007](../adr/0007-issue-closure-workflow.md) 取代。
+
+<details>
+<summary>构建 100、构建 200 原规划及更早记录</summary>
+
+## 构建 100 与构建 200（2026-12-09）
 
 依据：总票 [#2639](https://github.com/JTCAO515/G2C/issues/2639)；方案文档 [docs/plan/build100/](build100/README.md)（重做规划、记忆专项方案第三版、两份模拟对照）。2026-12-09 里程碑重排：62（#10）、Harness 体验优化（#8）、61（#14）三个里程碑关闭，剩下的票按下表迁入新里程碑；重排前快照与逐票迁移记录留在构建 100 总控的工作区，回滚按记录逐票改回。
-
-**本节以下各节（M1–M5 队列、58/59 并行线、现行线程与开发流程等）都是历史记录，不再维护；61、62 的内容同样为历史。** 线的划分、审查、合并、香港写操作等规则以构建 100 总控的分线说明为准（`coord/notes/build100-lanes.md`，本地工作区，不入仓库），要点见下文“规则”。
 
 ### 里程碑
 
@@ -44,13 +79,6 @@
 ### 构建 200 的票
 
 总票 [#1715](https://github.com/JTCAO515/G2C/issues/1715)。承接 58/59 留下的服务线和收款线：W9-5 [#1772](https://github.com/JTCAO515/G2C/issues/1772)、W9-6 [#1773](https://github.com/JTCAO515/G2C/issues/1773)、W9-7 [#1774](https://github.com/JTCAO515/G2C/issues/1774)、W10-1 [#1775](https://github.com/JTCAO515/G2C/issues/1775)、W10-2 [#1776](https://github.com/JTCAO515/G2C/issues/1776)、W10-3 [#1777](https://github.com/JTCAO515/G2C/issues/1777)；59A-1～59A-5 [#1778](https://github.com/JTCAO515/G2C/issues/1778)～[#1782](https://github.com/JTCAO515/G2C/issues/1782)；59C-5 [#1793](https://github.com/JTCAO515/G2C/issues/1793)；服务请求与运营台 [#1881](https://github.com/JTCAO515/G2C/issues/1881)、[#1915](https://github.com/JTCAO515/G2C/issues/1915)、[#1917](https://github.com/JTCAO515/G2C/issues/1917)、[#1920](https://github.com/JTCAO515/G2C/issues/1920)；工作台与公网部署 [#1702](https://github.com/JTCAO515/G2C/issues/1702)、[#1712](https://github.com/JTCAO515/G2C/issues/1712)、[#1713](https://github.com/JTCAO515/G2C/issues/1713)、[#1886](https://github.com/JTCAO515/G2C/issues/1886)、[#1887](https://github.com/JTCAO515/G2C/issues/1887)、[#2582](https://github.com/JTCAO515/G2C/issues/2582)。构建 100 期间不开发，阶段与拆分到时再定。
-
-### 规则（要点）
-
-- 每个 PR 挂所属里程碑（CI 与发布类挂 #15），由独立审查代理审，结论评论第一行 `Review: APPROVE <40 位 head>`，head 变了要增量复审；合并只由总控用 `merge_pr.py` 做。
-- 新功能放开关后、默认关；改既有测试断言或开关默认值先报总控。
-- 香港的任何写操作只由香港发布线做；需要 JT 本人做、选、授权的事，写成选项和逐步教程交总控转达。
-- 热点文件同一时间只有一个开着的 PR：`docs/plan/**`、`contracts/**`、`backend/migrations/**` 的新编号、`backend/runtime_adapter/c0.source.json`；迁移号、ADR 号由总控按申请顺序分配。
 
 ## 规划原则
 
@@ -120,7 +148,7 @@
 
 - 未列出的目录由 JT 指定归属；本线只改拥有且获准的文件。A 同时只推进一张父票（#244 属 #9，#228 属 #12）；当前票剩余框全部被前置卡住时，先记停点再换另一张。
 - **共享文件按文件加锁**：每个共享文件同一时间只能有一个开着的 PR 修改，不同共享文件可以同时被不同 PR 修改。`contracts/**` 与生成代码算一组；`docs/handoff.json` 与生成的 `HANDOFF.md` 算一组，组内共用锁。
-- 共享文件唯一权威清单（ADR-0007 第 2 条引用此处）：`contracts/**` 与生成代码、`backend/migrations/**`、`scripts/test.py`、`scripts/pg_suites.py`、`docs/plan/**`、`docs/handoff.json` 与生成的 `HANDOFF.md`、`backend/agent/tests/e2e_local.py`。除上述两组外按具体文件加锁，目录模式不构成整目录锁。
+- 当时的共享文件清单：`contracts/**` 与生成代码、`backend/migrations/**`、`scripts/test.py`、`scripts/pg_suites.py`、`docs/plan/**`、`docs/handoff.json` 与生成的 `HANDOFF.md`、`backend/agent/tests/e2e_local.py`。除上述两组外按具体文件加锁，目录模式不构成整目录锁。
 - **B 线协调文件**：`backend/agent/cj_agent/worker.py`、`backend/agent/cj_agent/provider.py`、`backend/cj_api/local_app.py`、`scripts/run_worker.py`。其他线确需修改时，先确认没有开着的 PR 修改同一文件，并在本线票和 B 线当前票上声明改动范围；占用规则同共享文件，按文件加锁。声明不替代本轮具体写入授权。
 - 开 PR 前运行 `gh pr list`，对每个开着的 PR 运行 `gh pr diff --name-only`，逐文件核对占用；被占用就等待或先做不触碰该文件的部分。M2 拆子票同步 `docs/plan/**` 时同样适用。
 
@@ -268,7 +296,7 @@
 
 **停点**：香港真实环境删除；新账号、证书、权限；花钱；对外发布（外部 TestFlight、官网接单入口、隐私政策公开）；ADR、隐私文案、`docs/authorizations/**` 的批准；CI 门禁、合并脚本改动；开关默认值从关改开；修改已应用迁移或已冻结契约。遇到只停那张票，同线其他票继续。
 
-### 现行线程与开发流程（JT 2026-11-24 交由 Claude 决定，优先于下方各节）
+### 历史线程与开发流程（2026-11-24）
 
 依据：JT 2026-11-24 把 G2C 全部开发交给 Claude Code，并授权 Claude 决定线程与流程（[#495](https://github.com/JTCAO515/G2C/issues/495)）。原 Codex 的 A、S、Q、R 四条常驻线改为**两条独立的常驻开发线（G2C - A、G2C - S）+ 一条不写代码的协调线程 + 按需审查与验收**。下一节（2026-11-23）保留为历史；冲突时以本节和实时 Issue 为准。
 
@@ -299,7 +327,7 @@
    退出码：0 已合并；2 有条件不满足；3 main 冻结中，要告诉协调线程；1 GitHub 或 git 暂时不可用，或合并结果读不回来，先看一眼 PR 状态再重试；64 参数错误。因文件重叠被拦下时，按提示把分支更新到最新 main（`gh pr update-branch <PR>` 或合并 `origin/main`），等新 head 的 CI 跑完并重新审查后再运行。pr-lint 会在 PR 上用警告列出与之改同一文件的其他开放 PR，只报告、不失败，用来尽早发现违反第 3 条的情况。同一 Swift 模块里不同文件之间的冲突，例如两处同名声明，脚本查不出来，仍靠合并后的 main CI 发现：main 变红后，由造成问题的线立即修复或 revert。
 8. **底线不变**：密钥只在服务器；不在 App 里收钱；只限内部测试者；费用上限与守卫不放宽；停下来问 JT 的事项（#225 合规、外部内测、收费、追加预算、新的外部账号或密钥、真实环境不可逆操作）不变。
 
-### 现行线程与开发流程（JT 2026-11-23，已由上一节取代，保留为历史）
+### 历史线程与开发流程（JT 2026-11-23，已由上一节取代，保留为历史）
 
 依据：JT 2026-11-23 决定合并线程、加速上线（[#495](https://github.com/JTCAO515/G2C/issues/495)，构建 52 目标见 [#1341](https://github.com/JTCAO515/G2C/issues/1341)）。原 B、L 合并为 S，原 C、J 合并为 Q；D、E、F、G 归档（T1 训练启动时另开）。下一节「现行线与文件归属（2026-11-12）」保留为历史；冲突时以本节和实时 Issue 为准。
 
@@ -330,7 +358,7 @@
 7. **停下来问 JT**：#225 合规、外部内测、收费方向、追加预算、新的外部账号或密钥、真实环境不可逆操作。
 8. **状态**：各线在 [#759](https://github.com/JTCAO515/G2C/issues/759) 维护一条「【X 线状态】」评论，原地更新。
 
-### 现行线与文件归属（JT 2026-11-12，已由上一节取代，保留为历史）
+### 历史线与文件归属（JT 2026-11-12，已由上一节取代，保留为历史）
 
 依据：8 条开发线、无常驻 Main、Claude 统一规划（[#495/6813752426](https://github.com/JTCAO515/G2C/issues/495#issuecomment-6813752426)）；B 拆为 B/L（[#495/6814548220](https://github.com/JTCAO515/G2C/issues/495#issuecomment-6814548220)）；线程名称（[#495/6814680193](https://github.com/JTCAO515/G2C/issues/495#issuecomment-6814680193)）。里程碑：M4（受邀内测）、M5（公开首发）、T1（训练，条件研发）、Harness（不阻断内测）。下方旧节保留为历史；冲突时以本节和实时 Issue 为准。
 
@@ -409,3 +437,5 @@ JT 决定：Lio 用户版（[#495/6736601057](https://github.com/JTCAO515/G2C/is
 - A（本轮恢复Goal唯一blocked交接，2026-11-04）：PR525锁c4cf3ca0合a00c7b07，独立APPROVE与精确head11检查SUCCESS；无Key/无签名SDK设备编译、四个选定原生方法及同步B最新main的API/受限PG/Fake中英地图补验通过，原PLACE驱动PARTIAL_PASS不提升。M4条目1/2已生效；真机、SDK运行、中英标注和VoiceOver按JT指令等连接通知，#398/#498/#4/#29保持OPEN；不是缺Apple账号/指定设备授权。#30未通知测试域名就绪；使用记录由文档owner更新，本轮Key未读/0地图/0其他服务/0元。历史FAIL/P2和PR506原矩阵保留，暂缓期间不接触设备或重复跑矩阵。
 
 - A（2026-11-04，PR506）：Production正式ID/隔离/签名占位/模板与本机20范围、34原生测试已交，精确head11 checks PASS；#4补iOS18原型运行记录。历史FAIL保留。#398/#498/#4/#29均OPEN，余项仅等#495资源/批准；不以矩阵分切片、编译或AX冒真机、连续真实账号E2E或VoiceOver。高德0地图/0其他业务/0元，Key仅进忽略本地候选；使用记录待授权文档owner同步。
+
+</details>
