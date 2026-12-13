@@ -20,9 +20,9 @@
 
 | 卡片 | 走哪条路 | 谁来做 | 检查在哪里 | 状态 |
 |---|---|---|---|---|
-| 询问卡 `ask` | `Reply.cards` | `failure.ask_card`（#2655 保守回答的 ask_card 档） | `cards.py` | 服务端已在生成；App 侧要等接线 M-7（#2687） |
+| 询问卡 `ask` | `Reply.cards` | `failure.ask_card`（#2655 保守回答的 ask_card 档） | `cards.py` | 服务端生成，App 通过 `rich.show` 读取 |
 | 给司机看 `driver` | `Reply.cards` | 还没有生成方 | `cards.py` | 字段已定。App 现有的 `LioDriverSign` 从工具结果自己生成 |
-| 来源卡 `source` | `Reply.cards` | 还没有生成方（U-3 #2838） | `cards.py` | 字段已定 |
+| 来源卡 `source` | `Reply.cards` | `policy_source.entry_fact`、`with_source`（#2838） | `cards.py` | 仅覆盖入境卡填报渠道与防骗提示，见第 3 节 |
 | 步骤卡 `steps` | `Reply.cards` | 还没有生成方（how_to_get_there） | `cards.py` | 字段已定 |
 | 打车、地铁、大交通、汇率 | `rich.cards`（LIO-answer-rich.1） | `cj_message.lio_cards` | 写入时和每次读出时都查（同一模块） | 已上线，开关控制 |
 | 地点（正文里可点的地名） | `rich.entities`（LIO-answer-rich.1） | `cj_message.lio_entities` | 同上 | 已上线，开关控制 |
@@ -77,7 +77,9 @@
 | `publisher` | 是 | 单行，≤60 | 发布机构，如「国家移民管理局」 |
 | `published_on` | 是 | 同 `observed_at` | 「发布于 2024年12月17日」 |
 
-`publisher`、`published_on` 是 U-3（#2838）要的，在 cards.1 还没有上线时加入，版本号不变（停点 6，总控 969 批准）。依据：构建 61 和香港现役用的源 `64d6a23a` 里没有 `lio_harness`，也没有 App 的卡片解码；main 上 source 卡也还没有生成方。从 rich.2 上线起，再改字段就要升 `cards.2`。两项缺一，`cards.check` 就不放行这张卡，不靠生成方自觉。
+**制定契约时**，构建 61 和当时香港所用的源 `64d6a23a` 里没有 `lio_harness` 和 App 卡片解码，主线也还没有来源卡生成方。经停点 6、总控 969 批准，U-3（#2838）在 cards.1 上线前加入 `publisher`、`published_on`，版本号不变。从 rich.2 上线起，再改字段就要升 `cards.2`。两项缺一，`cards.check` 就不放行这张卡。
+
+**当前主线**仅为 `entry-card:0` 的北京市外办英文转载页配卡（#3146、#3193、#3215）。来源记录须与已核实版本一致且在复核期内，正文须匹配同语种的完整摘要或带核对行的规则原文。其他政策回答有普通引用也不代表会出来源卡。
 
 `url` 的要求：
 - 只接受 `https://`；
@@ -119,34 +121,40 @@
 ## 4. 服务端怎么接
 
 - `compose.compose(..., show=, trace=)` 先用 `cards.keep(show)` 检查每张卡，合格的放进 `Reply.cards`，丢掉的写进 `trace['show_dropped']`。
-- turn.py 里保守回答那一处调用会把 `trace` 传进来。
+- `turn.py` 在普通回答匹配来源卡或保守回答选中询问卡时，将卡片和 `trace` 传给 `compose`。
 - 检查只看卡片自身的数据，不看开关，不读数据库。
 
-## 5. 线上格式（LIO-answer-rich.2）
+## 5. 时间线格式（LIO-answer-rich.2）
 
 契约：`contracts/message/LIO-ANSWER-RICH-V2.md`。要点：
 
 - **写入**：宿主在回答的来源之后、文字之前，写一条 `effect_committed`，值是 `cards.effect(reply.cards)`，即 `lio_show:{"cards":[…],"version":"cards.1"}`。没有卡片就不写。
   - 键排序、紧凑分隔、非 ASCII 原样写；可选字段没有值就省掉，不写 `null`。
   - 每个效果最多 8192 字节。唯一没有长度上限的字段是询问卡的 `original`（旅客原话），超出时省掉它，所以效果总能写下。
-  - `original` 里的控制字符（包括 NUL）会被 JSON 转义成 `\u0000` 这样的 ASCII。接线 PR 要核对：RUN 效果如果存在 PG 的 jsonb 里，jsonb 不收 `\u0000`，要先处理。
+  - `original` 里的控制字符由 JSON 转义。例如 NUL 写成 `\u0000`，效果文本不含原始 NUL（#3035）。若改用 PG 的 jsonb 存储，仍须先处理它不接受的 `\u0000`。
   - 孤立代理字符没法按 UTF-8 写出：`failure.ask_card` 先把它换成 U+FFFD；仍带着它的卡，在写入和读出时都按 `character` 丢掉。
 - **读出**：时间线取最后一条 `lio_show:`，用 `cards.wire(value)` 按本次读出时的目录逐张再查一遍：不合格的单张丢掉，同种第二张和超过上限的丢掉。整段读不出、版本不是 `cards.1`，或者一张都不剩，就不带卡片。
-- **给 App**：只有声明 `accepts=LIO-answer-rich.2` 的轮询，`completed` 且正文非空的行上才有 `rich.show`。不声明或声明旧值的，拿到的行和今天逐字节相同。
-- **兼容**：旧服务端对 rich.2 回 400，App 退回 rich.1 重读同一页。
+- **给 App**：开启 `answerRich` 时，App 在 `/v2/lio/timeline` 声明 `accepts=LIO-answer-rich.2`。只有状态为 `completed`、正文非空且不带行程卡的回答才可能带 `rich.show`。未声明或声明旧值的请求，返回的行与原版逐字节相同。
+- **兼容**：旧服务端对 rich.2 返回 400 时，App 用 `LIO-answer-rich.1` 重读同一页。若再收到 400，改用 `LIO-answer-followups.1`。被拒的声明只在内存中暂停 15 分钟，重启后可重新尝试。
 
 App 这边（UI-1）：
 - 每种卡片一个原生视图，复用 R1 组件和 `lioTypeface`；
 - 不认识的类型直接忽略；
 - 中英文、浅色深色、最大辅助字号下都要有截图。
 
-接线时，M4M5 的 `Ports.shows_cards` 要改成 True，三处「the card below」的注释也一起改。验证方法：名单账号触发一次 ask_card 档的保守回答，确认文字和卡片都能看到。
+主线已接通两端（#3034、#3035）。
+
+- **生成**时，只有 `CJ_LIO_HARNESS=1` 且账号在 `CJ_LIO_HARNESS_SUBJECTS_JSON` 指定的范围内，才可能由新链路生成目录卡。
+- **读取**已有的 `lio_show:` 时，时间线会检查上述 rich.2 声明、回答条件和全局开关 `CJ_LIO_ANSWER_RICH=on`。通过卡片复检和大小限制后仍有卡片，才返回 `rich.show`。当前这段读取逻辑未另查富文本账号名单。
+- **部署**时，rich.2 按契约沿用 rich.1 的账号范围（`CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON`）。正式环境未验，仍需核对实际部署范围，并用名单账号触发一次 `ask_card` 保守回答，确认文字和卡片都能看到。
 
 ## 6. 验收进度（#2836）
 
-- [x] 目录文档和 JSON Schema，每种卡片都附了例子（本 PR）
-- [x] 服务端校验：每种卡片都有「数据坏了退回纯文字」的测试（本 PR）
-- [x] 线上格式：契约 LIO-answer-rich.2、`cards.effect` / `cards.wire` 和测试
-- [ ] App：四种卡片的原生视图（`LioCatalogCards.swift`）、读取与「未知类型被忽略」测试、中英文/深浅色/最大字号截图测试已有；声明 rich.2、解码 `rich.show`、回退 rich.1 由 UI-1 做
-- [x] 服务端：宿主写 `lio_show:`（来源之后、文字之前，`Ports.shows_cards=True`）、时间线读出 `rich.show`、`/v2/lio/timeline` 接受 rich.2 的声明（#2836 接线 PR；测试 `test_lio_rich_show_row.py`）
-- [ ] 回归集抽查：能做成卡片的内容不再写成段落（等接线和 M-5 的结构检查）
+以下按 [#2836 的验收记录](https://github.com/JTCAO515/G2C/issues/2836)列出主线代码和本地验证进度。
+
+- [x] 目录、Schema 和四类正反例已齐（#2876、#3005）。
+- [x] 服务端逐卡校验。11 个好例保留，37 个坏例逐一丢卡、记录原因并保留正文。
+- [x] 时间线格式：契约 LIO-answer-rich.2、`cards.effect` / `cards.wire` 和测试（#3005）。
+- [x] App 支持 rich.2 声明、解码与旧版回退（`LioShowCardsWireTests`），能跳过未知卡片（#2961、#3034）。四类原生视图的中英、浅深色、常规及最大辅助字号共 [32/32 格已核图](https://github.com/JTCAO515/G2C/issues/2662#issuecomment-7663530748)。#3228 的旧入口截图另计。
+- [x] 服务端宿主设置 `shows_cards=True`，写入 `lio_show:`，v2 时间线按声明返回 `rich.show`（#3035，`test_lio_rich_show_row.py`）。
+- [ ] 回归集抽查：能做成卡片的内容不再写成段落。[本地抽查](https://github.com/JTCAO515/G2C/issues/2836#issuecomment-7647610317)询问卡 2/2，交通步骤卡 0/3，其中一条文字要素完整。仍缺可信起终点、方向和有效期，以及步骤卡生成、回退与 App 读回证据。
