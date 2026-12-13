@@ -207,26 +207,25 @@ struct LioRemindersView: View {
 
     private func edit(_ change: (inout LioReminderSettings) -> Void) {
         guard loaded, sessionIsCurrent() else { return }
-        store.edit(change)
-        schedule()
+        schedule(sync.editingSettings(change))
     }
 
-    private func schedule() {
+    private func schedule(_ edit: LioReminderSync? = nil) {
+        let work = edit ?? sync
         let previous = pending
         pending = Task {
             await previous?.value
-            await apply()
+            await apply(work)
         }
     }
 
-    private func apply() async {
-        guard loaded, sessionIsCurrent() else { return }
-        let sync = sync
+    private func apply(_ sync: LioReminderSync) async {
+        guard loaded, sessionIsCurrent(), scope == sync.scope else { return }
         // Load the latest preferences inside the common scheduling line. Neither reopening
         // this page nor resuming a queued task should write an old snapshot back.
         do {
             let outcome = try await LioReminderSyncLine.apply {
-                guard sync.sessionIsCurrent() else { throw CancellationError() }
+                guard sync.sessionIsCurrent(), sync.scope == scope else { throw CancellationError() }
                 return try await sync.apply(settings: settings, profile: currentProfile(), rules: rules, now: .now,
                                             language: language, isCurrent: sync.sessionIsCurrent)
             }
