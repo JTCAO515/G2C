@@ -111,6 +111,9 @@ struct LioTripCanvasView: View {
     @Environment(LioRouter.self) private var router: LioRouter?
     @State private var mode: Mode = .timeline
     @State private var editing: LioTripCanvas.Point?
+    @State private var adding: LioTripCanvasModel.StopDraft?
+    @State private var addedID: String?
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var wish = ""
     /// The id of the row or card a drag is over, for its outline.
     @State private var targeted: String?
@@ -128,6 +131,23 @@ struct LioTripCanvasView: View {
     }
 
     var body: some View {
+        ScrollViewReader { proxy in
+            content.sheet(item: $adding, onDismiss: {
+                if let addedID {
+                    proxy.scrollTo(addedID, anchor: .center)
+                    self.addedID = nil
+                }
+            }) { draft in
+                LioTripCanvasAddStopSheet(language: language, draft: draft) { name, time in
+                    let result = model.addStop(draft, name: name, time: time)
+                    if result == .added { addedID = draft.id }
+                    return result
+                }
+            }
+        }
+    }
+
+    private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
                 header
@@ -283,20 +303,45 @@ struct LioTripCanvasView: View {
         .accessibilityIdentifier("lio.trip-canvas.empty")
     }
 
+    private func dayHeader(_ day: LioTripCanvas.Day, number: Int) -> some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.sm))
+        return layout {
+            Group {
+                let sub = [day.theme, day.area].filter { !$0.isEmpty }.joined(separator: " · ")
+                if hasRedesignRows {
+                    LioTripCanvasDayHeading(number: number, date: day.date, subtitle: sub, language: language)
+                } else {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text([language.text("Day \(number)", "第 \(number) 天"), day.date].compactMap { $0 }.joined(separator: " · "))
+                            .font(.headline).foregroundStyle(LioTheme.ink)
+                            .accessibilityAddTraits(.isHeader)
+                        if !sub.isEmpty { Text(sub).font(.footnote).foregroundStyle(LioTheme.inkSecondary) }
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if model.canAddStop {
+                Button { adding = model.stopDraft(for: day) } label: {
+                    Label(language.text("Add a stop", "添加地点"), systemImage: "plus")
+                        .font(.subheadline.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(minHeight: 44)
+                }
+                .buttonStyle(.plain)
+                .layoutPriority(1)
+                .foregroundStyle(LioTheme.vermilion)
+                .accessibilityLabel(language.text("Add a stop to day \(number)", "为第 \(number) 天添加地点"))
+                .accessibilityIdentifier("lio.trip-canvas.add-stop.\(day.id)")
+            }
+        }
+    }
+
     private func dayCard(_ day: LioTripCanvas.Day) -> some View {
         let number = canvas.dayNumber(day.id) ?? 0
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            let sub = [day.theme, day.area].filter { !$0.isEmpty }.joined(separator: " · ")
-            if hasRedesignRows {
-                LioTripCanvasDayHeading(number: number, date: day.date, subtitle: sub, language: language)
-            } else {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text([language.text("Day \(number)", "第 \(number) 天"), day.date].compactMap { $0 }.joined(separator: " · "))
-                        .font(.headline).foregroundStyle(LioTheme.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    if !sub.isEmpty { Text(sub).font(.footnote).foregroundStyle(LioTheme.inkSecondary) }
-                }
-            }
+            dayHeader(day, number: number)
             // #2694: a day with no way between any of its stops says so once instead of between each pair.
             let travelOpen = hasRedesignRows && day.points.count > 1
                 && zip(day.points, day.points.dropFirst()).allSatisfy { canvas.leg(from: $0.id, to: $1.id) == nil }
@@ -312,6 +357,7 @@ struct LioTripCanvasView: View {
             }
             ForEach(Array(day.points.enumerated()), id: \.element.id) { index, point in
                 pointRow(point, position: .day(day, index))
+                    .id(point.id)
                 if index + 1 < day.points.count, !travelOpen { legRow(from: point, to: day.points[index + 1]) }
             }
         }
@@ -397,7 +443,7 @@ struct LioTripCanvasView: View {
                 LioTripCanvasPointPresentation(point: point, language: language,
                                                thumbnail: LioTripCanvasPointPresentation.image(for: point), stamped: hasArrived)
             } else {
-                thumbnail(point)
+                if !typeSize.isAccessibilitySize { thumbnail(point) }
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
                     if let time = point.time {
                         Text(time).font(.footnote.monospacedDigit()).foregroundStyle(LioTheme.inkSecondary)
@@ -580,23 +626,28 @@ struct LioTripCanvasView: View {
 
     @ViewBuilder private var undoBar: some View {
         if let notice = model.notice, model.canUndo {
-            HStack(spacing: LioTheme.Spacing.sm) {
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xs))
+                : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.sm))
+            layout {
                 Text(notice.text(language))
                     .font(.subheadline).foregroundStyle(LioTheme.ink)
                     .lineLimit(2)
-                Spacer(minLength: LioTheme.Spacing.xs)
-                Button { model.undo() } label: {
-                    Text(language.text("Undo", "撤销"))
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.vermilion)
-                        .frame(minWidth: 44, minHeight: 44)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                HStack(spacing: LioTheme.Spacing.sm) {
+                    Button { model.undo() } label: {
+                        Text(language.text("Undo", "撤销"))
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.vermilion)
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .accessibilityIdentifier("lio.trip-canvas.undo")
+                    Button { model.dismissNotice() } label: {
+                        Image(systemName: "xmark").font(.footnote.weight(.semibold)).foregroundStyle(LioTheme.inkSecondary)
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .accessibilityLabel(language.text("Dismiss", "关闭"))
+                    .accessibilityIdentifier("lio.trip-canvas.undo-dismiss")
                 }
-                .accessibilityIdentifier("lio.trip-canvas.undo")
-                Button { model.dismissNotice() } label: {
-                    Image(systemName: "xmark").font(.footnote.weight(.semibold)).foregroundStyle(LioTheme.inkSecondary)
-                        .frame(minWidth: 44, minHeight: 44)
-                }
-                .accessibilityLabel(language.text("Dismiss", "关闭"))
-                .accessibilityIdentifier("lio.trip-canvas.undo-dismiss")
             }
             .padding(.horizontal, LioTheme.Spacing.md)
             .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
@@ -617,6 +668,77 @@ private extension View {
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
             }
+        }
+    }
+}
+
+private struct LioTripCanvasAddStopSheet: View {
+    let language: LioLanguage
+    let draft: LioTripCanvasModel.StopDraft
+    let save: (String, String) -> LioTripCanvasModel.AddStopResult
+    @Environment(\.dismiss) private var dismiss
+    @FocusState private var enteringName: Bool
+    @State private var name = ""
+    @State private var time = ""
+    @State private var problem: String?
+    @State private var saved = false
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    if let problem {
+                        Label(problem, systemImage: "exclamationmark.triangle")
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("lio.trip-canvas.add.problem")
+                    }
+                    TextField(language.text("Place name", "地点名称"), text: $name)
+                        .focused($enteringName)
+                        .accessibilityIdentifier("lio.trip-canvas.add.name")
+                    TextField(language.text("Time (optional)", "时段（选填）"), text: $time)
+                        .accessibilityIdentifier("lio.trip-canvas.add.time")
+                } header: {
+                    Text(LioTripCanvasDayCopy.title(number: draft.number, date: draft.date, language))
+                } footer: {
+                    Text(language.text("This stop will go last on this day, on this phone only.", "将加在当天最后，保存在这台手机上。"))
+                }
+                .lioRow()
+            }
+            .lioPage()
+            .navigationTitle(language.text("Add a stop", "添加地点"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(language.text("Cancel", "取消")) { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(language.text("Add", "添加"), action: submit)
+                        .disabled(saved || name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        .accessibilityIdentifier("lio.trip-canvas.add.save")
+                }
+            }
+            .onAppear { enteringName = true }
+        }
+        .interactiveDismissDisabled(!name.isEmpty || !time.isEmpty)
+    }
+
+    private func submit() {
+        guard !saved else { return }
+        switch save(name, time) {
+        case .added:
+            saved = true
+            dismiss()
+        case .changed:
+            problem = language.text("This trip changed. Check the day before adding your stop.", "行程有变化，请先核对日期再添加。")
+        case .unavailable:
+            problem = language.text("This trip is no longer available.", "这趟行程暂时无法使用。")
+        case .invalid:
+            let maxName = LioTripCanvas.maximumNameLength
+            let maxTime = LioTripCanvas.maximumTimeLength
+            problem = language.text("Use up to \(maxName) characters for the name and \(maxTime) for the time. Check that the trip has space.",
+                                    "名称最多 \(maxName) 个字符，时段最多 \(maxTime) 个字符。请确认行程还有空位。")
+        case .notSaved:
+            problem = language.text("Could not save on this phone. Your text is still here.", "未能保存到本机，已保留输入内容。")
         }
     }
 }

@@ -83,6 +83,75 @@
         XCTAssertTrue(element("lio.trip-canvas").waitForExistence(timeout: 8), app.debugDescription)
         XCTAssertTrue(app.staticTexts[wish].waitForExistence(timeout: 5), app.debugDescription)
         XCTAssertEqual(menuOrder(), afterWish)
+        try exerciseDayTwoAdd(app, chinese: chinese, before: afterWish)
+    }
+
+    private func exerciseDayTwoAdd(_ app: XCUIApplication, chinese: Bool, before: [String]) throws {
+        let add = app.buttons.matching(NSPredicate(format: "label == %@",
+            chinese ? "为第 2 天添加地点" : "Add a stop to day 2")).firstMatch
+        let save = app.buttons["lio.trip-canvas.add.save"]
+        let name = app.textFields["lio.trip-canvas.add.name"]
+        let time = app.textFields["lio.trip-canvas.add.time"]
+        let dinner = chinese ? "晚餐" : "Dinner"
+        let undo = element(app, "lio.trip-canvas.undo")
+        let menuPrefix = "lio.trip-canvas.menu."
+
+        // Saving scrolls to the new row. At large text sizes the day heading may now be above the viewport.
+        func revealAdd() {
+            for _ in 0..<10 where add.exists && !add.isHittable {
+                if add.frame.midY < app.frame.midY { app.swipeDown() } else { app.swipeUp() }
+            }
+            XCTAssertTrue(add.isHittable, app.debugDescription)
+        }
+
+        for timed in [false, true] {
+            revealAdd()
+            shot(app, timed ? "day-two-before-time" : "day-two-before", chinese: chinese)
+            add.tap()
+            XCTAssertTrue(name.waitForExistence(timeout: 5), app.debugDescription)
+            XCTAssertFalse(save.isEnabled)
+            // No tap on the name field. Typing must work as soon as the sheet opens.
+            name.typeText(dinner)
+            if timed {
+                time.tap()
+                time.typeText("18:30")
+            }
+            shot(app, timed ? "day-two-form-time" : "day-two-form", chinese: chinese)
+            save.tap()
+            XCTAssertTrue(name.waitForNonExistence(timeout: 5))
+            XCTAssertTrue(app.staticTexts[dinner].waitForExistence(timeout: 5), app.debugDescription)
+            XCTAssertEqual(app.staticTexts["18:30"].exists, timed)
+            let after = identifiers(app, menuPrefix)
+            // The sample has 3 places on day 1, one on day 2, an empty day 3 and the existing wish.
+            XCTAssertEqual(after.count, before.count + 1)
+            XCTAssertEqual(Array(after.prefix(4)), Array(before.prefix(4)))
+            XCTAssertEqual(after.last, before.last)
+            XCTAssertFalse(element(app, "lio.trip-canvas.save-failed").exists)
+            XCTAssertLessThan(app.staticTexts[dinner].frame.maxY, undo.frame.minY, "new place must be visible above Undo")
+            shot(app, timed ? "day-two-saved-time" : "day-two-saved", chinese: chinese)
+            undo.tap()
+            XCTAssertTrue(app.staticTexts[dinner].waitForNonExistence(timeout: 5))
+            XCTAssertFalse(app.staticTexts["18:30"].exists)
+            XCTAssertEqual(identifiers(app, menuPrefix), before)
+            XCTAssertFalse(undo.exists)
+        }
+
+        // An overlong time must leave both inputs editable without appending a partial stop.
+        revealAdd()
+        add.tap()
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.typeText(dinner)
+        let tooLong = String(repeating: "1", count: 41)
+        time.tap()
+        time.typeText(tooLong)
+        save.tap()
+        XCTAssertTrue(element(app, "lio.trip-canvas.add.problem").waitForExistence(timeout: 5))
+        XCTAssertEqual(name.value as? String, dinner)
+        XCTAssertEqual(time.value as? String, tooLong)
+        app.buttons[chinese ? "取消" : "Cancel"].tap()
+        XCTAssertTrue(name.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(identifiers(app, menuPrefix), before)
+        XCTAssertFalse(undo.exists)
     }
 
     /// #1997: Offline & export → the Beijing popular route → "Use as my trip" makes its canvas and opens it; the
