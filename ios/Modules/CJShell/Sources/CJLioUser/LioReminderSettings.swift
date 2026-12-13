@@ -159,8 +159,8 @@ struct LioReminderSettingsStore: Observable {
         var settings = previous
         change(&settings)
         save(settings)
-        for kind in settings.mutedKinds where previous.level(kind) != .off {
-            LioReminderBoard.didMute(kind, in: self)
+        for kind in LioReminderBoard.cardKinds where previous.level(kind) != settings.level(kind) {
+            LioReminderBoard.levelChanged(kind, muted: settings.level(kind) == .off, in: self)
         }
     }
 
