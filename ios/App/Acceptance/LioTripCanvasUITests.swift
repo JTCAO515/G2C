@@ -96,8 +96,16 @@
         let undo = element(app, "lio.trip-canvas.undo")
         let menuPrefix = "lio.trip-canvas.menu."
 
+        // Saving scrolls to the new row. At large text sizes the day heading may now be above the viewport.
+        func revealAdd() {
+            for _ in 0..<10 where add.exists && !add.isHittable {
+                if add.frame.midY < app.frame.midY { app.swipeDown() } else { app.swipeUp() }
+            }
+            XCTAssertTrue(add.isHittable, app.debugDescription)
+        }
+
         for timed in [false, true] {
-            reveal(app, add)
+            revealAdd()
             shot(app, timed ? "day-two-before-time" : "day-two-before", chinese: chinese)
             add.tap()
             XCTAssertTrue(name.waitForExistence(timeout: 5), app.debugDescription)
@@ -129,7 +137,7 @@
         }
 
         // An overlong time must leave both inputs editable without appending a partial stop.
-        reveal(app, add)
+        revealAdd()
         add.tap()
         XCTAssertTrue(name.waitForExistence(timeout: 5))
         name.typeText(dinner)

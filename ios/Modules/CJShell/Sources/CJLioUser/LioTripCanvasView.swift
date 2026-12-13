@@ -443,7 +443,7 @@ struct LioTripCanvasView: View {
                 LioTripCanvasPointPresentation(point: point, language: language,
                                                thumbnail: LioTripCanvasPointPresentation.image(for: point), stamped: hasArrived)
             } else {
-                thumbnail(point)
+                if !typeSize.isAccessibilitySize { thumbnail(point) }
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
                     if let time = point.time {
                         Text(time).font(.footnote.monospacedDigit()).foregroundStyle(LioTheme.inkSecondary)
@@ -626,23 +626,28 @@ struct LioTripCanvasView: View {
 
     @ViewBuilder private var undoBar: some View {
         if let notice = model.notice, model.canUndo {
-            HStack(spacing: LioTheme.Spacing.sm) {
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xs))
+                : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.sm))
+            layout {
                 Text(notice.text(language))
                     .font(.subheadline).foregroundStyle(LioTheme.ink)
                     .lineLimit(2)
-                Spacer(minLength: LioTheme.Spacing.xs)
-                Button { model.undo() } label: {
-                    Text(language.text("Undo", "撤销"))
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.vermilion)
-                        .frame(minWidth: 44, minHeight: 44)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                HStack(spacing: LioTheme.Spacing.sm) {
+                    Button { model.undo() } label: {
+                        Text(language.text("Undo", "撤销"))
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.vermilion)
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .accessibilityIdentifier("lio.trip-canvas.undo")
+                    Button { model.dismissNotice() } label: {
+                        Image(systemName: "xmark").font(.footnote.weight(.semibold)).foregroundStyle(LioTheme.inkSecondary)
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .accessibilityLabel(language.text("Dismiss", "关闭"))
+                    .accessibilityIdentifier("lio.trip-canvas.undo-dismiss")
                 }
-                .accessibilityIdentifier("lio.trip-canvas.undo")
-                Button { model.dismissNotice() } label: {
-                    Image(systemName: "xmark").font(.footnote.weight(.semibold)).foregroundStyle(LioTheme.inkSecondary)
-                        .frame(minWidth: 44, minHeight: 44)
-                }
-                .accessibilityLabel(language.text("Dismiss", "关闭"))
-                .accessibilityIdentifier("lio.trip-canvas.undo-dismiss")
             }
             .padding(.horizontal, LioTheme.Spacing.md)
             .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
