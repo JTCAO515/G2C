@@ -289,6 +289,19 @@ struct LioTripCanvas: Equatable, Codable, Sendable {
         return point
     }
 
+    /// An explicit day is independent of the wishlist limit. A typed name carries no verified place or route.
+    mutating func addStop(id: String, toDay dayID: String, name: String, time: String) -> Point? {
+        let label = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let slot = time.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let target = dayPosition(dayID), !label.isEmpty, label.count <= Self.maximumNameLength,
+              slot.count <= Self.maximumTimeLength, pointCount < Self.maximumPoints, locate(id) == nil else { return nil }
+        let point = Point(id: id, placeID: nil, nameZH: label, nameEN: label, address: nil,
+                          coordinate: nil, time: slot.isEmpty ? nil : slot, kind: .unspecified, origin: .user)
+        segments[target.segment].days[target.day].points.append(point)
+        changedOnPhone = true
+        return point
+    }
+
     /// Puts a place the traveller named into "want to go". False when the inbox or the canvas is full or the name is blank.
     @discardableResult
     mutating func addWish(id: String, name: String, nameEN: String? = nil, placeID: String? = nil,

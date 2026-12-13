@@ -410,6 +410,38 @@ final class LioTripCanvasModel {
 
     // MARK: - Changes
 
+    /// The day label and the save use the same snapshot, even if the plan refreshes under the sheet.
+    struct StopDraft: Identifiable {
+        let id: String
+        let dayID: String
+        let number: Int
+        let date: String?
+        fileprivate let original: LioTripCanvas
+        fileprivate let storeID: UUID
+    }
+
+    enum AddStopResult { case added, unavailable, changed, invalid, notSaved }
+
+    var canAddStop: Bool { persists && !sourceUnavailable && newerPlan == nil }
+
+    func stopDraft(for day: LioTripCanvas.Day) -> StopDraft? {
+        guard canAddStop, let store, let number = canvas.dayNumber(day.id) else { return nil }
+        return StopDraft(id: makeID(), dayID: day.id, number: number, date: day.date, original: canvas, storeID: store.id)
+    }
+
+    /// Only the phone canvas has a store. Never turn a manual add into a journey or proposal write.
+    func addStop(_ draft: StopDraft, name: String, time: String) -> AddStopResult {
+        guard persists, storeID == draft.storeID, !sourceUnavailable else { return .unavailable }
+        guard draft.original == canvas, newerPlan == nil else { return .changed }
+        var next = canvas
+        guard let point = next.addStop(id: draft.id, toDay: draft.dayID, name: name, time: time) else { return .invalid }
+        guard write(next) else { return .notSaved }
+        before = canvas
+        canvas = next
+        notice = Notice(kind: .added, nameZH: point.nameZH, nameEN: point.nameEN)
+        return .added
+    }
+
     func move(_ id: String, toDay dayID: String, at index: Int) {
         apply(.moved, point: id) { $0.move(id, toDay: dayID, at: index) }
     }
@@ -461,10 +493,12 @@ final class LioTripCanvasModel {
             return
         }
         guard let before else { return }
-        // Keep the persisted undo available if the phone could not restore it.
+        // A stale screen must not report a successful undo if another writer changed the stored canvas.
+        // Unsaved session-only edits can still be undone in memory.
+        let needsWrite = notice?.kind == .newerTaken || lastStored.canvas == canvas
         let restored = latestPlan.map { Self.currentCanvas(before, for: $0) } ?? before
         let saved = write(restored)
-        guard saved || notice?.kind != .newerTaken else { return }
+        guard saved || !needsWrite else { return }
         canvas = restored
         self.before = nil
         notice = nil
