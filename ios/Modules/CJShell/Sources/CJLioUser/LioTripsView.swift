@@ -31,8 +31,9 @@ struct LioItineraryCard<Actions: View>: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 LioTripCalendarLabel(calendar: itinerary.calendar, language: language)
-                Text(language.text("\(itinerary.days.count) days · \(itinerary.days.reduce(0) { $0 + $1.stops.count }) stops",
-                                   "\(itinerary.days.count) 天 · \(itinerary.days.reduce(0) { $0 + $1.stops.count }) 项安排"))
+                let days = itinerary.days.count
+                let stops = itinerary.days.reduce(0) { $0 + $1.stops.count }
+                Text(language.text(englishItineraryCount(days: days, stops: stops), "\(days) 天 · \(stops) 项安排"))
                     .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                 // #1899: one layout at every text size. The chips used to be a sideways ScrollView, swapped for a plain
                 // VStack at accessibility sizes. When the audit raised the text size the chips were replaced by new

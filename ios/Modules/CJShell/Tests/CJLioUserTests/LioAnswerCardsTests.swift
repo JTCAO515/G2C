@@ -98,6 +98,13 @@ struct LioAnswerCardsTests {
         #expect(present(transport).openable(in: [.transport]) != nil)
     }
 
+    @Test func transportLabelIncludesBothCitiesInTravelOrder() {
+        let card = Card(kind: .transport, parameters: ["from": "beijing", "to": "shanghai"],
+                        detail: .transport(from: beijing, to: shanghai))
+        #expect(present(card, .english).spoken(opens: true) == "Trains & flights. Beijing → Shanghai")
+        #expect(present(card, .chinese).spoken(opens: true) == "查火车和航班。北京 → 上海")
+    }
+
     @Test func aCardThatCannotOpenSaysItIsNotInThisVersion() {
         let card = present(taxi())
         #expect(card.spoken(opens: false) == "打车去这里。故宫博物院。这个版本还没有这个工具。")

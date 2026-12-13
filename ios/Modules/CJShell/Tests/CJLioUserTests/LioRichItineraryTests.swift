@@ -2,6 +2,13 @@ import Testing
 @testable import CJLioUser
 
 struct LioRichItineraryTests {
+    @Test func dayAndStopCountsUseIndependentPlurals() {
+        #expect(englishItineraryCount(days: 1, stops: 1) == "1 day · 1 stop")
+        #expect(englishItineraryCount(days: 1, stops: 3) == "1 day · 3 stops")
+        #expect(englishItineraryCount(days: 2, stops: 1) == "2 days · 1 stop")
+        #expect(englishItineraryCount(days: 2, stops: 0) == "2 days · 0 stops")
+    }
+
     private func place(_ name: String, matched: Bool, point: LioItinerary.Point?) -> LioRichItinerary.Place {
         .init(nameZH: name, nameEN: name, address: "示例路 1 号", matched: matched, point: point)
     }

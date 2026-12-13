@@ -7,7 +7,7 @@ struct LioTripCalendarLabel: View {
 
     var body: some View {
         if calendar == .undated {
-            Label(language.text("Start date not set", "出发日期待定"), systemImage: "calendar.badge.questionmark")
+            Label(language.text("Start date not set", "出发日期待定"), systemImage: "calendar")
                 .font(.subheadline)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)

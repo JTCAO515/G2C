@@ -110,7 +110,8 @@ struct LioItineraryTimelineView: View {
     }
 
     private func summaryLine(stops: Int) -> String {
-        let count = language.text("\(itinerary.days.count) days · \(stops) stops", "\(itinerary.days.count) 天 · \(stops) 个地点")
+        let count = language.text(englishItineraryCount(days: itinerary.days.count, stops: stops),
+                                  "\(itinerary.days.count) 天 · \(stops) 个地点")
         if let startDate { return count + language.text(" · from \(startDate)", " · \(startDate) 出发") }
         return itinerary.undated ? count + language.text(" · dates not set", " · 日期待定") : count
     }
@@ -337,3 +338,7 @@ extension LioItineraryTimelineView {
     }
 }
 #endif
+
+func englishItineraryCount(days: Int, stops: Int) -> String {
+    "\(days) \(days == 1 ? "day" : "days") · \(stops) \(stops == 1 ? "stop" : "stops")"
+}
