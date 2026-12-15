@@ -36,7 +36,7 @@ import XCTest
         return (element.value as? String ?? "").split(separator: ">").map(String.init)
     }
 
-    /// Opens the invitation page and agrees with `code`; returns once the consent page is gone.
+    /// Opens the invitation page and signs in with `code` (no consent page, JT 12-15).
     private func signIn(_ app: XCUIApplication, code value: String) {
         let invite = app.buttons["lio.signin.invite"]
         XCTAssertTrue(invite.waitForExistence(timeout: 10))
@@ -46,8 +46,6 @@ import XCTest
         XCTAssertTrue(code.waitForExistence(timeout: 10))
         code.tap(); code.typeText(value)
         app.buttons["demo.invite.continue"].tap()
-        let agree = app.buttons["demo.invite.signin"]
-        XCTAssertTrue(agree.waitForExistence(timeout: 10)); agree.tap()
     }
 
     /// A wrong invitation: the server says no, the page stays and nothing hands over.

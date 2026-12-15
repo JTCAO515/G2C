@@ -506,6 +506,8 @@ struct LioSignInWelcome<Settings: View>: View {
             }
             .buttonStyle(LioSignInPressStyle())
             .accessibilityIdentifier("lio.signin.invite")
+            LioSignInLegalNote(language: language)
+                .padding(.top, LioTheme.Spacing.xs)
             // At accessibility sizes the language row moves to the end, full width, so it never runs off screen.
             if typeSize.isAccessibilitySize {
                 settings
@@ -566,6 +568,7 @@ struct LioInternalTestPage<Settings: View>: View {
                             primary
                             restore
                         }
+                        LioSignInLegalNote(language: language)
                     }
                     Spacer(minLength: LioTheme.Spacing.xl)
                 }

@@ -63,7 +63,7 @@ struct LioMeView<Menu: View>: View {
                         }
                         .accessibilityIdentifier("lio.me.privacy")
                     }
-                    // #2790: without the first-launch page, Me → Privacy holds only the chat review choice.
+                    // #2790: where no consent record is kept (previews), Me → Privacy holds only the chat review choice.
                     if consent == nil, let chatReviewConsent {
                         NavigationLink {
                             LioChatReviewPrivacyView(language: language, consent: chatReviewConsent)

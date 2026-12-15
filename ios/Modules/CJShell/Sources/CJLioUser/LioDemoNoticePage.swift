@@ -3,7 +3,8 @@ import SwiftUI
 import UIKit
 import CJRunClient
 
-/// Shared by the invitation consent and the existing signed-in menu.
+/// The in-App terms notice: opened from the terms link on the sign-in pages and from the signed-in menu. It stands
+/// in front of nothing (JT 12-15).
 public struct LioDemoNoticePage<Actions: View>: View {
     private let language: LioLanguage
     private let actions: Actions
@@ -21,7 +22,7 @@ public struct LioDemoNoticePage<Actions: View>: View {
                                 style: .displayHeadline, color: LioTheme.ink)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
-                // Interim internal-demo wording until #225 is decided; consent is unchanged.
+                // Interim internal-demo wording until #225 is decided.
                 RunReadableText(text: language.text(
                     "This is an internal demo. Please use fictional trip details and leave out personal information.",
                     "这是内部演示。请使用虚构的旅行信息，别填写个人信息。"), color: LioTheme.ink)
@@ -38,13 +39,13 @@ public struct LioDemoNoticePage<Actions: View>: View {
         }
         .lioPageCanvas()
         .accessibilityIdentifier("lio.information.scroll")
-        .navigationTitle(language.text("Internal demo consent", "内部演示同意"))
+        .navigationTitle(language.text("Terms of Service", "服务条款"))
         .navigationBarTitleDisplayMode(.inline)
         .lioNavigationBarBackground()
         .toolbarColorScheme(colorScheme, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                RunReadableText(text: language.text("Internal demo consent", "内部演示同意"), style: .headline, color: LioTheme.ink)
+                RunReadableText(text: language.text("Terms of Service", "服务条款"), style: .headline, color: LioTheme.ink)
                     .fixedSize()
                     .accessibilityAddTraits(.isHeader)
             }

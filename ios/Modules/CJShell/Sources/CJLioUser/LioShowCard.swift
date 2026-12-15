@@ -189,6 +189,11 @@ struct LioShowCardsView: View {
     let opensAt: LioShowCardSection?
     /// #2854: the offline view reads the saved details but never writes or clears them; changes stay on screen.
     let readOnly: Bool
+    /// #2853: which kinds of travel info the traveller agreed to share (R-2a #2669). Read when the page opens, comes
+    /// back from a card or returns to the foreground, never while a card is being edited (a row that vanished under
+    /// an open editor would pop it). It must read in-memory state, not a file. Until that layer lands the default says none.
+    let pinConsent: @MainActor () -> LioShowCardPins.Consent
+    @State private var pins: [LioShowCardKind] = []
     @State private var scrolledToSection = false
     @State private var input: LioShowCardInput
     @State private var loaded = false
@@ -204,8 +209,10 @@ struct LioShowCardsView: View {
     @Environment(\.lioTaxiEntry) private var taxiEntry
 
     init(language: LioLanguage, hotel: LioStayHotel?, detailsStore: LioShowCardDetailsStore? = nil,
-         detailScenes: Bool = true, section: LioShowCardSection? = nil, readOnly: Bool = false) {
+         detailScenes: Bool = true, section: LioShowCardSection? = nil, readOnly: Bool = false,
+         pinConsent: @escaping @MainActor () -> LioShowCardPins.Consent = { .none }) {
         self.language = language
+        self.pinConsent = pinConsent
         self.readOnly = readOnly
         self.hotel = hotel
         self.detailsStore = detailsStore
@@ -239,6 +246,29 @@ struct LioShowCardsView: View {
                                      "选一张卡，再把屏幕转给对方看。"))
                     .font(.subheadline)
                     .foregroundStyle(LioTheme.inkSecondary)
+                if detailScenes, !pins.isEmpty {
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                        Label(language.text("For this trip", "这趟出行"), systemImage: "pin")
+                            .font(.headline)
+                            .foregroundStyle(LioTheme.ink)
+                            .accessibilityAddTraits(.isHeader)
+                        VStack(spacing: 0) {
+                            ForEach(Array(pins.enumerated()), id: \.element) { index, kind in
+                                NavigationLink {
+                                    LioShowCardEditor(language: language, kind: kind, input: $input, keepsDetails: canSave)
+                                } label: {
+                                    row(kind)
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("lio.show-card.pinned." + kind.rawValue)
+                                if index < pins.count - 1 {
+                                    Divider().padding(.leading, LioTheme.Spacing.md)
+                                }
+                            }
+                        }
+                        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                    }
+                }
                 ForEach(detailScenes ? LioShowCardScene.allCases : []) { scene in
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                         Label(scene.title(language), systemImage: scene.symbol)
@@ -350,6 +380,7 @@ struct LioShowCardsView: View {
         .task {
             guard !loaded else { return }
             loaded = true
+            defer { refreshPins() }
             guard let detailsStore else { return }
             do {
                 let saved = try detailsStore.load()
@@ -370,6 +401,11 @@ struct LioShowCardsView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { reread() }
         }
+        // #2853: after the read above, so the lifted cards follow what the page now holds.
+        .onAppear { refreshPins() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { refreshPins() }
+        }
         .onChange(of: LioShowCardDetails(input)) { _, details in persist(details) }
         .confirmationDialog(language.text("Clear what you've entered?", "清除你填过的信息？"),
                             isPresented: $confirmsClear, titleVisibility: .visible) {
@@ -378,6 +414,10 @@ struct LioShowCardsView: View {
             Text(language.text("Your name, allergies, usual medicine and similar details are removed from this phone. Your hotel stays.",
                                "姓名、过敏、常用药等信息会从这台手机上删除，酒店不受影响。"))
         }
+    }
+
+    private func refreshPins() {
+        pins = detailScenes ? LioShowCardPins.pinned(details: LioShowCardDetails(input), consent: pinConsent()) : []
     }
 
     /// Keeps what changed on this page, onto the file as it is now (#2853: the menu page writes here too).
@@ -433,6 +473,7 @@ struct LioShowCardsView: View {
     private func clearDetails() {
         LioShowCardDetails().apply(to: &input)
         baseline = LioShowCardDetails()
+        refreshPins()  // what the traveller just cleared is not lifted any more
         guard let detailsStore else { return }
         do {
             try detailsStore.clear()

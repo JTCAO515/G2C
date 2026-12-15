@@ -16,12 +16,14 @@ import logging
 
 from .lio_harness import tools
 from .lio_harness.data import Source, ToolResult
+from .lio_harness.switch import currency_enabled
 
 _audit = logging.getLogger('cj_usage.audit')
 TOO_MANY_LOOKUPS = ('Too many lookups for one answer; this one was not made. Answer from the results you have and say what '
                     'they do not cover.')
+# The currency lookup reuses the travel-information activity: a new activity is a new App wire value (#2735 F3-c).
 ACTIVITY = {'place': 'checking_places', 'weather': 'checking_weather', 'fact': 'checking_travel_information',
-            'visitor_fact': 'checking_travel_information'}
+            'visitor_fact': 'checking_travel_information', 'currency.1': 'checking_travel_information'}
 
 
 @dataclass(frozen=True)
@@ -48,6 +50,8 @@ def _next_step(tool, name, data):
         if data['outcome'] == 'binding_mismatch':
             return tools.BINDING_MISMATCH.get(tool)
         return tools.upstream_failed(tool) if data['outcome'] in _PLACE_FAILED else None
+    if name == 'currency.1':
+        return None if data['status'] == 'ok' else tools.no_results(tool)
     if not data[{'weather': 'forecasts', 'fact': 'excerpts', 'visitor_fact': 'entries'}[name]]:
         return tools.no_results(tool)
     return None
@@ -109,6 +113,9 @@ def call(name, arguments, ctx):
     from cj_usage.authorization_budget import canonical
     if name in tools.CITY_TOOLS and ctx.city is None:
         return ToolResult(tools.needs_city(name), ok=False)
+    if name in tools.OPTIONAL_NAMES and not currency_enabled():
+        # Never listed to the model while off; a call made anyway sends nothing and is not metered.
+        return ToolResult(tools.unavailable(name), ok=False)
     run = ctx.run
     try:
         registration, arguments_text = _canonical(name, arguments, ctx)
@@ -166,6 +173,8 @@ def query(name, arguments, ctx):
     from cj_agent.provider import ProviderUnknown
     if name in tools.CITY_TOOLS and ctx.city is None:
         return None
+    if name in tools.OPTIONAL_NAMES and not currency_enabled():
+        return None
     try:
         registration, sent = _canonical(name, arguments, ctx)
     except (ProviderUnknown, ValueError, KeyError, TypeError, StopIteration):
@@ -177,6 +186,12 @@ def _project(key, name, data, arguments, chinese):
     """What the model reads and the sources the traveler sees, as RealTools.answer shapes them."""
     from urllib.parse import urlencode
     from .real_services import _lio_tool_result
+    if name == 'currency.1':
+        if data['status'] != 'ok':
+            return dict(status=data['status'], source=data['source'], rate_date=data['rate_date']), ()
+        label = ('欧洲央行参考汇率（' + data['rate_date'] + '）' if chinese else
+                 'ECB reference rate (' + data['rate_date'] + ')')
+        return data, (Source(key, label, data['source_url'], data['retrieved_at']),)
     if name == 'visitor_fact':
         sources = tuple(Source(key + ':' + entry['id'], ('旅行信息（' + entry['checked_on'] + '核对）' if chinese else
                                                        'Travel guidance (checked ' + entry['checked_on'] + ')'),

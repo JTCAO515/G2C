@@ -30,7 +30,6 @@ import XCTest
         let dismissed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: keyboard)
         XCTAssertEqual(XCTWaiter.wait(for: [dismissed], timeout: 5), .completed)
         XCTAssertTrue(app.buttons["demo.invite.continue"].isEnabled)
-        XCTAssertFalse(app.buttons["demo.invite.signin"].exists)
     }
 
     func testInvitationEmptyDarkPageAccessibility() throws {
@@ -84,7 +83,6 @@ import XCTest
             revealInvitation(format, app: app, towardTop: false)
             XCTAssertTrue(format.label.contains("G2C@"))
             XCTAssertTrue(format.label.contains("CJ_Tester@"))
-            XCTAssertFalse(app.staticTexts["demo.invite.consent"].exists)
             XCTAssertFalse(app.staticTexts[malformed].exists)
             try audit(app)
             let shot = XCTAttachment(screenshot: app.screenshot())
@@ -94,7 +92,7 @@ import XCTest
             field.tap(); field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: malformed.count))
             field.typeText(chinese ? "CJ_Tester@01" : "G2C@01")
             app.buttons["demo.invite.continue"].tap()
-            XCTAssertTrue(app.staticTexts["demo.invite.consent"].waitForExistence(timeout: 5))
+            XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 8), "signed in at once, no consent page")
             try audit(app)
             app.terminate()
         }
@@ -187,22 +185,12 @@ import XCTest
             XCTAssertFalse(app.buttons["demo.invite.continue"].isEnabled)
             code.tap(); code.typeText("D1-aaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbb")
             app.buttons["demo.invite.continue"].tap()
+            XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 8), "signed in at once, no consent page")
+            openInformation(app, chinese: chinese)
             let consent = app.staticTexts["demo.invite.consent"]
             XCTAssertTrue(consent.waitForExistence(timeout: 5))
             XCTAssertEqual(consent.label, chinese ? "这是内部演示。请使用虚构的旅行信息，别填写个人信息。" : "This is an internal demo. Please use fictional trip details and leave out personal information.")
             try audit(app)
-            reveal(app.buttons["lio.invite.back"], app: app)
-            app.buttons["lio.invite.back"].tap()
-            XCTAssertTrue(code.waitForExistence(timeout: 5))
-            XCTAssertTrue(app.buttons["demo.invite.continue"].isEnabled)
-            app.buttons["demo.invite.continue"].tap()
-            let agree = app.buttons["demo.invite.signin"]
-            reveal(agree, app: app)
-            XCTAssertTrue(agree.isEnabled)
-            agree.tap()
-            openInformation(app, chinese: chinese)
-            XCTAssertTrue(consent.waitForExistence(timeout: 5))
-            XCTAssertFalse(app.buttons["demo.invite.signin"].exists)
             let build = app.staticTexts["lio.updates.current-build"]
             reveal(build, app: app)
             XCTAssertEqual(build.label, chinese ? "当前构建：\(currentBuild)" : "Current build: \(currentBuild)")

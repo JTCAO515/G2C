@@ -562,6 +562,13 @@ QUALIFY_DRIFTS+=(
     ('GRANT EXECUTE ON FUNCTION public.cj_lio_turn_trace_stamp() TO PUBLIC',
      'REVOKE EXECUTE ON FUNCTION public.cj_lio_turn_trace_stamp() FROM PUBLIC',
      "(f.proacl IS NULL OR EXISTS (SELECT 1 FROM aclexplode(f.proacl)"),
+    # the operator session is the local bootstrap superuser, which owns everything 0068-0070 created. The stand-in
+    # owner is a throwaway role with no grant anywhere: a grantee made owner keeps its grants as owner rights and loses
+    # them when ownership moves back (cj_local_cleanup has SELECT,DELETE on cj_journey), and an existing role is also
+    # read by name elsewhere (S21 counts cj_signin_admin's column privileges), which would catch the drift first.
+    ('CREATE ROLE cj_drift_owner NOLOGIN; ALTER TABLE public.cj_journey OWNER TO cj_drift_owner',
+     'ALTER TABLE public.cj_journey OWNER TO CURRENT_USER; DROP ROLE cj_drift_owner',
+     "SELECT relname,relowner=(SELECT o.relowner FROM pg_class o WHERE o.oid='public.cj_signin_pool'::regclass) "),
 )
 
 

@@ -34,11 +34,46 @@ import Testing
                 == ["I'm vegetarian: no meat, fish, seafood, meat broth or lard, please. Thank you!"])
     }
 
-    @Test func nothingIsLiftedUntilTheConsentLayerLands() {
+    /// Stop 6 (coordinator, 12-15): replaces `nothingIsLiftedUntilTheConsentLayerLands`. Its input is kept; its
+    /// "everything consented, still nothing" assertion cannot stand next to this feature, so it is split into what
+    /// still holds (no consent lifts nothing, and that is the page's default) and the consented cases below.
+    @Test func nothingIsLiftedWithoutConsent() {
         var details = LioShowCardDetails()
         details.diet = ["halal"]
         details.foodAllergies = [.peanut]
-        #expect(LioShowCardPins.pinned(details: details, consent: .init(diet: true, mobility: true)).isEmpty)
+        #expect(LioShowCardPins.Consent.none == .init())
+        #expect(LioShowCardPins.pinned(details: details, consent: .none).isEmpty)
+        #expect(LioShowCardPins.pinned(details: details, consent: .init(diet: false, mobility: true)).isEmpty)
+    }
+
+    @Test func consentedInfoLiftsItsCardsInOrderAndNothingElse() {
+        var details = LioShowCardDetails()
+        details.diet = ["vegetarian", "halal"]
+        details.foodAllergies = [.peanut]
+        #expect(LioShowCardPins.pinned(details: details, consent: .init(diet: true)) == [.halal, .vegetarian, .foodAllergy])
+        // Getting around has no card in the catalogue yet, so consent to it lifts nothing.
+        #expect(LioShowCardPins.pinned(details: details, consent: .init(diet: false, mobility: true)).isEmpty)
+        // Only what the traveller filled in is lifted; an unknown diet is skipped.
+        var some = LioShowCardDetails()
+        some.diet = ["halal", "keto"]
+        #expect(LioShowCardPins.pinned(details: some, consent: .init(diet: true)) == [.halal])
+        #expect(LioShowCardPins.pinned(details: LioShowCardDetails(), consent: .init(diet: true)).isEmpty)
+    }
+
+    @Test func withdrawingConsentRemovesTheCardsAfterTheyWereLifted() {
+        var details = LioShowCardDetails()
+        details.diet = ["vegetarian"]
+        details.foodAllergies = [.shellfish]
+        var consent = LioShowCardPins.Consent(diet: true)
+        #expect(LioShowCardPins.pinned(details: details, consent: consent) == [.vegetarian, .foodAllergy])
+        consent.diet = false
+        #expect(LioShowCardPins.pinned(details: details, consent: consent).isEmpty)
+        // The saved details are not touched by the withdrawal: only the lifting stops.
+        #expect(details.diet == ["vegetarian"] && details.foodAllergies == [.shellfish])
+        // Consent given again lifts them again; un-ticking a detail takes just that card away.
+        consent.diet = true
+        details.diet = nil
+        #expect(LioShowCardPins.pinned(details: details, consent: consent) == [.foodAllergy])
     }
 
     // MARK: - Kept on this phone

@@ -40,7 +40,7 @@ def exercise(conninfo,auth):
     tokens={s:dev_auth.token(auth,s,30) for s in ('alice','bob')}
     headers={s:{'Authorization':'Bearer '+token,'Content-Type':'application/octet-stream'} for s,token in tokens.items()}
     slots=frozenset({'diet.spicy','pace.inferred','experience.visit'})
-    policy=CollectionPolicy(frozenset({'self','companion:one'}),slots,10,4096,
+    policy=CollectionPolicy(frozenset({'self','companion:other'}),slots,10,4096,
         lambda entry:entry.slot in slots,
         lambda entry,rows:entry.kind!='inference' and any(entry.text==row.text for row in rows))
     memory_policy=ManualPolicy(policy.subjects,slots,frozenset({'long_term','current'}),frozenset(),

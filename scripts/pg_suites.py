@@ -958,6 +958,15 @@ def group_chat_review_withdraw():
 GROUPS.update(chat_review_withdraw=group_chat_review_withdraw)
 
 
+def group_memory_model_0071():
+    # #2665: migration 0071 up/down round trip, legacy-row preservation, private-storage scan and restricted roles.
+    # The test builds its own private cluster at migration 70.
+    return script('backend/memory/tests/model_0071_pg.py')
+
+
+GROUPS.update(memory_model_0071=group_memory_model_0071)
+
+
 def group_trip_autosave():
     # #1994 (ADR-0012): item origin, tombstones, Lio write comparison and undo window on restricted PG.
     return _fresh_runtime_check('trip_autosave',55888,'cj1994_autosave',
@@ -1144,7 +1153,7 @@ MINUTES = {
     'message_source': 0.3, 'hk_cloud_rehearsal': 0.3, 'feasibility_runtime': 0.3,
     'background_limits': 0.3, 'runtime_fixture_boundary': 0.2, 'memory_payload': 0.2,
     'local_budget_exit': 0.2, 'domain_runners': 0.2, 'deploy_recovery': 0.2,
-    'background_jobs': 0.2, 'lio_chip': 0.8, 'lio_memory_consent': 0.4, 'lio_chat_review_consent': 0.4, 'chat_review_withdraw': 0.3,
+    'background_jobs': 0.2, 'lio_chip': 0.8, 'lio_memory_consent': 0.4, 'lio_chat_review_consent': 0.4, 'chat_review_withdraw': 0.3, 'memory_model_0071': 0.3,
     # #2360: not yet measured on CI; taken from the CI-measured siblings that run the same
     # harnesses (lio_exploration_rich_selection / _rich_selection_undo). Refresh from CI.
     'lio_rich_publication': 3.4, 'lio_rich_cards': 3.4, 'lio_rich_undo': 1.6,

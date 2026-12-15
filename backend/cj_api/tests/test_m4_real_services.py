@@ -2375,10 +2375,10 @@ class Boundaries(unittest.TestCase):
         before=self.budget.inspect()
         with self.budget.connect() as db:
             counts,estimates,holds=authorization_usage(db)
-        self.assertEqual(counts,dict(model=3,place=1,route=1,weather=1,fact=0))
-        self.assertEqual(estimates,dict(model=M1_ESTIMATED+15_800,place=30_000,route=0,weather=0,fact=0))
+        self.assertEqual(counts,dict(model=3,place=1,route=1,weather=1,fact=0,currency=0))
+        self.assertEqual(estimates,dict(model=M1_ESTIMATED+15_800,place=30_000,route=0,weather=0,fact=0,currency=0))
         # #2565: an unresolved or unpriced Gaode attempt holds the Gaode list price, a model attempt still ¥1.
-        self.assertEqual(holds,dict(model=7*CNY_SCALE,place=0,route=30_000,weather=30_000,fact=0))
+        self.assertEqual(holds,dict(model=7*CNY_SCALE,place=0,route=30_000,weather=30_000,fact=0,currency=0))
         self.assertEqual(self.budget.inspect(),before)
         self.assertEqual(self.sent,[])
 
@@ -2404,12 +2404,12 @@ class Boundaries(unittest.TestCase):
         before=self.budget.inspect()
         with self.budget.connect() as db:
             counts,estimates,holds=authorization_usage(db)
-        self.assertEqual(counts,dict(model=0,place=9,route=2,weather=0,fact=0))
+        self.assertEqual(counts,dict(model=0,place=9,route=2,weather=0,fact=0,currency=0))
         # Three v5 place receipts, one district receipt and one transit receipt price at 0.003 CNY each.
-        self.assertEqual(estimates,dict(model=M1_ESTIMATED,place=4*30_000,route=30_000,weather=0,fact=0))
+        self.assertEqual(estimates,dict(model=M1_ESTIMATED,place=4*30_000,route=30_000,weather=0,fact=0,currency=0))
         # No hash, a bad hash, an unlisted path, a path of another kind and the INTENT each hold the Gaode list
         # price (#2565; was 1 CNY).
-        self.assertEqual(holds,dict(model=5*CNY_SCALE,place=5*30_000,route=30_000,weather=0,fact=0))
+        self.assertEqual(holds,dict(model=5*CNY_SCALE,place=5*30_000,route=30_000,weather=0,fact=0,currency=0))
         self.assertEqual(self.budget.inspect(),before)
         self.assertEqual(self.sent,[])
 

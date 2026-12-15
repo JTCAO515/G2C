@@ -6,8 +6,8 @@ import SwiftUI
 
 /// #1999 (M-1, App): the first-time question "let Lio remember your preferences?" and the traveller's choice, behind
 /// `G2CMemoryConsentEnabled` (off unless the build says YES). With the flag off nothing is asked, nothing is withheld
-/// and nothing is written to the server: the chat shows suggestions exactly as before. The flag only does something in a
-/// build that also keeps the account's consent (`G2CConsentEnabled`), because the choice is kept in that file.
+/// and nothing is written to the server: the chat shows suggestions exactly as before. The choice is kept in the
+/// account's consent record (`LioConsent`), which every signed-in account has since JT 12-15.
 enum LioMemoryConsentFeature {
     static let infoKey = "G2CMemoryConsentEnabled"
     static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }

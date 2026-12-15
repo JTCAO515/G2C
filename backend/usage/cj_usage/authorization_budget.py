@@ -29,7 +29,10 @@ MODEL_STOP_CNY=10000
 MODEL_TOTAL_CNY=10000
 MODEL_M1_HOLD_CNY=13
 LIMITS={'model':(10*(min(MODEL_STOP_CNY,MODEL_TOTAL_CNY)-MODEL_M1_HOLD_CNY),1),
-        'place':(12000,1),'route':(6000,1),'weather':(2000,1),'fact':(240,0)}
+        'place':(12000,1),'route':(6000,1),'weather':(2000,1),'fact':(240,0),
+        # #2735 F3-c: the ECB's free daily reference rates (tool.currency.1). No cost and no unit hold; the count only
+        # bounds how often the model may ask. Never priced (its receipt names no AMAP endpoint), so it holds 0.
+        'currency':(2000,0)}
 TOOL_STOP_CNY=10000
 TOOL_TOTAL_CNY=2000
 # Fixed point in 10^-7 CNY. Gross public prices exclude free quota, discounts

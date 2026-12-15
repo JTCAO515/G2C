@@ -202,7 +202,6 @@ import XCTest
         email.tap(); email.typeText("lin@example.com")
         password.tap(); password.typeText("not-my-password")
         app.buttons["lio.signin.a.submit"].tap()
-        agree(app)
         let status = app.staticTexts["lio.signin.status"]
         XCTAssertTrue(status.waitForExistence(timeout: 10))
         XCTAssertTrue(status.label.contains("__SIGNIN_PASSWORD_DENIED__"), status.label)
@@ -210,7 +209,6 @@ import XCTest
 
         // Register: the email comes along; "Send code" waits for all three rules.
         app.buttons["lio.signin.a.register"].tap()
-        agree(app)
         let register = app.staticTexts["lio.signin.a.register.heading"]
         XCTAssertTrue(register.waitForExistence(timeout: 10))
         XCTAssertEqual(app.textFields["lio.signin.a.register.email"].value as? String, "lin@example.com")
@@ -281,7 +279,6 @@ import XCTest
         app.buttons["lio.signin.a.register.back"].tap()
         XCTAssertTrue(heading.waitForExistence(timeout: 10))
         app.buttons["lio.signin.a.forgot"].tap()
-        agree(app)
         XCTAssertTrue(app.staticTexts["lio.signin.a.reset.heading"].waitForExistence(timeout: 10))
         XCTAssertEqual(app.textFields["lio.signin.a.reset.email"].value as? String, "lin@example.com")
         try audit(app, "reset")
@@ -303,7 +300,6 @@ import XCTest
         let register = app.buttons["lio.signin.a.register"]
         for _ in 0..<6 where !register.isHittable { app.swipeUp() }
         register.tap()
-        agree(app)
         XCTAssertTrue(app.staticTexts["lio.signin.a.register.heading"].waitForExistence(timeout: 10))
         // No language menu on the pages after the first at this size (iOS 17 froze when the code page was pushed).
         XCTAssertFalse(app.buttons["lio.language"].exists)
@@ -336,14 +332,6 @@ import XCTest
         XCTAssertTrue(submit.isHittable)
         assertInsideWidth(app, submit, "submit")
         app.terminate()
-    }
-
-    /// Agree on the consent sheet that comes before every formal way in.
-    private func agree(_ app: XCUIApplication) {
-        let agree = app.buttons["demo.invite.signin"]
-        XCTAssertTrue(agree.waitForExistence(timeout: 10))
-        agree.tap()
-        XCTAssertTrue(agree.waitForNonExistence(timeout: 10))
     }
 
     private func replace(_ field: XCUIElement, with text: String, app: XCUIApplication) {
@@ -518,9 +506,6 @@ import XCTest
         XCTAssertTrue(next.isEnabled)
         XCTAssertGreaterThanOrEqual(next.frame.height, 44)
         app.buttons["demo.invite.continue"].tap()
-        let agree = app.buttons["demo.invite.signin"]
-        XCTAssertTrue(agree.waitForExistence(timeout: 10))
-        XCTAssertTrue(agree.isHittable); agree.tap()
         if "__SIGNIN_SCENARIO__" == "malformed" {
             let error = app.staticTexts["demo.invite.status"]
             XCTAssertTrue(error.waitForExistence(timeout: 20))

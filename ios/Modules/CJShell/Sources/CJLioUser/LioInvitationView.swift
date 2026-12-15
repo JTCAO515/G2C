@@ -18,7 +18,7 @@ public struct LioPortrait: View {
 }
 
 public struct LioInvitationView<Settings: View>: View {
-    private enum Consent: String, Identifiable {
+    private enum SignInAction: String, Identifiable {
         case invite, continueAccount, apple, google, email
         /// Design A: sign in with email and password, or start registering / resetting a password.
         case password, register, reset
@@ -33,7 +33,6 @@ public struct LioInvitationView<Settings: View>: View {
     private let onRestore: () -> Void
     private let settings: Settings
     @State private var code = ""
-    @State private var consent: Consent?
     @Environment(\.colorScheme) private var colorScheme
     @FocusState private var enteringCode: Bool
     @State private var invalidFormat = false
@@ -50,10 +49,10 @@ public struct LioInvitationView<Settings: View>: View {
     @State private var passwordListed: Bool?
     @State private var refreshingMethods = false
     @Environment(\.scenePhase) private var scenePhase
-    /// Design A: the email and password waiting for consent; cleared as soon as they are used or the sheet closes.
+    /// Design A: the email and password held for the sign-in request; cleared as soon as they are used.
     @State private var pendingPassword: LioPendingPassword?
     @State private var passwordFlow: LioSignInARoute?
-    /// Design A: the email typed on the welcome page, carried into register / reset after consent.
+    /// Design A: the email typed on the welcome page, carried into register / reset.
     @State private var pendingEmail = ""
     @Environment(\.lioSignInHandoff) private var handoff
 
@@ -80,7 +79,7 @@ public struct LioInvitationView<Settings: View>: View {
         }
     }
 
-    /// #1891: the new first screen and internal test page. Same state, checks, consent and callbacks as below.
+    /// #1891: the new first screen and internal test page. Same state, checks and callbacks as below.
     private var newScreen: some View {
         NavigationStack {
             welcome
@@ -139,12 +138,6 @@ public struct LioInvitationView<Settings: View>: View {
         .onChange(of: onWelcomePage) { _, back in
             if back { handoff?.disarm() }
         }
-        .sheet(item: $consent, onDismiss: { pendingPassword = nil }) { action in
-            NavigationStack {
-                consentPage(action)
-            }
-            .tint(LioTheme.vermilion)
-        }
         // Design A looks the same in light and dark mode: white text on photos, light status bar (SPEC §1).
         .preferredColorScheme(LioSignInAFeature.enabledInBuild ? .dark : nil)
         // Splash E (SPEC §9): the director sits outside the NavigationStack so the SOS fallback hides from frame one.
@@ -174,23 +167,23 @@ public struct LioInvitationView<Settings: View>: View {
                              channels: formal == nil ? nil : (formalMethods ?? []),
                              onChannel: formal == nil ? nil : { channel in
                                  formalFailure = nil
-                                 consent = Consent(rawValue: channel.rawValue)
+                                 if let action = SignInAction(rawValue: channel.rawValue) { start(action) }
                              },
                              busy: formal == nil ? false : (isBusy || formalBusy))  // off: buttons behave as before #1883
         }
     }
 
-    /// Design A, formal sign-in on: every way in passes the same consent page first.
+    /// Design A, formal sign-in on: a tap starts the sign-in at once; the terms and privacy line on the page is the notice.
     private func request(_ request: LioSignInARequest) {
         guard formal != nil, !isBusy, !formalBusy else { return }
         formalFailure = nil
         switch request {
-        case .channel(let channel): consent = Consent(rawValue: channel.rawValue)
+        case .channel(let channel): if let action = SignInAction(rawValue: channel.rawValue) { start(action) }
         case .password(let email, let password):
             pendingPassword = LioPendingPassword(email: email, password: password)
-            consent = .password
-        case .register(let email): pendingEmail = email; consent = .register
-        case .reset(let email): pendingEmail = email; consent = .reset
+            start(.password)
+        case .register(let email): pendingEmail = email; start(.register)
+        case .reset(let email): pendingEmail = email; start(.reset)
         }
     }
 
@@ -248,6 +241,7 @@ public struct LioInvitationView<Settings: View>: View {
                                 .accessibilityIdentifier("demo.invite.status")
                         }
                     }
+                    Section { LioSignInLegalNote(language: language) }
                     Section { settings }
                 }
                 .lioRow()
@@ -276,54 +270,25 @@ public struct LioInvitationView<Settings: View>: View {
         }
         .tint(LioTheme.vermilion)
         .onChange(of: code) { _, _ in invalidFormat = false }
-        .sheet(item: $consent) { action in
-            NavigationStack {
-                consentPage(action)
-            }
-            .tint(LioTheme.vermilion)
-        }
     }
 
     private func continueWithCode() {
         enteringCode = false
         guard LioInvitationInput.accepts(code) else { invalidFormat = true; return }
         invalidFormat = false
-        consent = .invite
+        start(.invite)
     }
 
     private func continueWithAccount() {
         enteringCode = false
-        consent = .continueAccount
-    }
-
-    private func consentPage(_ action: Consent) -> some View {
-        LioDemoNoticePage(language: language) {
-            Button {
-                agree(to: action)
-            } label: {
-                RunReadableText(text: language.text("Agree and continue", "同意并继续"), color: LioTheme.ink)
-                    .frame(minHeight: 44, alignment: .leading)
-            }
-            .buttonStyle(.bordered)
-            .disabled(isBusy || formalBusy || (action == .invite && code.isEmpty))
-            .accessibilityIdentifier("demo.invite.signin")
-            Button {
-                consent = nil
-            } label: {
-                RunReadableText(text: language.text("Back", "返回"), color: LioTheme.ink)
-                    .frame(minHeight: 44, alignment: .leading)
-            }
-            .buttonStyle(.bordered)
-            .accessibilityIdentifier("lio.invite.back")
-        }
+        start(.continueAccount)
     }
 
     /// No page pushed over the welcome page.
     private var onWelcomePage: Bool { !showingInvite && !showingEmail && formalCode == nil && passwordFlow == nil }
 
-    private func agree(to action: Consent) {
-        guard consent == action, !isBusy, !formalBusy else { return }
-        consent = nil
+    private func start(_ action: SignInAction) {
+        guard !isBusy, !formalBusy else { pendingPassword = nil; return }
         // "Lio comes home" (SPEC §10): only a sign-in started on this page hands over to Chat.
         handoff?.arm()
         switch action {
@@ -342,7 +307,7 @@ public struct LioInvitationView<Settings: View>: View {
         case .reset:
             passwordFlow = LioSignInARoute(flow: .reset, email: pendingEmail)
         case .password:
-            guard let password = formal?.password, let pending = pendingPassword else { handoff?.disarm(); return }
+            guard let password = formal?.password, let pending = pendingPassword else { pendingPassword = nil; handoff?.disarm(); return }
             pendingPassword = nil
             formalBusy = true
             Task {
@@ -387,7 +352,7 @@ private struct LioInvitationActionStyle: ButtonStyle {
 }
 #endif
 
-/// Held only between the Sign in tap and the consent answer.
+/// Held only between the Sign in tap and the request that uses it.
 struct LioPendingPassword: Equatable {
     let email: String
     let password: String

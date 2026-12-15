@@ -166,7 +166,11 @@ LIO_SWITCHES=frozenset({
     'CJ_JOURNEY',
     # #2983 (M-3): the conversation's safety profile feeds the gate (cj_api.lio_harness.switch; worker reads it; only '0'/'1').
     # Registered only: absent stays off.
-    'CJ_LIO_HARNESS_SAFETY_PROFILE'})
+    'CJ_LIO_HARNESS_SAFETY_PROFILE',
+    # #2735 F3-c: the new chain's model may call convert_currency (ECB euro reference rates, registered exit
+    # tool.currency.1, no cost; cj_api.lio_harness.switch; worker reads it; only '0'/'1'). Registered only: absent stays
+    # off. The worker must be able to reach www.ecb.europa.eu before it is turned on (read back first).
+    'CJ_LIO_HARNESS_CURRENCY'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.

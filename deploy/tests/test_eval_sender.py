@@ -4,12 +4,20 @@ import os
 
 import pytest
 
-from deploy.hk import eval_sender
+from deploy.hk import eval_budget, eval_sender
 from deploy.hk.server_smoke import SmokeResult
 from eval.release_eval.bank import load_bank
 from eval.release_eval import run as runner
 
 CASE = dict(id='case-a', locale='zh', turns=['第一句', '第二句'])
+
+
+@pytest.fixture(autouse=True)
+def _private_ledger(tmp_path, monkeypatch):
+    ledger = tmp_path / 'state' / 'ledger.json'
+    monkeypatch.setattr(eval_budget, 'LEDGER', ledger)
+    ledger.parent.mkdir(mode=0o700)
+    eval_budget._write(ledger, eval_budget._empty())
 
 
 class Clock:
@@ -127,8 +135,9 @@ def _cli(tmp_path, monkeypatch, sent):
     known = load_bank()[0]['id']
     monkeypatch.setattr(eval_sender.HongKongSender, 'send',
                         lambda self, case, turns: sent.append(case['id']) or dict(text='答', first_token_ms=1, total_ms=2, error=None))
+    spend = tmp_path / 'spend.md';spend.write_text('| 日期 | 票 | 内容 | 估算 | 批准 | 实际 |\n')
     return ['run', '--session-file', str(session), '--cases', known, '--real', '--max-calls', '1',
-            '--max-cost-cny', '1', '--cost-per-turn-cny', '0.01'], known
+            '--max-cost-cny', '1', '--cost-per-turn-cny', '0.01', '--spend-md', str(spend)], known
 
 
 def test_existing_or_unwritable_output_stops_before_any_call(tmp_path, monkeypatch):

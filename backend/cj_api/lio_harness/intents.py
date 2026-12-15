@@ -12,7 +12,7 @@ import re
 TABLE_VERSION = 'intents.2'
 CHANNELS = ('model', 'program', 'fixed', 'fixed_only', 'legacy')
 # The tools the model can call (lio_harness.tools, #2735).
-from .tools import NAMES as TOOL_NAMES  # noqa: E402
+from .tools import NAMES as TOOL_NAMES, OPTIONAL_NAMES  # noqa: E402
 from . import contracts  # noqa: E402
 
 # Keep the traveler element names for one-dimensional readers. Intent rows must resolve in the actual table.
@@ -103,7 +103,8 @@ INTENTS = (
            tools=('weather', 'place_search', 'place_detail'), step_limit=2),
     # Everything else, and any message that fits more than one of the rows above: no pack, every tool, never
     # "out of scope".
-    Intent('general', 'model', tools=TOOL_NAMES, step_limit=4),
+    # The optional tools (convert_currency, #2735 F3-c) are allowed here; the model sees one only while its switch is on.
+    Intent('general', 'model', tools=TOOL_NAMES + OPTIONAL_NAMES, step_limit=4),
 )
 BY_KEY = {intent.key: intent for intent in INTENTS}
 GENERAL = BY_KEY['general']
@@ -127,7 +128,7 @@ def validate(intents=INTENTS, packs=None):
                 or intent.effort not in EFFORTS
                 or not 1 <= intent.step_limit <= 8 or len(intent.aux_packs) > 2
                 or any(key not in packs for key in (*((intent.pack,) if intent.pack else ()), *intent.aux_packs))
-                or any(tool not in TOOL_NAMES for tool in intent.tools)
+                or any(tool not in TOOL_NAMES + OPTIONAL_NAMES for tool in intent.tools)
                 or intent.channel in ('program', 'legacy', 'fixed_only') and (intent.pack or intent.tools or intent.cards)
                 # A string here would be read letter by letter and no card found; more than a turn carries would be dropped.
                 or not isinstance(intent.cards, tuple) or len(intent.cards) > MAX_CARDS or len(set(intent.cards)) != len(intent.cards)
