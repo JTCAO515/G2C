@@ -169,7 +169,8 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
     });
 
     await t.test('exclusive focus uses original questions and the same four answers, never writes a new question', async () => {
-      const { candidates, controlFocus, focusTick, observations, readFocus, selectionKey } = await import('../lib/focus.ts');
+      const { candidates, controlFocus, focusTick, observations, readFocus, savePick, selectionKey } = await import('../lib/focus.ts');
+      const { DEFAULT_PICK } = await import('../lib/focus-design.ts');
       const { LIVE_ID } = await import('../lib/config.ts');
       const { CONVERSATION_RUBRIC } = await import('../lib/checks.ts');
       const { harnessRun } = await import('../lib/harness.ts');
@@ -195,7 +196,17 @@ test('concurrent last seat, failures and stored evidence survive a mode change i
         assert.equal((await candidates()).length, 50);
         await q("update rounds set created_at=now()-interval '40 days' where id in ('case-1','case-40','case-49')");
         assert.ok((await candidates()).length < 50);
+        // A pinned question is found however old its answer; a fixed window ignores older ones.
+        await savePick(() => ({ days: 30, include: ['case-1'] }));
+        assert.ok((await candidates()).some(item => item.id === 'case-1'));
+        await savePick(() => ({ include: [] }));
+        assert.ok(!(await candidates()).some(item => item.id === 'case-1'));
+        await savePick(() => DEFAULT_PICK);
         await q("update rounds set created_at=now()-interval '1 day' where id like 'case-%'");
+        // A swapped-out question is replaced, and starting checks the same pick the page showed.
+        await savePick(() => ({ exclude: ['case-2'] }));
+        assert.ok(!(await candidates()).some(item => item.id === 'case-2'));
+        await savePick(() => DEFAULT_PICK);
         const selected = await candidates();
         assert.equal(selected.length, 50);
         assert.equal(await controlFocus('start', 'stale'), 'changed');

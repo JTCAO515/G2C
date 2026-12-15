@@ -8,7 +8,8 @@ import { revalidatePath } from 'next/cache';
 import { checkPassword, COOKIE, requireAuth } from '@/lib/auth';
 import { getSettings, json, logEvent, newId, one, q, saveSettings } from '@/lib/db';
 import { refreshToday } from '@/lib/daily-rounds';
-import { controlFocus, dispatchRound } from '@/lib/focus';
+import { controlFocus, dispatchRound, savePick } from '@/lib/focus';
+import { DEFAULT_PICK, SIZE } from '@/lib/focus-design';
 import { evolve, generateQuestions, pickJudges } from '@/lib/engine';
 import { preparePostTraining, runPostTraining } from '@/lib/post-training';
 import { queueMatrix } from '@/lib/matrix';
@@ -54,6 +55,44 @@ export async function changeFocus(form: FormData) {
   revalidatePath('/');
   revalidatePath('/focus');
   redirect(result === 'ok' ? '/focus' : '/focus?error=' + result);
+}
+
+/** Question ids from pasted text: bare ids or Lab links such as /questions/<id>, separated by spaces, commas or lines. */
+const questionIds = (value: string) => value.split(/[\s,，、]+/).map(token => {
+  const link = token.match(/\/(?:questions|focus)\/([^/?#]+)/);
+  try { return decodeURIComponent(link ? link[1] : token); } catch { return ''; }
+}).filter(id => /^[\w.:-]{1,120}$/.test(id) && !/^https?:/.test(id));
+
+/** Changes how the next 50-question series is picked; nothing already running changes. */
+export async function changeFocusPick(form: FormData) {
+  await requireAuth();
+  const intent = text(form, 'intent');
+  const id = text(form, 'id');
+  let error = '';
+  await savePick(pick => {
+    if (intent === 'counts') {
+      const [low, common, high] = ['low', 'common', 'high'].map(key => Number(text(form, key)));
+      if (![low, common, high].every(value => Number.isInteger(value) && value >= 0) || low + common + high !== SIZE) {
+        error = 'pick_total';
+        return {};
+      }
+      const days = text(form, 'days');
+      return { low, common, high, days: days === 'auto' ? null : Number(days) };
+    }
+    if (intent === 'swap' && id) return { exclude: [...pick.exclude, id], include: pick.include.filter(item => item !== id) };
+    if (intent === 'restore' && id) return { exclude: pick.exclude.filter(item => item !== id) };
+    if (intent === 'restore_all') return { exclude: [] };
+    if (intent === 'pin') {
+      const ids = questionIds(text(form, 'ids'));
+      return { include: [...pick.include, ...ids], exclude: pick.exclude.filter(item => !ids.includes(item)) };
+    }
+    if (intent === 'unpin' && id) return { include: pick.include.filter(item => item !== id) };
+    if (intent === 'reset') return DEFAULT_PICK;
+    return {};
+  });
+  revalidatePath('/focus');
+  const back = text(form, 'back');
+  redirect(back.startsWith('/questions/') ? back : '/focus' + (error ? '?error=' + error : '') + '#pick');
 }
 
 export async function runNow() {
