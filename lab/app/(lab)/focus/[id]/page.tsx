@@ -4,6 +4,15 @@ import { caseHistory } from '@/lib/focus-evidence';
 import { wording } from '@/lib/focus-design';
 import { fmt, ScoreTag, Turns } from '../../../ui';
 
+const clock = (value: string) => new Date(value).toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
+function generatedAt(answer: { turn_calls: unknown; latency_ms?: number | null; saved_at?: string }) {
+  const calls = (Array.isArray(answer.turn_calls) ? answer.turn_calls : []) as { started_at?: string; finished_at?: string }[];
+  const timed = calls.filter(call => call.started_at && call.finished_at);
+  const span = timed.length ? `生成于 ${clock(timed[0].started_at!)}–${clock(timed.at(-1)!.finished_at!)}`
+    : answer.saved_at ? `保存于 ${clock(answer.saved_at)}` : '';
+  return [span, answer.latency_ms ? `共 ${fmt(answer.latency_ms / 1000, 1)} 秒` : ''].filter(Boolean).join(' · ');
+}
+
 export default async function FocusCase({ params, searchParams }: {
   params: Promise<{ id: string }>; searchParams: Promise<{ end?: string; series?: string }>;
 }) {
@@ -32,7 +41,8 @@ export default async function FocusCase({ params, searchParams }: {
         <div className="focus-compare">{result.variants.map((variant, slot) => <article key={variant.title} className={best?.title === variant.title ? 'lead' : undefined}>
           <div>{variant.failed ? <span className="tag bad">回答失败</span> : <ScoreTag value={variant.score} />} <b>{variant.title}</b></div>
           <div className="small muted">{slot ? `较现役 ${fmt(variant.gain, 1)} · ` : ''}评委分歧 {fmt(variant.gap, 1)}{slot ? ` · 注入 ${variant.injected} 轮` : ''}{variant.red && ' · 底线未过'}</div>
-          {slot > 0 && <details><summary className="small">注入内容</summary><p className="muted small">{arms[slot - 1].text}</p></details>}
+          {slot > 0 ? <p className="muted small">注入内容：{arms[slot - 1].text}</p> : <p className="muted small">现役提示词，未加注入</p>}
+          {variant.answer && <div className="small muted">{generatedAt(variant.answer)}</div>}
           {variant.answer?.transcript.map((turn, index) => <p className="focus-copy" key={index}><b>{turn.role === 'user' ? '游客' : 'DeepSeek'}：</b>{turn.content}</p>)}
           {variant.answer?.ratings.map(vote => <div key={vote.judge} className="judge small">
             <b>{vote.judge} · {fmt(vote.overall, 1)}</b>

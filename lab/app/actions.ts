@@ -8,7 +8,7 @@ import { revalidatePath } from 'next/cache';
 import { checkPassword, COOKIE, requireAuth } from '@/lib/auth';
 import { getSettings, json, logEvent, newId, one, q, saveSettings } from '@/lib/db';
 import { refreshToday } from '@/lib/daily-rounds';
-import { controlFocus, dispatchRound, savePick } from '@/lib/focus';
+import { controlFocus, dispatchRound, savePick, saveShare } from '@/lib/focus';
 import { DEFAULT_PICK, PICK_DAYS, SIZE } from '@/lib/focus-design';
 import { evolve, generateQuestions, pickJudges } from '@/lib/engine';
 import { preparePostTraining, runPostTraining } from '@/lib/post-training';
@@ -62,6 +62,15 @@ const questionIds = (value: string) => value.split(/[\s,，、]+/).map(token => 
   const link = token.match(/\/questions\/([^/?#]+)/);
   try { return decodeURIComponent(link ? link[1] : token); } catch { return ''; }
 }).filter(id => /^[\w.:-]{1,120}$/.test(id) && !/^https?:/.test(id));
+
+/** How much of the day the 50-question series takes: 1 runs only the series, 0.5 alternates with the bank. */
+export async function changeFocusShare(form: FormData) {
+  await requireAuth();
+  const ok = await saveShare(Number(text(form, 'share')));
+  revalidatePath('/');
+  revalidatePath('/focus');
+  redirect(ok ? '/focus' : '/focus?error=share');
+}
 
 /** Changes how the next 50-question series is picked; nothing already running changes. */
 export async function changeFocusPick(form: FormData) {

@@ -158,6 +158,45 @@ export async function dispatchRound(options: Parameters<typeof tick>[0]) {
     // most FOCUS_SHARE of today's rounds and the question bank (new-model refresh, harness tests) the rest.
     // Whichever side is not due, or did nothing, or failed, leaves the slot to the other, so neither can hold it.
     const scheduled = !options?.questionId && !options?.matrixId && !options?.force;
+    // JT 2026-12-15 (later): a share of 1 on /focus runs only the series while it is active; the bank waits.
+    // As many series rounds as fit in this run, one after another; the next cron finds the lock held and waits.
+    if (scheduled && await exclusiveFocus()) {
+      const total: TickReport = { rounds: [], generated: 0, evolved: null, errors: [] };
+      const end = Date.now() + FOCUS_BURST_MS;
+      let longest = 0;
+      for (let first = true; ; first = false) {
+        // Start the next step only if it can finish before the function is cut off: at least the slowest step so far
+        // with room to spare, and a full proposal-and-review budget when the step is a generation change.
+        const evolving = (await readFocus())?.rounds.length === SIZE;
+        const need = evolving ? FOCUS_EVOLVE_MS : Math.max(FOCUS_STEP_MS, longest * 1.5);
+        if (!first && end - Date.now() < need) break;
+        const began = Date.now();
+        let step: TickReport | null;
+        try {
+          step = await focusTick(true);
+          longest = Math.max(longest, Date.now() - began);
+        } catch (error) {
+          const message = String((error as Error).message ?? error).slice(0, 300);
+          await logEvent('error', '50 题复测本轮出错（只跑复测，本时段不改跑题库）：' + message);
+          total.errors.push(message);
+          break;
+        }
+        if (!step || (!step.rounds.length && !step.evolved)) {
+          if (!total.rounds.length && !total.evolved) {
+            const why = step?.skipped ?? '专测已结束';
+            // A series that cannot run (question changed, call limit, a receipt to settle) leaves the slot to the
+            // bank instead of holding the whole Lab idle; a run still in progress is not such a case.
+            if (why === '上一轮尚未结束') return { ...total, skipped: why };
+            await logEvent('warn', '只跑复测但本时段复测跑不了（' + why + '），改跑题库');
+            return await tick(options);
+          }
+          break;
+        }
+        total.rounds.push(...step.rounds);
+        if (step.evolved) total.evolved = step.evolved;
+      }
+      return total;
+    }
     const focusFirst = scheduled && await focusTurn();
     if (focusFirst) {
       const report = await focusAttempt();
@@ -172,8 +211,35 @@ export async function dispatchRound(options: Parameters<typeof tick>[0]) {
 }
 
 /** The share of a day's rounds the 50-question series may take. */
+/** Default share of a day's scheduled rounds for the series; /focus can set 1 (only the series) instead. */
 export const FOCUS_SHARE = 0.5;
-export const focusDue = (focusRounds: number, allRounds: number) => focusRounds <= allRounds * FOCUS_SHARE;
+export const FOCUS_SHARES = [0.5, 1] as const;
+const SHARE_KEY = 'focus:share';
+export const focusDue = (focusRounds: number, allRounds: number, share: number = FOCUS_SHARE) => focusRounds <= allRounds * share;
+
+/** Time one scheduled run keeps starting series rounds when only the series runs; a round started late still finishes. */
+export const FOCUS_BURST_MS = RUN_LIMIT_MS - 60_000;
+/** Time kept free before starting one more series round, and before a generation change (proposal plus review). */
+export const FOCUS_STEP_MS = 300_000;
+export const FOCUS_EVOLVE_MS = 420_000;
+
+/** Share 1 and an active series: only the series runs (scheduled bank rounds and harness tests wait). */
+export async function exclusiveFocus() {
+  if ((await readShare()) < 1) return false;
+  return (await readFocus())?.state === 'active';
+}
+
+export async function readShare(): Promise<number> {
+  const row = await one<{ value: unknown }>('select value from settings where key = $1', [SHARE_KEY]);
+  return FOCUS_SHARES.includes(row?.value as typeof FOCUS_SHARES[number]) ? row!.value as number : FOCUS_SHARE;
+}
+
+export async function saveShare(share: number) {
+  if (!FOCUS_SHARES.includes(share as typeof FOCUS_SHARES[number])) return false;
+  await q(`insert into settings (key, value) values ($1, to_jsonb($2::float8)) on conflict (key) do update set value = excluded.value`,
+    [SHARE_KEY, share]);
+  return true;
+}
 
 /** One 50-question step if it actually played a round or evolved; its failure is logged, never passed on. */
 async function focusAttempt(): Promise<TickReport | null> {
@@ -195,7 +261,7 @@ async function focusTurn() {
      from rounds r where r.data_mode = $1
        and r.created_at >= (date_trunc('day', now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')`,
     [plan.mode]);
-  return focusDue(today?.focus ?? 0, today?.total ?? 0);
+  return focusDue(today?.focus ?? 0, today?.total ?? 0, await readShare());
 }
 
 async function changeFocusState(intent: string, expected: string) {
@@ -314,7 +380,8 @@ async function ready(settings: Settings, turns: number) {
   return null;
 }
 
-export async function focusTick(): Promise<TickReport | null> {
+/** One step of the series. unlimited (share 1): no day pacing and no daily round cap; model call limits still apply. */
+export async function focusTick(unlimited = false): Promise<TickReport | null> {
   let plan = await readFocus();
   if (!plan || plan.state === 'stopped') return null;
   const report: TickReport = { rounds: [], generated: 0, evolved: null, errors: [] };
@@ -333,7 +400,7 @@ export async function focusTick(): Promise<TickReport | null> {
     if (plan.state === 'paused') return skip('50 题复测已暂停');
     const [settings, window] = await Promise.all([getSettings(), dailyWindow()]);
     if (settings.paused || settings.maxHarnessTests < plan.arms.length) return skip('已暂停或实测名额不足');
-    if (!focusBudget(window, settings.dailyRounds).due) return skip('未到下一时段或今日额度已满');
+    if (!unlimited && !focusBudget(window, settings.dailyRounds).due) return skip('未到下一时段或今日额度已满');
     if (plan.rounds.length === SIZE) {
       const blocked = await ready(settings, 0);
       if (blocked) return skip(blocked);
@@ -356,7 +423,7 @@ export async function focusTick(): Promise<TickReport | null> {
         const latest = await getSettings();
         const clock = await dailyWindow();
         if (latest.paused || latest.maxHarnessTests < active.arms.length || clock.day !== window.day ||
-            !focusBudget(clock, latest.dailyRounds).due) throw new ScheduleChanged('已暂停、跨日或用量达到上限');
+            (!unlimited && !focusBudget(clock, latest.dailyRounds).due)) throw new ScheduleChanged('已暂停、跨日或用量达到上限');
       }, { rewrite, vacancies: decided.vacancies, kept: decided.arms, tried });
       const title = (key: string) => active.arms.find(arm => armKey(arm) === key)?.title ?? key;
       const verdict = [
@@ -384,7 +451,7 @@ export async function focusTick(): Promise<TickReport | null> {
     try {
       await seats(plan, true);
       const reportId = plan.id;
-      const round = await focusReservation.run(reportId, () => runRound({
+      const round = await focusReservation.run({ id: reportId, unlimited }, () => runRound({
         ...question, turns: wording(sample), comparison_report: reportId,
       }, settings, window.day));
       plan.pendingRound = round;

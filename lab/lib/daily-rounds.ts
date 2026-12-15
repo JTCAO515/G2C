@@ -34,7 +34,8 @@ export async function dailyWindow() {
   return window;
 }
 
-export const focusReservation = new AsyncLocalStorage<string>();
+/** The series a round belongs to; unlimited: JT's "only the series, as many rounds as possible" (share 1 on /focus). */
+export const focusReservation = new AsyncLocalStorage<{ id: string; unlimited: boolean }>();
 
 export function focusBudget(window: DailyWindow, configured: number) {
   return roundPlan({ ...window, used: window.started, start: 0, confirmed: null }, Math.min(configured, 200));
@@ -79,16 +80,17 @@ export async function startScheduledRound(roundId: string, questionId: string, m
      select $1, $2, 'running', $3 from configuration
      where ${DAY}::text = $4 and value->'paused' = 'false'::jsonb
        and (value->>'dailyRounds')::int = $5::int
-       and (select count(*) from rounds where created_at >= greatest(${BASE_START}, ${REFRESH_AT}))
-         < least($5::int, ${REFRESH_LIMIT})
+       and (($7::boolean and $6::text is not null) or (select count(*) from rounds where created_at >= greatest(${BASE_START}, ${REFRESH_AT}))
+         < least($5::int, ${REFRESH_LIMIT}))
        and ($6::text is null or (exists (select 1 from permit)
-         and (select count(*) from rounds where created_at >= ${MIDNIGHT}) < least(200, $5::int)))
+         and ($7::boolean or (select count(*) from rounds where created_at >= ${MIDNIGHT}) < least(200, $5::int))))
      returning id
      ), receipt as (
        update harness_reports set evidence=jsonb_set(evidence, '{pendingRound}', to_jsonb(started.id))
        from started where harness_reports.id=$6 returning started.id
      )
-     select id from started where $6::text is null or exists (select 1 from receipt)`, [roundId, questionId, mode, day, limit, focus ?? null]);
+     select id from started where $6::text is null or exists (select 1 from receipt)`,
+    [roundId, questionId, mode, day, limit, focus?.id ?? null, focus?.unlimited ?? false]);
   if (!started) throw new ScheduleChanged('已暂停、日期或轮数发生变化，本次停止开轮');
 }
 
