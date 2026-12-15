@@ -5,6 +5,42 @@ extension EnvironmentValues {
     @Entry var lioMapTemplateID: String? = nil
 }
 
+/// Only checked template slots can be replaced with text. Keep other map entries independent.
+enum LioTripMapDestination: Equatable {
+    case independent
+    case unavailable
+    case template(LioRichItinerary.Place)
+
+    @MainActor static func resolve(_ place: LioTripMapPlace, saved: LioSavedPlansModel?,
+                                  templateID: String?) -> Self {
+        guard let templateID, LioRoadbookTemplates.checked[place.id] != nil else { return .independent }
+        guard let saved, !saved.unreadable,
+              let plan = saved.plans.first(where: { $0.tripID == templateID && $0.source == .template }),
+              let stop = plan.itinerary.days.lazy.flatMap(\.stops).first(where: { $0.id == place.id })
+        else { return .unavailable }
+
+        let current = stop.place
+        // Local aliases and order do not change a checked destination.
+        guard current.driverAddress == place.address else { return .unavailable }
+        if let point = current.mapPoint {
+            guard point.latitude == place.latitude, point.longitude == place.longitude else { return .unavailable }
+        } else {
+            guard place.coordinate == nil, current.nameZH == place.nameZH, current.nameEN == place.nameEN
+            else { return .unavailable }
+        }
+        return .template(current)
+    }
+
+    var allowsDirections: Bool {
+        switch self {
+        case .independent: return true
+        case .unavailable: return false
+        case .template(let place):
+            return place.mapPoint != nil || place.driverAddress?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
+        }
+    }
+}
+
 /// A single tap is valid only while its destination remains continuously current.
 @MainActor @Observable final class LioTripMapDriver: Identifiable {
     let id = UUID()
@@ -19,27 +55,12 @@ extension EnvironmentValues {
         self.opened = opened
         self.templateID = templateID
         self.source = saved
-        if let templateID, LioRoadbookTemplates.checked[opened.id] != nil {
-            let read = { @MainActor [weak saved] () -> LioRichItinerary.Place? in
-                guard sessionIsCurrent(), let saved,
-                      let plan = saved.plans.first(where: { $0.tripID == templateID && $0.source == .template })
-                else { return nil }
-                return plan.itinerary.days.lazy.flatMap(\.stops).first { $0.id == opened.id }?.place
-            }
-            let original = read()
-            matches = {
-                guard let original, read() == original else { return false }
-                // Local canvas aliases and ordering are independent of the saved destination.
-                if let point = original.mapPoint {
-                    return original.driverAddress == opened.address
-                        && point.latitude == opened.latitude && point.longitude == opened.longitude
-                }
-                return opened.coordinate == nil && original.driverAddress == opened.address
-                    && original.nameZH == opened.nameZH && original.nameEN == opened.nameEN
-            }
-        } else {
-            matches = sessionIsCurrent
+        let read = { @MainActor [weak saved] () -> LioTripMapDestination in
+            guard sessionIsCurrent() else { return .unavailable }
+            return .resolve(opened, saved: saved, templateID: templateID)
         }
+        let original = read()
+        matches = { original != .unavailable && read() == original }
         observe()
     }
 
@@ -178,7 +199,10 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
     }
 
     private func placeCard(_ place: LioTripMapPlace) -> some View {
-        LioTripMapPlaceCard(place: place, language: language, showDriver: {
+        LioTripMapPlaceCard(place: place, language: language, destination: {
+            guard sessionIsCurrent(), selected == place.id else { return .unavailable }
+            return .resolve(place, saved: savedPlans, templateID: templateID)
+        }, showDriver: {
             driver = LioTripMapDriver(opened: place, sessionIsCurrent: sessionIsCurrent,
                                       saved: savedPlans, templateID: templateID)
         }, close: { change { selected = nil } })
@@ -262,6 +286,7 @@ struct LioTripMapFullScreen<Layer: LioTripMapLayer>: View {
 struct LioTripMapPlaceCard: View {
     let place: LioTripMapPlace
     let language: LioLanguage
+    let destination: @MainActor () -> LioTripMapDestination
     let showDriver: () -> Void
     let close: () -> Void
     @Environment(\.openURL) private var openURL
@@ -269,16 +294,21 @@ struct LioTripMapPlaceCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+            let current = destination()
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(place.position(language)).lioTypeface(.kicker).foregroundStyle(LioTheme.vermilion)
-                    Text(place.nameZH).lioTypeface(.hanziTitle, text: place.nameZH).foregroundStyle(LioTheme.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if let english = place.secondName {
-                        Text(english).lioTypeface(.secondary).foregroundStyle(LioTheme.inkSecondary)
-                    }
-                    if let address = place.address {
-                        Text(address).lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary)
+                    if current == .unavailable {
+                        Text(language.text("This stop is unavailable.", "这个地点暂时不可用。"))
+                    } else {
+                        Text(place.nameZH).lioTypeface(.hanziTitle, text: place.nameZH).foregroundStyle(LioTheme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if let english = place.secondName {
+                            Text(english).lioTypeface(.secondary).foregroundStyle(LioTheme.inkSecondary)
+                        }
+                        if let address = place.address {
+                            Text(address).lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary)
+                        }
                     }
                 }
                 .accessibilityElement(children: .combine)
@@ -293,10 +323,14 @@ struct LioTripMapPlaceCard: View {
                 .accessibilityShowsLargeContentViewer()
                 .accessibilityIdentifier("lio.tripmap.place.close")
             }
-            ViewThatFits(in: .horizontal) {
-                // Side by side only when both labels fit whole; else one above the other.
-                HStack(spacing: LioTheme.Spacing.xs) { actions(whole: true) }
-                VStack(spacing: LioTheme.Spacing.xs) { actions(whole: false) }
+            if current.allowsDirections {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: LioTheme.Spacing.xs) { actions(whole: true) }
+                    VStack(spacing: LioTheme.Spacing.xs) { actions(whole: false) }
+                }
+            } else if current != .unavailable {
+                Text(language.text("Unverified location. Directions unavailable.", "位置未经确认，无法导航。"))
+                driverButton(whole: false)
             }
         }
         .accessibilityIdentifier("lio.tripmap.place")
@@ -305,13 +339,17 @@ struct LioTripMapPlaceCard: View {
         }
     }
 
-    @ViewBuilder private func actions(whole: Bool) -> some View {
+    private func driverButton(whole: Bool) -> some View {
         Button(action: showDriver) {
             Label(language.text("Show the driver", "给司机看"), systemImage: "car.fill")
                 .lineLimit(1).fixedSize(horizontal: whole, vertical: false)
         }
         .buttonStyle(LioPrimaryButtonStyle())
         .accessibilityIdentifier("lio.tripmap.place.driver")
+    }
+
+    @ViewBuilder private func actions(whole: Bool) -> some View {
+        driverButton(whole: whole)
         Button(action: navigate) {
             Label(language.text("Navigate", "导航"), systemImage: "arrow.triangle.turn.up.right.diamond")
                 .lineLimit(1).fixedSize(horizontal: whole, vertical: false)
@@ -323,6 +361,8 @@ struct LioTripMapPlaceCard: View {
     /// Opens directions in Maps to the place's position (GCJ-02, which Apple Maps uses in China), or to its Chinese
     /// name and address when it has no position.
     private func navigate() {
+        // Recheck the live slot even if the user tapped an older rendered button.
+        guard destination().allowsDirections else { return }
         if let coordinate = place.coordinate {
             let item = MKMapItem(placemark: MKPlacemark(coordinate: CLLocationCoordinate2D(
                 latitude: coordinate.latitude, longitude: coordinate.longitude)))

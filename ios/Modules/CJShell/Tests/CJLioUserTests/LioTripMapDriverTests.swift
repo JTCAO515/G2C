@@ -101,3 +101,76 @@ extension LioTripMapDriverTests {
         #expect(sign.visible(in: places, selected: a.id) == nil)
     }
 }
+
+extension LioTripMapDriverTests {
+    @Test func manualReplacementInBothMaps() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let saved = LioSavedPlansModel(store: .init(directory: directory, isCurrent: { true }))
+        let plan = try #require(saved.saveTemplate(LioRoadbookTemplates.beijing(.chinese)))
+        let slot = "bj-002"
+        func destination(_ item: LioTripMapPlace) -> LioTripMapDestination {
+            .resolve(item, saved: saved, templateID: plan.tripID)
+        }
+        let original = LioTripMapPlaces.from(itinerary: plan.itinerary)
+        let old = try #require(original.first { $0.id == slot })
+        #expect(destination(old).allowsDirections)
+        let change = try #require(saved.preparePlaceChange(in: plan, stopID: slot, to: .name(old.nameZH)))
+        let typed = try saved.confirmPlaceChange(change, in: plan)
+        let canvas = LioTripCanvasModel(plan: typed, store: nil)
+        for rows in [LioTripMapPlaces.from(itinerary: typed.itinerary), LioTripMapPlaces.from(canvas: canvas.mapCanvas)] {
+            let item = try #require(rows.first { $0.id == slot })
+            #expect(item.coordinate == nil && item.address == nil)
+            #expect(destination(item) != .unavailable)
+            #expect(!destination(item).allowsDirections)
+        }
+        #expect(destination(old) == .unavailable)
+        #expect(!destination(old).allowsDirections)
+        let other = try #require(original.first { $0.id == "bj-001" })
+        #expect(destination(other).allowsDirections)
+        let manual = place("independent", name: old.nameZH, address: nil, longitude: nil)
+        #expect(destination(manual) == .independent)
+        #expect(destination(manual).allowsDirections)
+        #expect(LioTripMapDestination.resolve(old, saved: nil, templateID: nil) == .independent)
+        let addressOnly = LioRichItinerary.Place(nameZH: old.nameZH, nameEN: old.nameEN,
+                                                 address: "甲路", matched: true, point: nil)
+        #expect(LioTripMapDestination.template(addressOnly).allowsDirections)
+        _ = try saved.undoPlaceChange(change, in: typed)
+        #expect(destination(old).allowsDirections)
+    }
+
+    @Test func unreadableArchiveRetiresTheSign() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LioSavedPlans(directory: directory, isCurrent: { true })
+        let saved = LioSavedPlansModel(store: store)
+        let book = LioRoadbookTemplates.beijing(.chinese)
+        let plan = try #require(saved.saveTemplate(book))
+        let places = LioTripMapPlaces.from(itinerary: plan.itinerary)
+        let a = try #require(places.first { $0.id == "bj-002" })
+        func open() -> LioTripMapDriver {
+            LioTripMapDriver(opened: a, sessionIsCurrent: { true }, saved: saved, templateID: plan.tripID)
+        }
+        let old = open()
+        #expect(old.visible(in: places, selected: a.id) == a)
+        let archive = directory.appendingPathComponent(LioSavedPlans.fileName)
+        let bytes = try Data(contentsOf: archive)
+        try Data(#"{"version":999}"#.utf8).write(to: archive, options: .atomic)
+        #expect(saved.saveTemplate(book) == nil)
+        try #require(saved.unreadable && saved.plans == [plan])
+        #expect(LioTripMapDestination.resolve(a, saved: saved, templateID: plan.tripID) == .unavailable)
+        #expect(old.visible(in: places, selected: a.id) == nil)
+        let duringFailure = open()
+        #expect(duringFailure.visible(in: places, selected: a.id) == nil)
+        try bytes.write(to: archive, options: .atomic)
+        saved.save(plan)
+        try #require(!saved.unreadable && saved.plans == [plan])
+        #expect(old.visible(in: places, selected: a.id) == nil)
+        #expect(duringFailure.visible(in: places, selected: a.id) == nil)
+        #expect(open().visible(in: places, selected: a.id) == a)
+        let recovered = LioSavedPlansModel(store: store)
+        #expect(!old.belongs(to: recovered, templateID: plan.tripID))
+        let next = LioTripMapDriver(opened: a, sessionIsCurrent: { true }, saved: recovered, templateID: plan.tripID)
+        #expect(next.visible(in: places, selected: a.id) == a)
+    }
+}
