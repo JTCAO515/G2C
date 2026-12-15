@@ -17,7 +17,7 @@ import { benchmarkConclusion, matrixEvidence, readMatrix, saveMatrix, type Matri
 import { QUESTION_EVIDENCE } from './question-evidence';
 import { answerQuality } from './model-scorecard';
 import { COMPARISON_MAX_ATTEMPTS, COMPARISON_REPEATS } from './paired-evidence';
-import { ANSWER_EVIDENCE, diagnose, type AnswerEvidence } from './score-review';
+import { ANSWER_EVIDENCE, diagnose, STALE_QUESTION, type AnswerEvidence } from './score-review';
 import { nextParent, RSI_COMPARISONS, type RunComparison } from './rsi';
 import { AUTHOR_MODELS, comparisonJudges, JUDGE_MODELS } from './model-policy';
 import { finishWork, publishWork } from './runtime-status';
@@ -190,12 +190,20 @@ export async function tick(opts: { questionId?: string; matrixId?: string; force
 }
 
 // ---------- questions ----------
+/** Share of automatic picks that go to questions the current model has not answered yet (see MODEL_EPOCH). */
+export const REFRESH_SHARE = 0.6;
 export async function pickQuestion(id?: string): Promise<Question | undefined> {
   const mode = roundMode();
   if (id) return one<Question>(`${QUESTION_EVIDENCE} select * from mode_questions where id = $2`, [mode, id]);
   // JT's own questions that have not been answered yet always go first.
   const mine = await one<Question>(`${QUESTION_EVIDENCE} select * from mode_questions where status = 'active' and priority > 0 and runs = 0 order by created_at limit 1`, [mode]);
   if (mine) return mine;
+  // JT 2026-12-15: after DeepSeek moved deepseek-flash to a new snapshot, most rounds re-answer the bank so every
+  // question gets a score from the new model; JT's own questions first. The rest keep the usual experiment mix.
+  if (Math.random() < REFRESH_SHARE) {
+    const stale = await one<Question>(STALE_QUESTION, [mode]);
+    if (stale) return stale;
+  }
   const roll = Math.random();
   if (roll < 0.4) {
     const comparison = await one<Question>(
@@ -316,7 +324,7 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
   // One entry per traveler turn: that turn's time (a max call plus its low retry, if any), depth, whether it ran under
   // the product's targeted-max cap, whether the cap cut it, and the retry. Lets a report count turns over G2C's limits.
   const calls: { ms: number; depth: string | null; targeted: boolean; cut: boolean; injected: boolean; triggered: boolean;
-    retry?: TurnRetry }[] = [];
+    retry?: TurnRetry; served?: string | null }[] = [];
   for (let i = 0; i < question.turns.length; i++) {
     transcript.push({ role: 'user', content: question.turns[i] });
     // Under a per-turn rule only the turns it hits run at the experiment's depth; the rest stay at the live depth.
@@ -365,7 +373,7 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
     if (reply.finishReason === 'length' && !targeted) throw new Error(`第 ${i + 1} 条回答达到输出上限，正文被截断`);
     const turnMs = retry ? Date.now() - started : reply.latencyMs;
     calls.push({ ms: turnMs, depth: depth ?? null, targeted, injected: !!injectedText, triggered: applies,
-      cut: !retry && reply.finishReason === 'length', ...(retry ? { retry } : {}) });
+      cut: !retry && reply.finishReason === 'length', ...(retry ? { retry } : {}), served: reply.servedModel ?? null });
     transcript.push({ role: 'assistant', content: reply.text });
     latency += turnMs; inTok += reply.inputTokens; outTok += reply.outputTokens;
     reasoning += reply.reasoningTokens; cached += reply.cachedTokens;

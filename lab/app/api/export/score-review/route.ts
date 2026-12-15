@@ -1,10 +1,10 @@
 import { isSignedIn } from '@/lib/auth';
-import { LIVE_ID } from '@/lib/config';
+import { LIVE_ID, MODEL_EPOCH } from '@/lib/config';
 import { one, q } from '@/lib/db';
 import { JUDGE_MODELS } from '@/lib/model-policy';
 import { RSI_COMPARISONS, type RunComparison } from '@/lib/rsi';
 import { roundMode } from '@/lib/models';
-import { ANSWER_EVIDENCE, diagnose, scoreRows, scoreSummary, SCORE_SUMMARY, type AnswerEvidence, type ScoreRow, type ScoreSummary } from '@/lib/score-review';
+import { ANSWER_EVIDENCE, diagnose, PERIODS, scoreRows, scoreSummary, SCORE_SUMMARY, type AnswerEvidence, type Period, type ScoreRow, type ScoreSummary } from '@/lib/score-review';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,7 +14,7 @@ export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const mode = roundMode();
   const period = params.get('period') ?? 'all';
-  if (period !== 'all' && period !== 'today') return Response.json({ error: 'period: all / today' }, { status: 400, headers });
+  if (!PERIODS.includes(period as Period)) return Response.json({ error: 'period: today / model / all' }, { status: 400, headers });
   const limit = Number(params.get('limit') ?? 10);
   const offset = Number(params.get('offset') ?? 0);
   const source = params.get('source') ?? '';
@@ -23,10 +23,11 @@ export async function GET(request: Request) {
       !['', 'manual', 'repo', 'generated'].includes(source) || question.length > 160) {
     return Response.json({ error: 'limit 1–30；offset ≥ 0；source manual/repo/generated；question 为题目 ID' }, { status: 400, headers });
   }
-  const [rows, summary, today, comparisons, suggestions] = await Promise.all([
-    q<ScoreRow>(scoreRows(false, period === 'today'), [mode, source, question, limit + 1, offset]),
+  const [rows, summary, today, model, comparisons, suggestions] = await Promise.all([
+    q<ScoreRow>(scoreRows(false, period as Period), [mode, source, question, limit + 1, offset]),
     one<ScoreSummary>(SCORE_SUMMARY, [mode]),
-    one<ScoreSummary>(scoreSummary(true), [mode]),
+    one<ScoreSummary>(scoreSummary('today'), [mode]),
+    one<ScoreSummary>(scoreSummary('model'), [mode]),
     q<RunComparison>(RSI_COMPARISONS, [mode, JUDGE_MODELS]),
     q(`select i.id, i.report_id, i.title, i.area, i.problem, i.change, i.target, i.test, i.expected, i.risk,
          i.decision, i.test_status, i.details->'examples' as examples, r.evidence->'review'->>'status' as review_status,
@@ -62,7 +63,7 @@ export async function GET(request: Request) {
       '分别给出 Harness、注入条件、回答板块和问题设计建议。一次只改一个变量，补保留原意的改写题及不应触发的反例。',
       '先同题双评配对，再用未参与改写的题复验。报告准确性、底线、耗时和失败；不得依据单轮分差自动上线。',
     ],
-    period, today_summary: today, all_questions_summary: summary, rsi: { window: 60, paired_judges: JUDGE_MODELS, comparisons },
+    period, model_epoch: MODEL_EPOCH, today_summary: today, model_summary: model, all_questions_summary: summary, rsi: { window: 60, paired_judges: JUDGE_MODELS, comparisons },
     recent_lab_suggestions: suggestions,
     next_offset: rows.length > limit ? offset + limit : null,
     cases: page.map((row) => {

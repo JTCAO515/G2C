@@ -1,4 +1,4 @@
-import { LIVE_ID } from './config';
+import { LIVE_ID } from './config.ts';
 
 export const ORIGINAL_WORDING = `not exists (
   select 1 from questions original where original.id = r.question_id
