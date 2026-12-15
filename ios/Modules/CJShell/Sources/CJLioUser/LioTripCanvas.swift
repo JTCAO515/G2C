@@ -385,6 +385,9 @@ struct LioTripCanvas: Equatable, Codable, Sendable {
     static func resolved(stored: LioTripCanvas?, plan: LioPlanSummary) -> LioTripCanvas {
         guard let stored, stored.tripID == plan.tripID else { return LioTripCanvas(plan: plan) }
         if plan.tripVersion > stored.sourceVersion, !stored.hasLocalChanges { return LioTripCanvas(plan: plan) }
+        if stored.source == .template, plan.source == .template, stored.sourceVersion == 0, plan.tripVersion == 0 {
+            return stored.readingTemplatePlaces(from: plan)
+        }
         return stored
     }
 
