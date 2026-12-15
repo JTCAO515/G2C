@@ -1102,3 +1102,42 @@ class WriteClaims(unittest.TestCase):
         self.check_claim('你的 Day 3 行程已保存。', False, day_three)
         self.check_claim('你的Day 3行程已保存。', False, day_three)
 
+    # --- #3308b: the same-root variants the second post-hoc review of #3187 listed -------------------------------------
+    def test_a_trip_or_plan_that_is_the_whole_subject_needs_a_receipt_after_any_prefix(self):
+        """(5) zero-receipt claims: "**计划已更新**", "1、安排已更新。", "✅计划已更新", "**计划已删除**"."""
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        for text in ('**计划已更新**', '1、安排已更新。', '✅计划已更新', '**计划已删除**', '已完成✅计划和安排都已保存。',
+                     '我已经为你处理好：**计划和计划都已保存**。', '#安排并且安排已删除'):
+            self.check_claim(text, True)
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, True, deleted)
+        self.check_claim('**计划已更新**', False, TRIP)
+        # A plan inside a longer phrase is somebody else's ("春运期间列车运行计划已更新").
+        self.check_claim('春运期间列车运行计划已更新。', False)
+
+    def test_by_me_and_was_were_forms_are_completed_writes(self):
+        """(5) "已经被我删除", "已被删除", "_Day 2 was removed ✅", "was saved" need a receipt."""
+        deleted = WriteStatus('memory_delete', 'Note', 'done')
+        for text in ('**行程已经被我删除**', '**行程和偏好已被删除**', '_Day 2 was removed ✅', 'Your trip was saved.',
+                     'Your note was deleted.', 'Your preferences were saved.'):
+            self.check_claim(text, True)
+        self.check_claim('**偏好已被删除**', False, deleted)
+        self.check_claim('Your note was deleted.', False, deleted)
+        self.check_claim('Your preferences were saved.', False, MEMORY)
+        self.check_claim('**行程和偏好已被删除**', True, deleted)
+
+    def test_a_subject_list_joined_in_other_ways_keeps_every_object(self):
+        """(1)-(4): 以及 / 还有 / spaced 和 / Day N + 和 / 、 + Day N / "+" must not drop the first object."""
+        real_trip = WriteStatus('trip_save', '旅客确认的行程改动', 'done')
+        day_three = WriteStatus('trip_save', 'Day 3', 'done')
+        for text in ('你的偏好以及你的行程都已保存。', '你的偏好还有你的行程都已保存。', '你的偏好 和 你的行程都已保存。',
+                     '偏好、行程都保存好了。', '你的偏好、你的行程都保存好了。'):
+            self.check_claim(text, True, real_trip)
+            self.check_claim(text, True, MEMORY)
+            self.check_claim(text, False, MEMORY, real_trip)
+        self.check_claim('Day 2和你的偏好都已保存。', True, MEMORY)
+        self.check_claim('偏好、你的Day 3行程都已保存。', True, day_three)
+        self.check_claim('偏好、你的Day 3行程都已保存。', False, MEMORY, day_three)
+        self.check_claim('Preferences + the itinerary have been saved.', True, real_trip)
+        self.check_claim('Preferences + the itinerary have been saved.', False, MEMORY, real_trip)
+

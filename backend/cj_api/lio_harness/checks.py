@@ -189,7 +189,7 @@ _EN_DET = r'(?:your|the)\s+'
 _EN_ADJ = r'(?:(?:new|newly|updated|revised|changed|edited|latest|current|whole|full|final|existing|old|previous|saved|stored)\s+){0,2}'
 _EN_YOUR_PLAN = rf'your\s+{_EN_ADJ}(?:schedules?|routes?)\b'  # "the metro schedule has been updated" is not ours
 _EN_SUBJECT = rf'\b(?:(?:{_EN_DET})?{_EN_ADJ}{_EN_DATED}|{_EN_DET}{_EN_ADJ}{_EN_NOUN}|{_EN_YOUR_PLAN})'
-_EN_JOIN = r'(?:,\s*(?:and\s+)?|\s+(?:and|as well as|plus|&)\s+)'
+_EN_JOIN = r'(?:,\s*(?:and\s+)?|\s+(?:and|as well as|plus|&)\s+|\s*\+\s*)'
 _EN_MEMBER = rf'(?:(?:{_EN_DET})?{_EN_ADJ}(?:{_EN_DATED}|{_EN_NOUN})|{_EN_YOUR_PLAN})'
 _NEXT_SUBJECT = re.compile(rf'{_EN_JOIN}(?={_EN_MEMBER})', _I)
 _EN_MODIFIER = (r'(?:\s+for\s+(?=\S)(?:(?!\b(?:and|as well as|plus|while|has|have|is|are|was|were)\b)'
@@ -453,13 +453,13 @@ _ZH_EXEMPT = re.compile(
 # A completed write the patterns above did not recognise (an unusual subject, a longer descriptor) is still a claim.
 # Fail closed: it needs a receipt of the kind the verb names, unless its clause is a request, question or denial.
 _COMPLETED = (
-    (re.compile(rf'已(?:经)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_SAVE})(?!的)|(?:{_ZH_SAVE})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:saved|stored)\b|'
-                rf'\b(?:is|are)\s+{_EN_ADV}(?:saved|stored)\b', _I), _SAVE_OR_EDIT),
-    (re.compile(rf'已(?:经)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_EDIT})(?!的)|(?:{_ZH_EDIT})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:updated|changed|edited)\b|'
-                rf'\b(?:is|are)\s+{_EN_ADV}(?:updated|edited)\b', _I), _SAVE_OR_EDIT),
-    (re.compile(rf'已(?:经)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_NOTE})(?!的)|(?:{_ZH_NOTE})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}noted\b', _I), _SAVE_OR_EDIT),
-    (re.compile(rf'已(?:经)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_DELETE})(?!的)|(?:{_ZH_DELETE})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:deleted|removed|erased|cleared|forgotten)\b|'
-                rf'\b(?:is|are)\s+{_EN_ADV}(?:deleted|erased)\b', _I), ('memory_delete',)),
+    (re.compile(rf'已(?:经)?(?:被我?)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_SAVE})(?!的)|(?:{_ZH_SAVE})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:saved|stored)\b|'
+                rf'\b(?:is|are|was|were)\s+{_EN_ADV}(?:saved|stored)\b', _I), _SAVE_OR_EDIT),
+    (re.compile(rf'已(?:经)?(?:被我?)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_EDIT})(?!的)|(?:{_ZH_EDIT})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:updated|changed|edited)\b|'
+                rf'\b(?:is|are|was|were)\s+{_EN_ADV}(?:updated|edited)\b', _I), _SAVE_OR_EDIT),
+    (re.compile(rf'已(?:经)?(?:被我?)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_NOTE})(?!的)|(?:{_ZH_NOTE})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}noted\b', _I), _SAVE_OR_EDIT),
+    (re.compile(rf'已(?:经)?(?:被我?)?(?:成功)?(?:为你|帮你|替你|给你|为您|帮您|替您|给您)?(?:{_ZH_DELETE})(?!的)|(?:{_ZH_DELETE})(?:好|成功|完毕|下来|掉)?了(?!吗)|\b(?:has|have)\s+been\s+{_EN_ADV}(?:deleted|removed|erased|cleared|forgotten)\b|'
+                rf'\b(?:is|are|was|were)\s+{_EN_ADV}(?:deleted|removed|erased)\b', _I), ('memory_delete',)),
 )
 
 
@@ -530,7 +530,8 @@ def _completed_without_receipt(sentence, done, covered, trip_labels):
             tail = rest[:after.start()] if after else rest
             # "已为你保存行程": the object follows the verb. "你的行程也保存好了": it leads. The lead-in may also hold the
             # object of the previous write ("删除你的记忆同时保存了…"), so an object after the verb takes precedence.
-            clause = tail if _OBJECT.search(tail) or _DAY.search(tail) else before + tail
+            subjects = _with_subjects_before(sentence, before, match.start())
+            clause = tail if _OBJECT.search(tail) or _DAY.search(tail) else subjects + tail
             objects = {m.lastgroup for m in _OBJECT.finditer(clause)}
             days = {m[0].casefold() for m in _DAY.finditer(clause)}
             if days:
@@ -538,7 +539,8 @@ def _completed_without_receipt(sentence, done, covered, trip_labels):
             # Only the traveler's own data: a memory noun, or a trip noun that is theirs. "春运期间列车运行计划已更新"
             # and "The metro schedule has been changed" are not writes of ours.
             if not objects or ('memory' not in objects and not days
-                               and not re.search(r'你的|您的|\byour\b|行程', clause, _I)):
+                               and not re.search(r'你的|您的|\byour\b|行程', clause, _I)
+                               and not _BARE_PLAN.fullmatch(subjects)):
                 continue
             if kinds == ('memory_delete',):
                 # No receipt kind confirms the deletion of a trip; a memory deletion cannot stand in for it.
@@ -551,7 +553,20 @@ def _completed_without_receipt(sentence, done, covered, trip_labels):
     return False
 
 
-_SUBJECTS_BEFORE = re.compile(rf'(?:(?:你的|您的)?\s*{_EN_DAY}\s*(?:的\s*)?|(?:{_ZH_ONE}[和及与、])+)$', _I)
+_SUBJECT_JOIN = r'\s*(?:和|及|与|、|以及|还有|并且)\s*'
+_HEAD_ITEM = rf'(?:{_ZH_ONE}|(?:你的|您的)?\s*{_EN_DAY}\s*(?:的\s*)?)'
+_SUBJECTS_BEFORE = re.compile(rf'(?:(?:你的|您的)?\s*{_EN_DAY}\s*(?:的\s*)?|(?:{_HEAD_ITEM}{_SUBJECT_JOIN})+)$', _I)
+
+
+def _with_subjects_before(sentence, lead_in, start):
+    """The lead-in of a marker, with the subject list that stands in front of it ("偏好、你的Day 3行程都已保存")."""
+    head = _SUBJECTS_BEFORE.search(sentence[:start - len(lead_in)])
+    return (head[0] if head else '') + lead_in
+
+
+# A bare "计划/安排/行程" that is the whole subject of the clause is the traveler's own ("**计划已更新**"); one inside a
+# longer phrase ("春运期间列车运行计划") is not.
+_BARE_PLAN = re.compile(r'\W*(?:(?:已完成|完成|好的|搞定|已处理|好了|全部)\W*)?(?:\d+[、.．)）]\s*)?\W*(?:(?:你的|您的)?(?:计划|安排|行程|偏好|记忆|备忘|备注)\s*(?:和|及|与|、|以及|还有|并且)?\s*)+(?:也|都|全部)*\W*', _I)
 
 
 def _unbacked(sentence, done, trip_labels):
