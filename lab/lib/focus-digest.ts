@@ -55,7 +55,8 @@ export function digestInput(history: Step[], generation: number, reasons: Reason
       .filter(({ row }) => complete(row))
       .map(({ row, sample }) => ({ row, sample, gain: row.marks[slot].score! - row.marks[0].score! }))
       .sort((left, right) => right.gain - left.gain);
-    const pick = (cases.length > 1 ? [cases[0], cases[cases.length - 1]] : cases).filter(item => item.gain !== 0);
+    // The biggest gain and the biggest loss, only where the score really went up or down.
+    const pick = [cases.find(item => item.gain > 0), cases.findLast(item => item.gain < 0)].filter(item => item !== undefined);
     return { variant: arm.title, cases: pick.map(({ row, sample, gain }) => ({
       question: short(wording(sample as Sample).join(' → '), 260), band: sample.band, topic: sample.topic,
       live_score: round1(row.marks[0].score), variant_score: round1(row.marks[slot].score), difference: round1(gain),
