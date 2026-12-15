@@ -469,7 +469,10 @@ def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configura
                 # #2687 (build 100): the new chain sits in front of the old one. With CJ_LIO_HARNESS off (the default)
                 # it passes every call on untouched. A memory instruction (R's recogniser, #2660) goes back to the old chain.
                 from cj_api.lio_harness_host import HarnessDispatch, memory_intent
-                lio_planning=HarnessDispatch(lio_planning,database,memory_intent=memory_intent)
+                from cj_api.lio_harness.switch import pii_mask_enabled
+                from cj_api.real_services import mask_model_text
+                id_mask=mask_model_text if pii_mask_enabled() else None
+                lio_planning=HarnessDispatch(lio_planning,database,mask=id_mask,memory_intent=memory_intent)
                 lio_edit=ExplorationEditDispatch(database,lio_edit,exploration)
     return RunWorker(scope=scope, messages=messages, runs=runs, provider=model, drafts=drafts,
         memory=memory,edit_publisher=None if edit_config is None else edit_config.publisher,edit_results=database.edit_results,

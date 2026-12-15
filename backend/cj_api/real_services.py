@@ -25,6 +25,7 @@ from cj_agent.provider import (
     DashScopeConfig,MeteredDashScopeProvider,M4_BASE,M4_MODEL,M4_REAL_OUTPUT_TOKENS,DEEPSEEK_BASE,DEEPSEEK_MODEL,
     M4_NATIVE_TURN_PROFILE_V2,M4_NATIVE_TURN_STREAM,M4_NATIVE_TURN_BUFFERED,ProviderUnknown,ProviderFailed,
 )
+from cj_agent.worker import ModelMaskFailed, _NEVER_SWALLOWED
 from cj_fact.contract_v1 import decode_query as fact_query
 from cj_fact.live_source import ECB_URL,NOTICE_URL,WEATHER_URL,ecb_reference,public_page,weather_response
 from cj_fact.policy import FactFailure
@@ -152,6 +153,38 @@ VISITOR_TOOL['function']['parameters']['required']=['topic']
 NATIONAL_TOOLS.append(VISITOR_TOOL)
 NATIVE_TOOLS=frozenset(t['function']['name'] for t in TOOLS)
 NATIVE_REGISTRATION={'place_search':'place','place_detail':'place','place_route':'place','weather':'weather','fact':'fact'}
+
+
+def mask_model_text(text):
+    """#2990: translate only a failure of the masking step, without logging its input."""
+    from .lio_safety_gate import id_mask
+    try:
+        return id_mask(text)
+    except _NEVER_SWALLOWED:
+        raise
+    except Exception:
+        raise ModelMaskFailed('identifier masking failed before dispatch') from None
+
+
+def _masked_message(message):
+    # Never mutate the source, the reasoning history, or a tool reference already issued.
+    out = dict(message)
+    for key in ('content', 'reasoning_content'):
+        if message.get(key) is not None:
+            out[key] = mask_model_text(message[key])
+    calls = message.get('tool_calls') or ()
+    links = [message[key] for key in ('tool_call_id', 'name') if key in message]
+    for call in calls:
+        links.extend((call['id'], call['function']['name']))
+    # A provider-issued call id is opaque ("call_" and hex): the mask must not read a card number into it.
+    links = [link for link in links if not re.fullmatch(r'call_[0-9a-f]{8,40}', link)]
+    if any(mask_model_text(link) != link for link in links):
+        raise ModelMaskFailed('identifier in tool linkage')
+    if calls:
+        out['tool_calls'] = [
+            dict(call, function=dict(call['function'], arguments=mask_model_text(call['function']['arguments'])))
+            for call in calls]
+    return out
 
 
 @dataclass(frozen=True,repr=False)
@@ -812,6 +845,13 @@ class RealTools:
                     _,selected_tools=render('',selected_tools,fragments,profile='authority')
             except Invalid:
                 raise BudgetUnknown('original runtime text baseline changed') from None
+        # All registered models, including planning and extraction, freeze the projected
+        # request before operation identity, metering, tracing and provider selection.
+        from .lio_harness.switch import pii_mask_enabled
+        if pii_mask_enabled():
+            messages = [_masked_message(message) for message in messages]
+            if system is not None:
+                system = mask_model_text(system)
         answering=self.services.model.supplier_for(turn_profile if native_turn else None)
         raw=canonical(dict(messages=messages,system=system,endpoint=answering.base_url,
                            model=answering.model_id,synthetic_only=True,
@@ -834,6 +874,9 @@ class RealTools:
         # from `metadata`, which is the receipt and goes into evidence artifacts as it is. The trace reads it (#2646).
         counts={}
         rejection_memory=provider.memory if wrapped else None
+        if indexed:
+            from .rejected_intake_capture import intake_memory_descriptor
+            memory_descriptor=intake_memory_descriptor(rejection_memory,inputs['messages'])
         def bind(operation,guard):
             if exploration:argument.origin.check(operation.binding)
             self.services.require_scope(operation.binding.scope)
@@ -896,7 +939,7 @@ class RealTools:
                                 raise
                         stream=qualify_reply(stream)
                     if national_intake and intake_profile=='LIO-planning-intake.9':
-                        from .rejected_intake_capture import intake_memory_descriptor,observe_stream
+                        from .rejected_intake_capture import observe_stream
                         @contextmanager
                         def rejection_lifetime():
                             lease=rejection_memory.hold(operation.binding)if rejection_memory is not None else nullcontext(None)
@@ -905,7 +948,6 @@ class RealTools:
                                     if checked(memory_check=memory_check)is not True:
                                         raise BudgetUnknown('original rejection source authority changed')
                                 check();yield check;check()
-                        memory_descriptor=intake_memory_descriptor(rejection_memory,inputs['messages'])
                         stream=observe_stream(operation,stream,metadata,rejection_lifetime,memory_descriptor)
                     if capture_model or capture_intake:
                         # Preserve streaming latency. A complete artifact is

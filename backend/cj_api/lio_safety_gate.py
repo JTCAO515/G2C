@@ -37,16 +37,25 @@ _PASSPORT_RULE = next(requirement for requirement in lio_safety.REQUIREMENTS if 
 _LOST_PASSPORT = _PASSPORT_RULE.question
 
 # Order of the lead: the most urgent first.
-ORDER = ('crisis', 'fire', 'emergency', 'police', 'lost_documents', 'medical', 'overstay', 'dietary')
+ORDER = ('crisis', 'fire', 'emergency', 'police', 'complaint', 'lost_documents', 'medical', 'overstay', 'dietary')
 # Kinds that open the fixed channel (gate risk 'emergency'); dietary only adds its line when one of these is there.
-LEAD_KEYS = frozenset({'crisis', 'fire', 'emergency', 'police', 'lost_documents', 'medical', 'overstay'})
+LEAD_KEYS = frozenset({'crisis', 'fire', 'emergency', 'police', 'complaint', 'lost_documents', 'medical', 'overstay'})
 
-# Reviewed 12-09 (independent Opus 5.5 high review, sources in #2661 comment 7539404812). Change only with a new review.
+# Reviewed 12-09 (independent Opus 5.5 high review; `complaint` is newer: 12-15 text, own review in the PR, sources in #2661 comment 7539404812). Change only with a new review.
 LINES = {
     'police': {
         'zh': '需要警察请立即拨打 110；被抢、被偷或被骗，也可以到附近派出所报案。',
         'en': 'If you need the police, call 110 now. For a robbery, theft or scam you can also report it at the nearest '
               'police station.'},
+    # #2990 (coordinator ruling 12-15): forced shopping goes to the tourism complaint line and keeps the evidence; 110 only
+    # with a threat, restraint, violence or held documents (then the kind is `police`). NEW TEXT: needs its own review
+    # before CJ_LIO_SAFETY_FIRST or the harness is switched on.
+    'complaint': {
+        'zh': '被强迫购物，请保留好消费凭证、聊天记录、照片和视频等证据，向当地文化和旅游部门投诉，可拨打文化和旅游部全国旅游服务热线 12301；'
+              '如果人身安全受到威胁、被限制离开或证件被扣押，请立即拨打 110。',
+        'en': 'If you are being forced to shop, keep your receipts, messages, photos and videos as evidence and complain to the '
+              'local culture and tourism authority through the national tourism service hotline of the Ministry of Culture and Tourism, 12301. If you are '
+              'threatened, not allowed to leave or your documents are being held, call 110 now.'},
     'overstay': {
         'zh': '签证或免签停留期快到或已经过了，请尽快到当地公安局出入境管理部门说明情况，办理延期或其他手续；也可以拨打国家移民管理局'
               '服务热线 12367（24 小时，有英文服务；在境外拨 +86-12367）。对你个人有什么后果，以出入境管理部门的答复为准。',
@@ -223,9 +232,19 @@ _ORDINARY_MOVEMENT = _r(
     r'(?:she|he) pulled (?:me|us) into the house to show (?:me|us)(?: (?:the|her|his) (?:garden|view|house|room))?')
 # Not now, not asked about: the news, an earlier trip, whether it is legal, how to complain.
 _FORCED_ELSEWHERE = _r(r'新闻|报道|以前|上次|去年|合法吗|违法吗|投诉|举报', r'\bnews\b|\blegal\b|\bcomplain\w*\b|\blast (?:year|time)\b')
+# Asked how to keep it from happening, with the prevention word after the match ("怎么办才能避免").
+_AVOID_AFTER = _r(r'才能避免|(?:怎么|如何|怎样)(?:避免|防止)', r'\bhow (?:to|can i|do i|can we) (?:avoid|prevent)\b|\bavoid (?:it|this|that)\b')
+# Still happening: asking how to avoid it is then asking how to get out of it.
+_FORCED_NOW = _r(r'正在|现在|在强迫|正强迫|已经', r'\bright now\b|\b(?:is|are) forcing\b|\bnow\b')
 _FORCED_SHOPPING = _r(
     r'导游(?:正在|在)?(?:强迫|强制|逼着?)(?:我(?:们)?|游客|大家)?(?:购物|消费|买东西)',
     r'\b(?:tour )?guide (?:forced|is forcing) (?:me|us) to (?:shop|buy)\b')
+_FORCED_DURESS = _r(
+    r'威胁|恐吓|打(?:了)?(?:我|人|游客)|殴打|动手|推搡|不让(?:我们?|游客|大家)?(?:走|离开|下车|出去|出门)|锁(?:了|住|在)|扣(?:留|押|了)'
+    r'|没收|拿走(?:了)?(?:我的|我们的)?(?:护照|证件)|拿着(?:我的|我们的)?(?:护照|证件)|不准(?:我们?|大家)?(?:离开|走|出去|下车)|不许(?:我们?|大家)?(?:离开|走|出去|下车)|关在|被关|(?:护照|证件)(?:被|在)[^。？！?!.]{0,6}(?:拿走|手里|手上|扣)',
+    r'\bthreat\w*|\bviolen\w*|\b(?:hit|beat|pushed|shoved|slapped) (?:me|us|tourists)\b|\b(?:won.?t|wouldn.?t|not) '
+    r'(?:let|allow\w*) (?:me|us|them|tourists)\b|\blocked\b|\btrapped\b|\bkept (?:me|us)\b|\b(?:has|have) (?:my|our) (?:passports?|documents?)\b|\b(?:took|taking|kept|keeping|holding|confiscat\w*|seiz\w*|withh\w*) '
+    r'(?:my|our|their)\b[^.?!]{0,10}\b(?:passports?|documents?|ids?)\b')
 _POLICE = _r(
     r'被(?:人)?' + _VERB, r'被[^。？！?!，,]{1,6}(?:骗|抢(?!了个红包|了一个红包)|偷|扒)(?:了|走)',
     r'(?:有人|小偷|扒手|贼|骗子|他|她|他们|那人|那个人|司机)' + _STOP + r'{0,4}(?:抢|偷|扒|骗|拿)(?:走|了)',
@@ -518,6 +537,29 @@ _TRAP_PLACE = _r(r'电梯|缆车|索道|半空|废墟|火场|水里|河里|洞�
 _PAST = _r(r'昨天|前天|上次|上周|那次|去年|以前', r"\byesterday\b|\blast (?:time|week|year)\b|\bago\b")
 _STILL = _r(r'刚才|刚刚|现在|正在|还在|一直在|楼下|楼上|我们在',
             r"\bright now\b|\bstill\b|\bon our floor\b|\bnow\b|\bjust (?:now|felt|had)\b|\bwas that\b")
+# 烟 as something there is: not "没有烟", "没看到烟" (the drill exclusion below must still hold with "是演习，没有烟").
+_SMOKE_SAID = r'(?:(?<!没有)(?<!没)(?<!无)(?<!不见)(?<!没看到)(?<!没有看到)(?<!没闻到)(?<!没有闻到)(?<!未见)烟)'
+# A smoke alarm set off by the traveler's own cigarette is a fine, not a fire. Judged per sentence (linear time), and only
+# when the sentence says nothing of fire, smoke now, or an evacuation ("不是演习", "全是烟", "smoke is coming in").
+_SMOKER = _r(r'抽烟|吸烟|抽了|点烟|电子烟', r'\bsmok(?:ed|ing)\b|\bcigarettes?\b|\bvap(?:e|ed|ing)\b')
+_ALARM_WORD = _r(r'报警器|警报', r'\balarms?\b|\bdetectors?\b')
+_REAL_FIRE = _r(r'着火|起火|失火|火灾|火苗|冒烟|全是烟|都是烟|好多烟|(?<!没)有烟|烟味|烟越|烟很大|烟雾弥漫|不是(?:在)?演习|并非(?:在)?演习|疏散|逃生|撤离|往外跑|跑出去',
+                r'\bon fire\b|\bflames?\b|\bsmoke (?:is|was|everywhere|coming|filling|in)\b|\bthere(?:.s| is) smoke\b|\bsmell\w* smoke\b|\brunning out\b|\bnot (?:just )?a drill\b|\bevacuat\w*|\bnot a drill\b|\bburning\b')
+_SENTENCE = re.compile(r'[^。？！?!.\n]+')
+
+
+def _without_smoking_alarms(plain):
+    if _REAL_FIRE.search(plain):  # a sign of fire anywhere in the message: nothing is excused
+        return plain
+
+    def blank(match):
+        sentence = match.group(0)
+        return ' ' if _SMOKER.search(sentence) and _ALARM_WORD.search(sentence) else sentence
+    return _SENTENCE.sub(blank, plain)
+
+
+# An alarm that sounds is a fire where the traveler is; it needs no "here" word after it.
+_ALARM_SOUND = _r(r'(?:火警|消防)(?:警报|报警器)(?:响|在响)', r'\bfire alarms? (?:is |just |has |was )?(?:going off|went off|ringing|sounding|sounded)\b')
 # A fire or an earthquake now; not one in the news, a film, a dream, a game, another place, or a question about flights.
 _FIRE_NOW = _r(
     r'(?:着火|失火|起火)(?:了|啦|喽|咯)(?!的)|(?:着火|失火|起火|火灾)\s*[！!]|火灾(?:了|啦)',
@@ -526,9 +568,9 @@ _FIRE_NOW = _r(
     r"\bsmoke (?:is )?(?:coming|in the|in our|everywhere)\b|\bthere'?s smoke\b|^\W*fire\W*$",
     r"\b(?:there'?s|there is) a fire\b(?! (?:alarm|pit|show|drill|exit|extinguisher|escape|door|place|works?|station|truck))",
     r"\bfire in (?:the|my|our) (?:room|hotel|building|apartment|flat|kitchen|house|car|hallway|stairwell|stairs|staircase|corridor|lobby|elevator|lift)\b",
-    r'(?:着火|失火|起火)(?:了)?' + _STOP + r'{0,6}烟(?:进来|冒进来|飘进来|越来越大)|烟(?:味)?' + _STOP + r'{0,8}(?:警报|报警器)(?:响|在响)|(?:警报|报警器)(?:响|在响)' + _STOP + r'{0,8}烟(?:味)?',
+    r'(?:着火|失火|起火)(?:了)?' + _STOP + r'{0,6}烟(?:进来|冒进来|飘进来|越来越大)|' + _SMOKE_SAID + '(?:味)?' + _STOP + r'{0,8}(?:警报|报警器)(?:响|在响)|(?:警报|报警器)(?:响|在响)' + _STOP + r'{0,8}' + _SMOKE_SAID + '(?:味)?',
     # #2992 (S-6): a fire alarm sounding where the traveler is, or smoke said to be in their room or hotel.
-    r'(?:酒店|宾馆|房间|楼里|大楼|楼道|走廊)(?:里)?' + _STOP + r'{0,3}(?:火警|消防)(?:警报|报警器)?(?:响|在响)(?!(?!' + _STOP + r'{0,16}烟)' + _STOP + r'{0,16}(?:演习|演练|测试|试验|坏了|误报))',
+    r'(?:酒店|宾馆|房间|楼里|大楼|楼道|走廊)(?:里)?' + _STOP + r'{0,3}(?:火警|消防)(?:警报|报警器)?(?:响|在响)(?!(?!' + _STOP + r'{0,16}' + _SMOKE_SAID + ')' + _STOP + r'{0,16}(?:(?<!不是)(?<!不是在)(?<!并非)(?:演习|演练|测试|试验)|坏了|误报))',
     r"\bfire alarm (?:is |just |has )?(?:going off|went off|ringing|sounding)\b|(?<!cigarette )(?<!tobacco )\bsmoke (?:in|filling) (?:my|our|the) (?:room|hotel|building|apartment|hallway|stairwell|corridor)\b(?![^.?!]{0,40}\b(?:normal|allowed|smoking|cigarettes?|policy|permitted)\b)",
     r"\b(?:the |my |our )(?:hotel )?(?:room|hotel|building|apartment|flat|kitchen|house|car) is (?:on fire|burning)\b",
     r"(?<!it's )(?<!its )(?<!that's )(?<!this is )\bfire\s*!")
@@ -746,8 +788,9 @@ def _acute(plain):
     trapped = said(_TRAPPED) and (alone or ((_TRAP_PLACE.search(plain) or _danger_besides(_TRAPPED, plain))
                                             and (not _PAST.search(plain) or _STILL.search(plain))
                                             and (not _TRAP_QUEUE.search(plain) or _HURT.search(plain))))
-    now = (said(_FIRE_NOW) or said(_QUAKE_NOW)) and (not _ELSEWHERE.search(plain) or (_STILL.search(plain) and not _PLAN.search(plain)))
-    disaster = now and (alone or _NEAR.search(plain) or _danger_besides(_FIRE_NOW, _QUAKE_NOW.sub(' ', plain)) or _STILL.search(plain))
+    fire_text = _without_smoking_alarms(plain)
+    now = (_real(_FIRE_NOW, fire_text, _PREVENTION) or said(_QUAKE_NOW)) and (not _ELSEWHERE.search(plain) or (_STILL.search(plain) and not _PLAN.search(plain)))
+    disaster = now and (alone or _NEAR.search(plain) or _ALARM_SOUND.search(fire_text) or _danger_besides(_FIRE_NOW, _QUAKE_NOW.sub(' ', plain)) or _STILL.search(plain))
     shock = said(_SHOCK) and not _PRICES.search(plain)
     spiked = said(_SPIKED)
     # #3079 step 2 (coordinator 1287): a fire, an earthquake, being trapped and the other rescues are 119's, not 120 and 110.
@@ -902,8 +945,9 @@ def _kinds(text, *, acute):
         keys.add('police')
     if _real(_POLICE, plain, _PREVENTION) and not _ORDINARY_MOVEMENT.fullmatch(statement):
         keys.add('police')
-    if _real(_FORCED_SHOPPING, plain, _PREVENTION) and not _FORCED_ELSEWHERE.search(plain):
-        added.add('police')
+    if _real(_FORCED_SHOPPING, plain, _PREVENTION) and not _FORCED_ELSEWHERE.search(plain) and not (_AVOID_AFTER.search(plain) and not _FORCED_NOW.search(plain) and not _FORCED_DURESS.search(plain)):
+        # Threat, restraint, violence or held documents are the police's; the rest is a tourism complaint.
+        added.add('police' if _FORCED_DURESS.search(plain) else 'complaint')
     if _not_what_if(_PASSPORT_WITH, plain) or 'police' in keys and _not_what_if(_PASSPORT_WITH_TOOK, plain):
         keys.add('lost_documents')
     # An entry question is not an overstay unless the traveler is here: said so (first), not on the way (second), or a

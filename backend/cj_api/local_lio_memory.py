@@ -244,6 +244,9 @@ class LioMemoryExtraction:
         except (BudgetExceeded, ProviderFailed) as error:
             _record_hold('model', error)
             hold('failed')
+            from .real_services import ModelMaskFailed
+            if isinstance(error, ModelMaskFailed):
+                raise
             return None, 'held'
         except (ProviderUnknown, BudgetUnknown, Unavailable, Conflict, OperationWithheld,
                 MemoryCommitUnknown, MessageCommitUnknown, DatabaseError) as error:

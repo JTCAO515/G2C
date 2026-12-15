@@ -257,15 +257,20 @@ def acknowledge_settlement(operation,attempt):
 
 def intake_memory_descriptor(memory,messages):
     """The memory association of a rejected intake.9 call: the run's epoch and the hash of the memory packet the model
-    was actually given in `messages`. CJ_LIO_MEMORY_GUARD off: the run's payload, as before. On (#2084/#2361): the
-    guarded packet (filtered), or None when no memory was given, so the read-back's rule (runtime_originals
-    `memory_association`) finds exactly that packet in the recorded input."""
+    was actually given. With the guard off the expected bytes come from the authorized snapshot,
+    not from a caller's message. The original epoch and read lifetime are still required."""
     if memory is None:return None
-    descriptor=dict(epoch=memory.snapshot.epoch,payload_sha256=sha256(memory.payload).hexdigest())
     from cj_message import lio_plan_memory
-    if not lio_plan_memory.guard_enabled():return descriptor
-    given=lio_plan_memory.given_payload(messages)
-    return None if given is None else dict(descriptor,payload_sha256=sha256(given).hexdigest())
+    if lio_plan_memory.guard_enabled():
+        payload=lio_plan_memory.given_payload(messages)
+        if payload is None:return None
+    else:
+        payload=memory.payload
+        from .lio_harness.switch import pii_mask_enabled
+        if pii_mask_enabled():
+            from .real_services import mask_model_text
+            payload=mask_model_text(payload.decode('utf-8')).encode('utf-8')
+    return dict(epoch=memory.snapshot.epoch,payload_sha256=sha256(payload).hexdigest())
 
 
 def observe_stream(operation,stream,metadata,lifetime,memory=None):

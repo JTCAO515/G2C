@@ -484,8 +484,7 @@ def memory_intent(request, state):
     worker answers it there, by program when CJ_LIO_MEMORY_COMMANDS is on), and the new chain's model never answers
     "remember this" as an ordinary message, saying it saved what it did not.
     `request.text` is the message after HarnessDispatch's `mask`; the worker classifies the message before it. The
-    worker host passes no `mask` today, so both read the same words; a mask given later must leave these instructions as
-    they are (#3072 review P3-1)."""
+    opt-in identifier mask must leave the instructions themselves intact (#3072 review P3-1)."""
     from cj_message.lio_memory_commands import classify
     command = classify(request.text, request.locale or 'zh')
     if command is None:
@@ -579,8 +578,8 @@ class HarnessDispatch:
         try:
             result = self._turn(run, text, original)
         except Exception as error:
-            from cj_agent.worker import _NEVER_SWALLOWED
-            if isinstance(error, _NEVER_SWALLOWED) or run.begun or run.state is not run.first:
+            from cj_agent.worker import ModelMaskFailed, _NEVER_SWALLOWED
+            if isinstance(error, (*_NEVER_SWALLOWED, ModelMaskFailed)) or run.begun or run.state is not run.first:
                 raise
             # Nothing metered was begun and nothing was written: the old chain answers, as if the switch were off.
             self._log(binding, 'error:' + type(error).__name__, None)
@@ -602,9 +601,12 @@ class HarnessDispatch:
         if self._mask is not None:
             # The new chain recognises the masked text: when masking hides what the worker found, its gate would not lead,
             # so the worker leads instead (#3078 review).
+            from cj_agent.worker import ModelMaskFailed, _NEVER_SWALLOWED
             from .lio_safety_gate import LEAD_KEYS, recognise
             try:
                 masked = self._mask(text)
+            except (*_NEVER_SWALLOWED, ModelMaskFailed):
+                raise
             except Exception:
                 masked = None  # a failing mask must not cost the lead: the worker leads (#3078 review 2)
             # The gate routes on the rules before #3079 alone (#3089 step 1), so the check reads those.
@@ -744,9 +746,18 @@ class HarnessDispatch:
         # Use the final gate decision: a fixed-only refusal must not call a model through extraction either (#2990).
         gate = result.trace.get('gate', {})
         memory = getattr(worker, 'lio_memory', None)
-        publish = (memory.extract(worker, binding) if memory is not None and channel != 'program' and not filtered
-                   and getattr(worker, 'lio_no_memory_extract', None) != binding.run_id
-                   and not gate.get('notice') and gate.get('risk') != 'decline' else None)
+        publish = None
+        if (memory is not None and channel != 'program' and not filtered
+                and getattr(worker, 'lio_no_memory_extract', None) != binding.run_id
+                and not gate.get('notice') and gate.get('risk') != 'decline'):
+            from cj_agent.worker import ModelMaskFailed
+            try:
+                publish = memory.extract(worker, binding)
+            except ModelMaskFailed:
+                if gate.get('risk') != 'emergency':
+                    raise
+                # This safety reply was fully checked and written. The extraction failed and cannot publish.
+                _audit.warning('LIO_MASK_BLOCKED run_id=%s phase=memory_after_safety', binding.run_id)
         run.event('completed')
         if publish is not None:
             publish()
