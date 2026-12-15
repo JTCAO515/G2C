@@ -10,6 +10,17 @@ struct LioCanvasDragItem: Codable, Transferable {
     }
 }
 
+extension EnvironmentValues {
+    @Entry var lioCanvasSession: LioCanvasSession? = nil
+}
+
+public extension View {
+    @MainActor func lioCanvasSession(root: URL, home: LioTripHomeStore, plans: LioSavedPlans,
+                                     isCurrent: @escaping @MainActor () -> Bool) -> some View {
+        environment(\.lioCanvasSession, LioCanvasSession(root: root, home: home, plans: plans, isCurrent: isCurrent))
+    }
+}
+
 /// #1995 (T-2): the trip canvas screen behind `G2CTripCanvasEnabled`. It reads the canvas model on first show, so the
 /// trip home's frequent redraws never reread the file.
 struct LioTripCanvasScreen: View {
@@ -32,7 +43,11 @@ struct LioTripCanvasScreen: View {
     @Environment(\.lioMissingTripDetails) private var missingDetails
 
     /// #2644 P4-g4: the journey's canvas when the plan is the journey's Trip (or there is none), else the phone's.
+    @Environment(\.lioCanvasSession) private var session
+    @Environment(\.lioSavedPlans) private var source
+
     private func makeModel() -> LioTripCanvasModel {
+        let store = self.store?.binding(session, source: source)
         guard let journey else { return LioTripCanvasModel(plan: plan, store: store) }
         let journeyTrip: String? = journey.visibleSnapshot?.trip?.tripID
         let planTrip: String? = plan?.tripID
@@ -1103,6 +1118,11 @@ private struct LioTripCanvasEditSheet: View {
         NavigationStack {
             Form {
                 Section(language.text("Name", "名称")) {
+                    if template, point.kind == .unspecified, point.coordinate == nil,
+                       LioRoadbookTemplates.checked[point.id] != nil {
+                        Text(language.text("This label is temporary. Use Replace place to change the saved destination.",
+                                           "此显示名仅供本次查看。要更改已保存的地点，请使用“更换地点”。"))
+                    }
                     TextField(language.text("Name", "名称"), text: $name)
                         .accessibilityIdentifier("lio.trip-canvas.edit.name")
                 }

@@ -59,6 +59,11 @@ struct DemoBetaRootView: View {
                     }
                     Button(shell.language.text("Sign out", "退出登录"), action: signOut)
                 }
+                .lioCanvasSession(root: trip.messages.lioMessageDirectory, home: trip.messages.lioTripHomeStore,
+                                  plans: trip.messages.lioSavedPlans, isCurrent: {
+                    guard case .signedIn = root.accounts.state else { return false }
+                    return root.trip === trip
+                })
                 .modifier(LioInformationHost(shell: shell))
                 .lioMedicalCardStorage(root.localMedicalCardStorage())
                 // #1741: the passport nationality is kept per account; migrated from the device-wide key on first read.

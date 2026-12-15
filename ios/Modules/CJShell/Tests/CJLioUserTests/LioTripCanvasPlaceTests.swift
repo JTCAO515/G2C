@@ -14,7 +14,9 @@ import Testing
         let disk = LioSavedPlans(directory: LioSavedPlans.storageDirectory(inMessageDirectory: root), isCurrent: { true })
         let source = LioSavedPlansModel(store: disk)
         let home = LioTripHomeStore(directory: LioTripHomeStore.storageDirectory(inMessageDirectory: root), isCurrent: { true })
-        let store = try #require(LioTripCanvasStore(tripHome: home))
+        let binding = LioCanvasSession(root: root, home: home, plans: disk, isCurrent: { true })
+        let session = try #require(binding)
+        let store = try #require(LioTripCanvasStore(tripHome: home)).binding(session, source: source)
         let route = LioRoadbookTemplates.beijing(.chinese)
         let original = try #require(source.saveTemplate(route))
         _ = try store.useTemplate(route)
@@ -121,7 +123,12 @@ import Testing
             let bytes = try Data(contentsOf: file)
             let temporary = LioSavedPlans(directory: disk.directory, isCurrent: { (try? Data(contentsOf: file)) == bytes })
             let source = LioSavedPlansModel(store: temporary)
-            let editor = LioTripCanvasModel(plan: original, store: store)
+            let home = LioTripHomeStore(directory: store.directory, isCurrent: { true })
+            let binding = LioCanvasSession(root: store.directory.deletingLastPathComponent(),
+                                           home: home, plans: temporary, isCurrent: { true })
+            let session = try #require(binding)
+            let scoped = try #require(LioTripCanvasStore(tripHome: home)).binding(session, source: source)
+            let editor = LioTripCanvasModel(plan: original, store: scoped)
             let change = try review(editor, source)
             do {
                 try editor.confirm(change, using: source)
@@ -151,6 +158,136 @@ import Testing
             #expect(throws: LioSavedPlansModel.PlaceChangeError.self) { try model.confirm(concurrent, using: source) }
             #expect(try disk.load() == [original])
             #expect(try store.canvas(for: original.tripID) == other.canvas)
+        }
+    }
+
+    @Test func differentCurrentAccountWithSameBeijingTemplateIsNotAuthority() throws {
+        try fixture { diskA, sourceA, store, a in
+            try fixture { diskB, sourceB, _, b in
+                #expect(a == b && sourceA.available && sourceB.available)
+                let editor = LioTripCanvasModel(plan: a, store: store)
+                let point = try #require(editor.canvas.point(slot))
+                #expect(!editor.canReplace(point, using: sourceB))
+                if let wrong = editor.placeForm(for: point, using: sourceB),
+                   let proposed = editor.preview(wrong, destination: .templateStop("sh-001"), using: sourceB) {
+                    #expect(throws: LioSavedPlansModel.PlaceChangeError.self) {
+                        try editor.confirm(proposed, using: sourceB)
+                    }
+                }
+                #expect(try diskA.load() == [a])
+                #expect(try diskB.load() == [b])
+            }
+        }
+    }
+
+    @Test func staleDeletionChecksTheSlotBeforeItDisappears() throws {
+        try fixture { _, source, store, original in
+            let old = LioTripCanvasModel(plan: original, store: store)
+            let active = LioTripCanvasModel(plan: original, store: store)
+            try active.confirm(review(active, source), using: source)
+            let revised = try #require(source.plans.first)
+            old.remove(slot)
+            #expect(old.saveFailed && old.canvas.point(slot)?.nameZH == "豫园")
+            let reopened = LioTripCanvasModel(plan: revised, store: store)
+            #expect(reopened.canvas.point(slot)?.nameZH == "豫园")
+            try active.undoReplacement(using: source)
+            #expect(active.canvas.point(slot)?.nameZH == "故宫博物院")
+        }
+    }
+
+    @Test func undoRestoresTheCompleteLocalPointAndSurvivesAnotherSave() throws {
+        try fixture { _, source, store, original in
+            var local = try #require(try store.canvas(for: original.tripID))
+            local.segments[0].days[0].points[1].placeID = "local-museum"
+            try store.save(local)
+            let editor = LioTripCanvasModel(plan: original, store: store)
+            editor.edit(slot, name: "我的故宫")
+            let before = editor.canvas
+            let watching = LioTripCanvasModel(plan: original, store: store)
+            try editor.confirm(review(editor, source), using: source)
+            watching.receive(source.plans.first)
+            #expect(watching.canvas.point(slot)?.nameZH == "豫园")
+            try editor.undoReplacement(using: source)
+            watching.receive(original)
+            #expect(watching.canvas == before)
+            #expect(editor.canvas == before)
+            let draft = try #require(editor.timeDraft(for: slot))
+            #expect(editor.saveTime("11:00", for: draft) == .saved)
+            let reopened = LioTripCanvasModel(plan: original, store: store)
+            var expected = try #require(before.point(slot))
+            expected.time = "11:00"
+            #expect(reopened.canvas.point(slot) == expected)
+        }
+    }
+
+    @Test func skippedIntermediatePlanStillRetiresTimeForm() throws {
+        try fixture { _, source, store, original in
+            let old = LioTripCanvasModel(plan: original, store: store)
+            let draft = try #require(old.timeDraft(for: slot))
+            let active = LioTripCanvasModel(plan: original, store: store)
+            try active.confirm(review(active, source), using: source)
+            try active.undoReplacement(using: source)
+            #expect(source.plans == [original])
+            #expect(old.saveTime("13:00", for: draft) == .changed)
+        }
+    }
+
+    @Test func unlocatedDisplayNameDoesNotLockOutTheNextReplacement() throws {
+        try fixture { _, source, store, original in
+            let editor = LioTripCanvasModel(plan: original, store: store)
+            try editor.confirm(review(editor, source, to: .name("角楼旁")), using: source)
+            editor.edit(slot, name: "碰面处")
+            #expect(!editor.saveFailed && editor.canvas.point(slot)?.nameZH == "碰面处")
+            let changed = try #require(source.plans.first)
+            let reopened = LioTripCanvasModel(plan: changed, store: store)
+            #expect(reopened.canvas.point(slot)?.nameZH == "碰面处")
+            let next = try review(editor, source)
+            try editor.confirm(next, using: source)
+            #expect(editor.canvas.point(slot)?.nameZH == "豫园")
+        }
+    }
+
+    @Test func unrelatedPlanDoesNotRevokeUndo() throws {
+        try fixture { _, source, store, original in
+            let editor = LioTripCanvasModel(plan: original, store: store)
+            try editor.confirm(review(editor, source), using: source)
+            editor.receive(LioTripCanvasTests.plan(id: "another"))
+            try editor.undoReplacement(using: source)
+            #expect(source.plans == [original])
+        }
+    }
+
+
+    @Test func missingOrMismatchedSessionCannotAuthorizeAnyPhase() throws {
+        try fixture { disk, source, store, original in
+            let root = store.directory.deletingLastPathComponent()
+            let home = LioTripHomeStore(directory: store.directory, isCurrent: { true })
+            let current = LioJourneyStoreTests.Box(true)
+            let binding = LioCanvasSession(root: root, home: home, plans: disk, isCurrent: { current.value })
+            let paired = try #require(binding)
+            let raw = try #require(LioTripCanvasStore(tripHome: home))
+            let samePath = LioSavedPlans(directory: disk.directory, isCurrent: { true })
+            let different = LioSavedPlansModel(store: samePath)
+            let point = try #require(try store.canvas(for: original.tripID)?.point(slot))
+            for unbound in [raw, store.binding(paired, source: source), raw.binding(paired, source: different)] {
+                let editor = LioTripCanvasModel(plan: original, store: unbound)
+                #expect(!editor.canReplace(point, using: source))
+                #expect(!editor.canReplace(point, using: different))
+            }
+            let editor = LioTripCanvasModel(plan: original, store: raw.binding(paired, source: source))
+            let form = try #require(editor.placeForm(for: point, using: source))
+            #expect(editor.preview(form, destination: .name("新地点"), using: different) == nil)
+            let first = try #require(editor.preview(form, destination: .name("新地点"), using: source))
+            current.value = false
+            #expect(throws: LioSavedPlansModel.PlaceChangeError.self) { try editor.confirm(first, using: source) }
+            #expect(try disk.load() == [original])
+            current.value = true
+            try editor.confirm(review(editor, source), using: source)
+            let changed = try disk.load()
+            #expect(throws: LioSavedPlansModel.PlaceChangeError.self) { try editor.undoReplacement(using: different) }
+            current.value = false
+            #expect(throws: LioSavedPlansModel.PlaceChangeError.self) { try editor.undoReplacement(using: source) }
+            #expect(try disk.load() == changed)
         }
     }
 }

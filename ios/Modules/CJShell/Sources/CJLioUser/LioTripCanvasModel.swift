@@ -11,6 +11,22 @@ enum LioTripCanvasFeature {
     static var enabledInBuild: Bool { enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey)) }
 }
 
+/// The signed-in host supplies the two exact stores issued by one session, never a trip identifier.
+@MainActor struct LioCanvasSession {
+    let homeID: UUID
+    let plansID: UUID
+    let isCurrent: @MainActor () -> Bool
+
+    init?(root: URL, home: LioTripHomeStore, plans: LioSavedPlans, isCurrent: @escaping @MainActor () -> Bool) {
+        guard home.directory.standardizedFileURL == LioTripHomeStore.storageDirectory(inMessageDirectory: root).standardizedFileURL,
+              plans.directory.standardizedFileURL == LioSavedPlans.storageDirectory(inMessageDirectory: root).standardizedFileURL
+        else { return nil }
+        homeID = home.id
+        plansID = plans.id
+        self.isCurrent = { isCurrent() && home.current && plans.current }
+    }
+}
+
 /// The trip canvases of the signed-in account, on this phone: one file next to the trip home's own, in the same
 /// folder, so account cleanup removes it with the trip home (`LioTripHomeCleanup`). Another account can neither read
 /// nor write it. One canvas per trip; the newest edited comes first.
@@ -23,6 +39,16 @@ enum LioTripCanvasFeature {
     /// Distinguishes stores made for different host sessions, even for the same folder.
     let id = UUID()
     private let isCurrent: @MainActor () -> Bool
+    private var homeID: UUID?
+    private var session: LioCanvasSession?
+    // Plain text is the entire identity of an unlocated destination. The v1 archive cannot distinguish
+    // a label from a different typed destination. Keep the label on this store only, never as a location.
+    fileprivate final class DisplayNames {
+        struct Alias { let destination: String; let label: String }
+        var byTrip: [String: [String: Alias]] = [:]
+    }
+    fileprivate let displayNames = DisplayNames()
+    fileprivate private(set) var source: LioSavedPlansModel?
     private var file: URL { directory.appendingPathComponent(Self.fileName) }
 
     public init(directory: URL, isCurrent: @escaping @MainActor () -> Bool) {
@@ -34,6 +60,20 @@ enum LioTripCanvasFeature {
     init?(tripHome: LioTripHomeStore?) {
         guard let tripHome else { return nil }
         self.init(directory: tripHome.directory, isCurrent: { tripHome.current })
+        homeID = tripHome.id
+    }
+
+    func binding(_ session: LioCanvasSession?, source: LioSavedPlansModel?) -> Self {
+        var copy = self
+        copy.session = session
+        copy.source = source
+        return copy
+    }
+
+    fileprivate func authorizes(_ source: LioSavedPlansModel) -> Bool {
+        guard let session, self.source === source, homeID == session.homeID,
+              source.storeID == session.plansID else { return false }
+        return session.isCurrent() && source.writable
     }
 
     var current: Bool { isCurrent() }
@@ -126,7 +166,8 @@ enum LioTripCanvasFeature {
 
     /// Saves the canvas. Every save replaces the trip's kept undo: `undo` is kept only when given, so the next save
     /// without one (any other change, an undo) drops it.
-    func save(_ canvas: LioTripCanvas, undo: LioTripCanvas? = nil, replacing expected: Entry? = nil) throws {
+    func save(_ canvas: LioTripCanvas, undo: LioTripCanvas? = nil, replacing expected: Entry? = nil,
+              basedOn original: LioPlanSummary? = nil) throws {
         let (all, kept, damaged) = try read()
         // Reject anything that the archive reader would discard, before touching the previous entry.
         guard canvas.isValid else { throw SaveError.invalidEntry }
@@ -139,6 +180,8 @@ enum LioTripCanvasFeature {
             let plans = try LioSavedPlans(directory: folder, isCurrent: isCurrent).load()
             if let plan = plans.first(where: { $0.tripID == canvas.tripID }) {
                 guard plan.source == .template, plan.tripVersion == 0 else { throw SaveError.changed }
+                // A delete leaves no point to compare in the result. Verify its input as well.
+                if let original, original != plan { throw SaveError.stalePlaces(plan) }
                 guard LioTripCanvas.resolved(stored: canvas, plan: plan) == canvas else { throw SaveError.stalePlaces(plan) }
             } else if canvas.changedOnPhone == true || expected != nil || all.contains(where: { $0.tripID == canvas.tripID }) {
                 // A standalone template can still be opened for the first time, never edited over a missing source.
@@ -240,7 +283,13 @@ final class LioTripCanvasModel {
             placeUndo = nil
         }
     }
-    private var before: LioTripCanvas?
+    // A saved-place refresh changes the projection only. Undo must also restore aliases, IDs and legs
+    // in a second open canvas that never owned the replacement receipt.
+    @ObservationIgnored private var localTemplate: (plan: LioPlanSummary, canvas: LioTripCanvas)?
+    private var beforePlan: LioPlanSummary?
+    private var before: LioTripCanvas? {
+        didSet { beforePlan = before == nil ? nil : latestPlan }
+    }
     /// Another screen may save a wish, dismiss undo, or switch to the same plan from a different edit.
     @ObservationIgnored private var lastStored: LioTripCanvasStore.Entry = (nil, nil)
     /// The file exists but could not be read: nothing is written until it can be.
@@ -274,6 +323,14 @@ final class LioTripCanvasModel {
         lastStored = (stored, storedUndo)
         if let plan {
             canvas = LioTripCanvas.resolved(stored: stored, plan: plan)
+            if plan.source == .template, let names = store?.displayNames.byTrip[tripID] {
+                for (id, alias) in names {
+                    guard let point = canvas.point(id), point.kind == .unspecified,
+                          point.coordinate == nil, point.address == nil, point.placeID == nil,
+                          point.nameZH == alias.destination && point.nameEN == alias.destination else { continue }
+                    canvas.edit(id, name: alias.label)
+                }
+            }
             // #1997: a popular route's canvas not made yet (the route was saved before the canvas switch was on) gets
             // its places looked up here, so it matches the one "Use as my trip" makes.
             if stored == nil, plan.source == .template {
@@ -289,6 +346,29 @@ final class LioTripCanvasModel {
         }
         if let stored, let plan, plan.source == .chat, stored.sourceVersion == plan.tripVersion {
             canvas = Self.currentCanvas(canvas, for: plan)
+        }
+        if let plan, plan.source == .template { localTemplate = (plan, canvas) }
+        if let store, let source = store.source, store.authorizes(source), canvas.source == .template {
+            observeTemplate(source)
+        }
+    }
+
+    // Observation fires before publication. Re-arm synchronously so A → B → A retires drafts
+    // even if SwiftUI never draws B. An unrelated trip publishing does not invalidate this one.
+    private func observeTemplate(_ source: LioSavedPlansModel) {
+        let tripID = canvas.tripID
+        let current = withObservationTracking {
+            source.plans.first { $0.tripID == tripID }
+        } onChange: { [weak self, weak source] in
+            MainActor.assumeIsolated {
+                if let self, let source { self.observeTemplate(source) }
+            }
+        }
+        if current != latestPlan {
+            activeTimeEdit = nil
+            activePlaceForm = nil
+            templateGeneration = UUID()
+            placeUndo = nil
         }
     }
 
@@ -352,6 +432,8 @@ final class LioTripCanvasModel {
     }
 
     func receive(_ plan: LioPlanSummary?, missingDetails: Set<String> = []) {
+        if !missingDetails.contains(canvas.tripID), let plan,
+           plan.tripID != canvas.tripID || plan.tripVersion < (latestPlan?.tripVersion ?? canvas.sourceVersion) { return }
         if plan != latestPlan || missingDetails.contains(canvas.tripID) {
             activeTimeEdit = nil
             activePlaceForm = nil
@@ -374,7 +456,11 @@ final class LioTripCanvasModel {
         if plan == latestPlan { return }
         latestPlan = plan
         if plan.tripVersion == canvas.sourceVersion {
-            canvas = Self.currentCanvas(canvas, for: plan)
+            if let localTemplate, localTemplate.plan == plan {
+                canvas = localTemplate.canvas
+            } else {
+                canvas = Self.currentCanvas(canvas, for: plan)
+            }
             return
         }
         guard plan.tripVersion > canvas.sourceVersion, !canvas.hasLocalChanges else { return }
@@ -498,7 +584,7 @@ final class LioTripCanvasModel {
     func canReplace(_ point: LioTripCanvas.Point, using source: LioSavedPlansModel) -> Bool {
         guard canEditStops, !saveFailed, canvas.source == .template, canvas.sourceVersion == 0,
               let plan = latestPlan, plan.source == .template, plan.tripID == canvas.tripID, plan.tripVersion == 0,
-              source.writable, source.isSaved(plan), LioRoadbookTemplates.checked[point.id] != nil,
+              store?.authorizes(source) == true, source.isSaved(plan), LioRoadbookTemplates.checked[point.id] != nil,
               case .day = canvas.locate(point.id), canvas.point(point.id) == point else { return false }
         let matches = plan.itinerary.days.flatMap(\.stops).filter { $0.id == point.id }
         return matches.count == 1 && matches.first?.fixed != true
@@ -543,7 +629,7 @@ final class LioTripCanvasModel {
 
     func undoReplacement(using source: LioSavedPlansModel) throws {
         guard let review = placeUndo, review.form.source === source, let current = latestPlan,
-              canEditStops, source.isSaved(current) else { throw LioSavedPlansModel.PlaceChangeError.changed }
+              canEditStops, store?.authorizes(source) == true, source.isSaved(current) else { throw LioSavedPlansModel.PlaceChangeError.changed }
         try checkLocalEntry()
         do {
             let restored = try source.undoPlaceChange(review.change, in: current)
@@ -667,7 +753,8 @@ final class LioTripCanvasModel {
         // A stale screen must not report a successful undo if another writer changed the stored canvas.
         // Unsaved session-only edits can still be undone in memory.
         let needsWrite = notice?.kind == .newerTaken || lastStored.canvas == canvas || (canvas.source == .template && persists)
-        let restored = latestPlan.map { Self.currentCanvas(before, for: $0) } ?? before
+        let restored = before.source == .template && beforePlan == latestPlan
+            ? before : latestPlan.map { Self.currentCanvas(before, for: $0) } ?? before
         let saved = write(restored)
         guard saved || !needsWrite else { return }
         canvas = restored
@@ -779,8 +866,22 @@ final class LioTripCanvasModel {
         }
         do {
             // #2427: only the switch to a newer version keeps its undo on the phone.
-            try store.save(next, undo: undo, replacing: lastStored)
-            lastStored = (next, undo)
+            var disk = next
+            var aliases: [String: LioTripCanvasStore.DisplayNames.Alias] = [:]
+            if let plan = latestPlan, plan.source == .template, plan.tripID == next.tripID {
+                for stop in plan.itinerary.days.flatMap(\.stops)
+                    where stop.kind == .unspecified && stop.place.mapPoint == nil {
+                    guard let point = next.point(stop.id), point.kind == .unspecified,
+                          point.placeID == nil, point.coordinate == nil, point.address == nil,
+                          point.nameZH == point.nameEN, point.nameZH != stop.place.nameZH else { continue }
+                    aliases[point.id] = .init(destination: stop.place.nameZH, label: point.nameZH)
+                    disk.edit(point.id, name: stop.place.nameZH)
+                }
+            }
+            try store.save(disk, undo: undo, replacing: lastStored, basedOn: latestPlan)
+            store.displayNames.byTrip[next.tripID] = aliases.isEmpty ? nil : aliases
+            if let plan = latestPlan, plan.source == .template { localTemplate = (plan, next) }
+            lastStored = (disk, undo)
             saveFailed = false
             return true
         } catch LioTripCanvasStore.SaveError.stalePlaces(let current) {
